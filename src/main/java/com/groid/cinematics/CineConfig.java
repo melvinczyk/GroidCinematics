@@ -8,6 +8,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue ENABLED;
     public static final ForgeConfigSpec.DoubleValue RANGE;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
+    public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HELVAR;
 
     static {
@@ -20,6 +21,7 @@ public final class CineConfig {
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")
                 .define("ignis", true);
+        MONSTROSITY = b.comment("The Netherite Monstrosity: the Charter (its waking).").define("monstrosity", true);
         b.pop();
         b.push("block_factorys_bosses");
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",

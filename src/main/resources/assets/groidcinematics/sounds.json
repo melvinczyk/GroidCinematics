@@ -38,6 +38,7 @@
   "voice.helvar.teacher": {"sounds": [{"name": "groidcinematics:voice/helvar/teacher"}]},
   "voice.helvar.there": {"sounds": [{"name": "groidcinematics:voice/helvar/there"}]},
   "voice.helvar.throne": {"sounds": [{"name": "groidcinematics:voice/helvar/throne"}]},
+  "voice.helvar.ward_rise": {"sounds": [{"name": "groidcinematics:voice/helvar/ward_rise"}]},
   "voice.helvar.warden": {"sounds": [{"name": "groidcinematics:voice/helvar/warden"}]},
   "voice.helvar.you": {"sounds": [{"name": "groidcinematics:voice/helvar/you"}]},
   "voice.ignis.berserk_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_burn"}]},

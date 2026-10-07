@@ -28,7 +28,10 @@ final class CataclysmClient {
             ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
             ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);
             ClientScenes.register(IgnisBeats.DEATH, IgnisDeathScript::new);
+            ClientScenes.register(com.groid.cinematics.cataclysm.monstrosity.MonstrosityBeats.CHARTER,
+                    com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityCharterScript::new);
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
+            CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));
         MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
             if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {

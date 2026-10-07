@@ -82,6 +82,8 @@ LINES = {
         'ignis': 'With it, I took the Nether. Its king, Ignis, crawled home broken from his war on your world... and I put him in chains.',
         'warden': "The cities' own Netherite warden guards his cage. My candles keep him asleep.",
         'kingdom': 'This is my kingdom now. Every soul that dies in it... comes to me.',
+        # the Charter (the Netherite Monstrosity wakes, on his old orders)
+        'ward_rise': 'Rise, Ward of the Nether. Do your duty, and protect the gate.',
         # the sword in your face
         'throne': 'You want my throne? Then take it...',
         'rest': '...and be entered with the rest.',
@@ -123,7 +125,7 @@ MOOD = {
     'helvar': {
         'hold': 'menace', 'farmer': 'read', 'entered': 'menace', 'orion': 'read', 'champion': 'read', 'scylla': 'read',
         'another': 'menace', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
-        'warden': 'grave', 'kingdom': 'grave', 'throne': 'menace', 'rest': 'menace',
+        'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
         'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
     },

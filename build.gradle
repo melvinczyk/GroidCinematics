@@ -30,6 +30,7 @@ minecraft {
             if (project.hasProperty('autoshot')) {
                 property 'groidcine.autoshot', (project.property('autoshot') ?: 'ignis').toString()
                 if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
+                if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
                 args '--width', (project.findProperty('autoshotW') ?: '1600').toString(), '--height', (project.findProperty('autoshotH') ?: '900').toString()
             }
         }
