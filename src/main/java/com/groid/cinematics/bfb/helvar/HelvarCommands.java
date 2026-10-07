@@ -1,0 +1,59 @@
+package com.groid.cinematics.bfb.helvar;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
+import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEntity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Comparator;
+
+/** {@code /groidcine helvar intro|fall|death|wait}: Helvar's scenes on the nearest Helvar (within 96 blocks). */
+public final class HelvarCommands {
+    private HelvarCommands() {}
+
+    @Nullable
+    private static UnderworldKnightEntity nearest(CommandSourceStack src) {
+        ServerLevel level = src.getLevel();
+        return level.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(src.getPosition(), src.getPosition()).inflate(300)).stream()
+                .min(Comparator.comparingDouble(h -> h.distanceToSqr(src.getPosition()))).orElse(null);
+    }
+
+    private static int run(CommandSourceStack src, String what) {
+        UnderworldKnightEntity h = nearest(src);
+        if (h == null) {
+            src.sendFailure(Component.literal("No Helvar within 300 blocks."));
+            return 0;
+        }
+        switch (what) {
+            case "intro" -> HelvarDirector.begin(src.getLevel(), h);
+            case "fall" -> HelvarDirector.fell(h);
+            case "death" -> HelvarDirector.kill(h);
+            case "wait" -> {
+                // back on his dais, as the arena made him
+                h.getEntityData().get(UnderworldKnightEntity.DATA_HOME).ifPresent(home -> {
+                    float yaw = HelvarDirector.frontYaw(h);
+                    h.moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, yaw, 0);
+                    HelvarDirector.face(h, yaw);
+                });
+                h.setTarget(null);
+                h.setBossPhase(-1);
+                h.setHealth(h.getMaxHealth());
+                h.getEntityData().set(UnderworldKnightEntity.DATA_TRANSFORMED, false);
+                HelvarDirector.park(h, "idle", 0);
+            }
+            default -> {}
+        }
+        src.sendSuccess(() -> Component.literal("Helvar: " + what), true);
+        return 1;
+    }
+
+    public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
+        LiteralArgumentBuilder<CommandSourceStack> h = Commands.literal("helvar");
+        for (String w : new String[]{"intro", "fall", "death", "wait"}) h.then(Commands.literal(w).executes(ctx -> run(ctx.getSource(), w)));
+        root.then(h);
+    }
+}

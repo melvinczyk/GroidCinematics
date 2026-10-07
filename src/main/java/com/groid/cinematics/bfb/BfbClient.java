@@ -1,0 +1,78 @@
+package com.groid.cinematics.bfb;
+
+import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.bfb.helvar.HelvarBeats;
+import com.groid.cinematics.bfb.helvar.client.HelvarAura;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import com.groid.cinematics.bfb.helvar.client.HelvarDeathScript;
+import com.groid.cinematics.bfb.helvar.client.HelvarFallScript;
+import com.groid.cinematics.bfb.helvar.client.HelvarIntroScript;
+import com.groid.cinematics.bfb.helvar.client.HelvarRenderer;
+import com.groid.cinematics.bfb.helvar.client.HelvarShots;
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.CullingCompat;
+import com.groid.cinematics.client.dev.AutoShot;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.unusual.block_factorys_bosses.client.camera.BossesRiseClientCinematicCamera;
+import net.unusual.block_factorys_bosses.init.BossesRiseEntities;
+
+import java.util.Set;
+
+/**
+ * Block Factory's Bosses, client side: Helvar's scene scripts and his renderer (ours over theirs, so scenes can pose him).
+ * While one of his scenes plays, Block Factory's own cinematic camera is kept off; its voiced cinematic sounds (intro,
+ * fake death, resurrection, death) are never played, ours replacing them (his combat sounds are left alone).
+ */
+final class BfbClient {
+    /** Block Factory's own cinematic voice lines: ours replace them. */
+    private static final Set<String> REPLACED = Set.of("entity.knight.intro", "entity.knight.resurrection", "entity.knight.fake_death",
+            "entity.knight.death");
+
+    private BfbClient() {}
+
+    static void init(IEventBus modBus) {
+        if (AutoShot.mode().startsWith("helvar")) {
+            AutoShot.otherPlan = HelvarShots::plan;
+            // a fresh superflat world each run (the gradle task deletes it), one arena placed clean in it
+            AutoShot.world = "helvar_flat";
+            AutoShot.flat = true;
+        }
+        // registered after Block Factory's (mods.toml: AFTER), so ours is the one kept
+        modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(BossesRiseEntities.UNDERWORLD_KNIGHT.get(), HelvarRenderer::new));
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            ClientScenes.register(HelvarBeats.INTRO, HelvarIntroScript::new);
+            ClientScenes.register(HelvarBeats.FALL, HelvarFallScript::new);
+            ClientScenes.register(HelvarBeats.DEATH, HelvarDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "underworld_knight"));
+        }));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
+            if (e.phase != TickEvent.Phase.END) return;
+            if (helvarScene() && BossesRiseClientCinematicCamera.isCameraActive()) BossesRiseClientCinematicCamera.stopCinematicCamera();
+            if (CineConfig.on(CineConfig.HELVAR)) HelvarAura.tick();
+        });
+        MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
+            if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || !CineConfig.on(CineConfig.HELVAR)) return;
+            HelvarAura.render(e.getPoseStack(), Minecraft.getInstance().renderBuffers().bufferSource(), e.getCamera().getPosition(), e.getPartialTick());
+        });
+        MinecraftForge.EVENT_BUS.addListener((PlaySoundEvent e) -> {
+            var s = e.getSound();
+            // ours replace them always (his death and fall cue their sound a tick before our scene reaches the client)
+            if (s == null || !CineConfig.on(CineConfig.HELVAR)) return;
+            var id = s.getLocation();
+            if (id.getNamespace().equals("block_factorys_bosses") && REPLACED.contains(id.getPath())) e.setSound(null);
+        });
+    }
+
+    private static boolean helvarScene() {
+        return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH);
+    }
+}

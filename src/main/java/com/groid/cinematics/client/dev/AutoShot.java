@@ -38,7 +38,9 @@ import java.util.Set;
 public final class AutoShot {
     private static final String MODE = System.getProperty("groidcine.autoshot", "");
     private static final boolean ENABLED = !MODE.isEmpty() && !MODE.equals("false");
-    private static final String WORLD = "cine_shots";
+    /** The test world (a boss mod may ask for its own, and for it flat). */
+    public static String world = "cine_shots";
+    public static boolean flat;
     /** The arena's corner (its templates' origin) in the Nether; the altar ends up at +42 +44 +42. */
     private static final int OX = 0, OY = 40, OZ = 0;
     private static final int[][] PIECES = {{1, 0, 0, 0}, {2, 0, 0, 38}, {3, 47, 0, 0}, {4, 47, 0, 38}, {5, 0, 48, 0}, {6, 0, 48, 38}, {7, 47, 48, 0}, {8, 47, 48, 38}};
@@ -51,7 +53,7 @@ public final class AutoShot {
     /** Screenshot ticks per scene key. */
     private static final Map<String, int[]> SHOTS = new HashMap<>();
 
-    private interface Step {
+    public interface Step {
         /** True when done (the next step starts). */
         boolean run(Minecraft mc, ServerPlayer p);
     }
@@ -84,38 +86,73 @@ public final class AutoShot {
 
     private static void openWorld(Minecraft mc) {
         worldAsked = true;
-        boolean exists = mc.getLevelSource().levelExists(WORLD);
-        GroidCinematics.LOG.info("[autoshot] {} world {}", exists ? "opening" : "creating", WORLD);
+        boolean exists = mc.getLevelSource().levelExists(world);
+        GroidCinematics.LOG.info("[autoshot] {} world {}", exists ? "opening" : "creating", world);
         if (exists) {
-            mc.createWorldOpenFlows().loadLevel(mc.screen, WORLD);
+            mc.createWorldOpenFlows().loadLevel(mc.screen, world);
         } else {
             GameRules rules = new GameRules();
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
             rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
-            LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(20261006L, false, false), WorldPresets::createNormalWorldDimensions);
+            LevelSettings settings = new LevelSettings(world, GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
+            if (flat) {
+                mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false),
+                        reg -> reg.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+            } else {
+                mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false), WorldPresets::createNormalWorldDimensions);
+            }
         }
     }
 
-    private static void cmd(ServerPlayer p, String c) {
+    public static void cmd(ServerPlayer p, String c) {
         GroidCinematics.LOG.info("[autoshot] /{}", c);
         // on the server's own thread: off it, a level hands out no block entities and teleports race the client
         p.getServer().execute(() -> p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), c));
     }
 
-    private static void step(Step s) {
+    public static void step(Step s) {
         STEPS.add(s);
     }
 
-    private static void wait(int ticks) {
+    public static void wait(int ticks) {
         STEPS.add((mc, p) -> {
             waitUntil = tick + ticks;
             return true;
         });
     }
 
+    /** Screenshots of scene {@code key} at these scene ticks. */
+    public static void shots(String key, int... ticks) {
+        SHOTS.put(key, ticks);
+    }
+
+    public static String mode() {
+        return MODE;
+    }
+
+    public static int now() {
+        return tick;
+    }
+
+    public static void grab(Minecraft mc, String name) {
+        if (taken.add(name)) Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), m -> {});
+    }
+
+    /** The plan for a mode that is not Ignis's; null when no boss mod claims it. */
+    @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
+
     private static void plan() {
+        if (otherPlan != null && !MODE.equals("ignis") && !MODE.equals("true") && !MODE.equals("intro") && !MODE.equals("soulfire")
+                && !MODE.equals("berserk") && !MODE.equals("death")) {
+            otherPlan.run();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         int ax = OX + 42, ay = OY + 44, az = OZ + 42;
         // the arena, built where it would stand: in the Nether
         step((mc, p) -> {
@@ -213,7 +250,7 @@ public final class AutoShot {
     }
 
     /** Waits for the scene to start, then for it to end (or two minutes). */
-    private static void waitScene(String key) {
+    public static void waitScene(String key) {
         int[] since = {-1};
         step((mc, p) -> {
             if (since[0] < 0) since[0] = tick;
@@ -234,7 +271,7 @@ public final class AutoShot {
         int t = c.t();
         for (int i = 0; i < at.length; i++) {
             if (at[i] != t) continue;
-            String name = String.format("cine_%s_%02d_t%03d.png", c.key.replace("ignis_", ""), i, t);
+            String name = String.format("cine_%s_%02d_t%03d.png", c.key, i, t);
             if (!taken.add(name)) continue;
             Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), m -> {});
             var e = c.subject();

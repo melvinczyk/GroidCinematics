@@ -40,7 +40,8 @@ public final class CineHud {
         speaker = who;
         speakerColor = color;
         line = text;
-        lineUntil = gameTime() + ticks;
+        // left up a good while after it is said (until the next line replaces it): long lines need reading
+        lineUntil = gameTime() + ticks + 50;
     }
 
     public static boolean hasTitle() {
@@ -102,11 +103,22 @@ public final class CineHud {
         Component full = Component.empty().append(speaker == null ? Component.empty()
                         : speaker.copy().withStyle(st -> st.withColor(speakerColor).withBold(true)))
                 .append(speaker == null ? "" : "  ").append(line.copy().withStyle(st -> st.withColor(0xF2EDE4)));
-        var rows = font.split(full, w - 60);
-        int y = h - bar + Math.max(3, (bar - rows.size() * 10) / 2);
+        // large enough to read at a glance; fades in and out
+        float scale = Math.max(1F, Math.min(1.6F, (w - 40) / 420F));
+        var rows = font.split(full, (int) ((w - 60) / scale));
+        long left = lineUntil - gameTime();
+        float a = Mth.clamp(left / 12F, 0, 1);
+        int alpha = Math.max(8, (int) (a * 255));
+        float lineH = 11 * scale;
+        float y = h - Math.max(bar, rows.size() * lineH + 8) + Math.max(3, (Math.max(bar, rows.size() * lineH + 8) - rows.size() * lineH) / 2);
+        var pose = g.pose();
         for (FormattedCharSequence row : rows) {
-            g.drawString(font, row, (w - font.width(row)) / 2, y, 0xFFFFFF, true);
-            y += 10;
+            pose.pushPose();
+            pose.translate(w / 2F, y, 0);
+            pose.scale(scale, scale, 1);
+            g.drawString(font, row, -font.width(row) / 2, 0, (alpha << 24) | 0xFFFFFF, true);
+            pose.popPose();
+            y += lineH;
         }
     }
 

@@ -34,13 +34,15 @@ public final class CineSound {
     }
 
     /**
-     * A boss's line: {@code voice.<boss>.<line>}, spoken from {@code p} (heard well across an arena), subtitled in the
-     * letterbox under {@code who} for the line's length.
+     * A boss's line: {@code voice.<boss>.<line>}, heard at full volume wherever the camera is ({@code p} is where it is said:
+     * unused, kept for scripts), subtitled in the letterbox under {@code who}.
      */
     public static void line(String boss, String line, Vec3 p, Component who, int color) {
-        SoundEvent ev = SoundEvent.createVariableRangeEvent(GroidCinematics.id("voice." + boss + "." + line));
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(ev.getLocation(), SoundSource.VOICE, 4.0F, 1.0F, RANDOM,
-                false, 0, SoundInstance.Attenuation.LINEAR, p.x, p.y, p.z, false));
+        // in your head, full volume: a boss on his throne thirty blocks off must still be heard over everything
+        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
+                1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
+        var c = ClientScenes.ctx();
+        GroidCinematics.LOG.info("[cine] line {}.{} at scene tick {}", boss, line, c == null ? -1 : c.t());
         CineHud.say(who, color, Component.translatable("cine." + GroidCinematics.MOD_ID + "." + boss + "." + line),
                 VoiceBank.ticks(boss, line, 60) + 14);
     }

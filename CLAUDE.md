@@ -1,66 +1,205 @@
-# Groid Cinematics — boss cutscenes for the Groid Pack
+# Groid Cinematics — the Groid Pack's lore, told in boss cutscenes
 
-Forge 1.20.1 (47.4.10) mod, modid `groidcinematics`, package `com.groid.cinematics`. Version: `mod_version` in
-`gradle.properties`. Pack instance: `~/Documents/curseforge/minecraft/Instances/Groid Pack OG` (its own `CLAUDE.md`: **the
-server is production**; never push to it unattended). Clients need this mod: shipping it is a pack release.
+Forge 1.20.1 (47.4.10) mod, modid `groidcinematics`, package `com.groid.cinematics`. Repo
+https://github.com/melvinczyk/GroidCinematics (main branch: `master`). Version: `mod_version` in `gradle.properties`.
+Pack instance: `~/curseforge/minecraft/Instances/Groid Pack OG` (Windows) or `~/Documents/curseforge/...` (Mac); its own
+`CLAUDE.md` rules it: **the server is production**, never push to it unattended. Clients need this mod: shipping it is a
+pack release.
 
-Goal: extravagant, creative cutscenes for the pack's bosses, starting with every **Mythic (tier 5)** boss
-(`kubejs/server_scripts/boss_rewards.js`): Cataclysm's Ignis, Harbinger, Leviathan, Ender Guardian, Netherite Monstrosity,
-Ancient Remnant, Maledictus, Scylla; Azazel (both), the Obliterator, the Roaring Knight, the Immortal. Done: **Ignis**.
-Repeat fights always play the full scenes (user's choice). Bosses speak: a stock TTS stand-in until their cloned voices exist.
+Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
+bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
+story-critical ones. Done: **Ignis**, **Helvar**. Repeat fights always play the full scenes (user's choice), including after
+a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
+
+## Workflow (every task)
+1. Branch: `git fetch origin && git switch -c claude/<task> origin/master`. Commit small and often (Co-Authored-By line).
+2. Test in game (AutoShot, below) and look at the frames before calling anything done; the user often watches the dev
+   client live and gives feedback mid-run.
+3. **Always merge back into the main branch and release a build** when a task lands:
+   ```bash
+   ./gradlew build                                  # must pass first
+   # bump mod_version in gradle.properties (never reuse one), commit
+   git switch master && git pull --ff-only && git merge --no-ff claude/<task> && ./gradlew build && git push
+   git tag -a v<ver> -m "Groid Cinematics <ver>" && git push origin v<ver>
+   ```
+   then a GitHub release with `build/libs/groidcinematics-<ver>.jar` and a player-facing changelog. No `gh` on the Windows
+   box: use the REST API with `GH_TOKEN` from `printf 'protocol=https\nhost=github.com\n\n' | git credential fill`
+   (`POST /repos/melvinczyk/GroidCinematics/releases`, then upload the jar to its `upload_url`). Give the user the URL.
+4. Copying the jar into the pack instance's `mods/` is a pack change: ask first. Never push to the Groid server.
+5. Keep this file current and terse; the lore section is canon, the full bible is `lore/GROID_LORE_BIBLE.md` (a copy of the
+   pack's `lore/GROID_LORE_BIBLE.md`: re-copy when the pack's changes).
+
+## The lore (canon; condensed from the bible)
+**In one paragraph.** Before anything was built there were the **Titans**, each the living force of a domain, and the
+**Grown** (Papons and the veggie mobs), whose oldest form is the two **World Serpents**, Quetzalcóatl and Kukulcán: day and
+night, nourishment and hunger, life and death, turning the seasons and the cycle of life and death. Then the **Builders** (a
+Concord of numbered cities) rose, and **Azazel** taught them to condense the world's power into crystal (Apotheosis gems);
+with it they overpowered the Titans. One of their knights, **Helvar**, wanted more: he let Azazel corrupt him, learned to
+reanimate the dead, cheat death and make false life, breaking the cycle the Serpents turn. The Builders fell. Helvar's dead
+are in every crypt, his craft binds souls into scrolls (Summoner Scrolls), and he rules the Nether, having sealed its true
+king **Ignis**. Azazel split himself in two (mind: the Divine Chariot in the Nether Mansion; body: the True Azazel in the
+Overworld Maze, worshipped by Underzealots). In the End the **Obliterator** waits for its jailer, the Dragon, to die. One
+Papon has kept the oldest throne in the world warm for ten thousand years, waiting for the warrior in the prophecy; the
+player knocks on his door with a taco coupon.
+**Theme:** life is a cycle; hoarded power and cheated death make monsters. Azazel offers false power, Helvar false life, the
+Grown the cycle, Papon a chore.
+
+**Pillars.** Hidden in plain sight (the final guardians are the commonest mobs). The mechanics are the evidence (keep a
+mod's own explanation). Not a monolith (the Aether is its own world). Weight scales with tier. Not everything means
+something. Sincere with a wink (Papon is a joke boss played straight). Killing things has a cost.
+
+**Timeline.** The Beginning (Titans; the Grown and the Serpents; the oldest potatoes carve the Throne and the Prophecy) →
+the Builders (condensing; Titans overpowered; golems, Wards, weapons; the Cursed Pharaoh takes the desert) → the Betrayal
+(Helvar corrupted; the Paladin cursed; Maledictus sealed; the Builders fall; the Wards go dormant) → the Burning Quarrel
+(~10,000 years ago: Ignis led the Nether on the Overworld's Throne; Papon met him at the door; both scarred, Ignis broken;
+the Grown made the Ur-Ghast so it never happens again) → the Usurpation (Helvar takes the Nether, seals Ignis with the
+Monstrosity and his Sanctums; Scylla trades her soul to Helvar to seal the Leviathan) → the Present (the Champion arrives).
+
+**Factions.**
+- *The Grown*: Papons, veggie mobs, the Serpents, the Twilight (their nursery: its bosses regrow, its curses are their locks;
+  the Ur-Ghast is their Nether gatekeeper and no portal works until it dies; the Lich is a trespasser). The Throne is hidden
+  in the deep jungle: front door the Temple of Duality (guarded by the Fairkeepers, stone golems mimicking the Serpents),
+  back door the Taco Truck. Ordinary Papons never speak; their wisdom exists only in writing.
+- *Helvar's Undying*: the largest faction. Every undead (Wither Knights, Soul Skeletons, the Collapsed Kingdom, the
+  Graveyard's crypts, Majrusz's Undead Army and the Undead Version of Yourself). Victims: the Possessed Paladin (→ Orion),
+  the Corrupted Champion (Lich Prison), Maledictus (Frosted Prison; remembers only him), Ignis. Apprentice: the Corpse Warlock
+  (Bloody Altar), blending his craft with Azazel's cult. He holds Scylla's soul.
+- *Azazel*: the Teacher; the Cult (Manipulators, Gehinnom Guards, Believers, Preachers, the Head Altar); cursed the Chaos
+  Spawner; Helvar his willing student. Papon's Cortés: the god who arrives asking to be let in.
+- *Ignis and the Sanctums*: the Nether's true king; Jaden's Nether Expansion Sanctums are Helvar's factories for keeping him
+  sealed (Treacherous Candles; relighting one: "Rekindled Betrayal"; a Treacherous Flame is a remnant of his power).
+  Loyalists: the Hadean Enforcer (sealed by Helvar), the Ignited, Ashlord.
+- *The Sea*: Scylla, neutral guardian of the ocean, sealed the Leviathan with Helvar's help and paid with her soul; Captain
+  Cornelia heard the Leviathan, failed to take the Acropolis, ended in the Ice Maze.
+- *The End*: the Dragon jails the Obliterator (summoned by the Space Station's teleport machine; its hound the Annihilation
+  Pursuer); the Ender Guardian is the Builders' Ward there.
+- *Builder works*: three Great Wards (Ender Guardian, the Immortal, the Netherite Monstrosity "HOLD THE GATE"), dormant until
+  every Apex has fallen; mistakes (the Harbinger, a mechanical Wither; the Roaring Knight, banished to the Dark World; the
+  Grave Construct); golems; Simply Swords' uniques are their weapons. Cities: Kel-Ammar (granaries), Ostrel (sea gate), Varn
+  (forge city under the Soul Forge), the Third City, Hollowmere (whose dead lie in the Graveyard crypts). Names: Aldren, Coss,
+  Marit, Ivo of Varn, Teodra, the warden Hesk; Maledictus's real name is scratched out of every tablet.
+- Others with their own corner: the Cursed Pharaoh (worships the Ancient Remnant), the Raiders, the Piglins (the
+  Unbreakable), the Deep Ones, the Three Husks (Chesed, Geburah, Malkuth), the Aether (isolated, its own story).
+
+**Rules of the world.** Ranks Lesser/Greater/Elite/Apex/Mythic (T1-T5). The Lock: the Wards wake when every Apex has fallen
+(anyone's kill counts). The Echo: Helvar's craft re-forms the dead (respawning bosses); Twilight bosses regrow (20 min vs
+30); Cataclysm's bosses are sealed singletons. A trophy is a Deed-Mark (the Taco Coupon a Writ of Deeds). End Remastered's
+eyes are the Seal on the End (each carries an age's legend).
+
+**Voices (Part III).** Helvar: a clerk with a sword; few words, formal, never raises his voice, never jokes; the dead are
+"kept", the living "not yet entered", the Grown "the gardeners"; his sigil a closed eye over a key; blue candles, ledgers,
+keys, drums. Azazel (Chariot): many voices, commands ("Hold out your hands. Wider."); (True): the Cult mod's own speech.
+Ignis: proud, tired, speaks past the player, respects only Papon. Scylla: quiet. Maledictus: one word. Titans never speak.
+Storytelling rules: the world tells it, not a narrator; characters do not explain themselves (but the user asked Helvar's
+intro to explain plainly, and to name Azazel: villains who matter may give one real speech); silence is a tool; rarity
+makes weight; contradictions are allowed; use the mods' own words (their lines are canon); the Grown are never explained
+until Papon does it.
+
+**Open questions** (the user's to answer): which Serpent is which; the Wither's origin; "the Deep" in the Ice Maze; Realm
+Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
+
+## Notes found in the pack and its mods (verify before relying on them)
+- **Entity Respawner** (`global_packs/required_data/Boss Respawns.zip`): `keep_nbt: false` for every boss, so a re-formed
+  boss is a bare `EntityType.create` at its death spot (+1 up): no saved state, no `finalizeSpawn` (Helvar comes back with
+  his attribute default 250 HP and boss phase 0, i.e. no intro of his own). Any boss scene that keys off saved state must
+  handle this (Helvar's director puts him back on his dais at his configured health, waiting). Tag on re-formed entities:
+  `create-from-soul-entity`. Respawn 36000 ticks.
+- **Block Factory's Bosses** (Helvar): his own intro fires at 16 blocks (box 32x16x32 round y+8) when boss phase is -1; states
+  are a private `state`/`timer` in `AbstractBossEntity` (driven by reflection here); fake death → resurrect needs a player
+  within 20 blocks; `DATA_CINEMATIC` makes him unhurtable and always rendered; its cinematic camera is a GeckoLib bone driven
+  by `cinematic_*` instruction keyframes (stop it with `BossesRiseClientCinematicCamera.stopCinematicCamera()`); its
+  animations use **pre/post keyframes** (instant switches) and a matrix-blending processor; his rig carries props (a second
+  sword, a dagger, a skeleton puppet) hidden by scale. Voice files `sounds/knight/{intro,resurrection,death,attack_voiceline}`
+  are his only voiced lines ("The ill remains...", "O souls, become my flames once more...", "It's time for you to turn to
+  ash."): the clone's reference.
+- **Underworld Arena**: jigsaw from `underworld_arena_1` (start y 31); Helvar on the aisle facing the door ~42 blocks away;
+  his throne high in the apse ~20 blocks behind him (his BFB waiting pose sits on it); hall ~27 wide, pillars every 8, bone
+  piles before the throne; its candles generate **unlit**. Natural arenas can spawn near each other in the Nether.
+- The mods folder had two copies of Jaden's Nether Expansion (`-groid1` .bak and `-groid5`): make sure only one is live.
+- Cataclysm: Ignis's summon path and phases (see Ignis below). The Burning Arena: 8 templates.
+- Lore bible facts marked ✔ came from the mods' own text (Temple of Duality only in jungle-temple biomes; True Azazel in the
+  Cult's `maze` at Y -45..-10; the Obliterator via the Space Station teleport machine; the Graveyard's Corrupted Champion
+  "escapes its prison").
 
 ## How a scene works (Papon's cutscene method, generalised)
 - **Server** (`scene/SceneManager`, `ActiveScene`): a boss director starts a scene (key, anchor, front yaw, length, ticker,
   onEnd). Everyone within `range` (64) gets one `CineNetwork.Start`; late arrivals get it with the original start time.
   Viewers take no damage. `Subject` names the boss once he exists. onEnd always runs (server stop included).
-- **Client** (`client/ClientScenes` + a `CineScript` per key): everything is computed from the scene clock
-  (`level gameTime - start`): `shot()` per tick (Marker camera, `CineCamera`: cuts, easing, wall avoidance), `tick(c, t)` cues
-  for every tick (caught up after lag), `render()` world fx after particles, `hud()`, `fog()`, `showSelf()`.
-- Screen fx `CineFx` (shake, flash, fade, tint, vignette, blur), `CineHud` (letterbox, subtitles, Souls-style title cards),
-  `CineSound` (positional/flat sounds, voice lines with subtitles), `fx/Draw` + `CineRenderTypes` (additive, no depth write),
-  `fx/Ember` (sprite particles: drift/spiral/converge, any particle-atlas sprite).
-- `CineClientEvents`: player frozen, HUD/hand hidden, clicks cancelled (Papon's self-attack kick), fov/roll, fog.
+- **Client** (`client/ClientScenes` + a `CineScript` per key): everything from the scene clock: `shot()` per tick (Marker
+  camera `CineCamera`: cuts, easing, wall avoidance), `tick(c, t)` cues (caught up after lag), `render()` world fx after
+  particles, `hud()`, `fog()`, `showSelf()`.
+- `CineFx` (shake, flash, fade, tint, vignette, blur), `CineHud` (letterbox, large subtitles held 2.5 s past the line,
+  Souls-style title cards), `CineSound` (sounds; voice lines full-volume non-positional with subtitles), `fx/Draw` +
+  `CineRenderTypes` (additive, no depth write), `fx/Ember` (sprite particles), `fx/Ghost` (any entity drawn as light).
+- `CineClientEvents`: player frozen, HUD/hand/nametags hidden, clicks cancelled (Papon's self-attack kick), fov/roll, fog,
+  **no music during any scene**.
 - `CullingCompat.protect(type)`: Entity Culling + Sodium Extras whitelists for filmed bosses.
-- Boss mods are **optional**: compat lives in `com.groid.cinematics.<mod>`, loaded only with the mod (mods.toml
-  `mandatory=false`, `ordering=AFTER`). Compile against pack jars copied into `libs/` (gitignored) as `<name>-<ver>.jar`.
+- Boss mods are **optional**: compat in `com.groid.cinematics.<mod>`, loaded only with the mod (mods.toml `mandatory=false`,
+  `ordering=AFTER`). Compile against pack jars copied into `libs/` (gitignored) as `<name>-<ver>.jar` (cataclysm,
+  lionfishapi, curios, block_factorys_bosses, geckolib).
 
 ## Ignis (`cataclysm/ignis`)
-- `IgnisBeats`: all four scenes' beats from line lengths (`voice/ignis.json`), shared by server and client.
-- `IgnisDirector` (server): **Rekindling** on Burning Ashes into an Altar of Fire (right-click → checked next tick). The
-  altar's public `summoningticks` is capped (`holdAltar`) so Cataclysm itself summons him on our `ignite` beat (both sides
-  hold it; the client BE breaks blocks too). He is held (NoAI, invulnerable, no gravity, faced to the summoner, lowered onto
-  the altar); target set at the title (Cataclysm starts his theme). **Soulfire**/**No Quarter**: his own PHASE_2/PHASE_3
-  starting, animation tick held at 20 until `release`. **Extinguished Fire**: death clock held (`REMOVED_AT - FADE`).
-  Holds are written on him (`GroidCineHeld`) and undone at scene end or his next load; done flags `GroidCineDone`.
-- Client: `IgnisCineRenderer` replaces Cataclysm's (registered in an enqueued client setup, after Cataclysm's direct
-  `EntityRenderers.register`), with `IgnisPoseModel` (bones by reflection on Ignis_Model's private fields; scene poses added
-  after his own animation; tint) and `IgnisCineLayer` (white-hot pass, eye/heart flares, shield glow, bone positions caught
-  into `IgnisStage` via the AFTER_SKY view matrix). Scripts implement `IgnisStage.Acting`.
-- Rig (Ignis_Model, front = −Z, Y down): rot X > 0 tips forward/down; arms X < 0 swing forward/up; the sword runs along −Z
-  of the fist (forward when the arm hangs). Bones: root, upperbody, head, right_arm_joint→right_arm→right_hand→right_fist→
-  sword(blade at −49), left_arm_joint→left_arm→left_hand→left_big_guantlet→shield_root→shield.
-- Burning Arena: 8 templates (`burning_arena1-8`, offsets in `AutoShot.PIECES`), ~85 square, round bowl, altar at
-  +42 +44 +42, floor top one below the altar's base, four roads (a blackstone cross) to four gates ~36 out.
+- `IgnisBeats`: four scenes' beats from line lengths (`voice/ignis.json`). `IgnisDirector`: **Rekindling** (Burning Ashes on
+  an Altar of Fire; the altar's `summoningticks` capped so Cataclysm summons him on our beat; held, lowered onto the altar),
+  **Soulfire**/**No Quarter** (his PHASE_2/PHASE_3 held at tick 20), **Extinguished Fire** (death clock held). Holds written on
+  him (`GroidCineHeld`), done flags `GroidCineDone`.
+- Client: `IgnisCineRenderer` replaces Cataclysm's (enqueued client setup), `IgnisPoseModel` (bones by reflection), 
+  `IgnisCineLayer` (white-hot pass, flares, bone positions into `IgnisStage`). Rig: front −Z, Y down; rot X > 0 tips forward.
+- Burning Arena: templates `burning_arena1-8` (`AutoShot.PIECES`), altar at +42 +44 +42.
+
+## Helvar (`bfb/helvar`)
+- **The Ledger** (`HelvarBeats.Intro`): seated on his throne (BFB `intro_animation` held at 0) he harvests a farmer's soul
+  into his ledger, counts names players know (Orion, the Lich Prison's Champion, Scylla), then tells it plainly: who he is,
+  his teacher Azazel (red eyes over his throne), his gift, Ignis on a throne risen from the hall floor in chains, the
+  Monstrosity (HOLD THE GATE → HOLD THE KING), his kingdom (48 spectral knights and skeletons in ranks). Then BFB's own intro
+  plays **whole, with its own camera** (bone `camera`, `HelvarStage.bfbCamera`): the skeleton walks in ("Another one."), the
+  thrown sword, the leap, the rise, the blade levelled ("...and be entered with the rest."), title; its last second blends
+  into `animation.idle1` (no snap at hand-off). The user liked BFB's original choreography: keep it whole.
+- **Not Yet** (fake death: his collapse, souls pour in, a soul-fire column, the white burst into his second form) and
+  **Entered** (death: candles out toward the door, "Master Azazel... you swore the door would hold.", Azazel: "Rise.", he
+  sinks into the floor as souls). `HelvarDirector`: starts at 24 blocks (BFB's at 16; if it wins we take over); parks his
+  private `state`/`timer` by reflection; phase 0 at the title; fall: `fake_dead` held, then made phase 2 by hand; death: `dead`
+  timer held to our release. Re-formed Helvar put back on his dais (`HelvarThrones`), configured health, phase -1.
+- Client: `HelvarRenderer` (subclass of BFB's, registered LOWEST) → `HelvarModel` applies a `HelvarAnims.Frame` (our seekable
+  sampler of BFB's clips and ours; pre/post keys are steps; `HelvarAnims.HIDDEN` props default to scale 0). Poses/gestures:
+  `tools/gen_helvar_anims.py` → `animations/helvar_cine.json` (degrees from his upright rest; GeckoLib negates X/Y); preview
+  `python tools/bb_helvar.py sheet out.png helvar.regal:0` (Blockbench MCP on :3000; BFB's intro clip will not preview there).
+  Rig: arm X > 0 raises forward; arm_R Z sweeps across; sword X > 0 tips the blade down; chest/head X bow forward.
+- Props (`HelvarFx`): ledger (world-space text), the Fire King's throne (block models rising), seal, `Candles` (lit on the
+  beats, left lit), spectres (keep alpha ~0.02-0.13: overlap adds up to white), `HelvarAura` (eye flare, wisps, a soul-fire
+  crown once risen) in every fight. BFB's cinematic camera and voiced cinematic sounds are suppressed (`BfbClient`).
+- Tests: `-Pautoshot=helvar|helvarintro|helvarfall|helvardeath|helvarscout|helvarvideo` builds a fresh superflat world
+  `helvar_flat` (delete `run/saves/helvar_flat` first), kills every entity, places one arena at 2000 31 2000, films;
+  `-Pcinedebug` logs his sword bones. `/groidcine helvar intro|fall|death|wait`.
 
 ## Voice
-`python3.11 tools/gen_voice.py [boss [line]]`: macOS `say` (Daniel) → pitched down, octave layer, saturation, crackle,
-stone-hall reverb → `sounds/voice/<boss>/<line>.ogg`, `sounds.json`, lang subtitles, `voice/<boss>.json` (ticks + loudness
-digits per tick). Lines in `LINES`; the scenes re-time themselves from the bank. Cloned voices later replace the engine.
-Generated JSON: never hand-edit; titles/names in `lang/en_us.json` are hand-kept (gen_voice merges).
+- **Clone** (Helvar): `tools/.cache/venv/Scripts/python tools/gen_voice.py helvar [line] [--redo a,b] [--more a,b] [--build]
+  [--lang]`. Takes on **Modal** by default (`tools/voice_modal.py`, Papon's app and model volume, profile melvinczyk: one
+  container per line, a few minutes); `GROIDCINE_LOCAL=1` uses `tools/voice_clone.py` on the RTX 2080 (fp16, batch 4 fits
+  8 GB, Whisper in a CPU process pool; ~10x slower). Reference: his BFB lines, music stripped by demucs (`USE`). Pick: not
+  cut off, said right (Whisper), his voice (speaker similarity), "!" penalised (he never shouts); `PICKED` pins takes.
+  Moods `DIRECTION`/`MOOD`, `SPOKEN`, `CHORUS` (Azazel's many voices). Mastered to -11 LUFS. Lang/sounds written first.
+  Venv: `py -3.12 -m venv tools/.cache/venv` + torch cu128, qwen-tts, demucs, faster-whisper, librosa, soundfile,
+  pyloudnorm, modal.
+- **say** (Ignis, macOS only): `python3.11 tools/gen_voice.py ignis [line]`.
+- Output: `sounds/voice/<boss>/<line>.ogg`, `sounds.json`, lang subtitles, `voice/<boss>.json` (ticks + loudness per tick);
+  scenes re-time themselves from it. Generated JSON: never hand-edit; titles/names in `lang/en_us.json` are hand-kept.
 
 ## Build, test
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # Windows: "/c/Program Files/Eclipse Adoptium/jdk-17.0.17.10-hotspot"
 ./gradlew compileJava
-./gradlew runClient -Pautoshot=ignis     # or intro|soulfire|berserk|death: run/screenshots/cine_*.png, then quits
+./gradlew runClient -Pautoshot=helvar    # or ignis|intro|soulfire|berserk|death: run/screenshots/cine_*.png, then quits
 ./gradlew build                          # build/libs/groidcinematics-<ver>.jar
+python tools/make_preview.py helvar_intro out.mp4   # frames from -Pautoshot=helvarvideo + the logged voice cues
 ```
-AutoShot makes/opens world `cine_shots`, builds the arena in the Nether at 0 40 0, plays the scenes, logs `[autoshot]`.
-`run/options.txt`: muted, no pause on focus loss, no accessibility onboarding. In game: `/groidcine ignis
-intro|soulfire|berserk|death`, `/groidcine list|stop`. Config `groidcinematics-common.toml`: `enabled`, `range`, `ignis`.
-Textures: `python3.11 tools/gen_fx.py`.
+`run/options.txt`: muted, no pause on focus loss. Config `groidcinematics-common.toml`: `enabled`, `range`, `ignis`,
+`helvar`. Never `compileJava` while a dev client is starting. Kill only the dev client's java by PID (other java may be the
+user's). Textures: `python tools/gen_fx.py`.
 
 ## Rules
+- Branch, then **always merge back into `master` and release a build** (tagged, GitHub release with the jar).
 - Bump `mod_version` on every jar; never ship two jars with one version.
-- Never push anything to the Groid server from here.
+- Never push anything to the Groid server from here; installing into the pack instance needs the user's yes.
+- The lore here is canon; new lore goes in the pack's bible too (and re-copy it to `lore/`).
 - Keep this file current and terse.
