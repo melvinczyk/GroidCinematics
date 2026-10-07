@@ -8,7 +8,7 @@ pack release.
 
 Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
 bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
-story-critical ones. Done: **Ignis**, **Helvar**. Repeat fights always play the full scenes (user's choice), including after
+story-critical ones. Done: **Ignis**, **Helvar**, **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
 a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
 
 ## Workflow (every task)
@@ -146,6 +146,22 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - Client: `IgnisCineRenderer` replaces Cataclysm's (enqueued client setup), `IgnisPoseModel` (bones by reflection), 
   `IgnisCineLayer` (white-hot pass, flares, bone positions into `IgnisStage`). Rig: front −Z, Y down; rot X > 0 tips forward.
 - Burning Arena: templates `burning_arena1-8` (`AutoShot.PIECES`), altar at +42 +44 +42.
+- `IgnisShackles` (Rekindling): Helvar's seal: 12 blue candles snuffed through the dark, a blue floor sigil that breaks at the
+  ignition, 8 spectral chains from the ring to Ignis snapping in pairs (`snap()`, eyes..raise), geysers at ignite/raise/slam,
+  a crown of fire from the raise.
+
+## Netherite Monstrosity (`cataclysm/monstrosity`)
+- **The Charter** (`MonstrosityBeats.Charter`, wordless but for Helvar's order): its first waking (attack state 2, AWAKE) is
+  held by `MonstrosityDirector` (no AI, unhurt, `attackTicks` reset each tick; client restarts `awakeAnimationState` each tick)
+  while the scene plays: rune circle drawing itself, crane round the machine, HOLD THE GATE in the air (enchanting-table
+  alphabet resolving to letters), Ignis straining (fire cracks, geysers), Helvar's blue overwrite HOLD THE KING, circle spun up
+  with lightning, the eye, **Helvar: "Rise, Ward of the Nether. Do your duty, and protect the gate."** (`helvar.ward_rise`),
+  then its own AWAKE (the roar) with shock rings, title NETHERITE MONSTROSITY / Warden of the Nether. Release time = voice length.
+- Its model is huge and hunched (hitbox 3 x 5.75, model ~8 wide): camera distances 10+. Client part positions (`headPart`) are
+  0,0,0: the eye is placed by hand at `base + height/2 + front*1.6`.
+- Test: `-Pautoshot=monstrosity` (blackstone floor at 2000 100 2000; kills stray item drops first: a killed Monstrosity drops
+  glowing loot that shows as outlined shapes), `/groidcine monstrosity wake|death`. Config `monstrosity`.
+- Not yet: its berserk (PHASE) and death scenes.
 
 ## Helvar (`bfb/helvar`)
 - **The Ledger** (`HelvarBeats.Intro`): seated on his throne (BFB `intro_animation` held at 0) he harvests a farmer's soul
@@ -181,6 +197,7 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   Moods `DIRECTION`/`MOOD`, `SPOKEN`, `CHORUS` (Azazel's many voices). Mastered to -11 LUFS. Lang/sounds written first.
   Venv: `py -3.12 -m venv tools/.cache/venv` + torch cu128, qwen-tts, demucs, faster-whisper, librosa, soundfile,
   pyloudnorm, modal.
+- Windows: run gen_voice with `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` (Modal prints a check mark; cp1252 crashes it).
 - **say** (Ignis, macOS only): `python3.11 tools/gen_voice.py ignis [line]`.
 - Output: `sounds/voice/<boss>/<line>.ogg`, `sounds.json`, lang subtitles, `voice/<boss>.json` (ticks + loudness per tick);
   scenes re-time themselves from it. Generated JSON: never hand-edit; titles/names in `lang/en_us.json` are hand-kept.

@@ -163,7 +163,7 @@ final class IgnisShackles {
                 p = p.add((tr.nextFloat() - 0.5) * tremble, (tr.nextFloat() - 0.5) * tremble, (tr.nextFloat() - 0.5) * tremble);
                 boolean bright = j % 2 == 0;
                 int col = Draw.argb(alpha * (bright ? 0.9F : 0.45F), 0.6F, 0.8F, 1F);
-                Draw.strip(vc, ps, cam, prev, p, bright ? 0.13 : 0.08, col, col);
+                Draw.strip(vc, ps, cam, prev, p, bright ? 0.24 : 0.14, col, col);
                 prev = p;
             }
             // the strain in the chain: a bright bead running along it as it takes the load
@@ -171,7 +171,7 @@ final class IgnisShackles {
                 float u = (time * 0.07F + i * 0.31F) % 1F;
                 Vec3 q0 = from.lerp(to, u), q1 = from.lerp(to, Math.min(1F, u + 0.05F));
                 int hot = Draw.argb(alpha, 1F, 1F, 1F);
-                Draw.strip(vc, ps, cam, q0, q1, 0.2, hot, hot);
+                Draw.strip(vc, ps, cam, q0, q1, 0.34, hot, hot);
             }
         }
         buffers.endBatch(CineRenderTypes.glow());
