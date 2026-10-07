@@ -221,6 +221,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         RandomSource rnd = c.random(t);
         Ignis_Entity ignis = c.subject() instanceof Ignis_Entity i ? i : null;
         if (veins == null) veins = IgnisFx.veins(c);
+        IgnisShackles.tick(c, t, b, rnd, ignis);
         // the altar's own countdown, held to the same beat as on the server
         if (t <= b.ignite && mc.level.getBlockEntity(BlockPos.containing(a)) instanceof AltarOfFire_Block_Entity alt && alt.summoningthis) {
             alt.summoningticks = Math.min(alt.summoningticks, IgnisDirector.holdAltar(b, t));
@@ -392,6 +393,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         Ignis_Entity ignis = c.subject() instanceof Ignis_Entity i ? i : null;
         Vec3 at = ignis != null ? IgnisStage.shieldOr(ignis) : a;
         IgnisFx.drawShockwave(new Vec3(at.x, a.y, at.z), time - b.slam, 34, 34, 0, ps, buffers, cam);
+        IgnisShackles.render(c, ps, buffers, cam, time, b, ignis);
     }
 
     @Override
