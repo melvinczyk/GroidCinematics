@@ -1,0 +1,227 @@
+package com.groid.cinematics.bfb.helvar.client;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.bfb.helvar.HelvarBeats;
+import com.groid.cinematics.client.dev.AutoShot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Dev: AutoShot's Helvar modes. The Underworld Arena is generated whole in the test world's Nether (at {@link #X} {@link #Z},
+ * once), Helvar found on his dais, and the scenes filmed.
+ * <ul>
+ * <li>{@code helvarscout}: the hall from fixed points, then Block Factory's own intro (what we replace), a frame a second.</li>
+ * </ul>
+ */
+public final class HelvarShots {
+    static final int X = 2000, Z = 2000;
+    private static final ResourceKey<Level> NETHER = Level.OVERWORLD;
+    /** Found on the server: his feet and facing, the arena door. */
+    static Vec3 at;
+    static float yaw;
+    static final List<BlockPos> DOORS = new ArrayList<>();
+
+    private HelvarShots() {}
+
+    public static void plan() {
+        String mode = AutoShot.mode();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " 110 " + Z);
+            return true;
+        });
+        AutoShot.wait(120);
+        // every Helvar (and anything else) gone, then one arena placed clean
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "kill @e[type=block_factorys_bosses:underworld_knight]");
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            // the whole structure's chunks must be loaded for /place (it reaches ~170 blocks from its start)
+            for (int dx : new int[]{-192, 0}) for (int dz : new int[]{-192, 0}) {
+                AutoShot.cmd(p, String.format("execute in minecraft:overworld run forceload add %d %d %d %d", X + dx, Z + dz, X + dx + 191, Z + dz + 191));
+            }
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena " + X + " 31 " + Z);
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:overworld run forceload remove all");
+            ServerLevel nether = p.getServer().getLevel(NETHER);
+            p.getServer().execute(() -> {
+                List<UnderworldKnightEntity> found = nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300));
+                for (UnderworldKnightEntity h : found) {
+                    at = h.position();
+                    yaw = h.getYRot();
+                    GroidCinematics.LOG.info("[autoshot] Helvar at {} yaw {} phase {} state {} home {} facing {}", at, yaw, h.getBossPhase(),
+                            h.getState().name(), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME_FACING));
+                }
+                var door = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("block_factorys_bosses", "underworld_arena_door"));
+                BlockPos c = at == null ? new BlockPos(X, 40, Z) : BlockPos.containing(at);
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-80, -20, -80), c.offset(80, 40, 80))) {
+                    if (nether.getBlockState(q).is(door)) DOORS.add(q.immutable());
+                }
+                GroidCinematics.LOG.info("[autoshot] {} door blocks, first {} last {}", DOORS.size(), DOORS.isEmpty() ? "-" : DOORS.get(0), DOORS.isEmpty() ? "-" : DOORS.get(DOORS.size() - 1));
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        // back on his dais (a test fight may have left him anywhere), then found again
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld positioned %.1f %.1f %.1f run groidcine helvar wait", at.x, at.y, at.z));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            ServerLevel nether = p.getServer().getLevel(NETHER);
+            p.getServer().execute(() -> {
+                for (UnderworldKnightEntity h : nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300))) {
+                    at = h.position();
+                    yaw = com.groid.cinematics.bfb.helvar.HelvarDirector.frontYawOf(h);
+                    GroidCinematics.LOG.info("[autoshot] Helvar home {} facing {}", at, yaw);
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(4);
+        if (mode.equals("helvarscout")) {
+            scout();
+            return;
+        }
+        boolean video = mode.equals("helvarvideo");
+        boolean all = mode.equals("helvar") || video;
+        // stood well down the aisle, in survival, unhurt; Helvar waiting
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            Vec3 stand = at.add(front().scale(34));
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+            return true;
+        });
+        AutoShot.wait(60);
+        if (all || mode.equals("helvarintro")) {
+            HelvarBeats.Intro b = new HelvarBeats.Intro();
+            AutoShot.shots(HelvarBeats.INTRO, video ? every(b.end) : new int[]{6, 40, b.hold + 10, b.farmer + 40, b.pull + 20, b.entered + 10,
+                    b.orion + 20, b.scylla + 40, b.you + 20, b.iam + 40, b.azazel + 60, b.gift + 40, b.ignis + 60, b.warden + 50, b.kingdom + 30,
+                    b.walkin + 60, b.walkin + 150, b.throwT - 4, b.throwT + 4, b.land - 6, b.land + 20, b.walkin + 260, b.walkin + 300,
+                    b.throne + 10, b.levelled - 2, b.levelled + 6, b.title + 30, b.title + 80});
+            // walk in: he wakes at 24 blocks
+            AutoShot.step((mc, p) -> {
+                Vec3 stand = at.add(front().scale(20));
+                AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+                return true;
+            });
+            AutoShot.waitScene(HelvarBeats.INTRO);
+            // the handoff to the fight: what he does the moment the scene lets him go
+            for (int i = 0; i < 12; i++) {
+                int k = i;
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, String.format("cine_helvar_after_%02d.png", k));
+                    return true;
+                });
+                AutoShot.wait(4);
+            }
+            AutoShot.wait(30);
+        }
+        if (all || mode.equals("helvarfall")) {
+            HelvarBeats.Fall b = new HelvarBeats.Fall();
+            AutoShot.shots(HelvarBeats.FALL, video ? every(b.end) : new int[]{10, b.silence + 20, b.notyet + 10, b.pull + 20, b.souls + 10,
+                    b.souls + 50, b.rise + 2, b.rise + 20, b.stand + 20, b.title + 20});
+            AutoShot.step((mc, p) -> {
+                if (at == null) return true;
+                Vec3 stand = at.add(front().scale(12));
+                AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+                AutoShot.cmd(p, "groidcine helvar fall");
+                return true;
+            });
+            AutoShot.waitScene(HelvarBeats.FALL);
+            AutoShot.wait(60);
+        }
+        if (all || mode.equals("helvardeath")) {
+            HelvarBeats.Death b = new HelvarBeats.Death();
+            AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, 50, b.felt + 10, b.teacher + 20, b.dark + 20, b.rise + 10,
+                    b.answer + 10, b.sink + 20, b.title + 10, b.title + 40});
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groidcine helvar death");
+                return true;
+            });
+            AutoShot.waitScene(HelvarBeats.DEATH);
+            AutoShot.wait(40);
+        }
+    }
+
+    /** Every other tick (video frames at 10 a second). */
+    private static int[] every(int end) {
+        int[] t = new int[end / 2 + 1];
+        for (int i = 0; i < t.length; i++) t[i] = i * 2;
+        return t;
+    }
+
+    private static Vec3 front() {
+        return Vec3.directionFromRotation(0, yaw);
+    }
+
+    /** A still from {@code eye(f, r)} looking at {@code look(f, r)} ({@code f} his front, {@code r} his right), positions worked out once he is found. */
+    private static void view(String name, java.util.function.BiFunction<Vec3, Vec3, Vec3[]> where) {
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            Vec3 f = front(), r = new Vec3(-f.z, 0, f.x);
+            Vec3[] e = where.apply(f, r);
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", e[0].x, e[0].y - 1.62, e[0].z, e[1].x, e[1].y, e[1].z));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            if (at != null) AutoShot.grab(mc, "cine_helvar_" + name + ".png");
+            return true;
+        });
+    }
+
+    private static void scout() {
+        view("scout_front30", (f, r) -> new Vec3[]{at.add(f.scale(30)).add(0, 4, 0), at.add(0, 5, 0)});
+        view("scout_high20", (f, r) -> new Vec3[]{at.add(f.scale(18)).add(0, 17.5, 0), at.add(0, 3, 0)});
+        view("scout_side", (f, r) -> new Vec3[]{at.add(f.scale(6)).add(r.scale(17)).add(0, 17.5, 0), at.add(0, 3, 0)});
+        view("scout_over", (f, r) -> new Vec3[]{at.add(f.scale(4)).add(0, 17.5, 0), at.add(f.scale(1.5))});
+        view("scout_hall", (f, r) -> new Vec3[]{at.add(f.scale(60)).add(0, 12, 0), at.add(0, 4, 0)});
+        view("scout_back", (f, r) -> new Vec3[]{at.add(f.scale(-3)).add(0, 17.5, 0), at.add(f.scale(40))});
+        view("scout_door", (f, r) -> new Vec3[]{at.add(f.scale(85)).add(0, 4, 0), at.add(f.scale(100)).add(0, 4, 0)});
+        // Block Factory's own intro: walk in, a frame a second
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            Vec3 stand = at.add(front().scale(13));
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+            return true;
+        });
+        for (int i = 0; i < 21; i++) {
+            int k = i;
+            AutoShot.wait(20);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, String.format("cine_helvar_bfb_%02d.png", k));
+                return true;
+            });
+        }
+    }
+}

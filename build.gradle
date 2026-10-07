@@ -29,6 +29,8 @@ minecraft {
             // (run/screenshots/cine_*.png), then quit
             if (project.hasProperty('autoshot')) {
                 property 'groidcine.autoshot', (project.property('autoshot') ?: 'ignis').toString()
+                if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
+                args '--width', (project.findProperty('autoshotW') ?: '1600').toString(), '--height', (project.findProperty('autoshotH') ?: '900').toString()
             }
         }
         server { args '--nogui' }
@@ -45,6 +47,9 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("local:cataclysm:${cataclysm_version}")
     implementation fg.deobf("local:lionfishapi:${lionfish_version}")
+    // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
+    implementation fg.deobf("local:block_factorys_bosses:${bfb_version}")
+    implementation fg.deobf("local:geckolib:${geckolib_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
 }

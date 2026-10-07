@@ -34,6 +34,7 @@ public final class CineClientEvents {
         if (mc.isPaused()) return;
         CullingCompat.tick();
         ClientScenes.tick();
+        if (ClientScenes.running()) silenceMusic(mc);
         CineCamera.tick();
         CineFx.tick();
     }
@@ -47,6 +48,20 @@ public final class CineClientEvents {
         p.setDeltaMovement(0, p.getAbilities().flying ? 0 : Math.min(0, v.y), 0);
         p.setSprinting(false);
         if (p.isFallFlying()) p.stopFallFlying();
+    }
+
+    /** No music under a scene (the world's, a record, a boss mod's theme): the scene is scored by its own sounds. */
+    private static void silenceMusic(Minecraft mc) {
+        mc.getMusicManager().stopPlaying();
+        mc.getSoundManager().stop(null, net.minecraft.sounds.SoundSource.MUSIC);
+        mc.getSoundManager().stop(null, net.minecraft.sounds.SoundSource.RECORDS);
+    }
+
+    @SubscribeEvent
+    public static void onPlaySound(net.minecraftforge.client.event.sound.PlaySoundEvent event) {
+        var s = event.getSound();
+        if (s == null || !ClientScenes.running()) return;
+        if (s.getSource() == net.minecraft.sounds.SoundSource.MUSIC || s.getSource() == net.minecraft.sounds.SoundSource.RECORDS) event.setSound(null);
     }
 
     @SubscribeEvent
@@ -145,6 +160,12 @@ public final class CineClientEvents {
         CineScript s = ClientScenes.script();
         if (c != null && s != null && s.showSelf(c)) return;
         event.setCanceled(true);
+    }
+
+    /** No name over anyone's head in a shot (your own floats in front of the camera when it stands behind you). */
+    @SubscribeEvent
+    public static void onNameTag(net.minecraftforge.client.event.RenderNameTagEvent event) {
+        if (CineCamera.isActive()) event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
     }
 
     /** No on-fire or in-wall overlay over a shot: the camera is not in your eyes. */

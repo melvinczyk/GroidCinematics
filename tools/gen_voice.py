@@ -10,18 +10,24 @@ The scenes lay their beats out from voice/<boss>.json (server and client alike),
 everything after it: build, then the scene is in step with the new take.
 
 Engines
-  say    (now) a stock macOS voice, pitched and treated per boss. A stand-in: Ignis's own cloned voice
-         replaces it once there is a reference recording of him.
-  clone  (later) a cloned voice from a reference, through Papon's Modal pipeline; not wired yet.
+  say    a stock macOS voice, pitched and treated per boss (Ignis, until there is a recording of him to clone). Off macOS
+         these lines are left as built (only their subtitles and sound events are refreshed).
+  clone  the boss's own voice, cloned on this machine's GPU (tools/voice_clone.py: Qwen3-TTS Base, Whisper, the reference
+         lifted out of his mod's own lines by demucs). Each line is directed (its mood: DIRECTION), TAKES takes are made,
+         the best is picked (said right, in his voice, not cut off: pick_take), then treated and built. Takes are cached in
+         tools/.cache/voice/<boss>/: a line is only taken again when its text or direction changes, or with --redo.
 
-  python3.11 tools/gen_voice.py                 every line
-  python3.11 tools/gen_voice.py ignis           one boss
-  python3.11 tools/gen_voice.py ignis intro_age one line
-Needs macOS `say`, ffmpeg, numpy, soundfile, librosa, scipy.
+  python3.11 tools/gen_voice.py ignis [line]                             say (macOS)
+  tools/.cache/venv/Scripts/python tools/gen_voice.py helvar [line]      clone (Windows + CUDA)
+  tools/.cache/venv/Scripts/python tools/gen_voice.py helvar --redo a,b  new takes for these lines
+  tools/.cache/venv/Scripts/python tools/gen_voice.py helvar --more a,b  more takes for these lines (new seeds)
+  tools/.cache/venv/Scripts/python tools/gen_voice.py helvar --build     rebuild from the cached takes (no GPU)
+Needs ffmpeg, numpy, soundfile, librosa, scipy (+ macOS `say` for say; the venv for clone).
 """
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +38,7 @@ import soundfile
 from scipy import signal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
 SR = 44100
 
@@ -54,13 +61,86 @@ LINES = {
         'death_quiet': 'The fire... at last... grows quiet.',
         'death_thanks': 'Thank you.',
     },
+    # Helvar, the Underworld Knight (lore: lore/GROID_LORE_BIBLE.md in the pack, PART III: "a clerk with a sword"). Grave,
+    # formal, never raises his voice; the dead are "kept", the living "not yet entered", the Grown "the gardeners", Azazel
+    # "my teacher". Every sentence a statement of fact.
+    'helvar': {
+        # The Ledger (the intro). On his throne, a captive soul in his hand, his ledger open: counting his dead
+        'hold': 'Hold still.',
+        'farmer': 'A farmer of the river village. My army took his village three nights ago.',
+        'entered': 'Entered.',
+        'orion': 'Orion, the Paladin. Mine.',
+        'champion': 'The Champion of the Lich Prison. Mine.',
+        'scylla': 'Scylla of the sea. She sold me her soul to keep the Leviathan asleep. Mine.',
+        # a challenger's corpse walks in: the thrown sword
+        'another': 'Another one.',
+        # down from the throne, walking at you
+        'you': 'And you. You are not in my ledger. Yet.',
+        'iam': 'I am Helvar. I was a knight of the Builders, the great cities that ruled this world long before you.',
+        'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
+        'gift': 'To me, he gave a greater gift. I can hold a soul inside its body... and never let it leave.',
+        'ignis': 'With it, I took the Nether. Its king, Ignis, crawled home broken from his war on your world... and I put him in chains.',
+        'warden': "The cities' own Netherite warden guards his cage. My candles keep him asleep.",
+        'kingdom': 'This is my kingdom now. Every soul that dies in it... comes to me.',
+        # the sword in your face
+        'throne': 'You want my throne? Then take it...',
+        'rest': '...and be entered with the rest.',
+        # Not Yet (his first life ends)
+        'notyet': 'Not yet.',
+        'souls': 'O souls... become my flames once more.',
+        'nothing': 'I told you. Nothing that comes to me ever leaves.',
+        # Entered (his death)
+        'felt': 'So. This is what they felt.',
+        'master': 'Master Azazel... you swore the door would hold.',
+        'az_rise': 'Rise.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
 # sub: the octave-below layer's gain; drive: saturation; room: reverb seconds and wet mix.
 VOICES = {
     'ignis': dict(say='Daniel', rate=128, pitch=-5.0, sub=0.42, drive=2.2, room=(1.6, 0.22), air=0.05),
+    # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
+    'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }
+
+# clone: how each line is said. The Base model takes an instruction (Papon: it widens the delivery and keeps the voice);
+# Helvar's is always slow, low and certain. mood -> instruction
+HELVAR = ('You are Helvar, an ancient undead knight who rules the Nether: a deep, resonant, cold voice; you speak slowly '
+          'and quietly, with absolute authority, never shouting, every sentence a plain statement of fact, a pause '
+          'between sentences. ')
+DIRECTION = {
+    'read': HELVAR + 'Here you are reading names aloud from a ledger, to yourself: a low murmur, unhurried, almost bored, '
+                     'like a clerk reading entries.',
+    'grave': HELVAR + 'Grave and measured, each word weighed and placed.',
+    'memory': HELVAR + 'Remembering something long ago: distant, quiet, a trace of contempt.',
+    'menace': HELVAR + 'A final, cold promise: very low, very calm, menacing.',
+    'power': HELVAR + 'Power rising in you: the voice swelling, resonant and commanding, but still controlled.',
+    'weak': HELVAR + 'Mortally wounded: breathing hard, the voice faltering and hollow, quietly stunned.',
+    'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
+}
+MOOD = {
+    'helvar': {
+        'hold': 'menace', 'farmer': 'read', 'entered': 'menace', 'orion': 'read', 'champion': 'read', 'scylla': 'read',
+        'another': 'menace', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
+        'warden': 'grave', 'kingdom': 'grave', 'throne': 'menace', 'rest': 'menace',
+        'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
+        'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
+    },
+}
+# what the TTS reads, where the subtitle's spelling would be misread
+SPOKEN = {
+    'helvar': {
+        'souls': 'Oh souls... become my flames once more.',
+        'rest': 'And be entered, with the rest.',
+        'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
+    },
+}
+# lines made into many voices (Azazel, from far below)
+CHORUS = {'az_rise'}
+TAKES = 6
+# takes chosen by ear over the automatic pick: (boss, line) -> take index
+PICKED = {('helvar', 'orion'): 11}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
 
 
 def speakable(text):
@@ -155,14 +235,271 @@ def write_lines_json(path, d):
         f.write('}\n')
 
 
+# ---------------------------------------------------------------------------------------------------- clone
+
+CLONE_SR = 24000
+
+
+def norm_words(t):
+    return re.sub(r"[^a-z' ]+", ' ', t.lower().replace('-', ' ')).split()
+
+
+def wer(ref, hyp):
+    r, h = norm_words(ref), norm_words(hyp)
+    d = list(range(len(h) + 1))
+    for i in range(1, len(r) + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, len(h) + 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (r[i - 1] != h[j - 1]))
+            prev, d[j] = d[j], cur
+    return d[len(h)] / max(1, len(r))
+
+
+def clipped(y):
+    """The model stopped mid-sound: the take ends loud, not on silence."""
+    peak = np.abs(y).max() + 1e-9
+    return np.sqrt(np.mean(y[-int(0.05 * CLONE_SR):] ** 2)) / peak > 0.03
+
+
+def signature(boss, line):
+    """What a line's takes were made from: if any of it changes, the line is taken again."""
+    text = SPOKEN.get(boss, {}).get(line, LINES[boss][line])
+    return {'text': speakable_clone(text), 'instruct': DIRECTION[MOOD[boss][line]]}
+
+
+def speakable_clone(text):
+    # the clone reads ellipses as a pause already; the leading one would be read as a breath at the start
+    return text.lstrip('.').strip()
+
+
+def pick_take(boss, line, info):
+    """Not cut off, then said right (Whisper, to a fifth of the words), then his voice (speaker similarity), then the
+    clearest, then a pace a man of his weight would speak at."""
+    import voice_clone
+    if (boss, line) in PICKED:
+        return PICKED[(boss, line)]
+    text = LINES[boss][line]
+    words = max(1, len(norm_words(text)))
+    cands = []
+    for t in info['takes']:
+        path = voice_clone.take_path(boss, line, t['k'])
+        if not os.path.exists(path):
+            continue
+        y, _ = soundfile.read(path, dtype='float32')
+        if len(y) < CLONE_SR * 0.3 or np.abs(y).max() < 1e-3:
+            continue
+        err = 0.0 if line in CHORUS or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
+        pace = t['seconds'] / words
+        # slow is right for him (0.45-0.75 s a word); a take that drags past a second a word has lost the line
+        slow = max(0.0, pace - 0.95) + max(0.0, 0.32 - pace)
+        conf = 0.6 * t.get('conf', 0) + 0.4 * t.get('minconf', 0)
+        score = 4.0 * (t.get('sim') or 0) + 1.2 * conf - 2.0 * slow
+        if '!' in t['heard'] and MOOD[boss][line] not in ('power',):
+            score -= 0.35          # he never raises his voice: a take Whisper heard exclaimed is a shout
+        cands.append((bool(clipped(y)), round(min(err, 0.6) * 5) / 5, -score, t['k']))
+    if not cands:
+        return None
+    return min(cands)[-1]
+
+
+def treat_clone(y, v, chorus=False):
+    """His cloned take into the hall: a little lower, a little chest, warmth, the stone room. Chorus: Azazel, many voices
+    from far below (the line at five pitches, slurred apart, swelled in out of a reversed echo)."""
+    sr = CLONE_SR
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    b, a = signal.butter(2, 70 / (sr / 2), 'high')
+    y = signal.lfilter(b, a, y)
+    if chorus:
+        voices = []
+        for i, (st, g, d) in enumerate(((-7, 1.0, 0.0), (-12, 0.8, 0.021), (-3, 0.55, 0.013), (-19, 0.45, 0.034), (2, 0.3, 0.008))):
+            z = librosa.effects.pitch_shift(y, sr=sr, n_steps=st)
+            z = np.concatenate([np.zeros(int(d * sr)), z])
+            voices.append(g * z)
+        n = max(len(z) for z in voices)
+        y = sum(np.pad(z, (0, n - len(z))) for z in voices)
+        y = y / (np.max(np.abs(y)) + 1e-9)
+        # the swell: the line's own echo, reversed, rising into it
+        ir = impulse(2.8, seed=11)
+        pre = signal.fftconvolve(y[::-1], ir)[:len(y) + len(ir)][::-1]
+        pre = pre / (np.max(np.abs(pre)) + 1e-9)
+        y = np.concatenate([pre[:len(pre) - len(y)] * 0.35, y + 0.35 * pre[len(pre) - len(y):]])
+        voice = y
+    else:
+        main = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch']) if v['pitch'] else y
+        sub = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch'] - 12) if v['sub'] else 0
+        voice = main + v['sub'] * sub
+    b, a = signal.butter(2, 160 / (sr / 2), 'low')
+    voice = voice + 0.35 * signal.lfilter(b, a, voice)
+    voice = np.tanh(voice * v['drive']) / np.tanh(v['drive'])
+    seconds, wet = v['room']
+    if chorus:
+        seconds, wet = 4.0, 0.42
+    tail = np.zeros(int(seconds * sr))
+    dry = np.concatenate([voice, tail])
+    ir = impulse(seconds) if sr == SR else impulse_sr(seconds, sr)
+    rev = signal.fftconvolve(dry, ir)[:len(dry)]
+    rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
+    out = (1 - wet) * dry + wet * rev
+    out = loud(out, sr)
+    return out, len(voice)
+
+
+def impulse_sr(seconds, sr, seed=7):
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    ir = rng.standard_normal(n) * np.exp(-t * 6.9 / seconds)
+    b, a = signal.butter(2, 3200 / (sr / 2), 'low')
+    ir = signal.lfilter(b, a, ir)
+    for ms, g in ((23, 0.5), (41, 0.35), (67, 0.28), (97, 0.2)):
+        i = int(ms / 1000 * sr)
+        if i < n:
+            ir[i] += g * 4
+    return ir / np.max(np.abs(ir))
+
+
+def loud(y, sr, target=-11.0):
+    """One gain to an integrated loudness of `target` LUFS, then a soft limit at 0.94: every line equally loud."""
+    try:
+        import pyloudnorm
+        lufs = pyloudnorm.Meter(sr).integrated_loudness(y)
+        if np.isfinite(lufs):
+            y = y * 10 ** ((target - lufs) / 20)
+    except ImportError:
+        y = y / (np.max(np.abs(y)) + 1e-9) * 0.7
+    lim, knee = 0.94, 0.94 * 0.8
+    a = np.abs(y)
+    return np.where(a > knee, np.sign(y) * (knee + (lim - knee) * np.tanh((a - knee) / (lim - knee))), y).astype(np.float32)
+
+
+def envelope_sr(y, speech_len, sr):
+    hop = sr // 20
+    n = int(math.ceil(speech_len / hop))
+    rms = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(n)])
+    rms = rms / (rms.max() + 1e-9)
+    return ''.join(str(int(round(min(1.0, r) ** 0.8 * 9))) for r in rms)
+
+
+def speech_ticks_sr(y, sr):
+    hop = sr // 20
+    n = len(y) // hop
+    rms = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
+    loud_ = np.where(rms > rms.max() * 0.06)[0]
+    return int(loud_[-1] + 1) if len(loud_) else n
+
+
+def trim(y, sr, floor_db=-50, lead=0.04, tail=0.2):
+    win = int(sr * 0.01)
+    rms = np.sqrt(np.convolve(y * y, np.ones(win) / win, mode='same') + 1e-12)
+    loud_ = np.where(20 * np.log10(rms / (np.abs(y).max() + 1e-9) + 1e-12) > floor_db)[0]
+    if len(loud_) == 0:
+        return y
+    a = max(0, loud_[0] - int(lead * sr))
+    b = min(len(y), loud_[-1] + int(tail * sr))
+    out = y[a:b].copy()
+    f = int(0.005 * sr)
+    out[:f] *= np.linspace(0, 1, f)
+    out[-int(0.05 * sr):] *= np.linspace(1, 0, int(0.05 * sr))
+    return out
+
+
+def clone_modal(boss, lines, meta, meta_path):
+    """Takes on Modal (tools/voice_modal.py, Papon's app): one container per line, all at once; TAKES takes each, Whisper
+    large-v3 and the speaker match done there. Default; GROIDCINE_LOCAL=1 uses this machine's GPU instead."""
+    import io
+    import modal
+    import voice_clone
+    import voice_modal
+    y, text = voice_clone.joined_reference(boss)
+    buf = io.BytesIO()
+    soundfile.write(buf, y, voice_clone.SR, format='WAV', subtype='PCM_16')
+    refs = {'ref': [buf.getvalue(), text]}
+    batch = []
+    for l in lines:
+        sig = signature(boss, l)
+        seed0 = max([t['k'] for t in meta[l]['takes']], default=-1) + 1
+        batch.append({'id': l, 'text': sig['text'], 'ref': 'ref', 'instruct': sig['instruct'], 'seed0': seed0, 'gen': {'temperature': 0.9}})
+    os.makedirs(os.path.join(voice_clone.CACHE, boss, 'takes'), exist_ok=True)
+    print('cloning %d lines x %d takes on Modal, %d containers' % (len(batch), TAKES, len(batch)), flush=True)
+    with modal.enable_output(), voice_modal.app.run():
+        for result in voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [TAKES] * len(batch)):
+            for line, takes in result.items():
+                seed0 = next(b['seed0'] for b in batch if b['id'] == line)
+                for i, t in enumerate(takes):
+                    k = seed0 + i
+                    with open(voice_clone.take_path(boss, line, k), 'wb') as f:
+                        f.write(t['wav'])
+                    meta[line]['takes'] = [x for x in meta[line]['takes'] if x['k'] != k] + [
+                        {'k': k, 'heard': t['heard'], 'seconds': round(t['seconds'], 2), 'sim': t.get('sim'), 'conf': t.get('conf', 1.0),
+                         'minconf': t.get('minconf', 1.0)}]
+                print('%-14s %d takes: %s' % (line, len(takes), ' | '.join(t['heard'] for t in takes[:3])), flush=True)
+                json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
+
+
+def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
+    import voice_clone
+    meta_path = os.path.join(voice_clone.CACHE, boss, 'takes.json')
+    meta = read_json(meta_path, {})
+    lines = [l for l in LINES[boss] if not only_line or l == only_line]
+    todo, extra = [], []
+    for line in lines:
+        sig = signature(boss, line)
+        have = meta.get(line)
+        if line in redo or have is None or have.get('sig') != sig or not have.get('takes'):
+            meta[line] = {'sig': sig, 'takes': []}
+            todo.append(line)
+        elif line in more or len(have['takes']) < TAKES:
+            extra.append(line)
+    if (todo or extra) and not build_only and os.environ.get('GROIDCINE_LOCAL') is None:
+        clone_modal(boss, todo + extra, meta, meta_path)
+    elif (todo or extra) and not build_only:
+        batch = [dict(id=l, text=signature(boss, l)['text'], instruct=signature(boss, l)['instruct'],
+                      seed0=max([t['k'] for t in meta[l]['takes']], default=-1) + 1) for l in todo + extra]
+        print('cloning %d lines x %d takes (%s)' % (len(batch), TAKES, voice_clone.TTS_MODEL))
+        voice_clone.clone(boss, batch, TAKES, meta, save=lambda: json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1))
+    v = VOICES[boss]
+    for line in lines:
+        info = meta.get(line)
+        if not info or not info['takes']:
+            print('%-6s %-14s no takes' % (boss, line))
+            continue
+        k = pick_take(boss, line, info)
+        if k is None:
+            print('%-6s %-14s no usable take' % (boss, line))
+            continue
+        info['picked'] = k
+        y, _ = soundfile.read(voice_clone.take_path(boss, line, k), dtype='float32')
+        y = trim(y, CLONE_SR)
+        out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
+        ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR)
+        bank['lines'][line] = {'ticks': ticks, 'env': envelope_sr(out, ticks * (CLONE_SR // 20), CLONE_SR)}
+        soundfile.write(os.path.join(out_dir, line + '.ogg'), out, CLONE_SR, format='OGG', subtype='VORBIS')
+        t = next(t for t in info['takes'] if t['k'] == k)
+        print('%-6s %-14s take %d  %3d ticks  sim %s  | %s' % (boss, line, k, ticks, t.get('sim') and round(t['sim'], 3), t['heard']))
+    json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
+
+
 def main():
-    only_boss = sys.argv[1] if len(sys.argv) > 1 else None
-    only_line = sys.argv[2] if len(sys.argv) > 2 else None
+    args, skip = [], False
+    for a in sys.argv[1:]:
+        if skip:
+            skip = False
+        elif a in ('--redo', '--more'):
+            skip = True
+        elif not a.startswith('--'):
+            args.append(a)
+    flags = sys.argv[1:]
+    only_boss = args[0] if len(args) > 0 else None
+    only_line = args[1] if len(args) > 1 else None
+    redo = set(flags[flags.index('--redo') + 1].split(',')) if '--redo' in flags else set()
+    more = set(flags[flags.index('--more') + 1].split(',')) if '--more' in flags else set()
+    build_only = '--build' in flags
     sounds_path = os.path.join(ASSETS, 'sounds.json')
     lang_path = os.path.join(ASSETS, 'lang/en_us.json')
     sounds = read_json(sounds_path, {})
     lang = read_json(lang_path, {})
     os.makedirs(os.path.dirname(lang_path), exist_ok=True)
+    have_say = sys.platform == 'darwin'
     for boss, lines in LINES.items():
         if only_boss and boss != only_boss:
             continue
@@ -173,19 +510,30 @@ def main():
         out_dir = os.path.join(ASSETS, 'sounds/voice', boss)
         os.makedirs(out_dir, exist_ok=True)
         for line, text in lines.items():
-            lang['cine.groidcinematics.%s.%s' % (boss, line)] = text
+            lang['cine.groidcinematics.%s.%s' % (boss, line)] = text.lstrip('.') if text.startswith('...') else text
             sounds['voice.%s.%s' % (boss, line)] = {'sounds': [{'name': 'groidcinematics:voice/%s/%s' % (boss, line)}]}
-            if only_line and line != only_line:
-                continue
-            with tempfile.TemporaryDirectory() as tmp:
-                wav = os.path.join(tmp, 'take.wav')
-                tts_say(text, v['say'], v['rate'], wav)
-                y, _ = soundfile.read(wav)
-            out, speech_len = treat(y, v)
-            ticks = speech_ticks(out[:speech_len])
-            bank['lines'][line] = {'ticks': ticks, 'env': envelope(out, ticks * (SR // 20))}
-            soundfile.write(os.path.join(out_dir, line + '.ogg'), out.astype(np.float32), SR, format='OGG', subtype='VORBIS')
-            print('%-6s %-16s %3d ticks  %s' % (boss, line, ticks, text))
+        # subtitles and sound events first: they never wait on a voice job
+        write_lines_json(sounds_path, sounds)
+        write_lines_json(lang_path, lang)
+        if '--lang' in flags:
+            continue
+        if v.get('engine') == 'clone':
+            clone_boss(boss, only_line, redo, more, build_only, bank, out_dir)
+        elif have_say:
+            for line, text in lines.items():
+                if only_line and line != only_line:
+                    continue
+                with tempfile.TemporaryDirectory() as tmp:
+                    wav = os.path.join(tmp, 'take.wav')
+                    tts_say(text, v['say'], v['rate'], wav)
+                    y, _ = soundfile.read(wav)
+                out, speech_len = treat(y, v)
+                ticks = speech_ticks(out[:speech_len])
+                bank['lines'][line] = {'ticks': ticks, 'env': envelope(out, ticks * (SR // 20))}
+                soundfile.write(os.path.join(out_dir, line + '.ogg'), out.astype(np.float32), SR, format='OGG', subtype='VORBIS')
+                print('%-6s %-16s %3d ticks  %s' % (boss, line, ticks, text))
+        else:
+            print('%s: macOS say needed to retake its lines; kept as built' % boss)
         with open(bank_path, 'w', encoding='utf-8') as f:
             json.dump(bank, f, separators=(',', ':'), sort_keys=True)
     write_lines_json(sounds_path, sounds)
@@ -193,4 +541,6 @@ def main():
 
 
 if __name__ == '__main__':
+    import multiprocessing
+    multiprocessing.freeze_support()
     main()

@@ -8,6 +8,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue ENABLED;
     public static final ForgeConfigSpec.DoubleValue RANGE;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
+    public static final ForgeConfigSpec.BooleanValue HELVAR;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -19,6 +20,11 @@ public final class CineConfig {
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")
                 .define("ignis", true);
+        b.pop();
+        b.push("block_factorys_bosses");
+        HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",
+                        "Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.")
+                .define("helvar", true);
         b.pop();
         SPEC = b.build();
     }

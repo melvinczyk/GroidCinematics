@@ -33,3 +33,11 @@ ${mod_description}
     versionRange="[3.31,)"
     ordering="AFTER"
     side="BOTH"
+
+# Helvar's scenes (AFTER: our Helvar renderer replaces Block Factory's).
+[[dependencies.${mod_id}]]
+    modId="block_factorys_bosses"
+    mandatory=false
+    versionRange="[2.1,)"
+    ordering="AFTER"
+    side="BOTH"
