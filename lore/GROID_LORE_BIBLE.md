@@ -656,33 +656,31 @@ master, he will not stay dead. He never raises his voice. Every sentence is a st
 **Stinger (repeat fights):** door, candles, Helvar already standing, the ledger open at the player's name. One word:
 *"Again."* Title.
 
-> **AS BUILT (2026-10-07, Groid Cinematics 0.2.0).** The user asked for a fuller lore speech, his voice cloned from his
-> own lines, and the full scenes on every fight (no stinger). What shipped, which is now canon:
+> **AS BUILT (2026-10-07, Groid Cinematics 0.2.0; supersedes the drafts above).** The user asked for a plain lore speech
+> that names his master, his voice cloned from his own lines, Block Factory's original throne sequence kept, and the full
+> scenes on every fight (no stinger). Canon now:
 >
-> **The Ledger of the Kept** (intro, ~95 s). The hall dark; soul candles catch in pairs down to him; his dead stand up out
-> of soul smoke in two rows, faces to the walls; the ledger hangs open before him and he reads: *"Aldren of Hollowmere.
-> Kept."* *"Ivo of Varn, forge-master. Kept."* *"Orion, paladin of the Third City. Kept."* (MALEDICTUS on the page,
-> scratched out and crawling: he does not read it) *"The village by the river. Six souls. Kept."* The player's name writes
-> itself last: NOT YET ENTERED. *"There you are."* *"Every name in this ledger walked through that door wanting something.
-> A sword. A crown."* The Fire King's throne rises out of the floor behind him, too big for him: *"This seat."* Ignis on it
-> in soul-light, chained, his fire draining blue: *"It was the Fire King's, once. Ignis."* *"He marched on the world's
-> throne, and came home broken. I was waiting when he came home."* The Monstrosity's ghost, HOLD THE GATE rewritten HOLD
-> THE KING: *"The cities built a warden to hold this gate. I gave it a new charter."* *"It holds him now. My candles keep
-> him quiet."* *"I was a knight of the Concord. I swore to hold its gates until the Concord was no more."* *"It is no
-> more. I am still holding."* Red eyes open in the dark above the throne: *"My teacher showed me that a corpse is only a
-> door. Hold it shut, and nothing ever has to leave."* *"The gardeners would give every one of them back to the dirt. I
-> will not."* He pulls his sword out of the floor: *"The cities are dust. Their king is in chains. Nothing that comes to
-> me ever leaves."* The dead turn to the player as one. *"You will not take this throne. You will be entered... with the
-> rest."* HELVAR — The Undying Knight, Lord of the Nether.
+> **The Ledger** (intro). Seated on his throne in the apse, a captured soul writhing in his hand, his ledger open:
+> *"Hold still."* *"A farmer of the river village. My army took his village three nights ago."* The soul torn into the
+> page: *"Entered."* Counting: *"Orion, the Paladin. Mine."* *"The Champion of the Lich Prison. Mine."* *"Scylla of the
+> sea. She sold me her soul to keep the Leviathan asleep. Mine."* He looks down the hall at the player: *"And you. You are
+> not in my ledger. Yet."* *"I am Helvar. I was a knight of the Builders, the great cities that ruled this world long
+> before you."* (red eyes open over his throne) *"Our teacher was Azazel. He showed the cities how to tear the power out of
+> the world, and hold it in stone."* *"To me, he gave a greater gift. I can hold a soul inside its body... and never let it
+> leave."* (the Fire King's throne rises from the hall floor, Ignis on it, chained, his fire choked blue) *"With it, I took
+> the Nether. Its king, Ignis, crawled home broken from his war on your world... and I put him in chains."* (the
+> Monstrosity heaves up: HOLD THE GATE → HOLD THE KING) *"The cities' own Netherite warden guards his cage. My candles keep
+> him asleep."* (ranks of spectral dead stand up down the hall) *"This is my kingdom now. Every soul that dies in it...
+> comes to me."* Then Block Factory's own intro, whole: a dead challenger walks in — *"Another one."* — the thrown sword,
+> *"Entered."*, the leap, the rise, *"You want my throne? Then take it..."*, the blade levelled in your face, *"...and be
+> entered with the rest."* HELVAR — The Undying Knight, Lord of the Nether.
 >
-> **Not Yet** (his first life ends). He falls; every candle gutters; *"Not yet."*; every soul in the hall pours into him;
-> *"O souls... become my flames once more."* (his mod's own line); he rises in a column of soul-fire, transformed:
-> *"Every soul I have ever kept stands up when I do."* *"I am written in no one's ledger."* UNBURIED.
+> **Not Yet** (his first life ends): *"Not yet."* Every soul in the hall pours into him; *"O souls... become my flames once
+> more."* (his mod's own line); he rises in his second form: *"I told you. Nothing that comes to me ever leaves."* UNBURIED.
 >
-> **Entered** (death). The candles go out from him back towards the door. *"So. This is what they felt."* *"Teacher...
-> you swore the door would hold."* From far below, many voices: *"Rise."* He lifts his head toward it and does not
-> answer; he comes apart into souls that sink into the floor. HELVAR — Entered. (A re-formed Helvar is put back on his
-> dais, waiting: the Echo.)
+> **Entered** (death): the candles go out toward the door. *"So. This is what they felt."* *"Master Azazel... you swore the
+> door would hold."* From far below, Azazel, many voices: *"Rise."* He lifts his head, does not answer, and sinks away as
+> souls. HELVAR — Entered. (A re-formed Helvar returns to his throne, waiting: the Echo.)
 
 ### II.5.2 THE DIVINE CHARIOT (Azazel's mind) — Nether Mansion ✔
 1. `[Believers and Preachers ✔ kneel in rows before the Statue of Azazel ✔. Bellemoth ✔ rings. The chant is wordless.]`
