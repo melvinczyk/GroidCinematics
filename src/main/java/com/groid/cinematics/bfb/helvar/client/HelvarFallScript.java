@@ -66,8 +66,9 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             return new Shot(c.at(10 + 2 * k, -2, 4 + 1.5 * k), a.add(0, 1.5, 0), 56, 0, t == b.silence);
         }
         if (t < b.pull) {
-            Vec3 e = eyes(c);
-            return new Shot(e.add(c.front.scale(3.6)).add(c.right.scale(0.8)).add(0, 0.7, 0), e, 40, 0, t == b.notyet);
+            // him on the floor, low and close: the voice out of the wreck of him
+            float k = (t - b.notyet) / (float) (b.pull - b.notyet);
+            return new Shot(c.at(5.5 - k, 2.2, 1.6), chest(c).lerp(c.anchor, 0.3), 46, 0, t == b.notyet);
         }
         if (t < b.rise) {
             // circling him low as the souls come in, rising with him
