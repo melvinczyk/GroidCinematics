@@ -1,0 +1,42 @@
+package com.groid.cinematics;
+
+import com.groid.cinematics.net.CineNetwork;
+import com.mojang.logging.LogUtils;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.slf4j.Logger;
+
+/**
+ * Groid Cinematics: boss cutscenes for the Groid Pack, filmed the way Papon's are. The server decides when a scene runs
+ * (a boss summoned, a phase changing, a death) and holds the boss still through it; every player near enough is sent the
+ * scene's key and start time once, and their client works out each camera shot, effect and line from that clock.
+ * <p>
+ * Each boss mod is optional: its scenes live under {@code com.groid.cinematics.<mod>} and are only class-loaded when the
+ * mod is installed.
+ */
+@Mod(GroidCinematics.MOD_ID)
+public final class GroidCinematics {
+    public static final String MOD_ID = "groidcinematics";
+    public static final Logger LOG = LogUtils.getLogger();
+
+    public GroidCinematics() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
+        bus.addListener(this::setup);
+        if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
+    }
+
+    private void setup(FMLCommonSetupEvent event) {
+        event.enqueueWork(CineNetwork::register);
+    }
+
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
+    }
+}

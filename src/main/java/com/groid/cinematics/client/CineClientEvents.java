@@ -1,0 +1,163 @@
+package com.groid.cinematics.client;
+
+import com.groid.cinematics.GroidCinematics;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import net.minecraftforge.client.event.RenderBlockScreenEffectEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Client game-bus wiring for scenes: the clock, the camera, the held player, the hidden HUD, fog, world effects, the overlay. */
+@Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+public final class CineClientEvents {
+    private CineClientEvents() {}
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.START) {
+            freeze();
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.isPaused()) return;
+        CullingCompat.tick();
+        ClientScenes.tick();
+        CineCamera.tick();
+        CineFx.tick();
+    }
+
+    /** Held: no input and no momentum (a jump or sprint into a scene must not carry on through it). Falling is left alone. */
+    private static void freeze() {
+        Minecraft mc = Minecraft.getInstance();
+        var p = mc.player;
+        if (p == null || mc.isPaused() || !ClientScenes.running() || p.isPassenger()) return;
+        var v = p.getDeltaMovement();
+        p.setDeltaMovement(0, p.getAbilities().flying ? 0 : Math.min(0, v.y), 0);
+        p.setSprinting(false);
+        if (p.isFallFlying()) p.stopFallFlying();
+    }
+
+    @SubscribeEvent
+    public static void onMovement(MovementInputUpdateEvent event) {
+        if (!ClientScenes.running()) return;
+        var in = event.getInput();
+        in.forwardImpulse = 0;
+        in.leftImpulse = 0;
+        in.up = in.down = in.left = in.right = false;
+        in.jumping = false;
+        in.shiftKeyDown = false;
+    }
+
+    /**
+     * No attacking, using or picking through a scene: the camera is not you then, so a click aimed from it can land on your own
+     * body, and the server kicks anyone who attacks themselves (Papon's lesson).
+     */
+    @SubscribeEvent
+    public static void onInteract(InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (ClientScenes.running() || (mc.player != null && mc.getCameraEntity() != mc.player)) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        if (CineCamera.isActive()) event.setRoll(event.getRoll() + CineCamera.roll());
+        CineFx.applyShake(event);
+    }
+
+    @SubscribeEvent
+    public static void onFov(ViewportEvent.ComputeFov event) {
+        if (CineCamera.isActive()) event.setFOV(CineCamera.fov());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onRenderFog(ViewportEvent.RenderFog event) {
+        var fog = fog((float) event.getPartialTick());
+        if (fog == null || fog.k() <= 0) return;
+        float k = Mth.clamp(fog.k(), 0, 1);
+        float e = k * k * (3 - 2 * k);
+        event.setNearPlaneDistance(Mth.lerp(e, event.getNearPlaneDistance(), Math.min(event.getNearPlaneDistance(), fog.far() * 0.1F)));
+        event.setFarPlaneDistance(Mth.lerp(e, event.getFarPlaneDistance(), fog.far()));
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFogColor(ViewportEvent.ComputeFogColor event) {
+        var fog = fog((float) event.getPartialTick());
+        if (fog == null || fog.k() <= 0) return;
+        float k = Mth.clamp(fog.k(), 0, 1);
+        event.setRed(Mth.lerp(k, event.getRed(), fog.r()));
+        event.setGreen(Mth.lerp(k, event.getGreen(), fog.g()));
+        event.setBlue(Mth.lerp(k, event.getBlue(), fog.b()));
+    }
+
+    private static CineScript.Fog fog(float partial) {
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        return c == null || s == null ? null : s.fog(c, partial);
+    }
+
+    @SubscribeEvent
+    public static void onRenderStage(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        if (c == null || s == null) return;
+        var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        s.render(c, event.getPoseStack(), buffers, event.getCamera().getPosition(), event.getPartialTick());
+        buffers.endBatch();
+    }
+
+    @SubscribeEvent
+    public static void onHand(RenderHandEvent event) {
+        if (CineCamera.isActive()) event.setCanceled(true);
+    }
+
+    /** Only titles and sound subtitles stay up (lines are subtitled in the letterbox). */
+    @SubscribeEvent
+    public static void onOverlay(RenderGuiOverlayEvent.Pre event) {
+        if (!CineCamera.isActive()) return;
+        var id = event.getOverlay().id();
+        if (id.equals(VanillaGuiOverlay.TITLE_TEXT.id()) || id.equals(VanillaGuiOverlay.SUBTITLES.id())) return;
+        event.setCanceled(true);
+    }
+
+    /** The camera stands where it likes: the player's own body must not block it (unless the shot is over their shoulder). */
+    @SubscribeEvent
+    public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!CineCamera.isActive() || event.getEntity() != mc.player) return;
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        if (c != null && s != null && s.showSelf(c)) return;
+        event.setCanceled(true);
+    }
+
+    /** No on-fire or in-wall overlay over a shot: the camera is not in your eyes. */
+    @SubscribeEvent
+    public static void onScreenEffect(RenderBlockScreenEffectEvent event) {
+        if (CineCamera.isActive()) event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onGui(RenderGuiEvent.Post event) {
+        if (!ClientScenes.running() && CineCamera.bars(event.getPartialTick()) <= 0 && CineFx.fade(event.getPartialTick()) <= 0
+                && CineFx.flash(event.getPartialTick()) <= 0 && CineFx.tint(event.getPartialTick()) <= 0.004F && !CineHud.hasTitle()) return;
+        CineHud.render(event.getGuiGraphics(), event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight(),
+                event.getPartialTick());
+    }
+}

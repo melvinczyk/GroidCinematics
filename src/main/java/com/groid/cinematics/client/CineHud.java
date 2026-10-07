@@ -1,0 +1,205 @@
+package com.groid.cinematics.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * What a scene draws over the frame: the tint and dark edge, flashes, the letterbox with the line being spoken in its lower
+ * bar, a boss's title card (Souls style: the name huge and letter-spaced in a burning gradient, a rule drawn out under it, the
+ * epithet beneath), and the fade to black over all of it.
+ */
+public final class CineHud {
+    /** A title card: {@code c1} to {@code c2} across the name's letters; in, hold and out in ticks. */
+    public record Title(Component main, Component sub, int c1, int c2, int in, int hold, int out, float scale) {
+        public Title(Component main, Component sub, int c1, int c2, int in, int hold, int out) {
+            this(main, sub, c1, c2, in, hold, out, 4.5F);
+        }
+    }
+
+    @Nullable private static Title title;
+    private static long titleAt;
+    @Nullable private static Component line;
+    @Nullable private static Component speaker;
+    private static int speakerColor = 0xFFB040;
+    private static long lineUntil;
+
+    private CineHud() {}
+
+    public static void title(Title t) {
+        title = t;
+        titleAt = gameTime();
+    }
+
+    /** The subtitle in the lower bar for {@code ticks}. */
+    public static void say(Component who, int color, Component text, int ticks) {
+        speaker = who;
+        speakerColor = color;
+        line = text;
+        lineUntil = gameTime() + ticks;
+    }
+
+    public static boolean hasTitle() {
+        return title != null;
+    }
+
+    public static void clear() {
+        title = null;
+        line = null;
+    }
+
+    private static long gameTime() {
+        var level = Minecraft.getInstance().level;
+        return level == null ? 0 : level.getGameTime();
+    }
+
+    static void render(GuiGraphics g, int w, int h, float pt) {
+        Minecraft mc = Minecraft.getInstance();
+        float tint = CineFx.tint(pt);
+        if (tint > 0.004F) g.fill(0, 0, w, h, ((int) (Mth.clamp(tint, 0, 1) * 255) << 24) | (CineFx.tintColor() & 0xFFFFFF));
+        float v = CineFx.vignetteNow(pt);
+        if (v > 0.004F) vignette(g, w, h, v);
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        float fl = CineFx.flash(pt);
+        if (fl > 0) g.fill(0, 0, w, h, ((int) (Math.min(1F, fl) * 255) << 24) | (CineFx.flashColor() & 0xFFFFFF));
+        float k = CineCamera.bars(pt);
+        int bar = Math.round(h * 0.11F * k);
+        if (k > 0) {
+            g.fill(0, 0, w, bar, 0xFF000000);
+            g.fill(0, h - bar, w, h, 0xFF000000);
+        }
+        if (c != null && s != null) s.hud(c, g, w, h, pt);
+        if (title != null) drawTitle(g, mc.font, w, h, pt);
+        if (line != null && gameTime() < lineUntil && ClientScenes.running()) drawLine(g, mc.font, w, h, Math.max(bar, 26));
+        float f = CineFx.fade(pt);
+        if (f > 0) g.fill(0, 0, w, h, ((int) (Math.min(1F, f) * 255) << 24));
+    }
+
+    private static void vignette(GuiGraphics g, int w, int h, float a) {
+        int bands = 16;
+        for (int i = 0; i < bands; i++) {
+            float k0 = 1F - i / (float) bands;
+            int alpha = (int) (a * 235 * k0 * k0);
+            if (alpha < 4) continue;
+            int col = alpha << 24;
+            int ix = (int) (w * 0.25F * i / bands);
+            int iy = (int) (h * 0.25F * i / bands);
+            int bw = (int) (w * 0.25F / bands) + 1;
+            int bh = (int) (h * 0.25F / bands) + 1;
+            g.fill(ix, iy, ix + bw, h - iy, col);
+            g.fill(w - ix - bw, iy, w - ix, h - iy, col);
+            g.fill(ix + bw, iy, w - ix - bw, iy + bh, col);
+            g.fill(ix + bw, h - iy - bh, w - ix - bw, h - iy, col);
+        }
+    }
+
+    private static void drawLine(GuiGraphics g, Font font, int w, int h, int bar) {
+        Component full = Component.empty().append(speaker == null ? Component.empty()
+                        : speaker.copy().withStyle(st -> st.withColor(speakerColor).withBold(true)))
+                .append(speaker == null ? "" : "  ").append(line.copy().withStyle(st -> st.withColor(0xF2EDE4)));
+        var rows = font.split(full, w - 60);
+        int y = h - bar + Math.max(3, (bar - rows.size() * 10) / 2);
+        for (FormattedCharSequence row : rows) {
+            g.drawString(font, row, (w - font.width(row)) / 2, y, 0xFFFFFF, true);
+            y += 10;
+        }
+    }
+
+    private static void drawTitle(GuiGraphics g, Font font, int w, int h, float pt) {
+        Title t = title;
+        float age = gameTime() - titleAt + pt;
+        float total = t.in() + t.hold() + t.out();
+        if (age >= total) {
+            title = null;
+            return;
+        }
+        float a = age < t.in() ? smooth(age / t.in()) : age < t.in() + t.hold() ? 1F : 1F - smooth((age - t.in() - t.hold()) / t.out());
+        if (a <= 0.02F) return;
+        String main = t.main().getString();
+        float scale = t.scale();
+        // letter-spaced: each letter placed by hand, the gap a fifth of an em
+        float gap = 2.2F;
+        float width = 0;
+        for (int i = 0; i < main.length(); i++) width += font.width(String.valueOf(main.charAt(i))) + (i + 1 < main.length() ? gap : 0);
+        float cy = h * 0.40F;
+        // the name drifts a touch larger the whole time it is up
+        float grow = 1F + 0.06F * (age / total);
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(w / 2F, cy, 0);
+        pose.scale(scale * grow, scale * grow, 1);
+        float x = -width / 2F;
+        int n = main.length();
+        for (int i = 0; i < n; i++) {
+            String ch = String.valueOf(main.charAt(i));
+            float k = n <= 1 ? 0 : i / (float) (n - 1);
+            // each letter lights a little after the one before it, and flickers like a flame
+            float li = Mth.clamp((age - i * 2.5F) / 8F, 0, 1);
+            float flick = 0.85F + 0.15F * (float) Math.sin(age * 0.9 + i * 1.7);
+            int col = lerpColor(t.c1(), t.c2(), k);
+            int glowA = (int) (a * li * 70);
+            if (glowA >= 4) {
+                // a soft halo: the letter again, offset round itself, faint
+                for (float[] o : new float[][]{{0.6F, 0}, {-0.6F, 0}, {0, 0.6F}, {0, -0.6F}}) {
+                    pose.pushPose();
+                    pose.translate(o[0], o[1], 0);
+                    g.drawString(font, ch, (int) x, -4, (glowA << 24) | (t.c1() & 0xFFFFFF), false);
+                    pose.popPose();
+                }
+            }
+            int alpha = (int) (a * li * 255 * flick);
+            if (alpha >= 4) {
+                pose.pushPose();
+                pose.translate(x - (int) x, 0, 0);
+                g.drawString(font, ch, (int) x, -4, (alpha << 24) | (col & 0xFFFFFF), true);
+                pose.popPose();
+            }
+            x += font.width(ch) + gap;
+        }
+        pose.popPose();
+        // the rule, drawn out from the middle
+        float rk = smooth(Mth.clamp((age - 4) / 22F, 0, 1));
+        int half = (int) (width * scale * 0.62F * rk);
+        int ry = (int) (cy + 7 * scale * grow);
+        int ra = (int) (a * 200);
+        if (half > 0 && ra >= 4) {
+            g.fill(w / 2 - half, ry, w / 2 + half, ry + 1, (ra << 24) | (t.c1() & 0xFFFFFF));
+            g.fill(w / 2 - half / 2, ry + 1, w / 2 + half / 2, ry + 2, ((ra / 2) << 24) | (t.c2() & 0xFFFFFF));
+        }
+        // the epithet, in later
+        float sa = a * Mth.clamp((age - 14) / 16F, 0, 1);
+        if (sa > 0.02F && !t.sub().getString().isEmpty()) {
+            String sub = t.sub().getString();
+            float ss = 1.35F;
+            float sw = 0;
+            for (int i = 0; i < sub.length(); i++) sw += font.width(String.valueOf(sub.charAt(i))) + 1.0F;
+            pose.pushPose();
+            pose.translate(w / 2F, ry + 9, 0);
+            pose.scale(ss, ss, 1);
+            float sx = -sw / 2F;
+            for (int i = 0; i < sub.length(); i++) {
+                String ch = String.valueOf(sub.charAt(i));
+                g.drawString(font, ch, (int) sx, 0, ((int) (sa * 235) << 24) | 0xE8DCC8, true);
+                sx += font.width(ch) + 1.0F;
+            }
+            pose.popPose();
+        }
+    }
+
+    private static float smooth(float k) {
+        k = Mth.clamp(k, 0, 1);
+        return k * k * (3 - 2 * k);
+    }
+
+    public static int lerpColor(int a, int b, float k) {
+        int r = (int) Mth.lerp(k, (a >> 16) & 255, (b >> 16) & 255);
+        int gg = (int) Mth.lerp(k, (a >> 8) & 255, (b >> 8) & 255);
+        int bb = (int) Mth.lerp(k, a & 255, b & 255);
+        return (r << 16) | (gg << 8) | bb;
+    }
+}

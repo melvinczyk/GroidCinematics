@@ -1,0 +1,88 @@
+package com.groid.cinematics.net;
+
+import com.groid.cinematics.GroidCinematics;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.Optional;
+import java.util.function.Supplier;
+
+/**
+ * Three messages, all server to client. A scene is described once ({@link Start}: what, about whom, where, from when), and
+ * the client films it from its own clock; {@link Subject} names the boss once he exists (the Rekindling starts before Ignis
+ * does), {@link Stop} ends it early or on time.
+ */
+public final class CineNetwork {
+    private static final String VERSION = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(GroidCinematics.id("main"),
+            () -> VERSION, VERSION::equals, VERSION::equals);
+
+    private CineNetwork() {}
+
+    public static void register() {
+        CHANNEL.registerMessage(0, Start.class, Start::encode, Start::decode, Start::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(1, Stop.class, (m, b) -> b.writeVarInt(m.id()), b -> new Stop(b.readVarInt()), Stop::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(2, Subject.class, (m, b) -> {
+            b.writeVarInt(m.id());
+            b.writeVarInt(m.entity());
+        }, b -> new Subject(b.readVarInt(), b.readVarInt()), Subject::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    public static void send(ServerPlayer player, Object msg) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
+    }
+
+    /**
+     * @param subject the boss's entity id, or -1 while there is none yet
+     * @param anchor  the fixed point the scene is staged round (the altar, where he fell)
+     * @param yaw     the scene's front, degrees: the way the shots are laid out (towards whoever summoned him)
+     * @param start   level game time of the scene's tick 0
+     */
+    public record Start(int id, String key, int subject, Vec3 anchor, float yaw, long start, int duration, long seed) {
+        void encode(FriendlyByteBuf b) {
+            b.writeVarInt(id);
+            b.writeUtf(key);
+            b.writeVarInt(subject);
+            b.writeDouble(anchor.x);
+            b.writeDouble(anchor.y);
+            b.writeDouble(anchor.z);
+            b.writeFloat(yaw);
+            b.writeLong(start);
+            b.writeVarInt(duration);
+            b.writeLong(seed);
+        }
+
+        static Start decode(FriendlyByteBuf b) {
+            return new Start(b.readVarInt(), b.readUtf(), b.readVarInt(), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()),
+                    b.readFloat(), b.readLong(), b.readVarInt(), b.readLong());
+        }
+
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClientScenes.start(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public record Stop(int id) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClientScenes.stop(id)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public record Subject(int id, int entity) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClientScenes.subject(id, entity)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+}

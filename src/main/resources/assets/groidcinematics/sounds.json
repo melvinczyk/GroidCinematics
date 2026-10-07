@@ -1,0 +1,14 @@
+{
+  "voice.ignis.berserk_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_burn"}]},
+  "voice.ignis.berserk_cast": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_cast"}]},
+  "voice.ignis.berserk_enough": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_enough"}]},
+  "voice.ignis.death_quiet": {"sounds": [{"name": "groidcinematics:voice/ignis/death_quiet"}]},
+  "voice.ignis.death_thanks": {"sounds": [{"name": "groidcinematics:voice/ignis/death_thanks"}]},
+  "voice.ignis.intro_age": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_age"}]},
+  "voice.ignis.intro_ashes": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_ashes"}]},
+  "voice.ignis.intro_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_burn"}]},
+  "voice.ignis.intro_feed": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_feed"}]},
+  "voice.ignis.intro_rise": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_rise"}]},
+  "voice.ignis.soul_behold": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_behold"}]},
+  "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]}
+}

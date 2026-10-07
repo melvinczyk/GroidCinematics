@@ -1,0 +1,39 @@
+package com.groid.cinematics.cataclysm;
+
+import com.github.L_Ender.cataclysm.init.ModEntities;
+import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
+import com.groid.cinematics.cataclysm.ignis.client.IgnisBerserkScript;
+import com.groid.cinematics.cataclysm.ignis.client.IgnisCineRenderer;
+import com.groid.cinematics.cataclysm.ignis.client.IgnisDeathScript;
+import com.groid.cinematics.cataclysm.ignis.client.IgnisIntroScript;
+import com.groid.cinematics.cataclysm.ignis.client.IgnisSoulfireScript;
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.CullingCompat;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Cataclysm's client side: Ignis's scene scripts, and his renderer replaced by our posable one. */
+final class CataclysmClient {
+    private CataclysmClient() {}
+
+    static void init(IEventBus modBus) {
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
+            EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
+            ClientScenes.register(IgnisBeats.INTRO, IgnisIntroScript::new);
+            ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
+            ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);
+            ClientScenes.register(IgnisBeats.DEATH, IgnisDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
+        }));
+        MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
+            if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+                com.groid.cinematics.cataclysm.ignis.client.IgnisStage.beginFrame(e.getPoseStack().last().pose(), e.getCamera().getPosition());
+            }
+        });
+    }
+}

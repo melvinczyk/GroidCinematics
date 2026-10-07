@@ -1,0 +1,246 @@
+package com.groid.cinematics.client.dev;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.SceneCtx;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Dev tool, off unless the client runs with -Dgroidcine.autoshot (./gradlew runClient -Pautoshot[=ignis]): makes or opens
+ * the test world {@code cine_shots}, builds a Burning Arena in the Nether from Cataclysm's own eight templates, then plays
+ * Ignis's scenes one after another (the Rekindling, Soulfire, No Quarter, his death) and saves screenshots of their beats to
+ * run/screenshots/cine_*.png, then quits. For checking scenes without a person at the keyboard.
+ * <p>
+ * Modes: {@code ignis} (all four), {@code intro}, {@code soulfire}, {@code berserk}, {@code death}.
+ */
+@Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+public final class AutoShot {
+    private static final String MODE = System.getProperty("groidcine.autoshot", "");
+    private static final boolean ENABLED = !MODE.isEmpty() && !MODE.equals("false");
+    private static final String WORLD = "cine_shots";
+    /** The arena's corner (its templates' origin) in the Nether; the altar ends up at +42 +44 +42. */
+    private static final int OX = 0, OY = 40, OZ = 0;
+    private static final int[][] PIECES = {{1, 0, 0, 0}, {2, 0, 0, 38}, {3, 47, 0, 0}, {4, 47, 0, 38}, {5, 0, 48, 0}, {6, 0, 48, 38}, {7, 47, 48, 0}, {8, 47, 48, 38}};
+
+    private static int tick;
+    private static boolean worldAsked;
+    private static final Deque<Step> STEPS = new ArrayDeque<>();
+    private static int waitUntil;
+    private static final Set<String> taken = new HashSet<>();
+    /** Screenshot ticks per scene key. */
+    private static final Map<String, int[]> SHOTS = new HashMap<>();
+
+    private interface Step {
+        /** True when done (the next step starts). */
+        boolean run(Minecraft mc, ServerPlayer p);
+    }
+
+    private AutoShot() {}
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent event) {
+        if (!ENABLED || event.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            if (!worldAsked && mc.screen instanceof TitleScreen) openWorld(mc);
+            // kicked or failed to load: no one is watching, so stop rather than sit on the menu
+            if (worldAsked && tick > 0 && mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen)) {
+                GroidCinematics.LOG.info("[autoshot] left the world ({}); quitting", mc.screen.getClass().getSimpleName());
+                mc.stop();
+            }
+            return;
+        }
+        if (tick % 100 == 0) GroidCinematics.LOG.info("[autoshot] at {} in {}", mc.player.position(), mc.level.dimension().location());
+        if (mc.getSingleplayerServer() == null) return;
+        tick++;
+        if (tick == 1) plan();
+        shoot(mc);
+        if (tick < waitUntil || STEPS.isEmpty()) return;
+        ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
+        if (p == null) return;
+        if (STEPS.peek().run(mc, p)) STEPS.poll();
+    }
+
+    private static void openWorld(Minecraft mc) {
+        worldAsked = true;
+        boolean exists = mc.getLevelSource().levelExists(WORLD);
+        GroidCinematics.LOG.info("[autoshot] {} world {}", exists ? "opening" : "creating", WORLD);
+        if (exists) {
+            mc.createWorldOpenFlows().loadLevel(mc.screen, WORLD);
+        } else {
+            GameRules rules = new GameRules();
+            rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+            rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
+            LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(20261006L, false, false), WorldPresets::createNormalWorldDimensions);
+        }
+    }
+
+    private static void cmd(ServerPlayer p, String c) {
+        GroidCinematics.LOG.info("[autoshot] /{}", c);
+        // on the server's own thread: off it, a level hands out no block entities and teleports race the client
+        p.getServer().execute(() -> p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), c));
+    }
+
+    private static void step(Step s) {
+        STEPS.add(s);
+    }
+
+    private static void wait(int ticks) {
+        STEPS.add((mc, p) -> {
+            waitUntil = tick + ticks;
+            return true;
+        });
+    }
+
+    private static void plan() {
+        int ax = OX + 42, ay = OY + 44, az = OZ + 42;
+        // the arena, built where it would stand: in the Nether
+        step((mc, p) -> {
+            cmd(p, "gamerule doMobSpawning false");
+            cmd(p, "execute in minecraft:the_nether run tp @s " + (ax + 0.5) + " " + (ay + 2) + " " + (az + 14.5) + " 180 10");
+            return true;
+        });
+        wait(80);
+        step((mc, p) -> {
+            // a bedrock marker under the arena's corner is set once all eight pieces are down
+            if (mc.level.getBlockState(new net.minecraft.core.BlockPos(OX, OY - 1, OZ)).is(net.minecraft.world.level.block.Blocks.BEDROCK)) return true;
+            for (int[] piece : PIECES) {
+                cmd(p, "execute in minecraft:the_nether run place template cataclysm:burning_arena" + piece[0] + " " + (OX + piece[1]) + " " + (OY + piece[2]) + " " + (OZ + piece[3]));
+            }
+            cmd(p, "execute in minecraft:the_nether run setblock " + OX + " " + (OY - 1) + " " + OZ + " minecraft:bedrock");
+            return true;
+        });
+        wait(40);
+        // stood on the floor towards the south gate, looking at the altar; held up by the scenes, unhurt
+        step((mc, p) -> {
+            cmd(p, "execute in minecraft:the_nether run tp @s " + (ax + 0.5) + " " + (ay) + " " + (az + 13.5) + " 180 5");
+            cmd(p, "gamemode survival");
+            cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            cmd(p, "kill @e[type=cataclysm:ignis]");
+            cmd(p, "time set midnight");
+            return true;
+        });
+        wait(30);
+        step((mc, p) -> {
+            Screenshot.grab(mc.gameDirectory, "cine_arena.png", mc.getMainRenderTarget(), m -> {});
+            return true;
+        });
+        boolean all = MODE.equals("ignis") || MODE.equals("true");
+        if (all || MODE.equals("intro")) {
+            com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro b = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro();
+            SHOTS.put("ignis_intro", new int[]{4, 26, b.dark + 12, b.ashes + 20, b.veins + 16, b.veins + 52, b.veins + 80, b.vortex + 30, b.feed + 20,
+                    b.ignite + 2, b.ignite + 8, b.forged + 20, b.forged + 55, b.eyes + 6, b.eyes + 16, b.rise + 20, b.raise, b.point + 10,
+                    b.burn + 6, b.slam + 2, b.slam + 12, b.title + 20, b.title + 60});
+            step((mc, p) -> {
+                cmd(p, "groidcine ignis intro");
+                return true;
+            });
+            waitScene("ignis_intro");
+            wait(60);
+        }
+        if (all || MODE.equals("soulfire") || MODE.equals("berserk") || MODE.equals("death")) {
+            step((mc, p) -> {
+                if (mc.level.getEntitiesOfClass(com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity.class,
+                        mc.player.getBoundingBox().inflate(64)).isEmpty()) {
+                    cmd(p, "execute in minecraft:the_nether run summon cataclysm:ignis " + (ax + 0.5) + " " + (ay + 1) + " " + (az + 0.5));
+                }
+                return true;
+            });
+            wait(40);
+        }
+        if (all || MODE.equals("soulfire")) {
+            com.groid.cinematics.cataclysm.ignis.IgnisBeats.Soulfire s = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Soulfire();
+            int burst = s.release + 9;
+            SHOTS.put("ignis_soulfire", new int[]{8, 40, s.dimmed + 10, s.dimmed + 50, s.behold + 20, s.behold + 55, burst + 1, burst + 10, burst + 24, s.end - 6});
+            step((mc, p) -> {
+                cmd(p, "groidcine ignis soulfire");
+                return true;
+            });
+            waitScene("ignis_soulfire");
+            wait(60);
+        }
+        if (all || MODE.equals("berserk")) {
+            com.groid.cinematics.cataclysm.ignis.IgnisBeats.Berserk s = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Berserk();
+            int shatter = s.release + 38;
+            SHOTS.put("ignis_berserk", new int[]{8, s.enough + 4, s.cast + 20, s.cast + 50, s.release + 10, shatter + 1, shatter + 14, s.burn + 10});
+            step((mc, p) -> {
+                cmd(p, "groidcine ignis berserk");
+                return true;
+            });
+            waitScene("ignis_berserk");
+            wait(60);
+        }
+        if (all || MODE.equals("death")) {
+            com.groid.cinematics.cataclysm.ignis.IgnisBeats.Death s = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Death();
+            SHOTS.put("ignis_death", new int[]{10, 40, 60, s.quiet + 20, s.thanks + 8, s.title + 20, s.title + 60, s.release + 56});
+            step((mc, p) -> {
+                cmd(p, "groidcine ignis death");
+                return true;
+            });
+            waitScene("ignis_death");
+            wait(40);
+        }
+        step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] done");
+            mc.stop();
+            return true;
+        });
+    }
+
+    /** Waits for the scene to start, then for it to end (or two minutes). */
+    private static void waitScene(String key) {
+        int[] since = {-1};
+        step((mc, p) -> {
+            if (since[0] < 0) since[0] = tick;
+            boolean on = ClientScenes.running(key);
+            if (on) {
+                since[0] = Integer.MAX_VALUE;
+                return false;
+            }
+            return since[0] == Integer.MAX_VALUE || tick - since[0] > 200;
+        });
+    }
+
+    private static void shoot(Minecraft mc) {
+        SceneCtx c = ClientScenes.ctx();
+        if (c == null) return;
+        int[] at = SHOTS.get(c.key);
+        if (at == null) return;
+        int t = c.t();
+        for (int i = 0; i < at.length; i++) {
+            if (at[i] != t) continue;
+            String name = String.format("cine_%s_%02d_t%03d.png", c.key.replace("ignis_", ""), i, t);
+            if (!taken.add(name)) continue;
+            Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), m -> {});
+            var e = c.subject();
+            GroidCinematics.LOG.info("[autoshot] {} (subject {}{})", name, e == null ? "none" : e.blockPosition().toShortString(),
+                    e instanceof com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity ig
+                            ? " anim " + ig.getAnimationTick() + " phase " + ig.getBossPhase() + " noai " + ig.isNoAi() : "");
+        }
+    }
+}
