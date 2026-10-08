@@ -144,7 +144,7 @@ VOICES = {
     # clone: the reference recording (~/Desktop/ignis.mp3, kept in tools/.cache/voice/ignis/ref/): a huge hall, more chest
     'ignis': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-2.0, sub=0.2, drive=1.6, room=(2.8, 0.2), air=0.0),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
-    'maledictus': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-1.5, sub=0.15, drive=1.5, room=(2.4, 0.2), air=0.0),
+    'maledictus': dict(engine='clone', lufs=-13.0, tail=0.02, ceiling=0.8, pitch=-1.5, sub=0.15, drive=1.5, room=(2.4, 0.2), air=0.0),
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }

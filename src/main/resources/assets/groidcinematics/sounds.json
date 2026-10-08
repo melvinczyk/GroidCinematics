@@ -69,5 +69,14 @@
   "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
   "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
   "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
-  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]},
+  "voice.maledictus.mal_cold": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_cold"}]},
+  "voice.maledictus.mal_come": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_come"}]},
+  "voice.maledictus.mal_dead": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_dead"}]},
+  "voice.maledictus.mal_debt": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_debt"}]},
+  "voice.maledictus.mal_end1": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end1"}]},
+  "voice.maledictus.mal_end2": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end2"}]},
+  "voice.maledictus.mal_helvar": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_helvar"}]},
+  "voice.maledictus.mal_notyou": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_notyou"}]},
+  "voice.maledictus.mal_rise": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_rise"}]}
 }

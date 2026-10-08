@@ -1,5 +1,6 @@
 package com.groid.cinematics.cataclysm.ignis.client;
 
+import com.groid.cinematics.cataclysm.CataFx;
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity;
 import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
@@ -111,12 +112,12 @@ public final class IgnisSoulfireScript implements CineScript, IgnisStage.Acting 
         RandomSource rnd = c.random(t);
         Vec3 heart = IgnisStage.heartOr(e), head = IgnisStage.headOr(e);
         CineFx.vignette(t >= 20 && t < burst ? 0.7F : 0.15F);
-        if (t == 0) IgnisReal.at("cataclysm:ignis_hurt", head, 3, 0.7F);
+        if (t == 0) CataFx.at("cataclysm:ignis_hurt", head, 3, 0.7F);
         if (t == 22) {
-            IgnisReal.at("minecraft:block.fire.extinguish", heart, 3, 0.5F);
-            IgnisReal.flat("minecraft:block.beacon.deactivate", 1.2F, 0.6F);
+            CataFx.at("minecraft:block.fire.extinguish", heart, 3, 0.5F);
+            CataFx.flat("minecraft:block.beacon.deactivate", 1.2F, 0.6F);
         }
-        if (t > 30 && t < burst && (t - 30) % 20 == 0) IgnisReal.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.7F + 0.25F * (t / (float) burst));
+        if (t > 30 && t < burst && (t - 30) % 20 == 0) CataFx.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.7F + 0.25F * (t / (float) burst));
         // what is left of his fire: smoke off his armour
         if (t > 22 && t < burst && t % 3 == 0) {
             Ember.drift(heart.add((rnd.nextFloat() - 0.5) * 2, (rnd.nextFloat() - 0.5) * 2, (rnd.nextFloat() - 0.5) * 2), new Vec3(0, 0.05, 0),
@@ -124,8 +125,8 @@ public final class IgnisSoulfireScript implements CineScript, IgnisStage.Acting 
         }
         if (t == b.dimmed) CineSound.line(IgnisBeats.BANK, "soul_dimmed", head, IgnisIntroScript.NAME, IgnisIntroScript.NAME_COLOR);
         if (t == b.dimmed + 32) {
-            IgnisReal.at("minecraft:block.respawn_anchor.charge", heart, 2, 1.4F);
-            IgnisReal.at("minecraft:particle.soul_escape", heart, 3, 0.7F);
+            CataFx.at("minecraft:block.respawn_anchor.charge", heart, 2, 1.4F);
+            CataFx.at("minecraft:particle.soul_escape", heart, 3, 0.7F);
         }
         if (t == b.behold) CineSound.line(IgnisBeats.BANK, "soul_behold", head, IgnisIntroScript.NAME, 0x6FE6FF);
         if (t >= b.behold && t < burst) {
@@ -138,20 +139,20 @@ public final class IgnisSoulfireScript implements CineScript, IgnisStage.Acting 
                 Ember.converge(p, heart, rnd.nextFloat() < 0.6F ? "minecraft:soul_" + rnd.nextInt(11) : "minecraft:soul_fire_flame",
                         30 + rnd.nextInt(20), 0.35F + rnd.nextFloat() * 0.3F, 0xFFFFFF, 1);
             }
-            if ((t - b.behold) % 12 == 0) IgnisReal.at("minecraft:particle.soul_escape", heart, 3, 0.5F + rnd.nextFloat() * 0.5F);
-            if ((t - b.behold) % 25 == 0) IgnisReal.at("minecraft:entity.vex.charge", heart, 1.5F, 0.5F);
+            if ((t - b.behold) % 12 == 0) CataFx.at("minecraft:particle.soul_escape", heart, 3, 0.5F + rnd.nextFloat() * 0.5F);
+            if ((t - b.behold) % 25 == 0) CataFx.at("minecraft:entity.vex.charge", heart, 1.5F, 0.5F);
         }
         if (t == burst) {
             CineFx.flash(0xB8F8FF, 0.95F, 0.05F);
             CineFx.shake(heart, 40, 1.2F, 30);
-            IgnisReal.flat("cataclysm:flame_burst", 1.6F, 0.7F);
-            IgnisReal.flat("minecraft:entity.generic.explode", 1.3F, 0.6F);
-            IgnisReal.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.6F);
+            CataFx.flat("cataclysm:flame_burst", 1.6F, 0.7F);
+            CataFx.flat("minecraft:entity.generic.explode", 1.3F, 0.6F);
+            CataFx.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.6F);
             IgnisFx.burst(heart, 80, 1.0F, 0.6F, rnd, true);
             // the dead of his halls answer: pillars of soul fire round him
             for (int i = 0; i < 12; i++) {
                 double ang = Math.PI * 2 * i / 12 + rnd.nextDouble() * 0.3, r = 7 + rnd.nextDouble() * 9;
-                IgnisReal.strike(e.position().add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 3.2F, 60, 6, i % 4, true);
+                CataFx.strike(e.position().add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 3.2F, 60, 6, i % 4, true);
             }
         }
         if (t == burst + 10) {

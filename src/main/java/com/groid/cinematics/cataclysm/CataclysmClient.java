@@ -24,6 +24,7 @@ final class CataclysmClient {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
+            EntityRenderers.register(ModEntities.MALEDICTUS.get(), com.groid.cinematics.cataclysm.maledictus.client.MaledictusCineRenderer::new);
             ClientScenes.register(IgnisBeats.INTRO, IgnisIntroScript::new);
             ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
             ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);
@@ -32,6 +33,10 @@ final class CataclysmClient {
                     com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityCharterScript::new);
             com.groid.cinematics.cataclysm.scylla.client.ScyllaScripts.register();
             CullingCompat.protect(new ResourceLocation("cataclysm", "scylla"));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(true));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("cataclysm", "maledictus"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));

@@ -218,6 +218,25 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   `helvar_flat` (delete `run/saves/helvar_flat` first), kills every entity, places one arena at 2000 31 2000, films;
   `-Pcinedebug` logs his sword bones. `/groidcine helvar intro|fall|death|wait`.
 
+## Maledictus (`cataclysm/maledictus`)
+- Lore: a Builder spirit Helvar sealed in the Frosted Prison; remembers only him; his own name scratched out of every tablet. The
+  scenes (his bible tier B): **the Rising** and **his death**. Voice cloned from the user's recording (`~/Desktop/maledictus.mp3`, kept
+  in `tools/.cache/voice/maledictus/ref/`; a gruff Norse warrior), same pipeline as Ignis (`gen_voice.py maledictus`, per-boss
+  `LEAKS_BY` for the reference phrases the clone repeats, mastered `lufs -13`).
+- **Trigger**: the Cursed Tombstone (lit + redstone-powered; its block entity's `tickCount` hits 63 to summon). `MaledictusDirector`
+  watches right-clicks on it, holds the entity's `tickCount` at 62 until our `emerge` beat, then holds him (NoAI, unhurt). A Maledictus
+  that joins any other way (egg, boss respawner) gets the same scene without the tombstone (`RISE_SHORT`). Death: his `deathTime` held.
+- **Performance**: no AI means nothing plays his animations, and his combat attacks look like a fight. So his client model is replaced
+  (`MaledictusCineRenderer` / `MaledictusPoseModel`, parts by reflection, like Ignis) and the scene poses him on top of his idle
+  (`MaledictusStage`: bowed rising, head shake, hand to the face, fists, halberd levelled, raised, the roar with wings flared). The one
+  real animation used is his fall/landing (attack states 4, 5), set by the director as he comes down on the debt line.
+- **Effects are Cataclysm's own** (`CataFx`, shared with Ignis): Phantom Halberds (need `setState` + event 4; client entities are swept by
+  `CataFx.sweep`), spectral flame, After-image, ice shards (block particles), the prison's own stone raining; spectral strays (`Ghost`)
+  stand in ranks as the dead of the frost. Elder Futhark runes work in the world font (the death scene's HELVAR); in the Rising they
+  never showed against the crypt's dark, so that beat was dropped.
+- Test: `-Pautoshot=maledictus` builds the Frosted Prison where you stand (`/groidcine maledictus prison`: place structure, find its
+  tombstone, stand in front, light it), films the Rising, then kills him for the death. `/groidcine maledictus rise|death` too.
+
 ## Voice
 - **Clone** (Helvar): `tools/.cache/venv/Scripts/python tools/gen_voice.py helvar [line] [--redo a,b] [--more a,b] [--build]
   [--lang]`. Takes on **Modal** by default (`tools/voice_modal.py`, Papon's app and model volume, profile melvinczyk: one

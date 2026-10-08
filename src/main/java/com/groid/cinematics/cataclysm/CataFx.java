@@ -146,6 +146,12 @@ public final class CataFx {
         }
     }
 
+    /** One shard of a block at {@code at}, moving at {@code v}. */
+    public static void shardsAt(net.minecraft.world.level.block.state.BlockState state, Vec3 at, Vec3 v) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null) level.addParticle(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, state), true, at.x, at.y, at.z, v.x, v.y, v.z);
+    }
+
     /** A Phantom Halberd stabbed down at {@code p} (Maledictus's own spectral spear), client-side; {@code kind} 1-4 its stab, gone after {@code life} ticks. */
     public static void halberd(Vec3 p, float yaw, int delay, int kind, int life) {
         ClientLevel level = Minecraft.getInstance().level;
