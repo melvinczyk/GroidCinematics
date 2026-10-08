@@ -26,19 +26,30 @@ public final class ImmortalBeats {
         return EntityImmortalBoss.DIE_ANIMATION.getDuration();
     }
 
+    public static int ticks(com.eeeab.animate.server.animation.Animation a) {
+        return a.getDuration();
+    }
+
     /**
-     * The Ward Wakes: the Builders' hall, empty and dark. Their rune circle draws itself on the floor, rune by rune. One
-     * drum, and the skeleton ranks stand up out of the floor together, facing the door. The inscription writes itself in
-     * the air: THE LAND SHALL NOT BE TAKEN. The circle spins up; the core in its chest lights; it wakes in its own
-     * animation (the roar at the end), the title under it.
+     * The Ward Wakes: a relic that has slept in the dark for ten thousand years, waiting for a threat to the Overworld. The
+     * floor cracks and hums (subsonic); the Builders' power circle (the mod's own) fades in and turns; veins of light run
+     * across the floor into it; one drum, and the dead ranks climb out of the ground, eyes lit; the inscription writes
+     * itself, THE LAND SHALL NOT BE TAKEN; the core lights and the circle's power pours into it (arcs, sparks, columns);
+     * it wakes in its own animation, then shows what it is: the ground slam, the uppercut, and the power unleashed, the title.
      */
     public static final class Wake {
-        public final int circle = 20, ranks = 74, script = 132, core = 204, release = 252, roar, title, end;
+        public final int circle = 24, veins = 66, ranks = 108, script = 160, core = 218, release = 284;
+        public final int g1, g2, g3, strike1, strike2, burst, title, end;
 
         public Wake() {
-            roar = release + 62;
-            title = release + spawnTicks() + 6;
-            end = title + 84;
+            g1 = release + spawnTicks() + 4;
+            strike1 = g1 + Math.round(ticks(EntityImmortalBoss.SMASH_GROUND_ANIMATION1) * 0.5F);
+            g2 = g1 + ticks(EntityImmortalBoss.SMASH_GROUND_ANIMATION1) + 6;
+            strike2 = g2 + Math.round(ticks(EntityImmortalBoss.SHORYUKEN_ANIMATION) * 0.4F);
+            g3 = g2 + ticks(EntityImmortalBoss.SHORYUKEN_ANIMATION) + 6;
+            burst = g3 + Math.round(ticks(EntityImmortalBoss.UNLEASH_ENERGY_ANIMATION) * 0.45F);
+            title = burst + 16;
+            end = g3 + ticks(EntityImmortalBoss.UNLEASH_ENERGY_ANIMATION) + 80;
         }
     }
 
