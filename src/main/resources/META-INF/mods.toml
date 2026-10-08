@@ -41,6 +41,14 @@ ${mod_description}
     versionRange="[1.20.1-0.98,)"
 
 
+# The Divine Chariot's scenes (Cult of Azazel).
+[[dependencies.${mod_id}]]
+    modId="netherman"
+    mandatory=false
+    versionRange="[1.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # The Roaring Knight's scene.
 [[dependencies.${mod_id}]]
     modId="roaring"

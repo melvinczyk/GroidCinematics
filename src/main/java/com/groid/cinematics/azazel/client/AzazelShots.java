@@ -1,0 +1,358 @@
+package com.groid.cinematics.azazel.client;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.azazel.AzazelBeats;
+import com.groid.cinematics.client.dev.AutoShot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Dev: AutoShot's {@code azazel*} modes. The Chariot lives in the Lair of the Nether Mansion (Cult of Azazel's {@code mansion_boss}),
+ * so that is where it is filmed: the real structure, placed in the Nether, the rite built on its nave floor, and the last block of it
+ * placed by a player (the mod's own trigger), so the scene is proven on the mod's own way in.
+ * <ul>
+ * <li>{@code azazel}: all of it, in order: the rite; the Descent; the Mind Broken; the ledger; a bare re-form (what Entity
+ *     Respawner makes) and the Descent again; the spawn command; a second death.</li>
+ * <li>{@code azazeldescent}: the rite and its Descent only. {@code azazelfall}: the rite, the Descent, the death.</li>
+ * <li>{@code azazeldeath}: only the Mind Broken (a Chariot made with the director silenced, then a last blow). {@code azazelphase}: the rite, the Descent, both phases.</li>
+ * <li>{@code azazelscout}: the Lair from a few places.</li>
+ * </ul>
+ */
+public final class AzazelShots {
+    private AzazelShots() {}
+
+    static final int X = 3000, Y = 40, Z = 3000;
+    /** The rite's socle, in the Lair's nave (world coordinates; y is found on the floor). */
+    private static final int RX = X + 23, RZ = Z + 24;
+    private static int floor = Integer.MIN_VALUE;
+
+    public static void plan() {
+        String mode = AutoShot.mode();
+        if (mode.equals("azazelscout")) {
+            scout();
+            return;
+        }
+        if (mode.equals("azazelledger")) {
+            ledger();
+            return;
+        }
+        arrive();
+        if (mode.equals("azazeldeath")) {
+            // the death alone, for tuning it: a Chariot made with the director silenced, then a last blow
+            quietChariot();
+            death(1);
+            return;
+        }
+        boolean all = mode.equals("azazel");
+        rite();
+        descent(1);
+        if (all || mode.equals("azazelfall") || mode.equals("azazelphase")) {
+            phases();
+        }
+        if (all || mode.equals("azazelfall")) {
+            death(1);
+        }
+        if (all) {
+            // what Entity Respawner makes: a bare Chariot where the last one stood
+            reform();
+            descent(2);
+            // an egg or a command
+            summonAgain();
+            descent(3);
+            death(2);
+        }
+    }
+
+    private static void cmd(net.minecraft.server.level.ServerPlayer p, String c) {
+        AutoShot.cmd(p, "execute in minecraft:the_nether run " + c);
+    }
+
+    // ------------------------------------------------------------------ the Lair
+
+    private static void arrive() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "gamerule screenShake false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + 24) + " " + (Y + 60) + " " + (Z + 24) + " 0 90");
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            // every boss left from an earlier run goes first; the structure's own people are placed with it
+            AutoShot.cmd(p, "groidcine azazel purge");
+            cmd(p, "kill @e[type=netherman:azazel_human]");
+            cmd(p, "place template netherman:mansion_boss " + X + " " + Y + " " + Z);
+            return true;
+        });
+        AutoShot.wait(120);
+        // the floor of the nave under the rite
+        AutoShot.step((mc, p) -> {
+            for (int y = Y + 46; y > Y + 10; y--) {
+                var below = mc.level.getBlockState(new BlockPos(RX, y - 1, RZ));
+                if (!below.isAir() && mc.level.getBlockState(new BlockPos(RX, y, RZ)).isAir() && mc.level.getBlockState(new BlockPos(RX, y + 1, RZ)).isAir()) {
+                    floor = y;
+                    break;
+                }
+            }
+            GroidCinematics.LOG.info("[autoshot] the nave floor at {} {} {}", RX, floor, RZ);
+            return floor != Integer.MIN_VALUE;
+        });
+    }
+
+    /** The rite built (gold N/E/S/W, ancient debris on the corners, the Blackstone Socle in the middle), the last debris left for a player. */
+    private static void rite() {
+        AutoShot.step((mc, p) -> {
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "fill " + (RX - 1) + " " + floor + " " + (RZ - 1) + " " + (RX + 1) + " " + (floor + 3) + " " + (RZ + 1) + " minecraft:air");
+            cmd(p, "setblock " + RX + " " + floor + " " + RZ + " netherman:nether_spawner");
+            cmd(p, "setblock " + RX + " " + floor + " " + (RZ - 1) + " minecraft:gold_block");
+            cmd(p, "setblock " + RX + " " + floor + " " + (RZ + 1) + " minecraft:gold_block");
+            cmd(p, "setblock " + (RX - 1) + " " + floor + " " + RZ + " minecraft:gold_block");
+            cmd(p, "setblock " + (RX + 1) + " " + floor + " " + RZ + " minecraft:gold_block");
+            cmd(p, "setblock " + (RX - 1) + " " + floor + " " + (RZ - 1) + " minecraft:ancient_debris");
+            cmd(p, "setblock " + (RX + 1) + " " + floor + " " + (RZ - 1) + " minecraft:ancient_debris");
+            cmd(p, "setblock " + (RX - 1) + " " + floor + " " + (RZ + 1) + " minecraft:ancient_debris");
+            cmd(p, "gamemode survival");
+            cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "az_rite_built.png");
+            return true;
+        });
+    }
+
+    /** The player puts the last ancient debris down, as the mod's trigger wants (any block placed beside the socle). */
+    private static void placeLast(net.minecraft.server.level.ServerPlayer p) {
+        var level = p.serverLevel();
+        var pos = new BlockPos(RX + 1, floor, RZ + 1);
+        var on = pos.below();
+        level.getServer().execute(() -> {
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.ANCIENT_DEBRIS, 1));
+            // sneaking: the floor under it may be a block that answers a click (then nothing is placed)
+            p.setShiftKeyDown(true);
+            var hit = new BlockHitResult(Vec3.atCenterOf(on).add(0, 0.5, 0), Direction.UP, on, false);
+            var res = p.gameMode.useItemOn(p, level, p.getItemInHand(InteractionHand.MAIN_HAND), InteractionHand.MAIN_HAND, hit);
+            p.setShiftKeyDown(false);
+            GroidCinematics.LOG.info("[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})", res, level.getBlockState(pos).getBlock(),
+                    level.getBlockState(on).getBlock(), p.gameMode.getGameModeForPlayer(), p.getItemInHand(InteractionHand.MAIN_HAND));
+        });
+    }
+
+    // ------------------------------------------------------------------ scenes
+
+    private static void descent(int n) {
+        AzazelBeats.Descent b = new AzazelBeats.Descent();
+        AutoShot.shots(AzazelBeats.DESCENT, 6, 40, 100, b.column + 30, b.descend + 30, b.descend + 70, b.touch + 3, b.touch + 12, b.mask + 20, b.hands + 30, b.hands + 44,
+                b.wider + 12, b.work + 20, b.work + 40, b.title + 16, b.title + 40, b.release - 10);
+        if (n == 1) {
+            AutoShot.step((mc, p) -> {
+                placeLast(p);
+                return true;
+            });
+        }
+        if (n > 1) {
+            // the shots are named by the scene's tick, so a repeat is proven by two frames of its own
+            AutoShot.wait(b.descend + 60);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "az_descent_" + n + "_a.png");
+                return true;
+            });
+            AutoShot.wait(100);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "az_descent_" + n + "_b.png");
+                return true;
+            });
+        }
+        AutoShot.wait(20);
+        AutoShot.waitScene(AzazelBeats.DESCENT);
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            var list = com.groid.cinematics.azazel.AzazelDirector.near(p, 80);
+            for (var a : list) {
+                GroidCinematics.LOG.info("[autoshot] after descent {}: chariot {} state {} invisible {} aggro {} pos {}", n, a.getId(),
+                        a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE), a.isInvisible(),
+                        a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO), a.position());
+            }
+            if (list.isEmpty()) GroidCinematics.LOG.warn("[autoshot] after descent {}: NO chariot", n);
+            AutoShot.grab(mc, "az_after_descent_" + n + ".png");
+            return true;
+        });
+    }
+
+    /** Hurt to half health and then to a quarter, as a fight would: the mod marks each, and each is a scene. */
+    private static void phases() {
+        AzazelBeats.Phase b = new AzazelBeats.Phase();
+        for (int ph = 1; ph <= 2; ph++) {
+            final int phase = ph;
+            AutoShot.shots(AzazelBeats.PHASE[ph - 1], 4, b.crack + 10, b.crack + 36, b.a + 30, b.b + 20, b.wings + 10, b.shock + 6, b.release - 6);
+            AutoShot.step((mc, p) -> {
+                p.getServer().execute(() -> {
+                    for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
+                        a.setHealth(a.getMaxHealth() * (phase == 1 ? 0.49F : 0.24F));
+                        GroidCinematics.LOG.info("[autoshot] chariot hurt to {}/{} for phase {}", a.getHealth(), a.getMaxHealth(), phase);
+                    }
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
+                    GroidCinematics.LOG.info("[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}", phase, a.getHealth(), a.getMaxHealth(),
+                            a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.PHASE_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE),
+                            a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.MERCY_TICK), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO), a.tickCount, a.isNoAi(), a.isInvisible());
+                }
+                return true;
+            });
+            AutoShot.waitScene(AzazelBeats.PHASE[ph - 1]);
+            AutoShot.wait(40);
+            AutoShot.step((mc, p) -> {
+                for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
+                    GroidCinematics.LOG.info("[autoshot] after phase {}: state {} phase {} aggro {} invisible {}", phase, a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE),
+                            a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.PHASE_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO), a.isInvisible());
+                }
+                AutoShot.grab(mc, "az_after_phase_" + phase + ".png");
+                return true;
+            });
+        }
+    }
+
+    private static void death(int n) {
+        AzazelBeats.Fall b = new AzazelBeats.Fall();
+        AutoShot.shots(AzazelBeats.FALL, 4, 30, b.sorry + 40, b.sorryEnd + 10, b.mind + 50, b.fool + 60, b.hold + 60, b.crack + 10, b.crack + 40, b.plunge + 4, b.dive + 30,
+                b.black + 10, b.ladder + 20, b.ladder + 70, b.newTiers + 30, b.newTiers + 70, b.loose + 20, b.loose + 70, b.title + 20, b.title + 60, b.release - 10);
+        AutoShot.step((mc, p) -> {
+            // a last blow: the mod's own health hook takes it from there (the data route is how the dragon's death is tested too)
+            cmd(p, "data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.waitScene(AzazelBeats.FALL);
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            var list = com.groid.cinematics.azazel.AzazelDirector.near(p, 80);
+            GroidCinematics.LOG.info("[autoshot] after death {}: {} chariot(s) left; ledger flag cmd follows", n, list.size());
+            cmd(p, "groidcine azazel ledger get");
+            AutoShot.grab(mc, "az_after_death_" + n + ".png");
+            return true;
+        });
+    }
+
+    /**
+     * The ledger as data reads it: a test pack in the world ({@code run/saves/azazel_flat/datapacks/groid_test}: a loot table and a recipe
+     * gated behind {@code groidcinematics:ledger}) before the flag, after it, and after a {@code /reload}.
+     */
+    private static void ledger() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "groidcine azazel ledger clear chariot_dead");
+            AutoShot.cmd(p, "clear @s");
+            AutoShot.cmd(p, "loot give @s loot groid:gated");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: flag unset: gated loot gave {} diamond(s), recipe present: {}", p.getInventory().countItem(Items.DIAMOND),
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "groidcine azazel ledger set chariot_dead");
+            AutoShot.cmd(p, "loot give @s loot groid:gated");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: flag set: gated loot gave {} diamond(s) in all, recipe present (before /reload): {}", p.getInventory().countItem(Items.DIAMOND),
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "scoreboard players get chariot_dead groid_ledger");
+            AutoShot.cmd(p, "reload");
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: after /reload: recipe present: {}",
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "groidcine azazel ledger clear chariot_dead");
+            return true;
+        });
+        AutoShot.wait(10);
+    }
+
+    private static void quietChariot() {
+        AutoShot.step((mc, p) -> {
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "groidcine azazel quiet on");
+            cmd(p, "summon netherman:azazel " + RX + ".5 " + floor + " " + RZ + ".5");
+            return true;
+        });
+        AutoShot.wait(50);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine azazel quiet off");
+            return true;
+        });
+        AutoShot.wait(10);
+    }
+
+    /** What Entity Respawner makes: a bare Chariot (no state of the old one) where the last stood. */
+    private static void reform() {
+        AutoShot.step((mc, p) -> {
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "summon netherman:azazel " + RX + ".5 " + floor + " " + RZ + ".5");
+            return true;
+        });
+    }
+
+    private static void summonAgain() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine azazel purge");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            cmd(p, "groidcine azazel descend");
+            return true;
+        });
+    }
+
+    // ------------------------------------------------------------------ scouting
+
+    /** Places the Lair as it stands in the Nether and films it from a few places. */
+    private static void scout() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + 24) + " " + (Y + 60) + " " + (Z + 24) + " 0 90");
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:the_nether run place template netherman:mansion_boss " + X + " " + Y + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        int[][] spots = {{24, 30, 8, 0, 10}, {10, 30, 24, 270, 10}, {24, 32, 40, 180, 10}, {15, 30, 24, 90, 5}};
+        for (int i = 0; i < spots.length; i++) {
+            final int[] s = spots[i];
+            final int n = i;
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + s[0]) + " " + (Y + s[1]) + " " + (Z + s[2]) + " " + s[3] + " " + s[4]);
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "az_scout_" + n + ".png");
+                return true;
+            });
+        }
+    }
+}
