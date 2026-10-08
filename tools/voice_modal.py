@@ -2,7 +2,7 @@
 reference recording, Whisper checks every take. Driven by tools/gen_boss_voice.py, which calls these
 functions through `modal run`; nothing here runs on the Mac.
 
-  transcribe(audio)                    Whisper large-v3 on the reference: the text, with word timings
+  transcribe(audio)                    Whisper (small by default, see WHISPER) on the reference: the text, with word timings
   clone(ref, ref_text, lines, takes)   `takes` takes of every line (different seeds), each transcribed
                                        back so the caller can keep the one that says the line best, with how sure
                                        Whisper was of each word (conf: the mean, minconf: the least: how clearly it
@@ -28,12 +28,17 @@ TTS_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-Base'
 # than the L40S, cheaper a line). GROIDCINE_GPU=L40S for speed.
 GPU = os.environ.get('GROIDCINE_GPU', 'L4')
 
+# COST FIRST (2026-10-08, the user: "do the most to reduce usage cost on Modal, prioritize cost rather than performance"): the cheapest
+# GPU that holds the model (an L4, 24 GB), the small Whisper (only used to pick takes), and callers send every line to ONE container
+# (the models load once) with few takes. GROIDCINE_GPU / GROIDCINE_WHISPER override for a job that really needs more.
+WHISPER = os.environ.get('GROIDCINE_WHISPER', 'small')
+
 
 def _whisper():
     import os
     os.environ.setdefault('HF_HOME', '/data/hf')
     import whisper
-    return whisper.load_model('large-v3', download_root='/data/whisper')
+    return whisper.load_model(WHISPER, download_root='/data/whisper')
 
 
 def _wav_bytes(data, sr):

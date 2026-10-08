@@ -102,6 +102,8 @@ The condensed lore in older versions of this file has been intentionally removed
 Voice tooling:
 `tools/gen_voice.py`
 
+Modal is for cost, not speed: one container, an L4, few takes (see `tools/voice_modal.py`).
+
 Generated voice data should not be hand-edited. Generated scene timing/JSON should be regenerated through the tooling.
 
 ## Build / Test

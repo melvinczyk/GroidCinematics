@@ -98,3 +98,30 @@ Frames land in `run/screenshots/cine_azazel_*`; `python tools/sheet.py "cine_aza
 Verified in game (Forge 47.4.10, Cult of Azazel 1.1.4.12): the rite (player-placed) -> Descent -> hurt to 49% -> phase 1 -> 24% -> phase 2 ->
 last blow -> Mind Broken -> the mod's own ending (gold, barrel, removal) -> ledger flag set. Re-form (a bare `/summon`, what Entity
 Respawner makes) -> Descent; spawn command -> Descent; second death. (see the run log in the PR / commit message for the final result.)
+
+## The Hadean Enforcer (Hadean Breathe 0.25.5 on vzling 0.98.7)
+
+Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.hadean`, config `hadean_breathe.hadean`.
+
+| Scene | Key | When | Status |
+|---|---|---|---|
+| The Last Oath (about 72 s) | `hadean_wake` | every time he joins the world: the Enforcer Altar (a Hadean Echo over it, 120 ticks), an egg, a command, a respawner | done, verified (altar path) |
+| The Gate Holds (about 42 s) | `hadean_death` | his death | done, verified |
+
+- **Hold:** on join he is held (no AI, unhurt, `spawned` set, spawn process off: the mod's own 290-tick spawn is his `aiStep` and does not run).
+  Let go standing where the altar was, targeting the nearest player. Death: the mod runs it on `deathTime` (blast, altar remade, chest placed
+  and removal at 120); the clock is held at 112 until the scene's blast beat.
+- **His blast:** the mod's death blast (power 8, mob griefing) in a hall of a thousand chests stalled the server; `HadeanDirector.onExplosion`
+  keeps the same blast with `ExplosionInteraction.NONE`.
+- **Body:** `HadeanCineRenderer`/`HadeanPoseModel` (a `Performance.Sink`) clear his own animation and lay the scene's. His SPAWN clip keeps
+  the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose_hadean.py`
+  from `tools/bb_hadean.py`, Blockbench MCP on :3000); the rise and the arms-out stance are the clip. Dev: `/groidcine hadean look` scrubs his clips.
+- **Look:** slow on purpose (long holds, silences between his lines), his lights are hand-drawn orbs (`HadeanFx.orb`), sound effects sit at
+  0.3 of their written volume under his voice (0.12 while he speaks).
+- **Voice:** `tools/gen_voice.py hadean`; clone of Yura (Elden Ring) from a 10.8 s reference kept in `tools/.cache/voice/hadean/ref` (not
+  committed). **Modal is run for cost, not speed:** one container for all lines, an L4, Whisper small, 2 takes (`voice_modal.py`, `TAKES`).
+
+### Testing
+`./gradlew runClient -Pautoshot=hadean` (altar summon, command summon, both deaths), `hadeanwake`, `hadeandeath`, `hadeanspawn`, `hadeanlook`.
+Always in the real arena (`hadean_breathe:enforcer_arena` placed in the Nether, a Hadean Echo summoned over the real altar). Delete
+`run/saves/hadean_flat` between runs (the template's own mobs pile up and lag the server) and kill everything but the player after placing it.

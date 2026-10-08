@@ -1,0 +1,43 @@
+package com.groid.cinematics.hadean;
+
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.CullingCompat;
+import com.groid.cinematics.command.CineCommand;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Hadean Breathe (only loaded with it installed). So far: the Hadean Enforcer, Ignis's sworn sword, kept by Helvar under a blue candle. */
+public final class HadeanCompat {
+    private HadeanCompat() {}
+
+    public static void init(IEventBus modBus) {
+        MinecraftForge.EVENT_BUS.register(HadeanDirector.class);
+        CineCommand.branch(HadeanCommands::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
+    }
+
+    private static void client(IEventBus modBus) {
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.hadean.client.HadeanClientEvents.class);
+        if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("hadean")) {
+            com.groid.cinematics.client.dev.AutoShot.otherPlan = com.groid.cinematics.hadean.client.HadeanShots::plan;
+            // a fresh world each run (delete run/saves/hadean_flat first): the Nether is the Nether whatever the overworld is
+            com.groid.cinematics.client.dev.AutoShot.world = "hadean_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+        }
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it
+            var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("hadean_breathe", "hadean_enforcer"));
+            if (type != null) net.minecraft.client.renderer.entity.EntityRenderers.register(
+                    (net.minecraft.world.entity.EntityType<vzling.hadean.breathe.entity.mob.boss.HadeanEnforcerEntity>) type,
+                    com.groid.cinematics.hadean.client.HadeanCineRenderer::new);
+            ClientScenes.register(HadeanBeats.WAKE, com.groid.cinematics.hadean.client.HadeanWakeScript::new);
+            ClientScenes.register(com.groid.cinematics.hadean.client.HadeanLookScript.KEY, com.groid.cinematics.hadean.client.HadeanLookScript::new);
+            ClientScenes.register(HadeanBeats.DEATH, com.groid.cinematics.hadean.client.HadeanDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("hadean_breathe", "hadean_enforcer"));
+        }));
+    }
+}

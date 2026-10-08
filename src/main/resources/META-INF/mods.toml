@@ -72,3 +72,11 @@ ${mod_description}
     versionRange="[1,)"
     ordering="AFTER"
     side="BOTH"
+
+# The Hadean Enforcer's scenes (Hadean Breathe, on the vzling library).
+[[dependencies.${mod_id}]]
+    modId="hadean_breathe"
+    mandatory=false
+    versionRange="[0.25,)"
+    ordering="AFTER"
+    side="BOTH"
