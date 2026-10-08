@@ -145,10 +145,19 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   him (`GroidCineHeld`), done flags `GroidCineDone`.
 - Client: `IgnisCineRenderer` replaces Cataclysm's (enqueued client setup), `IgnisPoseModel` (bones by reflection), 
   `IgnisCineLayer` (white-hot pass, flares, bone positions into `IgnisStage`). Rig: front −Z, Y down; rot X > 0 tips forward.
-- **The King's return** (Rekindling, after the sword rises): `king` ("I am Ignis. King of the Nether...", orbit), `domain`
-  ("Every flame in this realm...": 18 fire pillars stand up round the horizon, r 34-56, `IgnisIntroScript.kingdom`), `awe`
-  ("Hear it, Nether...": wheel of fire + rays behind his head, three realm-wide rings, shake/flash), then `point`. Lines
-  `intro_king/domain/return` (say voice). Intro is ~15 s longer than before.
+- **The Rekindling, redone (0.4.0)**: the king returns after 10,000 years, finds Helvar dead ("it was you who killed him"),
+  and has come to take his throne back from the player. Beats (`IgnisBeats.Intro`): ashes, helvar (blue candles snuffed),
+  veins (Flame Strikes run down the four roads, "ten thousand years"), vortex, ignite, forged, eyes, rise, raise, king ("I am
+  Ignis"), domain (18 Flame Strike pillars round the arena), reclaim, you, point ("Draw your blade"), burn ("Kneel before your
+  king... or burn.": slow stoop, sigils burn into the floor, shield slam lands on "burn"), title. **Effects are Cataclysm's
+  own** (`IgnisReal`: Flame Strike / Flame Jet entities and Ring / Roar / After-image particles spawned client-side; the
+  Flame Jet needs `handleEntityEvent(4)`; Ring/Roar/IGNIS_EXPLODE particles look like ugly pixel discs when large: avoid).
+  Nothing is hand-drawn but the ignition pillar and the slam shockwave. Camera: few cuts (`Shot.cut` only at 0, ignite, eyes,
+  king, burn/slam), one long orbit dark->ignite and one king->burn, `.asFree()` so wall avoidance does not hop it, aimed at
+  where he stands (not his bones, which jitter). All Ignis SFX go through `IgnisReal.at/flat` (x0.4) so his voice carries.
+- Phases/death (voiced): Soulfire "THE SOUL OF A KING" (soul Flame Strikes at the burst), No Quarter "WRATH OF THE NETHER", death
+  "FIRE QUENCHED" ("A kingdom. A crown. A name..." then "Visit the potato... and show him a good time."): on-screen titles are kept
+  short (lang, empty subtitles).
 - Burning Arena: templates `burning_arena1-8` (`AutoShot.PIECES`), altar at +42 +44 +42.
 - `IgnisShackles` (Rekindling): Helvar's seal: 12 blue candles snuffed through the dark, a blue floor sigil that breaks at the
   ignition, 8 spectral chains from the ring to Ignis snapping in pairs (`snap()`, eyes..raise), geysers at ignite/raise/slam,
@@ -204,7 +213,11 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   Venv: `py -3.12 -m venv tools/.cache/venv` + torch cu128, qwen-tts, demucs, faster-whisper, librosa, soundfile,
   pyloudnorm, modal.
 - Windows: run gen_voice with `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` (Modal prints a check mark; cp1252 crashes it).
-- **say** (Ignis, macOS only): `python3.11 tools/gen_voice.py ignis [line]`.
+- **Ignis is cloned too** (engine clone, from the user's recording `~/Desktop/ignis.mp3`, kept with its transcript and the joined
+  reference in `tools/.cache/voice/ignis/ref/`): `PYTHONUTF8=1 python3.11 tools/gen_voice.py ignis [line] [--redo a,b]` on the Mac
+  (Modal; needs `pip install pyloudnorm`). The clone often begins by repeating its reference ("I see you."): `cut_leak` finds it
+  with Whisper and cuts it. Mastered hot (`lufs -9.5`, `ceiling`), line lengths measured with a low tail threshold, +10 ticks
+  margin in `IgnisBeats.len`. Moods in `DIRECTION` (rumble, regal, wrath, roar, menace, warm, quiet).
 - Output: `sounds/voice/<boss>/<line>.ogg`, `sounds.json`, lang subtitles, `voice/<boss>.json` (ticks + loudness per tick);
   scenes re-time themselves from it. Generated JSON: never hand-edit; titles/names in `lang/en_us.json` are hand-kept.
 

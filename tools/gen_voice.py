@@ -44,25 +44,27 @@ SR = 44100
 
 LINES = {
     'ignis': {
-        # the Rekindling (the altar summon)
-        'intro_ashes': 'Who dares stir the ashes of the fallen?',
-        'intro_age': 'For an age, I have burned within these walls. And still... the flame hungers.',
-        'intro_feed': 'Then let it feed... on you.',
-        'intro_king': "I am Ignis. King of the Nether. Ten thousand years, I lay in another man's chains.",
-        'intro_domain': 'Every flame in this realm... burns by my leave.',
-        'intro_return': 'Hear it, Nether. Your king has come home.',
-        'intro_rise': 'Rise, challenger.',
-        'intro_burn': 'Burn... with me!',
+        # the Rekindling (the altar summon): the King of the Nether returns after ten thousand years, finds his jailer dead,
+        # and comes to take his throne back from the one who sits in it now
+        'intro_ashes': 'Who stirs the ashes... of a king?',
+        'intro_helvar': "The traitor's candles are cold. Helvar is dead... and it was you who killed him.",
+        'intro_dark': 'For ten thousand years, I waited in the dark. And now, the dark... remembers me.',
+        'intro_king': 'I am Ignis! King of the Nether! First flame of this world!',
+        'intro_domain': 'Every ember. Every ash. Every river of fire... is mine.',
+        'intro_reclaim': 'The traitor is gone, and his throne stands empty. I have come home, to take back my crown.',
+        'intro_you': 'And you, little warrior... You stand between a king, and his throne.',
+        'intro_rise': 'Draw your blade, challenger! Let the Nether witness my return!',
+        'intro_burn': 'Kneel before your king... or burn.',
         # Soulfire (two thirds health)
-        'soul_dimmed': 'You think my fire has dimmed?',
-        'soul_behold': 'Behold. The flame of every soul I have claimed!',
+        'soul_dimmed': 'Do you think the fire of a king... can be dimmed?',
+        'soul_behold': 'Behold! The souls the traitor hoarded... burn now for their king!',
         # No Quarter (one third health)
         'berserk_enough': 'Enough!',
-        'berserk_cast': 'Shield, and honour. I cast them aside!',
-        'berserk_burn': 'Now... burn!',
+        'berserk_cast': 'Away with the shield! Away with honour!',
+        'berserk_burn': 'Now you will know... the wrath of a king!',
         # the Extinguished Fire (death)
-        'death_quiet': 'The fire... at last... grows quiet.',
-        'death_thanks': 'Thank you.',
+        'death_quiet': 'A kingdom. A crown. A name. Ten thousand years... and all of it, ash.',
+        'death_thanks': 'Visit the potato... and show him a good time.',
     },
     # Helvar, the Underworld Knight (lore: lore/GROID_LORE_BIBLE.md in the pack, PART III: "a clerk with a sword"). Grave,
     # formal, never raises his voice; the dead are "kept", the living "not yet entered", the Grown "the gardeners", Azazel
@@ -104,7 +106,8 @@ LINES = {
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
 # sub: the octave-below layer's gain; drive: saturation; room: reverb seconds and wet mix.
 VOICES = {
-    'ignis': dict(say='Daniel', rate=128, pitch=-5.0, sub=0.42, drive=2.2, room=(1.6, 0.22), air=0.05),
+    # clone: the reference recording (~/Desktop/ignis.mp3, kept in tools/.cache/voice/ignis/ref/): a huge hall, more chest
+    'ignis': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-2.0, sub=0.2, drive=1.6, room=(2.8, 0.2), air=0.0),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }
@@ -114,7 +117,16 @@ VOICES = {
 HELVAR = ('You are Helvar, an ancient undead knight who rules the Nether: a deep, resonant, cold voice; you speak slowly '
           'and quietly, with absolute authority, never shouting, every sentence a plain statement of fact, a pause '
           'between sentences. ')
+IGNIS = ('You are Ignis, the ancient king of the Nether, a colossal knight of living fire: a vast, deep, resonant voice, '
+         'proud and ancient, absolute authority, every word weighty and unhurried. ')
 DIRECTION = {
+    'rumble': IGNIS + 'Waking from ten thousand years of sleep: very low and slow, a rumbling murmur, smouldering, dangerous.',
+    'menace': IGNIS + 'Your last words before the battle: very low, very slow and deadly calm, a vast voice almost whispering, every word a threat, "or burn" said like a growl from the bottom of a furnace. Not shouted. Terrifying.',
+    'warm': IGNIS + 'A final kindness: a dying king, spent and gentle, almost fond, as if handing on a last favour to an old friend; soft, slow, with a faint smile in the voice.',
+    'regal': IGNIS + 'A king declaring his birthright: proud, commanding, measured, with deep conviction.',
+    'wrath': IGNIS + 'Cold, righteous fury rising: the voice swelling, resonant, building to a roar but still controlled.',
+    'roar': IGNIS + 'A mighty battle cry that shakes the hall: explosive, thunderous, triumphant, at full strength.',
+    'quiet': IGNIS + 'A dying king at peace at last: quiet, weary, breathing slowly, the fire in the voice finally gone.',
     'read': HELVAR + 'Here you are reading names aloud from a ledger, to yourself: a low murmur, unhurried, almost bored, '
                      'like a clerk reading entries.',
     'grave': HELVAR + 'Grave and measured, each word weighed and placed.',
@@ -125,6 +137,12 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'ignis': {
+        'intro_ashes': 'rumble', 'intro_helvar': 'wrath', 'intro_dark': 'rumble', 'intro_king': 'roar', 'intro_domain': 'regal',
+        'intro_reclaim': 'regal', 'intro_you': 'wrath', 'intro_rise': 'roar', 'intro_burn': 'menace',
+        'soul_dimmed': 'wrath', 'soul_behold': 'roar', 'berserk_enough': 'roar', 'berserk_cast': 'wrath', 'berserk_burn': 'roar',
+        'death_quiet': 'quiet', 'death_thanks': 'warm',
+    },
     'helvar': {
         'hold': 'menace', 'farmer': 'read', 'entered': 'menace', 'orion': 'read', 'champion': 'read', 'scylla': 'read',
         'another': 'menace', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
@@ -295,13 +313,15 @@ def pick_take(boss, line, info):
             continue
         err = 0.0 if line in CHORUS or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
         pace = t['seconds'] / words
+        # the clone sometimes begins by repeating its reference recording (Ignis: "I see you...")
+        leak = boss == 'ignis' and re.match(r"\W*(i see you|there is no life|you cannot hide)", t['heard'].lower()) and not text.lower().startswith(('i see', 'there is', 'you cannot'))
         # slow is right for him (0.45-0.75 s a word); a take that drags past a second a word has lost the line
         slow = max(0.0, pace - 0.95) + max(0.0, 0.32 - pace)
         conf = 0.6 * t.get('conf', 0) + 0.4 * t.get('minconf', 0)
         score = 4.0 * (t.get('sim') or 0) + 1.2 * conf - 2.0 * slow
-        if '!' in t['heard'] and MOOD[boss][line] not in ('power',):
+        if '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath'):
             score -= 0.35          # he never raises his voice: a take Whisper heard exclaimed is a shout
-        cands.append((bool(clipped(y)), round(min(err, 0.6) * 5) / 5, -score, t['k']))
+        cands.append((bool(clipped(y)) or bool(leak), round(min(err, 0.6) * 5) / 5, -score, t['k']))
     if not cands:
         return None
     return min(cands)[-1]
@@ -345,7 +365,7 @@ def treat_clone(y, v, chorus=False):
     rev = signal.fftconvolve(dry, ir)[:len(dry)]
     rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
     out = (1 - wet) * dry + wet * rev
-    out = loud(out, sr)
+    out = loud(out, sr, v.get('lufs', -11.0), v.get('ceiling', 0.94))
     return out, len(voice)
 
 
@@ -363,7 +383,7 @@ def impulse_sr(seconds, sr, seed=7):
     return ir / np.max(np.abs(ir))
 
 
-def loud(y, sr, target=-11.0):
+def loud(y, sr, target=-11.0, ceiling=0.94):
     """One gain to an integrated loudness of `target` LUFS, then a soft limit at 0.94: every line equally loud."""
     try:
         import pyloudnorm
@@ -372,7 +392,7 @@ def loud(y, sr, target=-11.0):
             y = y * 10 ** ((target - lufs) / 20)
     except ImportError:
         y = y / (np.max(np.abs(y)) + 1e-9) * 0.7
-    lim, knee = 0.94, 0.94 * 0.8
+    lim, knee = ceiling, ceiling * 0.8
     a = np.abs(y)
     return np.where(a > knee, np.sign(y) * (knee + (lim - knee) * np.tanh((a - knee) / (lim - knee))), y).astype(np.float32)
 
@@ -385,11 +405,11 @@ def envelope_sr(y, speech_len, sr):
     return ''.join(str(int(round(min(1.0, r) ** 0.8 * 9))) for r in rms)
 
 
-def speech_ticks_sr(y, sr):
+def speech_ticks_sr(y, sr, thr=0.06):
     hop = sr // 20
     n = len(y) // hop
     rms = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
-    loud_ = np.where(rms > rms.max() * 0.06)[0]
+    loud_ = np.where(rms > rms.max() * thr)[0]
     return int(loud_[-1] + 1) if len(loud_) else n
 
 
@@ -441,6 +461,31 @@ def clone_modal(boss, lines, meta, meta_path):
                 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
 
 
+LEAKS = ('i see you', 'you cannot hide', 'there is no life in the void of death')
+
+
+def cut_leak(path, y, text):
+    """The clone sometimes starts by repeating its reference recording (Ignis: "I see you."): Whisper (on Modal) finds where
+    the repeat ends and the take is cut there, at the start of the first real word (and saved, so the cut is made once)."""
+    import modal
+    import voice_modal
+    if text.lower().startswith(('i see', 'you cannot', 'there is no', 'you')):
+        return y
+    for _ in range(2):
+        with modal.enable_output(), voice_modal.app.run():
+            r = voice_modal.transcribe.remote(open(path, 'rb').read(), 'en')
+        words = [w for seg in r['segments'] for w in seg['words'] if norm_words(w['w'])]
+        heard = ' '.join(norm_words(w['w'])[0] for w in words)
+        n = next((len(l.split()) for l in LEAKS + ('you',) if heard.startswith(l)), 0)
+        if not n or n >= len(words):
+            break
+        cut = int(max(0.0, words[n]['s'] - 0.05) * CLONE_SR)
+        y = y[cut:]
+        soundfile.write(path, y, CLONE_SR, subtype='PCM_16')
+        print('cut the repeated "%s" off %s' % (' '.join(heard.split()[:n]), os.path.basename(path)))
+    return y
+
+
 def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
     import voice_clone
     meta_path = os.path.join(voice_clone.CACHE, boss, 'takes.json')
@@ -474,9 +519,12 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
             continue
         info['picked'] = k
         y, _ = soundfile.read(voice_clone.take_path(boss, line, k), dtype='float32')
+        heard = next((t['heard'] for t in info['takes'] if t['k'] == k), '')
+        if boss == 'ignis' and heard.lower().lstrip(' .,').startswith(LEAKS + ('you',)) and not LINES[boss][line].lower().startswith('you'):
+            y = cut_leak(voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         y = trim(y, CLONE_SR)
         out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
-        ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR)
+        ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR, v.get('tail', 0.06))
         bank['lines'][line] = {'ticks': ticks, 'env': envelope_sr(out, ticks * (CLONE_SR // 20), CLONE_SR)}
         soundfile.write(os.path.join(out_dir, line + '.ogg'), out, CLONE_SR, format='OGG', subtype='VORBIS')
         t = next(t for t in info['takes'] if t['k'] == k)
