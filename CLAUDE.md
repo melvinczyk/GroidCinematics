@@ -8,7 +8,7 @@ pack release.
 
 Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
 bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
-story-critical ones. Done: **Ignis**, **Helvar**, **Scylla**, **The Harbinger** (boot only), **Netherite Monstrosity** (waking only so far), **The Immortal** (wake, stage two, death). Repeat fights always play the full scenes (user's choice), including after
+story-critical ones. Done: **Ignis**, **Helvar**, **Scylla**, **The Harbinger** (boot only), **Netherite Monstrosity** (waking only so far), **The Immortal** (wake, stage two, death), **The Roaring Knight** (the Unsealing). Repeat fights always play the full scenes (user's choice), including after
 a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
 
 ## Workflow (every task)
@@ -74,7 +74,7 @@ Monstrosity and his Sanctums; Scylla trades her soul to Helvar to seal the Levia
 - *The End*: the Dragon jails the Obliterator (summoned by the Space Station's teleport machine; its hound the Annihilation
   Pursuer); the Ender Guardian is the Builders' Ward there.
 - *Builder works*: three Great Wards (Ender Guardian, the Immortal, the Netherite Monstrosity "HOLD THE GATE"), dormant until
-  every Apex has fallen; mistakes (the Harbinger, a mechanical Wither; the Roaring Knight, banished to the Dark World; the
+  every Apex has fallen; mistakes (the Harbinger, a mechanical Wither; the Roaring Knight, the first Ward of the Overworld, mad, sealed in the Dark World by a Builder blade; the
   Grave Construct); golems; Simply Swords' uniques are their weapons. Cities: Kel-Ammar (granaries), Ostrel (sea gate), Varn
   (forge city under the Soul Forge), the Third City, Hollowmere (whose dead lie in the Graveyard crypts). Names: Aldren, Coss,
   Marit, Ivo of Varn, Teodra, the warden Hesk; Maledictus's real name is scratched out of every tablet.
@@ -315,6 +315,29 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - **Blockbench preview** (Blockbench with the MCP plugin on :3000): `python3 tools/bb_obliterator.py sheet out.png spawn:2 p2:1.5 death:4`
   decompiles its Java model/animations from the jar (ForgeFlower from the Gradle cache) into Blockbench and renders poses.
 - Not yet: the Pursuer's own scenes; the Dragon's death and the Obliterator's watch (bible II.5.5, II.8).
+
+## The Roaring Knight (`roaring`, mod `roaring` = "Roaring Knight" 0.3, MCreator, GeckoLib; entity `roaring:roaring_knight`)
+- **Canon (user, 2026-10-08)**: the Knight was the **original Ward of the Overworld** (before the Immortal). It was unstable and became a mad killing
+  machine, so the Builders forged **a blade** that could seal it in a dimension of its own: the **Dark World** (a prison realm). It has been sealed
+  there for thousands of years. The Knife (the Dark Fountain's key) is a shard of that blade. The Knight never speaks.
+- **Mod flow**: Knife opens a `roaring:dark_fountain` (must stand in a lightless, roofed place); stand within 2 blocks 60 ticks and you are sent to
+  `roaring:dark_world` (flat: bedrock + 2 dark_stone, fixed night). There `RoaringKnightDarkWorldIntroSpawner` runs 100 ticks ("It knows you're here...")
+  + 100 ticks of smoke at the player's arrival point, then makes a `roaring_knight_intro` entity (its own 220-tick spawn animation, then the real Knight;
+  data `roaring_knight_dark_world_spawn`). A kill sets a cooldown of one Overworld day and the sequence starts again by itself. Egg/command spawn the
+  real Knight directly. Its death procedure is 150 ticks. Its attack manager needs a target (held Knight: no target = harmless).
+- **The Unsealing** (`RoaringBeats.Unseal`, `RoaringDirector`, `client/RoaringUnsealScript`): every way in plays it. The intro entity is replaced at once by a
+  real Knight, **held** (NoAI, unhurt, invisible, no target); a **client-only copy** (`Ghost.actor`) performs: placed/turned/lifted/blinked by the scene clock,
+  playing the mod's own clips by setting its public `animationprocedure` (its `spawn` clip whole). The mod's clips are held poses, so the movement is
+  ours (levitation, spin, blinks with the renderer's own afterimage trail). Set: the Builders' gold seal on the floor (rings, glyphs in the alt font),
+  a colossal gold blade hanging point-down over the bowed Knight (cracks, chains, rings at the hilt), the break (white column, 170 tumbling shards, waves,
+  floor cracks), the mod's red SHOCKWAVE/CHARGE particles, then six blink-slashes, the rise and the cut across the floor, title THE ROARING KNIGHT / First
+  Ward of the Overworld. Release hands the real Knight (visible again, target set) over where the copy stood.
+- Test (`-Pautoshot=`): `roaring` (the real way: a Dark Fountain in a lightless stone room at 2000 36 2000, player in it, the mod's sequence, the scene),
+  `roaringrepeat` (then a real kill, +1 Overworld day, the sequence again), `roaringegg` (a Knight summoned in the Dark World), `roaringlook` / `roaringanims`
+  (the mod's own clips from the front). `/groidcine roaring unseal|death|anim <clip>|quiet on|off`. Config `roaring`. Delete `run/saves/cine_shots` between
+  runs. Blockbench preview: `python tools/bb_roaring.py sheet out.png animation.roaring_knight.spawn:3.7 ...`.
+- Dev traps: the mod shakes the *player's* yaw/pitch on its roar (a gamerule `screenShake`); its spawn data is saved in the Dark World, so a half-run
+  sequence can leave a stage behind (delete the test world).
 
 ## Voice
 - **Clone** (Helvar): `tools/.cache/venv/Scripts/python tools/gen_voice.py helvar [line] [--redo a,b] [--more a,b] [--build]
