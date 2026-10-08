@@ -341,7 +341,6 @@ public final class ObliteratorWakeScript implements CineScript, ObliteratorStage
             if (t == b.answer) ObliteratorFx.line("obliterator", "door_answer", a, NAME, GREEN);
             if (t >= b.hounds && t < b.hounds + HOUNDS * 4 && (t - b.hounds) % 4 == 0) {
                 int k = (t - b.hounds) / 4;
-                ObliteratorFx.at("minecraft:entity.wolf.growl", houndAt(a, k), 1.8F, 0.4F);
                 ObliteratorFx.at("legendary_monsters:wandering_eye_ambient", houndAt(a, k).add(0, 3, 0), 1.4F, 0.5F);
             }
             if (t == b.gate) ObliteratorFx.line("obliterator", "door_gate", a, NAME, GREEN);

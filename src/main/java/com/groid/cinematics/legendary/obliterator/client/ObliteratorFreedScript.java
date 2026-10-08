@@ -370,10 +370,9 @@ public final class ObliteratorFreedScript implements CineScript {
         if (t > b.face && t < b.ignite && t % 6 == 0) CineFx.shake(cameraPos(), 12, 0.04F + 0.14F * ramp(t, b.face, b.ignite), 5);
         if (t == b.ignite - 6) ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.2F, 1.4F);
         if (t == b.ignite) {
-            // the eyes light: a white flare, a low growl up through the floor
+            // the eyes light: a white flare, a low rumble up through the floor
             CineFx.flash(0xE6FFEA, 0.55F, 0.12F);
             CineFx.shake(cameraPos(), 20, 0.7F, 26);
-            ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 2, 2), 2.0F, 0.4F);
             ObliteratorFx.flat("legendary_monsters:wandering_eye_ambient", 1.2F, 0.45F);
             ObliteratorFx.flat("minecraft:entity.warden.sonic_boom", 0.5F, 0.55F);
         }
@@ -384,14 +383,12 @@ public final class ObliteratorFreedScript implements CineScript {
         if (t == b.wake + 26) {
             CineFx.shake(cameraPos(), 20, 0.5F, 18);
             ObliteratorFx.at("minecraft:entity.iron_golem.step", hall.add(2, 0, 2), 2.0F, 0.5F);
-            ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 2, 2), 2.0F, 0.5F);
         }
         if (t == b.order) ObliteratorFx.line(ObliteratorBeats.BANK, "free_pursuer", eye, ObliteratorWakeScript.NAME, GREEN);
         if (t >= b.order && t < b.hunt && t % 5 == 0) CineFx.shake(cameraPos(), 40, 0.1F + 0.3F * line("free_pursuer", t, b.order), 6);
         if (t == b.hunt) {
             // its stance: the blade drawn across, the hall's floor lit along the road it will take
             CineFx.flash(0xBFFFC8, 0.3F, 0.07F);
-            ObliteratorFx.at("minecraft:entity.wolf.howl", hall.add(2, 2, 2), 2F, 0.45F);
             ObliteratorFx.at("minecraft:entity.iron_golem.attack", hall.add(2, 2, 2), 2F, 0.45F);
             ObliteratorFx.at("legendary_monsters:annihilation_laser_charge", hall.add(30, 2, 0), 1.6F, 0.7F);
         }
