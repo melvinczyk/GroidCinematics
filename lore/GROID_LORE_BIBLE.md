@@ -114,7 +114,7 @@ overpowered the Titans.
 - **Their mistakes:**
   - **The Harbinger:** the Builders saw the power of the great **Wither** and tried to recreate it for themselves as a
     machine. It was too unstable. The only prototype was left in the factory.
-  - **The Roaring Knight:** a killing machine so powerful it had to be banished to its own dimension.
+  - **The Roaring Knight:** the original Ward of the Overworld, before the Immortal. It was unstable and became a mad killing machine, so the Builders forged a blade that could seal it in a dimension of its own, and it has been sealed in the Dark World for thousands of years.
   - **The Grave Construct:** a mutant, bastardized attempt at the Wither's power that only brought chaos.
 
 ### 3.6 The rules of the world
@@ -154,7 +154,7 @@ overpowered the Titans.
 | **The End** | The Dragon, the Ender Guardian, and beyond them the Obliterator's sea of nothing. |
 | **The Twilight** | The Grown's nursery. |
 | **The Aether** | An isolated world of its own (§6.7). |
-| **The Dark World** ✔ | The Roaring Knight's banishment. |
+| **The Dark World** ✔ | The Roaring Knight's prison, sealed by a Builder blade. |
 
 ---
 
@@ -287,7 +287,7 @@ husks, only shells of what they were. Their own mod's text tells their stories �
 | **The Immortal** [E] | Great Ward of the Overworld. |
 | **The Netherite Monstrosity** [S] | Great Ward of the Nether, now Ignis's lock. |
 | **The Harbinger** [S] | A mechanical Wither: the Builders' unstable prototype. |
-| **The Roaring Knight** | A Builder killing machine, banished to the Dark World. |
+| **The Roaring Knight** | The first Ward of the Overworld, gone mad; sealed in the Dark World by a Builder blade. |
 | **Maledictus** [S] | A Builder spirit sealed by Helvar, who remembers only him. |
 | **Ignis** [S] | The Nether's true ruler, scarred by Papon, sealed by Helvar. |
 | **Azazel** (Chariot + True) [E] | The Teacher. Mind in the Nether, body in the Overworld Maze. |
@@ -397,7 +397,7 @@ See **PART II** (implementation spec) and **PART III** (writer's source book) at
 11. **The Sanctums** are Helvar's seals on Ignis.
 12. **The Great Wards** are the Ender Guardian, the Immortal and the Monstrosity.
 13. **The Harbinger and the Grave Construct** are attempts to copy the Wither.
-14. **The Roaring Knight** is a banished Builder defect.
+14. **The Roaring Knight** is the first Ward of the Overworld, sealed by a Builder blade after it went mad.
 15. **The Dragon** jails the Obliterator.
 16. **The Aether** is its own isolated world.
 17. **Not every miniboss matters.**
@@ -738,7 +738,7 @@ Then a single low sound, and the Chronicle quietly gains a page written in Build
 | **Leviathan** | The water goes black from the bottom up. Far away, Scylla: *"No."* |
 | **Maledictus** | Frozen chains break. **MALEDICTUS:** *"HELVAR."* `[he looks closer]` `[silence]` `[attacks]` |
 | **Harbinger** | Boot log `show_text`: *PROTOTYPE 01 — PATTERN: WITHER — STABILITY 3% — HOLD.* The last word flickers and is never answered. |
-| **Roaring Knight** | A Dark Fountain ✔ erupts. The Knight steps out, already mid-swing at nothing, as if it has been fighting the whole time. |
+| **Roaring Knight** | The Knife opens a Dark Fountain ✔ into the Dark World. Over the bowed Knight hangs the Builders' blade in its gold seal. It strains, the blade breaks, and a thing that has been sealed for thousands of years moves like it never stopped fighting. (Built: the Unsealing.) |
 | **Ancient Remnant** | Bone mobs chant at the Pharaoh's altar. The sand drains like an hourglass. |
 | **Corpse Warlock** | Bloody Altar ✔. He is reading two books at once, one in each hand. He doesn't notice the player until a corpse he is raising turns to look. |
 | **Hadean Enforcer** | The mod's own dialogue ✔ stays. Add a blue Treacherous Candle in the arena that goes out when it wakes. |

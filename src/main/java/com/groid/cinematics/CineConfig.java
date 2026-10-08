@@ -32,7 +32,7 @@ public final class CineConfig {
         MONSTROSITY = b.comment("The Netherite Monstrosity: the Charter (its waking).").define("monstrosity", true);
         HARBINGER = b.comment("The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).").define("harbinger", true);
         REMNANT = b.comment("The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).").define("remnant", true);
-        ROARING = b.comment("The Roaring Knight: Aura (it steps out of the Dark World and stands in its power, every time one joins the world, a re-formed one included).").define("roaring", true);
+        ROARING = b.comment("The Roaring Knight: the Unsealing (the Dark World frees it from the Builders' blade: every fight, however the Knight comes into the world).").define("roaring", true);
         SCYLLA = b.comment("Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).").define("scylla", true);
         MALEDICTUS = b.comment("Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.").define("maledictus", true);
         LEVIATHAN = b.comment("The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).").define("leviathan", true);

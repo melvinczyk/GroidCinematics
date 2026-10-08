@@ -172,8 +172,8 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("roaring")) {
-            com.groid.cinematics.roaring.client.RoaringShots.plan();
+        if (MODE.startsWith("roaring")) {
+            com.groid.cinematics.roaring.client.RoaringShots.plan(MODE);
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
