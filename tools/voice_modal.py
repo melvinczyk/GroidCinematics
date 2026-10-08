@@ -10,6 +10,7 @@ functions through `modal run`; nothing here runs on the Mac.
   clarity(clips)                       the same check on lines already built (tools/voice_clarity.py)
 """
 import io
+import os
 
 import modal
 
@@ -23,6 +24,9 @@ image = (
 cache = modal.Volume.from_name('papon-voice-cache', create_if_missing=True)
 
 TTS_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-Base'
+# the GPU every function runs on: an L4 by default (the cheapest that runs the 1.7B model in bf16 with Whisper beside it; slower
+# than the L40S, cheaper a line). GROIDCINE_GPU=L40S for speed.
+GPU = os.environ.get('GROIDCINE_GPU', 'L4')
 
 
 def _whisper():
@@ -48,7 +52,7 @@ def _load(audio_bytes):
     return np.frombuffer(out, dtype=np.float32).copy(), 24000
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def transcribe(audio_bytes: bytes, language: str = None) -> dict:
     import tempfile
     model = _whisper()
@@ -63,7 +67,7 @@ def transcribe(audio_bytes: bytes, language: str = None) -> dict:
                          for s in r['segments']]}
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=3600)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=3600)
 def clone(refs: dict, lines: list, takes: int = 4) -> dict:
     """refs: {name: [audio bytes, transcript]}, the voices to clone (the same speaker, read calm or worked
     up: the clone copies the delivery of the clip it is given).
@@ -130,7 +134,7 @@ def clone(refs: dict, lines: list, takes: int = 4) -> dict:
     return out
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def clarity(clips: dict, language: str = 'en') -> dict:
     """clips: {id: audio bytes}. Returns {id: {'heard', 'conf', 'minconf', 'words': [[word, probability], ...]}}: how
     clearly each line is said, as Whisper hears it (a word it is unsure of is a word a player will miss)."""
@@ -150,7 +154,7 @@ def clarity(clips: dict, language: str = 'en') -> dict:
     return out
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def similarity(refs: dict, clips: dict) -> dict:
     """refs: {name: [audio bytes, transcript]}; clips: {id: audio bytes} (any format ffmpeg reads).
     Returns {id: {ref name: cosine similarity of the speaker vectors}}: which built lines drifted off his voice."""
@@ -181,7 +185,7 @@ def similarity(refs: dict, clips: dict) -> dict:
 DESIGN_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign'
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=3600)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=3600)
 def design(lines: list, takes: int = 4) -> dict:
     """A voice made from a description (the VoiceDesign model: no reference recording; the Obliterator's machine voice).
     lines: [{'id', 'text', 'instruct' (the voice and how it is said), 'seed0' (optional), 'gen' (optional sampling kwargs)}].

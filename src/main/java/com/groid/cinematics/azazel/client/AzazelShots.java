@@ -28,8 +28,8 @@ public final class AzazelShots {
     private AzazelShots() {}
 
     static final int X = 3000, Y = 40, Z = 3000;
-    /** The rite's socle, in the Lair's nave (world coordinates; y is found on the floor). */
-    private static final int RX = X + 23, RZ = Z + 24;
+    /** The rite's socle, in the middle of the Lair's great hall, the upper cathedral (world coordinates; y is found on the floor). */
+    private static final int RX = X + 10, RZ = Z + 24;
     private static int floor = Integer.MIN_VALUE;
 
     public static void plan() {
@@ -110,7 +110,7 @@ public final class AzazelShots {
     /** The rite built (gold N/E/S/W, ancient debris on the corners, the Blackstone Socle in the middle), the last debris left for a player. */
     private static void rite() {
         AutoShot.step((mc, p) -> {
-            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 11) + ".5 180 8");
             cmd(p, "fill " + (RX - 1) + " " + floor + " " + (RZ - 1) + " " + (RX + 1) + " " + (floor + 3) + " " + (RZ + 1) + " minecraft:air");
             cmd(p, "setblock " + RX + " " + floor + " " + RZ + " netherman:nether_spawner");
             cmd(p, "setblock " + RX + " " + floor + " " + (RZ - 1) + " minecraft:gold_block");
@@ -154,8 +154,8 @@ public final class AzazelShots {
 
     private static void descent(int n) {
         AzazelBeats.Descent b = new AzazelBeats.Descent();
-        AutoShot.shots(AzazelBeats.DESCENT, 6, 40, 100, b.column + 30, b.descend + 30, b.descend + 70, b.touch + 3, b.touch + 12, b.mask + 20, b.hands + 30, b.hands + 44,
-                b.wider + 12, b.work + 20, b.work + 40, b.title + 16, b.title + 40, b.release - 10);
+        AutoShot.shots(AzazelBeats.DESCENT, 6, 60, b.rite + 50, b.column + 60, b.descend + 40, b.unfurl + 10, b.unfurl + 20, b.unfurl + 40, b.kneel + 20,
+                b.notKneel + 40, b.builders + 40, b.builders + 70, b.knight + 40, b.knight + 100, b.work + 30, b.showcase + 20, b.showcase + 60, b.blow - 6, b.blow + 4, b.title + 30, b.release - 10);
         if (n == 1) {
             AutoShot.step((mc, p) -> {
                 placeLast(p);
@@ -164,7 +164,7 @@ public final class AzazelShots {
         }
         if (n > 1) {
             // the shots are named by the scene's tick, so a repeat is proven by two frames of its own
-            AutoShot.wait(b.descend + 60);
+            AutoShot.wait(b.unfurl + 40);
             AutoShot.step((mc, p) -> {
                 AutoShot.grab(mc, "az_descent_" + n + "_a.png");
                 return true;
@@ -193,10 +193,10 @@ public final class AzazelShots {
 
     /** Hurt to half health and then to a quarter, as a fight would: the mod marks each, and each is a scene. */
     private static void phases() {
-        AzazelBeats.Phase b = new AzazelBeats.Phase();
         for (int ph = 1; ph <= 2; ph++) {
             final int phase = ph;
-            AutoShot.shots(AzazelBeats.PHASE[ph - 1], 4, b.crack + 10, b.crack + 36, b.a + 30, b.b + 20, b.wings + 10, b.shock + 6, b.release - 6);
+            AzazelBeats.Phase b = new AzazelBeats.Phase(ph);
+            AutoShot.shots(AzazelBeats.PHASE[ph - 1], 4, 10, b.crack + 6, b.crack + 24, b.a + 30, b.b + 30, b.blow - 4, b.blow + 6, b.release - 6);
             AutoShot.step((mc, p) -> {
                 p.getServer().execute(() -> {
                     for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
@@ -230,8 +230,8 @@ public final class AzazelShots {
 
     private static void death(int n) {
         AzazelBeats.Fall b = new AzazelBeats.Fall();
-        AutoShot.shots(AzazelBeats.FALL, 4, 30, b.sorry + 40, b.sorryEnd + 10, b.mind + 50, b.fool + 60, b.hold + 60, b.crack + 10, b.crack + 40, b.plunge + 4, b.dive + 30,
-                b.black + 10, b.ladder + 20, b.ladder + 70, b.newTiers + 30, b.newTiers + 70, b.loose + 20, b.loose + 70, b.title + 20, b.title + 60, b.release - 10);
+        AutoShot.shots(AzazelBeats.FALL, 4, 20, 60, 100, b.no + 30, b.root + 60, b.root + 120, b.took + 70, b.took + 120, b.dust + 40, b.dust + 90, b.shatter + 26,
+                b.absorb + 20, b.ladder + 90, b.beyond + 90, b.gems + 50, b.gems + 140, b.ember + 50, b.whisper + 40, b.title + 30, b.release - 10);
         AutoShot.step((mc, p) -> {
             // a last blow: the mod's own health hook takes it from there (the data route is how the dragon's death is tested too)
             cmd(p, "data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}");
@@ -289,7 +289,7 @@ public final class AzazelShots {
 
     private static void quietChariot() {
         AutoShot.step((mc, p) -> {
-            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 11) + ".5 180 8");
             cmd(p, "gamemode survival");
             AutoShot.cmd(p, "groidcine azazel quiet on");
             cmd(p, "summon netherman:azazel " + RX + ".5 " + floor + " " + RZ + ".5");
@@ -306,7 +306,7 @@ public final class AzazelShots {
     /** What Entity Respawner makes: a bare Chariot (no state of the old one) where the last stood. */
     private static void reform() {
         AutoShot.step((mc, p) -> {
-            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 11) + ".5 180 8");
             cmd(p, "summon netherman:azazel " + RX + ".5 " + floor + " " + RZ + ".5");
             return true;
         });

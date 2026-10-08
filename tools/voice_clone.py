@@ -93,6 +93,19 @@ def references(boss):
     if os.path.exists(meta_path):
         meta = json.load(open(meta_path, encoding='utf-8'))
         return [(soundfile.read(os.path.join(d, m['file']), dtype='float32')[0], m['text']) for m in meta]
+    if boss in FILE_SOURCES:
+        # a recording of the voice on disk, cut into clean stretches of speech (no music under it: no demucs)
+        path, cuts = FILE_SOURCES[boss]
+        os.makedirs(d, exist_ok=True)
+        meta = []
+        full = _ffmpeg_load(open(os.path.expanduser(path), 'rb').read())
+        for i, (a, b, text) in enumerate(cuts):
+            clip = full[int(a * SR):int(b * SR)]
+            f = '%s_%d.wav' % (boss, i)
+            soundfile.write(os.path.join(d, f), clip / (np.abs(clip).max() + 1e-9) * 0.9, SR, subtype='PCM_16')
+            meta.append({'file': f, 'text': text, 'seconds': round(len(clip) / SR, 2)})
+        json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
+        return [(soundfile.read(os.path.join(d, m['file']), dtype='float32')[0], m['text']) for m in meta]
     jar, folder, names = SOURCES[boss]
     os.makedirs(d, exist_ok=True)
     meta = []
@@ -119,6 +132,14 @@ def references(boss):
     json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
     return [(soundfile.read(os.path.join(d, m['file']), dtype='float32')[0], m['text']) for m in meta]
 
+
+# voices cloned from a recording on disk (not from a mod's jar): boss -> (path, [(start s, end s, transcript)])
+FILE_SOURCES = {
+    # Azazel: White Mask Varre's lines (Elden Ring), the user's pick (2026-10-08); the repeated line at 14.7 s left out
+    'azazel': ('~/Downloads/White Mask Varré Voice Lines Elden Ring.mp3', [
+        (0.0, 11.3, 'Oh, yes, tarnished are we. Come to the lands between for the Elden Ring, hmm? Of course you have. No shame in it.'),
+        (18.7, 31.8, 'You are maidenless, a bit player, fully divorced from the strength of runes. Yes, feel free to go off and die in a ditch somewhere.')]),
+}
 
 # which reference lines the clone hears (a long prompt is slow on an 8 GB card and no better): boss -> indices in SOURCES
 USE = {'helvar': [0, 2]}

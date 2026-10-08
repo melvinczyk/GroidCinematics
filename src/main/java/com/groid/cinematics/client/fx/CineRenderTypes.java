@@ -29,6 +29,12 @@ public final class CineRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setTransparencyState(LIGHTNING_TRANSPARENCY)
                     .setOutputState(WEATHER_TARGET).createCompositeState(false)));
 
+    private static final Function<ResourceLocation, RenderType> PLAIN = Util.memoize(tex -> create("groidcine_plain",
+            DefaultVertexFormat.POSITION_COLOR_TEX, VertexFormat.Mode.QUADS, 1024, false, true,
+            CompositeState.builder().setShaderState(POSITION_COLOR_TEX_SHADER).setTextureState(new TextureStateShard(tex, false, false))
+                    .setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .createCompositeState(false)));
+
     private CineRenderTypes(String name, VertexFormat format, VertexFormat.Mode mode, int size, boolean crumbling, boolean sort,
                             Runnable setup, Runnable clear) {
         super(name, format, mode, size, crumbling, sort, setup, clear);
@@ -46,5 +52,10 @@ public final class CineRenderTypes extends RenderType {
     /** Additive, textured: the texture's colour times the vertex colour, added. */
     public static RenderType additive(ResourceLocation texture) {
         return TEXTURED.apply(texture);
+    }
+
+    /** Textured and blended normally, not added: an item's icon as it is (vertex colour tints it, alpha fades it). */
+    public static RenderType plain(ResourceLocation texture) {
+        return PLAIN.apply(texture);
     }
 }

@@ -56,7 +56,11 @@ public final class Ember extends TextureSheetParticle {
 
     public static TextureAtlasSprite sprite(String name) {
         TextureAtlas atlas = (TextureAtlas) Minecraft.getInstance().getTextureManager().getTexture(TextureAtlas.LOCATION_PARTICLES);
-        return atlas.getSprite(new ResourceLocation(name));
+        TextureAtlasSprite sprite = atlas.getSprite(new ResourceLocation(name));
+        // a name that is not in the particle atlas would draw as the missing texture: a plain soft dot instead
+        if (sprite.contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation()))
+            sprite = atlas.getSprite(new ResourceLocation("minecraft", "generic_0"));
+        return sprite;
     }
 
     /** A drifting ember: {@code v} its velocity a tick, slowing by {@code drag}, rising {@code lift} a tick. */
