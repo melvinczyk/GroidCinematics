@@ -1,5 +1,8 @@
 package com.groid.cinematics.legendary.obliterator.client;
 
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.SceneCtx;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.TheObliterator.TheObliteratorEntity;
 
@@ -9,7 +12,19 @@ import net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.TheO
  * in its spawn state, so its idle is off and a gesture is all that moves it.
  */
 final class ObliteratorStage {
+    /** A scene that poses the boss: called as it is posed, with the scene's time in ticks (partial tick included). */
+    interface Acting {
+        void act(SceneCtx c, TheObliteratorEntity e, ObliteratorPoseModel m, float time);
+    }
+
     private ObliteratorStage() {}
+
+    /** From the model's setupAnim: the running scene's performance on top of the boss's own animation. */
+    static void pose(ObliteratorPoseModel m, TheObliteratorEntity e) {
+        SceneCtx c = ClientScenes.ctx();
+        if (c == null || !(ClientScenes.script() instanceof Acting a) || c.subject() != e) return;
+        a.act(c, e, m, c.time(Minecraft.getInstance().getFrameTime()));
+    }
 
     /**
      * {@code name} (its own animation name: "roar_teleport", "p2", "ultimate", "ambush"...) from {@code elapsed} ticks in, the

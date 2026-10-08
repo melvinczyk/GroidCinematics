@@ -12,6 +12,11 @@ import com.groid.cinematics.client.fx.Draw;
 import com.groid.cinematics.client.fx.Ember;
 import com.groid.cinematics.client.fx.Ghost;
 import com.groid.cinematics.legendary.obliterator.ObliteratorBeats;
+import com.groid.cinematics.perform.Ease;
+import com.groid.cinematics.perform.Performance;
+import com.groid.cinematics.perform.Pose;
+import com.groid.cinematics.scene.VoiceBank;
+import net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.TheObliterator.TheObliteratorEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -43,7 +48,7 @@ import static com.groid.cinematics.legendary.obliterator.client.ObliteratorFx.ra
  * light and the door opens; a lone eye drifts out of the beam, the End's creatures come and kneel while it counts them its subjects, a body is
  * built round it and rises; it dismisses the other kingdoms, roars, names itself and sentences you.
  */
-public final class ObliteratorWakeScript implements CineScript {
+public final class ObliteratorWakeScript implements CineScript, ObliteratorStage.Acting {
     static final Component NAME = Component.translatable("cine.groidcinematics.obliterator.name");
     private static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
     /** The dome over the machine, in blocks; where the eye hangs under its crown. */
@@ -54,9 +59,107 @@ public final class ObliteratorWakeScript implements CineScript {
     private final ObliteratorBeats.Wake b;
     private final boolean full;
 
+    private final Performance perf = new Performance();
+
     public ObliteratorWakeScript(boolean full) {
         this.full = full;
         b = new ObliteratorBeats.Wake(full);
+        perform();
+    }
+
+    // ------------------------------------------------------------------ its body
+
+    /** The shell of eight cubes drawn open {@code k} of the way: up, down, to each side and out from the eye (model units). */
+    private static Pose shell(float k, float up, float dn, float side, float front) {
+        Pose p = Pose.of();
+        Object[][] cubes = {{"cube_front_top_left", 1, -1, -1}, {"cube_back_top_left", 1, -1, 1}, {"cube_front_top_right", -1, -1, -1}, {"cube_back_top_right", -1, -1, 1},
+                {"cune_front_down_left", 1, 1, -1}, {"cube_back_down_left", 1, 1, 1}, {"cube_front_down_right", -1, 1, -1}, {"cube_back_down_right", -1, 1, 1}};
+        for (Object[] c : cubes) {
+            int sx = (int) c[1], sy = (int) c[2], fz = (int) c[3];
+            p.pos((String) c[0], sx * side * k, sy * (sy < 0 ? up : dn) * k, fz * front * k);
+        }
+        return p;
+    }
+
+    private static Pose arms(float lx, float lz, float rx, float rz, float fl, float fr) {
+        return Pose.of().rot("left_arm", lx, 0, lz).rot("right_arm", rx, 0, rz).rot("forearm_left", fl, 0, 0).rot("forearm_right", fr, 0, 0);
+    }
+
+    /**
+     * Its acting, in scene ticks round its own beats: it hangs slumped like a dead machine; its eye lights; the shell tears open and the arms
+     * go wide as it rises to its height; it dismisses the other thrones (one hand, then a sweep of the other); spreads itself at "There is only
+     * the End"; roars (its own clip); is sovereign, every plate flung open; and levels a hand at you and leans in.
+     */
+    private void perform() {
+        int s = b.stand, ig = b.ignis, ro = b.roar, na = b.name, dm = b.doom, ti = b.title;
+        Pose dormant = Pose.of().rot("body", 32, 0, 0).pos("body", 0, 10, 0).plus(arms(25, 22, 25, -22, 35, 35));
+        Pose wind = Pose.of().rot("body", 4, 0, 0).pos("body", 0, 2, 0).plus(arms(8, -26, 8, 26, 10, 10)).plus(shell(0.3F, 14, 14, 12, 10));
+        Pose risen = Pose.of().rot("body", -14, 0, 0).pos("body", 0, -4, 0).plus(arms(0, -62, 0, 62, -10, -10)).plus(shell(1F, 14, 14, 12, 10));
+        Pose gestureL = Pose.of().rot("body", -4, -12, 0).plus(arms(-70, -25, 10, 15, -50, 0)).plus(shell(0.5F, 14, 14, 12, 10));
+        Pose sweepR = Pose.of().rot("body", 0, 28, 0).rot("left_arm", 10, 0, -30).rot("right_arm", -25, -75, 62).plus(shell(0.4F, 14, 14, 12, 10));
+        Pose spread = Pose.of().rot("body", -20, 0, 0).pos("body", 0, -8, 0).plus(arms(-15, -92, -15, 92, -18, -18)).plus(shell(1.3F, 16, 16, 14, 12));
+        Pose sovereign = Pose.of().rot("body", -26, 0, 0).pos("body", 0, -8, 0).plus(arms(-30, -104, -30, 104, -20, -20)).plus(shell(1.5F, 16, 16, 16, 14));
+        Pose point = Pose.of().rot("body", 24, 0, 0).pos("body", 0, 0, -6).rot("right_arm", -100, 0, 8).rot("left_arm", 25, 0, -55).plus(shell(0.3F, 14, 14, 0, 10));
+        Pose rest = Pose.of();
+        perf.layer()
+                .at(s - 56, rest)
+                .at(s - 26, dormant)
+                .at(s + 14, dormant)
+                .at(s + 34, Ease.IN, wind)
+                .at(s + 58, Ease.SNAP, risen)
+                .at(ig + 16, risen)
+                // "I know of the fire king, and how the clerk chained him": one hand, turned out, as if setting it aside
+                .at(ig + 44, Ease.OUT, gestureL)
+                .at(ig + 66, gestureL)
+                // "It does not concern me. Other thrones are nothing.": the sweep of the other arm, the whole body behind it
+                .at(ig + 82, Ease.SNAP, sweepR)
+                .at(ig + 118, sweepR)
+                // "There is only the End.": both arms flung out, the shell open
+                .at(ig + 142, Ease.OUT, spread)
+                .at(ro - 6, spread)
+                .at(ro + 16, Ease.SNAP, rest)
+                .at(ro + 104, Ease.INOUT, rest)
+                // "Sovereign of the End.": every plate thrown open
+                .at(ro + 130, Ease.OUT, sovereign)
+                .at(dm - 14, sovereign)
+                // "Your doom approaches.": the hand levelled at you, the weight forward
+                .at(dm + 4, Ease.SNAP, point)
+                .at(ti + 6, point)
+                .at(ti + 44, Ease.INOUT, spread);
+        // the machine breathes: a slow sway, and the shell flexes with every word
+        perf.procedural((t, sink) -> {
+            float on = Performance.smooth((t - (s - 20)) / 30F);
+            sink.rot("body", 1.6F * on * Mth.sin(t * 0.07F), 1.4F * on * Mth.sin(t * 0.043F + 1F), 1.1F * on * Mth.sin(t * 0.05F + 2F));
+            sink.pos("body", 0, 0.8F * on * Mth.sin(t * 0.09F), 0);
+            float v = Math.max(VoiceBank.level("obliterator", "door_ignis", t - ig), Math.max(VoiceBank.level("obliterator", "door_name", t - na), VoiceBank.level("obliterator", "door_doom", t - dm)));
+            sink.pos("upper_part", 0, -4F * v, 0);
+            sink.pos("lower_part", 0, 4F * v, 0);
+            // a slow turn of the power ring, quickening as it takes the stage
+            sink.rot("bigRing", 0, t * (1.0F + 3.0F * Performance.smooth((t - s) / 80F)), 0);
+        });
+    }
+
+    /** Lays the scene's performance on the boss as it is posed (its own roar clip has the body for its length). */
+    @Override
+    public void act(SceneCtx c, TheObliteratorEntity e, ObliteratorPoseModel m, float time) {
+        float roar = ObliteratorFx.ramp(time, b.roar - 4, b.roar + 4) * (1F - ObliteratorFx.ramp(time, b.roar + 88, b.roar + 104));
+        float w = 1F - 0.9F * roar;
+        perf.apply(time, new Performance.Sink() {
+            @Override
+            public void rot(String bone, float x, float y, float z) {
+                m.rot(bone, x * w, y * w, z * w);
+            }
+
+            @Override
+            public void pos(String bone, float x, float y, float z) {
+                m.pos(bone, x * w, y * w, z * w);
+            }
+
+            @Override
+            public void clip(net.minecraft.client.animation.AnimationDefinition def, float seconds, float weight) {
+                m.clip(def, seconds, weight);
+            }
+        });
     }
 
     // ------------------------------------------------------------------ the stage
@@ -87,7 +190,11 @@ public final class ObliteratorWakeScript implements CineScript {
     }
 
     private static Shot cam(Vec3 eye, Vec3 look, double fov, boolean cut) {
-        return new Shot(eye, look, (float) fov, 0, cut).asFree();
+        return cam(eye, look, fov, 0, cut);
+    }
+
+    private static Shot cam(Vec3 eye, Vec3 look, double fov, double roll, boolean cut) {
+        return new Shot(eye, look, (float) fov, (float) roll, cut).asFree();
     }
 
     private static double ease(double k) {
@@ -144,27 +251,47 @@ public final class ObliteratorWakeScript implements CineScript {
             double k = ease((t - b.build) / (double) (b.spawn + 132 - b.build));
             return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -18, -72))).scale(Mth.lerp(k, 8, 15))).add(0, Mth.lerp(k, 0.3, 5.5) - 2.2, 0), core.add(0, 0.4, 0), Mth.lerp(k, 44, 58), false);
         }
-        if (t < b.ignis + 70) {
-            // low and wide: it stands in its beam and it hangs there
-            double k = (t - (b.spawn + 132)) / (double) (b.ignis + 70 - b.spawn - 132);
-            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -72, -20))).scale(Mth.lerp(k, 15, 11))).add(0, Mth.lerp(k, 3.2, -1.4), 0), core.add(0, 0.7, 0), Mth.lerp(k, 58, 60), false);
+        if (t < b.stand + 14) {
+            // it hangs dormant: slumped like a dead machine, the lens low and close, creeping round it, waiting for something to move
+            double k = (t - (b.spawn + 132)) / (double) (b.stand + 14 - b.spawn - 132);
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -72, -38))).scale(Mth.lerp(k, 15, 10.5))).add(0, Mth.lerp(k, 3.0, 0.6), 0), core.add(0, Mth.lerp(k, 0.5, 0.0), 0), Mth.lerp(k, 56, 46), false);
+        }
+        if (t < b.stand + 58) {
+            // it wakes: the eye lights, the lens is thrown back and craned up as the shell tears open and the arms go wide
+            double k = ease((t - b.stand - 14) / 44.0);
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -38, -66))).scale(Mth.lerp(k, 10.5, 15.5))).add(0, Mth.lerp(k, 0.6, -1.0), 0), core.add(0, Mth.lerp(k, 0.0, 0.9), 0), Mth.lerp(k, 46, 66), 3.0 * Math.sin(k * 5) * (1 - k), t == b.stand + 14);
+        }
+        if (t < b.ignis + 62) {
+            // low and wide, looking up at the tyrant, with its power-ring turning behind it
+            double k = ease((t - b.stand - 58) / (double) (b.ignis + 62 - b.stand - 58));
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -66, -18))).scale(Mth.lerp(k, 15.5, 10.5))).add(0, Mth.lerp(k, -1.0, -3.6), 0), core.add(0, 0.6, 0), Mth.lerp(k, 66, 56), 0, false);
+        }
+        if (t < b.ignis + 124) {
+            // "other thrones are nothing": from the side, the lens sweeping with the arm that dismisses them
+            double k = (t - b.ignis - 62) / 62.0;
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, 52, 84))).scale(Mth.lerp(k, 9.5, 11))).add(0, Mth.lerp(k, -0.6, 1.2), 0), core.add(0, 0.4, 0), Mth.lerp(k, 56, 52), -2.0 * k, t == b.ignis + 62);
         }
         if (t < b.roar - 4) {
-            // a slow orbit round it while it dismisses the world
-            double k = (t - (b.ignis + 70)) / (double) (b.roar - 4 - b.ignis - 70);
-            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -20, 38))).scale(Mth.lerp(k, 11, 10.5))).add(0, Mth.lerp(k, -1.4, 0.8), 0), core.add(0, 0.5, 0), 56, false);
+            // "There is only the End.": the lens falls in on its eye, the shell opening round it
+            double k = ease((t - b.ignis - 124) / (double) (b.roar - 4 - b.ignis - 124));
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, 14, 0))).scale(Mth.lerp(k, 10.5, 4.6))).add(0, Mth.lerp(k, -0.6, 0.2), 0), core.add(0, Mth.lerp(k, 0.4, 0.1), 0), Mth.lerp(k, 56, 32), 0, t == b.ignis + 124);
         }
-        if (t < b.name + 30) {
+        if (t < b.name + 10) {
             // the roar: in low and fast
-            double k = ease((t - (b.roar - 4)) / (double) (b.name + 30 - b.roar + 4));
+            double k = ease((t - (b.roar - 4)) / (double) (b.name + 10 - b.roar + 4));
             return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, 38, 6))).scale(Mth.lerp(k, 10.5, 6.2))).add(0, Mth.lerp(k, 0.8, -1.6), 0), core.add(0, Mth.lerp(k, 0.5, 1.3), 0), Mth.lerp(k, 56, 44), t == b.roar - 4);
         }
+        if (t < b.doom - 6) {
+            // "I am the Obliterator. Sovereign of the End.": wide and low from the front, the whole of it spread against the dome; a slow, heavy push
+            double k = (t - b.name - 10) / (double) (b.doom - 6 - b.name - 10);
+            return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -34, -8))).scale(Mth.lerp(k, 13.5, 9))).add(0, Mth.lerp(k, -3.4, -2.6), 0), core.add(0, Mth.lerp(k, 0.9, 0.7), 0), Mth.lerp(k, 70, 56), 1.5 * (1 - k), t == b.name + 10);
+        }
         if (t < b.title) {
-            // "Your doom approaches.": from where you stand, looking up at it, and it looks down
-            double k = (t - (b.name + 30)) / (double) (b.title - b.name - 30);
+            // "Your doom approaches.": from where you stand, looking up at it, and it comes down at you, the hand levelled; the lens closing as it leans in
+            double k = (t - (b.doom - 6)) / (double) (b.title - b.doom + 6);
             var p = Minecraft.getInstance().player;
             Vec3 eye = p != null ? p.getEyePosition() : around(c, 0, 9, 1.6);
-            return cam(eye, core.add(0, Mth.lerp(k, 0.3, 0.9), 0), Mth.lerp(k, 64, 50), t == b.name + 30);
+            return cam(eye, core.add(0, Mth.lerp(ease(k), 0.1, 0.9), 0), Mth.lerp(ease(k), 70, 46), 1.2 * Math.sin(t * 0.7) * k, t == b.doom - 6);
         }
         double k = ease((t - b.title) / (double) (b.end - b.title));
         return cam(core.add(c.front.yRot((float) Math.toRadians(Mth.lerp(k, -22, 22))).scale(Mth.lerp(k, 9, 25))).add(0, Mth.lerp(k, -0.8, 12), 0), core.add(0, Mth.lerp(k, -0.5, -2.2), 0), Mth.lerp(k, 56, 64), t == b.title);
@@ -211,13 +338,13 @@ public final class ObliteratorWakeScript implements CineScript {
                 CineFx.shake(a, 70, 0.5F, 50);
                 dust(a, 60, rnd, 14);
             }
-            if (t == b.answer) CineSound.line("obliterator", "door_answer", a, NAME, GREEN);
+            if (t == b.answer) ObliteratorFx.line("obliterator", "door_answer", a, NAME, GREEN);
             if (t >= b.hounds && t < b.hounds + HOUNDS * 4 && (t - b.hounds) % 4 == 0) {
                 int k = (t - b.hounds) / 4;
                 ObliteratorFx.at("minecraft:entity.wolf.growl", houndAt(a, k), 1.8F, 0.4F);
                 ObliteratorFx.at("legendary_monsters:wandering_eye_ambient", houndAt(a, k).add(0, 3, 0), 1.4F, 0.5F);
             }
-            if (t == b.gate) CineSound.line("obliterator", "door_gate", a, NAME, GREEN);
+            if (t == b.gate) ObliteratorFx.line("obliterator", "door_gate", a, NAME, GREEN);
             if (t == b.door) {
                 CineFx.flash(0x9CFFB0, 0.6F, 0.07F);
                 CineFx.shake(a, 70, 0.8F, 40);
@@ -230,7 +357,7 @@ public final class ObliteratorWakeScript implements CineScript {
                 if (t % 4 == 0) CineFx.shake(a, 60, 0.3F + 0.5F * ramp(t, b.door, b.spawn), 6);
                 if (t % 7 == 0) dust(a, 12, rnd, 20);
             }
-            if (t == b.dragon) CineSound.line("obliterator", "door_dragon", a, NAME, GREEN);
+            if (t == b.dragon) ObliteratorFx.line("obliterator", "door_dragon", a, NAME, GREEN);
         }
         if (t == b.spawn) {
             CineFx.flash(0xBFFFC8, 0.85F, 0.05F);
@@ -240,7 +367,7 @@ public final class ObliteratorWakeScript implements CineScript {
             ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.2F, 0.5F);
         }
         if (t > b.spawn && t < b.build && t % 22 == 0) ObliteratorFx.flat("minecraft:entity.warden.heartbeat", 1.0F, 0.4F);
-        if (t == b.realm) CineSound.line("obliterator", "door_realm", a, NAME, GREEN);
+        if (t == b.realm) ObliteratorFx.line("obliterator", "door_realm", a, NAME, GREEN);
         if (t >= b.realm + 6 && t < b.realm + 6 + WALKERS * 3 && (t - b.realm - 6) % 3 == 0) {
             // its walkers arrive from nowhere, one by one, and kneel
             int k = (t - b.realm - 6) / 3;
@@ -255,14 +382,8 @@ public final class ObliteratorWakeScript implements CineScript {
             if (t == b.build) ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.1F, 0.55F);
             if (t % 10 == 0) ObliteratorFx.at("legendary_monsters:soul_shield_smash", core, 1.0F, 0.5F + rnd.nextFloat() * 0.3F);
         }
-        if (t == b.stand) {
-            CineFx.flash(0xBFFFC8, 0.5F, 0.08F);
-            CineFx.shake(a, 80, 1.2F, 34);
-            ObliteratorFx.flat("legendary_monsters:the_obliterator_short_roar", 1.2F, 0.55F);
-            ObliteratorFx.burst(core, 120, 0.7, rnd);
-            dust(a, 50, rnd, 16);
-        }
-        if (t == b.ignis) CineSound.line("obliterator", "door_ignis", a, NAME, GREEN);
+        awaken(c, t, a, core, rnd);
+        if (t == b.ignis) ObliteratorFx.line("obliterator", "door_ignis", a, NAME, GREEN);
         if (t == b.roar) {
             // its own roar, and the hall shudders
             ObliteratorFx.flat("legendary_monsters:the_warped_one_roar", 1.3F, 0.6F);
@@ -272,9 +393,9 @@ public final class ObliteratorWakeScript implements CineScript {
             ObliteratorFx.burst(core, 160, 0.9, rnd);
         }
         if (t >= b.roar && t < b.roar + 40 && t % 4 == 0) dust(a, 18, rnd, 18);
-        if (t == b.name) CineSound.line("obliterator", "door_name", a, NAME, GREEN);
+        if (t == b.name) ObliteratorFx.line("obliterator", "door_name", a, NAME, GREEN);
         if (t == b.doom) {
-            CineSound.line("obliterator", "door_doom", a, NAME, GREEN);
+            ObliteratorFx.line("obliterator", "door_doom", a, NAME, GREEN);
             ObliteratorFx.flat("minecraft:entity.warden.sonic_boom", 0.7F, 0.45F);
             CineFx.shake(a, 70, 0.7F, 30);
         }
@@ -288,6 +409,74 @@ public final class ObliteratorWakeScript implements CineScript {
             if (t >= b.stand + 8 && t < b.roar) ObliteratorStage.play(e, "idle", t - b.stand - 8);
             else if (t >= b.roar && t < b.roar + ObliteratorBeats.ROAR_ANIM) ObliteratorStage.play(e, "roar_teleport", t - b.roar);
             else if (t >= b.roar + ObliteratorBeats.ROAR_ANIM) ObliteratorStage.play(e, "idle", t - b.roar - ObliteratorBeats.ROAR_ANIM);
+        }
+    }
+
+    /** Where its eye is, on the front of the shell. */
+    private static Vec3 eyeOf(SceneCtx c, Vec3 core) {
+        return core.add(c.front.scale(1.4)).add(0, 0.2, 0);
+    }
+
+    /** From the body built to the doom: it hangs dead, wakes, dismisses the other thrones, spreads itself, and points. */
+    private void awaken(SceneCtx c, int t, Vec3 a, Vec3 core, RandomSource rnd) {
+        Vec3 eye = eyeOf(c, core);
+        if (t == b.stand) {
+            // built: and dead. A tremor in the floor, nothing else
+            CineFx.shake(a, 80, 0.5F, 20);
+            ObliteratorFx.flat("legendary_monsters:soul_shield_smash", 0.9F, 0.4F);
+        }
+        if (t > b.stand - 20 && t < b.stand + 14 && t % 18 == 0) ObliteratorFx.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.4F);
+        if (t == b.stand + 14) {
+            // its eye lights in the dead shell: a white flare, a note held under the hall
+            CineFx.flash(0xE6FFEA, 0.6F, 0.1F);
+            CineFx.shake(a, 80, 0.8F, 36);
+            ObliteratorFx.burst(eye, 60, 0.3, rnd);
+            ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.2F, 0.4F);
+            ObliteratorFx.flat("minecraft:block.beacon.power_select", 1.0F, 0.5F);
+            ObliteratorFx.at("legendary_monsters:wandering_eye_ambient", eye, 2.0F, 0.4F);
+        }
+        if (t > b.stand + 14 && t < b.stand + 58) {
+            // the wind-up: the dark pulled in to it, the floor shaking harder as the plates start to part
+            ObliteratorFx.converge(core, 11, 4, rnd);
+            if (t % 4 == 0) CineFx.shake(a, 70, 0.2F + 0.7F * ramp(t, b.stand + 14, b.stand + 58), 6);
+            if (t % 9 == 0) ObliteratorFx.at("minecraft:block.piston.extend", core, 2.0F, 0.5F + 0.4F * ramp(t, b.stand + 14, b.stand + 58));
+        }
+        if (t == b.stand + 58) {
+            // it rises: the shell tears open, the arms go wide, the hall rings
+            CineFx.flash(0xBFFFC8, 0.7F, 0.07F);
+            CineFx.shake(a, 90, 1.7F, 40);
+            ObliteratorFx.flat("legendary_monsters:the_obliterator_short_roar", 1.2F, 0.55F);
+            ObliteratorFx.flat("legendary_monsters:huge_energy_explosion", 0.9F, 0.55F);
+            ObliteratorFx.flat("minecraft:entity.generic.explode", 0.8F, 0.55F);
+            ObliteratorFx.burst(core, 160, 0.9, rnd);
+            dust(a, 90, rnd, 16);
+        }
+        if (t >= b.stand + 58 && t < b.ignis && t % 6 == 0) {
+            // the power ring and the plates still moving: crackle off the open shell
+            ObliteratorFx.burst(core.add((rnd.nextDouble() - 0.5) * 6, (rnd.nextDouble() - 0.5) * 3, (rnd.nextDouble() - 0.5) * 6), 8, 0.2, rnd);
+        }
+        if (t == b.ignis + 44 || t == b.ignis + 82) {
+            // a hand turned out, then the sweep: each sends a wave out across the floor, as if the thrones were being cleared
+            CineFx.shake(a, 70, t == b.ignis + 82 ? 1.1F : 0.5F, 16);
+            ObliteratorFx.flat("minecraft:entity.phantom.swoop", 0.8F, 0.4F);
+            ObliteratorFx.flat("minecraft:entity.generic.explode", t == b.ignis + 82 ? 0.7F : 0.4F, 0.6F);
+        }
+        if (t == b.ignis + 142) {
+            // both arms flung wide: "There is only the End."
+            CineFx.flash(0xBFFFC8, 0.5F, 0.08F);
+            CineFx.shake(a, 90, 1.3F, 36);
+            ObliteratorFx.flat("legendary_monsters:huge_energy_explosion", 0.8F, 0.5F);
+            ObliteratorFx.burst(core, 100, 0.7, rnd);
+        }
+        if (t >= b.ignis + 130 && t < b.roar && t % 3 == 0) ObliteratorFx.converge(eye, 8, 3, rnd);
+        if (t == b.doom + 4) {
+            // the hand levelled: a bolt from it to where you stand, and the floor under you cracks with light
+            var me = Minecraft.getInstance().player;
+            CineFx.flash(0xE6FFEA, 0.4F, 0.06F);
+            CineFx.shake(a, 90, 1.0F, 30);
+            ObliteratorFx.flat("minecraft:entity.lightning_bolt.thunder", 0.8F, 0.55F);
+            ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.1F, 0.8F);
+            if (me != null) ObliteratorFx.burst(me.position().add(0, 0.2, 0), 50, 0.4, rnd);
         }
     }
 
@@ -342,7 +531,27 @@ public final class ObliteratorWakeScript implements CineScript {
                 ObliteratorLight.lightning(pose, buffers, cam, core, to, seed * 13 + i, 0.16, 0.9F * ramp(time, b.spawn + 20, b.build + 20));
             }
         }
-        shocks(pose, buffers, cam, time, b.stand, 1, a);
+        shocks(pose, buffers, cam, time, b.stand + 58, 2, a);
+        shocks(pose, buffers, cam, time, b.ignis + 82, 1, a);
+        shocks(pose, buffers, cam, time, b.ignis + 142, 1, a);
+        // its crown: the Builders' seal stood behind it like a halo, turning against a second, brightest as it speaks
+        float halo = ramp(time, b.stand + 40, b.stand + 80) * (1F - ramp(time, b.title + 20, b.end - 10));
+        if (halo > 0.02F) {
+            Vec3 behind = core.add(c.front.scale(-3.4)).add(0, 0.6, 0);
+            float talk = Math.max(VoiceBank.level("obliterator", "door_ignis", time - b.ignis), Math.max(VoiceBank.level("obliterator", "door_name", time - b.name), VoiceBank.level("obliterator", "door_doom", time - b.doom)));
+            float spun = time * (0.02F + 0.03F * ramp(time, b.ignis + 120, b.roar));
+            ObliteratorLight.seal(pose, buffers, cam, behind, c.front, 11.5, spun, (0.55F + 0.3F * talk) * halo, 0.1F * ramp(time, b.roar, b.name));
+            ObliteratorLight.seal(pose, buffers, cam, behind.add(c.front.scale(-0.4)), c.front, 7.5, -spun * 1.6F, (0.4F + 0.3F * talk) * halo, 0F);
+        }
+        // the hand levelled at you: a bolt from it to where you stand
+        if (time >= b.doom + 4 && time < b.doom + 22) {
+            var me = Minecraft.getInstance().player;
+            if (me != null) {
+                float kk = (time - b.doom - 4) / 18F;
+                Vec3 hand = core.add(c.front.scale(3.2)).add(0, -0.5, 0);
+                ObliteratorLight.lightning(pose, buffers, cam, hand, me.position().add(0, 0.5, 0), (long) (time * 0.7F) * 31, 0.45, 1F - kk);
+            }
+        }
         shocks(pose, buffers, cam, time, b.roar, 3, a);
         if (time >= b.roar && time < b.roar + 60) {
             for (int i = 0; i < 6; i++) {
