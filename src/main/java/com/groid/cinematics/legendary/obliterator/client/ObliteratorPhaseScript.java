@@ -88,9 +88,6 @@ public final class ObliteratorPhaseScript implements CineScript {
                 ObliteratorFx.at("minecraft:block.respawn_anchor.charge", p, 1.6F, 0.7F);
                 ObliteratorFx.burst(p.add(0, 2, 0), 14, 0.35, rnd);
             }
-            if (t >= p2.hounds && t < p2.hounds + PORTALS * 2 && (t - p2.hounds) % 2 == 0) {
-                ObliteratorFx.at("minecraft:entity.wolf.growl", portalAt(at, (t - p2.hounds) / 2), 1.6F, 0.45F);
-            }
             if (t == 44) {
                 CineFx.shake(at, 80, 1.1F, 30);
                 ObliteratorFx.burst(body, 140, 0.8, rnd);
