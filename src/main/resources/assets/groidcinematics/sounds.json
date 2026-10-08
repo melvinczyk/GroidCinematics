@@ -61,6 +61,8 @@
   "voice.ignis.intro_you": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_you"}]},
   "voice.ignis.soul_behold": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_behold"}]},
   "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]},
+  "voice.leviathan.end_return": {"sounds": [{"name": "groidcinematics:voice/leviathan/end_return"}]},
+  "voice.leviathan.phase_take": {"sounds": [{"name": "groidcinematics:voice/leviathan/phase_take"}]},
   "voice.leviathan.wake_clerk": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_clerk"}]},
   "voice.leviathan.wake_kneel": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_kneel"}]},
   "voice.leviathan.wake_sea": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_sea"}]},

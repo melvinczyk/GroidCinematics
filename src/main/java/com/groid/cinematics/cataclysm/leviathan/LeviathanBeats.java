@@ -12,7 +12,7 @@ import com.groid.cinematics.scene.VoiceBank;
 public final class LeviathanBeats {
     public static final String BANK = "leviathan";
     /** The Awakening at the Altar of Abyss; the same scene without the altar (it joined the world some other way); its death. */
-    public static final String WAKE = "leviathan_wake", WAKE_SHORT = "leviathan_wake_short", DEATH = "leviathan_death";
+    public static final String WAKE = "leviathan_wake", WAKE_SHORT = "leviathan_wake_short", PHASE2 = "leviathan_phase2", DEATH = "leviathan_death";
     /** Ticks the Titan takes to come through the rift and settle over the altar. */
     public static final int GLIDE = 130;
 
@@ -63,6 +63,40 @@ public final class LeviathanBeats {
             title = kneel + len("wake_kneel", 90) + 30;
             release = title + 40;
             end = title + 120;
+        }
+    }
+
+    /**
+     * Half its health (its own Phase 2, the meltdown, 200 ticks, held at {@link #HOLD} while ours plays): the water goes black from
+     * the edges, doors tear open all round ({@code doors}), "Then the sea will take you." ({@code line}), then its own meltdown
+     * runs on ({@code release}): it blazes abyssal violet; its name ({@code title}).
+     */
+    public static final class Phase {
+        public static final int HOLD = 14, ANIM = 200;
+        public final int dark = 20, doors, line, release, title, end;
+
+        public Phase() {
+            doors = dark + 40;
+            line = doors + 30;
+            release = line + len("phase_take", 100) + 20;
+            title = release + 36;
+            end = release + (ANIM - HOLD) + 30;
+        }
+    }
+
+    /**
+     * Its end (its death animation, 210 ticks, its last pose held at {@link #HOLD} while ours plays): it sinks; "The tide always
+     * returns." ({@code line}); the seals' light (blue, gold) rises off it, the water clears ({@code clear}); its name ({@code title}).
+     */
+    public static final class Death {
+        public static final int HOLD = 170;
+        public final int line = 60, clear, title, release, end;
+
+        public Death() {
+            clear = line + len("end_return", 100) + 20;
+            title = clear + 40;
+            release = title + 60;
+            end = release + 70;
         }
     }
 }

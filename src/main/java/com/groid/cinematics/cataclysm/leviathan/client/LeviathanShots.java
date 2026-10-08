@@ -31,7 +31,8 @@ public final class LeviathanShots {
         });
         AutoShot.wait(160);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "groidcine leviathan clear");
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]");
             // the shell, in slices (a fill is capped at 32768 blocks)
             for (int x = X - R - 2; x <= X + R + 2; x += 7) {
                 AutoShot.cmd(p, "fill " + x + " " + (Y - 3) + " " + (Z - R - 2) + " " + Math.min(x + 6, X + R + 2) + " " + (Y + H + 2) + " " + (Z + R + 2) + " minecraft:dark_prismarine");
@@ -133,6 +134,22 @@ public final class LeviathanShots {
             return true;
         });
         AutoShot.waitScene(LeviathanBeats.WAKE);
+        AutoShot.wait(80);
+        LeviathanBeats.Phase ph = new LeviathanBeats.Phase();
+        AutoShot.shots(LeviathanBeats.PHASE2, 4, ph.doors + 4, ph.doors + 24, ph.line + 30, ph.release + 4, ph.release + 40, ph.title + 6, ph.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine leviathan phase2");
+            return true;
+        });
+        AutoShot.waitScene(LeviathanBeats.PHASE2);
+        AutoShot.wait(80);
+        LeviathanBeats.Death de = new LeviathanBeats.Death();
+        AutoShot.shots(LeviathanBeats.DEATH, 6, 40, de.line + 20, de.line + 90, de.clear + 4, de.title + 10, de.release + 20, de.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine leviathan death");
+            return true;
+        });
+        AutoShot.waitScene(LeviathanBeats.DEATH);
         AutoShot.wait(60);
         GroidCinematics.LOG.info("[autoshot] leviathan filmed");
     }

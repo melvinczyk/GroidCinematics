@@ -178,6 +178,25 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   the clone leaks "I dreamt for so long..." at the start: `LEAKS_BY['scylla']`). Whisper line uses the CHORUS treatment.
 - Worktrees: when another session shares the checkout, use `git worktree add ../GroidCinematics-<task> -b claude/<task>` (symlink `libs`).
 
+## The Leviathan (`cataclysm/leviathan`)
+- Three scenes (`LeviathanBeats`, voiced by the Deep's chorus whisper, `voice/leviathan.json`; a Titan does not speak, the Deep whispers for it, as in
+  Scylla's wake; the voice is Scylla's reference lowered, `cdown`): **The Awakening** (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world
+  another way = `WAKE_SHORT`), **The Abyss Awakens** (its own Phase 2 animation, 200 ticks, held at tick 14) and **Tide Turned** (death, 210-tick animation,
+  held at 170; `deathTime` held at 100). `LeviathanDirector`: holds the altar's `summoningticks` (summons at 122) until our `emerge` beat, then *flies* the
+  held Titan (no AI/unhurt/no gravity; `Flight`: from far behind the rift, through it, over the altar, turning to the summoner) and plays its own animations
+  (`BREAK_DIMENSION` arms wide as it settles, `PHASE2` for the roar) with `AnimationHandler.INSTANCE.sendAnimationMessage`.
+- The Awakening: Helvar is dead and his half of Scylla's seal dies with him: two seals (Helvar's blue candles, Scylla's gold ring), "The clerk is dead." /
+  "And his seal dies with him." / "Ten thousand tides. I counted every one." (the Titan's sigils burn in, the gold strains and breaks), a tear in the water
+  (Cataclysm's abyss portal), the Titan comes through and passes broadside, "The sea was mine. It will be mine again.", its roar ("Every wave will kneel.", sonic
+  booms, abyss storm), THE LEVIATHAN / Ruler of the Deep. One orbit camera, no cuts (`asFree`); the sea is the dark (fog colour, Titan a silhouette).
+- Effects (`LeviathanFx`, uses `CataFx`): Cataclysm's Abyss_Portal / Dimensional_Rift / Abyss_Mark / Bolt entities (the rift and bolts barely show underwater),
+  the game's SONIC_BOOM, DRAGON_BREATH, SOUL_FIRE_FLAME, WAX_ON, END_ROD, REVERSE_PORTAL, bubbles; the flat Cataclysm ring particle needs scale ~4.5x what Ignis's
+  looked (radius ~ scale/12). Keep dialogue short.
+- Test: `-Pautoshot=leviathan` (a drowned hall at 2000 100 2000: sea 89x44, pillars, altar; all three scenes), `leviathanlook`, `leviathananims`;
+  `/groidcine leviathan wake|phase2|death|anim <name>|clear`. Config `leviathan`. `tools/.cache/voice/leviathan/ref` is a copy of Scylla's.
+- Parallel sessions share the repo: each boss in its own worktree (`git worktree add ../GroidCinematics-<task>`), symlink `libs`, copy `run/options.txt`
+  (pause on focus loss off). The synced folder makes conflict copies ("name 2.class", "groidcinematics 3") in `build/` that break `runClient`: clean them first.
+
 ## Netherite Monstrosity (`cataclysm/monstrosity`)
 - **The Charter** (`MonstrosityBeats.Charter`, wordless but for Helvar's order): its first waking (attack state 2, AWAKE) is
   held by `MonstrosityDirector` (no AI, unhurt, `attackTicks` reset each tick; client restarts `awakeAnimationState` each tick)

@@ -41,6 +41,8 @@ final class CataclysmClient {
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);
             ClientScenes.register(com.groid.cinematics.cataclysm.leviathan.LeviathanBeats.WAKE, () -> new com.groid.cinematics.cataclysm.leviathan.client.LeviathanWakeScript(true));
             ClientScenes.register(com.groid.cinematics.cataclysm.leviathan.LeviathanBeats.WAKE_SHORT, () -> new com.groid.cinematics.cataclysm.leviathan.client.LeviathanWakeScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.leviathan.LeviathanBeats.PHASE2, com.groid.cinematics.cataclysm.leviathan.client.LeviathanPhaseScript::new);
+            ClientScenes.register(com.groid.cinematics.cataclysm.leviathan.LeviathanBeats.DEATH, com.groid.cinematics.cataclysm.leviathan.client.LeviathanDeathScript::new);
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_leviathan"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "maledictus"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));

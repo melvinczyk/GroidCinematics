@@ -130,6 +130,9 @@ LINES = {
         'wake_tides': 'Ten thousand tides. I counted every one.',
         'wake_sea': 'The sea was mine. It will be mine again.',
         'wake_kneel': 'Every wave will kneel.',
+        # the abyss answers its wounds (half health), and its end
+        'phase_take': 'Then the sea will take you.',
+        'end_return': 'The tide always returns.',
     },
     # Scylla (lore: the ocean's neutral guardian; she traded her soul to Helvar to seal the Leviathan, and has regretted it every day;
     # Captain Cornelia heard the Thing Below and came for the Acropolis). Quiet, gentle, never hurried. The voice under the ice is the
@@ -212,7 +215,7 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
-    'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper'},
+    'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper', 'phase_take': 's_whisper', 'end_return': 's_whisper'},
     'scylla': {
         'whisper_fall': 's_whisper', 'wake_tide': 's_soft', 'wake_helvar': 's_sorrow', 'wake_paid': 's_firm',
         'wake_captain': 's_mem', 'wake_rise': 's_firm', 'tide_one': 's_firm', 'tide_two': 's_rise',
@@ -245,7 +248,7 @@ SPOKEN = {
     },
 }
 # lines made into many voices (Azazel, from far below)
-CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel'}
+CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel', 'phase_take', 'end_return'}
 TAKES = 6
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
 PICKED = {('helvar', 'orion'): 11}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')

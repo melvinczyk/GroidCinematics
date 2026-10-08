@@ -244,8 +244,63 @@ public final class LeviathanDirector {
         if (TRACKED.isEmpty() || !CineConfig.on(CineConfig.LEVIATHAN)) return;
         for (The_Leviathan_Entity m : new ArrayList<>(TRACKED)) {
             if (m.level() != level) continue;
-            if (m.isRemoved()) TRACKED.remove(m);
+            if (m.isRemoved()) {
+                TRACKED.remove(m);
+                continue;
+            }
+            if (inScene(m)) continue;
+            if (m.isDeadOrDying()) {
+                if (m.deathTime <= 3 && !done(m, "death")) startDeath(level, m);
+            } else if (m.getAnimation() == The_Leviathan_Entity.LEVIATHAN_PHASE2 && m.getAnimationTick() <= 3 && !done(m, "phase2")) {
+                startPhase(level, m);
+            }
         }
+    }
+
+    private static boolean inScene(The_Leviathan_Entity m) {
+        for (ActiveScene s : SceneManager.active()) if (s.subjectId() == m.getId() && s.level == m.level()) return true;
+        return false;
+    }
+
+    private static boolean done(The_Leviathan_Entity m, String what) {
+        return m.getPersistentData().getCompound(DONE).getBoolean(what);
+    }
+
+    private static void markDone(The_Leviathan_Entity m, String what) {
+        CompoundTag d = m.getPersistentData().getCompound(DONE);
+        d.putBoolean(what, true);
+        m.getPersistentData().put(DONE, d);
+    }
+
+    // ------------------------------------------------------------------ half health, death
+
+    private static void startPhase(ServerLevel level, The_Leviathan_Entity m) {
+        markDone(m, "phase2");
+        LeviathanBeats.Phase b = new LeviathanBeats.Phase();
+        hold(m);
+        ActiveScene scene = SceneManager.start(level, LeviathanBeats.PHASE2, m.position(), m.getYRot(), b.end, (s, t) -> {
+            if (!m.isAlive()) {
+                s.stop();
+                return;
+            }
+            m.setDeltaMovement(Vec3.ZERO);
+            if (t < b.release && m.getAnimation() == The_Leviathan_Entity.LEVIATHAN_PHASE2) m.setAnimationTick(Math.min(m.getAnimationTick(), LeviathanBeats.Phase.HOLD));
+        }, () -> release(m));
+        scene.setSubject(m);
+    }
+
+    private static void startDeath(ServerLevel level, The_Leviathan_Entity m) {
+        markDone(m, "death");
+        LeviathanBeats.Death b = new LeviathanBeats.Death();
+        ActiveScene scene = SceneManager.start(level, LeviathanBeats.DEATH, m.position(), m.getYRot(), b.end, (s, t) -> {
+            if (m.isRemoved()) return;
+            // it lies in the water through the scene: its death clock and its last pose held
+            if (t < b.release) {
+                m.deathTime = Math.min(m.deathTime, 100);
+                if (m.getAnimation() == The_Leviathan_Entity.LEVIATHAN_DEATH) m.setAnimationTick(Math.min(m.getAnimationTick(), LeviathanBeats.Death.HOLD));
+            }
+        }, null);
+        scene.setSubject(m);
     }
 
     // ------------------------------------------------------------------ holding him
