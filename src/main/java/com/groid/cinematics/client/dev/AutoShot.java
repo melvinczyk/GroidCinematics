@@ -41,6 +41,8 @@ public final class AutoShot {
     /** The test world (a boss mod may ask for its own, and for it flat). */
     public static String world = "cine_shots";
     public static boolean flat;
+    /** With {@link #flat}: a deep superflat (stone up to y 59, desert sand on top), so structures that dig below the surface fit. */
+    public static boolean deepFlat;
     /** The arena's corner (its templates' origin) in the Nether; the altar ends up at +42 +44 +42. */
     private static final int OX = 0, OY = 40, OZ = 0;
     private static final int[][] PIECES = {{1, 0, 0, 0}, {2, 0, 0, 38}, {3, 47, 0, 0}, {4, 47, 0, 38}, {5, 0, 48, 0}, {6, 0, 48, 38}, {7, 47, 48, 0}, {8, 47, 48, 38}};
@@ -97,8 +99,17 @@ public final class AutoShot {
             rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
             LevelSettings settings = new LevelSettings(world, GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
             if (flat) {
-                mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false),
-                        reg -> reg.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+                mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false), reg -> {
+                    var dims = reg.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions();
+                    if (!deepFlat) return dims;
+                    var biome = reg.registryOrThrow(net.minecraft.core.registries.Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.DESERT);
+                    var flatSettings = new net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings(java.util.Optional.empty(), biome, java.util.List.of());
+                    flatSettings.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1, net.minecraft.world.level.block.Blocks.BEDROCK));
+                    flatSettings.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(124, net.minecraft.world.level.block.Blocks.STONE));
+                    flatSettings.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1, net.minecraft.world.level.block.Blocks.SAND));
+                    flatSettings.updateLayers();
+                    return dims.replaceOverworldGenerator(reg, new net.minecraft.world.level.levelgen.FlatLevelSource(flatSettings));
+                });
             } else {
                 mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false), WorldPresets::createNormalWorldDimensions);
             }
@@ -172,6 +183,15 @@ public final class AutoShot {
         }
         if (MODE.equals("scylla")) {
             com.groid.cinematics.cataclysm.scylla.client.ScyllaShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("remnant") || MODE.equals("remnantscout")) {
+            com.groid.cinematics.cataclysm.remnant.client.RemnantShots.plan(MODE.equals("remnantscout"));
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

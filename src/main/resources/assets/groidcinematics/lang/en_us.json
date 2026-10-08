@@ -123,5 +123,16 @@
   "cine.groidcinematics.obliterator.p3": "NOTHING",
   "cine.groidcinematics.obliterator.p3a": ".",
   "cine.groidcinematics.obliterator.p3b": "'...'",
-  "cine.groidcinematics.obliterator.death": "THE EYE CLOSES"
+  "cine.groidcinematics.obliterator.death": "THE EYE CLOSES",
+  "cine.groidcinematics.remnant.name": "ANCIENT REMNANT",
+  "cine.groidcinematics.remnant.title": "THE ANCIENT REMNANT",
+  "cine.groidcinematics.remnant.sub": "Titan of the Dry Earth",
+  "cine.groidcinematics.remnant.inscription.head": "CUT INTO THE WALL OF THE CURSED PYRAMID",
+  "cine.groidcinematics.remnant.inscription.0": "Wake, Dry One.",
+  "cine.groidcinematics.remnant.inscription.1": "We have built you a house of stone and filled your bowls with sand, for you eat nothing else.",
+  "cine.groidcinematics.remnant.inscription.2": "Wake, and remember who raised the bones that guard your sleep.",
+  "cine.groidcinematics.remnant.memory.dune": "It is older than the Builders. A Titan: the dry earth, awake.",
+  "cine.groidcinematics.remnant.memory.pyramid": "A Pharaoh raised a house over it, and called it a god.",
+  "cine.groidcinematics.remnant.memory.rite": "His cult asked it for what it keeps. It cannot die.",
+  "cine.groidcinematics.remnant.memory.bone": "They were kept. Not as it is kept."
 }

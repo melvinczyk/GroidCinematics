@@ -21,6 +21,12 @@ final class CataclysmClient {
     private CataclysmClient() {}
 
     static void init(IEventBus modBus) {
+        if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("remnant")) {
+            // a fresh superflat world each run (delete run/saves/remnant_flat first): the whole Cursed Pyramid placed clean in it
+            com.groid.cinematics.client.dev.AutoShot.world = "remnant_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+            com.groid.cinematics.client.dev.AutoShot.deepFlat = true;
+        }
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
@@ -45,6 +51,9 @@ final class CataclysmClient {
             ClientScenes.register(com.groid.cinematics.cataclysm.leviathan.LeviathanBeats.DEATH, com.groid.cinematics.cataclysm.leviathan.client.LeviathanDeathScript::new);
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_leviathan"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "maledictus"));
+            ClientScenes.register(com.groid.cinematics.cataclysm.remnant.RemnantBeats.WAKE, () -> new com.groid.cinematics.cataclysm.remnant.client.RemnantWakeScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.remnant.RemnantBeats.WAKE_SHORT, () -> new com.groid.cinematics.cataclysm.remnant.client.RemnantWakeScript(true));
+            CullingCompat.protect(new ResourceLocation("cataclysm", "ancient_remnant"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));
