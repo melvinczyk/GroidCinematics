@@ -165,6 +165,29 @@ LINES = {
         'end_ledger': 'Helvar. The ledger is closed. My debt... is paid.',
         'end_sea': 'Keep it sleeping. Please... do not wake it.',
     },
+    # The Obliterator (lore: the End's tyrant, jailed in a sea of nothing by the Dragon; the Builders' own gate sealed it; it sent its eyes into
+    # the Overworld for a warrior to open that gate, and it waits for the Dragon to die). Not a man: a dark machine voice, slow and flat. Its own
+    # words in its mod are "Your Doom Approaches"; the rest are short.
+    'obliterator': {
+        # the Titan's end (the Dragon dies): the seal breaks, and it looks at you
+        'free_dead': 'The jailer is dead. The gate has no keeper.',
+        'free_thanks': 'Thank you for killing the Titan. Now I can roam free.',
+        'free_rule': 'The End was never the Dragon\'s. Every island, every walker, every shulker... is mine.',
+        'free_see': 'I see all.',
+        'free_pursuer': 'Hound. The one who opened my gate is no longer needed.',
+        # the Door (an Eye Crystal in the Teleport Machine): a sovereign machine who wanted one thing, and has it
+        'door_answer': 'I sent my eyes into your world. You answered.',
+        'door_gate': 'The Builders locked me behind that gate. You opened it.',
+        'door_dragon': 'The Dragon was my jailer. Its death was all I asked of you.',
+        'door_realm': 'The walkers. The shulkers. The worm in the void, and the guardian at my door. They will kneel, or be unmade.',
+        'door_ignis': 'I know of the fire king, and how the clerk chained him. It does not concern me. Other thrones are nothing. There is only the End.',
+        'door_name': 'I am the Obliterator. Sovereign of the End.',
+        'door_doom': 'Your doom approaches.',
+        # its second form, its end
+        'p2_hunt': 'Hounds. Hunt. Leave nothing.',
+        'end_rule': 'I was to rule... all of it.',
+        'end_nothing': 'Even nothing... must end.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
@@ -180,6 +203,8 @@ VOICES = {
     'leviathan': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05, cdown=-4),
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
+    'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
 # clone: how each line is said. The Base model takes an instruction (Papon: it widens the delivery and keeps the voice);
@@ -683,6 +708,186 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
     json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
 
 
+# ---------------------------------------------------------------------------------------------------- machine
+
+MACHINE = ('A colossal, ancient machine intelligence speaking in a very deep, cold, gravelly male voice, like a Terminator or a dreadnought AI: '
+           'flat, slow and deliberate, almost no emotion, every word clipped and heavy, resonant and metallic. ')
+MACHINE_DIRECTION = {
+    'free_dead': MACHINE + 'Cold and quiet, a plain statement of fact, a pause between the sentences.',
+    'free_thanks': MACHINE + 'Quiet, patient, and utterly without warmth, a long cold pause between the two sentences, the second slower and hungrier.',
+    'free_rule': MACHINE + 'Rising authority, each word heavier than the last, a tyrant claiming a realm, the last two words slow and absolute.',
+    'free_see': MACHINE + 'Three slow words, close and intimate, almost a whisper but still a machine, absolute.',
+    'free_pursuer': MACHINE + 'A flat, clipped order to a hound, the last words dismissive and utterly cold.',
+    'door_answer': MACHINE + 'Measured and ominous, a pause before the last word.',
+    'door_gate': MACHINE + 'Cold contempt for the builders, then a flat satisfaction.',
+    'door_dragon': MACHINE + 'Dismissive, as if naming a tool that has been used up, a flat satisfaction at the end.',
+    'door_realm': MACHINE + 'A slow roll-call of subjects, each name a cold beat, then a sentence of judgement, deep and certain.',
+    'door_ignis': MACHINE + 'Utterly indifferent, bored by the small politics of lesser kingdoms, each sentence flatter and colder, the last said with absolute, quiet pride.',
+    'door_name': MACHINE + 'Booming and absolute, each word a hammer blow, the voice of a tyrant naming itself, the title slower and heavier.',
+    'door_doom': MACHINE + 'Very low, very slow, a sentence of death read out.',
+    'p2_hunt': MACHINE + 'A flat, clipped command to its hounds, cold and unhurried, the last word final.',
+    'end_rule': MACHINE + 'Failing, power draining, slowing and lowering, bewildered for the first time, a dying engine.',
+    'end_nothing': MACHINE + 'Almost silent, the last words of a dying engine, slow, almost gentle.',
+}
+
+
+def machine_signature(line):
+    return {'text': speakable_clone(LINES['obliterator'][line]), 'instruct': MACHINE_DIRECTION[line]}
+
+
+def tts_sapi(text, voice, rate, out_wav):
+    """Windows' own synthetic voice (System.Speech): the flat second voice under the designed one."""
+    ps = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.SelectVoice('%s'); "
+          "$s.Rate = %d; $s.SetOutputToWaveFile('%s'); $s.Speak($env:GC_TEXT); $s.Dispose()" % (voice, rate, out_wav))
+    subprocess.run(['powershell', '-NoProfile', '-Command', ps], check=True, env=dict(os.environ, GC_TEXT=speakable(text)))
+
+
+def vocode(mod, sr, hz, bands=30, lo=90.0, hi=9500.0):
+    """A channel vocoder: the voice's own loudness in each band, put on a buzzing carrier at `hz`: the classic robot."""
+    n = len(mod)
+    t = np.arange(n) / sr
+    carrier = signal.sawtooth(2 * np.pi * hz * t) + 0.7 * signal.sawtooth(2 * np.pi * hz * 1.011 * t + 0.4)
+    edges = np.geomspace(lo, hi, bands + 1)
+    follow = signal.butter(1, 70, 'low', fs=sr, output='sos')
+    out = np.zeros(n)
+    for i in range(bands):
+        band = signal.butter(2, [edges[i], edges[i + 1]], 'band', fs=sr, output='sos')
+        env = signal.sosfilt(follow, np.abs(signal.sosfilt(band, mod)))
+        out += signal.sosfilt(band, carrier) * env * (1.0 + 0.06 * i)
+    return out / (np.max(np.abs(out)) + 1e-9)
+
+
+def stretch_to(y, n):
+    """y made n samples long without changing its pitch."""
+    if len(y) == n:
+        return y
+    return librosa.util.fix_length(librosa.effects.time_stretch(y, rate=len(y) / n), size=n)
+
+
+def treat_machine(y, text, v):
+    """The designed voice into the Obliterator's: pitched down; a vocoded double on a sub-bass buzz; an octave beneath; a flat
+    synthetic voice (Windows' David, lowered, stretched to the same length and put through the same vocoder) as the second voice;
+    a metal resonance; burnt; then the void: a long dark hall and a slow echo."""
+    sr = CLONE_SR
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    y = signal.sosfilt(signal.butter(2, 60, 'high', fs=sr, output='sos'), y)
+    main = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch'])
+    n = len(main)
+    sub = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch'] - 12)
+    robot = vocode(main, sr, v.get('hz', 52.0))
+    flat = np.zeros(n)
+    if v.get('flat', 0) > 0:
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = os.path.join(tmp, 'sapi.wav')
+            tts_sapi(text, 'Microsoft David Desktop', -3, wav)
+            f, fsr = soundfile.read(wav, dtype='float32')
+        if f.ndim > 1:
+            f = f.mean(axis=1)
+        f = librosa.resample(f, orig_sr=fsr, target_sr=sr)
+        f = trim(f, sr, tail=0.05)
+        f = librosa.effects.pitch_shift(f, sr=sr, n_steps=-7)
+        f = stretch_to(f / (np.max(np.abs(f)) + 1e-9), n)
+        flat = vocode(f, sr, 46.0)
+    voice = main * v.get('main', 0.55) + v['buzz'] * robot + v['sub'] * sub + v.get('flat', 0) * flat
+    voice = voice / (np.max(np.abs(voice)) + 1e-9)
+    # metal: a short comb (a resonance of the machine's own chest), and the chest: low shelf up, the thin top away
+    delay = int(0.0058 * sr)
+    comb = voice.copy()
+    comb[delay:] += v.get('comb', 0.55) * voice[:-delay]
+    voice = comb
+    voice = voice + 0.4 * signal.sosfilt(signal.butter(2, 170, 'low', fs=sr, output='sos'), voice)
+    voice = signal.sosfilt(signal.butter(2, 7500, 'low', fs=sr, output='sos'), voice)
+    voice = np.tanh(voice * v.get('drive', 1.9)) / np.tanh(v.get('drive', 1.9))
+    # the void: a long dark hall, a slow echo
+    seconds, wet = v['room']
+    dry = np.concatenate([voice, np.zeros(int(seconds * sr))])
+    rev = signal.fftconvolve(dry, impulse_sr(seconds, sr, seed=23))[:len(dry)]
+    rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
+    out = (1 - wet) * dry + wet * rev
+    d = int(0.21 * sr)
+    out[d:] += v.get('echo', 0.22) * out[:-d]
+    out = loud(out, sr, v.get('lufs', -10.5), v.get('ceiling', 0.8))
+    return out, n
+
+
+def machine_take_path(line, k):
+    return os.path.join(ROOT, 'tools/.cache/voice', 'obliterator', 'takes', '%s_%d.wav' % (line, k))
+
+
+def pick_machine(line, info):
+    """Said right (Whisper heard exactly the line), then the clearest, then not dragging."""
+    text = LINES['obliterator'][line]
+    words = max(1, len(norm_words(text)))
+    cands = []
+    for t in info['takes']:
+        path = machine_take_path(line, t['k'])
+        if not os.path.exists(path):
+            continue
+        y, _ = soundfile.read(path, dtype='float32')
+        if len(y) < CLONE_SR * 0.3 or np.abs(y).max() < 1e-3:
+            continue
+        pace = t['seconds'] / words
+        slow = max(0.0, pace - 1.1) + max(0.0, 0.3 - pace)
+        score = 1.2 * (0.6 * t.get('conf', 0) + 0.4 * t.get('minconf', 0)) - 1.5 * slow
+        cands.append((bool(clipped(y)), round(min(wer(text, t['heard']), 0.6) * 5) / 5, -score, t['k']))
+    return min(cands)[-1] if cands else None
+
+
+def machine_boss(only_line, redo, more, build_only, bank, out_dir):
+    boss = 'obliterator'
+    meta_path = os.path.join(ROOT, 'tools/.cache/voice', boss, 'takes.json')
+    os.makedirs(os.path.dirname(machine_take_path('x', 0)), exist_ok=True)
+    meta = read_json(meta_path, {})
+    lines = [l for l in LINES[boss] if not only_line or l == only_line]
+    todo = []
+    for line in lines:
+        sig = machine_signature(line)
+        have = meta.get(line)
+        if line in redo or have is None or have.get('sig') != sig or not have.get('takes'):
+            meta[line] = {'sig': sig, 'takes': []}
+            todo.append(line)
+        elif line in more or len(have['takes']) < TAKES:
+            todo.append(line)
+    if todo and not build_only:
+        import modal
+        import voice_modal
+        batch = [{'id': l, 'text': machine_signature(l)['text'], 'instruct': machine_signature(l)['instruct'],
+                  'seed0': max([t['k'] for t in meta[l]['takes']], default=-1) + 1, 'gen': {'temperature': 0.85}} for l in todo]
+        print('designing %d lines x %d takes on Modal' % (len(batch), TAKES), flush=True)
+        with modal.enable_output(), voice_modal.app.run():
+            for result in voice_modal.design.map([[b] for b in batch], [TAKES] * len(batch)):
+                for line, takes in result.items():
+                    seed0 = next(b['seed0'] for b in batch if b['id'] == line)
+                    for i, t in enumerate(takes):
+                        k = seed0 + i
+                        with open(machine_take_path(line, k), 'wb') as f:
+                            f.write(t['wav'])
+                        meta[line]['takes'] = [x for x in meta[line]['takes'] if x['k'] != k] + [
+                            {'k': k, 'heard': t['heard'], 'seconds': round(t['seconds'], 2), 'conf': t.get('conf', 1.0), 'minconf': t.get('minconf', 1.0)}]
+                    print('%-14s %d takes: %s' % (line, len(takes), ' | '.join(t['heard'] for t in takes[:3])), flush=True)
+                    json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
+    v = VOICES[boss]
+    for line in lines:
+        info = meta.get(line)
+        if not info or not info['takes']:
+            print('%-6s %-14s no takes' % (boss, line))
+            continue
+        k = PICKED.get((boss, line), pick_machine(line, info))
+        if k is None:
+            print('%-6s %-14s no usable take' % (boss, line))
+            continue
+        info['picked'] = k
+        y, _ = soundfile.read(machine_take_path(line, k), dtype='float32')
+        y = trim(y, CLONE_SR)
+        out, speech_len = treat_machine(y, LINES[boss][line], v)
+        ticks = speech_ticks_sr(out[:speech_len + int(0.6 * CLONE_SR)], CLONE_SR, v.get('tail', 0.06))
+        bank['lines'][line] = {'ticks': ticks, 'env': envelope_sr(out, ticks * (CLONE_SR // 20), CLONE_SR)}
+        soundfile.write(os.path.join(out_dir, line + '.ogg'), out, CLONE_SR, format='OGG', subtype='VORBIS')
+        t = next(t for t in info['takes'] if t['k'] == k)
+        print('%-6s %-14s take %d  %3d ticks  | %s' % (boss, line, k, ticks, t['heard']))
+    json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
+
+
 def main():
     args, skip = [], False
     for a in sys.argv[1:]:
@@ -723,6 +928,8 @@ def main():
             continue
         if v.get('engine') == 'clone':
             clone_boss(boss, only_line, redo, more, build_only, bank, out_dir)
+        elif v.get('engine') == 'machine':
+            machine_boss(only_line, redo, more, build_only, bank, out_dir)
         elif v.get('engine') == 'chant' and have_say:
             for line, text in lines.items():
                 if only_line and line != only_line:

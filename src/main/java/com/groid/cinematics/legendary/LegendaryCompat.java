@@ -5,6 +5,7 @@ import com.groid.cinematics.client.CullingCompat;
 import com.groid.cinematics.command.CineCommand;
 import com.groid.cinematics.legendary.obliterator.ObliteratorBeats;
 import com.groid.cinematics.legendary.obliterator.client.ObliteratorDeathScript;
+import com.groid.cinematics.legendary.obliterator.client.ObliteratorFreedScript;
 import com.groid.cinematics.legendary.obliterator.client.ObliteratorPhaseScript;
 import com.groid.cinematics.legendary.obliterator.client.ObliteratorWakeScript;
 import net.minecraft.resources.ResourceLocation;
@@ -26,12 +27,15 @@ public final class LegendaryCompat {
     }
 
     private static void client(IEventBus modBus) {
+        // a fresh world each run (delete run/saves/obliterator_end first): the End, the real Space Station placed in it
+        if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("obliterator")) com.groid.cinematics.client.dev.AutoShot.world = "obliterator_end";
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(ObliteratorBeats.WAKE, () -> new ObliteratorWakeScript(true));
             ClientScenes.register(ObliteratorBeats.WAKE_SHORT, () -> new ObliteratorWakeScript(false));
             ClientScenes.register(ObliteratorBeats.PHASE2, () -> new ObliteratorPhaseScript(true));
             ClientScenes.register(ObliteratorBeats.PHASE3, () -> new ObliteratorPhaseScript(false));
             ClientScenes.register(ObliteratorBeats.DEATH, ObliteratorDeathScript::new);
+            ClientScenes.register(ObliteratorBeats.FREED, ObliteratorFreedScript::new);
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "the_obliterator"));
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "annihilation_pursuer"));
         }));

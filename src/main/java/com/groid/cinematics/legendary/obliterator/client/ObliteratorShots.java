@@ -45,7 +45,142 @@ public final class ObliteratorShots {
         AutoShot.wait(60);
     }
 
+    /** Dev: the End far out, the real Space Station placed, and a look at its roof and machine from several sides. */
+    private static void stationLook() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
+            AutoShot.cmd(p, "execute in minecraft:the_end run tp @s 3000 100 3000");
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "forceload add 2850 2850 3150 3150");
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator station");
+            return true;
+        });
+        AutoShot.wait(400);
+        int[][] at = {{0, 6, 14}, {14, 4, 0}, {0, 30, 40}, {-12, 3, -12}, {0, 70, 1}, {0, -14, 12}};
+        for (int i = 0; i < at.length; i++) {
+            final int[] a = at[i];
+            final int n = i;
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groidcine obliterator look " + a[0] + " " + a[1] + " " + a[2]);
+                return true;
+            });
+            AutoShot.wait(50);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "cine_station_" + n + ".png");
+                return true;
+            });
+            AutoShot.wait(10);
+        }
+    }
+
+    /** The End far out, the real Space Station placed (the structure's own mobs killed), the player in its hall facing the real machine. */
+    private static void stationBuild() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
+            AutoShot.cmd(p, "execute in minecraft:the_end run tp @s 3000 100 3000");
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "forceload add 2850 2850 3150 3150");
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator station");
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            // every other mob and boss out of the way before anything is filmed (the station's own guards, drifters, pursuers, eyes)
+            AutoShot.cmd(p, "groidcine obliterator clear");
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "groidcine obliterator look 0 0 8");
+            return true;
+        });
+        AutoShot.wait(60);
+    }
+
+    /** Dev: the Door through the real path (the crystal used on the real machine), filmed. */
+    private static void stationDoor() {
+        stationBuild();
+        ObliteratorBeats.Wake w = new ObliteratorBeats.Wake(true);
+        int[] at = new int[40];
+        int n = 0;
+        for (int t = 4; t < w.end && n < at.length; t += Math.max(20, w.end / 36)) at[n++] = t;
+        AutoShot.shots(ObliteratorBeats.WAKE, java.util.Arrays.copyOf(at, n));
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator crystal");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.WAKE);
+        AutoShot.wait(60);
+    }
+
+    /** Dev: the real End, its real Dragon killed (as a player kills it), then a second Dragon put there and killed: the scene must play both times. */
+    private static void freed() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            mc.options.hideGui = true;
+            AutoShot.cmd(p, "execute in minecraft:the_end run tp @s 0 70 30 180 0");
+            return true;
+        });
+        AutoShot.wait(500);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] the End is ready; the Dragon is {}", p.serverLevel().getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> true).size());
+            return true;
+        });
+        ObliteratorBeats.Freed f = new ObliteratorBeats.Freed();
+        AutoShot.shots(ObliteratorBeats.FREED, 4, 40, f.climb - 10, f.climb + 50, f.voidAt + 8, f.seal + 26, f.dead + 40, f.crack + 20, f.open + 30, f.thanks + 40, f.shatter + 6, f.shatter + 24,
+                f.rule + 10, f.rule + 70, f.rule + 140, f.scout + 6, f.scout + 30, f.scout + 56, f.arrive + 6, f.stare + 20, f.see + 8, f.hound + 12, f.wake + 20, f.order + 24, f.hunt + 16,
+                f.hunt + 44, f.home + 20, f.release + 6, f.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "data merge entity @e[type=minecraft:ender_dragon,limit=1,sort=nearest] {Health:0f}");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.FREED);
+        AutoShot.wait(300);
+        // a second Dragon, summoned: a new fight, a new jailer
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon minecraft:ender_dragon 0 90 0");
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "data merge entity @e[type=minecraft:ender_dragon,limit=1,sort=nearest] {Health:0f}");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.FREED);
+        AutoShot.wait(120);
+        GroidCinematics.LOG.info("[autoshot] obliterator freed filmed twice");
+    }
+
     public static void plan() {
+        if (AutoShot.mode().equals("obliteratorfreed")) {
+            freed();
+            return;
+        }
+        if (AutoShot.mode().equals("obliteratorstationlook")) {
+            stationLook();
+            return;
+        }
+        if (AutoShot.mode().equals("obliteratorstationdoor")) {
+            stationDoor();
+            return;
+        }
         build();
         if (AutoShot.mode().equals("obliteratorlook")) {
             AutoShot.step((mc, p) -> {
