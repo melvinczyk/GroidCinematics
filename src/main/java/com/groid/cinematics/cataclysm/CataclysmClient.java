@@ -21,6 +21,12 @@ final class CataclysmClient {
     private CataclysmClient() {}
 
     static void init(IEventBus modBus) {
+        String shotMode = com.groid.cinematics.client.dev.AutoShot.mode();
+        if (shotMode.startsWith("maledictus") && !shotMode.equals("maledictus")) {
+            // a performance filmed on its own: a flat world, nothing else in it
+            com.groid.cinematics.client.dev.AutoShot.world = "maledictus_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+        }
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("remnant")) {
             // a fresh superflat world each run (delete run/saves/remnant_flat first): the whole Cursed Pyramid placed clean in it
             com.groid.cinematics.client.dev.AutoShot.world = "remnant_flat";
@@ -42,6 +48,7 @@ final class CataclysmClient {
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_harbinger"));
             com.groid.cinematics.cataclysm.scylla.client.ScyllaScripts.register();
             CullingCompat.protect(new ResourceLocation("cataclysm", "scylla"));
+            com.groid.cinematics.cataclysm.maledictus.client.MaledictusPreview.register();
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(true));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);

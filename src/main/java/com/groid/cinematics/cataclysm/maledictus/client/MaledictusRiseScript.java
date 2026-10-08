@@ -6,17 +6,16 @@ import com.groid.cinematics.cataclysm.maledictus.MaledictusBeats;
 import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
+import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.CineRenderTypes;
 import com.groid.cinematics.client.fx.Draw;
 import com.groid.cinematics.client.fx.Ember;
+import com.groid.cinematics.perform.Performance;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,18 +25,21 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import static com.groid.cinematics.cataclysm.maledictus.client.MaledictusStage.rot;
-
 /**
- * The Rising: a Cursed Tombstone lit in the snow. Cataclysm's own spectral flame and Phantom Halberds, the game's snow and
- * ice, and runes (Elder Futhark, in the world's own font): his real name, scratched out, and the one name he kept.
+ * The Rising: a Cursed Tombstone lit in the Frosted Prison. Cataclysm's own spectral flame and Phantom Halberds, the game's snow
+ * and ice, and runes (Elder Futhark, in the world's own font): his real name, scratched out, and the one name he kept. He is
+ * grief that turns to rage, played by his own body ({@link MaledictusActing}) and walked by the server
+ * ({@code MaledictusChoreo}); this script films it.
  * <pre>
  *  0       low at the stone, pushing in: snow on the wind, spectral flame stirring, a heartbeat. "So many winters... so cold."
- *  scratch the stone's frost-fire at its height, the heartbeat quickest
- *  helvar  "Helvar!": the ice bursts, halberds stab down round the stone, the sky flashes; the camera swings low and wide
- *  emerge  he rises out of the stone. One long orbit round him from here: "You are not him." / "...you killed him." /
- *          "...a debt of blood." (close, low) / "Show me the hand..." / "Come!" (wide, the halberds standing round him)
- *  title   MALEDICTUS, The Frozen Oath
+ *  helvar  "Helvar!": the ice bursts, halberds stab down round the stone, he comes out of it roaring, hung in the air
+ *  scan    he searches the hall for the one he called (orbit), sinks to the floor
+ *  notyou  "You are not him." One long steadicam on his face as he walks to you ("The death on your hands": push in, then his
+ *          back, over his shoulder at you, then low and close)
+ *  away    he turns his back and goes to the stone (a tracking shot alongside); his hand to the frost on the wall
+ *  spin    the debt: he turns on you (whip), and the dead rise down the aisle behind him
+ *  stride  he strides at you (backing steadicam); the halberd levelled: your own eyes (point of view)
+ *  leap    he springs back (wide, still), lands, "Come!" (low), the halberd raised and the dead round him; the title
  * </pre>
  */
 public final class MaledictusRiseScript implements CineScript, MaledictusStage.Acting {
@@ -47,10 +49,12 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
 
     private final MaledictusBeats.Rise b;
     private final boolean full;
+    private final Performance perf;
 
     public MaledictusRiseScript(boolean full) {
         this.full = full;
         this.b = new MaledictusBeats.Rise(full);
+        this.perf = MaledictusActing.rise(b, full);
     }
 
     @Nullable
@@ -58,93 +62,133 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
         return c.subject() instanceof Maledictus_Entity m ? m : null;
     }
 
+    @Override
+    public void act(SceneCtx c, Maledictus_Entity e, MaledictusPoseModel m, float time) {
+        m.perform(perf, time);
+    }
+
     // ------------------------------------------------------------------ the camera
+
+    /** Where you are standing (the scene is staged to you), the feet. */
+    private static Vec3 you(SceneCtx c) {
+        var p = Minecraft.getInstance().player;
+        return p == null ? c.anchor.add(c.front.scale(8)) : p.position();
+    }
+
+    @Override
+    public boolean showSelf(SceneCtx c) {
+        int t = c.t();
+        return t >= b.dead + MaledictusBeats.Rise.DEAD_2 && t < b.dead + MaledictusBeats.Rise.DEAD_3;
+    }
 
     @Override
     public @Nullable Shot shot(SceneCtx c) {
         int t = c.t();
-        Vec3 a = c.anchor, f = c.front;
+        Vec3 a = c.anchor, f = c.front, r = c.right;
         if (full && t < b.helvar) {
             // low at the stone, pushing in, a slow arc
             double s = smooth(t / (double) b.helvar);
             Vec3 eye = a.add(f.yRot((float) Math.toRadians(-22 + 30 * s)).scale(Mth.lerp(s, 10.5, 5.6))).add(0, Mth.lerp(s, 1.0, 1.9), 0);
             return new Shot(eye, a.add(0, 1.4 + 0.9 * smooth((t - b.scratch + 20) / 40.0), 0), (float) Mth.lerp(s, 56, 48), 0, t <= 0).asFree();
         }
-        // one long orbit round the stone and him, from the roar to the title
         Maledictus_Entity m = mal(c);
-        double bh = m != null ? m.getBbHeight() : 3.0;
-        double u = smooth((t - b.helvar) / (double) (b.come - b.helvar));
-        double ang = Math.toRadians(Mth.lerp(u, 28, -28));
-        double punch = Math.max(0, 1 - (t - b.helvar) / 26.0);
-        double r = (11 - 3.5 * smooth((t - b.notyou) / (double) (b.debt - b.notyou)) + 4.5 * smooth((t - b.rise) / (double) (b.come - b.rise))) * (1 - 0.3 * punch);
-        if (t > b.title) r -= 3 * smooth((t - b.title) / (double) (b.end - b.title));
-        double h = 0.7 + 1.6 * smooth((t - b.helvar) / 40.0) - 0.7 * smooth((t - b.rise) / (double) (b.come - b.rise));
-        Vec3 eye = a.add(f.yRot((float) ang).scale(r)).add(0, h, 0);
-        Vec3 at = m != null ? m.position() : a;
-        Vec3 look = at.add(0, bh * (0.6 + 0.2 * smooth((t - b.dead) / (double) (b.debt - b.dead))), 0);
-        float fov = (float) (70 - 22 * smooth((t - b.notyou) / (double) (b.debt - b.notyou)) + 10 * smooth((t - b.rise) / (double) (b.come - b.rise)) + 24 * punch);
-        // a tilt as the call to battle comes, settling by the title
-        float roll = (float) (5 * smooth((t - b.come + 6) / 26.0) * (1 - smooth((t - b.title) / 60.0)) * Math.sin((t - b.come) * 0.05 + 0.6));
-        return new Shot(eye, look, fov, roll, t == b.helvar).asFree();
-    }
+        Vec3 him = m != null ? m.position() : a;
+        double bh = m != null ? m.getBbHeight() : 2.6;
+        Vec3 head = him.add(0, bh * 0.9, 0), chest = him.add(0, bh * 0.62, 0);
+        Vec3 pl = you(c);
+        double D = Math.sqrt((pl.x - a.x) * (pl.x - a.x) + (pl.z - a.z) * (pl.z - a.z));
+        var p = Minecraft.getInstance().player;
+        Vec3 plEye = p == null ? pl.add(0, 1.6, 0) : p.getEyePosition();
+        int dead2 = b.dead + MaledictusBeats.Rise.DEAD_2, dead3 = b.dead + MaledictusBeats.Rise.DEAD_3;
 
-    // ------------------------------------------------------------------ his body
-
-    /**
-     * His performance, posed on top of his idle (never his combat animations): he rises bowed and slumped, the head lifting
-     * slowly; shakes his head at "not him"; the right hand comes up as he smells the death on yours; his fists clench and his
-     * shoulders heave on the debt; the halberd is levelled at you at the challenge, and raised overhead on the call to battle.
-     */
-    @Override
-    public void act(SceneCtx c, Maledictus_Entity e, MaledictusPoseModel m, float time) {
-        // bowed and slumped as he rises, straightening through "You are not him"
-        float bowed = (1F - ramp(time, b.emerge + 30, b.notyou + 30));
-        rot(m, "body", bowed, 28, 0, 0);
-        rot(m, "head", bowed, 40, 0, 0);
-        rot(m, "right_arm", bowed, 14, 0, 6);
-        rot(m, "left_arm", bowed, 14, 0, -6);
-        // the head turning from side to side: not him
-        float shake = ramp(time, b.notyou, b.notyou + 6) * (1F - ramp(time, b.notyou + 30, b.dead));
-        rot(m, "head", shake, 0, 22 * Mth.sin((time - b.notyou) * 0.32F), 0);
-        // the hand comes up: "I smell his death on your hands"
-        float smell = ramp(time, b.dead, b.dead + 20) * (1F - ramp(time, b.debt - 6, b.debt + 10));
-        rot(m, "right_arm", smell, -42, 0, -8);
-        rot(m, "right_front_arm", smell, -60, 0, 0);
-        rot(m, "head", smell, 10, 0, 0);
-        // the debt: both fists clenched against the chest, the shoulders heaving, the head low
-        float fists = ramp(time, b.debt, b.debt + 20) * (1F - ramp(time, b.rise - 10, b.rise + 6));
-        float heave = Mth.sin(time * 0.45F) * 3F * fists;
-        rot(m, "left_arm", fists, -38, 0, 10);
-        rot(m, "left_front_arm", fists, -62, 0, 0);
-        rot(m, "right_arm", fists, -38, 0, -10);
-        rot(m, "right_front_arm", fists, -62, 0, 0);
-        rot(m, "body", fists, 10 + heave, 0, 0);
-        rot(m, "head", fists, 14, 0, 0);
-        // the challenge: the halberd levelled at you
-        float level = ramp(time, b.rise - 6, b.rise + 14) * (1F - ramp(time, b.come - 8, b.come + 6));
-        rot(m, "right_arm", level, -92, 0, 4);
-        rot(m, "right_front_arm", level, -6, 0, 0);
-        rot(m, "left_arm", level, -15, 0, 14);
-        rot(m, "body", level, 8, 0, 0);
-        rot(m, "head", level, -4, 0, 0);
-        // the roar of the name: thrown wide, head back, chest arched, the wings flared
-        float roar = ramp(time, b.helvar, b.helvar + 8) * (1F - ramp(time, b.helvar + 34, b.helvar + 64));
-        rot(m, "left_arm", roar, -28, 0, -58);
-        rot(m, "right_arm", roar, -28, 0, 58);
-        rot(m, "left_front_arm", roar, -20, 0, 0);
-        rot(m, "right_front_arm", roar, -20, 0, 0);
-        rot(m, "body", roar, -22, 0, 0);
-        rot(m, "head", roar, -34, 0, 0);
-        rot(m, "left_wing", roar, 0, 30, 14);
-        rot(m, "right_wing", roar, 0, -30, -14);
-        rot(m, "left_wing2", roar, 0, 24, 10);
-        rot(m, "right_wing2", roar, 0, -24, -10);
-        // the call to battle: the halberd raised overhead, the chest out, the head back
-        float call = ramp(time, b.come - 8, b.come + 12);
-        rot(m, "right_arm", call, -158, 0, 8);
-        rot(m, "left_arm", call, -40, 0, -24);
-        rot(m, "body", call, -14, 0, 0);
-        rot(m, "head", call, -22, 0, 0);
+        // "Helvar!": low and wide on the stone as the ice goes, punching in
+        if (t < b.helvar + 34) {
+            double k = smooth((t - b.helvar) / 34.0);
+            Vec3 eye = a.add(f.scale(Mth.lerp(k, 7.4, 6.0))).add(r.scale(-1.4)).add(0, Mth.lerp(k, 0.5, 1.1), 0);
+            float fov = (float) (Mth.lerp(k, 84, 58) + 12 * Math.max(0, 1 - (t - b.helvar) / 8.0));
+            return new Shot(eye, a.add(0, Mth.lerp(k, 1.7, 2.3), 0), fov, (float) (3 * (1 - k)), t == b.helvar).asFree();
+        }
+        // searching the hall: round him as his head turns, craning down as he sinks
+        if (t < b.notyou - 12) {
+            double k = smooth((t - (b.helvar + 34)) / (double) (b.notyou - 12 - b.helvar - 34));
+            Vec3 eye = him.add(f.yRot((float) Math.toRadians(Mth.lerp(k, -55, 25))).scale(Mth.lerp(k, 7.0, 5.2))).add(0, Mth.lerp(k, 2.6, 1.6), 0);
+            return new Shot(eye, him.add(0, bh * 0.75, 0), (float) Mth.lerp(k, 50, 42), 0, t == b.helvar + 34).asFree();
+        }
+        // "You are not him": his face, held ahead of him as he walks, pushing in on the death on your hands
+        if (t < dead2) {
+            double k = smooth((t - (b.notyou - 12)) / (double) (dead2 - b.notyou + 12));
+            double dist = Mth.lerp(k, 4.0, 2.2);
+            Vec3 eye = him.add(f.scale(dist)).add(r.scale(Mth.lerp(k, 1.0, 0.45))).add(0, bh * Mth.lerp(k, 0.95, 0.9), 0);
+            return new Shot(eye, head.add(0, 0.05, 0), (float) Mth.lerp(k, 38, 27), 0, t == b.notyou - 12).asFree();
+        }
+        // "The oath-breaker is dead...": over his shoulder at you, nothing between
+        if (t < dead3) {
+            double k = (t - dead2) / (double) (dead3 - dead2);
+            Vec3 eye = him.add(f.scale(-2.3 + 0.3 * k)).add(r.scale(1.25)).add(0, bh * 1.08, 0);
+            return new Shot(eye, plEye.add(r.scale(-0.2)), 40, 0, t == dead2).asFree();
+        }
+        // "...and you are the one who killed him": low, close, looking up at him; he sets his jaw and turns away
+        if (t < b.away + 14) {
+            double k = smooth((t - dead3) / (double) (b.away + 14 - dead3));
+            Vec3 eye = him.add(f.scale(Mth.lerp(k, 3.2, 2.5))).add(r.scale(-1.2)).add(0, Mth.lerp(k, 0.4, 0.7), 0);
+            return new Shot(eye, head.add(0, 0.5, 0), (float) Mth.lerp(k, 46, 40), 0, t == dead3).asFree();
+        }
+        // he goes back to the stone: a track alongside, the camera pacing him
+        if (t < b.atStone - 14) {
+            Vec3 eye = him.add(r.scale(6.8)).add(f.scale(1.2)).add(0, 1.6, 0);
+            return new Shot(eye, him.add(0, bh * 0.7, 0), 36, 0, t == b.away + 14).asFree();
+        }
+        // his hand to the frost on the wall: over his shoulder, pushing in
+        if (t < b.spin) {
+            double k = smooth((t - (b.atStone - 14)) / (double) (b.spin - b.atStone + 14));
+            Vec3 eye = him.add(f.scale(Mth.lerp(k, 3.6, 2.5))).add(r.scale(Mth.lerp(k, 2.4, 1.9))).add(0, Mth.lerp(k, 1.9, 1.7), 0);
+            return new Shot(eye, him.add(f.scale(-0.5)).add(0, bh * 0.72, 0), (float) Mth.lerp(k, 42, 36), 0, t == b.atStone - 14).asFree();
+        }
+        // he turns on you: a whip from low on your side
+        if (t < b.spin + 22) {
+            double k = (t - b.spin) / 22.0;
+            Vec3 eye = a.add(f.scale(4.4)).add(r.scale(-1.7)).add(0, 0.6, 0);
+            return new Shot(eye, him.add(0, bh * 0.7, 0), (float) Mth.lerp(k, 64, 50), (float) (5 * (1 - k)), t == b.spin).asFree();
+        }
+        // "...a debt of blood lies between us": behind him, down the aisle at the dead rising and at you
+        if (t < b.rise - 14) {
+            double k = smooth((t - (b.spin + 22)) / (double) (b.rise - 14 - b.spin - 22));
+            Vec3 eye = him.add(f.scale(Mth.lerp(k, -3.6, -2.4))).add(r.scale(0.9)).add(0, Mth.lerp(k, 1.4, 1.6), 0);
+            return new Shot(eye, a.add(f.scale(Math.max(6, D - 1))).add(0, 1.4, 0), (float) Mth.lerp(k, 58, 50), 0, t == b.spin + 22).asFree();
+        }
+        // he strides at you: ahead of him, backing away as he comes
+        if (t < b.point) {
+            double k = smooth((t - (b.rise - 14)) / (double) (b.point - b.rise + 14));
+            Vec3 eye = him.add(f.scale(Mth.lerp(k, 4.6, 3.6))).add(r.scale(Mth.lerp(k, 1.2, 0.6))).add(0, Mth.lerp(k, 1.0, 1.2), 0);
+            return new Shot(eye, head.add(0, -0.1, 0), (float) Mth.lerp(k, 46, 40), 0, t == b.rise - 14).asFree();
+        }
+        // the halberd levelled at you: your own eyes
+        if (t < b.leap - 6) {
+            double sway = 0.45 * Math.sin(t * 0.21);
+            Vec3 eye = plEye.add(f.scale(-0.25));
+            return new Shot(eye, head.add(0, 0.1 + 0.05 * sway, 0), (float) (54 - 4 * smooth((t - b.point) / 40.0)), (float) (0.8 * sway), t == b.point).asFree();
+        }
+        // the spring back: a wide still from the side so the leap reads
+        if (t < b.land + 14) {
+            Vec3 stood = him.add(f.scale(t < b.land ? 0 : -0.1));
+            Vec3 eye = a.add(f.scale(Math.max(2, D - 4.5))).add(r.scale(9.0)).add(0, 1.8, 0);
+            return new Shot(eye, a.add(f.scale(Math.max(2, D - 5))).add(0, 1.5, 0), 52, 0, t == b.leap - 6).asFree();
+        }
+        // "Come!": low and close, then the halberd up and the dead round him
+        if (t < b.witness + 34) {
+            double k = smooth((t - (b.land + 14)) / (double) (b.witness + 34 - b.land - 14));
+            Vec3 eye = him.add(f.scale(Mth.lerp(k, 5.2, 4.2))).add(r.scale(Mth.lerp(k, -1.8, -1.0))).add(0, Mth.lerp(k, 0.4, 0.9), 0);
+            return new Shot(eye, head.add(0, Mth.lerp(k, 0.1, 0.6), 0), (float) Mth.lerp(k, 70, 58), (float) (3 * Math.sin((t - b.come) * 0.07)), t == b.land + 14).asFree();
+        }
+        if (t < b.title) {
+            double k = smooth((t - (b.witness + 34)) / (double) (b.title - b.witness - 34));
+            Vec3 eye = him.add(f.yRot((float) Math.toRadians(Mth.lerp(k, -35, 40))).scale(Mth.lerp(k, 6.0, 8.0))).add(0, Mth.lerp(k, 1.4, 3.2), 0);
+            return new Shot(eye, him.add(0, bh * 0.75, 0), (float) Mth.lerp(k, 54, 60), 0, t == b.witness + 34).asFree();
+        }
+        // craned up and away over the dead
+        double k = smooth((t - b.title) / (double) (b.end - b.title));
+        Vec3 eye = him.add(f.yRot((float) Math.toRadians(40)).scale(Mth.lerp(k, 8, 17))).add(0, Mth.lerp(k, 3.2, 12), 0);
+        return new Shot(eye, him.add(0, bh * 0.5, 0), 60, 0, t == b.title).asFree();
     }
 
     // ------------------------------------------------------------------ cues
@@ -157,7 +201,8 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
         RandomSource rnd = c.random(t);
         Maledictus_Entity m = mal(c);
         double bh = m != null ? m.getBbHeight() : 3.0;
-        Vec3 chest = a.add(0, bh * 0.6, 0), head = a.add(0, bh * 0.9, 0);
+        Vec3 him = m != null ? m.position() : a;
+        Vec3 chest = him.add(0, bh * 0.6, 0), head = him.add(0, bh * 0.9, 0);
         CineFx.vignette(t < b.title ? 0.5F : 0.2F);
 
         // snow on the wind, the whole way through (thinner once he is up)
@@ -185,7 +230,7 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
                         new Vec3((rnd.nextDouble() - 0.5) * 0.02, 0.04 + rnd.nextDouble() * 0.05, (rnd.nextDouble() - 0.5) * 0.02));
             }
             if (t % 5 == 0) CataFx.particle(ParticleTypes.END_ROD, a.add((rnd.nextDouble() - 0.5) * 2.5, 0.3 + rnd.nextDouble() * 2, (rnd.nextDouble() - 0.5) * 2.5), new Vec3(0, 0.01, 0));
-            if (t == b.cold) com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_cold", a.add(0, 2, 0), NAME, COLOR);
+            if (t == b.cold) CineSound.line(MaledictusBeats.BANK, "mal_cold", a.add(0, 2, 0), NAME, COLOR);
             // the scratching: stone on stone
             if (t >= b.scratch + 22 && t < b.scratch + 22 + 28 && t % 5 == 0) {
                 CataFx.at("minecraft:item.axe.scrape", a.add(0, 2.4, 0), 3, 0.5F + rnd.nextFloat() * 0.2F);
@@ -195,7 +240,7 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
         }
 
         if (t == b.helvar) {
-            com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_helvar", a.add(0, 2, 0), NAME, COLOR);
+            CineSound.line(MaledictusBeats.BANK, "mal_helvar", a.add(0, 2, 0), NAME, COLOR);
             CineFx.flash(0xDCEFFF, 0.8F, 0.07F);
             CineFx.shake(a, 70, 1.1F, 26);
             CataFx.flat("minecraft:entity.generic.explode", 1.0F, 0.55F);
@@ -220,36 +265,70 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
         if (t >= b.helvar && t < b.helvar + 24 && t % 4 == 0) {
             CataFx.at("minecraft:entity.player.attack.crit", a.add(Math.cos(t) * 6, 1, Math.sin(t) * 6), 3, 0.4F);
         }
-        // his spirit about him as he stands: ghosts of him left in the air, frost smoking off his shoulders
+        // his spirit about him: ghosts of him left in the air as he moves, frost smoking off his shoulders
         if (m != null && t >= b.emerge) {
             if (t % 12 == 0 && t < b.title + 40) CataFx.afterImage(m, 0x78C8FF, 24);
             if (t % 2 == 0) {
                 CataFx.phantomFlame(chest.add((rnd.nextDouble() - 0.5) * 2.2, (rnd.nextDouble() - 0.4) * 2, (rnd.nextDouble() - 0.5) * 2.2), new Vec3(0, 0.03 + rnd.nextDouble() * 0.03, 0));
             }
             if (t % 3 == 0) CataFx.particle(ParticleTypes.WHITE_ASH, chest.add((rnd.nextDouble() - 0.5) * 2, rnd.nextDouble() * 2, (rnd.nextDouble() - 0.5) * 2), new Vec3(0.04, 0.02, 0));
+            // his breath in the cold, in the silences
+            if (t % 16 == 0 && t > b.settle) CataFx.particle(ParticleTypes.CLOUD, head.add(c.front.scale(0.5)), c.front.scale(0.03).add(0, 0.015, 0));
         }
         if (t == b.emerge) {
             CataFx.flat("cataclysm:maledictus_battle_cry", 0.9F, 0.8F);
             CineFx.shake(a, 60, 0.6F, 20);
         }
-        if (t == b.notyou) com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_notyou", head, NAME, COLOR);
-        if (t == b.dead) com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_dead", head, NAME, COLOR);
-        if (t == b.debt) {
-            com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_debt", head, NAME, COLOR);
-            CataFx.flat("minecraft:block.chain.break", 0.8F, 0.5F);
+        // his weight on the floor: the first touch, and a heavy step every few ticks while he walks
+        if (t == b.settle) {
+            CataFx.at("minecraft:block.stone.place", him, 2, 0.5F);
+            CataFx.shards(Blocks.SNOW_BLOCK.defaultBlockState(), him.add(0, 0.2, 0), 18, 0.25, rnd);
+            for (int i = 0; i < 10; i++) {
+                double ang = rnd.nextDouble() * Math.PI * 2;
+                CataFx.particle(ParticleTypes.SNOWFLAKE, him.add(0, 0.2, 0), new Vec3(Math.cos(ang), 0.05, Math.sin(ang)).scale(0.12 + rnd.nextDouble() * 0.12));
+            }
         }
-        if (t == b.rise) com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_rise", head, NAME, COLOR);
+        boolean walking = (t >= b.walk && t < b.dead + 2) || (t >= b.away + 22 && t < b.atStone) || (t >= b.stride && t < b.point - 6);
+        if (walking && m != null && t % 15 == 0) {
+            CataFx.at("minecraft:entity.iron_golem.step", him, 2.2F, 0.55F + 0.1F * rnd.nextFloat());
+            CataFx.shards(Blocks.SNOW_BLOCK.defaultBlockState(), him.add(0, 0.1, 0), 3, 0.08, rnd);
+        }
+        if (t == b.notyou) CineSound.line(MaledictusBeats.BANK, "mal_notyou", head, NAME, COLOR);
+        if (t == b.dead) CineSound.line(MaledictusBeats.BANK, "mal_dead", head, NAME, COLOR);
+        // the grip tightening on "...you are the one who killed him"
+        if (t == b.dead + MaledictusBeats.Rise.DEAD_3) CataFx.at("minecraft:block.chain.break", head, 1.2F, 0.5F);
+        if (t == b.debt) CineSound.line(MaledictusBeats.BANK, "mal_debt", head, NAME, COLOR);
+        // his hand to the frost on the wall
+        if (t >= b.atStone - 6 && t < b.spin && t % 3 == 0) {
+            Vec3 hand = him.add(c.front.scale(-0.7)).add(0, bh * 0.6, 0);
+            CataFx.shards(Blocks.PACKED_ICE.defaultBlockState(), hand, 2, 0.05, rnd);
+            CataFx.particle(ParticleTypes.SNOWFLAKE, hand, new Vec3(0, 0.02, 0));
+        }
+        if (t == b.atStone - 4) CataFx.flat("minecraft:block.glass.break", 0.5F, 0.4F);
+        // "...a debt of blood": he turns on you, the dead rise
+        if (t == b.spin) {
+            CineFx.shake(a, 60, 0.8F, 18);
+            CineFx.flash(0xDCEFFF, 0.25F, 0.12F);
+            CataFx.flat("minecraft:entity.generic.explode", 0.7F, 0.6F);
+            CataFx.flat("cataclysm:maledictus_short_roar", 0.8F, 0.8F);
+            CataFx.shards(Blocks.BLUE_ICE.defaultBlockState(), him.add(0, 0.5, 0), 70, 0.6, rnd);
+            rain(a, 40, rnd);
+        }
+        if (t == b.rise) CineSound.line(MaledictusBeats.BANK, "mal_rise", head, NAME, COLOR);
+        // "Draw your weapon": the halberd brought level
+        if (t == b.point + 10) CataFx.at("minecraft:item.trident.throw", head, 2F, 0.6F);
         if (t > b.dead && t < b.come && t % 30 == 0) CataFx.flat("minecraft:entity.warden.heartbeat", 1.0F, 0.6F);
+        // the spring back
+        if (t == b.leap) CataFx.at("cataclysm:maledictus_leap", him, 3F, 0.7F);
         if (t == b.land) {
             rain(a, 50, rnd);
-            // he lands: the ground takes it
             CineFx.shake(a, 70, 1.0F, 20);
             CataFx.flat("minecraft:entity.generic.explode", 0.8F, 0.6F);
-            CataFx.at("cataclysm:maledictus_leap", a, 4, 0.8F);
-            CataFx.shards(Blocks.SNOW_BLOCK.defaultBlockState(), a.add(0, 0.2, 0), 120, 0.7, rnd);
+            CataFx.at("cataclysm:maledictus_leap", him, 4, 0.8F);
+            CataFx.shards(Blocks.SNOW_BLOCK.defaultBlockState(), him.add(0, 0.2, 0), 120, 0.7, rnd);
             for (int i = 0; i < 50; i++) {
                 double ang = rnd.nextDouble() * Math.PI * 2;
-                CataFx.particle(ParticleTypes.SNOWFLAKE, a.add(0, 0.3, 0), new Vec3(Math.cos(ang), 0.1 + rnd.nextDouble() * 0.2, Math.sin(ang)).scale(0.2 + rnd.nextDouble() * 0.5));
+                CataFx.particle(ParticleTypes.SNOWFLAKE, him.add(0, 0.3, 0), new Vec3(Math.cos(ang), 0.1 + rnd.nextDouble() * 0.2, Math.sin(ang)).scale(0.2 + rnd.nextDouble() * 0.5));
             }
         }
         if (t == b.rise + 20) {
@@ -259,20 +338,22 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
                 CataFx.halberd(floor(a, ang, r), (float) Math.toDegrees(ang) + 90F, i % 4, i, 400);
             }
         }
-        if (t == b.come) {
+        if (t == b.come) CineSound.line(MaledictusBeats.BANK, "mal_come", head, NAME, COLOR);
+        if (t == b.witness) {
             CataFx.lightning(a, 70, 9F);
             rain(a, 90, rnd);
-            com.groid.cinematics.client.CineSound.line(MaledictusBeats.BANK, "mal_come", head, NAME, COLOR);
             CineFx.flash(0xDCEFFF, 0.3F, 0.1F);
             CineFx.shake(a, 70, 0.7F, 22);
             CataFx.flat("cataclysm:maledictus_short_roar", 1.0F, 0.7F);
-            CataFx.shards(Blocks.BLUE_ICE.defaultBlockState(), a.add(0, 0.5, 0), 70, 0.7, rnd);
+            CataFx.shards(Blocks.BLUE_ICE.defaultBlockState(), him.add(0, 0.5, 0), 70, 0.7, rnd);
             for (int i = 0; i < 10; i++) {
                 double ang = Math.PI * 2 * i / 10, r = 6 + 4 * (i % 2);
                 CataFx.halberd(floor(a, ang, r), (float) Math.toDegrees(ang) + 90F, i % 4, i, 400);
             }
         }
         if (t == b.title) {
+            // the halberd goes back to the dead (his maces are his again)
+            CineFx.flash(0xDCEFFF, 0.35F, 0.12F);
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.maledictus.title"),
                     Component.translatable("cine.groidcinematics.maledictus.epithet"), 0xE6F6FF, 0x4AA8FF, 14, 58, 24, 3.4F));
             CataFx.flat("minecraft:block.bell.resonate", 0.7F, 0.45F);
@@ -309,30 +390,28 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
             Draw.billboard(gl, pose, cam, c.anchor.add(0, 1.4, 0), 6F, 0F, Draw.argb(0.3F * pulse * ramp(time, 0, 20) * (1F - ramp(time, b.helvar + 6, b.helvar + 30)), 0.35F, 0.65F, 1F));
         }
         if (m != null && time >= b.emerge) {
-            Draw.billboard(gl, pose, cam, c.anchor.add(0, m.getBbHeight() * 0.7, 0), 8F, 0F, Draw.argb(0.16F * pulse * (1F - ramp(time, b.end - 30, b.end)), 0.4F, 0.7F, 1F));
+            Draw.billboard(gl, pose, cam, m.getPosition(partial).add(0, m.getBbHeight() * 0.7, 0), 8F, 0F, Draw.argb(0.16F * pulse * (1F - ramp(time, b.end - 30, b.end)), 0.4F, 0.7F, 1F));
         }
         buffers.endBatch(CineRenderTypes.additive(GLOW));
         warband(c, pose, buffers, cam, partial, time);
     }
 
-    /** The dead of the frost: spectral strays standing in ranks either side of the aisle, rising out of the floor as he speaks of the debt. */
+    /** The dead of the frost: spectral strays standing in ranks either side of the aisle, rising out of the floor as he turns on you. */
     private void warband(SceneCtx c, PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float time) {
-        float k = ramp(time, b.dead + 20, b.debt + 20) * (1F - ramp(time, b.end - 40, b.end));
+        float k = ramp(time, b.spin, b.spin + 70) * (1F - ramp(time, b.end - 40, b.end));
         if (k <= 0.01F) return;
         var actor = com.groid.cinematics.client.fx.Ghost.actor("minecraft:stray", "maledictus_dead");
         if (actor == null) return;
         Vec3 a = c.anchor;
         float bob = 0.8F + 0.2F * Mth.sin(time * 0.15F);
-        int n = 0;
         for (int row = 0; row < 4; row++) {
             for (int side = -1; side <= 1; side += 2) {
                 double d = 6 + row * 3.4, w = side * (6.4 + (row % 2) * 1.8);
                 Vec3 p = a.add(c.front.scale(d)).add(c.right.scale(w));
                 double rise = (1 - k) * -2.4;
                 float yaw = (float) (Math.toDegrees(Math.atan2(-(a.x - p.x), a.z - p.z)));
-                com.groid.cinematics.client.fx.Ghost.draw(actor, new Vec3(p.x, p.y + rise, p.z), yaw, 1.15F, com.groid.cinematics.client.fx.Draw.argb(0.16F * k * bob, 0.45F, 0.75F, 1F),
+                com.groid.cinematics.client.fx.Ghost.draw(actor, new Vec3(p.x, p.y + rise, p.z), yaw, 1.15F, Draw.argb(0.16F * k * bob, 0.45F, 0.75F, 1F),
                         pose, buffers, cam, partial, null);
-                n++;
             }
         }
     }

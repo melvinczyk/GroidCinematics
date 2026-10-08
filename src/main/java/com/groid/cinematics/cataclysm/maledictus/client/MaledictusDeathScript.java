@@ -28,11 +28,17 @@ import org.jetbrains.annotations.Nullable;
  * and "I only wish... I remembered my name."; the one name he kept, HELVAR in runes over him, breaks into sparks and goes
  * out; the frost takes him.
  */
-public final class MaledictusDeathScript implements CineScript {
+public final class MaledictusDeathScript implements CineScript, MaledictusStage.Acting {
     private static final String HELVAR = "ᚺᛖᛚᚹᚨᚱ";
     private final MaledictusBeats.Death b = new MaledictusBeats.Death();
+    private final com.groid.cinematics.perform.Performance perf = MaledictusActing.death(b);
     /** Where he lay (he is removed before the scene ends). */
     @Nullable private Vec3 lay;
+
+    @Override
+    public void act(SceneCtx c, Maledictus_Entity e, MaledictusPoseModel m, float time) {
+        m.perform(perf, time);
+    }
 
     @Override
     public @Nullable Shot shot(SceneCtx c) {
@@ -41,19 +47,40 @@ public final class MaledictusDeathScript implements CineScript {
         if (m != null) lay = m.position();
         Vec3 a = lay != null ? lay : c.anchor;
         Vec3 f = c.front, side = new Vec3(-f.z, 0, f.x);
-        if (t < b.end1) {
-            // a slow arc round him as he falls
-            double k = smooth(t / (double) b.end1);
-            return new Shot(a.add(f.yRot((float) Math.toRadians(35 - 55 * k)).scale(10 - 2.5 * k)).add(0, 2.8 - 1.6 * k, 0), a.add(0, 1.2, 0), 58, t <= 0).asFree();
+        int pause = b.end1 + 24;
+        // the blow: low and close from his side, swinging round to the front as he reels
+        if (t < 24) {
+            double k = smooth(t / 24.0);
+            Vec3 eye = a.add(f.yRot((float) Math.toRadians(75 - 40 * k)).scale(5.0)).add(0, 1.0 + 0.3 * k, 0);
+            return new Shot(eye, a.add(0, 1.6, 0), 52, (float) (3 * (1 - k)), t <= 0).asFree();
         }
+        // he sinks to a knee and says it: in from the front, slowly
+        if (t < pause) {
+            double k = (t - 24) / (double) (pause - 24);
+            Vec3 eye = a.add(f.scale(4.6 - 1.9 * k)).add(side.scale(0.7)).add(0, 1.1, 0);
+            return new Shot(eye, a.add(0, 1.35, 0), (float) (40 - 8 * k), 0, t == 24).asFree();
+        }
+        // "...I kept my oath to you": wide and low from his side, the empty hall in front of him
+        if (t < b.end2) {
+            double k = (t - pause) / (double) (b.end2 - pause);
+            Vec3 eye = a.add(side.scale(-4.4 + 0.5 * k)).add(f.scale(1.6)).add(0, 0.6, 0);
+            return new Shot(eye, a.add(f.scale(0.8)).add(0, 1.3, 0), 46, 0, t == pause).asFree();
+        }
+        // "I only wish... I remembered my name": his face, closer
         if (t < b.title) {
-            // low and close on him as he speaks, drawing back a little
-            double k = (t - b.end1) / (double) (b.title - b.end1);
-            return new Shot(a.add(f.scale(6.4 + 1.6 * k)).add(side.scale(1.8)).add(0, 1.0 + 0.5 * k, 0), a.add(0, 0.9, 0), 46 - 4 * (float) k, t == b.end1).asFree();
+            double k = smooth((t - b.end2) / (double) (b.title - b.end2));
+            Vec3 eye = a.add(f.scale(3.1 - 1.0 * k)).add(side.scale(0.3)).add(0, 1.25, 0);
+            return new Shot(eye, a.add(0, 1.3 - 0.1 * k, 0), 30, 0, t == b.end2).asFree();
+        }
+        // the name goes out of him and he falls: high and round from the front, craning up
+        if (t < b.release) {
+            double k = smooth((t - b.title) / (double) (b.release - b.title));
+            Vec3 eye = a.add(f.yRot((float) Math.toRadians(40 - 30 * k)).scale(4.6 + 2 * k)).add(0, 2.0 + 2.2 * k, 0);
+            return new Shot(eye, a.add(0, 0.7, 0), 52, 0, t == b.title).asFree();
         }
         // craned up and away over the snow
-        double k = smooth((t - b.title) / (double) (b.end - b.title));
-        return new Shot(a.add(f.scale(8 + 10 * k)).add(side.scale(2 * k)).add(0, 3 + 14 * k, 0), a.add(0, 1, 0), 60, t == b.title).asFree();
+        double k = smooth((t - b.release) / (double) (b.end - b.release));
+        return new Shot(a.add(f.scale(7 + 9 * k)).add(side.scale(2 * k)).add(0, 4.2 + 12 * k, 0), a.add(0, 0.6, 0), 60, t == b.release).asFree();
     }
 
     @Override
@@ -71,6 +98,12 @@ public final class MaledictusDeathScript implements CineScript {
         if (t == 0) {
             CineFx.shake(a, 50, 0.9F, 24);
             CataFx.at("cataclysm:maledictus_hurt", a.add(0, 2, 0), 3, 0.8F);
+        }
+        // he lets go and the halberd and the body fall
+        if (t == b.title + 14) {
+            CineFx.shake(a, 50, 0.7F, 16);
+            CataFx.at("minecraft:entity.iron_golem.death", a.add(0, 0.5, 0), 3F, 0.5F);
+            CataFx.shards(net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), a.add(0, 0.2, 0), 60, 0.4, rnd);
         }
         // the flame going out of him: spectral fire drifting up off him, thinner and thinner
         if (t > 20 && t < b.title + 20 && t % 2 == 0) {
