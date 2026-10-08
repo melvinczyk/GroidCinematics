@@ -121,9 +121,9 @@ public final class RoaringAuraScript implements CineScript {
             for (int i = 0; i < n; i++) {
                 double a = rnd.nextDouble() * Math.PI * 2, r = 0.5 + rnd.nextDouble() * (1.2 + 1.5 * k);
                 Vec3 p = floor.add(Math.cos(a) * r, 0.05, Math.sin(a) * r);
-                Ember.drift(p, new Vec3(0, 0.05 + 0.07 * rnd.nextDouble(), 0), "minecraft:generic_" + rnd.nextInt(8), 30 + rnd.nextInt(20), 0.35F + 0.25F * (float) k, rnd.nextInt(4) == 0 ? RED : DARK, 0.85F);
+                Ember.drift(p, new Vec3(0, 0.05 + 0.07 * rnd.nextDouble(), 0), "minecraft:generic_" + rnd.nextInt(8), 30 + rnd.nextInt(20), 0.16F + 0.12F * (float) k, rnd.nextInt(4) == 0 ? RED : DARK, 0.85F);
             }
-            if (t % 3 == 0) Ember.spiral(floor.add(Math.cos(t) * 2.6, 0.1, Math.sin(t) * 2.6), floor.add(0, 0.6 * H, 0), 1.2, 0.8 * H, "minecraft:generic_" + rnd.nextInt(8), 34, 0.18F, RED, 0.9F);
+            if (t % 3 == 0) Ember.spiral(floor.add(Math.cos(t) * 2.6, 0.1, Math.sin(t) * 2.6), floor.add(0, 0.6 * H, 0), 1.2, 0.8 * H, "minecraft:generic_" + rnd.nextInt(8), 34, 0.1F, RED, 0.9F);
         }
         if (t == b.orbit) CineSound.at("roaring:entity.knight.charge", floor, 1.4F * SFX, 0.7F);
         if (t >= b.face && t < b.burst) {
@@ -142,11 +142,11 @@ public final class RoaringAuraScript implements CineScript {
             CineSound.flat("minecraft:entity.generic.explode", 0.6F, 0.5F);
             for (int i = 0; i < 70; i++) {
                 double a = rnd.nextDouble() * Math.PI * 2, s = 0.25 + rnd.nextDouble() * 0.5;
-                Ember.drift(floor.add(0, 0.3, 0), new Vec3(Math.cos(a) * s, 0.05 + rnd.nextDouble() * 0.2, Math.sin(a) * s), "minecraft:generic_" + rnd.nextInt(8), 36, 0.3F, rnd.nextBoolean() ? RED : WHITE, 0.9F);
+                Ember.drift(floor.add(0, 0.3, 0), new Vec3(Math.cos(a) * s, 0.05 + rnd.nextDouble() * 0.2, Math.sin(a) * s), "minecraft:generic_" + rnd.nextInt(8), 36, 0.16F, rnd.nextBoolean() ? RED : WHITE, 0.9F);
             }
         }
         if (t > b.burst && t < b.release && t % 2 == 0) {
-            Ember.drift(floor.add((rnd.nextDouble() - 0.5) * 3, 0, (rnd.nextDouble() - 0.5) * 3), new Vec3(0, 0.1, 0), "minecraft:generic_" + rnd.nextInt(8), 30, 0.3F, rnd.nextInt(3) == 0 ? RED : DARK, 0.8F);
+            Ember.drift(floor.add((rnd.nextDouble() - 0.5) * 3, 0, (rnd.nextDouble() - 0.5) * 3), new Vec3(0, 0.1, 0), "minecraft:generic_" + rnd.nextInt(8), 30, 0.16F, rnd.nextInt(3) == 0 ? RED : DARK, 0.8F);
         }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.roaring.title"),
