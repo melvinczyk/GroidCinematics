@@ -1,5 +1,6 @@
 package com.groid.cinematics.cataclysm.ignis.client;
 
+import com.groid.cinematics.cataclysm.CataFx;
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity;
 import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
@@ -109,7 +110,7 @@ public final class IgnisBerserkScript implements CineScript, IgnisStage.Acting {
         if (t == b.cast) CineSound.line(IgnisBeats.BANK, "berserk_cast", head, IgnisIntroScript.NAME, 0xFF5A2A);
         if (t > b.cast && t < shatter && (t - b.cast) % 14 == 0) {
             // the shield straining: metal groaning, sparks off its cracks
-            IgnisReal.at(rnd.nextBoolean() ? "minecraft:block.anvil.use" : "minecraft:block.chain.break", shield, 2, 0.4F + rnd.nextFloat() * 0.3F);
+            CataFx.at(rnd.nextBoolean() ? "minecraft:block.anvil.use" : "minecraft:block.chain.break", shield, 2, 0.4F + rnd.nextFloat() * 0.3F);
         }
         if (t > b.cast + 10 && t < shatter && t % 2 == 0) {
             Ember.drift(shield.add((rnd.nextFloat() - 0.5) * 1.6, (rnd.nextFloat() - 0.5) * 2.2, (rnd.nextFloat() - 0.5) * 1.6),
@@ -118,9 +119,9 @@ public final class IgnisBerserkScript implements CineScript, IgnisStage.Acting {
         if (t == shatter) {
             CineFx.flash(0xFFD0B0, 1.0F, 0.06F);
             CineFx.shake(shield, 45, 1.5F, 34);
-            IgnisReal.flat("cataclysm:ignis_shield_break", 1.8F, 0.8F);
-            IgnisReal.flat("minecraft:entity.generic.explode", 1.4F, 0.55F);
-            IgnisReal.flat("minecraft:block.anvil.destroy", 1.2F, 0.6F);
+            CataFx.flat("cataclysm:ignis_shield_break", 1.8F, 0.8F);
+            CataFx.flat("minecraft:entity.generic.explode", 1.4F, 0.55F);
+            CataFx.flat("minecraft:block.anvil.destroy", 1.2F, 0.6F);
             for (int i = 0; i < 70; i++) {
                 Vec3 v = new Vec3(rnd.nextFloat() - 0.5, rnd.nextFloat() * 0.6, rnd.nextFloat() - 0.5).normalize().scale(0.4 + rnd.nextFloat() * 0.6);
                 Ember.drift(shield, v, i % 3 == 0 ? "minecraft:lava" : "minecraft:flame", 20 + rnd.nextInt(15), 0.2F, 0xFFFFFF, 1);
@@ -128,13 +129,13 @@ public final class IgnisBerserkScript implements CineScript, IgnisStage.Acting {
             // wrath: pillars of fire all round him
             for (int i = 0; i < 14; i++) {
                 double ang = Math.PI * 2 * i / 14 + rnd.nextDouble() * 0.3, r = 6 + rnd.nextDouble() * 11;
-                IgnisReal.strike(e.position().add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 3.4F, 60, 6, i % 4, false);
+                CataFx.strike(e.position().add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 3.4F, 60, 6, i % 4, false);
             }
         }
         if (t == shatter + 8) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.berserk"),
                     Component.translatable("cine.groidcinematics.ignis.berserk.sub"), 0xFFB090, 0xC01008, 10, 40, 18, 3.4F));
-            IgnisReal.flat("minecraft:entity.ravager.roar", 0.9F, 0.5F);
+            CataFx.flat("minecraft:entity.ravager.roar", 0.9F, 0.5F);
         }
         if (t == b.burn) CineSound.line(IgnisBeats.BANK, "berserk_burn", head, IgnisIntroScript.NAME, 0xFF5A2A);
     }

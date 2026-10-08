@@ -56,5 +56,14 @@
   "voice.ignis.intro_rise": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_rise"}]},
   "voice.ignis.intro_you": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_you"}]},
   "voice.ignis.soul_behold": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_behold"}]},
-  "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]}
+  "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]},
+  "voice.maledictus.mal_cold": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_cold"}]},
+  "voice.maledictus.mal_come": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_come"}]},
+  "voice.maledictus.mal_dead": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_dead"}]},
+  "voice.maledictus.mal_debt": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_debt"}]},
+  "voice.maledictus.mal_end1": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end1"}]},
+  "voice.maledictus.mal_end2": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end2"}]},
+  "voice.maledictus.mal_helvar": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_helvar"}]},
+  "voice.maledictus.mal_notyou": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_notyou"}]},
+  "voice.maledictus.mal_rise": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_rise"}]}
 }
