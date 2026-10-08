@@ -12,13 +12,22 @@ public final class MaledictusStage {
     /** A scene that poses him. */
     public interface Acting {
         void act(SceneCtx c, Maledictus_Entity e, MaledictusPoseModel m, float time);
+
+        /** True (the default): he is at rest plus his own walking legs, and the scene supplies the rest; false: on top of his own idle. */
+        default boolean replaces() {
+            return true;
+        }
     }
 
     private MaledictusStage() {}
 
-    static void pose(MaledictusPoseModel m, Maledictus_Entity e) {
+    static void pose(MaledictusPoseModel m, Maledictus_Entity e, float limbSwing, float limbSwingAmount) {
         SceneCtx c = ClientScenes.ctx();
         if (c == null || !(ClientScenes.script() instanceof Acting a) || c.subject() != e) return;
+        if (a.replaces()) {
+            m.rest();
+            m.walk(limbSwing, limbSwingAmount);
+        }
         a.act(c, e, m, c.time(Minecraft.getInstance().getFrameTime()));
     }
 

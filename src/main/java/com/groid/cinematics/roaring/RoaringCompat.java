@@ -13,8 +13,13 @@ public final class RoaringCompat {
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(RoaringDirector.class);
         com.groid.cinematics.command.CineCommand.branch(RoaringCommands::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.roaring.client.RoaringClientEvents.class));
+        // registered after the mod's own (mods.toml: AFTER), so ours is the one kept
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,
+                (net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(
+                        net.mcreator.roaring.init.RoaringModEntities.ROARING_KNIGHT.get(), com.groid.cinematics.roaring.client.RoaringCineRenderer::new)));
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
-            com.groid.cinematics.client.ClientScenes.register(RoaringBeats.AURA, com.groid.cinematics.roaring.client.RoaringAuraScript::new);
+            com.groid.cinematics.client.ClientScenes.register(RoaringBeats.UNSEAL, com.groid.cinematics.roaring.client.RoaringUnsealScript::new);
             com.groid.cinematics.client.CullingCompat.protect(new net.minecraft.resources.ResourceLocation("roaring", "roaring_knight"));
         })));
     }

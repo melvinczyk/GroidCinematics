@@ -7,6 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -34,6 +38,8 @@ import java.util.WeakHashMap;
  * <li><b>Its second and third forms</b> (states 2 and 48): its own animations play, and the goals that run them are left alone (they
  *     set the phase flags themselves); only the scene is added.</li>
  * <li><b>Its end</b>: its death clock held, so its wreck (and the eye over it) lies there through the scene.</li>
+ * <li><b>The Seal Breaks</b>: the Ender Dragon dies (every Dragon, every fight: a new Dragon is a new jailer). Its death clock is held
+ *     at {@link ObliteratorBeats.Freed#HOLD} and it is kept where it hangs while the scene plays, then let finish.</li>
  * </ul>
  */
 public final class ObliteratorDirector {
@@ -147,6 +153,7 @@ public final class ObliteratorDirector {
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         if (!PENDING.isEmpty()) checkPending(level);
+        if (level.dimension() == Level.END && CineConfig.on(CineConfig.OBLITERATOR)) checkDragons(level);
         if (TRACKED.isEmpty() || !CineConfig.on(CineConfig.OBLITERATOR)) return;
         for (TheObliteratorEntity m : new ArrayList<>(TRACKED)) {
             if (m.level() != level) continue;
@@ -163,6 +170,41 @@ public final class ObliteratorDirector {
                 startPhase(level, m, "p3", ObliteratorBeats.PHASE3, new ObliteratorBeats.Phase3().end);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ the Dragon's death
+
+    /** A Dragon that has begun to die and has not had its scene yet: whichever way it was killed, in whichever fight. */
+    private static void checkDragons(ServerLevel level) {
+        if (level.players().isEmpty()) return;
+        for (EnderDragon d : level.getEntities(EntityTypeTest.forClass(EnderDragon.class), e -> e.dragonDeathTime > 0 && e.dragonDeathTime < ObliteratorBeats.Freed.HOLD + 20)) {
+            if (d.getPersistentData().getBoolean(DONE)) continue;
+            if (SceneManager.find(ObliteratorBeats.FREED, d.position(), 300) != null) continue;
+            startFreed(level, d);
+        }
+    }
+
+    private static void startFreed(ServerLevel level, EnderDragon d) {
+        d.getPersistentData().putBoolean(DONE, true);
+        ObliteratorBeats.Freed b = new ObliteratorBeats.Freed();
+        Vec3 at = d.position();
+        float yaw = yawTo(at, level.getNearestPlayer(d, 160), d.getYRot());
+        Vec3[] lock = {null};
+        ActiveScene scene = SceneManager.start(level, ObliteratorBeats.FREED, at, yaw, b.end, (s, t) -> {
+            if (d.isRemoved() || !d.isAlive() && d.dragonDeathTime <= 0) {
+                if (t < b.release) s.stop();
+                return;
+            }
+            if (t >= b.release) return;
+            // its death is held where it has got to (the clock would carry it up, and on to its end)
+            if (d.dragonDeathTime >= ObliteratorBeats.Freed.HOLD) {
+                if (lock[0] == null) lock[0] = d.position();
+                d.dragonDeathTime = ObliteratorBeats.Freed.HOLD;
+                d.setPos(lock[0]);
+                d.setDeltaMovement(Vec3.ZERO);
+            }
+        }, null);
+        scene.setSubject(d);
     }
 
     private static boolean inScene(TheObliteratorEntity m) {

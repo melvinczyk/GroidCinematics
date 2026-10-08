@@ -176,3 +176,45 @@ def similarity(refs: dict, clips: dict) -> dict:
         e = embedding(_load(audio))
         out[cid] = {n: float(torch.nn.functional.cosine_similarity(e, r, dim=0)) for n, r in embs.items()}
     return out
+
+
+DESIGN_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign'
+
+
+@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=3600)
+def design(lines: list, takes: int = 4) -> dict:
+    """A voice made from a description (the VoiceDesign model: no reference recording; the Obliterator's machine voice).
+    lines: [{'id', 'text', 'instruct' (the voice and how it is said), 'seed0' (optional), 'gen' (optional sampling kwargs)}].
+    Returns {id: [{'wav': bytes, 'heard': str, 'seconds': float, 'conf': float, 'minconf': float}]}, each take transcribed back."""
+    import os
+    os.environ['HF_HOME'] = '/data/hf'
+    import tempfile
+    import numpy as np
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    model = Qwen3TTSModel.from_pretrained(DESIGN_MODEL, device_map='cuda:0', dtype=torch.bfloat16, attn_implementation='sdpa')
+    stt = _whisper()
+    out = {}
+    for line in lines:
+        out[line['id']] = []
+        gen = dict(line.get('gen') or {})
+        for k in range(line.get('seed0', 0), line.get('seed0', 0) + takes):
+            torch.manual_seed(1000 * k + 11)
+            np.random.seed(1000 * k + 11)
+            if 'temperature' in (line.get('gen') or {}):
+                gen['temperature'] = line['gen']['temperature'] + 0.07 * ((k % 3) - 1)
+            wavs, sr = model.generate_voice_design(text=line['text'], instruct=line['instruct'], language=line.get('language', 'English'), **gen)
+            wav = np.asarray(wavs[0], dtype=np.float32)
+            with tempfile.NamedTemporaryFile(suffix='.wav') as f:
+                f.write(_wav_bytes(wav, sr))
+                f.flush()
+                r = stt.transcribe(f.name, language=line.get('stt', 'en'), word_timestamps=True)
+                heard = r['text'].strip()
+                probs = [w['probability'] for s in r['segments'] for w in s.get('words', [])]
+            conf = float(sum(probs) / len(probs)) if probs else 0.0
+            minconf = float(min(probs)) if probs else 0.0
+            out[line['id']].append({'wav': _wav_bytes(wav, sr), 'heard': heard, 'seconds': len(wav) / sr, 'conf': conf, 'minconf': minconf})
+            print(line['id'], k, round(len(wav) / sr, 2), round(conf, 2), '|', heard, flush=True)
+    cache.commit()
+    return out

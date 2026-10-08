@@ -172,8 +172,8 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("roaring")) {
-            com.groid.cinematics.roaring.client.RoaringShots.plan();
+        if (MODE.startsWith("roaring")) {
+            com.groid.cinematics.roaring.client.RoaringShots.plan(MODE);
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
@@ -190,7 +190,7 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("scylla")) {
+        if (MODE.startsWith("scylla")) {
             com.groid.cinematics.cataclysm.scylla.client.ScyllaShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
@@ -208,8 +208,9 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("maledictus")) {
-            com.groid.cinematics.cataclysm.maledictus.client.MaledictusShots.plan();
+        if (MODE.startsWith("maledictus")) {
+            if (MODE.equals("maledictus")) com.groid.cinematics.cataclysm.maledictus.client.MaledictusShots.plan();
+            else com.groid.cinematics.cataclysm.maledictus.client.MaledictusShots.posePlan(MODE);
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

@@ -21,9 +21,23 @@ final class CataclysmClient {
     private CataclysmClient() {}
 
     static void init(IEventBus modBus) {
+        String shotMode = com.groid.cinematics.client.dev.AutoShot.mode();
+        if (shotMode.startsWith("maledictus") && !shotMode.equals("maledictus")) {
+            // a performance filmed on its own: a flat world, nothing else in it
+            com.groid.cinematics.client.dev.AutoShot.world = "maledictus_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+        }
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("remnant")) {
             // a fresh superflat world each run (delete run/saves/remnant_flat first): the whole Cursed Pyramid placed clean in it
             com.groid.cinematics.client.dev.AutoShot.world = "remnant_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+            com.groid.cinematics.client.dev.AutoShot.deepFlat = true;
+        }
+        if (com.groid.cinematics.client.dev.AutoShot.mode().equals("scyllareal")) {
+            com.groid.cinematics.client.dev.AutoShot.world = "scylla_real";
+        } else if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("scylla")) {
+            // a fresh superflat world each run (delete run/saves/scylla_flat first): the whole Acropolis placed clean in it
+            com.groid.cinematics.client.dev.AutoShot.world = "scylla_flat";
             com.groid.cinematics.client.dev.AutoShot.flat = true;
             com.groid.cinematics.client.dev.AutoShot.deepFlat = true;
         }
@@ -31,6 +45,7 @@ final class CataclysmClient {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
             EntityRenderers.register(ModEntities.MALEDICTUS.get(), com.groid.cinematics.cataclysm.maledictus.client.MaledictusCineRenderer::new);
+            EntityRenderers.register(ModEntities.SCYLLA.get(), com.groid.cinematics.cataclysm.scylla.client.ScyllaCineRenderer::new);
             ClientScenes.register(IgnisBeats.INTRO, IgnisIntroScript::new);
             ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
             ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);
@@ -42,6 +57,7 @@ final class CataclysmClient {
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_harbinger"));
             com.groid.cinematics.cataclysm.scylla.client.ScyllaScripts.register();
             CullingCompat.protect(new ResourceLocation("cataclysm", "scylla"));
+            com.groid.cinematics.cataclysm.maledictus.client.MaledictusPreview.register();
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(true));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);

@@ -85,9 +85,7 @@ public final class MaledictusDirector {
         Player near = level.getNearestPlayer(a.x, a.y, a.z, 64, false);
         float yaw = yawTo(a, near, 0);
         MaledictusBeats.Rise b = new MaledictusBeats.Rise(true);
-        final double groundY = a.y;
-        final double[] hover = {Double.NaN};
-        final int[] until = {0};
+        final MaledictusChoreo[] choreo = {null};
         SceneManager.start(level, MaledictusBeats.RISE, a, yaw, b.end, (scene, t) -> {
             Maledictus_Entity m = scene.subject() instanceof Maledictus_Entity e ? e : null;
             if (t < b.emerge - 2) {
@@ -99,76 +97,41 @@ public final class MaledictusDirector {
                 if (t > b.emerge + 12) scene.stop();           // the stone did not summon him
                 return;
             }
-            holdTick(level, m, t, b);
-            perform(m, t, b, groundY, hover, until);
+            if (choreo[0] == null) choreo[0] = new MaledictusChoreo(level, a, level.getNearestPlayer(a.x, a.y, a.z, 64, false), b, true);
+            holdTick(m, t, b, choreo[0]);
         }, () -> {
-            for (Maledictus_Entity m : TRACKED) if (m.level() == level && m.position().distanceToSqr(a) < 16 * 16) release(m);
+            for (Maledictus_Entity m : TRACKED) if (m.level() == level && m.position().distanceToSqr(a) < 24 * 24) release(m);
         });
     }
 
     private static void startShort(ServerLevel level, Maledictus_Entity m) {
         MaledictusBeats.Rise b = new MaledictusBeats.Rise(false);
         hold(m);
-        ActiveScene scene = SceneManager.start(level, MaledictusBeats.RISE_SHORT, m.position(), yawTo(m.position(), level.getNearestPlayer(m, 64), m.getYRot()), b.end,
+        Vec3 at = m.position();
+        MaledictusChoreo choreo = new MaledictusChoreo(level, at, level.getNearestPlayer(m, 64), b, false);
+        ActiveScene scene = SceneManager.start(level, MaledictusBeats.RISE_SHORT, at, yawTo(at, level.getNearestPlayer(m, 64), m.getYRot()), b.end,
                 (s, t) -> {
                     if (!m.isAlive()) {
                         s.stop();
                         return;
                     }
-                    holdTick(level, m, t, b);
+                    holdTick(m, t, b, choreo);
                 }, () -> release(m));
         scene.setSubject(m);
     }
 
-    /** Cataclysm's attack states of his animations (what the client plays when the state changes), and how long each runs (ticks). */
-    private static final int FALL_LOOP = 4, FALL_END = 5;
-
-    /**
-     * His descent, in his own animations: with no AI nothing tells his client to play any, so the state is set here and put back
-     * to idle when its animation is done. He comes down out of the air on the debt (the fall, the landing). The rest of his
-     * performance (the bowed rising, the fists, the halberd levelled and raised) is posed on the client ({@code MaledictusStage}):
-     * his combat attacks would look like a fight.
-     */
-    private static void perform(Maledictus_Entity m, int t, MaledictusBeats.Rise b, double groundY, double[] hover, int[] until) {
-        if (until[0] > 0 && t >= until[0]) {
-            m.setAttackState(0);
-            until[0] = 0;
-        }
-        if (t == b.helvar + 70 && Double.isNaN(hover[0])) hover[0] = m.getY();
-        if (t == b.descend) {
-            m.setFlying(false);
-            play(m, FALL_LOOP, 200, t, until);
-        }
-        if (t >= b.descend && t < b.land && !Double.isNaN(hover[0])) {
-            double k = Mth.clamp((t - b.descend) / (double) (b.land - b.descend), 0, 1);
-            k = k * k;
-            m.setPos(m.getX(), Mth.lerp(k, hover[0], groundY), m.getZ());
-        }
-        if (t == b.land) {
-            m.setPos(m.getX(), groundY, m.getZ());
-            play(m, FALL_END, 28, t, until);
-        }
-    }
-
-    private static void play(Maledictus_Entity m, int state, int ticks, int t, int[] until) {
-        m.setAttackState(state);
-        m.attackTicks = 0;
-        until[0] = t + ticks;
-    }
-
-    private static void holdTick(ServerLevel level, Maledictus_Entity m, int t, MaledictusBeats.Rise b) {
+    /** He is held where the choreography puts him until the scene lets him go. */
+    private static void holdTick(Maledictus_Entity m, int t, MaledictusBeats.Rise b, MaledictusChoreo choreo) {
         if (!m.isAlive()) return;
         if (t < b.release) {
-            m.setDeltaMovement(Vec3.ZERO);
-            Player p = level.getNearestPlayer(m, 64);
-            float yaw = yawTo(m.position(), p, m.getYRot());
-            m.setYRot(yaw);
-            m.yRotO = yaw;
-            m.setYBodyRot(yaw);
-            m.yBodyRotO = yaw;
-            m.setYHeadRot(yaw);
-            m.yHeadRotO = yaw;
+            m.setFlying(false);
+            m.setAttackState(0);
+            // the halberd is his word through the Rising; the maces are his again when the name is on the screen
+            int weapon = t < b.title ? 2 : 0;
+            if (m.getWeapon() != weapon) m.setWeapon(weapon);
+            choreo.tick(m, t);
         } else if (m.getPersistentData().contains(HELD)) {
+            if (m.getWeapon() != 0) m.setWeapon(0);
             release(m);
         }
     }
@@ -184,6 +147,8 @@ public final class MaledictusDirector {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof Maledictus_Entity m) || !(event.getLevel() instanceof ServerLevel level)) return;
+        // dev: a Maledictus tagged nocine is left alone (a performance filmed on its own)
+        if (m.getTags().contains("nocine")) return;
         TRACKED.add(m);
         if (event.loadedFromDisk()) {
             if (m.getPersistentData().contains(HELD)) release(m);
@@ -230,7 +195,10 @@ public final class MaledictusDirector {
         ActiveScene scene = SceneManager.start(level, MaledictusBeats.DEATH, m.position(), yawTo(m.position(), near, m.getYRot()), b.end, (s, t) -> {
             if (m.isRemoved()) return;
             // he lies there through the scene: his death clock held
-            if (t < b.release) m.deathTime = Math.min(m.deathTime, MaledictusBeats.Death.HOLD);
+            if (t < b.release) {
+                m.deathTime = Math.min(m.deathTime, MaledictusBeats.Death.HOLD);
+                if (m.getWeapon() != 2) m.setWeapon(2);
+            }
         }, null);
         scene.setSubject(m);
     }
@@ -254,6 +222,7 @@ public final class MaledictusDirector {
         CompoundTag tag = m.getPersistentData();
         if (!tag.contains(HELD)) return;
         CompoundTag was = tag.getCompound(HELD);
+        if (m.getWeapon() == 2) m.setWeapon(0);
         m.setNoAi(was.getBoolean("NoAI"));
         m.setInvulnerable(was.getBoolean("Invulnerable"));
         tag.remove(HELD);
