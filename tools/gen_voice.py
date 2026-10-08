@@ -76,6 +76,15 @@ LINES = {
     },
     # Maledictus (lore: a Builder spirit Helvar sealed in the Frosted Prison, who remembers only him; his own name is scratched out of
     # every tablet). A gruff, hoarse Norse warrior: oath-brother betrayed, a debt of blood. The Rising (the Cursed Tombstone is lit), then his end.
+    # The Ancient Remnant (a Titan: it never speaks). Its worshippers do: the Cursed Pharaoh's cult, chanting at the Pharaoh's altar. The first
+    # three are the Pharaoh's own inscription (lore bible III.6.6); the cult wants the Titan's deathlessness, and is the first thing it eats.
+    'remnant': {
+        'wake': 'Wake, Dry One.',
+        'house': 'We have built you a house of stone... and filled your bowls with sand, for you eat nothing else.',
+        'bones': 'Wake... and remember who raised the bones that guard your sleep.',
+        'forever': 'Dry One! Deathless One! Give us your forever!',
+        'feed': 'Eat... and let us never die.',
+    },
     'maledictus': {
         'mal_cold': 'So many winters... so cold.',
         'mal_helvar': 'Helvar!',
@@ -162,6 +171,7 @@ LINES = {
 # sub: the octave-below layer's gain; drive: saturation; room: reverb seconds and wet mix.
 VOICES = {
     # clone: the reference recording (~/Desktop/ignis.mp3, kept in tools/.cache/voice/ignis/ref/): a huge hall, more chest
+    'remnant': dict(engine='chant', lufs=-12.0, ceiling=0.8, room=(4.2, 0.45)),
     'ignis': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-2.0, sub=0.2, drive=1.6, room=(2.8, 0.2), air=0.0),
     'harbinger': dict(say='Zarvox', rate=215, pitch=-3.0, sub=0.3, drive=2.4, room=(0.7, 0.16), air=0.12),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
@@ -309,6 +319,51 @@ def treat(y, v):
     rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
     out = (1 - wet) * dry + wet * rev
     return out / (np.max(np.abs(out)) + 1e-9) * 0.89, len(voice)
+
+
+# the cult's voices: (macOS voice, words a minute, semitones, gain, delay s). Many men, low and slow, never quite together.
+CHANT_VOICES = [('Daniel', 96, -5.0, 1.0, 0.0), ('Fred', 90, -9.0, 0.85, 0.017), ('Daniel', 104, -1.0, 0.55, 0.011),
+                ('Fred', 84, -14.0, 0.6, 0.029), ('Grandpa (English (US))', 92, -6.0, 0.5, 0.021), ('Ralph', 88, -10.0, 0.5, 0.036)]
+
+
+def chant(text, v):
+    """A cult chanting a line in unison, from a stone hall: six say voices pitched down and stretched to one length, slightly apart,
+    thickened, a dry breath of sand riding them, a long dark room."""
+    parts = []
+    for voice, rate, st, g, d in CHANT_VOICES:
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = os.path.join(tmp, 'take.wav')
+            tts_say(text, voice, rate, wav)
+            y, _ = soundfile.read(wav)
+        y = y / (np.max(np.abs(y)) + 1e-9)
+        y = librosa.effects.pitch_shift(y, sr=SR, n_steps=st)
+        parts.append((g, d, y))
+    target = len(parts[0][2])
+    mix = np.zeros(int(target + 0.2 * SR))
+    for g, d, y in parts:
+        y = librosa.effects.time_stretch(y, rate=len(y) / target) if abs(len(y) - target) > 0.02 * target else y
+        i = int(d * SR)
+        mix[i:i + len(y)] += g * y[:len(mix) - i]
+    voice = mix / (np.max(np.abs(mix)) + 1e-9)
+    b, a = signal.butter(2, 90 / (SR / 2), 'high')
+    voice = signal.lfilter(b, a, voice)
+    b, a = signal.butter(2, 220 / (SR / 2), 'low')
+    voice = voice + 0.55 * signal.lfilter(b, a, voice)
+    voice = np.tanh(voice * 1.8) / np.tanh(1.8)
+    # sand: a dry hiss riding the chant's own loudness
+    env = np.abs(signal.hilbert(voice))
+    b, a = signal.butter(1, 25 / (SR / 2), 'low')
+    env = signal.lfilter(b, a, env)
+    rng = np.random.default_rng(5)
+    hiss = signal.lfilter(*signal.butter(2, [2500 / (SR / 2), 9000 / (SR / 2)], 'band'), rng.standard_normal(len(voice)))
+    voice = voice + 0.5 * hiss * env
+    seconds, wet = v['room']
+    dry = np.concatenate([voice, np.zeros(int(seconds * SR))])
+    rev = signal.fftconvolve(dry, impulse(seconds, seed=19))[:len(dry)]
+    rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
+    out = (1 - wet) * dry + wet * rev
+    out = loud(out, SR, v.get('lufs', -12.0), v.get('ceiling', 0.8))
+    return out, len(voice)
 
 
 def envelope(y, speech_len):
@@ -668,6 +723,15 @@ def main():
             continue
         if v.get('engine') == 'clone':
             clone_boss(boss, only_line, redo, more, build_only, bank, out_dir)
+        elif v.get('engine') == 'chant' and have_say:
+            for line, text in lines.items():
+                if only_line and line != only_line:
+                    continue
+                out, speech_len = chant(text, v)
+                ticks = speech_ticks(out[:speech_len])
+                bank['lines'][line] = {'ticks': ticks, 'env': envelope(out, ticks * (SR // 20))}
+                soundfile.write(os.path.join(out_dir, line + '.ogg'), out.astype(np.float32), SR, format='OGG', subtype='VORBIS')
+                print('%-6s %-10s %3d ticks  %s' % (boss, line, ticks, text))
         elif have_say:
             for line, text in lines.items():
                 if only_line and line != only_line:

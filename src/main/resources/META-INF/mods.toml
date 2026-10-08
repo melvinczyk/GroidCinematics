@@ -39,6 +39,13 @@ ${mod_description}
     modId="eeeabsmobs"
     mandatory=false
     versionRange="[1.20.1-0.98,)"
+
+
+# The Roaring Knight's scene.
+[[dependencies.${mod_id}]]
+    modId="roaring"
+    mandatory=false
+    versionRange="[0.3,)"
     ordering="AFTER"
     side="BOTH"
 

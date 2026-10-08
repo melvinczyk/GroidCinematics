@@ -172,6 +172,15 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("roaring")) {
+            com.groid.cinematics.roaring.client.RoaringShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("harbinger")) {
             com.groid.cinematics.cataclysm.harbinger.client.HarbingerShots.plan();
             step((mc, p) -> {
