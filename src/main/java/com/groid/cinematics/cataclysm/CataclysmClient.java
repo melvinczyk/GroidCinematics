@@ -40,6 +40,9 @@ final class CataclysmClient {
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);
             CullingCompat.protect(new ResourceLocation("cataclysm", "maledictus"));
+            ClientScenes.register(com.groid.cinematics.cataclysm.remnant.RemnantBeats.WAKE, () -> new com.groid.cinematics.cataclysm.remnant.client.RemnantWakeScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.remnant.RemnantBeats.WAKE_SHORT, () -> new com.groid.cinematics.cataclysm.remnant.client.RemnantWakeScript(true));
+            CullingCompat.protect(new ResourceLocation("cataclysm", "ancient_remnant"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));

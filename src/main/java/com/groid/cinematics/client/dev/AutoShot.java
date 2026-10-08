@@ -143,6 +143,15 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.equals("roaring")) {
+            com.groid.cinematics.roaring.client.RoaringShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("harbinger")) {
             com.groid.cinematics.cataclysm.harbinger.client.HarbingerShots.plan();
             step((mc, p) -> {
@@ -154,6 +163,15 @@ public final class AutoShot {
         }
         if (MODE.equals("scylla")) {
             com.groid.cinematics.cataclysm.scylla.client.ScyllaShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("remnant") || MODE.equals("remnantscout")) {
+            com.groid.cinematics.cataclysm.remnant.client.RemnantShots.plan(MODE.equals("remnantscout"));
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

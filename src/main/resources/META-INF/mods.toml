@@ -34,6 +34,14 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# The Roaring Knight's scene.
+[[dependencies.${mod_id}]]
+    modId="roaring"
+    mandatory=false
+    versionRange="[0.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Helvar's scenes (AFTER: our Helvar renderer replaces Block Factory's).
 [[dependencies.${mod_id}]]
     modId="block_factorys_bosses"

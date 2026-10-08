@@ -51,8 +51,12 @@ dependencies {
     // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
     implementation fg.deobf("local:block_factorys_bosses:${bfb_version}")
     implementation fg.deobf("local:geckolib:${geckolib_version}")
+    // the Roaring Knight
+    implementation fg.deobf("local:roaring-beta:${roaring_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
+    // the Roaring Knight needs the player animation library at runtime
+    runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {
