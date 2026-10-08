@@ -1,5 +1,6 @@
 package com.groid.cinematics.cataclysm.ignis.client;
 
+import com.groid.cinematics.cataclysm.CataFx;
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity;
 import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
@@ -101,7 +102,7 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         Vec3 head = layHead != null ? layHead : heart;
         if (t == 0) {
             CineFx.flash(0xFFE0C0, 0.4F, 0.04F);
-            IgnisReal.flat("minecraft:entity.wither.death", 0.35F, 0.6F);
+            CataFx.flat("minecraft:entity.wither.death", 0.35F, 0.6F);
         }
         if (t > 40 && t < b.release) {
             // smoke and the last embers off him
@@ -113,11 +114,11 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
                 Ember.drift(heart.add((rnd.nextFloat() - 0.5) * 2, rnd.nextFloat(), (rnd.nextFloat() - 0.5) * 2), new Vec3(0, 0.05 + rnd.nextFloat() * 0.04, 0),
                         "minecraft:flame", 30, 0.2F, 0xFFFFFF, 0.9F);
             }
-            if ((t - 40) % 30 == 0 && t < b.title) IgnisReal.at("minecraft:block.fire.extinguish", heart, 1.2F, 0.5F + rnd.nextFloat() * 0.3F);
+            if ((t - 40) % 30 == 0 && t < b.title) CataFx.at("minecraft:block.fire.extinguish", heart, 1.2F, 0.5F + rnd.nextFloat() * 0.3F);
         }
         if (t == 0) {
             CineFx.shake(heart, 50, 1.2F, 30);
-            IgnisReal.at("cataclysm:ignis_death", heart, 3, 0.9F);
+            CataFx.at("cataclysm:ignis_death", heart, 3, 0.9F);
         }
         // his kingdom leaving him: embers rising off him into the dark, a few at first, then a stream, as he names what he lost
         if (t >= b.quiet - 10 && t < b.thanks + 10) {
@@ -129,13 +130,13 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         }
         if (t == b.thanks + 12) {
             // a last warmth: one soft gold ring from him, and the bell
-            IgnisReal.ring(head, 0, 0, 6F, 40, 0xFFD27A, 0.8F, true, 1);
-            IgnisReal.flat("minecraft:block.bell.resonate", 0.5F, 0.9F);
+            CataFx.ring(head, 0, 0, 6F, 40, 0xFFD27A, 0.8F, true, 1);
+            CataFx.flat("minecraft:block.bell.resonate", 0.5F, 0.9F);
         }
         if (t == b.quiet) CineSound.line(IgnisBeats.BANK, "death_quiet", head, IgnisIntroScript.NAME, 0xD8A070);
         if (t == b.thanks) CineSound.line(IgnisBeats.BANK, "death_thanks", head, IgnisIntroScript.NAME, 0xD8A070);
         if (t == b.thanks + 16) {
-            IgnisReal.at("minecraft:block.candle.extinguish", head, 2, 0.6F);
+            CataFx.at("minecraft:block.candle.extinguish", head, 2, 0.6F);
             for (int i = 0; i < 6; i++) {
                 Ember.drift(head, new Vec3((rnd.nextFloat() - 0.5) * 0.05, 0.06, (rnd.nextFloat() - 0.5) * 0.05), "minecraft:big_smoke_" + rnd.nextInt(12), 40, 0.6F, 0x606060, 0.6F);
             }
@@ -143,12 +144,12 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.death"),
                     Component.translatable("cine.groidcinematics.ignis.death.sub"), 0xFFE7A8, 0xC88A3A, 18, 60, 30, 3.8F));
-            IgnisReal.flat("minecraft:block.bell.resonate", 0.7F, 0.6F);
-            IgnisReal.flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.7F);
+            CataFx.flat("minecraft:block.bell.resonate", 0.7F, 0.6F);
+            CataFx.flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.7F);
         }
         if (t == gone - 4 && lay != null) {
             // blown away: his ashes off on the wind
-            IgnisReal.at("minecraft:entity.generic.extinguish_fire", lay.add(0, 1.5, 0), 3, 0.5F);
+            CataFx.at("minecraft:entity.generic.extinguish_fire", lay.add(0, 1.5, 0), 3, 0.5F);
             Vec3 wind = layFront.yRot(1.2F).scale(0.25);
             for (int i = 0; i < 160; i++) {
                 Vec3 p = lay.add((rnd.nextFloat() - 0.5) * 3, rnd.nextFloat() * 4, (rnd.nextFloat() - 0.5) * 3);

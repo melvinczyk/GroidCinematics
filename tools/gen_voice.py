@@ -74,6 +74,19 @@ LINES = {
         'annihilate': 'Annihilate.',
         'glitch': 'Annihilate. An, an, annihilate. Hold. Annihilate, hold, annihilate, hold hold.',
     },
+    # Maledictus (lore: a Builder spirit Helvar sealed in the Frosted Prison, who remembers only him; his own name is scratched out of
+    # every tablet). A gruff, hoarse Norse warrior: oath-brother betrayed, a debt of blood. The Rising (the Cursed Tombstone is lit), then his end.
+    'maledictus': {
+        'mal_cold': 'So many winters... so cold.',
+        'mal_helvar': 'Helvar!',
+        'mal_notyou': 'You are not him.',
+        'mal_dead': 'But I smell his death on your hands. The oath-breaker is dead... and you are the one who killed him.',
+        'mal_debt': 'He bound me in ice, and left me with his lie. Now a debt of blood lies between us.',
+        'mal_rise': 'Show me the hand that slew him. Draw your weapon, god-killer!',
+        'mal_come': 'Come! Let the dead of the frost bear witness!',
+        'mal_end1': 'Brother... I kept my oath to you.',
+        'mal_end2': 'I only wish... I remembered my name.',
+    },
     # Helvar, the Underworld Knight (lore: lore/GROID_LORE_BIBLE.md in the pack, PART III: "a clerk with a sword"). Grave,
     # formal, never raises his voice; the dead are "kept", the living "not yet entered", the Grown "the gardeners", Azazel
     # "my teacher". Every sentence a statement of fact.
@@ -118,6 +131,7 @@ VOICES = {
     'ignis': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-2.0, sub=0.2, drive=1.6, room=(2.8, 0.2), air=0.0),
     'harbinger': dict(say='Zarvox', rate=215, pitch=-3.0, sub=0.3, drive=2.4, room=(0.7, 0.16), air=0.12),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
+    'maledictus': dict(engine='clone', lufs=-13.0, tail=0.02, ceiling=0.8, pitch=-1.5, sub=0.15, drive=1.5, room=(2.4, 0.2), air=0.0),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }
 
@@ -128,7 +142,15 @@ HELVAR = ('You are Helvar, an ancient undead knight who rules the Nether: a deep
           'between sentences. ')
 IGNIS = ('You are Ignis, the ancient king of the Nether, a colossal knight of living fire: a vast, deep, resonant voice, '
          'proud and ancient, absolute authority, every word weighty and unhurried. ')
+MALED = ('You are Maledictus, an ancient frozen warrior-spirit, a Norse shield-warrior betrayed by his oath-brother: a gruff, deep, '
+         'hoarse and weathered voice, bitter and proud, every word heavy as stone. ')
 DIRECTION = {
+    'm_cold': MALED + 'Waking from endless winters: a dry rasp, slow, barely a voice, bitter and numb, a long breath between the words.',
+    'm_roar': MALED + 'A name torn out of him like a battle cry: a single furious roar, raw and thunderous.',
+    'm_low': MALED + 'Looking at a stranger who is not who he hoped: quiet, disbelieving, hollow, heavy with disappointment.',
+    'm_grim': MALED + 'Grim and cold, working it out aloud: slow, deliberate, building a terrible certainty.',
+    'm_wrath': MALED + 'Cold, rising fury: a vow of vengeance, hard and measured, then a challenge shouted across a battlefield.',
+    'm_end': MALED + 'A dying warrior at the end of the long cold: spent, quiet, the fury gone, almost gentle, breath failing.',
     'rumble': IGNIS + 'Waking from ten thousand years of sleep: very low and slow, a rumbling murmur, smouldering, dangerous.',
     'menace': IGNIS + 'Your last words before the battle: very low, very slow and deadly calm, a vast voice almost whispering, every word a threat, "or burn" said like a growl from the bottom of a furnace. Not shouted. Terrifying.',
     'warm': IGNIS + 'A final kindness: a dying king, spent and gentle, almost fond, as if handing on a last favour to an old friend; soft, slow, with a faint smile in the voice.',
@@ -146,6 +168,10 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'maledictus': {
+        'mal_cold': 'm_cold', 'mal_helvar': 'm_roar', 'mal_notyou': 'm_low', 'mal_dead': 'm_grim', 'mal_debt': 'm_wrath',
+        'mal_rise': 'm_wrath', 'mal_come': 'm_roar', 'mal_end1': 'm_end', 'mal_end2': 'm_end',
+    },
     'ignis': {
         'intro_ashes': 'rumble', 'intro_helvar': 'wrath', 'intro_dark': 'rumble', 'intro_king': 'roar', 'intro_domain': 'regal',
         'intro_reclaim': 'regal', 'intro_you': 'wrath', 'intro_rise': 'roar', 'intro_burn': 'menace',
@@ -323,12 +349,13 @@ def pick_take(boss, line, info):
         err = 0.0 if line in CHORUS or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
         pace = t['seconds'] / words
         # the clone sometimes begins by repeating its reference recording (Ignis: "I see you...")
-        leak = boss == 'ignis' and re.match(r"\W*(i see you|there is no life|you cannot hide)", t['heard'].lower()) and not text.lower().startswith(('i see', 'there is', 'you cannot'))
+        hn = ' '.join(norm_words(t['heard']))
+        leak = any(hn.startswith(' '.join(norm_words(l))) for l in LEAKS_BY.get(boss, ()) if l != 'you') and not any(' '.join(norm_words(text)).startswith(' '.join(norm_words(l))) for l in LEAKS_BY.get(boss, ()) if l != 'you')
         # slow is right for him (0.45-0.75 s a word); a take that drags past a second a word has lost the line
         slow = max(0.0, pace - 0.95) + max(0.0, 0.32 - pace)
         conf = 0.6 * t.get('conf', 0) + 0.4 * t.get('minconf', 0)
         score = 4.0 * (t.get('sim') or 0) + 1.2 * conf - 2.0 * slow
-        if '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath'):
+        if '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath', 'm_roar', 'm_wrath'):
             score -= 0.35          # he never raises his voice: a take Whisper heard exclaimed is a shout
         cands.append((bool(clipped(y)) or bool(leak), round(min(err, 0.6) * 5) / 5, -score, t['k']))
     if not cands:
@@ -470,22 +497,27 @@ def clone_modal(boss, lines, meta, meta_path):
                 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
 
 
-LEAKS = ('i see you', 'you cannot hide', 'there is no life in the void of death')
+LEAKS_BY = {
+    'ignis': ('i see you', 'you cannot hide', 'there is no life in the void of death', 'you'),
+    'maledictus': ("i've been waiting for this", 'ive been waiting for this', 'i have been waiting for this', "you're not from here", 'you are not from here',
+                   'we got a tradition', 'it means i get a piece', "that was for balder", 'now show me this god killer'),
+}
 
 
-def cut_leak(path, y, text):
+def cut_leak(boss, path, y, text):
     """The clone sometimes starts by repeating its reference recording (Ignis: "I see you."): Whisper (on Modal) finds where
     the repeat ends and the take is cut there, at the start of the first real word (and saved, so the cut is made once)."""
     import modal
     import voice_modal
-    if text.lower().startswith(('i see', 'you cannot', 'there is no', 'you')):
+    leaks = LEAKS_BY.get(boss, ())
+    if text.lower().startswith(tuple(l for l in leaks if l != 'you')) or (boss == 'ignis' and text.lower().startswith('you')):
         return y
     for _ in range(2):
         with modal.enable_output(), voice_modal.app.run():
             r = voice_modal.transcribe.remote(open(path, 'rb').read(), 'en')
         words = [w for seg in r['segments'] for w in seg['words'] if norm_words(w['w'])]
         heard = ' '.join(norm_words(w['w'])[0] for w in words)
-        n = next((len(l.split()) for l in LEAKS + ('you',) if heard.startswith(l)), 0)
+        n = next((len(norm_words(l)) for l in leaks if norm_words(l) and heard.startswith(' '.join(norm_words(l)))), 0)
         if not n or n >= len(words):
             break
         cut = int(max(0.0, words[n]['s'] - 0.05) * CLONE_SR)
@@ -529,8 +561,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         info['picked'] = k
         y, _ = soundfile.read(voice_clone.take_path(boss, line, k), dtype='float32')
         heard = next((t['heard'] for t in info['takes'] if t['k'] == k), '')
-        if boss == 'ignis' and heard.lower().lstrip(' .,').startswith(LEAKS + ('you',)) and not LINES[boss][line].lower().startswith('you'):
-            y = cut_leak(voice_clone.take_path(boss, line, k), y, LINES[boss][line])
+        if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
+            y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         y = trim(y, CLONE_SR)
         out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
         ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR, v.get('tail', 0.06))

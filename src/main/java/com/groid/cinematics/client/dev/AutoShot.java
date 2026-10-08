@@ -152,6 +152,15 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("maledictus")) {
+            com.groid.cinematics.cataclysm.maledictus.client.MaledictusShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("monstrosity")) {
             com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityShots.plan();
             step((mc, p) -> {

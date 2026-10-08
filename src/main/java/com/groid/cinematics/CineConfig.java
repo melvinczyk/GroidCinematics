@@ -10,6 +10,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
+    public static final ForgeConfigSpec.BooleanValue MALEDICTUS;
     public static final ForgeConfigSpec.BooleanValue HELVAR;
 
     static {
@@ -24,6 +25,7 @@ public final class CineConfig {
                 .define("ignis", true);
         MONSTROSITY = b.comment("The Netherite Monstrosity: the Charter (its waking).").define("monstrosity", true);
         HARBINGER = b.comment("The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).").define("harbinger", true);
+        MALEDICTUS = b.comment("Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.").define("maledictus", true);
         b.pop();
         b.push("block_factorys_bosses");
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",

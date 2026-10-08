@@ -24,6 +24,7 @@ final class CataclysmClient {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
+            EntityRenderers.register(ModEntities.MALEDICTUS.get(), com.groid.cinematics.cataclysm.maledictus.client.MaledictusCineRenderer::new);
             ClientScenes.register(IgnisBeats.INTRO, IgnisIntroScript::new);
             ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
             ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);
@@ -33,9 +34,16 @@ final class CataclysmClient {
             ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT_SHORT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(true));
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_harbinger"));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(true));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("cataclysm", "maledictus"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) com.groid.cinematics.cataclysm.CataFx.sweep();
+        });
         MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
             if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
                 com.groid.cinematics.cataclysm.ignis.client.IgnisStage.beginFrame(e.getPoseStack().last().pose(), e.getCamera().getPosition());
