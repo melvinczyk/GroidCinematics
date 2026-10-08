@@ -19,6 +19,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
+    public static final ForgeConfigSpec.BooleanValue HADEAN;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -48,6 +49,10 @@ public final class CineConfig {
         b.push("netherman");
         AZAZEL = b.comment("The Divine Chariot (Azazel's mind): the Descent (every summon and re-form) and the Mind Broken (its death, which also unlocks the Fallen Gems ledger flag).")
                 .define("azazel", true);
+        b.pop();
+        b.push("hadean_breathe");
+        HADEAN = b.comment("The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).")
+                .define("hadean", true);
         b.pop();
         b.push("block_factorys_bosses");
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",

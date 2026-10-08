@@ -2,7 +2,7 @@
 reference recording, Whisper checks every take. Driven by tools/gen_boss_voice.py, which calls these
 functions through `modal run`; nothing here runs on the Mac.
 
-  transcribe(audio)                    Whisper large-v3 on the reference: the text, with word timings
+  transcribe(audio)                    Whisper (small by default, see WHISPER) on the reference: the text, with word timings
   clone(ref, ref_text, lines, takes)   `takes` takes of every line (different seeds), each transcribed
                                        back so the caller can keep the one that says the line best, with how sure
                                        Whisper was of each word (conf: the mean, minconf: the least: how clearly it
@@ -10,6 +10,7 @@ functions through `modal run`; nothing here runs on the Mac.
   clarity(clips)                       the same check on lines already built (tools/voice_clarity.py)
 """
 import io
+import os
 
 import modal
 
@@ -24,12 +25,18 @@ cache = modal.Volume.from_name('papon-voice-cache', create_if_missing=True)
 
 TTS_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-Base'
 
+# COST FIRST (2026-10-08, the user: "do the most to reduce usage cost on Modal, prioritize cost rather than performance"): the cheapest
+# GPU that holds the model (an L4, 24 GB), the small Whisper (only used to pick takes), and callers send every line to ONE container
+# (the models load once) with few takes. GROIDCINE_GPU / GROIDCINE_WHISPER override for a job that really needs more.
+GPU = os.environ.get('GROIDCINE_GPU', 'L4')
+WHISPER = os.environ.get('GROIDCINE_WHISPER', 'small')
+
 
 def _whisper():
     import os
     os.environ.setdefault('HF_HOME', '/data/hf')
     import whisper
-    return whisper.load_model('large-v3', download_root='/data/whisper')
+    return whisper.load_model(WHISPER, download_root='/data/whisper')
 
 
 def _wav_bytes(data, sr):
@@ -48,7 +55,7 @@ def _load(audio_bytes):
     return np.frombuffer(out, dtype=np.float32).copy(), 24000
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def transcribe(audio_bytes: bytes, language: str = None) -> dict:
     import tempfile
     model = _whisper()
@@ -63,7 +70,7 @@ def transcribe(audio_bytes: bytes, language: str = None) -> dict:
                          for s in r['segments']]}
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=3600)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=3600)
 def clone(refs: dict, lines: list, takes: int = 4) -> dict:
     """refs: {name: [audio bytes, transcript]}, the voices to clone (the same speaker, read calm or worked
     up: the clone copies the delivery of the clip it is given).
@@ -130,7 +137,7 @@ def clone(refs: dict, lines: list, takes: int = 4) -> dict:
     return out
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def clarity(clips: dict, language: str = 'en') -> dict:
     """clips: {id: audio bytes}. Returns {id: {'heard', 'conf', 'minconf', 'words': [[word, probability], ...]}}: how
     clearly each line is said, as Whisper hears it (a word it is unsure of is a word a player will miss)."""
@@ -150,7 +157,7 @@ def clarity(clips: dict, language: str = 'en') -> dict:
     return out
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=1800)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=1800)
 def similarity(refs: dict, clips: dict) -> dict:
     """refs: {name: [audio bytes, transcript]}; clips: {id: audio bytes} (any format ffmpeg reads).
     Returns {id: {ref name: cosine similarity of the speaker vectors}}: which built lines drifted off his voice."""
@@ -181,7 +188,7 @@ def similarity(refs: dict, clips: dict) -> dict:
 DESIGN_MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign'
 
 
-@app.function(image=image, gpu='L40S', volumes={'/data': cache}, timeout=3600)
+@app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=3600)
 def design(lines: list, takes: int = 4) -> dict:
     """A voice made from a description (the VoiceDesign model: no reference recording; the Obliterator's machine voice).
     lines: [{'id', 'text', 'instruct' (the voice and how it is said), 'seed0' (optional), 'gen' (optional sampling kwargs)}].

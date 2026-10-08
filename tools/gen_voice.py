@@ -168,6 +168,22 @@ LINES = {
     # The Obliterator (lore: the End's tyrant, jailed in a sea of nothing by the Dragon; the Builders' own gate sealed it; it sent its eyes into
     # the Overworld for a warrior to open that gate, and it waits for the Dragon to die). Not a man: a dark machine voice, slow and flat. Its own
     # words in its mod are "Your Doom Approaches"; the rest are short.
+    # The Hadean Enforcer (Hadean Breathe; lore: Ignis's first sword, who held the King's gate against Helvar's insurrection and was kept, not killed,
+    # under a blue candle). The Enforcer Altar returns the souls of his fallen legion to him. The mod's own line stays ("Hope you can be reborn in fire.").
+    'hadean': {
+        # the Last Oath (the altar): the blue candle goes out
+        'wake_candle': 'The candle has gone out.',
+        'wake_king': 'My king... is it time? Do you need your sword?',
+        'wake_stranger': "No. You are not my king's. And you are not the clerk's.",
+        'wake_gate': "I held the king's gate against the clerk's dead. Nine nights, and not one of them passed.",
+        'wake_kept': 'So he did not kill me. He kept me. Chained under a blue candle, to guard a door no one would ever open.',
+        'wake_oath': "I swore to stand at my king's side until the fire went out. It has not gone out.",
+        'wake_fire': 'Hope you can be reborn in fire.',
+        # the Gate Holds (his end)
+        'end_weight': 'There... the weight is gone.',
+        'end_gate': 'Tell my king... the gate held.',
+        'end_fire': 'Reborn... in fire.',
+    },
     'obliterator': {
         # the Titan's end (the Dragon dies): the seal breaks, and it looks at you
         'free_dead': 'The jailer is dead. The gate has no keeper.',
@@ -204,6 +220,8 @@ VOICES = {
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
+    # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
+    'hadean': dict(engine='clone', lufs=-11.5, tail=0.03, ceiling=0.8, pitch=-2.0, sub=0.12, drive=1.3, room=(2.4, 0.18), air=0.0),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
@@ -218,7 +236,16 @@ MALED = ('You are Maledictus, an ancient frozen warrior-spirit, a Norse shield-w
          'hoarse and weathered voice, bitter and proud, every word heavy as stone. ')
 SCYL = ('You are Scylla, the ancient guardian of the ocean, a regal, soft-spoken sea goddess: a calm, low, gentle and dignified voice, '
         'quiet melancholy, never hurried, every word measured. ')
+ENF = ('You are the Hadean Enforcer, the sworn sword of the Fire King and the last knight of a burned legion: a calm, dry, dignified and '
+       'weathered voice, courteous even to enemies, loyal, tired and quietly proud, never shouting, every word plain and deliberate. ')
 DIRECTION = {
+    'e_wake': ENF + 'Waking after ten thousand years, speaking to himself: hoarse, quiet, slow, a little stunned, a long breath between the words.',
+    'e_king': ENF + 'Turning toward a voice he hopes is his king: soft, hopeful, almost eager, the loyalty of a lifetime in it.',
+    'e_cold': ENF + 'Looking at a stranger who is not who he hoped: quiet, flat, the hope gone out of the voice, without hostility.',
+    'e_tell': ENF + 'Telling an old story that still hurts: steady, measured, pride and a deep old grief, a pause between the sentences.',
+    'e_oath': ENF + 'Resolute: a vow he has kept for ten thousand years, low and firm, unwavering, at peace with it.',
+    'e_vow': ENF + 'A warrior saluting his opponent before a duel: low, solemn, almost kind, a blessing and a challenge in one breath.',
+    'e_dying': ENF + 'A dying knight at last released: spent, gentle, almost smiling, breath failing, the weight gone from the voice.',
     'm_cold': MALED + 'Waking from endless winters: a dry rasp, slow, barely a voice, bitter and numb, a long breath between the words.',
     'm_roar': MALED + 'A name torn out of him like a battle cry: a single furious roar, raw and thunderous.',
     'm_low': MALED + 'Looking at a stranger who is not who he hoped: quiet, disbelieving, hollow, heavy with disappointment.',
@@ -250,6 +277,10 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'hadean': {
+        'wake_candle': 'e_wake', 'wake_king': 'e_king', 'wake_stranger': 'e_cold', 'wake_gate': 'e_tell', 'wake_kept': 'e_tell',
+        'wake_oath': 'e_oath', 'wake_fire': 'e_vow', 'end_weight': 'e_dying', 'end_gate': 'e_dying', 'end_fire': 'e_dying',
+    },
     'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper', 'phase_take': 's_whisper', 'end_return': 's_whisper'},
     'scylla': {
         'whisper_fall': 's_whisper', 'wake_tide': 's_soft', 'wake_helvar': 's_sorrow', 'wake_paid': 's_firm',
@@ -284,7 +315,8 @@ SPOKEN = {
 }
 # lines made into many voices (Azazel, from far below)
 CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel', 'phase_take', 'end_return'}
-TAKES = 6
+# takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
+TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
 PICKED = {('helvar', 'orion'): 11}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
 
@@ -598,8 +630,8 @@ def trim(y, sr, floor_db=-50, lead=0.04, tail=0.2):
 
 
 def clone_modal(boss, lines, meta, meta_path):
-    """Takes on Modal (tools/voice_modal.py, Papon's app): one container per line, all at once; TAKES takes each, Whisper
-    large-v3 and the speaker match done there. Default; GROIDCINE_LOCAL=1 uses this machine's GPU instead."""
+    """Takes on Modal (tools/voice_modal.py, Papon's app): ONE container for every line (the models load once; cost comes before speed),
+    TAKES takes each, Whisper and the speaker match done there. Default; GROIDCINE_LOCAL=1 uses this machine's GPU instead."""
     import io
     import modal
     import voice_clone
@@ -614,9 +646,9 @@ def clone_modal(boss, lines, meta, meta_path):
         seed0 = max([t['k'] for t in meta[l]['takes']], default=-1) + 1
         batch.append({'id': l, 'text': sig['text'], 'ref': 'ref', 'instruct': sig['instruct'], 'seed0': seed0, 'gen': {'temperature': 0.9}})
     os.makedirs(os.path.join(voice_clone.CACHE, boss, 'takes'), exist_ok=True)
-    print('cloning %d lines x %d takes on Modal, %d containers' % (len(batch), TAKES, len(batch)), flush=True)
+    print('cloning %d lines x %d takes on Modal, one container (%s)' % (len(batch), TAKES, voice_modal.GPU), flush=True)
     with modal.enable_output(), voice_modal.app.run():
-        for result in voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [TAKES] * len(batch)):
+        for result in [voice_modal.clone.remote(refs, batch, TAKES)]:
             for line, takes in result.items():
                 seed0 = next(b['seed0'] for b in batch if b['id'] == line)
                 for i, t in enumerate(takes):
