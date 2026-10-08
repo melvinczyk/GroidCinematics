@@ -49,3 +49,11 @@ ${mod_description}
     versionRange="[2.1,)"
     ordering="AFTER"
     side="BOTH"
+
+# The Obliterator (Legendary Monsters).
+[[dependencies.${mod_id}]]
+    modId="legendary_monsters"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"

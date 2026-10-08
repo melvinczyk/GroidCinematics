@@ -53,6 +53,8 @@ dependencies {
     implementation fg.deobf("local:geckolib:${geckolib_version}")
     // EEEAB's Mobs (the Immortal)
     implementation fg.deobf("local:eeeabsmobs:${eeeabsmobs_version}")
+    // Legendary Monsters (the Obliterator)
+    implementation fg.deobf("local:legendarymonsters:${legendary_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
 }
