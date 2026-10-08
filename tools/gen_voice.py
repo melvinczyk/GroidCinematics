@@ -122,6 +122,15 @@ LINES = {
         'master': 'Master Azazel... you swore the door would hold.',
         'az_rise': 'Rise.',
     },
+    # The Leviathan (a Titan: it does not speak, the Deep whispers for it, as in Scylla's wake: many cold voices out of the dark water). Short:
+    # the user wants little dialogue. The clerk's death breaks his half of Scylla's seal; the Titan comes to take the sea back.
+    'leviathan': {
+        'wake_clerk': 'The clerk is dead.',
+        'wake_seal': 'And his seal dies with him.',
+        'wake_tides': 'Ten thousand tides. I counted every one.',
+        'wake_sea': 'The sea was mine. It will be mine again.',
+        'wake_kneel': 'Every wave will kneel.',
+    },
     # Scylla (lore: the ocean's neutral guardian; she traded her soul to Helvar to seal the Leviathan, and has regretted it every day;
     # Captain Cornelia heard the Thing Below and came for the Acropolis). Quiet, gentle, never hurried. The voice under the ice is the
     # Leviathan's pull: whispers.
@@ -154,6 +163,8 @@ VOICES = {
     'harbinger': dict(say='Zarvox', rate=215, pitch=-3.0, sub=0.3, drive=2.4, room=(0.7, 0.16), air=0.12),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
     'maledictus': dict(engine='clone', lufs=-13.0, tail=0.02, ceiling=0.8, pitch=-1.5, sub=0.15, drive=1.5, room=(2.4, 0.2), air=0.0),
+    # The Deep's chorus (Scylla's reference, many voices, lowered): below a whisper's volume would be lost under the water
+    'leviathan': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05, cdown=-4),
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }
@@ -201,6 +212,7 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper'},
     'scylla': {
         'whisper_fall': 's_whisper', 'wake_tide': 's_soft', 'wake_helvar': 's_sorrow', 'wake_paid': 's_firm',
         'wake_captain': 's_mem', 'wake_rise': 's_firm', 'tide_one': 's_firm', 'tide_two': 's_rise',
@@ -233,7 +245,7 @@ SPOKEN = {
     },
 }
 # lines made into many voices (Azazel, from far below)
-CHORUS = {'az_rise', 'whisper_fall'}
+CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel'}
 TAKES = 6
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
 PICKED = {('helvar', 'orion'): 11}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
@@ -411,7 +423,7 @@ def treat_clone(y, v, chorus=False):
     if chorus:
         voices = []
         for i, (st, g, d) in enumerate(((-7, 1.0, 0.0), (-12, 0.8, 0.021), (-3, 0.55, 0.013), (-19, 0.45, 0.034), (2, 0.3, 0.008))):
-            z = librosa.effects.pitch_shift(y, sr=sr, n_steps=st)
+            z = librosa.effects.pitch_shift(y, sr=sr, n_steps=st + v.get('cdown', 0))
             z = np.concatenate([np.zeros(int(d * sr)), z])
             voices.append(g * z)
         n = max(len(z) for z in voices)
@@ -536,6 +548,7 @@ def clone_modal(boss, lines, meta, meta_path):
 
 
 LEAKS_BY = {
+    'leviathan': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
     'scylla': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
     'ignis': ('i see you', 'you cannot hide', 'there is no life in the void of death', 'you'),
     'maledictus': ("i've been waiting for this", 'ive been waiting for this', 'i have been waiting for this', "you're not from here", 'you are not from here',

@@ -143,6 +143,15 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.startsWith("leviathan")) {
+            com.groid.cinematics.cataclysm.leviathan.client.LeviathanShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("harbinger")) {
             com.groid.cinematics.cataclysm.harbinger.client.HarbingerShots.plan();
             step((mc, p) -> {

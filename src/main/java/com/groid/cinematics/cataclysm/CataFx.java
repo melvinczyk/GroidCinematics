@@ -58,6 +58,14 @@ public final class CataFx {
         com.groid.cinematics.client.CineSound.flat(id, volume * SFX, pitch);
     }
 
+    /** Puts a client-side picture entity into the world for {@code life} ticks (its damage, if any, is the server's). */
+    public static void put(Entity e, int life) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) return;
+        add(level, e);
+        expire(e, life);
+    }
+
     private static void add(ClientLevel level, Entity e) {
         level.putNonPlayerEntity(nextId--, e);
     }
