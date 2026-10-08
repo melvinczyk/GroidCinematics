@@ -1,4 +1,5 @@
 {
+  "voice.azazel.blip": {"sounds": [{"name": "groidcinematics:voice/azazel/blip1", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip2", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip3", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip4", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip5", "volume": 0.9}]},
   "voice.harbinger.annihilate": {"sounds": [{"name": "groidcinematics:voice/harbinger/annihilate"}]},
   "voice.harbinger.glitch": {"sounds": [{"name": "groidcinematics:voice/harbinger/glitch"}]},
   "voice.harbinger.scan": {"sounds": [{"name": "groidcinematics:voice/harbinger/scan"}]},
