@@ -29,6 +29,8 @@ public final class MonstrosityDirector {
     /** Attack state of the AWAKE animation. */
     public static final int AWAKE = 2;
     private static final Set<Netherite_Monstrosity_Entity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
+    /** Freshly spawned already awake (Cataclysm's spawner, egg, command, dispenser): never enter AWAKE themselves; entity -> join tick. */
+    private static final java.util.Map<Netherite_Monstrosity_Entity, Long> FRESH = new WeakHashMap<>();
 
     private MonstrosityDirector() {}
 
@@ -36,6 +38,7 @@ public final class MonstrosityDirector {
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof Netherite_Monstrosity_Entity m) || !(event.getLevel() instanceof ServerLevel)) return;
         TRACKED.add(m);
+        if (!event.loadedFromDisk()) FRESH.put(m, event.getLevel().getGameTime());
         // a scene that never ended (server stopped, chunk unloaded): let it go
         if (event.loadedFromDisk() && m.getPersistentData().contains(HELD)) release(m);
     }
@@ -48,6 +51,18 @@ public final class MonstrosityDirector {
             if (m.isRemoved()) {
                 TRACKED.remove(m);
                 continue;
+            }
+            Long born = FRESH.get(m);
+            if (born != null) {
+                if (level.getGameTime() - born > 100 || m.getAttackState() != 0 && m.getAttackState() != AWAKE) FRESH.remove(m);
+                else if (m.isAlive() && m.getIsAwaken() && m.getAttackState() == 0 && !m.getPersistentData().contains(HELD) && !inScene(m)) {
+                    // spawned awake: put it back to sleep at the start of its waking, and play the Charter
+                    FRESH.remove(m);
+                    m.setAttackState(AWAKE);
+                    m.attackTicks = 0;
+                    startCharter(level, m);
+                    continue;
+                }
             }
             if (m.isAlive() && m.getAttackState() == AWAKE && m.attackTicks <= 3 && !m.getPersistentData().contains(HELD) && !inScene(m)) startCharter(level, m);
         }

@@ -200,7 +200,7 @@ public final class AutoShot {
         if (all || MODE.equals("intro")) {
             com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro b = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro();
             SHOTS.put("ignis_intro", new int[]{4, 26, b.dark + 12, b.ashes + 20, b.veins + 16, b.veins + 52, b.veins + 80, b.vortex + 30, b.feed + 20,
-                    b.ignite + 2, b.ignite + 8, b.forged + 20, b.forged + 55, b.eyes + 6, b.eyes + 16, b.rise + 20, b.raise, b.point + 10,
+                    b.ignite + 2, b.ignite + 8, b.forged + 20, b.forged + 55, b.eyes + 6, b.eyes + 16, b.rise + 20, b.raise, b.king + 40, b.domain + 15, b.domain + 40, b.awe + 4, b.awe + 20, b.awe + 45, b.point + 10,
                     b.burn + 6, b.slam + 2, b.slam + 12, b.title + 20, b.title + 60});
             step((mc, p) -> {
                 cmd(p, "groidcine ignis intro");

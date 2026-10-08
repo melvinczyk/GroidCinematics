@@ -24,7 +24,7 @@ public final class IgnisBeats {
     public static final class Intro {
         /** Ashes flare on the altar (0), the fires gutter out. */
         public final int offer = 0, dark = 34;
-        public final int ashes, veins, age, vortex, feed, ignite, forged, eyes, rise, raise, point, burn, slam, title, end;
+        public final int ashes, veins, age, vortex, feed, ignite, forged, eyes, rise, raise, king, domain, awe, point, burn, slam, title, end;
 
         public Intro() {
             ashes = 62;
@@ -37,12 +37,17 @@ public final class IgnisBeats {
             eyes = forged + 66;
             rise = eyes + 34;
             raise = rise + 34;
-            point = raise + 44;
+            // the King's return: "I am Ignis..." (the chains' last links part), "Every flame..." (the Nether answers: pillars of
+            // fire standing up round the horizon), "Hear it, Nether..." (the halo, the whole realm roaring), then to you
+            king = raise + 12;
+            domain = king + len("intro_king", 120) + 22;
+            awe = domain + len("intro_domain", 70) + 40;
+            point = awe + len("intro_return", 70) + 70;
             burn = point + len("intro_rise", 32) + 8;
             // the shield hits the floor on "with me!"
             slam = burn + Math.max(12, len("intro_burn", 28) - 10);
             title = slam + 10;
-            end = title + 96;
+            end = title + 110;
         }
     }
 
