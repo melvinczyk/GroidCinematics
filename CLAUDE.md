@@ -145,6 +145,10 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   him (`GroidCineHeld`), done flags `GroidCineDone`.
 - Client: `IgnisCineRenderer` replaces Cataclysm's (enqueued client setup), `IgnisPoseModel` (bones by reflection), 
   `IgnisCineLayer` (white-hot pass, flares, bone positions into `IgnisStage`). Rig: front −Z, Y down; rot X > 0 tips forward.
+- **The King's return** (Rekindling, after the sword rises): `king` ("I am Ignis. King of the Nether...", orbit), `domain`
+  ("Every flame in this realm...": 18 fire pillars stand up round the horizon, r 34-56, `IgnisIntroScript.kingdom`), `awe`
+  ("Hear it, Nether...": wheel of fire + rays behind his head, three realm-wide rings, shake/flash), then `point`. Lines
+  `intro_king/domain/return` (say voice). Intro is ~15 s longer than before.
 - Burning Arena: templates `burning_arena1-8` (`AutoShot.PIECES`), altar at +42 +44 +42.
 - `IgnisShackles` (Rekindling): Helvar's seal: 12 blue candles snuffed through the dark, a blue floor sigil that breaks at the
   ignition, 8 spectral chains from the ring to Ignis snapping in pairs (`snap()`, eyes..raise), geysers at ignite/raise/slam,
@@ -161,6 +165,8 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   0,0,0: the eye is placed by hand at `base + height/2 + front*1.6`.
 - Test: `-Pautoshot=monstrosity` (blackstone floor at 2000 100 2000; kills stray item drops first: a killed Monstrosity drops
   glowing loot that shows as outlined shapes), `/groidcine monstrosity wake|death`. Config `monstrosity`.
+- Cataclysm's spawner/egg/command/dispenser spawn it already awake (`finalizeSpawn` sets `isAwaken`, attack state stays 0), so it
+  never enters AWAKE on its own: `MonstrosityDirector` watches fresh joins (`FRESH`, 100 ticks), forces AWAKE and starts the Charter.
 - Not yet: its berserk (PHASE) and death scenes.
 
 ## Helvar (`bfb/helvar`)
@@ -220,3 +226,21 @@ user's). Textures: `python tools/gen_fx.py`.
 - Never push anything to the Groid server from here; installing into the pack instance needs the user's yes.
 - The lore here is canon; new lore goes in the pack's bible too (and re-copy it to `lore/`).
 - Keep this file current and terse.
+
+# Context Management
+
+This project may become large and may be worked on across many Claude Code sessions.
+
+Treat the repository and `CLAUDE.md` as the persistent source of truth.
+
+Do not rely on information that exists only in the current conversation when that information is important to the project's long-term architecture or behavior.
+
+When making significant architectural decisions, document them in the appropriate project documentation.
+
+Before making major changes, inspect the existing implementation rather than assuming how it works.
+
+When a session becomes very large, prioritize the actual repository state and project documentation over assumptions from earlier conversation messages.
+
+Do not unnecessarily rewrite working code simply because the current conversation lacks the history behind it.
+
+Keep the project organized so that a new Claude Code session can understand the application by inspecting the repository and `CLAUDE.md`.

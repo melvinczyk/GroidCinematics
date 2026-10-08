@@ -10,7 +10,11 @@ import com.groid.cinematics.client.CineScript;
 import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
+import com.groid.cinematics.client.fx.CineRenderTypes;
+import com.groid.cinematics.client.fx.Draw;
 import com.groid.cinematics.client.fx.Ember;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.util.RandomSource;
 import com.groid.cinematics.scene.VoiceBank;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -41,6 +45,9 @@ import static com.groid.cinematics.cataclysm.ignis.client.IgnisStage.rot;
  *  forged  inside the pillar: Ignis, slumped, white-hot, cooling as the camera pushes in
  *  eyes    his visor, close: his eyes light
  *  rise    he straightens, lifts his sword to the sky, fire runs up the blade
+ *  king    orbiting him, low: "I am Ignis. King of the Nether..." the last links part
+ *  domain  pulled right back: pillars of fire stand up round the whole horizon. "Every flame in this realm..."
+ *  awe     low and close, a wheel of fire turning behind his head, rays, rings of fire across the realm. "Hear it, Nether..."
  *  point   over your shoulder: the sword levelled at you. "Rise, challenger."
  *  burn    wide: "Burn... with me!" and the shield slammed into the floor, the shockwave across the arena
  *  title   IGNIS, The Undying Flame; his theme
@@ -119,11 +126,30 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             Vec3 f = IgnisFx.facing(ignis, c);
             return new Shot(head.add(f.scale(3.0 - 0.6 * k)).add(0, -0.15, 0), head, 34 - 4 * (float) k, near(t, b.eyes));
         }
-        if (t < b.point) {
+        if (t < b.king) {
             // he rises and lifts his sword: from low at his side, the camera tilting up after the blade
-            double k = smooth((t - b.rise) / (double) (b.point - b.rise));
+            double k = smooth((t - b.rise) / (double) (b.king - b.rise));
             Vec3 look = heart.lerp(ignis != null ? IgnisStage.tipOr(ignis) : head, 0.45 * ramp(t, b.rise + 20, b.raise));
             return new Shot(c.at(8.5 - 1.5 * k, -4.5, 0.9), look, 62, near(t, b.rise));
+        }
+        Vec3 f = IgnisFx.facing(ignis, c);
+        if (t < b.domain) {
+            // "I am Ignis": low, circling him, the sword high; he fills the frame
+            double k = (t - b.king) / (double) (b.domain - b.king);
+            Vec3 eye = heart.add(f.yRot((float) Math.toRadians(-70 + 150 * k)).scale(11.5 - 2.5 * k)).add(0, -2.4 + 1.6 * k, 0);
+            return new Shot(eye, head.add(0, 1.4 + 0.8 * k, 0), 58 - 6 * (float) k, near(t, b.king));
+        }
+        if (t < b.awe) {
+            // "Every flame in this realm": right back and high, him small and burning in the middle as the horizon rises
+            double k = smooth((t - b.domain) / (double) (b.awe - b.domain));
+            Vec3 eye = a.add(f.yRot((float) Math.toRadians(30 - 40 * k)).scale(15 + 15 * k)).add(0, 4 + 13 * k, 0);
+            return new Shot(eye, a.add(0, 7 + 4 * k, 0), 78 - 10 * (float) k, near(t, b.domain));
+        }
+        if (t < b.point) {
+            // "Hear it, Nether": low and close in front of him, a slow push through the wheel of fire
+            double k = smooth((t - b.awe) / (double) (b.point - b.awe));
+            Vec3 eye = head.add(f.yRot((float) Math.toRadians(-8 + 16 * k)).scale(10.5 - 3.5 * k)).add(0, -4.2 + 1.2 * k, 0);
+            return new Shot(eye, head.add(0, 0.9, 0), 50 - 8 * (float) k, near(t, b.awe));
         }
         if (t < b.burn) {
             // the sword levelled at you: over your shoulder
@@ -149,7 +175,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
     @Override
     public boolean showSelf(SceneCtx c) {
         int t = c.t();
-        return (t >= b.ashes && t < b.veins) || (t >= b.point && t < b.burn);
+        return (t >= b.ashes && t < b.veins) || (t >= b.point && t < b.burn) || (t >= b.domain && t < b.awe);
     }
 
     // ------------------------------------------------------------------ his body
@@ -177,6 +203,17 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         rot(m, "upperbody", raise, -10, 0, 0);
         rot(m, "head", raise, -22, 0, 0);
         rot(m, "left_arm_joint", raise, -20, 0, -25);
+        // the King: head back, chest out, the shield hand lifted to the sky
+        float king = ramp(time, b.king + 6, b.king + 30) * (1F - ramp(time, b.point - 8, b.point + 8));
+        float crown = ramp(time, b.awe - 6, b.awe + 14) * (1F - ramp(time, b.point - 8, b.point + 8));
+        rot(m, "upperbody", king, -6, -8, 0);
+        rot(m, "head", king, -10, 0, 0);
+        rot(m, "left_arm_joint", king, -35, 0, -18);
+        rot(m, "upperbody", crown, -10, 0, 0);
+        rot(m, "head", crown, -12, 0, 0);
+        rot(m, "left_arm_joint", crown, -80, 0, -30);
+        rot(m, "right_arm_joint", crown, -8, 0, 0);
+        move(m, "root", crown, 0, -4, 0);
         // levelled at you
         float point = ramp(time, b.point - 8, b.point + 8) * (1F - ramp(time, b.burn, b.burn + 8));
         rot(m, "right_arm_joint", point, -80, 0, 5);
@@ -204,11 +241,16 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         float eyes = ramp(time, b.eyes + 8, b.eyes + 11) * (1.0F - 0.45F * ramp(time, b.eyes + 12, b.eyes + 30));
         eyes += 0.5F * speaking(time);
         float heart = (1F - ramp(time, b.eyes, b.rise + 10)) * (0.55F + 0.15F * Mth.sin(time * 0.7F)) * ramp(time, b.forged - 4, b.forged + 6);
+        // his heart a furnace once the realm answers
+        heart += (0.8F + 0.2F * Mth.sin(time * 0.9F)) * ramp(time, b.domain, b.awe) * (1F - ramp(time, b.point, b.point + 20));
         return new IgnisStage.Look(white, 1, 0, Math.min(1.2F, eyes), 0xFFC66A, heart, 0xFFD27A, 0);
     }
 
     private float speaking(float time) {
-        return Math.max(VoiceBank.level(IgnisBeats.BANK, "intro_rise", time - b.point), VoiceBank.level(IgnisBeats.BANK, "intro_burn", time - b.burn));
+        float v = Math.max(VoiceBank.level(IgnisBeats.BANK, "intro_rise", time - b.point), VoiceBank.level(IgnisBeats.BANK, "intro_burn", time - b.burn));
+        v = Math.max(v, VoiceBank.level(IgnisBeats.BANK, "intro_king", time - b.king));
+        v = Math.max(v, VoiceBank.level(IgnisBeats.BANK, "intro_domain", time - b.domain));
+        return Math.max(v, VoiceBank.level(IgnisBeats.BANK, "intro_return", time - b.awe));
     }
 
     // ------------------------------------------------------------------ cues
@@ -328,6 +370,51 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
                 Ember.drift(p, new Vec3((rnd.nextFloat() - 0.5) * 0.04, 0.05 + rnd.nextFloat() * 0.05, (rnd.nextFloat() - 0.5) * 0.04), "minecraft:flame", 14 + rnd.nextInt(10), 0.3F, 0xFFFFFF, 1);
             }
         }
+        if (t == b.king && ignis != null) CineSound.line(IgnisBeats.BANK, "intro_king", IgnisStage.headOr(ignis), NAME, NAME_COLOR);
+        if (t == b.domain) CineSound.line(IgnisBeats.BANK, "intro_domain", ignis != null ? IgnisStage.headOr(ignis) : a.add(0, 5, 0), NAME, NAME_COLOR);
+        if (t == b.awe) CineSound.line(IgnisBeats.BANK, "intro_return", ignis != null ? IgnisStage.headOr(ignis) : a.add(0, 5, 0), NAME, NAME_COLOR);
+        // the realm answers: each pillar of the horizon stands up with a roar through the floor
+        if (t >= b.domain && t < b.domain + HORIZON * 3 + 6 && (t - b.domain) % 3 == 0 && (t - b.domain) / 3 < HORIZON) {
+            Vec3 p = horizon(c, (t - b.domain) / 3);
+            CineSound.at("cataclysm:flame_burst", p, 6, 0.5F + rnd.nextFloat() * 0.2F);
+            CineSound.at("minecraft:block.lava.extinguish", p, 5, 0.4F);
+            CineFx.shake(a, 60, 0.35F, 8);
+            IgnisFx.burst(p, 24, 0.6F, 0.8F, rnd, false);
+        }
+        if (t == b.domain) {
+            CineSound.flat("minecraft:entity.wither.ambient", 1.0F, 0.5F);
+            CineSound.flat("cataclysm:ignis_earthquake", 1.0F, 0.6F);
+        }
+        if (t >= b.domain && t < b.point && t % 6 == 0) CineFx.shake(a, 60, 0.18F + 0.2F * ramp(t, b.domain, b.awe), 8);
+        if (t >= b.domain && t < b.point + 20 && t % 14 == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.5F);
+        // the beat of the King's return: three blows, each a ring across the realm
+        for (int i = 0; i < 3; i++) {
+            if (t == b.awe + i * 14) {
+                CineSound.flat("minecraft:entity.generic.explode", 1.4F, 0.55F - 0.05F * i);
+                CineSound.flat("cataclysm:sword_stomp", 1.3F, 0.7F);
+                CineSound.flat("minecraft:block.bell.resonate", 0.9F, 0.4F + 0.1F * i);
+                CineFx.shake(a, 90, 1.1F, 24);
+                CineFx.flash(i == 0 ? 0xFFE6B8 : 0xFF9A40, i == 0 ? 0.7F : 0.3F, 0.06F);
+                IgnisFx.burst(a.add(0, 1, 0), 60, 1.0F, 0.6F, rnd, false);
+            }
+        }
+        // his aura: flame wheeling off him in sheets, ash and sparks lifting from the whole arena
+        if (ignis != null && t >= b.king && t < b.title + 40) {
+            Vec3 hc = IgnisStage.heartOr(ignis);
+            float k = ramp(t, b.king, b.awe);
+            int n = 1 + (int) (3 * k);
+            for (int i = 0; i < n; i++) {
+                double ang = rnd.nextDouble() * Math.PI * 2, r = 2.2 + rnd.nextDouble() * 2.2;
+                Ember.drift(hc.add(Math.cos(ang) * r, (rnd.nextDouble() - 0.6) * 4, Math.sin(ang) * r), new Vec3(Math.cos(ang) * 0.12, 0.1 + rnd.nextDouble() * 0.15, Math.sin(ang) * 0.12),
+                        rnd.nextFloat() < 0.2F ? "minecraft:lava" : "minecraft:flame", 24 + rnd.nextInt(16), 0.18F + rnd.nextFloat() * 0.2F, 0xFFFFFF, 0.8F);
+            }
+        }
+        if (t >= b.domain && t < b.title + 30) {
+            for (int i = 0; i < 3; i++) {
+                double ang = rnd.nextDouble() * Math.PI * 2, r = 4 + rnd.nextDouble() * 40;
+                Ember.drift(a.add(Math.cos(ang) * r, 0.3, Math.sin(ang) * r), new Vec3(0, 0.25 + rnd.nextDouble() * 0.3, 0), "minecraft:flame", 50, 0.3F, 0xFFFFFF, 1);
+            }
+        }
         if (t == b.point && ignis != null) CineSound.line(IgnisBeats.BANK, "intro_rise", IgnisStage.headOr(ignis), NAME, NAME_COLOR);
         if (t == b.burn && ignis != null) CineSound.line(IgnisBeats.BANK, "intro_burn", IgnisStage.headOr(ignis), NAME, NAME_COLOR);
         if (t == b.slam) {
@@ -394,6 +481,77 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         Vec3 at = ignis != null ? IgnisStage.shieldOr(ignis) : a;
         IgnisFx.drawShockwave(new Vec3(at.x, a.y, at.z), time - b.slam, 34, 34, 0, ps, buffers, cam);
         IgnisShackles.render(c, ps, buffers, cam, time, b, ignis);
+        kingdom(c, ps, buffers, cam, time, ignis);
+    }
+
+    // ------------------------------------------------------------------ the King's return
+
+    private static final int HORIZON = 18;
+    @Nullable private Vec3[] horizon;
+
+    /** The i-th pillar of the horizon, on the floor: a ring of varying radius round the arena. */
+    private Vec3 horizon(SceneCtx c, int i) {
+        if (horizon == null) {
+            horizon = new Vec3[HORIZON];
+            RandomSource r = RandomSource.create(77);
+            for (int j = 0; j < HORIZON; j++) {
+                double ang = Math.PI * 2 * (j * 7 % HORIZON) / HORIZON + r.nextDouble() * 0.2, rad = 34 + r.nextDouble() * 22;
+                Vec3 p = c.anchor.add(Math.cos(ang) * rad, 0, Math.sin(ang) * rad);
+                double y = IgnisFx.floor(Minecraft.getInstance().level, p.x, p.z, c.anchor.y);
+                horizon[j] = new Vec3(p.x, Double.isNaN(y) ? c.anchor.y : y, p.z);
+            }
+        }
+        return horizon[i];
+    }
+
+    /** Pillars standing round the horizon, the wheel of fire behind his head, rays, rings across the realm. */
+    private void kingdom(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float time, @Nullable Ignis_Entity ignis) {
+        if (time < b.domain - 2) return;
+        float away = 1F - ramp(time, b.title + 20, b.title + 80);
+        if (away <= 0.01F) return;
+        for (int i = 0; i < HORIZON; i++) {
+            float up = ramp(time, b.domain + i * 3, b.domain + i * 3 + 14);
+            float flick = 0.85F + 0.15F * Mth.sin(time * 0.3F + i);
+            IgnisFx.drawPillar(horizon(c, i), 70 * up, 2.4 + 1.2 * ((i * 5) % 3), up * flick * away, 0, time + i * 9, ps, buffers, cam);
+        }
+        // rings across the realm
+        IgnisFx.drawShockwave(new Vec3(c.anchor.x, c.anchor.y, c.anchor.z), time - b.domain, 60, 60, 0, ps, buffers, cam);
+        for (int i = 0; i < 3; i++) IgnisFx.drawShockwave(c.anchor, time - (b.awe + i * 14), 70 + 10 * i, 56, 0, ps, buffers, cam);
+        if (ignis == null) return;
+        Vec3 head = IgnisStage.headOr(ignis), heart = IgnisStage.heartOr(ignis);
+        Vec3 f = IgnisFx.facing(ignis, c);
+        Vec3 side = new Vec3(-f.z, 0, f.x);
+        float wheel = ramp(time, b.king + 20, b.awe + 10) * away;
+        if (wheel <= 0.01F) return;
+        VertexConsumer vc = buffers.getBuffer(CineRenderTypes.glow());
+        Vec3 ctr = head.add(0, 0.5, 0).subtract(f.scale(1.6));
+        double spin = time * 0.012;
+        for (int ring = 0; ring < 3; ring++) {
+            double rad = 2.6 + 1.7 * ring + 0.25 * Mth.sin(time * 0.1F + ring);
+            int seg = 72, dash = ring == 1 ? 3 : 1;
+            float aa = wheel * (ring == 0 ? 0.95F : 0.6F);
+            int col = IgnisFx.color(aa, 0, 0.7F - 0.2F * ring);
+            for (int j = 0; j < seg; j++) {
+                if (ring == 1 && j % dash == 2) continue;
+                double a0 = Math.PI * 2 * j / seg + spin * (ring == 1 ? -1.7 : 1), a1 = Math.PI * 2 * (j + 1) / seg + spin * (ring == 1 ? -1.7 : 1);
+                Vec3 p0 = ctr.add(side.scale(Math.cos(a0) * rad)).add(0, Math.sin(a0) * rad, 0), p1 = ctr.add(side.scale(Math.cos(a1) * rad)).add(0, Math.sin(a1) * rad, 0);
+                Draw.strip(vc, ps, cam, p0, p1, ring == 0 ? 0.28 : 0.16, col, col);
+            }
+        }
+        // spokes, turning, and a sun-ray fan behind him
+        for (int j = 0; j < 16; j++) {
+            double ang = Math.PI * 2 * j / 16 + spin * 1.4;
+            double r0 = 2.7, r1 = j % 2 == 0 ? 7.4 : 5.2;
+            Vec3 p0 = ctr.add(side.scale(Math.cos(ang) * r0)).add(0, Math.sin(ang) * r0, 0), p1 = ctr.add(side.scale(Math.cos(ang) * r1)).add(0, Math.sin(ang) * r1, 0);
+            Draw.strip(vc, ps, cam, p0, p1, 0.2, IgnisFx.color(wheel * 0.7F, 0, 0.8F), IgnisFx.color(0, 0, 0));
+        }
+        float rays = ramp(time, b.awe - 10, b.awe + 8) * away;
+        for (int j = 0; j < 14; j++) {
+            double ang = Math.PI * 2 * j / 14 + time * 0.004;
+            Vec3 d = new Vec3(Math.cos(ang), 0.15 + 0.5 * ((j * 3) % 5) / 4.0, Math.sin(ang)).normalize();
+            Draw.strip(vc, ps, cam, heart, heart.add(d.scale(26 + (j % 3) * 8)), 0.9, IgnisFx.color(rays * 0.5F, 0, 1F), IgnisFx.color(0, 0, 0));
+        }
+        buffers.endBatch(CineRenderTypes.glow());
     }
 
     @Override
@@ -402,6 +560,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         float k = ramp(time, b.dark, b.dark + 26) * (1F - 0.35F * ramp(time, b.veins, b.vortex)) * (1F - 0.75F * ramp(time, b.ignite, b.ignite + 24))
                 * (1F - ramp(time, b.title, b.end));
         float warm = ramp(time, b.ignite - 2, b.ignite + 10);
+        k *= 1F + 0.0F;
         return new Fog(k, 24 + 26 * warm, Mth.lerp(warm, 0.06F, 0.30F), Mth.lerp(warm, 0.012F, 0.09F), 0.0F);
     }
 

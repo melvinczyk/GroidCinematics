@@ -49,7 +49,10 @@
   "voice.ignis.intro_age": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_age"}]},
   "voice.ignis.intro_ashes": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_ashes"}]},
   "voice.ignis.intro_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_burn"}]},
+  "voice.ignis.intro_domain": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_domain"}]},
   "voice.ignis.intro_feed": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_feed"}]},
+  "voice.ignis.intro_king": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_king"}]},
+  "voice.ignis.intro_return": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_return"}]},
   "voice.ignis.intro_rise": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_rise"}]},
   "voice.ignis.soul_behold": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_behold"}]},
   "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]}

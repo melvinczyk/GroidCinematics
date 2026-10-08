@@ -48,6 +48,9 @@ LINES = {
         'intro_ashes': 'Who dares stir the ashes of the fallen?',
         'intro_age': 'For an age, I have burned within these walls. And still... the flame hungers.',
         'intro_feed': 'Then let it feed... on you.',
+        'intro_king': "I am Ignis. King of the Nether. Ten thousand years, I lay in another man's chains.",
+        'intro_domain': 'Every flame in this realm... burns by my leave.',
+        'intro_return': 'Hear it, Nether. Your king has come home.',
         'intro_rise': 'Rise, challenger.',
         'intro_burn': 'Burn... with me!',
         # Soulfire (two thirds health)
