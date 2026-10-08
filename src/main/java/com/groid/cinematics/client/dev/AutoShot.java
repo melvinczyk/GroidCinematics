@@ -190,7 +190,7 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("scylla")) {
+        if (MODE.startsWith("scylla")) {
             com.groid.cinematics.cataclysm.scylla.client.ScyllaShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");

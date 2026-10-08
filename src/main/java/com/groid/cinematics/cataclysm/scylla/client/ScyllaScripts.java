@@ -22,6 +22,7 @@ public final class ScyllaScripts {
         ClientScenes.register(ScyllaBeats.TIDE, () -> new ScyllaPhaseScript(false));
         ClientScenes.register(ScyllaBeats.DEEP, () -> new ScyllaPhaseScript(true));
         ClientScenes.register(ScyllaBeats.DEATH, ScyllaDeathScript::new);
+        ClientScenes.register(ScyllaBeats.LAB, ScyllaLabScript::new);
     }
 
     /** What every Scylla scene tracks and does the same way. */
