@@ -8,7 +8,7 @@ pack release.
 
 Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
 bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
-story-critical ones. Done: **Ignis**, **Helvar**, **Scylla**, **The Harbinger** (boot only), **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
+story-critical ones. Done: **Ignis**, **Helvar**, **Scylla**, **The Harbinger** (boot only), **Netherite Monstrosity** (waking only so far), **The Immortal** (wake, stage two, death). Repeat fights always play the full scenes (user's choice), including after
 a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
 
 ## Workflow (every task)
@@ -254,6 +254,18 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - Tests: `-Pautoshot=helvar|helvarintro|helvarfall|helvardeath|helvarscout|helvarvideo` builds a fresh superflat world
   `helvar_flat` (delete `run/saves/helvar_flat` first), kills every entity, places one arena at 2000 31 2000, films;
   `-Pcinedebug` logs his sword bones. `/groidcine helvar intro|fall|death|wait`.
+
+## The Immortal (`eeeab/immortal`, EEEAB's Mobs 0.98.1; entity `eeeabsmobs:immortal`)
+- Optional mod (`EeeabCompat`, mods.toml `eeeabsmobs` non-mandatory; jar in `libs/eeeabsmobs-0.98.1.jar`). Sleeps until right-clicked (SPAWN
+  animation, 100 ticks); `ImmortalDirector` triggers on an animation starting (`getAnimation()` + `getAnimationTick() <= 3`): SPAWN = **the Ward
+  Wakes**, SWITCH_STAGE = **the Land Held**, DIE = **the Land Taken**. Wake/stage hold the animation at tick 0 (NoAI, unhurt) until `release`;
+  a re-formed Immortal wakes by right-click and plays it again.
+- Wake (`ImmortalBeats.Wake`, wordless): Builder rune circle draws itself (gold), one drum and the ranks (Ghost spectres of its skeleton types, alpha
+  ~9: they overlap into white above that) stand up out of the floor, THE LAND SHALL NOT BE TAKEN in alt-alphabet glyphs resolving, core lights,
+  circle spins up jade, its own wake + roar, title THE IMMORTAL / Ward of the Overworld. Particle sprites: `generic_N` only (`end_rod`/`cloud` are missing
+  in the atlas -> magenta; `flame` ignores tint).
+- Test: `-Pautoshot=immortal` (stone floor at 2000 100 2000), `/groidcine immortal wake|stage|death`. Config `immortal`. Another Claude session may
+  `pkill -f runClient`: check `pgrep -fl runClient` before starting a dev client.
 
 ## Maledictus (`cataclysm/maledictus`)
 - Lore: a Builder spirit Helvar sealed in the Frosted Prison; remembers only him; his own name scratched out of every tablet. The
