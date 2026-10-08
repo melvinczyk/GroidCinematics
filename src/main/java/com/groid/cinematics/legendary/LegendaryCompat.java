@@ -1,15 +1,39 @@
 package com.groid.cinematics.legendary;
 
+import com.groid.cinematics.client.ClientScenes;
+import com.groid.cinematics.client.CullingCompat;
 import com.groid.cinematics.command.CineCommand;
+import com.groid.cinematics.legendary.obliterator.ObliteratorBeats;
+import com.groid.cinematics.legendary.obliterator.client.ObliteratorDeathScript;
+import com.groid.cinematics.legendary.obliterator.client.ObliteratorPhaseScript;
+import com.groid.cinematics.legendary.obliterator.client.ObliteratorWakeScript;
+import net.minecraft.resources.ResourceLocation;
 import com.groid.cinematics.legendary.obliterator.ObliteratorCommands;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Legendary Monsters (only loaded with it installed). So far: the Obliterator, tyrant of the End's sea of nothing. */
 public final class LegendaryCompat {
     private LegendaryCompat() {}
 
     public static void init(IEventBus modBus) {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.obliterator.ObliteratorDirector.class);
         if (System.getProperty("groidcine.debug") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ObliteratorCommands.class);
         CineCommand.branch(ObliteratorCommands::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
+    }
+
+    private static void client(IEventBus modBus) {
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            ClientScenes.register(ObliteratorBeats.WAKE, () -> new ObliteratorWakeScript(true));
+            ClientScenes.register(ObliteratorBeats.WAKE_SHORT, () -> new ObliteratorWakeScript(false));
+            ClientScenes.register(ObliteratorBeats.PHASE2, () -> new ObliteratorPhaseScript(true));
+            ClientScenes.register(ObliteratorBeats.PHASE3, () -> new ObliteratorPhaseScript(false));
+            ClientScenes.register(ObliteratorBeats.DEATH, ObliteratorDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("legendary_monsters", "the_obliterator"));
+            CullingCompat.protect(new ResourceLocation("legendary_monsters", "annihilation_pursuer"));
+        }));
     }
 }

@@ -113,5 +113,15 @@
   "cine.groidcinematics.scylla.wake_paid": "It sleeps because I paid. Do not make me pay again.",
   "cine.groidcinematics.scylla.wake_rise": "Then let the tide judge you.",
   "cine.groidcinematics.scylla.wake_tide": "The tide told me you were coming.",
-  "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all."
+  "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all.",
+  "cine.groidcinematics.obliterator.name": "THE OBLITERATOR",
+  "cine.groidcinematics.obliterator.doom": "Your Doom Approaches.",
+  "cine.groidcinematics.obliterator.title": "THE OBLITERATOR",
+  "cine.groidcinematics.obliterator.epithet": "Tyrant of the Empty Sea",
+  "cine.groidcinematics.obliterator.p2": "THE WATCH",
+  "cine.groidcinematics.obliterator.p2.sub": "Its hounds are loosed",
+  "cine.groidcinematics.obliterator.p3": "NOTHING",
+  "cine.groidcinematics.obliterator.p3a": ".",
+  "cine.groidcinematics.obliterator.p3b": "'...'",
+  "cine.groidcinematics.obliterator.death": "THE EYE CLOSES"
 }

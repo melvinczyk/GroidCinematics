@@ -2,6 +2,7 @@ package com.groid.cinematics.legendary.obliterator.client;
 
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.client.dev.AutoShot;
+import com.groid.cinematics.legendary.obliterator.ObliteratorBeats;
 
 /** Dev: AutoShot's {@code obliterator*} modes. A black floor at 2000 100 2000 in a flat world. */
 public final class ObliteratorShots {
@@ -13,8 +14,8 @@ public final class ObliteratorShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
-            mc.options.hideGui = true;
+            mc.options.hideGui = !AutoShot.mode().equals("obliterator");
+            if (!AutoShot.mode().equals("obliterator")) AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
             AutoShot.cmd(p, "time set midnight");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 3) + " " + Z);
@@ -31,6 +32,13 @@ public final class ObliteratorShots {
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
             for (int x = X - 40; x <= X + 40; x += 8) {
                 AutoShot.cmd(p, "fill " + x + " " + Y + " " + (Z - 40) + " " + Math.min(x + 7, X + 40) + " " + Y + " " + (Z + 40) + " minecraft:gray_concrete");
+            }
+            // a station's floor: a dais and a ring of pillars, so the scenes have something to stand in
+            AutoShot.cmd(p, "fill " + (X - 8) + " " + Y + " " + (Z - 8) + " " + (X + 8) + " " + Y + " " + (Z + 8) + " minecraft:purpur_block");
+            for (int i = 0; i < 10; i++) {
+                int px = X + (int) Math.round(Math.cos(Math.PI * 2 * i / 10) * 14), pz = Z + (int) Math.round(Math.sin(Math.PI * 2 * i / 10) * 14);
+                AutoShot.cmd(p, "fill " + px + " " + (Y + 1) + " " + pz + " " + px + " " + (Y + 9) + " " + pz + " minecraft:purpur_pillar");
+                AutoShot.cmd(p, "setblock " + px + " " + (Y + 10) + " " + pz + " minecraft:end_rod");
             }
             return true;
         });
@@ -94,5 +102,64 @@ public final class ObliteratorShots {
             }
             return;
         }
+        if (AutoShot.mode().equals("obliteratordeath")) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "summon legendary_monsters:the_obliterator " + X + ".5 " + (Y + 1) + " " + Z + ".5 {Rotation:[0f,0f]}");
+                AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 14) + ".5 180 5");
+                AutoShot.cmd(p, "gamemode creative");
+                return true;
+            });
+            AutoShot.wait(60);
+            ObliteratorBeats.Death de = new ObliteratorBeats.Death();
+            AutoShot.shots(ObliteratorBeats.DEATH, 4, 10, 44, de.eye + 6, de.eye + 40, de.drain + 10, de.close + 8, de.black - 4, de.title + 6, de.title + 40, de.end - 6);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groidcine obliterator death");
+                return true;
+            });
+            AutoShot.waitScene(ObliteratorBeats.DEATH);
+            AutoShot.wait(60);
+            return;
+        }
+        // the scenes, in order: the machine and the crystal (the real summon), then its forms and its end, by command
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 7) + ".5 180 5");
+            AutoShot.cmd(p, "gamemode creative");
+            return true;
+        });
+        AutoShot.wait(40);
+        ObliteratorBeats.Wake w = new ObliteratorBeats.Wake(true);
+        AutoShot.shots(ObliteratorBeats.WAKE, 4, 6, w.eye + 30, w.eye + 70, w.hounds + 10, w.hounds + 40, w.door - 6, w.door + 12, w.spawn + 6, w.spawn + 40, w.build + 4, w.build + 24,
+                w.build + 44, w.stand + 4, w.stand + 30, w.doom + 8, w.doom + 30, w.title + 10, w.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator wake");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.WAKE);
+        AutoShot.wait(60);
+        ObliteratorBeats.Phase2 p2 = new ObliteratorBeats.Phase2();
+        AutoShot.shots(ObliteratorBeats.PHASE2, 4, 4, p2.portals + 14, p2.hounds + 8, 44, p2.title + 6, p2.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator p2");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.PHASE2);
+        AutoShot.wait(60);
+        ObliteratorBeats.Phase3 p3 = new ObliteratorBeats.Phase3();
+        AutoShot.shots(ObliteratorBeats.PHASE3, 4, 4, p3.dark + 24, 52, p3.title - 6, p3.ring + 8, p3.ring + 24, p3.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator p3");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.PHASE3);
+        AutoShot.wait(60);
+        ObliteratorBeats.Death de = new ObliteratorBeats.Death();
+        AutoShot.shots(ObliteratorBeats.DEATH, 4, 10, 44, de.eye + 6, de.eye + 40, de.drain + 10, de.close + 8, de.black - 4, de.title + 6, de.title + 40, de.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine obliterator death");
+            return true;
+        });
+        AutoShot.waitScene(ObliteratorBeats.DEATH);
+        AutoShot.wait(60);
+        GroidCinematics.LOG.info("[autoshot] obliterator filmed");
     }
 }

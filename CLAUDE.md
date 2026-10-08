@@ -286,6 +286,30 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - Test: `-Pautoshot=maledictus` builds the Frosted Prison where you stand (`/groidcine maledictus prison`: place structure, find its
   tombstone, stand in front, light it), films the Rising, then kills him for the death. `/groidcine maledictus rise|death` too.
 
+## The Obliterator (`legendary/obliterator`, Legendary Monsters mod, `legendary_monsters`)
+- Lore: the End's tyrant in a sea of nothing, jailed by the Dragon; the Space Station's Teleport Machine opens a door to it (Eye Crystal).
+  It is an **eye first**: its spawn animation (8 s) is a lone eye drifting out of the dark and a body built round it; its death
+  animation (5 s) breaks the body and leaves the eye floating over the wreck. Its hounds are the Annihilation Pursuers. **Wordless**
+  but for its mod's own lines ("Your Doom Approaches.", "." and "'...'" in phase 3). Green (its annihilation flame), not purple.
+- Entity: `TheObliteratorEntity` (vanilla `AnimationState`s driven by `attackState`: 1 spawn 160 t, 2 phase 2 81 t, 48 phase 3 132 t,
+  53 ultimate, 60 death 102 t = its removal at `deathTime` 102). **Its health is its own `totalDamageTaken`** (a `/kill` or
+  `setHealth` does nothing): kill with `addDamage(1e9F, src)`. Machine: `TeleportMachineBlockEntity.active/activeTicks` (summons at 70).
+- Scenes (`ObliteratorBeats`, `ObliteratorDirector`, no voice bank): **The Door** (Eye Crystal; the machine's `activeTicks` held at 60
+  through our dark, a great eye opening in the sky, 9 hounds on the rim, the beam; then the real summon, held NoAI/unhurt through its own
+  spawn animation, turned to the summoner; "Your Doom Approaches."; title), **The Watch** (state 2: portals and hounds round the arena),
+  **Nothing** (state 48: the arena's light taken, its two silent lines, a ring of power), **The Eye Closes** (death: `deathTime` held at
+  100 so the wreck and its eye lie there; the dark takes the screen and it is removed in it). Phases are not held (the goals set the
+  phase flags themselves). A boss that joins in state 1 any other way gets the Door from its spawn (`WAKE_SHORT`).
+- Client: `ObliteratorFx` (the sky eye, portals, beam, hounds as `Ghost` light, all hand-drawn, no Cataclysm dependency), `ObliteratorWakeScript`,
+  `ObliteratorPhaseScript` (both forms), `ObliteratorDeathScript`. Config `obliterator`.
+- Test: `-Pautoshot=obliterator` (full: Door by the real machine, then `p2`, `p3`, `death`; a purpur dais and pillars at 2000 100 2000; the
+  player is creative: in survival the real boss kills them and later scenes never reach them), `obliteratordeath` (death only),
+  `obliteratorlook|obliteratoranims` (model, its own animations), `/groidcine obliterator wake|p2|p3|death|state <n>|clear`;
+  `-Pcinedebug` logs its state/clocks every 4 ticks.
+- **Blockbench preview** (Blockbench with the MCP plugin on :3000): `python3 tools/bb_obliterator.py sheet out.png spawn:2 p2:1.5 death:4`
+  decompiles its Java model/animations from the jar (ForgeFlower from the Gradle cache) into Blockbench and renders poses.
+- Not yet: the Pursuer's own scenes; the Dragon's death and the Obliterator's watch (bible II.5.5, II.8).
+
 ## Voice
 - **Clone** (Helvar): `tools/.cache/venv/Scripts/python tools/gen_voice.py helvar [line] [--redo a,b] [--more a,b] [--build]
   [--lang]`. Takes on **Modal** by default (`tools/voice_modal.py`, Papon's app and model volume, profile melvinczyk: one
@@ -313,7 +337,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # Windows: "/c/Program Files/
 python tools/make_preview.py helvar_intro out.mp4   # frames from -Pautoshot=helvarvideo + the logged voice cues
 ```
 `run/options.txt`: muted, no pause on focus loss. Config `groidcinematics-common.toml`: `enabled`, `range`, `ignis`,
-`helvar`. Never `compileJava` while a dev client is starting. Kill only the dev client's java by PID (other java may be the
+`helvar`. `libs/` is a real directory (worktrees symlink it; never commit the symlink). In zsh `rm -f glob*` with no match aborts a `&&` chain: use `find ... -delete`. Never `compileJava` while a dev client is starting. Kill only the dev client's java by PID (other java may be the
 user's). Textures: `python tools/gen_fx.py`.
 
 ## Rules
