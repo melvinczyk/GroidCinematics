@@ -30,6 +30,9 @@ final class CataclysmClient {
             ClientScenes.register(IgnisBeats.DEATH, IgnisDeathScript::new);
             ClientScenes.register(com.groid.cinematics.cataclysm.monstrosity.MonstrosityBeats.CHARTER,
                     com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityCharterScript::new);
+            ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(false));
+            ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT_SHORT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(true));
+            CullingCompat.protect(new ResourceLocation("cataclysm", "the_harbinger"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));

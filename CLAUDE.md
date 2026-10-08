@@ -8,7 +8,7 @@ pack release.
 
 Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
 bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
-story-critical ones. Done: **Ignis**, **Helvar**, **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
+story-critical ones. Done: **Ignis**, **Helvar**, **The Harbinger** (boot only), **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
 a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
 
 ## Workflow (every task)
@@ -177,6 +177,24 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - Cataclysm's spawner/egg/command/dispenser spawn it already awake (`finalizeSpawn` sets `isAwaken`, attack state stays 0), so it
   never enters AWAKE on its own: `MonstrosityDirector` watches fresh joins (`FRESH`, 100 ticks), forces AWAKE and starts the Charter.
 - Not yet: its berserk (PHASE) and death scenes.
+
+## The Harbinger (`cataclysm/harbinger`)
+- Lore: the Builders' prototype mechanical Wither, left in their factory (Harbinger Log: PROTOTYPE 01, PATTERN: WITHER, STABILITY 3%,
+  INSTRUCTION: HOLD, never answered). It is dormant (`isAct` false, `deactivateProgress` held at 40) until a Nether Star is used on it;
+  Cataclysm then spends the star, sets `isAct`, fixes its home, heals it and runs a 40-tick power-up.
+- **Boot** (`HarbingerBeats.Boot`, `HarbingerDirector`, `HarbingerBootScript`): the director cancels the star interaction (HIGH priority),
+  spends the star itself, holds the machine (NoAI, unhurt, still asleep) and plays the scene; at the `power` beat it does Cataclysm's
+  activation by hand. The trigger is the star, not the spawn, so it works for any Harbinger however made (egg, structure, the Entity
+  Respawner's bare re-formed one); something else waking one plays a short Boot (`BOOT_SHORT`) from the power-up. Beats: dormant, star
+  floats from your hand to its chest (the item, rendered), clang, console log (HUD, amber), **scan: the camera goes inside its head**
+  (its three heads track you via the Wither's `setAlternativeTarget`), lasers and a sweeping scan plane, reticle, readouts in the vanilla
+  enchanting-table font (`minecraft:alt`), THREAT, ANNIHILATE, then its old instruction HOLD fights the new one: runic gibberish, tearing,
+  chromatic split, HOLD flashing through; out again: steam from every vent (vanilla CLOUD/POOF particles), sparks, alarm, then it stands
+  with Cataclysm's own EM pulse rings; title THE HARBINGER / Forgotten Calamity.
+- Voice: a robotic `say` voice (Zarvox) in `sounds/voice/harbinger` (`gen_voice.py harbinger`): scan, threat, annihilate, glitch.
+- Test: `-Pautoshot=harbinger` (a floor at 2000 200 2000; the machine is 1.6 x 3.75), `/groidcine harbinger boot|death`. Config `harbinger`.
+  Beware leftover dying Harbingers in the test world (`nearest` skips the dead).
+- Not yet: its death scene.
 
 ## Helvar (`bfb/helvar`)
 - **The Ledger** (`HelvarBeats.Intro`): seated on his throne (BFB `intro_animation` held at 0) he harvests a farmer's soul

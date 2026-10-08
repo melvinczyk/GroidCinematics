@@ -1,4 +1,8 @@
 {
+  "voice.harbinger.annihilate": {"sounds": [{"name": "groidcinematics:voice/harbinger/annihilate"}]},
+  "voice.harbinger.glitch": {"sounds": [{"name": "groidcinematics:voice/harbinger/glitch"}]},
+  "voice.harbinger.scan": {"sounds": [{"name": "groidcinematics:voice/harbinger/scan"}]},
+  "voice.harbinger.threat": {"sounds": [{"name": "groidcinematics:voice/harbinger/threat"}]},
   "voice.helvar.another": {"sounds": [{"name": "groidcinematics:voice/helvar/another"}]},
   "voice.helvar.az_rise": {"sounds": [{"name": "groidcinematics:voice/helvar/az_rise"}]},
   "voice.helvar.azazel": {"sounds": [{"name": "groidcinematics:voice/helvar/azazel"}]},

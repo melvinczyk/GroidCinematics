@@ -66,6 +66,14 @@ LINES = {
         'death_quiet': 'A kingdom. A crown. A name. Ten thousand years... and all of it, ash.',
         'death_thanks': 'Visit the potato... and show him a good time.',
     },
+    # The Harbinger (lore bible, Harbinger Log: PROTOTYPE 01, PATTERN: WITHER, STABILITY 3%, INSTRUCTION: HOLD): the Builders' unstable
+    # copy of the Wither. A machine's flat voice that comes apart when its two instructions fight.
+    'harbinger': {
+        'scan': 'Scanning.',
+        'threat': 'Threat detected.',
+        'annihilate': 'Annihilate.',
+        'glitch': 'Annihilate. An, an, annihilate. Hold. Annihilate, hold, annihilate, hold hold.',
+    },
     # Helvar, the Underworld Knight (lore: lore/GROID_LORE_BIBLE.md in the pack, PART III: "a clerk with a sword"). Grave,
     # formal, never raises his voice; the dead are "kept", the living "not yet entered", the Grown "the gardeners", Azazel
     # "my teacher". Every sentence a statement of fact.
@@ -108,6 +116,7 @@ LINES = {
 VOICES = {
     # clone: the reference recording (~/Desktop/ignis.mp3, kept in tools/.cache/voice/ignis/ref/): a huge hall, more chest
     'ignis': dict(engine='clone', lufs=-9.5, tail=0.02, ceiling=0.68, pitch=-2.0, sub=0.2, drive=1.6, room=(2.8, 0.2), air=0.0),
+    'harbinger': dict(say='Zarvox', rate=215, pitch=-3.0, sub=0.3, drive=2.4, room=(0.7, 0.16), air=0.12),
     # clone: his own recordings already carry his armour and his hall; a touch more of the hall, a little more chest
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
 }

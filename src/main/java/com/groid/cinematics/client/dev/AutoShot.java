@@ -143,6 +143,15 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.equals("harbinger")) {
+            com.groid.cinematics.cataclysm.harbinger.client.HarbingerShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("monstrosity")) {
             com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityShots.plan();
             step((mc, p) -> {
