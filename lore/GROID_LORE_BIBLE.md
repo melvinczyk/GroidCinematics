@@ -190,13 +190,22 @@ gods. He **split himself** to rule more effectively:
 - **The Divine Chariot:** his mind, moved into the Nether (the Nether Mansion ✔). A farce of his true power.
 - **The True Azazel:** his body, slumbering in the **underground Overworld Maze** ✔ (Y -45 to -10), worshipped by
   the **Underzealots** ✔, *"mole-like cultists in service to a dark entity."*
+- **One being, not a servant and a master** (user, 2026-10-08): the Chariot *is* Azazel, his mind; the True Azazel is
+  his body and mind together in the Overworld. Nothing in the Chariot calls anyone "my lord".
+
+**Why:** he saw the power the Grown hold at the root of the world, and that they only tend it. He wanted their height,
+so he took it: the world's power condensed into gems (the sun, the moon, the elements; the Titans' and great beings'
+own blood, cut into stone) and into the materials that reforge gear (every piece of gear broken down gives his power
+back as dust and shards, common to Ancient). That is Apotheosis.
 
 **His work:**
 - **The Cult** ✔: Manipulators, Gehinnom Guards, Gilded Golems, Believers, Preachers, villager conversion. The Head
   Altar, the Pipes and the Believer Houses are the pilgrim's road down.
 - **The Chaos Spawner:** once an ordinary Builder spawner for gathering resources. Azazel cursed it so the Builders'
   resources would crumble.
-- **Helvar:** his willing student.
+- **The Builders:** he gave them the power to chain gods, and they built him a cult.
+- **Helvar:** his pawn. Azazel gave him the craft of stealing and sealing souls so he would hold the Nether; Helvar
+  believes he is its true ruler. Azazel has been pulling the strings the whole time (user, 2026-10-08).
 
 He is Papon's Cortés: the god who arrives asking to be let in.
 
@@ -258,7 +267,7 @@ husks, only shells of what they were. Their own mod's text tells their stories �
 | **Wandering Papon / Truck** | The Throne's back door. |
 | **Temple of Duality** ✔ (jungle-only) | The Throne's front door. |
 | **Apotheosis gems** | Azazel's condensed world-power: the leftovers of a war that beat the gods. |
-| **Fallen Gems and Affixes** (planned: 3 new rarity tiers, 30+ gems, unlocked after the Divine Chariot falls) | ✎ The Chariot held the deeper secrets of condensing. Breaking Azazel's mind sets them loose. |
+| **Apotheotic Additions' Artifact, Heirloom, Esoteric rarities; its and Fallen Gems' new gems** (unlocked after the Divine Chariot falls) | The Chariot held the deeper secrets of condensing. When the player breaks Azazel's mind, his knowledge passes into *them* (user, 2026-10-08). |
 | **Simply Swords unique weapons, runic tablets** | Ancient weapons from a lost age of the Builders. |
 | **Summoner Scrolls** | Souls infused into parchment by Helvar. A summon is that soul's echo. Scroll users are his Binders. |
 | **Respawning bosses** | Helvar's craft re-forms them. Twilight bosses regrow. |
@@ -693,6 +702,26 @@ master, he will not stay dead. He never raises his voice. Every sentence is a st
 **Death:** `[The chariot cracks. A light tears out of it and plunges down through the floor, through the Nether, out
 of frame.]` No words. The believers keep kneeling, confused, to nothing. Then `ledger.chariot_dead` (§II.8).
 
+> **AS BUILT (2026-10-08, Groid Cinematics 0.12.0; supersedes the drafts above).** The user scrapped the earlier scenes ("hold out
+> your hands", "my lord"). Typed in a box, many voices, the mask's mouth working; his own clips (`tools/gen_azazel_anims.py`).
+>
+> **The Descent.** Believers kneel down the aisle; the rite lights; something wrapped in six wings comes down a column of light and
+> bursts open. *"Kneel."* (over your shoulder; the congregation drops to its knees) *"They kneel. You stand."* *"The Builders knelt. I
+> gave them the power to chain gods."* (the Titans' gems chained to his wheel) *"The knight knelt. I gave him the Nether. He still
+> thinks it is his."* (Helvar, blue soul-fire, on gold strings; a laugh) *"And you... you wear my work."* (the gems torn out of your
+> gear) *"Kneel. Or give it back."* The wings come down. AZAZEL — The Divine Chariot, his Mind.
+>
+> **The Mask Cracks** (50%): *"You strike at the mind that chained gods." "Then learn what they learned."* **The Mask Falls** (25%,
+> the mask torn off, the face inside the wheel): *"This is only my mind." "My body sleeps beneath your world. And it hears you."*
+>
+> **The Mind Broken** (death). The wings fail pair by pair. *"No... not to you." "I saw what the Grown keep. The gardeners of this world, and their twin
+> serpent gods, Day and Night."* (the roots burn under the floor; two serpents of light coil through them) *"All the power at the
+> root of the world... and they only tend it."* *"So I took it. The sun. The moon. The blood of
+> Titans. I pressed them into stone."* (the gems set one by one) *"Every blade you break gives my power back as dust."* (gear cracks
+> into its rarity materials) *"That is mine—"* His mind breaks and pours into you: WHAT AZAZEL KNEW, Common to Ancient, then
+> BEYOND THE ANCIENT: Artifact, Heirloom, Esoteric; new gems in a ring. An ember of him sinks through the floor: *"Keep it, then.
+> My body will come for it."* THE MIND BROKEN — What he knew is yours.
+
 ### II.5.3 THE TRUE AZAZEL — the underground Maze ✔
 1. `[The Maze's throne room. Underzealots ✔ kneel along the walls, scraping at the stone with their hands, as if
    trying to dig closer.]`
@@ -1002,8 +1031,8 @@ Each slice: build, test locally against the real instance, pack release, then se
 ### III.2.3 Helvar and his Undying
 - **Essence:** fear of ending, turned into a bureaucracy. He doesn't hate life; he simply refuses to let anything leave.
 - **He wants:** to keep everything. Every soul filed, every death undone, every oath held forever on his terms.
-- **He knows:** Azazel is using him. He chose it anyway. He also knows the Grown's cycle is the only thing that truly
-  threatens him.
+- **He believes:** the Nether and its throne are his own; Azazel only taught him. He does not know he is Azazel's pawn
+  (user, 2026-10-08). He knows the Grown's cycle is the only thing that truly threatens him.
 - **Voice:** a clerk with a sword. Very few words, precise, formal, often lists and records. He never raises his voice.
   He never jokes. He refers to the dead as "kept." He refers to the living as "not yet entered."
 - **Motifs:** ledgers, seals, candles that burn blue, keys, closed eyes, rows, files, ink, bones laid in order, drums.
@@ -1015,7 +1044,8 @@ Each slice: build, test locally against the real instance, pack release, then se
 ### III.2.4 Azazel
 - **Essence:** power as something to hold. He taught the world to grasp, and the world never let go.
 - **He wants:** more hands. Every condensed gem, every cult, every student is another hand.
-- **Voice (Chariot):** many voices, commands, imperatives. Hold. Take. Wider. Kneel. Never reasons.
+- **Voice (Chariot):** many voices, commands, imperatives. Kneel. Give it back. Short claims of what he has done, never
+  pleading; only the dying mind explains itself.
 - **Voice (True):** the Cult mod's own speech: archaic, theatrical, wounded pride ("the man who took my head").
 - **Voice (sermons, written by his priests):** borrowed scripture, misquoted. His own armour quotes Psalms ✔. Use
   psalm-like cadence aimed at the wrong god.

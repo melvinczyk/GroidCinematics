@@ -1,7 +1,6 @@
 package com.groid.cinematics.azazel.client;
 
 import com.benji.netherman.entity.AzazelEntity;
-import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.azazel.AzazelBeats;
 import com.groid.cinematics.client.CineCamera;
 import com.groid.cinematics.client.CineFx;
@@ -16,12 +15,13 @@ import com.groid.cinematics.client.fx.Ember;
 import com.groid.cinematics.client.fx.Ghost;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,24 +29,37 @@ import static com.groid.cinematics.azazel.client.AzazelStage.*;
 
 /**
  * <b>The Descent</b>, as {@link AzazelBeats.Descent} lays it out. The Chariot on the server is held and unseen; what the viewers watch
- * is a client-only copy of it ({@link Ghost#actor}), put wherever the scene's clock says and playing the mod's own clips.
+ * is a client-only copy of it, acted with our clips ({@link AzazelAnims}) and put wherever the scene's clock says.
  * <p>
- * The rite in the hall: a ring of gold and ancient debris on the floor that the mod has just burned away. It lights, the roof opens in
- * a column of honey-coloured light and the Chariot comes down it, faceless, wings spread, wheels turning. He asks for your hands, then
- * for them wider, and sees what you carry: every gem in your gear is his work, and it is drawn out of you to him.
+ * His congregation kneels down the aisle. The rite lights, the roof opens, and something wrapped in six wings comes down the light and
+ * bursts open over them. He tells you to kneel; you do not. He tells you who did: the Builders, to whom he gave the power to chain the
+ * Titans (their gems chained to his wheel), and the knight, to whom he gave the Nether (Helvar, a ghost of blue soul-fire, on gold
+ * strings). And you wear his work: the gems in your gear are torn out of you to him. Kneel, or give it back.
  */
 public final class AzazelDescentScript implements CineScript {
-    private static final int TALK_BAR = 0;
     private static final AzazelBeats.Descent B = new AzazelBeats.Descent();
-    /** What he says, typed (lang keys): the mod's rite asks for hands; he knows his work. */
+    private static final float SCALE = 1.15F;
     private static final AzazelTalk.Line[] LINES = {
-            new AzazelTalk.Line("cine.groidcinematics.azazel.hands", B.hands, B.handsEnd - 14, B.handsEnd + 16),
-            new AzazelTalk.Line("cine.groidcinematics.azazel.wider", B.wider, B.widerEnd - 4, B.widerEnd + 30),
-            new AzazelTalk.Line("cine.groidcinematics.azazel.work", B.work, B.workEnd - 10, B.workEnd + 34)};
+            AzazelTalk.voiced("kneel", B.kneel, 30, B.notKneel - 4),
+            AzazelTalk.voiced("not_kneel", B.notKneel, 30, B.builders - 4),
+            AzazelTalk.voiced("builders", B.builders, 30, B.knight - 4),
+            AzazelTalk.voiced("knight", B.knight, 12, B.knight2 - 2),
+            AzazelTalk.voiced("knight2", B.knight2, 30, B.work - 4),
+            AzazelTalk.voiced("work", B.work, 30, B.showcase + 30),
+            AzazelTalk.voiced("give", B.rage, 30, B.title - 4)};
+    /** What he does, clip by clip: when it starts, which clip, and how long the crossfade from the last one takes. */
+    private static final Act[] ACTS = {
+            new Act(0, "cocoon", 0), new Act(B.unfurl, "unfurl", 3), new Act(B.unfurl + 46, "loom", 10), new Act(B.kneel - 6, "tower", 14),
+            new Act(B.notKneel, "mantle", 22), new Act(B.builders + 4, "loom", 24), new Act(B.work, "mantle", 20), new Act(B.showcase, "loom", 24), new Act(B.blow - 12, "rage", 5),
+            new Act(B.blow + 24, "loom", 12), new Act(B.title + 10, "tower", 30)};
 
     private double floorY;
     private boolean ready;
     @Nullable private AzazelEntity actor;
+    @Nullable private Entity knight;
+    @Nullable private Congregation flock;
+
+    record Act(int at, String clip, int fade) {}
 
     // ------------------------------------------------------------------ the set
 
@@ -55,41 +68,53 @@ public final class AzazelDescentScript implements CineScript {
         ready = true;
         floorY = floorY(c);
         Ghost.forget();
-        var e = Ghost.actor("netherman:azazel", "azazel_cine");
-        actor = e instanceof AzazelEntity a ? a : null;
-        if (actor != null) {
-            actor.getEntityData().set(AzazelEntity.IS_AGGRO, true);
-            actor.getEntityData().set(AzazelEntity.ATTACK_STATE, 0);
-        }
+        actor = AzazelStage.actor(0);
+        knight = Ghost.actor("block_factorys_bosses:underworld_knight", "azazel_knight");
+        flock = new Congregation(c, floorY, 4);
     }
 
-    /** The Chariot: where he is, how he is turned, how far down the column. */
-    private record Perf(Vec3 pos, float yaw, float squash, boolean show) {
-        Vec3 chest() {
-            return pos.add(0, 2.3, 0);
-        }
-
-        Vec3 head() {
-            return pos.add(0, 3.5, 0);
-        }
+    /** Where he is: far up the column, coming down, then hovering over the ring. */
+    private Vec3 pos(SceneCtx c, double T) {
+        double down = 1 - outCubic(prog(T, B.column + 40, B.unfurl));
+        double hover = 1.4 + 0.25 * Math.sin(T * 0.08) * prog(T, B.unfurl, B.unfurl + 40);
+        return new Vec3(c.anchor.x, floorY + hover + 13 * down, c.anchor.z);
     }
 
-    private Perf perf(SceneCtx c, double T) {
-        Vec3 base = new Vec3(c.anchor.x, c.anchor.y, c.anchor.z);
-        double down = 1 - outCubic(prog(T, B.descend, B.touch));
-        double y = 28 * down;
-        float squash = 1F;
-        if (T >= B.touch && T < B.touch + 14) {
-            double k = prog(T, B.touch, B.touch + 14);
-            squash = 1F - 0.1F * (float) Math.sin(Math.PI * k) * (float) (1 - k * 0.4);
+    private Vec3 face(SceneCtx c, double T) {
+        return AzazelStage.face(pos(c, T), SCALE);
+    }
+
+    static AzazelAnims.Frame perform(Act[] acts, float T) {
+        int i = 0;
+        while (i + 1 < acts.length && acts[i + 1].at <= T) i++;
+        Act a = acts[i];
+        float since = (T - a.at) / 20F;
+        if (i > 0 && a.fade > 0 && T - a.at < a.fade) {
+            Act p = acts[i - 1];
+            return AzazelAnims.Frame.of(p.clip, (T - p.at) / 20F).mix(a.clip, since, (T - a.at) / a.fade);
         }
-        // hovering once down; lifting a little at the end
-        double hover = T >= B.touch ? 0.1 * Math.sin(T * 0.11) * (1 - prog(T, B.title, B.release)) : 0;
-        float yaw = c.yaw;
-        return new Perf(base.add(0, y + hover, 0), yaw, squash, T >= B.descend - 4);
+        return AzazelAnims.Frame.of(a.clip, since);
+    }
+
+    private AzazelAnims.Frame frame(float T) {
+        AzazelAnims.Frame f = perform(ACTS, T);
+        // "...you do not kneel": the mask tilts, slowly, as a bird's head does at something it does not understand
+        float tilt = (float) (smooth(prog(T, B.notKneel + 4, B.notKneel + 40)) * (1 - smooth(prog(T, B.builders, B.builders + 30))));
+        f.turn("mask", 0, 0, 24 * tilt);
+        // the knight: he looks down at his puppet
+        float down = (float) (smooth(prog(T, B.knight, B.knight + 20)) * (1 - smooth(prog(T, B.work - 10, B.work + 10))));
+        f.turn("main", 9 * down, 0, 0);
+        f.mouth(AzazelTalk.mouth(LINES, T));
+        return f;
     }
 
     // ------------------------------------------------------------------ the camera
+
+    @Override
+    public boolean showSelf(SceneCtx c) {
+        int t = c.t();
+        return t >= B.kneel - 6 && t < B.notKneel;
+    }
 
     @Override
     public @Nullable Shot shot(SceneCtx c) {
@@ -97,53 +122,99 @@ public final class AzazelDescentScript implements CineScript {
         // the camera marker is interpolated a tick behind the clock: shoot for the next tick
         int t = c.t() + 1;
         double T = t;
-        Perf pf = perf(c, T);
-        Vec3 head = pf.head(), chest = pf.chest();
-        // The Lair's nave is an aisle eight wide between galleries and a wall: shots keep to its middle, and the camera's own
-        // wall-avoidance does the rest (only the crane over the ring is placed free).
-        if (t < B.ring) {
-            // low on the floor, creeping in on the ring as it draws itself
-            double k = smooth(prog(T, 0, B.ring));
-            return new Shot(P(c, 11 - 3.5 * k, 1.5 - 1.0 * k, 0.4 + 0.2 * k), P(c, 0, 0, 0.3), 62 - 8 * (float) k, (float) (-4 + 4 * k), t == 0);
+        Vec3 face = face(c, T);
+        if (t < B.rite) {
+            // low along the floor between the kneeling rows, towards the empty rite
+            double k = smooth(prog(T, 0, B.rite));
+            return new Shot(P(c, 14.5 - 6.5 * k, 0.0, 2.3 - 0.4 * k), P(c, 0, 0, 0.6), 62 - 6 * (float) k, (float) (1.5 - 1.5 * k), t == 0);
         }
         if (t < B.column) {
-            // rising off the floor over the lit ring, looking down into it
-            double k = smooth(prog(T, B.ring, B.column));
-            return new Shot(P(c, 8.5 - 2.0 * k, 1.5 + 2.5 * k, 0.6 + 6.0 * k), P(c, 0, 0, 0.2 + 1.5 * k), 66 - 8 * (float) k, (float) (3 - 6 * k * k), t == B.ring).asFree();
+            // rising over the ring as it lights, looking down into it
+            double k = smooth(prog(T, B.rite, B.column));
+            return new Shot(P(c, 5.0 - 1.5 * k, 1.2, 1.2 + 6.5 * k), P(c, 0, 0, 0.2), 64 - 8 * (float) k, (float) (2 - 4 * k), t == B.rite).asFree();
         }
         if (t < B.descend) {
-            // back along the aisle, the whole column: the roof opens, ash falls
+            // flat on the floor at the ring's edge, looking straight up the column at what is coming down it
             double k = smooth(prog(T, B.column, B.descend));
-            return new Shot(P(c, 17 - 3 * k, 0.5, 1.3 + 0.8 * k), P(c, 0, 0, 9 + 9 * k), 74 - 8 * (float) k, (float) (1.5 * k), t == B.column);
+            Vec3 at = pos(c, T).add(0, 3.2, 0);
+            return new Shot(P(c, 4.2 - 0.6 * k, 0.6, 0.35), at, 82 - 6 * (float) k, (float) (2 * Math.sin(T * 0.03)), t == B.column).asFree();
         }
-        if (t < B.touch) {
-            // low under him, looking up as he comes down; the tilt follows him to the floor
-            double k = prog(T, B.descend, B.touch);
-            return new Shot(P(c, 14.5 - 3 * smooth(k), 1.5, 0.5 + 0.6 * k), pf.pos.add(0, 3.2, 0), 78 - 14 * (float) smooth(k), (float) (-3 * (1 - k)), t == B.descend);
+        if (t < B.unfurl) {
+            // wide from behind the congregation, the wrapped thing settling over the ring above their bowed heads
+            double k = smooth(prog(T, B.descend, B.unfurl));
+            return new Shot(P(c, 14 - 2.5 * k, -0.6, 1.3 + 0.3 * k), face.add(0, -0.4, 0), 64 - 6 * (float) k, 0, t == B.descend);
         }
-        if (t < B.mask) {
-            // he lands: pulling back as the ring of gold goes out
-            double k = prog(T, B.touch, B.mask);
-            return new Shot(P(c, 11 + 4 * smooth(k), 2.0 + 1.5 * k, 1.2 + 2.0 * k), chest, 70 - 6 * (float) k, (float) (2 * k), t == B.touch);
+        if (t < B.kneel - 6) {
+            // under him as the wings burst: low and close, then thrown back with the blast
+            double k = prog(T, B.unfurl, B.kneel - 6);
+            double back = outCubic(prog(T, B.unfurl + 12, B.unfurl + 40));
+            return new Shot(P(c, 6.0 + 6.0 * back, 1.4 - 0.6 * back, 2.2 + 0.6 * back), face.add(0, 0.2, 0), 84 - 6 * (float) k, (float) (-4 * (1 - back)), t == B.unfurl);
         }
-        if (t < B.hands) {
-            // in on the mask, faceless, burning
-            double k = smooth(prog(T, B.mask, B.hands));
-            return new Shot(P(c, 8.6 - 3.4 * k, 1.2 - 0.6 * k, 3.4 + 0.2 * k), head.add(0, 0.1, 0), 54 - 12 * (float) k, (float) (-1.5 * k), t == B.mask);
+        int reverse = B.kneel + 26;
+        if (t < reverse) {
+            // over your shoulder: you, small, and him filling the hall
+            double k = smooth(prog(T, B.kneel - 6, reverse));
+            Vec3 you = you(c);
+            Vec3 eye = you.add(c.front.scale(2.1 - 0.4 * k)).add(c.right.scale(0.85)).add(0, 1.95, 0);
+            return new Shot(eye, face.add(0, 0.6 - 0.4 * k, 0), 72 - 6 * (float) k, 0, t == B.kneel - 6);
+        }
+        if (t < B.notKneel) {
+            // his side: high behind his wing, looking down the hall at them going to their knees, and you, still standing
+            double k = smooth(prog(T, reverse, B.notKneel));
+            Vec3 you = you(c);
+            Vec3 eye = P(c, -3.0 - 1.0 * k, 2.6, face.y - c.anchor.y + 3.2 + 0.6 * k);
+            return new Shot(eye, you.add(c.front.scale(-4)).add(0, 0.5, 0), 58 - 4 * (float) k, (float) (-2 + k), t == reverse).asFree();
+        }
+        if (t < B.builders) {
+            // he leans down over you: in on the mask, from below, closer as it tilts
+            // ...and a stare that bends the room: pulling back while closing in on the mask (the dolly zoom)
+            double k = smooth(prog(T, B.notKneel, B.builders));
+            double dist = 10 + 6 * k;
+            return new Shot(P(c, dist, 0.4, face.y - c.anchor.y - 1.0), face, (float) (2 * Math.toDegrees(Math.atan(4.2 / dist))), (float) (-1.5 * k), t == B.notKneel);
+        }
+        if (t < B.knight) {
+            // the Titans' gems round him, chained: wide and low, arcing across the aisle
+            double k = smooth(prog(T, B.builders, B.knight));
+            return new Shot(polar(c, 12.5 - 1.5 * k, -16 + 32 * k, 1.0 + 0.6 * k), face.add(0, 0.8, 0), 72 - 4 * (float) k, (float) (1.5 - 3 * k), t == B.builders);
+        }
+        int half = B.knight2;
+        if (t < half) {
+            // behind the kneeling knight, looking up the gold strings to the hand that holds them
+            double k = smooth(prog(T, B.knight, half));
+            return new Shot(P(c, 10.5 - 1.0 * k, 3.8, 1.8 + 0.4 * k), face.add(c.right.scale(1.0)).add(0, -1.0, 0), 64 - 6 * (float) k, (float) (-1.5 * k), t == B.knight);
         }
         if (t < B.work) {
-            // yours: where you stand, looking up at him as he asks (your hands come up from the foot of the frame)
-            double k = smooth(prog(T, B.hands, B.work));
-            return new Shot(P(c, 11.5 - 2.4 * k, 0.4, 1.75 - 0.15 * k), head.add(0, -0.5 + 0.35 * k, 0), 66 - 8 * (float) k, (float) (0.8 * Math.sin(k * 5)), t == B.hands);
+            // beside the knight's bowed head as the strings lift it: he believes the throne is his
+            double k = smooth(prog(T, half, B.work));
+            Vec3 head = knightAt(c).add(0, 2.0, 0);
+            return new Shot(head.add(c.front.scale(4.2 - 0.5 * k)).add(c.right.scale(1.6)).add(0, 0.3 + 0.3 * k, 0), head.add(0, 0.3 + 0.5 * k, 0), 52 - 4 * (float) k, (float) (2 * k), t == half);
+        }
+        int pov = B.work + 46;
+        if (t < pov) {
+            // yours: looking up at him as what you carry is torn out of you
+            double k = smooth(prog(T, B.work, pov));
+            Vec3 eye = you(c).add(0, 1.62, 0);
+            return new Shot(eye, face.add(0, -0.3 + 0.3 * k, 0), 70 - 6 * (float) k, (float) (Math.sin(T * 0.5) * 0.6 * (1 - k)), t == B.work);
+        }
+        if (t < B.showcase) {
+            // in at the wheel as your gems reach him
+            double k = smooth(prog(T, pov, B.showcase));
+            return new Shot(P(c, 7.2 - 0.8 * k, -1.4 + 0.6 * k, face.y - c.anchor.y + 0.1), face, 60 - 6 * (float) k, (float) (1.5 * k), t == pov);
+        }
+        if (t < B.rage) {
+            // the showcase: round him slowly with your gems, every one of them his, turning about him
+            double k = smooth(prog(T, B.showcase, B.rage));
+            return new Shot(polar(c, 9.5 - 1.0 * k, -50 + 100 * k, face.y - c.anchor.y + 0.4 - 0.6 * k), face.add(0, -0.2, 0), 56 - 4 * (float) k, (float) (2 * Math.sin(k * Math.PI)), t == B.showcase).asFree();
         }
         if (t < B.title) {
-            // he looks at you: nearer, tilting up with the gems that stream out of you
-            double k = smooth(prog(T, B.work, B.title));
-            return new Shot(P(c, 9 - 2.2 * k, 0.6 - 0.9 * k, 1.8 + 0.4 * k), chest.add(0, 0.9 + 0.5 * k, 0), 62 - 8 * (float) k, (float) (-2 * Math.sin(k * 3)), t == B.work);
+            // the order, then the blow: low in front, then thrown back by it
+            double k = smooth(prog(T, B.rage, B.blow));
+            double back = outCubic(prog(T, B.blow, B.blow + 16));
+            return new Shot(P(c, 8.6 - 1.4 * k + 6.5 * back, 0.2, 0.8 + 0.4 * back), face.add(0, 0.4, 0), 64 - 6 * (float) k + 14 * (float) back, (float) (-3 * back * (1 - prog(T, B.blow + 16, B.title))), t == B.rage);
         }
-        // the title: low in the aisle, all of him above the words
+        // the title: low in the aisle, all of him above the words, the congregation at the foot of the frame
         double k = smooth(prog(T, B.title, B.release));
-        return new Shot(P(c, 10.5 + 1.5 * k, 0.5 + 0.8 * k, 1.0 + 0.5 * k), P(c, 0, 0, 4.9 + 0.6 * k), 64, (float) (-1 + 2 * k), t == B.title);
+        return new Shot(P(c, 14.5 + 1.5 * k, 0.5, 0.9 + 0.4 * k), face.add(0, 1.2 + 0.4 * k, 0), 66, (float) (-1 + 2 * k), t == B.title);
     }
 
     // ------------------------------------------------------------------ cues
@@ -154,259 +225,414 @@ public final class AzazelDescentScript implements CineScript {
         RandomSource rnd = c.random(t);
         Vec3 floor = new Vec3(c.anchor.x, floorY, c.anchor.z);
         double T = t;
-        Perf pf = perf(c, T);
-        if (actor != null) {
-            actor.tickCount++;
-            if (t == 0) actor.tickCount = 0;
-            var data = actor.getEntityData();
-            // his own clips: the spawn animation as he arrives, idle once he is down
-            if (t == B.descend) data.set(AzazelEntity.ATTACK_STATE, 10);
-            if (t == B.touch + 6) data.set(AzazelEntity.ATTACK_STATE, 0);
-            if (t == B.hands) data.set(AzazelEntity.ATTACK_STATE, 1);
-            if (t == B.wider) data.set(AzazelEntity.ATTACK_STATE, 0);
-            // calm again for the title, as the mod leaves him (praying) when the scene lets go
-            if (t == B.title) data.set(AzazelEntity.IS_AGGRO, false);
+        Vec3 face = face(c, T);
+        if (actor != null) actor.tickCount++;
+        if (knight != null) knight.tickCount++;
+        if (flock != null) {
+            flock.tick();
+            if (t >= B.kneel + 10) flock.kneel(t - B.kneel - 10);
         }
         AzazelTalk.cues(c, LINES, t);
         if (t == 0) {
-            CineFx.fade(0F, 0.05F);
+            CineFx.fade(0F, 0.04F);
             CineFx.tint(ASH, 0.3F);
-            CineFx.vignette(0.7F);
-            CineSound.at("netherman:giant_bell", floor, 3F, 0.6F);
+            CineFx.vignette(0.75F);
+            CineSound.at("netherman:church_ambient", floor, 2.2F, 0.6F);
+            CineSound.at("netherman:giant_bell", floor, 2.5F, 0.5F);
         }
-        // ---- the rite lights: nodes one after another, a bell as each catches
-        for (int i = 0; i < 8; i++) {
-            int at = 22 + i * 4;
-            if (t == at) CineSound.at("netherman:bell_beast" + (1 + i % 4), floor, 1.6F, 0.55F + 0.07F * i);
-        }
-        if (t >= 8 && t < B.descend) {
-            double k = prog(T, 8, B.column);
-            int n = 1 + (int) (4 * k);
+        if (t == 60) CineSound.at("netherman:idle_pray", P(c, 8, 0, 1), 2F, 0.7F);
+        // ---- the rite lights: a node after another, a bell as each catches
+        for (int i = 0; i < 8; i++) if (t == B.rite + 8 + i * 6) CineSound.at("netherman:bell_beast" + (1 + i % 4), floor, 1.6F, 0.5F + 0.06F * i);
+        if (t >= B.rite && t < B.unfurl) {
+            int n = 1 + (int) (4 * prog(T, B.rite, B.column));
             for (int i = 0; i < n; i++) {
                 double a = rnd.nextDouble() * Math.PI * 2, r = 0.6 + rnd.nextDouble() * 3.4;
-                Vec3 p = floor.add(Math.cos(a) * r, 0.05, Math.sin(a) * r);
-                Ember.drift(p, new Vec3(0, 0.05 + rnd.nextDouble() * 0.06, 0), "minecraft:flame", 30 + rnd.nextInt(24), 0.1F + rnd.nextFloat() * 0.12F, HONEY, 0.9F);
+                Ember.drift(floor.add(Math.cos(a) * r, 0.05, Math.sin(a) * r), new Vec3(0, 0.05 + rnd.nextDouble() * 0.06, 0), "minecraft:flame", 30 + rnd.nextInt(24), 0.1F + rnd.nextFloat() * 0.12F, HONEY, 0.9F);
             }
         }
-        if (t == B.ring) {
-            CineSound.at("netherman:summon1", floor, 2.5F, 0.7F);
+        if (t == B.rite + 56) {
+            CineSound.at("netherman:summon1", floor, 2.5F, 0.6F);
             CineFx.shake(floor, 24, 0.06F, 30);
             CineFx.tint(HONEY, 0.12F);
         }
-        // ---- the roof opens: ash falls through the column
-        if (t >= B.column && t < B.touch) {
-            if (t == B.column) {
-                CineSound.at("netherman:riftsound", floor, 3F, 0.5F);
-                CineSound.at("netherman:church_ambient", floor, 2.5F, 0.7F);
-                CineFx.shake(floor, 40, 0.1F, B.touch - B.column);
-            }
+        // ---- the roof opens; ash and feathers come down the light
+        if (t == B.column) {
+            CineSound.at("netherman:riftsound", floor, 3F, 0.45F);
+            CineSound.at("netherman:church_ambient", floor, 3F, 0.5F);
+            CineFx.shake(floor, 40, 0.08F, B.unfurl - B.column);
+        }
+        if (t >= B.column && t < B.unfurl + 20) {
             for (int i = 0; i < 6; i++) {
                 double a = rnd.nextDouble() * Math.PI * 2, r = rnd.nextDouble() * 4.2;
-                Vec3 p = floor.add(Math.cos(a) * r, 9 + rnd.nextDouble() * 12, Math.sin(a) * r);
-                Ember.drift(p, new Vec3(0, -0.22 - rnd.nextDouble() * 0.12, 0), "minecraft:ash", 50, 0.16F, 0x5A4A44, 0.7F);
+                Ember.drift(floor.add(Math.cos(a) * r, 8 + rnd.nextDouble() * 14, Math.sin(a) * r), new Vec3(0, -0.2 - rnd.nextDouble() * 0.12, 0), "minecraft:generic_2", 50, 0.16F, 0x5A4A44, 0.7F);
             }
         }
-        // ---- he burns: flame and ash lifting off the frame and the feathers the whole time he is there
-        if (t >= B.descend - 10 && t < B.release) {
-            for (int i = 0; i < 2; i++) {
-                double a = rnd.nextDouble() * Math.PI * 2, r = 0.8 + rnd.nextDouble() * 5.5;
-                Vec3 p = pf.pos.add(Math.cos(a) * r, 1.2 + rnd.nextDouble() * 2.6, Math.sin(a) * r);
-                Ember.drift(p, new Vec3(0, 0.03 + rnd.nextDouble() * 0.04, 0), rnd.nextInt(4) == 0 ? "minecraft:ash" : "minecraft:flame", 20 + rnd.nextInt(16), 0.08F + rnd.nextFloat() * 0.1F, rnd.nextBoolean() ? HONEY : GOLD, 0.85F);
-            }
-        }
-        // ---- wings, nearer
-        if (t >= B.descend - 40 && t < B.touch && t % 14 == 0) CineSound.at("netherman:wing" + (1 + rnd.nextInt(3)), floor.add(0, 14 * (1 - prog(T, B.descend, B.touch)), 0), 3F, 0.7F);
-        if (t == B.descend) {
-            CineSound.at("netherman:spawn_unit", floor, 3F, 0.6F);
-            CineSound.at("netherman:azazel_idle4", floor.add(0, 14, 0), 4F, 0.8F);
-        }
-        // ---- touchdown
-        if (t == B.touch) {
-            CineSound.at("netherman:stomp", floor, 4F, 0.5F);
-            CineSound.at("netherman:giant_bell", floor, 4F, 0.5F);
-            CineSound.at("netherman:flash", floor, 3F, 0.8F);
-            CineFx.flash(PALE, 0.55F, 0.05F);
-            CineFx.shake(floor, 40, 0.35F, 26);
-            for (int i = 0; i < 70; i++) {
-                double a = rnd.nextDouble() * Math.PI * 2, r = 0.5 + rnd.nextDouble() * 2.5;
-                Vec3 p = floor.add(Math.cos(a) * r, 0.1, Math.sin(a) * r);
-                Vec3 v = new Vec3(Math.cos(a) * (0.1 + rnd.nextDouble() * 0.3), 0.04 + rnd.nextDouble() * 0.2, Math.sin(a) * (0.1 + rnd.nextDouble() * 0.3));
-                Ember.drift(p, v, "minecraft:flame", 28 + rnd.nextInt(20), 0.14F + rnd.nextFloat() * 0.16F, rnd.nextBoolean() ? GOLD : HONEY, 1F);
-            }
-        }
-        if (t == B.mask) {
-            CineSound.at("netherman:breath_azazel", pf.head(), 3F, 0.7F);
-            CineFx.tint(CRIMSON, 0.1F);
-        }
-        // ---- gems are drawn out of you
-        if (t == B.work) CineSound.at("netherman:whisper", floor, 3F, 0.7F);
-        if (t >= B.work && t <= B.work + 40 && t % 6 == 0) CineSound.flat("minecraft:block.amethyst_block.chime", 0.6F, 0.7F + 0.05F * ((t - B.work) / 6));
-        if (t == B.title) {
-            CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.azazel.title"), Component.translatable("cine.groidcinematics.azazel.sub"),
-                    0xF2C25A, 0xB0182A, 14, 52, 22));
+        // ---- wings, coming nearer down the column; his breath inside them
+        if (t >= B.column + 40 && t < B.unfurl && t % 16 == 0) CineSound.at("netherman:wing" + (1 + rnd.nextInt(3)), pos(c, T), 3F, 0.55F);
+        if (t == B.descend + 20) CineSound.at("netherman:breath_azazel", face, 3F, 0.5F);
+        // ---- the wings burst open
+        if (t == B.unfurl + 14) {
+            CineSound.at("netherman:flash", floor, 4F, 0.6F);
             CineSound.at("netherman:giant_bell", floor, 4F, 0.45F);
-            CineSound.at("netherman:azazel_phase", floor, 3F, 0.7F);
-            CineFx.shake(floor, 40, 0.16F, 30);
+            CineSound.at("netherman:wheel_attack", face, 3F, 0.6F);
+            CineSound.at("netherman:azazel_idle4", face, 4F, 0.6F);
+            CineFx.flash(PALE, 0.7F, 0.04F);
+            CineFx.shake(floor, 48, 0.45F, 30);
+            CineFx.tint(CRIMSON, 0.1F);
+            burst(face, rnd, 90);
         }
+        // he burns the whole time he is there: flame and ash lifting off the wings
+        if (t >= B.unfurl && t < B.release) {
+            for (int i = 0; i < 2; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2, r = 1 + rnd.nextDouble() * 7;
+                Vec3 p = pos(c, T).add(Math.cos(a) * r, 2 + rnd.nextDouble() * 2.6, Math.sin(a) * r);
+                Ember.drift(p, new Vec3(0, 0.03 + rnd.nextDouble() * 0.04, 0), rnd.nextInt(4) == 0 ? "minecraft:generic_2" : "minecraft:flame", 20 + rnd.nextInt(16), 0.08F + rnd.nextFloat() * 0.1F, rnd.nextBoolean() ? HONEY : GOLD, 0.85F);
+            }
+            if (t % 40 == 0) CineSound.at("netherman:wing" + (1 + rnd.nextInt(3)), face, 1.8F, 0.5F);
+        }
+        // ---- kneel
+        if (t == B.kneel) {
+            CineSound.at("netherman:azazel_voice", face, 3F, 0.55F);
+            CineSound.at("netherman:giant_bell", floor, 3F, 0.4F);
+            CineFx.shake(floor, 40, 0.12F, 14);
+        }
+        if (t == B.notKneel + 8) CineSound.at("netherman:breath_azazel", face, 3F, 0.45F);
+        // ---- the Builders: the Titans' gems, chained one by one
+        for (int i = 0; i < CHAINED.length; i++) if (t == chainAt(i)) CineSound.at("netherman:prison" + (1 + i % 4), face, 2.2F, 0.7F + 0.04F * i);
+        if (t == B.builders + AzazelBeats.len("builders") - 8) {
+            CineSound.at("netherman:giant_bell", floor, 3F, 0.55F);
+            CineFx.flash(GOLD, 0.25F, 0.08F);
+            CineFx.shake(floor, 30, 0.1F, 12);
+        }
+        // ---- the knight on his strings; and a laugh, after
+        if (t == B.knight + 4) CineSound.at("netherman:damned", P(c, 4.2, 0, 1.5), 1.6F, 0.6F);
+        if (t == B.knight2 + AzazelBeats.len("knight2") + 4) CineSound.at("netherman:laugh", face, 3F, 0.5F);
+        // ---- your gems torn out of you
+        if (t == B.work + 6) CineSound.at("netherman:whisper", face, 3F, 0.6F);
+        if (t >= B.work + 6 && t <= B.work + 80 && t % 5 == 0) CineSound.flat("minecraft:block.amethyst_block.break", 0.55F, 0.6F + 0.04F * ((t - B.work) / 5));
+        // ---- the blow
+        if (t == B.rage + 20) CineSound.at("netherman:spinning_wheel", face, 3F, 0.6F);
+        if (t == B.blow) {
+            CineSound.at("netherman:shock", floor, 4F, 0.55F);
+            CineSound.at("netherman:roar", face, 4F, 0.5F);
+            CineSound.at("netherman:stomp", floor, 4F, 0.5F);
+            CineFx.flash(PALE, 0.55F, 0.06F);
+            CineFx.shake(floor, 60, 0.6F, 30);
+            burst(face, rnd, 120);
+        }
+        if (t == B.title) {
+            CineHud.title(new CineHud.Title(Component.translatable(K + "title"), Component.translatable(K + "sub"), GOLD, CRIMSON, 14, 52, 20));
+            CineSound.at("netherman:giant_bell", floor, 4F, 0.4F);
+            CineSound.at("netherman:azazel_phase", floor, 3F, 0.6F);
+            CineFx.shake(floor, 40, 0.14F, 30);
+        }
+        moreSound(c, t, rnd, floor, face);
         if (t == B.release - 12) CineFx.tint(0, 0F);
     }
 
+    /** The bed under it all: the hall's drone and the deep sounds that make each beat land. */
+    private void moreSound(SceneCtx c, int t, RandomSource rnd, Vec3 floor, Vec3 face) {
+        // a low drone that keeps coming back, and a slow heart under the rite
+        if (t % 90 == 0 && t < B.release - 40) CineSound.at("minecraft:ambient.basalt_deltas.mood", floor, 2.5F, 0.5F);
+        if (t >= B.rite && t < B.unfurl && (t - B.rite) % 24 == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.55F);
+        if (t == B.dark + 2) CineSound.flat("minecraft:block.respawn_anchor.deplete", 1F, 0.5F);
+        if (t == 30) CineSound.at("netherman:idle_pray", P(c, 10, 0, 1), 2.5F, 0.6F);
+        if (t == B.rite + 2) CineSound.at("minecraft:block.bell.resonate", floor, 2.5F, 0.5F);
+        if (t == B.column + 2) CineSound.flat("minecraft:block.beacon.activate", 1.2F, 0.5F);
+        if (t == B.descend) CineSound.at("minecraft:entity.lightning_bolt.thunder", floor.add(0, 14, 0), 2F, 0.5F);
+        if (t >= B.descend && t < B.unfurl && t % 20 == 0) CineSound.at("minecraft:entity.ender_dragon.flap", pos(c, t), 2F, 0.5F);
+        if (t == B.unfurl + 10) CineSound.flat("minecraft:entity.lightning_bolt.thunder", 1.2F, 0.6F);
+        if (t == B.unfurl + 14) CineSound.at("minecraft:entity.ender_dragon.flap", face, 4F, 0.5F);
+        // the order, and the congregation obeying it: a low groan of voices, a bell, the knees on stone
+        if (t == B.kneel + 2) CineSound.flat("minecraft:entity.elder_guardian.curse", 0.7F, 0.5F);
+        if (t == B.kneel + 12) CineSound.at("netherman:azazel_pray", P(c, 7, 0, 1), 3F, 0.7F);
+        for (int i = 0; i < 4; i++) if (t == B.kneel + 12 + i * 3) CineSound.at("minecraft:block.deepslate.step", P(c, 4.5 + i * 2.2, 0, 0), 1.5F, 0.6F);
+        // you stand
+        if (t == B.notKneel) CineSound.flat("minecraft:block.respawn_anchor.deplete", 1F, 0.6F);
+        if (t == B.notKneel + 20) CineSound.flat("minecraft:entity.warden.heartbeat", 1F, 0.5F);
+        if (t == B.notKneel + 44) CineSound.flat("minecraft:entity.warden.heartbeat", 1F, 0.5F);
+        // the Builders' power, the knight
+        if (t == B.builders) CineSound.at("netherman:giant_bell", floor, 2.5F, 0.6F);
+        if (t == B.builders + AzazelBeats.len("builders") - 4) CineSound.flat("minecraft:block.chain.break", 1.2F, 0.5F);
+        if (t == B.knight) CineSound.flat("minecraft:block.soul_sand.break", 1F, 0.5F);
+        if (t >= B.knight + 6 && t < B.knight + 40 && t % 8 == 0) CineSound.flat("minecraft:block.chain.place", 0.8F, 0.7F);
+        if (t == B.knight + 60) CineSound.flat("minecraft:particle.soul_escape", 1.2F, 0.6F);
+        // your work, taken; the wheel winding up; the blow
+        if (t == B.work) CineSound.flat("minecraft:entity.elder_guardian.curse", 0.6F, 0.6F);
+        if (t == B.work + 40) CineSound.at("minecraft:block.bell.resonate", face, 2F, 0.6F);
+        if (t == B.rage) CineSound.at("minecraft:entity.ender_dragon.growl", face, 3F, 0.5F);
+        if (t == B.blow - 4) CineSound.at("minecraft:item.trident.thunder", face, 3F, 0.6F);
+        if (t == B.blow) CineSound.flat("minecraft:entity.warden.sonic_boom", 1F, 0.5F);
+        if (t == B.title + 2) CineSound.flat("minecraft:entity.lightning_bolt.thunder", 1F, 0.45F);
+    }
+
+    private static void burst(Vec3 at, RandomSource rnd, int n) {
+        for (int i = 0; i < n; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2, e = (rnd.nextDouble() - 0.3) * 1.2, s = 0.25 + rnd.nextDouble() * 0.55;
+            Vec3 v = new Vec3(Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s * 0.6, Math.sin(a) * Math.cos(e) * s);
+            Ember.drift(at, v, rnd.nextInt(3) == 0 ? "minecraft:glitter_4" : "minecraft:flame", 24 + rnd.nextInt(20), 0.14F + rnd.nextFloat() * 0.18F, rnd.nextBoolean() ? GOLD : PALE, 1F);
+        }
+    }
+
     // ------------------------------------------------------------------ world effects
+
+    /** The Titans' gems the Builders were given the power to chain. */
+    private static final String[] CHAINED = {"solar", "lunar", "inferno", "lightning", "forest", "earth", "endersurge", "tyrannical"};
+
+    private static int chainAt(int i) {
+        return B.builders + 12 + i * 7;
+    }
 
     @Override
     public void render(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         setup(c);
         float T = c.time(partial);
-        Perf pf = perf(c, T);
+        Vec3 pos = pos(c, T);
+        if (flock != null) flock.draw(ps, buffers, cam, partial, 1F);
         drawRite(c, ps, buffers, cam, T);
         drawColumn(c, ps, buffers, cam, T);
-        if (T >= B.touch) drawShock(c, ps, buffers, cam, T);
-        drawActor(c, ps, buffers, cam, partial, pf);
-        drawGems(c, ps, buffers, cam, T, pf);
-        drawGlow(c, ps, buffers, cam, T, pf);
+        drawShock(c, ps, buffers, cam, T, B.unfurl + 14, 26);
+        drawShock(c, ps, buffers, cam, T, B.blow, 40);
+        if (T >= B.column + 20 && T < B.release) drawActor(actor, pos, c.yaw, SCALE, frame(T), ps, buffers, cam, partial);
+        drawGlow(c, ps, buffers, cam, T);
+        drawChains(c, ps, buffers, cam, T);
+        drawKnight(c, ps, buffers, cam, partial, T);
+        drawGems(c, ps, buffers, cam, T);
     }
 
-    private static Vec3 flat(SceneCtx c, double y) {
+    private Vec3 flat(SceneCtx c, double y) {
         return new Vec3(c.anchor.x, y, c.anchor.z);
     }
 
     /** The rite on the floor: gold nodes at the cardinal points, ancient debris between, an eight-pointed star drawn between them. */
     private void drawRite(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
-        float life = 1F - (float) prog(T, B.touch + 10, B.touch + 70);
+        float life = 1F - (float) prog(T, B.unfurl + 14, B.unfurl + 80);
         if (life <= 0.01F) return;
-        float lit = (float) prog(T, 20, B.ring + 40);
+        float lit = (float) prog(T, B.rite + 4, B.rite + 70);
         float pulse = 0.8F + 0.2F * Mth.sin(T * 0.35F);
         Vec3 ctr = flat(c, floorY + 0.04);
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-        int core = Draw.argb(0.85F * life * pulse * Math.max(0.2F, lit), 0.96F, 0.76F, 0.35F);
-        int edge = Draw.argb(0.0F, 0.96F, 0.56F, 0.2F);
+        int core = Draw.argb(0.85F * life * pulse * Math.max(0.15F, lit), 0.96F, 0.76F, 0.35F);
+        int edge = Draw.argb(0F, 0.96F, 0.56F, 0.2F);
         float spin = T * 0.004F;
-        // two rings and the pointed star between the nodes
         Draw.ring(g, ps, cam, ctr, 3.0, 3.18, 96, core, core);
         Draw.ring(g, ps, cam, ctr, 3.18, 3.5, 96, core, edge);
         Draw.ring(g, ps, cam, ctr, 5.0, 5.08, 128, Draw.scale(core, 0.6F), Draw.scale(core, 0.6F));
         Draw.ring(g, ps, cam, ctr, 5.4, 5.46, 128, Draw.scale(core, 0.35F), Draw.scale(core, 0.35F));
         for (int i = 0; i < 8; i++) {
             double a = spin + Math.PI * 2 * i / 8, a2 = spin + Math.PI * 2 * ((i + 3) % 8) / 8;
-            float node = (float) prog(T, 20 + i * 4, 32 + i * 4);
+            float node = (float) prog(T, B.rite + 8 + i * 6, B.rite + 20 + i * 6);
             Vec3 p = ctr.add(Math.cos(a) * 3.0, 0, Math.sin(a) * 3.0);
             Vec3 q = ctr.add(Math.cos(a2) * 3.0, 0, Math.sin(a2) * 3.0);
             Draw.strip(g, ps, cam, p, p.add(q.subtract(p).scale(node)), 0.14, Draw.scale(core, 0.9F), edge);
-            // the node: gold at the cardinal points, the darker ancient debris between
-            boolean gold = i % 2 == 0;
-            int nc = gold ? core : Draw.argb(0.7F * life * lit, 0.55F, 0.2F, 0.22F);
+            int nc = i % 2 == 0 ? core : Draw.argb(0.7F * life * lit, 0.55F, 0.2F, 0.22F);
             double s = 0.34 * node;
             Draw.quad(g, ps, cam, p.add(s, 0, 0), p.add(0, 0, s), p.add(-s, 0, 0), p.add(0, 0, -s), nc, nc, nc, nc);
         }
     }
 
-    /** The column the Chariot comes down: honey at the roof, pale at the floor, strips of brighter light turning in it. */
+    /** The column he comes down: honey at the roof, pale at the floor, strips of brighter light turning in it. */
     private void drawColumn(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
-        float open = (float) smooth(prog(T, B.column, B.column + 40)) * (1F - (float) smooth(prog(T, B.touch + 4, B.touch + 40)));
+        float open = (float) smooth(prog(T, B.column, B.column + 40)) * (1F - (float) smooth(prog(T, B.unfurl + 14, B.unfurl + 50)));
         if (open <= 0.01F) return;
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-        double r = 3.7 * (0.55 + 0.45 * open);
-        double top = floorY + 34;
+        double r = 3.9 * (0.55 + 0.45 * open);
+        double top = floorY + 40;
         int seg = 36;
         for (int i = 0; i < seg; i++) {
             double a0 = Math.PI * 2 * i / seg + T * 0.004, a1 = Math.PI * 2 * (i + 1) / seg + T * 0.004;
             Vec3 b0 = new Vec3(c.anchor.x + Math.cos(a0) * r, floorY, c.anchor.z + Math.sin(a0) * r);
             Vec3 b1 = new Vec3(c.anchor.x + Math.cos(a1) * r, floorY, c.anchor.z + Math.sin(a1) * r);
-            Vec3 t1 = new Vec3(b1.x, top, b1.z), t0 = new Vec3(b0.x, top, b0.z);
             float flick = 0.7F + 0.3F * Mth.sin(T * 0.2F + i * 1.3F);
             int bot = Draw.argb(0.05F * open * flick, 1F, 0.86F, 0.5F), up = Draw.argb(0.3F * open * flick, 1F, 0.64F, 0.22F);
-            Draw.quad(g, ps, cam, b0, b1, t1, t0, bot, bot, up, up);
+            Draw.quad(g, ps, cam, b0, b1, new Vec3(b1.x, top, b1.z), new Vec3(b0.x, top, b0.z), bot, bot, up, up);
         }
-        // the bright strips, turning
         for (int s = 0; s < 6; s++) {
             double a = T * 0.012 + Math.PI * 2 * s / 6;
             double rr = r * (0.3 + 0.12 * Math.sin(T * 0.05 + s));
             Vec3 b = new Vec3(c.anchor.x + Math.cos(a) * rr, floorY, c.anchor.z + Math.sin(a) * rr);
-            Vec3 t = new Vec3(b.x, top, b.z);
+            Vec3 tp = new Vec3(b.x, top, b.z);
             Vec3 side = new Vec3(-Math.sin(a), 0, Math.cos(a)).scale(0.22);
-            int bot = Draw.argb(0.0F, 1F, 0.9F, 0.6F), up = Draw.argb(0.4F * open, 1F, 0.86F, 0.5F);
-            Draw.quad(g, ps, cam, b.add(side), b.subtract(side), t.subtract(side), t.add(side), bot, bot, up, up);
+            int bot = Draw.argb(0F, 1F, 0.9F, 0.6F), up = Draw.argb(0.4F * open, 1F, 0.86F, 0.5F);
+            Draw.quad(g, ps, cam, b.add(side), b.subtract(side), tp.subtract(side), tp.add(side), bot, bot, up, up);
         }
     }
 
-    /** The ring of gold that goes out through the hall when he lands. */
-    private void drawShock(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
-        float k = (float) prog(T, B.touch, B.touch + 34);
+    /** A ring of light going out through the hall from under him, starting at {@code at}. */
+    private void drawShock(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T, int at, double reach) {
+        float k = (float) prog(T, at, at + 34);
         if (k <= 0 || k >= 1) return;
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-        float e = (float) outCubic(k);
-        double r = 1.5 + 30 * e;
-        int core = Draw.argb(0.7F * (1 - k), 1F, 0.84F, 0.45F), edge = Draw.argb(0F, 1F, 0.6F, 0.2F);
+        double r = 1.5 + reach * outCubic(k);
+        int core = Draw.argb(0.75F * (1 - k), 1F, 0.84F, 0.45F), edge = Draw.argb(0F, 1F, 0.6F, 0.2F);
         Vec3 ctr = flat(c, floorY + 0.06);
-        Draw.ring(g, ps, cam, ctr, r - 1.4, r, 120, edge, core);
-        Draw.ring(g, ps, cam, ctr, r, r + 0.25, 120, core, edge);
+        Draw.ring(g, ps, cam, ctr, r - 1.6, r, 120, edge, core);
+        Draw.ring(g, ps, cam, ctr, r, r + 0.3, 120, core, edge);
     }
 
-    /** A soft light behind and in him; his eyes are the mask's two red slits once he is down. */
-    private void drawGlow(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T, Perf pf) {
-        if (!pf.show) return;
-        float k = (float) (prog(T, B.descend, B.touch) * 0.6 + prog(T, B.touch, B.touch + 20) * 0.4);
+    /** A light behind and in him, and at the mask's mouth while he speaks. */
+    private void drawGlow(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
+        if (T < B.column + 40 || T >= B.release) return;
+        Vec3 face = face(c, T);
+        float k = (float) (0.4 * prog(T, B.column + 40, B.unfurl) + 0.6 * prog(T, B.unfurl + 10, B.unfurl + 30));
         var gt = CineRenderTypes.additive(GLOW);
         VertexConsumer gv = buffers.getBuffer(gt);
         float pulse = 0.85F + 0.15F * Mth.sin(T * 0.3F);
-        Draw.billboard(gv, ps, cam, pf.chest(), 7F + 2F * k, T * 0.003F, Draw.argb(0.2F * k * pulse, 1F, 0.7F, 0.28F));
-        Draw.billboard(gv, ps, cam, pf.head().add(c.front.scale(0.7)), 1.4F, 0F, Draw.argb(0.3F * k * pulse, 1F, 0.3F, 0.25F));
+        float rage = (float) (prog(T, B.rage + 10, B.blow) * (1 - prog(T, B.blow, B.blow + 30)));
+        Draw.billboard(gv, ps, cam, face.subtract(c.front.scale(0.6)), 9F + 3F * k + 6F * rage, T * 0.003F, Draw.argb((0.22F + 0.3F * rage) * k * pulse, 1F, 0.66F - 0.3F * rage, 0.26F));
+        float talk = AzazelTalk.mouth(LINES, T);
+        if (talk > 0) Draw.billboard(gv, ps, cam, face.add(c.front.scale(0.8)).add(0, -0.45, 0), 1.2F + talk, 0F, Draw.argb(0.16F * talk, 1F, 0.35F, 0.2F));
         buffers.endBatch(gt);
     }
 
-    private void drawActor(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, Perf pf) {
-        if (actor == null || !pf.show || c.t() >= B.release) return;
-        var e = actor;
-        e.setPos(pf.pos.x, pf.pos.y, pf.pos.z);
-        e.xo = e.xOld = pf.pos.x;
-        e.yo = e.yOld = pf.pos.y;
-        e.zo = e.zOld = pf.pos.z;
-        e.setYRot(pf.yaw);
-        e.yRotO = pf.yaw;
-        e.yBodyRot = pf.yaw;
-        e.yBodyRotO = pf.yaw;
-        e.yHeadRot = pf.yaw;
-        e.yHeadRotO = pf.yaw;
+    /** "I gave them the power to chain gods": the Titans' gems in a ring round him, a gold chain from his wheel to each, drawn taut. */
+    private void drawChains(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
+        if (T < B.builders || T > B.knight + 20) return;
+        Vec3 face = face(c, T);
+        float out = 1F - (float) smooth(prog(T, B.knight - 4, B.knight + 18));
+        float taut = (float) smooth(prog(T, B.builders + AzazelBeats.len("builders") - 10, B.builders + AzazelBeats.len("builders")));
+        VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
+        for (int i = 0; i < CHAINED.length; i++) {
+            float in = (float) smooth(prog(T, chainAt(i) - 8, chainAt(i) + 6));
+            if (in <= 0) continue;
+            double a = Math.toRadians(-150 + 300.0 * i / (CHAINED.length - 1)) + Math.sin(T * 0.01 + i) * 0.05;
+            double rad = 6.2 - 0.6 * taut;
+            Vec3 p = face.add(c.front.scale(Math.cos(a) * rad * 0.55)).add(c.right.scale(Math.sin(a) * rad)).add(0, 1.4 + 1.6 * Math.cos(a * 1.5 + i) - 0.6 * taut, 0);
+            float a1 = in * out;
+            // the chain: links as short strips, sagging until it is pulled taut
+            int links = 14;
+            Vec3 prev = face;
+            for (int l = 1; l <= links; l++) {
+                double s = (double) l / links;
+                double sag = (1 - taut) * 0.9 * Math.sin(Math.PI * s);
+                Vec3 q = face.lerp(p, s * in).add(0, -sag, 0);
+                int col = Draw.argb(0.8F * a1, 1F, 0.8F - 0.2F * taut, 0.35F);
+                Draw.strip(g, ps, cam, prev, q, l % 2 == 0 ? 0.09 : 0.05, col, Draw.argb(0.1F * a1, 1F, 0.6F, 0.2F));
+                prev = q;
+            }
+            gem(ps, buffers, cam, CHAINED[i], p, 1.4F, (float) Math.sin(T * 0.03 + i) * 0.2F, a1);
+            g = buffers.getBuffer(CineRenderTypes.glow());
+        }
+    }
+
+    /** "The knight knelt": Helvar, a ghost of blue soul-fire on one knee before him, gold strings from the wheel to his head and hands. */
+    private void drawKnight(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float T) {
+        if (T < B.knight - 4 || T > B.work + 16) return;
+        float a = (float) (smooth(prog(T, B.knight - 4, B.knight + 16)) * (1 - smooth(prog(T, B.work - 6, B.work + 16))));
+        if (a <= 0.01F) return;
+        Vec3 at = knightAt(c);
+        // a tug, as he says the knight thinks it is his
+        float tug = (float) (smooth(prog(T, B.knight2 + 2, B.knight2 + 14)) * (1 - 0.5 * smooth(prog(T, B.knight2 + 14, B.work))));
+        Vec3 lift = new Vec3(0, 0.25 * tug, 0);
+        if (knight != null) {
+            // his rig carries props only some of his animations show (spare swords, a skeleton puppet): hidden for this draw alone
+            var props = props(knight, true);
+            try {
+                ps.pushPose();
+                drawKnightBody(knight, at.add(lift), c.yaw + 160F, ps, buffers, cam, partial, KNIGHT_SCALE);
+                ps.popPose();
+            } finally {
+                for (var b : props) b.setHidden(false);
+            }
+        }
+        Vec3 face = face(c, T);
+        Vec3 head = at.add(0, 2.9 * KNIGHT_SCALE, 0).add(lift), handL = at.add(c.right.scale(0.65)).add(0, 1.7 * KNIGHT_SCALE, 0).add(lift), handR = at.add(c.right.scale(-0.65)).add(0, 1.7 * KNIGHT_SCALE, 0).add(lift);
+        VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
+        Vec3[] ends = {head, handL, handR};
+        for (int i = 0; i < ends.length; i++) {
+            float grow = (float) smooth(prog(T, B.knight + 6 + i * 8, B.knight + 26 + i * 8));
+            if (grow <= 0) continue;
+            Vec3 from = face.add(c.right.scale((i - 1) * 1.6)).add(0, 1.2, 0);
+            Vec3 to = from.lerp(ends[i], grow);
+            int col = Draw.argb(0.9F * a, 1F, 0.84F, 0.42F);
+            Draw.strip(g, ps, cam, from, to, 0.035, col, Draw.argb(0.2F * a, 1F, 0.7F, 0.3F));
+        }
+    }
+
+    /** Helvar as he is (his own renderer, textures and all: his rig's effect planes are see-through only in their textures). */
+    private static final float KNIGHT_SCALE = 0.7F;
+
+    private Vec3 knightAt(SceneCtx c) {
+        Vec3 p = P(c, 3.6, 2.4, 0);
+        return new Vec3(p.x, floorY, p.z);
+    }
+
+    private static void drawKnightBody(Entity e, Vec3 at, float yaw, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float scale) {
+        e.setPos(at.x, at.y, at.z);
+        e.xo = e.xOld = at.x;
+        e.yo = e.yOld = at.y;
+        e.zo = e.zOld = at.z;
+        e.setYRot(yaw);
+        e.yRotO = yaw;
+        if (e instanceof net.minecraft.world.entity.LivingEntity l) {
+            l.yBodyRot = l.yBodyRotO = yaw;
+            l.yHeadRot = l.yHeadRotO = yaw;
+        }
         buffers.endBatch();
         ps.pushPose();
-        ps.translate(pf.pos.x - cam.x, pf.pos.y - cam.y, pf.pos.z - cam.z);
-        ps.scale(2F - pf.squash, pf.squash, 2F - pf.squash);
+        ps.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);
+        ps.scale(scale, scale, scale);
         try {
-            net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).render(e, pf.yaw, partial, ps, buffers, LightTexture.FULL_BRIGHT);
+            Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).render(e, yaw, partial, ps, buffers, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
         } catch (Throwable ex) {
-            GroidCinematics.LOG.error("[cine] azazel actor failed to draw", ex);
+            com.groid.cinematics.GroidCinematics.LOG.error("[cine] knight failed to draw", ex);
         }
         ps.popPose();
         buffers.endBatch();
     }
 
-    private static final int GEMS = 30;
+    private static final String[] KNIGHT_PROPS = {"sword2", "sword9", "dagger2", "root_skeleton", "root_skeleton2", "sword7", "head_pieces"};
 
-    /** "You carry my work": the gems out of your gear streaming to him, circling, and in. */
-    private void drawGems(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T, Perf pf) {
-        if (T < B.work - 4 || T > B.release) return;
-        for (int i = 0; i < GEMS; i++) {
-            float start = B.work + i * 1.7F;
-            float k = (float) prog(T, start, start + 46);
+    /** Helvar's prop bones that are showing, hidden (and returned, to be shown again after). */
+    @SuppressWarnings("unchecked")
+    private static java.util.List<software.bernie.geckolib.cache.object.GeoBone> props(Entity knight, boolean hide) {
+        var out = new java.util.ArrayList<software.bernie.geckolib.cache.object.GeoBone>();
+        try {
+            if (Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(knight) instanceof software.bernie.geckolib.renderer.GeoEntityRenderer<?> r) {
+                var model = (software.bernie.geckolib.model.GeoModel<software.bernie.geckolib.core.animatable.GeoAnimatable>) r.getGeoModel();
+                var baked = model.getBakedModel(model.getModelResource((software.bernie.geckolib.core.animatable.GeoAnimatable) knight));
+                for (String n : KNIGHT_PROPS) {
+                    baked.getBone(n).ifPresent(b -> {
+                        if (!b.isHidden()) {
+                            b.setHidden(true);
+                            out.add(b);
+                        }
+                    });
+                }
+            }
+        } catch (Throwable ignored) {
+            // not GeckoLib, or another rig: draw it as it is
+        }
+        return out;
+    }
+
+    private static final int CARRIED = 21;
+
+    /** "You wear my work": the gems out of your gear, torn out of you to him, then circling into the wheel. */
+    private void drawGems(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
+        if (T < B.work || T > B.blow + 8) return;
+        Vec3 face = face(c, T);
+        Vec3 you = you(c);
+        for (int i = 0; i < CARRIED; i++) {
+            float start = B.work + 6 + i * 2.2F;
+            float k = (float) prog(T, start, start + 50);
             if (k <= 0) continue;
             RandomSource r = c.random(900 + i);
-            // from where you stand, out of your hands and your chest, to his chest along an arc
-            Vec3 from = P(c, 8.2 + r.nextDouble() * 1.0, (r.nextDouble() - 0.5) * 2.6, 0.9 + r.nextDouble() * 1.4);
-            Vec3 to = pf.chest().add(0, 0.6, 0);
+            Vec3 from = you.subtract(c.front.scale(1.6 + r.nextDouble())).add(c.right.scale((r.nextDouble() - 0.5) * 1.6)).add(0, 0.3 + r.nextDouble() * 1.0, 0);
             double e = smooth(k);
-            Vec3 mid = from.lerp(to, e);
-            double arc = Math.sin(Math.PI * e) * (2.5 + r.nextDouble() * 2);
-            // then in orbit about his chest, tightening, before the title
-            double orbit = prog(T, start + 46, B.title + 20);
-            double ang = i * 2.399 + T * 0.05;
-            Vec3 pos = mid.add(0, arc, 0);
-            if (orbit > 0 || k >= 1) {
-                double rad = 3.3 - 1.2 * smooth(orbit);
-                pos = to.add(Math.cos(ang) * rad, Math.sin(ang * 0.7 + i) * 1.2, Math.sin(ang) * rad);
+            Vec3 pos = from.lerp(face, e).add(0, Math.sin(Math.PI * e) * (1.5 + r.nextDouble() * 2), 0);
+            // round him in a wide slow ring (three rings, tilted), until the order: then drawn into the wheel
+            double in = smooth(prog(T, B.rage + 6, B.blow));
+            if (k >= 1) {
+                double ang = i * 2.399 + T * 0.03;
+                double rad = (4.6 + 0.9 * (i % 3)) * (1 - 0.85 * in);
+                double tilt = (i % 3 - 1) * 0.45;
+                Vec3 ring = c.right.scale(Math.cos(ang) * rad).add(c.front.scale(Math.sin(ang) * rad));
+                pos = face.add(ring).add(0, Math.sin(ang) * rad * tilt + Math.sin(T * 0.05 + i) * 0.25, 0);
             }
-            float fade = (float) (smooth(prog(T, start, start + 8)) * (1 - prog(T, B.title + 6, B.title + 30)));
-            gem(ps, buffers, cam, gem(i), pos, 1.25F, (float) (T * 0.05 + i), rgba(0xFFFFFF, 0.95F * fade));
-            gem(ps, buffers, cam, gem(i), pos, 2.6F, 0F, rgba(GOLD, 0.16F * fade));
+            float fade = (float) (smooth(prog(T, start, start + 6)) * (1 - prog(T, B.blow - 4, B.blow + 4)));
+            String name = ELEMENT_GEMS[i % ELEMENT_GEMS.length];
+            gem(ps, buffers, cam, name, pos, 1.25F, (float) Math.sin(T * 0.03 + i) * 0.3F, fade);
         }
     }
 
@@ -417,62 +643,14 @@ public final class AzazelDescentScript implements CineScript {
         float T = c.time(partial);
         int bar = Math.round(h * 0.11F * CineCamera.bars(partial));
         AzazelTalk.draw(g, w, h, LINES, T, bar);
-        drawHands(g, w, h, T);
-    }
-
-    /** Your hands: gold, open, rising from the foot of the frame as he asks and parting as he asks for more. */
-    private void drawHands(GuiGraphics g, int w, int h, float T) {
-        float up = (float) (smooth(prog(T, B.hands + 14, B.handsEnd + 6)) * (1 - smooth(prog(T, B.work + 8, B.work + 30))));
-        if (up <= 0.01F) return;
-        float wide = (float) smooth(prog(T, B.wider, B.widerEnd + 10));
-        int px = Math.max(5, h / 70);
-        int rise = (int) (up * 22 * px);
-        float shake = (float) Math.sin(T * 0.9) * 0.6F * px * wide;
-        for (int side = -1; side <= 1; side += 2) {
-            int cx = (int) (w / 2F + side * (px * 14 + wide * px * 22) + shake * side);
-            int baseY = h + 4 * px - rise;
-            drawHand(g, cx, baseY, px, side, (float) up);
-        }
-    }
-
-    private static final String[] HAND = {
-            "..a..a.a..a..",
-            "..a.aaaaa.a..",
-            ".aa.aaaaa.aa.",
-            ".aaaaaaaaaaa.",
-            ".aaaaaaaaaaa.",
-            "aaaaaaaaaaaaa",
-            "aaaaaaaaaaaaa",
-            ".aaaaaaaaaaa.",
-            "..aaaaaaaaa..",
-            "..aaaaaaaaa..",
-            "...bbbbbbb...",
-            "...bbbbbbb...",
-            "...bbbbbbb..."};
-
-    private void drawHand(GuiGraphics g, int cx, int baseY, int px, int side, float alpha) {
-        int rows = HAND.length;
-        for (int y = 0; y < rows; y++) {
-            String row = HAND[y];
-            for (int x = 0; x < row.length(); x++) {
-                char ch = row.charAt(x);
-                if (ch == '.') continue;
-                int rx = side < 0 ? x : row.length() - 1 - x;
-                int col = ch == 'a' ? (y < 4 ? 0xF2C25A : 0xE0A83C) : 0x7A5A26;
-                // a pixel in the palm picks up light
-                if (ch == 'a' && (x + y) % 5 == 0) col = 0xFFE9A8;
-                int x0 = cx + (rx - row.length() / 2) * px, y0 = baseY + (y - rows) * px;
-                g.fill(x0, y0, x0 + px, y0 + px, ((int) (alpha * 255) << 24) | col);
-            }
-        }
     }
 
     @Override
     public @Nullable Fog fog(SceneCtx c, float partial) {
         float T = c.time(partial);
-        // the hall goes dark under the rite, and lifts when he arrives
-        float k = (float) (smooth(prog(T, 0, 30)) * (1 - smooth(prog(T, B.touch, B.mask + 40))) * 0.55);
-        return k <= 0.01F ? null : new Fog(k, 46, 0.03F, 0.02F, 0.02F);
+        // the hall dark under the rite; it lifts when the wings open
+        float k = (float) (smooth(prog(T, 0, 30)) * (1 - smooth(prog(T, B.unfurl + 14, B.unfurl + 60))) * 0.55);
+        return k <= 0.01F ? null : new Fog(k, 44, 0.03F, 0.02F, 0.02F);
     }
 
     @Override

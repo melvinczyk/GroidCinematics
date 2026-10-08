@@ -206,11 +206,11 @@ public final class AzazelDirector {
 
     // ------------------------------------------------------------------ the phases
 
-    /** Play the phase scene ({@code 1}: the Mask Cracks, {@code 2}: Only a Hand) on this Chariot, mid-fight. */
+    /** Play the phase scene ({@code 1}: the Mask Cracks, {@code 2}: the Mask Falls) on this Chariot, mid-fight. */
     public static boolean phase(ServerLevel level, AzazelEntity a, int phase) {
         Player near = level.getNearestPlayer(a, 96);
         if (near == null || inScene(a)) return false;
-        AzazelBeats.Phase b = new AzazelBeats.Phase();
+        AzazelBeats.Phase b = new AzazelBeats.Phase(phase);
         Vec3 base = a.position();
         float yaw = facing(base, near, a);
         CompoundTag was = new CompoundTag();
@@ -273,8 +273,8 @@ public final class AzazelDirector {
                 return;
             }
             if (t < b.release) holdStill(a, base, yaw);
-            // the light has gone down through the floor: the world knows
-            if (t >= b.plunge && !written[0]) {
+            // his mind has broken and what it held is the player's: the world knows
+            if (t >= b.absorb && !written[0]) {
                 written[0] = true;
                 AzazelLedger.set(level.getServer(), AzazelLedger.CHARIOT_DEAD);
             }

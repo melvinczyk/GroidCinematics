@@ -4,16 +4,16 @@ One block per boss worked on in a branch. Short on purpose; the lore is `lore/GR
 
 ## The Divine Chariot (Azazel's mind, Cult of Azazel `netherman`)
 
-Branch `claude/azazel-chariot`, package `com.groid.cinematics.azazel`, config `netherman.azazel`.
-Only the Nether Chariot. The True Azazel (`azazel_human`, Overworld Maze) is untouched.
+Package `com.groid.cinematics.azazel`, config `netherman.azazel`. Only the Nether Chariot. The True Azazel (`azazel_human`, Overworld
+Maze) is untouched. Redone from scratch in 0.12.0 (branch `claude/azazel-redo`).
 
 ### Scenes
 
 | Scene | Key | When | Status |
 |---|---|---|---|
-| The Descent | `azazel_descent` | every time a Chariot comes into the world | done, verified |
-| The Mask Cracks / Only a Hand | `azazel_phase1` / `azazel_phase2` | the mod's phase marks, 50% / 25% health | done, verified |
-| The Mind Broken | `azazel_fall` | its death (state 9), or any instant kill | done, verified |
+| The Descent | `azazel_descent` | every time a Chariot comes into the world | done |
+| The Mask Cracks / The Mask Falls | `azazel_phase1` / `azazel_phase2` | the mod's phase marks, 50% / 25% health | done |
+| The Mind Broken | `azazel_fall` | its death (state 9), or any instant kill | done |
 | Mercy offer (hand over a weapon, it leaves) | none | the mod's own, left as is | untouched |
 
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
@@ -33,36 +33,65 @@ Phases: held the same way mid-fight, then back to state 0. Death: at the very en
 him back at state 9 / tick 199 so the mod's own ending runs unchanged (gold, barrel, removal). `/kill` and the void are turned into the
 same death. A client-only copy (`Ghost.actor`) is what is filmed; `AzazelCineRenderer` draws nothing for an invisible Chariot.
 
+### How he is acted
+
+The filmed Chariot is a client-only copy (`Ghost.actor`) drawn by `AzazelCineRenderer`, which is the mod's renderer (model, shadow,
+glow layer) on `AzazelCineModel`: for the scene's actor every bone is set from an `AzazelAnims.Frame`, replacing the mod's animation.
+The clips are ours, `assets/groidcinematics/animations/azazel_cine.json`, written by `tools/gen_azazel_anims.py` (poses in Blockbench
+degrees, sampled every 0.1 s) and previewed on the mod's own model in Blockbench with `tools/bb_azazel.py sheet out.png azazel.<clip>:<s>`
+(MCP plugin on :3000). Clips: `cocoon`, `unfurl`, `loom`, `tower`, `mantle`, `recoil`, `rage` (the blow at 0.62 s), `break`, `hang`.
+A scene sequences them (`AzazelDescentScript.Act`: start tick, clip, crossfade) and adds touches: the mask's tilt, the mouth (the
+`mouth` bone drops while letters are typed, `AzazelTalk.mouth`), the wheel spinning. The rig: `main` > `body` > `mask` > `mouth`/`nimb`,
+`ring` (the red wheel), three wings a side (`wing_left`, `wing_left2` ×1.3, `wing_left3` ×0.7, each root > `wingp_p*` > `wingppp*`),
+`flare` (kept at scale 0). Left wing Y+ swings forward, Z+ droops; `main` X+ leans towards the viewer. At `PHASE_STATE` 2 the mod's
+low-HP model has no mask: the small face deep in the wheel (the Mask Falls and the death use it).
+
+Everything he grabs or makes in the scenes is Apotheosis's own gems and rarity materials, drawn as their plain icons (no glow); only
+what his death unlocks (Apotheotic Additions' tiers, its and Fallen Gems' new gems) comes from the other mods. Particle sprites must
+be names in the particle atlas (`flame`, `generic_N`, `glitter_N`...); `Ember.sprite` falls back to `generic_0` for any other.
+
+The Descent also draws a congregation (`AzazelStage.Congregation`: client-only Believers, standing until "Kneel", then `IS_PRAYING` row by row) and Helvar as blue
+soul-fire (`Ghost.draw` of Block Factory's knight) on gold strings.
+
 ### Speech
 
-No voice. Lines are typed in a box, a blip per letter (`AzazelTalk`; blips by `tools/gen_azazel_blip.py`; stacked low voices, many at once).
-Lang keys `cine.groidcinematics.azazel.*`. The mod's last line is kept verbatim ("I'm sorry I failed to meet your expectations, my lord...").
-Descent: *Hold out your hands. Wider. ...You carry my work.* Phase 1: *You have learned to hold. Then I will show you what holding is.*
-Phase 2: *I am only his hand. His hand is enough.* Death: the root, the split, the fool, what he condensed (see Lore).
+His voice is White Mask Varre's (Elden Ring; the user's pick), cloned with Qwen3-TTS on Modal: `tools/gen_voice.py azazel` (run it
+with the tools venv, `tools/.cache/venv`, `PYTHONUTF8=1` on Windows). The reference is cut from the recording on disk
+(`voice_clone.FILE_SOURCES`); every line is directed (`MOOD['azazel']`: silky, mocking, superior), four takes a line, all lines in one
+L4 container (`voice_modal.GPU`, default L4: cheapest per line; `GROIDCINE_GPU=L40S` for speed), Whisper and speaker match pick the
+take, and `treat_clone` lays the other voices of the mind behind his (`doubles`: an octave under, one a hair sharp and late) in a
+cathedral. Output: `sounds/voice/azazel/<line>.ogg`, `voice/azazel.json` (each line's ticks and loudness), the lang subtitles.
+The scenes' beats are laid out from those lengths (`AzazelBeats`, like Helvar's); `AzazelTalk.voiced` types each line in the box at
+the pace he says it and leaves it up at least two seconds after; the mask's `mouth` bone follows the line's loudness. A line with no
+recording falls back to the old blips. Nothing he says calls anyone "master" or "my lord" (the mod's own `entity.netherman.azazel.death`
+is never used by the mod).
 
-### What his death unlocks (Fallen Gems and Affixes 2.1.5, Apotheosis 7.4.8)
+### What his death unlocks
 
-`AzazelLedger` (saved with the overworld) gets `chariot_dead` when the light goes through the floor; it posts `AzazelLedger.ChariotFallen`
-and mirrors it as score `chariot_dead` on objective `groid_ledger`. Data reads it through `AzazelConditions`:
-loot condition `{"condition":"groidcinematics:ledger","flag":"chariot_dead"}` (live) and data/recipe condition
-`{"type":"groidcinematics:ledger","flag":"chariot_dead"}` (checked at load: `/reload` after the flag). **Gating the mod's content with
-these is pack data and is not done here** (needs the pack's datapacks; ask first). The scene's ladder shows the Apotheosis rarities
-(common to ancient, as the mod colours them), Fabled (Fallen Gems' own) and two sealed tiers; the icons come from the two jars
-(`tools/gen_azazel_assets.py`). The installed Fallen Gems has one extra rarity (Fabled), 8 boss gems, 7 augments and 7 sigils, not the
-planned 3 tiers / 30+ gems: the scene says "new rarities" and "new gems" without counting.
+`AzazelLedger` (saved with the overworld) gets `chariot_dead` at `Fall.absorb` (his knowledge pours into the player); it posts
+`AzazelLedger.ChariotFallen` and mirrors it as score `chariot_dead` on objective `groid_ledger`. Data reads it through
+`AzazelConditions`: loot condition `{"condition":"groidcinematics:ledger","flag":"chariot_dead"}` and data/recipe condition
+`{"type":"groidcinematics:ledger","flag":"chariot_dead"}` (checked at load: `/reload` after the flag). **Gating the mods' content
+with these is pack data and is not done here.** The scene shows the ladder Common to Ancient, then BEYOND THE ANCIENT: Apotheotic
+Additions' Artifact (Artifact Shards, #ec996b), Heirloom (Core of the Family, #bd2323) and Esoteric (Galactic Core, #551097), then a
+ring of the new gems (Apotheotic Additions' boss gems and Fallen Gems'). Icons come from the pack's jars (`tools/gen_azazel_assets.py`):
+Apotheosis 7.3.5-groid4 (the one the pack loads), with Apotheotic Additions' overrides winning (its Ancient material), animated strips
+cut to their brightest frame.
 
-### Lore (the pack owner, 2026-10-08; fits the bible)
+### Lore (the pack owner, 2026-10-08; in the bible §6.3 and II.5.2 AS BUILT)
 
-Azazel was a Builder, curious about the power the Grown keep hidden in the root of the world. He took to the occult and learned to close his
-hand on it: apotheosis, the rarities and the gems are that power, condensed. One world could not hold all of him, so he split: mind to the
-Nether's fire (the Chariot), body to the Overworld's stone (the Maze). Helvar is his pawn, given the Nether to keep it and keep Ignis shut
-away; Azazel thinks him a fool, easy to move. When the Chariot's mind breaks, what it condensed is loose in the world. His theme is hands:
-*hold*, *take*, *wider*. He is "the Teacher". (The bible's Chariot "never reasons"; only a dying mind does.)
+Azazel saw the power the Grown hold at the root of the world, and that they only tend it; he wanted their height, so he took it. The
+gems are the world's power pressed into stone (the elements; the Titans' and great beings' blood); the materials are that power given
+back as dust when gear is broken down. He gave the Builders the power to chain gods and they built him a cult; he gave Helvar the craft
+of stealing and sealing souls to hold the Nether, and Helvar believes the throne is his. When the player breaks his mind, his knowledge
+passes into the player: the tiers past Ancient and the new gems. What is left of the mind sinks towards his body in the Maze.
 
 ### Testing
 
-`./gradlew runClient -Pautoshot=<mode>`; always in the real Lair (`netherman:mansion_boss` placed in the Nether, the rite built on its
-nave floor and its last block placed by a player, the mod's own trigger). Every earlier Chariot is purged first (`/groidcine azazel purge`).
+`./gradlew runClient -Pautoshot=<mode>`, always in the superflat dev world (`azazel_flat`, remade each run) and always in his real arena:
+`netherman:mansion_boss` placed in the Nether, the rite built in the middle of its great hall (the upper cathedral, structure x 10, z 24,
+floor at structure y 29, about 30 x 48 blocks and 19 high; not the narrow nave east of it) and its last block placed by a player, the
+mod's own trigger. Every earlier Chariot is purged first (`/groidcine azazel purge`).
 `azazel` (all of it, below), `azazeldescent`, `azazelphase`, `azazelfall`, `azazeldeath`, `azazelledger`, `azazelscout`.
 Frames land in `run/screenshots/cine_azazel_*`; `python tools/sheet.py "cine_azazel_fall_*" out.png 3 640` makes a contact sheet.
 

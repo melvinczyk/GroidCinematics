@@ -188,6 +188,33 @@ LINES = {
         'end_rule': 'I was to rule... all of it.',
         'end_nothing': 'Even nothing... must end.',
     },
+    # Azazel, the Divine Chariot (his mind, in the Nether): the voice of White Mask Varre (Elden Ring), the user's pick, cloned
+    # from tools/.cache/voice/azazel/ref (voice_clone.FILE_SOURCES). Silky, mocking, superior; short lines, one thought each.
+    'azazel': {
+        # the Descent
+        'kneel': 'Kneel.',
+        'not_kneel': 'They kneel. You stand.',
+        'builders': 'The Builders knelt. I gave them the power to chain gods.',
+        'knight': 'The knight knelt. I gave him the Nether.',
+        'knight2': 'He still thinks it is his.',
+        'work': 'And you... you wear my work.',
+        'give': 'Kneel. Or give it back.',
+        # the Mask Cracks / the Mask Falls
+        'phase1_a': 'You strike at the mind that chained gods.',
+        'phase1_b': 'Then learn what they learned.',
+        'phase2_a': 'This is only my mind.',
+        'phase2_b': 'My body sleeps beneath your world... and it hears you.',
+        # the Mind Broken
+        'no': 'No... not to you.',
+        'root': 'I saw what the Grown keep.',
+        'root2': 'The gardeners of this world... and their twin serpent gods. Day, and Night.',
+        'tend': 'All the power at the root of the world... and they only tend it.',
+        'took': 'So I took it.',
+        'took2': 'The sun. The moon. The blood of Titans. I pressed them into stone.',
+        'dust': 'Every blade you break gives my power back as dust.',
+        'mine': 'That is mine!',
+        'keep': 'Keep it, then. My body will come for it.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
@@ -203,6 +230,9 @@ VOICES = {
     'leviathan': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05, cdown=-4),
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
+    # Cost first on Modal: one container for every line, four takes a line.
+    'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
@@ -218,7 +248,21 @@ MALED = ('You are Maledictus, an ancient frozen warrior-spirit, a Norse shield-w
          'hoarse and weathered voice, bitter and proud, every word heavy as stone. ')
 SCYL = ('You are Scylla, the ancient guardian of the ocean, a regal, soft-spoken sea goddess: a calm, low, gentle and dignified voice, '
         'quiet melancholy, never hurried, every word measured. ')
+AZAZEL = ('You are Azazel, an ancient god-like being who taught mortals to chain gods and rules a cult: a smooth, silky, '
+          'aristocratic voice, unhurried and utterly superior, amused contempt, every word savoured. ')
 DIRECTION = {
+    'az_cmd': AZAZEL + 'A single word of command to a kneeling crowd: quiet, absolute, final, not raised at all.',
+    'az_mock': AZAZEL + 'Mildly amused, mocking, a little curious: a slow, sly observation.',
+    'az_boast': AZAZEL + 'Proud and slow, savouring every word, a god remembering what he gave away.',
+    'az_sneer': AZAZEL + 'A cruel little smile in the voice: contempt for a fool, light and cutting.',
+    'az_menace': AZAZEL + 'Cold and low, a threat said softly and very slowly.',
+    'az_hurt': AZAZEL + 'Struck and furious but refusing to show it: tight, cold, clipped, disdainful.',
+    'az_dread': AZAZEL + 'Quiet and sinister, almost a whisper, a secret that should frighten you.',
+    'az_broken': AZAZEL + 'Wounded and breaking: cracked, breathless disbelief, the silk torn.',
+    'az_memory': AZAZEL + 'Remembering with hunger and envy: low, reverent, slow, covetous.',
+    'az_greed': AZAZEL + 'Rising pride and greed: slow, triumphant, each item named like a treasure.',
+    'az_scream': AZAZEL + 'A furious, desperate cry, cut off.',
+    'az_last': AZAZEL + 'Fading away, a last whisper, still smug, a promise.',
     'm_cold': MALED + 'Waking from endless winters: a dry rasp, slow, barely a voice, bitter and numb, a long breath between the words.',
     'm_roar': MALED + 'A name torn out of him like a battle cry: a single furious roar, raw and thunderous.',
     'm_low': MALED + 'Looking at a stranger who is not who he hoped: quiet, disbelieving, hollow, heavy with disappointment.',
@@ -250,6 +294,13 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'azazel': {
+        'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
+        'work': 'az_mock', 'give': 'az_menace',
+        'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
+        'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
+        'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
+    },
     'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper', 'phase_take': 's_whisper', 'end_return': 's_whisper'},
     'scylla': {
         'whisper_fall': 's_whisper', 'wake_tide': 's_soft', 'wake_helvar': 's_sorrow', 'wake_paid': 's_firm',
@@ -522,6 +573,11 @@ def treat_clone(y, v, chorus=False):
         main = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch']) if v['pitch'] else y
         sub = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch'] - 12) if v['sub'] else 0
         voice = main + v['sub'] * sub
+        # doubles: the same line again at other pitches, a few ms late (many voices behind the one that speaks)
+        for st, g, d in v.get('doubles', ()):
+            z = librosa.effects.pitch_shift(y, sr=sr, n_steps=v['pitch'] + st)
+            z = np.concatenate([np.zeros(int(d * sr)), z])[:len(voice)]
+            voice = voice + g * np.pad(z, (0, len(voice) - len(z)))
     b, a = signal.butter(2, 160 / (sr / 2), 'low')
     voice = voice + 0.35 * signal.lfilter(b, a, voice)
     voice = np.tanh(voice * v['drive']) / np.tanh(v['drive'])
@@ -582,6 +638,29 @@ def speech_ticks_sr(y, sr, thr=0.06):
     return int(loud_[-1] + 1) if len(loud_) else n
 
 
+def cut_lead_burst(y, sr, most=0.6, gap=0.25):
+    """The clone sometimes says a scrap of its reference before the line (a breath, the end of a word: Azazel's "huhh"): a short
+    sound at the very start, then a silence, then the line. Everything before that silence goes."""
+    f = int(0.02 * sr)
+    rms = np.array([np.sqrt(np.mean(y[i:i + f] ** 2)) for i in range(0, min(len(y), int(1.6 * sr)), f)])
+    if not len(rms):
+        return y
+    quiet = rms < max(1e-4, 0.03 * rms.max())
+    first = int(np.argmax(~quiet))
+    run = 0
+    for i in range(first, len(rms)):
+        if quiet[i]:
+            run += 1
+            if run * 0.02 >= gap and (i - run + 1 - first) * 0.02 <= most:
+                rest = i + 1 + int(np.argmax(~quiet[i + 1:])) if (~quiet[i + 1:]).any() else i + 1
+                return y[max(0, rest * f - int(0.03 * sr)):]
+        else:
+            if (i - first) * 0.02 > most:
+                break
+            run = 0
+    return y
+
+
 def trim(y, sr, floor_db=-50, lead=0.04, tail=0.2):
     win = int(sr * 0.01)
     rms = np.sqrt(np.convolve(y * y, np.ones(win) / win, mode='same') + 1e-12)
@@ -608,15 +687,19 @@ def clone_modal(boss, lines, meta, meta_path):
     buf = io.BytesIO()
     soundfile.write(buf, y, voice_clone.SR, format='WAV', subtype='PCM_16')
     refs = {'ref': [buf.getvalue(), text]}
+    takes = VOICES[boss].get('takes', TAKES)
     batch = []
     for l in lines:
         sig = signature(boss, l)
         seed0 = max([t['k'] for t in meta[l]['takes']], default=-1) + 1
         batch.append({'id': l, 'text': sig['text'], 'ref': 'ref', 'instruct': sig['instruct'], 'seed0': seed0, 'gen': {'temperature': 0.9}})
     os.makedirs(os.path.join(voice_clone.CACHE, boss, 'takes'), exist_ok=True)
-    print('cloning %d lines x %d takes on Modal, %d containers' % (len(batch), TAKES, len(batch)), flush=True)
+    one = VOICES[boss].get('one_container', False)
+    print('cloning %d lines x %d takes on Modal (%s), %d containers' % (len(batch), takes, voice_modal.GPU, 1 if one else len(batch)), flush=True)
     with modal.enable_output(), voice_modal.app.run():
-        for result in voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [TAKES] * len(batch)):
+        # one container for every line loads the models once (cheapest); one a line is fastest
+        results = [voice_modal.clone.remote(refs, batch, takes)] if one else voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [takes] * len(batch))
+        for result in results:
             for line, takes in result.items():
                 seed0 = next(b['seed0'] for b in batch if b['id'] == line)
                 for i, t in enumerate(takes):
@@ -631,6 +714,8 @@ def clone_modal(boss, lines, meta, meta_path):
 
 
 LEAKS_BY = {
+    'azazel': ('oh yes tarnished are we', 'come to the lands between', 'of course you have', 'no shame in it', 'you are maidenless',
+               'feel free to go off and die'),
     'leviathan': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
     'scylla': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
     'ignis': ('i see you', 'you cannot hide', 'there is no life in the void of death', 'you'),
@@ -674,7 +759,7 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if line in redo or have is None or have.get('sig') != sig or not have.get('takes'):
             meta[line] = {'sig': sig, 'takes': []}
             todo.append(line)
-        elif line in more or len(have['takes']) < TAKES:
+        elif line in more or len(have['takes']) < VOICES[boss].get('takes', TAKES):
             extra.append(line)
     if (todo or extra) and not build_only and os.environ.get('GROIDCINE_LOCAL') is None:
         clone_modal(boss, todo + extra, meta, meta_path)
@@ -698,8 +783,11 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         heard = next((t['heard'] for t in info['takes'] if t['k'] == k), '')
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
-        y = trim(y, CLONE_SR)
-        out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
+        y = trim(cut_lead_burst(y, CLONE_SR), CLONE_SR)
+        if v.get('raw'):
+            out, speech_len = loud(y, CLONE_SR, v.get('lufs', -12.0), v.get('ceiling', 0.94)), len(y)
+        else:
+            out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
         ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR, v.get('tail', 0.06))
         bank['lines'][line] = {'ticks': ticks, 'env': envelope_sr(out, ticks * (CLONE_SR // 20), CLONE_SR)}
         soundfile.write(os.path.join(out_dir, line + '.ogg'), out, CLONE_SR, format='OGG', subtype='VORBIS')

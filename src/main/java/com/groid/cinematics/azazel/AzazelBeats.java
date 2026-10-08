@@ -1,11 +1,14 @@
 package com.groid.cinematics.azazel;
 
+import com.groid.cinematics.scene.VoiceBank;
+
 /**
- * The Divine Chariot's scenes in ticks: the same numbers on the server (which holds it) and every client (which films it).
- * He has no voice: what he says is typed out a letter at a time with a blip for each ({@code azazel/client/AzazelTalk}), as a
- * sound that sounds like talking, so the lines' lengths come from here and not from any recording.
+ * The Divine Chariot's scenes in ticks, laid out from his recorded lines ({@code voice/azazel.json}, tools/gen_voice.py: White Mask
+ * Varre's voice, cloned): the same numbers on the server (which holds him) and every client (which films him). A retaken line moves
+ * every beat after it. The Chariot is Azazel himself, his mind; his body sleeps in the Overworld Maze.
  */
 public final class AzazelBeats {
+    public static final String BANK = "azazel";
     public static final String DESCENT = "azazel_descent";
     public static final String FALL = "azazel_fall";
     /** The two phases the mod marks (50% and 25% health): {@code PHASE[0]} the first, {@code PHASE[1]} the second. */
@@ -13,60 +16,98 @@ public final class AzazelBeats {
 
     private AzazelBeats() {}
 
+    /** A line's length in ticks (a guess from its words until it is recorded). */
+    public static int len(String line) {
+        return VoiceBank.ticks(BANK, line, 60);
+    }
+
     /**
-     * <b>The Descent</b>, every time the Chariot comes (the rite finished at the Blackstone Socle, an egg, a command, the Entity
-     * Respawner re-forming him): his mind, moved into the Nether, answers.
+     * <b>The Descent</b>, every time the Chariot comes (the rite at the Blackstone Socle, an egg, a command, the Entity Respawner):
      * <pre>
-     *  dark     black; the rite's ring on the floor draws itself, a bell
-     *  ring     the ring lights, gold and ancient debris, sparks climbing
-     *  column   the roof opens in a column of light; ash falls; wings beat somewhere above
-     *  descend  the Chariot comes down the column (his own spawn animation); the hall shakes
-     *  touch    he lands: a ring of gold goes out through the hall
-     *  mask     close on the faceless mask, burning
-     *  hands    "Hold out your hands."  (first person: yours rise)
-     *  wider    "Wider."
-     *  work     "...You carry my work."  (every gem you carry is drawn towards him)
-     *  title    THE DIVINE CHARIOT
+     *  dark      black; the congregation standing down the aisle, a low drone, the camera along the floor between them
+     *  rite      the rite's ring lights node by node, a bell for each; the believers' chant
+     *  column    the roof opens in a column of light; in it, something wrapped in wings coming down
+     *  descend   the cocoon lowers over the ring
+     *  unfurl    six wings burst open; the hall is hit by the light
+     *  kneel     "Kneel."  (over your shoulder: him, enormous; the congregation goes to its knees, row by row)
+     *  notKneel  "They kneel. You stand."  (from his side, then the room bending round the mask)
+     *  builders  "The Builders knelt. I gave them the power to chain gods."  (gems of the world's power, chained to his wheel)
+     *  knight    "The knight knelt. I gave him the Nether."  "He still thinks it is his."  (Helvar on gold strings; a laugh)
+     *  work      "And you... you wear my work."  (the gems in your gear torn out of you to him)
+     *  showcase  your gems circling him, slowly, the camera going round with them
+     *  rage      "Kneel. Or give it back."  (the wings come down; the hall is struck)
+     *  title     AZAZEL, the Divine Chariot
      * </pre>
      */
     public static final class Descent {
-        public final int dark = 0, ring = 56, column = 150, descend = 236, touch = 330, mask = 352, hands = 400, handsEnd = 446, wider = 484, widerEnd = 500,
-                work = 544, workEnd = 590, title = 636, release = 700, end = 712;
+        public final int dark = 0, rite = 110, column = 190, descend = 300, unfurl = 384, kneel = 446;
+        public final int notKneel = kneel + Math.max(62, len("kneel") + 40);
+        public final int builders = notKneel + len("not_kneel") + 44;
+        public final int knight = builders + len("builders") + 34;
+        public final int knight2 = knight + len("knight") + 14;
+        public final int work = knight2 + len("knight2") + 40;
+        public final int showcase = work + len("work") + 14;
+        public final int rage = showcase + 90;
+        public final int blow = rage + len("give") + 12;
+        public final int title = blow + 40, release = title + 84, end = release + 12;
     }
 
     /**
-     * <b>The Mind Broken</b>, his death. The mod's own end (his last line, the gold, the barrel) is kept; this is filmed over it and
-     * the mod's ending is let run once it is done. His mind, dying, speaks to his body ("my lord"):
+     * <b>The Mind Broken</b>, his death. The mod's own end (the gold, the barrel, his removal) is let run once it is done.
      * <pre>
-     *  fall     he cracks; the stagger; the mod's own death animation plays whole
-     *  sorry    "I'm sorry I failed to meet your expectations, my lord..."  (the mod's own line)
-     *  root     what the Grown kept in the root of the world, and the hand that closed on it (apotheosis)
-     *  mind     why he was two: the mind to the fire, the body to the stone
-     *  fool     the knight he gave a throne to
-     *  hold     what he condensed, let go
-     *  crack    the mask breaks; light tears out of him and goes down through the floor
-     *  dive     the light, through the Nether, out of frame
-     *  ladder   black; the rarities stand up one by one, the new ones last
-     *  loose    gems go out over the world; what has changed is told
-     *  title    THE MIND BROKEN, over the empty hall
+     *  struck    the blow; his wings fail one pair at a time; he sinks
+     *  no        "No... not to you."  (the face inside the wheel, the mask long gone)
+     *  root      "I saw what the Grown keep."  "The gardeners of this world... and their twin serpent gods. Day, and Night."
+     *            (the roots of the world light under the floor; two serpents of light, gold and deep blue, coil through them)
+     *  tend      "All the power at the root of the world... and they only tend it."
+     *  took      "So I took it."  "The sun. The moon. The blood of Titans. I pressed them into stone."  (the gems set, one by one)
+     *  dust      "Every blade you break gives my power back as dust."  (gear cracks into its materials)
+     *  shatter   "That is mine!" and his mind breaks: everything it held pours into you
+     *  absorb    (the moment it is yours: the ledger is written)
+     *  ladder    black; the rarities stand up, Common to Ancient; then three more past them
+     *  gems      the new gems, in a ring, long enough to see each
+     *  ember     the hall again; what is left of him, an ember, sinks through the floor: "Keep it, then. My body will come for it."
+     *  title     THE MIND BROKEN
      * </pre>
      */
     public static final class Fall {
-        public final int fall = 0, sorry = 40, sorryEnd = 118, root = 164, rootEnd = 284, mind = 330, mindEnd = 440, fool = 486, foolEnd = 604, hold = 650, holdEnd = 742,
-                crack = 786, plunge = 830, dive = 842, black = 924, ladder = 960, newTiers = 1090, loose = 1170, title = 1260, release = 1332, end = 1344;
+        public final int struck = 0, no = 128;
+        public final int root = no + len("no") + 30;
+        public final int root2 = root + len("root") + 12;
+        public final int tend = root2 + len("root2") + 18;
+        public final int took = tend + len("tend") + 30;
+        public final int took2 = took + len("took") + 10;
+        public final int dust = took2 + len("took2") + 30;
+        public final int shatter = dust + Math.max(len("dust") + 40, 116);
+        public final int absorb = shatter + Math.max(len("mine") + 14, 40);
+        public final int ladder = absorb + 64, beyond = ladder + 120, gems = beyond + 150;
+        public final int ember = gems + 190, whisper = ember + 30;
+        public final int title = whisper + len("keep") + 34, release = title + 84, end = release + 12;
     }
 
     /**
-     * <b>The Mask Cracks</b> (50% health) and <b>Only a Hand</b> (25%): the mod's phase changes, held for a few seconds. He is hit, the
-     * mask cracks (the mod's damaged look; at 25% its low model), he says two short things and spreads his wings; the fight goes on.
+     * <b>The Mask Cracks</b> (50% health) and <b>The Mask Falls</b> (25%): the mod's phase changes, held for a few seconds.
      * <pre>
      *  stagger  the blow: he recoils
-     *  crack    close on the mask as it breaks, gold falling off it
-     *  say      two lines
-     *  wings    wings spread; a ring of gold goes out through the hall
+     *  crack    close on the mask: it cracks (phase 1) or is torn off him, the face inside the wheel bared (phase 2)
+     *  a, b     two lines
+     *  rage     the wings come down; a ring of light goes out through the hall
      * </pre>
      */
     public static final class Phase {
-        public final int stagger = 0, crack = 30, a = 66, aEnd = 108, aUntil = 136, b = 142, bEnd = 188, bUntil = 222, wings = 196, shock = 226, release = 276, end = 288;
+        public final int stagger = 0, crack = 30, a = 74;
+        public final int b, rage, blow, release, end;
+
+        public Phase() {
+            this(1);
+        }
+
+        public Phase(int phase) {
+            b = a + len("phase" + phase + "_a") + 26;
+            rage = b + len("phase" + phase + "_b") + 6;
+            blow = rage + 12;
+            release = blow + 50;
+            end = release + 12;
+        }
     }
 }
