@@ -60,9 +60,9 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         if (t < b.quiet) return new Shot(lay.add(side.scale(7.5)).add(f.scale(3)).add(0, 0.8, 0), heart, 58, t == 50);
         if (t < b.thanks) {
             double k = (t - b.quiet) / (double) (b.thanks - b.quiet);
-            return new Shot(head.add(f.scale(3.0 - 0.5 * k)).add(side.scale(0.6)).add(0, 0.2, 0), head, 36, t == b.quiet);
+            return new Shot(head.add(f.scale(9.0 - 1.5 * k)).add(side.scale(1.6)).add(0, 0.8, 0), head, 36, t == b.quiet);
         }
-        if (t < b.title) return new Shot(head.add(f.scale(2.0)).add(side.scale(-0.3)).add(0, 0.1, 0), head, 30, t == b.thanks);
+        if (t < b.title) return new Shot(head.add(f.scale(7.2)).add(side.scale(-0.8)).add(0, 0.6, 0), head, 32, t == b.thanks);
         // craned up and away over the dark arena
         double k = IgnisFx.smooth((t - b.title) / (double) (b.end - b.title));
         return new Shot(lay.add(f.scale(6 + 12 * k)).add(side.scale(2 * k)).add(0, 3 + 15 * k, 0), lay.add(0, 1, 0), 60, t == b.title).asFree();
@@ -71,7 +71,8 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
     @Override
     public void act(SceneCtx c, Ignis_Entity e, IgnisPoseModel m, float time) {
         // his head sinks on his last words
-        rot(m, "head", ramp(time, b.thanks, b.thanks + 30), 16, 0, 0);
+        rot(m, "head", ramp(time, b.quiet, b.thanks + 30), 18, 0, 0);
+        rot(m, "upperbody", ramp(time, b.quiet, b.thanks), 8, 0, 0);
     }
 
     @Override
@@ -81,9 +82,12 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         float stutter = (float) (Math.sin(time * 2.3) * Math.sin(time * 0.9 + 1)) * 0.15F * (1 - out);
         float dim = 1F - 0.62F * out + stutter;
         float eyes = (0.55F - 0.35F * ramp(time, b.quiet, b.thanks)) * (1F - ramp(time, b.thanks + 8, b.thanks + 20));
+        // on his last kindness, for a moment, his eyes burn gold
+        float warm = VoiceBank.level(IgnisBeats.BANK, "death_thanks", time - b.thanks);
+        eyes += 0.7F * warm;
         eyes += 0.3F * VoiceBank.level(IgnisBeats.BANK, "death_quiet", time - b.quiet) * (1F - out * 0.5F);
         eyes *= 0.85F + 0.15F * Mth.sin(time * 1.7F);
-        return new IgnisStage.Look(0, dim, out, Math.max(0, eyes), 0xFF8A3A, 0, 0, 0);
+        return new IgnisStage.Look(0, dim, out, Math.max(0, eyes), warm > 0.05F ? 0xFFD27A : 0xFF8A3A, 0, 0, 0);
     }
 
     @Override
@@ -97,7 +101,7 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         Vec3 head = layHead != null ? layHead : heart;
         if (t == 0) {
             CineFx.flash(0xFFE0C0, 0.4F, 0.04F);
-            CineSound.flat("minecraft:entity.wither.death", 0.35F, 0.6F);
+            IgnisReal.flat("minecraft:entity.wither.death", 0.35F, 0.6F);
         }
         if (t > 40 && t < b.release) {
             // smoke and the last embers off him
@@ -109,12 +113,29 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
                 Ember.drift(heart.add((rnd.nextFloat() - 0.5) * 2, rnd.nextFloat(), (rnd.nextFloat() - 0.5) * 2), new Vec3(0, 0.05 + rnd.nextFloat() * 0.04, 0),
                         "minecraft:flame", 30, 0.2F, 0xFFFFFF, 0.9F);
             }
-            if ((t - 40) % 30 == 0 && t < b.title) CineSound.at("minecraft:block.fire.extinguish", heart, 1.2F, 0.5F + rnd.nextFloat() * 0.3F);
+            if ((t - 40) % 30 == 0 && t < b.title) IgnisReal.at("minecraft:block.fire.extinguish", heart, 1.2F, 0.5F + rnd.nextFloat() * 0.3F);
+        }
+        if (t == 0) {
+            CineFx.shake(heart, 50, 1.2F, 30);
+            IgnisReal.at("cataclysm:ignis_death", heart, 3, 0.9F);
+        }
+        // his kingdom leaving him: embers rising off him into the dark, a few at first, then a stream, as he names what he lost
+        if (t >= b.quiet - 10 && t < b.thanks + 10) {
+            int n = t % 2 == 0 ? 1 + (int) (2 * ramp(t, b.quiet, b.thanks)) : 0;
+            for (int i = 0; i < n; i++) {
+                Ember.drift(heart.add((rnd.nextFloat() - 0.5) * 2.4, (rnd.nextFloat() - 0.5) * 1.6, (rnd.nextFloat() - 0.5) * 2.4), new Vec3((rnd.nextFloat() - 0.5) * 0.02, 0.07 + rnd.nextFloat() * 0.06, (rnd.nextFloat() - 0.5) * 0.02),
+                        "minecraft:flame", 70 + rnd.nextInt(40), 0.05F + rnd.nextFloat() * 0.05F, 0xFFFFFF, 0.9F);
+            }
+        }
+        if (t == b.thanks + 12) {
+            // a last warmth: one soft gold ring from him, and the bell
+            IgnisReal.ring(head, 0, 0, 6F, 40, 0xFFD27A, 0.8F, true, 1);
+            IgnisReal.flat("minecraft:block.bell.resonate", 0.5F, 0.9F);
         }
         if (t == b.quiet) CineSound.line(IgnisBeats.BANK, "death_quiet", head, IgnisIntroScript.NAME, 0xD8A070);
         if (t == b.thanks) CineSound.line(IgnisBeats.BANK, "death_thanks", head, IgnisIntroScript.NAME, 0xD8A070);
         if (t == b.thanks + 16) {
-            CineSound.at("minecraft:block.candle.extinguish", head, 2, 0.6F);
+            IgnisReal.at("minecraft:block.candle.extinguish", head, 2, 0.6F);
             for (int i = 0; i < 6; i++) {
                 Ember.drift(head, new Vec3((rnd.nextFloat() - 0.5) * 0.05, 0.06, (rnd.nextFloat() - 0.5) * 0.05), "minecraft:big_smoke_" + rnd.nextInt(12), 40, 0.6F, 0x606060, 0.6F);
             }
@@ -122,12 +143,12 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.death"),
                     Component.translatable("cine.groidcinematics.ignis.death.sub"), 0xFFE7A8, 0xC88A3A, 18, 60, 30, 3.8F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.6F);
-            CineSound.flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.7F);
+            IgnisReal.flat("minecraft:block.bell.resonate", 0.7F, 0.6F);
+            IgnisReal.flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.7F);
         }
         if (t == gone - 4 && lay != null) {
             // blown away: his ashes off on the wind
-            CineSound.at("minecraft:entity.generic.extinguish_fire", lay.add(0, 1.5, 0), 3, 0.5F);
+            IgnisReal.at("minecraft:entity.generic.extinguish_fire", lay.add(0, 1.5, 0), 3, 0.5F);
             Vec3 wind = layFront.yRot(1.2F).scale(0.25);
             for (int i = 0; i < 160; i++) {
                 Vec3 p = lay.add((rnd.nextFloat() - 0.5) * 3, rnd.nextFloat() * 4, (rnd.nextFloat() - 0.5) * 3);
