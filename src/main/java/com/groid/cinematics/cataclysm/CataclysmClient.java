@@ -30,9 +30,14 @@ final class CataclysmClient {
             ClientScenes.register(IgnisBeats.DEATH, IgnisDeathScript::new);
             ClientScenes.register(com.groid.cinematics.cataclysm.monstrosity.MonstrosityBeats.CHARTER,
                     com.groid.cinematics.cataclysm.monstrosity.client.MonstrosityCharterScript::new);
+            com.groid.cinematics.cataclysm.scylla.client.ScyllaScripts.register();
+            CullingCompat.protect(new ResourceLocation("cataclysm", "scylla"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "ignis"));
             CullingCompat.protect(new ResourceLocation("cataclysm", "netherite_monstrosity"));
         }));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) com.groid.cinematics.cataclysm.CataFx.sweep();
+        });
         MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
             if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
                 com.groid.cinematics.cataclysm.ignis.client.IgnisStage.beginFrame(e.getPoseStack().last().pose(), e.getCamera().getPosition());

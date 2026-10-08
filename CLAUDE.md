@@ -8,7 +8,7 @@ pack release.
 
 Goal: make the Groid Pack feel like a real world with a story and characters, told through extravagant cutscenes for its
 bosses (the lore below is canon). Every **Mythic (T5)** boss first (`kubejs/server_scripts/boss_rewards.js`), plus the
-story-critical ones. Done: **Ignis**, **Helvar**, **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
+story-critical ones. Done: **Ignis**, **Helvar**, **Scylla**, **Netherite Monstrosity** (waking only so far). Repeat fights always play the full scenes (user's choice), including after
 a boss re-forms. Bosses speak in cloned voices (Helvar) or a stock TTS stand-in (Ignis) until theirs are cloned.
 
 ## Workflow (every task)
@@ -162,6 +162,21 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
 - `IgnisShackles` (Rekindling): Helvar's seal: 12 blue candles snuffed through the dark, a blue floor sigil that breaks at the
   ignition, 8 spectral chains from the ring to Ignis snapping in pairs (`snap()`, eyes..raise), geysers at ignite/raise/slam,
   a crown of fire from the raise.
+
+## Scylla (`cataclysm/scylla`)
+- Four scenes (`ScyllaBeats`, voiced, `voice/scylla.json`): **The Tide Wakes** (her spawn animation, state 24; asleep she is her **anchor**, state 23), **The Tide Rises** (Enchant 1, state 21, 2/3 health), **The Deep Stirs** (Enchant 2, state 22, 1/3), **Tide Stilled** (death, state 12, `deathtimer` 160). `ScyllaDirector` holds her state/`attackTicks` at the start (client: `Base.hold` restarts her AnimationState each tick, only until `release`),
+  detects each by state + `attackTicks <= 3`, and treats freshly spawned awake ones like the Monstrosity (`FRESH`).
+- The Wake: the Leviathan's whisper (chorus voice "The Deep") in dark water, Captain Cornelia's log card, a fleet's lanterns on the horizon
+  sunk by lightning, her confession from the anchor (the clerk is dead; "It sleeps because I paid..."; "I sank her ships"), then the
+  transformation (`Wake.TRANSFORM` 130 ticks): lightning on the anchor ever faster (`strikes`), Cataclysm Wave entities rolling in,
+  a whirlpool, thunder, her unfolding. Keep dialogue short (the user: "too much long dialogue"); voice ceiling 0.5 / -12.5 LUFS (the
+  first master clipped).
+- Effects (`ScyllaFx`, uses `CataFx`): Bolt_strike (coloured bolts), Abyss_Mark (the Leviathan's sigil), Wave_Entity (`setState(1)`, yaw sets its
+  direction), Lightning_Storm; vanilla spray/bubbles/rain. Test: `-Pautoshot=scylla` (prismarine dais at 2000 100 2000 in the sea),
+  `/groidcine scylla wake|tide|deep|death`. Config `scylla`.
+- Voice: cloned from the user's `~/Desktop/scylla.mp3` (Melania, Elden Ring: kept in `tools/.cache/voice/scylla/ref/`, joined clip + transcript;
+  the clone leaks "I dreamt for so long..." at the start: `LEAKS_BY['scylla']`). Whisper line uses the CHORUS treatment.
+- Worktrees: when another session shares the checkout, use `git worktree add ../GroidCinematics-<task> -b claude/<task>` (symlink `libs`).
 
 ## Netherite Monstrosity (`cataclysm/monstrosity`)
 - **The Charter** (`MonstrosityBeats.Charter`, wordless but for Helvar's order): its first waking (attack state 2, AWAKE) is
