@@ -1,5 +1,6 @@
 package com.groid.cinematics.cataclysm.ignis.client;
 
+import com.groid.cinematics.cataclysm.CataFx;
 import com.github.L_Ender.cataclysm.blockentities.AltarOfFire_Block_Entity;
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity;
 import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
@@ -31,7 +32,7 @@ import static com.groid.cinematics.cataclysm.ignis.client.IgnisStage.rot;
 /**
  * The Rekindling: Burning Ashes on the Altar of Fire, ten thousand years after the Burning Quarrel. Ignis, the king of the
  * Nether, comes home to find his jailer dead and his throne held by the one who killed him. Every effect is Cataclysm's own
- * (its Flame Strikes, Flame Jets, rings, roars and after-images: {@link IgnisReal}) or the game's particles; nothing is drawn
+ * (its Flame Strikes, Flame Jets, rings, roars and after-images: {@link com.groid.cinematics.cataclysm.CataFx}) or the game's particles; nothing is drawn
  * by hand but the pillar at the ignition and the shockwave on the floor.
  * <pre>
  *  offer   low by the altar, pushing in: the ashes flare
@@ -270,8 +271,8 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.title"),
                     Component.translatable("cine.groidcinematics.ignis.epithet"), 0xFFE08A, 0xFF4A10, 14, 58, 24));
-            IgnisReal.flat("minecraft:entity.wither.spawn", 0.55F, 0.75F);
-            IgnisReal.flat("minecraft:block.bell.resonate", 0.8F, 0.5F);
+            CataFx.flat("minecraft:entity.wither.spawn", 0.55F, 0.75F);
+            CataFx.flat("minecraft:block.bell.resonate", 0.8F, 0.5F);
         }
         CineFx.vignette(t >= b.dark && t < b.ignite ? 0.6F : t < b.title ? 0.3F : 0);
         // embers on the air from the moment the roads are lit
@@ -300,19 +301,19 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
     private void offering(SceneCtx c, int t, RandomSource rnd) {
         Vec3 a = c.anchor;
         if (t == 0) {
-            IgnisReal.at("minecraft:item.firecharge.use", a, 2, 0.7F);
-            IgnisReal.at("minecraft:block.respawn_anchor.charge", a, 2, 0.6F);
+            CataFx.at("minecraft:item.firecharge.use", a, 2, 0.7F);
+            CataFx.at("minecraft:block.respawn_anchor.charge", a, 2, 0.6F);
             IgnisFx.burst(a.add(0, 1.1, 0), 14, 0.12F, 0.12F, rnd, false);
         }
         if (t < b.dark && t % 3 == 0) {
             Ember.drift(a.add(rnd.nextFloat() - 0.5, 1.1, rnd.nextFloat() - 0.5), new Vec3(0, 0.04 + rnd.nextFloat() * 0.05, 0), "minecraft:flame", 30, 0.18F, 0xFFFFFF, 1);
         }
         if (t == b.dark) {
-            IgnisReal.flat("minecraft:block.fire.extinguish", 1.6F, 0.55F);
-            IgnisReal.flat("minecraft:block.beacon.deactivate", 1.4F, 0.5F);
+            CataFx.flat("minecraft:block.fire.extinguish", 1.6F, 0.55F);
+            CataFx.flat("minecraft:block.beacon.deactivate", 1.4F, 0.5F);
         }
-        if (t == b.dark + 6) IgnisReal.flat("minecraft:block.fire.extinguish", 1.2F, 0.75F);
-        if (t >= b.dark + 12 && t < b.veins && (t - b.dark - 12) % 22 == 0) IgnisReal.flat("minecraft:entity.warden.heartbeat", 1.3F, 0.75F);
+        if (t == b.dark + 6) CataFx.flat("minecraft:block.fire.extinguish", 1.2F, 0.75F);
+        if (t >= b.dark + 12 && t < b.veins && (t - b.dark - 12) % 22 == 0) CataFx.flat("minecraft:entity.warden.heartbeat", 1.3F, 0.75F);
     }
 
     /** Helvar's twelve blue candles: burning alone in the dark, put out one by one as the king learns his jailer is dead. */
@@ -328,13 +329,13 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             if (t < out) {
                 if (t % 2 == 0) Ember.drift(candles[i], new Vec3(0, 0.02, 0), "minecraft:soul_fire_flame", 12, 0.28F, 0xFFFFFF, 0.9F);
             } else if (t == out) {
-                IgnisReal.at("minecraft:block.candle.extinguish", candles[i], 4F, 0.7F);
+                CataFx.at("minecraft:block.candle.extinguish", candles[i], 4F, 0.7F);
                 for (int k = 0; k < 4; k++) {
                     Ember.drift(candles[i], new Vec3((rnd.nextFloat() - 0.5) * 0.04, 0.06, (rnd.nextFloat() - 0.5) * 0.04), "minecraft:big_smoke_" + rnd.nextInt(12), 40, 0.5F, 0x303840, 0.6F);
                 }
             }
         }
-        if (t == b.helvar + 4 + span) IgnisReal.flat("minecraft:block.beacon.deactivate", 1.0F, 0.4F);
+        if (t == b.helvar + 4 + span) CataFx.flat("minecraft:block.beacon.deactivate", 1.0F, 0.4F);
     }
 
     /** Fire down the four roads: a Flame Jet every other step of each, from its gate in to the altar. */
@@ -346,18 +347,18 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             if ((t - b.veins - i * 7) % 2 != 0 || j < 0 || j >= pts.size()) continue;
             Vec3 p = pts.get(j);
             if (p == null) continue;
-            if (j % 2 == 0) IgnisReal.strike(p, 2.0F, 36, 4, 0, false);
+            if (j % 2 == 0) CataFx.strike(p, 2.0F, 36, 4, 0, false);
             if (j == 0) {
                 IgnisFx.burst(p, 40, 0.35F, 0.35F, rnd, false);
-                IgnisReal.at("minecraft:item.firecharge.use", p, 6, 0.6F);
+                CataFx.at("minecraft:item.firecharge.use", p, 6, 0.6F);
             }
             if (j % 3 == 0) {
-                IgnisReal.at("cataclysm:flame_burst", p, 4, 0.7F + rnd.nextFloat() * 0.3F);
+                CataFx.at("cataclysm:flame_burst", p, 4, 0.7F + rnd.nextFloat() * 0.3F);
                 CineFx.shake(c.anchor, 40, 0.12F, 6);
             }
         }
         if (t == b.veins + 70) {
-            IgnisReal.flat("cataclysm:ignis_earthquake", 1.0F, 0.8F);
+            CataFx.flat("cataclysm:ignis_earthquake", 1.0F, 0.8F);
             CineFx.shake(c.anchor, 30, 0.35F, 30);
         }
     }
@@ -368,13 +369,13 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         if (t < b.vortex || t >= b.ignite) return;
         float k = (t - b.vortex) / (float) (b.ignite - b.vortex);
         if (t == b.vortex) {
-            IgnisReal.at("minecraft:block.portal.trigger", a.add(0, 2, 0), 3, 0.55F);
-            IgnisReal.strike(a, 9F, b.ignite - b.vortex + 12, 30, 0, false);
+            CataFx.at("minecraft:block.portal.trigger", a.add(0, 2, 0), 3, 0.55F);
+            CataFx.strike(a, 9F, b.ignite - b.vortex + 12, 30, 0, false);
         }
-        if ((t - b.vortex) % 16 == 0) IgnisReal.at("minecraft:entity.blaze.ambient", a.add(0, 2, 0), 3, 0.5F + 0.3F * k);
+        if ((t - b.vortex) % 16 == 0) CataFx.at("minecraft:entity.blaze.ambient", a.add(0, 2, 0), 3, 0.5F + 0.3F * k);
         if ((t - b.vortex) % 12 == 0) {
             // rings of fire closing on the altar
-            IgnisReal.ring(a.add(0, 0.2, 0), 0, 90, 26F, 34, FIRE, 0.95F, false, 2);
+            CataFx.ring(a.add(0, 0.2, 0), 0, 90, 26F, 34, FIRE, 0.95F, false, 2);
             CineFx.shake(a, 50, 0.1F + 0.25F * k, 8);
         }
         int n = 2 + (int) (k * 4);
@@ -392,15 +393,15 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         if (t == b.ignite) {
             CineFx.flash(0xFFE6B8, 1.0F, 0.055F);
             CineFx.shake(a, 45, 1.3F, 34);
-            IgnisReal.flat("minecraft:entity.generic.explode", 1.6F, 0.6F);
-            IgnisReal.flat("cataclysm:flame_burst", 1.6F, 0.8F);
-            IgnisReal.flat("minecraft:entity.lightning_bolt.thunder", 1.0F, 0.6F);
+            CataFx.flat("minecraft:entity.generic.explode", 1.6F, 0.6F);
+            CataFx.flat("cataclysm:flame_burst", 1.6F, 0.8F);
+            CataFx.flat("minecraft:entity.lightning_bolt.thunder", 1.0F, 0.6F);
             IgnisFx.burst(a.add(0, 1, 0), 90, 0.9F, 0.8F, rnd, false);
-            for (int i = 0; i < 8; i++) IgnisReal.jet(a.add(Math.cos(i * Math.PI / 4) * 4.5, 0, Math.sin(i * Math.PI / 4) * 4.5), 0, i % 2);
+            for (int i = 0; i < 8; i++) CataFx.jet(a.add(Math.cos(i * Math.PI / 4) * 4.5, 0, Math.sin(i * Math.PI / 4) * 4.5), 0, i % 2);
         }
         if (t > b.ignite && t < b.eyes + 24 && (t - b.ignite) % 9 == 0) {
-            IgnisReal.at("minecraft:block.fire.ambient", a.add(0, 3, 0), 4, 0.5F);
-            IgnisReal.at("minecraft:entity.blaze.burn", a.add(0, 3, 0), 3, 0.5F);
+            CataFx.at("minecraft:block.fire.ambient", a.add(0, 3, 0), 4, 0.5F);
+            CataFx.at("minecraft:entity.blaze.burn", a.add(0, 3, 0), 3, 0.5F);
         }
         if (t > b.ignite && t < b.eyes + 20) {
             // sparks shot up the pillar
@@ -411,25 +412,25 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         }
         if (t > b.forged && t < b.rise + 30 && t % 7 == 0) CineFx.shake(a, 40, 0.1F + 0.2F * ramp(t, b.forged, b.eyes + 14), 6);
         if (t == b.eyes + 8) {
-            IgnisReal.flat("minecraft:block.beacon.power_select", 1.2F, 0.7F);
-            IgnisReal.flat("minecraft:entity.blaze.shoot", 1.2F, 0.5F);
+            CataFx.flat("minecraft:block.beacon.power_select", 1.2F, 0.7F);
+            CataFx.flat("minecraft:entity.blaze.shoot", 1.2F, 0.5F);
             CineFx.flash(0xFFB050, 0.25F, 0.08F);
         }
         if (t == b.eyes + 22) {
-            IgnisReal.at("minecraft:block.fire.extinguish", a.add(0, 3, 0), 3, 0.6F);
+            CataFx.at("minecraft:block.fire.extinguish", a.add(0, 3, 0), 3, 0.6F);
             for (int i = 0; i < 40; i++) {
                 double ang = rnd.nextDouble() * Math.PI * 2, r = rnd.nextDouble() * 3;
                 Ember.drift(a.add(Math.cos(ang) * r, 2 + rnd.nextDouble() * 10, Math.sin(ang) * r), new Vec3(0, -0.05, 0), "minecraft:flame", 30, 0.15F, 0xFFFFFF, 1);
             }
         }
         if (t == b.rise + 4 && ignis != null) {
-            IgnisReal.at("cataclysm:ignis_ambient", head, 3, 0.8F);
-            IgnisReal.at("minecraft:item.armor.equip_netherite", heart, 3, 0.5F);
+            CataFx.at("cataclysm:ignis_ambient", head, 3, 0.8F);
+            CataFx.at("minecraft:item.armor.equip_netherite", heart, 3, 0.5F);
         }
         if (t == b.raise && ignis != null) {
-            IgnisReal.at("minecraft:item.firecharge.use", IgnisStage.tipOr(ignis), 3, 0.6F);
-            IgnisReal.at("minecraft:entity.blaze.shoot", IgnisStage.tipOr(ignis), 3, 0.6F);
-            IgnisReal.flat("cataclysm:flame_burst", 1.2F, 0.6F);
+            CataFx.at("minecraft:item.firecharge.use", IgnisStage.tipOr(ignis), 3, 0.6F);
+            CataFx.at("minecraft:entity.blaze.shoot", IgnisStage.tipOr(ignis), 3, 0.6F);
+            CataFx.flat("cataclysm:flame_burst", 1.2F, 0.6F);
         }
         if (t >= b.raise - 6 && t < b.you + 4 && ignis != null && IgnisStage.swordHilt != null) {
             // fire running up the blade
@@ -448,38 +449,38 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         if (t == b.king) {
             CineFx.flash(0xFFE6B8, 0.35F, 0.1F);
             CineFx.shake(a, 90, 0.5F, 16);
-            IgnisReal.flat("cataclysm:ignis_earthquake", 1.2F, 0.7F);
-            IgnisReal.flat("minecraft:entity.generic.explode", 1.2F, 0.6F);
+            CataFx.flat("cataclysm:ignis_earthquake", 1.2F, 0.7F);
+            CataFx.flat("minecraft:entity.generic.explode", 1.2F, 0.6F);
             for (int i = 0; i < 10; i++) {
                 double ang = Math.PI * 2 * i / 10;
-                IgnisReal.strike(floorPoint(c, ang, 19), 4F, 50, 8, i, false);
+                CataFx.strike(floorPoint(c, ang, 19), 4F, 50, 8, i, false);
             }
         }
-        if (t >= b.king && t < b.you && ignis != null && t % 14 == 0) IgnisReal.afterImage(ignis, FIRE, 26);
+        if (t >= b.king && t < b.you && ignis != null && t % 14 == 0) CataFx.afterImage(ignis, FIRE, 26);
         // the realm answers: each pillar of the horizon stands up with a roar through the floor
         if (t >= b.domain && (t - b.domain) % 3 == 0 && (t - b.domain) / 3 < HORIZON) {
             Vec3 p = horizon(c, (t - b.domain) / 3);
-            IgnisReal.strike(p, 4.5F, 140, 12, 0, false);
-            IgnisReal.at("cataclysm:flame_burst", p, 6, 0.5F + rnd.nextFloat() * 0.2F);
-            IgnisReal.at("minecraft:block.lava.extinguish", p, 5, 0.4F);
+            CataFx.strike(p, 4.5F, 140, 12, 0, false);
+            CataFx.at("cataclysm:flame_burst", p, 6, 0.5F + rnd.nextFloat() * 0.2F);
+            CataFx.at("minecraft:block.lava.extinguish", p, 5, 0.4F);
             CineFx.shake(a, 60, 0.15F, 6);
         }
         if (t == b.domain) {
-            IgnisReal.flat("minecraft:entity.wither.ambient", 1.0F, 0.5F);
-            IgnisReal.flat("cataclysm:ignis_earthquake", 1.0F, 0.6F);
+            CataFx.flat("minecraft:entity.wither.ambient", 1.0F, 0.5F);
+            CataFx.flat("cataclysm:ignis_earthquake", 1.0F, 0.6F);
         }
         if (t >= b.domain && t < b.point && t % 8 == 0) CineFx.shake(a, 60, 0.08F + 0.08F * ramp(t, b.domain, b.reclaim), 8);
-        if (t >= b.domain && t < b.burn + 20 && t % 14 == 0) IgnisReal.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.5F);
+        if (t >= b.domain && t < b.burn + 20 && t % 14 == 0) CataFx.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.5F);
         // his crown: a halo of rings behind his head, turned to the camera, one after another
         if (ignis != null && t >= b.reclaim - 10 && t < b.title + 30 && t % 5 == 0) {
             Vec3 behind = head.add(0, 0.5, 0).subtract(IgnisFx.facing(ignis, c).scale(1.4));
-            IgnisReal.ring(behind, 0, 0, 7F, 26, FIRE, 0.9F, true, 0);
-            if (t % 10 == 0) IgnisReal.ring(behind, 0, 0, 12F, 30, GOLD, 0.6F, true, 1);
+            CataFx.ring(behind, 0, 0, 7F, 26, FIRE, 0.9F, true, 0);
+            if (t % 10 == 0) CataFx.ring(behind, 0, 0, 12F, 30, GOLD, 0.6F, true, 1);
         }
         // a sigil burning into the floor under you as he names you, erupting as he finishes
         if (t == b.you + 10) {
             var me = Minecraft.getInstance().player;
-            if (me != null) IgnisReal.strike(me.position(), 3.2F, 60, 40, 0, false);
+            if (me != null) CataFx.strike(me.position(), 3.2F, 60, 40, 0, false);
         }
         // his aura: flame wheeling off him in sheets
         if (ignis != null && t >= b.king && t < b.title + 40) {
@@ -503,7 +504,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             Vec3 base = new Vec3(IgnisStage.shieldOr(ignis).x, a.y, IgnisStage.shieldOr(ignis).z);
             for (int i = 0; i < 14; i++) {
                 double ang = Math.PI * 2 * i / 14, r = 6 + 5 * (i % 3);
-                IgnisReal.strike(floor(c, base, ang, r), 3.5F, b.slam - b.burn + 44, b.slam - b.burn - 6, 0, false);
+                CataFx.strike(floor(c, base, ang, r), 3.5F, b.slam - b.burn + 44, b.slam - b.burn - 6, 0, false);
             }
         }
         if (t > b.burn && t < b.slam) {
@@ -520,9 +521,9 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         if (t == b.slam) {
             Vec3 at = ignis != null ? IgnisStage.shieldOr(ignis) : a;
             Vec3 floor = new Vec3(at.x, a.y, at.z);
-            IgnisReal.flat("cataclysm:sword_stomp", 1.6F, 0.8F);
-            IgnisReal.flat("minecraft:entity.generic.explode", 1.2F, 0.75F);
-            IgnisReal.at("minecraft:block.anvil.land", at, 3, 0.5F);
+            CataFx.flat("cataclysm:sword_stomp", 1.6F, 0.8F);
+            CataFx.flat("minecraft:entity.generic.explode", 1.2F, 0.75F);
+            CataFx.at("minecraft:block.anvil.land", at, 3, 0.5F);
             CineFx.shake(a, 50, 1.6F, 34);
             CineFx.flash(0xFF9A40, 0.5F, 0.07F);
             for (int i = 0; i < 70; i++) {
