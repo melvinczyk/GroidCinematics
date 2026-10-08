@@ -136,7 +136,10 @@ public final class AzazelFallScript implements CineScript {
             Vec3 eye = new Vec3(chest.x + 0.3, y + 4 * (1 - e) + 3, chest.z + 0.3);
             return new Shot(eye, new Vec3(chest.x, y - 12 - 20 * e, chest.z), 70 + 25 * (float) e, (float) (6 * e), t == B.plunge).asFree();
         }
-        if (t < B.title) return null;
+        if (t < B.title) {
+            // black, and the camera held (it keeps the world's own HUD, chat and all, off the screen) somewhere unseen
+            return new Shot(new Vec3(chest.x + 0.3, chest.y - 60, chest.z + 0.3), new Vec3(chest.x, chest.y - 90, chest.z), 70, 0, false).asFree();
+        }
         // the empty hall, from low in the aisle, the light still falling through the roof
         double k = smooth(prog(T, B.title, B.release));
         return new Shot(P(c, 14 + 3 * k, 1.0 + 1.5 * k, 1.3 + 0.8 * k), P(c, 0, 0, 5.5 + 0.8 * k), 66, (float) (-1 + 2 * k), t == B.title);
@@ -314,7 +317,7 @@ public final class AzazelFallScript implements CineScript {
         float life = 1F - (float) smooth(prog(T, B.fool + 10, B.fool + 50));
         if (k <= 0.01F || life <= 0.01F) return;
         Vec3 ch = chest(c);
-        Vec3 up = ch.add(0, 1.2 + 3.2 * k, 0), down = ch.add(0, -ch.y + floorY - 40 * k + 1.2 * 0, 0);
+        Vec3 up = ch.add(0, 2.4 + 3.2 * k, 0), down = ch.add(0, -ch.y + floorY - 40 * k + 1.2 * 0, 0);
         var gt = CineRenderTypes.additive(GLOW);
         VertexConsumer gv = buffers.getBuffer(gt);
         float pulse = 0.85F + 0.15F * Mth.sin(T * 0.4F);
@@ -338,10 +341,10 @@ public final class AzazelFallScript implements CineScript {
         if (knight == null) return;
         float k = (float) (smooth(prog(T, B.fool - 10, B.fool + 40)) * (1 - smooth(prog(T, B.hold, B.hold + 30))));
         if (k <= 0.02F) return;
-        Vec3 at = P(c, 3.6, 1.2, 0).with(net.minecraft.core.Direction.Axis.Y, floorY);
+        Vec3 at = P(c, 4.8, -3.0, 0).with(net.minecraft.core.Direction.Axis.Y, floorY);
         float yaw = c.yaw + 180F + (float) (Math.sin(T * 0.05) * 3);
         buffers.endBatch();
-        Ghost.draw(knight, at, yaw, 0.8F, Draw.argb(0.2F * k, 1F, 0.16F, 0.14F), ps, buffers, cam, partial, e -> {
+        Ghost.draw(knight, at, yaw, 0.75F, Draw.argb(0.16F * k, 1F, 0.16F, 0.14F), ps, buffers, cam, partial, e -> {
             if (e instanceof net.minecraft.world.entity.LivingEntity l) l.tickCount = (int) T;
         }, false, false);
         buffers.endBatch();
@@ -471,11 +474,11 @@ public final class AzazelFallScript implements CineScript {
         if (fadeOut <= 0.01F) return;
         var font = Minecraft.getInstance().font;
         int n = 9;
-        int pw = Math.min(h / 7, w / (n + 2));
+        int pw = Math.min(h / 9, w / (n + 2));
         int gap = pw / 3;
         int total = n * pw + (n - 1) * gap;
         int x0 = (w - total) / 2;
-        int base = (int) (h * 0.66F);
+        int base = (int) (h * 0.8F);
         RenderSystem.enableBlend();
         for (int i = 0; i < n; i++) {
             int at = i < 6 ? B.ladder + i * 14 : B.newTiers + (i - 6) * 26;
@@ -564,7 +567,7 @@ public final class AzazelFallScript implements CineScript {
             float s = i == 0 ? Math.max(1.6F, h / 380F) : Math.max(1.2F, h / 520F);
             var pose = g.pose();
             pose.pushPose();
-            pose.translate(w / 2F, h * (0.07F + 0.05F * i) + (i > 0 ? h * 0.02F : 0), 0);
+            pose.translate(w / 2F, h * (0.06F + 0.045F * i) + (i > 0 ? h * 0.02F : 0), 0);
             pose.scale(s, s, 1);
             g.drawString(font, line, -font.width(line) / 2, 0, ((int) (a * 255) << 24) | (i == 0 ? 0xFFF1CF : 0xF2C25A), false);
             pose.popPose();

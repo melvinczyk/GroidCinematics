@@ -206,6 +206,14 @@ public final class AzazelDescentScript implements CineScript {
                 Ember.drift(p, new Vec3(0, -0.22 - rnd.nextDouble() * 0.12, 0), "minecraft:ash", 50, 0.16F, 0x5A4A44, 0.7F);
             }
         }
+        // ---- he burns: flame and ash lifting off the frame and the feathers the whole time he is there
+        if (t >= B.descend - 10 && t < B.release) {
+            for (int i = 0; i < 2; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2, r = 0.8 + rnd.nextDouble() * 5.5;
+                Vec3 p = pf.pos.add(Math.cos(a) * r, 1.2 + rnd.nextDouble() * 2.6, Math.sin(a) * r);
+                Ember.drift(p, new Vec3(0, 0.03 + rnd.nextDouble() * 0.04, 0), rnd.nextInt(4) == 0 ? "minecraft:ash" : "minecraft:flame", 20 + rnd.nextInt(16), 0.08F + rnd.nextFloat() * 0.1F, rnd.nextBoolean() ? HONEY : GOLD, 0.85F);
+            }
+        }
         // ---- wings, nearer
         if (t >= B.descend - 40 && t < B.touch && t % 14 == 0) CineSound.at("netherman:wing" + (1 + rnd.nextInt(3)), floor.add(0, 14 * (1 - prog(T, B.descend, B.touch)), 0), 3F, 0.7F);
         if (t == B.descend) {

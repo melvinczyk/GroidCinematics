@@ -38,6 +38,10 @@ public final class AzazelShots {
             scout();
             return;
         }
+        if (mode.equals("azazelledger")) {
+            ledger();
+            return;
+        }
         arrive();
         if (mode.equals("azazeldeath")) {
             // the death alone, for tuning it: a Chariot made with the director silenced, then a last blow
@@ -202,7 +206,15 @@ public final class AzazelShots {
                 });
                 return true;
             });
-            AutoShot.wait(10);
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
+                    GroidCinematics.LOG.info("[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}", phase, a.getHealth(), a.getMaxHealth(),
+                            a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.PHASE_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE),
+                            a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.MERCY_TICK), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO), a.tickCount, a.isNoAi(), a.isInvisible());
+                }
+                return true;
+            });
             AutoShot.waitScene(AzazelBeats.PHASE[ph - 1]);
             AutoShot.wait(40);
             AutoShot.step((mc, p) -> {
@@ -235,6 +247,44 @@ public final class AzazelShots {
             AutoShot.grab(mc, "az_after_death_" + n + ".png");
             return true;
         });
+    }
+
+    /**
+     * The ledger as data reads it: a test pack in the world ({@code run/saves/azazel_flat/datapacks/groid_test}: a loot table and a recipe
+     * gated behind {@code groidcinematics:ledger}) before the flag, after it, and after a {@code /reload}.
+     */
+    private static void ledger() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "groidcine azazel ledger clear chariot_dead");
+            AutoShot.cmd(p, "clear @s");
+            AutoShot.cmd(p, "loot give @s loot groid:gated");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: flag unset: gated loot gave {} diamond(s), recipe present: {}", p.getInventory().countItem(Items.DIAMOND),
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "groidcine azazel ledger set chariot_dead");
+            AutoShot.cmd(p, "loot give @s loot groid:gated");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: flag set: gated loot gave {} diamond(s) in all, recipe present (before /reload): {}", p.getInventory().countItem(Items.DIAMOND),
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "scoreboard players get chariot_dead groid_ledger");
+            AutoShot.cmd(p, "reload");
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] ledger test: after /reload: recipe present: {}",
+                    p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
+            AutoShot.cmd(p, "groidcine azazel ledger clear chariot_dead");
+            return true;
+        });
+        AutoShot.wait(10);
     }
 
     private static void quietChariot() {
