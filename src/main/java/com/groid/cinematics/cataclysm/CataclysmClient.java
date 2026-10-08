@@ -33,10 +33,19 @@ final class CataclysmClient {
             com.groid.cinematics.client.dev.AutoShot.flat = true;
             com.groid.cinematics.client.dev.AutoShot.deepFlat = true;
         }
+        if (com.groid.cinematics.client.dev.AutoShot.mode().equals("scyllareal")) {
+            com.groid.cinematics.client.dev.AutoShot.world = "scylla_real";
+        } else if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("scylla")) {
+            // a fresh superflat world each run (delete run/saves/scylla_flat first): the whole Acropolis placed clean in it
+            com.groid.cinematics.client.dev.AutoShot.world = "scylla_flat";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+            com.groid.cinematics.client.dev.AutoShot.deepFlat = true;
+        }
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);
             EntityRenderers.register(ModEntities.MALEDICTUS.get(), com.groid.cinematics.cataclysm.maledictus.client.MaledictusCineRenderer::new);
+            EntityRenderers.register(ModEntities.SCYLLA.get(), com.groid.cinematics.cataclysm.scylla.client.ScyllaCineRenderer::new);
             ClientScenes.register(IgnisBeats.INTRO, IgnisIntroScript::new);
             ClientScenes.register(IgnisBeats.SOULFIRE, IgnisSoulfireScript::new);
             ClientScenes.register(IgnisBeats.BERSERK, IgnisBerserkScript::new);

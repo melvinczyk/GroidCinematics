@@ -15,6 +15,8 @@ import com.groid.cinematics.scene.VoiceBank;
 public final class ScyllaBeats {
     public static final String BANK = "scylla";
     public static final String WAKE = "scylla_wake", TIDE = "scylla_tide", DEEP = "scylla_deep", DEATH = "scylla_death";
+    /** Dev: the pose lab (see ScyllaLabScript): a scene that never ends on a held Scylla. */
+    public static final String LAB = "scylla_lab";
     /** Cataclysm's attack states for her: asleep, the waking animation, the two phase changes, her death. */
     public static final int SLEEP = 23, SPAWN = 24, ENCHANT_1 = 21, ENCHANT_2 = 22, DEATH_STATE = 12;
     /** Lengths of her own animations (ticks): the waking, the phase changes. */

@@ -126,14 +126,17 @@ public final class ScyllaDirector {
                 s.stop();
                 return;
             }
+            m.setDeltaMovement(Vec3.ZERO);
+            face(m, yaw);
             if (t < b.release) {
                 // still asleep: her waking clock back to the start, turned to whoever she will wake on
                 m.setAttackState(ScyllaBeats.SPAWN);
                 m.attackTicks = 0;
-                m.setDeltaMovement(Vec3.ZERO);
-                face(m, yaw);
-            } else if (m.getPersistentData().contains(HELD)) {
-                release(m);
+            } else {
+                // her own waking plays (the client sees it from this tick), and she stands in it, eyes lit, until the scene is over:
+                // no AI, so the fight does not start under the title. The release is the scene's end.
+                if (t == b.release) m.attackTicks = 0;
+                m.setEye(true);
             }
         }, () -> release(m));
         scene.setSubject(m);
