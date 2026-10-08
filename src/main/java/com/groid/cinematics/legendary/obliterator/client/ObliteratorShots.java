@@ -117,9 +117,9 @@ public final class ObliteratorShots {
     private static void stationDoor() {
         stationBuild();
         ObliteratorBeats.Wake w = new ObliteratorBeats.Wake(true);
-        int[] at = new int[40];
-        int n = 0;
-        for (int t = 4; t < w.end && n < at.length; t += Math.max(20, w.end / 36)) at[n++] = t;
+        int[] at = {4, w.beam + 10, w.eye + 50, w.hounds + 30, w.door + 10, w.spawn + 20, w.build + 20, w.stand - 12, w.stand + 14, w.stand + 24, w.stand + 38, w.stand + 50, w.stand + 70,
+                w.ignis + 12, w.ignis + 50, w.ignis + 90, w.ignis + 130, w.ignis + 170, w.roar + 10, w.roar + 50, w.name + 40, w.doom - 4, w.doom + 12, w.doom + 40, w.title + 10, w.end - 6};
+        int n = at.length;
         AutoShot.shots(ObliteratorBeats.WAKE, java.util.Arrays.copyOf(at, n));
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine obliterator crystal");
@@ -145,8 +145,8 @@ public final class ObliteratorShots {
         });
         ObliteratorBeats.Freed f = new ObliteratorBeats.Freed();
         AutoShot.shots(ObliteratorBeats.FREED, 4, 40, f.climb - 10, f.climb + 50, f.voidAt + 8, f.seal + 26, f.dead + 40, f.crack + 20, f.open + 30, f.thanks + 40, f.shatter + 6, f.shatter + 24,
-                f.rule + 10, f.rule + 70, f.rule + 140, f.scout + 6, f.scout + 30, f.scout + 56, f.arrive + 6, f.stare + 20, f.see + 8, f.hound + 12, f.wake + 20, f.order + 24, f.hunt + 16,
-                f.hunt + 44, f.home + 20, f.release + 6, f.end - 6);
+                f.rule + 10, f.rule + 70, f.rule + 140, f.scout + 6, f.scout + 30, f.scout + 56, f.arrive + 6, f.arrive + 30, f.stare + 20, f.see + 8, f.hound + 12, f.hound + 36, f.face + 16, f.face + 36,
+                f.ignite + 3, f.ignite + 20, f.wake + 20, f.wake + 38, f.order + 24, f.hunt + 10, f.hunt + 34, f.hunt + 50, f.hunt + 64, f.hunt + 74, f.hunt + 84, f.home + 20, f.release + 6, f.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "data merge entity @e[type=minecraft:ender_dragon,limit=1,sort=nearest] {Health:0f}");
             return true;

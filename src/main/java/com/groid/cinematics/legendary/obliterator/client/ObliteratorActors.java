@@ -77,6 +77,9 @@ final class ObliteratorActors {
             AnimationState s = switch (mode) {
                 case "sleep" -> p.sleepAnimationState;
                 case "awaken" -> p.awakenAnimationState;
+                case "idle2" -> p.idle2AnimationState;
+                case "stomp" -> p.stompComboAnimationState;
+                case "slam" -> p.teleportSlamAnimationState;
                 default -> p.idleAnimationState;
             };
             s.start(p.tickCount - Math.max(0, elapsed));

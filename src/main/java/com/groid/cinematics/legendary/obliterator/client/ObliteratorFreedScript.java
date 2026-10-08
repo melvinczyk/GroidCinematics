@@ -44,7 +44,7 @@ public final class ObliteratorFreedScript implements CineScript {
 
     private final ObliteratorBeats.Freed b = new ObliteratorBeats.Freed();
     // the stage, laid out once from the scene's own context (the same on every client)
-    private Vec3 a, out, front, voidCam, eye, hall, player, meet;
+    private Vec3 a, out, front, voidCam, eye, hall, player, meet, flat, scoutEnd;
     private Vec3 lastDragon, held;
 
     private void stage(SceneCtx c) {
@@ -62,7 +62,10 @@ public final class ObliteratorFreedScript implements CineScript {
         // where the scout comes out: between the one who killed the Titan and the dying Dragon's light
         Vec3 toward = a.subtract(player).multiply(1, 0, 1);
         toward = toward.lengthSqr() < 1e-4 ? front.scale(-1) : toward.normalize();
-        meet = player.add(toward.scale(8.5)).add(0, 0.4, 0);
+        // high over the island, where its scout comes out: above the horizon, so the lens looks up at it into the black and never down at the ground
+        flat = toward;
+        meet = player.add(toward.scale(8.5)).add(0, 4.2, 0);
+        scoutEnd = player.add(toward.scale(3.2)).add(0, 2.2, 0);
     }
 
     private Vec3 dragon(SceneCtx c) {
@@ -83,7 +86,7 @@ public final class ObliteratorFreedScript implements CineScript {
         return ObliteratorFx.smooth(k);
     }
 
-    private static double k(int t, int from, int to) {
+    private static double k(double t, int from, int to) {
         return Mth.clamp((t - from) / (double) Math.max(1, to - from), 0, 1);
     }
 
@@ -101,7 +104,7 @@ public final class ObliteratorFreedScript implements CineScript {
     }
 
     private Vec3 flight(double k) {
-        Vec3 start = eye.add(0, -3, 0), d = meet.subtract(start);
+        Vec3 start = eye, d = meet.subtract(start);
         Vec3 side = new Vec3(-d.z, 0, d.x).normalize();
         double s = ease(k), arc = Math.sin(Math.PI * s);
         return start.add(d.scale(s)).add(0, 26 * arc, 0).add(side.scale(18 * arc * (1 - 0.5 * s)));
@@ -142,7 +145,7 @@ public final class ObliteratorFreedScript implements CineScript {
         if (t < b.scout) {
             // the End claimed: a slow orbit round the body as it is built, from low down, so that it towers
             double k = k(t, b.rule, b.scout), s = ease(k);
-            return shot(orbit(s), eye.add(0, Mth.lerp(s, -14, -6), 0), Mth.lerp(s, 66, 58), Mth.lerp(s, -3, 2), t == b.rule);
+            return shot(orbit(s), eye.add(0, Mth.lerp(s, -3, 0), 0), Mth.lerp(s, 62, 54), Mth.lerp(s, -3, 2), t == b.rule);
         }
         if (t < b.arrive) {
             // the scout: held on the body as the small eye tears loose of it, then after it, across the void and in
@@ -151,53 +154,104 @@ public final class ObliteratorFreedScript implements CineScript {
             Vec3 chase = w.subtract(tan.scale(Mth.lerp(ease(m), 8, 13))).add(0, 2.8, 0).add(new Vec3(-tan.z, 0, tan.x).scale(2.6));
             double blend = ease(k(t, b.scout + 14, b.scout + 44));
             Vec3 pos = orbit(1).lerp(chase, blend);
-            Vec3 look = eye.add(0, -4, 0).lerp(w, ease(k(t, b.scout, b.scout + 14))).lerp(flight(Math.min(1, m + 0.07)).add(tan.scale(14)), blend);
+            Vec3 look = eye.lerp(w, ease(k(t, b.scout, b.scout + 14))).lerp(flight(Math.min(1, m + 0.07)).add(tan.scale(14)), blend);
             return shot(pos, look, Mth.lerp(k, 56, 60) + 10 * blend, 4 * Math.sin(m * 6) * blend, false);
         }
         if (t < b.hound - 4) {
-            // you: where you stand, looking at it, and it looks at you. It comes in, and the lens closes on its eye
+            // you: where you stand, looking up at it, and it looks down at you. It comes in, and the lens closes on its eye
             double k = k(t, b.arrive, b.hound - 40), s = ease(k);
             double near = Mth.lerp(s, 8.5, 3.2);
-            Vec3 toward = meet.subtract(player).normalize();
-            Vec3 at = player.add(toward.scale(near)).add(0, 0.4 * (1 - s), 0);
+            Vec3 at = player.add(flat.scale(near)).add(0, Mth.lerp(s, 4.2, 2.2), 0);
             double fov = Mth.lerp(s, 62, 24);
             return shot(player, at, fov, 1.5 * Math.sin(t * 0.05) * (1 - s), t == b.arrive);
         }
-        if (t < b.hound + 6) return shot(player, meet, 24, 0, false);
+        if (t < b.hound + 6) return shot(player, scoutEnd, 24, 0, false);
         // the vision: a hall of the Station, seen far off
-        Vec3 pur = pursuerAt(t);
+        Vec3 pur = pursuerAt(t), home = hall.add(2, 0, 2), f = faceDir(), side = new Vec3(-f.z, 0, f.x);
+        if (t < b.face) {
+            // low over the floor, creeping at the dormant hound: kneeling on its sword, helm bowed
+            double k = k(t, b.hound, b.face), s = ease(k);
+            return shot(hall.add(-19 + 9 * s, 1.7 - 0.6 * s, 14 - 7 * s), home.add(0, 1.1 + 0.5 * s, 0), Mth.lerp(s, 60, 46), 0, t == b.hound);
+        }
         if (t < b.wake) {
-            // low over the floor towards the sleeping hound
-            double k = k(t, b.hound, b.wake), s = ease(k);
-            return shot(hall.add(-19 + 8 * s, 1.7 - 0.5 * s, 14 - 7 * s), hall.add(2, 0.8, 2), Mth.lerp(s, 60, 46), 0, t == b.hound);
+            // its face: the helm filling the frame, dark, the lens creeping in; the eyes light inside it
+            double k = k(t, b.face, b.wake), s = ease(k);
+            Vec3 hd = headAt(t);
+            double dist = Mth.lerp(s, 6.0, 4.4) - 0.8 * ease(k(t, b.ignite, b.wake));
+            Vec3 at = hd.add(f.scale(dist)).add(side.scale(Mth.lerp(s, 1.0, 0.25))).add(0, -0.25 + 0.2 * s, 0);
+            return shot(at, hd.add(0, 0.05, 0), Mth.lerp(s, 34, 24), 1.2 * (1 - s), t == b.face);
         }
         if (t < b.order) {
-            // it wakes: close, at its head
+            // it stands: the lens falls back and cranes up as it rises to its full height
             double k = k(t, b.wake, b.order), s = ease(k);
-            return shot(hall.add(2 - 4.5 * s, 1.2 + 0.9 * s, 2 + 6.5 - 1.2 * s), hall.add(2, 1.3 + 0.3 * s, 2), Mth.lerp(s, 46, 40), -2 + 2 * s, t == b.wake);
+            Vec3 hd = headAt(t);
+            Vec3 from = hd.add(f.scale(2.0)).add(side.scale(0.25)).add(0, 0.1, 0), to = home.add(f.scale(8.5)).add(side.scale(3.0)).add(0, 0.8, 0);
+            return shot(from.lerp(to, s), hd.add(0, -0.7 * s, 0), Mth.lerp(s, 22, 50), -2 * s, false);
         }
         if (t < b.hunt) {
             // the order from the dark: up from the hound's face to the eye over the hall, which is looking down
             double k = k(t, b.order, b.hunt), s = ease(k);
-            return shot(hall.add(-6, Mth.lerp(s, 1.2, 3.5), 9), hall.add(2, Mth.lerp(s, 1.6, 15), 2).lerp(hall.add(2, 22, 2), s * 0.5), Mth.lerp(s, 50, 70), 0, t == b.order);
+            return shot(hall.add(-6, Mth.lerp(s, 1.2, 3.5), 9), hall.add(2, Mth.lerp(s, 2.2, 15), 2).lerp(hall.add(2, 22, 2), s * 0.5), Mth.lerp(s, 50, 70), 0, t == b.order);
+        }
+        if (t < b.hunt + RUN) {
+            // it takes its stance: low and close at its side, the blade drawn across, the lens pushing in
+            double k = k(t, b.hunt, b.hunt + RUN), s = ease(k);
+            return shot(pur.add(-6.5 + 2 * s, 0.9 + 0.3 * s, 5.5 - 1.5 * s), pur.add(0.4, 2.3 - 0.2 * s, 0), Mth.lerp(s, 52, 40), 2 * (1 - s), t == b.hunt);
         }
         if (t < b.home) {
-            // it goes: a tracking shot down the road, the portal opening at its end
-            double k = k(t, b.hunt, b.home), s = ease(k);
-            return shot(pur.add(-10 + 14 * s, 1.5, 11 - 2 * s), pur.add(3, 1.2, 0), Mth.lerp(s, 62, 58), 3 * (1 - s), t == b.hunt);
+            // the run: from just behind the portal, the road coming at the lens, the hound growing out of the dark and diving through
+            double k = k(t, b.hunt + RUN, b.hunt + GONE), s = ease(k);
+            Vec3 gate = hall.add(34, 0, 0);
+            if (t >= b.hunt + GONE - 6) {
+                double q = k(t, b.hunt + GONE - 6, b.home);
+                return shot(gate.add(Mth.lerp(ease(q), 7, 15), 2.0 + 1.5 * ease(q), 3.5), gate.add(0, 4.8, 0), Mth.lerp(ease(q), 40, 54), 0, false);
+            }
+            return shot(gate.add(7, 1.3, 3.5 - 2.5 * s), pur.add(0, 1.9, 0).lerp(gate.add(0, 2.6, 0), s * s * 0.4), Mth.lerp(s, 62, 38), 2.5 * Math.sin(t * 0.7) * s * (1 - s), t == b.hunt + RUN);
         }
         // home: the island, the Dragon's last light, and far off in the black a small green eye, shutting
         double k = k(t, b.home, b.end), s = ease(k);
-        Vec3 toward = a.subtract(player).multiply(1, 0, 1).normalize();
-        return shot(player.add(0, 0.2, 0), d.lerp(a.add(out.scale(60)).add(0, 28, 0), s * 0.55), Mth.lerp(s, 60, 54), 0, t == b.home);
+        Vec3 d2 = dragon(c);
+        return shot(player.add(0, 0.2, 0), d2.lerp(a.add(out.scale(60)).add(0, 28, 0), s * 0.55), Mth.lerp(s, 60, 54), 0, t == b.home);
     }
 
-    /** Where the vision's hound is, and at what pace: asleep, risen, then down the +x road. */
-    private Vec3 pursuerAt(int t) {
+    /** Ticks into the hunt: it runs from RUN, leaps at LEAP, is through the portal at GONE. */
+    private static final int RUN = 28, LEAP = 66, GONE = 78;
+
+    /** The way its face is turned while it kneels: out across the hall, to the dark. */
+    private Vec3 faceDir() {
+        return new Vec3(-32, 0, 28).normalize();
+    }
+
+    /** Its head, at scene time {@code time}, over the spot it kneels on: it stands (and its head rises) as it wakes. */
+    private Vec3 headAt(double time) {
+        double up = Mth.lerp(ease(k((int) time, b.wake + 4, b.wake + 38)), HEAD_KNEEL, HEAD_STAND);
+        return hall.add(2, 0, 2).add(0, up, 0).add(faceDir().scale(0.15));
+    }
+
+    /** The helm's height above the floor kneeling and standing, in blocks (the hound is drawn 1.15 times its own size). */
+    private static final double HEAD_KNEEL = 3.6, HEAD_STAND = 6.0;
+
+    /** Where the vision's hound is: kneeling, risen, then down the +x road gathering pace and into the portal's mouth in a leap. */
+    private Vec3 pursuerAt(double t) {
         Vec3 home = hall.add(2, 0, 2);
-        if (t < b.hunt + 4) return home;
-        double k = k(t, b.hunt + 4, b.home - 6);
-        return home.add(30 * k * k * (3 - 2 * k) * 1.0 + 6 * k, 0, -2 * k);
+        if (t < b.hunt + RUN) return home;
+        double k = k(t, b.hunt + RUN, b.hunt + GONE - 2);
+        double lk = k(t, b.hunt + LEAP, b.hunt + GONE - 2);
+        // it pulls away slowly and is a blur by the end; the last strides are a dive up into the ring
+        return home.add(31.5 * Math.pow(k, 1.9), 3.4 * Math.sin(Math.PI * lk * 0.9) + 1.8 * lk * lk, -2 * k);
+    }
+
+    /** The hound's yaw: down at the dark while it kneels, up at its master as it is spoken to, round to the road as it sets off. */
+    private float pursuerYaw(double time, Vec3 at) {
+        Vec3 home = hall.add(2, 0, 2);
+        float dark = ObliteratorActors.yawToward(home, hall.add(-30, 0, 30)), eyeYaw = ObliteratorActors.yawToward(home, hall.add(-4, 0, 0)), road = -90F;
+        float y = Mth.rotLerp(ObliteratorFx.smooth((time - (b.wake + 10)) / 30F), dark, eyeYaw);
+        return Mth.rotLerp(ObliteratorFx.smooth((time - (b.hunt + 6)) / 18F), y, road);
+    }
+
+    /** Its legs' pace (0..1) down the road. */
+    private float pursuerSpeed(double t) {
+        return t < b.hunt + RUN ? 0F : Mth.clamp(0.25F + 1.1F * (float) k(t, b.hunt + RUN, b.hunt + GONE - 8), 0F, 1F);
     }
 
     // ------------------------------------------------------------------ cues
@@ -240,7 +294,7 @@ public final class ObliteratorFreedScript implements CineScript {
             if (t % 14 == 6) CineFx.shake(d, 120, 0.25F + 0.45F * ramp(t, 0, b.climb), 10);
             if (t % 3 == 0) ObliteratorFx.burst(d.add((rnd.nextDouble() - 0.5) * 8, (rnd.nextDouble() - 0.5) * 3, (rnd.nextDouble() - 0.5) * 8), 3, 0.12, rnd);
         }
-        if (t == b.climb) CineSound.flat("minecraft:entity.ender_dragon.growl", 0.9F, 0.55F);
+        if (t == b.climb) ObliteratorFx.flat("minecraft:entity.ender_dragon.growl", 0.9F, 0.55F);
         // leaving: wind, and the light going small
         if (t == b.climb + 10) ObliteratorFx.flat("legendary_monsters:ominous_windup", 0.8F, 0.45F);
         if (t == b.voidAt) {
@@ -250,7 +304,7 @@ public final class ObliteratorFreedScript implements CineScript {
         if (t >= b.voidAt && t < b.rule && (t - b.voidAt) % 44 == 0) ObliteratorFx.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.4F);
         // the seal
         if (t == b.seal) ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 0.8F, 0.4F);
-        if (t == b.dead) CineSound.line(ObliteratorBeats.BANK, "free_dead", eye, ObliteratorWakeScript.NAME, GREEN);
+        if (t == b.dead) ObliteratorFx.line(ObliteratorBeats.BANK, "free_dead", eye, ObliteratorWakeScript.NAME, GREEN);
         if (t >= b.crack && t < b.open && t % 7 == 0) {
             CineFx.shake(cameraPos(), 40, 0.25F + 0.4F * ramp(t, b.crack, b.open), 8);
             ObliteratorFx.flat("minecraft:block.glass.break", 0.5F, 0.5F + 0.4F * rnd.nextFloat());
@@ -260,7 +314,7 @@ public final class ObliteratorFreedScript implements CineScript {
             CineFx.flash(0xBFFFC8, 0.35F, 0.05F);
             CineFx.shake(cameraPos(), 40, 0.7F, 40);
         }
-        if (t == b.thanks) CineSound.line(ObliteratorBeats.BANK, "free_thanks", eye, ObliteratorWakeScript.NAME, GREEN);
+        if (t == b.thanks) ObliteratorFx.line(ObliteratorBeats.BANK, "free_thanks", eye, ObliteratorWakeScript.NAME, GREEN);
         if (t >= b.thanks && t < b.shatter && t % 5 == 0) CineFx.shake(cameraPos(), 40, 0.12F + 0.3F * line("free_thanks", t, b.thanks), 6);
         if (t == b.shatter) {
             CineFx.flash(0xE6FFEA, 0.9F, 0.045F);
@@ -271,7 +325,7 @@ public final class ObliteratorFreedScript implements CineScript {
         }
         // the End claimed: a body built round the eye
         if (t == b.rule) {
-            CineSound.line(ObliteratorBeats.BANK, "free_rule", eye, ObliteratorWakeScript.NAME, GREEN);
+            ObliteratorFx.line(ObliteratorBeats.BANK, "free_rule", eye, ObliteratorWakeScript.NAME, GREEN);
             ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.1F, 0.5F);
         }
         if (t >= b.rule && t < b.rule + ObliteratorBeats.SPAWN_ANIM && t % 8 == 0) {
@@ -299,29 +353,75 @@ public final class ObliteratorFreedScript implements CineScript {
         if (t >= b.arrive && t < b.see && (t - b.arrive) % 30 == 0) ObliteratorFx.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.5F);
         if (t == b.stare) ObliteratorFx.flat("legendary_monsters:wandering_eye_ambient", 1.1F, 0.4F);
         if (t == b.see) {
-            CineSound.line(ObliteratorBeats.BANK, "free_see", eye, ObliteratorWakeScript.NAME, GREEN);
+            ObliteratorFx.line(ObliteratorBeats.BANK, "free_see", eye, ObliteratorWakeScript.NAME, GREEN);
             CineFx.shake(cameraPos(), 20, 0.5F, 30);
         }
         if (t == b.hound - 34) CineFx.fade(1F, 0.09F);
-        // the vision
+        // the vision: the hound dormant, its face, its eyes lit, the hunt
         if (t == b.hound) {
             CineFx.fade(0F, 0.07F);
             ObliteratorFx.flat("minecraft:ambient.cave", 0.8F, 0.5F);
         }
-        if (t == b.wake) {
-            ObliteratorFx.at("legendary_monsters:annihilation_laser_charge", hall.add(2, 1, 2), 1.4F, 1.1F);
-            ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 1, 2), 1.8F, 0.4F);
+        if (t >= b.hound && t < b.face && (t - b.hound) % 22 == 8) ObliteratorFx.flat("minecraft:entity.warden.heartbeat", 0.8F, 0.35F);
+        if (t == b.face) {
+            ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 0.9F, 0.45F);
+            CineFx.shake(cameraPos(), 20, 0.15F, 20);
         }
-        if (t == b.wake + 24) ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 1, 2), 1.8F, 0.5F);
-        if (t == b.order) CineSound.line(ObliteratorBeats.BANK, "free_pursuer", eye, ObliteratorWakeScript.NAME, GREEN);
+        if (t > b.face && t < b.ignite && t % 6 == 0) CineFx.shake(cameraPos(), 12, 0.04F + 0.14F * ramp(t, b.face, b.ignite), 5);
+        if (t == b.ignite - 6) ObliteratorFx.flat("legendary_monsters:annihilation_laser_charge", 1.2F, 1.4F);
+        if (t == b.ignite) {
+            // the eyes light: a white flare, a low growl up through the floor
+            CineFx.flash(0xE6FFEA, 0.55F, 0.12F);
+            CineFx.shake(cameraPos(), 20, 0.7F, 26);
+            ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 2, 2), 2.0F, 0.4F);
+            ObliteratorFx.flat("legendary_monsters:wandering_eye_ambient", 1.2F, 0.45F);
+            ObliteratorFx.flat("minecraft:entity.warden.sonic_boom", 0.5F, 0.55F);
+        }
+        if (t == b.wake) {
+            ObliteratorFx.at("minecraft:item.armor.equip_netherite", hall.add(2, 2, 2), 2.0F, 0.5F);
+            ObliteratorFx.at("minecraft:block.anvil.land", hall.add(2, 0.5, 2), 1.4F, 0.4F);
+        }
+        if (t == b.wake + 26) {
+            CineFx.shake(cameraPos(), 20, 0.5F, 18);
+            ObliteratorFx.at("minecraft:entity.iron_golem.step", hall.add(2, 0, 2), 2.0F, 0.5F);
+            ObliteratorFx.at("minecraft:entity.wolf.growl", hall.add(2, 2, 2), 2.0F, 0.5F);
+        }
+        if (t == b.order) ObliteratorFx.line(ObliteratorBeats.BANK, "free_pursuer", eye, ObliteratorWakeScript.NAME, GREEN);
         if (t >= b.order && t < b.hunt && t % 5 == 0) CineFx.shake(cameraPos(), 40, 0.1F + 0.3F * line("free_pursuer", t, b.order), 6);
         if (t == b.hunt) {
-            CineFx.flash(0xBFFFC8, 0.35F, 0.07F);
+            // its stance: the blade drawn across, the hall's floor lit along the road it will take
+            CineFx.flash(0xBFFFC8, 0.3F, 0.07F);
             ObliteratorFx.at("minecraft:entity.wolf.howl", hall.add(2, 2, 2), 2F, 0.45F);
+            ObliteratorFx.at("minecraft:entity.iron_golem.attack", hall.add(2, 2, 2), 2F, 0.45F);
             ObliteratorFx.at("legendary_monsters:annihilation_laser_charge", hall.add(30, 2, 0), 1.6F, 0.7F);
         }
-        if (t >= b.hunt + 4 && t < b.home - 6 && t % 4 == 0) ObliteratorFx.at("minecraft:entity.ravager.step", pursuerAt(t), 1.8F, 0.5F);
-        if (t == b.home - 30) CineFx.fade(1F, 0.1F);
+        if (t == b.hunt + 12) {
+            CineFx.shake(cameraPos(), 30, 0.7F, 20);
+            ObliteratorFx.at("minecraft:entity.generic.explode", hall.add(2, 0, 2), 1.4F, 0.6F);
+        }
+        if (t == b.hunt + RUN - 4) ObliteratorFx.flat("minecraft:entity.ender_dragon.flap", 0.6F, 0.6F);
+        if (t >= b.hunt + RUN && t < b.hunt + GONE - 2) {
+            // its stride: faster and heavier as it goes, the floor throwing sparks
+            int every = Math.max(2, 6 - (t - b.hunt - RUN) / 9);
+            if (t % every == 0) {
+                ObliteratorFx.at("minecraft:entity.ravager.step", pursuerAt(t), 2.2F, 0.45F + 0.01F * (t - b.hunt - RUN));
+                CineFx.shake(cameraPos(), 18, 0.12F + 0.25F * ramp(t, b.hunt + RUN, b.hunt + GONE), 4);
+                Vec3 p = pursuerAt(t);
+                for (int i = 0; i < 3; i++) Minecraft.getInstance().level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, p.x - 0.8, p.y + 0.15, p.z + (rnd.nextDouble() - 0.5), -0.25 - rnd.nextDouble() * 0.15, 0.08, 0);
+            }
+        }
+        if (t == b.hunt + LEAP) {
+            ObliteratorFx.flat("minecraft:entity.ender_dragon.growl", 0.8F, 0.9F);
+            ObliteratorFx.flat("legendary_monsters:the_obliterator_short_roar", 0.7F, 1.2F);
+        }
+        if (t == b.hunt + GONE) {
+            // through: the portal takes it with a white flash, and closes behind
+            CineFx.flash(0xE6FFEA, 0.9F, 0.06F);
+            CineFx.shake(cameraPos(), 30, 1.1F, 30);
+            ObliteratorFx.flat("minecraft:block.portal.travel", 0.9F, 1.5F);
+            ObliteratorFx.flat("minecraft:entity.generic.explode", 0.9F, 0.5F);
+        }
+        if (t == b.home - 12) CineFx.fade(1F, 0.14F);
         // home
         if (t == b.home) {
             CineFx.fade(0F, 0.05F);
@@ -332,9 +432,9 @@ public final class ObliteratorFreedScript implements CineScript {
             CineFx.shake(d, 160, 1.0F, 40);
         }
         // its hound's legs, stepped by the clock
-        if (t >= b.hunt + 4 && t < b.home - 4) {
-            var p = ObliteratorActors.pursuer("frd_hound", "idle", t - b.hunt, t);
-            if (p != null) ObliteratorActors.stride(p, 1F);
+        if (t >= b.hunt + RUN && t < b.hunt + GONE) {
+            var p = com.groid.cinematics.client.fx.Ghost.actor("legendary_monsters:annihilation_pursuer", "frd_hound");
+            if (p != null) ObliteratorActors.stride(p, pursuerSpeed(t));
         }
     }
 
@@ -426,7 +526,9 @@ public final class ObliteratorFreedScript implements CineScript {
         float eyeA = ramp(time, b.voidAt - 30, b.voidAt + 50) * (1F - ramp(time, b.scout + 4, b.scout + 20));
         float pulse = Math.max(pulseThanks, Math.max(pulseRule, line("free_see", (int) time, b.see)));
         double er = EYE * (1 + 0.07 * pulse) * (1 + 0.5 * ramp(time, b.shatter, b.shatter + 10) * (1F - ramp(time, b.shatter + 10, b.shatter + 40)));
-        ObliteratorFx.eye(pose, buffers, cam, eye, voidCam, er, open, eyeA * (0.85F + 0.15F * pulse), time);
+        ObliteratorFx.lockOverride = pulse > 0.08F ? 1F : -1F;
+        ObliteratorFx.eye(pose, buffers, cam, eye, voidCam, er * (1 + 0.12 * ramp(time, b.rule, b.rule + 30)), open, eyeA * (0.85F + 0.15F * pulse), time);
+        ObliteratorFx.lockOverride = -1F;
         // the break: rings across the void, and lightning to all sides
         for (int i = 0; i < 3; i++) {
             float age = time - b.shatter - i * 8;
@@ -441,27 +543,24 @@ public final class ObliteratorFreedScript implements CineScript {
                 ObliteratorLight.lightning(pose, buffers, cam, eye, eye.add(dir.scale(40 + r.nextDouble() * 50)), (long) (time * 0.5F) * 17 + i, 0.5, 0.9F * (1F - ramp(time, b.shatter + 16, b.shatter + 36)));
             }
         }
-        // its body: built round the eye out of the dark (its own spawn animation), towering
+        // the End claimed: it has no body here (its body is where it stands, in the Station); only its eye, which swells, burns, and throws its will out in lightning and rings
         if (time >= b.rule - 4) {
-            int since = (int) time - b.rule;
-            String anim = since >= b.scout - b.rule - 6 ? "roar_teleport" : since >= ObliteratorBeats.SPAWN_ANIM ? "idle" : "spawn";
-            var m = ObliteratorActors.body("frd_body", anim, anim.equals("spawn") ? since : anim.equals("idle") ? since - ObliteratorBeats.SPAWN_ANIM : since - (b.scout - b.rule - 6), time);
-            if (m != null) {
-                float on = ramp(time, b.rule, b.rule + 20);
-                Vec3 feet = eye.add(0, -2.5 * BODY, 0);
-                float yaw = ObliteratorActors.yawToward(feet, voidCam);
-                // the lit, solid body, a green glow through it as it assembles
-                if (on > 0.02F) ObliteratorActors.draw(pose, buffers, cam, partial, m, feet, yaw, 0, (float) (BODY * (0.4 + 0.6 * on)), LightTexture.pack(15, 4));
-                float flare = ramp(time, b.rule, b.rule + ObliteratorBeats.SPAWN_ANIM) * (1F - ramp(time, b.scout, b.scout + 30));
-                VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(GLOW));
-                Draw.billboard(vc, pose, cam, eye, (float) (22 + 8 * pulseRule), 0, col(GREEN, 0.28F * flare));
-                buffers.endBatch(CineRenderTypes.additive(GLOW));
-                int n = (int) (6 * ramp(time, b.rule + 10, b.rule + 120));
-                for (int i = 0; i < n; i++) {
-                    RandomSource r = RandomSource.create((long) (time * 0.4F) * 13 + i * 7907L);
-                    Vec3 dir = new Vec3(r.nextGaussian(), r.nextGaussian() * 0.5, r.nextGaussian()).normalize();
-                    ObliteratorLight.lightning(pose, buffers, cam, eye, eye.add(dir.scale(30 + r.nextDouble() * 60)), (long) (time * 0.4F) * 29 + i, 0.35, 0.7F * flare);
-                }
+            float flare = ramp(time, b.rule, b.rule + 40) * (1F - ramp(time, b.scout, b.scout + 30));
+            VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(GLOW));
+            Draw.billboard(vc, pose, cam, eye, (float) (30 + 10 * pulseRule), 0, col(GREEN, 0.3F * flare));
+            buffers.endBatch(CineRenderTypes.additive(GLOW));
+            int n = (int) (7 * ramp(time, b.rule + 6, b.rule + 80));
+            for (int i = 0; i < n; i++) {
+                RandomSource r = RandomSource.create((long) (time * 0.4F) * 13 + i * 7907L);
+                Vec3 dir = new Vec3(r.nextGaussian(), r.nextGaussian() * 0.5, r.nextGaussian()).normalize();
+                ObliteratorLight.lightning(pose, buffers, cam, eye, eye.add(dir.scale(40 + r.nextDouble() * 70)), (long) (time * 0.4F) * 29 + i, 0.4, 0.8F * flare);
+            }
+            // each phrase of its claim sends a ring out across the dark
+            for (int i = 0; i < 3; i++) {
+                float age = time - b.rule - 30 - i * 52;
+                if (age < 0 || age > 56) continue;
+                float kk = age / 56F;
+                ringPlane(pose, buffers, cam, eye, toCam, 8 + 120 * (1F - (1F - kk) * (1F - kk)), 3.5 * (1F - kk) + 0.4, 0.7F * (1F - kk));
             }
         }
         // the scout: a small eye out of the chest, a streak of light behind it
@@ -487,8 +586,7 @@ public final class ObliteratorFreedScript implements CineScript {
         if (e == null) return;
         float k = ramp(time, b.arrive, b.hound - 40);
         float s = (float) SCOUT * (0.9F + 0.1F * Mth.sin(time * 0.08F)) * (1F + 0.06F * line("free_see", (int) time, b.see));
-        Vec3 toward = meet.subtract(player).normalize();
-        Vec3 at = meet.add(0, 0.3 * Mth.sin(time * 0.05F), 0).subtract(toward.scale(5.3 * k));
+        Vec3 at = meet.add(0, 0.3 * Mth.sin(time * 0.05F) + (2.2 - 4.2) * k, 0).subtract(flat.scale(5.3 * k));
         ObliteratorActors.draw(pose, buffers, cam, partial, e, at.add(0, -0.6 * s * 0.5, 0), ObliteratorActors.yawToward(at, player), 0, s * 0.8F, LightTexture.pack(15, 4));
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(GLOW));
         Draw.billboard(vc, pose, cam, at, 4F + 2F * k, 0, col(GREEN, 0.3F + 0.2F * k));
@@ -496,7 +594,7 @@ public final class ObliteratorFreedScript implements CineScript {
     }
 
     private void renderHall(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float time) {
-        float on = ramp(time, b.hound - 2, b.hound + 20) * (1F - ramp(time, b.home - 36, b.home - 8));
+        float on = ramp(time, b.hound - 2, b.hound + 20) * (1F - ramp(time, b.home - 14, b.home - 2));
         Vec3 floor = hall.add(0, 0.05, 0);
         motes(pose, buffers, cam, hall.add(0, 6, 0), time, 50, 40, on * 0.6F);
         ObliteratorLight.seal(pose, buffers, cam, floor, new Vec3(0, 1, 0), 15, time * 0.01F, 0.7F * on, 0F);
@@ -510,29 +608,76 @@ public final class ObliteratorFreedScript implements CineScript {
             double ang = Math.PI * 2 * i / 8 + 0.2;
             ObliteratorFx.beam(pose, buffers, cam, hall.add(Math.cos(ang) * 31, 0, Math.sin(ang) * 31), 30, 0.55, 0.28F * on, time + i * 9);
         }
-        // the hound: asleep, then up, then gone down the road
-        String mode = time < b.wake ? "sleep" : "awaken";
-        int since = (int) (time - (time < b.wake ? b.hound : b.wake));
-        if (time >= b.wake + 36) mode = "idle";
-        var p = ObliteratorActors.pursuer("frd_hound", mode, mode.equals("sleep") ? since : mode.equals("awaken") ? since : (int) time - b.wake - 36, time);
-        if (p != null) {
-            Vec3 at = pursuerAt((int) time);
-            float yaw = time < b.hunt + 4 ? ObliteratorActors.yawToward(at, hall.add(-30, 0, 30)) : ObliteratorActors.yawToward(at, at.add(1, 0, 0));
-            // a look up at the eye as it is spoken to
-            if (time >= b.order - 6 && time < b.hunt + 2) yaw = ObliteratorActors.yawToward(at, hall.add(-4, 0, 0));
-            float vis = 1F - ramp(time, b.home - 22, b.home - 8);
-            if (vis > 0.02F) ObliteratorActors.draw(pose, buffers, cam, partial, p, at, yaw, 0, 1.15F, LightTexture.pack(13, 4));
+        // the hound: kneeling dormant on its sword, risen at its master's word, in its stance, down the road and into the portal's mouth
+        String mode;
+        int since;
+        if (time < b.wake) {
+            mode = "sleep";
+            since = (int) (time - b.hound);
+        } else if (time < b.wake + 42) {
+            mode = "awaken";
+            since = (int) (time - b.wake);
+        } else if (time < b.hunt) {
+            mode = "idle";
+            since = (int) (time - b.wake - 42);
+        } else if (time < b.hunt + 34) {
+            mode = "stomp";
+            since = (int) (time - b.hunt);
+        } else if (time < b.hunt + LEAP) {
+            mode = "idle2";
+            since = (int) (time - b.hunt - 34);
+        } else {
+            mode = "slam";
+            since = (int) (time - b.hunt - LEAP);
         }
-        // the master: an eye over the hall, which opens to give its order
-        float eyeOpen = ramp(time, b.order - 14, b.order + 20) * (1F - ramp(time, b.hunt + 20, b.hunt + 50));
+        var p = ObliteratorActors.pursuer("frd_hound", mode, since, time);
+        if (p != null && time < b.hunt + GONE) {
+            Vec3 at = pursuerAt(time);
+            ObliteratorActors.draw(pose, buffers, cam, partial, p, at, pursuerYaw(time, at), 0, 1.15F, LightTexture.pack(13, 4));
+        }
+        // its eyes: dark while it kneels; then they light, a white flare that settles, two beams laid down the way it is looking
+        float ign = ramp(time, b.ignite, b.ignite + 5) * (1F - ramp(time, b.wake + 4, b.wake + 22));
+        if (ign > 0.01F && time < b.hunt) {
+            Vec3 hd = headAt(time), f = faceDir(), side = new Vec3(-f.z, 0, f.x);
+            float flare = 1F - ramp(time, b.ignite + 5, b.ignite + 34);
+            float size = 0.3F + 0.8F * flare + 0.04F * Mth.sin(time * 0.6F);
+            VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(GLOW));
+            Vec3[] eyes = {hd.add(f.scale(EYE_OUT)).add(side.scale(EYE_SIDE)).add(0, EYE_UP, 0), hd.add(f.scale(EYE_OUT)).add(side.scale(-EYE_SIDE)).add(0, EYE_UP, 0)};
+            for (Vec3 e : eyes) {
+                Draw.billboard(vc, pose, cam, e, size, 0, col(0xE6FFEA, 0.9F * ign));
+                Draw.billboard(vc, pose, cam, e, size * 2.2F, 0, col(GREEN, 0.3F * ign * (0.5F + flare)));
+            }
+            buffers.endBatch(CineRenderTypes.additive(GLOW));
+            VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
+            for (Vec3 e : eyes) {
+                Vec3 across = f.cross(cam.subtract(e)).normalize().scale(0.04 + 0.06 * flare);
+                Vec3 tip = e.add(f.scale(9 + 6 * flare));
+                int in = col(GREEN, 0.7F * ign), out = col(GREEN, 0F);
+                Draw.quad(g, pose, cam, e.subtract(across), e.add(across), tip.add(across.scale(3)), tip.subtract(across.scale(3)), in, in, out, out);
+            }
+            buffers.endBatch(CineRenderTypes.glow());
+        }
+        // the master: an eye over the hall, which opens to give its order and watches the hound go
+        float eyeOpen = ramp(time, b.order - 14, b.order + 20) * (1F - ramp(time, b.hunt + GONE - 10, b.hunt + GONE + 14));
         float lp = line("free_pursuer", (int) time, b.order);
         Vec3 eyeAt = hall.add(-4, 24, 0);
+        ObliteratorFx.lockOverride = lp > 0.05F ? 1F : -1F;
         ObliteratorFx.eye(pose, buffers, cam, eyeAt, hall.add(2, 1, 2), 12 * (1 + 0.05 * lp), eyeOpen, eyeOpen * (0.8F + 0.2F * lp), time);
-        // the portal at the end of the road
-        float pk = ramp(time, b.hunt + 4, b.hunt + 30) * (1F - ramp(time, b.home - 20, b.home - 6));
-        ObliteratorFx.portal(pose, buffers, cam, hall.add(34, 0, 0), hall, 5, pk, time);
-        if (time >= b.hunt && time < b.hunt + 40) ringPlane(pose, buffers, cam, hall.add(2, 0.1, 2), new Vec3(0, 1, 0), 2 + 40 * ramp(time, b.hunt, b.hunt + 40), 2.5, 0.8F * (1F - ramp(time, b.hunt, b.hunt + 40)));
+        ObliteratorFx.lockOverride = -1F;
+        // the portal at the end of the road: it opens as the hound sets off, swells as it dives in, and closes behind it
+        Vec3 gate = hall.add(34, 0, 0);
+        float pk = ramp(time, b.hunt + 4, b.hunt + 30) * (1F - ramp(time, b.hunt + GONE + 6, b.hunt + GONE + 26));
+        float bump = ramp(time, b.hunt + GONE - 8, b.hunt + GONE) * (1F - ramp(time, b.hunt + GONE, b.hunt + GONE + 22));
+        ObliteratorFx.portal(pose, buffers, cam, gate, hall, 5 * (1 + 0.5F * bump), pk, time);
+        if (time >= b.hunt + 10 && time < b.hunt + 50) ringPlane(pose, buffers, cam, hall.add(2, 0.1, 2), new Vec3(0, 1, 0), 2 + 40 * ramp(time, b.hunt + 10, b.hunt + 50), 2.5, 0.8F * (1F - ramp(time, b.hunt + 10, b.hunt + 50)));
+        if (time >= b.hunt + GONE && time < b.hunt + GONE + 30) {
+            float kk = (time - b.hunt - GONE) / 30F;
+            ringPlane(pose, buffers, cam, gate.add(0, 5.5, 0), new Vec3(1, 0, 0), 4 + 22 * (1F - (1F - kk) * (1F - kk)), 3 * (1F - kk) + 0.4, 0.9F * (1F - kk));
+        }
     }
+
+    /** Where the eyes are on the helm, from its centre: out front, to each side, and up, in blocks. */
+    private static final double EYE_OUT = 0.62, EYE_SIDE = 0.32, EYE_UP = -0.05;
 
     private void renderHome(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float time) {
         // far out in the black, a small green eye, shutting

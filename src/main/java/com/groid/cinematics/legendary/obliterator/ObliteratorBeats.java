@@ -63,7 +63,7 @@ public final class ObliteratorBeats {
             realm = spawn + 22;
             build = spawn + 64;
             stand = spawn + SPAWN_ANIM;
-            ignis = Math.max(stand + 14, realm + len("door_realm", 150) + 18);
+            ignis = Math.max(stand + 80, realm + len("door_realm", 150) + 18);
             roar = ignis + len("door_ignis", 160) + 10;
             name = roar + 22;
             doom = name + len("door_name", 80) + 22;
@@ -118,7 +118,7 @@ public final class ObliteratorBeats {
     public static final class Freed {
         /** The Dragon's own death clock is held here while the scene plays (it begins to burst at 180 and ends at 200). */
         public static final int HOLD = 150;
-        public final int climb, voidAt, seal, dead, crack, open, thanks, shatter, rule, scout, arrive, stare, see, hound, wake, order, hunt, home, release, end;
+        public final int climb, voidAt, seal, dead, crack, open, thanks, shatter, rule, scout, arrive, stare, see, hound, face, ignite, wake, order, hunt, home, release, end;
 
         public Freed() {
             climb = 96;
@@ -135,10 +135,12 @@ public final class ObliteratorBeats {
             stare = arrive + 18;
             see = stare + 14;
             hound = see + len("free_see", 40) + 36;
-            wake = hound + 36;
-            order = wake + 14;
+            face = hound + 46;
+            ignite = face + 44;
+            wake = ignite + 10;
+            order = wake + 34;
             hunt = Math.max(wake + 100, order + len("free_pursuer", 100) + 6);
-            home = hunt + 64;
+            home = hunt + 92;
             release = home + 10;
             end = release + 70;
         }

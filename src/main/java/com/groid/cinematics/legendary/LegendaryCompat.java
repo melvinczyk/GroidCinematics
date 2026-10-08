@@ -30,6 +30,10 @@ public final class LegendaryCompat {
         // a fresh world each run (delete run/saves/obliterator_end first): the End, the real Space Station placed in it
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("obliterator")) com.groid.cinematics.client.dev.AutoShot.world = "obliterator_end";
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it
+            var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "the_obliterator"));
+            if (type != null) net.minecraft.client.renderer.entity.EntityRenderers.register((net.minecraft.world.entity.EntityType<net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.TheObliterator.TheObliteratorEntity>) type,
+                    com.groid.cinematics.legendary.obliterator.client.ObliteratorCineRenderer::new);
             ClientScenes.register(ObliteratorBeats.WAKE, () -> new ObliteratorWakeScript(true));
             ClientScenes.register(ObliteratorBeats.WAKE_SHORT, () -> new ObliteratorWakeScript(false));
             ClientScenes.register(ObliteratorBeats.PHASE2, () -> new ObliteratorPhaseScript(true));
