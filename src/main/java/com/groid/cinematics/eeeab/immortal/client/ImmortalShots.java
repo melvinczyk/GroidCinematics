@@ -36,8 +36,9 @@ public final class ImmortalShots {
         });
         AutoShot.wait(40);
         ImmortalBeats.Wake b = new ImmortalBeats.Wake();
-        AutoShot.shots("immortal_wake", 4, b.circle + 30, b.ranks + 4, b.ranks + 30, b.script + 30, b.core + 20, b.core + 40, b.release - 4,
-                b.release + 10, b.release + 40, b.roar + 4, b.roar + 20, b.title + 10, b.end - 6);
+        AutoShot.shots("immortal_wake", 4, b.circle + 30, b.veins + 20, b.ranks + 6, b.ranks + 34, b.script + 30, b.core + 20, b.core + 40, b.release - 4,
+                b.release + 12, b.release + 50, b.release + 80, b.strike1 - 8, b.strike1 + 2, b.strike1 + 10, b.g2 + 6, b.strike2 + 2, b.strike2 + 12,
+                b.g3 + 10, b.burst - 6, b.burst + 3, b.burst + 14, b.title + 10, b.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine immortal wake");
             return true;

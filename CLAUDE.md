@@ -260,10 +260,16 @@ Warden / Nameless Guardian / Twisted Warden; the Obliterator's hunt.
   animation, 100 ticks); `ImmortalDirector` triggers on an animation starting (`getAnimation()` + `getAnimationTick() <= 3`): SPAWN = **the Ward
   Wakes**, SWITCH_STAGE = **the Land Held**, DIE = **the Land Taken**. Wake/stage hold the animation at tick 0 (NoAI, unhurt) until `release`;
   a re-formed Immortal wakes by right-click and plays it again.
-- Wake (`ImmortalBeats.Wake`, wordless): Builder rune circle draws itself (gold), one drum and the ranks (Ghost spectres of its skeleton types, alpha
-  ~9: they overlap into white above that) stand up out of the floor, THE LAND SHALL NOT BE TAKEN in alt-alphabet glyphs resolving, core lights,
-  circle spins up jade, its own wake + roar, title THE IMMORTAL / Ward of the Overworld. Particle sprites: `generic_N` only (`end_rod`/`cloud` are missing
-  in the atlas -> magenta; `flame` ignores tint).
+- Wake (`ImmortalBeats.Wake`, wordless, redone 0.8.1 with the mod's own art): a dormant relic. Subsonic pulses and cracks; the mod's power circle
+  (`textures/entity/effect/immortal_magic_circle/power.png`) fades in on the floor and turns; veins of light run into it; one drum and the ranks
+  (the mod's real skeleton entities in their own skins, client-only actors via `Ghost.actor`, `setActive` lights their eyes) climb out of the floor;
+  THE LAND SHALL NOT BE TAKEN in glyphs resolving; the core lights (client `setActive(true)` = the mod's own core glow); the circle's power pours in
+  (sparks, `guardian_spark_1` arcs, columns); SPAWN plays; then **client-only gestures** (`drive()`: `setAnimation` + `setAnimationTick(age)` on the
+  client entity, never on the server): SMASH_GROUND_1 (crater), SHORYUKEN (light column), UNLEASH_ENERGY (burst), title THE IMMORTAL / Ward of the
+  Overworld. Server holds it (NoAI, unhurt) until the scene ends. Particle textures from the mod: big_ring, crit_ring_1, cross_flash, glow,
+  guardian_spark_1; sounds `eeeabsmobs:entity.immortal.*` (subsonic, accumulating, stone_crack, shake_ground, shoryuken...). Cameras in gestures stay
+  in the aisle or high: skeleton ranks block side shots. Sprite names for `Ember`: `generic_N` only (`end_rod`/`cloud` magenta, `flame` ignores tint).
+  Sync-conflict copies named `X 2.java` / `build/.. 2` can appear in this folder: delete them (they break the build/resources).
 - Test: `-Pautoshot=immortal` (stone floor at 2000 100 2000), `/groidcine immortal wake|stage|death`. Config `immortal`. Another Claude session may
   `pkill -f runClient`: check `pgrep -fl runClient` before starting a dev client.
 

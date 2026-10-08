@@ -109,9 +109,8 @@ public final class ImmortalDirector {
                 m.yBodyRotO = yaw;
                 m.setYHeadRot(yaw);
                 m.yHeadRotO = yaw;
-            } else if (m.getPersistentData().contains(HELD)) {
-                release(m);
             }
+            // after the release its animation plays out as the mod made it; it stays held (no AI, unhurt) until the scene ends
         }, () -> release(m));
         scene.setSubject(m);
     }
