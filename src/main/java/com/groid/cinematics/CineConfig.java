@@ -13,6 +13,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue SCYLLA;
     public static final ForgeConfigSpec.BooleanValue MALEDICTUS;
     public static final ForgeConfigSpec.BooleanValue HELVAR;
+    public static final ForgeConfigSpec.BooleanValue IMMORTAL;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -28,6 +29,9 @@ public final class CineConfig {
         HARBINGER = b.comment("The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).").define("harbinger", true);
         SCYLLA = b.comment("Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).").define("scylla", true);
         MALEDICTUS = b.comment("Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.").define("maledictus", true);
+        b.pop();
+        b.push("eeeabsmobs");
+        IMMORTAL = b.comment("The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).").define("immortal", true);
         b.pop();
         b.push("block_factorys_bosses");
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",

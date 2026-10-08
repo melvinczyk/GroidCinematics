@@ -30,6 +30,7 @@ public final class GroidCinematics {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
         bus.addListener(this::setup);
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
+        if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.bfb.BfbCompat.init(bus);
     }
 
