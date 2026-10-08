@@ -22,7 +22,22 @@ public final class HadeanStage {
         }
     }
 
+    /** The echo of him being drawn right now (a spectre, not the subject): how to pose it. Set around the draw call, cleared after. */
+    @org.jetbrains.annotations.Nullable private static java.util.function.Consumer<HadeanPoseModel> echo;
+    @org.jetbrains.annotations.Nullable private static net.minecraft.world.entity.Entity echoActor;
+
     private HadeanStage() {}
+
+    /** Poses {@code actor} (a client-only copy of him) with {@code pose} for the draw that follows; {@link #endEcho} when it is drawn. */
+    public static void echo(net.minecraft.world.entity.Entity actor, java.util.function.Consumer<HadeanPoseModel> pose) {
+        echoActor = actor;
+        echo = pose;
+    }
+
+    public static void endEcho() {
+        echoActor = null;
+        echo = null;
+    }
 
     static Acting acting(HadeanEnforcerEntity e) {
         SceneCtx c = ClientScenes.ctx();
@@ -41,6 +56,11 @@ public final class HadeanStage {
 
     /** From the model's setupAnim: his own animation cleared, the running scene's performance in its place. */
     static void pose(HadeanPoseModel m, HadeanEnforcerEntity e) {
+        if (echo != null && e == echoActor) {
+            m.clear();
+            echo.accept(m);
+            return;
+        }
         Acting a = acting(e);
         if (a == null) return;
         m.clear();

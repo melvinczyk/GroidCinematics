@@ -8,7 +8,7 @@ import com.groid.cinematics.scene.VoiceBank;
  * <p>
  * Lore (the pack owner, 2026-10-08; fits the bible): the Enforcer was Ignis's first sword. When Helvar rose against the Fire King, the
  * Enforcer held the king's gate against the clerk's dead for nine nights and not one passed. Helvar could not break him, so he did not try
- * to kill him; he <i>kept</i> him, chained under a blue candle in the Burning Arena's antechamber, to guard a door no one would open.
+ * to kill him; he <i>kept</i> him, chained under a Treacherous Candle of his Sanctum (Jaden's Nether Expansion) in the Burning Arena's antechamber, to guard a door no one would open.
  * The Enforcer Altar and the Hadean Echo give the souls of his fallen legion (the Hadean Smashers, Blasters and Flame Guardians, the
  * rotten bodies in the Echo's own words) back to him: that is what wakes him, and what the many shadow arms of his Barrage are. His creed
  * is the mod's own line, "Hope you can be reborn in fire."; his fire is Ignis's red, against Helvar's blue; his name for the clerk is
@@ -27,38 +27,59 @@ public final class HadeanBeats {
     }
 
     /**
-     * <b>The Last Oath</b> (about 64 s; slow, with silences between his lines). He kneels in the antechamber's ash, chained in blue fire, a blue
-     * candle burning in front of him, in a hall of giant swords: the graves of his legion.
+     * <b>The Last Oath</b> (about 90 s; slow, with silences between his lines, each line one short thought). He kneels in the antechamber's ash,
+     * chained in blue fire, a Treacherous Candle (Jaden's Nether Expansion) burning in front of him, in a hall of giant swords: the graves of his
+     * legion.
      * <pre>
      *  vigil    black, then a crane down out of the dark of the hall, past the giant swords, to a small figure on his knees
      *  candle   low behind the blue flame: him a bowed shape behind it
      *  souls    the legion's souls leave their swords and come to him as lights; a red glow begins under the armour
      *  gutter   the candle leans toward him and goes out; a long dark
      *  wake     "The candle has gone out." The head comes up; the eyes light
-     *  king     "My king... is it time?" hope; his hand held out
-     *  stranger "No. You are not my king's." the eyes dim
-     *  gate     "I held the king's gate..." the nine nights: the clerk's dead come in waves and break on a red figure in the gate
-     *  kept     "So he did not kill me. He kept me." the chains, the clerk's seal drawn round him
-     *  oath     "I swore to stand at my king's side until the fire went out." he strains
-     *  stand    "It has not gone out." the chains break, red fire erupts, he rises
-     *  fire     "Hope you can be reborn in fire." the title
+     *  king     "My king. Is it time?" hope; his hand held out
+     *  stranger "No. You are not my king." the eyes dim; "Nor the clerk's."
+     *  siege    "The clerk sent his dead against my king's gate." his echo, in red, takes the gate: the nine nights, FIGHT frames long
+     *           ("Nine nights, they came." / "Not one of them passed.") slash, kick, sweeps, an uppercut, the guard, the slam
+     *  kept     "The clerk could not break me. So he kept me." the chains, the clerk's seal drawn round him
+     *  sanctum  "Chained in his Sanctum. Under a treacherous candle." the candles of the Sanctum light in a ring; "It holds my king down."
+     *  oath     "I swore to stand at my king's side. Until the fire went out." he strains
+     *  stand    "It has not gone out." the chains break, the candles snuff, red fire erupts, he rises
+     *  challenge "Draw your weapon, stranger." he turns the sword on you; his legion stands up behind him
+     *  fire     "Hope you can be reborn in fire." the eyes, then the whole arena in his fire; the title
      * </pre>
      */
     public static final class Wake {
-        public final int candle = 140, souls = 232, gutter = 350, out = 392, wake = 452, lift = wake + 22, king, stranger, gate, kept, oath, stand, fire, title, release, end;
+        /** The nine nights, in ticks: the echo's fight is choreographed to this length ({@code HadeanEchoFight}). */
+        public static final int FIGHT = 340;
+        public final int candle = 140, souls = 232, gutter = 350, out = 392, wake = 452, lift = wake + 22, king, stranger, clerk, gate, nights, held,
+                kept, broke, sanctum, hold, oath, fireout, notout, stand, challenge, fire, title, release, end;
 
         public Wake() {
-            king = wake + len("wake_candle", 40) + 30;
-            stranger = king + len("wake_king", 87) + 34;
-            gate = stranger + len("wake_stranger", 99) + 36;
-            kept = gate + len("wake_gate", 114) + 40;
-            oath = kept + len("wake_kept", 158) + 36;
-            stand = oath + 62;
-            fire = oath + len("wake_oath", 105) + 36;
+            king = wake + len("wake_candle", 40) + 34;
+            stranger = king + len("wake_king", 40) + 38;
+            clerk = stranger + len("wake_stranger", 50) + 14;
+            gate = clerk + len("wake_clerk", 30) + 44;
+            nights = Math.max(gate + len("wake_siege", 70) + 16, gate + 112);
+            held = Math.max(nights + len("wake_nights", 50) + 40, gate + 236);
+            kept = gate + FIGHT + 26;
+            broke = kept;
+            int keptLine = broke + len("wake_broke", 50) + 12;
+            sanctum = keptLine + len("wake_kept", 36) + 34;
+            hold = sanctum + len("wake_sanctum", 100) + 14;
+            oath = hold + len("wake_hold", 70) + 40;
+            fireout = oath + len("wake_oath", 60) + 10;
+            notout = fireout + len("wake_fireout", 40) + 16;
+            stand = notout - 8;
+            challenge = Math.max(stand + 84, notout + len("wake_notout", 40) + 24);
+            fire = challenge + len("wake_challenge", 50) + 40;
             title = fire + len("wake_fire", 49) + 10;
             release = title + 80;
             end = release + 8;
+            keptAt = keptLine;
         }
+
+        /** The tick of "So he kept me." */
+        public final int keptAt;
     }
 
     /**

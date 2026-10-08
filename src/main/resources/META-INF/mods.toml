@@ -80,3 +80,11 @@ ${mod_description}
     versionRange="[0.25,)"
     ordering="AFTER"
     side="BOTH"
+
+# The Treacherous Candle in the Hadean Enforcer's Last Oath (Jaden's Nether Expansion): drawn as the real block when it is installed.
+[[dependencies.${mod_id}]]
+    modId="netherexp"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="CLIENT"

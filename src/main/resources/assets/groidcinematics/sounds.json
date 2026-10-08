@@ -163,6 +163,139 @@
       }
     ]
   },
+  "voice.hadean.end_fire": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/end_fire"
+      }
+    ]
+  },
+  "voice.hadean.end_gate": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/end_gate"
+      }
+    ]
+  },
+  "voice.hadean.end_weight": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/end_weight"
+      }
+    ]
+  },
+  "voice.hadean.wake_broke": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_broke"
+      }
+    ]
+  },
+  "voice.hadean.wake_candle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_candle"
+      }
+    ]
+  },
+  "voice.hadean.wake_challenge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_challenge"
+      }
+    ]
+  },
+  "voice.hadean.wake_clerk": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_clerk"
+      }
+    ]
+  },
+  "voice.hadean.wake_fire": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_fire"
+      }
+    ]
+  },
+  "voice.hadean.wake_fireout": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_fireout"
+      }
+    ]
+  },
+  "voice.hadean.wake_held": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_held"
+      }
+    ]
+  },
+  "voice.hadean.wake_hold": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_hold"
+      }
+    ]
+  },
+  "voice.hadean.wake_kept": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_kept"
+      }
+    ]
+  },
+  "voice.hadean.wake_king": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_king"
+      }
+    ]
+  },
+  "voice.hadean.wake_nights": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_nights"
+      }
+    ]
+  },
+  "voice.hadean.wake_notout": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_notout"
+      }
+    ]
+  },
+  "voice.hadean.wake_oath": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_oath"
+      }
+    ]
+  },
+  "voice.hadean.wake_sanctum": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_sanctum"
+      }
+    ]
+  },
+  "voice.hadean.wake_siege": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_siege"
+      }
+    ]
+  },
+  "voice.hadean.wake_stranger": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/hadean/wake_stranger"
+      }
+    ]
+  },
   "voice.harbinger.annihilate": {
     "sounds": [
       {
@@ -902,76 +1035,6 @@
     "sounds": [
       {
         "name": "groidcinematics:voice/scylla/whisper_fall"
-      }
-    ]
-  },
-  "voice.hadean.end_fire": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_fire"
-      }
-    ]
-  },
-  "voice.hadean.end_gate": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_gate"
-      }
-    ]
-  },
-  "voice.hadean.end_weight": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_weight"
-      }
-    ]
-  },
-  "voice.hadean.wake_candle": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_candle"
-      }
-    ]
-  },
-  "voice.hadean.wake_fire": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_fire"
-      }
-    ]
-  },
-  "voice.hadean.wake_gate": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_gate"
-      }
-    ]
-  },
-  "voice.hadean.wake_kept": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_kept"
-      }
-    ]
-  },
-  "voice.hadean.wake_king": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_king"
-      }
-    ]
-  },
-  "voice.hadean.wake_oath": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_oath"
-      }
-    ]
-  },
-  "voice.hadean.wake_stranger": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_stranger"
       }
     ]
   }

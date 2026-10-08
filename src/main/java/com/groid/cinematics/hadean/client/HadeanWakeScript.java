@@ -44,6 +44,9 @@ import static com.groid.cinematics.hadean.client.HadeanFx.smooth;
  */
 public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
     private final HadeanBeats.Wake b = new HadeanBeats.Wake();
+    private final HadeanEchoFight fight = new HadeanEchoFight();
+    /** Jaden's Nether Expansion is installed: the candle is the real Treacherous Candle block. */
+    @Nullable private Boolean real;
     /** The spawn clip's seconds at scene time: a kneel held, the rise at {@code stand}, his arms out, the stance. */
     private final Track clip = Track.of().key(0, 13.6F).key(b.stand, 13.6F).key(b.stand + 20, 14.4F).key(b.stand + 46, 15.6F)
             .key(b.stand + 82, 16.2F).key(b.stand + 140, 17.6F).key(b.stand + 190, 18F).build();
@@ -61,7 +64,13 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
     private Vec3 head(SceneCtx c, float time) {
         float k = rise(time);
         float lift = ramp(time, b.wake + 2, b.wake + 30);
-        return c.at(Mth.lerp(k, 0.22F + 0.08F * lift, 0F), 0, Mth.lerp(k, 0.82F + 0.14F * lift, 1.78F));
+        return c.at(Mth.lerp(k, 0.22F + 0.08F * lift, 0F), 0, Mth.lerp(k, 0.82F + 0.14F * lift, standing(c)));
+    }
+
+    /** How high his eyes are when he is on his feet (the entity's own). */
+    private static float standing(SceneCtx c) {
+        Entity e = c.subject();
+        return e != null ? Math.max(1.78F, e.getEyeHeight()) : 1.78F;
     }
 
     private Vec3 chest(SceneCtx c, float time) {
@@ -69,7 +78,30 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
     }
 
     private Vec3 candle(SceneCtx c) {
-        return c.at(1.35, 0.1, 0);
+        return c.at(1.35, 0, 0);
+    }
+
+    private boolean real() {
+        if (real == null) real = NetherExpCandle.state(true) != null;
+        return real;
+    }
+
+    /** The tip of the main candle's flame. */
+    private Vec3 flameAt(SceneCtx c) {
+        return candle(c).add(0, real() ? 1.2 : 0.5, 0);
+    }
+
+    /** The Sanctum's other candles, in a ring round him: they light on "Chained in his Sanctum" and are snuffed as the chains break. */
+    private static final int RING = 4;
+    /** The real candle's own flame (a hot rose): the glow laid over it. */
+    private static final int CANDLE = 0xFF4A66;
+
+    private Vec3 ring(SceneCtx c, int i) {
+        return c.anchor.add(c.front.yRot((float) -Math.toRadians(50 + 80 * i + (i >= 2 ? 20 : 0))).scale(3.2));
+    }
+
+    private int ringLit(int i) {
+        return b.sanctum - 10 + i * 18;
     }
 
     private Vec3 wrist(SceneCtx c, int i, float time) {
@@ -129,7 +161,7 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         int t = c.t();
         float time = c.time(Minecraft.getInstance().getFrameTime());
         Vec3 hd = head(c, time);
-        Vec3 flame = candle(c).add(0, 0.4, 0);
+        Vec3 flame = flameAt(c);
         if (t < b.candle) {
             // out of the dark of the hall, down past the giant swords to a small figure on its knees
             float k = smooth(time / (double) b.candle);
@@ -170,23 +202,22 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             float k = smooth((time - b.stranger) / (double) (b.gate - b.stranger));
             return s(c.at(Mth.lerp(k, 2.6F, 4.4F), Mth.lerp(k, -1.2F, -2.6F), Mth.lerp(k, 1.1F, 2.0F)), c.at(0, 0, 0.85), 44, t == b.stranger);
         }
-        int half = b.gate + (b.kept - b.gate) * 3 / 5;
-        if (t < half) {
-            // the nine nights: behind him, low, looking out at the dark that is coming for him
-            float k = (time - b.gate) / (float) (half - b.gate);
-            return s(c.at(-2.8 + 0.8 * k, 0.6 - 0.4 * k, 0.8 + 0.1 * k), c.at(16, 0.2, 1.4), 62, t == b.gate);
-        }
         if (t < b.kept) {
-            // and from the side, wide and high, the last wave breaking on the gate
-            float k = (time - half) / (float) (b.kept - half);
-            return s(c.at(6.0 - 2.4 * k, 7.5 - 1.5 * k, 2.6 + 0.8 * k), c.at(7 - 2 * k, -0.5, 1.2), 56, t == half);
+            // the nine nights: his echo in the gate (HadeanEchoFight films it)
+            float u = Math.min(time - b.gate, HadeanEchoFight.LENGTH - 0.01F);
+            return fight.shot(c, u, Math.min(t - b.gate, HadeanEchoFight.LENGTH - 1));
         }
-        if (t < b.oath) {
+        if (t < b.sanctum) {
             // "He kept me": one slow orbit of him in the chains, the blue light on his armour
-            float k = (time - b.kept) / (float) (b.oath - b.kept);
+            float k = (time - b.kept) / (float) (b.sanctum - b.kept);
             double ang = Math.toRadians(-62 + 120 * smooth(k));
             Vec3 at = c.anchor.add(c.front.yRot((float) -ang).scale(3.4)).add(0, 1.15, 0);
             return s(at, hd.add(0, -0.12, 0), 42, t == b.kept);
+        }
+        if (t < b.oath) {
+            // "Chained in his Sanctum": out beyond the candles, rising, the ring of them lighting round him
+            float k = smooth((time - b.sanctum) / (double) (b.oath - b.sanctum));
+            return s(c.at(-5.6 + 1.2 * k, -1.6 + 0.8 * k, 0.55 + 1.5 * k), c.at(0.3, 0, 0.95), 54 - 6 * k, t == b.sanctum);
         }
         if (t < b.stand) {
             // "...until the fire went out": pushing in on his face as he strains
@@ -198,21 +229,31 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             float k = (time - b.stand) / 60F;
             return s(c.at(5.0 - 0.8 * k, -1.4, 0.2), c.at(0, 0, Mth.lerp(smooth(k), 0.8F, 2.2F)), 66, t == b.stand);
         }
-        if (t < b.fire) {
+        if (t < b.challenge) {
             // round him, at the height of his chest: he is on his feet, his arms thrown out
-            float k = (time - b.stand - 60) / (float) (b.fire - b.stand - 60);
+            float k = (time - b.stand - 60) / (float) (b.challenge - b.stand - 60);
             double ang = Math.toRadians(-70 + 60 * smooth(k));
             Vec3 at = c.anchor.add(c.front.yRot((float) -ang).scale(5.6 - 0.8 * k)).add(0, 1.4, 0);
             return s(at, hd.add(0, -0.25, 0), 52, t == b.stand + 60);
         }
+        if (t < b.fire) {
+            // "Draw your weapon, stranger.": from the ground at his feet, looking up the length of him, the camera creeping in
+            float k = (time - b.challenge) / (float) (b.fire - b.challenge);
+            return s(c.at(5.2 - 2.3 * smooth(k), 0.5 - 0.35 * k, 0.1 + 0.05 * k), hd.add(c.front.scale(0.1)).add(0, -0.05 + 0.1 * k, 0), 66 - 22 * smooth(k), t == b.challenge);
+        }
+        if (t < b.fire + 46) {
+            // his eyes, close: the fire comes up in them
+            float k = (time - b.fire) / 46F;
+            return s(c.at(5.0 - 0.6 * k, 0.1, standing(c) + 0.1F), hd, 27 - 6 * k, t == b.fire);
+        }
         if (t < b.title) {
-            // "Hope you can be reborn in fire.": from below, close, the fire behind his head
-            float k = (time - b.fire) / (float) (b.title - b.fire);
-            return s(c.at(2.8 - 0.5 * k, 0.1 + 0.4 * k, 0.55), hd.add(0, 0.05, 0), 38 - 6 * k, t == b.fire);
+            // and the camera is thrown back and up: the fire stands round him, his legion behind
+            float k = smooth((time - b.fire - 46) / (double) Math.max(1, b.title - b.fire - 46));
+            return s(c.at(Mth.lerp(k, 3.2F, 7.0F), Mth.lerp(k, 0.2F, -1.2F), Mth.lerp(k, 1.4F, 2.0F)), c.at(-0.5, 0, Mth.lerp(k, 1.8F, 2.3F)), 58, t == b.fire + 46);
         }
         // his name: pulled right back and up, the whole ring of fire round him
         float k = smooth((time - b.title) / (double) (b.end - b.title));
-        return s(c.at(Mth.lerp(k, 8F, 13F), Mth.lerp(k, -2F, 2F), Mth.lerp(k, 2.2F, 6.5F)), c.at(0, 0, 2.2), 60, t == b.title);
+        return s(c.at(Mth.lerp(k, 7.0F, 11F), Mth.lerp(k, -1.2F, 1.5F), Mth.lerp(k, 2.0F, 4.6F)), c.at(-2.0, 0, 2.2), 60, t == b.title);
     }
 
     @Override
@@ -225,8 +266,15 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
     @Override
     public void act(SceneCtx c, HadeanEnforcerEntity e, HadeanPoseModel m, float time) {
         float cw = ramp(time, b.stand, b.stand + 14);
+        float guard = ramp(time, b.challenge, b.challenge + 36);
         m.kneel(1F - cw);
-        if (cw > 0.01F) m.clip(HadeanEnforcerEntityAnimation.SPAWN, clip.at(time), cw);
+        if (cw * (1F - guard) > 0.01F) m.clip(HadeanEnforcerEntityAnimation.SPAWN, clip.at(time), cw * (1F - guard));
+        // "Draw your weapon": his sword up, his weight on his back foot, his head down and his eyes on you
+        if (guard > 0.01F) {
+            m.clip(HadeanEnforcerEntityAnimation.SWORD_BLOCK, 0.7F, guard);
+            m.rot("head", 10F * guard, 0, 0);
+            m.rot("body", 1.0F * Mth.sin(time * 0.14F) * guard, 0, 0);
+        }
         float breath = Mth.sin(time * 0.1F);
         float kneel = 1F - rise(time);
         m.rot("body", 1.1F * breath * kneel, 0, 0);
@@ -266,7 +314,7 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         RandomSource rnd = c.random(t);
         float time = t;
         Vec3 a = c.anchor;
-        Vec3 flame = candle(c).add(0, 0.38, 0);
+        Vec3 flame = flameAt(c);
         Vec3 ch = chest(c, time);
 
         CineFx.vignette(t < b.stand ? 0.5F : 0.28F * (1F - ramp(time, b.title, b.end)));
@@ -321,23 +369,47 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             HadeanFx.line("wake_stranger");
             HadeanFx.flat("minecraft:block.beacon.deactivate", 0.3F, 0.5F);
         }
-        if (t == b.gate) HadeanFx.line("wake_gate");
-        if (t == b.kept) {
+        if (t == b.clerk) HadeanFx.line("wake_clerk");
+        if (t == b.gate) HadeanFx.line("wake_siege");
+        if (t == b.nights) HadeanFx.line("wake_nights");
+        if (t == b.held) HadeanFx.line("wake_held");
+        if (t == b.broke) HadeanFx.line("wake_broke");
+        if (t == b.keptAt) {
             HadeanFx.line("wake_kept");
             HadeanFx.flat("minecraft:block.beacon.activate", 0.3F, 0.45F);
         }
+        if (t == b.sanctum) HadeanFx.line("wake_sanctum");
+        if (t == b.hold) HadeanFx.line("wake_hold");
         if (t == b.oath) HadeanFx.line("wake_oath");
+        if (t == b.fireout) HadeanFx.line("wake_fireout");
+        if (t == b.notout) HadeanFx.line("wake_notout");
+        if (t == b.challenge) {
+            HadeanFx.line("wake_challenge");
+            HadeanFx.flat("minecraft:entity.warden.heartbeat", 0.8F, 0.5F);
+            CineFx.shake(a, 40, 0.25F, 30);
+        }
         if (t == b.fire) HadeanFx.line("wake_fire");
 
-        // ---- the nine nights: a drum, a clash, a wave breaking
-        if (t >= b.gate && t < b.kept) {
-            int L = (b.kept - b.gate) * 3 / 5 / 3;
-            if ((t - b.gate) % 26 == 0 && t < b.gate + L * 3) HadeanFx.at("minecraft:block.anvil.land", c.at(6, 0, 1), 0.5F, 0.4F);
-            if (t < b.gate + L * 3 && (t - b.gate) % L == L - 10) {
-                HadeanFx.at("minecraft:item.shield.block", c.at(4.2, 0, 1), 1.2F, 0.6F);
-                CineFx.shake(a, 40, 0.2F, 8);
-                HadeanFx.sparks(c.at(4.4, 0, 1.2), 22, 0.3, rnd, 0xFFB060);
-                HadeanFx.burst(c.at(4.4, 0, 0.6), 12, 0.4F, 0.2F, rnd, true);
+        // ---- the nine nights: his echo against the clerk's dead
+        fight.tick(c, t - b.gate, rnd, ch);
+
+        // ---- the Sanctum's candles light, one after another, and are snuffed when the chains go
+        for (int i = 0; i < RING; i++) {
+            Vec3 rp = ring(c, i).add(0, real() ? 1.2 : 0.6, 0);
+            if (t == ringLit(i)) {
+                HadeanFx.at("minecraft:block.beacon.activate", rp, 0.5F, 0.6F);
+                HadeanFx.at("minecraft:entity.blaze.shoot", rp, 0.4F, 0.5F);
+                HadeanFx.burst(rp.add(0, -0.4, 0), 14, 0.4F, 0.3F, rnd, true);
+                CineFx.shake(a, 40, 0.12F, 8);
+            }
+            if (t >= ringLit(i) && t < b.stand && t % 5 == 0) {
+                Ember.drift(rp, new Vec3((rnd.nextFloat() - 0.5) * 0.003, 0.015, (rnd.nextFloat() - 0.5) * 0.003), "minecraft:soul_fire_flame", 12, 0.03F, 0xFFFFFF, 0.8F);
+            }
+            if (t == b.stand + 4 + i * 3) {
+                HadeanFx.at("minecraft:block.candle.extinguish", rp, 1.2F, 0.6F);
+                HadeanFx.sparks(rp, 12, 0.2, rnd, 0x80D0FF);
+                for (int k = 0; k < 4; k++) Ember.drift(rp, new Vec3((rnd.nextFloat() - 0.5) * 0.03, 0.04 + rnd.nextFloat() * 0.03, (rnd.nextFloat() - 0.5) * 0.03),
+                        "minecraft:big_smoke_" + rnd.nextInt(12), 70, 0.14F, 0x303844, 0.5F);
             }
         }
         // ---- chained again, in memory
@@ -382,10 +454,22 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             }
             if ((t - b.stand) % 24 == 0) HadeanFx.at("minecraft:block.fire.ambient", a.add(0, 1.5, 0), 1.0F, 0.5F);
         }
+        if (t >= b.challenge && t < b.fire && (t - b.challenge) % 22 == 0) {
+            // the ground shaking under his weight, ash and sparks off the floor
+            CineFx.shake(a, 40, 0.12F, 10);
+            HadeanFx.at("minecraft:block.chain.hit", a.add(0, 0.2, 0), 0.5F, 0.4F);
+            HadeanFx.sparks(a.add(0, 0.05, 0), 6, 0.2, rnd, 0xFF8030);
+        }
         if (t == b.fire + 4) {
             CineFx.shake(a, 40, 0.3F, 14);
             HadeanFx.flat("minecraft:entity.blaze.shoot", 0.4F, 0.4F);
             HadeanFx.burst(a.add(0, 0.2, 0), 40, 0.8F, 0.6F, rnd, false);
+        }
+        if (t == b.fire + 20) {
+            HadeanFx.flat("minecraft:entity.generic.explode", 0.5F, 0.4F);
+            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.35F, 0.5F);
+            CineFx.flash(0xFF7A30, 0.5F, 0.05F);
+            CineFx.shake(a, 60, 0.8F, 40);
         }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.hadean.title"), Component.translatable("cine.groidcinematics.hadean.epithet"),
@@ -416,25 +500,49 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         Vec3 hd = head(c, time);
         orbs(c);
 
-        // the candle: wax, a pool, a blue flame that leans to him and goes out
+        // the candle: the Sanctum's own Treacherous Candle (or, without Jaden's Nether Expansion, one drawn by hand), its blue flame leaning to him and going out
         if (time < b.out + 50) {
             Vec3 base = candle(c);
-            VertexConsumer wax = buffers.getBuffer(CineRenderTypes.additive(HadeanFx.WHITE));
-            float waxA = 0.3F * (1F - 0.6F * ramp(time, b.out, b.out + 30));
-            Draw.tube(wax, ps, cam, base, 0.33, 0.06, 0.052, 10, HadeanFx.col(0x8A9AB4, waxA), HadeanFx.col(0xB8C8E0, waxA), 1, 1, 0, 0);
-            Draw.tube(wax, ps, cam, base, 0.04, 0.16, 0.1, 12, HadeanFx.col(0x6C7C96, waxA * 0.8F), HadeanFx.col(0x6C7C96, waxA * 0.8F), 1, 1, 0, 0);
-            float lit = (1F - ramp(time, b.out - 2, b.out + 1));
+            boolean lit = time < b.out;
+            boolean block = NetherExpCandle.draw(ps, buffers, cam, base, 0.8F, c.yaw, lit);
+            if (!block) {
+                VertexConsumer wax = buffers.getBuffer(CineRenderTypes.additive(HadeanFx.WHITE));
+                float waxA = 0.3F * (1F - 0.6F * ramp(time, b.out, b.out + 30));
+                Draw.tube(wax, ps, cam, base, 0.33, 0.06, 0.052, 10, HadeanFx.col(0x8A9AB4, waxA), HadeanFx.col(0xB8C8E0, waxA), 1, 1, 0, 0);
+                Draw.tube(wax, ps, cam, base, 0.04, 0.16, 0.1, 12, HadeanFx.col(0x6C7C96, waxA * 0.8F), HadeanFx.col(0x6C7C96, waxA * 0.8F), 1, 1, 0, 0);
+            }
+            float on = (1F - ramp(time, b.out - 2, b.out + 1));
             float lean = ramp(time, b.gutter, b.out);
             float flick = 0.78F + 0.22F * Mth.sin(time * 1.3F) * Mth.sin(time * 0.53F);
-            float size = (0.26F - 0.14F * lean * (0.6F + 0.4F * Mth.sin(time * 1.9F))) * flick * lit;
-            Vec3 tip = base.add(0, 0.4, 0).add(c.front.scale(-0.14 * lean));
-            HadeanFx.flame(ps, buffers, cam, tip, size, BLUE, lit, time, 1);
-            HadeanFx.flame(ps, buffers, cam, tip.add(0, -0.04, 0), size * 0.6F, PALE, 0.9F * lit, time, 2);
+            float size = (0.26F - 0.14F * lean * (0.6F + 0.4F * Mth.sin(time * 1.9F))) * flick * on;
+            Vec3 tip = flameAt(c).add(c.front.scale(-0.14 * lean));
+            // the real candle already burns; our flame is its glow, and the lean toward him
+            float glowK = block ? 0.5F : 1F;
+            int flameRgb = block ? CANDLE : BLUE;
+            HadeanFx.flame(ps, buffers, cam, tip, size * (block ? 0.5F : 1F), flameRgb, on * glowK, time, 1);
+            if (!block) HadeanFx.flame(ps, buffers, cam, tip.add(0, -0.04, 0), size * 0.6F, PALE, 0.9F * on, time, 2);
             float wick = ramp(time, b.out, b.out + 3) * (1F - ramp(time, b.out + 3, b.out + 50));
-            HadeanFx.flame(ps, buffers, cam, base.add(0, 0.34, 0), 0.05F, EMBER, wick, time, 3);
+            HadeanFx.flame(ps, buffers, cam, tip.add(0, block ? -0.1 : -0.06, 0), 0.05F, EMBER, wick, time, 3);
             // its light on the floor
             VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
-            Draw.ring(glow, ps, cam, base.add(0, 0.03, 0), 0.1, 2.6, 40, HadeanFx.col(BLUE, 0.22F * lit), 0);
+            Draw.ring(glow, ps, cam, base.add(0, 0.03, 0), 0.1, 2.6, 40, HadeanFx.col(BLUE, 0.22F * on), 0);
+        }
+        // the Sanctum's other candles, round him: the seal that holds a king, and a sword
+        for (int i = 0; i < RING; i++) {
+            int lit0 = ringLit(i);
+            if (time < lit0 || time > b.stand + 4 + i * 3 + 24) continue;
+            Vec3 base = ring(c, i);
+            boolean on = time < b.stand + 4 + i * 3;
+            boolean block = NetherExpCandle.draw(ps, buffers, cam, base, 0.8F, c.yaw + 90F * i, on);
+            float grow = ramp(time, lit0, lit0 + 14);
+            if (on) {
+                Vec3 tip = base.add(0, block ? 1.2 : 0.5, 0);
+                HadeanFx.flame(ps, buffers, cam, tip, (block ? 0.14F : 0.26F) * grow, block ? CANDLE : BLUE, 0.45F * grow, time, 30 + i);
+                VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+                Draw.ring(glow, ps, cam, base.add(0, 0.03, 0), 0.1, 2.0, 32, HadeanFx.col(BLUE, 0.2F * grow), 0);
+                // the seal: each candle holds him by a thread of blue light to the clerk's chains
+                HadeanFx.chain(ps, buffers, cam, tip, ch.add(0, 0.1, 0), 0.9F, 0.55F * grow * (1F - ramp(time, b.stand - 6, b.stand + 2)), BLUE, time, 70 + i);
+            }
         }
 
         // the souls: lights out of the dark, one after another, into his chest
@@ -469,63 +577,84 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         float heart = ramp(time, b.souls + 40, b.stand) * (1F - 0.3F * ramp(time, b.stranger, b.stranger + 24));
         HadeanFx.flame(ps, buffers, cam, ch.add(c.front.scale(0.22)), 0.2F + 0.4F * heart + 0.1F * pulse, RED, 0.25F + 0.55F * heart + 0.15F * Math.min(1F, pulse), time, 5);
         float speak = 0;
-        String[][] lines = {{"wake_candle", "" + b.wake}, {"wake_king", "" + b.king}, {"wake_stranger", "" + b.stranger}, {"wake_gate", "" + b.gate},
-                {"wake_kept", "" + b.kept}, {"wake_oath", "" + b.oath}, {"wake_fire", "" + b.fire}};
+        String[][] lines = {{"wake_candle", "" + b.wake}, {"wake_king", "" + b.king}, {"wake_stranger", "" + b.stranger}, {"wake_clerk", "" + b.clerk},
+                {"wake_siege", "" + b.gate}, {"wake_nights", "" + b.nights}, {"wake_held", "" + b.held}, {"wake_broke", "" + b.broke}, {"wake_kept", "" + b.keptAt},
+                {"wake_sanctum", "" + b.sanctum}, {"wake_hold", "" + b.hold}, {"wake_oath", "" + b.oath}, {"wake_fireout", "" + b.fireout},
+                {"wake_notout", "" + b.notout}, {"wake_challenge", "" + b.challenge}, {"wake_fire", "" + b.fire}};
         for (String[] l : lines) speak = Math.max(speak, VoiceBank.level("hadean", l[0], time - Integer.parseInt(l[1])));
         float eyes = ramp(time, b.wake + 8, b.wake + 18) * (0.7F - 0.4F * ramp(time, b.stranger, b.stranger + 24) + 0.55F * ramp(time, b.stand - 24, b.stand + 6));
-        eyes = Math.max(0F, eyes + 0.3F * speak);
+        eyes = Math.max(0F, eyes + 0.3F * speak + 0.35F * ramp(time, b.challenge, b.fire + 10));
         for (int side = -1; side <= 1; side += 2) {
             Vec3 eye = hd.add(c.front.scale(0.27)).add(c.right.scale(0.11 * side)).add(0, -0.03, 0);
-            HadeanFx.flame(ps, buffers, cam, eye, 0.06F + 0.06F * eyes, HadeanFx.mix(0xFF4A12, GOLD, 0.35F + 0.25F * Mth.sin(time * 0.2F)), Math.min(1F, eyes), time, 8 + side);
+            HadeanFx.flame(ps, buffers, cam, eye, 0.06F + 0.06F * eyes + 0.1F * ramp(time, b.challenge, b.fire + 20), HadeanFx.mix(0xFF4A12, GOLD, 0.35F + 0.25F * Mth.sin(time * 0.2F)), Math.min(1F, eyes), time, 8 + side);
         }
 
         // the fire he wakes in
-        float pk = ramp(time, b.stand, b.stand + 22) * (1F - ramp(time, b.fire + 30, b.title + 40));
+        float pk = ramp(time, b.stand, b.stand + 22) * (1F - 0.8F * ramp(time, b.stand + 50, b.challenge + 10)) * (1F - ramp(time, b.fire + 30, b.title + 40));
         HadeanFx.pillar(ps, buffers, cam, a, 3 + 14 * smooth((time - b.stand) / 50.0), 1.6 + 0.4 * Mth.sin(time * 0.2F), 0.9F * pk, RED, time);
         HadeanFx.shockwave(ps, buffers, cam, a, time - b.stand, 22, 56, EMBER);
         HadeanFx.shockwave(ps, buffers, cam, a, time - (b.stand + 48), 28, 60, RED);
         HadeanFx.shockwave(ps, buffers, cam, a, time - (b.fire + 4), 20, 48, EMBER);
 
         // the nine nights
-        if (time >= b.gate - 14 && time < b.kept + 30) nights(c, ps, buffers, cam, partial, time);
+        if (time >= b.gate - 14 && time < b.kept + 30) {
+            gateFires(c, ps, buffers, cam, time);
+            fight.render(c, ps, buffers, cam, partial, time - b.gate, 1F, ch);
+        }
+        legion(c, ps, buffers, cam, partial, time);
+        // nine pillars of the King's fire round the arena, one for each night
+        float nine = ramp(time, b.fire + 18, b.fire + 60) * (1F - ramp(time, b.release - 10, b.end));
+        for (int i = 0; i < 9 && nine > 0.01F; i++) {
+            Vec3 p = a.add(c.front.yRot((float) Math.toRadians(40 * i)).scale(11.0));
+            float k = ramp(time, b.fire + 18 + i * 3, b.fire + 60 + i * 3);
+            HadeanFx.pillar(ps, buffers, cam, p, 12 * smooth(k), 0.5, 0.45F * nine, RED, time + i * 7);
+        }
     }
 
-    /** "I held the king's gate against the clerk's dead. Nine nights": the clerk's dead come in waves in pale blue, a red figure stands in the gate, nine fires light one by one. */
-    private void nights(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float time) {
+    /** His legion, the ones the souls came from, stood up behind him in rows at his challenge: red spectres of him, each with the sword up. */
+    private void legion(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, float time) {
+        float lg = ramp(time, b.challenge + 10, b.fire + 30) * (1F - ramp(time, b.release - 10, b.end));
+        if (lg <= 0.01F) return;
+        Entity actor = Ghost.actor("hadean_breathe:hadean_enforcer", "hd_legion");
+        if (actor == null) return;
+        int n = 0;
+        for (int row = 0; row < 3; row++) {
+            int count = 5 + row;
+            for (int j = 0; j < count; j++, n++) {
+                double lat = (j - (count - 1) / 2.0) * 2.2;
+                Vec3 p = c.at(-3.4 - 2.6 * row, lat, 0);
+                // they rise one by one, the nearest first
+                float up = ramp(time, b.challenge + 10 + n * 2.2F, b.challenge + 46 + n * 2.2F);
+                float a = lg * up * (0.8F - 0.14F * row);
+                if (a < 0.02F) continue;
+                final float ph = n * 1.7F;
+                HadeanStage.echo(actor, m -> {
+                    m.kneel(1F - up);
+                    m.clip(HadeanEnforcerEntityAnimation.SWORD_BLOCK, 0.7F, up);
+                    m.rot("body", 1.2F * Mth.sin(time * 0.12F + ph) * up, 0, 0);
+                });
+                try {
+                    Ghost.draw(actor, p, c.yaw, 1.0F, ((int) (Math.min(1F, a) * 255) << 24) | 0xFF5030, ps, buffers, cam, partial, null, false, false, 0F, true);
+                } finally {
+                    HadeanStage.endEcho();
+                }
+            }
+        }
+    }
+
+    /** The king's gate: nine fires on the floor in an arc behind it, lit one a night, and the line of fire across it. */
+    private void gateFires(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float time) {
         float in = ramp(time, b.gate - 14, b.gate + 12) * (1F - ramp(time, b.kept - 4, b.kept + 28));
         if (in <= 0.01F) return;
-        int span = (b.kept - b.gate) * 3 / 5;
-        int L = span / 3;
-        // nine fires on the floor in an arc behind the gate, lit one a night
         for (int i = 0; i < 9; i++) {
             double ang = Math.toRadians(-70 + 17.5 * i);
             Vec3 p = c.anchor.add(c.front.yRot((float) ang).scale(2.4)).add(0, 0.25, 0);
-            float t0 = b.gate + i * span / 9F;
+            float t0 = b.gate + i * HadeanEchoFight.LENGTH / 9F;
             HadeanFx.flame(ps, buffers, cam, p, 0.26F, RED, ramp(time, t0, t0 + 10) * in, time, 20 + i);
         }
         for (int i = -5; i <= 5; i++) {
             Vec3 p = c.at(4.3, i * 0.7, 0.3 + 0.2 * Mth.sin(time * 0.4F + i));
             HadeanFx.flame(ps, buffers, cam, p, 0.34F, EMBER, 0.6F * in, time, 40 + i);
-        }
-        Entity past = Ghost.actor("hadean_breathe:hadean_enforcer", "hd_past");
-        if (past != null) Ghost.draw(past, c.at(4.0, 0, 0), c.yaw, 1.0F, 0x90FF5A20, ps, buffers, cam, partial, null, false, true);
-        Entity dead = Ghost.actor("minecraft:wither_skeleton", "hd_dead");
-        if (dead == null) return;
-        int wave = (int) Mth.clamp((time - b.gate) / L, 0, 2);
-        float k = Mth.clamp((time - b.gate - wave * L) / (float) L, 0F, 1F);
-        for (int row = 0; row < 4; row++) {
-            for (int colm = 0; colm < 5; colm++) {
-                double f = 30 - 24 * k + row * 2.6;
-                double r = (colm - 2) * 1.5 + 0.4 * Mth.sin(row * 1.7F + colm);
-                float near = ramp((float) f, 4.6F, 7.5F);
-                float far = 1F - ramp((float) f, 22F, 34F);
-                float alpha = near * far * in * 0.9F;
-                if (alpha < 0.03F) continue;
-                int argb = ((int) (alpha * 255) << 24) | 0x6FC0FF;
-                Ghost.draw(dead, c.at(f, r, 0), c.yaw + 180F, 1.0F, argb, ps, buffers, cam, partial, ent -> {
-                    if (ent instanceof LivingEntity l) l.walkAnimation.update(0.7F, 0.5F);
-                }, false, true);
-            }
         }
     }
 

@@ -105,7 +105,7 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 
 | Scene | Key | When | Status |
 |---|---|---|---|
-| The Last Oath (about 72 s) | `hadean_wake` | every time he joins the world: the Enforcer Altar (a Hadean Echo over it, 120 ticks), an egg, a command, a respawner | done, verified (altar path) |
+| The Last Oath (about 100 s) | `hadean_wake` | every time he joins the world: the Enforcer Altar (a Hadean Echo over it, 120 ticks), an egg, a command, a respawner | done, verified (altar path) |
 | The Gate Holds (about 42 s) | `hadean_death` | his death | done, verified |
 
 - **Hold:** on join he is held (no AI, unhurt, `spawned` set, spawn process off: the mod's own 290-tick spawn is his `aiStep` and does not run).
@@ -116,10 +116,21 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 - **Body:** `HadeanCineRenderer`/`HadeanPoseModel` (a `Performance.Sink`) clear his own animation and lay the scene's. His SPAWN clip keeps
   the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose_hadean.py`
   from `tools/bb_hadean.py`, Blockbench MCP on :3000); the rise and the arms-out stance are the clip. Dev: `/groidcine hadean look` scrubs his clips.
+- **The nine nights:** his *echo* (a red spectre of him in his own model, posed through `HadeanStage.echo`) fights the clerk's dead (wither
+  skeletons drawn as pale light) in `HadeanEchoFight`: slash, short kick, sweeps, double sweep, uppercut, guard, leap and slam, all his own clips
+  (`HadeanEnforcerEntityAnimation`/`2`) cross-faded, every blow timed to a body that is there to take it (`Foe` arrive/die ticks, three styles of
+  fall via `Ghost.draw(..., tilt)`). Edit the choreography in the constructor (fight ticks, 0 = "The clerk sent his dead"); `Wake.FIGHT` is its length.
+- **Candles:** the candle is the real Treacherous Candle of Jaden's Nether Expansion (`NetherExpCandle`, found by registry name; hand-drawn
+  fallback without it). On "Chained in his Sanctum" four more light in a ring round him; they are snuffed as the chains break. The dev client
+  loads netherexp + Elysium API (runtimeOnly, `libs/`). Lore: the Sanctums are Helvar's factories for keeping Ignis (and the Enforcer) sealed.
+- **Finale:** "Draw your weapon, stranger." (low camera creeping in, the guard stance, his legion standing up behind him as red echoes), then the
+  eyes, then nine pillars of the King's fire and the title.
 - **Look:** slow on purpose (long holds, silences between his lines), his lights are hand-drawn orbs (`HadeanFx.orb`), sound effects sit at
   0.3 of their written volume under his voice (0.12 while he speaks).
 - **Voice:** `tools/gen_voice.py hadean`; clone of Yura (Elden Ring) from a 10.8 s reference kept in `tools/.cache/voice/hadean/ref` (not
   committed). **Modal is run for cost, not speed:** one container for all lines, an L4, Whisper small, 2 takes (`voice_modal.py`, `TAKES`).
+  The Yura reference recording is gone from disk: the clone is now made from the shipped `wake_gate` take (`tools/.cache/voice/hadean/ref/ref.json`).
+  Lines are one short thought each so they sit on their own beats; a reference line's words leak into the clone, so keep new lines out of its text.
 
 ### Testing
 `./gradlew runClient -Pautoshot=hadean` (altar summon, command summon, both deaths), `hadeanwake`, `hadeandeath`, `hadeanspawn`, `hadeanlook`.

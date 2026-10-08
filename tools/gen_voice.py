@@ -171,13 +171,22 @@ LINES = {
     # The Hadean Enforcer (Hadean Breathe; lore: Ignis's first sword, who held the King's gate against Helvar's insurrection and was kept, not killed,
     # under a blue candle). The Enforcer Altar returns the souls of his fallen legion to him. The mod's own line stays ("Hope you can be reborn in fire.").
     'hadean': {
-        # the Last Oath (the altar): the blue candle goes out
+        # the Last Oath (the altar): the blue candle goes out. Short, one thought a line, so each can be laid on its own beat
         'wake_candle': 'The candle has gone out.',
-        'wake_king': 'My king... is it time? Do you need your sword?',
-        'wake_stranger': "No. You are not my king's. And you are not the clerk's.",
-        'wake_gate': "I held the king's gate against the clerk's dead. Nine nights, and not one of them passed.",
-        'wake_kept': 'So he did not kill me. He kept me. Chained under a blue candle, to guard a door no one would ever open.',
-        'wake_oath': "I swore to stand at my king's side until the fire went out. It has not gone out.",
+        'wake_king': 'My king. Is it time?',
+        'wake_stranger': 'No. You are not my king.',
+        'wake_clerk': "Nor the clerk's.",
+        'wake_siege': "The clerk sent his dead against my king's gate.",
+        'wake_nights': 'Nine nights, they came.',
+        'wake_held': 'Not one of them passed.',
+        'wake_broke': 'The clerk could not break me.',
+        'wake_kept': 'So he kept me.',
+        'wake_sanctum': 'Chained in his Sanctum. Under a treacherous candle.',
+        'wake_hold': 'It binds my king. It bound me.',
+        'wake_oath': "I swore to stand at my king's side.",
+        'wake_fireout': 'Until the fire went out.',
+        'wake_notout': 'It has not gone out.',
+        'wake_challenge': 'Draw your weapon, stranger.',
         'wake_fire': 'Hope you can be reborn in fire.',
         # the Gate Holds (his end)
         'end_weight': 'There... the weight is gone.',
@@ -251,7 +260,7 @@ VOICES = {
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
-    'hadean': dict(engine='clone', one_container=True, takes=2, lufs=-11.5, tail=0.03, ceiling=0.8, pitch=-2.0, sub=0.12, drive=1.3, room=(2.4, 0.18), air=0.0),
+    'hadean': dict(engine='clone', one_container=True, takes=2, lufs=-11.5, tail=0.03, ceiling=0.8, pitch=-1.0, sub=0.12, drive=1.3, room=(2.4, 0.18), air=0.0),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
@@ -288,6 +297,8 @@ DIRECTION = {
     'e_cold': ENF + 'Looking at a stranger who is not who he hoped: quiet, flat, the hope gone out of the voice, without hostility.',
     'e_tell': ENF + 'Telling an old story that still hurts: steady, measured, pride and a deep old grief, a pause between the sentences.',
     'e_oath': ENF + 'Resolute: a vow he has kept for ten thousand years, low and firm, unwavering, at peace with it.',
+    'e_menace': ENF + 'Low and cold, a threat said quietly and slowly, every word a blade laid on the table: no heat, no hurry, absolute.',
+    'e_threat': ENF + 'A warrior\'s last words before the duel: very low, very slow and deadly calm, a promise of fire, almost a whisper, terrifying.',
     'e_vow': ENF + 'A warrior saluting his opponent before a duel: low, solemn, almost kind, a blessing and a challenge in one breath.',
     'e_dying': ENF + 'A dying knight at last released: spent, gentle, almost smiling, breath failing, the weight gone from the voice.',
     'm_cold': MALED + 'Waking from endless winters: a dry rasp, slow, barely a voice, bitter and numb, a long breath between the words.',
@@ -329,8 +340,10 @@ MOOD = {
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
     },
     'hadean': {
-        'wake_candle': 'e_wake', 'wake_king': 'e_king', 'wake_stranger': 'e_cold', 'wake_gate': 'e_tell', 'wake_kept': 'e_tell',
-        'wake_oath': 'e_oath', 'wake_fire': 'e_vow', 'end_weight': 'e_dying', 'end_gate': 'e_dying', 'end_fire': 'e_dying',
+        'wake_candle': 'e_wake', 'wake_king': 'e_king', 'wake_stranger': 'e_cold', 'wake_clerk': 'e_menace', 'wake_siege': 'e_tell',
+        'wake_nights': 'e_tell', 'wake_held': 'e_oath', 'wake_broke': 'e_tell', 'wake_kept': 'e_menace', 'wake_sanctum': 'e_menace',
+        'wake_hold': 'e_menace', 'wake_oath': 'e_oath', 'wake_fireout': 'e_oath', 'wake_notout': 'e_threat', 'wake_challenge': 'e_menace',
+        'wake_fire': 'e_threat', 'end_weight': 'e_dying', 'end_gate': 'e_dying', 'end_fire': 'e_dying',
     },
     'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper', 'phase_take': 's_whisper', 'end_return': 's_whisper'},
     'scylla': {

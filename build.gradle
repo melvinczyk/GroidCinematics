@@ -32,7 +32,7 @@ minecraft {
                 if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
                 if (project.hasProperty('noghost')) property 'groidcine.noghost', 'true'
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
-                args '--width', (project.findProperty('autoshotW') ?: '1600').toString(), '--height', (project.findProperty('autoshotH') ?: '900').toString()
+                args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
             }
         }
         server { args '--nogui' }
@@ -63,6 +63,9 @@ dependencies {
     // Hadean Breathe (the Hadean Enforcer) and the vzling library it is built on
     implementation fg.deobf("local:hadean_breathe:${hadean_version}")
     implementation fg.deobf("local:vzling:${vzling_version}")
+    // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
+    runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
+    runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
     // the Roaring Knight needs the player animation library at runtime

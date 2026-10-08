@@ -177,8 +177,14 @@ public final class HadeanShots {
     }
 
     static int[] shotTicks(HadeanBeats.Wake b) {
-        return new int[]{12, 60, 120, b.candle + 50, b.souls + 40, b.souls + 100, b.gutter + 30, b.out + 6, b.out + 70, b.wake + 30, b.wake + 80, b.king + 40,
-                b.stranger + 40, b.gate + 40, b.gate + 130, b.kept + 50, b.kept + 130, b.oath + 40, b.oath + 90, b.stand + 12, b.stand + 40, b.stand + 100,
-                b.fire + 30, b.title + 30, b.title + 76};
+        int[] fight = {10, 30, 46, 70, 96, 114, 138, 150, 171, 196, 212, 236, 258, 276, 289, 296, 310, 334};
+        int[] rest = {12, 60, 120, b.candle + 50, b.souls + 100, b.gutter + 30, b.out + 6, b.out + 70, b.wake + 30, b.king + 40, b.stranger + 40,
+                b.kept + 40, b.sanctum + 20, b.sanctum + 90, b.oath + 40, b.stand + 12, b.stand + 40, b.stand + 100, b.challenge + 20, b.challenge + 60,
+                b.fire + 10, b.fire + 30, b.fire + 80, b.title + 30, b.title + 76};
+        int[] all = new int[fight.length + rest.length];
+        for (int i = 0; i < fight.length; i++) all[i] = b.gate + fight[i];
+        System.arraycopy(rest, 0, all, fight.length, rest.length);
+        java.util.Arrays.sort(all);
+        return all;
     }
 }

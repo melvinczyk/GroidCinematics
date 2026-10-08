@@ -227,8 +227,8 @@ remnant of Ignis's power. Too great to contain, it opens the Sanctum's brazier c
 
 **The Hadean Enforcer** ✎ (the pack owner, 2026-10-08). Ignis's first sword. When Helvar rose against the Fire King after the Burning
 Quarrel, the Enforcer held the king's gate against the clerk's dead for **nine nights**, and not one passed. Helvar could not break
-him, so he did not try to kill him: he **kept** him, chained in blue fire under a **blue candle** in the antechamber of the Burning
-Arena, to guard a door no one would ever open (the hall is full of giant swords, the graves of the Enforcer's legion: the Hadean
+him, so he did not try to kill him: he **kept** him, chained in blue fire under a **Treacherous Candle** of his **Sanctum** (the same candles that hold Ignis down) in the
+antechamber of the Burning Arena, to guard a door no one would ever open (the hall is full of giant swords, the graves of the Enforcer's legion: the Hadean
 Smashers, Blasters and Flame Guardians). The **Enforcer Altar** and the **Hadean Echo** ("let them return to their rotten bodies")
 give the souls of that legion back to him, which is what wakes him, and what the many shadow arms of his Barrage are. His creed is the
 mod's own line, *"Hope you can be reborn in fire."* ✔. He says "the clerk" for Helvar and "my king" for Ignis, never the name. His fire
