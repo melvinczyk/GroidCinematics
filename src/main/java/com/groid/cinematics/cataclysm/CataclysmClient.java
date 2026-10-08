@@ -34,6 +34,8 @@ final class CataclysmClient {
             ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.harbinger.HarbingerBeats.BOOT_SHORT, () -> new com.groid.cinematics.cataclysm.harbinger.client.HarbingerBootScript(true));
             CullingCompat.protect(new ResourceLocation("cataclysm", "the_harbinger"));
+            com.groid.cinematics.cataclysm.scylla.client.ScyllaScripts.register();
+            CullingCompat.protect(new ResourceLocation("cataclysm", "scylla"));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(true));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.RISE_SHORT, () -> new com.groid.cinematics.cataclysm.maledictus.client.MaledictusRiseScript(false));
             ClientScenes.register(com.groid.cinematics.cataclysm.maledictus.MaledictusBeats.DEATH, com.groid.cinematics.cataclysm.maledictus.client.MaledictusDeathScript::new);
