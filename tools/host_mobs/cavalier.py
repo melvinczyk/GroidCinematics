@@ -39,4 +39,11 @@ def build():
         p = d.bones[leg]['pivot']
         d.cube(leg, [p[0] - 1, 0, p[2] - 3.2], [0, 6, 5], 'flame')
         d.cube(leg, [p[0] - 2.2, 2.6, p[2] - 2.3], [4.4, 1.2, 4.4], 'iron_trim')
+    # one skeleton: the head, legs and tail hang from the body so a rear or a gallop pitch carries the whole horse (and the rider)
+    # about the hind hip, instead of leaving the forelegs and head standing where they were
+    for b in d.geo['bones']:
+        if b['name'] in ('head_parts', 'left_hind_leg', 'right_hind_leg', 'left_front_leg', 'right_front_leg'):
+            b['parent'] = 'body'
+        elif b['name'] == 'body':
+            b['pivot'] = [0, 10, 7]
     return d
