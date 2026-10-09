@@ -194,6 +194,8 @@
   "cine.groidcinematics.helvar.speaker.azazel": "Azazel",
   "cine.groidcinematics.helvar.throne": "You want my throne? Then take it...",
   "cine.groidcinematics.helvar.title": "HELVAR",
+  "cine.groidcinematics.helvar.v_claim": "Your name will be written in my ledger, mortal... along with all the rest.",
+  "cine.groidcinematics.helvar.v_warn": "Mortal. Do not stand in the way of the gods... and what they are owed.",
   "cine.groidcinematics.helvar.ward_rise": "Rise, Ward of the Nether. Do your duty, and protect the gate.",
   "cine.groidcinematics.helvar.warden": "The cities' own Netherite warden guards his cage. My candles keep him asleep.",
   "cine.groidcinematics.helvar.you": "And you. You are not in my ledger. Yet.",
@@ -373,7 +375,7 @@
   "cine.groidcinematics.scylla.wake_rise": "Then let the tide judge you.",
   "cine.groidcinematics.scylla.wake_tide": "The tide told me you were coming.",
   "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all.",
+  "entity.groidcinematics.soul_clerk": "Soul Clerk",
   "entity.groidcinematics.wither_steed": "Wither Steed",
-  "entity.groidcinematics.withered_beast": "Withered Beast",
-  "entity.groidcinematics.soul_clerk": "Soul Clerk"
+  "entity.groidcinematics.withered_beast": "Withered Beast"
 }

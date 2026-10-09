@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 
-/** {@code /groidcine helvar intro|fall|death|wait}: Helvar's scenes on the nearest Helvar (within 96 blocks). */
+/** {@code /groidcine helvar intro|fall|death|wait}: Helvar's scenes on the nearest Helvar (within 300 blocks); {@code villain}: the opening, on a Helvar of its own. */
 public final class HelvarCommands {
     private HelvarCommands() {}
 
@@ -54,6 +54,8 @@ public final class HelvarCommands {
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         LiteralArgumentBuilder<CommandSourceStack> h = Commands.literal("helvar");
         for (String w : new String[]{"intro", "fall", "death", "wait"}) h.then(Commands.literal(w).executes(ctx -> run(ctx.getSource(), w)));
+        // the pack's opening: its own Helvar, made for the scene and removed after (no Helvar needs to exist)
+        h.then(Commands.literal("villain").executes(ctx -> HelvarVillain.play(ctx.getSource())));
         root.then(h);
     }
 }

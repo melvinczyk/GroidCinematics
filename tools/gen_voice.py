@@ -130,6 +130,9 @@ LINES = {
         'felt': 'So. This is what they felt.',
         'master': 'Master Azazel... you swore the door would hold.',
         'az_rise': 'Rise.',
+        # The Villain (the pack's opening, played on its own: no fight, no hall). Far off in the dark, then his face, then the ledger
+        'v_warn': 'Mortal. Do not stand in the way of the gods... and what they are owed.',
+        'v_claim': 'Your name will be written in my ledger, mortal... along with all the rest.',
     },
     # The Leviathan (a Titan: it does not speak, the Deep whispers for it, as in Scylla's wake: many cold voices out of the dark water). Short:
     # the user wants little dialogue. The clerk's death breaks his half of Scylla's seal; the Titan comes to take the sea back.
@@ -415,6 +418,7 @@ MOOD = {
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
         'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
+        'v_warn': 'menace', 'v_claim': 'grave',
     },
 }
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
