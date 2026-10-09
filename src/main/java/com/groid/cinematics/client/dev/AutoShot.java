@@ -47,6 +47,17 @@ public final class AutoShot {
     private static final int OX = 0, OY = 40, OZ = 0;
     private static final int[][] PIECES = {{1, 0, 0, 0}, {2, 0, 0, 38}, {3, 47, 0, 0}, {4, 47, 0, 38}, {5, 0, 48, 0}, {6, 0, 48, 38}, {7, 47, 48, 0}, {8, 47, 48, 38}};
 
+    static {
+        if (MODE.equals("host")) {            // Helvar's host: a flat world of its own
+            world = "host_test";
+            flat = true;
+        }
+        if (MODE.equals("lore")) {            // the world-lore touches: a flat test world of its own
+            world = "lore_test";
+            flat = true;
+        }
+    }
+
     private static int tick;
     private static boolean worldAsked;
     private static final Deque<Step> STEPS = new ArrayDeque<>();
@@ -154,6 +165,24 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.equals("host")) {
+            LoreShots.hostPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("lore")) {
+            LoreShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.startsWith("obliterator")) {
             com.groid.cinematics.legendary.obliterator.client.ObliteratorShots.plan();
             step((mc, p) -> {

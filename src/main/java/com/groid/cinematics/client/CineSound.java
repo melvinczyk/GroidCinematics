@@ -50,7 +50,8 @@ public final class CineSound {
     /** A boss's line in the fight (BarkDirector): heard in your head like a scene's, subtitled small above the hotbar. Silent in a scene. */
     public static void bark(String boss, String line) {
         if (ClientScenes.running()) return;
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
+        // a line not recorded yet is subtitled only
+        if (VoiceBank.ticks(boss, line, -1) > 0) Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
                 1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
         CineHud.bark(Component.translatable("cine." + GroidCinematics.MOD_ID + "." + boss + "." + (boss.equals("azazel") ? "title" : "name")),
                 Component.translatable("cine." + GroidCinematics.MOD_ID + "." + boss + "." + line), VoiceBank.ticks(boss, line, 60) + 14);

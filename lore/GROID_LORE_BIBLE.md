@@ -176,7 +176,12 @@ power. He has no redemption. He is a villain.
     He becomes **Orion, the Fractured Omen** ✔.
   - **The Corrupted Champion**, a noble Builder warrior reanimated by Helvar's curse in the Lich Prison ✔. *"Corrupted
     Champion escapes its prison."* ✔
-  - **Maledictus**, sealed in the Frosted Prison in the frozen tundra.
+  - **Maledictus**, sealed in the Frosted Prison in the frozen tundra. *(Canon, decided 2026-10-09:)* the two made a
+    deal. Helvar would use Maledictus's prison to **store his undead**, and in exchange Maledictus would be made
+    **immortal**. Helvar kept the bargain's letter: Maledictus became immortal, and was then **sealed in his own
+    prison**. He waited there for millennia, grew mad, and forgot his own name (it is scratched out of every tablet).
+    His one remembered line is *"So cold, so many winters"*; the one thing he never forgot is Helvar. Meanwhile the
+    prison did its job: Helvar filled it with the kept and used it to gather influence in the Overworld.
   - **Ignis.**
 - **His apprentice, the Corpse Warlock**, at the Bloody Altar in the Nether ✔. He learns Helvar's reanimation and
   blends it with Azazel's cultic knowledge. He is the bridge between the two villains: the proof that Helvar's craft
@@ -449,7 +454,8 @@ Live tiers: `remote_pull/kubejs/server_scripts/boss_rewards.js` (2026-10-07). Pa
    the reverse.
 2. **The Wither's origin:** the Builders tried to copy "the great Wither." Is it a Titan, something of Helvar's, or
    its own thing?
-3. **"The Deep"** bound in the Ice Maze: the Leviathan's reach, or a power of its own?
+3. ~~**"The Deep"** bound in the Ice Maze~~ *Decided 2026-10-09:* the Deep is the Leviathan's reach, not a separate power.
+   It shows as sea-dreams, whispering scrolls and stranger logbook pages the deeper you go; nothing at the Maze's door.
 4. **Realm Warden, Nameless Guardian, Twisted Warden** have no confirmed story yet.
 5. **The Obliterator's hunt** needs a script.
 

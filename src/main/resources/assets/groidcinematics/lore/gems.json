@@ -1,0 +1,87 @@
+{
+ "_comment": "Apotheosis gem lore: shown on some gems only (LoreTooltips). gem id -> variants.",
+ "apotheosis:core/guardian": [
+  "Cut by someone who expected to be needed.",
+  "A gate-warden's stone, or made to look like one."
+ ],
+ "apotheosis:core/ballast": [
+  "Heavy for its size. It remembers holding something down.",
+  "Weighted like an oath."
+ ],
+ "apotheosis:core/solar": [
+  "Warm, like a hand that has just left.",
+  "It does not belong to any sun you have seen."
+ ],
+ "apotheosis:core/lunar": [
+  "Cold, like something that watches at night.",
+  "The moon is very patient. It learned from this."
+ ],
+ "apotheosis:core/samurai": [
+  "Edge-kept. Whoever cut it never spoke of the war.",
+  "Carried across a sea by someone who stayed quiet about why."
+ ],
+ "apotheosis:core/warlord": [
+  "Someone kept count. The number is on the inside.",
+  "Issued, never returned."
+ ],
+ "apotheosis:core/splendor": [
+  "It shines to be noticed. The Builders called this condensing.",
+  "A gift that wants to be seen being worn."
+ ],
+ "apotheosis:core/tyrannical": [
+  "A king's stone. The king was not asked.",
+  "It takes what you offer, and then the rest."
+ ],
+ "apotheosis:core/breach": [
+  "Made to open something that was closed for a reason.",
+  "It opens gates. It does not ask which."
+ ],
+ "apotheosis:core/lightning": [
+  "A storm that does not stop, held in a shape that does.",
+  "Hollowmere's storm, a little of it."
+ ],
+ "apotheosis:core/slipstream": [
+  "Fast, as things are when they are being followed.",
+  "It does not like being held."
+ ],
+ "apotheosis:core/brawlers": [
+  "Pocket-worn. Someone fought with this in the dark.",
+  "No maker's mark, only knuckle-wear."
+ ],
+ "apotheosis:core/combatant": [
+  "Condensed for the third city's gate-wardens.",
+  "Any blade will do. This one was chosen."
+ ],
+ "apotheosis:overworld/earth": [
+  "Grown, not cut. The Grown would say that is the same thing.",
+  "Dark for the root."
+ ],
+ "apotheosis:overworld/royalty": [
+  "A crown for a household that could not stay.",
+  "Somebody has to keep the chair warm."
+ ],
+ "apotheosis:the_nether/inferno": [
+  "It is warmer than it should be.",
+  "The candles in the south Sanctum burned like this."
+ ],
+ "apotheosis:the_nether/blood_lord": [
+  "Entered, then fed.",
+  "The ledger has a page for this."
+ ],
+ "apotheosis:the_end/endersurge": [
+  "It hums at the edge of something that is not there.",
+  "Taken from a place where nothing is watching. Or everything."
+ ],
+ "apotheosis:the_end/mageslayer": [
+  "The hands that taught this were not forgiven by it.",
+  "Cut to be turned on whoever taught the cutting."
+ ],
+ "apotheosis:twilight/forest": [
+  "Another world's nursery. It still smells of spring.",
+  "Grown elsewhere. Do not ask where."
+ ],
+ "apotheosis:twilight/queen": [
+  "Cold enough to remember a throne.",
+  "The Frozen Queen never sat. She was placed."
+ ]
+}

@@ -1,0 +1,137 @@
+package com.groid.cinematics.lore;
+
+import com.groid.cinematics.lore.helvar.Bearers;
+import com.groid.cinematics.lore.helvar.HelvarVoice;
+import com.groid.cinematics.lore.helvar.RogueSummon;
+import com.groid.cinematics.net.CineNetwork;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+/** {@code /groidlore} (operators): try the world-lore touches without waiting for them. */
+public final class LoreCommand {
+    private LoreCommand() {}
+
+    @SubscribeEvent
+    public static void register(RegisterCommandsEvent e) {
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("groidlore").requires(s -> s.hasPermission(2));
+        root.then(Commands.literal("face").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            CineNetwork.send(p, new CineNetwork.HelvarSpeak("c_start1", "c_laugh1", true));
+            return 1;
+        }));
+        for (HelvarVoice.Kind k : HelvarVoice.Kind.values())
+            root.then(Commands.literal("say").then(Commands.literal(k.name().toLowerCase()).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                HelvarVoice.speak(p.serverLevel(), p.blockPosition(), p, k);
+                return 1;
+            })));
+        root.then(Commands.literal("ledger").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), p.getX() + p.getLookAngle().x * 4, p.getY(), p.getZ() + p.getLookAngle().z * 4, false));
+            return 1;
+        }));
+        root.then(Commands.literal("banner").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            Mob m = (Mob) EntityType.ZOMBIE.create(p.serverLevel());
+            var look = p.getLookAngle();
+            m.moveTo(p.getX() + look.x * 5, p.getY(), p.getZ() + look.z * 5, p.getYRot() + 180, 0);
+            m.finalizeSpawn(p.serverLevel(), p.serverLevel().getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.COMMAND, null, null);
+            Bearers.raise(m);
+            p.serverLevel().addFreshEntity(m);
+            return 1;
+        }));
+        root.then(Commands.literal("rogue").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!RogueSummon.summon(p.serverLevel(), p)) {
+                c.getSource().sendFailure(Component.literal("No room to rise nearby."));
+                return 0;
+            }
+            // turn to face it
+            double dx = RogueSummon.last.getX() - p.getX(), dz = RogueSummon.last.getZ() - p.getZ();
+            p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90), 12F);
+            return 1;
+        }));
+        // a Treacherous Candle (Jaden's Nether Expansion) three blocks ahead, walked through its beats by hand: place, lit, done, lost
+        for (String step : new String[]{"place", "lit", "done", "lost"}) {
+            root.then(Commands.literal("candle").then(Commands.literal(step).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                var level = p.serverLevel();
+                var look = p.getLookAngle();
+                var pos = net.minecraft.core.BlockPos.containing(p.getX() + look.x * 3, p.getY(), p.getZ() + look.z * 3);
+                var block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("netherexp", "treacherous_candle"));
+                if (block == null || block == net.minecraft.world.level.block.Blocks.AIR) {
+                    c.getSource().sendFailure(Component.literal("Jaden's Nether Expansion is not installed."));
+                    return 0;
+                }
+                var st = level.getBlockState(pos);
+                if (step.equals("place")) st = block.defaultBlockState();
+                else if (!st.is(block)) {
+                    c.getSource().sendFailure(Component.literal("Place the candle first."));
+                    return 0;
+                }
+                if (step.equals("lit")) st = set(st, "lit", true);
+                if (step.equals("done")) st = set(st, "completed", true);
+                if (step.equals("lost")) st = set(set(st, "lit", false), "completed", false);
+                level.setBlock(pos, st, 3);
+                com.groid.cinematics.lore.helvar.SanctumWatcher.track(level, pos, p);
+                return 1;
+            })));
+        }
+        // Helvar's host: the whole army ahead of you at once, a camp planted where you look, or one of its units
+        root.then(Commands.literal("host").then(Commands.literal("spawn").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var h = com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
+            return 1;
+        })).then(Commands.literal("warn").executes(c -> {
+            com.groid.cinematics.lore.helvar.army.HostDirector.begin(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException());
+            return 1;
+        })));
+        for (String kind : new String[]{"knight", "archer", "cav", "beast", "clerk", "standard", "bearer"}) {
+            root.then(Commands.literal("host").then(Commands.literal("unit").then(Commands.literal(kind).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                var level = p.serverLevel();
+                var look = p.getLookAngle();
+                var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        net.minecraft.core.BlockPos.containing(p.getX() + look.x * 9, 0, p.getZ() + look.z * 9));
+                var id = java.util.UUID.randomUUID();
+                net.minecraft.world.entity.Mob m = switch (kind) {
+                    case "knight" -> com.groid.cinematics.lore.helvar.army.Units.knight(level, at, id);
+                    case "archer" -> com.groid.cinematics.lore.helvar.army.Units.soulSkeleton(level, at, id);
+                    case "beast" -> com.groid.cinematics.lore.helvar.army.Units.beast(level, at, id);
+                    case "clerk" -> com.groid.cinematics.lore.helvar.army.Units.clerk(level, at, id);
+                    case "standard" -> com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, id);
+                    case "bearer" -> com.groid.cinematics.lore.helvar.army.Units.bearer(level, at, id);
+                    default -> null;
+                };
+                if (kind.equals("cav")) com.groid.cinematics.lore.helvar.army.Units.cavalier(level, at, id);
+                else if (m != null) level.addFreshEntity(m);
+                return 1;
+            }))));
+        }
+        root.then(Commands.literal("host").then(Commands.literal("camp").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var level = p.serverLevel();
+            var look = p.getLookAngle();
+            var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    net.minecraft.core.BlockPos.containing(p.getX() + look.x * 14, 0, p.getZ() + look.z * 14));
+            var m = com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, java.util.UUID.randomUUID());
+            if (m == null) return 0;
+            level.addFreshEntity(m);
+            com.groid.cinematics.lore.helvar.army.Camps.plant(level, m);
+            return 1;
+        })));
+        e.getDispatcher().register(root);
+    }
+
+    private static net.minecraft.world.level.block.state.BlockState set(net.minecraft.world.level.block.state.BlockState s, String name, boolean v) {
+        return s.getBlock().getStateDefinition().getProperty(name) instanceof net.minecraft.world.level.block.state.properties.BooleanProperty b ? s.setValue(b, v) : s;
+    }
+}
