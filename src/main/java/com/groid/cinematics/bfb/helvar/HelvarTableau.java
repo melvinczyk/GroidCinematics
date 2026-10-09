@@ -39,9 +39,9 @@ public final class HelvarTableau {
     /** How far the throne is from whoever runs it (blocks). */
     private static final double DIST = 30;
     /** The dressed ground reaches this far from the throne. */
-    private static final int REACH = 70;
-    /** The cavern that closes the field in: radius and height (blocks) of the netherrack dome round the throne. */
-    private static final int CAVE_R = 64, CAVE_H = 30;
+    private static final int REACH = 76;
+    /** The hall that closes the field in, in the scene's frame: out from the throne ({@code fw}) and across ({@code rt}, half width), wall height at the sides and at the middle of the vault. */
+    private static final int HALL_BACK = -17, HALL_FRONT = 62, HALL_HALF = 34, WALL_H = 20, VAULT_H = 9;
     /** A stand-in host id for units made here (none of them is a live host's, so they are not tracked by the real one). */
     private static final UUID HOST = new UUID(0x7461626C6561L, 1);
 
@@ -126,7 +126,8 @@ public final class HelvarTableau {
             return 0;
         }
         muster(st);
-        cavern(st, g0);                                      // last: it would hide the ground from the heightmap
+        hall(st, g0);                                        // last: it would hide the ground from the heightmap
+        lava(st, g0);
         Vec3 at = st.a;
         float yaw = yawOf(front);
         ActiveScene scene = SceneManager.start(level, HelvarBeats.TABLEAU, at, yaw, HelvarBeats.TABLEAU_HOLD, (s, t) -> {
@@ -177,8 +178,7 @@ public final class HelvarTableau {
         if (n < 40) return Blocks.NETHERRACK.defaultBlockState();
         if (n < 62) return Blocks.BLACKSTONE.defaultBlockState();
         if (n < 78) return Blocks.SOUL_SOIL.defaultBlockState();
-        if (n < 90) return Blocks.BASALT.defaultBlockState();
-        if (n < 94) return Blocks.MAGMA_BLOCK.defaultBlockState();
+        if (n < 94) return Blocks.BASALT.defaultBlockState();
         return Blocks.NETHERRACK.defaultBlockState();
     }
 
@@ -202,7 +202,7 @@ public final class HelvarTableau {
                 if (ground.is(Blocks.SOUL_SOIL) && rnd.nextInt(160) == 0) set(level, x, y + 1, z, Blocks.SOUL_FIRE.defaultBlockState());
             }
         }
-        for (double fw = 8; fw <= 52; fw += 5.5) {
+        for (double fw = 8; fw <= 52; fw += 11) {
             for (int side : new int[]{-1, 1}) {
                 Vec3 p = st.w(fw, side * 14.5);
                 int px = Mth.floor(p.x), pz = Mth.floor(p.z);
@@ -214,33 +214,59 @@ public final class HelvarTableau {
         }
     }
 
-    /** The cavern: a shell of netherrack and blackstone closing the whole field in, so there is no sky and no open ground, only the dark. */
-    private static void cavern(Set st, int g0) {
-        ServerLevel level = st.level;
-        RandomSource rnd = RandomSource.create(1009L);
-        int cx = Mth.floor(st.a.x), cz = Mth.floor(st.a.z);
-        int base = g0;
-        for (int dx = -CAVE_R - 2; dx <= CAVE_R + 2; dx++) {
-            for (int dz = -CAVE_R - 2; dz <= CAVE_R + 2; dz++) {
-                double d = Math.sqrt(dx * dx + dz * dz);
-                if (d > CAVE_R + 2.5) continue;
-                int x = cx + dx, z = cz + dz;
-                if (!level.hasChunkAt(new BlockPos(x, g0, z))) continue;
-                int lo = ceil(base, d), inner = ceil(base, Math.max(0, d - 1));
-                int hi = Math.max(lo + 2, inner);
-                if (d > CAVE_R - 3) lo = Math.min(lo, top(level, x, z));       // the wall reaches down to the ground
-                for (int y = lo; y <= hi; y++) {
-                    int n = rnd.nextInt(10);
-                    set(level, x, y, z, (n < 5 ? Blocks.NETHERRACK : n < 8 ? Blocks.BLACKSTONE : Blocks.BASALT).defaultBlockState());
-                }
+    /** A few real pools of lava in the corners of the hall, the only red in the dark. */
+    private static void lava(Set st, int g0) {
+        double[][] pools = {{-9, -27}, {-9, 27}, {56, -28}, {56, 28}};
+        for (double[] p : pools) {
+            Vec3 c = st.w(p[0], p[1]);
+            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+                if (dx * dx + dz * dz > 10) continue;
+                int x = Mth.floor(c.x) + dx, z = Mth.floor(c.z) + dz;
+                if (!st.level.hasChunkAt(new BlockPos(x, g0, z))) continue;
+                int y = top(st.level, x, z) - 1;
+                set(st.level, x, y - 1, z, Blocks.BLACKSTONE.defaultBlockState());
+                set(st.level, x, y, z, Blocks.LAVA.defaultBlockState());
             }
         }
     }
 
-    /** Height of the cavern's roof at {@code d} blocks from its middle (an ellipse; at the rim it comes down to the ground). */
-    private static int ceil(int base, double d) {
-        double u = d / CAVE_R;
-        return base + (int) Math.round(u >= 1 ? 0 : CAVE_H * Math.sqrt(1 - u * u));
+    /** The throne hall: walls, a barrel-vaulted roof and a row of pillars down each side close the whole field in, so it is a room in a castle: no sky, no open ground. */
+    private static void hall(Set st, int g0) {
+        ServerLevel level = st.level;
+        RandomSource rnd = RandomSource.create(1009L);
+        int cx = Mth.floor(st.a.x), cz = Mth.floor(st.a.z);
+        int reach = 82;
+        for (int dx = -reach; dx <= reach; dx++) {
+            for (int dz = -reach; dz <= reach; dz++) {
+                double fw = dx * st.f.x + dz * st.f.z, rt = dx * st.r.x + dz * st.r.z;
+                double ar = Math.abs(rt);
+                if (ar > HALL_HALF + 3 || fw < HALL_BACK - 3 || fw > HALL_FRONT + 3) continue;
+                int x = cx + dx, z = cz + dz;
+                if (!level.hasChunkAt(new BlockPos(x, g0, z))) continue;
+                double u = Math.min(ar, HALL_HALF) / HALL_HALF;
+                int roof = g0 + WALL_H + (int) Math.round(VAULT_H * (1 - u * u));
+                boolean wall = ar > HALL_HALF || fw < HALL_BACK || fw > HALL_FRONT;
+                int lo = wall ? Math.min(top(level, x, z), g0) - 1 : roof;
+                for (int y = lo; y <= roof + 1; y++) {
+                    BlockState b = wall ? (rnd.nextInt(6) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState()
+                            : (rnd.nextInt(5) == 0 ? Blocks.CRACKED_NETHER_BRICKS : Blocks.NETHER_BRICKS).defaultBlockState();
+                    set(level, x, y, z, b);
+                }
+            }
+        }
+        // pillars down both sides, carrying the roof
+        for (double fw = HALL_BACK + 6; fw <= HALL_FRONT - 4; fw += 9) {
+            for (int side : new int[]{-1, 1}) {
+                Vec3 c = st.w(fw, side * (HALL_HALF - 1.5));
+                for (int dx = 0; dx < 2; dx++) for (int dz = 0; dz < 2; dz++) {
+                    int x = Mth.floor(c.x) + dx, z = Mth.floor(c.z) + dz;
+                    int top = g0 + WALL_H + 2;
+                    for (int y = top(level, x, z); y < top; y++) {
+                        set(level, x, y, z, y % 6 == 5 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+                    }
+                }
+            }
+        }
     }
 
     /** His dais: three tiers of black stone, the throne's own rise (the scene draws the throne on it). */
@@ -357,7 +383,7 @@ public final class HelvarTableau {
                 {"ossuary", "zombie", "zombie", "mutant"}};
         int arc = 0;
         for (double d = 17; d <= 53; d += 6, arc++) {
-            double span = 60, step = Math.toDegrees(5.2 / d);
+            double span = Math.min(60, Math.toDegrees(Math.asin(Math.min(1.0, (HALL_HALF - 5) / d)))), step = Math.toDegrees(5.2 / d);
             int n = 0;
             for (double deg = -span; deg <= span; deg += step, n++) {
                 if (Math.abs(Math.sin(Math.toRadians(deg)) * d) < 4.5) continue;            // the aisle
