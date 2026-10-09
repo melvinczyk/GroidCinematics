@@ -41,6 +41,8 @@ public final class AutoShot {
     /** The test world (a boss mod may ask for its own, and for it flat). */
     public static String world = "cine_shots";
     public static boolean flat;
+    /** With {@link #flat}: the Nether flat too (soul sand valley, black stone, no ceiling), for scenes staged there. */
+    public static boolean netherFlat;
     /** With {@link #flat}: a deep superflat (stone up to y 59, desert sand on top), so structures that dig below the surface fit. */
     public static boolean deepFlat;
     /** The arena's corner (its templates' origin) in the Nether; the altar ends up at +42 +44 +42. */
@@ -116,6 +118,22 @@ public final class AutoShot {
             if (flat) {
                 mc.createWorldOpenFlows().createFreshLevel(world, settings, new WorldOptions(20261006L, false, false), reg -> {
                     var dims = reg.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions();
+                    if (netherFlat) {
+                        var biome = reg.registryOrThrow(net.minecraft.core.registries.Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY);
+                        var fs = new net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings(java.util.Optional.empty(), biome, java.util.List.of());
+                        fs.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1, net.minecraft.world.level.block.Blocks.BEDROCK));
+                        fs.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(30, net.minecraft.world.level.block.Blocks.BLACKSTONE));
+                        fs.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1, net.minecraft.world.level.block.Blocks.SOUL_SOIL));
+                        fs.updateLayers();
+                        var stems = new java.util.HashMap<net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.LevelStem>, net.minecraft.world.level.dimension.LevelStem>();
+                        for (var en : dims.dimensions().entrySet()) stems.put(en.getKey(), en.getValue());
+                        stems.put(net.minecraft.world.level.dimension.LevelStem.NETHER, new net.minecraft.world.level.dimension.LevelStem(
+                                reg.registryOrThrow(net.minecraft.core.registries.Registries.DIMENSION_TYPE).getHolderOrThrow(net.minecraft.world.level.dimension.BuiltinDimensionTypes.NETHER),
+                                new net.minecraft.world.level.levelgen.FlatLevelSource(fs)));
+                        var rg = new net.minecraft.core.MappedRegistry<net.minecraft.world.level.dimension.LevelStem>(net.minecraft.core.registries.Registries.LEVEL_STEM, com.mojang.serialization.Lifecycle.stable());
+                        for (var en : stems.entrySet()) rg.register(en.getKey(), en.getValue(), com.mojang.serialization.Lifecycle.stable());
+                        dims = new net.minecraft.world.level.levelgen.WorldDimensions(rg);
+                    }
                     if (!deepFlat) return dims;
                     var biome = reg.registryOrThrow(net.minecraft.core.registries.Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.DESERT);
                     var flatSettings = new net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings(java.util.Optional.empty(), biome, java.util.List.of());

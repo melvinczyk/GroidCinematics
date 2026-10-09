@@ -45,6 +45,10 @@ final class BfbClient {
             // a fresh superflat world each run (the gradle task deletes it), one arena placed clean in it
             AutoShot.world = "helvar_flat";
             AutoShot.flat = true;
+            if (AutoShot.mode().equals("helvartableau")) {              // staged in the Nether: a flat soul sand valley of its own
+                AutoShot.world = "helvar_tableau";
+                AutoShot.netherFlat = true;
+            }
         }
         // registered after Block Factory's (mods.toml: AFTER), so ours is the one kept
         modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) ->
@@ -54,6 +58,7 @@ final class BfbClient {
             ClientScenes.register(HelvarBeats.FALL, HelvarFallScript::new);
             ClientScenes.register(HelvarBeats.DEATH, HelvarDeathScript::new);
             ClientScenes.register(HelvarBeats.VILLAIN, HelvarVillainScript::new);
+            ClientScenes.register(HelvarBeats.TABLEAU, com.groid.cinematics.bfb.helvar.client.HelvarTableauScript::new);
             CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "underworld_knight"));
         }));
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
@@ -76,6 +81,6 @@ final class BfbClient {
 
     private static boolean helvarScene() {
         return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH)
-                || ClientScenes.running(HelvarBeats.VILLAIN);
+                || ClientScenes.running(HelvarBeats.VILLAIN) || ClientScenes.running(HelvarBeats.TABLEAU);
     }
 }
