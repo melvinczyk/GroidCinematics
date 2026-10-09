@@ -35,6 +35,7 @@ public final class CineClientEvents {
         CullingCompat.tick();
         ClientScenes.tick();
         if (ClientScenes.running()) silenceMusic(mc);
+        if (hushed()) hushWorld(mc);
         CineCamera.tick();
         CineFx.tick();
     }
@@ -57,10 +58,28 @@ public final class CineClientEvents {
         mc.getSoundManager().stop(null, net.minecraft.sounds.SoundSource.RECORDS);
     }
 
+    /** Scenes that stand alone in the dark: the world's own sounds (ambience, weather, mobs, footsteps) are gone, only the scene's play. */
+    private static boolean hushed() {
+        return ClientScenes.running(com.groid.cinematics.bfb.helvar.HelvarBeats.VILLAIN);
+    }
+
+    private static void hushWorld(Minecraft mc) {
+        for (var src : new net.minecraft.sounds.SoundSource[]{net.minecraft.sounds.SoundSource.AMBIENT, net.minecraft.sounds.SoundSource.WEATHER,
+                net.minecraft.sounds.SoundSource.NEUTRAL, net.minecraft.sounds.SoundSource.BLOCKS, net.minecraft.sounds.SoundSource.PLAYERS,
+                net.minecraft.sounds.SoundSource.HOSTILE}) {
+            // the scene's own sounds are short and are let play out; anything else of these kinds is cut each tick
+            if (src != net.minecraft.sounds.SoundSource.HOSTILE) mc.getSoundManager().stop(null, src);
+        }
+    }
+
     @SubscribeEvent
     public static void onPlaySound(net.minecraftforge.client.event.sound.PlaySoundEvent event) {
         var s = event.getSound();
         if (s == null || !ClientScenes.running()) return;
+        if (hushed() && !CineSound.isOwn()) {
+            event.setSound(null);
+            return;
+        }
         if (s.getSource() == net.minecraft.sounds.SoundSource.MUSIC || s.getSource() == net.minecraft.sounds.SoundSource.RECORDS) event.setSound(null);
     }
 
