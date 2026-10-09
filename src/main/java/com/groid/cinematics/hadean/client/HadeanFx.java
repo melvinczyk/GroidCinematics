@@ -26,6 +26,8 @@ final class HadeanFx {
     static final Component NAME = Component.translatable("cine.groidcinematics.hadean.name");
 
     static final ResourceLocation FIRE = GroidCinematics.id("textures/fx/fire_column.png");
+    static final ResourceLocation FLAME_STRIKE = new ResourceLocation("cataclysm", "textures/entity/flame_strike_sigil.png");
+    static final ResourceLocation SOUL_STRIKE = new ResourceLocation("cataclysm", "textures/entity/soul_flame_strike_sigil.png");
     static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
     static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
     static final ResourceLocation WHITE = GroidCinematics.id("textures/fx/white.png");
@@ -85,26 +87,25 @@ final class HadeanFx {
         Draw.billboard(flare, ps, cam, p, size * f, time * 0.02F + seed, col(mix(rgb, 0xFFFFFF, 0.55F), a));
     }
 
-    /** A chain of light from {@code a} to {@code b}, sagging, links that flicker; {@code a} 0..1, {@code taut} 0..1 how straight it is pulled. */
+    /** A chain (Minecraft's own links, as blue light) from {@code a} to {@code b}, sagging; {@code taut} 0..1 how straight it is pulled. */
     static void chain(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, float taut, float alpha, int rgb, float time, int seed) {
-        if (alpha <= 0.01F) return;
-        VertexConsumer flare = buffers.getBuffer(CineRenderTypes.additive(FLARE));
-        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.additive(GLOW));
-        double len = a.distanceTo(b);
-        int n = Math.max(6, (int) (len / 0.14));
-        for (int i = 0; i <= n; i++) {
-            float k = i / (float) n;
-            Vec3 p = a.lerp(b, k).add(0, -Math.sin(k * Math.PI) * 0.35 * (1 - taut) * Math.min(1, len), 0);
-            float tw = 0.7F + 0.3F * Mth.sin(time * 0.8F + i * 2.1F + seed);
-            float s = (i % 2 == 0 ? 0.075F : 0.05F);
-            Draw.billboard(flare, ps, cam, p, s, i * 0.9F, col(mix(rgb, PALE, 0.35F), alpha * tw));
-            if (i % 3 == 0) Draw.billboard(glow, ps, cam, p, s * 4F, 0, col(rgb, alpha * 0.22F));
-        }
+        HadeanChains.draw(ps, buffers, cam, HadeanChains.sag(a, b, taut), 0.5F, alpha, rgb, time, -1F, a);
     }
 
     /** A sigil on the floor: rings, spokes and a ring of marks, turning. {@code k} 0..1 draws it in. */
     static void sigil(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double r, float k, float a, int rgb, float time) {
         if (k <= 0.01F || a <= 0.01F) return;
+        if (net.minecraftforge.fml.ModList.get().isLoaded("cataclysm")) {
+            // Ignis's own circle, the one under his flame strikes (the soul-fire one for the clerk's blue), turning slowly
+            ResourceLocation tex = rgb == BLUE ? SOUL_STRIKE : FLAME_STRIKE;
+            VertexConsumer tv = buffers.getBuffer(CineRenderTypes.additive(tex));
+            Vec3 c0 = at.add(0, 0.05, 0);
+            double rr = r * 1.15 * (0.4 + 0.6 * k);
+            double ang = time * 0.012;
+            Vec3 ex = new Vec3(Math.cos(ang) * rr, 0, Math.sin(ang) * rr), ez = new Vec3(-Math.sin(ang) * rr, 0, Math.cos(ang) * rr);
+            Draw.quadUv(tv, ps, cam, c0.subtract(ex).subtract(ez), c0.add(ex).subtract(ez), c0.add(ex).add(ez), c0.subtract(ex).add(ez), col(0xFFFFFF, a * k), 0, 0, 1, 1);
+            return;
+        }
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.glow());
         Vec3 c = at.add(0, 0.04, 0);
         int hot = col(mix(rgb, HOT, 0.4F), a), edge = col(rgb, 0);

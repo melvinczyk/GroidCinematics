@@ -275,6 +275,11 @@ public final class HadeanDeathScript implements CineScript, HadeanStage.Acting {
         for (int i = 0; i < CHAINS; i++) {
             HadeanFx.chain(ps, buffers, cam, staple(c, i), wrist(c, i), 0.5F + 0.4F * Mth.sin(time * 0.4F + i), hold, BLUE, time, i * 3);
         }
+        // and wound round him: the torso, and a sling across the shoulders
+        if (hold > 0.01F) {
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.wind(c, ch.add(0, -0.45, 0), 0.8, 0.0, 0.5, 0.66, 2.5, 0.4, 1F), 0.62F, hold, BLUE, time, -1F, ch);
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.wind(c, ch.add(0, -0.1, 0), 0.5, 0.0, 0.55, 0.72, 1.0, 2.6, 1F), 0.55F, hold, BLUE, time, -1F, ch);
+        }
         HadeanFx.sigil(ps, buffers, cam, lay, 2.5, hold, 0.7F * hold, BLUE, time);
 
         // his eyes: lit while he speaks, going out

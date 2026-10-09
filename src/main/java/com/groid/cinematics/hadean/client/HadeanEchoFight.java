@@ -43,15 +43,18 @@ import static com.groid.cinematics.hadean.client.HadeanFx.smooth;
  *  three  the horde: he takes the guard and holds it while they break on him, then leaps and brings the sword down; the blast takes them all
  *  after  the last of them fades; "Not one of them passed."
  * </pre>
- * The dead are wither skeletons drawn as pale light; each has a tick it reaches him, a tick it falls and a way it falls. Times here are the
- * fight's own ticks ({@code u}, 0 at "The clerk sent his dead").
+ * The dead are Block Factory's soul-knight wither skeletons in spectral blue (a vanilla wither skeleton without it). Each marches in, takes a
+ * place round him, faces him and swings its sword at him again and again (every swing a clash against his blade or guard) until the tick he
+ * cuts it down, and falls the way the blow throws it. Times here are the fight's own ticks ({@code u}, 0 at "The clerk sent his dead").
  */
 final class HadeanEchoFight {
     static final int LENGTH = HadeanBeats.Wake.FIGHT;
     /** Where the echo stands (forward of him), and how far in front of him a body stops to be hit. */
     static final double GATE = 4.0, REACH = 2.1;
     private static final float WALK = 0.22F;
-    private static final int ECHO_RGB = 0xFFC8A0, AURA_RGB = 0xFF4A18, DEAD_RGB = 0x4C9BE0;
+    private static final int ECHO_RGB = 0xFFC8A0, AURA_RGB = 0xFF4A18, DEAD_RGB = 0x4C9BE0, SPECTRE_RGB = 0x9CCBFF;
+    private static final String KNIGHT = "block_factorys_bosses:soul_knight_wither_skeleton";
+    private static float attackTicks = -1F;
 
     private enum Style { FLY, LAUNCH, BLAST }
 
@@ -62,7 +65,19 @@ final class HadeanEchoFight {
         int life() {
             return style == Style.LAUNCH ? 42 : style == Style.BLAST ? 30 : 34;
         }
+
+        double dist() {
+            return Math.hypot(fc - GATE, lane);
+        }
+
+        /** The ticks between the starts of its swings. */
+        int period(int swing) {
+            return swing + 5 + Math.floorMod(seed, 7);
+        }
     }
+
+    /** A body drawn: scene-frame place, alpha, tilt, facing (degrees from the scene's forward), whether it walks, how far, and its place in its swing (ticks; negative between swings). */
+    private record Body(double fw, double rt, double up, float alpha, float tilt, float yaw, boolean walking, boolean dying, float walked, float swing) {}
 
     /** A blow of his: the clip that is played, and when (fight ticks), how fast, which of the clip's moments is the hit. */
     private record Move(AnimationDefinition clip, float start, float speed) {
@@ -83,55 +98,66 @@ final class HadeanEchoFight {
     private static final AnimationDefinition GUARD = HadeanEnforcerEntityAnimation.SWORD_BLOCK;
 
     HadeanEchoFight() {
-        // ---- one: singly
+        // ---- one: they come singly, then press in from the sides while he fights the one in front
         move(HadeanEnforcerEntityAnimation.SLASH, 28, 1.6F);
-        foe(43, 43, 6.3, 0.0, Style.FLY);
+        foe(30, 43, 2.3, 0, Style.FLY);
+        foe(33, 45, 2.6, -40, Style.FLY);
         hit(43, Kind.SLASH, 0.0, 1F);
         move(HadeanEnforcerEntityAnimation.SHORT_KICK, 61, 1.1F);
-        foe(75, 75, 6.2, 0.5, Style.FLY);
+        foe(44, 75, 2.3, 12, Style.FLY);
+        foe(48, 77, 2.7, 50, Style.FLY);
         hit(75, Kind.KICK, 0.5, 1F);
         move(HadeanEnforcerEntityAnimation.SLASH, 96, 1.6F);
-        foe(111, 111, 6.3, -0.4, Style.FLY);
+        foe(62, 111, 2.3, -8, Style.FLY);
+        foe(66, 113, 2.7, -50, Style.FLY);
+        foe(70, 114, 2.6, 38, Style.FLY);
         hit(111, Kind.SLASH, -0.4, 1F);
-        // ---- two: a rush
+        // ---- two: a rush, and they close round him on both sides
         move(HadeanEnforcerEntityAnimation.SWEEP, 128, 1.5F);
-        foe(135, 135, 6.3, -1.5, Style.FLY);
-        foe(135, 136, 6.2, -0.4, Style.FLY);
+        foe(100, 135, 2.4, -70, Style.FLY);
+        foe(104, 136, 2.2, -35, Style.FLY);
+        foe(108, 137, 2.6, -88, Style.FLY);
         hit(135, Kind.SWEEP, -0.8, 1.1F);
-        foe(142, 142, 6.3, 0.9, Style.FLY);
-        foe(142, 143, 6.0, 1.9, Style.FLY);
+        foe(112, 142, 2.4, 30, Style.FLY);
+        foe(116, 143, 2.2, 65, Style.FLY);
+        foe(120, 144, 2.6, 92, Style.FLY);
         hit(142, Kind.SWEEP, 1.4, 1.1F);
         move(HadeanEnforcerEntityAnimation2.DOUBLE_SWEEP, 160, 1.4F);
-        foe(167, 167, 6.3, -1.6, Style.FLY);
-        foe(167, 168, 6.2, 0.4, Style.FLY);
+        foe(130, 167, 2.3, -60, Style.FLY);
+        foe(134, 168, 2.2, -20, Style.FLY);
+        foe(138, 169, 2.7, -85, Style.FLY);
         hit(167, Kind.SWEEP, -0.6, 1.2F);
-        foe(174, 174, 6.3, 1.5, Style.FLY);
-        foe(174, 175, 6.2, -0.6, Style.FLY);
-        foe(174, 176, 6.8, 0.2, Style.FLY);
+        foe(140, 174, 2.3, 25, Style.FLY);
+        foe(144, 175, 2.2, 60, Style.FLY);
+        foe(148, 176, 2.7, 0, Style.FLY);
+        foe(150, 176, 3.3, -35, Style.FLY);
         hit(174, Kind.SWEEP, 0.5, 1.3F);
         move(HadeanEnforcerEntityAnimation2.UPPERCUT, 192, 1.25F);
-        foe(211, 211, 6.0, 0.0, Style.LAUNCH);
-        foe(211, 213, 6.4, -1.2, Style.LAUNCH);
-        foe(212, 214, 6.4, 1.1, Style.LAUNCH);
+        foe(180, 211, 2.2, 0, Style.LAUNCH);
+        foe(186, 213, 2.5, -30, Style.LAUNCH);
+        foe(188, 214, 2.5, 30, Style.LAUNCH);
         hit(211, Kind.UPPER, 0.0, 1.4F);
-        // ---- three: the horde breaks on his guard, and the sword comes down
+        // ---- three: the horde closes round him in two ranks and breaks on his guard, and the sword comes down
         holds.add(new Hold(GUARD, 0.7F, 224, 264));
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < 22; i++) {
             RandomSource r = RandomSource.create(700 + i);
-            int row = i / 6;
-            double fc = 6.2 + row * 1.15 + r.nextDouble() * 0.3;
-            double lane = (i % 6 - 2.5) * 1.05 + (r.nextDouble() - 0.5) * 0.4;
-            int arrive = 216 + Math.round(i * 3.4F);
-            int die = 290 + Math.round((float) (Math.hypot(fc - GATE, lane) * 0.9));
-            foes.add(new Foe(arrive, die, fc, lane, Style.BLAST, 0.96F + r.nextFloat() * 0.1F, 700 + i));
+            int rank = i % 2, j = i / 2;
+            double deg = -105 + 210 * (j + 0.5 * rank + 0.25) / 11.0 + (r.nextDouble() - 0.5) * 6;
+            double d = 2.25 + 1.05 * rank + r.nextDouble() * 0.25;
+            int arrive = 206 + Math.round(i * 2.4F) + r.nextInt(4);
+            int die = 290 + Math.round((float) (d * 0.9));
+            double a = Math.toRadians(deg);
+            foes.add(new Foe(arrive, die, GATE + d * Math.cos(a), d * Math.sin(a), Style.BLAST, 0.98F + r.nextFloat() * 0.08F, 700 + i));
         }
         move(HadeanEnforcerEntityAnimation.JUMP, 262, 0.9F);
         hit(290, Kind.SLAM, 0.0, 2F);
         holds.add(new Hold(GUARD, 0.7F, 300, LENGTH + 40));
     }
 
-    private void foe(int arrive, int die, double fc, double lane, Style style) {
-        foes.add(new Foe(arrive, die, fc, lane, style, 0.96F + RandomSource.create(arrive * 31L + die).nextFloat() * 0.1F, arrive * 7 + die));
+    /** A dead man at {@code d} blocks from the echo, {@code deg} degrees to his right of dead ahead, from {@code arrive} to {@code die}. */
+    private void foe(int arrive, int die, double d, double deg, Style style) {
+        double a = Math.toRadians(deg);
+        foes.add(new Foe(arrive, die, GATE + d * Math.cos(a), d * Math.sin(a), style, 0.98F + RandomSource.create(arrive * 31L + die).nextFloat() * 0.08F, arrive * 7 + die));
     }
 
     private void move(AnimationDefinition clip, float start, float speed) {
@@ -202,19 +228,42 @@ final class HadeanEchoFight {
 
     // ------------------------------------------------------------------ them
 
-    /** A body's place at {@code u}: scene-frame (forward, right, up), alpha, tilt in degrees, and whether it is walking. Null if it is not there. */
+    /** How long a sword swing of theirs is, in ticks. */
+    private static int swingTicks() {
+        if (attackTicks < 0F) {
+            try {
+                attackTicks = com.groid.cinematics.bfb.SoulKnight.attackTicks();
+            } catch (Throwable t) {
+                attackTicks = 18F;
+            }
+        }
+        return Math.max(8, Math.round(attackTicks));
+    }
+
+    /** The body of {@code f} at {@code u}: marching in, then at his side swinging at him, then thrown. Null if it is not there. */
     @Nullable
-    private double[] foeAt(Foe f, float u) {
+    private Body foeAt(Foe f, float u) {
         double dist = Math.min(26D, WALK * f.arrive + 6D);
         double start = f.arrive - dist / WALK;
         if (u < start - 1) return null;
+        double dx = f.fc - GATE, dr = f.lane, d = Math.max(0.5, f.dist());
+        double ux = dx / d, ur = dr / d;
+        float toEcho = (float) Math.toDegrees(Math.atan2(-dr, -dx));
         if (u < f.arrive) {
             double fw = f.fc + (f.arrive - u) * WALK;
-            return new double[]{fw, f.lane, 0, 1 - ramp((float) fw, 20F, 33F), 0, 1};
+            // marching down the hall, turning to him as they close
+            float yaw = Mth.lerp(ramp((float) fw, (float) (f.fc + 4), (float) f.fc), 180F, 180F + Mth.wrapDegrees(toEcho - 180F));
+            return new Body(fw, f.lane, 0, 1 - ramp((float) fw, 20F, 33F), 0, yaw, true, false, (float) ((u - start) * WALK), -1F);
         }
         if (u < f.die) {
-            double jit = 0.05 * Math.sin(u * 0.9 + f.seed);
-            return new double[]{f.fc + jit, f.lane, 0, 1, 0, 0};
+            // in his reach, facing him: a step in on each swing, a shuffle between
+            int sw = swingTicks(), period = f.period(sw);
+            float clock = Math.floorMod(Math.round(u - f.arrive + f.seed * 3), period) + (u - (float) Math.floor(u));
+            boolean swinging = clock < sw;
+            float bump = swinging ? (float) Math.exp(-Math.pow((clock - 0.5F * sw) / (0.2F * sw), 2)) : 0F;
+            double in = 0.35 * bump - 0.04 * Math.sin(u * 0.2 + f.seed);
+            double side = 0.06 * Math.sin(u * 0.13 + f.seed * 1.7);
+            return new Body(f.fc - ux * in - ur * side, f.lane - ur * in + ux * side, 0, 1, 0, toEcho, false, false, 0, swinging ? clock : -1F);
         }
         float k = (u - f.die) / f.life();
         if (k >= 1F) return null;
@@ -222,18 +271,18 @@ final class HadeanEchoFight {
         switch (f.style) {
             case FLY -> {
                 float kk = Math.min(1F, k * 1.3F);
-                double df = 3.4 * (1 - (1 - kk) * (1 - kk));
+                double push = 3.4 * (1 - (1 - kk) * (1 - kk));
                 double dy = k < 0.62F ? 1.1 * Math.sin(Math.PI * Math.min(1F, k * 1.6F)) : 0;
-                return new double[]{f.fc + df, f.lane * (1 + 0.5 * k), dy, fade, 80 * smooth(Math.min(1F, k * 1.8F)), 1};
+                return new Body(f.fc + ux * push, f.lane + ur * push, dy, fade, 80 * smooth(Math.min(1F, k * 1.8F)), toEcho, false, true, 0, -1F);
             }
             case LAUNCH -> {
-                return new double[]{f.fc + 1.6 * k, f.lane * (1 + 0.3 * k), 5.0 * Math.sin(Math.PI * k), 1F - ramp(k, 0.65F, 1F), 540 * k, 1};
+                double push = 1.6 * k;
+                return new Body(f.fc + ux * push, f.lane + ur * push, 5.0 * Math.sin(Math.PI * k), 1F - ramp(k, 0.65F, 1F), 540 * k, toEcho, false, true, 0, -1F);
             }
             default -> {
-                double ang = Math.atan2(f.lane, f.fc - GATE);
                 double push = 3.4 * smooth(Math.min(1F, k * 1.1F));
                 double dy = 0.9 * Math.sin(Math.PI * Math.min(1F, k * 2F));
-                return new double[]{f.fc + Math.cos(ang) * push, f.lane + Math.sin(ang) * push, dy, fade, 85 * smooth(Math.min(1F, k * 2.2F)), 1};
+                return new Body(f.fc + ux * push, f.lane + ur * push, dy, fade, 85 * smooth(Math.min(1F, k * 2.2F)), toEcho, false, true, 0, -1F);
             }
         }
     }
@@ -309,12 +358,24 @@ final class HadeanEchoFight {
         boolean voiced = false;
         for (Foe f : foes) {
             if (u != f.die) continue;
-            double[] p = foeAt(f, u);
             Vec3 at = c.at(f.fc, f.lane, 1.0);
             HadeanFx.burst(at, 7, 0.5F, 0.3F, rnd, true);
             if (!voiced) {
                 voiced = true;
                 HadeanFx.at("minecraft:entity.wither_skeleton.death", at, 0.5F, 0.55F + rnd.nextFloat() * 0.2F);
+            }
+        }
+        // every swing of theirs that reaches him: steel on steel
+        int sw = swingTicks();
+        boolean clashed = false;
+        for (Foe f : foes) {
+            if (u <= f.arrive || u >= f.die) continue;
+            if (Math.floorMod(u - f.arrive + f.seed * 3, f.period(sw)) != Math.round(0.5F * sw)) continue;
+            Vec3 at = c.at(GATE + (f.fc - GATE) * 0.4, f.lane * 0.4, 1.1 + 0.3 * rnd.nextFloat());
+            HadeanFx.sparks(at, 7, 0.22, rnd, 0x9FD8FF);
+            if (!clashed) {
+                clashed = true;
+                HadeanFx.at(rnd.nextFloat() < 0.5F ? "minecraft:item.shield.block" : "minecraft:entity.player.attack.strong", at, 0.45F, 0.55F + rnd.nextFloat() * 0.35F);
             }
         }
         // the guard: they come on, and he holds
@@ -396,28 +457,43 @@ final class HadeanEchoFight {
         Draw.ring(glow, ps, cam, g.add(0, 0.04, 0), 0.2, 2.3 + 0.2 * busy(u), 40, HadeanFx.col(RED, 0.42F * pres), 0);
         HadeanFx.sigil(ps, buffers, cam, g, 1.9, ramp(u, 18, 50) * (1F - back), 0.8F * in, RED, u);
 
-        // the dead
-        Entity dead = Ghost.actor("minecraft:wither_skeleton", "hd_dead");
+        // the dead: soul knights in spectral blue, each marching, swinging at him, or thrown
+        Entity dead = Ghost.actor(KNIGHT, "hd_knight");
+        boolean knight = dead != null;
+        if (dead == null) dead = Ghost.actor("minecraft:wither_skeleton", "hd_dead");
         if (dead != null) {
+            int sw = swingTicks();
             for (Foe f : foes) {
-                double[] p = foeAt(f, u);
+                Body p = foeAt(f, u);
                 if (p == null) continue;
-                float alpha = (float) p[3] * (f.style == Style.BLAST ? 0.34F : 0.5F) * in;
+                float alpha = p.alpha * in;
                 if (alpha < 0.03F) continue;
-                int argb = ((int) (alpha * 255) << 24) | DEAD_RGB;
-                boolean walking = p[5] > 0.5;
-                boolean dying = u >= f.die;
-                int seed = f.seed;
-                boolean attacking = !walking && !dying;
-                float swing = ((u * 0.9F + seed * 3F) % 12F) / 12F;
-                Ghost.draw(dead, c.at(p[0], p[1], p[2]), c.yaw + 180F, f.scale, argb, ps, buffers, cam, partial, ent -> {
-                    if (ent instanceof LivingEntity l) {
-                        l.walkAnimation.update(walking || dying ? 0.8F : 0.1F, 0.5F);
-                        l.attackAnim = attacking ? swing : 0F;
-                        l.oAttackAnim = l.attackAnim;
-                        l.swinging = attacking;
+                final boolean isKnight = knight;
+                final Body body = p;
+                final float walkAt = p.walked * 4F;
+                java.util.function.Consumer<Entity> setup = ent -> {
+                    if (isKnight) {
+                        try {
+                            com.groid.cinematics.bfb.SoulKnight.pose(ent, body.swing >= 0F, body.walking, body.swing >= 0F ? body.swing : u * 0.7F + f.seed, partial);
+                        } catch (Throwable ignored) {
+                            // no Block Factory's Bosses to pose it
+                        }
                     }
-                }, false, true, (float) p[4]);
+                    if (ent instanceof LivingEntity l) {
+                        float amp = body.walking ? 1F : 0F;
+                        l.walkAnimation.update(walkAt + amp * (1F - partial) - l.walkAnimation.position(), 1F);
+                        l.walkAnimation.setSpeed(amp);
+                        l.attackAnim = body.swing >= 0F ? body.swing / sw : 0F;
+                        l.oAttackAnim = l.attackAnim;
+                        l.swinging = body.swing >= 0F;
+                    }
+                };
+                Vec3 at = c.at(p.fw, p.rt, p.up);
+                float yaw = c.yaw + p.yaw;
+                // the body, in its own armour and sword, there and not there
+                Ghost.draw(dead, at, yaw, f.scale, ((int) (Math.min(1F, alpha * 0.7F) * 255) << 24) | SPECTRE_RGB, ps, buffers, cam, partial, setup, false, false, p.tilt, true);
+                // and the soul-fire it is made of, over its shape
+                Ghost.draw(dead, at, yaw, f.scale, ((int) (Math.min(1F, alpha) * 95) << 24) | DEAD_RGB, ps, buffers, cam, partial, setup, false, true, p.tilt, false);
             }
         }
 
