@@ -435,9 +435,22 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         if (t == b.stand) {
             CineFx.flash(0xFFD8A0, 0.55F, 0.05F);
             CineFx.shake(a, 50, 0.9F, 36);
-            HadeanFx.flat("minecraft:entity.generic.explode", 0.6F, 0.55F);
-            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.3F, 0.6F);
+            HadeanFx.flat("minecraft:entity.generic.explode", 0.9F, 0.45F);
+            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.6F, 0.5F);
             HadeanFx.burst(a.add(0, 0.2, 0), 70, 0.9F, 0.7F, rnd, false);
+        }
+        if (t == b.notout) {
+            // "It has not gone out.": the hall answers him
+            HadeanFx.flat("minecraft:entity.generic.explode", 0.9F, 0.35F);
+            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.8F, 0.45F);
+            HadeanFx.flat("minecraft:entity.ravager.roar", 0.7F, 0.5F);
+            CineFx.shake(a, 50, 0.7F, 30);
+            HadeanFx.burst(a.add(0, 0.2, 0), 50, 0.9F, 0.7F, rnd, false);
+        }
+        if (t == b.challenge) {
+            HadeanFx.flat("minecraft:entity.warden.sonic_boom", 0.6F, 0.5F);
+            HadeanFx.flat("minecraft:item.armor.equip_netherite", 1.0F, 0.4F);
+            CineFx.shake(a, 40, 0.5F, 20);
         }
         if (t == b.stand + 24) HadeanFx.at("minecraft:item.armor.equip_netherite", a.add(0, 1, 0), 1.4F, 0.6F);
         if (t == b.stand + 48) {
@@ -466,8 +479,9 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             HadeanFx.burst(a.add(0, 0.2, 0), 40, 0.8F, 0.6F, rnd, false);
         }
         if (t == b.fire + 20) {
-            HadeanFx.flat("minecraft:entity.generic.explode", 0.5F, 0.4F);
-            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.35F, 0.5F);
+            HadeanFx.flat("minecraft:entity.generic.explode", 0.9F, 0.35F);
+            HadeanFx.flat("minecraft:entity.lightning_bolt.thunder", 0.8F, 0.45F);
+            HadeanFx.flat("minecraft:entity.ravager.roar", 0.8F, 0.45F);
             CineFx.flash(0xFF7A30, 0.5F, 0.05F);
             CineFx.shake(a, 60, 0.8F, 40);
         }
