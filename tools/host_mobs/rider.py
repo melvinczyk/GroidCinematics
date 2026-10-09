@@ -32,25 +32,22 @@ def _fringe(d, bone, x0, y0, z, w, n, rnd_len, mat='cloth_dark', depth=0.5):
 
 
 def _helm(d, bone, ox, oy, oz):
-    """Helvar's own helm made crueller: his tall black great helm with the wide burning eye-band across it, but the crown of pale spikes
-    swept back into a cage of long horns, a hooked visor-ridge, a plated jaw and a ragged plume. (Soul Knight head: y 29.9..38.9.)"""
+    """Helvar's own helm, made harsher and kept dark: his tall black great helm with the burning eye (a narrow slit, not a band), a
+    brow ridge, a plated chin and a low crown of short iron spikes and the ragged plume the concept shows
+    streaming from the back. (Soul Knight head: y 29.9..38.9.)"""
     def c(o, s, mat, rot=None, piv=None):
         d.cube(bone, [o[0] + ox, o[1] + oy, o[2] + oz], s, mat, 0, rot, None if piv is None else [piv[0] + ox, piv[1] + oy, piv[2] + oz])
-    c([-4.9, 29.6, -4.9], [9.8, 11.2, 9.8], 'helm')                                    # the great helm, taller than the skull
-    c([-5.1, 29.2, -5.1], [10.2, 3.0, 10.2], 'plate_trim')                              # the gorget lip
-    c([-5.0, 34.6, -5.3], [10.0, 2.4, 0.8], 'eye')                                      # the eye-band, burning
-    c([-0.7, 29.8, -5.5], [1.4, 8.0, 0.9], 'plate_rivet')                               # the nasal ridge down the face
-    c([-4.6, 31.2, -5.4], [3.6, 2.8, 0.6], 'plate_trim')                                # cheek plates
-    c([1.0, 31.2, -5.4], [3.6, 2.8, 0.6], 'plate_trim')
-    c([-4.0, 38.6, -5.6], [8.0, 1.4, 1.0], 'plate_trim', [-18, 0, 0], [0, 38.8, -5.0])  # the hooked brow
-    c([-5.4, 40.4, -5.4], [10.8, 1.2, 10.8], 'plate_trim')                              # the crown's band
-    # the crown: swept-back spikes in pale bone, the tallest at the centre, leaning back like a stag at a run
-    for i, (x, hgt, lean) in enumerate(((-4.2, 5, 22), (-2.7, 7.4, 26), (-1.0, 10, 30), (1.0, 10, 30), (2.7, 7.4, 26), (4.2, 5, 22))):
-        c([x - 0.6, 41.2, -4.6 + i * 0.1], [1.2, hgt, 1.4], 'wbone' if i not in (2, 3) else 'bone', [lean, 0, 0], [x, 41.2, -4.6])
-    for sx in (1, -1):                                                                  # two long horns sweeping out and back
-        for j, (dy, w, rz, rx) in enumerate(((0, 2.0, 18, -6), (3.2, 1.7, 40, -14), (5.6, 1.3, 62, -24))):
-            c([sx * (4.9 + j * 1.6) - w / 2, 36.6 + dy + j * 1.2, -1.0 + j * 1.6], [w, 4.4, w], 'wbone' if j < 2 else 'bone', [rx, 0, -rz * sx], [sx * (4.9 + j * 1.6), 36.6 + dy + j * 1.2, -1.0 + j * 1.6])
-    _plume(d, bone, 41.0 + oy, -0.5 + oz)
+    c([-4.7, 29.4, -4.7], [9.4, 10.4, 9.4], 'helm')                                     # the great helm
+    c([-4.9, 29.0, -4.9], [9.8, 2.6, 9.8], 'plate_trim')                                # the gorget lip
+    c([-4.9, 37.6, -4.9], [9.8, 1.8, 9.8], 'plate_trim')                                # the crown band
+    c([-3.4, 34.2, -4.95], [6.8, 1.1, 0.5], 'eye')                                      # the eye-slit, burning
+    c([-0.6, 31.0, -5.1], [1.2, 3.0, 0.5], 'plate_rivet')                               # a breath-slit below it
+    c([-4.0, 35.6, -5.15], [8.0, 1.0, 0.7], 'plate_trim', [-12, 0, 0], [0, 35.8, -4.9]) # the brow ridge
+    # the crown: five short iron spikes, the middle tallest, leaning back a little
+    for i, (x, hgt) in enumerate(((-3.6, 3.0), (-1.8, 4.2), (0.0, 5.2), (1.8, 4.2), (3.6, 3.0))):
+        c([x - 0.55, 39.4, -4.2], [1.1, hgt, 1.1], 'iron_trim', [14, 0, 0], [x, 39.4, -4.2])
+        c([x - 0.55, 39.4, 3.2], [1.1, hgt * 0.8, 1.1], 'iron_trim', [14, 0, 0], [x, 39.4, 3.2])
+    _plume(d, bone, 39.0 + oy, -0.5 + oz)
 
 
 def knight(ident='soul_rider_knight'):
@@ -201,8 +198,8 @@ def mounted(ident='soul_rider'):
         # the horns: a stag's, one beam sweeping out and back in three joined cuts, a brow-tine and a spike
         d.cube('head_parts', [sx * 5.0 - 1.4, 65.5, -46], [2.8, 11, 2.8], 'wbone', 0, [-14, 0, -sx * 20], [sx * 5.0, 65.5, -46])
         d.cube('head_parts', [sx * 8.9 - 1.2, 75.0, -44.6], [2.4, 11, 2.4], 'wbone', 0, [-24, 0, -sx * 46], [sx * 8.9, 75.0, -44.6])
-        d.cube('head_parts', [sx * 15.6 - 1.0, 80.6, -41.8], [2.0, 10, 2.0], 'bone', 0, [-34, 0, -sx * 70], [sx * 15.6, 80.6, -41.8])
-        d.cube('head_parts', [sx * 7.2 - 1.0, 72.0, -50], [2.0, 8, 2.0], 'bone', 0, [-62, 0, -sx * 18], [sx * 7.2, 72.0, -50])
+        d.cube('head_parts', [sx * 15.6 - 1.0, 80.6, -41.8], [2.0, 10, 2.0], 'wbone', 0, [-34, 0, -sx * 70], [sx * 15.6, 80.6, -41.8])
+        d.cube('head_parts', [sx * 7.2 - 1.0, 72.0, -50], [2.0, 8, 2.0], 'wbone', 0, [-62, 0, -sx * 18], [sx * 7.2, 72.0, -50])
     d.bone('jaw', 'head_parts', [0, 58, -46])
     d.cube('jaw', [-4.0, 51, -64], [8, 4.2, 17], 'wskull')
     d.cube('jaw', [-3.4, 55.0, -64], [6.8, 1.2, 15], 'soul')                                  # the throat burning
