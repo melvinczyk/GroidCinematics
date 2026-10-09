@@ -41,6 +41,14 @@ ${mod_description}
     versionRange="[1.20.1-0.98,)"
 
 
+# The Luxtructosaurus (Alex's Caves).
+[[dependencies.${mod_id}]]
+    modId="alexscaves"
+    mandatory=false
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # The Divine Chariot's scenes (Cult of Azazel).
 [[dependencies.${mod_id}]]
     modId="netherman"

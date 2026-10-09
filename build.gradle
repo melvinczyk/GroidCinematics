@@ -54,6 +54,9 @@ dependencies {
     implementation fg.deobf("local:geckolib:${geckolib_version}")
     // EEEAB's Mobs (the Immortal)
     implementation fg.deobf("local:eeeabsmobs:${eeeabsmobs_version}")
+    // Alex's Caves (the Luxtructosaurus) and the Citadel it animates with
+    implementation fg.deobf("local:alexscaves:${alexscaves_version}")
+    implementation fg.deobf("local:citadel:${citadel_version}")
     // Legendary Monsters (the Obliterator)
     implementation fg.deobf("local:legendarymonsters:${legendary_version}")
     // Cult of Azazel (the Divine Chariot)

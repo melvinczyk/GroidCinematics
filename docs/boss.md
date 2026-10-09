@@ -170,3 +170,20 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 `./gradlew runClient -Pautoshot=hadean` (altar summon, command summon, both deaths), `hadeanwake`, `hadeandeath`, `hadeanspawn`, `hadeanlook`.
 Always in the real arena (`hadean_breathe:enforcer_arena` placed in the Nether, a Hadean Echo summoned over the real altar). Delete
 `run/saves/hadean_flat` between runs (the template's own mobs pile up and lag the server) and kill everything but the player after placing it.
+
+## The Luxtructosaurus (Alex's Caves `alexscaves`)
+
+Package `com.groid.cinematics.alexscaves.lux`, config `alexscaves.luxtructosaurus`. A Titan (lore: the Primordial Caves; made of primordial magma),
+so it never speaks: title card is always LUXTRUCTOSAURUS (big) with an epithet (small).
+
+| Scene | Key | When |
+|---|---|---|
+| The Primordial Titan (wake) | `lux_wake` | its summon animation (Ominous Catalyst in a volcano, egg, command) |
+| Born of Primordial Magma (rage) | `lux_rage` | its roar animation outside a scene (the enrage roar) |
+| The Magma Goes Cold (death) | `lux_fall` | its epic-death animation |
+
+The body is the mod's own (Citadel animations: SUMMON 120, ROAR 60, EPIC_DEATH 120). `LuxDirector` holds it at the first frame (no AI, unhurt,
+unseen for the wake) and lets go at `release`; at the end of the summon the server starts its ROAR. The scene's catalyst, fissures, lava
+fountains, shock rings, soul light and ash are ours (`LuxScript`); the red sky and fog are the mod's own eruption status while it lives.
+Dev: `/groidcine lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
+Build jars `alexscaves-2.0.2` and `citadel-2.6.0-1.20.1` go in `libs/` (gitignored).
