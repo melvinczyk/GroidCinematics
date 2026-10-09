@@ -373,7 +373,18 @@
   "cine.groidcinematics.scylla.wake_rise": "Then let the tide judge you.",
   "cine.groidcinematics.scylla.wake_tide": "The tide told me you were coming.",
   "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all.",
-  "entity.groidcinematics.wither_steed": "Wither Steed",
   "entity.groidcinematics.withered_beast": "Withered Beast",
-  "entity.groidcinematics.soul_clerk": "Soul Clerk"
+  "entity.groidcinematics.soul_clerk": "Soul Clerk",
+  "entity.groidcinematics.kept_legionary": "Kept Legionary",
+  "entity.groidcinematics.kept_archer": "Kept Archer",
+  "entity.groidcinematics.kept_cavalier": "Kept Cavalier",
+  "entity.groidcinematics.standard_bearer": "Standard-Bearer of Helvar",
+  "entity.groidcinematics.dirge_drummer": "Dirge Drummer",
+  "entity.groidcinematics.scroll_binder": "Scroll Binder",
+  "entity.groidcinematics.war_banner": "War Banner of Helvar",
+  "entity.groidcinematics.soul_zombie": "Soul Zombie",
+  "entity.groidcinematics.mutant_soul_zombie": "Mutant Soul Zombie",
+  "entity.groidcinematics.mutant_soul_skeleton": "Mutant Soul Skeleton",
+  "entity.groidcinematics.charred_knight": "Charred Knight",
+  "entity.groidcinematics.charred_revenant": "Charred Revenant"
 }

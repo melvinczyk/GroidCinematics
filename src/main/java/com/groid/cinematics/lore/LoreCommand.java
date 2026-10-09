@@ -35,7 +35,7 @@ public final class LoreCommand {
             })));
         root.then(Commands.literal("ledger").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), p.getX() + p.getLookAngle().x * 4, p.getY(), p.getZ() + p.getLookAngle().z * 4, false));
+            CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), p.getX() + p.getLookAngle().x * 4, p.getY(), p.getZ() + p.getLookAngle().z * 4, CineNetwork.LedgerWrite.KEPT));
             return 1;
         }));
         root.then(Commands.literal("banner").executes(c -> {
@@ -85,49 +85,57 @@ public final class LoreCommand {
                 return 1;
             })));
         }
-        // Helvar's host: the whole army ahead of you at once, a camp planted where you look, or one of its units
-        root.then(Commands.literal("host").then(Commands.literal("spawn").executes(c -> {
+        // Helvar's host: the whole army ahead of you at once (any tier), the horn from afar, a camp planted where you look, or one unit
+        var host = Commands.literal("host");
+        host.then(Commands.literal("spawn").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            var h = com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
+            com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
             return 1;
-        })).then(Commands.literal("warn").executes(c -> {
-            com.groid.cinematics.lore.helvar.army.HostDirector.begin(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException());
+        }).then(Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 4)).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90,
+                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "tier"));
             return 1;
         })));
-        for (String kind : new String[]{"knight", "archer", "cav", "beast", "clerk", "standard", "bearer"}) {
-            root.then(Commands.literal("host").then(Commands.literal("unit").then(Commands.literal(kind).executes(c -> {
+        host.then(Commands.literal("warn").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            com.groid.cinematics.lore.helvar.army.HostDirector.muster(p.serverLevel(), p, null);
+            return 1;
+        }));
+        var unit = Commands.literal("unit");
+        for (String kind : new String[]{"legionary", "archer", "standard", "drummer", "binder", "clerk", "cav", "zombie", "mutant", "charred",
+                "revenant", "ossuary", "beast", "bearer", "banner"}) {
+            unit.then(Commands.literal(kind).executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
                 var level = p.serverLevel();
                 var look = p.getLookAngle();
                 var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         net.minecraft.core.BlockPos.containing(p.getX() + look.x * 9, 0, p.getZ() + look.z * 9));
-                var id = java.util.UUID.randomUUID();
-                net.minecraft.world.entity.Mob m = switch (kind) {
-                    case "knight" -> com.groid.cinematics.lore.helvar.army.Units.knight(level, at, id);
-                    case "archer" -> com.groid.cinematics.lore.helvar.army.Units.soulSkeleton(level, at, id);
-                    case "beast" -> com.groid.cinematics.lore.helvar.army.Units.beast(level, at, id);
-                    case "clerk" -> com.groid.cinematics.lore.helvar.army.Units.clerk(level, at, id);
-                    case "standard" -> com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, id);
-                    case "bearer" -> com.groid.cinematics.lore.helvar.army.Units.bearer(level, at, id);
-                    default -> null;
-                };
-                if (kind.equals("cav")) com.groid.cinematics.lore.helvar.army.Units.cavalier(level, at, id);
-                else if (m != null) level.addFreshEntity(m);
+                var m = com.groid.cinematics.lore.helvar.army.Units.unit(level, kind, at, java.util.UUID.randomUUID());
+                if (m == null) {
+                    c.getSource().sendFailure(Component.literal("No body for '" + kind + "' (its mod is missing)."));
+                    return 0;
+                }
+                m.getPersistentData().putString("GroidCamp", m.getUUID().toString());     // a loose unit: kept like a camp's, not cleaned away
+                level.addFreshEntity(m);
                 return 1;
-            }))));
+            }));
         }
-        root.then(Commands.literal("host").then(Commands.literal("camp").executes(c -> {
+        host.then(unit);
+        host.then(Commands.literal("camp").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             var level = p.serverLevel();
             var look = p.getLookAngle();
             var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     net.minecraft.core.BlockPos.containing(p.getX() + look.x * 14, 0, p.getZ() + look.z * 14));
-            var m = com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, java.util.UUID.randomUUID());
+            var m = com.groid.cinematics.lore.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
             if (m == null) return 0;
+            m.getPersistentData().putString("GroidCamp", m.getUUID().toString());          // a camp's, before it joins (Abilities#joined)
             level.addFreshEntity(m);
-            com.groid.cinematics.lore.helvar.army.Camps.plant(level, m);
+            com.groid.cinematics.lore.helvar.army.Camps.plantNow(level, m);
             return 1;
-        })));
+        }));
+        root.then(host);
         e.getDispatcher().register(root);
     }
 

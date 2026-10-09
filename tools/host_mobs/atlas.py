@@ -100,7 +100,12 @@ class Model:
         for b in self.bones:
             for c in b.cubes:
                 for f, (x, y, w, h) in c.uv.items():
-                    img, gl = paint.material(sources, c.mat_for(f), w, h, f, c.seed * 7 + FACES.index(f))
+                    if sources is None:                     # drawn by hand (paint2; bodies.py uses paint3)
+                        import importlib
+                        painter = importlib.import_module(getattr(self, 'painter', 'paint2'))
+                        img, gl = painter.material(c.mat_for(f), w, h, f, c.seed * 7 + FACES.index(f))
+                    else:
+                        img, gl = paint.material(sources, c.mat_for(f), w, h, f, c.seed * 7 + FACES.index(f))
                     tex.alpha_composite(img, (x, y))
                     if gl is not None:
                         glow.alpha_composite(gl, (x, y))

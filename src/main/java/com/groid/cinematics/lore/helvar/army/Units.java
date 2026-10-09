@@ -11,18 +11,26 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.UUID;
 
-/** Helvar's host, one unit at a time: what each is made of, how hard it hits, and the team that tells every client what it is. */
+/**
+ * Helvar's host, one unit at a time. Every unit is undead: his castle's own soldiers in our bodies (geckolib.host: the Legionary, Archer,
+ * Standard-Bearer, Dirge Drummer, Scroll Binder, Soul Clerk, Cavalier), soul zombies and their mutant, the Charred Knights (Builder
+ * warriors he burned into his service) and the Withered Beast. Each is made by registry name, so a missing mod only drops that unit
+ * (or falls back to another undead of his: never anything that is not his).
+ */
 public final class Units {
     public static final String HOST = "GroidHost", KIND = "GroidUnit";
-    public static final String T_CAV = "groid_cav", T_BEAST = "groid_beast", T_CLERK = "groid_clerk", T_STANDARD = "groid_standard";
-    private static final String KNIGHT = "block_factorys_bosses:soul_knight_wither_skeleton", SOUL_SKELETON = "block_factorys_bosses:soul_skeleton";
+    public static final String T_BEAST = "groid_beast", T_CLERK = "groid_clerk", T_STANDARD = "groid_standard";
+    public static final String LEGIONARY = "groidcinematics:kept_legionary", ARCHER = "groidcinematics:kept_archer", STANDARD = "groidcinematics:standard_bearer",
+            DRUMMER = "groidcinematics:dirge_drummer", BINDER = "groidcinematics:scroll_binder", CLERK = "groidcinematics:soul_clerk",
+            CAVALIER = "groidcinematics:kept_cavalier", SOUL_ZOMBIE = "groidcinematics:soul_zombie", SOUL_MUTANT = "groidcinematics:mutant_soul_zombie", SOUL_SKELETON = "groidcinematics:mutant_soul_skeleton",
+            CHARRED_KNIGHT = "groidcinematics:charred_knight", CHARRED_REVENANT = "groidcinematics:charred_revenant", BANNER = "groidcinematics:war_banner";
+    private static final String BFB_KNIGHT = "block_factorys_bosses:soul_knight_wither_skeleton", BFB_SKELETON = "block_factorys_bosses:soul_skeleton";
 
     private Units() {}
 
@@ -50,130 +58,94 @@ public final class Units {
         if (inst != null && inst.getModifier(id) == null) inst.addPermanentModifier(new AttributeModifier(id, "helvar_host_flat", amount, AttributeModifier.Operation.ADDITION));
     }
 
-    private static void heal(Mob m) {
-        m.setHealth(m.getMaxHealth());
+    public static boolean exists(String id) {
+        return ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation(id));
     }
 
-    private static Mob make(ServerLevel level, String id, BlockPos at, MobSpawnType how) {
+    /** A mob of this id at {@code at}, finalized as the host's (it rises out of the ground if it can). Not yet in the world. */
+    public static Mob make(ServerLevel level, String id, BlockPos at) {
         var key = new ResourceLocation(id);
         // the registry is defaulted (a missing id would give a pig): only what is really there
         var type = ForgeRegistries.ENTITY_TYPES.containsKey(key) ? ForgeRegistries.ENTITY_TYPES.getValue(key) : null;
         if (type == null || !(type.create(level) instanceof Mob m)) return null;
         m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0);
-        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), how, null, null);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
         m.setPersistenceRequired();
         return m;
     }
 
-    private static void tag(Mob m, UUID host, String kind) {
+    public static void tag(Mob m, UUID host, String kind) {
         m.getPersistentData().putString(HOST, host.toString());
         m.getPersistentData().putString(KIND, kind);
-        Units.scale(m, Attributes.FOLLOW_RANGE, 1.5);
+        scale(m, Attributes.FOLLOW_RANGE, 1.0);
     }
 
-    /** One of his Wither Knights (Block Factory's own, Helvar's), or a wither skeleton in netherite if that mod is missing. */
-    public static Mob knight(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, KNIGHT, at, MobSpawnType.EVENT);
-        if (m == null) {
-            m = make(level, "minecraft:wither_skeleton", at, MobSpawnType.EVENT);
-            if (m == null) return null;
+    /** One unit of {@code kind} for host (or camp) {@code host}: tagged, teamed, healthy; not yet added to the world. */
+    public static Mob unit(ServerLevel level, String kind, BlockPos at, UUID host) {
+        Mob m = switch (kind) {
+            case "legionary" -> first(level, at, LEGIONARY, BFB_KNIGHT, "minecraft:wither_skeleton");
+            case "archer" -> first(level, at, ARCHER, BFB_SKELETON, "minecraft:skeleton");
+            case "standard" -> first(level, at, STANDARD, BFB_KNIGHT, "minecraft:wither_skeleton");
+            case "drummer" -> first(level, at, DRUMMER);
+            case "binder" -> first(level, at, BINDER);
+            case "clerk" -> first(level, at, CLERK);
+            case "cav" -> first(level, at, CAVALIER);
+            case "zombie" -> first(level, at, SOUL_ZOMBIE, "minecraft:husk");
+            case "mutant" -> first(level, at, SOUL_MUTANT);
+            case "ossuary" -> first(level, at, SOUL_SKELETON, SOUL_MUTANT);
+            case "charred" -> first(level, at, CHARRED_KNIGHT);
+            case "revenant" -> first(level, at, CHARRED_REVENANT);
+            case "beast" -> first(level, at, HostEntities.BEAST.toString());
+            case "bearer" -> bearer(level, at);
+            case "banner" -> first(level, at, BANNER);
+            default -> null;
+        };
+        if (m == null) return null;
+        if (m.getType().getDescriptionId().startsWith("entity.minecraft.") && !kind.equals("bearer")) dressFallback(m);
+        m.setHealth(m.getMaxHealth());
+        tag(m, host, kind);
+        switch (kind) {
+            case "standard" -> {
+                m.setCustomName(net.minecraft.network.chat.Component.literal("Standard-Bearer of Helvar").withStyle(ChatFormatting.AQUA));
+                m.setCustomNameVisible(true);
+                if (!(m instanceof HostEntities.Acts)) {                  // a stand-in body: his banner and the planted Standard's look are drawn on it
+                    team(m, T_STANDARD);
+                    Bearers.raise(m);
+                    m.getPersistentData().putBoolean("GroidNoEscort", true);
+                }
+            }
+            case "clerk" -> team(m, T_CLERK);                              // ClerkFx: the ledger floating beside it
+            case "beast" -> team(m, T_BEAST);
+            default -> {}
+        }
+        return m;
+    }
+
+    private static Mob first(ServerLevel level, BlockPos at, String... ids) {
+        for (String id : ids) {
+            Mob m = make(level, id, at);
+            if (m != null) return m;
+        }
+        return null;
+    }
+
+    /** Without our bodies (no GeckoLib) his castle's knights stand in; without those, wither skeletons in netherite. */
+    private static void dressFallback(Mob m) {
+        if (m.getType() == net.minecraft.world.entity.EntityType.WITHER_SKELETON) {
             m.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
             m.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
             m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
         }
         scale(m, Attributes.MAX_HEALTH, 0.8);
         add(m, Attributes.ARMOR, 6);
-        scale(m, Attributes.ATTACK_DAMAGE, 0.5);
-        heal(m);
-        tag(m, host, "knight");
-        return m;
-    }
-
-    public static Mob soulSkeleton(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, SOUL_SKELETON, at, MobSpawnType.EVENT);
-        if (m == null) m = make(level, "minecraft:skeleton", at, MobSpawnType.EVENT);
-        if (m == null) return null;
-        scale(m, Attributes.MAX_HEALTH, 0.8);
-        heal(m);
-        tag(m, host, "archer");
-        return m;
     }
 
     /** A bearer of his banner (the same as the lone ones in the world), toughened. */
-    public static Mob bearer(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, level.random.nextBoolean() ? "minecraft:wither_skeleton" : "minecraft:zombie", at, MobSpawnType.EVENT);
+    private static Mob bearer(ServerLevel level, BlockPos at) {
+        Mob m = make(level, level.random.nextBoolean() ? "minecraft:wither_skeleton" : "minecraft:zombie", at);
         if (m == null) return null;
         Bearers.raise(m);
         m.getPersistentData().putBoolean("GroidNoEscort", true);          // the host brings its own
-        tag(m, host, "bearer");
-        return m;
-    }
-
-    /** The Standard-Bearer: a Wither Knight of the line with the great banner, three times the man. Killing him breaks the host. */
-    public static Mob standardBearer(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = knight(level, at, host);
-        if (m == null) return null;
-        Bearers.raise(m);
-        m.getPersistentData().putBoolean("GroidNoEscort", true);
-        scale(m, Attributes.MAX_HEALTH, 2.0);
-        add(m, Attributes.ARMOR, 6);
-        heal(m);
-        m.setCustomName(net.minecraft.network.chat.Component.literal("Standard-Bearer of Helvar").withStyle(ChatFormatting.AQUA));
-        m.setCustomNameVisible(true);
-        tag(m, host, "standard");
-        return m;
-    }
-
-    /** The Cavalier's mount: a Wither Steed (a skeleton horse if Block Factory's Bosses is missing); the rider is a Wither Knight. Returns the mount (or null). */
-    public static Mob cavalier(ServerLevel level, BlockPos at, UUID host) {
-        return cavalier(level, at, host, null);
-    }
-
-    /** {@code camp}: the Standard's id when it is a garrison's (tagged before it joins the world, so it is never taken for a stray). */
-    public static Mob cavalier(ServerLevel level, BlockPos at, UUID host, String camp) {
-        Mob horse = make(level, HostEntities.STEED.toString(), at, MobSpawnType.EVENT);
-        if (horse == null) {
-            horse = make(level, "minecraft:skeleton_horse", at, MobSpawnType.EVENT);
-            if (!(horse instanceof AbstractHorse h)) return null;
-            h.setTamed(true);
-            h.goalSelector.removeAllGoals(g -> true);                  // it goes where it is sent, and is never frightened or bucks its rider
-            h.targetSelector.removeAllGoals(g -> true);
-            scale(h, Attributes.MAX_HEALTH, 2.2);
-            add(h, Attributes.ARMOR, 8);
-            scale(h, Attributes.MOVEMENT_SPEED, 1.1);
-            h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.8);
-        }
-        heal(horse);
-        tag(horse, host, "cav");
-        if (camp != null) horse.getPersistentData().putString("GroidCamp", camp);
-        team(horse, T_CAV);
-        Mob rider = knight(level, at, host);
-        if (rider == null) return horse;
-        rider.getPersistentData().putString(KIND, "cav_rider");
-        if (camp != null) rider.getPersistentData().putString("GroidCamp", camp);
-        level.addFreshEntity(horse);
-        level.addFreshEntity(rider);
-        rider.startRiding(horse, true);
-        return horse;
-    }
-
-    /** The Withered Beast (Legendary Monsters' Withered Abomination in Helvar's soul colours); none without that mod. */
-    public static Mob beast(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, HostEntities.BEAST.toString(), at, MobSpawnType.EVENT);
-        if (m == null) return null;
-        m.setCustomName(net.minecraft.network.chat.Component.literal("Withered Beast").withStyle(ChatFormatting.DARK_AQUA));
-        tag(m, host, "beast");
-        team(m, T_BEAST);
-        return m;
-    }
-
-    /** The Soul Clerk, with his ledger beside it: it enters the living, and what it takes feeds the host. None without Block Factory's Bosses. */
-    public static Mob clerk(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, HostEntities.CLERK.toString(), at, MobSpawnType.EVENT);
-        if (m == null) return null;
-        m.setCustomName(net.minecraft.network.chat.Component.literal("Soul Clerk").withStyle(ChatFormatting.DARK_AQUA));
-        tag(m, host, "clerk");
-        team(m, T_CLERK);
         return m;
     }
 }

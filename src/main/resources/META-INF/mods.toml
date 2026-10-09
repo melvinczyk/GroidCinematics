@@ -81,6 +81,21 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# Helvar's host: his castle's soldiers drawn with GeckoLib, and the Mutant Soul Zombie (Mutant Monsters).
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=false
+    versionRange="[4,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mutantmonsters"
+    mandatory=false
+    versionRange="[8,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # The Obliterator (Legendary Monsters).
 [[dependencies.${mod_id}]]
     modId="legendary_monsters"

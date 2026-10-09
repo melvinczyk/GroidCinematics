@@ -29,7 +29,7 @@ public final class GroidCinematics {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
         bus.addListener(this::setup);
-        com.groid.cinematics.lore.helvar.army.HostEntities.ENTITIES.register(bus);
+        com.groid.cinematics.lore.helvar.army.HostEntities.init(bus);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreEvents.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.SanctumWatcher.class);
@@ -52,6 +52,8 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("hadean_breathe")) com.groid.cinematics.hadean.HadeanCompat.init(bus);
         if (ModList.get().isLoaded("dungeonnowloading")) com.groid.cinematics.dnl.DnlCompat.init(bus);
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.bfb.BfbCompat.init(bus);
+        if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.geckolib.host.HostMobs.init(bus);
+        if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.mutantmonsters.MutantCompat.init(bus);
     }
 
     private void setup(FMLCommonSetupEvent event) {

@@ -1,20 +1,20 @@
 package com.groid.cinematics.lore.helvar.army;
 
 import com.groid.cinematics.lore.helvar.Bearers;
+import com.groid.cinematics.net.CineNetwork;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -28,18 +28,17 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * What Helvar's own do, beyond what their bodies do:
+ * What Helvar's own do beyond what their bodies do (the bodies of geckolib.host carry their own moves):
  * <ul>
- * <li><b>The Cavalier</b> rides at you faster than you run; when it is close it raises its sword (a cold arc of fire shows where) and, a breath later,
- * cuts that arc: deadly if you are in it, nothing if you are not.</li>
  * <li><b>The Withered Beast</b> raises both arms and slams them down: a ring marks how far, then everything in it is thrown back and withered.</li>
- * <li><b>The Soul Clerk</b> draws a thread out of you (you can see it coming), enters it in his ledger, and what it took feeds the host.</li>
+ * <li><b>Every one of his that falls</b> is written back into his ledger (KeptFx): the host, its camps, its banners, the echoes it raises.</li>
+ * <li><b>The Standard</b> falling breaks a host on the march, or releases a camp (and pays its prize).</li>
+ * <li><b>Villagers his host cuts down</b> stand up again as Soul Zombies and march with it.</li>
  * </ul>
  */
 public final class Abilities {
-    private static final Set<Mob> CAVS = Collections.newSetFromMap(new WeakHashMap<>()), BEASTS = Collections.newSetFromMap(new WeakHashMap<>()),
-            CLERKS = Collections.newSetFromMap(new WeakHashMap<>());
-    private static final int SLASH_WIND = 16, ROAR_WIND = 24, STEAL_WIND = 30;
+    private static final Set<Mob> BEASTS = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final int ROAR_WIND = 24;
 
     private Abilities() {}
 
@@ -48,109 +47,25 @@ public final class Abilities {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m)) return;
         CompoundTag d = m.getPersistentData();
         // a host that is no more (the server restarted, its player left) leaves nothing behind: units are only kept by a live host or a camp
-        if (!d.getString(Units.HOST).isEmpty() && d.getString("GroidCamp").isEmpty() && !d.getBoolean("GroidStandard") && !HostDirector.isHost(d.getString(Units.HOST))) {
+        if (!d.getString(Units.HOST).isEmpty() && d.getString("GroidCamp").isEmpty() && !d.getBoolean("GroidStandard") && !HostDirector.isHost(m.getServer(), d.getString(Units.HOST))) {
             e.setCanceled(true);
             return;
         }
-        switch (m.getPersistentData().getString(Units.KIND)) {
-            case "cav" -> CAVS.add(m);
-            case "beast" -> BEASTS.add(m);
-            case "clerk" -> CLERKS.add(m);
-            default -> {}
-        }
+        if ("beast".equals(d.getString(Units.KIND))) BEASTS.add(m);
     }
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
-        for (Mob m : new ArrayList<>(CAVS)) {
-            if (m.isRemoved() || !m.isAlive()) { CAVS.remove(m); continue; }
-            if (m.level() instanceof ServerLevel l) cavalry(l, m);
-        }
         for (Mob m : new ArrayList<>(BEASTS)) {
             if (m.isRemoved() || !m.isAlive()) { BEASTS.remove(m); continue; }
             if (m.level() instanceof ServerLevel l) beast(l, m);
         }
-        for (Mob m : new ArrayList<>(CLERKS)) {
-            if (m.isRemoved() || !m.isAlive()) { CLERKS.remove(m); continue; }
-            if (m.level() instanceof ServerLevel l) clerk(l, m);
-        }
     }
 
-    // ------------------------------------------------------------------ the Cavalier
-
-    private static float yawTo(Vec3 from, Vec3 to) {
-        return (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z));
-    }
-
-    private static Vec3 forward(float yawDeg) {
-        return new Vec3(-Math.sin(Math.toRadians(yawDeg)), 0, Math.cos(Math.toRadians(yawDeg)));
-    }
-
-    /** The arc's edge, {@code progress} of the way from one side to the other: cold fire. */
-    private static void arc(ServerLevel level, Vec3 o, float yaw, double r, double spreadDeg, float progress, boolean full) {
-        int n = (int) (22 * progress);
-        for (int i = 0; i <= n; i++) {
-            double a = Math.toRadians(yaw + (-spreadDeg + 2 * spreadDeg * (i / 22.0)));
-            Vec3 p = o.add(-Math.sin(a) * r, 0.35, Math.cos(a) * r);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0, 0.02, 0, 0);
-            if (full) level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.x, p.y + 0.4, p.z, 1, 0, 0, 0, 0);
-        }
-    }
-
-    /** Its windup, played on the body that has one (the Steed rears, the Beast raises its arms, the Clerk reaches). */
+    /** Its windup, played on the body that has one (the Beast raises its arms). */
     private static void act(Mob m, String move) {
         if (m instanceof HostEntities.Acts a) a.act(move);
-    }
-
-    private static void cavalry(ServerLevel level, Mob horse) {
-        Player p = level.getNearestPlayer(horse, 80);
-        if (p == null) return;
-        long now = level.getGameTime();
-        CompoundTag t = horse.getPersistentData();
-        Mob rider = horse.getFirstPassenger() instanceof Mob m ? m : null;
-        double d = horse.distanceTo(p);
-        long slashAt = t.getLong("SlashAt");
-        if (slashAt == 0 && now % 8 == horse.getId() % 8) horse.getNavigation().moveTo(p, d > 14 ? 1.6 : 1.3);   // faster than you run
-        if (slashAt == 0) horse.getLookControl().setLookAt(p);
-        // the horse's own kick
-        if (d < 2.6 && now >= t.getLong("NextKick")) {
-            p.hurt(level.damageSources().mobAttack(horse), 9);
-            t.putLong("NextKick", now + 30);
-        }
-        if (slashAt == 0 && d < 7.5 && now >= t.getLong("NextSlash") && horse.hasLineOfSight(p)) {
-            t.putLong("SlashAt", now + SLASH_WIND);
-            t.putFloat("SlashYaw", yawTo(horse.position(), p.position()));
-            if (rider != null) rider.swing(InteractionHand.MAIN_HAND);
-            act(horse, "rear");
-            level.playSound(null, horse.blockPosition(), SoundEvents.SKELETON_HORSE_AMBIENT, SoundSource.HOSTILE, 2.5F, 0.5F);
-            level.playSound(null, horse.blockPosition(), SoundEvents.WITHER_SHOOT, SoundSource.HOSTILE, 1.2F, 0.6F);
-            horse.getNavigation().stop();
-            return;
-        }
-        if (slashAt == 0) return;
-        float yaw = t.getFloat("SlashYaw"), prog = 1F - (slashAt - now) / (float) SLASH_WIND;
-        horse.setYRot(yaw);
-        horse.yBodyRot = yaw;
-        Vec3 o = horse.position();
-        arc(level, o, yaw, 4.6, 80, Math.min(1F, prog * 1.4F), false);
-        if (now < slashAt) return;
-        // the cut: everything in the arc takes it
-        arc(level, o, yaw, 3.2, 80, 1F, true);
-        arc(level, o, yaw, 5.0, 80, 1F, true);
-        level.playSound(null, horse.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 3F, 0.45F);
-        level.playSound(null, horse.blockPosition(), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 1.5F, 1.4F);
-        Vec3 f = forward(yaw);
-        for (Player v : level.getEntitiesOfClass(Player.class, new AABB(o, o).inflate(5.6, 2.5, 5.6))) {
-            Vec3 to = v.position().subtract(o).multiply(1, 0, 1);
-            if (to.length() > 5.6 || (to.length() > 0.5 && Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, to.normalize().dot(f))))) > 80)) continue;
-            v.hurt(level.damageSources().mobAttack(rider != null ? rider : horse), 26);
-            v.addEffect(new MobEffectInstance(MobEffects.WITHER, 120, 1));
-            v.push(f.x * 1.1, 0.3, f.z * 1.1);
-            v.hurtMarked = true;
-        }
-        t.remove("SlashAt");
-        t.putLong("NextSlash", now + 20 * 6 + level.random.nextInt(40));
     }
 
     // ------------------------------------------------------------------ the Withered Beast
@@ -192,86 +107,54 @@ public final class Abilities {
         t.putLong("NextRoar", now + 20 * 11 + level.random.nextInt(60));
     }
 
-    // ------------------------------------------------------------------ the Soul Clerk
-
-    private static void clerk(ServerLevel level, Mob c) {
-        long now = level.getGameTime();
-        CompoundTag t = c.getPersistentData();
-        long at = t.getLong("StealAt");
-        Player locked = at == 0 ? null : level.getPlayerByUUID(t.getUUID("StealWho"));
-        if (at == 0) {
-            Player p = level.getNearestPlayer(c, 26);
-            if (p != null && now >= t.getLong("NextSteal") && c.hasLineOfSight(p)) {
-                t.putLong("StealAt", now + STEAL_WIND);
-                t.putUUID("StealWho", p.getUUID());
-                act(c, "steal");
-                level.playSound(null, c.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 1.4F, 0.6F);
-            }
-            return;
-        }
-        if (locked == null || !locked.isAlive() || locked.distanceTo(c) > 34) {
-            t.remove("StealAt");
-            t.putLong("NextSteal", now + 60);
-            return;
-        }
-        // the thread: from them to the clerk, a little more of it each tick
-        float prog = 1F - (at - now) / (float) STEAL_WIND;
-        Vec3 a = locked.position().add(0, locked.getBbHeight() * 0.6, 0), b = c.position().add(0, c.getBbHeight() * 0.7, 0);
-        for (int i = 0; i < 14; i++) {
-            double k = (i / 14.0) * prog;
-            Vec3 pt = a.lerp(b, k).add(0, Math.sin(k * Math.PI) * 0.8, 0);
-            level.sendParticles(ParticleTypes.SCULK_SOUL, pt.x, pt.y, pt.z, 1, 0.05, 0.05, 0.05, 0);
-        }
-        if (now < at) return;
-        float take = Math.max(7F, locked.getMaxHealth() * 0.18F);
-        locked.hurt(level.damageSources().magic(), take);
-        level.playSound(null, c.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 2F, 0.5F);
-        level.sendParticles(ParticleTypes.SOUL, locked.getX(), locked.getY() + 1, locked.getZ(), 20, 0.3, 0.6, 0.3, 0.1);
-        // entered: the clerk and its host take the soul in
-        int stacks = t.getInt("Souls") + 1;
-        t.putInt("Souls", stacks);
-        c.heal(c.getMaxHealth() * 0.06F);
-        String host = t.getString(Units.HOST);
-        for (Mob m : level.getEntitiesOfClass(Mob.class, c.getBoundingBox().inflate(18), m -> host.equals(m.getPersistentData().getString(Units.HOST)) && m.isAlive())) {
-            m.heal(m.getMaxHealth() * 0.08F);
-            m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, Math.min(2, stacks / 2), true, false));
-        }
-        t.remove("StealAt");
-        t.putLong("NextSteal", now + 20 * 11);
-    }
-
     // ------------------------------------------------------------------ their deaths
+
+    /** Is this one of Helvar's: his host, his camps, a body of his own, an echo raised from a scroll? */
+    public static boolean helvars(LivingEntity e) {
+        CompoundTag t = e.getPersistentData();
+        return e instanceof HostEntities.Acts || e instanceof SoulZombie || !t.getString(Units.HOST).isEmpty() || !t.getString("GroidCamp").isEmpty()
+                || t.getBoolean(Bearers.KEPT) || e.getType().getDescriptionId().startsWith("entity.groidcinematics.");
+    }
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel level)) return;
+        LivingEntity dead = e.getEntity();
+        if (!(dead.level() instanceof ServerLevel level)) return;
+        // a villager cut down by his host does not stay dead: it stands up a Soul Zombie, and marches with them
+        if (dead instanceof AbstractVillager v && e.getSource().getEntity() instanceof Mob killer && helvars(killer)) raiseVictim(level, v, killer);
+        if (!(dead instanceof Mob m) || !helvars(m)) return;
         CompoundTag t = m.getPersistentData();
-        String kind = t.getString(Units.KIND), host = t.getString(Units.HOST);
-        if (kind.isEmpty()) return;
-        switch (kind) {
-            case "beast", "clerk", "cav" -> Bearers.ledger(level, m, true);
-            case "standard" -> {
-                ServerPlayer by = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
-                if (t.getBoolean("GroidStandard")) Camps.standardDied(level, m, by);
-                else if (!host.isEmpty()) HostDirector.broke(level, java.util.UUID.fromString(host));
-            }
-            default -> {}
-        }
-        // the clerks near it enter another soul
-        for (Mob c : CLERKS) {
-            if (c != m && c.isAlive() && c.level() == level && c.distanceToSqr(m) < 32 * 32) {
-                c.getPersistentData().putInt("Souls", c.getPersistentData().getInt("Souls") + 1);
-                level.sendParticles(ParticleTypes.SCULK_SOUL, m.getX(), m.getY() + 1, m.getZ(), 8, 0.3, 0.5, 0.3, 0.05);
-            }
+        // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)
+        if (!t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.lore.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);
+        if ("standard".equals(t.getString(Units.KIND))) {
+            ServerPlayer by = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
+            if (t.getBoolean("GroidStandard")) t.putInt("GroidStrength", Math.max(1, Camps.standardDied(level, m, by)));
+            else if (!t.getString(Units.HOST).isEmpty()) HostDirector.broke(level, java.util.UUID.fromString(t.getString(Units.HOST)));
         }
     }
 
-    /** The Standard-Bearer's death pays: scrolls, focuses and experience, to whoever struck him. */
+    private static void raiseVictim(ServerLevel level, AbstractVillager v, Mob killer) {
+        String host = killer.getPersistentData().getString(Units.HOST);
+        java.util.UUID id = host.isEmpty() ? killer.getUUID() : java.util.UUID.fromString(host);
+        Mob z = Units.unit(level, "zombie", v.blockPosition(), id);
+        if (z == null) return;
+        String camp = killer.getPersistentData().getString("GroidCamp");
+        if (!camp.isEmpty()) z.getPersistentData().putString("GroidCamp", camp);
+        z.moveTo(v.getX(), v.getY(), v.getZ(), v.getYRot(), 0);
+        level.addFreshEntity(z);
+        if (!host.isEmpty()) HostDirector.enlist(level.getServer(), host, z);
+        level.sendParticles(ParticleTypes.SOUL, v.getX(), v.getY() + 1, v.getZ(), 20, 0.3, 0.6, 0.3, 0.06);
+        level.playSound(null, v.blockPosition(), SoundEvents.ZOMBIE_VILLAGER_CONVERTED, SoundSource.HOSTILE, 1.2F, 0.6F);
+    }
+
+    /** The Standard's death pays: scrolls, focuses and experience, to whoever struck him; a camp that grew pays more. */
     @SubscribeEvent
     public static void standardDrops(LivingDropsEvent e) {
         var m = e.getEntity();
         if (!"standard".equals(m.getPersistentData().getString(Units.KIND)) || !(m.level() instanceof ServerLevel level) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
-        for (var s : com.groid.cinematics.lore.helvar.RogueSummon.bounty(level.random, 2, 3, 0.7F)) e.getDrops().add(new ItemEntity(level, m.getX(), m.getY() + 0.5, m.getZ(), s));
-        net.minecraft.world.entity.ExperienceOrb.award(level, m.position(), 700);
+        int s = Math.max(1, m.getPersistentData().getInt("GroidStrength"));
+        for (var it : com.groid.cinematics.lore.helvar.RogueSummon.bounty(level.random, 1 + s, 2 + s, Math.min(1F, 0.5F + 0.15F * s)))
+            e.getDrops().add(new ItemEntity(level, m.getX(), m.getY() + 0.5, m.getZ(), it));
+        net.minecraft.world.entity.ExperienceOrb.award(level, m.position(), 500 + 250 * s);
     }
 }

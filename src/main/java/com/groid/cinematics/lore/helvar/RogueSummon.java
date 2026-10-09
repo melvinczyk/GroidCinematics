@@ -216,7 +216,7 @@ public final class RogueSummon {
         if (e.getEntity().getPersistentData().getBoolean(TAG) && e.getEntity().level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.SOUL, e.getEntity().getX(), e.getEntity().getY() + 1, e.getEntity().getZ(), 40, 0.4, 0.8, 0.4, 0.1);
             level.playSound(null, e.getEntity().blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.6F);
-            Bearers.ledger(level, e.getEntity(), true);
+            Bearers.ledger(level, e.getEntity(), com.groid.cinematics.net.CineNetwork.LedgerWrite.ROGUE);
         }
     }
 

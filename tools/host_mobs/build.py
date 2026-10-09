@@ -25,10 +25,8 @@ GEO, TEX, ANIM = (os.path.join(ASSETS, d, 'entity', 'host') for d in ('geo', 'te
 
 
 def mobs():
-    import steed
-    import clerk
-    import anims
-    return {'wither_steed': (steed.build, anims.steed), 'soul_clerk': (clerk.build, anims.clerk)}
+    # the Wither Steed and the old Soul Clerk were replaced by build2.py's mobs (Helvar's castle soldiers); only the Beast is left here
+    return {}
 
 
 def sources():

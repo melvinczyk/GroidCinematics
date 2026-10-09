@@ -37,7 +37,7 @@ public final class HelvarBannerRender {
     private HelvarBannerRender() {}
 
     /**
-     * 0: none; 1: a bearer; 2: his envoy; 3: a cavalier's mount; 4: a withered beast; 5: a soul clerk; 6: a planted standard. These are the teams the server
+     * 0: none; 1: a bearer; 2: his envoy; 3: (old cavalier mounts, unused); 4: a withered beast; 5: a soul clerk; 6: a planted standard (stand-in bodies only). These are the teams the server
      * puts Helvar's own in: mob effects are not sent to other clients, a team's members are.
      */
     public static int mark(LivingEntity e) {

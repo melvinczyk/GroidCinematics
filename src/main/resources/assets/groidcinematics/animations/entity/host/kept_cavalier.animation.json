@@ -1,0 +1,2262 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.kept_cavalier.idle": {
+   "loop": true,
+   "animation_length": 3.5,
+   "bones": {
+    "rider_torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        -7.5,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        -4.5,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        -3.5,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        -6.5,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        -7.5,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_head": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        7.25,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        10.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.75,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_left_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      },
+      "0.875": {
+       "vector": [
+        15.89,
+        -12.76,
+        -12.99
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        16.11,
+        -13.7964,
+        -13.9477
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.44,
+        -10.69,
+        -11.07
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      },
+      "0.875": {
+       "vector": [
+        17.14,
+        16.12,
+        18.52
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        17.8488,
+        17.3259,
+        18.854
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.71,
+        13.71,
+        17.84
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      }
+     }
+    },
+    "rider_sword": {
+     "rotation": {
+      "0": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "head_parts": {
+     "rotation": [
+      "math.sin(query.anim_time * 102.857 + 0) * 4",
+      "math.sin(query.anim_time * 51.4286 + 0) * 6",
+      0
+     ]
+    },
+    "body": {
+     "position": [
+      0,
+      "math.sin(query.anim_time * 205.714 + 0) * 0.25",
+      0
+     ]
+    }
+   }
+  },
+  "animation.kept_cavalier.walk": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "rider_torso": {
+     "rotation": [
+      "4 + math.sin(query.anim_time * 720 + 90) * 3",
+      0,
+      0
+     ]
+    },
+    "rider_head": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        7.25,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        10.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.75,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_left_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      },
+      "0.875": {
+       "vector": [
+        15.89,
+        -12.76,
+        -12.99
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        16.11,
+        -13.7964,
+        -13.9477
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.44,
+        -10.69,
+        -11.07
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      },
+      "0.875": {
+       "vector": [
+        17.14,
+        16.12,
+        18.52
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        17.8488,
+        17.3259,
+        18.854
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.71,
+        13.71,
+        17.84
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      }
+     }
+    },
+    "rider_sword": {
+     "rotation": {
+      "0": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "left_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 24",
+      0,
+      0
+     ]
+    },
+    "right_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 180) * 24",
+      0,
+      0
+     ]
+    },
+    "left_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 180) * 24",
+      0,
+      0
+     ]
+    },
+    "right_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 24",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 0) * 1.5",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(query.anim_time * 720 + 90) * 0.5",
+      0
+     ]
+    },
+    "head_parts": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 40) * 4",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.kept_cavalier.gallop": {
+   "loop": true,
+   "animation_length": 0.6,
+   "bones": {
+    "rider_torso": {
+     "rotation": [
+      "14 + math.sin(query.anim_time * 600 + 160) * 6",
+      0,
+      0
+     ]
+    },
+    "rider_head": {
+     "rotation": [
+      "-10 + math.sin(query.anim_time * 600 + 200) * 4",
+      0,
+      0
+     ]
+    },
+    "rider_left_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      },
+      "0.875": {
+       "vector": [
+        15.89,
+        -12.76,
+        -12.99
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        16.11,
+        -13.7964,
+        -13.9477
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.44,
+        -10.69,
+        -11.07
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.2207,
+        -9.6559,
+        -10.113
+       ]
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      },
+      "0.875": {
+       "vector": [
+        17.14,
+        16.12,
+        18.52
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        17.8488,
+        17.3259,
+        18.854
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        15.71,
+        13.71,
+        17.84
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        15.0,
+        12.5,
+        17.5
+       ]
+      }
+     }
+    },
+    "rider_sword": {
+     "rotation": {
+      "0": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.875": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.75": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.625": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.5": {
+       "vector": [
+        25.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "left_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 600 + 0) * 46",
+      0,
+      0
+     ]
+    },
+    "right_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 600 + 35) * 46",
+      0,
+      0
+     ]
+    },
+    "left_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 600 + 190) * 46",
+      0,
+      0
+     ]
+    },
+    "right_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 600 + 225) * 46",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "math.sin(query.anim_time * 600 + 100) * 7",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "0.6 + math.sin(query.anim_time * 600 + 190) * 1.4",
+      0
+     ]
+    },
+    "head_parts": {
+     "rotation": [
+      "8 + math.sin(query.anim_time * 600 + 140) * 9",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.kept_cavalier.rear": {
+   "loop": false,
+   "animation_length": 1.3,
+   "bones": {
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "body": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        -36,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.75": {
+       "vector": [
+        -32,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        6,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "left_hind_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        36,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        -6,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "right_hind_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        34,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        -6,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "left_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.3": {
+       "vector": [
+        -70,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.45": {
+       "vector": [
+        -40,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.65": {
+       "vector": [
+        -75,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        10,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "right_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.35": {
+       "vector": [
+        -45,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.5": {
+       "vector": [
+        -75,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.7": {
+       "vector": [
+        -45,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        10,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "head_parts": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        -30,
+        10,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.85": {
+       "vector": [
+        20,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_torso": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        20,
+        30,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8": {
+       "vector": [
+        24,
+        34,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9": {
+       "vector": [
+        10,
+        -40,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        -170,
+        0,
+        20
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.8": {
+       "vector": [
+        -175,
+        0,
+        22
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9": {
+       "vector": [
+        -60,
+        0,
+        -40
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_sword": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        60,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9": {
+       "vector": [
+        90,
+        0,
+        0
+       ],
+       "easing": "easeInExpo"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_left_arm": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.5": {
+       "vector": [
+        -40,
+        0,
+        -30
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.kept_cavalier.charge": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "left_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 0) * 50",
+      0,
+      0
+     ]
+    },
+    "right_front_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 35) * 50",
+      0,
+      0
+     ]
+    },
+    "left_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 190) * 50",
+      0,
+      0
+     ]
+    },
+    "right_hind_leg": {
+     "rotation": [
+      "math.sin(query.anim_time * 720 + 225) * 50",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "4 + math.sin(query.anim_time * 720 + 100) * 8",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "0.4 + math.sin(query.anim_time * 720 + 190) * 1.6",
+      0
+     ]
+    },
+    "head_parts": {
+     "rotation": [
+      "26 + math.sin(query.anim_time * 720 + 140) * 6",
+      0,
+      0
+     ]
+    },
+    "rider_torso": {
+     "rotation": [
+      28,
+      -10,
+      0
+     ]
+    },
+    "rider_head": {
+     "rotation": [
+      -20,
+      10,
+      0
+     ]
+    },
+    "rider_right_arm": {
+     "rotation": [
+      -90,
+      -8,
+      0
+     ]
+    },
+    "rider_sword": {
+     "rotation": [
+      90,
+      0,
+      0
+     ]
+    },
+    "rider_left_arm": {
+     "rotation": [
+      -30,
+      0,
+      -20
+     ]
+    }
+   }
+  },
+  "animation.kept_cavalier.death": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 1.6,
+   "bones": {
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "body": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.3": {
+       "vector": [
+        -22,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        86
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        0,
+        90
+       ],
+       "easing": "easeOutBounce"
+      }
+     },
+     "position": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "1.0": {
+       "vector": [
+        0,
+        -5,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        -6,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "head_parts": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.3": {
+       "vector": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        30,
+        0,
+        -20
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "left_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.3": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "right_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.3": {
+       "vector": [
+        -40,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "soul_mane": {
+     "scale": {
+      "0.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      },
+      "1.6": {
+       "vector": [
+        1,
+        0.05,
+        1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "soul_tail": {
+     "scale": {
+      "0.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      },
+      "1.6": {
+       "vector": [
+        1,
+        0.05,
+        1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_torso": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.4": {
+       "vector": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        20,
+        0,
+        -30
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.4": {
+       "vector": [
+        -150,
+        0,
+        30
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        -30,
+        0,
+        40
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.kept_cavalier.attack": {
+   "loop": false,
+   "animation_length": 1.0,
+   "bones": {
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "rider_torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        0.0071,
+        -0.3262,
+        -2.4786
+       ]
+      },
+      "0.25": {
+       "vector": [
+        -0.2423,
+        14.5429,
+        -4.4768
+       ]
+      },
+      "0.375": {
+       "vector": [
+        -0.1799,
+        12.3914,
+        -1.6575
+       ]
+      },
+      "0.4583": {
+       "vector": [
+        12.0247,
+        -19.8217,
+        2.7199
+       ]
+      },
+      "0.6667": {
+       "vector": [
+        12.1847,
+        -24.8039,
+        2.2865
+       ]
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_head": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        -0.0136,
+        -0.6469,
+        2.4149
+       ]
+      },
+      "0.25": {
+       "vector": [
+        -0.01,
+        -0.65,
+        2.41
+       ]
+      },
+      "0.375": {
+       "vector": [
+        0.5041,
+        -14.4775,
+        -3.9671
+       ]
+      },
+      "0.4583": {
+       "vector": [
+        -0.1337,
+        15.1325,
+        1.4716
+       ]
+      },
+      "0.6667": {
+       "vector": [
+        0.0593,
+        17.5452,
+        2.1427
+       ]
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_left_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        -0.0007,
+        -0.0041,
+        0.003
+       ]
+      },
+      "0.25": {
+       "vector": [
+        -17.5007,
+        -0.0041,
+        0.003
+       ]
+      },
+      "0.375": {
+       "vector": [
+        -45.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.4583": {
+       "vector": [
+        11.266,
+        14.4883,
+        -29.197
+       ]
+      },
+      "0.6667": {
+       "vector": [
+        13.3057,
+        16.8927,
+        -33.6044
+       ]
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.25": {
+       "vector": [
+        16.8953,
+        -2.7544,
+        9.7987
+       ]
+      },
+      "0.375": {
+       "vector": [
+        49.2657,
+        -1.7626,
+        22.318
+       ]
+      },
+      "0.4583": {
+       "vector": [
+        -82.5234,
+        15.4423,
+        -7.7749
+       ]
+      },
+      "0.6667": {
+       "vector": [
+        -81.378,
+        20.0415,
+        -5.5044
+       ]
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "position": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.25": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.375": {
+       "vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.4583": {
+       "vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.6667": {
+       "vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "rider_sword": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.125": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.25": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.375": {
+       "vector": [
+        -45.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.4583": {
+       "vector": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0.6667": {
+       "vector": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "animation.kept_cavalier.rise": {
+   "loop": false,
+   "animation_length": 2.4,
+   "bones": {
+    "rider_right_leg": {
+     "rotation": [
+      -75,
+      18,
+      8
+     ]
+    },
+    "rider_left_leg": {
+     "rotation": [
+      -75,
+      -18,
+      -8
+     ]
+    },
+    "soul_mane": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 828 + 0) * 0.12",
+      1
+     ]
+    },
+    "soul_tail": {
+     "scale": [
+      1,
+      "1 + math.sin(query.anim_time * 756 + 50) * 0.12",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.anim_time * 360 + 0) * 6",
+      "math.sin(query.anim_time * 180 + 0) * 10",
+      0
+     ]
+    },
+    "body": {
+     "position": {
+      "0.0": {
+       "vector": [
+        0,
+        -34,
+        0
+       ]
+      },
+      "0.9": {
+       "vector": [
+        0,
+        -22,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        -8,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": {
+       "vector": [
+        0,
+        1,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "rotation": {
+      "0.0": {
+       "vector": [
+        -40,
+        0,
+        0
+       ]
+      },
+      "1.0": {
+       "vector": [
+        -34,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.7": {
+       "vector": [
+        -28,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.05": {
+       "vector": [
+        -14,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeOutBounce"
+      }
+     }
+    },
+    "head_parts": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        -20,
+        0,
+        0
+       ]
+      },
+      "1.0": {
+       "vector": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.8": {
+       "vector": [
+        -10,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "left_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        -110,
+        0,
+        0
+       ]
+      },
+      "0.8": {
+       "vector": [
+        -80,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.4": {
+       "vector": [
+        -120,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": {
+       "vector": [
+        -60,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "right_front_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        -90,
+        0,
+        0
+       ]
+      },
+      "0.9": {
+       "vector": [
+        -120,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": {
+       "vector": [
+        -70,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.1": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "left_hind_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        40,
+        0,
+        0
+       ]
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "right_hind_leg": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        30,
+        0,
+        0
+       ]
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_right_arm": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "1.8": {
+       "vector": [
+        -150,
+        0,
+        20
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "rider_torso": {
+     "rotation": {
+      "0.0": {
+       "vector": [
+        20,
+        0,
+        0
+       ]
+      },
+      "2.0": {
+       "vector": [
+        -15,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  }
+ }
+}
