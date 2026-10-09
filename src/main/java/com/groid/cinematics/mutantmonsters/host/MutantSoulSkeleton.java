@@ -106,7 +106,7 @@ public class MutantSoulSkeleton extends MutantSkeleton {
         }
         else if (tickCount % 10 == 0) {
             // the cage: a thread of the soul drawn out of whoever is in it, into the host
-            h.hurt(damageSources().indirectMagic(this, this), Math.max(2.5F, h.getMaxHealth() * 0.05F));
+            com.groid.cinematics.lore.helvar.army.SoulBlows.drink(this, h, 0.05F, true);
             h.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 1));
             heal(6);
             for (Mob m : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(14), m -> m != this && m.isAlive() && isAlliedTo(m)))

@@ -50,7 +50,9 @@ public final class Camps {
         public ResourceKey<Level> dim;
         public BlockPos pos;
         public long nextPatrol, plantedAt, nextMuster;
-        public int patrols, strength = 1, grace = 100;
+        public int patrols, strength = 1, grace = 100, freed;
+        public long nextTithe;
+        public final List<UUID> captives = new ArrayList<>();      // the people kneeling in its pens (Captives)
         public final List<UUID> banners = new ArrayList<>();
         // camps planted before 0.x changed the ground; what they changed is still given back when they fall
         public final List<BlockPos> changed = new ArrayList<>();
@@ -72,6 +74,9 @@ public final class Camps {
                 k.strength = Math.max(1, c.getInt("strength"));
                 k.plantedAt = c.getLong("plantedAt");
                 k.nextMuster = c.getLong("nextMuster");
+                k.nextTithe = c.getLong("nextTithe");
+                k.freed = c.getInt("freed");
+                for (Tag b : c.getList("captives", Tag.TAG_INT_ARRAY)) k.captives.add(NbtUtils.loadUUID(b));
                 for (Tag b : c.getList("banners", Tag.TAG_INT_ARRAY)) k.banners.add(NbtUtils.loadUUID(b));
                 ListTag at = c.getList("at", Tag.TAG_LONG), was = c.getList("was", Tag.TAG_COMPOUND);
                 for (int i = 0; i < at.size() && i < was.size(); i++) {
@@ -95,6 +100,11 @@ public final class Camps {
                 c.putInt("strength", k.strength);
                 c.putLong("plantedAt", k.plantedAt);
                 c.putLong("nextMuster", k.nextMuster);
+                c.putLong("nextTithe", k.nextTithe);
+                c.putInt("freed", k.freed);
+                ListTag cap = new ListTag();
+                for (UUID u : k.captives) cap.add(NbtUtils.createUUID(u));
+                c.put("captives", cap);
                 ListTag b = new ListTag();
                 for (UUID u : k.banners) b.add(NbtUtils.createUUID(u));
                 c.put("banners", b);
@@ -166,6 +176,7 @@ public final class Camps {
         k.plantedAt = level.getGameTime();
         k.nextPatrol = level.getGameTime() + 20 * 60;
         k.nextMuster = level.getGameTime() + MUSTER_EVERY;
+        k.nextTithe = level.getGameTime() + Captives.TITHE_EVERY;
         Data d = data(level);
         d.camps.add(k);
         d.setDirty();
@@ -179,6 +190,7 @@ public final class Camps {
         Units.scale(bearer, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1.0);
         bearer.setPersistenceRequired();
         for (int i = 0; i < banners(k.strength); i++) raiseBanner(level, k, i, banners(k.strength));
+        Captives.seize(level, k, 2 + k.strength);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(c).inflate(48), m -> m != bearer && m.isAlive()
                 && bearer.getPersistentData().getString(Units.HOST).equals(m.getPersistentData().getString(Units.HOST)) && !m.getPersistentData().getString(Units.HOST).isEmpty()))
             m.getPersistentData().putString("GroidCamp", bearer.getUUID().toString());                 // the host that planted it stays as its garrison
@@ -186,7 +198,7 @@ public final class Camps {
         level.sendParticles(ParticleTypes.SONIC_BOOM, c.getX() + 0.5, c.getY() + 1.5, c.getZ() + 0.5, 1, 0, 0, 0, 0);
         level.playSound(null, c, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.6F);
         for (ServerPlayer p : level.players())
-            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners, then the Standard");
+            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners or free his captives, then the Standard");
     }
 
     private static void raiseBanner(ServerLevel level, Camp k, int i, int n) {
@@ -217,10 +229,16 @@ public final class Camps {
     public static boolean warded(Mob standard) {
         if (!(standard.level() instanceof ServerLevel level)) return false;
         Camp k = campOf(level, standard.getUUID());
-        return k != null && livingBanners(level, k) > 0;
+        return k != null && livingBanners(level, k) > 0 && k.freed < Captives.ENOUGH;
     }
 
-    private static int livingBanners(ServerLevel level, Camp k) {
+    /** Enough of the captives are free: the ledger no longer balances and his ward fails, banners or no. */
+    static void wardFailed(ServerLevel level, Camp k) {
+        level.playSound(null, k.pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3F, 0.6F);
+        level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 1.5, k.pos.getZ() + 0.5, 60, 1.5, 1, 1.5, 0.08);
+    }
+
+    static int livingBanners(ServerLevel level, Camp k) {
         int n = 0;
         for (UUID u : k.banners) if (level.getEntity(u) instanceof LivingEntity b && b.isAlive()) n++;
         return n;
@@ -270,10 +288,13 @@ public final class Camps {
             if (grown > k.strength) {
                 k.strength = grown;
                 if (livingBanners(level, k) > 0 || k.banners.isEmpty()) raiseBanner(level, k, k.banners.size(), banners(k.strength));
+                if (k.freed < Captives.ENOUGH) Captives.seize(level, k, 1);
                 d.setDirty();
             }
+            if (now % 60 == 0) beacon(level, k);
             Player p = level.getNearestPlayer(k.pos.getX(), k.pos.getY(), k.pos.getZ(), NEAR, true);
             if (p == null) continue;
+            Captives.tick(level, k, now);
             if (now % 100 == 0) level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 3, k.pos.getZ() + 0.5, 6, 3, 1.5, 3, 0.02);
             if (now % 900 == 0) level.playSound(null, k.pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3F, 0.5F);
             List<Mob> garrison = level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 10), m -> m.isAlive()
@@ -297,6 +318,15 @@ public final class Camps {
             k.nextPatrol = now + PATROL_EVERY;
             k.patrols++;
             d.setDirty();
+        }
+    }
+
+    /** A thin column of soul-fire over the camp, seen from as far as the world is loaded: you find it by looking for the light. */
+    private static void beacon(ServerLevel level, Camp k) {
+        for (ServerPlayer o : level.players()) {
+            if (o.distanceToSqr(k.pos.getX(), o.getY(), k.pos.getZ()) < 24 * 24) continue;
+            for (int y = 4; y < 70; y += 6)
+                level.sendParticles(o, ParticleTypes.SOUL_FIRE_FLAME, true, k.pos.getX() + 0.5, k.pos.getY() + y, k.pos.getZ() + 0.5, 2, 0.15, 1.5, 0.15, 0.0);
         }
     }
 
@@ -329,6 +359,7 @@ public final class Camps {
     public static void fall(ServerLevel level, Data d, Camp k, ServerPlayer by) {
         d.camps.remove(k);
         d.setDirty();
+        Captives.release(level, k);
         for (int i = k.changed.size() - 1; i >= 0; i--) level.setBlock(k.changed.get(i), k.before.get(i), 2);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 40), m -> k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")))) {
             if (m.getUUID().equals(k.standard)) continue;

@@ -44,7 +44,9 @@ import java.util.WeakHashMap;
  */
 public final class Bearers {
     public static final String TAG = "GroidBanner", KEPT = "GroidKept", KEPT_UNTIL = "GroidKeptUntil";
-    private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102"), ARMOR = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1104");
+    private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102"), ARMOR = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1104"),
+            SPEED = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1105"), FOLLOW = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1106"),
+            KB = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1107"), ARMOR2 = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1108");
     private static final int MAX_KEPT = 6, KEPT_LIFE = 20 * 70;
 
     /** Entity types that may carry the banner (only those installed matter). */
@@ -84,19 +86,30 @@ public final class Bearers {
         raise(m, 0);
     }
 
-    /** {@code amp} 1: his envoy (a rogue soul), drawn larger. */
+    /**
+     * {@code amp} 1: his envoy (a rogue soul), drawn larger. Both are <b>sent to kill</b>: they are far tougher, faster, see from far, and every
+     * blow they land drinks 5% of the victim's maximum health past armour and keeps a piece of it ({@link Brand}) until they fall.
+     */
     public static void raise(Mob m, int amp) {
         m.getPersistentData().putBoolean(TAG, true);
         join(m, amp);
         dress(m);
-        var hp = m.getAttribute(Attributes.MAX_HEALTH);
-        if (hp != null && hp.getModifier(HEALTH) == null) {
-            hp.addPermanentModifier(new AttributeModifier(HEALTH, "helvar_banner", 0.6, AttributeModifier.Operation.MULTIPLY_BASE));
-            m.setHealth(m.getMaxHealth());
-        }
-        var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
-        if (dmg != null && dmg.getModifier(DAMAGE) == null) dmg.addPermanentModifier(new AttributeModifier(DAMAGE, "helvar_banner", 0.25, AttributeModifier.Operation.MULTIPLY_BASE));
+        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 3.0 : 1.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? 0.9 : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? 0.18 : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, FOLLOW, Attributes.FOLLOW_RANGE, 40, AttributeModifier.Operation.ADDITION);
+        boost(m, KB, Attributes.KNOCKBACK_RESISTANCE, amp > 0 ? 0.9 : 0.5, AttributeModifier.Operation.ADDITION);
+        if (amp > 0) boost(m, ARMOR2, Attributes.ARMOR, 10, AttributeModifier.Operation.ADDITION);
+        m.setHealth(m.getMaxHealth());
+        com.groid.cinematics.lore.helvar.army.SoulBlows.mark(m);
+        m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, 0.05F);
+        m.getPersistentData().putFloat("GroidBrandHp", amp > 0 ? 4F : 2F);
         BEARERS.add(m);
+    }
+
+    private static void boost(Mob m, UUID id, net.minecraft.world.entity.ai.attributes.Attribute a, double amount, AttributeModifier.Operation op) {
+        var inst = m.getAttribute(a);
+        if (inst != null && inst.getModifier(id) == null) inst.addPermanentModifier(new AttributeModifier(id, "helvar_banner", amount, op));
     }
 
     public static final String TEAM_BEARER = "groid_banner", TEAM_ENVOY = "groid_kept";

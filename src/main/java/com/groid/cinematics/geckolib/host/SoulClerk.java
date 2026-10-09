@@ -81,8 +81,7 @@ public class SoulClerk extends KeptMob {
         if (tickCount < stealAt) return;
         stealAt = -1;
         dropThread();
-        float take = Math.max(5F, p.getMaxHealth() * 0.15F);
-        p.hurt(damageSources().indirectMagic(this, this), take);
+        com.groid.cinematics.lore.helvar.army.SoulBlows.drink(this, p, 0.15F, true);
         heal(getMaxHealth() * 0.08F);
         for (Mob m : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(18), m -> m != this && m.isAlive() && isAlliedTo(m)))
             m.heal(m.getMaxHealth() * 0.08F);
@@ -104,7 +103,7 @@ public class SoulClerk extends KeptMob {
         d.putString(ENTRY_BY, getStringUUID());
         if (n >= SENTENCE) {
             d.putInt(ENTRIES, 0);
-            p.hurt(damageSources().indirectMagic(this, this), p.getMaxHealth() * 0.33F);
+            com.groid.cinematics.lore.helvar.army.SoulBlows.drink(this, p, 0.33F, true);
             p.addEffect(new MobEffectInstance(MobEffects.WITHER, 140, 2));
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
             sound(SoundEvents.WITHER_SPAWN, 1F, 1.6F);
