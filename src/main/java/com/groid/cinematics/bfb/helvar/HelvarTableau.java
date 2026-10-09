@@ -41,7 +41,7 @@ public final class HelvarTableau {
     /** The dressed ground reaches this far from the throne. */
     private static final int REACH = 62;
     /** The hall that closes the field in, in the scene's frame: out from the throne ({@code fw}) and across ({@code rt}, half width), wall height at the sides and at the middle of the vault. */
-    private static final int HALL_BACK = -17, HALL_FRONT = 52, HALL_HALF = 22, WALL_H = 18, VAULT_H = 6;
+    private static final int HALL_BACK = -17, HALL_FRONT = 52, HALL_HALF = 16, WALL_H = 18, VAULT_H = 6;
     /** Pillars (and, between them, windows and banners) down each side wall: this far apart, the first this far from the back wall. */
     private static final double BAY = 9, BAY0 = HALL_BACK + 6;
     /** A stand-in host id for units made here (none of them is a live host's, so they are not tracked by the real one). */
@@ -129,7 +129,6 @@ public final class HelvarTableau {
         }
         muster(st);
         hall(st, g0);                                        // last: it would hide the ground from the heightmap
-        lava(st, g0);
         Vec3 at = st.a;
         float yaw = yawOf(front);
         ActiveScene scene = SceneManager.start(level, HelvarBeats.TABLEAU, at, yaw, HelvarBeats.TABLEAU_HOLD, (s, t) -> {
@@ -172,23 +171,23 @@ public final class HelvarTableau {
 
     // ------------------------------------------------------------------ the ground
 
-    /** Nether ground in patches (a patch is a few blocks across): netherrack, blackstone, basalt and soul soil, a little magma. */
+    /** The floor of his hall, as the arena's is: patches of blackstone, polished brick and deepslate tile. */
     private static BlockState pick(int x, int z, RandomSource rnd) {
-        int cell = Math.floorDiv(x, 5) * 73856093 ^ Math.floorDiv(z, 5) * 19349663;
+        int cell = Math.floorDiv(x, 4) * 73856093 ^ Math.floorDiv(z, 4) * 19349663;
         int n = Math.floorMod(cell * 0x9E3779B1 >>> 7, 100);
         if (rnd.nextInt(4) == 0) n = rnd.nextInt(100);             // a little noise inside each patch
-        if (n < 40) return Blocks.NETHERRACK.defaultBlockState();
-        if (n < 62) return Blocks.BLACKSTONE.defaultBlockState();
-        if (n < 78) return Blocks.SOUL_SOIL.defaultBlockState();
-        if (n < 94) return Blocks.BASALT.defaultBlockState();
-        return Blocks.NETHERRACK.defaultBlockState();
+        if (n < 35) return Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+        if (n < 60) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (n < 80) return Blocks.BLACKSTONE.defaultBlockState();
+        if (n < 90) return Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+        return Blocks.CRACKED_DEEPSLATE_TILES.defaultBlockState();
     }
 
     private static void set(ServerLevel level, int x, int y, int z, BlockState s) {
         level.setBlock(new BlockPos(x, y, z), s, Block.UPDATE_CLIENTS);
     }
 
-    /** The floor of the cavern: Nether ground, a few soul fires, and soul lanterns lining the way to the throne. */
+    /** The floor of the hall, with the aisle to the throne down its middle. */
     private static void dress(Set st, int g0) {
         ServerLevel level = st.level;
         RandomSource rnd = RandomSource.create(20261009L);
@@ -198,36 +197,10 @@ public final class HelvarTableau {
                 if (dx * dx + dz * dz > REACH * REACH) continue;
                 int x = cx + dx, z = cz + dz;
                 if (!level.hasChunkAt(new BlockPos(x, g0, z))) continue;
+                double fw = dx * st.f.x + dz * st.f.z, rt = dx * st.r.x + dz * st.r.z;
                 int y = top(level, x, z) - 1;
-                BlockState ground = pick(x, z, rnd);
-                set(level, x, y, z, ground);
-                if (ground.is(Blocks.SOUL_SOIL) && rnd.nextInt(160) == 0) set(level, x, y + 1, z, Blocks.SOUL_FIRE.defaultBlockState());
-            }
-        }
-        for (double fw = 8; fw <= 52; fw += 11) {
-            for (int side : new int[]{-1, 1}) {
-                Vec3 p = st.w(fw, side * 14.5);
-                int px = Mth.floor(p.x), pz = Mth.floor(p.z);
-                if (!level.hasChunkAt(new BlockPos(px, g0, pz))) continue;
-                int base = top(level, px, pz);
-                for (int y = 0; y < 3; y++) set(level, px, base + y, pz, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-                set(level, px, base + 3, pz, Blocks.SOUL_LANTERN.defaultBlockState());
-            }
-        }
-    }
-
-    /** A few real pools of lava in the corners of the hall, the only red in the dark. */
-    private static void lava(Set st, int g0) {
-        double[][] pools = {{-11, -18}, {-11, 18}, {47, -18}, {47, 18}};
-        for (double[] p : pools) {
-            Vec3 c = st.w(p[0], p[1]);
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                if (dx * dx + dz * dz > 10) continue;
-                int x = Mth.floor(c.x) + dx, z = Mth.floor(c.z) + dz;
-                if (!st.level.hasChunkAt(new BlockPos(x, g0, z))) continue;
-                int y = top(st.level, x, z) - 1;
-                set(st.level, x, y - 1, z, Blocks.BLACKSTONE.defaultBlockState());
-                set(st.level, x, y, z, Blocks.LAVA.defaultBlockState());
+                boolean aisle = Math.abs(rt) < 3 && fw > 12;
+                set(level, x, y, z, aisle ? Blocks.DARK_PRISMARINE.defaultBlockState() : pick(x, z, rnd));
             }
         }
     }
@@ -250,18 +223,16 @@ public final class HelvarTableau {
                 boolean wall = ar > HALL_HALF || fw < HALL_BACK || fw > HALL_FRONT;
                 double bay = fw >= BAY0 && fw <= HALL_FRONT - 4 ? ((fw - BAY0) % BAY + BAY) % BAY : -1;
                 boolean rib = !wall && bay >= 0 && bay < 1.5;                    // the arch over each pillar
-                boolean window = ar > HALL_HALF && ar <= HALL_HALF + 3 && bay >= 3 && bay <= 6;
+                boolean sideWall = ar > HALL_HALF && ar <= HALL_HALF + 3;
                 int lo = wall ? Math.min(top(level, x, z), g0) - 1 : roof - (rib ? 2 : 0);
                 for (int y = lo; y <= roof + 1; y++) {
-                    BlockState b;
-                    if (window && y >= g0 + 4 && y <= g0 + 12) {
-                        b = ar <= HALL_HALF + 1 ? Blocks.BLUE_STAINED_GLASS.defaultBlockState() : Blocks.SEA_LANTERN.defaultBlockState();
-                    } else if (wall) {
-                        b = (rnd.nextInt(6) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
-                    } else if (rib) {
-                        b = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
-                    } else {
-                        b = (rnd.nextInt(5) == 0 ? Blocks.CRACKED_NETHER_BRICKS : Blocks.NETHER_BRICKS).defaultBlockState();
+                    BlockState b = null;
+                    if (sideWall && bay >= 0) b = window(g0, y, ar, bay);
+                    if (b == null) {
+                        if (wall && y >= roof - 1) b = Blocks.WARPED_PLANKS.defaultBlockState();           // the cornice
+                        else if (wall) b = (rnd.nextInt(5) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : rnd.nextInt(3) == 0 ? Blocks.DEEPSLATE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
+                        else if (rib) b = Blocks.WARPED_PLANKS.defaultBlockState();
+                        else b = (rnd.nextInt(5) == 0 ? Blocks.CRACKED_DEEPSLATE_BRICKS : Blocks.DEEPSLATE_BRICKS).defaultBlockState();
                     }
                     set(level, x, y, z, b);
                 }
@@ -275,18 +246,37 @@ public final class HelvarTableau {
                     int x = Mth.floor(c.x) + dx, z = Mth.floor(c.z) + dz;
                     int ceil = g0 + WALL_H + 2;
                     for (int y = top(level, x, z); y < ceil; y++) {
-                        set(level, x, y, z, y % 6 == 5 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+                        set(level, x, y, z, y % 6 == 5 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
                     }
                 }
+                // a brazier of soul fire on a ledge on the pillar's inner face
+                Vec3 br = st.w(fw, side * (HALL_HALF - 3.2));
+                int bx = Mth.floor(br.x), bz = Mth.floor(br.z);
+                set(level, bx, g0 + 5, bz, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                set(level, bx, g0 + 6, bz, Blocks.SOUL_FIRE.defaultBlockState());
             }
         }
+    }
+
+    /**
+     * A tall pointed window in the wall between two pillars ({@code bay} is how far along the bay): a lattice of teal and blue glass behind a
+     * stone mullion, backed by tinted glass so nothing shows through and no light comes in. Null where the wall is solid.
+     */
+    private static BlockState window(int g0, int y, double ar, double bay) {
+        int k = y - (g0 + 5);
+        if (k < 0 || k > 11) return null;
+        double hw = k <= 8 ? 1.7 : k == 9 ? 1.0 : 0.5;
+        if (Math.abs(bay - 4.5) > hw) return null;
+        if (ar > HALL_HALF + 1) return Blocks.TINTED_GLASS.defaultBlockState();
+        if (Math.abs(bay - 4.5) < 0.5 || k % 4 == 3) return Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+        return (((int) Math.floor(bay) + k) & 1) == 0 ? Blocks.CYAN_STAINED_GLASS.defaultBlockState() : Blocks.BLUE_STAINED_GLASS.defaultBlockState();
     }
 
     /** His dais: three tiers of black stone, the throne's own rise (the scene draws the throne on it). */
     private static void dais(Set st, int g0) {
         ServerLevel level = st.level;
         int cx = Mth.floor(st.a.x), cz = Mth.floor(st.a.z);
-        int[] radius = {14, 11, 8};
+        int[] radius = {12, 10, 8};
         for (int tier = 0; tier < 3; tier++) {
             int r = radius[tier];
             for (int dx = -r; dx <= r; dx++) {
@@ -304,7 +294,7 @@ public final class HelvarTableau {
         for (int i = 0; i < 28; i++) {
             double ang = i * Math.PI * 2 / 28;
             {
-                int fx = cx + (int) Math.round(Math.cos(ang) * 13), fz = cz + (int) Math.round(Math.sin(ang) * 13);
+                int fx = cx + (int) Math.round(Math.cos(ang) * 11), fz = cz + (int) Math.round(Math.sin(ang) * 11);
                 set(level, fx, g0, fz, Blocks.SOUL_SOIL.defaultBlockState());
                 set(level, fx, g0 + 1, fz, Blocks.SOUL_FIRE.defaultBlockState());
             }
@@ -374,7 +364,7 @@ public final class HelvarTableau {
         for (int k = 0; k < 11; k++) {
             double deg = -100 + k * 20;
             if (Math.abs(deg) < 14) deg += deg < 0 ? -12 : 12;
-            Vec3 p = ring(st, deg, 9.8);
+            Vec3 p = ring(st, deg, 8.6);
             p = new Vec3(p.x, top(st.level, p.x, p.z), p.z);
             spawn(st, k % 3 == 2 ? "revenant" : "charred", p, yawOf(flat(p.subtract(st.a))), true);
         }

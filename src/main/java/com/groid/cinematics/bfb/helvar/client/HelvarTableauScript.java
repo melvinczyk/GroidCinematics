@@ -15,7 +15,7 @@ import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEnti
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The War Tableau's client half ({@code /groidcine helvar tableau}): a castle throne hall in the Nether, in the dark. Helvar sits (his own seated
+ * The War Tableau's client half ({@code /groidcine helvar tableau}): his throne hall, in the dark. Helvar sits (his own seated
  * pose, head up, visor lit) on the throne the scene draws; cold light behind him, soul-light drifting over the field, a heavy fog the
  * colour of the dark. No camera: the player's own is kept, so a panorama (a cube of stills turned on the spot) can be taken from it.
  */
@@ -112,6 +112,6 @@ public final class HelvarTableauScript implements CineScript, HelvarStage.Acting
     @Override
     public @Nullable Fog fog(SceneCtx c, float partial) {
         // the dark closes in a long way off: the field is seen, the horizon is not
-        return new Fog(1, 70, 0.008F, 0.003F, 0.004F);
+        return new Fog(1, 70, 0.003F, 0.007F, 0.009F);
     }
 }
