@@ -34,6 +34,8 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.SanctumWatcher.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.Bearers.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreCommand.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.HostDirector.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.Abilities.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.RogueSummon.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);

@@ -36,11 +36,34 @@ public final class HelvarBannerRender {
 
     private HelvarBannerRender() {}
 
-    /** 0: none, 1: a bearer, 2: his envoy (the teams the server puts them in: effects are not sent to other clients, team members are). */
+    /**
+     * 0: none; 1: a bearer; 2: his envoy; 3: a cavalier's mount; 4: a withered beast; 5: a soul clerk; 6: a planted standard. These are the teams the server
+     * puts Helvar's own in: mob effects are not sent to other clients, a team's members are.
+     */
     public static int mark(LivingEntity e) {
         var t = e.getTeam();
         if (t == null) return 0;
-        return t.getName().equals("groid_kept") ? 2 : t.getName().equals("groid_banner") ? 1 : 0;
+        return switch (t.getName()) {
+            case "groid_banner" -> 1;
+            case "groid_kept" -> 2;
+            case "groid_cav" -> 3;
+            case "groid_beast" -> 4;
+            case "groid_clerk" -> 5;
+            case "groid_standard" -> 6;
+            default -> 0;
+        };
+    }
+
+    /** How large its banner is (0: none). */
+    private static float flagScale(int mark) {
+        return switch (mark) {
+            case 1 -> 1.1F;
+            case 2 -> 1.35F;
+            case 3 -> 0.9F;
+            case 4 -> 1.6F;
+            case 6 -> 2.6F;
+            default -> 0F;
+        };
     }
 
     /** Drawn with the world (not through the mob's own renderer, which is any other mod's business): every bearer in sight gets its standard. */
@@ -55,8 +78,11 @@ public final class HelvarBannerRender {
         for (var en : mc.level.entitiesForRendering()) {
             if (!(en instanceof LivingEntity le) || !le.isAlive()) continue;
             int fx = mark(le);
-            if (fx == 0 || le.distanceToSqr(cam) > 80 * 80) continue;
-            flag(e.getPoseStack(), buffers, cam, le, fx, pt);
+            if (fx == 0 || le.distanceToSqr(cam) > 110 * 110) continue;
+            if (flagScale(fx) > 0) {
+                flag(e.getPoseStack(), buffers, cam, le, fx, pt);
+                aura(e.getPoseStack(), buffers, cam, le, fx, pt);
+            }
             any = true;
         }
         if (any) {
@@ -68,14 +94,14 @@ public final class HelvarBannerRender {
     private static void flag(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, LivingEntity en, int fx, float pt) {
         float yaw = Mth.rotLerp(pt, en.yBodyRotO, en.yBodyRot), h = en.getBbHeight();
         double fx0 = -Math.sin(Math.toRadians(yaw)), fz0 = Math.cos(Math.toRadians(yaw));
-        float rogue = fx > 1 ? 1.25F : 1F;
+        float rogue = flagScale(fx);
         double x = Mth.lerp(pt, en.xOld, en.getX()), y = Mth.lerp(pt, en.yOld, en.getY()), z = Mth.lerp(pt, en.zOld, en.getZ());
         ps.pushPose();
         ps.translate(x - cam.x - fx0 * 0.34 * rogue, y - cam.y, z - cam.z - fz0 * 0.34 * rogue);
         ps.mulPose(Axis.YP.rotationDegrees(180F - yaw));
         float time = (en.tickCount + pt) + en.getId() * 7;
         // it unfurls: a bearer's on its first breaths, an envoy's when it has stood up out of the ground
-        float u = fx > 1 ? HelvarFx.smooth(HelvarFx.ramp(en.tickCount + pt, 125, 165)) : HelvarFx.smooth(HelvarFx.ramp(en.tickCount + pt, 0, 30));
+        float u = fx == 2 ? HelvarFx.smooth(HelvarFx.ramp(en.tickCount + pt, 125, 165)) : HelvarFx.smooth(HelvarFx.ramp(en.tickCount + pt, 0, 30));
         float poleTop = h + (0.4F + 1.55F * u) * rogue, bar = h + (0.5F + 1.05F * u) * rogue, cw = 1.15F * rogue * u, ch = 2.0F * rogue * u;
         int light = LevelRenderer.getLightColor(en.level(), BlockPos.containing(en.getX(), en.getY() + h * 0.7, en.getZ()));
         VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(CLOTH));
@@ -87,6 +113,32 @@ public final class HelvarBannerRender {
         if (u > 0.02F) cloth(buffers.getBuffer(RenderType.eyes(GLOW)), ps, 0xF000F0, cw, bar - 0.04F, ch, time);
         buffers.endBatch(RenderType.eyes(GLOW));
         ps.popPose();
+    }
+
+    /**
+     * What makes them look sent: a seal turning on the ground under them, soul-lights wheeling round the body, and (for the heavy ones) a
+     * second, slower ring. Only the closer ones are drawn.
+     */
+    private static void aura(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, LivingEntity en, int fx, float pt) {
+        if (en.distanceToSqr(cam) > 48 * 48) return;
+        double x = Mth.lerp(pt, en.xOld, en.getX()), y = Mth.lerp(pt, en.yOld, en.getY()), z = Mth.lerp(pt, en.zOld, en.getZ());
+        float t = en.tickCount + pt, w = Math.max(1.0F, en.getBbWidth()) * (fx == 6 ? 2.2F : fx == 4 ? 1.6F : 1F);
+        Vec3 c = new Vec3(x, y + 0.08, z);
+        var g = buffers.getBuffer(com.groid.cinematics.client.fx.CineRenderTypes.glow());
+        int core = com.groid.cinematics.client.fx.Draw.argb(0.55F, 0.3F, 0.85F, 1F), edge = com.groid.cinematics.client.fx.Draw.argb(0, 0.1F, 0.4F, 1F);
+        com.groid.cinematics.client.fx.Draw.ring(g, ps, cam, c, w * 1.15, w * 1.3, 40, core, edge);
+        // runes: short bars turning round the ring
+        for (int i = 0; i < 8; i++) {
+            double a0 = t * 0.03 + i * Math.PI / 4;
+            Vec3 p0 = c.add(Math.cos(a0) * w * 1.45, 0, Math.sin(a0) * w * 1.45), p1 = c.add(Math.cos(a0 + 0.2) * w * 1.45, 0, Math.sin(a0 + 0.2) * w * 1.45);
+            com.groid.cinematics.client.fx.Draw.strip(g, ps, cam, p0, p1, 0.12, core, edge);
+        }
+        for (int i = 0; i < 3; i++) {
+            double a0 = -t * 0.07 + i * Math.PI * 2 / 3, h = en.getBbHeight() * (0.35 + 0.25 * Math.sin(t * 0.05 + i));
+            HelvarFx.light(ps, buffers, cam, new Vec3(x + Math.cos(a0) * w * 0.95, y + h, z + Math.sin(a0) * w * 0.95), 0.34F,
+                    com.groid.cinematics.client.fx.Draw.argb(0.8F, 0.3F, 0.9F, 1F), HelvarFx.GLOW, t * 0.1F);
+        }
+        buffers.endBatch();
     }
 
     /** The banner as a grid that streams: every row lags the one above, and the foot flutters most. */
@@ -139,7 +191,7 @@ public final class HelvarBannerRender {
             if (!(en instanceof LivingEntity le) || !le.isAlive()) continue;
             int fx = mark(le);
             if (fx == 0 || le.distanceToSqr(mc.player) > 48 * 48) continue;
-            float rogue = fx > 1 ? 1.25F : 1F, k = 1F;
+            float rogue = flagScale(fx), k = 1F;
             double yaw = Math.toRadians(le.yBodyRot), bx = le.getX() + Math.sin(yaw) * 0.34 * k, bz = le.getZ() - Math.cos(yaw) * 0.34 * k;
             mc.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, bx, le.getY() + (le.getBbHeight() + 2.15F * rogue) * k, bz, 0, 0.03, 0);
             var r = le.getRandom();

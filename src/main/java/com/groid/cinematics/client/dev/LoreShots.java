@@ -88,6 +88,69 @@ final class LoreShots {
         shot("lore_rogue_9_written.png", null, 0);
     }
 
+    /** Autoshot {@code host}: the army on the horizon and on you, each of its three new mobs at work, and a planted camp falling. */
+    static void hostPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 13000", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(40);
+        // the host sighted: a column on the horizon, coming
+        cmd("groidlore host spawn");
+        AutoShot.wait(40);
+        shot("host_1_horizon.png", null, 0);
+        AutoShot.wait(220);
+        shot("host_2_marching.png", null, 0);
+        AutoShot.wait(260);
+        shot("host_3_closing.png", null, 0);
+        AutoShot.wait(200);
+        shot("host_4_upon.png", null, 0);
+        AutoShot.wait(120);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(30);
+        // the cavalier: its windup, the arc, the cut
+        cmd("groidlore host unit cav");
+        AutoShot.wait(36);
+        shot("host_5_cavalier.png", null, 0);
+        AutoShot.wait(14);
+        shot("host_5_cavalier_arc.png", null, 0);
+        AutoShot.wait(10);
+        shot("host_5_cavalier_cut.png", null, 0);
+        AutoShot.wait(60);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        // the beast and the clerk
+        cmd("groidlore host unit beast");
+        AutoShot.wait(30);
+        shot("host_6_beast.png", null, 0);
+        AutoShot.wait(40);
+        shot("host_6_beast_roar.png", null, 0);
+        AutoShot.wait(60);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("groidlore host unit clerk");
+        AutoShot.wait(60);
+        shot("host_7_clerk.png", null, 0);
+        AutoShot.wait(50);
+        shot("host_7_clerk_steal.png", null, 0);
+        AutoShot.wait(40);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(30);
+        // the camp: planted, then the Standard falls
+        cmd("groidlore host camp");
+        AutoShot.wait(30);
+        shot("host_8_camp_planted.png", null, 0);
+        cmd("tp @s 0.5 -58 -2.5 0 25");
+        AutoShot.wait(30);
+        shot("host_8_camp_high.png", null, 0);
+        cmd("tp @s 0.5 -60 0.5 0 5", "effect give @s minecraft:strength 100 30 true");
+        AutoShot.wait(10);
+        cmd("kill @e[type=minecraft:wither_skeleton,limit=1]", "kill @e[type=block_factorys_bosses:soul_knight_wither_skeleton,limit=1]");
+        AutoShot.wait(30);
+        shot("host_9_camp_falls.png", null, 0);
+        AutoShot.wait(80);
+        shot("host_9_camp_released.png", null, 0);
+    }
+
     private static void cmd(String... cmds) {
         AutoShot.step((mc, p) -> {
             for (String c : cmds) AutoShot.cmd(p, c);

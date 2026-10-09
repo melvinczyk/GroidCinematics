@@ -145,7 +145,7 @@ public final class Bearers {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m)) return;
         if (isBearer(m)) {
             BEARERS.add(m);
-            join(m, m.getPersistentData().getBoolean(RogueSummon.TAG) ? 1 : 0);
+            if (m.getTeam() == null) join(m, m.getPersistentData().getBoolean(RogueSummon.TAG) ? 1 : 0);
         }
         if (m.getPersistentData().contains(KEPT_UNTIL)) KEPT_SET.add(m);
     }
@@ -160,7 +160,7 @@ public final class Bearers {
             if (p == null || p.isSpectator() || !p.isAlive()) continue;
             empower(level, m);
             long now = level.getGameTime();
-            if (now >= m.getPersistentData().getLong("GroidNextRaise") && m.distanceToSqr(p) < 28 * 28) {
+            if (!m.getPersistentData().getBoolean("GroidNoEscort") && now >= m.getPersistentData().getLong("GroidNextRaise") && m.distanceToSqr(p) < 28 * 28) {
                 if (raiseKept(level, m, p)) m.getPersistentData().putLong("GroidNextRaise", now + 20 * (18 + m.getRandom().nextInt(10)));
             }
             String me = m.getUUID().toString();

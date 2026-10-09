@@ -11,6 +11,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
     public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
@@ -40,6 +41,8 @@ public final class CineConfig {
                 .defineInRange("helvarBannerChance", 0.04, 0.0, 1.0);
         ROGUE_CHANCE = b.comment("Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).")
                 .defineInRange("helvarRogueChance", 0.0004, 0.0, 1.0);
+        HOST_CHANCE = b.comment("Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.")
+                .defineInRange("helvarHostChance", 0.0003, 0.0, 1.0);
         HELVAR_FACE = b.comment("His face may flash on screen for a moment when he speaks (off: never).").define("helvarFace", true);
         b.pop();
         b.push("cataclysm");

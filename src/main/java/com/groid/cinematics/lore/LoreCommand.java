@@ -85,6 +85,49 @@ public final class LoreCommand {
                 return 1;
             })));
         }
+        // Helvar's host: the whole army ahead of you at once, a camp planted where you look, or one of its units
+        root.then(Commands.literal("host").then(Commands.literal("spawn").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var h = com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
+            return 1;
+        })).then(Commands.literal("warn").executes(c -> {
+            com.groid.cinematics.lore.helvar.army.HostDirector.begin(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException());
+            return 1;
+        })));
+        for (String kind : new String[]{"knight", "archer", "cav", "beast", "clerk", "standard", "bearer"}) {
+            root.then(Commands.literal("host").then(Commands.literal("unit").then(Commands.literal(kind).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                var level = p.serverLevel();
+                var look = p.getLookAngle();
+                var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        net.minecraft.core.BlockPos.containing(p.getX() + look.x * 9, 0, p.getZ() + look.z * 9));
+                var id = java.util.UUID.randomUUID();
+                net.minecraft.world.entity.Mob m = switch (kind) {
+                    case "knight" -> com.groid.cinematics.lore.helvar.army.Units.knight(level, at, id);
+                    case "archer" -> com.groid.cinematics.lore.helvar.army.Units.soulSkeleton(level, at, id);
+                    case "beast" -> com.groid.cinematics.lore.helvar.army.Units.beast(level, at, id);
+                    case "clerk" -> com.groid.cinematics.lore.helvar.army.Units.clerk(level, at, id);
+                    case "standard" -> com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, id);
+                    case "bearer" -> com.groid.cinematics.lore.helvar.army.Units.bearer(level, at, id);
+                    default -> null;
+                };
+                if (kind.equals("cav")) com.groid.cinematics.lore.helvar.army.Units.cavalier(level, at, id);
+                else if (m != null) level.addFreshEntity(m);
+                return 1;
+            }))));
+        }
+        root.then(Commands.literal("host").then(Commands.literal("camp").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var level = p.serverLevel();
+            var look = p.getLookAngle();
+            var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    net.minecraft.core.BlockPos.containing(p.getX() + look.x * 14, 0, p.getZ() + look.z * 14));
+            var m = com.groid.cinematics.lore.helvar.army.Units.standardBearer(level, at, java.util.UUID.randomUUID());
+            if (m == null) return 0;
+            level.addFreshEntity(m);
+            com.groid.cinematics.lore.helvar.army.Camps.plant(level, m);
+            return 1;
+        })));
         e.getDispatcher().register(root);
     }
 

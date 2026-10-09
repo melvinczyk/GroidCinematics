@@ -16,8 +16,18 @@ Where each in-world lore system lives. Text is data; canon is `GROID_LORE_BIBLE.
 | Ledger animation when a bearer / rogue falls | `client/LedgerClient` | formats in the class |
 | Rogue summon (spectral kept rises; pays scrolls + focuses) | `lore/helvar/RogueSummon` | |
 
-Config (`groidcinematics-common.toml`): `helvarWatches`, `helvarFace`, `helvarBannerChance`, `helvarRogueChance`.
-Test: `/groidlore face|ledger|banner|rogue|say <start|mid|win|fail|rise>`; `./gradlew runClient -Pautoshot=lore` films them.
+| **Helvar's host** (the army: marches on one player, plants a camp) | `lore/helvar/army/HostDirector`, `Camps`, `Units`, `Abilities` | |
+| Cavalier (Wither Knight on a fast skeleton horse, telegraphed deadly slash), Withered Beast (ravager, wither roar), Soul Clerk (evoker, soul-drain, floating ledger) | `army/Abilities`, `client/HelvarLayers` (dark tint), `client/ClerkFx`, `client/HelvarScale` | marks are scoreboard teams `groid_*` |
+
+**The host.** Eligible: a player on the Overworld surface who has summoned the Wither (advancement `nether/summon_wither`), at most one an hour
+(`helvarHostChance` per second; 0 turns it off). A war-horn and 40 s later the column is on the horizon, 108 blocks off; it knows where that player is and
+marches on them in waypoints. Its Standard-Bearer decides it: kill him and the host breaks (the rest puff away, and he pays 2 scrolls, 3 focuses, XP). If he is
+alive four minutes into the fight, or the player runs 150 s, he **plants the Standard**: the ground becomes blackstone, a garrison holds it, and every 3 min
+(only with someone near, never more than 9) a patrol goes out. The land is released only when the Standard (the same Wither Knight, now immobile) dies. A host
+whose player leaves, or that outlives a restart, vanishes; camps persist (SavedData `groid_helvar_camps`, which also remembers the ground to give back).
+
+Config (`groidcinematics-common.toml`): `helvarWatches`, `helvarFace`, `helvarBannerChance`, `helvarRogueChance`, `helvarHostChance`.
+Test: `/groidlore face|ledger|banner|rogue|candle <place|lit|done|lost>|host <spawn|warn|camp|unit <knight|archer|cav|beast|clerk|standard|bearer>>|say <start|mid|win|fail|rise>`; `./gradlew runClient -Pautoshot=lore` / `-Pautoshot=host` film them.
 
 Canon decided 2026-10-09: the Deep is the Leviathan's reach; Maledictus traded his prison to Helvar (to store the undead) for
 immortality, was betrayed and sealed in it (see bible §6.2).

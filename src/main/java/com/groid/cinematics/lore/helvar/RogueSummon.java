@@ -128,8 +128,6 @@ public final class RogueSummon {
             m.setPersistenceRequired();
             Bearers.raise(m, 1);                           // his banner, his armour where it fits: he sent it
             m.setCustomName(net.minecraft.network.chat.Component.literal("Envoy of Helvar").withStyle(ChatFormatting.AQUA));
-            m.setCustomNameVisible(true);
-            m.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
             level.addFreshEntity(m);
             RISING.add(new Rise(m, top, p.getUUID()));
             last = m;
@@ -188,6 +186,9 @@ public final class RogueSummon {
             if (r.t >= RISE_TICKS) {
                 m.setNoAi(false);
                 m.setInvulnerable(false);
+                // only now is it outlined and named: until it stands, it is the ground's
+                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
+                m.setCustomNameVisible(true);
                 m.setPos(x, r.ground, z);
                 Player p = level.getPlayerByUUID(r.target);
                 if (p != null && p.isAlive()) m.setTarget(p);
@@ -224,14 +225,18 @@ public final class RogueSummon {
     public static void loot(LivingDropsEvent e) {
         var m = e.getEntity();
         if (!m.getPersistentData().getBoolean(TAG) || !(m.level() instanceof ServerLevel level) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
-        List<ItemStack> rewards = new ArrayList<>();
-        add(rewards, MINIBOSS_SCROLLS[level.random.nextInt(MINIBOSS_SCROLLS.length)] + "_summoner_scroll");
-        int a = level.random.nextInt(FOCUSES.length), b;
-        do b = level.random.nextInt(FOCUSES.length); while (b == a);
-        add(rewards, FOCUSES[a] + "_focus");
-        add(rewards, FOCUSES[b] + "_focus");
-        if (level.random.nextFloat() < 0.35F) add(rewards, "enhancement_scroll");
+        List<ItemStack> rewards = bounty(level.random, 1, 2, 0.35F);
         for (ItemStack s : rewards) e.getDrops().add(new ItemEntity(level, m.getX(), m.getY() + 0.5, m.getZ(), s));
+    }
+
+    /** Summoner Scrolls' own prizes: {@code scrolls} random miniboss scrolls, {@code focuses} different focuses, and maybe an enhancement scroll. */
+    public static List<ItemStack> bounty(net.minecraft.util.RandomSource r, int scrolls, int focuses, float enhancement) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int i = 0; i < scrolls; i++) add(out, MINIBOSS_SCROLLS[r.nextInt(MINIBOSS_SCROLLS.length)] + "_summoner_scroll");
+        List<String> pool = new ArrayList<>(List.of(FOCUSES));
+        for (int i = 0; i < focuses && !pool.isEmpty(); i++) add(out, pool.remove(r.nextInt(pool.size())) + "_focus");
+        if (r.nextFloat() < enhancement) add(out, "enhancement_scroll");
+        return out;
     }
 
     private static void add(List<ItemStack> out, String path) {
