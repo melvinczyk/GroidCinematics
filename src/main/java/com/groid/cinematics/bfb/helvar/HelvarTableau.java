@@ -39,7 +39,9 @@ public final class HelvarTableau {
     /** How far the throne is from whoever runs it (blocks). */
     private static final double DIST = 30;
     /** The dressed ground reaches this far from the throne. */
-    private static final int REACH = 105;
+    private static final int REACH = 70;
+    /** The cavern that closes the field in: radius and height (blocks) of the netherrack dome round the throne. */
+    private static final int CAVE_R = 64, CAVE_H = 30;
     /** A stand-in host id for units made here (none of them is a live host's, so they are not tracked by the real one). */
     private static final UUID HOST = new UUID(0x7461626C6561L, 1);
 
@@ -124,6 +126,7 @@ public final class HelvarTableau {
             return 0;
         }
         muster(st);
+        cavern(st, g0);                                      // last: it would hide the ground from the heightmap
         Vec3 at = st.a;
         float yaw = yawOf(front);
         ActiveScene scene = SceneManager.start(level, HelvarBeats.TABLEAU, at, yaw, HelvarBeats.TABLEAU_HOLD, (s, t) -> {
@@ -166,26 +169,24 @@ public final class HelvarTableau {
 
     // ------------------------------------------------------------------ the ground
 
-    /** Burnt ground in patches (a patch is a few blocks across), mostly black, ash and soul soil; red only in scraps. */
+    /** Nether ground in patches (a patch is a few blocks across): netherrack, blackstone, basalt and soul soil, a little magma. */
     private static BlockState pick(int x, int z, RandomSource rnd) {
         int cell = Math.floorDiv(x, 5) * 73856093 ^ Math.floorDiv(z, 5) * 19349663;
         int n = Math.floorMod(cell * 0x9E3779B1 >>> 7, 100);
         if (rnd.nextInt(4) == 0) n = rnd.nextInt(100);             // a little noise inside each patch
-        if (n < 30) return Blocks.SOUL_SOIL.defaultBlockState();
-        if (n < 55) return Blocks.BLACKSTONE.defaultBlockState();
-        if (n < 70) return Blocks.DEEPSLATE.defaultBlockState();
-        if (n < 80) return Blocks.COARSE_DIRT.defaultBlockState();
-        if (n < 88) return Blocks.SMOOTH_BASALT.defaultBlockState();
-        if (n < 94) return Blocks.GRAVEL.defaultBlockState();
-        if (n < 98) return Blocks.COBBLED_DEEPSLATE.defaultBlockState();
-        return Blocks.BLACKSTONE.defaultBlockState();
+        if (n < 40) return Blocks.NETHERRACK.defaultBlockState();
+        if (n < 62) return Blocks.BLACKSTONE.defaultBlockState();
+        if (n < 78) return Blocks.SOUL_SOIL.defaultBlockState();
+        if (n < 90) return Blocks.BASALT.defaultBlockState();
+        if (n < 94) return Blocks.MAGMA_BLOCK.defaultBlockState();
+        return Blocks.NETHERRACK.defaultBlockState();
     }
 
     private static void set(ServerLevel level, int x, int y, int z, BlockState s) {
         level.setBlock(new BlockPos(x, y, z), s, Block.UPDATE_CLIENTS);
     }
 
-    /** The land round the throne burnt black: scorched soil, soul fire, bones, broken pillars and braziers. */
+    /** The floor of the cavern: Nether ground, a few soul fires, and soul lanterns lining the way to the throne. */
     private static void dress(Set st, int g0) {
         ServerLevel level = st.level;
         RandomSource rnd = RandomSource.create(20261009L);
@@ -198,34 +199,8 @@ public final class HelvarTableau {
                 int y = top(level, x, z) - 1;
                 BlockState ground = pick(x, z, rnd);
                 set(level, x, y, z, ground);
-                // the soul-light that lights it: soul fire on soul soil, plain fire on netherrack, and what the dead left
-                if (ground.is(Blocks.SOUL_SOIL) && rnd.nextInt(110) == 0) set(level, x, y + 1, z, Blocks.SOUL_FIRE.defaultBlockState());
-                else if (rnd.nextInt(260) == 0) set(level, x, y + 1, z, Blocks.SKELETON_SKULL.defaultBlockState().setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, rnd.nextInt(16)));
-                else if (rnd.nextInt(180) == 0) set(level, x, y + 1, z, Blocks.DEAD_BUSH.defaultBlockState());
-                else if (rnd.nextInt(400) == 0) set(level, x, y + 1, z, Blocks.COBWEB.defaultBlockState());
-                else if (rnd.nextInt(300) == 0) {
-                    // a spent spear, planted
-                    int h = 2 + rnd.nextInt(3);
-                    for (int i = 1; i <= h; i++) set(level, x, y + i, z, Blocks.IRON_BARS.defaultBlockState());
-                }
+                if (ground.is(Blocks.SOUL_SOIL) && rnd.nextInt(160) == 0) set(level, x, y + 1, z, Blocks.SOUL_FIRE.defaultBlockState());
             }
-        }
-        // the broken pillars of what stood here, and braziers along the way to the throne
-        for (int i = 0; i < 26; i++) {
-            double ang = rnd.nextDouble() * Math.PI * 2, d = 24 + rnd.nextDouble() * 70;
-            int px = cx + (int) Math.round(Math.cos(ang) * d), pz = cz + (int) Math.round(Math.sin(ang) * d);
-            if (!level.hasChunkAt(new BlockPos(px, g0, pz))) continue;
-            if (Math.hypot(px - (cx - st.f.x * DIST), pz - (cz - st.f.z * DIST)) < 24) continue;      // none on the viewer
-            int base = top(level, px, pz);
-            int h = 4 + rnd.nextInt(13);
-            for (int dx = 0; dx < 2; dx++) for (int dz = 0; dz < 2; dz++) {
-                int hh = h - rnd.nextInt(4);
-                for (int y = 0; y < hh; y++) {
-                    BlockState s = y % 5 == 4 ? Blocks.CHISELED_DEEPSLATE.defaultBlockState() : (rnd.nextInt(5) == 0 ? Blocks.CRACKED_DEEPSLATE_BRICKS : Blocks.DEEPSLATE_BRICKS).defaultBlockState();
-                    set(level, px + dx, base + y, pz + dz, s);
-                }
-            }
-            if (rnd.nextBoolean()) set(level, px, base + h, pz, Blocks.SOUL_LANTERN.defaultBlockState());
         }
         for (double fw = 8; fw <= 52; fw += 5.5) {
             for (int side : new int[]{-1, 1}) {
@@ -237,6 +212,35 @@ public final class HelvarTableau {
                 set(level, px, base + 3, pz, Blocks.SOUL_LANTERN.defaultBlockState());
             }
         }
+    }
+
+    /** The cavern: a shell of netherrack and blackstone closing the whole field in, so there is no sky and no open ground, only the dark. */
+    private static void cavern(Set st, int g0) {
+        ServerLevel level = st.level;
+        RandomSource rnd = RandomSource.create(1009L);
+        int cx = Mth.floor(st.a.x), cz = Mth.floor(st.a.z);
+        int base = g0;
+        for (int dx = -CAVE_R - 2; dx <= CAVE_R + 2; dx++) {
+            for (int dz = -CAVE_R - 2; dz <= CAVE_R + 2; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d > CAVE_R + 2.5) continue;
+                int x = cx + dx, z = cz + dz;
+                if (!level.hasChunkAt(new BlockPos(x, g0, z))) continue;
+                int lo = ceil(base, d), inner = ceil(base, Math.max(0, d - 1));
+                int hi = Math.max(lo + 2, inner);
+                if (d > CAVE_R - 3) lo = Math.min(lo, top(level, x, z));       // the wall reaches down to the ground
+                for (int y = lo; y <= hi; y++) {
+                    int n = rnd.nextInt(10);
+                    set(level, x, y, z, (n < 5 ? Blocks.NETHERRACK : n < 8 ? Blocks.BLACKSTONE : Blocks.BASALT).defaultBlockState());
+                }
+            }
+        }
+    }
+
+    /** Height of the cavern's roof at {@code d} blocks from its middle (an ellipse; at the rim it comes down to the ground). */
+    private static int ceil(int base, double d) {
+        double u = d / CAVE_R;
+        return base + (int) Math.round(u >= 1 ? 0 : CAVE_H * Math.sqrt(1 - u * u));
     }
 
     /** His dais: three tiers of black stone, the throne's own rise (the scene draws the throne on it). */
@@ -368,14 +372,7 @@ public final class HelvarTableau {
             spawn(st, "beast", p, yawOf(flat(st.a.subtract(p))), true);
             spawn(st, "beast", q, yawOf(flat(st.a.subtract(q))), true);
         }
-        // the banners: between the ranks
-        for (double d : new double[]{20, 26, 32, 38, 44, 50}) {
-            for (double deg = -56; deg <= 56; deg += 16) {
-                if (Math.abs(Math.sin(Math.toRadians(deg)) * d) < 5.5) continue;
-                Vec3 p = at(st, deg + 5.5, d);
-                spawn(st, "banner", p, yawOf(flat(st.a.subtract(p)).add(down.scale(0.4))), true);
-            }
-        }
+        // the banners: a ring behind the dais
         for (int k = 0; k < 10; k++) {
             Vec3 p = ring(st, -125 + k * (250.0 / 9), 12.2);
             spawn(st, "banner", p, yawOf(flat(st.a.subtract(p)).scale(-1).add(down.scale(0.5))), true);
