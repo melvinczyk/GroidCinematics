@@ -1,1041 +1,220 @@
 {
-  "voice.azazel.blip": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/blip1",
-        "volume": 0.9
-      },
-      {
-        "name": "groidcinematics:voice/azazel/blip2",
-        "volume": 0.9
-      },
-      {
-        "name": "groidcinematics:voice/azazel/blip3",
-        "volume": 0.9
-      },
-      {
-        "name": "groidcinematics:voice/azazel/blip4",
-        "volume": 0.9
-      },
-      {
-        "name": "groidcinematics:voice/azazel/blip5",
-        "volume": 0.9
-      }
-    ]
-  },
-  "voice.azazel.builders": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/builders"
-      }
-    ]
-  },
-  "voice.azazel.dust": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/dust"
-      }
-    ]
-  },
-  "voice.azazel.give": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/give"
-      }
-    ]
-  },
-  "voice.azazel.keep": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/keep"
-      }
-    ]
-  },
-  "voice.azazel.kneel": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/kneel"
-      }
-    ]
-  },
-  "voice.azazel.knight": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/knight"
-      }
-    ]
-  },
-  "voice.azazel.knight2": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/knight2"
-      }
-    ]
-  },
-  "voice.azazel.mine": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/mine"
-      }
-    ]
-  },
-  "voice.azazel.no": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/no"
-      }
-    ]
-  },
-  "voice.azazel.not_kneel": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/not_kneel"
-      }
-    ]
-  },
-  "voice.azazel.phase1_a": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/phase1_a"
-      }
-    ]
-  },
-  "voice.azazel.phase1_b": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/phase1_b"
-      }
-    ]
-  },
-  "voice.azazel.phase2_a": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/phase2_a"
-      }
-    ]
-  },
-  "voice.azazel.phase2_b": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/phase2_b"
-      }
-    ]
-  },
-  "voice.azazel.root": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/root"
-      }
-    ]
-  },
-  "voice.azazel.root2": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/root2"
-      }
-    ]
-  },
-  "voice.azazel.tend": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/tend"
-      }
-    ]
-  },
-  "voice.azazel.took": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/took"
-      }
-    ]
-  },
-  "voice.azazel.took2": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/took2"
-      }
-    ]
-  },
-  "voice.azazel.work": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/azazel/work"
-      }
-    ]
-  },
-  "voice.hadean.end_fire": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_fire"
-      }
-    ]
-  },
-  "voice.hadean.end_gate": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_gate"
-      }
-    ]
-  },
-  "voice.hadean.end_weight": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/end_weight"
-      }
-    ]
-  },
-  "voice.hadean.wake_broke": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_broke"
-      }
-    ]
-  },
-  "voice.hadean.wake_candle": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_candle"
-      }
-    ]
-  },
-  "voice.hadean.wake_challenge": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_challenge"
-      }
-    ]
-  },
-  "voice.hadean.wake_clerk": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_clerk"
-      }
-    ]
-  },
-  "voice.hadean.wake_fire": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_fire"
-      }
-    ]
-  },
-  "voice.hadean.wake_fireout": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_fireout"
-      }
-    ]
-  },
-  "voice.hadean.wake_held": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_held"
-      }
-    ]
-  },
-  "voice.hadean.wake_hold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_hold"
-      }
-    ]
-  },
-  "voice.hadean.wake_kept": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_kept"
-      }
-    ]
-  },
-  "voice.hadean.wake_king": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_king"
-      }
-    ]
-  },
-  "voice.hadean.wake_nights": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_nights"
-      }
-    ]
-  },
-  "voice.hadean.wake_notout": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_notout"
-      }
-    ]
-  },
-  "voice.hadean.wake_oath": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_oath"
-      }
-    ]
-  },
-  "voice.hadean.wake_sanctum": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_sanctum"
-      }
-    ]
-  },
-  "voice.hadean.wake_siege": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_siege"
-      }
-    ]
-  },
-  "voice.hadean.wake_stranger": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/hadean/wake_stranger"
-      }
-    ]
-  },
-  "voice.harbinger.annihilate": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/harbinger/annihilate"
-      }
-    ]
-  },
-  "voice.harbinger.glitch": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/harbinger/glitch"
-      }
-    ]
-  },
-  "voice.harbinger.scan": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/harbinger/scan"
-      }
-    ]
-  },
-  "voice.harbinger.threat": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/harbinger/threat"
-      }
-    ]
-  },
-  "voice.helvar.another": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/another"
-      }
-    ]
-  },
-  "voice.helvar.az_rise": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/az_rise"
-      }
-    ]
-  },
-  "voice.helvar.azazel": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/azazel"
-      }
-    ]
-  },
-  "voice.helvar.broken": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/broken"
-      }
-    ]
-  },
-  "voice.helvar.champion": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/champion"
-      }
-    ]
-  },
-  "voice.helvar.charter": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/charter"
-      }
-    ]
-  },
-  "voice.helvar.concord": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/concord"
-      }
-    ]
-  },
-  "voice.helvar.door": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/door"
-      }
-    ]
-  },
-  "voice.helvar.door_hold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/door_hold"
-      }
-    ]
-  },
-  "voice.helvar.dust": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/dust"
-      }
-    ]
-  },
-  "voice.helvar.entered": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/entered"
-      }
-    ]
-  },
-  "voice.helvar.farmer": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/farmer"
-      }
-    ]
-  },
-  "voice.helvar.felt": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/felt"
-      }
-    ]
-  },
-  "voice.helvar.fireking": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/fireking"
-      }
-    ]
-  },
-  "voice.helvar.gardeners": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/gardeners"
-      }
-    ]
-  },
-  "voice.helvar.gift": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/gift"
-      }
-    ]
-  },
-  "voice.helvar.hold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/hold"
-      }
-    ]
-  },
-  "voice.helvar.holding": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/holding"
-      }
-    ]
-  },
-  "voice.helvar.iam": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/iam"
-      }
-    ]
-  },
-  "voice.helvar.ignis": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/ignis"
-      }
-    ]
-  },
-  "voice.helvar.kingdom": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/kingdom"
-      }
-    ]
-  },
-  "voice.helvar.ledger": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/ledger"
-      }
-    ]
-  },
-  "voice.helvar.master": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/master"
-      }
-    ]
-  },
-  "voice.helvar.nothing": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/nothing"
-      }
-    ]
-  },
-  "voice.helvar.notyet": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/notyet"
-      }
-    ]
-  },
-  "voice.helvar.orion": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/orion"
-      }
-    ]
-  },
-  "voice.helvar.quiet": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/quiet"
-      }
-    ]
-  },
-  "voice.helvar.read_aldren": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/read_aldren"
-      }
-    ]
-  },
-  "voice.helvar.read_ivo": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/read_ivo"
-      }
-    ]
-  },
-  "voice.helvar.read_orion": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/read_orion"
-      }
-    ]
-  },
-  "voice.helvar.read_river": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/read_river"
-      }
-    ]
-  },
-  "voice.helvar.rest": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/rest"
-      }
-    ]
-  },
-  "voice.helvar.scylla": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/scylla"
-      }
-    ]
-  },
-  "voice.helvar.seat": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/seat"
-      }
-    ]
-  },
-  "voice.helvar.souls": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/souls"
-      }
-    ]
-  },
-  "voice.helvar.stand": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/stand"
-      }
-    ]
-  },
-  "voice.helvar.teacher": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/teacher"
-      }
-    ]
-  },
-  "voice.helvar.there": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/there"
-      }
-    ]
-  },
-  "voice.helvar.throne": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/throne"
-      }
-    ]
-  },
-  "voice.helvar.ward_rise": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/ward_rise"
-      }
-    ]
-  },
-  "voice.helvar.warden": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/warden"
-      }
-    ]
-  },
-  "voice.helvar.you": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/helvar/you"
-      }
-    ]
-  },
-  "voice.ignis.berserk_burn": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/berserk_burn"
-      }
-    ]
-  },
-  "voice.ignis.berserk_cast": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/berserk_cast"
-      }
-    ]
-  },
-  "voice.ignis.berserk_enough": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/berserk_enough"
-      }
-    ]
-  },
-  "voice.ignis.death_quiet": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/death_quiet"
-      }
-    ]
-  },
-  "voice.ignis.death_thanks": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/death_thanks"
-      }
-    ]
-  },
-  "voice.ignis.intro_ashes": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_ashes"
-      }
-    ]
-  },
-  "voice.ignis.intro_burn": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_burn"
-      }
-    ]
-  },
-  "voice.ignis.intro_dark": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_dark"
-      }
-    ]
-  },
-  "voice.ignis.intro_domain": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_domain"
-      }
-    ]
-  },
-  "voice.ignis.intro_helvar": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_helvar"
-      }
-    ]
-  },
-  "voice.ignis.intro_king": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_king"
-      }
-    ]
-  },
-  "voice.ignis.intro_reclaim": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_reclaim"
-      }
-    ]
-  },
-  "voice.ignis.intro_rise": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_rise"
-      }
-    ]
-  },
-  "voice.ignis.intro_you": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/intro_you"
-      }
-    ]
-  },
-  "voice.ignis.soul_behold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/soul_behold"
-      }
-    ]
-  },
-  "voice.ignis.soul_dimmed": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/ignis/soul_dimmed"
-      }
-    ]
-  },
-  "voice.leviathan.end_return": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/end_return"
-      }
-    ]
-  },
-  "voice.leviathan.phase_take": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/phase_take"
-      }
-    ]
-  },
-  "voice.leviathan.wake_clerk": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/wake_clerk"
-      }
-    ]
-  },
-  "voice.leviathan.wake_kneel": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/wake_kneel"
-      }
-    ]
-  },
-  "voice.leviathan.wake_sea": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/wake_sea"
-      }
-    ]
-  },
-  "voice.leviathan.wake_seal": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/wake_seal"
-      }
-    ]
-  },
-  "voice.leviathan.wake_tides": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/leviathan/wake_tides"
-      }
-    ]
-  },
-  "voice.maledictus.mal_cold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_cold"
-      }
-    ]
-  },
-  "voice.maledictus.mal_come": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_come"
-      }
-    ]
-  },
-  "voice.maledictus.mal_dead": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_dead"
-      }
-    ]
-  },
-  "voice.maledictus.mal_debt": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_debt"
-      }
-    ]
-  },
-  "voice.maledictus.mal_end1": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_end1"
-      }
-    ]
-  },
-  "voice.maledictus.mal_end2": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_end2"
-      }
-    ]
-  },
-  "voice.maledictus.mal_helvar": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_helvar"
-      }
-    ]
-  },
-  "voice.maledictus.mal_notyou": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_notyou"
-      }
-    ]
-  },
-  "voice.maledictus.mal_rise": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/maledictus/mal_rise"
-      }
-    ]
-  },
-  "voice.obliterator.door_answer": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_answer"
-      }
-    ]
-  },
-  "voice.obliterator.door_doom": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_doom"
-      }
-    ]
-  },
-  "voice.obliterator.door_dragon": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_dragon"
-      }
-    ]
-  },
-  "voice.obliterator.door_gate": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_gate"
-      }
-    ]
-  },
-  "voice.obliterator.door_ignis": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_ignis"
-      }
-    ]
-  },
-  "voice.obliterator.door_name": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_name"
-      }
-    ]
-  },
-  "voice.obliterator.door_realm": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/door_realm"
-      }
-    ]
-  },
-  "voice.obliterator.end_nothing": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/end_nothing"
-      }
-    ]
-  },
-  "voice.obliterator.end_rule": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/end_rule"
-      }
-    ]
-  },
-  "voice.obliterator.free_dead": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/free_dead"
-      }
-    ]
-  },
-  "voice.obliterator.free_pursuer": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/free_pursuer"
-      }
-    ]
-  },
-  "voice.obliterator.free_rule": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/free_rule"
-      }
-    ]
-  },
-  "voice.obliterator.free_see": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/free_see"
-      }
-    ]
-  },
-  "voice.obliterator.free_thanks": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/free_thanks"
-      }
-    ]
-  },
-  "voice.obliterator.p2_hunt": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/obliterator/p2_hunt"
-      }
-    ]
-  },
-  "voice.scylla.deep_crack": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/deep_crack"
-      }
-    ]
-  },
-  "voice.scylla.deep_hold": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/deep_hold"
-      }
-    ]
-  },
-  "voice.scylla.deep_no": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/deep_no"
-      }
-    ]
-  },
-  "voice.scylla.end_ledger": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/end_ledger"
-      }
-    ]
-  },
-  "voice.scylla.end_sea": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/end_sea"
-      }
-    ]
-  },
-  "voice.scylla.tide_one": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/tide_one"
-      }
-    ]
-  },
-  "voice.scylla.tide_two": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/tide_two"
-      }
-    ]
-  },
-  "voice.scylla.wake_captain": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/wake_captain"
-      }
-    ]
-  },
-  "voice.scylla.wake_helvar": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/wake_helvar"
-      }
-    ]
-  },
-  "voice.scylla.wake_paid": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/wake_paid"
-      }
-    ]
-  },
-  "voice.scylla.wake_rise": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/wake_rise"
-      }
-    ]
-  },
-  "voice.scylla.wake_tide": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/wake_tide"
-      }
-    ]
-  },
-  "voice.scylla.whisper_fall": {
-    "sounds": [
-      {
-        "name": "groidcinematics:voice/scylla/whisper_fall"
-      }
-    ]
-  }
+  "voice.azazel.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt1"}]},
+  "voice.azazel.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt2"}]},
+  "voice.azazel.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt3"}]},
+  "voice.azazel.b_idle1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_idle1"}]},
+  "voice.azazel.b_idle2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_idle2"}]},
+  "voice.azazel.b_idle3": {"sounds": [{"name": "groidcinematics:voice/azazel/b_idle3"}]},
+  "voice.azazel.b_idle4": {"sounds": [{"name": "groidcinematics:voice/azazel/b_idle4"}]},
+  "voice.azazel.b_kill1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_kill1"}]},
+  "voice.azazel.b_kill2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_kill2"}]},
+  "voice.azazel.b_kill3": {"sounds": [{"name": "groidcinematics:voice/azazel/b_kill3"}]},
+  "voice.azazel.b_low1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_low1"}]},
+  "voice.azazel.b_low2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_low2"}]},
+  "voice.azazel.blip": {"sounds": [{"name": "groidcinematics:voice/azazel/blip1", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip2", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip3", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip4", "volume": 0.9}, {"name": "groidcinematics:voice/azazel/blip5", "volume": 0.9}]},
+  "voice.azazel.builders": {"sounds": [{"name": "groidcinematics:voice/azazel/builders"}]},
+  "voice.azazel.dust": {"sounds": [{"name": "groidcinematics:voice/azazel/dust"}]},
+  "voice.azazel.give": {"sounds": [{"name": "groidcinematics:voice/azazel/give"}]},
+  "voice.azazel.keep": {"sounds": [{"name": "groidcinematics:voice/azazel/keep"}]},
+  "voice.azazel.kneel": {"sounds": [{"name": "groidcinematics:voice/azazel/kneel"}]},
+  "voice.azazel.knight": {"sounds": [{"name": "groidcinematics:voice/azazel/knight"}]},
+  "voice.azazel.knight2": {"sounds": [{"name": "groidcinematics:voice/azazel/knight2"}]},
+  "voice.azazel.mine": {"sounds": [{"name": "groidcinematics:voice/azazel/mine"}]},
+  "voice.azazel.no": {"sounds": [{"name": "groidcinematics:voice/azazel/no"}]},
+  "voice.azazel.not_kneel": {"sounds": [{"name": "groidcinematics:voice/azazel/not_kneel"}]},
+  "voice.azazel.phase1_a": {"sounds": [{"name": "groidcinematics:voice/azazel/phase1_a"}]},
+  "voice.azazel.phase1_b": {"sounds": [{"name": "groidcinematics:voice/azazel/phase1_b"}]},
+  "voice.azazel.phase2_a": {"sounds": [{"name": "groidcinematics:voice/azazel/phase2_a"}]},
+  "voice.azazel.phase2_b": {"sounds": [{"name": "groidcinematics:voice/azazel/phase2_b"}]},
+  "voice.azazel.root": {"sounds": [{"name": "groidcinematics:voice/azazel/root"}]},
+  "voice.azazel.root2": {"sounds": [{"name": "groidcinematics:voice/azazel/root2"}]},
+  "voice.azazel.tend": {"sounds": [{"name": "groidcinematics:voice/azazel/tend"}]},
+  "voice.azazel.took": {"sounds": [{"name": "groidcinematics:voice/azazel/took"}]},
+  "voice.azazel.took2": {"sounds": [{"name": "groidcinematics:voice/azazel/took2"}]},
+  "voice.azazel.work": {"sounds": [{"name": "groidcinematics:voice/azazel/work"}]},
+  "voice.hadean.end_fire": {"sounds": [{"name": "groidcinematics:voice/hadean/end_fire"}]},
+  "voice.hadean.end_gate": {"sounds": [{"name": "groidcinematics:voice/hadean/end_gate"}]},
+  "voice.hadean.end_weight": {"sounds": [{"name": "groidcinematics:voice/hadean/end_weight"}]},
+  "voice.hadean.wake_broke": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_broke"}]},
+  "voice.hadean.wake_candle": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_candle"}]},
+  "voice.hadean.wake_challenge": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_challenge"}]},
+  "voice.hadean.wake_clerk": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_clerk"}]},
+  "voice.hadean.wake_fire": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_fire"}]},
+  "voice.hadean.wake_fireout": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_fireout"}]},
+  "voice.hadean.wake_held": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_held"}]},
+  "voice.hadean.wake_hold": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_hold"}]},
+  "voice.hadean.wake_kept": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_kept"}]},
+  "voice.hadean.wake_king": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_king"}]},
+  "voice.hadean.wake_nights": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_nights"}]},
+  "voice.hadean.wake_notout": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_notout"}]},
+  "voice.hadean.wake_oath": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_oath"}]},
+  "voice.hadean.wake_sanctum": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_sanctum"}]},
+  "voice.hadean.wake_siege": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_siege"}]},
+  "voice.hadean.wake_stranger": {"sounds": [{"name": "groidcinematics:voice/hadean/wake_stranger"}]},
+  "voice.harbinger.annihilate": {"sounds": [{"name": "groidcinematics:voice/harbinger/annihilate"}]},
+  "voice.harbinger.glitch": {"sounds": [{"name": "groidcinematics:voice/harbinger/glitch"}]},
+  "voice.harbinger.scan": {"sounds": [{"name": "groidcinematics:voice/harbinger/scan"}]},
+  "voice.harbinger.threat": {"sounds": [{"name": "groidcinematics:voice/harbinger/threat"}]},
+  "voice.helvar.another": {"sounds": [{"name": "groidcinematics:voice/helvar/another"}]},
+  "voice.helvar.az_rise": {"sounds": [{"name": "groidcinematics:voice/helvar/az_rise"}]},
+  "voice.helvar.azazel": {"sounds": [{"name": "groidcinematics:voice/helvar/azazel"}]},
+  "voice.helvar.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/helvar/b_hurt1"}]},
+  "voice.helvar.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/helvar/b_hurt2"}]},
+  "voice.helvar.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/helvar/b_hurt3"}]},
+  "voice.helvar.b_idle1": {"sounds": [{"name": "groidcinematics:voice/helvar/b_idle1"}]},
+  "voice.helvar.b_idle2": {"sounds": [{"name": "groidcinematics:voice/helvar/b_idle2"}]},
+  "voice.helvar.b_idle3": {"sounds": [{"name": "groidcinematics:voice/helvar/b_idle3"}]},
+  "voice.helvar.b_idle4": {"sounds": [{"name": "groidcinematics:voice/helvar/b_idle4"}]},
+  "voice.helvar.b_kill1": {"sounds": [{"name": "groidcinematics:voice/helvar/b_kill1"}]},
+  "voice.helvar.b_kill2": {"sounds": [{"name": "groidcinematics:voice/helvar/b_kill2"}]},
+  "voice.helvar.b_kill3": {"sounds": [{"name": "groidcinematics:voice/helvar/b_kill3"}]},
+  "voice.helvar.b_low1": {"sounds": [{"name": "groidcinematics:voice/helvar/b_low1"}]},
+  "voice.helvar.b_low2": {"sounds": [{"name": "groidcinematics:voice/helvar/b_low2"}]},
+  "voice.helvar.broken": {"sounds": [{"name": "groidcinematics:voice/helvar/broken"}]},
+  "voice.helvar.champion": {"sounds": [{"name": "groidcinematics:voice/helvar/champion"}]},
+  "voice.helvar.charter": {"sounds": [{"name": "groidcinematics:voice/helvar/charter"}]},
+  "voice.helvar.concord": {"sounds": [{"name": "groidcinematics:voice/helvar/concord"}]},
+  "voice.helvar.door": {"sounds": [{"name": "groidcinematics:voice/helvar/door"}]},
+  "voice.helvar.door_hold": {"sounds": [{"name": "groidcinematics:voice/helvar/door_hold"}]},
+  "voice.helvar.dust": {"sounds": [{"name": "groidcinematics:voice/helvar/dust"}]},
+  "voice.helvar.entered": {"sounds": [{"name": "groidcinematics:voice/helvar/entered"}]},
+  "voice.helvar.farmer": {"sounds": [{"name": "groidcinematics:voice/helvar/farmer"}]},
+  "voice.helvar.felt": {"sounds": [{"name": "groidcinematics:voice/helvar/felt"}]},
+  "voice.helvar.fireking": {"sounds": [{"name": "groidcinematics:voice/helvar/fireking"}]},
+  "voice.helvar.gardeners": {"sounds": [{"name": "groidcinematics:voice/helvar/gardeners"}]},
+  "voice.helvar.gift": {"sounds": [{"name": "groidcinematics:voice/helvar/gift"}]},
+  "voice.helvar.hold": {"sounds": [{"name": "groidcinematics:voice/helvar/hold"}]},
+  "voice.helvar.holding": {"sounds": [{"name": "groidcinematics:voice/helvar/holding"}]},
+  "voice.helvar.iam": {"sounds": [{"name": "groidcinematics:voice/helvar/iam"}]},
+  "voice.helvar.ignis": {"sounds": [{"name": "groidcinematics:voice/helvar/ignis"}]},
+  "voice.helvar.kingdom": {"sounds": [{"name": "groidcinematics:voice/helvar/kingdom"}]},
+  "voice.helvar.ledger": {"sounds": [{"name": "groidcinematics:voice/helvar/ledger"}]},
+  "voice.helvar.master": {"sounds": [{"name": "groidcinematics:voice/helvar/master"}]},
+  "voice.helvar.nothing": {"sounds": [{"name": "groidcinematics:voice/helvar/nothing"}]},
+  "voice.helvar.notyet": {"sounds": [{"name": "groidcinematics:voice/helvar/notyet"}]},
+  "voice.helvar.orion": {"sounds": [{"name": "groidcinematics:voice/helvar/orion"}]},
+  "voice.helvar.quiet": {"sounds": [{"name": "groidcinematics:voice/helvar/quiet"}]},
+  "voice.helvar.read_aldren": {"sounds": [{"name": "groidcinematics:voice/helvar/read_aldren"}]},
+  "voice.helvar.read_ivo": {"sounds": [{"name": "groidcinematics:voice/helvar/read_ivo"}]},
+  "voice.helvar.read_orion": {"sounds": [{"name": "groidcinematics:voice/helvar/read_orion"}]},
+  "voice.helvar.read_river": {"sounds": [{"name": "groidcinematics:voice/helvar/read_river"}]},
+  "voice.helvar.rest": {"sounds": [{"name": "groidcinematics:voice/helvar/rest"}]},
+  "voice.helvar.scylla": {"sounds": [{"name": "groidcinematics:voice/helvar/scylla"}]},
+  "voice.helvar.seat": {"sounds": [{"name": "groidcinematics:voice/helvar/seat"}]},
+  "voice.helvar.souls": {"sounds": [{"name": "groidcinematics:voice/helvar/souls"}]},
+  "voice.helvar.stand": {"sounds": [{"name": "groidcinematics:voice/helvar/stand"}]},
+  "voice.helvar.teacher": {"sounds": [{"name": "groidcinematics:voice/helvar/teacher"}]},
+  "voice.helvar.there": {"sounds": [{"name": "groidcinematics:voice/helvar/there"}]},
+  "voice.helvar.throne": {"sounds": [{"name": "groidcinematics:voice/helvar/throne"}]},
+  "voice.helvar.ward_rise": {"sounds": [{"name": "groidcinematics:voice/helvar/ward_rise"}]},
+  "voice.helvar.warden": {"sounds": [{"name": "groidcinematics:voice/helvar/warden"}]},
+  "voice.helvar.you": {"sounds": [{"name": "groidcinematics:voice/helvar/you"}]},
+  "voice.ignis.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/ignis/b_hurt1"}]},
+  "voice.ignis.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/ignis/b_hurt2"}]},
+  "voice.ignis.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/ignis/b_hurt3"}]},
+  "voice.ignis.b_idle1": {"sounds": [{"name": "groidcinematics:voice/ignis/b_idle1"}]},
+  "voice.ignis.b_idle2": {"sounds": [{"name": "groidcinematics:voice/ignis/b_idle2"}]},
+  "voice.ignis.b_idle3": {"sounds": [{"name": "groidcinematics:voice/ignis/b_idle3"}]},
+  "voice.ignis.b_idle4": {"sounds": [{"name": "groidcinematics:voice/ignis/b_idle4"}]},
+  "voice.ignis.b_kill1": {"sounds": [{"name": "groidcinematics:voice/ignis/b_kill1"}]},
+  "voice.ignis.b_kill2": {"sounds": [{"name": "groidcinematics:voice/ignis/b_kill2"}]},
+  "voice.ignis.b_kill3": {"sounds": [{"name": "groidcinematics:voice/ignis/b_kill3"}]},
+  "voice.ignis.b_low1": {"sounds": [{"name": "groidcinematics:voice/ignis/b_low1"}]},
+  "voice.ignis.b_low2": {"sounds": [{"name": "groidcinematics:voice/ignis/b_low2"}]},
+  "voice.ignis.berserk_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_burn"}]},
+  "voice.ignis.berserk_cast": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_cast"}]},
+  "voice.ignis.berserk_enough": {"sounds": [{"name": "groidcinematics:voice/ignis/berserk_enough"}]},
+  "voice.ignis.death_quiet": {"sounds": [{"name": "groidcinematics:voice/ignis/death_quiet"}]},
+  "voice.ignis.death_thanks": {"sounds": [{"name": "groidcinematics:voice/ignis/death_thanks"}]},
+  "voice.ignis.intro_ashes": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_ashes"}]},
+  "voice.ignis.intro_burn": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_burn"}]},
+  "voice.ignis.intro_dark": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_dark"}]},
+  "voice.ignis.intro_domain": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_domain"}]},
+  "voice.ignis.intro_helvar": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_helvar"}]},
+  "voice.ignis.intro_king": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_king"}]},
+  "voice.ignis.intro_reclaim": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_reclaim"}]},
+  "voice.ignis.intro_rise": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_rise"}]},
+  "voice.ignis.intro_you": {"sounds": [{"name": "groidcinematics:voice/ignis/intro_you"}]},
+  "voice.ignis.soul_behold": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_behold"}]},
+  "voice.ignis.soul_dimmed": {"sounds": [{"name": "groidcinematics:voice/ignis/soul_dimmed"}]},
+  "voice.leviathan.end_return": {"sounds": [{"name": "groidcinematics:voice/leviathan/end_return"}]},
+  "voice.leviathan.phase_take": {"sounds": [{"name": "groidcinematics:voice/leviathan/phase_take"}]},
+  "voice.leviathan.wake_clerk": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_clerk"}]},
+  "voice.leviathan.wake_kneel": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_kneel"}]},
+  "voice.leviathan.wake_sea": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_sea"}]},
+  "voice.leviathan.wake_seal": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_seal"}]},
+  "voice.leviathan.wake_tides": {"sounds": [{"name": "groidcinematics:voice/leviathan/wake_tides"}]},
+  "voice.maledictus.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_hurt1"}]},
+  "voice.maledictus.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_hurt2"}]},
+  "voice.maledictus.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_hurt3"}]},
+  "voice.maledictus.b_idle1": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_idle1"}]},
+  "voice.maledictus.b_idle2": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_idle2"}]},
+  "voice.maledictus.b_idle3": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_idle3"}]},
+  "voice.maledictus.b_idle4": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_idle4"}]},
+  "voice.maledictus.b_kill1": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_kill1"}]},
+  "voice.maledictus.b_kill2": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_kill2"}]},
+  "voice.maledictus.b_kill3": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_kill3"}]},
+  "voice.maledictus.b_low1": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_low1"}]},
+  "voice.maledictus.b_low2": {"sounds": [{"name": "groidcinematics:voice/maledictus/b_low2"}]},
+  "voice.maledictus.mal_cold": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_cold"}]},
+  "voice.maledictus.mal_come": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_come"}]},
+  "voice.maledictus.mal_dead": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_dead"}]},
+  "voice.maledictus.mal_debt": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_debt"}]},
+  "voice.maledictus.mal_end1": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end1"}]},
+  "voice.maledictus.mal_end2": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_end2"}]},
+  "voice.maledictus.mal_helvar": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_helvar"}]},
+  "voice.maledictus.mal_notyou": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_notyou"}]},
+  "voice.maledictus.mal_rise": {"sounds": [{"name": "groidcinematics:voice/maledictus/mal_rise"}]},
+  "voice.obliterator.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_hurt1"}]},
+  "voice.obliterator.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_hurt2"}]},
+  "voice.obliterator.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_hurt3"}]},
+  "voice.obliterator.b_idle1": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_idle1"}]},
+  "voice.obliterator.b_idle2": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_idle2"}]},
+  "voice.obliterator.b_idle3": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_idle3"}]},
+  "voice.obliterator.b_idle4": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_idle4"}]},
+  "voice.obliterator.b_kill1": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_kill1"}]},
+  "voice.obliterator.b_kill2": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_kill2"}]},
+  "voice.obliterator.b_kill3": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_kill3"}]},
+  "voice.obliterator.b_low1": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_low1"}]},
+  "voice.obliterator.b_low2": {"sounds": [{"name": "groidcinematics:voice/obliterator/b_low2"}]},
+  "voice.obliterator.door_answer": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_answer"}]},
+  "voice.obliterator.door_doom": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_doom"}]},
+  "voice.obliterator.door_dragon": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_dragon"}]},
+  "voice.obliterator.door_gate": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_gate"}]},
+  "voice.obliterator.door_ignis": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_ignis"}]},
+  "voice.obliterator.door_name": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_name"}]},
+  "voice.obliterator.door_realm": {"sounds": [{"name": "groidcinematics:voice/obliterator/door_realm"}]},
+  "voice.obliterator.end_nothing": {"sounds": [{"name": "groidcinematics:voice/obliterator/end_nothing"}]},
+  "voice.obliterator.end_rule": {"sounds": [{"name": "groidcinematics:voice/obliterator/end_rule"}]},
+  "voice.obliterator.free_dead": {"sounds": [{"name": "groidcinematics:voice/obliterator/free_dead"}]},
+  "voice.obliterator.free_pursuer": {"sounds": [{"name": "groidcinematics:voice/obliterator/free_pursuer"}]},
+  "voice.obliterator.free_rule": {"sounds": [{"name": "groidcinematics:voice/obliterator/free_rule"}]},
+  "voice.obliterator.free_see": {"sounds": [{"name": "groidcinematics:voice/obliterator/free_see"}]},
+  "voice.obliterator.free_thanks": {"sounds": [{"name": "groidcinematics:voice/obliterator/free_thanks"}]},
+  "voice.obliterator.p2_hunt": {"sounds": [{"name": "groidcinematics:voice/obliterator/p2_hunt"}]},
+  "voice.scylla.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/scylla/b_hurt1"}]},
+  "voice.scylla.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/scylla/b_hurt2"}]},
+  "voice.scylla.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/scylla/b_hurt3"}]},
+  "voice.scylla.b_idle1": {"sounds": [{"name": "groidcinematics:voice/scylla/b_idle1"}]},
+  "voice.scylla.b_idle2": {"sounds": [{"name": "groidcinematics:voice/scylla/b_idle2"}]},
+  "voice.scylla.b_idle3": {"sounds": [{"name": "groidcinematics:voice/scylla/b_idle3"}]},
+  "voice.scylla.b_idle4": {"sounds": [{"name": "groidcinematics:voice/scylla/b_idle4"}]},
+  "voice.scylla.b_kill1": {"sounds": [{"name": "groidcinematics:voice/scylla/b_kill1"}]},
+  "voice.scylla.b_kill2": {"sounds": [{"name": "groidcinematics:voice/scylla/b_kill2"}]},
+  "voice.scylla.b_kill3": {"sounds": [{"name": "groidcinematics:voice/scylla/b_kill3"}]},
+  "voice.scylla.b_low1": {"sounds": [{"name": "groidcinematics:voice/scylla/b_low1"}]},
+  "voice.scylla.b_low2": {"sounds": [{"name": "groidcinematics:voice/scylla/b_low2"}]},
+  "voice.scylla.deep_crack": {"sounds": [{"name": "groidcinematics:voice/scylla/deep_crack"}]},
+  "voice.scylla.deep_hold": {"sounds": [{"name": "groidcinematics:voice/scylla/deep_hold"}]},
+  "voice.scylla.deep_no": {"sounds": [{"name": "groidcinematics:voice/scylla/deep_no"}]},
+  "voice.scylla.end_ledger": {"sounds": [{"name": "groidcinematics:voice/scylla/end_ledger"}]},
+  "voice.scylla.end_sea": {"sounds": [{"name": "groidcinematics:voice/scylla/end_sea"}]},
+  "voice.scylla.tide_one": {"sounds": [{"name": "groidcinematics:voice/scylla/tide_one"}]},
+  "voice.scylla.tide_two": {"sounds": [{"name": "groidcinematics:voice/scylla/tide_two"}]},
+  "voice.scylla.wake_captain": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_captain"}]},
+  "voice.scylla.wake_helvar": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_helvar"}]},
+  "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
+  "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
+  "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
 }

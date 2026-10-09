@@ -29,6 +29,7 @@ public final class GroidCinematics {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
         bus.addListener(this::setup);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.legendary.LegendaryCompat.init(bus);

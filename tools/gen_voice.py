@@ -50,7 +50,7 @@ LINES = {
         'intro_helvar': "The traitor's candles are cold. Helvar is dead... and it was you who killed him.",
         'intro_dark': 'For ten thousand years, I waited in the dark. And now, the dark... remembers me.',
         'intro_king': 'I am Ignis! King of the Nether! First flame of this world!',
-        'intro_domain': 'Every ember. Every ash. Every river of fire... is mine.',
+        'intro_domain': 'Every ember. Every ash. Every river of fire... is MINE.',
         'intro_reclaim': 'The traitor is gone, and his throne stands empty. I have come home, to take back my crown.',
         'intro_you': 'And you, little warrior... You stand between a king, and his throne.',
         'intro_rise': 'Draw your blade, challenger! Let the Nether witness my return!',
@@ -310,6 +310,8 @@ DIRECTION = {
     'rumble': IGNIS + 'Waking from ten thousand years of sleep: very low and slow, a rumbling murmur, smouldering, dangerous.',
     'menace': IGNIS + 'Your last words before the battle: very low, very slow and deadly calm, a vast voice almost whispering, every word a threat, "or burn" said like a growl from the bottom of a furnace. Not shouted. Terrifying.',
     'warm': IGNIS + 'A final kindness: a dying king, spent and gentle, almost fond, as if handing on a last favour to an old friend; soft, slow, with a faint smile in the voice.',
+    'dread': IGNIS + 'A buried king speaking to the darkness itself: extremely low and slow, a chest-deep growl, quiet but crushing, each word dropped like a stone, "remembers me" said with cold certainty and menace. Not sad, not wistful. Terrifying.',
+    'dominion': IGNIS + 'A tyrant claiming the world: thunderous, deep, slow and commanding, each phrase hammered out with heavy pauses, "is mine" delivered as a roaring verdict that shakes the hall. Domineering, not proud-sounding or theatrical.',
     'regal': IGNIS + 'A king declaring his birthright: proud, commanding, measured, with deep conviction.',
     'wrath': IGNIS + 'Cold, righteous fury rising: the voice swelling, resonant, building to a roar but still controlled.',
     'roar': IGNIS + 'A mighty battle cry that shakes the hall: explosive, thunderous, triumphant, at full strength.',
@@ -356,7 +358,7 @@ MOOD = {
         'mal_rise': 'm_wrath', 'mal_come': 'm_roar', 'mal_end1': 'm_end', 'mal_end2': 'm_end',
     },
     'ignis': {
-        'intro_ashes': 'rumble', 'intro_helvar': 'wrath', 'intro_dark': 'rumble', 'intro_king': 'roar', 'intro_domain': 'regal',
+        'intro_ashes': 'rumble', 'intro_helvar': 'wrath', 'intro_dark': 'dread', 'intro_king': 'roar', 'intro_domain': 'dominion',
         'intro_reclaim': 'regal', 'intro_you': 'wrath', 'intro_rise': 'roar', 'intro_burn': 'menace',
         'soul_dimmed': 'wrath', 'soul_behold': 'roar', 'berserk_enough': 'roar', 'berserk_cast': 'wrath', 'berserk_burn': 'roar',
         'death_quiet': 'quiet', 'death_thanks': 'warm',
@@ -369,6 +371,85 @@ MOOD = {
         'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
     },
 }
+# In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
+# fights; b_kill: a player falls; b_low: he is near the end. Short, plain, in each boss's own way of speaking.
+BARKS = {
+    'ignis': {
+        'b_hurt1': ('Merely a scratch upon a king.', 'regal'),
+        'b_hurt2': ('Fire does not bleed. It spreads.', 'menace'),
+        'b_hurt3': ('Strike again. I will remember every blow.', 'wrath'),
+        'b_idle1': ('The Nether kneels. So will you.', 'menace'),
+        'b_idle2': ('Ten thousand years of ash. I will add yours.', 'menace'),
+        'b_idle3': ('Come closer, little warrior.', 'rumble'),
+        'b_idle4': ('Run, if you like. There is no cold place in my kingdom.', 'regal'),
+        'b_kill1': ('Ashes. Like the rest.', 'menace'),
+        'b_kill2': ('Another name for the ashes.', 'menace'),
+        'b_kill3': ('A king does not count his dead.', 'regal'),
+        'b_low1': ('I am Ignis! The fire does not go out!', 'roar'),
+        'b_low2': ('Not here. Not before my own throne.', 'wrath'),
+    },
+    'helvar': {
+        'b_hurt1': ('A blow. Entered.', 'menace'),
+        'b_hurt2': ('Strike me again. I am keeping count.', 'menace'),
+        'b_hurt3': ('Every wound you give me, you will be asked for.', 'grave'),
+        'b_idle1': ('You are not the first to come here.', 'grave'),
+        'b_idle2': ('Every soul that dies here comes to me.', 'menace'),
+        'b_idle3': ('Your name is not in my ledger. Give it to me.', 'menace'),
+        'b_idle4': ('The candles are patient. So am I.', 'grave'),
+        'b_kill1': ('Your name is in my ledger now.', 'menace'),
+        'b_kill2': ('Mine. As they all are.', 'menace'),
+        'b_kill3': ('Rest. You will not be alone.', 'memory'),
+        'b_low1': ('My candles burn low. Not out.', 'weak'),
+        'b_low2': ('The door... must hold.', 'power'),
+    },
+    'scylla': {
+        'b_hurt1': ('The sea remembers every wound.', 's_sorrow'),
+        'b_hurt2': ('Please. Do not wake it.', 's_fear'),
+        'b_hurt3': ('I do not wish to hurt you.', 's_soft'),
+        'b_idle1': ('The tide is rising. Turn back.', 's_firm'),
+        'b_idle2': ('I took no joy in the ships. I will take none in this.', 's_sorrow'),
+        'b_idle3': ('The sea is patient.', 's_soft'),
+        'b_idle4': ('Go home. The sea is no place for the living.', 's_firm'),
+        'b_kill1': ('The tide takes you now.', 's_sorrow'),
+        'b_kill2': ('I am sorry. The sea keeps what it takes.', 's_sorrow'),
+        'b_kill3': ('Sleep. The water is gentle.', 's_soft'),
+        'b_low1': ('Hold... a little longer.', 's_fear'),
+        'b_low2': ('If I fall, it wakes. Do you understand?', 's_fear'),
+    },
+    'maledictus': {
+        'b_hurt1': ('Is that all your hand can do?', 'm_grim'),
+        'b_hurt2': ('Good. Let me feel something.', 'm_wrath'),
+        'b_hurt3': ('I have borne worse. The frost has borne worse.', 'm_grim'),
+        'b_idle1': ('The cold remembers you.', 'm_grim'),
+        'b_idle2': ('Come, god-killer. Finish what you started.', 'm_wrath'),
+        'b_idle3': ('Do you hear them? The dead are listening.', 'm_low'),
+        'b_idle4': ('I waited a long winter for this fight.', 'm_grim'),
+        'b_kill1': ('Fall, as the oath-breaker fell.', 'm_wrath'),
+        'b_kill2': ('The frost keeps you.', 'm_grim'),
+        'b_kill3': ('Another to the snow.', 'm_grim'),
+        'b_low1': ('Not yet! I have a debt to pay!', 'm_roar'),
+        'b_low2': ('Brother... watch.', 'm_low'),
+    },
+    'azazel': {
+        'b_hurt1': ('How crude.', 'az_sneer'),
+        'b_hurt2': ('You strike like a Builder\'s apprentice.', 'az_mock'),
+        'b_hurt3': ('Careful. That is my work you are breaking.', 'az_menace'),
+        'b_idle1': ('Kneel now, and I may let you leave.', 'az_mock'),
+        'b_idle2': ('I taught the Builders to chain gods. Do try me.', 'az_mock'),
+        'b_idle3': ('You wear my work. Do you know what it cost?', 'az_menace'),
+        'b_idle4': ('Such small hands, for such a large theft.', 'az_sneer'),
+        'b_kill1': ('Dust returns to dust.', 'az_sneer'),
+        'b_kill2': ('Another thief. Another gem.', 'az_mock'),
+        'b_kill3': ('You should have knelt.', 'az_menace'),
+        'b_low1': ('Enough. Enough of this.', 'az_hurt'),
+        'b_low2': ('You will regret this when my body wakes.', 'az_menace'),
+    },
+}
+for _boss, _lines in BARKS.items():
+    for _id, (_text, _mood) in _lines.items():
+        LINES[_boss][_id] = _text
+        MOOD[_boss][_id] = _mood
+
 # what the TTS reads, where the subtitle's spelling would be misread
 SPOKEN = {
     'helvar': {
@@ -382,7 +463,7 @@ CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'w
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('helvar', 'orion'): 11}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
+PICKED = {('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
 
 
 def speakable(text):
@@ -862,6 +943,25 @@ MACHINE_DIRECTION = {
     'end_rule': MACHINE + 'Failing, power draining, slowing and lowering, bewildered for the first time, a dying engine.',
     'end_nothing': MACHINE + 'Almost silent, the last words of a dying engine, slow, almost gentle.',
 }
+
+
+OBLITERATOR_BARKS = {
+    'b_hurt1': ('Pain is irrelevant.', 'Flat and unmoved, a machine dismissing damage, the last word heavy.'),
+    'b_hurt2': ('You cannot unmake what rules the End.', 'Cold and certain, a plain statement of fact, slow.'),
+    'b_hurt3': ('Futile.', 'One word, flat, heavy, final.'),
+    'b_idle1': ('There is nowhere in the End you are not seen.', 'Measured and ominous, close, a pause before the last words.'),
+    'b_idle2': ('Hounds. Surround.', 'A flat, clipped order to its hounds, cold and unhurried.'),
+    'b_idle3': ('Your resistance is recorded.', 'Flat, almost bored, a clerk reading an entry, cold.'),
+    'b_idle4': ('Kneel, or be unmade.', 'Very low, very slow, a sentence read out, absolute.'),
+    'b_kill1': ('Unmade.', 'One word, quiet and flat, absolute.'),
+    'b_kill2': ('One less.', 'Flat and indifferent, two short words.'),
+    'b_kill3': ('Nothing remains.', 'Quiet, cold, slow, a plain statement of fact.'),
+    'b_low1': ('Impossible.', 'One word, the machine thrown off for the first time, a flicker of disbelief, still low.'),
+    'b_low2': ('I will not end. I am the End.', 'Rising authority, each word heavier, a tyrant refusing to fall, the last three words slow and absolute.'),
+}
+for _id, (_text, _dir) in OBLITERATOR_BARKS.items():
+    LINES['obliterator'][_id] = _text
+    MACHINE_DIRECTION[_id] = MACHINE + _dir
 
 
 def machine_signature(line):

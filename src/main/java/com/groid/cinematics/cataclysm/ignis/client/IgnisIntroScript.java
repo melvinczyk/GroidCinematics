@@ -274,7 +274,24 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             CataFx.flat("minecraft:entity.wither.spawn", 0.55F, 0.75F);
             CataFx.flat("minecraft:block.bell.resonate", 0.8F, 0.5F);
         }
-        CineFx.vignette(t >= b.dark && t < b.ignite ? 0.6F : t < b.title ? 0.3F : 0);
+        CineFx.vignette(t >= b.dark && t < b.ignite ? 0.6F : t < b.dark ? 0.4F : t < b.title ? 0.3F : 0);
+        // something coming: a low rumble under everything that swells towards the ignition, a wind in the ash, a far heartbeat
+        if (t < b.ignite) {
+            float swell = 0.5F + 0.5F * ramp(t, 0, b.ignite);
+            if (t % 40 == 0) CataFx.flat("minecraft:entity.ender_dragon.growl", 0.35F * swell, 0.5F);
+            if (t % 60 == 10) CataFx.flat("minecraft:ambient.basalt_deltas.loop", 0.6F * swell, 0.5F);
+            if (t % 50 == 20) CataFx.flat("minecraft:ambient.soul_sand_valley.mood", 0.7F, 0.6F);
+            if (t % 70 == 35) CataFx.flat("minecraft:entity.warden.heartbeat", 0.9F * swell, 0.6F);
+            if (t % 100 == 55) CataFx.flat("minecraft:block.lava.ambient", 0.8F, 0.5F);
+        }
+        // the world ashen from the first tick: grey flakes sifting down over the arena until the pillar
+        if (t < b.ignite) {
+            for (int i = 0; i < 2; i++) {
+                double ang = rnd.nextDouble() * Math.PI * 2, r = 1 + rnd.nextDouble() * 18;
+                CataFx.particle(net.minecraft.core.particles.ParticleTypes.ASH, a.add(Math.cos(ang) * r, 1 + rnd.nextDouble() * 7, Math.sin(ang) * r),
+                        new Vec3((rnd.nextDouble() - 0.5) * 0.02, -0.02, (rnd.nextDouble() - 0.5) * 0.02));
+            }
+        }
         // embers on the air from the moment the roads are lit
         if (t > b.veins && t % 3 == 0) {
             double ang = rnd.nextDouble() * Math.PI * 2, r = 3 + rnd.nextDouble() * 20;
@@ -578,10 +595,11 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
     @Override
     public @Nullable Fog fog(SceneCtx c, float partial) {
         float time = c.time(partial);
-        float k = ramp(time, b.dark, b.dark + 26) * (1F - 0.35F * ramp(time, b.veins, b.vortex)) * (1F - 0.75F * ramp(time, b.ignite, b.ignite + 24))
+        float k = Math.max(0.55F * ramp(time, 0, 24), ramp(time, b.dark, b.dark + 26)) * (1F - 0.35F * ramp(time, b.veins, b.vortex)) * (1F - 0.75F * ramp(time, b.ignite, b.ignite + 24))
                 * (1F - ramp(time, b.title, b.end));
         float warm = ramp(time, b.ignite - 2, b.ignite + 10);
-        return new Fog(k, 24 + 26 * warm, Mth.lerp(warm, 0.06F, 0.30F), Mth.lerp(warm, 0.012F, 0.09F), 0.0F);
+        float far = Mth.lerp(ramp(time, 0, b.dark), 34F, 24F);
+        return new Fog(k, far + 26 * warm, Mth.lerp(warm, 0.07F, 0.30F), Mth.lerp(warm, 0.065F, 0.09F), Mth.lerp(warm, 0.06F, 0.0F));
     }
 
     @Override

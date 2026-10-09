@@ -563,7 +563,6 @@ public final class AzazelFallScript implements CineScript {
             drawLadder(g, w, h, T, black);
             drawNewGems(g, w, h, T, black);
         }
-        AzazelTalk.draw(g, w, h, LINES, T, bar);
     }
 
     private static void icon(GuiGraphics g, String name, int x, int y, int size, float a) {

@@ -642,7 +642,6 @@ public final class AzazelDescentScript implements CineScript {
     public void hud(SceneCtx c, GuiGraphics g, int w, int h, float partial) {
         float T = c.time(partial);
         int bar = Math.round(h * 0.11F * CineCamera.bars(partial));
-        AzazelTalk.draw(g, w, h, LINES, T, bar);
     }
 
     @Override
