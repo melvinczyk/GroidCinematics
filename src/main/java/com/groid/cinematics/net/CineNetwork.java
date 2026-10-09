@@ -35,6 +35,10 @@ public final class CineNetwork {
             b.writeVarInt(m.id());
             b.writeVarInt(m.entity());
         }, b -> new Subject(b.readVarInt(), b.readVarInt()), Subject::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, Bark.class, (m, b) -> {
+            b.writeUtf(m.bank());
+            b.writeUtf(m.line());
+        }, b -> new Bark(b.readUtf(), b.readUtf()), Bark::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -86,6 +90,14 @@ public final class CineNetwork {
     public record Subject(int id, int entity) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClientScenes.subject(id, entity)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A boss's line in the fight itself ({@code voice.<bank>.<line>}), heard by those near. */
+    public record Bark(String bank, String line) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CineSound.bark(bank, line)));
             ctx.get().setPacketHandled(true);
         }
     }

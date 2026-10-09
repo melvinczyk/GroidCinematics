@@ -1233,5 +1233,509 @@
         "name": "groidcinematics:voice/azazel/t_whole"
       }
     ]
+  },
+  "voice.azazel.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_hurt1"
+      }
+    ]
+  },
+  "voice.azazel.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_hurt2"
+      }
+    ]
+  },
+  "voice.azazel.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_hurt3"
+      }
+    ]
+  },
+  "voice.azazel.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_idle1"
+      }
+    ]
+  },
+  "voice.azazel.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_idle2"
+      }
+    ]
+  },
+  "voice.azazel.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_idle3"
+      }
+    ]
+  },
+  "voice.azazel.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_idle4"
+      }
+    ]
+  },
+  "voice.azazel.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_kill1"
+      }
+    ]
+  },
+  "voice.azazel.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_kill2"
+      }
+    ]
+  },
+  "voice.azazel.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_kill3"
+      }
+    ]
+  },
+  "voice.azazel.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_low1"
+      }
+    ]
+  },
+  "voice.azazel.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/b_low2"
+      }
+    ]
+  },
+  "voice.helvar.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_hurt1"
+      }
+    ]
+  },
+  "voice.helvar.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_hurt2"
+      }
+    ]
+  },
+  "voice.helvar.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_hurt3"
+      }
+    ]
+  },
+  "voice.helvar.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_idle1"
+      }
+    ]
+  },
+  "voice.helvar.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_idle2"
+      }
+    ]
+  },
+  "voice.helvar.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_idle3"
+      }
+    ]
+  },
+  "voice.helvar.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_idle4"
+      }
+    ]
+  },
+  "voice.helvar.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_kill1"
+      }
+    ]
+  },
+  "voice.helvar.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_kill2"
+      }
+    ]
+  },
+  "voice.helvar.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_kill3"
+      }
+    ]
+  },
+  "voice.helvar.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_low1"
+      }
+    ]
+  },
+  "voice.helvar.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/helvar/b_low2"
+      }
+    ]
+  },
+  "voice.ignis.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_hurt1"
+      }
+    ]
+  },
+  "voice.ignis.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_hurt2"
+      }
+    ]
+  },
+  "voice.ignis.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_hurt3"
+      }
+    ]
+  },
+  "voice.ignis.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_idle1"
+      }
+    ]
+  },
+  "voice.ignis.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_idle2"
+      }
+    ]
+  },
+  "voice.ignis.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_idle3"
+      }
+    ]
+  },
+  "voice.ignis.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_idle4"
+      }
+    ]
+  },
+  "voice.ignis.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_kill1"
+      }
+    ]
+  },
+  "voice.ignis.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_kill2"
+      }
+    ]
+  },
+  "voice.ignis.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_kill3"
+      }
+    ]
+  },
+  "voice.ignis.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_low1"
+      }
+    ]
+  },
+  "voice.ignis.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/ignis/b_low2"
+      }
+    ]
+  },
+  "voice.maledictus.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_hurt1"
+      }
+    ]
+  },
+  "voice.maledictus.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_hurt2"
+      }
+    ]
+  },
+  "voice.maledictus.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_hurt3"
+      }
+    ]
+  },
+  "voice.maledictus.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_idle1"
+      }
+    ]
+  },
+  "voice.maledictus.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_idle2"
+      }
+    ]
+  },
+  "voice.maledictus.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_idle3"
+      }
+    ]
+  },
+  "voice.maledictus.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_idle4"
+      }
+    ]
+  },
+  "voice.maledictus.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_kill1"
+      }
+    ]
+  },
+  "voice.maledictus.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_kill2"
+      }
+    ]
+  },
+  "voice.maledictus.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_kill3"
+      }
+    ]
+  },
+  "voice.maledictus.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_low1"
+      }
+    ]
+  },
+  "voice.maledictus.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/maledictus/b_low2"
+      }
+    ]
+  },
+  "voice.obliterator.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_hurt1"
+      }
+    ]
+  },
+  "voice.obliterator.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_hurt2"
+      }
+    ]
+  },
+  "voice.obliterator.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_hurt3"
+      }
+    ]
+  },
+  "voice.obliterator.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_idle1"
+      }
+    ]
+  },
+  "voice.obliterator.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_idle2"
+      }
+    ]
+  },
+  "voice.obliterator.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_idle3"
+      }
+    ]
+  },
+  "voice.obliterator.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_idle4"
+      }
+    ]
+  },
+  "voice.obliterator.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_kill1"
+      }
+    ]
+  },
+  "voice.obliterator.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_kill2"
+      }
+    ]
+  },
+  "voice.obliterator.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_kill3"
+      }
+    ]
+  },
+  "voice.obliterator.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_low1"
+      }
+    ]
+  },
+  "voice.obliterator.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/obliterator/b_low2"
+      }
+    ]
+  },
+  "voice.scylla.b_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_hurt1"
+      }
+    ]
+  },
+  "voice.scylla.b_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_hurt2"
+      }
+    ]
+  },
+  "voice.scylla.b_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_hurt3"
+      }
+    ]
+  },
+  "voice.scylla.b_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_idle1"
+      }
+    ]
+  },
+  "voice.scylla.b_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_idle2"
+      }
+    ]
+  },
+  "voice.scylla.b_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_idle3"
+      }
+    ]
+  },
+  "voice.scylla.b_idle4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_idle4"
+      }
+    ]
+  },
+  "voice.scylla.b_kill1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_kill1"
+      }
+    ]
+  },
+  "voice.scylla.b_kill2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_kill2"
+      }
+    ]
+  },
+  "voice.scylla.b_kill3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_kill3"
+      }
+    ]
+  },
+  "voice.scylla.b_low1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_low1"
+      }
+    ]
+  },
+  "voice.scylla.b_low2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/scylla/b_low2"
+      }
+    ]
   }
 }

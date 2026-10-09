@@ -28,7 +28,7 @@ public final class ActiveScene {
     private int duration;
     private int subject = -1;
     final Set<UUID> viewers = new HashSet<>();
-    boolean stopped;
+    public boolean stopped;
     @Nullable final Ticker ticker;
     @Nullable final Runnable onEnd;
 

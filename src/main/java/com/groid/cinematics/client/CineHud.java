@@ -27,6 +27,9 @@ public final class CineHud {
     @Nullable private static Component speaker;
     private static int speakerColor = 0xFFB040;
     private static long lineUntil;
+    @Nullable private static Component barkLine;
+    @Nullable private static Component barkWho;
+    private static long barkUntil;
 
     private CineHud() {}
 
@@ -42,6 +45,17 @@ public final class CineHud {
         line = text;
         // left up a good while after it is said (until the next line replaces it): long lines need reading
         lineUntil = gameTime() + ticks + 50;
+    }
+
+    /** A boss's line in the fight: small, above the hotbar, outside any scene. */
+    public static void bark(Component who, Component text, int ticks) {
+        barkWho = who;
+        barkLine = text;
+        barkUntil = gameTime() + ticks + 30;
+    }
+
+    public static boolean hasBark() {
+        return barkLine != null && gameTime() < barkUntil;
     }
 
     public static boolean hasTitle() {
@@ -77,6 +91,17 @@ public final class CineHud {
         if (c != null && s != null) s.hud(c, g, w, h, pt);
         if (title != null) drawTitle(g, mc.font, w, h, pt);
         if (line != null && gameTime() < lineUntil && ClientScenes.running()) drawLine(g, mc.font, w, h, Math.max(bar, 26));
+        if (barkLine != null && gameTime() < barkUntil && !ClientScenes.running()) {
+            Component full = Component.empty().append(barkWho.copy().withStyle(st -> st.withColor(0xFFB040).withBold(true))).append("  ")
+                    .append(barkLine.copy().withStyle(st -> st.withColor(0xF2EDE4)));
+            int alpha = Math.max(8, (int) (Mth.clamp((barkUntil - gameTime()) / 12F, 0, 1) * 255));
+            var rows = mc.font.split(full, w - 80);
+            float y = h - 78 - rows.size() * 11;
+            for (FormattedCharSequence row : rows) {
+                g.drawString(mc.font, row, (w - mc.font.width(row)) / 2, (int) y, (alpha << 24) | 0xFFFFFF, true);
+                y += 11;
+            }
+        }
         float f = CineFx.fade(pt);
         if (f > 0) g.fill(0, 0, w, h, ((int) (Math.min(1F, f) * 255) << 24));
     }

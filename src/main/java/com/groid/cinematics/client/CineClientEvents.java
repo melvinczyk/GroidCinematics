@@ -177,7 +177,7 @@ public final class CineClientEvents {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onGui(RenderGuiEvent.Post event) {
         if (!ClientScenes.running() && CineCamera.bars(event.getPartialTick()) <= 0 && CineFx.fade(event.getPartialTick()) <= 0
-                && CineFx.flash(event.getPartialTick()) <= 0 && CineFx.tint(event.getPartialTick()) <= 0.004F && !CineHud.hasTitle()) return;
+                && CineFx.flash(event.getPartialTick()) <= 0 && CineFx.tint(event.getPartialTick()) <= 0.004F && !CineHud.hasTitle() && !CineHud.hasBark()) return;
         CineHud.render(event.getGuiGraphics(), event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight(),
                 event.getPartialTick());
     }
