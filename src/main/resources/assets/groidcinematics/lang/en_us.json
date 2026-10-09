@@ -394,5 +394,7 @@
   "entity.groidcinematics.standard_bearer": "Standard-Bearer of Helvar",
   "entity.groidcinematics.war_banner": "War Banner of Helvar",
   "entity.groidcinematics.wither_steed": "Wither Steed",
-  "entity.groidcinematics.withered_beast": "Withered Beast"
+  "entity.groidcinematics.withered_beast": "Withered Beast",
+  "effect.groidcinematics.soul_drawn": "Soul-Drawn",
+  "effect.groidcinematics.soul_drawn.description": "Pieces of your soul are kept by his servants. Kill them to have it back."
 }

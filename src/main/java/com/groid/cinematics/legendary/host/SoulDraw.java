@@ -116,9 +116,8 @@ final class SoulDraw {
         for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(radius, 3, radius), v -> v.isAlive() && v != m
                 && !Aggro.hosts(v) && (v instanceof AbstractVillager || v instanceof Player p && !p.isCreative() && !p.isSpectator())
                 && v.distanceTo(m) <= radius && m.hasLineOfSight(v))) {
-            float take = Math.max(3F, v.getMaxHealth() * 0.05F);
-            v.invulnerableTime = 0;
-            if (v.hurt(m.damageSources().indirectMagic(m, m), take)) m.heal(take * 2F);
+            float take = com.groid.cinematics.lore.helvar.army.SoulBlows.drink(m, v, 0.05F, true);
+            if (take > 0) m.heal(take * 2F);
             v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 24, 1, true, false));
             if (drag) {
                 Vec3 in = c.subtract(v.position()).multiply(1, 0, 1);

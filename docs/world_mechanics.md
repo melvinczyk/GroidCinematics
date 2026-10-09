@@ -288,6 +288,27 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   attributes read its config, which is not loaded when attributes are created (a startup crash): `MutantMoreCompat` sets its own numbers.
 * Test: `/groidlore host unit mknight|revenant|charred|binder|mutant|ossuary`; `-Pautoshot=host`.
 
+### 7d. The third pass (Oct 2026, `claude/helvar-army-polish`)
+
+* **Formation.** `HostDirector#slot` gives every unit a place relative to the Standard-Bearer (kept in the unit's data as `GroidSlotBack/Off`): a loose
+  screen of Soul Zombies far ahead, Legionaries in ranks of nine, the heavies about the Standard, the Drummer, Archers in ranks well back,
+  Binders and Clerks behind, Cavalry out on both wings (~30 blocks). On the march `field()` sends each unit to *its own* slot (re-planned once a
+  second, staggered) and faces it the way the host heads (`Host.heading`), instead of everyone converging on the leader. Reinforcements get a slot behind.
+* **Soul drinking is true damage** (`SoulBlows#drink`): `fraction` of the victim's **maximum** health, past armour, absorption, Resistance and
+  protection (only a totem answers a lethal one). 5% by default (`GroidDrink` on the mob overrides); half a second between drinks per victim unless
+  `force`. Used by `SoulBlows` (Charred, Mutant Soul Skeleton/Knight, bearers, envoys), the tentacle, the Draw, the cage, the Clerk (15%, sentence 33%).
+* **The Soul-Drawn** (`lore/helvar/Brand`): every blow of a **bearer or envoy** also keeps a piece of the victim's *max* health (2 HP a blow, 4 for an
+  envoy; one mob never keeps more than half, together never below two hearts). A per-mob attribute modifier (`helvar_brand`) plus the infinite
+  effect `groidcinematics:soul_drawn` (level = souls held; milk does not cure it). **Killing the holder gives it back** (`Brand#died`); dying also
+  clears everything (`PlayerEvent.Clone`); a holder gone from the world for 15 minutes releases it. Data: player `GroidBrands`.
+* **Banner mobs are hunters** (`Bearers#raise`): bearer +150% health, +50% damage, +10% speed, +40 follow range, 0.5 knockback resistance; envoy
+  +300% health, +90% damage, +18% speed, +10 armour, 0.9 knockback resistance.
+* **Camps are a tithe** (`army/Captives`): the pens hold `2 + strength` villagers (fresh ones, never taken from a village), glowing, bound. Every 8
+  minutes (when loaded and someone is near) the Standard draws one into the ledger across the camp (soul thread, 3 s) and it stands up a Soul Zombie.
+  **Free one** by right-clicking it (sneaking, the garrison does not notice): Hero of the Village, emeralds, XP. **Two ways in**: the Standard is warded
+  while banners stand and fewer than 2 captives are free (`Camps#warded`). A soul-fire **beacon** over each camp is visible from afar. `Camp` saves
+  `captives`, `freed`, `nextTithe`.
+
 ## 8. Testing
 
 ```

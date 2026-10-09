@@ -26,20 +26,55 @@ public final class SoulBlows {
         return m;
     }
 
+    /** Fraction of the victim's maximum health one of this mob's blows takes (default 5%). */
+    public static final String DRINK = "GroidDrink";
+    private static final String LAST = "GroidDrunkAt";
+
+    /**
+     * Takes {@code fraction} of {@code v}'s <b>maximum</b> health as true damage: armour, absorption, Resistance and protection enchantments
+     * do not turn it (only a totem, or a creative/spectator player, does). A stream of souls runs into {@code caster}. Returns what was taken
+     * (0 if nothing: too soon after the last, or the victim is not a thing it may drink). {@code force} ignores the half-second between drinks.
+     */
+    public static float drink(LivingEntity caster, LivingEntity v, float fraction, boolean force) {
+        if (!v.isAlive() || Aggro.hosts(v) || !(v.level() instanceof ServerLevel level)) return 0F;
+        if (v instanceof Player p && (p.isCreative() || p.isSpectator() || p.getAbilities().invulnerable)) return 0F;
+        long now = level.getGameTime();
+        if (!force && now - v.getPersistentData().getLong(LAST) < 8) return 0F;
+        v.getPersistentData().putLong(LAST, now);
+        float take = Math.max(1F, v.getMaxHealth() * fraction);
+        var src = caster.damageSources().indirectMagic(caster, caster);
+        if (v.getHealth() - take <= 0.5F) {                          // lethal: through hurt() so a totem still answers it, then by force
+            v.invulnerableTime = 0;
+            v.hurt(src, 100000F);
+            if (v.isAlive() && !v.isDeadOrDying() && v.getHealth() <= 0.5F + take) {
+                v.setHealth(0.0F);
+                v.die(src);
+            }
+        } else {
+            v.setHealth(v.getHealth() - take);
+            v.hurtTime = v.hurtDuration = 10;
+            v.animateHurt(0F);
+            v.setLastHurtByMob(caster);
+        }
+        if (v instanceof Player) {
+            SoulFx.stream(level, v, caster, 14);
+            level.playSound(null, v.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.5F);
+        }
+        return take;
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void blow(LivingAttackEvent e) {
         if (!(e.getSource().getEntity() instanceof Mob knight) || !knight.getPersistentData().getBoolean(TAG) || e.getSource().is(DamageTypes.INDIRECT_MAGIC)
                 || e.getSource().is(DamageTypes.MAGIC) || Aggro.hosts(e.getEntity())) return;
-        if (!(knight.level() instanceof ServerLevel level) || e.getAmount() <= 0 || e.getEntity() == knight) return;
+        if (!(knight.level() instanceof ServerLevel) || e.getAmount() <= 0 || e.getEntity() == knight) return;
         e.setCanceled(true);
         LivingEntity v = e.getEntity();
-        v.invulnerableTime = 0;
-        if (v.hurt(knight.damageSources().indirectMagic(knight, knight), e.getAmount())) {
-            knight.heal(e.getAmount() * 0.5F);
-            if (v instanceof Player) {
-                SoulFx.stream(level, v, knight, 14);
-                level.playSound(null, v.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.5F);
-            }
+        float f = knight.getPersistentData().contains(DRINK) ? knight.getPersistentData().getFloat(DRINK) : 0.05F;
+        float took = drink(knight, v, f, false);
+        if (took > 0) {
+            knight.heal(took * 0.5F);
+            if (v instanceof net.minecraft.server.level.ServerPlayer sp) com.groid.cinematics.lore.helvar.Brand.strike(sp, knight);
         }
     }
 }

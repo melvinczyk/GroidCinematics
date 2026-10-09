@@ -77,6 +77,7 @@ public final class HostDirector {
         public long engagedAt = -1, farSince = -1, brokenAt = -1, arrivedAt = -1, nextHeard, startedAt;
         public int total, waves;
         public long lastWave;
+        public Vec3 heading;                       // the way it faces and marches (kept while it has no goal)
         ServerBossEvent bar;
 
         CompoundTag save() {
@@ -378,6 +379,47 @@ public final class HostDirector {
         }
     }
 
+    private static final String SLOT_BACK = "GroidSlotBack", SLOT_OFF = "GroidSlotOff";
+
+    private static String rankOf(String kind) {
+        return switch (kind) {
+            case "mutant", "mknight", "ossuary", "charred", "revenant", "bearer" -> "heavy";
+            case "binder", "clerk" -> "rear";
+            default -> kind;
+        };
+    }
+
+    /**
+     * Where the {@code k}th unit of its rank stands, as {back, side} from the Standard-Bearer (back is how far behind him; negative is ahead).
+     * An army, not a crowd: a loose screen of Soul Zombies far ahead, then the Legionaries in ranks, the heavies about the Standard, the Drummer,
+     * the Archers in ranks well back, the Binders and Clerks behind them, the Cavalry out on both wings. Slots are kept by the unit and held on the march.
+     */
+    private static double[] slot(ServerLevel level, String kind, int k) {
+        var r = level.random;
+        double side = ((k + 1) / 2) * (k % 2 == 1 ? 1 : -1);          // 0, +1, -1, +2, -2 ...: ranks fill from the middle out
+        return switch (rankOf(kind)) {
+            case "zombie" -> new double[]{-14 - (k % 3) * 3.5 - r.nextDouble() * 3, side * 4.2 + (r.nextDouble() - 0.5) * 2.5};
+            case "legionary" -> new double[]{-4 + (k / 9) * 4.5, ((k % 9 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 3.8};
+            case "standard" -> new double[]{0, 0};
+            case "heavy" -> new double[]{4 + (k / 5) * 4.5, side * 5.5 + (k % 2 == 0 ? -2 : 2)};
+            case "drummer" -> new double[]{9, side * 3};
+            case "archer" -> new double[]{15 + (k / 8) * 3.5, ((k % 8 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 4.2};
+            case "rear" -> new double[]{26 + (k / 4) * 3.5, ((k % 4 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 5};
+            case "cav" -> new double[]{2 + (k / 2) * 5, (k % 2 == 0 ? 1 : -1) * (30 + (k / 2) * 2)};
+            default -> new double[]{10, side * 4};
+        };
+    }
+
+    /** The point in the world where this unit keeps its place while the host walks, or null if it has none (it follows the leader). */
+    private static Vec3 place(ServerLevel level, Host h, Mob m, Mob lead) {
+        var t = m.getPersistentData();
+        if (!t.contains(SLOT_BACK) || h.heading == null) return null;
+        Vec3 f = h.heading, side = new Vec3(-f.z, 0, f.x);
+        double back = t.getDouble(SLOT_BACK), off = t.getDouble(SLOT_OFF);
+        BlockPos g = ground(level, lead.getX() + side.x * off - f.x * back, lead.getZ() + side.z * off - f.z * back);
+        return new Vec3(g.getX() + 0.5, g.getY(), g.getZ() + 0.5);
+    }
+
     /** The column stands up: its units rise out of the ground in formation, the Standard-Bearer at the heart, facing its goal. */
     public static void materialize(ServerLevel level, Host h) {
         Vec3 g = goal(level, h);
@@ -387,29 +429,21 @@ public final class HostDirector {
         h.units.clear();
         h.standard = null;
         h.materialized = true;                  // before its units join the world (Abilities#joined keeps only a live host's)
-        int per = 9;
-        int[] rowCount = new int[64];
+        h.heading = face;
+        java.util.Map<String, Integer> filled = new java.util.HashMap<>();
         List<String> order = new ArrayList<>(h.roster.isEmpty() ? roster(h.tier, 0) : h.roster);
         if (h.total == 0) h.total = order.size();
         for (String kind : order) {
-            int row = switch (kind) {
-                case "legionary" -> 0;
-                case "zombie" -> -1;
-                case "standard", "mutant", "mknight", "ossuary", "charred", "revenant", "bearer" -> 1;
-                case "drummer" -> 2;
-                case "archer", "binder", "clerk" -> 3;
-                case "cav" -> 1;
-                default -> 2;
-            };
-            int slot = rowCount[row + 1]++;
-            int col = (slot % per) - per / 2;
-            double back = row * 3.6 + (slot / per) * 2.4;
-            double off = col * 2.8 + (kind.equals("cav") ? (slot % 2 == 0 ? 12 : -12) : 0) + (level.random.nextDouble() - 0.5);
+            int k = filled.merge(rankOf(kind), 1, Integer::sum) - 1;
+            double[] slot = slot(level, kind, k);
+            double back = slot[0], off = slot[1];
             BlockPos at = ground(level, h.x + side.x * off - face.x * back, h.z + side.z * off - face.z * back);
             if (!level.hasChunkAt(at) || !level.getBlockState(at.below()).getFluidState().isEmpty()) at = ground(level, h.x, h.z);
             Mob m = Units.unit(level, kind, at, h.id);
             if (m == null) continue;
             harden(m, h.tier);
+            m.getPersistentData().putDouble(SLOT_BACK, back);
+            m.getPersistentData().putDouble(SLOT_OFF, off);
             m.setYRot((float) Math.toDegrees(Math.atan2(-face.x, face.z)));
             m.yBodyRot = m.getYRot();
             level.addFreshEntity(m);
@@ -498,7 +532,8 @@ public final class HostDirector {
         if (engaged) reinforce(level, h, standard, alive, now);
         Vec3 g = goal(level, h);
         Vec3 face = g == null ? Vec3.ZERO : new Vec3(g.x - lead.getX(), 0, g.z - lead.getZ());
-        // the march: the Standard-Bearer leads toward the goal in waypoints; the rest keep their places round him
+        if (face.length() > 8) h.heading = face.normalize();
+        // the march: the Standard-Bearer leads toward the goal in waypoints; every other unit keeps its own place in the formation round him
         for (Mob m : alive) {
             if (m.getTarget() != null && m.getTarget().isAlive()) continue;
             if (m == lead) {
@@ -509,8 +544,22 @@ public final class HostDirector {
                 }
                 continue;
             }
-            double dl = m.distanceTo(lead);
-            if (dl > 7) m.getNavigation().moveTo(lead, dl > 20 ? 1.1 : 0.85);
+            if ((now / 10 + m.getId()) % 2 != 0) continue;           // each re-plans once a second, not all at once
+            Vec3 spot = place(level, h, m, lead);
+            if (spot == null) {
+                double dl = m.distanceTo(lead);
+                if (dl > 7) m.getNavigation().moveTo(lead, dl > 20 ? 1.1 : 0.85);
+                continue;
+            }
+            double dd = m.position().distanceTo(spot);
+            if (dd > 2.2) m.getNavigation().moveTo(spot.x, spot.y, spot.z, dd > 30 ? 1.25 : dd > 10 ? 1.0 : 0.72);
+            else if (h.heading != null) {                              // in place: face the way it marches
+                m.getNavigation().stop();
+                float yaw = (float) Math.toDegrees(Math.atan2(-h.heading.x, h.heading.z));
+                m.setYRot(yaw);
+                m.yBodyRot = yaw;
+                m.setYHeadRot(yaw);
+            }
         }
         // at its village with no one to stop it: it sacks it a while, then plants the standard there
         if (h.objective != null && g != null && lead.distanceToSqr(g) < 30 * 30) {
@@ -539,6 +588,8 @@ public final class HostDirector {
             Mob m = Units.unit(level, i % 3 == 2 && h.tier >= 2 ? "archer" : i % 3 == 1 ? "zombie" : "legionary", at, h.id);
             if (m == null) continue;
             harden(m, h.tier);
+            m.getPersistentData().putDouble(SLOT_BACK, 4 + level.random.nextDouble() * 10);
+            m.getPersistentData().putDouble(SLOT_OFF, (level.random.nextDouble() - 0.5) * 30);
             level.addFreshEntity(m);
             h.units.add(m.getUUID());
             h.total++;
