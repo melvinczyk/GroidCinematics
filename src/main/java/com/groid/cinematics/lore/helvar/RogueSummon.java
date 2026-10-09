@@ -44,7 +44,7 @@ import java.util.UUID;
 public final class RogueSummon {
     public static final String TAG = "GroidRogue";
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103");
-    private static final int RISE_TICKS = 70;
+    private static final int RISE_TICKS = 135, EMERGE_FROM = 42, EMERGE_TO = 118;
 
     private static final String[] KEPT = {"cataclysm:aptrgangr", "majruszsdifficulty:cerberus", "legendary_monsters:beheaded_knight",
             "legendary_monsters:resurrected_knight", "mutantmore:mutant_wither_skeleton", "mutantmonsters:mutant_skeleton"};
@@ -71,6 +71,8 @@ public final class RogueSummon {
     }
 
     private static final List<Rise> RISING = new ArrayList<>();
+    /** The last one raised (for the test command to look at). */
+    public static Mob last;
 
     private RogueSummon() {}
 
@@ -124,55 +126,85 @@ public final class RogueSummon {
             m.setNoAi(true);
             m.setInvulnerable(true);
             m.setPersistenceRequired();
-            var hp = m.getAttribute(Attributes.MAX_HEALTH);
-            if (hp != null) { hp.addPermanentModifier(new AttributeModifier(HEALTH, "helvar_rogue", 0.5, AttributeModifier.Operation.MULTIPLY_BASE)); m.setHealth(m.getMaxHealth()); }
+            Bearers.raise(m, 1);                           // his banner, his armour where it fits: he sent it
+            m.setCustomName(net.minecraft.network.chat.Component.literal("Envoy of Helvar").withStyle(ChatFormatting.AQUA));
+            m.setCustomNameVisible(true);
             m.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
-            spectral(level, m);
             level.addFreshEntity(m);
             RISING.add(new Rise(m, top, p.getUUID()));
+            last = m;
             HelvarVoice.speak(level, ground, p, HelvarVoice.Kind.RISE);
+            for (ServerPlayer o : level.players())
+                if (o.distanceToSqr(ground.getX(), ground.getY(), ground.getZ()) < 96 * 96) com.groid.cinematics.net.CineNetwork.send(o, new com.groid.cinematics.net.CineNetwork.RogueRise(ground.getX() + 0.5, top, ground.getZ() + 0.5));
             level.playSound(null, ground, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.4F, 0.6F);
             return true;
         }
         return false;
     }
 
-    /** Outlined in soul-blue for everyone (a scoreboard team's colour is the glow's colour). */
-    private static void spectral(ServerLevel level, Mob m) {
-        var sb = level.getScoreboard();
-        PlayerTeam team = sb.getPlayerTeam("groid_kept");
-        if (team == null) {
-            team = sb.addPlayerTeam("groid_kept");
-            team.setColor(ChatFormatting.AQUA);
-        }
-        sb.addPlayerToTeam(m.getStringUUID(), team);
-    }
-
+    /**
+     * The rising, in beats: the seal burns and the ground quakes (the client draws that), the earth cracks, then it comes up out of the stone in
+     * a pillar of soul-fire, and when it stands the ground bursts outward and it roars.
+     */
     private static void rise() {
         for (var it = RISING.iterator(); it.hasNext(); ) {
             Rise r = it.next();
             Mob m = r.mob;
             if (m.isRemoved() || !(m.level() instanceof ServerLevel level)) { it.remove(); continue; }
             r.t++;
-            double from = r.ground - m.getBbHeight() - 0.4, y = from + (r.ground - from) * Math.min(1.0, r.t / (double) RISE_TICKS);
+            double from = r.ground - m.getBbHeight() - 0.4, k = Math.min(1.0, Math.max(0.0, (r.t - EMERGE_FROM) / (double) (EMERGE_TO - EMERGE_FROM)));
+            double y = from + (r.ground - from) * (k * k * (3 - 2 * k));
             m.setPos(m.getX(), y, m.getZ());
             m.setDeltaMovement(0, 0, 0);
             m.fallDistance = 0;
-            double ang = r.t * 0.5;
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX() + Math.cos(ang) * 0.8, r.ground + 0.05 + r.t * 0.012, m.getZ() + Math.sin(ang) * 0.8, 1, 0, 0.02, 0, 0.01);
-            if (r.t % 4 == 0) {
-                BlockState below = level.getBlockState(BlockPos.containing(m.getX(), r.ground - 0.5, m.getZ()));
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), m.getX(), r.ground + 0.1, m.getZ(), 6, 0.5, 0.05, 0.5, 0.15);
+            double x = m.getX(), z = m.getZ();
+            BlockState below = level.getBlockState(BlockPos.containing(x, r.ground - 0.5, z));
+            var crack = new BlockParticleOption(ParticleTypes.BLOCK, below);
+            if (r.t % 12 == 1 && r.t < EMERGE_TO) level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 1.5F + r.t / 80F, 0.6F);
+            if (r.t < EMERGE_FROM) {
+                // the quake: the stone lifts and falls
+                if (r.t % 3 == 0) {
+                    double a = level.random.nextDouble() * Math.PI * 2, d = 0.6 + r.t * 0.07;
+                    level.sendParticles(crack, x + Math.cos(a) * d, r.ground + 0.1, z + Math.sin(a) * d, 5, 0.25, 0.05, 0.25, 0.12);
+                }
+                if (r.t % 9 == 0) level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.5F + r.t / 90F, 0.35F);
             }
-            if (r.t % 20 == 1) level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.0F, 0.5F + r.t / 140F);
+            if (r.t == EMERGE_FROM) {
+                level.sendParticles(crack, x, r.ground + 0.2, z, 90, 1.4, 0.2, 1.4, 0.35);
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, r.ground + 0.2, z, 60, 0.8, 0.2, 0.8, 0.25);
+                level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 3F, 0.55F);
+                level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2F, 0.4F);
+            }
+            if (r.t > EMERGE_FROM && r.t < EMERGE_TO) {
+                // coming up: earth falling off it, soul-fire spiralling up its body
+                double ang = r.t * 0.55;
+                for (int i = 0; i < 3; i++) {
+                    double aa = ang + i * Math.PI * 2 / 3, hh = (r.t - EMERGE_FROM) * 0.03 + i * 0.4;
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(aa) * 0.9, r.ground + (hh % (m.getBbHeight() + 1)), z + Math.sin(aa) * 0.9, 1, 0, 0.03, 0, 0.01);
+                }
+                if (r.t % 2 == 0) level.sendParticles(crack, x, r.ground + 0.1, z, 6, 0.7, 0.1, 0.7, 0.2);
+                if (r.t % 25 == 0) level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.5F, 0.4F + (float) k * 0.4F);
+            }
             if (r.t >= RISE_TICKS) {
                 m.setNoAi(false);
                 m.setInvulnerable(false);
-                m.setPos(m.getX(), r.ground, m.getZ());
+                m.setPos(x, r.ground, z);
                 Player p = level.getPlayerByUUID(r.target);
                 if (p != null && p.isAlive()) m.setTarget(p);
-                level.sendParticles(ParticleTypes.SOUL, m.getX(), r.ground + 1, m.getZ(), 30, 0.5, 0.8, 0.5, 0.1);
-                level.playSound(null, m.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6F, 1.6F);
+                // it stands: the ground bursts outward and it roars
+                level.sendParticles(ParticleTypes.SONIC_BOOM, x, r.ground + 1, z, 1, 0, 0, 0, 0);
+                level.sendParticles(ParticleTypes.SOUL, x, r.ground + 1, z, 60, 0.7, 1.0, 0.7, 0.14);
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, r.ground + 0.2, z, 70, 2.2, 0.1, 2.2, 0.35);
+                level.sendParticles(crack, x, r.ground + 0.2, z, 80, 2.4, 0.1, 2.4, 0.5);
+                level.playSound(null, m.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.4F, 1.5F);
+                level.playSound(null, m.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5F, 0.45F);
+                level.playSound(null, m.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 2F, 0.5F);
+                // shoved back: nothing near it stands in its way
+                for (Player near : level.getEntitiesOfClass(Player.class, m.getBoundingBox().inflate(6, 2, 6))) {
+                    var away = near.position().subtract(m.position()).multiply(1, 0, 1).normalize().scale(0.9);
+                    near.push(away.x, 0.35, away.z);
+                    near.hurtMarked = true;
+                }
                 it.remove();
             }
         }

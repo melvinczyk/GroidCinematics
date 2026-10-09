@@ -46,9 +46,16 @@ public final class CineNetwork {
         }, b -> new HelvarSpeak(b.readUtf(), b.readUtf(), b.readBoolean()), HelvarSpeak::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(6, LedgerWrite.class, (m, b) -> {
             b.writeUtf(m.mob());
-            b.writeVarInt(m.place());
+            b.writeDouble(m.x());
+            b.writeDouble(m.y());
+            b.writeDouble(m.z());
             b.writeBoolean(m.rogue());
-        }, b -> new LedgerWrite(b.readUtf(), b.readVarInt(), b.readBoolean()), LedgerWrite::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        }, b -> new LedgerWrite(b.readUtf(), b.readDouble(), b.readDouble(), b.readDouble(), b.readBoolean()), LedgerWrite::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(7, RogueRise.class, (m, b) -> {
+            b.writeDouble(m.x());
+            b.writeDouble(m.y());
+            b.writeDouble(m.z());
+        }, b -> new RogueRise(b.readDouble(), b.readDouble(), b.readDouble()), RogueRise::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -120,10 +127,18 @@ public final class CineNetwork {
         }
     }
 
-    /** One of Helvar's kept falls, and it is written in the ledger on the player's screen. {@code mob}: the entity type's description id. */
-    public record LedgerWrite(String mob, int place, boolean rogue) {
+    /** One of Helvar's kept falls at (x, y, z): its soul is drawn into his ledger there. {@code mob}: the entity type's description id. */
+    public record LedgerWrite(String mob, double x, double y, double z, boolean rogue) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.LedgerClient.write(mob, place, rogue)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.death(mob, new Vec3(x, y, z), rogue)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A rogue soul is rising at (x, y, z): his seal burns into the ground and the earth shakes. */
+    public record RogueRise(double x, double y, double z) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.rise(new Vec3(x, y, z))));
             ctx.get().setPacketHandled(true);
         }
     }

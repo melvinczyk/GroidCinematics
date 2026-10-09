@@ -64,6 +64,15 @@ public final class SanctumWatcher {
         w.by = p.getUUID();
     }
 
+    /** Watches the candle at {@code pos} as if {@code p} had touched it (test command). */
+    public static void track(ServerLevel level, BlockPos pos, ServerPlayer p) {
+        WATCHED.computeIfAbsent(key(level.dimension(), pos), k -> {
+            Watch n = new Watch(level.dimension(), pos.immutable(), p.getUUID());
+            n.idleSince = level.getGameTime();
+            return n;
+        }).by = p.getUUID();
+    }
+
     private static boolean flag(BlockState s, String name) {
         return s.getBlock().getStateDefinition().getProperty(name) instanceof BooleanProperty b && s.getValue(b);
     }

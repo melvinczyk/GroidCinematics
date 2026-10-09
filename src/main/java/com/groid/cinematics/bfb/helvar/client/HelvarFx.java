@@ -47,18 +47,18 @@ import java.util.List;
  * </ul>
  */
 public final class HelvarFx {
-    static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
-    static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
+    public static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
+    public static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
     /** Soul-fire colours. */
-    static final int SOUL = 0x38E8FF, SOUL_DEEP = 0x1A6CFF, INK = 0xBFF6FF, EMBER = 0xFF8A2A, BLOOD = 0xFF2A3A;
+    public static final int SOUL = 0x38E8FF, SOUL_DEEP = 0x1A6CFF, INK = 0xBFF6FF, EMBER = 0xFF8A2A, BLOOD = 0xFF2A3A;
 
     private HelvarFx() {}
 
-    static float ramp(float t, float a, float b) {
+    public static float ramp(float t, float a, float b) {
         return b <= a ? (t >= a ? 1 : 0) : Mth.clamp((t - a) / (b - a), 0, 1);
     }
 
-    static float smooth(float k) {
+    public static float smooth(float k) {
         k = Mth.clamp(k, 0, 1);
         return k * k * (3 - 2 * k);
     }
@@ -73,7 +73,7 @@ public final class HelvarFx {
     // ------------------------------------------------------------------ the ledger
 
     /** One line of the ledger: who, what became of them, when it is written (scene tick), how it is written. */
-    record Entry(String name, String status, int at, int color, boolean scratched, boolean main) {}
+    public record Entry(String name, String status, int at, int color, boolean scratched, boolean main) {}
 
     /**
      * The page: names a player knows from the world (bosses they have fought or will, villages his Undead Army burned), the
@@ -103,9 +103,15 @@ public final class HelvarFx {
      */
     static void ledger(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, Vec3 front, float open, float alpha,
                        List<Entry> entries, float time) {
+        ledger(pose, buffers, cam, at, front, open, alpha, entries, time, 1F);
+    }
+
+    /** The same ledger, {@code scale} times its size (the cutscene's is 1). */
+    public static void ledger(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, Vec3 front, float open, float alpha,
+                              List<Entry> entries, float time, float size) {
         if (alpha <= 0.01F || open <= 0.01F) return;
         Vec3 right = new Vec3(front.z, 0, -front.x);       // the reader's right (they face back along front)
-        double w = 3.4, h = 4.4 * open;
+        double w = 3.4 * size, h = 4.4 * size * open;
         Vec3 tl = at.add(right.scale(-w / 2)), tr = at.add(right.scale(w / 2));
         Vec3 bl = tl.add(0, -h, 0), br = tr.add(0, -h, 0);
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
@@ -121,14 +127,14 @@ public final class HelvarFx {
         buffers.endBatch(CineRenderTypes.glow());
         // the writing
         Font font = Minecraft.getInstance().font;
-        double s = 0.0115;
+        double s = 0.0115 * size;
         pose.pushPose();
-        frame(pose, cam, tl.add(right.scale(0.22)).add(0, -0.22, 0).add(front.scale(0.01)), right.scale(s), new Vec3(0, -s, 0), front.scale(s));
+        frame(pose, cam, tl.add(right.scale(0.22 * size)).add(0, -0.22 * size, 0).add(front.scale(0.01 * size)), right.scale(s), new Vec3(0, -s, 0), front.scale(s));
         float y = 0;
         float lineH = 13;
         for (Entry e : entries) {
             if (time < e.at) continue;
-            if (y * s > h - 0.35) break;
+            if (y * s > h - 0.35 * size) break;
             float age = time - e.at;
             int len = e.name.length();
             int shown = e.scratched ? len : Math.min(len, (int) (age * (e.main ? 0.9F : 2.2F)) + 1);
@@ -150,7 +156,7 @@ public final class HelvarFx {
             if (shown >= len && !e.status.isEmpty()) {
                 float sa = a * ramp(age, len / (e.main ? 0.9F : 2.2F), len / (e.main ? 0.9F : 2.2F) + 8);
                 String status = e.status;
-                float sx = (float) ((w - 0.44) / s / scale) - font.width(status);
+                float sx = (float) ((w - 0.44 * size) / s / scale) - font.width(status);
                 // a leader of dots between the name and what became of them
                 int nameEnd = font.width(e.name) + 4;
                 StringBuilder dots = new StringBuilder();
@@ -248,7 +254,7 @@ public final class HelvarFx {
     // ------------------------------------------------------------------ the seal
 
     /** His seal on the floor round {@code c}: a ring, a closed eye, a key beneath it; {@code k} how much of it burns. */
-    static void sigil(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 c, Vec3 front, double r, float k, float time) {
+    public static void sigil(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 c, Vec3 front, double r, float k, float time) {
         if (k <= 0.01F) return;
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
         Vec3 right = new Vec3(-front.z, 0, front.x);
@@ -310,14 +316,14 @@ public final class HelvarFx {
     }
 
     /** A soft light billboard (glow texture), additive. */
-    static void light(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 p, float r, int argb, ResourceLocation tex, float spin) {
+    public static void light(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 p, float r, int argb, ResourceLocation tex, float spin) {
         if (((argb >>> 24) & 255) < 2) return;
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(tex));
         Draw.billboard(vc, pose, cam, p, r, spin, argb);
     }
 
     /** A glowing chain of light between two points (a line of links). */
-    static void chain(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, int argb, float time) {
+    public static void chain(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, int argb, float time) {
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
         Vec3 d = b.subtract(a);
         int links = Math.max(2, (int) (d.length() / 0.35));

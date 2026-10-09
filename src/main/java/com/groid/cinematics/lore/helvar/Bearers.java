@@ -44,7 +44,7 @@ import java.util.WeakHashMap;
  */
 public final class Bearers {
     public static final String TAG = "GroidBanner", KEPT = "GroidKept", KEPT_UNTIL = "GroidKeptUntil";
-    private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102");
+    private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102"), ARMOR = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1104");
     private static final int MAX_KEPT = 6, KEPT_LIFE = 20 * 70;
 
     /** Entity types that may carry the banner (only those installed matter). */
@@ -81,8 +81,14 @@ public final class Bearers {
 
     /** Gives the mob the banner: tougher, and marked for the client. */
     public static void raise(Mob m) {
+        raise(m, 0);
+    }
+
+    /** {@code amp} 1: his envoy (a rogue soul), drawn larger. */
+    public static void raise(Mob m, int amp) {
         m.getPersistentData().putBoolean(TAG, true);
-        m.addEffect(new MobEffectInstance(HelvarEffects.BANNER.get(), MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
+        join(m, amp);
+        dress(m);
         var hp = m.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null && hp.getModifier(HEALTH) == null) {
             hp.addPermanentModifier(new AttributeModifier(HEALTH, "helvar_banner", 0.6, AttributeModifier.Operation.MULTIPLY_BASE));
@@ -93,10 +99,54 @@ public final class Bearers {
         BEARERS.add(m);
     }
 
+    public static final String TEAM_BEARER = "groid_banner", TEAM_ENVOY = "groid_kept";
+
+    /**
+     * Marks the mob for every client: mob effects are not sent to other clients, but a scoreboard team's members are, so the banner's
+     * bearers (and his envoys, whose team also colours their glow) are told apart by team.
+     */
+    public static void join(Mob m, int amp) {
+        var sb = m.level().getScoreboard();
+        String name = amp > 0 ? TEAM_ENVOY : TEAM_BEARER;
+        var t = sb.getPlayerTeam(name);
+        if (t == null) {
+            t = sb.addPlayerTeam(name);
+            t.setColor(amp > 0 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.DARK_AQUA);
+        }
+        if (sb.getPlayersTeam(m.getStringUUID()) != t) sb.addPlayerToTeam(m.getStringUUID(), t);
+    }
+
+    /** Helvar's own knight armour (and sword) on the vanilla zombies and skeletons that carry his banner; never dropped. */
+    private static void dress(Mob m) {
+        String id = id(m);
+        boolean sword = id.equals("minecraft:zombie") || id.equals("minecraft:husk") || id.equals("minecraft:wither_skeleton") || id.equals("minecraft:zombie_villager");
+        if (!id.startsWith("minecraft:") || id.equals("minecraft:zombie_villager")) return;
+        String[] items = {"knight_helmet", "knight_chestplate", "knight_leggings", "knight_boots"};
+        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < 4; i++) equip(m, slots[i], items[i]);
+        if (sword) {
+            m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD));
+            m.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
+        }
+        var armor = m.getAttribute(Attributes.ARMOR);
+        if (armor != null && armor.getModifier(ARMOR) == null) armor.addPermanentModifier(new AttributeModifier(ARMOR, "helvar_banner", 8, AttributeModifier.Operation.ADDITION));
+    }
+
+    private static void equip(Mob m, net.minecraft.world.entity.EquipmentSlot slot, String item) {
+        var it = ForgeRegistries.ITEMS.getValue(new ResourceLocation("block_factorys_bosses", item));
+        if (it == null || it == net.minecraft.world.item.Items.AIR) return;
+        m.setItemSlot(slot, new net.minecraft.world.item.ItemStack(it));
+        m.setDropChance(slot, 0F);
+    }
+
     @SubscribeEvent
     public static void joined(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m)) return;
-        if (isBearer(m)) BEARERS.add(m);
+        if (isBearer(m)) {
+            BEARERS.add(m);
+            join(m, m.getPersistentData().getBoolean(RogueSummon.TAG) ? 1 : 0);
+        }
         if (m.getPersistentData().contains(KEPT_UNTIL)) KEPT_SET.add(m);
     }
 
@@ -105,12 +155,16 @@ public final class Bearers {
         if (e.phase != TickEvent.Phase.END) return;
         for (Mob m : new ArrayList<>(BEARERS)) {
             if (m.isRemoved() || !m.isAlive()) { BEARERS.remove(m); continue; }
-            if (m.tickCount % 40 != 7 || !(m.level() instanceof ServerLevel level) || !(m.getTarget() instanceof Player p) || !p.isAlive()) continue;
+            if (m.tickCount % 40 != 7 || !(m.level() instanceof ServerLevel level)) continue;
+            Player p = m.getTarget() instanceof Player t && t.isAlive() ? t : level.getNearestPlayer(m, 28);
+            if (p == null || p.isSpectator() || !p.isAlive()) continue;
             empower(level, m);
             long now = level.getGameTime();
-            if (now >= m.getPersistentData().getLong("GroidNextRaise") && m.distanceToSqr(p) < 24 * 24) {
-                if (raiseKept(level, m, p)) m.getPersistentData().putLong("GroidNextRaise", now + 20 * (14 + m.getRandom().nextInt(10)));
+            if (now >= m.getPersistentData().getLong("GroidNextRaise") && m.distanceToSqr(p) < 28 * 28) {
+                if (raiseKept(level, m, p)) m.getPersistentData().putLong("GroidNextRaise", now + 20 * (18 + m.getRandom().nextInt(10)));
             }
+            String me = m.getUUID().toString();
+            for (Mob k : KEPT_SET) if (k.isAlive() && me.equals(k.getPersistentData().getString("GroidKeptBy")) && k.getTarget() == null) hunt(k, p);
         }
         for (Mob m : new ArrayList<>(KEPT_SET)) {
             if (m.isRemoved() || !m.isAlive()) { KEPT_SET.remove(m); continue; }
@@ -127,19 +181,25 @@ public final class Bearers {
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, bearer.getX(), bearer.getY() + bearer.getBbHeight() + 0.4, bearer.getZ(), 3, 0.2, 0.1, 0.2, 0.01);
     }
 
-    /** The scroll: raises a few of the kept beside the bearer (undead only), up to a cap. */
+    private static final int ESCORT = 5;
+    /** Summoner Scrolls' own undead summons (their spectral look and all); vanilla undead if that mod is missing. */
+    private static final String[] ESCORT_TYPES = {"summonerscrolls:zombie_summon", "summonerscrolls:skeleton_summon", "summonerscrolls:husk_summon",
+            "summonerscrolls:stray_summon", "summonerscrolls:zombie_summon"};
+    private static final String[] ESCORT_FALLBACK = {"minecraft:zombie", "minecraft:skeleton", "minecraft:husk", "minecraft:stray", "minecraft:zombie"};
+
+    /** The scroll: the bearer's five (spectral undead from Summoner Scrolls) are raised round it, and raised again as they fall. */
     private static boolean raiseKept(ServerLevel level, Mob bearer, Player target) {
         UUID me = bearer.getUUID();
         long mine = KEPT_SET.stream().filter(k -> k.isAlive() && me.toString().equals(k.getPersistentData().getString("GroidKeptBy"))).count();
-        if (mine >= MAX_KEPT) return false;
-        boolean nether = level.dimension() == Level.NETHER;
-        String[] pool = nether ? new String[]{"minecraft:wither_skeleton", "minecraft:wither_skeleton", "minecraft:skeleton"} : new String[]{"minecraft:zombie", "minecraft:skeleton", "minecraft:zombie"};
-        int n = Math.min(2 + (nether ? 1 : 0), (int) (MAX_KEPT - mine));
+        int n = (int) (ESCORT - mine);
+        if (n <= 0) return false;
         int made = 0;
         for (int i = 0; i < n; i++) {
-            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(pool[bearer.getRandom().nextInt(pool.length)]));
+            ResourceLocation id = new ResourceLocation(ESCORT_TYPES[(int) ((mine + i) % ESCORT_TYPES.length)]);
+            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(id) ? ForgeRegistries.ENTITY_TYPES.getValue(id)
+                    : ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(ESCORT_FALLBACK[(int) ((mine + i) % ESCORT_FALLBACK.length)]));
             if (type == null || !(type.create(level) instanceof Mob k)) continue;
-            double a = bearer.getRandom().nextDouble() * Math.PI * 2, r = 2 + bearer.getRandom().nextDouble() * 2;
+            double a = bearer.getRandom().nextDouble() * Math.PI * 2, r = 2 + bearer.getRandom().nextDouble() * 2.5;
             BlockPos at = BlockPos.containing(bearer.getX() + Math.cos(a) * r, bearer.getY(), bearer.getZ() + Math.sin(a) * r);
             if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty() || !level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()) at = bearer.blockPosition();
             k.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, bearer.getRandom().nextFloat() * 360F, 0);
@@ -147,11 +207,11 @@ public final class Bearers {
             k.getPersistentData().putBoolean(KEPT, true);
             k.getPersistentData().putString("GroidKeptBy", me.toString());
             k.getPersistentData().putLong(KEPT_UNTIL, level.getGameTime() + KEPT_LIFE);
-            k.setTarget(target);
             k.setPersistenceRequired();
             level.addFreshEntity(k);
             KEPT_SET.add(k);
-            level.sendParticles(ParticleTypes.SOUL, k.getX(), k.getY() + 0.2, k.getZ(), 12, 0.3, 0.1, 0.3, 0.06);
+            hunt(k, target);
+            level.sendParticles(ParticleTypes.SOUL, k.getX(), k.getY() + 0.2, k.getZ(), 14, 0.3, 0.1, 0.3, 0.06);
             made++;
         }
         if (made > 0) {
@@ -159,6 +219,16 @@ public final class Bearers {
             level.sendParticles(ParticleTypes.ENCHANT, bearer.getX(), bearer.getY() + 1, bearer.getZ(), 30, 0.6, 0.8, 0.6, 0.4);
         }
         return made > 0;
+    }
+
+    /** Sends a raised soul at the player (Summoner Scrolls' summons are owner-bound: they are told who to hunt). */
+    static void hunt(Mob k, Player target) {
+        if (target == null) return;
+        k.setTarget(target);
+        if (k instanceof net.minecraft.world.entity.NeutralMob nm) {
+            nm.setPersistentAngerTarget(target.getUUID());
+            nm.setRemainingPersistentAngerTime(600);
+        }
     }
 
     private static void puff(ServerLevel level, Mob m) {
@@ -171,19 +241,35 @@ public final class Bearers {
     public static void died(LivingDeathEvent e) {
         if (!(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel level)) return;
         if (isBearer(m)) {
+            var team = level.getScoreboard().getPlayersTeam(m.getStringUUID());
+            if (team != null) level.getScoreboard().removePlayerFromTeam(m.getStringUUID(), team);
             level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 28, 0.35, 0.7, 0.35, 0.09);
             level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.2F, 0.7F);
             String me = m.getUUID().toString();
             for (Mob k : new ArrayList<>(KEPT_SET)) if (me.equals(k.getPersistentData().getString("GroidKeptBy")) && k.isAlive()) puff(level, k);
-            ledger(level, m, false);
+            if (!m.getPersistentData().getBoolean(RogueSummon.TAG)) ledger(level, m, false);
         }
     }
 
     /** Writes a fall in the ledger on the screen of every player near it. */
     public static void ledger(ServerLevel level, LivingEntity m, boolean rogue) {
-        int place = level.dimension() == Level.NETHER ? 1 : level.dimension() == Level.END ? 2 : 0;
         for (ServerPlayer p : level.players())
-            if (!p.isSpectator() && p.distanceToSqr(m) < 32 * 32) CineNetwork.send(p, new CineNetwork.LedgerWrite(m.getType().getDescriptionId(), place, rogue));
+            if (!p.isSpectator() && p.distanceToSqr(m) < 40 * 40) CineNetwork.send(p, new CineNetwork.LedgerWrite(m.getType().getDescriptionId(), m.getX(), m.getY(), m.getZ(), rogue));
+    }
+
+    /** The kept hunt players only: nothing of Helvar's turns on its own side (Summoner Scrolls' summons would take the bearer for an enemy). */
+    @SubscribeEvent
+    public static void retarget(net.minecraftforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getEntity().getPersistentData().getBoolean(KEPT) && !(e.getNewTarget() instanceof Player)) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void noFriendlyFire(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        var src = e.getSource().getEntity();
+        if (src == null) return;
+        boolean theirs = src.getPersistentData().getBoolean(KEPT) || src.getPersistentData().getBoolean(TAG);
+        if (theirs && !(e.getEntity() instanceof Player)) e.setCanceled(true);
+        if (e.getEntity().getPersistentData().getBoolean(KEPT) && !(src instanceof Player)) e.setCanceled(true);
     }
 
     /** Raised souls leave nothing behind (no farming the banner), and no experience. */

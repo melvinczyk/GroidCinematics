@@ -35,7 +35,7 @@ public final class LoreCommand {
             })));
         root.then(Commands.literal("ledger").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), 0, false));
+            CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), p.getX() + p.getLookAngle().x * 4, p.getY(), p.getZ() + p.getLookAngle().z * 4, false));
             return 1;
         }));
         root.then(Commands.literal("banner").executes(c -> {
@@ -50,9 +50,45 @@ public final class LoreCommand {
         }));
         root.then(Commands.literal("rogue").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            if (!RogueSummon.summon(p.serverLevel(), p)) c.getSource().sendFailure(Component.literal("No room to rise nearby."));
+            if (!RogueSummon.summon(p.serverLevel(), p)) {
+                c.getSource().sendFailure(Component.literal("No room to rise nearby."));
+                return 0;
+            }
+            // turn to face it
+            double dx = RogueSummon.last.getX() - p.getX(), dz = RogueSummon.last.getZ() - p.getZ();
+            p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90), 12F);
             return 1;
         }));
+        // a Treacherous Candle (Jaden's Nether Expansion) three blocks ahead, walked through its beats by hand: place, lit, done, lost
+        for (String step : new String[]{"place", "lit", "done", "lost"}) {
+            root.then(Commands.literal("candle").then(Commands.literal(step).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                var level = p.serverLevel();
+                var look = p.getLookAngle();
+                var pos = net.minecraft.core.BlockPos.containing(p.getX() + look.x * 3, p.getY(), p.getZ() + look.z * 3);
+                var block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("netherexp", "treacherous_candle"));
+                if (block == null || block == net.minecraft.world.level.block.Blocks.AIR) {
+                    c.getSource().sendFailure(Component.literal("Jaden's Nether Expansion is not installed."));
+                    return 0;
+                }
+                var st = level.getBlockState(pos);
+                if (step.equals("place")) st = block.defaultBlockState();
+                else if (!st.is(block)) {
+                    c.getSource().sendFailure(Component.literal("Place the candle first."));
+                    return 0;
+                }
+                if (step.equals("lit")) st = set(st, "lit", true);
+                if (step.equals("done")) st = set(st, "completed", true);
+                if (step.equals("lost")) st = set(set(st, "lit", false), "completed", false);
+                level.setBlock(pos, st, 3);
+                com.groid.cinematics.lore.helvar.SanctumWatcher.track(level, pos, p);
+                return 1;
+            })));
+        }
         e.getDispatcher().register(root);
+    }
+
+    private static net.minecraft.world.level.block.state.BlockState set(net.minecraft.world.level.block.state.BlockState s, String name, boolean v) {
+        return s.getBlock().getStateDefinition().getProperty(name) instanceof net.minecraft.world.level.block.state.properties.BooleanProperty b ? s.setValue(b, v) : s;
     }
 }

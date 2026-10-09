@@ -288,7 +288,8 @@ VOICES = {
     # The Deep's chorus (Scylla's reference, many voices, lowered): below a whisper's volume would be lost under the water
     'leviathan': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05, cdown=-4),
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
-    'helvar': dict(engine='clone', pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # Modal, cost first (2026-10-09): one container (L4), three takes a line
+    'helvar': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
@@ -353,7 +354,6 @@ DIRECTION = {
     'wrath': IGNIS + 'Cold, righteous fury rising: the voice swelling, resonant, building to a roar but still controlled.',
     'roar': IGNIS + 'A mighty battle cry that shakes the hall: explosive, thunderous, triumphant, at full strength.',
     'quiet': IGNIS + 'A dying king at peace at last: quiet, weary, breathing slowly, the fire in the voice finally gone.',
-    'h_laugh': HELVAR + 'A low, slow, contemptuous laugh: dry and quiet, from the chest, never loud, a man amused by a candle going out.',
     'h_scorn': HELVAR + 'Cold amusement: unhurried, quietly mocking, a clerk pitying a debtor.',
     'h_dry': HELVAR + 'Dry, unimpressed, almost bored: a short remark said to himself, with a faint trace of respect.',
     'read': HELVAR + 'Here you are reading names aloud from a ledger, to yourself: a low murmur, unhurried, almost bored, '
@@ -478,9 +478,9 @@ BARKS = {
         'c_scorn1': ('Again? The candle does not want you.', 'h_scorn'),
         'c_scorn2': ('Persistence. A fine quality in the kept.', 'h_scorn'),
         'c_scorn3': ('I could set a place for you.', 'menace'),
-        'c_laugh1': ('Hah... hah hah.', 'h_laugh'),
-        'c_laugh2': ('Ha. Ha ha ha ha.', 'h_laugh'),
-        'c_laugh3': ('Hm. Hahaha.', 'h_laugh'),
+        'c_laugh1': ('Hm. Amusing.', 'h_dry'),
+        'c_laugh2': ('How very amusing.', 'h_scorn'),
+        'c_laugh3': ('So it is written.', 'h_dry'),
         # his rogue summons (HelvarRogue): a kept soul rises for a player carrying scrolls
         'c_rise1': ('Rise.', 'menace'),
         'c_rise2': ('Another page for the ledger. Go and collect it.', 'grave'),
