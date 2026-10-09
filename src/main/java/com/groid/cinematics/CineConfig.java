@@ -22,6 +22,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
+    public static final ForgeConfigSpec.BooleanValue FAIRKEEPERS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -54,6 +55,10 @@ public final class CineConfig {
                 .define("azazel", true);
         AZAZEL_TRUE = b.comment("The True Azazel (his body, in the Maze): the Sleeper Wakes (his mask used on him), the choice (Bow or Refuse), two phases and the Hand Opens (his death).")
                 .define("azazel_true", true);
+        b.pop();
+        b.push("dungeonnowloading");
+        FAIRKEEPERS = b.comment("The Fairkeepers, Boros and Ouros: the Duel of Duality (a Serpent Caller woken, by the Redstone Idol or any other way).")
+                .define("fairkeepers", true);
         b.pop();
         b.push("hadean_breathe");
         HADEAN = b.comment("The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).")
