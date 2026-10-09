@@ -362,6 +362,11 @@ def m_eye(w, h, face, rnd):
     return im, im.copy()
 
 
+R['hide'] = [(8, 10, 13), (14, 17, 21), (21, 25, 30), (30, 35, 41), (42, 48, 55), (58, 66, 74)]
+R['shag'] = [(4, 5, 7), (8, 9, 12), (12, 14, 18), (18, 21, 26), (27, 31, 37), (40, 46, 53)]
+R['boneold'] = [(52, 50, 46), (84, 80, 72), (118, 112, 100), (156, 148, 132), (192, 184, 166), (222, 214, 196)]
+
+
 def m_ribs(w, h, face, rnd):
     """A ribcage: bone bars over a hollow lit with soul fire (the light between the bars is glow)."""
     if face in ('up', 'down'):
@@ -381,6 +386,10 @@ def m_ribs(w, h, face, rnd):
 
 
 MATERIALS.update({
+    'hide': lambda w, h, f, r: (surface(R['hide'], w, h, f, r, base=0.5, grad=0.3, wear=0.22, streak=True), None),
+    'shag': lambda w, h, f, r: m_cloth(w, h, f, r, tat=True, ramp='shag'),
+    'boneold': lambda w, h, f, r: (surface(R['boneold'], w, h, f, r, base=0.55, grad=0.28, wear=0.18), None),
+    'skullold': lambda w, h, f, r: m_skull(w, h, f, r, 'boneold'),
     'ribs': m_ribs,
     'helm': lambda w, h, f, r: m_plate(w, h, f, r, lames=True),
     'plate_rivet': lambda w, h, f, r: m_plate(w, h, f, r, rivets=True),

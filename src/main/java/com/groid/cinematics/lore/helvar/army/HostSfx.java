@@ -14,6 +14,16 @@ public final class HostSfx {
     public static final SoundEvent WARHORN = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.warhorn"));
     public static final SoundEvent BOOM = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.boom"));
 
+    /** The nightmare's voices and the Cavalier's (a recording of real neighs, dropped and torn: tools/make_rider_sfx.py). */
+    public static final SoundEvent RIDER_NEIGH = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.rider.neigh")),
+            RIDER_HURT = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.rider.hurt")),
+            RIDER_ROAR = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.rider.roar")),
+            RIDER_CHARGE = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.rider.charge")),
+            RIDER_DEATH = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.rider.death")),
+            CAV_NEIGH = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.cav.neigh")),
+            CAV_HURT = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.cav.hurt")),
+            CAV_DEATH = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.cav.death"));
+
     private HostSfx() {}
 
     /** One great beat at {@code at}, heard from afar. */

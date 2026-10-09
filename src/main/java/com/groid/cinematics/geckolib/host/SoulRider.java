@@ -1,5 +1,6 @@
 package com.groid.cinematics.geckolib.host;
 
+import com.groid.cinematics.lore.helvar.army.HostSfx;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
 import com.groid.cinematics.lore.helvar.army.SoulRiders;
 import net.minecraft.ChatFormatting;
@@ -141,8 +142,7 @@ public class SoulRider extends RiderBoss {
                 chargeAt = -1;
                 chargeEnd = now + CHARGE_RIDE;
                 trampled.clear();
-                sound(SoundEvents.SKELETON_HORSE_AMBIENT, 3F, 0.3F);
-                sound(SoundEvents.RAVAGER_ROAR, 1.6F, 0.5F);
+                sound(HostSfx.RIDER_CHARGE, 3F, 1F);
             }
             return;
         }
@@ -200,7 +200,7 @@ public class SoulRider extends RiderBoss {
             roars++;
             roarAt = now + ROAR_WIND;
             play("roar", ROAR_WIND + 36);
-            sound(SoundEvents.SKELETON_HORSE_DEATH, 3F, 0.3F);
+            sound(HostSfx.RIDER_ROAR, 3F, 1F);
             return;
         }
         float cd = frenzied() ? 0.65F : 1F;
@@ -213,7 +213,7 @@ public class SoulRider extends RiderBoss {
             reapAt = now + REAP_WIND;
             nextReap = now + (int) (20 * 6 * cd) + random.nextInt(30);
             play("reap", REAP_WIND + 24);
-            sound(SoundEvents.SKELETON_HORSE_AMBIENT, 3F, 0.4F);
+            sound(HostSfx.RIDER_NEIGH, 3F, 1F);
             SoulFx.decal(server(), position(), 7.6F, REAP_WIND);
             return;
         }
@@ -230,7 +230,7 @@ public class SoulRider extends RiderBoss {
             chargeAt = now + CHARGE_WIND;
             setState(S_CHARGE);
             getNavigation().stop();
-            sound(SoundEvents.SKELETON_HORSE_AMBIENT, 2.5F, 0.4F);
+            sound(HostSfx.RIDER_NEIGH, 2.5F, 0.9F);
             return;
         }
         if (d < 2.8 && now >= nextKick) {                           // anyone under its hooves
@@ -302,8 +302,7 @@ public class SoulRider extends RiderBoss {
         ServerLevel l = server();
         l.sendParticles(ParticleTypes.SONIC_BOOM, getX(), getY() + 2, getZ(), 1, 0, 0, 0, 0);
         l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.3, getZ(), 80, 4, 0.1, 4, 0.2);
-        sound(SoundEvents.ENDER_DRAGON_GROWL, 3F, 0.5F);
-        sound(SoundEvents.WITHER_SPAWN, 1.6F, 0.7F);
+        sound(HostSfx.RIDER_ROAR, 3.5F, 1F);
         for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(9, 3, 9), v -> v != this && !isAlliedTo(v) && v.isAlive())) {
             Vec3 out = v.position().subtract(position()).multiply(1, 0, 1).normalize();
             v.push(out.x * 1.4, 0.5, out.z * 1.4);
@@ -363,21 +362,21 @@ public class SoulRider extends RiderBoss {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SKELETON_HORSE_AMBIENT;
+        return HostSfx.RIDER_NEIGH;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource s) {
-        return SoundEvents.SKELETON_HORSE_HURT;
+        return HostSfx.RIDER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SKELETON_HORSE_DEATH;
+        return HostSfx.RIDER_DEATH;
     }
 
     @Override
     public float getVoicePitch() {
-        return 0.4F;
+        return 1.0F;
     }
 }
