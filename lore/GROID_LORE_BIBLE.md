@@ -743,6 +743,34 @@ of frame.]` No words. The believers keep kneeling, confused, to nothing. Then `l
 
 **Death:** the mod's own death line ✔. `[Every Underzealot collapses at once.]`
 
+> **AS BUILT (Groid Cinematics 0.15.0; supersedes the draft above).** The True Azazel is the Chariot's *body*: headless, seated on his
+> throne in the Maze, and the Azazel Mask (the Chariot's trophy, the "head" the player took) is what wakes him. His voice is the Chariot's,
+> broken up (distorted, a throat the size of a hall); his ten lines from the Cult mod are kept, in order, and voiced.
+>
+> **The Sleeper Wakes.** Dark; the believers' hands scraping the stone; the headless body on its throne. What the Chariot was comes down
+> through the roof as light and sinks into his chest; the mask leaves your hand and takes its place; the head snaps up. *"Mind... and body.
+> Whole again."* He rises to twelve blocks. *"You. The man who took my head." "The mortal who laid me to rest."* *"The thing you broke in
+> the Nether was only my thought. A farce, to warm the stage for you."* *"Yet you dared face me after your heresy." "I should gouge your eyes,
+> and cut your tongue." "But nay. You impressed me."* *"The Builders thought the chains were theirs. The knight thinks his throne is his. They
+> were my hands, and they never knew."* *"The Grown tend the root of the world, and call it a garden. I mean to close my hand around it."*
+> *"So I shall give you a chance. To atone for your sins. I shall bestow upon you an option. To become of my league."* *"Every gem you carry
+> is a piece of me. Every blade you break feeds me. Be a hand of mine, and keep them."* *"That is my mercy." "So. Approach, beast... and bow
+> at my feet."* Title: AZAZEL. Then the offer, on a screen: **Bow** or **Refuse**.
+>
+> **The Bow.** On your knees, filmed from where you kneel: his hand comes down over you, crimson honey falls through the light. *"Good. Open
+> your hands." "Wear my wreath. Speak my words. Hunger as I hunger." "Go up. Tend my congregation. I will call."* White; the mod sends
+> you home in his wreath with a quota (it is his cultist now). **The Refusal.** *"Pride. I taught you that, too." "Then die holding it."*
+> The spear into the floor; the maze answers; the fight.
+>
+> **Phases.** 70%: a blow, a hand to the mask, the mask split: *"You fight like the one who took my head." "Again. Make me remember what
+> pain is."* 30%: he goes to a knee, the spear driven in beside him, and rises with the mask gone: *"I chained gods. Did you think I would
+> fear a mortal?" "Then see what I made of them."*
+>
+> **The Hand Opens** (death). The knees go; the spear falls. *"So... the hand opens." "I taught the world to grasp... and it never let go."*
+> Every believer in the maze falls at once; the gems he held roll from his open hand; the roots of the world light under the floor. *"Hold
+> it well, little thief. It will not let go of you either." "Beneath the maze... the roots remember."* He goes down on his face. Ledger:
+> `azazel_dead`. Title: THE HAND OPENS.
+
 ### II.5.4 IGNIS — the Burning Arena ✔
 1. `[The arena's fire is low, pale, smothered. In the alcoves, Treacherous Candles ✔ burn with Helvar's blue flame.]`
 2. `[Ignis forms out of the coals, kneeling, with chains of blue fire at his wrists.]`

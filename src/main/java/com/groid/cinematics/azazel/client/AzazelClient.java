@@ -2,6 +2,7 @@ package com.groid.cinematics.azazel.client;
 
 import com.benji.netherman.NetherExp;
 import com.groid.cinematics.azazel.AzazelBeats;
+import com.groid.cinematics.azazel.AzazelTrueBeats;
 import com.groid.cinematics.client.ClientScenes;
 import com.groid.cinematics.client.CullingCompat;
 import com.groid.cinematics.client.dev.AutoShot;
@@ -16,8 +17,8 @@ public final class AzazelClient {
     private AzazelClient() {}
 
     public static void init(IEventBus modBus) {
-        if (AutoShot.mode().startsWith("azazel")) {
-            AutoShot.otherPlan = AzazelShots::plan;
+        if (AutoShot.mode().startsWith("azaz")) {
+            AutoShot.otherPlan = AutoShot.mode().startsWith("azaztrue") ? AzazelTrueShots::plan : AzazelShots::plan;
             // a fresh world each run (the gradle task deletes it): the Nether is the Nether whatever the overworld is
             AutoShot.world = "azazel_flat";
             AutoShot.flat = true;
@@ -25,7 +26,17 @@ public final class AzazelClient {
         // registered after the mod's own (mods.toml: AFTER), so ours is the one kept
         modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerEntityRenderer(NetherExp.AZAZEL.get(), AzazelCineRenderer::new));
+        modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(NetherExp.AZAZEL_HUMAN.get(), AzazelTrueRenderer::new));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AzazelTrueChoice.class);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            ClientScenes.register(AzazelTrueBeats.WAKE, AzazelTrueWakeScript::new);
+            ClientScenes.register(AzazelTrueBeats.REFUSE, AzazelTrueRefuseScript::new);
+            ClientScenes.register(AzazelTrueBeats.BOW, AzazelTrueBowScript::new);
+            ClientScenes.register(AzazelTrueBeats.PHASE[0], () -> new AzazelTruePhaseScript(1));
+            ClientScenes.register(AzazelTrueBeats.PHASE[1], () -> new AzazelTruePhaseScript(2));
+            ClientScenes.register(AzazelTrueBeats.DEATH, AzazelTrueDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("netherman", "azazel_human"));
             ClientScenes.register(AzazelBeats.DESCENT, AzazelDescentScript::new);
             ClientScenes.register(AzazelBeats.FALL, AzazelFallScript::new);
             ClientScenes.register(AzazelBeats.PHASE[0], () -> new AzazelPhaseScript(1));

@@ -62,6 +62,54 @@ public final class AzazelCommands {
                                 AzazelLedger.set(ctx.getSource().getServer(), StringArgumentType.getString(ctx, "flag")) ? 1 : 0)))
                         .then(Commands.literal("clear").then(Commands.argument("flag", StringArgumentType.word()).executes(ctx ->
                                 AzazelLedger.clear(ctx.getSource().getServer(), StringArgumentType.getString(ctx, "flag")) ? 1 : 0))))
+                .then(Commands.literal("true")
+                        .then(Commands.literal("spawn").executes(ctx -> {
+                            // a dormant True Azazel in front of the player (as the mod's egg makes him), on his throne's spot
+                            var src = ctx.getSource();
+                            var level = src.getLevel();
+                            var at = src.getPosition().add(net.minecraft.world.phys.Vec3.directionFromRotation(0, src.getRotation().y).scale(22));
+                            var type = com.benji.netherman.NetherExp.AZAZEL_HUMAN.get();
+                            var a = type.create(level);
+                            if (a == null) return 0;
+                            a.moveTo(at.x, at.y, at.z, src.getRotation().y + 180F, 0);
+                            return level.addFreshEntity(a) ? 1 : 0;
+                        }))
+                        .then(Commands.literal("wake").executes(ctx -> setTrueState(ctx.getSource(), 1)))
+                        .then(Commands.literal("hurt").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
+                            var a = nearestTrue(ctx.getSource());
+                            if (a == null) return 0;
+                            a.setHealth(a.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
+                            return 1;
+                        })))
+                        .then(Commands.literal("kill").executes(ctx -> {
+                            var a = nearestTrue(ctx.getSource());
+                            if (a == null) return 0;
+                            a.setHealth(0F);
+                            return 1;
+                        }))
+                        .then(Commands.literal("purge").executes(ctx -> {
+                            int n = 0;
+                            for (var level : ctx.getSource().getServer().getAllLevels()) {
+                                for (var e : level.getAllEntities()) {
+                                    if (e instanceof com.benji.netherman.entity.AzazelHumanEntity) {
+                                        e.discard();
+                                        n++;
+                                    }
+                                }
+                            }
+                            int count = n;
+                            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + count + " True Azazel(s)."), true);
+                            return n;
+                        }))
+                        .then(Commands.literal("quiet")
+                                .then(Commands.literal("on").executes(ctx -> {
+                                    AzazelTrueDirector.quiet = true;
+                                    return 1;
+                                }))
+                                .then(Commands.literal("off").executes(ctx -> {
+                                    AzazelTrueDirector.quiet = false;
+                                    return 1;
+                                }))))
                 .then(Commands.literal("quiet")
                         .then(Commands.literal("on").executes(ctx -> {
                             AzazelDirector.quiet = true;
@@ -71,6 +119,23 @@ public final class AzazelCommands {
                             AzazelDirector.quiet = false;
                             return 1;
                         }))));
+    }
+
+    private static com.benji.netherman.entity.AzazelHumanEntity nearestTrue(CommandSourceStack src) {
+        var pos = src.getPosition();
+        var a = src.getLevel().getEntitiesOfClass(com.benji.netherman.entity.AzazelHumanEntity.class, new AABB(pos, pos).inflate(96)).stream().filter(e -> e.isAlive())
+                .min(Comparator.comparingDouble(e -> e.distanceToSqr(pos))).orElse(null);
+        if (a == null) src.sendFailure(Component.literal("No True Azazel within 96 blocks."));
+        return a;
+    }
+
+    /** What the mod's mask does to him: his state 1 (waking) (the director takes it from there). */
+    private static int setTrueState(CommandSourceStack src, int state) {
+        var a = nearestTrue(src);
+        if (a == null) return 0;
+        a.getEntityData().set(com.benji.netherman.entity.AzazelHumanEntity.BOSS_STATE, state);
+        a.getEntityData().set(com.benji.netherman.entity.AzazelHumanEntity.DIALOGUE_TICK, 0);
+        return 1;
     }
 
     private static AzazelEntity nearest(CommandSourceStack src) {

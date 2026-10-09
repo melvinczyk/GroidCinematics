@@ -54,25 +54,28 @@ public final class AzazelAnims {
 
     private static void load() {
         clips = new HashMap<>();
-        try {
-            var res = Minecraft.getInstance().getResourceManager().getResource(GroidCinematics.id("animations/azazel_cine.json"));
-            if (res.isEmpty()) {
-                GroidCinematics.LOG.warn("[cine] no Azazel clips");
-                return;
-            }
-            try (var in = new InputStreamReader(res.get().open(), StandardCharsets.UTF_8)) {
-                JsonObject anims = JsonParser.parseReader(in).getAsJsonObject().getAsJsonObject("animations");
-                for (var e : anims.entrySet()) {
-                    JsonObject a = e.getValue().getAsJsonObject();
-                    float length = a.get("animation_length").getAsFloat();
-                    boolean loop = a.has("loop") && a.get("loop").getAsBoolean();
-                    Map<String, Track> bones = new HashMap<>();
-                    for (var b : a.getAsJsonObject("bones").entrySet()) bones.put(b.getKey(), track(b.getKey(), b.getValue().getAsJsonObject(), length));
-                    clips.put(e.getKey().replace("azazel.", ""), new Clip(length, loop, bones));
+        // the Chariot's, then the True Azazel's (their names do not meet)
+        for (String file : new String[]{"animations/azazel_cine.json", "animations/azazel_human_cine.json"}) {
+            try {
+                var res = Minecraft.getInstance().getResourceManager().getResource(GroidCinematics.id(file));
+                if (res.isEmpty()) {
+                    GroidCinematics.LOG.warn("[cine] no Azazel clips in {}", file);
+                    continue;
                 }
+                try (var in = new InputStreamReader(res.get().open(), StandardCharsets.UTF_8)) {
+                    JsonObject anims = JsonParser.parseReader(in).getAsJsonObject().getAsJsonObject("animations");
+                    for (var e : anims.entrySet()) {
+                        JsonObject a = e.getValue().getAsJsonObject();
+                        float length = a.get("animation_length").getAsFloat();
+                        boolean loop = a.has("loop") && a.get("loop").getAsBoolean();
+                        Map<String, Track> bones = new HashMap<>();
+                        for (var b : a.getAsJsonObject("bones").entrySet()) bones.put(b.getKey(), track(b.getKey(), b.getValue().getAsJsonObject(), length));
+                        clips.put(e.getKey().replace("azazel.", ""), new Clip(length, loop, bones));
+                    }
+                }
+            } catch (Exception ex) {
+                GroidCinematics.LOG.error("[cine] bad Azazel clips in {}", file, ex);
             }
-        } catch (Exception ex) {
-            GroidCinematics.LOG.error("[cine] bad Azazel clips", ex);
         }
     }
 
