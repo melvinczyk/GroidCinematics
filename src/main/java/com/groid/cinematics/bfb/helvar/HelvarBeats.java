@@ -91,13 +91,17 @@ public final class HelvarBeats {
      * </pre>
      */
     public static final class Villain {
-        public final int open = 0, warn, push, claim, ledger, whip, far, fade, end;
+        /** warn/warn2/warn3: three short sentences with a silence between each; claim/claim2: two. */
+        public final int open = 0, warn, warn2, warn3, push, claim, claim2, ledger, whip, far, fade, end;
 
         public Villain() {
             warn = 100;
-            push = warn + len("v_warn", 130) - 24;
+            warn2 = warn + len("v_warn1", 24) + 40;
+            warn3 = warn2 + len("v_warn2", 60) + 30;
+            push = warn3 + len("v_warn3", 44) - 24;
             claim = push + 46;
-            ledger = claim + len("v_claim", 150) + 14;
+            claim2 = claim + len("v_claim1", 70) + 34;
+            ledger = claim2 + len("v_claim2", 44) + 14;
             whip = ledger + 130;
             far = whip + 14;
             fade = far + 50;
