@@ -39,6 +39,10 @@ public final class CineNetwork {
             b.writeUtf(m.bank());
             b.writeUtf(m.line());
         }, b -> new Bark(b.readUtf(), b.readUtf()), Bark::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
+            b.writeVarInt(m.entity());
+            b.writeVarInt(m.action());
+        }, b -> new Choose(b.readVarInt(), b.readVarInt()), Choose::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void send(ServerPlayer player, Object msg) {
@@ -94,6 +98,17 @@ public final class CineNetwork {
     public record Bark(String bank, String line) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CineSound.bark(bank, line)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the answer to the True Azazel's offer ({@code action} 0 bow, 1 refuse). */
+    public record Choose(int entity, int action) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null) com.groid.cinematics.azazel.AzazelTrueDirector.choose(sender, entity, action);
+            });
             ctx.get().setPacketHandled(true);
         }
     }

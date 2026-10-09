@@ -20,6 +20,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
+    public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
 
     static {
@@ -51,6 +52,8 @@ public final class CineConfig {
         b.push("netherman");
         AZAZEL = b.comment("The Divine Chariot (Azazel's mind): the Descent (every summon and re-form) and the Mind Broken (its death, which also unlocks the Fallen Gems ledger flag).")
                 .define("azazel", true);
+        AZAZEL_TRUE = b.comment("The True Azazel (his body, in the Maze): the Sleeper Wakes (his mask used on him), the choice (Bow or Refuse), two phases and the Hand Opens (his death).")
+                .define("azazel_true", true);
         b.pop();
         b.push("hadean_breathe");
         HADEAN = b.comment("The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).")

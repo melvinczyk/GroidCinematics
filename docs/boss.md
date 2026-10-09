@@ -4,8 +4,8 @@ One block per boss worked on in a branch. Short on purpose; the lore is `lore/GR
 
 ## The Divine Chariot (Azazel's mind, Cult of Azazel `netherman`)
 
-Package `com.groid.cinematics.azazel`, config `netherman.azazel`. Only the Nether Chariot. The True Azazel (`azazel_human`, Overworld
-Maze) is untouched. Redone from scratch in 0.12.0 (branch `claude/azazel-redo`).
+Package `com.groid.cinematics.azazel`, config `netherman.azazel`. Redone from scratch in 0.12.0 (branch `claude/azazel-redo`). The True
+Azazel (`azazel_human`, Overworld Maze) is below (0.15.0, branch `claude/true-azazel`).
 
 ### Scenes
 
@@ -98,6 +98,40 @@ Frames land in `run/screenshots/cine_azazel_*`; `python tools/sheet.py "cine_aza
 Verified in game (Forge 47.4.10, Cult of Azazel 1.1.4.12): the rite (player-placed) -> Descent -> hurt to 49% -> phase 1 -> 24% -> phase 2 ->
 last blow -> Mind Broken -> the mod's own ending (gold, barrel, removal) -> ledger flag set. Re-form (a bare `/summon`, what Entity
 Respawner makes) -> Descent; spawn command -> Descent; second death. (see the run log in the PR / commit message for the final result.)
+
+## The True Azazel (his body, Cult of Azazel `netherman:azazel_human`, the Maze)
+
+Config `netherman.azazel_true`; `AzazelTrueDirector` (server), `AzazelTrueBeats` (ticks), `client/AzazelTrue*` (scripts). Voice: the Chariot's
+(`azazel` bank, lines `t_*`), cloned again from his own recordings. Clips: `animations/azazel_human_cine.json`, from
+`tools/gen_azazel_human_anims.py` (previewed with `tools/bb_azazel.py`, `GEO=azazel_human TEX=azazel_human ANIMJAR=azazel_human.animation.json`).
+
+| Scene | Key | When | Length |
+|---|---|---|---|
+| The Sleeper Wakes | `azazel_true_wake` | his mask used on the headless body (the mod's state 1) | ~100 s |
+| The Bow | `azazel_true_bow` | the offer answered Bow | ~15 s |
+| The Refusal | `azazel_true_refuse` | the offer answered Refuse | ~12 s |
+| The First Crack / The Spear Unbound | `azazel_true_phase1` / `_phase2` | 70% health / the mod's phase 2 (30%) | ~10 s each |
+| The Hand Opens | `azazel_true_death` | his death (state 100, or any instant kill) | ~35 s |
+
+How the mod runs him (read from `libs/cultofazazelforge-1.1.4.12.jar`): `BOSS_STATE` 0 dormant on the throne; his Azazel Trophy (the Chariot's
+mask) used on him -> 1 (20 ticks) -> 2 (ten lines, `AzazelHumanCutsceneScreen`, 900 ticks) -> 3 (the offer, two buttons, 200 ticks, then the fight)
+-> 4 (30 ticks) -> 5 (the fight); 100/101 death (a screen; his loot, the barrel and removal at 180 ticks). Bow (packet action 0): the mod
+teleports the player home, builds a barrel of his armour and quota items, tags them `AzazelCultist` and removes him. Refuse (action 1): state 4.
+
+How a scene holds him: as the Chariot's (invisible, unhurt, pinned in the mod's quiet state 1 with its clock kept at 0, a client-only copy
+filmed), the mod's state restored after. The offer is answered on **our** screen (`AzazelTrueChoice`, which replaces the mod's own at state 3
+once the Sleeper Wakes has been watched), over `CineNetwork.Choose`; the server plays the Bow or the Refusal and then calls the mod's own
+`ServerPayloadHandler.handleAzazelCutscene` for that player, so its ending of each is unchanged. His death ends at state 101 / tick 170, ten
+ticks before the mod's own removal; `AzazelLedger` gets `azazel_dead` when his body is let go.
+
+The ten lines the mod prints for him are kept in order and voiced (`t_l1`..`t_l10`); between them: the Chariot was only his thought (a farce
+to warm the stage), the Builders' chains and Helvar's throne were his hands, the Grown tend the root of the world and he means to close his
+hand round it, every gem is a piece of him: be one of his hands. In death: the world grasped and never let go, and it will not let go of
+the player either; under the maze the roots remember.
+
+Testing: `./gradlew runClient -Pautoshot=azaztrue` (also `azaztruebow`, `azaztruewake`, `azaztruephase`, `azaztruedeath`): the Maze's
+throne room (`netherman:maze_lpart2`) placed in the superflat dev world, the mask used by command (`/groidcine azazel true wake`), the offer
+answered as a click. Dev commands: `/groidcine azazel true spawn|wake|hurt <percent>|kill|purge|quiet on|off`.
 
 ## The Hadean Enforcer (Hadean Breathe 0.25.5 on vzling 0.98.7)
 
