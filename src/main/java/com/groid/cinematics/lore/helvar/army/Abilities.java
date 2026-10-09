@@ -60,6 +60,7 @@ public final class Abilities {
             return;
         }
         if ("beast".equals(d.getString(Units.KIND))) BEASTS.add(m);
+        Drums.join(m);
     }
 
     @SubscribeEvent

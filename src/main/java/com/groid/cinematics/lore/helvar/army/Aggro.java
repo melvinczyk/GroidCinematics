@@ -2,6 +2,7 @@ package com.groid.cinematics.lore.helvar.army;
 
 import com.groid.cinematics.lore.helvar.Bearers;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,21 @@ public final class Aggro {
     public static final int LOSE = 20 * 14;
     private static final String SEEN = "GroidSeen";
 
+    public static final double HOST_REACH = 90;
+
     private Aggro() {}
+
+    /** The nearest survival player within {@code reach} of this unit, seen or not (the host does not lose anyone behind a wall or a bush). */
+    public static ServerPlayer nearestPlayer(ServerLevel level, Mob m, double reach) {
+        ServerPlayer best = null;
+        double bd = reach * reach;
+        for (ServerPlayer p : level.players()) {
+            if (p.isSpectator() || p.isCreative() || !p.isAlive()) continue;
+            double d = m.distanceToSqr(p);
+            if (d < bd) { best = p; bd = d; }
+        }
+        return best;
+    }
 
     public static boolean hosts(LivingEntity e) {
         return e instanceof Mob && Abilities.helvars(e);

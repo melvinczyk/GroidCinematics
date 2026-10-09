@@ -43,13 +43,13 @@ import java.util.UUID;
 public final class Camps {
     private static final String NAME = "groid_helvar_camps";
     public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 3, MAX_STRENGTH = 4, SPACING = 200;
-    private static final int PATROL_EVERY = 20 * 75, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
+    private static final int PATROL_EVERY = 20 * 40, RALLY_EVERY = 20 * 50, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;
         public ResourceKey<Level> dim;
         public BlockPos pos;
-        public long nextPatrol, plantedAt, nextMuster;
+        public long nextPatrol, plantedAt, nextMuster, nextRally, nextDrums, alarmAt;
         public int patrols, strength = 1, grace = 100;
         public double warpR = 6;                                   // how far the ground has turned (blocks); grows toward {@link #warpMax}
         public long warpSaved;
@@ -154,7 +154,7 @@ public final class Camps {
     }
 
     private static int cap(int strength) {
-        return 10 + strength * 5;
+        return 30 + strength * 15;
     }
 
     /** May a camp be planted here? Not near another, not near anyone's bed, not on water, and only so many in the world. */
@@ -209,6 +209,7 @@ public final class Camps {
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.getX() + 0.5, c.getY() + 0.2, c.getZ() + 0.5, 160, 4.5, 0.3, 4.5, 0.3);
         level.sendParticles(ParticleTypes.SONIC_BOOM, c.getX() + 0.5, c.getY() + 1.5, c.getZ() + 0.5, 1, 0, 0, 0, 0);
         level.playSound(null, c, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.6F);
+        HostSfx.horn(level, c.getX(), c.getZ(), HostDirector.HEAR + 80);
         for (ServerPlayer p : level.players())
             if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners, then the Standard");
     }
@@ -304,11 +305,40 @@ public final class Camps {
             if (now % 900 == 0) level.playSound(null, k.pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3F, 0.5F);
             List<Mob> garrison = level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 10), m -> m.isAlive()
                     && k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")) && !"banner".equals(m.getPersistentData().getString(Units.KIND)));
-            // the garrison keeps to its camp when it has no one to fight
+            garrison.removeIf(m -> m.getUUID().equals(k.standard));
+            // the alarm: the first sight of someone in its ground sounds the horn and turns the whole garrison on them
+            if (now - k.alarmAt > 20 * 150 && p.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) < 60 * 60) {
+                k.alarmAt = now;
+                HostSfx.horn(level, k.pos.getX(), k.pos.getZ(), HostDirector.HEAR);
+                if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
+            }
+            boolean rattled = false;
             for (Mob m : garrison) {
-                if (m.getUUID().equals(k.standard) || (m.getTarget() != null && m.getTarget().isAlive())) continue;
+                // none of the garrison ignores anyone in its ground: the nearest player within reach, seen or not
+                if (m.getTarget() == null || !m.getTarget().isAlive() || m.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) > (NEAR + 30) * (NEAR + 30)) {
+                    ServerPlayer prey = Aggro.nearestPlayer(level, m, Aggro.HOST_REACH);
+                    if (prey != null && prey.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) < (NEAR + 30) * (NEAR + 30)) m.setTarget(prey);
+                    else m.setTarget(null);
+                }
+                if (m.getTarget() != null) { rattled = true; continue; }
                 if (m.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) > LEASH * LEASH && now % 60 == m.getId() % 60)
                     m.getNavigation().moveTo(k.pos.getX() + 0.5, k.pos.getY(), k.pos.getZ() + 0.5, 0.9);
+            }
+            // while a banner stands its garrison is hard to hurt (one more reason to tear them down)
+            if (livingBanners(level, k) > 0)
+                for (Mob m : garrison) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 50, 0, true, false));
+            // the drums, heard across the country: you know where it is before you see it
+            if (now >= k.nextDrums) {
+                k.nextDrums = now + 20 * 14;
+                for (ServerPlayer o : level.players()) {
+                    double od = Math.hypot(o.getX() - k.pos.getX(), o.getZ() - k.pos.getZ());
+                    if (od <= HostDirector.HEAR && od > 40) HostSfx.drumsFrom(level, o, k.pos.getX(), k.pos.getZ(), 4F);
+                }
+            }
+            // blood drawn calls the warp: when the garrison is thinned and someone is in the camp, a fresh rank rises out of the ground
+            if (rattled && garrison.size() < cap(k.strength) / 2 && now >= k.nextRally && p.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) < 50 * 50) {
+                k.nextRally = now + RALLY_EVERY;
+                rally(level, k, p, 6 + k.strength * 4);
             }
             // a strong camp sends a host of its own at the nearest village
             if (k.strength >= 3 && now >= k.nextMuster) {
@@ -320,7 +350,7 @@ public final class Camps {
             if (now < k.nextPatrol) continue;
             if (garrison.size() >= cap(k.strength)) { k.nextPatrol = now + 20 * 30; continue; }
             patrol(level, k, p);
-            k.nextPatrol = now + PATROL_EVERY;
+            k.nextPatrol = now + (level.isNight() ? PATROL_EVERY / 2 : PATROL_EVERY);          // the dark is theirs: twice as often
             k.patrols++;
             d.setDirty();
         }
@@ -335,28 +365,48 @@ public final class Camps {
         }
     }
 
-    /** A patrol marches out of the warped ground: always legionaries and zombies, and the larger things as the camp grows. */
+    /** A patrol marches out of the warped ground: Legionaries, Archers and Zombies in numbers, drummers to beat for them, and the larger things as the camp grows. */
     private static void patrol(ServerLevel level, Camp k, Player target) {
-        List<String> kinds = new ArrayList<>(List.of("legionary", "legionary", "legionary", "archer", "archer", "zombie", "zombie"));
-        if (k.patrols % 3 == 2) kinds.add("cav");
-        if (k.strength >= 2) { kinds.add("binder"); kinds.add(level.random.nextBoolean() ? "charred" : "mutant"); }
-        if (k.strength >= 3) { kinds.add("charred"); kinds.add("revenant"); kinds.add("drummer"); }
-        if (k.strength >= 4) { kinds.add("mknight"); kinds.add("ossuary"); if (k.patrols % 2 == 0) kinds.add("beast"); }
+        List<String> kinds = new ArrayList<>();
+        for (int i = 0; i < 2 + k.strength; i++) { kinds.add("legionary"); kinds.add("legionary"); kinds.add("archer"); kinds.add("zombie"); }
+        if (k.patrols % 3 == 2) for (int i = 0; i < k.strength; i++) kinds.add("cav");
+        if (k.strength >= 2) { kinds.add("binder"); kinds.add("drummer"); kinds.add(level.random.nextBoolean() ? "charred" : "mutant"); kinds.add("charred"); }
+        if (k.strength >= 3) { kinds.add("charred"); kinds.add("revenant"); kinds.add("revenant"); kinds.add("drummer"); }
+        if (k.strength >= 4) { kinds.add("mknight"); kinds.add("ossuary"); kinds.add("drummer"); kinds.add("revenant"); if (k.patrols % 2 == 0) kinds.add("beast"); }
+        raise(level, k, kinds, target);
+        level.playSound(null, k.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2F, 0.5F);
+        HostSfx.horn(level, k.pos.getX(), k.pos.getZ(), HostDirector.HEAR);
+        if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
+    }
+
+    /** A fresh rank out of the warp: a mix of the camp's kinds, hardened as the camp is, already on the one who thinned the last. */
+    private static void rally(ServerLevel level, Camp k, Player target, int n) {
+        List<String> kinds = new ArrayList<>();
+        for (int i = 0; i < n; i++) kinds.add(i % 4 == 3 ? "archer" : i % 4 == 2 && k.strength >= 2 ? "charred" : i % 4 == 1 ? "zombie" : "legionary");
+        if (k.strength >= 2) kinds.add("drummer");
+        raise(level, k, kinds, target);
+        HostSfx.boom(level, net.minecraft.world.phys.Vec3.atCenterOf(k.pos), 9F, 0.6F);
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, k.pos.getX() + 0.5, k.pos.getY() + 1, k.pos.getZ() + 0.5, 80, 6, 1, 6, 0.1);
+    }
+
+    private static void raise(ServerLevel level, Camp k, List<String> kinds, Player target) {
         int i = 0;
         for (String kind : kinds) {
-            Mob m = Units.unit(level, kind, spot(level, k, i++, kinds.size()), k.standard);
+            BlockPos at = spot(level, k, i++, kinds.size());
+            if (at == null) continue;
+            Mob m = Units.unit(level, kind, at, k.standard);
             if (m == null) continue;
+            HostDirector.harden(m, k.strength + 1);                      // a camp's own are the match of a medium host's and better
             m.getPersistentData().putString("GroidCamp", k.standard.toString());
             level.addFreshEntity(m);
             m.setTarget(target);
         }
-        level.playSound(null, k.pos, SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 6F, 0.7F);
-        if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
     }
 
+    /** Dry open ground round the Standard (never water, never beneath it), or null. */
     private static BlockPos spot(ServerLevel level, Camp k, int i, int n) {
-        double a = i * Math.PI * 2 / n + level.random.nextDouble() * 0.5, r = 4 + level.random.nextDouble() * 3;
-        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, k.pos.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
+        double a = i * Math.PI * 2 / n + level.random.nextDouble() * 0.5, r = 6 + level.random.nextDouble() * 8;
+        return Land.find(level, k.pos.getX() + Math.cos(a) * r, k.pos.getZ() + Math.sin(a) * r, 12);
     }
 
     // ------------------------------------------------------------------ falling

@@ -169,40 +169,51 @@ public final class HostDirector {
 
     // ------------------------------------------------------------------ the roster
 
-    /** What a host of this tier marches with (front to back), {@code extra} more players than one. */
+    /** Army size by tier: small 100, medium 150, large 200, epic 200-250 (a little more for each extra player near the one it is sent for). */
+    public static int size(int tier, int extra) {
+        int base = switch (Math.max(1, Math.min(4, tier))) {
+            case 1 -> 100;
+            case 2 -> 150;
+            case 3 -> 200;
+            default -> 200 + new java.util.Random().nextInt(51);
+        };
+        return base + extra * (base / 10);
+    }
+
+    public static String tierName(int tier) {
+        return switch (Math.max(1, Math.min(4, tier))) { case 1 -> "small"; case 2 -> "medium"; case 3 -> "large"; default -> "epic"; };
+    }
+
+    /** What a host of this tier marches with (front to back): the specials of its tier, and the rest filled out in Legionaries, Soul Zombies and Archers. */
     public static List<String> roster(int tier, int extra) {
+        int t = Math.max(1, Math.min(4, tier));
         List<String> r = new ArrayList<>();
-        int legion = 14 + (tier >= 2 ? 4 : 0) + (tier >= 4 ? 4 : 0) + extra * 4, archers = 7 + (tier >= 2 ? 3 : 0) + extra * 2, zombies = 10 + (tier >= 3 ? 6 : 0) + extra * 2;
-        for (int i = 0; i < legion; i++) r.add("legionary");
-        for (int i = 0; i < zombies; i++) r.add("zombie");
         r.add("standard");
-        if (tier >= 2) r.add("charred");
-        if (tier >= 3) {
-            r.add("mutant");
-            r.add("charred");
-            r.add("revenant");
-        }
-        if (tier >= 4) {
-            r.add("mknight");
-            r.add("ossuary");
-            r.add("revenant");
-            r.add("bearer");
-            r.add("bearer");
-            r.add("bearer");
-        }
-        if (tier >= 2) r.add("drummer");
-        for (int i = 0; i < archers; i++) r.add("archer");
-        r.add("binder");
-        if (tier >= 2) r.add("binder");
-        if (tier >= 2) r.add("clerk");
-        if (tier >= 4) r.add("clerk");
-        int cav = tier >= 4 ? 4 : tier >= 2 ? 2 : 0;
-        for (int i = 0; i < cav; i++) r.add("cav");
+        add(r, "drummer", new int[]{2, 3, 5, 8}[t - 1]);
+        add(r, "binder", new int[]{1, 2, 3, 4}[t - 1]);
+        add(r, "clerk", new int[]{0, 1, 2, 3}[t - 1]);
+        add(r, "cav", new int[]{0, 4, 8, 16}[t - 1]);
+        add(r, "charred", new int[]{2, 4, 6, 10}[t - 1]);
+        add(r, "mutant", new int[]{0, 2, 4, 6}[t - 1]);
+        add(r, "revenant", new int[]{0, 2, 4, 8}[t - 1]);
+        add(r, "mknight", new int[]{0, 0, 2, 4}[t - 1]);
+        add(r, "ossuary", new int[]{0, 0, 0, 4}[t - 1]);
+        add(r, "bearer", new int[]{0, 0, 2, 6}[t - 1]);
+        int fill = Math.max(0, size(t, extra) - r.size());
+        int zombies = fill / 4, archers = fill / 4, legion = fill - zombies - archers;
+        add(r, "legionary", legion);
+        add(r, "zombie", zombies);
+        add(r, "archer", archers);
         return r;
+    }
+
+    private static void add(List<String> r, String kind, int n) {
+        for (int i = 0; i < n; i++) r.add(kind);
     }
 
     /** What a unit of this host has over its kind: the army is not what one player can cut down in a minute. */
     static void harden(Mob m, int tier) {
+        Units.add(m, net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 90);       // they will cross a county for you
         if (tier <= 1) return;
         Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 0.25 * (tier - 1));
         Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15 * (tier - 1));
@@ -218,6 +229,7 @@ public final class HostDirector {
         ServerLevel level = server.overworld();
         long now = level.getGameTime();
         boolean second = server.getTickCount() % 20 == 0;
+        if (server.getTickCount() % 40 == 0) Drums.tick(level);
         if (second) {
             Camps.tick(level);
             Warp.sky(level);
@@ -275,14 +287,8 @@ public final class HostDirector {
         d.hosts.add(h);
         d.setDirty();
         if (p != null) p.getPersistentData().putLong("GroidHostNext", level.getGameTime() + COOLDOWN);
-        // the horn, from where it musters
-        for (ServerPlayer o : level.players()) {
-            double dist = Math.hypot(o.getX() - h.x, o.getZ() - h.z);
-            if (dist > HEAR + 80) continue;
-            Vec3 dir = new Vec3(h.x - o.getX(), 0, h.z - o.getZ()).normalize().scale(Math.min(dist, 60));
-            o.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(SoundEvents.RAID_HORN, SoundSource.HOSTILE,
-                    o.getX() + dir.x, o.getY(), o.getZ() + dir.z, 9F, 0.6F, level.random.nextLong()));
-        }
+        // the war horn, from where it musters
+        HostSfx.horn(level, h.x, h.z, HEAR + 80);
         return h;
     }
 
@@ -375,6 +381,7 @@ public final class HostDirector {
         for (ServerPlayer o : level.players()) {
             if (o.isSpectator() || Math.hypot(o.getX() - h.x, o.getZ() - h.z) > MATERIALIZE) continue;
             if (!level.hasChunkAt(BlockPos.containing(h.x, 64, h.z))) continue;
+            if (Land.find(level, h.x, h.z, 48) == null) continue;      // over the sea: it marches on until there is land to stand on
             materialize(level, h);
             return;
         }
@@ -392,21 +399,24 @@ public final class HostDirector {
 
     /**
      * Where the {@code k}th unit of its rank stands, as {back, side} from the Standard-Bearer (back is how far behind him; negative is ahead).
-     * An army, not a crowd: a loose screen of Soul Zombies far ahead, then the Legionaries in ranks, the heavies about the Standard, the Drummer,
-     * the Archers in ranks well back, the Binders and Clerks behind them, the Cavalry out on both wings. Slots are kept by the unit and held on the march.
+     * An army, not a crowd: a loose screen of Soul Zombies far ahead, then the Legionaries in wide ranks, the heavies about the Standard, the
+     * Drummers among them, the Archers in ranks well back, the Binders and Clerks behind them, the Cavalry out on both wings. Each rank starts
+     * where the one before it ends (whatever the host's size). Slots are kept by the unit and held on the march.
      */
-    private static double[] slot(ServerLevel level, String kind, int k) {
+    private static double[] slot(ServerLevel level, String kind, int k, java.util.Map<String, Integer> n) {
         var r = level.random;
         double side = ((k + 1) / 2) * (k % 2 == 1 ? 1 : -1);          // 0, +1, -1, +2, -2 ...: ranks fill from the middle out
+        int legionRows = (n.getOrDefault("legionary", 0) + 14) / 15, heavyRows = (n.getOrDefault("heavy", 0) + 6) / 7, archerRows = (n.getOrDefault("archer", 0) + 11) / 12;
+        double heavyAt = -4 + legionRows * 3.4 + 3, archerAt = heavyAt + heavyRows * 4.5 + 6, rearAt = archerAt + archerRows * 3.4 + 5;
         return switch (rankOf(kind)) {
-            case "zombie" -> new double[]{-14 - (k % 3) * 3.5 - r.nextDouble() * 3, side * 4.2 + (r.nextDouble() - 0.5) * 2.5};
-            case "legionary" -> new double[]{-4 + (k / 9) * 4.5, ((k % 9 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 3.8};
+            case "zombie" -> new double[]{-14 - (k / 20) * 3.6 - r.nextDouble() * 2, (((k % 20) + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 3.6 + (r.nextDouble() - 0.5) * 2};
+            case "legionary" -> new double[]{-4 + (k / 15) * 3.4, ((k % 15 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 3.4};
             case "standard" -> new double[]{0, 0};
-            case "heavy" -> new double[]{4 + (k / 5) * 4.5, side * 5.5 + (k % 2 == 0 ? -2 : 2)};
-            case "drummer" -> new double[]{9, side * 3};
-            case "archer" -> new double[]{15 + (k / 8) * 3.5, ((k % 8 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 4.2};
-            case "rear" -> new double[]{26 + (k / 4) * 3.5, ((k % 4 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 5};
-            case "cav" -> new double[]{2 + (k / 2) * 5, (k % 2 == 0 ? 1 : -1) * (30 + (k / 2) * 2)};
+            case "heavy" -> new double[]{heavyAt + (k / 7) * 4.5, ((k % 7 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 5.5};
+            case "drummer" -> new double[]{heavyAt + 1 + (k / 4) * 4, ((k % 4) - 1.5) * 9};         // spread through the host, so each beats for those round it
+            case "archer" -> new double[]{archerAt + (k / 12) * 3.4, ((k % 12 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 3.6};
+            case "rear" -> new double[]{rearAt + (k / 5) * 3.5, ((k % 5 + 1) / 2) * (k % 2 == 1 ? 1 : -1) * 5};
+            case "cav" -> new double[]{2 + (k / 2) * 5, (k % 2 == 0 ? 1 : -1) * (34 + (k / 2) * 2)};
             default -> new double[]{10, side * 4};
         };
     }
@@ -417,7 +427,9 @@ public final class HostDirector {
         if (!t.contains(SLOT_BACK) || h.heading == null) return null;
         Vec3 f = h.heading, side = new Vec3(-f.z, 0, f.x);
         double back = t.getDouble(SLOT_BACK), off = t.getDouble(SLOT_OFF);
-        BlockPos g = ground(level, lead.getX() + side.x * off - f.x * back, lead.getZ() + side.z * off - f.z * back);
+        double sx = lead.getX() + side.x * off - f.x * back, sz = lead.getZ() + side.z * off - f.z * back;
+        BlockPos g = Land.at(level, sx, sz);
+        if (g == null) return null;                                // water or nothing there: it follows the leader instead
         return new Vec3(g.getX() + 0.5, g.getY(), g.getZ() + 0.5);
     }
 
@@ -431,15 +443,20 @@ public final class HostDirector {
         h.standard = null;
         h.materialized = true;                  // before its units join the world (Abilities#joined keeps only a live host's)
         h.heading = face;
-        java.util.Map<String, Integer> filled = new java.util.HashMap<>();
+        java.util.Map<String, Integer> filled = new java.util.HashMap<>(), counts = new java.util.HashMap<>();
         List<String> order = new ArrayList<>(h.roster.isEmpty() ? roster(h.tier, 0) : h.roster);
         if (h.total == 0) h.total = order.size();
+        for (String kind : order) counts.merge(rankOf(kind), 1, Integer::sum);
+        BlockPos centre = Land.find(level, h.x, h.z, 48);
+        if (centre == null) centre = ground(level, h.x, h.z);
         for (String kind : order) {
             int k = filled.merge(rankOf(kind), 1, Integer::sum) - 1;
-            double[] slot = slot(level, kind, k);
+            double[] slot = slot(level, kind, k, counts);
             double back = slot[0], off = slot[1];
-            BlockPos at = ground(level, h.x + side.x * off - face.x * back, h.z + side.z * off - face.z * back);
-            if (!level.hasChunkAt(at) || !level.getBlockState(at.below()).getFluidState().isEmpty()) at = ground(level, h.x, h.z);
+            // always on dry open ground: the nearest land to its slot, else beside the Standard (never in water, never under the earth)
+            BlockPos at = Land.find(level, h.x + side.x * off - face.x * back, h.z + side.z * off - face.z * back, 12);
+            if (at == null) at = Land.find(level, centre.getX() + (level.random.nextDouble() - 0.5) * 10, centre.getZ() + (level.random.nextDouble() - 0.5) * 10, 24);
+            if (at == null) at = centre;
             Mob m = Units.unit(level, kind, at, h.id);
             if (m == null) continue;
             harden(m, h.tier);
@@ -456,7 +473,7 @@ public final class HostDirector {
         h.farSince = -1;
         h.bar = new ServerBossEvent(Component.literal("Helvar's Host").withStyle(ChatFormatting.AQUA), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
         h.bar.setDarkenScreen(false);
-        level.playSound(null, ground(level, h.x, h.z), SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 12F, 0.55F);
+        HostSfx.horn(level, h.x, h.z, HEAR + 80);
         if (h.standard != null && level.getEntity(h.standard) instanceof HostEntities.Acts a) a.act("horn");
     }
 
@@ -510,25 +527,29 @@ public final class HostDirector {
                 return;
             }
         } else h.farSince = -1;
-        // perception: each acts on what it sees and hears; the first to notice shouts and its neighbours turn with it
+        // no unit of his ignores a player: it goes for the nearest one within reach, seen or not, and one that has found someone calls the host
         boolean engaged = false;
+        ServerPlayer prey = null;
         for (Mob m : alive) {
             if (m instanceof HostEntities.Ephemeral) continue;
-            if (m.getTarget() != null && m.getTarget().isAlive()) {
-                Aggro.keep(level, m);
-                if (m.getTarget() != null) engaged = true;
+            if (m.getTarget() != null && m.getTarget().isAlive() && !(m.getTarget() instanceof net.minecraft.world.entity.player.Player pl && (pl.isCreative() || pl.isSpectator()))) {
+                engaged = true;
+                if (prey == null && m.getTarget() instanceof ServerPlayer sp) prey = sp;
                 continue;
             }
-            var who = Aggro.notice(level, m);
-            if (who != null) {
-                Aggro.alert(level, m, who, Aggro.SHOUT);
+            ServerPlayer p = Aggro.nearestPlayer(level, m, Aggro.HOST_REACH);
+            if (p != null) {
+                m.setTarget(p);
+                if (prey == null) prey = p;
                 engaged = true;
             }
         }
+        if (prey != null && level.getServer().getTickCount() % 40 == 0) for (Mob m : alive)            // the whole host turns on whoever the first found
+            if (!(m instanceof HostEntities.Ephemeral) && m != standard && (m.getTarget() == null || !m.getTarget().isAlive()) && m.distanceTo(prey) < Aggro.HOST_REACH * 1.6) m.setTarget(prey);
         if (engaged && h.engagedAt < 0) {
             h.engagedAt = now;
             if (standard instanceof HostEntities.Acts a) a.act("horn");
-            level.playSound(null, standard != null ? standard.blockPosition() : lead.blockPosition(), SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 10F, 0.6F);
+            HostSfx.horn(level, standard != null ? standard.getX() : lead.getX(), standard != null ? standard.getZ() : lead.getZ(), HEAR);
         }
         if (engaged) reinforce(level, h, standard, alive, now);
         Vec3 g = goal(level, h);
@@ -579,13 +600,14 @@ public final class HostDirector {
 
     /** While it fights, the host does not run out: the Standard-Bearer calls more up out of the ground behind the line, in waves. */
     private static void reinforce(ServerLevel level, Host h, Mob standard, List<Mob> alive, long now) {
-        if (standard == null || h.waves >= 3 + h.tier || now - h.lastWave < 20 * 28 || alive.size() > h.total * 0.8) return;
+        if (standard == null || h.waves >= 4 + h.tier * 2 || now - h.lastWave < 20 * 28 || alive.size() > h.total * 0.8) return;
         h.lastWave = now;
         h.waves++;
-        int n = 3 + h.tier;
+        int n = 6 + h.tier * 4;
         for (int i = 0; i < n; i++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = 5 + level.random.nextDouble() * 4;
-            BlockPos at = ground(level, standard.getX() + Math.cos(a) * r, standard.getZ() + Math.sin(a) * r);
+            BlockPos at = Land.find(level, standard.getX() + Math.cos(a) * r, standard.getZ() + Math.sin(a) * r, 12);
+            if (at == null) continue;
             Mob m = Units.unit(level, i % 3 == 2 && h.tier >= 2 ? "archer" : i % 3 == 1 ? "zombie" : "legionary", at, h.id);
             if (m == null) continue;
             harden(m, h.tier);
@@ -594,7 +616,8 @@ public final class HostDirector {
             level.addFreshEntity(m);
             h.units.add(m.getUUID());
             h.total++;
-            if (standard.getTarget() != null) m.setTarget(standard.getTarget());
+            ServerPlayer tgt = Aggro.nearestPlayer(level, m, Aggro.HOST_REACH * 2);
+            if (tgt != null) m.setTarget(tgt);
         }
         HostSfx.boom(level, standard.position(), 8F, 0.7F);
         if (standard instanceof HostEntities.Acts a) a.act("horn");
