@@ -96,3 +96,11 @@ ${mod_description}
     versionRange="[1,)"
     ordering="AFTER"
     side="CLIENT"
+
+# Majrusz's Difficulty: our lang overrides (stage omens) must win over its own.
+[[dependencies.${mod_id}]]
+    modId="majruszsdifficulty"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
