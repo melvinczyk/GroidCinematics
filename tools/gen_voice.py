@@ -925,6 +925,7 @@ LEAKS_BY = {
                'feel free to go off and die'),
     'leviathan': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
     'scylla': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
+    'hadean': ('if it isnt', "if it isn't", 'the bloody finger', 'the end is nigh', 'that alone deserves', 'hunter of bloody fingers', 'i am yura'),
     'ignis': ('i see you', 'you cannot hide', 'there is no life in the void of death', 'you'),
     'maledictus': ("i've been waiting for this", 'ive been waiting for this', 'i have been waiting for this', "you're not from here", 'you are not from here',
                    'we got a tradition', 'it means i get a piece', "that was for balder", 'now show me this god killer'),

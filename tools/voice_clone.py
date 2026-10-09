@@ -139,6 +139,10 @@ FILE_SOURCES = {
     'azazel': ('~/Downloads/White Mask Varré Voice Lines Elden Ring.mp3', [
         (0.0, 11.3, 'Oh, yes, tarnished are we. Come to the lands between for the Elden Ring, hmm? Of course you have. No shame in it.'),
         (18.7, 31.8, 'You are maidenless, a bit player, fully divorced from the strength of runes. Yes, feel free to go off and die in a ditch somewhere.')]),
+    # the Hadean Enforcer: Yura, hunter of Bloody Fingers (Elden Ring), the user's pick (2026-10-08, ~/Desktop/enforcer.mp3)
+    'hadean': ('~/Desktop/enforcer.mp3', [
+        (0.0, 7.44, "If it isn't Nerijus, the Bloody Finger. The end is nigh for you."),
+        (19.22, 26.68, 'That alone deserves commendation. I am Yura, hunter of Bloody Fingers, Tarnished.')]),
 }
 
 # which reference lines the clone hears (a long prompt is slow on an 8 GB card and no better): boss -> indices in SOURCES
