@@ -39,6 +39,11 @@ public final class CineNetwork {
             b.writeUtf(m.bank());
             b.writeUtf(m.line());
         }, b -> new Bark(b.readUtf(), b.readUtf()), Bark::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(5, HelvarSpeak.class, (m, b) -> {
+            b.writeUtf(m.line());
+            b.writeUtf(m.laugh());
+            b.writeBoolean(m.face());
+        }, b -> new HelvarSpeak(b.readUtf(), b.readUtf(), b.readBoolean()), HelvarSpeak::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -98,6 +103,14 @@ public final class CineNetwork {
     public record Bark(String bank, String line) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CineSound.bark(bank, line)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Helvar speaks outside a fight (the Sanctum candles, a rogue soul): maybe a laugh first, maybe his face for a moment. */
+    public record HelvarSpeak(String line, String laugh, boolean face) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.HelvarClient.speak(line, laugh, face)));
             ctx.get().setPacketHandled(true);
         }
     }

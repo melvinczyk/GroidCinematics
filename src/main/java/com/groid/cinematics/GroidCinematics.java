@@ -31,6 +31,7 @@ public final class GroidCinematics {
         bus.addListener(this::setup);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreEvents.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.SanctumWatcher.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.client.LoreQuotes.class);
