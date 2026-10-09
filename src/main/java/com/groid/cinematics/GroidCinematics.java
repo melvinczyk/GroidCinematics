@@ -30,6 +30,10 @@ public final class GroidCinematics {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
         bus.addListener(this::setup);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
+            bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.client.LoreTooltips::onTooltip);
+        });
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.alexscaves.AlexCavesCompat.init(bus);
