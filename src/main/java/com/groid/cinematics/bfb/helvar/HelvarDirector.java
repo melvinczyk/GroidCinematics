@@ -98,7 +98,7 @@ public final class HelvarDirector {
     }
 
     @Nullable
-    private static ServerBossEvent bossEvent(UnderworldKnightEntity h) {
+    static ServerBossEvent bossEvent(UnderworldKnightEntity h) {
         try {
             if (bossEventField == null) bossEventField = field(AbstractBossEntity.class, "bossEvent");
             return (ServerBossEvent) bossEventField.get(h);
@@ -112,6 +112,11 @@ public final class HelvarDirector {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof UnderworldKnightEntity h) || !(event.getLevel() instanceof ServerLevel)) return;
+        if (h.getPersistentData().getBoolean(HelvarVillain.TAG)) {
+            // the opening's own Helvar: a prop for one scene, none of the fight's logic (gone if it was saved mid-scene)
+            if (event.loadedFromDisk()) h.discard();
+            return;
+        }
         TRACKED.add(h);
         if (event.loadedFromDisk()) {
             if (h.getPersistentData().contains(HELD)) release(h, true);

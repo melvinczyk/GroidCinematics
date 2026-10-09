@@ -10,6 +10,7 @@ import com.groid.cinematics.bfb.helvar.client.HelvarFallScript;
 import com.groid.cinematics.bfb.helvar.client.HelvarIntroScript;
 import com.groid.cinematics.bfb.helvar.client.HelvarRenderer;
 import com.groid.cinematics.bfb.helvar.client.HelvarShots;
+import com.groid.cinematics.bfb.helvar.client.HelvarVillainScript;
 import com.groid.cinematics.client.ClientScenes;
 import com.groid.cinematics.client.CullingCompat;
 import com.groid.cinematics.client.dev.AutoShot;
@@ -52,6 +53,7 @@ final class BfbClient {
             ClientScenes.register(HelvarBeats.INTRO, HelvarIntroScript::new);
             ClientScenes.register(HelvarBeats.FALL, HelvarFallScript::new);
             ClientScenes.register(HelvarBeats.DEATH, HelvarDeathScript::new);
+            ClientScenes.register(HelvarBeats.VILLAIN, HelvarVillainScript::new);
             CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "underworld_knight"));
         }));
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
@@ -73,6 +75,7 @@ final class BfbClient {
     }
 
     private static boolean helvarScene() {
-        return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH);
+        return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH)
+                || ClientScenes.running(HelvarBeats.VILLAIN);
     }
 }
