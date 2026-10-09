@@ -30,6 +30,8 @@ import java.util.Set;
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
 public final class AzazelLedger extends SavedData {
     public static final String CHARIOT_DEAD = "chariot_dead";
+    /** The True Azazel (his body) has died. */
+    public static final String TRUE_DEAD = "azazel_dead";
     public static final String OBJECTIVE = "groid_ledger";
     private static final String NAME = "groidcinematics_azazel";
 

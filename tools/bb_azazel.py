@@ -22,6 +22,7 @@ JAR = os.path.join(ROOT, 'libs', 'cultofazazelforge-1.1.4.12.jar')
 OURS = os.environ.get('ANIMS', os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/azazel_cine.json'))
 GEO = os.environ.get('GEO', 'azazel')  # azazel or azazel_lowhp
 TEX = os.environ.get('TEX', 'azazel')  # azazel, azazel_damaged, azazel_gold, azazel_pray
+ANIMJAR = os.environ.get('ANIMJAR', 'azazel.animation.json')  # the True Azazel: GEO=azazel_human TEX=azazel_human ANIMJAR=azazel_human.animation.json
 
 
 def ev(js):
@@ -35,7 +36,7 @@ def extract():
     os.makedirs(CACHE, exist_ok=True)
     with zipfile.ZipFile(JAR) as z:
         geo = z.read('assets/netherman/geo/%s.geo.json' % GEO).decode()
-        anim = z.read('assets/netherman/animations/azazel.animation.json').decode()
+        anim = z.read('assets/netherman/animations/' + ANIMJAR).decode()
         tex = os.path.join(CACHE, TEX + '.png')
         open(tex, 'wb').write(z.read('assets/netherman/textures/entity/%s.png' % TEX))
     return geo, anim, tex
@@ -49,7 +50,7 @@ def open_model():
     w, h = Image.open(tex).size
     bb_mcp.tool('create_texture', {'name': TEX + '.png', 'data': tex, 'width': w, 'height': h})
     ev('Texture.all.forEach(t => t.use_as_default = true); Canvas.updateAll(); true')
-    files = [('azazel.animation.json', anim)]
+    files = [(ANIMJAR, anim)]
     if os.path.exists(OURS):
         files.append(('azazel_cine.json', open(OURS).read()))
     for name, content in files:

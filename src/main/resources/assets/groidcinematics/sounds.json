@@ -1037,5 +1037,201 @@
         "name": "groidcinematics:voice/scylla/whisper_fall"
       }
     ]
+  },
+  "voice.azazel.t_bow1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_bow1"
+      }
+    ]
+  },
+  "voice.azazel.t_bow2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_bow2"
+      }
+    ]
+  },
+  "voice.azazel.t_bow3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_bow3"
+      }
+    ]
+  },
+  "voice.azazel.t_d1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_d1"
+      }
+    ]
+  },
+  "voice.azazel.t_d2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_d2"
+      }
+    ]
+  },
+  "voice.azazel.t_d3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_d3"
+      }
+    ]
+  },
+  "voice.azazel.t_d4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_d4"
+      }
+    ]
+  },
+  "voice.azazel.t_farce": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_farce"
+      }
+    ]
+  },
+  "voice.azazel.t_gems": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_gems"
+      }
+    ]
+  },
+  "voice.azazel.t_hands": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_hands"
+      }
+    ]
+  },
+  "voice.azazel.t_l1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l1"
+      }
+    ]
+  },
+  "voice.azazel.t_l10": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l10"
+      }
+    ]
+  },
+  "voice.azazel.t_l2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l2"
+      }
+    ]
+  },
+  "voice.azazel.t_l3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l3"
+      }
+    ]
+  },
+  "voice.azazel.t_l4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l4"
+      }
+    ]
+  },
+  "voice.azazel.t_l5": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l5"
+      }
+    ]
+  },
+  "voice.azazel.t_l6": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l6"
+      }
+    ]
+  },
+  "voice.azazel.t_l7": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l7"
+      }
+    ]
+  },
+  "voice.azazel.t_l8": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l8"
+      }
+    ]
+  },
+  "voice.azazel.t_l9": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_l9"
+      }
+    ]
+  },
+  "voice.azazel.t_p1a": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_p1a"
+      }
+    ]
+  },
+  "voice.azazel.t_p1b": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_p1b"
+      }
+    ]
+  },
+  "voice.azazel.t_p2a": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_p2a"
+      }
+    ]
+  },
+  "voice.azazel.t_p2b": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_p2b"
+      }
+    ]
+  },
+  "voice.azazel.t_refuse1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_refuse1"
+      }
+    ]
+  },
+  "voice.azazel.t_refuse2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_refuse2"
+      }
+    ]
+  },
+  "voice.azazel.t_root": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_root"
+      }
+    ]
+  },
+  "voice.azazel.t_whole": {
+    "sounds": [
+      {
+        "name": "groidcinematics:voice/azazel/t_whole"
+      }
+    ]
   }
 }

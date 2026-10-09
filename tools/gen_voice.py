@@ -239,6 +239,40 @@ LINES = {
         'dust': 'Every blade you break gives my power back as dust.',
         'mine': 'That is mine!',
         'keep': 'Keep it, then. My body will come for it.',
+        # the True Azazel (his body, the Maze): the Sleeper Wakes. The ten lines the Cult of Azazel mod gives him are kept (t_l1..t_l10); between
+        # them, what he is: the mind that was only a farce, the hands he has been using, the root he means to close his hand round
+        't_whole': 'Mind... and body. Whole again.',
+        't_l1': 'You. The man who took my head.',
+        't_l2': 'The mortal who laid me to rest.',
+        't_farce': 'The thing you broke in the Nether was only my thought. A farce, to warm the stage for you.',
+        't_l3': 'Yet you dared face me after your heresy.',
+        't_l4': 'I should gouge your eyes, and cut your tongue.',
+        't_l5': 'But nay. You impressed me.',
+        't_hands': 'The Builders thought the chains were theirs. The knight thinks his throne is his. They were my hands, and they never knew.',
+        't_root': 'The Grown tend the root of the world, and call it a garden. I mean to close my hand around it.',
+        't_l6': 'So I shall give you a chance.',
+        't_l7': 'To atone for your sins. I shall bestow upon you an option.',
+        't_l8': 'To become of my league.',
+        't_gems': 'Every gem you carry is a piece of me. Every blade you break feeds me. Be a hand of mine, and keep them.',
+        't_l9': 'That is my mercy.',
+        't_l10': 'So. Approach, beast... and bow at my feet.',
+        # refused: the fight
+        't_refuse1': 'Pride. I taught you that, too.',
+        't_refuse2': 'Then die holding it.',
+        # bowed: a hand of his
+        't_bow1': 'Good. Open your hands.',
+        't_bow2': 'Wear my wreath. Speak my words. Hunger as I hunger.',
+        't_bow3': 'Go up. Tend my congregation. I will call.',
+        # the fight: the first crack (70%), the unbound spear (30%)
+        't_p1a': 'You fight like the one who took my head.',
+        't_p1b': 'Again. Make me remember what pain is.',
+        't_p2a': 'I chained gods. Did you think I would fear a mortal?',
+        't_p2b': 'Then see what I made of them.',
+        # the Hand Opens
+        't_d1': 'So... the hand opens.',
+        't_d2': 'I taught the world to grasp... and it never let go.',
+        't_d3': 'Hold it well, little thief. It will not let go of you either.',
+        't_d4': 'Beneath the maze... the roots remember.',
     },
 }
 
@@ -290,6 +324,8 @@ DIRECTION = {
     'az_broken': AZAZEL + 'Wounded and breaking: cracked, breathless disbelief, the silk torn.',
     'az_memory': AZAZEL + 'Remembering with hunger and envy: low, reverent, slow, covetous.',
     'az_greed': AZAZEL + 'Rising pride and greed: slow, triumphant, each item named like a treasure.',
+    'az_awake': AZAZEL + 'A great body waking after an age: slow, heavy, breathy, the first words of a god who has been asleep, satisfied.',
+    'az_regal': AZAZEL + 'A king granting an audience: slow, grand, silky, every word weighed, patronising and absolutely sure.',
     'az_scream': AZAZEL + 'A furious, desperate cry, cut off.',
     'az_last': AZAZEL + 'Fading away, a last whisper, still smug, a promise.',
     'e_wake': ENF + 'Waking after ten thousand years, speaking to himself: hoarse, quiet, slow, a little stunned, a long breath between the words.',
@@ -338,6 +374,12 @@ MOOD = {
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
+        't_whole': 'az_awake', 't_l1': 'az_regal', 't_l2': 'az_regal', 't_farce': 'az_sneer', 't_l3': 'az_menace', 't_l4': 'az_menace',
+        't_l5': 'az_mock', 't_hands': 'az_boast', 't_root': 'az_memory', 't_l6': 'az_mock', 't_l7': 'az_regal', 't_l8': 'az_regal',
+        't_gems': 'az_greed', 't_l9': 'az_regal', 't_l10': 'az_cmd',
+        't_refuse1': 'az_sneer', 't_refuse2': 'az_menace', 't_bow1': 'az_cmd', 't_bow2': 'az_regal', 't_bow3': 'az_mock',
+        't_p1a': 'az_hurt', 't_p1b': 'az_menace', 't_p2a': 'az_boast', 't_p2b': 'az_menace',
+        't_d1': 'az_broken', 't_d2': 'az_memory', 't_d3': 'az_last', 't_d4': 'az_last',
     },
     'hadean': {
         'wake_candle': 'e_wake', 'wake_king': 'e_king', 'wake_stranger': 'e_cold', 'wake_clerk': 'e_menace', 'wake_siege': 'e_tell',
@@ -639,6 +681,45 @@ def treat_clone(y, v, chorus=False):
     return out, len(voice)
 
 
+def treat_true(y):
+    """The True Azazel (his body, not his mind): the same voice, broken up. Lower, with an octave and a fifth under it, a hoarse upper
+    double, a ring-modulated rasp, grit (heavy saturation, a coarse bit-crush mixed in) and a long dark stone room: a throat the size of a hall."""
+    sr = CLONE_SR
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    b, a = signal.butter(2, 60 / (sr / 2), 'high')
+    y = signal.lfilter(b, a, y)
+    main = librosa.effects.pitch_shift(y, sr=sr, n_steps=-3.0)
+    layers = [(main, 1.0, 0.0), (librosa.effects.pitch_shift(y, sr=sr, n_steps=-15.0), 0.75, 0.0), (librosa.effects.pitch_shift(y, sr=sr, n_steps=-10.0), 0.45, 0.019),
+              (librosa.effects.pitch_shift(y, sr=sr, n_steps=2.0), 0.28, 0.011)]
+    n = len(main)
+    voice = np.zeros(n)
+    for z, g, d in layers:
+        z = np.concatenate([np.zeros(int(d * sr)), z])[:n]
+        voice += g * np.pad(z, (0, n - len(z)))
+    t = np.arange(n) / sr
+    # the rasp: the voice multiplied by a low square-ish carrier, a growl riding the words
+    carrier = np.sign(np.sin(2 * np.pi * 47 * t)) * 0.6 + 0.4
+    voice = voice + 0.28 * voice * carrier
+    # grit: a coarse, sample-held copy of it (a bit-crush) under heavy saturation
+    held = np.repeat(voice[::6], 6)[:n]
+    held = np.round(held * 24) / 24
+    voice = voice + 0.22 * held
+    voice = voice / (np.max(np.abs(voice)) + 1e-9)
+    voice = np.tanh(voice * 3.4) / np.tanh(3.4)
+    b, a = signal.butter(2, 150 / (sr / 2), 'low')
+    voice = voice + 0.4 * signal.lfilter(b, a, voice)
+    b, a = signal.butter(2, 7500 / (sr / 2), 'low')
+    voice = signal.lfilter(b, a, voice)
+    seconds, wet = 2.8, 0.3
+    dry = np.concatenate([voice, np.zeros(int(seconds * sr))])
+    ir = impulse_sr(seconds, sr)
+    rev = signal.fftconvolve(dry, ir)[:len(dry)]
+    rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
+    out = (1 - wet) * dry + wet * rev
+    out = loud(out, sr, -8.5, 0.8)
+    return out, len(voice)
+
+
 def impulse_sr(seconds, sr, seed=7):
     rng = np.random.default_rng(seed)
     n = int(seconds * sr)
@@ -796,7 +877,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
     import voice_clone
     meta_path = os.path.join(voice_clone.CACHE, boss, 'takes.json')
     meta = read_json(meta_path, {})
-    lines = [l for l in LINES[boss] if not only_line or l == only_line]
+    # a trailing * takes every line that starts so (azazel 't_*': only the True Azazel's, the Chariot's recordings left alone)
+    lines = [l for l in LINES[boss] if not only_line or l == only_line or (only_line.endswith('*') and l.startswith(only_line[:-1]))]
     todo, extra = [], []
     for line in lines:
         sig = signature(boss, line)
@@ -829,7 +911,10 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         y = trim(cut_lead_burst(y, CLONE_SR), CLONE_SR)
-        if v.get('raw'):
+        if boss == 'azazel' and line.startswith('t_'):
+            # his body's voice: broken up (the Chariot's, his mind, stays raw)
+            out, speech_len = treat_true(y)
+        elif v.get('raw'):
             out, speech_len = loud(y, CLONE_SR, v.get('lufs', -12.0), v.get('ceiling', 0.94)), len(y)
         else:
             out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
@@ -862,7 +947,6 @@ MACHINE_DIRECTION = {
     'end_rule': MACHINE + 'Failing, power draining, slowing and lowering, bewildered for the first time, a dying engine.',
     'end_nothing': MACHINE + 'Almost silent, the last words of a dying engine, slow, almost gentle.',
 }
-
 
 def machine_signature(line):
     return {'text': speakable_clone(LINES['obliterator'][line]), 'instruct': MACHINE_DIRECTION[line]}
