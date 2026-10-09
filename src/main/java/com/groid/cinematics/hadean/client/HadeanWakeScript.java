@@ -558,13 +558,34 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
             HadeanFx.orb(ps, buffers, cam, p, back != null ? back : p, 0.2F, rgb, a0, time);
         }
 
-        // the chains
+        // the chains: four slung from the floor to his wrists, and the rest wound round him, torso and arms, tighter as he strains
+        float fade = ramp(time, 30, 80);
+        float wound = Math.min(1F, 0.6F + 0.35F * ramp(time, b.kept, b.kept + 24));
         for (int i = 0; i < CHAINS; i++) {
-            if (time >= breaks(i)) continue;
+            float age = time - breaks(i);
+            if (age > 24) continue;
             float taut = Mth.clamp(0.25F + 0.75F * ramp(time, b.oath, b.stand - 6), 0, 1);
-            float seal = 0.6F + 0.35F * ramp(time, b.kept, b.kept + 24) - 0.3F * ramp(time, b.out, b.out + 8) * (1F - ramp(time, b.kept, b.kept + 24));
-            float fade = ramp(time, 30, 80);
-            HadeanFx.chain(ps, buffers, cam, staple(c, i), wrist(c, i, time), taut, Math.min(1F, seal) * fade, BLUE, time, i * 5);
+            Vec3 w = wrist(c, i, time);
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.sag(staple(c, i), w, taut), 0.55F, Math.min(1F, wound) * fade, BLUE, time, age >= 0 ? age : -1F, w);
+            // a loop of it round the wrist
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.ring(w, staple(c, i).subtract(w), 0.2, 1.3, i), 0.4F, Math.min(1F, wound) * fade, BLUE, time, age >= 0 ? age : -1F, w);
+        }
+        float burst = time - (b.stand - 2);
+        if (burst < 26) {
+            float strain = ramp(time, b.oath + 10, b.stand - 6);
+            float tight = 1F - 0.05F * strain * (0.5F + 0.5F * Mth.sin(time * 1.4F));
+            float reveal = ramp(time, b.kept, b.kept + 44);
+            float al = Math.min(1F, wound) * fade;
+            Vec3 base = c.at(0.0, 0, 0.36);
+            float bu = burst >= 0 ? burst : -1F;
+            // the torso: from the hips to the shoulders, two turns that become four once he is "kept"
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.wind(c, base, 0.62, 0.22, 0.5 * tight, 0.68 * tight, 2.5, 0.4, 0.5F + 0.5F * reveal), 0.62F, al, BLUE, time, bu, ch);
+            // across the shoulders and down: the slings that hold his arms to his sides
+            HadeanChains.draw(ps, buffers, cam, HadeanChains.wind(c, c.at(0.08, 0, 0.5), 0.5, 0.2, 0.55 * tight, 0.74 * tight, 1.0, 2.6, reveal), 0.55F, al, BLUE, time, bu, ch);
+            // the thighs
+            for (int side = -1; side <= 1; side += 2) {
+                HadeanChains.draw(ps, buffers, cam, HadeanChains.wind(c, c.at(0.25, side * 0.3, 0.1), 0.34, 0.1, 0.27, 0.27, 1.2, side, reveal), 0.5F, al, BLUE, time, bu, ch);
+            }
         }
 
         // the clerk's seal, drawn round him in memory, burned out by the King's
