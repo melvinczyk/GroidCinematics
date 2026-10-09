@@ -15,7 +15,7 @@ import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEnti
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The War Tableau's client half ({@code /groidcine helvar tableau}): a Nether cavern in the dark. Helvar sits (his own seated
+ * The War Tableau's client half ({@code /groidcine helvar tableau}): his throne hall, in the dark. Helvar sits (his own seated
  * pose, head up, visor lit) on the throne the scene draws; cold light behind him, soul-light drifting over the field, a heavy fog the
  * colour of the dark. No camera: the player's own is kept, so a panorama (a cube of stills turned on the spot) can be taken from it.
  */
@@ -103,7 +103,7 @@ public final class HelvarTableauScript implements CineScript, HelvarStage.Acting
         HelvarFx.light(pose, buffers, cam, e.add(front), 3.4F, HelvarFx.argbA(0x38B8FF, 0.26F * flicker), HelvarFx.GLOW, 0);
         // cold light behind the throne, so its height and his shape stand against the night
         Vec3 back = a.add(c.front.scale(-1.5)).add(0, 9, 0);
-        HelvarFx.light(pose, buffers, cam, back, 26F, HelvarFx.argbA(0x1C6CB0, 0.22F), HelvarFx.GLOW, 0);
+        HelvarFx.light(pose, buffers, cam, back, 26F, HelvarFx.argbA(0x1C6CB0, 0.14F), HelvarFx.GLOW, 0);
         HelvarFx.light(pose, buffers, cam, a.add(0, 3.5, 0), 12F, HelvarFx.argbA(0x38B8FF, 0.1F), HelvarFx.GLOW, 0);
         HelvarFx.light(pose, buffers, cam, a.add(c.front.scale(2)).add(0, 15, 0), 8F, HelvarFx.argbA(0x7FE8FF, 0.07F), HelvarFx.GLOW, 0);
         buffers.endBatch();
@@ -112,6 +112,6 @@ public final class HelvarTableauScript implements CineScript, HelvarStage.Acting
     @Override
     public @Nullable Fog fog(SceneCtx c, float partial) {
         // the dark closes in a long way off: the field is seen, the horizon is not
-        return new Fog(1, 85, 0.012F, 0.004F, 0.005F);
+        return new Fog(1, 70, 0.003F, 0.007F, 0.009F);
     }
 }
