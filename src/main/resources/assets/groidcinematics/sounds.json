@@ -1,7 +1,6 @@
 {
-  "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 200}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 200}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 200}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 200}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 200}]},
-  "host.drums": {"sounds": [{"name": "groidcinematics:host/drums_full", "attenuation_distance": 480}]},
-  "host.warhorn": {"sounds": [{"name": "groidcinematics:host/warhorn", "attenuation_distance": 400}]},
+  "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 80}]},
+  "host.drums": {"sounds": [{"name": "groidcinematics:host/drums_full", "attenuation_distance": 200}]},
   "voice.azazel.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt1"}]},
   "voice.azazel.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt2"}]},
   "voice.azazel.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt3"}]},

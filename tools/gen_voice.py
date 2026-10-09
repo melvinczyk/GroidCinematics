@@ -297,8 +297,8 @@ VOICES = {
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     # Modal, cost first (2026-10-09): one container (L4), three takes a line
     'helvar': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
-    # the Villain opening's lines (v_*): the same cloned voice, much deeper, an octave under it, a vast cold hall, the legion behind it
-    'helvar:v_': dict(pitch=-3.5, sub=0.32, drive=1.5, room=(3.2, 0.24), doubles=((-6, 0.2, 0.014), (-10, 0.14, 0.028))),
+    # the Villain opening's lines (v_*): the cloned voice raw, as the clone made it, only trimmed and brought to level (the user, 2026-10-09: no distortion)
+    'helvar:v_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),

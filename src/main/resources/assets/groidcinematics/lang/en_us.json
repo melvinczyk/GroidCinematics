@@ -378,6 +378,8 @@
   "cine.groidcinematics.scylla.wake_rise": "Then let the tide judge you.",
   "cine.groidcinematics.scylla.wake_tide": "The tide told me you were coming.",
   "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all.",
+  "effect.groidcinematics.soul_drawn": "Soul-Drawn",
+  "effect.groidcinematics.soul_drawn.description": "Pieces of your soul are kept by his servants. Kill them to have it back.",
   "entity.groidcinematics.charred_knight": "Charred Knight",
   "entity.groidcinematics.charred_revenant": "Charred Revenant",
   "entity.groidcinematics.dirge_drummer": "Dirge Drummer",
@@ -394,7 +396,5 @@
   "entity.groidcinematics.standard_bearer": "Standard-Bearer of Helvar",
   "entity.groidcinematics.war_banner": "War Banner of Helvar",
   "entity.groidcinematics.wither_steed": "Wither Steed",
-  "entity.groidcinematics.withered_beast": "Withered Beast",
-  "effect.groidcinematics.soul_drawn": "Soul-Drawn",
-  "effect.groidcinematics.soul_drawn.description": "Pieces of your soul are kept by his servants. Kill them to have it back."
+  "entity.groidcinematics.withered_beast": "Withered Beast"
 }
