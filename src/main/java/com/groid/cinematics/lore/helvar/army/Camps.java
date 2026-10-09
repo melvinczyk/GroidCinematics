@@ -43,16 +43,17 @@ import java.util.UUID;
 public final class Camps {
     private static final String NAME = "groid_helvar_camps";
     public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 3, MAX_STRENGTH = 4, SPACING = 200;
-    private static final int PATROL_EVERY = 20 * 180, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
+    private static final int PATROL_EVERY = 20 * 75, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;
         public ResourceKey<Level> dim;
         public BlockPos pos;
         public long nextPatrol, plantedAt, nextMuster;
-        public int patrols, strength = 1, grace = 100, freed;
-        public long nextTithe;
-        public final List<UUID> captives = new ArrayList<>();      // the people kneeling in its pens (Captives)
+        public int patrols, strength = 1, grace = 100;
+        public double warpR = 6;                                   // how far the ground has turned (blocks); grows toward {@link #warpMax}
+        public long warpSaved;
+        public final java.util.Set<Long> warped = new java.util.HashSet<>();     // columns already turned (transient; rebuilt from {@code changed})
         public final List<UUID> banners = new ArrayList<>();
         // camps planted before 0.x changed the ground; what they changed is still given back when they fall
         public final List<BlockPos> changed = new ArrayList<>();
@@ -74,10 +75,19 @@ public final class Camps {
                 k.strength = Math.max(1, c.getInt("strength"));
                 k.plantedAt = c.getLong("plantedAt");
                 k.nextMuster = c.getLong("nextMuster");
-                k.nextTithe = c.getLong("nextTithe");
-                k.freed = c.getInt("freed");
-                for (Tag b : c.getList("captives", Tag.TAG_INT_ARRAY)) k.captives.add(NbtUtils.loadUUID(b));
+                if (c.contains("warpR")) k.warpR = c.getDouble("warpR");
                 for (Tag b : c.getList("banners", Tag.TAG_INT_ARRAY)) k.banners.add(NbtUtils.loadUUID(b));
+                if (c.contains("pal")) {
+                    List<BlockState> pal = new ArrayList<>();
+                    for (Tag t2 : c.getList("pal", Tag.TAG_COMPOUND)) pal.add(NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), (CompoundTag) t2));
+                    long[] pat = c.getLongArray("pat");
+                    int[] pix = c.getIntArray("pix");
+                    for (int i = 0; i < pat.length && i < pix.length; i++) {
+                        k.changed.add(BlockPos.of(pat[i]));
+                        k.before.add(pal.get(pix[i]));
+                        k.warped.add(pat[i]);
+                    }
+                }
                 ListTag at = c.getList("at", Tag.TAG_LONG), was = c.getList("was", Tag.TAG_COMPOUND);
                 for (int i = 0; i < at.size() && i < was.size(); i++) {
                     k.changed.add(BlockPos.of(((net.minecraft.nbt.LongTag) at.get(i)).getAsLong()));
@@ -100,22 +110,26 @@ public final class Camps {
                 c.putInt("strength", k.strength);
                 c.putLong("plantedAt", k.plantedAt);
                 c.putLong("nextMuster", k.nextMuster);
-                c.putLong("nextTithe", k.nextTithe);
-                c.putInt("freed", k.freed);
-                ListTag cap = new ListTag();
-                for (UUID u : k.captives) cap.add(NbtUtils.createUUID(u));
-                c.put("captives", cap);
+                c.putDouble("warpR", k.warpR);
                 ListTag b = new ListTag();
                 for (UUID u : k.banners) b.add(NbtUtils.createUUID(u));
                 c.put("banners", b);
                 if (!k.changed.isEmpty()) {
-                    ListTag at = new ListTag(), was = new ListTag();
-                    for (int i = 0; i < k.changed.size(); i++) {
-                        at.add(net.minecraft.nbt.LongTag.valueOf(k.changed.get(i).asLong()));
-                        was.add(NbtUtils.writeBlockState(k.before.get(i)));
+                    // a palette of the blocks that were there, and for every changed position an index into it
+                    List<BlockState> pal = new ArrayList<>();
+                    long[] at = new long[k.changed.size()];
+                    int[] pi = new int[at.length];
+                    for (int i = 0; i < at.length; i++) {
+                        at[i] = k.changed.get(i).asLong();
+                        int ix = pal.indexOf(k.before.get(i));
+                        if (ix < 0) { pal.add(k.before.get(i)); ix = pal.size() - 1; }
+                        pi[i] = ix;
                     }
-                    c.put("at", at);
-                    c.put("was", was);
+                    ListTag pl = new ListTag();
+                    for (BlockState ps : pal) pl.add(NbtUtils.writeBlockState(ps));
+                    c.put("pal", pl);
+                    c.putLongArray("pat", at);
+                    c.putIntArray("pix", pi);
                 }
                 list.add(c);
             }
@@ -140,7 +154,7 @@ public final class Camps {
     }
 
     private static int cap(int strength) {
-        return 6 + strength * 3;
+        return 10 + strength * 5;
     }
 
     /** May a camp be planted here? Not near another, not near anyone's bed, not on water, and only so many in the world. */
@@ -176,7 +190,6 @@ public final class Camps {
         k.plantedAt = level.getGameTime();
         k.nextPatrol = level.getGameTime() + 20 * 60;
         k.nextMuster = level.getGameTime() + MUSTER_EVERY;
-        k.nextTithe = level.getGameTime() + Captives.TITHE_EVERY;
         Data d = data(level);
         d.camps.add(k);
         d.setDirty();
@@ -190,7 +203,6 @@ public final class Camps {
         Units.scale(bearer, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1.0);
         bearer.setPersistenceRequired();
         for (int i = 0; i < banners(k.strength); i++) raiseBanner(level, k, i, banners(k.strength));
-        Captives.seize(level, k, 2 + k.strength);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(c).inflate(48), m -> m != bearer && m.isAlive()
                 && bearer.getPersistentData().getString(Units.HOST).equals(m.getPersistentData().getString(Units.HOST)) && !m.getPersistentData().getString(Units.HOST).isEmpty()))
             m.getPersistentData().putString("GroidCamp", bearer.getUUID().toString());                 // the host that planted it stays as its garrison
@@ -198,7 +210,7 @@ public final class Camps {
         level.sendParticles(ParticleTypes.SONIC_BOOM, c.getX() + 0.5, c.getY() + 1.5, c.getZ() + 0.5, 1, 0, 0, 0, 0);
         level.playSound(null, c, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.6F);
         for (ServerPlayer p : level.players())
-            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners or free his captives, then the Standard");
+            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners, then the Standard");
     }
 
     private static void raiseBanner(ServerLevel level, Camp k, int i, int n) {
@@ -229,13 +241,7 @@ public final class Camps {
     public static boolean warded(Mob standard) {
         if (!(standard.level() instanceof ServerLevel level)) return false;
         Camp k = campOf(level, standard.getUUID());
-        return k != null && livingBanners(level, k) > 0 && k.freed < Captives.ENOUGH;
-    }
-
-    /** Enough of the captives are free: the ledger no longer balances and his ward fails, banners or no. */
-    static void wardFailed(ServerLevel level, Camp k) {
-        level.playSound(null, k.pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3F, 0.6F);
-        level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 1.5, k.pos.getZ() + 0.5, 60, 1.5, 1, 1.5, 0.08);
+        return k != null && livingBanners(level, k) > 0;
     }
 
     static int livingBanners(ServerLevel level, Camp k) {
@@ -288,13 +294,12 @@ public final class Camps {
             if (grown > k.strength) {
                 k.strength = grown;
                 if (livingBanners(level, k) > 0 || k.banners.isEmpty()) raiseBanner(level, k, k.banners.size(), banners(k.strength));
-                if (k.freed < Captives.ENOUGH) Captives.seize(level, k, 1);
                 d.setDirty();
             }
             if (now % 60 == 0) beacon(level, k);
             Player p = level.getNearestPlayer(k.pos.getX(), k.pos.getY(), k.pos.getZ(), NEAR, true);
             if (p == null) continue;
-            Captives.tick(level, k, now);
+            Warp.tick(level, k, now);
             if (now % 100 == 0) level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 3, k.pos.getZ() + 0.5, 6, 3, 1.5, 3, 0.02);
             if (now % 900 == 0) level.playSound(null, k.pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3F, 0.5F);
             List<Mob> garrison = level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 10), m -> m.isAlive()
@@ -330,12 +335,13 @@ public final class Camps {
         }
     }
 
+    /** A patrol marches out of the warped ground: always legionaries and zombies, and the larger things as the camp grows. */
     private static void patrol(ServerLevel level, Camp k, Player target) {
-        List<String> kinds = new ArrayList<>(List.of("legionary", "legionary", "archer", "zombie", "zombie"));
+        List<String> kinds = new ArrayList<>(List.of("legionary", "legionary", "legionary", "archer", "archer", "zombie", "zombie"));
         if (k.patrols % 3 == 2) kinds.add("cav");
-        if (k.strength >= 2) kinds.add("binder");
-        if (k.strength >= 3) kinds.add(level.random.nextBoolean() ? "charred" : "mutant");
-        if (k.strength >= 4) kinds.add("revenant");
+        if (k.strength >= 2) { kinds.add("binder"); kinds.add(level.random.nextBoolean() ? "charred" : "mutant"); }
+        if (k.strength >= 3) { kinds.add("charred"); kinds.add("revenant"); kinds.add("drummer"); }
+        if (k.strength >= 4) { kinds.add("mknight"); kinds.add("ossuary"); if (k.patrols % 2 == 0) kinds.add("beast"); }
         int i = 0;
         for (String kind : kinds) {
             Mob m = Units.unit(level, kind, spot(level, k, i++, kinds.size()), k.standard);
@@ -359,8 +365,7 @@ public final class Camps {
     public static void fall(ServerLevel level, Data d, Camp k, ServerPlayer by) {
         d.camps.remove(k);
         d.setDirty();
-        Captives.release(level, k);
-        for (int i = k.changed.size() - 1; i >= 0; i--) level.setBlock(k.changed.get(i), k.before.get(i), 2);
+        Warp.heal(level, k);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 40), m -> k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")))) {
             if (m.getUUID().equals(k.standard)) continue;
             level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 14, 0.25, 0.4, 0.25, 0.07);

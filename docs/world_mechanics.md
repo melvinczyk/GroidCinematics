@@ -233,9 +233,9 @@ arm toward the mob's right**, +Z swings a hanging hand toward the mob's right; a
 Keyframe keys are written "1.0", never "1" (JavaScript enumerates integer-like keys first, and Blockbench then interpolates between the wrong
 keyframes). Blockbench caches textures by path: `build2.open_in_bb` loads them as data URLs.
 
-### 7b. Camps (`Camps`, saved: `groid_helvar_camps`): no structure, ever
+### 7b. Camps (`Camps`, saved: `groid_helvar_camps`)
 
-A camp **places and changes no blocks** (a structure could overwrite a player's build or another mod's). It is entities only:
+A camp places **no structure**; it only turns the natural surface of the ground (section 7d, `Warp`), recording every block so it can be restored. Entities:
 * **Planted:** the Standard-Bearer drives the great standard in and kneels to it (`StandardBearer#plantStandard`, `PLANT_AT`); `Camps.plant`
   makes the record and raises **War Banners** round him at radius 9 (`geckolib.host.WarBanner`: a pole with his flag, a crowned skull with soul
   fire, a soul brazier; it rises out of the ground and topples when it dies). The host that planted it stays as its garrison.
@@ -303,11 +303,13 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   clears everything (`PlayerEvent.Clone`); a holder gone from the world for 15 minutes releases it. Data: player `GroidBrands`.
 * **Banner mobs are hunters** (`Bearers#raise`): bearer +150% health, +50% damage, +10% speed, +40 follow range, 0.5 knockback resistance; envoy
   +300% health, +90% damage, +18% speed, +10 armour, 0.9 knockback resistance.
-* **Camps are a tithe** (`army/Captives`): the pens hold `2 + strength` villagers (fresh ones, never taken from a village), glowing, bound. Every 8
-  minutes (when loaded and someone is near) the Standard draws one into the ledger across the camp (soul thread, 3 s) and it stands up a Soul Zombie.
-  **Free one** by right-clicking it (sneaking, the garrison does not notice): Hero of the Village, emeralds, XP. **Two ways in**: the Standard is warded
-  while banners stand and fewer than 2 captives are free (`Camps#warded`). A soul-fire **beacon** over each camp is visible from afar. `Camp` saves
-  `captives`, `freed`, `nextTithe`.
+* **Camps warp the land** (`army/Warp`, client `CampSky`): the one exception to "no blocks". Round the Standard the natural surface (dirt/grass/sand/stone/
+  gravel/terracotta/snow/mud, never built blocks) turns to netherrack, soul soil/sand, blackstone, basalt, a little magma and soul fire, ~70 columns
+  a second at random inside `warpR`, which grows 0.35/s to `18 + 9*strength`. Plants on it wither. **Every changed block is recorded** (`Camp.changed/before`,
+  saved as a palette) and `Warp#heal` gives the land back when the Standard falls. Ash, soul particles and soul-sand-valley sounds play for players inside;
+  `Warp#sky` sends `CampSky(x,z,r)` and the client lerps a dark-blue dome (AFTER_SKY) plus fog colour in as you near (full inside 0.7r, fading 56 blocks past).
+  Patrols are every 75 s, cap `10+5*strength`, and grow from Legionaries/Archers/Zombies to Binders, Charred, Revenants, Drummer, Mutant Soul Knight/Skeleton
+  and the Withered Beast. (A 0.21.0 villager-captive mechanic was scrapped; stray captives are freed on load in `Abilities#joined`.)
 
 ## 8. Testing
 
