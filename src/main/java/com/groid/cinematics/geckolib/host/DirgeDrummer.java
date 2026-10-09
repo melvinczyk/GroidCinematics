@@ -84,12 +84,9 @@ public class DirgeDrummer extends KeptMob {
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, amp, true, false));
             m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, amp, true, false));
         }
-        level().playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BASEDRUM.get(), SoundSource.HOSTILE, volume, 0.5F);
+        com.groid.cinematics.lore.helvar.army.HostSfx.boom(server(), position(), volume * 1.6F, 1F);
         level().playSound(null, blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, volume * 0.8F, 0.6F);
-        for (int i = 0; i < 24; i++) {
-            double a = i * Math.PI * 2 / 24;
-            server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX() + Math.cos(a) * 2.5, getY() + 0.2, getZ() + Math.sin(a) * 2.5, 1, Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3, 0.2);
-        }
+        if (volume > 0) com.groid.cinematics.lore.helvar.army.SoulFx.decal(server(), position(), 3.4F, 12);
     }
 
     @Override
@@ -97,8 +94,8 @@ public class DirgeDrummer extends KeptMob {
         super.tick();
         if (level().isClientSide()) return;
         // it drums as it marches: you hear the host coming
-        if (getTarget() == null && walkAnimation.isMoving() && tickCount % 10 == 0)
-            level().playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BASEDRUM.get(), SoundSource.HOSTILE, 4F, tickCount % 20 == 0 ? 0.5F : 0.6F);
+        if (getTarget() == null && walkAnimation.isMoving() && tickCount % 70 == 0)
+            com.groid.cinematics.lore.helvar.army.HostSfx.boom(server(), position(), 3F, 0.9F);
         if (beatAt >= 0 && tickCount >= beatAt) {
             beatAt = -1;
             pulse(0, 90, 6F);
@@ -109,11 +106,11 @@ public class DirgeDrummer extends KeptMob {
             }
         }
         if (entityData.get(WAR)) {
-            if (tickCount % 10 == 0) pulse(1, 30, 5F);
+            if (tickCount % 10 == 0) pulse(1, 30, tickCount % 40 == 0 ? 5F : 0F);
             if (tickCount >= warUntil) {
                 entityData.set(WAR, false);
                 for (KeptArcher a : level().getEntitiesOfClass(KeptArcher.class, getBoundingBox().inflate(40, 8, 40))) a.volleyNow();
-                level().playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BASEDRUM.get(), SoundSource.HOSTILE, 8F, 0.4F);
+                com.groid.cinematics.lore.helvar.army.HostSfx.boom(server(), position(), 10F, 0.8F);
             }
         }
         if (slamAt >= 0 && tickCount >= slamAt) {
@@ -122,7 +119,7 @@ public class DirgeDrummer extends KeptMob {
                 doHurtTarget(v);
                 v.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80, 0));
             }
-            level().playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BASEDRUM.get(), SoundSource.HOSTILE, 4F, 0.4F);
+            com.groid.cinematics.lore.helvar.army.HostSfx.boom(server(), position(), 5F, 0.8F);
         }
     }
 
@@ -136,9 +133,6 @@ public class DirgeDrummer extends KeptMob {
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 0));
             m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 0));
         }
-        for (ServerPlayer p : server().players())
-            if (p.distanceToSqr(this) < 64 * 64)
-                p.displayClientMessage(Component.literal("The drums stop. The host falters.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
     }
 
     private final class Drum extends Goal {

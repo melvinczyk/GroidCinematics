@@ -104,7 +104,7 @@ public final class LoreCommand {
         }));
         var unit = Commands.literal("unit");
         for (String kind : new String[]{"legionary", "archer", "standard", "drummer", "binder", "clerk", "cav", "zombie", "mutant", "charred",
-                "revenant", "ossuary", "beast", "bearer", "banner"}) {
+                "revenant", "ossuary", "mknight", "beast", "bearer", "banner"}) {
             unit.then(Commands.literal(kind).executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
                 var level = p.serverLevel();

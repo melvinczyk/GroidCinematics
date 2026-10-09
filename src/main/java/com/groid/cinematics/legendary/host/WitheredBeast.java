@@ -130,10 +130,6 @@ public class WitheredBeast extends Monster implements HostEntities.Acts {
             doHurtTarget(v);
             v.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
         }
-        for (int i = 0; i < 16; i++) {
-            double a = Math.toRadians(yBodyRot - 75 + 150 * i / 15.0);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX() - Math.sin(a) * 3.8, getY() + 0.6, getZ() + Math.cos(a) * 3.8, 1, 0, 0.05, 0, 0.01);
-        }
     }
 
     @Override

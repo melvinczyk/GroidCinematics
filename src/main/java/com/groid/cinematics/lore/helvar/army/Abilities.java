@@ -80,16 +80,11 @@ public final class Abilities {
         if (at == 0 && d < 13 && now >= t.getLong("NextRoar") && b.hasLineOfSight(p)) {
             t.putLong("RoarAt", now + ROAR_WIND);
             act(b, "slam");
+            SoulFx.decal(level, b.position(), 9F, ROAR_WIND);
             level.playSound(null, b.blockPosition(), SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 3F, 0.45F);
             return;
         }
         if (at == 0) return;
-        float prog = 1F - (at - now) / (float) ROAR_WIND;
-        double r = 9 * prog;
-        for (int i = 0; i < 32; i++) {            // the ring marks how far it will reach
-            double a = i * Math.PI * 2 / 32;
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, b.getX() + Math.cos(a) * r, b.getY() + 0.2, b.getZ() + Math.sin(a) * r, 1, 0, 0.02, 0, 0);
-        }
         if (now < at) return;
         level.playSound(null, b.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 3F, 0.5F);
         level.playSound(null, b.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.5F);
@@ -122,7 +117,7 @@ public final class Abilities {
         if (!(dead.level() instanceof ServerLevel level)) return;
         // a villager cut down by his host does not stay dead: it stands up a Soul Zombie, and marches with them
         if (dead instanceof AbstractVillager v && e.getSource().getEntity() instanceof Mob killer && helvars(killer)) raiseVictim(level, v, killer);
-        if (!(dead instanceof Mob m) || !helvars(m)) return;
+        if (!(dead instanceof Mob m) || !helvars(m) || m instanceof HostEntities.Ephemeral) return;
         CompoundTag t = m.getPersistentData();
         // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)
         if (!t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.lore.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);

@@ -37,6 +37,8 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreCommand.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.HostDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.Abilities.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.Aggro.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.SoulBlows.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.RogueSummon.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);
@@ -54,6 +56,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.bfb.BfbCompat.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.geckolib.host.HostMobs.init(bus);
         if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.mutantmonsters.MutantCompat.init(bus);
+        if (ModList.get().isLoaded("mutantmore") && ModList.get().isLoaded("geckolib")) com.groid.cinematics.mutantmore.MutantMoreCompat.init(bus);
     }
 
     private void setup(FMLCommonSetupEvent event) {

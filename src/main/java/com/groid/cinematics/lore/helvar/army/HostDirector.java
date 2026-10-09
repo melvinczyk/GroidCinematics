@@ -75,7 +75,8 @@ public final class HostDirector {
         public final List<UUID> units = new ArrayList<>();
         public UUID standard;
         public long engagedAt = -1, farSince = -1, brokenAt = -1, arrivedAt = -1, nextHeard, startedAt;
-        public int total;
+        public int total, waves;
+        public long lastWave;
         ServerBossEvent bar;
 
         CompoundTag save() {
@@ -170,25 +171,41 @@ public final class HostDirector {
     /** What a host of this tier marches with (front to back), {@code extra} more players than one. */
     public static List<String> roster(int tier, int extra) {
         List<String> r = new ArrayList<>();
-        int legion = 6 + (tier >= 2 ? 2 : 0) + extra * 2, archers = 3 + (tier >= 2 ? 2 : 0) + extra, zombies = 4 + (tier >= 3 ? 2 : 0);
+        int legion = 14 + (tier >= 2 ? 4 : 0) + (tier >= 4 ? 4 : 0) + extra * 4, archers = 7 + (tier >= 2 ? 3 : 0) + extra * 2, zombies = 10 + (tier >= 3 ? 6 : 0) + extra * 2;
         for (int i = 0; i < legion; i++) r.add("legionary");
         for (int i = 0; i < zombies; i++) r.add("zombie");
         r.add("standard");
-        if (tier >= 3) r.add("mutant");
-        if (tier >= 3) r.add("charred");
-        if (tier >= 4) {
+        if (tier >= 2) r.add("charred");
+        if (tier >= 3) {
+            r.add("mutant");
+            r.add("charred");
             r.add("revenant");
+        }
+        if (tier >= 4) {
+            r.add("mknight");
             r.add("ossuary");
+            r.add("revenant");
+            r.add("bearer");
             r.add("bearer");
             r.add("bearer");
         }
         if (tier >= 2) r.add("drummer");
         for (int i = 0; i < archers; i++) r.add("archer");
         r.add("binder");
+        if (tier >= 2) r.add("binder");
         if (tier >= 2) r.add("clerk");
-        int cav = tier >= 4 ? 3 : tier >= 2 ? 2 : 0;
+        if (tier >= 4) r.add("clerk");
+        int cav = tier >= 4 ? 4 : tier >= 2 ? 2 : 0;
         for (int i = 0; i < cav; i++) r.add("cav");
         return r;
+    }
+
+    /** What a unit of this host has over its kind: the army is not what one player can cut down in a minute. */
+    static void harden(Mob m, int tier) {
+        if (tier <= 1) return;
+        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 0.25 * (tier - 1));
+        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15 * (tier - 1));
+        m.setHealth(m.getMaxHealth());
     }
 
     // ------------------------------------------------------------------ ticking
@@ -263,10 +280,6 @@ public final class HostDirector {
             Vec3 dir = new Vec3(h.x - o.getX(), 0, h.z - o.getZ()).normalize().scale(Math.min(dist, 60));
             o.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(SoundEvents.RAID_HORN, SoundSource.HOSTILE,
                     o.getX() + dir.x, o.getY(), o.getZ() + dir.z, 9F, 0.6F, level.random.nextLong()));
-            String target = h.objective != null ? (h.objective.distSqr(o.blockPosition()) < 200 * 200 ? "the village near you" : "a village")
-                    : o == p ? "you" : p.getName().getString();
-            o.displayClientMessage(Component.literal("Helvar's host musters to the " + compass(o.getX(), o.getZ(), h.x, h.z) + ". It marches on " + target + ".")
-                    .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
         }
         return h;
     }
@@ -337,15 +350,11 @@ public final class HostDirector {
         }
         // heard: drums from where it is
         if (now >= h.nextHeard) {
-            h.nextHeard = now + 20 * 45;
+            h.nextHeard = now + 20 * 14;
             for (ServerPlayer o : level.players()) {
                 double od = Math.hypot(o.getX() - h.x, o.getZ() - h.z);
                 if (od > HEAR || od < MATERIALIZE) continue;
-                Vec3 dir = new Vec3(h.x - o.getX(), 0, h.z - o.getZ()).normalize().scale(32);
-                for (int i = 0; i < 3; i++)
-                    o.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(Holder.direct(SoundEvents.NOTE_BLOCK_BASEDRUM.get()), SoundSource.HOSTILE,
-                            o.getX() + dir.x, o.getY(), o.getZ() + dir.z, 2.5F, 0.5F, level.random.nextLong()));
-                o.displayClientMessage(Component.literal("Drums to the " + compass(o.getX(), o.getZ(), h.x, h.z) + ".").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
+                HostSfx.drumsFrom(level, o, h.x, h.z, 4F);
             }
         }
         // a village taken with no one there: after a siege it plants (when someone comes, it is there, besieging)
@@ -378,7 +387,7 @@ public final class HostDirector {
         h.units.clear();
         h.standard = null;
         h.materialized = true;                  // before its units join the world (Abilities#joined keeps only a live host's)
-        int per = 6;
+        int per = 9;
         int[] rowCount = new int[64];
         List<String> order = new ArrayList<>(h.roster.isEmpty() ? roster(h.tier, 0) : h.roster);
         if (h.total == 0) h.total = order.size();
@@ -386,7 +395,7 @@ public final class HostDirector {
             int row = switch (kind) {
                 case "legionary" -> 0;
                 case "zombie" -> -1;
-                case "standard", "mutant", "ossuary", "charred", "revenant", "bearer" -> 1;
+                case "standard", "mutant", "mknight", "ossuary", "charred", "revenant", "bearer" -> 1;
                 case "drummer" -> 2;
                 case "archer", "binder", "clerk" -> 3;
                 case "cav" -> 1;
@@ -400,6 +409,7 @@ public final class HostDirector {
             if (!level.hasChunkAt(at) || !level.getBlockState(at.below()).getFluidState().isEmpty()) at = ground(level, h.x, h.z);
             Mob m = Units.unit(level, kind, at, h.id);
             if (m == null) continue;
+            harden(m, h.tier);
             m.setYRot((float) Math.toDegrees(Math.atan2(-face.x, face.z)));
             m.yBodyRot = m.getYRot();
             level.addFreshEntity(m);
@@ -465,32 +475,34 @@ public final class HostDirector {
                 return;
             }
         } else h.farSince = -1;
-        // engaged when any player is within 40 of the host
-        ServerPlayer nearest = null;
-        double best = 1e9;
-        for (ServerPlayer o : level.players()) {
-            if (o.isSpectator() || o.isCreative()) continue;
-            for (Mob m : alive) {
-                double dd = m.distanceTo(o);
-                if (dd < best) {
-                    best = dd;
-                    nearest = o;
-                }
+        // perception: each acts on what it sees and hears; the first to notice shouts and its neighbours turn with it
+        boolean engaged = false;
+        for (Mob m : alive) {
+            if (m instanceof HostEntities.Ephemeral) continue;
+            if (m.getTarget() != null && m.getTarget().isAlive()) {
+                Aggro.keep(level, m);
+                if (m.getTarget() != null) engaged = true;
+                continue;
+            }
+            var who = Aggro.notice(level, m);
+            if (who != null) {
+                Aggro.alert(level, m, who, Aggro.SHOUT);
+                engaged = true;
             }
         }
-        boolean engaged = best < 40;
-        if (engaged && h.engagedAt < 0) h.engagedAt = now;
+        if (engaged && h.engagedAt < 0) {
+            h.engagedAt = now;
+            if (standard instanceof HostEntities.Acts a) a.act("horn");
+            level.playSound(null, standard != null ? standard.blockPosition() : lead.blockPosition(), SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 10F, 0.6F);
+        }
+        if (engaged) reinforce(level, h, standard, alive, now);
         Vec3 g = goal(level, h);
         Vec3 face = g == null ? Vec3.ZERO : new Vec3(g.x - lead.getX(), 0, g.z - lead.getZ());
         // the march: the Standard-Bearer leads toward the goal in waypoints; the rest keep their places round him
         for (Mob m : alive) {
-            if (engaged) {
-                if (nearest != null && (m.getTarget() == null || !m.getTarget().isAlive())) m.setTarget(nearest);
-                continue;
-            }
-            if (m.getTarget() != null && m.getTarget().isAlive() && m.distanceTo(m.getTarget()) < 30) continue;
+            if (m.getTarget() != null && m.getTarget().isAlive()) continue;
             if (m == lead) {
-                if (g != null && face.length() > 8) {
+                if (!engaged && g != null && face.length() > 8) {
                     Vec3 step = face.normalize().scale(Math.min(14, face.length()));
                     BlockPos w = ground(level, lead.getX() + step.x, lead.getZ() + step.z);
                     m.getNavigation().moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, 0.75);
@@ -513,6 +525,27 @@ public final class HostDirector {
         boolean held = h.engagedAt >= 0 && now - h.engagedAt >= PLANT_AFTER;
         boolean fled = target != null && sd > 170 && h.farSince >= 0 && now - h.farSince >= FLEE_PLANT;
         if (standard != null && (held || fled) && !standard.isPassenger()) plant(level, h, standard, alive);
+    }
+
+    /** While it fights, the host does not run out: the Standard-Bearer calls more up out of the ground behind the line, in waves. */
+    private static void reinforce(ServerLevel level, Host h, Mob standard, List<Mob> alive, long now) {
+        if (standard == null || h.waves >= 3 + h.tier || now - h.lastWave < 20 * 28 || alive.size() > h.total * 0.8) return;
+        h.lastWave = now;
+        h.waves++;
+        int n = 3 + h.tier;
+        for (int i = 0; i < n; i++) {
+            double a = level.random.nextDouble() * Math.PI * 2, r = 5 + level.random.nextDouble() * 4;
+            BlockPos at = ground(level, standard.getX() + Math.cos(a) * r, standard.getZ() + Math.sin(a) * r);
+            Mob m = Units.unit(level, i % 3 == 2 && h.tier >= 2 ? "archer" : i % 3 == 1 ? "zombie" : "legionary", at, h.id);
+            if (m == null) continue;
+            harden(m, h.tier);
+            level.addFreshEntity(m);
+            h.units.add(m.getUUID());
+            h.total++;
+            if (standard.getTarget() != null) m.setTarget(standard.getTarget());
+        }
+        HostSfx.boom(level, standard.position(), 8F, 0.7F);
+        if (standard instanceof HostEntities.Acts a) a.act("horn");
     }
 
     private static void plant(ServerLevel level, Host h, Mob standard, List<Mob> alive) {

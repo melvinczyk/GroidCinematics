@@ -38,10 +38,12 @@ public class MutantSoulSkeleton extends MutantSkeleton {
     private static final float BREAK_FREE = 24;
     private boolean volleyDone;
     private float takenWhileHolding;
+    private com.groid.cinematics.lore.helvar.army.SoulFx cage;
 
     public MutantSoulSkeleton(EntityType<? extends MutantSkeleton> type, Level level) {
         super(type, level);
         xpReward = 80;
+        com.groid.cinematics.lore.helvar.army.SoulBlows.mark(this);
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -51,8 +53,7 @@ public class MutantSoulSkeleton extends MutantSkeleton {
 
     @Override
     public boolean isAlliedTo(Entity other) {
-        return other.getPersistentData().contains(Units.HOST) || other instanceof HostEntities.Acts
-                || other.getPersistentData().getBoolean(Bearers.KEPT) || super.isAlliedTo(other);
+        return other instanceof LivingEntity le && com.groid.cinematics.lore.helvar.army.Aggro.hosts(le) || super.isAlliedTo(other);
     }
 
     @Override
@@ -98,7 +99,11 @@ public class MutantSoulSkeleton extends MutantSkeleton {
         }
         ServerLevel level = (ServerLevel) level();
         LivingEntity h = held();
-        if (h == null) takenWhileHolding = 0;
+        if (h == null) {
+            takenWhileHolding = 0;
+            if (cage != null && cage.isAlive()) cage.discard();
+            cage = null;
+        }
         else if (tickCount % 10 == 0) {
             // the cage: a thread of the soul drawn out of whoever is in it, into the host
             h.hurt(damageSources().indirectMagic(this, this), Math.max(2.5F, h.getMaxHealth() * 0.05F));
@@ -106,14 +111,7 @@ public class MutantSoulSkeleton extends MutantSkeleton {
             heal(6);
             for (Mob m : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(14), m -> m != this && m.isAlive() && isAlliedTo(m)))
                 m.heal(2);
-            Vec3 a = h.position().add(0, h.getBbHeight() * 0.6, 0), b = position().add(0, getBbHeight() * 0.7, 0);
-            for (int i = 0; i < 8; i++) {
-                Vec3 p = a.lerp(b, i / 8.0);
-                level.sendParticles(ParticleTypes.SCULK_SOUL, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0);
-            }
-            if (h instanceof Player p && tickCount % 40 == 0)
-                p.displayClientMessage(net.minecraft.network.chat.Component.literal("You are held in its ribs. Strike it to break free.")
-                        .withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
+            if (cage == null || !cage.isAlive()) cage = com.groid.cinematics.lore.helvar.army.SoulFx.stream(level, h, this, 24);
             level.playSound(null, blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1F, 0.5F + random.nextFloat() * 0.2F);
         }
         // its fan of arrows: the volley comes down round you as well

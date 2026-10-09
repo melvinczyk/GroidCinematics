@@ -203,9 +203,7 @@ public final class Camps {
     }
 
     static void title(ServerPlayer p, String main, String sub) {
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 70, 25));
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(sub).withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC)));
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(main).withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD)));
+        // no captions: what happens is plain to see
     }
 
     // ------------------------------------------------------------------ the ward
@@ -248,8 +246,6 @@ public final class Camps {
             for (ServerPlayer p : level.players()) {
                 if (p.distanceToSqr(banner) > 96 * 96) continue;
                 if (left == 0) title(p, "THE STANDARD IS OPEN", "Its banners are down");
-                else p.displayClientMessage(Component.literal("A banner of Helvar falls. " + left + (left == 1 ? " stands." : " stand."))
-                        .withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
             }
             if (left == 0) {
                 level.playSound(null, k.pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3F, 0.6F);

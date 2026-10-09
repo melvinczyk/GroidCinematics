@@ -98,9 +98,6 @@ public class StandardBearer extends KeptMob implements com.groid.cinematics.lore
     @Override
     public boolean hurt(DamageSource src, float amount) {
         if (!level().isClientSide() && planted() && Camps.warded(this)) {      // his banners hold him
-            if (src.getEntity() instanceof net.minecraft.world.entity.player.Player p)
-                p.displayClientMessage(net.minecraft.network.chat.Component.literal("The Standard is warded. Tear down its banners.")
-                        .withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
             server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1.5, getZ(), 8, 0.5, 0.8, 0.5, 0.02);
             sound(SoundEvents.SHIELD_BLOCK, 1F, 0.4F);
             return false;

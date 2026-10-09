@@ -35,6 +35,7 @@ public class SoulClerk extends KeptMob {
     private static final String ENTRIES = "GroidEntered", ENTRY_BY = "GroidEnteredBy", ENTRY_AT = "GroidEnteredAt";
     private int stealAt = -1, nextSteal = 60;
     private UUID victim;
+    private com.groid.cinematics.lore.helvar.army.SoulFx thread;
 
     public SoulClerk(EntityType<? extends Monster> type, Level level) {
         super(type, level, "soul_clerk");
@@ -72,21 +73,14 @@ public class SoulClerk extends KeptMob {
         if (stealAt < 0) return;
         Player p = victim == null ? null : level().getPlayerByUUID(victim);
         if (p == null || !p.isAlive() || p.distanceTo(this) > 30 || !hasLineOfSight(p)) {          // the thread snaps
-            if (p != null) server().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 6, 0.2, 0.3, 0.2, 0.03);
             stealAt = -1;
+            dropThread();
             sound(SoundEvents.CHAIN_BREAK, 1F, 0.6F);
             return;
         }
-        // the thread: from them to its ledger, a little more of it each tick
-        float prog = 1F - (stealAt - tickCount) / (float) STEAL_WIND;
-        Vec3 a = p.position().add(0, p.getBbHeight() * 0.6, 0), b = position().add(0, getBbHeight() * 0.55, 0);
-        for (int i = 0; i < 14; i++) {
-            double k = (i / 14.0) * prog;
-            Vec3 pt = a.lerp(b, k).add(0, Math.sin(k * Math.PI) * 0.8, 0);
-            server().sendParticles(ParticleTypes.SCULK_SOUL, pt.x, pt.y, pt.z, 1, 0.04, 0.04, 0.04, 0);
-        }
         if (tickCount < stealAt) return;
         stealAt = -1;
+        dropThread();
         float take = Math.max(5F, p.getMaxHealth() * 0.15F);
         p.hurt(damageSources().indirectMagic(this, this), take);
         heal(getMaxHealth() * 0.08F);
@@ -94,6 +88,11 @@ public class SoulClerk extends KeptMob {
             m.heal(m.getMaxHealth() * 0.08F);
         sound(SoundEvents.SOUL_ESCAPE, 2F, 0.5F);
         enter(p);
+    }
+
+    private void dropThread() {
+        if (thread != null && thread.isAlive()) thread.discard();
+        thread = null;
     }
 
     /** Writes the player in; at {@link #SENTENCE} the sentence is carried out. */
@@ -108,13 +107,9 @@ public class SoulClerk extends KeptMob {
             p.hurt(damageSources().indirectMagic(this, this), p.getMaxHealth() * 0.33F);
             p.addEffect(new MobEffectInstance(MobEffects.WITHER, 140, 2));
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
-            p.displayClientMessage(Component.literal("SENTENCED.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);
             sound(SoundEvents.WITHER_SPAWN, 1F, 1.6F);
-            server().sendParticles(ParticleTypes.SCULK_SOUL, p.getX(), p.getY() + 1, p.getZ(), 40, 0.4, 0.8, 0.4, 0.08);
         } else {
             d.putInt(ENTRIES, n);
-            p.displayClientMessage(Component.literal("Entered in the ledger (" + n + "/" + SENTENCE + "). Strike out the clerk.")
-                    .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
         }
     }
 
@@ -125,7 +120,6 @@ public class SoulClerk extends KeptMob {
         for (Player p : level().players()) {
             if (getStringUUID().equals(p.getPersistentData().getString(ENTRY_BY)) && p.getPersistentData().getInt(ENTRIES) > 0) {
                 p.getPersistentData().putInt(ENTRIES, 0);
-                p.displayClientMessage(Component.literal("Your name is struck out.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
             }
         }
     }
@@ -172,6 +166,8 @@ public class SoulClerk extends KeptMob {
                 victim = p.getUUID();
                 nextSteal = tickCount + 20 * 9 + random.nextInt(60);
                 play("steal", STEAL_WIND + 10);
+                dropThread();
+                thread = com.groid.cinematics.lore.helvar.army.SoulFx.stream(server(), p, SoulClerk.this, STEAL_WIND + 4);
                 sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 1.2F, 0.6F);
             }
         }
