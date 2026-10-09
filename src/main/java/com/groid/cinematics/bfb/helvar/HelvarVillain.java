@@ -67,6 +67,7 @@ public final class HelvarVillain {
                 s.stop();
                 return;
             }
+            if (t % 10 == 0) HelvarVillainGuard.clear(level, at, h);
             HelvarDirector.park(h, "intro", -100000);
             h.setDeltaMovement(Vec3.ZERO);
             h.setPos(at.x, at.y, at.z);

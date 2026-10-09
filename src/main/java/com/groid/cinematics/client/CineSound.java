@@ -19,17 +19,31 @@ import net.minecraft.world.phys.Vec3;
 public final class CineSound {
     private static final RandomSource RANDOM = RandomSource.create();
 
+    /** True while a scene is playing one of its own sounds: a scene that silences the world ({@link #hushWorld}) lets only these through. */
+    private static boolean own;
+
     private CineSound() {}
+
+    public static boolean isOwn() { return own; }
+
+    private static void play(SimpleSoundInstance s) {
+        own = true;
+        try {
+            Minecraft.getInstance().getSoundManager().play(s);
+        } finally {
+            own = false;
+        }
+    }
 
     /** A sound at a point; {@code volume} above 1 carries further (16 blocks per unit). */
     public static void at(String id, Vec3 p, float volume, float pitch) {
         SoundEvent ev = SoundEvent.createVariableRangeEvent(new ResourceLocation(id));
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(ev, SoundSource.HOSTILE, volume, pitch, RANDOM, p.x, p.y, p.z));
+        play(new SimpleSoundInstance(ev, SoundSource.HOSTILE, volume, pitch, RANDOM, p.x, p.y, p.z));
     }
 
     /** A sound everywhere at once, in your head (stings, heartbeats). */
     public static void flat(String id, float volume, float pitch) {
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(new ResourceLocation(id), SoundSource.HOSTILE, volume, pitch,
+        play(new SimpleSoundInstance(new ResourceLocation(id), SoundSource.HOSTILE, volume, pitch,
                 RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
     }
 
@@ -38,9 +52,19 @@ public final class CineSound {
      * unused, kept for scripts), subtitled in the letterbox under {@code who}.
      */
     public static void line(String boss, String line, Vec3 p, Component who, int color) {
+        line(boss, line, p, who, color, 1);
+    }
+
+    /**
+     * As {@link #line(String, String, Vec3, Component, int)}, {@code copies} layered on the same tick: a sound's volume tops out at 1,
+     * so a voice that must be heavier than that is stacked (the copies add, in phase).
+     */
+    public static void line(String boss, String line, Vec3 p, Component who, int color, int copies) {
         // in your head, full volume: a boss on his throne thirty blocks off must still be heard over everything
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
-                1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
+        for (int i = 0; i < Math.max(1, copies); i++) {
+            play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
+                    1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
+        }
         var c = ClientScenes.ctx();
         GroidCinematics.LOG.info("[cine] line {}.{} at scene tick {}", boss, line, c == null ? -1 : c.t());
         CineHud.say(who, color, Component.translatable("cine." + GroidCinematics.MOD_ID + "." + boss + "." + line),
