@@ -37,6 +37,10 @@ public final class HelvarShots {
 
     public static void plan() {
         String mode = AutoShot.mode();
+        if (mode.equals("helvarvillain")) {
+            villain();
+            return;
+        }
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamemode creative");
@@ -169,6 +173,28 @@ public final class HelvarShots {
             AutoShot.waitScene(HelvarBeats.DEATH);
             AutoShot.wait(40);
         }
+    }
+
+    /** The opening: open flat ground, midnight, no arena; the viewer facing south. */
+    private static void villain() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s 0 -60 0 0 0");
+            return true;
+        });
+        AutoShot.wait(100);
+        HelvarBeats.Villain b = new HelvarBeats.Villain();
+        AutoShot.shots(HelvarBeats.VILLAIN, new int[]{4, 50, b.warn + 10, b.warn + 60, b.push + 10, b.push + 40, b.push + 64, b.claim + 10, b.claim + 50,
+                b.ledger + 6, b.ledger + 24, b.ledger + 50, b.ledger + 90, b.ledger + 120, b.whip + 1, b.whip + 4, b.whip + 8, b.far + 6, b.far + 40});
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine helvar villain");
+            return true;
+        });
+        AutoShot.waitScene(HelvarBeats.VILLAIN);
+        AutoShot.wait(40);
     }
 
     /** Every other tick (video frames at 10 a second). */

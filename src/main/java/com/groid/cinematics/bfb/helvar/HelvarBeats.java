@@ -8,7 +8,7 @@ import com.groid.cinematics.scene.VoiceBank;
  */
 public final class HelvarBeats {
     public static final String BANK = "helvar";
-    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death";
+    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain";
 
     private HelvarBeats() {}
 
@@ -72,6 +72,33 @@ public final class HelvarBeats {
          *  walks in, then whole, then held at its end. */
         public float clip(float t) {
             return t < walkin ? 0 : Math.min(END, (t - walkin) / 20F);
+        }
+    }
+
+    /**
+     * The Villain: the pack's opening, played on its own ({@code /groidcine helvar villain}); no fight, no hall, no bar.
+     * <pre>
+     *  dark    black; far off, a lone shape on a throne, only his visor lit; nothing else in the world; the camera creeping in
+     *  warn    "Mortal. Do not stand in the way of the gods... and what they are owed."
+     *  push    the camera drives in to his face
+     *  claim   his visor close: "Your name will be written in my ledger, mortal... along with all the rest."
+     *  ledger  his head bows; the ledger unrolls in his hand, the names writing, yours last
+     *  whip    the camera is torn back, fast, across the dark
+     *  far     him, small in the black, the ledger a point of light; then black
+     * </pre>
+     */
+    public static final class Villain {
+        public final int open = 0, warn, push, claim, ledger, whip, far, fade, end;
+
+        public Villain() {
+            warn = 100;
+            push = warn + len("v_warn", 130) - 24;
+            claim = push + 46;
+            ledger = claim + len("v_claim", 150) + 14;
+            whip = ledger + 130;
+            far = whip + 14;
+            fade = far + 50;
+            end = fade + 40;
         }
     }
 
