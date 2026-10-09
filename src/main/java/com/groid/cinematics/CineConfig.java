@@ -18,6 +18,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue LEVIATHAN;
     public static final ForgeConfigSpec.BooleanValue HELVAR;
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
+    public static final ForgeConfigSpec.BooleanValue LUXTRUCTOSAURUS;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
@@ -44,6 +45,9 @@ public final class CineConfig {
         b.pop();
         b.push("eeeabsmobs");
         IMMORTAL = b.comment("The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).").define("immortal", true);
+        b.pop();
+        b.push("alexscaves");
+        LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);
         b.pop();
         b.push("legendary_monsters");
         OBLITERATOR = b.comment("The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.")

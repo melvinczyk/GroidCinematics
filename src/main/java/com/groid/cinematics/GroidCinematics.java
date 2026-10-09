@@ -32,6 +32,7 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.eeeab.EeeabCompat.init(bus);
+        if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.alexscaves.AlexCavesCompat.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.legendary.LegendaryCompat.init(bus);
         if (ModList.get().isLoaded("roaring")) com.groid.cinematics.roaring.RoaringCompat.init(bus);
         if (ModList.get().isLoaded("netherman")) com.groid.cinematics.azazel.AzazelCompat.init(bus);
