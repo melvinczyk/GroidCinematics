@@ -92,6 +92,25 @@ final class LoreShots {
      * Autoshot {@code host}: the host on the march and upon you; each of its units rising and at work; several falling at once into one
      * ledger; a camp planted, its War Banners torn down, and its Standard falling.
      */
+    /** Autoshot {@code hostfx}: one unit at a time, many frames each, to see its workings (grasps, draws, zones). */
+    static void fxPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 13000", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(40);
+        String[] units = {"binder", "mutant", "charred", "revenant", "mknight", "ossuary"};
+        for (String u : units) {
+            cmd("groidlore host unit " + u);
+            AutoShot.wait(70);
+            shot("fx_" + u + "_a.png", null, 0);
+            for (int i = 0; i < 8; i++) {
+                AutoShot.wait(i < 2 ? 70 : 28);
+                shot("fx_" + u + "_" + (char) ('b' + i) + ".png", null, 0);
+            }
+            clear();
+        }
+    }
+
     static void hostPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 13000", "gamemode survival",
@@ -109,7 +128,7 @@ final class LoreShots {
         shot("host_4_upon.png", null, 0);
         clear();
         // each of them: rising, then at work
-        String[] units = {"legionary", "archer", "cav", "drummer", "binder", "clerk", "standard", "ossuary", "mutant", "charred"};
+        String[] units = {"legionary", "archer", "cav", "drummer", "binder", "clerk", "standard", "ossuary", "mutant", "charred", "revenant", "mknight"};
         for (int i = 0; i < units.length; i++) {
             String u = units[i];
             cmd("groidlore host unit " + u);

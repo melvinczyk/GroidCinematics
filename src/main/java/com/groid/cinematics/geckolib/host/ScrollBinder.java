@@ -31,7 +31,10 @@ import java.util.EnumSet;
 public class ScrollBinder extends KeptMob {
     public static final int READ_WIND = 50, TEAR_DAMAGE = 8, ECHO_LIFE = 20 * 60;
     private static final String[] DROPS = {"zombie_summoner_scroll", "skeleton_summoner_scroll", "husk_summoner_scroll", "stray_summoner_scroll", "drowned_summoner_scroll"};
-    private int readDone = -1, nextRead = 80, reelUntil;
+    public static final int GRASP_WARN = 34;
+    private int readDone = -1, nextRead = 80, reelUntil, graspAt = -1, nextGrasp = 140;
+    private net.minecraft.world.phys.Vec3 graspPos;
+    private java.util.UUID graspVictim;
     private float takenWhileReading;
 
     public ScrollBinder(EntityType<? extends Monster> type, Level level) {
@@ -85,17 +88,14 @@ public class ScrollBinder extends KeptMob {
             if (random.nextInt(4) == 0) level().addParticle(ParticleTypes.ENCHANT, getRandomX(0.6), getY() + 1.5, getRandomZ(0.6), 0, 0.2, 0);
             return;
         }
+        if (graspAt >= 0 && tickCount >= graspAt) {
+            graspAt = -1;
+            LivingEntity v = graspVictim == null ? null : server().getEntity(graspVictim) instanceof LivingEntity le ? le : null;
+            if (v != null && v.isAlive()) SoulTentacle.grab(server(), this, v, graspPos, 70, 0.07F);
+        }
         if (reading()) {
             LivingEntity t = getTarget();
             int left = readDone - tickCount;
-            // the seal it reads from burns on the ground before it
-            if (tickCount % 3 == 0) {
-                double r = 1.2 + (READ_WIND - left) / (double) READ_WIND * 1.4;
-                for (int i = 0; i < 10; i++) {
-                    double a = i * Math.PI / 5 + tickCount * 0.1;
-                    server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX() + Math.cos(a) * r, getY() + 0.1, getZ() + Math.sin(a) * r, 1, 0, 0.02, 0, 0);
-                }
-            }
             if (left <= 0) {
                 readDone = -1;
                 int n = Math.min(3, 6 - Bearers.echoes(this));
@@ -149,7 +149,7 @@ public class ScrollBinder extends KeptMob {
             LivingEntity t = getTarget();
             if (t == null) return;
             getLookControl().setLookAt(t, 30F, 30F);
-            if (busy() || reading()) {
+            if (busy() || reading() || graspAt >= 0) {
                 getNavigation().stop();
                 return;
             }
@@ -161,6 +161,18 @@ public class ScrollBinder extends KeptMob {
                     if (away != null) getNavigation().moveTo(away.x, away.y, away.z, 1.25);
                 } else if (d > 18) getNavigation().moveTo(t, 1.0);
                 else getNavigation().stop();
+            }
+            if (tickCount >= nextGrasp && d < 22 && d > 4 && hasLineOfSight(t) && HostMobs.TENTACLE != null) {
+                // a second scroll: the one that takes. Where it will rise is drawn on the ground first.
+                nextGrasp = tickCount + 20 * 11 + random.nextInt(80);
+                graspAt = tickCount + GRASP_WARN;
+                graspVictim = t.getUUID();
+                graspPos = t.position();
+                com.groid.cinematics.lore.helvar.army.SoulFx.decal(server(), graspPos, 1.7F, GRASP_WARN);
+                play("read", GRASP_WARN + 6);
+                sound(SoundEvents.BOOK_PAGE_TURN, 1.5F, 0.4F);
+                sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 0.9F, 0.8F);
+                return;
             }
             if (tickCount >= nextRead && d < 26 && Bearers.echoes(ScrollBinder.this) < 6) {
                 nextRead = tickCount + 220 + random.nextInt(100);

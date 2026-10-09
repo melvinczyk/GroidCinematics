@@ -46,8 +46,8 @@ public final class RogueSummon {
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103");
     private static final int RISE_TICKS = 135, EMERGE_FROM = 42, EMERGE_TO = 118;
 
-    private static final String[] KEPT = {"cataclysm:aptrgangr", "majruszsdifficulty:cerberus", "legendary_monsters:beheaded_knight",
-            "legendary_monsters:resurrected_knight", "mutantmore:mutant_wither_skeleton", "mutantmonsters:mutant_skeleton"};
+    private static final String[] KEPT = {"cataclysm:aptrgangr", "majruszsdifficulty:cerberus", "groidcinematics:charred_knight",
+            "groidcinematics:charred_revenant", "groidcinematics:mutant_soul_knight", "mutantmonsters:mutant_skeleton"};
     private static final String[] MINIBOSS_SCROLLS = {"kobolediator", "wadjet", "skeletosaurus", "withered_abomination", "beheaded_knight", "resurrected_knight",
             "cerberus", "aptrgangr", "mutant_wither_skeleton", "the_prowler", "ender_golem", "coral_golem", "coralssus", "clawdian", "eel", "invoker", "absorber",
             "evoker", "ravager", "carnager", "nehemoth", "ancient_demon_lord", "juggernaut", "servus_colossus", "incarnation", "relic_earthshaker", "lava_eater",

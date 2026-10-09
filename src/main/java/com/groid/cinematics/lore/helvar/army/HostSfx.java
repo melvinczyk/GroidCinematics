@@ -1,0 +1,31 @@
+package com.groid.cinematics.lore.helvar.army;
+
+import com.groid.cinematics.GroidCinematics;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
+
+/** The host's drums: the recorded war drums (sounds/host/*.ogg). Sent by value, so nothing needs registering. */
+public final class HostSfx {
+    public static final SoundEvent DRUMS = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.drums"));
+    public static final SoundEvent BOOM = SoundEvent.createVariableRangeEvent(GroidCinematics.id("host.boom"));
+
+    private HostSfx() {}
+
+    /** One great beat at {@code at}, heard from afar. */
+    public static void boom(ServerLevel level, Vec3 at, float volume, float pitch) {
+        level.playSound(null, at.x, at.y, at.z, BOOM, SoundSource.HOSTILE, volume, pitch);
+    }
+
+    /** The march, heard from where the host is (a fixed distance in its direction, so far drums still carry). */
+    public static void drumsFrom(ServerLevel level, ServerPlayer to, double hx, double hz, float volume) {
+        Vec3 dir = new Vec3(hx - to.getX(), 0, hz - to.getZ());
+        if (dir.lengthSqr() < 1) dir = new Vec3(1, 0, 0);
+        dir = dir.normalize().scale(Math.min(40, Math.hypot(hx - to.getX(), hz - to.getZ())));
+        to.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(Holder.direct(DRUMS), SoundSource.HOSTILE,
+                to.getX() + dir.x, to.getY(), to.getZ() + dir.z, volume, 1F, level.random.nextLong()));
+    }
+}

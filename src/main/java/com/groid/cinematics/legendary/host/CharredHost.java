@@ -35,27 +35,17 @@ public final class CharredHost {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CharredRenderers.register(modBus));
     }
 
-    /** Client: the mod's own renderers, our charred skins and soul-light over them. */
+    /** Client: the mod's own renderers (with our model that plays the draw pose), our charred skins and soul-light over them. */
     static final class CharredRenderers {
         static void register(IEventBus modBus) {
             modBus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> {
                 e.registerEntityRenderer(KNIGHT.get(), ctx -> {
-                    var r = new net.miauczel.legendary_monsters.entity.client.Render.BeheadedKnightRenderer(ctx) {
-                        @Override
-                        public net.minecraft.resources.ResourceLocation getTextureLocation(BeheadedKnightEntity k) {
-                            return HostReskins.tex("charred_knight");
-                        }
-                    };
+                    var r = new CharredPoses.KnightRenderer(ctx);
                     r.addLayer(new HostReskins.Glow<>(r, "charred_knight"));
                     return r;
                 });
                 e.registerEntityRenderer(REVENANT.get(), ctx -> {
-                    var r = new net.miauczel.legendary_monsters.entity.client.Render.ResurrectedKnightRenderer(ctx) {
-                        @Override
-                        public net.minecraft.resources.ResourceLocation getTextureLocation(ResurrectedKnightEntity k) {
-                            return HostReskins.tex("charred_revenant");
-                        }
-                    };
+                    var r = new CharredPoses.RevenantRenderer(ctx);
                     r.addLayer(new HostReskins.Glow<>(r, "charred_revenant"));
                     return r;
                 });

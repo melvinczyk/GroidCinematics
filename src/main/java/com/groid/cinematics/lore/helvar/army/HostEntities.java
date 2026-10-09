@@ -23,6 +23,9 @@ public final class HostEntities {
     public static final RegistryObject<EntityType<SoulZombie>> SOUL_ZOMBIE = ENTITIES.register("soul_zombie", () -> EntityType.Builder.of(SoulZombie::new, MobCategory.MONSTER)
             .sized(0.6F, 1.95F).clientTrackingRange(8).build("groidcinematics:soul_zombie"));
 
+    public static final RegistryObject<EntityType<SoulFx>> SOUL_FX = ENTITIES.register("soul_fx", () -> EntityType.Builder.<SoulFx>of(SoulFx::new, MobCategory.MISC)
+            .sized(0.1F, 0.1F).noSave().fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:soul_fx"));
+
     private HostEntities() {}
 
     public static void init(IEventBus modBus) {
@@ -36,6 +39,9 @@ public final class HostEntities {
     public interface Acts {
         void act(String move);
     }
+
+    /** Not a unit of the host but its working (a soul tentacle): no ledger line, no damage cap, not counted. */
+    public interface Ephemeral {}
 
     /** A body that can plant Helvar's standard (the Standard-Bearer): with its animation, or at once. */
     public interface Planter {

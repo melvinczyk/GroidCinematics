@@ -55,11 +55,7 @@ public final class KeptFx {
 
         void take(Vec3 corpse, String mob, int kind) {
             souls.add(new Soul(corpse, age));
-            String name = switch (kind) {
-                case 1 -> mob + ", risen to take my pages";
-                case 2 -> "Bearer of my banner: " + mob;
-                default -> mob + ", of my host";
-            };
+            String name = mob;                                                       // the name and one word: the page says no more
             String status = kind == 1 ? "RETURNED" : kind == 2 ? "ENTERED" : "KEPT";
             entries.add(new HelvarFx.Entry(name, status, age + ARRIVE + 4, HelvarFx.INK, false, true));
             while (entries.size() > MAX_LINES) entries.remove(0);                    // the page scrolls: the oldest lines go first

@@ -388,5 +388,8 @@
   "entity.groidcinematics.mutant_soul_zombie": "Mutant Soul Zombie",
   "entity.groidcinematics.mutant_soul_skeleton": "Mutant Soul Skeleton",
   "entity.groidcinematics.charred_knight": "Charred Knight",
-  "entity.groidcinematics.charred_revenant": "Charred Revenant"
+  "entity.groidcinematics.charred_revenant": "Charred Revenant",
+  "entity.groidcinematics.wither_steed": "Wither Steed",
+  "entity.groidcinematics.soul_tentacle": "Soul Tentacle",
+  "entity.groidcinematics.mutant_soul_knight": "Mutant Soul Knight"
 }

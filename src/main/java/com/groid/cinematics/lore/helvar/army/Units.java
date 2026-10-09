@@ -29,7 +29,7 @@ public final class Units {
     public static final String LEGIONARY = "groidcinematics:kept_legionary", ARCHER = "groidcinematics:kept_archer", STANDARD = "groidcinematics:standard_bearer",
             DRUMMER = "groidcinematics:dirge_drummer", BINDER = "groidcinematics:scroll_binder", CLERK = "groidcinematics:soul_clerk",
             CAVALIER = "groidcinematics:kept_cavalier", SOUL_ZOMBIE = "groidcinematics:soul_zombie", SOUL_MUTANT = "groidcinematics:mutant_soul_zombie", SOUL_SKELETON = "groidcinematics:mutant_soul_skeleton",
-            CHARRED_KNIGHT = "groidcinematics:charred_knight", CHARRED_REVENANT = "groidcinematics:charred_revenant", BANNER = "groidcinematics:war_banner";
+            MUTANT_KNIGHT = "groidcinematics:mutant_soul_knight", CHARRED_KNIGHT = "groidcinematics:charred_knight", CHARRED_REVENANT = "groidcinematics:charred_revenant", BANNER = "groidcinematics:war_banner";
     private static final String BFB_KNIGHT = "block_factorys_bosses:soul_knight_wither_skeleton", BFB_SKELETON = "block_factorys_bosses:soul_skeleton";
 
     private Units() {}
@@ -77,7 +77,6 @@ public final class Units {
     public static void tag(Mob m, UUID host, String kind) {
         m.getPersistentData().putString(HOST, host.toString());
         m.getPersistentData().putString(KIND, kind);
-        scale(m, Attributes.FOLLOW_RANGE, 1.0);
     }
 
     /** One unit of {@code kind} for host (or camp) {@code host}: tagged, teamed, healthy; not yet added to the world. */
@@ -92,6 +91,7 @@ public final class Units {
             case "cav" -> first(level, at, CAVALIER);
             case "zombie" -> first(level, at, SOUL_ZOMBIE, "minecraft:husk");
             case "mutant" -> first(level, at, SOUL_MUTANT);
+            case "mknight" -> first(level, at, MUTANT_KNIGHT, SOUL_MUTANT);
             case "ossuary" -> first(level, at, SOUL_SKELETON, SOUL_MUTANT);
             case "charred" -> first(level, at, CHARRED_KNIGHT);
             case "revenant" -> first(level, at, CHARRED_REVENANT);

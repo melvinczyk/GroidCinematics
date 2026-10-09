@@ -282,5 +282,7 @@
   "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
   "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
   "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
-  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]},
+  "host.drums": {"sounds": [{"name": "groidcinematics:host/drums_full", "attenuation_distance": 200}]},
+  "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 80}]}
 }

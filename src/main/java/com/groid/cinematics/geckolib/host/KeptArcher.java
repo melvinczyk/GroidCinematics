@@ -81,7 +81,6 @@ public class KeptArcher extends KeptMob {
         double dx = t.getX() - getX(), dz = t.getZ() - getZ(), dy = t.getY(0.35) - a.getY();
         a.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.18, dz, 2.0F, 4 - level().getDifficulty().getId());
         a.setBaseDamage(4.5);
-        a.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0));
         a.pickup = AbstractArrow.Pickup.DISALLOWED;
         a.getPersistentData().putBoolean("GroidKeptArrow", true);
         level().addFreshEntity(a);

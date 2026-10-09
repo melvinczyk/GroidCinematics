@@ -48,6 +48,7 @@ public final class HostReskins {
     }
 
     public static void register(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(HostEntities.SOUL_FX.get(), SoulFxRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(HostEntities.SOUL_ZOMBIE.get(), ctx -> {
             ZombieRenderer r = new ZombieRenderer(ctx) {
                 @Override
