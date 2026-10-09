@@ -22,6 +22,7 @@ public final class LegendaryCompat {
     public static void init(IEventBus modBus) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.obliterator.ObliteratorDirector.class);
         com.groid.cinematics.legendary.host.BeastHost.init(modBus);
+        com.groid.cinematics.legendary.host.CharredHost.init(modBus);
         if (System.getProperty("groidcine.debug") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ObliteratorCommands.class);
         CineCommand.branch(ObliteratorCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));

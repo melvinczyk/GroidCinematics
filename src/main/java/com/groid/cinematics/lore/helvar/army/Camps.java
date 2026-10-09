@@ -1,6 +1,5 @@
 package com.groid.cinematics.lore.helvar.army;
 
-import com.groid.cinematics.lore.helvar.Bearers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -13,11 +12,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 
@@ -26,20 +27,32 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Land Helvar has taken. When his Standard-Bearer plants the banner the ground round it is hardened to blackstone, soul-fires are lit, and
- * a garrison holds it; every few minutes (only while someone is near, and never more than a handful at once) a patrol is sent out of it.
- * It lasts until the Standard-Bearer falls: then the ground is given back, the garrison goes with him, and the land is released.
+ * Land Helvar has taken. A camp is <b>only his own</b>: no block is placed or changed (a structure could overwrite someone's build or another
+ * mod's), just the kneeling Standard, the War Banners round it with their soul braziers, and the garrison.
+ * <ul>
+ * <li><b>Planted.</b> The Standard-Bearer drives the great standard into the ground and kneels to it; {@link #banners(int)} War Banners rise
+ * round him ({@code geckolib.host.WarBanner}).</li>
+ * <li><b>Warded.</b> While any banner stands the Standard cannot be harmed. A banner struck calls the garrison on whoever struck it.
+ * Tear them all down and the Standard-Bearer stands up to fight for it; kill him and the land is released.</li>
+ * <li><b>It grows if left alone.</b> Every {@link #GROW} ticks of world time its strength rises (to {@link #MAX_STRENGTH}): another banner,
+ * a bigger garrison and patrols, a richer prize. A strong camp sends out a host of its own at the nearest village.</li>
+ * <li><b>Not a chore.</b> Never within {@link #HOME} blocks of anyone's bed, never more than {@link #MAX_CAMPS} in the world, and nothing
+ * spawns from a camp with no player near it.</li>
+ * </ul>
  */
 public final class Camps {
     private static final String NAME = "groid_helvar_camps";
-    private static final int RADIUS = 7, PATROL_EVERY = 20 * 200, CAP = 9, NEAR = 72;
+    public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 3, MAX_STRENGTH = 4, SPACING = 200;
+    private static final int PATROL_EVERY = 20 * 180, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;
         public ResourceKey<Level> dim;
         public BlockPos pos;
-        public long nextPatrol;
-        public int patrols, grace = 100;
+        public long nextPatrol, plantedAt, nextMuster;
+        public int patrols, strength = 1, grace = 100;
+        public final List<UUID> banners = new ArrayList<>();
+        // camps planted before 0.x changed the ground; what they changed is still given back when they fall
         public final List<BlockPos> changed = new ArrayList<>();
         public final List<BlockState> before = new ArrayList<>();
     }
@@ -56,6 +69,10 @@ public final class Camps {
                 k.dim = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(c.getString("dim")));
                 k.pos = BlockPos.of(c.getLong("pos"));
                 k.patrols = c.getInt("patrols");
+                k.strength = Math.max(1, c.getInt("strength"));
+                k.plantedAt = c.getLong("plantedAt");
+                k.nextMuster = c.getLong("nextMuster");
+                for (Tag b : c.getList("banners", Tag.TAG_INT_ARRAY)) k.banners.add(NbtUtils.loadUUID(b));
                 ListTag at = c.getList("at", Tag.TAG_LONG), was = c.getList("was", Tag.TAG_COMPOUND);
                 for (int i = 0; i < at.size() && i < was.size(); i++) {
                     k.changed.add(BlockPos.of(((net.minecraft.nbt.LongTag) at.get(i)).getAsLong()));
@@ -75,13 +92,21 @@ public final class Camps {
                 c.putString("dim", k.dim.location().toString());
                 c.putLong("pos", k.pos.asLong());
                 c.putInt("patrols", k.patrols);
-                ListTag at = new ListTag(), was = new ListTag();
-                for (int i = 0; i < k.changed.size(); i++) {
-                    at.add(net.minecraft.nbt.LongTag.valueOf(k.changed.get(i).asLong()));
-                    was.add(NbtUtils.writeBlockState(k.before.get(i)));
+                c.putInt("strength", k.strength);
+                c.putLong("plantedAt", k.plantedAt);
+                c.putLong("nextMuster", k.nextMuster);
+                ListTag b = new ListTag();
+                for (UUID u : k.banners) b.add(NbtUtils.createUUID(u));
+                c.put("banners", b);
+                if (!k.changed.isEmpty()) {
+                    ListTag at = new ListTag(), was = new ListTag();
+                    for (int i = 0; i < k.changed.size(); i++) {
+                        at.add(net.minecraft.nbt.LongTag.valueOf(k.changed.get(i).asLong()));
+                        was.add(NbtUtils.writeBlockState(k.before.get(i)));
+                    }
+                    c.put("at", at);
+                    c.put("was", was);
                 }
-                c.put("at", at);
-                c.put("was", was);
                 list.add(c);
             }
             tag.put("camps", list);
@@ -100,93 +125,174 @@ public final class Camps {
         return false;
     }
 
-    /** The Standard-Bearer plants his banner here: the ground is taken and he becomes the Standard (immobile, huge banner). */
+    static int banners(int strength) {
+        return Math.min(5, 2 + strength);
+    }
+
+    private static int cap(int strength) {
+        return 6 + strength * 3;
+    }
+
+    /** May a camp be planted here? Not near another, not near anyone's bed, not on water, and only so many in the world. */
+    public static boolean canPlant(ServerLevel level, BlockPos at) {
+        if (data(level).camps.size() >= MAX_CAMPS || near(level, at, SPACING)) return false;
+        if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty()) return false;
+        for (ServerPlayer o : level.getServer().getPlayerList().getPlayers()) {
+            BlockPos home = o.getRespawnPosition();
+            if (home != null && o.getRespawnDimension() == level.dimension() && home.distSqr(at) < (double) HOME * HOME) return false;
+        }
+        return level.getSharedSpawnPos().distSqr(at) >= (double) HOME * HOME;
+    }
+
+    /** The standard goes in with its animation (a StandardBearer kneels and drives it home, then {@link #plant} runs). */
+    public static void plantSoon(ServerLevel level, Mob standard) {
+        if (standard instanceof com.groid.cinematics.lore.helvar.army.HostEntities.Planter p) p.plantStandard();
+        else plant(level, standard);
+    }
+
+    /** At once (a siege that no one saw end, the test command). */
+    public static void plantNow(ServerLevel level, Mob standard) {
+        if (standard instanceof com.groid.cinematics.lore.helvar.army.HostEntities.Planter p) p.setPlanted(true);
+        plant(level, standard);
+    }
+
+    /** The camp is made round its Standard: the record, the banners rising, the titles. Nothing in the world but entities. */
     public static void plant(ServerLevel level, Mob bearer) {
-        BlockPos c = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bearer.blockPosition()).below();
+        BlockPos c = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bearer.blockPosition());
         Camp k = new Camp();
         k.standard = bearer.getUUID();
         k.dim = level.dimension();
         k.pos = c;
+        k.plantedAt = level.getGameTime();
         k.nextPatrol = level.getGameTime() + 20 * 60;
-        build(level, k);
+        k.nextMuster = level.getGameTime() + MUSTER_EVERY;
         Data d = data(level);
         d.camps.add(k);
         d.setDirty();
         bearer.getPersistentData().putBoolean("GroidStandard", true);
-        bearer.setNoAi(true);
-        bearer.moveTo(c.getX() + 0.5, c.getY() + 2, c.getZ() + 0.5);
-        Units.team(bearer, Units.T_STANDARD);
+        bearer.getPersistentData().putString("GroidCamp", bearer.getUUID().toString());
+        bearer.getPersistentData().putString(Units.KIND, "standard");
+        bearer.getNavigation().stop();
+        if (!(bearer instanceof HostEntities.Planter)) Units.team(bearer, Units.T_STANDARD);     // a stand-in: HelvarBannerRender gives it the great banner
         bearer.setCustomName(Component.literal("Helvar's Standard").withStyle(net.minecraft.ChatFormatting.AQUA));
         bearer.setCustomNameVisible(true);
         Units.scale(bearer, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1.0);
-        bearer.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.getX() + 0.5, c.getY() + 2, c.getZ() + 0.5, 160, 4.5, 0.3, 4.5, 0.3);
-        level.sendParticles(ParticleTypes.SONIC_BOOM, c.getX() + 0.5, c.getY() + 2, c.getZ() + 0.5, 1, 0, 0, 0, 0);
-        level.playSound(null, c, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 4F, 0.5F);
+        bearer.setPersistenceRequired();
+        for (int i = 0; i < banners(k.strength); i++) raiseBanner(level, k, i, banners(k.strength));
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(c).inflate(48), m -> m != bearer && m.isAlive()
+                && bearer.getPersistentData().getString(Units.HOST).equals(m.getPersistentData().getString(Units.HOST)) && !m.getPersistentData().getString(Units.HOST).isEmpty()))
+            m.getPersistentData().putString("GroidCamp", bearer.getUUID().toString());                 // the host that planted it stays as its garrison
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.getX() + 0.5, c.getY() + 0.2, c.getZ() + 0.5, 160, 4.5, 0.3, 4.5, 0.3);
+        level.sendParticles(ParticleTypes.SONIC_BOOM, c.getX() + 0.5, c.getY() + 1.5, c.getZ() + 0.5, 1, 0, 0, 0, 0);
         level.playSound(null, c, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.6F);
         for (ServerPlayer p : level.players())
-            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HELVAR'S STANDARD IS PLANTED", "The land is his until it falls");
+            if (p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 160 * 160) title(p, "HIS STANDARD IS PLANTED", "Tear down his banners, then the Standard");
+    }
+
+    private static void raiseBanner(ServerLevel level, Camp k, int i, int n) {
+        double a = i * Math.PI * 2 / n + level.random.nextDouble() * 0.4;
+        BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                k.pos.offset((int) Math.round(Math.cos(a) * BANNER_R), 0, (int) Math.round(Math.sin(a) * BANNER_R)));
+        if (!level.getFluidState(at.below()).isEmpty() || Math.abs(at.getY() - k.pos.getY()) > 6) at = k.pos.offset(i - n / 2, 0, 3);
+        Mob b = Units.unit(level, "banner", at, k.standard);
+        if (b == null) return;
+        b.getPersistentData().putString("GroidCamp", k.standard.toString());
+        b.setYRot((float) Math.toDegrees(Math.atan2(-(k.pos.getX() - at.getX()), k.pos.getZ() - at.getZ())) + 180F);
+        level.addFreshEntity(b);
+        k.banners.add(b.getUUID());
     }
 
     static void title(ServerPlayer p, String main, String sub) {
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 70, 25));
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(sub).withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC)));
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(main).withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD)));
+        // no captions: what happens is plain to see
     }
 
-    private static void set(ServerLevel level, Camp k, BlockPos p, BlockState s) {
-        k.changed.add(p.immutable());
-        k.before.add(level.getBlockState(p));
-        level.setBlock(p, s, 2);
+    // ------------------------------------------------------------------ the ward
+
+    public static Camp campOf(ServerLevel level, UUID standard) {
+        for (Camp k : data(level).camps) if (k.standard.equals(standard)) return k;
+        return null;
     }
 
-    private static void build(ServerLevel level, Camp k) {
-        var r = level.random;
-        BlockState[] floor = {Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState(),
-                Blocks.BLACKSTONE.defaultBlockState(), Blocks.POLISHED_BLACKSTONE.defaultBlockState()};
-        for (int dx = -RADIUS; dx <= RADIUS; dx++) {
-            for (int dz = -RADIUS; dz <= RADIUS; dz++) {
-                int d2 = dx * dx + dz * dz;
-                if (d2 > RADIUS * RADIUS - 6) continue;
-                BlockPos g = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, k.pos.offset(dx, 0, dz)).below();
-                if (!level.getBlockState(g).getFluidState().isEmpty() || Math.abs(g.getY() - k.pos.getY()) > 4) continue;
-                set(level, k, g, r.nextInt(14) == 0 ? Blocks.GILDED_BLACKSTONE.defaultBlockState() : floor[r.nextInt(floor.length)]);
-                for (int y = 1; y <= 4; y++) {
-                    BlockPos a = g.above(y);
-                    if (!level.getBlockState(a).isAir() && level.getBlockState(a).canBeReplaced()) set(level, k, a, Blocks.AIR.defaultBlockState());
-                }
+    /** Is this Standard still held by its banners? */
+    public static boolean warded(Mob standard) {
+        if (!(standard.level() instanceof ServerLevel level)) return false;
+        Camp k = campOf(level, standard.getUUID());
+        return k != null && livingBanners(level, k) > 0;
+    }
+
+    private static int livingBanners(ServerLevel level, Camp k) {
+        int n = 0;
+        for (UUID u : k.banners) if (level.getEntity(u) instanceof LivingEntity b && b.isAlive()) n++;
+        return n;
+    }
+
+    /** A banner was struck: its garrison turns on whoever did it. */
+    public static void bannerStruck(ServerLevel level, Mob banner, LivingEntity by) {
+        String camp = banner.getPersistentData().getString("GroidCamp");
+        if (camp.isEmpty() || by == null) return;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, banner.getBoundingBox().inflate(40), m -> m != banner && m.isAlive()
+                && camp.equals(m.getPersistentData().getString("GroidCamp")) && !m.getPersistentData().getBoolean("GroidStandard")))
+            if (m.getTarget() == null || !m.getTarget().isAlive()) m.setTarget(by);
+    }
+
+    /** A banner fell. The last one leaves the Standard open. */
+    public static void bannerFell(ServerLevel level, Mob banner) {
+        String camp = banner.getPersistentData().getString("GroidCamp");
+        for (Camp k : data(level).camps) {
+            if (!k.standard.toString().equals(camp)) continue;
+            k.banners.remove(banner.getUUID());
+            data(level).setDirty();
+            int left = livingBanners(level, k);
+            for (ServerPlayer p : level.players()) {
+                if (p.distanceToSqr(banner) > 96 * 96) continue;
+                if (left == 0) title(p, "THE STANDARD IS OPEN", "Its banners are down");
+            }
+            if (left == 0) {
+                level.playSound(null, k.pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3F, 0.6F);
+                level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 1.5, k.pos.getZ() + 0.5, 60, 1.5, 1, 1.5, 0.08);
             }
         }
-        // the dais the Standard stands on
-        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (dx * dx + dz * dz <= 5) set(level, k, k.pos.offset(dx, 1, dz), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
-        // soul-fires at the corners, tall watch-poles with soul lanterns at the gates
-        for (int sx : new int[]{-1, 1}) for (int sz : new int[]{-1, 1}) set(level, k, k.pos.offset(sx * 4, 1, sz * 4), Blocks.SOUL_CAMPFIRE.defaultBlockState());
-        int[][] gates = {{RADIUS - 1, 0}, {-(RADIUS - 1), 0}, {0, RADIUS - 1}, {0, -(RADIUS - 1)}};
-        for (int[] gt : gates) {
-            for (int y = 1; y <= 4; y++) set(level, k, k.pos.offset(gt[0], y, gt[1]), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-            set(level, k, k.pos.offset(gt[0], 5, gt[1]), Blocks.SOUL_LANTERN.defaultBlockState());
-            set(level, k, k.pos.offset(gt[0] + (gt[0] == 0 ? 1 : 0), 1, gt[1] + (gt[1] == 0 ? 1 : 0)), Blocks.WITHER_SKELETON_SKULL.defaultBlockState());
-        }
     }
 
-    /** Every second, for the camps in this level: keep the garrison, send a patrol, notice the Standard fall. */
+    // ------------------------------------------------------------------ every second
+
+    /** Every second, for the camps in this level: grow, keep the garrison, send a patrol or a host, notice the Standard fall. */
     public static void tick(ServerLevel level) {
         Data d = data(level);
         long now = level.getGameTime();
-        for (var it = new ArrayList<>(d.camps).iterator(); it.hasNext(); ) {
-            Camp k = it.next();
+        for (Camp k : new ArrayList<>(d.camps)) {
             if (k.dim != level.dimension() || !level.isPositionEntityTicking(k.pos)) continue;
             if (k.grace > 0) { k.grace--; continue; }       // entities load a moment after their chunk
-            var standard = level.getEntity(k.standard);
+            Entity standard = level.getEntity(k.standard);
             if (standard == null || !standard.isAlive()) { fall(level, d, k, null); continue; }
+            // it grows while it is left to stand (caught up when someone comes back to it)
+            int grown = Math.min(MAX_STRENGTH, 1 + (int) ((now - k.plantedAt) / GROW));
+            if (grown > k.strength) {
+                k.strength = grown;
+                if (livingBanners(level, k) > 0 || k.banners.isEmpty()) raiseBanner(level, k, k.banners.size(), banners(k.strength));
+                d.setDirty();
+            }
             Player p = level.getNearestPlayer(k.pos.getX(), k.pos.getY(), k.pos.getZ(), NEAR, true);
             if (p == null) continue;
             if (now % 100 == 0) level.sendParticles(ParticleTypes.SOUL, k.pos.getX() + 0.5, k.pos.getY() + 3, k.pos.getZ() + 0.5, 6, 3, 1.5, 3, 0.02);
             if (now % 900 == 0) level.playSound(null, k.pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3F, 0.5F);
+            List<Mob> garrison = level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 10), m -> m.isAlive()
+                    && k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")) && !"banner".equals(m.getPersistentData().getString(Units.KIND)));
+            // the garrison keeps to its camp when it has no one to fight
+            for (Mob m : garrison) {
+                if (m.getUUID().equals(k.standard) || (m.getTarget() != null && m.getTarget().isAlive())) continue;
+                if (m.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) > LEASH * LEASH && now % 60 == m.getId() % 60)
+                    m.getNavigation().moveTo(k.pos.getX() + 0.5, k.pos.getY(), k.pos.getZ() + 0.5, 0.9);
+            }
+            // a strong camp sends a host of its own at the nearest village
+            if (k.strength >= 3 && now >= k.nextMuster) {
+                k.nextMuster = now + MUSTER_EVERY;
+                BlockPos village = HostDirector.village(level, k.pos, 220);
+                if (village != null) HostDirector.muster(level, null, k.pos);
+                d.setDirty();
+            }
             if (now < k.nextPatrol) continue;
-            AABB box = new AABB(k.pos).inflate(NEAR + 10);
-            long alive = level.getEntitiesOfClass(Mob.class, box, m -> m.isAlive() && standard.getUUID().toString().equals(m.getPersistentData().getString("GroidCamp"))).size();
-            if (alive >= CAP) { k.nextPatrol = now + 20 * 30; continue; }
+            if (garrison.size() >= cap(k.strength)) { k.nextPatrol = now + 20 * 30; continue; }
             patrol(level, k, p);
             k.nextPatrol = now + PATROL_EVERY;
             k.patrols++;
@@ -195,35 +301,37 @@ public final class Camps {
     }
 
     private static void patrol(ServerLevel level, Camp k, Player target) {
-        UUID id = k.standard;
-        boolean cav = k.patrols % 3 == 2;
-        List<Mob> out = new ArrayList<>();
-        for (int i = 0; i < 3; i++) out.add(Units.knight(level, spot(level, k, i), id));
-        out.add(Units.soulSkeleton(level, spot(level, k, 3), id));
-        if (cav) {
-            Units.cavalier(level, spot(level, k, 4), id, id.toString());
-        }
-        for (Mob m : out) {
+        List<String> kinds = new ArrayList<>(List.of("legionary", "legionary", "archer", "zombie", "zombie"));
+        if (k.patrols % 3 == 2) kinds.add("cav");
+        if (k.strength >= 2) kinds.add("binder");
+        if (k.strength >= 3) kinds.add(level.random.nextBoolean() ? "charred" : "mutant");
+        if (k.strength >= 4) kinds.add("revenant");
+        int i = 0;
+        for (String kind : kinds) {
+            Mob m = Units.unit(level, kind, spot(level, k, i++, kinds.size()), k.standard);
             if (m == null) continue;
-            m.getPersistentData().putString("GroidCamp", id.toString());
+            m.getPersistentData().putString("GroidCamp", k.standard.toString());
             level.addFreshEntity(m);
             m.setTarget(target);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getY() + 0.3, m.getZ(), 14, 0.3, 0.2, 0.3, 0.08);
         }
         level.playSound(null, k.pos, SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 6F, 0.7F);
+        if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
     }
 
-    private static BlockPos spot(ServerLevel level, Camp k, int i) {
-        double a = i * Math.PI * 2 / 5 + level.random.nextDouble() * 0.5, r = 3.5 + level.random.nextDouble() * 2;
-        return level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, k.pos.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
+    private static BlockPos spot(ServerLevel level, Camp k, int i, int n) {
+        double a = i * Math.PI * 2 / n + level.random.nextDouble() * 0.5, r = 4 + level.random.nextDouble() * 3;
+        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, k.pos.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
     }
 
-    /** The Standard has fallen: the ground is given back, the garrison goes, the land is released. */
+    // ------------------------------------------------------------------ falling
+
+    /** The Standard has fallen: the garrison and banners go with it, the land is released (and old camps give their ground back). */
     public static void fall(ServerLevel level, Data d, Camp k, ServerPlayer by) {
         d.camps.remove(k);
         d.setDirty();
         for (int i = k.changed.size() - 1; i >= 0; i--) level.setBlock(k.changed.get(i), k.before.get(i), 2);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 40), m -> k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")))) {
+            if (m.getUUID().equals(k.standard)) continue;
             level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 14, 0.25, 0.4, 0.25, 0.07);
             m.discard();
         }
@@ -231,18 +339,18 @@ public final class Camps {
         level.playSound(null, k.pos, SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 4F, 0.5F);
         for (ServerPlayer p : level.players())
             if (p.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) < 160 * 160) title(p, "THE STANDARD HAS FALLEN", "The land is released");
+        HostDirector.attend(level.getServer(), 2);
     }
 
-    /** Called when a Standard dies: finds its camp (if it was planted). */
-    public static void standardDied(ServerLevel level, Mob standard, ServerPlayer by) {
+    /** Called when a Standard dies: finds its camp (if it was planted). Returns the camp's strength (0 if it had none). */
+    public static int standardDied(ServerLevel level, Mob standard, ServerPlayer by) {
         Data d = data(level);
-        for (Camp k : new ArrayList<>(d.camps)) if (k.standard.equals(standard.getUUID())) fall(level, d, k, by);
-    }
-
-    /** What the Standard drops: the host's whole prize. */
-    public static void reward(ServerLevel level, double x, double y, double z) {
-        for (var s : com.groid.cinematics.lore.helvar.RogueSummon.bounty(level.random, 2, 3, 0.7F))
-            level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, x, y + 0.5, z, s));
-        net.minecraft.world.entity.ExperienceOrb.award(level, new net.minecraft.world.phys.Vec3(x, y, z), 700);
+        for (Camp k : new ArrayList<>(d.camps))
+            if (k.standard.equals(standard.getUUID())) {
+                int s = k.strength;
+                fall(level, d, k, by);
+                return s;
+            }
+        return 0;
     }
 }

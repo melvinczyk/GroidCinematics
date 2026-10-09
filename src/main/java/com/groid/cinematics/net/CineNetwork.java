@@ -49,8 +49,8 @@ public final class CineNetwork {
             b.writeDouble(m.x());
             b.writeDouble(m.y());
             b.writeDouble(m.z());
-            b.writeBoolean(m.rogue());
-        }, b -> new LedgerWrite(b.readUtf(), b.readDouble(), b.readDouble(), b.readDouble(), b.readBoolean()), LedgerWrite::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+            b.writeByte(m.kind());
+        }, b -> new LedgerWrite(b.readUtf(), b.readDouble(), b.readDouble(), b.readDouble(), b.readByte()), LedgerWrite::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(7, RogueRise.class, (m, b) -> {
             b.writeDouble(m.x());
             b.writeDouble(m.y());
@@ -128,9 +128,12 @@ public final class CineNetwork {
     }
 
     /** One of Helvar's kept falls at (x, y, z): its soul is drawn into his ledger there. {@code mob}: the entity type's description id. */
-    public record LedgerWrite(String mob, double x, double y, double z, boolean rogue) {
+    /** One of Helvar's fell at (x, y, z): {@code kind} {@link #KEPT} (his host, his camps, raised echoes), {@link #ROGUE}, {@link #BEARER}. */
+    public record LedgerWrite(String mob, double x, double y, double z, int kind) {
+        public static final int KEPT = 0, ROGUE = 1, BEARER = 2;
+
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.death(mob, new Vec3(x, y, z), rogue)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.death(mob, new Vec3(x, y, z), kind)));
             ctx.get().setPacketHandled(true);
         }
     }

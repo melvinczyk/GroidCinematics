@@ -221,6 +221,41 @@ public final class Bearers {
         return made > 0;
     }
 
+    /**
+     * One of the kept raised by {@code owner} (a Scroll Binder reading, a bearer's escort): a Summoner Scrolls undead echo (vanilla undead
+     * if that mod is missing) that rises at {@code at}, hunts {@code target}, gives nothing when it falls, puffs away after {@code life}
+     * ticks or when its owner dies. Returns it (already in the world), or null.
+     */
+    public static Mob raiseEcho(ServerLevel level, Mob owner, net.minecraft.world.entity.LivingEntity target, int which, BlockPos at, int life) {
+        ResourceLocation id = new ResourceLocation(ESCORT_TYPES[Math.floorMod(which, ESCORT_TYPES.length)]);
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(id) ? ForgeRegistries.ENTITY_TYPES.getValue(id)
+                : ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(ESCORT_FALLBACK[Math.floorMod(which, ESCORT_FALLBACK.length)]));
+        if (type == null || !(type.create(level) instanceof Mob k)) return null;
+        k.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0);
+        k.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.MOB_SUMMONED, null, null);
+        k.getPersistentData().putBoolean(KEPT, true);
+        k.getPersistentData().putString("GroidKeptBy", owner.getUUID().toString());
+        k.getPersistentData().putLong(KEPT_UNTIL, level.getGameTime() + life);
+        k.setPersistenceRequired();
+        level.addFreshEntity(k);
+        KEPT_SET.add(k);
+        if (target instanceof Player p) hunt(k, p);
+        else if (target != null) k.setTarget(target);
+        level.sendParticles(ParticleTypes.SOUL, k.getX(), k.getY() + 0.2, k.getZ(), 14, 0.3, 0.1, 0.3, 0.06);
+        return k;
+    }
+
+    /** Puffs away everything {@code owner} raised (its echoes go with it). */
+    public static void releaseEchoes(ServerLevel level, Mob owner) {
+        String me = owner.getUUID().toString();
+        for (Mob k : new ArrayList<>(KEPT_SET)) if (me.equals(k.getPersistentData().getString("GroidKeptBy")) && k.isAlive()) puff(level, k);
+    }
+
+    public static int echoes(Mob owner) {
+        String me = owner.getUUID().toString();
+        return (int) KEPT_SET.stream().filter(k -> k.isAlive() && me.equals(k.getPersistentData().getString("GroidKeptBy"))).count();
+    }
+
     /** Sends a raised soul at the player (Summoner Scrolls' summons are owner-bound: they are told who to hunt). */
     static void hunt(Mob k, Player target) {
         if (target == null) return;
@@ -247,14 +282,14 @@ public final class Bearers {
             level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.2F, 0.7F);
             String me = m.getUUID().toString();
             for (Mob k : new ArrayList<>(KEPT_SET)) if (me.equals(k.getPersistentData().getString("GroidKeptBy")) && k.isAlive()) puff(level, k);
-            if (!m.getPersistentData().getBoolean(RogueSummon.TAG)) ledger(level, m, false);
+            if (!m.getPersistentData().getBoolean(RogueSummon.TAG)) ledger(level, m, CineNetwork.LedgerWrite.BEARER);
         }
     }
 
-    /** Writes a fall in the ledger on the screen of every player near it. */
-    public static void ledger(ServerLevel level, LivingEntity m, boolean rogue) {
+    /** Writes a fall in the ledger on the screen of every player near it ({@code kind}: CineNetwork.LedgerWrite.KEPT / ROGUE / BEARER). */
+    public static void ledger(ServerLevel level, LivingEntity m, int kind) {
         for (ServerPlayer p : level.players())
-            if (!p.isSpectator() && p.distanceToSqr(m) < 40 * 40) CineNetwork.send(p, new CineNetwork.LedgerWrite(m.getType().getDescriptionId(), m.getX(), m.getY(), m.getZ(), rogue));
+            if (!p.isSpectator() && p.distanceToSqr(m) < 48 * 48) CineNetwork.send(p, new CineNetwork.LedgerWrite(m.getType().getDescriptionId(), m.getX(), m.getY(), m.getZ(), kind));
     }
 
     /** The kept hunt players only: nothing of Helvar's turns on its own side (Summoner Scrolls' summons would take the bearer for an enemy). */

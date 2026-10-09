@@ -22,10 +22,11 @@ other mods' content is found **by registry name** (see "Compat rules").
 | Helvar speaks at Sanctum candles | `lore/helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` |
 | Helvar's face / short phrase before a line | `client/HelvarClient` | face cut from his own texture |
 | Banner-bearers (undead with Helvar's banner) | `lore/helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
-| Ledger animation when his kept fall | `client/KeptFx` (reuses `bfb/helvar/client/HelvarFx#ledger`) | |
+| Ledger animation when any of his fall (one ledger per battlefield) | `client/KeptFx` (reuses `bfb/helvar/client/HelvarFx#ledger`) | |
 | Rogue summon ("Envoy of Helvar") | `lore/helvar/RogueSummon`, `client/KeptFx` | |
 | Helvar's host (army), camps | `lore/helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
-| The host's own mobs (Wither Steed, Soul Clerk, Withered Beast) | `army/HostEntities`, `bfb/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
+| The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `geckolib/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
+| Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
@@ -143,19 +144,22 @@ draw themselves.
 
 ## 5. The ledger (`KeptFx`, `HelvarFx#ledger`)
 
-When a bearer, envoy, cavalier, beast, clerk or Standard dies, the server sends `LedgerWrite(mob type id, x, y, z, rogue)` to players within 40 blocks
-and spawns soul particles. The client opens **the same translucent ledger as in Helvar's hall** (`HelvarFx.ledger(..., size)`: its geometry is scalable;
-nine members of `HelvarFx` were made `public` for this) beside the corpse, draws the soul as a glowing trail from the body into the page, flares, and
-writes the mob's name (status ENTERED / RETURNED). Timeline constants are at the top of `KeptFx` (`ARRIVE = 60`, `LEDGER_LIFE = 200`, `SIZE`).
-The Soul Clerk keeps a permanent ledger floating beside it (`ClerkFx`) whose last entry is the *local player's name*, "NOT YET ENTERED".
+**Every one of Helvar's that dies is written back into his ledger**: host units, camp garrisons, War Banners, bearers, envoys, and the
+echoes Scroll Binders and bearers raise. The server sends `LedgerWrite(mob type id, x, y, z, kind)` to players within 48 blocks; `kind` is
+`KEPT` (0: "<mob>, of my host ... KEPT"), `ROGUE` (1: "... RETURNED") or `BEARER` (2: "Bearer of my banner: ... ENTERED"). Who sends it:
+`Abilities#died` for everything `Abilities.helvars(e)` recognises (tags `GroidHost` / `GroidCamp` / `GroidKept`, `HostEntities.Acts`, any
+`entity.groidcinematics.*`), `Bearers` for bearers, `RogueSummon` for envoys.
 
----
+The client opens **the same translucent ledger as in Helvar's hall** (`HelvarFx.ledger(..., size)`) beside the corpse, draws the soul as a
+glowing arc from the body into the page, flares, and writes the line. **One ledger per stretch of battlefield**: a death within `JOIN` (18)
+blocks of a ledger that is still open sends its soul into *that* page and adds a line under the last (the page scrolls past `MAX_LINES`), and
+the page stays open while souls keep arriving. A battle fills one book instead of flickering many. Constants are at the top of `KeptFx`.
+The Soul Clerk keeps a permanent ledger floating beside it (`ClerkFx`) whose last entry is the *local player's name*, "NOT YET ENTERED".
 
 ## 6. Rogue summon (`RogueSummon`)
 
 A player carrying any `summonerscrolls:*_summoner_scroll` is occasionally answered (night in the Overworld, or the Nether; 25-minute cooldown per
-player; chance `helvarRogueChance` per second). Helvar speaks (`c_rise`, face likely), and one of the **kept** (Aptrgangr, Cerberus, beheaded/resurrected
-knight, mutant wither skeleton, mutant skeleton; whichever exist) rises ~8 s: seal burns and the ground quakes (client: `KeptFx.rise` draws the seal, a
+player; chance `helvarRogueChance` per second). Helvar speaks (`c_rise`, face likely), and one of the **kept** (Aptrgangr, Cerberus, our Charred Knight and Charred Revenant, the Mutant Soul Knight, the Mutant Skeleton; whichever exist) rises ~8 s: seal burns and the ground quakes (client: `KeptFx.rise` draws the seal, a
 15-block soul-light pillar, six chains to the mob, a shockwave ring, camera shake) while server-side `RogueSummon#rise` cracks the stone, lifts it
 out of the ground (`EMERGE_FROM=42`, `EMERGE_TO=118`, `RISE_TICKS=135`), and on standing sends a shockwave that shoves players back.
 It is invulnerable and AI-less while rising; **it is only outlined (Glowing) and named ("Envoy of Helvar") once it stands.** It is a bearer of
@@ -166,71 +170,136 @@ a random miniboss scroll, two different focuses, sometimes an enhancement scroll
 
 ## 7. Helvar's host (the army) — `lore/helvar/army/`
 
-* **`HostDirector`**: a player on the Overworld **surface** who has the advancement `minecraft:nether/summon_wither`, not within 140 blocks of a camp,
-  survival/adventure, rolls `helvarHostChance` per second; at most one an hour (`GroidHostNext`). The warning is a raid-horn from afar + action bar; **40 s
-  later** the host spawns ~108 blocks away in a column (1 Standard-Bearer, 2 bearers, 1 Withered Beast, 1 Soul Clerk, 3 Cavaliers, 6 Wither Knights
-  (+2 per extra nearby player), 4 Soul Skeletons). A `ServerBossEvent` "Helvar's Host" tracks how many are left. Units march straight at the player in
-  14-block waypoints (paths do not span 100 blocks) and engage when within ~46. The player leaving, or the host surviving a restart,
-  dissolves it (units are `persistent`, so `Abilities#joined` cancels any host-tagged mob whose host no longer exists and that has no camp tag).
-* **Standard-Bearer** decides the outcome. Killed on the march: the host breaks (the rest puff away over ~20 s, no loot) and he pays 2 scrolls, 3
-  focuses, 700 XP (`Abilities#standardDrops`). If he lives four minutes into the fight (`CAPTURE_AFTER`), or the player stays >170 blocks away
-  150 s (`FLEE_CAPTURE`), he **plants the Standard**.
-* **`Camps`**: `plant` hardens a radius-7 disc of ground to blackstone, builds a dais, four soul campfires and four lantern poles, and turns the
-  Standard-Bearer into the immobile **Standard** (NoAI, knockback-immune, huge banner, team `groid_standard`, tag `GroidStandard`). Titles are sent
-  ("HELVAR'S STANDARD IS PLANTED"). State is `SavedData` `groid_helvar_camps` (position, Standard UUID, patrol count, and **the original blocks** so the ground
-  is restored). Each second per loaded camp: if the Standard is gone (after a 100-tick grace for entity loading), the camp **falls** (blocks restored, garrison
-  discarded, title); else if a player is within 72 and the patrol timer is up (200 s), and fewer than 9 camp mobs live, a patrol of 3 knights + 1 soul skeleton
-  (a Cavalier every third) marches out (tag `GroidCamp`). Never spawns with nobody near.
-* **`Units`**: factories + the `GroidHost`/`GroidUnit` tags and `scale/add` attribute helpers (fixed UUIDs so modifiers are only added once).
-  Knights/soul skeletons are Block Factory's `soul_knight_wither_skeleton`/`soul_skeleton` (vanilla wither skeleton/skeleton in netherite as a fallback).
-* **`Abilities`** (per-tick for registered units):
-  * **Cavalier** = a **Wither Steed** + a Wither Knight rider. It is driven with navigation, kicks at <2.6 blocks, and when within 7.5 **rears**
-    (`act("rear")`) and telegraphs a **cold-fire arc** (16 ticks), then cuts it: players inside the arc (radius ~5.6, +-80 deg of the yaw locked at
-    windup) take 26 + Wither II and are shoved. Dodgeable by design.
-  * **Withered Beast** raises both arms (`act("slam")`); ring telegraph (24 ticks, radius 9, the Abomination's slam lands on the same tick), then 15
-    damage + Wither II + a heavy shove. Every ~11 s. Its own melee: arm sweeps in a 150-degree arc, landing 13 ticks in.
-  * **Soul Clerk** reaches out (`act("steal")`): 30-tick visible thread to a player (<26 blocks), then 18% of their max health (magic), heals itself 6%
-    and nearby host units 8% and gives them Strength (scales with `Souls`); every kill near it adds a soul. Every ~11 s. It keeps 10-18 blocks away.
+* **`HostDirector`** (saved: `groid_helvar_hosts`): a player on the Overworld surface who has summoned the Wither rolls `helvarHostChance` per
+  second (one an hour, `GroidHostNext`). A host **musters ~220 blocks off** (raid horn, "Helvar's host musters to the north-east. It marches on
+  ..."), and its **objective** is the nearest village to that player if there is one (his Edict: "the column will walk until it finds a
+  village"), else the player. **Unwatched it is a column on the map** that moves 1.6 blocks/s and is saved across restarts; players within 320
+  hear drums from its direction. Within 96 of a player it **materializes**: its units rise out of the ground in formation (Legionaries in front,
+  Soul Zombies ahead of them, the Standard and the heavies in the middle, Drummer, Archers, Binder and Clerk at the back, Cavalry on the wings)
+  and march for real; when nobody is within 140 for 30 s it sinks back into the column. A `ServerBossEvent` counts what is left.
+* **Attention** (`Data.attention`): every host broken (+1) and camp fallen (+2) draws more of his attention; the next host is **tier 1..4**
+  (`roster(tier, extraPlayers)`): Legionaries, Soul Zombies, Archers, a Binder; then the Drummer, Cavalry and a Clerk; then the Mutant Soul
+  Zombie and a Charred Knight; then the Charred Revenant, the Mutant Soul Skeleton, bearers, more of everything.
+* **The Standard-Bearer decides it.** Killed on the march: the host breaks (the rest go soul by soul) and he pays scrolls, focuses and XP.
+  If he lives **four minutes** of fighting, the player runs (>170 blocks for 150 s), or the host reaches its village and nobody stops it
+  (`SIEGE`), he **plants the standard** (`Camps`). Never within `Camps.HOME` (96) of anyone's bed or the world spawn: the host withdraws.
+* **False life:** a villager killed by any of his rises as a **Soul Zombie** and joins that host or camp (`Abilities#raiseVictim`).
+* **`Units`**: one factory, `unit(level, kind, at, hostId)` for every kind (`legionary archer standard drummer binder clerk cav zombie mutant
+  ossuary charred revenant beast bearer banner`), by registry name with undead fallbacks only. Tags `GroidHost` / `GroidUnit`.
+* **`Abilities`**: the Withered Beast's ring slam; every death of his (ledger; the Standard -> `HostDirector.broke` or `Camps.standardDied`;
+  the camp's prize, which grows with its strength); villagers raised; and `joined`, which cancels units of a host that no longer exists.
 
-### 7a. The host's own mobs (all undead; no illagers, no vanilla stand-ins)
+### 7a. The host's own bodies (all undead; no illagers)
 
-Registered through `army/HostEntities.ENTITIES` (`groidcinematics:wither_steed`, `soul_clerk`, `withered_beast`). A missing mod only drops that unit
-(`Units.make` checks `containsKey`: the entity registry is defaulted and would hand back a pig). Without Block Factory's Bosses the Cavalier rides a plain
-skeleton horse.
+**Rule (user, 2026-10-09): every body is an existing mob's, reused and made his**: its model, painting and animations kept, his gear added
+(or a soft recolour), never a model from scratch. Gear is painted by `tools/host_mobs/paint_soft.py` in ramps **sampled from the base mob's
+own texture** (small value steps, low contrast, gentle wear: high-contrast dithered textures were rejected as "not flowing like the other
+mods"). Helvar's motif is on all of them: **the soul he keeps, caged in the ribs** (`Derived.cage`: a window opened in the breastplate over
+the base's own painted ribs, the gaps lit softly); on reskins the soul light follows the texture's own painted creases (`reskins.seams`).
 
-| Mob | Registered by | Body | Moves (`HostEntities.Acts#act`) |
+| Body | Base | What he added | Moves |
 |---|---|---|---|
-| Wither Steed | `bfb/host/HostGeo` (BFB brings GeckoLib) | GeckoLib model of ours: wither-bone horse skeleton, Helvar's plate barding with his seal, soul fire core/mane/tail/fetlocks | idle, walk, gallop (by speed), `rear`, death |
-| Soul Clerk | `bfb/host/HostGeo` | GeckoLib: hooded crowned wraith, skull with cyan eyes, bone quill, keys, soul candles, three-tier robe | idle, move, `steal`, death |
-| Withered Beast | `legendary/host/BeastHost` | **Legendary Monsters' Withered Abomination** (`Withered_AbominationModel.createBodyLayer` + `WitheredAbominationAnimationsNew`), our soul retexture | walk/idle, sweeps (`EV_SWEEP_*`), `slam`, 55-tick death |
+| Kept Legionary | BFB Soul Knight Wither Skeleton | tower shield with the seal, soul-fire crest, court cape, caged soul | shield wall (frontal blows -85%, arrows glance; 3 abreast take no knockback), thrust over the rim, shield bash; an axe or a heavy hit staggers it |
+| Kept Archer | BFB Soul Skeleton | hood and mantle, recurved bone greatbow with a soul string, quiver | keeps 10-20 away; soul arrows; the **volley** (ground marked, then arrows fall there) |
+| Standard-Bearer | BFB Soul Knight (1.2x) | the great standard, crown, war-horn | steels the host (Resistance), rallies it (heal, Strength, shoves you back), plants the camp |
+| Dirge Drummer | BFB Soul Knight, charred (1.35x) | war-drum worn tipped up, femur sticks, shoulder candles | beats quicken the host; the war-beat ends in every archer's volley; kill him and the host falters |
+| Scroll Binder | BFB Soul Skeleton, charred | robe, deep hood, blindfold strip, scroll bandolier and case | reads a Summoner Scroll: echoes stand up (strike it while reading to tear the scroll); **the grasp**: a danger zone under you, then a soul tentacle grips and drinks you |
+| Soul Clerk | BFB Soul Skeleton | robe to nothing (floats), crown, ledger, bone quill, keys | soul thread (a stream of souls; break line of sight to snap it); 3 entries = sentenced; kill it to strike your name out |
+| Kept Cavalier | vanilla skeleton horse + BFB Soul Knight rider | barding with the seal, soul mane, tail and fetlocks | the **charge** down a lane drawn on the ground (walls stun it), the rear-and-cut arc |
+| War Banner | (a prop, built) | | wards its camp's Standard |
+| Soul Zombie | vanilla Zombie (reskin) | soul-sand flesh | slows and withers; may return once out of its own sand |
+| Mutant Soul Zombie | Mutant Monsters' Mutant Zombie (retexture, drowned navy/teal + cream bone) | **grave-maul** in its fist, hung head and heavy arms (a model bearing laid over the mod's animations) | **the drowned call**: arms up, a danger zone under each of you, then the slam and a soul tentacle in each zone; slam leaves soul-fire sprites; calls Soul Zombies |
+| Mutant Soul Skeleton | Mutant Monsters' Mutant Skeleton (retexture, pale grey-teal bone) | **soul crossbow** and bolts (own textures, own layer), hunched bearing | **the cage**: its rib-grab drains whoever it holds, a soul stream into it (24 damage while held breaks free); its multi-shot brings a volley; its bolts take the soul (armour-bypassing, heal it) |
+| Mutant Soul Knight | Mutant More's Mutant Wither Skeleton (retexture, obsidian black + teal) | the Underworld Knight's swords (BFB `large_sword`/`knight_sword`) | blows take the soul; at 66% and 33% health it rises (the mod's intro) and tentacles come up under everyone near |
+| Charred Knight / Revenant | Legendary Monsters' Beheaded / Resurrected Knight (retexture) | arms-up **draw** pose (our `AnimationDefinition`, played by a model subclass) | Builder warriors he burned into his service: **blows take the soul** (armour-bypassing, streamed, heal them); **the draw** (`SoulDraw`: danger zone, then souls pulled out of everyone in it; the Revenant drags them in; hit it for 13% of its life to break it) |
+| Withered Beast | Legendary Monsters' Withered Abomination (retexture) | | ring slam |
 
-The Steed/Clerk animate through GeckoLib triggerable animations (`triggerAnim("act", ...)`, synced by GeckoLib); the Beast through vanilla
-`AnimationState`s started by entity events 90-92. Their entity classes hold no other mod's classes; only the Beast's renderer/model touch Legendary Monsters.
+GeckoLib bodies (`geckolib.host.*`, base `KeptMob`: undead, rise out of the ground for 48 ticks, die slowly while the ledger opens, moves
+on an "act" controller timed to the Java `*_AT` constants) are registered by `HostMobs` only with GeckoLib; reskins by `MutantCompat` /
+`CharredHost` / `BeastHost` only with their mods. A missing mod only drops that unit. Their teams: only stand-in (vanilla) bodies are put in
+`groid_standard` (HelvarBannerRender would draw a second banner on a body that carries its own); the Clerk is in `groid_clerk` for `ClerkFx`.
 
 **Making/changing them** (`tools/host_mobs/`, needs `libs/` jars; Blockbench with the MCP plugin on :3000 to look):
 ```
-python3 tools/host_mobs/build.py                                   # writes geo/animations/textures under assets/groidcinematics/*/entity/host/
-python3 tools/host_mobs/build.py view wither_steed idle:0 rear:0.5 # contact sheet rendered in Blockbench (CAMS, MID, W, COLS env)
-python3 tools/host_mobs/abomination.py sheet out.png slam:1.0      # the Beast (decompiled Abomination model) with our texture
+python tools/host_mobs/build2.py                                      # every GeckoLib body: geo / texture / glowmask / animations
+python tools/host_mobs/build2.py view kept_legionary rest:0 guard:0.5 # contact sheet rendered in Blockbench (CAMS, MID, W, COLS env)
+python tools/host_mobs/reskins.py                                     # Soul Zombie, the two mutants, the Charred
+python tools/host_mobs/build.py withered_beast                        # the Beast's retexture
 ```
-`steed.py` / `clerk.py` are the geometry (front is -Z; +X rotation tips a bone's front down), `paint.py` the materials (painted from Jaden's Nether
-Expansion's wither bone, soul magma, soul slate, soul candle, skull faces and Block Factory's Helvar plate and cloth, into a per-face UV atlas and a
-`_glowmask`), `anims.py` the animations (loops as Molang, moves as keyframes timed to Abilities' windups), `beast.py` the Abomination's retexture.
-Never hand-edit the generated files; change the scripts and rebuild.
+`kept.py` / `cavalier.py` are the bodies (`derive.Derived` reads a BFB or vanilla model out of the jar's bytecode via `bfb_java`, then gear is
+added; `derive.Prop` builds props), `anims2.py` the animations (the base mob's own idle/walk/attack kept, moves added), `paint_soft.py` the
+gear's materials. Never hand-edit the generated files. Rotation signs, measured in Blockbench: -X lifts an arm forward, **+Y turns a raised
+arm toward the mob's right**, +Z swings a hanging hand toward the mob's right; a prop on a raised arm needs the opposite X to stay level.
+Keyframe keys are written "1.0", never "1" (JavaScript enumerates integer-like keys first, and Blockbench then interpolates between the wrong
+keyframes). Blockbench caches textures by path: `build2.open_in_bb` loads them as data URLs.
 
----
+### 7b. Camps (`Camps`, saved: `groid_helvar_camps`): no structure, ever
+
+A camp **places and changes no blocks** (a structure could overwrite a player's build or another mod's). It is entities only:
+* **Planted:** the Standard-Bearer drives the great standard in and kneels to it (`StandardBearer#plantStandard`, `PLANT_AT`); `Camps.plant`
+  makes the record and raises **War Banners** round him at radius 9 (`geckolib.host.WarBanner`: a pole with his flag, a crowned skull with soul
+  fire, a soul brazier; it rises out of the ground and topples when it dies). The host that planted it stays as its garrison.
+* **Warded:** while any of its banners stands, the Standard cannot be harmed ("Tear down its banners"). A struck banner turns the garrison on
+  whoever struck it. When the last falls ("THE STANDARD IS OPEN"), striking the Standard makes him stand and fight; his death releases the land.
+* **It grows if left alone:** strength 1..4, +1 every 2 in-game days of world time since planting (caught up when someone comes back): another
+  banner, garrison cap `6 + 3 * strength`, bigger patrols (a Binder at 2, a Charred or mutant at 3, the Revenant at 4), a richer prize. At
+  strength 3+ it **sends a host of its own** at the nearest village every 3 days.
+* **Not a chore:** at most `MAX_CAMPS` (3) in the world, `SPACING` 200 apart, never within 96 of a bed or the spawn; nothing spawns from a camp
+  with no player within 72; the garrison is leashed to 22 blocks when it has no one to fight. Camps planted by older versions (which changed
+  blocks) still give their ground back when they fall.
+
+### 7c. The second overhaul (Oct 2026, `claude/host-v2`)
+
+User feedback that drove it: too wordy, drums must be the supplied recording, the knights' ground ring "looks awful", the army fought itself,
+a few mobs a player cuts through, grabs were only particles, the two mutants looked alike and were plain reskins.
+
+* **No captions.** The muster/drums/break/plant/ward/sentence texts are gone (`Camps.title` is a no-op); only the boss bar and the ledger
+  remain. Say nothing the player can already see.
+* **Drums** are the user's recording (`sounds/host/drums_full.ogg`, `boom1..5.ogg`, cut from the supplied mp3; events `host.drums`,
+  `host.boom`). `HostSfx` plays them (by value, nothing registered): the march carries (`drumsFrom`), the Drummer's beats and war-beat use `boom`.
+* **No particles for workings.** `SoulFx` is a small invisible entity drawn by `client/SoulFxRenderer` with sprites: a **stream** (souls
+  flowing victim to caster: Block Factory's Bosses' `particle/knight/souls_*` faces and `spin_soul_*` swooping souls on a thread), a
+  **decal** (BFB's `danger_zone` frame, closing in until it lands) and **flame** (vanilla `soul_fire_0` strips standing up). Without BFB the
+  vanilla soul sprites stand in. `Telegraphs.fire`, the volley marks, the Drummer's pulse and the Beast's ring use them now.
+* **Soul tentacle** (`geckolib.host.SoulTentacle`): BFB's Kraken ghost tentacle (geo and animations copied, texture recoloured to soul-cyan,
+  `soul_tentacle*`). `SoulTentacle.grab(level, caster, victim, at, hold, drain)`: it rises where the zone was drawn, grips whoever is still
+  there (slowed, held), drains `drain` of their life every half second (magic: armour does not turn it) into the caster, with a stream drawn.
+  Cut it down (70 life) to be let go. `HostEntities.Ephemeral` marks workings that are not units (no ledger line, no damage cap).
+* **`SoulBlows`**: a mob carrying tag `GroidSoulSucker` (Charred knights, Mutant Soul Skeleton and Knight) turns every blow, and every bolt
+  it fires, into the same damage as armour-bypassing magic with a stream into it and healing. Done in `LivingAttackEvent` at HIGHEST.
+* **The line (`Aggro`)**: nothing of his targets or hurts another of his (`LivingChangeTargetEvent`/`LivingAttackEvent`, whatever mod the body
+  is from); **no single blow takes more than max(10, 12% of max health)** from anything not his; striking one alerts its host within 42.
+  **Perception** replaced "everyone targets the nearest player within 40": a unit sees within 30 (line of sight, in front of it) or hears
+  within 11 (5 if sneaking); the first to notice shouts and its host within 28 turns with it; they drop a target after 14 s unseen.
+* **A host is an army.** Roster roughly doubled (tier 1: 14 legionaries, 10 zombies, 7 archers, a Binder; higher tiers add Charred Knights,
+  Revenants, a second Binder, the Mutant Soul Zombie and Skeleton, the **Mutant Soul Knight**, more Clerks and cavalry), every unit is
+  hardened per tier (+25% health, +15% damage per tier above 1), and **while it fights the Standard-Bearer calls reinforcements** out of the
+  ground every 28 s (up to 3 + tier waves) while it is below 80% strength. Kill the Standard to break it, as before.
+* **Charred knights** lost the scorch ring. Their own attack is the **draw** (`legendary/host/SoulDraw`): a danger zone closes round the
+  knight, it throws its arms up (a keyframed `AnimationDefinition` that the models `CharredPoses.KnightModel/RevenantModel` play over the mod's
+  animations; the renderers are subclasses that swap those models in), then for 3.8 s the soul is drawn out of everyone it can see inside the
+  zone. Hit it for 13% of its life during the windup or the draw and it reels.
+* **Rogue summons** now use the Charred Knight, Charred Revenant and Mutant Soul Knight in place of the Beheaded/Resurrected Knight and
+  the Mutant Wither Skeleton.
+* **Textures** (`tools/host_mobs/reskins.py`): palettes sampled from Jaden's Nether Expansion's soul mobs (banshee, apparition, vessel) and
+  BFB's soul skeleton and knight. Soul Zombie brown; Mutant Soul Zombie navy/teal with cream bone; Mutant Soul Skeleton pale grey-teal;
+  Mutant Soul Knight obsidian black with teal; the Charred a lighter gunmetal with teal. The maul is `mutant_soul_maul*.png` (made in code).
+* **Mutant More** is a compile dependency (`libs/mutantmore-2.0.0.jar`, `mutantmore_version`) and an optional runtime one. Its entity
+  attributes read its config, which is not loaded when attributes are created (a startup crash): `MutantMoreCompat` sets its own numbers.
+* Test: `/groidlore host unit mknight|revenant|charred|binder|mutant|ossuary`; `-Pautoshot=host`.
 
 ## 8. Testing
 
 ```
 /groidlore face | ledger | banner | rogue | say <start|mid|win|fail|rise>
 /groidlore candle <place|lit|done|lost>           # a Treacherous Candle 3 blocks ahead, walked through its beats
-/groidlore host <spawn|warn|camp>                  # whole army ahead | the horn only | plant a camp where you look
-/groidlore host unit <knight|archer|cav|beast|clerk|standard|bearer>
+/groidlore host spawn [tier] | warn | camp         # whole army ahead | a host musters | a camp planted where you look
+/groidlore host unit <legionary|archer|standard|drummer|binder|clerk|cav|zombie|mutant|ossuary|mknight|charred|revenant|beast|bearer|banner>
 ./gradlew runClient -Pautoshot=lore    # face, bearer + escort, ledger, Sanctum candle, rogue rise (flat world lore_test) -> run/screenshots/lore_*.png
-./gradlew runClient -Pautoshot=host    # army marching, cavalier slash, beast, clerk, camp planted/falls (flat world host_test) -> host_*.png
+./gradlew runClient -Pautoshot=host    # host marching, every unit rising and fighting, one ledger taking three souls, a camp's banners and Standard (flat world host_test) -> host_*.png
 ```
-`client/dev/LoreShots` is the script (steps via `AutoShot.step/wait/cmd/grab`). Delete `run/saves/lore_test` or `host_test` before a run
+`client/dev/LoreShots` is the script (steps via `AutoShot.step/wait/cmd/grab`). `-Pautoshot=hostfx` shoots one unit at a time (binder, mutant, charred, revenant, mknight, ossuary), nine frames each, to look at grasps, draws and zones (`fx_<unit>_a..i.png`).
+Delete `run/saves/lore_test` or `host_test` before a run
 (leftover mobs persist and will kill the player mid-run). Summoner Scrolls and Jaden's Nether Expansion are `runtimeOnly` in `build.gradle` (jars in
 `libs/`, gitignored) so the dev client can show their summons and the candle; **adding another pack jar needs a `libs/` copy + a `gradle.properties`
 version + a `runtimeOnly fg.deobf("local:...")` line**.

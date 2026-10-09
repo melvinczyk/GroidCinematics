@@ -52,6 +52,10 @@ public final class AutoShot {
             world = "host_test";
             flat = true;
         }
+        if (MODE.equals("hostfx")) {
+            world = "host_test";
+            flat = true;
+        }
         if (MODE.equals("lore")) {            // the world-lore touches: a flat test world of its own
             world = "lore_test";
             flat = true;
@@ -167,6 +171,15 @@ public final class AutoShot {
     private static void plan() {
         if (MODE.equals("host")) {
             LoreShots.hostPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("hostfx")) {
+            LoreShots.fxPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

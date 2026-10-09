@@ -68,6 +68,11 @@ dependencies {
     // Hadean Breathe (the Hadean Enforcer) and the vzling library it is built on
     implementation fg.deobf("local:hadean_breathe:${hadean_version}")
     implementation fg.deobf("local:vzling:${vzling_version}")
+    // Mutant Monsters (the Mutant Soul Zombie of Helvar's host) and the Puzzles Lib it is built on
+    implementation fg.deobf("local:mutantmonsters:${mutantmonsters_version}")
+    implementation fg.deobf("local:puzzleslib:${puzzleslib_version}")
+    // Mutant More (the Mutant Soul Knight of Helvar's host is its Mutant Wither Skeleton, reskinned)
+    implementation fg.deobf("local:mutantmore:${mutantmore_version}")
     // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
     runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
     runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")

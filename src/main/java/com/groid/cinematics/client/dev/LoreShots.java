@@ -88,15 +88,37 @@ final class LoreShots {
         shot("lore_rogue_9_written.png", null, 0);
     }
 
-    /** Autoshot {@code host}: the army on the horizon and on you, each of its three new mobs at work, and a planted camp falling. */
+    /**
+     * Autoshot {@code host}: the host on the march and upon you; each of its units rising and at work; several falling at once into one
+     * ledger; a camp planted, its War Banners torn down, and its Standard falling.
+     */
+    /** Autoshot {@code hostfx}: one unit at a time, many frames each, to see its workings (grasps, draws, zones). */
+    static void fxPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 13000", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(40);
+        String[] units = {"binder", "mutant", "charred", "revenant", "mknight", "ossuary"};
+        for (String u : units) {
+            cmd("groidlore host unit " + u);
+            AutoShot.wait(70);
+            shot("fx_" + u + "_a.png", null, 0);
+            for (int i = 0; i < 8; i++) {
+                AutoShot.wait(i < 2 ? 70 : 28);
+                shot("fx_" + u + "_" + (char) ('b' + i) + ".png", null, 0);
+            }
+            clear();
+        }
+    }
+
     static void hostPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 13000", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(40);
         // the host sighted: a column on the horizon, coming
-        cmd("groidlore host spawn");
-        AutoShot.wait(40);
+        cmd("groidlore host spawn 4");
+        AutoShot.wait(60);
         shot("host_1_horizon.png", null, 0);
         AutoShot.wait(220);
         shot("host_2_marching.png", null, 0);
@@ -104,51 +126,55 @@ final class LoreShots {
         shot("host_3_closing.png", null, 0);
         AutoShot.wait(200);
         shot("host_4_upon.png", null, 0);
-        AutoShot.wait(120);
-        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
-        AutoShot.wait(30);
-        // the cavalier: its windup, the arc, the cut
-        cmd("groidlore host unit cav");
-        AutoShot.wait(36);
-        shot("host_5_cavalier.png", null, 0);
-        AutoShot.wait(14);
-        shot("host_5_cavalier_arc.png", null, 0);
-        AutoShot.wait(10);
-        shot("host_5_cavalier_cut.png", null, 0);
-        AutoShot.wait(60);
-        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
-        AutoShot.wait(20);
-        // the beast and the clerk
-        cmd("groidlore host unit beast");
-        AutoShot.wait(30);
-        shot("host_6_beast.png", null, 0);
+        clear();
+        // each of them: rising, then at work
+        String[] units = {"legionary", "archer", "cav", "drummer", "binder", "clerk", "standard", "ossuary", "mutant", "charred", "revenant", "mknight"};
+        for (int i = 0; i < units.length; i++) {
+            String u = units[i];
+            cmd("groidlore host unit " + u);
+            AutoShot.wait(24);
+            shot("host_u" + i + "_" + u + "_rise.png", null, 0);
+            AutoShot.wait(60);
+            shot("host_u" + i + "_" + u + ".png", null, 0);
+            AutoShot.wait(50);
+            shot("host_u" + i + "_" + u + "_fight.png", null, 0);
+            clear();
+        }
+        // three fall at once: one ledger, three souls into it
+        cmd("groidlore host unit legionary", "groidlore host unit archer", "groidlore host unit binder");
+        AutoShot.wait(70);
+        cmd("kill @e[type=groidcinematics:kept_legionary]", "kill @e[type=groidcinematics:kept_archer]", "kill @e[type=groidcinematics:scroll_binder]");
         AutoShot.wait(40);
-        shot("host_6_beast_roar.png", null, 0);
-        AutoShot.wait(60);
-        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
-        AutoShot.wait(20);
-        cmd("groidlore host unit clerk");
-        AutoShot.wait(60);
-        shot("host_7_clerk.png", null, 0);
+        shot("host_l1_souls.png", null, 0);
         AutoShot.wait(50);
-        shot("host_7_clerk_steal.png", null, 0);
-        AutoShot.wait(40);
-        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
-        AutoShot.wait(30);
-        // the camp: planted, then the Standard falls
+        shot("host_l2_written.png", null, 0);
+        AutoShot.wait(120);
+        clear();
+        // the camp: planted, its banners risen; torn down; then the Standard
         cmd("groidlore host camp");
-        AutoShot.wait(30);
-        shot("host_8_camp_planted.png", null, 0);
-        cmd("tp @s 0.5 -58 -2.5 0 25");
-        AutoShot.wait(30);
-        shot("host_8_camp_high.png", null, 0);
-        cmd("tp @s 0.5 -60 0.5 0 5", "effect give @s minecraft:strength 100 30 true");
+        AutoShot.wait(70);
+        shot("host_c1_planted.png", null, 0);
+        cmd("tp @s 0.5 -52 -6.5 0 30");
+        AutoShot.wait(20);
+        shot("host_c2_high.png", null, 0);
+        cmd("tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(10);
-        cmd("kill @e[type=minecraft:wither_skeleton,limit=1]", "kill @e[type=block_factorys_bosses:soul_knight_wither_skeleton,limit=1]");
+        cmd("kill @e[type=groidcinematics:war_banner]");
+        AutoShot.wait(24);
+        shot("host_c3_banners_fall.png", null, 0);
+        AutoShot.wait(50);
+        shot("host_c4_open.png", null, 0);
+        cmd("kill @e[type=groidcinematics:standard_bearer]");
         AutoShot.wait(30);
-        shot("host_9_camp_falls.png", null, 0);
+        shot("host_c5_falls.png", null, 0);
         AutoShot.wait(80);
-        shot("host_9_camp_released.png", null, 0);
+        shot("host_c6_released.png", null, 0);
+    }
+
+    private static void clear() {
+        AutoShot.wait(10);
+        cmd("kill @e[type=!minecraft:player,distance=..200]", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(30);
     }
 
     private static void cmd(String... cmds) {
