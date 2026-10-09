@@ -39,9 +39,11 @@ public final class HelvarTableau {
     /** How far the throne is from whoever runs it (blocks). */
     private static final double DIST = 30;
     /** The dressed ground reaches this far from the throne. */
-    private static final int REACH = 76;
+    private static final int REACH = 62;
     /** The hall that closes the field in, in the scene's frame: out from the throne ({@code fw}) and across ({@code rt}, half width), wall height at the sides and at the middle of the vault. */
-    private static final int HALL_BACK = -17, HALL_FRONT = 62, HALL_HALF = 34, WALL_H = 20, VAULT_H = 9;
+    private static final int HALL_BACK = -17, HALL_FRONT = 52, HALL_HALF = 22, WALL_H = 18, VAULT_H = 6;
+    /** Pillars (and, between them, windows and banners) down each side wall: this far apart, the first this far from the back wall. */
+    private static final double BAY = 9, BAY0 = HALL_BACK + 6;
     /** A stand-in host id for units made here (none of them is a live host's, so they are not tracked by the real one). */
     private static final UUID HOST = new UUID(0x7461626C6561L, 1);
 
@@ -216,7 +218,7 @@ public final class HelvarTableau {
 
     /** A few real pools of lava in the corners of the hall, the only red in the dark. */
     private static void lava(Set st, int g0) {
-        double[][] pools = {{-9, -27}, {-9, 27}, {56, -28}, {56, 28}};
+        double[][] pools = {{-11, -18}, {-11, 18}, {47, -18}, {47, 18}};
         for (double[] p : pools) {
             Vec3 c = st.w(p[0], p[1]);
             for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
@@ -230,12 +232,12 @@ public final class HelvarTableau {
         }
     }
 
-    /** The throne hall: walls, a barrel-vaulted roof and a row of pillars down each side close the whole field in, so it is a room in a castle: no sky, no open ground. */
+    /** The throne hall: walls with windows, a barrel-vaulted roof ribbed over each pillar, and a row of pillars down each side: a room in a castle, no sky, no open ground. */
     private static void hall(Set st, int g0) {
         ServerLevel level = st.level;
         RandomSource rnd = RandomSource.create(1009L);
         int cx = Mth.floor(st.a.x), cz = Mth.floor(st.a.z);
-        int reach = 82;
+        int reach = 62;
         for (int dx = -reach; dx <= reach; dx++) {
             for (int dz = -reach; dz <= reach; dz++) {
                 double fw = dx * st.f.x + dz * st.f.z, rt = dx * st.r.x + dz * st.r.z;
@@ -246,22 +248,33 @@ public final class HelvarTableau {
                 double u = Math.min(ar, HALL_HALF) / HALL_HALF;
                 int roof = g0 + WALL_H + (int) Math.round(VAULT_H * (1 - u * u));
                 boolean wall = ar > HALL_HALF || fw < HALL_BACK || fw > HALL_FRONT;
-                int lo = wall ? Math.min(top(level, x, z), g0) - 1 : roof;
+                double bay = fw >= BAY0 && fw <= HALL_FRONT - 4 ? ((fw - BAY0) % BAY + BAY) % BAY : -1;
+                boolean rib = !wall && bay >= 0 && bay < 1.5;                    // the arch over each pillar
+                boolean window = ar > HALL_HALF && ar <= HALL_HALF + 3 && bay >= 3 && bay <= 6;
+                int lo = wall ? Math.min(top(level, x, z), g0) - 1 : roof - (rib ? 2 : 0);
                 for (int y = lo; y <= roof + 1; y++) {
-                    BlockState b = wall ? (rnd.nextInt(6) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState()
-                            : (rnd.nextInt(5) == 0 ? Blocks.CRACKED_NETHER_BRICKS : Blocks.NETHER_BRICKS).defaultBlockState();
+                    BlockState b;
+                    if (window && y >= g0 + 4 && y <= g0 + 12) {
+                        b = ar <= HALL_HALF + 1 ? Blocks.BLUE_STAINED_GLASS.defaultBlockState() : Blocks.SEA_LANTERN.defaultBlockState();
+                    } else if (wall) {
+                        b = (rnd.nextInt(6) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
+                    } else if (rib) {
+                        b = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+                    } else {
+                        b = (rnd.nextInt(5) == 0 ? Blocks.CRACKED_NETHER_BRICKS : Blocks.NETHER_BRICKS).defaultBlockState();
+                    }
                     set(level, x, y, z, b);
                 }
             }
         }
         // pillars down both sides, carrying the roof
-        for (double fw = HALL_BACK + 6; fw <= HALL_FRONT - 4; fw += 9) {
+        for (double fw = BAY0; fw <= HALL_FRONT - 4; fw += BAY) {
             for (int side : new int[]{-1, 1}) {
                 Vec3 c = st.w(fw, side * (HALL_HALF - 1.5));
                 for (int dx = 0; dx < 2; dx++) for (int dz = 0; dz < 2; dz++) {
                     int x = Mth.floor(c.x) + dx, z = Mth.floor(c.z) + dz;
-                    int top = g0 + WALL_H + 2;
-                    for (int y = top(level, x, z); y < top; y++) {
+                    int ceil = g0 + WALL_H + 2;
+                    for (int y = top(level, x, z); y < ceil; y++) {
                         set(level, x, y, z, y % 6 == 5 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState());
                     }
                 }
@@ -382,8 +395,8 @@ public final class HelvarTableau {
                 {"zombie", "ossuary"},
                 {"ossuary", "zombie", "zombie", "mutant"}};
         int arc = 0;
-        for (double d = 17; d <= 53; d += 6, arc++) {
-            double span = Math.min(60, Math.toDegrees(Math.asin(Math.min(1.0, (HALL_HALF - 5) / d)))), step = Math.toDegrees(5.2 / d);
+        for (double d = 17; d <= 45; d += 4.5, arc++) {
+            double span = Math.min(60, Math.toDegrees(Math.asin(Math.min(1.0, (HALL_HALF - 5) / d)))), step = Math.toDegrees(3.8 / d);
             int n = 0;
             for (double deg = -span; deg <= span; deg += step, n++) {
                 if (Math.abs(Math.sin(Math.toRadians(deg)) * d) < 4.5) continue;            // the aisle
@@ -394,11 +407,14 @@ public final class HelvarTableau {
             }
         }
         for (int side : new int[]{-1, 1}) {
-            Vec3 p = at(st, side * 72, 30), q = at(st, side * 38, 24);
+            Vec3 p = at(st, side * 40, 30), q = at(st, side * 38, 24);
             spawn(st, "beast", p, yawOf(flat(st.a.subtract(p))), true);
             spawn(st, "beast", q, yawOf(flat(st.a.subtract(q))), true);
         }
-        // the banners: a ring behind the dais
+        // the banners: down both walls between the pillars, and a ring behind the dais
+        for (double fw = BAY0 + BAY / 2; fw <= HALL_FRONT - 4; fw += BAY) {
+            for (int side : new int[]{-1, 1}) spawn(st, "banner", st.w(fw, side * (HALL_HALF - 4)), yawOf(st.r.scale(-side)), true);
+        }
         for (int k = 0; k < 10; k++) {
             Vec3 p = ring(st, -125 + k * (250.0 / 9), 12.2);
             spawn(st, "banner", p, yawOf(flat(st.a.subtract(p)).scale(-1).add(down.scale(0.5))), true);
