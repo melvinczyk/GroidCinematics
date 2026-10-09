@@ -294,7 +294,7 @@ VOICES = {
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
-    'hadean': dict(engine='clone', one_container=True, takes=2, lufs=-11.5, tail=0.03, ceiling=0.8, pitch=-1.0, sub=0.12, drive=1.3, room=(2.4, 0.18), air=0.0),
+    'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.25, drive=1.7, room=(3.4, 0.28), air=0.0, doubles=((-5, 0.3, 0.012), (-9, 0.22, 0.026), (3, 0.12, 0.008))),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
@@ -335,6 +335,7 @@ DIRECTION = {
     'e_oath': ENF + 'Resolute: a vow he has kept for ten thousand years, low and firm, unwavering, at peace with it.',
     'e_menace': ENF + 'Low and cold, a threat said quietly and slowly, every word a blade laid on the table: no heat, no hurry, absolute.',
     'e_threat': ENF + 'A warrior\'s last words before the duel: very low, very slow and deadly calm, a promise of fire, almost a whisper, terrifying.',
+    'e_roar': ENF + 'The knight of a burned legion rising in full fury to face an intruder: a huge, resonant, commanding voice projected like a war-cry across a great hall, loud, powerful and intimidating, every word struck hard and held, absolute authority, the legion behind him.',
     'e_vow': ENF + 'A warrior saluting his opponent before a duel: low, solemn, almost kind, a blessing and a challenge in one breath.',
     'e_dying': ENF + 'A dying knight at last released: spent, gentle, almost smiling, breath failing, the weight gone from the voice.',
     'm_cold': MALED + 'Waking from endless winters: a dry rasp, slow, barely a voice, bitter and numb, a long breath between the words.',
@@ -386,8 +387,8 @@ MOOD = {
     'hadean': {
         'wake_candle': 'e_wake', 'wake_king': 'e_king', 'wake_stranger': 'e_cold', 'wake_clerk': 'e_menace', 'wake_siege': 'e_tell',
         'wake_nights': 'e_tell', 'wake_held': 'e_oath', 'wake_broke': 'e_tell', 'wake_kept': 'e_menace', 'wake_sanctum': 'e_menace',
-        'wake_hold': 'e_menace', 'wake_oath': 'e_oath', 'wake_fireout': 'e_oath', 'wake_notout': 'e_threat', 'wake_challenge': 'e_menace',
-        'wake_fire': 'e_threat', 'end_weight': 'e_dying', 'end_gate': 'e_dying', 'end_fire': 'e_dying',
+        'wake_hold': 'e_menace', 'wake_oath': 'e_oath', 'wake_fireout': 'e_oath', 'wake_notout': 'e_roar', 'wake_challenge': 'e_roar',
+        'wake_fire': 'e_roar', 'end_weight': 'e_dying', 'end_gate': 'e_dying', 'end_fire': 'e_dying',
     },
     'leviathan': {'wake_clerk': 's_whisper', 'wake_seal': 's_whisper', 'wake_tides': 's_whisper', 'wake_sea': 's_whisper', 'wake_kneel': 's_whisper', 'phase_take': 's_whisper', 'end_return': 's_whisper'},
     'scylla': {
@@ -698,7 +699,7 @@ def pick_take(boss, line, info):
         y, _ = soundfile.read(path, dtype='float32')
         if len(y) < CLONE_SR * 0.3 or np.abs(y).max() < 1e-3:
             continue
-        err = 0.0 if line in CHORUS or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
+        err = 0.0 if (line in CHORUS and boss != 'hadean') or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
         pace = t['seconds'] / words
         # the clone sometimes begins by repeating its reference recording (Ignis: "I see you...")
         hn = ' '.join(norm_words(t['heard']))
@@ -999,8 +1000,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         elif v.get('raw'):
             out, speech_len = loud(y, CLONE_SR, v.get('lufs', -12.0), v.get('ceiling', 0.94)), len(y)
         else:
-            out, speech_len = treat_clone(y, v, chorus=line in CHORUS)
-        ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS else 0)], CLONE_SR, v.get('tail', 0.06))
+            out, speech_len = treat_clone(y, v, chorus=line in CHORUS and boss != 'hadean')
+        ticks = speech_ticks_sr(out[:speech_len + (int(1.2 * CLONE_SR) if line in CHORUS and boss != 'hadean' else 0)], CLONE_SR, v.get('tail', 0.06))
         bank['lines'][line] = {'ticks': ticks, 'env': envelope_sr(out, ticks * (CLONE_SR // 20), CLONE_SR)}
         soundfile.write(os.path.join(out_dir, line + '.ogg'), out, CLONE_SR, format='OGG', subtype='VORBIS')
         t = next(t for t in info['takes'] if t['k'] == k)

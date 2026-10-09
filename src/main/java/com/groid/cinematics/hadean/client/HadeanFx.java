@@ -54,7 +54,7 @@ final class HadeanFx {
 
     // ------------------------------------------------------------------ sound: effects sit under his voice
 
-    private static final float BED = 0.3F, UNDER = 0.12F;
+    private static final float BED = 0.6F, UNDER = 0.28F;
     private static long speaksUntil;
 
     /** One of his lines, at full voice volume, with the effects under it ducked for its length. */
