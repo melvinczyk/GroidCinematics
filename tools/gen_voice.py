@@ -131,8 +131,12 @@ LINES = {
         'master': 'Master Azazel... you swore the door would hold.',
         'az_rise': 'Rise.',
         # The Villain (the pack's opening, played on its own: no fight, no hall). Far off in the dark, then his face, then the ledger
-        'v_warn': 'Mortal. Do not stand in the way of the gods... and what they are owed.',
-        'v_claim': 'Your name will be written in my ledger, mortal... along with all the rest.',
+        # (one short sentence a line, each its own take with a silence laid between: the old two long lines ran on)
+        'v_warn1': 'Mortal.',
+        'v_warn2': 'Do not stand in the way of the gods.',
+        'v_warn3': 'And what they are owed.',
+        'v_claim1': 'Your name will be written in my ledger, mortal.',
+        'v_claim2': 'Along with all the rest.',
     },
     # The Leviathan (a Titan: it does not speak, the Deep whispers for it, as in Scylla's wake: many cold voices out of the dark water). Short:
     # the user wants little dialogue. The clerk's death breaks his half of Scylla's seal; the Titan comes to take the sea back.
@@ -293,6 +297,8 @@ VOICES = {
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     # Modal, cost first (2026-10-09): one container (L4), three takes a line
     'helvar': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # the Villain opening's lines (v_*): the same cloned voice, much deeper, an octave under it, a vast cold hall, the legion behind it
+    'helvar:v_': dict(pitch=-3.5, sub=0.32, drive=1.5, room=(3.2, 0.24), doubles=((-6, 0.2, 0.014), (-10, 0.14, 0.028))),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
@@ -358,6 +364,9 @@ DIRECTION = {
     'roar': IGNIS + 'A mighty battle cry that shakes the hall: explosive, thunderous, triumphant, at full strength.',
     'quiet': IGNIS + 'A dying king at peace at last: quiet, weary, breathing slowly, the fire in the voice finally gone.',
     'h_scorn': HELVAR + 'Cold amusement: unhurried, quietly mocking, a clerk pitying a debtor.',
+    'h_villain': HELVAR + 'A god of the dead addressing a mortal he is about to claim: extremely low and slow, a chest-deep voice, '
+                          'a short, hard statement, every word dropped like a stone, then a long silence. Cold, certain, '
+                          'quietly terrifying. Never rushed, never run together, never shouted.',
     'h_dry': HELVAR + 'Dry, unimpressed, almost bored: a short remark said to himself, with a faint trace of respect.',
     'read': HELVAR + 'Here you are reading names aloud from a ledger, to yourself: a low murmur, unhurried, almost bored, '
                      'like a clerk reading entries.',
@@ -418,7 +427,7 @@ MOOD = {
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
         'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
-        'v_warn': 'menace', 'v_claim': 'grave',
+        'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
     },
 }
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
@@ -1023,8 +1032,12 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
                       seed0=max([t['k'] for t in meta[l]['takes']], default=-1) + 1) for l in todo + extra]
         print('cloning %d lines x %d takes (%s)' % (len(batch), TAKES, voice_clone.TTS_MODEL))
         voice_clone.clone(boss, batch, TAKES, meta, save=lambda: json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1))
-    v = VOICES[boss]
     for line in lines:
+        # a line family can have its own treatment: VOICES['<boss>:<prefix>'] over the boss's
+        v = dict(VOICES[boss])
+        for key, over in VOICES.items():
+            if key.startswith(boss + ':') and line.startswith(key.split(':', 1)[1]):
+                v.update(over)
         info = meta.get(line)
         if not info or not info['takes']:
             print('%-6s %-14s no takes' % (boss, line))

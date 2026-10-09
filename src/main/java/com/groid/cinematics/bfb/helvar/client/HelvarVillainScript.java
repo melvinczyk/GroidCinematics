@@ -149,8 +149,7 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
             CineSound.flat("minecraft:ambient.basalt_deltas.mood", 0.6F, 0.5F);
             CineSound.flat("minecraft:ambient.cave", 0.8F, 0.5F);
         }
-        // the dark breathing: a low moan every few seconds, and a distant shriek now and then
-        if (t > 20 && t < b.fade && t % 70 == 35) CineSound.flat("minecraft:entity.wither.ambient", 0.22F, 0.35F + 0.1F * rnd.nextFloat());
+        // the dark breathing: only the soul-valley's own air, now and then
         if (t > 40 && t < b.warn - 40 && t % 90 == 60) CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 0.6F, 0.4F);
         if (t == b.push + 20) CineSound.flat("minecraft:entity.warden.sonic_charge", 0.45F, 0.6F);
         // the visor ignites
@@ -160,10 +159,11 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
         }
         if (t == b.warn) {
             // his voice, heavy: layered, with the dark answering under it
-            CineSound.line(HelvarBeats.BANK, "v_warn", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR, VOICE_COPIES);
+            say(c, "v_warn1");
             CineSound.flat("minecraft:entity.warden.listening_angry", 0.7F, 0.5F);
-            CineSound.flat("minecraft:entity.wither.ambient", 0.5F, 0.4F);
         }
+        if (t == b.warn2) say(c, "v_warn2");
+        if (t == b.warn3) say(c, "v_warn3");
         // the drive in: a heartbeat under it, quickening
         if (t >= b.push && t < b.claim) {
             float k = (t - b.push) / (float) (b.claim - b.push);
@@ -173,10 +173,11 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
         if (t == b.push) CineSound.flat("minecraft:entity.elder_guardian.curse", 0.25F, 0.4F);
         if (t == b.claim - 6) CineSound.flat("minecraft:block.beacon.deactivate", 0.5F, 0.4F);
         if (t == b.claim) {
-            CineSound.line(HelvarBeats.BANK, "v_claim", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR, VOICE_COPIES);
+            say(c, "v_claim1");
             CineSound.flat("minecraft:entity.warden.roar", 0.5F, 0.45F);
             CineSound.flat("minecraft:entity.ender_dragon.growl", 0.5F, 0.4F);
         }
+        if (t == b.claim2) say(c, "v_claim2");
         // the ledger opens
         if (t == b.ledger - 4) CineSound.at("minecraft:item.book.page_turn", ledgerTop(c), 2F, 0.5F);
         if (t == b.ledger + 8) CineSound.at("minecraft:item.book.page_turn", ledgerTop(c), 2F, 0.45F);
@@ -188,19 +189,16 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
         }
         if (t == b.ledger + 46) {
             // the last name goes in
-            CineSound.at("minecraft:block.anvil.land", ledgerTop(c), 1.5F, 0.4F);
             CineFx.flash(0x9FF4FF, 0.12F, 0.05F);
         }
         // the whip
         if (t == b.whip - 2) CineSound.flat("minecraft:entity.ender_dragon.flap", 0.9F, 0.5F);
         if (t == b.whip) {
             CineSound.flat("minecraft:entity.warden.sonic_boom", 0.6F, 0.7F);
-            CineSound.flat("minecraft:block.anvil.land", 0.5F, 0.45F);
             CineFx.shake(c.anchor, 80, 0.5F, 18);
             CineFx.flash(0x9FF4FF, 0.25F, 0.08F);
         }
         if (t >= b.whip && t < b.far) CineFx.blur(6F);
-        if (t == b.whip + 4) CineSound.flat("minecraft:entity.wither.spawn", 0.35F, 0.5F);
         if (t == b.far + 6) CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 0.7F, 0.45F);
         if (t == b.fade) CineFx.fade(1, 0.03F);
         // the air of the dark: soul-light drifting past him, near him only
@@ -215,9 +213,15 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
     /** How brightly his visor burns: out, then lit as he stirs; swelling with his voice. */
     private float visor(SceneCtx c, float time) {
         float lit = smooth(ramp(time, b.warn - 26, b.warn - 2));
-        float voice = Math.max(VoiceBank.level(HelvarBeats.BANK, "v_warn", time - b.warn), VoiceBank.level(HelvarBeats.BANK, "v_claim", time - b.claim));
+        float voice = Math.max(Math.max(VoiceBank.level(HelvarBeats.BANK, "v_warn1", time - b.warn), VoiceBank.level(HelvarBeats.BANK, "v_warn2", time - b.warn2)),
+                Math.max(Math.max(VoiceBank.level(HelvarBeats.BANK, "v_warn3", time - b.warn3), VoiceBank.level(HelvarBeats.BANK, "v_claim1", time - b.claim)),
+                        VoiceBank.level(HelvarBeats.BANK, "v_claim2", time - b.claim2)));
         float flicker = 0.85F + 0.15F * Mth.sin(time * 0.7F) * Mth.sin(time * 0.23F);
         return lit * (0.55F + 0.45F * voice) * flicker;
+    }
+
+    private void say(SceneCtx c, String line) {
+        CineSound.line(HelvarBeats.BANK, line, eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR, VOICE_COPIES);
     }
 
     /** His voice is stacked this many times: one sound tops out at full volume. */

@@ -1,4 +1,6 @@
 {
+  "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 80}]},
+  "host.drums": {"sounds": [{"name": "groidcinematics:host/drums_full", "attenuation_distance": 200}]},
   "voice.azazel.b_hurt1": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt1"}]},
   "voice.azazel.b_hurt2": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt2"}]},
   "voice.azazel.b_hurt3": {"sounds": [{"name": "groidcinematics:voice/azazel/b_hurt3"}]},
@@ -170,8 +172,11 @@
   "voice.helvar.teacher": {"sounds": [{"name": "groidcinematics:voice/helvar/teacher"}]},
   "voice.helvar.there": {"sounds": [{"name": "groidcinematics:voice/helvar/there"}]},
   "voice.helvar.throne": {"sounds": [{"name": "groidcinematics:voice/helvar/throne"}]},
-  "voice.helvar.v_claim": {"sounds": [{"name": "groidcinematics:voice/helvar/v_claim"}]},
-  "voice.helvar.v_warn": {"sounds": [{"name": "groidcinematics:voice/helvar/v_warn"}]},
+  "voice.helvar.v_claim1": {"sounds": [{"name": "groidcinematics:voice/helvar/v_claim1"}]},
+  "voice.helvar.v_claim2": {"sounds": [{"name": "groidcinematics:voice/helvar/v_claim2"}]},
+  "voice.helvar.v_warn1": {"sounds": [{"name": "groidcinematics:voice/helvar/v_warn1"}]},
+  "voice.helvar.v_warn2": {"sounds": [{"name": "groidcinematics:voice/helvar/v_warn2"}]},
+  "voice.helvar.v_warn3": {"sounds": [{"name": "groidcinematics:voice/helvar/v_warn3"}]},
   "voice.helvar.ward_rise": {"sounds": [{"name": "groidcinematics:voice/helvar/ward_rise"}]},
   "voice.helvar.warden": {"sounds": [{"name": "groidcinematics:voice/helvar/warden"}]},
   "voice.helvar.you": {"sounds": [{"name": "groidcinematics:voice/helvar/you"}]},
@@ -282,7 +287,5 @@
   "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
   "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
   "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
-  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]},
-  "host.drums": {"sounds": [{"name": "groidcinematics:host/drums_full", "attenuation_distance": 200}]},
-  "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 80}]}
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
 }
