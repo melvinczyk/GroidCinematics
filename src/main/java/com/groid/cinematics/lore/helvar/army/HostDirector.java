@@ -220,6 +220,7 @@ public final class HostDirector {
         boolean second = server.getTickCount() % 20 == 0;
         if (second) {
             Camps.tick(level);
+            Warp.sky(level);
             if (CineConfig.HOST_CHANCE.get() > 0) {
                 for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                     if (p.level() != level || !eligible(level, p)) continue;

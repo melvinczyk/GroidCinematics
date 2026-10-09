@@ -56,6 +56,11 @@ public final class CineNetwork {
             b.writeDouble(m.y());
             b.writeDouble(m.z());
         }, b -> new RogueRise(b.readDouble(), b.readDouble(), b.readDouble()), RogueRise::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(8, CampSky.class, (m, b) -> {
+            b.writeDouble(m.x());
+            b.writeDouble(m.z());
+            b.writeFloat(m.r());
+        }, b -> new CampSky(b.readDouble(), b.readDouble(), b.readFloat()), CampSky::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -142,6 +147,14 @@ public final class CineNetwork {
     public record RogueRise(double x, double y, double z) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.rise(new Vec3(x, y, z))));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The nearest camp of Helvar's is at (x, z) with its ground turned out to {@code r} blocks ({@code r} 0: none near): the sky goes dark blue toward it. */
+    public record CampSky(double x, double z, float r) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CampSky.set(x, z, r)));
             ctx.get().setPacketHandled(true);
         }
     }

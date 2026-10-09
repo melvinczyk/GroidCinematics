@@ -46,6 +46,14 @@ public final class Abilities {
     public static void joined(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m)) return;
         CompoundTag d = m.getPersistentData();
+        if (d.contains("GroidCaptive")) {                  // 0.21.0 kept villagers in its camps: they are let go
+            m.setNoAi(false);
+            m.setInvulnerable(false);
+            m.setGlowingTag(false);
+            m.setCustomName(null);
+            d.remove("GroidCaptive");
+            d.remove("GroidTitheAt");
+        }
         // a host that is no more (the server restarted, its player left) leaves nothing behind: units are only kept by a live host or a camp
         if (!d.getString(Units.HOST).isEmpty() && d.getString("GroidCamp").isEmpty() && !d.getBoolean("GroidStandard") && !HostDirector.isHost(m.getServer(), d.getString(Units.HOST))) {
             e.setCanceled(true);
