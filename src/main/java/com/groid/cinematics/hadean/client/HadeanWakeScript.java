@@ -64,7 +64,7 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
     private Vec3 head(SceneCtx c, float time) {
         float k = rise(time);
         float lift = ramp(time, b.wake + 2, b.wake + 30);
-        return c.at(Mth.lerp(k, 0.22F + 0.08F * lift, 0F), 0, Mth.lerp(k, 0.82F + 0.14F * lift, standing(c)));
+        return c.at(Mth.lerp(k, 0.3F + 0.06F * lift, 0F), 0, Mth.lerp(k, 1.3F + 0.1F * lift, standing(c)));
     }
 
     /** How high his eyes are when he is on his feet (the entity's own). */
