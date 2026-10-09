@@ -8,7 +8,10 @@ import com.groid.cinematics.scene.VoiceBank;
  */
 public final class HelvarBeats {
     public static final String BANK = "helvar";
-    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain";
+    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain", TABLEAU = "helvar_tableau";
+
+    /** The War Tableau (a still life for panoramas, {@code /groidcine helvar tableau}): how long it holds before it clears itself (ticks). */
+    public static final int TABLEAU_HOLD = 20 * 60 * 20;
 
     private HelvarBeats() {}
 

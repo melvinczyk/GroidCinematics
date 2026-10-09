@@ -41,6 +41,10 @@ public final class HelvarShots {
             villain();
             return;
         }
+        if (mode.equals("helvartableau")) {
+            tableau();
+            return;
+        }
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamemode creative");
@@ -195,6 +199,84 @@ public final class HelvarShots {
         });
         AutoShot.waitScene(HelvarBeats.VILLAIN);
         AutoShot.wait(40);
+    }
+
+    /**
+     * The War Tableau, and its panorama: a still of each face of a cube (Minecraft's own panorama order: front, right, back, left, up,
+     * down; 90 degrees across) from the viewer's mound, taken one tick apart. {@code tools/stitch_panorama.py} makes the one picture.
+     */
+    private static void tableau() {
+        float[] base = {0};
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s 0.5 40 0.5 0 0");
+            return true;
+        });
+        AutoShot.wait(160);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:the_nether run groidcine helvar tableau");
+            return true;
+        });
+        AutoShot.wait(8);
+        // a spectator is not admitted to a scene: so only once it has them (the scene is theirs from then on)
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode spectator");
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            base[0] = p.getYRot();
+            mc.options.hideGui = true;
+            mc.options.fov().set(70);
+            AutoShot.cmd(p, String.format("tp @s ~ ~ ~ %.1f %d", base[0] + 0, -3));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "tableau_0_throne.png");
+            mc.options.fov().set(30);
+            AutoShot.cmd(p, String.format("tp @s ~ ~ ~ %.1f %d", base[0] + 0, 0));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "tableau_1_helvar.png");
+            mc.options.fov().set(70);
+            AutoShot.cmd(p, String.format("tp @s ~ ~ ~ %.1f %d", base[0] + 180, 5));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "tableau_2_behind.png");
+            mc.options.fov().set(60);
+            AutoShot.cmd(p, "tp @s 22.5 40 30.5 90 5");
+            return true;
+        });
+        AutoShot.wait(12);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "tableau_3_side.png");
+            mc.options.fov().set(90);
+            AutoShot.cmd(p, String.format("execute in minecraft:the_nether run tp @s 0.5 42 0.5 %.1f 0", base[0]));
+            return true;
+        });
+        AutoShot.wait(12);
+        // the cube
+        float[][] faces = {{0, 0}, {90, 0}, {180, 0}, {270, 0}, {0, -90}, {0, 90}};
+        for (int i = 0; i < faces.length; i++) {
+            int k = i;
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, String.format("tp @s ~ ~ ~ %.1f %.1f", base[0] + faces[k][0], faces[k][1]));
+                return true;
+            });
+            AutoShot.wait(6);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "panorama_" + k + ".png");
+                return true;
+            });
+        }
+        AutoShot.wait(20);
     }
 
     /** Every other tick (video frames at 10 a second). */
