@@ -22,7 +22,7 @@ public final class HelvarVoice {
         MID("c_mid", 6, 0.10F, 0.08F),
         WIN("c_win", 6, 0.20F, 0.05F),
         FAIL("c_fail", 6, 0.45F, 0.35F),
-        RISE("c_rise", 3, 0.5F, 0.4F);
+        RISE("c_rise", 3, 1.0F, 0.4F);
 
         final String prefix;
         final int count;

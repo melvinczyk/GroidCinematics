@@ -9,6 +9,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue RANGE;
     public static final ForgeConfigSpec.BooleanValue BARKS;
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
+    public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
@@ -34,6 +36,10 @@ public final class CineConfig {
                 .defineInRange("range", 64.0, 8.0, 160.0);
         BARKS = b.comment("Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).").define("barks", true);
         HELVAR_WATCH = b.comment("Helvar speaks when a Sanctum's Treacherous Candle is relit, held or lost, and now and then a rogue soul of his rises.").define("helvarWatches", true);
+        BANNER_CHANCE = b.comment("Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).")
+                .defineInRange("helvarBannerChance", 0.04, 0.0, 1.0);
+        ROGUE_CHANCE = b.comment("Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).")
+                .defineInRange("helvarRogueChance", 0.0004, 0.0, 1.0);
         HELVAR_FACE = b.comment("His face may flash on screen for a moment when he speaks (off: never).").define("helvarFace", true);
         b.pop();
         b.push("cataclysm");

@@ -44,6 +44,11 @@ public final class CineNetwork {
             b.writeUtf(m.laugh());
             b.writeBoolean(m.face());
         }, b -> new HelvarSpeak(b.readUtf(), b.readUtf(), b.readBoolean()), HelvarSpeak::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(6, LedgerWrite.class, (m, b) -> {
+            b.writeUtf(m.mob());
+            b.writeVarInt(m.place());
+            b.writeBoolean(m.rogue());
+        }, b -> new LedgerWrite(b.readUtf(), b.readVarInt(), b.readBoolean()), LedgerWrite::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -111,6 +116,14 @@ public final class CineNetwork {
     public record HelvarSpeak(String line, String laugh, boolean face) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.HelvarClient.speak(line, laugh, face)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** One of Helvar's kept falls, and it is written in the ledger on the player's screen. {@code mob}: the entity type's description id. */
+    public record LedgerWrite(String mob, int place, boolean rogue) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.LedgerClient.write(mob, place, rogue)));
             ctx.get().setPacketHandled(true);
         }
     }
