@@ -12,7 +12,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
@@ -33,7 +32,7 @@ import java.util.WeakHashMap;
  * <ul>
  * <li><b>The Cavalier</b> rides at you faster than you run; when it is close it raises its sword (a cold arc of fire shows where) and, a breath later,
  * cuts that arc: deadly if you are in it, nothing if you are not.</li>
- * <li><b>The Withered Beast</b> roars the wither out of the air: a ring marks how far, then everything in it is thrown back and withered.</li>
+ * <li><b>The Withered Beast</b> raises both arms and slams them down: a ring marks how far, then everything in it is thrown back and withered.</li>
  * <li><b>The Soul Clerk</b> draws a thread out of you (you can see it coming), enters it in his ledger, and what it took feeds the host.</li>
  * </ul>
  */
@@ -66,7 +65,7 @@ public final class Abilities {
         if (e.phase != TickEvent.Phase.END) return;
         for (Mob m : new ArrayList<>(CAVS)) {
             if (m.isRemoved() || !m.isAlive()) { CAVS.remove(m); continue; }
-            if (m.level() instanceof ServerLevel l && m instanceof AbstractHorse h) cavalry(l, h);
+            if (m.level() instanceof ServerLevel l) cavalry(l, m);
         }
         for (Mob m : new ArrayList<>(BEASTS)) {
             if (m.isRemoved() || !m.isAlive()) { BEASTS.remove(m); continue; }
@@ -99,7 +98,12 @@ public final class Abilities {
         }
     }
 
-    private static void cavalry(ServerLevel level, AbstractHorse horse) {
+    /** Its windup, played on the body that has one (the Steed rears, the Beast raises its arms, the Clerk reaches). */
+    private static void act(Mob m, String move) {
+        if (m instanceof HostEntities.Acts a) a.act(move);
+    }
+
+    private static void cavalry(ServerLevel level, Mob horse) {
         Player p = level.getNearestPlayer(horse, 80);
         if (p == null) return;
         long now = level.getGameTime();
@@ -118,7 +122,9 @@ public final class Abilities {
             t.putLong("SlashAt", now + SLASH_WIND);
             t.putFloat("SlashYaw", yawTo(horse.position(), p.position()));
             if (rider != null) rider.swing(InteractionHand.MAIN_HAND);
-            level.playSound(null, horse.blockPosition(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 2F, 0.5F);
+            act(horse, "rear");
+            level.playSound(null, horse.blockPosition(), SoundEvents.SKELETON_HORSE_AMBIENT, SoundSource.HOSTILE, 2.5F, 0.5F);
+            level.playSound(null, horse.blockPosition(), SoundEvents.WITHER_SHOOT, SoundSource.HOSTILE, 1.2F, 0.6F);
             horse.getNavigation().stop();
             return;
         }
@@ -158,7 +164,8 @@ public final class Abilities {
         double d = b.distanceTo(p);
         if (at == 0 && d < 13 && now >= t.getLong("NextRoar") && b.hasLineOfSight(p)) {
             t.putLong("RoarAt", now + ROAR_WIND);
-            level.playSound(null, b.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3F, 0.4F);
+            act(b, "slam");
+            level.playSound(null, b.blockPosition(), SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 3F, 0.45F);
             return;
         }
         if (at == 0) return;
@@ -197,6 +204,7 @@ public final class Abilities {
             if (p != null && now >= t.getLong("NextSteal") && c.hasLineOfSight(p)) {
                 t.putLong("StealAt", now + STEAL_WIND);
                 t.putUUID("StealWho", p.getUUID());
+                act(c, "steal");
                 level.playSound(null, c.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 1.4F, 0.6F);
             }
             return;

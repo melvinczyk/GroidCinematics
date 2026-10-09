@@ -29,6 +29,7 @@ public final class GroidCinematics {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
         bus.addListener(this::setup);
+        com.groid.cinematics.lore.helvar.army.HostEntities.ENTITIES.register(bus);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bark.BarkDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreEvents.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.SanctumWatcher.class);

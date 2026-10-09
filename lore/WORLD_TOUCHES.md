@@ -17,7 +17,7 @@ Where each in-world lore system lives. Text is data; canon is `GROID_LORE_BIBLE.
 | Rogue summon (spectral kept rises; pays scrolls + focuses) | `lore/helvar/RogueSummon` | |
 
 | **Helvar's host** (the army: marches on one player, plants a camp) | `lore/helvar/army/HostDirector`, `Camps`, `Units`, `Abilities` | |
-| Cavalier (Wither Knight on a fast skeleton horse, telegraphed deadly slash), Withered Beast (ravager, wither roar), Soul Clerk (evoker, soul-drain, floating ledger) | `army/Abilities`, `client/HelvarLayers` (dark tint), `client/ClerkFx`, `client/HelvarScale` | marks are scoreboard teams `groid_*` |
+| Cavalier (Wither Knight on a Wither Steed that rears for the telegraphed slash), Withered Beast (the Withered Abomination in soul colours, arm slam + wither ring), Soul Clerk (hooded wraith scribe, soul-drain, floating ledger) | `army/Abilities`, `bfb/host`, `legendary/host`, `client/ClerkFx` | own models: `tools/host_mobs/`; marks are scoreboard teams `groid_*` |
 
 **The host.** Eligible: a player on the Overworld surface who has summoned the Wither (advancement `nether/summon_wither`), at most one an hour
 (`helvarHostChance` per second; 0 turns it off). A war-horn and 40 s later the column is on the horizon, 108 blocks off; it knows where that player is and

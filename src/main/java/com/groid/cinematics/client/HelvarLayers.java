@@ -38,31 +38,6 @@ public final class HelvarLayers {
         add(e, EntityType.SKELETON, SKELETON);
         add(e, EntityType.STRAY, SKELETON);
         add(e, EntityType.WITHER_SKELETON, SKELETON);
-        tint(e, EntityType.SKELETON_HORSE);
-        tint(e, EntityType.RAVAGER);
-        tint(e, EntityType.EVOKER);
-    }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static void tint(EntityRenderersEvent.AddLayers e, EntityType<?> type) {
-        Object r = e.getRenderer((EntityType) type);
-        if (r instanceof LivingEntityRenderer) ((LivingEntityRenderer) r).addLayer(new Tint((LivingEntityRenderer) r));
-    }
-
-    /** Helvar's black over a vanilla body: the model drawn again, dark and cold, with a rim of soul-light where it catches. */
-    private static final class Tint<T extends LivingEntity, M extends net.minecraft.client.model.EntityModel<T>> extends RenderLayer<T, M> {
-        Tint(RenderLayerParent<T, M> parent) {
-            super(parent);
-        }
-
-        @Override
-        public void render(PoseStack ps, MultiBufferSource buffers, int light, T e, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
-            int mark = HelvarBannerRender.mark(e);
-            if (mark < 3 || mark > 5 || e.isInvisible()) return;
-            ResourceLocation tex = getTextureLocation(e);
-            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, OverlayTexture.NO_OVERLAY, 0.06F, 0.1F, 0.16F, 0.82F);
-            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(tex)), 0xF000F0, OverlayTexture.NO_OVERLAY, 0.05F, 0.2F, 0.3F, 0.35F + 0.1F * (float) Math.sin((e.tickCount + partial) * 0.2F));
-        }
     }
 
     private static final class Eyes<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {

@@ -5,7 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -56,7 +55,9 @@ public final class Units {
     }
 
     private static Mob make(ServerLevel level, String id, BlockPos at, MobSpawnType how) {
-        var type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
+        var key = new ResourceLocation(id);
+        // the registry is defaulted (a missing id would give a pig): only what is really there
+        var type = ForgeRegistries.ENTITY_TYPES.containsKey(key) ? ForgeRegistries.ENTITY_TYPES.getValue(key) : null;
         if (type == null || !(type.create(level) instanceof Mob m)) return null;
         m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0);
         m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), how, null, null);
@@ -123,27 +124,25 @@ public final class Units {
         return m;
     }
 
-    /** The Cavalier's mount: a skeleton horse made fast, hostile and unshakeable; the rider is a Wither Knight. Returns the mount (or null). */
-    public static AbstractHorse cavalier(ServerLevel level, BlockPos at, UUID host) {
+    /** The Cavalier's mount: a Wither Steed (a skeleton horse if Block Factory's Bosses is missing); the rider is a Wither Knight. Returns the mount (or null). */
+    public static Mob cavalier(ServerLevel level, BlockPos at, UUID host) {
         return cavalier(level, at, host, null);
     }
 
     /** {@code camp}: the Standard's id when it is a garrison's (tagged before it joins the world, so it is never taken for a stray). */
-    public static AbstractHorse cavalier(ServerLevel level, BlockPos at, UUID host, String camp) {
-        var type = EntityType.SKELETON_HORSE;
-        var horse = type.create(level);
-        if (horse == null) return null;
-        horse.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0);
-        horse.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
-        horse.setTamed(true);
-        horse.setPersistenceRequired();
-        horse.goalSelector.removeAllGoals(g -> true);                  // it goes where it is sent, and is never frightened or bucks its rider
-        horse.targetSelector.removeAllGoals(g -> true);
-        scale(horse, Attributes.MAX_HEALTH, 2.2);
-        add(horse, Attributes.ARMOR, 8);
-        scale(horse, Attributes.MOVEMENT_SPEED, 1.1);
-        scale(horse, Attributes.KNOCKBACK_RESISTANCE, 0.5);
-        horse.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.8);
+    public static Mob cavalier(ServerLevel level, BlockPos at, UUID host, String camp) {
+        Mob horse = make(level, HostEntities.STEED.toString(), at, MobSpawnType.EVENT);
+        if (horse == null) {
+            horse = make(level, "minecraft:skeleton_horse", at, MobSpawnType.EVENT);
+            if (!(horse instanceof AbstractHorse h)) return null;
+            h.setTamed(true);
+            h.goalSelector.removeAllGoals(g -> true);                  // it goes where it is sent, and is never frightened or bucks its rider
+            h.targetSelector.removeAllGoals(g -> true);
+            scale(h, Attributes.MAX_HEALTH, 2.2);
+            add(h, Attributes.ARMOR, 8);
+            scale(h, Attributes.MOVEMENT_SPEED, 1.1);
+            h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.8);
+        }
         heal(horse);
         tag(horse, host, "cav");
         if (camp != null) horse.getPersistentData().putString("GroidCamp", camp);
@@ -158,28 +157,20 @@ public final class Units {
         return horse;
     }
 
-    /** The Withered Beast: a ravager four times over, drawn dark, that roars the wither out of the air. */
+    /** The Withered Beast (Legendary Monsters' Withered Abomination in Helvar's soul colours); none without that mod. */
     public static Mob beast(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, "minecraft:ravager", at, MobSpawnType.EVENT);
+        Mob m = make(level, HostEntities.BEAST.toString(), at, MobSpawnType.EVENT);
         if (m == null) return null;
-        scale(m, Attributes.MAX_HEALTH, 3.0);
-        scale(m, Attributes.ATTACK_DAMAGE, 1.4);
-        add(m, Attributes.ARMOR, 10);
-        m.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
-        heal(m);
         m.setCustomName(net.minecraft.network.chat.Component.literal("Withered Beast").withStyle(ChatFormatting.DARK_AQUA));
         tag(m, host, "beast");
         team(m, T_BEAST);
         return m;
     }
 
-    /** The Soul Clerk: an evoker in Helvar's black, with his ledger beside it; it enters the living, and what it takes feeds the host. */
+    /** The Soul Clerk, with his ledger beside it: it enters the living, and what it takes feeds the host. None without Block Factory's Bosses. */
     public static Mob clerk(ServerLevel level, BlockPos at, UUID host) {
-        Mob m = make(level, "minecraft:evoker", at, MobSpawnType.EVENT);
+        Mob m = make(level, HostEntities.CLERK.toString(), at, MobSpawnType.EVENT);
         if (m == null) return null;
-        scale(m, Attributes.MAX_HEALTH, 5.0);
-        add(m, Attributes.ARMOR, 6);
-        heal(m);
         m.setCustomName(net.minecraft.network.chat.Component.literal("Soul Clerk").withStyle(ChatFormatting.DARK_AQUA));
         tag(m, host, "clerk");
         team(m, T_CLERK);

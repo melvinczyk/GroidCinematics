@@ -6,13 +6,13 @@ import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** The heavy ones are drawn larger than the animals they were made from (the beast most of all). */
+/** The planted Standard is drawn larger than the knight who carried it (the host's other bodies are sized by their own models). */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class HelvarScale {
     private HelvarScale() {}
 
     private static float size(int mark) {
-        return mark == 4 ? 1.5F : mark == 5 ? 1.18F : mark == 6 ? 1.25F : 1F;
+        return mark == 6 ? 1.25F : 1F;
     }
 
     @SubscribeEvent

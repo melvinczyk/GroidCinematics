@@ -372,5 +372,8 @@
   "cine.groidcinematics.scylla.wake_paid": "It sleeps because I paid. Do not make me pay again.",
   "cine.groidcinematics.scylla.wake_rise": "Then let the tide judge you.",
   "cine.groidcinematics.scylla.wake_tide": "The tide told me you were coming.",
-  "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all."
+  "cine.groidcinematics.scylla.whisper_fall": "She will fall. Take it all.",
+  "entity.groidcinematics.wither_steed": "Wither Steed",
+  "entity.groidcinematics.withered_beast": "Withered Beast",
+  "entity.groidcinematics.soul_clerk": "Soul Clerk"
 }

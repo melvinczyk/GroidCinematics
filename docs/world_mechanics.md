@@ -24,7 +24,8 @@ other mods' content is found **by registry name** (see "Compat rules").
 | Banner-bearers (undead with Helvar's banner) | `lore/helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
 | Ledger animation when his kept fall | `client/KeptFx` (reuses `bfb/helvar/client/HelvarFx#ledger`) | |
 | Rogue summon ("Envoy of Helvar") | `lore/helvar/RogueSummon`, `client/KeptFx` | |
-| Helvar's host (army), camps, new mobs | `lore/helvar/army/*`, `client/ClerkFx`, `HelvarLayers`, `HelvarScale` | |
+| Helvar's host (army), camps | `lore/helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
+| The host's own mobs (Wither Steed, Soul Clerk, Withered Beast) | `army/HostEntities`, `bfb/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
@@ -135,7 +136,8 @@ Drawn with the world in `RenderLevelStageEvent` `AFTER_ENTITIES` (not through th
 textured `helvar_flag.png` (closed eye over a key, Helvar's seal) with a full-bright `helvar_flag_glow.png` pass, plus an `aura` (turning seal
 under the feet, orbiting soul-lights). It unfurls on spawn (envoys: after standing). `flagScale(mark)` sets size. Flag + aura are drawn within 110
 blocks / 48 blocks. `HelvarLayers` adds glowing eyes (`helvar_eyes_zombie/skeleton.png`; zombies/husks use the 64x64 layout, skeletons 64x32)
-and, for marks 3-5, a dark translucent re-draw (`Tint`). `HelvarScale` enlarges marks 4/5/6 in `RenderLivingEvent.Pre/Post`.
+for bearers. `HelvarScale` enlarges the planted Standard (mark 6) in `RenderLivingEvent.Pre/Post`. Marks 3-5 are the host's own mobs (section 7a), which
+draw themselves.
 
 ---
 
@@ -182,12 +184,39 @@ a random miniboss scroll, two different focuses, sometimes an enhancement scroll
 * **`Units`**: factories + the `GroidHost`/`GroidUnit` tags and `scale/add` attribute helpers (fixed UUIDs so modifiers are only added once).
   Knights/soul skeletons are Block Factory's `soul_knight_wither_skeleton`/`soul_skeleton` (vanilla wither skeleton/skeleton in netherite as a fallback).
 * **`Abilities`** (per-tick for registered units):
-  * **Cavalier** = skeleton horse (tamed, all goals removed, so it never bucks or panics) + a Wither Knight rider. It is driven with navigation, kicks at <2.6
-    blocks, and when within 7.5 telegraphs a **cold-fire arc** (16 ticks), then cuts it: players inside the arc (radius ~5.6, +-80 deg of the yaw locked at
+  * **Cavalier** = a **Wither Steed** + a Wither Knight rider. It is driven with navigation, kicks at <2.6 blocks, and when within 7.5 **rears**
+    (`act("rear")`) and telegraphs a **cold-fire arc** (16 ticks), then cuts it: players inside the arc (radius ~5.6, +-80 deg of the yaw locked at
     windup) take 26 + Wither II and are shoved. Dodgeable by design.
-  * **Withered Beast** = a ravager (x4 health). Ring telegraph (24 ticks, radius 9), then 15 damage + Wither II + a heavy shove. Every ~11 s.
-  * **Soul Clerk** = an evoker (x6 health). 30-tick visible thread to a player (<26 blocks), then 18% of their max health (magic), heals itself 6% and
-    nearby host units 8% and gives them Strength (scales with `Souls`); every kill near it adds a soul. Every ~11 s.
+  * **Withered Beast** raises both arms (`act("slam")`); ring telegraph (24 ticks, radius 9, the Abomination's slam lands on the same tick), then 15
+    damage + Wither II + a heavy shove. Every ~11 s. Its own melee: arm sweeps in a 150-degree arc, landing 13 ticks in.
+  * **Soul Clerk** reaches out (`act("steal")`): 30-tick visible thread to a player (<26 blocks), then 18% of their max health (magic), heals itself 6%
+    and nearby host units 8% and gives them Strength (scales with `Souls`); every kill near it adds a soul. Every ~11 s. It keeps 10-18 blocks away.
+
+### 7a. The host's own mobs (all undead; no illagers, no vanilla stand-ins)
+
+Registered through `army/HostEntities.ENTITIES` (`groidcinematics:wither_steed`, `soul_clerk`, `withered_beast`). A missing mod only drops that unit
+(`Units.make` checks `containsKey`: the entity registry is defaulted and would hand back a pig). Without Block Factory's Bosses the Cavalier rides a plain
+skeleton horse.
+
+| Mob | Registered by | Body | Moves (`HostEntities.Acts#act`) |
+|---|---|---|---|
+| Wither Steed | `bfb/host/HostGeo` (BFB brings GeckoLib) | GeckoLib model of ours: wither-bone horse skeleton, Helvar's plate barding with his seal, soul fire core/mane/tail/fetlocks | idle, walk, gallop (by speed), `rear`, death |
+| Soul Clerk | `bfb/host/HostGeo` | GeckoLib: hooded crowned wraith, skull with cyan eyes, bone quill, keys, soul candles, three-tier robe | idle, move, `steal`, death |
+| Withered Beast | `legendary/host/BeastHost` | **Legendary Monsters' Withered Abomination** (`Withered_AbominationModel.createBodyLayer` + `WitheredAbominationAnimationsNew`), our soul retexture | walk/idle, sweeps (`EV_SWEEP_*`), `slam`, 55-tick death |
+
+The Steed/Clerk animate through GeckoLib triggerable animations (`triggerAnim("act", ...)`, synced by GeckoLib); the Beast through vanilla
+`AnimationState`s started by entity events 90-92. Their entity classes hold no other mod's classes; only the Beast's renderer/model touch Legendary Monsters.
+
+**Making/changing them** (`tools/host_mobs/`, needs `libs/` jars; Blockbench with the MCP plugin on :3000 to look):
+```
+python3 tools/host_mobs/build.py                                   # writes geo/animations/textures under assets/groidcinematics/*/entity/host/
+python3 tools/host_mobs/build.py view wither_steed idle:0 rear:0.5 # contact sheet rendered in Blockbench (CAMS, MID, W, COLS env)
+python3 tools/host_mobs/abomination.py sheet out.png slam:1.0      # the Beast (decompiled Abomination model) with our texture
+```
+`steed.py` / `clerk.py` are the geometry (front is -Z; +X rotation tips a bone's front down), `paint.py` the materials (painted from Jaden's Nether
+Expansion's wither bone, soul magma, soul slate, soul candle, skull faces and Block Factory's Helvar plate and cloth, into a per-face UV atlas and a
+`_glowmask`), `anims.py` the animations (loops as Molang, moves as keyframes timed to Abilities' windups), `beast.py` the Abomination's retexture.
+Never hand-edit the generated files; change the scripts and rebuild.
 
 ---
 
@@ -239,5 +268,4 @@ version + a `runtimeOnly fg.deobf("local:...")` line**.
 * Sea dreams, whispering Dead Sea Scroll tooltip, Cornelia's logbook pages (the Deep); Maledictus's prison walls with the name scratched out.
 * Builder tablets/waystones/statues in the world; Azazel occult references beyond gems and affix names; dreams, Recipe Cards, the wordless opening.
 * Helvar voice for the host (horn, planting, the Standard falling) and for the camp; the planting/falling titles are text-only.
-* Custom entity models for the Cavalier/Beast/Clerk (they are vanilla bases with new behaviour, tint, banner and scale).
 * Balance numbers (slash 26, clerk drain 18%, beast x4, host cadence) are untested guesses for a late-mid-game server; tune from play.
