@@ -95,7 +95,7 @@ public final class HelvarBeats {
             push = warn + len("v_warn", 130) - 24;
             claim = push + 46;
             ledger = claim + len("v_claim", 150) + 14;
-            whip = ledger + 64;
+            whip = ledger + 130;
             far = whip + 14;
             fade = far + 50;
             end = fade + 40;

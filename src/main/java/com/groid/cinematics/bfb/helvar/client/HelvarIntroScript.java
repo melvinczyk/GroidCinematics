@@ -280,7 +280,7 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             started = true;
             candles.find(c);
             candles.snuff();
-            entries = HelvarFx.entries(new int[]{b.entered, b.orion, b.champion, b.scylla, b.entered2 + 6, b.you}, mc.player.getName().getString());
+            entries = HelvarFx.entries(new int[]{b.entered, b.orion, b.champion, b.scylla, b.entered2 + 6, b.you}, "You");
         }
         if (h != null && t % 10 == 0 && Boolean.getBoolean("groidcine.debug")) debugSwords(h, b.clip(t));
         CineFx.vignette(t < b.walkin ? 0.6F : 0.35F);

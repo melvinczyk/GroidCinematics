@@ -92,7 +92,7 @@ public final class HelvarFx {
         e.add(new Entry("The Champion of the Lich Prison", "MINE", beats[2], INK, false, true));
         e.add(new Entry("Scylla, Guardian of the Sea", "HER SOUL, OWED", beats[3], INK, false, true));
         e.add(new Entry("The river village, six more", "KEPT", beats[3] + 70, faint, false, false));
-        e.add(new Entry("A challenger with a sword", "ENTERED", beats[4], INK, false, true));
+        e.add(new Entry("A wanderer, name unknown", "ENTERED", beats[4], INK, false, true));
         e.add(new Entry(player, "NOT YET ENTERED", beats[5], 0xFFFFFF, false, true));
         return e;
     }

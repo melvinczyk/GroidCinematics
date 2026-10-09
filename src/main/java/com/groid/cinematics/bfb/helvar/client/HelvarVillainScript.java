@@ -93,8 +93,10 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
             // down off the visor to the ledger as it unrolls, then still on the pair of them
             float k = smooth((t - b.ledger) / 34F);
             Vec3 look = e.lerp(chest(c).add(0, 2.2, 0), k * 0.8F);
-            Vec3 eye = e.add(c.front.scale(3.2 + 5.8 * k)).add(c.right.scale(0.3 - 0.9 * k)).add(0, -0.3 - 0.2 * k, 0);
-            return new Shot(eye, look, 27 + 12 * k, 0, false, true);
+            // then a slow creep in on the page while the last names are written
+            float hold = ramp(t, b.ledger + 34, b.whip);
+            Vec3 eye = e.add(c.front.scale(3.2 + 5.8 * k - 1.6 * hold)).add(c.right.scale(0.3 - 0.9 * k)).add(0, -0.3 - 0.2 * k, 0);
+            return new Shot(eye, look.lerp(ledgerTop(c).add(0, -1.8, 0), 0.6F * hold), 27 + 12 * k - 4 * hold, 0, false, true);
         }
         // torn back: slow for two ticks, then gone
         float k = ramp(t, b.whip, b.far);
@@ -138,7 +140,7 @@ public final class HelvarVillainScript implements CineScript, HelvarStage.Acting
         if (!started) {
             started = true;
             int l = b.ledger;
-            entries = HelvarFx.entries(new int[]{l + 8, l + 14, l + 20, l + 26, l + 32, l + 46}, mc.player.getName().getString());
+            entries = HelvarFx.entries(new int[]{l + 8, l + 14, l + 20, l + 26, l + 32, l + 46}, "You");
         }
         CineFx.vignette(0.55F);
         if (t == 0) {
