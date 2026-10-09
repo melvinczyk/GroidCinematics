@@ -12,6 +12,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
     public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
     public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue RIDER_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
@@ -44,6 +45,8 @@ public final class CineConfig {
                 .defineInRange("helvarRogueChance", 0.0004, 0.0, 1.0);
         HOST_CHANCE = b.comment("Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.")
                 .defineInRange("helvarHostChance", 0.0003, 0.0, 1.0);
+        RIDER_CHANCE = b.comment("Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).")
+                .defineInRange("helvarRiderChance", 0.004, 0.0, 1.0);
         HELVAR_FACE = b.comment("His face may flash on screen for a moment when he speaks (off: never).").define("helvarFace", true);
         b.pop();
         b.push("cataclysm");

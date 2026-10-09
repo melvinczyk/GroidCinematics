@@ -6,11 +6,11 @@ bones prefixed rider_, sitting the saddle with its sword. Front is -Z; the saddl
 from derive import Derived
 
 
-def build():
-    d = Derived('kept_cavalier', 'skeleton_horse', 'soul').soft()
+def build(ident='kept_cavalier'):
+    d = Derived(ident, 'skeleton_horse', 'soul').soft()
     d.remove('left_hind_baby_leg', 'right_hind_baby_leg', 'left_front_baby_leg', 'right_front_baby_leg', 'left_saddle_mouth',
              'right_saddle_mouth', 'left_saddle_line', 'right_saddle_line', 'head_saddle', 'mouth_saddle_wrap', 'saddle')
-    rider = Derived('kept_cavalier', 'soul_knight').soft()
+    rider = Derived(ident, 'soul_knight').soft()
     rider.eyes()
     rider.cage()
     d.merge(rider, 'rider_', (0, 4.2, -2.5), 'body')

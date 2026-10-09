@@ -48,6 +48,22 @@ public final class LoreCommand {
             p.serverLevel().addFreshEntity(m);
             return 1;
         }));
+        root.then(Commands.literal("soulrider").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.hunt(p.serverLevel(), p)) {
+                c.getSource().sendFailure(Component.literal("No ground for a rider (or GeckoLib is missing)."));
+                return 0;
+            }
+            return 1;
+        }));
+        root.then(Commands.literal("soulknight").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.spawnKnight(p.serverLevel(), p)) {
+                c.getSource().sendFailure(Component.literal("No ground for a knight (or GeckoLib is missing)."));
+                return 0;
+            }
+            return 1;
+        }));
         root.then(Commands.literal("rogue").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!RogueSummon.summon(p.serverLevel(), p)) {

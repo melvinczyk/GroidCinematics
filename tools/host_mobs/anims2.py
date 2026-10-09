@@ -556,3 +556,7 @@ def banner(d):
         'brazier': rot((0, [0, 0, 0]), (0.9, [0, 0, 0]), (1.2, [0, 0, -24], 'easeInQuad'), (1.5, [0, 0, -20])),
     })
     return pack(d.ident, {'idle': idle, 'walk': idle, 'rise': rise_, 'death': death_})
+
+
+# ---------------------------------------------------------------- the Soul Riders (anims_rider.py)
+from anims_rider import soul_rider, rider_knight  # noqa: E402,F401

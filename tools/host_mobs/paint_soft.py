@@ -362,7 +362,28 @@ def m_eye(w, h, face, rnd):
     return im, im.copy()
 
 
+def m_ribs(w, h, face, rnd):
+    """A ribcage: bone bars over a hollow lit with soul fire (the light between the bars is glow)."""
+    if face in ('up', 'down'):
+        return m_bone(w, h, face, rnd)
+    im = Image.new('RGBA', (w, h), R['plate'][0] + (255,))
+    glow = Image.new('RGBA', (w, h))
+    px, gp = im.load(), glow.load()
+    for y in range(h):
+        for x in range(w):
+            if (y % 3) != 2 and not (face == 'north' and abs(x - (w - 1) / 2) > 99):
+                px[x, y] = R['bone'][3 if y % 3 == 0 else 1] + (255,)
+            elif rnd.random() < 0.6:
+                c = R['soul'][2 + rnd.randrange(3)]
+                px[x, y] = c + (255,)
+                gp[x, y] = c + (255,)
+    return im, glow
+
+
 MATERIALS.update({
+    'ribs': m_ribs,
+    'helm': lambda w, h, f, r: m_plate(w, h, f, r, lames=True),
+    'plate_rivet': lambda w, h, f, r: m_plate(w, h, f, r, rivets=True),
     'teal_cloth': lambda w, h, f, r: m_cloth(w, h, f, r),
     'cloth_dark': lambda w, h, f, r: m_cloth(w, h, f, r, tat=True, ramp='plate'),
     'trim': lambda w, h, f, r: m_cloth(w, h, f, r),
