@@ -140,7 +140,50 @@ public final class IgnisDirector {
             hold(ignis);
             ignis.setNoGravity(true);
             GroidCinematics.LOG.info("[cine] Ignis summoned into the Rekindling");
+        } else if (intro == null && ignis.isAlive() && CineConfig.on(CineConfig.IGNIS) && !ignis.getTags().contains("groidcine_nointro")) {
+            // joined the world any other way (the boss respawner block, a spawn egg, /summon, Entity Respawner): the Rekindling without the altar
+            bareIntro(level, ignis);
         }
+    }
+
+    /** The Rekindling for an Ignis with no altar: he is held out of sight where he stands, and the pillar of fire forges him there. */
+    private static void bareIntro(ServerLevel level, Ignis_Entity ignis) {
+        Vec3 a = ignis.position();
+        Player summoner = level.getNearestPlayer(a.x, a.y, a.z, 64, false);
+        float yaw = 0;
+        if (summoner != null) {
+            Vec3 d = summoner.position().subtract(a);
+            if (d.horizontalDistanceSqr() > 1e-4) yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
+        }
+        IgnisBeats.Intro b = new IgnisBeats.Intro();
+        final float faceYaw = yaw;
+        final UUID summonerId = summoner == null ? null : summoner.getUUID();
+        hold(ignis);
+        ignis.setNoGravity(true);
+        ignis.setInvisible(true);
+        ActiveScene scene = SceneManager.start(level, IgnisBeats.INTRO, a, yaw, b.end, (s, t) -> {
+            if (!ignis.isAlive() || ignis.isRemoved()) {
+                s.stop();
+                return;
+            }
+            ignis.setDeltaMovement(Vec3.ZERO);
+            if (t <= b.ignite) {
+                // out of sight: as high over the arena as the world goes (his model draws through invisibility)
+                ignis.setPos(a.x, level.getMaxBuildHeight() - 6, a.z);
+                return;
+            }
+            ignis.setInvisible(false);
+            double k = Mth.clamp((t - b.forged) / (double) (b.rise + 20 - b.forged), 0, 1);
+            k = k * k * (3 - 2 * k);
+            ignis.setPos(a.x, Mth.lerp(k, a.y + 2.0, a.y), a.z);
+            face(ignis, faceYaw);
+            if (t == b.title && summonerId != null) {
+                Player p = level.getPlayerByUUID(summonerId);
+                if (p != null && !p.isCreative() && !p.isSpectator()) ignis.setTarget(p);
+            }
+        }, () -> release(ignis));
+        if (scene != null) scene.setSubject(ignis);
+        GroidCinematics.LOG.info("[cine] Ignis joined the world at {}: the Rekindling without an altar", ignis.blockPosition().toShortString());
     }
 
     @SubscribeEvent
@@ -267,6 +310,7 @@ public final class IgnisDirector {
             was.putBoolean("NoAI", ignis.isNoAi());
             was.putBoolean("Invulnerable", ignis.isInvulnerable());
             was.putBoolean("NoGravity", ignis.isNoGravity());
+            was.putBoolean("Invisible", ignis.isInvisible());
             tag.put(HELD, was);
         }
         ignis.setNoAi(true);
@@ -281,6 +325,7 @@ public final class IgnisDirector {
         ignis.setNoAi(was.getBoolean("NoAI"));
         ignis.setInvulnerable(was.getBoolean("Invulnerable"));
         ignis.setNoGravity(was.getBoolean("NoGravity"));
+        ignis.setInvisible(was.getBoolean("Invisible"));
         tag.remove(HELD);
         if (ignis.getTarget() == null && ignis.level() instanceof ServerLevel level) {
             Player p = level.getNearestPlayer(ignis, 40);

@@ -34,6 +34,7 @@ public final class IgnisCommands {
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("ignis")
                 .then(Commands.literal("intro").executes(ctx -> intro(ctx.getSource())))
+                .then(Commands.literal("bare").executes(ctx -> bare(ctx.getSource())))
                 .then(Commands.literal("soulfire").executes(ctx -> phase(ctx.getSource(), Ignis_Entity.PHASE_2, "soul")))
                 .then(Commands.literal("berserk").executes(ctx -> phase(ctx.getSource(), Ignis_Entity.PHASE_3, "berserk")))
                 .then(Commands.literal("death").executes(ctx -> {
@@ -42,6 +43,18 @@ public final class IgnisCommands {
                     i.kill();
                     return 1;
                 })));
+    }
+
+    /** Dev: an Ignis put into the world with no altar, as the boss respawner, an egg or /summon make one. */
+    private static int bare(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        ServerLevel level = p.serverLevel();
+        net.minecraft.world.phys.Vec3 at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(10));
+        net.minecraft.world.entity.Entity e = com.github.L_Ender.cataclysm.init.ModEntities.IGNIS.get().create(level);
+        if (e == null) return 0;
+        e.moveTo(at.x, p.getY(), at.z, 0, 0);
+        level.addFreshEntity(e);
+        return 1;
     }
 
     private static int intro(CommandSourceStack src) throws CommandSyntaxException {

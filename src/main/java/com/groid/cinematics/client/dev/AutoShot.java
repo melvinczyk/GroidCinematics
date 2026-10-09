@@ -274,7 +274,7 @@ public final class AutoShot {
             });
             return;
         }
-        if (otherPlan != null && !MODE.equals("ignis") && !MODE.equals("true") && !MODE.equals("intro") && !MODE.equals("soulfire")
+        if (otherPlan != null && !MODE.equals("ignis") && !MODE.equals("true") && !MODE.equals("intro") && !MODE.equals("bare") && !MODE.equals("soulfire")
                 && !MODE.equals("berserk") && !MODE.equals("death")) {
             otherPlan.run();
             step((mc, p) -> {
@@ -319,13 +319,13 @@ public final class AutoShot {
             return true;
         });
         boolean all = MODE.equals("ignis") || MODE.equals("true");
-        if (all || MODE.equals("intro")) {
+        if (all || MODE.equals("intro") || MODE.equals("bare")) {
             com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro b = new com.groid.cinematics.cataclysm.ignis.IgnisBeats.Intro();
             SHOTS.put("ignis_intro", new int[]{4, b.dark + 12, b.ashes + 20, b.helvar + 20, b.helvar + 85, b.veins + 24, b.veins + 40, b.veins + 64, b.vortex + 40, b.ignite - 6,
                     b.ignite + 2, b.ignite + 8, b.forged + 20, b.eyes + 16, b.raise, b.king + 6, b.king + 40, b.domain + 15, b.domain + 40, b.reclaim + 20, b.reclaim + 50,
                     b.you + 25, b.point + 20, b.burn + 6, b.slam + 2, b.slam + 12, b.title + 40});
             step((mc, p) -> {
-                cmd(p, "groidcine ignis intro");
+                cmd(p, MODE.equals("bare") ? "groidcine ignis bare" : "groidcine ignis intro");
                 return true;
             });
             waitScene("ignis_intro");
@@ -335,7 +335,7 @@ public final class AutoShot {
             step((mc, p) -> {
                 if (mc.level.getEntitiesOfClass(com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity.class,
                         mc.player.getBoundingBox().inflate(64)).isEmpty()) {
-                    cmd(p, "execute in minecraft:the_nether run summon cataclysm:ignis " + (ax + 0.5) + " " + (ay + 1) + " " + (az + 0.5));
+                    cmd(p, "execute in minecraft:the_nether run summon cataclysm:ignis " + (ax + 0.5) + " " + (ay + 1) + " " + (az + 0.5) + " {Tags:[\"groidcine_nointro\"]}");
                 }
                 return true;
             });

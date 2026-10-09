@@ -52,6 +52,8 @@ dependencies {
     // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
     implementation fg.deobf("local:block_factorys_bosses:${bfb_version}")
     implementation fg.deobf("local:geckolib:${geckolib_version}")
+    // Dungeon Now Loading (the Fairkeepers: Boros and Ouros)
+    implementation fg.deobf("local:dungeonnowloading:${dnl_version}")
     // EEEAB's Mobs (the Immortal)
     implementation fg.deobf("local:eeeabsmobs:${eeeabsmobs_version}")
     // Alex's Caves (the Luxtructosaurus) and the Citadel it animates with

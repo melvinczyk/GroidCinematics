@@ -32,7 +32,7 @@ public final class IgnisCineLayer extends RenderLayer<Ignis_Entity, Ignis_Model>
     @Override
     public void render(PoseStack ps, MultiBufferSource buffers, int light, Ignis_Entity e, float limbSwing, float limbSwingAmount,
                        float partial, float age, float headYaw, float headPitch) {
-        if (!(getParentModel() instanceof IgnisPoseModel m) || !IgnisStage.filmed(e)) return;
+        if (!(getParentModel() instanceof IgnisPoseModel m) || !IgnisStage.filmed(e) || e.isInvisible()) return;
         IgnisStage.capture(ps, m);
         IgnisStage.Look l = IgnisStage.look(e);
         if (l.whiteHot() > 0.01F) {

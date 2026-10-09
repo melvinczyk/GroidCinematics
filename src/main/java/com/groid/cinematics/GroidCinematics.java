@@ -50,6 +50,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("roaring")) com.groid.cinematics.roaring.RoaringCompat.init(bus);
         if (ModList.get().isLoaded("netherman")) com.groid.cinematics.azazel.AzazelCompat.init(bus);
         if (ModList.get().isLoaded("hadean_breathe")) com.groid.cinematics.hadean.HadeanCompat.init(bus);
+        if (ModList.get().isLoaded("dungeonnowloading")) com.groid.cinematics.dnl.DnlCompat.init(bus);
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.bfb.BfbCompat.init(bus);
     }
 
