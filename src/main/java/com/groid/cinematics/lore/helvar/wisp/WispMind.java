@@ -127,9 +127,10 @@ public final class WispMind {
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         long now = level.getGameTime();
         if (now - m.at < 15) return;
-        m.at = now;
         Parse parse = WispTalk.parse(text);
         List<String> toks = WispTalk.tokens(text);
+        if (!named && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
+        m.at = now;
         // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like. "AYO WISP" is only a hello.
         Intent in0 = parse.intent();
         if (WispTalk.shouted(text) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
@@ -225,6 +226,29 @@ public final class WispMind {
         m.lastParse = parse;
         m.lastAt = now;
         reply(w, out, extra);
+    }
+
+    private static final Set<String> ORDINAL = Set.of("first", "second", "third", "last", "1st", "2nd", "3rd", "both", "all", "each", "every", "either", "latter", "former");
+
+    /**
+     * A message that did not call the Wisp by name, while it is out and listening: is it plausibly for it? Only an answer to what it just asked ("which one?" ->
+     * "the second", "yes" to "did you mean...?"), a "stop" while it is busy or inside them, or a short reply to something it just said ("thanks", "shut up", "lol")
+     * counts. Anything else, "bro how did you get that" included, is players talking, and it neither answers nor says it did not understand.
+     */
+    private static boolean followUp(ServerLevel level, ServerPlayer p, Memory m, Parse parse, List<String> toks, long now) {
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.leaving()) return false;
+        Intent in = parse.intent();
+        if (in == Intent.STOP) return w.inside() || w.busy();
+        if (m.pend != null && now <= m.pend.until() && toks.size() <= 5) {
+            for (String t : toks) {
+                if (ORDINAL.contains(t)) return true;
+                for (Item it : m.pend.options()) if (t.length() >= 3 && WispItems.name(it).toLowerCase().contains(t)) return true;
+            }
+        }
+        if (m.guess != null && now <= m.guessUntil && (in == Intent.YES || in == Intent.NO) && toks.size() <= 3) return true;
+        if (!w.spokeWithin(20 * 10) || toks.size() > 4 || parse.score() < 1.6) return false;
+        return in == Intent.SILENCE || in == Intent.GO_AWAY || in == Intent.THANKS || in == Intent.LAUGH;
     }
 
     private static void reply(Wisp w, List<String> out, String extra) {
@@ -996,23 +1020,17 @@ public final class WispMind {
             } else hear(p, text, true);
             return;
         }
-        if (now - m.overheardAt < 20 * 15) return;
+        if (now - m.overheardAt < 20 * 45) return;
         for (Overheard o : OVERHEARD)
             for (String t : toks)
                 if (o.words().contains(t)) {
-                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 9 : 6)) {
+                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 5 : 3)) {
                         m.overheardAt = now;
                         w.tell(any(level.random, o.lines()), false);
                         w.stay(20 * 20);
                     }
                     return;
                 }
-        // a question nobody answered: it offers (rarely), so they learn it can
-        if (text.contains("?") && level.random.nextInt(5) == 0) {
-            m.overheardAt = now;
-            w.tell(any(level.random, new String[]{"If that was for me, say 'wisp' first and I'll answer properly.", "I heard a question. I only answer when you say 'wisp'. Manners.", "Was that a question? Ask me. I know things. Some of them."}), false);
-            w.stay(20 * 15);
-        }
     }
 
     /** Words for a need ("it's so dark", "I can't breathe"), and the favour that answers each. */
@@ -1043,7 +1061,8 @@ public final class WispMind {
         if (parse.intent() == Intent.THANKS && parse.score() >= 2 && WispBrain.actedRecently(p, now)) return Intent.THANKS;
         if (WispTalk.shouted(text) && parse.intent() == Intent.ALERT) return Intent.ALERT;
         boolean question = text.contains("?") || QUESTION_WORDS.contains(toks.get(0));
-        if (question && toks.size() <= 9 && parse.score() >= 2 && ANSWERABLE.contains(parse.intent())) return parse.intent();
+        // a question asked of nobody is only taken for the Wisp's when there is nobody else it could have been asked of
+        if (question && toks.size() <= 9 && parse.score() >= 2 && ANSWERABLE.contains(parse.intent()) && ((ServerLevel) p.level()).players().size() <= 1) return parse.intent();
         return null;
     }
 
