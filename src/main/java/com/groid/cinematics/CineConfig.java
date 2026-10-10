@@ -17,7 +17,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED;
     public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN, RIDER_DRAIN,
-            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE;
+            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH;
+    public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
+    public static final ForgeConfigSpec.IntValue CLONE_FIRST_MINUTES, CLONE_HUNT_MINUTES;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
@@ -89,6 +91,13 @@ public final class CineConfig {
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")
                 .defineInRange("armySizeMultiplier", 1.0, 0.1, 10.0);
+        ARMY_HARDNESS = b.comment("Scales how much tougher each tier makes his soldiers (health, damage, armour, speed). 1 = default, 0 = the old unhardened army, 2 = twice the bonus.")
+                .defineInRange("armyHardness", 1.0, 0.0, 5.0);
+        CLONE_ENABLED = b.comment("A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.")
+                .define("soulClones", true);
+        CLONE_STRENGTH = b.comment("A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).").defineInRange("soulCloneStrength", 1.0, 0.1, 10.0);
+        CLONE_FIRST_MINUTES = b.comment("Minutes after a player is entered before their clone first hunts them.").defineInRange("soulCloneFirstMinutes", 5, 0, 1440);
+        CLONE_HUNT_MINUTES = b.comment("Minutes between hunts while the clone lives.").defineInRange("soulCloneHuntMinutes", 15, 1, 1440);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

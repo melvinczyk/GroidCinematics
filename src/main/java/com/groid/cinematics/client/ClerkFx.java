@@ -15,12 +15,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** The Soul Clerk's ledger: the same one, open in the air beside it, and the last name written in it is yours (NOT YET ENTERED). */
+/** The Soul Clerk's ledger: the same one, open in the air beside it, and the last name written in it is yours: NOT YET ENTERED, or ENTERED once he has taken your soul (see {@code lore.helvar.clone.Ledger}). */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClerkFx {
     private static final Map<LivingEntity, List<HelvarFx.Entry>> PAGES = new WeakHashMap<>();
 
+    private static boolean entered;
+
     private ClerkFx() {}
+
+    /** Your name is written in the ledger (or struck out of it): the Clerks' pages are redrawn. */
+    public static void setEntered(boolean on) {
+        entered = on;
+        PAGES.clear();
+    }
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent e) {
@@ -36,7 +44,8 @@ public final class ClerkFx {
                     new HelvarFx.Entry("A farmer of the river village", "KEPT", 4, 0x5FA9B8, false, false),
                     new HelvarFx.Entry("Captain Cornelia's crew, eleven", "KEPT", 8, 0x5FA9B8, false, false),
                     new HelvarFx.Entry("The Champion of the Lich Prison", "MINE", 12, 0x5FA9B8, false, false),
-                    new HelvarFx.Entry(mc.player.getName().getString(), "NOT YET ENTERED", 34, 0xFFFFFF, false, true)));
+                    entered ? new HelvarFx.Entry(mc.player.getName().getString(), "ENTERED", 34, 0xE05050, false, true)
+                            : new HelvarFx.Entry(mc.player.getName().getString(), "NOT YET ENTERED", 34, 0xFFFFFF, false, true)));
             Vec3 pos = new Vec3(Mth.lerp(pt, le.xOld, le.getX()), Mth.lerp(pt, le.yOld, le.getY()), Mth.lerp(pt, le.zOld, le.getZ()));
             Vec3 to = cam.subtract(pos);
             Vec3 front = new Vec3(to.x, 0, to.z);

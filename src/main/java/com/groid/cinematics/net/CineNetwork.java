@@ -62,6 +62,7 @@ public final class CineNetwork {
             b.writeDouble(m.z());
             b.writeFloat(m.r());
         }, b -> new CampSky(b.readDouble(), b.readDouble(), b.readFloat()), CampSky::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(9, EnteredState.class, (m, b) -> b.writeBoolean(m.on()), b -> new EnteredState(b.readBoolean()), EnteredState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -156,6 +157,14 @@ public final class CineNetwork {
     public record CampSky(double x, double z, float r) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CampSky.set(x, z, r)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Whether the local player's name is written in Helvar's ledger (the Soul Clerk's page shows it). */
+    public record EnteredState(boolean on) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClerkFx.setEntered(on)));
             ctx.get().setPacketHandled(true);
         }
     }

@@ -41,6 +41,8 @@ import java.util.UUID;
  * open after.</li>
  * <li><b>The hook</b> ({@link #HOOK_WIND}): the flail thrown down a line; if it catches you it drags you in and the overhead follows at once.
  * It misses if you are off the line <i>or behind something</i>.</li>
+ * <li><b>The grave wave</b>: he drives the flail into the ground and a line of soul-fire lances runs away from him down the ground he faces,
+ * one after another (two lines when he is enraged). <b>Step off the line</b> or jump the one that reaches you.</li>
  * <li><b>The guard</b>: he plants himself behind the flail. Hit him from the front and he answers with a riposte; hit him from behind, or wait it out.</li>
  * <li><b>The harvest</b> ({@link RiderBoss}'s drink): he lifts off the ground and takes your soul; he is open while he does.</li>
  * <li><b>The roar</b> at half health: he enrages (faster, shorter openings, burning ground), and calls the dead.</li>
@@ -52,7 +54,7 @@ public class RiderKnight extends RiderBoss {
     private static final UUID RAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a110a");
     private static final RawAnimation GUARD = loop("soul_rider_knight", "guard"), SIPHON = loop("soul_rider_knight", "siphon");
     private int sweepAt = -1, smashAt = -1, hookAt = -1, riposteAt = -1, roarAt = -1, guardEnd = -1;
-    private int nextSweep = 30, nextSmash = 20, nextHook = 60, nextGuard = 100, hookPull;
+    private int nextSweep = 30, nextSmash = 20, nextHook = 60, nextGuard = 100, nextWave = 90, hookPull;
     private boolean enraged;
     private LivingEntity hooked, riposteOn;
     private float aim;
@@ -235,6 +237,11 @@ public class RiderKnight extends RiderBoss {
             sound(SoundEvents.CHAIN_PLACE, 2F, 0.5F);
             return;
         }
+        if (d > 4 && d < 20 && sight && now >= nextWave && facing(t, 0.85)) {
+            graveWave();
+            nextWave = now + (int) (20 * 9 * cd) + random.nextInt(50);
+            return;
+        }
         if (d > 5.5 && d < 18 && sight && now >= nextHook && facing(t, 0.85)) {
             hookAt = now + HOOK_WIND;
             nextHook = now + (int) (20 * 9 * cd) + random.nextInt(60);
@@ -243,6 +250,16 @@ public class RiderKnight extends RiderBoss {
             return;
         }
         chase(t, d > 14 ? 1.35 : 1.05, 60);
+    }
+
+    /** The grave wave: lances rise down the lane he faces, a pair of blocks apart, each a little after the last. */
+    private void graveWave() {
+        play("smash", 40);
+        sound(SoundEvents.ANVIL_LAND, 2F, 0.4F);
+        for (float turn : enraged ? new float[]{-22F, 22F} : new float[]{0F}) {
+            Vec3 f = Vec3.directionFromRotation(0, getYRot() + turn);
+            for (int i = 2; i <= 18; i += 2) lance(position().add(f.scale(i)), 14 + i, 18);
+        }
     }
 
     private boolean frenzyHeld() {

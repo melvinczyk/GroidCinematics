@@ -238,6 +238,53 @@ final class LoreShots {
         AutoShot.wait(30);
     }
 
+    /** The Entered: enter ourselves geared, the clone hunts us (rise, standing, fighting), is cut down, and the name is struck out. */
+    static void clonePlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("item replace entity @s armor.head with minecraft:netherite_helmet", "item replace entity @s armor.chest with minecraft:netherite_chestplate",
+                "item replace entity @s armor.legs with minecraft:diamond_leggings", "item replace entity @s armor.feet with minecraft:netherite_boots",
+                "item replace entity @s weapon.mainhand with minecraft:netherite_sword{Enchantments:[{id:\"minecraft:sharpness\",lvl:5}]}",
+                "item replace entity @s weapon.offhand with minecraft:shield", "give @s minecraft:golden_apple 3");
+        AutoShot.wait(10);
+        // the real thing: one of his, a soul-drink that kills; we respawn bare and the ledger holds who we were
+        cmd("effect clear @s", "groidlore host unit charred");
+        AutoShot.wait(10);
+        cmd("damage @s 1000 minecraft:indirect_magic by @e[type=!minecraft:player,distance=..25,limit=1,sort=nearest]");
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            if (mc.player != null && mc.player.isDeadOrDying()) mc.player.respawn();
+            mc.setScreen(null);
+            return true;
+        });
+        AutoShot.wait(30);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("groidlore clone hunt");
+        AutoShot.wait(30);
+        shot("clone_1_seal.png", null, 0);
+        AutoShot.wait(100);
+        shot("clone_2_emerge.png", null, 0);
+        AutoShot.wait(60);
+        cmd("tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes");
+        AutoShot.wait(40);
+        shot("clone_3_stands.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes", 0);
+        AutoShot.wait(50);
+        shot("clone_4_fights.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes", 0);
+        AutoShot.wait(60);
+        shot("clone_5_fights.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes", 0);
+        cmd("kill @e[type=groidcinematics:soul_clone]");
+        AutoShot.wait(30);
+        cmd("groidlore clone enter");
+        AutoShot.wait(10);
+        cmd("groidlore clone call");
+        AutoShot.wait(150);
+        shot("clone_6_battle.png", null, 0);
+        AutoShot.wait(20);
+    }
+
     private static void cmd(String... cmds) {
         AutoShot.step((mc, p) -> {
             for (String c : cmds) AutoShot.cmd(p, c);

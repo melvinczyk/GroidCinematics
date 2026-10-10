@@ -23,6 +23,10 @@ public final class HostEntities {
     public static final RegistryObject<EntityType<SoulZombie>> SOUL_ZOMBIE = ENTITIES.register("soul_zombie", () -> EntityType.Builder.of(SoulZombie::new, MobCategory.MONSTER)
             .sized(0.6F, 1.95F).clientTrackingRange(8).build("groidcinematics:soul_zombie"));
 
+    public static final RegistryObject<EntityType<com.groid.cinematics.lore.helvar.clone.SoulClone>> SOUL_CLONE = ENTITIES.register("soul_clone", () ->
+            EntityType.Builder.<com.groid.cinematics.lore.helvar.clone.SoulClone>of(com.groid.cinematics.lore.helvar.clone.SoulClone::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.8F).clientTrackingRange(10).build("groidcinematics:soul_clone"));
+
     public static final RegistryObject<EntityType<SoulFx>> SOUL_FX = ENTITIES.register("soul_fx", () -> EntityType.Builder.<SoulFx>of(SoulFx::new, MobCategory.MISC)
             .sized(0.1F, 0.1F).noSave().fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:soul_fx"));
 
@@ -31,6 +35,7 @@ public final class HostEntities {
     public static void init(IEventBus modBus) {
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SOUL_ZOMBIE.get(), SoulZombie.attributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SOUL_CLONE.get(), com.groid.cinematics.lore.helvar.clone.SoulClone.attributes().build()));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.geckolib.host.Telegraphs.class);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.HostReskins.register(modBus));
     }

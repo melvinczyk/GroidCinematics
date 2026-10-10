@@ -125,7 +125,7 @@ public final class Aggro {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void hurt(LivingHurtEvent e) {
         LivingEntity v = e.getEntity();
-        if (!(v.level() instanceof ServerLevel level) || !hosts(v) || v instanceof HostEntities.Ephemeral) return;
+        if (!(v.level() instanceof ServerLevel level) || !hosts(v) || v instanceof HostEntities.Ephemeral || v instanceof com.groid.cinematics.lore.helvar.clone.SoulClone) return;
         if (!(e.getSource().getEntity() instanceof LivingEntity by) || hosts(by)) return;
         // no one blow takes more than a share of it
         float cap = Math.max(10F, v.getMaxHealth() * 0.12F);
