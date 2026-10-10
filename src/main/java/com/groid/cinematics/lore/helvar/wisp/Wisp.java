@@ -181,6 +181,12 @@ public final class Wisp extends PathfinderMob {
             faceOwner(p);
             return;
         }
+        if (p.isShiftKeyDown() && distanceToSqr(p) < 4.2 * 4.2) {
+            // sneaking holds it still, so it is easy to click (a sneak-click sends it away); it only moves again if they sneak off out of reach
+            setDeltaMovement(Vec3.ZERO);
+            faceOwner(p);
+            return;
+        }
         Vec3 here = position();
         if (here.distanceToSqr(goal) > 28 * 28) here = goal;
         Vec3 next = here.add(goal.subtract(here).scale(0.18));
