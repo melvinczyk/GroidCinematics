@@ -1211,6 +1211,7 @@ public final class WispMind {
             List<String> more = fetch(level, p, w, text, m, true);
             if (more != null) return more;
         }
+        WispUnknownLog.add(text);
         m.lost++;
         if (parse.guess() != null) {
             m.guess = parse.guess();

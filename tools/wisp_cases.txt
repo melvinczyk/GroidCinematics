@@ -1,0 +1,170 @@
+# Held-out test sentences for the Wisp's parser: EXPECTED_INTENT[/slot] <tab> what a player might type. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --cases tools/wisp_cases.txt
+HELLO	yo wisp
+HELLO	bruh wisp
+HELLO	heyyyy wisp whats good
+HELLO	ayooo
+HELLO	wsg wisp
+HELLO	hey bro
+THANKS	thanks bro
+THANKS	ty wisp ur the goat
+THANKS	bruh that was clutch
+THANKS	appreciate it man
+THANKS	nice save wisp
+THANKS	lifesaver fr
+SORRY	my bad wisp
+SORRY	sorry bro i didnt mean it
+SORRY	mb wisp
+GOODBYE	gtg wisp
+GOODBYE	bro im gonna log off
+GOODBYE	aight im out
+GOODBYE	brb wisp
+GOODBYE	heading to bed
+GOODBYE	cya later wisp
+GO_AWAY	bruh go away
+GO_AWAY	wisp leave rn
+GO_AWAY	not now wisp
+GO_AWAY	i got this you can go
+GO_AWAY	scram
+GO_AWAY	bro give me some space
+SILENCE	wisp shut up
+SILENCE	bruh stfu
+SILENCE	you talk too much bro
+SILENCE	wisp only warn me about danger
+SILENCE	stop yapping
+SILENCE	be quiet
+NEVER	turn off wisp
+NEVER	never come back
+NEVER	i dont want you around anymore
+NEVER	wisp disable yourself
+STAY	wisp stay
+STAY	dont leave bro
+STAY	stick around a bit
+STAY	dont go yet
+CHATTY	talk to me more wisp
+CHATTY	dont shut up
+CHATTY	i like when you talk
+CHATTY	come around more often
+ALERT	help me wisp
+ALERT	bruh im about to die
+ALERT	im low save me
+ALERT	i need backup
+ALERT	someone help me
+STATS	how am i doing wisp
+STATS	how much hp do i have
+STATS	am i ok
+STATS	check my health bro
+WHEREAMI	where am i
+WHEREAMI	wisp wat biome is this
+WHEREAMI	im lost wisp
+WHEREAMI	whats my y level
+WHEREAMI	bro where tf am i
+GRAVE	where did i die
+GRAVE	wisp where is my stuff
+GRAVE	i lost all my gear
+GRAVE	what killed me
+GRAVE	take me to my grave
+HOME	where is my bed
+HOME	which way is home
+HOME	take me home wisp
+HOME	where do i respawn
+HEAT	how hot am i
+HEAT	is helvar watching me
+HEAT	will a rider come
+HEAT	check my heat
+THREATS	is it safe here
+THREATS	anything hunting me
+THREATS	any danger nearby
+THREATS	bro is the coast clear
+TIME	what time is it
+TIME	wisp when does it get dark
+TIME	how long until night
+TIME	is it night yet
+WEATHER	whats the weather
+WEATHER	is it gonna rain
+WEATHER	wisp will it storm
+HELP	what can you do
+HELP	wisp help
+HELP	how do i use you
+HELP	list your commands
+JOKE	tell me a joke wisp
+JOKE	got any jokes
+JOKE	im bored make me laugh
+WHO	who are you
+WHO	what even are you
+CHAT/name	whats your name
+HOWRU	how are you wisp
+HOWRU	hows it going
+HOWRU	you good bro
+LAUGH	lmaooo
+LAUGH	hahaha
+LAUGH	thats hilarious
+YES	yeah do it
+YES	yup
+YES	sure thing
+NO	nah forget it
+NO	never mind
+NO	nope not that one
+ACK	ok
+ACK	aight bet
+ACK	got it wisp
+COME	come back wisp
+COME	wisp come here
+COME	where did you go
+COME	bruh i need you
+COME	get over here
+FETCH	grab that for me
+FETCH	wisp pick up my drops
+FETCH	bro get my sword
+FETCH	collect the loot
+FETCH	bring me 6 diamonds
+FETCH	snag those
+WHATISTHAT	what is that
+WHATISTHAT	bruh whats that thing
+WHATISTHAT	wtf is that
+WHATISTHAT	what mob is that
+PING	mark that wisp
+PING	ping that mob
+WAYPOINT_SET	remember this spot as camp
+WAYPOINT_SET	save this place wisp
+WAYPOINT_LIST	what places do you remember
+WAYPOINT_FORGET	forget this spot
+GIFT/glow	wisp glow
+GIFT/glow	go inside me
+GIFT/lantern	its too dark wisp
+GIFT/lantern	i cant see shit
+GIFT/mend	heal me
+GIFT/mend	patch me up bro
+GIFT/breathe	i cant breathe
+GIFT/breathe	water breathing please
+GIFT/feather	slow fall wisp
+GIFT/feather	catch me wisp
+GIFT/cure	cure me
+GIFT/cure	im poisoned bro
+GIFT/swift	give me speed
+GIFT/swift	speed wisp
+STOP	wisp stop
+STOP	stop wisp
+STOP	bruh get out of me
+STOP	stop glowing
+NO	cancel that
+PAUSE/pickup	stop picking up drops for me
+PAUSE/pickup	bro dont pick up my stuff
+PAUSE/aid	dont heal me wisp
+PAUSE/aid	stop healing me bro
+PAUSE/pickup	ill pick it up myself
+RESUME/pickup	you can pick up drops again
+RESUME/aid	heal me again wisp
+RESUME/all	resume
+LOCATE/village	where is the nearest village
+LOCATE/fortress	wisp is there a nether fortress near me
+MOBCHECK	is there a creeper near me
+MOBCHECK	do you see any zombies
+TALLY/deaths	how many times have i died
+TALLY/kills	how many kills do i have
+TALLY/time	how long have i played
+MORE	tell me more
+LORE/rider	what is a soul rider
+LORE/camp	what is a camp
+LORE/standard	tell me about the standard bearer
+CHAT/pet	can i pet you
+CHAT/fav	whats your favorite color

@@ -191,6 +191,20 @@ a random miniboss scroll, two different focuses, sometimes an enhancement scroll
 * **Variety**: `WispMind#any` never repeats the line it said last from the same pool; many pools and dynamic answers (stats, where am I, time, weather, deaths, kills) have several
   phrasings; gift lines are pools; many more idle lines.
 
+### 7m. A better ear for the Wisp (Oct 2026, `claude/wisp-nlp-lexicon`, 0.29.0)
+
+No model, nothing leaves the server: the same cue matcher (`wisp/WispTalk`), made forgiving and given a much bigger phrasebook.
+* **Phrasebook** `assets/groidcinematics/wisp_lexicon.txt` (about 4,900 phrases; `C|INTENT|weight|phrase` or `G|TABLE|value|phrase`), loaded by `WispLexicon`. Add a line, never code.
+* **Slang and filler.** Before matching, both the cues and the sentence pass through `WispTalk#match`: shorthand put right (`u`, `rn`, `wat`, `wtf`, `gonna`, `dont`), filler dropped (`bro`, `bruh`, `dude`,
+  `lowkey`, `tbh`, `fr`-style hedges, `tf`), and letters held three times or more squeezed (`heyyyy`, `ayooo`, `helppp`). A first letter must match for a typo to count (`night` is not `light`).
+* **Longest phrase wins its words** (`give me a minute` is a request for room, not a fetch), several cues agreeing add at most 0.6, identical phrases count once, and the first intent to claim
+  a phrase keeps it.
+* **Negation.** A negator right before a request flips it: `don't shut up` -> wants company, `don't leave` -> stay, `don't come` -> go (`WispTalk#NEG_FLIP`).
+* **Checks that replace reading phrases by eye:** `java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --check` parses every phrase back (0 failures
+  now; `--clashes` lists the ones left out for already meaning something else), and `--cases tools/wisp_cases.txt` runs held-out sentences (169 of 169). `--count` counts, or pass a sentence to see its parse.
+* **It learns from play.** What the Wisp did not understand goes (words only, once each, up to 4,000 lines) to `config/groidcinematics_wisp_unknown.log` (`wispLogUnknown`). Read it, copy the good
+  lines into the lexicon under the intent they meant, run `--check` and `--cases`.
+
 ---
 
 ## 7. Helvar's host (the army) — `lore/helvar/army/`
