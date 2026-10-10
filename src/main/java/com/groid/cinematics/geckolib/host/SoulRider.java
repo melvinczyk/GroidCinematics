@@ -85,11 +85,6 @@ public class SoulRider extends RiderBoss {
     }
 
     @Override
-    protected float drinkDamage() {
-        return 4F;
-    }
-
-    @Override
     protected void cancelMoves() {
         reapAt = thrustAt = chargeAt = chargeEnd = roarAt = -1;
     }
