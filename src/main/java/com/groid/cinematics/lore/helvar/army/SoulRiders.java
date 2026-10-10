@@ -227,6 +227,7 @@ public final class SoulRiders {
             int out = pl2.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(160), m -> m.isAlive() && me.equals(m.getPersistentData().getString(Hounds.FOR)) && !m.getPersistentData().getBoolean(Hounds.EVENT)).size();
             data.putLong(HOUNDED, pl2.getGameTime() + 20L * 40);
             for (int i = 0; i < 2 && out + i < 3; i++) Hounds.spawn(pl2, p, 38, 54, 20L * CineConfig.RIDER_HOUND_SECONDS.get(), false, true);
+            if (out < 3) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOUNDS);
         }
         // far off, you hear it: a neigh or a toll from its side, every so often
         if (d > 60 && p.level() instanceof ServerLevel pl && pl.getGameTime() - data.getLong(HEARD) > 20 * 14) {

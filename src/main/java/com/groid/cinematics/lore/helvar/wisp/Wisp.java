@@ -38,6 +38,9 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> LEAVING = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SAY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> LISTEN = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** How long it keeps listening after its player last did something to it (ticks). */
+    public static final int LISTEN_FOR = 20 * 25;
 
     private UUID owner;
     private long lifeUntil;                       // tickCount at which it takes its leave
@@ -45,6 +48,10 @@ public final class Wisp extends PathfinderMob {
     private int gap;                              // quiet ticks before the next line (server)
     private int nextChat;                         // tickCount of its next idle remark (server)
     private boolean bye;                          // it is on its way out once the last line is said
+    private boolean brief;                        // it said its one thing and goes (its player sent it away): no ceremony, no staying
+    private boolean engaged;                      // its player has clicked it or spoken to it this visit
+    private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
+    private long listenUntil;                     // tickCount until which it is listening (server)
     private final ArrayDeque<String> lines = new ArrayDeque<>();
     private int bubble, seenN;                    // client: how long this line has been up
 
@@ -65,6 +72,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LEAVING, 0);
         entityData.define(SAY, "");
         entityData.define(SAY_N, 0);
+        entityData.define(LISTEN, false);
     }
 
     public void setOwner(Player p, int stayTicks) {
@@ -77,9 +85,54 @@ public final class Wisp extends PathfinderMob {
         return owner;
     }
 
-    /** More time with its player (a warning, a click). */
+    /** More time with its player (a warning, a click). A brief visit never gets more than a few seconds. */
     public void stay(int ticks) {
+        if (brief) ticks = Math.min(ticks, 20 * 6);
         lifeUntil = Math.max(lifeUntil, tickCount + ticks);
+        bye = false;
+    }
+
+    public void setBrief(boolean b) {
+        brief = b;
+    }
+
+    public boolean brief() {
+        return brief;
+    }
+
+    public boolean engaged() {
+        return engaged;
+    }
+
+    public void markEngaged() {
+        engaged = true;
+    }
+
+    public void setChatty(int lines) {
+        chatty = Math.max(chatty, lines);
+        nextChat = Math.min(nextChat, tickCount + 20 * 12);
+    }
+
+    /** Its player did something to it on purpose: it is no longer brief, stays at least {@code ticks}, and listens for what they say. */
+    public void engage(int ticks) {
+        brief = false;
+        stay(ticks);
+        listenUntil = tickCount + LISTEN_FOR;
+        entityData.set(LISTEN, true);
+    }
+
+    public boolean listening() {
+        return entityData.get(LISTEN);
+    }
+
+    /** Answers: what is in the bubble now is cut short and these (a few) are said next. */
+    public void reply(java.util.List<String> said) {
+        lines.clear();
+        if (say > 1) say = 1;
+        for (String l : said) if (lines.size() < 5) lines.addLast(l);
+        listenUntil = tickCount + LISTEN_FOR;
+        entityData.set(LISTEN, true);
+        lifeUntil = Math.max(lifeUntil, tickCount + 20 * 40);
         bye = false;
     }
 
@@ -101,7 +154,7 @@ public final class Wisp extends PathfinderMob {
 
     /** How long a line stays up: the same sum on the server (when to clear) and the client (when to fade). */
     public static int duration(String text) {
-        return 56 + text.length() * 3;
+        return 40 + text.length() * 2;
     }
 
     /** Ticks the current line has been up, with the partial tick. */
@@ -118,11 +171,11 @@ public final class Wisp extends PathfinderMob {
         return Math.max(0F, up * away);
     }
 
-    /** Queues a line. {@code first}: ahead of what already waits. At most a few wait: it never builds up a backlog of talk. */
+    /** Queues a line. {@code first}: ahead of what already waits. At most a few wait: it never builds up a backlog of talk. It stays until they are said. */
     public void tell(String text, boolean first) {
         if (first) lines.addFirst(text);
-        else if (lines.size() < 3) lines.addLast(text);
-        stay(20 * 30);
+        else if (lines.size() < 5) lines.addLast(text);
+        bye = false;
     }
 
     public boolean idleQuiet() {
@@ -149,6 +202,10 @@ public final class Wisp extends PathfinderMob {
         if (!(level() instanceof ServerLevel sl)) return;
         Player p = owner == null ? null : sl.getPlayerByUUID(owner);
         if ((p == null || !p.isAlive() || p.isSpectator() || p.level() != level()) && !leaving()) startLeaving();
+        if (listenUntil > 0 && tickCount >= listenUntil) {
+            listenUntil = 0;
+            entityData.set(LISTEN, false);
+        }
         if (leaving()) {
             int left = entityData.get(LEAVING) - 1;
             entityData.set(LEAVING, left);
@@ -209,7 +266,7 @@ public final class Wisp extends PathfinderMob {
             if (--say == 0) {
                 entityData.set(SAY, "");
                 gap = 30;
-                nextChat = tickCount + 20 * (120 + random.nextInt(120));
+                nextChat = tickCount + (chatty > 0 ? 20 * (14 + random.nextInt(10)) : 20 * (120 + random.nextInt(120)));
             }
             return;
         }
@@ -223,9 +280,12 @@ public final class Wisp extends PathfinderMob {
             startLeaving();
         } else if (tickCount >= lifeUntil) {
             bye = true;
-            speak(Wisps.goodbye(random));
-        } else if (tickCount >= nextChat) {
+            String g = Wisps.goodbye(this, p);
+            if (g == null) startLeaving();
+            else speak(g);
+        } else if (tickCount >= nextChat && !brief) {
             nextChat = tickCount + 20 * 90;
+            if (chatty > 0) chatty--;
             speak(Wisps.idle(random, p));
         }
     }
@@ -277,6 +337,11 @@ public final class Wisp extends PathfinderMob {
                 for (int i = 0; i < 14; i++)
                     level().addParticle(ParticleTypes.END_ROD, x, y + 0.6, z, (rnd.nextDouble() - 0.5) * 0.2, rnd.nextDouble() * 0.12, (rnd.nextDouble() - 0.5) * 0.2);
         } else {
+            if (listening() && tickCount % 3 == 0) {
+                // listening: a small ring of light turns over its head
+                double a = tickCount * 0.35;
+                level().addParticle(ParticleTypes.END_ROD, x + Math.cos(a) * 0.32, y + 0.62, z + Math.sin(a) * 0.32, 0, 0, 0);
+            }
             // a small trail, so it is easy to find with the eye
             if (tickCount % 6 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
             if (tickCount % 14 == 0) level().addParticle(ParticleTypes.END_ROD, x + (rnd.nextDouble() - 0.5) * 0.4, y + 0.1, z + (rnd.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
@@ -290,7 +355,7 @@ public final class Wisp extends PathfinderMob {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!level().isClientSide && player instanceof ServerPlayer sp && !leaving() && tickCount >= RISE) {
             if (sp.isShiftKeyDown()) Wisps.dismissed(this, sp);
-            else Wisps.readout(this, sp);
+            else Wisps.clicked(this, sp);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }

@@ -110,6 +110,7 @@ public final class Fetching {
         for (ServerPlayer p : level.players()) {
             CineNetwork.send(p, new CineNetwork.HelvarSpeak("c_fetch1", "", false));
             CineNetwork.send(p, new CineNetwork.Fetching(true));
+            com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOUNDS);
         }
         return true;
     }

@@ -24,8 +24,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue FETCHING_CHANCE;
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
-            RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY;
-    public static final ForgeConfigSpec.BooleanValue WISP;
+            RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
+    public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -94,7 +94,9 @@ public final class CineConfig {
         HEAT_COOL = b.comment("Heat a player loses each minute as Helvar's attention wanders (0: it never cools).").defineInRange("heatCoolPerMinute", 1, 0, 100);
         WISP = b.comment("A friendly Wisp (a little buddy on the player's side) appears beside a player when something of Helvar's stirs near them (a host, a Soul Rider, an envoy, their clone...), warns them in a speech bubble, marks his key units, and shows their heat when clicked. Players can also turn theirs off with /wisp off.")
                 .define("wisp", true);
-        WISP_STAY = b.comment("Seconds a Wisp stays with a player after its last warning.").defineInRange("wispStaySeconds", 100, 20, 3600);
+        WISP_STAY = b.comment("Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).").defineInRange("wispStaySeconds", 100, 20, 3600);
+        WISP_VISIT = b.comment("Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.").defineInRange("wispVisitMinutes", 20, 0, 600);
+        WISP_SENSES = b.comment("The Wisp senses unlooted chests and spawners near its player, creepers behind them, drowning, worn-out gear and hunger, and can answer 'anything around?'. Off: it only knows Helvar's doings.").define("wispSenses", true);
         RIDER_COOLDOWN = b.comment("Minutes between Soul Riders for one player.").defineInRange("riderCooldownMinutes", 25, 1, 1440);
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")

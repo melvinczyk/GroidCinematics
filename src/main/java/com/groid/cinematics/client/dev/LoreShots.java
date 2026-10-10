@@ -117,6 +117,58 @@ final class LoreShots {
         shot("wisp_late.png", null, 0);
     }
 
+    /** Autoshot {@code wisptalk}: ask it things (/wisp ask), send it away (it then only comes for something urgent, and briefly), call it back by name (wisptalk_*.png, wisp_test world). */
+    static void wispTalkPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "tp @s 0.5 -60 0.5 0 8", "groidlore heat 52", "give @s minecraft:diamond_pickaxe",
+                "setblock 5 -60 0 minecraft:chest{LootTable:\"minecraft:chests/simple_dungeon\"}", "setblock 0 -64 6 minecraft:spawner", "wisp status");
+        AutoShot.wait(30);
+        shot("wisptalk_status.png", null, 0);
+        cmd("wisp");
+        AutoShot.wait(110);
+        shot("wisptalk_1_greet.png", null, 0);
+        cmd("wisp ask hello");
+        AutoShot.wait(70);
+        shot("wisptalk_2_hello.png", null, 0);
+        cmd("wisp ask what is a binder");
+        AutoShot.wait(70);
+        shot("wisptalk_3_binder.png", null, 0);
+        AutoShot.wait(170);
+        shot("wisptalk_3_binder2.png", null, 0);
+        cmd("wisp ask is there anything around me");
+        AutoShot.wait(70);
+        shot("wisptalk_4_around.png", null, 0);
+        AutoShot.wait(140);
+        shot("wisptalk_4_around2.png", null, 0);
+        cmd("wisp ask wisp whats the time");
+        AutoShot.wait(70);
+        shot("wisptalk_5_time.png", null, 0);
+        cmd("wisp ask what is this");
+        AutoShot.wait(70);
+        shot("wisptalk_6_held.png", null, 0);
+        cmd("wisp ask where is the nearest village");
+        AutoShot.wait(70);
+        shot("wisptalk_7_village.png", null, 0);
+        cmd("wisp ask wisp hlep");
+        AutoShot.wait(70);
+        shot("wisptalk_8_typo.png", null, 0);
+        cmd("wisp ask go away");
+        AutoShot.wait(120);
+        shot("wisptalk_9_gone.png", null, 0);
+        cmd("groidlore wisp standard", "wisp status");           // not urgent: nothing comes
+        AutoShot.wait(100);
+        shot("wisptalk_10_quiet_nothing.png", null, 0);
+        cmd("groidlore wisp rider");                               // urgent: it comes, says it, goes
+        AutoShot.wait(120);
+        shot("wisptalk_11_urgent.png", null, 0);
+        AutoShot.wait(400);
+        shot("wisptalk_12_urgent_left.png", null, 0);
+        cmd("wisp ask wisp hello", "wisp status");                  // called by name: it comes back
+        AutoShot.wait(110);
+        shot("wisptalk_13_back.png", null, 0);
+    }
+
     static void envoyPlan() {
         String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
         String heal = "effect give @s minecraft:instant_health 1 30 true";
