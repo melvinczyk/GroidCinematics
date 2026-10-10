@@ -54,6 +54,22 @@ public final class LoreCommand {
             for (int i = 0; i < 4; i++) com.groid.cinematics.lore.helvar.Brand.strike(p, RogueSummon.last);
             return 1;
         }));
+        root.then(Commands.literal("hound").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            return com.groid.cinematics.lore.helvar.army.Hounds.spawn(p.serverLevel(), p, 7, 10, 20L * 90, false, true) != null ? 1 : 0;
+        }));
+        var fetching = Commands.literal("fetching");
+        fetching.then(Commands.literal("start").executes(c -> com.groid.cinematics.lore.helvar.army.Fetching.start(c.getSource().getServer()) ? 1 : 0));
+        fetching.then(Commands.literal("end").executes(c -> {
+            com.groid.cinematics.lore.helvar.army.Fetching.end(c.getSource().getServer(), false);
+            return 1;
+        }));
+        fetching.then(Commands.literal("status").executes(c -> {
+            var d = com.groid.cinematics.lore.helvar.army.Fetching.data(c.getSource().getServer());
+            c.getSource().sendSuccess(() -> Component.literal("Fetching " + (d.active ? "ACTIVE" : "quiet") + ", " + d.kills + " hounds slain, began at tick " + d.startedAt), false);
+            return 1;
+        }));
+        root.then(fetching);
         root.then(Commands.literal("soulriderfar").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntFar(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("soulriderclose").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("soulrider").executes(c -> {

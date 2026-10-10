@@ -59,7 +59,7 @@ public final class SoulRiders {
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
     public static final int DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
     public static final double DEBT_HEARTS = 1.0;                       // hearts (2 health) per drink
-    public static final String LAST_POS = "GroidRiderAt", LAST_DIM = "GroidRiderDim", LOST = "GroidRiderLost", ELSEWHERE = "GroidRiderElsewhere", HEARD = "GroidRiderHeard";
+    public static final String LAST_POS = "GroidRiderAt", LAST_DIM = "GroidRiderDim", LOST = "GroidRiderLost", ELSEWHERE = "GroidRiderElsewhere", HEARD = "GroidRiderHeard", HOUNDED = "GroidRiderHounded";
     /** Keeps a rider's chunks loaded (and ticking) while it hunts, wherever it is. */
     private static final TicketType<ChunkPos> HUNT_TICKET = TicketType.create("groid_rider", Comparator.comparingLong(ChunkPos::toLong), 60);
     private static final UUID DEBT_ID = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1109");
@@ -191,6 +191,14 @@ public final class SoulRiders {
         data.putInt(ELSEWHERE, 0);
         double d = r.distanceTo(p);
         if (r instanceof com.groid.cinematics.geckolib.host.RiderBoss boss && d > 110) boss.soulRoad(p);
+        // and it sends its hounds ahead: two at a time, never more than three out for you, so that you are found before it is
+        if (d > 45 && CineConfig.RIDER_HOUNDS.get() && p.level() instanceof ServerLevel pl2 && pl2.getGameTime() >= data.getLong(HOUNDED)
+                && pl2.getDifficulty() != Difficulty.PEACEFUL && (pl2.dimension() == Level.OVERWORLD || pl2.dimension() == Level.NETHER)) {
+            String me = p.getStringUUID();
+            int out = pl2.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(160), m -> m.isAlive() && me.equals(m.getPersistentData().getString(Hounds.FOR)) && !m.getPersistentData().getBoolean(Hounds.EVENT)).size();
+            data.putLong(HOUNDED, pl2.getGameTime() + 20L * 40);
+            for (int i = 0; i < 2 && out + i < 3; i++) Hounds.spawn(pl2, p, 38, 54, 20L * CineConfig.RIDER_HOUND_SECONDS.get(), false, true);
+        }
         // far off, you hear it: a neigh or a toll from its side, every so often
         if (d > 60 && p.level() instanceof ServerLevel pl && pl.getGameTime() - data.getLong(HEARD) > 20 * 14) {
             data.putLong(HEARD, pl.getGameTime());

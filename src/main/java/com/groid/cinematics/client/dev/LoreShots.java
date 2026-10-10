@@ -239,6 +239,41 @@ final class LoreShots {
     }
 
     /** The Entered: enter ourselves geared, the clone hunts us (rise, standing, fighting), is cut down, and the name is struck out. */
+    /** Autoshot {@code hound}: the Soul Hound close up (front, side, 3/4, mid-pounce), then the Fetching: the dark falling and the pack running. */
+    static void houndPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(30);
+        cmd("summon groidcinematics:soul_hound 0.5 -60 8.5 {NoAI:1b,Rotation:[0f,0f]}");
+        AutoShot.wait(30);
+        shot("hound_1_front.png", "tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes", 0);
+        cmd("tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes");
+        AutoShot.wait(15);
+        shot("hound_2_side.png", null, 0);
+        cmd("tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes");
+        AutoShot.wait(15);
+        shot("hound_3_quarter.png", null, 0);
+        cmd("tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes");
+        AutoShot.wait(15);
+        shot("hound_4_back.png", null, 0);
+        cmd("kill @e[type=groidcinematics:soul_hound]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("groidlore hound");
+        for (int i = 0; i < 6; i++) {
+            AutoShot.wait(7);
+            shot("hound_run_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes", 0);
+        }
+        cmd("kill @e[type=groidcinematics:soul_hound]", "time set midnight", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(30);
+        cmd("groidlore fetching start");
+        AutoShot.wait(220);
+        shot("hound_5_dark.png", null, 0);
+        AutoShot.wait(100);
+        shot("hound_6_pack.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes", 0);
+        cmd("groidlore fetching end");
+    }
+
     static void clonePlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",

@@ -495,6 +495,8 @@ BARKS = {
         'c_rise1': ('Rise.', 'menace'),
         'c_rise2': ('Another page for the ledger. Go and collect it.', 'grave'),
         'c_rise3': ('You carry my pages. Let them be read to you.', 'menace'),
+        # the Fetching (a night of soul hounds): said once as the dark falls
+        'c_fetch1': ('Fetch me their souls.', 'menace'),
     },
     'scylla': {
         'b_hurt1': ('The sea remembers every wound.', 's_sorrow'),
