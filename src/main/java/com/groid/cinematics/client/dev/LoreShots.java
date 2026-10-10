@@ -522,6 +522,35 @@ final class LoreShots {
         cmd("groidlore fetching end");
     }
 
+    /** A Soul Rider and then its knight, fought by a player who cannot die: shots every few seconds to see the new moves (absorption is given and should be burned off). */
+    static void riderFightPlan() {
+        AutoShot.wait(100);
+        String heal = "effect give @s minecraft:instant_health 1 4 true";
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("effect give @s minecraft:absorption 100000 4 true", "groidlore soulriderclose");
+        String face = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
+        for (int i = 0; i < 16; i++) {
+            cmd(face, heal);
+            AutoShot.wait(40);
+            cmd(heal, "effect give @s minecraft:absorption 100000 4 true");
+            AutoShot.wait(20);
+            shot("riderfight_" + i + ".png", null, 0);
+        }
+        cmd("kill @e[type=groidcinematics:soul_rider]", "tp @s 0.5 -60 0.5 0 5", heal);
+        AutoShot.wait(20);
+        cmd("groidlore soulknight");
+        String kface = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider_knight,limit=1] eyes";
+        for (int i = 0; i < 16; i++) {
+            cmd(kface, heal);
+            AutoShot.wait(40);
+            cmd(heal, "effect give @s minecraft:absorption 100000 4 true");
+            AutoShot.wait(20);
+            shot("knightfight_" + i + ".png", null, 0);
+        }
+    }
+
     static void clonePlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",

@@ -852,6 +852,16 @@ public final class WispMind {
         hears("lost stuck", "Lost? Ask me 'where am I'. I only sound smug when I know.", "Stuck? Ask me about a village, or your bed. I'm good with directions. Sort of.");
         hears("bored boring", "Bored? Ask me for a joke. I have jokes. Allegedly funny ones.", "Bored? Wanna hear a fun fact? I'm mostly glow.");
         hears("sleep tired bed night", "Sleep sounds good. I'll keep watch. Hovering.", "Beds are brilliant. I never get one.");
+        hears("rider horse horseman knight", "The Rider? Keep moving. Never stand still, and don't run in a straight line.", "If it points a glaive at you, that's a brand. Break its guard.", "Soul Rider: hit it from the side. The front is armour and spite.");
+        hears("absorption gapple gapples golden", "Golden hearts don't last near the Rider. He burns them off.", "Gapples? Fine, but not near him. He takes the gold right back.");
+        hears("totem totems", "Keep a totem in your off hand. He drinks souls, not totems. ...I think.", "A totem? Smart. Pop it, and run.");
+        hears("armor armour netherite", "Armour doesn't stop what he does. He takes health, not hits.", "Nice kit. It won't help against a soul-drinker, but it looks nice.");
+        hears("died dead dying death", "Ouch. Ask me where your things are. I'll point.", "I saw. I was hovering. Supportively.");
+        hears("lava", "Lava! Don't. Please. I can't carry anything out.", "Obsidian is a friend. Lava is not.");
+        hears("villager villagers trade trading", "Villagers hum at me. I hum back. Quietly.", "Trading? Keep them safe. His host loves a village.");
+        hears("raid raiders pillager pillagers", "A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.");
+        hears("wither warden dragon", "Big, loud, and lethal. I'll hover at the back, glowing in encouragement.");
+        hears("enchant enchanting enchanted", "Ooh. Enchanted. I'd sparkle too if I knew how.");
     }
 
     /** It is out and has heard something that was not said to it: now and then, it chips in. */
@@ -863,7 +873,7 @@ public final class WispMind {
         if (w == null || w.busy() || w.brief() || !w.idleQuiet() || w.leaving() || w.tickCount < Wisp.RISE + 20) return;
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         long now = level.getGameTime();
-        if (now - m.overheardAt < 20 * 45 || now - m.at < 20 * 10) return;
+        if (now - m.overheardAt < 20 * 25 || now - m.at < 20 * 8) return;
         List<String> toks = WispTalk.tokens(text);
         if (toks.isEmpty() || toks.size() > 14) return;
         for (Overheard o : OVERHEARD)
@@ -876,6 +886,12 @@ public final class WispMind {
                     }
                     return;
                 }
+        // a question nobody answered: it offers (rarely), so they learn it can
+        if (text.contains("?") && level.random.nextInt(5) == 0) {
+            m.overheardAt = now;
+            w.tell(any(level.random, new String[]{"If that was for me, say 'wisp' first and I'll answer properly.", "I heard a question. I only answer when you say 'wisp'. Manners.", "Was that a question? Ask me. I know things. Some of them."}), false);
+            w.stay(20 * 15);
+        }
     }
 
     private static Entity lookedAt(ServerPlayer p, double range) {

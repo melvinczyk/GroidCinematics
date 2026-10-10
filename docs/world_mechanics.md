@@ -486,6 +486,29 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groidlore wispread`,
   `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
 
+### 7k. A deadlier Soul Rider, and a Wisp that does more on its own (Oct 2026, `claude/wisp-soul-rider-improvements`)
+
+For players with ~400 armour, 100 health and no fear of anything. Everything the Rider (mounted) and the knight land is now **soul-tearing**
+(`RiderBoss#rend` -> `SoulBlows#tear`): a share of the victim's *maximum* health as true damage (armour, Resistance, enchants do not turn it), **after all absorption
+(hearts and the effect) has been destroyed**. Within 48 blocks of a rider absorption cannot be held at all (`RiderBoss#burnAbsorption`, every 4 ticks). The drink
+(channel) is true damage too and strips absorption on every sip.
+
+* **Toughness.** Rider 1500 HP, knight 2000 (were 420 / 520). **No blow takes more than 4% of a rider's health** (`RiderBoss.HIT_CAP`). Poise/interrupt thresholds scaled up;
+  cooldowns shorter (frenzied below 50%). A fourth roar for the mount at 12% (shades + 20 lances), a **last stand** for the knight at 20% (roar, cooldowns x0.5).
+* **Shared workings** (`RiderBoss`): **rain** (`soulRain`: 11-20 lances over ~4 s, the first on you and the second where you are running), **well** (`well`: a ring that drags
+  everything in for ~2.5 s then bursts, 25% max health; be airborne when it bursts), **brand** (`brand`: 6 s, quickening heartbeat, detonates for 34% max health unless the
+  rider is **staggered** first; the player is told).
+* **Rider only:** the **circling** (gallops a ring of 11-16 round you for 3.6 s, soul fire in its wake, a lance marked on you every second, then breaks in as a charge),
+  the **hollow** (stamp: a well on you, and one where you are going when frenzied), the **dirge** (rears, rain), the charge **doubles back** when frenzied.
+* **Knight only:** the **gravefall** (crouches, leaps, lands on the ring drawn on you; airborne dodges it), the **shade step** (vanishes, invulnerable, a mark opens behind
+  you, he cuts from it 0.3 s after emerging), the **backhand** (after the overhead, if you ran in to the opening, the flail comes back across), the **maw** (well at your feet), brand, and rain
+  when enraged.
+* **Numbers** are fractions of max health: trample 22%, reap 20%, lunge 18%, kick 6%, lances 7-12%, whirl 22%, overhead 26%, hook 8%, riposte 16%, gravefall 25%, shade cut 24%.
+* **Animations** (`tools/host_mobs/anims_rider.py` / `anims_knight.py`, built by `build2.py soul_rider soul_rider_knight`): rider `brand`, `stomp`; knight `leap`, `shade`.
+* **Wisp.** New kinds `BRAND`, `WELL`, `ABSORB`, `RIDERDOWN` (all urgent/critical); it keeps a hunting rider glowing within 48 blocks; `WispReactions` (new) remarks on a new dimension,
+  rare crafts, a tool breaking, a totem popping, level milestones, a tame, a boss or the knight falling, soul debt, nearly-broken gear, a full pack, an empty stomach; it overhears
+  more topics (rider, gapples, totems, armour, lava, villagers, raids...) every 25 s, and offers help after an unanswered question. Test: `-Pautoshot=riderfight`.
+
 ## 8. Testing
 
 ```

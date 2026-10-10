@@ -58,6 +58,10 @@ public final class AutoShot {
             world = "host_test";
             flat = true;
         }
+        if (MODE.equals("riderfight")) {
+            world = "rider_test";
+            flat = true;
+        }
         if (MODE.equals("clone")) {
             world = "clone_test";
             flat = true;
@@ -247,6 +251,15 @@ public final class AutoShot {
         }
         if (MODE.equals("envoy")) {
             LoreShots.envoyPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("riderfight")) {
+            LoreShots.riderFightPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
