@@ -143,10 +143,22 @@ public final class Brand {
         e.getEntity().removeEffect(EFFECT.get());
     }
 
+    /** A hundred blocks from what holds it (or in another dimension, or it is gone): you got away, and what it kept is given back at once. */
+    private static final double REACH = 100;
+
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 100 != 11) return;
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 20 != 11) return;
+        var max = p.getAttribute(Attributes.MAX_HEALTH);
+        if (max == null) return;
         CompoundTag all = p.getPersistentData().getCompound(DATA);
+        // only ever our own modifiers are touched, and one with no record behind it (a lost record, an old save) is taken off: nothing stays on a player for good
+        for (AttributeModifier m : new ArrayList<>(max.getModifiers())) {
+            if (!NAME.equals(m.getName())) continue;
+            boolean held = false;
+            for (String src : all.getAllKeys()) if (uuid(src).equals(m.getId())) { held = true; break; }
+            if (!held) max.removeModifier(m.getId());
+        }
         if (all.isEmpty()) {
             if (p.hasEffect(EFFECT.get())) refresh(p, all);
             return;
@@ -155,13 +167,15 @@ public final class Brand {
         for (String src : new ArrayList<>(all.getAllKeys())) {
             Entity holder = p.serverLevel().getEntity(UUID.fromString(src));
             CompoundTag c = all.getCompound(src);
-            if (holder != null && holder.isAlive()) {
+            boolean near = holder != null && holder.isAlive() && holder.distanceToSqr(p) < REACH * REACH;
+            if (near) {
                 c.putLong("seen", now);
-            } else if (holder != null || now - c.getLong("seen") > 20 * 60 * 15) {      // gone from the world, or out of sight for a quarter hour
+            } else {      // it fell, or you are away from it
                 release(p, src, p.getPersistentData().getCompound(DATA));
+                p.displayClientMessage(Component.literal("What it took of you returns.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
                 continue;
             }
-            if (p.getAttribute(Attributes.MAX_HEALTH).getModifier(uuid(src)) == null) apply(p, src, c.getFloat("lost"));      // survives a reload of attributes
+            if (max.getModifier(uuid(src)) == null) apply(p, src, c.getFloat("lost"));      // survives a reload of attributes
         }
         refresh(p, p.getPersistentData().getCompound(DATA));
     }

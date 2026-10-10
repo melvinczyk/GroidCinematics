@@ -297,8 +297,8 @@ VOICES = {
     'scylla': dict(engine='clone', lufs=-12.5, tail=0.02, ceiling=0.5, pitch=-0.5, sub=0.08, drive=1.2, room=(3.2, 0.3), air=0.05),
     # Modal, cost first (2026-10-09): one container (L4), three takes a line
     'helvar': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
-    # the Villain opening's lines (v_*): the same cloned voice, much deeper, an octave under it, a vast cold hall, the legion behind it
-    'helvar:v_': dict(pitch=-3.5, sub=0.32, drive=1.5, room=(3.2, 0.24), doubles=((-6, 0.2, 0.014), (-10, 0.14, 0.028))),
+    # the Villain opening's lines (v_*): the cloned voice raw, as the clone made it, only trimmed and brought to level (the user, 2026-10-09: no distortion)
+    'helvar:v_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
@@ -464,12 +464,8 @@ BARKS = {
         'c_start1': ('A candle relit. Someone is feeling brave.', 'h_scorn'),
         'c_start2': ('You kindle what I put out. Noted.', 'h_scorn'),
         'c_start3': ('Light it, then. I will write down how long it lasts.', 'menace'),
-        'c_start4': ('Ah. A visitor to the factory.', 'h_dry'),
-        'c_start5': ('Careful. That flame is not yours.', 'menace'),
-        'c_start6': ('Ignis is listening. Do be quiet.', 'grave'),
         'c_mid1': ('How long can you hold a flame?', 'h_scorn'),
         'c_mid2': ('Keep count. I am.', 'menace'),
-        'c_mid3': ('They do not tire. You do.', 'menace'),
         'c_mid4': ('Four candles, no more. Remember that.', 'grave'),
         'c_mid5': ('The factory runs without you.', 'h_dry'),
         'c_mid6': ('Another wave. Another page.', 'h_dry'),
@@ -480,7 +476,6 @@ BARKS = {
         'c_win5': ('Do not mistake a quiet night for a won one.', 'grave'),
         'c_win6': ('Enjoy the warmth. It is on loan.', 'h_scorn'),
         'c_fail1': ('Cold. As it should be.', 'h_scorn'),
-        'c_fail2': ('Entered. Every one of you.', 'menace'),
         'c_fail3': ('A cold candle is a warm king. Thank you.', 'h_scorn'),
         'c_fail4': ('The candle was always mine.', 'menace'),
         'c_fail5': ('You tried. It is noted, and filed.', 'h_dry'),
@@ -489,7 +484,6 @@ BARKS = {
         'c_respect2': ('Your name is not in my ledger. Yet. I have left a line.', 'grave'),
         'c_respect3': ('Interesting. The overseers would have been entered for less.', 'h_dry'),
         'c_scorn1': ('Again? The candle does not want you.', 'h_scorn'),
-        'c_scorn2': ('Persistence. A fine quality in the kept.', 'h_scorn'),
         'c_scorn3': ('I could set a place for you.', 'menace'),
         'c_laugh1': ('Hm. Amusing.', 'h_dry'),
         'c_laugh2': ('How very amusing.', 'h_scorn'),

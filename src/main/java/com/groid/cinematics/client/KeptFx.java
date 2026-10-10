@@ -68,10 +68,12 @@ public final class KeptFx {
 
     private static final class Rise {
         final Vec3 pos;
+        final float scale;
         int age;
 
-        Rise(Vec3 pos) {
+        Rise(Vec3 pos, float scale) {
             this.pos = pos;
+            this.scale = scale;
         }
     }
 
@@ -101,9 +103,9 @@ public final class KeptFx {
     }
 
     /** A rogue soul rises at {@code pos}. */
-    public static void rise(Vec3 pos) {
+    public static void rise(Vec3 pos, float scale) {
         if (ClientScenes.running()) return;
-        RISES.add(new Rise(pos));
+        RISES.add(new Rise(pos, scale));
         CineSound.at("minecraft:entity.warden.sonic_charge", pos, 3F, 0.5F);
         CineSound.at("minecraft:entity.wither.ambient", pos, 3F, 0.4F);
     }
@@ -140,21 +142,21 @@ public final class KeptFx {
         for (Rise r : RISES) {
             float t = r.age + pt;
             float seal = t < 150 ? HelvarFx.ramp(t, 0, 40) : Mth.clamp((RISE_LIFE - t) / 30F, 0, 1);
-            HelvarFx.sigil(pose, buffers, cam, r.pos, new Vec3(0, 0, 1), 3.8, seal, t);
+            HelvarFx.sigil(pose, buffers, cam, r.pos, new Vec3(0, 0, 1), 3.8 * r.scale, seal, t);
             // the pillar: soul-light climbing out of the seal, high and then gone
-            float tall = 15F * HelvarFx.smooth(HelvarFx.ramp(t, 30, 62)) * (1 - HelvarFx.smooth(HelvarFx.ramp(t, 122, 150)));
+            float tall = 15F * r.scale * HelvarFx.smooth(HelvarFx.ramp(t, 30, 62)) * (1 - HelvarFx.smooth(HelvarFx.ramp(t, 122, 150)));
             for (int i = 0; i < 26 && tall > 0.1F; i++) {
-                float h = tall * i / 26F, a = 0.55F * (1 - i / 26F * 0.7F), rad = 0.6F + (float) Math.sin(t * 0.2F + i) * 0.1F;
+                float h = tall * i / 26F, a = 0.55F * (1 - i / 26F * 0.7F), rad = (0.6F + (float) Math.sin(t * 0.2F + i) * 0.1F) * r.scale;
                 HelvarFx.light(pose, buffers, cam, r.pos.add(Math.sin(t * 0.25 + i * 0.7) * 0.45, h, Math.cos(t * 0.25 + i * 0.7) * 0.45), rad * 1.5F,
                         Draw.argb(a, 0.2F, 0.8F, 1F), HelvarFx.GLOW, t * 0.06F + i);
             }
             // Helvar's chains: out of the ring, drawn tight on what is coming up
             float pull = HelvarFx.ramp(t, 34, 60) * (1 - HelvarFx.ramp(t, 118, 132));
             if (pull > 0.01F) {
-                Vec3 centre = r.pos.add(0, 0.5 + 2.2 * HelvarFx.smooth(HelvarFx.ramp(t, 42, 118)), 0);
+                Vec3 centre = r.pos.add(0, (0.5 + 2.2 * HelvarFx.smooth(HelvarFx.ramp(t, 42, 118))) * r.scale, 0);
                 for (int i = 0; i < 6; i++) {
                     double ang = i * Math.PI / 3 + 0.3;
-                    Vec3 ground = r.pos.add(Math.cos(ang) * 3.6, 0.15, Math.sin(ang) * 3.6);
+                    Vec3 ground = r.pos.add(Math.cos(ang) * 3.6 * r.scale, 0.15, Math.sin(ang) * 3.6 * r.scale);
                     HelvarFx.chain(pose, buffers, cam, ground, centre, Draw.argb(0.8F * pull, 0.3F, 0.85F, 1F), t + i * 3);
                 }
             }
@@ -162,7 +164,7 @@ public final class KeptFx {
             if (t > 133 && t < 176) {
                 float k = (t - 133) / 43F;
                 var g = buffers.getBuffer(com.groid.cinematics.client.fx.CineRenderTypes.glow());
-                Draw.ring(g, pose, cam, r.pos.add(0, 0.12, 0), k * 14F, k * 14F + 0.9F + k * 0.8F, 48, Draw.argb(0.8F * (1 - k), 0.5F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.6F, 1F));
+                Draw.ring(g, pose, cam, r.pos.add(0, 0.12, 0), k * 14F * r.scale, k * 14F * r.scale + 0.9F + k * 0.8F, 48, Draw.argb(0.8F * (1 - k), 0.5F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.6F, 1F));
             }
             buffers.endBatch();
         }

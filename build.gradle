@@ -102,6 +102,26 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
+// The project lives in a synced folder, whose client drops numbered conflict copies ("assets/groidcinematics 2") into build/. A resource namespace with
+// a space in it crashes the game while it loads ("Non [a-z0-9_.-] character in namespace"), and the jar would carry it, so they are removed before the
+// game runs, after resources are copied, and before the jar is made.
+def dropConflictCopies = {
+    // every "name 2", "name 3.ext" in the build output (nothing in src is named so): the copies the sync client made
+    def copy = ~/.* \d+(\.[^ ]*)?/
+    def sweep
+    sweep = { File dir ->
+        dir.listFiles()?.each { f ->
+            if (f.name ==~ copy) f.isDirectory() ? f.deleteDir() : f.delete()
+            else if (f.isDirectory()) sweep(f)
+        }
+    }
+    ['classes', 'resources', 'tmp', 'libs'].each { sub -> def d = file("${buildDir}/${sub}"); if (d.isDirectory()) sweep(d) }
+    buildDir.listFiles()?.findAll { it.name ==~ copy }?.each { it.isDirectory() ? it.deleteDir() : it.delete() }
+}
+tasks.named('processResources').configure { doLast(dropConflictCopies) }
+tasks.named('classes').configure { doLast(dropConflictCopies) }
+tasks.matching { it.name == 'runClient' || it.name == 'runServer' || it.name == 'runData' || it.name == 'jar' || it.name == 'reobfJar' }.configureEach { doFirst(dropConflictCopies) }
+
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([

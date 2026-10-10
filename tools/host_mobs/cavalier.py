@@ -6,11 +6,11 @@ bones prefixed rider_, sitting the saddle with its sword. Front is -Z; the saddl
 from derive import Derived
 
 
-def build():
-    d = Derived('kept_cavalier', 'skeleton_horse', 'soul').soft()
+def build(ident='kept_cavalier'):
+    d = Derived(ident, 'skeleton_horse', 'soul').soft()
     d.remove('left_hind_baby_leg', 'right_hind_baby_leg', 'left_front_baby_leg', 'right_front_baby_leg', 'left_saddle_mouth',
              'right_saddle_mouth', 'left_saddle_line', 'right_saddle_line', 'head_saddle', 'mouth_saddle_wrap', 'saddle')
-    rider = Derived('kept_cavalier', 'soul_knight').soft()
+    rider = Derived(ident, 'soul_knight').soft()
     rider.eyes()
     rider.cage()
     d.merge(rider, 'rider_', (0, 4.2, -2.5), 'body')
@@ -39,4 +39,11 @@ def build():
         p = d.bones[leg]['pivot']
         d.cube(leg, [p[0] - 1, 0, p[2] - 3.2], [0, 6, 5], 'flame')
         d.cube(leg, [p[0] - 2.2, 2.6, p[2] - 2.3], [4.4, 1.2, 4.4], 'iron_trim')
+    # one skeleton: the head, legs and tail hang from the body so a rear or a gallop pitch carries the whole horse (and the rider)
+    # about the hind hip, instead of leaving the forelegs and head standing where they were
+    for b in d.geo['bones']:
+        if b['name'] in ('head_parts', 'left_hind_leg', 'right_hind_leg', 'left_front_leg', 'right_front_leg'):
+            b['parent'] = 'body'
+        elif b['name'] == 'body':
+            b['pivot'] = [0, 10, 7]
     return d

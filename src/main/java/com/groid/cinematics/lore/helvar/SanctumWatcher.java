@@ -41,6 +41,8 @@ public final class SanctumWatcher {
         }
     }
 
+    /** He does not comment on every candle: one lit, won or lost in this many is answered (the win/fail tallies still count every one). */
+    private static final int SPEAK_ONE_IN = 5;
     private static final Map<String, Watch> WATCHED = new HashMap<>();
 
     private SanctumWatcher() {}
@@ -92,14 +94,14 @@ public final class SanctumWatcher {
             if (who != null && (who.level() != level || who.distanceToSqr(w.pos.getX(), w.pos.getY(), w.pos.getZ()) > 48 * 48)) who = null;
 
             if (!w.lit && lit) {
-                HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.START);
+                if (level.random.nextInt(SPEAK_ONE_IN) == 0) HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.START);
                 w.nextMid = now + 20 * (25 + level.random.nextInt(20));
             } else if (!w.completed && done) {
                 if (who != null) who.getPersistentData().putInt(HelvarVoice.WINS, who.getPersistentData().getInt(HelvarVoice.WINS) + 1);
-                HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.WIN);
+                if (level.random.nextInt(SPEAK_ONE_IN) == 0) HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.WIN);
             } else if (w.lit && !lit && !w.completed && !done || !w.broken && broken) {
                 if (who != null) who.getPersistentData().putInt(HelvarVoice.FAILS, who.getPersistentData().getInt(HelvarVoice.FAILS) + 1);
-                HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.FAIL);
+                if (level.random.nextInt(SPEAK_ONE_IN) == 0) HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.FAIL);
             } else if (lit && !done && now >= w.nextMid) {
                 HelvarVoice.speak(level, w.pos, who, HelvarVoice.Kind.MID);
                 w.nextMid = now + 20 * (30 + level.random.nextInt(30));

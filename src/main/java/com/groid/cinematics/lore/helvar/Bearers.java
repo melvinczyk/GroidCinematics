@@ -76,6 +76,7 @@ public final class Bearers {
         if (t != MobSpawnType.NATURAL && t != MobSpawnType.CHUNK_GENERATION && t != MobSpawnType.STRUCTURE) return;
         Mob m = e.getEntity();
         if (!CineConfig.ENABLED.get() || e.getLevel().getDifficulty() == Difficulty.PEACEFUL || !HOSTS.contains(id(m))) return;
+        if (m.level().dimension() != Level.OVERWORLD && m.level().dimension() != Level.NETHER) return;          // the Overworld and the Nether only
         double chance = CineConfig.BANNER_CHANCE.get() * (m.level().dimension() == Level.NETHER ? 2 : 1);
         if (chance <= 0 || m.getRandom().nextDouble() >= chance) return;
         raise(m);
@@ -94,7 +95,7 @@ public final class Bearers {
         m.getPersistentData().putBoolean(TAG, true);
         join(m, amp);
         dress(m);
-        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 3.0 : 1.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 5.0 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? 0.9 : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? 0.18 : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, FOLLOW, Attributes.FOLLOW_RANGE, 40, AttributeModifier.Operation.ADDITION);
@@ -104,7 +105,9 @@ public final class Bearers {
         com.groid.cinematics.lore.helvar.army.SoulBlows.mark(m);
         m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, 0.05F);
         m.getPersistentData().putFloat("GroidBrandHp", amp > 0 ? 4F : 2F);
+        if (amp > 0) m.getPersistentData().putBoolean("GroidNoEscort", true);       // an envoy raises its echoes in its reckonings (Elite), not on a timer
         BEARERS.add(m);
+        Elite.track(m, amp);
     }
 
     private static void boost(Mob m, UUID id, net.minecraft.world.entity.ai.attributes.Attribute a, double amount, AttributeModifier.Operation op) {
@@ -158,6 +161,7 @@ public final class Bearers {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Mob m)) return;
         if (isBearer(m)) {
             BEARERS.add(m);
+            Elite.track(m, m.getPersistentData().getBoolean(RogueSummon.TAG) ? 1 : 0);
             if (m.getTeam() == null) join(m, m.getPersistentData().getBoolean(RogueSummon.TAG) ? 1 : 0);
         }
         if (m.getPersistentData().contains(KEPT_UNTIL)) KEPT_SET.add(m);

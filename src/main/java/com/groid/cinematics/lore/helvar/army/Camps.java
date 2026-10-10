@@ -1,5 +1,6 @@
 package com.groid.cinematics.lore.helvar.army;
 
+import com.groid.cinematics.geckolib.host.Telegraphs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -42,14 +43,14 @@ import java.util.UUID;
  */
 public final class Camps {
     private static final String NAME = "groid_helvar_camps";
-    public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 3, MAX_STRENGTH = 4, SPACING = 200;
+    public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 6, MAX_STRENGTH = 4, SPACING = 200;
     private static final int PATROL_EVERY = 20 * 40, RALLY_EVERY = 20 * 50, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;
         public ResourceKey<Level> dim;
         public BlockPos pos;
-        public long nextPatrol, plantedAt, nextMuster, nextRally, nextDrums, alarmAt;
+        public long nextPatrol, plantedAt, nextMuster, nextRally, nextDrums, alarmAt, nextVolley, nextLink;
         public int patrols, strength = 1, grace = 100;
         public double warpR = 6;                                   // how far the ground has turned (blocks); grows toward {@link #warpMax}
         public long warpSaved;
@@ -221,6 +222,8 @@ public final class Camps {
         if (!level.getFluidState(at.below()).isEmpty() || Math.abs(at.getY() - k.pos.getY()) > 6) at = k.pos.offset(i - n / 2, 0, 3);
         Mob b = Units.unit(level, "banner", at, k.standard);
         if (b == null) return;
+        Units.scale(b, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 0.6 * k.strength);          // a banner is held, not a post
+        b.setHealth(b.getMaxHealth());
         b.getPersistentData().putString("GroidCamp", k.standard.toString());
         b.setYRot((float) Math.toDegrees(Math.atan2(-(k.pos.getX() - at.getX()), k.pos.getZ() - at.getZ())) + 180F);
         level.addFreshEntity(b);
@@ -268,6 +271,13 @@ public final class Camps {
             k.banners.remove(banner.getUUID());
             data(level).setDirty();
             int left = livingBanners(level, k);
+            // backlash: the soul in its brazier spills (stay out of it) and the warp sends a rank for whoever broke it
+            Telegraphs.fire(level, null, banner.position(), 4.5, 20 * 7);
+            Player culprit = level.getNearestPlayer(banner, 60);
+            if (culprit != null && !culprit.isCreative() && !culprit.isSpectator() && left > 0) {
+                k.nextRally = level.getGameTime() + 20 * 20;
+                rally(level, k, culprit, 4 + k.strength * 2);
+            }
             for (ServerPlayer p : level.players()) {
                 if (p.distanceToSqr(banner) > 96 * 96) continue;
                 if (left == 0) title(p, "THE STANDARD IS OPEN", "Its banners are down");
@@ -327,6 +337,7 @@ public final class Camps {
             // while a banner stands its garrison is hard to hurt (one more reason to tear them down)
             if (livingBanners(level, k) > 0)
                 for (Mob m : garrison) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 50, 0, true, false));
+            duties(level, k, p, now);
             // the drums, heard across the country: you know where it is before you see it
             if (now >= k.nextDrums) {
                 k.nextDrums = now + 20 * 14;
@@ -356,6 +367,26 @@ public final class Camps {
         }
     }
 
+    /**
+     * What a banner does. Each is bound to the Standard by a stream of souls (the ward you can see), and while someone stands within its reach it
+     * marks the ground under them for a volley of soul arrows, more and faster as the camp grows: no one tears down a banner at their leisure.
+     */
+    private static void duties(ServerLevel level, Camp k, Player p, long now) {
+        Entity standard = level.getEntity(k.standard);
+        if (standard == null) return;
+        Mob nearest = null;
+        for (UUID u : k.banners) {
+            if (!(level.getEntity(u) instanceof Mob b) || !b.isAlive()) continue;
+            if (now >= k.nextLink) SoulFx.stream(level, b, standard, 90);
+            if (b.distanceToSqr(p) < 34 * 34 && b.hasLineOfSight(p) && (nearest == null || b.distanceToSqr(p) < nearest.distanceToSqr(p))) nearest = b;
+        }
+        if (now >= k.nextLink) k.nextLink = now + 20 * 4;
+        if (nearest != null && now >= k.nextVolley && !p.isCreative() && !p.isSpectator()) {
+            k.nextVolley = now + 20 * (13 - 2 * k.strength);
+            Telegraphs.volley(level, nearest, p, 2 + k.strength, 4F + k.strength);
+        }
+    }
+
     /** A thin column of soul-fire over the camp, seen from as far as the world is loaded: you find it by looking for the light. */
     private static void beacon(ServerLevel level, Camp k) {
         for (ServerPlayer o : level.players()) {
@@ -367,16 +398,42 @@ public final class Camps {
 
     /** A patrol marches out of the warped ground: Legionaries, Archers and Zombies in numbers, drummers to beat for them, and the larger things as the camp grows. */
     private static void patrol(ServerLevel level, Camp k, Player target) {
+        raise(level, k, kinds(level, k), target);
+        level.playSound(null, k.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2F, 0.5F);
+        HostSfx.horn(level, k.pos.getX(), k.pos.getZ(), HostDirector.HEAR);
+        if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
+    }
+
+    private static List<String> kinds(ServerLevel level, Camp k) {
         List<String> kinds = new ArrayList<>();
         for (int i = 0; i < 2 + k.strength; i++) { kinds.add("legionary"); kinds.add("legionary"); kinds.add("archer"); kinds.add("zombie"); }
         if (k.patrols % 3 == 2) for (int i = 0; i < k.strength; i++) kinds.add("cav");
         if (k.strength >= 2) { kinds.add("binder"); kinds.add("drummer"); kinds.add(level.random.nextBoolean() ? "charred" : "mutant"); kinds.add("charred"); }
         if (k.strength >= 3) { kinds.add("charred"); kinds.add("revenant"); kinds.add("revenant"); kinds.add("drummer"); }
         if (k.strength >= 4) { kinds.add("mknight"); kinds.add("ossuary"); kinds.add("drummer"); kinds.add("revenant"); if (k.patrols % 2 == 0) kinds.add("beast"); }
-        raise(level, k, kinds, target);
-        level.playSound(null, k.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2F, 0.5F);
-        HostSfx.horn(level, k.pos.getX(), k.pos.getZ(), HostDirector.HEAR);
-        if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
+        return kinds;
+    }
+
+    /**
+     * Helvar's claim on the land, found by exploring ({@link Claims}): a Standard already planted at {@code at} with {@code strength}'s banners and
+     * a garrison standing in the warp, as if it had been there for days. Returns false if it could not be planted.
+     */
+    public static boolean claim(ServerLevel level, BlockPos at, int strength) {
+        Mob m = Units.unit(level, "standard", at, UUID.randomUUID());
+        if (m == null) return false;
+        m.getPersistentData().putString("GroidCamp", m.getUUID().toString());
+        level.addFreshEntity(m);
+        plantNow(level, m);
+        Camp k = campOf(level, m.getUUID());
+        if (k == null) { m.discard(); return false; }
+        int s = Math.max(1, Math.min(MAX_STRENGTH, strength));
+        k.strength = s;
+        k.plantedAt = level.getGameTime() - (long) (s - 1) * GROW;
+        k.warpR = 8 + 7 * s;
+        for (int i = k.banners.size(); i < banners(s); i++) raiseBanner(level, k, i, banners(s));
+        raise(level, k, kinds(level, k), null);
+        data(level).setDirty();
+        return true;
     }
 
     /** A fresh rank out of the warp: a mix of the camp's kinds, hardened as the camp is, already on the one who thinned the last. */
@@ -416,6 +473,7 @@ public final class Camps {
         d.camps.remove(k);
         d.setDirty();
         Warp.heal(level, k);
+        Claims.cleared(level, k.pos);
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 40), m -> k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")))) {
             if (m.getUUID().equals(k.standard)) continue;
             level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 14, 0.25, 0.4, 0.25, 0.07);

@@ -1,5 +1,6 @@
 package com.groid.cinematics.geckolib.host;
 
+import com.groid.cinematics.lore.helvar.army.HostSfx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -90,17 +91,17 @@ public class KeptCavalier extends KeptMob {
 
     @Override
     protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-        return SoundEvents.SKELETON_HORSE_AMBIENT;
+        return HostSfx.CAV_NEIGH;
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource s) {
-        return SoundEvents.SKELETON_HORSE_HURT;
+        return HostSfx.CAV_HURT;
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getDeathSound() {
-        return SoundEvents.SKELETON_HORSE_DEATH;
+        return HostSfx.CAV_DEATH;
     }
 
     @Override
@@ -131,7 +132,7 @@ public class KeptCavalier extends KeptMob {
                 chargeAt = -1;
                 chargeEnd = (int) now + CHARGE_RIDE;
                 trampled.clear();
-                sound(SoundEvents.SKELETON_HORSE_AMBIENT, 2.5F, 0.4F);
+                sound(HostSfx.CAV_NEIGH, 2.5F, 0.8F);
                 sound(SoundEvents.RAVAGER_ROAR, 1F, 1.4F);
             }
             return;
@@ -225,7 +226,7 @@ public class KeptCavalier extends KeptMob {
                 slashYaw = (float) Math.toDegrees(Math.atan2(-(t.getX() - getX()), t.getZ() - getZ()));
                 nextSlash = tickCount + 20 * 5 + random.nextInt(40);
                 play("rear", SLASH_WIND + 10);
-                sound(SoundEvents.SKELETON_HORSE_AMBIENT, 2.5F, 0.5F);
+                sound(HostSfx.CAV_NEIGH, 2.5F, 1F);
                 sound(SoundEvents.WITHER_SHOOT, 1.2F, 0.6F);
                 return;
             }
@@ -237,11 +238,16 @@ public class KeptCavalier extends KeptMob {
                 nextCharge = tickCount + 20 * 9 + random.nextInt(80);
                 entityData.set(CHARGING, true);
                 getNavigation().stop();
-                sound(SoundEvents.SKELETON_HORSE_AMBIENT, 2F, 0.6F);
+                sound(HostSfx.CAV_NEIGH, 2F, 1F);
                 return;
             }
             if (tickCount % 8 == 0) getNavigation().moveTo(t, d > 14 ? 1.5 : 1.25);
         }
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.95F + random.nextFloat() * 0.12F;
     }
 
     @Override

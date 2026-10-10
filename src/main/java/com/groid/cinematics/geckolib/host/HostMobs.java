@@ -33,6 +33,8 @@ public final class HostMobs {
     public static RegistryObject<EntityType<KeptCavalier>> CAVALIER;
     public static RegistryObject<EntityType<WarBanner>> BANNER;
     public static RegistryObject<EntityType<SoulTentacle>> TENTACLE;
+    public static RegistryObject<EntityType<SoulRider>> RIDER;
+    public static RegistryObject<EntityType<RiderKnight>> RIDER_KNIGHT;
 
     private HostMobs() {}
 
@@ -53,6 +55,8 @@ public final class HostMobs {
         CLERK = reg("soul_clerk", SoulClerk::new, 0.7F, 2.4F, SoulClerk::attributes, 1.05F, 0.5F);
         CAVALIER = reg("kept_cavalier", KeptCavalier::new, 1.4F, 3.0F, KeptCavalier::attributes, 1.0F, 1.1F);
         BANNER = reg("war_banner", WarBanner::new, 0.9F, 2.8F, WarBanner::attributes, 1.0F, 0.5F);
+        RIDER = reg("soul_rider", SoulRider::new, 2.4F, 5.7F, SoulRider::attributes, 1.25F, 2.5F);
+        RIDER_KNIGHT = reg("soul_rider_knight", RiderKnight::new, 1.5F, 4.3F, RiderKnight::attributes, 1.5F, 1.4F);
         TENTACLE = reg("soul_tentacle", SoulTentacle::new, 0.8F, 2.6F, SoulTentacle::attributes, 0.55F, 0.3F);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());

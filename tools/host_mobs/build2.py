@@ -34,6 +34,8 @@ MOBS = {                       # name: (geometry module.function, animation func
     'soul_clerk': ('kept.soul_clerk', 'clerk'),
     'kept_cavalier': ('cavalier.build', 'cavalier'),
     'war_banner': ('kept.war_banner', 'banner'),
+    'soul_rider': ('rider.mounted', 'soul_rider'),
+    'soul_rider_knight': ('rider.knight', 'rider_knight'),
 }
 
 

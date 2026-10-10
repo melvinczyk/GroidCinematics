@@ -96,11 +96,11 @@ public final class HelvarBeats {
 
         public Villain() {
             warn = 100;
-            warn2 = warn + len("v_warn1", 24) + 40;
-            warn3 = warn2 + len("v_warn2", 60) + 30;
+            warn2 = warn + len("v_warn1", 24) + 75;
+            warn3 = warn2 + len("v_warn2", 60) + 60;
             push = warn3 + len("v_warn3", 44) - 24;
             claim = push + 46;
-            claim2 = claim + len("v_claim1", 70) + 34;
+            claim2 = claim + len("v_claim1", 70) + 64;
             ledger = claim2 + len("v_claim2", 44) + 14;
             whip = ledger + 130;
             far = whip + 14;

@@ -130,6 +130,7 @@ public final class Abilities {
         CompoundTag t = m.getPersistentData();
         // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)
         if (!t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.lore.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);
+        if (e.getSource().getEntity() instanceof ServerPlayer hunter && !(m instanceof HostEntities.Ephemeral)) SoulRiders.heat(hunter, "standard".equals(t.getString(Units.KIND)) ? 12 : 1);
         if ("standard".equals(t.getString(Units.KIND))) {
             ServerPlayer by = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
             if (t.getBoolean("GroidStandard")) t.putInt("GroidStrength", Math.max(1, Camps.standardDied(level, m, by)));
