@@ -23,23 +23,38 @@ import java.util.UUID;
  * for the length of it: a player who is already on a team keeps their team's colour).
  */
 public final class WispGifts {
-    /** {@code cool}: seconds before it can be asked again; {@code ask}: what it says as it goes in; {@code done}: as it comes out. */
+    /** {@code cool}: seconds before it can be asked again; {@code ask}: what it says as it goes in; {@code done}: as it comes out (one of each, at random). */
     enum Gift {
-        GLOW(150, "Hold still. Don't mind me.", "There. All yours again."),
-        LANTERN(300, "Let me see for you.", "Better? That'll fade in a minute."),
-        MEND(360, "Stay still.", "Patched. Mostly."),
-        BREATHE(480, "Deep breath. Mine, this time.", "That's the last of my air."),
-        FEATHER(360, "Jump. I've got you.", "Whee. That's all I've got."),
-        SWIFT(300, "Run. I'll push.", "That's the push."),
-        CURE(600, "Hold still. This might tingle.", "Clean. Mostly. Don't make a habit of it.");
+        GLOW(150, new String[]{"Hold still. Don't mind me.", "Okay, going in. Don't mind the tingle.", "Here I come. Try not to sneeze.", "In I go. Say 'wisp, stop' to get me out."},
+                new String[]{"There. All yours again.", "Out I pop.", "And... out. Still shiny?", "That's all the glow I've got."}),
+        LANTERN(300, new String[]{"Let me see for you.", "Borrowing my eyes? Here.", "Lights on. Mine, not yours."},
+                new String[]{"Better? That'll fade in a minute.", "There. Cats would be jealous.", "See? Dark is just light that hasn't arrived yet."}),
+        MEND(360, new String[]{"Stay still.", "Hold on, patching.", "Easy. I've got you."},
+                new String[]{"Patched. Mostly.", "Good as... well, better.", "There. Try to keep it that way."}),
+        BREATHE(480, new String[]{"Deep breath. Mine, this time.", "Here. Gills, on the house.", "Breathe. I've got air. Somehow."},
+                new String[]{"That's the last of my air.", "Go on, you're a fish now. A temporary one.", "Gills deployed. Don't thank me, just surface."}),
+        FEATHER(360, new String[]{"Jump. I've got you.", "Light as a feather. Mostly a feather.", "Falling? Not on my watch."},
+                new String[]{"Whee. That's all I've got.", "Soft landings. Remember who did that.", "Down you go. Gently."}),
+        SWIFT(300, new String[]{"Run. I'll push.", "Go go go.", "Speed incoming."},
+                new String[]{"That's the push.", "Off you zoom.", "Fast. Fast fast fast."}),
+        CURE(600, new String[]{"Hold still. This might tingle.", "Ew. Out, nasty. Out.", "Cleaning you up. Brace."},
+                new String[]{"Clean. Mostly. Don't make a habit of it.", "All gone. You're welcome.", "There. Nothing left but you."});
 
         final int cool;
-        final String ask, done;
+        final String[] asks, dones;
 
-        Gift(int cool, String ask, String done) {
+        Gift(int cool, String[] asks, String[] dones) {
             this.cool = cool;
-            this.ask = ask;
-            this.done = done;
+            this.asks = asks;
+            this.dones = dones;
+        }
+
+        String ask(net.minecraft.util.RandomSource r) {
+            return asks[r.nextInt(asks.length)];
+        }
+
+        String done(net.minecraft.util.RandomSource r) {
+            return dones[r.nextInt(dones.length)];
         }
     }
 
@@ -67,15 +82,14 @@ public final class WispGifts {
         if (g == Gift.MEND && p.getHealth() >= p.getMaxHealth() - 1) return List.of("You look fine to me.");
         if (g == Gift.CURE && !p.hasEffect(MobEffects.POISON) && !p.hasEffect(MobEffects.WITHER)) return List.of("Nothing to cure. Not poisoned, not withering. Yet.");
         d.putLong(key, now + 20L * g.cool);
-        w.tell(g.ask, true);
+        WispBrain.acted(p, now);
+        w.tell(g.ask(w.getRandom()), true);
         if (g == Gift.GLOW) {
             glow(p, 600);
-            w.dive(600, () -> w.tell(g.done, true));
+            w.dive(600, 0.8, () -> w.tell(g.done(w.getRandom()), true));
         } else {
-            w.dive(30, () -> {
-                apply(p, g);
-                w.tell(g.done, true);
-            });
+            apply(p, g);                                                     // it works the moment it goes in: the rest is for show
+            w.dive(8, 0.8, () -> w.tell(g.done(w.getRandom()), true));
         }
         return null;
     }
@@ -94,6 +108,16 @@ public final class WispGifts {
             default -> {
             }
         }
+    }
+
+    static boolean glowing(ServerPlayer p) {
+        return GLOWING.containsKey(p.getUUID());
+    }
+
+    /** "Stop": the glow ends now, and the blue with it. */
+    static void stopGlow(ServerPlayer p) {
+        p.removeEffect(MobEffects.GLOWING);
+        if (GLOWING.remove(p.getUUID()) != null) unglow(p.getServer(), p.getScoreboardName());
     }
 
     static void glow(ServerPlayer p, int ticks) {

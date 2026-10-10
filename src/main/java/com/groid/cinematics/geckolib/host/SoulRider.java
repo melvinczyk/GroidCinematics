@@ -72,19 +72,19 @@ public class SoulRider extends RiderBoss {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return kept(1500, 20, 18, 0.34).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 12);
+        return kept(650, 20, 10, 0.34).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 5);
     }
 
     // ------------------------------------------------------------------ what it is
 
     @Override
     protected float shroud() {
-        return 0.15F;
+        return 0.3F;
     }
 
     @Override
     protected float poiseMax() {
-        return 170F;
+        return 120F;
     }
 
     @Override
@@ -94,7 +94,7 @@ public class SoulRider extends RiderBoss {
 
     @Override
     protected float interruptAt() {
-        return 150F;
+        return 90F;
     }
 
     @Override

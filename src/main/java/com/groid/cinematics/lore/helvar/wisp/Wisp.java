@@ -37,12 +37,15 @@ public final class Wisp extends PathfinderMob {
     /** The tick it pops into being (the light has gathered), and the tick it may begin to speak. */
     public static final int POP = 18, RISE = 24;
     /** Ticks of the farewell. */
-    public static final int LEAVE = 12;
+    public static final int LEAVE = 8;
+    /** A rushed wisp (it came to help, or was called back) gathers and may speak far sooner. */
+    private static final int POP_FAST = 4, RISE_FAST = 8;
     private static final EntityDataAccessor<Integer> LEAVING = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SAY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> INSIDE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> LISTEN = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
 
@@ -69,6 +72,8 @@ public final class Wisp extends PathfinderMob {
     private int gatherUntil, gatherLeft, searching;
     private boolean selfStarted;                  // it began gathering on its own: skips what the player dropped, and is quiet about it
     private int taskTicks, insideTicks;
+    private double diveSpeed = 0.35;
+    private int byeIn = -1;                       // ticks until it goes, once its farewell is up (server)
     private Runnable onExit;
     private float fade = 1F, fadeO = 1F;          // client: how much of it shows (it vanishes into its player)
     private long listenUntil;                     // tickCount until which it is listening (server)
@@ -94,12 +99,32 @@ public final class Wisp extends PathfinderMob {
         entityData.define(SAY_N, 0);
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
+        entityData.define(RUSH, false);
+    }
+
+    /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
+    public void rush() {
+        entityData.set(RUSH, true);
+    }
+
+    public boolean rushed() {
+        return entityData.get(RUSH);
+    }
+
+    /** The tick it pops into being, and the tick it may begin to speak. */
+    public int pop() {
+        return rushed() ? POP_FAST : POP;
+    }
+
+    public int rise() {
+        return rushed() ? RISE_FAST : RISE;
     }
 
     public void setOwner(Player p, int stayTicks) {
         owner = p.getUUID();
         lifeUntil = stayTicks + RISE;
         nextChat = RISE + 20 * 150;
+        byeIn = -1;
     }
 
     public UUID owner() {
@@ -111,6 +136,7 @@ public final class Wisp extends PathfinderMob {
         if (brief) ticks = Math.min(ticks, 20 * 6);
         lifeUntil = Math.max(lifeUntil, tickCount + ticks);
         bye = false;
+        byeIn = -1;
     }
 
     public void setBrief(boolean b) {
@@ -157,12 +183,37 @@ public final class Wisp extends PathfinderMob {
     /** Answers: what is in the bubble now is cut short and these (a few) are said next. */
     public void reply(java.util.List<String> said) {
         lines.clear();
-        if (say > 1) say = 1;
+        cutShort();
+        byeIn = -1;
         for (String l : said) if (lines.size() < 5) lines.addLast(l);
         listenUntil = tickCount + LISTEN_FOR;
         entityData.set(LISTEN, true);
         lifeUntil = Math.max(lifeUntil, tickCount + 20 * 40);
         bye = false;
+    }
+
+    /** What it was saying stops now and nothing holds the next line back: it answers at once. */
+    private void cutShort() {
+        if (say > 0 || !entityData.get(SAY).isEmpty()) entityData.set(SAY, "");
+        say = 0;
+        gap = 0;
+    }
+
+    /** Stops whatever it is doing: the errand, the gathering, being inside its player. What it carried is handed over. True if it was doing something. */
+    public boolean halt() {
+        boolean was = task != Task.NONE || gathering() || inside();
+        if (!haul.isEmpty() && level() instanceof ServerLevel sl && owner != null) {
+            Player p = sl.getPlayerByUUID(owner);
+            if (p != null) drop(p);
+        }
+        task = Task.NONE;
+        stops.clear();
+        cur = null;
+        gatherUntil = 0;
+        selfStarted = false;
+        onExit = null;
+        entityData.set(INSIDE, false);
+        return was;
     }
 
     /** How far from its player it will go for anything, and how fast it flies when it does (blocks a tick): it is a helper, not a courier. */
@@ -207,10 +258,17 @@ public final class Wisp extends PathfinderMob {
     public void dive(int ticks, Runnable onExit) {
         task = Task.DIVE;
         insideTicks = ticks;
+        diveSpeed = 0.35;
         this.onExit = onExit;
         taskTicks = 0;
         brief = false;
         stay(ticks + 20 * 20);
+    }
+
+    /** As {@link #dive}, but at once: it streaks into its player ({@code speed}: blocks a tick). */
+    public void dive(int ticks, double speed, Runnable onExit) {
+        dive(ticks, onExit);
+        diveSpeed = speed;
     }
 
     public boolean leaving() {
@@ -241,9 +299,9 @@ public final class Wisp extends PathfinderMob {
 
     /** 0..~1.15: how big it is drawn now: nothing until it pops, then up with a little overshoot; and back to nothing as it leaves. */
     public float size(float partial) {
-        float t = Math.max(0F, Math.min(1F, (tickCount + partial - POP) / 8F));
+        float t = Math.max(0F, Math.min(1F, (tickCount + partial - pop()) / 8F));
         float up = t < 1F ? 1F + 2.7F * (float) Math.pow(t - 1F, 3) + 1.7F * (float) Math.pow(t - 1F, 2) : 1F;
-        if (tickCount + partial < POP) up = 0F;
+        if (tickCount + partial < pop()) up = 0F;
         float away = leaving() ? Math.max(0F, (entityData.get(LEAVING) - partial) / LEAVE) : 1F;
         return Math.max(0F, up * away * (fadeO + (fade - fadeO) * partial));
     }
@@ -262,6 +320,7 @@ public final class Wisp extends PathfinderMob {
         if (first) lines.addFirst(text);
         else if (lines.size() < 5) lines.addLast(text);
         bye = false;
+        byeIn = -1;
     }
 
     public boolean idleQuiet() {
@@ -271,10 +330,16 @@ public final class Wisp extends PathfinderMob {
     /** Sent away: it says one last thing and goes. */
     public void dismiss(String line) {
         lines.clear();
-        lines.add(line);
-        if (say > 1) say = 1;                       // what it was saying is cut short: it was told to go
+        cutShort();                                 // what it was saying is cut short: it was told to go
+        halt();
         lifeUntil = 0;
         bye = true;
+        if (line == null || line.isEmpty()) {
+            byeIn = 0;
+            return;
+        }
+        speak(line);
+        byeIn = Math.max(20, Math.min(40, duration(line) / 2));   // long enough to read it, then it is gone
     }
 
     // ---------------------------------------------------------------- behaviour
@@ -373,7 +438,7 @@ public final class Wisp extends PathfinderMob {
                 return false;
             }
             case DIVE -> {
-                if (flyTo(p.position().add(0, p.getBbHeight() * 0.55, 0), 0.3) || taskTicks > 30) {
+                if (flyTo(p.position().add(0, p.getBbHeight() * 0.55, 0), 0.3, diveSpeed) || taskTicks > 30) {
                     task = Task.INSIDE;
                     taskTicks = 0;
                     entityData.set(INSIDE, true);
@@ -401,10 +466,13 @@ public final class Wisp extends PathfinderMob {
 
     /** Moves toward {@code goal}; true once within {@code reach}. */
     private boolean flyTo(Vec3 goal, double reach) {
+        return flyTo(goal, reach, FETCH_SPEED);
+    }
+
+    private boolean flyTo(Vec3 goal, double reach, double step) {
         Vec3 here = position(), d = goal.subtract(here);
         double len = d.length();
         if (len <= reach) return true;
-        double step = FETCH_SPEED;
         Vec3 next = here.add(d.scale(Math.min(1.0, step / len)));
         setDeltaMovement(next.subtract(here));
         setPos(next);
@@ -477,12 +545,12 @@ public final class Wisp extends PathfinderMob {
 
     private void follow(ServerLevel sl, Player p) {
         Vec3 goal = spot(p, Math.sin(tickCount * 0.09) * 0.14 + Math.sin(tickCount * 0.23) * 0.04);
-        if (tickCount < POP) {
+        if (tickCount <= pop()) {
             // the light gathers where it will stand; it keeps to its player's side while they move
             setPos(position().add(goal.subtract(position()).scale(0.4)));
             if (tickCount == 1) level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.3F);
             if (tickCount == 9) level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.6F, 1.1F);
-            if (tickCount == POP) {
+            if (tickCount == pop()) {
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.5F);
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 2.0F);
             }
@@ -512,7 +580,11 @@ public final class Wisp extends PathfinderMob {
     }
 
     private void talk(Player p) {
-        if (tickCount < RISE) return;
+        if (tickCount < rise()) return;
+        if (byeIn >= 0) {                                   // its farewell is up: it goes when the time is
+            if (byeIn-- == 0) startLeaving();
+            return;
+        }
         if (say > 0) {
             if (--say == 0) {
                 entityData.set(SAY, "");
@@ -562,12 +634,12 @@ public final class Wisp extends PathfinderMob {
         double x = getX(), y = getY() + 0.4, z = getZ();
         var rnd = random;
         // light, blue and sparing: no white sparks (they hid its words)
-        if (tickCount < POP) {
+        if (tickCount < pop()) {
             // the summoning: a ring of soul-light opens on the ground, a helix of blue flame winds up and in, and it pops out of the point they meet at
             Player near = level().getNearestPlayer(this, 12);
             double ground = near != null ? near.getY() + 0.05 : y - 1.6;
-            double t = tickCount / (double) POP;
-            if (tickCount < 11 && tickCount % 2 == 0)
+            double t = tickCount / (double) pop();
+            if (tickCount < 11 && tickCount % 2 == 0 && !rushed())
                 for (int i = 0; i < 4; i++) {
                     double a = i * Math.PI / 2 + tickCount * 0.2, r = 0.25 + tickCount * 0.1;
                     level().addParticle(ParticleTypes.SOUL, x + Math.cos(a) * r, ground, z + Math.sin(a) * r, 0, 0.02, 0);
@@ -576,7 +648,7 @@ public final class Wisp extends PathfinderMob {
                 double a = tickCount * 1.1, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
                 level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
             }
-        } else if (tickCount == POP) {
+        } else if (tickCount == pop()) {
             for (int i = 0; i < 8; i++) {
                 double a = i / 8.0 * Math.PI * 2, sp = 0.06 + rnd.nextDouble() * 0.05;
                 level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.05, Math.sin(a) * sp);
@@ -600,7 +672,7 @@ public final class Wisp extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (!level().isClientSide && player instanceof ServerPlayer sp && !leaving() && tickCount >= RISE) {
+        if (!level().isClientSide && player instanceof ServerPlayer sp && !leaving() && tickCount >= rise()) {
             if (sp.isShiftKeyDown()) Wisps.dismissed(this, sp);
             else Wisps.clicked(this, sp);
         }
@@ -610,6 +682,13 @@ public final class Wisp extends PathfinderMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurt(source, amount);
+    }
+
+    /** It can be killed only by the void or a command; it comes back all the same, after a rest. */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!level().isClientSide && owner != null && !extra && !leaving()) Wisps.fell(this, owner);
     }
 
     @Override
