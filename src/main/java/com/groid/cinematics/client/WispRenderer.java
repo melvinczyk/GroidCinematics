@@ -182,9 +182,10 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
             tail.yRot = age * 0.18F;
             tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
-            // talking: the glowing mouth goes (it is the body's own colour then) and comes back, in little bursts with a breath between
-            boolean open = Math.sin(age * 1.1F) > -0.2 && Math.sin(age * 0.37F) > -0.6;
-            mouth.visible = w.said().isEmpty() || open;
+            // talking: the glowing mouth goes (it is the body's own colour then) and comes back, quickly, only for as long as the words take; at rest it is open
+            String said = w.said();
+            boolean talking = !said.isEmpty() && w.bubbleAge(0F) < 6 + said.length() * 0.8F;
+            mouth.visible = !talking || (Math.sin(age * 1.9F) > -0.2 && Math.sin(age * 0.6F) > -0.6);
         }
 
         @Override

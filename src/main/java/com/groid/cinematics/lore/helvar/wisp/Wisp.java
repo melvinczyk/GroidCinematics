@@ -74,6 +74,7 @@ public final class Wisp extends PathfinderMob {
     private java.util.function.Predicate<ItemStack> want;
     private int gatherUntil, gatherLeft, searching;
     private boolean selfStarted;                  // it began gathering on its own: skips what the player dropped, and is quiet about it
+    private float sprint, sprintO;                // client: 0..1, how far out to the side it sits while its player sprints (the wider view would put it in the way)
     private int taskTicks, insideTicks;
     private double diveSpeed = 0.35;
     private int spokeAt = -9999;                  // tickCount of its last line (server)
@@ -282,13 +283,13 @@ public final class Wisp extends PathfinderMob {
 
     /** Where it hovers for {@code p}: ahead and to the right, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
-        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob);
+        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F);
     }
 
     /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the right, ahead, a little below their eyes. */
-    public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob) {
+    public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob, float sprint) {
         Vec3 right = Vec3.directionFromRotation(0, yRot + 90), ahead = Vec3.directionFromRotation(0, yRot);
-        return pos.add(right.scale(1.6)).add(ahead.scale(2.8)).add(0, eye - 0.6 + bob, 0);
+        return pos.add(right.scale(1.8 + 0.7 * sprint)).add(ahead.scale(2.6)).add(0, eye - 0.3 + bob, 0);
     }
 
     private static double bobAt(double t) {
@@ -305,7 +306,7 @@ public final class Wisp extends PathfinderMob {
         if (o.isEmpty()) return null;
         Player p = level().getPlayerByUUID(o.get());
         if (p == null) return null;
-        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial));
+        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint));
         return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
     }
 
@@ -653,6 +654,10 @@ public final class Wisp extends PathfinderMob {
     // ---------------------------------------------------------------- client: bubble clock and light
 
     private void clientTick() {
+        sprintO = sprint;
+        var orb = entityData.get(ORBIT);
+        Player who = orb.isPresent() ? level().getPlayerByUUID(orb.get()) : null;
+        sprint += ((who != null && who.isSprinting() ? 1F : 0F) - sprint) * 0.2F;
         int n = entityData.get(SAY_N);
         if (n != seenN) {
             seenN = n;
