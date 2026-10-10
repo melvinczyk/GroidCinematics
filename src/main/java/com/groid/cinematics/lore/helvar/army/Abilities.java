@@ -128,6 +128,7 @@ public final class Abilities {
     /** Is this one of Helvar's: his host, his camps, a body of his own, an echo raised from a scroll? */
     public static boolean helvars(LivingEntity e) {
         CompoundTag t = e.getPersistentData();
+        if (e instanceof com.groid.cinematics.lore.helvar.wisp.Wisp) return false;            // ours, but on the player's side
         return e instanceof HostEntities.Acts || e instanceof SoulZombie || !t.getString(Units.HOST).isEmpty() || !t.getString("GroidCamp").isEmpty()
                 || t.getBoolean(Bearers.KEPT) || e.getType().getDescriptionId().startsWith("entity.groidcinematics.");
     }

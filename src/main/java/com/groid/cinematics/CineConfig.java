@@ -21,7 +21,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
     public static final ForgeConfigSpec.IntValue CLONE_FIRST_MINUTES, CLONE_HUNT_MINUTES;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
-            RIDER_COOLDOWN, HOST_COOLDOWN;
+            RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY;
+    public static final ForgeConfigSpec.BooleanValue WISP;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -86,7 +87,11 @@ public final class CineConfig {
         HEAT_KINDRED = b.comment("Other mobs that warm a player toward a Soul Rider: \"entity id=heat\". Not his host, but his all the same.")
                 .defineListAllowEmpty("heatKindred", () -> java.util.List.of("minecraft:wither_skeleton=1", "netherexp:banshee=2", "mutantmore:mutant_wither_skeleton=4"),
                         o -> o instanceof String s && s.contains("="));
-        RIDER_MIN_HEAT = b.comment("Heat a player needs before a Soul Rider can be sent (heat is capped at 400).").defineInRange("riderMinHeat", 20, 0, 400);
+        RIDER_MIN_HEAT = b.comment("Heat a player needs before a Soul Rider can be sent (heat is capped at 400).").defineInRange("riderMinHeat", 90, 0, 400);
+        HEAT_COOL = b.comment("Heat a player loses each minute as Helvar's attention wanders (0: it never cools).").defineInRange("heatCoolPerMinute", 1, 0, 100);
+        WISP = b.comment("A friendly Wisp (a little buddy on the player's side) appears beside a player when something of Helvar's stirs near them (a host, a Soul Rider, an envoy, their clone...), warns them in a speech bubble, marks his key units, and shows their heat when clicked. Players can also turn theirs off with /wisp off.")
+                .define("wisp", true);
+        WISP_STAY = b.comment("Seconds a Wisp stays with a player after its last warning.").defineInRange("wispStaySeconds", 100, 20, 3600);
         RIDER_COOLDOWN = b.comment("Minutes between Soul Riders for one player.").defineInRange("riderCooldownMinutes", 25, 1, 1440);
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")

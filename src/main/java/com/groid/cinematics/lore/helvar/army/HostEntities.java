@@ -30,12 +30,19 @@ public final class HostEntities {
     public static final RegistryObject<EntityType<SoulFx>> SOUL_FX = ENTITIES.register("soul_fx", () -> EntityType.Builder.<SoulFx>of(SoulFx::new, MobCategory.MISC)
             .sized(0.1F, 0.1F).noSave().fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:soul_fx"));
 
+    /** The Wisp: not his. A small light on the player's side that warns of him ({@code lore.helvar.wisp}). */
+    public static final RegistryObject<EntityType<com.groid.cinematics.lore.helvar.wisp.Wisp>> WISP = ENTITIES.register("wisp", () ->
+            EntityType.Builder.<com.groid.cinematics.lore.helvar.wisp.Wisp>of(com.groid.cinematics.lore.helvar.wisp.Wisp::new, MobCategory.MISC)
+                    .sized(0.7F, 0.9F).noSave().fireImmune().clientTrackingRange(10).updateInterval(1).build("groidcinematics:wisp"));
+
     private HostEntities() {}
 
     public static void init(IEventBus modBus) {
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SOUL_ZOMBIE.get(), SoulZombie.attributes().build()));
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SOUL_CLONE.get(), com.groid.cinematics.lore.helvar.clone.SoulClone.attributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(WISP.get(), com.groid.cinematics.lore.helvar.wisp.Wisp.attributes().build()));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.WispRenderer.register(modBus));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.geckolib.host.Telegraphs.class);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.HostReskins.register(modBus));
     }

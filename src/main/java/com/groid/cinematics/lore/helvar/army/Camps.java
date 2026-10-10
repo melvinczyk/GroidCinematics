@@ -199,6 +199,8 @@ public final class Camps {
         bearer.getPersistentData().putString(Units.KIND, "standard");
         bearer.getNavigation().stop();
         if (!(bearer instanceof HostEntities.Planter)) Units.team(bearer, Units.T_STANDARD);     // a stand-in: HelvarBannerRender gives it the great banner
+        if (level.getNearestPlayer(c.getX(), c.getY(), c.getZ(), 120, false) instanceof net.minecraft.server.level.ServerPlayer near)
+            com.groid.cinematics.lore.helvar.wisp.Wisps.warn(near, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.CAMP);
         bearer.setCustomName(Component.literal("Helvar's Standard").withStyle(net.minecraft.ChatFormatting.AQUA));
         bearer.setCustomNameVisible(true);
         Units.scale(bearer, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1.0);
