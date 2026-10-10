@@ -311,6 +311,25 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   Patrols are every 75 s, cap `10+5*strength`, and grow from Legionaries/Archers/Zombies to Binders, Charred, Revenants, Drummer, Mutant Soul Knight/Skeleton
   and the Withered Beast. (A 0.21.0 villager-captive mechanic was scrapped; stray captives are freed on load in `Abilities#joined`.)
 
+### 7e. Elites and claimed ground (Oct 2026, `claude/helvar-elites`)
+
+* **Elites** (`lore/helvar/Elite`): banner-bearers and envoys (rogue souls) are no longer tougher zombies. No single blow takes more than 10% (bearer) /
+  7% (envoy, min 12) of their life. Their workings are drawn on the ground first (`SoulFx.decal`), then land: the **grasp** (a danger zone under each
+  player in reach, then a soul tentacle grips and drinks; one more zone each reckoning) and the **nova** (ring round it, 14 + 8% true damage, throws you back).
+  Bearers: health x3, grasp + nova, no escort timer change. **Envoy**: health x6, boss bar, plus the **volley** and the **blink** (nothing out-runs it:
+  telegraphed, it comes out of the ground behind you), and three **reckonings** at 75/50/25%: it roars, throws you off, raises 3/4/5 echoes and puts a
+  **ward** on itself (blows do 15%) until the echoes are cut down; when the ward breaks it is slowed and **open** for 7 s (blows +50%). Last reckoning: +25% speed.
+  Faster workings each reckoning. Prize doubled (2 miniboss scrolls, 3 focuses, enhancement 60%). Envoys no longer use the bearer's escort timer.
+* **War Banners** (`Camps#duties`, `Camps#bannerFell`): health +60% per camp strength, no felling one in a stroke (22 per blow); each is linked to the
+  Standard by a stream of souls; while someone is in its reach (34, line of sight) the nearest marks the ground under them for a soul-arrow volley
+  (every `13 - 2*strength` s, more marks as the camp grows). A banner that falls spills its brazier (soul fire pool, radius 4.5, 7 s) and the warp
+  sends a rank (4 + 2*strength) at whoever broke it.
+* **Claims** (`army/Claims`, saved: `groid_helvar_claims`, config `helvarCampClaims`): camps are found, not only provoked. The Overworld is cut into 400-block
+  cells; the world seed decides which hold a camp (1 in 3, none within 450 of spawn). A cell is decided when a player is 105-150 blocks from its site
+  with the ground loaded (never in sight of it popping in). Strength = 1 + distance from spawn / 1100 (+1 with a village within 240: he besieges it); the camp
+  arrives planted, with banners, a garrison and warp radius as if days old, then grows as any camp. A claimed camp that falls returns after 7 days;
+  water or a bed nearby retries in 2. `MAX_CAMPS` is now 6.
+
 ## 8. Testing
 
 ```

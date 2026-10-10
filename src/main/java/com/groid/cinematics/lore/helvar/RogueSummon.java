@@ -38,8 +38,8 @@ import java.util.UUID;
 
 /**
  * Helvar's rogue summons. A player carrying summoner scrolls (his pages) is sometimes answered: he laughs, the ground opens and one of
- * the kept rises, outlined in soul-blue, to take them. It is a real fight, and it pays in scrolls: a miniboss scroll, two focuses, and
- * sometimes an enhancement scroll.
+ * the kept rises, outlined in soul-blue, to take them. It is a real fight, and it pays in scrolls: two miniboss scrolls, three focuses, and
+ * often an enhancement scroll. An elite (see {@link Elite}): a boss bar, wards, workings drawn on the ground, nothing out-runs it.
  */
 public final class RogueSummon {
     public static final String TAG = "GroidRogue";
@@ -225,7 +225,7 @@ public final class RogueSummon {
     public static void loot(LivingDropsEvent e) {
         var m = e.getEntity();
         if (!m.getPersistentData().getBoolean(TAG) || !(m.level() instanceof ServerLevel level) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
-        List<ItemStack> rewards = bounty(level.random, 1, 2, 0.35F);
+        List<ItemStack> rewards = bounty(level.random, 2, 3, 0.6F);
         for (ItemStack s : rewards) e.getDrops().add(new ItemEntity(level, m.getX(), m.getY() + 0.5, m.getZ(), s));
     }
 

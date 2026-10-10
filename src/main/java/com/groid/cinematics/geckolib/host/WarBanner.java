@@ -53,7 +53,7 @@ public class WarBanner extends KeptMob {
 
     @Override
     public boolean hurt(DamageSource src, float amount) {
-        boolean hit = super.hurt(src, amount);
+        boolean hit = super.hurt(src, src.getEntity() instanceof LivingEntity ? Math.min(amount, 22F) : amount);      // no felling one in a stroke
         if (hit && level() instanceof ServerLevel level && src.getEntity() instanceof LivingEntity by) {
             Camps.bannerStruck(level, this, by);
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.6, getZ(), 8, 0.3, 0.3, 0.3, 0.03);
