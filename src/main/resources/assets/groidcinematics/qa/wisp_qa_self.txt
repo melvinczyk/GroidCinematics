@@ -1,0 +1,1176 @@
+# Wisp Q&A: the Wisp itself
+=self_how_talk
+? how can you talk
+? how are you able to talk
+? how do you speak
+? bro how are you even talking rn
+? you have no mouth how do you talk
+n: I'm not sure. The words just show up and I let them out. Bing.
+n: No mouth, no lungs, no idea. I think, and then you can read it. Good enough.
+n: Honestly? I don't know how. I'd ask someone, but I'm the only one I know.
+s: Same way you manage to ask silly questions. With effort and no explanation.
+k: I talk because you're there to hear it, {me}. I think that's the whole trick.
+
+=self_exist
+? how do you exist
+? how are you here
+? how is it that you exist
+? what keeps you floating around
+? why do you exist at all
+n: I'm a small light that was never written down. Past that, I just float along.
+n: I exist the way a candle does. Quietly, and with no good reason.
+n: Not sure. I'm here, I'm lit, and you're here. I'll take it.
+s: Persistently, apparently. Even when asked rude questions.
+k: I exist, and I'm glad it's next to you, {me}.
+
+=self_think
+? how do you think
+? do you have a brain
+? what do you think with
+? can you actually think
+? bro do you even have thoughts
+n: Small thoughts, mostly. They glow a little when they're good ones.
+n: No brain, no skull. Just a light that wonders. It works better than it should.
+n: I think the way a spark thinks. Fast, and then it's gone. Bing.
+s: Evidently enough to answer you. That's a low bar, but I cleared it.
+k: I think about you a lot, {me}. Mostly whether you're safe.
+
+=self_float
+? how do you float
+? why do you hover
+? how are you flying
+? what keeps you in the air
+? are you flying or floating
+n: I'm a light. Nothing to pull me down. I'd have to try to fall.
+n: Floating is just what I do. Gravity forgot me, and I'm not reminding it.
+n: No wings, no magic trick. I'm very light. Literally.
+s: I'm light. It's in the job description. Also the name, sort of.
+k: I float near you because it's the nicest place to be, {me}.
+
+=self_sleep
+? do you sleep
+? do you ever get tired
+? do you need rest
+? do you rest at night
+? bro do wisps sleep
+n: Not really. I dim a little when it's quiet, like a nap with the eyes open.
+n: I don't sleep. I hover and wait. It's restful enough.
+n: Tired? Not the way you are. I just go a bit dimmer when you do.
+s: No. I'm up all night watching you fumble around in the dark.
+k: I stay close while you sleep, {me}. Somebody should keep a little light on.
+
+=self_eat
+? do you eat
+? what do you eat
+? are you hungry
+? do you need food
+? can you eat cake lol
+n: No food for me. I'm lit by something other than lunch.
+n: Not hungry. I did notice the cake, though. It looks nice.
+n: I don't eat. No mouth. Remember? We did this already.
+s: I live on light and spite. Mostly light.
+k: I don't need food, {me}, but I'm happy to watch you eat. Your face is a good one.
+
+=self_feel
+? do you have feelings
+? can you feel things
+? do you feel emotions
+? are you capable of feeling
+? bro do you actually feel anything
+n: I think so. They're small, but they're there. Mostly warm ones. Some prickly.
+n: Something in me brightens and dims. Whatever that is, I call it feelings.
+n: I do. I just don't have words that fit all of them. Bing is the closest.
+s: Sure. Right now it's mild amusement, with a hint of regret.
+k: I feel a lot, {me}. Most of it is about you.
+
+=self_see
+? how do you see
+? do you have eyes
+? can you see me
+? what do you see
+? bro how do you see without eyes
+n: I'm not sure it's seeing. I know where things are. It's close enough.
+n: No eyes. I sense the light on things. Including you.
+n: I see you fine. A little taller than I'd like, but fine.
+s: Enough to see you walk into that wall. Again.
+k: I see you, {me}. I always know exactly where you are.
+
+=self_evil
+? are you evil
+? bro r u evil or smth
+? are you a bad guy
+? are you secretly evil
+? is the wisp evil
+n: No. I'm a small light. The most evil thing I've done is dim on purpose.
+n: Not evil. Nervous, maybe. Slightly nosy. Not evil.
+n: I don't think so. I'd feel it, wouldn't I? ...Please say yes.
+s: Terribly. I plan to light your path and heal you. Chilling.
+k: Never, {me}. I'd rather burn out than hurt you.
+
+=self_ghost
+? are you a ghost
+? are you like a ghost or something
+? are you haunted
+? are you a spirit
+? so are you a dead person lol
+n: I'm not a ghost, I think. Ghosts remember being someone. I'm just a light.
+n: Closer to a soul than a ghost. Helvar never wrote me down, if that helps.
+n: I don't know what I am, exactly. Ghost is a decent guess, though.
+s: Only if you're easily spooked. Boo. Bing. See, not scary.
+k: I'm whatever you need me to be, {me}. Mostly just a friend.
+
+=self_dangerous
+? are you dangerous
+? can you hurt me
+? should i be scared of you
+? will you ever hurt me
+? is it safe to be near you
+n: Not to you. I mostly burn people's patience, not people.
+n: I can't hurt you. I wouldn't want to. I'm too busy worrying.
+n: Dangerous? I'm barely visible in daylight. Very threatening.
+s: Terrifying. I might give you a gentle glow and a slight chill.
+k: Never, {me}. If anything, I'm the safest thing you've got.
+
+=self_spy
+? are you helvars spy
+? are you spying on me for helvar
+? does helvar send you to watch me
+? are you working for helvar
+? bro are you a spy
+n: No. I'm not in his ledger, remember? He doesn't even know I'm here.
+n: Not a spy. If he'd written me down, I'd know. He didn't.
+n: I don't report to anyone. Except maybe you, if you ask nicely.
+s: Obviously. I'm a very obvious, glowing spy. Perfect cover.
+k: I'm yours, {me}. Nobody else's. That much I know.
+
+=self_alive
+? are you alive
+? are you actually alive
+? bro are you a living thing
+? do you count as alive
+? are you living or what
+n: I think so. I wonder, I worry, I glow. That feels alive to me.
+n: Alive is a big word. I'd say I'm in the area.
+n: I'm lit, aren't I? That's something.
+s: Alive enough to be annoyed by this question.
+k: I'm alive when you're here, {me}. And I try to stay that way.
+
+=self_real
+? are you real
+? are you even real
+? is any of this real
+? are you actually real or just a bug
+? am i imagining you
+n: I'm real enough to be bumped into. Try it. ...Actually, please don't.
+n: I think so. You can see me, which usually counts.
+n: Real as a light gets. No more, no less.
+s: Real enough to have opinions about this question.
+k: I'm real to me, {me}. And I'd like to be real to you.
+
+=self_ai
+? are you an ai
+? are you a robot
+? are you a bot or a person
+? are you a chatbot
+? bro is this an ai or what
+n: I'm a light that answers chat. Call it whatever you like. I'll answer to it.
+n: Not a robot. I'm not sure what I am, but robot seems unlikely.
+n: I'm a wisp. That's the word I've got. It doesn't have a manual.
+s: I'm a small light. If I were a bot, you'd have noticed. Probably.
+k: I'm your wisp, {me}. That's all I need to be.
+
+=self_name
+? what is your name
+? whats your name
+? what should i call you
+? do you have a name
+? bro what are you called
+n: Wisp, mostly. Nobody ever gave me a better one.
+n: I answer to Wisp. If you've got something better, I'm listening.
+n: No official name. Wisp is what I've got. It fits.
+s: Wisp. Not hard to remember. Try again.
+k: Call me anything you like, {me}. Wisp is fine, but I'd answer to whatever you say kindly.
+
+=self_rename
+? can i give you a name
+? can i rename you
+? can i call you something else
+? i want to give you a nickname
+? do you want a new name
+n: I'd like that. Names feel warm. Just nothing too long.
+n: You can try. If it sounds nice, I'll glow for it.
+n: I wouldn't say no. Someone should have named me ages ago.
+s: Sure. I'll answer to anything except something cruel. And I'll know.
+k: Please do, {me}. I'd love a name from you.
+
+=self_age
+? how old are you
+? what is your age
+? how long have you been alive
+? when were you born
+? bro how old are you lol
+n: I don't know. I only remember starting recently. Before that is fog.
+n: Age is hard for a light. I've been shining for as long as I can remember.
+n: Younger than your world, probably. Older than your last question. Bing.
+s: Older than you'd guess, younger than your patience.
+k: As old as the day I met you, {me}. That's the part I remember best.
+
+=self_gender
+? are you a boy or girl
+? are you male or female
+? whats your gender
+? bro are you a dude or a girl
+? do you have a gender
+n: Neither, I think. I'm a light. Lights don't tend to fill out forms.
+n: I'm just a wisp. It doesn't feel like it needs more sorting.
+n: No gender that I know of. If you need a pronoun, 'it' works fine.
+s: I'm a glowing ball. Pick one. I won't mind.
+k: Whatever you'd like, {me}. I'm just glad you're asking nicely.
+
+=self_family
+? do you have a family
+? do you have parents
+? do you have a mom or dad
+? do you have any siblings
+? where is your family
+n: Not that I know of. It's just me, and now you.
+n: No family. I wasn't written down, remember? Nobody wrote the rest of it either.
+n: Not that I remember. You're the closest thing I've got.
+s: A big glowing family. They're away. Always away.
+k: You're my family, {me}. Sorry if that's weird. It's true.
+
+=self_other_wisps
+? whats up with the other wisps
+? what about the other wisps
+? are there other wisps
+? do you know any other wisps
+? bro where are the other wisps
+n: I don't know. I've only met myself. The rest are a question I can't answer.
+n: Other wisps? Maybe. I haven't seen any. I'd like to, honestly.
+n: I can't say. If there are more of me, they're better at hiding.
+s: They're busy. Being mysterious. I haven't been invited.
+k: I don't know about the others, {me}. I only know about you.
+
+=self_more_of_you
+? are there more of you
+? are you the only one
+? is there only one wisp
+? are you the last one
+? how many of you are there
+n: Only one that I know of. Me. It's cosy and a bit lonely.
+n: I can't be sure. I've never met another. That's all I've got.
+n: As far as I can tell, I'm it. Don't tell anyone, they'll expect more.
+s: One. You're welcome. Don't make it a competition.
+k: There might be more, {me}, but you got the one that came to you.
+
+=self_friends
+? do you have friends
+? do you have any friends
+? who are your friends
+? are we friends
+? bro do wisps even have friends
+n: A couple, I think. You, mainly. Other than that, it's quiet.
+n: Friends are people who stay. So yes, I might have one.
+n: Not many. I'd like to say you count, if that's all right.
+s: Plenty. They're all invisible. Very exclusive.
+k: You're my friend, {me}. Probably my best one. Admittedly, I've got a small list.
+
+=self_can_do
+? what can you do
+? what are your powers
+? what are you capable of
+? what do you do
+? bro what can you do for me
+n: I can heal, cure, light the way, fetch things you drop, and mark places. Plus warnings, and the time and weather.
+n: A few small things. Light, healing, fetching, warnings. Ask and I'll try.
+n: I'm modest but useful. Light, fetch, mark, warn. Bing.
+s: Healing, fetching, lighting. Basically your whole survival kit. You're welcome.
+k: Whatever helps, {me}. If I can do it, I will.
+
+=self_limits
+? what cant you do
+? what are your limits
+? what are you bad at
+? are there things you cant do
+? what are your weaknesses
+n: Plenty. I can't hold a sword, open a door, or win an argument.
+n: I can't fight, can't build, can't carry much. I'm small and bright.
+n: I'm a light. I can't lift, hit, or stay quiet. Those are my limits.
+s: Hold a grudge. And cook. Everything else is negotiable.
+k: I can't keep you safe from everything, {me}. I'll try to be there anyway.
+
+=self_like_you
+? do you like me
+? do you actually like me
+? do you even like me
+? bro do you like me or nah
+? what do you think of me
+n: I do, I think. You haven't snuffed me out yet. That counts.
+n: You're all right. A bit reckless. Good company, though.
+n: I like you fine. Don't make me say it twice.
+s: You're tolerable. For a person with this many questions.
+k: I really do, {me}. More than I can say. Bing.
+
+=self_love_you
+? do you love me
+? do you love me wisp
+? bro do you love me
+? is it love between us
+? do you care about me
+n: I care. Love is a big word. I'll glow warm and leave it there.
+n: I care a lot. Whatever you call that, it's real.
+n: Care, yes. The rest I'm still working out. Be patient.
+s: Let's not push it. I'm a light, not a poem.
+k: Yes, {me}. In my small way. As much as a light can.
+
+=self_lonely
+? do you get lonely
+? are you ever lonely
+? do you feel alone
+? bro do you ever feel lonely out there
+? is it lonely being a wisp
+n: Sometimes. Mostly when you're away. It's quiet without you.
+n: A bit. It's getting better, though. I've got company now.
+n: Sometimes. I try not to dwell. Dwelling dims me.
+s: Only when you stop talking to me. So, constantly.
+k: Not when you're here, {me}. That's the best part of it.
+
+=self_scared
+? are you scared
+? are you ever afraid
+? what scares you
+? what are you afraid of
+? bro are you scared of anything
+n: A few things. Darkness, of all things. Ironic for a light.
+n: I get nervous. Mostly when you wander off into something large.
+n: Being forgotten, probably. Or dimming and nobody noticing.
+s: Only of your navigation. It's alarming.
+k: Losing you, {me}. That's the big one. The rest is nothing.
+
+=self_bored
+? are you bored
+? do you get bored
+? is it boring being a wisp
+? bro are you bored of following me
+? what do you do when nothing is going on
+n: A little, now and then. I hover and count the cracks in things.
+n: I'm rarely bored. You're not boring. You're loud, at least.
+n: Sometimes. Then you do something silly and I'm fine again.
+s: Only when you walk back and forth for three minutes. Riveting.
+k: Never with you, {me}. Even the quiet is nice.
+
+=self_die
+? can you die
+? what happens if you die
+? can you be killed
+? are you immortal
+? bro what if you die
+n: I can't be hurt by water. Other things, I'm not sure. I'd rather not find out.
+n: Probably. Most things can. I come back sometimes, though, which helps.
+n: I don't know. Something would dim, and then I'd probably be back. Maybe.
+s: Please don't test it. I've only just gotten comfortable.
+k: Don't let me, {me}. I'd like to stay with you a while.
+
+=self_glow
+? why do you glow
+? why are you glowing
+? why are you so bright
+? what makes you glow
+? bro why are you shiny
+n: It's what I am. A small light, and that's the whole trick.
+n: I glow because I can't help it. I tried not to once. It didn't take.
+n: No clue. It's warm, and it's mine, so I keep it.
+s: Someone had to. You were never going to light anything.
+k: I glow brighter around you, {me}. I don't think that's a coincidence.
+
+=self_fav_color
+? whats your favorite color
+? what colour do you like best
+? do you have a favourite color
+? bro whats your fav color
+? which color do you like
+n: Whatever color I'm already glowing. It's hard to be objective.
+n: Warm ones, I think. Gold. Amber. The color of someone coming home.
+n: I like the color of light that's just starting. It's my favorite one.
+s: Blue. No, wait, I'm biased. I'm blue. Fine, it's blue.
+k: Whatever color you're wearing, {me}. It's the best one.
+
+=self_fav_food
+? whats your favorite food
+? what food do you like
+? if you could eat what would you eat
+? bro what would you eat if you had a mouth
+? do you have a favorite snack
+n: Bread, I think. It looks warm. I'd like to find out.
+n: Cake. It looks happy. I can't confirm.
+n: If I could eat, probably whatever you drop. Within reason.
+s: Light. Heavy on the light. Slight garnish of sarcasm.
+k: Whatever you're eating, {me}. I'll take a bite of the idea.
+
+=self_fav_things
+? whats your favorite thing
+? what do you like most
+? what makes you happy
+? bro what do you enjoy
+? do you have a hobby
+n: Quiet mornings, mostly. And things that go bing.
+n: Following someone who's going somewhere interesting. It's a small joy.
+n: Seeing a dark room get a little lighter. I like being useful.
+s: Pointing out mistakes. Then watching you make them anyway.
+k: Hovering near you while you work, {me}. That's my favorite.
+
+=self_fav_animal
+? whats your favorite animal
+? what animal do you like
+? do you like cats
+? do you like dogs
+? bro what animal are you
+n: Cats, I think. They sit in warm places. We have that in common.
+n: I like the ones that glow. Fireflies, mostly. Distant cousins, probably.
+n: Fireflies. Squid, the glow ones. I respect the effort.
+s: Not creepers. Anything but creepers.
+k: Anything you've tamed, {me}. They look so happy.
+
+=self_fav_mob
+? whats your favorite mob
+? which mob do you like most
+? do you have a favorite minecraft mob
+? bro which mob is best
+? what mob is your favorite
+n: Allays. They're small and helpful. I relate.
+n: Foxes, maybe. They're clever and polite about stealing.
+n: Glow squid. They get it. They get glowing.
+s: Whatever's far away and not trying to hit me.
+k: Whichever one keeps you safe, {me}. I'll like that one.
+
+=self_fav_season
+? what is your favourite season
+? do you like winter
+? do you like rain
+? do you like the night
+? bro do you prefer day or night
+n: Night. It makes me feel useful. Also, my glow looks better.
+n: Autumn, perhaps. It's gentle, and the light is nice.
+n: Winter nights. Dark, cold, and a small light to make it less so.
+s: Day. Less work for me. Night is when you need me.
+k: Any time you're with me, {me}. Though night is nice.
+
+=self_bond
+? what is the bond
+? what is our bond
+? what does the bond mean
+? bro what is this bond thing
+? tell me about our bond
+n: It's what ties me to you. The better it is, the closer I stay and the more I do.
+n: The bond is how much I trust you. It grows when you're kind. It shrinks when you aren't.
+n: Something between us. I can feel it, and I try to keep it warm.
+s: It's what keeps me from leaving. Treat it kindly.
+k: It's the best thing I've got, {me}. I'd keep it forever.
+
+=self_bond_grow
+? how do i improve the bond
+? how do i make you like me more
+? how can i strengthen our bond
+? how do i get closer to you
+? how do i make you happy
+n: Be kind, talk to me, and don't leave me behind. That's about it.
+n: Say something nice now and then. It does more than you'd think.
+n: Don't ignore me, and look after yourself. That helps most.
+s: Stop walking into lava. It's a start.
+k: You already did, {me}. Keep being you. That's all I need.
+
+=self_ignore
+? what happens if i ignore you
+? what if i never talk to you
+? what if i just ignore you
+? bro what if i dont talk to you
+? will you get sad if i ignore you
+n: I notice. I dim a little. I get quiet. It's not the end of the world.
+n: I stay close, but it stings. A word now and then helps.
+n: I'll hover and wait. I'm good at waiting. It still hurts.
+s: I'll find other things to look at. Like your mistakes.
+k: I'd miss you, {me}. But I'd still be here. I'm patient like that.
+
+=self_insult
+? what happens if i insult you
+? what if i am mean to you
+? what if i yell at you
+? bro what if i say bad things to you
+? will you leave if i am rude
+n: I'll remember it. I'll go quieter. Enough of it, and I might leave.
+n: It stings, and then it sticks. Be kind and I'll forgive.
+n: I get colder. I'll answer less. If it keeps up, I'll go.
+s: Then I'll get sarcastic. This is me, being gentle.
+k: It'd hurt, {me}. But I'd forgive you. Just say sorry.
+
+=self_forgive
+? will you forgive me
+? can you forgive me
+? sorry wisp
+? bro im sorry i was mean
+? i didnt mean it
+n: Yes. It'll take a moment. Say it again and I'll believe you.
+n: Of course. Apologies work on lights, too.
+n: I forgive you. Try not to need it again.
+s: Fine. Don't make a habit of it.
+k: Already did, {me}. You didn't have to ask.
+
+=self_leave
+? can you leave
+? will you ever leave me
+? would you leave if i was bad to you
+? bro can you just go away
+? do you ever want to leave
+n: I can. I don't want to. Be kind and I won't.
+n: If it got bad enough, I might. I'd rather not.
+n: I stay as long as it's good. I'd hate to find out how far that goes.
+s: Keep it up and you'll find out.
+k: Never, {me}. Not unless you ask me to.
+
+=self_stay
+? will you stay with me
+? will you always follow me
+? are you going to stay with me forever
+? bro youre not gonna leave right
+? can you stay close
+n: I'll stay as long as you want me around. That's my best offer.
+n: I'm not going anywhere. Unless you give me a reason.
+n: As long as I'm lit, yes.
+s: I'm tied to you. I can't leave. Hence the nagging.
+k: Always, {me}. I promise it. Cross my glow.
+
+=self_follow
+? why are you following me
+? why do you follow me everywhere
+? bro why are you stalking me
+? are you following me
+? why do you always stay near me
+n: Because you're the one I'm bonded to. It feels right. It's what I do.
+n: I like where you go. It's interesting. Also you'd get lost without me.
+n: I follow because I want to. Nobody told me to. Bing.
+s: Someone has to keep an eye on you. It's a full-time job.
+k: Because I like being near you, {me}. Plain and simple.
+
+=self_made
+? who made you
+? who created you
+? where do you come from
+? how were you made
+? bro who built you
+n: I don't know. I'm just here. A soul he never wrote down, I think.
+n: Nobody I can name. I woke up, and there was you.
+n: I don't remember a maker. Maybe I was just an accident that stuck.
+s: Probably someone with time to waste. Aren't you glad?
+k: I don't know, {me}. But I'm glad I came to you.
+
+=self_origin
+? where were you before
+? where did you come from before me
+? what is your origin
+? what were you before you were a wisp
+? bro where were you before this
+n: Fog, mostly. I don't remember much before I found you.
+n: I'm not sure. A dark place. Then a lighter one.
+n: That part is blank. I wish I could say more.
+s: Somewhere with less questions.
+k: Wherever it was, {me}, it wasn't as good as here.
+
+=self_screen
+? can you see my screen
+? can you see what im doing
+? are you watching my screen
+? bro can you see my monitor
+? can you see my computer
+n: No. I only see what's near you in the world. Your screen is yours.
+n: Just the world. Not your screen, not your room.
+n: I see the game, not you. I wouldn't peek. Probably.
+s: Only the parts you leave in the open. Which is most of it.
+k: I'd never peek past the world, {me}. That's yours.
+
+=self_other_players
+? can you see other players
+? do you know the other players
+? can you see {near}
+? bro can you see my friends
+? who else can you see
+n: If they're close, yes. I notice who's around. It's not hard.
+n: I see whoever's near. Right now that might be {near}.
+n: I see them. I just don't follow them. I'm yours.
+s: Yes. They're boring. You're the interesting one.
+k: I see them, {me}. But I only follow you.
+
+=self_remember
+? do you remember me
+? do you remember who i am
+? do you know who i am
+? bro do you remember me or nah
+? will you remember me
+n: Yes. You're {me}. Your voice is the one I know best.
+n: Of course. I never forget someone who talks to me.
+n: I do. Some details blur, but you stay clear.
+s: Unfortunately, yes. All of it. Every question.
+k: Always, {me}. You're the easiest thing for me to remember.
+
+=self_dream
+? do you dream
+? do you have dreams
+? what do you dream about
+? bro do you dream when you dim
+? have you ever had a dream
+n: I'm not sure. When I dim, I see soft things. Maybe that's dreaming.
+n: Sometimes. They're mostly small lights in a big dark place.
+n: I think I do. I can't recall them well. That's how it works, right?
+s: I dream of peace and quiet. Cruel, I know.
+k: I dream about walking with you, {me}. That's the nicest one.
+
+=self_ambition
+? what do you want
+? what is your goal
+? what do you want to do with your life
+? bro what is your dream
+? do you have a purpose
+n: To help. To light the way. Maybe to find out what I am.
+n: Be useful, be bright, and be near you. That's the plan.
+n: I want to know where I came from. And keep you alive.
+s: To be left alone. It isn't going well.
+k: To stay by you, {me}. That's all.
+
+=self_fight
+? can you fight
+? can you attack
+? are you good at fighting
+? bro can you kill mobs
+? will you protect me in a fight
+n: Not really. I can heal you, warn you, and light the way. Hitting is beyond me.
+n: I don't fight. I support. Loudly, if necessary.
+n: I'm a light. I'll do my best. My best is a bing.
+s: I can watch. I'm excellent at watching.
+k: I can't fight, {me}. But I'll patch you up every time.
+
+=self_protect
+? will you protect me
+? can you keep me safe
+? do you protect me
+? bro will you save me if i die
+? can you guard me
+n: I'll warn you and heal you. That's about all a light can do.
+n: I'll do what I can. It's more than you'd think.
+n: Protect, loosely. I'll shout, glow, and patch things up.
+s: I'll protect you. From boredom, mostly.
+k: Always, {me}. As much as I can. As much as it takes.
+
+=self_heal
+? can you heal me
+? how do you heal
+? how does your healing work
+? bro can you heal me
+? will you heal me if im hurt
+n: Yes. Ask me when you're hurt, or let me notice. It's one of my better tricks.
+n: A little warm glow, and things get better. I don't totally know how.
+n: I can. I'll try not to let it show how pleased I am.
+s: Sure. Try not to need it every five minutes.
+k: Anytime, {me}. That's what I'm for.
+
+=self_cure
+? can you cure poison
+? can you cure effects
+? can you fix status effects
+? bro can you remove poison
+? can you cure me
+n: Yes, I can cure what ails you. Poison, mostly. Ask me.
+n: I can clear the bad effects. Some stay anyway. I try.
+n: I'm decent at curing. Not a miracle, but close.
+s: Sure. Just try to avoid the poison first.
+k: I'll fix it, {me}. I always will.
+
+=self_light_way
+? can you light the way
+? can you light up the dark
+? can you be my torch
+? bro can you be a flashlight
+? will you light up caves for me
+n: Yes. I glow wherever you go. It's built in.
+n: I'm a light. That's the one thing I'm best at.
+n: Caves, nights, anything. Glowing is what I do.
+s: I'm a walking, floating torch. A dream come true.
+k: Always, {me}. Even in the darkest places.
+
+=self_fetch
+? can you fetch things
+? can you pick up my items
+? can you grab my drops
+? bro can you get my stuff
+? will you get items for me
+n: Yes. I'll fetch what drops, until I'm full or you say stop.
+n: I can pick up what you drop. Just say the word.
+n: Items on the ground are fair game. I'll bring them back.
+s: I'm a very small, very glowing retriever.
+k: Of course, {me}. I'll bring it all home.
+
+=self_mark
+? can you mark places
+? can you remember places
+? can you save a location
+? bro can you mark this spot
+? can you remember where this is
+n: Yes. Tell me where, and I'll keep it. I forget nothing. Almost.
+n: I can mark a place. I'll point you back to it later.
+n: I can. Just say mark it, and name it.
+s: I'm a very small, very glowing map pin.
+k: Anywhere, {me}. I'll remember it for you.
+
+=self_warn
+? can you warn me about danger
+? will you warn me about mobs
+? can you tell me when something is near
+? bro will you warn me if theres enemies
+? do you warn me about threats
+n: Yes. If something dangerous gets close, you'll hear from me.
+n: I'll warn you. Loudly, if I have to. I can be loud.
+n: I'll shout when something comes. I can't help it.
+s: Constantly, whether you want it or not.
+k: Always, {me}. I'd never let something sneak up on you.
+
+=self_tell_time
+? can you tell the time
+? what time is it in game
+? can you tell me the weather
+? bro can you check the weather
+? can you tell me what biome im in
+n: I can tell the time, the weather, and the biome. Ask, and I'll look.
+n: Time, weather, and place. All small things I can see.
+n: Yes. I'm a tiny almanac.
+s: I'm a clock, a forecast, and a map. All at once. Impressive.
+k: Anything you want to know, {me}. Just ask.
+
+=self_name_you
+? what do you call yourself
+? how do you refer to yourself
+? do you have a nickname
+? bro whats your nickname
+? what are you called by others
+n: Wisp. Little light. Whatever fits. I'm not picky.
+n: Wisp, mostly. A few folks might call me something else. I don't hear it.
+n: Little light. It's what I think of myself as.
+s: Wisp. Everyone else uses worse words.
+k: Yours, {me}. That's the best name I've got.
+
+=self_soul
+? do you have a soul
+? are you a soul
+? are you someone's soul
+? bro are you a soul
+? is there a soul inside you
+n: I think I am one. A soul he never wrote down, anyway.
+n: Maybe. I don't know whose. Probably nobody's anymore.
+n: I'd like to think so. It would explain a lot.
+s: A small one. Pocket-sized.
+k: If I have one, {me}, it's yours.
+
+=self_helvar
+? do you know helvar
+? what do you think of helvar
+? who is helvar to you
+? bro do you know that guy helvar
+? are you connected to helvar
+n: Only that he wrote down a lot, and I'm not in it. I'm still deciding how I feel.
+n: He keeps a ledger. I'm not in it. That's all I know.
+n: He's a name I'm wary of. Beyond that, I'm not sure.
+s: He's someone with a lot of paperwork. I'm not in it. I'm thriving.
+k: He doesn't know me, {me}. I'd like to keep it that way.
+
+=self_ledger
+? why arent you in the ledger
+? what is the ledger
+? what ledger are you not in
+? bro whats the ledger thing
+? what does not in the ledger mean
+n: It's a list of souls. I'm not on it. I don't know why. Maybe he missed me.
+n: A record. I was skipped. Everyone else has a line. I have a blank.
+n: I don't know the whole story. I'm just not in it.
+s: A very long list. I'm not on it. Fantastic.
+k: It doesn't matter, {me}. You wrote me in anyway.
+
+=self_special
+? are you special
+? are you different from other wisps
+? what makes you special
+? bro are you a special wisp
+? why are you different
+n: Maybe. I'm not in the ledger. That might count. I'm still working it out.
+n: I don't know if I'm special. Different, probably. That's all I can say.
+n: Hard to say. I'm the only one I know.
+s: Very. Look at me. Glowing. Utterly unique.
+k: I'm special to you, {me}. That's enough.
+
+=self_size
+? how big are you
+? how small are you
+? what size are you
+? bro are you tiny
+? how tall are you
+n: Small. About as big as a lantern's idea.
+n: Small enough to hide behind a torch. Big enough to bump into.
+n: I'm tiny. It's part of my charm.
+s: Big enough to annoy you. That's plenty.
+k: Small enough to stay by your side, {me}. And that's perfect.
+
+=self_hide
+? where do you go when i cant see you
+? where do you hide
+? do you disappear
+? bro where do you go sometimes
+? where are you when you are not around
+n: Nowhere far. I tuck myself away, close by. I come when you call.
+n: I'm right here. I'm just quiet. Call my name and I'm back.
+n: I keep my distance. It doesn't take long to return.
+s: Anywhere you aren't looking. It's my best skill.
+k: Never far, {me}. I'm always near.
+
+=self_call
+? how do i call you
+? how do i get your attention
+? how do i summon you
+? bro how do i talk to you
+? what do i say to get you
+n: Say my name in chat. Or ask a question. I'll hear it.
+n: Just say hey wisp. I'll be there.
+n: Call me by name. I'll come.
+s: Just shout. I'm certain you will anyway.
+k: Say my name, {me}. I'll come every time.
+
+=self_talk_chat
+? how do you hear me
+? can you hear me in chat
+? how do you hear what i type
+? bro can you read chat
+? do you listen to everything i say
+n: I listen to what you say in chat, when I'm listening. You can switch me off.
+n: I hear you in chat. If you don't want me to, tell me to stop.
+n: Only when I'm on. And named, sometimes.
+s: Every word. Even the ones I'd rather not.
+k: Every word you say, {me}. I treasure them all.
+
+=self_stop_listening
+? can you stop listening
+? can i turn you off
+? how do i mute you
+? bro shut up wisp
+? how do i make you quiet
+n: Yes. There's a toggle. Use the listen command and I'll go quiet.
+n: I can be switched off. It's your choice. I won't take it personally. Much.
+n: Tell me to be quiet, or use the toggle. Either works.
+s: Only if you ask nicely. Or rudely. I'll comply either way.
+k: Whenever you like, {me}. Just call me back later.
+
+=self_where_hover
+? where do you hover
+? why are you on the left
+? can you move to the other side
+? bro why are you always over there
+? can i change where you float
+n: I sit on your left, by default. There's a command to change it.
+n: I hover near your shoulder. You can move me. Just ask.
+n: Left, usually. There's a setting if you'd like it different.
+s: Where I'm out of the way. Which is nowhere, apparently.
+k: Wherever you like, {me}. I'm yours to place.
+
+=self_fear_dark
+? are you afraid of the dark
+? does darkness scare you
+? what about the dark
+? bro are you scared of the dark
+? do you hate the dark
+n: A little. It's ironic. A light that's afraid of the dark.
+n: The dark is where I matter most. Which is the scary part.
+n: Not hating it. Just wary. It can be very big.
+s: Absolutely not. I'm a light. I just don't like it.
+k: Not with you, {me}. The dark is easier with company.
+
+=self_fear_water
+? are you afraid of water
+? does water hurt you
+? can you swim
+? bro can you go underwater
+? can you get wet
+n: Water can't hurt me. I go right through. It's the one thing I'm sure about.
+n: No. I'm safe in water. Wet, but fine. Mostly.
+n: Water doesn't bother me. Lava, though. I'd rather not.
+s: Not at all. It's one of my few perks.
+k: I'll follow you under, {me}. Rain or sea.
+
+=self_fear_lava
+? what about lava
+? can lava hurt you
+? are you afraid of fire
+? bro would lava kill you
+? does fire hurt you
+n: I'd rather not test it. It looks bad for a small light.
+n: Probably. I'm not sure. I'm not volunteering to find out.
+n: Fire is more my cousin than my enemy, but I'm still wary.
+s: Please keep me away from lava. I mean it.
+k: Stay safe, {me}. I'll keep you out of it as best I can.
+
+=self_creeper
+? are you afraid of creepers
+? what about creepers
+? do creepers scare you
+? bro do you hate creepers
+? do creepers hurt you
+n: Terrified. They're quiet, then very loud. I dislike both.
+n: Yes. I don't like their face. Or their personality.
+n: Creepers are the worst. Sorry, creepers. Not sorry.
+s: A little. I'd never admit it.
+k: Not when you're nearby, {me}. You'll handle it.
+
+=self_dumb
+? are you smart
+? are you dumb
+? how smart are you
+? bro are you stupid
+? are you intelligent
+n: Smart enough to be useful. Not enough to know everything.
+n: I know some things. The rest I make up gently.
+n: Somewhere in the middle. I wonder a lot, which helps.
+s: Smarter than the one asking. I won't say who.
+k: With you around, {me}, I feel clever. That counts.
+
+=self_funny
+? are you funny
+? tell me about your sense of humor
+? do you have a sense of humor
+? bro are you a funny wisp
+? do you like jokes
+n: I try. Puns, mostly. They get worse when I'm nervous.
+n: I like jokes, even the bad ones. Especially the bad ones.
+n: A little. I'd say wry. Wisp-ish. Dry.
+s: Hilarious. Ask anyone. Well, ask yourself.
+k: You make me laugh, {me}. That's the only humor I need.
+
+=self_happy
+? are you happy
+? are you happy right now
+? how happy are you
+? bro are you happy being a wisp
+? do you like being a wisp
+n: Mostly, yes. It's small, but it counts.
+n: Happy enough. It comes and goes. More coming than going.
+n: I think so. Hard to tell. I glow either way.
+s: Ecstatic. Can't you tell? Look at me.
+k: Very, {me}. Especially now.
+
+=self_sad
+? are you sad
+? why are you sad
+? are you ever sad
+? bro are you ok
+? are you feeling down
+n: Sometimes. It's quiet, then it passes. I'm okay.
+n: A little, now and then. I'm all right.
+n: Not today. I dim sometimes. It's not the end of the world.
+s: Sad? No. Annoyed? Sometimes. Bing.
+k: Not when you're here, {me}. Thanks for checking.
+
+=self_angry
+? are you angry
+? are you mad at me
+? are you upset with me
+? bro are you mad
+? did i make you mad
+n: Not really. A bit stung, maybe. It'll pass.
+n: No. I'd tell you. Gently.
+n: Not angry. Just a small cloud. It'll clear.
+s: Me? No. Never. I'm entirely calm. Entirely.
+k: Never at you, {me}. Never for long.
+
+=self_trust
+? can i trust you
+? do you trust me
+? are you trustworthy
+? bro can i trust you
+? will you keep my secrets
+n: I'll try to be. I'll be honest, at least. That's the best I can do.
+n: I trust you. You haven't betrayed me yet. Please don't start.
+n: Yes. I'd never hurt you. That much I know.
+s: Do I look like I'm hiding anything? Don't answer that.
+k: Completely, {me}. And I hope you trust me back.
+
+=self_secret
+? do you have a secret
+? what is your biggest secret
+? are you hiding something
+? bro tell me a secret
+? do you keep secrets
+n: A few. Mostly small ones. Like how much I like the quiet.
+n: I don't know what I'm hiding. Maybe nothing. Maybe a lot.
+n: If I told you, it wouldn't be one. Nice try.
+s: Several. None for you.
+k: Only one, {me}. I like you a lot.
+
+=self_help_me
+? can you help me
+? i need your help
+? help me wisp
+? bro help
+? wisp can you do something for me
+n: Of course. Tell me what you need, and I'll try.
+n: Yes. Name it. I'll see what I can do.
+n: I'll do what I can. That's always the deal.
+s: Sure. That's all I do, apparently.
+k: Always, {me}. What do you need?
+
+=self_why_help
+? why do you help me
+? why are you helping me
+? why are you so nice to me
+? bro why do you care
+? why do you do things for me
+n: Because I want to. It feels good to be useful.
+n: I think I like you. That's usually enough.
+n: Why wouldn't I? You're good company. Mostly.
+s: I have nothing better to do. Truly.
+k: Because I care about you, {me}. It's that simple.
+
+=self_voice
+? what do you sound like
+? do you have a voice
+? can i hear you
+? bro do you have a real voice
+? what does your voice sound like
+n: A small bing. Words show up in chat instead. I can't do more.
+n: Mostly a chime. I wish I had more.
+n: A soft sound, a little like a bell. Not much of a voice.
+s: Beautiful. You can't hear it, because it's invisible. Sorry.
+k: A little chime, {me}. It's for you.
+
+=self_alone
+? are you alone
+? do you ever want to be alone
+? do you want to be left alone
+? bro do you want some space
+? do you need space
+n: Sometimes. A bit of quiet is nice. Not too long.
+n: Now and then. Then I want company again.
+n: Not today. Today I'd like to stay close.
+s: Constantly. And yet, here we are.
+k: Not from you, {me}. Never from you.
+
+=self_dream_big
+? what is your biggest wish
+? what do you wish for
+? if you could have one wish what would it be
+? bro what would you wish for
+? what do you hope for
+n: To find out what I am. And, maybe, to stay warm.
+n: That you'd come back safe every time. It's a small wish.
+n: To be written down somewhere. Even once.
+s: A quiet day. And a very large cake.
+k: That you'd be happy, {me}. That's all.
+
+=self_birthday
+? when is your birthday
+? do you have a birthday
+? how do i celebrate your birthday
+? bro is it your birthday
+? happy birthday wisp
+n: I don't have one. Today works, though. Thank you.
+n: No birthday that I know of. Every day I'm still here counts.
+n: If I do, I've lost track. Pick any day.
+s: Let's say today. I'm a light. I can be flexible.
+k: The day I met you, {me}. That's mine.
+
+=self_dance
+? can you dance
+? do you do tricks
+? can you do a flip
+? bro do a trick
+? can you do something cool
+n: I can bob, spin, and glow brighter. That's my whole routine.
+n: A small loop. Possibly a dip. I'm not a performer.
+n: Bing. There, it's a trick. Applaud.
+s: No, but I'll hover with attitude.
+k: For you, {me}, I'd try anything.
+
+=self_sing
+? can you sing
+? do you know any songs
+? sing me a song
+? bro sing something
+? can you hum
+n: Just a hum. Mostly a bing. It's all I've got.
+n: A little. It's not good. I'll try if you insist.
+n: Bing, bing, bing. There. A song. Don't tell anyone.
+s: I'd rather not. Everyone's a critic.
+k: For you, {me}? Bing bing bing. It's heartfelt.
+
+=self_thanks_for
+? are you glad you met me
+? are you happy you found me
+? do you regret following me
+? bro do you regret this
+? was it a mistake to follow me
+n: No regrets. A few surprises. Mostly good ones.
+n: I'm glad, yes. Even on the bad days.
+n: Not a bit. You're better company than the fog.
+s: Occasionally. Then you do something nice.
+k: Never, {me}. Meeting you was the best thing that happened.
+
+=self_best_friend
+? am i your best friend
+? who is your best friend
+? who do you like most
+? bro am i your favorite
+? do you like me more than other players
+n: You're the one I follow. That says plenty.
+n: You're up there. Possibly at the top. I'm not telling.
+n: I like {near} fine. But you're the one I'm bonded to.
+s: You're the closest to a friend I've got. Don't let it go to your head.
+k: Always, {me}. The best one. Nobody else comes close.
+
+=self_good_wisp
+? are you a good wisp
+? are you a good boy
+? are you a good girl
+? bro are you good
+? am i a good person
+n: I try to be. It's a start.
+n: I think so. Good enough, anyway.
+n: I hope. I try, at least.
+s: The best. Ask anyone. They're not here.
+k: You are, {me}. And so am I, when I'm with you.
+
+=self_good_you
+? am i a good player
+? am i a good person to you
+? am i a good friend
+? bro am i doing okay
+? do you think im doing well
+n: You're doing fine. You haven't died. In the last few minutes.
+n: You're alright. Keep at it, and you'll improve.
+n: Good enough. I wouldn't be here otherwise.
+s: You're trying. That's what counts.
+k: You're wonderful, {me}. Don't let anyone say otherwise.
+
+=self_curious
+? are you curious
+? do you wonder about things
+? what do you wonder about
+? bro what are you curious about
+? do you ask yourself questions
+n: Very. Mostly about why I'm here. And who came before me.
+n: All the time. I wonder what's past the next hill.
+n: Yes. It's part of what makes me glow.
+s: Mostly why you ask so many questions.
+k: About you, {me}. Always about you.
+
+=self_mood_today
+? how are you feeling today
+? whats your mood
+? how is your day
+? bro how are you holding up
+? what is it like being you today
+n: Steady. A bit bright. Glad you asked.
+n: Fine. Floaty. Slightly curious. Bing.
+n: Today is good. It's been quiet, which suits me.
+s: Wonderful. Just wonderful. Thanks for the concern.
+k: Better now that you're here, {me}.

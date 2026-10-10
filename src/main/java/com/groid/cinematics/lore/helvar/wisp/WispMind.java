@@ -65,7 +65,8 @@ public final class WispMind {
         String slot = "", lastText = "";
         Parse lastParse;
         int stage, lost, insults, chats;
-        long at, lastAt, insultAt, overheardAt, guessUntil;
+        long at, lastAt, insultAt, overheardAt, guessUntil, convoUntil, unnamedAt;
+        int humanReplies;
         boolean fresh;
         Intent guess;
         Pending pend;
@@ -121,6 +122,41 @@ public final class WispMind {
 
     /** The player said {@code text} to the Wisp. {@code named}: they used its name (so it comes if it was not here, even if it had been turned off). */
     public static void hear(ServerPlayer p, String text, boolean named) {
+        hear(p, text, named, false);
+    }
+
+    /** How long, after it last heard from them, an unnamed message still counts as being said to it: it is out, so they are probably talking to it. */
+    static final int CONVO = 20 * 75;
+
+    /**
+     * Is this player in a conversation with their Wisp? It is out, they talked to it lately, and no one else has been chatting with them in between: the
+     * more other players answer them, the shorter the window gets (see {@link #noteChat}).
+     */
+    static boolean inConvo(ServerPlayer p, long now) {
+        Memory m = MEM.get(p.getUUID());
+        return m != null && now <= m.convoUntil;
+    }
+
+    /**
+     * Every chat line, from anyone, before it is routed. If someone else answers a player's unnamed line within a few seconds, that line was for them and not for the
+     * Wisp: the window closes and it learns (humanReplies) to wait for its name from a player whose chat is busy with people.
+     */
+    static void noteChat(ServerPlayer speaker, String text, long now) {
+        for (var e : MEM.entrySet()) {
+            if (e.getKey().equals(speaker.getUUID())) continue;
+            Memory m = e.getValue();
+            if (m.unnamedAt > 0 && now - m.unnamedAt < 20 * 12) {
+                m.convoUntil = 0;
+                m.unnamedAt = 0;
+                m.humanReplies = Math.min(6, m.humanReplies + 1);
+            }
+        }
+        Memory own = MEM.get(speaker.getUUID());
+        if (own != null && WispPlayers.named(speaker, WispTalk.tokens(text)) != null) own.convoUntil = 0;     // they said another player's name: it is for them
+    }
+
+    /** {@code convo}: not named, but it is out and they have been talking to it, so a plausible message is taken as meant for it. */
+    public static void hear(ServerPlayer p, String text, boolean named, boolean convo) {
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return;
         Wisps.Mood mood = Wisps.mood(p);
         if (mood == Wisps.Mood.OFF && !named) return;
@@ -129,8 +165,10 @@ public final class WispMind {
         if (now - m.at < 5) return;
         Parse parse = WispTalk.parse(text);
         List<String> toks = WispTalk.tokens(text);
-        if (!named && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
+        if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
+        m.unnamedAt = named ? 0 : now;
+        m.convoUntil = now + Math.max(20 * 25, CONVO - m.humanReplies * 20 * 15);
         // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like. "AYO WISP" is only a hello.
         Intent in0 = parse.intent();
         if (WispTalk.shouted(text) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
@@ -174,6 +212,12 @@ public final class WispMind {
         if (m.guess != null && now <= m.guessUntil && (parse.intent() == Intent.YES || parse.intent() == Intent.NO)) {
             parse = parse.intent() == Intent.YES ? new Parse(m.guess, "", 3, null) : new Parse(Intent.ACK, "", 1.5, null);
             m.guess = null;
+        }
+        Intent pin = parse.intent();
+        if ((pin == Intent.UNKNOWN || pin == Intent.CHAT || pin == Intent.WHEREAMI || pin == Intent.HOWRU || pin == Intent.WHO || pin == Intent.WHATISTHAT || pin == Intent.STATUS) && !toks.isEmpty() && WispPlayers.named(p, toks) != null) {
+            boolean ask = false;                                              // "where is nate", "what is nate doing", "is nate close": a question about them, not a mention
+            for (String t : toks) ask |= java.util.Set.of("where", "doing", "close", "near", "far", "health", "hurt", "holding", "online", "alive", "nearby", "up", "wheres", "what", "how", "is").contains(t);
+            if (ask || text.contains("?")) parse = new Parse(Intent.PLAYERS, "", 2.5, null);
         }
         WispSpots.Spot spot = WispSpots.named(p, toks);
         if (spot != null && !EnumSet.of(Intent.WAYPOINT_SET, Intent.WAYPOINT_LIST, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.FETCH, Intent.GIFT, Intent.ALERT, Intent.COME, Intent.STAY).contains(parse.intent())) {
@@ -251,6 +295,16 @@ public final class WispMind {
         reply(w, out, extra);
     }
 
+    /** In a conversation, is this plain message plausibly for it (a question, a greeting, a command, a short remark, talk of "you")? Long chatter and a bare "ok" are not. */
+    private static boolean convoFits(Parse parse, List<String> toks, String text, Memory m) {
+        if (toks.isEmpty() || toks.size() > 16) return false;
+        Intent in = parse.intent();
+        if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
+        boolean you = text.contains("?");
+        for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur");
+        return you && toks.size() <= 12 || toks.size() <= 4;
+    }
+
     private static final Set<String> ORDINAL = Set.of("first", "second", "third", "last", "1st", "2nd", "3rd", "both", "all", "each", "every", "either", "latter", "former");
 
     /**
@@ -316,7 +370,21 @@ public final class WispMind {
         if (parse.intent() != Intent.MORE && parse.intent() != Intent.UNKNOWN) m.stage = 0;
         if (parse.intent() != Intent.UNKNOWN) m.lost = 0;
         if (parse.intent() != Intent.INSULT && now - m.insultAt > 20 * 120) m.insults = 0;
+        int temper = switch (WispFeelings.tier(p, now)) {
+            case ADORES, FRIENDLY -> 1;
+            case COOL, HURT, FED_UP -> -1;
+            default -> 0;
+        };
+        Intent qin = parse.intent();
+        if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.WHO || qin == Intent.HOWRU || qin == Intent.ACK || qin == Intent.LORE || qin == Intent.STATUS || qin == Intent.HELP) {
+            String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN ? 0.6 : 0.8);
+            if (qa != null) return L(fill(qa, level, p));
+        }
         switch (parse.intent()) {
+            case AROUND:
+                return around(level, p, temper);
+            case PLAYERS:
+                return WispPlayers.report(level, p, WispPlayers.named(p, WispTalk.tokens(text)), temper);
             case HELLO:
                 if (WispTalk.tokens(text).isEmpty()) return L(m.fresh ? "Here! What's up?" : "Yes?");
                 return L(any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
@@ -637,6 +705,77 @@ public final class WispMind {
         return L(s.name() + ", about " + Math.round(dist / 10) * 10 + " blocks " + Wisps.compass(p, at.getX(), at.getZ()) + ".");
     }
 
+    /** {@code {me}} and {@code {near}} in a canned line: their name, and the nearest other player's (or "your friend"). */
+    private static String fill(String line, ServerLevel level, ServerPlayer p) {
+        if (line.indexOf('{') < 0) return line;
+        String near = WispPlayers.nearest(level, p);
+        return line.replace("{me}", p.getGameProfile().getName()).replace("{near}", near != null ? near : "your friend");
+    }
+
+    /** Anything that wants them dead: Enemy mobs, monsters by category (modded bosses and swarms often are not {@code Enemy}), and anything already after them. */
+    private static boolean hostile(Entity e, ServerPlayer p) {
+        if (!(e instanceof Mob mob) || !mob.isAlive() || e.getPersistentData().contains(Units.KIND)) return false;
+        return e instanceof Enemy || e.getType().getCategory() == net.minecraft.world.entity.MobCategory.MONSTER || mob.getTarget() == p;
+    }
+
+    private static String plural(String name, int n) {
+        return n == 1 ? name : name.endsWith("s") ? name : name + "s";
+    }
+
+    /** "What's around me": everything alive within 32 blocks, by kind: what is hostile first (with the nearest), then the rest, then other players. Sarcastic or sincere by how it feels. */
+    private static List<String> around(ServerLevel level, ServerPlayer p, int temper) {
+        RandomSource r = level.random;
+        Map<EntityType<?>, int[]> hostile = new java.util.LinkedHashMap<>(), calm = new java.util.LinkedHashMap<>();
+        Map<EntityType<?>, Entity> nearest = new HashMap<>();
+        List<LivingEntity> all = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32), e -> e != p && e.isAlive() && !e.isSpectator() && !(e instanceof Wisp)
+                && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand) && !(e instanceof net.minecraft.world.entity.player.Player)));
+        all.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(p)));
+        int hostiles = 0;
+        for (LivingEntity e : all) {
+            boolean h = hostile(e, p);
+            (h ? hostile : calm).computeIfAbsent(e.getType(), k -> new int[1])[0]++;
+            nearest.putIfAbsent(e.getType(), e);
+            if (h) hostiles++;
+        }
+        List<String> out = new ArrayList<>();
+        if (hostiles > 0) {
+            List<String> bits = new ArrayList<>();
+            int shown = 0;
+            for (var e : hostile.entrySet()) {
+                if (shown++ >= 4) break;
+                Entity n = nearest.get(e.getKey());
+                int c = e.getValue()[0];
+                bits.add(c + " " + plural(nameOf(e.getKey()), c) + " (nearest " + Math.round(n.distanceTo(p)) + " " + Wisps.compass(p, n.getX(), n.getZ()) + ")");
+            }
+            String more = hostile.size() > 4 ? ", and more besides" : "";
+            String head = hostiles >= 8 ? variant(r, temper < 0 ? "Oh, nothing much. Just " : "Brace yourself. ", temper < 0 ? "A tiny crowd, is all. " : "That's a lot. ", "Busy. ")
+                    : variant(r, temper < 0 ? "Oh, you know. Death. " : "Hostile: ", "Not friendly: ", temper < 0 ? "Since you ask, " : "Careful. ");
+            out.add(head + String.join("; ", bits) + more + ".");
+            if (hostiles >= 8) out.add(temper < 0 ? variant(r, "Might want a plan. Or a door.", "Run. That's a suggestion. I'm a light, not a general.") : variant(r, "Don't take them all at once. Back up, use a choke point.", "I'd leave, or fight from a wall."));
+        }
+        if (!calm.isEmpty()) {
+            List<String> bits = new ArrayList<>();
+            int shown = 0, rest = 0;
+            for (var e : calm.entrySet()) {
+                if (shown++ >= 4) {
+                    rest += e.getValue()[0];
+                    continue;
+                }
+                bits.add(e.getValue()[0] + " " + plural(nameOf(e.getKey()), e.getValue()[0]));
+            }
+            out.add((hostiles > 0 ? "Otherwise: " : variant(r, "Mostly harmless: ", "Calm things: ", "Nothing hostile. Just ")) + String.join(", ", bits) + (rest > 0 ? ", and " + rest + " other creatures" : "") + ".");
+        }
+        List<ServerPlayer> pals = WispPlayers.near(level, p, 32);
+        if (!pals.isEmpty()) {
+            List<String> bits = new ArrayList<>();
+            for (ServerPlayer o : pals.subList(0, Math.min(3, pals.size()))) bits.add(o.getGameProfile().getName() + " (" + Math.round(o.distanceTo(p)) + " " + Wisps.compass(p, o.getX(), o.getZ()) + ")");
+            out.add("And " + String.join(", ", bits) + (pals.size() > 3 ? " and others" : "") + (pals.size() == 1 ? ", who looks real." : ", real people."));
+        }
+        if (out.isEmpty()) out.add(temper < 0 ? variant(r, "Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.", "Air. Some more air. You wanted more than air?") : variant(r, "Nothing alive within 32 blocks. Quiet.", "Empty, as far as I can feel. Peaceful.", "Not a soul. Well. Me."));
+        else if (hostiles == 0 && temper < 0 && r.nextInt(3) == 0) out.add("Disappointing, I know.");
+        return out;
+    }
+
     private static List<String> threats(ServerLevel level, ServerPlayer p) {
         List<String> out = new ArrayList<>();
         Mob rider = SoulRiders.active(level, p);
@@ -650,7 +789,7 @@ public final class WispMind {
         if (Camps.near(level, p.blockPosition(), 160)) out.add("One of his camps is within 160 blocks.");
         int units = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(40), e -> e.isAlive() && e.getPersistentData().contains(Units.KIND)).size();
         if (units > 0) out.add(units + " of his within 40 blocks.");
-        int h = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), e -> e instanceof Enemy && e.isAlive() && !e.getPersistentData().contains(Units.KIND)).size();
+        int h = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), e -> hostile(e, p)).size();
         if (h > 0) out.add(h + " hostile thing" + (h == 1 ? "" : "s") + " within 24 blocks.");
         if (out.isEmpty()) out.add(variant(level.random, "Nothing I can feel. For now.", "All quiet. Suspiciously quiet.", "Nothing near you that wants you dead. Enjoy it.", "Clear, as far as I can feel."));
         return out;

@@ -4701,3 +4701,94 @@ G|GIFTS|mend|heal me wisp
 G|GIFTS|mend|heal me up
 G|GIFTS|lantern|light up the way
 G|GIFTS|lantern|light my way
+
+# regexes: the shapes of things people say (matched after slang is put right)
+R|HELLO|2.0|(what|whats|wat) (is )?(up|good|new|poppin|popping|crackin|cracking|happening|going on)
+R|HELLO|2.0|(sup|wassup|wazzup|waddup|whaddup|hows life|hows everything|hows it hanging)
+R|HELLO|2.0|(are )?you (there|here|awake|alive|around|listening|with me|still there|still here)
+R|HELLO|2.0|(can|do) you hear me
+R|HOWRU|2.2|(how|hows) (are|r|is) (you|ya|u|it going|everything|life|things)( doing| holding up| feeling)?
+R|HOWRU|2.2|(you|u) (ok|okay|good|alright|fine|well|ready|bored|tired|happy|sad|sleepy|hungry|lonely)
+R|HOWRU|2.2|(what|wat) (are )?(you|u) (doing|up to|thinking|thinking about|been up to|got going)
+R|HOWRU|2.0|(how|hows) (about|abt) you
+R|HOWRU|2.0|(did|do) you (miss|like|enjoy) (me|it|this|being here)
+R|WHO|2.2|(who|what) (are|r|is) (you|u)( really| even| exactly)?
+R|WHO|2.2|(what|wat) (is )?your (deal|story|purpose|job|point)
+R|WHO|2.0|(what|wat) (are )?you (even )?(for|supposed to be|doing here)
+R|COME|2.2|(come|get|float|fly|swing|swoop|drift|hover) (back |over |down |closer )?(here|to me|over here|near me|by me|with me|back)
+R|COME|2.2|^(where|wher) (are|r|did) (you|u)( go| went| at| now)?$
+R|COME|2.0|(i|we) need you( here| now| back)?
+R|STAY|2.2|(follow|stick with|stay with|keep up with|stay close to|stay near) me
+R|STAY|2.0|dont (go|float|wander|fly) (off|away|far)
+R|HELP|2.2|(i|we) (need|want) (some |a |your )?(help|hand|assistance)
+R|HELP|2.2|(can|could|would|will) you (help|assist|give me a hand|lend a hand)
+R|HELP|2.0|what can you (do|help with|offer)
+R|HELP|2.0|what do you do
+R|THREATS|2.2|(is|are) (it|there|things|we|i) (safe|clear|ok|okay|dangerous)( here| nearby| around| ahead)?
+R|THREATS|2.2|(anything|anyone|any|something|somebody) (dangerous|hostile|scary|nasty|bad|coming|lurking|nearby|near|around|close)
+R|THREATS|2.2|(watch|check|look|scan|keep an eye) (out|around|ahead|behind|my back|for (danger|enemies|mobs|monsters|threats))
+R|MOBCHECK|2.0|(do|can) you (see|spot|sense|notice|detect) (any|anything|something|a|an|the)
+R|WHEREAMI|2.2|(where|wher) (am|are|is) (i|we|this|here)( at| right now| now)?
+R|WHEREAMI|2.2|(which|what) (way|direction) (is|do i|should i|do we|should we) (go|head|take|walk)?
+R|WHEREAMI|2.0|^(which|what) way$
+R|WHEREAMI|2.2|(i|we) (am|are|got|have gotten|have got) (lost|stuck|turned around|confused)
+R|THANKS|2.2|(thanks|thank you|thx|ty|tysm|tyvm|cheers|appreciate it|much appreciated|nice one|good one|good job|great job|well done|nice work|good work|you rock|youre the best|youre awesome|youre great|youre amazing|love you)
+R|THANKS|2.0|(you|u) (are|r) (so |really |actually )?(useful|helpful|good|great|awesome|amazing|the best|cool|cute|sweet|nice|handy|a lifesaver|a legend)
+R|THANKS|2.0|(good|nice|great|best|cute|brave|smart|clever) (wisp|boy|girl|ghost|light|friend|helper|little guy|little light|spirit)
+R|INSULT|2.2|(you|u) (are|r) (so |really |actually )?(useless|stupid|dumb|annoying|trash|garbage|worthless|bad|terrible|awful|dumb as|an idiot|a joke|pathetic|broken)
+R|INSULT|2.2|(shut|shutup) (up|it|your mouth)
+R|SILENCE|2.2|(shut|be|keep) (up|quiet|silent|still)
+R|SILENCE|2.0|(stop|quit) (talking|chatting|speaking|yapping|rambling|babbling|whining|nagging)
+R|GO_AWAY|2.2|(go|get|buzz|fly|float|drift|piss) (away|off|lost|out|home|elsewhere)
+R|GO_AWAY|2.0|(leave|ditch|beat|scram|shoo|vanish|disappear)( me| now| please)?
+R|GO_AWAY|2.0|(i|we) (dont|do not) need you( now| right now| anymore| today)?
+R|GOODBYE|2.2|(bye|goodbye|farewell|cya|see you|see ya|later|laters|goodnight|night night|gn|good night|im (off|out|leaving|done|going to bed|going offline|logging off|heading out)|gtg|ttyl|brb|afk|talk to you later)
+R|JOKE|2.2|(tell|say|give|hit) me (a |another |one |some )?(joke|pun|funny|something funny|something fun|story|fun fact|fact)
+R|JOKE|2.0|(im|i am|so) (bored|boring)
+R|JOKE|2.0|(make|cheer) me (laugh|smile|up)
+R|JOKE|2.0|(entertain|amuse) me
+R|YES|2.0|(yes|yeah|yep|yup|yas|sure|sure thing|of course|absolutely|definitely|please do|go ahead|do it|go for it|why not|sounds good|lets do it|lets go)
+R|NO|2.0|(no|nope|nah|not now|no thanks|no thank you|not really|never mind|nevermind|forget it|skip it|dont bother|dont worry about it)
+R|LAUGH|2.0|(lol|lmao|lmfao|rofl|haha|hahaha|hehe|heh|xd|kek|pfft)
+R|WHATISTHAT|2.2|(what|wat) (is|are|was|were) (that|this|these|those|it|they)( thing| noise| sound| over there| up there| down there)?
+R|WHATISTHAT|2.0|(what|wat) (the heck|the hell)? ?(is|was) (that|this)
+R|HELLO|1.5|(im|i am) (back|here|on|online|ready)
+R|ALERT|2.4|(im|i am|we are|were) (dying|about to die|going to die|gonna die|low|almost dead|nearly dead|in trouble|being attacked|getting (killed|destroyed|hit))
+R|ALERT|2.4|(help|save) (me|us)( now| please| quick| fast)?
+R|ALERT|2.2|(i|we) (almost|nearly|barely) (died|die|lost)
+R|HEAT|2.2|(how|what) (is|are|do) (it|things|we|i) (look|looking|looks)( like)?
+R|ACK|1.5|(ok|okay|alright|aight|fine|cool|nice|neat|sweet|got it|understood|i see|oh i see|makes sense|true|right|fair enough|good to know|noted|thats cool|thats nice|thats good|thats great)
+R|CHAT|1.6|(what|wat|how) (do|did|would|are|r) you (think|feel|like|know|remember|want|see)( about| of)?
+R|CHAT|1.6|(do|did) you (like|love|hate|know|remember|have|see|want|think|feel|ever)
+R|CHAT|1.6|(are|r) you (a |an |the |real|alive|human|ai|bot|ghost|spirit|friend|sentient|happy|scared|afraid|lonely)
+R|CHAT|1.6|(why|how|where|when) (are|r|did|do|were) you
+
+# players
+C|PLAYERS|2.4|who is online
+C|PLAYERS|2.4|whos online
+C|PLAYERS|2.4|who else is here
+C|PLAYERS|2.4|who else is online
+C|PLAYERS|2.4|who is around
+C|PLAYERS|2.4|whos around
+C|PLAYERS|2.4|who is near me
+C|PLAYERS|2.4|whos near me
+C|PLAYERS|2.4|who is nearby
+C|PLAYERS|2.4|any players near me
+C|PLAYERS|2.4|any players nearby
+C|PLAYERS|2.4|any players online
+C|PLAYERS|2.4|is anyone near me
+C|PLAYERS|2.4|is anyone online
+C|PLAYERS|2.4|is anybody online
+C|PLAYERS|2.4|is anyone around
+C|PLAYERS|2.4|are there other players
+C|PLAYERS|2.4|are there any players
+C|PLAYERS|2.4|who is playing
+C|PLAYERS|2.4|list players
+C|PLAYERS|2.4|player list
+C|PLAYERS|2.4|where are the other players
+C|PLAYERS|2.4|where is everyone
+C|PLAYERS|2.4|where is everybody
+C|PLAYERS|2.4|where are my friends
+C|PLAYERS|2.4|how many players are online
+C|PLAYERS|2.4|whos here
+C|PLAYERS|2.4|who is here
