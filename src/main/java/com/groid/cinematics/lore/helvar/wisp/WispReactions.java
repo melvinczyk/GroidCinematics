@@ -79,6 +79,7 @@ public final class WispReactions {
             Wisps.remark(p, 1.0, 20, "The Rider falls. ...I'm not sure I'm allowed to cheer. I'm cheering.", "He's down. Your soul's yours again. Helvar will have noticed.");
             return;
         }
+        if (WispFights.bossDown(p, e.getEntity())) return;
         var key = ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType());
         if (key == null) return;
         switch (key.getPath()) {
@@ -94,6 +95,7 @@ public final class WispReactions {
     /** Every two seconds per player (called from {@link Wisps}): the slow things. */
     static void tick(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
+        WispFights.tick(level, p);
         long now = level.getGameTime();
         int debt = p.getPersistentData().getInt(SoulRiders.DEBT);
         if (debt >= 3) {
