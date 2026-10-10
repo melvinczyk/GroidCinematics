@@ -1,0 +1,4703 @@
+# The Wisp's phrasebook, loaded by WispLexicon. C|INTENT|weight|phrase  or  G|TABLE|value|phrase. Pruned: no phrase here contains a shorter one of the same meaning.
+C|ACK|1.3|ah alright
+C|ACK|1.3|ah cool
+C|ACK|1.3|ah fair
+C|ACK|1.3|ah neat
+C|ACK|1.3|ah nice
+C|ACK|1.3|ah right
+C|ACK|1.3|ah true
+C|ACK|1.3|ahh
+C|ACK|1.3|ahhh
+C|ACK|1.3|aight cool
+C|ACK|1.3|aight fair
+C|ACK|1.3|aight fine
+C|ACK|1.3|aight sounds good
+C|ACK|1.3|aight sounds great
+C|ACK|1.3|aight that works
+C|ACK|1.3|aight then
+C|ACK|1.3|all good
+C|ACK|1.3|all is well
+C|ACK|1.3|alright cool
+C|ACK|1.3|alright fair
+C|ACK|1.3|alright fine
+C|ACK|1.3|alright sounds good
+C|ACK|1.3|alright sounds great
+C|ACK|1.3|alright that works
+C|ACK|1.3|alright then
+C|ACK|1.3|bet wisp
+C|ACK|1.3|deadass
+C|ACK|1.3|facts wisp
+C|ACK|1.3|fair do
+C|ACK|1.3|fair dos
+C|ACK|1.3|fair enough wisp
+C|ACK|1.3|fair play
+C|ACK|1.3|fair point
+C|ACK|1.3|fr fr
+C|ACK|1.3|frfr
+C|ACK|1.3|good to know
+C|ACK|1.3|got it wisp
+C|ACK|1.3|gotcha wisp
+C|ACK|1.3|hmm wisp
+C|ACK|1.3|huh wisp
+C|ACK|1.3|i get it wisp
+C|ACK|1.3|i get what you did there
+C|ACK|1.3|i get what you mean
+C|ACK|1.3|i guess
+C|ACK|1.3|i see wisp
+C|ACK|1.3|i suppose
+C|ACK|1.3|i understand wisp
+C|ACK|1.3|if you say so
+C|ACK|1.3|ig
+C|ACK|1.3|interesting wisp
+C|ACK|1.3|its alright
+C|ACK|1.3|its chill
+C|ACK|1.3|its cool
+C|ACK|1.3|its fine
+C|ACK|1.3|makes sense wisp
+C|ACK|1.3|meh
+C|ACK|1.3|no big deal
+C|ACK|1.3|no biggie
+C|ACK|1.3|no cap
+C|ACK|1.3|no lie
+C|ACK|1.3|no problem
+C|ACK|1.3|no stress
+C|ACK|1.3|no worries
+C|ACK|1.3|not gonna lie
+C|ACK|1.3|noted wisp
+C|ACK|1.3|np
+C|ACK|1.3|oh alright
+C|ACK|1.3|oh cool
+C|ACK|1.3|oh fair
+C|ACK|1.3|oh neat
+C|ACK|1.3|oh nice
+C|ACK|1.3|oh right
+C|ACK|1.3|oh true
+C|ACK|1.3|oh wow
+C|ACK|1.3|ohh
+C|ACK|1.3|ohhh
+C|ACK|1.3|ok wisp
+C|ACK|1.3|okay wisp
+C|ACK|1.3|on god
+C|ACK|1.3|ong
+C|ACK|1.3|ooh
+C|ACK|1.3|oooh
+C|ACK|1.3|ooooh
+C|ACK|1.3|period
+C|ACK|1.3|periodt
+C|ACK|1.3|real
+C|ACK|1.3|say less
+C|ACK|1.3|sheesh
+C|ACK|1.3|slay
+C|ACK|1.3|so true
+C|ACK|1.3|thats cool
+C|ACK|1.3|thats fair
+C|ACK|1.3|thats neat
+C|ACK|1.3|thats nice
+C|ACK|1.3|thats true
+C|ACK|1.3|thats valid
+C|ACK|1.3|too true
+C|ACK|1.3|understood wisp
+C|ACK|1.3|we good
+C|ACK|1.3|were cool
+C|ACK|1.3|were fine
+C|ACK|1.3|were good
+C|ACK|1.3|whatever
+C|ACK|1.3|word wisp
+C|ALERT|2.6|aid me
+C|ALERT|2.6|all hands on deck
+C|ALERT|2.6|assistance please
+C|ALERT|2.6|barely alive
+C|ALERT|2.6|barely hanging on
+C|ALERT|2.6|barely holding on
+C|ALERT|2.6|barely surviving
+C|ALERT|2.6|code red
+C|ALERT|2.6|emergency wisp
+C|ALERT|2.6|half a heart left
+C|ALERT|2.6|hanging by a thread
+C|ALERT|2.6|help wisp
+C|ALERT|2.6|i aint gonna make it
+C|ALERT|2.6|i am about to die
+C|ALERT|2.6|i am dying wisp
+C|ALERT|2.6|i am in danger
+C|ALERT|2.6|i cant survive this
+C|ALERT|2.6|i cant take any more hits
+C|ALERT|2.6|i cant take much more
+C|ALERT|2.6|i might die
+C|ALERT|2.6|i need aid
+C|ALERT|2.6|i need an assist
+C|ALERT|2.6|i need some hearts
+C|ALERT|2.6|i wont make it
+C|ALERT|2.6|i wont survive this
+C|ALERT|2.6|im about to be killed
+C|ALERT|2.6|im about to die wisp
+C|ALERT|2.6|im about to get killed
+C|ALERT|2.6|im absolutely cooked
+C|ALERT|2.6|im almost dead wisp
+C|ALERT|2.6|im at 1 heart
+C|ALERT|2.6|im at 2 hearts
+C|ALERT|2.6|im at half a heart
+C|ALERT|2.6|im at one heart
+C|ALERT|2.6|im at two hearts
+C|ALERT|2.6|im being attacked
+C|ALERT|2.6|im being chased
+C|ALERT|2.6|im being hunted
+C|ALERT|2.6|im cooked
+C|ALERT|2.6|im dead meat
+C|ALERT|2.6|im done for
+C|ALERT|2.6|im dying wisp
+C|ALERT|2.6|im finished
+C|ALERT|2.6|im getting attacked
+C|ALERT|2.6|im getting destroyed
+C|ALERT|2.6|im getting killed
+C|ALERT|2.6|im getting surrounded
+C|ALERT|2.6|im getting swarmed
+C|ALERT|2.6|im getting wrecked
+C|ALERT|2.6|im going to die wisp
+C|ALERT|2.6|im gonna die
+C|ALERT|2.6|im gonna get killed
+C|ALERT|2.6|im in big trouble
+C|ALERT|2.6|im in danger
+C|ALERT|2.6|im in deep trouble
+C|ALERT|2.6|im in serious trouble
+C|ALERT|2.6|im nearly dead
+C|ALERT|2.6|im not going to survive
+C|ALERT|2.6|im not gonna make it
+C|ALERT|2.6|im on my last heart
+C|ALERT|2.6|im on my last hp
+C|ALERT|2.6|im on my last legs
+C|ALERT|2.6|im on my last life
+C|ALERT|2.6|im out of health
+C|ALERT|2.6|im so cooked
+C|ALERT|2.6|im so dead
+C|ALERT|2.6|im stuck and dying
+C|ALERT|2.6|im surrounded
+C|ALERT|2.6|im toast
+C|ALERT|2.6|im trapped
+C|ALERT|2.6|im under attack
+C|ALERT|2.6|its after me
+C|ALERT|2.6|its chasing me
+C|ALERT|2.6|its coming for me
+C|ALERT|2.6|its hunting me
+C|ALERT|2.6|its urgent
+C|ALERT|2.6|mayday mayday
+C|ALERT|2.6|need a heal
+C|ALERT|2.6|need backup
+C|ALERT|2.6|need healing
+C|ALERT|2.6|need heals
+C|ALERT|2.6|oh god
+C|ALERT|2.6|one heart left
+C|ALERT|2.6|one hit and im dead
+C|ALERT|2.6|one hit away from death
+C|ALERT|2.6|one hit from death
+C|ALERT|2.6|one more hit and im dead
+C|ALERT|2.6|red alert
+C|ALERT|2.6|rescue
+C|ALERT|2.6|save me wisp
+C|ALERT|2.6|something is chasing me
+C|ALERT|2.6|something is hunting me
+C|ALERT|2.6|sos sos
+C|ALERT|2.6|they are after me
+C|ALERT|2.6|theyre after me
+C|ALERT|2.6|theyre chasing me
+C|ALERT|2.6|theyre coming for me
+C|ALERT|2.6|this is bad
+C|ALERT|2.6|this is not good
+C|ALERT|2.6|this is really bad
+C|ALERT|2.6|this is urgent
+C|ALERT|2.6|two hearts left
+C|CHATTY|2.2|appear more
+C|CHATTY|2.2|be around more
+C|CHATTY|2.2|be chattier
+C|CHATTY|2.2|be here more
+C|CHATTY|2.2|be more active
+C|CHATTY|2.2|be more chatty
+C|CHATTY|2.2|be more friendly
+C|CHATTY|2.2|be more present
+C|CHATTY|2.2|be more social
+C|CHATTY|2.2|be more talkative
+C|CHATTY|2.2|be more vocal
+C|CHATTY|2.2|be my company
+C|CHATTY|2.2|can we talk
+C|CHATTY|2.2|chat freely
+C|CHATTY|2.2|chat more wisp
+C|CHATTY|2.2|chat with me wisp
+C|CHATTY|2.2|chill with me
+C|CHATTY|2.2|come around more
+C|CHATTY|2.2|come by more
+C|CHATTY|2.2|come see me more
+C|CHATTY|2.2|could use company
+C|CHATTY|2.2|dont be shy
+C|CHATTY|2.2|drop by more
+C|CHATTY|2.2|drop in more
+C|CHATTY|2.2|entertain me wisp
+C|CHATTY|2.2|feel free to chat
+C|CHATTY|2.2|feel free to comment
+C|CHATTY|2.2|feel free to speak
+C|CHATTY|2.2|feel free to talk
+C|CHATTY|2.2|hang out more
+C|CHATTY|2.2|hang out with me more
+C|CHATTY|2.2|i am lonely
+C|CHATTY|2.2|i could use some company
+C|CHATTY|2.2|i enjoy talking to you
+C|CHATTY|2.2|i enjoy your company
+C|CHATTY|2.2|i like chatting with you
+C|CHATTY|2.2|i like having you around
+C|CHATTY|2.2|i like having you here
+C|CHATTY|2.2|i like it when you talk
+C|CHATTY|2.2|i like talking to you
+C|CHATTY|2.2|i like when you talk
+C|CHATTY|2.2|i like you wisp
+C|CHATTY|2.2|i like your company
+C|CHATTY|2.2|i love having you around
+C|CHATTY|2.2|i love talking to you
+C|CHATTY|2.2|i love your company
+C|CHATTY|2.2|i need a friend
+C|CHATTY|2.2|i need someone to chat with
+C|CHATTY|2.2|i need someone to talk to
+C|CHATTY|2.2|i really like you
+C|CHATTY|2.2|i want to chat
+C|CHATTY|2.2|i want to talk
+C|CHATTY|2.2|im bored wisp
+C|CHATTY|2.2|im lonely
+C|CHATTY|2.2|keep chatting
+C|CHATTY|2.2|keep it chatty
+C|CHATTY|2.2|keep me company please
+C|CHATTY|2.2|keep me entertained
+C|CHATTY|2.2|keep talking
+C|CHATTY|2.2|lets chat
+C|CHATTY|2.2|lets talk
+C|CHATTY|2.2|need company
+C|CHATTY|2.2|need some company
+C|CHATTY|2.2|say more
+C|CHATTY|2.2|say something more
+C|CHATTY|2.2|show up more
+C|CHATTY|2.2|speak freely
+C|CHATTY|2.2|speak more
+C|CHATTY|2.2|talk freely
+C|CHATTY|2.2|talk more wisp
+C|CHATTY|2.2|talk to me please
+C|CHATTY|2.2|talk with me
+C|CHATTY|2.2|visit me more
+C|CHATTY|2.2|visit more wisp
+C|CHATTY|2.2|wanna chat
+C|CHATTY|2.2|wanna chill
+C|CHATTY|2.2|wanna hang
+C|CHATTY|2.2|wanna talk
+C|CHATTY|2.2|you can chat
+C|CHATTY|2.2|you can talk as much as you like
+C|COME|2.0|appear wisp
+C|COME|2.0|are you around
+C|COME|2.0|are you asleep
+C|COME|2.0|are you awake
+C|COME|2.0|are you close
+C|COME|2.0|are you here
+C|COME|2.0|are you hiding
+C|COME|2.0|are you ignoring me
+C|COME|2.0|are you listening
+C|COME|2.0|are you near
+C|COME|2.0|are you nearby
+C|COME|2.0|are you still there
+C|COME|2.0|are you there wisp
+C|COME|2.0|can you hear me
+C|COME|2.0|come back wisp
+C|COME|2.0|come closer
+C|COME|2.0|come here wisp
+C|COME|2.0|come near
+C|COME|2.0|come out wisp
+C|COME|2.0|come over
+C|COME|2.0|come to me
+C|COME|2.0|get back wisp
+C|COME|2.0|get here wisp
+C|COME|2.0|get over here wisp
+C|COME|2.0|hurry up and come
+C|COME|2.0|i called for you
+C|COME|2.0|i called you
+C|COME|2.0|i need you wisp
+C|COME|2.0|i want you around
+C|COME|2.0|i want you at my side
+C|COME|2.0|i want you back
+C|COME|2.0|i want you beside me
+C|COME|2.0|i want you by my side
+C|COME|2.0|i want you here
+C|COME|2.0|i want you near me
+C|COME|2.0|i want you next to me
+C|COME|2.0|i was calling you
+C|COME|2.0|i was looking for you
+C|COME|2.0|ive been looking for you
+C|COME|2.0|manifest
+C|COME|2.0|materialize
+C|COME|2.0|miss you
+C|COME|2.0|missed you
+C|COME|2.0|pop in
+C|COME|2.0|pop out
+C|COME|2.0|pop up
+C|COME|2.0|return wisp
+C|COME|2.0|rise wisp
+C|COME|2.0|show up wisp
+C|COME|2.0|show yourself
+C|COME|2.0|wake up wisp
+C|FETCH|2.6|bring it wisp
+C|FETCH|2.6|bring me everything
+C|FETCH|2.6|bring me it
+C|FETCH|2.6|bring me my drops
+C|FETCH|2.6|bring me my gear
+C|FETCH|2.6|bring me my items
+C|FETCH|2.6|bring me my loot
+C|FETCH|2.6|bring me my stuff
+C|FETCH|2.6|bring me my things
+C|FETCH|2.6|bring me that
+C|FETCH|2.6|bring me the drops
+C|FETCH|2.6|bring me the gear
+C|FETCH|2.6|bring me the items
+C|FETCH|2.6|bring me the loot
+C|FETCH|2.6|bring me the stuff
+C|FETCH|2.6|bring me the things
+C|FETCH|2.6|bring me them
+C|FETCH|2.6|bring me these
+C|FETCH|2.6|bring me this
+C|FETCH|2.6|bring me those
+C|FETCH|2.6|bring that wisp
+C|FETCH|2.6|bring them wisp
+C|FETCH|2.6|bring these wisp
+C|FETCH|2.6|bring this wisp
+C|FETCH|2.6|bring those wisp
+C|FETCH|2.6|can you pick up the drops
+C|FETCH|2.6|collect all the drops
+C|FETCH|2.6|collect all the items
+C|FETCH|2.6|collect all the loot
+C|FETCH|2.6|collect all the stuff
+C|FETCH|2.6|collect all the things
+C|FETCH|2.6|collect everything
+C|FETCH|2.6|collect it wisp
+C|FETCH|2.6|collect my drops
+C|FETCH|2.6|collect my gear
+C|FETCH|2.6|collect my items
+C|FETCH|2.6|collect my loot
+C|FETCH|2.6|collect my stuff
+C|FETCH|2.6|collect my things
+C|FETCH|2.6|collect that wisp
+C|FETCH|2.6|collect the drops
+C|FETCH|2.6|collect the gear
+C|FETCH|2.6|collect the items
+C|FETCH|2.6|collect the loot
+C|FETCH|2.6|collect the stuff
+C|FETCH|2.6|collect the things
+C|FETCH|2.6|collect them wisp
+C|FETCH|2.6|collect these wisp
+C|FETCH|2.6|collect this wisp
+C|FETCH|2.6|collect those wisp
+C|FETCH|2.6|fetch all the drops
+C|FETCH|2.6|fetch all the items
+C|FETCH|2.6|fetch all the loot
+C|FETCH|2.6|fetch all the stuff
+C|FETCH|2.6|fetch all the things
+C|FETCH|2.6|fetch everything
+C|FETCH|2.6|fetch it wisp
+C|FETCH|2.6|fetch me it
+C|FETCH|2.6|fetch me my stuff
+C|FETCH|2.6|fetch me that
+C|FETCH|2.6|fetch me the drops
+C|FETCH|2.6|fetch me the loot
+C|FETCH|2.6|fetch me them
+C|FETCH|2.6|fetch me these
+C|FETCH|2.6|fetch me this
+C|FETCH|2.6|fetch me those
+C|FETCH|2.6|fetch my drops
+C|FETCH|2.6|fetch my gear
+C|FETCH|2.6|fetch my items
+C|FETCH|2.6|fetch my loot
+C|FETCH|2.6|fetch my stuff
+C|FETCH|2.6|fetch my things
+C|FETCH|2.6|fetch that wisp
+C|FETCH|2.6|fetch the drops
+C|FETCH|2.6|fetch the gear
+C|FETCH|2.6|fetch the items
+C|FETCH|2.6|fetch the loot
+C|FETCH|2.6|fetch the stuff
+C|FETCH|2.6|fetch the things
+C|FETCH|2.6|fetch them wisp
+C|FETCH|2.6|fetch these wisp
+C|FETCH|2.6|fetch this wisp
+C|FETCH|2.6|fetch those wisp
+C|FETCH|2.6|gather all the drops
+C|FETCH|2.6|gather all the items
+C|FETCH|2.6|gather all the loot
+C|FETCH|2.6|gather all the stuff
+C|FETCH|2.6|gather all the things
+C|FETCH|2.6|gather everything
+C|FETCH|2.6|gather it wisp
+C|FETCH|2.6|gather my drops
+C|FETCH|2.6|gather my gear
+C|FETCH|2.6|gather my items
+C|FETCH|2.6|gather my loot
+C|FETCH|2.6|gather my stuff
+C|FETCH|2.6|gather my things
+C|FETCH|2.6|gather that wisp
+C|FETCH|2.6|gather the drops
+C|FETCH|2.6|gather the gear
+C|FETCH|2.6|gather the items
+C|FETCH|2.6|gather the loot
+C|FETCH|2.6|gather the stuff
+C|FETCH|2.6|gather the things
+C|FETCH|2.6|gather them wisp
+C|FETCH|2.6|gather these wisp
+C|FETCH|2.6|gather this wisp
+C|FETCH|2.6|gather those wisp
+C|FETCH|2.6|get all the drops
+C|FETCH|2.6|get all the items
+C|FETCH|2.6|get all the loot
+C|FETCH|2.6|get all the stuff
+C|FETCH|2.6|get all the things
+C|FETCH|2.6|get everything
+C|FETCH|2.6|get it wisp
+C|FETCH|2.6|get me it
+C|FETCH|2.6|get me my stuff
+C|FETCH|2.6|get me that
+C|FETCH|2.6|get me the drops
+C|FETCH|2.6|get me the loot
+C|FETCH|2.6|get me them
+C|FETCH|2.6|get me these
+C|FETCH|2.6|get me this
+C|FETCH|2.6|get me those
+C|FETCH|2.6|get my drops
+C|FETCH|2.6|get my gear
+C|FETCH|2.6|get my items
+C|FETCH|2.6|get my loot
+C|FETCH|2.6|get my stuff
+C|FETCH|2.6|get my things
+C|FETCH|2.6|get that wisp
+C|FETCH|2.6|get the drops
+C|FETCH|2.6|get the gear
+C|FETCH|2.6|get the items
+C|FETCH|2.6|get the loot
+C|FETCH|2.6|get the stuff
+C|FETCH|2.6|get the things
+C|FETCH|2.6|get them wisp
+C|FETCH|2.6|get these wisp
+C|FETCH|2.6|get this wisp
+C|FETCH|2.6|get those wisp
+C|FETCH|2.6|get what dropped
+C|FETCH|2.6|get what fell
+C|FETCH|2.6|get what i dropped
+C|FETCH|2.6|get what i killed
+C|FETCH|2.6|get what it dropped
+C|FETCH|2.6|get what they dropped
+C|FETCH|2.6|get whatever dropped
+C|FETCH|2.6|get whatever fell
+C|FETCH|2.6|get whatever is on the floor
+C|FETCH|2.6|get whatever is on the ground
+C|FETCH|2.6|get whatever is there
+C|FETCH|2.6|give me it
+C|FETCH|2.6|give me my stuff
+C|FETCH|2.6|give me that
+C|FETCH|2.6|give me the drops
+C|FETCH|2.6|give me the loot
+C|FETCH|2.6|give me them
+C|FETCH|2.6|give me these
+C|FETCH|2.6|give me this
+C|FETCH|2.6|give me those
+C|FETCH|2.6|grab all the drops
+C|FETCH|2.6|grab all the items
+C|FETCH|2.6|grab all the loot
+C|FETCH|2.6|grab all the stuff
+C|FETCH|2.6|grab all the things
+C|FETCH|2.6|grab everything
+C|FETCH|2.6|grab it wisp
+C|FETCH|2.6|grab my drops
+C|FETCH|2.6|grab my gear
+C|FETCH|2.6|grab my items
+C|FETCH|2.6|grab my loot
+C|FETCH|2.6|grab my stuff
+C|FETCH|2.6|grab my things
+C|FETCH|2.6|grab that wisp
+C|FETCH|2.6|grab the drops
+C|FETCH|2.6|grab the gear
+C|FETCH|2.6|grab the items
+C|FETCH|2.6|grab the loot
+C|FETCH|2.6|grab the stuff
+C|FETCH|2.6|grab the things
+C|FETCH|2.6|grab them wisp
+C|FETCH|2.6|grab these wisp
+C|FETCH|2.6|grab this
+C|FETCH|2.6|grab those wisp
+C|FETCH|2.6|grab what dropped
+C|FETCH|2.6|grab what fell
+C|FETCH|2.6|grab what i dropped
+C|FETCH|2.6|grab what i killed
+C|FETCH|2.6|grab what it dropped
+C|FETCH|2.6|grab what they dropped
+C|FETCH|2.6|grab whatever dropped
+C|FETCH|2.6|grab whatever fell
+C|FETCH|2.6|grab whatever is on the floor
+C|FETCH|2.6|grab whatever is on the ground
+C|FETCH|2.6|grab whatever is there
+C|FETCH|2.6|hand me it
+C|FETCH|2.6|hand me my stuff
+C|FETCH|2.6|hand me that
+C|FETCH|2.6|hand me the drops
+C|FETCH|2.6|hand me the loot
+C|FETCH|2.6|hand me them
+C|FETCH|2.6|hand me these
+C|FETCH|2.6|hand me this
+C|FETCH|2.6|hand me those
+C|FETCH|2.6|i need it
+C|FETCH|2.6|i need my drops
+C|FETCH|2.6|i need my gear
+C|FETCH|2.6|i need my items
+C|FETCH|2.6|i need my loot
+C|FETCH|2.6|i need my stuff
+C|FETCH|2.6|i need my things
+C|FETCH|2.6|i need that
+C|FETCH|2.6|i need the drops
+C|FETCH|2.6|i need the gear
+C|FETCH|2.6|i need the items
+C|FETCH|2.6|i need the loot
+C|FETCH|2.6|i need the stuff
+C|FETCH|2.6|i need the things
+C|FETCH|2.6|i need them
+C|FETCH|2.6|i need these
+C|FETCH|2.6|i need this
+C|FETCH|2.6|i need those
+C|FETCH|2.6|i want it
+C|FETCH|2.6|i want my drops
+C|FETCH|2.6|i want my gear
+C|FETCH|2.6|i want my items
+C|FETCH|2.6|i want my loot
+C|FETCH|2.6|i want my stuff
+C|FETCH|2.6|i want my things
+C|FETCH|2.6|i want that
+C|FETCH|2.6|i want the drops
+C|FETCH|2.6|i want the gear
+C|FETCH|2.6|i want the items
+C|FETCH|2.6|i want the loot
+C|FETCH|2.6|i want the stuff
+C|FETCH|2.6|i want the things
+C|FETCH|2.6|i want them
+C|FETCH|2.6|i want these
+C|FETCH|2.6|i want this
+C|FETCH|2.6|i want those
+C|FETCH|2.6|nab it
+C|FETCH|2.6|nab my stuff
+C|FETCH|2.6|nab that
+C|FETCH|2.6|nab the drops
+C|FETCH|2.6|nab the loot
+C|FETCH|2.6|nab them
+C|FETCH|2.6|nab these
+C|FETCH|2.6|nab this
+C|FETCH|2.6|nab those
+C|FETCH|2.6|pass me it
+C|FETCH|2.6|pass me my stuff
+C|FETCH|2.6|pass me that
+C|FETCH|2.6|pass me the drops
+C|FETCH|2.6|pass me the loot
+C|FETCH|2.6|pass me them
+C|FETCH|2.6|pass me these
+C|FETCH|2.6|pass me this
+C|FETCH|2.6|pass me those
+C|FETCH|2.6|pick it up wisp
+C|FETCH|2.6|pick that up wisp
+C|FETCH|2.6|pick them up wisp
+C|FETCH|2.6|pick these up wisp
+C|FETCH|2.6|pick this up
+C|FETCH|2.6|pick those up wisp
+C|FETCH|2.6|pick up all the drops
+C|FETCH|2.6|pick up all the items
+C|FETCH|2.6|pick up all the loot
+C|FETCH|2.6|pick up all the stuff
+C|FETCH|2.6|pick up all the things
+C|FETCH|2.6|pick up everything
+C|FETCH|2.6|pick up my drops
+C|FETCH|2.6|pick up my gear
+C|FETCH|2.6|pick up my items
+C|FETCH|2.6|pick up my loot
+C|FETCH|2.6|pick up my stuff
+C|FETCH|2.6|pick up my things
+C|FETCH|2.6|pick up the gear
+C|FETCH|2.6|pick up the items
+C|FETCH|2.6|pick up the loot
+C|FETCH|2.6|pick up the stuff
+C|FETCH|2.6|pick up the things
+C|FETCH|2.6|pick up what dropped
+C|FETCH|2.6|pick up what fell
+C|FETCH|2.6|pick up what i dropped
+C|FETCH|2.6|pick up what i killed
+C|FETCH|2.6|pick up what it dropped
+C|FETCH|2.6|pick up what they dropped
+C|FETCH|2.6|pick up whatever dropped
+C|FETCH|2.6|pick up whatever fell
+C|FETCH|2.6|pick up whatever is on the floor
+C|FETCH|2.6|pick up whatever is on the ground
+C|FETCH|2.6|pick up whatever is there
+C|FETCH|2.6|scoop it up
+C|FETCH|2.6|scoop my stuff up
+C|FETCH|2.6|scoop that up
+C|FETCH|2.6|scoop the drops up
+C|FETCH|2.6|scoop the loot up
+C|FETCH|2.6|scoop them up
+C|FETCH|2.6|scoop these up
+C|FETCH|2.6|scoop this up
+C|FETCH|2.6|scoop those up
+C|FETCH|2.6|snag it
+C|FETCH|2.6|snag my stuff
+C|FETCH|2.6|snag that
+C|FETCH|2.6|snag the drops
+C|FETCH|2.6|snag the loot
+C|FETCH|2.6|snag them
+C|FETCH|2.6|snag these
+C|FETCH|2.6|snag this
+C|FETCH|2.6|snag those
+C|FETCH|2.6|sweep it up
+C|FETCH|2.6|sweep my stuff up
+C|FETCH|2.6|sweep that up
+C|FETCH|2.6|sweep the drops up
+C|FETCH|2.6|sweep the loot up
+C|FETCH|2.6|sweep them up
+C|FETCH|2.6|sweep these up
+C|FETCH|2.6|sweep this up
+C|FETCH|2.6|sweep those up
+C|FETCH|2.6|swipe it
+C|FETCH|2.6|swipe my stuff
+C|FETCH|2.6|swipe that
+C|FETCH|2.6|swipe the drops
+C|FETCH|2.6|swipe the loot
+C|FETCH|2.6|swipe them
+C|FETCH|2.6|swipe these
+C|FETCH|2.6|swipe this
+C|FETCH|2.6|swipe those
+C|FETCH|2.6|throw me it
+C|FETCH|2.6|throw me my stuff
+C|FETCH|2.6|throw me that
+C|FETCH|2.6|throw me the drops
+C|FETCH|2.6|throw me the loot
+C|FETCH|2.6|throw me them
+C|FETCH|2.6|throw me these
+C|FETCH|2.6|throw me this
+C|FETCH|2.6|throw me those
+C|FETCH|2.6|toss me it
+C|FETCH|2.6|toss me my stuff
+C|FETCH|2.6|toss me that
+C|FETCH|2.6|toss me the drops
+C|FETCH|2.6|toss me the loot
+C|FETCH|2.6|toss me them
+C|FETCH|2.6|toss me these
+C|FETCH|2.6|toss me this
+C|FETCH|2.6|toss me those
+C|FETCH|2.6|yoink it
+C|FETCH|2.6|yoink my stuff
+C|FETCH|2.6|yoink that
+C|FETCH|2.6|yoink the drops
+C|FETCH|2.6|yoink the loot
+C|FETCH|2.6|yoink them
+C|FETCH|2.6|yoink these
+C|FETCH|2.6|yoink this
+C|FETCH|2.6|yoink those
+C|GOODBYE|2.0|adios wisp
+C|GOODBYE|2.0|afk
+C|GOODBYE|2.0|back in a bit
+C|GOODBYE|2.0|back in a minute
+C|GOODBYE|2.0|back in a sec
+C|GOODBYE|2.0|be back soon
+C|GOODBYE|2.0|be right back
+C|GOODBYE|2.0|bedtime
+C|GOODBYE|2.0|brb wisp
+C|GOODBYE|2.0|bye wisp
+C|GOODBYE|2.0|catch you on the flip side
+C|GOODBYE|2.0|cheerio wisp
+C|GOODBYE|2.0|ciao wisp
+C|GOODBYE|2.0|farewell my friend
+C|GOODBYE|2.0|g2g wisp
+C|GOODBYE|2.0|gn wisp
+C|GOODBYE|2.0|going to bed
+C|GOODBYE|2.0|going to sleep
+C|GOODBYE|2.0|gonna log off
+C|GOODBYE|2.0|goodbye wisp
+C|GOODBYE|2.0|goodnight wisp
+C|GOODBYE|2.0|got to go
+C|GOODBYE|2.0|gotta bounce
+C|GOODBYE|2.0|gotta dip
+C|GOODBYE|2.0|gotta roll
+C|GOODBYE|2.0|gtg wisp
+C|GOODBYE|2.0|have a good one
+C|GOODBYE|2.0|heading to bed
+C|GOODBYE|2.0|i am off
+C|GOODBYE|2.0|i gotta go
+C|GOODBYE|2.0|i have to go
+C|GOODBYE|2.0|i have to leave
+C|GOODBYE|2.0|i need to go
+C|GOODBYE|2.0|i should go
+C|GOODBYE|2.0|i will be back
+C|GOODBYE|2.0|ill be back
+C|GOODBYE|2.0|im going
+C|GOODBYE|2.0|im heading out
+C|GOODBYE|2.0|im leaving
+C|GOODBYE|2.0|im off
+C|GOODBYE|2.0|later wisp
+C|GOODBYE|2.0|logging off
+C|GOODBYE|2.0|logging out
+C|GOODBYE|2.0|night wisp
+C|GOODBYE|2.0|off to bed
+C|GOODBYE|2.0|peace wisp
+C|GOODBYE|2.0|see you wisp
+C|GOODBYE|2.0|seeya
+C|GOODBYE|2.0|signing off
+C|GOODBYE|2.0|sleep tight
+C|GOODBYE|2.0|so long
+C|GOODBYE|2.0|stay safe wisp
+C|GOODBYE|2.0|sweet dreams
+C|GOODBYE|2.0|ta ta for now
+C|GOODBYE|2.0|take care wisp
+C|GOODBYE|2.0|talk soon
+C|GOODBYE|2.0|tata for now
+C|GOODBYE|2.0|till next time
+C|GOODBYE|2.0|till then
+C|GOODBYE|2.0|time for bed
+C|GOODBYE|2.0|toodle oo
+C|GOODBYE|2.0|ttyl wisp
+C|GOODBYE|2.0|until next time
+C|GOODBYE|2.0|until we meet again
+C|GO_AWAY|2.2|away with you
+C|GO_AWAY|2.2|back off a bit
+C|GO_AWAY|2.2|back up a bit
+C|GO_AWAY|2.2|beat it wisp
+C|GO_AWAY|2.2|begone wisp
+C|GO_AWAY|2.2|buzz off wisp
+C|GO_AWAY|2.2|dismissed
+C|GO_AWAY|2.2|dont need you now
+C|GO_AWAY|2.2|dont need you right now
+C|GO_AWAY|2.2|get out of here
+C|GO_AWAY|2.2|get outta my face
+C|GO_AWAY|2.2|give me some space
+C|GO_AWAY|2.2|go annoy the creepers
+C|GO_AWAY|2.2|go away wisp
+C|GO_AWAY|2.2|go bother the zombies
+C|GO_AWAY|2.2|go chill
+C|GO_AWAY|2.2|go float away
+C|GO_AWAY|2.2|go float somewhere
+C|GO_AWAY|2.2|go nap
+C|GO_AWAY|2.2|go on then
+C|GO_AWAY|2.2|go over there
+C|GO_AWAY|2.2|go play with the creepers
+C|GO_AWAY|2.2|go rest wisp
+C|GO_AWAY|2.2|go sleep
+C|GO_AWAY|2.2|go wait over there
+C|GO_AWAY|2.2|hit the road
+C|GO_AWAY|2.2|i can do this myself
+C|GO_AWAY|2.2|i can handle it
+C|GO_AWAY|2.2|i can handle this
+C|GO_AWAY|2.2|i dont need help
+C|GO_AWAY|2.2|i got this
+C|GO_AWAY|2.2|i need to be alone
+C|GO_AWAY|2.2|i want to be alone
+C|GO_AWAY|2.2|ill do it myself
+C|GO_AWAY|2.2|ill handle it
+C|GO_AWAY|2.2|leave wisp
+C|GO_AWAY|2.2|let me be
+C|GO_AWAY|2.2|let me do it
+C|GO_AWAY|2.2|let me handle it
+C|GO_AWAY|2.2|need some space
+C|GO_AWAY|2.2|need space
+C|GO_AWAY|2.2|no help needed
+C|GO_AWAY|2.2|off with you
+C|GO_AWAY|2.2|out of my face
+C|GO_AWAY|2.2|out of my sight
+C|GO_AWAY|2.2|out of my way
+C|GO_AWAY|2.2|outta here
+C|GO_AWAY|2.2|run along now
+C|GO_AWAY|2.2|scatter
+C|GO_AWAY|2.2|scoot along
+C|GO_AWAY|2.2|shoo wisp
+C|GO_AWAY|2.2|somewhere else
+C|GO_AWAY|2.2|step back
+C|GO_AWAY|2.2|take a break wisp
+C|GO_AWAY|2.2|take a hike wisp
+C|GO_AWAY|2.2|take a walk
+C|GO_AWAY|2.2|take five
+C|GO_AWAY|2.2|take off
+C|GO_AWAY|2.2|you can go
+C|GO_AWAY|2.2|you may go
+C|GRAVE|2.0|cause of death
+C|GRAVE|2.0|find my body
+C|GRAVE|2.0|find my corpse
+C|GRAVE|2.0|find my gear
+C|GRAVE|2.0|find my grave
+C|GRAVE|2.0|find my items
+C|GRAVE|2.0|find my stuff
+C|GRAVE|2.0|find my things
+C|GRAVE|2.0|guide me to my gear
+C|GRAVE|2.0|guide me to my grave
+C|GRAVE|2.0|guide me to my items
+C|GRAVE|2.0|guide me to my stuff
+C|GRAVE|2.0|guide me to my things
+C|GRAVE|2.0|how did i die wisp
+C|GRAVE|2.0|how did i just die
+C|GRAVE|2.0|how long ago did i die wisp
+C|GRAVE|2.0|how long till my stuff despawns
+C|GRAVE|2.0|how long until my gear despawns
+C|GRAVE|2.0|how long until my items despawn
+C|GRAVE|2.0|how long until my stuff despawns
+C|GRAVE|2.0|how long until my stuff disappears
+C|GRAVE|2.0|how long until my things despawn
+C|GRAVE|2.0|i died wisp
+C|GRAVE|2.0|i just died
+C|GRAVE|2.0|i lost all my gear
+C|GRAVE|2.0|i lost all my items
+C|GRAVE|2.0|i lost all my loot
+C|GRAVE|2.0|i lost all my stuff
+C|GRAVE|2.0|i lost all my things
+C|GRAVE|2.0|i lost everything
+C|GRAVE|2.0|i lost it all
+C|GRAVE|2.0|i lost my gear
+C|GRAVE|2.0|i lost my items
+C|GRAVE|2.0|i lost my stuff
+C|GRAVE|2.0|i lost my things
+C|GRAVE|2.0|lead me to my gear
+C|GRAVE|2.0|lead me to my grave
+C|GRAVE|2.0|lead me to my items
+C|GRAVE|2.0|lead me to my stuff
+C|GRAVE|2.0|lead me to my things
+C|GRAVE|2.0|locate my body
+C|GRAVE|2.0|locate my corpse
+C|GRAVE|2.0|locate my gear
+C|GRAVE|2.0|locate my grave
+C|GRAVE|2.0|locate my items
+C|GRAVE|2.0|locate my stuff
+C|GRAVE|2.0|locate my things
+C|GRAVE|2.0|point me to my gear
+C|GRAVE|2.0|point me to my grave
+C|GRAVE|2.0|point me to my items
+C|GRAVE|2.0|point me to my stuff
+C|GRAVE|2.0|point me to my things
+C|GRAVE|2.0|remind me where my gear is
+C|GRAVE|2.0|remind me where my items are
+C|GRAVE|2.0|remind me where my stuff is
+C|GRAVE|2.0|remind me where my things are
+C|GRAVE|2.0|show me my gear
+C|GRAVE|2.0|show me my grave
+C|GRAVE|2.0|show me my items
+C|GRAVE|2.0|show me my stuff
+C|GRAVE|2.0|show me my things
+C|GRAVE|2.0|take me to my gear
+C|GRAVE|2.0|take me to my grave
+C|GRAVE|2.0|take me to my items
+C|GRAVE|2.0|take me to my stuff
+C|GRAVE|2.0|take me to my things
+C|GRAVE|2.0|what did i die by
+C|GRAVE|2.0|what did i die from
+C|GRAVE|2.0|what did i die of
+C|GRAVE|2.0|what did i die to
+C|GRAVE|2.0|what did i last die from
+C|GRAVE|2.0|what did i last die to
+C|GRAVE|2.0|what got me
+C|GRAVE|2.0|what killed me wisp
+C|GRAVE|2.0|what was it that killed me
+C|GRAVE|2.0|when did i die wisp
+C|GRAVE|2.0|when did i last die
+C|GRAVE|2.0|when was my last death
+C|GRAVE|2.0|where are my belongings
+C|GRAVE|2.0|where are my dropped items
+C|GRAVE|2.0|where are my drops
+C|GRAVE|2.0|where are my gear
+C|GRAVE|2.0|where are my items
+C|GRAVE|2.0|where are my things
+C|GRAVE|2.0|where did all my items go
+C|GRAVE|2.0|where did all my stuff go
+C|GRAVE|2.0|where did all my things go
+C|GRAVE|2.0|where did i die wisp
+C|GRAVE|2.0|where did i drop my gear
+C|GRAVE|2.0|where did i drop my items
+C|GRAVE|2.0|where did i drop my stuff
+C|GRAVE|2.0|where did i drop my things
+C|GRAVE|2.0|where did i just die
+C|GRAVE|2.0|where did i leave my gear
+C|GRAVE|2.0|where did i leave my items
+C|GRAVE|2.0|where did i leave my stuff
+C|GRAVE|2.0|where did i leave my things
+C|GRAVE|2.0|where did i lose my gear
+C|GRAVE|2.0|where did i lose my items
+C|GRAVE|2.0|where did i lose my stuff
+C|GRAVE|2.0|where did i lose my things
+C|GRAVE|2.0|where did my gear go
+C|GRAVE|2.0|where did my items go
+C|GRAVE|2.0|where did my loot go
+C|GRAVE|2.0|where did my stuff go
+C|GRAVE|2.0|where did my things go
+C|GRAVE|2.0|where is my body
+C|GRAVE|2.0|where is my corpse
+C|GRAVE|2.0|where is my gear
+C|GRAVE|2.0|where is my grave wisp
+C|GRAVE|2.0|where is my gravestone
+C|GRAVE|2.0|where is my loot
+C|GRAVE|2.0|where is my stuff
+C|GRAVE|2.0|who did i die by
+C|GRAVE|2.0|who did i die from
+C|GRAVE|2.0|who did i die to
+C|GRAVE|2.0|who did i last die from
+C|GRAVE|2.0|who did i last die to
+C|GRAVE|2.0|who got me
+C|GRAVE|2.0|who killed me wisp
+C|GRAVE|2.0|will my gear despawn
+C|GRAVE|2.0|will my gear disappear
+C|GRAVE|2.0|will my gear vanish
+C|GRAVE|2.0|will my items despawn
+C|GRAVE|2.0|will my items disappear
+C|GRAVE|2.0|will my items vanish
+C|GRAVE|2.0|will my stuff despawn
+C|GRAVE|2.0|will my stuff disappear
+C|GRAVE|2.0|will my stuff vanish
+C|GRAVE|2.0|will my things despawn
+C|GRAVE|2.0|will my things disappear
+C|GRAVE|2.0|will my things vanish
+C|HEAT|2.0|am i a target
+C|HEAT|2.0|am i being followed
+C|HEAT|2.0|am i being hunted
+C|HEAT|2.0|am i being tracked
+C|HEAT|2.0|am i being watched
+C|HEAT|2.0|am i burning
+C|HEAT|2.0|am i cold
+C|HEAT|2.0|am i famous with helvar
+C|HEAT|2.0|am i hot
+C|HEAT|2.0|am i hunted wisp
+C|HEAT|2.0|am i in his ledger
+C|HEAT|2.0|am i in the ledger
+C|HEAT|2.0|am i marked
+C|HEAT|2.0|am i noticed
+C|HEAT|2.0|am i on fire with helvar
+C|HEAT|2.0|am i on helvars list
+C|HEAT|2.0|am i on his list
+C|HEAT|2.0|am i on the list
+C|HEAT|2.0|am i wanted
+C|HEAT|2.0|am i warm
+C|HEAT|2.0|attention level
+C|HEAT|2.0|does he know about me
+C|HEAT|2.0|does he know my name
+C|HEAT|2.0|does he know who i am
+C|HEAT|2.0|does helvar know my name
+C|HEAT|2.0|does helvar know who i am
+C|HEAT|2.0|has he noticed me
+C|HEAT|2.0|has helvar noticed me
+C|HEAT|2.0|have i been noticed
+C|HEAT|2.0|heat check
+C|HEAT|2.0|heat level
+C|HEAT|2.0|heat status
+C|HEAT|2.0|helvars attention
+C|HEAT|2.0|his attention
+C|HEAT|2.0|how close am i to a rider
+C|HEAT|2.0|how close am i to getting a rider
+C|HEAT|2.0|how close is a rider
+C|HEAT|2.0|how close to a rider am i
+C|HEAT|2.0|how famous am i
+C|HEAT|2.0|how hot am i
+C|HEAT|2.0|how infamous am i
+C|HEAT|2.0|how long till a rider
+C|HEAT|2.0|how long until a rider
+C|HEAT|2.0|how long until the rider comes
+C|HEAT|2.0|how much attention am i getting
+C|HEAT|2.0|how much attention do i have
+C|HEAT|2.0|how much attention have i got
+C|HEAT|2.0|how much does helvar know
+C|HEAT|2.0|how much heat am i carrying
+C|HEAT|2.0|how much heat do i have
+C|HEAT|2.0|how much heat have i got
+C|HEAT|2.0|how notorious am i
+C|HEAT|2.0|how warm am i
+C|HEAT|2.0|is a rider after me
+C|HEAT|2.0|is a rider close
+C|HEAT|2.0|is a rider coming
+C|HEAT|2.0|is he after me
+C|HEAT|2.0|is he coming for me
+C|HEAT|2.0|is he hunting me
+C|HEAT|2.0|is he watching me
+C|HEAT|2.0|is helvar after me
+C|HEAT|2.0|is helvar coming for me
+C|HEAT|2.0|is helvar hunting me
+C|HEAT|2.0|is helvar watching
+C|HEAT|2.0|is my name in the ledger
+C|HEAT|2.0|my heat
+C|HEAT|2.0|my infamy
+C|HEAT|2.0|my notoriety
+C|HEAT|2.0|my reputation
+C|HEAT|2.0|when can a rider come
+C|HEAT|2.0|when does the next rider come
+C|HEAT|2.0|when is the next rider
+C|HEAT|2.0|when will a rider come
+C|HEAT|2.0|when will he send one
+C|HEAT|2.0|when will helvar notice me
+C|HEAT|2.0|when will helvar send one
+C|HEAT|2.0|when will the rider come
+C|HEAT|2.0|will a rider be sent
+C|HEAT|2.0|will he send a rider
+C|HEAT|2.0|will he send another
+C|HEAT|2.0|will he send someone
+C|HEAT|2.0|will helvar send a rider
+C|HELLO|1.9|afternoon
+C|HELLO|2.0|anyone home
+C|HELLO|2.0|ayo wisp
+C|HELLO|2.0|back again
+C|HELLO|2.0|bonjour
+C|HELLO|1.9|evening
+C|HELLO|2.0|gm
+C|HELLO|2.0|good afternoon
+C|HELLO|2.0|good day
+C|HELLO|2.0|greetings friend
+C|HELLO|2.0|hello wisp
+C|HELLO|2.0|hey wisp
+C|HELLO|2.0|heya
+C|HELLO|2.0|heyo
+C|HELLO|2.0|heyyy
+C|HELLO|2.0|hi wisp
+C|HELLO|2.0|hiya
+C|HELLO|2.0|hola amigo
+C|HELLO|2.0|howdy partner
+C|HELLO|2.0|hullo
+C|HELLO|2.0|i am back
+C|HELLO|2.0|im back
+C|HELLO|2.0|knock knock
+C|HELLO|1.9|morning
+C|HELLO|2.0|oi wisp
+C|HELLO|2.0|salutations
+C|HELLO|2.0|sup wisp
+C|HELLO|2.0|told you id be back
+C|HELLO|2.0|waddup
+C|HELLO|2.0|wassup
+C|HELLO|2.0|wats up
+C|HELLO|2.0|whaddup
+C|HELLO|2.0|what up
+C|HELLO|2.0|whats cooking
+C|HELLO|2.0|whats crackin
+C|HELLO|2.0|whats happening
+C|HELLO|2.0|whats new
+C|HELLO|2.0|whats poppin
+C|HELLO|2.0|yo wisp
+C|HELLO|2.0|you there
+C|HELP|2.0|cheat sheet
+C|HELP|2.0|commands please
+C|HELP|2.0|give me a list of what you can do
+C|HELP|2.0|give me a list of your abilities
+C|HELP|2.0|give me your abilities
+C|HELP|2.0|give me your capabilities
+C|HELP|2.0|give me your features
+C|HELP|2.0|give me your functions
+C|HELP|2.0|give me your options
+C|HELP|2.0|give me your powers
+C|HELP|2.0|give me your skills
+C|HELP|2.0|guide
+C|HELP|2.0|help list
+C|HELP|2.0|help me learn what you can do
+C|HELP|2.0|help me understand how you work
+C|HELP|2.0|help me understand what you can do
+C|HELP|2.0|help me understand you
+C|HELP|2.0|help me use you
+C|HELP|2.0|help menu
+C|HELP|2.0|how can i ask you for help
+C|HELP|2.0|how can i ask you things
+C|HELP|2.0|how can i control you
+C|HELP|2.0|how can i get you to help
+C|HELP|2.0|how can i get your help
+C|HELP|2.0|how can i order you
+C|HELP|2.0|how can i talk to you
+C|HELP|2.0|how can i use you
+C|HELP|2.0|how can you assist
+C|HELP|2.0|how can you be of help
+C|HELP|2.0|how can you be useful
+C|HELP|2.0|how can you help
+C|HELP|2.0|how do i ask you for help
+C|HELP|2.0|how do i ask you for stuff
+C|HELP|2.0|how do i ask you things
+C|HELP|2.0|how do i control you
+C|HELP|2.0|how do i get you to do things
+C|HELP|2.0|how do i get you to fetch
+C|HELP|2.0|how do i get you to heal
+C|HELP|2.0|how do i get you to help
+C|HELP|2.0|how do i get your help
+C|HELP|2.0|how do i order you
+C|HELP|2.0|how do i talk to you wisp
+C|HELP|2.0|how do i use you wisp
+C|HELP|2.0|how do wisps work
+C|HELP|2.0|how do you function
+C|HELP|2.0|how do you help
+C|HELP|2.0|how do you operate
+C|HELP|2.0|how do you work wisp
+C|HELP|2.0|how does the wisp work
+C|HELP|2.0|how does this mod work
+C|HELP|2.0|how does this thing work
+C|HELP|2.0|how does this work
+C|HELP|2.0|i dont get it
+C|HELP|2.0|i dont know how this works
+C|HELP|2.0|i dont know how to talk to you
+C|HELP|2.0|i dont know how to use you
+C|HELP|2.0|i dont know what to ask
+C|HELP|2.0|i dont know what to say
+C|HELP|2.0|i dont know what you can do
+C|HELP|2.0|i dont understand
+C|HELP|2.0|im confused wisp
+C|HELP|2.0|im lost on how to use you
+C|HELP|2.0|instructions please
+C|HELP|2.0|list what you can do
+C|HELP|2.0|list your abilities
+C|HELP|2.0|list your capabilities
+C|HELP|2.0|list your features
+C|HELP|2.0|list your functions
+C|HELP|2.0|list your options
+C|HELP|2.0|list your powers
+C|HELP|2.0|list your skills
+C|HELP|2.0|manual
+C|HELP|2.0|show me what you can do
+C|HELP|2.0|show me your abilities
+C|HELP|2.0|show me your capabilities
+C|HELP|2.0|show me your features
+C|HELP|2.0|show me your functions
+C|HELP|2.0|show me your options
+C|HELP|2.0|show me your powers
+C|HELP|2.0|show me your skills
+C|HELP|2.0|tell me what you can do
+C|HELP|2.0|tell me what you do
+C|HELP|2.0|tell me your abilities
+C|HELP|2.0|tell me your capabilities
+C|HELP|2.0|tell me your features
+C|HELP|2.0|tell me your functions
+C|HELP|2.0|tell me your options
+C|HELP|2.0|tell me your powers
+C|HELP|2.0|tell me your skills
+C|HELP|2.0|tutorial
+C|HELP|2.0|what abilities do you have
+C|HELP|2.0|what are you able to do
+C|HELP|2.0|what are you able to help with
+C|HELP|2.0|what are you capable of
+C|HELP|2.0|what are you good at
+C|HELP|2.0|what are your abilities
+C|HELP|2.0|what are your capabilities
+C|HELP|2.0|what are your features
+C|HELP|2.0|what are your functions
+C|HELP|2.0|what are your options
+C|HELP|2.0|what are your powers
+C|HELP|2.0|what are your skills
+C|HELP|2.0|what can i ask you
+C|HELP|2.0|what can i get you to do
+C|HELP|2.0|what can i have you do
+C|HELP|2.0|what can i make you do
+C|HELP|2.0|what can i order you to do
+C|HELP|2.0|what can i say to you
+C|HELP|2.0|what can i tell you
+C|HELP|2.0|what can you do wisp
+C|HELP|2.0|what can you help me with
+C|HELP|2.0|what can you help with
+C|HELP|2.0|what capabilities do you have
+C|HELP|2.0|what do i do
+C|HELP|2.0|what do i say
+C|HELP|2.0|what do i type
+C|HELP|2.0|what do you do wisp
+C|HELP|2.0|what features do you have
+C|HELP|2.0|what functions do you have
+C|HELP|2.0|what options do you have
+C|HELP|2.0|what powers do you have
+C|HELP|2.0|what should i ask you
+C|HELP|2.0|what should i do
+C|HELP|2.0|what should i say to you
+C|HELP|2.0|what should i tell you
+C|HELP|2.0|what skills do you have
+C|HELP|2.0|what tricks can you do
+C|HELP|2.0|what tricks do you have
+C|HOME|2.0|can you tell me where home is
+C|HOME|2.0|can you tell me where my base is
+C|HOME|2.0|can you tell me where my bed is
+C|HOME|2.0|can you tell me where my house is
+C|HOME|2.0|can you tell me where my spawn is
+C|HOME|2.0|did i set a spawn
+C|HOME|2.0|did i set my spawn
+C|HOME|2.0|do i have a bed
+C|HOME|2.0|do i have a home
+C|HOME|2.0|do i have a respawn anchor
+C|HOME|2.0|do i have a respawn point
+C|HOME|2.0|do i have a spawn
+C|HOME|2.0|guide me home
+C|HOME|2.0|guide me to my base
+C|HOME|2.0|guide me to my bed
+C|HOME|2.0|guide me to my camp
+C|HOME|2.0|guide me to my house
+C|HOME|2.0|guide me to my spawn
+C|HOME|2.0|have i got a bed
+C|HOME|2.0|have i got a spawn
+C|HOME|2.0|have i set a spawn
+C|HOME|2.0|have i set my spawn
+C|HOME|2.0|how far am i from home
+C|HOME|2.0|how far am i from my base
+C|HOME|2.0|how far am i from my bed
+C|HOME|2.0|how far am i from my camp
+C|HOME|2.0|how far am i from my house
+C|HOME|2.0|how far am i from my spawn
+C|HOME|2.0|how far am i from spawn
+C|HOME|2.0|how far away is home
+C|HOME|2.0|how far away is my base
+C|HOME|2.0|how far away is my bed
+C|HOME|2.0|how far away is my house
+C|HOME|2.0|how far away is my spawn
+C|HOME|2.0|how far from home am i
+C|HOME|2.0|how far is home
+C|HOME|2.0|how far is my base
+C|HOME|2.0|how far is my bed
+C|HOME|2.0|how far is my camp
+C|HOME|2.0|how far is my home
+C|HOME|2.0|how far is my house
+C|HOME|2.0|how far is my respawn
+C|HOME|2.0|how far is my shelter
+C|HOME|2.0|how far is my spawn
+C|HOME|2.0|i gotta go home
+C|HOME|2.0|i have to go home
+C|HOME|2.0|i miss home
+C|HOME|2.0|i miss my base
+C|HOME|2.0|i miss my bed
+C|HOME|2.0|i miss my home
+C|HOME|2.0|i miss my house
+C|HOME|2.0|i need a bed
+C|HOME|2.0|i need my base
+C|HOME|2.0|i need my bed
+C|HOME|2.0|i need my camp
+C|HOME|2.0|i need my house
+C|HOME|2.0|i need my spawn
+C|HOME|2.0|i need to go home
+C|HOME|2.0|i need to go to bed
+C|HOME|2.0|i need to sleep
+C|HOME|2.0|i wanna go home
+C|HOME|2.0|i wanna go to bed
+C|HOME|2.0|i wanna sleep
+C|HOME|2.0|i want to go home
+C|HOME|2.0|i want to go to bed
+C|HOME|2.0|i want to sleep
+C|HOME|2.0|id like to go home
+C|HOME|2.0|id like to go to bed
+C|HOME|2.0|is my anchor still set
+C|HOME|2.0|is my base still there
+C|HOME|2.0|is my bed set
+C|HOME|2.0|is my bed still set
+C|HOME|2.0|is my bed still there
+C|HOME|2.0|is my home still there
+C|HOME|2.0|is my house still there
+C|HOME|2.0|is my respawn point still set
+C|HOME|2.0|is my spawn point set
+C|HOME|2.0|is my spawn point still set
+C|HOME|2.0|is my spawn set
+C|HOME|2.0|is my spawn still set
+C|HOME|2.0|lead me home
+C|HOME|2.0|lead me to my base
+C|HOME|2.0|lead me to my bed
+C|HOME|2.0|lead me to my camp
+C|HOME|2.0|lead me to my house
+C|HOME|2.0|lead me to my spawn
+C|HOME|2.0|point me home
+C|HOME|2.0|point me to my base
+C|HOME|2.0|point me to my bed
+C|HOME|2.0|point me to my camp
+C|HOME|2.0|point me to my house
+C|HOME|2.0|point me to my spawn
+C|HOME|2.0|show me home
+C|HOME|2.0|show me my base
+C|HOME|2.0|show me my bed
+C|HOME|2.0|show me my camp
+C|HOME|2.0|show me my house
+C|HOME|2.0|show me my spawn
+C|HOME|2.0|show me the way home
+C|HOME|2.0|show me the way to my base
+C|HOME|2.0|show me the way to my bed
+C|HOME|2.0|show me the way to my house
+C|HOME|2.0|show me the way to my spawn
+C|HOME|2.0|take me home
+C|HOME|2.0|take me to my base
+C|HOME|2.0|take me to my bed
+C|HOME|2.0|take me to my camp
+C|HOME|2.0|take me to my house
+C|HOME|2.0|take me to my spawn
+C|HOME|2.0|what direction is home
+C|HOME|2.0|what direction is my base
+C|HOME|2.0|what direction is my bed
+C|HOME|2.0|what direction is my house
+C|HOME|2.0|what direction is my spawn
+C|HOME|2.0|where do i live wisp
+C|HOME|2.0|where do i respawn
+C|HOME|2.0|where do i sleep
+C|HOME|2.0|where do i spawn
+C|HOME|2.0|where do i wake up
+C|HOME|2.0|where is my anchor
+C|HOME|2.0|where is my base wisp
+C|HOME|2.0|where is my bed wisp
+C|HOME|2.0|where is my cabin
+C|HOME|2.0|where is my camp
+C|HOME|2.0|where is my castle
+C|HOME|2.0|where is my cottage
+C|HOME|2.0|where is my crib
+C|HOME|2.0|where is my farm
+C|HOME|2.0|where is my fort
+C|HOME|2.0|where is my hideout
+C|HOME|2.0|where is my home
+C|HOME|2.0|where is my house
+C|HOME|2.0|where is my hut
+C|HOME|2.0|where is my place
+C|HOME|2.0|where is my respawn
+C|HOME|2.0|where is my shelter
+C|HOME|2.0|where is my spawn
+C|HOME|2.0|where is my tower
+C|HOME|2.0|where will i respawn
+C|HOME|2.0|where will i spawn
+C|HOME|2.0|where would i respawn
+C|HOME|2.0|where would i spawn
+C|HOME|2.0|which direction is home
+C|HOME|2.0|which direction is my base
+C|HOME|2.0|which direction is my bed
+C|HOME|2.0|which direction is my camp
+C|HOME|2.0|which direction is my house
+C|HOME|2.0|which direction is my spawn
+C|HOME|2.0|which way is home
+C|HOME|2.0|which way is my base
+C|HOME|2.0|which way is my bed
+C|HOME|2.0|which way is my camp
+C|HOME|2.0|which way is my house
+C|HOME|2.0|which way is my spawn
+C|HOME|2.0|which way to home
+C|HOME|2.0|which way to my base
+C|HOME|2.0|which way to my bed
+C|HOME|2.0|which way to my camp
+C|HOME|2.0|which way to my house
+C|HOME|2.0|which way to my spawn
+C|HOWRU|2.0|are you afraid wisp
+C|HOWRU|2.0|are you bored wisp
+C|HOWRU|2.0|are you cold
+C|HOWRU|2.0|are you enjoying our time together
+C|HOWRU|2.0|are you enjoying the adventure
+C|HOWRU|2.0|are you enjoying the journey
+C|HOWRU|2.0|are you enjoying the ride
+C|HOWRU|2.0|are you enjoying the trip
+C|HOWRU|2.0|are you enjoying the view
+C|HOWRU|2.0|are you enjoying this
+C|HOWRU|2.0|are you enjoying yourself
+C|HOWRU|2.0|are you excited
+C|HOWRU|2.0|are you fine
+C|HOWRU|2.0|are you happy
+C|HOWRU|2.0|are you having a good day
+C|HOWRU|2.0|are you having a good night
+C|HOWRU|2.0|are you having a good time
+C|HOWRU|2.0|are you having fun
+C|HOWRU|2.0|are you hot
+C|HOWRU|2.0|are you hungry wisp
+C|HOWRU|2.0|are you lonely wisp
+C|HOWRU|2.0|are you nervous
+C|HOWRU|2.0|are you sad
+C|HOWRU|2.0|are you scared wisp
+C|HOWRU|2.0|are you stressed
+C|HOWRU|2.0|are you tired
+C|HOWRU|2.0|are you well
+C|HOWRU|2.0|are you worried
+C|HOWRU|2.0|how are u
+C|HOWRU|2.0|how are you wisp
+C|HOWRU|2.0|how goes it
+C|HOWRU|2.0|how has your day been
+C|HOWRU|2.0|how have you been
+C|HOWRU|2.0|how is everything
+C|HOWRU|2.0|how is it going wisp
+C|HOWRU|2.0|how is life
+C|HOWRU|2.0|how is your day
+C|HOWRU|2.0|how r u
+C|HOWRU|2.0|how u doing
+C|HOWRU|2.0|how was your day
+C|HOWRU|2.0|how you been
+C|HOWRU|2.0|how you doing wisp
+C|HOWRU|2.0|hows everything
+C|HOWRU|2.0|hows it going wisp
+C|HOWRU|2.0|hows it hanging
+C|HOWRU|2.0|hows life
+C|HOWRU|2.0|hows your day
+C|HOWRU|2.0|hows your night
+C|HOWRU|2.0|what are you doing now
+C|HOWRU|2.0|what are you doing right now
+C|HOWRU|2.0|what are you feeling
+C|HOWRU|2.0|what are you thinking
+C|HOWRU|2.0|what are you up to
+C|HOWRU|2.0|what have you been doing
+C|HOWRU|2.0|what have you been up to
+C|HOWRU|2.0|what is going on with you
+C|HOWRU|2.0|what is up wisp
+C|HOWRU|2.0|whats going on with you
+C|HOWRU|2.0|whats new with you
+C|HOWRU|2.0|whats up wisp
+C|HOWRU|2.0|you all right
+C|HOWRU|2.0|you alright
+C|HOWRU|2.0|you doing all right
+C|HOWRU|2.0|you doing alright
+C|HOWRU|2.0|you doing fine
+C|HOWRU|2.0|you doing good
+C|HOWRU|2.0|you doing ok
+C|HOWRU|2.0|you doing okay
+C|HOWRU|2.0|you doing well
+C|HOWRU|2.0|you feeling all right
+C|HOWRU|2.0|you feeling alright
+C|HOWRU|2.0|you feeling better
+C|HOWRU|2.0|you feeling fine
+C|HOWRU|2.0|you feeling good
+C|HOWRU|2.0|you feeling ok
+C|HOWRU|2.0|you feeling okay
+C|HOWRU|2.0|you feeling well
+C|HOWRU|2.0|you good
+C|HOWRU|2.0|you holding up
+C|HOWRU|2.0|you ok wisp
+C|HOWRU|2.0|you okay wisp
+C|INSULT|1.8|annoying wisp
+C|INSULT|1.8|bellend
+C|INSULT|1.8|dont like you
+C|INSULT|1.8|drop dead
+C|INSULT|1.8|dumb wisp
+C|INSULT|1.8|dumbass
+C|INSULT|1.8|dumbo
+C|INSULT|1.8|garbage wisp
+C|INSULT|1.8|get a life
+C|INSULT|1.8|get lost loser
+C|INSULT|1.8|go die
+C|INSULT|1.8|jackass
+C|INSULT|1.8|kys
+C|INSULT|1.8|muppet
+C|INSULT|1.8|nitwit
+C|INSULT|1.8|no help at all
+C|INSULT|1.8|numbskull
+C|INSULT|1.8|plonker
+C|INSULT|1.8|shut up loser
+C|INSULT|1.8|stupid wisp
+C|INSULT|1.8|tosser
+C|INSULT|1.8|trash wisp
+C|INSULT|1.8|useless wisp
+C|INSULT|1.8|wanker
+C|INSULT|1.8|waste of space
+C|INSULT|1.8|waste of time
+C|INSULT|1.8|what a waste
+C|INSULT|1.8|worthless wisp
+C|INSULT|1.8|ya numpty
+C|INSULT|1.8|you are a joke
+C|INSULT|1.8|you are an idiot
+C|INSULT|1.8|you are boring
+C|INSULT|1.8|you are cringe
+C|INSULT|1.8|you are lame
+C|INSULT|1.8|you are mid
+C|INSULT|1.8|you are no help
+C|INSULT|1.8|you are the dumbest
+C|INSULT|1.8|you did nothing
+C|INSULT|1.8|you do nothing
+C|INSULT|1.8|you fool
+C|INSULT|1.8|you idiot
+C|INSULT|1.8|you moron
+C|INSULT|1.8|you never do anything
+C|INSULT|1.8|you never help
+C|INSULT|1.8|you ruin everything
+C|INSULT|1.8|you ruined everything
+C|INSULT|1.8|you ruined it
+C|INSULT|1.8|you smell
+C|INSULT|1.8|you stink
+C|INSULT|1.8|youre a joke
+C|INSULT|1.8|youre an idiot
+C|INSULT|1.8|youre boring
+C|INSULT|1.8|youre cringe
+C|INSULT|1.8|youre lame
+C|INSULT|1.8|youre mid
+C|INSULT|1.8|youre no help
+C|JOKE|2.0|brighten my day
+C|JOKE|2.0|brighten my mood
+C|JOKE|2.0|cheer me up
+C|JOKE|2.0|crack me up
+C|JOKE|2.0|fun fact please
+C|JOKE|2.0|give me a cool fact
+C|JOKE|2.0|give me a fact
+C|JOKE|2.0|give me a funny fact
+C|JOKE|2.0|give me a minecraft fact
+C|JOKE|2.0|give me a silly fact
+C|JOKE|2.0|give me a strange fact
+C|JOKE|2.0|give me a weird fact
+C|JOKE|2.0|give me an interesting fact
+C|JOKE|2.0|got any cool facts
+C|JOKE|2.0|got any facts
+C|JOKE|2.0|got any interesting facts
+C|JOKE|2.0|i am bored wisp
+C|JOKE|2.0|i need a distraction
+C|JOKE|2.0|i need a laugh
+C|JOKE|2.0|i need a smile
+C|JOKE|2.0|i need cheering up
+C|JOKE|2.0|i need entertainment
+C|JOKE|2.0|i need something to do
+C|JOKE|2.0|i need to laugh
+C|JOKE|2.0|i need to smile
+C|JOKE|2.0|i wanna hear something funny
+C|JOKE|2.0|i wanna laugh
+C|JOKE|2.0|i want to hear something funny
+C|JOKE|2.0|i want to laugh
+C|JOKE|2.0|im bored out of my mind
+C|JOKE|2.0|im bored out of my skull
+C|JOKE|2.0|im bored to death
+C|JOKE|2.0|im bored to tears
+C|JOKE|2.0|im dying of boredom
+C|JOKE|2.0|im really bored
+C|JOKE|2.0|im so bored
+C|JOKE|2.0|joke please
+C|JOKE|2.0|know any cool facts
+C|JOKE|2.0|know any facts
+C|JOKE|2.0|know any interesting facts
+C|JOKE|2.0|lift my mood
+C|JOKE|2.0|lift my spirits
+C|JOKE|2.0|lighten the mood
+C|JOKE|2.0|make me giggle
+C|JOKE|2.0|make me laugh wisp
+C|JOKE|2.0|make me smile
+C|JOKE|2.0|nothing to do
+C|JOKE|2.0|pun please
+C|JOKE|2.0|random fact
+C|JOKE|2.0|riddle please
+C|JOKE|2.0|say something amusing
+C|JOKE|2.0|say something clever
+C|JOKE|2.0|say something cool
+C|JOKE|2.0|say something funny
+C|JOKE|2.0|say something good
+C|JOKE|2.0|say something interesting
+C|JOKE|2.0|say something nice
+C|JOKE|2.0|say something random
+C|JOKE|2.0|say something silly
+C|JOKE|2.0|say something smart
+C|JOKE|2.0|tell me a cool fact
+C|JOKE|2.0|tell me a fact
+C|JOKE|2.0|tell me a fun minecraft fact
+C|JOKE|2.0|tell me a funny fact
+C|JOKE|2.0|tell me a minecraft fact
+C|JOKE|2.0|tell me a silly fact
+C|JOKE|2.0|tell me a strange fact
+C|JOKE|2.0|tell me a weird fact
+C|JOKE|2.0|tell me an interesting fact
+C|JOKE|2.0|tell me something amusing
+C|JOKE|2.0|tell me something clever
+C|JOKE|2.0|tell me something cool
+C|JOKE|2.0|tell me something funny
+C|JOKE|2.0|tell me something good
+C|JOKE|2.0|tell me something i dont know
+C|JOKE|2.0|tell me something interesting
+C|JOKE|2.0|tell me something new
+C|JOKE|2.0|tell me something nice
+C|JOKE|2.0|tell me something random
+C|JOKE|2.0|tell me something silly
+C|JOKE|2.0|tell me something smart
+C|LAUGH|2.0|good one wisp
+C|LAUGH|2.0|ha ha
+C|LAUGH|2.0|hah
+C|LAUGH|2.0|haha
+C|LAUGH|2.0|hahah
+C|LAUGH|2.0|hahaha
+C|LAUGH|2.0|hahahah
+C|LAUGH|2.0|hahahaha
+C|LAUGH|2.0|heehee
+C|LAUGH|2.0|heh
+C|LAUGH|2.0|hehe
+C|LAUGH|2.0|hehehe
+C|LAUGH|2.0|i am laughing
+C|LAUGH|2.0|i cant even
+C|LAUGH|2.0|i cant stop laughing
+C|LAUGH|2.0|i cant with this
+C|LAUGH|2.0|i cant with you
+C|LAUGH|2.0|i laughed
+C|LAUGH|2.0|im cackling
+C|LAUGH|2.0|im cracking up
+C|LAUGH|2.0|im crying
+C|LAUGH|2.0|im dead
+C|LAUGH|2.0|im deceased
+C|LAUGH|2.0|im dying laughing
+C|LAUGH|2.0|im howling
+C|LAUGH|2.0|im in stitches
+C|LAUGH|2.0|im in tears
+C|LAUGH|2.0|im laughing
+C|LAUGH|2.0|im rolling
+C|LAUGH|2.0|im screaming
+C|LAUGH|2.0|im sobbing
+C|LAUGH|2.0|im wheezing
+C|LAUGH|2.0|kek
+C|LAUGH|2.0|keke
+C|LAUGH|2.0|kekw
+C|LAUGH|2.0|lel
+C|LAUGH|2.0|lmao wisp
+C|LAUGH|2.0|lmaoo
+C|LAUGH|2.0|lmaooo
+C|LAUGH|2.0|lmfaooo
+C|LAUGH|2.0|lol wisp
+C|LAUGH|2.0|lolol
+C|LAUGH|2.0|lololol
+C|LAUGH|2.0|lolz
+C|LAUGH|2.0|lul
+C|LAUGH|2.0|lulz
+C|LAUGH|2.0|nice one wisp
+C|LAUGH|2.0|teehee
+C|LAUGH|2.0|tehe
+C|LAUGH|2.0|that joke was decent
+C|LAUGH|2.0|that joke was funny
+C|LAUGH|2.0|that joke was good
+C|LAUGH|2.0|that joke was great
+C|LAUGH|2.0|that joke was nice
+C|LAUGH|2.0|that joke was solid
+C|LAUGH|2.0|that was a decent joke
+C|LAUGH|2.0|that was a funny joke
+C|LAUGH|2.0|that was a good joke
+C|LAUGH|2.0|that was a great joke
+C|LAUGH|2.0|that was a nice joke
+C|LAUGH|2.0|that was a solid joke
+C|LAUGH|2.0|that was actually funny
+C|LAUGH|2.0|that was actually hilarious
+C|LAUGH|2.0|that was funny
+C|LAUGH|2.0|that was hilarious
+C|LAUGH|2.0|that was kinda funny
+C|LAUGH|2.0|that was pretty funny
+C|LAUGH|2.0|that was really funny
+C|LAUGH|2.0|that was so funny
+C|LAUGH|2.0|that was too funny
+C|LAUGH|2.0|thats actually funny
+C|LAUGH|2.0|thats actually hilarious
+C|LAUGH|2.0|thats funny wisp
+C|LAUGH|2.0|thats hilarious
+C|LAUGH|2.0|thats kinda funny
+C|LAUGH|2.0|thats pretty funny
+C|LAUGH|2.0|thats really funny
+C|LAUGH|2.0|thats so funny
+C|LAUGH|2.0|thats too funny
+C|LAUGH|2.0|xd
+C|LAUGH|2.0|xdd
+C|LAUGH|2.0|xddd
+C|LAUGH|2.0|you are a comedian
+C|LAUGH|2.0|you are a riot
+C|LAUGH|2.0|you are funny
+C|LAUGH|2.0|you are hilarious
+C|LAUGH|2.0|you are really funny
+C|LAUGH|2.0|you are so funny
+C|LAUGH|2.0|you are too funny
+C|LAUGH|2.0|you are too much
+C|LAUGH|2.0|you crack me up wisp
+C|LAUGH|2.0|you funny
+C|LAUGH|2.0|you got me
+C|LAUGH|2.0|you kill me
+C|LAUGH|2.0|you really got me
+C|LAUGH|2.0|you slay me
+C|LAUGH|2.0|youre a card
+C|LAUGH|2.0|youre a clown wisp
+C|LAUGH|2.0|youre a comedian
+C|LAUGH|2.0|youre a riot
+C|LAUGH|2.0|youre funny
+C|LAUGH|2.0|youre hilarious
+C|LAUGH|2.0|youre really funny
+C|LAUGH|2.0|youre so funny
+C|LAUGH|2.0|youre too funny
+C|LAUGH|2.0|youre too much
+C|MOBCHECK|1.4|any about
+C|MOBCHECK|1.4|any around
+C|MOBCHECK|1.4|any hiding
+C|MOBCHECK|1.4|any in the area
+C|MOBCHECK|1.4|any in the vicinity
+C|MOBCHECK|1.4|any in this area
+C|MOBCHECK|1.4|any lurking
+C|MOBCHECK|1.4|any near
+C|MOBCHECK|1.4|any nearby
+C|MOBCHECK|1.4|any out there
+C|MOBCHECK|1.4|any within range
+C|MOBCHECK|1.4|any within reach
+C|MOBCHECK|1.4|any within sight
+C|MOBCHECK|1.4|anything around here
+C|MOBCHECK|1.4|anything around me
+C|MOBCHECK|1.4|anything in the area
+C|MOBCHECK|1.4|anything in the vicinity
+C|MOBCHECK|1.4|anything in this area
+C|MOBCHECK|1.4|anything near me
+C|MOBCHECK|1.4|anything nearby
+C|MOBCHECK|1.4|anything within range
+C|MOBCHECK|1.4|anything within reach
+C|MOBCHECK|1.4|anything within sight
+C|MOBCHECK|1.4|are there any
+C|MOBCHECK|1.4|are there some
+C|MOBCHECK|1.4|can you feel a
+C|MOBCHECK|1.4|can you feel any
+C|MOBCHECK|1.4|can you see an
+C|MOBCHECK|1.4|check for
+C|MOBCHECK|1.4|check if theres
+C|MOBCHECK|1.4|detect
+C|MOBCHECK|1.4|do you feel a
+C|MOBCHECK|1.4|do you feel any
+C|MOBCHECK|1.4|do you see an
+C|MOBCHECK|1.4|is there a
+C|MOBCHECK|1.4|is there an
+C|MOBCHECK|1.4|is there any
+C|MOBCHECK|1.4|keep an eye out for
+C|MOBCHECK|1.4|look for
+C|MOBCHECK|1.4|look out for
+C|MOBCHECK|1.4|scan for
+C|MOBCHECK|1.4|search for
+C|MOBCHECK|1.4|see a
+C|MOBCHECK|1.4|see any
+C|MOBCHECK|1.4|sense
+C|MOBCHECK|1.4|sniff out
+C|MOBCHECK|1.4|spot a
+C|MOBCHECK|1.4|spot any
+C|MOBCHECK|1.4|watch for
+C|MOBCHECK|1.4|watch out for
+C|NEVER|2.7|delete yourself
+C|NEVER|2.7|disable wisp
+C|NEVER|2.7|disappear forever
+C|NEVER|2.7|dont appear again
+C|NEVER|2.7|dont bother coming
+C|NEVER|2.7|dont bother me again
+C|NEVER|2.7|dont come around
+C|NEVER|2.7|dont come back ever
+C|NEVER|2.7|dont come by
+C|NEVER|2.7|dont come near me
+C|NEVER|2.7|dont drop by
+C|NEVER|2.7|dont ever come back
+C|NEVER|2.7|dont ever show up again
+C|NEVER|2.7|dont need you anymore
+C|NEVER|2.7|dont show up again
+C|NEVER|2.7|dont show your face again
+C|NEVER|2.7|dont speak to me again
+C|NEVER|2.7|dont talk to me again
+C|NEVER|2.7|dont visit
+C|NEVER|2.7|dont want to see you again
+C|NEVER|2.7|get out of my game
+C|NEVER|2.7|get out of my life
+C|NEVER|2.7|get out of my server
+C|NEVER|2.7|get out of my world
+C|NEVER|2.7|get rid of the wisp
+C|NEVER|2.7|get rid of yourself
+C|NEVER|2.7|go away for good
+C|NEVER|2.7|go away forever
+C|NEVER|2.7|go away permanently
+C|NEVER|2.7|i dont need a wisp
+C|NEVER|2.7|i dont want wisp
+C|NEVER|2.7|i want you disabled
+C|NEVER|2.7|i want you gone
+C|NEVER|2.7|i want you to stop coming
+C|NEVER|2.7|leave and dont come back
+C|NEVER|2.7|leave and never return
+C|NEVER|2.7|leave for good
+C|NEVER|2.7|leave forever
+C|NEVER|2.7|leave my game
+C|NEVER|2.7|leave my server
+C|NEVER|2.7|leave my world
+C|NEVER|2.7|leave permanently
+C|NEVER|2.7|never appear again
+C|NEVER|2.7|never bother me again
+C|NEVER|2.7|never come back wisp
+C|NEVER|2.7|never ever come back
+C|NEVER|2.7|never show up again
+C|NEVER|2.7|never speak to me again
+C|NEVER|2.7|never talk to me again
+C|NEVER|2.7|never want to see you
+C|NEVER|2.7|no more wisp
+C|NEVER|2.7|no visits
+C|NEVER|2.7|power down
+C|NEVER|2.7|remove the wisp
+C|NEVER|2.7|remove yourself
+C|NEVER|2.7|shut down
+C|NEVER|2.7|shut yourself down
+C|NEVER|2.7|stay away
+C|NEVER|2.7|stay gone
+C|NEVER|2.7|stop coming around
+C|NEVER|2.7|stop coming here
+C|NEVER|2.7|stop coming to me
+C|NEVER|2.7|stop visiting
+C|NEVER|2.7|uninstall yourself
+C|NEVER|2.7|vanish forever
+C|NO|1.7|cancel it
+C|NO|1.7|cancel that wisp
+C|NO|1.7|cancel the order
+C|NO|1.7|cancel the request
+C|NO|1.7|disregard it
+C|NO|1.7|disregard that
+C|NO|1.7|dont bother
+C|NO|1.7|dont do it
+C|NO|1.7|dont do that
+C|NO|1.7|dont worry wisp
+C|NO|1.7|drop it wisp
+C|NO|1.7|drop that
+C|NO|1.7|forget about it
+C|NO|1.7|forget about that
+C|NO|1.7|forget it wisp
+C|NO|1.7|forget that
+C|NO|1.7|ignore it
+C|NO|1.7|ignore my last message
+C|NO|1.7|ignore my last request
+C|NO|1.7|ignore that
+C|NO|1.7|ignore what i just said
+C|NO|1.7|ignore what i said
+C|NO|1.7|leave it
+C|NO|1.7|leave that
+C|NO|1.7|nah wisp
+C|NO|1.7|never mind wisp
+C|NO|1.7|nevermind wisp
+C|NO|1.7|no wisp
+C|NO|1.7|nope wisp
+C|NO|1.7|not it wisp
+C|NO|1.7|not necessary
+C|NO|1.7|not needed
+C|NO|1.7|not now wisp
+C|NO|1.7|not required
+C|NO|1.7|not right now wisp
+C|NO|1.7|not that wisp
+C|NO|1.7|not them wisp
+C|NO|1.7|not these wisp
+C|NO|1.7|not this wisp
+C|NO|1.7|not those wisp
+C|NO|1.7|not today
+C|NO|1.7|not yet wisp
+C|NO|1.7|scratch it
+C|NO|1.7|scratch that
+C|NO|1.7|skip it
+C|NO|1.7|skip that
+C|NO|1.7|that is not correct
+C|NO|1.7|that is not right
+C|NO|1.7|that is not the one
+C|NO|1.7|that is not the right one
+C|NO|1.7|that is not what i asked
+C|NO|1.7|that is not what i meant
+C|NO|1.7|that is not what i said
+C|NO|1.7|that is not what i wanted
+C|NO|1.7|that is wrong
+C|NO|1.7|that isnt correct
+C|NO|1.7|that isnt it
+C|NO|1.7|that isnt right
+C|NO|1.7|that isnt the one
+C|NO|1.7|that isnt the right one
+C|NO|1.7|that isnt what i asked
+C|NO|1.7|that isnt what i meant
+C|NO|1.7|that isnt what i said
+C|NO|1.7|that isnt what i wanted
+C|NO|1.7|that was wrong
+C|NO|1.7|thats not correct
+C|NO|1.7|thats not right
+C|NO|1.7|thats not the one
+C|NO|1.7|thats not the right one
+C|NO|1.7|thats not what i asked
+C|NO|1.7|thats not what i meant
+C|NO|1.7|thats not what i said
+C|NO|1.7|thats not what i wanted
+C|NO|1.7|thats the wrong direction
+C|NO|1.7|thats the wrong place
+C|NO|1.7|thats the wrong way
+C|NO|1.7|wrong item
+C|NO|1.7|wrong one
+C|NO|1.7|wrong thing
+C|NO|1.7|you are incorrect
+C|NO|1.7|you are wrong
+C|NO|1.7|you got it wrong
+C|NO|1.7|you got that wrong
+C|NO|1.7|you misheard
+C|NO|1.7|you misread
+C|NO|1.7|you misunderstood
+C|NO|1.7|youre incorrect
+C|NO|1.7|youre wrong
+C|PAUSE|3.8|disable auto heal
+C|PAUSE|3.8|disable auto healing
+C|PAUSE|3.8|disable auto pickup
+C|PAUSE|3.8|disable automatic healing
+C|PAUSE|3.8|disable automatic pickup
+C|PAUSE|3.8|disable healing wisp
+C|PAUSE|3.8|disable pickup wisp
+C|PAUSE|3.8|dont bring me anything
+C|PAUSE|3.8|dont bring me drops
+C|PAUSE|3.8|dont bring me everything
+C|PAUSE|3.8|dont bring me items
+C|PAUSE|3.8|dont bring me loot
+C|PAUSE|3.8|dont bring me stuff
+C|PAUSE|3.8|dont bring me the drops
+C|PAUSE|3.8|dont bring me the items
+C|PAUSE|3.8|dont bring me the loot
+C|PAUSE|3.8|dont bring me the stuff
+C|PAUSE|3.8|dont bring me the things
+C|PAUSE|3.8|dont bring me things
+C|PAUSE|3.8|dont collect wisp
+C|PAUSE|3.8|dont cure wisp
+C|PAUSE|3.8|dont fetch wisp
+C|PAUSE|3.8|dont gather wisp
+C|PAUSE|3.8|dont grab wisp
+C|PAUSE|3.8|dont heal wisp
+C|PAUSE|3.8|dont help me wisp
+C|PAUSE|3.8|dont pick drops up
+C|PAUSE|3.8|dont pick items up
+C|PAUSE|3.8|dont pick loot up
+C|PAUSE|3.8|dont pick stuff up
+C|PAUSE|3.8|dont pick things up
+C|PAUSE|3.8|dont pick up wisp
+C|PAUSE|3.8|dont save me wisp
+C|PAUSE|3.8|i can cure myself
+C|PAUSE|3.8|i can get it myself
+C|PAUSE|3.8|i can get the drops myself
+C|PAUSE|3.8|i can get the items myself
+C|PAUSE|3.8|i can get the loot myself
+C|PAUSE|3.8|i can get the stuff myself
+C|PAUSE|3.8|i can get them myself
+C|PAUSE|3.8|i can heal myself
+C|PAUSE|3.8|i can help myself
+C|PAUSE|3.8|i can pick it up myself
+C|PAUSE|3.8|i can pick them up myself
+C|PAUSE|3.8|i can pick up the drops myself
+C|PAUSE|3.8|i can pick up the items myself
+C|PAUSE|3.8|i can pick up the loot myself
+C|PAUSE|3.8|i can pick up the stuff myself
+C|PAUSE|3.8|i can save myself
+C|PAUSE|3.8|i cure myself
+C|PAUSE|3.8|i heal myself
+C|PAUSE|3.8|i will cure myself
+C|PAUSE|3.8|i will get it myself
+C|PAUSE|3.8|i will get the drops myself
+C|PAUSE|3.8|i will get the items myself
+C|PAUSE|3.8|i will get the loot myself
+C|PAUSE|3.8|i will get the stuff myself
+C|PAUSE|3.8|i will get them myself
+C|PAUSE|3.8|i will heal myself
+C|PAUSE|3.8|i will pick it up myself
+C|PAUSE|3.8|i will pick them up myself
+C|PAUSE|3.8|i will pick up the drops myself
+C|PAUSE|3.8|i will pick up the items myself
+C|PAUSE|3.8|i will pick up the loot myself
+C|PAUSE|3.8|i will pick up the stuff myself
+C|PAUSE|3.8|ill cure myself
+C|PAUSE|3.8|ill get it myself
+C|PAUSE|3.8|ill get my own drops
+C|PAUSE|3.8|ill get my own items
+C|PAUSE|3.8|ill get my own loot
+C|PAUSE|3.8|ill get my own stuff
+C|PAUSE|3.8|ill get the drops myself
+C|PAUSE|3.8|ill get the items myself
+C|PAUSE|3.8|ill get the loot myself
+C|PAUSE|3.8|ill get the stuff myself
+C|PAUSE|3.8|ill get them myself
+C|PAUSE|3.8|ill heal myself
+C|PAUSE|3.8|ill help myself
+C|PAUSE|3.8|ill pick it up myself
+C|PAUSE|3.8|ill pick them up myself
+C|PAUSE|3.8|ill pick up my own drops
+C|PAUSE|3.8|ill pick up my own items
+C|PAUSE|3.8|ill pick up my own loot
+C|PAUSE|3.8|ill pick up my own stuff
+C|PAUSE|3.8|ill pick up the drops myself
+C|PAUSE|3.8|ill pick up the items myself
+C|PAUSE|3.8|ill pick up the loot myself
+C|PAUSE|3.8|ill pick up the stuff myself
+C|PAUSE|3.8|ill save myself
+C|PAUSE|3.8|leave my drops wisp
+C|PAUSE|3.8|leave my items alone
+C|PAUSE|3.8|leave my items for me
+C|PAUSE|3.8|leave my items to me
+C|PAUSE|3.8|leave my loot wisp
+C|PAUSE|3.8|leave my stuff alone
+C|PAUSE|3.8|leave my stuff for me
+C|PAUSE|3.8|leave my stuff to me
+C|PAUSE|3.8|leave the drops wisp
+C|PAUSE|3.8|leave the items alone
+C|PAUSE|3.8|leave the items for me
+C|PAUSE|3.8|leave the items to me
+C|PAUSE|3.8|leave the loot wisp
+C|PAUSE|3.8|leave the stuff alone
+C|PAUSE|3.8|leave the stuff for me
+C|PAUSE|3.8|leave the stuff to me
+C|PAUSE|3.8|let me cure myself
+C|PAUSE|3.8|let me get it
+C|PAUSE|3.8|let me get the drops
+C|PAUSE|3.8|let me get the items
+C|PAUSE|3.8|let me get the loot
+C|PAUSE|3.8|let me get the stuff
+C|PAUSE|3.8|let me get them
+C|PAUSE|3.8|let me handle my own healing
+C|PAUSE|3.8|let me handle my own health
+C|PAUSE|3.8|let me handle the drops
+C|PAUSE|3.8|let me handle the items
+C|PAUSE|3.8|let me handle the loot
+C|PAUSE|3.8|let me handle the stuff
+C|PAUSE|3.8|let me heal myself
+C|PAUSE|3.8|let me pick it up
+C|PAUSE|3.8|let me pick them up
+C|PAUSE|3.8|let me pick up the drops
+C|PAUSE|3.8|let me pick up the items
+C|PAUSE|3.8|let me pick up the loot
+C|PAUSE|3.8|let me pick up the stuff
+C|PAUSE|3.8|no auto collect
+C|PAUSE|3.8|no auto collecting
+C|PAUSE|3.8|no auto cure
+C|PAUSE|3.8|no auto curing
+C|PAUSE|3.8|no auto grab
+C|PAUSE|3.8|no auto grabbing
+C|PAUSE|3.8|no auto heal wisp
+C|PAUSE|3.8|no auto healing wisp
+C|PAUSE|3.8|no auto pickup
+C|PAUSE|3.8|no more bringing me drops
+C|PAUSE|3.8|no more bringing me items
+C|PAUSE|3.8|no more bringing me loot
+C|PAUSE|3.8|no more bringing me stuff
+C|PAUSE|3.8|no more bringing me things
+C|PAUSE|3.8|no more collecting
+C|PAUSE|3.8|no more curing wisp
+C|PAUSE|3.8|no more fetching
+C|PAUSE|3.8|no more gathering
+C|PAUSE|3.8|no more grabbing
+C|PAUSE|3.8|no more healing wisp
+C|PAUSE|3.8|no more helping me wisp
+C|PAUSE|3.8|no more picking up
+C|PAUSE|3.8|no more saving me wisp
+C|PAUSE|3.8|pause auto heal
+C|PAUSE|3.8|pause auto healing
+C|PAUSE|3.8|pause auto pickup
+C|PAUSE|3.8|pause automatic healing
+C|PAUSE|3.8|pause automatic pickup
+C|PAUSE|3.8|pause healing wisp
+C|PAUSE|3.8|pause pickup wisp
+C|PAUSE|3.8|stop bringing me anything
+C|PAUSE|3.8|stop bringing me drops
+C|PAUSE|3.8|stop bringing me everything
+C|PAUSE|3.8|stop bringing me items
+C|PAUSE|3.8|stop bringing me loot
+C|PAUSE|3.8|stop bringing me stuff
+C|PAUSE|3.8|stop bringing me the drops
+C|PAUSE|3.8|stop bringing me the items
+C|PAUSE|3.8|stop bringing me the loot
+C|PAUSE|3.8|stop bringing me the stuff
+C|PAUSE|3.8|stop bringing me the things
+C|PAUSE|3.8|stop bringing me things
+C|PAUSE|3.8|stop collecting wisp
+C|PAUSE|3.8|stop curing wisp
+C|PAUSE|3.8|stop fetching wisp
+C|PAUSE|3.8|stop gathering wisp
+C|PAUSE|3.8|stop grabbing wisp
+C|PAUSE|3.8|stop healing wisp
+C|PAUSE|3.8|stop helping me wisp
+C|PAUSE|3.8|stop picking drops up
+C|PAUSE|3.8|stop picking items up
+C|PAUSE|3.8|stop picking loot up
+C|PAUSE|3.8|stop picking stuff up
+C|PAUSE|3.8|stop picking things up
+C|PAUSE|3.8|stop picking up wisp
+C|PAUSE|3.8|stop saving me wisp
+C|PAUSE|3.8|turn off auto heal
+C|PAUSE|3.8|turn off auto healing
+C|PAUSE|3.8|turn off auto pickup
+C|PAUSE|3.8|turn off automatic healing
+C|PAUSE|3.8|turn off automatic pickup
+C|PAUSE|3.8|turn off autopickup wisp
+C|PAUSE|3.8|turn off healing wisp
+C|PAUSE|3.8|turn off pickup wisp
+C|PING|2.3|flag her
+C|PING|2.3|flag him
+C|PING|2.3|flag it
+C|PING|2.3|flag that
+C|PING|2.3|flag them
+C|PING|2.3|flag this
+C|PING|2.3|highlight her
+C|PING|2.3|highlight him
+C|PING|2.3|highlight it
+C|PING|2.3|highlight that wisp
+C|PING|2.3|highlight them
+C|PING|2.3|highlight this
+C|PING|2.3|keep an eye on her
+C|PING|2.3|keep an eye on him
+C|PING|2.3|keep an eye on it
+C|PING|2.3|keep an eye on that
+C|PING|2.3|keep an eye on them
+C|PING|2.3|keep an eye on this
+C|PING|2.3|light her up
+C|PING|2.3|light him up
+C|PING|2.3|light it up
+C|PING|2.3|light that up
+C|PING|2.3|light them up
+C|PING|2.3|light this up
+C|PING|2.3|make her glow
+C|PING|2.3|make her visible
+C|PING|2.3|make him glow
+C|PING|2.3|make him visible
+C|PING|2.3|make it glow
+C|PING|2.3|make it visible
+C|PING|2.3|make that creature glow
+C|PING|2.3|make that glow
+C|PING|2.3|make that mob glow
+C|PING|2.3|make that monster glow
+C|PING|2.3|make that thing glow
+C|PING|2.3|make that visible
+C|PING|2.3|make them glow
+C|PING|2.3|make them visible
+C|PING|2.3|make this glow
+C|PING|2.3|make this visible
+C|PING|2.3|mark her wisp
+C|PING|2.3|mark him wisp
+C|PING|2.3|mark it wisp
+C|PING|2.3|mark that wisp
+C|PING|2.3|mark them wisp
+C|PING|2.3|mark this
+C|PING|2.3|ping her
+C|PING|2.3|ping him
+C|PING|2.3|ping it
+C|PING|2.3|ping that wisp
+C|PING|2.3|ping them
+C|PING|2.3|ping this
+C|PING|2.3|point her out
+C|PING|2.3|point him out
+C|PING|2.3|point it out
+C|PING|2.3|point that out
+C|PING|2.3|point them out
+C|PING|2.3|point this out
+C|PING|2.3|show me her
+C|PING|2.3|show me him
+C|PING|2.3|show me it
+C|PING|2.3|show me that wisp
+C|PING|2.3|show me them
+C|PING|2.3|show me this
+C|PING|2.3|tag her
+C|PING|2.3|tag him
+C|PING|2.3|tag it
+C|PING|2.3|tag that wisp
+C|PING|2.3|tag them
+C|PING|2.3|tag this
+C|PING|2.3|target her
+C|PING|2.3|target him
+C|PING|2.3|target it
+C|PING|2.3|target that
+C|PING|2.3|target them
+C|PING|2.3|target this
+C|PING|2.3|track her
+C|PING|2.3|track him
+C|PING|2.3|track it
+C|PING|2.3|track that
+C|PING|2.3|track them
+C|PING|2.3|track this
+C|PING|2.3|watch her
+C|PING|2.3|watch him
+C|PING|2.3|watch it
+C|PING|2.3|watch that
+C|PING|2.3|watch them
+C|PING|2.3|watch this
+C|RESUME|3.8|as you were
+C|RESUME|3.8|auto heal wisp
+C|RESUME|3.8|auto healing wisp
+C|RESUME|3.8|auto pickup wisp
+C|RESUME|3.8|back to business
+C|RESUME|3.8|back to normal wisp
+C|RESUME|3.8|back to work
+C|RESUME|3.8|business as usual
+C|RESUME|3.8|carry on wisp
+C|RESUME|3.8|collect again
+C|RESUME|3.8|collect drops again
+C|RESUME|3.8|collect for me again
+C|RESUME|3.8|collect items again
+C|RESUME|3.8|collect loot again
+C|RESUME|3.8|collect my drops again
+C|RESUME|3.8|collect my items again
+C|RESUME|3.8|collect my loot again
+C|RESUME|3.8|collect my stuff again
+C|RESUME|3.8|collect stuff again
+C|RESUME|3.8|collect the drops again
+C|RESUME|3.8|collect the items again
+C|RESUME|3.8|collect the loot again
+C|RESUME|3.8|collect the stuff again
+C|RESUME|3.8|continue collecting
+C|RESUME|3.8|continue curing
+C|RESUME|3.8|continue healing
+C|RESUME|3.8|continue helping
+C|RESUME|3.8|continue picking up
+C|RESUME|3.8|cure me again
+C|RESUME|3.8|cure me automatically
+C|RESUME|3.8|cure me on your own
+C|RESUME|3.8|cure me when i need it
+C|RESUME|3.8|cure me whenever
+C|RESUME|3.8|cure me without asking
+C|RESUME|3.8|enable automatic healing
+C|RESUME|3.8|enable automatic pickup
+C|RESUME|3.8|enable healing wisp
+C|RESUME|3.8|enable pickup wisp
+C|RESUME|3.8|go ahead and collect
+C|RESUME|3.8|go ahead and cure me
+C|RESUME|3.8|go ahead and heal me
+C|RESUME|3.8|go ahead and help me
+C|RESUME|3.8|go ahead and pick up
+C|RESUME|3.8|go back to collecting
+C|RESUME|3.8|go back to healing
+C|RESUME|3.8|go back to helping
+C|RESUME|3.8|go back to picking up
+C|RESUME|3.8|heal me again
+C|RESUME|3.8|heal me automatically
+C|RESUME|3.8|heal me on your own
+C|RESUME|3.8|heal me when i am dying
+C|RESUME|3.8|heal me when i am hurt
+C|RESUME|3.8|heal me when i am low
+C|RESUME|3.8|heal me when i need healing
+C|RESUME|3.8|heal me when i need it
+C|RESUME|3.8|heal me when im dying
+C|RESUME|3.8|heal me when im hurt
+C|RESUME|3.8|heal me when im low
+C|RESUME|3.8|heal me whenever
+C|RESUME|3.8|heal me without asking
+C|RESUME|3.8|help me again
+C|RESUME|3.8|help me automatically
+C|RESUME|3.8|help me on your own
+C|RESUME|3.8|help me when i need it
+C|RESUME|3.8|help me whenever
+C|RESUME|3.8|help me without asking
+C|RESUME|3.8|pick up again
+C|RESUME|3.8|pick up drops again
+C|RESUME|3.8|pick up for me again
+C|RESUME|3.8|pick up items again
+C|RESUME|3.8|pick up loot again
+C|RESUME|3.8|pick up my drops again
+C|RESUME|3.8|pick up my items again
+C|RESUME|3.8|pick up my loot again
+C|RESUME|3.8|pick up my stuff again
+C|RESUME|3.8|pick up stuff again
+C|RESUME|3.8|pick up the drops again
+C|RESUME|3.8|pick up the items again
+C|RESUME|3.8|pick up the loot again
+C|RESUME|3.8|pick up the stuff again
+C|RESUME|3.8|resume wisp
+C|RESUME|3.8|start collecting wisp
+C|RESUME|3.8|start curing wisp
+C|RESUME|3.8|start grabbing wisp
+C|RESUME|3.8|start healing wisp
+C|RESUME|3.8|start helping me
+C|RESUME|3.8|start picking up wisp
+C|RESUME|3.8|switch on healing
+C|RESUME|3.8|switch on pickup
+C|RESUME|3.8|turn healing back on
+C|RESUME|3.8|turn on automatic healing
+C|RESUME|3.8|turn on automatic pickup
+C|RESUME|3.8|turn on autopickup wisp
+C|RESUME|3.8|turn on healing wisp
+C|RESUME|3.8|turn on pickup wisp
+C|RESUME|3.8|turn pickup back on
+C|RESUME|3.8|unpause wisp
+C|RESUME|3.8|you can collect my drops
+C|RESUME|3.8|you can collect my items
+C|RESUME|3.8|you can collect my loot
+C|RESUME|3.8|you can collect my stuff
+C|RESUME|3.8|you can collect the drops
+C|RESUME|3.8|you can collect the items
+C|RESUME|3.8|you can collect the loot
+C|RESUME|3.8|you can collect the stuff
+C|RESUME|3.8|you can cure me
+C|RESUME|3.8|you can heal me
+C|RESUME|3.8|you can help me
+C|RESUME|3.8|you can pick up my drops
+C|RESUME|3.8|you can pick up my items
+C|RESUME|3.8|you can pick up my loot
+C|RESUME|3.8|you can pick up my stuff
+C|RESUME|3.8|you can pick up the drops
+C|RESUME|3.8|you can pick up the items
+C|RESUME|3.8|you can pick up the loot
+C|RESUME|3.8|you can pick up the stuff
+C|RESUME|3.8|you can save me
+C|SILENCE|2.4|be less annoying
+C|SILENCE|2.4|be less talkative
+C|SILENCE|2.4|button it
+C|SILENCE|2.4|button your lip
+C|SILENCE|2.4|close your mouth
+C|SILENCE|2.4|cork it
+C|SILENCE|2.4|cut it out wisp
+C|SILENCE|2.4|cut the chat
+C|SILENCE|2.4|cut the chatter
+C|SILENCE|2.4|dont say a word
+C|SILENCE|2.4|dont say anything
+C|SILENCE|2.4|dont speak
+C|SILENCE|2.4|emergencies only
+C|SILENCE|2.4|give it a rest
+C|SILENCE|2.4|give me peace
+C|SILENCE|2.4|hush wisp
+C|SILENCE|2.4|i need peace
+C|SILENCE|2.4|i need silence
+C|SILENCE|2.4|i want some peace
+C|SILENCE|2.4|important stuff only
+C|SILENCE|2.4|just the important stuff
+C|SILENCE|2.4|just warn me about danger
+C|SILENCE|2.4|keep it down
+C|SILENCE|2.4|keep your mouth shut
+C|SILENCE|2.4|keep your voice down
+C|SILENCE|2.4|knock it off wisp
+C|SILENCE|2.4|less chatter
+C|SILENCE|2.4|less chatty
+C|SILENCE|2.4|no chatter
+C|SILENCE|2.4|no chit chat
+C|SILENCE|2.4|no more chatter
+C|SILENCE|2.4|no more comments
+C|SILENCE|2.4|no more talking
+C|SILENCE|2.4|no talking
+C|SILENCE|2.4|not a word
+C|SILENCE|2.4|only emergencies please
+C|SILENCE|2.4|only speak when its important
+C|SILENCE|2.4|only talk if its important
+C|SILENCE|2.4|only talk when it matters
+C|SILENCE|2.4|only tell me important things
+C|SILENCE|2.4|only the important stuff
+C|SILENCE|2.4|only urgent stuff
+C|SILENCE|2.4|only urgent things
+C|SILENCE|2.4|only warn me about danger
+C|SILENCE|2.4|only when im in danger
+C|SILENCE|2.4|only when its urgent
+C|SILENCE|2.4|only when theres danger
+C|SILENCE|2.4|psh
+C|SILENCE|2.4|put a sock in it
+C|SILENCE|2.4|quiet wisp
+C|SILENCE|2.4|quit bothering me
+C|SILENCE|2.4|quit bugging me
+C|SILENCE|2.4|quit chattering
+C|SILENCE|2.4|quit it
+C|SILENCE|2.4|quit nagging
+C|SILENCE|2.4|quit pestering me
+C|SILENCE|2.4|quit talking
+C|SILENCE|2.4|quit the chatter
+C|SILENCE|2.4|quit yapping
+C|SILENCE|2.4|say nothing
+C|SILENCE|2.4|shh
+C|SILENCE|2.4|shhh
+C|SILENCE|2.4|shhhh
+C|SILENCE|2.4|shut the f up
+C|SILENCE|2.4|shut the fuck up
+C|SILENCE|2.4|shut the hell up
+C|SILENCE|2.4|shut up wisp
+C|SILENCE|2.4|shut your hole
+C|SILENCE|2.4|shut your trap
+C|SILENCE|2.4|so chatty
+C|SILENCE|2.4|so loud
+C|SILENCE|2.4|sshh
+C|SILENCE|2.4|stfu wisp
+C|SILENCE|2.4|stop annoying me
+C|SILENCE|2.4|stop appearing everywhere
+C|SILENCE|2.4|stop babbling
+C|SILENCE|2.4|stop being annoying
+C|SILENCE|2.4|stop being loud
+C|SILENCE|2.4|stop being so annoying
+C|SILENCE|2.4|stop blabbing
+C|SILENCE|2.4|stop bugging me
+C|SILENCE|2.4|stop chattering
+C|SILENCE|2.4|stop chatting
+C|SILENCE|2.4|stop commenting
+C|SILENCE|2.4|stop interrupting wisp
+C|SILENCE|2.4|stop jabbering
+C|SILENCE|2.4|stop nagging
+C|SILENCE|2.4|stop pestering me
+C|SILENCE|2.4|stop popping up
+C|SILENCE|2.4|stop rambling
+C|SILENCE|2.4|stop saying things
+C|SILENCE|2.4|stop showing up all the time
+C|SILENCE|2.4|stop speaking
+C|SILENCE|2.4|stop talking so much
+C|SILENCE|2.4|stop talking to me
+C|SILENCE|2.4|stop the chatter
+C|SILENCE|2.4|stop the talking
+C|SILENCE|2.4|stop with the comments
+C|SILENCE|2.4|stop yapping
+C|SILENCE|2.4|talk less wisp
+C|SILENCE|2.4|tone it down
+C|SILENCE|2.4|too loud
+C|SILENCE|2.4|too many bubbles
+C|SILENCE|2.4|too many comments
+C|SILENCE|2.4|too many pop ups
+C|SILENCE|2.4|too many popups
+C|SILENCE|2.4|too many words
+C|SILENCE|2.4|too much chatter
+C|SILENCE|2.4|too much talk
+C|SILENCE|2.4|urgent only
+C|SILENCE|2.4|yap less
+C|SILENCE|2.4|you talk a lot
+C|SILENCE|2.4|you talk too much wisp
+C|SILENCE|2.4|you yap
+C|SILENCE|2.4|youre loud
+C|SILENCE|2.4|zip it wisp
+C|SILENCE|2.4|zip your lips
+C|SORRY|2.2|didnt mean to
+C|SORRY|2.2|forgive me wisp
+C|SORRY|2.2|i didnt mean it
+C|SORRY|2.2|i didnt mean that
+C|SORRY|2.2|i messed up
+C|SORRY|2.2|i shouldnt have said that
+C|SORRY|2.2|i take it back
+C|SORRY|2.2|i was joking
+C|SORRY|2.2|i was kidding
+C|SORRY|2.2|i was wrong
+C|SORRY|2.2|ive been rude
+C|SORRY|2.2|jk
+C|SORRY|2.2|just kidding
+C|SORRY|2.2|mb
+C|SORRY|2.2|my apologies
+C|SORRY|2.2|my b
+C|SORRY|2.2|my bad wisp
+C|SORRY|2.2|my fault
+C|SORRY|2.2|my mistake
+C|SORRY|2.2|sorry wisp
+C|SORRY|2.2|soz
+C|SORRY|2.2|sry
+C|SORRY|2.2|that was rude of me
+C|STATS|2.2|am i afflicted
+C|STATS|2.2|am i alive
+C|STATS|2.2|am i all right
+C|STATS|2.2|am i alright
+C|STATS|2.2|am i cursed
+C|STATS|2.2|am i damaged
+C|STATS|2.2|am i debuffed
+C|STATS|2.2|am i fine
+C|STATS|2.2|am i going to die
+C|STATS|2.2|am i healthy
+C|STATS|2.2|am i hungry
+C|STATS|2.2|am i in bad health
+C|STATS|2.2|am i in bad shape
+C|STATS|2.2|am i in good health
+C|STATS|2.2|am i in good shape
+C|STATS|2.2|am i injured
+C|STATS|2.2|am i low
+C|STATS|2.2|am i near death
+C|STATS|2.2|am i ok wisp
+C|STATS|2.2|am i okay wisp
+C|STATS|2.2|am i poisoned
+C|STATS|2.2|am i starving
+C|STATS|2.2|am i still alive
+C|STATS|2.2|am i withering
+C|STATS|2.2|any debuffs on me
+C|STATS|2.2|any effects on me
+C|STATS|2.2|any status effects
+C|STATS|2.2|check my condition
+C|STATS|2.2|check my food
+C|STATS|2.2|check my health
+C|STATS|2.2|check my hp
+C|STATS|2.2|check my hunger
+C|STATS|2.2|check my vitals
+C|STATS|2.2|check on my health
+C|STATS|2.2|do a scan
+C|STATS|2.2|do i have any debuffs
+C|STATS|2.2|do i have any effects
+C|STATS|2.2|do i look alright
+C|STATS|2.2|do i look bad
+C|STATS|2.2|do i look dead
+C|STATS|2.2|do i look healthy
+C|STATS|2.2|do i look hurt
+C|STATS|2.2|do i look ill
+C|STATS|2.2|do i look like death
+C|STATS|2.2|do i look like im dying
+C|STATS|2.2|do i look ok
+C|STATS|2.2|do i look okay
+C|STATS|2.2|do i look pale
+C|STATS|2.2|do i look sick
+C|STATS|2.2|examine me
+C|STATS|2.2|have a look at me
+C|STATS|2.2|have a look at my health
+C|STATS|2.2|health check
+C|STATS|2.2|how am i doing wisp
+C|STATS|2.2|how am i looking
+C|STATS|2.2|how bad am i
+C|STATS|2.2|how damaged am i
+C|STATS|2.2|how do i look wisp
+C|STATS|2.2|how full am i
+C|STATS|2.2|how healthy am i
+C|STATS|2.2|how hungry am i
+C|STATS|2.2|how hurt am i
+C|STATS|2.2|how injured am i
+C|STATS|2.2|how is my hp
+C|STATS|2.2|how is my hunger
+C|STATS|2.2|how many drumsticks
+C|STATS|2.2|how many hearts do i have
+C|STATS|2.2|how many hearts have i got
+C|STATS|2.2|how many hearts left
+C|STATS|2.2|how many shanks do i have
+C|STATS|2.2|how much food do i have
+C|STATS|2.2|how much health do i have left
+C|STATS|2.2|how much health have i got
+C|STATS|2.2|how much health is left
+C|STATS|2.2|how much hp do i have
+C|STATS|2.2|how much hp have i got
+C|STATS|2.2|how much life do i have
+C|STATS|2.2|how much life left
+C|STATS|2.2|hows my hp
+C|STATS|2.2|hows my hunger
+C|STATS|2.2|inspect me
+C|STATS|2.2|look me over wisp
+C|STATS|2.2|my current health
+C|STATS|2.2|my current status
+C|STATS|2.2|my food level
+C|STATS|2.2|my health status
+C|STATS|2.2|my hunger level
+C|STATS|2.2|my status
+C|STATS|2.2|scan me wisp
+C|STATS|2.2|scan my health
+C|STATS|2.2|status report
+C|STATS|2.2|take a look at me
+C|STATS|2.2|what effects am i under
+C|STATS|2.2|what effects are on me
+C|STATS|2.2|what effects do i have
+C|STATS|2.2|what is my health
+C|STATS|2.2|what is my hp
+C|STATS|2.2|what is my hunger
+C|STATS|2.2|what is wrong with me
+C|STATS|2.2|whats my health
+C|STATS|2.2|whats my hp
+C|STATS|2.2|whats my hunger
+C|STATS|2.2|whats wrong with me
+C|STATUS|2.2|are we cool
+C|STATUS|2.2|are we good
+C|STATUS|2.2|are you angry
+C|STATUS|2.2|are you annoyed
+C|STATUS|2.2|are you chatty
+C|STATUS|2.2|are you happy with me
+C|STATUS|2.2|are you in a good mood
+C|STATUS|2.2|are you in quiet mode
+C|STATUS|2.2|are you mad at me
+C|STATUS|2.2|are you muted
+C|STATUS|2.2|are you on quiet
+C|STATUS|2.2|are you silent
+C|STATUS|2.2|are you still around
+C|STATUS|2.2|are you still here
+C|STATUS|2.2|are you sulking
+C|STATUS|2.2|are you upset
+C|STATUS|2.2|do you even like me
+C|STATUS|2.2|do you hate me
+C|STATUS|2.2|do you like having me around
+C|STATUS|2.2|do you like me or not
+C|STATUS|2.2|do you tolerate me
+C|STATUS|2.2|how do you feel about me
+C|STATUS|2.2|what do you think of me
+C|STATUS|2.2|what mode are you in
+C|STATUS|2.2|what mood are you in
+C|STATUS|2.2|whats your mode
+C|STAY|2.6|be around wisp
+C|STAY|2.6|be here
+C|STAY|2.6|be my buddy
+C|STAY|2.6|be my companion
+C|STAY|2.6|be my friend
+C|STAY|2.6|be with me
+C|STAY|2.6|come along
+C|STAY|2.6|dont abandon me
+C|STAY|2.6|dont disappear on me
+C|STAY|2.6|dont drift off
+C|STAY|2.6|dont float away
+C|STAY|2.6|dont fly away
+C|STAY|2.6|dont hide from me
+C|STAY|2.6|dont run off
+C|STAY|2.6|dont vanish on me
+C|STAY|2.6|dont wander
+C|STAY|2.6|hang around wisp
+C|STAY|2.6|hang on wisp
+C|STAY|2.6|hang out
+C|STAY|2.6|hang with me
+C|STAY|2.6|hold on wisp
+C|STAY|2.6|keep close
+C|STAY|2.6|keep following me
+C|STAY|2.6|keep me company wisp
+C|STAY|2.6|keep near me
+C|STAY|2.6|linger wisp
+C|STAY|2.6|please dont go
+C|STAY|2.6|please dont leave
+C|STAY|2.6|remain here
+C|STAY|2.6|remain with me
+C|STAY|2.6|stay wisp
+C|STAY|2.6|stick around wisp
+C|STAY|2.6|stick by me
+C|STAY|2.6|stick close
+C|STAY|2.6|stick with me
+C|STAY|2.6|tag along
+C|STAY|2.6|wait a minute wisp
+C|STAY|2.6|wait a sec wisp
+C|STAY|2.6|wait for me
+C|STAY|2.6|wait here
+C|STAY|2.6|wait up wisp
+C|STOP|2.2|all done
+C|STOP|2.2|all finished
+C|STOP|2.2|calm down wisp
+C|STOP|2.2|cancel wisp
+C|STOP|2.2|cease
+C|STOP|2.2|chill wisp
+C|STOP|2.2|come out of there wisp
+C|STOP|2.2|desist
+C|STOP|2.2|easy wisp
+C|STOP|2.2|end glow
+C|STOP|2.2|end the glow
+C|STOP|2.2|enough wisp
+C|STOP|2.2|freeze wisp
+C|STOP|2.2|get off me wisp
+C|STOP|2.2|get off of me
+C|STOP|2.2|get out of there wisp
+C|STOP|2.2|halt wisp
+C|STOP|2.2|hold it wisp
+C|STOP|2.2|hold up wisp
+C|STOP|2.2|i am done
+C|STOP|2.2|im done
+C|STOP|2.2|im finished
+C|STOP|2.2|let go wisp
+C|STOP|2.2|let me out wisp
+C|STOP|2.2|no more glow
+C|STOP|2.2|no more glowing wisp
+C|STOP|2.2|no more shining
+C|STOP|2.2|no no
+C|STOP|2.2|nono
+C|STOP|2.2|nonono
+C|STOP|2.2|out of me wisp
+C|STOP|2.2|out of my body
+C|STOP|2.2|out of my head
+C|STOP|2.2|quit it wisp
+C|STOP|2.2|quit that
+C|STOP|2.2|quit this
+C|STOP|2.2|release me
+C|STOP|2.2|slow down
+C|STOP|2.2|slow your roll
+C|STOP|2.2|stahp
+C|STOP|2.2|stap
+C|STOP|2.2|stop wisp
+C|STOP|2.2|stopp
+C|STOP|2.2|stoppp
+C|STOP|2.2|switch off glow
+C|STOP|2.2|switch off the glow
+C|STOP|2.2|switch the glow off
+C|STOP|2.2|that should be all
+C|STOP|2.2|that should do it
+C|STOP|2.2|that will do
+C|STOP|2.2|that'll do
+C|STOP|2.2|thats all
+C|STOP|2.2|thats it
+C|STOP|2.2|turn off glow
+C|STOP|2.2|turn off the glow
+C|STOP|2.2|turn the glow off
+C|STOP|2.2|unglow wisp
+C|STOP|2.2|unhand me
+C|STOP|2.2|whoa wisp
+C|THANKS|2.0|appreciate that
+C|THANKS|2.0|appreciate you
+C|THANKS|2.0|best buddy
+C|THANKS|2.0|best friend
+C|THANKS|2.0|bless
+C|THANKS|2.0|blessed
+C|THANKS|2.0|cheers wisp
+C|THANKS|2.0|clutch wisp
+C|THANKS|2.0|excellent
+C|THANKS|2.0|great job
+C|THANKS|2.0|great work
+C|THANKS|2.0|i appreciate it
+C|THANKS|2.0|i owe you one
+C|THANKS|2.0|love u
+C|THANKS|2.0|love ya
+C|THANKS|2.0|luv u
+C|THANKS|2.0|luv ya
+C|THANKS|2.0|much love
+C|THANKS|2.0|mvp
+C|THANKS|2.0|my guy
+C|THANKS|2.0|my hero
+C|THANKS|2.0|nailed it
+C|THANKS|2.0|nice job
+C|THANKS|2.0|nice save
+C|THANKS|2.0|nice work
+C|THANKS|2.0|perfect
+C|THANKS|2.0|saved my life
+C|THANKS|2.0|thanks wisp
+C|THANKS|2.0|that helped
+C|THANKS|2.0|that was great
+C|THANKS|2.0|that was helpful
+C|THANKS|2.0|that was nice
+C|THANKS|2.0|that was sick
+C|THANKS|2.0|thx wisp
+C|THANKS|2.0|ty wisp
+C|THANKS|2.0|tysm wisp
+C|THANKS|2.0|w wisp
+C|THANKS|2.0|well played
+C|THANKS|2.0|you are amazing
+C|THANKS|2.0|you are awesome
+C|THANKS|2.0|you are great
+C|THANKS|2.0|you are the best
+C|THANKS|2.0|you rock
+C|THANKS|2.0|you rule
+C|THANKS|2.0|you saved me
+C|THANKS|2.0|you the best
+C|THANKS|2.0|youre a hero
+C|THANKS|2.0|youre a lifesaver
+C|THANKS|2.0|youre a star
+C|THANKS|2.0|youre awesome
+C|THANKS|2.0|youre the goat
+C|THREATS|2.0|am i about to be attacked
+C|THREATS|2.0|am i being chased
+C|THREATS|2.0|am i being followed wisp
+C|THREATS|2.0|am i being hunted wisp
+C|THREATS|2.0|am i being stalked
+C|THREATS|2.0|am i being tracked wisp
+C|THREATS|2.0|am i being watched wisp
+C|THREATS|2.0|am i in danger wisp
+C|THREATS|2.0|am i in trouble
+C|THREATS|2.0|am i under attack
+C|THREATS|2.0|am i under threat
+C|THREATS|2.0|any dangers
+C|THREATS|2.0|any enemies
+C|THREATS|2.0|any hostiles
+C|THREATS|2.0|any mobs
+C|THREATS|2.0|any monsters
+C|THREATS|2.0|any threats
+C|THREATS|2.0|anything approaching
+C|THREATS|2.0|anything chasing me
+C|THREATS|2.0|anything coming
+C|THREATS|2.0|anything creepy
+C|THREATS|2.0|anything dangerous
+C|THREATS|2.0|anything following me
+C|THREATS|2.0|anything hostile
+C|THREATS|2.0|anything hunting me
+C|THREATS|2.0|anything lurking
+C|THREATS|2.0|anything scary
+C|THREATS|2.0|anything stalking me
+C|THREATS|2.0|anything tracking me
+C|THREATS|2.0|can you detect anything
+C|THREATS|2.0|can you detect danger
+C|THREATS|2.0|can you feel anything
+C|THREATS|2.0|can you feel danger
+C|THREATS|2.0|can you sense anything
+C|THREATS|2.0|can you sense danger
+C|THREATS|2.0|coast clear
+C|THREATS|2.0|do i need to be careful
+C|THREATS|2.0|do i need to be worried
+C|THREATS|2.0|do i need to fight
+C|THREATS|2.0|do i need to go back
+C|THREATS|2.0|do i need to hide
+C|THREATS|2.0|do i need to retreat
+C|THREATS|2.0|do i need to turn back
+C|THREATS|2.0|do i need to worry
+C|THREATS|2.0|do you detect anything
+C|THREATS|2.0|do you detect danger
+C|THREATS|2.0|do you feel anything
+C|THREATS|2.0|do you feel danger
+C|THREATS|2.0|do you sense anything
+C|THREATS|2.0|do you sense danger
+C|THREATS|2.0|is it calm
+C|THREATS|2.0|is it clear
+C|THREATS|2.0|is it peaceful
+C|THREATS|2.0|is it quiet
+C|THREATS|2.0|is it safe around here
+C|THREATS|2.0|is it safe down here
+C|THREATS|2.0|is it safe here
+C|THREATS|2.0|is it safe in here
+C|THREATS|2.0|is it safe nearby
+C|THREATS|2.0|is it safe now
+C|THREATS|2.0|is it safe out here
+C|THREATS|2.0|is it safe out there
+C|THREATS|2.0|is it safe right now
+C|THREATS|2.0|is it safe to build
+C|THREATS|2.0|is it safe to continue
+C|THREATS|2.0|is it safe to dig
+C|THREATS|2.0|is it safe to explore
+C|THREATS|2.0|is it safe to go
+C|THREATS|2.0|is it safe to leave
+C|THREATS|2.0|is it safe to mine
+C|THREATS|2.0|is it safe to move
+C|THREATS|2.0|is it safe to proceed
+C|THREATS|2.0|is it safe to rest
+C|THREATS|2.0|is it safe to sleep
+C|THREATS|2.0|is it safe to stay
+C|THREATS|2.0|is it safe to stop
+C|THREATS|2.0|is it safe to wait
+C|THREATS|2.0|is it safe up here
+C|THREATS|2.0|is it safe yet
+C|THREATS|2.0|is the area clear
+C|THREATS|2.0|is the area safe
+C|THREATS|2.0|is the base clear
+C|THREATS|2.0|is the building clear
+C|THREATS|2.0|is the cave clear
+C|THREATS|2.0|is the house clear
+C|THREATS|2.0|is the path clear
+C|THREATS|2.0|is the road clear
+C|THREATS|2.0|is the room clear
+C|THREATS|2.0|is the way clear
+C|THREATS|2.0|is this area clear
+C|THREATS|2.0|is this area safe
+C|THREATS|2.0|is this base safe
+C|THREATS|2.0|is this cave safe
+C|THREATS|2.0|is this place safe
+C|THREATS|2.0|is this room safe
+C|THREATS|2.0|is this spot safe
+C|THREATS|2.0|should i be afraid
+C|THREATS|2.0|should i be careful
+C|THREATS|2.0|should i be cautious
+C|THREATS|2.0|should i be scared
+C|THREATS|2.0|should i be worried
+C|THREATS|2.0|should i continue
+C|THREATS|2.0|should i fight
+C|THREATS|2.0|should i flee
+C|THREATS|2.0|should i go
+C|THREATS|2.0|should i hide
+C|THREATS|2.0|should i keep going
+C|THREATS|2.0|should i keep moving
+C|THREATS|2.0|should i leave
+C|THREATS|2.0|should i proceed
+C|THREATS|2.0|should i retreat
+C|THREATS|2.0|should i run
+C|THREATS|2.0|should i stay
+C|THREATS|2.0|should i stop
+C|THREATS|2.0|should i turn back
+C|THREATS|2.0|should i wait
+C|THREATS|2.0|whats ahead
+C|THREATS|2.0|whats approaching
+C|THREATS|2.0|whats around here
+C|THREATS|2.0|whats around me
+C|THREATS|2.0|whats behind me
+C|THREATS|2.0|whats close
+C|THREATS|2.0|whats coming wisp
+C|THREATS|2.0|whats in front of me
+C|THREATS|2.0|whats lurking
+C|THREATS|2.0|whats near me
+C|THREATS|2.0|whats nearby
+C|THREATS|2.0|whats out there
+C|THREATS|2.0|whats up ahead
+C|TIME|2.0|can you tell me what time it is
+C|TIME|2.0|do you have the time
+C|TIME|2.0|do you know the time
+C|TIME|2.0|do you know what time it is
+C|TIME|2.0|give me the time
+C|TIME|2.0|got the time
+C|TIME|2.0|how long does the day last
+C|TIME|2.0|how long does the night last
+C|TIME|2.0|how long is the day
+C|TIME|2.0|how long is the night
+C|TIME|2.0|how long till dark
+C|TIME|2.0|how long till dawn
+C|TIME|2.0|how long till day
+C|TIME|2.0|how long till daybreak
+C|TIME|2.0|how long till daylight
+C|TIME|2.0|how long till dusk
+C|TIME|2.0|how long till it gets bright
+C|TIME|2.0|how long till it gets dark
+C|TIME|2.0|how long till it gets light
+C|TIME|2.0|how long till night
+C|TIME|2.0|how long till nightfall
+C|TIME|2.0|how long till sunrise
+C|TIME|2.0|how long till sunset
+C|TIME|2.0|how long until dark
+C|TIME|2.0|how long until dawn
+C|TIME|2.0|how long until day
+C|TIME|2.0|how long until daybreak
+C|TIME|2.0|how long until daylight
+C|TIME|2.0|how long until dusk
+C|TIME|2.0|how long until it gets bright
+C|TIME|2.0|how long until it gets dark
+C|TIME|2.0|how long until it gets light
+C|TIME|2.0|how long until night wisp
+C|TIME|2.0|how long until nightfall
+C|TIME|2.0|how long until sunrise
+C|TIME|2.0|how long until sunset
+C|TIME|2.0|how long until the sun comes up
+C|TIME|2.0|how long until the sun goes down
+C|TIME|2.0|how long until the sun rises
+C|TIME|2.0|how long until the sun sets
+C|TIME|2.0|how long will it be day
+C|TIME|2.0|how long will it be night
+C|TIME|2.0|how long will it stay bright
+C|TIME|2.0|how long will it stay dark
+C|TIME|2.0|how long will it stay day
+C|TIME|2.0|how long will it stay light
+C|TIME|2.0|how long will it stay night
+C|TIME|2.0|how long will the day last
+C|TIME|2.0|how long will the night last
+C|TIME|2.0|how much daylight is left
+C|TIME|2.0|how much daylight left
+C|TIME|2.0|how much light is left
+C|TIME|2.0|how much longer is the day
+C|TIME|2.0|how much longer is the night
+C|TIME|2.0|how much longer until dark
+C|TIME|2.0|how much longer until dawn
+C|TIME|2.0|how much longer until day
+C|TIME|2.0|how much longer until dusk
+C|TIME|2.0|how much longer until night
+C|TIME|2.0|how much longer until sunrise
+C|TIME|2.0|how much longer until sunset
+C|TIME|2.0|how much time before dark
+C|TIME|2.0|how much time before dawn
+C|TIME|2.0|how much time before day
+C|TIME|2.0|how much time before dusk
+C|TIME|2.0|how much time before night
+C|TIME|2.0|how much time before sunrise
+C|TIME|2.0|how much time before sunset
+C|TIME|2.0|how much time left before dark
+C|TIME|2.0|how much time left before dusk
+C|TIME|2.0|how much time left before night
+C|TIME|2.0|how much time left before sunset
+C|TIME|2.0|how much time left in the day
+C|TIME|2.0|how much time left in the night
+C|TIME|2.0|how much time left until dark
+C|TIME|2.0|how much time left until dusk
+C|TIME|2.0|how much time left until night
+C|TIME|2.0|how much time left until sunset
+C|TIME|2.0|how much time until dark
+C|TIME|2.0|how much time until dawn
+C|TIME|2.0|how much time until day
+C|TIME|2.0|how much time until dusk
+C|TIME|2.0|how much time until night
+C|TIME|2.0|how much time until sunrise
+C|TIME|2.0|how much time until sunset
+C|TIME|2.0|is it dark out
+C|TIME|2.0|is it dark outside
+C|TIME|2.0|is it dark yet
+C|TIME|2.0|is it dawn
+C|TIME|2.0|is it day
+C|TIME|2.0|is it daytime
+C|TIME|2.0|is it dusk
+C|TIME|2.0|is it evening
+C|TIME|2.0|is it getting bright
+C|TIME|2.0|is it getting dark
+C|TIME|2.0|is it getting late
+C|TIME|2.0|is it getting light
+C|TIME|2.0|is it light out
+C|TIME|2.0|is it light outside
+C|TIME|2.0|is it midday
+C|TIME|2.0|is it midnight
+C|TIME|2.0|is it morning
+C|TIME|2.0|is it night
+C|TIME|2.0|is it nighttime
+C|TIME|2.0|is it noon
+C|TIME|2.0|is the moon out
+C|TIME|2.0|is the moon up
+C|TIME|2.0|is the sun coming up
+C|TIME|2.0|is the sun down
+C|TIME|2.0|is the sun going down
+C|TIME|2.0|is the sun out
+C|TIME|2.0|is the sun still up
+C|TIME|2.0|is the sun up
+C|TIME|2.0|tell me the time
+C|TIME|2.0|what is the time
+C|TIME|2.0|what time is it wisp
+C|TIME|2.0|what time of day is it
+C|TIME|2.0|whats the time
+C|TIME|2.0|when does day end
+C|TIME|2.0|when does day start
+C|TIME|2.0|when does it become day
+C|TIME|2.0|when does it become night
+C|TIME|2.0|when does it get bright
+C|TIME|2.0|when does it get dark wisp
+C|TIME|2.0|when does it get late
+C|TIME|2.0|when does it get light
+C|TIME|2.0|when does it turn day
+C|TIME|2.0|when does it turn night
+C|TIME|2.0|when does night end
+C|TIME|2.0|when does night start
+C|TIME|2.0|when does the day end
+C|TIME|2.0|when does the day start
+C|TIME|2.0|when does the night end
+C|TIME|2.0|when does the night start
+C|TIME|2.0|when does the sun come up
+C|TIME|2.0|when does the sun go down
+C|TIME|2.0|when does the sun rise
+C|TIME|2.0|when does the sun set
+C|TIME|2.0|when is dawn wisp
+C|TIME|2.0|when is daybreak
+C|TIME|2.0|when is dusk
+C|TIME|2.0|when is night wisp
+C|TIME|2.0|when is nightfall
+C|TIME|2.0|when is sunrise
+C|TIME|2.0|when is sunset
+C|TIME|2.0|when is the dawn
+C|TIME|2.0|when is the dusk
+C|TIME|2.0|when is the night
+C|TIME|2.0|when is the nightfall
+C|TIME|2.0|when is the sunrise
+C|TIME|2.0|when is the sunset
+C|TIME|2.0|when will day end
+C|TIME|2.0|when will day start
+C|TIME|2.0|when will it be dark
+C|TIME|2.0|when will it be day
+C|TIME|2.0|when will it be light
+C|TIME|2.0|when will it be night
+C|TIME|2.0|when will it get bright
+C|TIME|2.0|when will it get dark
+C|TIME|2.0|when will it get light
+C|TIME|2.0|when will night end
+C|TIME|2.0|when will night start
+C|TIME|2.0|when will the day end
+C|TIME|2.0|when will the day start
+C|TIME|2.0|when will the night end
+C|TIME|2.0|when will the night start
+C|TIME|2.0|when will the sun come up
+C|TIME|2.0|when will the sun go down
+C|TIME|2.0|when will the sun rise
+C|TIME|2.0|when will the sun set
+C|WAYPOINT_FORGET|2.7|clear my base
+C|WAYPOINT_FORGET|2.7|clear my camp
+C|WAYPOINT_FORGET|2.7|clear my cave
+C|WAYPOINT_FORGET|2.7|clear my farm
+C|WAYPOINT_FORGET|2.7|clear my fort
+C|WAYPOINT_FORGET|2.7|clear my hideout
+C|WAYPOINT_FORGET|2.7|clear my home
+C|WAYPOINT_FORGET|2.7|clear my house
+C|WAYPOINT_FORGET|2.7|clear my mine
+C|WAYPOINT_FORGET|2.7|clear my place
+C|WAYPOINT_FORGET|2.7|clear my portal
+C|WAYPOINT_FORGET|2.7|clear my shelter
+C|WAYPOINT_FORGET|2.7|clear my spot
+C|WAYPOINT_FORGET|2.7|clear my tower
+C|WAYPOINT_FORGET|2.7|clear that location
+C|WAYPOINT_FORGET|2.7|clear that place
+C|WAYPOINT_FORGET|2.7|clear that spot
+C|WAYPOINT_FORGET|2.7|clear that waypoint
+C|WAYPOINT_FORGET|2.7|clear the location
+C|WAYPOINT_FORGET|2.7|clear the place
+C|WAYPOINT_FORGET|2.7|clear the spot
+C|WAYPOINT_FORGET|2.7|clear the waypoint
+C|WAYPOINT_FORGET|2.7|clear this location
+C|WAYPOINT_FORGET|2.7|clear this place
+C|WAYPOINT_FORGET|2.7|clear this spot
+C|WAYPOINT_FORGET|2.7|clear this waypoint
+C|WAYPOINT_FORGET|2.7|delete my base
+C|WAYPOINT_FORGET|2.7|delete my camp
+C|WAYPOINT_FORGET|2.7|delete my cave
+C|WAYPOINT_FORGET|2.7|delete my farm
+C|WAYPOINT_FORGET|2.7|delete my fort
+C|WAYPOINT_FORGET|2.7|delete my hideout
+C|WAYPOINT_FORGET|2.7|delete my home
+C|WAYPOINT_FORGET|2.7|delete my house
+C|WAYPOINT_FORGET|2.7|delete my mine
+C|WAYPOINT_FORGET|2.7|delete my place
+C|WAYPOINT_FORGET|2.7|delete my portal
+C|WAYPOINT_FORGET|2.7|delete my shelter
+C|WAYPOINT_FORGET|2.7|delete my spot
+C|WAYPOINT_FORGET|2.7|delete my tower
+C|WAYPOINT_FORGET|2.7|delete that location
+C|WAYPOINT_FORGET|2.7|delete that place
+C|WAYPOINT_FORGET|2.7|delete that spot
+C|WAYPOINT_FORGET|2.7|delete that waypoint
+C|WAYPOINT_FORGET|2.7|delete the location
+C|WAYPOINT_FORGET|2.7|delete the place
+C|WAYPOINT_FORGET|2.7|delete the spot
+C|WAYPOINT_FORGET|2.7|delete the waypoint
+C|WAYPOINT_FORGET|2.7|delete this location
+C|WAYPOINT_FORGET|2.7|delete this place
+C|WAYPOINT_FORGET|2.7|delete this spot
+C|WAYPOINT_FORGET|2.7|delete this waypoint
+C|WAYPOINT_FORGET|2.7|erase my base
+C|WAYPOINT_FORGET|2.7|erase my camp
+C|WAYPOINT_FORGET|2.7|erase my cave
+C|WAYPOINT_FORGET|2.7|erase my farm
+C|WAYPOINT_FORGET|2.7|erase my fort
+C|WAYPOINT_FORGET|2.7|erase my hideout
+C|WAYPOINT_FORGET|2.7|erase my home
+C|WAYPOINT_FORGET|2.7|erase my house
+C|WAYPOINT_FORGET|2.7|erase my mine
+C|WAYPOINT_FORGET|2.7|erase my place
+C|WAYPOINT_FORGET|2.7|erase my portal
+C|WAYPOINT_FORGET|2.7|erase my shelter
+C|WAYPOINT_FORGET|2.7|erase my spot
+C|WAYPOINT_FORGET|2.7|erase my tower
+C|WAYPOINT_FORGET|2.7|erase that location
+C|WAYPOINT_FORGET|2.7|erase that place
+C|WAYPOINT_FORGET|2.7|erase that spot
+C|WAYPOINT_FORGET|2.7|erase that waypoint
+C|WAYPOINT_FORGET|2.7|erase the location
+C|WAYPOINT_FORGET|2.7|erase the place
+C|WAYPOINT_FORGET|2.7|erase the spot
+C|WAYPOINT_FORGET|2.7|erase the waypoint
+C|WAYPOINT_FORGET|2.7|erase this location
+C|WAYPOINT_FORGET|2.7|erase this place
+C|WAYPOINT_FORGET|2.7|erase this spot
+C|WAYPOINT_FORGET|2.7|erase this waypoint
+C|WAYPOINT_FORGET|2.7|forget here
+C|WAYPOINT_FORGET|2.7|forget my base
+C|WAYPOINT_FORGET|2.7|forget my camp
+C|WAYPOINT_FORGET|2.7|forget my cave
+C|WAYPOINT_FORGET|2.7|forget my farm
+C|WAYPOINT_FORGET|2.7|forget my fort
+C|WAYPOINT_FORGET|2.7|forget my hideout
+C|WAYPOINT_FORGET|2.7|forget my home
+C|WAYPOINT_FORGET|2.7|forget my house
+C|WAYPOINT_FORGET|2.7|forget my mine
+C|WAYPOINT_FORGET|2.7|forget my place
+C|WAYPOINT_FORGET|2.7|forget my portal
+C|WAYPOINT_FORGET|2.7|forget my shelter
+C|WAYPOINT_FORGET|2.7|forget my spot
+C|WAYPOINT_FORGET|2.7|forget my tower
+C|WAYPOINT_FORGET|2.7|forget that location
+C|WAYPOINT_FORGET|2.7|forget that place
+C|WAYPOINT_FORGET|2.7|forget that spot
+C|WAYPOINT_FORGET|2.7|forget that waypoint
+C|WAYPOINT_FORGET|2.7|forget the location
+C|WAYPOINT_FORGET|2.7|forget the place
+C|WAYPOINT_FORGET|2.7|forget the spot
+C|WAYPOINT_FORGET|2.7|forget the waypoint
+C|WAYPOINT_FORGET|2.7|forget this wisp
+C|WAYPOINT_FORGET|2.7|remove my base
+C|WAYPOINT_FORGET|2.7|remove my camp
+C|WAYPOINT_FORGET|2.7|remove my cave
+C|WAYPOINT_FORGET|2.7|remove my farm
+C|WAYPOINT_FORGET|2.7|remove my fort
+C|WAYPOINT_FORGET|2.7|remove my hideout
+C|WAYPOINT_FORGET|2.7|remove my home
+C|WAYPOINT_FORGET|2.7|remove my house
+C|WAYPOINT_FORGET|2.7|remove my mine
+C|WAYPOINT_FORGET|2.7|remove my place
+C|WAYPOINT_FORGET|2.7|remove my portal
+C|WAYPOINT_FORGET|2.7|remove my shelter
+C|WAYPOINT_FORGET|2.7|remove my spot
+C|WAYPOINT_FORGET|2.7|remove my tower
+C|WAYPOINT_FORGET|2.7|remove that location
+C|WAYPOINT_FORGET|2.7|remove that place
+C|WAYPOINT_FORGET|2.7|remove that spot
+C|WAYPOINT_FORGET|2.7|remove that waypoint
+C|WAYPOINT_FORGET|2.7|remove the location
+C|WAYPOINT_FORGET|2.7|remove the place
+C|WAYPOINT_FORGET|2.7|remove the spot
+C|WAYPOINT_FORGET|2.7|remove the waypoint
+C|WAYPOINT_FORGET|2.7|remove this location
+C|WAYPOINT_FORGET|2.7|remove this place
+C|WAYPOINT_FORGET|2.7|remove this spot
+C|WAYPOINT_FORGET|2.7|remove this waypoint
+C|WAYPOINT_FORGET|2.7|unmark my base
+C|WAYPOINT_FORGET|2.7|unmark my camp
+C|WAYPOINT_FORGET|2.7|unmark my cave
+C|WAYPOINT_FORGET|2.7|unmark my farm
+C|WAYPOINT_FORGET|2.7|unmark my fort
+C|WAYPOINT_FORGET|2.7|unmark my hideout
+C|WAYPOINT_FORGET|2.7|unmark my home
+C|WAYPOINT_FORGET|2.7|unmark my house
+C|WAYPOINT_FORGET|2.7|unmark my mine
+C|WAYPOINT_FORGET|2.7|unmark my place
+C|WAYPOINT_FORGET|2.7|unmark my portal
+C|WAYPOINT_FORGET|2.7|unmark my shelter
+C|WAYPOINT_FORGET|2.7|unmark my spot
+C|WAYPOINT_FORGET|2.7|unmark my tower
+C|WAYPOINT_FORGET|2.7|unmark that location
+C|WAYPOINT_FORGET|2.7|unmark that place
+C|WAYPOINT_FORGET|2.7|unmark that spot
+C|WAYPOINT_FORGET|2.7|unmark that waypoint
+C|WAYPOINT_FORGET|2.7|unmark the location
+C|WAYPOINT_FORGET|2.7|unmark the place
+C|WAYPOINT_FORGET|2.7|unmark the spot
+C|WAYPOINT_FORGET|2.7|unmark the waypoint
+C|WAYPOINT_FORGET|2.7|unmark this location
+C|WAYPOINT_FORGET|2.7|unmark this place
+C|WAYPOINT_FORGET|2.7|unmark this spot
+C|WAYPOINT_FORGET|2.7|unmark this waypoint
+C|WAYPOINT_FORGET|2.7|unpin my base
+C|WAYPOINT_FORGET|2.7|unpin my camp
+C|WAYPOINT_FORGET|2.7|unpin my cave
+C|WAYPOINT_FORGET|2.7|unpin my farm
+C|WAYPOINT_FORGET|2.7|unpin my fort
+C|WAYPOINT_FORGET|2.7|unpin my hideout
+C|WAYPOINT_FORGET|2.7|unpin my home
+C|WAYPOINT_FORGET|2.7|unpin my house
+C|WAYPOINT_FORGET|2.7|unpin my mine
+C|WAYPOINT_FORGET|2.7|unpin my place
+C|WAYPOINT_FORGET|2.7|unpin my portal
+C|WAYPOINT_FORGET|2.7|unpin my shelter
+C|WAYPOINT_FORGET|2.7|unpin my spot
+C|WAYPOINT_FORGET|2.7|unpin my tower
+C|WAYPOINT_FORGET|2.7|unpin that location
+C|WAYPOINT_FORGET|2.7|unpin that place
+C|WAYPOINT_FORGET|2.7|unpin that spot
+C|WAYPOINT_FORGET|2.7|unpin that waypoint
+C|WAYPOINT_FORGET|2.7|unpin the location
+C|WAYPOINT_FORGET|2.7|unpin the place
+C|WAYPOINT_FORGET|2.7|unpin the spot
+C|WAYPOINT_FORGET|2.7|unpin the waypoint
+C|WAYPOINT_FORGET|2.7|unpin this location
+C|WAYPOINT_FORGET|2.7|unpin this place
+C|WAYPOINT_FORGET|2.7|unpin this spot
+C|WAYPOINT_FORGET|2.7|unpin this waypoint
+C|WAYPOINT_FORGET|2.7|unsave that location
+C|WAYPOINT_FORGET|2.7|unsave that place
+C|WAYPOINT_FORGET|2.7|unsave that spot
+C|WAYPOINT_FORGET|2.7|unsave that waypoint
+C|WAYPOINT_FORGET|2.7|unsave the location
+C|WAYPOINT_FORGET|2.7|unsave the place
+C|WAYPOINT_FORGET|2.7|unsave the spot
+C|WAYPOINT_FORGET|2.7|unsave the waypoint
+C|WAYPOINT_FORGET|2.7|unsave this location
+C|WAYPOINT_FORGET|2.7|unsave this place
+C|WAYPOINT_FORGET|2.7|unsave this spot
+C|WAYPOINT_FORGET|2.7|unsave this waypoint
+C|WAYPOINT_LIST|2.6|did i save any locations
+C|WAYPOINT_LIST|2.6|did i save any places
+C|WAYPOINT_LIST|2.6|did i save any spots
+C|WAYPOINT_LIST|2.6|did i save any waypoints
+C|WAYPOINT_LIST|2.6|do i have any saved locations
+C|WAYPOINT_LIST|2.6|do i have any saved places
+C|WAYPOINT_LIST|2.6|do i have any saved spots
+C|WAYPOINT_LIST|2.6|do i have any waypoints
+C|WAYPOINT_LIST|2.6|have i saved any locations
+C|WAYPOINT_LIST|2.6|have i saved any places
+C|WAYPOINT_LIST|2.6|have i saved any spots
+C|WAYPOINT_LIST|2.6|have i saved any waypoints
+C|WAYPOINT_LIST|2.6|list all locations
+C|WAYPOINT_LIST|2.6|list all places
+C|WAYPOINT_LIST|2.6|list all saved locations
+C|WAYPOINT_LIST|2.6|list all saved places
+C|WAYPOINT_LIST|2.6|list all saved spots
+C|WAYPOINT_LIST|2.6|list all spots
+C|WAYPOINT_LIST|2.6|list all waypoints
+C|WAYPOINT_LIST|2.6|list my locations
+C|WAYPOINT_LIST|2.6|list my places
+C|WAYPOINT_LIST|2.6|list my saved locations
+C|WAYPOINT_LIST|2.6|list my saved places
+C|WAYPOINT_LIST|2.6|list my saved spots
+C|WAYPOINT_LIST|2.6|list my spots
+C|WAYPOINT_LIST|2.6|list my waypoints
+C|WAYPOINT_LIST|2.6|list the locations
+C|WAYPOINT_LIST|2.6|list the places
+C|WAYPOINT_LIST|2.6|list the saved locations
+C|WAYPOINT_LIST|2.6|list the saved places
+C|WAYPOINT_LIST|2.6|list the saved spots
+C|WAYPOINT_LIST|2.6|list the spots
+C|WAYPOINT_LIST|2.6|list the waypoints
+C|WAYPOINT_LIST|2.6|show all locations
+C|WAYPOINT_LIST|2.6|show all places
+C|WAYPOINT_LIST|2.6|show all saved locations
+C|WAYPOINT_LIST|2.6|show all saved places
+C|WAYPOINT_LIST|2.6|show all saved spots
+C|WAYPOINT_LIST|2.6|show all spots
+C|WAYPOINT_LIST|2.6|show all waypoints
+C|WAYPOINT_LIST|2.6|show my locations
+C|WAYPOINT_LIST|2.6|show my places
+C|WAYPOINT_LIST|2.6|show my saved locations
+C|WAYPOINT_LIST|2.6|show my saved places
+C|WAYPOINT_LIST|2.6|show my saved spots
+C|WAYPOINT_LIST|2.6|show my spots
+C|WAYPOINT_LIST|2.6|show my waypoints
+C|WAYPOINT_LIST|2.6|show the locations
+C|WAYPOINT_LIST|2.6|show the places
+C|WAYPOINT_LIST|2.6|show the saved locations
+C|WAYPOINT_LIST|2.6|show the saved places
+C|WAYPOINT_LIST|2.6|show the saved spots
+C|WAYPOINT_LIST|2.6|show the spots
+C|WAYPOINT_LIST|2.6|show the waypoints
+C|WAYPOINT_LIST|2.6|tell me all locations
+C|WAYPOINT_LIST|2.6|tell me all places
+C|WAYPOINT_LIST|2.6|tell me all saved locations
+C|WAYPOINT_LIST|2.6|tell me all saved places
+C|WAYPOINT_LIST|2.6|tell me all saved spots
+C|WAYPOINT_LIST|2.6|tell me all spots
+C|WAYPOINT_LIST|2.6|tell me all waypoints
+C|WAYPOINT_LIST|2.6|tell me my locations
+C|WAYPOINT_LIST|2.6|tell me my places
+C|WAYPOINT_LIST|2.6|tell me my saved locations
+C|WAYPOINT_LIST|2.6|tell me my saved places
+C|WAYPOINT_LIST|2.6|tell me my saved spots
+C|WAYPOINT_LIST|2.6|tell me my spots
+C|WAYPOINT_LIST|2.6|tell me my waypoints
+C|WAYPOINT_LIST|2.6|tell me the locations
+C|WAYPOINT_LIST|2.6|tell me the places
+C|WAYPOINT_LIST|2.6|tell me the saved locations
+C|WAYPOINT_LIST|2.6|tell me the saved places
+C|WAYPOINT_LIST|2.6|tell me the saved spots
+C|WAYPOINT_LIST|2.6|tell me the spots
+C|WAYPOINT_LIST|2.6|tell me the waypoints
+C|WAYPOINT_LIST|2.6|what did you log
+C|WAYPOINT_LIST|2.6|what did you mark
+C|WAYPOINT_LIST|2.6|what did you memorize
+C|WAYPOINT_LIST|2.6|what did you note
+C|WAYPOINT_LIST|2.6|what did you remember
+C|WAYPOINT_LIST|2.6|what did you save
+C|WAYPOINT_LIST|2.6|what did you store
+C|WAYPOINT_LIST|2.6|what do you remember
+C|WAYPOINT_LIST|2.6|what have you logged
+C|WAYPOINT_LIST|2.6|what have you marked
+C|WAYPOINT_LIST|2.6|what have you memorized
+C|WAYPOINT_LIST|2.6|what have you noted
+C|WAYPOINT_LIST|2.6|what have you remembered
+C|WAYPOINT_LIST|2.6|what have you saved
+C|WAYPOINT_LIST|2.6|what have you stored
+C|WAYPOINT_LIST|2.6|what locations are saved
+C|WAYPOINT_LIST|2.6|what locations are there
+C|WAYPOINT_LIST|2.6|what locations did i make
+C|WAYPOINT_LIST|2.6|what locations did i save
+C|WAYPOINT_LIST|2.6|what locations did i set
+C|WAYPOINT_LIST|2.6|what locations do i have
+C|WAYPOINT_LIST|2.6|what locations do you remember
+C|WAYPOINT_LIST|2.6|what locations exist
+C|WAYPOINT_LIST|2.6|what locations have i saved
+C|WAYPOINT_LIST|2.6|what places are saved
+C|WAYPOINT_LIST|2.6|what places are there
+C|WAYPOINT_LIST|2.6|what places did i make
+C|WAYPOINT_LIST|2.6|what places did i save
+C|WAYPOINT_LIST|2.6|what places did i set
+C|WAYPOINT_LIST|2.6|what places do i have
+C|WAYPOINT_LIST|2.6|what places do you remember
+C|WAYPOINT_LIST|2.6|what places exist
+C|WAYPOINT_LIST|2.6|what places have i saved
+C|WAYPOINT_LIST|2.6|what saved locations do i have
+C|WAYPOINT_LIST|2.6|what saved places do i have
+C|WAYPOINT_LIST|2.6|what saved spots do i have
+C|WAYPOINT_LIST|2.6|what spots are saved
+C|WAYPOINT_LIST|2.6|what spots are there
+C|WAYPOINT_LIST|2.6|what spots did i make
+C|WAYPOINT_LIST|2.6|what spots did i save
+C|WAYPOINT_LIST|2.6|what spots did i set
+C|WAYPOINT_LIST|2.6|what spots do i have
+C|WAYPOINT_LIST|2.6|what spots do you remember
+C|WAYPOINT_LIST|2.6|what spots exist
+C|WAYPOINT_LIST|2.6|what spots have i saved
+C|WAYPOINT_LIST|2.6|what waypoints are saved
+C|WAYPOINT_LIST|2.6|what waypoints are there
+C|WAYPOINT_LIST|2.6|what waypoints did i make
+C|WAYPOINT_LIST|2.6|what waypoints did i save
+C|WAYPOINT_LIST|2.6|what waypoints did i set
+C|WAYPOINT_LIST|2.6|what waypoints do i have
+C|WAYPOINT_LIST|2.6|what waypoints do you remember
+C|WAYPOINT_LIST|2.6|what waypoints exist
+C|WAYPOINT_LIST|2.6|what waypoints have i saved
+C|WAYPOINT_LIST|2.6|which locations did i save
+C|WAYPOINT_LIST|2.6|which locations do i have
+C|WAYPOINT_LIST|2.6|which locations have i saved
+C|WAYPOINT_LIST|2.6|which places did i save
+C|WAYPOINT_LIST|2.6|which places do i have
+C|WAYPOINT_LIST|2.6|which places have i saved
+C|WAYPOINT_LIST|2.6|which saved locations do i have
+C|WAYPOINT_LIST|2.6|which saved places do i have
+C|WAYPOINT_LIST|2.6|which saved spots do i have
+C|WAYPOINT_LIST|2.6|which spots did i save
+C|WAYPOINT_LIST|2.6|which spots do i have
+C|WAYPOINT_LIST|2.6|which spots have i saved
+C|WAYPOINT_LIST|2.6|which waypoints did i save
+C|WAYPOINT_LIST|2.6|which waypoints do i have
+C|WAYPOINT_LIST|2.6|which waypoints have i saved
+C|WAYPOINT_SET|2.8|add a waypoint at this location
+C|WAYPOINT_SET|2.8|add a waypoint at this place
+C|WAYPOINT_SET|2.8|add a waypoint at this spot
+C|WAYPOINT_SET|2.8|add a waypoint here
+C|WAYPOINT_SET|2.8|add a waypoint where i am
+C|WAYPOINT_SET|2.8|add a waypoint where we are
+C|WAYPOINT_SET|2.8|add waypoint at this location
+C|WAYPOINT_SET|2.8|add waypoint at this place
+C|WAYPOINT_SET|2.8|add waypoint at this spot
+C|WAYPOINT_SET|2.8|add waypoint here
+C|WAYPOINT_SET|2.8|add waypoint where i am
+C|WAYPOINT_SET|2.8|add waypoint where we are
+C|WAYPOINT_SET|2.8|bookmark here
+C|WAYPOINT_SET|2.8|bookmark this wisp
+C|WAYPOINT_SET|2.8|bookmark where i am
+C|WAYPOINT_SET|2.8|bookmark where we are
+C|WAYPOINT_SET|2.8|create a waypoint at this location
+C|WAYPOINT_SET|2.8|create a waypoint at this place
+C|WAYPOINT_SET|2.8|create a waypoint at this spot
+C|WAYPOINT_SET|2.8|create a waypoint here
+C|WAYPOINT_SET|2.8|create a waypoint where i am
+C|WAYPOINT_SET|2.8|create a waypoint where we are
+C|WAYPOINT_SET|2.8|drop a marker at this location
+C|WAYPOINT_SET|2.8|drop a marker at this place
+C|WAYPOINT_SET|2.8|drop a marker at this spot
+C|WAYPOINT_SET|2.8|drop a marker here
+C|WAYPOINT_SET|2.8|drop a marker where i am
+C|WAYPOINT_SET|2.8|drop a marker where we are
+C|WAYPOINT_SET|2.8|drop a pin at this location
+C|WAYPOINT_SET|2.8|drop a pin at this place
+C|WAYPOINT_SET|2.8|drop a pin at this spot
+C|WAYPOINT_SET|2.8|keep here in mind
+C|WAYPOINT_SET|2.8|keep this in mind
+C|WAYPOINT_SET|2.8|keep this location in mind
+C|WAYPOINT_SET|2.8|keep this location in your memory
+C|WAYPOINT_SET|2.8|keep this place in mind
+C|WAYPOINT_SET|2.8|keep this place in your memory
+C|WAYPOINT_SET|2.8|keep this spot in mind
+C|WAYPOINT_SET|2.8|keep this spot in your memory
+C|WAYPOINT_SET|2.8|log here
+C|WAYPOINT_SET|2.8|log this wisp
+C|WAYPOINT_SET|2.8|log where i am
+C|WAYPOINT_SET|2.8|log where we are
+C|WAYPOINT_SET|2.8|make a note of here
+C|WAYPOINT_SET|2.8|make a note of this wisp
+C|WAYPOINT_SET|2.8|make a note of where i am
+C|WAYPOINT_SET|2.8|make a note of where we are
+C|WAYPOINT_SET|2.8|make a waypoint at this location
+C|WAYPOINT_SET|2.8|make a waypoint at this place
+C|WAYPOINT_SET|2.8|make a waypoint at this spot
+C|WAYPOINT_SET|2.8|make a waypoint here
+C|WAYPOINT_SET|2.8|make a waypoint where i am
+C|WAYPOINT_SET|2.8|make a waypoint where we are
+C|WAYPOINT_SET|2.8|mark here wisp
+C|WAYPOINT_SET|2.8|mark this wisp
+C|WAYPOINT_SET|2.8|mark where i am
+C|WAYPOINT_SET|2.8|mark where we are
+C|WAYPOINT_SET|2.8|memorize here
+C|WAYPOINT_SET|2.8|memorize this wisp
+C|WAYPOINT_SET|2.8|memorize where i am
+C|WAYPOINT_SET|2.8|memorize where we are
+C|WAYPOINT_SET|2.8|note here
+C|WAYPOINT_SET|2.8|note this wisp
+C|WAYPOINT_SET|2.8|note where i am
+C|WAYPOINT_SET|2.8|note where we are
+C|WAYPOINT_SET|2.8|pin here
+C|WAYPOINT_SET|2.8|pin this wisp
+C|WAYPOINT_SET|2.8|pin where i am
+C|WAYPOINT_SET|2.8|pin where we are
+C|WAYPOINT_SET|2.8|place a marker at this location
+C|WAYPOINT_SET|2.8|place a marker at this place
+C|WAYPOINT_SET|2.8|place a marker at this spot
+C|WAYPOINT_SET|2.8|place a marker here
+C|WAYPOINT_SET|2.8|place a marker where i am
+C|WAYPOINT_SET|2.8|place a marker where we are
+C|WAYPOINT_SET|2.8|remember here wisp
+C|WAYPOINT_SET|2.8|remember this wisp
+C|WAYPOINT_SET|2.8|remember where i am
+C|WAYPOINT_SET|2.8|remember where we are
+C|WAYPOINT_SET|2.8|save here wisp
+C|WAYPOINT_SET|2.8|save this wisp
+C|WAYPOINT_SET|2.8|save where i am
+C|WAYPOINT_SET|2.8|save where we are
+C|WAYPOINT_SET|2.8|set a waypoint at this location
+C|WAYPOINT_SET|2.8|set a waypoint at this place
+C|WAYPOINT_SET|2.8|set a waypoint at this spot
+C|WAYPOINT_SET|2.8|set a waypoint here
+C|WAYPOINT_SET|2.8|set a waypoint where i am
+C|WAYPOINT_SET|2.8|set a waypoint where we are
+C|WAYPOINT_SET|2.8|set waypoint at this location
+C|WAYPOINT_SET|2.8|set waypoint at this place
+C|WAYPOINT_SET|2.8|set waypoint at this spot
+C|WAYPOINT_SET|2.8|set waypoint here
+C|WAYPOINT_SET|2.8|set waypoint where i am
+C|WAYPOINT_SET|2.8|set waypoint where we are
+C|WAYPOINT_SET|2.8|store here
+C|WAYPOINT_SET|2.8|store this wisp
+C|WAYPOINT_SET|2.8|store where i am
+C|WAYPOINT_SET|2.8|store where we are
+C|WAYPOINT_SET|2.8|this is my base
+C|WAYPOINT_SET|2.8|this is my camp
+C|WAYPOINT_SET|2.8|this is my cave
+C|WAYPOINT_SET|2.8|this is my farm
+C|WAYPOINT_SET|2.8|this is my fort
+C|WAYPOINT_SET|2.8|this is my hideout
+C|WAYPOINT_SET|2.8|this is my home
+C|WAYPOINT_SET|2.8|this is my house
+C|WAYPOINT_SET|2.8|this is my mine
+C|WAYPOINT_SET|2.8|this is my place
+C|WAYPOINT_SET|2.8|this is my portal
+C|WAYPOINT_SET|2.8|this is my shelter
+C|WAYPOINT_SET|2.8|this is my spot
+C|WAYPOINT_SET|2.8|this is my tower
+C|WAYPOINT_SET|2.8|this is our base
+C|WAYPOINT_SET|2.8|this is our camp
+C|WAYPOINT_SET|2.8|this is our cave
+C|WAYPOINT_SET|2.8|this is our farm
+C|WAYPOINT_SET|2.8|this is our fort
+C|WAYPOINT_SET|2.8|this is our hideout
+C|WAYPOINT_SET|2.8|this is our home
+C|WAYPOINT_SET|2.8|this is our house
+C|WAYPOINT_SET|2.8|this is our mine
+C|WAYPOINT_SET|2.8|this is our place
+C|WAYPOINT_SET|2.8|this is our portal
+C|WAYPOINT_SET|2.8|this is our shelter
+C|WAYPOINT_SET|2.8|this is our spot
+C|WAYPOINT_SET|2.8|this is our tower
+C|WEATHER|2.0|give me the forecast
+C|WEATHER|2.0|give me the weather
+C|WEATHER|2.0|got a forecast
+C|WEATHER|2.0|got the forecast
+C|WEATHER|2.0|how is the weather
+C|WEATHER|2.0|how long till it rains
+C|WEATHER|2.0|how long till it snows
+C|WEATHER|2.0|how long till it storms
+C|WEATHER|2.0|how long till it thunders
+C|WEATHER|2.0|how long till the rain stops
+C|WEATHER|2.0|how long till the storm stops
+C|WEATHER|2.0|how long until it rains
+C|WEATHER|2.0|how long until it snows
+C|WEATHER|2.0|how long until it stops raining
+C|WEATHER|2.0|how long until it stops storming
+C|WEATHER|2.0|how long until it stops thundering
+C|WEATHER|2.0|how long until it storms
+C|WEATHER|2.0|how long until it thunders
+C|WEATHER|2.0|how long until the rain clears
+C|WEATHER|2.0|how long until the rain ends
+C|WEATHER|2.0|how long until the rain stops
+C|WEATHER|2.0|how long until the storm clears
+C|WEATHER|2.0|how long until the storm ends
+C|WEATHER|2.0|how long until the storm stops
+C|WEATHER|2.0|how long until the thunder clears
+C|WEATHER|2.0|how long until the thunder ends
+C|WEATHER|2.0|how long until the thunder stops
+C|WEATHER|2.0|how long will the rain last
+C|WEATHER|2.0|how long will the storm last
+C|WEATHER|2.0|how long will the thunder last
+C|WEATHER|2.0|hows the weather wisp
+C|WEATHER|2.0|is it clear again
+C|WEATHER|2.0|is it clear now
+C|WEATHER|2.0|is it clear out
+C|WEATHER|2.0|is it clear outside
+C|WEATHER|2.0|is it clear right now
+C|WEATHER|2.0|is it clear yet
+C|WEATHER|2.0|is it cloudy
+C|WEATHER|2.0|is it going to rain
+C|WEATHER|2.0|is it going to snow
+C|WEATHER|2.0|is it going to storm
+C|WEATHER|2.0|is it going to thunder
+C|WEATHER|2.0|is it gonna rain
+C|WEATHER|2.0|is it gonna snow
+C|WEATHER|2.0|is it gonna storm
+C|WEATHER|2.0|is it gonna thunder
+C|WEATHER|2.0|is it raining
+C|WEATHER|2.0|is it snowing
+C|WEATHER|2.0|is it storming
+C|WEATHER|2.0|is it sunny
+C|WEATHER|2.0|is it thundering
+C|WEATHER|2.0|is there a storm brewing
+C|WEATHER|2.0|is there a storm coming
+C|WEATHER|2.0|is there a storm incoming
+C|WEATHER|2.0|is there a storm on the way
+C|WEATHER|2.0|is there rain brewing
+C|WEATHER|2.0|is there rain coming
+C|WEATHER|2.0|is there rain incoming
+C|WEATHER|2.0|is there rain on the way
+C|WEATHER|2.0|is there thunder brewing
+C|WEATHER|2.0|is there thunder coming
+C|WEATHER|2.0|is there thunder incoming
+C|WEATHER|2.0|is there thunder on the way
+C|WEATHER|2.0|tell me the forecast
+C|WEATHER|2.0|tell me the weather
+C|WEATHER|2.0|weather report
+C|WEATHER|2.0|what does the forecast look like
+C|WEATHER|2.0|what does the forecast say
+C|WEATHER|2.0|what does the weather look like
+C|WEATHER|2.0|what does the weather say
+C|WEATHER|2.0|what is the forecast
+C|WEATHER|2.0|what is the weather
+C|WEATHER|2.0|whats the forecast
+C|WEATHER|2.0|whats the weather wisp
+C|WEATHER|2.0|when does the rain clear
+C|WEATHER|2.0|when does the rain come
+C|WEATHER|2.0|when does the rain end
+C|WEATHER|2.0|when does the rain start
+C|WEATHER|2.0|when does the rain stop
+C|WEATHER|2.0|when does the storm clear
+C|WEATHER|2.0|when does the storm come
+C|WEATHER|2.0|when does the storm end
+C|WEATHER|2.0|when does the storm start
+C|WEATHER|2.0|when does the storm stop
+C|WEATHER|2.0|when does the thunder clear
+C|WEATHER|2.0|when does the thunder come
+C|WEATHER|2.0|when does the thunder end
+C|WEATHER|2.0|when does the thunder start
+C|WEATHER|2.0|when does the thunder stop
+C|WEATHER|2.0|when will the rain clear
+C|WEATHER|2.0|when will the rain come
+C|WEATHER|2.0|when will the rain end
+C|WEATHER|2.0|when will the rain start
+C|WEATHER|2.0|when will the rain stop
+C|WEATHER|2.0|when will the storm clear
+C|WEATHER|2.0|when will the storm come
+C|WEATHER|2.0|when will the storm end
+C|WEATHER|2.0|when will the storm start
+C|WEATHER|2.0|when will the storm stop
+C|WEATHER|2.0|when will the thunder clear
+C|WEATHER|2.0|when will the thunder come
+C|WEATHER|2.0|when will the thunder end
+C|WEATHER|2.0|when will the thunder start
+C|WEATHER|2.0|when will the thunder stop
+C|WEATHER|2.0|will it rain
+C|WEATHER|2.0|will it snow
+C|WEATHER|2.0|will it storm
+C|WEATHER|2.0|will it thunder
+C|WHATISTHAT|2.3|analyze it
+C|WHATISTHAT|2.3|analyze that
+C|WHATISTHAT|2.3|analyze this
+C|WHATISTHAT|2.3|examine it
+C|WHATISTHAT|2.3|examine that
+C|WHATISTHAT|2.3|examine this
+C|WHATISTHAT|2.3|identify it
+C|WHATISTHAT|2.3|identify that wisp
+C|WHATISTHAT|2.3|identify this
+C|WHATISTHAT|2.3|identify what i am facing
+C|WHATISTHAT|2.3|identify what i am looking at
+C|WHATISTHAT|2.3|identify what im facing
+C|WHATISTHAT|2.3|identify what im looking at
+C|WHATISTHAT|2.3|inspect it
+C|WHATISTHAT|2.3|inspect that
+C|WHATISTHAT|2.3|inspect this
+C|WHATISTHAT|2.3|is that a hostile mob
+C|WHATISTHAT|2.3|is that a mob
+C|WHATISTHAT|2.3|is that a monster
+C|WHATISTHAT|2.3|is that a threat
+C|WHATISTHAT|2.3|is that an enemy
+C|WHATISTHAT|2.3|is that dangerous
+C|WHATISTHAT|2.3|is that friendly
+C|WHATISTHAT|2.3|is that helvars
+C|WHATISTHAT|2.3|is that his
+C|WHATISTHAT|2.3|is that hostile
+C|WHATISTHAT|2.3|is that one of helvars
+C|WHATISTHAT|2.3|is that one of his
+C|WHATISTHAT|2.3|is that safe
+C|WHATISTHAT|2.3|is this a hostile mob
+C|WHATISTHAT|2.3|is this a mob
+C|WHATISTHAT|2.3|is this a monster
+C|WHATISTHAT|2.3|is this a threat
+C|WHATISTHAT|2.3|is this an enemy
+C|WHATISTHAT|2.3|is this dangerous
+C|WHATISTHAT|2.3|is this friendly
+C|WHATISTHAT|2.3|is this helvars
+C|WHATISTHAT|2.3|is this his
+C|WHATISTHAT|2.3|is this hostile
+C|WHATISTHAT|2.3|is this one of helvars
+C|WHATISTHAT|2.3|is this one of his
+C|WHATISTHAT|2.3|is this safe
+C|WHATISTHAT|2.3|look at it
+C|WHATISTHAT|2.3|look at that
+C|WHATISTHAT|2.3|look at this
+C|WHATISTHAT|2.3|scan it
+C|WHATISTHAT|2.3|scan that
+C|WHATISTHAT|2.3|scan this
+C|WHATISTHAT|2.3|tell me about it
+C|WHATISTHAT|2.3|tell me about that
+C|WHATISTHAT|2.3|tell me about this
+C|WHATISTHAT|2.3|tell me what i am facing
+C|WHATISTHAT|2.3|tell me what i am looking at
+C|WHATISTHAT|2.3|tell me what i am seeing
+C|WHATISTHAT|2.3|tell me what im facing
+C|WHATISTHAT|2.3|tell me what im looking at
+C|WHATISTHAT|2.3|tell me what im seeing
+C|WHATISTHAT|2.3|tell me what it is
+C|WHATISTHAT|2.3|what am i facing
+C|WHATISTHAT|2.3|what am i looking at wisp
+C|WHATISTHAT|2.3|what am i pointing at
+C|WHATISTHAT|2.3|what am i seeing
+C|WHATISTHAT|2.3|what am i staring at
+C|WHATISTHAT|2.3|what is ahead of me
+C|WHATISTHAT|2.3|what is in front of me
+C|WHATISTHAT|2.3|what is that wisp
+C|WHATISTHAT|2.3|what is this wisp
+C|WHATISTHAT|2.3|what is up ahead
+C|WHATISTHAT|2.3|what kind of animal is that
+C|WHATISTHAT|2.3|what kind of animal is this
+C|WHATISTHAT|2.3|what kind of creature is that
+C|WHATISTHAT|2.3|what kind of creature is this
+C|WHATISTHAT|2.3|what kind of mob is that
+C|WHATISTHAT|2.3|what kind of mob is this
+C|WHATISTHAT|2.3|what kind of monster is that
+C|WHATISTHAT|2.3|what kind of monster is this
+C|WHATISTHAT|2.3|what kind of thing is that
+C|WHATISTHAT|2.3|what kind of thing is this
+C|WHATISTHAT|2.3|what sort of animal is that
+C|WHATISTHAT|2.3|what sort of animal is this
+C|WHATISTHAT|2.3|what sort of creature is that
+C|WHATISTHAT|2.3|what sort of creature is this
+C|WHATISTHAT|2.3|what sort of mob is that
+C|WHATISTHAT|2.3|what sort of mob is this
+C|WHATISTHAT|2.3|what sort of monster is that
+C|WHATISTHAT|2.3|what sort of monster is this
+C|WHATISTHAT|2.3|what sort of thing is that
+C|WHATISTHAT|2.3|what sort of thing is this
+C|WHATISTHAT|2.3|what type of animal is that
+C|WHATISTHAT|2.3|what type of animal is this
+C|WHATISTHAT|2.3|what type of creature is that
+C|WHATISTHAT|2.3|what type of creature is this
+C|WHATISTHAT|2.3|what type of mob is that
+C|WHATISTHAT|2.3|what type of mob is this
+C|WHATISTHAT|2.3|what type of monster is that
+C|WHATISTHAT|2.3|what type of monster is this
+C|WHATISTHAT|2.3|what type of thing is that
+C|WHATISTHAT|2.3|what type of thing is this
+C|WHATISTHAT|2.3|whats ahead of me wisp
+C|WHATISTHAT|2.3|whats in front of me wisp
+C|WHATISTHAT|2.3|whats that wisp
+C|WHATISTHAT|2.3|whats this wisp
+C|WHATISTHAT|2.3|whats up ahead
+C|WHATISTHAT|2.3|who is that wisp
+C|WHATISTHAT|2.3|who is this wisp
+C|WHEREAMI|2.2|get my bearings
+C|WHEREAMI|2.2|give me my coordinates
+C|WHEREAMI|2.2|help me find my bearings
+C|WHEREAMI|2.2|how deep am i wisp
+C|WHEREAMI|2.2|how deep underground am i
+C|WHEREAMI|2.2|how far down am i
+C|WHEREAMI|2.2|how high am i
+C|WHEREAMI|2.2|how high up am i
+C|WHEREAMI|2.2|how low am i
+C|WHEREAMI|2.2|i am lost
+C|WHEREAMI|2.2|i am so lost
+C|WHEREAMI|2.2|i dont know where i am
+C|WHEREAMI|2.2|i dont know where we are
+C|WHEREAMI|2.2|i got lost
+C|WHEREAMI|2.2|i got turned around
+C|WHEREAMI|2.2|i lost my way
+C|WHEREAMI|2.2|im all turned around
+C|WHEREAMI|2.2|im confused about where i am
+C|WHEREAMI|2.2|im disoriented
+C|WHEREAMI|2.2|im lost
+C|WHEREAMI|2.2|im so lost
+C|WHEREAMI|2.2|im totally lost
+C|WHEREAMI|2.2|im turned around
+C|WHEREAMI|2.2|lost my bearings
+C|WHEREAMI|2.2|my coords
+C|WHEREAMI|2.2|my position
+C|WHEREAMI|2.2|need my bearings
+C|WHEREAMI|2.2|no idea where i am
+C|WHEREAMI|2.2|point me north
+C|WHEREAMI|2.2|point me to north
+C|WHEREAMI|2.2|point north
+C|WHEREAMI|2.2|show me my coordinates
+C|WHEREAMI|2.2|tell me my coordinates
+C|WHEREAMI|2.2|tell me my location
+C|WHEREAMI|2.2|tell me where i am
+C|WHEREAMI|2.2|what are my coordinates
+C|WHEREAMI|2.2|what area is this
+C|WHEREAMI|2.2|what biome am i in
+C|WHEREAMI|2.2|what biome are we in
+C|WHEREAMI|2.2|what biome is this
+C|WHEREAMI|2.2|what dimension am i in
+C|WHEREAMI|2.2|what dimension are we in
+C|WHEREAMI|2.2|what dimension is this
+C|WHEREAMI|2.2|what direction am i facing
+C|WHEREAMI|2.2|what height am i at
+C|WHEREAMI|2.2|what is my altitude
+C|WHEREAMI|2.2|what is my height
+C|WHEREAMI|2.2|what is my location
+C|WHEREAMI|2.2|what is my y
+C|WHEREAMI|2.2|what is this area
+C|WHEREAMI|2.2|what is this place wisp
+C|WHEREAMI|2.2|what kind of biome is this
+C|WHEREAMI|2.2|what level am i on
+C|WHEREAMI|2.2|what place is this
+C|WHEREAMI|2.2|what region is this
+C|WHEREAMI|2.2|what way am i facing
+C|WHEREAMI|2.2|what world am i in
+C|WHEREAMI|2.2|what world is this
+C|WHEREAMI|2.2|what y am i at
+C|WHEREAMI|2.2|what zone is this
+C|WHEREAMI|2.2|whats my altitude
+C|WHEREAMI|2.2|whats my coordinates
+C|WHEREAMI|2.2|whats my height
+C|WHEREAMI|2.2|whats my location
+C|WHEREAMI|2.2|whats my y
+C|WHEREAMI|2.2|whats this area
+C|WHEREAMI|2.2|whats this biome
+C|WHEREAMI|2.2|whats this place
+C|WHEREAMI|2.2|where am i wisp
+C|WHEREAMI|2.2|where are we wisp
+C|WHEREAMI|2.2|where exactly am i
+C|WHEREAMI|2.2|where in the world am i
+C|WHEREAMI|2.2|where is east
+C|WHEREAMI|2.2|where is north wisp
+C|WHEREAMI|2.2|where is south
+C|WHEREAMI|2.2|where is west
+C|WHEREAMI|2.2|where on earth am i
+C|WHEREAMI|2.2|where the heck am i
+C|WHEREAMI|2.2|where the hell am i
+C|WHEREAMI|2.2|which biome am i in
+C|WHEREAMI|2.2|which biome is this
+C|WHEREAMI|2.2|which dimension am i in
+C|WHEREAMI|2.2|which dimension is this
+C|WHEREAMI|2.2|which direction am i facing
+C|WHEREAMI|2.2|which way am i going
+C|WHEREAMI|2.2|which way am i heading
+C|WHEREAMI|2.2|which way am i looking
+C|WHEREAMI|2.2|which way is east
+C|WHEREAMI|2.2|which way is north wisp
+C|WHEREAMI|2.2|which way is south
+C|WHEREAMI|2.2|which way is west
+C|WHEREAMI|2.2|which world am i in
+C|WHO|2.0|are you a wisp
+C|WHO|2.0|are you alive wisp
+C|WHO|2.0|are you an ai
+C|WHO|2.0|are you an npc
+C|WHO|2.0|are you human
+C|WHO|2.0|are you on helvars side
+C|WHO|2.0|are you on my side
+C|WHO|2.0|are you real wisp
+C|WHO|2.0|are you spying on me
+C|WHO|2.0|are you watching me
+C|WHO|2.0|are you with helvar
+C|WHO|2.0|are you with him
+C|WHO|2.0|are you working for helvar
+C|WHO|2.0|are you working for him
+C|WHO|2.0|do you have a name wisp
+C|WHO|2.0|got a name
+C|WHO|2.0|introduce yourself
+C|WHO|2.0|tell me about yourself wisp
+C|WHO|2.0|tell me what you are
+C|WHO|2.0|tell me who you are
+C|WHO|2.0|tell me your story
+C|WHO|2.0|what are you wisp
+C|WHO|2.0|what can i call you
+C|WHO|2.0|what do i call you
+C|WHO|2.0|what do they call you
+C|WHO|2.0|what do you go by
+C|WHO|2.0|what even are you
+C|WHO|2.0|what in the world are you
+C|WHO|2.0|what is that thing
+C|WHO|2.0|what is this blue light
+C|WHO|2.0|what is this blue thing
+C|WHO|2.0|what is this floating light
+C|WHO|2.0|what is this floating thing
+C|WHO|2.0|what is this glowing light
+C|WHO|2.0|what is this glowing thing
+C|WHO|2.0|what is this light
+C|WHO|2.0|what is this little light
+C|WHO|2.0|what is this little thing
+C|WHO|2.0|what is this thing
+C|WHO|2.0|what is your deal
+C|WHO|2.0|what is your function
+C|WHO|2.0|what is your job
+C|WHO|2.0|what is your purpose
+C|WHO|2.0|what is your role
+C|WHO|2.0|what is your story wisp
+C|WHO|2.0|what on earth are you
+C|WHO|2.0|what should i call you
+C|WHO|2.0|what the heck are you
+C|WHO|2.0|what the hell are you
+C|WHO|2.0|whats your deal wisp
+C|WHO|2.0|whats your function
+C|WHO|2.0|whats your job
+C|WHO|2.0|whats your purpose
+C|WHO|2.0|whats your role
+C|WHO|2.0|whats your story wisp
+C|WHO|2.0|where are you from
+C|WHO|2.0|where did we find you
+C|WHO|2.0|where did you come from
+C|WHO|2.0|where did you originate
+C|WHO|2.0|where do you come from wisp
+C|WHO|2.0|where were you born
+C|WHO|2.0|where were you created
+C|WHO|2.0|where were you found
+C|WHO|2.0|where were you made
+C|WHO|2.0|which side are you on
+C|WHO|2.0|who am i chatting with
+C|WHO|2.0|who am i speaking to
+C|WHO|2.0|who am i talking to
+C|WHO|2.0|who are you wisp
+C|WHO|2.0|who built you
+C|WHO|2.0|who controls you
+C|WHO|2.0|who created you
+C|WHO|2.0|who do you work for
+C|WHO|2.0|who even are you
+C|WHO|2.0|who in the world are you
+C|WHO|2.0|who is speaking
+C|WHO|2.0|who is talking
+C|WHO|2.0|who is that
+C|WHO|2.0|who is this
+C|WHO|2.0|who made you wisp
+C|WHO|2.0|who on earth are you
+C|WHO|2.0|who owns you
+C|WHO|2.0|who sent you
+C|WHO|2.0|who summoned you
+C|WHO|2.0|who the heck are you
+C|WHO|2.0|who the hell are you
+C|WHO|2.0|whose side are you on
+C|WHO|2.0|your name
+C|YES|1.6|10 4
+C|YES|1.6|absolutely
+C|YES|1.6|affirmative wisp
+C|YES|1.6|aye aye
+C|YES|1.6|aye captain
+C|YES|1.6|bingo
+C|YES|1.6|certainly
+C|YES|1.6|correct wisp
+C|YES|1.6|definitely
+C|YES|1.6|do it please
+C|YES|1.6|do that
+C|YES|1.6|exactly wisp
+C|YES|1.6|go ahead please
+C|YES|1.6|go for it
+C|YES|1.6|go on then
+C|YES|1.6|good guess
+C|YES|1.6|indeed
+C|YES|1.6|naturally
+C|YES|1.6|nice guess
+C|YES|1.6|obviously
+C|YES|1.6|of course
+C|YES|1.6|precisely
+C|YES|1.6|right wisp
+C|YES|1.6|roger
+C|YES|1.6|spot on
+C|YES|1.6|sure wisp
+C|YES|1.6|ten four
+C|YES|1.6|that is it
+C|YES|1.6|that is what i meant
+C|YES|1.6|that is what i wanted
+C|YES|1.6|thats the one
+C|YES|1.6|thats what i asked
+C|YES|1.6|thats what i meant
+C|YES|1.6|thats what i said
+C|YES|1.6|thats what i wanted
+C|YES|1.6|yeah wisp
+C|YES|1.6|yep wisp
+C|YES|1.6|yes please
+C|YES|1.6|you got it
+C|YES|1.6|you guessed it
+C|YES|1.6|yup wisp
+G|CHATS|age|ancient
+G|CHATS|age|birthday
+G|CHATS|age|elderly
+G|CHATS|age|years
+G|CHATS|alive|breathing
+G|CHATS|alive|ghost
+G|CHATS|alive|living
+G|CHATS|alive|soul
+G|CHATS|alive|spirit
+G|CHATS|alive|undead
+G|CHATS|dream|ambition
+G|CHATS|dream|dreams
+G|CHATS|dream|hope
+G|CHATS|dream|nightmare
+G|CHATS|dream|wish
+G|CHATS|dream|wishes
+G|CHATS|eat|breakfast
+G|CHATS|eat|dinner
+G|CHATS|eat|famished
+G|CHATS|eat|food
+G|CHATS|eat|lunch
+G|CHATS|eat|meal
+G|CHATS|eat|munch
+G|CHATS|eat|snack
+G|CHATS|eat|starving
+G|CHATS|fav|best
+G|CHATS|fav|favorites
+G|CHATS|fav|favourites
+G|CHATS|fav|prefer
+G|CHATS|fav|preference
+G|CHATS|fear|frightened
+G|CHATS|fear|nervous
+G|CHATS|fear|spooked
+G|CHATS|fear|terrified
+G|CHATS|fear|worried
+G|CHATS|feelings|angry
+G|CHATS|feelings|emotions
+G|CHATS|feelings|excited
+G|CHATS|feelings|joy
+G|CHATS|feelings|mood
+G|CHATS|feelings|sad
+G|CHATS|feelings|sorrow
+G|CHATS|fight|battle
+G|CHATS|fight|box
+G|CHATS|fight|brawl
+G|CHATS|fight|duel
+G|CHATS|fight|spar
+G|CHATS|friends|buddies
+G|CHATS|friends|companions
+G|CHATS|friends|dad
+G|CHATS|friends|father
+G|CHATS|friends|mom
+G|CHATS|friends|mother
+G|CHATS|friends|pals
+G|CHATS|friends|parents
+G|CHATS|friends|relatives
+G|CHATS|friends|siblings
+G|CHATS|pet|headpat
+G|CHATS|pet|kiss
+G|CHATS|pet|pat
+G|CHATS|pet|pet the wisp
+G|CHATS|pet|scratch
+G|CHATS|pet|smooch
+G|CHATS|pet|squeeze
+G|CHATS|pet|squish
+G|CHATS|pet|stroke
+G|CHATS|pet|tickle
+G|CHATS|secret|confess
+G|CHATS|secret|confession
+G|CHATS|secret|gossip
+G|CHATS|secret|rumor
+G|CHATS|secret|rumour
+G|CHATS|secret|secrets
+G|CHATS|sleep|bedtime
+G|CHATS|sleep|dozing
+G|CHATS|sleep|nap
+G|CHATS|sleep|rest
+G|CHATS|sleep|snooze
+G|CHATS|story|background
+G|CHATS|story|backstory
+G|CHATS|story|history
+G|CHATS|story|life story
+G|CHATS|story|origin
+G|CHATS|story|past
+G|CHATS|think|believe
+G|CHATS|think|guess
+G|CHATS|think|opinion
+G|CHATS|think|reckon
+G|CHATS|think|thoughts
+G|CHATS|want|craving
+G|CHATS|want|desire
+G|CHATS|want|need
+G|CHATS|want|wants
+G|GIFTS|breathe|air
+G|GIFTS|breathe|breath
+G|GIFTS|breathe|breathe wisp
+G|GIFTS|breathe|drowning
+G|GIFTS|breathe|gills
+G|GIFTS|breathe|give me bubbles
+G|GIFTS|breathe|give me some bubbles
+G|GIFTS|breathe|im about to drown
+G|GIFTS|breathe|im going to drown
+G|GIFTS|breathe|im gonna drown
+G|GIFTS|breathe|im out of bubbles
+G|GIFTS|breathe|make me a fish
+G|GIFTS|breathe|no bubbles
+G|GIFTS|breathe|oxygen
+G|GIFTS|breathe|underwater
+G|GIFTS|breathe|water breathing
+G|GIFTS|cure|antidote wisp
+G|GIFTS|cure|cleanse me wisp
+G|GIFTS|cure|cleanse my ailment
+G|GIFTS|cure|cleanse my curse
+G|GIFTS|cure|cleanse my debuffs
+G|GIFTS|cure|cleanse my effects
+G|GIFTS|cure|cleanse my illness
+G|GIFTS|cure|cleanse my sickness
+G|GIFTS|cure|cleanse the debuffs
+G|GIFTS|cure|cleanse the effects
+G|GIFTS|cure|cleanse the illness
+G|GIFTS|cure|cleanse the sickness
+G|GIFTS|cure|clear my curse
+G|GIFTS|cure|clear my debuffs
+G|GIFTS|cure|clear my effects
+G|GIFTS|cure|clear my illness
+G|GIFTS|cure|clear my sickness
+G|GIFTS|cure|clear the curse
+G|GIFTS|cure|clear the debuffs
+G|GIFTS|cure|clear the effects
+G|GIFTS|cure|clear the illness
+G|GIFTS|cure|clear the sickness
+G|GIFTS|cure|cure me wisp
+G|GIFTS|cure|cure my affliction
+G|GIFTS|cure|cure my ailment
+G|GIFTS|cure|cure my condition
+G|GIFTS|cure|cure my curse
+G|GIFTS|cure|cure my debuffs
+G|GIFTS|cure|cure my effects
+G|GIFTS|cure|cure my illness
+G|GIFTS|cure|cure my sickness
+G|GIFTS|cure|cure the affliction
+G|GIFTS|cure|cure the ailment
+G|GIFTS|cure|cure the condition
+G|GIFTS|cure|cure the curse
+G|GIFTS|cure|cure the debuffs
+G|GIFTS|cure|cure the effects
+G|GIFTS|cure|cure the illness
+G|GIFTS|cure|cure the sickness
+G|GIFTS|cure|detox me
+G|GIFTS|cure|detoxify me
+G|GIFTS|cure|get rid of my debuffs
+G|GIFTS|cure|get rid of my effects
+G|GIFTS|cure|get rid of my illness
+G|GIFTS|cure|get rid of my sickness
+G|GIFTS|cure|get rid of the debuffs
+G|GIFTS|cure|get rid of the effects
+G|GIFTS|cure|get rid of the illness
+G|GIFTS|cure|get rid of the sickness
+G|GIFTS|cure|get these debuffs off me
+G|GIFTS|cure|get these effects off me
+G|GIFTS|cure|get this illness off me
+G|GIFTS|cure|get this off me
+G|GIFTS|cure|get this sickness off me
+G|GIFTS|cure|give me a bucket of milk
+G|GIFTS|cure|give me a cleanse
+G|GIFTS|cure|give me a cure
+G|GIFTS|cure|give me a purge
+G|GIFTS|cure|give me a remedy
+G|GIFTS|cure|give me milk
+G|GIFTS|cure|give me the cure
+G|GIFTS|cure|give me the remedy
+G|GIFTS|cure|i feel cursed
+G|GIFTS|cure|i feel ill
+G|GIFTS|cure|i feel nauseous
+G|GIFTS|cure|i feel queasy
+G|GIFTS|cure|i feel sick wisp
+G|GIFTS|cure|im afflicted
+G|GIFTS|cure|im badly sick
+G|GIFTS|cure|im blind
+G|GIFTS|cure|im blinded
+G|GIFTS|cure|im cursed
+G|GIFTS|cure|im debuffed
+G|GIFTS|cure|im dizzy
+G|GIFTS|cure|im feeling ill
+G|GIFTS|cure|im feeling nauseous
+G|GIFTS|cure|im feeling queasy
+G|GIFTS|cure|im feeling sick
+G|GIFTS|cure|im ill
+G|GIFTS|cure|im nauseated
+G|GIFTS|cure|im nauseous
+G|GIFTS|cure|im pretty sick
+G|GIFTS|cure|im queasy
+G|GIFTS|cure|im really sick
+G|GIFTS|cure|im sick
+G|GIFTS|cure|im slowed
+G|GIFTS|cure|im so sick
+G|GIFTS|cure|im very sick
+G|GIFTS|cure|im weakened
+G|GIFTS|cure|poison
+G|GIFTS|cure|poisoned
+G|GIFTS|cure|purge me
+G|GIFTS|cure|purge my debuffs
+G|GIFTS|cure|purge my effects
+G|GIFTS|cure|purge my illness
+G|GIFTS|cure|purge my sickness
+G|GIFTS|cure|purge the debuffs
+G|GIFTS|cure|purge the effects
+G|GIFTS|cure|purge the illness
+G|GIFTS|cure|purge the sickness
+G|GIFTS|cure|purify me
+G|GIFTS|cure|purify my debuffs
+G|GIFTS|cure|purify my effects
+G|GIFTS|cure|purify my illness
+G|GIFTS|cure|purify my sickness
+G|GIFTS|cure|purify the debuffs
+G|GIFTS|cure|purify the effects
+G|GIFTS|cure|purify the illness
+G|GIFTS|cure|purify the sickness
+G|GIFTS|cure|remove my curse
+G|GIFTS|cure|remove my debuffs
+G|GIFTS|cure|remove my effects
+G|GIFTS|cure|remove my illness
+G|GIFTS|cure|remove my sickness
+G|GIFTS|cure|remove the curse
+G|GIFTS|cure|remove the debuffs
+G|GIFTS|cure|remove the effects
+G|GIFTS|cure|remove the illness
+G|GIFTS|cure|remove the sickness
+G|GIFTS|cure|take the debuffs off me
+G|GIFTS|cure|take the effects off me
+G|GIFTS|cure|take the illness off me
+G|GIFTS|cure|take the sickness off me
+G|GIFTS|cure|take these debuffs off me
+G|GIFTS|cure|take these effects off me
+G|GIFTS|cure|take this illness off me
+G|GIFTS|cure|take this off me
+G|GIFTS|cure|take this sickness off me
+G|GIFTS|cure|wither wisp
+G|GIFTS|cure|withered wisp
+G|GIFTS|cure|withering wisp
+G|GIFTS|feather|break my fall
+G|GIFTS|feather|cancel fall damage
+G|GIFTS|feather|catch me wisp
+G|GIFTS|feather|catch my fall
+G|GIFTS|feather|cushion my fall
+G|GIFTS|feather|feather wisp
+G|GIFTS|feather|give me a float
+G|GIFTS|feather|give me a glider
+G|GIFTS|feather|give me a hover
+G|GIFTS|feather|give me a parachute
+G|GIFTS|feather|give me slow falling
+G|GIFTS|feather|give me wings
+G|GIFTS|feather|help me fall
+G|GIFTS|feather|help me land
+G|GIFTS|feather|i am falling
+G|GIFTS|feather|i am going to fall
+G|GIFTS|feather|i am gonna fall
+G|GIFTS|feather|i could fall
+G|GIFTS|feather|i fell
+G|GIFTS|feather|i might fall
+G|GIFTS|feather|i will fall
+G|GIFTS|feather|ill fall
+G|GIFTS|feather|im about to jump
+G|GIFTS|feather|im falling
+G|GIFTS|feather|im going to jump
+G|GIFTS|feather|im gonna jump
+G|GIFTS|feather|im jumping
+G|GIFTS|feather|jumping down
+G|GIFTS|feather|let me fall slow
+G|GIFTS|feather|let me fall slowly
+G|GIFTS|feather|let me fall softly
+G|GIFTS|feather|let me float
+G|GIFTS|feather|let me land safely
+G|GIFTS|feather|let me land softly
+G|GIFTS|feather|make me fall slow
+G|GIFTS|feather|make me fall slowly
+G|GIFTS|feather|make me fall softly
+G|GIFTS|feather|make me float
+G|GIFTS|feather|make me hover
+G|GIFTS|feather|make me light
+G|GIFTS|feather|make me weightless
+G|GIFTS|feather|negate fall damage
+G|GIFTS|feather|no fall damage
+G|GIFTS|feather|prevent fall damage
+G|GIFTS|feather|save me from fall damage
+G|GIFTS|feather|save me from falling
+G|GIFTS|feather|save me from the fall
+G|GIFTS|feather|slow fall
+G|GIFTS|feather|soften my fall
+G|GIFTS|feather|stop fall damage
+G|GIFTS|glow|be my flashlight
+G|GIFTS|glow|be my glow
+G|GIFTS|glow|be my lantern
+G|GIFTS|glow|be my light
+G|GIFTS|glow|be my night light
+G|GIFTS|glow|be my torch
+G|GIFTS|glow|beam
+G|GIFTS|glow|become one with me
+G|GIFTS|glow|fly inside me
+G|GIFTS|glow|fuse with me
+G|GIFTS|glow|get in me
+G|GIFTS|glow|get inside me
+G|GIFTS|glow|get inside of me
+G|GIFTS|glow|glimmer
+G|GIFTS|glow|glow around me
+G|GIFTS|glow|glow me
+G|GIFTS|glow|glow up
+G|GIFTS|glow|go in me
+G|GIFTS|glow|go inside me
+G|GIFTS|glow|hop inside me
+G|GIFTS|glow|illuminate
+G|GIFTS|glow|jump inside me
+G|GIFTS|glow|light me up
+G|GIFTS|glow|light up
+G|GIFTS|glow|luminesce
+G|GIFTS|glow|make me blue
+G|GIFTS|glow|make me bright
+G|GIFTS|glow|make me glow
+G|GIFTS|glow|make me shine
+G|GIFTS|glow|make me shiny
+G|GIFTS|glow|merge with me
+G|GIFTS|glow|possess me
+G|GIFTS|glow|radiate
+G|GIFTS|glow|shine for me
+G|GIFTS|glow|shine on me
+G|GIFTS|glow|sparkle
+G|GIFTS|glow|turn me blue
+G|GIFTS|glow|turn me into a light
+G|GIFTS|lantern|afraid of the dark
+G|GIFTS|lantern|brighten it up
+G|GIFTS|lantern|brighten my way
+G|GIFTS|lantern|brighten the cave
+G|GIFTS|lantern|brighten the dark
+G|GIFTS|lantern|brighten the path
+G|GIFTS|lantern|brighten the room
+G|GIFTS|lantern|brighten the way
+G|GIFTS|lantern|brighten up
+G|GIFTS|lantern|cat eyes
+G|GIFTS|lantern|cat vision
+G|GIFTS|lantern|dark as a cave
+G|GIFTS|lantern|dark as night
+G|GIFTS|lantern|dark as the void
+G|GIFTS|lantern|dark down here
+G|GIFTS|lantern|dark in here wisp
+G|GIFTS|lantern|dark out here
+G|GIFTS|lantern|dark up here
+G|GIFTS|lantern|eagle eyes
+G|GIFTS|lantern|give me a flashlight
+G|GIFTS|lantern|give me a torch
+G|GIFTS|lantern|give me your eyes
+G|GIFTS|lantern|help me see
+G|GIFTS|lantern|i can barely see
+G|GIFTS|lantern|i can hardly see
+G|GIFTS|lantern|i cant see wisp
+G|GIFTS|lantern|i dont like the dark
+G|GIFTS|lantern|i hate the dark
+G|GIFTS|lantern|i need a flashlight
+G|GIFTS|lantern|i need a torch
+G|GIFTS|lantern|i need to see
+G|GIFTS|lantern|its black as night
+G|GIFTS|lantern|its black in here
+G|GIFTS|lantern|its dark wisp
+G|GIFTS|lantern|lantern wisp
+G|GIFTS|lantern|lend me your eyes
+G|GIFTS|lantern|lights please
+G|GIFTS|lantern|make it bright
+G|GIFTS|lantern|make it brighter
+G|GIFTS|lantern|make it less dark
+G|GIFTS|lantern|make it lighter
+G|GIFTS|lantern|night vision wisp
+G|GIFTS|lantern|nv
+G|GIFTS|lantern|owl eyes
+G|GIFTS|lantern|owl vision
+G|GIFTS|lantern|pitch black
+G|GIFTS|lantern|pitch dark
+G|GIFTS|lantern|real dark
+G|GIFTS|lantern|really dark
+G|GIFTS|lantern|scared of the dark
+G|GIFTS|lantern|see better
+G|GIFTS|lantern|see clearly
+G|GIFTS|lantern|see in the dark wisp
+G|GIFTS|lantern|so dark
+G|GIFTS|lantern|the dark is creepy
+G|GIFTS|lantern|the dark is scary
+G|GIFTS|lantern|the dark is spooky
+G|GIFTS|lantern|the dark scares me
+G|GIFTS|lantern|too dark
+G|GIFTS|lantern|very dark
+G|GIFTS|mend|bandage me
+G|GIFTS|mend|boost my health
+G|GIFTS|mend|boost my hearts
+G|GIFTS|mend|boost my hp
+G|GIFTS|mend|boost my life
+G|GIFTS|mend|fill me up
+G|GIFTS|mend|fill my health
+G|GIFTS|mend|fill my hearts
+G|GIFTS|mend|fill my hp
+G|GIFTS|mend|fix me
+G|GIFTS|mend|give me a band aid
+G|GIFTS|mend|give me a bandage
+G|GIFTS|mend|give me a health potion
+G|GIFTS|mend|give me a patch
+G|GIFTS|mend|give me a potion
+G|GIFTS|mend|give me health
+G|GIFTS|mend|give me hearts
+G|GIFTS|mend|give me hp
+G|GIFTS|mend|give me life
+G|GIFTS|mend|heal
+G|GIFTS|mend|healing
+G|GIFTS|mend|i feel awful
+G|GIFTS|mend|i feel bad wisp
+G|GIFTS|mend|i feel dizzy
+G|GIFTS|mend|i feel faint
+G|GIFTS|mend|i feel horrible
+G|GIFTS|mend|i feel rough
+G|GIFTS|mend|i feel terrible
+G|GIFTS|mend|i feel weak
+G|GIFTS|mend|i need a bandage
+G|GIFTS|mend|i need a patch
+G|GIFTS|mend|i need bandaging
+G|GIFTS|mend|i need fixing
+G|GIFTS|mend|i need health wisp
+G|GIFTS|mend|i need hearts wisp
+G|GIFTS|mend|i need hp
+G|GIFTS|mend|i need mending
+G|GIFTS|mend|i need patching
+G|GIFTS|mend|i need stitching
+G|GIFTS|mend|im badly hurt
+G|GIFTS|mend|im bleeding wisp
+G|GIFTS|mend|im feeling awful
+G|GIFTS|mend|im feeling bad
+G|GIFTS|mend|im feeling dizzy
+G|GIFTS|mend|im feeling faint
+G|GIFTS|mend|im feeling horrible
+G|GIFTS|mend|im feeling rough
+G|GIFTS|mend|im feeling terrible
+G|GIFTS|mend|im feeling weak
+G|GIFTS|mend|im hurt wisp
+G|GIFTS|mend|im hurting
+G|GIFTS|mend|im injured
+G|GIFTS|mend|im pretty hurt
+G|GIFTS|mend|im really hurt
+G|GIFTS|mend|im so hurt
+G|GIFTS|mend|im very hurt
+G|GIFTS|mend|im weak
+G|GIFTS|mend|im wounded
+G|GIFTS|mend|mend
+G|GIFTS|mend|patch me
+G|GIFTS|mend|recover me
+G|GIFTS|mend|recover my health
+G|GIFTS|mend|refresh me
+G|GIFTS|mend|regen
+G|GIFTS|mend|regenerate me
+G|GIFTS|mend|regeneration
+G|GIFTS|mend|rejuvenate me
+G|GIFTS|mend|restore me
+G|GIFTS|mend|restore my health
+G|GIFTS|mend|restore my hearts
+G|GIFTS|mend|restore my hp
+G|GIFTS|mend|restore my life
+G|GIFTS|mend|revive me
+G|GIFTS|mend|stitch me up
+G|GIFTS|mend|top me off
+G|GIFTS|mend|top me up
+G|GIFTS|mend|top off my health
+G|GIFTS|mend|top up my health
+G|GIFTS|swift|boost me
+G|GIFTS|swift|buff me
+G|GIFTS|swift|faster
+G|GIFTS|swift|give me a boost
+G|GIFTS|swift|give me a push
+G|GIFTS|swift|give me a shove
+G|GIFTS|swift|gotta go fast
+G|GIFTS|swift|hasten me
+G|GIFTS|swift|help me escape
+G|GIFTS|swift|help me flee
+G|GIFTS|swift|help me get away
+G|GIFTS|swift|help me get out of here
+G|GIFTS|swift|help me go fast
+G|GIFTS|swift|help me move fast
+G|GIFTS|swift|help me outrun her
+G|GIFTS|swift|help me outrun him
+G|GIFTS|swift|help me outrun it
+G|GIFTS|swift|help me outrun the creepers
+G|GIFTS|swift|help me outrun the host
+G|GIFTS|swift|help me outrun the hounds
+G|GIFTS|swift|help me outrun the mobs
+G|GIFTS|swift|help me outrun the rider
+G|GIFTS|swift|help me outrun the skeletons
+G|GIFTS|swift|help me outrun the zombies
+G|GIFTS|swift|help me outrun them
+G|GIFTS|swift|help me outrun this
+G|GIFTS|swift|help me run
+G|GIFTS|swift|i gotta escape
+G|GIFTS|swift|i gotta flee
+G|GIFTS|swift|i gotta get away
+G|GIFTS|swift|i gotta get out of here
+G|GIFTS|swift|i gotta move fast
+G|GIFTS|swift|i gotta outrun it
+G|GIFTS|swift|i gotta outrun them
+G|GIFTS|swift|i gotta outrun this
+G|GIFTS|swift|i gotta run
+G|GIFTS|swift|i need a boost
+G|GIFTS|swift|i need to escape
+G|GIFTS|swift|i need to flee
+G|GIFTS|swift|i need to get away
+G|GIFTS|swift|i need to get out of here
+G|GIFTS|swift|i need to go fast
+G|GIFTS|swift|i need to move fast
+G|GIFTS|swift|i need to outrun her
+G|GIFTS|swift|i need to outrun him
+G|GIFTS|swift|i need to outrun it
+G|GIFTS|swift|i need to outrun the creepers
+G|GIFTS|swift|i need to outrun the host
+G|GIFTS|swift|i need to outrun the hounds
+G|GIFTS|swift|i need to outrun the mobs
+G|GIFTS|swift|i need to outrun the rider
+G|GIFTS|swift|i need to outrun the skeletons
+G|GIFTS|swift|i need to outrun the zombies
+G|GIFTS|swift|i need to outrun them
+G|GIFTS|swift|i need to outrun this
+G|GIFTS|swift|i need to run
+G|GIFTS|swift|let me go fast
+G|GIFTS|swift|let me move fast
+G|GIFTS|swift|let me run fast
+G|GIFTS|swift|make me fast
+G|GIFTS|swift|make me fly
+G|GIFTS|swift|make me quick
+G|GIFTS|swift|make me speedy
+G|GIFTS|swift|make me swift
+G|GIFTS|swift|nitro
+G|GIFTS|swift|push me
+G|GIFTS|swift|quicker
+G|GIFTS|swift|shove me
+G|GIFTS|swift|speed
+G|GIFTS|swift|swifter
+G|GIFTS|swift|swiftness
+G|GIFTS|swift|turbo
+G|GIFTS|swift|zoom
+G|STRUCTURES|ancient_city|ancient cities
+G|STRUCTURES|ancient_city|deep dark cities
+G|STRUCTURES|ancient_city|deep dark city
+G|STRUCTURES|ancient_city|deepslate cities
+G|STRUCTURES|ancient_city|deepslate city
+G|STRUCTURES|ancient_city|sculk cities
+G|STRUCTURES|ancient_city|sculk city
+G|STRUCTURES|ancient_city|warden cities
+G|STRUCTURES|ancient_city|warden city
+G|STRUCTURES|ancient_city|warden temple
+G|STRUCTURES|bastion_remnant|bastions
+G|STRUCTURES|bastion_remnant|blackstone fortress
+G|STRUCTURES|bastion_remnant|blackstone fortresses
+G|STRUCTURES|bastion_remnant|gold fortress
+G|STRUCTURES|bastion_remnant|gold fortresses
+G|STRUCTURES|bastion_remnant|piglin base
+G|STRUCTURES|bastion_remnant|piglin castle
+G|STRUCTURES|bastion_remnant|piglin fort
+G|STRUCTURES|bastion_remnant|piglin fortress
+G|STRUCTURES|bastion_remnant|piglin fortresses
+G|STRUCTURES|bastion_remnant|piglin outpost
+G|STRUCTURES|fortress|blaze fortress
+G|STRUCTURES|fortress|fortresses
+G|STRUCTURES|fortress|nether brick fortress
+G|STRUCTURES|fortress|nether castle
+G|STRUCTURES|fortress|nether keep
+G|STRUCTURES|fortress|nether stronghold
+G|STRUCTURES|fortress|wither skeleton fortress
+G|STRUCTURES|ocean_monument|guardian monument
+G|STRUCTURES|ocean_monument|guardian temple
+G|STRUCTURES|ocean_monument|ocean monuments
+G|STRUCTURES|ocean_monument|prismarine monument
+G|STRUCTURES|ocean_monument|prismarine temple
+G|STRUCTURES|ocean_monument|sea monument
+G|STRUCTURES|ocean_monument|underwater monument
+G|STRUCTURES|ocean_monument|underwater temple
+G|STRUCTURES|pillager_outpost|illager camp
+G|STRUCTURES|pillager_outpost|illager outpost
+G|STRUCTURES|pillager_outpost|illager tower
+G|STRUCTURES|pillager_outpost|pillager base
+G|STRUCTURES|pillager_outpost|pillager camp
+G|STRUCTURES|pillager_outpost|pillager fort
+G|STRUCTURES|pillager_outpost|pillager outposts
+G|STRUCTURES|pillager_outpost|pillager tower
+G|STRUCTURES|pillager_outpost|raid outpost
+G|STRUCTURES|pillager_outpost|raiders camp
+G|STRUCTURES|pillager_outpost|raiders outpost
+G|STRUCTURES|pillager_outpost|raiders tower
+G|STRUCTURES|ruined_portal|broken portals
+G|STRUCTURES|ruined_portal|busted portal
+G|STRUCTURES|ruined_portal|cracked portal
+G|STRUCTURES|ruined_portal|half a portal
+G|STRUCTURES|ruined_portal|half portal
+G|STRUCTURES|ruined_portal|obsidian ruin
+G|STRUCTURES|ruined_portal|old portal
+G|STRUCTURES|ruined_portal|portal remnants
+G|STRUCTURES|ruined_portal|portal ruins
+G|STRUCTURES|ruined_portal|ruined portals
+G|STRUCTURES|village|hamlet
+G|STRUCTURES|village|npc town
+G|STRUCTURES|village|settlement
+G|STRUCTURES|village|villager town
+G|STRUCTURES|village|villages
+G|STRUCTURES|woodland_mansion|big mansion
+G|STRUCTURES|woodland_mansion|dark oak mansion
+G|STRUCTURES|woodland_mansion|evoker mansion
+G|STRUCTURES|woodland_mansion|forest mansion
+G|STRUCTURES|woodland_mansion|giant mansion
+G|STRUCTURES|woodland_mansion|huge mansion
+G|STRUCTURES|woodland_mansion|illager mansion
+G|STRUCTURES|woodland_mansion|vindicator mansion
+G|STRUCTURES|woodland_mansion|woodland mansions
+G|TALLIES|deaths|death counter
+G|TALLIES|deaths|death tally
+G|TALLIES|deaths|how dead am i
+G|TALLIES|deaths|how many deaths do i have
+G|TALLIES|deaths|how many deaths have i had
+G|TALLIES|deaths|how many lives did i lose
+G|TALLIES|deaths|how many lives have i lost
+G|TALLIES|deaths|how many times dead
+G|TALLIES|deaths|how many times did i die
+G|TALLIES|deaths|how many times do i die
+G|TALLIES|deaths|how many times have i bitten the dust
+G|TALLIES|deaths|how many times have i died wisp
+G|TALLIES|deaths|how many times have i perished
+G|TALLIES|deaths|how often do i die wisp
+G|TALLIES|deaths|number of deaths
+G|TALLIES|deaths|number of times i died
+G|TALLIES|deaths|number of times i have died
+G|TALLIES|kills|how many creepers have i killed
+G|TALLIES|kills|how many enemies did i kill
+G|TALLIES|kills|how many enemies have i killed
+G|TALLIES|kills|how many enemies have i slain
+G|TALLIES|kills|how many kills wisp
+G|TALLIES|kills|how many mobs did i kill
+G|TALLIES|kills|how many mobs did i slay
+G|TALLIES|kills|how many mobs have i killed wisp
+G|TALLIES|kills|how many mobs have i slain
+G|TALLIES|kills|how many monsters did i kill
+G|TALLIES|kills|how many monsters did i slay
+G|TALLIES|kills|how many monsters have i killed
+G|TALLIES|kills|how many monsters have i slain
+G|TALLIES|kills|how many skeletons have i killed
+G|TALLIES|kills|how many things did i kill
+G|TALLIES|kills|how many things have i slain
+G|TALLIES|kills|how many zombies have i killed
+G|TALLIES|kills|kill count wisp
+G|TALLIES|kills|kill counter
+G|TALLIES|kills|kill tally
+G|TALLIES|kills|my kills
+G|TALLIES|kills|number of kills
+G|TALLIES|kills|number of mobs i killed
+G|TALLIES|kills|number of monsters i killed
+G|TALLIES|time|hours played
+G|TALLIES|time|how long have i been at it
+G|TALLIES|time|how long have i been at this
+G|TALLIES|time|how long have i been here
+G|TALLIES|time|how long have i been in game
+G|TALLIES|time|how long have i been ingame
+G|TALLIES|time|how long have i been on
+G|TALLIES|time|how long have i been online
+G|TALLIES|time|how long have i been playing wisp
+G|TALLIES|time|how long have i been up
+G|TALLIES|time|how long have i played wisp
+G|TALLIES|time|how many hours do i have
+G|TALLIES|time|how many hours have i been on
+G|TALLIES|time|how many hours have i been playing
+G|TALLIES|time|how many hours have i played
+G|TALLIES|time|how many hours in game
+G|TALLIES|time|how many hours ingame
+G|TALLIES|time|how many hours total
+G|TALLIES|time|how many minutes have i been on
+G|TALLIES|time|how many minutes have i been playing
+G|TALLIES|time|how many minutes have i played
+G|TALLIES|time|my hours
+G|TALLIES|time|play time wisp
+G|TALLIES|time|playtime wisp
+G|TALLIES|time|time played
+G|TOPICS|beast|beasts
+G|TOPICS|beast|ground pounder
+G|TOPICS|beast|slammer
+G|TOPICS|beast|the withered
+G|TOPICS|beast|withered brute
+G|TOPICS|beast|withered monster
+G|TOPICS|binder|binders
+G|TOPICS|binder|echo summoner
+G|TOPICS|binder|scroll reader
+G|TOPICS|binder|summoner scroll
+G|TOPICS|binder|the reader
+G|TOPICS|brand|brands
+G|TOPICS|brand|burn mark
+G|TOPICS|brand|lost hearts
+G|TOPICS|brand|lost max hearts
+G|TOPICS|brand|max health drain
+G|TOPICS|brand|max health loss
+G|TOPICS|brand|max hp drain
+G|TOPICS|brand|max hp loss
+G|TOPICS|brand|missing hearts
+G|TOPICS|brand|missing max hearts
+G|TOPICS|brand|soul drawn
+G|TOPICS|brand|soul mark
+G|TOPICS|camp|banner base
+G|TOPICS|camp|banner fort
+G|TOPICS|camp|banner outpost
+G|TOPICS|camp|camps
+G|TOPICS|camp|planted banner
+G|TOPICS|camp|planted standard
+G|TOPICS|camp|war banners
+G|TOPICS|camp|warcamp
+G|TOPICS|clerk|clerks
+G|TOPICS|clerk|ledger keeper
+G|TOPICS|clerk|name taker
+G|TOPICS|clerk|name writer
+G|TOPICS|clerk|soul scribe
+G|TOPICS|clone|doppelganger
+G|TOPICS|clone|entered clone
+G|TOPICS|clone|helvars ledger
+G|TOPICS|clone|his ledger
+G|TOPICS|clone|ledger entries
+G|TOPICS|clone|ledger entry
+G|TOPICS|clone|my clone
+G|TOPICS|clone|my double
+G|TOPICS|clone|the clone
+G|TOPICS|clone|the double
+G|TOPICS|clone|the ledger
+G|TOPICS|drummer|beat keeper
+G|TOPICS|drummer|drum guy
+G|TOPICS|drummer|drum man
+G|TOPICS|drummer|drum men
+G|TOPICS|drummer|drummers
+G|TOPICS|drummer|war drums
+G|TOPICS|envoy|envoys
+G|TOPICS|envoy|rogue soul
+G|TOPICS|envoy|rogue summon
+G|TOPICS|envoy|the rogue
+G|TOPICS|helvar|builder era knight
+G|TOPICS|helvar|dark lord
+G|TOPICS|helvar|dead lord
+G|TOPICS|helvar|false king
+G|TOPICS|helvar|helvars
+G|TOPICS|helvar|ledger lord
+G|TOPICS|helvar|lord of the dead
+G|TOPICS|helvar|the ledger keeper
+G|TOPICS|host|army of the dead
+G|TOPICS|host|dead armies
+G|TOPICS|host|dead army
+G|TOPICS|host|helvars armies
+G|TOPICS|host|helvars army
+G|TOPICS|host|his armies
+G|TOPICS|host|his army
+G|TOPICS|host|his legion
+G|TOPICS|host|hosts
+G|TOPICS|host|legionaries
+G|TOPICS|host|legionary
+G|TOPICS|host|legionnaire
+G|TOPICS|host|the armies
+G|TOPICS|host|the army
+G|TOPICS|host|undead armies
+G|TOPICS|host|undead army
+G|TOPICS|host|war band
+G|TOPICS|host|war parties
+G|TOPICS|host|war party
+G|TOPICS|host|warband
+G|TOPICS|hound|fetching night
+G|TOPICS|hound|hounds
+G|TOPICS|hound|hunting pack
+G|TOPICS|hound|the fetching
+G|TOPICS|hound|the howls
+G|TOPICS|rider|black knight
+G|TOPICS|rider|cavalry knight
+G|TOPICS|rider|horse knight
+G|TOPICS|rider|mounted knight
+G|TOPICS|rider|riders
+G|TOPICS|rider|soul drinker
+G|TOPICS|rider|soul hunter
+G|TOPICS|rider|soul knight
+G|TOPICS|rider|the horseman
+G|TOPICS|rider|the horsemen
+G|TOPICS|standard|banner bearer
+G|TOPICS|standard|banner carrier
+G|TOPICS|standard|banner man
+G|TOPICS|standard|flag bearer
+G|TOPICS|standard|flag carrier
+G|TOPICS|standard|flag man
+G|TOPICS|standard|horn blower
+G|TOPICS|standard|standard bearers
+G|TOPICS|standard|the horn man
+G|TOPICS|tithe|tithes
+G|GIFTS|swift|give me speed
+G|GIFTS|swift|give me a speed boost
+G|GIFTS|swift|give me swiftness
+G|GIFTS|swift|give me haste
+G|GIFTS|mend|give me regen
+G|GIFTS|mend|give me regeneration
+G|GIFTS|mend|give me a heal
+G|GIFTS|lantern|give me night vision
+G|GIFTS|lantern|give me light
+G|GIFTS|lantern|give me some light
+G|GIFTS|breathe|give me water breathing
+G|GIFTS|breathe|give me air
+G|GIFTS|breathe|give me gills
+G|GIFTS|feather|give me slow fall
+G|GIFTS|feather|give me feather fall
+G|GIFTS|cure|give me an antidote
+G|GIFTS|mend|heal me wisp
+G|GIFTS|mend|heal me up
+G|GIFTS|lantern|light up the way
+G|GIFTS|lantern|light my way

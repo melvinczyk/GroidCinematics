@@ -20,16 +20,105 @@ public final class WispTalk {
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
     public record Parse(Intent intent, String slot, double score, Intent guess) {}
 
-    private record Cue(Intent intent, double weight, String[] words) {}
+    private record Cue(Intent intent, double weight, String[] words, String text) {}
 
-    private static final List<Cue> CUES = new ArrayList<>();
-    private static final Map<String, String> TALLIES = new java.util.LinkedHashMap<>();
-    private static final Map<String, String> CHATS = new java.util.LinkedHashMap<>();
-    private static final Map<String, String> STRUCTURES = new java.util.LinkedHashMap<>(), TOPICS = new java.util.LinkedHashMap<>(), GIFTS = new java.util.LinkedHashMap<>();
+    /** Words that carry nothing for meaning: slang address and hedges ("bro", "bruh", "lowkey", "um"), dropped on both sides before cues are matched. */
+    private static final java.util.Set<String> FILLER = new java.util.HashSet<>(java.util.Arrays.asList(
+            "bro", "bruh", "bru", "brah", "brother", "bruv", "dude", "dud", "fam", "mate", "bud", "buddy", "homie", "chief", "bestie", "twin", "gang", "lowkey", "highkey", "ngl", "tbh", "imo", "imho", "literally", "actually",
+            "basically", "honestly", "tf", "fucking", "fuckin", "freaking", "damn", "dang", "shit", "fuck", "really", "very", "kinda", "sorta", "just", "um", "umm", "erm", "er", "yknow", "ykno", "idk", "man", "mans", "g", "sir", "dawg", "bozo"));
+    /** Slang, shorthand and misspellings, put right before matching. */
+    private static final Map<String, String> SLANG = new java.util.HashMap<>();
+    /** Words that turn what follows round ("don't leave", "not now"); "no" and "nah" are not here: "no, go away" is a refusal followed by an order. */
+    private static final java.util.Set<String> NEGATORS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "dont", "didnt", "doesnt", "wont", "wouldnt", "shouldnt", "couldnt", "cant", "not", "never", "aint", "isnt", "arent", "wasnt", "dnt", "dont"));
+    /** What a negated request means instead: "don't shut up" is a wish for company. */
+    private static final Map<Intent, Intent> NEG_FLIP = new EnumMap<>(Intent.class);
+
+    static {
+        String[][] pairs = {{"u", "you"}, {"ur", "your"}, {"youre", "you"}, {"urself", "yourself"}, {"r", "are"}, {"wat", "what"}, {"wut", "what"}, {"wht", "what"}, {"whts", "whats"}, {"wher", "where"}, {"whr", "where"}, {"wen", "when"},
+                {"hw", "how"}, {"abt", "about"}, {"bc", "because"}, {"cuz", "because"}, {"coz", "because"}, {"dis", "this"}, {"dat", "that"}, {"da", "the"}, {"tha", "the"}, {"wid", "with"}, {"wit", "with"}, {"dem", "them"}, {"em", "them"},
+                {"plz", "please"}, {"pls", "please"}, {"plss", "please"}, {"rn", "now"}, {"atm", "now"}, {"tho", "though"}, {"thru", "through"}, {"gimme", "give me"}, {"lemme", "let me"}, {"gonna", "going"}, {"wanna", "want"}, {"gotta", "got"},
+                {"dunno", "dont know"}, {"idc", "dont care"}, {"smth", "something"}, {"sth", "something"}, {"sumn", "something"}, {"sumthin", "something"}, {"somethin", "something"}, {"nothin", "nothing"}, {"nvm", "nevermind"}, {"nevamind", "nevermind"},
+                {"wtf", "what"}, {"wth", "what"}, {"hlp", "help"}, {"hep", "help"}, {"hlep", "help"}, {"halp", "help"}, {"heal", "heal"}, {"hurtin", "hurting"}, {"dyin", "dying"}, {"lookin", "looking"}, {"comin", "coming"}, {"goin", "going"}, {"gettin", "getting"}, {"pickin", "picking"},
+                {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"ya", "ya"}, {"yh", "yeah"}, {"ye", "yeah"},
+                {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
+                {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
+                {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"},
+                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"}};
+        for (String[] p : pairs) SLANG.put(p[0], p[1]);
+        NEG_FLIP.put(Intent.GO_AWAY, Intent.STAY);
+        NEG_FLIP.put(Intent.GOODBYE, Intent.STAY);
+        NEG_FLIP.put(Intent.SILENCE, Intent.CHATTY);
+        NEG_FLIP.put(Intent.STAY, Intent.GO_AWAY);
+        NEG_FLIP.put(Intent.CHATTY, Intent.SILENCE);
+        NEG_FLIP.put(Intent.COME, Intent.GO_AWAY);
+        NEG_FLIP.put(Intent.FETCH, Intent.PAUSE);
+        NEG_FLIP.put(Intent.GIFT, Intent.NO);
+        NEG_FLIP.put(Intent.WAYPOINT_SET, Intent.NO);
+        NEG_FLIP.put(Intent.THANKS, Intent.INSULT);
+        NEG_FLIP.put(Intent.YES, Intent.NO);
+    }
+
+    static final List<Cue> CUES = new ArrayList<>();
+    static final Map<String, String> TALLIES = new java.util.LinkedHashMap<>();
+    static final Map<String, String> CHATS = new java.util.LinkedHashMap<>();
+    static final Map<String, String> STRUCTURES = new java.util.LinkedHashMap<>(), TOPICS = new java.util.LinkedHashMap<>(), GIFTS = new java.util.LinkedHashMap<>();
     private static final String[] LOCATE_WORDS = {"is there", "are there", "any", "where", "find", "nearest", "closest", "locate", "direction", "far", "which way", "way to", "take me"};
 
-    private static void cue(Intent i, double w, String... phrases) {
-        for (String p : phrases) CUES.add(new Cue(i, w, tokens(p).toArray(new String[0])));
+    private static final java.util.Map<String, Intent> OWNER = new java.util.HashMap<>();             // words -> the intent that claimed them first
+    static final List<String> CLASHES = new ArrayList<>();
+    private static final java.util.Map<String, Integer> CUE_AT = new java.util.HashMap<>();       // (intent, words) -> its place in CUES: the same phrase twice is one cue
+
+    static void cue(Intent i, double w, String... phrases) {
+        for (String p : phrases) {
+            String[] words = match(tokens(p)).toArray(new String[0]);
+            String same = String.join(" ", words), key = i + ":" + same;
+            if (words.length < p.trim().split("\\s+").length && words.length <= 1) CLASHES.add(i + " <- '" + p + "' shrinks to one word '" + same + "'");
+            Intent owner = OWNER.putIfAbsent(same, i);
+            if (owner != null && owner != i) {                       // the same words already mean something else: the first to claim them keeps them
+                CLASHES.add(i + " <- '" + p + "' means " + owner + " already");
+                continue;
+            }
+            Integer at = CUE_AT.get(key);
+            if (at != null) {
+                if (CUES.get(at).weight < w) CUES.set(at, new Cue(i, w, words, p));
+                continue;
+            }
+            CUE_AT.put(key, CUES.size());
+            CUES.add(new Cue(i, w, words, p));
+        }
+    }
+
+    /**
+     * Words as they are compared against cues: slang put right ("u" is "you"), filler dropped ("bro", "lowkey"), letters stretched for effect squeezed
+     * ("heyyyy", "ayoooo" are "hey", "ayo"), applied to cues and to what was said alike, so the two meet halfway.
+     */
+    static List<String> match(List<String> words) {
+        List<String> out = new ArrayList<>();
+        for (String w : words) {
+            String fixed = SLANG.getOrDefault(w, w);
+            for (String x : fixed.split(" ")) {
+                if (x.isEmpty() || FILLER.contains(x)) continue;
+                out.add(squeeze(x));
+            }
+        }
+        return out;
+    }
+
+    /** A letter held three times or more shrinks to one ("sooo" is "so", "heyyyy" is "hey", "helloooo" is "hello"); a real double ("off", "all") is left alone. */
+    static String squeeze(String w) {
+        if (w.length() < 3) return w;
+        StringBuilder b = new StringBuilder(w.length());
+        for (int i = 0; i < w.length(); ) {
+            char c = w.charAt(i);
+            int j = i;
+            while (j < w.length() && w.charAt(j) == c) j++;
+            int run = j - i;
+            if (Character.isDigit(c)) b.append(w, i, j);
+            else b.append(c).append(run == 2 ? String.valueOf(c) : "");
+            i = j;
+        }
+        return b.toString();
     }
 
     static {
@@ -42,7 +131,7 @@ public final class WispTalk {
         cue(Intent.THANKS, 2, "thanks", "thank you", "thx", "cheers", "good job", "well done", "nice one", "appreciate it", "love you", "ty", "tysm", "thanks a lot", "thank you so much", "much appreciated", "youre the best", "best wisp", "good wisp", "goat", "youre a legend", "legend", "gg", "wp", "pog", "poggers", "based", "clutch",
                 "lifesaver", "saved me", "youre great", "youre amazing", "youre cute", "i love you", "ily", "good boy", "good girl", "proud of you");
         cue(Intent.SORRY, 2.2, "sorry", "im sorry", "my bad", "apologies", "i apologise", "forgive me", "didnt mean it");
-        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "boring", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic", "bruh moment");
+        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic");
         cue(Intent.STATUS, 2.2, "status", "are you on", "are you off", "are you quiet", "what mood", "how do you feel about me", "do you like me", "are you mad");
         cue(Intent.THANKS, 1.1, "good", "nice", "great", "awesome", "lovely", "cool");
         cue(Intent.GOODBYE, 2, "bye", "goodbye", "see you", "see ya", "farewell", "cya", "later", "good night", "gotta go", "brb", "take a break", "go rest", "nap time", "for now", "peace", "peace out", "im out", "ttyl", "gtg", "g2g", "laters", "later", "catch you later", "catch ya", "adios", "ciao", "cheerio",
@@ -50,14 +139,14 @@ public final class WispTalk {
         // asked to go: it goes, and keeps out of the way until something is wrong, they give it a command or they call it back (mood unchanged)
         cue(Intent.GO_AWAY, 2.2, "go away", "leave me alone", "leave me be", "leave", "shoo", "buzz off", "scram", "beat it", "back off", "clear off", "take a hike", "get lost", "get out", "begone", "vanish", "disappear",
                 "go bother someone else", "go away now", "not now", "give me space", "give me a minute", "give me a sec", "give me a moment", "hide", "dismiss", "go hide", "go play", "off you go", "run along", "go elsewhere",
-                "go away for a bit", "go away for a while", "leave for now", "leave for a bit", "leave for a while", "bounce", "skedaddle", "scoot", "shove off", "go home", "go sit", "go rest", "go fly", "go float");
+                "go away for a bit", "go away for a while", "leave for now", "leave for a bit", "leave for a while", "bounce", "skedaddle", "shove off", "go home", "go sit", "go rest", "go fly", "go float");
         // told to be quiet: it keeps to urgent things only, from now on (until they talk to it again)
         cue(Intent.SILENCE, 2.4, "shut up", "shut it", "shush", "hush", "zip it", "pipe down", "quiet down", "be quiet", "stay quiet", "stop talking", "annoying", "annoyed", "irritating",
                 "stfu", "fuck off", "piss off", "gtfo", "you talk too much", "too much talking", "too chatty", "stop bothering me", "stop following me", "stop following", "quiet", "silence", "enough", "dont talk", "no more talking",
                 "i dont need you", "dont need you", "stop popping up", "stop showing up", "stop interrupting", "stop distracting me", "shut your trap", "shut your mouth", "be silent", "silent", "mute", "mute yourself", "hold your tongue",
                 "calm down", "chill out", "enough already");
         // "wisp stop": whatever it is doing, it stops (and comes out of its player). Longer "stop ..." phrases belong to the intents above and below
-        cue(Intent.STOP, 2.2, "stop", "stop it", "stop that", "stop this", "cancel", "abort", "halt", "freeze", "hold up", "hold it", "whoa", "stop what youre doing", "stop doing that", "stop doing this", "knock it off", "nevermind that");
+        cue(Intent.STOP, 2.2, "stop", "stop it", "stop that", "stop this", "cancel", "halt", "freeze", "hold up", "hold it", "whoa", "stop what youre doing", "stop doing that", "stop doing this", "knock it off", "nevermind that");
         cue(Intent.STOP, 2.8, "get out of me", "come out of me", "get out of there", "come out of there", "out of me", "let me out", "stop glowing", "stop shining", "stop lighting", "unglow", "dont glow", "no more glowing", "stop fetching",
                 "get out of my body", "get off me", "get out of my head", "stop it now", "stop right now", "stop right there", "stop what youre doing right now", "enough glowing");
         // switch a habit off for a while: it stops until it is told it may again
@@ -108,7 +197,7 @@ public final class WispTalk {
         cue(Intent.FETCH, 2.2, "loot", "drops", "drop", "the drops", "my drops", "mob drops", "monster drops", "these drops", "those drops");
         cue(Intent.WHATISTHAT, 2.3, "what is that", "whats that", "what is it", "what am i looking at", "identify that", "what is this", "whats this", "who is that", "what mob is that", "what is he", "what is she", "what kind of mob");
         cue(Intent.PING, 2.3, "ping", "mark that", "point that out", "highlight that", "tag that", "show me that", "mark it", "mark him", "mark her", "mark them");
-        cue(Intent.YES, 1.6, "yes", "yeah", "yep", "yup", "yea", "ya", "sure", "do it", "go ahead", "please do", "correct", "thats right", "exactly", "affirmative", "mhm", "uh huh", "yes please", "yeah sure", "sure thing", "thats the one", "that one");
+        cue(Intent.YES, 1.6, "yes", "yeah", "yep", "yup", "yea", "ya", "sure", "do it", "go ahead", "correct", "thats right", "exactly", "affirmative", "mhm", "uh huh", "yes please", "yeah sure", "sure thing", "thats the one", "that one");
         cue(Intent.NO, 1.7, "no", "nope", "nah", "not that", "wrong", "never mind", "nevermind", "nvm", "forget it", "cancel", "not that one", "no thanks", "no thank you", "negative", "stop that", "thats wrong");
         cue(Intent.ACK, 1.3, "ok", "okay", "k", "kk", "alright", "aight", "bet", "fine", "got it", "understood", "fair", "true", "fair enough", "makes sense", "i see", "oh", "ah", "hm", "hmm", "huh", "interesting", "right", "word", "fr", "facts", "noted", "gotcha", "cool story");
         cue(Intent.LAUGH, 2, "lol", "lmao", "lmfao", "haha", "hahaha", "hehe", "heh", "rofl", "xd", "kek", "lel", "lolol", "ha ha", "hahah", "hahahaha", "funny", "thats funny", "good one", "you got me", "im dead", "im dying");
@@ -119,10 +208,10 @@ public final class WispTalk {
                 "forget the spot", "forget the place", "unsave", "unpin", "delete that spot", "remove that spot", "clear that spot");
         cue(Intent.WAYPOINT_LIST, 2.6, "my waypoints", "waypoints", "waypoint", "list waypoints", "what spots", "what places do you remember", "what do you remember", "saved spots", "my spots", "remembered places", "what spots do you remember",
                 "what have you saved", "what have i saved", "show waypoints", "my places", "saved places", "what do you have saved", "what places");
-        cue(Intent.MOBCHECK, 1.4, "is there", "are there", "any", "see any", "do you see", "can you see", "spot", "near me", "nearby", "around me", "close", "around");
+        cue(Intent.MOBCHECK, 1.4, "is there", "are there", "any", "see any", "do you see", "can you see", "spot", "near me", "nearby", "around me", "around");
 
         for (String[] s : new String[][]{
-                {"how many times have i died", "deaths"}, {"how many deaths", "deaths"}, {"my deaths", "deaths"}, {"death count", "deaths"}, {"how many times did i die", "deaths"}, {"how often do i die", "deaths"},
+                {"how many times have i died", "deaths"}, {"how many deaths", "deaths"}, {"death count", "deaths"}, {"how many times did i die", "deaths"}, {"how often do i die", "deaths"},
                 {"how many kills", "kills"}, {"how many mobs have i killed", "kills"}, {"kill count", "kills"}, {"how many things have i killed", "kills"},
                 {"how long have i played", "time"}, {"playtime", "time"}, {"play time", "time"}, {"how long have i been playing", "time"}, {"how many hours", "time"}})
             TALLIES.put(String.join(" ", tokens(s[0])), s[1]);
@@ -139,7 +228,7 @@ public final class WispTalk {
                 {"breathe", "breathe"}, {"water breathing", "breathe"}, {"cant breathe", "breathe"}, {"drowning", "breathe"}, {"underwater", "breathe"},
                 {"slow fall", "feather"}, {"feather", "feather"}, {"catch me", "feather"}, {"feather fall", "feather"},
                 {"cure", "cure"}, {"cure me", "cure"}, {"cleanse", "cure"}, {"detox", "cure"}, {"antidote", "cure"}, {"poison", "cure"}, {"poisoned", "cure"}, {"im poisoned", "cure"}, {"wither", "cure"}, {"withering", "cure"},
-                {"withered", "cure"}, {"clear poison", "cure"}, {"remove poison", "cure"}, {"purge", "cure"}, {"purify", "cure"}, {"i feel sick", "cure"}, {"im sick", "cure"}, {"sick", "cure"}, {"nauseous", "cure"}, {"speed", "swift"}, {"hurry", "swift"}, {"faster", "swift"}, {"swift", "swift"}, {"boost", "swift"}, {"haste", "swift"}})
+                {"withered", "cure"}, {"clear poison", "cure"}, {"remove poison", "cure"}, {"purge", "cure"}, {"purify", "cure"}, {"i feel sick", "cure"}, {"im sick", "cure"}, {"sick", "cure"}, {"nauseous", "cure"}, {"speed", "swift"}, {"hurry", "swift"}, {"faster", "swift"}, {"swift", "swift"}, {"boost", "swift"}})
             GIFTS.put(String.join(" ", tokens(s[0])), s[1]);
         for (String[] s : new String[][]{
                 {"village", "village"}, {"villager", "village"}, {"town", "village"}, {"ruined portal", "ruined_portal"}, {"portal ruin", "ruined_portal"}, {"broken portal", "ruined_portal"},
@@ -156,6 +245,10 @@ public final class WispTalk {
                 {"tithe", "tithe"}, {"hound", "hound"}, {"fetching", "hound"}, {"howl", "hound"}, {"dog", "hound"},
                 {"brand", "brand"}, {"soul drawn", "brand"}, {"helvar", "helvar"}})
             TOPICS.put(String.join(" ", tokens(s[0])), s[1]);
+    }
+
+    static {
+        WispLexicon.load();
     }
 
     private WispTalk() {}
@@ -181,18 +274,23 @@ public final class WispTalk {
     /** Is {@code said} the cue word {@code cue}, allowing a slip in the longer ones? */
     static boolean same(String said, String cue) {
         if (said.equals(cue)) return true;
-        if (cue.length() < 5 || said.length() < 4) return false;
+        if (cue.length() < 5 || said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
         return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
     }
 
     private static boolean has(List<String> t, String[] phrase) {
-        if (phrase.length == 0) return false;
+        return find(t, phrase) >= 0;
+    }
+
+    /** Where in {@code t} the phrase starts (typos allowed), or -1. */
+    private static int find(List<String> t, String[] phrase) {
+        if (phrase.length == 0) return -1;
         for (int i = 0; i + phrase.length <= t.size(); i++) {
             boolean all = true;
             for (int j = 0; j < phrase.length && all; j++) all = same(t.get(i + j), phrase[j]);
-            if (all) return true;
+            if (all) return i;
         }
-        return false;
+        return -1;
     }
 
     /** Is it shouted: two or more '!' or mostly capitals ("WISP!!!", "HELP")? */
@@ -217,21 +315,45 @@ public final class WispTalk {
     public static Parse parse(String text) {
         List<String> t = tokens(text);
         if (t.isEmpty()) return new Parse(Intent.HELLO, "", 1, null);
+        List<String> m = match(t);                                     // slang put right, filler gone: what the cues are matched against
+        if (m.isEmpty()) return new Parse(Intent.HELLO, "", 1, null);      // "bro", "bruh": it is being called
         Map<Intent, Double> score = new EnumMap<>(Intent.class);
         Map<Intent, Integer> hits = new EnumMap<>(Intent.class);
-        for (Cue c : CUES)
-            if (has(t, c.words)) {
-                score.merge(c.intent, c.weight, Math::max);
-                hits.merge(c.intent, 1, Integer::sum);
+        Map<Intent, Integer> at = new EnumMap<>(Intent.class);          // where the strongest cue of each intent starts
+        List<Cue> found = new ArrayList<>();
+        List<int[]> spans = new ArrayList<>();
+        for (Cue c : CUES) {
+            int i = find(m, c.words);
+            if (i >= 0) {
+                found.add(c);
+                spans.add(new int[]{i, i + c.words.length});
             }
-        for (var e : hits.entrySet()) if (e.getValue() > 1) score.merge(e.getKey(), 0.25 * (e.getValue() - 1), Double::sum);
+        }
+        for (int k = 0; k < found.size(); k++) {
+            // the longest phrase wins its words: "give me a minute" is a request for room, whatever "give me" alone would mean
+            boolean covered = false;
+            for (int o = 0; o < found.size() && !covered; o++)
+                covered = o != k && spans.get(o)[0] <= spans.get(k)[0] && spans.get(o)[1] >= spans.get(k)[1] && found.get(o).words.length > found.get(k).words.length;
+            if (covered) continue;
+            Cue c = found.get(k);
+            if (c.weight > score.getOrDefault(c.intent, 0.0)) at.put(c.intent, spans.get(k)[0]);
+            score.merge(c.intent, c.weight, Math::max);
+            hits.merge(c.intent, 1, Integer::sum);
+        }
+        for (var e : hits.entrySet()) if (e.getValue() > 1) score.merge(e.getKey(), Math.min(0.6, 0.25 * (e.getValue() - 1)), Double::sum);      // several cues agreeing counts for something, but not for everything
 
         String struct = slot(t, STRUCTURES), topic = slot(t, TOPICS), gift = slot(t, GIFTS), tally = slot(t, TALLIES);
+        int giftWords = gift.isEmpty() ? 0 : slotWords(t, GIFTS);
         boolean locate = false;
         for (String w : LOCATE_WORDS) locate |= has(t, tokens(w).toArray(new String[0]));
         if (!struct.isEmpty()) score.merge(Intent.LOCATE, locate ? 2.4 : 1.3, Math::max);
         if (!topic.isEmpty() && !(topic.equals("helvar") && score.containsKey(Intent.HEAT))) score.merge(Intent.LORE, 1.7, Math::max);
-        if (!gift.isEmpty()) score.merge(Intent.GIFT, 2.1, Math::max);
+        if (!gift.isEmpty()) {
+            double other = 0;
+            for (double v : score.values()) other = Math.max(other, v);
+            // the longer the phrase that named it, the surer; one word ("light", "speed") in a sentence that is plainly about something else is only a coincidence
+            score.merge(Intent.GIFT, giftWords > 1 ? 1.8 + 0.45 * giftWords : other >= 2.0 ? 1.0 : 2.1, Math::max);
+        }
         if (!tally.isEmpty()) score.merge(Intent.TALLY, 2.8, Math::max);
         String chat = score.containsKey(Intent.CHAT) ? slot(t, CHATS) : "";
         // "where is my grave" is not a lookup of structures; "my stuff" is the grave even when it says "where"
@@ -244,6 +366,12 @@ public final class WispTalk {
             best = e.getKey();
         }
         if (top < 1.0) return new Parse(Intent.UNKNOWN, "", top, nearly(t));
+        // "don't shut up", "not now"-style turn-rounds: a request with a negator just before it means the opposite one
+        Intent flip = NEG_FLIP.get(best);
+        if (flip != null && at.containsKey(best)) {
+            int i = at.get(best);
+            if ((i >= 1 && NEGATORS.contains(m.get(i - 1))) || (i >= 2 && NEGATORS.contains(m.get(i - 2)) && java.util.Set.of("you", "ever", "even", "really").contains(m.get(i - 1)))) best = flip;
+        }
         String slot = best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : best == Intent.CHAT ? chat : "";
         if (best == Intent.PAUSE || best == Intent.RESUME) slot = habit(t);
         return new Parse(best, slot, top, null);
@@ -264,7 +392,17 @@ public final class WispTalk {
 
     /** Does the sentence contain this phrase (typos allowed)? For the checks WispMind makes beyond the main parse. */
     static boolean contains(List<String> t, String phrase) {
-        return has(t, tokens(phrase).toArray(new String[0]));
+        return has(match(t), match(tokens(phrase)).toArray(new String[0]));
+    }
+
+    /** How many words long the longest phrase of the table found in {@code t} is. */
+    private static int slotWords(List<String> t, Map<String, String> table) {
+        int longest = 0;
+        for (var e : table.entrySet()) {
+            String[] p = e.getKey().split(" ");
+            if (p.length > longest && has(t, p)) longest = p.length;
+        }
+        return longest;
     }
 
     private static String slot(List<String> t, Map<String, String> table) {
@@ -317,8 +455,62 @@ public final class WispTalk {
         return prev[b.length()];
     }
 
-    /** A manual check: {@code java WispTalk "where is the nearest village"}. */
+    /**
+     * Every phrase the Wisp knows must parse to the intent it was written for. Returns the ones that do not (a phrase another intent's cue outbids, or that
+     * folds to nothing): the check that stands in for reading a thousand phrases by eye.
+     */
+    static List<String> check() {
+        List<String> bad = new ArrayList<>();
+        for (Cue c : CUES) {
+            if (c.words.length == 0) {
+                bad.add("EMPTY  " + c.intent + "  '" + c.text + "'");
+                continue;
+            }
+            Parse p = parse(c.text);
+            if (p.intent() != c.intent) bad.add(c.intent + " <- '" + c.text + "' parsed as " + p.intent() + " (" + p.score() + ")");
+        }
+        for (var e : GIFTS.entrySet()) {
+            Parse p = parse(e.getKey());
+            if (p.intent() != Intent.GIFT || !p.slot().equals(e.getValue())) bad.add("GIFT " + e.getValue() + " <- '" + e.getKey() + "' parsed as " + p.intent() + "/" + p.slot());
+        }
+        return bad;
+    }
+
+    /** A manual check: {@code java WispTalk "where is the nearest village"}; {@code --check} tests every phrase it knows ({@code --clashes}: the ones left out); {@code --count} counts them. */
     public static void main(String[] args) {
+        if (args.length == 1 && args[0].equals("--count")) {
+            System.out.println(CUES.size() + " cue phrases, " + GIFTS.size() + " gift, " + TOPICS.size() + " topic, " + STRUCTURES.size() + " place, " + CHATS.size() + " chat, " + TALLIES.size() + " tally phrases");
+            return;
+        }
+        if (args.length == 2 && args[0].equals("--cases")) {
+            int n = 0, wrong = 0;
+            try {
+                for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                    if (line.isBlank() || line.startsWith("#") || !line.contains("\t")) continue;
+                    String[] f = line.split("\t", 2), want = f[0].split("/");
+                    Parse p = parse(f[1]);
+                    n++;
+                    if (!p.intent().name().equals(want[0]) || (want.length > 1 && !p.slot().equals(want[1]))) {
+                        wrong++;
+                        System.out.println("WANTED " + f[0] + "  GOT " + p.intent() + (p.slot().isEmpty() ? "" : "/" + p.slot()) + " (" + p.score() + ")  <- '" + f[1] + "'");
+                    }
+                }
+            } catch (java.io.IOException e) {
+                System.out.println(e);
+            }
+            System.out.println((n - wrong) + " of " + n + " test sentences understood");
+            return;
+        }
+        if (args.length == 1 && args[0].equals("--clashes")) {
+            CLASHES.forEach(System.out::println);
+            return;
+        }
+        if (args.length == 1 && args[0].equals("--check")) {
+            List<String> bad = check();
+            bad.forEach(System.out::println);
+            System.out.println(bad.size() + " of " + (CUES.size() + GIFTS.size()) + " phrases do not parse to their own intent; " + CLASHES.size() + " more were left out as already meaning something else (see --clashes)");
+            return;
+        }
         for (String a : args) System.out.println(a + "  ->  " + parse(a));
     }
 }
