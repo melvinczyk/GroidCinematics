@@ -15,6 +15,11 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue RIDER_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED;
+    public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN,
+            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE;
+    public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
+            RIDER_COOLDOWN, HOST_COOLDOWN;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -51,6 +56,35 @@ public final class CineConfig {
         CAMP_CLAIMS = b.comment("Helvar has claimed ground out in the world: exploring far from spawn, you find his camps (a planted Standard, banners, a garrison) without a host having to plant them. Off: camps only come from hosts.")
                 .define("helvarCampClaims", true);
         HELVAR_FACE = b.comment("His face may flash on screen for a moment when he speaks (off: never).").define("helvarFace", true);
+        b.pop();
+        b.push("helvar");
+        ENVOY_BODIES = b.comment("What an envoy of Helvar can be (one picked at random, installed mods only): entity ids.")
+                .defineListAllowEmpty("envoyBodies", () -> java.util.List.of("majruszsdifficulty:cerberus", "groidcinematics:charred_knight", "groidcinematics:charred_revenant",
+                        "groidcinematics:mutant_soul_knight", "mutantmonsters:mutant_skeleton", "groidcinematics:mutant_soul_skeleton", "groidcinematics:mutant_soul_zombie"),
+                        o -> o instanceof String);
+        ENVOY_HEALTH = b.comment("An envoy's health as a multiple of its body's (2 = double).").defineInRange("envoyHealthMultiplier", 2.0, 1.0, 20.0);
+        ENVOY_DAMAGE = b.comment("Extra melee damage an envoy has over its body's (0.1 = +10%).").defineInRange("envoyDamageBonus", 0.1, 0.0, 5.0);
+        ENVOY_SPEED = b.comment("Extra movement speed (0.1 = +10%).").defineInRange("envoySpeedBonus", 0.1, 0.0, 2.0);
+        ENVOY_ARMOR = b.comment("Extra armor points.").defineInRange("envoyArmorBonus", 4.0, 0.0, 30.0);
+        ENVOY_KNOCKBACK_RESIST = b.comment("Extra knockback resistance (1 = immune).").defineInRange("envoyKnockbackResistance", 0.7, 0.0, 1.0);
+        ENVOY_DRAIN = b.comment("The fraction of a player's maximum health one soul-drink of an envoy takes (its blows, its grasp's tentacle every half second, its nova). 0.01 = 1%.")
+                .defineInRange("envoyDrain", 0.01, 0.01, 1.0);
+        ENVOY_COOLDOWN_OVERWORLD = b.comment("Minutes before another envoy may rise for the same player in the Overworld.").defineInRange("envoyCooldownOverworldMinutes", 30, 1, 1440);
+        ENVOY_COOLDOWN_NETHER = b.comment("Minutes before another envoy may rise for the same player in the Nether.").defineInRange("envoyCooldownNetherMinutes", 15, 1, 1440);
+        SANCTUM_CHANCE = b.comment("In a Sanctum (Jaden's Nether Expansion) an envoy's chance is this many times the Nether's, even for a player with no scroll.")
+                .defineInRange("sanctumEnvoyChanceMultiplier", 1.5, 0.0, 100.0);
+        SANCTUM_COOLDOWN = b.comment("Minutes before another envoy may rise in a Sanctum.").defineInRange("sanctumEnvoyCooldownMinutes", 30, 1, 1440);
+        BANNER_NETHER_MULT = b.comment("The banner chance (helvarBannerChance) is this many times as likely in the Nether.").defineInRange("bannerNetherMultiplier", 2.0, 0.0, 100.0);
+        HEAT_KILL = b.comment("Heat a kill of one of his host (soldier, camp unit, echo) gives a player toward a Soul Rider.").defineInRange("heatPerKill", 1, 0, 1000);
+        HEAT_STANDARD = b.comment("Heat killing a Standard-Bearer gives.").defineInRange("heatStandard", 12, 0, 1000);
+        HEAT_KINDRED = b.comment("Other mobs that warm a player toward a Soul Rider: \"entity id=heat\". Not his host, but his all the same.")
+                .defineListAllowEmpty("heatKindred", () -> java.util.List.of("minecraft:wither_skeleton=1", "netherexp:banshee=2", "mutantmore:mutant_wither_skeleton=4"),
+                        o -> o instanceof String s && s.contains("="));
+        RIDER_MIN_HEAT = b.comment("Heat a player needs before a Soul Rider can be sent (heat is capped at 400).").defineInRange("riderMinHeat", 20, 0, 400);
+        RIDER_COOLDOWN = b.comment("Minutes between Soul Riders for one player.").defineInRange("riderCooldownMinutes", 25, 1, 1440);
+        HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
+        ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")
+                .defineInRange("armySizeMultiplier", 1.0, 0.1, 10.0);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

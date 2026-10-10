@@ -46,8 +46,6 @@ public final class RogueSummon {
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103");
     private static final int RISE_TICKS = 135, EMERGE_FROM = 42, EMERGE_TO = 118;
 
-    private static final String[] KEPT = {"cataclysm:aptrgangr", "majruszsdifficulty:cerberus", "groidcinematics:charred_knight",
-            "groidcinematics:charred_revenant", "groidcinematics:mutant_soul_knight", "mutantmonsters:mutant_skeleton"};
     private static final String[] MINIBOSS_SCROLLS = {"kobolediator", "wadjet", "skeletosaurus", "withered_abomination", "beheaded_knight", "resurrected_knight",
             "cerberus", "aptrgangr", "mutant_wither_skeleton", "the_prowler", "ender_golem", "coral_golem", "coralssus", "clawdian", "eel", "invoker", "absorber",
             "evoker", "ravager", "carnager", "nehemoth", "ancient_demon_lord", "juggernaut", "servus_colossus", "incarnation", "relic_earthshaker", "lava_eater",
@@ -80,7 +78,6 @@ public final class RogueSummon {
 
     /** The Nether is his: an envoy comes there two and a half times as readily and again after 15 minutes. The Overworld's come after 30, and only at night. */
     private static final double NETHER_CHANCE = 2.5;
-    private static final long OVERWORLD_COOLDOWN = 20 * 60 * 30L, NETHER_COOLDOWN = 20 * 60 * 15L;
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
@@ -98,14 +95,11 @@ public final class RogueSummon {
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
             if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext")) continue;
             // a scroll in the hand is read aloud, and he hears: four times as likely as one merely carried
-            double chance = Math.max(holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0, in ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1) * (in ? SANCTUM_CHANCE : 1);
+            double chance = Math.max(holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0, in ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1) * (in ? CineConfig.SANCTUM_CHANCE.get() : 1);
             if (chance <= 0 || level.random.nextDouble() >= chance || hunted(level, p)) continue;
-            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (in ? OVERWORLD_COOLDOWN : nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
+            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + 20L * 60 * (in ? CineConfig.SANCTUM_COOLDOWN.get() : nether ? CineConfig.ENVOY_COOLDOWN_NETHER.get() : CineConfig.ENVOY_COOLDOWN_OVERWORLD.get()));
         }
     }
-
-    /** In a Sanctum the chance is only this much higher (and the next one is 30 minutes off). */
-    private static final double SANCTUM_CHANCE = 1.5;
 
     /** Is one of his envoys already after this player? Never a second. */
     private static boolean hunted(ServerLevel level, ServerPlayer p) {
@@ -179,7 +173,7 @@ public final class RogueSummon {
     public static boolean summon(ServerLevel level, ServerPlayer p, boolean sanctum) {
         if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;          // his reach: the Overworld and the Nether, no further
         List<EntityType<?>> types = new ArrayList<>();
-        for (String s : KEPT) {
+        for (String s : CineConfig.ENVOY_BODIES.get()) {
             ResourceLocation k = new ResourceLocation(s);
             if (ForgeRegistries.ENTITY_TYPES.containsKey(k)) types.add(ForgeRegistries.ENTITY_TYPES.getValue(k));
         }

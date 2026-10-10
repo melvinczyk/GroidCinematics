@@ -1,5 +1,6 @@
 package com.groid.cinematics.lore.helvar.army;
 
+import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.lore.helvar.Bearers;
 import com.groid.cinematics.net.CineNetwork;
 import net.minecraft.core.particles.ParticleTypes;
@@ -113,8 +114,16 @@ public final class Abilities {
 
     // ------------------------------------------------------------------ their deaths
 
-    /** Not his host, but the Nether's undead are his all the same: what killing one warms a player toward a Soul Rider. */
-    private static final java.util.Map<String, Integer> KINDRED = java.util.Map.of("minecraft:wither_skeleton", 1, "netherexp:banshee", 2, "mutantmore:mutant_wither_skeleton", 4);
+    /** Not his host, but the Nether's undead are his all the same: what killing one warms a player toward a Soul Rider (config {@code heatKindred}). */
+    private static int kindred(String id) {
+        for (String s : CineConfig.HEAT_KINDRED.get()) {
+            int i = s.lastIndexOf('=');
+            if (i > 0 && s.substring(0, i).trim().equals(id)) {
+                try { return Integer.parseInt(s.substring(i + 1).trim()); } catch (NumberFormatException ignored) { return 0; }
+            }
+        }
+        return 0;
+    }
 
     /** Is this one of Helvar's: his host, his camps, a body of his own, an echo raised from a scroll? */
     public static boolean helvars(LivingEntity e) {
@@ -130,14 +139,14 @@ public final class Abilities {
         // a villager cut down by his host does not stay dead: it stands up a Soul Zombie, and marches with them
         if (dead instanceof AbstractVillager v && e.getSource().getEntity() instanceof Mob killer && helvars(killer)) raiseVictim(level, v, killer);
         if (dead instanceof Mob k && e.getSource().getEntity() instanceof ServerPlayer hunter && !helvars(k)) {
-            int warm = KINDRED.getOrDefault(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(k.getType())), 0);          // the Nether's own dead are his too
+            int warm = kindred(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(k.getType())));          // the Nether's own dead are his too
             if (warm > 0) SoulRiders.heat(hunter, warm);
         }
         if (!(dead instanceof Mob m) || !helvars(m) || m instanceof HostEntities.Ephemeral) return;
         CompoundTag t = m.getPersistentData();
         // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)
         if (!t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.lore.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);
-        if (e.getSource().getEntity() instanceof ServerPlayer hunter && !(m instanceof HostEntities.Ephemeral)) SoulRiders.heat(hunter, "standard".equals(t.getString(Units.KIND)) ? 12 : 1);
+        if (e.getSource().getEntity() instanceof ServerPlayer hunter && !(m instanceof HostEntities.Ephemeral)) SoulRiders.heat(hunter, "standard".equals(t.getString(Units.KIND)) ? CineConfig.HEAT_STANDARD.get() : CineConfig.HEAT_KILL.get());
         if ("standard".equals(t.getString(Units.KIND))) {
             ServerPlayer by = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
             if (t.getBoolean("GroidStandard")) t.putInt("GroidStrength", Math.max(1, Camps.standardDied(level, m, by)));

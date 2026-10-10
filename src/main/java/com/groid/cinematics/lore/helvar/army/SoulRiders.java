@@ -43,7 +43,7 @@ import java.util.WeakHashMap;
  * there are no riders.
  *
  * <p><b>Heat.</b> Every one of his that a player kills warms them (a Standard-Bearer far more); the warmer, the likelier a rider is sent
- * ({@link CineConfig#RIDER_CHANCE} each second per hundred heat, at most one per {@link #COOLDOWN}); sending one spends the heat.
+ * ({@link CineConfig#RIDER_CHANCE} each second per hundred heat, at most one per {@link CineConfig#RIDER_COOLDOWN} minutes); sending one spends the heat.
  * <p><b>Soul debt.</b> What a rider drinks is taken off the player's maximum health ({@link #DEBT_HEARTS} per drink, up to
  * {@link #MAX_DEBT}), for {@link #DEBT_TICKS} unless it is drunk again. It is paid back the moment the knight falls.
  */
@@ -51,7 +51,7 @@ public final class SoulRiders {
     public static final String RIDER = "groidcinematics:soul_rider", KNIGHT = "groidcinematics:soul_rider_knight";
     public static final String TAG = "GroidRider", TARGET = "GroidRiderTarget", HEAT = "GroidRiderHeat", NEXT = "GroidRiderNext", ACTIVE = "GroidRiderActive";
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
-    public static final int COOLDOWN = 20 * 60 * 25, DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
+    public static final int DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
     public static final double DEBT_HEARTS = 1.0;                       // hearts (2 health) per drink
     private static final UUID DEBT_ID = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1109");
 
@@ -83,7 +83,7 @@ public final class SoulRiders {
             if (!CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get() || !(p.level() instanceof ServerLevel level)) continue;
             double chance = CineConfig.RIDER_CHANCE.get();
             int heat = p.getPersistentData().getInt(HEAT);
-            if (chance <= 0 || heat < 20 || p.isCreative() || p.isSpectator() || level.getDifficulty() == Difficulty.PEACEFUL) continue;
+            if (chance <= 0 || heat < CineConfig.RIDER_MIN_HEAT.get() || heat <= 0 || p.isCreative() || p.isSpectator() || level.getDifficulty() == Difficulty.PEACEFUL) continue;
             if (level.dimension() != Level.NETHER && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
             if (now < p.getPersistentData().getLong(NEXT) || active(level, p) != null || level.random.nextDouble() >= chance * heat / 100.0) continue;
             hunt(level, p);
@@ -151,7 +151,7 @@ public final class SoulRiders {
             LIVE.add(m);
             claim(p, m);
             p.getPersistentData().putInt(HEAT, 0);
-            p.getPersistentData().putLong(NEXT, level.getGameTime() + COOLDOWN);
+            p.getPersistentData().putLong(NEXT, level.getGameTime() + 20L * 60 * CineConfig.RIDER_COOLDOWN.get());
             if (omen) {
                 // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
                 RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);

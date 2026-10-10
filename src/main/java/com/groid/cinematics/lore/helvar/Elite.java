@@ -1,5 +1,6 @@
 package com.groid.cinematics.lore.helvar;
 
+import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.geckolib.host.Grasp;
 import com.groid.cinematics.geckolib.host.Telegraphs;
 import com.groid.cinematics.lore.helvar.army.Aggro;
@@ -240,7 +241,7 @@ public final class Elite {
             case "grasp" -> {
                 for (Vec3 at : s.spots)
                     for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(at, at).inflate(2.4, 2.5, 2.4), p -> p.isAlive() && !p.isCreative() && !p.isSpectator()))
-                        Grasp.grab(level, m, p, at, 80, 0.01F);
+                        Grasp.grab(level, m, p, at, 80, CineConfig.ENVOY_DRAIN.get().floatValue());
             }
             case "nova" -> {
                 level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.5F);
@@ -250,7 +251,7 @@ public final class Elite {
                     if (v.distanceTo(m) > 8.5F || v.isCreative() || v.isSpectator()) continue;
                     Vec3 away = v.position().subtract(m.position()).multiply(1, 0, 1).normalize();
                     v.hurt(level.damageSources().mobAttack(m), s.amp > 0 ? 14F : 9F);
-                    SoulBlows.drink(m, v, 0.01F, true);
+                    SoulBlows.drink(m, v, CineConfig.ENVOY_DRAIN.get().floatValue(), true);
                     v.addEffect(new MobEffectInstance(MobEffects.WITHER, 120, 1));
                     v.push(away.x * 1.5, 0.5, away.z * 1.5);
                     v.hurtMarked = true;
