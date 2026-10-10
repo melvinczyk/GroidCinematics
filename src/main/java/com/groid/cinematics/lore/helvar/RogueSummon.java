@@ -42,7 +42,7 @@ import java.util.UUID;
  * often an enhancement scroll. An elite (see {@link Elite}): a boss bar, wards, workings drawn on the ground, nothing out-runs it.
  */
 public final class RogueSummon {
-    public static final String TAG = "GroidRogue";
+    public static final String TAG = "GroidRogue", NEXT = "GroidRogueNext";
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103");
     private static final int RISE_TICKS = 135, EMERGE_FROM = 42, EMERGE_TO = 118;
 
@@ -93,18 +93,27 @@ public final class RogueSummon {
             // a Sanctum (Jaden's Nether Expansion) is his ground: an envoy is likelier there, even to someone with no scroll, but still rare
             boolean in = nether && inSanctum(level, p.blockPosition());
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
-            if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext")) continue;
+            if (level.getGameTime() < p.getPersistentData().getLong(NEXT)) continue;
             // a scroll in the hand is read aloud, and he hears: four times as likely as one merely carried
             double chance = Math.max(holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0, in ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1) * (in ? CineConfig.SANCTUM_CHANCE.get() : 1);
             if (chance <= 0 || level.random.nextDouble() >= chance || hunted(level, p)) continue;
-            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + 20L * 60 * (in ? CineConfig.SANCTUM_COOLDOWN.get() : nether ? CineConfig.ENVOY_COOLDOWN_NETHER.get() : CineConfig.ENVOY_COOLDOWN_OVERWORLD.get()));
+            if (summon(level, p, in)) {
+                long next = level.getGameTime() + 20L * 60 * (in ? CineConfig.SANCTUM_COOLDOWN.get() : nether ? CineConfig.ENVOY_COOLDOWN_NETHER.get() : CineConfig.ENVOY_COOLDOWN_OVERWORLD.get());
+                // one envoy answers a party: everyone within 128 blocks shares the cooldown, or a group in a Sanctum would each draw their own
+                for (ServerPlayer o : level.players()) if (o == p || o.distanceToSqr(p) < 128 * 128) o.getPersistentData().putLong(NEXT, next);
+            }
         }
     }
 
-    /** Is one of his envoys already after this player? Never a second. */
+    /** The cooldown survives death (the new body is the same player). */
+    @SubscribeEvent
+    public static void clone(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {
+        if (e.isWasDeath()) e.getEntity().getPersistentData().putLong(NEXT, e.getOriginal().getPersistentData().getLong(NEXT));
+    }
+
+    /** Is one of his envoys already out near this player (sent for them or anyone else)? Never a second. */
     private static boolean hunted(ServerLevel level, ServerPlayer p) {
-        return !level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(128), m -> m.isAlive() && m.getPersistentData().getBoolean(TAG)
-                && p.getStringUUID().equals(m.getPersistentData().getString(Elite.QUARRY))).isEmpty();
+        return !level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(128), m -> m.isAlive() && m.getPersistentData().getBoolean(TAG)).isEmpty();
     }
 
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> SANCTUM =
