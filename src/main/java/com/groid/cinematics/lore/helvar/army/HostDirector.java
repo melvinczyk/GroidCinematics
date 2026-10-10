@@ -1,6 +1,9 @@
 package com.groid.cinematics.lore.helvar.army;
 
 import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.lore.helvar.clone.Ledger;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -76,7 +79,8 @@ public final class HostDirector {
         public UUID standard;
         public long engagedAt = -1, farSince = -1, brokenAt = -1, arrivedAt = -1, nextHeard, startedAt;
         public int total, waves;
-        public long lastWave;
+        public long lastWave, lastRead;
+        public boolean wrath;                      // the Standard has gone below half and the host is enraged (not saved: a reload re-arms it)
         public Vec3 heading;                       // the way it faces and marches (kept while it has no goal)
         ServerBossEvent bar;
 
@@ -212,12 +216,19 @@ public final class HostDirector {
         for (int i = 0; i < n; i++) r.add(kind);
     }
 
-    /** What a unit of this host has over its kind: the army is not what one player can cut down in a minute. */
+    /**
+     * What a unit of this host has over its kind: the army is not what one player can cut down in a minute. Every tier is tougher than the last
+     * (tier 1: +30% health, +15% damage, +2 armour; tier 4: +120%, +60%, +8 armour, +9% speed), scaled by {@code armyHardness}.
+     */
     static void harden(Mob m, int tier) {
         Units.add(m, net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 90);       // they will cross a county for you
-        if (tier <= 1) return;
-        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 0.25 * (tier - 1));
-        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15 * (tier - 1));
+        double k = CineConfig.ARMY_HARDNESS.get();
+        if (k <= 0) return;
+        int t = Math.max(1, Math.min(4, tier));
+        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 0.30 * t * k);
+        Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15 * t * k);
+        Units.add(m, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2.0 * t * k);
+        if (t >= 3) Units.scale(m, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.045 * (t - 1) * k);
         m.setHealth(m.getMaxHealth());
     }
 
@@ -552,7 +563,7 @@ public final class HostDirector {
             if (standard instanceof HostEntities.Acts a) a.act("horn");
             HostSfx.horn(level, standard != null ? standard.getX() : lead.getX(), standard != null ? standard.getZ() : lead.getZ(), HEAR);
         }
-        if (engaged) reinforce(level, h, standard, alive, now);
+        if (engaged) reinforce(level, h, standard, alive, now, prey);
         Vec3 g = goal(level, h);
         Vec3 face = g == null ? Vec3.ZERO : new Vec3(g.x - lead.getX(), 0, g.z - lead.getZ());
         if (face.length() > 8) h.heading = face.normalize();
@@ -599,17 +610,24 @@ public final class HostDirector {
         if (standard != null && (held || fled) && !standard.isPassenger()) plant(level, h, standard, alive);
     }
 
-    /** While it fights, the host does not run out: the Standard-Bearer calls more up out of the ground behind the line, in waves. */
-    private static void reinforce(ServerLevel level, Host h, Mob standard, List<Mob> alive, long now) {
-        if (standard == null || h.waves >= 4 + h.tier * 2 || now - h.lastWave < 20 * 28 || alive.size() > h.total * 0.8) return;
-        h.lastWave = now;
-        h.waves++;
-        int n = 6 + h.tier * 4;
+    /** What a reinforcing wave of this tier is made of, in turn: the rank and file first, then the heavies as the host gets greater. */
+    private static String waveKind(int tier, int i) {
+        String[] kinds = switch (Math.max(1, Math.min(4, tier))) {
+            case 1 -> new String[]{"legionary", "zombie", "legionary", "archer"};
+            case 2 -> new String[]{"legionary", "zombie", "archer", "legionary", "charred", "zombie"};
+            case 3 -> new String[]{"legionary", "charred", "archer", "zombie", "revenant", "legionary", "binder", "zombie"};
+            default -> new String[]{"legionary", "charred", "revenant", "archer", "mutant", "legionary", "binder", "revenant", "zombie", "mknight"};
+        };
+        return kinds[i % kinds.length];
+    }
+
+    /** Raises {@code n} of this tier's units out of the ground round {@code around}, in the host's service. */
+    private static void raiseWave(ServerLevel level, Host h, Mob around, int n, double min, double span, boolean heavy) {
         for (int i = 0; i < n; i++) {
-            double a = level.random.nextDouble() * Math.PI * 2, r = 5 + level.random.nextDouble() * 4;
-            BlockPos at = Land.find(level, standard.getX() + Math.cos(a) * r, standard.getZ() + Math.sin(a) * r, 12);
+            double a = level.random.nextDouble() * Math.PI * 2, r = min + level.random.nextDouble() * span;
+            BlockPos at = Land.find(level, around.getX() + Math.cos(a) * r, around.getZ() + Math.sin(a) * r, 12);
             if (at == null) continue;
-            Mob m = Units.unit(level, i % 3 == 2 && h.tier >= 2 ? "archer" : i % 3 == 1 ? "zombie" : "legionary", at, h.id);
+            Mob m = Units.unit(level, heavy ? (i % 2 == 0 ? "charred" : "legionary") : waveKind(h.tier, i), at, h.id);
             if (m == null) continue;
             harden(m, h.tier);
             m.getPersistentData().putDouble(SLOT_BACK, 4 + level.random.nextDouble() * 10);
@@ -620,6 +638,37 @@ public final class HostDirector {
             ServerPlayer tgt = Aggro.nearestPlayer(level, m, Aggro.HOST_REACH * 2);
             if (tgt != null) m.setTarget(tgt);
         }
+    }
+
+    /**
+     * While it fights, the host does not run out: the Standard-Bearer calls more up out of the ground behind the line, in waves (every 20 s,
+     * 8 + 5 per tier at a time, the heavier kinds in the later tiers). Below half his life the Standard is <b>enraged</b> (the whole host
+     * quickens and hits harder, and his guard rises). And he reads names from the ledger ({@link Ledger#call}): a player he has entered, to
+     * their face.
+     */
+    private static void reinforce(ServerLevel level, Host h, Mob standard, List<Mob> alive, long now, ServerPlayer prey) {
+        if (standard == null) return;
+        if (!h.wrath && standard.getHealth() < standard.getMaxHealth() * 0.5F) {
+            h.wrath = true;
+            int amp = h.tier >= 3 ? 1 : 0;
+            for (Mob m : alive) {
+                if (m instanceof HostEntities.Ephemeral) continue;
+                m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 60, amp));
+                m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60, amp));
+            }
+            raiseWave(level, h, standard, 4 + 2 * h.tier, 3, 4, true);
+            HostSfx.boom(level, standard.position(), 12F, 0.5F);
+            if (standard instanceof HostEntities.Acts a) a.act("horn");
+        }
+        // the reading: after he has been fighting a while, and again every so often, one name at a time
+        if (prey != null && now - h.lastRead > 20 * 40 && now - h.engagedAt > 20 * 25 && Ledger.cloneCount(level, standard) < 1 + h.tier / 2) {
+            h.lastRead = now;
+            if (Ledger.call(level, standard, prey, h.tier >= 3) && standard instanceof HostEntities.Acts a) a.act("horn");
+        }
+        if (h.waves >= 5 + h.tier * 3 || now - h.lastWave < 20 * 20 || alive.size() > h.total * 0.9) return;
+        h.lastWave = now;
+        h.waves++;
+        raiseWave(level, h, standard, 8 + h.tier * 5, 5, 4, false);
         HostSfx.boom(level, standard.position(), 8F, 0.7F);
         if (standard instanceof HostEntities.Acts a) a.act("horn");
     }

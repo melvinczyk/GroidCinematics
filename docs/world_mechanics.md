@@ -26,6 +26,7 @@ other mods' content is found **by registry name** (see "Compat rules").
 | Rogue summon ("Envoy of Helvar") | `lore/helvar/RogueSummon`, `client/KeptFx` | |
 | Helvar's host (army), camps | `lore/helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
 | The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `geckolib/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
+| The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `lore/helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groidlore clone ...` |
 | Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
@@ -344,6 +345,33 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   modifier is ever removed, so max health from anything else is untouched; a brand modifier with no record behind it is swept off.
 * **Candles**: Helvar answers one candle lit, won or lost in five (`SanctumWatcher.SPEAK_ONE_IN`). Voice lines that cut off at the end were scrapped
   (`c_start4/5/6`, `c_mid3`, `c_fail2`, `c_scorn2`; `HelvarVoice` picks from explicit line numbers).
+
+### 7f. The Entered, and a harder host (Oct 2026, `claude/helvar-soul-clones`)
+
+* **The Entered** (`lore/helvar/clone/`): a player killed by his soul-drinking (a host unit, bearer, envoy, Soul Rider, the Clerk's sentence, or another
+  clone) is **entered in his ledger** (`Ledger`, saved: `groid_helvar_souls`, one entry per player, refreshed with the newest gear if entered again).
+  The entry is a snapshot (`SoulClone#snapshot`): armour and both hands, **every attribute** (base values and permanent modifiers via
+  `AttributeMap#save`, so modded attributes come along; item-granted modifiers return by themselves when the clone wears the gear; `helvar_brand`
+  is stripped), the arrows they carried and up to five foods/potions with effects. Config: `soulClones`, `soulCloneStrength` (x health and damage),
+  `soulCloneFirstMinutes` (5), `soulCloneHuntMinutes` (15).
+* **`SoulClone`** (`HostEntities.SOUL_CLONE`, renderer `client/SoulCloneRenderer`): a player-shaped mob wearing the player's real skin (tab list, else
+  fetched by name), wide or slim body, armour layer, held items, and a faint pale-blue soul layer so it is never taken for the real player. Its attribute
+  supplier is the Player's plus every registered attribute, so the snapshot loads whole. **Moveset:** swings the held weapon at the player's attack speed and
+  `ENTITY_REACH`, sprints (1.3x), hops into **critical** hits (x1.5 on a falling swing), **raises a shield** (65% of frontal blows, 20-tick cooldown), draws a
+  **bow/crossbow** (keeps 6-20 away, shoots the player's arrow type with the weapon's enchants), **eats/drinks** the carried supplies below 45% health, a
+  totem in the offhand works (vanilla). It drops nothing (the gear is a copy; drop chances 0). It is exempt from the host's per-blow damage cap
+  (`Aggro#hurt`) but still part of his side (hosts do not hurt it).
+* **Two ways it comes.** *Hunter:* like an envoy (night in the Overworld, any time in the Nether, wild ground only via `RogueSummon#wild`, risen with the
+  envoy's seal/quake via `RogueSummon#rise`), 5 min after being entered and then every 15 while it lives; it takes only its own player and vanishes if they are
+  far/elsewhere for 2 minutes (the entry stays, it returns). *Battle:* a host's Standard-Bearer **reads the name** (`Ledger#call`, from `HostDirector#reinforce`):
+  after 25 s of fighting and every 40 s, at most `1 + tier/2` clones beside the host; the engaged player's own soul first, in a tier 3+ host any name in the book.
+* **Struck out:** killing a clone (anyone) removes the entry: the owner gets Regeneration II 10 s and Resistance 30 s, the killer 60 XP. Dying to it again just keeps
+  the entry. Test: `/groidlore clone enter | hunt | call | free`; `-Pautoshot=clone`.
+* **The host is harder.** `HostDirector#harden`, every tier, scaled by `armyHardness`: health +30%/tier, damage +15%/tier, +2 armour/tier, speed +4.5%/tier from
+  tier 3 (was 0/25/50/75% health and 0/15/30/45% damage only above tier 1). **Reinforcements** every 20 s (was 28), `8 + 5*tier` at a time (was `6 + 4*tier`), up to
+  `5 + 3*tier` waves (was `4 + 2*tier`), and from tier 2 they include Charred Knights, from 3 Revenants and Binders, at 4 mutants and a Mutant Soul Knight
+  (`waveKind`). **The Standard's wrath:** below half his health the whole host gets Strength and Speed for a minute (II at tier 3+), a ring of Charred
+  Knights and Legionaries rises round him, and the horn sounds. (Not saved: a reload re-arms it.)
 
 ## 8. Testing
 

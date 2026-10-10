@@ -58,6 +58,10 @@ public final class AutoShot {
             world = "host_test";
             flat = true;
         }
+        if (MODE.equals("clone")) {
+            world = "clone_test";
+            flat = true;
+        }
         if (MODE.equals("envoy")) {
             world = "envoy_test";
             flat = true;
@@ -202,6 +206,15 @@ public final class AutoShot {
         }
         if (MODE.equals("hostfx")) {
             LoreShots.fxPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("clone")) {
+            LoreShots.clonePlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

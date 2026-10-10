@@ -159,6 +159,36 @@ public final class LoreCommand {
             return 1;
         }));
         root.then(host);
+        // the Entered: /groidlore clone enter | hunt | call | free  (on yourself: your gear as it is now)
+        var clone = Commands.literal("clone");
+        clone.then(Commands.literal("enter").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            com.groid.cinematics.lore.helvar.clone.Ledger.enter(p);
+            return 1;
+        }));
+        clone.then(Commands.literal("hunt").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!com.groid.cinematics.lore.helvar.clone.Ledger.huntNow(p)) c.getSource().sendFailure(Component.literal("Not entered (use 'enter'), or no wild ground near."));
+            return 1;
+        }));
+        clone.then(Commands.literal("call").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var level = p.serverLevel();
+            var look = p.getLookAngle();
+            var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    net.minecraft.core.BlockPos.containing(p.getX() + look.x * 10, 0, p.getZ() + look.z * 10));
+            var std = com.groid.cinematics.lore.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
+            if (std == null || !com.groid.cinematics.lore.helvar.clone.Ledger.call(level, std, p, true)) {
+                c.getSource().sendFailure(Component.literal("Nothing to read: no name in the ledger (use 'enter')."));
+                return 0;
+            }
+            return 1;
+        }));
+        clone.then(Commands.literal("free").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            return com.groid.cinematics.lore.helvar.clone.Ledger.free(p.getServer(), p.getUUID()) ? 1 : 0;
+        }));
+        root.then(clone);
         e.getDispatcher().register(root);
     }
 
