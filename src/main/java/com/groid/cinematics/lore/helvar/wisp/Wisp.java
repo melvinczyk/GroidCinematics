@@ -537,6 +537,7 @@ public final class Wisp extends PathfinderMob {
             for (ItemStack st : haul) if (!st.isEmpty()) level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), st));
             haul.clear();
         }
+        if (!level().isClientSide && reason == RemovalReason.KILLED && owner != null && !extra && !leaving()) Wisps.fell(this, owner);   // die() can be bypassed
         super.remove(reason);
     }
 

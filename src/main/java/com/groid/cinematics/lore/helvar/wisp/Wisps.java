@@ -776,7 +776,9 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void respawned(PlayerEvent.PlayerRespawnEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.getPersistentData().contains(GRAVE)) GUIDE.put(p.getUUID(), p.serverLevel().getGameTime() + 100);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (p.getPersistentData().contains(GRAVE)) GUIDE.put(p.getUUID(), p.serverLevel().getGameTime() + 100);
+        if (CineConfig.WISP.get()) WispBrain.respawned(p.serverLevel(), p.getUUID());
     }
 
     @SubscribeEvent

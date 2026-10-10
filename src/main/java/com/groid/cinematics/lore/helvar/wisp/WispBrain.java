@@ -220,7 +220,12 @@ final class WispBrain {
 
     /** It was killed (the void, a command): it comes back after a rest. */
     static void fell(ServerLevel level, UUID owner) {
-        RETURN.put(owner, new Return(level.getGameTime() + 20 * 45, "fell"));
+        RETURN.putIfAbsent(owner, new Return(level.getGameTime() + 20 * 45, "fell"));
+    }
+
+    /** Its player died and is back: the wisp that left with them returns a moment later. */
+    static void respawned(ServerLevel level, UUID owner) {
+        RETURN.putIfAbsent(owner, new Return(level.getGameTime() + 60, "respawn"));
     }
 
     /** Its player went through a portal: it follows a moment later. */
@@ -230,6 +235,7 @@ final class WispBrain {
 
     private static final String[] BACK = {"Ow. Back. Don't ask what happened.", "I'm fine! I'm fine. That was a lot of nothing.", "Back. That was the void's idea, not mine.", "Re-glowing. Give me a second.",
             "Did I miss anything? I was a bit... elsewhere.", "Okay. That happened. I'm back."};
+    private static final String[] AGAIN = {"You're back! Good. I was worried. A little.", "Right. Up again. Let's not do that twice.", "There you are. I kept your spot warm.", "Welcome back. I'll pretend that was on purpose."};
     private static final String[] THROUGH = {"Through! Portals make me fizz.", "Made it. I'm all tingly.", "New place. Same glow.", "I'm here! That was a lot of purple.", "Right behind you. Always."};
 
     /** Every few ticks: wisps that are due come back, if their players still want them. */
@@ -248,7 +254,8 @@ final class WispBrain {
             if (mood == Wisps.Mood.OFF || mood == Wisps.Mood.QUIET || Wisps.away(p, level.getGameTime()) || Wisps.existing(level, p) != null) continue;
             Wisp w = Wisps.summonQuick(level, p);
             if (w == null) continue;
-            String[] pool = e.getValue().why().equals("fell") ? BACK : THROUGH;
+            String why = e.getValue().why();
+            String[] pool = why.equals("fell") ? BACK : why.equals("respawn") ? AGAIN : THROUGH;
             w.tell(pool[level.random.nextInt(pool.length)], false);
         }
     }
