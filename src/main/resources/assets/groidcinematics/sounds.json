@@ -25,6 +25,7 @@
   "voice.azazel.builders": {"sounds": [{"name": "groidcinematics:voice/azazel/builders"}]},
   "voice.azazel.dust": {"sounds": [{"name": "groidcinematics:voice/azazel/dust"}]},
   "voice.azazel.give": {"sounds": [{"name": "groidcinematics:voice/azazel/give"}]},
+  "voice.azazel.h_rise": {"sounds": [{"name": "groidcinematics:voice/azazel/h_rise"}]},
   "voice.azazel.keep": {"sounds": [{"name": "groidcinematics:voice/azazel/keep"}]},
   "voice.azazel.kneel": {"sounds": [{"name": "groidcinematics:voice/azazel/kneel"}]},
   "voice.azazel.knight": {"sounds": [{"name": "groidcinematics:voice/azazel/knight"}]},
