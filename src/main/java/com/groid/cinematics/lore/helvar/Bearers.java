@@ -77,7 +77,7 @@ public final class Bearers {
         Mob m = e.getEntity();
         if (!CineConfig.ENABLED.get() || e.getLevel().getDifficulty() == Difficulty.PEACEFUL || !HOSTS.contains(id(m))) return;
         if (m.level().dimension() != Level.OVERWORLD && m.level().dimension() != Level.NETHER) return;          // the Overworld and the Nether only
-        double chance = CineConfig.BANNER_CHANCE.get() * (m.level().dimension() == Level.NETHER ? 2 : 1);
+        double chance = CineConfig.BANNER_CHANCE.get() * (m.level().dimension() == Level.NETHER ? CineConfig.BANNER_NETHER_MULT.get() : 1);
         if (chance <= 0 || m.getRandom().nextDouble() >= chance) return;
         raise(m);
     }
@@ -95,15 +95,15 @@ public final class Bearers {
         m.getPersistentData().putBoolean(TAG, true);
         join(m, amp);
         dress(m);
-        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 1.0 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
-        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? 0.1 : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
-        boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? 0.1 : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? CineConfig.ENVOY_HEALTH.get() - 1 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? CineConfig.ENVOY_DAMAGE.get() : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? CineConfig.ENVOY_SPEED.get() : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, FOLLOW, Attributes.FOLLOW_RANGE, 40, AttributeModifier.Operation.ADDITION);
-        boost(m, KB, Attributes.KNOCKBACK_RESISTANCE, amp > 0 ? 0.7 : 0.5, AttributeModifier.Operation.ADDITION);
-        if (amp > 0) boost(m, ARMOR2, Attributes.ARMOR, 4, AttributeModifier.Operation.ADDITION);
+        boost(m, KB, Attributes.KNOCKBACK_RESISTANCE, amp > 0 ? CineConfig.ENVOY_KNOCKBACK_RESIST.get() : 0.5, AttributeModifier.Operation.ADDITION);
+        if (amp > 0) boost(m, ARMOR2, Attributes.ARMOR, CineConfig.ENVOY_ARMOR.get(), AttributeModifier.Operation.ADDITION);
         m.setHealth(m.getMaxHealth());
         com.groid.cinematics.lore.helvar.army.SoulBlows.mark(m);
-        m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, 0.05F);
+        m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, amp > 0 ? CineConfig.ENVOY_DRAIN.get().floatValue() : 0.05F);
         m.getPersistentData().putFloat("GroidBrandHp", amp > 0 ? 4F : 2F);
         if (amp > 0) m.getPersistentData().putBoolean("GroidNoEscort", true);       // an envoy raises its echoes in its reckonings (Elite), not on a timer
         BEARERS.add(m);

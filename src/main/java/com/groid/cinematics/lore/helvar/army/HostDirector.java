@@ -56,7 +56,7 @@ import java.util.UUID;
  */
 public final class HostDirector {
     public static final int HEAR = 320, MATERIALIZE = 96, LEAVE = 140, MUSTER_DIST = 220, PLANT_AFTER = 20 * 60 * 4, FLEE_PLANT = 20 * 150,
-            COOLDOWN = 20 * 60 * 60, SIEGE = 20 * 90;
+            SIEGE = 20 * 90;
     private static final double MARCH = 1.6;                       // blocks a second, on the map
     private static final ResourceLocation WITHERING_HEIGHTS = new ResourceLocation("minecraft", "nether/summon_wither");
     private static final String NAME = "groid_helvar_hosts";
@@ -177,6 +177,7 @@ public final class HostDirector {
             case 3 -> 200;
             default -> 200 + new java.util.Random().nextInt(51);
         };
+        base = (int) Math.round(base * CineConfig.ARMY_SIZE.get());
         return base + extra * (base / 10);
     }
 
@@ -286,7 +287,7 @@ public final class HostDirector {
         Data d = data(level.getServer());
         d.hosts.add(h);
         d.setDirty();
-        if (p != null) p.getPersistentData().putLong("GroidHostNext", level.getGameTime() + COOLDOWN);
+        if (p != null) p.getPersistentData().putLong("GroidHostNext", level.getGameTime() + 20L * 60 * CineConfig.HOST_COOLDOWN.get());
         // the war horn, from where it musters
         HostSfx.horn(level, h.x, h.z, HEAR + 80);
         return h;
