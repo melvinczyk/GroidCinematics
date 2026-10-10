@@ -133,7 +133,6 @@
   "voice.helvar.c_start1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_start1"}]},
   "voice.helvar.c_start2": {"sounds": [{"name": "groidcinematics:voice/helvar/c_start2"}]},
   "voice.helvar.c_start3": {"sounds": [{"name": "groidcinematics:voice/helvar/c_start3"}]},
-  "voice.helvar.c_start6": {"sounds": [{"name": "groidcinematics:voice/helvar/c_start6"}]},
   "voice.helvar.c_win1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_win1"}]},
   "voice.helvar.c_win2": {"sounds": [{"name": "groidcinematics:voice/helvar/c_win2"}]},
   "voice.helvar.c_win3": {"sounds": [{"name": "groidcinematics:voice/helvar/c_win3"}]},

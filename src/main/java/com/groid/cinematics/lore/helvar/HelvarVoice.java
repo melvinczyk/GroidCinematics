@@ -18,7 +18,7 @@ import java.util.UUID;
  */
 public final class HelvarVoice {
     public enum Kind {
-        START("c_start", new int[]{1, 2, 3, 6}, 0.15F, 0.20F),
+        START("c_start", new int[]{1, 2, 3}, 0.15F, 0.20F),
         MID("c_mid", new int[]{1, 2, 4, 5, 6}, 0.10F, 0.08F),
         WIN("c_win", new int[]{1, 2, 3, 4, 5, 6}, 0.20F, 0.05F),
         FAIL("c_fail", new int[]{1, 3, 4, 5, 6}, 0.45F, 0.35F),
@@ -65,7 +65,7 @@ public final class HelvarVoice {
         }
     }
 
-    /** Lines that were cut off at the end are scrapped (c_start4/5, c_mid3, c_fail2, c_scorn2), so the numbers are not contiguous. */
+    /** Lines that were cut off at the end are scrapped (c_start4/5/6, c_mid3, c_fail2, c_scorn2), so the numbers are not contiguous. */
     private static final int[] RESPECT = {1, 2, 3}, SCORN = {1, 3}, LAUGH = {1, 2, 3};
 
     private static int pick(String prefix, int[] lines, RandomSource r) {

@@ -93,17 +93,37 @@ public final class RogueSummon {
             if (!(p.level() instanceof ServerLevel level) || p.isSpectator() || p.gameMode.getGameModeForPlayer() == GameType.CREATIVE) continue;
             if (level.getDifficulty() == Difficulty.PEACEFUL) continue;
             boolean nether = level.dimension() == Level.NETHER;
+            // entering a Sanctum (Jaden's Nether Expansion) is an answer of its own: he sends one the moment you walk in (the cooldown still holds)
+            boolean in = nether && inSanctum(level, p.blockPosition()), entered = in && !p.getPersistentData().getBoolean("GroidInSanctum");
+            p.getPersistentData().putBoolean("GroidInSanctum", in);
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
-            if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext") || level.random.nextDouble() >= base * (nether ? NETHER_CHANCE : 1) || !carriesScrolls(p)) continue;
-            if (summon(level, p)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
+            if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext")) continue;
+            // a scroll in the hand is read aloud, and he hears: four times as likely as one merely carried
+            double chance = (holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1);
+            if (!entered && (chance <= 0 || level.random.nextDouble() >= chance)) continue;
+            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
         }
     }
 
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> SANCTUM =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation("netherexp", "sanctum"));
+
+    /** Is {@code pos} inside one of the Sanctum's pieces? (Nothing happens without that mod: no such structure exists.) */
+    private static boolean inSanctum(ServerLevel level, BlockPos pos) {
+        return level.structureManager().getStructureWithPieceAt(pos, SANCTUM).isValid();
+    }
+
+    private static boolean isScroll(ItemStack s) {
+        ResourceLocation k = s.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(s.getItem());
+        return k != null && k.getNamespace().equals("summonerscrolls") && k.getPath().endsWith("_summoner_scroll");
+    }
+
+    private static boolean holdsScroll(Player p) {
+        return isScroll(p.getMainHandItem()) || isScroll(p.getOffhandItem());
+    }
+
     private static boolean carriesScrolls(Player p) {
-        for (ItemStack s : p.getInventory().items) {
-            ResourceLocation k = s.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(s.getItem());
-            if (k != null && k.getNamespace().equals("summonerscrolls") && k.getPath().endsWith("_summoner_scroll")) return true;
-        }
+        for (ItemStack s : p.getInventory().items) if (isScroll(s)) return true;
         return false;
     }
 
@@ -113,11 +133,17 @@ public final class RogueSummon {
      * dimension never among a player's works (three or more beds, doors, chests, furnaces, planks, wool, glass, torches and the like round it).
      */
     public static boolean wild(ServerLevel level, ServerPlayer p, BlockPos stand) {
+        return wild(level, p, stand, false);
+    }
+
+    /** {@code sanctum}: it is his own ground (full of candles and chests that are not a player's), so only the bed rule applies. */
+    public static boolean wild(ServerLevel level, ServerPlayer p, BlockPos stand, boolean sanctum) {
         BlockPos home = p.getRespawnPosition();
         if (home != null && p.getRespawnDimension() == level.dimension() && home.distSqr(stand) < 48 * 48) return false;
         if (level.dimension() == Level.OVERWORLD) {
             if (!level.canSeeSky(stand) || !com.groid.cinematics.lore.helvar.army.Warp.natural(level.getBlockState(stand.below()))) return false;
         }
+        if (sanctum) return true;
         int works = 0;
         for (int dx = -8; dx <= 8; dx++)
             for (int dz = -8; dz <= 8; dz++)
@@ -139,6 +165,10 @@ public final class RogueSummon {
     }
 
     public static boolean summon(ServerLevel level, ServerPlayer p) {
+        return summon(level, p, false);
+    }
+
+    public static boolean summon(ServerLevel level, ServerPlayer p, boolean sanctum) {
         if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;          // his reach: the Overworld and the Nether, no further
         List<EntityType<?>> types = new ArrayList<>();
         for (String s : KEPT) {
@@ -155,7 +185,7 @@ public final class RogueSummon {
                 if (!level.getBlockState(b).getCollisionShape(level, b).isEmpty() && level.getBlockState(b.above()).getCollisionShape(level, b.above()).isEmpty()
                         && level.getBlockState(b.above(2)).getCollisionShape(level, b.above(2)).isEmpty()) ground = b;
             }
-            if (ground == null || !wild(level, p, ground.above())) continue;
+            if (ground == null || !wild(level, p, ground.above(), sanctum)) continue;
             if (!(types.get(level.random.nextInt(types.size())).create(level) instanceof Mob m)) return false;
             double top = ground.getY() + 1;
             m.moveTo(ground.getX() + 0.5, top - m.getBbHeight() - 0.4, ground.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - ground.getZ(), p.getX() - ground.getX())) - 90), 0);

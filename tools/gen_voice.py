@@ -464,7 +464,6 @@ BARKS = {
         'c_start1': ('A candle relit. Someone is feeling brave.', 'h_scorn'),
         'c_start2': ('You kindle what I put out. Noted.', 'h_scorn'),
         'c_start3': ('Light it, then. I will write down how long it lasts.', 'menace'),
-        'c_start6': ('Ignis is listening. Do be quiet.', 'grave'),
         'c_mid1': ('How long can you hold a flame?', 'h_scorn'),
         'c_mid2': ('Keep count. I am.', 'menace'),
         'c_mid4': ('Four candles, no more. Remember that.', 'grave'),
