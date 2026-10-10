@@ -279,7 +279,7 @@ public final class Wisp extends PathfinderMob {
     /** Where it hovers for {@code p}: ahead and to the right, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
         Vec3 right = Vec3.directionFromRotation(0, p.getYRot() + 90), ahead = Vec3.directionFromRotation(0, p.getYRot());
-        return p.position().add(right.scale(1.15)).add(ahead.scale(2.6)).add(0, p.getEyeHeight() - 0.2 + bob, 0);
+        return p.position().add(right.scale(1.2)).add(ahead.scale(3.3)).add(0, p.getEyeHeight() - 0.6 + bob, 0);
     }
 
     // ---------------------------------------------------------------- the bubble (client reads these)
@@ -551,7 +551,7 @@ public final class Wisp extends PathfinderMob {
     }
 
     private void follow(ServerLevel sl, Player p) {
-        Vec3 goal = spot(p, Math.sin(tickCount * 0.09) * 0.14 + Math.sin(tickCount * 0.23) * 0.04);
+        Vec3 goal = spot(p, Math.sin(tickCount * 0.09) * 0.05 + Math.sin(tickCount * 0.23) * 0.015);
         if (tickCount <= pop()) {
             // the light gathers where it will stand; it keeps to its player's side while they move
             setPos(position().add(goal.subtract(position()).scale(0.4)));

@@ -218,6 +218,7 @@ public final class WispMind {
         Wisp w = Wisps.attend(p);
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
+        if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
         List<String> out = answer(level, p, w, parse, m, text);
         m.chats++;
         m.last = in;

@@ -215,6 +215,7 @@ Players talk to each other in chat; the Wisp must not butt in. It stays quiet un
   never "Not sure what you mean" for words that were not to it (and they are not written to the unknown-phrase log).
 * **A tie is not a guess** (`WispTalk#parse`): two unrelated readings within 0.15 of each other become UNKNOWN with the leading one as the guess, so it asks "Did you mean...?" when addressed and says nothing otherwise.
 * **Calmer overhearing:** the keyword quips are 45 s apart (was 15) and half as likely, the "say wisp first" nag is gone, and a question asked of nobody ("what time is it?") is only answered when the player is the only one in that dimension.
+* **Greeting + request = the request** ("hey wisp come" was a HELLO/COME tie, so it asked "did you mean hello?"); called while glowing inside the player (hidden), it comes out to answer. It now hovers further (3.3 ahead, 0.6 below eye level), bobs less, and bubbles wrap at 150 px. Test: `-Pautoshot=wispcall`.
 * Tests: `--address tools/wisp_addressing_cases.txt` (42 of 42), `--cases tools/wisp_cases.txt` (169 of 169), `--check` (0 failures).
 
 ---

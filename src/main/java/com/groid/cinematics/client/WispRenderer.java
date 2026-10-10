@@ -90,7 +90,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         float in = Math.min(1F, age / 6F), out = Math.max(0F, Math.min(1F, (life - age) / 8F)), a = in * out;
         if (a <= 0.03F) return false;
         Font font = mc.font;
-        List<FormattedCharSequence> lines = font.split(Component.literal(said), 112);
+        List<FormattedCharSequence> lines = font.split(Component.literal(said), 150);
         int width = 0;
         for (FormattedCharSequence l : lines) width = Math.max(width, font.width(l));
         float pad = 5F, lh = 10F, bw = width + pad * 2, bh = lines.size() * lh + pad * 2 - 2F;

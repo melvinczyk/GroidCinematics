@@ -424,7 +424,12 @@ public final class WispTalk {
             second = e.getValue();
             runner = e.getKey();
         }
-        if (runner != null && second >= 1.6 && top - second < 0.15 && !kin(best, runner)) return new Parse(Intent.UNKNOWN, "", top, best);
+        if (runner != null && second >= 1.6 && top - second < 0.15 && (best == Intent.HELLO || runner == Intent.HELLO) && !(best == Intent.HELLO && runner == Intent.HELLO)) {
+            if (best == Intent.HELLO) {                                  // "hey wisp come": a greeting and a request in one breath is the request
+                best = runner;
+                top = second;
+            }
+        } else if (runner != null && second >= 1.6 && top - second < 0.15 && !kin(best, runner)) return new Parse(Intent.UNKNOWN, "", top, best);
         // "don't shut up", "not now"-style turn-rounds: a request with a negator just before it means the opposite one
         Intent flip = NEG_FLIP.get(best);
         if (flip != null && at.containsKey(best)) {
