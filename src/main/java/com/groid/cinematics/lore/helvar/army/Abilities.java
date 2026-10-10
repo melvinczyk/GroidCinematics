@@ -113,6 +113,9 @@ public final class Abilities {
 
     // ------------------------------------------------------------------ their deaths
 
+    /** Not his host, but the Nether's undead are his all the same: what killing one warms a player toward a Soul Rider. */
+    private static final java.util.Map<String, Integer> KINDRED = java.util.Map.of("minecraft:wither_skeleton", 1, "netherexp:banshee", 2, "mutantmore:mutant_wither_skeleton", 4);
+
     /** Is this one of Helvar's: his host, his camps, a body of his own, an echo raised from a scroll? */
     public static boolean helvars(LivingEntity e) {
         CompoundTag t = e.getPersistentData();
@@ -126,6 +129,10 @@ public final class Abilities {
         if (!(dead.level() instanceof ServerLevel level)) return;
         // a villager cut down by his host does not stay dead: it stands up a Soul Zombie, and marches with them
         if (dead instanceof AbstractVillager v && e.getSource().getEntity() instanceof Mob killer && helvars(killer)) raiseVictim(level, v, killer);
+        if (dead instanceof Mob k && e.getSource().getEntity() instanceof ServerPlayer hunter && !helvars(k)) {
+            int warm = KINDRED.getOrDefault(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(k.getType())), 0);          // the Nether's own dead are his too
+            if (warm > 0) SoulRiders.heat(hunter, warm);
+        }
         if (!(dead instanceof Mob m) || !helvars(m) || m instanceof HostEntities.Ephemeral) return;
         CompoundTag t = m.getPersistentData();
         // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)

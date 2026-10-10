@@ -45,7 +45,7 @@ public final class CineConfig {
         ROGUE_CHANCE = b.comment("Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).")
                 .defineInRange("helvarRogueChance", 0.0004, 0.0, 1.0);
         HOST_CHANCE = b.comment("Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.")
-                .defineInRange("helvarHostChance", 0.0003, 0.0, 1.0);
+                .defineInRange("helvarHostChance", 0.0005, 0.0, 1.0);
         RIDER_CHANCE = b.comment("Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).")
                 .defineInRange("helvarRiderChance", 0.004, 0.0, 1.0);
         CAMP_CLAIMS = b.comment("Helvar has claimed ground out in the world: exploring far from spawn, you find his camps (a planted Standard, banners, a garrison) without a host having to plant them. Off: camps only come from hosts.")

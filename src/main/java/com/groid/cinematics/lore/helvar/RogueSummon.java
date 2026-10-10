@@ -93,16 +93,24 @@ public final class RogueSummon {
             if (!(p.level() instanceof ServerLevel level) || p.isSpectator() || p.gameMode.getGameModeForPlayer() == GameType.CREATIVE) continue;
             if (level.getDifficulty() == Difficulty.PEACEFUL) continue;
             boolean nether = level.dimension() == Level.NETHER;
-            // entering a Sanctum (Jaden's Nether Expansion) is an answer of its own: he sends one the moment you walk in (the cooldown still holds)
-            boolean in = nether && inSanctum(level, p.blockPosition()), entered = in && !p.getPersistentData().getBoolean("GroidInSanctum");
-            p.getPersistentData().putBoolean("GroidInSanctum", in);
+            // a Sanctum (Jaden's Nether Expansion) is his ground: an envoy is likelier there, even to someone with no scroll, but still rare
+            boolean in = nether && inSanctum(level, p.blockPosition());
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
             if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext")) continue;
             // a scroll in the hand is read aloud, and he hears: four times as likely as one merely carried
-            double chance = (holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1);
-            if (!entered && (chance <= 0 || level.random.nextDouble() >= chance)) continue;
-            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
+            double chance = Math.max(holdsScroll(p) ? 4 : carriesScrolls(p) ? 1 : 0, in ? 1 : 0) * base * (nether ? NETHER_CHANCE : 1) * (in ? SANCTUM_CHANCE : 1);
+            if (chance <= 0 || level.random.nextDouble() >= chance || hunted(level, p)) continue;
+            if (summon(level, p, in)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (in ? OVERWORLD_COOLDOWN : nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
         }
+    }
+
+    /** In a Sanctum the chance is only this much higher (and the next one is 30 minutes off). */
+    private static final double SANCTUM_CHANCE = 1.5;
+
+    /** Is one of his envoys already after this player? Never a second. */
+    private static boolean hunted(ServerLevel level, ServerPlayer p) {
+        return !level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(128), m -> m.isAlive() && m.getPersistentData().getBoolean(TAG)
+                && p.getStringUUID().equals(m.getPersistentData().getString(Elite.QUARRY))).isEmpty();
     }
 
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> SANCTUM =
