@@ -73,6 +73,7 @@ public final class Wisp extends PathfinderMob {
     private boolean selfStarted;                  // it began gathering on its own: skips what the player dropped, and is quiet about it
     private int taskTicks, insideTicks;
     private double diveSpeed = 0.35;
+    private int spokeAt = -9999;                  // tickCount of its last line (server)
     private int byeIn = -1;                       // ticks until it goes, once its farewell is up (server)
     private Runnable onExit;
     private float fade = 1F, fadeO = 1F;          // client: how much of it shows (it vanishes into its player)
@@ -321,6 +322,11 @@ public final class Wisp extends PathfinderMob {
         else if (lines.size() < 5) lines.addLast(text);
         bye = false;
         byeIn = -1;
+    }
+
+    /** Has it said something in the last {@code ticks}, or is a line still up? (So a short "thanks" or "shut up" can be for it.) */
+    public boolean spokeWithin(int ticks) {
+        return say > 0 || tickCount - spokeAt < ticks;
     }
 
     public boolean idleQuiet() {
@@ -615,6 +621,7 @@ public final class Wisp extends PathfinderMob {
 
     /** Puts a line in the bubble over its head (every player nearby sees it). */
     private void speak(String text) {
+        spokeAt = tickCount;
         entityData.set(SAY, text);
         entityData.set(SAY_N, entityData.get(SAY_N) + 1);
         say = duration(text);

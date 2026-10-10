@@ -205,6 +205,18 @@ No model, nothing leaves the server: the same cue matcher (`wisp/WispTalk`), mad
 * **It learns from play.** What the Wisp did not understand goes (words only, once each, up to 4,000 lines) to `config/groidcinematics_wisp_unknown.log` (`wispLogUnknown`). Read it, copy the good
   lines into the lexicon under the intent they meant, run `--check` and `--cases`.
 
+### 7n. Who is the Wisp being spoken to? (Oct 2026, `claude/wisp-addressing`, 0.29.1)
+
+Players talk to each other in chat; the Wisp must not butt in. It stays quiet unless the message is for it:
+* **Addressed, not mentioned** (`WispTalk#addressed`): its name must be how you would call someone: first or last in the message (with filler: "hey wisp", "grab that wisp pls"), or followed by a comma
+  ("ok so wisp, ..."). "My wisp is cute", "the wisp keeps following me", "why does wisp...", "wisps are cool" only mention it: they never give it an order.
+* **No name, no command.** While it is listening (25 s after you last spoke to it) a message without its name counts only as an answer to what it just asked ("the second one", "yes" to "did you mean...?"),
+  a "stop" while it is busy or inside you, or a short "thanks" / "shut up" / "lol" within 10 s of its last line (`WispMind#followUp`). Anything else, "bro how did you get that" included, gets no reply at all:
+  never "Not sure what you mean" for words that were not to it (and they are not written to the unknown-phrase log).
+* **A tie is not a guess** (`WispTalk#parse`): two unrelated readings within 0.15 of each other become UNKNOWN with the leading one as the guess, so it asks "Did you mean...?" when addressed and says nothing otherwise.
+* **Calmer overhearing:** the keyword quips are 45 s apart (was 15) and half as likely, the "say wisp first" nag is gone, and a question asked of nobody ("what time is it?") is only answered when the player is the only one in that dimension.
+* Tests: `--address tools/wisp_addressing_cases.txt` (42 of 42), `--cases tools/wisp_cases.txt` (169 of 169), `--check` (0 failures).
+
 ---
 
 ## 7. Helvar's host (the army) — `lore/helvar/army/`

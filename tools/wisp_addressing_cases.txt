@@ -1,0 +1,43 @@
+# Is the message spoken TO the Wisp? YES<tab>message, or NO<tab>message. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --address tools/wisp_addressing_cases.txt
+YES	wisp
+YES	wisp grab that
+YES	wisp, grab that
+YES	hey wisp
+YES	yo wisp can you heal me
+YES	ok so wisp, what time is it
+YES	can you grab that wisp
+YES	grab that for me wisp pls
+YES	thanks wisp
+YES	thanks wisp lol
+YES	good wisp
+YES	bruh wisp where am i
+YES	hey bro wisp come back
+YES	Wisp: stop
+YES	WISP!!!
+YES	ayo wisp
+YES	sorry wisp my bad
+YES	wisp is there a creeper near me
+YES	wisp is that a zombie
+NO	my wisp is so cute
+NO	the wisp is following me again
+NO	did you see the wisp
+NO	why does wisp keep following me
+NO	wisp keeps talking lol
+NO	wisp is annoying af
+NO	that wisp is useful tho
+NO	i love this wisp thing
+NO	have you seen his wisp
+NO	i named my wisp steve
+NO	where is the wisp
+NO	bro how did you get that
+NO	nice one steve
+NO	can you grab that for me
+NO	who has the diamonds
+NO	what time is it
+NO	lol that creeper almost got me
+NO	go get the sword
+NO	bro stop
+NO	wisps are cool
+NO	look at the wisp go
+NO	its wisp's turn
+NO	the wisp thing is op

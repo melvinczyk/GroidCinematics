@@ -903,17 +903,17 @@ public final class Wisps {
         if (!CineConfig.WISP.get() || !(p.level() instanceof ServerLevel level)) return;
         String msg = e.getRawText();
         Wisp w = existing(level, p);
-        boolean named = WispTalk.named(msg);
-        if (!named && w != null && w.inside()) {                            // inside them, it hears "stop" without its name
+        boolean named = WispTalk.addressed(msg);                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
+        if (!named && w == null) return;                                    // nothing out to hear it
+        if (!named && w.inside()) {                                         // inside them, it hears "stop" without its name
             if (WispTalk.parse(msg).intent() == WispTalk.Intent.STOP) p.getServer().execute(() -> WispMind.hear(p, msg, false));
             return;
         }
-        if (!named && w != null && !w.listening()) {                        // not to it, but it is out and has ears
+        if (!named && !w.listening()) {                                     // not to it, but it is out and has ears
             p.getServer().execute(() -> WispMind.overhear(p, msg));
             return;
         }
-        if (!named && w == null) return;
-        p.getServer().execute(() -> WispMind.hear(p, msg, named));
+        p.getServer().execute(() -> WispMind.hear(p, msg, named));          // to it; or, if not named, a follow-up it may take only if it fits (see WispMind#followUp)
     }
 
     @SubscribeEvent

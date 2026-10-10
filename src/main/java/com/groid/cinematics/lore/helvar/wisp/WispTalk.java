@@ -306,7 +306,58 @@ public final class WispTalk {
         return bang >= 2 || (letters >= 4 && up >= letters * 0.8);
     }
 
-    /** Was the Wisp named (so a message in chat is meant for it)? */
+    private static final java.util.Set<String> NAMES = java.util.Set.of("wisp", "wips", "whisp", "wisb", "wizp");
+    /** What may stand before its name when it is being spoken to ("hey wisp", "ok so wisp"). */
+    private static final java.util.Set<String> LEAD = new java.util.HashSet<>(java.util.Arrays.asList("hey", "hi", "yo", "ayo", "oi", "oy", "hello", "hiya", "heya", "sup", "ok", "okay", "aight", "so", "um", "uh", "well", "and", "but", "please",
+            "pls", "plz", "bro", "bruh", "dude", "man", "thanks", "thank", "ty", "thx", "sorry", "lol", "hmm", "wait", "no", "yes", "yeah", "nah", "yep", "ey", "eyo", "heyo", "bet", "fr", "omg", "oh", "ah", "hold", "on", "hang", "little", "dear",
+            "good", "bad", "dumb", "stupid", "great", "nice", "sweet", "again", "also", "then", "now", "just", "ayy", "ayyo", "yoo", "yooo", "heyy", "heyyy", "hii", "hiii", "excuse", "me", "psst", "hey there", "there", "alright", "right"));
+    /** What may follow its name at the end of a sentence ("grab that wisp pls"). */
+    private static final java.util.Set<String> TRAIL = new java.util.HashSet<>(java.util.Arrays.asList("please", "pls", "plz", "now", "rn", "bro", "bruh", "dude", "man", "lol", "lmao", "thanks", "thx", "ty", "fr", "ok", "okay", "again", "quick",
+            "quickly", "asap", "pal", "buddy", "mate", "friend", "yo"));
+    /** Words before a name that make it a thing being talked about ("the wisp", "my wisp"), not someone being spoken to. */
+    private static final java.util.Set<String> THING = new java.util.HashSet<>(java.util.Arrays.asList("the", "my", "this", "that", "a", "an", "your", "his", "her", "their", "our", "another", "some", "one", "every", "each", "no", "these", "those",
+            "of", "with", "about", "from", "for", "to", "at", "by", "like", "than", "is", "was"));
+    /** How a request starts ("can you grab that wisp", "grab that wisp"): after one of these, "that wisp" at the end is someone being asked, not something being looked at. */
+    private static final java.util.Set<String> ASKS = new java.util.HashSet<>(java.util.Arrays.asList("can", "could", "would", "will", "please", "pls", "plz", "grab", "get", "bring", "fetch", "pick", "come", "go", "give", "help", "heal", "cure", "tell",
+            "show", "take", "make", "stop", "leave", "stay", "hold", "mark", "ping", "remember", "forget", "light", "save", "catch", "carry", "collect", "gather", "follow"));
+    /** What after a name, with no comma, says someone is talking about it ("wisp is so cute", "wisp keeps following me"). */
+    private static final java.util.Set<String> ABOUT = new java.util.HashSet<>(java.util.Arrays.asList("is", "was", "has", "had", "keeps", "kept", "looks", "seems", "always", "never", "just", "did", "does", "isnt", "wasnt", "might", "will", "would",
+            "doesnt", "didnt", "hasnt", "kinda", "actually", "literally", "really", "totally"));
+
+    /**
+     * Is the Wisp being spoken to (its name is how you would call someone: "wisp, grab that", "hey wisp", "grab that wisp pls"), rather than only mentioned
+     * ("my wisp is so cute", "did you see the wisp?", "why does wisp keep following me")? A message that only mentions it is chatter between players.
+     */
+    public static boolean addressed(String text) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[a-z0-9']+").matcher(text.toLowerCase(Locale.ROOT).replace('’', '\''));
+        List<String> w = new ArrayList<>();
+        List<Integer> end = new ArrayList<>();
+        while (m.find()) {
+            w.add(m.group());
+            end.add(m.end());
+        }
+        String lower = text.toLowerCase(Locale.ROOT);
+        for (int i = 0; i < w.size(); i++) {
+            if (!NAMES.contains(w.get(i))) continue;
+            String before = i > 0 ? w.get(i - 1) : "";
+            boolean last = true;
+            for (int j = i + 1; j < w.size() && last; j++) last = TRAIL.contains(w.get(j));
+            boolean askedThat = (before.equals("that") || before.equals("this")) && last && ASKS.contains(w.get(0));        // "grab that wisp": that is the thing, wisp is who is asked
+            if (THING.contains(before) && !askedThat) continue;                              // "the wisp", "my wisp": a thing, not a someone
+            boolean comma = end.get(i) < lower.length() && ",:!;".indexOf(lower.charAt(end.get(i))) >= 0;          // "wisp, ..." / "ok so wisp, ..."
+            boolean lead = true;
+            for (int j = 0; j < i && lead; j++) lead = LEAD.contains(w.get(j));
+            boolean trail = true;
+            for (int j = i + 1; j < w.size() && trail; j++) trail = TRAIL.contains(w.get(j));
+            String after = i + 1 < w.size() ? w.get(i + 1) : "";
+            boolean isQuestion = after.equals("is") && i + 2 < w.size() && java.util.Set.of("there", "that", "it", "this").contains(w.get(i + 2));      // "wisp is there a creeper"
+            if (!comma && ABOUT.contains(after) && !isQuestion) continue;                    // "wisp is..." / "wisp keeps...": about it
+            if (comma || lead || trail || askedThat) return true;
+        }
+        return false;
+    }
+
+    /** Was the Wisp named at all (even as a thing talked about)? */
     public static boolean named(String text) {
         for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisp") || w.equals("wisps") || w.equals("wips") || w.equals("whisp")) return true;
         return false;
@@ -366,6 +417,14 @@ public final class WispTalk {
             best = e.getKey();
         }
         if (top < 1.0) return new Parse(Intent.UNKNOWN, "", top, nearly(t));
+        // two readings about as strong as each other and not of a kind: it cannot tell what was meant, so it does not pretend to (the caller may ask, or stay quiet)
+        Intent runner = null;
+        double second = 0;
+        for (var e : score.entrySet()) if (e.getKey() != best && e.getValue() > second) {
+            second = e.getValue();
+            runner = e.getKey();
+        }
+        if (runner != null && second >= 1.6 && top - second < 0.15 && !kin(best, runner)) return new Parse(Intent.UNKNOWN, "", top, best);
         // "don't shut up", "not now"-style turn-rounds: a request with a negator just before it means the opposite one
         Intent flip = NEG_FLIP.get(best);
         if (flip != null && at.containsKey(best)) {
@@ -404,6 +463,14 @@ public final class WispTalk {
         }
         return longest;
     }
+
+    /** Readings that come to the same thing, so a tie between them is no confusion. */
+    private static boolean kin(Intent a, Intent b) {
+        return KIN.contains(a.name() + "/" + b.name()) || KIN.contains(b.name() + "/" + a.name());
+    }
+
+    private static final java.util.Set<String> KIN = new java.util.HashSet<>(java.util.Arrays.asList("GO_AWAY/GOODBYE", "GO_AWAY/SILENCE", "SILENCE/NEVER", "YES/ACK", "THANKS/ACK", "HELLO/HOWRU", "YES/THANKS", "STOP/PAUSE", "CHATTY/STAY",
+            "ALERT/GIFT", "HELP/WHO", "WHO/CHAT", "THREATS/MOBCHECK", "GRAVE/HOME", "WHEREAMI/HOME", "TIME/WEATHER", "STATS/ALERT", "LAUGH/JOKE", "FETCH/GIFT", "WAYPOINT_GO/HOME", "LOCATE/HOME"));
 
     private static String slot(List<String> t, Map<String, String> table) {
         String found = "";
@@ -480,6 +547,25 @@ public final class WispTalk {
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("--count")) {
             System.out.println(CUES.size() + " cue phrases, " + GIFTS.size() + " gift, " + TOPICS.size() + " topic, " + STRUCTURES.size() + " place, " + CHATS.size() + " chat, " + TALLIES.size() + " tally phrases");
+            return;
+        }
+        if (args.length == 2 && args[0].equals("--address")) {
+            int n = 0, wrong = 0;
+            try {
+                for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                    if (line.isBlank() || line.startsWith("#") || !line.contains("\t")) continue;
+                    String[] f = line.split("\t", 2);
+                    boolean want = f[0].equals("YES"), got = addressed(f[1]);
+                    n++;
+                    if (want != got) {
+                        wrong++;
+                        System.out.println("WANTED " + f[0] + "  GOT " + (got ? "YES" : "NO") + "  <- '" + f[1] + "'");
+                    }
+                }
+            } catch (java.io.IOException e) {
+                System.out.println(e);
+            }
+            System.out.println((n - wrong) + " of " + n + " messages told apart (to the Wisp, or only about it / not about it)");
             return;
         }
         if (args.length == 2 && args[0].equals("--cases")) {
