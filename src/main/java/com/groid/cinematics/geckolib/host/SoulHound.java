@@ -42,6 +42,10 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
     private int biteAt = -1, pounceAt = -1, nextBite, nextPounce = 30, nextHowl = 200;
     private Vec3 pounceDir = Vec3.ZERO;
     private boolean airborne;
+    /** Blocks per second it is actually covering (both sides): the gait is played at this pace so its feet do not skate. */
+    private double pace;
+    private boolean galloping;
+    private static final double TROT_PACE = 4.2, GALLOP_PACE = 13.5;
 
     public SoulHound(EntityType<? extends Monster> type, Level level) {
         super(type, level, "soul_hound");
@@ -57,6 +61,16 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
     @Override
     protected String[] moves() {
         return new String[]{"attack", "pounce", "howl"};
+    }
+
+    @Override
+    protected boolean running() {
+        return galloping;
+    }
+
+    @Override
+    protected double moveAnimSpeed() {
+        return Math.min(2.2, Math.max(0.5, pace / (galloping ? GALLOP_PACE : TROT_PACE)));
     }
 
     @Override
@@ -76,6 +90,8 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
     @Override
     public void tick() {
         super.tick();
+        pace += (Math.hypot(getX() - xo, getZ() - zo) * 20 - pace) * 0.3;
+        if (galloping ? pace < 7 : pace > 9) galloping = !galloping;
         if (level().isClientSide() || isDeadOrDying() || !(level() instanceof ServerLevel l)) return;
         long now = l.getGameTime();
         var tag = getPersistentData();

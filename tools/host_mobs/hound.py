@@ -7,7 +7,7 @@ mane, and a thin bone tail. Front is -Z, one block = 16 px. Every face is painte
 
 Writes (into src/main/resources/assets/groidcinematics):
   geo/entity/host/soul_hound.geo.json
-  animations/entity/host/soul_hound.animation.json   idle, walk, attack, pounce, howl, death
+  animations/entity/host/soul_hound.animation.json   idle, walk, run, attack, pounce, howl, death
   textures/entity/host/soul_hound.png  and  soul_hound_glowmask.png   (the glow mask is drawn full-bright by AutoGlowingGeoLayer)
 
     python3.11 tools/host_mobs/hound.py
@@ -366,89 +366,217 @@ def anim_idle():
     }}
 
 
-def gait(p, off, amp):
-    return amp * math.sin((p + off) * math.tau)
+# Conventions (file values, as in anims_rider.py): -X swings a hanging foot forward / raises a bone's front; +X swings it back / drops the
+# front. The legs are solved by two-bone IK in the model's side plane so planted feet stay planted whatever the body does; `th` below is
+# the physical angle (positive = foot forward) and the file value is its negative.
+
+def _rot(v, th):
+    c, s = math.cos(th), math.sin(th)
+    return (c * v[0] - s * v[1], s * v[0] + c * v[1])
 
 
-def knee(p, off, amp):
-    return -amp * max(0.0, math.sin((p + off + 0.25) * math.tau))
+def _wrap(a):
+    return (a + math.pi) % math.tau - math.pi
+
+
+def _ang(v):
+    return math.atan2(v[1], v[0])
+
+
+def _leg(leg):
+    hip, knee, ankle = (tuple(BONES['%s_%s' % (leg, n)]['pivot'][1:]) for n in ('up', 'low', 'paw'))
+    u0 = (knee[0] - hip[0], knee[1] - hip[1])
+    l0 = (ankle[0] - knee[0], ankle[1] - knee[1])
+    return hip, ankle, u0, l0
+
+
+BODY_PIVOT = (28.0, 0.0)
+SMOOTH = lambda x: x * x * (3 - 2 * x)
+
+
+def _solve(leg, target, dy, thb, paw_th=0.0):
+    """File rotations [up, low, paw] (degrees) that put `leg`'s ankle at `target` (y, z) with the body lifted `dy` and pitched `thb` radians."""
+    hip, ankle, u0, l0 = _leg(leg)
+    h = _rot((hip[0] - BODY_PIVOT[0], hip[1] - BODY_PIVOT[1]), thb)
+    H = (h[0] + BODY_PIVOT[0] + dy, h[1] + BODY_PIVOT[1])
+    d = (target[0] - H[0], target[1] - H[1])
+    a, b = math.hypot(*u0), math.hypot(*l0)
+    D = min(max(math.hypot(*d), abs(a - b) + 0.01), a + b - 0.01)
+    A = math.acos((a * a + D * D - b * b) / (2 * a * D))
+    want = u0[0] * l0[1] - u0[1] * l0[0]
+    for sg in (1, -1):
+        u = (a * math.cos(_ang(d) + sg * A), a * math.sin(_ang(d) + sg * A))
+        e = (D * d[0] / max(math.hypot(*d), 1e-6) - u[0], D * d[1] / max(math.hypot(*d), 1e-6) - u[1])
+        if (u[0] * e[1] - u[1] * e[0]) * want > 0:
+            break
+    psi1 = _wrap(_ang(u) - _ang(u0))
+    psi2 = _wrap(_ang(e) - _ang(l0))
+    return [-math.degrees(_wrap(psi1 - thb)), -math.degrees(_wrap(psi2 - psi1)), -math.degrees(_wrap(paw_th - psi2))]
+
+
+def _rest_target(leg):
+    return _leg(leg)[1]
+
+
+def _planted(leg, dy, thb, shift=0.0):
+    t = _rest_target(leg)
+    return _solve(leg, (t[0], t[1] + shift), dy, thb)
+
+
+def _legs_planted(frames):
+    """frames: [(t, dy, thb_deg)] -> the four legs, feet fixed on their rest spots."""
+    out = {}
+    for leg in ('fl', 'fr', 'hl', 'hr'):
+        poses = [(t, _planted(leg, dy, math.radians(th))) for t, dy, th in frames]
+        for i, nm in enumerate(('up', 'low', 'paw')):
+            out['%s_%s' % (leg, nm)] = {'rotation': kf([(t, [r(p[i]), 0, 0]) for t, p in poses])}
+    return out
+
+
+def r(x):
+    return round(x, 3)
+
+
+def _gait(L, n, phases, duty, stride, lift, crouch, body, toe=14.0):
+    """A cycle: each leg's ankle follows a flat stance (sliding back at the body's pace) and a lifted swing; `body(p)` -> (dy, pitch deg)."""
+    cols = {}
+    for leg, off in phases.items():
+        hip, ankle, _, _ = _leg(leg)
+        zc = ankle[1]
+        frames = {k: [] for k in ('up', 'low', 'paw')}
+        for i in range(n + 1):
+            p = i / n
+            q = (p - off) % 1.0
+            dy, pitch = body(p)
+            if q < duty:
+                f = q / duty
+                z = zc - stride / 2 + stride * f
+                y, pth = ankle[0], 0.0
+            else:
+                f = (q - duty) / (1 - duty)
+                z = zc + stride / 2 - stride * SMOOTH(f)
+                y = ankle[0] + lift * math.sin(math.pi * f) ** 0.8
+                pth = -math.radians(toe) * math.sin(math.pi * f)
+            rots = _solve(leg, (y, z), dy - crouch, math.radians(pitch), pth)
+            for k, v in zip(('up', 'low', 'paw'), rots):
+                frames[k].append((round(L * i / n, 4), [r(v), 0, 0]))
+        for k in frames:
+            cols['%s_%s' % (leg, k)] = {'rotation': kf(frames[k])}
+    return cols
 
 
 def anim_walk():
-    L = 0.55
-    n = 12
-    legs = {'fl': 0.0, 'hr': 0.0, 'fr': 0.5, 'hl': 0.5}
-    bones = {}
-    for k, off in legs.items():
-        up = 'f%s_up' % k[1] if k[0] == 'f' else 'h%s_up' % k[1]
-        low = up.replace('_up', '_low')
-        paw = up.replace('_up', '_paw')
-        a = 36 if k[0] == 'f' else 34
-        bones[up] = {'rotation': cyc(L, n, lambda p, off=off, a=a: [gait(p, off, a), 0, 0])}
-        bones[low] = {'rotation': cyc(L, n, lambda p, off=off: [knee(p, off, 55) if True else 0, 0, 0])}
-        bones[paw] = {'rotation': cyc(L, n, lambda p, off=off: [-gait(p, off, 12) * 0.5 + 6, 0, 0])}
-    bones['body'] = {'position': cyc(L, n, lambda p: [0, 0.8 * abs(math.sin(p * math.tau)) - 0.2, 0]),
-                     'rotation': cyc(L, n, lambda p: [4 * math.sin(p * math.tau * 2), 2 * math.sin(p * math.tau), 0])}
-    bones['neck'] = {'rotation': cyc(L, n, lambda p: [-6 + 3 * math.sin(p * math.tau * 2 + 1), 0, 0])}
-    bones['head'] = {'rotation': cyc(L, n, lambda p: [-4, 0, 0])}
-    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [10 + 6 * math.sin(p * math.tau * 2), 0, 0])}
-    bones['tail'] = {'rotation': cyc(L, n, lambda p: [10, 8 * math.sin(p * math.tau), 0])}
-    bones['tail2'] = {'rotation': cyc(L, n, lambda p: [4, 12 * math.sin(p * math.tau - 0.8), 0])}
-    bones['tail3'] = {'rotation': cyc(L, n, lambda p: [0, 16 * math.sin(p * math.tau - 1.6), 0])}
+    """A stalking trot (diagonal pairs), low and hunched; tuned for ~4 blocks/s (the server scales the playback to the hound's pace)."""
+    L, n = 0.6, 24
+    bodyf = lambda p: (0.8 * math.cos(4 * math.pi * (p - 0.3)), 1.6 * math.sin(4 * math.pi * (p - 0.3)))
+    bones = _gait(L, n, {'fl': 0.0, 'hr': 0.0, 'fr': 0.5, 'hl': 0.5}, 0.6, 24.0, 5.0, 3.5, bodyf)
+    cr = 3.5
+    bones['body'] = {'position': cyc(L, n, lambda p: [0, r(bodyf(p)[0] - cr), 0]),
+                     'rotation': cyc(L, n, lambda p: [r(-bodyf(p)[1]), r(2.5 * math.sin(p * math.tau)), r(1.2 * math.sin(p * math.tau))])}
+    bones['neck'] = {'rotation': cyc(L, n, lambda p: [r(7 + 2.5 * math.sin(p * math.tau * 2 + 1.2)), r(3 * math.sin(p * math.tau)), 0])}
+    bones['head'] = {'rotation': cyc(L, n, lambda p: [r(2 + 2 * math.sin(p * math.tau * 2 + 2)), r(-3 * math.sin(p * math.tau)), 0])}
+    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(9 + 4 * math.sin(p * math.tau * 2)), 0, 0])}
+    bones['mane'] = {'rotation': cyc(L, n, lambda p: [r(3 * math.sin(p * math.tau * 2 - 0.6)), r(2 * math.sin(p * math.tau - 0.5)), 0])}
+    bones['tail'] = {'rotation': cyc(L, n, lambda p: [8, r(9 * math.sin(p * math.tau - 0.3)), 0])}
+    bones['tail2'] = {'rotation': cyc(L, n, lambda p: [4, r(13 * math.sin(p * math.tau - 1.1)), 0])}
+    bones['tail3'] = {'rotation': cyc(L, n, lambda p: [0, r(17 * math.sin(p * math.tau - 1.9)), 0])}
     return {'loop': True, 'animation_length': L, 'bones': bones}
 
 
+def anim_run():
+    """A full gallop: the hind pair drives, a gathered flight, the forefeet reach and land, an extended flight; the spine rocks with it.
+    Tuned for ~13 blocks/s (the server scales the playback)."""
+    L, n = 0.4, 32
+    bodyf = lambda p: (3.2 * math.cos(2 * math.tau * (p - 0.43)) * 0.5 + 1.6 * math.cos(math.tau * (p - 0.9)), 7 * math.cos(math.tau * (p - 0.15)))
+    bones = _gait(L, n, {'hl': 0.0, 'hr': 0.07, 'fr': 0.46, 'fl': 0.53}, 0.3, 26.0, 8.0, 5.0, bodyf, toe=20.0)
+    cr = 5.0
+    bones['body'] = {'position': cyc(L, n, lambda p: [0, r(bodyf(p)[0] - cr), 0]),
+                     'rotation': cyc(L, n, lambda p: [r(-bodyf(p)[1]), r(1.5 * math.sin(p * math.tau * 2)), 0])}
+    bones['neck'] = {'rotation': cyc(L, n, lambda p: [r(12 - 6 * math.cos(math.tau * (p - 0.15))), r(2 * math.sin(p * math.tau * 2)), 0])}
+    bones['head'] = {'rotation': cyc(L, n, lambda p: [r(4 + 3 * math.cos(math.tau * (p - 0.4))), 0, 0])}
+    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(22 + 10 * math.sin(p * math.tau + 0.6)), 0, 0])}
+    bones['mane'] = {'rotation': cyc(L, n, lambda p: [r(6 * math.sin(p * math.tau - 1.0)), 0, 0])}
+    bones['tail'] = {'rotation': cyc(L, n, lambda p: [r(-6 + 4 * math.sin(p * math.tau - 0.5)), r(5 * math.sin(p * math.tau * 2)), 0])}
+    bones['tail2'] = {'rotation': cyc(L, n, lambda p: [r(-4 + 5 * math.sin(p * math.tau - 1.2)), r(7 * math.sin(p * math.tau * 2 - 0.8)), 0])}
+    bones['tail3'] = {'rotation': cyc(L, n, lambda p: [r(-2 + 6 * math.sin(p * math.tau - 1.9)), r(9 * math.sin(p * math.tau * 2 - 1.6)), 0])}
+    return {'loop': True, 'animation_length': 0.4, 'bones': bones}
+
+
 def anim_attack():
-    return {'animation_length': 0.55, 'bones': {
-        'body': {'position': kf([(0, [0, 0, 0]), (0.12, [0, -0.5, 2.5]), (0.2, [0, 0, -3.5]), (0.35, [0, 0, -1]), (0.55, [0, 0, 0])]),
-                 'rotation': kf([(0, [0, 0, 0]), (0.12, [-6, 0, 0]), (0.2, [10, 0, 0]), (0.55, [0, 0, 0])])},
-        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.12, [-18, 0, 0]), (0.2, [26, 0, 0]), (0.35, [10, 0, 0]), (0.55, [0, 0, 0])])},
-        'head': {'rotation': kf([(0, [0, 0, 0]), (0.12, [-14, 0, 0]), (0.2, [14, 0, 0]), (0.55, [0, 0, 0])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.12, [42, 0, 0]), (0.2, [48, 0, 0]), (0.26, [0, 0, 0]), (0.55, [0, 0, 0])])},
-        'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-40, 0, 0]), (0.55, [0, 0, 0])])},
-        'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-40, 0, 0]), (0.55, [0, 0, 0])])},
+    """The bite lands at 0.30s (SoulHound.BITE_WIND): rear back with the jaw wide, lunge, the jaw snaps shut on the mark."""
+    L = 0.6
+    return {'animation_length': L, 'bones': {
+        'body': {'position': kf([(0, [0, 0, 0]), (0.14, [0, -0.5, 2.5]), (0.27, [0, 0, -4]), (0.4, [0, 0, -1]), (L, [0, 0, 0])]),
+                 'rotation': kf([(0, [0, 0, 0]), (0.14, [-6, 0, 0]), (0.27, [10, 0, 0]), (L, [0, 0, 0])])},
+        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-18, 0, 0]), (0.27, [26, 0, 0]), (0.4, [10, 0, 0]), (L, [0, 0, 0])])},
+        'head': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-14, 0, 0]), (0.27, [14, 0, 0]), (L, [0, 0, 0])])},
+        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.14, [42, 0, 0]), (0.27, [50, 0, 0]), (0.32, [0, 0, 0]), (L, [0, 0, 0])])},
+        'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.27, [-40, 0, 0]), (L, [0, 0, 0])])},
+        'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.27, [-40, 0, 0]), (L, [0, 0, 0])])},
+        'fl_low': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
+        'fr_low': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
+        'fl_paw': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
+        'fr_paw': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
     }}
 
 
 def anim_pounce():
-    L = 0.8
-    return {'animation_length': L, 'bones': {
-        'body': {'position': kf([(0, [0, 0, 0]), (0.14, [0, -1.5, 1.5]), (0.3, [0, 3, -4]), (0.6, [0, 1, -2]), (0.8, [0, 0, 0])]),
-                 'rotation': kf([(0, [0, 0, 0]), (0.14, [10, 0, 0]), (0.3, [-12, 0, 0]), (0.6, [6, 0, 0]), (0.8, [0, 0, 0])])},
-        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.14, [10, 0, 0]), (0.3, [-18, 0, 0]), (0.8, [0, 0, 0])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.3, [40, 0, 0]), (0.6, [30, 0, 0]), (0.8, [0, 0, 0])])},
-        'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-20, 0, 0]), (0.3, [66, 0, 0]), (0.6, [30, 0, 0]), (0.8, [0, 0, 0])])},
-        'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-20, 0, 0]), (0.3, [66, 0, 0]), (0.6, [30, 0, 0]), (0.8, [0, 0, 0])])},
-        'hl_up': {'rotation': kf([(0, [0, 0, 0]), (0.14, [30, 0, 0]), (0.3, [-56, 0, 0]), (0.6, [-20, 0, 0]), (0.8, [0, 0, 0])])},
-        'hr_up': {'rotation': kf([(0, [0, 0, 0]), (0.14, [30, 0, 0]), (0.3, [-56, 0, 0]), (0.6, [-20, 0, 0]), (0.8, [0, 0, 0])])},
-        'tail': {'rotation': kf([(0, [0, 0, 0]), (0.3, [-25, 0, 0]), (0.8, [0, 0, 0])])},
-    }}
+    """Coil on the haunches (0.4s: SoulHound.POUNCE_WIND), spring at 0.4s, stretch in the air, forefeet reach, land and absorb."""
+    L = 1.3
+    coil = _legs_planted([(0.0, 0, 0), (0.22, -4.5, -9), (0.38, -6.5, -12)])
+    bones = {k: v for k, v in coil.items()}
+    air = {'fl': (-62, -8, 4), 'fr': (-56, -10, 4), 'hl': (46, 14, -14), 'hr': (40, 18, -14)}
+    land = _legs_planted([(0.88, 0, 0), (1.0, -5, 8), (1.14, -2, 3), (L, 0, 0)])
+    for leg in ('fl', 'fr', 'hl', 'hr'):
+        u, lo, pw = air[leg]
+        for k, v in zip(('up', 'low', 'paw'), (u, lo, pw)):
+            name = '%s_%s' % (leg, k)
+            frames = [(t, d['rotation'][t]) for d in [coil[name]] for t in d['rotation']]
+            frames = [(float(t), v2) for t, v2 in frames if float(t) <= 0.38]
+            frames += [(0.5, [v, 0, 0]), (0.74, [v * (1.25 if leg[0] == 'f' else 0.8) if k == 'up' else v, 0, 0])]
+            frames += [(float(t), v2) for t, v2 in [(t, land[name]['rotation'][t]) for t in land[name]['rotation']] if float(t) >= 0.88]
+            bones[name] = {'rotation': kf(frames)}
+    bones['body'] = {
+        'position': kf([(0, [0, 0, 0]), (0.22, [0, -4.5, 1]), (0.38, [0, -6.5, 2]), (0.5, [0, 2, -4]), (0.74, [0, 1, -2]), (0.88, [0, 0, 0]),
+                        (1.0, [0, -5, 0]), (1.14, [0, -2, 0]), (L, [0, 0, 0])]),
+        'rotation': kf([(0, [0, 0, 0]), (0.22, [9, 0, 0]), (0.38, [12, 0, 0]), (0.5, [-14, 0, 0]), (0.74, [4, 0, 0]), (0.88, [14, 0, 0]),
+                        (1.0, [8, 0, 0]), (1.14, [2, 0, 0]), (L, [0, 0, 0])])}
+    bones['neck'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [14, 0, 0]), (0.5, [-14, 0, 0]), (0.74, [-4, 0, 0]), (0.9, [10, 0, 0]), (1.14, [6, 0, 0]), (L, [0, 0, 0])])}
+    bones['head'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [8, 0, 0]), (0.5, [-8, 0, 0]), (0.9, [6, 0, 0]), (L, [0, 0, 0])])}
+    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.3, [20, 0, 0]), (0.5, [46, 0, 0]), (0.9, [50, 0, 0]), (1.0, [4, 0, 0]), (L, [0, 0, 0])])}
+    bones['tail'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [14, 0, 0]), (0.5, [-8, 0, 0]), (0.9, [-14, 0, 0]), (1.1, [8, 0, 0]), (L, [0, 0, 0])])}
+    bones['tail2'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [-6, 0, 0]), (0.9, [-10, 0, 0]), (L, [0, 0, 0])])}
+    return {'animation_length': L, 'bones': bones}
 
 
 def anim_howl():
+    """Rises onto the haunches' stance, the head thrown back (the forefeet stay planted), a long howl, then settles."""
     L = 2.0
-    return {'animation_length': L, 'bones': {
-        'body': {'rotation': kf([(0, [0, 0, 0]), (0.4, [-14, 0, 0]), (1.6, [-14, 0, 0]), (2.0, [0, 0, 0])]),
-                 'position': kf([(0, [0, 0, 0]), (0.4, [0, 1.2, 1.5]), (1.6, [0, 1.2, 1.5]), (2.0, [0, 0, 0])])},
-        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.4, [-34, 0, 0]), (1.6, [-36, 0, 0]), (2.0, [0, 0, 0])])},
-        'head': {'rotation': kf([(0, [0, 0, 0]), (0.4, [-36, 0, 0]), (1.6, [-38, 0, 0]), (2.0, [0, 0, 0])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.5, [44, 0, 0]), (1.0, [34, 0, 0]), (1.4, [46, 0, 0]), (2.0, [0, 0, 0])])},
-        'tail': {'rotation': kf([(0, [0, 0, 0]), (0.4, [-30, 0, 0]), (1.6, [-30, 0, 0]), (2.0, [0, 0, 0])])},
-    }}
+    keys = [(0, 0, 0), (0.2, 0.7, -7), (0.4, 1.4, -14), (1.6, 1.4, -14), (1.8, 0.7, -7), (L, 0, 0)]
+    bones = _legs_planted(keys)
+    bones['body'] = {'rotation': kf([(t, [-th, 0, 0]) for t, dy, th in keys]), 'position': kf([(t, [0, dy, 0]) for t, dy, th in keys])}
+    bones['neck'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-34, 0, 0]), (1.6, [-36, 0, 0]), (L, [0, 0, 0])])}
+    bones['head'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-36, 0, 0]), (1.6, [-38, 0, 0]), (L, [0, 0, 0])])}
+    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [44, 0, 0]), (1.0, [34, 0, 0]), (1.4, [46, 0, 0]), (L, [0, 0, 0])])}
+    bones['mane'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [-5, 0, 0]), (1.0, [4, 0, 0]), (1.5, [-4, 0, 0]), (L, [0, 0, 0])])}
+    bones['tail'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-30, 0, 0]), (1.6, [-30, 0, 0]), (L, [0, 0, 0])])}
+    return {'animation_length': L, 'bones': bones}
 
 
 def anim_death():
+    """Staggers, drops, and rolls onto its flank: the body ends lying on the ground (its centre ~7px up), the legs stiffening."""
     L = 0.8
     return {'animation_length': L, 'bones': {
-        'body': {'position': kf([(0, [0, 0, 0]), (0.3, [0, -3, 0]), (0.8, [0, -9, 0])]),
-                 'rotation': kf([(0, [0, 0, 0]), (0.3, [0, 0, 24]), (0.8, [0, 0, 84])])},
-        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.5, [20, 0, -10]), (0.8, [30, 0, -16])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.3, [50, 0, 0]), (0.8, [34, 0, 0])])},
-        'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.8, [50, 0, 20])])},
-        'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.8, [40, 0, 40])])},
-        'hl_up': {'rotation': kf([(0, [0, 0, 0]), (0.8, [-40, 0, 20])])},
-        'hr_up': {'rotation': kf([(0, [0, 0, 0]), (0.8, [-30, 0, 40])])},
-        'tail': {'rotation': kf([(0, [0, 0, 0]), (0.8, [20, 20, 0])])},
+        'body': {'position': kf([(0, [0, 0, 0]), (0.2, [0, -2, 0]), (0.5, [0, -12, 0]), (L, [0, -20.5, 0])]),
+                 'rotation': kf([(0, [0, 0, 0]), (0.2, [4, 0, 10]), (0.5, [-4, 0, 50]), (L, [0, 0, 88])])},
+        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-12, 0, 0]), (0.5, [12, 0, -10]), (L, [26, 0, -16])])},
+        'head': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-10, 0, 0]), (L, [10, 0, 0])])},
+        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.2, [50, 0, 0]), (L, [34, 0, 0])])},
+        'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-30, 0, 0]), (L, [-24, 0, 10])])},
+        'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-20, 0, 0]), (L, [-18, 0, 14])])},
+        'hl_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [20, 0, 0]), (L, [34, 0, 10])])},
+        'hr_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [14, 0, 0]), (L, [28, 0, 14])])},
+        'tail': {'rotation': kf([(0, [0, 0, 0]), (0.5, [-10, 10, 0]), (L, [-18, 20, 0])])},
     }}
 
 
@@ -480,7 +608,7 @@ def main():
                         'visible_bounds_width': 5, 'visible_bounds_height': 4, 'visible_bounds_offset': [0, 1.2, 0]},
         'bones': geo_bones}]}
     anims = {'format_version': '1.8.0', 'animations': {
-        'animation.soul_hound.idle': anim_idle(), 'animation.soul_hound.walk': anim_walk(), 'animation.soul_hound.attack': anim_attack(),
+        'animation.soul_hound.idle': anim_idle(), 'animation.soul_hound.walk': anim_walk(), 'animation.soul_hound.run': anim_run(), 'animation.soul_hound.attack': anim_attack(),
         'animation.soul_hound.pounce': anim_pounce(), 'animation.soul_hound.howl': anim_howl(), 'animation.soul_hound.death': anim_death()}}
     for rel, data in (('geo/entity/host/soul_hound.geo.json', geo), ('animations/entity/host/soul_hound.animation.json', anims)):
         p = os.path.join(ROOT, rel)

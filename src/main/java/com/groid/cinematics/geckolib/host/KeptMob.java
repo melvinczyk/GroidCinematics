@@ -60,7 +60,7 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
     private static final EntityDataAccessor<Integer> RISING = SynchedEntityData.defineId(KeptMob.class, EntityDataSerializers.INT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     protected final String ident;
-    private final RawAnimation idle, walk, rise, death;
+    private final RawAnimation idle, walk, run, rise, death;
     /** Server: no new move before this tick. */
     protected int busyUntil;
 
@@ -69,6 +69,7 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
         this.ident = ident;
         idle = loop(ident, "idle");
         walk = loop(ident, walkName());
+        run = loop(ident, "run");
         rise = RawAnimation.begin().thenPlay("animation." + ident + ".rise");
         death = RawAnimation.begin().thenPlayAndHold("animation." + ident + ".death");
         xpReward = 12;
@@ -84,6 +85,16 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
 
     protected String walkName() {
         return "walk";
+    }
+
+    /** Playback speed of the walk/run loop (1 = as authored); a mob whose gait is tuned to a pace overrides this to keep its feet planted. */
+    protected double moveAnimSpeed() {
+        return 1;
+    }
+
+    /** True while the mob's "run" loop (a body that has one) replaces its walk. */
+    protected boolean running() {
+        return false;
     }
 
     public static AttributeSupplier.Builder kept(double hp, double armor, double damage, double speed) {
@@ -247,7 +258,9 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
             if (isRising()) return s.setAndContinue(rise);
             RawAnimation hold = holdLoop();
             if (hold != null) return s.setAndContinue(hold);
-            return s.setAndContinue(s.isMoving() ? walk : idle);
+            boolean moving = s.isMoving();
+            s.getController().setAnimationSpeed(moving ? moveAnimSpeed() : 1);
+            return s.setAndContinue(moving ? (running() ? run : walk) : idle);
         }));
         var act = new AnimationController<>(this, "act", 3, s -> PlayState.STOP);
         for (String m : moves()) act.triggerableAnim(m, once(ident, m));
