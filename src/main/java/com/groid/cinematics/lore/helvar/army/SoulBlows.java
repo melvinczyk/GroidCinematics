@@ -29,7 +29,7 @@ public final class SoulBlows {
         return m;
     }
 
-    /** Fraction of the victim's maximum health one of this mob's blows takes (default 5%). */
+    /** Fraction of the victim's maximum health one of this mob's blows takes (default: the {@code hostDrain} config, 2%). */
     public static final String DRINK = "GroidDrink";
     private static final String LAST = "GroidDrunkAt";
 
@@ -74,7 +74,7 @@ public final class SoulBlows {
         if (level.getGameTime() < knight.getPersistentData().getLong(NEXT)) return;          // cooling down: an ordinary blow
         e.setCanceled(true);
         LivingEntity v = e.getEntity();
-        float f = knight.getPersistentData().contains(DRINK) ? knight.getPersistentData().getFloat(DRINK) : 0.05F;
+        float f = knight.getPersistentData().contains(DRINK) ? knight.getPersistentData().getFloat(DRINK) : com.groid.cinematics.CineConfig.HOST_DRAIN.get().floatValue();
         float took = drink(knight, v, f, false);
         if (took > 0) {
             knight.getPersistentData().putLong(NEXT, level.getGameTime() + COOLDOWN);

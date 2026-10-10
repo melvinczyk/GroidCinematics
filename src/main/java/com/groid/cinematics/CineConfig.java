@@ -16,7 +16,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED;
-    public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN,
+    public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN,
             SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN;
@@ -69,6 +69,8 @@ public final class CineConfig {
         ENVOY_KNOCKBACK_RESIST = b.comment("Extra knockback resistance (1 = immune).").defineInRange("envoyKnockbackResistance", 0.7, 0.0, 1.0);
         ENVOY_DRAIN = b.comment("The fraction of a player's maximum health one soul-drink of an envoy takes (its blows, its grasp's tentacle every half second, its nova). 0.01 = 1%.")
                 .defineInRange("envoyDrain", 0.01, 0.01, 1.0);
+        HOST_DRAIN = b.comment("The fraction of a player's maximum health one soul-drink of the rest of his host takes (the Charred Knights' blows and draw, the Mutant Soul Knight's blows, the Mutant Soul Skeleton's bolts and cage, every half second at most). 0.02 = 2%.")
+                .defineInRange("hostDrain", 0.02, 0.01, 1.0);
         ENVOY_COOLDOWN_OVERWORLD = b.comment("Minutes before another envoy may rise for the same player in the Overworld.").defineInRange("envoyCooldownOverworldMinutes", 30, 1, 1440);
         ENVOY_COOLDOWN_NETHER = b.comment("Minutes before another envoy may rise for the same player in the Nether.").defineInRange("envoyCooldownNetherMinutes", 15, 1, 1440);
         SANCTUM_CHANCE = b.comment("In a Sanctum (Jaden's Nether Expansion) an envoy's chance is this many times the Nether's, even for a player with no scroll.")
