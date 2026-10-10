@@ -131,6 +131,11 @@ final class LoreShots {
             cmd("kill @e[type=groidcinematics:wisp]");
             AutoShot.wait(30);
         }
+        say("wisp");                                                    // the mouth while it talks (comes and goes), then at rest (always there)
+        AutoShot.wait(30);
+        for (int i = 0; i < 6; i++) { AutoShot.wait(2); shot("wispcall_talk" + i + ".png", null, 0); }
+        AutoShot.wait(260);
+        shot("wispcall_rest.png", null, 0);
     }
 
     private static void say(String msg) {

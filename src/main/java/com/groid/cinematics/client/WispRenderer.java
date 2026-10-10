@@ -172,7 +172,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             PartDefinition wisp = mesh.getRoot().addOrReplaceChild("wisp", CubeListBuilder.create(), PartPose.offset(0F, 24F, 0F));
             PartDefinition body = wisp.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -4.5F, -4F, 8F, 9F, 8F), PartPose.offset(0F, -7.5F, 0F));
             body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 17).addBox(-4F, 0F, -4F, 8F, 3F, 8F), PartPose.offset(0F, 4.5F, 0F));
-            body.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 29).addBox(-1.5F, -1F, -0.5F, 3F, 2F, 1F), PartPose.offset(0F, 2.2F, -4.05F));        // a small dark mouth, only there while it talks
+            body.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 28).addBox(-1F, 1.5F, -4.02F, 2F, 3F, 1F), PartPose.ZERO);        // the glowing mouth: its own part, so it can come and go
             return LayerDefinition.create(mesh, 32, 32);
         }
 
@@ -182,8 +182,9 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
             tail.yRot = age * 0.18F;
             tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
-            // talking: the mouth shows and vanishes, never quite in time with itself
-            mouth.visible = !w.said().isEmpty() && Math.sin(age * 0.85F + Math.sin(age * 0.31F) * 1.6F) > -0.15;
+            // talking: the glowing mouth goes (it is the body's own colour then) and comes back, in little bursts with a breath between
+            boolean open = Math.sin(age * 1.1F) > -0.2 && Math.sin(age * 0.37F) > -0.6;
+            mouth.visible = w.said().isEmpty() || open;
         }
 
         @Override
