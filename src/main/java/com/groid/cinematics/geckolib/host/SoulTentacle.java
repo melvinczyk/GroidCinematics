@@ -138,7 +138,7 @@ public class SoulTentacle extends KeptMob implements HostEntities.Ephemeral {
             v.setPos(v.getX() + pull.x, v.getY(), v.getZ() + pull.z);
         }
         if ((tickCount - gripAt) % 10 == 5) {
-            float take = com.groid.cinematics.lore.helvar.army.SoulBlows.drink(c, v, Math.max(0.05F, drain), true);
+            float take = com.groid.cinematics.lore.helvar.army.SoulBlows.drink(c, v, Math.max(0.01F, drain), true);
             if (take > 0) {
                 c.heal(take * 1.5F);
                 sound(SoundEvents.SOUL_ESCAPE, 1.4F, 0.5F + random.nextFloat() * 0.3F);
