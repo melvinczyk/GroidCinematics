@@ -62,10 +62,11 @@ def fur_strips(b, xs, y_top, z, lens, w=1.3, d=1.7, mat='fur'):
 
 
 def limb(bone_name, x, w, d, pivot, length, ang, mat='bone', knob=None, knob_mat='bone_dark'):
-    """A bone hanging from `pivot` (y, z) and turned `ang` degrees about it (positive swings the foot forward), a knuckle at the joint.
+    """A bone hanging from `pivot` (y, z) and turned `ang` degrees about it (positive swings the foot forward: the file value is -ang, as
+    in the animations, where +X drops a bone's front / swings a hanging foot back), a knuckle at the joint.
     Returns the far end (y, z): where the next joint is."""
     py, pz = pivot
-    cube(bone_name, [x - w / 2, py - length, pz - d / 2], [w, length, d], mat, [ang, 0, 0], [x, py, pz])
+    cube(bone_name, [x - w / 2, py - length, pz - d / 2], [w, length, d], mat, [-ang, 0, 0], [x, py, pz])
     if knob:
         cube(bone_name, [x - knob / 2, py - knob / 2, pz - knob / 2], [knob, knob, knob], knob_mat)
     a = math.radians(ang)
@@ -92,21 +93,22 @@ def build():
         cube('body', [-1.6, y - 1.3, z], [3.2, 2.6, 2.5], 'bone')
         cube('body', [-0.5, y + 1.2, z + 0.5], [1.0, 3.4 - 0.2 * i, 1.0], 'bone')
     # ---- the cage, bare behind the mane: nine pairs of long curved ribs, the dark of the chest between them with the soul in it
+    bone('cage', 'body', [0, 27.0, -2.0])                                                           # its own bone: the cage breathes
     for i in range(9):
         z = -8.6 + 2.15 * i
         top = 32.6 - 0.4 * (z + 13) / 2.8
         hw = 5.4 - 0.17 * i
         for sx in (1, -1):
             o = mx(sx)
-            cube('body', [o(1.4, hw - 1.7), top - 1.3, z], [hw - 1.7, 1.3, 1.4], 'bone')
-            cube('body', [o(hw - 1.5, 1.5), top - 6.0, z], [1.5, 4.8, 1.4], 'bone')
+            cube('cage', [o(1.4, hw - 1.7), top - 1.3, z], [hw - 1.7, 1.3, 1.4], 'bone')
+            cube('cage', [o(hw - 1.5, 1.5), top - 6.0, z], [1.5, 4.8, 1.4], 'bone')
             if i < 8:
-                cube('body', [o(hw - 2.4, 1.7), top - 9.4, z], [1.7, 3.5, 1.4], 'bone')
+                cube('cage', [o(hw - 2.4, 1.7), top - 9.4, z], [1.7, 3.5, 1.4], 'bone')
             if i < 6:
-                cube('body', [o(hw - 4.2, 2.1), top - 10.4, z], [2.1, 1.2, 1.4], 'bone')
-    cube('body', [-3.7, 21.4, -9.4], [7.4, 9.6, 19.0], 'cavity')
-    cube('body', [-1.6, 21.0, -8.6], [3.2, 0.8, 15.0], 'soul')
-    cube('body', [-1.0, 20.2, -10.0], [2.0, 1.2, 18.0], 'bone')                                     # the breastbone
+                cube('cage', [o(hw - 4.2, 2.1), top - 10.4, z], [2.1, 1.2, 1.4], 'bone')
+    cube('cage', [-3.7, 21.4, -9.4], [7.4, 9.6, 19.0], 'cavity')
+    cube('cage', [-1.6, 21.0, -8.6], [3.2, 0.8, 15.0], 'soul')
+    cube('cage', [-1.0, 20.2, -10.0], [2.0, 1.2, 18.0], 'bone')                                     # the breastbone
     for sx in (1, -1):
         o = mx(sx)
         cube('body', [o(3.6, 1.3), 26.0, -14.0], [1.3, 7.4, 6.0], 'bone', [0, 0, sx * -8], [sx * 4, 33, -11])       # shoulder blades
@@ -128,15 +130,17 @@ def build():
         for sx in (1, -1):
             o = mx(sx)
             cube('body', [o(2.2 + (k % 2) * 0.9, 1.1), 30.2 - k * 0.4, z], [1.1, 3.6 + (k % 3) * 1.4, 1.6], 'fur_dark')
+    for n, z0 in (('crest1', -23.0), ('crest2', -15.0), ('crest3', -9.0)):                       # the crest ripples, front to back
+        bone(n, 'mane', [0, 35.0, z0])
     for i, (z, h, tilt) in enumerate(((-23.0, 7.0, -18), (-21.0, 7.6, -22), (-19.0, 7.2, -24), (-17.0, 6.6, -26), (-15.0, 6.0, -28), (-13.0, 5.4, -30),
                                       (-11.0, 4.8, -30), (-9.0, 4.2, -32), (-7.0, 3.6, -32), (-5.0, 3.0, -34))):
         by = 35.4 - 0.2 * i
-        cube('mane', [-0.7, by - 0.6, z], [1.4, h, 1.5], 'fur_dark', [tilt, 0, 0], [0, by, z])
-    # bones stand out of it: a long bone, a rib, a shin
-    long_bone('mane', 5.6, 32.5, -22.0, 12.0, 1.5, [0, 0, -72])
-    long_bone('mane', -3.5, 33.5, -15.0, 11.0, 1.4, [-24, 0, 38])
-    long_bone('mane', 6.6, 26.4, -16.0, 9.0, 1.3, [0, 0, -118])
-    long_bone('mane', -6.4, 28.0, -19.5, 10.0, 1.4, [-70, 0, 24])
+        cube('crest1' if i < 4 else 'crest2' if i < 7 else 'crest3', [-0.7, by - 0.6, z], [1.4, h, 1.5], 'fur_dark', [tilt, 0, 0], [0, by, z])
+    # bones stand out of it, each on its own bone so it can rattle: a long bone, a rib, a shin
+    for n, args in (('shard1', (5.6, 32.5, -22.0, 12.0, 1.5, [0, 0, -72])), ('shard2', (-3.5, 33.5, -15.0, 11.0, 1.4, [-24, 0, 38])),
+                    ('shard3', (6.6, 26.4, -16.0, 9.0, 1.3, [0, 0, -118])), ('shard4', (-6.4, 28.0, -19.5, 10.0, 1.4, [-70, 0, 24]))):
+        bone(n, 'mane', list(args[:3]))
+        long_bone(n, *args)
     # ---- the neck, bare bone inside the mane
     bone('neck', 'body', [0, 31.0, -12.0])
     for i in range(3):
@@ -164,7 +168,7 @@ def build():
         o = mx(sx)
         cube('head', [o(1.2, 1.8), 14.2 + Y, -41.8], [1.8, 5.4, 1.8], 'teeth')                      # and the long fangs at the front
     bone('jaw', 'head', [0, 21.0 + Y, -31.0])
-    J = [-24, 0, 0]
+    J = [16, 0, 0]                                                                                  # hangs open (+X drops the chin); the animations add to it
     JP = [0, 21.0 + Y, -31.0]
     for sx in (1, -1):
         o = mx(sx)
@@ -352,6 +356,19 @@ def cyc(length, n, fn):
     return kf([(round(length * i / n, 4), fn(i / n)) for i in range(n + 1)])
 
 
+def _life(L, n, breath=1, ripple=1, rattle=1, a=1.0, b=1.0):
+    """The things that move on their own: the cage breathes (`breath` cycles over the loop), the crest ripples back along the spine
+    (`ripple`), the stray bones rattle in the mane (`rattle`); `a` scales the bones and crest, `b` the breath. Every wave starts at 0."""
+    t = math.tau
+    out = {'cage': {'scale': cyc(L, n, lambda p: [r(1 + 0.02 * b * math.sin(p * t * breath)), r(1 + 0.04 * b * math.sin(p * t * breath)), r(1 + 0.02 * b * math.sin(p * t * breath))])}}
+    for i, nm in enumerate(('crest1', 'crest2', 'crest3')):
+        out[nm] = {'rotation': cyc(L, n, lambda p, i=i: [r(a * (7 + 2 * i) * math.sin(p * t * ripple - i * 0.9)), 0, r(a * 2 * math.sin(p * t * ripple - i * 0.9 + 1))])}
+    for i, nm in enumerate(('shard1', 'shard2', 'shard3', 'shard4')):
+        out[nm] = {'rotation': cyc(L, n, lambda p, i=i: [r(a * 6 * math.sin(p * t * rattle * (1 + i % 2) + i)), r(a * 5 * math.sin(p * t * rattle * 2 + i * 1.7)),
+                                                      r(a * 9 * math.sin(p * t * rattle * (2 - i % 2) + i * 0.8))])}
+    return out
+
+
 def anim_idle():
     L = 2.4
     s = lambda p, a, ph=0.0: a * math.sin((p + ph) * math.tau)
@@ -363,6 +380,8 @@ def anim_idle():
         'tail': {'rotation': cyc(L, 8, lambda p: [0, s(p, 12), 0])},
         'tail2': {'rotation': cyc(L, 8, lambda p: [0, s(p, 16, 0.2), 0])},
         'tail3': {'rotation': cyc(L, 8, lambda p: [0, s(p, 20, 0.4), 0])},
+        'mane': {'rotation': cyc(L, 8, lambda p: [s(p, 2, 0.3), s(p, 1.5, 0.1), s(p, 1)])},
+        **_life(L, 8, 1, 1, 1, 0.5, 1.0),
     }}
 
 
@@ -475,11 +494,12 @@ def anim_walk():
                      'rotation': cyc(L, n, lambda p: [r(-bodyf(p)[1]), r(2.5 * math.sin(p * math.tau)), r(1.2 * math.sin(p * math.tau))])}
     bones['neck'] = {'rotation': cyc(L, n, lambda p: [r(7 + 2.5 * math.sin(p * math.tau * 2 + 1.2)), r(3 * math.sin(p * math.tau)), 0])}
     bones['head'] = {'rotation': cyc(L, n, lambda p: [r(2 + 2 * math.sin(p * math.tau * 2 + 2)), r(-3 * math.sin(p * math.tau)), 0])}
-    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(9 + 4 * math.sin(p * math.tau * 2)), 0, 0])}
+    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(2 + 5 * math.sin(p * math.tau * 2)), 0, 0])}
     bones['mane'] = {'rotation': cyc(L, n, lambda p: [r(3 * math.sin(p * math.tau * 2 - 0.6)), r(2 * math.sin(p * math.tau - 0.5)), 0])}
     bones['tail'] = {'rotation': cyc(L, n, lambda p: [8, r(9 * math.sin(p * math.tau - 0.3)), 0])}
     bones['tail2'] = {'rotation': cyc(L, n, lambda p: [4, r(13 * math.sin(p * math.tau - 1.1)), 0])}
     bones['tail3'] = {'rotation': cyc(L, n, lambda p: [0, r(17 * math.sin(p * math.tau - 1.9)), 0])}
+    bones.update(_life(L, n, 2, 2, 2, 1.0, 1.0))
     return {'loop': True, 'animation_length': L, 'bones': bones}
 
 
@@ -492,13 +512,14 @@ def anim_run():
     cr = 5.0
     bones['body'] = {'position': cyc(L, n, lambda p: [0, r(bodyf(p)[0] - cr), 0]),
                      'rotation': cyc(L, n, lambda p: [r(-bodyf(p)[1]), r(1.5 * math.sin(p * math.tau * 2)), 0])}
-    bones['neck'] = {'rotation': cyc(L, n, lambda p: [r(12 - 6 * math.cos(math.tau * (p - 0.15))), r(2 * math.sin(p * math.tau * 2)), 0])}
-    bones['head'] = {'rotation': cyc(L, n, lambda p: [r(4 + 3 * math.cos(math.tau * (p - 0.4))), 0, 0])}
-    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(22 + 10 * math.sin(p * math.tau + 0.6)), 0, 0])}
+    bones['neck'] = {'rotation': cyc(L, n, lambda p: [r(4 - 3 * math.cos(math.tau * (p - 0.15))), r(2 * math.sin(p * math.tau * 2)), 0])}
+    bones['head'] = {'rotation': cyc(L, n, lambda p: [r(1 + 2 * math.cos(math.tau * (p - 0.4))), 0, 0])}
+    bones['jaw'] = {'rotation': cyc(L, n, lambda p: [r(6 + 7 * math.sin(p * math.tau + 0.6)), 0, 0])}
     bones['mane'] = {'rotation': cyc(L, n, lambda p: [r(6 * math.sin(p * math.tau - 1.0)), 0, 0])}
     bones['tail'] = {'rotation': cyc(L, n, lambda p: [r(-6 + 4 * math.sin(p * math.tau - 0.5)), r(5 * math.sin(p * math.tau * 2)), 0])}
     bones['tail2'] = {'rotation': cyc(L, n, lambda p: [r(-4 + 5 * math.sin(p * math.tau - 1.2)), r(7 * math.sin(p * math.tau * 2 - 0.8)), 0])}
     bones['tail3'] = {'rotation': cyc(L, n, lambda p: [r(-2 + 6 * math.sin(p * math.tau - 1.9)), r(9 * math.sin(p * math.tau * 2 - 1.6)), 0])}
+    bones.update(_life(L, n, 2, 2, 2, 1.8, 1.6))
     return {'loop': True, 'animation_length': 0.4, 'bones': bones}
 
 
@@ -508,15 +529,16 @@ def anim_attack():
     return {'animation_length': L, 'bones': {
         'body': {'position': kf([(0, [0, 0, 0]), (0.14, [0, -0.5, 2.5]), (0.27, [0, 0, -4]), (0.4, [0, 0, -1]), (L, [0, 0, 0])]),
                  'rotation': kf([(0, [0, 0, 0]), (0.14, [-6, 0, 0]), (0.27, [10, 0, 0]), (L, [0, 0, 0])])},
-        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-18, 0, 0]), (0.27, [26, 0, 0]), (0.4, [10, 0, 0]), (L, [0, 0, 0])])},
-        'head': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-14, 0, 0]), (0.27, [14, 0, 0]), (L, [0, 0, 0])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.14, [42, 0, 0]), (0.27, [50, 0, 0]), (0.32, [0, 0, 0]), (L, [0, 0, 0])])},
+        'neck': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-18, 0, 0]), (0.27, [14, 0, 0]), (0.4, [6, 0, 0]), (L, [0, 0, 0])])},
+        'head': {'rotation': kf([(0, [0, 0, 0]), (0.14, [-14, 0, 0]), (0.27, [6, 0, 0]), (L, [0, 0, 0])])},
+        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.14, [30, 0, 0]), (0.27, [38, 0, 0]), (0.32, [-14, 0, 0]), (0.45, [4, 0, 0]), (L, [0, 0, 0])])},
         'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.27, [-40, 0, 0]), (L, [0, 0, 0])])},
         'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.27, [-40, 0, 0]), (L, [0, 0, 0])])},
         'fl_low': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
         'fr_low': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
         'fl_paw': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
         'fr_paw': {'rotation': kf([(0, [0, 0, 0]), (L, [0, 0, 0])])},
+        **_life(L, 8, 1, 1, 3, 2.0, 1.5),
     }}
 
 
@@ -541,11 +563,12 @@ def anim_pounce():
                         (1.0, [0, -5, 0]), (1.14, [0, -2, 0]), (L, [0, 0, 0])]),
         'rotation': kf([(0, [0, 0, 0]), (0.22, [9, 0, 0]), (0.38, [12, 0, 0]), (0.5, [-14, 0, 0]), (0.74, [4, 0, 0]), (0.88, [14, 0, 0]),
                         (1.0, [8, 0, 0]), (1.14, [2, 0, 0]), (L, [0, 0, 0])])}
-    bones['neck'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [14, 0, 0]), (0.5, [-14, 0, 0]), (0.74, [-4, 0, 0]), (0.9, [10, 0, 0]), (1.14, [6, 0, 0]), (L, [0, 0, 0])])}
-    bones['head'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [8, 0, 0]), (0.5, [-8, 0, 0]), (0.9, [6, 0, 0]), (L, [0, 0, 0])])}
-    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.3, [20, 0, 0]), (0.5, [46, 0, 0]), (0.9, [50, 0, 0]), (1.0, [4, 0, 0]), (L, [0, 0, 0])])}
+    bones['neck'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [5, 0, 0]), (0.5, [-14, 0, 0]), (0.74, [-4, 0, 0]), (0.9, [4, 0, 0]), (1.14, [2, 0, 0]), (L, [0, 0, 0])])}
+    bones['head'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [3, 0, 0]), (0.5, [-8, 0, 0]), (0.9, [3, 0, 0]), (L, [0, 0, 0])])}
+    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.3, [14, 0, 0]), (0.5, [34, 0, 0]), (0.9, [38, 0, 0]), (1.0, [-10, 0, 0]), (1.1, [2, 0, 0]), (L, [0, 0, 0])])}
     bones['tail'] = {'rotation': kf([(0, [0, 0, 0]), (0.38, [14, 0, 0]), (0.5, [-8, 0, 0]), (0.9, [-14, 0, 0]), (1.1, [8, 0, 0]), (L, [0, 0, 0])])}
     bones['tail2'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [-6, 0, 0]), (0.9, [-10, 0, 0]), (L, [0, 0, 0])])}
+    bones.update(_life(L, 13, 1, 1, 3, 2.2, 1.5))
     return {'animation_length': L, 'bones': bones}
 
 
@@ -557,9 +580,10 @@ def anim_howl():
     bones['body'] = {'rotation': kf([(t, [-th, 0, 0]) for t, dy, th in keys]), 'position': kf([(t, [0, dy, 0]) for t, dy, th in keys])}
     bones['neck'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-34, 0, 0]), (1.6, [-36, 0, 0]), (L, [0, 0, 0])])}
     bones['head'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-36, 0, 0]), (1.6, [-38, 0, 0]), (L, [0, 0, 0])])}
-    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [44, 0, 0]), (1.0, [34, 0, 0]), (1.4, [46, 0, 0]), (L, [0, 0, 0])])}
+    bones['jaw'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [30, 0, 0]), (1.0, [22, 0, 0]), (1.4, [32, 0, 0]), (L, [0, 0, 0])])}
     bones['mane'] = {'rotation': kf([(0, [0, 0, 0]), (0.5, [-5, 0, 0]), (1.0, [4, 0, 0]), (1.5, [-4, 0, 0]), (L, [0, 0, 0])])}
     bones['tail'] = {'rotation': kf([(0, [0, 0, 0]), (0.4, [-30, 0, 0]), (1.6, [-30, 0, 0]), (L, [0, 0, 0])])}
+    bones.update(_life(L, 20, 2, 2, 5, 1.2, 2.2))
     return {'animation_length': L, 'bones': bones}
 
 
@@ -571,7 +595,7 @@ def anim_death():
                  'rotation': kf([(0, [0, 0, 0]), (0.2, [4, 0, 10]), (0.5, [-4, 0, 50]), (L, [0, 0, 88])])},
         'neck': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-12, 0, 0]), (0.5, [12, 0, -10]), (L, [26, 0, -16])])},
         'head': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-10, 0, 0]), (L, [10, 0, 0])])},
-        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.2, [50, 0, 0]), (L, [34, 0, 0])])},
+        'jaw': {'rotation': kf([(0, [0, 0, 0]), (0.2, [34, 0, 0]), (L, [22, 0, 0])])},
         'fl_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-30, 0, 0]), (L, [-24, 0, 10])])},
         'fr_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [-20, 0, 0]), (L, [-18, 0, 14])])},
         'hl_up': {'rotation': kf([(0, [0, 0, 0]), (0.2, [20, 0, 0]), (L, [34, 0, 10])])},
