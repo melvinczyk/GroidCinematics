@@ -20,6 +20,9 @@ public final class CineConfig {
             SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
     public static final ForgeConfigSpec.IntValue CLONE_FIRST_MINUTES, CLONE_HUNT_MINUTES;
+    public static final ForgeConfigSpec.BooleanValue FETCHING_ENABLED, RIDER_HOUNDS;
+    public static final ForgeConfigSpec.DoubleValue FETCHING_CHANCE;
+    public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
@@ -98,6 +101,13 @@ public final class CineConfig {
         CLONE_STRENGTH = b.comment("A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).").defineInRange("soulCloneStrength", 1.0, 0.1, 10.0);
         CLONE_FIRST_MINUTES = b.comment("Minutes after a player is entered before their clone first hunts them.").defineInRange("soulCloneFirstMinutes", 5, 0, 1440);
         CLONE_HUNT_MINUTES = b.comment("Minutes between hunts while the clone lives.").defineInRange("soulCloneHuntMinutes", 15, 1, 1440);
+        FETCHING_ENABLED = b.comment("The Fetching: now and then on a night in the Overworld Helvar sends the world dark and a pack of Soul Hounds after the players, until enough are slain or the dawn.")
+                .define("fetching", true);
+        FETCHING_CHANCE = b.comment("The chance, each night, that the Fetching comes (0 turns it off).").defineInRange("fetchingChance", 0.08, 0.0, 1.0);
+        FETCHING_COOLDOWN_DAYS = b.comment("Days after a Fetching begins before another can.").defineInRange("fetchingCooldownDays", 5, 0, 365);
+        FETCHING_HOUNDS = b.comment("Soul Hounds that must be slain to end a Fetching before the dawn.").defineInRange("fetchingHounds", 80, 1, 1000);
+        RIDER_HOUNDS = b.comment("A Soul Rider far from the player it hunts sends Soul Hounds ahead of it, to run them down.").define("riderHounds", true);
+        RIDER_HOUND_SECONDS = b.comment("How long a Soul Rider's hound hunts before it gives up.").defineInRange("riderHoundSeconds", 150, 10, 3600);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

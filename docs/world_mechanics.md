@@ -390,6 +390,24 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   you): a line of lances down the lane he faces, 2 blocks apart, 14-32 ticks after the strike (two lines +-22 degrees when enraged).
 * Test: `/groidlore soulriderfar` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groidlore clone enter` then find a Clerk.
 
+### 7h. Soul Hounds and the Fetching (`claude/soul-hounds`)
+
+* **The Soul Hound** (`geckolib/host/SoulHound`, `HostMobs.HOUND`; `soul_hound` geo/animations/textures under `entity/host`, built by
+  `tools/host_mobs/hound.py`, which writes the geo, the animations and both textures: `python3.11 tools/host_mobs/hound.py`). Drawn after a stalking
+  skeleton-beast: hunched, an oversized skull with a dropped jaw of blunt teeth and sockets that burn teal, a rotted mane over the neck and shoulders only,
+  bare ribs and spine behind it, long knuckled legs, stray bones through the mane, a bone-whip tail. Every face has its own UV at 4 texels per model pixel
+  (the atlas is 1024x512); the model is rendered 0.8x. 30 health, 6 damage, speed 0.37, follow range 96. `Ephemeral` (no ledger line, no heat, no tithe).
+  **Moves:** the run (it never loses its prey), the **pounce** (3.5-9 blocks, a clear line: coils 8 ticks, leaps, bites at once if it lands on you; 1.5x),
+  the cold **bite** (slows 2.5 s), a howl when far. It dies in 18 ticks in a rush of souls and drops nothing.
+* **Rider hounds** (`SoulRiders#track`, `army/Hounds`): while a Soul Rider hunts you and is 45+ blocks off, it sends two hounds ahead every 40 s
+  (never more than three out for you), out of the ground 38-54 blocks from you; they hunt only you and give up after `riderHoundSeconds` (150).
+* **The Fetching** (`army/Fetching`, saved: `groid_helvar_fetching`): each night, a little after dusk, a roll (`fetchingChance`, 0.08), then a cooldown of
+  `fetchingCooldownDays` (5, from its start). Helvar says *Fetch me their souls.* (`c_fetch1`, cloned on Modal, one L4 container, 2 takes), the world goes
+  dark over 5 s with souls rising all round (client `FetchingFx`: black-green fog 34 blocks out, a dark wash over the world under the HUD, soul particles; **no
+  title or banner**), and hounds are loosed: up to `12 + 5 per player` (max 36) running at once, 3 new a second, until `fetchingHounds` (80) are slain
+  or the dawn (dusk-to-dawn is time-of-day 13000 to 23000), when the rest burn away. A hound left 80 blocks from every player is put back near one.
+  Overworld only; peaceful never. Test: `/groidlore fetching start | end | status`, `/groidlore hound`; `-Pautoshot=hound`.
+
 ## 8. Testing
 
 ```

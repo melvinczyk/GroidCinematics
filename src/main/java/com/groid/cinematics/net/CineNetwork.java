@@ -63,6 +63,7 @@ public final class CineNetwork {
             b.writeFloat(m.r());
         }, b -> new CampSky(b.readDouble(), b.readDouble(), b.readFloat()), CampSky::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(9, EnteredState.class, (m, b) -> b.writeBoolean(m.on()), b -> new EnteredState(b.readBoolean()), EnteredState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(10, Fetching.class, (m, b) -> b.writeBoolean(m.on()), b -> new Fetching(b.readBoolean()), Fetching::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -165,6 +166,14 @@ public final class CineNetwork {
     public record EnteredState(boolean on) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.ClerkFx.setEntered(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Fetching begins or ends in the Overworld: the world darkens (or lifts) and the souls rise. */
+    public record Fetching(boolean on) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.FetchingFx.set(on)));
             ctx.get().setPacketHandled(true);
         }
     }

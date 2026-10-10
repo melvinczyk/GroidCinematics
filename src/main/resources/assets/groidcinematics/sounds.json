@@ -115,6 +115,7 @@
   "voice.helvar.c_fail4": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail4"}]},
   "voice.helvar.c_fail5": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail5"}]},
   "voice.helvar.c_fail6": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail6"}]},
+  "voice.helvar.c_fetch1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fetch1"}]},
   "voice.helvar.c_laugh1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_laugh1"}]},
   "voice.helvar.c_laugh2": {"sounds": [{"name": "groidcinematics:voice/helvar/c_laugh2"}]},
   "voice.helvar.c_laugh3": {"sounds": [{"name": "groidcinematics:voice/helvar/c_laugh3"}]},
