@@ -1021,11 +1021,11 @@ public final class WispMind {
             } else hear(p, text, true);
             return;
         }
-        if (now - m.overheardAt < 20 * 45) return;
+        if (now - m.overheardAt < 20 * 20) return;
         for (Overheard o : OVERHEARD)
             for (String t : toks)
                 if (o.words().contains(t)) {
-                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 5 : 3)) {
+                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 8 : 6)) {
                         m.overheardAt = now;
                         w.tell(any(level.random, o.lines()), false);
                         w.stay(20 * 20);

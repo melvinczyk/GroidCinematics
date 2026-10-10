@@ -142,12 +142,13 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     }
 
     public static final class Model extends EntityModel<Wisp> {
-        private final ModelPart root, body, tail;
+        private final ModelPart root, body, tail, mouth;
 
         public Model(ModelPart root) {
             this.root = root;
             this.body = root.getChild("wisp").getChild("body");
             this.tail = body.getChild("tail");
+            this.mouth = body.getChild("mouth");
         }
 
         public static LayerDefinition layer() {
@@ -155,6 +156,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             PartDefinition wisp = mesh.getRoot().addOrReplaceChild("wisp", CubeListBuilder.create(), PartPose.offset(0F, 24F, 0F));
             PartDefinition body = wisp.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -4.5F, -4F, 8F, 9F, 8F), PartPose.offset(0F, -7.5F, 0F));
             body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 17).addBox(-4F, 0F, -4F, 8F, 3F, 8F), PartPose.offset(0F, 4.5F, 0F));
+            body.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 29).addBox(-1.5F, -1F, -0.5F, 3F, 2F, 1F), PartPose.offset(0F, 2.2F, -4.05F));        // a small dark mouth, only there while it talks
             return LayerDefinition.create(mesh, 32, 32);
         }
 
@@ -164,6 +166,11 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
             tail.yRot = age * 0.18F;
             tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
+            // talking: the little mouth opens and shuts, never quite in time with itself
+            mouth.visible = !w.said().isEmpty();
+            float open = 0.5F + 0.5F * (float) Math.sin(age * 0.85F + Math.sin(age * 0.31F) * 1.6F);
+            mouth.yScale = 0.35F + 0.9F * open;
+            mouth.xScale = 1.15F - 0.3F * open;
         }
 
         @Override

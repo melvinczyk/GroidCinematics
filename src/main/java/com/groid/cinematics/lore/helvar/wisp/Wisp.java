@@ -279,7 +279,7 @@ public final class Wisp extends PathfinderMob {
     /** Where it hovers for {@code p}: ahead and to the right, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
         Vec3 right = Vec3.directionFromRotation(0, p.getYRot() + 90), ahead = Vec3.directionFromRotation(0, p.getYRot());
-        return p.position().add(right.scale(1.2)).add(ahead.scale(3.3)).add(0, p.getEyeHeight() - 0.6 + bob, 0);
+        return p.position().add(right.scale(1.6)).add(ahead.scale(2.8)).add(0, p.getEyeHeight() - 0.6 + bob, 0);
     }
 
     // ---------------------------------------------------------------- the bubble (client reads these)
