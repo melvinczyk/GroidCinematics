@@ -171,6 +171,12 @@ public final class AutoShot {
         p.getServer().execute(() -> p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), c));
     }
 
+    /** Says something in chat as the player (a real chat message, not a command). */
+    public static void chat(Minecraft mc, String msg) {
+        GroidCinematics.LOG.info("[autoshot] chat: {}", msg);
+        if (mc.player != null) mc.player.connection.sendChat(msg);
+    }
+
     public static void step(Step s) {
         STEPS.add(s);
     }

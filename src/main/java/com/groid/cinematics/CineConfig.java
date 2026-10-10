@@ -96,7 +96,7 @@ public final class CineConfig {
                 .define("wisp", true);
         WISP_STAY = b.comment("Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).").defineInRange("wispStaySeconds", 100, 20, 3600);
         WISP_VISIT = b.comment("Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.").defineInRange("wispVisitMinutes", 20, 0, 600);
-        WISP_SENSES = b.comment("The Wisp senses unlooted chests and spawners near its player, creepers behind them, drowning, worn-out gear and hunger, and can answer 'anything around?'. Off: it only knows Helvar's doings.").define("wispSenses", true);
+        WISP_SENSES = b.comment("The Wisp warns of a creeper hissing behind its player and of drowning, and can fetch, lend effects and answer questions about what is near. Off: it only knows Helvar's doings.").define("wispSenses", true);
         RIDER_COOLDOWN = b.comment("Minutes between Soul Riders for one player.").defineInRange("riderCooldownMinutes", 25, 1, 1440);
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")

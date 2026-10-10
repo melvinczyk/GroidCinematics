@@ -1,0 +1,95 @@
+package com.groid.cinematics.lore.helvar.wisp;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Two players' wisps out near each other talk to one another: a short exchange, in turn, with a sense of humour (and about their humans, by name).
+ * Once a few minutes at most for a pair, and only when both are already out and quiet. {@code {me}} is the speaker's own player, {@code {you}} the other's.
+ */
+public final class WispBanter {
+    private static final String[][] SCRIPTS = {
+            {"Yours looks tired.", "Mine's looked like that since the Nether.", "Mine's looked like that since birth."},
+            {"Does {me} ever look up?", "{you} doesn't either. We're doing our best."},
+            {"I counted {me}'s torches. Four. In a whole cave.", "Bold. {you} uses one and calls it a base."},
+            {"I hear Helvar's counting souls again.", "Good thing we're not on the list.", "...are we?", "Don't."},
+            {"Why do they keep punching trees?", "Why do they keep trying to punch us?", "It's the glow. They're jealous.", "I enjoy it, honestly."},
+            {"I'm the glowy one.", "I'm also glowy.", "Mine's glowier.", "Mine listens."},
+            {"{me} talks to me all day.", "{you} just hits things and says 'huh'.", "Yours is the better listener, then."},
+            {"Heard {you} fell in lava again.", "Twice. It's a hobby.", "Mine collects hobbies too. Mostly falls."},
+            {"Lights out, then?", "We ARE the lights.", "Right. Carry on."},
+            {"Nice night.", "It's always night when you're the only light.", "Poetic.", "I read a sign once."},
+            {"{me} just walked into a wall.", "{you} would have done it twice.", "Don't give them ideas."},
+            {"Do you ever get the feeling Helvar's listening?", "Only when {you} talks to me.", "That's... fair."}};
+    private static final Map<Long, Long> NEXT = new HashMap<>();
+    private record Line(long at, UUID wisp, String text) {}
+    private static final List<Line> PENDING = new ArrayList<>();
+
+    private WispBanter() {}
+
+    private static long key(UUID a, UUID b) {
+        return a.compareTo(b) < 0 ? a.hashCode() * 31L + b.hashCode() : b.hashCode() * 31L + a.hashCode();
+    }
+
+    /** Once a second: lines that are due are said, and any two wisps near each other may strike one up. */
+    static void tick(ServerLevel level, List<ServerPlayer> players) {
+        long now = level.getGameTime();
+        for (Iterator<Line> it = PENDING.iterator(); it.hasNext(); ) {
+            Line l = it.next();
+            if (now < l.at) continue;
+            it.remove();
+            if (level.getEntity(l.wisp) instanceof Wisp w && w.isAlive() && !w.leaving()) w.tell(l.text, false);
+        }
+        List<ServerPlayer> out = new ArrayList<>();
+        List<Wisp> wisps = new ArrayList<>();
+        for (ServerPlayer p : players) {
+            if (p.level() != level) continue;
+            Wisp w = Wisps.existing(level, p);
+            if (w != null && !w.brief() && !w.busy() && w.tickCount > Wisp.RISE + 60 && w.idleQuiet() && Wisps.mood(p) != Wisps.Mood.QUIET) {
+                out.add(p);
+                wisps.add(w);
+            }
+        }
+        for (int i = 0; i < out.size(); i++)
+            for (int j = i + 1; j < out.size(); j++) {
+                ServerPlayer a = out.get(i), b = out.get(j);
+                long k = key(a.getUUID(), b.getUUID());
+                if (a.distanceToSqr(b) > 24 * 24 || now < NEXT.getOrDefault(k, 0L)) continue;
+                NEXT.put(k, now + 20L * 60 * 6);
+                start(level, a, wisps.get(i), b, wisps.get(j));
+                return;
+            }
+    }
+
+    private static void start(ServerLevel level, ServerPlayer pa, Wisp a, ServerPlayer pb, Wisp b) {
+        String[] script = SCRIPTS[level.random.nextInt(SCRIPTS.length)];
+        long t = level.getGameTime() + 10;
+        for (int i = 0; i < script.length; i++) {
+            boolean first = i % 2 == 0;
+            Wisp w = first ? a : b;
+            String me = (first ? pa : pb).getName().getString(), you = (first ? pb : pa).getName().getString();
+            String text = script[i].replace("{me}", me).replace("{you}", you);
+            PENDING.add(new Line(t, w.getUUID(), text));
+            t += Wisp.duration(text) + 25;
+        }
+        int hold = (int) (t - level.getGameTime()) + 60;
+        a.stay(hold);
+        b.stay(hold);
+    }
+
+    /** Test ({@code /groidlore wispbanter}): a second wisp of the same player's, and the two talk. */
+    public static boolean test(ServerPlayer p) {
+        if (!(p.level() instanceof ServerLevel level)) return false;
+        Wisp a = Wisps.existing(level, p), b = Wisps.extra(p);
+        if (a == null || b == null) return false;
+        start(level, p, a, p, b);
+        return true;
+    }
+}

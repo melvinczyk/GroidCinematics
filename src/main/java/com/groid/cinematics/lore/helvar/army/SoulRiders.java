@@ -76,7 +76,6 @@ public final class SoulRiders {
         if (p.isCreative() || p.isSpectator()) return;
         int before = p.getPersistentData().getInt(HEAT), after = Math.min(400, before + amount), need = CineConfig.RIDER_MIN_HEAT.get();
         p.getPersistentData().putInt(HEAT, after);
-        if (amount > 0) com.groid.cinematics.lore.helvar.wisp.Wisps.kill(p);
         // the Wisp says so when he starts to notice (half way) and when he has (a rider may come)
         if (need > 0 && before < need && after >= need) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOT);
         else if (need > 1 && before < need / 2 && after >= need / 2) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.WARM);

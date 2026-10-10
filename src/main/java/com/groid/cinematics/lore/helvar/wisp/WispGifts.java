@@ -1,0 +1,175 @@
+package com.groid.cinematics.lore.helvar.wisp;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.Scoreboard;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * What the Wisp does for a player who asks: it flies into them and lends them something for a while, each on its own long cooldown (per player, saved).
+ * <i>Glow</i> keeps it inside them the whole time, so they shine blue like it (a vanilla Glowing outline; blue by putting a team-less player in a blue team
+ * for the length of it: a player who is already on a team keeps their team's colour).
+ */
+public final class WispGifts {
+    /** {@code cool}: seconds before it can be asked again; {@code ask}: what it says as it goes in; {@code done}: as it comes out. */
+    enum Gift {
+        GLOW(150, "Hold still. Don't mind me.", "There. All yours again."),
+        LANTERN(300, "Let me see for you.", "Better? That'll fade in a minute."),
+        MEND(360, "Stay still.", "Patched. Mostly."),
+        BREATHE(480, "Deep breath. Mine, this time.", "That's the last of my air."),
+        FEATHER(360, "Jump. I've got you.", "Whee. That's all I've got."),
+        SWIFT(300, "Run. I'll push.", "That's the push.");
+
+        final int cool;
+        final String ask, done;
+
+        Gift(int cool, String ask, String done) {
+            this.cool = cool;
+            this.ask = ask;
+            this.done = done;
+        }
+    }
+
+    static final String TEAM = "groid_wisp";
+    private record Glowing(String name, long end) {}
+    private static final Map<UUID, Glowing> GLOWING = new HashMap<>();
+
+    private WispGifts() {}
+
+    /** Says what happened (null: it is doing it, and says so itself). */
+    static List<String> give(ServerLevel level, ServerPlayer p, Wisp w, Gift g) {
+        if (w.busy()) return List.of("One thing at a time.");
+        CompoundTag d = p.getPersistentData();
+        String key = "GroidWispGift_" + g.name();
+        long now = level.getGameTime(), until = d.getLong(key);
+        if (now < until) {
+            long m = Math.max(1, Math.round((until - now) / 1200.0));
+            return List.of("Not yet. Ask me in about " + m + " minute" + (m == 1 ? "" : "s") + ".");
+        }
+        if (g == Gift.MEND && p.getHealth() >= p.getMaxHealth() - 1) return List.of("You look fine to me.");
+        d.putLong(key, now + 20L * g.cool);
+        w.tell(g.ask, true);
+        if (g == Gift.GLOW) {
+            glow(p, 600);
+            w.dive(600, () -> w.tell(g.done, true));
+        } else {
+            w.dive(30, () -> {
+                apply(p, g);
+                w.tell(g.done, true);
+            });
+        }
+        return null;
+    }
+
+    private static void apply(ServerPlayer p, Gift g) {
+        switch (g) {
+            case LANTERN -> p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0, true, false));
+            case MEND -> p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 8, 1, true, true));
+            case BREATHE -> p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 45, 0, true, false));
+            case FEATHER -> p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 20, 0, true, false));
+            case SWIFT -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 0, true, false));
+            default -> {
+            }
+        }
+    }
+
+    static void glow(ServerPlayer p, int ticks) {
+        p.addEffect(new MobEffectInstance(MobEffects.GLOWING, ticks, 0, false, false));
+        if (p.getTeam() != null) return;                                   // theirs already: it keeps its colour
+        Scoreboard sb = p.getServer().getScoreboard();
+        PlayerTeam t = sb.getPlayerTeam(TEAM);
+        if (t == null) {
+            t = sb.addPlayerTeam(TEAM);
+            t.setColor(ChatFormatting.BLUE);
+        }
+        sb.addPlayerToTeam(p.getScoreboardName(), t);
+        GLOWING.put(p.getUUID(), new Glowing(p.getScoreboardName(), p.serverLevel().getGameTime() + ticks));
+    }
+
+    private static void unglow(MinecraftServer server, String name) {
+        Scoreboard sb = server.getScoreboard();
+        PlayerTeam t = sb.getPlayerTeam(TEAM);
+        if (t != null && sb.getPlayersTeam(name) == t) sb.removePlayerFromTeam(name, t);
+    }
+
+    /** Once a second: the blue goes when the glow does. */
+    static void tick(MinecraftServer server) {
+        if (GLOWING.isEmpty()) return;
+        long now = server.overworld().getGameTime();
+        for (Iterator<Map.Entry<UUID, Glowing>> it = GLOWING.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            if (now >= e.getValue().end()) {
+                unglow(server, e.getValue().name());
+                it.remove();
+            }
+        }
+    }
+
+    /** Logged out or in: no player is left blue. */
+    static void sweep(ServerPlayer p) {
+        GLOWING.remove(p.getUUID());
+        if (p.getTeam() != null && TEAM.equals(p.getTeam().getName())) unglow(p.getServer(), p.getScoreboardName());
+    }
+
+    static void stopping(MinecraftServer server) {
+        for (var e : new ArrayList<>(GLOWING.values())) unglow(server, e.name());
+        GLOWING.clear();
+    }
+
+    /** "WISP!!!": it looks them over and does the most useful thing it can (an effect, once a minute), and says what it sees. */
+    static List<String> aid(ServerLevel level, ServerPlayer p, Wisp w) {
+        CompoundTag d = p.getPersistentData();
+        long now = level.getGameTime();
+        boolean ready = now >= d.getLong("GroidWispAid");
+        List<String> out = new ArrayList<>();
+        double frac = p.getHealth() / p.getMaxHealth();
+        MobEffectInstance fx = null;
+        String say = null;
+        if (!p.onGround() && p.fallDistance > 5 && !p.isInWater() && !p.getAbilities().flying && !p.isFallFlying()) {
+            fx = new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 10, 0, true, false);
+            say = "Falling! I've got you.";
+        } else if (p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER) && p.getAirSupply() < 120) {
+            fx = new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 30, 0, true, false);
+            say = "Breathe! Mine, for half a minute.";
+        } else if (p.isOnFire() || p.isInLava()) {
+            fx = new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 20, 0, true, false);
+            say = "Fire! Out of it. I've put a ward on you.";
+        } else if (frac < 0.45) {
+            fx = new MobEffectInstance(MobEffects.REGENERATION, 20 * 8, 1, true, true);
+            say = "You're hurt! Hold on, I'll patch you.";
+        }
+        if (fx != null) {
+            if (ready) {
+                p.addEffect(fx);
+                d.putLong("GroidWispAid", now + 20 * 60);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.4, 0.7, 0.4, 0.02);
+                out.add(say);
+            } else out.add("I've given all I can for now. Get clear!");
+        }
+        var hunters = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(20), m -> m instanceof net.minecraft.world.entity.monster.Enemy && m.isAlive() && m.getTarget() == p);
+        if (!hunters.isEmpty()) {
+            net.minecraft.world.entity.Mob near = hunters.get(0);
+            for (var m : hunters) if (m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
+            near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
+            net.minecraft.world.phys.Vec3 v = near.position().subtract(p.position()), look = p.getLookAngle();
+            double len = Math.max(0.01, Math.hypot(v.x, v.z)), dot = (look.x * v.x + look.z * v.z) / (len * Math.max(0.01, Math.hypot(look.x, look.z))), cross = look.x * v.z - look.z * v.x;
+            String side = dot > 0.5 ? "ahead of you" : dot < -0.5 ? "behind you" : cross < 0 ? "to your left" : "to your right";
+            out.add(hunters.size() + " after you; the nearest is " + side + ". I've marked it.");
+        }
+        if (p.getFoodData().getFoodLevel() <= 4) out.add("You're starving. Eat.");
+        if (out.isEmpty()) out.add("I can't see anything wrong. " + Math.round(p.getHealth()) + "/" + Math.round(p.getMaxHealth()) + " health, nothing on you. What's up?");
+        return out.size() > 2 ? new ArrayList<>(out.subList(0, 2)) : out;
+    }
+}

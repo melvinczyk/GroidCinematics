@@ -40,6 +40,15 @@ public final class LoreCommand {
                 return 1;
             }));
         root.then(wisp);
+        root.then(Commands.literal("wispbanter").executes(c -> com.groid.cinematics.lore.helvar.wisp.WispBanter.test(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("wispown").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            return com.groid.cinematics.lore.helvar.wisp.Wisps.testOwn(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0;
+        })));
+        root.then(Commands.literal("wispgrave").executes(c -> {
+            com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
+            return 1;
+        }));
         root.then(Commands.literal("wispread").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.readout(c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("heat").then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 400)).executes(c -> {
             c.getSource().getPlayerOrException().getPersistentData().putInt(com.groid.cinematics.lore.helvar.army.SoulRiders.HEAT, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount"));

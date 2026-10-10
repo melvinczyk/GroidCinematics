@@ -16,7 +16,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,6 +41,7 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> LEAVING = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SAY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> INSIDE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> LISTEN = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
@@ -49,8 +53,20 @@ public final class Wisp extends PathfinderMob {
     private int nextChat;                         // tickCount of its next idle remark (server)
     private boolean bye;                          // it is on its way out once the last line is said
     private boolean brief;                        // it said its one thing and goes (its player sent it away): no ceremony, no staying
+    private boolean extra;                        // a test wisp: not the one the game keeps for its player
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
+    /** What it is doing besides keeping its player company. */
+    private enum Task { NONE, FETCH, BRING, SEARCH, DIVE, INSIDE }
+    private Task task = Task.NONE;
+    private UUID fetchId;
+    private ItemStack carried = ItemStack.EMPTY;
+    private BlockPos fetchBlock;                  // a chest it is going to, or null (it is going to an item on the ground)
+    private java.util.function.Predicate<ItemStack> want;
+    private int takeMax = 16, gatherUntil, gatherLeft, searching;
+    private int taskTicks, insideTicks;
+    private Runnable onExit;
+    private float fade = 1F, fadeO = 1F;          // client: how much of it shows (it vanishes into its player)
     private long listenUntil;                     // tickCount until which it is listening (server)
     private final ArrayDeque<String> lines = new ArrayDeque<>();
     private int bubble, seenN;                    // client: how long this line has been up
@@ -73,6 +89,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(SAY, "");
         entityData.define(SAY_N, 0);
         entityData.define(LISTEN, false);
+        entityData.define(INSIDE, false);
     }
 
     public void setOwner(Player p, int stayTicks) {
@@ -98,6 +115,14 @@ public final class Wisp extends PathfinderMob {
 
     public boolean brief() {
         return brief;
+    }
+
+    public void markExtra() {
+        extra = true;
+    }
+
+    public boolean isExtra() {
+        return extra;
     }
 
     public boolean engaged() {
@@ -136,6 +161,57 @@ public final class Wisp extends PathfinderMob {
         bye = false;
     }
 
+    /** How far from its player it will go for anything, and how fast it flies when it does (blocks a tick): it is a helper, not a courier. */
+    public static final int REACH = 20;
+    private static final double FETCH_SPEED = 0.2;
+
+    /** Goes and gets {@code item} (on the ground) and brings it to its player. */
+    public void fetch(ItemEntity item) {
+        task = Task.FETCH;
+        fetchId = item.getUUID();
+        fetchBlock = null;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 40);
+    }
+
+    /** Goes to the chest at {@code at}, takes up to {@code max} of what matches, and brings it. */
+    public void fetchFrom(BlockPos at, java.util.function.Predicate<ItemStack> wanted, int max) {
+        task = Task.FETCH;
+        fetchBlock = at;
+        fetchId = null;
+        want = wanted;
+        takeMax = max;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 40);
+    }
+
+    /** For {@code ticks}, keeps bringing what matches {@code wanted} from the ground near its player (at most {@code stacks}). */
+    public void gather(java.util.function.Predicate<ItemStack> wanted, int ticks, int stacks) {
+        want = wanted;
+        gatherUntil = tickCount + ticks;
+        gatherLeft = stacks;
+        searching = 0;
+        task = Task.SEARCH;
+        brief = false;
+        stay(ticks + 20 * 10);
+    }
+
+    public boolean gathering() {
+        return gatherUntil > tickCount;
+    }
+
+    /** Flies into its player and stays there {@code ticks}, then comes out ({@code onExit}: whatever it should do then). */
+    public void dive(int ticks, Runnable onExit) {
+        task = Task.DIVE;
+        insideTicks = ticks;
+        this.onExit = onExit;
+        taskTicks = 0;
+        brief = false;
+        stay(ticks + 20 * 20);
+    }
+
     public boolean leaving() {
         return entityData.get(LEAVING) > 0;
     }
@@ -154,7 +230,7 @@ public final class Wisp extends PathfinderMob {
 
     /** How long a line stays up: the same sum on the server (when to clear) and the client (when to fade). */
     public static int duration(String text) {
-        return 40 + text.length() * 2;
+        return 70 + text.length() * 3;
     }
 
     /** Ticks the current line has been up, with the partial tick. */
@@ -168,7 +244,16 @@ public final class Wisp extends PathfinderMob {
         float up = t < 1F ? 1F + 2.7F * (float) Math.pow(t - 1F, 3) + 1.7F * (float) Math.pow(t - 1F, 2) : 1F;
         if (tickCount + partial < POP) up = 0F;
         float away = leaving() ? Math.max(0F, (entityData.get(LEAVING) - partial) / LEAVE) : 1F;
-        return Math.max(0F, up * away);
+        return Math.max(0F, up * away * (fadeO + (fade - fadeO) * partial));
+    }
+
+    /** Gone into its player (a glow, a gift): it is not drawn, nor its bubble. */
+    public boolean inside() {
+        return entityData.get(INSIDE);
+    }
+
+    public boolean busy() {
+        return task != Task.NONE;
     }
 
     /** Queues a line. {@code first}: ahead of what already waits. At most a few wait: it never builds up a backlog of talk. It stays until they are said. */
@@ -213,12 +298,144 @@ public final class Wisp extends PathfinderMob {
             return;
         }
         if (p == null) return;
-        follow(sl, p);
+        if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);
         talk(p);
+    }
+
+    /** One tick of a task; false if it has finished (so it keeps its player company again). */
+    private boolean taskStep(ServerLevel sl, Player p) {
+        lifeUntil = Math.max(lifeUntil, tickCount + 60);
+        taskTicks++;
+        switch (task) {
+            case FETCH -> {
+                if (fetchBlock != null) {
+                    if (taskTicks > 20 * 25) return endTrip("I couldn't get there.");
+                    if (flyTo(Vec3.atCenterOf(fetchBlock).add(0, 0.8, 0), 0.9)) {
+                        carried = p instanceof net.minecraft.server.level.ServerPlayer sp ? WispItems.take(sl, fetchBlock, sp, want, takeMax) : ItemStack.EMPTY;
+                        if (carried.isEmpty()) return endTrip("It wasn't there after all.");
+                        task = Task.BRING;
+                        taskTicks = 0;
+                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                    }
+                } else {
+                    if (!(sl.getEntity(fetchId) instanceof ItemEntity it) || !it.isAlive() || taskTicks > 20 * 25 || it.distanceToSqr(p) > (double) (REACH + 4) * (REACH + 4))
+                        return endTrip(gathering() ? null : "Gone before I got there.");
+                    if (flyTo(it.position().add(0, 0.35, 0), 0.5)) {
+                        carried = it.getItem().copy();
+                        it.discard();
+                        task = Task.BRING;
+                        taskTicks = 0;
+                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                    }
+                }
+            }
+            case BRING -> {
+                if (flyTo(p.position().add(0, 1.0, 0), 1.3) || taskTicks > 20 * 25) {
+                    drop(p);
+                    gatherLeft--;
+                    return endTrip(gathering() ? null : "Delivery.");
+                }
+            }
+            case SEARCH -> {
+                if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > 20 * 6) {
+                    task = Task.NONE;
+                    tell(gatherLeft <= 0 ? "That's my limit. My arms are tired. I don't have arms." : "That's all I can see.", true);
+                    return false;
+                }
+                if (tickCount % 10 == 0) {
+                    ItemEntity best = null;
+                    for (ItemEntity it : sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(REACH), it -> it.isAlive() && it.tickCount > 5 && want.test(it.getItem())))
+                        if (best == null || it.distanceToSqr(p) < best.distanceToSqr(p)) best = it;
+                    if (best != null) {
+                        fetchId = best.getUUID();
+                        fetchBlock = null;
+                        task = Task.FETCH;
+                        taskTicks = 0;
+                        searching = 0;
+                        return true;
+                    }
+                }
+                searching++;
+                return false;
+            }
+            case DIVE -> {
+                if (flyTo(p.position().add(0, p.getBbHeight() * 0.55, 0), 0.3) || taskTicks > 30) {
+                    task = Task.INSIDE;
+                    taskTicks = 0;
+                    entityData.set(INSIDE, true);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.8F, 1.9F);
+                }
+            }
+            case INSIDE -> {
+                setPos(p.position().add(0, p.getBbHeight() * 0.55, 0));
+                faceOwner(p);
+                if (taskTicks >= insideTicks) {
+                    entityData.set(INSIDE, false);
+                    task = Task.NONE;
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 1.7F);
+                    if (onExit != null) onExit.run();
+                    onExit = null;
+                    return false;
+                }
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Moves toward {@code goal}; true once within {@code reach}. */
+    private boolean flyTo(Vec3 goal, double reach) {
+        Vec3 here = position(), d = goal.subtract(here);
+        double len = d.length();
+        if (len <= reach) return true;
+        double step = FETCH_SPEED;
+        Vec3 next = here.add(d.scale(Math.min(1.0, step / len)));
+        setDeltaMovement(next.subtract(here));
+        setPos(next);
+        return false;
+    }
+
+    /** A trip is over: on with the search if it is gathering, else done (and it says {@code line}, if any). */
+    private boolean endTrip(String line) {
+        fetchBlock = null;
+        fetchId = null;
+        if (gathering() && gatherLeft > 0) {
+            task = Task.SEARCH;
+            searching = 0;
+        } else {
+            task = Task.NONE;
+            gatherUntil = 0;
+        }
+        if (line != null) tell(line, true);
+        return false;
+    }
+
+    private void drop(Player p) {
+        if (carried.isEmpty()) return;
+        ItemEntity e = new ItemEntity(level(), p.getX(), p.getY() + 0.6, p.getZ(), carried);
+        e.setPickUpDelay(0);
+        e.setDeltaMovement(0, 0.12, 0);
+        level().addFreshEntity(e);
+        carried = ItemStack.EMPTY;
+    }
+
+    /** It never takes what it was carrying with it. */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!level().isClientSide && !carried.isEmpty() && reason.shouldDestroy()) {
+            ItemEntity e = new ItemEntity(level(), getX(), getY(), getZ(), carried);
+            level().addFreshEntity(e);
+            carried = ItemStack.EMPTY;
+        }
+        super.remove(reason);
     }
 
     private void startLeaving() {
         entityData.set(LEAVING, LEAVE);
+        entityData.set(INSIDE, false);
+        task = Task.NONE;
         entityData.set(SAY, "");
         playSound(SoundEvents.ALLAY_ITEM_TAKEN, 0.7F, 1.6F);
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.5F, 1.8F);
@@ -306,45 +523,41 @@ public final class Wisp extends PathfinderMob {
             seenN = n;
             bubble = 0;
         } else if (!said().isEmpty()) bubble++;
+        fadeO = fade;
+        fade = inside() ? Math.max(0F, fade - 0.12F) : Math.min(1F, fade + 0.12F);
         double x = getX(), y = getY() + 0.4, z = getZ();
         var rnd = random;
+        // light, blue and sparing: no white sparks (they hid its words)
         if (tickCount < POP) {
-            // the summoning: a ring of soul-light opens on the ground, two helixes of blue flame wind up and in, and it pops out of the point they meet at
+            // the summoning: a ring of soul-light opens on the ground, a helix of blue flame winds up and in, and it pops out of the point they meet at
             Player near = level().getNearestPlayer(this, 12);
             double ground = near != null ? near.getY() + 0.05 : y - 1.6;
             double t = tickCount / (double) POP;
-            if (tickCount < 20 && tickCount % 2 == 0)
-                for (int i = 0; i < 6; i++) {
-                    double a = i * Math.PI / 3 + tickCount * 0.2, r = 0.25 + tickCount * 0.055;
+            if (tickCount < 20 && tickCount % 4 == 0)
+                for (int i = 0; i < 4; i++) {
+                    double a = i * Math.PI / 2 + tickCount * 0.2, r = 0.25 + tickCount * 0.055;
                     level().addParticle(ParticleTypes.SOUL, x + Math.cos(a) * r, ground, z + Math.sin(a) * r, 0, 0.02, 0);
                 }
-            for (int k = 0; k < 2; k++) {
-                double a = tickCount * 0.6 + k * Math.PI, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
+            if (tickCount % 2 == 0) {
+                double a = tickCount * 0.6, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
                 level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
-                if (tickCount % 5 == k) level().addParticle(ParticleTypes.END_ROD, x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.02, 0);
             }
         } else if (tickCount == POP) {
-            for (int i = 0; i < 22; i++) {
-                double a = i / 22.0 * Math.PI * 2, sp = 0.09 + rnd.nextDouble() * 0.09;
-                level().addParticle(i % 3 == 0 ? ParticleTypes.END_ROD : ParticleTypes.SOUL_FIRE_FLAME, x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.08, Math.sin(a) * sp);
+            for (int i = 0; i < 8; i++) {
+                double a = i / 8.0 * Math.PI * 2, sp = 0.06 + rnd.nextDouble() * 0.05;
+                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.05, Math.sin(a) * sp);
             }
         } else if (leaving()) {
             int left = entityData.get(LEAVING);
-            double a = left * 0.7;
-            level().addParticle(ParticleTypes.END_ROD, x + Math.cos(a) * 0.4, y + (LEAVE - left) * 0.05, z + Math.sin(a) * 0.4, 0, 0.04, 0);
-            level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x - Math.cos(a) * 0.4, y + (LEAVE - left) * 0.05, z - Math.sin(a) * 0.4, 0, 0.03, 0);
-            if (left == 1)
-                for (int i = 0; i < 14; i++)
-                    level().addParticle(ParticleTypes.END_ROD, x, y + 0.6, z, (rnd.nextDouble() - 0.5) * 0.2, rnd.nextDouble() * 0.12, (rnd.nextDouble() - 0.5) * 0.2);
-        } else {
-            if (listening() && tickCount % 3 == 0) {
-                // listening: a small ring of light turns over its head
-                double a = tickCount * 0.35;
-                level().addParticle(ParticleTypes.END_ROD, x + Math.cos(a) * 0.32, y + 0.62, z + Math.sin(a) * 0.32, 0, 0, 0);
-            }
-            // a small trail, so it is easy to find with the eye
-            if (tickCount % 6 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
-            if (tickCount % 14 == 0) level().addParticle(ParticleTypes.END_ROD, x + (rnd.nextDouble() - 0.5) * 0.4, y + 0.1, z + (rnd.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
+            if (left % 3 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(left * 0.7) * 0.35, y + (LEAVE - left) * 0.05, z + Math.sin(left * 0.7) * 0.35, 0, 0.03, 0);
+        } else if (inside()) {
+            // glowing within its player: a little blue light now and then at their middle
+            Player near = level().getNearestPlayer(this, 6);
+            if (near != null && tickCount % 10 == 0)
+                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, near.getX() + (rnd.nextDouble() - 0.5) * 0.7, near.getY() + 0.3 + rnd.nextDouble() * 1.4, near.getZ() + (rnd.nextDouble() - 0.5) * 0.7, 0, 0.02, 0);
+        } else if (tickCount % 14 == 0) {
+            // a faint trail, so it is easy to find with the eye
+            level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
         }
     }
 

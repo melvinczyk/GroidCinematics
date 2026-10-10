@@ -26,7 +26,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 import java.util.List;
@@ -53,24 +58,46 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         ps.scale(s, s, s);
     }
 
+    /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
     @Override
     public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
         super.render(w, yaw, partial, ps, buffers, light);
-        if (w.leaving() || w.isInvisible() || w.tickCount < Wisp.POP) return;
+    }
+
+    /** After the world's particles: every wisp's speech bubble, over everything that is in the world. */
+    private static void bubbles(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        Vec3 cam = e.getCamera().getPosition();
+        boolean any = false;
+        for (Entity en : mc.level.entitiesForRendering()) {
+            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible() || w.tickCount < Wisp.POP || w.said().isEmpty() || w.distanceToSqr(cam) > 48 * 48) continue;
+            float partial = e.getPartialTick();
+            PoseStack ps = e.getPoseStack();
+            ps.pushPose();
+            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z);
+            any |= bubble(mc, w, partial, ps, buffers);
+            ps.popPose();
+        }
+        if (any) buffers.endBatch();
+    }
+
+    private static boolean bubble(Minecraft mc, Wisp w, float partial, PoseStack ps, MultiBufferSource buffers) {
         String said = w.said();
-        if (said.isEmpty()) return;
         float age = w.bubbleAge(partial), life = Wisp.duration(said);
         float in = Math.min(1F, age / 6F), out = Math.max(0F, Math.min(1F, (life - age) / 8F)), a = in * out;
-        if (a <= 0.03F) return;
-        Font font = getFont();
+        if (a <= 0.03F) return false;
+        Font font = mc.font;
         List<FormattedCharSequence> lines = font.split(Component.literal(said), 112);
         int width = 0;
         for (FormattedCharSequence l : lines) width = Math.max(width, font.width(l));
         float pad = 5F, lh = 10F, bw = width + pad * 2, bh = lines.size() * lh + pad * 2 - 2F;
         float pop = 1F + 0.12F * (float) Math.sin(Math.min(1F, age / 6F) * Math.PI);          // a little bounce as it opens
         ps.pushPose();
-        ps.translate(0F, 0.72F, 0F);
-        ps.mulPose(entityRenderDispatcher.cameraOrientation());
+        ps.translate(0F, 1.0F, 0F);
+        ps.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
         float s = 0.022F * pop;
         ps.scale(-s, -s, s);
         Matrix4f m = ps.last().pose();
@@ -88,6 +115,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             font.drawInBatch(l, -font.width(l) / 2F, y0 + pad + i * lh, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
         }
         ps.popPose();
+        return true;
     }
 
     /** A rectangle with its corners cut, so a bubble is not a box. */
@@ -158,6 +186,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     }
 
     public static void register(IEventBus modBus) {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WispRenderer::bubbles);
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> e.registerLayerDefinition(LAYER, Model::layer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(HostEntities.WISP.get(), WispRenderer::new));
     }

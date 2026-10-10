@@ -117,56 +117,127 @@ final class LoreShots {
         shot("wisp_late.png", null, 0);
     }
 
-    /** Autoshot {@code wisptalk}: ask it things (/wisp ask), send it away (it then only comes for something urgent, and briefly), call it back by name (wisptalk_*.png, wisp_test world). */
+    private static void say(String msg) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.chat(mc, msg);
+            return true;
+        });
+    }
+
+    /** Autoshot {@code wisptalk}: it is talked to in plain chat (no command): a mob check, a fetch, a glow, "what is that", leaving and coming back, the banter of two wisps (wisptalk_*.png, wisp_test world). */
     static void wispTalkPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "tp @s 0.5 -60 0.5 0 8", "groidlore heat 52", "give @s minecraft:diamond_pickaxe",
-                "setblock 5 -60 0 minecraft:chest{LootTable:\"minecraft:chests/simple_dungeon\"}", "setblock 0 -64 6 minecraft:spawner", "wisp status");
-        AutoShot.wait(30);
-        shot("wisptalk_status.png", null, 0);
-        cmd("wisp");
-        AutoShot.wait(110);
-        shot("wisptalk_1_greet.png", null, 0);
-        cmd("wisp ask hello");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groidlore heat 52", "wisp");
+        AutoShot.wait(150);
+        say("wisp is there a creeper near me");
+        AutoShot.wait(60);
+        shot("wisptalk_1_no.png", null, 0);
+        cmd("summon minecraft:creeper 12 -60 12 {NoAI:1b}", "summon minecraft:zombie 9 -60 -9 {NoAI:1b}");
+        AutoShot.wait(80);
+        say("wisp any creepers around?");
+        AutoShot.wait(60);
+        shot("wisptalk_2_yes.png", null, 0);
+        cmd("execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes");
+        AutoShot.wait(50);
+        say("wisp what is that");
+        AutoShot.wait(60);
+        shot("wisptalk_3_that.png", null, 0);
+        say("wisp ping that");
+        AutoShot.wait(60);
+        shot("wisptalk_4_ping.png", null, 0);
+        cmd("summon minecraft:item 10 -59 0 {Item:{id:\"minecraft:diamond\",Count:3b}}");
+        AutoShot.wait(40);
+        say("wisp grab that");
+        for (int i = 0; i < 4; i++) { AutoShot.wait(30); shot("wisptalk_5_fetch" + i + ".png", null, 0); }
+        AutoShot.wait(60);
+        cmd("data get entity @s Inventory");
+        AutoShot.wait(20);
+        shot("wisptalk_6_got.png", null, 0);
+        say("wisp make me glow");
         AutoShot.wait(70);
-        shot("wisptalk_2_hello.png", null, 0);
-        cmd("wisp ask what is a binder");
-        AutoShot.wait(70);
-        shot("wisptalk_3_binder.png", null, 0);
-        AutoShot.wait(170);
-        shot("wisptalk_3_binder2.png", null, 0);
-        cmd("wisp ask is there anything around me");
-        AutoShot.wait(70);
-        shot("wisptalk_4_around.png", null, 0);
-        AutoShot.wait(140);
-        shot("wisptalk_4_around2.png", null, 0);
-        cmd("wisp ask wisp whats the time");
-        AutoShot.wait(70);
-        shot("wisptalk_5_time.png", null, 0);
-        cmd("wisp ask what is this");
-        AutoShot.wait(70);
-        shot("wisptalk_6_held.png", null, 0);
-        cmd("wisp ask where is the nearest village");
-        AutoShot.wait(70);
-        shot("wisptalk_7_village.png", null, 0);
-        cmd("wisp ask wisp hlep");
-        AutoShot.wait(70);
-        shot("wisptalk_8_typo.png", null, 0);
-        cmd("wisp ask go away");
-        AutoShot.wait(120);
-        shot("wisptalk_9_gone.png", null, 0);
-        cmd("groidlore wisp standard", "wisp status");           // not urgent: nothing comes
+        cmd("data get entity @s ActiveEffects", "team list groid_wisp");
+        AutoShot.wait(20);
+        shot("wisptalk_7_glow.png", null, 0);
+        say("wisp make me glow");
+        AutoShot.wait(60);
+        shot("wisptalk_8_glow_cd.png", null, 0);
+        say("wisp heal me");
+        AutoShot.wait(60);
+        shot("wisptalk_9_heal.png", null, 0);
+        cmd("tp @s 0.5 -60 0.5 facing 12 -60 12");
+        cmd("effect clear @s", "kill @e[type=!minecraft:player,type=!groidcinematics:wisp]");
+        AutoShot.wait(20 * 32);
+        cmd("groidlore wispbanter");
         AutoShot.wait(100);
-        shot("wisptalk_10_quiet_nothing.png", null, 0);
-        cmd("groidlore wisp rider");                               // urgent: it comes, says it, goes
-        AutoShot.wait(120);
-        shot("wisptalk_11_urgent.png", null, 0);
+        shot("wisptalk_10_banter1.png", null, 0);
+        AutoShot.wait(200);
+        shot("wisptalk_11_banter2.png", null, 0);
+        AutoShot.wait(200);
+        shot("wisptalk_12_banter3.png", null, 0);
+        // storage: a barrel it may not touch (not theirs), then theirs; a chest nobody has looted; and gathering off the ground
+        cmd("setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\"minecraft:cooked_beef\",Count:12b},{Slot:1b,id:\"minecraft:diamond_sword\",Count:1b}]}",
+                "setblock 6 -60 5 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:golden_apple\",Count:2b}],LootTable:\"minecraft:chests/simple_dungeon\"}", "kill @e[type=minecraft:zombie]");
+        say("wisp grab my cooked beef");
+        AutoShot.wait(60);
+        shot("wisptalk_20_notmine.png", null, 0);
+        cmd("groidlore wispown 4 -60 -4", "groidlore wispown 6 -60 5");
+        say("wisp get my cooked beef from the barrel");
+        for (int i = 0; i < 6; i++) { AutoShot.wait(40); shot("wisptalk_21_barrel" + i + ".png", null, 0); }
+        AutoShot.wait(60);
+        say("wisp get my golden apple");
+        AutoShot.wait(60);
+        shot("wisptalk_22_unlooted.png", null, 0);
+        say("wisp get my sword");
+        AutoShot.wait(60);
+        shot("wisptalk_23_sword.png", null, 0);
+        cmd("summon minecraft:item 7 -59 2 {Item:{id:\"minecraft:gold_nugget\",Count:5b}}", "summon minecraft:item 9 -59 -3 {Item:{id:\"minecraft:gold_nugget\",Count:7b}}", "summon minecraft:item 5 -59 6 {Item:{id:\"minecraft:gold_nugget\",Count:3b}}");
+        AutoShot.wait(30);
+        say("wisp can you help me pick up gold nuggets for a while");
+        AutoShot.wait(60);
+        shot("wisptalk_24_gather0.png", null, 0);
         AutoShot.wait(400);
-        shot("wisptalk_12_urgent_left.png", null, 0);
-        cmd("wisp ask wisp hello", "wisp status");                  // called by name: it comes back
+        cmd("data get entity @s Inventory");
+        AutoShot.wait(20);
+        shot("wisptalk_25_gathered.png", null, 0);
+        // trouble: shouted, then slang, then what it knows of them
+        cmd("damage @s 15 minecraft:generic");
+        AutoShot.wait(10);
+        say("WISP!!!");
+        AutoShot.wait(70);
+        shot("wisptalk_26_shout.png", null, 0);
+        cmd("groidlore wispgrave");
+        say("wisp where did I die last");
+        AutoShot.wait(80);
+        shot("wisptalk_27_grave.png", null, 0);
+        AutoShot.wait(200);
+        say("wisp how am i doing");
+        AutoShot.wait(70);
+        shot("wisptalk_28_stats.png", null, 0);
+        say("wisp where am i");
+        AutoShot.wait(70);
+        shot("wisptalk_29_where.png", null, 0);
+        say("wisp how many times have I died");
+        AutoShot.wait(70);
+        shot("wisptalk_30_deaths.png", null, 0);
+        say("see ya wisp");
+        AutoShot.wait(140);
+        shot("wisptalk_31_seeya.png", null, 0);
+        say("shut up wisp");
+        AutoShot.wait(140);
+        shot("wisptalk_13_gone.png", null, 0);
+        cmd("groidlore wisp standard");                          // not urgent: nothing comes
+        AutoShot.wait(80);
+        shot("wisptalk_14_nothing.png", null, 0);
+        say("wisp, come back");
         AutoShot.wait(110);
-        shot("wisptalk_13_back.png", null, 0);
+        shot("wisptalk_15_back.png", null, 0);
+        say("wisp status");
+        AutoShot.wait(70);
+        shot("wisptalk_16_status.png", null, 0);
+        say("leave wisp");
+        AutoShot.wait(140);
+        shot("wisptalk_17_left.png", null, 0);
     }
 
     static void envoyPlan() {
