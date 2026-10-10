@@ -110,7 +110,7 @@ LINES = {
         # a challenger's corpse walks in: the thrown sword
         'another': 'Another one.',
         # down from the throne, walking at you
-        'you': 'And you. You are not in my ledger. Yet.',
+        'you': 'So. You are the one who carries my scrolls... the one my army was sent to find. You are not in my ledger. Yet.',
         'iam': 'I am Helvar. I was a knight of the Builders, the great cities that ruled this world long before you.',
         'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
         'gift': 'To me, he gave a greater gift. I can hold a soul inside its body... and never let it leave.',
@@ -554,7 +554,7 @@ CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'w
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine')
+PICKED = {('helvar', 'orion'): 11, ('helvar', 'hold'): 3, ('maledictus', 'b_kill1'): 0}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine'); 'Hold still.': take 3 says 'still' as loud as 'hold' (the auto pick let it fade out under the soul's sounds)
 
 
 def speakable(text):

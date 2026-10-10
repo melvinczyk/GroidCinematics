@@ -28,7 +28,7 @@ public final class HelvarBeats {
      *  harvest  a captive soul writhing in his hand, his ledger open beside him. "Hold still." "A farmer of the river
      *           village. My army took his village three nights ago." The soul torn into the page: "Entered."
      *  count    turning its pages: "Orion, the Paladin. Mine." "The Champion of the Lich Prison. Mine." "Scylla of the sea..."
-     *  you      he looks down the hall at you. "And you. You are not in my ledger. Yet."
+     *  you      he looks down the hall and knows you. "So. You are the one who carries my scrolls... the one my army was sent to find."
      *  tell     who he is; his teacher Azazel (red eyes open above the hall); his gift (his fist); Ignis in chains and the
      *           warden of his cage (visions in the hall below him); his kingdom (his dead stand up along the aisle)
      *  walkin   his own intro from its start: a dead challenger walks up the aisle through his dead. "Another one."
