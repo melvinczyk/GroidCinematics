@@ -923,6 +923,35 @@ def cut_lead_burst(y, sr, most=0.6, gap=0.25):
     return y
 
 
+def ring_out(y, sr, seconds=0.32):
+    """The model stops a line dead, still loud, in the middle of its last sound (a word cut off). Let it die away instead: the last 90 ms
+    smeared through a short decaying lowpassed noise, matched in level and crossfaded in."""
+    win = int(sr * 0.01)
+    rms = np.sqrt(np.convolve(y * y, np.ones(win) / win, mode='same') + 1e-12)
+    loud_ = np.where(20 * np.log10(rms / (np.abs(y).max() + 1e-9) + 1e-12) > -50)[0]
+    if len(loud_) == 0:
+        return y
+    y = y[:loud_[-1] + 1]
+    end = np.sqrt(np.mean(y[-int(0.03 * sr):] ** 2)) / (np.abs(y).max() + 1e-9)
+    if end < 0.04:                                   # it already died away: nothing was cut
+        return y
+    n = int(seconds * sr)
+    seg = y[-int(0.09 * sr):]
+    rng = np.random.default_rng(7)
+    t = np.arange(n) / sr
+    ir = rng.standard_normal(n) * np.exp(-t / 0.07)
+    sos = signal.butter(2, 2500 / (sr / 2), output='sos')
+    ir = signal.sosfilt(sos, ir)
+    tail = np.convolve(seg, ir)[:n]
+    ref = int(0.03 * sr)
+    want = np.sqrt(np.mean(y[-ref:] ** 2)) * 0.8
+    tail *= want / (np.sqrt(np.mean(tail[:ref] ** 2)) + 1e-9)
+    x = int(0.02 * sr)
+    out = y.copy()
+    out[-x:] = out[-x:] * np.linspace(1, 0, x) + tail[:x] * np.linspace(0, 1, x)
+    return np.concatenate([out, tail[x:]]).astype(y.dtype)
+
+
 def trim(y, sr, floor_db=-50, lead=0.04, tail=0.2):
     win = int(sr * 0.01)
     rms = np.sqrt(np.convolve(y * y, np.ones(win) / win, mode='same') + 1e-12)
@@ -1051,7 +1080,10 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         heard = next((t['heard'] for t in info['takes'] if t['k'] == k), '')
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
-        y = trim(cut_lead_burst(y, CLONE_SR), CLONE_SR)
+        y = cut_lead_burst(y, CLONE_SR)
+        if boss == 'helvar' and (line == 'hold' or line.startswith('v_')):
+            y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09)
+        y = trim(y, CLONE_SR)
         if boss == 'azazel' and line.startswith('t_'):
             # his body's voice: broken up (the Chariot's, his mind, stays raw)
             out, speech_len = treat_true(y)
