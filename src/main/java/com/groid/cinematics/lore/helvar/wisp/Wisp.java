@@ -289,13 +289,13 @@ public final class Wisp extends PathfinderMob {
 
     /** Where it hovers for {@code p}: ahead and to the left, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
-        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F);
+        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F, WispSpot.SIDE, WispSpot.AHEAD, WispSpot.HEIGHT);
     }
 
     /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the left, ahead, a little below their eyes. */
-    public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob, float sprint) {
-        Vec3 left = Vec3.directionFromRotation(0, yRot - 90), ahead = Vec3.directionFromRotation(0, yRot);
-        return pos.add(left.scale(1.8 + 0.7 * sprint)).add(ahead.scale(2.6)).add(0, eye - 0.3 + bob, 0);
+    public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob, float sprint, double side, double ahead, double height) {
+        Vec3 left = Vec3.directionFromRotation(0, yRot - 90), fwd = Vec3.directionFromRotation(0, yRot);
+        return pos.add(left.scale(side + Math.copySign(0.7 * sprint, side))).add(fwd.scale(ahead)).add(0, eye + height + bob, 0);
     }
 
     private static double bobAt(double t) {
@@ -312,7 +312,7 @@ public final class Wisp extends PathfinderMob {
         if (o.isEmpty()) return null;
         Player p = level().getPlayerByUUID(o.get());
         if (p == null) return null;
-        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint));
+        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint), WispSpot.side(), WispSpot.ahead(), WispSpot.height());
         return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
     }
 
