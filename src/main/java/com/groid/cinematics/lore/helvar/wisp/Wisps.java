@@ -788,11 +788,14 @@ public final class Wisps {
         STREAK.remove(e.getEntity().getUUID());
         WispBrain.forget(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer p) WispGifts.sweep(p);
+        voiceLeft.accept(e.getEntity().getUUID());
     }
 
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) WispGifts.sweep(p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        WispGifts.sweep(p);
+        if (voiceActive.getAsBoolean() && hearsVoice(p)) p.sendSystemMessage(Component.literal("Your Wisp can understand what you say on voice chat. The speech is turned into text on this server and thrown away. /wisp voice off to stop it.").withStyle(ChatFormatting.AQUA));
     }
 
     @SubscribeEvent
@@ -907,11 +910,33 @@ public final class Wisps {
         return !p.getPersistentData().getBoolean(DEAF);
     }
 
+    private static final String NO_VOICE = "GroidWispNoVoice";
+
+    /** Hooks the voice chat plugin sets when it is running (this class must not touch it directly: voice chat is optional). */
+    public static volatile java.util.function.BooleanSupplier voiceActive = () -> false;
+    public static volatile java.util.function.Consumer<UUID> voiceLeft = id -> { };
+
+    /** Does it listen to this player's voice? On unless they turned it off ({@code /wisp voice off}) or it is not listening to them at all. */
+    public static boolean hearsVoice(ServerPlayer p) {
+        return CineConfig.WISP.get() && listens(p) && !p.getPersistentData().getBoolean(NO_VOICE);
+    }
+
+    /** What a player said aloud, as text: heard like chat, once the slips speech-to-text makes of its name are put right. */
+    public static void hearVoice(ServerPlayer p, String text) {
+        if (!hearsVoice(p)) return;
+        route(p, WispTalk.voiceFix(text));
+    }
+
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST, receiveCanceled = true)
     public static void chat(ServerChatEvent e) {
         ServerPlayer p = e.getPlayer();
-        if (!CineConfig.WISP.get() || !listens(p) || !(p.level() instanceof ServerLevel level)) return;
-        String msg = e.getRawText();
+        if (!CineConfig.WISP.get() || !listens(p)) return;
+        route(p, e.getRawText());
+    }
+
+    /** Something a player said, typed or spoken: to it, about it, or to someone else. */
+    private static void route(ServerPlayer p, String msg) {
+        if (!(p.level() instanceof ServerLevel level)) return;
         Wisp w = existing(level, p);
         WispMind.noteChat(p, msg, level.getGameTime());
         boolean named = WispTalk.addressed(msg);
@@ -942,6 +967,8 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
+        root.then(Commands.literal("voice").executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
+                .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             setMood(p, Mood.OFF);
@@ -963,6 +990,23 @@ public final class Wisps {
             return 1;
         })));
         e.getDispatcher().register(root);
+    }
+
+    private static ServerPlayer p0(CommandSourceStack src) {
+        try {
+            return src.getPlayerOrException();
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** {@code /wisp voice [on|off]}: whether it understands what they say on voice chat (the speech is turned into text on the server and thrown away). */
+    private static int voice(CommandSourceStack src, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        p.getPersistentData().putBoolean(NO_VOICE, !on);
+        String note = voiceActive.getAsBoolean() ? "" : " (Voice hearing isn't set up on this server right now.)";
+        src.sendSuccess(() -> Component.literal(on ? "Your Wisp will understand what you say on voice chat. It is turned into text on the server and thrown away; say 'wisp, ...'." + note : "Your Wisp no longer listens to your voice. (/wisp voice on to undo.)"), false);
+        return 1;
     }
 
     /** {@code /wisp listen [on|off]}: whether it reads their chat (on) or only answers the commands (off). Bare {@code /wisp listen} flips it. */

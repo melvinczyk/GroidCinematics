@@ -1,0 +1,113 @@
+package com.groid.cinematics.voice;
+
+import com.sun.jna.Library;
+import com.sun.jna.Native;
+import com.sun.jna.Pointer;
+
+import java.io.File;
+import java.util.Locale;
+
+/**
+ * A minimal binding to the Vosk speech recognizer ({@code libvosk}), through the JNA that Minecraft already ships: eight functions, no extra jar. The native library and the
+ * model are not in this mod; they live in {@code config/groidcinematics_vosk/} (set up by {@code tools/setup_vosk.py}: {@code lib/<libvosk.so|dll|dylib>} and {@code model/}).
+ * Everything here is thread-safe only per recognizer; the caller keeps each recognizer on one thread.
+ */
+final class Vosk {
+    private interface Lib extends Library {
+        void vosk_set_log_level(int level);
+
+        Pointer vosk_model_new(String path);
+
+        void vosk_model_free(Pointer model);
+
+        Pointer vosk_recognizer_new(Pointer model, float rate);
+
+        void vosk_recognizer_free(Pointer rec);
+
+        int vosk_recognizer_accept_waveform_s(Pointer rec, short[] data, int length);
+
+        String vosk_recognizer_result(Pointer rec);
+
+        String vosk_recognizer_partial_result(Pointer rec);
+
+        String vosk_recognizer_final_result(Pointer rec);
+
+        void vosk_recognizer_reset(Pointer rec);
+    }
+
+    private static Lib lib;
+    private static Pointer model;
+
+    private Vosk() {}
+
+    static String libName() {
+        String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        return os.contains("win") ? "libvosk.dll" : os.contains("mac") ? "libvosk.dylib" : "libvosk.so";
+    }
+
+    /** Loads the library and the model from {@code dir}; false (and why, in {@code why[0]}) if either is missing or will not load. */
+    static synchronized boolean load(File dir, String[] why) {
+        if (model != null) return true;
+        File so = new File(new File(dir, "lib"), libName()), m = new File(dir, "model");
+        if (!so.isFile()) {
+            why[0] = "no " + libName() + " in " + so.getParent();
+            return false;
+        }
+        if (!m.isDirectory()) {
+            why[0] = "no model folder at " + m;
+            return false;
+        }
+        try {
+            lib = Native.load(so.getAbsolutePath(), Lib.class);
+            lib.vosk_set_log_level(-1);
+            model = lib.vosk_model_new(m.getAbsolutePath());
+            if (model == null) {
+                why[0] = "the model at " + m + " would not load";
+                return false;
+            }
+            return true;
+        } catch (Throwable t) {
+            why[0] = t.toString();
+            return false;
+        }
+    }
+
+    /** One speaker's stream of 16 kHz mono speech. */
+    static final class Rec implements AutoCloseable {
+        private Pointer r = lib.vosk_recognizer_new(model, 16000f);
+
+        /** Feeds speech; true when an utterance has just ended (a pause), its text then is {@link #result}. */
+        boolean accept(short[] pcm) {
+            return r != null && lib.vosk_recognizer_accept_waveform_s(r, pcm, pcm.length) != 0;
+        }
+
+        String result() {
+            return r == null ? "" : text(lib.vosk_recognizer_result(r));
+        }
+
+        /** Whatever is still unfinished, as final: for when they stop talking mid-word. */
+        String finish() {
+            return r == null ? "" : text(lib.vosk_recognizer_final_result(r));
+        }
+
+        void reset() {
+            if (r != null) lib.vosk_recognizer_reset(r);
+        }
+
+        @Override
+        public void close() {
+            if (r != null) lib.vosk_recognizer_free(r);
+            r = null;
+        }
+
+        private static String text(String json) {
+            if (json == null) return "";
+            try {
+                var o = com.google.gson.JsonParser.parseString(json).getAsJsonObject();
+                return o.has("text") ? o.get("text").getAsString().trim() : "";
+            } catch (RuntimeException e) {
+                return "";
+            }
+        }
+    }
+}

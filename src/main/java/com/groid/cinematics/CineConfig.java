@@ -25,7 +25,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
-    public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES, WISP_LOG_UNKNOWN;
+    public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES, WISP_LOG_UNKNOWN, WISP_VOICE;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -98,6 +98,7 @@ public final class CineConfig {
         WISP_VISIT = b.comment("Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.").defineInRange("wispVisitMinutes", 20, 0, 600);
         WISP_SENSES = b.comment("The Wisp warns of a creeper hissing behind its player and of drowning, and can fetch, lend effects and answer questions about what is near. Off: it only knows Helvar's doings.").define("wispSenses", true);
         WISP_LOG_UNKNOWN = b.comment("Write what players say to the Wisp that it does not understand (words only, no names) to config/groidcinematics_wisp_unknown.log, so its phrasebook can be grown from real play.").define("wispLogUnknown", true);
+        WISP_VOICE = b.comment("The Wisp understands what players say on Simple Voice Chat. The audio is turned into text on the server, by a small local model (config/groidcinematics_vosk/), and thrown away; nothing is stored or sent anywhere. Needs the model set up (tools/setup_vosk.py); players can opt out with /wisp voice off.").define("wispVoice", true);
         RIDER_COOLDOWN = b.comment("Minutes between Soul Riders for one player.").defineInRange("riderCooldownMinutes", 25, 1, 1440);
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")

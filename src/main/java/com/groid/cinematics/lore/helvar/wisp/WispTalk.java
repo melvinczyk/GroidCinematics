@@ -388,6 +388,25 @@ public final class WispTalk {
         return false;
     }
 
+    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers");
+    private static final java.util.Set<String> CALLS = java.util.Set.of("hey", "hi", "yo", "ok", "okay", "hello", "ayo", "sup", "oi", "and", "so", "well", "hey,", "um", "uh");
+
+    /**
+     * Speech-to-text hears "wisp" as "whisper", "wasp", "wish", "this"... and writes no punctuation. At the start or the end of what was said (where a name goes), a word it
+     * commonly makes of the name is put back: "hey whisper come here" is "hey wisp come here". Words in the middle of a sentence are left alone.
+     */
+    public static String voiceFix(String text) {
+        List<String> w = new ArrayList<>(java.util.Arrays.asList(text.trim().toLowerCase(Locale.ROOT).split("\\s+")));
+        if (w.isEmpty() || w.size() > 25) return text;
+        int lead = 0;
+        while (lead < w.size() - 1 && lead < 2 && CALLS.contains(w.get(lead))) lead++;
+        String f = w.get(lead), last = w.get(w.size() - 1);
+        boolean call = lead > 0;
+        if (HEARD_AS.contains(f) || call && java.util.Set.of("wish", "with", "this", "west", "wits", "wisps").contains(f)) w.set(lead, "wisp");
+        else if (w.size() > 1 && (HEARD_AS.contains(last) || java.util.Set.of("wish", "wisps").contains(last) && w.size() <= 6)) w.set(w.size() - 1, "wisp");
+        return String.join(" ", w);
+    }
+
     /** For a conversation already going: a near miss of its name ("wip", "wis", "wispy") as the first or last word of a short message is its name. */
     public static boolean looseNamed(String text) {
         List<String> w = new ArrayList<>();
