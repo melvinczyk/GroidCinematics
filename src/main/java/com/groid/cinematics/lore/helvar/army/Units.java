@@ -52,6 +52,23 @@ public final class Units {
         if (inst != null && inst.getModifier(id) == null) inst.addPermanentModifier(new AttributeModifier(id, "helvar_host", plusFraction, AttributeModifier.Operation.MULTIPLY_BASE));
     }
 
+    private static final UUID PACE_ID = new UUID(0x48454C564150L, 1);
+    /** Beyond this far from its quarry a unit marches at {@link #PACE_FAR} of its speed; it closes up to full speed by {@link #PACE_NEAR}. */
+    public static final double PACE_FAR_DIST = 55, PACE_NEAR_DIST = 18, PACE_FAR = 0.5;
+
+    /** The march pace: an army comes on at a walk from afar and only breaks into its full speed when the fight is close, so it never just arrives. */
+    public static void pace(Mob m, double dist) {
+        var inst = m.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (inst == null) return;
+        double f = dist >= PACE_FAR_DIST ? PACE_FAR : dist <= PACE_NEAR_DIST ? 1 : 1 - (1 - PACE_FAR) * (dist - PACE_NEAR_DIST) / (PACE_FAR_DIST - PACE_NEAR_DIST);
+        var old = inst.getModifier(PACE_ID);
+        if (old != null) {
+            if (Math.abs(old.getAmount() - (f - 1)) < 0.02) return;
+            inst.removeModifier(PACE_ID);
+        }
+        if (f < 0.99) inst.addTransientModifier(new AttributeModifier(PACE_ID, "helvar_pace", f - 1, AttributeModifier.Operation.MULTIPLY_TOTAL));
+    }
+
     public static void add(Mob m, Attribute a, double amount) {
         var inst = m.getAttribute(a);
         UUID id = new UUID(0x48454C564153L, a.getDescriptionId().hashCode());
