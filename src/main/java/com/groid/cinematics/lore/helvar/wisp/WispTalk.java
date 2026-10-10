@@ -22,6 +22,16 @@ public final class WispTalk {
 
     private record Cue(Intent intent, double weight, String[] words, String text) {}
 
+    private static final java.util.Set<String> NAMES = java.util.Set.of("wisp", "wips", "whisp", "wisb", "wizp");
+    /** Real words close to its name that are not it. */
+    private static final java.util.Set<String> NOT_NAMES = java.util.Set.of("wish", "wise", "wasp", "wisps", "whip", "wimp", "wit", "wits", "win", "wins", "wip", "risp", "crisp", "lisp", "wisk", "wiki", "wick", "wist", "wisdom", "with", "wipe", "wire", "wine", "wind", "will", "wild", "wilt", "witch", "wipes");
+
+    /** Is this word its name, however it was typed ("wisp", "wsip", "wispp", "whisp", "wisop")? */
+    static boolean isName(String w) {
+        if (NAMES.contains(w)) return true;
+        if (w.length() < 3 || w.length() > 7 || NOT_NAMES.contains(w) || w.charAt(0) != 'w' && w.charAt(0) != 'v' && w.charAt(0) != 'q') return false;
+        return distance(w, "wisp") <= 1 || distance(w, "whisp") <= 1;
+    }
     /** Words that carry nothing for meaning: slang address and hedges ("bro", "bruh", "lowkey", "um"), dropped on both sides before cues are matched. */
     private static final java.util.Set<String> FILLER = new java.util.HashSet<>(java.util.Arrays.asList(
             "bro", "bruh", "bru", "brah", "brother", "bruv", "dude", "dud", "fam", "mate", "bud", "buddy", "homie", "chief", "bestie", "twin", "gang", "lowkey", "highkey", "ngl", "tbh", "imo", "imho", "literally", "actually",
@@ -263,7 +273,7 @@ public final class WispTalk {
             else if (b.length() > 0) {
                 String w = b.toString();
                 b.setLength(0);
-                if (w.equals("wisp") || w.equals("wisps") || w.equals("wips") || w.equals("whisp") || w.equals("please") || w.equals("pls") || w.equals("plz")) continue;
+                if (w.equals("wisps") || isName(w) || w.equals("please") || w.equals("pls") || w.equals("plz")) continue;
                 if (w.length() > 3 && w.endsWith("s") && !w.endsWith("ss") && !w.endsWith("us") && !w.endsWith("is")) w = w.substring(0, w.length() - 1);
                 out.add(w);
             }
@@ -306,7 +316,6 @@ public final class WispTalk {
         return bang >= 2 || (letters >= 4 && up >= letters * 0.8);
     }
 
-    private static final java.util.Set<String> NAMES = java.util.Set.of("wisp", "wips", "whisp", "wisb", "wizp");
     /** What may stand before its name when it is being spoken to ("hey wisp", "ok so wisp"). */
     private static final java.util.Set<String> LEAD = new java.util.HashSet<>(java.util.Arrays.asList("hey", "hi", "yo", "ayo", "oi", "oy", "hello", "hiya", "heya", "sup", "ok", "okay", "aight", "so", "um", "uh", "well", "and", "but", "please",
             "pls", "plz", "bro", "bruh", "dude", "man", "thanks", "thank", "ty", "thx", "sorry", "lol", "hmm", "wait", "no", "yes", "yeah", "nah", "yep", "ey", "eyo", "heyo", "bet", "fr", "omg", "oh", "ah", "hold", "on", "hang", "little", "dear",
@@ -338,7 +347,7 @@ public final class WispTalk {
         }
         String lower = text.toLowerCase(Locale.ROOT);
         for (int i = 0; i < w.size(); i++) {
-            if (!NAMES.contains(w.get(i))) continue;
+            if (!isName(w.get(i))) continue;
             String before = i > 0 ? w.get(i - 1) : "";
             boolean last = true;
             for (int j = i + 1; j < w.size() && last; j++) last = TRAIL.contains(w.get(j));
@@ -359,7 +368,7 @@ public final class WispTalk {
 
     /** Was the Wisp named at all (even as a thing talked about)? */
     public static boolean named(String text) {
-        for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisp") || w.equals("wisps") || w.equals("wips") || w.equals("whisp")) return true;
+        for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisps") || isName(w)) return true;
         return false;
     }
 

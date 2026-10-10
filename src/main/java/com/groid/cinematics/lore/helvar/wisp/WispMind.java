@@ -126,7 +126,7 @@ public final class WispMind {
         if (mood == Wisps.Mood.OFF && !named) return;
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         long now = level.getGameTime();
-        if (now - m.at < 15) return;
+        if (now - m.at < 5) return;
         Parse parse = WispTalk.parse(text);
         List<String> toks = WispTalk.tokens(text);
         if (!named && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
@@ -765,7 +765,7 @@ public final class WispMind {
                     count = -1;
                     continue;
                 }
-                if (tk.length() >= 2 && !FETCH_STOP.contains(tk)) q.add(tk);
+                if (tk.length() >= 2 && !FETCH_STOP.contains(tk) && !(tk.length() > 3 && tk.endsWith("s") && FETCH_STOP.contains(tk.substring(0, tk.length() - 1)))) q.add(tk);
             }
             if (stack && count >= 0) count = Math.max(1, count) * 64;
             if (!q.isEmpty()) out.add(new Seg(count, q, null));
@@ -781,11 +781,12 @@ public final class WispMind {
      * theirs or has not been looted. {@code follow}: this was not asked as a fetch (a later "and 2 iron ingots"), so say nothing if nothing matches.
      */
     private static List<String> fetch(ServerLevel level, ServerPlayer p, Wisp w, String text, Memory m, boolean follow) {
+        if (w.busy() && w.sweeping() && !follow) w.halt();                   // only waiting for drops: this job comes first
         if (w.busy()) return follow ? null : L(any(w.getRandom(), new String[]{"One job at a time. I'm still on the last one.", "Hold on, I'm still on the last one.", "Almost done with this one. Then yours."}));
         List<String> all = WispTalk.tokens(text);
         boolean generic = false, that = false, sustained = false;
         for (String t : all) {
-            generic |= GENERIC.contains(t);
+            generic |= GENERIC.contains(t) || (t.length() > 3 && t.endsWith("s") && GENERIC.contains(t.substring(0, t.length() - 1)));
             that |= t.equals("that") || t.equals("this") || t.equals("it");
             sustained |= t.equals("while") || t.equals("keep") || t.equals("gather") || t.equals("sweep") || t.equals("everything");
         }
@@ -810,7 +811,7 @@ public final class WispMind {
                 w.errand(List.of(new Wisp.Stop(null, best.getUUID(), s -> true, -1, false)));
                 return L(any(w.getRandom(), new String[]{"On it.", "Got it.", "Fetching."}));
             }
-            w.gather(s -> !s.isEmpty(), 20 * 45, 40);                       // the drops, all of them
+            w.gather(s -> !s.isEmpty(), 20 * 60 * 5, 100000);               // the drops, all of them, until they say stop or have no room
             return L(any(w.getRandom(), new String[]{"On it. Sweeping up the drops.", "Collecting everything.", "Got it. I'll gather them up.", "Right, rounding them up."}));
         }
 
@@ -819,7 +820,7 @@ public final class WispMind {
             boolean any = false;
             for (ItemEntity it : ground) any |= want.test(it.getItem());
             if (any) {
-                w.gather(want, 20 * 45, 40);
+                w.gather(want, 20 * 60 * 5, 100000);
                 return L("Alright. I'll bring you " + String.join(" ", segs.get(0).q) + " for a bit.");
             }
         }

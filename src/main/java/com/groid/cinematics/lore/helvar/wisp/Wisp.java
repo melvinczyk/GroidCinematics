@@ -32,7 +32,7 @@ import java.util.UUID;
  * against Helvar. It is called up (out of a spiral of blue light) when something of his stirs near its player, says what it is in a speech bubble
  * over its head ({@link Wisps}), points out what matters (it marks the Standard-Bearer, the Binder, the Clerk), spots the player's way back to
  * their grave, spares a spark when they are nearly dead, and tells them how warm Helvar's attention is when clicked. Sneak-click and it leaves
- * them be. It cannot be hurt, hurts nothing and is nobody's target. It hovers ahead of its player and to the right, where they can see it.
+ * them be. It cannot be hurt, hurts nothing and is nobody's target. It hovers ahead of its player and to the left, where they can see it.
  */
 public final class Wisp extends PathfinderMob {
     /** The tick it pops into being (the light has gathered), and the tick it may begin to speak. */
@@ -224,7 +224,7 @@ public final class Wisp extends PathfinderMob {
 
     /** How far from its player it will go for anything, and how fast it flies when it does (blocks a tick): it is a helper, not a courier. */
     public static final int REACH = 20;
-    private static final double FETCH_SPEED = 0.2;
+    private static final double FETCH_SPEED = 0.4;
 
     /** Goes to each stop in turn, takes what it was sent for and brings it all to its player in one trip. */
     public void errand(java.util.List<Stop> list) {
@@ -256,6 +256,12 @@ public final class Wisp extends PathfinderMob {
         stay(ticks + 20 * 10);
     }
 
+    /** Could {@code p} take this stack into their inventory (a free slot, or a stack of it with space)? */
+    private static boolean roomFor(Player p, ItemStack st) {
+        var inv = p.getInventory();
+        return inv.getFreeSlot() >= 0 || inv.getSlotWithRemainingSpace(st) >= 0;
+    }
+
     public boolean gathering() {
         return gatherUntil > tickCount;
     }
@@ -281,15 +287,15 @@ public final class Wisp extends PathfinderMob {
         return entityData.get(LEAVING) > 0;
     }
 
-    /** Where it hovers for {@code p}: ahead and to the right, at about eye height, where they can see it. */
+    /** Where it hovers for {@code p}: ahead and to the left, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
         return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F);
     }
 
-    /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the right, ahead, a little below their eyes. */
+    /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the left, ahead, a little below their eyes. */
     public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob, float sprint) {
-        Vec3 right = Vec3.directionFromRotation(0, yRot + 90), ahead = Vec3.directionFromRotation(0, yRot);
-        return pos.add(right.scale(1.8 + 0.7 * sprint)).add(ahead.scale(2.6)).add(0, eye - 0.3 + bob, 0);
+        Vec3 left = Vec3.directionFromRotation(0, yRot - 90), ahead = Vec3.directionFromRotation(0, yRot);
+        return pos.add(left.scale(1.8 + 0.7 * sprint)).add(ahead.scale(2.6)).add(0, eye - 0.3 + bob, 0);
     }
 
     private static double bobAt(double t) {
@@ -342,6 +348,11 @@ public final class Wisp extends PathfinderMob {
 
     public boolean busy() {
         return task != Task.NONE;
+    }
+
+    /** Only waiting for drops to sweep up (not on an errand): a new job may interrupt that. */
+    public boolean sweeping() {
+        return task == Task.SEARCH;
     }
 
     /** Queues a line. {@code first}: ahead of what already waits. At most a few wait: it never builds up a backlog of talk. It stays until they are said. */
@@ -426,7 +437,7 @@ public final class Wisp extends PathfinderMob {
                 if (cur.chest() != null) {
                     if (flyTo(Vec3.atCenterOf(cur.chest()).add(0, 0.8, 0), 0.9)) {
                         if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
-                            java.util.List<ItemStack> got = WispItems.take(sl, cur.chest(), sp, cur.want(), cur.count());
+                            java.util.List<ItemStack> got = WispItems.take(sl, cur.chest(), sp, cur.want().and(st -> roomFor(sp, st)), cur.count());
                             if (!got.isEmpty()) {
                                 haul.addAll(got);
                                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
@@ -450,15 +461,27 @@ public final class Wisp extends PathfinderMob {
                 }
             }
             case SEARCH -> {
-                if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > 20 * 6) {
+                if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > (selfStarted ? 20 * 6 : 20 * 60)) {
                     task = Task.NONE;
                     if (!selfStarted) tell(gatherLeft <= 0 ? "That's my limit. My arms are tired. I don't have arms." : "That's all I can see.", true);
                     return false;
                 }
                 if (tickCount % 10 == 0) {
                     ItemEntity best = null;
-                    for (ItemEntity it : sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(REACH), it -> it.isAlive() && it.tickCount > 5 && want.test(it.getItem()) && (!selfStarted || it.getOwner() == null)))
+                    boolean full = false;
+                    for (ItemEntity it : sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(REACH), it -> it.isAlive() && it.tickCount > 5 && want.test(it.getItem()) && (!selfStarted || it.getOwner() == null))) {
+                        if (!roomFor(p, it.getItem())) {                          // nowhere to put it: it stops (once they make room, ask again)
+                            full = true;
+                            continue;
+                        }
                         if (best == null || it.distanceToSqr(p) < best.distanceToSqr(p)) best = it;
+                    }
+                    if (best == null && full) {
+                        task = Task.NONE;
+                        gatherUntil = 0;
+                        tell("Your inventory's full. I'll stop picking up.", true);
+                        return false;
+                    }
                     if (best != null) {
                         stops.clear();
                         stops.add(new Stop(null, best.getUUID(), want, -1, true));
