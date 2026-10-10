@@ -61,7 +61,21 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
     @Override
     public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
+        Vec3 d = w.orbitShift(partial);
+        if (d == null) {
+            super.render(w, yaw, partial, ps, buffers, light);
+            return;
+        }
+        ps.pushPose();
+        ps.translate(d.x, d.y, d.z);
         super.render(w, yaw, partial, ps, buffers, light);
+        ps.popPose();
+    }
+
+    /** In orbit it is drawn beside its player wherever the server last had it, so it is never culled for being a few ticks behind. */
+    @Override
+    public boolean shouldRender(Wisp w, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+        return w.orbitShift(0F) != null || super.shouldRender(w, frustum, x, y, z);
     }
 
     /** After the world's particles: every wisp's speech bubble, over everything that is in the world. */
@@ -77,7 +91,9 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             float partial = e.getPartialTick();
             PoseStack ps = e.getPoseStack();
             ps.pushPose();
-            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z);
+            Vec3 d = w.orbitShift(partial);
+            if (d == null) d = Vec3.ZERO;
+            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x + d.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y + d.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z + d.z);
             any |= bubble(mc, w, partial, ps, buffers);
             ps.popPose();
         }
@@ -90,7 +106,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         float in = Math.min(1F, age / 6F), out = Math.max(0F, Math.min(1F, (life - age) / 8F)), a = in * out;
         if (a <= 0.03F) return false;
         Font font = mc.font;
-        List<FormattedCharSequence> lines = font.split(Component.literal(said), 112);
+        List<FormattedCharSequence> lines = font.split(Component.literal(said), 150);
         int width = 0;
         for (FormattedCharSequence l : lines) width = Math.max(width, font.width(l));
         float pad = 5F, lh = 10F, bw = width + pad * 2, bh = lines.size() * lh + pad * 2 - 2F;
@@ -142,12 +158,13 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     }
 
     public static final class Model extends EntityModel<Wisp> {
-        private final ModelPart root, body, tail;
+        private final ModelPart root, body, tail, mouth;
 
         public Model(ModelPart root) {
             this.root = root;
             this.body = root.getChild("wisp").getChild("body");
             this.tail = body.getChild("tail");
+            this.mouth = body.getChild("mouth");
         }
 
         public static LayerDefinition layer() {
@@ -155,6 +172,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             PartDefinition wisp = mesh.getRoot().addOrReplaceChild("wisp", CubeListBuilder.create(), PartPose.offset(0F, 24F, 0F));
             PartDefinition body = wisp.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -4.5F, -4F, 8F, 9F, 8F), PartPose.offset(0F, -7.5F, 0F));
             body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 17).addBox(-4F, 0F, -4F, 8F, 3F, 8F), PartPose.offset(0F, 4.5F, 0F));
+            body.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 28).addBox(-1F, 1.5F, -4.02F, 2F, 3F, 1F), PartPose.ZERO);        // the glowing mouth: its own part, so it can come and go
             return LayerDefinition.create(mesh, 32, 32);
         }
 
@@ -164,6 +182,10 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
             tail.yRot = age * 0.18F;
             tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
+            // talking: the glowing mouth goes (it is the body's own colour then) and comes back, quickly, only for as long as the words take; at rest it is open
+            String said = w.said();
+            boolean talking = !said.isEmpty() && w.bubbleAge(0F) < 6 + said.length() * 0.8F;
+            mouth.visible = !talking || (Math.sin(age * 1.9F) > -0.2 && Math.sin(age * 0.6F) > -0.6);
         }
 
         @Override
