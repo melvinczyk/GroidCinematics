@@ -29,6 +29,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import com.groid.cinematics.net.CineNetwork;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -158,10 +159,21 @@ public final class Ledger {
         e.snap = SoulClone.snapshot(p);
         e.told = false;
         d.setDirty();
+        sync(p, true);
         if (p.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 50, 0.4, 0.9, 0.4, 0.12);
             level.playSound(null, p.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.6F, 0.5F);
         }
+    }
+
+    /** Tells the player's client whether they are in the ledger (the Soul Clerk's page shows ENTERED). */
+    private static void sync(ServerPlayer p, boolean on) {
+        CineNetwork.send(p, new CineNetwork.EnteredState(on));
+    }
+
+    @SubscribeEvent
+    public static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.getServer() != null) sync(p, entered(p.getServer(), p.getUUID()));
     }
 
     private static void tell(ServerPlayer p, Entry e) {
@@ -193,6 +205,7 @@ public final class Ledger {
         if (e.getSource().getEntity() instanceof ServerPlayer killer) ExperienceOrb.award(level, c.position(), 60);
         ServerPlayer owner = server.getPlayerList().getPlayer(c.owner());
         if (owner != null) {
+            sync(owner, false);
             owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
             owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
             owner.displayClientMessage(Component.literal("Your name is struck from the ledger.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
@@ -302,7 +315,11 @@ public final class Ledger {
     public static boolean free(MinecraftServer server, UUID player) {
         Data d = data(server);
         boolean had = d.entries.remove(player) != null;
-        if (had) d.setDirty();
+        if (had) {
+            d.setDirty();
+            ServerPlayer p = server.getPlayerList().getPlayer(player);
+            if (p != null) sync(p, false);
+        }
         return had;
     }
 
