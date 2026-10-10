@@ -899,10 +899,17 @@ public final class Wisps {
     }
 
     /** What a player says (in chat when it is named or is listening, or {@code /wisp ask}) goes to {@link WispMind}. */
-    @SubscribeEvent
+    private static final String DEAF = "GroidWispDeaf";
+
+    /** Does it listen to this player's chat? On unless they turned it off ({@code /wisp listen off}). */
+    static boolean listens(ServerPlayer p) {
+        return !p.getPersistentData().getBoolean(DEAF);
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST, receiveCanceled = true)
     public static void chat(ServerChatEvent e) {
         ServerPlayer p = e.getPlayer();
-        if (!CineConfig.WISP.get() || !(p.level() instanceof ServerLevel level)) return;
+        if (!CineConfig.WISP.get() || !listens(p) || !(p.level() instanceof ServerLevel level)) return;
         String msg = e.getRawText();
         Wisp w = existing(level, p);
         boolean named = WispTalk.addressed(msg);                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
@@ -920,8 +927,10 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").requires(src -> src.hasPermission(2)).executes(c -> call(c.getSource().getPlayerOrException()) ? 1 : 0);
-        root.then(Commands.literal("off").executes(c -> {
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
+        root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
+                .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
+        root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             setMood(p, Mood.OFF);
             UUID id = LIVE.get(p.getUUID());
@@ -929,19 +938,27 @@ public final class Wisps {
             c.getSource().sendSuccess(() -> Component.literal("Your Wisp will not appear. (\"wisp come back\" in chat, or /wisp, brings it back.)"), false);
             return 1;
         }));
-        root.then(Commands.literal("on").executes(c -> mood(c.getSource().getPlayerOrException(), Mood.NORMAL, c.getSource(), "Your Wisp may appear again: for warnings, and now and then for a visit.")));
-        root.then(Commands.literal("quiet").executes(c -> mood(c.getSource().getPlayerOrException(), Mood.QUIET, c.getSource(), "Your Wisp will only come for something urgent.")));
-        root.then(Commands.literal("chatty").executes(c -> mood(c.getSource().getPlayerOrException(), Mood.FOND, c.getSource(), "Your Wisp will stay longer, chat, and visit more.")));
-        root.then(Commands.literal("status").executes(c -> {
+        root.then(Commands.literal("on").requires(src -> src.hasPermission(2)).executes(c -> mood(c.getSource().getPlayerOrException(), Mood.NORMAL, c.getSource(), "Your Wisp may appear again: for warnings, and now and then for a visit.")));
+        root.then(Commands.literal("quiet").requires(src -> src.hasPermission(2)).executes(c -> mood(c.getSource().getPlayerOrException(), Mood.QUIET, c.getSource(), "Your Wisp will only come for something urgent.")));
+        root.then(Commands.literal("chatty").requires(src -> src.hasPermission(2)).executes(c -> mood(c.getSource().getPlayerOrException(), Mood.FOND, c.getSource(), "Your Wisp will stay longer, chat, and visit more.")));
+        root.then(Commands.literal("status").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             c.getSource().sendSuccess(() -> Component.literal("Your Wisp is " + mood(p).name().toLowerCase() + " (bond " + p.getPersistentData().getInt(BOND) + "). Say 'wisp, ...' in chat."), false);
             return 1;
         }));
-        root.then(Commands.literal("ask").then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+        root.then(Commands.literal("ask").requires(src -> src.hasPermission(2)).then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
             WispMind.hear(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text"), true);
             return 1;
         })));
         e.getDispatcher().register(root);
+    }
+
+    /** {@code /wisp listen [on|off]}: whether it reads their chat (on) or only answers the commands (off). Bare {@code /wisp listen} flips it. */
+    private static int listen(CommandSourceStack src, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        p.getPersistentData().putBoolean(DEAF, !on);
+        src.sendSuccess(() -> Component.literal(on ? "Your Wisp is listening to your chat again." : "Your Wisp has stopped listening to your chat. (/wisp listen on to undo.)"), false);
+        return 1;
     }
 
     private static int mood(ServerPlayer p, Mood m, CommandSourceStack src, String msg) {

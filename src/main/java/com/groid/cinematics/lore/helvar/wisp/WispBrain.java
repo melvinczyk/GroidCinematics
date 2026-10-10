@@ -169,7 +169,7 @@ final class WispBrain {
         if (at != null && now >= at) {
             COLLECT.remove(p.getUUID());
             if (!paused(p, PICKUP, now) && !level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty()).isEmpty()) {
-                w.gather(s -> !s.isEmpty(), 20 * 20, 24, true);
+                w.gather(s -> !s.isEmpty(), 20 * 60 * 5, 100000, true);
                 return;
             }
         }
