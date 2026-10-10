@@ -35,9 +35,9 @@ import java.util.UUID;
  */
 public final class Wisp extends PathfinderMob {
     /** The tick it pops into being (the light has gathered), and the tick it may begin to speak. */
-    public static final int POP = 34, RISE = 46;
+    public static final int POP = 18, RISE = 24;
     /** Ticks of the farewell. */
-    public static final int LEAVE = 26;
+    public static final int LEAVE = 12;
     private static final EntityDataAccessor<Integer> LEAVING = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SAY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
@@ -57,13 +57,17 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, FETCH, BRING, SEARCH, DIVE, INSIDE }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE }
+    /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
+    public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
+    private static final int HAUL_MAX = 12;
     private Task task = Task.NONE;
-    private UUID fetchId;
-    private ItemStack carried = ItemStack.EMPTY;
-    private BlockPos fetchBlock;                  // a chest it is going to, or null (it is going to an item on the ground)
+    private final java.util.ArrayDeque<Stop> stops = new java.util.ArrayDeque<>();
+    private Stop cur;
+    private final java.util.List<ItemStack> haul = new java.util.ArrayList<>();
     private java.util.function.Predicate<ItemStack> want;
-    private int takeMax = 16, gatherUntil, gatherLeft, searching;
+    private int gatherUntil, gatherLeft, searching;
+    private boolean selfStarted;                  // it began gathering on its own: skips what the player dropped, and is quiet about it
     private int taskTicks, insideTicks;
     private Runnable onExit;
     private float fade = 1F, fadeO = 1F;          // client: how much of it shows (it vanishes into its player)
@@ -165,23 +169,12 @@ public final class Wisp extends PathfinderMob {
     public static final int REACH = 20;
     private static final double FETCH_SPEED = 0.2;
 
-    /** Goes and gets {@code item} (on the ground) and brings it to its player. */
-    public void fetch(ItemEntity item) {
-        task = Task.FETCH;
-        fetchId = item.getUUID();
-        fetchBlock = null;
-        taskTicks = 0;
-        brief = false;
-        stay(20 * 40);
-    }
-
-    /** Goes to the chest at {@code at}, takes up to {@code max} of what matches, and brings it. */
-    public void fetchFrom(BlockPos at, java.util.function.Predicate<ItemStack> wanted, int max) {
-        task = Task.FETCH;
-        fetchBlock = at;
-        fetchId = null;
-        want = wanted;
-        takeMax = max;
+    /** Goes to each stop in turn, takes what it was sent for and brings it all to its player in one trip. */
+    public void errand(java.util.List<Stop> list) {
+        stops.clear();
+        stops.addAll(list);
+        cur = null;
+        task = Task.ERRAND;
         taskTicks = 0;
         brief = false;
         stay(20 * 40);
@@ -189,10 +182,18 @@ public final class Wisp extends PathfinderMob {
 
     /** For {@code ticks}, keeps bringing what matches {@code wanted} from the ground near its player (at most {@code stacks}). */
     public void gather(java.util.function.Predicate<ItemStack> wanted, int ticks, int stacks) {
+        gather(wanted, ticks, stacks, false);
+    }
+
+    /** {@code self}: it decided to do this itself (after a kill): it leaves what its player threw down, and says nothing when it is done. */
+    public void gather(java.util.function.Predicate<ItemStack> wanted, int ticks, int stacks, boolean self) {
+        selfStarted = self;
         want = wanted;
         gatherUntil = tickCount + ticks;
         gatherLeft = stacks;
         searching = 0;
+        stops.clear();
+        cur = null;
         task = Task.SEARCH;
         brief = false;
         stay(ticks + 20 * 10);
@@ -230,7 +231,7 @@ public final class Wisp extends PathfinderMob {
 
     /** How long a line stays up: the same sum on the server (when to clear) and the client (when to fade). */
     public static int duration(String text) {
-        return 70 + text.length() * 3;
+        return 40 + (int) (text.length() * 1.7);
     }
 
     /** Ticks the current line has been up, with the partial tick. */
@@ -240,7 +241,7 @@ public final class Wisp extends PathfinderMob {
 
     /** 0..~1.15: how big it is drawn now: nothing until it pops, then up with a little overshoot; and back to nothing as it leaves. */
     public float size(float partial) {
-        float t = Math.max(0F, Math.min(1F, (tickCount + partial - POP) / 14F));
+        float t = Math.max(0F, Math.min(1F, (tickCount + partial - POP) / 8F));
         float up = t < 1F ? 1F + 2.7F * (float) Math.pow(t - 1F, 3) + 1.7F * (float) Math.pow(t - 1F, 2) : 1F;
         if (tickCount + partial < POP) up = 0F;
         float away = leaving() ? Math.max(0F, (entityData.get(LEAVING) - partial) / LEAVE) : 1F;
@@ -271,6 +272,7 @@ public final class Wisp extends PathfinderMob {
     public void dismiss(String line) {
         lines.clear();
         lines.add(line);
+        if (say > 1) say = 1;                       // what it was saying is cut short: it was told to go
         lifeUntil = 0;
         bye = true;
     }
@@ -307,49 +309,61 @@ public final class Wisp extends PathfinderMob {
         lifeUntil = Math.max(lifeUntil, tickCount + 60);
         taskTicks++;
         switch (task) {
-            case FETCH -> {
-                if (fetchBlock != null) {
-                    if (taskTicks > 20 * 25) return endTrip("I couldn't get there.");
-                    if (flyTo(Vec3.atCenterOf(fetchBlock).add(0, 0.8, 0), 0.9)) {
-                        carried = p instanceof net.minecraft.server.level.ServerPlayer sp ? WispItems.take(sl, fetchBlock, sp, want, takeMax) : ItemStack.EMPTY;
-                        if (carried.isEmpty()) return endTrip("It wasn't there after all.");
+            case ERRAND -> {
+                if (cur == null) {
+                    cur = stops.pollFirst();
+                    taskTicks = 0;
+                    if (cur == null) {                                          // every stop is done: take it all to them
+                        if (haul.isEmpty()) return endTrip(gathering() ? null : "There was nothing to bring.");
                         task = Task.BRING;
-                        taskTicks = 0;
-                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                        return true;
                     }
-                } else {
-                    if (!(sl.getEntity(fetchId) instanceof ItemEntity it) || !it.isAlive() || taskTicks > 20 * 25 || it.distanceToSqr(p) > (double) (REACH + 4) * (REACH + 4))
-                        return endTrip(gathering() ? null : "Gone before I got there.");
-                    if (flyTo(it.position().add(0, 0.35, 0), 0.5)) {
-                        carried = it.getItem().copy();
-                        it.discard();
-                        task = Task.BRING;
-                        taskTicks = 0;
-                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                }
+                if (taskTicks > 20 * 25) {                                      // could not get there: on to the next
+                    cur = null;
+                    return true;
+                }
+                if (cur.chest() != null) {
+                    if (flyTo(Vec3.atCenterOf(cur.chest()).add(0, 0.8, 0), 0.9)) {
+                        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+                            java.util.List<ItemStack> got = WispItems.take(sl, cur.chest(), sp, cur.want(), cur.count());
+                            if (!got.isEmpty()) {
+                                haul.addAll(got);
+                                level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                            }
+                        }
+                        cur = null;
                     }
+                } else if (!(sl.getEntity(cur.ground()) instanceof ItemEntity it) || !it.isAlive() || it.distanceToSqr(p) > (double) (REACH + 4) * (REACH + 4)) {
+                    cur = null;                                                  // gone before it got there
+                } else if (flyTo(it.position().add(0, 0.35, 0), 0.5)) {
+                    pick(sl, it, cur);
+                    cur = null;
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
                 }
             }
             case BRING -> {
                 if (flyTo(p.position().add(0, 1.0, 0), 1.3) || taskTicks > 20 * 25) {
+                    gatherLeft -= haul.size();
                     drop(p);
-                    gatherLeft--;
-                    return endTrip(gathering() ? null : "Delivery.");
+                    return endTrip(gathering() ? null : DONE[random.nextInt(DONE.length)]);
                 }
             }
             case SEARCH -> {
                 if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > 20 * 6) {
                     task = Task.NONE;
-                    tell(gatherLeft <= 0 ? "That's my limit. My arms are tired. I don't have arms." : "That's all I can see.", true);
+                    if (!selfStarted) tell(gatherLeft <= 0 ? "That's my limit. My arms are tired. I don't have arms." : "That's all I can see.", true);
                     return false;
                 }
                 if (tickCount % 10 == 0) {
                     ItemEntity best = null;
-                    for (ItemEntity it : sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(REACH), it -> it.isAlive() && it.tickCount > 5 && want.test(it.getItem())))
+                    for (ItemEntity it : sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(REACH), it -> it.isAlive() && it.tickCount > 5 && want.test(it.getItem()) && (!selfStarted || it.getOwner() == null)))
                         if (best == null || it.distanceToSqr(p) < best.distanceToSqr(p)) best = it;
                     if (best != null) {
-                        fetchId = best.getUUID();
-                        fetchBlock = null;
-                        task = Task.FETCH;
+                        stops.clear();
+                        stops.add(new Stop(null, best.getUUID(), want, -1, true));
+                        cur = null;
+                        task = Task.ERRAND;
                         taskTicks = 0;
                         searching = 0;
                         return true;
@@ -399,8 +413,8 @@ public final class Wisp extends PathfinderMob {
 
     /** A trip is over: on with the search if it is gathering, else done (and it says {@code line}, if any). */
     private boolean endTrip(String line) {
-        fetchBlock = null;
-        fetchId = null;
+        cur = null;
+        stops.clear();
         if (gathering() && gatherLeft > 0) {
             task = Task.SEARCH;
             searching = 0;
@@ -412,22 +426,42 @@ public final class Wisp extends PathfinderMob {
         return false;
     }
 
+    private static final String[] DONE = {"Delivery.", "Here you go.", "Got 'em.", "Special delivery.", "There. All yours."};
+
+    /** Takes what it came for off a dropped item (and, when sweeping, the matching items lying near it too, up to a full armful). */
+    private void pick(ServerLevel sl, ItemEntity it, Stop s) {
+        take(it, s.count());
+        if (!s.sweep()) return;
+        for (ItemEntity o : sl.getEntitiesOfClass(ItemEntity.class, it.getBoundingBox().inflate(3.5), o -> o != it && o.isAlive() && o.tickCount > 5 && s.want().test(o.getItem()) && (!selfStarted || o.getOwner() == null)))
+            if (haul.size() < HAUL_MAX) take(o, -1);
+    }
+
+    private void take(ItemEntity it, int count) {
+        ItemStack st = it.getItem();
+        int n = count < 0 ? st.getCount() : Math.min(count, st.getCount());
+        if (n <= 0) return;
+        haul.add(st.split(n));
+        if (st.isEmpty()) it.discard();
+        else it.setItem(st);
+    }
+
     private void drop(Player p) {
-        if (carried.isEmpty()) return;
-        ItemEntity e = new ItemEntity(level(), p.getX(), p.getY() + 0.6, p.getZ(), carried);
-        e.setPickUpDelay(0);
-        e.setDeltaMovement(0, 0.12, 0);
-        level().addFreshEntity(e);
-        carried = ItemStack.EMPTY;
+        for (ItemStack st : haul) {
+            if (st.isEmpty()) continue;
+            ItemEntity e = new ItemEntity(level(), p.getX(), p.getY() + 0.6, p.getZ(), st);
+            e.setPickUpDelay(0);
+            e.setDeltaMovement((random.nextDouble() - 0.5) * 0.1, 0.12, (random.nextDouble() - 0.5) * 0.1);
+            level().addFreshEntity(e);
+        }
+        haul.clear();
     }
 
     /** It never takes what it was carrying with it. */
     @Override
     public void remove(RemovalReason reason) {
-        if (!level().isClientSide && !carried.isEmpty() && reason.shouldDestroy()) {
-            ItemEntity e = new ItemEntity(level(), getX(), getY(), getZ(), carried);
-            level().addFreshEntity(e);
-            carried = ItemStack.EMPTY;
+        if (!level().isClientSide && !haul.isEmpty() && reason.shouldDestroy()) {
+            for (ItemStack st : haul) if (!st.isEmpty()) level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), st));
+            haul.clear();
         }
         super.remove(reason);
     }
@@ -445,9 +479,9 @@ public final class Wisp extends PathfinderMob {
         Vec3 goal = spot(p, Math.sin(tickCount * 0.09) * 0.14 + Math.sin(tickCount * 0.23) * 0.04);
         if (tickCount < POP) {
             // the light gathers where it will stand; it keeps to its player's side while they move
-            setPos(position().add(goal.subtract(position()).scale(0.25)));
-            if (tickCount == 2) level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.3F);
-            if (tickCount == 18) level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.6F, 1.1F);
+            setPos(position().add(goal.subtract(position()).scale(0.4)));
+            if (tickCount == 1) level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.3F);
+            if (tickCount == 9) level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.6F, 1.1F);
             if (tickCount == POP) {
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.5F);
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 2.0F);
@@ -533,13 +567,13 @@ public final class Wisp extends PathfinderMob {
             Player near = level().getNearestPlayer(this, 12);
             double ground = near != null ? near.getY() + 0.05 : y - 1.6;
             double t = tickCount / (double) POP;
-            if (tickCount < 20 && tickCount % 4 == 0)
+            if (tickCount < 11 && tickCount % 2 == 0)
                 for (int i = 0; i < 4; i++) {
-                    double a = i * Math.PI / 2 + tickCount * 0.2, r = 0.25 + tickCount * 0.055;
+                    double a = i * Math.PI / 2 + tickCount * 0.2, r = 0.25 + tickCount * 0.1;
                     level().addParticle(ParticleTypes.SOUL, x + Math.cos(a) * r, ground, z + Math.sin(a) * r, 0, 0.02, 0);
                 }
             if (tickCount % 2 == 0) {
-                double a = tickCount * 0.6, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
+                double a = tickCount * 1.1, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
                 level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
             }
         } else if (tickCount == POP) {
@@ -549,7 +583,7 @@ public final class Wisp extends PathfinderMob {
             }
         } else if (leaving()) {
             int left = entityData.get(LEAVING);
-            if (left % 3 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(left * 0.7) * 0.35, y + (LEAVE - left) * 0.05, z + Math.sin(left * 0.7) * 0.35, 0, 0.03, 0);
+            if (left % 2 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(left * 0.7) * 0.35, y + (LEAVE - left) * 0.11, z + Math.sin(left * 0.7) * 0.35, 0, 0.03, 0);
         } else if (inside()) {
             // glowing within its player: a little blue light now and then at their middle
             Player near = level().getNearestPlayer(this, 6);

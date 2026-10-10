@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, NEVER, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -24,6 +24,7 @@ public final class WispTalk {
 
     private static final List<Cue> CUES = new ArrayList<>();
     private static final Map<String, String> TALLIES = new java.util.LinkedHashMap<>();
+    private static final Map<String, String> CHATS = new java.util.LinkedHashMap<>();
     private static final Map<String, String> STRUCTURES = new java.util.LinkedHashMap<>(), TOPICS = new java.util.LinkedHashMap<>(), GIFTS = new java.util.LinkedHashMap<>();
     private static final String[] LOCATE_WORDS = {"is there", "are there", "any", "where", "find", "nearest", "closest", "locate", "direction", "far", "which way", "way to", "take me"};
 
@@ -34,22 +35,31 @@ public final class WispTalk {
     static {
         cue(Intent.HELLO, 2, "hello", "greetings", "good morning", "good evening", "hullo", "howdy");
         cue(Intent.HELLO, 1.5, "hi", "hey", "yo", "sup", "hiya");
-        cue(Intent.THANKS, 2, "thanks", "thank you", "thx", "cheers", "good job", "well done", "nice one", "appreciate it", "love you", "ty");
+        // slang: "AYO WISP" is a hello, not a cry for help
+        cue(Intent.HELLO, 2, "ayo", "ayyo", "ayooo", "ayyy", "aye", "oi", "oy", "oi oi", "heyo", "hey there", "hi there", "hello there", "hey you", "wsg", "wassup", "wazzup", "whaddup", "wsup", "whats good",
+                "ello", "hola", "ahoy", "psst", "pssst", "yoo", "yooo", "yoyo", "heyy", "heyyy", "hii", "hiii", "helloo", "hellooo", "hey buddy", "hey pal", "yo yo", "greeting", "ey", "eyo", "wb", "welcome back",
+                "good to see you", "long time no see", "miss me");
+        cue(Intent.THANKS, 2, "thanks", "thank you", "thx", "cheers", "good job", "well done", "nice one", "appreciate it", "love you", "ty", "tysm", "thanks a lot", "thank you so much", "much appreciated", "youre the best", "best wisp", "good wisp", "goat", "youre a legend", "legend", "gg", "wp", "pog", "poggers", "based", "clutch",
+                "lifesaver", "saved me", "youre great", "youre amazing", "youre cute", "i love you", "ily", "good boy", "good girl", "proud of you");
         cue(Intent.SORRY, 2.2, "sorry", "im sorry", "my bad", "apologies", "i apologise", "forgive me", "didnt mean it");
-        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "boring", "lame");
+        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "boring", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic", "bruh moment");
         cue(Intent.STATUS, 2.2, "status", "are you on", "are you off", "are you quiet", "what mood", "how do you feel about me", "do you like me", "are you mad");
         cue(Intent.THANKS, 1.1, "good", "nice", "great", "awesome", "lovely", "cool");
         cue(Intent.GOODBYE, 2, "bye", "goodbye", "see you", "see ya", "farewell", "cya", "later", "good night", "gotta go", "brb", "take a break", "go rest", "nap time", "for now", "peace", "peace out", "im out", "ttyl", "gtg", "g2g", "laters", "later", "catch you later", "catch ya", "adios", "ciao", "cheerio",
                 "toodles", "nini", "nighty night", "ill be back", "smell you later", "off i go", "heading out", "gotta run", "bai", "bye bye", "byebye", "tata", "l8r", "talk later", "see you later", "see you soon", "night night", "sleep well");
-        // sent away for good: it only comes for something urgent from now on (what a sneak-click does)
-        cue(Intent.GO_AWAY, 2.2, "go away", "leave me alone", "leave me be", "leave", "shoo", "buzz off", "shut up", "shut it", "shush", "hush", "zip it", "pipe down", "quiet down", "be quiet", "stay quiet",
-                "stop talking", "stop it", "stop", "get lost", "annoying", "annoyed", "irritating", "scram", "beat it", "back off", "clear off", "take a hike", "stfu", "fuck off", "piss off", "gtfo", "get out",
-                "not now", "give me space", "you talk too much", "too much talking", "too chatty", "stop bothering me", "stop following me", "stop following", "hide", "dismiss", "quiet", "silence", "enough",
-                "begone", "vanish", "disappear", "go bother someone else", "go away now", "i dont need you", "dont need you", "dont talk", "no more talking");
-        cue(Intent.GO_AWAY, 2.1, "only emergencies", "only when it matters", "only important", "only urgent", "only danger", "talk less", "less often", "less talking", "not so often", "fewer");
+        // asked to go: it goes, and keeps out of the way until something is wrong, they give it a command or they call it back (mood unchanged)
+        cue(Intent.GO_AWAY, 2.2, "go away", "leave me alone", "leave me be", "leave", "shoo", "buzz off", "scram", "beat it", "back off", "clear off", "take a hike", "get lost", "get out", "begone", "vanish", "disappear",
+                "go bother someone else", "go away now", "not now", "give me space", "give me a minute", "give me a sec", "give me a moment", "hide", "dismiss", "go hide", "go play", "off you go", "run along", "go elsewhere",
+                "go away for a bit", "go away for a while", "leave for now", "leave for a bit", "leave for a while", "bounce", "skedaddle", "scoot", "shove off", "go home", "go sit", "go rest", "go fly", "go float");
+        // told to be quiet: it keeps to urgent things only, from now on (until they talk to it again)
+        cue(Intent.SILENCE, 2.4, "shut up", "shut it", "shush", "hush", "zip it", "pipe down", "quiet down", "be quiet", "stay quiet", "stop talking", "stop it", "stop", "annoying", "annoyed", "irritating",
+                "stfu", "fuck off", "piss off", "gtfo", "you talk too much", "too much talking", "too chatty", "stop bothering me", "stop following me", "stop following", "quiet", "silence", "enough", "dont talk", "no more talking",
+                "i dont need you", "dont need you", "stop popping up", "stop showing up", "stop interrupting", "stop distracting me", "shut your trap", "shut your mouth", "be silent", "silent", "mute", "mute yourself", "hold your tongue",
+                "calm down", "chill out", "enough already");
+        cue(Intent.SILENCE, 2.5, "only emergencies", "only when it matters", "only important", "only urgent", "only danger", "talk less", "less often", "less talking", "not so often", "fewer");
         cue(Intent.NEVER, 2.7, "turn off", "switch off", "disable", "never come back", "dont come back", "dont ever come back", "stop appearing", "never again", "go off", "stop coming", "dont come", "dont appear",
-                "dont show up", "never show up", "i dont want you", "get out of my game", "leave forever", "go away forever", "forever");
-        cue(Intent.STAY, 2.6, "stay", "stay here", "stay a while", "stay with me", "dont go", "dont leave", "dont leave me", "dont go away", "hang around", "stick around", "follow me", "linger", "not yet", "wait", "hold on");
+                "dont show up", "never show up", "i dont want you", "get out of my game", "leave forever", "go away forever", "forever", "for good", "permanently", "uninstall", "delete yourself", "be gone");
+        cue(Intent.STAY, 2.6, "stay", "stay here", "stay a while", "stay with me", "dont go", "dont leave", "dont leave me", "dont go away", "hang around", "stick around", "follow me", "linger", "not yet", "wait", "hold on", "come with me", "stay close", "stay nearby", "be around", "keep me company for a bit", "dont disappear", "dont vanish", "dont hide");
         cue(Intent.CHATTY, 2.2, "talk more", "come more", "more often", "chat with me", "keep me company", "chatty", "i like you", "i like talking", "visit more", "come around more", "talk to me more", "company",
                 "talk to me", "visit me", "chat more");
         cue(Intent.ALERT, 2.6, "help me", "save me", "im dying", "i am dying", "im in trouble", "emergency", "sos", "mayday", "i need help", "need help", "help help", "im going to die", "im about to die",
@@ -73,11 +83,30 @@ public final class WispTalk {
         cue(Intent.JOKE, 2, "joke", "funny", "make me laugh", "fun fact", "tell me something", "say something", "entertain me", "im bored", "bored", "tell a joke");
         cue(Intent.WHO, 2, "who are you", "what are you", "your name", "are you real", "are you a ghost", "where do you come from", "who made you", "what is your name");
         cue(Intent.HOWRU, 2, "how are you", "you ok", "you okay", "how do you feel", "hows it going", "whats up", "how is it going", "how you doing", "are you ok", "what are you doing", "whats going on", "what is going on");
+        cue(Intent.CHAT, 2.1, "do you sleep", "do you eat", "are you scared", "are you afraid", "are you alive", "are you dead", "how old are you", "whats your favorite", "what is your favorite", "do you have a family", "do you have friends", "are you lonely",
+                "do you like helvar", "what do you think of helvar", "do you hate helvar", "are you afraid of helvar", "do you like me", "do you like minecraft", "do you like creepers", "what do you think", "do you dream", "can you feel", "do you have feelings", "are you happy",
+                "are you sad", "are you bored", "whats your favourite", "do you get tired", "can you fly", "can you swim", "do you have a name", "whats your name", "can i name you", "can i pet you", "pet", "boop", "hug", "hug you", "cuddle", "poke", "wanna fight", "fight me",
+                "tell me a secret", "got any secrets", "know any secrets", "what do you want", "what do you like", "whats your deal", "whats your story", "what is your story", "tell me about yourself", "about yourself", "do you know me", "am i your friend", "are we friends");
         cue(Intent.MORE, 1.8, "more", "again", "what else", "go on", "continue", "elaborate", "tell me more", "explain", "what about it");
         cue(Intent.COME, 2, "come back", "come here", "come", "come out", "where are you", "where did you go", "appear", "show up", "return", "wake up", "get over here", "get back here", "i need you", "i missed you", "need you", "back", "over here", "hello again", "are you there");
-        cue(Intent.FETCH, 2.6, "fetch", "grab", "get that", "bring me", "bring", "pick up", "go get", "retrieve", "collect", "get my", "bring it", "get it", "go fetch", "pick up", "help me pick up", "help me collect", "help me gather", "gather", "for a while", "keep picking up", "keep collecting", "get me", "grab my", "get my", "bring my", "i need my");
+        cue(Intent.FETCH, 2.6, "fetch", "grab", "get that", "bring me", "bring", "pick up", "go get", "retrieve", "collect", "get my", "bring it", "get it", "go fetch", "pick up", "help me pick up", "help me collect", "help me gather", "gather", "for a while", "keep picking up", "keep collecting", "get me", "grab my", "get my", "bring my", "i need my", "grab em", "grab them", "grab these", "grab those", "get em", "get them", "get these", "get those", "pick em up", "pick them up", "pick these up", "pick those up", "pick that up",
+                "pick it up", "scoop", "scoop up", "sweep up", "snag", "snatch", "fetch me", "gimme", "hand me", "can i get", "can i have",
+                "grab me", "pass me", "toss me", "yoink", "get the loot", "collect the loot", "collect drops", "grab the loot", "grab drops", "get drops", "pick up drops", "pick up the drops", "pick up loot", "pick up the loot", "round up");
+        cue(Intent.FETCH, 2.1, "get", "give me", "i need", "grab me some", "get me some");
+        cue(Intent.FETCH, 2.2, "loot", "drops", "drop", "the drops", "my drops", "mob drops", "monster drops", "these drops", "those drops");
         cue(Intent.WHATISTHAT, 2.3, "what is that", "whats that", "what is it", "what am i looking at", "identify that", "what is this", "whats this", "who is that", "what mob is that", "what is he", "what is she", "what kind of mob");
         cue(Intent.PING, 2.3, "ping", "mark that", "point that out", "highlight that", "tag that", "show me that", "mark it", "mark him", "mark her", "mark them");
+        cue(Intent.YES, 1.6, "yes", "yeah", "yep", "yup", "yea", "ya", "sure", "do it", "go ahead", "please do", "correct", "thats right", "exactly", "affirmative", "mhm", "uh huh", "yes please", "yeah sure", "sure thing", "thats the one", "that one");
+        cue(Intent.NO, 1.7, "no", "nope", "nah", "not that", "wrong", "never mind", "nevermind", "nvm", "forget it", "cancel", "not that one", "no thanks", "no thank you", "negative", "stop that", "thats wrong");
+        cue(Intent.ACK, 1.3, "ok", "okay", "k", "kk", "alright", "aight", "bet", "fine", "got it", "understood", "fair", "true", "fair enough", "makes sense", "i see", "oh", "ah", "hm", "hmm", "huh", "interesting", "right", "word", "fr", "facts", "noted", "gotcha", "cool story");
+        cue(Intent.LAUGH, 2, "lol", "lmao", "lmfao", "haha", "hahaha", "hehe", "heh", "rofl", "xd", "kek", "lel", "lolol", "ha ha", "hahah", "hahahaha", "funny", "thats funny", "good one", "you got me", "im dead", "im dying");
+        cue(Intent.WAYPOINT_SET, 2.8, "remember this", "remember this spot", "remember this place", "remember this location", "remember here", "remember where we are", "remember where i am", "save this spot", "save this place", "save this location",
+                "save this", "save here", "mark this", "mark this spot", "mark this place", "mark this location", "mark here", "bookmark", "bookmark this", "waypoint here", "set waypoint", "set a waypoint", "new waypoint", "add waypoint",
+                "drop a waypoint", "remember my base", "remember camp", "make a note of this", "note this spot", "note this place", "take note of this", "keep this spot", "log this spot", "pin this", "pin this spot", "this is my", "this is our");
+        cue(Intent.WAYPOINT_FORGET, 2.7, "forget this", "forget this spot", "delete waypoint", "remove waypoint", "clear waypoint", "unmark", "erase", "erase waypoint", "delete spot", "remove spot",
+                "forget the spot", "forget the place", "unsave", "unpin", "delete that spot", "remove that spot", "clear that spot");
+        cue(Intent.WAYPOINT_LIST, 2.6, "my waypoints", "waypoints", "waypoint", "list waypoints", "what spots", "what places do you remember", "what do you remember", "saved spots", "my spots", "remembered places", "what spots do you remember",
+                "what have you saved", "what have i saved", "show waypoints", "my places", "saved places", "what do you have saved", "what places");
         cue(Intent.MOBCHECK, 1.4, "is there", "are there", "any", "see any", "do you see", "can you see", "spot", "near me", "nearby", "around me", "close", "around");
 
         for (String[] s : new String[][]{
@@ -86,12 +115,19 @@ public final class WispTalk {
                 {"how long have i played", "time"}, {"playtime", "time"}, {"play time", "time"}, {"how long have i been playing", "time"}, {"how many hours", "time"}})
             TALLIES.put(String.join(" ", tokens(s[0])), s[1]);
         for (String[] s : new String[][]{
+                {"sleep", "sleep"}, {"tired", "sleep"}, {"eat", "eat"}, {"hungry", "eat"}, {"scared", "fear"}, {"afraid", "fear"}, {"alive", "alive"}, {"dead", "alive"}, {"old", "age"}, {"age", "age"}, {"favorite", "fav"}, {"favourite", "fav"},
+                {"family", "friends"}, {"friend", "friends"}, {"lonely", "friends"}, {"helvar", "helvar"}, {"minecraft", "mc"}, {"creeper", "creeper"}, {"dream", "dream"}, {"feel", "feelings"}, {"feeling", "feelings"}, {"happy", "feelings"},
+                {"sad", "feelings"}, {"bored", "feelings"}, {"fly", "fly"}, {"swim", "fly"}, {"name", "name"}, {"pet", "pet"}, {"boop", "pet"}, {"hug", "pet"}, {"cuddle", "pet"}, {"poke", "pet"}, {"fight", "fight"}, {"secret", "secret"},
+                {"story", "story"}, {"yourself", "story"}, {"deal", "story"}, {"want", "want"}, {"like", "want"}, {"know me", "know"}, {"think", "think"}})
+            CHATS.put(String.join(" ", tokens(s[0])), s[1]);
+        for (String[] s : new String[][]{
                 {"glow", "glow"}, {"shine", "glow"}, {"light me up", "glow"}, {"go inside me", "glow"}, {"get inside me", "glow"}, {"turn me blue", "glow"}, {"illuminate", "glow"},
                 {"light the way", "lantern"}, {"lantern", "lantern"}, {"night vision", "lantern"}, {"see in the dark", "lantern"}, {"its dark", "lantern"}, {"cant see", "lantern"}, {"too dark", "lantern"}, {"dark in here", "lantern"},
                 {"heal", "mend"}, {"mend", "mend"}, {"patch me up", "mend"}, {"im hurt", "mend"}, {"i am hurt", "mend"},
                 {"breathe", "breathe"}, {"water breathing", "breathe"}, {"cant breathe", "breathe"}, {"drowning", "breathe"}, {"underwater", "breathe"},
                 {"slow fall", "feather"}, {"feather", "feather"}, {"catch me", "feather"}, {"feather fall", "feather"},
-                {"speed", "swift"}, {"hurry", "swift"}, {"faster", "swift"}, {"swift", "swift"}, {"boost", "swift"}, {"haste", "swift"}})
+                {"cure", "cure"}, {"cure me", "cure"}, {"cleanse", "cure"}, {"detox", "cure"}, {"antidote", "cure"}, {"poison", "cure"}, {"poisoned", "cure"}, {"im poisoned", "cure"}, {"wither", "cure"}, {"withering", "cure"},
+                {"withered", "cure"}, {"clear poison", "cure"}, {"remove poison", "cure"}, {"purge", "cure"}, {"purify", "cure"}, {"i feel sick", "cure"}, {"im sick", "cure"}, {"sick", "cure"}, {"nauseous", "cure"}, {"speed", "swift"}, {"hurry", "swift"}, {"faster", "swift"}, {"swift", "swift"}, {"boost", "swift"}, {"haste", "swift"}})
             GIFTS.put(String.join(" ", tokens(s[0])), s[1]);
         for (String[] s : new String[][]{
                 {"village", "village"}, {"villager", "village"}, {"town", "village"}, {"ruined portal", "ruined_portal"}, {"portal ruin", "ruined_portal"}, {"broken portal", "ruined_portal"},
@@ -185,6 +221,7 @@ public final class WispTalk {
         if (!topic.isEmpty() && !(topic.equals("helvar") && score.containsKey(Intent.HEAT))) score.merge(Intent.LORE, 1.7, Math::max);
         if (!gift.isEmpty()) score.merge(Intent.GIFT, 2.1, Math::max);
         if (!tally.isEmpty()) score.merge(Intent.TALLY, 2.8, Math::max);
+        String chat = score.containsKey(Intent.CHAT) ? slot(t, CHATS) : "";
         // "where is my grave" is not a lookup of structures; "my stuff" is the grave even when it says "where"
         if (score.containsKey(Intent.GRAVE)) score.merge(Intent.GRAVE, 0.3, Double::sum);
 
@@ -195,7 +232,7 @@ public final class WispTalk {
             best = e.getKey();
         }
         if (top < 1.0) return new Parse(Intent.UNKNOWN, "", top, nearly(t));
-        return new Parse(best, best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : "", top, null);
+        return new Parse(best, best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : best == Intent.CHAT ? chat : "", top, null);
     }
 
     private static String slot(List<String> t, Map<String, String> table) {

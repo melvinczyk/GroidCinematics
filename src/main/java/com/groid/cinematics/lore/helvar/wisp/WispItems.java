@@ -125,41 +125,44 @@ final class WispItems {
         return out;
     }
 
-    /** What storage in {@code owned} holds that matches: item -> where the nearest of it is. */
-    static Map<Item, BlockPos> inStorage(List<BlockEntity> owned, ServerPlayer p, Predicate<ItemStack> want) {
-        Map<Item, BlockPos> found = new HashMap<>();
-        Map<Item, Double> dist = new HashMap<>();
+    /** How much of an item one storage block holds. */
+    record Held(BlockPos pos, int count) {}
+
+    /** What storage in {@code owned} holds that matches: item -> where it is and how much, nearest first. */
+    static Map<Item, List<Held>> scan(List<BlockEntity> owned, ServerPlayer p, Predicate<ItemStack> want) {
+        Map<Item, List<Held>> found = new HashMap<>();
         for (BlockEntity be : owned) {
             IItemHandler h = handler(be);
             if (h == null) continue;
+            Map<Item, Integer> here = new HashMap<>();
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack s = h.getStackInSlot(i);
-                if (s.isEmpty() || !want.test(s)) continue;
-                double d = be.getBlockPos().distSqr(p.blockPosition());
-                if (d < dist.getOrDefault(s.getItem(), Double.MAX_VALUE)) {
-                    dist.put(s.getItem(), d);
-                    found.put(s.getItem(), be.getBlockPos());
-                }
+                if (!s.isEmpty() && want.test(s)) here.merge(s.getItem(), s.getCount(), Integer::sum);
             }
+            for (var e : here.entrySet()) found.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(new Held(be.getBlockPos(), e.getValue()));
         }
+        for (List<Held> l : found.values()) l.sort((a, b) -> Double.compare(a.pos().distSqr(p.blockPosition()), b.pos().distSqr(p.blockPosition())));
         return found;
     }
 
-    /** Takes up to {@code max} of what matches out of the storage at {@code pos} (it is checked again: it may have changed). */
-    static ItemStack take(ServerLevel level, BlockPos pos, ServerPlayer p, Predicate<ItemStack> want, int max) {
+    /** Takes up to {@code max} of what matches out of the storage at {@code pos} (it is checked again: it may have changed), in stacks. */
+    static List<ItemStack> take(ServerLevel level, BlockPos pos, ServerPlayer p, Predicate<ItemStack> want, int max) {
+        List<ItemStack> out = new ArrayList<>();
         BlockEntity be = level.getBlockEntity(pos);
-        if (be == null || !storage(be) || !WispOwned.get(level).owns(level, pos, p.getUUID())) return ItemStack.EMPTY;
+        if (be == null || !storage(be) || !WispOwned.get(level).owns(level, pos, p.getUUID())) return out;
         IItemHandler h = handler(be);
-        if (h == null) return ItemStack.EMPTY;
-        for (int i = 0; i < h.getSlots(); i++) {
+        if (h == null) return out;
+        int left = max;
+        for (int i = 0; i < h.getSlots() && left > 0; i++) {
             ItemStack s = h.getStackInSlot(i);
             if (s.isEmpty() || !want.test(s)) continue;
-            ItemStack got = h.extractItem(i, Math.min(max, s.getCount()), false);
+            ItemStack got = h.extractItem(i, Math.min(left, s.getCount()), false);
             if (!got.isEmpty()) {
-                be.setChanged();
-                return got;
+                out.add(got);
+                left -= got.getCount();
             }
         }
-        return ItemStack.EMPTY;
+        if (!out.isEmpty()) be.setChanged();
+        return out;
     }
 }

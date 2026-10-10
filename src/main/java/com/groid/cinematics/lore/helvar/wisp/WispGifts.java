@@ -30,7 +30,8 @@ public final class WispGifts {
         MEND(360, "Stay still.", "Patched. Mostly."),
         BREATHE(480, "Deep breath. Mine, this time.", "That's the last of my air."),
         FEATHER(360, "Jump. I've got you.", "Whee. That's all I've got."),
-        SWIFT(300, "Run. I'll push.", "That's the push.");
+        SWIFT(300, "Run. I'll push.", "That's the push."),
+        CURE(600, "Hold still. This might tingle.", "Clean. Mostly. Don't make a habit of it.");
 
         final int cool;
         final String ask, done;
@@ -48,6 +49,11 @@ public final class WispGifts {
 
     private WispGifts() {}
 
+    /** May {@code g} be done now (its rest is over)? For the things it does on its own. */
+    static boolean ready(ServerPlayer p, Gift g, long now) {
+        return now >= p.getPersistentData().getLong("GroidWispGift_" + g.name());
+    }
+
     /** Says what happened (null: it is doing it, and says so itself). */
     static List<String> give(ServerLevel level, ServerPlayer p, Wisp w, Gift g) {
         if (w.busy()) return List.of("One thing at a time.");
@@ -59,6 +65,7 @@ public final class WispGifts {
             return List.of("Not yet. Ask me in about " + m + " minute" + (m == 1 ? "" : "s") + ".");
         }
         if (g == Gift.MEND && p.getHealth() >= p.getMaxHealth() - 1) return List.of("You look fine to me.");
+        if (g == Gift.CURE && !p.hasEffect(MobEffects.POISON) && !p.hasEffect(MobEffects.WITHER)) return List.of("Nothing to cure. Not poisoned, not withering. Yet.");
         d.putLong(key, now + 20L * g.cool);
         w.tell(g.ask, true);
         if (g == Gift.GLOW) {
@@ -80,6 +87,10 @@ public final class WispGifts {
             case BREATHE -> p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 45, 0, true, false));
             case FEATHER -> p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 20, 0, true, false));
             case SWIFT -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 0, true, false));
+            case CURE -> {                                              // poison and wither only: a lot less than a bucket of milk
+                p.removeEffect(MobEffects.POISON);
+                p.removeEffect(MobEffects.WITHER);
+            }
             default -> {
             }
         }
@@ -128,6 +139,12 @@ public final class WispGifts {
         GLOWING.clear();
     }
 
+    /** On its own: if it is time it may help again, it does (fire, a long fall...), and says so. */
+    static void autoAid(ServerLevel level, ServerPlayer p, Wisp w) {
+        if (level.getGameTime() < p.getPersistentData().getLong("GroidWispAid")) return;
+        for (String line : aid(level, p, w)) w.tell(line, false);
+    }
+
     /** "WISP!!!": it looks them over and does the most useful thing it can (an effect, once a minute), and says what it sees. */
     static List<String> aid(ServerLevel level, ServerPlayer p, Wisp w) {
         CompoundTag d = p.getPersistentData();
@@ -136,6 +153,7 @@ public final class WispGifts {
         List<String> out = new ArrayList<>();
         double frac = p.getHealth() / p.getMaxHealth();
         MobEffectInstance fx = null;
+        boolean cure = false;
         String say = null;
         if (!p.onGround() && p.fallDistance > 5 && !p.isInWater() && !p.getAbilities().flying && !p.isFallFlying()) {
             fx = new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 10, 0, true, false);
@@ -146,12 +164,20 @@ public final class WispGifts {
         } else if (p.isOnFire() || p.isInLava()) {
             fx = new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 20, 0, true, false);
             say = "Fire! Out of it. I've put a ward on you.";
+        } else if (p.hasEffect(MobEffects.POISON) || p.hasEffect(MobEffects.WITHER)) {
+            cure = true;
+            fx = new MobEffectInstance(MobEffects.REGENERATION, 20 * 5, 0, true, true);
+            say = "Poison! Out, out, out. There. Cleaned.";
         } else if (frac < 0.45) {
             fx = new MobEffectInstance(MobEffects.REGENERATION, 20 * 8, 1, true, true);
             say = "You're hurt! Hold on, I'll patch you.";
         }
         if (fx != null) {
             if (ready) {
+                if (cure) {
+                    p.removeEffect(MobEffects.POISON);
+                    p.removeEffect(MobEffects.WITHER);
+                }
                 p.addEffect(fx);
                 d.putLong("GroidWispAid", now + 20 * 60);
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.4, 0.7, 0.4, 0.02);

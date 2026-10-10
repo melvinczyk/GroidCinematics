@@ -96,7 +96,7 @@ public final class Wisps {
     }
 
     private static final String MET = "GroidWispMet", CD = "GroidWispCd_", OFF = "GroidWispOff", MOOD = "GroidWispMood", BOND = "GroidWispBond", NEXT = "GroidWispNext",
-            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap";
+            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid", AWAY = "GroidWispAway", REMARK = "GroidWispRemark";
     private static final int GAP_TICKS = 20 * 25, FOND_AFTER = 3;
     private static final Map<UUID, UUID> LIVE = new HashMap<>();           // player -> their wisp
     /** Where, when (overworld game time) and to what a player last died; kept on the player so it survives restarts. */
@@ -183,7 +183,27 @@ public final class Wisps {
             "You're doing great. Statistically, someone has to be.",
             "Fun fact: I'm mostly glow.",
             "Is it just me, or is it spooky out here?",
-            "I like it better up here than in the Nether. Quieter."};
+            "I like it better up here than in the Nether. Quieter.",
+            "Do you ever wonder who places the first torch in a cave? Me neither. I just float.",
+            "I've been thinking. It's mostly 'glow'. Sometimes 'glow, but sideways'.",
+            "Sometimes I hum. You can't hear it. It's a very quiet hum.",
+            "I tried to pick up a flower once. It went right through me. We don't talk about it.",
+            "If you fall, I'll say something comforting. Probably 'whoops'.",
+            "I know what the ledger thinks of you. It's mostly doodles.",
+            "Somewhere there's a creeper practising its hiss. Be ready.",
+            "I counted the stars. Lost track at three.",
+            "You walk faster than I float. It's fine. I have all night.",
+            "Nobody ever asks the wisp how its day was. ...It was fine, thanks.",
+            "Ghosts get a bad rap. We're mostly just misunderstood. And see-through.",
+            "I wonder what's in your pockets. No, I mean it. I can't look. Rules.",
+            "Be nice to the villagers. They hum at me when I pass.",
+            "I'm not scared. I'm... aware of things.",
+            "Another day, another soul not written down. Wonderful.",
+            "Quiet night. I don't trust it.",
+            "I'd wave, but I'd need an arm. And a wave.",
+            "They say you should never whistle in the dark. I hum. Different thing.",
+            "I once glowed so bright a zombie said 'ow'. A career highlight.",
+            "Try not to die. It's a lot of paperwork, and I'd miss you."};
 
     private static final String[] BYE = {"I'll be around.", "Say 'wisp' if you need me.", "Stay unwritten.", "Don't get entered without me."};
 
@@ -193,26 +213,65 @@ public final class Wisps {
         return o != null ? o : IDLE[r.nextInt(IDLE.length)];
     }
 
-    /** Something true about the player's surroundings (cheap: no searching), or null. */
+    private static String pick(RandomSource r, String... lines) {
+        return lines[r.nextInt(lines.length)];
+    }
+
+    /** Something true about the player's surroundings or what they are doing (cheap: no searching), or null. Several things may be true; one is picked at random. */
     static String observation(RandomSource r, Player p) {
-        if (p.getHealth() < p.getMaxHealth() * 0.5F) return "You look a bit peaky. Eat something?";
+        if (p.getHealth() < p.getMaxHealth() * 0.5F) return pick(r, "You look a bit peaky. Eat something?", "That's a lot of red off your health bar. Careful.");
+        java.util.List<String> o = new java.util.ArrayList<>();
         Level l = p.level();
-        if (l.dimension() == Level.NETHER) return new String[]{"Hot in here. Even for a light.", "The Nether. Everything here is either on fire or about to be.", "Don't dig down. I mean it."}[r.nextInt(3)];
-        if (l.dimension() != Level.OVERWORLD) return null;
-        if (p.getY() < 0) return "Deepslate. Quiet, and a long way from the sun.";
-        if (l.isThundering()) return "Thunder. Remember: be less tall.";
-        if (l.isRaining() && l.canSeeSky(p.blockPosition())) return "Rain. The torches don't like it, and neither do I.";
+        if (p.getFoodData().getFoodLevel() <= 8) o.add(pick(r, "Your stomach is louder than the zombies.", "You could eat. I can hear it from here."));
+        net.minecraft.world.item.Item hand = p.getMainHandItem().getItem();
+        String held = hand == net.minecraft.world.item.Items.AIR ? "" : net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(hand) == null ? "" : net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(hand).getPath();
+        if (held.isEmpty()) o.add(pick(r, "Bare hands. Bold.", "Nothing in your hand. I'd feel safer if there were."));
+        else if (held.endsWith("_pickaxe")) o.add(pick(r, "Digging again. Mind the lava.", "I like the sound of a pickaxe. Mostly because it means we're not dead."));
+        else if (held.endsWith("_sword") || held.endsWith("_axe")) o.add(pick(r, "Sword out. I'll stay behind you. Glowing.", "A weapon in hand. Very reassuring. For me."));
+        else if (held.equals("fishing_rod")) o.add("Fishing. The one hobby where waiting is winning.");
+        else if (held.equals("torch") || held.equals("soul_torch") || held.equals("lantern")) o.add("Ah, a rival light. I'm better.");
+        else if (held.equals("compass") || held.equals("map") || held.equals("filled_map")) o.add("Lost? I could point. In vague directions.");
+        else if (held.equals("bow") || held.equals("crossbow")) o.add("A bow. Good. Skeletons hate being out-ranged.");
+        int worn = 0;
+        boolean netherite = false;
+        for (net.minecraft.world.item.ItemStack st : p.getArmorSlots()) if (!st.isEmpty()) {
+            worn++;
+            var k = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem());
+            netherite |= k != null && k.getPath().startsWith("netherite");
+        }
+        if (worn == 0 && !p.isCreative()) o.add(pick(r, "No armour at all. Bold. Or forgetful.", "You know there's armour for that, right?"));
+        else if (netherite) o.add("Netherite. Shiny. I'm shinier.");
+        int free = 0;
+        for (net.minecraft.world.item.ItemStack st : p.getInventory().items) if (st.isEmpty()) free++;
+        if (free <= 2 && !p.isCreative()) o.add(pick(r, "Your pockets are nearly full. I'd carry some, but I have none.", "Inventory's nearly full. Time for a chest?"));
+        if (p.isPassenger()) o.add("A mount! I'd join you but I have nothing to sit with.");
+        if (p.isCrouching()) o.add("Sneaking. Who from?");
+        else if (p.isSprinting()) o.add("Where's the fire? Is there fire? I can't smell.");
+        if (l.dimension() == Level.NETHER) {
+            o.add(pick(r, "Hot in here. Even for a light.", "The Nether. Everything here is either on fire or about to be.", "Don't dig down. I mean it.", "I'd say it's cosy. It isn't."));
+            return o.get(r.nextInt(o.size()));
+        }
+        if (l.dimension() != Level.OVERWORLD) return o.isEmpty() ? null : o.get(r.nextInt(o.size()));
+        if (p.getY() < 0) o.add("Deepslate. Quiet, and a long way from the sun.");
+        else if (p.getY() > 150) o.add("Up high. Nice view. A lot of wind for something that can't feel it.");
+        if (l.isThundering()) o.add("Thunder. Remember: be less tall.");
+        else if (l.isRaining() && l.canSeeSky(p.blockPosition())) o.add("Rain. The torches don't like it, and neither do I.");
         long t = l.getDayTime() % 24000;
-        if (t > 12000 && t < 13500) return "Dusk. The good light's going.";
-        if (t >= 13500 && t < 22500) return new String[]{"Nice night for it. Any night is, when you're a light.", "The moon's up. So are the dead, usually."}[r.nextInt(2)];
+        if (t > 12000 && t < 13500) o.add("Dusk. The good light's going.");
+        else if (t >= 13500 && t < 22500) o.add(pick(r, "Nice night for it. Any night is, when you're a light.", "The moon's up. So are the dead, usually."));
+        else if (t >= 22500 || t < 1000) o.add("Dawn. The dead are getting their coats. I mean, leaving.");
+        if (l.getMaxLocalRawBrightness(p.blockPosition()) < 5 && !l.canSeeSky(p.blockPosition())) o.add(pick(r, "It's very dark here. A torch wouldn't kill you.", "Dark. Spawn-friendly dark. Light it up?"));
         var key = l.getBiome(p.blockPosition()).unwrapKey();
         if (key.isPresent()) {
             String b = key.get().location().getPath();
-            for (String[] e : BIOME_LINES) if (b.contains(e[0])) return e[1];
+            for (String[] e : BIOME_LINES) if (b.contains(e[0])) {
+                o.add(e[1]);
+                break;
+            }
         }
         int heat = SoulRiders.heatOf(p), need = Math.max(1, CineConfig.RIDER_MIN_HEAT.get());
-        if (heat * 2 >= need) return "He's keeping count of you. Fewer of his, if you can spare them.";
-        return null;
+        if (heat * 2 >= need) o.add("He's keeping count of you. Fewer of his, if you can spare them.");
+        return o.isEmpty() ? null : o.get(r.nextInt(o.size()));
     }
 
     private static final String[][] BIOME_LINES = {
@@ -256,6 +315,22 @@ public final class Wisps {
         if (m == Mood.QUIET) d.putInt(BOND, 0);
     }
 
+    /**
+     * Sent off ("leave", "go away", "see ya"): it keeps out of their way until something of Helvar's makes it come ({@link #warn}), they give it a command or call it back.
+     * {@code until}: game time it may come by on its own again ({@link Long#MAX_VALUE}: not until then). Their mood is left as it was.
+     */
+    static void setAway(Player p, long until) {
+        p.getPersistentData().putLong(AWAY, until);
+    }
+
+    static boolean away(Player p, long now) {
+        return now < p.getPersistentData().getLong(AWAY);
+    }
+
+    static void back(Player p) {
+        p.getPersistentData().remove(AWAY);
+    }
+
     /** How long it stays after it last spoke, for a player who feels this way about it. */
     static int stayTicks(Mood m) {
         int base = 20 * CineConfig.WISP_STAY.get();
@@ -294,6 +369,7 @@ public final class Wisps {
 
     /** Clicked: it shows their heat, and it stays and listens. */
     public static void clicked(Wisp w, ServerPlayer p) {
+        back(p);
         String extra = engage(w, p, false);
         readout(w, p);
         if (extra != null) w.tell(extra, false);
@@ -303,6 +379,7 @@ public final class Wisps {
     public static void dismissed(Wisp w, ServerPlayer p) {
         boolean was = mood(p) == Mood.QUIET;
         setMood(p, Mood.QUIET);
+        setAway(p, Long.MAX_VALUE);
         w.dismiss(was ? "Alright." : "Understood. I'll only come for real trouble. Click me then and I'll stay.");
     }
 
@@ -322,12 +399,14 @@ public final class Wisps {
         Mood mood = mood(p);
         if (mood == Mood.OFF || (mood == Mood.QUIET && !kind.urgent) || now < data.getLong(CD + kind.name())) return false;
         if (!kind.critical && now < data.getLong(GAP)) return false;
+        boolean away = away(p, now);
         Wisp w = existing(level, p);
         if (w == null) {
-            if (!kind.summons && mood != Mood.FOND) return false;
+            if (!kind.summons && (mood != Mood.FOND || away)) return false;
             w = create(level, p, mood == Mood.QUIET);
             if (w == null) return false;
         }
+        back(p);                                                            // it had to come: it is no longer keeping away
         data.putLong(CD + kind.name(), now + 20L * kind.cool);
         data.putLong(GAP, now + GAP_TICKS);
         String[] pool = pool(kind);
@@ -355,6 +434,7 @@ public final class Wisps {
     public static boolean call(ServerPlayer p) {
         if (!(p.level() instanceof ServerLevel level)) return false;
         Mood was = mood(p);
+        back(p);
         if (was == Mood.OFF || was == Mood.QUIET) setMood(p, Mood.NORMAL);
         Wisp w = existing(level, p);
         if (w != null) {
@@ -371,6 +451,7 @@ public final class Wisps {
     /** The wisp with {@code p}, raised if need be (they called it by name, or are talking to it). */
     static Wisp attend(ServerPlayer p) {
         if (!(p.level() instanceof ServerLevel level)) return null;
+        back(p);
         Wisp w = existing(level, p);
         if (w != null) return w;
         w = create(level, p, false);
@@ -446,6 +527,7 @@ public final class Wisps {
             }
             if (tc % 100 == 7) sweep(level, p);
             if (CineConfig.WISP_SENSES.get()) urgentSenses(level, p);
+            if (CineConfig.WISP_SENSES.get()) autonomy(level, p, now);
             if (tc % 40 == 7) {
                 scout(level, p);
                 vitals(level, p);
@@ -453,6 +535,68 @@ public final class Wisps {
                     visit(level, p, mood);
                 }
             }
+        }
+    }
+
+    private static final Map<UUID, Long> COLLECT = new HashMap<>();                    // player -> when to sweep up after a kill
+
+    /**
+     * What it does on its own, but only while it is out and not away (away, it sleeps until something wakes it: a warning, a heal they need, a call). It still
+     * does as it is told ("wisp, ..."); this is what it does without being asked, each on the favour's own rest: helps when they burn or fall far, cleans poison
+     * and wither, patches them up when hurt, gives them breath when they drown, lends its eyes in the dark, marks what has picked them out, and sweeps up the
+     * drops after a kill.
+     */
+    private static void autonomy(ServerLevel level, ServerPlayer p, long now) {
+        Mood mood = mood(p);
+        if (mood == Mood.QUIET || p.isCreative() || away(p, now) || SceneManager.watching(p)) return;
+        Wisp w = existing(level, p);
+        if (w == null || w.busy() || w.brief() || w.leaving() || w.tickCount < Wisp.RISE + 10) return;
+        boolean burning = (p.isOnFire() || p.isInLava()) && !p.hasEffect(MobEffects.FIRE_RESISTANCE);
+        boolean falling = !p.onGround() && p.fallDistance > 12 && !p.isFallFlying() && !p.isInWater() && !p.getAbilities().flying && !p.hasEffect(MobEffects.SLOW_FALLING);
+        if (burning || falling) {
+            WispGifts.autoAid(level, p, w);
+            return;
+        }
+        // poisoned or withering: it cleans them
+        if ((p.hasEffect(MobEffects.POISON) || p.hasEffect(MobEffects.WITHER)) && WispGifts.ready(p, WispGifts.Gift.CURE, now)) {
+            WispGifts.give(level, p, w, WispGifts.Gift.CURE);
+            return;
+        }
+        boolean hostile = !level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p).isEmpty();
+        // hurt: a patch-up (not mid-fight, when the spark does it)
+        if (p.getHealth() < p.getMaxHealth() * 0.4F && !p.hasEffect(MobEffects.REGENERATION) && WispGifts.ready(p, WispGifts.Gift.MEND, now)) {
+            WispGifts.give(level, p, w, WispGifts.Gift.MEND);
+            return;
+        }
+        if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 120 && !p.canBreatheUnderwater() && WispGifts.ready(p, WispGifts.Gift.BREATHE, now)) {
+            WispGifts.give(level, p, w, WispGifts.Gift.BREATHE);
+            return;
+        }
+        // deep in the dark with no light of their own: it lends them its eyes
+        if (!level.canSeeSky(p.blockPosition()) && level.getMaxLocalRawBrightness(p.blockPosition()) < 3 && !p.hasEffect(MobEffects.NIGHT_VISION) && !p.isUnderWater() && WispGifts.ready(p, WispGifts.Gift.LANTERN, now)) {
+            WispGifts.give(level, p, w, WispGifts.Gift.LANTERN);
+            return;
+        }
+        // something hostile has picked them out: it marks the nearest, so they see it through the dark and walls
+        if (hostile && now >= p.getPersistentData().getLong(MARKED)) {
+            Mob near = null;
+            for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p))
+                if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
+            if (near != null) {
+                near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
+                if (now >= p.getPersistentData().getLong(MARKED_SAID)) {
+                    p.getPersistentData().putLong(MARKED_SAID, now + 20 * 90);
+                    w.tell(pick(level.random, "Heads up. I've marked it.", "Something's onto you. Glowing now, so you can see it.", "Incoming. Marked."), false);
+                }
+                p.getPersistentData().putLong(MARKED, now + 20 * 12);
+                return;
+            }
+        }
+        Long at = COLLECT.get(p.getUUID());
+        if (at != null && now >= at) {
+            COLLECT.remove(p.getUUID());
+            if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty()).isEmpty())
+                w.gather(s -> !s.isEmpty(), 20 * 15, 12, true);
         }
     }
 
@@ -489,7 +633,7 @@ public final class Wisps {
             d.putLong(NEXT, now + 20L * 60 * 4);                                   // the first, a few minutes into their play
             return;
         }
-        if (now < d.getLong(NEXT) || existing(level, p) != null || busy(level, p)) return;
+        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p)) return;
         double every = mins * 60.0 * 20.0 * (mood == Mood.FOND ? 0.5 : 1.0);
         d.putLong(NEXT, now + (long) (every * (0.8 + level.random.nextDouble() * 0.7)));
         Wisp w = create(level, p, false);
@@ -527,12 +671,19 @@ public final class Wisps {
     /** Nearly dead in a fight: it spares a spark. */
     private static void vitals(ServerLevel level, ServerPlayer p) {
         if (p.getHealth() > Math.min(6F, p.getMaxHealth() * 0.3F) || p.isCreative()) return;
-        if (level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(14), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p).isEmpty()) return;
-        warn(p, Kind.SPARK);
+        warn(p, Kind.SPARK);                                                // nearly dead: it wakes for that, fight or no fight
     }
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
+        if (e.getSource().getEntity() instanceof ServerPlayer k && e.getEntity() instanceof Enemy && !(e.getEntity() instanceof ServerPlayer)) {
+            long now = k.serverLevel().getGameTime();
+            long[] st = STREAK.computeIfAbsent(k.getUUID(), u -> new long[2]);
+            st[0] = now - st[1] > 20 * 25 ? 1 : st[0] + 1;
+            st[1] = now;
+            if (existing(k.serverLevel(), k) != null && !away(k, now)) COLLECT.put(k.getUUID(), now + 30);
+            if (st[0] == 6) remark(k, 0.4, 90, "Six! You're on a roll. Please don't make it seven by tripping.", "That's a lot of dead things. In a row. I'm impressed. And a little worried.", "Busy day for the undead. I mean, short.");
+        }
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         CompoundTag g = new CompoundTag();
         g.putString("Dim", p.level().dimension().location().toString());
@@ -544,6 +695,61 @@ public final class Wisps {
         p.getPersistentData().put(GRAVE, g);
     }
 
+    // ---------------------------------------------------------------- remarks on what just happened
+
+    /**
+     * Says something about what just happened, if it is out and has not spoken of anything lately (a player who likes it may get it raised for the purpose:
+     * {@code summon} is the chance). Never for one who sent it away or asked it to be quiet.
+     */
+    static boolean remark(ServerPlayer p, double summon, int coolSeconds, String... lines) {
+        if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return false;
+        Mood mood = mood(p);
+        if (mood == Mood.OFF || mood == Mood.QUIET) return false;
+        CompoundTag d = p.getPersistentData();
+        long now = level.getGameTime();
+        if (away(p, now) || now < d.getLong(REMARK)) return false;
+        Wisp w = existing(level, p);
+        if (w == null) {
+            if (mood != Mood.FOND || level.random.nextDouble() >= summon || busy(level, p) || (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER)) return false;
+            w = create(level, p, false);
+            if (w == null) return false;
+            meet(w, p);
+            w.stay(stayTicks(mood));
+        } else if (w.busy() || w.brief()) return false;
+        d.putLong(REMARK, now + 20L * coolSeconds);
+        w.tell(lines[level.random.nextInt(lines.length)], false);
+        return true;
+    }
+
+    private static final Map<UUID, long[]> STREAK = new HashMap<>();                  // player -> {kills in a run, game tick of the last}
+
+    @SubscribeEvent
+    public static void mined(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || p.isCreative()) return;
+        var key = ForgeRegistries.BLOCKS.getKey(e.getState().getBlock());
+        if (key == null) return;
+        String b = key.getPath();
+        if (b.contains("diamond_ore")) remark(p, 0.5, 120, "Diamonds! I'm not jealous. I'm shiny too.", "Oh, a diamond. Now I'm the second shiniest thing here.", "Shiny! Keep it. No, really. It's yours.");
+        else if (b.equals("ancient_debris")) remark(p, 0.5, 120, "Ancient debris. Now THAT'S a find.", "Netherite, eventually. Someone's been lucky.");
+    }
+
+    @SubscribeEvent
+    public static void fell(net.minecraftforge.event.entity.living.LivingFallEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getDistance() >= 12 && e.getDamageMultiplier() > 0 && !p.isCreative())
+            remark(p, 0.0, 60, "Ooh. I felt that. And I'm a light.", "Gravity: still undefeated.", "Next time, land on something that isn't the ground.");
+    }
+
+    @SubscribeEvent
+    public static void woke(net.minecraftforge.event.entity.player.PlayerWakeUpEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && !e.wakeImmediately() && e.updateLevel()) remark(p, 0.8, 300, "Morning. I kept watch. Well, I hovered.", "Rise and shine. I'm already shining.", "Up already? I was just getting to the good part of floating.");
+    }
+
+    @SubscribeEvent
+    public static void achieved(net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getAdvancement().getDisplay() != null && e.getAdvancement().getDisplay().shouldAnnounceChat())
+            remark(p, 0.3, 120, "Ooh, an achievement. Don't let it go to your head.", "Look at you, getting things done.", "Fancy. I'm proud. I think. It's the warm feeling.");
+    }
+
     @SubscribeEvent
     public static void respawned(PlayerEvent.PlayerRespawnEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && p.getPersistentData().contains(GRAVE)) GUIDE.put(p.getUUID(), p.serverLevel().getGameTime() + 100);
@@ -552,6 +758,8 @@ public final class Wisps {
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent e) {
         LIVE.remove(e.getEntity().getUUID());
+        STREAK.remove(e.getEntity().getUUID());
+        COLLECT.remove(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer p) WispGifts.sweep(p);
     }
 
@@ -672,7 +880,11 @@ public final class Wisps {
         String msg = e.getRawText();
         Wisp w = existing(level, p);
         boolean named = WispTalk.named(msg);
-        if (!named && (w == null || !w.listening())) return;
+        if (!named && w != null && !w.listening()) {                        // not to it, but it is out and has ears
+            p.getServer().execute(() -> WispMind.overhear(p, msg));
+            return;
+        }
+        if (!named && w == null) return;
         p.getServer().execute(() -> WispMind.hear(p, msg, named));
     }
 

@@ -27,7 +27,15 @@ public final class WispBanter {
             {"Lights out, then?", "We ARE the lights.", "Right. Carry on."},
             {"Nice night.", "It's always night when you're the only light.", "Poetic.", "I read a sign once."},
             {"{me} just walked into a wall.", "{you} would have done it twice.", "Don't give them ideas."},
-            {"Do you ever get the feeling Helvar's listening?", "Only when {you} talks to me.", "That's... fair."}};
+            {"Do you ever get the feeling Helvar's listening?", "Only when {you} talks to me.", "That's... fair."},
+            {"{me} asked me for a joke today.", "Did you tell the zombie one?", "I told the zombie one.", "Tough crowd, then."},
+            {"{you} keeps dying in the same cave.", "{me} keeps dying anywhere. It's called range.", "I admire the commitment."},
+            {"What do you do when it's quiet?", "Hover.", "Same. We should start a club.", "We'd be very quiet members."},
+            {"Be honest. Is {me} ever going to build a roof?", "Statistically? No.", "A shame. I'd love the shade.", "You can't feel shade.", "I can dream."},
+            {"I told {me} there was a creeper behind them.", "Did they listen?", "They said 'huh'.", "Typical. Mine says 'huh' too."},
+            {"Ever been clicked? Right in the middle?", "Constantly. It's like being poked by a very polite finger.", "I let it happen. I'm a professional."},
+            {"Sometimes {you} talks in capitals.", "'WISP!!!' Yes. It's a whole mood.", "I always come, though.", "Obviously. We're helpful."},
+            {"Heard {me} grabbed a lot of diamonds today.", "Heard {you} lost a lot of them.", "That's... not what I heard.", "Rumour. It's all rumour. And glow."}};
     private static final Map<Long, Long> NEXT = new HashMap<>();
     private record Line(long at, UUID wisp, String text) {}
     private static final List<Line> PENDING = new ArrayList<>();

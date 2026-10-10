@@ -18,11 +18,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -39,10 +42,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ServerLevelData;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
 
 /**
  * What the Wisp does with what it is told: {@link WispTalk} says what the player meant, this looks the answer up in the world. There is no model
@@ -57,17 +62,47 @@ import java.util.UUID;
 public final class WispMind {
     private static final class Memory {
         Intent last = Intent.UNKNOWN;
-        String slot = "";
-        int stage, lost;
-        long at;
+        String slot = "", lastText = "";
+        Parse lastParse;
+        int stage, lost, insults, chats;
+        long at, lastAt, insultAt, overheardAt, guessUntil;
         boolean fresh;
+        Intent guess;
+        Pending pend;
     }
+
+    /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
+    private record Pending(List<Seg> segs, int idx, List<net.minecraft.world.item.Item> options, long until) {}
 
     private static final Map<UUID, Memory> MEM = new HashMap<>();
     private static final String LOOKED = "GroidWispLookAt";
+    private static final String[] AWAY = {"Okay. I'll keep out of your way. Call me or give me a job when you want me.", "Gone. Say 'come back' when you want me.", "Alright. I'll float off. I'll only show up if something's wrong.",
+            "Understood. I'll be around. Out of sight, not out of mind.", "Sure. Shout if you need me."};
     private static final String[] GONE = {"Fine. Urgent things only.", "Rude. Quiet it is.", "Mm. Only when it matters, then.", "Understood. I'll be over there. Glowing.", "Okay, okay. Only emergencies."};
     private static final String[] NEVER = {"Understood. Say my name if you change your mind.", "Gone for good. Call me if you miss me.", "Alright. I won't come unless you call."};
-    private static final String[] BYE = {"See you.", "I'll be around.", "Stay unwritten.", "Bye for now."};
+    private static final String[] BYE = {"See you.", "I'll be around.", "Stay unwritten.", "Bye for now.", "Go well. Don't get entered.", "Later. I'll keep your seat warm. Glowing."};
+    private static final String[] HI_N = {"Hey. What's up?", "Hello! Need something?", "Ayo.", "Yes? I'm all light.", "Hi. I was just floating. Menacingly.", "Ayo! What are we doing?", "Hey, you."};
+    private static final String[] HI_F = {"There you are! Hi!", "Hey, you! Miss me?", "Ayo! What are we up to?", "Hello, friend. 'Help' lists what I can do.", "Oh, hello! I was hoping you'd say something."};
+    private static final String[] THX = {"Any time.", "Don't mention it. Really. He might be listening.", "Happy to glow for you.", "That's what I'm here for. Well, that and floating.", "Aw. Stop it. I'll go all bright.", "Anything for a fellow unwritten."};
+    private static final String[] SORRY = {"It's fine. I don't hold grudges. Just ledgers, no wait, I don't.", "Already forgotten. I'm very forgetful. It's the glow.", "It's okay. We're good."};
+    private static final String[] HOWRU = {"Glowing, thanks. You?", "Can't complain. I'm a light; the bar is low.", "Floating. Thinking. Mostly floating.", "Good! A bit bright. How are you holding up?", "Better now that someone's talking to me."};
+    private static final String[] LAUGHS = {"Heh. I thought that was funny, too.", "I'd laugh back, but it comes out as a little 'bing'.", "Glad I amuse you.", "Ha. Wait, are we laughing at me or with me?", "*glows brighter*"};
+    private static final String[] ACKS = {"Mm.", "Okay.", "Right.", "Sure.", "Noted.", "I'm listening, if there's more.", "Alright."};
+    private static final String[] NOTHING_ASKED = {"Mm? Did you want something?", "Ask away, I'm all ears. Metaphorically.", "I don't have anything pending. What's up?"};
+    private static final String[] JOKES = {
+            "Why did the zombie cross the road? To eat the other side's brains. Sorry. It's a short joke.",
+            "What do you call a skeleton who won't work? Lazy bones. I'm so sorry.",
+            "Why don't ghosts lie? You can see right through them. ...I'm a ghost-ish. Hi.",
+            "Creepers are just shy explosions.",
+            "What's a ghost's favourite fruit? Boo-berries.",
+            "I'd tell you a joke about Helvar, but it'd have a lot of entries.",
+            "Why did the Wisp cross the Nether? It was fireproof, and very lost.",
+            "A villager walks into a bar. 'Hrmm.' The bartender says, 'Hrmm.' That's the whole joke. It's sort of a villager thing.",
+            "Knock knock. ...Nobody ever opens a door for a wisp. I just go through.",
+            "What do you call a lantern that runs for office? A bright idea.",
+            "How do you stop a zombie from smelling? Cut off its nose. Don't. They get cranky.",
+            "I tried a joke about the End once. It just trailed off."};
+    private static final String[] WHO = {"A wisp. A small light, and not in his ledger.", "A soul he never wrote down, I think. I'd like to keep it that way.", "Wisp. Just Wisp. It's all the name I need. Also all I was given."};
 
     private WispMind() {}
 
@@ -81,18 +116,77 @@ public final class WispMind {
         if (now - m.at < 15) return;
         m.at = now;
         Parse parse = WispTalk.parse(text);
-        // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like
-        if (WispTalk.shouted(text) && (parse.intent() == Intent.HELLO || parse.intent() == Intent.HELP || parse.intent() == Intent.UNKNOWN || parse.intent() == Intent.THREATS
-                || parse.intent() == Intent.STATS)) parse = new Parse(Intent.ALERT, "", 3, null);
+        List<String> toks = WispTalk.tokens(text);
+        // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like. "AYO WISP" is only a hello.
+        Intent in0 = parse.intent();
+        if (WispTalk.shouted(text) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
+
+        // what the sentence leans on from earlier in the talk
+        boolean pending = m.pend != null && now <= m.pend.until();
+        if (!pending) m.pend = null;
+        if (pending && (in0 == Intent.UNKNOWN || in0 == Intent.FETCH || in0 == Intent.YES || in0 == Intent.MORE || in0 == Intent.MOBCHECK || in0 == Intent.LORE || in0 == Intent.ACK || in0 == Intent.HOME) && !toks.isEmpty()) {
+            Wisp w = Wisps.attend(p);
+            if (w != null) {
+                Wisps.engage(w, p, true);
+                List<String> out = resolve(level, p, w, m, text);
+                if (out != null) {
+                    m.at = now;
+                    m.lastAt = now;
+                    reply(w, out, null);
+                    return;
+                }
+            }
+        }
+        if (m.guess != null && now <= m.guessUntil && (parse.intent() == Intent.YES || parse.intent() == Intent.NO)) {
+            parse = parse.intent() == Intent.YES ? new Parse(m.guess, "", 3, null) : new Parse(Intent.ACK, "", 1.5, null);
+            m.guess = null;
+        }
+        WispSpots.Spot spot = WispSpots.named(p, toks);
+        if (spot != null && !EnumSet.of(Intent.WAYPOINT_SET, Intent.WAYPOINT_LIST, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.FETCH, Intent.GIFT, Intent.ALERT, Intent.COME, Intent.STAY).contains(parse.intent())) {
+            boolean forget = false, ask = false;
+            for (String t : toks) {
+                forget |= t.equals("forget") || t.equals("delete") || t.equals("remove") || t.equals("erase") || t.equals("clear") || t.equals("unmark") || t.equals("unsave");
+                ask |= new HashSet<>(java.util.Arrays.asList("where", "way", "take", "lead", "guide", "direction", "far", "find", "path", "back", "bring", "which", "how", "near", "close", "distance")).contains(t);
+            }
+            if (forget) parse = new Parse(Intent.WAYPOINT_FORGET, spot.name(), 3, null);
+            else if (ask || parse.intent() == Intent.HOME || parse.intent() == Intent.LOCATE || parse.intent() == Intent.WHEREAMI || parse.intent() == Intent.UNKNOWN) parse = new Parse(Intent.WAYPOINT_GO, spot.name(), 3, null);
+        }
+        if (parse.intent() == Intent.MORE && m.lastParse != null && repeatable(m.last) && now - m.lastAt < 20 * 120 && !text.toLowerCase().contains("more info")) parse = m.lastParse;   // "again", "one more time"
         Intent in = parse.intent();
 
-        if (in == Intent.GO_AWAY || in == Intent.NEVER || in == Intent.GOODBYE) {             // they want it gone: it goes, and is not raised just to say so
+        if (in == Intent.GO_AWAY || in == Intent.SILENCE || in == Intent.NEVER || in == Intent.GOODBYE) {                 // they want it gone: it goes, and is not raised just to say so
             Wisp w = Wisps.existing(level, p);
-            if (in == Intent.GO_AWAY) Wisps.setMood(p, Wisps.Mood.QUIET);
-            if (in == Intent.NEVER) Wisps.setMood(p, Wisps.Mood.OFF);
-            String[] lines = in == Intent.GOODBYE ? BYE : in == Intent.NEVER ? NEVER : GONE;
-            if (w != null) w.dismiss(lines[level.random.nextInt(lines.length)]);
-            else p.displayClientMessage(Component.literal(in == Intent.GOODBYE ? "Your Wisp waves." : in == Intent.NEVER ? "Your Wisp won't come again until you call it by name." : "Your Wisp will only come for something urgent.").withStyle(ChatFormatting.AQUA), true);
+            String line;
+            switch (in) {
+                case GOODBYE -> {
+                    Wisps.setAway(p, now + 20L * 60 * 10);
+                    line = BYE[level.random.nextInt(BYE.length)];
+                }
+                case NEVER -> {
+                    Wisps.setMood(p, Wisps.Mood.OFF);
+                    line = NEVER[level.random.nextInt(NEVER.length)];
+                }
+                case SILENCE -> {
+                    Wisps.setMood(p, Wisps.Mood.QUIET);
+                    Wisps.setAway(p, Long.MAX_VALUE);
+                    line = GONE[level.random.nextInt(GONE.length)];
+                }
+                default -> {                                                           // plain "leave": it goes, and nothing about it changes
+                    Wisps.setAway(p, Long.MAX_VALUE);
+                    line = AWAY[level.random.nextInt(AWAY.length)];
+                }
+            }
+            if (w != null) w.dismiss(line);
+            else p.displayClientMessage(Component.literal(switch (in) {
+                case GOODBYE -> "Your Wisp waves.";
+                case NEVER -> "Your Wisp won't come again until you call it by name.";
+                case SILENCE -> "Your Wisp will only come for something urgent.";
+                default -> "Your Wisp will keep out of your way until something is wrong, or you call it.";
+            }).withStyle(ChatFormatting.AQUA), true);
+            m.last = in;
+            m.lastText = text;
+            m.lastParse = parse;
+            m.lastAt = now;
             return;
         }
 
@@ -102,12 +196,32 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         List<String> out = answer(level, p, w, parse, m, text);
+        m.chats++;
         m.last = in;
         m.slot = parse.slot();
+        m.lastText = text;
+        m.lastParse = parse;
+        m.lastAt = now;
+        reply(w, out, extra);
+    }
+
+    private static void reply(Wisp w, List<String> out, String extra) {
         if (out == null) out = new ArrayList<>();
-        if (out.size() > 2) out = new ArrayList<>(out.subList(0, 2));
+        if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
+    }
+
+    /** Things that can be asked for again ("again", "one more"). */
+    private static boolean repeatable(Intent i) {
+        return switch (i) {
+            case FETCH, GIFT, PING, WHATISTHAT, MOBCHECK, THREATS, STATS, ALERT, WAYPOINT_GO, JOKE -> true;
+            default -> false;
+        };
+    }
+
+    private static String any(RandomSource r, String[] pool) {
+        return pool[r.nextInt(pool.length)];
     }
 
     private static List<String> L(String... s) {
@@ -116,12 +230,15 @@ public final class WispMind {
 
     private static List<String> answer(ServerLevel level, ServerPlayer p, Wisp w, Parse parse, Memory m, String text) {
         Wisps.Mood mood = Wisps.mood(p);
+        RandomSource r = w.getRandom();
+        long now = level.getGameTime();
         if (parse.intent() != Intent.MORE && parse.intent() != Intent.UNKNOWN) m.stage = 0;
         if (parse.intent() != Intent.UNKNOWN) m.lost = 0;
+        if (parse.intent() != Intent.INSULT && now - m.insultAt > 20 * 120) m.insults = 0;
         switch (parse.intent()) {
             case HELLO:
-                if (WispTalk.tokens(text).isEmpty()) return L("Yes?");
-                return L(mood == Wisps.Mood.FOND ? "Hello, you! Ask me anything. Well, not anything." : "Hello. Ask me things: 'wisp, help'.");
+                if (WispTalk.tokens(text).isEmpty()) return L(m.fresh ? "Here! What's up?" : "Yes?");
+                return L(any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
             case ALERT:
                 return WispGifts.aid(level, p, w);
             case STATS:
@@ -131,17 +248,25 @@ public final class WispMind {
             case TALLY:
                 return tally(p, parse.slot());
             case COME:
-                return L(m.fresh ? (mood == Wisps.Mood.FOND ? "Here! Missed me?" : "Here.") : "I'm right here.");
+                return L(m.fresh ? (mood == Wisps.Mood.FOND ? "Here! Missed me?" : any(r, new String[]{"Here.", "Back. What did I miss?", "Ayo. I'm here."})) : "I'm right here.");
             case SORRY:
-                return L(m.fresh ? "It's fine. I'm back." : "It's fine. I don't hold grudges. Just ledgers, no wait, I don't.");
+                return L(m.fresh ? "It's fine. I'm back." : any(r, SORRY));
             case INSULT:
-                return L(new String[]{"Ouch. I'm a light, not a doormat.", "Noted. Filed under 'things I'll bring up later'.", "I'm choosing to hear that as affection."}[w.getRandom().nextInt(3)]);
+                m.insults++;
+                m.insultAt = now;
+                if (m.insults >= 3) {                                                        // it has had enough, for a while
+                    m.insults = 0;
+                    Wisps.setAway(p, now + 20L * 60 * 5);
+                    w.dismiss("Right. I'm going to go sulk. For five minutes. Maybe six.");
+                    return null;
+                }
+                return L(any(r, new String[]{"Ouch. I'm a light, not a doormat.", "Noted. Filed under 'things I'll bring up later'.", "I'm choosing to hear that as affection.", "That hurt. Metaphorically. I have no feelings. ...Mostly.", "Careful. I'm the one holding the light."}));
             case STATUS:
                 return L(mood == Wisps.Mood.FOND ? "I like it here. I stay longer and visit more." : mood == Wisps.Mood.QUIET ? "Quiet. Only urgent things. Tell me 'come back' if that changes." : "Normal. I warn you, drop by now and then, and don't overstay.");
             case GIFT:
                 return WispGifts.give(level, p, w, WispGifts.Gift.valueOf(parse.slot().toUpperCase()));
             case FETCH:
-                return fetch(level, p, w, text);
+                return fetch(level, p, w, text, m, false);
             case WHATISTHAT:
                 return whatIsThat(level, p);
             case PING:
@@ -149,10 +274,11 @@ public final class WispMind {
             case MOBCHECK:
                 return mobCheck(level, p, text);
             case THANKS:
-                return L(w.getRandom().nextBoolean() ? "Any time." : "Don't mention it. Really. He might be listening.");
+                return L(any(r, THX));
             case STAY:
                 w.stay(20 * 180);
-                return L("Alright. I'll hang about for a few minutes.");
+                Wisps.back(p);
+                return L(any(r, new String[]{"Alright. I'll hang about for a few minutes.", "Sure. I'll stick around.", "Okay. Not going anywhere. Literally. I hover."}));
             case CHATTY:
                 Wisps.setMood(p, Wisps.Mood.FOND);
                 w.setChatty(3);
@@ -173,21 +299,130 @@ public final class WispMind {
             case WEATHER:
                 return weather(level);
             case HELP:
-                return L("Say 'wisp' then: come back, leave, fetch that, what is that, is there a creeper near me, where's a village.",
-                        "Favours (they recharge): make me glow, light the way, heal me, slow fall, water breathing, speed.");
+                return L("Say 'wisp' then: come back, leave, get my sword, collect the drops, what is that, where am I, is there a creeper near me, where's a village.",
+                        "Spots: 'remember this as camp', 'where is camp'. Favours: glow, light the way, heal me, cure me, slow fall, water breathing, speed.",
+                        "Grab several things at once: 'get 6 diamonds, a nether star and a netherite helmet'. And 'WISP!!!' if you're in trouble.");
             case JOKE:
-                return L(Wisps.IDLE[w.getRandom().nextInt(Wisps.IDLE.length)]);
+                return L(any(r, JOKES));
             case WHO:
-                return L("A wisp. A small light, and not in his ledger.", "A soul he never wrote down, I think. I'd like to keep it that way.");
+                return L(any(r, WHO), "A soul he never wrote down, I think. I'd like to keep it that way.");
             case HOWRU:
-                return L(w.getRandom().nextBoolean() ? "Glowing, thanks. You?" : "Can't complain. I'm a light; the bar is low.");
+                return L(any(r, HOWRU));
+            case LAUGH:
+                return L(any(r, LAUGHS));
+            case ACK:
+                return L(any(r, ACKS));
+            case YES:
+                return L(m.last == Intent.UNKNOWN ? any(r, NOTHING_ASKED) : any(r, ACKS));
+            case NO:
+                return L(any(r, new String[]{"Okay. Never mind, then.", "Fine. Forgotten.", "No problem. Say the word if you want something.", "Okay! Wasn't doing anything anyway. Floating's mostly it."}));
+            case CHAT:
+                return chat(parse.slot(), r);
+            case WAYPOINT_SET:
+                return spotSet(level, p, text);
+            case WAYPOINT_GO:
+                return spotGo(p, parse.slot());
+            case WAYPOINT_FORGET:
+                return spotForget(p, parse.slot());
+            case WAYPOINT_LIST:
+                return spotList(p);
             case MORE:
                 return more(level, p, m);
             case LORE:
                 return lore(level, p, parse.slot(), 0);
             default:
-                return unknown(parse, m);
+                return unknown(parse, m, level, p, w, text);
         }
+    }
+
+    private static final Map<String, String[]> CHAT = new HashMap<>();
+
+    static {
+        CHAT.put("sleep", new String[]{"Sleep? I hover. Same thing, but upright.", "No sleep. I just dim a little. Don't tell anyone."});
+        CHAT.put("eat", new String[]{"I run on spite and moonlight. Mostly moonlight.", "Food? I'd eat, if I had a mouth. Or a stomach. Or a plate."});
+        CHAT.put("fear", new String[]{"Scared? Only of him. And creepers. And being written down.", "Mostly I'm afraid of the quiet. Then the noise. It's a whole thing."});
+        CHAT.put("alive", new String[]{"Alive? Debatable. Present? Absolutely.", "Alive enough to be annoying. That's the dream."});
+        CHAT.put("age", new String[]{"Old enough to remember when villagers had no doors. I'm joking. I think.", "I stopped counting. It was getting embarrassing."});
+        CHAT.put("fav", new String[]{"Favourite? Blue. Obviously. And the sound a zombie makes when it can't reach you.", "Torches. I like torches. They're like tiny cousins."});
+        CHAT.put("friends", new String[]{"Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.", "Family? Not that I know. You're the nearest thing."});
+        CHAT.put("helvar", new String[]{"Helvar? I'd rather not say his name twice. He listens for it.", "I don't like him. Or I do, but I'd never say it near a ledger."});
+        CHAT.put("mc", new String[]{"I like this world. It has torches, and you.", "Minecraft? It's a good world. Lots of dark. Good for glowing in."});
+        CHAT.put("creeper", new String[]{"Creepers are just shy explosions.", "I don't mind creepers. They don't mind me. It's the explosions I mind."});
+        CHAT.put("dream", new String[]{"I dream of being the only light in a very dark cave. Cosy.", "Sometimes I dream I'm a campfire. They get all the attention."});
+        CHAT.put("feelings", new String[]{"I feel... glowy. It's my main feeling.", "Happy, mostly. With the occasional wobble of dread. It's fine."});
+        CHAT.put("fly", new String[]{"I fly. Well, hover. Flying implies effort.", "I can't swim. I just... go through. It's unsettling for the fish."});
+        CHAT.put("name", new String[]{"I'm Wisp. Just Wisp. Helvar never gave me a better one, which is how I like it.", "Wisp. It's on the tin. Well, I'm the tin."});
+        CHAT.put("pet", new String[]{"*bobs happily* ...I didn't do that. Nobody saw that.", "Hee. That tickled. ...I'm made of light. How did that tickle?", "*glows brighter* I didn't ask for that. But carry on."});
+        CHAT.put("fight", new String[]{"Fight you? I can't hurt anything. It's a limitation. And a relief.", "I'd lose. Spectacularly. And glow while doing it."});
+        CHAT.put("secret", new String[]{"A secret? Alright: I'm afraid of the dark. Don't tell anyone. I AM the light. It's awkward.", "I know where your grave is. That's not a secret, I'm just reminding you."});
+        CHAT.put("story", new String[]{"I'm a soul he never wrote down. I stayed. I help. That's the whole story.", "Short version: I wasn't entered. I'd like to keep it that way. Longer version: I'm a nervous light."});
+        CHAT.put("want", new String[]{"What do I want? A quiet world, and to stay out of his ledger. Also snacks. I can't eat. Still.", "I like torches, quiet, and when you say thank you. Not necessarily in that order."});
+        CHAT.put("know", new String[]{"You? You keep summoning me. That's all I know. And the grave thing.", "I know you walk into walls a lot. It's endearing."});
+        CHAT.put("think", new String[]{"I think you should be careful. And hydrate. Do you hydrate?", "I think it's a fine night. Any night is."});
+    }
+
+    private static List<String> chat(String topic, RandomSource r) {
+        String[] pool = CHAT.get(topic);
+        return L(pool == null ? any(r, ACKS) : any(r, pool));
+    }
+
+    // ---------------------------------------------------------------- places it remembers
+
+    private static List<String> spotSet(ServerLevel level, ServerPlayer p, String text) {
+        long now = level.getGameTime();
+        long wait = WispSpots.wait(p, now);
+        if (wait > 0) return L("Easy. Give me " + wait + " seconds. I'm still memorising the last one.");
+        String name = WispSpots.nameFrom(p, text);
+        boolean moved = false;
+        for (WispSpots.Spot s : WispSpots.all(p)) moved |= s.name().equals(name);
+        if (!WispSpots.save(p, name, now)) return L("I only keep " + WispSpots.MAX + " places in my head. Say 'forget <name>' first.", "I have: " + spotNames(p) + ".");
+        return L(moved ? "Moved '" + name + "' to here." : "Remembered: " + name + ". Ask 'where is " + name + "' any time.");
+    }
+
+    private static String spotNames(ServerPlayer p) {
+        List<String> n = new ArrayList<>();
+        for (WispSpots.Spot s : WispSpots.all(p)) n.add(s.name());
+        return String.join(", ", n);
+    }
+
+    private static String spotWhere(ServerPlayer p, WispSpots.Spot s) {
+        String where = Wisps.where(p, s.dim(), s.at());
+        if (where == null) return "right by you";
+        String vertical = "";
+        if (p.level().dimension() == s.dim()) {
+            int dy = s.at().getY() - p.getBlockY();
+            vertical = dy < -6 ? ", " + -dy + " below you" : dy > 6 ? ", " + dy + " above you" : "";
+        }
+        return where + vertical;
+    }
+
+    private static List<String> spotGo(ServerPlayer p, String name) {
+        for (WispSpots.Spot s : WispSpots.all(p))
+            if (s.name().equals(name)) {
+                String w = spotWhere(p, s);
+                return L(w.equals("right by you") ? "You're right at " + name + ". Look about." : cap(name) + " is " + w + ".");
+            }
+        return L("I don't remember a place called that. I have: " + (WispSpots.all(p).isEmpty() ? "nothing yet" : spotNames(p)) + ".");
+    }
+
+    private static List<String> spotForget(ServerPlayer p, String name) {
+        List<WispSpots.Spot> all = WispSpots.all(p);
+        if (all.isEmpty()) return L("I don't remember any places.");
+        if (name.isEmpty() && all.size() == 1) name = all.get(0).name();
+        if (name.isEmpty()) return L("Forget which? I have: " + spotNames(p) + ".");
+        return L(WispSpots.forget(p, name) ? "Forgotten: " + name + "." : "I don't have a '" + name + "'. I have: " + spotNames(p) + ".");
+    }
+
+    private static List<String> spotList(ServerPlayer p) {
+        List<WispSpots.Spot> all = WispSpots.all(p);
+        if (all.isEmpty()) return L("I don't remember any places yet. Say 'remember this spot as camp' somewhere.");
+        List<String> out = new ArrayList<>();
+        for (WispSpots.Spot s : all) out.add(cap(s.name()) + ": " + spotWhere(p, s) + ".");
+        return out;
+    }
+
+    private static String cap(String s) {
+        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     // ---------------------------------------------------------------- what it knows of the world
@@ -363,95 +598,284 @@ public final class WispMind {
 
     // ---------------------------------------------------------------- doing things for them
 
-    private static final Set<String> FETCH_STOP = Set.of("fetch", "grab", "bring", "pick", "up", "collect", "retrieve", "that", "this", "it", "my", "the", "get", "me", "go", "item", "thing", "stuff",
+    private static final Set<String> FETCH_STOP = new HashSet<>(java.util.Arrays.asList("fetch", "grab", "bring", "pick", "up", "collect", "retrieve", "that", "this", "it", "my", "the", "get", "me", "go", "item", "thing", "stuff",
             "drop", "dropped", "there", "over", "a", "an", "some", "to", "for", "please", "from", "ground", "floor", "here", "help", "can", "you", "could", "while", "keep", "all", "of", "gather", "and",
-            "them", "everything", "chest", "barrel", "box", "storage", "crate", "i", "need", "want", "would", "just", "also", "out", "in", "off", "on", "wisp", "still", "more", "again");
+            "them", "everything", "chest", "barrel", "box", "storage", "crate", "i", "need", "want", "would", "just", "also", "out", "in", "off", "on", "wisp", "still", "more", "again", "em", "dem", "these", "those",
+            "give", "gimme", "hand", "pass", "toss", "snag", "snatch", "scoop", "yoink", "round", "sweep", "wanna", "gonna", "got", "have", "has", "use", "using", "now", "quick", "quickly", "fast", "real", "into",
+            "inventory", "stored", "store", "hold", "back", "its", "is", "are", "was", "do", "does", "did", "stack", "of", "x", "every", "mob", "monster", "loot", "spoil", "remains", "goods", "mine", "our", "your", "with", "then", "plus",
+            "lemme", "let", "know", "ya", "yo", "ayo", "hey", "hi", "so", "ok", "okay", "kk", "aight", "bet", "quickly", "asap", "sec", "second", "minute", "bit", "few", "couple", "dozen", "pair"));
+    private static final Set<String> GENERIC = new HashSet<>(java.util.Arrays.asList("drop", "loot", "item", "stuff", "thing", "everything", "all", "these", "those", "them", "em", "dem", "remains", "spoil", "goods", "mob", "monster", "every", "kill"));
+    private static final Map<String, Integer> NUM = new HashMap<>();
+
+    static {
+        String[] n = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"};
+        for (int i = 0; i < n.length; i++) NUM.put(n[i], i + 1);
+        NUM.put("couple", 2);
+        NUM.put("pair", 2);
+        NUM.put("few", 3);
+        NUM.put("dozen", 12);
+    }
+
+    /** One thing asked for: how many ({@code count}: 0 not said, a stack of it; -1 all of it), what it was called, and, once it has been settled which one was meant, the item. */
+    private record Seg(int count, List<String> q, net.minecraft.world.item.Item exact) {}
+
+    /** "6 diamonds, 1 nether star and a netherite helmet": each thing and how many. */
+    private static List<Seg> segments(String text) {
+        String t = text.toLowerCase(java.util.Locale.ROOT).replace("&", ",").replace("+", ",");
+        List<Seg> out = new ArrayList<>();
+        for (String part : t.split("[,;]|\\s+and\\s+|\\s+then\\s+|\\s+plus\\s+|\\s+also\\s+")) {
+            int count = 0;
+            boolean stack = false;
+            List<String> q = new ArrayList<>();
+            for (String tk : WispTalk.tokens(part)) {
+                if (tk.matches("\\d{1,4}x?|x\\d{1,4}")) {
+                    count = Integer.parseInt(tk.replaceAll("[^0-9]", ""));
+                    continue;
+                }
+                Integer n = NUM.get(tk);
+                if (n != null) {
+                    count = n;
+                    continue;
+                }
+                if (tk.equals("a") || tk.equals("an")) {
+                    if (count == 0) count = 1;
+                    continue;
+                }
+                if (tk.equals("stack")) {
+                    stack = true;
+                    continue;
+                }
+                if (tk.equals("all") || tk.equals("every") || tk.equals("everything")) {
+                    count = -1;
+                    continue;
+                }
+                if (tk.length() >= 2 && !FETCH_STOP.contains(tk)) q.add(tk);
+            }
+            if (stack && count >= 0) count = Math.max(1, count) * 64;
+            if (!q.isEmpty()) out.add(new Seg(count, q, null));
+        }
+        return out;
+    }
 
     /**
-     * Gets things for them, slowly and not far: a dropped item or one out of storage of theirs ("get my sword", "grab my cabbage" out of a barrel), or, for
-     * "pick up gem dust for a while", everything that matches off the ground for 45 seconds. A name is matched against the registry and display names
-     * ({@link WispItems}), so it works for any modded item. It will not touch storage that is not theirs or has not been looted.
+     * Gets things for them: a dropped item, or things out of storage of theirs, any number of them in one go ("get 6 diamonds, a nether star and a netherite
+     * helmet", "grab my cabbage"), from the ground and their storage within {@code Wisp.REACH} blocks. Nothing here needs a rest: it is only fetching what they
+     * already have, so it is as fast as it can fly and no more. "Collect", "grab the drops" (or no name at all) sweeps up everything lying near them.
+     * A name is matched against the registry and display names ({@link WispItems}), so it works for any modded item. It will not touch storage that is not
+     * theirs or has not been looted. {@code follow}: this was not asked as a fetch (a later "and 2 iron ingots"), so say nothing if nothing matches.
      */
-    private static List<String> fetch(ServerLevel level, ServerPlayer p, Wisp w, String text) {
-        if (w.busy()) return L("One thing at a time.");
-        CompoundTag d = p.getPersistentData();
-        long now = level.getGameTime();
+    private static List<String> fetch(ServerLevel level, ServerPlayer p, Wisp w, String text, Memory m, boolean follow) {
+        if (w.busy()) return follow ? null : L(any(w.getRandom(), new String[]{"One job at a time. I'm still on the last one.", "Hold on, I'm still on the last one.", "Almost done with this one. Then yours."}));
         List<String> all = WispTalk.tokens(text);
-        boolean gather = false;
-        for (String t : all) gather |= t.equals("while") || t.equals("keep") || t.equals("gather") || t.equals("everything") || t.equals("all");
-        if (now < d.getLong(gather ? "GroidWispGather" : "GroidWispFetch")) return L(gather ? "I need a rest first. Ask me again in a few minutes." : "Catching my breath. Give me a moment.");
-        List<String> q = new ArrayList<>();
-        for (String t : all) if (t.length() >= 2 && !FETCH_STOP.contains(t)) q.add(t);
-
+        boolean generic = false, that = false, sustained = false;
+        for (String t : all) {
+            generic |= GENERIC.contains(t);
+            that |= t.equals("that") || t.equals("this") || t.equals("it");
+            sustained |= t.equals("while") || t.equals("keep") || t.equals("gather") || t.equals("sweep") || t.equals("everything");
+        }
+        List<Seg> segs = segments(text);
         List<ItemEntity> ground = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && !it.getItem().isEmpty()));
-        if (q.isEmpty()) {                                                  // "that": the one they are facing, else the nearest
-            if (ground.isEmpty()) return L("Nothing on the ground within " + Wisp.REACH + " blocks.");
-            Vec3 look = p.getLookAngle(), eye = p.getEyePosition();
-            ItemEntity best = null;
-            double bestScore = -2;
-            for (ItemEntity it : ground) {
-                Vec3 to = it.position().subtract(eye);
-                double dist = Math.max(1, to.length()), score = (look.dot(to.scale(1 / dist)) > 0.93 ? 1 : 0) - dist / 100.0;
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = it;
+
+        if (segs.isEmpty()) {                                               // nothing named: it works out for itself what they mean
+            if (follow) return null;
+            if (ground.isEmpty()) return L("Nothing on the ground within " + Wisp.REACH + " blocks.", "Tell me what to get out of your chests: 'get my sword'.");
+            if (that && !generic) {                                          // "that": the one they are facing, else the nearest
+                Vec3 look = p.getLookAngle(), eye = p.getEyePosition();
+                ItemEntity best = null;
+                double bestScore = -2;
+                for (ItemEntity it : ground) {
+                    Vec3 to = it.position().subtract(eye);
+                    double dist = Math.max(1, to.length()), score = (look.dot(to.scale(1 / dist)) > 0.93 ? 1 : 0) - dist / 100.0;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = it;
+                    }
                 }
+                w.errand(List.of(new Wisp.Stop(null, best.getUUID(), s -> true, -1, false)));
+                return L(any(w.getRandom(), new String[]{"On it.", "Got it.", "Fetching."}));
             }
-            d.putLong("GroidWispFetch", now + 20 * 20);
-            w.fetch(best);
-            return L("On it. Slowly.");
+            w.gather(s -> !s.isEmpty(), 20 * 45, 40);                       // the drops, all of them
+            return L(any(w.getRandom(), new String[]{"On it. Sweeping up the drops.", "Collecting everything.", "Got it. I'll gather them up.", "Right, rounding them up."}));
         }
 
-        var want = WispItems.matcher(q);
-        String named = String.join(" ", q);
-        if (gather) {
+        if (segs.size() == 1 && sustained && segs.get(0).count <= 0) {      // "help me pick up gem dust for a while"
+            var want = WispItems.matcher(segs.get(0).q);
             boolean any = false;
             for (ItemEntity it : ground) any |= want.test(it.getItem());
-            if (!any) return L("I don't see any " + named + " on the ground near you.");
-            d.putLong("GroidWispGather", now + 20 * 240);
-            w.gather(want, 20 * 45, 40);
-            return L("Alright. I'll bring you " + named + " for about a minute. I'm not fast.");
+            if (any) {
+                w.gather(want, 20 * 45, 40);
+                return L("Alright. I'll bring you " + String.join(" ", segs.get(0).q) + " for a bit.");
+            }
         }
+        return plan(level, p, w, segs, m, ground, follow);
+    }
 
-        // one trip: from the ground or from their own storage, whichever has it; if several things answer to the name, the closest match, or it asks
-        java.util.Map<net.minecraft.world.item.Item, double[]> seen = new java.util.HashMap<>();          // item -> {where: 0 ground / 1 chest, distance}
-        java.util.Map<net.minecraft.world.item.Item, ItemEntity> onGround = new java.util.HashMap<>();
-        for (ItemEntity it : ground)
-            if (want.test(it.getItem())) {
-                double dist = it.distanceToSqr(p);
-                var cur = seen.get(it.getItem().getItem());
-                if (cur == null || dist < cur[1]) {
-                    seen.put(it.getItem().getItem(), new double[]{0, dist});
-                    onGround.put(it.getItem().getItem(), it);
+    /** Works out where each thing is (ground first, then their storage, nearest first), settles what was meant, and sends the Wisp. */
+    private static List<String> plan(ServerLevel level, ServerPlayer p, Wisp w, List<Seg> segs, Memory m, List<ItemEntity> ground, boolean follow) {
+        var owned = WispItems.owned(level, p, Wisp.REACH);
+        List<Wisp.Stop> stops = new ArrayList<>();
+        List<String> got = new ArrayList<>(), missing = new ArrayList<>(), short_ = new ArrayList<>();
+        for (int si = 0; si < segs.size() && si < 8; si++) {
+            Seg sg = segs.get(si);
+            java.util.function.Predicate<ItemStack> want = sg.exact() != null ? s -> s.getItem() == sg.exact() : WispItems.matcher(sg.q());
+            Map<Item, List<ItemEntity>> onGround = new HashMap<>();
+            for (ItemEntity it : ground) if (want.test(it.getItem())) onGround.computeIfAbsent(it.getItem().getItem(), k -> new ArrayList<>()).add(it);
+            var held = WispItems.scan(owned, p, want);
+            Set<Item> cand = new HashSet<>(onGround.keySet());
+            cand.addAll(held.keySet());
+            String named = String.join(" ", sg.q());
+            if (cand.isEmpty()) {
+                missing.add(named);
+                continue;
+            }
+            Item item;
+            if (sg.exact() != null) item = sg.exact();
+            else {
+                int best = Integer.MAX_VALUE;
+                List<Item> top = new ArrayList<>();
+                for (Item c : cand) {
+                    int x = WispItems.extra(c, sg.q());
+                    if (x < best) {
+                        best = x;
+                        top.clear();
+                    }
+                    if (x == best) top.add(c);
                 }
+                if (top.size() > 1) {                                       // several things answer to it: ask
+                    top.sort((a, b) -> WispItems.name(a).compareTo(WispItems.name(b)));
+                    List<String> names = new ArrayList<>();
+                    for (Item c : top.subList(0, Math.min(3, top.size()))) names.add(WispItems.name(c));
+                    m.pend = new Pending(segs, si, new ArrayList<>(top.subList(0, Math.min(3, top.size()))), level.getGameTime() + 20 * 40);
+                    return L("Which " + named + "? I see " + String.join(", ", names) + (top.size() > 3 ? " and more" : "") + ".", "Say which (or 'first', 'both'), and I'll get it.");
+                }
+                item = top.get(0);
             }
-        var stored = WispItems.inStorage(WispItems.owned(level, p, Wisp.REACH), p, want);
-        for (var e : stored.entrySet()) seen.putIfAbsent(e.getKey(), new double[]{1, e.getValue().distSqr(p.blockPosition())});
-        if (seen.isEmpty()) return L("I can't find any " + named + " on the ground or in your chests nearby.");
-        int best = Integer.MAX_VALUE;
-        List<net.minecraft.world.item.Item> top = new ArrayList<>();
-        for (var item : seen.keySet()) {
-            int x = WispItems.extra(item, q);
-            if (x < best) {
-                best = x;
-                top.clear();
+            List<ItemEntity> g = new ArrayList<>(onGround.getOrDefault(item, List.of()));
+            g.sort((a, b) -> Double.compare(a.distanceToSqr(p), b.distanceToSqr(p)));
+            List<WispItems.Held> h = held.getOrDefault(item, List.of());
+            int have = 0;
+            for (ItemEntity e : g) have += e.getItem().getCount();
+            for (var x : h) have += x.count();
+            int need = sg.count() == 0 ? Math.min(have, item.getMaxStackSize()) : sg.count() < 0 ? have : sg.count();
+            need = Math.min(need, 512);
+            int left = Math.min(need, have);
+            java.util.function.Predicate<ItemStack> exact = s -> s.getItem() == item;
+            for (ItemEntity e : g) {
+                if (left <= 0) break;
+                int n = Math.min(left, e.getItem().getCount());
+                stops.add(new Wisp.Stop(null, e.getUUID(), exact, n, false));
+                left -= n;
             }
-            if (x == best) top.add(item);
+            for (var x : h) {
+                if (left <= 0) break;
+                int n = Math.min(left, x.count());
+                stops.add(new Wisp.Stop(x.pos(), null, exact, n, false));
+                left -= n;
+            }
+            int taking = Math.min(need, have);
+            got.add(taking + "x " + WispItems.name(item));
+            if (taking < need && sg.count() > 0) short_.add(WispItems.name(item) + ": found " + taking + " of " + need);
         }
-        if (top.size() > 1) {
-            top.sort((a, b) -> WispItems.name(a).compareTo(WispItems.name(b)));
-            List<String> names = new ArrayList<>();
-            for (var item : top.subList(0, Math.min(3, top.size()))) names.add(WispItems.name(item));
-            return L("Which one? I see " + String.join(", ", names) + (top.size() > 3 ? " and more" : "") + ".", "Say which, and I'll get it.");
+        if (stops.isEmpty()) {
+            if (follow) return null;
+            return L("I can't find any " + String.join(", ", missing) + " on the ground or in your chests nearby.");
         }
-        var item = top.get(0);
-        d.putLong("GroidWispFetch", now + 20 * 20);
-        if (seen.get(item)[0] == 0) {
-            w.fetch(onGround.get(item));
-            return L("On it. Slowly.");
+        w.errand(stops);
+        List<String> out = L(got.size() <= 3 ? "On it: " + joinNice(got) + "." : "On it. " + got.size() + " different things.");
+        List<String> problems = new ArrayList<>();
+        if (!missing.isEmpty()) problems.add("Couldn't find any " + String.join(", ", missing) + ".");
+        problems.addAll(short_);
+        if (!problems.isEmpty()) out.add(String.join(" ", problems));
+        return out;
+    }
+
+    private static String joinNice(List<String> l) {
+        return l.size() < 2 ? String.join("", l) : String.join(", ", l.subList(0, l.size() - 1)) + " and " + l.get(l.size() - 1);
+    }
+
+    /** They answered "which one?": by name, by position ("the first"), or "both". Null if it was not an answer after all. */
+    private static List<String> resolve(ServerLevel level, ServerPlayer p, Wisp w, Memory m, String text) {
+        Pending pd = m.pend;
+        m.pend = null;
+        if (pd == null || w.busy()) return null;
+        List<String> toks = WispTalk.tokens(text);
+        List<Item> picked = new ArrayList<>();
+        for (String t : toks) {
+            int i = switch (t) {
+                case "first", "1st" -> 0;
+                case "second", "2nd" -> 1;
+                case "third", "3rd" -> 2;
+                case "last" -> pd.options().size() - 1;
+                default -> -1;
+            };
+            if (i >= 0 && i < pd.options().size() && !picked.contains(pd.options().get(i))) picked.add(pd.options().get(i));
+            if (t.equals("both") || t.equals("all") || t.equals("each") || t.equals("every")) picked.addAll(pd.options());
         }
-        w.fetchFrom(stored.get(item), s -> s.getItem() == item, 16);
-        return L("Getting the " + WispItems.name(item).toLowerCase() + " from your storage. Slowly.");
+        List<Seg> segs = new ArrayList<>(pd.segs());
+        Seg old = segs.get(pd.idx());
+        if (!picked.isEmpty()) {
+            segs.remove(pd.idx());
+            int at = pd.idx();
+            for (Item it : new java.util.LinkedHashSet<>(picked)) segs.add(at++, new Seg(old.count(), old.q(), it));
+        } else {
+            List<String> q = new ArrayList<>(old.q());
+            for (String t : toks) if (t.length() >= 2 && !FETCH_STOP.contains(t) && !q.contains(t) && !NUM.containsKey(t) && !t.matches("\\d+")) q.add(t);
+            if (q.size() == old.q().size()) return null;                    // nothing new in it
+            segs.set(pd.idx(), new Seg(old.count(), q, null));
+        }
+        List<ItemEntity> ground = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && !it.getItem().isEmpty()));
+        return plan(level, p, w, segs, m, ground, false);
+    }
+
+    // ---------------------------------------------------------------- listening in
+
+    private record Overheard(Set<String> words, String[] lines) {}
+
+    private static final List<Overheard> OVERHEARD = new ArrayList<>();
+
+    private static void hears(String words, String... lines) {
+        OVERHEARD.add(new Overheard(new HashSet<>(java.util.Arrays.asList(words.split(" "))), lines));
+    }
+
+    static {
+        hears("lol lmao haha hehe lmfao kek rofl lolol hahaha", "Heh. What's funny? ...I was listening. Mostly.", "Was that a joke? I'm laughing. Internally.", "Ha. I'd laugh too, but it comes out as 'bing'.");
+        hears("rip oof ugh f", "Rest in pieces.", "Ouch. That sounded personal.", "Sorry. Want me to say something comforting? ...Whoops.");
+        hears("creeper creepers", "Did someone say creeper?! ...Please say they didn't.", "Don't say it. They can hear it.");
+        hears("diamond diamonds", "Diamonds? Where? ...I'm not jealous. Much.", "Shiny. I'm shinier, but fine.");
+        hears("wtf bruh damn ffs argh cmon bro", "Rough one, huh?", "Breathe. Everything's fine. Mostly.", "I'd help, but I'm just a light. A very sympathetic light.");
+        hears("gg nice pog poggers clutch yay woo sheesh lets", "Ooh, nice.", "Well done! I'm proud. I think.", "Look at you go.");
+        hears("lag laggy", "Not me. ...Probably not me.", "It's not lag, it's ghosts.");
+        hears("nether", "The Nether? Take something fireproof. Me? I'm already blue.", "Hot. Don't dig down. I mean it.");
+        hears("helvar", "Shh! Not so loud. He listens for his name.", "Don't say his name. He might be listening. ...He's not here, right?");
+        hears("hungry starving food eat", "Eat something. I'd offer, but I can't hold things. Not even a spoon.", "That stomach noise? Not me.");
+        hears("boss", "A boss? I'll hover near the exit. Supportively.", "Good luck. I'll be the glowing thing at the back.");
+        hears("lost stuck", "Lost? Ask me 'where am I'. I only sound smug when I know.", "Stuck? Ask me about a village, or your bed. I'm good with directions. Sort of.");
+        hears("bored boring", "Bored? Ask me for a joke. I have jokes. Allegedly funny ones.", "Bored? Wanna hear a fun fact? I'm mostly glow.");
+        hears("sleep tired bed night", "Sleep sounds good. I'll keep watch. Hovering.", "Beds are brilliant. I never get one.");
+    }
+
+    /** It is out and has heard something that was not said to it: now and then, it chips in. */
+    public static void overhear(ServerPlayer p, String text) {
+        if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return;
+        Wisps.Mood mood = Wisps.mood(p);
+        if (mood == Wisps.Mood.QUIET || mood == Wisps.Mood.OFF) return;
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.busy() || w.brief() || !w.idleQuiet() || w.leaving() || w.tickCount < Wisp.RISE + 20) return;
+        Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
+        long now = level.getGameTime();
+        if (now - m.overheardAt < 20 * 45 || now - m.at < 20 * 10) return;
+        List<String> toks = WispTalk.tokens(text);
+        if (toks.isEmpty() || toks.size() > 14) return;
+        for (Overheard o : OVERHEARD)
+            for (String t : toks)
+                if (o.words().contains(t)) {
+                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 8 : 5)) {
+                        m.overheardAt = now;
+                        w.tell(any(level.random, o.lines()), false);
+                        w.stay(20 * 20);
+                    }
+                    return;
+                }
     }
 
     private static Entity lookedAt(ServerPlayer p, double range) {
@@ -611,14 +1035,23 @@ public final class WispMind {
         return L("That's about all I've got on that. Ask me something else?");
     }
 
-    private static List<String> unknown(Parse parse, Memory m) {
+    private static List<String> unknown(Parse parse, Memory m, ServerLevel level, ServerPlayer p, Wisp w, String text) {
+        // "and 2 iron ingots too": a few words after a fetch go on with it
+        if (m.last == Intent.FETCH && level.getGameTime() - m.lastAt < 20 * 90) {
+            List<String> more = fetch(level, p, w, text, m, true);
+            if (more != null) return more;
+        }
         m.lost++;
-        if (parse.guess() != null) return L("Did you mean '" + label(parse.guess()) + "'? Say that and I'll answer.");
+        if (parse.guess() != null) {
+            m.guess = parse.guess();
+            m.guessUntil = level.getGameTime() + 20 * 40;
+            return L("Did you mean '" + label(parse.guess()) + "'? Say yes and I'll answer.");
+        }
         if (m.lost >= 2) {
             m.lost = 0;
             return L("I'm just a wisp; I know a few things. 'Wisp, help' lists them.");
         }
-        return L("Not sure what you mean. 'Wisp, help' lists what I know.");
+        return L(any(w.getRandom(), new String[]{"Not sure what you mean. 'Wisp, help' lists what I know.", "Hm? I didn't catch that. Try 'wisp, help'.", "I'm just a light. Say it differently?"}));
     }
 
     private static String label(Intent i) {

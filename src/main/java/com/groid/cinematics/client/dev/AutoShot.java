@@ -70,7 +70,7 @@ public final class AutoShot {
             world = "envoy_test";
             flat = true;
         }
-        if (MODE.equals("wisp") || MODE.equals("wisptalk")) {
+        if (MODE.equals("wisp") || MODE.equals("wisptalk") || MODE.equals("wisptalk2")) {
             world = "wisp_test";
             flat = true;
         }
@@ -256,6 +256,15 @@ public final class AutoShot {
         }
         if (MODE.equals("wisptalk")) {
             LoreShots.wispTalkPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("wisptalk2")) {
+            LoreShots.wispTalk2Plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

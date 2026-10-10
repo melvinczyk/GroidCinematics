@@ -445,19 +445,22 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   distance 1-2 still match, plurals are ignored), the best score wins, a structure or topic named in the sentence is its slot, and `WispMind` answers from the game. Ways in: any chat message
   naming it ("wisp, where is my grave"), any chat while it is **listening** (a small ring of light turns over its head for 25 s after a click or an answer), and `/wisp ask <text>`.
   `WispMind#hear(player, text, named)` is the single entry point, so a speech-to-text service only has to hand it a transcript.
-  It does: **come back / leave** (leaving: "wisp leave", "shut up wisp", "get lost" = quiet mode; "see ya", "gtg", "peace out" = goes for now; "don't leave" stays; "don't come back" = off), **fetch** (`Wisp#fetch`,
-  `fetchFrom`, `gather`; slow: 0.2 blocks a tick, and only within `Wisp.REACH` = 20 blocks of you): "get my sword", "grab my cabbage" takes one trip for the best-matching item on the ground **or in your own storage**;
-  "help me pick up gem dust for a while" gathers every match off the ground for 45 s (max 40 stacks, then 4 min rest). Names are matched by `WispItems` against registry and display words (so any modded item,
-  typos forgiven; "cabbage" beats "cabbage seeds"; if several things tie it asks "which one?"). Storage (`WispOwned`, saved `groid_wisp_owned`): chests, barrels, shulker boxes and modded storage that the player **placed or
-  first opened**, not locked, **not still holding an unopened loot table**; anyone else's is never touched; up to 16 items a trip. **WISP!!!** (two or more `!` or all capitals, with nothing else it understands, or "help me"):
+  It does: **come back / leave**, with context (see 7k): "leave", "go away", "get lost", "scram" = it goes and **keeps out of the way until something of Helvar's makes it come, they give it a command or call it back** (mood unchanged;
+  `Wisps#setAway`, saved `GroidWispAway`); "shut up", "stfu", "talk less", "only emergencies" = quiet mood (urgent only); "see ya", "gtg", "peace out" = goes for ten minutes; "don't leave" stays; "don't come back" / "forever" = off.
+  **Fetch** (`Wisp#errand`, `gather`; 0.2 blocks a tick, and only within `Wisp.REACH` = 20 blocks of you; it never says it is slow): **no cooldown**, it is only fetching what they already have. One trip can be **several things with
+  numbers**: "grab em 6 diamonds, 1 nether star and a netherite helmet" (`WispMind#segments`: commas/"and"; a number, "a", "a few", "a stack of", "all"; no number = a stack) from the ground **and your own storage**, nearest first, over
+  as many chests as it takes; if short it brings what there is and says so. With no name it decides: "that" = the item you face, "collect", "grab the drops", "pick these up" = it sweeps up every drop near you for up to 45 s (it takes
+  the ones lying together in one trip). "Help me pick up gem dust for a while" gathers just those. Names are matched by `WispItems` against registry and display words (so any modded item, typos forgiven; "cabbage" beats
+  "cabbage seeds"). If several things tie it asks "which one?" and takes the answer: a name ("the diamond one"), "first"/"second", or "both". Storage (`WispOwned`, saved `groid_wisp_owned`): chests, barrels, shulker boxes and modded
+  storage that the player **placed or first opened**, not locked, **not still holding an unopened loot table**; anyone else's is never touched. **WISP!!!** (two or more `!` or all capitals, with nothing else it understands, or "help me"):
   `WispGifts.aid` looks them over: falling -> Slow Falling, drowning -> Water Breathing, burning -> Fire Resistance, under 45% health -> Regeneration II (one effect a minute), and says (and marks, Glowing 8 s) what is after them;
   **where did I die** (`Wisps.grave`, saved on the player: where, when, killer or cause, coordinates, and how long their things last on the ground, 5 minutes), **how am I doing** (health, food, afflictions), **where am I**
   (dimension, biome, depth, facing), **how many times have I died / mobs killed / hours played**, **what is that**, **ping**, **is there a <mob> near me**, and the **favours** (`WispGifts`): the wisp flies into you, then
   - *glow* (Glowing 30 s, blue outline: a team-less player is put in the blue team `groid_wisp` for the duration; cd 150 s), *lantern* (Night Vision 60 s, cd 5 min), *mend* (Regeneration II 8 s, only if hurt, cd 6 min),
-    *breathe* (Water Breathing 45 s, cd 8 min), *feather* (Slow Falling 20 s, cd 6 min), *swift* (Speed 25 s, cd 5 min). Cooldowns are per player, saved, and it says how long is left.
+    *breathe* (Water Breathing 45 s, cd 8 min), *feather* (Slow Falling 20 s, cd 6 min), *swift* (Speed 25 s, cd 5 min), *cure* ("cure me", "I'm poisoned": clears Poison and Wither, only if they have one; cd 10 min; `WISP!!!` does it too). Cooldowns are per player, saved, and it says how long is left.
   It also answers **heat**, **grave**, **bed/home**, **time** (dusk/dawn), **weather**, **places** (village, ruined portal, outpost, mansion, monument, ancient city; fortress and bastion in the Nether:
   `findNearestMapStructure`, 48 chunks, direction and distance only, 45 s per player), **is it safe**, and one line on each of **Helvar's units** ("more" gives the next). It does not volunteer ore, spawner
-  or inventory advice. Something it does not follow gets a "did you mean ...?". Answers are at most 2 short lines, and a bubble stays up `70 + 3 x characters` ticks.
+  or inventory advice. Something it does not follow gets a "did you mean ...?". Answers are at most 3 short lines, and a bubble stays up `40 + 1.7 x characters` ticks.
   Add a thing it knows: cue lines in `WispTalk`'s static block and a case in `WispMind#answer`.
   Quick check without the game: `javac -d /tmp/wt WispTalk.java && java -cp /tmp/wt com.groid.cinematics.lore.helvar.wisp.WispTalk "wisp, is there a creeper near me"`.
 * **Voice, not built (design):** the wisp's *own* voice is best baked, not generated live: its fixed lines (about 150) go through `tools/gen_voice.py` like Helvar's, as `.ogg` sound events played at the
@@ -465,9 +468,23 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   GroidVoice. Hearing the player: SVC's server plugin API gives each player's microphone packets; only while the wisp is **listening** (after a click or "wisp" in chat) would they be decoded and
   sent as a short clip to a small speech-to-text service (whisper.cpp `tiny.en`/`base.en` on CPU beside the server, or Vosk with a vocabulary of the cue words), whose transcript goes to
   `WispMind#hear`. Nothing is recorded outside the listening window.
+* **7k. Smarter, and more alive** (Oct 2026): 
+  * **Context** (`WispMind.Memory`, per player): it keeps the last thing asked and its parse, so "again" / "one more time" repeats a fetch, favour, ping or joke; after "which one?" the next words answer it; after a "did you mean...?" a "yes" runs
+    it; a few words after a fetch ("and 2 iron ingots too") carry on with it; a place named in a sentence is understood as the place. Three insults in two minutes and it goes off to sulk for five.
+  * **Slang** (`WispTalk`): "ayo", "yo", "oi", "wsg", "heyyy"... are hellos ("AYO WISP" is **not** a shout: only `WISP!!!`, two or more `!`, or HELP in capitals is an alarm); "lol"/"lmao" laugh back; yes/no/ok/aight/bet; compliments, insults,
+    smalltalk (do you sleep, are you scared, can I pet you, tell me a secret, what's your story...: 20 topics in `WispMind.CHAT`), jokes (12).
+  * **Places it remembers** (`WispSpots`, saved on the player, 3 at most, 30 s between saves): "remember this spot as camp" (or "remember my base", "this is my base", with no name it is "spot 1"), "where is camp" / "how far is camp" / "take me to camp" (direction,
+    distance, and above/below; or which dimension), "what places do you remember", "forget camp". A place's name beats "home" or a structure if it is named.
+  * **Alive**: when it is out it **chips in on chat that is not for it** (`WispMind#overhear`: lol, rip, creeper, diamond, ugh, gg, lag, nether, Helvar, hungry, boss, bored...; at most once in 45 s; never if quiet/off), **remarks on what just happened**
+    (`Wisps#remark`: a diamond or ancient debris mined, a run of six kills, a big fall, waking in the morning, an advancement; 1-5 minutes apart, only if it is out, or a fond player's wisp may come for it) and its idle talk is about what they are
+    holding, wearing, carrying (a full inventory), how hungry they are, the light level, height, the time and the biome (30 idle lines and many more observations). Banter between two players' wisps has 20 scripts.
+  * **Autonomy, only while it is out** (`Wisps#autonomy`, once a second; each on its own favour's rest): it still does as told ("wisp, ..."), but need not be asked: it **cleans poison/wither**, **patches them up under 40% health** (Regeneration II, the *mend* favour), gives
+    **water breathing** when they are drowning, lends its eyes (**night vision**) deep in the dark with no sky and no light, **marks the nearest hostile that has picked them out** (Glowing 8 s; a line once in 90 s), gives Fire Resistance / Slow Falling when they
+    burn or fall far (`WispGifts.autoAid`, once a minute), and **sweeps up the drops** a second or two after a kill (not what they threw: `Wisp#gather(.., self=true)`, silent). **Away, it sleeps**: none of this, no visits, no remarks, until it must warn, they need a heal
+    (nearly dead: `Kind.SPARK`, fight or no fight), or they call it ("wisp", "come back", a click).
 * Config: `wisp`, `wispStaySeconds`, `wispVisitMinutes`, `wispSenses`, `heatCoolPerMinute`. Commands (any player): `/wisp`, `/wisp on|chatty|quiet|off|status`, `/wisp ask <text>`. Test:
   `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groidlore wispread`,
-  `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`).
+  `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
 
 ## 8. Testing
 
