@@ -257,6 +257,7 @@ public final class Ledger {
             if (c == null) return false;
             level.addFreshEntity(c);
             RogueSummon.rise(level, c, ground.getY() + 1, p.getUUID(), false, 1F);
+            com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.CLONE);
             return true;
         }
         return false;

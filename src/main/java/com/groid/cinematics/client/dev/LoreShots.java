@@ -89,6 +89,34 @@ final class LoreShots {
     }
 
     /** Autoshot {@code envoy}: the rogue envoy fought for real: workings, the three reckonings (each struck down with the player's own blows), its wards. */
+    /** Autoshot {@code wisp}: it spirals up out of the ground, speaks, is clicked (heat), marks a Standard-Bearer, and takes its leave (wisp_*.png, wisp_test world). */
+    static void wispPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 8", "groidlore heat 52");
+        AutoShot.wait(30);
+        cmd("groidlore wisp muster");
+        for (int i = 0; i < 9; i++) { AutoShot.wait(6); shot("wisp_rise" + i + ".png", null, 0); }
+        AutoShot.wait(60);
+        shot("wisp_greet1.png", null, 0);
+        AutoShot.wait(150);
+        shot("wisp_greet3.png", null, 0);
+        AutoShot.wait(100);
+        cmd("groidlore wispread");
+        AutoShot.wait(24);
+        shot("wisp_heat.png", null, 0);
+        AutoShot.wait(140);
+        cmd("groidlore host unit standard");
+        AutoShot.wait(100);
+        shot("wisp_mark.png", null, 0);
+        AutoShot.wait(100);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]", "tp @s 0.5 -60 0.5 90 8");
+        AutoShot.wait(30);
+        shot("wisp_side.png", null, 0);
+        AutoShot.wait(2300);          // its stay runs out: it says goodbye and shrinks away (config wispStaySeconds)
+        shot("wisp_late.png", null, 0);
+    }
+
     static void envoyPlan() {
         String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
         String heal = "effect give @s minecraft:instant_health 1 30 true";

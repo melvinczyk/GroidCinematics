@@ -210,6 +210,7 @@ public final class RogueSummon {
             rise(level, m, top, p.getUUID(), true, 1F);
             last = m;
             HelvarVoice.speak(level, ground, p, HelvarVoice.Kind.RISE);
+            com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.ENVOY);
             return true;
         }
         return false;

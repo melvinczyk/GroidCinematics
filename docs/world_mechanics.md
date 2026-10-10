@@ -28,6 +28,7 @@ other mods' content is found **by registry name** (see "Compat rules").
 | The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `geckolib/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
 | The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `lore/helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groidlore clone ...` |
 | Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
+| The Wisp (friendly helper: warns, marks, shows heat) | `lore/helvar/wisp/*`, `client/WispRenderer` | section 7h |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
@@ -407,6 +408,23 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   title or banner**), and hounds are loosed: up to `12 + 5 per player` (max 36) running at once, 3 new a second, until `fetchingHounds` (80) are slain
   or the dawn (dusk-to-dawn is time-of-day 13000 to 23000), when the rest burn away. A hound left 80 blocks from every player is put back near one.
   Overworld only; peaceful never. Test: `/groidlore fetching start | end | status`, `/groidlore hound`; `-Pautoshot=hound`.
+
+### 7i. The Wisp, and a cooler heat (Oct 2026, `claude/helvar-mechanics-spawn-rate`)
+
+* **Heat.** A Soul Rider now needs **90** heat (`riderMinHeat`, was 20: about 80-90 kills; a Standard-Bearer is 12). Heat **cools** `heatCoolPerMinute` (1) a minute
+  (`SoulRiders#cool`). Existing configs keep their old `riderMinHeat`: edit or delete it.
+* **The Wisp** (`lore/helvar/wisp/Wisp`, `Wisps`, `client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
+  ledger never wrote down, on the player's side. Canon-by-inference (confirm): it is a soul that was never *entered*. Body = the shape of Jaden's Wisp, recoloured blue.
+  It hovers ahead-right of its player, speaks in a **speech bubble** over its head (synced `SAY`; never in chat), is invulnerable and nobody's target.
+  **Summoning** (client particles + `size()`): a soul-ring opens on the ground, two helixes of blue flame wind in, it pops out at tick 34 (overshoot, chime). Leaving shrinks it with a puff.
+* **When it comes** (`Wisps#warn`, per-kind cooldowns, non-critical kinds share a 25 s gap, stays `wispStaySeconds` = 100 s after the last warning): a host musters (with a compass
+  point) or materializes, a camp is planted, a Soul Rider or envoy rises or a rider is near, your own clone hunts you, heat reaches half and full, hounds (`Kind.HOUNDS`, call
+  `Wisps.warn(p, HOUNDS)` from the hound event), and after you die (it points to your grave: distance and compass, once you respawn).
+* **What it does for you:** it **marks** the Standard-Bearer, Binder, Clerk, Drummer and Withered Beast within 34 blocks (Glowing 10 s) with a tip each; a **spark** (Regeneration II, 6 s,
+  once per 6 min) when you are nearly dead with something hunting you; a remark if you hold a Summoner Scroll; a cheer every 25 of his you kill; one idle quip now and then.
+* **Click it** for your heat (bubble + action bar, `Wisps#readout`). **Sneak-click** sends it away for 10 minutes. `/wisp` calls it, `/wisp off` / `/wisp on` (any player) turn it off/on for good.
+* Config: `wisp`, `wispStaySeconds`, `heatCoolPerMinute`. Test: `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|...]`,
+  `/groidlore wispread`, `/groidlore heat <n>`; `-Pautoshot=wisp` (world `wisp_test`).
 
 ## 8. Testing
 

@@ -301,6 +301,7 @@ public final class HostDirector {
         if (p != null) p.getPersistentData().putLong("GroidHostNext", level.getGameTime() + 20L * 60 * CineConfig.HOST_COOLDOWN.get());
         // the war horn, from where it musters
         HostSfx.horn(level, h.x, h.z, HEAR + 80);
+        if (p != null) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.MUSTER, com.groid.cinematics.lore.helvar.wisp.Wisps.compass(p, h.x, h.z));
         return h;
     }
 
@@ -487,6 +488,8 @@ public final class HostDirector {
         h.bar.setDarkenScreen(false);
         HostSfx.horn(level, h.x, h.z, HEAR + 80);
         if (h.standard != null && level.getEntity(h.standard) instanceof HostEntities.Acts a) a.act("horn");
+        if (level.getNearestPlayer(h.x, level.getSeaLevel(), h.z, 160, false) instanceof net.minecraft.server.level.ServerPlayer near)
+            com.groid.cinematics.lore.helvar.wisp.Wisps.warn(near, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOST);
     }
 
     // ------------------------------------------------------------------ the field (watched)
