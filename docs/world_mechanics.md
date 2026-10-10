@@ -373,6 +373,23 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   (`waveKind`). **The Standard's wrath:** below half his health the whole host gets Strength and Speed for a minute (II at tier 3+), a ring of Charred
   Knights and Legionaries rises round him, and the horn sounds. (Not saved: a reload re-arms it.)
 
+### 7g. Camps feed on death, the ledger shows ENTERED, the Rider never loses you (`claude/helvar-soul-clones`)
+
+* **ENTERED.** The Soul Clerk's ledger page shows your name as `ENTERED` (red) while you are in the Ledger, `NOT YET ENTERED` otherwise
+  (`CineNetwork.EnteredState`, sent by `Ledger` on enter, strike-out, `free` and login; `ClerkFx#setEntered`).
+* **Soul Tithe** (`army/Tithe`): anything that dies (not his own) within a camp's warp (min 24 blocks) is paid to it: a soul stream to the Standard, which heals
+  (player 10%, villager 6%, other 3% of its health), its banners x2.5, the garrison within 30 blocks x2, and the camp's age is advanced (player +5 min, villager
+  +2, other +20 s). A **player's death** also gives the garrison Strength for 30 s. Take the banners first and fight off its ground.
+* **The Rider hunt is relentless** (`SoulRiders#track`, each second, per hunted player): the rider's chunks are kept loaded wherever it is (a 60-tick region
+  ticket, radius 2, refreshed), its last position is saved on the player so it is woken after a restart (lost for 30 s with nothing there = gone), it **no
+  longer rides off** while its player is online in the Overworld/Nether, and the player hears it from its side every 14 s once it is 60+ away. Past 110 blocks
+  it rides the **soul road** (`RiderBoss#soulRoad`): a hop of up to 120 blocks toward you every 12 s, landing ~70 off. Cross a portal and after 8 s it is
+  replaced near you with the same health fraction. Still never in a base *at the start* (`wild`); once riding, it walks in.
+* **New attacks.** Both use `RiderBoss#lance` (a decal closing in, then a soul-fire lance: 14-18 damage, thrown up, slowed). *Soul Lances* (mounted, 5-34
+  blocks, rears): one under you, one where you are running (velocity x18 ticks), a ring of 3 (5 frenzied) round you. *Grave Wave* (knight, 4-20 blocks, faces
+  you): a line of lances down the lane he faces, 2 blocks apart, 14-32 ticks after the strike (two lines +-22 degrees when enraged).
+* Test: `/groidlore soulriderfar` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groidlore clone enter` then find a Clerk.
+
 ## 8. Testing
 
 ```

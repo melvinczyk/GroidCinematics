@@ -52,9 +52,13 @@ public abstract class RiderBoss extends KeptMob {
     protected static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(RiderBoss.class, EntityDataSerializers.INT);
     private static final String SHADE = "GroidRiderShade";
 
+    /** A lance of soul fire about to come up out of the ground at {@code at}. */
+    private record Spike(Vec3 at, int when, float damage) {}
+
     protected final ServerBossEvent bar;
     protected float poise;
-    protected int openUntil, staggerUntil, nextStep, nextSiphon;
+    protected int openUntil, staggerUntil, nextStep, nextSiphon, nextRoad;
+    private final List<Spike> spikes = new ArrayList<>();
     private int channelEnd = -1, channelSeen, lastDrink;
     private float channelDmg;
     private LivingEntity channelOn;
@@ -215,6 +219,7 @@ public abstract class RiderBoss extends KeptMob {
             for (ServerPlayer p : ((ServerLevel) level()).players()) if (distanceToSqr(p) < 100 * 100) bar.addPlayer(p); else bar.removePlayer(p);
         }
         poise = Math.max(0F, poise - 0.6F);
+        tickSpikes();
         if (state() == S_STAGGER) {
             if (tickCount < staggerUntil) {
                 setDeltaMovement(0, Math.min(0, getDeltaMovement().y), 0);
@@ -314,6 +319,81 @@ public abstract class RiderBoss extends KeptMob {
         getPersistentData().putInt("GroidRiderStuck", idle);
         if (d > stepFrom || idle > 6 && d > 14) wraithStep(t, 20 * 25);
         if (idle > 6 && d > 14) getPersistentData().putInt("GroidRiderStuck", 0);
+    }
+
+
+    // ------------------------------------------------------------------ lances
+
+    /** Marks the ground at {@code at} now (a decal closing in) and brings a lance of soul fire up out of it in {@code delay} ticks. */
+    protected void lance(Vec3 at, int delay, float damage) {
+        if (!(level() instanceof ServerLevel l)) return;
+        SoulFx.decal(l, at, 1.8F, delay);
+        spikes.add(new Spike(at, tickCount + delay, damage));
+    }
+
+    private void tickSpikes() {
+        if (spikes.isEmpty() || !(level() instanceof ServerLevel l)) return;
+        for (var it = spikes.iterator(); it.hasNext(); ) {
+            Spike k = it.next();
+            if (tickCount < k.when()) continue;
+            it.remove();
+            Vec3 at = k.at();
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 1.2, at.z, 36, 0.25, 1.3, 0.25, 0.05);
+            l.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.5, at.z, 14, 0.4, 0.8, 0.4, 0.1);
+            l.sendParticles(ParticleTypes.CRIT, at.x, at.y + 0.3, at.z, 10, 0.5, 0.2, 0.5, 0.3);
+            l.playSound(null, BlockPos.containing(at), SoundEvents.WITHER_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 1.1F, 0.6F);
+            l.playSound(null, BlockPos.containing(at), SoundEvents.SOUL_ESCAPE, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.3F);
+            for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at.x - 1.7, at.y - 1, at.z - 1.7, at.x + 1.7, at.y + 3, at.z + 1.7),
+                    v -> v != this && !isAlliedTo(v) && v.isAlive() && !(v instanceof net.minecraft.world.entity.Mob m && m.getPersistentData().contains(SHADE)))) {
+                v.hurt(damageSources().indirectMagic(this, this), k.damage());
+                v.push(0, 0.85, 0);
+                v.hurtMarked = true;
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the soul road
+
+    /**
+     * Far from its prey (past 110 blocks, same dimension) it does not walk: it rides the souls toward you, a hop of up to 120 blocks every
+     * twelve seconds, and comes up out of the ground 70 or so off, to be walked the rest. Called each second by {@link SoulRiders}, so a rider
+     * finds its player wherever they have run.
+     */
+    public boolean soulRoad(LivingEntity t) {
+        if (!(level() instanceof ServerLevel l) || t.level() != l || tickCount < nextRoad || isDeadOrDying() || isRising() || state() != S_IDLE || channeling() || busy()) return false;
+        double d = distanceTo(t);
+        if (d < 110) return false;
+        Vec3 dir = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+        double go = Math.min(d - 70, 120);
+        Vec3 from = position();
+        for (int tries = 0; tries < 14; tries++) {
+            double reach = go * (1 - tries * 0.05), side = tries == 0 ? 0 : (random.nextDouble() - 0.5) * 28;
+            int x = (int) Math.floor(getX() + dir.x * reach - dir.z * side), z = (int) Math.floor(getZ() + dir.z * reach + dir.x * side);
+            l.getChunk(x >> 4, z >> 4);
+            BlockPos at = null;
+            if (l.dimension() == Level.OVERWORLD) at = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+            else for (int y = t.getBlockY() + 10; y > t.getBlockY() - 14; y--) {
+                BlockPos b = new BlockPos(x, y, z);
+                if (!l.getBlockState(b.below()).getCollisionShape(l, b.below()).isEmpty() && l.getBlockState(b).getCollisionShape(l, b).isEmpty()) {
+                    at = b;
+                    break;
+                }
+            }
+            if (at == null || !l.getFluidState(at.below()).isEmpty() || l.getBlockState(at.below()).getCollisionShape(l, at.below()).isEmpty()) continue;
+            moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yawTo(t.position()), 0);
+            if (!l.noCollision(this)) {
+                moveTo(from.x, from.y, from.z, getYRot(), 0);
+                continue;
+            }
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, from.x, from.y + 1, from.z, 50, 0.9, 1.6, 0.9, 0.12);
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
+            getNavigation().stop();
+            nextRoad = tickCount + 20 * 12;
+            return true;
+        }
+        nextRoad = tickCount + 20 * 3;
+        return false;
     }
 
     // ------------------------------------------------------------------ the drink
@@ -447,6 +527,7 @@ public abstract class RiderBoss extends KeptMob {
             cancelMoves();
             endChannel(false);
             dismissShades();
+            spikes.clear();
         }
         super.tickDeath();
     }

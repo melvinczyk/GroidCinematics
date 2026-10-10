@@ -54,6 +54,7 @@ public final class LoreCommand {
             for (int i = 0; i < 4; i++) com.groid.cinematics.lore.helvar.Brand.strike(p, RogueSummon.last);
             return 1;
         }));
+        root.then(Commands.literal("soulriderfar").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntFar(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("soulriderclose").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("soulrider").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();

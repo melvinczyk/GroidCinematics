@@ -37,6 +37,8 @@ import software.bernie.geckolib.core.animation.RawAnimation;
  * <li><b>The reaping</b>: it rears and a ring of cold fire shows how far the glaive will go ({@link #REAP_WIND} ticks); the blade then rings
  * round the horse on the ground. <b>Jump it</b>, or be outside the ring.</li>
  * <li><b>The lunge</b>: quick, a line ahead of it; sidestep.</li>
+ * <li><b>The lances</b>: it rears and the ground is marked under you, round you, and where you are running to; a moment later lances of soul
+ * fire stand up out of every mark. <b>Keep moving, and change direction.</b></li>
  * <li><b>The drink</b> (see {@link RiderBoss}): its cloak opens to take it and it is open while it does.</li>
  * <li><b>The roar</b> at two-thirds and one-third of its health: it rears and shouts and the dead rise round it.</li>
  * </ul>
@@ -46,7 +48,7 @@ public class SoulRider extends RiderBoss {
     public static final int REAP_WIND = 22, THRUST_WIND = 11, CHARGE_WIND = 24, CHARGE_RIDE = 30, ROAR_WIND = 14, DEATH_THROW = 14;
     private static final RawAnimation CHARGE = loop("soul_rider", "charge"), GALLOP = loop("soul_rider", "gallop"), SIPHON = loop("soul_rider", "siphon");
     private int reapAt = -1, thrustAt = -1, chargeAt = -1, chargeEnd = -1, roarAt = -1;
-    private int nextReap = 40, nextThrust = 60, nextCharge = 80, nextKick;
+    private int nextReap = 40, nextThrust = 60, nextCharge = 80, nextKick, nextLances = 120;
     private int roars;
     private Vec3 lane = Vec3.ZERO, laneFrom = Vec3.ZERO;
     private float aimYaw;
@@ -224,6 +226,11 @@ public class SoulRider extends RiderBoss {
             sound(SoundEvents.WITHER_SHOOT, 1.4F, 0.5F);
             return;
         }
+        if (d > 5 && d < 34 && now >= nextLances && sight) {
+            lances(t);
+            nextLances = now + (int) (20 * 11 * cd) + random.nextInt(40);
+            return;
+        }
         if (d > 11 && d < 36 && now >= nextCharge && sight) {
             lane = t.position().subtract(position()).multiply(1, 0, 1).normalize();
             laneFrom = position();
@@ -240,6 +247,21 @@ public class SoulRider extends RiderBoss {
             nextKick = now + 30;
         }
         chase(t, d > 16 ? 1.5 : 1.2, 70);
+    }
+
+    /** The lances: one under you, one where your stride is taking you, and a ring round you (five when it is frenzied, three otherwise). */
+    private void lances(LivingEntity t) {
+        play("roar", 40);
+        sound(HostSfx.RIDER_ROAR, 2.2F, 1.2F);
+        Vec3 at = t.position(), run = t.getDeltaMovement().multiply(1, 0, 1);
+        lance(at, 26, 16);
+        lance(at.add(run.scale(18)), 24, 16);
+        int ring = frenzied() ? 5 : 3;
+        double a0 = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < ring; i++) {
+            double a = a0 + Math.PI * 2 * i / ring;
+            lance(at.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4), 16 + i * 6, 14);
+        }
     }
 
     private static float yawOf(Vec3 v) {

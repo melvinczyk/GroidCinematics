@@ -25,6 +25,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -32,6 +34,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -44,6 +47,9 @@ import java.util.WeakHashMap;
  *
  * <p><b>Heat.</b> Every one of his that a player kills warms them (a Standard-Bearer far more); the warmer, the likelier a rider is sent
  * ({@link CineConfig#RIDER_CHANCE} each second per hundred heat, at most one per {@link CineConfig#RIDER_COOLDOWN} minutes); sending one spends the heat.
+ * <p><b>The hunt does not end.</b> Once sent, a rider is tracked every second ({@link #track}): its chunks are kept loaded wherever it is, past
+ * 110 blocks it rides the soul road ({@code RiderBoss#soulRoad}) toward the player, if the player crosses to the other dimension it follows
+ * through after a few seconds, and it only rides off if the player logs out or leaves his reach. Run, and it will still arrive.
  * <p><b>Soul debt.</b> What a rider drinks is taken off the player's maximum health ({@link #DEBT_HEARTS} per drink, up to
  * {@link #MAX_DEBT}), for {@link #DEBT_TICKS} unless it is drunk again. It is paid back the moment the knight falls.
  */
@@ -53,6 +59,9 @@ public final class SoulRiders {
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
     public static final int DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
     public static final double DEBT_HEARTS = 1.0;                       // hearts (2 health) per drink
+    public static final String LAST_POS = "GroidRiderAt", LAST_DIM = "GroidRiderDim", LOST = "GroidRiderLost", ELSEWHERE = "GroidRiderElsewhere", HEARD = "GroidRiderHeard";
+    /** Keeps a rider's chunks loaded (and ticking) while it hunts, wherever it is. */
+    private static final TicketType<ChunkPos> HUNT_TICKET = TicketType.create("groid_rider", Comparator.comparingLong(ChunkPos::toLong), 60);
     private static final UUID DEBT_ID = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1109");
 
     /** Every rider body in the world (the mounted and the knight), weakly held. */
@@ -80,6 +89,7 @@ public final class SoulRiders {
         long now = server.overworld().getGameTime();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             applyDebt(p, now);
+            if (CineConfig.ENABLED.get()) track(server, p);
             if (!CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get() || !(p.level() instanceof ServerLevel level)) continue;
             double chance = CineConfig.RIDER_CHANCE.get();
             int heat = p.getPersistentData().getInt(HEAT);
@@ -93,7 +103,9 @@ public final class SoulRiders {
             Mob m = it.next();
             if (m.isRemoved() || !(m.level() instanceof ServerLevel level)) { it.remove(); continue; }
             Player near = level.getNearestPlayer(m, 192);
-            int far = near == null || near.isSpectator() ? m.getPersistentData().getInt("GroidRiderAlone") + 1 : 0;
+            boolean lonely = near == null || near.isSpectator();
+            if (lonely && hunted(server, m)) lonely = false;                    // its player is out there somewhere: it is on the road
+            int far = lonely ? m.getPersistentData().getInt("GroidRiderAlone") + 1 : 0;
             m.getPersistentData().putInt("GroidRiderAlone", far);
             if (far > 150) {
                 level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 2, m.getZ(), 30, 0.8, 1.5, 0.8, 0.05);
@@ -115,6 +127,80 @@ public final class SoulRiders {
         return null;
     }
 
+    /** Is this rider's player online in a dimension it can follow them in? */
+    private static boolean hunted(MinecraftServer server, Mob rider) {
+        try {
+            ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(rider.getPersistentData().getString(TARGET)));
+            return p != null && p.isAlive() && !p.isSpectator() && (p.level().dimension() == Level.OVERWORLD || p.level().dimension() == Level.NETHER);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /** The rider hunting {@code p}, in whatever dimension it is loaded in. */
+    private static Mob find(MinecraftServer server, Player p) {
+        String id = p.getPersistentData().getString(ACTIVE);
+        if (id.isEmpty()) return null;
+        try {
+            UUID u = UUID.fromString(id);
+            for (ServerLevel l : server.getAllLevels()) if (l.getEntity(u) instanceof Mob m) return m;
+        } catch (IllegalArgumentException ignored) {
+        }
+        return null;
+    }
+
+    /**
+     * Once a second, for a player a rider is hunting: keep it loaded, call it across the map, follow them through the portal, and let them hear it
+     * coming.
+     */
+    private static void track(MinecraftServer server, ServerPlayer p) {
+        var data = p.getPersistentData();
+        if (data.getString(ACTIVE).isEmpty() || !p.isAlive() || p.isSpectator()) return;
+        Mob r = find(server, p);
+        if (r == null) {
+            // not loaded (a restart, or its chunk was let go): wake the chunk it was last seen in, and if nothing is there for half a minute it is gone
+            ServerLevel at = data.contains(LAST_DIM) ? server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new ResourceLocation(data.getString(LAST_DIM)))) : null;
+            if (at != null) at.getChunkSource().addRegionTicket(HUNT_TICKET, new ChunkPos(BlockPos.of(data.getLong(LAST_POS))), 2, new ChunkPos(BlockPos.of(data.getLong(LAST_POS))));
+            if (data.getInt(LOST) + 1 > 30) {
+                data.putString(ACTIVE, "");
+                data.putInt(LOST, 0);
+            } else data.putInt(LOST, data.getInt(LOST) + 1);
+            return;
+        }
+        data.putInt(LOST, 0);
+        if (!(r.level() instanceof ServerLevel rl) || !r.isAlive()) return;
+        ChunkPos cp = new ChunkPos(r.blockPosition());
+        rl.getChunkSource().addRegionTicket(HUNT_TICKET, cp, 2, cp);
+        data.putLong(LAST_POS, r.blockPosition().asLong());
+        data.putString(LAST_DIM, rl.dimension().location().toString());
+        if (rl != p.level()) {
+            // they went through a portal: after a few seconds it comes after them, as it was (same health), out of the ground near them
+            int gone = data.getInt(ELSEWHERE) + 1;
+            data.putInt(ELSEWHERE, gone);
+            if (gone >= 8 && p.level() instanceof ServerLevel pl && (pl.dimension() == Level.OVERWORLD || pl.dimension() == Level.NETHER) && pl.getDifficulty() != Difficulty.PEACEFUL) {
+                float frac = r.getHealth() / r.getMaxHealth();
+                String kind = ForgeRegistries.ENTITY_TYPES.getKey(r.getType()).toString();
+                rl.sendParticles(ParticleTypes.SOUL, r.getX(), r.getY() + 2, r.getZ(), 40, 0.8, 1.5, 0.8, 0.05);
+                r.discard();
+                Mob m = spawnMob(pl, p, kind, 30, 44, true);
+                if (m != null) m.setHealth(Math.max(1F, m.getMaxHealth() * frac));
+                data.putInt(ELSEWHERE, 0);
+            }
+            return;
+        }
+        data.putInt(ELSEWHERE, 0);
+        double d = r.distanceTo(p);
+        if (r instanceof com.groid.cinematics.geckolib.host.RiderBoss boss && d > 110) boss.soulRoad(p);
+        // far off, you hear it: a neigh or a toll from its side, every so often
+        if (d > 60 && p.level() instanceof ServerLevel pl && pl.getGameTime() - data.getLong(HEARD) > 20 * 14) {
+            data.putLong(HEARD, pl.getGameTime());
+            Vec3 way = r.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(26);
+            BlockPos at = BlockPos.containing(p.getX() + way.x, p.getY(), p.getZ() + way.z);
+            pl.playSound(null, at, r instanceof com.groid.cinematics.geckolib.host.SoulRider ? HostSfx.RIDER_NEIGH : SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 1.4F, 0.55F);
+            pl.sendParticles(ParticleTypes.SOUL, at.getX() + 0.5, p.getY() + 1.5, at.getZ() + 0.5, 12, 1.5, 1.0, 1.5, 0.03);
+        }
+    }
+
     /** Sends a mounted Soul Rider for {@code p}, riding in from afar. False if no ground could be found. */
     public static boolean hunt(ServerLevel level, ServerPlayer p) {
         return spawn(level, p, RIDER, 46, 64, true);
@@ -125,15 +211,24 @@ public final class SoulRiders {
         return spawn(level, p, RIDER, 18, 22, true);
     }
 
+    /** Testing: the mounted rider rises 360 to 400 blocks away, to be watched coming over the soul road. */
+    public static boolean huntFar(ServerLevel level, ServerPlayer p) {
+        return spawn(level, p, RIDER, 360, 400, false);
+    }
+
     /** The dismounted knight, a few blocks ahead (testing). */
     public static boolean spawnKnight(ServerLevel level, ServerPlayer p) {
         return spawn(level, p, KNIGHT, 10, 14, false);
     }
 
     private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
+        return spawnMob(level, p, id, near, far, omen) != null;
+    }
+
+    private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
         var key = new ResourceLocation(id);
-        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;          // his reach: the Overworld and the Nether, no further
-        if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return false;
+        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return null;          // his reach: the Overworld and the Nether, no further
+        if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return null;
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(key);
         for (int tries = 0; tries < 40; tries++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = near + level.random.nextDouble() * (far - near);
@@ -157,9 +252,9 @@ public final class SoulRiders {
                 RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
                 p.displayClientMessage(Component.literal("Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
             }
-            return true;
+            return m;
         }
-        return false;
+        return null;
     }
 
     /** Hands the hunt to a body (the knight takes it over from the mount). */
