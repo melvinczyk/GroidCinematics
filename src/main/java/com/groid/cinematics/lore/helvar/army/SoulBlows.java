@@ -18,6 +18,9 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class SoulBlows {
     public static final String TAG = "GroidSoulSucker";
+    /** After a blow that drinks, this long (2.5 s) before its next one does: in between its blows land as ordinary blows and heal it nothing. Otherwise it would out-heal anyone. */
+    public static final int COOLDOWN = 50;
+    private static final String NEXT = "GroidDrinkNext";
 
     private SoulBlows() {}
 
@@ -67,12 +70,14 @@ public final class SoulBlows {
     public static void blow(LivingAttackEvent e) {
         if (!(e.getSource().getEntity() instanceof Mob knight) || !knight.getPersistentData().getBoolean(TAG) || e.getSource().is(DamageTypes.INDIRECT_MAGIC)
                 || e.getSource().is(DamageTypes.MAGIC) || Aggro.hosts(e.getEntity())) return;
-        if (!(knight.level() instanceof ServerLevel) || e.getAmount() <= 0 || e.getEntity() == knight) return;
+        if (!(knight.level() instanceof ServerLevel level) || e.getAmount() <= 0 || e.getEntity() == knight) return;
+        if (level.getGameTime() < knight.getPersistentData().getLong(NEXT)) return;          // cooling down: an ordinary blow
         e.setCanceled(true);
         LivingEntity v = e.getEntity();
         float f = knight.getPersistentData().contains(DRINK) ? knight.getPersistentData().getFloat(DRINK) : 0.05F;
         float took = drink(knight, v, f, false);
         if (took > 0) {
+            knight.getPersistentData().putLong(NEXT, level.getGameTime() + COOLDOWN);
             knight.heal(took * 0.5F);
             if (v instanceof net.minecraft.server.level.ServerPlayer sp) com.groid.cinematics.lore.helvar.Brand.strike(sp, knight);
         }

@@ -76,6 +76,7 @@ public final class Bearers {
         if (t != MobSpawnType.NATURAL && t != MobSpawnType.CHUNK_GENERATION && t != MobSpawnType.STRUCTURE) return;
         Mob m = e.getEntity();
         if (!CineConfig.ENABLED.get() || e.getLevel().getDifficulty() == Difficulty.PEACEFUL || !HOSTS.contains(id(m))) return;
+        if (m.level().dimension() != Level.OVERWORLD && m.level().dimension() != Level.NETHER) return;          // the Overworld and the Nether only
         double chance = CineConfig.BANNER_CHANCE.get() * (m.level().dimension() == Level.NETHER ? 2 : 1);
         if (chance <= 0 || m.getRandom().nextDouble() >= chance) return;
         raise(m);

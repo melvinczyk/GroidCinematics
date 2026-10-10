@@ -49,6 +49,8 @@ import java.util.WeakHashMap;
 public final class Elite {
     private static final UUID RAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1109");
     private static final double[] RECKONING = {0.75, 0.50, 0.25};
+    /** The player an envoy was raised for (set when it is summoned). */
+    public static final String QUARRY = "GroidQuarry";
     private static final int WIND_GRASP = 32, WIND_NOVA = 28, WIND_BLINK = 26, OPEN = 20 * 7;
 
     private static final class State {
@@ -134,10 +136,12 @@ public final class Elite {
     private static void fight(ServerLevel level, Mob m, State s) {
         long now = level.getGameTime();
         if (s.amp > 0) bar(level, m, s);
-        Player target = m.getTarget() instanceof Player t && t.isAlive() && !t.isCreative() && !t.isSpectator() ? t : null;
-        if (target == null) target = nearest(level, m, 48);
+        Player target = quarry(level, m);
+        if (target == null && s.amp == 0) target = m.getTarget() instanceof Player t && t.isAlive() && !t.isCreative() && !t.isSpectator() ? t : nearest(level, m, 48);
         if (target == null) return;
-        if (m.getTarget() == null) Bearers.hunt(m, target);
+        // an envoy is sent for one player and never turns from them: it does not lose sight, it does not take another
+        if (s.amp > 0 && m.getTarget() != target) Bearers.hunt(m, target);
+        else if (m.getTarget() == null) Bearers.hunt(m, target);
 
         if (s.amp > 0) {
             reckoning(level, m, s, target, now);
@@ -155,6 +159,18 @@ public final class Elite {
         double d = m.distanceTo(target);
         if (d > 48 || !m.hasLineOfSight(target) && d > 20) return;
         begin(level, m, s, target, d, now);
+    }
+
+    /** The player an envoy was raised for (alive, in survival, in its dimension), or null. */
+    private static Player quarry(ServerLevel level, Mob m) {
+        String id = m.getPersistentData().getString(QUARRY);
+        if (id.isEmpty()) return null;
+        try {
+            Player p = level.getPlayerByUUID(UUID.fromString(id));
+            return p != null && p.isAlive() && !p.isCreative() && !p.isSpectator() ? p : null;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     private static Player nearest(ServerLevel level, Mob m, double r) {

@@ -130,7 +130,7 @@ public final class CineHud {
                 .append(speaker == null ? "" : "  ").append(line.copy().withStyle(st -> st.withColor(0xF2EDE4)));
         // large enough to read at a glance; fades in and out
         float scale = Math.max(1F, Math.min(1.6F, (w - 40) / 420F));
-        var rows = font.split(full, (int) ((w - 60) / scale));
+        var rows = font.split(full, (int) ((w - 120) / scale));
         long left = lineUntil - gameTime();
         float a = Mth.clamp(left / 12F, 0, 1);
         int alpha = Math.max(8, (int) (a * 255));
@@ -141,7 +141,7 @@ public final class CineHud {
             pose.pushPose();
             pose.translate(w / 2F, y, 0);
             pose.scale(scale, scale, 1);
-            g.drawString(font, row, -font.width(row) / 2, 0, (alpha << 24) | 0xFFFFFF, true);
+            g.drawString(font, row, Math.max(-font.width(row) / 2, (int) (8 / scale - w / 2F / scale)) + 1, 0, (alpha << 24) | 0xFFFFFF, true);
             pose.popPose();
             y += lineH;
         }

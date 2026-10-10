@@ -1,6 +1,7 @@
 package com.groid.cinematics.lore.helvar.army;
 
 import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.lore.helvar.RogueSummon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -119,6 +120,11 @@ public final class SoulRiders {
         return spawn(level, p, RIDER, 46, 64, true);
     }
 
+    /** Testing: the mounted rider rises close enough to see the whole rising. */
+    public static boolean huntNear(ServerLevel level, ServerPlayer p) {
+        return spawn(level, p, RIDER, 18, 22, true);
+    }
+
     /** The dismounted knight, a few blocks ahead (testing). */
     public static boolean spawnKnight(ServerLevel level, ServerPlayer p) {
         return spawn(level, p, KNIGHT, 10, 14, false);
@@ -126,13 +132,14 @@ public final class SoulRiders {
 
     private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
         var key = new ResourceLocation(id);
+        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;          // his reach: the Overworld and the Nether, no further
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return false;
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(key);
         for (int tries = 0; tries < 40; tries++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = near + level.random.nextDouble() * (far - near);
             int x = (int) Math.floor(p.getX() + Math.cos(a) * r), z = (int) Math.floor(p.getZ() + Math.sin(a) * r);
             BlockPos at = floor(level, p, x, z);
-            if (at == null || !(type.create(level) instanceof Mob m)) continue;
+            if (at == null || (omen && !RogueSummon.wild(level, p, at)) || !(type.create(level) instanceof Mob m)) continue;
             m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - at.getZ(), p.getX() - at.getX())) - 90), 0);
             if (!level.noCollision(m)) continue;
             m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.TRIGGERED, null, null);
@@ -146,13 +153,8 @@ public final class SoulRiders {
             p.getPersistentData().putInt(HEAT, 0);
             p.getPersistentData().putLong(NEXT, level.getGameTime() + COOLDOWN);
             if (omen) {
-                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-                if (bolt != null) {
-                    bolt.moveTo(m.getX(), m.getY(), m.getZ());
-                    bolt.setVisualOnly(true);
-                    level.addFreshEntity(bolt);
-                }
-                level.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.9F, 0.5F);
+                // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
+                RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
                 p.displayClientMessage(Component.literal("Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
             }
             return true;

@@ -88,6 +88,67 @@ final class LoreShots {
         shot("lore_rogue_9_written.png", null, 0);
     }
 
+    /** Autoshot {@code envoy}: the rogue envoy fought for real: workings, the three reckonings (each struck down with the player's own blows), its wards. */
+    static void envoyPlan() {
+        String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
+        String heal = "effect give @s minecraft:instant_health 1 30 true";
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "difficulty hard",
+                "tp @s 0.5 -60 0.5 0 5",
+                "attribute @s minecraft:generic.max_health modifier add 11111111-1111-1111-1111-111111111111 testbonus 40 add");   // max health from some other source
+        AutoShot.wait(30);
+        cmd("attribute @s minecraft:generic.max_health get");
+        AutoShot.wait(30);
+        cmd("groidlore rogue");
+        for (int i = 0; i < 17; i++) { cmd(heal); AutoShot.wait(10); }
+        // branded (max health 60 -> less), then a hundred blocks and more away: it comes back, the +40 stays. In creative so the envoy cannot interfere
+        cmd("gamemode creative", "groidlore brand", "attribute @s minecraft:generic.max_health get");
+        AutoShot.wait(30);
+        cmd("tp @s 600 -60 600 0 5");
+        AutoShot.wait(60);
+        cmd("attribute @s minecraft:generic.max_health get");
+        AutoShot.wait(30);
+        cmd("tp @s 0.5 -60 0.5 0 5", "gamemode survival", heal);
+        AutoShot.wait(40);
+        String face = "tp @s 0.5 -60 0.5 facing entity " + envoy + " eyes";
+        for (int i = 0; i < 8; i++) {                    // it fights: workings land on us
+            cmd(face, heal);
+            AutoShot.wait(10);
+            for (int j = 0; j < 5; j++) { cmd(heal); AutoShot.wait(8); }
+            shot("envoy_a" + i + ".png", null, 0);
+        }
+        for (int stage = 0; stage < 4; stage++) {        // three reckonings: struck down to each
+            for (int i = 0; i < 5; i++) {
+                cmd(face, heal, "damage " + envoy + " 400 minecraft:player_attack by @s");
+                AutoShot.wait(12);
+            }
+            shot("envoy_r" + stage + "_ward.png", null, 0);
+            for (int i = 0; i < 5; i++) { cmd(heal); AutoShot.wait(10); }
+            shot("envoy_r" + stage + "_ward2.png", null, 0);
+            cmd("kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\"Envoy of Helvar\",distance=..60]");
+            for (int i = 0; i < 4; i++) { cmd(heal); AutoShot.wait(10); }
+            shot("envoy_r" + stage + "_open.png", null, 0);
+            for (int i = 0; i < 8; i++) { cmd(heal); AutoShot.wait(10); }
+        }
+        cmd("kill " + envoy);
+        AutoShot.wait(140);
+        cmd("attribute @s minecraft:generic.max_health get");
+        AutoShot.wait(30);
+        shot("envoy_end.png", null, 0);
+        // a Soul Rider sent for us: the same grand rising
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5", heal);
+        AutoShot.wait(30);
+        cmd("groidlore soulriderclose");
+        AutoShot.step((mc, p) -> { mc.options.hideGui = true; return true; });          // the shots show the rising, not the test commands
+        AutoShot.wait(12);
+        String rider = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
+        for (int i = 0; i < 9; i++) {
+            cmd(rider, heal);
+            AutoShot.wait(i < 2 ? 30 : 24);
+            shot("rider_" + i + ".png", null, 0);
+        }
+    }
+
     /**
      * Autoshot {@code host}: the host on the march and upon you; each of its units rising and at work; several falling at once into one
      * ledger; a camp planted, its War Banners torn down, and its Standard falling.

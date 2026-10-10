@@ -61,12 +61,14 @@ public final class RogueSummon {
         final Mob mob;
         final double ground;
         final UUID target;
+        final boolean envoy;
         int t;
 
-        Rise(Mob mob, double ground, UUID target) {
+        Rise(Mob mob, double ground, UUID target, boolean envoy) {
             this.mob = mob;
             this.ground = ground;
             this.target = target;
+            this.envoy = envoy;
         }
     }
 
@@ -76,20 +78,24 @@ public final class RogueSummon {
 
     private RogueSummon() {}
 
+    /** The Nether is his: an envoy comes there two and a half times as readily and again after 15 minutes. The Overworld's come after 30, and only at night. */
+    private static final double NETHER_CHANCE = 2.5;
+    private static final long OVERWORLD_COOLDOWN = 20 * 60 * 30L, NETHER_COOLDOWN = 20 * 60 * 15L;
+
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         if (!RISING.isEmpty()) rise();
         if (e.getServer().getTickCount() % 20 != 0 || !CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get()) return;
-        double chance = CineConfig.ROGUE_CHANCE.get();
-        if (chance <= 0) return;
+        double base = CineConfig.ROGUE_CHANCE.get();
+        if (base <= 0) return;
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (!(p.level() instanceof ServerLevel level) || p.isSpectator() || p.gameMode.getGameModeForPlayer() == GameType.CREATIVE) continue;
             if (level.getDifficulty() == Difficulty.PEACEFUL) continue;
             boolean nether = level.dimension() == Level.NETHER;
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
-            if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext") || level.random.nextDouble() >= chance || !carriesScrolls(p)) continue;
-            if (summon(level, p)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + 20 * 60 * 25);
+            if (level.getGameTime() < p.getPersistentData().getLong("GroidRogueNext") || level.random.nextDouble() >= base * (nether ? NETHER_CHANCE : 1) || !carriesScrolls(p)) continue;
+            if (summon(level, p)) p.getPersistentData().putLong("GroidRogueNext", level.getGameTime() + (nether ? NETHER_COOLDOWN : OVERWORLD_COOLDOWN));
         }
     }
 
@@ -101,14 +107,46 @@ public final class RogueSummon {
         return false;
     }
 
+    /**
+     * May one of his rise at {@code stand} (the block it would stand in) for {@code p}? Never at someone's home: not within 48 blocks of the
+     * player's bed or respawn anchor; in the Overworld only under open sky, on natural ground (never a cave, a roof, a built floor); and in either
+     * dimension never among a player's works (three or more beds, doors, chests, furnaces, planks, wool, glass, torches and the like round it).
+     */
+    public static boolean wild(ServerLevel level, ServerPlayer p, BlockPos stand) {
+        BlockPos home = p.getRespawnPosition();
+        if (home != null && p.getRespawnDimension() == level.dimension() && home.distSqr(stand) < 48 * 48) return false;
+        if (level.dimension() == Level.OVERWORLD) {
+            if (!level.canSeeSky(stand) || !com.groid.cinematics.lore.helvar.army.Warp.natural(level.getBlockState(stand.below()))) return false;
+        }
+        int works = 0;
+        for (int dx = -8; dx <= 8; dx++)
+            for (int dz = -8; dz <= 8; dz++)
+                for (int dy = -2; dy <= 5; dy++) {
+                    if (made(level.getBlockState(stand.offset(dx, dy, dz))) && ++works >= 3) return false;
+                }
+        return true;
+    }
+
+    /** A block that says someone lives here. */
+    private static boolean made(BlockState s) {
+        if (s.isAir()) return false;
+        return s.hasBlockEntity() || s.is(net.minecraft.tags.BlockTags.BEDS) || s.is(net.minecraft.tags.BlockTags.DOORS) || s.is(net.minecraft.tags.BlockTags.TRAPDOORS)
+                || s.is(net.minecraft.tags.BlockTags.PLANKS) || s.is(net.minecraft.tags.BlockTags.WOOL) || s.is(net.minecraft.tags.BlockTags.WOODEN_FENCES)
+                || s.is(net.minecraft.tags.BlockTags.CANDLES) || s.is(net.minecraft.tags.BlockTags.RAILS) || s.is(net.minecraft.tags.BlockTags.IMPERMEABLE)
+                || s.is(net.minecraft.world.level.block.Blocks.TORCH) || s.is(net.minecraft.world.level.block.Blocks.WALL_TORCH) || s.is(net.minecraft.world.level.block.Blocks.SOUL_TORCH)
+                || s.is(net.minecraft.world.level.block.Blocks.LANTERN) || s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN) || s.is(net.minecraft.world.level.block.Blocks.CRAFTING_TABLE)
+                || s.is(net.minecraft.world.level.block.Blocks.LADDER) || s.is(net.minecraft.world.level.block.Blocks.GLASS_PANE);
+    }
+
     public static boolean summon(ServerLevel level, ServerPlayer p) {
+        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;          // his reach: the Overworld and the Nether, no further
         List<EntityType<?>> types = new ArrayList<>();
         for (String s : KEPT) {
             ResourceLocation k = new ResourceLocation(s);
             if (ForgeRegistries.ENTITY_TYPES.containsKey(k)) types.add(ForgeRegistries.ENTITY_TYPES.getValue(k));
         }
         if (types.isEmpty()) return false;
-        for (int tries = 0; tries < 12; tries++) {
+        for (int tries = 0; tries < 30; tries++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = 8 + level.random.nextDouble() * 4;
             BlockPos col = BlockPos.containing(p.getX() + Math.cos(a) * r, p.getY() + 3, p.getZ() + Math.sin(a) * r);
             BlockPos ground = null;
@@ -117,27 +155,38 @@ public final class RogueSummon {
                 if (!level.getBlockState(b).getCollisionShape(level, b).isEmpty() && level.getBlockState(b.above()).getCollisionShape(level, b.above()).isEmpty()
                         && level.getBlockState(b.above(2)).getCollisionShape(level, b.above(2)).isEmpty()) ground = b;
             }
-            if (ground == null) continue;
+            if (ground == null || !wild(level, p, ground.above())) continue;
             if (!(types.get(level.random.nextInt(types.size())).create(level) instanceof Mob m)) return false;
             double top = ground.getY() + 1;
             m.moveTo(ground.getX() + 0.5, top - m.getBbHeight() - 0.4, ground.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - ground.getZ(), p.getX() - ground.getX())) - 90), 0);
             m.finalizeSpawn(level, level.getCurrentDifficultyAt(ground), MobSpawnType.EVENT, null, null);
             m.getPersistentData().putBoolean(TAG, true);
-            m.setNoAi(true);
-            m.setInvulnerable(true);
+            m.getPersistentData().putString(Elite.QUARRY, p.getStringUUID());
             m.setPersistenceRequired();
             Bearers.raise(m, 1);                           // his banner, his armour where it fits: he sent it
             m.setCustomName(net.minecraft.network.chat.Component.literal("Envoy of Helvar").withStyle(ChatFormatting.AQUA));
             level.addFreshEntity(m);
-            RISING.add(new Rise(m, top, p.getUUID()));
+            rise(level, m, top, p.getUUID(), true, 1F);
             last = m;
             HelvarVoice.speak(level, ground, p, HelvarVoice.Kind.RISE);
-            for (ServerPlayer o : level.players())
-                if (o.distanceToSqr(ground.getX(), ground.getY(), ground.getZ()) < 96 * 96) com.groid.cinematics.net.CineNetwork.send(o, new com.groid.cinematics.net.CineNetwork.RogueRise(ground.getX() + 0.5, top, ground.getZ() + 0.5));
-            level.playSound(null, ground, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.4F, 0.6F);
             return true;
         }
         return false;
+    }
+
+    /**
+     * Raises {@code m} out of the ground at {@code (its x, top, its z)} the way his envoys come: the seal burns into the earth (drawn {@code scale}
+     * times larger for something big) and the ground quakes, then it climbs out in a pillar of soul-fire and roars. Still and untouchable until it
+     * stands; then it hunts {@code target}. {@code envoy}: it is named and outlined only now (a rider is not).
+     */
+    public static void rise(ServerLevel level, Mob m, double top, UUID target, boolean envoy, float scale) {
+        m.setNoAi(true);
+        m.setInvulnerable(true);
+        m.setPos(m.getX(), top - m.getBbHeight() - 0.4, m.getZ());
+        RISING.add(new Rise(m, top, target, envoy));
+        for (ServerPlayer o : level.players())
+            if (o.distanceToSqr(m.getX(), top, m.getZ()) < 140 * 140) com.groid.cinematics.net.CineNetwork.send(o, new com.groid.cinematics.net.CineNetwork.RogueRise(m.getX(), top, m.getZ(), scale));
+        level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.4F, 0.6F);
     }
 
     /**
@@ -187,8 +236,10 @@ public final class RogueSummon {
                 m.setNoAi(false);
                 m.setInvulnerable(false);
                 // only now is it outlined and named: until it stands, it is the ground's
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
-                m.setCustomNameVisible(true);
+                if (r.envoy) {
+                    m.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
+                    m.setCustomNameVisible(true);
+                }
                 m.setPos(x, r.ground, z);
                 Player p = level.getPlayerByUUID(r.target);
                 if (p != null && p.isAlive()) m.setTarget(p);

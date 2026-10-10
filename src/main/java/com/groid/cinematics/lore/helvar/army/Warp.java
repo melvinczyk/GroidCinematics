@@ -95,7 +95,7 @@ public final class Warp {
         k.before.add(was);
     }
 
-    private static boolean natural(BlockState s) {
+    public static boolean natural(BlockState s) {
         return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.GRAVEL)
                 || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.CLAY) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.MUD);
     }

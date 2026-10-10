@@ -330,6 +330,19 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   arrives planted, with banners, a garrison and warp radius as if days old, then grows as any camp. A claimed camp that falls returns after 7 days;
   water or a bed nearby retries in 2. `MAX_CAMPS` is now 6.
 
+* **Rogue summons and Soul Riders (second pass).** Envoy, riders and banner-bearers only exist in the **Overworld and the Nether**. An envoy's trigger:
+  a player carrying summoner scrolls, at night (Overworld) or any time (Nether), `helvarRogueChance` per second (Nether x2.5), then a per-player cooldown
+  (Overworld 30 min, Nether 15 min). It is raised **for that player** (`GroidQuarry`) and never turns from them (`Elite#quarry`). **Never in a base**
+  (`RogueSummon#wild`, also used for the Soul Rider's hunt): not within 48 of the player's bed/anchor; in the Overworld only under open sky on natural
+  ground; and not among three or more of a player's works (beds, doors, chests, planks, wool, glass, torches...) within 8 blocks. A **Soul Rider** now rises
+  with the envoy's seal, quake, pillar and roar (`RogueSummon#rise`, drawn 1.7x; `/groidlore soulriderclose` to see it).
+* **Soul-drinking has a cooldown** (`SoulBlows.COOLDOWN`, 2.5 s): after a blow that drinks, the next blows land as ordinary blows (no heal, no brand) until it
+  is up. (The Soul Rider's siphon already had its own 8-13 s.)
+* **The Soul-Drawn lifts when you get away** (`Brand#tick`): 100 blocks from what holds it (or another dimension, or it is gone), at once. Only our own
+  modifier is ever removed, so max health from anything else is untouched; a brand modifier with no record behind it is swept off.
+* **Candles**: Helvar answers one candle lit, won or lost in five (`SanctumWatcher.SPEAK_ONE_IN`). Voice lines that cut off at the end were scrapped
+  (`c_start4/5`, `c_mid3`, `c_fail2`, `c_scorn2`; `HelvarVoice` picks from explicit line numbers).
+
 ## 8. Testing
 
 ```

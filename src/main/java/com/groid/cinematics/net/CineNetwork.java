@@ -55,7 +55,8 @@ public final class CineNetwork {
             b.writeDouble(m.x());
             b.writeDouble(m.y());
             b.writeDouble(m.z());
-        }, b -> new RogueRise(b.readDouble(), b.readDouble(), b.readDouble()), RogueRise::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+            b.writeFloat(m.scale());
+        }, b -> new RogueRise(b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat()), RogueRise::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(8, CampSky.class, (m, b) -> {
             b.writeDouble(m.x());
             b.writeDouble(m.z());
@@ -144,9 +145,9 @@ public final class CineNetwork {
     }
 
     /** A rogue soul is rising at (x, y, z): his seal burns into the ground and the earth shakes. */
-    public record RogueRise(double x, double y, double z) {
+    public record RogueRise(double x, double y, double z, float scale) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.rise(new Vec3(x, y, z))));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.rise(new Vec3(x, y, z), scale)));
             ctx.get().setPacketHandled(true);
         }
     }
