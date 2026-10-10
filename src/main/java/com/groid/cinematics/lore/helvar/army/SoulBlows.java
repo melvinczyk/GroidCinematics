@@ -44,7 +44,7 @@ public final class SoulBlows {
         long now = level.getGameTime();
         if (!force && now - v.getPersistentData().getLong(LAST) < 8) return 0F;
         v.getPersistentData().putLong(LAST, now);
-        float take = Math.max(1F, v.getMaxHealth() * fraction);
+        float take = Math.max(0.1F, v.getMaxHealth() * fraction);
         var src = caster.damageSources().indirectMagic(caster, caster);
         if (v.getHealth() - take <= 0.5F) {                          // lethal: through hurt() so a totem still answers it, then by force
             v.invulnerableTime = 0;
