@@ -592,6 +592,7 @@ public final class Wisps {
                 scout(level, p);
                 vitals(level, p);
                 WispReactions.tick(level, p);
+                if (now % 6000 < 40 && existing(level, p) != null) WispFeelings.company(p, now);
                 if (mood != Mood.QUIET) {
                     visit(level, p, mood);
                 }
@@ -640,7 +641,7 @@ public final class Wisps {
             d.putLong(NEXT, now + 20L * 60 * 4);                                   // the first, a few minutes into their play
             return;
         }
-        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p)) return;
+        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -35) return;
         double every = mins * 60.0 * 20.0 * (mood == Mood.FOND ? 0.5 : 1.0);
         d.putLong(NEXT, now + (long) (every * (0.8 + level.random.nextDouble() * 0.7)));
         Wisp w = create(level, p, false);
@@ -914,6 +915,13 @@ public final class Wisps {
         Wisp w = existing(level, p);
         boolean named = WispTalk.addressed(msg);                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
         if (!named && w == null) return;                                    // nothing out to hear it
+        if (!named && !w.inside() && !w.leaving()) {                        // an insult at it that does not use its name ("stupid ghost"): only if it names it, or it is the one being talked to
+            boolean toIt = w.listening();
+            if ((toIt || WispFeelings.namesIt(msg)) && WispFeelings.severity(msg, toIt) > 0) {
+                p.getServer().execute(() -> WispMind.hear(p, msg, true));
+                return;
+            }
+        }
         if (!named && w.inside()) {                                         // inside them, it hears "stop" without its name
             if (WispTalk.parse(msg).intent() == WispTalk.Intent.STOP) p.getServer().execute(() -> WispMind.hear(p, msg, false));
             return;

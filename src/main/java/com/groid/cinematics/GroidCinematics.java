@@ -28,6 +28,7 @@ public final class GroidCinematics {
     public GroidCinematics() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CineConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.groid.cinematics.lore.helvar.wisp.WispSpot.SPEC);
         bus.addListener(this::setup);
         com.groid.cinematics.lore.helvar.army.HostEntities.init(bus);
         com.groid.cinematics.lore.helvar.Brand.init(bus);
@@ -54,6 +55,7 @@ public final class GroidCinematics {
             bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.client.LoreQuotes.class);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.client.LoreTooltips::onTooltip);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.client.WispSpotCommand::register);
         });
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.eeeab.EeeabCompat.init(bus);
