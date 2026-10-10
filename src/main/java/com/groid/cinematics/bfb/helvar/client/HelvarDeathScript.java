@@ -127,7 +127,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             CineFx.shake(a, 30, 0.3F, 40);
         }
         if (t == b.rise) {
-            CineSound.line(HelvarBeats.BANK, "az_rise", a.add(0, -4, 0), AZAZEL, 0xFF4A3A);
+            CineSound.line("azazel", "h_rise", a.add(0, -4, 0), AZAZEL, 0xFF4A3A);
             CineFx.tint(0x400000, 0.18F);
         }
         if (t == b.answer) CineFx.tint(0x400000, 0);

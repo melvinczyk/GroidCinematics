@@ -307,6 +307,14 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
         }
         // (not over "Hold still.": the soul's growl drowned its last word)
         if (t > b.hold - 20 && t < b.pull + 30 && t % 10 == 0 && (t < b.hold || t > b.hold + HelvarBeats.len("hold", 24) + 6)) CineSound.at("minecraft:entity.vex.ambient", hand(c), 1.5F, 0.4F + rnd.nextFloat() * 0.2F);
+        // the villager in his grip: it struggles, begs and chokes until it is torn into the page
+        if (t >= b.hold - 18 && t <= b.entered && t % 6 == 0 && rnd.nextInt(3) > 0) {
+            boolean last = t >= b.pull;
+            String snd = last || rnd.nextInt(3) == 0 ? "minecraft:entity.villager.hurt" : rnd.nextBoolean() ? "minecraft:entity.villager.no" : "minecraft:entity.villager.ambient";
+            boolean spoken = t >= b.hold && t <= b.hold + HelvarBeats.len("hold", 24) + 6;   // quieter under "Hold still."
+            CineSound.at(snd, hand(c), spoken ? 0.45F : last ? 1.3F : 0.9F, (last ? 1.15F : 0.85F) + rnd.nextFloat() * 0.25F);
+        }
+        if (t == b.entered) CineSound.at("minecraft:entity.villager.death", hand(c), 1.2F, 0.8F);
         line(c, t, b.hold, "hold");
         line(c, t, b.farmer, "farmer");
         if (t >= b.pull && t < b.entered + 6) {

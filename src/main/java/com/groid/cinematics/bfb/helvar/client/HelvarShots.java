@@ -155,7 +155,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvarfall")) {
             HelvarBeats.Fall b = new HelvarBeats.Fall();
             AutoShot.shots(HelvarBeats.FALL, video ? every(b.end) : new int[]{10, b.silence + 20, b.notyet + 10, b.pull + 20, b.souls + 10,
-                    b.souls + 50, b.rise + 2, b.rise + 20, b.stand + 20, b.title + 20});
+                    b.souls + 50, b.rise + 2, b.rise + 20, b.stand + 20, b.title + 20, b.end - 6, b.end + 14});
             AutoShot.step((mc, p) -> {
                 if (at == null) return true;
                 Vec3 stand = at.add(front().scale(12));

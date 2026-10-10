@@ -129,7 +129,6 @@ LINES = {
         # Entered (his death)
         'felt': 'So. This is what they felt.',
         'master': 'Master Azazel... you swore the door would hold.',
-        'az_rise': 'Rise.',
         # The Villain (the pack's opening, played on its own: no fight, no hall). Far off in the dark, then his face, then the ledger
         # (one short sentence a line, each its own take with a silence laid between: the old two long lines ran on)
         'v_warn1': 'Mortal.',
@@ -231,6 +230,8 @@ LINES = {
         'knight2': 'He still thinks it is his.',
         'work': 'And you... you wear my work.',
         'give': 'Kneel. Or give it back.',
+        # in Helvar's Entered scene: the teacher's answer to his dying student (spectral, see VOICES 'azazel:h_')
+        'h_rise': 'Rise.',
         # the Mask Cracks / the Mask Falls
         'phase1_a': 'You strike at the mind that chained gods.',
         'phase1_b': 'Then learn what they learned.',
@@ -302,6 +303,8 @@ VOICES = {
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
+    # his word to Helvar as he dies (h_*): the same cloned voice, made spectral: a ghost of it, doubled at ghostly intervals, in a long cold void
+    'azazel:h_': dict(spectral=True, lufs=-11.0, ceiling=0.9, tail=0.05),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
     'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.25, drive=1.7, room=(3.4, 0.28), air=0.0, doubles=((-5, 0.3, 0.012), (-9, 0.22, 0.026), (3, 0.12, 0.008))),
@@ -388,7 +391,7 @@ DIRECTION = {
 MOOD = {
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
-        'work': 'az_mock', 'give': 'az_menace',
+        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd',
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
@@ -426,7 +429,7 @@ MOOD = {
         'another': 'menace', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
-        'felt': 'weak', 'master': 'weak', 'az_rise': 'god',
+        'felt': 'weak', 'master': 'weak',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
     },
 }
@@ -550,7 +553,7 @@ SPOKEN = {
     },
 }
 # lines made into many voices (Azazel, from far below)
-CHORUS = {'az_rise', 'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel', 'phase_take', 'end_return'}
+CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', 'wake_kneel', 'phase_take', 'end_return'}
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
@@ -808,6 +811,42 @@ def treat_clone(y, v, chorus=False):
     rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
     out = (1 - wet) * dry + wet * rev
     out = loud(out, sr, v.get('lufs', -11.0), v.get('ceiling', 0.94))
+    return out, len(voice)
+
+
+def treat_spectral(y, v):
+    """Azazel as a spectre: his own cloned voice (not a chorus under it), thinned and hollowed, with a pale double an octave up and a
+    sunken one a fifth down, each a little late and slow to swell, the line's own echo reversed rising into it, and a long cold void
+    behind (the dead do not speak in a room)."""
+    sr = CLONE_SR
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    b, a = signal.butter(2, 140 / (sr / 2), 'high')
+    y = signal.lfilter(b, a, y)
+    layers = []
+    for st, g, d in ((0, 1.0, 0.0), (12, 0.38, 0.017), (-7, 0.5, 0.029), (5, 0.22, 0.045)):
+        z = librosa.effects.pitch_shift(y, sr=sr, n_steps=st) if st else y
+        layers.append(g * np.concatenate([np.zeros(int(d * sr)), z]))
+    n = max(len(z) for z in layers)
+    voice = sum(np.pad(z, (0, n - len(z))) for z in layers)
+    # hollow: a slow phase wobble in a comb, as though the sound passed through something not quite there
+    t = np.arange(n) / sr
+    delay = (0.0042 + 0.0016 * np.sin(2 * np.pi * 0.7 * t)) * sr
+    idx = np.clip(np.arange(n) - delay, 0, n - 1)
+    voice = voice + 0.6 * np.interp(idx, np.arange(n), voice)
+    b, a = signal.butter(2, 6500 / (sr / 2), 'low')
+    voice = signal.lfilter(b, a, voice)
+    voice = voice / (np.max(np.abs(voice)) + 1e-9)
+    ir = impulse(3.2, seed=23) if sr == SR else impulse_sr(3.2, sr)
+    pre = signal.fftconvolve(voice[::-1], ir)[:len(voice) + len(ir)][::-1]
+    pre = pre / (np.max(np.abs(pre)) + 1e-9)
+    voice = np.concatenate([pre[:len(pre) - len(voice)] * 0.3, voice + 0.4 * pre[len(pre) - len(voice):]])
+    seconds, wet = 5.0, 0.6
+    dry = np.concatenate([voice, np.zeros(int(seconds * sr))])
+    ir = impulse(seconds) if sr == SR else impulse_sr(seconds, sr)
+    rev = signal.fftconvolve(dry, ir)[:len(dry)]
+    rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
+    out = (1 - wet) * dry + wet * rev
+    out = loud(out, sr, v.get('lufs', -11.0), v.get('ceiling', 0.9))
     return out, len(voice)
 
 
@@ -1081,6 +1120,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if boss == 'azazel' and line.startswith('t_'):
             # his body's voice: broken up (the Chariot's, his mind, stays raw)
             out, speech_len = treat_true(y)
+        elif v.get('spectral'):
+            out, speech_len = treat_spectral(y, v)
         elif v.get('raw'):
             out, speech_len = loud(y, CLONE_SR, v.get('lufs', -12.0), v.get('ceiling', 0.94)), len(y)
         else:

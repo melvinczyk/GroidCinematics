@@ -144,7 +144,7 @@ public final class HelvarBeats {
             teacher = felt + len("felt", 50) + 22;
             dark = teacher + len("master", 66) + 16;
             rise = dark + 30;
-            answer = rise + len("az_rise", 50) + 20;
+            answer = rise + VoiceBank.ticks("azazel", "h_rise", 50) + 20;
             sink = answer + 30;
             title = sink + 40;
             release = title + 40;

@@ -293,6 +293,8 @@ public final class HelvarDirector {
                 h.getEntityData().set(UnderworldKnightEntity.DATA_TRANSFORMED, true);
                 ServerBossEvent bar = bossEvent(h);
                 if (bar != null) BossHandling.updateBossType(bar, 7);
+                // he has risen: let go of his collapse (its animation holds the last frame, lying, under ours until stopped)
+                h.setState("idle");
             }
         }, () -> {
             release(h, false);
