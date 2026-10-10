@@ -76,20 +76,33 @@ public final class WispMind {
 
     private static final Map<UUID, Memory> MEM = new HashMap<>();
     private static final String LOOKED = "GroidWispLookAt";
-    private static final String[] AWAY = {"Okay. I'll keep out of your way. Call me or give me a job when you want me.", "Gone. Say 'come back' when you want me.", "Alright. I'll float off. I'll only show up if something's wrong.",
-            "Understood. I'll be around. Out of sight, not out of mind.", "Sure. Shout if you need me."};
+    private static final String[] AWAY = {"Okay. I'll keep out of your way. Call me when you want me.", "Gone. Say 'come back' when you want me.", "Alright. I'll float off. I'll only show up if something's wrong.",
+            "Understood. Out of sight, not out of mind.", "Sure. Shout if you need me.", "Okay! Poof.", "Leaving. Quietly. Glowing quietly.", "On my way out. You know where to find me."};
     private static final String[] GONE = {"Fine. Urgent things only.", "Rude. Quiet it is.", "Mm. Only when it matters, then.", "Understood. I'll be over there. Glowing.", "Okay, okay. Only emergencies."};
     private static final String[] NEVER = {"Understood. Say my name if you change your mind.", "Gone for good. Call me if you miss me.", "Alright. I won't come unless you call."};
     private static final String[] BYE = {"See you.", "I'll be around.", "Stay unwritten.", "Bye for now.", "Go well. Don't get entered.", "Later. I'll keep your seat warm. Glowing."};
-    private static final String[] HI_N = {"Hey. What's up?", "Hello! Need something?", "Ayo.", "Yes? I'm all light.", "Hi. I was just floating. Menacingly.", "Ayo! What are we doing?", "Hey, you."};
-    private static final String[] HI_F = {"There you are! Hi!", "Hey, you! Miss me?", "Ayo! What are we up to?", "Hello, friend. 'Help' lists what I can do.", "Oh, hello! I was hoping you'd say something."};
-    private static final String[] THX = {"Any time.", "Don't mention it. Really. He might be listening.", "Happy to glow for you.", "That's what I'm here for. Well, that and floating.", "Aw. Stop it. I'll go all bright.", "Anything for a fellow unwritten."};
-    private static final String[] SORRY = {"It's fine. I don't hold grudges. Just ledgers, no wait, I don't.", "Already forgotten. I'm very forgetful. It's the glow.", "It's okay. We're good."};
-    private static final String[] HOWRU = {"Glowing, thanks. You?", "Can't complain. I'm a light; the bar is low.", "Floating. Thinking. Mostly floating.", "Good! A bit bright. How are you holding up?", "Better now that someone's talking to me."};
-    private static final String[] LAUGHS = {"Heh. I thought that was funny, too.", "I'd laugh back, but it comes out as a little 'bing'.", "Glad I amuse you.", "Ha. Wait, are we laughing at me or with me?", "*glows brighter*"};
-    private static final String[] ACKS = {"Mm.", "Okay.", "Right.", "Sure.", "Noted.", "I'm listening, if there's more.", "Alright."};
-    private static final String[] NOTHING_ASKED = {"Mm? Did you want something?", "Ask away, I'm all ears. Metaphorically.", "I don't have anything pending. What's up?"};
+    private static final String[] HI_N = {"Hey. What's up?", "Hello! Need something?", "Ayo.", "Yes? I'm all light.", "Hi. I was just floating. Menacingly.", "Ayo! What are we doing?", "Hey, you.", "Oh, hi! I'm here. Obviously.",
+            "Present and glowing.", "Yep? What's the plan?", "Hello again. Miss me? ...No? Okay."};
+    private static final String[] HI_F = {"There you are! Hi!", "Hey, you! Miss me?", "Ayo! What are we up to?", "Hello, friend. 'Help' lists what I can do.", "Oh, hello! I was hoping you'd say something.", "My favourite person! ...Don't tell the other people.",
+            "Hi hi hi! What are we doing?", "Hey! I was getting bored of floating."};
+    private static final String[] THX = {"Any time.", "Don't mention it. Really. He might be listening.", "Happy to glow for you.", "That's what I'm here for. Well, that and floating.", "Aw. Stop it. I'll go all bright.", "Anything for a fellow unwritten.",
+            "No problem! Just doing my glow.", "You're welcome. Please don't die, though. It's a lot of paperwork.", "Pleasure's mine. Mostly because I don't pay for anything.", "Anytime. Seriously. Any time."};
+    private static final String[] SORRY = {"It's fine. I don't hold grudges. Just ledgers, no wait, I don't.", "Already forgotten. I'm very forgetful. It's the glow.", "It's okay. We're good.", "Apology accepted. I'm bad at being mad anyway.", "Water under the portal."};
+    private static final String[] HOWRU = {"Glowing, thanks. You?", "Can't complain. I'm a light; the bar is low.", "Floating. Thinking. Mostly floating.", "Good! A bit bright. How are you holding up?", "Better now that someone's talking to me.",
+            "I'm fine. A little spooked by everything, but fine.", "Brighter than yesterday. Slightly. How about you?", "Great! I found a corner to hover in. Premium real estate."};
+    private static final String[] LAUGHS = {"Heh. I thought that was funny, too.", "I'd laugh back, but it comes out as a little 'bing'.", "Glad I amuse you.", "Ha. Wait, are we laughing at me or with me?", "*glows brighter*", "Bing! That's my laugh. Bing.", "I'll take that as a compliment."};
+    private static final String[] ACKS = {"Mm.", "Okay.", "Right.", "Sure.", "Noted.", "I'm listening, if there's more.", "Alright.", "Gotcha.", "Yep.", "Mhm."};
+    private static final String[] NOTHING_ASKED = {"Mm? Did you want something?", "Ask away, I'm all ears. Metaphorically.", "I don't have anything pending. What's up?", "Yes to what? I wasn't mid-question. ...Was I?"};
+    private static final String[] STOPPED = {"Okay, stopping.", "Stopped. Dropping everything. Figuratively.", "Done. I'm just floating now.", "Right. Hands off. I don't have hands.", "Halted. Nothing in progress.", "Okay! Standing down."};
+    private static final String[] OUT = {"Out I come. Sorry about the draft.", "Popped out. Still shiny?", "Okay, I'm out. It was cosy in there.", "Out! Please don't make me go back in. ...Unless you want."};
+    private static final String[] NOTHING_TO_STOP = {"I'm not doing anything. Just floating.", "Nothing to stop. I was just vibing.", "Stop what? I'm idle. Enjoy it.", "I wasn't doing anything. Honest."};
     private static final String[] JOKES = {
+            "What's a skeleton's favourite instrument? A trom-bone.",
+            "Why did the Enderman cross the road? ...He didn't, he teleported. Rude.",
+            "How does a ghost start a letter? 'Boo-ar...' I'll stop.",
+            "What do you call a creeper in a library? A quiet explosion.",
+            "Why don't zombies go to school? They're already brain-dead. ...Too far? Too far.",
+            "What's a wisp's favourite weather? Anything with glow-bal warming. Sorry.",
             "Why did the zombie cross the road? To eat the other side's brains. Sorry. It's a short joke.",
             "What do you call a skeleton who won't work? Lazy bones. I'm so sorry.",
             "Why don't ghosts lie? You can see right through them. ...I'm a ghost-ish. Hi.",
@@ -102,7 +115,7 @@ public final class WispMind {
             "What do you call a lantern that runs for office? A bright idea.",
             "How do you stop a zombie from smelling? Cut off its nose. Don't. They get cranky.",
             "I tried a joke about the End once. It just trailed off."};
-    private static final String[] WHO = {"A wisp. A small light, and not in his ledger.", "A soul he never wrote down, I think. I'd like to keep it that way.", "Wisp. Just Wisp. It's all the name I need. Also all I was given."};
+    private static final String[] WHO = {"A wisp. The glowy one. The one that's with you.", "I'm your little light. Helvar's ledger skipped me.", "A wisp. A small light, and not in his ledger.", "A soul he never wrote down, I think. I'd like to keep it that way.", "Wisp. Just Wisp. It's all the name I need. Also all I was given."};
 
     private WispMind() {}
 
@@ -176,8 +189,10 @@ public final class WispMind {
                     line = AWAY[level.random.nextInt(AWAY.length)];
                 }
             }
-            if (w != null) w.dismiss(line);
-            else p.displayClientMessage(Component.literal(switch (in) {
+            if (w != null) {
+                if (w.inside()) WispGifts.stopGlow(p);
+                w.dismiss(line);
+            } else p.displayClientMessage(Component.literal(switch (in) {
                 case GOODBYE -> "Your Wisp waves.";
                 case NEVER -> "Your Wisp won't come again until you call it by name.";
                 case SILENCE -> "Your Wisp will only come for something urgent.";
@@ -190,6 +205,13 @@ public final class WispMind {
             return;
         }
 
+        if ((in == Intent.STOP || in == Intent.PAUSE || in == Intent.RESUME) && Wisps.existing(level, p) == null) {     // nothing to raise it for: it is a wish, or nothing
+            List<String> out = in == Intent.STOP ? L(any(level.random, NOTHING_TO_STOP)) : habits(level, p, null, parse, text);
+            if (in != Intent.STOP || named) p.displayClientMessage(Component.literal("Wisp: " + out.get(0)).withStyle(ChatFormatting.AQUA), true);
+            m.last = in;
+            m.at = now;
+            return;
+        }
         if (mood == Wisps.Mood.OFF) Wisps.setMood(p, Wisps.Mood.NORMAL);
         m.fresh = Wisps.existing(level, p) == null;
         Wisp w = Wisps.attend(p);
@@ -220,8 +242,20 @@ public final class WispMind {
         };
     }
 
+    private static final Map<String, Integer> LAST = new HashMap<>();                  // pool (by its first line) -> the one it said last
+
+    /** One of the lines at random, but never the one it said last time from the same pool: ask twice and it answers differently. */
     private static String any(RandomSource r, String[] pool) {
-        return pool[r.nextInt(pool.length)];
+        if (pool.length < 2) return pool[0];
+        int i = r.nextInt(pool.length), last = LAST.getOrDefault(pool[0], -1);
+        if (i == last) i = (i + 1 + r.nextInt(pool.length - 1)) % pool.length;
+        LAST.put(pool[0], i);
+        return pool[i];
+    }
+
+    /** One of several ways to put the same thing (a {@code String.format} pattern), never the same twice running. */
+    private static String variant(RandomSource r, String... forms) {
+        return any(r, forms);
     }
 
     private static List<String> L(String... s) {
@@ -301,7 +335,8 @@ public final class WispMind {
             case HELP:
                 return L("Say 'wisp' then: come back, leave, get my sword, collect the drops, what is that, where am I, is there a creeper near me, where's a village.",
                         "Spots: 'remember this as camp', 'where is camp'. Favours: glow, light the way, heal me, cure me, slow fall, water breathing, speed.",
-                        "Grab several things at once: 'get 6 diamonds, a nether star and a netherite helmet'. And 'WISP!!!' if you're in trouble.");
+                        "Grab several things at once: 'get 6 diamonds, a nether star and a netherite helmet'. And 'WISP!!!' if you're in trouble.",
+                        "'Wisp, stop' stops whatever I'm doing (even if I'm inside you). 'Stop picking up drops' or 'don't heal me' pause my habits; 'start picking up again' undoes it.");
             case JOKE:
                 return L(any(r, JOKES));
             case WHO:
@@ -326,6 +361,16 @@ public final class WispMind {
                 return spotForget(p, parse.slot());
             case WAYPOINT_LIST:
                 return spotList(p);
+            case STOP: {
+                boolean glowing = w.inside() || WispGifts.glowing(p);
+                boolean was = w.halt();
+                WispGifts.stopGlow(p);
+                WispBrain.cancelCollect(p);
+                return L(glowing ? any(r, OUT) : was ? any(r, STOPPED) : any(r, NOTHING_TO_STOP));
+            }
+            case PAUSE:
+            case RESUME:
+                return habits(level, p, w, parse, text);
             case MORE:
                 return more(level, p, m);
             case LORE:
@@ -333,6 +378,50 @@ public final class WispMind {
             default:
                 return unknown(parse, m, level, p, w, text);
         }
+    }
+
+    /** "Stop picking up drops" / "don't heal me unless I ask" / "you can pick up again": a habit it keeps, or lets go of for a while. */
+    private static List<String> habits(ServerLevel level, ServerPlayer p, Wisp w, Parse parse, String text) {
+        RandomSource r = level.random;
+        long now = level.getGameTime();
+        String what = parse.slot();
+        boolean pick = what.equals("pickup") || what.equals("all"), aid = what.equals("aid") || what.equals("all");
+        if (parse.intent() == Intent.RESUME) {
+            if (pick) WispBrain.resume(p, WispBrain.PICKUP);
+            if (aid) WispBrain.resume(p, WispBrain.AID);
+            return L(pick && aid ? any(r, new String[]{"Back to normal: I'll sweep up drops and look after you again.", "Okay! Pickups and patch-ups, both on again."})
+                    : pick ? any(r, new String[]{"Back to picking up after your kills.", "Okay, I'll grab the drops for you again.", "Drops are my problem again. Fine by me."})
+                    : any(r, new String[]{"Okay. I'll look after you again. Healing, cures, the lot.", "Back on watch. If you're hurt or sick, I'll see to it."}));
+        }
+        long mins = pauseMinutes(text);
+        long until = now + mins * 20 * 60;
+        if (pick) {
+            WispBrain.pause(p, WispBrain.PICKUP, until);
+            WispBrain.cancelCollect(p);
+            if (w != null && w.gathering()) w.halt();
+        }
+        if (aid) WispBrain.pause(p, WispBrain.AID, until);
+        String span = mins >= 60 * 24 ? "until you say otherwise" : mins >= 120 ? "for about " + mins / 60 + " hours" : mins >= 60 ? "for an hour" : "for " + mins + " minute" + (mins == 1 ? "" : "s");
+        String tail = mins >= 60 * 24 ? "" : " Say 'start picking up again' and I will sooner.";
+        String atail = mins >= 60 * 24 ? "" : " Say 'you can heal me again' to switch it back.";
+        if (pick && aid) return L(String.format(variant(r, "Okay. No drops, no automatic help, %s.", "Understood. Hands off %s."), span));
+        if (pick) return L(String.format(variant(r, "Okay, I'll leave the drops alone %s." + tail, "Alright, no more picking up %s." + tail, "Got it. They're all yours %s." + tail, "Fine, I'll keep out of your loot %s." + tail), span));
+        return L(String.format(variant(r, "Okay. No automatic healing or cures %s. I'll still come if you shout 'WISP!!!'." + atail, "Alright, I won't fuss over you %s. Shout if you need me." + atail, "Understood. You handle your own health %s. I'm still here if you yell." + atail), span));
+    }
+
+    /** How long a "stop ..." lasts: what they said ("for 5 minutes", "for an hour", "forever") or, if nothing, a quarter of an hour. */
+    private static long pauseMinutes(String text) {
+        List<String> t = WispTalk.tokens(text);
+        long mins = 15;
+        for (int i = 0; i < t.size(); i++) {
+            String k = t.get(i);
+            if (k.equals("forever") || k.equals("permanently") || k.equals("always") || k.equals("ever") || k.equals("good") && i > 0 && t.get(i - 1).equals("for")) return 60 * 24;
+            if (k.equals("bit") || k.equals("moment") || k.equals("sec") || k.equals("second")) mins = 5;
+            if (k.equals("while")) mins = 30;
+            if (k.equals("hour") || k.equals("hr")) mins = i > 0 && t.get(i - 1).matches("\\d{1,2}") ? 60L * Integer.parseInt(t.get(i - 1)) : 60;
+            if ((k.startsWith("min") || k.equals("m")) && i > 0 && t.get(i - 1).matches("\\d{1,3}")) mins = Math.max(1, Integer.parseInt(t.get(i - 1)));
+        }
+        return Math.min(mins, 60 * 24);
     }
 
     private static final Map<String, String[]> CHAT = new HashMap<>();
@@ -463,7 +552,7 @@ public final class WispMind {
             return L("You've no bed or anchor set. Death would send you to the world's spawn, " + (where == null ? "right here." : where + "."));
         }
         String where = Wisps.where(p, dim, at);
-        return L(where == null ? "Your bed is close. You're nearly home." : "Your bed is " + where + ".");
+        return L(where == null ? variant(level.random, "Your bed is close. You're nearly home.", "Home's right there. Practically at the door.") : String.format(variant(level.random, "Your bed is %s.", "Home is %s.", "You sleep %s. If you sleep."), where));
     }
 
     private record Place(String name, boolean nether) {}
@@ -510,7 +599,7 @@ public final class WispMind {
         if (units > 0) out.add(units + " of his within 40 blocks.");
         int h = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), e -> e instanceof Enemy && e.isAlive() && !e.getPersistentData().contains(Units.KIND)).size();
         if (h > 0) out.add(h + " hostile thing" + (h == 1 ? "" : "s") + " within 24 blocks.");
-        if (out.isEmpty()) out.add("Nothing I can feel. For now.");
+        if (out.isEmpty()) out.add(variant(level.random, "Nothing I can feel. For now.", "All quiet. Suspiciously quiet.", "Nothing near you that wants you dead. Enjoy it.", "Clear, as far as I can feel."));
         return out;
     }
 
@@ -523,9 +612,9 @@ public final class WispMind {
         if (level.dimension() != Level.OVERWORLD) return L("No sun in here. Time is a rumour.");
         long t = level.getDayTime() % 24000;
         List<String> out = new ArrayList<>();
-        if (t < 13000) out.add("Dusk in " + minutes(13000 - t) + ".");
-        else if (t < 23000) out.add("It's night. Dawn in " + minutes(23000 - t) + ".");
-        else out.add("Dawn's here. The dead are going.");
+        if (t < 13000) out.add(String.format(variant(level.random, "Dusk in %s.", "Sun's up for another %s.", "Daylight left: %s. Make it count."), minutes(13000 - t)));
+        else if (t < 23000) out.add(String.format(variant(level.random, "It's night. Dawn in %s.", "Night. %s until the sun's back.", "Dark out. Hold on for %s."), minutes(23000 - t)));
+        else out.add(variant(level.random, "Dawn's here. The dead are going.", "Sunrise. The zombies are smoking, as they do.", "Morning! The night shift is clocking off."));
         if (Fetching.active(level.getServer())) out.add("And the hounds are out. Stay in.");
         return out;
     }
@@ -533,10 +622,10 @@ public final class WispMind {
     private static List<String> weather(ServerLevel level) {
         if (level.dimension() != Level.OVERWORLD) return L("No weather in here, only moods.");
         if (!(level.getLevelData() instanceof ServerLevelData d)) return L(level.isRaining() ? "It's raining." : "It's clear.");
-        if (level.isThundering()) return L("Thunder, right now. " + minutes(d.getThunderTime()) + " more of it.");
-        if (level.isRaining()) return L("It's raining. It clears in " + minutes(d.getRainTime()) + ".");
+        if (level.isThundering()) return L(String.format(variant(level.random, "Thunder, right now. %s more of it.", "Storm overhead. It lasts %s. Be less tall.", "Thunder for %s yet. I'd stay low."), minutes(d.getThunderTime())));
+        if (level.isRaining()) return L(String.format(variant(level.random, "It's raining. It clears in %s.", "Wet out. Dry again in %s.", "Rain for %s more. Fun fact: I don't get wet."), minutes(d.getRainTime())));
         long t = d.getRainTime();
-        return L(t > 20 * 60 * 40 ? "Clear skies for a good long while." : "Clear now. Rain in " + minutes(t) + ", I think.");
+        return L(t > 20 * 60 * 40 ? variant(level.random, "Clear skies for a good long while.", "Nothing but blue for ages.", "Sunny and staying that way, I think.") : String.format(variant(level.random, "Clear now. Rain in %s, I think.", "Dry for now. Clouds in %s.", "Fine weather. It turns in %s."), minutes(t)));
     }
 
     private static String compassWord(float yaw) {
@@ -549,7 +638,8 @@ public final class WispMind {
         int hp = Math.round(p.getHealth()), max = Math.round(p.getMaxHealth()), food = p.getFoodData().getFoodLevel();
         List<String> out = new ArrayList<>();
         String h = hp >= max - 1 ? "healthy" : hp * 2 >= max ? "a bit hurt" : "badly hurt";
-        out.add("You're " + h + ": " + hp + "/" + max + " health, " + (food >= 18 ? "well fed" : food >= 10 ? "peckish" : food >= 6 ? "hungry" : "starving") + ".");
+        String hunger = food >= 18 ? "well fed" : food >= 10 ? "peckish" : food >= 6 ? "hungry" : "starving";
+        out.add(String.format(variant(level.random, "You're %1$s: %2$d/%3$d health, %4$s.", "Health's %2$d out of %3$d, so I'd say %1$s. Stomach: %4$s.", "I'd call that %1$s. %2$d/%3$d, and you're %4$s.", "Looking at you: %1$s, %2$d/%3$d, %4$s."), h, hp, max, hunger));
         List<String> bad = new ArrayList<>();
         for (MobEffectInstance e : p.getActiveEffects()) if (!e.getEffect().isBeneficial()) bad.add(e.getEffect().getDisplayName().getString().toLowerCase());
         if (p.isOnFire()) bad.add("on fire");
@@ -568,7 +658,7 @@ public final class WispMind {
             for (String w : key.get().location().getPath().split("_")) b.append(b.length() > 0 ? " " : "").append(w.isEmpty() ? w : Character.toUpperCase(w.charAt(0)) + w.substring(1));
             biome = b.toString();
         }
-        List<String> out = L("You're in " + dim + ", in a " + biome + ", at y " + p.getBlockY() + ", facing " + compassWord(p.getYRot()) + ".");
+        List<String> out = L(String.format(variant(level.random, "You're in %1$s, in a %2$s, at y %3$d, facing %4$s.", "This is %1$s: a %2$s. You're at y %3$d, looking %4$s.", "%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.", "Looks like a %2$s in %1$s to me. Height: y %3$d. Heading: %4$s."), dim, biome, p.getBlockY(), compassWord(p.getYRot())));
         BlockPos home = p.getRespawnPosition();
         if (home != null && p.getRespawnDimension() == level.dimension()) {
             String w = Wisps.where(p, level.dimension(), home);
@@ -582,11 +672,12 @@ public final class WispMind {
         switch (what) {
             case "deaths" -> {
                 int n = stats.getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DEATHS));
-                return L(n == 0 ? "You haven't died. Not once. Suspicious." : "You've died " + n + " time" + (n == 1 ? "" : "s") + ". I've been counting. I'm not judging. Much.");
+                return L(n == 0 ? variant(Wisps.RNG, "You haven't died. Not once. Suspicious.", "Zero deaths. I'm impressed. And suspicious.", "Not a single death. You must be good, or careful, or both.")
+                        : String.format(variant(Wisps.RNG, "You've died %d time%s. I've been counting. I'm not judging. Much.", "That's %d death%s. I keep a tally. In my head. In glow.", "%d time%s you've died. I'd hold your hand, but no hands."), n, n == 1 ? "" : "s"));
             }
             case "kills" -> {
                 int n = stats.getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.MOB_KILLS));
-                return L("You've killed " + n + " thing" + (n == 1 ? "" : "s") + ". The ledger isn't pleased, or maybe it is.");
+                return L(String.format(variant(Wisps.RNG, "You've killed %d thing%s. The ledger isn't pleased, or maybe it is.", "%d kill%s. That's a lot of quiet dead.", "Kill count: %d. I try not to look."), n, n == 1 ? "" : "s"));
             }
             default -> {
                 long ticks = stats.getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.PLAY_TIME));
@@ -861,7 +952,21 @@ public final class WispMind {
         hears("villager villagers trade trading", "Villagers hum at me. I hum back. Quietly.", "Trading? Keep them safe. His host loves a village.");
         hears("raid raiders pillager pillagers", "A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.");
         hears("wither warden dragon", "Big, loud, and lethal. I'll hover at the back, glowing in encouragement.");
-        hears("enchant enchanting enchanted", "Ooh. Enchanted. I'd sparkle too if I knew how.");
+        hears("enchant enchanting enchanted", "Ooh. Enchanted. I'd sparkle too if I knew how.", "Enchanted gear? Fancy. Mind the anvil.");
+        hears("brb afk", "I'll hold the fort. Floating over it.", "Go. I'll keep watch. Glowing at the dark.");
+        hears("gn goodnight", "Sleep well. I'll hover.", "Night night. I'll keep the creepers company.");
+        hears("pickaxe mining mine digging", "Mining! Take torches. Don't dig straight down. Or up.", "Careful what's behind that wall. Or don't. I'm just a light.");
+        hears("farm farming crops wheat", "Farming! Peaceful. Suspiciously peaceful.", "Crops are great. They never talk back.");
+        hears("fishing fish", "Fishing is just waiting with extra steps.", "Catch anything? Besides my attention.");
+        hears("zombie zombies skeleton skeletons spider spiders", "Mobs? Keep your back to a wall. Or a friend. Or me. I'm not much of a wall.", "I'd say 'be careful', but you already know.");
+        hears("ghast ghasts blaze blazes piglin piglins", "Nether crowd. Keep moving. Never stand still in the Nether.", "Piglins like gold. Ghasts like you, apparently. Not in a good way.");
+        hears("storm thunder lightning", "Thunder! Stay low, or at least stay under something.", "Lightning is just the sky yelling. Ignore it. Don't ignore it.");
+        hears("lava", "Lava! Don't. Please. I can't carry anything out.");
+        hears("sword axe armor", "Gear up. I'll help from behind, being useless.");
+        hears("hurt dying low health", "Hold on, hold on. Do you need me? Say 'wisp, heal me'. Or just stay alive, I'll notice.");
+        hears("thanks thx ty thank", "You're welcome! ...Was that for me? Either way.");
+        hears("wow omg whoa", "Wow indeed. What did I miss?", "Whoa. I was looking the other way. Tell me.");
+        hears("lets go letsgo", "Lead on. I'll float behind. Supportively.", "Right behind you. Slightly above.");
     }
 
     /** It is out and has heard something that was not said to it: now and then, it chips in. */
@@ -873,13 +978,29 @@ public final class WispMind {
         if (w == null || w.busy() || w.brief() || !w.idleQuiet() || w.leaving() || w.tickCount < Wisp.RISE + 20) return;
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         long now = level.getGameTime();
-        if (now - m.overheardAt < 20 * 25 || now - m.at < 20 * 8) return;
+        if (now - m.at < 20 * 4) return;
         List<String> toks = WispTalk.tokens(text);
-        if (toks.isEmpty() || toks.size() > 14) return;
+        if (toks.isEmpty() || toks.size() > 16) return;
+        // what it can tell they want, said to nobody: a need first, then a question it can answer, a thanks for what it just did, a shout
+        Intent implied = implied(toks, text, w, p, now);
+        if (implied != null) {
+            m.overheardAt = now;
+            if (implied == Intent.HELLO) {                                          // it already did what was needed
+                m.at = now;
+                return;
+            }
+            if (implied == Intent.THANKS || implied == Intent.ALERT) {
+                m.at = now;
+                Wisps.engage(w, p, true);
+                w.reply(implied == Intent.THANKS ? L(any(level.random, THX)) : WispGifts.aid(level, p, w));
+            } else hear(p, text, true);
+            return;
+        }
+        if (now - m.overheardAt < 20 * 15) return;
         for (Overheard o : OVERHEARD)
             for (String t : toks)
                 if (o.words().contains(t)) {
-                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 8 : 5)) {
+                    if (level.random.nextInt(10) < (mood == Wisps.Mood.FOND ? 9 : 6)) {
                         m.overheardAt = now;
                         w.tell(any(level.random, o.lines()), false);
                         w.stay(20 * 20);
@@ -892,6 +1013,38 @@ public final class WispMind {
             w.tell(any(level.random, new String[]{"If that was for me, say 'wisp' first and I'll answer properly.", "I heard a question. I only answer when you say 'wisp'. Manners.", "Was that a question? Ask me. I know things. Some of them."}), false);
             w.stay(20 * 15);
         }
+    }
+
+    /** Words for a need ("it's so dark", "I can't breathe"), and the favour that answers each. */
+    private static final String[][] NEEDS = {
+            {"lantern", "i cant see", "its so dark", "its too dark", "so dark in here", "cant see anything", "dark in here", "its pitch black"},
+            {"breathe", "i cant breathe", "im drowning", "running out of air", "out of air"},
+            {"mend", "im hurt", "i need healing", "i need a heal", "im bleeding"},
+            {"cure", "im poisoned", "i feel sick", "i got poisoned", "im withering", "i have wither"}};
+    private static final Set<String> QUESTION_WORDS = Set.of("what", "whats", "where", "wheres", "when", "whens", "how", "hows", "is", "am", "do", "did", "which", "any", "who");
+    private static final Set<Intent> ANSWERABLE = EnumSet.of(Intent.TIME, Intent.WEATHER, Intent.WHEREAMI, Intent.GRAVE, Intent.HOME, Intent.STATS, Intent.HEAT, Intent.THREATS, Intent.TALLY);
+
+    /**
+     * Something said to nobody that the Wisp can act on. THANKS (it did something for them lately), ALERT (a shouted cry for help), HELP-ish needs, and a plain question it
+     * can answer (what time is it, where did I die): it hears these and acts, so they do not have to say its name. Null if nothing in it is for the Wisp.
+     */
+    private static Intent implied(List<String> toks, String text, Wisp w, ServerPlayer p, long now) {
+        for (String[] n : NEEDS)
+            for (int i = 1; i < n.length; i++)
+                if (WispTalk.contains(toks, n[i])) {
+                    WispGifts.Gift g = WispGifts.Gift.valueOf(n[0].toUpperCase());
+                    if (!WispBrain.paused(p, WispBrain.AID, now) && WispGifts.ready(p, g, now) && !w.busy()) {
+                        WispGifts.give((ServerLevel) p.level(), p, w, g);
+                        return Intent.HELLO;                                       // acted: nothing more to say (the favour speaks)
+                    }
+                    return null;
+                }
+        Parse parse = WispTalk.parse(text);
+        if (parse.intent() == Intent.THANKS && parse.score() >= 2 && WispBrain.actedRecently(p, now)) return Intent.THANKS;
+        if (WispTalk.shouted(text) && parse.intent() == Intent.ALERT) return Intent.ALERT;
+        boolean question = text.contains("?") || QUESTION_WORDS.contains(toks.get(0));
+        if (question && toks.size() <= 9 && parse.score() >= 2 && ANSWERABLE.contains(parse.intent())) return parse.intent();
+        return null;
     }
 
     private static Entity lookedAt(ServerPlayer p, double range) {
@@ -946,13 +1099,13 @@ public final class WispMind {
     /** Makes the mob they are looking at glow for a few seconds (shows through walls, to everyone). */
     private static List<String> ping(ServerLevel level, ServerPlayer p) {
         Entity e = lookedAt(p, 48);
-        if (!(e instanceof LivingEntity l) || e instanceof ServerPlayer) return L("Look at a mob and ask again.");
+        if (!(e instanceof LivingEntity l) || e instanceof ServerPlayer) return L(variant(level.random, "Look at a mob and ask again.", "Point yourself at something alive and ask again.", "I need you to look at it first."));
         CompoundTag d = p.getPersistentData();
         long now = level.getGameTime();
         if (now < d.getLong("GroidWispPing")) return L("Not so fast. Give me a few seconds.");
         d.putLong("GroidWispPing", now + 20 * 25);
         l.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 12, 0, false, false));
-        return L("Marked.");
+        return L(variant(level.random, "Marked.", "Lit up.", "Got it, glowing.", "There. Everyone can see it now."));
     }
 
     private static final Set<String> MOB_STOP = Set.of("is", "are", "there", "a", "an", "any", "the", "near", "nearby", "me", "around", "here", "do", "you", "see", "can", "spot", "close", "by", "of",
@@ -982,8 +1135,9 @@ public final class WispMind {
         if (types.isEmpty()) return L("I don't know anything called '" + String.join(" ", q) + "'.");
         int n = level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(48), l -> l != p && l.isAlive() && types.contains(l.getType())).size();
         String what = types.size() == 1 ? nameOf(types.iterator().next()) : String.join(" ", q);
-        if (n == 0) return L("No. No " + what.toLowerCase() + " within 48 blocks.");
-        return L(n == 1 ? "Yes. One." : n <= 4 ? "Yes. A few." : "Yes. Plenty.");
+        RandomSource rr = level.random;
+        if (n == 0) return L(String.format(variant(rr, "No. No %s within 48 blocks.", "Nothing. No %s that I can feel.", "Not a single %s near you. Enjoy it."), what.toLowerCase()));
+        return L(n == 1 ? variant(rr, "Yes. One.", "Just the one.", "One. Don't look now.") : n <= 4 ? variant(rr, "Yes. A few.", "A handful.", "Yes. Several, close together.") : variant(rr, "Yes. Plenty.", "Loads. Don't count them.", "Yes. A lot. A lot a lot."));
     }
 
     // ---------------------------------------------------------------- what it knows of Helvar

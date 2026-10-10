@@ -58,7 +58,7 @@ public abstract class RiderBoss extends KeptMob {
     protected static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(RiderBoss.class, EntityDataSerializers.INT);
     private static final String SHADE = "GroidRiderShade";
     /** The most of its health one blow can take off a rider (fraction of maximum). */
-    public static final float HIT_CAP = 0.04F;
+    public static final float HIT_CAP = 0.08F;
 
     /** A lance of soul fire about to come up out of the ground at {@code at}. */
     private record Spike(Vec3 at, int when, float frac) {}
@@ -513,7 +513,7 @@ public abstract class RiderBoss extends KeptMob {
         double d = distanceTo(t);
         if (d < 110) return false;
         Vec3 dir = t.position().subtract(position()).multiply(1, 0, 1).normalize();
-        double go = Math.min(d - 70, 120);
+        double go = Math.min(d - 60, 160);
         Vec3 from = position();
         for (int tries = 0; tries < 14; tries++) {
             double reach = go * (1 - tries * 0.05), side = tries == 0 ? 0 : (random.nextDouble() - 0.5) * 28;
@@ -537,7 +537,7 @@ public abstract class RiderBoss extends KeptMob {
             l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, from.x, from.y + 1, from.z, 50, 0.9, 1.6, 0.9, 0.12);
             l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
             getNavigation().stop();
-            nextRoad = tickCount + 20 * 12;
+            nextRoad = tickCount + 20 * 7;
             return true;
         }
         nextRoad = tickCount + 20 * 3;

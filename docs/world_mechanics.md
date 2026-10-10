@@ -168,6 +168,29 @@ It is invulnerable and AI-less while rising; **it is only outlined (Glowing) and
 amplifier 1 (bigger banner, raises its own five). A player kill drops `RogueSummon.bounty(random, 1 scroll, 2 focuses, 35% enhancement)`:
 a random miniboss scroll, two different focuses, sometimes an enhancement scroll (Summoner Scrolls items).
 
+### 7l. A hunting Soul Rider that is less of a wall, and a Wisp brain (Oct 2026, `claude/wisp-soul-rider-improvements`, 0.28.0)
+
+* **Soul Rider toughness cut back** (it was 1500 / 2000 hp with a 4% hit cap and 85% frontal reduction): rider **650** hp, armour 10; knight **850** hp, armour 12; per-hit cap
+  `RiderBoss#HIT_CAP` **8%**; frontal `shroud` 0.30 / 0.50; poise and drink-interrupt thresholds lowered. It still hits the same (true, soul-tearing damage).
+* **Intimidation.** `SoulRiders#hunt` raises it **300-420 blocks** away (falls back to 120-200, then 46-64 if no ground that far would do). It holds its chunk (a ticket is added at once)
+  and rides the soul road toward the player (`RiderBoss#soulRoad`: a hop of up to 160 blocks every 7 s once it is 110+ away). The player gets a toll, a short Darkness pulse and an
+  action-bar line the moment it is sent. Hounds go ahead as before.
+* **It follows through any dimension** (`SoulRiders#track`): 5 s after the player crosses (Overworld, Nether, End, a modded one) it rises 60-90 blocks from them at the same health;
+  if no ground is found it retries each second and never gives up the hunt. It is only *sent* in the Overworld and Nether.
+* **Wisp brain** (`wisp/WispBrain`, four ticks a second for reflexes, once a second for chores): **reflexes** act whether or not it is out and whether or not the player said anything:
+  health <= 40% (or 6 hp) gives Regeneration II for 10 s (25 s rest), any harmful effect (not Bad Omen, Darkness, or Weakness near a zombie villager) is cleared (10 s rest). If it
+  was resting it is raised in a blink (`Wisp#rush`: pop in 4 ticks, speak in 8), flies in, and goes straight back (`Wisp#dismiss`); if it was out it stays. Habits the player can
+  switch off for a while (default 15 min, "for N minutes/an hour/forever"): *pickup* (the sweep after a kill) and *aid* (the reflexes, the fire/fall/air/dark chores).
+* **Words** (`WispTalk`): `STOP` ("wisp stop", "get out of me", "stop glowing": halts any task, comes out of the player, ends the glow); `PAUSE` ("stop picking up drops", "don't heal me",
+  "stop collecting for an hour"); `RESUME` ("you can pick up again", "heal me again", "resume"). While it is inside the player it hears "stop" without its name.
+* **Overhearing** (`WispMind#overhear`/`implied`): it acts on needs said to nobody ("it's so dark", "I can't breathe", "I'm hurt", "I'm poisoned"), thanks after it helped, a shouted
+  "HELP!!!", and plain questions it can answer (time, weather, where am I, where did I die, my health). Many more keyword remarks.
+* **Faster**: leaving takes ~1-2 s (was ~5: the farewell shows at once, `Wisp#byeIn`, then 8 ticks of fade), replies skip the old 1.5 s gap, and calling it by name raises it in a blink.
+* **Comes back**: if it is killed (void, `/kill`) it returns after 45 s; it follows its player through a portal after ~1 s. A reminder when their grave items are about to vanish
+  (`Kind.GRAVETIME`), and warnings for a Warden and a Ghast that has picked them out.
+* **Variety**: `WispMind#any` never repeats the line it said last from the same pool; many pools and dynamic answers (stats, where am I, time, weather, deaths, kills) have several
+  phrasings; gift lines are pools; many more idle lines.
+
 ---
 
 ## 7. Helvar's host (the army) — `lore/helvar/army/`

@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -52,12 +52,24 @@ public final class WispTalk {
                 "go bother someone else", "go away now", "not now", "give me space", "give me a minute", "give me a sec", "give me a moment", "hide", "dismiss", "go hide", "go play", "off you go", "run along", "go elsewhere",
                 "go away for a bit", "go away for a while", "leave for now", "leave for a bit", "leave for a while", "bounce", "skedaddle", "scoot", "shove off", "go home", "go sit", "go rest", "go fly", "go float");
         // told to be quiet: it keeps to urgent things only, from now on (until they talk to it again)
-        cue(Intent.SILENCE, 2.4, "shut up", "shut it", "shush", "hush", "zip it", "pipe down", "quiet down", "be quiet", "stay quiet", "stop talking", "stop it", "stop", "annoying", "annoyed", "irritating",
+        cue(Intent.SILENCE, 2.4, "shut up", "shut it", "shush", "hush", "zip it", "pipe down", "quiet down", "be quiet", "stay quiet", "stop talking", "annoying", "annoyed", "irritating",
                 "stfu", "fuck off", "piss off", "gtfo", "you talk too much", "too much talking", "too chatty", "stop bothering me", "stop following me", "stop following", "quiet", "silence", "enough", "dont talk", "no more talking",
                 "i dont need you", "dont need you", "stop popping up", "stop showing up", "stop interrupting", "stop distracting me", "shut your trap", "shut your mouth", "be silent", "silent", "mute", "mute yourself", "hold your tongue",
                 "calm down", "chill out", "enough already");
+        // "wisp stop": whatever it is doing, it stops (and comes out of its player). Longer "stop ..." phrases belong to the intents above and below
+        cue(Intent.STOP, 2.2, "stop", "stop it", "stop that", "stop this", "cancel", "abort", "halt", "freeze", "hold up", "hold it", "whoa", "stop what youre doing", "stop doing that", "stop doing this", "knock it off", "nevermind that");
+        cue(Intent.STOP, 2.8, "get out of me", "come out of me", "get out of there", "come out of there", "out of me", "let me out", "stop glowing", "stop shining", "stop lighting", "unglow", "dont glow", "no more glowing", "stop fetching",
+                "get out of my body", "get off me", "get out of my head", "stop it now", "stop right now", "stop right there", "stop what youre doing right now", "enough glowing");
+        // switch a habit off for a while: it stops until it is told it may again
+        cue(Intent.PAUSE, 3.8, "stop picking up", "stop collecting", "stop grabbing", "stop gathering", "stop getting", "stop bringing", "stop fetching me", "stop fetching things", "dont pick up", "dont collect", "dont grab", "dont gather", "dont fetch", "dont bring",
+                "no more picking up", "no more collecting", "no more fetching", "leave the drop", "leave my drop", "leave the loot", "leave my loot", "leave the item", "i will pick up", "ill pick up", "ill get them myself", "ill get it myself", "ill pick it up myself",
+                "stop picking up drops", "stop picking things up", "stop healing", "dont heal", "dont heal me", "stop curing", "dont cure", "stop helping me", "dont help me", "stop saving me", "no more healing", "no auto heal", "no auto healing",
+                "stop auto", "turn off auto", "turn off autopickup", "turn off pickup", "turn off healing", "disable pickup", "disable healing", "pause pickup", "pause healing", "stop reviving", "dont revive me", "dont save me", "leave my health alone");
+        cue(Intent.RESUME, 3.8, "resume", "start picking up", "start collecting", "start grabbing", "pick up again", "collect again", "grab again", "pick things up again", "go back to picking up", "you can pick up", "you can collect", "you can heal me", "you can help me",
+                "start healing", "heal me again", "heal me automatically", "heal me when i need it", "help me again", "auto pickup", "auto heal", "auto healing", "turn on auto", "turn on autopickup", "turn on pickup", "turn on healing", "enable pickup", "enable healing",
+                "pick up for me again", "pick up drop again", "pick up the drop again", "pick up my drop again", "pick up loot again", "collect drop again", "start picking up drop", "start picking things up", "keep picking up for me again", "pick up my drop again", "go ahead and pick up", "go back to normal", "back to normal", "carry on");
         cue(Intent.SILENCE, 2.5, "only emergencies", "only when it matters", "only important", "only urgent", "only danger", "talk less", "less often", "less talking", "not so often", "fewer");
-        cue(Intent.NEVER, 2.7, "turn off", "switch off", "disable", "never come back", "dont come back", "dont ever come back", "stop appearing", "never again", "go off", "stop coming", "dont come", "dont appear",
+        cue(Intent.NEVER, 2.7, "switch off", "turn off", "never come back", "dont come back", "dont ever come back", "stop appearing", "never again", "go off", "stop coming", "dont come", "dont appear", "disable yourself",
                 "dont show up", "never show up", "i dont want you", "get out of my game", "leave forever", "go away forever", "forever", "for good", "permanently", "uninstall", "delete yourself", "be gone");
         cue(Intent.STAY, 2.6, "stay", "stay here", "stay a while", "stay with me", "dont go", "dont leave", "dont leave me", "dont go away", "hang around", "stick around", "follow me", "linger", "not yet", "wait", "hold on", "come with me", "stay close", "stay nearby", "be around", "keep me company for a bit", "dont disappear", "dont vanish", "dont hide");
         cue(Intent.CHATTY, 2.2, "talk more", "come more", "more often", "chat with me", "keep me company", "chatty", "i like you", "i like talking", "visit more", "come around more", "talk to me more", "company",
@@ -232,7 +244,27 @@ public final class WispTalk {
             best = e.getKey();
         }
         if (top < 1.0) return new Parse(Intent.UNKNOWN, "", top, nearly(t));
-        return new Parse(best, best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : best == Intent.CHAT ? chat : "", top, null);
+        String slot = best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : best == Intent.CHAT ? chat : "";
+        if (best == Intent.PAUSE || best == Intent.RESUME) slot = habit(t);
+        return new Parse(best, slot, top, null);
+    }
+
+    private static final String[] PICK_WORDS = {"pick", "picking", "collect", "collecting", "grab", "grabbing", "gather", "gathering", "drop", "loot", "fetch", "fetching", "bring", "bringing", "pickup", "autopickup", "item", "things", "stuff"};
+    private static final String[] AID_WORDS = {"heal", "healing", "cure", "curing", "aid", "help", "helping", "regen", "regeneration", "save", "saving", "revive", "reviving", "health", "autoheal"};
+
+    /** Which habit a "stop..." or "start..." sentence is about: "pickup", "aid", or "all" (neither is named). Picking up wins over helping when both are in it ("help me pick up"). */
+    private static String habit(List<String> t) {
+        boolean pick = false, aid = false;
+        for (String w : t) {
+            for (String x : PICK_WORDS) pick |= w.equals(x);
+            for (String x : AID_WORDS) aid |= w.equals(x);
+        }
+        return pick ? "pickup" : aid ? "aid" : "all";
+    }
+
+    /** Does the sentence contain this phrase (typos allowed)? For the checks WispMind makes beyond the main parse. */
+    static boolean contains(List<String> t, String phrase) {
+        return has(t, tokens(phrase).toArray(new String[0]));
     }
 
     private static String slot(List<String> t, Map<String, String> table) {

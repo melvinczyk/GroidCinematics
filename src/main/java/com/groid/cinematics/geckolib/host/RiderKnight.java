@@ -76,17 +76,17 @@ public class RiderKnight extends RiderBoss {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return kept(2000, 24, 22, 0.27).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 14);
+        return kept(850, 24, 12, 0.27).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 6);
     }
 
     @Override
     protected float shroud() {
-        return 0.4F;
+        return 0.5F;
     }
 
     @Override
     protected float poiseMax() {
-        return 260F;
+        return 190F;
     }
 
     @Override
@@ -101,7 +101,7 @@ public class RiderKnight extends RiderBoss {
 
     @Override
     protected float interruptAt() {
-        return 160F;
+        return 100F;
     }
 
     @Override

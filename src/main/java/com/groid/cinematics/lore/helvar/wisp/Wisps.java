@@ -83,7 +83,8 @@ public final class Wisps {
         WARM(false, true, 600, false), HOT(true, true, 300, false), CAMP(true, true, 120, false), HOUNDS(true, true, 90, true), DEATH(true, true, 5, false),
         STANDARD(false, true, 600, false), BINDER(false, true, 600, false), CLERK(false, true, 600, false), DRUMMER(false, true, 600, false), BEAST(false, true, 600, false),
         SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true),
-        BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true);
+        BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true),
+        GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -105,6 +106,9 @@ public final class Wisps {
     private static final String GRAVE = "GroidWispGrave";
     private static final Map<UUID, Long> GUIDE = new HashMap<>();          // player -> when to point at their grave
 
+    /** For the odd line that has no entity to ask for randomness. */
+    static final RandomSource RNG = RandomSource.create();
+
     private Wisps() {}
 
     // ---------------------------------------------------------------- lines (short; it is a bubble)
@@ -117,11 +121,15 @@ public final class Wisps {
             case MUSTER -> new String[]{
                     "Drums, to the %s. Someone is throwing a war.",
                     "Horns to the %s. His host is up and walking.",
-                    "His host musters %s of here. Pack a lunch. And swords."};
+                    "His host musters %s of here. Pack a lunch. And swords.",
+                    "Boots on the road, %s of here. A lot of them. Wear something thick.",
+                    "Hear that? That's a war, %s of you. Coming this way."};
             case HOST -> new String[]{
                     "Company! Find the one with the big banner.",
                     "Shields in front, archers behind. Classic. Go for the banner.",
-                    "That's a lot of dead guys. Ignore the front rank and find the Standard."};
+                    "That's a lot of dead guys. Ignore the front rank and find the Standard.",
+                    "That's a column. Don't fight the whole thing: cut the head off. The banner.",
+                    "They march in step. Break the step. Break the Standard."};
             case STANDARD -> new String[]{
                     "There! The Standard-Bearer. Drop him and the host loses heart.",
                     "Banner-boy's right there. I've marked him. You're welcome."};
@@ -140,10 +148,14 @@ public final class Wisps {
             case RIDER -> new String[]{
                     "Something's riding for you. The ground just went cold.",
                     "A Soul Rider. Fell the horse, then mind the knight.",
-                    "It hunts you and only you. I'll try to look supportive."};
+                    "It hunts you and only you. I'll try to look supportive.",
+                    "Hoofbeats. Far off. Heading for you and nobody else. Keep moving.",
+                    "It's got your scent. It will find you, wherever you go. So be ready when it does."};
             case RIDERNEAR -> new String[]{
                     "It's close! Keep moving, and mind the lances.",
-                    "The rider's near. Eyes up!"};
+                    "The rider's near. Eyes up!",
+                    "Hear the hooves? Closer. Pick your ground.",
+                    "Any second now. Find open ground and keep moving."};
             case ENVOY -> new String[]{
                     "Something's climbing out of the ground. Move!",
                     "An envoy! Cut its echoes down and its ward breaks.",
@@ -168,13 +180,18 @@ public final class Wisps {
                     "Ouch. Your stuff is %s. I kept an eye on it."};
             case SPARK -> new String[]{
                     "Hold still. Have a spark. Don't tell anyone I can do that.",
-                    "You look terrible. Here, a spark."};
+                    "You look terrible. Here, a spark.",
+                    "Whoa, whoa. Take this. Then be careful.",
+                    "You're nearly out. Have a bit of me."};
             case BRAND -> new String[]{"A BRAND! Stagger it, hit it from the side, before it bursts!", "It marked you! Break its guard, quick!"};
             case WELL -> new String[]{"The ground's pulling! Get out of the ring, or jump when it bursts!", "A well! Run OUT, don't fight it!"};
             case ABSORB -> new String[]{"Your golden hearts are gone. It burns them off. Don't lean on them, it won't let you.", "No absorption near him. It all goes. Fight with what you've got."};
             case RIDERDOWN -> new String[]{"The horse is down! The knight's up, and he's worse on foot. Watch his feet.", "He's off the horse. Now he's angry. Stay out of the ring."};
-            case AIR -> new String[]{"AIR! Up, now!", "You're drowning! Surface!"};
-            case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!"};
+            case AIR -> new String[]{"AIR! Up, now!", "You're drowning! Surface!", "Bubbles! You're out of bubbles!", "Up! UP! You need air!"};
+            case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!", "Hsss! Hsss! Move!", "Creeper! Don't turn around, run!"};
+            case GRAVETIME -> new String[]{"Your things are about to vanish. They're %s. Run.", "A minute left on your stuff. It's %s. Go!", "Clock's ticking on your gear: %s. Hurry."};
+            case WARDEN -> new String[]{"WARDEN. Don't move. Sneak. Don't make a sound.", "Something huge is listening. Sneak, and back away slowly.", "It's a Warden! Quiet! Sneak! Go around!"};
+            case GHAST -> new String[]{"A ghast has seen you! Get behind something!", "Fireball incoming! Hit it back or hide!", "Ghast! Cover! Now!"};
         };
     }
 
@@ -208,9 +225,26 @@ public final class Wisps {
             "I'd wave, but I'd need an arm. And a wave.",
             "They say you should never whistle in the dark. I hum. Different thing.",
             "I once glowed so bright a zombie said 'ow'. A career highlight.",
-            "Try not to die. It's a lot of paperwork, and I'd miss you."};
+            "Try not to die. It's a lot of paperwork, and I'd miss you.",
+            "I'd offer you a hand but I'd need one. Offering moral support instead.",
+            "Do torches ever get lonely? Asking for a friend. Who is a torch.",
+            "Sometimes I count your footsteps. We're at... a lot.",
+            "If you hear humming, that's me. If you hear groaning, that's not.",
+            "I keep telling myself I'm brave. Out loud. In a whisper.",
+            "Okay, hypothetically: what if a zombie just wanted a hug?",
+            "You know, you smell like adventure. Which is mostly dirt.",
+            "I'm not saying I'm your guardian light. I'm saying I'm a light, and I'm near you.",
+            "Did you know you can't hear me sigh? It's very freeing.",
+            "Is it just me, or are the cows judging us?",
+            "I looked at the moon for an hour once. It looked back. Awkward.",
+            "A good friend is one who lights your way. A great one lights the zombies up too.",
+            "Shall we go somewhere? Anywhere. I'm not picky. I'm a light.",
+            "If I had a coin for every time you walked into lava, I'd still have no pockets.",
+            "Hey. Hydrate. And eat. And maybe look behind you.",
+            "Funny how the quiet ones are always the loudest when they blow up.",
+            "I wish I could taste cake. Just once. For science."};
 
-    private static final String[] BYE = {"I'll be around.", "Say 'wisp' if you need me.", "Stay unwritten.", "Don't get entered without me."};
+    private static final String[] BYE = {"I'll be around.", "Say 'wisp' if you need me.", "Stay unwritten.", "Don't get entered without me.", "Bye for now.", "Shout if it gets bad.", "Back to the quiet."};
 
     /** A remark for a quiet moment: about where they are and what they are doing if there is something worth saying, else a quip. */
     public static String idle(RandomSource r, Player p) {
@@ -218,7 +252,7 @@ public final class Wisps {
         return o != null ? o : IDLE[r.nextInt(IDLE.length)];
     }
 
-    private static String pick(RandomSource r, String... lines) {
+    static String pick(RandomSource r, String... lines) {
         return lines[r.nextInt(lines.length)];
     }
 
@@ -385,7 +419,7 @@ public final class Wisps {
         boolean was = mood(p) == Mood.QUIET;
         setMood(p, Mood.QUIET);
         setAway(p, Long.MAX_VALUE);
-        w.dismiss(was ? "Alright." : "Understood. I'll only come for real trouble. Click me then and I'll stay.");
+        w.dismiss(was ? pick(w.getRandom(), "Alright.", "Mm. Okay.", "Going.") : "Understood. I'll only come for real trouble. Click me then and I'll stay.");
     }
 
     // ---------------------------------------------------------------- comings
@@ -408,7 +442,7 @@ public final class Wisps {
         Wisp w = existing(level, p);
         if (w == null) {
             if (!kind.summons && (mood != Mood.FOND || away)) return false;
-            w = create(level, p, mood == Mood.QUIET);
+            w = create(level, p, mood == Mood.QUIET, kind.urgent);
             if (w == null) return false;
         }
         back(p);                                                            // it had to come: it is no longer keeping away
@@ -446,7 +480,7 @@ public final class Wisps {
             engage(w, p, true);
             return true;
         }
-        w = create(level, p, false);
+        w = create(level, p, false, true);
         if (w == null) return false;
         if (!p.getPersistentData().getBoolean(MET)) meet(w, p);
         else w.tell(was == Mood.FOND ? "There you are! Hello." : "Hello again.", false);
@@ -459,9 +493,15 @@ public final class Wisps {
         back(p);
         Wisp w = existing(level, p);
         if (w != null) return w;
-        w = create(level, p, false);
+        w = create(level, p, false, true);
         if (w != null) meet(w, p);
         return w;
+    }
+
+    /** A wisp in a blink, for a player it is helping or who called it (a reflex, a return): no ceremony. */
+    static Wisp summonQuick(ServerLevel level, ServerPlayer p) {
+        Wisp w = existing(level, p);
+        return w != null ? w : create(level, p, false, true);
     }
 
     static Wisp existing(ServerLevel level, ServerPlayer p) {
@@ -497,8 +537,14 @@ public final class Wisps {
 
     /** {@code brief}: it only says its one thing and goes (a player who sent it away). */
     private static Wisp create(ServerLevel level, ServerPlayer p, boolean brief) {
+        return create(level, p, brief, false);
+    }
+
+    /** {@code rush}: it is called, so it comes in a blink (a visit it makes on its own gathers slowly, as a light would). */
+    private static Wisp create(ServerLevel level, ServerPlayer p, boolean brief, boolean rush) {
         Wisp w = HostEntities.WISP.get().create(level);
         if (w == null) return null;
+        if (rush) w.rush();
         var at = Wisp.spot(p, 0);
         w.moveTo(at.x, at.y, at.z, p.getYRot(), 0);
         Mood mood = mood(p);
@@ -514,15 +560,21 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 7 || !CineConfig.WISP.get() || !CineConfig.ENABLED.get()) return;
+        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 5 != 2 || !CineConfig.WISP.get() || !CineConfig.ENABLED.get()) return;
         int tc = e.getServer().getTickCount();
-        for (ServerLevel l : e.getServer().getAllLevels()) if (!l.players().isEmpty()) WispBanter.tick(l, l.players());
-        WispGifts.tick(e.getServer());
+        boolean slow = tc % 20 == 7;                                              // the reflexes and returns run four times a second; the rest once
+        if (slow) {
+            for (ServerLevel l : e.getServer().getAllLevels()) if (!l.players().isEmpty()) WispBanter.tick(l, l.players());
+            WispGifts.tick(e.getServer());
+        }
+        WispBrain.returns(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) continue;
             Mood mood = mood(p);
             if (mood == Mood.OFF) continue;
             long now = level.getGameTime();
+            if (CineConfig.WISP_SENSES.get()) WispBrain.reflex(level, p, now);
+            if (!slow) continue;
             Long guide = GUIDE.get(p.getUUID());
             if (guide != null && now >= guide) {
                 GUIDE.remove(p.getUUID());
@@ -532,7 +584,10 @@ public final class Wisps {
             }
             if (tc % 100 == 7) sweep(level, p);
             if (CineConfig.WISP_SENSES.get()) urgentSenses(level, p);
-            if (CineConfig.WISP_SENSES.get()) autonomy(level, p, now);
+            if (CineConfig.WISP_SENSES.get()) {
+                WispBrain.chores(level, p, now);
+                WispBrain.graveClock(level, p);
+            }
             if (tc % 40 == 7) {
                 scout(level, p);
                 vitals(level, p);
@@ -544,72 +599,18 @@ public final class Wisps {
         }
     }
 
-    private static final Map<UUID, Long> COLLECT = new HashMap<>();                    // player -> when to sweep up after a kill
-
-    /**
-     * What it does on its own, but only while it is out and not away (away, it sleeps until something wakes it: a warning, a heal they need, a call). It still
-     * does as it is told ("wisp, ..."); this is what it does without being asked, each on the favour's own rest: helps when they burn or fall far, cleans poison
-     * and wither, patches them up when hurt, gives them breath when they drown, lends its eyes in the dark, marks what has picked them out, and sweeps up the
-     * drops after a kill.
-     */
-    private static void autonomy(ServerLevel level, ServerPlayer p, long now) {
-        Mood mood = mood(p);
-        if (mood == Mood.QUIET || p.isCreative() || away(p, now) || SceneManager.watching(p)) return;
-        Wisp w = existing(level, p);
-        if (w == null || w.busy() || w.brief() || w.leaving() || w.tickCount < Wisp.RISE + 10) return;
-        boolean burning = (p.isOnFire() || p.isInLava()) && !p.hasEffect(MobEffects.FIRE_RESISTANCE);
-        boolean falling = !p.onGround() && p.fallDistance > 12 && !p.isFallFlying() && !p.isInWater() && !p.getAbilities().flying && !p.hasEffect(MobEffects.SLOW_FALLING);
-        if (burning || falling) {
-            WispGifts.autoAid(level, p, w);
-            return;
-        }
-        // poisoned or withering: it cleans them
-        if ((p.hasEffect(MobEffects.POISON) || p.hasEffect(MobEffects.WITHER)) && WispGifts.ready(p, WispGifts.Gift.CURE, now)) {
-            WispGifts.give(level, p, w, WispGifts.Gift.CURE);
-            return;
-        }
-        boolean hostile = !level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p).isEmpty();
-        // hurt: a patch-up (not mid-fight, when the spark does it)
-        if (p.getHealth() < p.getMaxHealth() * 0.4F && !p.hasEffect(MobEffects.REGENERATION) && WispGifts.ready(p, WispGifts.Gift.MEND, now)) {
-            WispGifts.give(level, p, w, WispGifts.Gift.MEND);
-            return;
-        }
-        if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 120 && !p.canBreatheUnderwater() && WispGifts.ready(p, WispGifts.Gift.BREATHE, now)) {
-            WispGifts.give(level, p, w, WispGifts.Gift.BREATHE);
-            return;
-        }
-        // deep in the dark with no light of their own: it lends them its eyes
-        if (!level.canSeeSky(p.blockPosition()) && level.getMaxLocalRawBrightness(p.blockPosition()) < 3 && !p.hasEffect(MobEffects.NIGHT_VISION) && !p.isUnderWater() && WispGifts.ready(p, WispGifts.Gift.LANTERN, now)) {
-            WispGifts.give(level, p, w, WispGifts.Gift.LANTERN);
-            return;
-        }
-        // something hostile has picked them out: it marks the nearest, so they see it through the dark and walls
-        if (hostile && now >= p.getPersistentData().getLong(MARKED)) {
-            Mob near = null;
-            for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p))
-                if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
-            if (near != null) {
-                near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
-                if (now >= p.getPersistentData().getLong(MARKED_SAID)) {
-                    p.getPersistentData().putLong(MARKED_SAID, now + 20 * 90);
-                    w.tell(pick(level.random, "Heads up. I've marked it.", "Something's onto you. Glowing now, so you can see it.", "Incoming. Marked."), false);
-                }
-                p.getPersistentData().putLong(MARKED, now + 20 * 12);
-                return;
-            }
-        }
-        Long at = COLLECT.get(p.getUUID());
-        if (at != null && now >= at) {
-            COLLECT.remove(p.getUUID());
-            if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty()).isEmpty())
-                w.gather(s -> !s.isEmpty(), 20 * 15, 12, true);
-        }
-    }
-
     /** Things that are happening this second: a creeper hissing behind them, no air. */
     private static void urgentSenses(ServerLevel level, ServerPlayer p) {
         if (p.isCreative()) return;
         if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 60 && !p.canBreatheUnderwater()) warn(p, Kind.AIR);
+        if (!level.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, p.getBoundingBox().inflate(22), wd -> wd.isAlive() && wd.getTarget() != null).isEmpty()) {
+            warn(p, Kind.WARDEN);
+            return;
+        }
+        for (net.minecraft.world.entity.monster.Ghast g : level.getEntitiesOfClass(net.minecraft.world.entity.monster.Ghast.class, p.getBoundingBox().inflate(48), g -> g.isAlive() && g.getTarget() == p && g.distanceToSqr(p) > 100)) {
+            warn(p, Kind.GHAST);
+            return;
+        }
         for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(7), c -> c.isAlive() && c.getSwelling(1F) > 0.05F)) {
             Vec3 to = c.position().subtract(p.position()).normalize();
             if (p.getLookAngle().dot(to) < 0.3) {
@@ -690,7 +691,7 @@ public final class Wisps {
             long[] st = STREAK.computeIfAbsent(k.getUUID(), u -> new long[2]);
             st[0] = now - st[1] > 20 * 25 ? 1 : st[0] + 1;
             st[1] = now;
-            if (existing(k.serverLevel(), k) != null && !away(k, now)) COLLECT.put(k.getUUID(), now + 30);
+            WispBrain.killed(k, now);
             if (st[0] == 6) remark(k, 0.4, 90, "Six! You're on a roll. Please don't make it seven by tripping.", "That's a lot of dead things. In a row. I'm impressed. And a little worried.", "Busy day for the undead. I mean, short.");
         }
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -759,6 +760,20 @@ public final class Wisps {
             remark(p, 0.3, 120, "Ooh, an achievement. Don't let it go to your head.", "Look at you, getting things done.", "Fancy. I'm proud. I think. It's the warm feeling.");
     }
 
+    /** Its wisp was killed (the void, a command): it is back after a rest. */
+    static void fell(Wisp w, UUID owner) {
+        if (w.level() instanceof ServerLevel l) WispBrain.fell(l, owner);
+    }
+
+    /** Through a portal: the wisp that was with them follows. */
+    @SubscribeEvent
+    public static void crossed(PlayerEvent.PlayerChangedDimensionEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !CineConfig.WISP.get()) return;
+        UUID id = LIVE.get(p.getUUID());
+        ServerLevel from = p.getServer().getLevel(e.getFrom());
+        if (id != null && from != null && from.getEntity(id) instanceof Wisp w && w.isAlive() && !w.leaving() && !w.brief()) WispBrain.crossed(p.serverLevel(), p.getUUID());
+    }
+
     @SubscribeEvent
     public static void respawned(PlayerEvent.PlayerRespawnEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && p.getPersistentData().contains(GRAVE)) GUIDE.put(p.getUUID(), p.serverLevel().getGameTime() + 100);
@@ -768,7 +783,7 @@ public final class Wisps {
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent e) {
         LIVE.remove(e.getEntity().getUUID());
         STREAK.remove(e.getEntity().getUUID());
-        COLLECT.remove(e.getEntity().getUUID());
+        WispBrain.forget(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer p) WispGifts.sweep(p);
     }
 
@@ -889,6 +904,10 @@ public final class Wisps {
         String msg = e.getRawText();
         Wisp w = existing(level, p);
         boolean named = WispTalk.named(msg);
+        if (!named && w != null && w.inside()) {                            // inside them, it hears "stop" without its name
+            if (WispTalk.parse(msg).intent() == WispTalk.Intent.STOP) p.getServer().execute(() -> WispMind.hear(p, msg, false));
+            return;
+        }
         if (!named && w != null && !w.listening()) {                        // not to it, but it is out and has ears
             p.getServer().execute(() -> WispMind.overhear(p, msg));
             return;

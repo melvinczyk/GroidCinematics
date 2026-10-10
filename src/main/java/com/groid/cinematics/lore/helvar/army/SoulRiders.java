@@ -159,7 +159,7 @@ public final class SoulRiders {
     private static boolean hunted(MinecraftServer server, Mob rider) {
         try {
             ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(rider.getPersistentData().getString(TARGET)));
-            return p != null && p.isAlive() && !p.isSpectator() && (p.level().dimension() == Level.OVERWORLD || p.level().dimension() == Level.NETHER);
+            return p != null && p.isAlive() && !p.isSpectator();
         } catch (IllegalArgumentException e) {
             return false;
         }
@@ -205,14 +205,17 @@ public final class SoulRiders {
             // they went through a portal: after a few seconds it comes after them, as it was (same health), out of the ground near them
             int gone = data.getInt(ELSEWHERE) + 1;
             data.putInt(ELSEWHERE, gone);
-            if (gone >= 8 && p.level() instanceof ServerLevel pl && (pl.dimension() == Level.OVERWORLD || pl.dimension() == Level.NETHER) && pl.getDifficulty() != Difficulty.PEACEFUL) {
+            if (gone >= 5 && p.level() instanceof ServerLevel pl && pl.getDifficulty() != Difficulty.PEACEFUL) {
                 float frac = r.getHealth() / r.getMaxHealth();
                 String kind = ForgeRegistries.ENTITY_TYPES.getKey(r.getType()).toString();
-                rl.sendParticles(ParticleTypes.SOUL, r.getX(), r.getY() + 2, r.getZ(), 40, 0.8, 1.5, 0.8, 0.05);
-                r.discard();
-                Mob m = spawnMob(pl, p, kind, 30, 44, true);
-                if (m != null) m.setHealth(Math.max(1F, m.getMaxHealth() * frac));
-                data.putInt(ELSEWHERE, 0);
+                Mob m = spawnMob(pl, p, kind, 60, 90, true, 40, true);
+                if (m == null) m = spawnMob(pl, p, kind, 20, 50, true, 40, true);
+                if (m != null) {                                                // else it tries again next second: it does not give up on you
+                    rl.sendParticles(ParticleTypes.SOUL, r.getX(), r.getY() + 2, r.getZ(), 40, 0.8, 1.5, 0.8, 0.05);
+                    r.discard();
+                    m.setHealth(Math.max(1F, m.getMaxHealth() * frac));
+                    data.putInt(ELSEWHERE, 0);
+                }
             }
             return;
         }
@@ -238,9 +241,9 @@ public final class SoulRiders {
         }
     }
 
-    /** Sends a mounted Soul Rider for {@code p}, riding in from afar. False if no ground could be found. */
+    /** Sends a mounted Soul Rider for {@code p}: it rises hundreds of blocks away and rides the soul road to them. Closer only if no ground that far would do. False if none could be found. */
     public static boolean hunt(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 46, 64, true);
+        return spawn(level, p, RIDER, 300, 420, true, 8) || spawn(level, p, RIDER, 120, 200, true, 12) || spawn(level, p, RIDER, 46, 64, true);
     }
 
     /** Testing: the mounted rider rises close enough to see the whole rising. */
@@ -259,15 +262,20 @@ public final class SoulRiders {
     }
 
     private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
-        return spawnMob(level, p, id, near, far, omen) != null;
+        return spawn(level, p, id, near, far, omen, 40);
     }
 
-    private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
+    private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int tries) {
+        return spawnMob(level, p, id, near, far, omen, tries, false) != null;
+    }
+
+    /** {@code follow}: it is crossing after a player into a dimension (any dimension: once it has your scent, it does not matter where you go). */
+    private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int maxTries, boolean follow) {
         var key = new ResourceLocation(id);
-        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return null;          // his reach: the Overworld and the Nether, no further
+        if (!follow && level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return null;          // it is only sent in the Overworld and the Nether
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return null;
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(key);
-        for (int tries = 0; tries < 40; tries++) {
+        for (int tries = 0; tries < maxTries; tries++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = near + level.random.nextDouble() * (far - near);
             int x = (int) Math.floor(p.getX() + Math.cos(a) * r), z = (int) Math.floor(p.getZ() + Math.sin(a) * r);
             BlockPos at = floor(level, p, x, z);
@@ -282,13 +290,25 @@ public final class SoulRiders {
             level.addFreshEntity(m);
             LIVE.add(m);
             claim(p, m);
+            // far from anyone, its chunk would be let go the moment it was made: hold it, and remember where
+            ChunkPos home = new ChunkPos(at);
+            level.getChunkSource().addRegionTicket(HUNT_TICKET, home, 2, home);
+            p.getPersistentData().putLong(LAST_POS, at.asLong());
+            p.getPersistentData().putString(LAST_DIM, level.dimension().location().toString());
             p.getPersistentData().putInt(HEAT, 0);
             p.getPersistentData().putLong(NEXT, level.getGameTime() + 20L * 60 * CineConfig.RIDER_COOLDOWN.get());
             if (omen) {
                 // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
                 RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
                 com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDER);
-                p.displayClientMessage(Component.literal("Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
+                boolean afar = m.distanceTo(p) > 150;
+                p.displayClientMessage(Component.literal(afar ? "Something far off has caught your scent. It is coming." : "Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
+                if (afar) {
+                    // the dread arrives long before the rider does: a toll from nowhere, and the sky holds its breath
+                    level.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.55F, 0.45F);
+                    level.playSound(null, p.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.5F);
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 60, 0, true, false));
+                }
             }
             return m;
         }
