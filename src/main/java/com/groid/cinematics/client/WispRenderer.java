@@ -61,7 +61,21 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
     @Override
     public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
+        Vec3 d = w.orbitShift(partial);
+        if (d == null) {
+            super.render(w, yaw, partial, ps, buffers, light);
+            return;
+        }
+        ps.pushPose();
+        ps.translate(d.x, d.y, d.z);
         super.render(w, yaw, partial, ps, buffers, light);
+        ps.popPose();
+    }
+
+    /** In orbit it is drawn beside its player wherever the server last had it, so it is never culled for being a few ticks behind. */
+    @Override
+    public boolean shouldRender(Wisp w, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+        return w.orbitShift(0F) != null || super.shouldRender(w, frustum, x, y, z);
     }
 
     /** After the world's particles: every wisp's speech bubble, over everything that is in the world. */
@@ -77,7 +91,9 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             float partial = e.getPartialTick();
             PoseStack ps = e.getPoseStack();
             ps.pushPose();
-            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z);
+            Vec3 d = w.orbitShift(partial);
+            if (d == null) d = Vec3.ZERO;
+            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x + d.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y + d.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z + d.z);
             any |= bubble(mc, w, partial, ps, buffers);
             ps.popPose();
         }
@@ -166,11 +182,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
             tail.yRot = age * 0.18F;
             tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
-            // talking: the little mouth opens and shuts, never quite in time with itself
-            mouth.visible = !w.said().isEmpty();
-            float open = 0.5F + 0.5F * (float) Math.sin(age * 0.85F + Math.sin(age * 0.31F) * 1.6F);
-            mouth.yScale = 0.35F + 0.9F * open;
-            mouth.xScale = 1.15F - 0.3F * open;
+            // talking: the mouth shows and vanishes, never quite in time with itself
+            mouth.visible = !w.said().isEmpty() && Math.sin(age * 0.85F + Math.sin(age * 0.31F) * 1.6F) > -0.15;
         }
 
         @Override

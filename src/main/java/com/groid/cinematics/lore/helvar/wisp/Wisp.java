@@ -21,6 +21,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
@@ -45,6 +46,8 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> INSIDE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> LISTEN = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** Who it is held in orbit around (empty while it is off on a task or still gathering): the client draws it at that player's side, exactly, however they move. */
+    private static final EntityDataAccessor<java.util.Optional<UUID>> ORBIT = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
@@ -101,6 +104,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
         entityData.define(RUSH, false);
+        entityData.define(ORBIT, java.util.Optional.empty());
     }
 
     /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
@@ -278,8 +282,31 @@ public final class Wisp extends PathfinderMob {
 
     /** Where it hovers for {@code p}: ahead and to the right, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
-        Vec3 right = Vec3.directionFromRotation(0, p.getYRot() + 90), ahead = Vec3.directionFromRotation(0, p.getYRot());
-        return p.position().add(right.scale(1.6)).add(ahead.scale(2.8)).add(0, p.getEyeHeight() - 0.6 + bob, 0);
+        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob);
+    }
+
+    /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the right, ahead, a little below their eyes. */
+    public static Vec3 spotAt(Vec3 pos, float yRot, float eye, double bob) {
+        Vec3 right = Vec3.directionFromRotation(0, yRot + 90), ahead = Vec3.directionFromRotation(0, yRot);
+        return pos.add(right.scale(1.6)).add(ahead.scale(2.8)).add(0, eye - 0.6 + bob, 0);
+    }
+
+    private static double bobAt(double t) {
+        return Math.sin(t * 0.09) * 0.05 + Math.sin(t * 0.23) * 0.015;
+    }
+
+    /**
+     * Client: how far the drawn wisp must move from where the server last put it to sit exactly where it belongs at its player's side this frame
+     * (the server's position is a few ticks behind a player who walks backwards or turns, and the wisp would swing about). Null if it is not in orbit.
+     */
+    public net.minecraft.world.phys.Vec3 orbitShift(float partial) {
+        if (!level().isClientSide) return null;
+        var o = entityData.get(ORBIT);
+        if (o.isEmpty()) return null;
+        Player p = level().getPlayerByUUID(o.get());
+        if (p == null) return null;
+        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial));
+        return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
     }
 
     // ---------------------------------------------------------------- the bubble (client reads these)
@@ -372,6 +399,7 @@ public final class Wisp extends PathfinderMob {
         }
         if (p == null) return;
         if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);
+        else if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
         talk(p);
     }
 
@@ -551,7 +579,7 @@ public final class Wisp extends PathfinderMob {
     }
 
     private void follow(ServerLevel sl, Player p) {
-        Vec3 goal = spot(p, Math.sin(tickCount * 0.09) * 0.05 + Math.sin(tickCount * 0.23) * 0.015);
+        Vec3 goal = spot(p, bobAt(tickCount));
         if (tickCount <= pop()) {
             // the light gathers where it will stand; it keeps to its player's side while they move
             setPos(position().add(goal.subtract(position()).scale(0.4)));
@@ -564,17 +592,10 @@ public final class Wisp extends PathfinderMob {
             faceOwner(p);
             return;
         }
-        if (p.isShiftKeyDown() && distanceToSqr(p) < 4.2 * 4.2) {
-            // sneaking holds it still, so it is easy to click (a sneak-click sends it away); it only moves again if they sneak off out of reach
-            setDeltaMovement(Vec3.ZERO);
-            faceOwner(p);
-            return;
-        }
-        Vec3 here = position();
-        if (here.distanceToSqr(goal) > 28 * 28) here = goal;
-        Vec3 next = here.add(goal.subtract(here).scale(0.18));
-        setDeltaMovement(next.subtract(position()));
-        setPos(next);
+        // held in orbit: it keeps its place at their side however they move (it does not trail behind and get lost)
+        setDeltaMovement(Vec3.ZERO);
+        setPos(goal);
+        if (!p.getUUID().equals(entityData.get(ORBIT).orElse(null))) entityData.set(ORBIT, java.util.Optional.of(p.getUUID()));
         faceOwner(p);
     }
 
