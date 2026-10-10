@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -54,7 +54,8 @@ public final class WispTalk {
                 {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
                 {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
                 {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"},
-                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"}};
+                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"},
+                {"wyd", "what are you doing"}, {"whatcha", "what are you"}, {"watcha", "what are you"}, {"whatchu", "what are you"}, {"whatsup", "whats up"}, {"whatup", "whats up"}, {"hbu", "how about you"}, {"wbu", "how about you"}, {"hru", "how are you"}, {"howru", "how are you"}, {"wru", "where are you"}};
         for (String[] p : pairs) SLANG.put(p[0], p[1]);
         NEG_FLIP.put(Intent.GO_AWAY, Intent.STAY);
         NEG_FLIP.put(Intent.GOODBYE, Intent.STAY);
@@ -67,6 +68,27 @@ public final class WispTalk {
         NEG_FLIP.put(Intent.WAYPOINT_SET, Intent.NO);
         NEG_FLIP.put(Intent.THANKS, Intent.INSULT);
         NEG_FLIP.put(Intent.YES, Intent.NO);
+    }
+
+    /** "what's around me", "look around", "anything nearby": a survey of everything near, not a hunt for one kind of mob. */
+    private static final java.util.regex.Pattern AROUND_RX = java.util.regex.Pattern.compile(
+            "(?:(?:what|whats|what is|what are|what all|what else) (?:is |are )?(?:around|nearby|near|close|out there|in there|here|going on around|lurking around|up around)(?: me| us| here| now)?"
+                    + "|(?:look|scan|check|survey|have a look|take a look|see|peek) (?:around|nearby|out)(?: me| us| here| for me)?"
+                    + "|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?"
+                    + "|(?:what do you|what can you|do you) (?:see|sense|feel|notice|detect)(?: around| nearby| near)?(?: me| us| here)?(?: right now)?"
+                    + "|(?:whats|what is) (?:going on|happening|up) (?:around|near|nearby)(?: me| us| here)?"
+                    + "|(?:whats|what is) (?:in|on) (?:my|the) (?:area|surroundings|vicinity)|my surroundings|(?:describe|tell me about) (?:my|the) (?:area|surroundings))(?: (?:please|now|right now|for me))?");
+
+    private record Rx(Intent intent, double weight, java.util.regex.Pattern pattern) {}
+
+    /** Regex cues ({@code R|INTENT|weight|regex} in the lexicon): matched against the sentence after slang is put right, for shapes a word list cannot say ("what(s| is) (up|good)"). */
+    static final List<Rx> REGEXES = new ArrayList<>();
+
+    static void rx(Intent i, double w, String regex) {
+        try {
+            REGEXES.add(new Rx(i, Math.min(w, 1.2), java.util.regex.Pattern.compile("(?<![a-z0-9])(?:" + regex + ")(?![a-z0-9])")));
+        } catch (java.util.regex.PatternSyntaxException ignored) {
+        }
     }
 
     static final List<Cue> CUES = new ArrayList<>();
@@ -366,6 +388,16 @@ public final class WispTalk {
         return false;
     }
 
+    /** For a conversation already going: a near miss of its name ("wip", "wis", "wispy") as the first or last word of a short message is its name. */
+    public static boolean looseNamed(String text) {
+        List<String> w = new ArrayList<>();
+        for (String x : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (!x.isEmpty()) w.add(x);
+        if (w.isEmpty() || w.size() > 8) return false;
+        for (String x : new String[]{w.get(0), w.get(w.size() - 1)})
+            if (java.util.Set.of("wip", "wis", "wips", "wispy", "wispie", "wispi", "wsp", "wisper", "wispo", "wisps").contains(x)) return true;
+        return false;
+    }
+
     /** Was the Wisp named at all (even as a thing talked about)? */
     public static boolean named(String text) {
         for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisps") || isName(w)) return true;
@@ -400,6 +432,9 @@ public final class WispTalk {
             score.merge(c.intent, c.weight, Math::max);
             hits.merge(c.intent, 1, Integer::sum);
         }
+        String flat = String.join(" ", m);
+        if (AROUND_RX.matcher(flat).matches()) return new Parse(Intent.AROUND, "", 2.8, null);
+        for (Rx r : REGEXES) if (r.pattern.matcher(flat).find()) score.merge(r.intent, r.weight, Math::max);
         for (var e : hits.entrySet()) if (e.getValue() > 1) score.merge(e.getKey(), Math.min(0.6, 0.25 * (e.getValue() - 1)), Double::sum);      // several cues agreeing counts for something, but not for everything
 
         String struct = slot(t, STRUCTURES), topic = slot(t, TOPICS), gift = slot(t, GIFTS), tally = slot(t, TALLIES);

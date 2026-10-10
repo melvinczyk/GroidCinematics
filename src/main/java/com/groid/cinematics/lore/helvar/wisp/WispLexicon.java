@@ -30,6 +30,7 @@ final class WispLexicon {
                 if (f.length < 4) continue;
                 try {
                     if (f[0].equals("C")) WispTalk.cue(Intent.valueOf(f[1]), Double.parseDouble(f[2]), f[3]);
+                    else if (f[0].equals("R")) WispTalk.rx(Intent.valueOf(f[1]), Double.parseDouble(f[2]), f[3]);
                     else if (f[0].equals("G")) {
                         Map<String, String> table = switch (f[1]) {
                             case "GIFTS" -> WispTalk.GIFTS;
