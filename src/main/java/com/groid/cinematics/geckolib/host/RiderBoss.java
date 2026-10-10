@@ -100,10 +100,6 @@ public abstract class RiderBoss extends KeptMob {
         return 60F;
     }
 
-    protected float drinkDamage() {
-        return 4F;
-    }
-
     protected int drinkTicks() {
         return 60;
     }
@@ -374,7 +370,7 @@ public abstract class RiderBoss extends KeptMob {
         if (tickCount % 22 == 0) SoulFx.stream(l, t, this, 24);
         if (tickCount - lastDrink >= 10) {
             lastDrink = tickCount;
-            t.hurt(damageSources().indirectMagic(this, this), drinkDamage());
+            t.hurt(damageSources().indirectMagic(this, this), Math.max(1F, t.getMaxHealth() * com.groid.cinematics.CineConfig.RIDER_DRAIN.get().floatValue()));
             SoulRiders.debt(t, l.getGameTime());
             heal(Math.max(4F, getMaxHealth() * 0.012F));
             sound(SoundEvents.WARDEN_HEARTBEAT, 1.8F, 0.6F);

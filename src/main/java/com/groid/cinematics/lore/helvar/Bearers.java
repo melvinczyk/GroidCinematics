@@ -103,7 +103,7 @@ public final class Bearers {
         if (amp > 0) boost(m, ARMOR2, Attributes.ARMOR, CineConfig.ENVOY_ARMOR.get(), AttributeModifier.Operation.ADDITION);
         m.setHealth(m.getMaxHealth());
         com.groid.cinematics.lore.helvar.army.SoulBlows.mark(m);
-        m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, amp > 0 ? CineConfig.ENVOY_DRAIN.get().floatValue() : 0.05F);
+        m.getPersistentData().putFloat(com.groid.cinematics.lore.helvar.army.SoulBlows.DRINK, amp > 0 ? CineConfig.ENVOY_DRAIN.get().floatValue() : CineConfig.HOST_DRAIN.get().floatValue());
         m.getPersistentData().putFloat("GroidBrandHp", amp > 0 ? 4F : 2F);
         if (amp > 0) m.getPersistentData().putBoolean("GroidNoEscort", true);       // an envoy raises its echoes in its reckonings (Elite), not on a timer
         BEARERS.add(m);

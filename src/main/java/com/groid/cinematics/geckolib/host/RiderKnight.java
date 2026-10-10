@@ -93,11 +93,6 @@ public class RiderKnight extends RiderBoss {
     }
 
     @Override
-    protected float drinkDamage() {
-        return 5F;
-    }
-
-    @Override
     protected int drinkTicks() {
         return 50;
     }
