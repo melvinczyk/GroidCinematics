@@ -95,8 +95,8 @@ public final class Bearers {
         m.getPersistentData().putBoolean(TAG, true);
         join(m, amp);
         dress(m);
-        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 3.0 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
-        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? 0.5 : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? 1.0 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? 0.1 : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? 0.1 : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, FOLLOW, Attributes.FOLLOW_RANGE, 40, AttributeModifier.Operation.ADDITION);
         boost(m, KB, Attributes.KNOCKBACK_RESISTANCE, amp > 0 ? 0.7 : 0.5, AttributeModifier.Operation.ADDITION);
