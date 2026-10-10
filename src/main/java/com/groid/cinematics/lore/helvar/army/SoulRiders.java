@@ -55,7 +55,7 @@ import java.util.WeakHashMap;
  */
 public final class SoulRiders {
     public static final String RIDER = "groidcinematics:soul_rider", KNIGHT = "groidcinematics:soul_rider_knight";
-    public static final String TAG = "GroidRider", TARGET = "GroidRiderTarget", HEAT = "GroidRiderHeat", NEXT = "GroidRiderNext", ACTIVE = "GroidRiderActive";
+    public static final String TAG = "GroidRider", TARGET = "GroidRiderTarget", HEAT = "GroidRiderHeat", NEXT = "GroidRiderNext", ACTIVE = "GroidRiderActive", HEAT_COOL_AT = "GroidRiderHeatCoolAt";
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
     public static final int DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
     public static final double DEBT_HEARTS = 1.0;                       // hearts (2 health) per drink
@@ -74,7 +74,21 @@ public final class SoulRiders {
     /** The player has hurt his host: {@code amount} of heat (1 for a soldier, a dozen for a Standard). */
     public static void heat(ServerPlayer p, int amount) {
         if (p.isCreative() || p.isSpectator()) return;
-        p.getPersistentData().putInt(HEAT, Math.min(400, p.getPersistentData().getInt(HEAT) + amount));
+        int before = p.getPersistentData().getInt(HEAT), after = Math.min(400, before + amount), need = CineConfig.RIDER_MIN_HEAT.get();
+        p.getPersistentData().putInt(HEAT, after);
+        // the Wisp says so when he starts to notice (half way) and when he has (a rider may come)
+        if (need > 0 && before < need && after >= need) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOT);
+        else if (need > 1 && before < need / 2 && after >= need / 2) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.WARM);
+    }
+
+    /** How warm Helvar's attention on this player is (see {@link CineConfig#RIDER_MIN_HEAT}). */
+    public static int heatOf(Player p) {
+        return p.getPersistentData().getInt(HEAT);
+    }
+
+    /** Ticks before another rider may be sent for this player (0: none to wait for). */
+    public static long waitTicks(ServerPlayer p) {
+        return Math.max(0, p.getPersistentData().getLong(NEXT) - p.getServer().overworld().getGameTime());
     }
 
     @SubscribeEvent
@@ -89,6 +103,7 @@ public final class SoulRiders {
         long now = server.overworld().getGameTime();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             applyDebt(p, now);
+            cool(p, now);
             if (CineConfig.ENABLED.get()) track(server, p);
             if (!CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get() || !(p.level() instanceof ServerLevel level)) continue;
             double chance = CineConfig.RIDER_CHANCE.get();
@@ -113,6 +128,19 @@ public final class SoulRiders {
                 it.remove();
             }
         }
+    }
+
+    /** Helvar's attention wanders: each minute a little heat goes ({@link CineConfig#HEAT_COOL}). */
+    private static void cool(ServerPlayer p, long now) {
+        var data = p.getPersistentData();
+        long next = data.getLong(HEAT_COOL_AT);
+        if (next == 0 || now < next) {
+            if (next == 0) data.putLong(HEAT_COOL_AT, now + 20 * 60);
+            return;
+        }
+        data.putLong(HEAT_COOL_AT, now + 20 * 60);
+        int cool = CineConfig.HEAT_COOL.get(), heat = data.getInt(HEAT);
+        if (cool > 0 && heat > 0) data.putInt(HEAT, Math.max(0, heat - cool));
     }
 
     /** The rider (mounted or on foot) now hunting this player, or null. */
@@ -198,6 +226,7 @@ public final class SoulRiders {
             int out = pl2.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(160), m -> m.isAlive() && me.equals(m.getPersistentData().getString(Hounds.FOR)) && !m.getPersistentData().getBoolean(Hounds.EVENT)).size();
             data.putLong(HOUNDED, pl2.getGameTime() + 20L * 40);
             for (int i = 0; i < 2 && out + i < 3; i++) Hounds.spawn(pl2, p, 38, 54, 20L * CineConfig.RIDER_HOUND_SECONDS.get(), false, true);
+            if (out < 3) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOUNDS);
         }
         // far off, you hear it: a neigh or a toll from its side, every so often
         if (d > 60 && p.level() instanceof ServerLevel pl && pl.getGameTime() - data.getLong(HEARD) > 20 * 14) {
@@ -258,6 +287,7 @@ public final class SoulRiders {
             if (omen) {
                 // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
                 RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDER);
                 p.displayClientMessage(Component.literal("Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
             }
             return m;

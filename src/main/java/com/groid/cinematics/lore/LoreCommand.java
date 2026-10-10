@@ -33,6 +33,27 @@ public final class LoreCommand {
                 HelvarVoice.speak(p.serverLevel(), p.blockPosition(), p, k);
                 return 1;
             })));
+        var wisp = Commands.literal("wisp").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.call(c.getSource().getPlayerOrException()) ? 1 : 0);
+        for (var k : com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.values())       // test: the wisp comes with this warning (cooldowns apply: wait 45 s to repeat one)
+            wisp.then(Commands.literal(k.name().toLowerCase()).executes(c -> {
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(c.getSource().getPlayerOrException(), k, "north-east");
+                return 1;
+            }));
+        root.then(wisp);
+        root.then(Commands.literal("wispbanter").executes(c -> com.groid.cinematics.lore.helvar.wisp.WispBanter.test(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("wispown").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            return com.groid.cinematics.lore.helvar.wisp.Wisps.testOwn(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0;
+        })));
+        root.then(Commands.literal("wispgrave").executes(c -> {
+            com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
+            return 1;
+        }));
+        root.then(Commands.literal("wispread").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.readout(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("heat").then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 400)).executes(c -> {
+            c.getSource().getPlayerOrException().getPersistentData().putInt(com.groid.cinematics.lore.helvar.army.SoulRiders.HEAT, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount"));
+            return 1;
+        })));
         root.then(Commands.literal("ledger").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             CineNetwork.send(p, new CineNetwork.LedgerWrite(EntityType.ZOMBIE.getDescriptionId(), p.getX() + p.getLookAngle().x * 4, p.getY(), p.getZ() + p.getLookAngle().z * 4, CineNetwork.LedgerWrite.KEPT));

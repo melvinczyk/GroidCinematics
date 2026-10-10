@@ -8,6 +8,7 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import com.groid.cinematics.bfb.helvar.client.HelvarDeathScript;
 import com.groid.cinematics.bfb.helvar.client.HelvarFallScript;
 import com.groid.cinematics.bfb.helvar.client.HelvarIntroScript;
+import com.groid.cinematics.bfb.helvar.client.HelvarMusic;
 import com.groid.cinematics.bfb.helvar.client.HelvarRenderer;
 import com.groid.cinematics.bfb.helvar.client.HelvarShots;
 import com.groid.cinematics.bfb.helvar.client.HelvarVillainScript;
@@ -64,7 +65,10 @@ final class BfbClient {
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase != TickEvent.Phase.END) return;
             if (helvarScene() && BossesRiseClientCinematicCamera.isCameraActive()) BossesRiseClientCinematicCamera.stopCinematicCamera();
-            if (CineConfig.on(CineConfig.HELVAR)) HelvarAura.tick();
+            if (CineConfig.on(CineConfig.HELVAR)) {
+                HelvarAura.tick();
+                HelvarMusic.tick();
+            }
         });
         MinecraftForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
             if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || !CineConfig.on(CineConfig.HELVAR)) return;
@@ -75,7 +79,7 @@ final class BfbClient {
             // ours replace them always (his death and fall cue their sound a tick before our scene reaches the client)
             if (s == null || !CineConfig.on(CineConfig.HELVAR)) return;
             var id = s.getLocation();
-            if (id.getNamespace().equals("block_factorys_bosses") && REPLACED.contains(id.getPath())) e.setSound(null);
+            if (id.getNamespace().equals("block_factorys_bosses") && REPLACED.contains(id.getPath()) || HelvarMusic.replaces(id)) e.setSound(null);
         });
     }
 

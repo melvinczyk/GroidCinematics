@@ -28,6 +28,7 @@ other mods' content is found **by registry name** (see "Compat rules").
 | The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `geckolib/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
 | The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `lore/helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groidlore clone ...` |
 | Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
+| The Wisp (friendly helper: warns, marks, shows heat) | `lore/helvar/wisp/*`, `client/WispRenderer` | section 7h |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
@@ -407,6 +408,83 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   title or banner**), and hounds are loosed: up to `12 + 5 per player` (max 36) running at once, 3 new a second, until `fetchingHounds` (80) are slain
   or the dawn (dusk-to-dawn is time-of-day 13000 to 23000), when the rest burn away. A hound left 80 blocks from every player is put back near one.
   Overworld only; peaceful never. Test: `/groidlore fetching start | end | status`, `/groidlore hound`; `-Pautoshot=hound`.
+
+### 7i. The Wisp, and a cooler heat (Oct 2026, `claude/helvar-mechanics-spawn-rate`)
+
+* **Heat.** A Soul Rider now needs **90** heat (`riderMinHeat`, was 20: about 80-90 kills; a Standard-Bearer is 12). Heat **cools** `heatCoolPerMinute` (1) a minute
+  (`SoulRiders#cool`). Existing configs keep their old `riderMinHeat`: edit or delete it.
+* **The Wisp** (`lore/helvar/wisp/Wisp`, `Wisps`, `client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
+  ledger never wrote down, on the player's side. Canon-by-inference (confirm): it is a soul that was never *entered*. Body = the shape of Jaden's Wisp, recoloured blue.
+  It hovers ahead-right of its player, speaks in a **speech bubble** over its head (synced `SAY`; never in chat), is invulnerable and nobody's target.
+  **Summoning** (client particles + `size()`): a soul-ring opens on the ground, two helixes of blue flame wind in, it pops out at tick 34 (overshoot, chime). Leaving shrinks it with a puff.
+* **When it comes** (`Wisps#warn`, per-kind cooldowns, non-critical kinds share a 25 s gap): a host musters (with a compass point) or materializes, a camp is planted, a Soul Rider or envoy
+  rises or a rider is near, your own clone hunts you, heat reaches half and full, hounds (a rider sends them ahead, or the Fetching begins), and after you die (it points to your grave:
+  distance and compass, once you respawn). `Kind.urgent` marks what is worth coming for even to a player who sent it away: host arrived, rider, rider near, envoy, clone, hounds, spark,
+  creeper behind you, no air.
+* **What it does for you:** it **marks** the Standard-Bearer, Binder, Clerk, Drummer and Withered Beast within 34 blocks (Glowing 10 s) with a tip each; a **spark** (Regeneration II, 6 s,
+  once per 6 min) when you are nearly dead with something hunting you; a remark if you hold a Summoner Scroll; a cheer every 25 of his you kill; one idle quip now and then.
+  **Senses** (`wispSenses`; `Wisps#urgentSenses`): a creeper hissing behind you and drowning (< 3 s of air): both urgent, nothing else (ore, spawner, gear and hunger nags were cut: too chatty).
+
+### 7j. The Wisp's moods, visits and voice (Oct 2026, `claude/wisp-helper-mechanics`)
+
+* **Moods** (`Wisps.Mood`, per player, in the player's NBT: `GroidWispMood`, `GroidWispBond`, `GroidWispOff`): *normal* (default), *fond*, *quiet*, *off*.
+  * **Normal:** warns, visits now and then, stays `wispStaySeconds` x 0.4 (40 s). Each visit in which the player clicks it or speaks to it raises their *bond*; the 3rd makes it **fond**.
+  * **Fond:** stays `wispStaySeconds` (100 s), chats (2-3 idle remarks a visit, 14-24 s apart, about their surroundings: biome, time, rain, depth, heat), visits twice as often, and its visits
+    come with a few more remarks.
+  * **Quiet:** a **sneak-click** (or "go away", `/wisp quiet`) sets it at once. Then it only comes for `Kind.urgent`, says its one line, and leaves within ~6 s (`Wisp#brief`, no goodbye, no
+    chat, no tips). A click during that visit keeps it for a minute; **talking to it** (chat or `/wisp ask`) makes it normal again. `/wisp on` / `/wisp` too.
+  * **Off:** `/wisp off` or "turn off": nothing until `/wisp`, or it is called by name in chat.
+  * **Teaching:** the first meeting says how to keep it (click) and send it off (sneak-click); each visit that ends with the player never having interacted says so again (3 times at most,
+    `GroidWispHints`; `GroidWispTaught` once they have). Clicking it shows heat and, twice, how to talk to it.
+* **Visits** (`Wisps#visit`, every `wispVisitMinutes` = 20, x0.5 fond, x0.8-1.5 jitter, first one 4 minutes into play): when nothing is wrong (not in a fight, hurt in the last 10 s, asleep, swimming,
+  gliding, in a cinematic, under a host, a rider or the Fetching) it drops by with one remark; never for quiet/off players. A friend within 16 blocks gets their wisp out too (see banter).
+  `/groidlore wisp` and the kind names still force a warning.
+* **Each player has their own wisp** (`Wisps.LIVE`, owner UUID); what a player says in chat goes only to theirs. Bubbles are seen by everyone near. **Banter** (`WispBanter`): two players' wisps out within 24
+  blocks, both idle, strike up a scripted exchange (12 of them, in turn, with each player's name: `{me}`, `{you}`), once per pair per 6 minutes. Test: `/groidlore wispbanter`.
+* **Talking** (`WispTalk`, `WispMind`; **no model, nothing leaves the server**): the text is split into words and matched against cue phrases per *intent* (typos and speech-to-text slips within edit
+  distance 1-2 still match, plurals are ignored), the best score wins, a structure or topic named in the sentence is its slot, and `WispMind` answers from the game. Ways in: any chat message
+  naming it ("wisp, where is my grave"), any chat while it is **listening** (a small ring of light turns over its head for 25 s after a click or an answer), and `/wisp ask <text>`.
+  `WispMind#hear(player, text, named)` is the single entry point, so a speech-to-text service only has to hand it a transcript.
+  It does: **come back / leave**, with context (see 7k): "leave", "go away", "get lost", "scram" = it goes and **keeps out of the way until something of Helvar's makes it come, they give it a command or call it back** (mood unchanged;
+  `Wisps#setAway`, saved `GroidWispAway`); "shut up", "stfu", "talk less", "only emergencies" = quiet mood (urgent only); "see ya", "gtg", "peace out" = goes for ten minutes; "don't leave" stays; "don't come back" / "forever" = off.
+  **Fetch** (`Wisp#errand`, `gather`; 0.2 blocks a tick, and only within `Wisp.REACH` = 20 blocks of you; it never says it is slow): **no cooldown**, it is only fetching what they already have. One trip can be **several things with
+  numbers**: "grab em 6 diamonds, 1 nether star and a netherite helmet" (`WispMind#segments`: commas/"and"; a number, "a", "a few", "a stack of", "all"; no number = a stack) from the ground **and your own storage**, nearest first, over
+  as many chests as it takes; if short it brings what there is and says so. With no name it decides: "that" = the item you face, "collect", "grab the drops", "pick these up" = it sweeps up every drop near you for up to 45 s (it takes
+  the ones lying together in one trip). "Help me pick up gem dust for a while" gathers just those. Names are matched by `WispItems` against registry and display words (so any modded item, typos forgiven; "cabbage" beats
+  "cabbage seeds"). If several things tie it asks "which one?" and takes the answer: a name ("the diamond one"), "first"/"second", or "both". Storage (`WispOwned`, saved `groid_wisp_owned`): chests, barrels, shulker boxes and modded
+  storage that the player **placed or first opened**, not locked, **not still holding an unopened loot table**; anyone else's is never touched. **WISP!!!** (two or more `!` or all capitals, with nothing else it understands, or "help me"):
+  `WispGifts.aid` looks them over: falling -> Slow Falling, drowning -> Water Breathing, burning -> Fire Resistance, under 45% health -> Regeneration II (one effect a minute), and says (and marks, Glowing 8 s) what is after them;
+  **where did I die** (`Wisps.grave`, saved on the player: where, when, killer or cause, coordinates, and how long their things last on the ground, 5 minutes), **how am I doing** (health, food, afflictions), **where am I**
+  (dimension, biome, depth, facing), **how many times have I died / mobs killed / hours played**, **what is that**, **ping**, **is there a <mob> near me**, and the **favours** (`WispGifts`): the wisp flies into you, then
+  - *glow* (Glowing 30 s, blue outline: a team-less player is put in the blue team `groid_wisp` for the duration; cd 150 s), *lantern* (Night Vision 60 s, cd 5 min), *mend* (Regeneration II 8 s, only if hurt, cd 6 min),
+    *breathe* (Water Breathing 45 s, cd 8 min), *feather* (Slow Falling 20 s, cd 6 min), *swift* (Speed 25 s, cd 5 min), *cure* ("cure me", "I'm poisoned": clears Poison and Wither, only if they have one; cd 10 min; `WISP!!!` does it too). Cooldowns are per player, saved, and it says how long is left.
+  It also answers **heat**, **grave**, **bed/home**, **time** (dusk/dawn), **weather**, **places** (village, ruined portal, outpost, mansion, monument, ancient city; fortress and bastion in the Nether:
+  `findNearestMapStructure`, 48 chunks, direction and distance only, 45 s per player), **is it safe**, and one line on each of **Helvar's units** ("more" gives the next). It does not volunteer ore, spawner
+  or inventory advice. Something it does not follow gets a "did you mean ...?". Answers are at most 3 short lines, and a bubble stays up `40 + 1.7 x characters` ticks.
+  Add a thing it knows: cue lines in `WispTalk`'s static block and a case in `WispMind#answer`.
+  Quick check without the game: `javac -d /tmp/wt WispTalk.java && java -cp /tmp/wt com.groid.cinematics.lore.helvar.wisp.WispTalk "wisp, is there a creeper near me"`.
+* **Voice, not built (design):** the wisp's *own* voice is best baked, not generated live: its fixed lines (about 150) go through `tools/gen_voice.py` like Helvar's, as `.ogg` sound events played at the
+  wisp (zero runtime cost; numbers and compass points can be word clips). GroidVoice speaks *as a player*, so a live wisp voice would need a small `speakAt(position, preset, text)` added to
+  GroidVoice. Hearing the player: SVC's server plugin API gives each player's microphone packets; only while the wisp is **listening** (after a click or "wisp" in chat) would they be decoded and
+  sent as a short clip to a small speech-to-text service (whisper.cpp `tiny.en`/`base.en` on CPU beside the server, or Vosk with a vocabulary of the cue words), whose transcript goes to
+  `WispMind#hear`. Nothing is recorded outside the listening window.
+* **7k. Smarter, and more alive** (Oct 2026): 
+  * **Context** (`WispMind.Memory`, per player): it keeps the last thing asked and its parse, so "again" / "one more time" repeats a fetch, favour, ping or joke; after "which one?" the next words answer it; after a "did you mean...?" a "yes" runs
+    it; a few words after a fetch ("and 2 iron ingots too") carry on with it; a place named in a sentence is understood as the place. Three insults in two minutes and it goes off to sulk for five.
+  * **Slang** (`WispTalk`): "ayo", "yo", "oi", "wsg", "heyyy"... are hellos ("AYO WISP" is **not** a shout: only `WISP!!!`, two or more `!`, or HELP in capitals is an alarm); "lol"/"lmao" laugh back; yes/no/ok/aight/bet; compliments, insults,
+    smalltalk (do you sleep, are you scared, can I pet you, tell me a secret, what's your story...: 20 topics in `WispMind.CHAT`), jokes (12).
+  * **Places it remembers** (`WispSpots`, saved on the player, 3 at most, 30 s between saves): "remember this spot as camp" (or "remember my base", "this is my base", with no name it is "spot 1"), "where is camp" / "how far is camp" / "take me to camp" (direction,
+    distance, and above/below; or which dimension), "what places do you remember", "forget camp". A place's name beats "home" or a structure if it is named.
+  * **Alive**: when it is out it **chips in on chat that is not for it** (`WispMind#overhear`: lol, rip, creeper, diamond, ugh, gg, lag, nether, Helvar, hungry, boss, bored...; at most once in 45 s; never if quiet/off), **remarks on what just happened**
+    (`Wisps#remark`: a diamond or ancient debris mined, a run of six kills, a big fall, waking in the morning, an advancement; 1-5 minutes apart, only if it is out, or a fond player's wisp may come for it) and its idle talk is about what they are
+    holding, wearing, carrying (a full inventory), how hungry they are, the light level, height, the time and the biome (30 idle lines and many more observations). Banter between two players' wisps has 20 scripts.
+  * **Autonomy, only while it is out** (`Wisps#autonomy`, once a second; each on its own favour's rest): it still does as told ("wisp, ..."), but need not be asked: it **cleans poison/wither**, **patches them up under 40% health** (Regeneration II, the *mend* favour), gives
+    **water breathing** when they are drowning, lends its eyes (**night vision**) deep in the dark with no sky and no light, **marks the nearest hostile that has picked them out** (Glowing 8 s; a line once in 90 s), gives Fire Resistance / Slow Falling when they
+    burn or fall far (`WispGifts.autoAid`, once a minute), and **sweeps up the drops** a second or two after a kill (not what they threw: `Wisp#gather(.., self=true)`, silent). **Away, it sleeps**: none of this, no visits, no remarks, until it must warn, they need a heal
+    (nearly dead: `Kind.SPARK`, fight or no fight), or they call it ("wisp", "come back", a click).
+* Config: `wisp`, `wispStaySeconds`, `wispVisitMinutes`, `wispSenses`, `heatCoolPerMinute`. Commands (any player): `/wisp`, `/wisp on|chatty|quiet|off|status`, `/wisp ask <text>`. Test:
+  `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groidlore wispread`,
+  `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
 
 ## 8. Testing
 

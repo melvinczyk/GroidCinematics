@@ -1,0 +1,193 @@
+package com.groid.cinematics.client;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.lore.helvar.army.HostEntities;
+import com.groid.cinematics.lore.helvar.wisp.Wisp;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4f;
+
+import java.util.List;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+/** The Wisp's body: the small spirit shape of Jaden's Nether Expansion's wisp, recoloured warm amber, drawn full-bright. */
+public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(GroidCinematics.id("wisp"), "main");
+    private static final ResourceLocation TEX = GroidCinematics.id("textures/entity/wisp.png"), GLOW = GroidCinematics.id("textures/entity/wisp_glow.png");
+
+    public WispRenderer(EntityRendererProvider.Context ctx) {
+        super(ctx, new Model(ctx.bakeLayer(LAYER)), 0F);
+        addLayer(new Eyes(this));
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(Wisp w) {
+        return TEX;
+    }
+
+    @Override
+    protected void scale(Wisp w, PoseStack ps, float partial) {
+        float s = 0.8F * w.size(partial);
+        ps.scale(s, s, s);
+    }
+
+    /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
+    @Override
+    public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
+        super.render(w, yaw, partial, ps, buffers, light);
+    }
+
+    /** After the world's particles: every wisp's speech bubble, over everything that is in the world. */
+    private static void bubbles(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        Vec3 cam = e.getCamera().getPosition();
+        boolean any = false;
+        for (Entity en : mc.level.entitiesForRendering()) {
+            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible() || w.tickCount < Wisp.POP || w.said().isEmpty() || w.distanceToSqr(cam) > 48 * 48) continue;
+            float partial = e.getPartialTick();
+            PoseStack ps = e.getPoseStack();
+            ps.pushPose();
+            ps.translate(Mth.lerp(partial, w.xo, w.getX()) - cam.x, Mth.lerp(partial, w.yo, w.getY()) - cam.y, Mth.lerp(partial, w.zo, w.getZ()) - cam.z);
+            any |= bubble(mc, w, partial, ps, buffers);
+            ps.popPose();
+        }
+        if (any) buffers.endBatch();
+    }
+
+    private static boolean bubble(Minecraft mc, Wisp w, float partial, PoseStack ps, MultiBufferSource buffers) {
+        String said = w.said();
+        float age = w.bubbleAge(partial), life = Wisp.duration(said);
+        float in = Math.min(1F, age / 6F), out = Math.max(0F, Math.min(1F, (life - age) / 8F)), a = in * out;
+        if (a <= 0.03F) return false;
+        Font font = mc.font;
+        List<FormattedCharSequence> lines = font.split(Component.literal(said), 112);
+        int width = 0;
+        for (FormattedCharSequence l : lines) width = Math.max(width, font.width(l));
+        float pad = 5F, lh = 10F, bw = width + pad * 2, bh = lines.size() * lh + pad * 2 - 2F;
+        float pop = 1F + 0.12F * (float) Math.sin(Math.min(1F, age / 6F) * Math.PI);          // a little bounce as it opens
+        ps.pushPose();
+        ps.translate(0F, 1.0F, 0F);
+        ps.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        float s = 0.022F * pop;
+        ps.scale(-s, -s, s);
+        Matrix4f m = ps.last().pose();
+        VertexConsumer vc = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
+        int x0 = Math.round(-bw / 2F), x1 = Math.round(bw / 2F), y1 = -8, y0 = Math.round(y1 - bh);
+        int border = ((int) (a * 235) << 24) | 0x8FD4FF, fill = ((int) (a * 225) << 24) | 0x0A1C3C;
+        rounded(vc, m, x0 - 1, y0 - 1, x1 + 1, y1 + 1, border, 0F);
+        rounded(vc, m, x0, y0, x1, y1, fill, -0.01F);
+        quad(vc, m, -3, y1 + 1, 3, y1 + 1, 0, y1 + 7, 0, y1 + 7, border, 0F);                 // the tail
+        quad(vc, m, -2, y1, 2, y1, 0, y1 + 5, 0, y1 + 5, fill, -0.01F);
+        int text = ((int) (a * 255) << 24) | 0xFFFFFF;
+        Matrix4f tm = new Matrix4f(m).translate(0F, 0F, -0.03F);
+        for (int i = 0; i < lines.size(); i++) {
+            FormattedCharSequence l = lines.get(i);
+            font.drawInBatch(l, -font.width(l) / 2F, y0 + pad + i * lh, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+        }
+        ps.popPose();
+        return true;
+    }
+
+    /** A rectangle with its corners cut, so a bubble is not a box. */
+    private static void rounded(VertexConsumer vc, Matrix4f m, int x0, int y0, int x1, int y1, int color, float z) {
+        quad(vc, m, x0 + 1, y0, x1 - 1, y0, x1 - 1, y1, x0 + 1, y1, color, z);
+        quad(vc, m, x0, y0 + 1, x1, y0 + 1, x1, y1 - 1, x0, y1 - 1, color, z);
+    }
+
+    private static void quad(VertexConsumer vc, Matrix4f m, float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, int color, float z) {
+        vc.vertex(m, ax, ay, z).color(color).uv2(0xF000F0).endVertex();
+        vc.vertex(m, dx, dy, z).color(color).uv2(0xF000F0).endVertex();
+        vc.vertex(m, cx, cy, z).color(color).uv2(0xF000F0).endVertex();
+        vc.vertex(m, bx, by, z).color(color).uv2(0xF000F0).endVertex();
+    }
+
+    @Override
+    protected int getBlockLightLevel(Wisp w, BlockPos at) {
+        return 15;
+    }
+
+    @Override
+    protected float getFlipDegrees(Wisp w) {
+        return 0F;
+    }
+
+    public static final class Model extends EntityModel<Wisp> {
+        private final ModelPart root, body, tail;
+
+        public Model(ModelPart root) {
+            this.root = root;
+            this.body = root.getChild("wisp").getChild("body");
+            this.tail = body.getChild("tail");
+        }
+
+        public static LayerDefinition layer() {
+            MeshDefinition mesh = new MeshDefinition();
+            PartDefinition wisp = mesh.getRoot().addOrReplaceChild("wisp", CubeListBuilder.create(), PartPose.offset(0F, 24F, 0F));
+            PartDefinition body = wisp.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -4.5F, -4F, 8F, 9F, 8F), PartPose.offset(0F, -7.5F, 0F));
+            body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 17).addBox(-4F, 0F, -4F, 8F, 3F, 8F), PartPose.offset(0F, 4.5F, 0F));
+            return LayerDefinition.create(mesh, 32, 32);
+        }
+
+        @Override
+        public void setupAnim(Wisp w, float limb, float limbAmount, float age, float headYaw, float headPitch) {
+            body.xRot = (float) Math.sin(age * 0.09F) * 0.12F;
+            body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
+            tail.yRot = age * 0.18F;
+            tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
+        }
+
+        @Override
+        public void renderToBuffer(PoseStack ps, VertexConsumer vc, int light, int overlay, float r, float g, float b, float a) {
+            root.render(ps, vc, light, overlay, r, g, b, a);
+        }
+    }
+
+    /** The eyes and the glint, full-bright and gently pulsing. */
+    private static final class Eyes extends RenderLayer<Wisp, Model> {
+        Eyes(RenderLayerParent<Wisp, Model> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack ps, MultiBufferSource buffers, int light, Wisp w, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
+            float pulse = 0.8F + 0.2F * (float) Math.sin(age * 0.2F);
+            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
+        }
+    }
+
+    public static void register(IEventBus modBus) {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WispRenderer::bubbles);
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> e.registerLayerDefinition(LAYER, Model::layer));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(HostEntities.WISP.get(), WispRenderer::new));
+    }
+}

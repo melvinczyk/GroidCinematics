@@ -70,6 +70,10 @@ public final class AutoShot {
             world = "envoy_test";
             flat = true;
         }
+        if (MODE.equals("wisp") || MODE.equals("wisptalk") || MODE.equals("wisptalk2")) {
+            world = "wisp_test";
+            flat = true;
+        }
         if (MODE.equals("lore")) {            // the world-lore touches: a flat test world of its own
             world = "lore_test";
             flat = true;
@@ -167,6 +171,12 @@ public final class AutoShot {
         p.getServer().execute(() -> p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), c));
     }
 
+    /** Says something in chat as the player (a real chat message, not a command). */
+    public static void chat(Minecraft mc, String msg) {
+        GroidCinematics.LOG.info("[autoshot] chat: {}", msg);
+        if (mc.player != null) mc.player.connection.sendChat(msg);
+    }
+
     public static void step(Step s) {
         STEPS.add(s);
     }
@@ -237,6 +247,33 @@ public final class AutoShot {
         }
         if (MODE.equals("envoy")) {
             LoreShots.envoyPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("wisptalk")) {
+            LoreShots.wispTalkPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("wisptalk2")) {
+            LoreShots.wispTalk2Plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("wisp")) {
+            LoreShots.wispPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
