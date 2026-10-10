@@ -1,6 +1,7 @@
 package com.groid.cinematics.geckolib.host;
 
 import com.groid.cinematics.lore.helvar.army.HostEntities;
+import com.groid.cinematics.lore.helvar.army.SoulBlows;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
 import com.groid.cinematics.lore.helvar.army.SoulRiders;
 import net.minecraft.core.BlockPos;
@@ -45,20 +46,33 @@ import java.util.UUID;
  * hard enough ({@link #interruptAt} damage) and they stagger.</li>
  * <li><b>The hunt.</b> They do not lose you. Out of reach or out of sight, they ride the souls to you ({@link #wraithStep}).</li>
  * <li><b>Shades.</b> At their breaking points they call the dead round them.</li>
+ * <li><b>Soul-tearing.</b> What they land is not damage, it is {@link #rend}: a share of the victim's <i>maximum</i> health taken as true damage
+ * (armour, Resistance, enchantments do not turn it) after every absorption heart has been destroyed. Near a rider, absorption cannot be held at all.</li>
+ * <li><b>The stand.</b> No single blow takes more than {@link #HIT_CAP} of a rider's health, however hard it lands.</li>
+ * <li><b>The workings</b> they share: the <b>rain</b> of lances ({@link #soulRain}), the <b>well</b> that drags you in and bursts ({@link #well}), and the
+ * <b>brand</b> that detonates unless the rider is staggered ({@link #brand}).</li>
  * </ul>
  */
 public abstract class RiderBoss extends KeptMob {
     public static final int S_IDLE = 0, S_CHANNEL = 1, S_GUARD = 2, S_STAGGER = 3, S_CHARGE = 4;
     protected static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(RiderBoss.class, EntityDataSerializers.INT);
     private static final String SHADE = "GroidRiderShade";
+    /** The most of its health one blow can take off a rider (fraction of maximum). */
+    public static final float HIT_CAP = 0.04F;
 
     /** A lance of soul fire about to come up out of the ground at {@code at}. */
-    private record Spike(Vec3 at, int when, float damage) {}
+    private record Spike(Vec3 at, int when, float frac) {}
+
+    /** A pit of cold fire that drags everything near it toward {@code at} until it bursts at {@code when}. */
+    private record Well(Vec3 at, int start, int when, float radius, float frac) {}
 
     protected final ServerBossEvent bar;
     protected float poise;
     protected int openUntil, staggerUntil, nextStep, nextSiphon, nextRoad;
     private final List<Spike> spikes = new ArrayList<>();
+    private final List<Well> wells = new ArrayList<>();
+    private int brandAt = -1, brandLen;
+    private LivingEntity brandOn;
     private int channelEnd = -1, channelSeen, lastDrink;
     private float channelDmg;
     private LivingEntity channelOn;
@@ -171,7 +185,7 @@ public abstract class RiderBoss extends KeptMob {
         }
         poise += a * (open ? 0.5F : front ? 0.3F : 1.4F);
         if (state() == S_CHANNEL) channelDmg += a;
-        boolean hit = super.hurt(src, a);
+        boolean hit = super.hurt(src, Math.min(a, getMaxHealth() * HIT_CAP));          // no blow, however hard, takes more than the cap
         if (hit && !isDeadOrDying()) {
             if (state() == S_CHANNEL && channelDmg >= interruptAt()) stagger();
             else if (state() != S_STAGGER && poise >= poiseMax()) stagger();
@@ -190,6 +204,7 @@ public abstract class RiderBoss extends KeptMob {
     protected void stagger() {
         cancelMoves();
         endChannel(false);
+        breakBrand();
         staggerUntil = tickCount + staggerTicks();
         openUntil = staggerUntil + 30;
         busyUntil = staggerUntil;
@@ -216,6 +231,9 @@ public abstract class RiderBoss extends KeptMob {
         }
         poise = Math.max(0F, poise - 0.6F);
         tickSpikes();
+        tickWells();
+        tickBrand();
+        if (tickCount % 4 == 0) burnAbsorption();
         if (state() == S_STAGGER) {
             if (tickCount < staggerUntil) {
                 setDeltaMovement(0, Math.min(0, getDeltaMovement().y), 0);
@@ -320,11 +338,145 @@ public abstract class RiderBoss extends KeptMob {
 
     // ------------------------------------------------------------------ lances
 
-    /** Marks the ground at {@code at} now (a decal closing in) and brings a lance of soul fire up out of it in {@code delay} ticks. */
-    protected void lance(Vec3 at, int delay, float damage) {
+    /** Marks the ground at {@code at} now (a decal closing in) and brings a lance of soul fire up out of it in {@code delay} ticks, tearing {@code frac} of maximum health. */
+    protected void lance(Vec3 at, int delay, float frac) {
         if (!(level() instanceof ServerLevel l)) return;
         SoulFx.decal(l, at, 1.8F, delay);
-        spikes.add(new Spike(at, tickCount + delay, damage));
+        spikes.add(new Spike(at, tickCount + delay, frac));
+    }
+
+    /** Soul-tearing: {@code frac} of {@code v}'s maximum health as true damage, absorption destroyed first. {@code debt}: it also adds a heart of soul debt. */
+    protected float rend(LivingEntity v, float frac, boolean debt) {
+        float amount = v instanceof net.minecraft.world.entity.player.Player ? v.getMaxHealth() * frac : Math.min(v.getMaxHealth() * frac, 60F);
+        float took = SoulBlows.tear(this, v, amount);
+        if (took > 0 && debt && level() instanceof ServerLevel l) SoulRiders.debt(v, l.getGameTime());
+        return took;
+    }
+
+    /** Near a rider no one holds absorption: every few ticks it is burned off whoever is within reach of its cold. */
+    private void burnAbsorption() {
+        if (!(level() instanceof ServerLevel l) || isRising()) return;
+        for (ServerPlayer p : l.players()) {
+            if (p.isCreative() || p.isSpectator() || p.distanceToSqr(this) > 48 * 48) continue;
+            if (SoulBlows.strip(p)) {
+                if (tickCount % 20 < 4) sound(SoundEvents.SOUL_ESCAPE, 0.9F, 1.5F);
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.ABSORB);
+            }
+        }
+    }
+
+    /** The rain: {@code n} lances come up over about {@code n * 4} ticks, the first at you and where you are going, the rest all round. */
+    protected void soulRain(LivingEntity t, int n, float spread) {
+        if (!(level() instanceof ServerLevel)) return;
+        Vec3 run = t.getDeltaMovement().multiply(1, 0, 1);
+        for (int i = 0; i < n; i++) {
+            Vec3 at = i == 0 ? t.position() : i == 1 ? t.position().add(run.scale(20))
+                    : t.position().add((random.nextDouble() - 0.5) * 2 * spread, 0, (random.nextDouble() - 0.5) * 2 * spread);
+            lance(at, 18 + i * 4, i < 2 ? 0.11F : 0.07F);
+        }
+    }
+
+    // ------------------------------------------------------------------ wells
+
+    /** A well at {@code at}: for {@code ticks} it drags everything near it toward the middle, then bursts there (tearing {@code frac}). Get out of the ring. */
+    protected void well(Vec3 at, float radius, int ticks, float frac) {
+        if (!(level() instanceof ServerLevel l)) return;
+        SoulFx.decal(l, at, radius, ticks);
+        wells.add(new Well(at, tickCount, tickCount + ticks, radius, frac));
+        for (ServerPlayer p : l.players()) if (p.distanceToSqr(at.x, at.y, at.z) < 24 * 24) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.WELL);
+        l.playSound(null, BlockPos.containing(at), SoundEvents.SOUL_ESCAPE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.4F);
+    }
+
+    private void tickWells() {
+        if (wells.isEmpty() || !(level() instanceof ServerLevel l)) return;
+        for (var it = wells.iterator(); it.hasNext(); ) {
+            Well w = it.next();
+            Vec3 at = w.at();
+            if (tickCount < w.when()) {
+                if (tickCount % 2 == 0) {
+                    double a = tickCount * 0.5;
+                    for (int i = 0; i < 3; i++) {
+                        double aa = a + i * 2.09, r = w.radius() * (1.2 - ((tickCount - w.start()) % 20) / 20.0);
+                        l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x + Math.cos(aa) * r, at.y + 0.15, at.z + Math.sin(aa) * r, 1, 0, 0.05, 0, 0.02);
+                    }
+                }
+                for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at.x - w.radius() * 2.4, at.y - 2, at.z - w.radius() * 2.4,
+                        at.x + w.radius() * 2.4, at.y + 4, at.z + w.radius() * 2.4), v -> v != this && !isAlliedTo(v) && v.isAlive() && !(v instanceof net.minecraft.world.entity.Mob m && m.getPersistentData().contains(SHADE)))) {
+                    Vec3 to = at.subtract(v.position()).multiply(1, 0, 1);
+                    double len = to.length();
+                    if (len < 0.8 || len > w.radius() * 2.4) continue;
+                    Vec3 pull = to.normalize().scale(0.09);
+                    v.setDeltaMovement(v.getDeltaMovement().add(pull.x, 0, pull.z));
+                    v.hurtMarked = true;
+                }
+                continue;
+            }
+            it.remove();
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 0.6, at.z, 90, w.radius() * 0.5, 0.4, w.radius() * 0.5, 0.25);
+            l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.4, at.z, 3, w.radius() * 0.3, 0.2, w.radius() * 0.3, 0);
+            l.sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y + 1.2, at.z, 1, 0, 0, 0, 0);
+            l.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 2.2F, 0.5F);
+            l.playSound(null, BlockPos.containing(at), SoundEvents.WARDEN_SONIC_BOOM, net.minecraft.sounds.SoundSource.HOSTILE, 1.6F, 0.7F);
+            for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at.x - w.radius(), at.y - 2, at.z - w.radius(), at.x + w.radius(), at.y + 4, at.z + w.radius()),
+                    v -> v != this && !isAlliedTo(v) && v.isAlive() && !(v instanceof net.minecraft.world.entity.Mob m && m.getPersistentData().contains(SHADE)))) {
+                if (v.position().subtract(at).multiply(1, 0, 1).length() > w.radius()) continue;
+                if (v.getY() - at.y > 1.4 && !v.onGround()) {                    // up out of it
+                    l.sendParticles(ParticleTypes.CRIT, v.getX(), v.getY(), v.getZ(), 8, 0.3, 0.1, 0.3, 0.1);
+                    continue;
+                }
+                rend(v, w.frac(), true);
+                v.push(0, 0.9, 0);
+                v.hurtMarked = true;
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the brand
+
+    protected boolean branded() {
+        return brandAt >= 0;
+    }
+
+    /** Burns a brand into {@code t}: in {@code ticks} it detonates for a third of their maximum health, unless the rider is staggered first. */
+    protected void brand(LivingEntity t, int ticks) {
+        brandOn = t;
+        brandLen = ticks;
+        brandAt = tickCount + ticks;
+        sound(SoundEvents.WARDEN_ROAR, 1.6F, 0.6F);
+        if (t instanceof ServerPlayer wp) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(wp, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.BRAND);
+        if (t instanceof ServerPlayer p) p.displayClientMessage(Component.literal("A brand burns into you. Break its guard before it bursts.").withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.ITALIC), true);
+    }
+
+    protected void breakBrand() {
+        if (brandAt < 0) return;
+        brandAt = -1;
+        if (brandOn instanceof ServerPlayer p) p.displayClientMessage(Component.literal("The brand breaks.").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC), true);
+        if (level() instanceof ServerLevel l && brandOn != null) l.sendParticles(ParticleTypes.SOUL, brandOn.getX(), brandOn.getY() + 1, brandOn.getZ(), 24, 0.4, 0.8, 0.4, 0.1);
+        brandOn = null;
+    }
+
+    private void tickBrand() {
+        if (brandAt < 0) return;
+        LivingEntity t = brandOn;
+        if (t == null || !t.isAlive() || t.level() != level() || !(level() instanceof ServerLevel l)) {
+            brandAt = -1;
+            brandOn = null;
+            return;
+        }
+        int left = brandAt - tickCount;
+        double a = tickCount * 0.35;
+        for (int i = 0; i < 2; i++) l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, t.getX() + Math.cos(a + i * Math.PI) * 0.7, t.getY() + t.getBbHeight() + 0.3, t.getZ() + Math.sin(a + i * Math.PI) * 0.7, 1, 0, 0.02, 0, 0);
+        int beat = left > 60 ? 20 : left > 30 ? 10 : 5;                       // it quickens
+        if (left % beat == 0 && left > 0) l.playSound(null, t.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, net.minecraft.sounds.SoundSource.HOSTILE, 1.8F, 0.6F + (1F - left / (float) brandLen) * 0.8F);
+        if (left > 0) return;
+        brandAt = -1;
+        brandOn = null;
+        l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, t.getX(), t.getY() + 1, t.getZ(), 80, 0.5, 1.0, 0.5, 0.3);
+        l.sendParticles(ParticleTypes.SONIC_BOOM, t.getX(), t.getY() + 1, t.getZ(), 1, 0, 0, 0, 0);
+        l.playSound(null, t.blockPosition(), SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.6F);
+        rend(t, 0.34F, true);
+        heal(getMaxHealth() * 0.01F);
     }
 
     private void tickSpikes() {
@@ -341,7 +493,7 @@ public abstract class RiderBoss extends KeptMob {
             l.playSound(null, BlockPos.containing(at), SoundEvents.SOUL_ESCAPE, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.3F);
             for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at.x - 1.7, at.y - 1, at.z - 1.7, at.x + 1.7, at.y + 3, at.z + 1.7),
                     v -> v != this && !isAlliedTo(v) && v.isAlive() && !(v instanceof net.minecraft.world.entity.Mob m && m.getPersistentData().contains(SHADE)))) {
-                v.hurt(damageSources().indirectMagic(this, this), k.damage());
+                rend(v, k.frac(), false);
                 v.push(0, 0.85, 0);
                 v.hurtMarked = true;
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
@@ -450,7 +602,7 @@ public abstract class RiderBoss extends KeptMob {
         if (tickCount % 22 == 0) SoulFx.stream(l, t, this, 24);
         if (tickCount - lastDrink >= 10) {
             lastDrink = tickCount;
-            t.hurt(damageSources().indirectMagic(this, this), Math.max(1F, t.getMaxHealth() * com.groid.cinematics.CineConfig.RIDER_DRAIN.get().floatValue()));
+            SoulBlows.tear(this, t, Math.max(1F, t.getMaxHealth() * com.groid.cinematics.CineConfig.RIDER_DRAIN.get().floatValue()));          // true damage; the absorption goes first
             SoulRiders.debt(t, l.getGameTime());
             heal(Math.max(4F, getMaxHealth() * 0.012F));
             sound(SoundEvents.WARDEN_HEARTBEAT, 1.8F, 0.6F);
@@ -524,6 +676,8 @@ public abstract class RiderBoss extends KeptMob {
             endChannel(false);
             dismissShades();
             spikes.clear();
+            wells.clear();
+            breakBrand();
         }
         super.tickDeath();
     }

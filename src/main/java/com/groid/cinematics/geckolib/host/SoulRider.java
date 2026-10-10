@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -40,15 +41,25 @@ import software.bernie.geckolib.core.animation.RawAnimation;
  * <li><b>The lances</b>: it rears and the ground is marked under you, round you, and where you are running to; a moment later lances of soul
  * fire stand up out of every mark. <b>Keep moving, and change direction.</b></li>
  * <li><b>The drink</b> (see {@link RiderBoss}): its cloak opens to take it and it is open while it does.</li>
- * <li><b>The roar</b> at two-thirds and one-third of its health: it rears and shouts and the dead rise round it.</li>
+ * <li><b>The circling</b>: it gallops a ring round you, leaving soul fire in its wake and marking the ground as it goes, then breaks inward
+ * in a charge (and doubles back for a second when it is frenzied). <b>Never stand still; do not run in a straight line.</b></li>
+ * <li><b>The dirge</b>: it rears and lances rain down all round the field, the first at you and the second where you are running.</li>
+ * <li><b>The hollow</b>: it stamps and a well opens under you (and where you are going, when it is frenzied) that drags you in and bursts.
+ * <b>Get out of the ring, or be airborne when it bursts.</b></li>
+ * <li><b>The brand</b>: it points the glaive and a brand burns into you; in six seconds it detonates for a third of your health. <b>Stagger the
+ * rider and it breaks.</b></li>
+ * <li><b>The roar</b> at two-thirds, one-third and in its last stand: it rears and shouts and the dead rise round it (and the lances rain).</li>
  * </ul>
+ * Everything it lands is soul-tearing ({@link RiderBoss#rend}): a share of your maximum health as true damage, after your absorption is gone.
  * Felled, the mount dies and the knight is thrown clear: {@link RiderKnight}.
  */
 public class SoulRider extends RiderBoss {
     public static final int REAP_WIND = 22, THRUST_WIND = 11, CHARGE_WIND = 24, CHARGE_RIDE = 30, ROAR_WIND = 14, DEATH_THROW = 14;
     private static final RawAnimation CHARGE = loop("soul_rider", "charge"), GALLOP = loop("soul_rider", "gallop"), SIPHON = loop("soul_rider", "siphon");
-    private int reapAt = -1, thrustAt = -1, chargeAt = -1, chargeEnd = -1, roarAt = -1;
-    private int nextReap = 40, nextThrust = 60, nextCharge = 80, nextKick, nextLances = 120;
+    public static final int ORBIT_TICKS = 72, STOMP_WIND = 12;
+    private int reapAt = -1, thrustAt = -1, chargeAt = -1, chargeEnd = -1, roarAt = -1, orbitEnd = -1, orbitAt, orbitDir, stompAt = -1;
+    private int nextReap = 40, nextThrust = 60, nextCharge = 80, nextKick, nextLances = 120, nextOrbit = 220, nextRain = 160, nextWell = 260, nextBrand = 360, nextSpecial = 100;
+    private double orbitAng, orbitR;
     private int roars;
     private Vec3 lane = Vec3.ZERO, laneFrom = Vec3.ZERO;
     private float aimYaw;
@@ -61,7 +72,7 @@ public class SoulRider extends RiderBoss {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return kept(420, 20, 18, 0.34).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 12);
+        return kept(1500, 20, 18, 0.34).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 128).add(Attributes.ARMOR_TOUGHNESS, 12);
     }
 
     // ------------------------------------------------------------------ what it is
@@ -73,27 +84,27 @@ public class SoulRider extends RiderBoss {
 
     @Override
     protected float poiseMax() {
-        return 80F;
+        return 170F;
     }
 
     @Override
     protected int staggerTicks() {
-        return 52;
+        return 44;
     }
 
     @Override
     protected float interruptAt() {
-        return 55F;
+        return 150F;
     }
 
     @Override
     protected void cancelMoves() {
-        reapAt = thrustAt = chargeAt = chargeEnd = roarAt = -1;
+        reapAt = thrustAt = chargeAt = chargeEnd = roarAt = orbitEnd = stompAt = -1;
     }
 
     @Override
     protected String[] moves() {
-        return new String[]{"reap", "thrust", "roar", "stagger", "attack"};
+        return new String[]{"reap", "thrust", "roar", "stagger", "attack", "brand", "stomp"};
     }
 
     @Nullable
@@ -149,7 +160,7 @@ public class SoulRider extends RiderBoss {
             yBodyRot = getYRot();
             for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.9, 0.3, 0.9), v -> v != this && !isAlliedTo(v) && v.isAlive())) {
                 if (!trampled.add(v.getId())) continue;
-                v.hurt(damageSources().mobAttack(this), 30);
+                rend(v, 0.22F, true);
                 v.push(lane.x * 1.5, 0.7, lane.z * 1.5);
                 v.hurtMarked = true;
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
@@ -166,10 +177,25 @@ public class SoulRider extends RiderBoss {
                     stagger();
                 } else {
                     busyUntil = now + 24;                             // it wheels
-                    nextCharge = now + (frenzied() ? 20 * 5 : 20 * 8);
+                    nextCharge = now + (frenzied() ? 20 * 5 : 20 * 7);
+                    if (frenzied() && random.nextFloat() < 0.7F) {     // and it doubles back for a second run
+                        lane = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+                        laneFrom = position();
+                        chargeAt = now + 16;
+                        setState(S_CHARGE);
+                        sound(HostSfx.RIDER_NEIGH, 2.5F, 1.1F);
+                    }
                 }
             }
             return;
+        }
+        if (orbitEnd >= 0) {
+            tickOrbit(t);
+            return;
+        }
+        if (stompAt >= 0 && now >= stompAt) {
+            stompAt = -1;
+            hollow(t);
         }
         if (reapAt >= 0) {
             turnTo(t, Math.max(2F, (reapAt - now) * 1.5F));          // it tracks you, then commits
@@ -193,14 +219,14 @@ public class SoulRider extends RiderBoss {
 
         double d = distanceTo(t);
         // the roars: two-thirds and one-third of its health
-        if ((roars == 0 && getHealth() < getMaxHealth() * 0.66F) || (roars == 1 && getHealth() < getMaxHealth() * 0.33F)) {
+        if ((roars == 0 && getHealth() < getMaxHealth() * 0.66F) || (roars == 1 && getHealth() < getMaxHealth() * 0.33F) || (roars == 2 && getHealth() < getMaxHealth() * 0.12F)) {
             roars++;
             roarAt = now + ROAR_WIND;
             play("roar", ROAR_WIND + 36);
             sound(HostSfx.RIDER_ROAR, 3F, 1F);
             return;
         }
-        float cd = frenzied() ? 0.65F : 1F;
+        float cd = frenzied() ? 0.55F : 0.85F;
         boolean sight = hasLineOfSight(t);
         if (d > 3 && d < 22 && sight && now >= nextSiphon && facing(t, 0.2)) {
             beginChannel(t);
@@ -221,6 +247,38 @@ public class SoulRider extends RiderBoss {
             sound(SoundEvents.WITHER_SHOOT, 1.4F, 0.5F);
             return;
         }
+        if (now >= nextSpecial && sight && d > 6 && d < 32) {
+            float hp = getHealth() / getMaxHealth();
+            if (now >= nextOrbit && d < 28) {                           // the circling
+                beginOrbit(t);
+                nextOrbit = now + (int) (20 * 22 * cd);
+                nextSpecial = now + 50;
+                return;
+            }
+            if (now >= nextBrand && hp < 0.92F && !branded()) {         // the brand
+                play("brand", 34);
+                brand(t, 120);
+                nextBrand = now + (int) (20 * 34 * cd);
+                nextSpecial = now + 60;
+                return;
+            }
+            if (now >= nextWell) {                                      // the hollow
+                play("stomp", 40);
+                stompAt = now + STOMP_WIND;
+                sound(HostSfx.RIDER_NEIGH, 2.4F, 0.7F);
+                nextWell = now + (int) (20 * 17 * cd);
+                nextSpecial = now + 50;
+                return;
+            }
+            if (now >= nextRain) {                                      // the dirge
+                play("roar", 44);
+                sound(HostSfx.RIDER_ROAR, 2.4F, 1.3F);
+                soulRain(t, frenzied() ? 16 : 11, frenzied() ? 13F : 10F);
+                nextRain = now + (int) (20 * 18 * cd);
+                nextSpecial = now + 50;
+                return;
+            }
+        }
         if (d > 5 && d < 34 && now >= nextLances && sight) {
             lances(t);
             nextLances = now + (int) (20 * 11 * cd) + random.nextInt(40);
@@ -236,7 +294,7 @@ public class SoulRider extends RiderBoss {
             return;
         }
         if (d < 2.8 && now >= nextKick) {                           // anyone under its hooves
-            t.hurt(damageSources().mobAttack(this), 12);
+            rend(t, 0.06F, false);
             t.push(Vec3.directionFromRotation(0, getYRot()).scale(0.9).x, 0.4, Vec3.directionFromRotation(0, getYRot()).scale(0.9).z);
             t.hurtMarked = true;
             nextKick = now + 30;
@@ -249,14 +307,62 @@ public class SoulRider extends RiderBoss {
         play("roar", 40);
         sound(HostSfx.RIDER_ROAR, 2.2F, 1.2F);
         Vec3 at = t.position(), run = t.getDeltaMovement().multiply(1, 0, 1);
-        lance(at, 26, 16);
-        lance(at.add(run.scale(18)), 24, 16);
+        lance(at, 26, 0.12F);
+        lance(at.add(run.scale(18)), 24, 0.12F);
         int ring = frenzied() ? 5 : 3;
         double a0 = random.nextDouble() * Math.PI * 2;
         for (int i = 0; i < ring; i++) {
             double a = a0 + Math.PI * 2 * i / ring;
-            lance(at.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4), 16 + i * 6, 14);
+            lance(at.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4), 16 + i * 6, 0.09F);
         }
+    }
+
+    /** The circling: it rides a ring round you at a gallop, soul fire in its wake, a lance marked on you as it goes, and then it breaks inward. */
+    private void beginOrbit(LivingEntity t) {
+        Vec3 off = position().subtract(t.position());
+        orbitAng = Math.atan2(off.z, off.x);
+        orbitR = Math.max(11, Math.min(16, off.multiply(1, 0, 1).length()));
+        orbitDir = random.nextBoolean() ? 1 : -1;
+        orbitAt = tickCount;
+        orbitEnd = tickCount + ORBIT_TICKS;
+        setState(S_CHARGE);
+        getNavigation().stop();
+        sound(HostSfx.RIDER_NEIGH, 3F, 0.8F);
+    }
+
+    private void tickOrbit(LivingEntity t) {
+        int now = tickCount;
+        orbitAng += orbitDir * 0.07;
+        Vec3 c = t.position();
+        Vec3 to = new Vec3(c.x + Math.cos(orbitAng) * orbitR, getY(), c.z + Math.sin(orbitAng) * orbitR).subtract(position()).multiply(1, 0, 1);
+        double len = to.length();
+        Vec3 mv = len > 0.95 ? to.scale(0.95 / len) : to;
+        setDeltaMovement(mv.x, getDeltaMovement().y, mv.z);
+        if (mv.lengthSqr() > 1.0E-3) {
+            setYRot(yawOf(mv));
+            yBodyRot = getYRot();
+            yHeadRot = getYRot();
+        }
+        if (now % 5 == 0) Telegraphs.fire(server(), this, position(), 1.7, 20 * 5);
+        if ((now - orbitAt) % 22 == 8) lance(c.add(t.getDeltaMovement().multiply(1, 0, 1).scale(13)), 24, 0.09F);
+        if (now % 2 == 0) server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.2, getZ(), 4, 0.9, 0.1, 0.9, 0.04);
+        boolean stuck = horizontalCollision && now - orbitAt > 8 && getDeltaMovement().horizontalDistanceSqr() < 0.1;
+        if (now >= orbitEnd || stuck) {
+            orbitEnd = -1;
+            lane = c.subtract(position()).multiply(1, 0, 1).normalize();
+            laneFrom = position();
+            chargeAt = now + 14;
+            setState(S_CHARGE);
+            sound(HostSfx.RIDER_NEIGH, 3F, 1.1F);
+        }
+    }
+
+    /** The hollow: a well opens under you, and (when it is frenzied) where you are going. */
+    private void hollow(LivingEntity t) {
+        sound(SoundEvents.ANVIL_LAND, 2.2F, 0.4F);
+        server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.2, getZ(), 40, 1.6, 0.1, 1.6, 0.15);
+        well(t.position(), 5.5F, 50, 0.24F);
+        if (frenzied()) well(t.position().add(t.getDeltaMovement().multiply(1, 0, 1).scale(22)), 4.5F, 62, 0.2F);
     }
 
     private static float yawOf(Vec3 v) {
@@ -281,7 +387,7 @@ public class SoulRider extends RiderBoss {
                 l.sendParticles(ParticleTypes.CRIT, v.getX(), v.getY(), v.getZ(), 8, 0.3, 0.1, 0.3, 0.1);
                 continue;
             }
-            v.hurt(damageSources().mobAttack(this), 26);
+            rend(v, 0.20F, true);
             v.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
             Vec3 out = to.multiply(1, 0, 1).normalize();
             v.push(out.x * 1.2, 0.55, out.z * 1.2);
@@ -305,7 +411,7 @@ public class SoulRider extends RiderBoss {
             Vec3 to = v.position().subtract(position()).multiply(1, 0, 1);
             double along = to.dot(f);
             if (along < 0 || along > 9.5 || to.subtract(f.scale(along)).length() > 1.6) continue;
-            v.hurt(damageSources().mobAttack(this), 24);
+            rend(v, 0.18F, false);
             v.push(f.x * 1.1, 0.35, f.z * 1.1);
             v.hurtMarked = true;
         }
@@ -327,7 +433,8 @@ public class SoulRider extends RiderBoss {
             v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0));
         }
         summonShades(3, roars >= 2 ? 6 : 3);
-        heal(getMaxHealth() * 0.02F);
+        if (roars >= 2 && getTarget() != null) soulRain(getTarget(), roars >= 3 ? 20 : 12, 11F);
+        heal(getMaxHealth() * 0.01F);
     }
 
     // ------------------------------------------------------------------ felled: the knight is thrown clear
@@ -353,6 +460,7 @@ public class SoulRider extends RiderBoss {
         k.setTarget(getTarget());
         l.addFreshEntity(k);
         if (getTarget() instanceof net.minecraft.world.entity.player.Player p) SoulRiders.claim(p, k);
+        if (getTarget() instanceof ServerPlayer sp) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(sp, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDERDOWN);
         l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, k.getX(), k.getY() + 1, k.getZ(), 60, 1.0, 1.5, 1.0, 0.1);
         sound(SoundEvents.WITHER_BREAK_BLOCK, 1.6F, 0.6F);
     }

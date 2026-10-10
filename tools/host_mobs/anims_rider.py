@@ -283,8 +283,52 @@ def soul_rider(d):
         'rider_torso': rot((0, [24, 0, 0]), (2.0, [-12, 0, 0]), (2.4, [0, 0, 0])),
         'rider_right_arm': rot((0, [-160, 10, 20]), (1.8, [-150, 10, 20]), (2.4, HOLD_R)),
     })
+    # the brand (BRAND 120 ticks on the server, this is the cast): up in the stirrups, the horse's head thrown high, and the glaive couched
+    # out at whoever it names; held a long breath, then drawn back
+    brand = anim(1.6, False, {
+        **A(1.0, 14), **SEAT,
+        'body': rot((0, [0, 0, 0]), (0.4, [-14, 0, 0], 'easeOutQuad'), (1.2, [-14, 0, 0]), (1.6, [0, 0, 0])),
+        'neck': rot((0, [0, 0, 0]), (0.4, [12, 0, 0]), (1.2, [12, 0, 0]), (1.6, [0, 0, 0])),
+        'head_parts': rot((0, [0, 0, 0]), (0.4, [-26, 0, 0]), (1.2, [-26, 0, 0]), (1.6, [0, 0, 0])),
+        'jaw': rot((0, [0, 0, 0]), (0.4, [34, 0, 0]), (1.2, [34, 0, 0]), (1.6, [0, 0, 0])),
+        'left_front_leg': rot((0, [0, 0, 0]), (0.4, [-44, 0, 0], 'easeOutBack'), (1.2, [-40, 0, 0]), (1.6, [0, 0, 0])),
+        'left_front_lower': rot((0, [0, 0, 0]), (0.4, [52, 0, 0]), (1.2, [52, 0, 0]), (1.6, [0, 0, 0])),
+        'right_front_leg': rot((0, [0, 0, 0]), (0.45, [-36, 0, 0], 'easeOutBack'), (1.2, [-34, 0, 0]), (1.6, [0, 0, 0])),
+        'right_front_lower': rot((0, [0, 0, 0]), (0.45, [48, 0, 0]), (1.2, [48, 0, 0]), (1.6, [0, 0, 0])),
+        'rider_all': pos((0, [0, 0, 0]), (0.4, [0, 1.6, 1.4]), (1.2, [0, 1.6, 1.4]), (1.6, [0, 0, 0])),
+        'rider_torso': rot((0, [0, 0, 0]), (0.4, [10, 0, 0]), (0.65, [24, -10, 0], 'easeOutBack'), (1.2, [24, -10, 0]), (1.6, [0, 0, 0])),
+        'rider_head': rot((0, [0, 0, 0]), (0.65, [-22, 8, 0]), (1.2, [-22, 8, 0]), (1.6, [0, 0, 0])),
+        'rider_right_arm': rot((0, HOLD_R), (0.4, [-60, 10, 24], 'easeOutQuad'), (0.65, [-102, -4, 2], 'easeOutBack'), (1.2, [-102, -4, 2]), (1.6, HOLD_R)),
+        'rider_glaive': rot((0, [0, 0, 0]), (0.65, [84, 0, 0], 'easeOutBack'), (1.2, [84, 0, 0]), (1.6, [0, 0, 0])),
+        'rider_left_arm': rot((0, HOLD_L), (0.6, [-92, 12, -10]), (1.2, [-92, 12, -10]), (1.6, HOLD_L)),
+        'cloak': rot((0, [0, 0, 0]), (0.4, [-16, 0, 0]), (1.2, [-16, 0, 0]), (1.6, [0, 0, 0])),
+        'cloak3': rot((0, [0, 0, 0]), (0.5, [-20, 0, 0]), (1.2, [-20, 0, 0]), (1.6, [0, 0, 0])),
+    })
+    # the stomp (STOMP_WIND 12 ticks = 0.6 s to the slam): a short rear, the glaive raised, and the whole weight down on one blow that
+    # opens the well; it holds there, hooves planted, as the ground drinks
+    stomp = anim(1.8, False, {
+        **A(1.0, 12), **SEAT,
+        'body': m(rot((0, [0, 0, 0]), (0.2, [4, 0, 0]), (0.45, [-30, 0, 0], 'easeOutBack'), (0.58, [-31, 0, 0]), (0.64, [10, 0, 0], 'easeInExpo'), (0.9, [-2, 0, 0], 'easeOutBack'), (1.8, [0, 0, 0])),
+                  pos((0, [0, 0, 0]), (0.2, [0, -1, 0]), (0.45, [0, 2, 2.4], 'easeOutQuad'), (0.64, [0, -2.4, -2.4], 'easeInExpo'), (0.9, [0, 0, 0]))),
+        'neck': rot((0, [0, 0, 0]), (0.45, [16, 0, 0]), (0.64, [26, 0, 0], 'easeInExpo'), (1.2, [4, 0, 0]), (1.8, [0, 0, 0])),
+        'head_parts': rot((0, [0, 0, 0]), (0.45, [-30, 0, 0]), (0.64, [28, 0, 0], 'easeInExpo'), (1.2, [4, 0, 0]), (1.8, [0, 0, 0])),
+        'jaw': rot((0, [0, 0, 0]), (0.45, [40, 0, 0]), (0.64, [2, 0, 0], 'easeInExpo'), (1.8, [0, 0, 0])),
+        'left_front_leg': rot((0, [0, 0, 0]), (0.45, [-62, 0, 0], 'easeOutBack'), (0.64, [14, 0, 0], 'easeInExpo'), (1.2, [4, 0, 0]), (1.8, [0, 0, 0])),
+        'left_front_lower': rot((0, [0, 0, 0]), (0.45, [54, 0, 0]), (0.64, [0, 0, 0], 'easeInExpo'), (1.8, [0, 0, 0])),
+        'right_front_leg': rot((0, [0, 0, 0]), (0.5, [-54, 0, 0], 'easeOutBack'), (0.66, [12, 0, 0], 'easeInExpo'), (1.2, [4, 0, 0]), (1.8, [0, 0, 0])),
+        'right_front_lower': rot((0, [0, 0, 0]), (0.5, [50, 0, 0]), (0.66, [0, 0, 0], 'easeInExpo'), (1.8, [0, 0, 0])),
+        'left_hind_leg': rot((0, [0, 0, 0]), (0.45, [24, 0, 0]), (0.64, [-6, 0, 0], 'easeInExpo'), (1.8, [0, 0, 0])),
+        'right_hind_leg': rot((0, [0, 0, 0]), (0.45, [22, 0, 0]), (0.64, [-6, 0, 0], 'easeInExpo'), (1.8, [0, 0, 0])),
+        'rider_all': pos((0, [0, 0, 0]), (0.45, [0, 0.4, 2]), (0.64, [0, -0.6, -2], 'easeInExpo'), (1.2, [0, 0, 0])),
+        'rider_torso': rot((0, [0, 0, 0]), (0.45, [-14, 20, 0]), (0.64, [30, -8, 0], 'easeInExpo'), (1.2, [4, 0, 0]), (1.8, [0, 0, 0])),
+        'rider_right_arm': rot((0, HOLD_R), (0.45, [-170, 14, 24], 'easeOutBack'), (0.64, [-40, -10, 6], 'easeInExpo'), (1.3, [-44, -10, 6]), (1.8, HOLD_R)),
+        'rider_glaive': rot((0, [0, 0, 0]), (0.45, [-14, 0, 0]), (0.64, [96, 0, 0], 'easeInExpo'), (1.3, [96, 0, 0]), (1.8, [0, 0, 0])),
+        'rider_left_arm': rot((0, HOLD_L), (0.45, [-90, 0, -30]), (0.64, [-30, 0, -20]), (1.8, HOLD_L)),
+        'cloak': rot((0, [0, 0, 0]), (0.45, [-26, 0, 0]), (0.64, [50, 0, 0], 'easeInExpo'), (1.3, [6, 0, 0]), (1.8, [0, 0, 0])),
+        'cloak3': rot((0, [0, 0, 0]), (0.55, [-22, 0, 0]), (0.78, [74, 0, 0]), (1.5, [8, 0, 0]), (1.8, [0, 0, 0])),
+    })
     return pack(d.ident, {'idle': idle, 'walk': walk, 'gallop': gallop, 'charge': charge, 'reap': reap, 'thrust': thrust, 'siphon': siphon,
-                          'stagger': stagger, 'roar': roar, 'death': death, 'rise': rise_, 'attack': thrust})
+                          'stagger': stagger, 'roar': roar, 'death': death, 'rise': rise_, 'attack': thrust, 'brand': brand, 'stomp': stomp})
 
 
 from anims_knight import rider_knight  # noqa: E402,F401

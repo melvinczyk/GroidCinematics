@@ -82,7 +82,8 @@ public final class Wisps {
         MUSTER(true, true, 45, false), HOST(true, true, 90, true), RIDER(true, true, 60, true), RIDERNEAR(true, true, 150, true), ENVOY(true, true, 60, true), CLONE(true, true, 60, true),
         WARM(false, true, 600, false), HOT(true, true, 300, false), CAMP(true, true, 120, false), HOUNDS(true, true, 90, true), DEATH(true, true, 5, false),
         STANDARD(false, true, 600, false), BINDER(false, true, 600, false), CLERK(false, true, 600, false), DRUMMER(false, true, 600, false), BEAST(false, true, 600, false),
-        SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true);
+        SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true),
+        BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -168,6 +169,10 @@ public final class Wisps {
             case SPARK -> new String[]{
                     "Hold still. Have a spark. Don't tell anyone I can do that.",
                     "You look terrible. Here, a spark."};
+            case BRAND -> new String[]{"A BRAND! Stagger it, hit it from the side, before it bursts!", "It marked you! Break its guard, quick!"};
+            case WELL -> new String[]{"The ground's pulling! Get out of the ring, or jump when it bursts!", "A well! Run OUT, don't fight it!"};
+            case ABSORB -> new String[]{"Your golden hearts are gone. It burns them off. Don't lean on them, it won't let you.", "No absorption near him. It all goes. Fight with what you've got."};
+            case RIDERDOWN -> new String[]{"The horse is down! The knight's up, and he's worse on foot. Watch his feet.", "He's off the horse. Now he's angry. Stay out of the ring."};
             case AIR -> new String[]{"AIR! Up, now!", "You're drowning! Surface!"};
             case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!"};
         };
@@ -531,6 +536,7 @@ public final class Wisps {
             if (tc % 40 == 7) {
                 scout(level, p);
                 vitals(level, p);
+                WispReactions.tick(level, p);
                 if (mood != Mood.QUIET) {
                     visit(level, p, mood);
                 }
@@ -665,7 +671,10 @@ public final class Wisps {
         for (Kind k : new Kind[]{Kind.CLERK, Kind.STANDARD, Kind.BINDER, Kind.BEAST, Kind.DRUMMER})
             if (seen.containsKey(k) && warn(p, k, seen.get(k))) return;
         Mob rider = SoulRiders.active(level, p);
-        if (rider != null && rider.distanceTo(p) < 48) warn(p, Kind.RIDERNEAR);
+        if (rider != null && rider.distanceTo(p) < 48) {
+            warn(p, Kind.RIDERNEAR, rider);
+            if (!rider.hasEffect(MobEffects.GLOWING)) rider.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 6, 0, false, false));          // it keeps the rider lit through walls
+        }
     }
 
     /** Nearly dead in a fight: it spares a spark. */

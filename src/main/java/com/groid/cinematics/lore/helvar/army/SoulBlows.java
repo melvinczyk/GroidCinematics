@@ -45,6 +45,16 @@ public final class SoulBlows {
         if (!force && now - v.getPersistentData().getLong(LAST) < 8) return 0F;
         v.getPersistentData().putLong(LAST, now);
         float take = Math.max(0.1F, v.getMaxHealth() * fraction);
+        take(caster, v, take);
+        if (v instanceof Player) {
+            SoulFx.stream(level, v, caster, 14);
+            level.playSound(null, v.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.5F);
+        }
+        return take;
+    }
+
+    /** Takes exactly {@code take} health off {@code v} (a lethal one through hurt(), so a totem still answers it). */
+    private static void take(LivingEntity caster, LivingEntity v, float take) {
         var src = caster.damageSources().indirectMagic(caster, caster);
         if (v.getHealth() - take <= 0.5F) {                          // lethal: through hurt() so a totem still answers it, then by force
             v.invulnerableTime = 0;
@@ -59,11 +69,34 @@ public final class SoulBlows {
             v.animateHurt(0F);
             v.setLastHurtByMob(caster);
         }
+    }
+
+    /**
+     * The Soul Riders' blow: {@code amount} of true damage that first <b>destroys all the victim's absorption</b> (hearts and the effect), then
+     * takes the health the same way {@link #drink} does. No cooldown between blows. A stream of souls runs from a player into {@code caster}.
+     * Returns what was taken (0 for a creative player, one of Helvar's own, or a dead thing).
+     */
+    public static float tear(LivingEntity caster, LivingEntity v, float amount) {
+        if (!v.isAlive() || Aggro.hosts(v) || !(v.level() instanceof ServerLevel level)) return 0F;
+        if (v instanceof Player p && (p.isCreative() || p.isSpectator() || p.getAbilities().invulnerable)) return 0F;
+        strip(v);
+        float take = Math.max(0.1F, amount);
+        take(caster, v, take);
         if (v instanceof Player) {
-            SoulFx.stream(level, v, caster, 14);
+            SoulFx.stream(level, v, caster, 10);
             level.playSound(null, v.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.4F, 0.5F);
         }
         return take;
+    }
+
+    /** Burns away every absorption heart {@code v} has (and the effect that gave them). True if there was anything to burn. */
+    public static boolean strip(LivingEntity v) {
+        boolean had = v.getAbsorptionAmount() > 0 || v.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);
+        if (!had) return false;
+        v.removeEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);
+        v.setAbsorptionAmount(0F);
+        if (v.level() instanceof ServerLevel l) l.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, v.getX(), v.getY() + v.getBbHeight() * 0.6, v.getZ(), 14, 0.4, 0.6, 0.4, 0.06);
+        return true;
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
