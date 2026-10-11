@@ -248,6 +248,10 @@ public final class Wisps {
 
     /** A remark for a quiet moment: about where they are and what they are doing if there is something worth saying, else a quip. */
     public static String idle(RandomSource r, Player p) {
+        if (p.level() instanceof ServerLevel sl && r.nextInt(3) == 0) {                      // where they are: the dimension's own remarks
+            String d = WispKnow.idle(sl, r);
+            if (d != null) return d;
+        }
         String o = r.nextInt(3) != 0 ? observation(r, p) : null;
         return o != null ? o : IDLE[r.nextInt(IDLE.length)];
     }
@@ -975,22 +979,8 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).executes(c -> {
-            CommandSourceStack src = c.getSource();
-            net.minecraft.server.MinecraftServer server = src.getServer();
-            if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
-                src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
-                return 0;
-            }
-            src.sendSuccess(() -> Component.literal("Setting up voice hearing: downloading about 65 MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background."), true);
-            com.groid.cinematics.voice.VoiceSetup.run(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"),
-                    m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
-                    ok -> server.execute(() -> {
-                        if (ok) voiceReload.run();
-                        src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
-                    }));
-            return 1;
-        })).executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
+        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
+                .executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
@@ -1013,6 +1003,23 @@ public final class Wisps {
             return 1;
         })));
         e.getDispatcher().register(root);
+    }
+
+    /** {@code /wisp voice setup [large]}: downloads the speech library and model on the server (an operator runs it once). */
+    private static int setupVoice(CommandSourceStack src, boolean large) {
+        net.minecraft.server.MinecraftServer server = src.getServer();
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
+            src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Setting up voice hearing: downloading about " + (large ? "155" : "67") + " MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background."), true);
+        com.groid.cinematics.voice.VoiceSetup.run(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"), large,
+                m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
+                ok -> server.execute(() -> {
+                    if (ok) voiceReload.run();
+                    src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
+                }));
+        return 1;
     }
 
     private static ServerPlayer p0(CommandSourceStack src) {

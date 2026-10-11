@@ -811,7 +811,7 @@ public final class WispMind {
     private static String fill(String line, ServerLevel level, ServerPlayer p) {
         if (line.indexOf('{') < 0) return line;
         String near = WispPlayers.nearest(level, p);
-        return line.replace("{me}", p.getGameProfile().getName()).replace("{near}", near != null ? near : "your friend");
+        return line.replace("{me}", p.getGameProfile().getName()).replace("{near}", near != null ? near : "your friend").replace("{dim}", WispKnow.dimName(level));
     }
 
     /** Anything that wants them dead: Enemy mobs, monsters by category (modded bosses and swarms often are not {@code Enemy}), and anything already after them. */

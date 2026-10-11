@@ -23,6 +23,8 @@ import java.util.zip.ZipInputStream;
 public final class VoiceSetup {
     static final String JAR = "https://repo1.maven.org/maven2/com/alphacephei/vosk/0.3.45/vosk-0.3.45.jar";
     static final String MODEL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip";
+    /** The bigger English model (128 MB). On a laptop it was no better on the pack's words and five times slower, so it is not the default. */
+    static final String MODEL_LARGE = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
     private static volatile boolean running;
 
     private VoiceSetup() {}
@@ -41,7 +43,7 @@ public final class VoiceSetup {
     }
 
     /** Starts the download if nothing is running; {@code done} is told true/false at the end. */
-    public static void run(File root, Consumer<String> say, Consumer<Boolean> done) {
+    public static void run(File root, boolean large, Consumer<String> say, Consumer<Boolean> done) {
         if (running) {
             say.accept("Setup is already running.");
             return;
@@ -71,10 +73,10 @@ public final class VoiceSetup {
                 } finally {
                     Files.deleteIfExists(jar);
                 }
-                say.accept("Downloading the English speech model (41 MB)...");
+                say.accept("Downloading the English speech model (" + (large ? "128" : "41") + " MB)...");
                 Path zip = Files.createTempFile(root.toPath(), "model", ".zip");
                 try {
-                    fetch(http, MODEL, zip);
+                    fetch(http, large ? MODEL_LARGE : MODEL, zip);
                     Path tmp = root.toPath().resolve("model.tmp");
                     deleteTree(tmp);
                     try (ZipInputStream z = new ZipInputStream(Files.newInputStream(zip))) {

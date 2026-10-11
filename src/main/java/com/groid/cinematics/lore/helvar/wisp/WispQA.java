@@ -21,7 +21,7 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt"};
+    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
     private static final Map<String, List<Ask>> BY_WORD = new HashMap<>();
     private static final Map<String, Integer> DF = new HashMap<>();
@@ -155,6 +155,16 @@ public final class WispQA {
 
     public static int pools() {
         return pools;
+    }
+
+    /** The words the pool files are about (names, places, bosses): what speech-to-text most often gets wrong, so the Wisp listens for them by sound. */
+    static java.util.Set<String> subjects() {
+        return new java.util.TreeSet<>(OWNER.keySet());
+    }
+
+    /** How well this text matches a question it knows (0..1). */
+    public static double confidence(String text) {
+        return best(text).score();
     }
 
     /** An answer from a named pool (for lines it volunteers rather than answers), by temper like {@link #answer}; null if there is no such pool. */

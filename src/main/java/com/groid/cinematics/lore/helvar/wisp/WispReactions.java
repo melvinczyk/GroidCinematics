@@ -34,6 +34,11 @@ public final class WispReactions {
     public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         WispLore.dimension(p, e.getTo());
+        String known = WispKnow.entering(p.serverLevel(), p.serverLevel().random);
+        if (known != null) {
+            Wisps.remark(p, 0.7, 120, known);
+            return;
+        }
         if (e.getTo() == Level.NETHER) Wisps.remark(p, 0.7, 120, "The Nether. Everything here is on fire or about to be. Stay close.", "Hot. Watch the ceilings, the lava and the ghasts. In that order.");
         else if (e.getTo() == Level.END) Wisps.remark(p, 0.2, 120, "The End. I don't think I'm allowed past here. Good luck.");
         else if (e.getTo() == Level.OVERWORLD && e.getFrom() != Level.OVERWORLD) Wisps.remark(p, 0.7, 120, "Back under a sky. I missed it. Mostly the light.", "Home, or near enough.");
@@ -99,6 +104,7 @@ public final class WispReactions {
         if (p.isCreative() || p.isSpectator()) return;
         WispFights.tick(level, p);
         WispLore.tick(level, p);
+        WispKnow.tick(level, p);
         long now = level.getGameTime();
         int debt = p.getPersistentData().getInt(SoulRiders.DEBT);
         if (debt >= 3) {

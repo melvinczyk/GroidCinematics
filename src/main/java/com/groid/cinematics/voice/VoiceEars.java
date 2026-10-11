@@ -38,9 +38,8 @@ public class VoiceEars implements VoicechatPlugin {
     private static final class Ear {
         OpusDecoder dec;
         Vosk.Rec rec;
-        int carry = -1;                                                           // a 48 kHz sample left over from the 3-into-1 step, or -1
+        final Audio audio = new Audio();
         long lastPacket;
-        int phase;
     }
 
     private static final Map<UUID, Ear> EARS = new ConcurrentHashMap<>();
@@ -117,22 +116,21 @@ public class VoiceEars implements VoicechatPlugin {
             if (opus == null || opus.length == 0) {                                // they let go of the key: whatever is half-said is done
                 say(p, ear.rec.finish());
                 ear.dec.resetState();
-                ear.carry = -1;
                 return;
             }
             if (now - ear.lastPacket > 1500) ear.rec.reset();                       // a fresh burst of speech: nothing carried over
             ear.lastPacket = now;
-            short[] pcm = ear.dec.decode(opus), low = new short[pcm.length / 3 + 1];
-            int n = 0;
-            for (int i = 0; i + 2 < pcm.length; i += 3) low[n++] = (short) ((pcm[i] + pcm[i + 1] + pcm[i + 2]) / 3);     // 48 kHz to 16 kHz: the average of three is a cheap low-pass
-            if (ear.rec.accept(java.util.Arrays.copyOf(low, n))) say(p, ear.rec.result());
+            short[] low = ear.audio.to16k(ear.dec.decode(opus));
+            if (ear.rec.accept(low)) say(p, ear.rec.result());
         } catch (Throwable t) {
             EARS.remove(id);                                                       // a broken decoder or recognizer is rebuilt on the next packet
         }
     }
 
-    private static void say(ServerPlayer p, String text) {
-        if (text == null || text.isBlank() || p.getServer() == null) return;
+    private static void say(ServerPlayer p, java.util.List<Vosk.Alt> readings) {
+        if (readings.isEmpty() || p.getServer() == null) return;
+        String text = com.groid.cinematics.lore.helvar.wisp.WispHearing.pick(readings.stream().map(Vosk.Alt::text).toList());
+        if (text.isBlank()) return;
         p.getServer().execute(() -> Wisps.hearVoice(p, text));
     }
 
