@@ -122,7 +122,7 @@ final class WispRoutine {
 
     static String label(Chore c) {
         return switch (c) {
-            case SORT_INV -> "sort your inventory";
+            case SORT_INV -> "put your stuff away";
             case SORT_CHEST -> "sort your chests";
             case STASH -> "put your things away";
         };
@@ -179,18 +179,10 @@ final class WispRoutine {
     private static boolean worth(ServerLevel level, ServerPlayer p, Chore c) {
         var inv = p.getInventory();
         switch (c) {
-            case SORT_INV -> {
-                List<ItemStack> before = new ArrayList<>();
-                for (int i = 9; i < 36; i++) before.add(inv.getItem(i));
-                List<ItemStack> after = WispSort.tidy(before);
-                int diff = 0;
-                for (int i = 0; i < 27; i++) if (!ItemStack.matches(before.get(i), i < after.size() ? after.get(i) : ItemStack.EMPTY)) diff++;
-                return diff >= 4;
-            }
-            case STASH -> {
+            case SORT_INV, STASH -> {                                          // "sort my inventory" now means put it away, as a stash
                 int full = 0;
                 for (int i = 9; i < 36; i++) if (!inv.getItem(i).isEmpty()) full++;
-                return full >= 12 && WispStash.check(level, p) == null;
+                return full >= 12 && WispStash.check(level, p) == null && !WispStash.types(level, p).isEmpty();
             }
             default -> {
                 var be = WispSort.target(level, p);
@@ -237,9 +229,8 @@ final class WispRoutine {
             return WispMind.L(WispLines.say(p, "routine_no"));
         }
         return switch (c) {
-            case SORT_INV -> WispSort.inventory(level, p, w);
             case SORT_CHEST -> WispSort.chest(level, p, w);
-            case STASH -> {
+            case SORT_INV, STASH -> {
                 String why = WispStash.check(level, p);
                 if (why != null) yield WispMind.L(why);
                 w.stash();

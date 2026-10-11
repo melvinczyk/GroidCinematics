@@ -47,6 +47,15 @@ final class WispScanAsk {
         return null;
     }
 
+    private static final String ARMY_WORD = "(?:army|armies|host|hosts|horde|hordes|warband|war band|soldiers|troops|legion|camp|camps|war camp|banner|banners|his men|helvars (?:army|host|men|soldiers|forces|camp)|the enemy|enemy army)";
+    private static final Pattern ARMY = Pattern.compile("^(?:(?:where|wheres|where is|where are|which way|what direction|how far|how close|how near|is|are|is there|are there|any|see any|do you see|can you see|do you sense|tell me where|show me|find|locate|point me to|take me to|lead me to|how far away)(?: is| are)?(?: the| an?| any| his| that)? (?:nearest |closest )?" + ARMY_WORD
+            + "(?: is| are)?(?: coming| near| nearby| around| close| away| from here| from me| right now| now| at| still| left| going| headed| heading)*(?: [a-z ]{0,20})?|" + ARMY_WORD + " (?:where|nearby|near|around|location|status|report)|is (?:an? |the )?" + ARMY_WORD + " coming|(?:any|got any) (?:armies|hosts|camps) (?:near|nearby|around)(?: me| here)?)$");
+
+    /** "Where is the army", "is there an army nearby", "how far is the camp": about Helvar's hosts and camps. */
+    static boolean army(String text) {
+        return ARMY.matcher(plain(text)).matches();
+    }
+
     /** "Where is the nearest blaze": only a mob, which the caller makes sure of. */
     static String where(String text) {
         Matcher m = WHERE.matcher(plain(text));
@@ -62,6 +71,6 @@ final class WispScanAsk {
     }
 
     public static void main(String[] args) {
-        for (String a : args) System.out.println(a + "  ->  " + read(a) + (where(a) != null ? "  where:" + where(a) : ""));
+        for (String a : args) System.out.println(a + "  ->  " + read(a) + (where(a) != null ? "  where:" + where(a) : "") + (army(a) ? "  ARMY" : ""));
     }
 }

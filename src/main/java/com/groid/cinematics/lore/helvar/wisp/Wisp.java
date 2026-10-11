@@ -286,6 +286,7 @@ public final class Wisp extends PathfinderMob {
 
     public boolean halt() {
         boolean was = task != Task.NONE || gathering() || inside();
+        preset = null;
         if (level() instanceof ServerLevel sl0) closeLid(sl0);
         if (!haul.isEmpty() && level() instanceof ServerLevel sl && owner != null) {
             Player p = sl.getPlayerByUUID(owner);
@@ -456,6 +457,7 @@ public final class Wisp extends PathfinderMob {
 
     /** Queues a line. {@code first}: ahead of what already waits. At most a few wait: it never builds up a backlog of talk. It stays until they are said. */
     public void tell(String text, boolean first) {
+        if (System.getProperty("groidcine.autoshot") != null) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] tells '{}'", text);
         if (first) lines.addFirst(text);
         else if (lines.size() < 5) lines.addLast(text);
         bye = false;
@@ -587,6 +589,7 @@ public final class Wisp extends PathfinderMob {
                         if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
                             java.util.List<ItemStack> got = WispItems.take(sl, cur.chest(), sp, cur.want().and(st -> roomFor(sp, st)), cur.count());
                             if (!got.isEmpty()) {
+                                WispStash.fetched(sp, sl, cur.chest(), got);              // so "put it back" knows where it came from
                                 haul.addAll(got);
                                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
                             }
@@ -690,7 +693,16 @@ public final class Wisp extends PathfinderMob {
 
     /** Sets off to put its player's things away: to them, takes what goes into their chests, carries it to each chest, opens it, puts it in, closes it, and goes back. */
     public void stash() {
+        stash(null);
+    }
+
+    /** What a put-away trip carries when it is not the usual "everything that has a place" ({@link WispStash#putBack}): worked out when it reaches them. */
+    private java.util.function.Supplier<WispStash.Plan> preset;
+
+    /** A stash trip carrying only what {@code plan} picks (null: the usual stash). */
+    public void stash(java.util.function.Supplier<WispStash.Plan> plan) {
         halt();
+        preset = plan;
         deposits.clear();
         stashTypes.clear();
         stashStarted = false;
@@ -1128,12 +1140,19 @@ public final class Wisp extends PathfinderMob {
             }
             case 1 -> {                                                                    // take one kind of item, the next in the pack, and nothing else
                 String why = WispStash.check(sl, sp);
+                WispStash.Plan plan = null;
+                if (why == null && preset != null) {                                   // a put-back: only these things, in one go
+                    WispStash.Plan pre = preset.get();
+                    preset = null;
+                    stashStarted = true;
+                    if (pre.deposits().isEmpty()) why = pre.why();
+                    else plan = pre;
+                }
                 if (why == null && !stashStarted) {
                     stashStarted = true;
                     stashTypes.addAll(WispStash.types(sl, sp));
                     if (stashTypes.isEmpty()) why = WispStash.NOTHING;
                 }
-                WispStash.Plan plan = null;
                 while (why == null && plan == null && !stashTypes.isEmpty()) {
                     WispStash.Plan next = WispStash.plan(sl, sp, stashTypes.pollFirst());
                     if (!next.deposits().isEmpty()) plan = next;                           // nothing fitted this kind any more: on to the next

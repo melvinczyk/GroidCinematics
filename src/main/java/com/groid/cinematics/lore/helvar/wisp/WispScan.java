@@ -56,6 +56,31 @@ final class WispScan {
         return new Target(e -> e.getType() == type, WispMind.nameOf(type), boss, null);
     }
 
+    /** "Where is the army": his hosts on the march (nearest first, with how far and which way, and what they are after) and his camps in this world. */
+    static List<String> army(ServerLevel level, ServerPlayer p) {
+        List<String> out = new ArrayList<>();
+        var hosts = new ArrayList<>(com.groid.cinematics.lore.helvar.army.HostDirector.data(level.getServer()).hosts);
+        hosts.removeIf(h -> h.broken);
+        if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD && !hosts.isEmpty()) {
+            hosts.sort((a, b) -> Double.compare(Math.hypot(a.x - p.getX(), a.z - p.getZ()), Math.hypot(b.x - p.getX(), b.z - p.getZ())));
+            var h = hosts.get(0);
+            int d = (int) Math.round(Math.hypot(h.x - p.getX(), h.z - p.getZ()));
+            String after = p.getUUID().equals(h.player) ? "It's coming for you." : h.objective != null ? "It's marching on " + (h.objectiveName.isBlank() ? "a village" : h.objectiveName) + "." : "";
+            out.add((d < 48 ? "Right here! " : "") + "His army is " + d + " blocks " + Wisps.compass(p, h.x, h.z) + "." + (after.isEmpty() ? "" : " " + after)
+                    + (h.materialized ? " Go for the banner." : " Still a column on the road."));
+            if (hosts.size() > 1) out.add("And " + (hosts.size() - 1) + " more host" + (hosts.size() == 2 ? "" : "s") + " out there.");
+        }
+        var camps = new ArrayList<com.groid.cinematics.lore.helvar.army.Camps.Camp>();
+        for (var c : com.groid.cinematics.lore.helvar.army.Camps.data(level).camps) if (c.dim == level.dimension()) camps.add(c);
+        if (!camps.isEmpty()) {
+            camps.sort((a, b) -> Double.compare(a.pos.distSqr(p.blockPosition()), b.pos.distSqr(p.blockPosition())));
+            var c = camps.get(0);
+            out.add("Nearest war camp: " + (int) Math.round(Math.sqrt(c.pos.distSqr(p.blockPosition()))) + " blocks " + Wisps.compass(p, c.pos.getX(), c.pos.getZ()) + (camps.size() > 1 ? ", one of " + camps.size() + "." : "."));
+        }
+        if (out.isEmpty()) out.add(pick(level.random, "No army on the march. No camps either. Enjoy it.", "Nothing of his marching that I can feel. Quiet. For now.", "No host out. You'd hear the horn first, and so would I."));
+        return out;
+    }
+
     /** The answer, or null if this is not a surroundings question it can place. */
     static List<String> answer(ServerLevel level, ServerPlayer p, String text) {
         WispScanAsk.Q q = WispScanAsk.read(text);

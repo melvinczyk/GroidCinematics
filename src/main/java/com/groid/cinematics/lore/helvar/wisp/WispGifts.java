@@ -172,6 +172,7 @@ public final class WispGifts {
     static void autoAid(ServerLevel level, ServerPlayer p, Wisp w) {
         if (level.getGameTime() < p.getPersistentData().getLong("GroidWispAid")) return;
         for (String line : aid(level, p, w)) w.tell(line, false);
+        WispMind.autoHelped(p, level.getGameTime());
     }
 
     /** "WISP!!!": it looks them over and does the most useful thing it can (an effect, once a minute), and says what it sees. */
@@ -208,7 +209,7 @@ public final class WispGifts {
                     p.removeEffect(MobEffects.WITHER);
                 }
                 p.addEffect(fx);
-                d.putLong("GroidWispAid", now + 20 * 60);
+                d.putLong("GroidWispAid", now + Math.round(20 * 60 * WispFeelings.cooldownFactor(p, now)));
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.4, 0.7, 0.4, 0.02);
                 out.add(say);
             } else out.add("I've given all I can for now. Get clear!");

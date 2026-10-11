@@ -1,9 +1,11 @@
-# The Wisp as a companion (0.45.0)
+# The Wisp as a companion (0.46.0)
 
 No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.txt` (feelings, memory, moods) and `wisp_lines_world.txt` (errands, proactive remarks, banter), loaded by `WispLines`. Each `=section` has `n:` / `s:` / `k:` lines (neutral / cold / warm), plus the Q&A pools in `qa/` (`wisp_qa_talk.txt` is small talk). How messages are understood is in `wisp_understanding.md`.
 
 ## Abilities
-- **Sort** (`WispSort`, intent SORT): "sort my inventory" tidies the backpack (slots 9-35; hotbar, armour and off hand are left alone). "Sort this chest" tidies the storage the player looks at, else the nearest of theirs within 12 blocks. Same safety rules as stash: their own, never loot or Lootr.
+- **Sort / put away** (`WispStash`, intents SORT and STASH): "sort my stuff", "sort my inventory", "put my stuff away" all mean the same: the main pack (slots 9-35) goes to their own chests within 24 blocks. Each stack goes to the chest that already holds that item, else to a chest whose stacks are at least half of its kind (a shared narrow item tag, at most 300 members: logs, ores, ingots...; or the same non-vanilla mod: Apotheosis gems with gem dust). A chest needs 3+ stacks to have a theme. Items carrying data (enchanted books, gems, potions) only go where that same item already is. Hotbar, gear, food, named things and shulkers stay. "Sort this chest" still tidies the chest they look at (`WispSort`).
+- **Put back** (`WispUndo` reads, `WispStash.putBack`, intent PUTBACK): every fetch from a chest is logged (15 min). "Put it back" returns it to the chest it came from; "put my gem dust back / away", "return the iron" stores that thing (from the fetch log first, then where it belongs, else the nearest chest with room). Carried by the stash trip, so "undo" takes it out again.
+- **Nevermind** (`WispUndo.nevermind`, intent UNDO slot `last`): "wait nevermind", "cancel that", "scratch that", "I changed my mind" take back the last thing within 5 minutes: a junk entry comes off, a fetch goes back, a put-away comes out, a colour changes back; else the job under way stops.
 - **Give** (`WispGive` + `Wisp.Task.DELIVER`): "give Nate my diamond sword" / "send 5 iron to Sam". The item is taken from the giver; the Wisp flies it over (and slips ahead over long distances) and says "{from} is giving you {item}" in a bubble and in the recipient's chat. Same dimension only. If it can't hand the item over (player gone, too far, too long), it brings it back. If the recipient's inventory is full, the item lands at their feet.
 - **Knowledge** (`WispAsk` reads the question, `WispKnowledge` answers from the game's own data, so modded content is covered). Only cheap lookups: nothing is indexed in the background.
   - mob drops: the loot table, rolled 40 times as if the player killed it
@@ -21,6 +23,9 @@ No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.
 - "What's my name", "what's my favourite food", "do you remember my dog", "what do you know about me" recall it.
 - "Forget what I told you" (or "forget my name") forgets what they told it, but keeps the events.
 - Brought up unprompted at most once an hour (`mem_*` lines). When the player comes back after hours or days, it welcomes them back (`back_*`).
+
+## Thanks
+After work it was asked for (fetch, put away, deliver, find, a favour...) it expects a thanks within 150 s of finishing. None: regard -1.5, and now and then "You're welcome, by the way." A thanks after help it gave unasked (a heal, a cure, a caught fall) counts double and gets its own reply.
 
 ## Feelings (`WispAffect`)
 - Emotional sentences are read as feelings, not commands: love, praise, thanks, missed, cold toward the Wisp; sad, grief, happy, proud, scared, tired, bored, angry, lonely about the player.
@@ -48,11 +53,11 @@ Regard and grudge live in `WispFeelings`. Behaviour by tier:
 
 | Tier | What it does |
 |---|---|
-| Cool | Refuses favours a quarter of the time (`refuse_cool`). |
-| Hurt | Refuses most favours (`refuse_hurt`). Heals or cures only half the time. Warns once that it will stop hiding them (`revenge_warn`). |
-| Fed up | Refuses everything except stop/go/sorry/feelings. Stops healing. Goes silent: no chatter or remarks, answers "..." (`silent_*`). The silence lasts until an apology or regard recovers. |
+| Cool | Ignores a quarter of chatter (jokes, tricks, small talk). Sometimes mutters as it works. |
+| Hurt | Turns down most chatter. Grumbles half the time as it works ("I'll do it. I'm still sore, though."). Heals or cures only half the time. Warns once that it will stop hiding them (`revenge_warn`). |
+| Fed up | Turns down all chatter, and goes silent for it ("...") until an apology. Still does every request, always with a grumble. Stops healing. |
 
-Tier changes are announced as they happen (`bond_*`, `tier_*`).
+Since 0.46.0 a cold Wisp never refuses or ignores a request (errands, answers, help): an assistant that sulks was useless. Its mood shows in what it says (`WispMoods.grumble`), what chatter it answers, its healing and its cooldowns. Tier changes are announced as they happen (`bond_*`, `tier_*`).
 
 **Revenge** (config `wispRevenge`, default on). Canon: the Wisp is not in Helvar's ledger and he doesn't know it exists. A Wisp pushed this far stops dimming its player:
 - It only happens while the player is fed up, the grudge is at least 50, and there was an offence in the last 10 minutes; at most once every 20 minutes.
@@ -78,7 +83,7 @@ Not offences: summoner scrolls (removed in 0.45.0). The Wisp cannot be hit at al
 
 **Kindnesses:**
 - breeding animals (+1), curing a zombie villager (+4), taming an animal (+2), giving another player something through it (+1)
-- a gift (`WispMoods.present`): said ("here, have a cookie", "this is for you", "I brought you a flower": the thing named from their inventory, else what they hold), or tossed to it (dropped while looking at it, within 6 blocks). Flowers, glow berries, cookies, cake, glowstone, amethyst, diamonds... Once every 10 minutes it takes one: +3, and it counts as an apology. Something else is thanked for and left with them. (Right-clicking still works, but it floats beside them, so it rarely can be.)
+- a gift (`WispMoods.present`): said ("here, have a cookie", "this is for you", "I brought you a flower": the thing named from their inventory, else what they hold, else what they dropped near it in the last 30 s), or tossed to it (dropped while looking at it, within 6 blocks). Flowers, glow berries, cookies, cake, glowstone, amethyst, diamonds, and any mod's treats by name (candy, sweets, pie, chocolate, honey, berries, banshee powder, glowing and soul things). Once every 10 minutes (6 when it adores them) it takes one: +3, a little dance, and it counts as an apology. A dropped thing it doesn't want: "Thanks, but I don't want that", left on the ground. (Right-clicking still works, but it floats beside them, so it rarely can be.)
 
 ## Director (`WispDirector`)
 Unprompted remarks, each with its own long cooldown, all through `Wisps.remarkAs` (so "stop commenting" and sulking silence them):
@@ -115,7 +120,19 @@ End things (the Obliterator, the Pursuer, the Ender Guardian, the Void Worm) are
 Emotes (`Wisp.emote`: spin, twirl, flip, nod, shake, hop, bounce, wiggle, look about, droop) are synced and drawn by the renderer. Left idle and quiet, it fidgets every 35-95 s (droops sleepily at night). Replies gesture: a hop for hello, a nod for yes, a shake for no, a wiggle for thanks, a twirl for a laugh. Tricks: flip, spin, dance, sing, wave, bow, fireworks, jig, waltz, disco, breakdance, figure eight, hop, zoom, juggle, high five ("dance" picks one of the dances). The idle is the Nether Expansion's at half pace and gentler tilt.
 
 ## Warnings
-Urgent warnings (creeper, drowning, the Warden, a ghast, his riders and hosts...) put it right in front of the player's face with one short line (the first sentence) in red, then it goes back.
+Urgent warnings (creeper, drowning, the Warden, a ghast, his riders, hosts and a host mustering: everyone within earshot of the horn...) put it right in front of the player's face with one short line (the first sentence) in red, then it goes back.
+
+## Cooldowns
+Its unasked help rests between uses: a cure 90 s, a heal 60 s, an emergency aid 60 s; favours asked for have their own (`WispGifts.Gift`). All are multiplied by `WispFeelings.cooldownFactor`: x0.6 when it adores them, x0.8 friendly, x1 neutral, up to x5 when cold.
+
+## Idle talk
+Idle remarks are never repeated to a player within 45 minutes (`Wisps.idle`). Besides the dimension, their gear and the time, it remarks on who and what is about (`Wisps.company`, 20 blocks): other players by name, other wisps, their pet, villagers, an iron golem, a crowd of the dead, herds, water, lava, a high level.
+
+## The army
+"Where is the army", "is there an army nearby", "how far is the camp" (`WispScanAsk.army`, `WispScan.army`): the nearest of his hosts (distance, direction, whether it is coming for them or marching on a village, still a column or on the field), how many more, and the nearest war camp.
+
+## Help
+"Wisp, help" / "what can you do" puts every topic in their chat (once a minute at most) and says the short tour; "help sorting", "help junk"... says just that topic (`WispGuide`).
 
 ## Its spot
 `/wispspot left|right|side|ahead|height <blocks>|reset` is a server command stored on the player and carried by their Wisp: everyone sees each Wisp where its own player put it. (Before 0.45.0 it was a client setting applied to every Wisp you saw.)
@@ -127,8 +144,9 @@ With other players within 20 blocks (32 on voice), an unnamed message only count
 Whisper: clips shorter than 1 s used to be dropped by whisper.cpp; utterances are now padded to 1.5 s, trimmed and levelled, decoded with beam search, and primed with the pack's names, commands and online players. Pauses in voice activation within 300 ms (900 ms for a short start) join one utterance. `/wisp voice setup whisper base|small|medium|turbo` (small is the default; turbo is CPU-heavy).
 
 ## Testing
-- Text only: `WispTalk --cases tools/wisp_cases.txt` (201), `WispContext --cases tools/wisp_context_cases.txt`, `WispAffect "..."`, `WispMemory "..."`.
+- Text only: `WispTalk --cases tools/wisp_cases.txt` (220), `WispUndo "..."` (nevermind / put back), `WispContext --cases tools/wisp_context_cases.txt`, `WispAffect "..."`, `WispMemory "..."`.
 - `WispContext --splits tools/wisp_split_cases.txt` (several requests in one message), `WispView "..."` (opinion questions), `WispCalc "..."` (sums, stacks, coordinates).
+- In game: `./gradlew runClient -Pautoshot=wisplisten` replays a chat that went wrong (a swear, help, sort, put it back, junk and nevermind), sorting by theme, the army, a thanks and a treat.
 - In game: `./gradlew runClient -Pautoshot=wispsmart` runs opinions, "it", the moment, sums, two requests in one, a gift, a learned chore offered and accepted, and close-ups of its body.
 - In game: `./gradlew runClient -Pautoshot=wispcompanion` runs memory, feelings, both sorts, knowledge, a delivery, an offence, refusal and an apology. In autoshot runs every message's reading and reply is logged (`[wisp] heard ... / says ...`).
 - Dev commands: `/groidlore wispreset` (forget feelings and memories for this player), `/groidlore wispgivetest` (a delivery to yourself).

@@ -85,6 +85,9 @@ final class WispBrain {
     private static final String[] WITHER_LINES = {"Wither! Out, out, OUT.", "That's the wither. Gone. Careful.", "Not the wither. Not on my shift."};
     private static final String[] BOTH_LINES = {"You were a mess. Cleaned and patched.", "Cleared the nasty stuff and patched you up. Please be careful.", "Both at once. You owe me a torch."};
 
+    /** Seconds it rests after curing, after healing, unasked (times {@link WispFeelings#cooldownFactor}). */
+    static final int CURE_REST = 90, HEAL_REST = 60;
+
     /** Four times a second per player. The cheap tests come first: nearly every call ends at the first line. */
     static void reflex(ServerLevel level, ServerPlayer p, long now) {
         if (p.isCreative() || p.isSpectator() || !p.isAlive() || paused(p, AID, now)) return;
@@ -111,14 +114,16 @@ final class WispBrain {
         // act first, then let it be seen: it is the help that has to be quick
         acted(p, now);
         RandomSource r = level.random;
+        double slow = WispFeelings.cooldownFactor(p, now);                         // it rests between helps: less when it adores them, more when it is cold
         if (bad != null) {
             for (MobEffect e : bad) p.removeEffect(e);
-            d.putLong(R_CURE, now + 20 * 10);
+            d.putLong(R_CURE, now + Math.round(20 * CURE_REST * slow));
         }
         if (heal) {
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 1, true, true));
-            d.putLong(R_HEAL, now + 20 * 25);
+            d.putLong(R_HEAL, now + Math.round(20 * HEAL_REST * slow));
         }
+        WispMind.autoHelped(p, now);                                               // done unasked: a thanks for it means more
         String[] pool = heal && bad != null ? BOTH_LINES : heal ? HEAL_LINES : wither ? WITHER_LINES : CURE_LINES;
         String line = pool[r.nextInt(pool.length)];
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.4, 0.7, 0.4, 0.03);

@@ -79,7 +79,7 @@ public final class Wisps {
      * fond of it gets it for any kind); {@code cool}: seconds before it says this kind again; {@code urgent}: worth coming for even to a player who sent it away.
      */
     public enum Kind {
-        MUSTER(true, true, 45, false), HOST(true, true, 90, true), RIDER(true, true, 60, true), RIDERNEAR(true, true, 150, true), ENVOY(true, true, 60, true), CLONE(true, true, 60, true),
+        MUSTER(true, true, 45, true), HOST(true, true, 90, true), RIDER(true, true, 60, true), RIDERNEAR(true, true, 150, true), ENVOY(true, true, 60, true), CLONE(true, true, 60, true),
         WARM(false, true, 600, false), HOT(true, true, 300, false), CAMP(true, true, 120, false), HOUNDS(true, true, 90, true), DEATH(true, true, 5, false),
         STANDARD(false, true, 600, false), BINDER(false, true, 600, false), CLERK(false, true, 600, false), DRUMMER(false, true, 600, false), BEAST(false, true, 600, false),
         SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true),
@@ -259,8 +259,32 @@ public final class Wisps {
 
     private static final String[] BYE = {"I'll be around.", "Say 'wisp' if you need me.", "Stay unwritten.", "Don't get entered without me.", "Bye for now.", "Shout if it gets bad.", "Back to the quiet."};
 
-    /** A remark for a quiet moment: about where they are and what they are doing if there is something worth saying, else a quip. */
+    /** What it said idly to each player lately (line -> when, ms): so it does not say the same thing twice within {@link #FRESH_MS}. */
+    private static final Map<UUID, Map<String, Long>> SAID = new HashMap<>();
+    private static final long FRESH_MS = 45 * 60 * 1000;
+
+    /** A remark for a quiet moment, one it has not made to them lately: about where they are, who and what is around, what they are doing, else a quip. */
     public static String idle(RandomSource r, Player p) {
+        Map<String, Long> said = SAID.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        long nowMs = System.currentTimeMillis();
+        said.values().removeIf(t -> nowMs - t > FRESH_MS);
+        String line = null;
+        for (int i = 0; i < 10; i++) {
+            String c = idleOnce(r, p);
+            if (c == null || said.containsKey(c)) continue;
+            line = c;
+            break;
+        }
+        if (line == null) {                                                                   // everything it thought of was said lately: a quip it has not used
+            java.util.List<String> fresh = new java.util.ArrayList<>();
+            for (String q : IDLE) if (!said.containsKey(q)) fresh.add(q);
+            line = fresh.isEmpty() ? IDLE[r.nextInt(IDLE.length)] : fresh.get(r.nextInt(fresh.size()));
+        }
+        said.put(line, nowMs);
+        return line;
+    }
+
+    private static String idleOnce(RandomSource r, Player p) {
         if (p instanceof ServerPlayer sp) {                                                  // how it feels about them colours what it says
             String m = WispFeelings.idleMood(sp, sp.serverLevel().getGameTime(), r);
             if (m != null) return m;
@@ -274,7 +298,43 @@ public final class Wisps {
             if (d != null) return d;
         }
         String o = r.nextInt(3) != 0 ? observation(r, p) : null;
+        if (o == null && r.nextBoolean()) o = company(r, p);
         return o != null ? o : IDLE[r.nextInt(IDLE.length)];
+    }
+
+    /** Who and what is about (one cheap look, 20 blocks): other players and their wisps, villagers, pets, animals, the dead. Null if nothing worth a word. */
+    static String company(RandomSource r, Player p) {
+        if (!(p.level() instanceof ServerLevel l)) return null;
+        java.util.List<String> o = new java.util.ArrayList<>();
+        int hostile = 0, animals = 0, villagers = 0;
+        String pet = null, friend = null;
+        boolean otherWisp = false, golem = false;
+        for (var e : l.getEntities(p, p.getBoundingBox().inflate(20), e -> e.isAlive())) {
+            if (e instanceof Wisp w2) otherWisp |= !p.getUUID().equals(w2.owner());
+            else if (e instanceof ServerPlayer op) friend = op.getGameProfile().getName();
+            else if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() && p.getUUID().equals(t.getOwnerUUID())) pet = t.hasCustomName() ? t.getCustomName().getString() : t.getType().getDescription().getString().toLowerCase(java.util.Locale.ROOT);
+            else if (e instanceof net.minecraft.world.entity.npc.AbstractVillager) villagers++;
+            else if (e instanceof net.minecraft.world.entity.animal.IronGolem) golem = true;
+            else if (e instanceof net.minecraft.world.entity.monster.Enemy) hostile++;
+            else if (e instanceof net.minecraft.world.entity.animal.Animal) animals++;
+        }
+        if (friend != null) o.add(pick(r, "Oh, " + friend + "'s here. Say hi. I'll glow politely.", friend + " is close. Two of you, one of me. I like these odds.", "Is " + friend + " following us, or are we following " + friend + "?",
+                "Hi, " + friend + ". I'm the good-looking light."));
+        if (otherWisp) o.add(pick(r, "Another wisp! We don't get out much.", "That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.", "Wisps in pairs. Helvar's ledger hates this one trick.",
+                "I'm not saying I'm brighter than that other wisp. I'm thinking it, loudly."));
+        if (pet != null) o.add(pick(r, "Your " + pet + " is here. Best one in the world, don't tell it I said so.", "Hello, " + pet + ". I'd pat you, but, you know. No hands.", "Your " + pet + " keeps an eye on you. Good. Two eyes, plus my glow."));
+        if (villagers >= 3) o.add(pick(r, "Villagers. " + villagers + " of them. All humming at once.", "A village. Watch the trades, they drive a hard bargain for people with no arms.", "So many villagers. If one says 'hrm' at me again I'll flicker."));
+        if (golem) o.add("An iron golem. I respect anyone that holds flowers and punches zombies into orbit.");
+        if (hostile >= 4) o.add(pick(r, hostile + " of the dead about. Want me to light them up? Ask 'what's around'.", "It's crowded with things that want you dead. " + hostile + ", if I'm counting right.",
+                "Lot of monsters around. Keep your back to a wall. I'll keep my glow on them."));
+        else if (hostile > 0 && r.nextBoolean()) o.add(pick(r, "Something's moving out there. Keep an eye open.", "I can hear one of them shuffling about. Just the one, I think."));
+        if (animals >= 6 && hostile == 0) o.add(pick(r, "Lots of animals around. Peaceful. I don't trust peaceful, but I'll allow it.", "Look at all these creatures. None of them want to kill you. Refreshing.", "A whole herd. Dinner, or friends? Your call."));
+        BlockPos at = p.blockPosition();
+        if (l.getBlockState(at.below()).is(net.minecraft.world.level.block.Blocks.SAND) && l.isDay()) o.add("Sand underfoot. Somewhere a cactus is waiting for you.");
+        if (p.isInWater()) o.add(pick(r, "Swimming. I'll stay up here, being dry and smug.", "Mind your air. I'm watching the bubbles."));
+        if (p.isInLava() || l.getBlockState(at.below()).is(net.minecraft.world.level.block.Blocks.LAVA)) o.add("LAVA. Out. Now. Please.");
+        if (p.experienceLevel >= 30) o.add(pick(r, "Level " + p.experienceLevel + ". Time to enchant something, before a creeper spends it for you.", "You're glowing green with experience. Spend it before you lose it."));
+        return o.isEmpty() ? null : o.get(r.nextInt(o.size()));
     }
 
     static String pick(RandomSource r, String... lines) {
