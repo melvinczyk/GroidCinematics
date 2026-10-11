@@ -91,8 +91,16 @@ final class WispSort {
             BlockEntity be = level.getBlockEntity(b.getBlockPos());
             if (be != null && WispItems.storage(be) && WispOwned.get(level).owns(level, be.getBlockPos(), p.getUUID()) && !WispItems.off_limits(level, be)) return be;
         }
-        for (BlockEntity be : WispItems.owned(level, p, 12)) return be;
-        return null;
+        BlockEntity best = null;
+        double near = 12 * 12;
+        for (BlockEntity be : WispItems.owned(level, p, 12)) {
+            double d = be.getBlockPos().distToCenterSqr(p.position());
+            if (d < near) {
+                near = d;
+                best = be;
+            }
+        }
+        return best;
     }
 
     /** Lids it opened, to shut again in a moment. */

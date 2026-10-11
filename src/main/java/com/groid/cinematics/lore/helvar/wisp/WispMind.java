@@ -364,6 +364,7 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({})", said, in, parse.slot(), heard.how());
         List<String> out = null;
         String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
         if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
@@ -429,7 +430,11 @@ public final class WispMind {
         if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] says {}", out);
     }
+
+    /** Dev runs (autoshot) log what each message was read as and what it said back, so a test can be read without screenshots. */
+    private static final boolean TRACE = System.getProperty("groidcine.autoshot") != null || Boolean.getBoolean("groidcine.wisptrace");
 
     /** Things that can be asked for again ("again", "one more"). */
     private static boolean repeatable(Intent i) {

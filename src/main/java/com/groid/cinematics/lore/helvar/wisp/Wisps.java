@@ -595,6 +595,7 @@ public final class Wisps {
             for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
         WispBrain.returns(e.getServer());
+        WispKnowledge.warm(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) continue;
             Mood mood = mood(p);
@@ -1003,7 +1004,13 @@ public final class Wisps {
             return;
         }
         final boolean isConvo = convo, isNamed = named;
-        WispSense.prepare(msg, () -> p.getServer().execute(() -> WispMind.hear(p, msg, isNamed, isConvo)));    // to it; or, if not named, a follow-up it may take only if it fits (see WispMind#followUp)
+        WispSense.prepare(msg, () -> p.getServer().execute(() -> {
+            try {
+                WispMind.hear(p, msg, isNamed, isConvo);
+            } catch (RuntimeException ex) {                                         // one sentence it trips on must not cost the server its tick
+                org.apache.logging.log4j.LogManager.getLogger("groidcinematics").error("The Wisp could not make sense of '{}'", msg, ex);
+            }
+        }));    // to it; or, if not named, a follow-up it may take only if it fits (see WispMind#followUp)
     }
 
     @SubscribeEvent

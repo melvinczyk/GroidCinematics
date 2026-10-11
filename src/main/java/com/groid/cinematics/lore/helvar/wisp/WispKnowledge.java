@@ -138,8 +138,8 @@ final class WispKnowledge {
             ResourceLocation id = ForgeRegistries.ITEMS.getKey(it);
             String name = words(WispItems.name(it)), path = words(id.getPath().replace('_', ' '));
             boolean exact = name.equals(q) || path.equals(q);
-            if (exact || (" " + name + " ").contains(" " + q + " ")) {
-                int len = exact ? -1 : name.length() + (name.startsWith(q) ? 0 : 3);
+            if (exact || (" " + name).contains(" " + q)) {                       // a whole word, or the start of one ("slime" is a Slimeball before a Slime Block)
+                int len = exact ? -1 : name.length() + (name.startsWith(q) ? 0 : 3) + ((" " + name + " ").contains(" " + q + " ") ? 0 : -2);
                 if (id.getNamespace().equals("minecraft")) len -= 1;
                 if (len < bestLen) {
                     bestLen = len;
@@ -191,7 +191,7 @@ final class WispKnowledge {
             Map<Item, int[]> seen = new LinkedHashMap<>();                        // hits, min, max
             for (int i = 0; i < rolls; i++) {
                 Map<Item, Integer> once = new HashMap<>();
-                for (ItemStack s : table.getRandomItems(params)) once.merge(s.getItem(), s.getCount(), Integer::sum);
+                for (ItemStack s : table.getRandomItems(params)) if (!s.isEmpty()) once.merge(s.getItem(), s.getCount(), Integer::sum);
                 for (var x : once.entrySet()) {
                     int[] h = seen.computeIfAbsent(x.getKey(), k -> new int[]{0, Integer.MAX_VALUE, 0});
                     h[0]++;
@@ -218,29 +218,53 @@ final class WispKnowledge {
     }
 
     private static Map<Item, List<String>> byMob, byChest;
+    private static Map<Item, List<String>> mobAcc, chestAcc;
+    private static java.util.Iterator<EntityType<?>> mobsLeft;
+    private static java.util.Iterator<ResourceLocation> chestsLeft;
+    private static long startAt = -1;
+    /** Server-thread time it may spend on this per tick (ns): it never shows as lag. */
+    private static final long BUDGET = 3_000_000L;
 
-    /** Every mob's drops and every chest's loot, item by item: rolled once, the first time someone asks what gives a thing. */
-    private static void reverse(ServerLevel level, ServerPlayer p) {
+    /**
+     * Every mob's drops and every chest's loot, item by item, so "what drops X" can be answered. Rolled a little each tick (a few milliseconds at most), starting a
+     * minute after the server is up and finished well before anyone asks; loot can only be rolled on the server thread, so it never runs all at once.
+     */
+    static void warm(net.minecraft.server.MinecraftServer server) {
         if (byMob != null) return;
-        Map<Item, List<String>> mob = new HashMap<>(), chest = new HashMap<>();
-        for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES) {
-            if (!DefaultAttributes.hasSupplier(type) || type.getCategory() == MobCategory.MISC && !ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().contains("golem")) continue;
-            for (Drop d : roll(level, p, type, REVERSE_ROLLS)) mob.computeIfAbsent(d.item, k -> new ArrayList<>()).add(name(type));
+        ServerLevel level = server.overworld();
+        if (startAt < 0) startAt = level.getGameTime() + 20 * 60;
+        if (level.getGameTime() < startAt) return;
+        if (mobsLeft == null) {
+            mobAcc = new HashMap<>();
+            chestAcc = new HashMap<>();
+            mobsLeft = new ArrayList<>(ForgeRegistries.ENTITY_TYPES.getValues()).iterator();
+            chestsLeft = new ArrayList<>(server.getLootData().getKeys(LootDataType.TABLE)).iterator();
         }
-        try {
-            for (ResourceLocation id : level.getServer().getLootData().getKeys(LootDataType.TABLE)) {
-                if (!id.getPath().startsWith("chests/")) continue;
-                LootTable table = level.getServer().getLootData().getLootTable(id);
-                LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, p.position()).withOptionalParameter(LootContextParams.THIS_ENTITY, p).withLuck(p.getLuck()).create(LootContextParamSets.CHEST);
+        ServerPlayer killer = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        long until = System.nanoTime() + BUDGET;
+        while (System.nanoTime() < until && mobsLeft.hasNext()) {
+            EntityType<?> type = mobsLeft.next();
+            if (!DefaultAttributes.hasSupplier(type) || type.getCategory() == MobCategory.MISC && !ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().contains("golem")) continue;
+            for (Drop d : roll(level, killer, type, REVERSE_ROLLS)) mobAcc.computeIfAbsent(d.item, k -> new ArrayList<>()).add(name(type));
+        }
+        while (System.nanoTime() < until && !mobsLeft.hasNext() && chestsLeft.hasNext()) {
+            ResourceLocation id = chestsLeft.next();
+            if (!id.getPath().startsWith("chests/")) continue;
+            try {
+                LootTable table = server.getLootData().getLootTable(id);
+                LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, killer.position()).withOptionalParameter(LootContextParams.THIS_ENTITY, killer).create(LootContextParamSets.CHEST);
                 String where = id.getPath().substring(7).replace("/", " ").replace('_', ' ');
                 java.util.Set<Item> got = new java.util.HashSet<>();
-                for (int i = 0; i < CHEST_ROLLS; i++) for (ItemStack s : table.getRandomItems(params)) got.add(s.getItem());
-                for (Item it : got) chest.computeIfAbsent(it, k -> new ArrayList<>()).add(where);
+                for (int i = 0; i < CHEST_ROLLS; i++) for (ItemStack st : table.getRandomItems(params)) if (!st.isEmpty()) got.add(st.getItem());
+                for (Item it : got) chestAcc.computeIfAbsent(it, k -> new ArrayList<>()).add(where);
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
         }
-        byMob = mob;
-        byChest = chest;
+        if (!mobsLeft.hasNext() && !chestsLeft.hasNext()) {
+            byMob = mobAcc;
+            byChest = chestAcc;
+            mobAcc = chestAcc = null;
+        }
     }
 
     private static String some(List<String> l, int n) {
@@ -250,12 +274,15 @@ final class WispKnowledge {
     }
 
     private static List<String> sources(ServerLevel level, ServerPlayer p, Item it, boolean how) {
-        reverse(level, p);
         String name = WispItems.name(it);
         List<String> out = new ArrayList<>();
         if (how) {
             List<String> recipe = WispHelp.recipe(level, p, "how do i craft " + name);
             if (recipe != null && !recipe.isEmpty() && !recipe.get(0).startsWith("Which item") && !recipe.get(0).contains("may be dropped")) out.addAll(recipe.subList(0, Math.min(2, recipe.size())));
+        }
+        if (byMob == null) {                                                          // still learning (the first minutes after the server starts)
+            out.add("I'm still learning what drops what. Ask me again in a minute.");
+            return out;
         }
         List<String> mobs = byMob.getOrDefault(it, List.of()), chests = byChest.getOrDefault(it, List.of());
         if (!mobs.isEmpty()) out.add(name + " drops from: " + some(mobs, 4) + ".");
@@ -325,10 +352,26 @@ final class WispKnowledge {
         String n = Component.translatable(e.getDescriptionId()).getString(), key = e.getDescriptionId() + ".desc";
         String desc = Component.translatable(key).getString();
         List<String> out = new ArrayList<>();
-        out.add(desc.equals(key) ? n + " goes on " + e.category.name().toLowerCase(Locale.ROOT).replace('_', ' ') + " items." : n + ": " + desc);
+        ResourceLocation id = ForgeRegistries.ENCHANTMENTS.getKey(e);
+        String known = id != null && id.getNamespace().equals("minecraft") ? VANILLA.get(id.getPath()) : null;
+        out.add(!desc.equals(key) ? n + ": " + desc : known != null ? n + ": " + known : n + " goes on " + e.category.name().toLowerCase(Locale.ROOT).replace('_', ' ') + " items.");
         out.add("Up to level " + e.getMaxLevel() + "." + (e.isCurse() ? " It's a curse. Don't." : "") + (e.isTreasureOnly() ? " You won't get it at a table: books from loot or trades only." : ""));
         return out;
     }
+
+    /** What the vanilla enchantments do, for a server with no description mod. */
+    private static final Map<String, String> VANILLA = Map.ofEntries(Map.entry("protection", "less damage from almost everything."), Map.entry("fire_protection", "less fire damage, and you burn for less time."),
+            Map.entry("feather_falling", "less fall damage."), Map.entry("blast_protection", "less damage and knockback from explosions."), Map.entry("projectile_protection", "less damage from arrows and other projectiles."),
+            Map.entry("respiration", "you can hold your breath longer underwater."), Map.entry("aqua_affinity", "you mine at normal speed underwater."), Map.entry("thorns", "whatever hits you gets hurt back."),
+            Map.entry("depth_strider", "you walk faster underwater."), Map.entry("frost_walker", "water freezes into ice under your feet."), Map.entry("binding_curse", "it won't come off until you die."),
+            Map.entry("soul_speed", "you run faster on soul sand and soul soil."), Map.entry("swift_sneak", "you sneak faster."), Map.entry("sharpness", "more melee damage."), Map.entry("smite", "more damage to the undead. His, mostly."),
+            Map.entry("bane_of_arthropods", "more damage to spiders, bees and other bugs."), Map.entry("knockback", "hits knock things further back."), Map.entry("fire_aspect", "hits set things on fire."),
+            Map.entry("looting", "more drops from mobs you kill."), Map.entry("sweeping", "stronger sweeping attacks."), Map.entry("efficiency", "you mine faster."), Map.entry("silk_touch", "blocks drop themselves, not what's in them."),
+            Map.entry("unbreaking", "it lasts longer."), Map.entry("fortune", "more drops from ores and crops."), Map.entry("power", "more arrow damage."), Map.entry("punch", "arrows knock things further back."),
+            Map.entry("flame", "arrows set things on fire."), Map.entry("infinity", "one arrow in your pack lasts forever."), Map.entry("luck_of_the_sea", "better fishing loot."), Map.entry("lure", "fish bite sooner."),
+            Map.entry("loyalty", "your thrown trident comes back."), Map.entry("impaling", "more trident damage to sea creatures."), Map.entry("riptide", "throwing the trident in water or rain launches you with it."),
+            Map.entry("channeling", "a thrown trident calls lightning in a storm."), Map.entry("multishot", "your crossbow fires three arrows at once."), Map.entry("quick_charge", "your crossbow loads faster."),
+            Map.entry("piercing", "arrows go through several targets."), Map.entry("mending", "experience you pick up repairs it."), Map.entry("vanishing_curse", "it disappears when you die."));
 
     private static List<String> uses(ServerLevel level, Item it) {
         ItemStack probe = new ItemStack(it);
