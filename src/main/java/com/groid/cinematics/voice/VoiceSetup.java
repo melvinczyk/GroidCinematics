@@ -29,6 +29,10 @@ public final class VoiceSetup {
     static final String WHISPER_JAR = "https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.7.1/whisper-jni-1.7.1.jar";
     static final String WHISPER_BASE = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin";
     static final String WHISPER_SMALL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q5_1.bin";
+    /** The Wisp's brain: ONNX Runtime (Maven Central, MIT; only this machine's library is kept of its 94 MB) and bge-small-en-v1.5, quantized (34 MB, MIT). */
+    static final String ORT_JAR = "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.19.2/onnxruntime-1.19.2.jar";
+    static final String BRAIN_MODEL = "https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/main/onnx/model_quantized.onnx";
+    static final String BRAIN_VOCAB = "https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/main/vocab.txt";
     private static volatile boolean running;
 
     private VoiceSetup() {}
@@ -147,6 +151,71 @@ public final class VoiceSetup {
                 done.accept(ok);
             }
         }, "groid-wisp-whisper-setup");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** ONNX Runtime's name for this machine's folder of native libraries, or null if it has none (it ships x64 and arm64 Linux and macOS, x64 Windows). */
+    static String ortPlatform() {
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT), os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        String a = arch.equals("amd64") || arch.equals("x86_64") ? "x64" : arch.equals("aarch64") || arch.equals("arm64") ? "aarch64" : null;
+        if (a == null) return null;
+        if (os.contains("win")) return a.equals("x64") ? "win-x64" : null;
+        return (os.contains("mac") ? "osx-" : "linux-") + a;
+    }
+
+    /**
+     * {@code /wisp brain setup}: ONNX Runtime and the sentence model into {@code root} ({@code config/groidcinematics_brain/}), on a background thread. The runtime jar
+     * carries every platform's libraries and their debug symbols (94 MB); only the classes and this machine's libraries are kept (about 15-25 MB).
+     */
+    public static void runBrain(File root, Consumer<String> say, Consumer<Boolean> done) {
+        if (running) {
+            say.accept("Setup is already running.");
+            return;
+        }
+        String plat = ortPlatform();
+        if (plat == null) {
+            say.accept("ONNX Runtime has no library for this server (" + System.getProperty("os.name") + ", " + System.getProperty("os.arch") + ").");
+            done.accept(false);
+            return;
+        }
+        running = true;
+        Thread t = new Thread(() -> {
+            boolean ok = false;
+            try {
+                HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(java.time.Duration.ofSeconds(20)).build();
+                Files.createDirectories(root.toPath());
+                say.accept("Downloading ONNX Runtime (94 MB; only this server's part is kept)...");
+                Path full = Files.createTempFile(root.toPath(), "onnxruntime", ".jar"), slim = root.toPath().resolve("onnxruntime.jar.part");
+                try {
+                    fetch(http, ORT_JAR, full);
+                    String keep = "ai/onnxruntime/native/" + plat + "/";
+                    try (ZipInputStream z = new ZipInputStream(Files.newInputStream(full)); java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(Files.newOutputStream(slim))) {
+                        for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
+                            String n = e.getName();
+                            if (n.startsWith("ai/onnxruntime/native/") && !(n.startsWith(keep) && !n.contains(".dSYM") && !n.endsWith(".pdb"))) continue;
+                            out.putNextEntry(new ZipEntry(n));
+                            if (!e.isDirectory()) z.transferTo(out);
+                            out.closeEntry();
+                        }
+                    }
+                    Files.move(slim, root.toPath().resolve("onnxruntime.jar"), StandardCopyOption.REPLACE_EXISTING);
+                } finally {
+                    Files.deleteIfExists(full);
+                    Files.deleteIfExists(slim);
+                }
+                say.accept("Downloading the sentence model (34 MB)...");
+                fetchTo(http, BRAIN_VOCAB, root.toPath().resolve("vocab.txt"));
+                fetchTo(http, BRAIN_MODEL, root.toPath().resolve("model.onnx"));
+                ok = true;
+                say.accept("Downloaded. Loading it and learning the phrasebook (a minute or two, once)...");
+            } catch (Exception e) {
+                say.accept("Setup failed: " + e);
+            } finally {
+                running = false;
+                done.accept(ok);
+            }
+        }, "groid-wisp-brain-setup");
         t.setDaemon(true);
         t.start();
     }

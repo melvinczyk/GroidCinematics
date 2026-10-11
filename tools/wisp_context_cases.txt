@@ -1,0 +1,69 @@
+# Conversations for WispContext: WANT<TAB>message, WANT = INTENT or INTENT:the request it stands for. A blank line starts a new conversation.
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispContext --cases tools/wisp_context_cases.txt
+COLOR	wisp I like you purple
+COLOR:turn blue	no wait I mean blue
+
+COLOR	turn red
+COLOR:turn green	actually green
+COLOR:turn white	hmm what about white
+COLOR:turn green	change back
+
+COLOR	turn red
+COLOR:turn yellow	not red, yellow
+
+COLOR	turn red
+COLOR:turn blue	blue, not red
+
+COLOR	go orange
+COLOR:turn pink	or pink?
+
+FETCH	bring me 5 iron ingots
+FETCH:bring me 10 iron ingots	make that 10
+
+FETCH	bring me iron
+FETCH:3 bring me iron	no, 3
+
+FETCH	get me a stack of torches
+FETCH:get me 32 torches	make it 32
+
+LOCATE	where is the nearest village
+LOCATE:where is the nearest fortress	how about a fortress
+
+LOCATE	is there a village nearby
+LOCATE:where is the nearest ancient city	what about an ancient city
+
+COLOR	turn red
+COME:come here	no wait come here
+
+STAY	stay here
+COME:come here	no wait, come here
+
+COLOR	turn black
+STAY	no wait
+
+TIME	what time is it
+COLOR	could you be blue
+
+TIME	what time is it
+UNKNOWN	actually blue
+
+COLOR	how would you look in white
+
+COLOR	turn red
+THANKS	thanks
+COLOR:turn green	actually green
+
+COLOR	turn red
+WEATHER	whats the weather
+COLOR:turn green	and green
+
+COLOR	turn red
+ACK	the blue team is winning the game right now
+
+FETCH	bring me 5 iron
+GRAVE	where is my grave
+
+COLOR	turn red
+AROUND	what is actually around me
+
+COLOR	i actually like you green

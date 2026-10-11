@@ -584,7 +584,7 @@ public final class WispTalk {
     }
 
     /** Readings that come to the same thing, so a tie between them is no confusion. */
-    private static boolean kin(Intent a, Intent b) {
+    static boolean kin(Intent a, Intent b) {
         return KIN.contains(a.name() + "/" + b.name()) || KIN.contains(b.name() + "/" + a.name());
     }
 
@@ -660,6 +660,27 @@ public final class WispTalk {
             if (p.intent() != Intent.GIFT || !p.slot().equals(e.getValue())) bad.add("GIFT " + e.getValue() + " <- '" + e.getKey() + "' parsed as " + p.intent() + "/" + p.slot());
         }
         return bad;
+    }
+
+    /** Every phrase it knows, with the intent it was written for: what {@link WispSense} learns what sentences are like from. */
+    static List<java.util.Map.Entry<Intent, String>> examples() {
+        List<java.util.Map.Entry<Intent, String>> out = new ArrayList<>();
+        for (Cue c : CUES) out.add(java.util.Map.entry(c.intent, c.text));
+        return out;
+    }
+
+    /** The slot a sentence fills for an intent it was not (or not only) parsed as: the place, topic, gift, tally, chat or habit it names, or "". */
+    static String slotFor(Intent i, String text) {
+        List<String> t = tokens(text);
+        return switch (i) {
+            case LOCATE -> slot(t, STRUCTURES);
+            case LORE -> slot(t, TOPICS);
+            case GIFT -> slot(t, GIFTS);
+            case TALLY -> slot(t, TALLIES);
+            case CHAT -> slot(t, CHATS);
+            case PAUSE, RESUME -> habit(t);
+            default -> "";
+        };
     }
 
     /** The cues a sentence sets off, strongest first: for working out why it was read the way it was ({@code --why}). */
