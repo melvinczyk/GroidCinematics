@@ -1070,10 +1070,11 @@ public final class Wisps {
      */
     private static void route(ServerPlayer p, String msg, boolean voice) {
         if (!(p.level() instanceof ServerLevel level)) return;
+        for (Wisp c : level.getEntitiesOfClass(Wisp.class, p.getBoundingBox().inflate(16), c -> c.awaitsThanks(p))) if (c.replyTo(p, msg)) return;      // a gift's courier waiting to be thanked
         Wisp w = existing(level, p);
         WispMind.noteChat(p, msg, level.getGameTime());
         WispMind.crowd(p, WispPlayers.near(level, p, voice ? 32 : 20).size(), voice);
-        boolean named = WispTalk.addressed(msg);
+        boolean named = WispTalk.addressed(msg) || WispGive.plain(p, msg);       // "give Nate my sword" needs no "wisp" in it
         boolean convo = w != null && !named && WispMind.inConvo(p, level.getGameTime());
         if (!named && w != null && convo && WispTalk.looseNamed(msg)) named = true;          // "hey wip", "yo wis": it is out and they are talking to it, so a slip of its name is its name                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
         if (!named && w == null) return;                                    // nothing out to hear it

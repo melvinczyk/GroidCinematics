@@ -29,6 +29,19 @@ TOPICS = {"helvar": ["helvar"], "rider": ["soul riders", "the riders"], "host": 
 MOBS = ["zombies", "creepers", "skeletons", "spiders", "endermen", "witches", "phantoms", "pillagers", "slimes", "drowned", "blazes", "piglins"]
 COLORS = ["blue", "red", "green", "purple", "pink", "gold", "white", "orange", "yellow", "cyan"]
 
+NAMES = ["steve", "nate", "alex", "melvin", "jake", "sam", "notch", "dani", "kyle", "bobby", "emma", "tyler", "mia", "ryan", "zoe", "chris", "pete", "lily", "owen", "hana", "carl", "fred", "tess", "dave", "ella", "jon", "rita", "vic", "abby", "noah", "luna", "ben", "kai", "joey", "tom", "ruby"]
+# handing something to another player (0.50.0): the verb, the thing, the name in any order, plus slips of each
+GIVE = ["give {u} {n}{i}", "give {n}{i} to {u}", "send {u} {n}{i}", "send {n}{i} to {u}", "pass {u} {n}{i}", "hand {n}{i} to {u}", "can you give {u} {n}{i}",
+        "could you take {n}{i} to {u}", "take {n}{i} over to {u}", "bring {n}{i} to {u}", "deliver {n}{i} to {u}", "deliver {u} {n}{i}", "gift {u} {n}{i}",
+        "toss {u} {n}{i}", "throw {n}{i} to {u}", "fly {n}{i} over to {u}", "carry {n}{i} to {u}", "i want {u} to have {n}{i}", "{u} needs {n}{i} can you give it",
+        "{u} could use {n}{i} send some", "drop {n}{i} off with {u}", "mail {u} {n}{i}", "give this to {u}", "send this over to {u}", "take this to {u}",
+        "hand {u} what im holding", "lend {u} {n}{i}", "gve {u} {n}{i}", "sned {u} {n}{i}", "giv {n}{i} to {u}", "pas {u} {n}{i}", "delivr {n}{i} to {u}",
+        "give {u} {n}{i} plz", "send {n}{i} to {u} pls", "wisp give {u} {n}{i}", "wisp can you send {u} {n}{i}", "hey wisp take {n}{i} to {u}", "yo wisp deliver {n}{i} to {u}",
+        "send {u} the {i}", "share {n}{i} with {u}", "drop this off with {u}", "pass this to {u} for me", "i need you to take this to {u}", "take these {i} to {u}",
+        "bring {i} over to {u}", "wisp give {u} what is in my hand", "hand over {n}{i} to {u} please", "get {n}{i} to {u}", "give {u} {n}{i} real quick",
+        "send {u} one of my {i}", "go give {u} {n}{i}", "can u send {u} {n}{i}", "wisp take {n}{i} to {u}", "i owe {u} {n}{i} can you hand it over",
+        "my friend {u} wants {n}{i} send it", "tell {u} thanks and give them {n}{i}", "{u} asked for {n}{i} can you run it over", "give {u} my {i}"]
+
 # intent -> list of (slot, frames). {i} item, {n} count, {j} junk, {p} place, {t} topic, {m} mob, {c} colour
 F = {
     "FETCH": [("", ["bring me {n}{i}", "can you get me {n}{i}", "i need {n}{i}", "go grab {n}{i} from my chests", "fetch {n}{i} for me",
@@ -235,6 +248,15 @@ def main():
             add(intent, slot, fill(fr, rnd))
             for _ in range(3):
                 add(intent, slot, dress(fill(fr, rnd), rnd))
+    r2 = random.Random(50)                                                  # its own stream: the lines above stay as they were
+    for fr in GIVE:
+        for _ in range(7):
+            u = r2.choice(NAMES)
+            line = fill(fr, r2).replace("{u}", u)
+            if r2.random() < 0.25 and len(u) >= 4:
+                k = r2.randrange(1, len(u) - 1)
+                line = line.replace(u, u[:k] + u[k + 1:] if r2.random() < 0.5 else u[:k - 1] + u[k] + u[k - 1] + u[k + 1:])    # a slip in the name too
+            add("GIVE_TO", "", dress(line, r2) if r2.random() < 0.6 else line)
     OUT.write_text(head + MARK + "\n" + "\n".join(out) + "\n", encoding="utf-8")
     print(f"{len(out)} generated lines, {sum(1 for l in head.splitlines() if l.count('|') >= 2 and not l.startswith('#'))} written by hand")
 

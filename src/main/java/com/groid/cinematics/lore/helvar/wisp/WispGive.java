@@ -21,28 +21,72 @@ final class WispGive {
             "stack", "stacks", "x", "few", "couple", "bit", "at", "with", "from", "on", "in");
     private static final java.util.Map<String, Integer> WORDS = java.util.Map.of("one", 1, "two", 2, "three", 3, "four", 4, "five", 5, "six", 6, "seven", 7, "eight", 8, "nine", 9, "ten", 10);
 
+    /** Slips of the verbs that a fuzzy match misses (a swapped pair, a dropped letter). */
+    private static final Set<String> SLIPS = Set.of("gve", "giv", "gie", "giev", "gvie", "gimmie", "sned", "snd", "sedn", "snet", "pas", "psas", "pss", "hnad", "hadn", "delivr", "delver", "diliver", "gft", "gifft", "tkae", "brign", "bing", "thorw", "toos", "tosss", "givv", "givve", "senf", "sen");
+    private static final Set<String> LEAD = Set.of("pls", "please", "plz", "can", "could", "would", "will", "yo", "hey", "ok", "okay", "just", "quick", "wisp", "wip", "wsip", "go", "now", "oh", "um", "hi", "and", "then", "also");
+    private static final Set<String> STRICT = Set.of("give", "send", "pass", "hand", "gift", "toss", "throw", "deliver", "mail", "lend");
+
+    /** A verb of handing over, a slip of one allowed (a letter off, swapped or dropped; never the first). */
+    static boolean verb(String t, boolean fuzzy) {
+        if (VERBS.contains(t) || SLIPS.contains(t)) return true;
+        if (!fuzzy || t.length() < 4) return false;
+        for (String v : VERBS) if (v.length() >= 4 && v.charAt(0) == t.charAt(0) && WispTalk.distance(t, v) <= 1 && !WispTalk.realWords().contains(t)) return true;
+        return false;
+    }
+
     /** Is this a request to take something to another player (named and online)? */
     static boolean asks(ServerPlayer p, List<String> toks) {
         boolean verb = false;
-        for (String t : toks) verb |= VERBS.contains(t);
+        for (int i = 0; i < toks.size(); i++) verb |= verb(toks.get(i), i <= 3);
         return verb && WispPlayers.named(p, toks) != null;
+    }
+
+    /**
+     * An order to hand something over with no "wisp" in it ("give Nate my sword", "pls send steve 5 iron"): it begins with the verb, names someone online and names
+     * something this player really carries (or points at what is in hand). Anything less is people talking to each other.
+     */
+    static boolean plain(ServerPlayer p, String text) {
+        List<String> toks = WispTalk.tokens(text);
+        int i = 0;
+        while (i < toks.size() && LEAD.contains(toks.get(i))) i++;
+        if (i >= toks.size() || i > 3) return false;
+        String v = toks.get(i);
+        if (!STRICT.contains(v) && !SLIPS.contains(v) && !verb(v, true)) return false;
+        ServerPlayer to = WispPlayers.named(p, toks);
+        if (to == null) return false;
+        List<String> q = itemWords(toks, to);
+        if (q.isEmpty()) return !p.getMainHandItem().isEmpty() && (toks.contains("this") || toks.contains("it") || toks.contains("these"));
+        var match = WispItems.matcher(q);
+        var inv = p.getInventory();
+        for (int k = 0; k < inv.getContainerSize(); k++) if (match.test(inv.getItem(k))) return true;
+        return false;
+    }
+
+    /** The words that name the thing to give (what is left once verbs, filler, counts and the recipient's name are taken out). */
+    private static List<String> itemWords(List<String> toks, ServerPlayer to) {
+        String toName = to.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
+        List<String> q = new ArrayList<>();
+        for (int i = 0; i < toks.size(); i++) {
+            String t = toks.get(i);
+            if (t.matches("\\d{1,4}") || WORDS.containsKey(t) || t.equals("all") || t.equals("everything") || t.equals("every") || t.equals("stack")) continue;
+            if (!verb(t, i <= 3) && !LEAD.contains(t) && !FILLER.contains(t) && !(toName.startsWith(t) && t.length() >= 3) && !WispTalk.same(t, toName) && t.length() >= 2) q.add(t);
+        }
+        return q;
     }
 
     static List<String> give(ServerLevel level, ServerPlayer p, Wisp w, String text) {
         List<String> toks = WispTalk.tokens(text);
         ServerPlayer to = WispPlayers.named(p, toks);
         if (to == null) return WispMind.L(WispLines.say(p, "give_offline", "to", "them"));
-        String toName = to.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
         int count = 0;
         boolean all = false;
-        List<String> q = new ArrayList<>();
         for (String t : toks) {
             if (t.matches("\\d{1,4}")) count = Integer.parseInt(t);
             else if (WORDS.containsKey(t)) count = WORDS.get(t);
             else if (t.equals("all") || t.equals("everything") || t.equals("every")) all = true;
             else if (t.equals("stack")) count = 64;
-            else if (!VERBS.contains(t) && !FILLER.contains(t) && !(toName.startsWith(t) && t.length() >= 3) && !WispTalk.same(t, toName) && t.length() >= 2) q.add(t);
         }
+        List<String> q = itemWords(toks, to);
         // what to give: what they named, out of their inventory; nothing named ("give this to Nate"): what they hold
         ItemStack want = ItemStack.EMPTY;
         var inv = p.getInventory();
