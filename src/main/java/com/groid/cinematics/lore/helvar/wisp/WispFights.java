@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -34,7 +33,7 @@ public final class WispFights {
     private WispFights() {}
 
     private static boolean isBoss(LivingEntity e) {
-        return e.getType().is(Tags.EntityTypes.BOSSES) || e.getMaxHealth() >= 150;
+        return WispBosses.bossLike(e);
     }
 
     private static boolean foe(LivingEntity e) {

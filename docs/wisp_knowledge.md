@@ -7,5 +7,5 @@ All under `src/main/resources/assets/groidcinematics/qa/`, parsed by `WispQA` (Q
 - `wisp_mobs.txt`: `=group`, `~ entity id fragment`, lines. Spoken when one is within 22 blocks, once per 12 game minutes per player.
 - `wisp_dims.txt`: `=group`, `~ dimension id fragment`, `e:` entering, `i:` idle, `w:` warning.
 - Player toggles (stop highlighting, warnings, comments, lore hints, chatter, pickups, healing) are `WispBrain.pause` keys; `/wisp` settings readout via "what settings do you have". Favour cooldowns scale with regard (`WispFeelings.cooldownFactor`: x0.85 adored, up to x5 when it has had enough).
-- Highlighting (`WispBosses`): ordinary mobs only, within 32 blocks, never bosses/minibosses (forge:bosses tag, 80+ max health, or a boss-like registry name).
+- Highlighting (`WispBosses`): ordinary mobs only, within 32 blocks, never bosses or minibosses, exactly as the pack lists them (entity tags groid:bosses, groid:minibosses, groid:all_bosses, plus forge:bosses).
 - Stash (`WispStash` + `Wisp.Task.STASH`): it flies to the player, takes the movable stacks, carries them chest by chest (lid opens/closes), puts them in, flies back with any leftover. Only chests the player placed (or opened outside any structure), never Lootr or loot-table chests, never inside a generated structure unless the player placed it there.
