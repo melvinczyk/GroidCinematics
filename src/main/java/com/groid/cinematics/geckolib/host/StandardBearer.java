@@ -97,6 +97,12 @@ public class StandardBearer extends KeptMob implements com.groid.cinematics.lore
 
     @Override
     public boolean hurt(DamageSource src, float amount) {
+        if (!level().isClientSide() && !getPersistentData().getBoolean("GroidStandard") && !getPersistentData().getString("GroidHost").isEmpty()
+                && com.groid.cinematics.lore.helvar.army.HostDirector.shielded(server().getServer(), getPersistentData().getString("GroidHost"))) {
+            server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1.5, getZ(), 8, 0.5, 0.8, 0.5, 0.02);      // his army holds him until a quarter of it has fallen
+            sound(SoundEvents.SHIELD_BLOCK, 1F, 0.6F);
+            return false;
+        }
         if (!level().isClientSide() && planted() && Camps.warded(this)) {      // his banners hold him
             server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1.5, getZ(), 8, 0.5, 0.8, 0.5, 0.02);
             sound(SoundEvents.SHIELD_BLOCK, 1F, 0.4F);
