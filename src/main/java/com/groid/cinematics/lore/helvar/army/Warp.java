@@ -24,7 +24,7 @@ import java.util.UUID;
  * falls the land is given back exactly ({@link #heal}). On the client the sky goes dark blue around a camp (see {@code client/CampSky}).
  */
 public final class Warp {
-    private static final int PER_SECOND = 70;
+    private static final int PER_SECOND = 130;
     private static final Map<UUID, Long> SKY_SENT = new HashMap<>();
 
     private Warp() {}
@@ -37,7 +37,7 @@ public final class Warp {
     /** Every second for a camp with someone near: the ground turns a little further. */
     public static void tick(ServerLevel level, Camps.Camp k, long now) {
         double limit = max(k.strength);
-        if (k.warpR < limit) k.warpR = Math.min(limit, k.warpR + 0.35);
+        if (k.warpR < limit) k.warpR = Math.min(limit, k.warpR + 0.9);
         int done = 0;
         for (int i = 0; i < PER_SECOND; i++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = Math.sqrt(level.random.nextDouble()) * k.warpR;
@@ -52,7 +52,7 @@ public final class Warp {
             double dx = p.getX() - k.pos.getX(), dz = p.getZ() - k.pos.getZ();
             if (dx * dx + dz * dz > (k.warpR + 16) * (k.warpR + 16)) continue;
             level.sendParticles(p, ParticleTypes.WHITE_ASH, false, p.getX(), p.getY() + 3, p.getZ(), 14, 10, 4, 10, 0.02);
-            level.sendParticles(p, ParticleTypes.SOUL, false, p.getX(), p.getY() + 0.5, p.getZ(), 2, 8, 1.5, 8, 0.01);
+            level.sendParticles(p, ParticleTypes.SOUL, false, p.getX(), p.getY() + 0.5, p.getZ(), 14, 10, 4, 10, 0.03);
             if (level.random.nextInt(9) == 0) level.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_SOUL_SAND_VALLEY_ADDITIONS.get(), SoundSource.AMBIENT, 1.2F, 0.8F);
             if (level.random.nextInt(40) == 0) level.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD.get(), SoundSource.AMBIENT, 1.4F, 0.9F);
         }
@@ -115,17 +115,20 @@ public final class Warp {
     public static void sky(ServerLevel level) {
         long now = level.getGameTime();
         for (ServerPlayer p : level.players()) {
-            Camps.Camp best = null;
-            double bd = 1e18;
+            double bx = 0, bz = 0, br = 0, bd = 1e18;
             for (Camps.Camp k : Camps.data(level).camps) {
                 double d = k.pos.distSqr(p.blockPosition());
-                if (k.dim == level.dimension() && d < bd) { bd = d; best = k; }
+                if (k.dim == level.dimension() && d < bd) { bd = d; bx = k.pos.getX() + 0.5; bz = k.pos.getZ() + 0.5; br = k.warpR; }
             }
-            boolean in = best != null && bd < 320.0 * 320.0;
+            for (double[] g : HostDirector.grounds(level, now)) {             // ground a host is taking darkens the same way
+                double d = (g[0] - p.getX()) * (g[0] - p.getX()) + (g[1] - p.getZ()) * (g[1] - p.getZ());
+                if (d < bd) { bd = d; bx = g[0]; bz = g[1]; br = g[2]; }
+            }
+            boolean in = bd < 320.0 * 320.0;
             Long last = SKY_SENT.get(p.getUUID());
             if (in && (last == null || now - last >= 40)) {
                 SKY_SENT.put(p.getUUID(), now);
-                CineNetwork.send(p, new CineNetwork.CampSky(best.pos.getX() + 0.5, best.pos.getZ() + 0.5, (float) best.warpR));
+                CineNetwork.send(p, new CineNetwork.CampSky(bx, bz, (float) br));
             } else if (!in && last != null) {
                 SKY_SENT.remove(p.getUUID());
                 CineNetwork.send(p, new CineNetwork.CampSky(0, 0, 0));

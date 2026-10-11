@@ -2,12 +2,14 @@ package com.groid.cinematics.lore.helvar.army;
 
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.lore.helvar.clone.Ledger;
+import com.groid.cinematics.lore.helvar.wisp.WispBases;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -50,7 +52,7 @@ import java.util.UUID;
  * within {@link #HEAR} blocks hears its drums from where it is ("Drums to the north-east"). When a player comes within
  * {@link #MATERIALIZE} blocks it stands up out of the ground there, in formation, and marches for real; when they leave, it sinks back
  * into the column and goes on.</li>
- * <li><b>The fight.</b> Its Standard-Bearer decides it. He cannot fall until a quarter of the army has; when he does the rest fight on leaderless. Let him live four
+ * <li><b>The fight.</b> Its Standard-Bearer decides it. He cannot fall until a quarter of the army has; when he does the rest fight on leaderless. Let him live two
  * minutes of fighting, or run, and he plants the standard: a camp ({@link Camps}). At a village no one defends it plants there.</li>
  * <li><b>Attention.</b> Every host broken and camp fallen draws more of his attention ({@link #attention}): the next host is larger and
  * brings worse things (tier 1 to 4: Legionaries, Archers, a Binder; then the Drummer, Cavalry and a Clerk; then the Mutant Soul Zombie
@@ -59,8 +61,8 @@ import java.util.UUID;
  */
 public final class HostDirector {
     public static final double CHARGE = 18;                      // the front is this close to the player: the line breaks into the charge
-    public static final int HEAR = 320, MATERIALIZE = 96, LEAVE = 140, MUSTER_DIST = 220, PLANT_AFTER = 20 * 60 * 4, FLEE_PLANT = 20 * 150,
-            SIEGE = 20 * 90, MAX_UNITS = 90;
+    public static final int HEAR = 320, MATERIALIZE = 96, LEAVE = 140, MUSTER_DIST = 220, PLANT_AFTER = 20 * 60 * 2, FLEE_PLANT = 20 * 90,
+            SIEGE = 20 * 40, MAX_UNITS = 90;
     private static final double MARCH = 1.6;                       // blocks a second, on the map
     private static final ResourceLocation WITHERING_HEIGHTS = new ResourceLocation("minecraft", "nether/summon_wither");
     private static final String NAME = "groid_helvar_hosts";
@@ -83,6 +85,7 @@ public final class HostDirector {
         public long lastWave, lastRead, lastHorn;
         public float killed;                       // fraction of the army that has fallen (set each pass; gates the Standard-Bearer)
         public boolean leaderFell;
+        public long capSince = -1;                // since when it has been taking ground (a siege or a fight): the dark spreads with it (not saved)
         public boolean charged;                    // the line has broken into the charge (not saved: a reload re-forms it)
         public boolean wrath;                      // the Standard has gone below half and the host is enraged (not saved: a reload re-arms it)
         public Vec3 heading;                       // the way it faces and marches (kept while it has no goal)
@@ -282,10 +285,11 @@ public final class HostDirector {
         Host h = new Host();
         h.player = p == null ? null : p.getUUID();
         h.tier = tier(level.getServer());
-        BlockPos village = p == null ? null : village(level, p.blockPosition(), 160);
+        BlockPos base = p == null ? null : WispBases.nearest(level, p.blockPosition(), 160);          // where players keep their things draws it before a village does
+        BlockPos village = base != null ? base : p == null ? null : village(level, p.blockPosition(), 160);
         if (village == null && from != null) village = village(level, from, 200);
         h.objective = village;
-        h.objectiveName = village == null ? "" : "the village at " + village.getX() + ", " + village.getZ();
+        h.objectiveName = village == null ? "" : (base != null ? "the base at " : "the village at ") + village.getX() + ", " + village.getZ();
         int extra = p == null ? 0 : (int) level.players().stream().filter(o -> o != p && o.distanceTo(p) < 80).count();
         h.roster.addAll(roster(h.tier, extra));
         h.total = h.roster.size();
@@ -385,7 +389,8 @@ public final class HostDirector {
             }
         }
         // a village taken with no one there: after a siege it plants (when someone comes, it is there, besieging)
-        if (h.objective != null && h.arrivedAt >= 0 && now - h.arrivedAt > 20 * 60 * 40 && level.isLoaded(h.objective)) {
+        if (h.objective != null && h.arrivedAt >= 0 && now - h.arrivedAt > 20 * 60 * 10 && level.isLoaded(h.objective)) {
+            if (WispBases.near(level, h.objective)) { h.broken = true; return; }        // a base is not planted on: it gives up
             BlockPos at = ground(level, h.objective.getX() + 24, h.objective.getZ() + 8);
             Mob s = Units.unit(level, "standard", at, h.id);
             if (s != null) {
@@ -537,6 +542,7 @@ public final class HostDirector {
         h.x = lead.getX();
         h.z = lead.getZ();
         d.setDirty();
+        frostWalk(level, alive);
         // nobody near any more: it sinks back into the column
         boolean watched = false;
         for (ServerPlayer o : level.players()) {
@@ -589,6 +595,11 @@ public final class HostDirector {
         }
         if (prey != null && level.getServer().getTickCount() % 40 == 0) for (Mob m : alive)            // the whole host turns on whoever the first found
             if (!(m instanceof HostEntities.Ephemeral) && m != standard && (m.getTarget() == null || !m.getTarget().isAlive()) && m.distanceTo(prey) < Aggro.HOST_REACH * 1.6) m.setTarget(prey);
+        boolean atVillage = h.objective != null && g0v(level, h) != null && lead.distanceToSqr(g0v(level, h)) < 30 * 30;
+        if (engaged || atVillage) {                                  // taking ground: the sky darkens and the souls rise round it
+            if (h.capSince < 0) h.capSince = now;
+            atmosphere(level, h, lead, now);
+        } else h.capSince = -1;
         if (engaged && h.engagedAt < 0) {
             h.engagedAt = now;
             if (standard instanceof HostEntities.Acts a) a.act("horn");
@@ -638,7 +649,11 @@ public final class HostDirector {
         // at its village with no one to stop it: it sacks it a while, then plants the standard there
         if (h.objective != null && g0 != null && lead.distanceToSqr(g0) < 30 * 30) {
             if (h.arrivedAt < 0) h.arrivedAt = now;
-            if (!engaged && now - h.arrivedAt > SIEGE && standard != null) plant(level, h, standard, alive);
+            // unopposed it takes the village in SIEGE; fought over, it still holds it once it has stood PLANT_AFTER in the fight
+            boolean taken = !engaged ? now - h.arrivedAt > SIEGE : h.engagedAt >= 0 && now - Math.max(h.engagedAt, h.arrivedAt) >= PLANT_AFTER;
+            if (h.bar != null && !engaged) h.bar.setName(Component.literal("Helvar's Army, taking " + h.objectiveName + " (" + Math.min(99, (int) ((now - h.arrivedAt) * 100 / SIEGE)) + "%)")
+                    .withStyle(ChatFormatting.AQUA));
+            if (taken && standard != null && !standard.isPassenger()) plant(level, h, standard, alive);
             return;
         }
         // the Standard-Bearer plants the banner where he stands: if they have fought four minutes and he lives, or they have run
@@ -648,6 +663,60 @@ public final class HostDirector {
         boolean held = h.engagedAt >= 0 && now - h.engagedAt >= PLANT_AFTER;
         boolean fled = target != null && sd > 170 && h.farSince >= 0 && now - h.farSince >= FLEE_PLANT;
         if (standard != null && (held || fled) && !standard.isPassenger()) plant(level, h, standard, alive);
+    }
+
+    private static Vec3 g0v(ServerLevel level, Host h) {
+        return h.objective == null ? null : Vec3.atCenterOf(h.objective);
+    }
+
+    /** Frost Walker for the whole host: the water in reach of every walker freezes under it, so the column crosses a river and a shore does not drown it. */
+    private static void frostWalk(ServerLevel level, List<Mob> alive) {
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (Mob m : alive) {
+            if (m.isNoGravity() || m instanceof net.minecraft.world.entity.FlyingMob || m.isPassenger()) continue;
+            BlockPos f = m.blockPosition();
+            boolean wet = m.isInWater();
+            if (!wet && !m.onGround() && m.getDeltaMovement().y > -0.1) continue;
+            int y = wet ? f.getY() : f.getY() - 1;
+            for (int dx = -3; dx <= 3; dx++)
+                for (int dz = -3; dz <= 3; dz++) {
+                    if (dx * dx + dz * dz > 11) continue;
+                    q.set(f.getX() + dx, y, f.getZ() + dz);
+                    if (wet && m.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(q))) continue;       // never ice round its own legs
+                    var st = level.getBlockState(q);
+                    if (st.getBlock() != net.minecraft.world.level.block.Blocks.WATER || st.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL) != 0) continue;
+                    if (!level.getBlockState(q.above()).isAir() || !level.getFluidState(q).isSource()) continue;
+                    level.setBlockAndUpdate(q, net.minecraft.world.level.block.Blocks.FROSTED_ICE.defaultBlockState());
+                    level.scheduleTick(q, net.minecraft.world.level.block.Blocks.FROSTED_ICE, Mth.nextInt(level.random, 60, 120));
+                }
+        }
+    }
+
+    /** Where the host is taking ground: souls rise everywhere in it, ash on the wind, for every player in its dark (the sky itself is the client's: {@link Warp#sky}). */
+    private static void atmosphere(ServerLevel level, Host h, Mob lead, long now) {
+        double r = captureRadius(h, now);
+        for (ServerPlayer p : level.players()) {
+            double dx = p.getX() - lead.getX(), dz = p.getZ() - lead.getZ();
+            if (dx * dx + dz * dz > (r + 40) * (r + 40)) continue;
+            level.sendParticles(p, ParticleTypes.SOUL, false, p.getX(), p.getY() + 1, p.getZ(), 24, 14, 5, 14, 0.04);
+            level.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, false, p.getX(), p.getY() + 0.3, p.getZ(), 5, 12, 1.5, 12, 0.01);
+            level.sendParticles(p, ParticleTypes.WHITE_ASH, false, p.getX(), p.getY() + 3, p.getZ(), 16, 12, 5, 12, 0.02);
+        }
+        level.sendParticles(ParticleTypes.SOUL, lead.getX(), lead.getY() + 1, lead.getZ(), 30, r * 0.35, 4, r * 0.35, 0.05);
+        if (now % 200 == 0) level.playSound(null, lead.blockPosition(), SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD.get(), SoundSource.AMBIENT, 2F, 0.8F);
+    }
+
+    /** How wide the dark is: it spreads from the Standard-Bearer at a block a second while the host takes ground, to 64 blocks. */
+    static double captureRadius(Host h, long now) {
+        return h.capSince < 0 ? 0 : Math.min(64, 18 + (now - h.capSince) / 20.0);
+    }
+
+    /** The ground every host on the field is taking right now, as {x, z, radius}, for {@link Warp#sky}. */
+    static List<double[]> grounds(ServerLevel level, long now) {
+        List<double[]> out = new ArrayList<>();
+        for (Host h : data(level.getServer()).hosts)
+            if (!h.broken && h.materialized && h.capSince >= 0 && h.brokenAt < 0) out.add(new double[]{h.x, h.z, captureRadius(h, now)});
+        return out;
     }
 
     /** What a reinforcing wave of this tier is made of, in turn: the rank and file first, then the heavies as the host gets greater. */
@@ -715,6 +784,16 @@ public final class HostDirector {
     }
 
     private static void plant(ServerLevel level, Host h, Mob standard, List<Mob> alive) {
+        // never at anyone's base either: it withdraws as it does from a bed
+        if (WispBases.near(level, standard.blockPosition())) {
+            Vec3 away = standard.position().subtract(Vec3.atCenterOf(WispBases.nearest(level, standard.blockPosition(), WispBases.RADIUS))).multiply(1, 0, 1);
+            away = (away.lengthSqr() < 1 ? new Vec3(1, 0, 0) : away.normalize()).scale(110);
+            h.objective = BlockPos.containing(standard.getX() + away.x, standard.getY(), standard.getZ() + away.z);
+            h.objectiveName = "a camp of its own";
+            h.arrivedAt = -1;
+            sink(level, h, alive);
+            return;
+        }
         // never at anyone's door: within 48 of a player's respawn point the host withdraws instead (back into the column, away)
         for (ServerPlayer o : level.players()) {
             BlockPos home = o.getRespawnPosition();
