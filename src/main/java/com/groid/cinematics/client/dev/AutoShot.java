@@ -66,7 +66,7 @@ public final class AutoShot {
             world = "clone_test";
             flat = true;
         }
-        if (MODE.equals("hound")) {
+        if (MODE.equals("hound") || MODE.equals("houndwalk")) {
             world = "hound_test";
             flat = true;
         }
@@ -224,6 +224,15 @@ public final class AutoShot {
         }
         if (MODE.equals("hostfx")) {
             LoreShots.fxPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("houndwalk")) {
+            LoreShots.houndWalkPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

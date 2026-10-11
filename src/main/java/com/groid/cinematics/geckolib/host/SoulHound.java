@@ -42,6 +42,12 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
     private int biteAt = -1, pounceAt = -1, nextBite, nextPounce = 30, nextHowl = 200;
     private Vec3 pounceDir = Vec3.ZERO;
     private boolean airborne;
+    /** Ticks since the leap (it is given up on after {@link #MAX_AIR}) and the pounce's flight speed, for steering it in the air. */
+    private int airTicks;
+    private double leapSpeed;
+    private static final int MAX_AIR = 28;
+    /** How far a bite or a landing reaches (centre to centre), on top of a wide target's own width. */
+    private static final double BITE_REACH = 3.3;
     /** Blocks per second it is actually covering (both sides): the gait is played at this pace so its feet do not skate. */
     private double pace;
     private boolean galloping;
@@ -146,6 +152,7 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
         public void stop() {
             biteAt = pounceAt = -1;
             airborne = false;
+            airTicks = 0;
             getNavigation().stop();
         }
 
@@ -163,24 +170,31 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
                 return;
             }
             if (airborne) {                                                                     // in the air: on you, or down
-                if (distanceTo(t) < 2.2 || (onGround() && now > nextPounce - 40)) {
+                airTicks++;
+                steer(t);
+                if (distanceTo(t) < 2.2 || (airTicks > 3 && onGround()) || airTicks > MAX_AIR) {
                     airborne = false;
-                    if (distanceTo(t) < 2.6) bite(t, 1.5F);
+                    if (reaches(t, 2.9)) bite(t, 1.5F);
+                    else nextBite = Math.max(nextBite, now + 6);                                // missed: straight back to the chase
                 }
                 return;
             }
-            if (biteAt >= 0) {
-                getNavigation().stop();
-                if (now >= biteAt) {
-                    biteAt = -1;
-                    if (distanceTo(t) < 3.0) bite(t, 1F);
+            if (biteAt >= 0) {                                                                  // the jaws open while it keeps coming: it does not stop to bite
+                if (now < biteAt) {
+                    chase(t, 1.6);
+                    return;
+                }
+                biteAt = -1;
+                if (reaches(t, BITE_REACH)) {
+                    lunge(t, 0.3);
+                    bite(t, 1F);
                 }
                 return;
             }
-            if (d < 2.3 && now >= nextBite) {
+            if (d < 3.0 + t.getBbWidth() * 0.5 && now >= nextBite) {
                 biteAt = now + BITE_WIND;
                 nextBite = now + 20;
-                play("attack", 14);
+                act("attack");
                 return;
             }
             if (d > 3.5 && d < 9 && onGround() && now >= nextPounce && hasLineOfSight(t) && random.nextInt(3) == 0) {
@@ -190,7 +204,13 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
                 sound(SoundEvents.WOLF_GROWL, 1.6F, 0.4F);
                 return;
             }
-            if (now % 4 == 0 && d > 1.6) getNavigation().moveTo(t, 1.3);
+            if (d > 1.0) chase(t, 1.3);
+        }
+
+        /** Closing: straight at it when it can be seen and is near (a path would send it round a step the prey is already past), else by path. */
+        private void chase(LivingEntity t, double speed) {
+            if (distanceTo(t) < 10 && hasLineOfSight(t)) getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), speed);
+            else if (tickCount % 4 == 0 || getNavigation().isDone()) getNavigation().moveTo(t, speed);
         }
 
         private void lookAtYaw(LivingEntity t) {
@@ -205,12 +225,41 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
     private void leap(LivingEntity t) {
         pounceAt = -1;
         Vec3 to = t.position().subtract(position()).multiply(1, 0, 1);
+        double dist = Math.sqrt(to.lengthSqr());
+        double speed = Math.min(1.15, 0.45 + dist * 0.1);
+        // aimed where the prey is going to be, not where it was: walking straight away does not dodge it
+        Vec3 vel = new Vec3(t.getX() - t.xo, 0, t.getZ() - t.zo);
+        to = to.add(vel.scale(Math.min(14, dist / speed)));
         pounceDir = to.lengthSqr() < 1.0E-4 ? Vec3.ZERO : to.normalize();
-        double speed = Math.min(1.15, 0.45 + Math.sqrt(to.lengthSqr()) * 0.1);
+        leapSpeed = speed;
         setDeltaMovement(pounceDir.x * speed, 0.46, pounceDir.z * speed);
         hasImpulse = true;
         airborne = true;
+        airTicks = 0;
         sound(SoundEvents.WOLF_GROWL, 1.8F, 0.55F);
+    }
+
+    /** In the air it leans after its prey a little each tick (it can still be dodged by a hard turn, not by walking off). */
+    private void steer(LivingEntity t) {
+        Vec3 want = t.position().subtract(position()).multiply(1, 0, 1);
+        if (want.lengthSqr() < 1.0E-4) return;
+        Vec3 d = getDeltaMovement(), h = want.normalize().scale(Math.max(0.3, leapSpeed * 0.9));
+        setDeltaMovement(d.x + (h.x - d.x) * 0.16, d.y, d.z + (h.z - d.z) * 0.16);
+        hasImpulse = true;
+    }
+
+    /** Is {@code t} inside its jaws' reach (centre to centre, more for a wide body, and a little vertical give)? */
+    private boolean reaches(LivingEntity t, double reach) {
+        return distanceTo(t) < reach + t.getBbWidth() * 0.3 && Math.abs(t.getY() - getY()) < 2.2;
+    }
+
+    /** A short shove toward {@code t}, so a bite closes the last of the gap. */
+    private void lunge(LivingEntity t, double power) {
+        Vec3 to = t.position().subtract(position()).multiply(1, 0, 1);
+        if (to.lengthSqr() < 1.0E-4) return;
+        to = to.normalize().scale(power);
+        setDeltaMovement(getDeltaMovement().add(to.x, 0.1, to.z));
+        hasImpulse = true;
     }
 
     private void bite(LivingEntity t, float mult) {
