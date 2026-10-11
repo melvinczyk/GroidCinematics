@@ -66,6 +66,9 @@ public final class Ledger {
         public CompoundTag snap = new CompoundTag();
         public long enteredAt, nextHunt;
         public boolean told;
+        /** The second reading (the Eye): the Overworld day time the clone rises at where they fell, 0 for none. */
+        public long riseAt;
+        public double rx, ry, rz;
 
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
@@ -75,6 +78,10 @@ public final class Ledger {
             t.putLong("at", enteredAt);
             t.putLong("next", nextHunt);
             t.putBoolean("told", told);
+            t.putLong("riseAt", riseAt);
+            t.putDouble("rx", rx);
+            t.putDouble("ry", ry);
+            t.putDouble("rz", rz);
             return t;
         }
 
@@ -86,6 +93,10 @@ public final class Ledger {
             e.enteredAt = t.getLong("at");
             e.nextHunt = t.getLong("next");
             e.told = t.getBoolean("told");
+            e.riseAt = t.getLong("riseAt");
+            e.rx = t.getDouble("rx");
+            e.ry = t.getDouble("ry");
+            e.rz = t.getDouble("rz");
             return e;
         }
     }
@@ -166,6 +177,24 @@ public final class Ledger {
         }
     }
 
+    /**
+     * The second reading: a player who died under the open Eye is entered, and their clone rises at {@code riseAt} (an Overworld day time: the next dusk) where they fell,
+     * instead of at some unrelated moment after they respawn.
+     */
+    public static void secondReading(ServerPlayer p, long riseAt) {
+        MinecraftServer server = p.getServer();
+        if (server == null) return;
+        enter(p);
+        Entry e = data(server).entries.get(p.getUUID());
+        if (e == null) return;
+        e.riseAt = riseAt;
+        e.rx = p.getX();
+        e.ry = p.getY();
+        e.rz = p.getZ();
+        e.nextHunt = Math.max(e.nextHunt, p.level().getGameTime() + 20L * 60 * CineConfig.CLONE_HUNT_MINUTES.get());
+        data(server).setDirty();
+    }
+
     /** Tells the player's client whether they are in the ledger (the Soul Clerk's page shows ENTERED). */
     private static void sync(ServerPlayer p, boolean on) {
         CineNetwork.send(p, new CineNetwork.EnteredState(on));
@@ -228,6 +257,14 @@ public final class Ledger {
                 d.setDirty();
             }
             if (!(p.level() instanceof ServerLevel level) || level.getDifficulty() == Difficulty.PEACEFUL) continue;
+            if (en.riseAt > 0) {                                                  // its second reading: at dusk, where they fell
+                if (e.getServer().overworld().getDayTime() >= en.riseAt && riseAtSite(e.getServer().overworld(), p, en)) {
+                    en.riseAt = 0;
+                    en.nextHunt = level.getGameTime() + 20L * 60 * CineConfig.CLONE_HUNT_MINUTES.get();
+                    d.setDirty();
+                }
+                continue;
+            }
             boolean nether = level.dimension() == Level.NETHER;
             if (!nether && (level.dimension() != Level.OVERWORLD || level.isDay())) continue;
             if (level.getGameTime() < en.nextHunt || out(level, en.owner, p)) continue;
@@ -261,6 +298,21 @@ public final class Ledger {
             return true;
         }
         return false;
+    }
+
+    /** The clone of {@code en} stands up out of the ground where its owner fell (the Overworld), and hunts them. */
+    private static boolean riseAtSite(ServerLevel level, ServerPlayer owner, Entry en) {
+        if (out(level, en.owner, owner) && owner.level() == level) return true;
+        level.getChunk(((int) Math.floor(en.rx)) >> 4, ((int) Math.floor(en.rz)) >> 4);
+        BlockPos ground = Land.find(level, en.rx, en.rz, 9);
+        if (ground == null) ground = ground(level, en.rx, en.ry + 3, en.rz);
+        if (ground == null) return false;
+        SoulClone c = SoulClone.make(level, en.owner, en.name, en.snap, ground.getX() + 0.5, ground.getY() + 1, ground.getZ() + 0.5, true);
+        if (c == null) return false;
+        level.addFreshEntity(c);
+        RogueSummon.rise(level, c, ground.getY() + 1, owner.getUUID(), false, 1F);
+        com.groid.cinematics.lore.helvar.wisp.Wisps.warn(owner, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.CLONE);
+        return true;
     }
 
     private static BlockPos ground(ServerLevel level, double x, double y, double z) {

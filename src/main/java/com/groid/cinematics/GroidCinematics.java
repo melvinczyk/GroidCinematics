@@ -55,6 +55,11 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.wisp.WispJunk.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.wisp.WispDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.Claims.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.eye.Regard.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.eye.Eye.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.eye.Dawn.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.eye.Herald.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.eye.KingStirs.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             bus.addListener(com.groid.cinematics.client.LoreTooltips::registerReload);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.client.LoreQuotes.class);

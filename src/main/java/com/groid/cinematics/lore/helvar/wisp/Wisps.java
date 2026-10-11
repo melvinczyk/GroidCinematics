@@ -85,7 +85,8 @@ public final class Wisps {
         SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true),
         BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true),
         GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true),
-        PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false);
+        PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false),
+        EYE(true, true, 150, true), EYESEEN(true, true, 60, true), KING(true, true, 300, false), HERALD(true, true, 60, false), HERALDREAD(true, true, 30, false), HERALDBROKE(true, true, 30, false), HERALDDONE(true, true, 60, false);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -204,6 +205,30 @@ public final class Wisps {
             case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!", "Hsss! Hsss! Move!", "Creeper! Don't turn around, run!"};
             case GRAVETIME -> new String[]{"Your things are about to vanish. They're %s. Run.", "A minute left on your stuff. It's %s. Go!", "Clock's ticking on your gear: %s. Hurry."};
             case WARDEN -> new String[]{"WARDEN. Don't move. Sneak. Don't make a sound.", "Something huge is listening. Sneak, and back away slowly.", "It's a Warden! Quiet! Sneak! Go around!"};
+            case EYE -> new String[]{
+                    "HE'S WATCHING, HE'S LOOKING FOR YOU!!!",
+                    "HE'S WATCHING, HE'S LOOKING FOR YOU!!!",
+                    "THE EYE IS OPEN! HE'S WATCHING, HE'S LOOKING FOR YOU!!!"};
+            case EYESEEN -> new String[]{
+                    "HE SEES YOU! GET UNDER COVER!!!",
+                    "HE'S LOOKING AT YOU! HIDE, NOW!!!",
+                    "HE FOUND YOU! GET UNDER A ROOF!!!"};
+            case KING -> new String[]{
+                    "The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'",
+                    "Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.",
+                    "That shaking? The King stirring in his sleep, not waking. The gate held, and someone told him. Stay calm. Watch your footing."};
+            case HERALD -> new String[]{
+                    "A Herald is walking into the village! It'll read an Edict at the bell. Kill it before it finishes, or the host marches on them tomorrow night.",
+                    "That's a Herald. When it finishes reading, the village is on his list. Stop it first!"};
+            case HERALDREAD -> new String[]{
+                    "It's reading. 'The drums will be beaten at dusk and the column will walk until it finds a village.' Stop it before it finishes!",
+                    "Listen: 'What it takes, it keeps. What it loses, I will write again.' That's an Edict. Cut the Herald down, now!"};
+            case HERALDBROKE -> new String[]{
+                    "You broke the reading! No march, no drums. It dropped the Edict: pick it up, it's worth a read.",
+                    "Nice! The Herald's down and the Edict's cancelled. It left the page behind."};
+            case HERALDDONE -> new String[]{
+                    "It finished the Edict. That village is on the host's list. Tomorrow at dusk, the drums.",
+                    "The reading's done. They'll march on that village tomorrow night. Get ready, or get them out."};
             case GHAST -> new String[]{"A ghast has seen you! Get behind something!", "Fireball incoming! Hit it back or hide!", "Ghast! Cover! Now!"};
         };
     }
@@ -542,7 +567,9 @@ public final class Wisps {
         String[] pool = pool(kind);
         String text = pool[level.random.nextInt(pool.length)];
         if (text.contains("%s")) text = String.format(text, fmt.length > 0 ? fmt[0] : "somewhere");
-        if (kind.urgent) w.alarm(brief(text));                              // danger: in front of their face, one short line in red
+        if (kind == Kind.EYE || kind == Kind.EYESEEN) {                    // the Eye: it hangs back, shaking, so the whole line can be read
+            w.alarmScared(brief(text));
+        } else if (kind.urgent) w.alarm(brief(text));                              // danger: in front of their face, one short line in red
         else {
             w.tell(text, false);
             String coda = WispFeelings.warnCoda(WispFeelings.tier(p, now), level.random);

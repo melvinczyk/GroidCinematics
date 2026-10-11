@@ -29,6 +29,7 @@ other mods' content is found **by registry name** (see "Compat rules").
 | The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `lore/helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groidlore clone ...` |
 | Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
 | The Wisp (friendly helper: warns, marks, shows heat) | `lore/helvar/wisp/*`, `client/WispRenderer` | section 7h |
+| The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `lore/helvar/eye/*`, `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,

@@ -142,6 +142,7 @@ public final class HadeanDirector {
     private static void startDeath(ServerLevel level, HadeanEnforcerEntity e) {
         if (level.getNearestPlayer(e, 64) == null) return;
         e.getPersistentData().putBoolean(DONE, true);
+        com.groid.cinematics.lore.helvar.eye.Regard.set(level.getServer(), true);          // the lock is broken: Helvar has taken notice
         HadeanBeats.Death b = new HadeanBeats.Death();
         Vec3 at = e.position();
         float yaw = yawTo(at, level.getNearestPlayer(e, 64), e.getYRot());

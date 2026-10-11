@@ -113,6 +113,7 @@
   "voice.helvar.b_low1": {"sounds": [{"name": "groidcinematics:voice/helvar/b_low1"}]},
   "voice.helvar.b_low2": {"sounds": [{"name": "groidcinematics:voice/helvar/b_low2"}]},
   "voice.helvar.broken": {"sounds": [{"name": "groidcinematics:voice/helvar/broken"}]},
+  "voice.helvar.c_eye1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_eye1"}]},
   "voice.helvar.c_fail1": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail1"}]},
   "voice.helvar.c_fail3": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail3"}]},
   "voice.helvar.c_fail4": {"sounds": [{"name": "groidcinematics:voice/helvar/c_fail4"}]},

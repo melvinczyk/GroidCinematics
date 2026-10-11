@@ -62,6 +62,8 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> EMOTE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     /** Raised in alarm: in front of its player's face, its words red and short. */
     private static final EntityDataAccessor<Boolean> ALARM = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** The alarm is far off (the Eye's): it hangs a few blocks out in front of them, shaking with fear, so its words can be read whole. */
+    private static final EntityDataAccessor<Boolean> FAR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
 
@@ -141,6 +143,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(SPOT_H, (float) WispSpot.HEIGHT);
         entityData.define(EMOTE, 0);
         entityData.define(ALARM, false);
+        entityData.define(FAR, false);
         entityData.define(CARRY, ItemStack.EMPTY);
         entityData.define(FACE, 0);
         entityData.define(COLOR, 0);
@@ -416,7 +419,7 @@ public final class Wisp extends PathfinderMob {
         if (p == null) return null;
         if (alarmed()) {                                                                      // right in front of their eyes
             Vec3 eye = p.getEyePosition(partial), look = p.getViewVector(partial);
-            Vec3 goal = eye.add(look.scale(1.5)).add(0, -0.45, 0);
+            Vec3 goal = alarmedFar() ? eye.add(look.scale(4.8)).add(0, -0.25, 0) : eye.add(look.scale(1.5)).add(0, -0.45, 0);
             return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
         }
         Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint), entityData.get(SPOT_S), entityData.get(SPOT_A), entityData.get(SPOT_H));
@@ -554,6 +557,7 @@ public final class Wisp extends PathfinderMob {
         if (alarmUntil > 0 && tickCount >= alarmUntil) {
             alarmUntil = 0;
             entityData.set(ALARM, false);
+            entityData.set(FAR, false);
         }
         if (task == Task.NONE && alarmUntil == 0) fidget(p);
     }
@@ -561,7 +565,7 @@ public final class Wisp extends PathfinderMob {
     // ---------------------------------------------------------------- body language
 
     /** The little things it does with itself (drawn by the renderer from {@link #emoteKind}). */
-    public static final int SPIN = 1, NOD = 2, SHAKE = 3, HOP = 4, WIGGLE = 5, LOOK = 6, DROOP = 7, TWIRL = 8, BOUNCE = 9, FLIP = 10;
+    public static final int SPIN = 1, NOD = 2, SHAKE = 3, HOP = 4, WIGGLE = 5, LOOK = 6, DROOP = 7, TWIRL = 8, BOUNCE = 9, FLIP = 10, SCARED = 11;
 
     /** Plays one: every client sees it from the moment it is sent. */
     public void emote(int kind) {
@@ -595,6 +599,17 @@ public final class Wisp extends PathfinderMob {
         alarmUntil = tickCount + duration(text) + 6;
         reply(java.util.List.of(text));
         lifeUntil = Math.max(lifeUntil, tickCount + 20 * 20);
+    }
+
+    /** As {@link #alarm}, but out at a distance where the whole bubble can be read, and trembling with fear. */
+    public void alarmScared(String text) {
+        alarm(text);
+        entityData.set(FAR, true);
+        emote(SCARED);
+    }
+
+    public boolean alarmedFar() {
+        return entityData.get(FAR);
     }
 
     public boolean alarmed() {
@@ -1691,9 +1706,9 @@ public final class Wisp extends PathfinderMob {
             Vec3 o = orbitShift(1F);
             double bx = getX() + (o == null ? 0 : o.x), by = getY() + (o == null ? 0 : o.y), bz = getZ() + (o == null ? 0 : o.z);
             if (tickCount % 2 == 0)
-                level().addParticle(trail(), bx + (rnd.nextDouble() - 0.5) * 0.35, by + 0.02 + rnd.nextDouble() * 0.12, bz + (rnd.nextDouble() - 0.5) * 0.35, (rnd.nextDouble() - 0.5) * 0.01, -0.02 - rnd.nextDouble() * 0.015, (rnd.nextDouble() - 0.5) * 0.01);
+                level().addParticle(trail(), bx + (rnd.nextDouble() - 0.5) * 0.25, by - 0.4 + rnd.nextDouble() * 0.1, bz + (rnd.nextDouble() - 0.5) * 0.25, (rnd.nextDouble() - 0.5) * 0.01, -0.02 - rnd.nextDouble() * 0.015, (rnd.nextDouble() - 0.5) * 0.01);
             if (tickCount % 5 == 0)
-                level().addParticle(flame(), bx + (rnd.nextDouble() - 0.5) * 0.25, by - 0.05, bz + (rnd.nextDouble() - 0.5) * 0.25, 0, -0.025, 0);
+                level().addParticle(flame(), bx + (rnd.nextDouble() - 0.5) * 0.2, by - 0.5, bz + (rnd.nextDouble() - 0.5) * 0.2, 0, -0.025, 0);
         }
     }
 

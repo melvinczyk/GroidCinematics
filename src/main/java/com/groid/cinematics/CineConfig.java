@@ -32,6 +32,10 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue BANNER_ESCORT, BANNER_ESCORT_SECONDS, RIDER_DEBT_SECONDS, RIDER_MAX_DEBT,
             CAMP_MAX, CAMP_SPACING, CAMP_MAX_STRENGTH, CAMP_GROW_DAYS, CLAIM_ONE_IN, CLAIM_FIRST_DAY;
     public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES, WISP_LOG_UNKNOWN, WISP_VOICE, WISP_BRAIN, WISP_REVENGE;
+    /** After the Enforcer (docs/post_enforcer.md): the Eye, the Ledger at dawn, Heralds, the King stirring, dreams. */
+    public static final ForgeConfigSpec.BooleanValue REGARD_REQUIRED, EYE_ENABLED, DAWN_LEDGER, HERALDS, KING_STIRS, LEDGER_DREAMS;
+    public static final ForgeConfigSpec.DoubleValue EYE_CHANCE, HERALD_CHANCE;
+    public static final ForgeConfigSpec.IntValue EYE_SECONDS, EYE_HEAT_TICKS, EYE_COVER, EYE_BANNER_SECONDS, EYE_HOUND_SECONDS, KING_MINUTES;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -148,6 +152,23 @@ public final class CineConfig {
         CAMP_GROW_DAYS = b.comment("Days of world time for a camp left alone to grow one strength.").defineInRange("campGrowDays", 2, 1, 100);
         CLAIM_ONE_IN = b.comment("About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).").defineInRange("helvarClaimOneIn", 3, 1, 100);
         CLAIM_FIRST_DAY = b.comment("World days that pass before camps start to be found out in the world.").defineInRange("helvarClaimFirstDay", 2, 0, 1000);
+        b.pop();
+        b.push("postEnforcer");
+        REGARD_REQUIRED = b.comment("The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groidlore regard on|off). Off: they run whether or not the Enforcer has fallen.")
+                .define("regardRequired", true);
+        EYE_ENABLED = b.comment("The Eye: now and then on a night in the Overworld Helvar's closed eye opens over the whole sky and looks for every player who is not under cover.").define("eye", true);
+        EYE_CHANCE = b.comment("The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).").defineInRange("eyeChance", 0.25, 0.0, 1.0);
+        EYE_SECONDS = b.comment("Seconds the Eye stays open (it also closes at dawn).").defineInRange("eyeSeconds", 240, 20, 3600);
+        EYE_HEAT_TICKS = b.comment("A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).").defineInRange("eyeHeatTicks", 10, 1, 1200);
+        EYE_COVER = b.comment("Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).").defineInRange("eyeCover", 3, 1, 16);
+        EYE_BANNER_SECONDS = b.comment("Seconds between waves (two at a time, up to seven alive) of banner-bearers the Eye sends at a player it sees (0: it sends none).").defineInRange("eyeBannerSeconds", 20, 0, 3600);
+        EYE_HOUND_SECONDS = b.comment("Seconds between scent-hounds the Eye sets on a seen player's footprints (0: it sends none).").defineInRange("eyeHoundSeconds", 80, 0, 3600);
+        DAWN_LEDGER = b.comment("At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).").define("dawnLedger", true);
+        HERALDS = b.comment("Heralds: a messenger of the host walks into a village, reads an Edict, and the village is marched on the next night (kill it first to stop it).").define("heralds", true);
+        HERALD_CHANCE = b.comment("The chance, each night, a Herald is sent to a village near a player (0 turns it off).").defineInRange("heraldChance", 0.2, 0.0, 1.0);
+        KING_STIRS = b.comment("The King Stirs: now and then the whole Nether shakes and ash falls. Atmosphere only.").define("kingStirs", true);
+        KING_MINUTES = b.comment("About this many minutes pass between stirrings of the King while a player is in the Nether.").defineInRange("kingStirMinutes", 25, 1, 1440);
+        LEDGER_DREAMS = b.comment("On waking after an Eye night a short wordless dream of the ledger (the player's name half written). At most one a night.").define("ledgerDreams", true);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

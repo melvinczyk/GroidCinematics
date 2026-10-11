@@ -22,21 +22,33 @@ import java.util.Random;
 /** A line from the world's documents on the death and loading screens. Picked once per screen. */
 public final class LoreQuotes {
     private static final Random RNG = new Random();
-    private static List<String[]> quotes;
+    private static List<String[]> quotes, regardQuotes;
+    /** Helvar's Regard is on (the Hadean Enforcer has fallen): the quotes are the post-Enforcer pool. */
+    private static boolean regard;
     private static Screen last;
     private static String[] pick;
 
     private LoreQuotes() {}
 
-    private static void load() {
-        quotes = new ArrayList<>();
+    public static void setRegard(boolean on) {
+        regard = on;
+    }
+
+    private static List<String[]> read(String path) {
+        List<String[]> out = new ArrayList<>();
         try (var r = new InputStreamReader(Minecraft.getInstance().getResourceManager()
-                .open(GroidCinematics.id("lore/quotes.json")), StandardCharsets.UTF_8)) {
+                .open(GroidCinematics.id(path)), StandardCharsets.UTF_8)) {
             JsonArray a = JsonParser.parseReader(r).getAsJsonArray();
-            a.forEach(e -> quotes.add(new String[]{e.getAsJsonObject().get("t").getAsString(), e.getAsJsonObject().get("s").getAsString()}));
+            a.forEach(e -> out.add(new String[]{e.getAsJsonObject().get("t").getAsString(), e.getAsJsonObject().get("s").getAsString()}));
         } catch (Exception e) {
-            GroidCinematics.LOG.warn("Could not load lore quotes", e);
+            GroidCinematics.LOG.warn("Could not load lore quotes " + path, e);
         }
+        return out;
+    }
+
+    private static void load() {
+        quotes = read("lore/quotes.json");
+        regardQuotes = read("lore/quotes_regard.json");
     }
 
     @SubscribeEvent
@@ -44,8 +56,9 @@ public final class LoreQuotes {
         Screen s = e.getScreen();
         if (!(s instanceof DeathScreen) && !(s instanceof ReceivingLevelScreen)) return;
         if (quotes == null) load();
-        if (quotes.isEmpty()) return;
-        if (s != last) { last = s; pick = quotes.get(RNG.nextInt(quotes.size())); }
+        List<String[]> pool = regard && !regardQuotes.isEmpty() ? regardQuotes : quotes;
+        if (pool.isEmpty()) return;
+        if (s != last) { last = s; pick = pool.get(RNG.nextInt(pool.size())); }
         Font f = Minecraft.getInstance().font;
         int w = Math.min(s.width - 40, 260), y = s.height - 54;
         var lines = f.split(Component.literal("“" + pick[0] + "”"), w);

@@ -108,7 +108,7 @@ public class SoulHound extends KeptMob implements HostEntities.Ephemeral {
         }
         if (tickCount % 10 == 0) {
             LivingEntity t = getTarget();
-            if (t == null || !t.isAlive() || (t instanceof Player p && (p.isSpectator() || p.isCreative()))) setTarget(prey(l));
+            if (t == null || !t.isAlive() || (t instanceof Player p && (p.isSpectator() || p.isCreative()))) setTarget(com.groid.cinematics.lore.helvar.eye.Eye.sniffing(this) ? null : prey(l));
         }
         if (nextHowl < tickCount && !busy() && getTarget() != null && distanceTo(getTarget()) > 24 && random.nextInt(40) == 0) {
             nextHowl = tickCount + 20 * 25;

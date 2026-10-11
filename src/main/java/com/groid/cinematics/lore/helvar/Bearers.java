@@ -273,7 +273,7 @@ public final class Bearers {
     }
 
     /** Sends a raised soul at the player (Summoner Scrolls' summons are owner-bound: they are told who to hunt). */
-    static void hunt(Mob k, Player target) {
+    public static void hunt(Mob k, Player target) {
         if (target == null) return;
         k.setTarget(target);
         if (k instanceof net.minecraft.world.entity.NeutralMob nm) {
@@ -304,6 +304,7 @@ public final class Bearers {
 
     /** Writes a fall in the ledger on the screen of every player near it ({@code kind}: CineNetwork.LedgerWrite.KEPT / ROGUE / BEARER). */
     public static void ledger(ServerLevel level, LivingEntity m, int kind) {
+        com.groid.cinematics.lore.helvar.eye.Dawn.kept(level);
         for (ServerPlayer p : level.players())
             if (!p.isSpectator() && p.distanceToSqr(m) < 48 * 48) CineNetwork.send(p, new CineNetwork.LedgerWrite(m.getType().getDescriptionId(), m.getX(), m.getY(), m.getZ(), kind));
     }

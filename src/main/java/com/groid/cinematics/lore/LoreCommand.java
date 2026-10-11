@@ -252,7 +252,121 @@ public final class LoreCommand {
             return com.groid.cinematics.lore.helvar.clone.Ledger.free(p.getServer(), p.getUUID()) ? 1 : 0;
         }));
         root.then(clone);
+        // After the Enforcer (docs/post_enforcer.md): Regard, the Eye (with its settings, live), the dawn ledger, a dream, a Herald, the King
+        var regard = Commands.literal("regard");
+        regard.then(Commands.literal("on").executes(c -> {
+            com.groid.cinematics.lore.helvar.eye.Regard.set(c.getSource().getServer(), true);
+            c.getSource().sendSuccess(() -> Component.literal("Helvar's Regard is ON."), true);
+            return 1;
+        }));
+        regard.then(Commands.literal("off").executes(c -> {
+            com.groid.cinematics.lore.helvar.eye.Regard.set(c.getSource().getServer(), false);
+            c.getSource().sendSuccess(() -> Component.literal("Helvar's Regard is OFF."), true);
+            return 1;
+        }));
+        regard.then(Commands.literal("status").executes(c -> {
+            boolean on = com.groid.cinematics.lore.helvar.eye.Regard.on(c.getSource().getServer());
+            c.getSource().sendSuccess(() -> Component.literal("Regard " + (on ? "ON" : "off") + (com.groid.cinematics.CineConfig.REGARD_REQUIRED.get() ? "" : " (not required: the post-Enforcer mechanics run anyway)") + "."), false);
+            return 1;
+        }));
+        root.then(regard);
+        var eye = Commands.literal("eye");
+        eye.then(Commands.literal("start").executes(c -> {
+            boolean ok = com.groid.cinematics.lore.helvar.eye.Eye.start(c.getSource().getServer());
+            if (!ok) c.getSource().sendFailure(Component.literal("The Eye is already open."));
+            return ok ? 1 : 0;
+        }));
+        eye.then(Commands.literal("end").executes(c -> {
+            com.groid.cinematics.lore.helvar.eye.Eye.end(c.getSource().getServer());
+            return 1;
+        }));
+        eye.then(Commands.literal("status").executes(c -> {
+            String msg = com.groid.cinematics.lore.helvar.eye.Eye.status(c.getSource().getServer());
+            c.getSource().sendSuccess(() -> Component.literal(msg), false);
+            return 1;
+        }));
+        eye.then(Commands.literal("config").executes(c -> {
+            c.getSource().sendSuccess(() -> Component.literal("Eye: enabled " + com.groid.cinematics.CineConfig.EYE_ENABLED.get() + ", chance " + com.groid.cinematics.CineConfig.EYE_CHANCE.get()
+                    + " a night, open " + com.groid.cinematics.CineConfig.EYE_SECONDS.get() + " s, heat every " + com.groid.cinematics.CineConfig.EYE_HEAT_TICKS.get() + " ticks, cover "
+                    + com.groid.cinematics.CineConfig.EYE_COVER.get() + " blocks, banner every " + com.groid.cinematics.CineConfig.EYE_BANNER_SECONDS.get() + " s, hound every "
+                    + com.groid.cinematics.CineConfig.EYE_HOUND_SECONDS.get() + " s, regard required " + com.groid.cinematics.CineConfig.REGARD_REQUIRED.get()), false);
+            return 1;
+        }));
+        eye.then(Commands.literal("enabled").then(Commands.argument("value", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+            var v = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "value");
+            com.groid.cinematics.CineConfig.EYE_ENABLED.set(v);
+            com.groid.cinematics.CineConfig.EYE_ENABLED.save();
+            c.getSource().sendSuccess(() -> Component.literal("The Eye is " + (v ? "enabled." : "disabled.")), true);
+            return 1;
+        })));
+        eye.then(Commands.literal("regardrequired").then(Commands.argument("value", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+            var v = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "value");
+            com.groid.cinematics.CineConfig.REGARD_REQUIRED.set(v);
+            com.groid.cinematics.CineConfig.REGARD_REQUIRED.save();
+            c.getSource().sendSuccess(() -> Component.literal("The post-Enforcer mechanics " + (v ? "need Regard." : "no longer need Regard.")), true);
+            return 1;
+        })));
+        eye.then(Commands.literal("chance").then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 1)).executes(c -> {
+            double v = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value");
+            com.groid.cinematics.CineConfig.EYE_CHANCE.set(v);
+            com.groid.cinematics.CineConfig.EYE_CHANCE.save();
+            c.getSource().sendSuccess(() -> Component.literal("The Eye opens on " + v + " of nights."), true);
+            return 1;
+        })));
+        eye.then(eyeInt("seconds", 20, 3600, com.groid.cinematics.CineConfig.EYE_SECONDS, "Seconds the Eye stays open"));
+        eye.then(eyeInt("heat", 1, 1200, com.groid.cinematics.CineConfig.EYE_HEAT_TICKS, "Ticks per heat while seen"));
+        eye.then(eyeInt("cover", 1, 16, com.groid.cinematics.CineConfig.EYE_COVER, "Solid blocks overhead needed to hide"));
+        eye.then(eyeInt("banners", 0, 3600, com.groid.cinematics.CineConfig.EYE_BANNER_SECONDS, "Seconds between banner-bearers (0 off)"));
+        eye.then(eyeInt("hounds", 0, 3600, com.groid.cinematics.CineConfig.EYE_HOUND_SECONDS, "Seconds between scent-hounds (0 off)"));
+        root.then(eye);
+        root.then(Commands.literal("dawn").executes(c -> {
+            var d = com.groid.cinematics.lore.helvar.eye.Dawn.data(c.getSource().getServer());
+            com.groid.cinematics.lore.helvar.eye.Dawn.show(c.getSource().getServer(), Math.max(d.kept, 13));
+            return 1;
+        }));
+        root.then(Commands.literal("dream").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            CineNetwork.send(p, new CineNetwork.LedgerDream(p.getGameProfile().getName()));
+            return 1;
+        }));
+        root.then(Commands.literal("king").executes(c -> {
+            if (!com.groid.cinematics.lore.helvar.eye.KingStirs.stir(c.getSource().getServer())) {
+                c.getSource().sendFailure(Component.literal("No one is in the Nether to feel it (go there, or use /groidlore kingtest)."));
+                return 0;
+            }
+            return 1;
+        }));
+        root.then(Commands.literal("kingtest").executes(c -> {
+            CineNetwork.send(c.getSource().getPlayerOrException(), new CineNetwork.KingStir(com.groid.cinematics.lore.helvar.eye.KingStirs.DURATION));
+            return 1;
+        }));
+        root.then(Commands.literal("herald").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var level = p.serverLevel();
+            var bell = com.groid.cinematics.lore.helvar.army.HostDirector.village(level, p.blockPosition(), 200);
+            if (bell == null) bell = p.blockPosition();                      // no village near: it reads at your feet
+            if (com.groid.cinematics.lore.helvar.eye.Herald.send(level, bell, p) == null) {
+                c.getSource().sendFailure(Component.literal("No ground for a Herald, one is already on its way there, or GeckoLib is missing."));
+                return 0;
+            }
+            return 1;
+        }));
+        root.then(Commands.literal("edict").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            p.getInventory().add(com.groid.cinematics.lore.helvar.eye.Herald.edict());
+            return 1;
+        }));
         e.getDispatcher().register(root);
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> eyeInt(String name, int lo, int hi, net.minecraftforge.common.ForgeConfigSpec.IntValue cfg, String what) {
+        return Commands.literal(name).then(Commands.argument("value", com.mojang.brigadier.arguments.IntegerArgumentType.integer(lo, hi)).executes(c -> {
+            int v = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "value");
+            cfg.set(v);
+            cfg.save();
+            c.getSource().sendSuccess(() -> Component.literal(what + ": " + v), true);
+            return 1;
+        }));
     }
 
     private static net.minecraft.world.level.block.state.BlockState set(net.minecraft.world.level.block.state.BlockState s, String name, boolean v) {
