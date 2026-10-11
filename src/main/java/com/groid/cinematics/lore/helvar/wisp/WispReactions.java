@@ -33,6 +33,7 @@ public final class WispReactions {
     @SubscribeEvent
     public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        WispLore.dimension(p, e.getTo());
         if (e.getTo() == Level.NETHER) Wisps.remark(p, 0.7, 120, "The Nether. Everything here is on fire or about to be. Stay close.", "Hot. Watch the ceilings, the lava and the ghasts. In that order.");
         else if (e.getTo() == Level.END) Wisps.remark(p, 0.2, 120, "The End. I don't think I'm allowed past here. Good luck.");
         else if (e.getTo() == Level.OVERWORLD && e.getFrom() != Level.OVERWORLD) Wisps.remark(p, 0.7, 120, "Back under a sky. I missed it. Mostly the light.", "Home, or near enough.");
@@ -79,6 +80,8 @@ public final class WispReactions {
             Wisps.remark(p, 1.0, 20, "The Rider falls. ...I'm not sure I'm allowed to cheer. I'm cheering.", "He's down. Your soul's yours again. Helvar will have noticed.");
             return;
         }
+        WispLore.killed(p, e.getEntity());
+        if (WispFights.bossDown(p, e.getEntity())) return;
         var key = ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType());
         if (key == null) return;
         switch (key.getPath()) {
@@ -94,6 +97,8 @@ public final class WispReactions {
     /** Every two seconds per player (called from {@link Wisps}): the slow things. */
     static void tick(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
+        WispFights.tick(level, p);
+        WispLore.tick(level, p);
         long now = level.getGameTime();
         int debt = p.getPersistentData().getInt(SoulRiders.DEBT);
         if (debt >= 3) {
@@ -111,6 +116,14 @@ public final class WispReactions {
         }
         int free = 0;
         for (ItemStack s : p.getInventory().items) if (s.isEmpty()) free++;
+        if (free >= 1 && free <= 2 && now >= GEAR.getOrDefault(p.getUUID(), 0L)) {
+            int d = WispStash.nearestChest(level, p);
+            if (d >= 0) {
+                GEAR.put(p.getUUID(), now + 20 * 240);
+                Wisps.remark(p, 0.3, 60, "Your pack is nearly full. One of your chests is " + d + " blocks away: say 'put my stuff away' and I'll top them up.", "Only " + free + " slot" + (free == 1 ? "" : "s") + " free. A chest of yours is close (" + d + " blocks). 'Put my stuff away' and I'll see to it.");
+                return;
+            }
+        }
         if (free == 0) {
             GEAR.put(p.getUUID(), now + 20 * 150);
             Wisps.remark(p, 0.3, 60, "Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.", "No room. At all. I'd carry something, but I'm a light.");

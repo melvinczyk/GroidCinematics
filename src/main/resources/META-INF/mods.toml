@@ -142,3 +142,11 @@ ${mod_description}
     versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
+
+# Simple Voice Chat: the Wisp hears what players say on voice chat (server side), when it is installed and a speech model is set up.
+[[dependencies.${mod_id}]]
+    modId="voicechat"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="SERVER"
