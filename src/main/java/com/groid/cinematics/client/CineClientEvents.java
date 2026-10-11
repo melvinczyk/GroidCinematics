@@ -60,7 +60,7 @@ public final class CineClientEvents {
 
     /** Scenes that stand alone in the dark: the world's own sounds (ambience, weather, mobs, footsteps) are gone, only the scene's play. */
     private static boolean hushed() {
-        return ClientScenes.running(com.groid.cinematics.bfb.helvar.HelvarBeats.VILLAIN);
+        return ClientScenes.running(com.groid.cinematics.bfb.helvar.HelvarBeats.VILLAIN) || ClientScenes.running(com.groid.cinematics.bfb.helvar.HelvarBeats.WATCHER);
     }
 
     private static void hushWorld(Minecraft mc) {

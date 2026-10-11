@@ -22,7 +22,7 @@ public final class HelvarVillainGuard {
 
     private static boolean near(net.minecraft.world.level.LevelAccessor level, double x, double y, double z) {
         for (ActiveScene s : SceneManager.active()) {
-            if (s.key.equals(HelvarBeats.VILLAIN) && !s.stopped && s.level == level && s.anchor.distanceToSqr(x, y, z) < RADIUS * RADIUS) return true;
+            if ((s.key.equals(HelvarBeats.VILLAIN) || s.key.equals(HelvarBeats.WATCHER)) && !s.stopped && s.level == level && s.anchor.distanceToSqr(x, y, z) < RADIUS * RADIUS) return true;
         }
         return false;
     }
