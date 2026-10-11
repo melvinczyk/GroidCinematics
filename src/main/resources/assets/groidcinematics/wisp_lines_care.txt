@@ -396,3 +396,14 @@ n: {count} bosses defeated. That's a proper collection.
 n: Boss number {count}. You're getting good at this.
 n: {count} bosses down in total. Impressive, {me}.
 n: Your boss tally is {count}. I'm quietly glowing.
+
+=relic_found
+n: A relic. {item}. I can feel it humming from here, {me}. Treat it kindly.
+n: Oh, that is a relic. {item}. Don't just stuff it in your bag, give it a proper look.
+n: {item}. That is not an ordinary thing. It has a long memory and, I suspect, opinions.
+n: A new relic, {item}. I am not jealous. I glow a little brighter, but that is not jealousy.
+n: Careful with {item}. Relics are generous, but they like being used, not hoarded.
+s: Another relic. {item}. Don't let it go to your head. It would have to fit first.
+s: {item}. Fine. A relic. I suppose you will say you found it yourself.
+k: {item}! A relic! You did it, {me}. I knew you would. Well. I hoped.
+k: Look at that, {item}. A relic with your name on it. I'm so proud I could dim.

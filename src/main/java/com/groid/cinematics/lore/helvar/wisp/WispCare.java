@@ -304,6 +304,32 @@ public final class WispCare {
         return null;
     }
 
+    // ---------------------------------------------------------------- relics
+
+    /** A relic from the pack's relic mods that they have not had before: a word, and news for the other wisps. What they already held when it first looked is not announced. */
+    static void relics(ServerLevel level, ServerPlayer p) {
+        CompoundTag d = p.getPersistentData();
+        boolean first = !d.contains("GroidWispRelics");
+        ListTag seen = d.getList("GroidWispRelics", Tag.TAG_STRING);
+        for (ItemStack s : p.getInventory().items) {
+            if (s.isEmpty()) continue;
+            var key = ForgeRegistries.ITEMS.getKey(s.getItem());
+            if (key == null || !(key.getNamespace().equals("relics") || key.getNamespace().equals("marrelics") || key.getNamespace().equals("morerelics"))) continue;
+            String id = key.toString();
+            boolean known = false;
+            for (Tag t : seen) known |= t.getAsString().equals(id);
+            if (known) continue;
+            seen.add(net.minecraft.nbt.StringTag.valueOf(id));
+            d.put("GroidWispRelics", seen);
+            if (first) continue;
+            String name = s.getHoverName().getString();
+            WispNews.add(p, "relic", name);
+            Wisps.remark(p, 0.8, 30, WispLines.say(p, "relic_found", "item", WispText.equip(name)));
+            return;
+        }
+        if (first) d.put("GroidWispRelics", seen);
+    }
+
     // ---------------------------------------------------------------- records
 
     private static CompoundTag rec(ServerPlayer p) {

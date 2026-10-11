@@ -113,6 +113,7 @@ public final class WispReactions {
         WispFights.tick(level, p);
         WispCare.autopsy(level, p);
         WispCare.armor(level, p);
+        WispCare.relics(level, p);
         WispCare.dive(level, p);
         WispWhispers.tick(level, p);
         WispLore.tick(level, p);
