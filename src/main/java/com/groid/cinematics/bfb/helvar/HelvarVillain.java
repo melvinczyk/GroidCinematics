@@ -28,10 +28,15 @@ public final class HelvarVillain {
     private HelvarVillain() {}
 
     static int play(CommandSourceStack src) {
+        return play(src, HelvarBeats.VILLAIN, new HelvarBeats.Villain().end, "villain");
+    }
+
+    /** The same stage for any of his stand-alone scenes: {@code key} is the scene, {@code end} its length (ticks). */
+    static int play(CommandSourceStack src, String key, int end, String name) {
         ServerLevel level = src.getLevel();
         for (ActiveScene s : SceneManager.active()) {
-            if (s.key.equals(HelvarBeats.VILLAIN)) {
-                src.sendFailure(Component.literal("The Villain is already playing (/groidcine stop)."));
+            if (s.key.equals(key)) {
+                src.sendFailure(Component.literal("That scene is already playing (/groidcine stop)."));
                 return 0;
             }
         }
@@ -61,8 +66,7 @@ public final class HelvarVillain {
         HelvarDirector.face(h, yaw);
         level.addFreshEntity(h);
 
-        HelvarBeats.Villain b = new HelvarBeats.Villain();
-        ActiveScene scene = SceneManager.start(level, HelvarBeats.VILLAIN, at, yaw, b.end, (s, t) -> {
+        ActiveScene scene = SceneManager.start(level, key, at, yaw, end, (s, t) -> {
             if (!h.isAlive() || h.isRemoved()) {
                 s.stop();
                 return;
@@ -78,8 +82,8 @@ public final class HelvarVillain {
             if (!h.isRemoved()) h.discard();
         });
         scene.setSubject((Entity) h);
-        GroidCinematics.LOG.info("[cine] The Villain: Helvar at {} facing {}", at, yaw);
-        src.sendSuccess(() -> Component.literal("Helvar: villain (" + (b.end / 20) + "s)"), true);
+        GroidCinematics.LOG.info("[cine] Helvar {}: at {} facing {}", name, at, yaw);
+        src.sendSuccess(() -> Component.literal("Helvar: " + name + " (" + (end / 20) + "s)"), true);
         return 1;
     }
 }

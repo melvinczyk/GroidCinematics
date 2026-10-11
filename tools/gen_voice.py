@@ -136,6 +136,13 @@ LINES = {
         'v_warn3': 'And what they are owed.',
         'v_claim1': 'Your name will be written in my ledger, mortal.',
         'v_claim2': 'Along with all the rest.',
+        # The Watcher (the opening once the Hadean Enforcer is dead): the same cold voice, one short sentence a line
+        'w_dead': 'The Enforcer is dead.',
+        'w_gate': 'Nine nights he held the gate.',
+        'w_cold': 'My candles went cold for a moment.',
+        'w_wisps': 'Even my defective wisps went to your side.',
+        'w_allow': 'I allowed it to happen.',
+        'w_see': 'I see everything. Still.',
     },
     # The Leviathan (a Titan: it does not speak, the Deep whispers for it, as in Scylla's wake: many cold voices out of the dark water). Short:
     # the user wants little dialogue. The clerk's death breaks his half of Scylla's seal; the Titan comes to take the sea back.
@@ -300,6 +307,7 @@ VOICES = {
     'helvar': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
     # the Villain opening's lines (v_*): the cloned voice raw, as the clone made it, only trimmed and brought to level (the user, 2026-10-09: no distortion)
     'helvar:v_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
+    'helvar:w_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line.
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
@@ -431,6 +439,7 @@ MOOD = {
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace',
         'felt': 'weak', 'master': 'weak',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
+        'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
     },
 }
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
@@ -559,7 +568,7 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('helvar', 'orion'): 11, ('helvar', 'hold'): 3, ('maledictus', 'b_kill1'): 0}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine'); 'Hold still.': take 3 says 'still' as loud as 'hold' (the auto pick let it fade out under the soul's sounds)
+PICKED = {('helvar', 'orion'): 11, ('helvar', 'hold'): 3, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_see'): 6, ('helvar', 'w_allow'): 8}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine'); 'Hold still.': take 3 says 'still' as loud as 'hold' (the auto pick let it fade out under the soul's sounds)
 
 
 def speakable(text):
@@ -1116,7 +1125,7 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         y = cut_lead_burst(y, CLONE_SR)
-        if boss == 'helvar' and (line == 'hold' or line.startswith('v_')):
+        if boss == 'helvar' and (line == 'hold' or line.startswith(('v_', 'w_'))):
             y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09)
         y = trim(y, CLONE_SR)
         if boss == 'azazel' and line.startswith('t_'):

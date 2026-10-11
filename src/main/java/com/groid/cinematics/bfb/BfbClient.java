@@ -59,6 +59,7 @@ final class BfbClient {
             ClientScenes.register(HelvarBeats.FALL, HelvarFallScript::new);
             ClientScenes.register(HelvarBeats.DEATH, HelvarDeathScript::new);
             ClientScenes.register(HelvarBeats.VILLAIN, HelvarVillainScript::new);
+            ClientScenes.register(HelvarBeats.WATCHER, com.groid.cinematics.bfb.helvar.client.HelvarWatcherScript::new);
             ClientScenes.register(HelvarBeats.TABLEAU, com.groid.cinematics.bfb.helvar.client.HelvarTableauScript::new);
             CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "underworld_knight"));
         }));
@@ -85,6 +86,6 @@ final class BfbClient {
 
     private static boolean helvarScene() {
         return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH)
-                || ClientScenes.running(HelvarBeats.VILLAIN) || ClientScenes.running(HelvarBeats.TABLEAU);
+                || ClientScenes.running(HelvarBeats.VILLAIN) || ClientScenes.running(HelvarBeats.WATCHER) || ClientScenes.running(HelvarBeats.TABLEAU);
     }
 }

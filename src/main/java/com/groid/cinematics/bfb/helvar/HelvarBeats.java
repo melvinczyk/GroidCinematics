@@ -8,7 +8,7 @@ import com.groid.cinematics.scene.VoiceBank;
  */
 public final class HelvarBeats {
     public static final String BANK = "helvar";
-    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain", TABLEAU = "helvar_tableau";
+    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", TABLEAU = "helvar_tableau";
 
     /** The War Tableau (a still life for panoramas, {@code /groidcine helvar tableau}): how long it holds before it clears itself (ticks). */
     public static final int TABLEAU_HOLD = 20 * 60 * 20;
@@ -106,6 +106,38 @@ public final class HelvarBeats {
             far = whip + 14;
             fade = far + 50;
             end = fade + 40;
+        }
+    }
+
+    /**
+     * The Watcher: the opening for a pack whose Hadean Enforcer is dead ({@code /groidcine helvar watcher}); the Villain's stage, but
+     * he knows. Round his throne, the candles of his Sanctum; one, the Enforcer's, is cold.
+     * <pre>
+     *  kill    the Hadean Enforcer, chained in blue fire under his candle, struck down by the player's blow: the chains snap, the candle
+     *          goes out, he falls and goes up in embers; the camera draws back and up, the other candles catching one by one, to him
+     *  dead    his visor lights: "The Enforcer is dead."
+     *  gate    "Nine nights he held the gate."
+     *  cold    "My candles went cold for a moment." every flame dips and returns
+     *  wisps   "Even my defective wisps went to your side." they lift from his throne, sputtering, and leave towards you
+     *  allow   his visor close: "I allowed it to happen."
+     *  see     "I see everything. Still." the camera rises from his face; the closed eye of his seal opens in the black above him
+     *  fade    black
+     * </pre>
+     */
+    public static final class Watcher {
+        public final int open = 0, kill = 22, snap = 30, down = 58, dead, gate, cold, coldEnd, wisps, allow, see, eye, fade, end;
+
+        public Watcher() {
+            dead = 68;
+            gate = dead + len("w_dead", 48) + 10;
+            cold = gate + len("w_gate", 50) + 8;
+            coldEnd = cold + len("w_cold", 56) + 4;
+            wisps = coldEnd + 4;
+            allow = wisps + len("w_wisps", 72) + 8;
+            see = allow + len("w_allow", 32) + 14;
+            eye = see - 10;
+            fade = see + len("w_see", 56) + 18;
+            end = fade + 16;
         }
     }
 

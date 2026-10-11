@@ -37,6 +37,10 @@ public final class HelvarShots {
 
     public static void plan() {
         String mode = AutoShot.mode();
+        if (mode.equals("helvarwatcher")) {
+            watcher();
+            return;
+        }
         if (mode.equals("helvarvillain")) {
             villain();
             return;
@@ -198,6 +202,28 @@ public final class HelvarShots {
             return true;
         });
         AutoShot.waitScene(HelvarBeats.VILLAIN);
+        AutoShot.wait(40);
+    }
+
+    /** The Watcher: the Villain's stage, shot at each beat. */
+    private static void watcher() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s 0 -60 0 0 0");
+            return true;
+        });
+        AutoShot.wait(100);
+        HelvarBeats.Watcher b = new HelvarBeats.Watcher();
+        AutoShot.shots(HelvarBeats.WATCHER, new int[]{2, b.kill - 6, b.kill + 3, b.snap + 3, b.snap + 16, b.down - 4, b.down + 18, b.dead + 8, b.dead + 40, b.gate + 20, b.cold + 10, b.cold + 30, b.cold + 56,
+                b.wisps + 10, b.wisps + 30, b.wisps + 55, b.wisps + 80, b.allow + 10, b.allow + 28, b.see + 6, b.see + 30, b.see + 56, b.fade - 10, b.fade + 20});
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine helvar watcher");
+            return true;
+        });
+        AutoShot.waitScene(HelvarBeats.WATCHER);
         AutoShot.wait(40);
     }
 
