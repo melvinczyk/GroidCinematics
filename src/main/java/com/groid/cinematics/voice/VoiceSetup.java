@@ -25,6 +25,10 @@ public final class VoiceSetup {
     static final String MODEL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip";
     /** The bigger English model (128 MB). On a laptop it was no better on the pack's words and five times slower, so it is not the default. */
     static final String MODEL_LARGE = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
+    /** Whisper: the bindings (4.6 MB, Apache-2.0/MIT) and a quantized English model from Hugging Face (base 60 MB, small 190 MB). */
+    static final String WHISPER_JAR = "https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.7.1/whisper-jni-1.7.1.jar";
+    static final String WHISPER_BASE = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin";
+    static final String WHISPER_SMALL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q5_1.bin";
     private static volatile boolean running;
 
     private VoiceSetup() {}
@@ -109,6 +113,53 @@ public final class VoiceSetup {
         }, "groid-wisp-voice-setup");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** {@code /wisp voice setup whisper [small]}: the Whisper bindings and model into {@code root} ({@code config/groidcinematics_whisper/}), on a background thread. */
+    public static void runWhisper(File root, boolean small, Consumer<String> say, Consumer<Boolean> done) {
+        if (running) {
+            say.accept("Setup is already running.");
+            return;
+        }
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT), os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        boolean x64 = arch.equals("amd64") || arch.equals("x86_64"), arm = arch.equals("aarch64") || arch.equals("arm64");
+        if (!(os.contains("win") ? x64 : os.contains("mac") ? x64 || arm : x64 || arm)) {
+            say.accept("Whisper has no library for this server's processor (" + arch + ").");
+            done.accept(false);
+            return;
+        }
+        running = true;
+        Thread t = new Thread(() -> {
+            boolean ok = false;
+            try {
+                HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(java.time.Duration.ofSeconds(20)).build();
+                Files.createDirectories(root.toPath());
+                say.accept("Downloading the Whisper bindings (5 MB)...");
+                fetchTo(http, WHISPER_JAR, root.toPath().resolve("whisper-jni.jar"));
+                say.accept("Downloading the Whisper " + (small ? "small" : "base") + " English model (" + (small ? "190" : "60") + " MB)...");
+                fetchTo(http, small ? WHISPER_SMALL : WHISPER_BASE, root.toPath().resolve("model.bin"));
+                ok = true;
+                say.accept("Downloaded. Loading it...");
+            } catch (Exception e) {
+                say.accept("Setup failed: " + e);
+            } finally {
+                running = false;
+                done.accept(ok);
+            }
+        }, "groid-wisp-whisper-setup");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Downloads to a temp file beside {@code to} and moves it into place, so a half download is never mistaken for the file. */
+    private static void fetchTo(HttpClient http, String url, Path to) throws IOException, InterruptedException {
+        Path tmp = to.resolveSibling(to.getFileName() + ".part");
+        try {
+            fetch(http, url, tmp);
+            Files.move(tmp, to, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
     }
 
     private static void fetch(HttpClient http, String url, Path to) throws IOException, InterruptedException {
