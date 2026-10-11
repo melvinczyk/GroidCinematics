@@ -67,6 +67,8 @@ public final class WispMind {
         int stage, lost, insults, chats;
         long at, lastAt, insultAt, overheardAt, guessUntil, convoUntil, unnamedAt;
         int humanReplies;
+        String demand = "";                          // what its last cold line asked of them ("sorry", "polite"), so their next words answer it
+        long demandUntil;
         boolean fresh;
         Intent guess;
         Pending pend;
@@ -88,6 +90,7 @@ public final class WispMind {
             "Hi hi hi! What are we doing?", "Hey! I was getting bored of floating."};
     private static final String[] THX = {"Any time.", "Don't mention it. Really. He might be listening.", "Happy to glow for you.", "That's what I'm here for. Well, that and floating.", "Aw. Stop it. I'll go all bright.", "Anything for a fellow unwritten.",
             "No problem! Just doing my glow.", "You're welcome. Please don't die, though. It's a lot of paperwork.", "Pleasure's mine. Mostly because I don't pay for anything.", "Anytime. Seriously. Any time."};
+    private static final java.util.regex.Pattern APOLOGY = java.util.regex.Pattern.compile("\\b(sorry|sry|apolog\\w*|my bad|forgive me|i didnt mean|i didn't mean|i take it back)\\b");
     private static final String[] SORRY = {"It's fine. I don't hold grudges. Just ledgers, no wait, I don't.", "Already forgotten. I'm very forgetful. It's the glow.", "It's okay. We're good.", "Apology accepted. I'm bad at being mad anyway.", "Water under the portal."};
     private static final String[] HOWRU = {"Glowing, thanks. You?", "Can't complain. I'm a light; the bar is low.", "Floating. Thinking. Mostly floating.", "Good! A bit bright. How are you holding up?", "Better now that someone's talking to me.",
             "I'm fine. A little spooked by everything, but fine.", "Brighter than yesterday. Slightly. How about you?", "Great! I found a corner to hover in. Premium real estate."};
@@ -176,8 +179,20 @@ public final class WispMind {
         // how they spoke to it: rude words sink its regard, a kind word lifts it a little; a cold Wisp ignores a share of requests
         int sev = WispFeelings.severity(text, named);
         if (sev == 0 && parse.intent() == Intent.INSULT) sev = 1;
+        boolean asked = now <= m.demandUntil;
+        String demand = asked ? m.demand : "";
+        if (sev == 0 && demand.equals("sorry") && APOLOGY.matcher(text.toLowerCase(java.util.Locale.ROOT)).find()
+                && (in0 == Intent.UNKNOWN || in0 == Intent.ACK || in0 == Intent.CHAT || in0 == Intent.HELLO || in0 == Intent.THANKS)) parse = new Parse(Intent.SORRY, "", 3, null);       // it asked for a sorry, and that is what this is
+        boolean politeMet = false;
+        if (sev == 0 && demand.equals("polite")) for (String t : toks) politeMet |= t.equals("please") || t.equals("pls") || t.equals("plz") || t.equals("thanks") || t.equals("thank");
+        if (politeMet) {
+            m.demand = "";
+            WispFeelings.kindness(p, 1, now);
+            Wisp ex0 = Wisps.existing(level, p);
+            if (ex0 != null && !ex0.leaving()) ex0.reply(L(WispFeelings.politeOk(level.random)));
+        }
         if (sev > 0) {
-            WispFeelings.add(p, sev >= 2 ? -14 : -6, now);
+            WispFeelings.wound(p, sev, now);
             Intent i0 = parse.intent();
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
@@ -185,11 +200,15 @@ public final class WispMind {
             else for (String t : toks) if (t.equals("please") || t.equals("pls") || t.equals("plz")) WispFeelings.kindness(p, 0.5, now);
         }
         double ignore = WispFeelings.ignoreChance(p, parse.intent(), now);
-        if (ignore > 0 && level.random.nextDouble() < ignore) {
+        if (!politeMet && ignore > 0 && level.random.nextDouble() < ignore) {
             m.last = parse.intent();
             Wisp ex = Wisps.existing(level, p);
             String snub = WispFeelings.snub(WispFeelings.tier(p, now), level.random);
-            if (snub != null && ex != null && !ex.leaving()) ex.reply(L(snub));
+            if (snub != null && ex != null && !ex.leaving()) {
+                ex.reply(L(snub));
+                m.demand = WispFeelings.demands(snub);
+                m.demandUntil = now + 20 * 150;
+            }
             return;
         }
 
@@ -428,8 +447,15 @@ public final class WispMind {
                 return L(m.fresh ? (mood == Wisps.Mood.FOND ? "Here! Missed me?" : any(r, new String[]{"Here.", "Back. What did I miss?", "Ayo. I'm here."})) : "I'm right here.");
             case SORRY: {
                 double before = WispFeelings.regard(p, now);
+                int hurt = WispFeelings.grievance(p, now);
+                boolean demanded = now <= m.demandUntil && m.demand.equals("sorry"), lately = WispFeelings.apologisedLately(p, now);
                 WispFeelings.apology(p, now);
-                if (before < 0) return L(WispFeelings.forgive(before < -25, r));
+                m.demand = "";
+                if (lately && (before < 0 || hurt >= 1)) return L(WispFeelings.sorryAgain(r));
+                if (before < 0 || hurt >= 1) {
+                    boolean deep = WispFeelings.regard(p, now) < -15 || WispFeelings.grievance(p, now) >= 2;
+                    return L(demanded ? WispFeelings.sorryAsked(deep, r) : WispFeelings.forgive(deep, r));
+                }
                 return L(m.fresh ? "It's fine. I'm back." : any(r, SORRY));
             }
             case INSULT: {
@@ -438,14 +464,20 @@ public final class WispMind {
                 double reg = WispFeelings.regard(p, now);
                 if (sev >= 2 && reg <= -40 || reg <= -70) {                                  // it has had enough, for a while
                     Wisps.setAway(p, now + 20L * 60 * (reg <= -70 ? 20 : 10));
-                    w.dismiss(WispFeelings.stormOff(r));
+                    String off = WispFeelings.stormOff(r);
+                    m.demand = WispFeelings.demands(off);
+                    m.demandUntil = now + 20 * 600;
+                    w.dismiss(off);
                     return null;
                 }
-                return L(WispFeelings.insulted(WispFeelings.tier(p, now), sev, r));
+                String in = WispFeelings.insulted(p, sev, r, now);
+                m.demand = WispFeelings.demands(in);
+                m.demandUntil = now + 20 * 150;
+                return L(in);
             }
             case STATUS:
                 return L(mood == Wisps.Mood.FOND ? "I like it here. I stay longer and visit more." : mood == Wisps.Mood.QUIET ? "Quiet. Only urgent things. Tell me 'come back' if that changes." : "Normal. I warn you, drop by now and then, and don't overstay.",
-                        WispFeelings.feeling(WispFeelings.tier(p, now)));
+                        WispFeelings.feeling(p, now, r));
             case GIFT:
                 return WispGifts.give(level, p, w, WispGifts.Gift.valueOf(parse.slot().toUpperCase()));
             case FETCH:

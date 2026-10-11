@@ -261,6 +261,10 @@ public final class Wisps {
 
     /** A remark for a quiet moment: about where they are and what they are doing if there is something worth saying, else a quip. */
     public static String idle(RandomSource r, Player p) {
+        if (p instanceof ServerPlayer sp) {                                                  // how it feels about them colours what it says
+            String m = WispFeelings.idleMood(sp, sp.serverLevel().getGameTime(), r);
+            if (m != null) return m;
+        }
         if (p.level() instanceof ServerLevel sl && r.nextInt(3) == 0) {                      // where they are: the dimension's own remarks
             String d = WispKnow.idle(sl, r);
             if (d != null) return d;
@@ -469,6 +473,8 @@ public final class Wisps {
         String text = pool[level.random.nextInt(pool.length)];
         if (text.contains("%s")) text = String.format(text, fmt.length > 0 ? fmt[0] : "somewhere");
         w.tell(text, false);
+        String coda = WispFeelings.warnCoda(WispFeelings.tier(p, now), level.random);
+        if (coda != null) w.tell(coda, false);
         meet(w, p);
         w.stay(stayTicks(mood));
         if (mark != null && mark.isAlive()) WispBosses.highlight(p, mark, 200);
@@ -500,7 +506,7 @@ public final class Wisps {
         w = create(level, p, false, true);
         if (w == null) return false;
         if (!p.getPersistentData().getBoolean(MET)) meet(w, p);
-        else w.tell(was == Mood.FOND ? "There you are! Hello." : "Hello again.", false);
+        else w.tell(WispFeelings.back(p, level.getGameTime(), was == Mood.FOND, level.random), false);
         return true;
     }
 
