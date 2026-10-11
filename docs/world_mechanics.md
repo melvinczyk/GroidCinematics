@@ -561,6 +561,28 @@ For players with ~400 armour, 100 health and no fear of anything. Everything the
   rare crafts, a tool breaking, a totem popping, level milestones, a tame, a boss or the knight falling, soul debt, nearly-broken gear, a full pack, an empty stomach; it overhears
   more topics (rider, gapples, totems, armour, lava, villagers, raids...) every 25 s, and offers help after an unanswered question. Test: `-Pautoshot=riderfight`.
 
+### 7o. The Pale Rider (Oct 2026, `claude/wisp-soul-rider-improvements`)
+
+When a player's heat is at least `paleRiderMinHeat` (200; heat caps at 400) at the moment a rider is sent, it is the **Pale Rider**: the same `soul_rider`
+(and, once felled, `soul_rider_knight`) body flagged pale, not a new entity. `RiderBoss#makePale` sets the persistent tag `GroidPale`, a synched flag (the
+client draws it), and permanent attribute modifiers (health `paleRiderHealthMultiplier`, damage `paleRiderDamageMultiplier`, speed +12%). The flag is saved;
+`tickBoss` re-applies the modifiers after a reload. The knight inherits it (`SoulRider#dismount`), and it follows its player through a portal pale.
+
+* **Meaner:** everything it tears is x `paleRiderDrainMultiplier` (`rend`, the drink); frenzied below 70% not 50%; its moves recover 20% sooner; the roars
+  also rain 6 more lances and raise 4 shades; it sends 3 hounds at a time with 5 out (Soul Rider: 2 and 3); its hitbox and model are 25% larger
+  (`getDimensions`, `KeptRenderer#render`); ash and soul-light trail it; named "The Pale Rider" / "The Pale Knight" with a white bar. Cooldown after one:
+  `paleRiderCooldownMinutes` (60).
+* **Looks:** `textures/entity/host/soul_rider(_knight)_pale(.png|_glowmask.png)`, generated from the standard textures (lifted and cooled; glow white-green).
+  `KeptRenderer#model` swaps the texture when `isPale()`.
+* **The omen** (`CineNetwork.PaleOmen(strength)` to the hunted player only; `client/PaleOmenFx`): a hard screen shake, a cold flash, the fog closes to 26
+  blocks and goes ash-black, a dark wash, falling ash and rising souls, heartbeats. It gathers in 2 s, holds for ~20% of its 18 s, then **lifts** (two more
+  rumbles as it thins). A toll (`RiderBoss#toll`, strength 0.5, shorter and lighter) plays on each roar and when it follows a player through a portal.
+  `paleRiderOmen` turns the screen effect off.
+* **Wisp:** `PALEHEAT` (heat crosses the threshold: "he'll send the Pale one"), `PALE` (sent), `PALENEAR` (within 48), a different reaction when its knight
+  falls, heat readout "Blazing...", threat line, and `pale` lore / `hears(...)` answers.
+* **Test:** `/groidlore palerider`, `/groidlore paleriderclose`, `/groidlore paleomen`; `-Pautoshot=palerider`.
+* Open: a Pale Rider has no cutscene or Helvar line, and no unique drop (the knight drops what a Soul Rider's does).
+
 ## 8. Testing
 
 ```

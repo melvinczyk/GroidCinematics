@@ -16,7 +16,7 @@ import java.util.Random;
 
 /**
  * Helvar's claims on the land. The Overworld is cut into {@link #CELL}-block cells, and each cell, decided once by the world seed, either holds
- * a camp of his or does not (roughly one in {@link #ONE_IN}, none near the world spawn). A cell is decided the first time a player is in range
+ * a camp of his or does not (roughly one in {@code helvarClaimOneIn}, none near the world spawn). A cell is decided the first time a player is in range
  * of its site with the ground loaded but out of sight of it ({@link #MIN}..{@link #MAX} blocks), so a camp is something you <i>find</i> by going
  * out, with the beacon, the drums and the warped ground to lead you, not something a host plants when you provoke him. The further from
  * spawn, the stronger the camp; one with a village near it is stronger still, for he is besieging it. When a claimed camp falls he comes
@@ -24,7 +24,7 @@ import java.util.Random;
  */
 public final class Claims {
     private static final String NAME = "groid_helvar_claims";
-    private static final int CELL = 400, ONE_IN = 3, MIN = 105, MAX = 150, FIRST_DAY = 2;
+    private static final int CELL = 400, MIN = 105, MAX = 150;
     private static final long RETURN = 24000L * 7, RETRY = 24000L * 2;
 
     public static final class Data extends SavedData {
@@ -74,7 +74,7 @@ public final class Claims {
     private static BlockPos site(ServerLevel level, int cx, int cz, boolean[] has) {
         Random r = new Random(level.getSeed() * 341873128712L + cx * 132897987541L + cz * 42317861L + 0x4845_4C56L);
         int x = cx * CELL + 60 + r.nextInt(CELL - 120), z = cz * CELL + 60 + r.nextInt(CELL - 120);
-        has[0] = r.nextInt(ONE_IN) == 0;
+        has[0] = r.nextInt(CineConfig.CLAIM_ONE_IN.get()) == 0;
         return new BlockPos(x, 0, z);
     }
 
@@ -82,7 +82,7 @@ public final class Claims {
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 100 != 17 || !CineConfig.ENABLED.get() || !CineConfig.CAMP_CLAIMS.get()) return;
         ServerLevel level = e.getServer().overworld();
-        if (level.getDifficulty() == Difficulty.PEACEFUL || level.getGameTime() / 24000 < FIRST_DAY) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL || level.getGameTime() / 24000 < CineConfig.CLAIM_FIRST_DAY.get()) return;
         Data d = data(level);
         long now = level.getGameTime();
         boolean[] has = new boolean[1];

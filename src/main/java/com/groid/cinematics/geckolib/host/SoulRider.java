@@ -226,7 +226,7 @@ public class SoulRider extends RiderBoss {
             sound(HostSfx.RIDER_ROAR, 3F, 1F);
             return;
         }
-        float cd = frenzied() ? 0.55F : 0.85F;
+        float cd = (frenzied() ? 0.55F : 0.85F) * (isPale() ? 0.8F : 1F);
         boolean sight = hasLineOfSight(t);
         if (d > 3 && d < 22 && sight && now >= nextSiphon && facing(t, 0.2)) {
             beginChannel(t);
@@ -432,8 +432,9 @@ public class SoulRider extends RiderBoss {
             v.hurtMarked = true;
             v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0));
         }
-        summonShades(3, roars >= 2 ? 6 : 3);
-        if (roars >= 2 && getTarget() != null) soulRain(getTarget(), roars >= 3 ? 20 : 12, 11F);
+        summonShades(isPale() ? 4 : 3, roars >= 2 ? 6 : 3);
+        if (isPale()) toll(0.5F, 72);
+        if ((roars >= 2 || isPale()) && getTarget() != null) soulRain(getTarget(), (roars >= 3 ? 20 : 12) + (isPale() ? 6 : 0), 11F);
         heal(getMaxHealth() * 0.01F);
     }
 
@@ -455,6 +456,7 @@ public class SoulRider extends RiderBoss {
         k.finalizeSpawn(l, l.getCurrentDifficultyAt(blockPosition()), MobSpawnType.TRIGGERED, null, null);
         k.beginRise();
         k.setPersistenceRequired();
+        if (isPale()) k.makePale();
         k.getPersistentData().putBoolean(SoulRiders.TAG, true);
         k.getPersistentData().putString(SoulRiders.TARGET, getPersistentData().getString(SoulRiders.TARGET));
         k.setTarget(getTarget());

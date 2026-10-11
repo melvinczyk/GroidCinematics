@@ -4,7 +4,6 @@ import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.lore.helvar.RogueSummon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -50,15 +49,13 @@ import java.util.WeakHashMap;
  * <p><b>The hunt does not end.</b> Once sent, a rider is tracked every second ({@link #track}): its chunks are kept loaded wherever it is, past
  * 110 blocks it rides the soul road ({@code RiderBoss#soulRoad}) toward the player, if the player crosses to the other dimension it follows
  * through after a few seconds, and it only rides off if the player logs out or leaves his reach. Run, and it will still arrive.
- * <p><b>Soul debt.</b> What a rider drinks is taken off the player's maximum health ({@link #DEBT_HEARTS} per drink, up to
- * {@link #MAX_DEBT}), for {@link #DEBT_TICKS} unless it is drunk again. It is paid back the moment the knight falls.
+ * <p><b>Soul debt.</b> What a rider drinks is taken off the player's maximum health ({@code riderDebtHearts} per drink, up to
+ * {@code riderMaxDebt}), for {@code riderDebtSeconds} unless it is drunk again. It is paid back the moment the knight falls.
  */
 public final class SoulRiders {
     public static final String RIDER = "groidcinematics:soul_rider", KNIGHT = "groidcinematics:soul_rider_knight";
     public static final String TAG = "GroidRider", TARGET = "GroidRiderTarget", HEAT = "GroidRiderHeat", NEXT = "GroidRiderNext", ACTIVE = "GroidRiderActive", HEAT_COOL_AT = "GroidRiderHeatCoolAt";
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
-    public static final int DEBT_TICKS = 20 * 120, MAX_DEBT = 5;
-    public static final double DEBT_HEARTS = 1.0;                       // hearts (2 health) per drink
     public static final String LAST_POS = "GroidRiderAt", LAST_DIM = "GroidRiderDim", LOST = "GroidRiderLost", ELSEWHERE = "GroidRiderElsewhere", HEARD = "GroidRiderHeard", HOUNDED = "GroidRiderHounded";
     /** Keeps a rider's chunks loaded (and ticking) while it hunts, wherever it is. */
     private static final TicketType<ChunkPos> HUNT_TICKET = TicketType.create("groid_rider", Comparator.comparingLong(ChunkPos::toLong), 60);
@@ -78,7 +75,13 @@ public final class SoulRiders {
         p.getPersistentData().putInt(HEAT, after);
         // the Wisp says so when he starts to notice (half way) and when he has (a rider may come)
         if (need > 0 && before < need && after >= need) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOT);
+        else if (paleReady(after) && !paleReady(before)) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.PALEHEAT);
         else if (need > 1 && before < need / 2 && after >= need / 2) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.WARM);
+    }
+
+    /** Is {@code heat} enough for the rider sent to be the Pale Rider? */
+    public static boolean paleReady(int heat) {
+        return CineConfig.PALE_ENABLED.get() && heat >= Math.max(CineConfig.RIDER_MIN_HEAT.get() + 1, CineConfig.PALE_MIN_HEAT.get());
     }
 
     /** How warm Helvar's attention on this player is (see {@link CineConfig#RIDER_MIN_HEAT}). */
@@ -208,8 +211,9 @@ public final class SoulRiders {
             if (gone >= 5 && p.level() instanceof ServerLevel pl && pl.getDifficulty() != Difficulty.PEACEFUL) {
                 float frac = r.getHealth() / r.getMaxHealth();
                 String kind = ForgeRegistries.ENTITY_TYPES.getKey(r.getType()).toString();
-                Mob m = spawnMob(pl, p, kind, 60, 90, true, 40, true);
-                if (m == null) m = spawnMob(pl, p, kind, 20, 50, true, 40, true);
+                boolean wasPale = r instanceof com.groid.cinematics.geckolib.host.RiderBoss rb && rb.isPale();
+                Mob m = spawnMob(pl, p, kind, 60, 90, true, 40, true, wasPale);
+                if (m == null) m = spawnMob(pl, p, kind, 20, 50, true, 40, true, wasPale);
                 if (m != null) {                                                // else it tries again next second: it does not give up on you
                     rl.sendParticles(ParticleTypes.SOUL, r.getX(), r.getY() + 2, r.getZ(), 40, 0.8, 1.5, 0.8, 0.05);
                     r.discard();
@@ -228,8 +232,10 @@ public final class SoulRiders {
             String me = p.getStringUUID();
             int out = pl2.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(160), m -> m.isAlive() && me.equals(m.getPersistentData().getString(Hounds.FOR)) && !m.getPersistentData().getBoolean(Hounds.EVENT)).size();
             data.putLong(HOUNDED, pl2.getGameTime() + 20L * 40);
-            for (int i = 0; i < 2 && out + i < 3; i++) Hounds.spawn(pl2, p, 38, 54, 20L * CineConfig.RIDER_HOUND_SECONDS.get(), false, true);
-            if (out < 3) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOUNDS);
+            boolean paleR = r instanceof com.groid.cinematics.geckolib.host.RiderBoss rb2 && rb2.isPale();
+            int cap = paleR ? 5 : 3, per = paleR ? 3 : 2;
+            for (int i = 0; i < per && out + i < cap; i++) Hounds.spawn(pl2, p, 38, 54, 20L * CineConfig.RIDER_HOUND_SECONDS.get(), false, true);
+            if (out < cap) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.HOUNDS);
         }
         // far off, you hear it: a neigh or a toll from its side, every so often
         if (d > 60 && p.level() instanceof ServerLevel pl && pl.getGameTime() - data.getLong(HEARD) > 20 * 14) {
@@ -243,7 +249,18 @@ public final class SoulRiders {
 
     /** Sends a mounted Soul Rider for {@code p}: it rises hundreds of blocks away and rides the soul road to them. Closer only if no ground that far would do. False if none could be found. */
     public static boolean hunt(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 300, 420, true, 8) || spawn(level, p, RIDER, 120, 200, true, 12) || spawn(level, p, RIDER, 46, 64, true);
+        boolean pale = paleReady(heatOf(p));
+        return spawn(level, p, RIDER, 300, 420, true, 8, pale) || spawn(level, p, RIDER, 120, 200, true, 12, pale) || spawn(level, p, RIDER, 46, 64, true, 40, pale);
+    }
+
+    /** Testing: sends the Pale Rider whatever the player's heat. */
+    public static boolean huntPale(ServerLevel level, ServerPlayer p) {
+        return spawn(level, p, RIDER, 300, 420, true, 8, true) || spawn(level, p, RIDER, 120, 200, true, 12, true) || spawn(level, p, RIDER, 46, 64, true, 40, true);
+    }
+
+    /** Testing: the Pale Rider rises close enough to see the whole rising. */
+    public static boolean huntPaleNear(ServerLevel level, ServerPlayer p) {
+        return spawn(level, p, RIDER, 18, 22, true, 40, true);
     }
 
     /** Testing: the mounted rider rises close enough to see the whole rising. */
@@ -266,11 +283,15 @@ public final class SoulRiders {
     }
 
     private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int tries) {
-        return spawnMob(level, p, id, near, far, omen, tries, false) != null;
+        return spawn(level, p, id, near, far, omen, tries, false);
+    }
+
+    private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int tries, boolean pale) {
+        return spawnMob(level, p, id, near, far, omen, tries, false, pale) != null;
     }
 
     /** {@code follow}: it is crossing after a player into a dimension (any dimension: once it has your scent, it does not matter where you go). */
-    private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int maxTries, boolean follow) {
+    private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int maxTries, boolean follow, boolean pale) {
         var key = new ResourceLocation(id);
         if (!follow && level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return null;          // it is only sent in the Overworld and the Nether
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return null;
@@ -283,6 +304,7 @@ public final class SoulRiders {
             m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - at.getZ(), p.getX() - at.getX())) - 90), 0);
             if (!level.noCollision(m)) continue;
             m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.TRIGGERED, null, null);
+            if (pale && m instanceof com.groid.cinematics.geckolib.host.RiderBoss rb) rb.makePale();
             m.setPersistenceRequired();
             m.getPersistentData().putBoolean(TAG, true);
             m.getPersistentData().putString(TARGET, p.getStringUUID());
@@ -296,13 +318,17 @@ public final class SoulRiders {
             p.getPersistentData().putLong(LAST_POS, at.asLong());
             p.getPersistentData().putString(LAST_DIM, level.dimension().location().toString());
             p.getPersistentData().putInt(HEAT, 0);
-            p.getPersistentData().putLong(NEXT, level.getGameTime() + 20L * 60 * CineConfig.RIDER_COOLDOWN.get());
+            p.getPersistentData().putLong(NEXT, level.getGameTime() + 20L * 60 * (pale ? Math.max(CineConfig.PALE_COOLDOWN.get(), CineConfig.RIDER_COOLDOWN.get()) : CineConfig.RIDER_COOLDOWN.get()));
             if (omen) {
                 // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
                 RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
-                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDER);
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, pale ? com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.PALE : com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDER);
                 boolean afar = m.distanceTo(p) > 150;
-                p.displayClientMessage(Component.literal(afar ? "Something far off has caught your scent. It is coming." : "Something is riding for you.").withStyle(net.minecraft.ChatFormatting.DARK_AQUA, net.minecraft.ChatFormatting.ITALIC), true);
+                if (pale) {
+                    // the ground shakes and the world goes dark with ash and soul-light, and then lifts: something very large is coming
+                    if (CineConfig.PALE_OMEN.get()) com.groid.cinematics.net.CineNetwork.send(p, new com.groid.cinematics.net.CineNetwork.PaleOmen(follow ? 0.5F : 1F));
+                    level.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.8F, 0.4F);
+                }                                                                       // no words on the screen: the Wisp says it
                 if (afar) {
                     // the dread arrives long before the rider does: a toll from nowhere, and the sky holds its breath
                     level.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.55F, 0.45F);
@@ -366,8 +392,8 @@ public final class SoulRiders {
     public static void debt(LivingEntity v, long now) {
         if (!(v instanceof ServerPlayer p)) return;
         var d = p.getPersistentData();
-        d.putInt(DEBT, Math.min(MAX_DEBT, d.getInt(DEBT) + 1));
-        d.putLong(DEBT_UNTIL, now + DEBT_TICKS);
+        d.putInt(DEBT, Math.min(CineConfig.RIDER_MAX_DEBT.get(), d.getInt(DEBT) + 1));
+        d.putLong(DEBT_UNTIL, now + 20L * CineConfig.RIDER_DEBT_SECONDS.get());
         applyDebt(p, now);
     }
 
@@ -390,7 +416,7 @@ public final class SoulRiders {
             d.putInt(DEBT, 0);
         }
         AttributeModifier old = max.getModifier(DEBT_ID);
-        double want = -2.0 * DEBT_HEARTS * stacks;
+        double want = -2.0 * CineConfig.RIDER_DEBT_HEARTS.get() * stacks;
         if (stacks == 0) {
             if (old != null) max.removeModifier(DEBT_ID);
         } else if (old == null || old.getAmount() != want) {

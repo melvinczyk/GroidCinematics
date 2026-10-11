@@ -101,6 +101,19 @@ public final class LoreCommand {
             }
             return 1;
         }));
+        root.then(Commands.literal("paleriderclose").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntPaleNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("palerider").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.huntPale(p.serverLevel(), p)) {
+                c.getSource().sendFailure(Component.literal("No ground for a rider (or GeckoLib is missing)."));
+                return 0;
+            }
+            return 1;
+        }));
+        root.then(Commands.literal("paleomen").executes(c -> {
+            com.groid.cinematics.net.CineNetwork.send(c.getSource().getPlayerOrException(), new com.groid.cinematics.net.CineNetwork.PaleOmen(1F));
+            return 1;
+        }));
         root.then(Commands.literal("soulknight").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!com.groid.cinematics.lore.helvar.army.SoulRiders.spawnKnight(p.serverLevel(), p)) {

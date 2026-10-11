@@ -25,6 +25,12 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
+    public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
+    public static final ForgeConfigSpec.IntValue PALE_MIN_HEAT, PALE_COOLDOWN;
+    public static final ForgeConfigSpec.DoubleValue PALE_HEALTH, PALE_DAMAGE, PALE_DRAIN;
+    public static final ForgeConfigSpec.DoubleValue BANNER_HEALTH, BANNER_DAMAGE, DRUM_RANGE, RIDER_DEBT_HEARTS;
+    public static final ForgeConfigSpec.IntValue BANNER_ESCORT, BANNER_ESCORT_SECONDS, RIDER_DEBT_SECONDS, RIDER_MAX_DEBT,
+            CAMP_MAX, CAMP_SPACING, CAMP_MAX_STRENGTH, CAMP_GROW_DAYS, CLAIM_ONE_IN, CLAIM_FIRST_DAY;
     public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES, WISP_LOG_UNKNOWN, WISP_VOICE;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
@@ -117,6 +123,29 @@ public final class CineConfig {
         FETCHING_HOUNDS = b.comment("Soul Hounds that must be slain to end a Fetching before the dawn.").defineInRange("fetchingHounds", 80, 1, 1000);
         RIDER_HOUNDS = b.comment("A Soul Rider far from the player it hunts sends Soul Hounds ahead of it, to run them down.").define("riderHounds", true);
         RIDER_HOUND_SECONDS = b.comment("How long a Soul Rider's hound hunts before it gives up.").defineInRange("riderHoundSeconds", 150, 10, 3600);
+        PALE_ENABLED = b.comment("The Pale Rider: when a player's heat is past paleRiderMinHeat, the rider Helvar sends is a Pale Rider, larger, harder and meaner than a Soul Rider. Off: only Soul Riders come.")
+                .define("paleRider", true);
+        PALE_MIN_HEAT = b.comment("Heat a player needs for the rider sent for them to be a Pale Rider (heat is capped at 400; sending one spends it).").defineInRange("paleRiderMinHeat", 200, 0, 400);
+        PALE_COOLDOWN = b.comment("Minutes before another rider of any kind may be sent for a player after a Pale Rider.").defineInRange("paleRiderCooldownMinutes", 60, 1, 1440);
+        PALE_HEALTH = b.comment("A Pale Rider's health as a multiple of a Soul Rider's.").defineInRange("paleRiderHealthMultiplier", 1.8, 1.0, 20.0);
+        PALE_DAMAGE = b.comment("A Pale Rider's melee damage as a multiple of a Soul Rider's.").defineInRange("paleRiderDamageMultiplier", 1.35, 1.0, 10.0);
+        PALE_DRAIN = b.comment("What a Pale Rider tears from a player's maximum health as a multiple of a Soul Rider's (its lances, rings, blows and drink).").defineInRange("paleRiderDrainMultiplier", 1.35, 1.0, 5.0);
+        PALE_OMEN = b.comment("The hunted player's screen shakes and the world goes dark with ash and soul-light for a few seconds when a Pale Rider is sent (and, lighter, when it roars). Off: no screen effect.")
+                .define("paleRiderOmen", true);
+        BANNER_HEALTH = b.comment("Extra health a banner-bearer has over its body's (2 = +200%).").defineInRange("bannerHealthBonus", 2.0, 0.0, 20.0);
+        BANNER_DAMAGE = b.comment("Extra melee damage a banner-bearer has over its body's (0.5 = +50%).").defineInRange("bannerDamageBonus", 0.5, 0.0, 10.0);
+        BANNER_ESCORT = b.comment("Summons a banner-bearer keeps raised around it at once (0: it raises none).").defineInRange("bannerEscort", 5, 0, 20);
+        BANNER_ESCORT_SECONDS = b.comment("Seconds a bearer's raised summon lasts.").defineInRange("bannerEscortSeconds", 70, 5, 3600);
+        DRUM_RANGE = b.comment("Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.").defineInRange("drumRange", 26.0, 0.0, 128.0);
+        RIDER_DEBT_HEARTS = b.comment("Hearts of maximum health one drink of a Soul Rider takes as soul debt (until the knight falls or the debt runs out).").defineInRange("riderDebtHearts", 1.0, 0.0, 10.0);
+        RIDER_MAX_DEBT = b.comment("Most drinks of soul debt that can stack on one player.").defineInRange("riderMaxDebt", 5, 0, 20);
+        RIDER_DEBT_SECONDS = b.comment("Seconds a soul debt lasts unless drunk again.").defineInRange("riderDebtSeconds", 120, 5, 3600);
+        CAMP_MAX = b.comment("Most camps of Helvar's that can stand in a world at once (0: none).").defineInRange("campMax", 6, 0, 100);
+        CAMP_SPACING = b.comment("Minimum blocks between camps.").defineInRange("campSpacing", 200, 32, 2000);
+        CAMP_MAX_STRENGTH = b.comment("Greatest strength a camp can grow to (1-4: more banners and garrison with each).").defineInRange("campMaxStrength", 4, 1, 4);
+        CAMP_GROW_DAYS = b.comment("Days of world time for a camp left alone to grow one strength.").defineInRange("campGrowDays", 2, 1, 100);
+        CLAIM_ONE_IN = b.comment("About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).").defineInRange("helvarClaimOneIn", 3, 1, 100);
+        CLAIM_FIRST_DAY = b.comment("World days that pass before camps start to be found out in the world.").defineInRange("helvarClaimFirstDay", 2, 0, 1000);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

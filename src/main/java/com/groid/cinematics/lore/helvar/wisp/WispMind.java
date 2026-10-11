@@ -938,7 +938,7 @@ public final class WispMind {
     private static List<String> threats(ServerLevel level, ServerPlayer p) {
         List<String> out = new ArrayList<>();
         Mob rider = SoulRiders.active(level, p);
-        if (rider != null) out.add("A Soul Rider is hunting you, " + Math.round(rider.distanceTo(p) / 10) * 10 + " blocks " + Wisps.compass(p, rider.getX(), rider.getZ()) + ".");
+        if (rider != null) out.add((rider instanceof com.groid.cinematics.geckolib.host.RiderBoss rb && rb.isPale() ? "The PALE Rider is hunting you, " : "A Soul Rider is hunting you, ") + Math.round(rider.distanceTo(p) / 10) * 10 + " blocks " + Wisps.compass(p, rider.getX(), rider.getZ()) + ".");
         var host = HostDirector.active(level.getServer(), p);
         if (host != null) {
             double d = Math.hypot(host.x - p.getX(), host.z - p.getZ());
@@ -1296,6 +1296,7 @@ public final class WispMind {
         hears("bored boring", "Bored? Ask me for a joke. I have jokes. Allegedly funny ones.", "Bored? Wanna hear a fun fact? I'm mostly glow.");
         hears("sleep tired bed night", "Sleep sounds good. I'll keep watch. Hovering.", "Beds are brilliant. I never get one.");
         hears("rider horse horseman knight", "The Rider? Keep moving. Never stand still, and don't run in a straight line.", "If it points a glaive at you, that's a brand. Break its guard.", "Soul Rider: hit it from the side. The front is armour and spite.");
+        hears("pale ash", "The Pale Rider? Helvar's worst. It comes when his heat on you is very high. Larger, harder, and it sends more hounds.", "Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.", "When the ash falls, get to open ground and pick your line. Never stand still.");
         hears("absorption gapple gapples golden", "Golden hearts don't last near the Rider. He burns them off.", "Gapples? Fine, but not near him. He takes the gold right back.");
         hears("totem totems", "Keep a totem in your off hand. He drinks souls, not totems. ...I think.", "A totem? Smart. Pop it, and run.");
         hears("armor armour netherite", "Armour doesn't stop what he does. He takes health, not hits.", "Nice kit. It won't help against a soul-drinker, but it looks nice.");
@@ -1512,6 +1513,9 @@ public final class WispMind {
         lore("rider", new String[]{"A Soul Rider hunts one player: you. It comes once his heat on you reaches %d, at night, or any time in the Nether.",
                         "It never loses you. Past 110 blocks it rides the soul road. Fell the horse, then mind the knight."},
                 "Its lances and its grave wave are drawn on the ground first. Move before they close. It doesn't start in a base, but it will walk into one.");
+        lore("pale", new String[]{"The Pale Rider is what Helvar sends when his heat on you is past %p. A Soul Rider, but larger and paler, and it tears more with everything.",
+                        "The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner."},
+                "Fell the horse, then the knight. The knight is pale too. Same rules: hit from the side, break the brand, never stand still.");
         lore("envoy", new String[]{"An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).", "Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard."},
                 "It blinks. Nothing out-runs it. Don't stand on its seal.");
         lore("clone", new String[]{"Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.", "Strike the copy down and you're free: Regeneration and Resistance, and a little XP for whoever did it."},
@@ -1540,7 +1544,7 @@ public final class WispMind {
             src.addAll(List.of(e[1]));
         }
         List<String> out = new ArrayList<>();
-        for (String s : src) out.add(s.contains("%d") ? String.format(s, Math.max(1, CineConfig.RIDER_MIN_HEAT.get())) : s);
+        for (String s : src) out.add((s.contains("%d") ? String.format(s, Math.max(1, CineConfig.RIDER_MIN_HEAT.get())) : s).replace("%p", String.valueOf(Math.max(CineConfig.RIDER_MIN_HEAT.get() + 1, CineConfig.PALE_MIN_HEAT.get()))));
         if (stage == 0 && topic.equals("hound") && Fetching.active(level.getServer())) out.add(0, "It's happening now. Walls. Light.");
         if (stage == 0 && topic.equals("rider") && SoulRiders.active(level, p) != null) out.add(0, "And one is hunting you right now.");
         return out;

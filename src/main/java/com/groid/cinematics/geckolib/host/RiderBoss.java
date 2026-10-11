@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
@@ -56,6 +57,10 @@ import java.util.UUID;
 public abstract class RiderBoss extends KeptMob {
     public static final int S_IDLE = 0, S_CHANNEL = 1, S_GUARD = 2, S_STAGGER = 3, S_CHARGE = 4;
     protected static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(RiderBoss.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Boolean> PALE = SynchedEntityData.defineId(RiderBoss.class, EntityDataSerializers.BOOLEAN);
+    public static final String PALE_TAG = "GroidPale";
+    private static final UUID PALE_HP = UUID.fromString("6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01"), PALE_DMG = UUID.fromString("6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02"),
+            PALE_SPD = UUID.fromString("6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03");
     private static final String SHADE = "GroidRiderShade";
     /** The most of its health one blow can take off a rider (fraction of maximum). */
     public static final float HIT_CAP = 0.08F;
@@ -90,6 +95,76 @@ public abstract class RiderBoss extends KeptMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(STATE, S_IDLE);
+        entityData.define(PALE, false);
+    }
+
+    // ------------------------------------------------------------------ the Pale Rider
+
+    /** Is this the Pale Rider (the harder, larger rider sent for a player whose heat is past {@code paleRiderMinHeat})? */
+    public boolean isPale() {
+        return entityData.get(PALE);
+    }
+
+    /** What the pale form is called. */
+    protected String paleName() {
+        return "The Pale Rider";
+    }
+
+    /** Makes this rider the Pale Rider: larger, tougher, harder-hitting, quicker to turn on you. Safe to call again (a reload does). */
+    public void makePale() {
+        boolean fresh = !getPersistentData().getBoolean(PALE_TAG);
+        getPersistentData().putBoolean(PALE_TAG, true);
+        if (!isPale()) entityData.set(PALE, true);
+        paleMod(Attributes.MAX_HEALTH, PALE_HP, com.groid.cinematics.CineConfig.PALE_HEALTH.get() - 1);
+        paleMod(Attributes.ATTACK_DAMAGE, PALE_DMG, com.groid.cinematics.CineConfig.PALE_DAMAGE.get() - 1);
+        paleMod(Attributes.MOVEMENT_SPEED, PALE_SPD, 0.12);
+        Component n = Component.literal(paleName()).withStyle(net.minecraft.ChatFormatting.WHITE, net.minecraft.ChatFormatting.BOLD);
+        setCustomName(n);
+        bar.setColor(BossEvent.BossBarColor.WHITE);
+        if (fresh) setHealth(getMaxHealth());
+    }
+
+    private void paleMod(net.minecraft.world.entity.ai.attributes.Attribute a, UUID id, double amount) {
+        var inst = getAttribute(a);
+        if (inst == null) return;
+        inst.removeModifier(id);
+        inst.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, "pale_rider", amount, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE));
+    }
+
+    /** What it tears as a multiple of a Soul Rider's. */
+    protected float tearMult() {
+        return isPale() ? com.groid.cinematics.CineConfig.PALE_DRAIN.get().floatValue() : 1F;
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        var d = super.getDimensions(pose);
+        return isPale() ? d.scale(1.25F) : d;
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (PALE.equals(key)) refreshDimensions();
+    }
+
+    /**
+     * It tolls: every player within {@code reach} blocks feels the ground shake and the world goes dark for a moment (see {@code client.PaleOmenFx}).
+     * {@code strength} 1 is the full omen of its sending.
+     */
+    public void toll(float strength, double reach) {
+        if (!(level() instanceof ServerLevel l)) return;
+        sound(SoundEvents.WARDEN_SONIC_CHARGE, 2.2F, 0.5F);
+        for (ServerPlayer p : l.players()) if (!p.isSpectator() && p.distanceToSqr(this) < reach * reach) com.groid.cinematics.net.CineNetwork.send(p, new com.groid.cinematics.net.CineNetwork.PaleOmen(strength));
+    }
+
+    /** A pale rider trails ash and soul-light wherever it goes. */
+    private void paleAura() {
+        if (!(level() instanceof ServerLevel l) || !isPale() || tickCount % 3 != 0) return;
+        double w = getBbWidth() * 0.7;
+        l.sendParticles(ParticleTypes.ASH, getX(), getY() + getBbHeight() * 0.5, getZ(), 10, w, getBbHeight() * 0.4, w, 0.02);
+        l.sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.3, getZ(), 2, w, 0.2, w, 0.03);
+        if (tickCount % 12 == 0) l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.2, getZ(), 4, w, 0.1, w, 0.04);
     }
 
     protected int state() {
@@ -126,7 +201,7 @@ public abstract class RiderBoss extends KeptMob {
     protected abstract void cancelMoves();
 
     protected boolean frenzied() {
-        return getHealth() < getMaxHealth() * 0.5F;
+        return getHealth() < getMaxHealth() * (isPale() ? 0.7F : 0.5F);
     }
 
     @Override
@@ -224,6 +299,8 @@ public abstract class RiderBoss extends KeptMob {
 
     /** Called first each server tick: the bar, poise, a stagger running out. True if it can act this tick. */
     protected boolean tickBoss() {
+        if (!isPale() && getPersistentData().getBoolean(PALE_TAG)) makePale();                  // a reload: the flag is saved, the rest is not
+        paleAura();
         bar.setProgress(Math.max(0F, getHealth() / getMaxHealth()));
         if (tickCount % 20 == 0 && level() instanceof ServerLevel) {
             // bar for everyone close even if the tracker has not added them yet
@@ -347,6 +424,7 @@ public abstract class RiderBoss extends KeptMob {
 
     /** Soul-tearing: {@code frac} of {@code v}'s maximum health as true damage, absorption destroyed first. {@code debt}: it also adds a heart of soul debt. */
     protected float rend(LivingEntity v, float frac, boolean debt) {
+        frac *= tearMult();
         float amount = v instanceof net.minecraft.world.entity.player.Player ? v.getMaxHealth() * frac : Math.min(v.getMaxHealth() * frac, 60F);
         float took = SoulBlows.tear(this, v, amount);
         if (took > 0 && debt && level() instanceof ServerLevel l) SoulRiders.debt(v, l.getGameTime());
@@ -602,7 +680,7 @@ public abstract class RiderBoss extends KeptMob {
         if (tickCount % 22 == 0) SoulFx.stream(l, t, this, 24);
         if (tickCount - lastDrink >= 10) {
             lastDrink = tickCount;
-            SoulBlows.tear(this, t, Math.max(1F, t.getMaxHealth() * com.groid.cinematics.CineConfig.RIDER_DRAIN.get().floatValue()));          // true damage; the absorption goes first
+            SoulBlows.tear(this, t, Math.max(1F, t.getMaxHealth() * com.groid.cinematics.CineConfig.RIDER_DRAIN.get().floatValue() * tearMult()));          // true damage; the absorption goes first
             SoulRiders.debt(t, l.getGameTime());
             heal(Math.max(4F, getMaxHealth() * 0.012F));
             sound(SoundEvents.WARDEN_HEARTBEAT, 1.8F, 0.6F);

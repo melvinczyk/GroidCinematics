@@ -543,6 +543,29 @@ final class LoreShots {
         cmd("groidlore fetching end");
     }
 
+    /** Autoshot {@code palerider}: the Pale Rider is sent (the omen: shake, dark, ash, then lifting), then seen close up. */
+    static void paleRiderPlan() {
+        AutoShot.wait(100);
+        String heal = "effect give @s minecraft:instant_health 1 4 true";
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "effect give @s minecraft:instant_health 5 4 true");          // riders left in the saved test world
+        AutoShot.wait(30);
+        shot("pale_0_before.png", null, 0);
+        cmd("groidlore paleriderclose");
+        int[] waits = {4, 14, 30, 60, 60, 60, 80, 80, 80, 60};
+        for (int i = 0; i < waits.length; i++) {
+            AutoShot.wait(waits[i]);
+            shot("pale_omen_" + (i + 1) + ".png", null, 0);
+        }
+        String face = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
+        for (int i = 0; i < 4; i++) {
+            cmd(face, heal);
+            AutoShot.wait(30);
+            shot("pale_rider_" + i + ".png", null, 0);
+        }
+    }
+
     /** A Soul Rider and then its knight, fought by a player who cannot die: shots every few seconds to see the new moves (absorption is given and should be burned off). */
     static void riderFightPlan() {
         AutoShot.wait(100);
