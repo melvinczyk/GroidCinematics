@@ -1000,7 +1000,7 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
+        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("whisper").then(Commands.literal("small").executes(c -> setupWhisper(c.getSource(), true))).executes(c -> setupWhisper(c.getSource(), false))).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
                 .executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
@@ -1039,6 +1039,23 @@ public final class Wisps {
                 ok -> server.execute(() -> {
                     if (ok) voiceReload.run();
                     src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
+                }));
+        return 1;
+    }
+
+    /** {@code /wisp voice setup whisper [small]}: Whisper hears far better than Vosk and is used instead of it once it is there. */
+    private static int setupWhisper(CommandSourceStack src, boolean small) {
+        net.minecraft.server.MinecraftServer server = src.getServer();
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
+            src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Setting up Whisper: downloading about " + (small ? "195" : "65") + " MB from Maven Central and Hugging Face (open licences). It runs in the background."), true);
+        com.groid.cinematics.voice.VoiceSetup.runWhisper(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_whisper"), small,
+                m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
+                ok -> server.execute(() -> {
+                    if (ok) voiceReload.run();
+                    src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Whisper is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Whisper setup did not finish."), false);
                 }));
         return 1;
     }
