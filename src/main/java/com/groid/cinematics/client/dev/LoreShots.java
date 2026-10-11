@@ -137,6 +137,132 @@ final class LoreShots {
         shot("wispcall_rest.png", null, 0);
     }
 
+    /**
+     * Autoshot {@code eye} (eye_*.png, eye_test world): the Eye opening over a survival player (seam, lids, full, from other angles), the same under three blocks of roof, banners and
+     * a footprint trail, the ledger at dawn, the dream, a Herald (read to its end, and another cut down), and the King stirring (spectator, in the Nether).
+     */
+    static void eyePlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -75", "groidlore regard on", "groidlore eye hounds 0", "groidlore eye banners 0", "groidlore heat 0");
+        AutoShot.wait(30);
+        cmd("groidlore eye start");
+        AutoShot.wait(25);
+        shot("eye_1_seam.png", null, 0);
+        AutoShot.wait(70);
+        shot("eye_2_lids.png", null, 0);
+        AutoShot.wait(70);
+        shot("eye_3_half.png", null, 0);
+        AutoShot.wait(80);
+        shot("eye_4_wide.png", null, 0);
+        AutoShot.wait(60);
+        shot("eye_5_open.png", "tp @s 0.5 -60 0.5 0 -45", 10);
+        shot("eye_6_horizon.png", "tp @s 0.5 -60 0.5 0 0", 10);
+        shot("eye_7_up_left.png", "tp @s 0.5 -60 0.5 -60 -70", 10);
+        cmd("groidlore eye status", "data get entity @s ForgeData.GroidRiderHeat");
+        AutoShot.wait(6);
+        shot("eye_8_status.png", null, 0);
+        // under three blocks of roof: it cannot see
+        cmd("setblock 0 -57 0 minecraft:stone", "setblock 0 -56 0 minecraft:stone", "setblock 0 -55 0 minecraft:stone", "tp @s 0.5 -60 0.5 0 0");
+        AutoShot.wait(40);
+        cmd("groidlore eye status");
+        shot("eye_9_covered.png", null, 6);
+        cmd("setblock 0 -55 0 minecraft:air");                                    // two blocks are not enough
+        AutoShot.wait(30);
+        cmd("groidlore eye status");
+        shot("eye_10_one_block.png", null, 6);
+        cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:glass", "setblock 0 -57 0 minecraft:glass");      // glass does not hide you
+        AutoShot.wait(30);
+        cmd("groidlore eye status");
+        shot("eye_11_glass.png", null, 6);
+        cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:air");
+        // banners and the footprints
+        cmd("groidlore eye banners 5", "groidlore eye hounds 5");
+        for (int i = 0; i < 8; i++) {
+            cmd("tp @s " + (0.5 + i * 2) + " -60 0.5 -90 12");
+            AutoShot.wait(12);
+        }
+        AutoShot.wait(100);
+        shot("eye_12_trail.png", "tp @s 16.5 -60 0.5 90 18", 20);
+        shot("eye_13_banner.png", "tp @s 16.5 -60 0.5 0 8", 120);
+        cmd("groidlore eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        AutoShot.wait(60);
+        shot("eye_14_closed.png", "tp @s 0.5 -60 0.5 0 -75", 10);
+        // the ledger at dawn, and the dream
+        cmd("groidlore dawn");
+        AutoShot.wait(120);
+        shot("eye_15_dawn_a.png", "tp @s 0.5 -60 0.5 0 -80", 10);
+        shot("eye_16_dawn_b.png", "tp @s 0.5 -60 0.5 90 -55", 10);
+        AutoShot.wait(60);
+        cmd("groidlore dream");
+        AutoShot.wait(50);
+        shot("eye_17_dream_a.png", null, 0);
+        AutoShot.wait(60);
+        shot("eye_18_dream_b.png", null, 0);
+        AutoShot.wait(40);
+        shot("eye_19_dream_c.png", null, 0);
+        AutoShot.wait(70);
+        shot("eye_20_dream_d.png", null, 0);
+        AutoShot.wait(80);
+        // a Herald, left to read; another cut down
+        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groidlore herald");
+        AutoShot.wait(60);
+        shot("eye_21_herald_far.png", null, 0);
+        AutoShot.wait(280);
+        shot("eye_22_herald_near.png", null, 0);
+        AutoShot.wait(120);
+        shot("eye_23_reading_a.png", null, 0);
+        AutoShot.wait(130);
+        shot("eye_24_reading_b.png", null, 0);
+        AutoShot.wait(160);
+        shot("eye_25_done.png", null, 0);
+        cmd("groidlore herald");
+        AutoShot.wait(60);
+        cmd("kill @e[name=\"Herald of Helvar\"]");
+        AutoShot.wait(30);
+        shot("eye_26_herald_cut_down.png", null, 0);
+        // the King stirs
+        cmd("gamemode spectator", "execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15", "groidlore kingtest");
+        AutoShot.wait(80);
+        shot("eye_27_king_a.png", null, 0);
+        AutoShot.wait(160);
+        shot("eye_28_king_b.png", null, 0);
+        AutoShot.wait(400);
+        shot("eye_29_king_c.png", null, 0);
+    }
+
+    /** Autoshot {@code eyeacts}: what the Eye sends (banner-bearers, a scent-hound on the footprints) and a Herald walking in, read from the log. */
+    static void eyeActsPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -20", "groidlore regard on", "groidlore eye banners 8", "groidlore eye hounds 8", "groidlore heat 0");
+        AutoShot.wait(30);
+        cmd("groidlore eye start");
+        for (int i = 0; i < 14; i++) {
+            cmd("tp @s " + (0.5 + i * 2.5) + " -60 0.5 -90 -5");
+            AutoShot.wait(14);
+        }
+        for (int i = 0; i < 12; i++) {
+            AutoShot.wait(60);
+            cmd("execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos");
+        }
+        shot("eyeacts_1.png", "tp @s 35.5 -60 0.5 90 0", 10);
+        cmd("groidlore eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        AutoShot.wait(40);
+        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groidlore herald");
+        for (int i = 0; i < 16; i++) {
+            AutoShot.wait(60);
+            shot("eyeacts_herald_" + i + ".png", null, 0);
+        }
+        cmd("tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(100);
+        cmd("kill @e[type=minecraft:item]");
+        shot("eyeacts_edict.png", "groidlore herald", 800);
+        cmd("kill @e[name=\"Herald of Helvar\"]");
+        AutoShot.wait(20);
+        shot("eyeacts_drop.png", "data get entity @e[type=minecraft:item,limit=1] Item", 10);
+    }
+
     private static void say(String msg) {
         AutoShot.step((mc, p) -> {
             AutoShot.chat(mc, msg);

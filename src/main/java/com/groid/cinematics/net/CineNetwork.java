@@ -67,6 +67,11 @@ public final class CineNetwork {
         CHANNEL.registerMessage(12, WispClick.class, (m, b) -> b.writeVarInt(m.entity()), b -> new WispClick(b.readVarInt()), WispClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(13, WispPhoto.class, (m, b) -> {}, b -> new WispPhoto(), WispPhoto::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(11, PaleOmen.class, (m, b) -> b.writeFloat(m.strength()), b -> new PaleOmen(b.readFloat()), PaleOmen::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(14, RegardState.class, (m, b) -> b.writeBoolean(m.on()), b -> new RegardState(b.readBoolean()), RegardState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(15, EyeState.class, (m, b) -> b.writeVarInt(m.state()), b -> new EyeState(b.readVarInt()), EyeState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(16, DawnLedger.class, (m, b) -> b.writeVarInt(m.kept()), b -> new DawnLedger(b.readVarInt()), DawnLedger::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(17, LedgerDream.class, (m, b) -> b.writeUtf(m.name()), b -> new LedgerDream(b.readUtf()), LedgerDream::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(18, KingStir.class, (m, b) -> b.writeVarInt(m.ticks()), b -> new KingStir(b.readVarInt()), KingStir::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -177,6 +182,46 @@ public final class CineNetwork {
     public record Fetching(boolean on) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.FetchingFx.set(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Helvar's Regard is on or off (the death and loading quotes change with it). */
+    public record RegardState(boolean on) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.LoreQuotes.setRegard(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Eye over the local player: {@code state} 0 closed (or they are not in the Overworld), 1 open and they are under cover, 2 open and it sees them. */
+    public record EyeState(int state) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.EyeFx.set(state)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Ledger at dawn: faint script drifts over the clouds for a minute, with a tally of {@code kept} marks. */
+    public record DawnLedger(int kept) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.LedgerDawnFx.start(kept)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A wordless dream on waking: a page of the ledger with {@code name} half written. */
+    public record LedgerDream(String name) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.DreamFx.start(name)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The King stirs: the Nether shakes and ash falls for {@code ticks}. */
+    public record KingStir(int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KingStirFx.start(ticks)));
             ctx.get().setPacketHandled(true);
         }
     }

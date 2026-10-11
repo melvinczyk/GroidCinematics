@@ -315,6 +315,28 @@ public final class HostDirector {
         return h;
     }
 
+    /** A host musters for the village at {@code village} (a Herald read it an Edict): it marches on it from {@link #MUSTER_DIST} blocks off. */
+    public static Host musterAt(ServerLevel level, BlockPos village) {
+        Host h = new Host();
+        h.tier = tier(level.getServer());
+        h.objective = village;
+        h.objectiveName = "the village at " + village.getX() + ", " + village.getZ();
+        h.roster.addAll(roster(h.tier, 0));
+        h.total = h.roster.size();
+        double a = level.random.nextDouble() * Math.PI * 2;
+        h.x = village.getX() + Math.cos(a) * MUSTER_DIST;
+        h.z = village.getZ() + Math.sin(a) * MUSTER_DIST;
+        h.startedAt = level.getGameTime();
+        Data d = data(level.getServer());
+        d.hosts.add(h);
+        d.setDirty();
+        HostSfx.horn(level, h.x, h.z, HEAR + 80);
+        for (ServerPlayer near : level.players())
+            if (Math.hypot(near.getX() - h.x, near.getZ() - h.z) <= HEAR + 80 || Math.hypot(near.getX() - village.getX(), near.getZ() - village.getZ()) <= 200)
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(near, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.MUSTER, com.groid.cinematics.lore.helvar.wisp.Wisps.compass(near, h.x, h.z));
+        return h;
+    }
+
     /** Spawns a host on the field at once, {@code dist} blocks ahead of {@code p} (the test command). */
     public static Host spawnNow(ServerLevel level, ServerPlayer p, double dist, double yawDeg) {
         Host h = muster(level, p, null);

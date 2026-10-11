@@ -82,6 +82,10 @@ public final class AutoShot {
             world = "lore_test";
             flat = true;
         }
+        if (MODE.equals("eye") || MODE.equals("eyeacts")) {             // the post-Enforcer mechanics: the Eye, the dawn ledger, the dream, a Herald, the King
+            world = "eye_test";
+            flat = true;
+        }
     }
 
     private static int tick;
@@ -368,6 +372,24 @@ public final class AutoShot {
         }
         if (MODE.equals("wisp")) {
             LoreShots.wispPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("eyeacts")) {
+            LoreShots.eyeActsPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("eye")) {
+            LoreShots.eyePlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

@@ -326,6 +326,15 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
                     ease = Mth.sin(t / 70F * Mth.PI);
                     wisp.yRot = Mth.sin(t * 0.09F) * 0.9F * ease;
                 }
+                case Wisp.SCARED -> {                                                                                             // it cowers and shakes: a hard tremble, leaning back, the tail flickering
+                    if (t > 160) return;
+                    float f = Math.min(1F, (160 - t) / 30F);
+                    wisp.zRot = Mth.sin(t * 2.7F) * 0.16F * f;
+                    wisp.xRot = Mth.sin(t * 3.3F + 1F) * 0.1F * f;
+                    wisp.y += Mth.sin(t * 4.1F) * 0.9F * f + 1F * f;
+                    body.xRot -= 0.28F * f;
+                    tail.yScale *= 1F + 0.35F * Mth.sin(t * 2.2F) * f;
+                }
                 case Wisp.DROOP -> {
                     if (t > 90) return;
                     ease = Mth.sin(t / 90F * Mth.PI);
