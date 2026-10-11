@@ -528,8 +528,7 @@ public final class WispMind {
             case WEATHER:
                 return weather(level);
             case HELP:
-                if (WispGuide.send(p, text)) return L("That part's in your chat. Say " + WispText.k("help") + " on its own for everything.");
-                return L("It's all written in your chat: everything I do, by topic.", "Say " + WispText.k("wisp, help chests") + " (or fetch, favours, bosses, places...) for just one part.");
+                return WispGuide.talk(text);
             case PROGRESS:
                 return WispProgress.next(p);
             case BOSSCOUNT:
