@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, PHOTO, TRICK, IMPRESSION, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -220,6 +220,9 @@ public final class WispTalk {
         cue(Intent.DAYS, 2.4, "what day is it", "which day is it", "how many days", "how many days have i survived", "how long have i played", "how long have i survived", "how old is this world", "day count", "what is the day");
         cue(Intent.ITEMINFO, 2.8, "what is this item", "what does this item do", "what is in my hand", "whats in my hand", "what am i holding", "what is this thing", "inspect this", "inspect this item", "item info", "check this item", "tell me about this item", "what does this do", "what do i have in my hand", "examine this", "examine this item", "identify this item");
         cue(Intent.PACKSPACE, 2.6, "how full is my pack", "how full is my inventory", "how much room do i have", "how much space do i have", "inventory space", "pack space", "free slots", "how many free slots", "am i full", "is my pack full", "is my inventory full", "do i have room", "how much inventory space");
+        cue(Intent.PHOTO, 2.9, "take a picture", "take a photo", "take a screenshot", "take a pic", "take a picture of me", "take a photo of me", "snap a picture", "snap a photo", "picture time", "photo time", "photo mode", "take a selfie", "selfie", "say cheese", "get a picture", "i want a picture", "can you take a picture");
+        cue(Intent.TRICK, 2.7, "do a trick", "do a flip", "do a backflip", "backflip", "do a loop", "loop the loop", "do a barrel roll", "barrel roll", "do a spin", "do a twirl", "twirl", "dance", "do a dance", "dance for me", "can you dance", "wave hello", "wave at me", "take a bow", "show off", "show me a trick", "any tricks", "do some tricks", "sing a song", "sing me a song", "can you sing", "do fireworks", "do some fireworks", "perform");
+        cue(Intent.IMPRESSION, 2.7, "do an impression", "do an impression of", "do a impression", "impression", "impersonate", "imitate", "do a voice", "do the voice", "do your voice", "do your impression", "do your helvar voice", "do your ignis voice", "talk like", "sound like", "do your best impression", "do a boss impression");
         cue(Intent.JOKE, 2, "joke", "funny", "make me laugh", "fun fact", "tell me something", "say something", "entertain me", "im bored", "bored", "tell a joke");
         cue(Intent.WHO, 2, "who are you", "what are you", "your name", "are you real", "are you a ghost", "where do you come from", "who made you", "what is your name");
         cue(Intent.HOWRU, 2, "how are you", "you ok", "you okay", "how do you feel", "hows it going", "whats up", "how is it going", "how you doing", "are you ok", "what are you doing", "whats going on", "what is going on");
@@ -233,6 +236,7 @@ public final class WispTalk {
                 "pick it up", "scoop", "scoop up", "sweep up", "snag", "snatch", "fetch me", "gimme", "hand me", "can i get", "can i have",
                 "grab me", "pass me", "toss me", "yoink", "get the loot", "collect the loot", "collect drops", "grab the loot", "grab drops", "get drops", "pick up drops", "pick up the drops", "pick up loot", "pick up the loot", "round up");
         cue(Intent.FETCH, 2.1, "get", "give me", "i need", "grab me some", "get me some");
+        cue(Intent.FETCH, 2.7, "take out", "pull out", "withdraw", "restock", "restock me", "restock my", "top up", "top me up", "top up my", "refill", "refill my", "stock me up");
         cue(Intent.FETCH, 2.2, "loot", "drops", "drop", "the drops", "my drops", "mob drops", "monster drops", "these drops", "those drops");
         cue(Intent.WHATISTHAT, 2.3, "what is that", "whats that", "what is it", "what am i looking at", "identify that", "what is this", "whats this", "who is that", "what mob is that", "what is he", "what is she", "what kind of mob");
         cue(Intent.PING, 2.3, "ping", "mark that", "point that out", "highlight that", "tag that", "show me that", "mark it", "mark him", "mark her", "mark them");

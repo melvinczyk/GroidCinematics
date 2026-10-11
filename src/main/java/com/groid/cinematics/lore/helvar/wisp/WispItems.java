@@ -101,7 +101,7 @@ final class WispItems {
         return be != null && storage(be.getBlockState()) && handler(be) != null;
     }
 
-    private static IItemHandler handler(BlockEntity be) {
+    static IItemHandler handler(BlockEntity be) {
         return be.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
     }
 

@@ -540,6 +540,19 @@ public final class WispMind {
                 return WispExtras.itemInfo(p);
             case PACKSPACE:
                 return WispExtras.packSpace(level, p);
+            case PHOTO:
+                if (w.busy()) return L("One job at a time. Ask me again when I'm done.");
+                w.photo();
+                return L(any(r, new String[]{"Oh, a photo. Stand still.", "Picture time. I'll stand beside you.", "Say " + WispText.k("cheese") + ". Don't actually say it."}));
+            case TRICK: {
+                if (w.busy()) return L("One job at a time. Ask me again when I'm done.");
+                String trick = WispShow.trickOf(text);
+                if (trick == null) trick = Wisp.TRICKS.get(r.nextInt(Wisp.TRICKS.size()));
+                w.trick(trick);
+                return L(any(r, new String[]{"Watch this.", "Oh, you want a show. Fine.", "Give me some room.", "Okay. Don't blink."}));
+            }
+            case IMPRESSION:
+                return WispShow.impression(text, r);
             case JOKE:
                 return L(any(r, JOKES));
             case WHO:
@@ -1115,6 +1128,45 @@ public final class WispMind {
     /** One thing asked for: how many ({@code count}: 0 not said, a stack of it; -1 all of it), what it was called, and, once it has been settled which one was meant, the item. */
     private record Seg(int count, List<String> q, net.minecraft.world.item.Item exact) {}
 
+    private static boolean restocking(String text) {
+        String t = text.toLowerCase(java.util.Locale.ROOT);
+        return t.contains("restock") || t.contains("refill") || t.contains("top up") || t.contains("top me up") || t.contains("stock me up");
+    }
+
+    /** "Restock" with no number: how many it takes to fill a stack of it. An item they already have a full stack of is left out. */
+    private static List<Seg> restockSegs(ServerLevel level, ServerPlayer p, List<Seg> segs) {
+        List<Seg> out = new ArrayList<>();
+        for (Seg sg : segs) {
+            if (sg.count() > 0) {
+                out.add(sg);
+                continue;
+            }
+            var want = WispItems.matcher(sg.q());
+            net.minecraft.world.item.Item item = null;
+            int held = 0;
+            for (var s : p.getInventory().items) {
+                if (s.isEmpty() || !want.test(s)) continue;
+                if (item == null) item = s.getItem();
+                if (s.getItem() == item) held += s.getCount();
+            }
+            if (item == null) {
+                for (var be : WispItems.owned(level, p, Wisp.REACH)) {
+                    var h = WispItems.handler(be);
+                    if (h == null) continue;
+                    for (int i = 0; i < h.getSlots() && item == null; i++) if (!h.getStackInSlot(i).isEmpty() && want.test(h.getStackInSlot(i))) item = h.getStackInSlot(i).getItem();
+                    if (item != null) break;
+                }
+            }
+            if (item == null) {
+                out.add(sg);                                                  // not anywhere: the fetch will say so
+                continue;
+            }
+            int need = item.getMaxStackSize() - held;
+            if (need > 0) out.add(new Seg(need, sg.q(), item));
+        }
+        return out;
+    }
+
     /** "6 diamonds, 1 nether star and a netherite helmet": each thing and how many. */
     private static List<Seg> segments(String text) {
         String t = text.toLowerCase(java.util.Locale.ROOT).replace("&", ",").replace("+", ",");
@@ -1171,6 +1223,11 @@ public final class WispMind {
             sustained |= t.equals("while") || t.equals("keep") || t.equals("gather") || t.equals("sweep") || t.equals("everything");
         }
         List<Seg> segs = segments(text);
+        if (restocking(text)) {                                              // "restock my torches": up to a full stack of them, not a fixed number
+            int before = segs.size();
+            segs = restockSegs(level, p, segs);
+            if (segs.isEmpty() && before > 0) return L("You're already stocked up on that.");
+        }
         List<ItemEntity> ground = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && !it.getItem().isEmpty()));
 
         if (segs.isEmpty()) {                                               // nothing named: it works out for itself what they mean
