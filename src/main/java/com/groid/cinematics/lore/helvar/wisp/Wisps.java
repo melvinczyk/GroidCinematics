@@ -876,7 +876,10 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void woke(net.minecraftforge.event.entity.player.PlayerWakeUpEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && !e.wakeImmediately() && e.updateLevel()) remark(p, 0.8, 300, "Morning. I kept watch. Well, I hovered.", "Rise and shine. I'm already shining.", "Up already? I was just getting to the good part of floating.");
+        if (e.getEntity() instanceof ServerPlayer p && !e.wakeImmediately() && e.updateLevel()) {
+            remark(p, 0.8, 300, "Morning. I kept watch. Well, I hovered.", "Rise and shine. I'm already shining.", "Up already? I was just getting to the good part of floating.");
+            if (p.getRandom().nextInt(3) == 0) WispCare.later(p, "tip_progress");
+        }
     }
 
     @SubscribeEvent

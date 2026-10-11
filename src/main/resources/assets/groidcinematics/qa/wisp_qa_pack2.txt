@@ -1,0 +1,973 @@
+# Wisp Q&A: pack systems 2 (armor math, levelling numbers, boss tiers, gems, infernals, difficulty stages, relics, dimensions). Facts come from the pack's configs and datapacks.
+=pk2_armor_cap_why
+? why does armor stop helping
+? why is my armor not making me tanky
+? is there a cap on armor
+? how much damage can armor block here
+? why do i still take so much with full armor
+? whats the max armor reduction
+n: The pack's armor formula caps reduction at 40 percent. Past that point extra armor does nothing, so armor is a floor and not the lever.
+n: Whatever your armor number says, at most 40 percent of a hit is removed. The rest has to be solved with health, dodging, gems and killing faster.
+n: It is a config on the armor formula, limiting reduction to 40 percent. Do not chase armor points past the cap, there is no prize.
+s: Forty percent. Stacking more armor was never going to fix your aim.
+k: Armor is only one part of staying alive, {me}. I would rather you dodge well than wear a mountain.
+=pk2_armor_cap_math
+? how much armor do i need to hit the cap
+? at what armor does the 40 percent cap kick in
+? how much armor is enough
+? when is armor maxed out
+? armor needed for max reduction
+? how many armor points before it stops mattering
+n: Reduction is armor divided by (a plus armor). A hit under 20 damage uses a of 10, so about 7 armor already reaches the 40 percent cap.
+n: The cap needs armor of two thirds of a. For a 40 damage hit that is roughly 13 armor, for a 100 damage hit roughly 33, and 200 damage roughly 67.
+n: Bigger hits need more armor to reach the cap, because a grows with damage. That is why heavy bosses still sting even in good gear.
+s: Small hits cap out quickly. Big hits do not. Do the arithmetic, it is not long.
+k: Check the real numbers on your gear tooltip, {me}. You may already be at the cap for most trash mobs.
+=pk2_armor_shred_pierce
+? what is armor shred
+? what is armor pierce
+? why do bosses ignore my armor
+? do bosses shred armor
+? armor pierce on bosses
+? why doesnt my armor work on bosses
+n: Armor pierce ignores a flat amount of your armor, and armor shred strips a percentage of it. Bosses in this pack carry both, set by datapack.
+n: Tier 1 and 2 bosses use shred 0.25 to 0.3 with pierce 3 to 4. Tier 4 mostly 0.6 shred and 5 pierce. Tier 5 is 0.7 shred and 6 pierce.
+n: Against a tier 5 boss about 70 percent of your armor is removed and 6 more points are ignored. That is armor doing very little.
+s: At the top tier your armor is decoration. Fight accordingly.
+k: Do not feel bad that armor fails there, {me}. It is the design. Move your feet instead.
+=pk2_protection_formula
+? how does protection enchant work here
+? does protection matter in this pack
+? how much does one protection point do
+? protection formula
+? is protection better than armor here
+? how do i reduce damage past armor
+n: Protection points are a separate lever. Each point cuts about 2.5 percent of damage taken, up to a max of 85 percent, by the pack's attribute config.
+n: Armor stops at 40 percent but the protection formula allows up to 85. So enchanted protection and Apotheosis affixes beat raw armor.
+n: The attribute mod computes protection as one minus 0.025 per point, capped at 85 percent. Stack protection, not just plating.
+s: Protection is the part of defence that actually keeps scaling. Read your enchants.
+k: Worth a look at your books, {me}. Protection is the quiet hero here.
+=pk2_attributes_gui
+? how do i see my stats
+? where is the attributes screen
+? how do i check my crit chance
+? what is the attributes gui
+? can i see my armor pierce or dodge
+? how do i view all my attributes
+n: The attributes screen is enabled. It lists your real attributes such as crit, dodge, armor pierce and so on. Look for the button on your inventory.
+n: Apothic Attributes adds a stats panel. It shows the numbers your gear and gems actually give, which tooltips do not sum up.
+n: If you wonder what a gem or relic changed, open the attributes screen and compare before and after.
+s: The numbers are all in one place. You can stop guessing.
+k: It is a handy mirror for your build, {me}. I like looking at it with you.
+=pk2_armor_bar
+? why is my armor bar so long
+? what does the overloaded armor bar do
+? armor bar goes past 20
+? why are there two rows of armor
+? how do i read my armor icons
+? what do the colors on the armor bar mean
+n: The Overloaded Armor Bar mod stacks extra icons when your armor goes past the vanilla 20. That is just display, not a new stat.
+n: Past 20 armor, the bar wraps and recolours instead of cutting off. You can still read your real number on the attributes screen.
+n: Remember the damage cap, though. A long armor bar looks mighty but reduction stops at 40 percent.
+s: Pretty bar. Capped effect.
+k: It is nice to see the bar fill, {me}. I just do not want you to rely on it.
+=pk2_lvl_overworld_rate
+? how fast do overworld mobs level up
+? how many blocks per mob level
+? how does distance change mob level
+? how far for level 100 mobs
+? mob level per block overworld
+? how fast does mob level grow as i walk
+n: In the Overworld the config adds 0.0475 levels per block from spawn, so about one level every 21 blocks. A random bonus up to 4 comes on top.
+n: Roughly 48 levels at 1000 blocks, 96 at 2000, and about 240 at 5000. That is the pack's own damage audit estimate for a zombie.
+n: Double the distance and you double the level. It is linear, with no cap set.
+s: Twenty one blocks per level. Your pace is brisk. So is the scaling.
+k: Take the walk in steps, {me}. Check the number above the first mob each time you go further.
+=pk2_lvl_table
+? what level are mobs at 1000 blocks
+? what level at 5000 blocks
+? level at spawn
+? how strong are mobs at spawn
+? mob level at 2000 blocks
+? what level will mobs be if i go far
+n: Near spawn Overworld mobs sit around level 3. At about 1000 blocks they are near 48, 2000 near 96, 5000 near 240. Plan the trip against those.
+n: From spawn: about level 3 close, about 48 at 1000 blocks, about 240 at 5000. Those figures include the random bonus of up to 4.
+n: Level 240 mobs are not a joke. A zombie goes from hitting for 3 at spawn to about 21 at 5000 blocks, per the pack's audit.
+s: The farther you go, the larger the numbers. Revolutionary.
+k: Start near home, {me}. I will watch the numbers with you.
+=pk2_lvl_nether
+? what level are nether mobs
+? why are nether mobs so high level
+? do nether mobs scale
+? nether mob levels
+? whats the starting level in the nether
+? how dangerous are nether mobs at the portal
+n: The Nether starts at level 125 and adds 0.07125 per block from spawn, about one level every 14 blocks. There is no gentle start there.
+n: Even at the portal, Nether mobs begin around level 125 to 130. Compare that with level 3 near the Overworld spawn.
+n: A blaze hits for about 25 at spawn and about 78 far out, a piglin about 21 to 65, a wither skeleton about 8 to 26, in the pack's audit.
+s: The Nether does not do easy. Enter prepared.
+k: It is a big jump from home, {me}. Go in with a plan and an exit.
+=pk2_lvl_end
+? what level are end mobs
+? how strong are endermen in the end
+? end mob levels
+? how dangerous is the end here
+? do end mobs scale with distance
+? what level are mobs in the end
+n: The End starts at level 200 and adds 0.1425 per block from spawn, about one level every 7 blocks. Outer islands get steep fast.
+n: By the pack's audit an Enderman hits for about 42 at the start and about 167 at 5000 blocks, and a phantom about 12 to 48.
+n: Level 200 is the floor in the End. Treat every mob there as a serious fight, not trash.
+s: The End is scaled for people who have prepared. Have you?
+k: Take someone with you, {me}. The End is better with company.
+=pk2_lvl_twilight
+? what level are twilight forest mobs
+? is the twilight forest easy
+? twilight forest mob levels
+? how strong are mobs in twilight
+? does twilight scale with distance
+? is twilight forest safer
+n: Twilight Forest starts at level 5 and adds 0.0475 per block, the same rate as the Overworld. It is the gentlest dimension to begin in.
+n: Mobs there begin low, but they still climb one level per 21 blocks. Do not walk far from the portal on a first visit.
+n: Twilight bosses respawn after 20 minutes, a shorter timer than the 30 minutes used elsewhere.
+s: A soft start. Then a long hill.
+k: It is a kind place to learn, {me}. Stay near the portal at first.
+=pk2_lvl_aether
+? what level are aether mobs
+? is the aether easy
+? how strong are aether mobs
+? aether mob level
+? does the aether scale
+? how dangerous is the aether
+n: The Aether starts at level 10 and adds about 0.059 per block from spawn, roughly one level every 17 blocks. A mild start, a steeper climb.
+n: By 1000 blocks out Aether mobs are around level 70. That is higher than the Twilight Forest at the same distance.
+n: Aether bosses such as the Slider and Valkyrie Queen respawn after 30 minutes. The Sun Spirit is a tier 1 boss.
+s: Pretty clouds, real numbers.
+k: The sky is calm enough to learn in, {me}. I will stay close.
+=pk2_lvl_random
+? is mob level random
+? what is the random level bonus
+? do mobs level up over time
+? do mob levels grow with days
+? does time make mobs stronger
+? why do two mobs have different levels
+n: Each mob gets a random bonus of up to 4 levels on top of its distance level. So two mobs side by side can differ a little.
+n: The pack sets level growth per day to zero. Waiting does not make mobs stronger, only distance and dimension do.
+n: There is also no cap on mob level set in the dimension configs. Levels simply grow the farther you go.
+s: Four levels of variety. Do not take it personally.
+k: A small wobble in the numbers, {me}. Nothing to worry about.
+=pk2_lvl_stats
+? what do mob levels change
+? how much stronger is each level
+? what does a mob level do to health
+? do levels affect damage
+? what stats scale with level
+? level bonus per level
+n: Per level the config adds health 0.085, armor 0.07, attack damage 0.025 and projectile damage 0.035. Speed and flying speed gain only 0.001.
+n: Projectile damage grows faster than melee damage per level. Far from spawn, archers and spitters hurt more than they look.
+n: Explosion damage gains only 0.001 per level. Explosions are the one hazard that does not scale much with distance.
+s: Health climbs fastest. Your patience should too.
+k: Take the numbers as hints, {me}. You can read them off the level number.
+=pk2_lvl_plan_trip
+? how far should i go on a trip
+? how do i plan a long trip
+? how far is safe to travel
+? what is a safe distance
+? how do i know if im ready to go far
+? how far from spawn can i go
+n: Every 21 blocks is a level in the Overworld. Pick a distance, check that your damage kills a mob of that level in a few hits, then go a bit further.
+n: Walk in rings. Go 500 blocks, fight one mob, look at its level and your damage, then decide. Do not leap to 5000.
+n: Plant a waystone, bring food, and carry a way to heal. Distance is the main risk here, so gear against distance first.
+s: Pace yourself. The numbers are not in a hurry to forgive.
+k: I will keep your coordinates in mind, {me}. Go slow and come back safe.
+=pk2_lvl_zombie
+? how hard does a zombie hit far away
+? how strong are zombies at 5000 blocks
+? how much damage does a zombie do far out
+? are zombies dangerous far from spawn
+? how bad is the overworld far out
+? skeleton damage far from spawn
+n: The pack's audit: a zombie hits for about 3 at spawn and about 21 at 5000 blocks. Skeletons, spiders and creepers go from about 2 to about 14.
+n: A level 240 zombie is not a pushover. It hits about seven times harder than the one by your bed.
+n: Rare tier Apotheosis zombie bosses add more on top. Check for the glow before you swing.
+s: Seven times the damage for 5000 blocks of walking. Fair trade, apparently.
+k: Prepare for the walk, {me}. The zombies do not mind waiting.
+=pk2_lvl_fixed_bosses
+? what level is the ender dragon
+? what level is the wither
+? what level is the warden
+? do bosses level with distance
+? boss levels fixed
+? how strong is the elder guardian
+n: Vanilla bosses are pinned by datapack: Ender Dragon 335, Wither 350, Warden 200, Elder Guardian 110. Distance does not change them.
+n: Boss levels are set one per boss. The Wither and Dragon are not even the end of the scale, as tier 5 bosses are stronger still.
+n: Ravagers and evokers are different: they start at 110 and gain 0.057 per block. Piglin brutes start at 50.
+s: Pinned numbers. At least the bosses are consistent.
+k: Plan around the number you see, {me}. It does not move once you meet them.
+=pk2_nether_mob_armor
+? do nether mobs ignore armor
+? why do some mobs ignore my armor
+? what mobs have armor shred
+? do endermen shred armor
+? do skeletons pierce armor
+? which mobs strip armor
+n: A datapack gives about 45 mobs 0.15 armor shred and 1 armor pierce. That includes blazes, piglins, wither skeletons, endermen, phantoms and skeletons.
+n: Many Alex's Mobs creatures, Realm RPG demons and imps, and the Skarrier mobs also have it. Your armor counts for a bit less against them.
+n: The piglin brute is special: 20 base armor, plus 50 percent health, damage and extra speed. Respect it.
+s: Armor is a suggestion for a lot of things here.
+k: It is not you, {me}. It is how those mobs are built.
+=pk2_boss_tiers_count
+? how many boss tiers are there
+? how many bosses are in each tier
+? what is tier 1 to 5
+? how many apex bosses
+? how are bosses grouped
+? how many mythic bosses
+n: Tier 1 has 13 bosses, tier 2 has 11, tier 3 has 21, tier 4 (Apex) has 19 and tier 5 (Mythic) has 13. Minibosses are listed separately.
+n: Boss rewards cover 71 bosses and 58 minibosses, tiered one to five. Every qualifying kill is rewarded.
+n: The higher the tier the larger the base health. Tier 5 is 1850 to 2425, tier 3 up to 1910, tier 4 up to 2450 base.
+s: Five tiers. You have a lot of work.
+k: Start from tier 1, {me}. We have time.
+=pk2_boss_t1
+? what are the tier 1 bosses
+? which bosses should i fight first
+? easiest bosses
+? list the tier 1 bosses
+? starter bosses
+? which boss is weakest
+n: Tier 1: Sun Spirit, Captain Cornelia, Berserker, Ancient Guardian, Overgrown Colossus, Awful Ghast, Nether Keeper, Alpha Yeti, Knight Phantom, Lich, Minoshroom, Naga, Snow Queen.
+n: That list mixes Aether, Aquamirae, Galosphere, Twilight and Legendary Monsters bosses. Pick one near a dimension you can survive.
+n: Tier 1 still shreds a quarter of your armor with 3 or 4 pierce. They are the soft end, not toothless.
+s: Thirteen bosses to begin with. Choose one.
+k: The Twilight ones are a gentle start, {me}. Naga is a classic.
+=pk2_boss_t2
+? what are the tier 2 bosses
+? tier 2 boss list
+? what comes after tier 1
+? which bosses are tier 2
+? second tier bosses
+? next bosses after the starters
+n: Tier 2: Slider, Valkyrie Queen, Ancient Guardian, Dark Shaman, Savage Druid, Warlock, Better Minoshroomtaur, Lich, Frostbitten Golem, Shelterer and Hydra.
+n: They are tougher than tier 1 and all carry 0.3 armor shred with 4 pierce. Base health is roughly 730 to 930.
+n: Several are Arkane Domains casters. Bring protection and a way to close the gap.
+s: Eleven more. Still manageable, if you are.
+k: You are doing well, {me}. Keep collecting gems as you go.
+=pk2_boss_t3
+? what are the tier 3 bosses
+? tier 3 boss list
+? is the warden tier 3
+? is the ur ghast tier 3
+? which bosses are tier 3
+? bosses after tier 2
+n: Tier 3 has 21 including the Warden, Ur-Ghast, Cursed Pharaoh, Corpse Warlock, Relic Annihilator, Dune Sentinel, Endersent, Cloud Golem, Shulker Mimic and the Grave Construct forms.
+n: Also the Aerwhale King, Yeti, Possessed Paladin, Chaos Spawner and the Illager casters Freakager, Magispeller, Ragno and Spiritcaller.
+n: Base health runs about 985 to 1910 with 0.3 to 0.65 shred. This is where armor starts to feel optional.
+s: Twenty one. Better get comfortable.
+k: Bring friends for these, {me}. A few have several forms.
+=pk2_boss_t4
+? what are the tier 4 bosses
+? tier 4 boss list
+? is the ender dragon tier 4
+? is the wither apex
+? what are the apex bosses
+? which bosses are apex
+n: Apex has 19: Luxtructosaurus, Tremorzilla, Void Worm, Infernal Dragon, Kraken, Sandworm, Underworld Knight, both Fairkeepers, Nameless Guardian, Realm Warden, Chesed, Geburah, Malkuth.
+n: Also Hadean Enforcer, Annihilation Pursuer, Twisted Warden, and yes the Ender Dragon and the Wither are tier 4 here.
+n: They use 0.6 armor shred and 5 pierce, with up to 2450 base health. All of them must fall before Mythic bosses can be damaged on the server.
+s: The Wither and the Dragon are only tier 4. Let that sink in.
+k: Take your time, {me}. Apex is a long list but it is a good one.
+=pk2_boss_t5
+? what are the tier 5 bosses
+? tier 5 boss list
+? what are the mythic bosses
+? which bosses are mythic
+? what is the hardest boss
+? list the mythic bosses
+n: Mythic has 13: Ancient Remnant, Ender Guardian, Ignis, Maledictus, Netherite Monstrosity, Scylla, the Harbinger, the Leviathan, Immortal, the Obliterator, Azazel, Azazel's human form and Roaring Knight.
+n: Eight are Cataclysm bosses. They use 0.7 armor shred with 6 pierce and 1850 to 2425 base health, plus datapack bonuses.
+n: Seven of them drop the boss-locked relics: Maledictus, Ancient Remnant, Scylla, Ignis, Netherite Monstrosity, Obliterator and Ender Guardian.
+s: Thirteen of these. I will wait in the rear.
+k: That is a long road, {me}. I believe you can walk it.
+=pk2_t5_lock_plan
+? how do i unlock mythic bosses
+? why cant i damage this boss
+? the boss takes no damage
+? what is the tier 5 lock
+? how do i fight tier 5 bosses
+? why is my hit doing nothing to a mythic boss
+n: On the server you cannot damage a Mythic boss until every Apex boss has a kill on record. Anyone's kill counts, and the lock is server-wide.
+n: That means all 19 Apex bosses including the Wither and the Ender Dragon. Check with the others on which ones are still left.
+n: Single player does not have the lock. The server copy of the boss script is the one that enforces it.
+s: Your sword is fine. The lock is not.
+k: Nothing is wrong with you, {me}. Finish the Apex list and it opens.
+=pk2_boss_respawn_times
+? how long do bosses take to respawn
+? do bosses come back
+? boss respawn timer
+? when does the boss return
+? how often can i farm a boss
+? do twilight bosses respawn
+n: Most listed bosses respawn after 36000 ticks, which is 30 minutes. Twilight Forest bosses use 24000 ticks, which is 20 minutes.
+n: The respawn list has 53 bosses. Each is set with a soul effect and a broadcast. That is the pack's entity respawn data.
+n: A boss on the list comes back by timer. A boss off the list does not return that way, so do not plan to farm it.
+s: Thirty minutes. Do not queue around the corner.
+k: Rest between runs, {me}. The boss will wait.
+=pk2_boss_no_respawn
+? which bosses dont respawn
+? do cataclysm bosses respawn
+? does the ender dragon respawn
+? which bosses are one time only
+? do the warden and wither respawn
+? are any bosses a one off
+n: Not on the respawn list: all eight Cataclysm bosses, Roaring Knight, the Ender Dragon, the Wither, the Warden, both Fairkeepers, Hadean Enforcer and the Twisted Warden.
+n: Also the Grave Construct forms, Chaos Spawner, Unbreakable and the Illage and Spillage casters Freakager, Magispeller, Ragno and Spiritcaller.
+n: Treat those fights as one-shot chances. Prepare well for them.
+s: One try each. No pressure.
+k: Do it with care, {me}. It does not have to be fast.
+=pk2_boss_health
+? how much health do bosses have
+? how strong are tier 5 bosses
+? boss hp
+? how much health does ancient remnant have
+? why do bosses have so much armor
+? are bosses armored
+n: Base health runs from the hundreds at tier 1 up to about 2450 at tier 4 and 1850 to 2425 at tier 5. Extra bonuses and multipliers stack on top.
+n: Tier 4 and 5 bosses also get large armor additions. Ancient Remnant adds 257 armor and 600 health on top of 1850 base.
+n: A flat boss armor number does not mean much if your gems pierce it. Armor pierce and shred gems exist for this.
+s: A lot of health. You will need a lot of patience.
+k: It is a marathon, {me}. Keep your eyes on the pattern.
+=pk2_gem_core
+? what gems are there
+? what gems exist in apotheosis
+? list the core gems
+? what does ballast do
+? what are the core gem types
+? list of gems
+n: Core gems: Ballast, Brawlers, Breach, Combatant, Guardian, Lightning, Lunar, Samurai, Slipstream, Solar, Splendor, Tyrannical and Warlord.
+n: Ballast adds attack damage and knockback resistance. Brawlers gives attack speed and health. Breach gives armor pierce or shred. Guardian adds armor.
+n: Warlord boosts crit damage and chestplate health. Samurai boosts crit chance and dodge. Tyrannical adds damage against current health and toughness.
+s: Thirteen core gems. Pick the ones you can socket.
+k: Mix and match, {me}. Gems are the playful part of the pack.
+=pk2_gem_dimension
+? are there dimension gems
+? what gems drop in the nether
+? what gems are in the end
+? what gems drop in the twilight forest
+? dimension only gems
+? where do blood lord and inferno come from
+n: Dimension gems: Earth and Royalty in the Overworld, Blood Lord and Inferno in the Nether, Endersurge and Mageslayer in the End, Forest and Queen in the Twilight Forest.
+n: They only roll in their own dimension. Blood Lord adds lifesteal and healing received, and Inferno adds fire damage and a fire-themed enchant bonus.
+n: Mageslayer is an End gem with its own special bonus, and Queen adds cold damage. Check the tooltip before you commit.
+s: Eight gems tied to a place. Go to the place.
+k: A nice reason to explore, {me}. Each dimension has a prize.
+=pk2_gem_armor
+? best gems for armor
+? what gems go on armor
+? which gem gives armor
+? what gem gives health
+? armor gems apotheosis
+? what gem helps me survive
+n: Guardian adds armor on chestplate and leggings. Brawlers and Warlord add max health. Tyrannical adds armor toughness. Ballast adds knockback resistance.
+n: Samurai gives dodge on a shield and movement on boots. Splendor boosts luck and experience, and Combatant gives damage reduction.
+n: With armor capped at 40 percent, health and damage reduction gems usually serve you better than more armor.
+s: Pick health over armor. The math says so.
+k: Think about what ends your runs, {me}, and pick a gem for that.
+=pk2_gem_offense
+? best gems for weapons
+? what gem for damage
+? what gem for crit
+? what gem should i put in a sword
+? how do i do more damage
+? what gem for bows
+n: Warlord adds crit damage, Samurai adds crit chance, Breach adds armor pierce and Tyrannical hits for a share of current health. Those are the damage gems.
+n: Solar and Lunar add fire and cold damage. Slipstream and Lightning boost draw speed and arrow velocity for bows.
+n: Against tier 4 and 5 bosses armor pierce and shred matter, so Breach is worth a look.
+s: Damage gems exist. Use them.
+k: Whatever you pick, {me}, check your attribute screen to see if it is helping.
+=pk2_gem_unique
+? what does unique mean on a gem
+? can i socket two of the same gem
+? why cant i socket this gem
+? which gems are unique
+? are blood lord gems unique
+? why wont the second gem go in
+n: Unique gems are flagged so only one fits per item. Combatant, Samurai, Slipstream and Tyrannical are unique, as are all dimension gems.
+n: If a second copy will not socket, check whether it is a unique gem. Try a different type instead.
+n: Non-unique gems such as Guardian, Warlord and Ballast can be doubled up if you have the sockets.
+s: Only one of each unique. No, you cannot cheat.
+k: Variety is the point, {me}. Mix a few.
+=pk2_sockets_by_rarity
+? how many sockets can gear have
+? how many sockets on an ancient item
+? do common items have sockets
+? sockets per rarity
+? how many gems can i put in an epic
+? which rarity has the most sockets
+n: By the rarity rules: common none, uncommon up to 1, rare up to 2, epic and mythic up to 3, ancient up to 4. These are chances, not guarantees.
+n: Mythic and ancient also roll more stats: mythic 4 and ancient 5, against 2 on common.
+n: Gem dust and cutting improve a gem you already have. Sockets are decided on the item when it rolls.
+s: More rarity, more slots. As is only fair.
+k: Do not despair at a low roll, {me}. The next one may surprise you.
+=pk2_affix_resist
+? what are the damage reduction affixes
+? what is blockading
+? what is bulwarked
+? what does dwarven do
+? what are armor affixes
+? what is blast forged
+n: Armor reduction affixes: Blast-Forged cuts explosion damage, Dwarven and Emberlined cut fire, Blockading and Bulwarked cut physical damage. They stack with armor.
+n: Blast-Forged reaches 15 to 20 percent at rare and up to 35 at ancient. Dwarven reaches up to 30 percent fire at ancient.
+n: Blockading, Bulwarked and Emberlined are smaller, with ancient ranges of about 15 to 20 percent. Bulwarked and Emberlined are for helmet and boots.
+s: These reductions sit outside the armor cap. Use them.
+k: Look at the tooltip, {me}. The right affix beats a bigger number.
+=pk2_affix_blast_fire
+? how do i survive explosions
+? how do i survive fire
+? what stops creeper damage
+? how do i resist fire in the nether
+? what armor affix for blast
+? which affix is best for the nether
+n: Against explosions look for Blast-Forged: 15 to 20 percent at rare, up to 35 at ancient. Against fire look for Dwarven, up to 30 percent at ancient.
+n: Both are separate from armor, so the cap does not touch them. Several pieces can carry them.
+n: Fire resistance potions still work. The Apotheosis potion module is off, so potion brewing is plain.
+s: Two affixes handle two common deaths. Find them.
+k: A small shopping list, {me}. Blast-Forged and Dwarven.
+=pk2_apoth_boss_spawn
+? how do apotheosis bosses spawn
+? what are the glowing mobs
+? why is that mob glowing
+? apotheosis boss cooldown
+? how far can i hear boss spawns
+? do apotheosis bosses chase me
+n: Apotheosis bosses spawn on their own with a 3 minute cooldown between spawns. They glow on spawn and a sound announces them within 96 blocks.
+n: Auto-aggro is off, so they do not rush you at once. You can pick the moment to engage, or walk away.
+n: Their drops are gems, rolled gear and materials, with the best rarity depending on the mob and dimension.
+s: Glow means gift or grave. Look first.
+k: A glowing mob is worth a look, {me}. Check the level first.
+=pk2_apoth_boss_dims
+? what apotheosis bosses are there
+? what bosses spawn in the nether
+? what apotheosis bosses are in the end
+? which mobs become apotheosis bosses
+? what are overworld apotheosis bosses
+? which twilight mobs can be bosses
+n: Overworld has 19 kinds such as zombie, skeleton, spider, witch, ravager, wraith and the mutant zombies. The Nether has 20 including blaze, piglin, demon lord and hoglin.
+n: The End has 13 including enderman, phantom, shulker and the Annihilation Pursuer. Twilight and the Aether have 7 each, such as Goblin Knight and Skyvern.
+n: In the pack's audit the best rarity is rare for a zombie, epic for a blaze or witch, ancient for an enderman and mythic for a phantom.
+s: Everything is a candidate. Be polite to glowing things.
+k: Keep an eye on glows, {me}. It could be a bright day.
+=pk2_apoth_boss_danger
+? how strong are apotheosis bosses
+? how hard does an apotheosis boss hit
+? is a glowing enderman dangerous
+? how dangerous are boss variants
+? are apotheosis bosses worth fighting
+? how hard does a rare boss hit
+n: The pack's audit shows the best roll: a zombie boss hits about 5 at spawn and 32 at 5000 blocks. An End enderman boss hits about 530 at spawn and about 2000 far out.
+n: Rarer rolls hit harder. A top-roll mythic phantom is about 70 at spawn and 277 at 5000 blocks.
+n: The numbers use the mob's level, so a glowing mob far from spawn is not the same as one at home.
+s: Ancient endermen. I would run.
+k: Look at the rarity colour first, {me}. It tells you what you are dealing with.
+=pk2_affix_weapons
+? what are weapon affixes
+? what affixes can a sword have
+? what is annihilating
+? what does decimating do
+? heavy weapon affixes
+? what is lacerating
+n: Sword affixes include Graceful, Intricate and Lacerating. Heavy weapons use Annihilating, Decimating, Murderous and Shredding. Ranged use Agile and Elven.
+n: Armor attribute affixes include Fortunate and Winged. These are on top of the damage reduction ones.
+n: Affixes roll per rarity. Rarer items roll more of them and larger numbers.
+s: A good sword has a good affix. An unlucky one has Graceful.
+k: Check the numbers, {me}. The names are fun but the values count.
+=pk2_apoth_durability
+? does gear roll durability
+? can my armor have extra durability
+? why does this item last longer
+? durability affix
+? does rarity affect durability
+? is durability bonus a thing
+n: Rarity rules can add a durability bonus. The chance is 10 percent at rare, 30 at epic, 35 at mythic and 75 at ancient. Common and uncommon never roll it.
+n: Gems add durability too: Ballast and Combatant for melee weapons and tools, not armor.
+n: A few sets have scripted durability, with the Enforcer set at 168 the highest of them.
+s: Rarity buys durability. It is a fair trade.
+k: Keep your good gear in good shape, {me}. It is hard to find again.
+=pk2_skilltree_costs
+? how much do skill points cost
+? why is the skill tree so expensive
+? when do skill points get costly
+? what does the 100th skill point cost
+? how much for 200 skill points
+? skill point price list
+n: Costs by the config table: point 1 is 67, point 10 is 196, point 30 is 1039, point 60 is 4586. Then point 61 jumps to 7441 and point 70 is 81975.
+n: Point 100 costs about 1.89 million, point 150 about 6.29 million, and point 200 is 7,395,970. The max is 200 points.
+n: The first 60 points cost only about 91 thousand in total. After that each point is a project.
+s: The sixty first point is the wall. Plan ahead.
+k: Spend what you have now, {me}. The cheap points matter most.
+=pk2_skilltree_plan
+? how many skill points should i get
+? when should i stop buying skill points
+? is the skill tree worth it
+? should i save for the late skill points
+? how do i spend skill points
+? skill tree strategy
+n: Sixty points are cheap and fast. Past that the price multiplies. Most people should fill the cheap ones and then judge each later point.
+n: The pack has custom runekiller nodes in its datapack, so check what a node does before you buy it.
+n: A skill respec is available through an amnesia scroll, which costs a 20 percent penalty. The Ender Dragon can drop them.
+s: The tree rewards patience. Not a lot else does.
+k: I would start with the cheap, steady ones, {me}.
+=pk2_grindstone
+? does the grindstone give xp
+? why does grindstone give so little xp
+? grindstone experience
+? how do i get xp from disenchanting
+? can i farm xp with a grindstone
+? why no xp from grindstone
+n: The skill tree config sets the grindstone experience multiplier to 0.1. Disenchanting gives about a tenth of the normal XP.
+n: Do not use grindstones to farm levels in this pack. The XP is intentionally trimmed.
+n: XP matters here because skill points and relic levels both cost a lot of it.
+s: One tenth. That is the rate.
+k: Earn it the honest way, {me}. By fighting things.
+=pk2_infernal_tiers
+? what are infernal mobs
+? what are elite ultra and infernal mobs
+? why is that mob named
+? infernal mob chances
+? how often do elite mobs spawn
+? what do the infernal tiers mean
+n: Infernal Mobs come in three tiers: Elite, Ultra and Infernal. Config rarities are 20, 14 and 20, so roughly one in 20, 14 and 20 per spawn chance.
+n: Names with ability tags float above their heads. The mod's health factor is set to 1.5.
+n: Apotheosis bosses and minibosses are blacklisted from the infernal roll, so a glowing boss will not also be infernal.
+s: An infernal mob is a small boss. Treat it so.
+k: Read the ability names, {me}. They tell you what to avoid.
+=pk2_infernal_elite_drops
+? what do elite mobs drop
+? what does an elite infernal mob drop
+? how do i get gem dust fast
+? elite drops
+? where do i get uncommon materials
+? are elite mobs worth killing
+n: Elite drops: gem dust in stacks of 2, uncommon material and rare material. Gem dust is the most common entry, so expect a lot of it.
+n: Gem dust pays for gem cutting, so elites are a quiet engine for upgrades.
+n: Rarer materials feed reforging at the Apotheosis tables.
+s: Dust, mostly. Dust is useful.
+k: Small wins add up, {me}. Keep the dust.
+=pk2_infernal_ultra_drops
+? what do ultra mobs drop
+? how do i get summoner focuses
+? what is the suspicious bag
+? ultra infernal drops
+? where do i find enhancement scrolls
+? how do i get epic material
+n: Ultra drops gem dust in stacks of 6, rare and epic materials, enchanted books and enhancement scrolls. The summoner focuses and a suspicious bag can drop too.
+n: The suspicious bag comes from Odd Accessories. It appears in the ultra and infernal drop tables.
+n: Summoner focuses cover vigor, fury, bulwark, haste, ferocity, sunder, piercing and more. Ultra and Infernal mobs can drop them.
+s: Ultra mobs are worth the effort. Treat them with respect.
+k: These are a fine place to farm, {me}. Do it carefully.
+=pk2_infernal_inferno_drops
+? what do infernal tier mobs drop
+? how do i get ancient material
+? how do i get mythic material
+? what do infernal mobs drop
+? where does gem dust come from in bulk
+? best infernal drops
+n: Infernal tier mobs drop gem dust in stacks of 16, mythic and ancient materials, enhancement scrolls, enchanted books and a larger list of summoner focuses.
+n: That list adds companionship, enduring, everlasting, swiftcall and undying on top of the Ultra ones. These are the rarest focuses.
+n: They are the toughest of the three tiers, so bring your best gems and a plan.
+s: The best drops come from the worst fights. As always.
+k: Take these slowly, {me}. The prizes are very much worth a careful fight.
+=pk2_majrusz_stages
+? what is expert mode
+? what is master stage
+? what is game stage
+? what changes after the dragon
+? does killing the dragon make mobs harder
+? what is majruszs difficulty doing
+n: Majrusz's Difficulty has three stages: normal, expert and master. Master begins when the Ender Dragon dies, and expert is triggered by entering a dimension.
+n: Per stage it adds extra health, damage and spawn rate. Killing the dragon is not just a trophy, it also makes the world harder.
+n: The stage is world-wide, not per player, per the config. Everyone shares it.
+s: Win a fight, get a harder world. Charming.
+k: It is a hard price for a victory, {me}. But it is yours.
+=pk2_majrusz_buffs
+? how much stronger are mobs on expert
+? what does master stage do
+? how much extra health do mobs get
+? does majrusz change loot
+? is there double loot
+? do i get bonus xp
+n: Expert mobs spawn with plus 15 percent health and plus 10 percent damage. On master it is plus 30 and plus 20, with spawn rate up 10 and 20 percent.
+n: There is also a bonus: 5 percent double loot on expert, 10 on master, and extra experience of 5 and 10 percent. Nether stars and totems are excluded.
+n: The stages are meant to reward you for the difficulty, but only a little.
+s: A bonus on loot. A larger bonus on risk.
+k: A fair deal, {me}. Not a generous one.
+=pk2_majrusz_creepers
+? what is different about creepers here
+? why do creepers explode through walls
+? why do creepers chain
+? creeperlings
+? are creepers charged here
+? why are creepers worse here
+n: Creepers are 26 percent wider in blast radius and set fires 75 percent of the time. A charged spawn chance is 12.5 percent.
+n: They can split into creeperlings, 2 on normal, 4 on expert, 6 on master. On expert they also explode behind walls and chain-react.
+n: Creepers take only 20 percent damage from other explosions on expert, so do not count on blasting them.
+s: Keep your distance. The pack asks nicely.
+k: It is a startling change, {me}. I would rather you stay back.
+=pk2_majrusz_effects
+? what status effects do mobs give
+? do spiders poison here
+? do slimes slow you
+? what does a phantom do on master
+? do shulkers blind
+? what effects do mobs apply
+n: On expert, spiders poison you 25 percent of the time and slimes slow you 50 percent of the time. Each lasts 7 seconds.
+n: On master, shulkers blind you 50 percent of the time and phantoms give levitation 75 percent of the time, 7 seconds each.
+n: Enderman teleport attacks appear on master at 50 percent, and drowned can call lightning on expert.
+s: The effects are short. The inconvenience is not.
+k: Bring a cure, {me}. A bucket of milk does well.
+=pk2_pure_suffering
+? what is pure suffering
+? what are invasions
+? why do mobs invade at night
+? how often are invasions
+? are invasions in the nether
+? what is a hyper invasion
+n: Pure Suffering adds invasions. In the Overworld the config sets night invasions much more often than day ones, with rarities 3 and 21. Hyper and nightmare variants are on.
+n: The Nether and End have fixed invasions at rarity 8, and the Twilight Forest and Roaring's dark world at 12. Each dimension has its own file.
+n: Invasion mobs do not die at the end by default and the players are notified. Build a safe base.
+s: Night is no longer for rest. Pity.
+k: I will keep watch at night, {me}. Stay near light.
+=pk2_enemy_expansion
+? what is enemy expansion
+? why do vampires explode
+? what are trolls
+? why did a troll turn to stone
+? what are botflies
+? what mobs spawn in caves
+n: Enemy Expansion adds cave mobs that spawn below Y 50. Vampires explode when they burn, and trolls petrify when hurt in sunlight.
+n: A slain zombie can spawn a botfly 5 percent of the time. Vampires can fly when hurt and turn into a biter that regenerates.
+n: Trolls get enraged when hurt with a 20 percent chance and calm down with the same. Fight them out of the sun.
+s: Mind the caves. They are not empty.
+k: I do not like the cave ones, {me}. Take a torch.
+=pk2_endertrigon
+? how does the ender dragon fight work here
+? why does the dragon grab me
+? what is endertrigon
+? dragon dive bomb
+? baby ender dragons
+? why does the dragon destroy blocks
+n: Ender Trigon makes the dragon snatch players, crash and dive bomb. Landing is skipped, and the crash phase destroys blocks.
+n: Up to 4 baby ender dragons can be around. The dragon perches after 4 attacks.
+n: The dragon is level 335 and tier 4. Bring a way to heal and a place to retreat. The edges are thin.
+s: It grabs. It crashes. Wear boots.
+k: Be careful near the edge, {me}. I would rather hold your hand.
+=pk2_waystones_free
+? are waystones free
+? do waystones cost xp
+? can i bring my pet through a waystone
+? do waystones work across dimensions
+? how do waystones work here
+? can i teleport with a leash
+n: In this pack waystone travel costs no XP. All the cost multipliers are set to zero, so hop around as much as you like.
+n: Leashed animals can come along, even across dimensions. The Wither is the one exception on the deny list.
+n: Dimensional warp is allowed. Set a stone near anywhere you will spend time.
+s: Free travel. Use it.
+k: Plant one before every trip, {me}. It makes retreat easier.
+=pk2_summoner_loot
+? how do i get summoner scrolls
+? where do summoner scrolls drop
+? do bosses drop scrolls
+? scroll drop chance
+? how often do bosses drop scrolls
+? do minibosses drop summoner scrolls
+n: Summoner scroll drops are 5 percent from bosses and 2.5 percent from minibosses. The player must land the kill.
+n: Chests contain scrolls at about 5 percent per matching chest. Villages do not.
+n: Infernal and ultra mobs also drop focuses. Summoner scrolls are a long collection.
+s: Five percent. You may be a while.
+k: Keep killing, {me}. I will stay close.
+=pk2_summoner_upgrades
+? how do i upgrade a summoner scroll
+? how many upgrade tiers do scrolls have
+? how many focuses can i use
+? what does a focus do
+? do summoner scrolls cost xp
+? summoner scroll anvil
+n: Upgrades max at 30 tiers, each adding 10 percent power and lowering the summon cost. Focuses max at 10. Anvil costs are 20 XP for scrolls and 50 for focuses.
+n: Focuses tune a scroll: vigor, fury, bulwark, haste, ferocity, piercing, leeching and more. Each has its own value in the config.
+n: Each upgrade tier also adds attack damage plus armor shred and pierce to your summons per the config, which helps against bosses.
+s: Thirty tiers. Do not rush them.
+k: This is a long project, {me}. I like long projects.
+=pk2_relic_xp_big
+? which relics need over a million xp
+? how much xp to max a relic
+? which relics are the hardest to level
+? why does my relic take forever
+? what relics are most expensive
+? relic max xp
+n: Base Relics mod items need roughly 62,000 to 244,000 XP. More Relics and Marrelics items are mostly about 267,000.
+n: The expensive group is about 1.33 million XP: Apostle of Decay, Blood Rapier, Demonic Crown, Blood Shield Ring, Crimson Shield, Ichor Vessel, Mana Flux Veil, Oblivion Scepter and Prism of Retribution.
+n: Bloodgrimoire, Mass Gauntlet, King Crimson and Made in Heaven are boss relics but only need about 267,000.
+s: A million experience for a ring. I admire the confidence.
+k: Pick one and stick with it, {me}. Switching resets nothing but patience.
+=pk2_relic_caps
+? are relic abilities capped
+? what is the crimson shield block cap
+? how much lifesteal can a relic give
+? what are the relic limits
+? whats the dodge cap on illusion cape
+? max magic resistance relic
+n: Caps: Crimson Shield block 40 percent, Immune Bar magic resistance 40, Runic Plate damage reduction 40, Illusion Cape dodge 25, Damon's Blessing lifesteal 12.
+n: Heart of Monster caps bonus health at 60. Dead Light Lantern caps clones at 5. Sunpiercer's bonus damage caps at 100.
+n: Cooldowns have floors too, for example Not Yet Dead Ring 60 and Oblivion Scepter orb 1. Nothing breaks the game.
+s: Caps everywhere. Not an accident.
+k: They are fair limits, {me}. A good relic still shines.
+=pk2_relic_defence
+? best relic for defence
+? what relic helps me survive
+? relic to heal
+? which relic cuts damage
+? relics for tanking
+? what relic should i level first
+n: Defence relics include Crimson Shield for block, Immune Bar for magic resistance, Runic Plate for damage reduction and Illusion Cape for dodge.
+n: Heart of Monster adds bonus health up to 60, regeneration and a heal boost. Damon's Blessing adds lifesteal.
+n: Not Yet Dead Ring is a last-chance relic with a long cooldown. Check the stat sheet for what each does.
+s: Pick one and stay with it. XP is not cheap.
+k: A relic you love is a relic you will level, {me}.
+=pk2_relic_boss_drops
+? which bosses drop relics
+? where do i get blood rapier
+? where is the demonic crown from
+? what drops mass gauntlet
+? what boss drops made in heaven
+? how do i get king crimson
+n: Apostle of Decay drops from Maledictus, Blood Rapier from Ancient Remnant, Bloodgrimoire from Scylla, Demonic Crown from Ignis and Mass Gauntlet from Netherite Monstrosity.
+n: King Crimson comes from the Obliterator and Made in Heaven from the Ender Guardian. These are no longer found in chests.
+n: Most of those bosses are not on the respawn list, so it is one chance. The Obliterator is the exception, with a 30 minute timer.
+s: One shot each. Lucky you.
+k: Prepare well, {me}. The boss does not return.
+=pk2_cataclysm_bosses
+? what is cataclysm adding
+? which bosses are from cataclysm
+? are cataclysm bosses hard
+? what is ignis
+? where is scylla
+? how strong are cataclysm bosses here
+n: The Cataclysm mod supplies Ancient Remnant, Ender Guardian, Ignis, Maledictus, Netherite Monstrosity, Scylla, the Harbinger and the Leviathan. All are tier 5 here.
+n: They have 0.7 armor shred, 6 pierce and large datapack health. None respawn, and all are locked until every Apex boss is dead on the server.
+n: Weapon damage from Cataclysm is tuned in its own config. The attack damage value is what the tooltip shows.
+s: Eight. All at the top. Good luck.
+k: You can do this, {me}. Just do it last.
+=pk2_alex_mods
+? what is alexs caves
+? what bosses does alexs mobs add
+? what is luxtructosaurus
+? what is the void worm
+? what is tremorzilla
+? where do i find the void worm
+n: Alex's Caves provides Luxtructosaurus and Tremorzilla, both tier 4 here. Alex's Mobs provides the Void Worm, also tier 4, with a 30 minute respawn.
+n: Luxtructosaurus has 1770 base health plus 500, and a large armor addition. They are not early fights.
+n: Many Alex's Mobs creatures also carry 0.15 armor shred and 1 pierce from the Nether datapack.
+s: Big mobs. Bring big plans.
+k: Do the smaller ones first, {me}. There is no hurry.
+=pk2_legendary_monsters
+? what is legendary monsters
+? what bosses does legendary monsters add
+? where is the obliterator
+? what is annihilation pursuer
+? what is dune sentinel
+? how hard is the obliterator
+n: Legendary Monsters adds many tier 3 bosses: Dune Sentinel, Endersent, Cloud Golem, Possessed Paladin, Shulker Mimic and more. The Annihilation Pursuer is tier 4.
+n: The Obliterator is tier 5 and drops King Crimson. Its level is around 430 in the pack's audit.
+n: The Ancient Guardian and Frostbitten Golem are in the lower tiers, so they are good practice.
+s: A whole menagerie. Choose wisely.
+k: Start with the ones you recognize, {me}.
+=pk2_eeeab_bosses
+? what is eeeabs mobs
+? what is the nameless guardian
+? what is the immortal
+? what are realm warden and relic annihilator
+? where is the corpse warlock
+? how hard is the immortal
+n: EEEAB's Mobs adds the Corpse Warlock and Relic Annihilator (tier 3), the Nameless Guardian and Realm Warden (tier 4) and the Immortal (tier 5).
+n: The Immortal is level 475 in the pack's audit, among the highest.
+n: All five are on the respawn list with a 30 minute timer, so a failed run can be retried later.
+s: Good fights, hard ones.
+k: Learn their moves first, {me}. They teach well.
+=pk2_aether_bosses
+? what bosses are in the aether
+? how hard is the slider
+? what is the sun spirit
+? who is the valkyrie queen
+? aether boss list
+? what is aerwhale king
+n: Sun Spirit is tier 1. Slider and Valkyrie Queen are tier 2. The Aerwhale King from Lost Aether Content is tier 3. All Aether bosses respawn after 30 minutes.
+n: Apotheosis also adds Aether variants such as Zephyr, Cockatrice, Skyvern, Venomite and the Swets.
+n: The Aether starts at level 10 and climbs 0.059 per block, so stay near spawn on first visits.
+s: It is nice up there. Do not get used to it.
+k: A good place for early bosses, {me}. The air is clear.
+=pk2_twilight_bosses
+? what bosses are in the twilight forest
+? what is the ur ghast tier
+? how do i get to the ur ghast
+? twilight forest boss list
+? why can i not use the nether portal
+? what do twilight bosses give
+n: Naga, Lich, Minoshroom, Alpha Yeti, Knight Phantom and Snow Queen are tier 1. The Hydra is tier 2 and the Ur-Ghast is tier 3. All Twilight bosses respawn after 20 minutes.
+n: On the server, Nether portals do not work until the Ur-Ghast is killed.
+n: Twilight Forest bosses use 24000 ticks respawn, shorter than elsewhere, so you can retry them sooner.
+s: Everything in the Twilight is a mild stepping stone. Except the Ur-Ghast.
+k: A nice first hurdle, {me}. Take your time.
+=pk2_dim_overworld
+? what dangers are in the overworld
+? how dangerous is the overworld
+? what to prepare for the overworld
+? why is the overworld hard
+? is the overworld safe
+? what do i need in the overworld
+n: Overworld mobs scale 0.0475 per block. Close to spawn it is easy, but 1000 blocks out is level 48. Night invasions from Pure Suffering are frequent.
+n: Creepers have larger blasts, and cave mobs spawn below Y 50. Apotheosis bosses glow and can be strong.
+n: Bring protection, Blast-Forged if you have it, food, and a waystone for the way home.
+s: The home dimension. It bites.
+k: Walk steadily, {me}. I will watch your back.
+=pk2_dim_nether
+? what dangers are in the nether
+? how dangerous is the nether here
+? what to prepare for the nether
+? why is the nether hard
+? what do i need for the nether
+? how do i survive the nether
+n: The Nether starts at level 125 and climbs one level every 14 blocks. Many Nether mobs carry armor shred and pierce, so armor counts for less.
+n: Bring fire resistance, Dwarven or Emberlined armor affixes if you have them, and a waystone to return. The Apotheosis boss list there has 20 kinds, including demon lords.
+n: Invasions occur at rarity 8 in the Nether, so be ready for a swarm.
+s: A hot room full of angry things. Dress for it.
+k: Go in small steps, {me}. I will be nervous so you do not have to.
+=pk2_dim_end
+? what dangers are in the end
+? how dangerous is the end here
+? what to prepare for the end
+? why is the end so hard
+? what do i need for the end
+? how do i survive the end
+n: The End starts at level 200 and gains one level every 7 blocks. Endermen, phantoms and shulkers are serious. Master stage adds levitation and blindness.
+n: The dragon is tier 4 and level 335 and can snatch and dive-bomb. The crash phase destroys blocks.
+n: Fall is deadly because of the void. Leave spare gear in a chest first and bring a waystone.
+s: The End is not for the unprepared. You know who you are.
+k: Take your time there, {me}. I will be close.
+=pk2_dim_twilight
+? what dangers are in the twilight forest
+? how dangerous is twilight
+? what to prepare for twilight forest
+? is twilight a good first dimension
+? what do i need for twilight forest
+? how do i start in twilight forest
+n: Twilight starts at level 5 and climbs like the Overworld. It has many early bosses and its own gem set (Forest and Queen).
+n: Bosses there respawn in 20 minutes. Start at the portal and work outward, and fight one tier 1 boss before anything else.
+n: Invasions are rarity 12 there. Stay near light at night.
+s: A fair start. Do not wander off.
+k: A gentle dimension, {me}. It is a good place to learn.
+=pk2_dim_aether
+? what dangers are in the aether
+? how dangerous is the aether
+? what to prepare for the aether
+? is the aether a good place to start
+? what do i need for the aether
+? is the aether safe
+n: The Aether starts at level 10 and climbs 0.059 per block. It has Sun Spirit, Slider, Valkyrie Queen and several Apotheosis variants.
+n: Do not wander far on the first visit. Bring protection and a way home. Aether bosses take 30 minutes to respawn.
+n: Pure Suffering invasions are configured there too, at day rarity 21.
+s: Clouds and consequences.
+k: A lovely place, {me}. Please keep your feet on a platform.
+=pk2_progress_order
+? what should i do first
+? how should i progress
+? what order should i fight bosses
+? what is the best order to play
+? where should i start
+? what is a sensible path
+n: Start with tier 1 bosses near spawn, such as the Twilight ones. Build gems and gear, then take tier 2 and 3, then the Apex list, then the Mythic.
+n: Plant waystones as you go. They are free. Spend your early skill points since the first 60 are cheap.
+n: Hunt Elite and Ultra mobs for gem dust and focuses. Keep a relic equipped so it levels while you play.
+s: Easy first, hard last. I know. It is dull advice.
+k: One step at a time, {me}. I will tick them off with you.
+=pk2_kubejs_raid
+? what is the raid fix
+? why are raiders stuck underground
+? do raids work here
+? what happens if a raider is buried
+? raid wave stall
+? raid surface spawn
+n: A server script lifts raid-wave raiders that spawned 12 or more blocks under the surface up to ground level so a buried raider cannot stall the wave.
+n: Illager Invasion and Illage and Spillage add extra raiders and casters. The surface fix keeps their waves moving.
+n: Majrusz stops illusioners from joining raids and gives evokers a totem.
+s: A tidy fix. Someone thought about this.
+k: A raid is easier with the pack on your side, {me}.
+=pk2_backups
+? does the server back up my stuff
+? how often does the server save
+? what if i lose my inventory
+? can staff restore my character
+? is there a backup of my player data
+? are my items backed up
+n: A script saves and copies player data every 10 minutes while someone is playing. It keeps 144 snapshots for a day and the first one of each day for 14 days.
+n: Staff can restore it with the player offline. If something went badly wrong, tell them quickly.
+n: Backups are for glitches, not ordinary deaths. Do not rely on them to forgive mistakes.
+s: A safety net. Not a trampoline.
+k: I am glad it exists, {me}. I hope you never need it.
+=pk2_stats_link
+? where can i see my stats
+? is there a stats website
+? what is statslink
+? how do i see the leaderboard
+? where is the server stats page
+? is there a boss kill record
+n: A script posts a chat link to the website's stats page every hour. You can also use the stats link command.
+n: Boss kills are recorded in a server file that also drives the Mythic lock. Anyone's kill counts.
+n: Each new Field Guide entry also gets a server-wide announcement.
+s: Numbers on a page. Public, apparently.
+k: It is a lovely way to see how far you have come, {me}.
+=pk2_weapon_rebalance
+? are weapons rebalanced
+? do weapon stats differ here
+? what is the weapon rebalance
+? why are damage numbers different
+? which weapons are tuned
+? how is simply swords tuned
+n: A script sets absolute damage and speed on 11 weapons. Simply Swords damage lives in its own config, displayed as 6 plus the weapon's modifier.
+n: Cataclysm attack damage is set in its config and the tooltip shows the true number. Always trust the tooltip over memory.
+n: Armor is rebalanced too: 24 sets, 96 pieces with absolute armor and toughness.
+s: Trust the tooltip, not the wiki.
+k: Check each piece, {me}. It might surprise you.
+=pk2_trophy_count
+? how many trophies are there
+? do all bosses give trophies
+? do twilight bosses give trophies
+? how many boss trophies exist
+? what is a boss trophy
+? why no twilight trophy
+n: There are 66 placeable boss trophies, one per boss. Twilight Forest has its own trophies from its mod, so the pack does not duplicate them.
+n: A qualifying kill gives each qualifying player that boss's trophy. Trophies are also wearable on the cosmetic head slot.
+n: Trophies must be installed on the client, so a missing one can stop you joining. Update the pack when told.
+s: Sixty six heads. A tidy shelf.
+k: A trophy wall is a wonderful thing, {me}. I hope you build one.
+=pk2_nether_armor_pack
+? is nether armor different here
+? what armor is best
+? which armor set is best
+? what are the armor sets
+? why is the epic paladin set so good
+? which armor lasts longest
+n: Scripts set absolute armor and toughness for 24 sets. Durability is ordered on purpose: Netherite Opal 140, Epic Paladins 152 and the Enforcer set 168.
+n: Dragon bones armor from Block Factory's Bosses has the dragon skull at 9 armor and 7 toughness and the chestplate at 17 and 8.
+n: Armor above the 40 percent cap does not help. Compare toughness, durability and set bonuses rather than only the armor number.
+s: The best armor is the one you actually wear. Compare first.
+k: Look at the whole piece, {me}. The number is not the story.
+=pk2_cosmetic_pack
+? do cosmetic slots change stats
+? does cosmetic armor protect me
+? why does my armor look different
+? can i wear a trophy and keep my helmet
+? what is the cosmetic slot for
+? cosmetic armor stats
+n: Cosmetic slots only change how you look. Your real armor still gives all the stats, so keep your real set repaired.
+n: A boss trophy goes in the cosmetic head slot when you right-click the air holding it. Your real helmet stays on.
+n: Each trophy has its own hand-tuned head size and position, so some look larger than others.
+s: Style without substance. Wear it anyway.
+k: Look as fine as you like, {me}. I am a fan.

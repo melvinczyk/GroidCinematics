@@ -1,0 +1,961 @@
+# Wisp pack-specific mob intel from mob_damage_audit.csv. Format: =group, ~ ids, n/s/k lines.
+
+=pk_mutantmore_mutant_wither_skeleton
+~ mutantmore:mutant_wither_skeleton
+n: Mutant Wither Skeleton is a tier 2 miniboss in this pack.
+n: Mutant Wither Skeleton levels with distance: level 402 near spawn, level 782 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Mutant Wither Skeleton is about 552 damage near spawn and about 1028 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 1028 into about 617. Lean on dodging, shields and range.
+n: Mutant Wither Skeleton can roll up to mythic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Mutant Wither Skeleton, 1028 damage a hit. Armour will surely save you. It caps at 40%.
+k: Mutant Wither Skeleton is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_block_factorys_bosses_underworld_knight
+~ block_factorys_bosses:underworld_knight
+n: Helvar is a tier 4 boss in this pack.
+n: Helvar sits at level 380 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Helvar lands around 780 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 780 into about 468. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 780 a hit, one mistake is the whole fight.
+s: Oh good, Helvar. 780 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Helvar. Those numbers are not kind, and I like you in one piece.
+
+=pk_cataclysm_netherite_monstrosity
+~ cataclysm:netherite_monstrosity
+n: Netherite Monstrosity is a tier 5 boss, the top tier in this pack.
+n: Netherite Monstrosity sits at level 450 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Netherite Monstrosity lands around 747 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 747 into about 448. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 747 a hit, one mistake is the whole fight.
+s: Level 450 Netherite Monstrosity. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Netherite Monstrosity for you. You watch the numbers, they hit hard.
+
+=pk_block_factorys_bosses_infernal_dragon
+~ block_factorys_bosses:infernal_dragon
+n: Ashlord is a tier 4 boss in this pack.
+n: Ashlord sits at level 370 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Ashlord lands around 744 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 744 into about 446. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 744 a hit, one mistake is the whole fight.
+s: Ashlord hits for 744. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Ashlord. Dodge instead, I will cheer from far away.
+
+=pk_dungeonnowloading_fairkeeper_boros
+~ dungeonnowloading:fairkeeper_boros
+n: Fairkeeper Boros is a tier 4 boss in this pack.
+n: Fairkeeper Boros sits at level 375 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Fairkeeper Boros lands around 736 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 736 into about 442. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 736 a hit, one mistake is the whole fight.
+s: Fairkeeper Boros, 736 damage a hit. Armour will surely save you. It caps at 40%.
+k: Fairkeeper Boros is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_dungeonnowloading_fairkeeper_ouros
+~ dungeonnowloading:fairkeeper_ouros
+n: Fairkeeper Ouros is a tier 4 boss in this pack.
+n: Fairkeeper Ouros sits at level 375 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Fairkeeper Ouros lands around 736 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 736 into about 442. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 736 a hit, one mistake is the whole fight.
+s: Oh good, Fairkeeper Ouros. 736 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Fairkeeper Ouros. Those numbers are not kind, and I like you in one piece.
+
+=pk_cataclysm_ancient_remnant
+~ cataclysm:ancient_remnant
+n: Ancient Remnant is a tier 5 boss, the top tier in this pack.
+n: Ancient Remnant sits at level 430 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Ancient Remnant lands around 717 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 717 into about 430. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 717 a hit, one mistake is the whole fight.
+s: Level 430 Ancient Remnant. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Ancient Remnant for you. You watch the numbers, they hit hard.
+
+=pk_block_factorys_bosses_sandworm
+~ block_factorys_bosses:sandworm
+n: Sirok is a tier 4 boss in this pack.
+n: Sirok sits at level 375 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Sirok lands around 685 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 685 into about 411. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 685 a hit, one mistake is the whole fight.
+s: Sirok hits for 685. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Sirok. Dodge instead, I will cheer from far away.
+
+=pk_roaring_roaring_knight
+~ roaring:roaring_knight
+n: Roaring Knight is a tier 5 boss, the top tier in this pack.
+n: Roaring Knight sits at level 475 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Roaring Knight lands around 676 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 676 into about 406. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 676 a hit, one mistake is the whole fight.
+s: Roaring Knight, 676 damage a hit. Armour will surely save you. It caps at 40%.
+k: Roaring Knight is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_alexscaves_tremorzilla
+~ alexscaves:tremorzilla
+n: Tremorzilla is a tier 4 boss in this pack.
+n: Tremorzilla sits at level 385 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Tremorzilla lands around 631 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 631 into about 379. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 631 a hit, one mistake is the whole fight.
+s: Oh good, Tremorzilla. 631 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Tremorzilla. Those numbers are not kind, and I like you in one piece.
+
+=pk_cataclysm_scylla
+~ cataclysm:scylla
+n: Scylla is a tier 5 boss, the top tier in this pack.
+n: Scylla sits at level 435 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Scylla lands around 583 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 583 into about 350. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 583 a hit, one mistake is the whole fight.
+s: Level 435 Scylla. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Scylla for you. You watch the numbers, they hit hard.
+
+=pk_cataclysm_ender_guardian
+~ cataclysm:ender_guardian
+n: Ender Guardian is a tier 5 boss, the top tier in this pack.
+n: Ender Guardian sits at level 430 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Ender Guardian lands around 537 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 537 into about 322. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 537 a hit, one mistake is the whole fight.
+s: Ender Guardian hits for 537. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Ender Guardian. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_the_leviathan
+~ cataclysm:the_leviathan
+n: The Leviathan is a tier 5 boss, the top tier in this pack.
+n: The Leviathan sits at level 435 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from The Leviathan lands around 522 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 522 into about 313. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 522 a hit, one mistake is the whole fight.
+s: The Leviathan, 522 damage a hit. Armour will surely save you. It caps at 40%.
+k: The Leviathan is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_maledictus
+~ cataclysm:maledictus
+n: Maledictus is a tier 5 boss, the top tier in this pack.
+n: Maledictus sits at level 470 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Maledictus lands around 518 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 518 into about 311. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 518 a hit, one mistake is the whole fight.
+s: Oh good, Maledictus. 518 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Maledictus. Those numbers are not kind, and I like you in one piece.
+
+=pk_twilightforest_ur_ghast
+~ twilightforest:ur_ghast
+n: Ur-Ghast is a tier 3 boss in this pack.
+n: Ur-Ghast sits at level 210 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Ur-Ghast lands around 450 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 450 into about 270. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 450 a hit, one mistake is the whole fight.
+s: Level 210 Ur-Ghast. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Ur-Ghast for you. You watch the numbers, they hit hard.
+
+=pk_dungeonnowloading_ballista_golem
+~ dungeonnowloading:ballista_golem
+n: Ballista Golem is an extras-tier mob in this pack.
+n: Ballista Golem sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Ballista Golem lands around 419 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 419 into about 251. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 419 a hit, one mistake is the whole fight.
+s: Ballista Golem hits for 419. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Ballista Golem. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_the_harbinger
+~ cataclysm:the_harbinger
+n: The Harbinger is a tier 5 boss, the top tier in this pack.
+n: The Harbinger sits at level 430 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from The Harbinger lands around 397 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 397 into about 238. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 397 a hit, one mistake is the whole fight.
+s: The Harbinger, 397 damage a hit. Armour will surely save you. It caps at 40%.
+k: The Harbinger is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_dungeonnowloading_fairkeeper_boros_part
+~ dungeonnowloading:fairkeeper_boros_part
+n: entity.dungeonnowloading.fairkeeper_boros_part is an extras-tier mob in this pack.
+n: entity.dungeonnowloading.fairkeeper_boros_part sits at level 360 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from entity.dungeonnowloading.fairkeeper_boros_part lands around 391 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 391 into about 235. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 391 a hit, one mistake is the whole fight.
+s: Oh good, entity.dungeonnowloading.fairkeeper_boros_part. 391 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with entity.dungeonnowloading.fairkeeper_boros_part. Those numbers are not kind, and I like you in one piece.
+
+=pk_dungeonnowloading_fairkeeper_ouros_part
+~ dungeonnowloading:fairkeeper_ouros_part
+n: entity.dungeonnowloading.fairkeeper_ouros_part is an extras-tier mob in this pack.
+n: entity.dungeonnowloading.fairkeeper_ouros_part sits at level 360 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from entity.dungeonnowloading.fairkeeper_ouros_part lands around 391 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 391 into about 235. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 391 a hit, one mistake is the whole fight.
+s: Level 360 entity.dungeonnowloading.fairkeeper_ouros_part. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch entity.dungeonnowloading.fairkeeper_ouros_part for you. You watch the numbers, they hit hard.
+
+=pk_dungeonnowloading_chaos_spawner
+~ dungeonnowloading:chaos_spawner
+n: Chaos Spawner is a tier 3 boss in this pack.
+n: Chaos Spawner sits at level 220 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Chaos Spawner lands around 382 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 382 into about 229. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 382 a hit, one mistake is the whole fight.
+s: Chaos Spawner hits for 382. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Chaos Spawner. Dodge instead, I will cheer from far away.
+
+=pk_eeeabsmobs_realm_warden
+~ eeeabsmobs:realm_warden
+n: Realmwarden is a tier 4 boss in this pack.
+n: Realmwarden sits at level 400 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Realmwarden lands around 381 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 381 into about 229. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 381 a hit, one mistake is the whole fight.
+s: Realmwarden, 381 damage a hit. Armour will surely save you. It caps at 40%.
+k: Realmwarden is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_eeeabsmobs_nameless_guardian
+~ eeeabsmobs:nameless_guardian
+n: Nameless Guardian is a tier 4 boss in this pack.
+n: Nameless Guardian sits at level 395 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Nameless Guardian lands around 377 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 377 into about 226. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 377 a hit, one mistake is the whole fight.
+s: Oh good, Nameless Guardian. 377 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Nameless Guardian. Those numbers are not kind, and I like you in one piece.
+
+=pk_dungeonnowloading_scuttle
+~ dungeonnowloading:scuttle
+n: Scuttle is an extras-tier mob in this pack.
+n: Scuttle sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Scuttle lands around 370 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 370 into about 222. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 370 a hit, one mistake is the whole fight.
+s: Level 300 Scuttle. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Scuttle for you. You watch the numbers, they hit hard.
+
+=pk_dungeonnowloading_spawner_carrier
+~ dungeonnowloading:spawner_carrier
+n: Spawner Carrier is an extras-tier mob in this pack.
+n: Spawner Carrier sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Spawner Carrier lands around 370 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 370 into about 222. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 370 a hit, one mistake is the whole fight.
+s: Spawner Carrier hits for 370. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Spawner Carrier. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_aptrgangr
+~ cataclysm:aptrgangr
+n: Aptrgangr is a miniboss in this pack.
+n: Aptrgangr levels with distance: level 202 near spawn, level 502 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Aptrgangr is about 163 damage near spawn and about 366 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 366 into about 220. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 366 a hit, one mistake is the whole fight.
+s: Aptrgangr, 366 damage a hit. Armour will surely save you. It caps at 40%.
+k: Aptrgangr is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_legendary_monsters_the_obliterator
+~ legendary_monsters:the_obliterator
+n: The Obliterator is a tier 5 boss, the top tier in this pack.
+n: The Obliterator sits at level 430 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from The Obliterator lands around 337 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 337 into about 202. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 337 a hit, one mistake is the whole fight.
+s: Oh good, The Obliterator. 337 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with The Obliterator. Those numbers are not kind, and I like you in one piece.
+
+=pk_metus_oblita_juggernaut
+~ metus_oblita:juggernaut
+n: Juggernaut is a tier 2 miniboss in this pack.
+n: Juggernaut levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Juggernaut is about 114 damage near spawn and about 328 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 328 into about 197. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 328 a hit, one mistake is the whole fight.
+s: Level 397 Juggernaut. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Juggernaut for you. You watch the numbers, they hit hard.
+
+=pk_alexscaves_luxtructosaurus
+~ alexscaves:luxtructosaurus
+n: Luxtructosaurus is a tier 4 boss in this pack.
+n: Luxtructosaurus sits at level 390 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Luxtructosaurus lands around 319 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 319 into about 191. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 319 a hit, one mistake is the whole fight.
+s: Luxtructosaurus hits for 319. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Luxtructosaurus. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_clawdian
+~ cataclysm:clawdian
+n: Clawdian is a miniboss in this pack.
+n: Clawdian levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Clawdian is about 145 damage near spawn and about 316 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 316 into about 190. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 316 a hit, one mistake is the whole fight.
+s: Clawdian, 316 damage a hit. Armour will surely save you. It caps at 40%.
+k: Clawdian is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_eeeabsmobs_corpse_warlock
+~ eeeabsmobs:corpse_warlock
+n: Corpse Warlock is a tier 3 boss in this pack.
+n: Corpse Warlock sits at level 290 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Corpse Warlock lands around 312 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 312 into about 187. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 312 a hit, one mistake is the whole fight.
+s: Oh good, Corpse Warlock. 312 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Corpse Warlock. Those numbers are not kind, and I like you in one piece.
+
+=pk_dungeonnowloading_hollow
+~ dungeonnowloading:hollow
+n: Hollow is an extras-tier mob in this pack.
+n: Hollow sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Hollow lands around 283 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 283 into about 170. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 283 a hit, one mistake is the whole fight.
+s: Level 300 Hollow. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Hollow for you. You watch the numbers, they hit hard.
+
+=pk_dungeonnowloading_sealed_chaos
+~ dungeonnowloading:sealed_chaos
+n: Sealed Chaos is an extras-tier mob in this pack.
+n: Sealed Chaos sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Sealed Chaos lands around 283 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 283 into about 170. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 283 a hit, one mistake is the whole fight.
+s: Sealed Chaos hits for 283. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Sealed Chaos. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_kobolediator
+~ cataclysm:kobolediator
+n: Kobolediator is a miniboss in this pack.
+n: Kobolediator levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Kobolediator is about 127 damage near spawn and about 277 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 277 into about 166. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 277 a hit, one mistake is the whole fight.
+s: Kobolediator, 277 damage a hit. Armour will surely save you. It caps at 40%.
+k: Kobolediator is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_the_prowler
+~ cataclysm:the_prowler
+n: The Prowler is a miniboss in this pack.
+n: The Prowler levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from The Prowler is about 127 damage near spawn and about 277 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 277 into about 166. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 277 a hit, one mistake is the whole fight.
+s: Oh good, The Prowler. 127 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with The Prowler. Those numbers are not kind, and I like you in one piece.
+
+=pk_legendary_monsters_annihilation_pursuer
+~ legendary_monsters:annihilation_pursuer
+n: Annihilation Pursuer is a tier 4 boss in this pack.
+n: Annihilation Pursuer sits at level 370 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Annihilation Pursuer lands around 271 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 271 into about 163. Lean on dodging, shields and range.
+n: Annihilation Pursuer can roll up to ancient on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Level 370 Annihilation Pursuer. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Annihilation Pursuer for you. You watch the numbers, they hit hard.
+
+=pk_netherman_azazel_human
+~ netherman:azazel_human
+n: The True Azazel is a tier 5 boss, the top tier in this pack.
+n: The True Azazel sits at level 455 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from The True Azazel lands around 271 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 271 into about 163. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 271 a hit, one mistake is the whole fight.
+s: The True Azazel hits for 271. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with The True Azazel. Dodge instead, I will cheer from far away.
+
+=pk_metus_oblita_incarnation
+~ metus_oblita:incarnation
+n: Incarnation is a tier 2 miniboss in this pack.
+n: Incarnation levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Incarnation is about 91 damage near spawn and about 262 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 262 into about 157. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 262 a hit, one mistake is the whole fight.
+s: Incarnation, 262 damage a hit. Armour will surely save you. It caps at 40%.
+k: Incarnation is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_amethyst_crab
+~ cataclysm:amethyst_crab
+n: Amethyst Crab is a miniboss in this pack.
+n: Amethyst Crab levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Amethyst Crab is about 118 damage near spawn and about 257 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 257 into about 154. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 257 a hit, one mistake is the whole fight.
+s: Oh good, Amethyst Crab. 118 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Amethyst Crab. Those numbers are not kind, and I like you in one piece.
+
+=pk_fdbosses_geburah
+~ fdbosses:geburah
+n: Geburah is a tier 4 boss in this pack.
+n: Geburah sits at level 335 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Geburah lands around 248 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 248 into about 149. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 248 a hit, one mistake is the whole fight.
+s: Level 335 Geburah. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Geburah for you. You watch the numbers, they hit hard.
+
+=pk_netherman_bell_guardian
+~ netherman:bell_guardian
+n: Bellemoth is a tier 2 miniboss in this pack.
+n: Bellemoth levels with distance: level 112 near spawn, level 444 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Bellemoth is about 76 damage near spawn and about 242 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 242 into about 145. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 242 a hit, one mistake is the whole fight.
+s: Bellemoth hits for 242. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Bellemoth. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_ignited_berserker
+~ cataclysm:ignited_berserker
+n: Ignited Berserker is a miniboss in this pack.
+n: Ignited Berserker levels with distance: level 502 near spawn, level 802 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Ignited Berserker is about 152 damage near spawn and about 237 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 237 into about 142. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 237 a hit, one mistake is the whole fight.
+s: Ignited Berserker, 237 damage a hit. Armour will surely save you. It caps at 40%.
+k: Ignited Berserker is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_dungeonnowloading_whimper
+~ dungeonnowloading:whimper
+n: Whimper is an extras-tier mob in this pack.
+n: Whimper sits at level 300 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Whimper lands around 234 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 234 into about 140. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 234 a hit, one mistake is the whole fight.
+s: Oh good, Whimper. 234 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Whimper. Those numbers are not kind, and I like you in one piece.
+
+=pk_alexscaves_tremorsaurus
+~ alexscaves:tremorsaurus
+n: Tremorsaurus is a miniboss in this pack.
+n: Tremorsaurus levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Tremorsaurus is about 80 damage near spawn and about 229 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 229 into about 137. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 229 a hit, one mistake is the whole fight.
+s: Level 397 Tremorsaurus. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Tremorsaurus for you. You watch the numbers, they hit hard.
+
+=pk_fdbosses_chesed
+~ fdbosses:chesed
+n: Chesed is a tier 4 boss in this pack.
+n: Chesed sits at level 305 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Chesed lands around 228 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 228 into about 137. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 228 a hit, one mistake is the whole fight.
+s: Chesed hits for 228. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Chesed. Dodge instead, I will cheer from far away.
+
+=pk_fdbosses_malkuth
+~ fdbosses:malkuth
+n: Malkuth is a tier 4 boss in this pack.
+n: Malkuth sits at level 305 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Malkuth lands around 228 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 228 into about 137. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 228 a hit, one mistake is the whole fight.
+s: Malkuth, 228 damage a hit. Armour will surely save you. It caps at 40%.
+k: Malkuth is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_fromtheshadows_bulldrogioth
+~ fromtheshadows:bulldrogioth
+n: Bulldrogioth is a miniboss in this pack.
+n: Bulldrogioth levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Bulldrogioth is about 76 damage near spawn and about 218 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 218 into about 131. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 218 a hit, one mistake is the whole fight.
+s: Oh good, Bulldrogioth. 76 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Bulldrogioth. Those numbers are not kind, and I like you in one piece.
+
+=pk_metus_oblita_servus_colossus
+~ metus_oblita:servus_colossus
+n: Servus Colossus is a tier 2 miniboss in this pack.
+n: Servus Colossus levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Servus Colossus is about 76 damage near spawn and about 218 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 218 into about 131. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 218 a hit, one mistake is the whole fight.
+s: Level 397 Servus Colossus. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Servus Colossus for you. You watch the numbers, they hit hard.
+
+=pk_block_factorys_bosses_kraken
+~ block_factorys_bosses:kraken
+n: Nerakyss is a tier 4 boss in this pack.
+n: Nerakyss sits at level 365 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Nerakyss lands around 217 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 217 into about 130. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 217 a hit, one mistake is the whole fight.
+s: Nerakyss hits for 217. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Nerakyss. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_coral_golem
+~ cataclysm:coral_golem
+n: Coral Golem is a miniboss in this pack.
+n: Coral Golem levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Coral Golem is about 100 damage near spawn and about 217 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 217 into about 130. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 217 a hit, one mistake is the whole fight.
+s: Coral Golem, 217 damage a hit. Armour will surely save you. It caps at 40%.
+k: Coral Golem is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_wadjet
+~ cataclysm:wadjet
+n: Wadjet is a miniboss in this pack.
+n: Wadjet levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Wadjet is about 100 damage near spawn and about 217 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 217 into about 130. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 217 a hit, one mistake is the whole fight.
+s: Oh good, Wadjet. 100 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Wadjet. Those numbers are not kind, and I like you in one piece.
+
+=pk_lost_aether_content_aerwhale_king
+~ lost_aether_content:aerwhale_king
+n: Aerwhale King is a tier 3 boss in this pack.
+n: Aerwhale King sits at level 250 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Aerwhale King lands around 203 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 203 into about 122. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 203 a hit, one mistake is the whole fight.
+s: Level 250 Aerwhale King. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Aerwhale King for you. You watch the numbers, they hit hard.
+
+=pk_cataclysm_coralssus
+~ cataclysm:coralssus
+n: Coralssus is a miniboss in this pack.
+n: Coralssus levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Coralssus is about 91 damage near spawn and about 198 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 198 into about 119. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 198 a hit, one mistake is the whole fight.
+s: Coralssus hits for 198. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Coralssus. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_ender_golem
+~ cataclysm:ender_golem
+n: Ender Golem is a miniboss in this pack.
+n: Ender Golem levels with distance: level 202 near spawn, level 487 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Ender Golem is about 91 damage near spawn and about 198 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 198 into about 119. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 198 a hit, one mistake is the whole fight.
+s: Ender Golem, 198 damage a hit. Armour will surely save you. It caps at 40%.
+k: Ender Golem is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_skarrier_mobs_carnager
+~ skarrier_mobs:carnager
+n: Carnager is a tier 2 miniboss in this pack.
+n: Carnager levels with distance: level 112 near spawn, level 397 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Carnager is about 68 damage near spawn and about 197 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 197 into about 118. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 197 a hit, one mistake is the whole fight.
+s: Oh good, Carnager. 68 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Carnager. Those numbers are not kind, and I like you in one piece.
+
+=pk_alexsmobs_void_worm
+~ alexsmobs:void_worm
+n: Void Worm is a tier 4 boss in this pack.
+n: Void Worm sits at level 375 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Void Worm lands around 188 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 188 into about 113. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 188 a hit, one mistake is the whole fight.
+s: Level 375 Void Worm. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Void Worm for you. You watch the numbers, they hit hard.
+
+=pk_realmrpg_demons_ancient_demon_lord
+~ realmrpg_demons:ancient_demon_lord
+n: Ancient Demon Lord is a tier 2 miniboss in this pack.
+n: Ancient Demon Lord levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Ancient Demon Lord is about 58 damage near spawn and about 183 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 183 into about 110. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 183 a hit, one mistake is the whole fight.
+s: Ancient Demon Lord hits for 183. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Ancient Demon Lord. Dodge instead, I will cheer from far away.
+
+=pk_endermanoverhaul_end_islands_enderman
+~ endermanoverhaul:end_islands_enderman
+n: End Islands Enderman is a regular mob in this pack.
+n: End Islands Enderman levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from End Islands Enderman is about 61 damage near spawn and about 239 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 239 into about 143. Lean on dodging, shields and range.
+n: End Islands Enderman can roll up to mythic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: End Islands Enderman, 239 damage a hit. Armour will surely save you. It caps at 40%.
+k: End Islands Enderman is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_endermanoverhaul_end_enderman
+~ endermanoverhaul:end_enderman
+n: End Enderman is a regular mob in this pack.
+n: End Enderman levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from End Enderman is about 61 damage near spawn and about 239 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 239 into about 143. Lean on dodging, shields and range.
+n: End Enderman can roll up to mythic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Oh good, End Enderman. 61 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with End Enderman. Those numbers are not kind, and I like you in one piece.
+
+=pk_endermanoverhaul_soulsand_valley_enderman
+~ endermanoverhaul:soulsand_valley_enderman
+n: Soulsand Valley Enderman is a regular mob in this pack.
+n: Soulsand Valley Enderman levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Soulsand Valley Enderman is about 61 damage near spawn and about 239 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 239 into about 143. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 239 a hit, one mistake is the whole fight.
+s: Level 914 Soulsand Valley Enderman. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Soulsand Valley Enderman for you. You watch the numbers, they hit hard.
+
+=pk_realmrpg_wyrms_ender_wyrm
+~ realmrpg_wyrms:ender_wyrm
+n: Ender Wyrm is a regular mob in this pack.
+n: Ender Wyrm levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Ender Wyrm is about 61 damage near spawn and about 239 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 239 into about 143. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 239 a hit, one mistake is the whole fight.
+s: Ender Wyrm hits for 239. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Ender Wyrm. Dodge instead, I will cheer from far away.
+
+=pk_alexsmobs_cachalot_whale
+~ alexsmobs:cachalot_whale
+n: Cachalot Whale is a regular mob in this pack.
+n: Cachalot Whale levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Cachalot Whale is about 32 damage near spawn and about 210 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 210 into about 126. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 210 a hit, one mistake is the whole fight.
+s: Cachalot Whale, 210 damage a hit. Armour will surely save you. It caps at 40%.
+k: Cachalot Whale is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_endermanoverhaul_crimson_forest_enderman
+~ endermanoverhaul:crimson_forest_enderman
+n: Crimson Forest Enderman is a regular mob in this pack.
+n: Crimson Forest Enderman levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Crimson Forest Enderman is about 48 damage near spawn and about 191 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 191 into about 115. Lean on dodging, shields and range.
+n: Crimson Forest Enderman can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Oh good, Crimson Forest Enderman. 48 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Crimson Forest Enderman. Those numbers are not kind, and I like you in one piece.
+
+=pk_stalwart_dungeons_shelterer_without_armor
+~ stalwart_dungeons:shelterer_without_armor
+n: Shelterer is a regular mob in this pack.
+n: Shelterer sits at level 150 everywhere. Distance from spawn does not change it, so only your gear and skill matter.
+n: A hit from Shelterer lands around 190 damage, near spawn or far out. Plan to not get hit at all.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 190 into about 114. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 190 a hit, one mistake is the whole fight.
+s: Level 150 Shelterer. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Shelterer for you. You watch the numbers, they hit hard.
+
+=pk_cataclysm_hippocamtus
+~ cataclysm:hippocamtus
+n: Hippocamtus is a regular mob in this pack.
+n: Hippocamtus levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Hippocamtus is about 110 damage near spawn and about 182 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 182 into about 109. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 182 a hit, one mistake is the whole fight.
+s: Hippocamtus hits for 182. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Hippocamtus. Dodge instead, I will cheer from far away.
+
+=pk_netherman_statue_entity
+~ netherman:statue_entity
+n: Statue is a regular mob in this pack.
+n: Statue levels with distance: level 352 near spawn, level 684 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Statue is about 98 damage near spawn and about 181 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 181 into about 109. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 181 a hit, one mistake is the whole fight.
+s: Statue, 181 damage a hit. Armour will surely save you. It caps at 40%.
+k: Statue is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_summonerscrolls_piglin_brute_summon
+~ summonerscrolls:piglin_brute_summon
+n: Piglin Brute is a regular mob in this pack.
+n: Piglin Brute levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Piglin Brute is about 54 damage near spawn and about 170 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 170 into about 102. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 170 a hit, one mistake is the whole fight.
+s: Oh good, Piglin Brute. 54 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Piglin Brute. Those numbers are not kind, and I like you in one piece.
+
+=pk_summonerscrolls_iron_golem_summon
+~ summonerscrolls:iron_golem_summon
+n: Iron Golem is a regular mob in this pack.
+n: Iron Golem levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Iron Golem is about 24 damage near spawn and about 154 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 154 into about 92. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 154 a hit, one mistake is the whole fight.
+s: Level 240 Iron Golem. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Iron Golem for you. You watch the numbers, they hit hard.
+
+=pk_endermanoverhaul_warped_forest_enderman
+~ endermanoverhaul:warped_forest_enderman
+n: Warped Forest Enderman is a regular mob in this pack.
+n: Warped Forest Enderman levels with distance: level 202 near spawn, level 914 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Warped Forest Enderman is about 36 damage near spawn and about 143 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 143 into about 86. Lean on dodging, shields and range.
+n: Warped Forest Enderman can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Warped Forest Enderman hits for 143. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Warped Forest Enderman. Dodge instead, I will cheer from far away.
+
+=pk_enemyexpansion_trollenraged
+~ enemyexpansion:trollenraged
+n: Enraged Troll is a regular mob in this pack.
+n: Enraged Troll levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Enraged Troll is about 22 damage near spawn and about 140 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 140 into about 84. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 140 a hit, one mistake is the whole fight.
+s: Enraged Troll, 140 damage a hit. Armour will surely save you. It caps at 40%.
+k: Enraged Troll is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_cindaria
+~ cataclysm:cindaria
+n: Cindaria is a regular mob in this pack.
+n: Cindaria levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Cindaria is about 77 damage near spawn and about 127 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 127 into about 76. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 127 a hit, one mistake is the whole fight.
+s: Oh good, Cindaria. 77 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Cindaria. Those numbers are not kind, and I like you in one piece.
+
+=pk_realmrpg_demons_demon_lord
+~ realmrpg_demons:demon_lord
+n: Demon Lord is a regular mob in this pack.
+n: Demon Lord levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Demon Lord is about 38 damage near spawn and about 118 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 118 into about 71. Lean on dodging, shields and range.
+n: Demon Lord can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Level 483 Demon Lord. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Demon Lord for you. You watch the numbers, they hit hard.
+
+=pk_bygonenether_warped_enderman
+~ bygonenether:warped_enderman
+n: Warped Enderman is a regular mob in this pack.
+n: Warped Enderman levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Warped Enderman is about 35 damage near spawn and about 111 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 111 into about 67. Lean on dodging, shields and range.
+n: Warped Enderman can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Warped Enderman hits for 111. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Warped Enderman. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_ignited_revenant
+~ cataclysm:ignited_revenant
+n: Ignited Revenant is a regular mob in this pack.
+n: Ignited Revenant levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Ignited Revenant is about 66 damage near spawn and about 109 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 109 into about 65. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 109 a hit, one mistake is the whole fight.
+s: Ignited Revenant, 109 damage a hit. Armour will surely save you. It caps at 40%.
+k: Ignited Revenant is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_realmrpg_demons_demon
+~ realmrpg_demons:demon
+n: Demon is a regular mob in this pack.
+n: Demon levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Demon is about 33 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Demon can roll up to rare on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Oh good, Demon. 33 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Demon. Those numbers are not kind, and I like you in one piece.
+
+=pk_aether_fire_minion
+~ aether:fire_minion
+n: Fire Minion is a regular mob in this pack.
+n: Fire Minion levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Fire Minion is about 16 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Level 240 Fire Minion. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Fire Minion for you. You watch the numbers, they hit hard.
+
+=pk_illageandspillage_crashager
+~ illageandspillage:crashager
+n: Crashager is a regular mob in this pack.
+n: Crashager levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Crashager is about 16 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Crashager hits for 105. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Crashager. Dodge instead, I will cheer from far away.
+
+=pk_illageandspillage_kaboomer
+~ illageandspillage:kaboomer
+n: Kaboomer is a regular mob in this pack.
+n: Kaboomer levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Kaboomer is about 16 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Kaboomer, 105 damage a hit. Armour will surely save you. It caps at 40%.
+k: Kaboomer is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_netherman_gilded_golem
+~ netherman:gilded_golem
+n: Gilded Golem is a regular mob in this pack.
+n: Gilded Golem levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Gilded Golem is about 16 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Oh good, Gilded Golem. 16 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Gilded Golem. Those numbers are not kind, and I like you in one piece.
+
+=pk_realmrpg_demons_demon_minion
+~ realmrpg_demons:demon_minion
+n: Demon Minion is a regular mob in this pack.
+n: Demon Minion levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Demon Minion is about 33 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Level 483 Demon Minion. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Demon Minion for you. You watch the numbers, they hit hard.
+
+=pk_summonerscrolls_piglin_summon
+~ summonerscrolls:piglin_summon
+n: Piglin is a regular mob in this pack.
+n: Piglin levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Piglin is about 33 damage near spawn and about 105 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 105 into about 63. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 105 a hit, one mistake is the whole fight.
+s: Piglin hits for 105. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Piglin. Dodge instead, I will cheer from far away.
+
+=pk_minecraft_piglin_brute
+~ minecraft:piglin_brute
+n: Piglin Brute is a regular mob in this pack.
+n: Piglin Brute levels with distance: level 52 near spawn, level 337 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Piglin Brute is about 24 damage near spawn and about 99 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 99 into about 59. Lean on dodging, shields and range.
+n: Piglin Brute can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Piglin Brute, 99 damage a hit. Armour will surely save you. It caps at 40%.
+k: Piglin Brute is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_netherexp_stampede
+~ netherexp:stampede
+n: Stampede is a regular mob in this pack.
+n: Stampede levels with distance: level 102 near spawn, level 434 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Stampede is about 28 damage near spawn and about 95 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 95 into about 57. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 95 a hit, one mistake is the whole fight.
+s: Oh good, Stampede. 28 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Stampede. Those numbers are not kind, and I like you in one piece.
+
+=pk_bygonenether_piglin_hunter
+~ bygonenether:piglin_hunter
+n: Piglin Hunter is a regular mob in this pack.
+n: Piglin Hunter levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Piglin Hunter is about 29 damage near spawn and about 92 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 92 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 92 a hit, one mistake is the whole fight.
+s: Level 483 Piglin Hunter. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Piglin Hunter for you. You watch the numbers, they hit hard.
+
+=pk_endermanoverhaul_nether_wastes_enderman
+~ endermanoverhaul:nether_wastes_enderman
+n: Nether Wastes Enderman is a regular mob in this pack.
+n: Nether Wastes Enderman levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Nether Wastes Enderman is about 29 damage near spawn and about 92 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 92 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 92 a hit, one mistake is the whole fight.
+s: Nether Wastes Enderman hits for 92. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Nether Wastes Enderman. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_deepling_brute
+~ cataclysm:deepling_brute
+n: Deepling Brute is a regular mob in this pack.
+n: Deepling Brute levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Deepling Brute is about 55 damage near spawn and about 91 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 91 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 91 a hit, one mistake is the whole fight.
+s: Deepling Brute, 91 damage a hit. Armour will surely save you. It caps at 40%.
+k: Deepling Brute is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_elite_draugr
+~ cataclysm:elite_draugr
+n: Elite Draugr is a regular mob in this pack.
+n: Elite Draugr levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Elite Draugr is about 55 damage near spawn and about 91 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 91 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 91 a hit, one mistake is the whole fight.
+s: Oh good, Elite Draugr. 55 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Elite Draugr. Those numbers are not kind, and I like you in one piece.
+
+=pk_cataclysm_royal_draugr
+~ cataclysm:royal_draugr
+n: Royal Draugr is a regular mob in this pack.
+n: Royal Draugr levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Royal Draugr is about 55 damage near spawn and about 91 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 91 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 91 a hit, one mistake is the whole fight.
+s: Level 687 Royal Draugr. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Royal Draugr for you. You watch the numbers, they hit hard.
+
+=pk_cataclysm_the_watcher
+~ cataclysm:the_watcher
+n: The Watcher is a regular mob in this pack.
+n: The Watcher levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from The Watcher is about 55 damage near spawn and about 91 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 91 into about 55. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 91 a hit, one mistake is the whole fight.
+s: The Watcher hits for 91. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with The Watcher. Dodge instead, I will cheer from far away.
+
+=pk_alexscaves_relicheirus
+~ alexscaves:relicheirus
+n: Relicheirus is a regular mob in this pack.
+n: Relicheirus levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Relicheirus is about 13 damage near spawn and about 84 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 84 into about 50. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 84 a hit, one mistake is the whole fight.
+s: Relicheirus, 84 damage a hit. Armour will surely save you. It caps at 40%.
+k: Relicheirus is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_alexsmobs_tiger
+~ alexsmobs:tiger
+n: Tiger is a regular mob in this pack.
+n: Tiger levels with distance: level 3 near spawn, level 240 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Tiger is about 13 damage near spawn and about 84 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 84 into about 50. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 84 a hit, one mistake is the whole fight.
+s: Oh good, Tiger. 13 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Tiger. Those numbers are not kind, and I like you in one piece.
+
+=pk_minecraft_zoglin
+~ minecraft:zoglin
+n: Zoglin is a regular mob in this pack.
+n: Zoglin levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Zoglin is about 25 damage near spawn and about 78 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 78 into about 47. Lean on dodging, shields and range.
+n: Zoglin can roll up to epic on the Apotheosis rarity scale, so the loot is worth the trouble if you survive.
+s: Level 483 Zoglin. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Zoglin for you. You watch the numbers, they hit hard.
+
+=pk_bygonenether_piglin_prisoner
+~ bygonenether:piglin_prisoner
+n: Piglin Prisoner is a regular mob in this pack.
+n: Piglin Prisoner levels with distance: level 127 near spawn, level 483 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Piglin Prisoner is about 25 damage near spawn and about 78 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 78 into about 47. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 78 a hit, one mistake is the whole fight.
+s: Piglin Prisoner hits for 78. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Piglin Prisoner. Dodge instead, I will cheer from far away.
+
+=pk_cataclysm_deepling
+~ cataclysm:deepling
+n: Deepling is a regular mob in this pack.
+n: Deepling levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Deepling is about 44 damage near spawn and about 73 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 73 into about 44. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 73 a hit, one mistake is the whole fight.
+s: Deepling, 73 damage a hit. Armour will surely save you. It caps at 40%.
+k: Deepling is a rough one. Please stay out of its reach. I would miss you.
+
+=pk_cataclysm_deepling_angler
+~ cataclysm:deepling_angler
+n: Deepling Angler is a regular mob in this pack.
+n: Deepling Angler levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Deepling Angler is about 44 damage near spawn and about 73 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 73 into about 44. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 73 a hit, one mistake is the whole fight.
+s: Oh good, Deepling Angler. 44 damage at spawn already. Walk right up, I am sure it is friendly.
+k: Careful with Deepling Angler. Those numbers are not kind, and I like you in one piece.
+
+=pk_cataclysm_deepling_priest
+~ cataclysm:deepling_priest
+n: Deepling Priest is a regular mob in this pack.
+n: Deepling Priest levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Deepling Priest is about 44 damage near spawn and about 73 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 73 into about 44. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 73 a hit, one mistake is the whole fight.
+s: Level 687 Deepling Priest. Confidence is a wonderful substitute for armour. It also caps at 40%.
+k: I will watch Deepling Priest for you. You watch the numbers, they hit hard.
+
+=pk_cataclysm_deepling_warlock
+~ cataclysm:deepling_warlock
+n: Deepling Warlock is a regular mob in this pack.
+n: Deepling Warlock levels with distance: level 402 near spawn, level 687 at 5000 blocks. Meet it far out and it is much worse.
+n: A hit from Deepling Warlock is about 44 damage near spawn and about 73 at 5000 blocks.
+n: This pack caps armour at 40% reduction, so even maxed armour turns 73 into about 44. Lean on dodging, shields and range.
+n: Bring healing food and a way to retreat. At 73 a hit, one mistake is the whole fight.
+s: Deepling Warlock hits for 73. Tank it with your face, it is a bold strategy.
+k: Please do not trade hits with Deepling Warlock. Dodge instead, I will cheer from far away.

@@ -63,7 +63,7 @@ public final class WispHearing {
         if (sounds == null) {
             sounds = new java.util.HashMap<>();
             for (String w : NAMES) sounds.put(skeleton(w), w);
-            for (String f : new String[]{"wisp_mobs.txt", "wisp_items.txt"})                    // the pack's own long names: a general model has never met "nehemoth"
+            for (String f : new String[]{"wisp_mobs.txt", "wisp_items.txt", "wisp_mobs_pack.txt", "wisp_items_pack.txt", "wisp_items_relics.txt"})                    // the pack's own long names: a general model has never met "nehemoth"
                 try (var in = WispHearing.class.getResourceAsStream("/assets/groidcinematics/qa/" + f)) {
                     if (in == null) continue;
                     for (String l : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\n"))

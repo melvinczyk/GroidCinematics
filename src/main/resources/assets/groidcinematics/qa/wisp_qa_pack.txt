@@ -367,7 +367,7 @@ k: A very good list to strive for, {me}.
 ? why is my relic not leveling
 ? how do relics get experience
 ? how long to max a relic
-n: Relics earn experience as you play with them equipped. Maxing takes tens of thousands, and for strong ones over a million.
+n: Relics earn experience as you play with them equipped. Most need about 267,000 to max; Apostle of Decay, Blood Rapier and Demonic Crown need about 1.33 million.
 n: Base relics need roughly 62,000 to 244,000. The big ones need much more. They are meant to be a long project.
 s: Max level is a hobby, not a goal. Treat it that way.
 k: It will happen slowly, {me}. I do not mind the wait.
@@ -552,8 +552,8 @@ k: Do not take them lightly, {me}. They hit hard.
 ? why is this mob level so high
 ? do mobs scale as i travel
 ? how do mob levels work
-n: Auto Leveling raises mob levels with distance from spawn and with depth below sea level. A random bonus up to 4 is added on top.
-n: About a level per 42 blocks from spawn and about a level per 20 blocks of depth. Health, damage and armor climb with level.
+n: Auto Leveling raises mob levels with distance from spawn: about one level per 21 blocks in the Overworld, plus a random bonus up to 4. Depth does not count here.
+n: Roughly 0.0475 levels per block of distance, so 5,000 blocks out is about level 240. Health, damage and armor climb with level. Nether, End, Twilight and Aether start at their own levels.
 s: Wander far, descend deep, and be rewarded with larger monsters.
 k: Take it in steps, {me}. I like that your pace is not far from mine.
 =pack_level_show

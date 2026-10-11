@@ -1,0 +1,650 @@
+# Wisp Q&A: relics. Facts from relic_changes.md, relic_stat_sheet.md and the relic configs.
+=relic_q_xp_tiers
+? how much xp to max a relic
+? relic xp to max
+? how long does it take to max a relic
+? how much xp do relics need to max out
+? relic max level xp cost
+? how mutch xp for a relic
+n: Most base relics (belts, boots, flask, glaive and so on) need 62,000 XP to max. The pack doubled them from 31,000.
+n: Marrelics and More Relics mostly need 267,000 XP to max, up from about 44,500. The heavy ones need around 1.3 million.
+n: Rule of thumb: base relics 62k to 244k, Marrelics and More Relics 267k, boss-grade ones 1.3M. It is a long project.
+s: Maxing a relic is not a weekend job. It is a season.
+k: Pick one, {me}, and stay loyal. The XP rewards the patient.
+=relic_q_base_89k
+? which relics need 89000 xp
+? which base relics cost 89,000 xp
+? what relics are mid tier xp wise
+? relics that need 89k xp
+n: 89,000 XP to max: Bastion Ring, Ice Breaker, Ice Skates, Jellyfish Necklace, Magic Mirror, Magma Walker, Reflection Necklace, Roller Skates, Space Dissector, Spatial Sign.
+n: Holy Locket is 138,000 XP. Arrow Quiver, Rage Glove and Spore Sack are the base trio at 244,000. Everything else base is 62,000.
+n: Those 89k ones were 44,500 before, so the pack doubled them. Same ratio for the rest of the base set.
+s: That is a long list for one number.
+k: Start with a 62k one if you want a win this week, {me}.
+=relic_q_base_244k
+? which relics need 244000 xp
+? most expensive base relic
+? what is the hardest relic to level in base relics
+? which relic needs the most xp
+n: Base relics: Arrow Quiver, Rage Glove and Spore Sack need 244,000 XP each, with 20 relic levels. Holy Locket is 138,000.
+n: Past the base set, the 1.3 million club is Apostle of Decay, Blood Rapier, Demonic Crown, Blood Shield Ring, Crimson Shield, Mana Flux Veil and others.
+n: Ichor Vessel tops the list at 1,338,750 XP to max.
+s: 1.3 million. Hm. I would start now.
+k: I believe in you, {me}, and in your free evenings.
+=relic_q_mega_xp
+? which relics need over a million xp
+? which relics cost 1.3 million xp
+? what relics are the grindiest
+? hardest relics to max in the pack
+n: Over a million XP to max: Apostle of Decay, Blood Rapier, Demonic Crown, Prism of Retribution, Blood Shield Ring, Crimson Shield, Mana Flux Veil, Oblivion Scepter and Ichor Vessel.
+n: Ichor Vessel is the top at 1,338,750 XP. Apostle, Rapier, Crown and Prism sit at 1,336,050.
+n: Of those, Apostle, Rapier and Crown are boss drops only, so you pay in kills before the XP.
+s: I admire the ambition. I will bring snacks.
+k: Slow work is still work, {me}.
+=relic_q_cheap_xp
+? which relic is cheapest to level
+? easiest relic to max
+? which relics level fastest
+? fastest relic to level up
+? cheapest relic xp
+n: Cheapest to max: Rime Giant Bracer at 126,000 XP, the lowest of the Marrelics. Base relics at 62,000 are cheaper still.
+n: 62,000 XP covers amphibian boot, aqua walker, blazing flask, chorus inhibitor, drowned belt, elytra booster, ender's hand, horse flute, hunter belt, leather belt and more.
+n: Marrelics and More Relics are mostly 267,000, so a 62,000 base relic is a quicker win.
+s: Cheap is relative. Keep going.
+k: A quick one first, {me}, to feel it work.
+=relic_q_boss_only_list
+? which relics are boss only
+? what relics only drop from bosses
+? boss locked relics
+? which relics can't be found in chests
+? relics that dont drop in chests
+? boss drop relics
+n: Boss-locked: Apostle of Decay, Blood Rapier, Blood Grimoire, Demonic Crown, Mass Gauntlet, King Crimson and Made in Heaven. The stat sheet calls them the critical relics.
+n: Many others have no chest entries either (Sunpiercer, Seth Blade, Twin Fangs and more) but the boss-only seven are the ones the change log marks boss drop.
+n: The seven used to be 1 in 40 chests or nothing. Now they come from bosses.
+s: Seven relics, seven bosses. Tidy, in a menacing way.
+k: Bring friends, {me}, and bring healing.
+=relic_q_boss_for_which
+? which boss drops which relic
+? what boss drops what relic
+? relic boss list
+? who drops relics
+? which bosses drop relics
+n: Maledictus drops Apostle of Decay. Ancient Remnant drops Blood Rapier. Scylla drops Blood Grimoire. Ignis drops Demonic Crown.
+n: Netherite Monstrosity drops Mass Gauntlet. Ender Guardian drops Made in Heaven. The Obliterator drops King Crimson.
+n: Six of those are Cataclysm bosses. King Crimson is from the Obliterator in Legendary Monsters.
+s: A boss each. Collecting them is a lifestyle.
+k: I will wave from a safe distance, {me}.
+=relic_q_q_apostle
+? where do i get apostle of decay
+? apostle of decay drop
+? how to get apostle of decay
+? apostle of decay relic source
+? how do i get the apostle
+n: Apostle of Decay is boss drop only, from Maledictus. It used to be 1 in 40 chests, now chests never give it.
+n: It needs 1,336,050 XP to max, up from 44,535. Relic max level is 15.
+n: Its abilities are decay, rot (relic lvl 5) and communion (relic lvl 10).
+s: Maledictus keeps it. Be polite.
+k: You will want a long fight and short grudges, {me}.
+=relic_q_q_blood_rapier
+? where do i get blood rapier
+? blood rapier drop
+? how to get the blood rapier
+? blood rapier source
+? who drops blood rapier
+n: Blood Rapier is boss drop only, from the Ancient Remnant. It was 1 in 40 chests before.
+n: It needs 1,336,050 XP to max. Blood empowerment is there from the start and bleeding unlocks at relic lvl 5.
+n: Max relic level is 15, same XP as Apostle of Decay and Demonic Crown.
+s: A rapier that wants blood. How very on brand.
+k: Mind the cost, {me}, it eats experience.
+=relic_q_q_grimoire
+? where do i get blood grimoire
+? bloodgrimoire drop
+? how to get blood grimoire
+? blood grimoire source
+? who drops blood grimoire
+n: Blood Grimoire is boss drop only, from Scylla. It was 1 in 40 chests before.
+n: It needs 267,210 XP to max, much less than the other boss-locked Marrelics. Max relic level 15.
+n: Abilities: bloodmagic, crimson convergence at relic lvl 5, bloodsentence at relic lvl 8.
+s: Scylla guards the book. I would not argue.
+k: Worth the climb, {me}.
+=relic_q_q_crown
+? where do i get demonic crown
+? demonic crown drop
+? how to get demonic crown
+? who drops demonic crown
+? demonic crown source
+n: Demonic Crown is boss drop only, from Ignis. Chests used to roll it at 1 in 40.
+n: It needs 1,336,050 XP to max. Scorched earth is there from the start; doom unlocks at relic lvl 10.
+n: Doom cooldown starts 1000-800 and falls 25 per level. Scorched earth cooldown is 100-70.
+s: Crowns are heavy. Doom is heavier.
+k: Wear it proudly, {me}, once you earn it.
+=relic_q_q_mass_gauntlet
+? where do i get mass gauntlet
+? mass gauntlet drop
+? how to get mass gauntlet
+? who drops mass gauntlet
+n: Mass Gauntlet is boss drop only, from the Netherite Monstrosity. It was 1 in 40 chests before.
+n: It needs 267,000 XP to max, 5 relic levels at 25,500 XP a step. Its ability, heavy hitter, rolls 6-10.
+n: Heavy hitter grows 1.6 per ability level, up to 18 at ability level 5.
+s: Punch the monstrosity, take its glove. Fair trade.
+k: Swing true, {me}.
+=relic_q_q_king_crimson
+? where do i get king crimson
+? king crimson drop
+? how to get king crimson
+? who drops king crimson relic
+n: King Crimson is boss drop only, from the Obliterator (Legendary Monsters). Before the pack, it had no chest entries at all.
+n: It needs 266,742 XP to max. Epitaph, talk to the wind at relic lvl 3, the court at relic lvl 7.
+n: Epitaph cooldown starts 200-140 and drops 30 per level.
+s: The Obliterator is not a gentle host.
+k: Tidy up your inventory first, {me}.
+=relic_q_q_made_in_heaven
+? where do i get made in heaven
+? made in heaven drop
+? how to get made in heaven
+? who drops made in heaven
+n: Made in Heaven is boss drop only, from the Ender Guardian (Cataclysm).
+n: It needs 267,192 XP to max, relic max level 18. Zenith unlocks at relic lvl 5, condemn at 8, divine judgement at 12.
+n: Divine judgement cooldown starts 1260-960 and drops 60 per level. It is the biggest hit on the relic.
+s: The Ender Guardian is not hospitable.
+k: A good fight, {me}. Heal up after.
+=relic_q_chest_odds_base
+? what are the chest odds for base relics
+? how likely are base relics in chests
+? base relic chest chance
+? chance for relics in dungeon chests
+? how rare are relics in chests
+n: Base relics from the Relics mod roll at 1 in 300 per matching chest, down from 1 in 40.
+n: Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+n: Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+s: 1 in 300. I am rooting for you anyway.
+k: Keep opening chests, {me}.
+=relic_q_chest_odds_modded
+? what are marrelics chest odds
+? how rare are marrelics
+? more relics chest chance
+? how likely are morerelics in chests
+? marrelics chest rate
+n: Marrelics and More Relics roll at 1 in 500 per matching chest roll, down from 1 in 40.
+n: Exceptions: Last Pack Vertebra is 1 in 312, Not Yet Dead Ring 1 in 625 and 1 in 417, Oblivion Scepter 1 in 625, Rime Giant Bracer 1 in 500 and 1 in 417.
+n: Some have no chest entries at all: Sunpiercer, Seth Blade, Inexhaustible Chalice, Converging Orb, Epoch Apple and others.
+s: 1 in 500. Bold of you to hope.
+k: Chests are cheap, {me}. Keep opening.
+=relic_q_no_chest
+? which relics dont spawn in chests
+? relics with no chest drops
+? which relics have no loot table
+? relics that arent in chests
+? where do i find sunpiercer
+? where do i find seth blade
+n: No chest entries: Inexhaustible Chalice, Seth Blade, Sunpiercer, Converging Orb, Epoch Apple, Slumbering Amulet, Twin Fangs, Weaver's Spool, Whispering Amulet and Wonder of U.
+n: The config has no loot table rolls for them, so they are not chest loot. Look for another source in the pack.
+n: The boss-only seven are separate: those are marked boss drop.
+s: I do not know where they come from. I suspect trouble.
+k: Ask the pack, {me}.
+=relic_q_relic_most_common
+? what is the most common relic
+? easiest relic to find
+? which relic drops most
+? relic with best chest chance
+? which relic is easiest to get
+n: Last Pack Vertebra has the best Marrelic chest odds at 1 in 312, down from 1 in 25.
+n: Base relics at 1 in 300 are the easiest in general. Marrelics and More Relics are 1 in 500 for most of them.
+n: Not Yet Dead Ring is rarer: 1 in 625 and 1 in 417 on its two entries.
+s: Lucky is just persistent.
+k: Keep looking, {me}.
+=relic_q_sheet_where
+? where is the relic stat sheet
+? relic stat sheet location
+? how do i read the relic stat sheet
+? what is the relic stat sheet
+? where are relic stats
+? relic stats doc
+n: The pack ships relic_stat_sheet.md in the pack folder. It lists every relic's ability stats: start range, per-level gain, max, cap.
+n: Edits live in config/<mod>/relics/<relic>.yaml under abilitiesData.abilities.<ability>.stats.<stat>.
+n: Config changes need a full restart.
+s: I read it for fun. Do not tell anyone.
+k: Open it, {me}, and mark the ones you want.
+=relic_q_sheet_formula
+? how is relic stat max calculated
+? relic max value formula
+? how do relic stats scale
+? how do relic stats grow
+? relic stat formula
+? what is the formula for relic stats
+n: Max = maxInitialValue + upgradeModifier x ability max level (ADD), bounded by maxThresholdValue if set. The roll starts between min and max.
+n: Base relics mostly use MULTIPLY_BASE: base x (1 + modifier x level). Marrelics and More Relics mostly use ADD.
+n: The initial roll is random between the min and max initial values when the relic is first made.
+s: Math, honest and simple.
+k: You can do the sum, {me}.
+=relic_q_sheet_tiers
+? what do high medium unverified mean on the stat sheet
+? stat sheet high medium unverified
+? what does unverified mean relics
+? relic sheet sections explained
+n: The stat sheet groups relics High, Medium and Unverified. Unverified is Converging Orb: no numeric stats in its config.
+n: High covers Heart of Monster, Wonder of U, Opal Necklace, Whims of Fate, Ichor Vessel, War Helmet, Not Yet Dead Ring, Illusion Cape and others.
+n: Medium covers Guts Orb, Biojoint, Runic Plate, Crimson Shield, Immune Bar, Shieldweave Cape and Dead Light Lantern.
+s: Sorted by how much it matters.
+k: Handy, {me}.
+=relic_q_sheet_critical
+? which relics are critical
+? what are critical relics
+? what does critical mean on the relic sheet
+? relic sheet critical list
+n: The stat sheet calls the boss-locked relics critical and leaves them off the list: Apostle of Decay, Blood Rapier, Blood Grimoire, Demonic Crown, Mass Gauntlet, King Crimson, Made in Heaven.
+n: They are boss drop only, so you cannot just reroll chests to find them.
+n: To tune one, edit its yaml in config/marrelics or morerelics, then restart.
+s: Critical means serious.
+k: Treat them with respect, {me}.
+=relic_q_converging_orb
+? converging orb stats
+? what does converging orb do
+? can i change converging orb
+? converging orb config
+? converging orb
+n: Converging Orb has no numeric stats in its config. Its behaviour is hardcoded, so it needs a script or jar change.
+n: It is a single-level relic that needs 267,000 XP and has no chest entries.
+n: It is the only relic filed under Unverified on the stat sheet.
+s: The orb keeps its secrets.
+k: Do not poke it, {me}.
+=relic_q_caps_changed
+? what caps did the pack add to relics
+? which relic stats are capped
+? relic caps list
+? what stat limits are on relics
+? which relics got capped
+n: Hard caps in config include Crimson Shield block chance 50, Damon's Blessing lifesteal 14, Immune Bar magic resistance 50, Heart of the Monster health bonus 60 and Wonder of U entropy 15.
+n: Not Yet Dead Ring: falling fist 30, still falling dodge 20. Illusion Cape dodge 30. Sunpiercer slayer 120. Rime Bracer slow 24.
+n: Cooldown floors: Opal Necklace 100, War Helmet grand duel 300, Illusion Cape 35, Oblivion orb 0.75, Not Yet Dead dash 45.
+s: The pack likes a ceiling.
+k: Know the cap before you chase the max, {me}.
+=relic_q_what_changed_relics
+? what changed about relics in the pack
+? what did the pack change for relics
+? how are relics different from default
+? relic changes in this pack
+? are relics nerfed here
+n: Chest odds went from 1 in 40 to 1 in 300 (base) and 1 in 500 (Marrelics, More Relics). Boss relics are now boss-only.
+n: XP to max was raised: base relics doubled to 62,000 and up, Marrelics and More Relics from about 44,500 to 267,000, big ones to 1.3 million.
+n: A number of stats got hard caps or cooldown floors, so a max level relic hits a limit and stops.
+s: Slower, rarer, harder. The pack is consistent.
+k: Plan for the long game, {me}.
+=relic_q_q_tank
+? best relic for tanking
+? which relic is best for defense
+? best defensive relics
+? what relic helps me survive
+? relics for tanking
+n: Defensive options: Runic Plate (head start damage reduction 24-34 up to 50), Crimson Shield (block chance up to 50), Immune Bar (magic resistance 30-40 up to 50).
+n: Heart of the Monster adds health bonus 6-12 growing to 60 and regeneration up to 3.
+n: Not Yet Dead Ring has a dash that rewinds health, and still falling gives dodge up to 20.
+s: Pick one defense and level it. Spread thin and you spread weak.
+k: Stand firm, {me}.
+=relic_q_q_damage
+? best relic for damage
+? which relic gives the most damage
+? best offensive relic
+? best relics for dps
+? which relic hits hardest
+n: Sunpiercer: slayer gives 30 physical damage per ability level, capped at 120. It has no chest drops.
+n: Guts Orb extra damage 0.2-0.4 growing to 0.65. Whims of Fate reduces damage per number, up to 1.8.
+n: Mass Gauntlet heavy hitter, Demonic Crown doom and Made in Heaven divine judgement are the boss-locked burst options.
+s: Pick one. I do not need a flat sixty.
+k: Hit true, {me}.
+=relic_q_q_utility
+? best utility relic
+? relics for utility
+? which relic is most useful
+? useful relics
+? best relic for exploration
+n: Magic Mirror teleports 500-1000 with a 60-120 cooldown. Chorus Inhibitor blinks 16-32. Ender's Hand swaps 16-32.
+n: Elytra Booster boosts speed 1.1-1.5 with a capacity of 50-100. Horse Flute has a heal ability at relic lvl 5.
+n: Leather Belt, Hunter Belt and Drowned Belt add charm slots that grow per level.
+s: Slots win things.
+k: Space for charms is space for options, {me}.
+=relic_q_q_mobility
+? best relic for mobility
+? which relics make me faster
+? movement relics
+? best relic for speed
+? relics for getting around
+n: Roller Skates and Ice Skates add skating speed. Amphibian Boot has swimming and slipping, Magma Walker (pace time 20-50) and Aqua Walker (walking time 30-60) are timed abilities.
+n: Gravitum Strider cuts gravity 30-40 percent growing to 60 at ability level 5. Elytra Booster boosts flight.
+n: Midnight Robe vanish adds speed, capped at 0.6 in the config.
+s: Go fast. Look cool.
+k: Run, {me}. I will keep up.
+=relic_q_q_slots
+? relics that give charm slots
+? which relic adds slots
+? belt relics
+? charm slots relic
+? how do i get more charm slots
+n: Belts add charm slots: Leather Belt 1-3 and Hunter Belt 1-2 at the start, Drowned Belt 0-2, each +1 per level.
+n: Arrow Quiver receptacle slots start 2-5, +1 per level, with 20 relic levels in all.
+n: Slots grow with ability level, so levels matter more than the roll.
+s: More slots. More choices. More mistakes.
+k: Fill them wisely, {me}.
+=relic_q_q_belts
+? leather belt vs hunter belt
+? what do the belts do
+? hunter belt or leather belt
+? drowned belt vs leather belt
+? which belt is better
+n: Leather Belt: slots charm 1-3, nothing else. Hunter Belt: slots 1-2 plus training damage 0.3-0.5. Drowned Belt adds anchor, pressure and riptide.
+n: All three need 62,000 XP to max, 10 relic levels, and a 1 in 300 chest roll.
+n: Leather has the best raw slots roll, Hunter adds damage, Drowned adds an aquatic kit.
+s: I would pick for the extras.
+k: Check your build, {me}.
+=relic_q_q_cooldowns
+? relic cooldowns
+? which relic has the shortest cooldown
+? relics with long cooldowns
+? relic cooldown list
+? what cooldown does my relic have
+n: Shortest: Oblivion Scepter orb starts 2, down to 0.75 at the floor. Swap on Dead Light Lantern is 12-9, down toward 5.7.
+n: Long: Demonic Crown doom 1000-800, Made in Heaven divine judgement 1260-960, Wonder of U event horizon 540-420, Ichor not today 240-200 (floor 90).
+n: Cooldown numbers fall with ability level, but floors cap how far.
+s: Wait for it.
+k: Patience, {me}.
+=relic_q_q_floors
+? what is a cooldown floor
+? why cant i get the cooldown lower
+? what is the cooldown floor on relics
+? relic cooldown floor
+n: A floor is a minimum set in the config. Levels may push a cooldown lower on paper, but it will not go below the floor.
+n: Floors in the pack: Opal Necklace 100, War Helmet grand duel 300, Illusion Cape 35, Not Yet Dead dash 45, Ichor not today 90.
+n: Caps are the same idea for ceilings: Crimson Shield block 50, Damon's lifesteal 14.
+s: A speed limit for relics.
+k: Learn the floor, {me}, before the grind.
+=relic_q_q_runic
+? runic plate stats
+? what does runic plate do
+? runic plate config
+? runic plate abilities
+n: Runic Plate: head start damage reduction 24-34, +4 per level, capped at 50, over a hit count of 1-2 growing to 4.
+n: Peaceland heals 0.8-1.1 per second and adds an overheal limit of 4-6, unlocking at relic lvl 4. Blood bond comes at lvl 8.
+n: It needs 267,000 XP to max, 8 relic levels, from a 1 in 500 chest roll.
+s: A neat shield.
+k: Armored and wry, {me}.
+=relic_q_q_crimson
+? crimson shield stats
+? what does crimson shield do
+? crimson shield config
+? crimson shield abilities
+n: Crimson Shield: block chance 15-25, +3 per level, capped at 50. Block amount 2-4, +2 per level, up to 34.
+n: Active guard unlocks at relic lvl 5 with duration 3-5, a 90-75 cooldown falling to about 50, and HP percent block up to 50.
+n: It needs 1,334,400 XP to max, 20 relic levels. Chests are 1 in 500.
+s: A shield worth a million XP.
+k: Hold fast, {me}.
+=relic_q_q_heart
+? heart of monster stats
+? what does heart of the monster do
+? heart of monster config
+? heart of monster abilities
+n: Heart of the Monster: vitality surge health bonus 6-12, +2.4 per level, capped at 60; regeneration up to 3.
+n: Desperate recovery heal boost 0.35-0.7 unlocks at relic lvl 5 and caps at 3. Relic max level 25.
+n: It needs 267,000 XP to max, up from 44,500. Chests are 1 in 500.
+s: More hearts. More confidence.
+k: Stay alive, {me}.
+=relic_q_q_ichor
+? ichor vessel stats
+? what does ichor vessel do
+? ichor vessel config
+? ichor vessel abilities
+n: Ichor Vessel: golden blood, ascension at relic lvl 5, not today at relic lvl 10. 30 relic levels and 1,338,750 XP to max.
+n: Not today grants invulnerability 2.5-3 growing to 4.1, with a cooldown floor of 90. Ascension damage per ichor is capped at 0.014.
+n: Golden blood capacity 40-48, growing about 1.15 a level up to 71.
+s: Golden blood. Heavy.
+k: It is a marathon, {me}.
+=relic_q_q_wonder
+? wonder of u stats
+? what does wonder of u do
+? wonder of u config
+? wonder of u abilities
+n: Wonder of U: entropy reflect percent 7-10, +1 per level, capped at 15. Flow of calamity unlocks at relic lvl 5 with a 16-12 cooldown.
+n: Event horizon unlocks at relic lvl 10: duration 6-10 (cap 10), cooldown 540-420 down to 330.
+n: It needs 267,072 XP to max, 13 relic levels, and has no chest entries.
+s: Fate with a cooldown.
+k: Be kind to it, {me}.
+=relic_q_q_war_helmet
+? war helmet stats
+? what does war helmet do
+? war helmet config
+? war helmet abilities
+n: War Helmet: duelist's advantage damage reduction 0.05-0.1 and attack speed 0.08-0.15, with detection radius 5.
+n: Grand duel at relic lvl 5: duration 4-6 growing to 12.7, arena radius 6-11, cooldown 700-400 (floor 300), victory reward capped at 1.5.
+n: Immortal duel unlocks at relic lvl 15. 16 relic levels, 267,360 XP, 1 in 500 chests.
+s: A duel in a helmet.
+k: Fight fair, {me}.
+=relic_q_q_not_yet_dead
+? not yet dead ring stats
+? what does not yet dead ring do
+? not yet dead ring config
+? not yet dead ring abilities
+n: Not Yet Dead Ring: not fallen yet dashes 4.5-5, rewinds health 2-2.4, cooldown 27-25 (floor 45 in config). Falling fist chance capped at 30, stun 0.3-0.4.
+n: Still falling gives damage avoidance 8-10 growing to 20, capped at 20, from relic lvl 5.
+n: It needs 266,880 XP, 20 relic levels. Chests 1 in 625 and 1 in 417.
+s: Not yet.
+k: Not today, {me}.
+=relic_q_q_illusion
+? illusion cape stats
+? what does illusion cape do
+? illusion cape config
+? illusion cape abilities
+n: Illusion Cape: illusion damage multiplier 0.15-0.25 growing to 0.6, cooldown 90-75 (floor 35), vulnerability 2-2.3 falling to 1.3.
+n: Immaterial dodge chance 10-20, capped at 30, unlocks at relic lvl 5. Fracture at lvl 10, false reflection at lvl 15.
+n: 35 relic levels, 266,070 XP, chests at 1 in 500.
+s: A cape with a twin.
+k: Look both ways, {me}.
+=relic_q_q_dead_light
+? dead light lantern stats
+? what does dead light lantern do
+? dead light lantern config
+? dead light lantern abilities
+n: Dead Light Lantern: sever, swap at relic lvl 5, creep and haunt at relic lvl 10. 30 relic levels and 267,750 XP.
+n: Haunt: clones 3 growing to 5, shared stats 0.28-0.34 growing to 0.48, lifespan 12-15, cooldown 150-130 (floor 100), reach 40-44.
+n: Swap cooldown 12-9, grace 0.5-1. Creep leaps 1-2 growing to 4.2, leap range 6-8.
+s: The lantern knows you.
+k: It follows you, {me}.
+=relic_q_q_damon
+? damons blessing stats
+? what does damons blessing do
+? damon's blessing config
+? damons blessing abilities
+n: Damon's Blessing: vampire lifesteal 5-8, +0.778 per level, capped at 14, radius 9.
+n: Satanic wrath unlocks at relic lvl 5: duration 6, cooldown 120 falling 10 per level to 20, bonus lifesteal capped at 45.
+n: 267,210 XP to max, 15 relic levels, chests at 1 in 500.
+s: Lifesteal is a love language.
+k: Do not overheal, {me}.
+=relic_q_q_sunpiercer
+? sunpiercer stats
+? what does sunpiercer do
+? sunpiercer config
+? sunpiercer abilities
+? how do i get sunpiercer
+n: Sunpiercer has one ability, slayer: 30 bonus physical damage per level, capped at 120, 20 relic levels.
+n: It needs 266,880 XP to max. It has no chest entries in the config.
+n: Slayer's cap is 120 and it already hits that in a few levels.
+s: Direct. I like it.
+k: A bright one, {me}.
+=relic_q_q_oblivion
+? oblivion scepter stats
+? what does oblivion scepter do
+? oblivion scepter config
+? oblivion scepter abilities
+n: Oblivion Scepter: arcane orb mana per shot 3-3.6 (cap 7.5), orb cooldown 2 falling to the 0.75 floor.
+n: Mana echo unlocks at relic lvl 5: return 15-16, chance 10-11. Sanity eclipse at lvl 10: cooldown 170-130, base damage 4-5 growing to 11.
+n: 1,334,400 XP to max, 20 relic levels, chests at 1 in 625.
+s: A wand with a conscience.
+k: Keep your mana up, {me}.
+=relic_q_q_magic_mirror
+? magic mirror stats
+? what does magic mirror do
+? magic mirror config
+? magic mirror abilities
+? how far does magic mirror teleport
+n: Magic Mirror: teleport distance rolls 500-1000, growing with level, cooldown 60-120, shrinking.
+n: It needs 89,000 XP to max, 10 relic levels, doubled from before. Chests 1 in 300.
+n: It has a single ability, teleport, available from relic lvl 0.
+s: A long hop.
+k: Safe travels, {me}.
+=relic_q_q_spore_sack
+? spore sack stats
+? what does spore sack do
+? spore sack abilities
+? spore sack config
+n: Spore Sack: spore, buffer at relic lvl 5, multiplying at lvl 10, explosion at lvl 15. 20 relic levels.
+n: 244,000 XP to max, doubled from before. Chests 1 in 300.
+n: Multiplying chance is capped at 0.5 in the config.
+s: Slow growth, big payoff.
+k: Plant it early, {me}.
+=relic_q_q_rage_glove
+? rage glove stats
+? what does rage glove do
+? rage glove abilities
+? rage glove config
+n: Rage Glove: rage, phlebotomy at relic lvl 5, spurt at relic lvl 10. 20 relic levels, 244,000 XP to max.
+n: Rage dealt damage is capped at 0.15 in the config. Spurt cooldown starts 20-15.
+n: Chest roll is 1 in 300, was 1 in 40.
+s: Angry and useful.
+k: Do not take it personally, {me}.
+=relic_q_q_arrow_quiver
+? arrow quiver stats
+? what does arrow quiver do
+? arrow quiver abilities
+? arrow quiver config
+n: Arrow Quiver: receptacle (slots), leap at relic lvl 5, agility at lvl 10, rain at lvl 15. 20 relic levels.
+n: 244,000 XP to max. Chest roll 1 in 300.
+n: Leap multiplier and agility modifier are both capped at 1.0 in the config.
+s: Many arrows, many levels.
+k: Aim, {me}.
+=relic_q_q_ice_skates
+? ice skates stats
+? what do ice skates do
+? roller skates vs ice skates
+? skates relic
+n: Ice Skates: skating duration 25-50 and speed 0.01-0.035, ram damage 0.05-0.25 unlocks at relic lvl 5.
+n: Roller Skates: skating duration 15-35 and speed 0.001-0.005. Both need 89,000 XP to max.
+n: Both chest rolls are 1 in 300.
+s: Skates win races.
+k: Slide on, {me}.
+=relic_q_q_holy_locket
+? holy locket stats
+? what does holy locket do
+? holy locket abilities
+n: Holy Locket: belief at the start, repentance at relic lvl 5, blessing at lvl 10. 15 relic levels.
+n: It needs 138,000 XP to max, double what it was. Chest roll 1 in 300.
+n: Belief amount 0.1-0.25, count 1-3, radius 3-6, capacity 8-12.
+s: A kind relic.
+k: Keep the faith, {me}.
+=relic_q_q_midnight
+? midnight robe stats
+? what does midnight robe do
+? midnight robe abilities
+n: Midnight Robe: vanish (light and speed), backstab at the start. Vanish speed is capped at 0.6, backstab damage at 1.25.
+n: 62,000 XP to max, 10 relic levels. Chests 1 in 300.
+n: Backstab distance starts 15-20, falling 0.5 per level.
+s: Sneaky and polite.
+k: Move quietly, {me}.
+=relic_q_q_vertebrax
+? vertebrax stats
+? what does vertebrax do
+? vertebrax abilities
+n: Vertebrax: inoculation, fortification at relic lvl 3, acquired immunity and cyberpsychosis at lvl 5.
+n: Fortification reduction rolls 12-20 and is capped at 50. 267,000 XP to max, 8 relic levels.
+n: Chests 1 in 500.
+s: A tough bone.
+k: Stay safe, {me}.
+=relic_q_q_cyberpsychosis
+? which relics have cyberpsychosis
+? what is cyberpsychosis relic
+? cyberpsychosis ability
+n: Cyberpsychosis shows on Biojoint, Bionic Eye, Thermoseismic Heart and Vertebrax, with duration 4-7 and chance 3-5.
+n: It unlocks at relic lvl 5 on Biojoint, Bionic Eye and Vertebrax, and at lvl 7 on Thermoseismic Heart.
+n: Duration grows +2 per level and chance +1, max 3 levels.
+s: I cannot explain that one.
+k: Gently, {me}.
+=relic_q_q_all_relic_mods
+? what relic mods are in the pack
+? which mods add relics
+? how many relics are in the pack
+? what are the three relic mods
+n: Three sets: Relics, Marrelics and More Relics. Base relics are 28 of them, Marrelics 25, More Relics 29.
+n: Marrelics has Apostle, Rapier and Grimoire. More Relics has King Crimson and Made in Heaven.
+n: Their configs live in config/relics, config/marrelics and config/morerelics.
+s: Many relics. One of you.
+k: Choose wisely, {me}.
+=relic_q_q_which_first
+? which relic should i start with
+? best starter relic
+? what relic should i get first
+? good early relic
+? first relic to level
+n: Start cheap: base relics at 62,000 XP to max. Leather Belt gives slots, Elytra Booster gives flight.
+n: Magic Mirror at 89,000 XP gives a 500-1000 teleport.
+n: Marrelics and More Relics cost 267,000, so level them later or when the boss-locked ones drop.
+s: Do not start with the million-XP one.
+k: Small wins first, {me}.
+=relic_q_q_relic_slots
+? how many relics can i wear
+? relic slot limit
+? can i wear two relics
+? how many relic slots
+n: I do not have numbers for slot limits in the relic configs, so I will not guess. Belt relics add charm slots as they level.
+n: Leather Belt slots 1-3, Hunter Belt 1-2, Drowned Belt 0-2, each +1 per level.
+n: Check the curios slots on your inventory screen for the exact slots available.
+s: I count only what is written.
+k: Look at the screen, {me}.
+=relic_q_q_xp_source
+? how do relics gain xp
+? what gives relics xp
+? how to level relics faster
+? does the relic level while equipped
+? relic xp source
+n: Relics gain experience from play while equipped. Config levelingData sets the XP step: base relics start at 800 and add 1200 or 1800 per level.
+n: Marrelics and More Relics start at 2400 and step 450 to 86,598, depending on the relic. The total to max is in the pack's change log.
+n: The pack changed XP totals: base relics doubled, others around 6x.
+s: Wear it, use it, forget the stopwatch.
+k: It learns from you, {me}.
+=relic_q_q_ability_unlock
+? when do relic abilities unlock
+? relic ability unlock levels
+? how do relic abilities unlock
+? why cant i use my relic ability
+n: Each ability has a required relic level in the config. Most base relics have the first ability at lvl 0 and later ones at 5, 10 or 15.
+n: Examples: Crimson Shield active guard at lvl 5, Dead Light Lantern creep and haunt at lvl 10, War Helmet immortal duel at lvl 15.
+n: A separate ability max level controls how far each ability can be upgraded.
+s: Patience again.
+k: Level it, {me}.
+=relic_q_q_restart
+? do relic config changes need restart
+? how do i edit relic stats
+? can i change relic stats
+? relic config edit
+n: Edit config/<mod>/relics/<relic>.yaml under abilitiesData.abilities.<ability>.stats.<stat>. The stat sheet says a full restart is needed.
+n: Max value uses maxInitialValue + upgradeModifier x ability max level, bounded by maxThresholdValue.
+n: I only report what the sheet says; ask the pack owner before changing anything.
+s: Careful with the numbers.
+k: Back up first, {me}.
+=relic_q_q_marrelics_blood
+? which relics use blood magic
+? blood relics
+? bloodmagic relics
+? relics that use lp
+n: Blood-flavoured Marrelics: Blood Rapier (damage per 10k LP), Blood Shield Ring (LP cost 400-300), Blood Grimoire, Apostle of Decay and Inexhaustible Chalice.
+n: Blood Shield Ring needs 1,335,000 XP and a 1 in 500 chest roll. Blood Rapier and Grimoire are boss-only.
+n: Blood Shield Ring's devour unlocks at relic lvl 5.
+s: Blood and numbers.
+k: Mind your LP, {me}.
+=relic_q_q_one_level
+? which relics have only one level
+? one level relics
+? which relics are single level
+? hard relics to level
+n: Single level, 267,000 XP: Converging Orb, Depleted Spool, Tyrant Mask, Whispering Amulet. Seth Blade is also one level at 267,000.
+n: They have no chest drops except Depleted Spool and Tyrant Mask at 1 in 500.
+n: Seth Blade gives 0.01 health and damage per kill.
+s: One big step instead of ten.
+k: Bring a book, {me}.

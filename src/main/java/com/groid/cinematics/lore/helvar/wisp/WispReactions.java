@@ -34,6 +34,7 @@ public final class WispReactions {
     public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         WispLore.dimension(p, e.getTo());
+        if (e.getTo() != Level.OVERWORLD && p.getRandom().nextInt(3) == 0) WispCare.later(p, "tip_prepare");
         String known = WispKnow.entering(p.serverLevel(), p.serverLevel().random);
         if (known != null) {
             Wisps.remark(p, 0.7, 120, known);

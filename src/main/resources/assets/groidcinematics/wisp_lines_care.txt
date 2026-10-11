@@ -148,102 +148,6 @@ n: {killer} got you for the {count} time. I'm only keeping score.
 n: {count} times {killer} has beaten you. At this point it's a rivalry.
 n: Again {killer}. That's {count}. Think about doing something different.
 
-=counter_creeper
-n: Creepers: hit once, then back up so the blast misses you. Or sprint-hit to knock them away.
-n: A creeper's fuse resets if you back away. Hit, retreat, repeat.
-n: Fight creepers in a doorway or from behind a block. Cats scare them off, too.
-n: Sprint at a creeper to knock it back, then step away before it blows.
-
-=counter_skeleton
-n: Skeletons: zigzag to dodge arrows, or hold a shield up. Close in fast, they're weak up close.
-n: Keep a block between you and a skeleton, then rush it. Their arrows are slower than they look.
-n: A shield blocks arrows well. Strafe side to side as you approach.
-n: Skeletons burn in daylight. Lead them out, or fight from behind cover.
-
-=counter_zombie
-n: Zombies are slow. Fight in a corridor so only one reaches you at a time.
-n: Hit and step back, and zombies barely touch you. Sprint-hits knock them away.
-n: A sword with sweeping edge helps with zombie crowds. Eat before the fight.
-n: Doors stop zombies from reaching you in some versions. Place a block, hit, retreat.
-
-=counter_spider
-n: Spiders climb walls, so fight them in a spot with a low ceiling. They're fragile, hit first.
-n: A spider's jump hurts. Back up and hit it as it lands.
-n: At day spiders ignore you unless provoked. Good to know.
-n: Fight spiders in a one-block-high tunnel so they can't climb over you.
-
-=counter_enderman
-n: Don't look an enderman in the eye. Wear a carved pumpkin, or stand under a two-block roof.
-n: Endermen hate water. Stand in it and they'll struggle.
-n: Fight them in a low space. They're tall and can't get at you.
-n: Look at their feet, not their face, and strike first with a good sword.
-
-=counter_fall
-n: Falls: aim for water, a hay bale, or a slime block. Looking down helps you land.
-n: Feather Falling boots absorb a lot. A bucket of water at the bottom saves lives.
-n: Don't sprint-jump near edges in the dark. Sneak at the edge.
-n: Place a block below you mid-fall to cut the drop, or splash water with a bucket.
-
-=counter_lava
-n: Lava: carry a water bucket and fire resistance potions. Look before you step.
-n: Pour water on lava to turn it to stone. Sneak near edges.
-n: Light up caves so you can see the glow. Never dig straight down.
-n: If you fall in, place water above to make a way out. Fire resistance fixes everything.
-
-=counter_fire
-n: Fire: step into water or place a bucket. Fire resistance makes you immune.
-n: Don't linger in burning grass. Dive into water to put yourself out.
-n: Keep a water bucket handy. Rolling around doesn't work.
-n: Netherrack burns forever. Watch your step on it.
-
-=counter_drown
-n: Drowning: watch the air bubbles. Come up before they hit zero, or use a door or boat.
-n: Place a door underwater to make an air pocket. Respiration helps a lot.
-n: Water breathing potions are cheap and brilliant. Keep one on you.
-n: Swim to the surface early. Air bubbles go fast when you panic.
-
-=counter_void
-n: The void: sneak at the edge, build with blocks you can bridge, and don't dig out under yourself.
-n: Always place blocks while bridging. Sneak to avoid falling off the edge.
-n: Keep ender pearls on you. They can save you mid-fall, sometimes.
-n: Don't fight over the end. Knockback is dangerous out there.
-
-=counter_explosion
-n: Explosions: shields reduce damage, and armor with Blast Protection helps a lot.
-n: Stand behind a wall of obsidian when TNT is nearby. Back off from the hiss.
-n: Knockback is the real danger. Keep your distance and use a shield.
-n: Blast Protection on your armor shrinks explosions. Worth it.
-
-=counter_starve
-n: Hunger: carry food, bread, cooked meat, anything. Eat before you hit low hunger.
-n: Keep a stack of cooked food in your hotbar. Eat when the bar dips.
-n: Farms near your base make hunger a non-issue. Plant wheat and carrots.
-n: Saturation matters. Cooked beef and golden carrots keep you going.
-
-=counter_magic
-n: Magic: milk cures most potion effects. Carry a bucket of it.
-n: Witches throw harming potions. Rush them, don't stand at range.
-n: Drink milk to clear bad effects. Keep health high before taking risks.
-n: Protection armor reduces magic damage a bit. Stay moving.
-
-=counter_boss
-n: Bosses: bring food, potions, a good shield, and fight with your back covered.
-n: Learn the pattern. Dodge the big hit, strike when it recovers.
-n: Fully enchanted gear and golden apples make a huge difference. Prepare first.
-n: Fight bosses with an escape plan. Retreat and heal if it gets bad.
-
-=counter_player
-n: Players: shields and a full set of armor. Keep your distance and don't rush.
-n: Hit and move. Strafe so they can't land a clean strike.
-n: Carry a shield and some golden apples. Don't fight a stronger opponent head-on.
-n: A good bow and a block trick help. Fight smart, not angry.
-
-=counter_other
-n: When in doubt: eat well, wear armor, and keep a shield up. It solves most things.
-n: Keep your health high and your pockets stocked. Simple but it works.
-n: Look around before moving. Most deaths are a surprise you could have seen.
-n: Carry food, a weapon, and a water bucket. Covers most disasters.
-
 =tilt_2
 n: Twice in a row. A tiny hiccup. Shake it off.
 n: Two deaths. Happens to the best of us. Even me, if I could die.
@@ -334,12 +238,6 @@ n: Fight's over.
 n: All clear.
 n: Safe, for the moment.
 n: Well, that's done.
-
-=armor_repair
-n: An anvil and some spare material will fix that up.
-n: Mending would repair it as you pick up XP. Worth looking into.
-n: Combine two damaged pieces at an anvil to fix them both.
-n: Grab a few levels of XP and use an anvil. It's cheap enough.
 
 =rec_boss_first
 n: First {boss} kill, and in {secs} seconds. I'm very impressed.

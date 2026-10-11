@@ -127,6 +127,9 @@ public final class WispCare {
         CompoundTag a = new CompoundTag();
         a.putString("K", klass);
         a.putString("Tip", tip);
+        var killer = src.getEntity();
+        var kid = killer == null ? null : ForgeRegistries.ENTITY_TYPES.getKey(killer.getType());
+        a.putString("Mob", kid == null || klass.equals("player") ? "" : kid.toString());
         a.putString("Who", killerName(src, klass));
         a.putInt("N", times);
         a.putString("Hp", String.valueOf(Math.max(1, Math.round(HP.getOrDefault(p.getUUID(), 6F) / 2F))));
@@ -234,7 +237,8 @@ public final class WispCare {
         String lost = dropped == null ? null : lost(dropped);
         if (lost != null) out.add(WispLines.say(p, "autopsy_lost", "lost", lost, "where", where.isEmpty() ? "close by" : where));
         else if (dropped != null) out.add(WispLines.say(p, "autopsy_lost_none"));
-        if (r.nextInt(100) < (a.getInt("N") >= 2 ? 85 : 55)) out.add(WispLines.say(p, "counter_" + a.getString("Tip")));
+        String mobTip = a.getString("Mob").isEmpty() ? null : WispKnow.tipFor(a.getString("Mob"), WispLines.temper(p), r);           // what it knows of that very mob, from the pack's own data
+        if (r.nextInt(100) < (a.getInt("N") >= 2 ? 90 : 65)) out.add(mobTip != null && r.nextInt(100) < 70 ? mobTip : WispLines.say(p, "counter_" + a.getString("Tip")));
         int streak = a.getInt("Streak");
         if (streak >= 2) out.add(WispLines.say(p, "tilt_" + Math.min(streak, 5), "count", String.valueOf(streak), "killer", plain(who)));
         if (a.getBoolean("BestLife")) out.add(WispLines.say(p, "rec_life", "minutes", String.valueOf(a.getLong("LifeMin"))));
@@ -283,7 +287,7 @@ public final class WispCare {
             if (line == null) return;
             ItemStack spare = spareFor(p, slot, s);
             if (spare != null && level.random.nextInt(2) == 0) line += " " + WispLines.say(p, "armor_spare", "item", name, "spare", WispText.equip(spare.getHoverName().getString()));
-            else if (level2 == 25 && level.random.nextInt(3) == 0) line += " " + WispLines.say(p, "armor_repair");
+            else if (level2 == 25 && level.random.nextInt(3) == 0) line += " " + WispLines.say(p, "armor_repair_pack");
             WARNED.put(key, level2);
             if (fight) {
                 HELD_OVER.put(p.getUUID(), WispLines.say(p, "armor_after") + " " + line);
@@ -375,6 +379,12 @@ public final class WispCare {
         Wisp w = p.level() instanceof ServerLevel l ? Wisps.existing(l, p) : null;
         if (w != null && !w.leaving()) w.tell(line, false);
         else Wisps.remarkAs(WispBrain.QUIPS, p, 1.0, 20, line);
+    }
+
+    /** A tip from section {@code id}, said after whatever it is saying now. */
+    static void later(ServerPlayer p, String id) {
+        String line = WispLines.say(p, id);
+        if (line != null) afterwards(p, line);
     }
 
     /** A run of kills: a new best is worth a word (at eight or more). */
