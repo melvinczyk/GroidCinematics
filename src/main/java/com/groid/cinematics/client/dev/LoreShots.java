@@ -185,11 +185,18 @@ final class LoreShots {
             AutoShot.wait(90);
             shot("wispcompanion_" + t[1] + ".png", null, 0);
         }
-        // a delivery: flown off, brought back, handed over with who it is from
+        // a delivery: floats before the giver with the gift, vanishes, blinks in before the receiver, is thanked, comes home
         clearChat();
         cmd("clear @s", "item replace entity @s weapon.mainhand with minecraft:diamond 3", "groidlore wispgivetest");
-        AutoShot.wait(60);
+        AutoShot.wait(25);
+        shot("wispcompanion_14b_give_send.png", null, 0);
+        AutoShot.wait(70);
         shot("wispcompanion_14b_give.png", null, 0);
+        say("thanks wisp");
+        AutoShot.wait(40);
+        shot("wispcompanion_14b_give_thanks.png", null, 0);
+        AutoShot.wait(120);
+        shot("wispcompanion_14b_give_home.png", null, 0);
         cmd("clear @s minecraft:diamond 0");
         AutoShot.wait(10);
         // an offence it sees, then pushed until it is done with them

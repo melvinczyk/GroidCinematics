@@ -39,9 +39,11 @@ public final class Wisp extends PathfinderMob {
     public static final int POP = 18, RISE = 24;
     /** Ticks of the farewell. */
     public static final int LEAVE = 8;
+    private static final int APPEAR_T = 12;
     /** A rushed wisp (it came to help, or was called back) gathers and may speak far sooner. */
     private static final int POP_FAST = 4, RISE_FAST = 8;
     private static final EntityDataAccessor<Integer> LEAVING = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> APPEAR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SAY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SAY_N = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> INSIDE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
@@ -128,6 +130,7 @@ public final class Wisp extends PathfinderMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(LEAVING, 0);
+        entityData.define(APPEAR, 0);
         entityData.define(SAY, "");
         entityData.define(SAY_N, 0);
         entityData.define(LISTEN, false);
@@ -459,6 +462,11 @@ public final class Wisp extends PathfinderMob {
         float up = f < 0 ? t * t * (3 - 2 * t) : t < 1F ? 1F + (f > 0 ? 4.2F : 2.7F) * (float) Math.pow(t - 1F, 3) + (f > 0 ? 3.0F : 1.7F) * (float) Math.pow(t - 1F, 2) : 1F;
         if (tickCount + partial < pop()) up = 0F;
         float away = leaving() ? Math.max(0F, (entityData.get(LEAVING) - partial) / LEAVE) : 1F;
+        int ap = entityData.get(APPEAR);
+        if (ap > 0) {                                                                       // blinking in (a delivery): it swells from a spark, overshoots, settles
+            float a = Math.max(0F, Math.min(1F, (APPEAR_T - ap + partial) / APPEAR_T));
+            away *= 1F + 2.2F * (float) Math.pow(a - 1F, 3) + 1.2F * (float) Math.pow(a - 1F, 2);
+        }
         return Math.max(0F, up * away * (fadeO + (fade - fadeO) * partial));
     }
 
@@ -526,10 +534,16 @@ public final class Wisp extends PathfinderMob {
             listenUntil = 0;
             entityData.set(LISTEN, false);
         }
+        if (entityData.get(APPEAR) > 0) entityData.set(APPEAR, entityData.get(APPEAR) - 1);
         if (leaving()) {
             int left = entityData.get(LEAVING) - 1;
             entityData.set(LEAVING, left);
-            if (left <= 0) discard();
+            if (left <= 0) {
+                if (dHop) {
+                    dHop = false;
+                    hop(sl, p);
+                } else discard();
+            }
             return;
         }
         if (p == null) return;
@@ -1110,62 +1124,194 @@ public final class Wisp extends PathfinderMob {
     }
 
     // ------------------------------------------------------------------ a gift from its player to another
+    // 0: floats before the giver with the gift over its head and says what it is doing; 1: vanishes; 2: blinks in before the receiver, hands it over, says
+    // who it is from and waits a moment to be thanked; 3: vanishes; 4 (hop): blinks in beside the giver again and reports.
 
     private UUID dTo;
     private String dFrom = "", dWhat = "";
-    private static final double DELIVER_SPEED = 0.55;
+    private ItemStack dIcon = ItemStack.EMPTY;
+    private int dStage, dWait;
+    private boolean dHop, dReplied, dByeSaid, dThanked, dFull;
 
     /** Carries {@code items} (already taken from its player) to {@code to} and hands them over, saying who they are from ({@link WispGive}). */
     public void deliver(Player to, java.util.List<ItemStack> items, String fromName, String what) {
         haul.clear();
         haul.addAll(items);
+        dIcon = ItemStack.EMPTY;
+        for (ItemStack st : items) if (!st.isEmpty()) {
+            dIcon = st.copy();
+            dIcon.setCount(1);
+            break;
+        }
         dTo = to.getUUID();
         dFrom = fromName;
         dWhat = what;
+        dStage = 0;
+        dWait = 0;
+        dHop = dReplied = dByeSaid = dThanked = dFull = false;
         task = Task.DELIVER;
         taskTicks = 0;
         stay(20 * 120);
     }
 
-    /** One tick of a delivery: fly to them (fast, as the crow flies), hand it over, come home. False when it is over. */
+    /** In front of {@code x}, a little below their eyes, where they will see it. */
+    private static Vec3 before(Player x) {
+        return x.getEyePosition().add(Vec3.directionFromRotation(0, x.getYRot()).scale(1.7)).add(0, -0.15, 0);
+    }
+
+    private void vanish(ServerLevel sl) {
+        lines.clear();
+        say = 0;
+        gap = 0;
+        entityData.set(SAY, "");
+        entityData.set(LEAVING, LEAVE);
+        dHop = true;
+        sl.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.2, getZ(), 14, 0.25, 0.25, 0.25, 0.06);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.NEUTRAL, 0.8F, 1.7F);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.6F, 1.9F);
+    }
+
+    private void blinkIn(ServerLevel sl, boolean warm) {
+        entityData.set(APPEAR, APPEAR_T);
+        sl.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.2, getZ(), 18, 0.3, 0.3, 0.3, 0.05);
+        if (warm) sl.sendParticles(ParticleTypes.HEART, getX(), getY() + 0.6, getZ(), 4, 0.3, 0.2, 0.3, 0.02);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.9F, warm ? 1.5F : 1.1F);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, warm ? 1.9F : 1.2F);
+    }
+
+    /** The vanish is over: it is at the receiver's side (and hands it over), or back at the giver's. */
+    private void hop(ServerLevel sl, Player p) {
+        Player to = dTo == null ? null : sl.getPlayerByUUID(dTo);
+        if (dStage == 1) {
+            if (to == null || !to.isAlive() || to.level() != level()) {              // they left while it was on its way: the gift goes back to the giver
+                if (p != null) giveBack(p);
+                else discard();
+                dStage = 3;
+                dHop = true;
+                entityData.set(LEAVING, 1);
+                return;
+            }
+            setPos(before(to));
+            faceOwner(to);
+            for (ItemStack st : haul) {
+                if (st.isEmpty()) continue;
+                if (!to.getInventory().add(st) && !st.isEmpty()) {
+                    dFull = true;
+                    ItemEntity e = new ItemEntity(level(), to.getX(), to.getY() + 0.6, to.getZ(), st);
+                    e.setPickUpDelay(0);
+                    level().addFreshEntity(e);
+                }
+            }
+            haul.clear();
+            show(dIcon, 40);
+            boolean warm = to instanceof net.minecraft.server.level.ServerPlayer t && WispLines.temper(t) > 0;
+            blinkIn(sl, warm);
+            emote(warm ? TWIRL : HOP);
+            String line = to instanceof net.minecraft.server.level.ServerPlayer t ? WispLines.say(t, "give_arrive", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat) : null;
+            if (line == null) line = dFrom + " is giving you " + dWhat + "!";
+            speak(line);
+            to.displayClientMessage(net.minecraft.network.chat.Component.literal(dFrom + "'s Wisp: " + line).withStyle(net.minecraft.ChatFormatting.AQUA), false);
+            dStage = 2;
+            dWait = 0;
+            return;
+        }
+        if (p == null || !p.isAlive() || p.level() != level()) {
+            discard();
+            return;
+        }
+        setPos(Wisp.spot(p, 0));
+        faceOwner(p);
+        showUntil = 0;
+        blinkIn(sl, true);
+        task = Task.NONE;
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+            String done = WispLines.say(sp, dFull ? "give_full" : dThanked ? "give_thanked" : "give_done", "to", dTo == null || to == null ? "them" : to.getGameProfile().getName(), "item", dWhat);
+            if (done != null) tell(done, true);
+        }
+    }
+
+    /** Is it standing before {@code who}, waiting to be thanked for a gift? */
+    boolean awaitsThanks(Player who) {
+        return task == Task.DELIVER && dStage == 2 && who.getUUID().equals(dTo);
+    }
+
+    /** The receiver says something to it before it leaves: thanks, a hello, a snub, or just words. False if that was not for it. */
+    boolean replyTo(net.minecraft.server.level.ServerPlayer who, String msg) {
+        if (!awaitsThanks(who)) return false;
+        WispTalk.Intent in = WispTalk.parse(msg).intent();
+        String id = switch (in) {
+            case THANKS -> "give_welcome";
+            case INSULT -> "give_rude";
+            case HELLO -> "give_hi";
+            case LAUGH, ACK, YES, HOWRU, GOODBYE, SORRY -> "give_chat";
+            default -> WispTalk.addressed(msg) ? "give_chat" : null;
+        };
+        if (id == null) return false;
+        String line = WispLines.say(who, id, "from", dFrom, "to", who.getGameProfile().getName(), "item", dWhat);
+        if (line == null) return false;
+        if (in == WispTalk.Intent.THANKS) {
+            dThanked = true;
+            WispFeelings.kindness(who, 1, who.serverLevel().getGameTime());
+            emote(WIGGLE);
+        } else emote(in == WispTalk.Intent.INSULT ? DROOP : NOD);
+        dReplied = true;
+        dWait = 0;
+        tell(line, true);
+        return true;
+    }
+
+    /** One tick of a delivery; false when it is over. */
     private boolean deliverStep(ServerLevel sl, Player p) {
         Player to = sl.getPlayerByUUID(dTo);
-        if (to == null || !to.isAlive() || to.level() != level() || taskTicks > 20 * 90) {         // gone, dead, elsewhere, or out of reach: it brings the gift back
+        if (taskTicks > 20 * 90) {                                                          // stuck: whatever it still holds goes back to the giver
             giveBack(p);
             task = Task.NONE;
-            if (p instanceof net.minecraft.server.level.ServerPlayer sp) tell(WispLines.say(sp, "give_far", "to", to == null ? "them" : to.getGameProfile().getName(), "item", dWhat), true);
             return false;
         }
-        double dist = position().distanceTo(to.position());
-        if (dist > 96 && taskTicks % 20 == 0) {                                                  // a long way: it slips through the air faster than it flies
-            Vec3 toward = to.position().subtract(position()).normalize().scale(dist - 48);
-            setPos(getX() + toward.x, Math.max(to.getY() + 2, getY() + toward.y), getZ() + toward.z);
-        }
-        if (!flyTo(to.position().add(0, 1.4, 0), 1.6, DELIVER_SPEED)) return true;
-        faceOwner(to);
-        String line = p instanceof net.minecraft.server.level.ServerPlayer sp ? WispLines.say(sp, "give_arrive", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat) : null;
-        if (line == null) line = dFrom + " is giving you " + dWhat + "!";
-        speak(line);
-        to.displayClientMessage(net.minecraft.network.chat.Component.literal(dFrom + "'s Wisp: " + line).withStyle(net.minecraft.ChatFormatting.AQUA), false);
-        boolean full = false;
-        for (ItemStack st : haul) {
-            if (st.isEmpty()) continue;
-            if (!to.getInventory().add(st) && !st.isEmpty()) {
-                full = true;
-                ItemEntity e = new ItemEntity(level(), to.getX(), to.getY() + 0.6, to.getZ(), st);
-                e.setPickUpDelay(0);
-                level().addFreshEntity(e);
+        if (dStage == 0) {
+            if (to == null || !to.isAlive() || to.level() != level()) {                      // gone, dead or elsewhere before it set out
+                giveBack(p);
+                task = Task.NONE;
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp) tell(WispLines.say(sp, "give_far", "to", to == null ? "them" : to.getGameProfile().getName(), "item", dWhat), true);
+                return false;
             }
+            flyTo(before(p), 0.1, 0.35);
+            faceOwner(p);
+            if (taskTicks % 20 == 0) show(dIcon, 30);
+            if (taskTicks >= 30 && say <= 0 && lines.isEmpty() && gap <= 0 || taskTicks > 20 * 12) {
+                dStage = 1;
+                vanish(sl);
+            }
+            return true;
         }
-        haul.clear();
-        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.9F, 1.3F);
-        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, to.getX(), to.getY() + 1.2, to.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
-        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
-            String done = WispLines.say(sp, full ? "give_full" : "give_done", "to", to.getGameProfile().getName(), "item", dWhat);
-            if (done != null) sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Wisp: " + done).withStyle(net.minecraft.ChatFormatting.AQUA), true);
+        if (dStage != 2) return true;
+        if (to == null || !to.isAlive() || to.level() != level()) {                          // they are gone: it goes home
+            dStage = 3;
+            vanish(sl);
+            return true;
         }
-        task = Task.NONE;
-        return false;
+        flyTo(before(to), 0.1, 0.3);
+        faceOwner(to);
+        if (taskTicks % 20 == 0) show(dIcon, 30);
+        if (say > 0 || !lines.isEmpty() || gap > 0) {
+            dWait = 0;
+            return true;
+        }
+        dWait++;
+        if (dWait >= (dReplied || dByeSaid ? 28 : 20 * 6)) {
+            if (!dReplied && !dByeSaid && to instanceof net.minecraft.server.level.ServerPlayer t) {      // nobody said anything: a parting word
+                dByeSaid = true;
+                dWait = 0;
+                String bye = WispLines.say(t, "give_bye", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat);
+                if (bye != null) {
+                    tell(bye, true);
+                    return true;
+                }
+            }
+            dStage = 3;
+            vanish(sl);
+        }
+        return true;
     }
 
     /** One tick of the stash trip; false when it is over. */

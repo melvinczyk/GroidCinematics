@@ -66,35 +66,117 @@ k: I can't spot your chest, {me}. Stand by it and look at it for me?
 k: Point me at one of yours, {me}. I'm ready. I'm so ready.
 k: No chest here, {me}. Lead the way and I'll follow.
 
-# {item} = what it carries, {to} = the recipient's name
+# Said to the giver as it floats before them with the gift over its head. {item} = what it carries, {to} = the recipient's name
 =give_start
-n: Got it. Taking {item} to {to}. Back soon.
-n: {item} for {to}. I'll carry it carefully. I don't have hands, so very carefully.
-n: Off I go. {item}, special delivery, to {to}.
-n: {item} for {to}. I can do this. Bing.
-n: Right. {item} goes to {to}. Don't wander off while I'm gone.
-s: Fine. I'll fly {item} over to {to}. Courier wisp, at your service. Apparently.
-s: Taking {item} to {to}. You could have walked, you know.
-s: Delivering {item}. To {to}. Because legs are hard.
-k: On it, {me}! {item} for {to}. I'll be quick.
-k: That's kind of you, {me}. I'll take {item} to {to} right now.
-k: Sharing! I love it. {item} to {to}, coming up.
-k: Leave it to me, {me}. {item} is in good glow, and {to} is in for a treat.
+n: Okay! Taking {item} to {to}. Hold that thought.
+n: Okay, taking {item} to {to}. Watch me disappear. It's my best trick.
+n: {item} for {to}. Got it. Going, going...
+n: Okay, off to {to} with {item}. Don't go anywhere.
+n: Taking {item} to {to}. I'm basically a postal service with better lighting.
+n: {item} to {to}, coming right up. Blink and I'm gone.
+n: Okay, {item} is mine for a moment. Delivering to {to}. Bing.
+s: Fine. Taking {item} to {to}. You could have walked, you know.
+s: Okay, okay. {item} to {to}. Couriers get tips, for the record.
+s: Taking {item} to {to}. Because walking is apparently beneath you.
+s: {item} for {to}. Sure. Why not. I'm not busy. I'm a light.
+k: Okay, {me}! Taking {item} to {to}. Back before you miss me!
+k: Ooh, a present! Taking {item} to {to}. That's so kind of you, {me}.
+k: {item} for {to}? Lovely. Off I go, {me}. Don't miss me too much.
+k: Taking {item} to {to} right now, {me}! Watch this!
 
-# Said to the recipient. {from} = the giver, {item} = the gift, {to} = the recipient
+# Said to the recipient as it blinks in before them with the gift over its head. {from} = the giver, {item} = the gift, {to} = the recipient
 =give_arrive
-n: Delivery! {from} is giving you {item}. Bing.
-n: Hello, {to}. {from} is giving you {item}. I'm just the glowing middleman.
-n: Special delivery for {to}. {from} is giving you {item}. Sign here. Joking. You can't.
-n: Knock knock. It's me. {from} is giving you {item}.
-n: Hi! {from} is giving you {item}. No refunds. I don't know how refunds work.
-s: {from} is giving you {item}. I had to fly all this way. Enjoy it.
-s: Here. {from} is giving you {item}. Don't ask me to carry anything back.
-s: Courier service. {from} is giving you {item}. No tips. I have no pockets.
-k: Hi, {to}! {from} is giving you {item}. They're thoughtful like that.
-k: Present! {from} is giving you {item}. I carried it all the way myself.
-k: {from} is giving you {item}, {to}. Isn't that sweet? I think it's sweet.
-k: Surprise! {from} is giving you {item}. Use it well. Bing.
+n: Pop! {from} sent you {item}. Special delivery, {to}.
+n: Hello, {to}! {from} wanted you to have {item}. I just carry things.
+n: Delivery for {to}! {item}, courtesy of {from}. No signature needed.
+n: Surprise! {from} is giving you {item}. I blinked all the way here.
+n: Knock knock. It's me, the glowing one. {from} sent you {item}.
+n: {to}! Hi! {item}, from {from}. Hot off my glow.
+n: Express light-mail! {from} gave you {item}. You're welcome in advance.
+n: Special delivery from {from}: {item}. I do hope it's not a trap. It isn't. Probably.
+s: Ugh. Fine. {from} sent you {item}. Take it before my arms give out. I have no arms.
+s: Here. {from} is giving you {item}. I flew all this way. Be grateful.
+s: Delivery. {item}, from {from}. Don't say I never do anything for you.
+s: {from} gave you {item}. I'm the messenger, so please don't glare.
+s: {item}. From {from}. Take it already, I haven't got all day.
+k: Oh! {to}! It's you! {from} sent you {item}! I'm so happy to bring it!
+k: Hi hi hi, {to}! {from} is giving you {item}, and I got to deliver it!
+k: Surprise for my favourite, {to}! {item}, from {from}. Isn't that sweet?
+k: {to}! {from} thought of you, and so did I. Here is {item}!
+k: For you, {to}: {item}, from {from}. I flew extra fast. You're worth it.
+
+# The receiver says thanks while it waits. {from} = the giver, {item} = the gift, {to} = the recipient
+=give_welcome
+n: You're welcome! I'll tell {from}. I'm very professional.
+n: Anytime! Passing along your thanks. Free of charge.
+n: Aw, don't thank me, thank {from}. But I'll take the glow of it.
+n: Glad to help. Enjoy the {item}!
+s: Oh, so you do have manners. Noted. You're welcome.
+s: Thanks accepted. I'll pass it on to {from}. Maybe.
+s: Mm. You're welcome. Barely any glitter lost on the way.
+k: Aww, you're so welcome, {to}! That made my whole glow brighter!
+k: Anything for you, {to}! I'll tell {from} you said so!
+k: You're so sweet, {to}! Enjoy it, you deserve it!
+k: Eee! You're welcome! I'll carry your thanks back, and a hug for {from}!
+
+# The receiver snaps at it while it waits.
+=give_rude
+n: Wow. I carry a gift all this way and that's what I get. Fine.
+n: Rude. I'm leaving. The gift stays, the attitude can go.
+n: Okay! Noted! I'll be somewhere glowing sadly.
+s: Same to you. Enjoy your present.
+s: Charming. Glad I came all this way for that.
+s: I'll take that as a no-thank-you. Bye.
+k: Ouch... that hurt a little, {to}. I'll go now.
+k: Oh. Okay. I was only trying to help. Bye, {to}.
+k: That wasn't very nice, {to}. I still hope you like the {item}.
+
+# The receiver says hello while it waits.
+=give_hi
+n: Hi, {to}! Yes, it's me. And {item}!
+n: Hello! Can't stay and chat, I'm on the clock. Enjoy!
+n: Hey! Nice to meet you. Enjoy {item}.
+s: Hello. Now I'm leaving.
+s: Hi. Yes. Present. Bye.
+k: Hi, {to}! I wish I could stay. Enjoy, okay?
+k: Hello, lovely {to}! I'll see you again, I hope!
+k: Hi hi! Isn't {item} nice? Have a wonderful day, {to}!
+
+# The receiver says something else (a laugh, a how-are-you, a goodbye) while it waits.
+=give_chat
+n: Ha! Right. Anyway, enjoy {item}, {to}.
+n: Noted. I'll be off now. Enjoy the loot.
+n: Good talk. Gotta glow, bye!
+s: Sure. Whatever. I'm leaving.
+s: If you say so. Bye.
+s: Mm-hm. Keep the {item}. I'm done here.
+k: Aww, you're fun, {to}! I'll be back, I promise.
+k: I'd stay and talk longer, {to}, honest. Enjoy!
+k: You're the best, {to}! Bye for now!
+
+# It leaves the receiver without a word from them.
+=give_bye
+n: Well, enjoy! I'm off.
+n: That's me done. Take care of it!
+n: Bye, {to}! Delivery complete.
+n: Poof! There I go.
+s: Right. Bye.
+s: Done. I'm off before you ask for more.
+s: Don't thank me or anything. Bye.
+k: Bye, {to}! I hope you love it!
+k: Bye bye! Take care of it, {to}, and of yourself!
+k: See you soon, {to}! Smile for me!
+
+# It reports to the giver after the receiver thanked it. {to} = the recipient
+=give_thanked
+n: Delivered! {to} said thanks. They're happy.
+n: {to} says thank you! I was very good.
+n: Done, and {to} was polite about it. A good sign.
+s: Delivered. {to} says thanks. Pass it along: I'm still owed a tip.
+s: {to} said thanks. So that's one of you with manners.
+k: Delivered, {me}! And {to} said thank you! You made their day!
+k: {to} loved it, {me}! They said thanks! I'm so proud of us!
+k: Back! {to} said thanks, {me}. Your kindness is contagious!
 
 # {to} = the recipient
 =give_done

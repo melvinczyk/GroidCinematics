@@ -1,0 +1,26 @@
+# Held-out set 5 (0.50.0): handing things to other players. Written apart from wisp_brain_examples.txt and the generator; never copy into them.
+# INTENT<TAB>sentence. Used with: WispSense <brain dir> tools/wisp_heldout5.txt
+GIVE_TO	wisp give bobby my iron pickaxe
+GIVE_TO	can you give theo 3 stacks of dirt
+GIVE_TO	send priya the enchanted book
+GIVE_TO	please take these arrows to marcus
+GIVE_TO	hey wisp pass leo a loaf of bread
+GIVE_TO	gve harley some torches
+GIVE_TO	sned quinn my map wisp
+GIVE_TO	bring my netherite sword over to oscar
+GIVE_TO	i want finn to have these diamonds
+GIVE_TO	deliver this to rosa
+GIVE_TO	hand over my shield to wyatt please
+GIVE_TO	toss grace some golden carrots
+GIVE_TO	go give lucas what im holding
+GIVE_TO	can u send ivy 20 cobble
+GIVE_TO	wisp take my stack of glass to hugo
+GIVE_TO	share my emeralds with nora
+GIVE_TO	drop this off with eli
+GIVE_TO	pass this to cleo for me
+GIVE_TO	carry five ender pearls over to max
+GIVE_TO	give bobbby my bow
+GIVE_TO	could you fly this over to ada
+GIVE_TO	send some food to jude
+GIVE_TO	lend sofia my pickaxe
+GIVE_TO	wisp i need you to take this to dean
