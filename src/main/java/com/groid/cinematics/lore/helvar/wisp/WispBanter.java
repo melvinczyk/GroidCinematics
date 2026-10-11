@@ -2,6 +2,8 @@ package com.groid.cinematics.lore.helvar.wisp;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,8 +78,25 @@ public final class WispBanter {
             }
     }
 
+    /** Things true of these two right now, as an exchange: their colours, a friend who is hurt, what the other wears, a boss one of them just brought down. Null if nothing stands out. */
+    private static String[] dynamic(ServerLevel level, ServerPlayer pa, Wisp a, ServerPlayer pb, Wisp b) {
+        List<String[]> out = new ArrayList<>();
+        if (a.color() == b.color()) out.add(new String[]{"We match. Did we plan this?", "Great minds. Or great lights.", "Mine's the better " + a.color().lower() + ", though.", "Of course it is."});
+        else out.add(new String[]{"Nice " + b.color().lower() + ".", "Thanks. Your " + a.color().lower() + " is... a choice.", "It was {me}'s idea.", "Mine picked mine, actually. {you} just agreed."});
+        if (pb.getHealth() < pb.getMaxHealth() * 0.5F) out.add(new String[]{"{you} looks hurt.", "{me} noticed. I'll float closer.", "Tell {you} to eat something.", "Tell them yourself. You glow, you're good at it."});
+        if (pa.getHealth() < pa.getMaxHealth() * 0.5F) out.add(new String[]{"{me} is hurt, you know.", "I saw. I'm keeping count of the hearts.", "Keep them above three, please.", "I'll tell them. Politely. In bubble form."});
+        ItemStack chest = pb.getItemBySlot(EquipmentSlot.CHEST);
+        if (!chest.isEmpty()) out.add(new String[]{"Is that " + chest.getHoverName().getString() + " on {you}?", "Yes. {you} won't shut up about it.", "Fancy. {me} wears whatever's on the floor.", "Ouch. But true."});
+        String boss = WispFights.lastBoss(pb.getUUID(), level.getGameTime());
+        if (boss != null) out.add(new String[]{"I heard {you} brought down " + boss + ".", "Everyone heard. I glowed for an hour.", "Mine just stood there, glowing.", "That's the job. Supportively."});
+        String bossA = WispFights.lastBoss(pa.getUUID(), level.getGameTime());
+        if (bossA != null) out.add(new String[]{"{me} just beat " + bossA + ".", "Did they? Alone?", "With me glowing nearby. So, yes.", "I'll allow it."});
+        return out.isEmpty() ? null : out.get(level.random.nextInt(out.size()));
+    }
+
     private static void start(ServerLevel level, ServerPlayer pa, Wisp a, ServerPlayer pb, Wisp b) {
-        String[] script = SCRIPTS[level.random.nextInt(SCRIPTS.length)];
+        String[] dyn = pa == pb ? null : level.random.nextInt(3) < 2 ? dynamic(level, pa, a, pb, b) : null;
+        String[] script = dyn != null ? dyn : SCRIPTS[level.random.nextInt(SCRIPTS.length)];
         long t = level.getGameTime() + 10;
         for (int i = 0; i < script.length; i++) {
             boolean first = i % 2 == 0;
@@ -90,6 +109,10 @@ public final class WispBanter {
         int hold = (int) (t - level.getGameTime()) + 60;
         a.stay(hold);
         b.stay(hold);
+        if (pa != pb) {                                                              // two different players: the wisps float together to talk
+            a.meet(b, hold);
+            b.meet(a, hold);
+        }
     }
 
     /** Test ({@code /groidlore wispbanter}): a second wisp of the same player's, and the two talk. */

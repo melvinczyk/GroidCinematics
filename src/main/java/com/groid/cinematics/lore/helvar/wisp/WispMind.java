@@ -213,6 +213,9 @@ public final class WispMind {
             parse = parse.intent() == Intent.YES ? new Parse(m.guess, "", 3, null) : new Parse(Intent.ACK, "", 1.5, null);
             m.guess = null;
         }
+        Intent sin = parse.intent();
+        if ((sin == Intent.UNKNOWN || sin == Intent.CHAT || sin == Intent.STATS || sin == Intent.WHATISTHAT || sin == Intent.HOWRU || sin == Intent.WHO || sin == Intent.ACK || sin == Intent.HELP || sin == Intent.LORE || sin == Intent.STATUS
+                || sin == Intent.MORE || sin == Intent.TALLY || sin == Intent.HEAT || sin == Intent.MOBCHECK || sin == Intent.THREATS || sin == Intent.GIFT || sin == Intent.FETCH) && !toks.isEmpty() && WispStats.asks(toks)) parse = new Parse(Intent.STAT, "", 2.8, null);
         Intent pin = parse.intent();
         if ((pin == Intent.UNKNOWN || pin == Intent.CHAT || pin == Intent.WHEREAMI || pin == Intent.HOWRU || pin == Intent.WHO || pin == Intent.WHATISTHAT || pin == Intent.STATUS) && !toks.isEmpty() && WispPlayers.named(p, toks) != null) {
             boolean ask = false;                                              // "where is nate", "what is nate doing", "is nate close": a question about them, not a mention
@@ -301,7 +304,7 @@ public final class WispMind {
         Intent in = parse.intent();
         if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
         boolean you = text.contains("?");
-        for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur");
+        for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am");
         return you && toks.size() <= 12 || toks.size() <= 4;
     }
 
@@ -381,6 +384,19 @@ public final class WispMind {
             if (qa != null) return L(fill(qa, level, p));
         }
         switch (parse.intent()) {
+            case FIND:
+                return WispFind.where(level, p, w, WispTalk.tokens(text));
+            case CHESTLOOK:
+                return WispFind.look(level, p, w);
+            case COLOR:
+                return color(level, p, w, text);
+            case STAT: {
+                List<String> toks = WispTalk.tokens(text);
+                var s = WispStats.resolve(toks);
+                return s == null ? WispStats.summary(p) : WispStats.report(p, s, toks);
+            }
+            case WEAR:
+                return WispStats.gear(p, WispTalk.tokens(text));
             case COOLDOWN:
                 return cooldowns(level, p, text);
             case SETTINGS:
@@ -548,6 +564,36 @@ public final class WispMind {
         long mins = explicitMinutes(text);
         WispBrain.pause(p, what, mins < 0 ? Long.MAX_VALUE / 4 : level.getGameTime() + mins * 20 * 60);
         return L(any(r, TOGGLE_OFF.get(what)) + (mins < 0 ? "" : " (For " + mins + " minute" + (mins == 1 ? "" : "s") + ".)"));
+    }
+
+    /** "Wisp, turn red" / "I like you green": it takes the colour, if it likes them enough. */
+    private static List<String> color(ServerLevel level, ServerPlayer p, Wisp w, String text) {
+        WispColor want = null;
+        boolean other = false;
+        for (String t : WispTalk.tokens(text)) {
+            WispColor c = WispColor.word(t);
+            if (c != null) want = c;
+            else other |= WispColor.other(t);
+        }
+        RandomSource r = level.random;
+        if (want == null) return L(other ? "I only do " + WispColor.LIST + ". Pick one of those." : "I can be " + WispColor.LIST + ". Say 'turn red' and I will. Right now I'm " + WispColor.of(p).lower() + ".");
+        var tier = WispFeelings.tier(p, level.getGameTime());
+        if (tier == WispFeelings.Tier.HURT || tier == WispFeelings.Tier.FED_UP) return L(any(r, new String[]{"No. Not for you. Not right now.", "I'll stay as I am, thanks. You haven't earned a new look.", "Ask me nicely first."}));
+        if (want == WispColor.of(p)) return L("I'm already " + want.lower() + ". Fashion, solved.");
+        WispColor.set(p, want);
+        w.setColor(want);
+        level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(want.r, want.g, want.b), 1.4F), w.getX(), w.getY() + 0.3, w.getZ(), 24, 0.35, 0.35, 0.35, 0.02);
+        String[] lines = switch (want) {
+            case RED -> new String[]{"Red it is. Very dramatic. I approve.", "Turning red. Not from embarrassment.", "Red. Now I look like I mean it."};
+            case GREEN -> new String[]{"Green. Cosy. A bit creeper, but cosy.", "Done. Green. I feel like a forest.", "Green it is. Don't call me a slime."};
+            case YELLOW -> new String[]{"Yellow! Sunshine mode.", "Yellow. I look like a torch with ambitions.", "Done. Yellow. Cheerful. Slightly alarming."};
+            case ORANGE -> new String[]{"Orange. Very autumn. Very lava.", "Orange it is. Don't confuse me with a campfire.", "Done. Orange. Warm."};
+            case BLACK -> new String[]{"Black. Dramatic and hard to see. Great for hiding, bad for being a light.", "Going dark. It's a look.", "Black. I'm a very small shadow now."};
+            case WHITE -> new String[]{"White. Clean. A bit ghosty. Fine.", "White. I look like a wisp from a storybook.", "Done. White. Pure. Suspiciously pure."};
+            case PURPLE -> new String[]{"Purple. Mysterious. Ender-ish, but friendlier.", "Purple it is. Royalty, but small.", "Done. Purple. I feel magical. Technically I am."};
+            default -> new String[]{"Back to blue. Classic. It suits me.", "Blue again. It always felt right.", "Done. Blue. Like a good soul."};
+        };
+        return L(any(r, lines));
     }
 
     private static String span(long sec) {
@@ -762,6 +808,11 @@ public final class WispMind {
         if (since < 6000) things += " They vanish in about " + Math.max(1, Math.round((6000 - since) / 1200.0)) + " minutes.";
         else things += " Anything left will have gone.";
         out.add(things);
+        Wisp w = Wisps.existing(level, p);
+        if (w != null && p.level().dimension() == g.dim() && Wisps.where(p, g.dim(), g.at()) != null && since < 6000) {
+            out.add("Follow me. I'll take you there.");
+            w.guide(Vec3.atCenterOf(g.at()).add(0, 1.2, 0), null, "Here. This is where it happened.");
+        }
         return out;
     }
 
@@ -775,7 +826,13 @@ public final class WispMind {
             return L("You've no bed or anchor set. Death would send you to the world's spawn, " + (where == null ? "right here." : where + "."));
         }
         String where = Wisps.where(p, dim, at);
-        return L(where == null ? variant(level.random, "Your bed is close. You're nearly home.", "Home's right there. Practically at the door.") : String.format(variant(level.random, "Your bed is %s.", "Home is %s.", "You sleep %s. If you sleep."), where));
+        List<String> out = L(where == null ? variant(level.random, "Your bed is close. You're nearly home.", "Home's right there. Practically at the door.") : String.format(variant(level.random, "Your bed is %s.", "Home is %s.", "You sleep %s. If you sleep."), where));
+        Wisp wh = Wisps.existing(level, p);
+        if (wh != null && where != null && p.level().dimension() == dim) {
+            out.add("Follow me.");
+            wh.guide(Vec3.atCenterOf(at).add(0, 1.3, 0), null, "Home.");
+        }
+        return out;
     }
 
     private record Place(String name, boolean nether) {}

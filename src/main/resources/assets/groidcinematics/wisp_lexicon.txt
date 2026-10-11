@@ -9343,3 +9343,818 @@ C|STASH|2.7|my chests are messy
 C|STASH|2.7|my barrels are a mess
 C|STASH|2.7|im a mess
 C|STASH|2.7|im cluttered
+
+# colors: turn red / i like you green
+C|COLOR|2.9|turn blue
+C|COLOR|2.9|turn blue please
+C|COLOR|2.9|turn into blue
+C|COLOR|2.9|turn yourself blue
+C|COLOR|2.9|turn to blue
+C|COLOR|2.9|change to blue
+C|COLOR|2.9|change color to blue
+C|COLOR|2.9|change colour to blue
+C|COLOR|2.9|change your color to blue
+C|COLOR|2.9|change your colour to blue
+C|COLOR|2.9|switch to blue
+C|COLOR|2.9|switch color to blue
+C|COLOR|2.9|be blue
+C|COLOR|2.9|become blue
+C|COLOR|2.9|go blue
+C|COLOR|2.9|i like you blue
+C|COLOR|2.9|i like you better blue
+C|COLOR|2.9|i like you in blue
+C|COLOR|2.9|i want you blue
+C|COLOR|2.9|i want you to be blue
+C|COLOR|2.9|i want you in blue
+C|COLOR|2.9|i prefer you blue
+C|COLOR|2.9|i love you blue
+C|COLOR|2.9|make yourself blue
+C|COLOR|2.9|make you blue
+C|COLOR|2.9|make yourself turn blue
+C|COLOR|2.9|glow blue for me
+C|COLOR|2.9|can you be blue
+C|COLOR|2.9|can you turn blue
+C|COLOR|2.9|could you be blue
+C|COLOR|2.9|could you turn blue
+C|COLOR|2.9|how about blue
+C|COLOR|2.9|blue looks better
+C|COLOR|2.9|blue suits you
+C|COLOR|2.9|you look better blue
+C|COLOR|2.9|you would look good blue
+C|COLOR|2.9|i like blue
+C|COLOR|2.9|be blue again
+C|COLOR|2.9|back to blue
+C|COLOR|2.9|go back to blue
+C|COLOR|2.9|turn back to blue
+C|COLOR|2.9|color blue
+C|COLOR|2.9|colour blue
+C|COLOR|2.9|paint yourself blue
+C|COLOR|2.9|dye yourself blue
+C|COLOR|2.9|recolor yourself blue
+C|COLOR|2.9|recolour yourself blue
+C|COLOR|2.9|turn green
+C|COLOR|2.9|turn green please
+C|COLOR|2.9|turn into green
+C|COLOR|2.9|turn yourself green
+C|COLOR|2.9|turn to green
+C|COLOR|2.9|change to green
+C|COLOR|2.9|change color to green
+C|COLOR|2.9|change colour to green
+C|COLOR|2.9|change your color to green
+C|COLOR|2.9|change your colour to green
+C|COLOR|2.9|switch to green
+C|COLOR|2.9|switch color to green
+C|COLOR|2.9|be green
+C|COLOR|2.9|become green
+C|COLOR|2.9|go green
+C|COLOR|2.9|i like you green
+C|COLOR|2.9|i like you better green
+C|COLOR|2.9|i like you in green
+C|COLOR|2.9|i want you green
+C|COLOR|2.9|i want you to be green
+C|COLOR|2.9|i want you in green
+C|COLOR|2.9|i prefer you green
+C|COLOR|2.9|i love you green
+C|COLOR|2.9|make yourself green
+C|COLOR|2.9|make you green
+C|COLOR|2.9|make yourself turn green
+C|COLOR|2.9|glow green for me
+C|COLOR|2.9|can you be green
+C|COLOR|2.9|can you turn green
+C|COLOR|2.9|could you be green
+C|COLOR|2.9|could you turn green
+C|COLOR|2.9|how about green
+C|COLOR|2.9|green looks better
+C|COLOR|2.9|green suits you
+C|COLOR|2.9|you look better green
+C|COLOR|2.9|you would look good green
+C|COLOR|2.9|i like green
+C|COLOR|2.9|be green again
+C|COLOR|2.9|back to green
+C|COLOR|2.9|go back to green
+C|COLOR|2.9|turn back to green
+C|COLOR|2.9|color green
+C|COLOR|2.9|colour green
+C|COLOR|2.9|paint yourself green
+C|COLOR|2.9|dye yourself green
+C|COLOR|2.9|recolor yourself green
+C|COLOR|2.9|recolour yourself green
+C|COLOR|2.9|turn red
+C|COLOR|2.9|turn red please
+C|COLOR|2.9|turn into red
+C|COLOR|2.9|turn yourself red
+C|COLOR|2.9|turn to red
+C|COLOR|2.9|change to red
+C|COLOR|2.9|change color to red
+C|COLOR|2.9|change colour to red
+C|COLOR|2.9|change your color to red
+C|COLOR|2.9|change your colour to red
+C|COLOR|2.9|switch to red
+C|COLOR|2.9|switch color to red
+C|COLOR|2.9|be red
+C|COLOR|2.9|become red
+C|COLOR|2.9|go red
+C|COLOR|2.9|i like you red
+C|COLOR|2.9|i like you better red
+C|COLOR|2.9|i like you in red
+C|COLOR|2.9|i want you red
+C|COLOR|2.9|i want you to be red
+C|COLOR|2.9|i want you in red
+C|COLOR|2.9|i prefer you red
+C|COLOR|2.9|i love you red
+C|COLOR|2.9|make yourself red
+C|COLOR|2.9|make you red
+C|COLOR|2.9|make yourself turn red
+C|COLOR|2.9|glow red for me
+C|COLOR|2.9|can you be red
+C|COLOR|2.9|can you turn red
+C|COLOR|2.9|could you be red
+C|COLOR|2.9|could you turn red
+C|COLOR|2.9|how about red
+C|COLOR|2.9|red looks better
+C|COLOR|2.9|red suits you
+C|COLOR|2.9|you look better red
+C|COLOR|2.9|you would look good red
+C|COLOR|2.9|i like red
+C|COLOR|2.9|be red again
+C|COLOR|2.9|back to red
+C|COLOR|2.9|go back to red
+C|COLOR|2.9|turn back to red
+C|COLOR|2.9|color red
+C|COLOR|2.9|colour red
+C|COLOR|2.9|paint yourself red
+C|COLOR|2.9|dye yourself red
+C|COLOR|2.9|recolor yourself red
+C|COLOR|2.9|recolour yourself red
+C|COLOR|2.9|turn yellow
+C|COLOR|2.9|turn yellow please
+C|COLOR|2.9|turn into yellow
+C|COLOR|2.9|turn yourself yellow
+C|COLOR|2.9|turn to yellow
+C|COLOR|2.9|change to yellow
+C|COLOR|2.9|change color to yellow
+C|COLOR|2.9|change colour to yellow
+C|COLOR|2.9|change your color to yellow
+C|COLOR|2.9|change your colour to yellow
+C|COLOR|2.9|switch to yellow
+C|COLOR|2.9|switch color to yellow
+C|COLOR|2.9|be yellow
+C|COLOR|2.9|become yellow
+C|COLOR|2.9|go yellow
+C|COLOR|2.9|i like you yellow
+C|COLOR|2.9|i like you better yellow
+C|COLOR|2.9|i like you in yellow
+C|COLOR|2.9|i want you yellow
+C|COLOR|2.9|i want you to be yellow
+C|COLOR|2.9|i want you in yellow
+C|COLOR|2.9|i prefer you yellow
+C|COLOR|2.9|i love you yellow
+C|COLOR|2.9|make yourself yellow
+C|COLOR|2.9|make you yellow
+C|COLOR|2.9|make yourself turn yellow
+C|COLOR|2.9|glow yellow for me
+C|COLOR|2.9|can you be yellow
+C|COLOR|2.9|can you turn yellow
+C|COLOR|2.9|could you be yellow
+C|COLOR|2.9|could you turn yellow
+C|COLOR|2.9|how about yellow
+C|COLOR|2.9|yellow looks better
+C|COLOR|2.9|yellow suits you
+C|COLOR|2.9|you look better yellow
+C|COLOR|2.9|you would look good yellow
+C|COLOR|2.9|i like yellow
+C|COLOR|2.9|be yellow again
+C|COLOR|2.9|back to yellow
+C|COLOR|2.9|go back to yellow
+C|COLOR|2.9|turn back to yellow
+C|COLOR|2.9|color yellow
+C|COLOR|2.9|colour yellow
+C|COLOR|2.9|paint yourself yellow
+C|COLOR|2.9|dye yourself yellow
+C|COLOR|2.9|recolor yourself yellow
+C|COLOR|2.9|recolour yourself yellow
+C|COLOR|2.9|turn orange
+C|COLOR|2.9|turn orange please
+C|COLOR|2.9|turn into orange
+C|COLOR|2.9|turn yourself orange
+C|COLOR|2.9|turn to orange
+C|COLOR|2.9|change to orange
+C|COLOR|2.9|change color to orange
+C|COLOR|2.9|change colour to orange
+C|COLOR|2.9|change your color to orange
+C|COLOR|2.9|change your colour to orange
+C|COLOR|2.9|switch to orange
+C|COLOR|2.9|switch color to orange
+C|COLOR|2.9|be orange
+C|COLOR|2.9|become orange
+C|COLOR|2.9|go orange
+C|COLOR|2.9|i like you orange
+C|COLOR|2.9|i like you better orange
+C|COLOR|2.9|i like you in orange
+C|COLOR|2.9|i want you orange
+C|COLOR|2.9|i want you to be orange
+C|COLOR|2.9|i want you in orange
+C|COLOR|2.9|i prefer you orange
+C|COLOR|2.9|i love you orange
+C|COLOR|2.9|make yourself orange
+C|COLOR|2.9|make you orange
+C|COLOR|2.9|make yourself turn orange
+C|COLOR|2.9|glow orange for me
+C|COLOR|2.9|can you be orange
+C|COLOR|2.9|can you turn orange
+C|COLOR|2.9|could you be orange
+C|COLOR|2.9|could you turn orange
+C|COLOR|2.9|how about orange
+C|COLOR|2.9|orange looks better
+C|COLOR|2.9|orange suits you
+C|COLOR|2.9|you look better orange
+C|COLOR|2.9|you would look good orange
+C|COLOR|2.9|i like orange
+C|COLOR|2.9|be orange again
+C|COLOR|2.9|back to orange
+C|COLOR|2.9|go back to orange
+C|COLOR|2.9|turn back to orange
+C|COLOR|2.9|color orange
+C|COLOR|2.9|colour orange
+C|COLOR|2.9|paint yourself orange
+C|COLOR|2.9|dye yourself orange
+C|COLOR|2.9|recolor yourself orange
+C|COLOR|2.9|recolour yourself orange
+C|COLOR|2.9|turn black
+C|COLOR|2.9|turn black please
+C|COLOR|2.9|turn into black
+C|COLOR|2.9|turn yourself black
+C|COLOR|2.9|turn to black
+C|COLOR|2.9|change to black
+C|COLOR|2.9|change color to black
+C|COLOR|2.9|change colour to black
+C|COLOR|2.9|change your color to black
+C|COLOR|2.9|change your colour to black
+C|COLOR|2.9|switch to black
+C|COLOR|2.9|switch color to black
+C|COLOR|2.9|be black
+C|COLOR|2.9|become black
+C|COLOR|2.9|go black
+C|COLOR|2.9|i like you black
+C|COLOR|2.9|i like you better black
+C|COLOR|2.9|i like you in black
+C|COLOR|2.9|i want you black
+C|COLOR|2.9|i want you to be black
+C|COLOR|2.9|i want you in black
+C|COLOR|2.9|i prefer you black
+C|COLOR|2.9|i love you black
+C|COLOR|2.9|make yourself black
+C|COLOR|2.9|make you black
+C|COLOR|2.9|make yourself turn black
+C|COLOR|2.9|glow black for me
+C|COLOR|2.9|can you be black
+C|COLOR|2.9|can you turn black
+C|COLOR|2.9|could you be black
+C|COLOR|2.9|could you turn black
+C|COLOR|2.9|how about black
+C|COLOR|2.9|black looks better
+C|COLOR|2.9|black suits you
+C|COLOR|2.9|you look better black
+C|COLOR|2.9|you would look good black
+C|COLOR|2.9|i like black
+C|COLOR|2.9|be black again
+C|COLOR|2.9|back to black
+C|COLOR|2.9|go back to black
+C|COLOR|2.9|turn back to black
+C|COLOR|2.9|color black
+C|COLOR|2.9|colour black
+C|COLOR|2.9|paint yourself black
+C|COLOR|2.9|dye yourself black
+C|COLOR|2.9|recolor yourself black
+C|COLOR|2.9|recolour yourself black
+C|COLOR|2.9|turn white
+C|COLOR|2.9|turn white please
+C|COLOR|2.9|turn into white
+C|COLOR|2.9|turn yourself white
+C|COLOR|2.9|turn to white
+C|COLOR|2.9|change to white
+C|COLOR|2.9|change color to white
+C|COLOR|2.9|change colour to white
+C|COLOR|2.9|change your color to white
+C|COLOR|2.9|change your colour to white
+C|COLOR|2.9|switch to white
+C|COLOR|2.9|switch color to white
+C|COLOR|2.9|be white
+C|COLOR|2.9|become white
+C|COLOR|2.9|go white
+C|COLOR|2.9|i like you white
+C|COLOR|2.9|i like you better white
+C|COLOR|2.9|i like you in white
+C|COLOR|2.9|i want you white
+C|COLOR|2.9|i want you to be white
+C|COLOR|2.9|i want you in white
+C|COLOR|2.9|i prefer you white
+C|COLOR|2.9|i love you white
+C|COLOR|2.9|make yourself white
+C|COLOR|2.9|make you white
+C|COLOR|2.9|make yourself turn white
+C|COLOR|2.9|glow white for me
+C|COLOR|2.9|can you be white
+C|COLOR|2.9|can you turn white
+C|COLOR|2.9|could you be white
+C|COLOR|2.9|could you turn white
+C|COLOR|2.9|how about white
+C|COLOR|2.9|white looks better
+C|COLOR|2.9|white suits you
+C|COLOR|2.9|you look better white
+C|COLOR|2.9|you would look good white
+C|COLOR|2.9|i like white
+C|COLOR|2.9|be white again
+C|COLOR|2.9|back to white
+C|COLOR|2.9|go back to white
+C|COLOR|2.9|turn back to white
+C|COLOR|2.9|color white
+C|COLOR|2.9|colour white
+C|COLOR|2.9|paint yourself white
+C|COLOR|2.9|dye yourself white
+C|COLOR|2.9|recolor yourself white
+C|COLOR|2.9|recolour yourself white
+C|COLOR|2.9|turn purple
+C|COLOR|2.9|turn purple please
+C|COLOR|2.9|turn into purple
+C|COLOR|2.9|turn yourself purple
+C|COLOR|2.9|turn to purple
+C|COLOR|2.9|change to purple
+C|COLOR|2.9|change color to purple
+C|COLOR|2.9|change colour to purple
+C|COLOR|2.9|change your color to purple
+C|COLOR|2.9|change your colour to purple
+C|COLOR|2.9|switch to purple
+C|COLOR|2.9|switch color to purple
+C|COLOR|2.9|be purple
+C|COLOR|2.9|become purple
+C|COLOR|2.9|go purple
+C|COLOR|2.9|i like you purple
+C|COLOR|2.9|i like you better purple
+C|COLOR|2.9|i like you in purple
+C|COLOR|2.9|i want you purple
+C|COLOR|2.9|i want you to be purple
+C|COLOR|2.9|i want you in purple
+C|COLOR|2.9|i prefer you purple
+C|COLOR|2.9|i love you purple
+C|COLOR|2.9|make yourself purple
+C|COLOR|2.9|make you purple
+C|COLOR|2.9|make yourself turn purple
+C|COLOR|2.9|glow purple for me
+C|COLOR|2.9|can you be purple
+C|COLOR|2.9|can you turn purple
+C|COLOR|2.9|could you be purple
+C|COLOR|2.9|could you turn purple
+C|COLOR|2.9|how about purple
+C|COLOR|2.9|purple looks better
+C|COLOR|2.9|purple suits you
+C|COLOR|2.9|you look better purple
+C|COLOR|2.9|you would look good purple
+C|COLOR|2.9|i like purple
+C|COLOR|2.9|be purple again
+C|COLOR|2.9|back to purple
+C|COLOR|2.9|go back to purple
+C|COLOR|2.9|turn back to purple
+C|COLOR|2.9|color purple
+C|COLOR|2.9|colour purple
+C|COLOR|2.9|paint yourself purple
+C|COLOR|2.9|dye yourself purple
+C|COLOR|2.9|recolor yourself purple
+C|COLOR|2.9|recolour yourself purple
+C|COLOR|2.9|turn violet
+C|COLOR|2.9|turn violet please
+C|COLOR|2.9|turn into violet
+C|COLOR|2.9|turn yourself violet
+C|COLOR|2.9|turn to violet
+C|COLOR|2.9|change to violet
+C|COLOR|2.9|change color to violet
+C|COLOR|2.9|change colour to violet
+C|COLOR|2.9|change your color to violet
+C|COLOR|2.9|change your colour to violet
+C|COLOR|2.9|switch to violet
+C|COLOR|2.9|switch color to violet
+C|COLOR|2.9|be violet
+C|COLOR|2.9|become violet
+C|COLOR|2.9|go violet
+C|COLOR|2.9|i like you violet
+C|COLOR|2.9|i like you better violet
+C|COLOR|2.9|i like you in violet
+C|COLOR|2.9|i want you violet
+C|COLOR|2.9|i want you to be violet
+C|COLOR|2.9|i want you in violet
+C|COLOR|2.9|i prefer you violet
+C|COLOR|2.9|i love you violet
+C|COLOR|2.9|make yourself violet
+C|COLOR|2.9|make you violet
+C|COLOR|2.9|make yourself turn violet
+C|COLOR|2.9|glow violet for me
+C|COLOR|2.9|can you be violet
+C|COLOR|2.9|can you turn violet
+C|COLOR|2.9|could you be violet
+C|COLOR|2.9|could you turn violet
+C|COLOR|2.9|how about violet
+C|COLOR|2.9|violet looks better
+C|COLOR|2.9|violet suits you
+C|COLOR|2.9|you look better violet
+C|COLOR|2.9|you would look good violet
+C|COLOR|2.9|i like violet
+C|COLOR|2.9|be violet again
+C|COLOR|2.9|back to violet
+C|COLOR|2.9|go back to violet
+C|COLOR|2.9|turn back to violet
+C|COLOR|2.9|color violet
+C|COLOR|2.9|colour violet
+C|COLOR|2.9|paint yourself violet
+C|COLOR|2.9|dye yourself violet
+C|COLOR|2.9|recolor yourself violet
+C|COLOR|2.9|recolour yourself violet
+C|COLOR|2.9|turn pink
+C|COLOR|2.9|be pink
+C|COLOR|2.9|go pink
+C|COLOR|2.9|change to pink
+C|COLOR|2.9|change color to pink
+C|COLOR|2.9|i like you pink
+C|COLOR|2.9|can you be pink
+C|COLOR|2.9|make yourself pink
+C|COLOR|2.9|turn cyan
+C|COLOR|2.9|be cyan
+C|COLOR|2.9|go cyan
+C|COLOR|2.9|change to cyan
+C|COLOR|2.9|change color to cyan
+C|COLOR|2.9|i like you cyan
+C|COLOR|2.9|can you be cyan
+C|COLOR|2.9|make yourself cyan
+C|COLOR|2.9|turn brown
+C|COLOR|2.9|be brown
+C|COLOR|2.9|go brown
+C|COLOR|2.9|change to brown
+C|COLOR|2.9|change color to brown
+C|COLOR|2.9|i like you brown
+C|COLOR|2.9|can you be brown
+C|COLOR|2.9|make yourself brown
+C|COLOR|2.9|turn gray
+C|COLOR|2.9|be gray
+C|COLOR|2.9|go gray
+C|COLOR|2.9|change to gray
+C|COLOR|2.9|change color to gray
+C|COLOR|2.9|i like you gray
+C|COLOR|2.9|can you be gray
+C|COLOR|2.9|make yourself gray
+C|COLOR|2.9|turn grey
+C|COLOR|2.9|be grey
+C|COLOR|2.9|go grey
+C|COLOR|2.9|change to grey
+C|COLOR|2.9|change color to grey
+C|COLOR|2.9|i like you grey
+C|COLOR|2.9|can you be grey
+C|COLOR|2.9|make yourself grey
+C|COLOR|2.9|turn teal
+C|COLOR|2.9|be teal
+C|COLOR|2.9|go teal
+C|COLOR|2.9|change to teal
+C|COLOR|2.9|change color to teal
+C|COLOR|2.9|i like you teal
+C|COLOR|2.9|can you be teal
+C|COLOR|2.9|make yourself teal
+C|COLOR|2.9|turn gold
+C|COLOR|2.9|be gold
+C|COLOR|2.9|go gold
+C|COLOR|2.9|change to gold
+C|COLOR|2.9|change color to gold
+C|COLOR|2.9|i like you gold
+C|COLOR|2.9|can you be gold
+C|COLOR|2.9|make yourself gold
+C|COLOR|2.9|turn silver
+C|COLOR|2.9|be silver
+C|COLOR|2.9|go silver
+C|COLOR|2.9|change to silver
+C|COLOR|2.9|change color to silver
+C|COLOR|2.9|i like you silver
+C|COLOR|2.9|can you be silver
+C|COLOR|2.9|make yourself silver
+C|COLOR|2.9|turn magenta
+C|COLOR|2.9|be magenta
+C|COLOR|2.9|go magenta
+C|COLOR|2.9|change to magenta
+C|COLOR|2.9|change color to magenta
+C|COLOR|2.9|i like you magenta
+C|COLOR|2.9|can you be magenta
+C|COLOR|2.9|make yourself magenta
+C|COLOR|2.9|turn lime
+C|COLOR|2.9|be lime
+C|COLOR|2.9|go lime
+C|COLOR|2.9|change to lime
+C|COLOR|2.9|change color to lime
+C|COLOR|2.9|i like you lime
+C|COLOR|2.9|can you be lime
+C|COLOR|2.9|make yourself lime
+C|COLOR|2.9|turn rainbow
+C|COLOR|2.9|be rainbow
+C|COLOR|2.9|go rainbow
+C|COLOR|2.9|change to rainbow
+C|COLOR|2.9|change color to rainbow
+C|COLOR|2.9|i like you rainbow
+C|COLOR|2.9|can you be rainbow
+C|COLOR|2.9|make yourself rainbow
+C|COLOR|2.9|turn turquoise
+C|COLOR|2.9|be turquoise
+C|COLOR|2.9|go turquoise
+C|COLOR|2.9|change to turquoise
+C|COLOR|2.9|change color to turquoise
+C|COLOR|2.9|i like you turquoise
+C|COLOR|2.9|can you be turquoise
+C|COLOR|2.9|make yourself turquoise
+C|COLOR|2.9|turn maroon
+C|COLOR|2.9|be maroon
+C|COLOR|2.9|go maroon
+C|COLOR|2.9|change to maroon
+C|COLOR|2.9|change color to maroon
+C|COLOR|2.9|i like you maroon
+C|COLOR|2.9|can you be maroon
+C|COLOR|2.9|make yourself maroon
+C|COLOR|2.9|turn crimson
+C|COLOR|2.9|be crimson
+C|COLOR|2.9|go crimson
+C|COLOR|2.9|change to crimson
+C|COLOR|2.9|change color to crimson
+C|COLOR|2.9|i like you crimson
+C|COLOR|2.9|can you be crimson
+C|COLOR|2.9|make yourself crimson
+C|COLOR|2.9|turn indigo
+C|COLOR|2.9|be indigo
+C|COLOR|2.9|go indigo
+C|COLOR|2.9|change to indigo
+C|COLOR|2.9|change color to indigo
+C|COLOR|2.9|i like you indigo
+C|COLOR|2.9|can you be indigo
+C|COLOR|2.9|make yourself indigo
+C|COLOR|2.9|turn lavender
+C|COLOR|2.9|be lavender
+C|COLOR|2.9|go lavender
+C|COLOR|2.9|change to lavender
+C|COLOR|2.9|change color to lavender
+C|COLOR|2.9|i like you lavender
+C|COLOR|2.9|can you be lavender
+C|COLOR|2.9|make yourself lavender
+C|COLOR|2.9|what colors can you be
+C|COLOR|2.9|what colours can you be
+C|COLOR|2.9|what colors do you have
+C|COLOR|2.9|what colours do you have
+C|COLOR|2.9|what colors can you turn
+C|COLOR|2.9|which colors can you be
+C|COLOR|2.9|can you change color
+C|COLOR|2.9|can you change colour
+C|COLOR|2.9|can you change colors
+C|COLOR|2.9|can you change your color
+C|COLOR|2.9|can you change your colour
+C|COLOR|2.9|change color
+C|COLOR|2.9|change colour
+C|COLOR|2.9|change your color
+C|COLOR|2.9|change your colour
+C|COLOR|2.9|what color are you
+C|COLOR|2.9|what colour are you
+C|COLOR|2.9|what is your color
+C|COLOR|2.9|what is your colour
+C|COLOR|2.9|pick a color
+C|COLOR|2.9|pick a colour
+C|COLOR|2.9|choose a color
+C|COLOR|2.9|choose a colour
+C|COLOR|2.9|what colors are there
+C|COLOR|2.9|what colours are there
+C|COLOR|2.9|are you only blue
+C|COLOR|2.9|do you have other colors
+C|COLOR|2.9|do you have other colours
+C|COLOR|2.9|can you be another color
+C|COLOR|2.9|can you be a different color
+C|COLOR|2.9|can you be a different colour
+C|COLOR|2.9|recolor
+C|COLOR|2.9|recolour
+C|COLOR|2.9|new color
+C|COLOR|2.9|new colour
+C|COLOR|2.9|different color
+C|COLOR|2.9|different colour
+
+# stats and gear
+C|STAT|2.9|what are my stats
+C|STAT|2.9|whats my stats
+C|STAT|2.9|show me my stats
+C|STAT|2.9|show my stats
+C|STAT|2.9|list my stats
+C|STAT|2.9|list all my stats
+C|STAT|2.9|all my stats
+C|STAT|2.9|my full stats
+C|STAT|2.9|full stats
+C|STAT|2.9|what are my attributes
+C|STAT|2.9|show my attributes
+C|STAT|2.9|list my attributes
+C|STAT|2.9|all my attributes
+C|STAT|2.9|what are all my stats
+C|STAT|2.9|check my stats
+C|STAT|2.9|check my attributes
+C|STAT|2.9|stat check
+C|STAT|2.9|give me my stats
+C|STAT|2.9|tell me my stats
+C|STAT|2.9|what are my numbers
+C|STAT|2.9|how strong am i
+C|STAT|2.9|how tough am i
+C|STAT|2.9|how strong is my build
+C|STAT|2.9|what is my build
+C|WEAR|2.9|what am i wearing
+C|WEAR|2.9|what am i holding
+C|WEAR|2.9|what am i wielding
+C|WEAR|2.9|what do i have equipped
+C|WEAR|2.9|what do i have on
+C|WEAR|2.9|what do i have in my hand
+C|WEAR|2.9|what is in my hand
+C|WEAR|2.9|whats in my hand
+C|WEAR|2.9|check my gear
+C|WEAR|2.9|rate my gear
+C|WEAR|2.9|describe my gear
+C|WEAR|2.9|show me my gear
+C|WEAR|2.9|inspect my gear
+C|WEAR|2.9|inspect this
+C|WEAR|2.9|inspect this item
+C|WEAR|2.9|inspect my sword
+C|WEAR|2.9|inspect my weapon
+C|WEAR|2.9|inspect my armor
+C|WEAR|2.9|inspect my armour
+C|WEAR|2.9|what is on my sword
+C|WEAR|2.9|what is on this sword
+C|WEAR|2.9|what enchants are on this
+C|WEAR|2.9|what enchants are on my sword
+C|WEAR|2.9|what enchants do i have
+C|WEAR|2.9|what enchantments does this have
+C|WEAR|2.9|what enchantments are on this
+C|WEAR|2.9|what enchantments are on my sword
+C|WEAR|2.9|what are my enchants
+C|WEAR|2.9|what are my enchantments
+C|WEAR|2.9|list my enchants
+C|WEAR|2.9|list my enchantments
+C|WEAR|2.9|what enchants does this have
+C|WEAR|2.9|what does this sword do
+C|WEAR|2.9|what does this weapon do
+C|WEAR|2.9|what does this armor do
+C|WEAR|2.9|what does this armour do
+C|WEAR|2.9|what does this helmet do
+C|WEAR|2.9|what does this chestplate do
+C|WEAR|2.9|what does my armor do
+C|WEAR|2.9|what does my sword do
+C|WEAR|2.9|tell me about my sword
+C|WEAR|2.9|tell me about my weapon
+C|WEAR|2.9|tell me about my armor
+C|WEAR|2.9|tell me about my armour
+C|WEAR|2.9|tell me about my gear
+C|WEAR|2.9|tell me about this weapon
+C|WEAR|2.9|tell me about this sword
+C|WEAR|2.9|tell me about this item
+C|WEAR|2.9|what affixes does this have
+C|WEAR|2.9|what affixes are on this
+C|WEAR|2.9|what affixes are on my sword
+C|WEAR|2.9|what rarity is this
+C|WEAR|2.9|what rarity is my sword
+C|WEAR|2.9|what rarity is this sword
+C|WEAR|2.9|what is the rarity of this
+C|WEAR|2.9|how is my gear
+C|WEAR|2.9|is my gear good
+C|WEAR|2.9|is my armor good
+C|WEAR|2.9|is my sword good
+C|WEAR|2.9|is this sword good
+C|WEAR|2.9|is this weapon good
+C|WEAR|2.9|how good is my gear
+C|WEAR|2.9|how good is this sword
+C|WEAR|2.9|how good is my armor
+C|WEAR|2.9|describe this sword
+C|WEAR|2.9|describe this weapon
+C|WEAR|2.9|describe this item
+C|WEAR|2.9|describe my sword
+C|WEAR|2.9|describe my armor
+C|WEAR|2.9|describe what i am wearing
+C|WEAR|2.9|describe what i am holding
+C|WEAR|2.9|what is my sword
+C|WEAR|2.9|what is my weapon
+C|WEAR|2.9|what is my armor made of
+C|WEAR|2.9|what armor am i wearing
+C|WEAR|2.9|what weapon am i using
+C|WEAR|2.9|what sword am i using
+C|WEAR|2.9|what gear do i have
+C|WEAR|2.9|what gear am i wearing
+C|WEAR|2.9|show my armor
+C|WEAR|2.9|show my sword
+C|WEAR|2.9|show my weapon
+C|WEAR|2.9|check my sword
+C|WEAR|2.9|check my weapon
+C|WEAR|2.9|check my armor
+C|WEAR|2.9|check this sword
+C|WEAR|2.9|check this weapon
+C|WEAR|2.9|check this item
+C|WEAR|2.9|identify my sword
+C|WEAR|2.9|identify this item
+C|WEAR|2.9|identify this sword
+C|WEAR|2.9|examine this
+C|WEAR|2.9|examine my sword
+C|WEAR|2.9|examine my gear
+C|WEAR|2.9|how much durability does this have
+C|WEAR|2.9|how much durability is left
+C|WEAR|2.9|how durable is this
+C|WEAR|2.9|how damaged is my sword
+C|WEAR|2.9|how damaged is my armor
+C|WEAR|2.9|is my sword broken
+C|WEAR|2.9|is my armor damaged
+C|WEAR|2.9|what is the durability of this
+
+# find an item in my chests / what is in this chest
+C|FIND|2.6|where is my
+C|FIND|2.6|where are my
+C|FIND|2.6|wheres my
+C|FIND|2.6|where did i put my
+C|FIND|2.6|where did i leave my
+C|FIND|2.6|where did i store my
+C|FIND|2.6|where did i stash my
+C|FIND|2.6|where do i have my
+C|FIND|2.6|where can i find my
+C|FIND|2.6|which chest has my
+C|FIND|2.6|which chest has
+C|FIND|2.6|which chest is my
+C|FIND|2.6|which chest holds my
+C|FIND|2.6|what chest has my
+C|FIND|2.6|what chest has
+C|FIND|2.6|what chest is my
+C|FIND|2.6|find my
+C|FIND|2.6|locate my
+C|FIND|2.6|do i have any
+C|FIND|2.6|do i have a
+C|FIND|2.6|do i have enough
+C|FIND|2.6|have i got any
+C|FIND|2.6|how many do i have of
+C|FIND|2.6|cant find my
+C|FIND|2.6|i cant find my
+C|FIND|2.6|i lost my
+C|FIND|2.6|show me where my
+C|FIND|2.6|point me to my
+C|FIND|2.6|point me to the chest with my
+C|FIND|2.6|take me to my
+C|FIND|2.6|take me to the chest with my
+C|FIND|2.6|lead me to my
+C|FIND|2.6|lead me to the chest with my
+C|FIND|2.6|show me my
+C|FIND|2.6|where is the chest with my
+C|FIND|2.6|where is the chest that has my
+C|FIND|2.6|where is the chest with
+C|FIND|2.6|which barrel has my
+C|FIND|2.6|which barrel has
+C|FIND|2.6|where in my chests is my
+C|FIND|2.6|where is all my
+C|FIND|2.6|where are all my
+C|CHESTLOOK|2.9|whats in this chest
+C|CHESTLOOK|2.9|what is in this chest
+C|CHESTLOOK|2.9|whats in that chest
+C|CHESTLOOK|2.9|what is in that chest
+C|CHESTLOOK|2.9|whats in my chest
+C|CHESTLOOK|2.9|what is in my chest
+C|CHESTLOOK|2.9|whats in the chest
+C|CHESTLOOK|2.9|what is in the chest
+C|CHESTLOOK|2.9|whats in this barrel
+C|CHESTLOOK|2.9|what is in this barrel
+C|CHESTLOOK|2.9|what is in that barrel
+C|CHESTLOOK|2.9|whats in the barrel
+C|CHESTLOOK|2.9|what is in the barrel
+C|CHESTLOOK|2.9|whats in here
+C|CHESTLOOK|2.9|what is in here
+C|CHESTLOOK|2.9|what is in this container
+C|CHESTLOOK|2.9|what is inside this chest
+C|CHESTLOOK|2.9|what is inside this barrel
+C|CHESTLOOK|2.9|whats inside this chest
+C|CHESTLOOK|2.9|whats inside the chest
+C|CHESTLOOK|2.9|show me whats in this chest
+C|CHESTLOOK|2.9|show me what is in this chest
+C|CHESTLOOK|2.9|check this chest
+C|CHESTLOOK|2.9|check the chest
+C|CHESTLOOK|2.9|check my chest
+C|CHESTLOOK|2.9|check this barrel
+C|CHESTLOOK|2.9|check the barrel
+C|CHESTLOOK|2.9|look in this chest
+C|CHESTLOOK|2.9|look inside this chest
+C|CHESTLOOK|2.9|look in the chest
+C|CHESTLOOK|2.9|look in this barrel
+C|CHESTLOOK|2.9|look inside this barrel
+C|CHESTLOOK|2.9|open this chest
+C|CHESTLOOK|2.9|peek in this chest
+C|CHESTLOOK|2.9|peek inside this chest
+C|CHESTLOOK|2.9|what is in the nearest chest
+C|CHESTLOOK|2.9|whats in the closest chest
+C|CHESTLOOK|2.9|whats in the nearest chest
+C|CHESTLOOK|2.9|what is in the closest chest
+C|CHESTLOOK|2.9|what is in the nearest barrel
+C|CHESTLOOK|2.9|what do i have in this chest
+C|CHESTLOOK|2.9|what do i have in my chest
+C|CHESTLOOK|2.9|what do i have in that chest
+C|CHESTLOOK|2.9|what do i have in here
+C|CHESTLOOK|2.9|list this chest
+C|CHESTLOOK|2.9|list what is in this chest
+C|CHESTLOOK|2.9|what is stored in this chest
+C|CHESTLOOK|2.9|what is stored here
+C|CHESTLOOK|2.9|what have i stored here
+C|CHESTLOOK|2.9|whats stored in this chest
+C|CHESTLOOK|2.9|what is in the chest next to me
+C|CHESTLOOK|2.9|what is in the chest near me
+C|CHESTLOOK|2.9|whats in the chest near me

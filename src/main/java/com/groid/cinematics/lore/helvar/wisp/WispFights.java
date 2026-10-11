@@ -29,6 +29,14 @@ public final class WispFights {
     }
 
     private static final Map<UUID, Fight> FIGHTS = new HashMap<>();
+    private record Down(String name, long at) {}
+    private static final Map<UUID, Down> LAST = new HashMap<>();                    // player -> the last boss they brought down
+
+    /** The boss this player brought down in the last twenty minutes, or null: what two wisps gossip about. */
+    static String lastBoss(UUID id, long now) {
+        Down d = LAST.get(id);
+        return d != null && now - d.at < 20 * 60 * 20 ? d.name : null;
+    }
 
     private WispFights() {}
 
@@ -80,6 +88,7 @@ public final class WispFights {
         Fight f = FIGHTS.get(p.getUUID());
         long now = p.serverLevel().getGameTime();
         String name = WispMind.nameOf(dead.getType());
+        LAST.put(p.getUUID(), new Down(name, now));
         if (f == null || now - f.last > END) {
             Wisps.remark(p, 0.9, 20, name + " is down. I blinked and missed it.", name + ", gone. Well done.");
             return true;

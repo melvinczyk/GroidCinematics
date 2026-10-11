@@ -256,6 +256,9 @@ final class WispBrain {
             String why = e.getValue().why();
             String[] pool = why.equals("fell") ? BACK : why.equals("respawn") ? AGAIN : THROUGH;
             w.tell(pool[level.random.nextInt(pool.length)], false);
+            Wisps.Grave gr = why.equals("respawn") ? Wisps.grave(p) : null;
+            if (gr != null && gr.dim() == level.dimension() && Wisps.where(p, gr.dim(), gr.at()) != null && level.getServer().overworld().getGameTime() - gr.time() < 6000)
+                w.tell("Want your things back? Say 'take me to my grave' and I'll lead the way.", false);
         }
     }
 }
