@@ -945,6 +945,27 @@ final class LoreShots {
 
     /** The Entered: enter ourselves geared, the clone hunts us (rise, standing, fighting), is cut down, and the name is struck out. */
     /** Autoshot {@code hound}: the Soul Hound close up (front, side, 3/4, mid-pounce), then the Fetching: the dark falling and the pack running. */
+    /**
+     * Autoshot {@code houndwalk}: a survival player with no protection walks (4.4 blocks/s, then sprints at 5.6) straight away from a Soul Hound
+     * for ten seconds. Health is read before and after in the log ("[autoshot] /data get ..." then the chat line): a hound that cannot be outwalked
+     * leaves it lower.
+     */
+    static void houndWalkPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "difficulty normal",
+                "effect clear @s", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=groidcinematics:soul_hound]");
+        AutoShot.wait(60);
+        cmd("effect give @s minecraft:instant_health 1 10 true");
+        AutoShot.wait(20);
+        cmd("tp @s 0.5 -60 0.5 0 5", "data get entity @s Health", "groidlore hound");
+        for (int i = 0; i < 120; i++) {                                                   // a step is about two ticks: 0.44 a step is 4.4 blocks a second
+            AutoShot.wait(1);
+            cmd("tp @s ^ ^ ^" + (i < 60 ? "0.44" : "0.56"));
+            if (i % 20 == 19) cmd("data get entity @s Health");
+        }
+        cmd("kill @e[type=groidcinematics:soul_hound]");
+    }
+
     static void houndPlan() {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
