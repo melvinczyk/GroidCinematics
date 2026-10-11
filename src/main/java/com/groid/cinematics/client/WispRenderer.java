@@ -3,6 +3,7 @@ package com.groid.cinematics.client;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.lore.helvar.army.HostEntities;
 import com.groid.cinematics.lore.helvar.wisp.Wisp;
+import com.groid.cinematics.lore.helvar.wisp.WispColor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -43,6 +44,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(GroidCinematics.id("wisp"), "main");
     private static final ResourceLocation TEX = GroidCinematics.id("textures/entity/wisp.png"), GLOW = GroidCinematics.id("textures/entity/wisp_glow.png");
 
+    private static final java.util.Map<WispColor, ResourceLocation> TEXTURES = new java.util.EnumMap<>(WispColor.class);
+
     public WispRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new Model(ctx.bakeLayer(LAYER)), 0F);
         addLayer(new Eyes(this));
@@ -50,7 +53,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
     @Override
     public ResourceLocation getTextureLocation(Wisp w) {
-        return TEX;
+        WispColor c = w.color();
+        return c == WispColor.BLUE ? TEX : TEXTURES.computeIfAbsent(c, k -> GroidCinematics.id("textures/entity/wisp" + k.suffix + ".png"));
     }
 
     @Override
@@ -129,7 +133,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         Matrix4f m = ps.last().pose();
         VertexConsumer vc = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
         int x0 = Math.round(-bw / 2F), x1 = Math.round(bw / 2F), y1 = -8, y0 = Math.round(y1 - bh);
-        int border = ((int) (a * 235) << 24) | 0x8FD4FF, fill = ((int) (a * 225) << 24) | 0x0A1C3C;
+        int border = ((int) (a * 235) << 24) | w.color().border, fill = ((int) (a * 225) << 24) | w.color().fill;
         rounded(vc, m, x0 - 1, y0 - 1, x1 + 1, y1 + 1, border, 0F);
         rounded(vc, m, x0, y0, x1, y1, fill, -0.01F);
         quad(vc, m, -3, y1 + 1, 3, y1 + 1, 0, y1 + 7, 0, y1 + 7, border, 0F);                 // the tail

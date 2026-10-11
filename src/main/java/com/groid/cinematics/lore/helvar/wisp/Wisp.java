@@ -48,6 +48,7 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> LISTEN = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** Who it is held in orbit around (empty while it is off on a task or still gathering): the client draws it at that player's side, exactly, however they move. */
     private static final EntityDataAccessor<java.util.Optional<UUID>> ORBIT = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
@@ -63,7 +64,7 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE }
     /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
     public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
     private static final int HAUL_MAX = 12;
@@ -80,6 +81,10 @@ public final class Wisp extends PathfinderMob {
     private int sStage, sWait;                    // the stash trip: where it is in it, and ticks to wait where it is
     private final java.util.ArrayDeque<WispStash.Deposit> deposits = new java.util.ArrayDeque<>();
     private final java.util.List<WispStash.Move> moves = new java.util.ArrayList<>();
+    private Vec3 gTo;                             // the guide trip: where it is leading them, the chest to open there (or null), what it says on arriving
+    private BlockPos gChest;
+    private String gLine = "";
+    private int gStage, gWait, gLost;
     private BlockPos lidOpen;                     // a chest it has open and must close
     private boolean catching;                     // it is flying back to its player's side, not pinned to it
     private int spokeAt = -9999;                  // tickCount of its last line (server)
@@ -110,7 +115,22 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
         entityData.define(RUSH, false);
+        entityData.define(COLOR, 0);
         entityData.define(ORBIT, java.util.Optional.empty());
+    }
+
+    public WispColor color() {
+        return WispColor.of(entityData.get(COLOR));
+    }
+
+    public void setColor(WispColor c) {
+        entityData.set(COLOR, c.ordinal());
+    }
+
+    /** A flame in its colour: the soul fire it always had when blue, a dust of the colour otherwise. */
+    private net.minecraft.core.particles.ParticleOptions flame() {
+        WispColor c = color();
+        return c == WispColor.BLUE ? ParticleTypes.SOUL_FIRE_FLAME : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(c.r, c.g, c.b), 1.1F);
     }
 
     /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
@@ -481,6 +501,9 @@ public final class Wisp extends PathfinderMob {
             case STASH -> {
                 return stashStep(sl, p);
             }
+            case GUIDE -> {
+                return guideStep(sl, p);
+            }
             case SEARCH -> {
                 if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > (selfStarted ? 20 * 6 : 20 * 60)) {
                     task = Task.NONE;
@@ -554,6 +577,70 @@ public final class Wisp extends PathfinderMob {
         taskTicks = 0;
         brief = false;
         stay(20 * 90);
+    }
+
+    /** Leads its player to a place: flies ahead at a pace they can follow, waits when they fall behind, and at the end (opening {@code chest} if there is one) says {@code arrive}. */
+    public void guide(Vec3 to, BlockPos chest, String arrive) {
+        halt();
+        gTo = to;
+        gChest = chest;
+        gLine = arrive;
+        gStage = 0;
+        gWait = 0;
+        gLost = 0;
+        task = Task.GUIDE;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 60 * 6);
+    }
+
+    private boolean guideStep(ServerLevel sl, Player p) {
+        if (taskTicks > 20 * 60 * 6) {
+            closeLid(sl);
+            task = Task.NONE;
+            return false;
+        }
+        switch (gStage) {
+            case 0 -> {
+                double away = distanceTo(p);
+                if (away > 22) {                                                            // they are not keeping up: it waits, bobbing, and gives up after a while
+                    setPos(getX(), getY() + Math.sin(tickCount * 0.2) * 0.01, getZ());
+                    faceOwner(p);
+                    if (++gLost > 20 * 40) {
+                        task = Task.NONE;
+                        tell("I've lost you. Ask me again when you're ready.", true);
+                        return false;
+                    }
+                } else {
+                    gLost = 0;
+                    if (flyTo(gTo, 1.4, away > 10 ? 0.07 : 0.2)) {
+                        gStage = 1;
+                        gWait = gChest != null ? 18 : 6;
+                        if (gChest != null) {
+                            WispStash.lid(sl, gChest, true);
+                            lidOpen = gChest;
+                        }
+                    }
+                }
+            }
+            case 1 -> {
+                faceOwner(p);
+                if (--gWait <= 0) {
+                    tell(gLine, true);
+                    gStage = 2;
+                    gWait = gChest != null ? 100 : 40;
+                }
+            }
+            default -> {
+                faceOwner(p);
+                if (--gWait <= 0) {
+                    closeLid(sl);
+                    task = Task.NONE;
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private void closeLid(ServerLevel sl) {
@@ -857,24 +944,24 @@ public final class Wisp extends PathfinderMob {
                 }
             if (tickCount % 2 == 0) {
                 double a = tickCount * 1.1, r = 1.25 * Math.pow(1 - t, 1.4) + 0.04, h = ground + (y - ground) * (0.15 + 0.85 * t * t);
-                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
+                level().addParticle(flame(), x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
             }
         } else if (tickCount == pop()) {
             for (int i = 0; i < 8; i++) {
                 double a = i / 8.0 * Math.PI * 2, sp = 0.06 + rnd.nextDouble() * 0.05;
-                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.05, Math.sin(a) * sp);
+                level().addParticle(flame(), x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.05, Math.sin(a) * sp);
             }
         } else if (leaving()) {
             int left = entityData.get(LEAVING);
-            if (left % 2 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(left * 0.7) * 0.35, y + (LEAVE - left) * 0.11, z + Math.sin(left * 0.7) * 0.35, 0, 0.03, 0);
+            if (left % 2 == 0) level().addParticle(flame(), x + Math.cos(left * 0.7) * 0.35, y + (LEAVE - left) * 0.11, z + Math.sin(left * 0.7) * 0.35, 0, 0.03, 0);
         } else if (inside()) {
             // glowing within its player: a little blue light now and then at their middle
             Player near = level().getNearestPlayer(this, 6);
             if (near != null && tickCount % 10 == 0)
-                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, near.getX() + (rnd.nextDouble() - 0.5) * 0.7, near.getY() + 0.3 + rnd.nextDouble() * 1.4, near.getZ() + (rnd.nextDouble() - 0.5) * 0.7, 0, 0.02, 0);
+                level().addParticle(flame(), near.getX() + (rnd.nextDouble() - 0.5) * 0.7, near.getY() + 0.3 + rnd.nextDouble() * 1.4, near.getZ() + (rnd.nextDouble() - 0.5) * 0.7, 0, 0.02, 0);
         } else if (tickCount % 14 == 0) {
             // a faint trail, so it is easy to find with the eye
-            level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
+            level().addParticle(flame(), x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
         }
     }
 

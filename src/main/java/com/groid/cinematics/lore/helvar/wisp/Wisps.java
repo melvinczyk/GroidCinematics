@@ -553,6 +553,7 @@ public final class Wisps {
         w.moveTo(at.x, at.y, at.z, p.getYRot(), 0);
         Mood mood = mood(p);
         w.setBrief(brief);
+        w.setColor(WispColor.of(p));
         w.setOwner(p, stayTicks(brief ? Mood.QUIET : mood == Mood.OFF ? Mood.NORMAL : mood));
         if (mood == Mood.FOND) w.setChatty(2);
         level.addFreshEntity(w);
