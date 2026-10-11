@@ -381,6 +381,10 @@ public final class WispMind {
             if (qa != null) return L(fill(qa, level, p));
         }
         switch (parse.intent()) {
+            case COOLDOWN:
+                return cooldowns(level, p, text);
+            case SETTINGS:
+                return settings(level, p);
             case STASH:
                 return WispStash.store(level, p);
             case UNDO:
@@ -505,11 +509,101 @@ public final class WispMind {
         }
     }
 
+    private static final Map<String, String[]> TOGGLE_ON = new HashMap<>(), TOGGLE_OFF = new HashMap<>();
+
+    static {
+        TOGGLE_ON.put("highlight", new String[]{"Highlighting is back on. Ordinary mobs near you only; never bosses.", "Okay, I'll light up what's hunting you again. Small things only."});
+        TOGGLE_OFF.put("highlight", new String[]{"Okay, no more highlighting. Say 'start highlighting again' if you miss it.", "Done: I won't make anything glow. 'Highlight again' undoes it.", "Lights off for mobs. I'll just look at them."});
+        TOGGLE_ON.put("warn", new String[]{"Warnings are back on: creepers, drowning, the Warden, ghasts.", "Okay, I'll shout when something's about to go wrong again."});
+        TOGGLE_OFF.put("warn", new String[]{"Okay, I'll stop warning you about creepers, drowning and the like. 'Start warning me again' undoes it. (I'll still help if you shout.)", "Fine. Your funeral. 'Warn me again' if you change your mind."});
+        TOGGLE_ON.put("quips", new String[]{"Comments are back. Brace yourself.", "Okay, I'll say something about fights and finds again."});
+        TOGGLE_OFF.put("quips", new String[]{"Okay, no more comments on fights, kills or what you craft. 'Start commenting again' undoes it.", "Fine. I'll keep my opinions to myself. For now."});
+        TOGGLE_ON.put("lore", new String[]{"Lore hints are back on. I'll let the odd thing slip.", "Okay, I'll tell you things when you reach them again."});
+        TOGGLE_OFF.put("lore", new String[]{"No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.", "Understood. No spoilers unless you ask for them."});
+        TOGGLE_ON.put("chatter", new String[]{"Chatting again, then. Idle talk is back.", "Okay, I'll make small talk again."});
+        TOGGLE_OFF.put("chatter", new String[]{"Okay. No idle chatter: I'll only speak when you speak to me, or when it matters. 'Chat again' undoes it.", "Understood. Quiet unless spoken to."});
+    }
+
+    /** Minutes asked for ("for 10 minutes", "for an hour"), or -1 if none: a setting stays as they left it unless they gave a time. */
+    private static long explicitMinutes(String text) {
+        List<String> t = WispTalk.tokens(text);
+        for (int i = 0; i < t.size(); i++) {
+            String k = t.get(i);
+            if ((k.equals("hour") || k.equals("hr")) && i > 0 && t.get(i - 1).equals("an") || k.equals("hour")) return i > 0 && t.get(i - 1).matches("\\d{1,2}") ? 60L * Integer.parseInt(t.get(i - 1)) : 60;
+            if ((k.startsWith("min") || k.equals("m")) && i > 0 && t.get(i - 1).matches("\\d{1,3}")) return Math.max(1, Integer.parseInt(t.get(i - 1)));
+        }
+        return -1;
+    }
+
+    private static List<String> toggle(ServerLevel level, ServerPlayer p, String what, boolean on, String text) {
+        RandomSource r = level.random;
+        if (on) {
+            WispBrain.resume(p, what);
+            return L(any(r, TOGGLE_ON.get(what)));
+        }
+        long mins = explicitMinutes(text);
+        WispBrain.pause(p, what, mins < 0 ? Long.MAX_VALUE / 4 : level.getGameTime() + mins * 20 * 60);
+        return L(any(r, TOGGLE_OFF.get(what)) + (mins < 0 ? "" : " (For " + mins + " minute" + (mins == 1 ? "" : "s") + ".)"));
+    }
+
+    private static String span(long sec) {
+        return sec < 90 ? sec + " second" + (sec == 1 ? "" : "s") : Math.round(sec / 60.0) + " minutes";
+    }
+
+    /** "What's your cooldown for healing?": how long each favour rests for this player now (it grows as its regard for them falls), and what is left of it. */
+    private static List<String> cooldowns(ServerLevel level, ServerPlayer p, String text) {
+        long now = level.getGameTime();
+        double f = WispFeelings.cooldownFactor(p, now);
+        List<String> toks = WispTalk.tokens(text);
+        String[][] words = {{"MEND", "heal", "mend", "health", "regen", "healing", "patch"}, {"GLOW", "glow", "glowing"}, {"LANTERN", "light", "lantern", "night", "vision", "dark", "see", "eyes"},
+                {"BREATHE", "breathe", "breathing", "water", "air", "gills", "underwater"}, {"FEATHER", "fall", "feather", "falling", "slow", "land"}, {"SWIFT", "speed", "swift", "fast", "run", "sprint"}, {"CURE", "cure", "poison", "wither", "detox", "clean"}};
+        WispGifts.Gift only = null;
+        boolean ping = false;
+        for (String t : toks) {
+            for (String[] w : words) for (int i = 1; i < w.length; i++) if (t.equals(w[i])) only = WispGifts.Gift.valueOf(w[0]);
+            ping |= t.equals("mark") || t.equals("ping") || t.equals("highlight") || t.equals("highlighting");
+        }
+        String mood = f > 1.2 ? (f >= 3 ? " It's far longer than it was, because you've treated me badly." : " It's longer than usual: I'm not feeling very generous with you.") : f < 0.95 ? " (A bit shorter, because I like you.)" : "";
+        List<String> out = new ArrayList<>();
+        if (ping && only == null) {
+            long left = Math.max(0, (p.getPersistentData().getLong("GroidWispPing") - now + 19) / 20);
+            out.add("Marking a mob rests for " + span(Math.round(25 * f)) + " for you." + (left > 0 ? " Ready in " + span(left) + "." : " Ready now.") + mood);
+            return out;
+        }
+        if (only != null) {
+            long base = Math.round(only.cool * f), left = WispGifts.remaining(p, only, now);
+            out.add("My " + only.name().toLowerCase() + " rests " + span(base) + " for you" + (f > 1.05 ? " (normally " + span(only.cool) + ")" : "") + ". " + (left > 0 ? "Ready in " + span(left) + "." : "Ready now.") + mood);
+            return out;
+        }
+        List<String> bits = new ArrayList<>();
+        for (WispGifts.Gift g : WispGifts.Gift.values()) {
+            long left = WispGifts.remaining(p, g, now);
+            bits.add(g.name().toLowerCase() + " " + span(Math.round(g.cool * f)) + (left > 0 ? " (ready in " + span(left) + ")" : ""));
+        }
+        out.add("Each favour rests: " + String.join(", ", bits) + ".");
+        if (!mood.isEmpty()) out.add(mood.strip());
+        return out;
+    }
+
+    /** What is switched off, as a reply to "what settings do you have" / "what's turned off". */
+    private static List<String> settings(ServerLevel level, ServerPlayer p) {
+        long now = level.getGameTime();
+        List<String> off = new ArrayList<>();
+        String[][] names = {{WispBrain.HIGHLIGHT, "highlighting"}, {WispBrain.WARN, "warnings"}, {WispBrain.QUIPS, "comments"}, {WispBrain.LORE, "lore hints"}, {WispBrain.CHATTER, "idle chatter"}, {WispBrain.PICKUP, "picking up drops"}, {WispBrain.AID, "automatic healing"}};
+        for (String[] n : names) if (WispBrain.paused(p, n[0], now)) off.add(n[1]);
+        List<String> out = new ArrayList<>();
+        out.add(off.isEmpty() ? "Everything's on: highlighting, warnings, comments, lore hints, chatter, picking up, healing." : "Off: " + String.join(", ", off) + ". Everything else is on.");
+        out.add("Voice: " + (!Wisps.hearsVoice(p) ? "off for you" : Wisps.voiceActive.getAsBoolean() ? "on" : "not set up on this server") + ". Chat listening: " + (Wisps.listens(p) ? "on" : "off") + ". Mood: " + Wisps.mood(p).name().toLowerCase() + ".");
+        out.add("Say things like 'stop highlighting', 'stop warning me', 'stop commenting', 'no more lore hints', 'stop the chatter', and 'start ... again'.");
+        return out;
+    }
+
     /** "Stop picking up drops" / "don't heal me unless I ask" / "you can pick up again": a habit it keeps, or lets go of for a while. */
     private static List<String> habits(ServerLevel level, ServerPlayer p, Wisp w, Parse parse, String text) {
         RandomSource r = level.random;
         long now = level.getGameTime();
         String what = parse.slot();
+        if (WispTalk.isToggle(what)) return toggle(level, p, what, parse.intent() == Intent.RESUME, text);
         boolean pick = what.equals("pickup") || what.equals("all"), aid = what.equals("aid") || what.equals("all");
         if (parse.intent() == Intent.RESUME) {
             if (pick) WispBrain.resume(p, WispBrain.PICKUP);
@@ -1170,7 +1264,7 @@ public final class WispMind {
     public static void overhear(ServerPlayer p, String text) {
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return;
         Wisps.Mood mood = Wisps.mood(p);
-        if (mood == Wisps.Mood.QUIET || mood == Wisps.Mood.OFF) return;
+        if (mood == Wisps.Mood.QUIET || mood == Wisps.Mood.OFF || WispBrain.paused(p, WispBrain.CHATTER, level.getGameTime())) return;
         Wisp w = Wisps.existing(level, p);
         if (w == null || w.busy() || w.brief() || !w.idleQuiet() || w.leaving() || w.tickCount < Wisp.RISE + 20) return;
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
@@ -1294,9 +1388,12 @@ public final class WispMind {
         if (!(e instanceof LivingEntity l) || e instanceof ServerPlayer) return L(variant(level.random, "Look at a mob and ask again.", "Point yourself at something alive and ask again.", "I need you to look at it first."));
         CompoundTag d = p.getPersistentData();
         long now = level.getGameTime();
-        if (now < d.getLong("GroidWispPing")) return L("Not so fast. Give me a few seconds.");
-        d.putLong("GroidWispPing", now + 20 * 25);
-        l.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 12, 0, false, false));
+        if (now < d.getLong("GroidWispPing")) return L("Not so fast. Give me " + Math.max(1, (d.getLong("GroidWispPing") - now + 19) / 20) + " seconds.");
+        d.putLong("GroidWispPing", now + Math.round(20 * 25 * WispFeelings.cooldownFactor(p, now)));
+        if (WispBosses.bossLike(l)) return L(variant(level.random, "That one's far too strong for me to light up. I'd rather not poke it.", "Bosses are out of my league. I won't mark that one.", "Not that. It'd notice me. Ask me about something smaller."));
+        if (WispBrain.paused(p, WispBrain.HIGHLIGHT, now)) return L("I'm not highlighting right now. Say 'start highlighting again' if you want it.");
+        if (l.distanceTo(p) > WispBosses.RANGE) return L("Too far for me to light up. Get closer.");
+        WispBosses.highlight(p, l, 20 * 12);
         return L(variant(level.random, "Marked.", "Lit up.", "Got it, glowing.", "There. Everyone can see it now."));
     }
 

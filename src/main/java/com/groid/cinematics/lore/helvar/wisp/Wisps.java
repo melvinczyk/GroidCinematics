@@ -454,7 +454,7 @@ public final class Wisps {
         w.tell(text, false);
         meet(w, p);
         w.stay(stayTicks(mood));
-        if (mark != null && mark.isAlive()) mark.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false));
+        if (mark != null && mark.isAlive()) WispBosses.highlight(p, mark, 200);
         if (kind == Kind.SPARK) {
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1, true, true));
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.4, 0.7, 0.4, 0.02);
@@ -602,7 +602,7 @@ public final class Wisps {
 
     /** Things that are happening this second: a creeper hissing behind them, no air. */
     private static void urgentSenses(ServerLevel level, ServerPlayer p) {
-        if (p.isCreative()) return;
+        if (p.isCreative() || WispBrain.paused(p, WispBrain.WARN, level.getGameTime())) return;
         if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 60 && !p.canBreatheUnderwater()) warn(p, Kind.AIR);
         if (!level.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, p.getBoundingBox().inflate(22), wd -> wd.isAlive() && wd.getTarget() != null).isEmpty()) {
             warn(p, Kind.WARDEN);
@@ -713,6 +713,12 @@ public final class Wisps {
      * {@code summon} is the chance). Never for one who sent it away or asked it to be quiet.
      */
     static boolean remark(ServerPlayer p, double summon, int coolSeconds, String... lines) {
+        return remarkAs(WispBrain.QUIPS, p, summon, coolSeconds, lines);
+    }
+
+    /** As {@link #remark}, for a kind of comment the player can switch off ({@code habit}: "quips", "lore"). */
+    static boolean remarkAs(String habit, ServerPlayer p, double summon, int coolSeconds, String... lines) {
+        if (WispBrain.paused(p, habit, p.serverLevel().getGameTime())) return false;
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return false;
         Mood mood = mood(p);
         if (mood == Mood.OFF || mood == Mood.QUIET) return false;

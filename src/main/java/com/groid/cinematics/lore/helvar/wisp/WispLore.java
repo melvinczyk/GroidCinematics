@@ -103,6 +103,7 @@ final class WispLore {
     static void tick(ServerLevel level, ServerPlayer p) {
         places(level, p);
         ListTag wait = list(p, WAIT);
+        if (WispBrain.paused(p, WispBrain.LORE, level.getGameTime())) return;
         if (wait.isEmpty() || p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, level.getGameTime())) return;
         if (!level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m.isAlive() && m.getTarget() == p).isEmpty()) return;
         String[] f = wait.getString(0).split("\\|", 3);
@@ -118,7 +119,7 @@ final class WispLore {
         }
         boolean hooked = p.getPersistentData().getBoolean(HOOKED);
         String out = (f.length > 2 ? f[2] : "") + line + (hooked ? "" : " (Ask me about it any time.)");
-        if (!Wisps.remark(p, 1.0, 40, out)) return;                          // not now: it stays waiting
+        if (!Wisps.remarkAs(WispBrain.LORE, p, 1.0, 40, out)) return;                          // not now: it stays waiting
         p.getPersistentData().putBoolean(HOOKED, true);
         ListTag seen = list(p, SEEN);
         seen.add(StringTag.valueOf(f[0]));

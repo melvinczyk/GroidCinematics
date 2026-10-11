@@ -660,6 +660,7 @@ public final class Wisp extends PathfinderMob {
             else speak(g);
         } else if (tickCount >= nextChat && !brief) {
             nextChat = tickCount + 20 * 90;
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp && WispBrain.paused(sp, WispBrain.CHATTER, sp.serverLevel().getGameTime())) return;
             if (chatty > 0) chatty--;
             speak(Wisps.idle(random, p));
         }

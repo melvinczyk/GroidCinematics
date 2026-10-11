@@ -43,7 +43,7 @@ import java.util.UUID;
  */
 final class WispBrain {
     /** What a player can switch off. */
-    static final String PICKUP = "pickup", AID = "aid";
+    static final String PICKUP = "pickup", AID = "aid", HIGHLIGHT = "highlight", QUIPS = "quips", LORE = "lore", CHATTER = "chatter", WARN = "warn";
     private static final String PAUSE = "GroidWispPause_", R_HEAL = "GroidWispRHeal", R_CURE = "GroidWispRCure", GRAVE_NUDGE = "GroidWispGraveNudge", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid";
     private static final Map<UUID, Long> COLLECT = new HashMap<>();                    // player -> when to sweep up after a kill
     private record Return(long at, String why) {}
@@ -193,8 +193,7 @@ final class WispBrain {
         if (now >= d.getLong(MARKED))
             for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p))
                 if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
-        if (near != null) {
-            near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
+        if (near != null && WispBosses.highlight(p, near, 20 * 8)) {
             if (now >= d.getLong(MARKED_SAID)) {
                 d.putLong(MARKED_SAID, now + 20 * 90);
                 w.tell(Wisps.pick(level.random, "Heads up. I've marked it.", "Something's onto you. Glowing now, so you can see it.", "Incoming. Marked.", "Company. I've lit it up so you can find it.", "Eyes on. I've put a glow on the nearest one."), false);
