@@ -38,11 +38,12 @@ public final class WispQA {
             "what do you know about {k}", "what can you tell me about {k}", "explain {k}", "explain {k} to me", "give me the lore on {k}", "any info on {k}", "info on {k}", "lore on {k}", "what about {k}", "so what is {k}", "so who is {k}", "what exactly is {k}",
             "who exactly is {k}", "whats {k} all about", "what is {k} all about", "{k} what is it", "{k} who is that", "{k} explain", "can you explain {k}", "what should i know about {k}", "do you know anything about {k}", "have you heard of {k}",
             "what is {k} about", "why does {k} matter", "is {k} dangerous", "how dangerous is {k}", "what is {k} like", "what are {k}", "who are {k}", "whats {k}", "who is {k}", "what is {k}", "hows {k}", "thoughts on {k}", "your thoughts on {k}", "what do you think of {k}",
-            "what do you think about {k}", "do you like {k}", "are you afraid of {k}", "is {k} bad", "is {k} evil", "is {k} strong", "how strong is {k}", "can i beat {k}", "can we beat {k}", "how do i beat {k}", "how do i kill {k}", "how do i fight {k}", "where is {k}", "where can i find {k}"};
+            "what do you think about {k}", "do you like {k}", "are you afraid of {k}", "is {k} bad", "is {k} evil", "is {k} strong", "how strong is {k}", "where is {k}", "where can i find {k}"};
 
     /** The pool that is about a thing: key word -> its pool. */
     private static final Map<String, Pool> OWNER = new HashMap<>();
     private static final Map<String, Ask> OWNER_ASK = new HashMap<>();
+    private static final java.util.Set<String> STRONG = new java.util.HashSet<>();                  // subjects a pool is named for
 
     private static boolean overview(String id) {
         return id.startsWith("who_is_") || id.startsWith("what_is_") || id.startsWith("what_are_") || id.startsWith("who_are_") || id.startsWith("the_") || id.startsWith("feat_what");
@@ -75,6 +76,18 @@ public final class WispQA {
                 }
             }
         }
+        for (Pool pl : by.keySet())                                                  // a pool named for its subject owns it: who_is_helvar -> "helvar", the_titans -> "titan"
+            if (overview(pl.id))
+                for (String part : pl.id.split("_")) {
+                    List<String> m = WispTalk.match(WispTalk.tokens(part));
+                    if (m.size() != 1 || m.get(0).length() < 4 || STOP_KEYS.contains(m.get(0)) || java.util.Set.of("what", "whos", "title", "those", "these", "origin").contains(m.get(0))) continue;
+                    double sc = 200 - pl.id.length() * 0.01;
+                    if (sc > best.getOrDefault(m.get(0), -1.0)) {
+                        best.put(m.get(0), sc);
+                        OWNER.put(m.get(0), pl);
+                        STRONG.add(m.get(0));
+                    }
+                }
         List<Ask> add = new ArrayList<>();
         for (var o : OWNER.entrySet())
             for (String t : ABOUT) {
@@ -187,8 +200,8 @@ public final class WispQA {
         }
         String key = null;                                                       // the most telling word they used: a question that does not share it is about something else
         double keyIdf = 0;
-        for (String k : mapped) if (k != null && OWNER.containsKey(k) && idf(k) > keyIdf) {
-            keyIdf = idf(k);
+        for (String k : mapped) if (k != null && OWNER.containsKey(k) && idf(k) + (STRONG.contains(k) ? 100 : 0) > keyIdf) {
+            keyIdf = idf(k) + (STRONG.contains(k) ? 100 : 0);
             key = k;
         }
         boolean needKey = key != null;
