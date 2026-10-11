@@ -915,6 +915,7 @@ public final class Wisps {
     /** Hooks the voice chat plugin sets when it is running (this class must not touch it directly: voice chat is optional). */
     public static volatile java.util.function.BooleanSupplier voiceActive = () -> false;
     public static volatile java.util.function.Consumer<UUID> voiceLeft = id -> { };
+    public static volatile Runnable voiceReload = () -> { };
 
     /** Does it listen to this player's voice? On unless they turned it off ({@code /wisp voice off}) or it is not listening to them at all. */
     public static boolean hearsVoice(ServerPlayer p) {
@@ -967,7 +968,22 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
+        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).executes(c -> {
+            CommandSourceStack src = c.getSource();
+            net.minecraft.server.MinecraftServer server = src.getServer();
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
+                src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
+                return 0;
+            }
+            src.sendSuccess(() -> Component.literal("Setting up voice hearing: downloading about 65 MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background."), true);
+            com.groid.cinematics.voice.VoiceSetup.run(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"),
+                    m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
+                    ok -> server.execute(() -> {
+                        if (ok) voiceReload.run();
+                        src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
+                    }));
+            return 1;
+        })).executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();

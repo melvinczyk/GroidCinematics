@@ -72,6 +72,12 @@ public class VoiceEars implements VoicechatPlugin {
         reg.registerEvent(MicrophonePacketEvent.class, this::mic);
     }
 
+    /** After {@code /wisp voice setup}: try loading the model again, now that it is there. */
+    public static synchronized void reload() {
+        tried = false;
+        if (api != null) start();
+    }
+
     private static synchronized void start() {
         if (tried || !CineConfig.WISP_VOICE.get()) return;
         tried = true;
@@ -79,7 +85,8 @@ public class VoiceEars implements VoicechatPlugin {
         ready = Vosk.load(new File(FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"), why);
         Wisps.voiceActive = VoiceEars::active;
         Wisps.voiceLeft = VoiceEars::left;
-        org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(ready ? "The Wisp can hear voice chat (Vosk model loaded)." : "The Wisp will not hear voice chat: " + why[0] + " (run tools/setup_vosk.py to set it up).");
+        Wisps.voiceReload = VoiceEars::reload;
+        org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(ready ? "The Wisp can hear voice chat (Vosk model loaded)." : "The Wisp will not hear voice chat: " + why[0] + " (an operator can run /wisp voice setup).");
     }
 
     /** Is voice chat hearing live? (For {@code /wisp voice}.) */
