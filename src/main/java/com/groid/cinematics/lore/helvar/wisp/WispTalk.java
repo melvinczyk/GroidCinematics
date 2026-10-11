@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -240,6 +240,10 @@ public final class WispTalk {
                 "forget the spot", "forget the place", "unsave", "unpin", "delete that spot", "remove that spot", "clear that spot");
         cue(Intent.WAYPOINT_LIST, 2.6, "my waypoints", "waypoints", "waypoint", "list waypoints", "what spots", "what places do you remember", "what do you remember", "saved spots", "my spots", "remembered places", "what spots do you remember",
                 "what have you saved", "what have i saved", "show waypoints", "my places", "saved places", "what do you have saved", "what places");
+        cue(Intent.TIMER, 3.4, "remind me", "set a timer", "set timer", "timer", "timers", "my timers", "alarm", "set an alarm", "wake me", "countdown", "ping me in", "let me know in", "tell me in", "cancel my timers", "cancel the timer",
+                "cancel timer", "any timers", "what timers");
+        cue(Intent.RECIPE, 3.2, "how do i craft", "how do i make", "how to craft", "how to make", "recipe for", "recipe", "recipes", "crafting recipe", "what do i need to make", "what do i need to craft", "can i craft", "can i make",
+                "how is it made", "how do you craft", "how do you make", "what goes into", "ingredients for", "ingredients");
         cue(Intent.MOBCHECK, 1.4, "is there", "are there", "any", "see any", "do you see", "can you see", "spot", "near me", "nearby", "around me", "around");
 
         for (String[] s : new String[][]{

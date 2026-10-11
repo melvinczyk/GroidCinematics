@@ -515,6 +515,10 @@ public final class WispMind {
                 return locate(level, p, parse.slot());
             case THREATS:
                 return threats(level, p);
+            case TIMER:
+                return WispHelp.timer(level, p, text);
+            case RECIPE:
+                return WispHelp.recipe(level, p, text);
             case TIME:
                 return time(level);
             case WEATHER:
@@ -523,6 +527,7 @@ public final class WispMind {
                 return L("Say 'wisp' then: come back, leave, get my sword, collect the drops, what is that, where am I, is there a creeper near me, where's a village.",
                         "Spots: 'remember this as camp', 'where is camp'. Favours: glow, light the way, heal me, cure me, slow fall, water breathing, speed.",
                         "Grab several things at once: 'get 6 diamonds, a nether star and a netherite helmet'. And 'WISP!!!' if you're in trouble.",
+                        "Timers: 'remind me in 10 minutes to eat', 'what timers do I have'. Recipes: 'how do I craft an iron pickaxe' (I'll say what you have of it).",
                         "'Wisp, stop' stops whatever I'm doing (even if I'm inside you). 'Stop picking up drops' or 'don't heal me' pause my habits; 'start picking up again' undoes it.");
             case JOKE:
                 return L(any(r, JOKES));
@@ -629,7 +634,7 @@ public final class WispMind {
             case BLACK -> new String[]{"Black. Dramatic and hard to see. Great for hiding, bad for being a light.", "Going dark. It's a look.", "Black. I'm a very small shadow now."};
             case WHITE -> new String[]{"White. Clean. A bit ghosty. Fine.", "White. I look like a wisp from a storybook.", "Done. White. Pure. Suspiciously pure."};
             case PURPLE -> new String[]{"Purple. Mysterious. Ender-ish, but friendlier.", "Purple it is. Royalty, but small.", "Done. Purple. I feel magical. Technically I am."};
-            default -> new String[]{"Back to blue. Classic. It suits me.", "Blue again. It always felt right.", "Done. Blue. Like a good soul."};
+            default -> new String[]{"Back to cyan. Classic. It suits me.", "Cyan again. It always felt right.", "Done. Cyan. Like a good soul."};
         };
         return L(any(r, lines));
     }
@@ -739,7 +744,7 @@ public final class WispMind {
         CHAT.put("fear", new String[]{"Scared? Only of him. And creepers. And being written down.", "Mostly I'm afraid of the quiet. Then the noise. It's a whole thing."});
         CHAT.put("alive", new String[]{"Alive? Debatable. Present? Absolutely.", "Alive enough to be annoying. That's the dream."});
         CHAT.put("age", new String[]{"Old enough to remember when villagers had no doors. I'm joking. I think.", "I stopped counting. It was getting embarrassing."});
-        CHAT.put("fav", new String[]{"Favourite? Blue. Obviously. And the sound a zombie makes when it can't reach you.", "Torches. I like torches. They're like tiny cousins."});
+        CHAT.put("fav", new String[]{"Favourite? Cyan. Obviously. And the sound a zombie makes when it can't reach you.", "Torches. I like torches. They're like tiny cousins."});
         CHAT.put("friends", new String[]{"Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.", "Family? Not that I know. You're the nearest thing."});
         CHAT.put("helvar", new String[]{"Helvar? I'd rather not say his name twice. He listens for it.", "I don't like him. Or I do, but I'd never say it near a ledger."});
         CHAT.put("mc", new String[]{"I like this world. It has torches, and you.", "Minecraft? It's a good world. Lots of dark. Good for glowing in."});
@@ -1331,7 +1336,7 @@ public final class WispMind {
         hears("wtf bruh damn ffs argh cmon bro", "Rough one, huh?", "Breathe. Everything's fine. Mostly.", "I'd help, but I'm just a light. A very sympathetic light.");
         hears("gg nice pog poggers clutch yay woo sheesh lets", "Ooh, nice.", "Well done! I'm proud. I think.", "Look at you go.");
         hears("lag laggy", "Not me. ...Probably not me.", "It's not lag, it's ghosts.");
-        hears("nether", "The Nether? Take something fireproof. Me? I'm already blue.", "Hot. Don't dig down. I mean it.");
+        hears("nether", "The Nether? Take something fireproof. Me? I'm already cyan.", "Hot. Don't dig down. I mean it.");
         hears("helvar", "Shh! Not so loud. He listens for his name.", "Don't say his name. He might be listening. ...He's not here, right?");
         hears("hungry starving food eat", "Eat something. I'd offer, but I can't hold things. Not even a spoon.", "That stomach noise? Not me.");
         hears("boss", "A boss? I'll hover near the exit. Supportively.", "Good luck. I'll be the glowing thing at the back.");

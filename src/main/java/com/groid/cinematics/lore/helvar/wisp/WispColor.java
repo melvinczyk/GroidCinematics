@@ -6,7 +6,7 @@ import java.util.Locale;
 
 /** The colours a Wisp can be, kept few on purpose. A player picks one ("wisp, turn red", "I like you green"); it is kept on them and every player sees it. */
 public enum WispColor {
-    BLUE("", 0x8FD4FF, 0x0A1C3C, 0.55F, 0.83F, 1.0F),
+    BLUE("", 0x8FF0F2, 0x0A2E30, 0.36F, 0.89F, 0.92F),                      // the cyan of Jaden's Nether Expansion wisp (named BLUE: it is what saved players already have)
     GREEN("_green", 0x8FFFA0, 0x0A3C1C, 0.45F, 1.0F, 0.55F),
     RED("_red", 0xFF8F8F, 0x3C0A0A, 1.0F, 0.35F, 0.35F),
     YELLOW("_yellow", 0xFFF08F, 0x3C340A, 1.0F, 0.93F, 0.4F),
@@ -32,7 +32,7 @@ public enum WispColor {
     }
 
     public String lower() {
-        return name().toLowerCase(Locale.ROOT);
+        return this == BLUE ? "cyan" : name().toLowerCase(Locale.ROOT);
     }
 
     public static WispColor of(int i) {
@@ -40,7 +40,7 @@ public enum WispColor {
         return i < 0 || i >= v.length ? BLUE : v[i];
     }
 
-    /** The colour they chose (blue until they say otherwise). */
+    /** The colour they chose (cyan until they say otherwise). */
     public static WispColor of(Player p) {
         String s = p.getPersistentData().getString(KEY);
         for (WispColor c : values()) if (c.name().equals(s)) return c;
@@ -54,7 +54,7 @@ public enum WispColor {
     /** The colour a word names, or null. */
     public static WispColor word(String w) {
         return switch (w) {
-            case "blue" -> BLUE;
+            case "blue", "cyan", "teal", "turquoise", "aqua" -> BLUE;
             case "green" -> GREEN;
             case "red" -> RED;
             case "yellow" -> YELLOW;
@@ -68,8 +68,8 @@ public enum WispColor {
 
     /** Colours it knows nobody can ask for: it says which ones it can be. */
     public static boolean other(String w) {
-        return java.util.Set.of("pink", "cyan", "brown", "gray", "grey", "teal", "gold", "golden", "silver", "magenta", "lime", "rainbow", "turquoise", "maroon", "beige", "indigo", "lavender", "crimson").contains(w);
+        return java.util.Set.of("pink", "brown", "gray", "grey", "gold", "golden", "silver", "magenta", "lime", "rainbow", "maroon", "beige", "indigo", "lavender", "crimson").contains(w);
     }
 
-    public static final String LIST = "blue, green, red, yellow, orange, black, white or purple";
+    public static final String LIST = "cyan, green, red, yellow, orange, black, white or purple";
 }

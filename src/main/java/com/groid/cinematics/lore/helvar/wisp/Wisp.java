@@ -87,6 +87,9 @@ public final class Wisp extends PathfinderMob {
     private int gStage, gWait, gLost;
     private BlockPos lidOpen;                     // a chest it has open and must close
     private boolean catching;                     // it is flying back to its player's side, not pinned to it
+    private Vec3 ownerPrev = Vec3.ZERO;           // where its player was when it last looked, and how fast they are going (blocks per tick, smoothed)
+    private int ownerPrevTick = -1;
+    private double ownerSpeed;
     private int spokeAt = -9999;                  // tickCount of its last line (server)
     private int byeIn = -1;                       // ticks until it goes, once its farewell is up (server)
     private Runnable onExit;
@@ -884,13 +887,22 @@ public final class Wisp extends PathfinderMob {
         // appears beside them if they are really far away. Close to its place it is held in orbit: it keeps its side however they move.
         Vec3 here = position();
         double dist = here.distanceTo(goal);
-        if (dist > 80) {
+        // a player going fast (elytra, a sprint-jump chain, a fast mount) moves the goal further each tick than it can keep to: it is held to their side for a wider reach, flies back
+        // faster than they go, and is simply put beside them if they have outrun it altogether
+        if (ownerPrevTick >= 0 && tickCount > ownerPrevTick) {
+            double v = p.position().distanceTo(ownerPrev) / (tickCount - ownerPrevTick);
+            ownerSpeed += (Math.min(v, 6.0) - ownerSpeed) * 0.4;
+        }
+        ownerPrev = p.position();
+        ownerPrevTick = tickCount;
+        double sp = ownerSpeed;
+        if (dist > 80 || (sp > 0.8 && dist > 14 + sp * 10)) {
             setPos(goal);
             catching = false;
-        } else if (catching || dist > 3.0) {
-            catching = dist > 0.6;
+        } else if (catching || dist > 3.0 + sp * 5) {
+            catching = dist > 0.6 + sp * 2;
             if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
-            double step = Math.min(dist, Math.max(0.12, Math.min(CATCH_MAX, dist * 0.1 + 0.15)));
+            double step = Math.min(dist, Math.max(0.12, Math.min(CATCH_MAX + sp * 1.6, dist * 0.1 + 0.15 + sp * 1.2)));
             Vec3 next = here.add(goal.subtract(here).scale(step / Math.max(dist, 1.0E-4)));
             setDeltaMovement(next.subtract(here));
             setPos(next);
