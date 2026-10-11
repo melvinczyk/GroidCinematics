@@ -65,6 +65,7 @@ public final class CineNetwork {
         CHANNEL.registerMessage(9, EnteredState.class, (m, b) -> b.writeBoolean(m.on()), b -> new EnteredState(b.readBoolean()), EnteredState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, Fetching.class, (m, b) -> b.writeBoolean(m.on()), b -> new Fetching(b.readBoolean()), Fetching::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(12, WispClick.class, (m, b) -> b.writeVarInt(m.entity()), b -> new WispClick(b.readVarInt()), WispClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(13, WispPhoto.class, (m, b) -> {}, b -> new WispPhoto(), WispPhoto::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(11, PaleOmen.class, (m, b) -> b.writeFloat(m.strength()), b -> new PaleOmen(b.readFloat()), PaleOmen::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
@@ -184,6 +185,14 @@ public final class CineNetwork {
     public record PaleOmen(float strength) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.PaleOmenFx.start(strength)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Wisp counts down and the player's client takes the picture (camera in front, HUD hidden, screenshot, back). */
+    public record WispPhoto() {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.WispPhotoFx.start()));
             ctx.get().setPacketHandled(true);
         }
     }

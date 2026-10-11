@@ -64,6 +64,7 @@ final class WispLore {
 
     /** They brought something down. */
     static void killed(ServerPlayer p, LivingEntity dead) {
+        WispProgress.felled(p, dead);
         var key = ForgeRegistries.ENTITY_TYPES.getKey(dead.getType());
         if (key == null) return;
         String path = key.getPath().toLowerCase(Locale.ROOT);
@@ -102,6 +103,7 @@ final class WispLore {
     /** Every two seconds per player: say the next waiting one if it is a good moment. */
     static void tick(ServerLevel level, ServerPlayer p) {
         places(level, p);
+        WispOffers.tick(level, p);
         ListTag wait = list(p, WAIT);
         if (WispBrain.paused(p, WispBrain.LORE, level.getGameTime())) return;
         if (wait.isEmpty() || p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, level.getGameTime())) return;

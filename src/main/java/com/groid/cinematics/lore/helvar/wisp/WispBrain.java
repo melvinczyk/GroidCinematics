@@ -44,7 +44,7 @@ import java.util.UUID;
 final class WispBrain {
     /** What a player can switch off. */
     static final String PICKUP = "pickup", AID = "aid", HIGHLIGHT = "highlight", QUIPS = "quips", LORE = "lore", CHATTER = "chatter", WARN = "warn";
-    private static final String PAUSE = "GroidWispPause_", R_HEAL = "GroidWispRHeal", R_CURE = "GroidWispRCure", GRAVE_NUDGE = "GroidWispGraveNudge", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid";
+    private static final String PAUSE = "GroidWispPause_", R_HEAL = "GroidWispRHeal", R_CURE = "GroidWispRCure", PAUSE_AT = "GroidWispPauseAt_", GRAVE_NUDGE = "GroidWispGraveNudge", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid";
     private static final Map<UUID, Long> COLLECT = new HashMap<>();                    // player -> when to sweep up after a kill
     private record Return(long at, String why) {}
     private static final Map<UUID, Return> RETURN = new HashMap<>();                   // player -> when their wisp comes back, and why
@@ -58,11 +58,23 @@ final class WispBrain {
     }
 
     static void pause(Player p, String what, long until) {
+        long now = p.level().getGameTime();
+        if (!paused(p, what, now)) p.getPersistentData().putLong(PAUSE_AT + what, now);       // when it was first switched off, so it can ask later
         p.getPersistentData().putLong(PAUSE + what, until);
     }
 
     static void resume(Player p, String what) {
         p.getPersistentData().remove(PAUSE + what);
+        p.getPersistentData().remove(PAUSE_AT + what);
+    }
+
+    /** When this habit was switched off (game tick), or 0 if it was before that was kept. */
+    static long pausedSince(Player p, String what) {
+        return p.getPersistentData().getLong(PAUSE_AT + what);
+    }
+
+    static void markPaused(Player p, String what, long at) {
+        p.getPersistentData().putLong(PAUSE_AT + what, at);
     }
 
     // ---------------------------------------------------------------- reflexes

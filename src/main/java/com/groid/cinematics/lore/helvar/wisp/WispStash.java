@@ -82,6 +82,30 @@ final class WispStash {
      * for some of it. What is taken is in the returned deposits; nothing has been put into a chest yet.
      */
     static Plan plan(ServerLevel level, ServerPlayer p) {
+        return plan(level, p, null);
+    }
+
+    static final String NOTHING = "Nothing in your pack matches what your chests already hold. (I only add to a chest that has that item, and I leave your hotbar, gear and food alone.)";
+
+    /** The kinds of item it would put away, in pack order, one entry per kind: so it can take them one kind at a time. */
+    static List<Item> types(ServerLevel level, ServerPlayer p) {
+        java.util.Set<Item> held = new java.util.HashSet<>();
+        for (BlockEntity be : chests(level, p)) {
+            IItemHandler h = handler(be);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) held.add(h.getStackInSlot(i).getItem());
+        }
+        List<Item> out = new ArrayList<>();
+        Inventory inv = p.getInventory();
+        for (int slot = 9; slot < 36; slot++) {
+            ItemStack s = inv.items.get(slot);
+            if (movable(s) && held.contains(s.getItem()) && !out.contains(s.getItem())) out.add(s.getItem());
+        }
+        return out;
+    }
+
+    /** As {@link #plan(ServerLevel, ServerPlayer)}, but only for {@code only} (null: everything). */
+    static Plan plan(ServerLevel level, ServerPlayer p, Item only) {
         List<BlockEntity> chests = chests(level, p);
         Map<BlockEntity, java.util.Set<Item>> holds = new LinkedHashMap<>();
         for (BlockEntity be : chests) {
@@ -95,7 +119,7 @@ final class WispStash {
         Inventory inv = p.getInventory();
         for (int slot = 9; slot < 36; slot++) {                                // the main pack only: 0-8 is the hotbar
             ItemStack s = inv.items.get(slot);
-            if (!movable(s)) continue;
+            if (!movable(s) || only != null && s.getItem() != only) continue;
             for (var e : holds.entrySet()) {
                 if (!e.getValue().contains(s.getItem())) continue;
                 IItemHandler h = handler(e.getKey());
@@ -111,7 +135,7 @@ final class WispStash {
                 if (s.isEmpty()) break;
             }
         }
-        if (by.isEmpty()) return new Plan(List.of(), "Nothing in your pack matches what your chests already hold. (I only add to a chest that has that item, and I leave your hotbar, gear and food alone.)");
+        if (by.isEmpty()) return new Plan(List.of(), NOTHING);
         p.containerMenu.broadcastChanges();
         p.inventoryMenu.broadcastChanges();
         List<Deposit> out = new ArrayList<>();

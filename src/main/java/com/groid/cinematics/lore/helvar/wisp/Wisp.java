@@ -49,6 +49,7 @@ public final class Wisp extends PathfinderMob {
     /** Who it is held in orbit around (empty while it is off on a task or still gathering): the client draws it at that player's side, exactly, however they move. */
     private static final EntityDataAccessor<java.util.Optional<UUID>> ORBIT = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
@@ -64,7 +65,7 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE, MEET }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE, MEET, TRICK, PHOTO }
     /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
     public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
     private static final int HAUL_MAX = 12;
@@ -79,6 +80,11 @@ public final class Wisp extends PathfinderMob {
     private int taskTicks, insideTicks;
     private double diveSpeed = 0.35;
     private int sStage, sWait;                    // the stash trip: where it is in it, and ticks to wait where it is
+    private final java.util.ArrayDeque<net.minecraft.world.item.Item> stashTypes = new java.util.ArrayDeque<>();     // the kinds still to put away, one at a time
+    private boolean stashStarted;
+    private String trickName = "";
+    private int trickT;
+    private Vec3 trickAt = Vec3.ZERO, trickFwd = new Vec3(0, 0, 1);
     private final java.util.ArrayDeque<WispStash.Deposit> deposits = new java.util.ArrayDeque<>();
     private final java.util.List<WispStash.Move> moves = new java.util.ArrayList<>();
     private Vec3 gTo;                             // the guide trip: where it is leading them, the chest to open there (or null), what it says on arriving
@@ -118,6 +124,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
         entityData.define(RUSH, false);
+        entityData.define(CARRY, ItemStack.EMPTY);
         entityData.define(COLOR, 0);
         entityData.define(ORBIT, java.util.Optional.empty());
     }
@@ -247,6 +254,7 @@ public final class Wisp extends PathfinderMob {
             }
         }
         deposits.clear();
+        stashTypes.clear();
         moves.clear();
         task = Task.NONE;
         stops.clear();
@@ -440,6 +448,7 @@ public final class Wisp extends PathfinderMob {
         if (!(level() instanceof ServerLevel sl)) return;
         Player p = owner == null ? null : sl.getPlayerByUUID(owner);
         if ((p == null || !p.isAlive() || p.isSpectator() || p.level() != level()) && !leaving()) startLeaving();
+        syncCarry();
         if (listenUntil > 0 && tickCount >= listenUntil) {
             listenUntil = 0;
             entityData.set(LISTEN, false);
@@ -503,6 +512,12 @@ public final class Wisp extends PathfinderMob {
             }
             case STASH -> {
                 return stashStep(sl, p);
+            }
+            case TRICK -> {
+                return trickStep(sl, p);
+            }
+            case PHOTO -> {
+                return photoStep(sl, p);
             }
             case GUIDE -> {
                 return guideStep(sl, p);
@@ -576,6 +591,8 @@ public final class Wisp extends PathfinderMob {
     public void stash() {
         halt();
         deposits.clear();
+        stashTypes.clear();
+        stashStarted = false;
         moves.clear();
         task = Task.STASH;
         sStage = 0;
@@ -583,6 +600,146 @@ public final class Wisp extends PathfinderMob {
         taskTicks = 0;
         brief = false;
         stay(20 * 90);
+    }
+
+    // ---------------------------------------------------------------- tricks and the camera
+
+    public static final java.util.List<String> TRICKS = java.util.List.of("flip", "spin", "dance", "sing", "wave", "bow", "fireworks");
+
+    /** Does a trick in front of its player: flies out to a spot ahead of them, then performs it (a flip, a spin, a dance, a song, a wave, a bow, fireworks). */
+    public void trick(String name) {
+        halt();
+        task = Task.TRICK;
+        trickName = name;
+        trickT = 0;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 12);
+    }
+
+    private static final int[] SONG = {0, 4, 7, 12, 7, 4, 9, 7, 5, 4, 2, 0};
+
+    private boolean trickStep(ServerLevel sl, Player p) {
+        trickT++;
+        if (trickT == 1) {
+            Vec3 look = p.getLookAngle(), fwd = new Vec3(look.x, 0, look.z);
+            fwd = fwd.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : fwd.normalize();
+            trickFwd = fwd;
+            trickAt = p.getEyePosition().add(fwd.scale(2.4)).add(0, -0.2, 0);
+        }
+        if (trickT < 14) {                                                                         // out to its spot first
+            flyTo(trickAt, 0.25, 0.4);
+            return true;
+        }
+        int t = trickT - 14;
+        Vec3 right = new Vec3(-trickFwd.z, 0, trickFwd.x), up = new Vec3(0, 1, 0), pos = trickAt, center = p.position().add(0, 1.4, 0);
+        int dur;
+        switch (trickName) {
+            case "flip" -> {
+                dur = 56;
+                double a = Math.PI * 4 * t / dur;                                                     // two loops
+                pos = trickAt.add(up.scale(1.0 - Math.cos(a))).add(trickFwd.scale(Math.sin(a) * 1.0));
+                if (t % 4 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+            }
+            case "spin" -> {
+                dur = 60;
+                double a = Math.PI * 4 * t / dur;                                                     // twice round them
+                pos = center.add(Math.cos(a) * 1.8, 0.2 * Math.sin(a * 3), Math.sin(a) * 1.8);
+                if (t % 3 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+            }
+            case "dance" -> {
+                dur = 90;
+                pos = trickAt.add(right.scale(Math.sin(t * 0.2) * 1.3)).add(trickFwd.scale(Math.sin(t * 0.4) * 0.6)).add(up.scale(Math.sin(t * 0.55) * 0.3));
+                if (t % 5 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, getX(), getY() + 0.5, getZ(), 1, 0.3, 0.2, 0.3, 1.0);
+                if (t % 10 == 0) level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.5F, 0.8F + 0.1F * ((t / 10) % 4));
+            }
+            case "sing" -> {
+                dur = 12 * 9;
+                pos = trickAt.add(up.scale(Math.sin(t * 0.12) * 0.25));
+                if (t % 9 == 0) {
+                    int note = SONG[(t / 9) % SONG.length];
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.7F, (float) Math.pow(2.0, (note - 6) / 12.0));
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, getX(), getY() + 0.6, getZ(), 1, 0.2, 0.1, 0.2, note / 24.0);
+                }
+            }
+            case "wave" -> {
+                dur = 44;
+                pos = trickAt.add(right.scale(Math.sin(t * 0.4) * 0.9));
+                if (t % 6 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 0.3, getZ(), 2, 0.2, 0.2, 0.2, 0.0);
+            }
+            case "bow" -> {
+                dur = 36;
+                pos = trickAt.add(up.scale(-0.7 * Math.sin(Math.PI * t / dur)));
+            }
+            default -> {                                                                             // fireworks
+                dur = 70;
+                pos = trickAt.add(up.scale(0.5 + 0.15 * Math.sin(t * 0.2)));
+                if (t == 6 || t == 26 || t == 46) {
+                    Vec3 b = trickAt.add(up.scale(2.2 + (t == 26 ? 0.6 : 0.0))).add(right.scale(t == 6 ? -0.9 : t == 46 ? 0.9 : 0.0));
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.FIREWORK, b.x, b.y, b.z, 40, 0.5, 0.5, 0.5, 0.12);
+                    level().playSound(null, b.x, b.y, b.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.NEUTRAL, 0.8F, 1.1F);
+                }
+            }
+        }
+        setDeltaMovement(pos.subtract(position()));
+        setPos(pos);
+        if (t >= dur) {
+            task = Task.NONE;
+            tell(TRICK_DONE[random.nextInt(TRICK_DONE.length)], true);
+            return false;
+        }
+        return true;
+    }
+
+    private static final String[] TRICK_DONE = {"Ta-da.", "Thank you, thank you.", "I've been practicing.", "That's all I've got. For now.", "Tip jar's on the left. I don't have a jar."};
+
+    /** Counts down, tells its player's game to take a picture, and goes back. */
+    public void photo() {
+        halt();
+        task = Task.PHOTO;
+        sStage = 0;
+        sWait = 0;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 14);
+    }
+
+    private boolean photoStep(ServerLevel sl, Player p) {
+        Vec3 look = p.getLookAngle(), fwd = new Vec3(look.x, 0, look.z);
+        fwd = fwd.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : fwd.normalize();
+        Vec3 right = new Vec3(-fwd.z, 0, fwd.x), spot = p.position().add(fwd.scale(1.0)).add(right.scale(0.95)).add(0, 1.55, 0);
+        switch (sStage) {
+            case 0 -> {                                                                            // to its spot beside them
+                if (flyTo(spot, 0.15, 0.4) || taskTicks > 20 * 6) {
+                    sStage = 1;
+                    sWait = 0;
+                }
+            }
+            case 1 -> {                                                                            // 3, 2, 1
+                setDeltaMovement(spot.subtract(position()).scale(0.3));
+                setPos(position().add(spot.subtract(position()).scale(0.3)));
+                if (sWait % 20 == 0 && sWait < 60) {
+                    speak(sWait == 0 ? "Hold still. 3" : sWait == 20 ? "2" : "1");
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.NEUTRAL, 0.7F, 1.2F);
+                }
+                if (++sWait >= 66) {
+                    if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.groid.cinematics.net.CineNetwork.send(sp, new com.groid.cinematics.net.CineNetwork.WispPhoto());
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.FLASH, getX(), getY() + 0.3, getZ(), 1, 0, 0, 0, 0);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.8F);
+                    sStage = 2;
+                    sWait = 0;
+                }
+            }
+            default -> {                                                                           // hold the pose until the shot is taken
+                setPos(position().add(spot.subtract(position()).scale(0.3)));
+                if (++sWait >= 24) {
+                    task = Task.NONE;
+                    tell("Got it. It's in your screenshots folder.", true);
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /** Leads its player to a place: flies ahead at a pace they can follow, waits when they fall behind, and at the end (opening {@code chest} if there is one) says {@code arrive}. */
@@ -691,6 +848,25 @@ public final class Wisp extends PathfinderMob {
         lidOpen = null;
     }
 
+    /** What it is carrying is shown beside it (one item of the first stack): the icon follows the haul. */
+    private void syncCarry() {
+        ItemStack show = ItemStack.EMPTY;
+        for (ItemStack st : haul) if (!st.isEmpty()) {
+            show = st;
+            break;
+        }
+        ItemStack cur = entityData.get(CARRY);
+        if (show.isEmpty() ? cur.isEmpty() : ItemStack.isSameItemSameTags(cur, show)) return;
+        ItemStack c = show.copy();
+        c.setCount(1);
+        entityData.set(CARRY, c);
+    }
+
+    /** The item it is carrying, for its icon (empty if none). */
+    public ItemStack carried() {
+        return entityData.get(CARRY);
+    }
+
     /** Gives everything it carries back into its player's pack (what does not fit is dropped at their feet: never lost). */
     private void giveBack(Player p) {
         for (ItemStack st : haul) {
@@ -712,13 +888,28 @@ public final class Wisp extends PathfinderMob {
             case 0 -> {                                                                    // to the player
                 if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) sStage = 1;
             }
-            case 1 -> {                                                                    // take what goes into the chests
+            case 1 -> {                                                                    // take one kind of item, the next in the pack, and nothing else
                 String why = WispStash.check(sl, sp);
-                WispStash.Plan plan = why != null ? new WispStash.Plan(java.util.List.of(), why) : WispStash.plan(sl, sp);
-                if (plan.deposits().isEmpty()) {
+                if (why == null && !stashStarted) {
+                    stashStarted = true;
+                    stashTypes.addAll(WispStash.types(sl, sp));
+                    if (stashTypes.isEmpty()) why = WispStash.NOTHING;
+                }
+                WispStash.Plan plan = null;
+                while (why == null && plan == null && !stashTypes.isEmpty()) {
+                    WispStash.Plan next = WispStash.plan(sl, sp, stashTypes.pollFirst());
+                    if (!next.deposits().isEmpty()) plan = next;                           // nothing fitted this kind any more: on to the next
+                }
+                if (why != null || plan == null && moves.isEmpty()) {
                     task = Task.NONE;
-                    tell(plan.why(), true);
+                    stashTypes.clear();
+                    tell(why != null ? why : WispStash.NOTHING, true);
                     return false;
+                }
+                if (plan == null) {                                                        // that was the last kind
+                    sStage = 5;
+                    taskTicks = 0;
+                    return true;
                 }
                 for (WispStash.Deposit d : plan.deposits()) haul.addAll(d.stacks());
                 deposits.addAll(plan.deposits());
@@ -730,7 +921,7 @@ public final class Wisp extends PathfinderMob {
             case 2 -> {                                                                    // to the next chest
                 WispStash.Deposit d = deposits.peekFirst();
                 if (d == null) {
-                    sStage = 5;
+                    sStage = 6;                                                            // this kind is done: back to them for the next
                     taskTicks = 0;
                 } else if (flyTo(Vec3.atCenterOf(d.pos()).add(0, 0.9, 0), 1.1, STASH_SPEED)) {
                     WispStash.lid(sl, d.pos(), true);
@@ -756,8 +947,15 @@ public final class Wisp extends PathfinderMob {
                     taskTicks = 0;
                 }
             }
-            default -> {                                                                   // back to them with what did not fit
+            case 6 -> {                                                                    // back to them with what of this kind did not fit, then the next kind
                 if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) {
+                    giveBack(sp);
+                    sStage = stashTypes.isEmpty() ? 5 : 1;
+                    taskTicks = 0;
+                }
+            }
+            default -> {                                                                   // all done: say what went where
+                {
                     giveBack(sp);
                     WispStash.remember(sp, sl, moves);
                     String line = moves.isEmpty() ? "None of it would fit. Everything's back in your pack." : "Put away " + WispStash.summary(moves) + ". Say 'undo' within five minutes to take it back.";
@@ -776,6 +974,7 @@ public final class Wisp extends PathfinderMob {
         WispStash.remember(sp, sl, moves);
         moves.clear();
         deposits.clear();
+        stashTypes.clear();
         giveBack(sp);
         task = Task.NONE;
         tell(line, true);
