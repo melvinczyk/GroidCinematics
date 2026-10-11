@@ -49,6 +49,7 @@ public final class Wisp extends PathfinderMob {
     /** Who it is held in orbit around (empty while it is off on a task or still gathering): the client draws it at that player's side, exactly, however they move. */
     private static final EntityDataAccessor<java.util.Optional<UUID>> ORBIT = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
@@ -79,6 +80,8 @@ public final class Wisp extends PathfinderMob {
     private int taskTicks, insideTicks;
     private double diveSpeed = 0.35;
     private int sStage, sWait;                    // the stash trip: where it is in it, and ticks to wait where it is
+    private final java.util.ArrayDeque<net.minecraft.world.item.Item> stashTypes = new java.util.ArrayDeque<>();     // the kinds still to put away, one at a time
+    private boolean stashStarted;
     private final java.util.ArrayDeque<WispStash.Deposit> deposits = new java.util.ArrayDeque<>();
     private final java.util.List<WispStash.Move> moves = new java.util.ArrayList<>();
     private Vec3 gTo;                             // the guide trip: where it is leading them, the chest to open there (or null), what it says on arriving
@@ -118,6 +121,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
         entityData.define(RUSH, false);
+        entityData.define(CARRY, ItemStack.EMPTY);
         entityData.define(COLOR, 0);
         entityData.define(ORBIT, java.util.Optional.empty());
     }
@@ -247,6 +251,7 @@ public final class Wisp extends PathfinderMob {
             }
         }
         deposits.clear();
+        stashTypes.clear();
         moves.clear();
         task = Task.NONE;
         stops.clear();
@@ -440,6 +445,7 @@ public final class Wisp extends PathfinderMob {
         if (!(level() instanceof ServerLevel sl)) return;
         Player p = owner == null ? null : sl.getPlayerByUUID(owner);
         if ((p == null || !p.isAlive() || p.isSpectator() || p.level() != level()) && !leaving()) startLeaving();
+        syncCarry();
         if (listenUntil > 0 && tickCount >= listenUntil) {
             listenUntil = 0;
             entityData.set(LISTEN, false);
@@ -576,6 +582,8 @@ public final class Wisp extends PathfinderMob {
     public void stash() {
         halt();
         deposits.clear();
+        stashTypes.clear();
+        stashStarted = false;
         moves.clear();
         task = Task.STASH;
         sStage = 0;
@@ -691,6 +699,25 @@ public final class Wisp extends PathfinderMob {
         lidOpen = null;
     }
 
+    /** What it is carrying is shown beside it (one item of the first stack): the icon follows the haul. */
+    private void syncCarry() {
+        ItemStack show = ItemStack.EMPTY;
+        for (ItemStack st : haul) if (!st.isEmpty()) {
+            show = st;
+            break;
+        }
+        ItemStack cur = entityData.get(CARRY);
+        if (show.isEmpty() ? cur.isEmpty() : ItemStack.isSameItemSameTags(cur, show)) return;
+        ItemStack c = show.copy();
+        c.setCount(1);
+        entityData.set(CARRY, c);
+    }
+
+    /** The item it is carrying, for its icon (empty if none). */
+    public ItemStack carried() {
+        return entityData.get(CARRY);
+    }
+
     /** Gives everything it carries back into its player's pack (what does not fit is dropped at their feet: never lost). */
     private void giveBack(Player p) {
         for (ItemStack st : haul) {
@@ -712,13 +739,28 @@ public final class Wisp extends PathfinderMob {
             case 0 -> {                                                                    // to the player
                 if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) sStage = 1;
             }
-            case 1 -> {                                                                    // take what goes into the chests
+            case 1 -> {                                                                    // take one kind of item, the next in the pack, and nothing else
                 String why = WispStash.check(sl, sp);
-                WispStash.Plan plan = why != null ? new WispStash.Plan(java.util.List.of(), why) : WispStash.plan(sl, sp);
-                if (plan.deposits().isEmpty()) {
+                if (why == null && !stashStarted) {
+                    stashStarted = true;
+                    stashTypes.addAll(WispStash.types(sl, sp));
+                    if (stashTypes.isEmpty()) why = WispStash.NOTHING;
+                }
+                WispStash.Plan plan = null;
+                while (why == null && plan == null && !stashTypes.isEmpty()) {
+                    WispStash.Plan next = WispStash.plan(sl, sp, stashTypes.pollFirst());
+                    if (!next.deposits().isEmpty()) plan = next;                           // nothing fitted this kind any more: on to the next
+                }
+                if (why != null || plan == null && moves.isEmpty()) {
                     task = Task.NONE;
-                    tell(plan.why(), true);
+                    stashTypes.clear();
+                    tell(why != null ? why : WispStash.NOTHING, true);
                     return false;
+                }
+                if (plan == null) {                                                        // that was the last kind
+                    sStage = 5;
+                    taskTicks = 0;
+                    return true;
                 }
                 for (WispStash.Deposit d : plan.deposits()) haul.addAll(d.stacks());
                 deposits.addAll(plan.deposits());
@@ -730,7 +772,7 @@ public final class Wisp extends PathfinderMob {
             case 2 -> {                                                                    // to the next chest
                 WispStash.Deposit d = deposits.peekFirst();
                 if (d == null) {
-                    sStage = 5;
+                    sStage = 6;                                                            // this kind is done: back to them for the next
                     taskTicks = 0;
                 } else if (flyTo(Vec3.atCenterOf(d.pos()).add(0, 0.9, 0), 1.1, STASH_SPEED)) {
                     WispStash.lid(sl, d.pos(), true);
@@ -756,8 +798,15 @@ public final class Wisp extends PathfinderMob {
                     taskTicks = 0;
                 }
             }
-            default -> {                                                                   // back to them with what did not fit
+            case 6 -> {                                                                    // back to them with what of this kind did not fit, then the next kind
                 if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) {
+                    giveBack(sp);
+                    sStage = stashTypes.isEmpty() ? 5 : 1;
+                    taskTicks = 0;
+                }
+            }
+            default -> {                                                                   // all done: say what went where
+                {
                     giveBack(sp);
                     WispStash.remember(sp, sl, moves);
                     String line = moves.isEmpty() ? "None of it would fit. Everything's back in your pack." : "Put away " + WispStash.summary(moves) + ". Say 'undo' within five minutes to take it back.";
@@ -776,6 +825,7 @@ public final class Wisp extends PathfinderMob {
         WispStash.remember(sp, sl, moves);
         moves.clear();
         deposits.clear();
+        stashTypes.clear();
         giveBack(sp);
         task = Task.NONE;
         tell(line, true);

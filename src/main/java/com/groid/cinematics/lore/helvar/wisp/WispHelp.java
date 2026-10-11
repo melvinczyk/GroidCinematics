@@ -41,7 +41,7 @@ public final class WispHelp {
             Map.entry("six", 6), Map.entry("seven", 7), Map.entry("eight", 8), Map.entry("nine", 9), Map.entry("ten", 10), Map.entry("fifteen", 15), Map.entry("twenty", 20), Map.entry("thirty", 30),
             Map.entry("forty", 40), Map.entry("forty five", 45), Map.entry("sixty", 60));
     private static final Set<String> STOP = Set.of("wisp", "how", "do", "i", "can", "make", "craft", "a", "an", "the", "some", "recipe", "recipes", "for", "to", "what", "need", "needed", "ingredients", "build", "create",
-            "me", "my", "you", "does", "it", "take", "is", "are", "of", "need", "needs", "requires", "require", "crafting", "get", "give", "tell", "show", "please", "pls", "would", "could", "will", "new", "i'd", "id");
+            "me", "my", "you", "does", "it", "take", "is", "are", "of", "needs", "requires", "require", "crafting", "get", "give", "tell", "show", "please", "pls", "would", "could", "will", "new", "i'd", "id");
 
     private WispHelp() {}
 

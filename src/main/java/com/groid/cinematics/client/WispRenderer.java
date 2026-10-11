@@ -69,6 +69,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         Vec3 d = w.orbitShift(partial);
         if (d == null) {
             super.render(w, yaw, partial, ps, buffers, light);
+            carried(w, ps, buffers, partial);
             return;
         }
         // drawn at its place at its player's side, which is wherever their own settings put it, not where the server had it: so it turns to face them from where it is drawn
@@ -83,6 +84,20 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         ps.pushPose();
         ps.translate(d.x, d.y, d.z);
         super.render(w, yaw, partial, ps, buffers, light);
+        carried(w, ps, buffers, partial);
+        ps.popPose();
+    }
+
+    /** What it is carrying (fetching, putting away), floating over it and turning, so you can see which thing it is taking. */
+    private static void carried(Wisp w, PoseStack ps, MultiBufferSource buffers, float partial) {
+        var st = w.carried();
+        if (st.isEmpty() || w.isInvisible()) return;
+        float t = w.tickCount + partial;
+        ps.pushPose();
+        ps.translate(0.0, 0.62 + 0.05 * Math.sin(t * 0.15), 0.0);
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(t * 4F));
+        ps.scale(0.42F, 0.42F, 0.42F);
+        Minecraft.getInstance().getItemRenderer().renderStatic(st, net.minecraft.world.item.ItemDisplayContext.GROUND, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ps, buffers, w.level(), w.getId());
         ps.popPose();
     }
 
@@ -120,7 +135,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         float in = Math.min(1F, age / 6F), out = Math.max(0F, Math.min(1F, (life - age) / 8F)), a = in * out;
         if (a <= 0.03F) return false;
         Font font = mc.font;
-        List<FormattedCharSequence> lines = font.split(Component.literal(said), 150);
+        List<FormattedCharSequence> lines = font.split(com.groid.cinematics.lore.helvar.wisp.WispText.style(said), 150);
         int width = 0;
         for (FormattedCharSequence l : lines) width = Math.max(width, font.width(l));
         float pad = 5F, lh = 10F, bw = width + pad * 2, bh = lines.size() * lh + pad * 2 - 2F;
@@ -142,7 +157,18 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         Matrix4f tm = new Matrix4f(m).translate(0F, 0F, -0.03F);
         for (int i = 0; i < lines.size(); i++) {
             FormattedCharSequence l = lines.get(i);
-            font.drawInBatch(l, -font.width(l) / 2F, y0 + pad + i * lh, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+            float[] x = {-font.width(l) / 2F};
+            float y = y0 + pad + i * lh, clock = w.tickCount + partial;
+            int[] n = {0};
+            l.accept((idx, style, cp) -> {                                                   // a letter at a time, so a keyword can wiggle
+                var one = FormattedCharSequence.codepoint(cp, style);
+                boolean key = style.getColor() != null && style.getColor().getValue() == com.groid.cinematics.lore.helvar.wisp.WispText.KEY;
+                float dy = key ? (float) Math.sin(clock * 0.45F + n[0] * 0.8F) * 1.3F : 0F;
+                font.drawInBatch(one, x[0], y + dy, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+                x[0] += font.width(one);
+                n[0]++;
+                return true;
+            });
         }
         ps.popPose();
         return true;

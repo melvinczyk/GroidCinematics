@@ -408,6 +408,10 @@ public final class WispMind {
             String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN ? 0.6 : 0.8);
             if (qa != null) return L(fill(qa, level, p));
         }
+        if (parse.intent() == Intent.YES || parse.intent() == Intent.NO) {                  // an answer to "want me to start again?"
+            List<String> offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
+            if (offer != null) return offer;
+        }
         switch (parse.intent()) {
             case FIND:
                 return WispFind.where(level, p, w, WispTalk.tokens(text));
@@ -524,11 +528,18 @@ public final class WispMind {
             case WEATHER:
                 return weather(level);
             case HELP:
-                return L("Say 'wisp' then: come back, leave, get my sword, collect the drops, what is that, where am I, is there a creeper near me, where's a village.",
-                        "Spots: 'remember this as camp', 'where is camp'. Favours: glow, light the way, heal me, cure me, slow fall, water breathing, speed.",
-                        "Grab several things at once: 'get 6 diamonds, a nether star and a netherite helmet'. And 'WISP!!!' if you're in trouble.",
-                        "Timers: 'remind me in 10 minutes to eat', 'what timers do I have'. Recipes: 'how do I craft an iron pickaxe' (I'll say what you have of it).",
-                        "'Wisp, stop' stops whatever I'm doing (even if I'm inside you). 'Stop picking up drops' or 'don't heal me' pause my habits; 'start picking up again' undoes it.");
+                if (WispGuide.send(p, text)) return L("That part's in your chat. Say " + WispText.k("help") + " on its own for everything.");
+                return L("It's all written in your chat: everything I do, by topic.", "Say " + WispText.k("wisp, help chests") + " (or fetch, favours, bosses, places...) for just one part.");
+            case PROGRESS:
+                return WispProgress.next(p);
+            case BOSSCOUNT:
+                return WispProgress.count(p);
+            case DAYS:
+                return WispExtras.days(level, p);
+            case ITEMINFO:
+                return WispExtras.itemInfo(p);
+            case PACKSPACE:
+                return WispExtras.packSpace(level, p);
             case JOKE:
                 return L(any(r, JOKES));
             case WHO:
