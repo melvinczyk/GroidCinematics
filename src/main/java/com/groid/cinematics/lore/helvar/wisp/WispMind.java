@@ -404,7 +404,7 @@ public final class WispMind {
             default -> 0;
         };
         Intent qin = parse.intent();
-        if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.WHO || qin == Intent.HOWRU || qin == Intent.ACK || qin == Intent.LORE || qin == Intent.STATUS || qin == Intent.HELP) {
+        if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.WHO || qin == Intent.HOWRU || qin == Intent.ACK || qin == Intent.LORE || qin == Intent.STATUS) {                    // (HELP is not here: "wisp help" must reach the real list, not a Q&A line that merely mentions it)
             String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN ? 0.6 : 0.8);
             if (qa != null) return L(fill(qa, level, p));
         }
