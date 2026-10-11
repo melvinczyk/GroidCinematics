@@ -394,7 +394,7 @@ public final class WispMind {
                     text = m.guessText;
                     toks = WispTalk.tokens(text);
                 }
-                parse = new Parse(m.guess, WispTalk.slotFor(m.guess, text), 3, null);
+                parse = new Parse(m.guess, WispSense.slot(m.guess, text, null), 3, null);
             } else {
                 if (parse.intent() == Intent.NO && !m.guessText.isEmpty()) WispLearn.no(m.guessText, m.guess);
                 parse = new Parse(Intent.ACK, "", 1.5, null);
@@ -435,10 +435,10 @@ public final class WispMind {
         if (!heard.changed()) {                                             // ("and 2 iron ingots too" after a fetch still goes to the fetch first: unknown() tries it before asking)
             Intent pi = parse.intent();
             WispSense.Guess doubt = pi == Intent.UNKNOWN ? null : WispSense.doubt(said, parse);
-            WispSense.Verdict v = pi == Intent.UNKNOWN || doubt != null && parse.score() < WispSense.BARELY ? WispSense.unknown(said) : null;
+            WispSense.Verdict v = pi == Intent.UNKNOWN || WispSense.overrules(said, parse, doubt) ? WispSense.unknown(said) : null;
             if (v != null && v.act()) {
                 Intent gi = v.guess().intent();
-                String slot = WispTalk.slotFor(gi, text);
+                String slot = WispSense.slot(gi, text, v.guess().like());
                 if (gi == Intent.FEEL) {                                            // a feeling worded like none it knows: the one it is nearest
                     WispAffect.Affect a = v.guess().like() == null ? null : WispAffect.read(v.guess().like());
                     slot = a == null ? "LOVE" : a.kind().name();

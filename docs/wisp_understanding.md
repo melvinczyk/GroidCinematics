@@ -18,13 +18,15 @@ No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar
    - Asked only when the phrasebook could not read a message, or read it weakly as something that acts. It runs on its own thread before the message reaches the server thread (`WispSense.prepare`).
    - It never overrides a firm reading, and never acts on its own for drastic intents (stash, go away, pause, fetch, waypoints...). For those it asks "Did you mean '...'?", and a "yes" acts on the original words.
    - `/wisp brain` shows its state. `wispBrain=false` turns it off.
+   - Besides the phrasebook it learns whole sentences from `wisp_brain_examples.txt` (`INTENT|slot|sentence`): about 420 written by hand (including real requests and voice-slip noise, as UNKNOWN, from the server's unread log) and about 2,700 made by `tools/gen_brain_examples.py` (frames x items x player dressing and typos; edit the script, then run it). The gift, chat and tally tables join the index too. A slotted reading (GIFT, LOCATE, LORE, TALLY, CHAT) whose words name no slot takes the slot of the sentence it was found nearest (`WispSense.slot`).
+   - A reading that rests on a loose cue (one covering at most half of a sentence of 3+ words: "run" in "make me run faster", `WispTalk.loose`) is overruled when the brain is sure (`SURE` 0.93) of something else; drastic intents are still asked about.
    - Phrases learned from "did you mean...?" answers (`WispLearn`, `config/groidcinematics_wisp_learned.txt`) join the phrasebook at server start and as they are learned.
 4. **No brain installed**: naive Bayes trained from the phrasebook at server start (`WispBayes`). Its confidence is unreliable, so it only ever asks, never acts.
 
 Tests (no game needed):
 - `WispTalk --cases tools/wisp_cases.txt`: single sentences (regression).
 - `WispContext --cases tools/wisp_context_cases.txt`: conversations.
-- `WispSense <brain dir> tools/wisp_heldout.txt tools/wisp_cases.txt`: held-out wordings. It shows the phrasebook alone, the model alone, and the two together; use it to tune `ACT` / `ASK` / `DOUBT_SIM`.
+- `WispSense <brain dir> tools/wisp_heldout.txt tools/wisp_cases.txt`: held-out wordings (sets 1 to 4). It shows the phrasebook alone, the model alone, and the two together; use it to tune `ACT` / `ASK` / `DOUBT_SIM`.
 - In game: `./gradlew runClient -Pautoshot=wispcontext`.
 
 Measured at 0.43.0 (held-out set of 103 wordings, not in the phrasebook):
@@ -62,6 +64,17 @@ Measured at 0.48.0, model alone (no phrasebook), summed over heldout + heldout2 
 
 bge-base is a little better but three times the size and slower to embed the phrasebook on a server; larger models (e5-base, arctic-m, nomic, gte-base) were not pursued. A softmax classifier trained over the phrase points did worse than the vote (82 vs 88 on heldout). A model can be swapped by replacing `model.onnx` / `vocab.txt` and adding `brain.properties` (`pooling=cls|mean`, `prefix=...`); the thresholds `ACT` / `ASK` are tuned for bge-small.
 
+Measured at 0.49.0 with the brain examples and the loose-cue rule. `tools/wisp_heldout4.txt` (147 wordings) was written before the examples and is the cleanest measure; nothing in the held-out sets is in the examples (the generator drops any line they use).
+
+| Set | Model alone 0.48.0 | Model alone 0.49.0 | Together 0.48.0 (right / wrong / asked) | Together 0.49.0 |
+|---|---|---|---|---|
+| heldout | 89 | 101 | 106 / 4 / 5 | 107 / 4 / 4 |
+| heldout2 | 100 | 110 | 113 / 5 / 4 | 116 / 5 / 1 |
+| heldout3 | 93 | 110 | 101 / 14 / 9 | 106 / 11 / 8 |
+| heldout4 | 102 | 132 | 127 / 13 / 6 | 129 / 10 / 8 |
+
+The model alone now reads more of the held-out wordings than the phrasebook alone. Most remaining wrongs are firm phrasebook readings (score 2.6+ on a cue covering most of the sentence), which the brain is not allowed to overrule. The index is about 17,800 phrases (about 50 s to embed on Apple silicon, 27 MB).
+
 A feeling read only weakly as a request ("I had a rough day" as the time) now gives way to the feeling.
 
 Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).
@@ -74,4 +87,4 @@ Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); d
 4. The result is cached as `config/groidcinematics_brain/index-<hash>.bin`. It is rebuilt only when the phrasebook or model changes (that is, after a mod update that touches `wisp_lexicon.txt`).
 - No internet on the server: run `/wisp brain setup` in a single-player world on a machine of the same OS/CPU architecture, then copy `config/groidcinematics_brain/` to the server's `config/` folder (the `index-*.bin` can be copied too, to skip the first embedding). The native library is per platform: a jar set up on a Mac will not run on a Linux server.
 - Turn it off with `wispBrain=false` in the server config; the files can then be deleted.
-- Memory: the phrase index is about 16 MB (some 10,500 phrases x 384 floats), plus the ONNX session's native memory for a 34 MB model. Each unknown message is embedded on its own thread.
+- Memory: the phrase index is about 27 MB (some 17,800 phrases x 384 floats), plus the ONNX session's native memory for a 34 MB model. Each unknown message is embedded on its own thread.

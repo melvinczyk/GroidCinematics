@@ -741,6 +741,18 @@ public final class WispTalk {
         };
     }
 
+    /**
+     * Does a reading rest on a cue that covers at most half of a sentence of three or more words ("run" in "make me run faster", "help me" in "help me find an
+     * ancient city")? Such a reading may be overruled by a sure brain ({@link WispSense#overrules}). False when no cue of the intent was set off at all.
+     */
+    static boolean loose(String text, Intent i) {
+        List<String> m = match(tokens(text));
+        if (m.size() < 3) return false;
+        int best = 0;
+        for (Cue c : CUES) if (c.intent == i && c.words.length > best && find(m, c.words) >= 0) best = c.words.length;
+        return best > 0 && best * 2 <= m.size();
+    }
+
     /** The cues a sentence sets off, strongest first: for working out why it was read the way it was ({@code --why}). */
     static List<String> why(String text) {
         List<String> m = match(tokens(text)), out = new ArrayList<>();
