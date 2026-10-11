@@ -1154,9 +1154,9 @@ public final class Wisp extends PathfinderMob {
         stay(20 * 120);
     }
 
-    /** In front of {@code x}, a little below their eyes, where they will see it. */
+    /** In front of {@code x}, well below their eyes and a few blocks out, so its bubble and the gift over its head stay on screen. */
     private static Vec3 before(Player x) {
-        return x.getEyePosition().add(Vec3.directionFromRotation(0, x.getYRot()).scale(1.7)).add(0, -0.15, 0);
+        return x.getEyePosition().add(Vec3.directionFromRotation(0, x.getYRot()).scale(2.4)).add(0, -0.85, 0);
     }
 
     private void vanish(ServerLevel sl) {
