@@ -69,6 +69,11 @@ public final class WispGifts {
         return now >= p.getPersistentData().getLong("GroidWispGift_" + g.name());
     }
 
+    /** Seconds until {@code g} is ready for this player (0 if it is). */
+    static long remaining(ServerPlayer p, Gift g, long now) {
+        return Math.max(0, (p.getPersistentData().getLong("GroidWispGift_" + g.name()) - now + 19) / 20);
+    }
+
     /** Says what happened (null: it is doing it, and says so itself). */
     static List<String> give(ServerLevel level, ServerPlayer p, Wisp w, Gift g) {
         if (w.busy()) return List.of("One thing at a time.");
@@ -81,7 +86,7 @@ public final class WispGifts {
         }
         if (g == Gift.MEND && p.getHealth() >= p.getMaxHealth() - 1) return List.of("You look fine to me.");
         if (g == Gift.CURE && !p.hasEffect(MobEffects.POISON) && !p.hasEffect(MobEffects.WITHER)) return List.of("Nothing to cure. Not poisoned, not withering. Yet.");
-        d.putLong(key, now + 20L * g.cool);
+        d.putLong(key, now + Math.round(20L * g.cool * WispFeelings.cooldownFactor(p, now)));
         WispBrain.acted(p, now);
         w.tell(g.ask(w.getRandom()), true);
         if (g == Gift.GLOW) {
@@ -212,7 +217,7 @@ public final class WispGifts {
         if (!hunters.isEmpty()) {
             net.minecraft.world.entity.Mob near = hunters.get(0);
             for (var m : hunters) if (m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
-            near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
+            WispBosses.highlight(p, near, 20 * 8);
             net.minecraft.world.phys.Vec3 v = near.position().subtract(p.position()), look = p.getLookAngle();
             double len = Math.max(0.01, Math.hypot(v.x, v.z)), dot = (look.x * v.x + look.z * v.z) / (len * Math.max(0.01, Math.hypot(look.x, look.z))), cross = look.x * v.z - look.z * v.x;
             String side = dot > 0.5 ? "ahead of you" : dot < -0.5 ? "behind you" : cross < 0 ? "to your left" : "to your right";

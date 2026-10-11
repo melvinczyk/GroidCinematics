@@ -1,0 +1,2158 @@
+# Wisp item reactions. Format: =group, @ when (wear|hold|any), ~ lowercase id substrings, n:/s:/k: lines.
+# Ids verified against the pack's mod jars and kubejs/exported armor/weapon dumps.
+
+=netherite_opal_armor
+@ wear
+~ oresabovediamonds:netherite_opal_helmet
+~ oresabovediamonds:netherite_opal_chestplate
+~ oresabovediamonds:netherite_opal_leggings
+~ oresabovediamonds:netherite_opal_boots
+n: How did you get that much opal?
+n: Netherite and opal together. It looks heavy and very pleased with itself.
+n: I have never seen so much shine on one person. Bing.
+s: Netherite opal. Of course you wear the shiny thing.
+s: Fancy. Do try not to stand in lava to test it again.
+k: {me}, that armor suits you. Very hard to look at, very hard to hurt. Good.
+k: All that opal and I still think you are the brightest thing in the room.
+
+=netherite_opal_tools
+@ hold
+~ oresabovediamonds:netherite_opal_sword
+~ oresabovediamonds:netherite_opal_axe
+n: Netherite opal in your hand. You are collecting the whole set, aren't you.
+n: That blade has a pale shimmer. I am a little jealous.
+s: Opal and netherite. You really are trying to outshine me.
+k: Carry it well, {me}. It looks like it was made for you.
+
+=black_opal_armor
+@ wear
+~ oresabovediamonds:black_opal_helmet
+~ oresabovediamonds:black_opal_chestplate
+~ oresabovediamonds:black_opal_leggings
+~ oresabovediamonds:black_opal_boots
+n: Black opal. Dark on the outside, little flickers of color underneath.
+n: That armor has a gloss to it. I like it.
+s: Black opal. Dramatic. Of course.
+k: The colors in that armor catch my light so nicely. Thank you for standing in it.
+
+=black_opal_tools
+@ hold
+~ oresabovediamonds:black_opal_sword
+~ oresabovediamonds:black_opal_axe
+n: A black opal blade. It looks dark until I shine on it.
+n: Pretty edge on that one. Bing.
+s: Careful with the pretty blade. It does not care about your feelings.
+k: It suits you. I will light the way for it.
+
+=amethyst_armor
+@ wear
+~ oresabovediamonds:amethyst_helmet
+~ oresabovediamonds:amethyst_chestplate
+~ oresabovediamonds:amethyst_leggings
+~ oresabovediamonds:amethyst_boots
+n: Amethyst armor. You chime a little when you move.
+n: A walking geode. I approve.
+s: A walking geode. Subtle.
+k: Purple suits you, {me}.
+
+=amethyst_weapons
+@ hold
+~ oresabovediamonds:amethyst_sword
+~ oresabovediamonds:amethyst_axe
+n: Amethyst edge. Pretty, and I assume sharp.
+n: It sparkles nearly as well as I do.
+s: Sparkly. Is it for fighting or for decor?
+k: I like how it catches my light.
+
+=netherite_armor
+@ wear
+~ minecraft:netherite_helmet
+~ minecraft:netherite_chestplate
+~ minecraft:netherite_leggings
+~ minecraft:netherite_boots
+n: Netherite. Somebody dug a long way for that.
+n: The good stuff. Ancient debris does not come easy.
+s: Netherite. Good. Maybe the mobs will stop noticing you.
+k: Plain old netherite, and you wear it like it matters. Stay safe.
+
+=diamond_armor
+@ wear
+~ minecraft:diamond_helmet
+~ minecraft:diamond_chestplate
+~ minecraft:diamond_leggings
+~ minecraft:diamond_boots
+n: Diamond armor. Classic. Reliable.
+n: A little shine on you. Bing.
+s: Diamond in this pack? Brave. Or lazy.
+k: Shiny and sturdy. Like you.
+
+=turtle_helmet
+@ wear
+~ minecraft:turtle_helmet
+n: A turtle shell on your head. Very dignified.
+n: Good for the water, I hear. I am not a water light.
+s: Nice hat, {me}. You look like a tiny roof.
+k: I like the shell. It makes you look softer.
+
+=elytra
+@ wear
+~ minecraft:elytra
+~ enderite_elytra
+~ ignitium_elytra
+~ tarantula_hawk_elytra
+n: Wings. I will try to keep up.
+n: You could just jump off something. I would follow. Probably.
+s: Please do not fly into the ceiling again.
+k: Go on, then. I will fly beside you.
+
+=totem_of_undying
+@ hold
+~ minecraft:totem_of_undying
+n: A totem. Hold it close, it is the second chance you hopefully will not need.
+n: I would rather you never needed that thing. But I am glad you have it.
+s: Holding a totem. A little pessimistic, are we?
+k: Keep it close. I would like you to stay.
+
+=shulker_shell_armor
+@ wear
+~ minecraft:shulker_shell_helmet
+~ legendary_monsters:shulker_
+~ shulker_shell_chestplate
+n: Shulker shell armor. It looks like a purple fortress with legs.
+n: Lots of little purple shells. Cute and a bit rude.
+s: You are wearing something that once tried to shoot you.
+k: Purple and pretty. Good armor, good you.
+
+=aether_valkyrie_armor
+@ wear
+~ aether:valkyrie_
+n: Valkyrie armor. White and gold, like something out of the clouds.
+n: Aether armor. You look ready to be worshipped.
+s: Valkyrie armor. Try to be humble about it.
+k: You look like you belong in the sky. I will follow.
+
+=aether_gravitite_armor
+@ wear
+~ aether:gravitite_
+n: Gravitite armor. Shiny, a little pink, very Aether.
+n: You look lighter. I do not know if that is true.
+s: Pink armor. Brave.
+k: A very pretty suit. I like it on you.
+
+=aether_zanite_armor
+@ wear
+~ aether:zanite_
+n: Zanite armor. Blue like a clear sky.
+n: Those little blue gems are lovely.
+s: Zanite. Do not trust the sky.
+k: The blue suits you, {me}.
+
+=aether_neptune_armor
+@ wear
+~ aether:neptune_
+n: Neptune armor. Wet colors, very calm.
+n: It looks like it was soaked in the ocean and loved it.
+s: Neptune armor. For the days you decide to be soggy.
+k: Calm colors on you. I like them.
+
+=aether_phoenix_armor
+@ wear
+~ aether:phoenix_
+~ lost_aether_content:phoenix_
+n: Phoenix armor. Warm. I am a bit warmer standing near you.
+n: Red and orange and very loud.
+s: Do not stand next to anything flammable, please.
+k: You look warm and brave. Stay that way.
+
+=aether_obsidian_armor
+@ wear
+~ aether:obsidian_
+n: Obsidian armor. Dark, heavy and a bit smug.
+n: A suit of obsidian. You will be hard to move.
+s: Obsidian. You are going to be slow, are you not.
+k: You look like a small mountain. A friendly one.
+
+=aether_sentry_boots
+@ wear
+~ aether:sentry_boots
+n: Sentry boots. Little glowing steps.
+n: I am looking at your feet and they look sentient.
+s: Strange boots. Are they judging me?
+k: Boots with a heartbeat. I like them.
+
+=deep_aether_skyjade_armor
+@ wear
+~ deep_aether:skyjade_
+n: Skyjade armor. Green and glossy.
+n: A very soft green. Easy on my eyes.
+s: Jade. You look expensive. Do not lose it.
+k: That green suits you. Bing.
+
+=deep_aether_stratus_armor
+@ wear
+~ deep_aether:stratus_
+n: Stratus armor. Light and cloud-colored.
+n: It looks almost too pretty to be armor.
+s: Wear it. Do not get it dirty.
+k: Cloud colors on you, {me}. Nice.
+
+=ancient_aether_valkyrum
+@ wear
+~ ancient_aether:valkyrum_
+n: Valkyrum armor. Old Aether metal, and it looks it.
+n: There is some very old history in that suit.
+s: It is old and it is pretty. Unlike some people.
+k: Old and proud. I like it.
+
+=lost_aether_agility
+@ wear
+~ lost_aether_content:agility_
+n: Agility armor. Light on its feet, I hope.
+n: It looks quick. Hopefully you are too.
+s: Quick armor. Do not let it go to your head.
+k: Quick and careful. That is you, {me}.
+
+=cataclysm_cursium_armor
+@ wear
+~ cataclysm:cursium_
+n: Cursium armor. Sea-green and sunk deep. Someone drowned for that.
+n: That is Cataclysm armor from the Cursed Pyramid. It looks hard to get.
+s: That armor came from a very old pyramid. It probably remembers you.
+k: Stay out of the deep, {me}. You look good in that though.
+
+=cataclysm_ignitium_armor
+@ wear
+~ cataclysm:ignitium_
+n: Ignitium armor. It looks like it was forged in something furious.
+n: That thing came off a very large, very angry flame. Bing.
+s: Please do not be a threat to your own furniture.
+k: You wear fire very well. Please stay out of the actual fire.
+
+=cataclysm_bone_reptile
+@ wear
+~ cataclysm:bone_reptile_
+n: Bone reptile armor. Nothing says homey like a spine.
+n: That is a lot of bone. It looks old and a little cranky.
+s: A bone suit. You look like a dinner plate.
+k: Bones can be pretty. On you, they are.
+
+=cataclysm_bloom_pauldrons
+@ wear
+~ cataclysm:bloom_stone_pauldrons
+n: Bloom stone pauldrons. Flowers on stone. Soft and sturdy.
+n: There are tiny flowers growing on your shoulders.
+s: Flowers on your shoulders. Do not cry about it.
+k: Flowers suit you. Bing.
+
+=cataclysm_monstrous_helm
+@ wear
+~ cataclysm:monstrous_helm
+n: The Monstrous Helm. That is a pretty big head to carry around.
+n: A helmet with a lot of opinions.
+s: Nice helm. Try not to mistake yourself for a boss.
+k: Big helm, big heart, {me}.
+
+=enderite_armor
+@ wear
+~ enderite:enderite_
+~ enderite:gilded_enderite_
+n: Enderite. Purple and heavy, and somewhat unfriendly.
+n: Enderite armor. Somebody went far for that.
+s: Enderite. Hide it from the endermen, please.
+k: Enderite on you looks proper. I will help you stand guard.
+
+=legendary_monsters_armor
+@ wear
+~ legendary_monsters:annihilator_
+~ legendary_monsters:atmospheric_
+~ legendary_monsters:blastproof_
+~ legendary_monsters:fiery_
+n: Legendary Monsters armor. Someone beat something big for that.
+n: That is trophy armor. I can tell by how loud it is.
+s: Dressed up in the corpses of monsters. Very tasteful.
+k: You wear your victories well, {me}.
+
+=legendary_monsters_mossy_armor
+@ wear
+~ legendary_monsters:mossy_
+~ legendary_monsters:chorus_mask
+~ legendary_monsters:withered_ribcage
+n: That looks like it was earned from something in a legend.
+n: Odd armor. Lots of character.
+s: Interesting fashion. I will keep my opinions in my pocket.
+k: Odd and mighty. Very you.
+
+=immersive_armors_divine
+@ wear
+~ immersive_armors:divine_
+n: Divine armor. White and gold and very smug.
+n: You look like you are about to give a sermon.
+s: Divine? We will see.
+k: A bit holy, a bit sweet. You, I mean.
+
+=immersive_armors_wither
+@ wear
+~ immersive_armors:wither_
+n: Wither armor. Black and spooky. It looks right at home in the Nether.
+n: Looks like it hums quietly. I do not trust it.
+s: Wearing a wither on your sleeve. Bold.
+k: I will stay close, just in case it starts hissing.
+
+=immersive_armors_robes
+@ wear
+~ immersive_armors:robe_
+~ immersive_armors:steampunk_
+~ immersive_armors:warrior_
+n: A very stylish set. You look ready for an adventure.
+n: Nicely tailored. I like the cut.
+s: Very dramatic outfit. I have seen worse.
+k: You look wonderful in that, {me}.
+
+=immersive_armors_heavy
+@ wear
+~ immersive_armors:heavy_
+~ immersive_armors:prismarine_
+~ immersive_armors:slime_
+~ immersive_armors:bone_
+n: Interesting armor set. It has a lot of personality.
+n: I like how it clanks. Or squelches.
+s: That is some creative armor. Not a compliment.
+k: Strange but dear to me. Like you.
+
+=alexscaves_diving
+@ wear
+~ alexscaves:diving_
+n: A diving suit. For visiting places with no light, which is rude to me.
+n: Sealed up tight. I wonder what it smells like in there.
+s: A diving suit. Please do not take me down there.
+k: You will be fine underwater. I will wait on the dock.
+
+=alexscaves_hazmat
+@ wear
+~ alexscaves:hazmat_
+n: Hazmat gear. Fashionable and probably safe.
+n: The glow in the cave is not for visiting without that.
+s: Hazmat. Should I be worried about what you stepped in?
+k: Please be careful out there. I will glow at you from a safe distance.
+
+=alexscaves_darkness_cloak
+@ wear
+~ alexscaves:cloak_of_darkness
+~ alexscaves:hood_of_darkness
+n: A cloak of darkness. I am bothered.
+n: It eats light. I am a little offended.
+s: Cloak of darkness. Excellent. Now I cannot find you.
+k: You can wear the dark, as long as I can find you in it.
+
+=alexscaves_primordial
+@ wear
+~ alexscaves:primordial_
+n: Primordial armor. Hairy and ancient and probably smelly.
+n: Looks like prehistoric fashion. It works.
+s: Primordial. You look ready to club something.
+k: A tiny caveperson. Bing.
+
+=alexscaves_rainbounce_gingerbread
+@ wear
+~ alexscaves:rainbounce_
+~ alexscaves:gingerbread_
+n: Strange and cheerful. It makes me smile a little.
+n: It looks like something out of a candy shop.
+s: You look like dessert. Do not get eaten.
+k: Sweet look, {me}. It fits.
+
+=alexsmobs_wearables
+@ wear
+~ alexsmobs:fedora
+~ alexsmobs:sombrero
+~ alexsmobs:moose_headgear
+~ alexsmobs:novelty_
+n: A very silly hat. Wear it with pride.
+n: I never thought a hat could say so much.
+s: That hat is an opinion. Your opinion.
+k: I like your hat. Truly.
+
+=alexsmobs_creature_armor
+@ wear
+~ alexsmobs:centipede_
+~ alexsmobs:crocodile_
+~ alexsmobs:emu_
+~ alexsmobs:froststalker_
+n: Armor made of creatures. Nature did a lot of the work.
+n: Somebody hunted a thing for that.
+s: Wearing the creatures you hunted. Sweet.
+k: It looks good on you, {me}.
+
+=alexsmobs_other
+@ wear
+~ alexsmobs:roadrunner_
+~ alexsmobs:rocky_
+~ alexsmobs:flying_fish_
+~ alexsmobs:frontier_
+n: Strange armor. Everyone has their style.
+n: Whatever this is made from, it is interesting.
+s: That is a choice.
+k: You wear it like a champion.
+
+=alexsmobs_other_2
+@ wear
+~ alexsmobs:unsettling_kimono
+~ alexsmobs:spiked_turtle_shell
+n: Strange armor. Everyone has their style.
+n: Whatever this is made from, it is interesting.
+s: That is a choice.
+k: You wear it like a champion.
+
+=aquamirae_abyssal
+@ wear
+~ aquamirae:abyssal_
+n: Abyssal armor. It looks like it was wrung out of the deep.
+n: Abyssal gear. You got it from something frightening, did you not.
+s: It looks like it still drips. Please do not drip on me.
+k: Dark and glistening. Stay dry and stay safe.
+
+=aquamirae_terrible
+@ wear
+~ aquamirae:terrible_helmet
+~ aquamirae:terrible_chestplate
+~ aquamirae:terrible_leggings
+~ aquamirae:terrible_boots
+n: Terrible armor, they call it. It looks almost proud of that.
+n: A terrible name for a fierce set. Bing.
+s: Terrible armor. Truth in naming.
+k: Nothing terrible about you, {me}.
+
+=aquamirae_salvager
+@ wear
+~ aquamirae:salvager_
+n: Salvager gear. Someone scavenged the sea for that.
+n: It looks like it has a story about a ship.
+s: Salvager. Is that polite for scavenger?
+k: Scrappy and clever. Nice.
+
+=aquaculture_neptunium
+@ wear
+~ aquaculture:neptunium_helmet
+~ aquaculture:neptunium_chestplate
+~ aquaculture:neptunium_leggings
+~ aquaculture:neptunium_boots
+n: Neptunium armor. From the deep, from the fishing tales.
+n: It looks like it knows every wave.
+s: You are armored against fish. Brave.
+k: Sea-blue and steady. I like it.
+
+=arkane_domains_armor
+@ wear
+~ arkane_domains:guard_armor
+~ arkane_domains:ice_bound_armor
+n: Arkane Domains armor. It has the hush of a dungeon.
+n: It looks ancient and cold.
+s: Armor from a dungeon. Is it haunted or just heavy?
+k: You look steady in it. I will glow ahead of you.
+
+=blazegear_armor
+@ wear
+~ blazegear:brimsteel_
+~ blazegear:nethersteel_
+n: Blaze armor. It looks warm just standing there.
+n: Forged in the Nether, for the Nether. It looks content.
+s: Warm armor. Do not hug anyone.
+k: I like how it glows. Almost like me.
+
+=block_factorys_bosses_armor
+@ wear
+~ block_factorys_bosses:dragon_bones_
+~ block_factorys_bosses:knight_
+n: Boss gear. It looks hard-won.
+n: Armor off a boss. I can tell by the dents.
+s: Wearing the boss loot. Good for you.
+k: You earned that, {me}. I watched.
+
+=cursed_epic_paladins
+@ wear
+~ epicpaladins:arclight_
+~ epicpaladins:assassin_
+~ epicpaladins:bloodstone_
+~ epicpaladins:cryorium_
+n: Epic Paladins armor. It looks like it has a title.
+n: Knights and assassins and ice. You are quite a collection.
+s: Very paladin. Please do not preach.
+k: A paladin suits you, {me}.
+
+=epic_paladins_light
+@ wear
+~ epicpaladins:jade_
+~ epicpaladins:knight_
+~ epicpaladins:moonlight_
+~ epicpaladins:sculk_
+n: Paladin gear. Shiny and honorable-looking.
+n: Moonlight, jade, sculk. Hard to pick a favorite.
+s: Very knightly. I see you.
+k: It looks lovely on you.
+
+=skarrier_armor
+@ wear
+~ skarrier_mobs:crushing_pauldron
+~ skarrier_mobs:quake_boots
+~ skarrier_mobs:resisteel_
+n: Skarrier gear. Heavy things from heavy mobs.
+n: Looks like it hits back.
+s: That armor can take a hit. Your pride can not.
+k: Sturdy gear. I will rest on your shoulder.
+
+=stalwart_dungeons_armor
+@ wear
+~ stalwart_dungeons:chorundum_armor
+~ stalwart_dungeons:tungsten_
+~ stalwart_dungeons:warted_tungsten_
+n: Dungeon armor. It looks like it came out of the deep.
+n: Tungsten and chorundum. A lot of dungeon in that.
+s: Stalwart. That means stubborn, right?
+k: Strong and steady, like you.
+
+=twilight_forest_armor
+@ wear
+~ twilightforest:arctic_
+~ twilightforest:yeti_
+n: Arctic armor. Warm on the outside, cold on the inside.
+n: Furry and thick. It looks like a hug from a yeti.
+s: You smell like a yeti. I think.
+k: Fluffy. I like that on you.
+
+=twilight_forest_metal
+@ wear
+~ twilightforest:ironwood_
+~ twilightforest:steeleaf_
+~ twilightforest:knightmetal_
+n: Twilight Forest metal. Old forest magic in the seams.
+n: That armor remembers a lot of trees.
+s: Nice. Maybe skip the trolls next time.
+k: Strong and green. Like you.
+
+=twilight_forest_fiery
+@ wear
+~ twilightforest:fiery_
+n: Fiery armor. It looks like it was cooked in a hydra.
+n: Hot and rare. It glows a little, which is rude to me.
+s: That is made of a dragon. Hydra. Whatever. Do not brag.
+k: You look like a small sun. I am jealous.
+
+=twilight_forest_boss_armor
+@ wear
+~ twilightforest:naga_
+~ twilightforest:phantom_
+n: A boss armor from the Twilight Forest. It has a presence.
+n: Scales or ghosts. Either way, it looks like it hurt to earn.
+s: A bit smug in that set, are we?
+k: Proud of you, {me}.
+
+=fromtheshadows_armor
+@ wear
+~ fromtheshadows:crust_
+~ fromtheshadows:diabolium_
+~ fromtheshadows:plague_doctor_mask
+n: Dark gear. It looks like a story you do not want to hear.
+n: That armor feels cold.
+s: Plague doctor. I will keep a distance.
+k: You look very dashing, in a creepy way.
+
+=galosphere_sterling
+@ wear
+~ galosphere:sterling_
+n: Sterling armor. Silver and bright. We match.
+n: Polished silver and a glow. Fancy.
+s: Silver. Please do not get tarnished.
+k: Silver is my color. Nice choice.
+
+=majruszs_armor
+@ wear
+~ majruszsdifficulty:enderium_
+~ majruszsdifficulty:tattered_
+n: Strange gear for a strange place. I like it.
+n: Looks well-loved. Or well-worn.
+s: You look like you lost a fight with a tailor.
+k: Rough and lovely. I like it.
+
+=mutant_armor
+@ wear
+~ mutantmonsters:mutant_skeleton_
+~ mutantmore:mutant_wither_skeleton_
+~ mutantmore:hog_helm
+n: That is armor made of something that was very large and very angry.
+n: Mutant bones. I will not ask what happened.
+s: You are wearing a mutant. I will take that in.
+k: Brave of you. I like it.
+
+=opposing_force_armor
+@ wear
+~ opposing_force:recon_knight_
+~ opposing_force:slug_baron_
+~ opposing_force:deepwoven_
+~ opposing_force:moon_shoes
+n: Opposing Force gear. Weird and a bit scary.
+n: I do not recognize half of what you are wearing.
+s: A slug baron? You are going to need a bath.
+k: Odd and wonderful. Like you.
+
+=opposing_force_materials
+@ wear
+~ opposing_force:emerald_
+~ opposing_force:stone_
+~ opposing_force:bone_helmet
+~ opposing_force:wooden_
+n: Humble armor. It does the job.
+n: Not fancy, but it counts.
+s: Wooden armor. Cute.
+k: Plain is fine. You make it look good.
+
+=enemy_expansion_armor
+@ wear
+~ enemyexpansion:headbiter
+~ enemyexpansion:horsehead
+~ enemyexpansion:meathead
+~ enemyexpansion:phantasm
+n: That is a head you are wearing. A whole head.
+n: Enemy Expansion. The mobs went for style.
+s: A mob on your head. Very fashionable.
+k: Silly and wonderful. I like it.
+
+=enemy_expansion_armor_2
+@ wear
+~ enemyexpansion:silverhead
+n: That is a head you are wearing. A whole head.
+n: Enemy Expansion. The mobs went for style.
+s: A mob on your head. Very fashionable.
+k: Silly and wonderful. I like it.
+
+=endermanoverhaul_armor
+@ wear
+~ endermanoverhaul:badlands_
+~ endermanoverhaul:savanna_
+~ endermanoverhaul:snowy_
+n: Enderman fashion. They have been wearing it for years.
+n: Looks like the endermen made it. They did not mind.
+s: Please do not stare at anyone.
+k: I like the look.
+
+=mobcompack_monocle_gluttony
+@ wear
+~ mobcompack:rose_tinted_monocle
+~ mobcompack:symbol_of_gluttony
+n: A monocle. Very distinguished. Bing.
+n: Symbol of gluttony. I have no comment.
+s: Gluttony. You said it, not me.
+k: Distinguished and a little greedy. I adore you.
+
+=more_critters_gear
+@ wear
+~ more_critters:iropod_helmet
+~ more_critters:nautical_helmet
+~ more_critters:pirate_
+~ more_critters:sturdy_
+n: Strange gear. I like it.
+n: Pirate stuff. Do we have a ship?
+s: Pirate. Do you plan to plunder me?
+k: Aye, I will be your parrot. A glowing one.
+
+=netherman_azazel
+@ wear
+~ netherman:azazel_
+n: Azazel armor. It sounds like a prayer and looks like a nightmare.
+n: A lot of dark and a bit of fire. Bing.
+s: Please do not summon anything in that.
+k: Dark things can be dear to me too.
+
+=pumpkin_armor
+@ wear
+~ realmrpg_creep:pumpkin_armor
+n: A pumpkin armor. It is the cutest threat I have seen today.
+n: Spooky and orange and probably smells nice.
+s: A pumpkin. Do not smash yourself.
+k: Seasonal and sweet. I like it.
+
+=spelunkers_gear
+@ wear
+~ spelunkers_charm:mining_
+~ spelunkers_charm:candle_
+n: Spelunker gear. I am competing with the candle.
+n: A little light on your head. Lovely. I mean competing.
+s: A candle on your head. That is my job.
+k: Fine, there can be two lights. Just this once.
+
+=dungeon_now_loading_spawner
+@ wear
+~ dungeonnowloading:spawner_
+n: Spawner armor. Skeletons are going to take it personally.
+n: It has the feel of a mob cage. I do not love that.
+s: It is a bit sinister. I approve and fear it.
+k: Wear it well, {me}. Stay safe.
+
+=wkcr_armor
+@ wear
+~ wkcr:hive_armor
+~ wkcr:beetroot_helmet
+~ wkcr:carrot_boots
+n: Hive armor, a beetroot helmet, carrot boots. Practical and cute.
+n: Vegetables for armor. Okay, then.
+s: You are dressed like a salad.
+k: I love the silly. Do not change.
+
+=hadean_breathe_gear
+@ wear
+~ hadean_breathe:enforcer_
+~ hadean_breathe:platinum_
+~ hadean_breathe:flame_copper_
+n: Hadean gear. It looks like it came from a very hot place.
+n: Platinum, copper and fire. Pretty and a little dangerous.
+s: You look like you got lost in a forge.
+k: Warm colors on you. Good.
+
+=hadean_breathe_ghost_warrior
+@ wear
+~ ghost_warrior_
+n: Ghost warrior armor. I am not that spooky, but it is.
+n: A suit with a lot of ghost. I hope it is friendly.
+s: Ghost armor. I do not like competition.
+k: You look brave. Be careful, {me}.
+
+=ghost_steel_netherworld
+@ any
+~ netherworld_katana
+~ immortal_sword
+~ immortal_axe
+~ immortal_staff
+n: That feels like something from the Nameless boss tales. Bing.
+n: A blade of ghost and shadow. It looks like it hums.
+s: That looks like trouble. Your kind of trouble, in fact.
+k: I trust you with it. Just a little.
+
+=iron_golem_backpack
+@ wear
+~ travelersbackpack:
+n: A backpack. I hope there is room for me.
+n: You carry a lot. I carry exactly nothing. Bing.
+s: Your backpack is nicer than my home. I am a light.
+k: A very nice pack. Always pack a snack for me.
+
+=travelers_netherite_backpack
+@ wear
+~ travelersbackpack:netherite
+~ travelersbackpack:dragon
+~ travelersbackpack:wither
+n: A big backpack from a big place. It looks heavy.
+n: That one is built different.
+s: Overpacked again. How does it fit?
+k: A mighty pack. I am proud of it.
+
+=curios_wearable_artifacts_hats
+@ wear
+~ artifacts:anglers_hat
+~ artifacts:cowboy_hat
+~ artifacts:villager_hat
+~ artifacts:superstitious_hat
+n: A hat from the Artifacts. Silly and magic.
+n: Fun hat. Does it do something? Probably.
+s: Nice hat. Is it for hiding?
+k: I like the hat. You wear it well.
+
+=curios_wearable_artifacts_hats_2
+@ wear
+~ artifacts:novelty_drinking_hat
+~ artifacts:plastic_drinking_hat
+n: A hat from the Artifacts. Silly and magic.
+n: Fun hat. Does it do something? Probably.
+s: Nice hat. Is it for hiding?
+k: I like the hat. You wear it well.
+
+=artifacts_boots
+@ wear
+~ artifacts:aqua_dashers
+~ artifacts:bunny_hoppers
+~ artifacts:kitty_slippers
+~ artifacts:running_shoes
+n: Special shoes. They look made for something.
+n: Interesting footwear. I will watch your feet.
+s: Those shoes are going to lead you into trouble.
+k: Good shoes. Please do not wander too far.
+
+=artifacts_boots_2
+@ wear
+~ artifacts:steadfast_spikes
+~ artifacts:rooted_boots
+~ artifacts:snowshoes
+~ artifacts:flippers
+n: Special shoes. They look made for something.
+n: Interesting footwear. I will watch your feet.
+s: Those shoes are going to lead you into trouble.
+k: Good shoes. Please do not wander too far.
+
+=artifacts_necklaces
+@ wear
+~ artifacts:cross_necklace
+~ artifacts:flame_pendant
+~ artifacts:panic_necklace
+~ artifacts:shock_pendant
+n: A pendant. Nice and shiny.
+n: A small charm with a big reputation.
+s: Pendants. Always a bit dramatic.
+k: It looks lovely, {me}.
+
+=artifacts_necklaces_2
+@ wear
+~ artifacts:thorn_pendant
+~ artifacts:charm_of_sinking
+n: A pendant. Nice and shiny.
+n: A small charm with a big reputation.
+s: Pendants. Always a bit dramatic.
+k: It looks lovely, {me}.
+
+=artifacts_hands
+@ wear
+~ artifacts:fire_gauntlet
+~ artifacts:power_glove
+~ artifacts:vampiric_glove
+~ artifacts:feral_claws
+n: Fancy hand gear. You look strong.
+n: Gloves, claws. I enjoy the drama.
+s: Hands off the villagers, please.
+k: Careful with those, {me}.
+
+=artifacts_hands_2
+@ wear
+~ artifacts:digging_claws
+~ artifacts:pocket_piston
+n: Fancy hand gear. You look strong.
+n: Gloves, claws. I enjoy the drama.
+s: Hands off the villagers, please.
+k: Careful with those, {me}.
+
+=artifacts_vampiric
+@ wear
+~ artifacts:vampiric_glove
+n: The Vampiric Glove. It takes a little life as it gives some.
+n: Vampire thing. Do not take a bite of me.
+s: Hands to yourself. I am only a light.
+k: A tiny bit of vampire is attractive. Tiny.
+
+=artifacts_scarves_misc
+@ wear
+~ artifacts:lucky_scarf
+~ artifacts:scarf_of_invisibility
+~ artifacts:snorkel
+~ artifacts:night_vision_goggles
+n: A little something from the Artifacts. Everyone needs one.
+n: I would love to know what that does.
+s: Another trinket. You collect them like crumbs.
+k: Your treasures are tiny and wonderful, like you.
+
+=artifacts_scarves_misc_2
+@ wear
+~ artifacts:universal_attractor
+~ artifacts:obsidian_skull
+~ artifacts:crystal_heart
+n: A little something from the Artifacts. Everyone needs one.
+n: I would love to know what that does.
+s: Another trinket. You collect them like crumbs.
+k: Your treasures are tiny and wonderful, like you.
+
+=artifacts_scarf_invisibility
+@ wear
+~ artifacts:scarf_of_invisibility
+n: Scarf of invisibility. I can still see you. Light does that.
+n: Now you are hiding. I am looking right at you.
+s: Invisible. Good. That is a relief to everyone.
+k: I will always find you, even if no one else can.
+
+=artifacts_helium_flamingo
+@ any
+~ artifacts:helium_flamingo
+~ artifacts:cloud_in_a_bottle
+~ artifacts:umbrella
+n: Fun item. I wish I had one.
+n: You look ready to float away. Please do not.
+s: A flamingo. You are being silly again.
+k: I love that one. Do not change.
+
+=artifacts_food_hold
+@ hold
+~ artifacts:eternal_steak
+~ artifacts:everlasting_beef
+~ artifacts:onion_ring
+~ artifacts:whoopee_cushion
+n: Good snack, good prank. Whichever it is.
+n: I cannot eat, but I like watching.
+s: Eating again, are we? Or pranking? Either way, pathetic.
+k: Share a bite? I will pretend to eat it.
+
+=artifacts_food_hold_2
+@ hold
+~ artifacts:golden_hook
+n: Good snack, good prank. Whichever it is.
+n: I cannot eat, but I like watching.
+s: Eating again, are we? Or pranking? Either way, pathetic.
+k: Share a bite? I will pretend to eat it.
+
+=artifacts_chorus_totem
+@ hold
+~ artifacts:chorus_totem
+n: A chorus totem. It looks like it hops through the air.
+n: Teleport on demand. I would like one.
+s: Do not teleport away from me.
+k: Pop away and then come back, {me}.
+
+=relic_ring_belts
+@ wear
+~ relics:bastion_ring
+~ relics:camouflage_ring
+~ relics:delay_ring
+~ relics:leather_belt
+n: A relic. It carries some old magic.
+n: Relics get stronger with use, if I remember right. I will watch.
+s: Wearing relics. I hope it is not just for show.
+k: Old magic suits you, {me}.
+
+=relic_ring_belts_2
+@ wear
+~ relics:hunter_belt
+~ relics:drowned_belt
+n: A relic. It carries some old magic.
+n: Relics get stronger with use, if I remember right. I will watch.
+s: Wearing relics. I hope it is not just for show.
+k: Old magic suits you, {me}.
+
+=relic_boots
+@ wear
+~ relics:amphibian_boot
+~ relics:aqua_walker
+~ relics:ice_skates
+~ relics:magma_walker
+n: Special boots. They look well-traveled.
+n: Walking on water and magma is a talent. I just float.
+s: Fancy feet. Do not skate into a wall.
+k: Good boots. Keep going, I will keep up.
+
+=relic_boots_2
+@ wear
+~ relics:roller_skates
+~ relics:old_boot
+n: Special boots. They look well-traveled.
+n: Walking on water and magma is a talent. I just float.
+s: Fancy feet. Do not skate into a wall.
+k: Good boots. Keep going, I will keep up.
+
+=relic_necklaces
+@ wear
+~ relics:jellyfish_necklace
+~ relics:reflection_necklace
+~ relics:spider_necklace
+~ relics:holy_locket
+n: A relic charm. Quiet and strong.
+n: I like the little ones the most.
+s: Pretty necklace. Does it do anything, or is it a feeling?
+k: It suits you, {me}.
+
+=relic_necklaces_2
+@ wear
+~ relics:scarab_talisman
+~ relics:ghost_skin_talisman
+n: A relic charm. Quiet and strong.
+n: I like the little ones the most.
+s: Pretty necklace. Does it do anything, or is it a feeling?
+k: It suits you, {me}.
+
+=relic_magic_mirror
+@ hold
+~ relics:magic_mirror
+~ relics:space_dissector
+~ relics:horse_flute
+~ relics:infinity_ham
+n: A relic in your hand. It looks like something out of a treasure story.
+n: Strange thing. Strange magic. I like it.
+s: Pulling out a relic. Dramatic. Show-off.
+k: Use it wisely, {me}. I trust you.
+
+=relic_magic_mirror_2
+@ hold
+~ relics:shadow_glaive
+~ relics:blazing_flask
+~ relics:solid_snowball
+n: A relic in your hand. It looks like something out of a treasure story.
+n: Strange thing. Strange magic. I like it.
+s: Pulling out a relic. Dramatic. Show-off.
+k: Use it wisely, {me}. I trust you.
+
+=relic_gloves_hold
+@ wear
+~ relics:rage_glove
+~ relics:wool_mitten
+~ relics:enders_hand
+n: A relic glove. Interesting.
+n: Do not punch me. I am light.
+s: A glove that makes you angry? You did not need that.
+k: Rage gloves, soft heart. I know you.
+
+=relic_misc_wear
+@ wear
+~ relics:elytra_booster
+~ relics:arrow_quiver
+~ relics:midnight_robe
+~ relics:slime_heart
+n: A relic. It hums when you are not looking.
+n: Another relic. You are building a museum.
+s: More relics. Are you hoarding?
+k: You carry good things. They look better on you.
+
+=relic_misc_wear_2
+@ wear
+~ relics:stellar_catalyst
+~ relics:spore_sack
+~ relics:lucky_horseshoe
+~ relics:fragrant_flower
+n: A relic. It hums when you are not looking.
+n: Another relic. You are building a museum.
+s: More relics. Are you hoarding?
+k: You carry good things. They look better on you.
+
+=morerelics_wonder_of_u
+@ wear
+~ morerelics:wonder_of_u
+n: Wonder of U. That one is boss-guarded. I can feel it humming.
+n: Rare relic. That is a very tough one to earn.
+s: Wonder of U. Are you showing off? I think so.
+k: I am so proud you got it, {me}.
+
+=morerelics_heavy_hitters
+@ wear
+~ morerelics:king_crimson
+~ morerelics:made_in_heaven
+~ morerelics:mass_gauntlet
+n: That is a very serious relic. Someone worked for it.
+n: Powerful stuff. Handle it with care.
+s: Oh, the really powerful relic. Do not let it go to your head.
+k: Be careful with it, {me}. I like you in one piece.
+
+=morerelics_opal_necklace
+@ wear
+~ morerelics:opal_necklace
+n: The Opal Necklace. It carries a bubble-shaped shield, I think.
+n: A pretty one. It matches the armor.
+s: More opal. Are you collecting it all?
+k: It is beautiful, {me}. Wear it a while.
+
+=morerelics_crown
+@ wear
+~ morerelics:crown_of_the_legend
+~ morerelics:tyrant_mask
+n: A crown, a mask. You look like you rule something.
+n: Heavy thing to wear, I imagine.
+s: Your majesty. May I leave now?
+k: A crown for my favorite person. Bing.
+
+=morerelics_amulets_hold
+@ wear
+~ morerelics:slumbering_amulet
+~ morerelics:whispering_amulett
+~ morerelics:whims_of_fate
+n: A quiet amulet. It whispers a little.
+n: Old magic. Soft and old.
+s: What is it whispering about? Me?
+k: I like the whisper. It sounds like you.
+
+=morerelics_wearables
+@ wear
+~ morerelics:bionic_eye
+~ morerelics:biojoint
+~ morerelics:thermoseismic_heart
+~ morerelics:vertebrax
+n: Strange relic. It looks like it has gears.
+n: Part machine, part magic. I like it.
+s: A machine on you. I am not sure I trust that.
+k: Interesting. Whatever it is, I like it on you.
+
+=morerelics_wearables_2
+@ wear
+~ morerelics:gravitum_glove
+~ morerelics:gravitum_strider
+~ morerelics:swiftedge
+n: Strange relic. It looks like it has gears.
+n: Part machine, part magic. I like it.
+s: A machine on you. I am not sure I trust that.
+k: Interesting. Whatever it is, I like it on you.
+
+=morerelics_other
+@ wear
+~ morerelics:shieldweave_cape
+~ morerelics:runic_plate
+~ morerelics:twin_fangs
+~ morerelics:converging_orb
+n: One of the unusual relics. I cannot tell what it does.
+n: Weird and wonderful. That is a relic.
+s: Please do not push the button.
+k: You are the best collector, {me}.
+
+=morerelics_other_2
+@ wear
+~ morerelics:guts_orb
+~ morerelics:eject_button
+~ morerelics:epoch_apple
+~ morerelics:axolotl_cream
+n: One of the unusual relics. I cannot tell what it does.
+n: Weird and wonderful. That is a relic.
+s: Please do not push the button.
+k: You are the best collector, {me}.
+
+=marrelics_heart_of_monster
+@ wear
+~ marrelics:heart_of_monster
+n: Heart of Monster. A beating thing. Do not look at it too long.
+n: That heart makes you hardier, I think. It is also alarming.
+s: A monster heart in your pocket. Charming.
+k: It beats close to yours. That is rather sweet.
+
+=marrelics_war_helmet
+@ wear
+~ marrelics:war_helmet
+n: A War Helmet. You look ready for a duel.
+n: Duelist's helm. I will stand back.
+s: Stop picking fights. Please.
+k: Fight well, {me}. Then come home.
+
+=marrelics_not_yet_dead
+@ wear
+~ marrelics:not_yet_dead_ring
+n: The Not Yet Dead Ring. A fitting name for you, honestly.
+n: A ring that does not let you quit. I like it.
+s: Not yet dead. A pity.
+k: Not yet dead. Good. Please stay that way.
+
+=marrelics_ichor
+@ wear
+~ marrelics:ichor_vessel
+~ marrelics:inexhaustible_chalice
+n: A vessel of golden blood. Alarming and gorgeous.
+n: Do not tip it over. It looks valuable.
+s: A chalice. Do not drink from strange cups.
+k: Keep that close. It looks like it keeps you.
+
+=marrelics_boss_relics
+@ wear
+~ marrelics:apostle_of_decay
+~ marrelics:bloodgrimoire
+~ marrelics:demonic_crown
+~ marrelics:blood_rapier
+n: That is a boss relic. It looks both marvelous and terrible.
+n: A relic like that does not come cheap.
+s: A cursed relic. What could go wrong.
+k: Treat it with care, {me}. I like you whole.
+
+=marrelics_misc
+@ wear
+~ marrelics:armlet_of_pain
+~ marrelics:blood_shield_ring
+~ marrelics:crimson_shield
+~ marrelics:damons_blessing
+n: A relic from far away. It has a story.
+n: Looks well made and a little ominous.
+s: Another trophy. Do you wear everything you find?
+k: It looks lovely on you.
+
+=marrelics_misc_2
+@ wear
+~ marrelics:dead_light_lantern
+~ marrelics:illusion_cape
+~ marrelics:immune_bar
+~ marrelics:last_day_spool
+n: A relic from far away. It has a story.
+n: Looks well made and a little ominous.
+s: Another trophy. Do you wear everything you find?
+k: It looks lovely on you.
+
+=marrelics_misc_3
+@ wear
+~ marrelics:last_pack_vertebra
+~ marrelics:mana_flux_veil
+~ marrelics:prism_of_retribution
+~ marrelics:rime_giant_bracer
+n: A relic from far away. It has a story.
+n: Looks well made and a little ominous.
+s: Another trophy. Do you wear everything you find?
+k: It looks lovely on you.
+
+=marrelics_weapons
+@ hold
+~ marrelics:moonlight
+~ marrelics:salted_shiv
+~ marrelics:seth_blade
+~ marrelics:shade_blade
+n: A relic weapon. It has a presence.
+n: That is not an ordinary blade. I can tell by how it hums.
+s: A relic blade. Please do not wave it near me.
+k: A fine blade. Stay behind it, {me}. I will light it.
+
+=marrelics_weapons_2
+@ hold
+~ marrelics:sunpiercer
+~ marrelics:oblivion_scepter
+~ marrelics:mana_break
+n: A relic weapon. It has a presence.
+n: That is not an ordinary blade. I can tell by how it hums.
+s: A relic blade. Please do not wave it near me.
+k: A fine blade. Stay behind it, {me}. I will light it.
+
+=simplyswords_legendary
+@ hold
+~ simplyswords:mjolnir
+~ simplyswords:stormbringer
+~ simplyswords:livyatan
+~ simplyswords:stars_edge
+n: A unique Simply Swords blade. That one is not for sale.
+n: That is a legendary weapon. It looks like it knows it.
+s: A legendary sword. Show-off. Put it away.
+k: A wonderful blade for a wonderful you.
+
+=simplyswords_legendary_2
+@ hold
+~ simplyswords:soulrender
+~ simplyswords:whisperwind
+~ simplyswords:harbinger
+~ simplyswords:enigma
+n: A unique Simply Swords blade. That one is not for sale.
+n: That is a legendary weapon. It looks like it knows it.
+s: A legendary sword. Show-off. Put it away.
+k: A wonderful blade for a wonderful you.
+
+=simplyswords_unique_flames
+@ hold
+~ simplyswords:emberblade
+~ simplyswords:emberlash
+~ simplyswords:flamewind
+~ simplyswords:hearthflame
+n: A fire blade. I am jealous of its glow.
+n: Hot enough to warm a lone light.
+s: Do not set me on fire. I am already lit.
+k: Warm and sharp. Good for you.
+
+=simplyswords_unique_flames_2
+@ hold
+~ simplyswords:molten_edge
+~ simplyswords:sunfire
+~ simplyswords:soulpyre
+~ simplyswords:brimstone_claymore
+n: A fire blade. I am jealous of its glow.
+n: Hot enough to warm a lone light.
+s: Do not set me on fire. I am already lit.
+k: Warm and sharp. Good for you.
+
+=simplyswords_unique_frost
+@ hold
+~ simplyswords:frostfall
+~ simplyswords:icewhisper
+~ simplyswords:tempest
+~ simplyswords:storms_edge
+n: A weather blade. It rolls with the elements.
+n: I felt a chill. Or a spark. One of those.
+s: Cold or loud. Pick one.
+k: Elemental and elegant. I am impressed.
+
+=simplyswords_unique_frost_2
+@ hold
+~ simplyswords:thunderbrand
+~ simplyswords:caelestis
+n: A weather blade. It rolls with the elements.
+n: I felt a chill. Or a spark. One of those.
+s: Cold or loud. Pick one.
+k: Elemental and elegant. I am impressed.
+
+=simplyswords_dark_blades
+@ hold
+~ simplyswords:awakened_lichblade
+~ simplyswords:waking_lichblade
+~ simplyswords:slumbering_lichblade
+~ simplyswords:soulkeeper
+n: A dark blade. It looks like it keeps a few secrets.
+n: Lich or shadow, I do not like the whisper.
+s: That blade looks haunted. Good luck.
+k: Please keep it sheathed around me.
+
+=simplyswords_dark_blades_2
+@ hold
+~ simplyswords:soulstealer
+~ simplyswords:shadowsting
+~ simplyswords:twisted_blade
+~ simplyswords:decaying_relic
+n: A dark blade. It looks like it keeps a few secrets.
+n: Lich or shadow, I do not like the whisper.
+s: That blade looks haunted. Good luck.
+k: Please keep it sheathed around me.
+
+=simplyswords_dark_blades_3
+@ hold
+~ simplyswords:tainted_relic
+~ simplyswords:dormant_relic
+~ simplyswords:righteous_relic
+n: A dark blade. It looks like it keeps a few secrets.
+n: Lich or shadow, I do not like the whisper.
+s: That blade looks haunted. Good luck.
+k: Please keep it sheathed around me.
+
+=simplyswords_misc_unique
+@ hold
+~ simplyswords:arcanethyst
+~ simplyswords:bramblethorn
+~ simplyswords:hiveheart
+~ simplyswords:magiblade
+n: A one-of-a-kind blade. They each have a gimmick.
+n: Mysterious, shiny, and probably dangerous.
+s: A Simply Swords oddity. Good luck.
+k: A lovely blade. Hold it well.
+
+=simplyswords_misc_unique_2
+@ hold
+~ simplyswords:magiscythe
+~ simplyswords:magispear
+~ simplyswords:ribboncleaver
+~ simplyswords:waxweaver
+n: A one-of-a-kind blade. They each have a gimmick.
+n: Mysterious, shiny, and probably dangerous.
+s: A Simply Swords oddity. Good luck.
+k: A lovely blade. Hold it well.
+
+=simplyswords_misc_unique_3
+@ hold
+~ simplyswords:wickpiercer
+~ simplyswords:watcher_claymore
+~ simplyswords:watching_warglaive
+~ simplyswords:sword_on_a_stick
+n: A one-of-a-kind blade. They each have a gimmick.
+n: Mysterious, shiny, and probably dangerous.
+s: A Simply Swords oddity. Good luck.
+k: A lovely blade. Hold it well.
+
+=simplyswords_misc_unique_4
+@ hold
+~ simplyswords:toxic_longsword
+n: A one-of-a-kind blade. They each have a gimmick.
+n: Mysterious, shiny, and probably dangerous.
+s: A Simply Swords oddity. Good luck.
+k: A lovely blade. Hold it well.
+
+=simplyswords_netherite_runic
+@ hold
+~ simplyswords:netherite_
+~ simplyswords:runic_
+n: Heavy metal and runes. Serious weapons.
+n: Netherite blades. They are expensive.
+s: That is a lot of blade for the little things you fight.
+k: Quite a blade. I am glad it is with you.
+
+=withersweapons_unique
+@ hold
+~ withersweapons:diablow
+~ withersweapons:eldingain
+~ withersweapons:mortuth
+~ withersweapons:valorin
+n: Withers Weapons. The kind of loot that comes from a very long fight.
+n: That one is whispering of the Wither. I am not listening.
+s: Very dramatic weapon. I think it is overcompensating.
+k: Nice loot, {me}. I am glad you came back with it.
+
+=withersweapons_unique_2
+@ hold
+~ withersweapons:vitali
+~ withersweapons:scarlet_demise
+~ withersweapons:violet_demise
+~ withersweapons:electrumight
+n: Withers Weapons. The kind of loot that comes from a very long fight.
+n: That one is whispering of the Wither. I am not listening.
+s: Very dramatic weapon. I think it is overcompensating.
+k: Nice loot, {me}. I am glad you came back with it.
+
+=withersweapons_other
+@ hold
+~ withersweapons:aquaslash
+~ withersweapons:frostslash
+~ withersweapons:magentaslash
+~ withersweapons:dark_mace
+n: A blade from the Wither's armory. Nice edge.
+n: Fancy. It looks like it is thinking.
+s: Please do not point that at me.
+k: A nice choice, {me}.
+
+=withersweapons_other_2
+@ hold
+~ withersweapons:echo_staff
+~ withersweapons:prime_axe_staff
+~ withersweapons:stone_blade
+~ withersweapons:snowmans_head
+n: A blade from the Wither's armory. Nice edge.
+n: Fancy. It looks like it is thinking.
+s: Please do not point that at me.
+k: A nice choice, {me}.
+
+=withersweapons_other_3
+@ hold
+~ withersweapons:christmas_tree
+n: A blade from the Wither's armory. Nice edge.
+n: Fancy. It looks like it is thinking.
+s: Please do not point that at me.
+k: A nice choice, {me}.
+
+=cataclysm_boss_weapons
+@ hold
+~ cataclysm:the_annihilator
+~ cataclysm:the_immolator
+~ cataclysm:the_incinerator
+~ cataclysm:soul_render
+n: A Cataclysm boss weapon. Something big fell for that.
+n: Looks like a trophy that bites. I like the thought.
+s: A Cataclysm weapon. You did not do that alone, did you.
+k: You earned that. I watched every fight.
+
+=cataclysm_boss_weapons_2
+@ hold
+~ cataclysm:meat_shredder
+n: A Cataclysm boss weapon. Something big fell for that.
+n: Looks like a trophy that bites. I like the thought.
+s: A Cataclysm weapon. You did not do that alone, did you.
+k: You earned that. I watched every fight.
+
+=cataclysm_gauntlets_etc
+@ hold
+~ cataclysm:gauntlet_of_bulwark
+~ cataclysm:gauntlet_of_guard
+~ cataclysm:gauntlet_of_maelstrom
+~ cataclysm:tidal_claws
+n: A weapon with a boss behind it. You sure went far for that.
+n: It looks like a legend. I smell storm and sea.
+s: You are going to swing that at something, are you not.
+k: Take care of it, and of you.
+
+=cataclysm_gauntlets_etc_2
+@ hold
+~ cataclysm:cursed_bow
+~ cataclysm:ceraunus
+~ cataclysm:astrape
+~ cataclysm:athame
+n: A weapon with a boss behind it. You sure went far for that.
+n: It looks like a legend. I smell storm and sea.
+s: You are going to swing that at something, are you not.
+k: Take care of it, and of you.
+
+=cataclysm_spears_etc
+@ hold
+~ cataclysm:ancient_spear
+~ cataclysm:coral_bardiche
+~ cataclysm:coral_spear
+~ cataclysm:khopesh
+n: An old, well-made weapon. Honest and sharp.
+n: I like the look of that one.
+s: Do you know how to use that? Please say yes.
+k: I trust you with it.
+
+=cataclysm_spears_etc_2
+@ hold
+~ cataclysm:black_steel_
+n: An old, well-made weapon. Honest and sharp.
+n: I like the look of that one.
+s: Do you know how to use that? Please say yes.
+k: I trust you with it.
+
+=aquamirae_weapons
+@ hold
+~ aquamirae:terrible_blade
+~ aquamirae:terrible_chakram
+~ aquamirae:terrible_cleaver
+~ aquamirae:terrible_fang
+n: A weapon from the deep. It still smells like the sea.
+n: A fine and slightly scary weapon.
+s: It has teeth. It is not a pet.
+k: The sea gave it to you. Take good care of it.
+
+=aquamirae_weapons_2
+@ hold
+~ aquamirae:tempest_trident
+~ aquamirae:tidepiercer
+~ aquamirae:shatterblade
+~ aquamirae:shatterspike
+n: A weapon from the deep. It still smells like the sea.
+n: A fine and slightly scary weapon.
+s: It has teeth. It is not a pet.
+k: The sea gave it to you. Take good care of it.
+
+=aquamirae_misc_weapons
+@ hold
+~ aquamirae:jawbreaker
+~ aquamirae:maze_rose
+~ aquamirae:remnant_saber
+~ aquamirae:dagger_of_greed
+n: Old pirate steel. It has stories.
+n: A weapon with a past.
+s: Dagger of greed. Do not use it on me.
+k: A sea blade for a sea-brave heart.
+
+=legendary_monsters_weapons
+@ hold
+~ legendary_monsters:the_great_frost
+~ legendary_monsters:the_tesseract
+~ legendary_monsters:void_sword
+~ legendary_monsters:axe_of_lightning
+n: A legendary monster weapon. The monster did not give it away.
+n: That one is the kind of thing you earn. Good for you.
+s: Legendary weapon. Please try not to tell everyone.
+k: You earned it, {me}. I am so proud.
+
+=legendary_monsters_weapons_2
+@ hold
+~ legendary_monsters:chorus_blade
+~ legendary_monsters:soul_great_sword
+~ legendary_monsters:monstrous_anchor
+~ legendary_monsters:fiery_jaw
+n: A legendary monster weapon. The monster did not give it away.
+n: That one is the kind of thing you earn. Good for you.
+s: Legendary weapon. Please try not to tell everyone.
+k: You earned it, {me}. I am so proud.
+
+=legendary_monsters_other_weapons
+@ hold
+~ legendary_monsters:enderitium_
+~ legendary_monsters:withered_scythe
+~ legendary_monsters:shattered_greatsword
+~ legendary_monsters:resurrected_javelin
+n: Legendary Monsters loot. It comes with a story.
+n: Strange and proud. Nice find.
+s: That looks heavy. Do not tip over.
+k: A wonderful find, {me}.
+
+=legendary_monsters_other_weapons_2
+@ hold
+~ legendary_monsters:sharp_battle_axe
+~ legendary_monsters:sharp_sai
+~ legendary_monsters:sand_cannon
+~ legendary_monsters:chorus_cannon
+n: Legendary Monsters loot. It comes with a story.
+n: Strange and proud. Nice find.
+s: That looks heavy. Do not tip over.
+k: A wonderful find, {me}.
+
+=legendary_monsters_other_weapons_3
+@ hold
+~ legendary_monsters:golden_halbert
+~ legendary_monsters:knights_sword
+~ legendary_monsters:wand_of_clouds
+~ legendary_monsters:somber_key
+n: Legendary Monsters loot. It comes with a story.
+n: Strange and proud. Nice find.
+s: That looks heavy. Do not tip over.
+k: A wonderful find, {me}.
+
+=legendary_monsters_other_weapons_4
+@ hold
+~ legendary_monsters:dinosaur_bone_club
+~ legendary_monsters:anchor_handle
+n: Legendary Monsters loot. It comes with a story.
+n: Strange and proud. Nice find.
+s: That looks heavy. Do not tip over.
+k: A wonderful find, {me}.
+
+=block_factorys_weapons
+@ hold
+~ block_factorys_bosses:ice_gauntlet
+~ block_factorys_bosses:kraken_trident
+~ block_factorys_bosses:undying_tentacle
+~ block_factorys_bosses:large_sword
+n: A boss weapon. You went and fought something for that.
+n: That is not a toy. I can tell.
+s: A boss weapon. You took it from the thing. Rude.
+k: A fine trophy. I am glad you are alright.
+
+=block_factorys_weapons_2
+@ hold
+~ block_factorys_bosses:knight_sword
+~ block_factorys_bosses:warrior_sword
+~ block_factorys_bosses:pirate_saber
+~ block_factorys_bosses:dagger
+n: A boss weapon. You went and fought something for that.
+n: That is not a toy. I can tell.
+s: A boss weapon. You took it from the thing. Rude.
+k: A fine trophy. I am glad you are alright.
+
+=epic_paladins_weapons
+@ hold
+~ epicpaladins:angel_sword
+~ epicpaladins:moonlight_glaive
+~ epicpaladins:cryorium_battle_axe
+~ epicpaladins:bloodstone_sword
+n: A paladin weapon. It looks noble and a little pompous.
+n: Nice edge. Careful with the swing.
+s: A paladin sword. Do not preach at me.
+k: It suits a good heart.
+
+=epic_paladins_weapons_2
+@ hold
+~ epicpaladins:bloodstone_axe
+~ epicpaladins:arclight_sword
+~ epicpaladins:arclight_axe
+~ epicpaladins:sculk_sword
+n: A paladin weapon. It looks noble and a little pompous.
+n: Nice edge. Careful with the swing.
+s: A paladin sword. Do not preach at me.
+k: It suits a good heart.
+
+=epic_paladins_weapons_3
+@ hold
+~ epicpaladins:jade_sword
+~ epicpaladins:moonlight_sword
+n: A paladin weapon. It looks noble and a little pompous.
+n: Nice edge. Careful with the swing.
+s: A paladin sword. Do not preach at me.
+k: It suits a good heart.
+
+=aether_weapons
+@ hold
+~ aether:hammer_of_kingbdogz
+~ aether:holy_sword
+~ aether:flaming_sword
+~ aether:lightning_sword
+n: An Aether blade. Sky-made and bright.
+n: I like it. It shines a bit like me.
+s: Pig slayer. Poor pigs.
+k: That is a lovely weapon. I will glow at it.
+
+=aether_weapons_2
+@ hold
+~ aether:vampire_blade
+~ aether:pig_slayer
+~ aether:valkyrie_lance
+~ aether:phoenix_bow
+n: An Aether blade. Sky-made and bright.
+n: I like it. It shines a bit like me.
+s: Pig slayer. Poor pigs.
+k: That is a lovely weapon. I will glow at it.
+
+=aether_tools_hold
+@ hold
+~ aether:gravitite_sword
+~ aether:zanite_sword
+~ aether:skyroot_sword
+~ aether:valkyrie_axe
+n: A sky-made blade. Light and sharp.
+n: Pretty edge. Do not drop it from a cloud.
+s: Please do not drop it off the island.
+k: Light blade, light heart.
+
+=aether_tools_hold_2
+@ hold
+~ deep_aether:skyjade_sword
+~ deep_aether:stratus_sword
+~ ancient_aether:valkyrum_sword
+~ ancient_aether:ancient_sword
+n: A sky-made blade. Light and sharp.
+n: Pretty edge. Do not drop it from a cloud.
+s: Please do not drop it off the island.
+k: Light blade, light heart.
+
+=skarrier_weapons
+@ hold
+~ skarrier_mobs:ban_sword
+~ skarrier_mobs:blitzblade
+~ skarrier_mobs:invulnerite_sword
+~ skarrier_mobs:invulnerite_axe
+n: A Skarrier weapon. It is thick and mean.
+n: That looks hungry.
+s: It looks hungrier than you.
+k: Bring it back in one piece, and you too.
+
+=skarrier_weapons_2
+@ hold
+~ skarrier_mobs:serraxe
+~ skarrier_mobs:voracious_blade
+n: A Skarrier weapon. It is thick and mean.
+n: That looks hungry.
+s: It looks hungrier than you.
+k: Bring it back in one piece, and you too.
+
+=opposing_force_laser_blades
+@ hold
+~ opposing_force:laser_blade
+~ opposing_force:rainbow_laser_blade
+~ opposing_force:red_laser_blade
+~ opposing_force:blue_laser_blade
+n: A laser blade. Not a lightsaber. Do not call it a lightsaber.
+n: A glowing blade. It is glowing nearly as well as me.
+s: A laser sword. Am I supposed to be impressed?
+k: It lights up your face. You look happy.
+
+=opposing_force_laser_blades_2
+@ hold
+~ opposing_force:green_laser_blade
+~ opposing_force:purple_laser_blade
+~ opposing_force:white_laser_blade
+~ opposing_force:black_laser_blade
+n: A laser blade. Not a lightsaber. Do not call it a lightsaber.
+n: A glowing blade. It is glowing nearly as well as me.
+s: A laser sword. Am I supposed to be impressed?
+k: It lights up your face. You look happy.
+
+=opposing_force_weapons
+@ hold
+~ opposing_force:tesla_cannon
+~ opposing_force:inferno_staff
+~ opposing_force:vile_staff
+~ opposing_force:spark_blade
+n: A weapon from the Opposing Force. Very unusual.
+n: Looks dangerous to both of us.
+s: That thing is going to hurt someone. Possibly you.
+k: Be careful. I like you intact.
+
+=opposing_force_weapons_2
+@ hold
+~ opposing_force:blade_of_the_mountain
+~ opposing_force:strato_bow
+~ opposing_force:sawblade
+~ opposing_force:vile_boulder
+n: A weapon from the Opposing Force. Very unusual.
+n: Looks dangerous to both of us.
+s: That thing is going to hurt someone. Possibly you.
+k: Be careful. I like you intact.
+
+=dungeon_weapons
+@ hold
+~ dungeonnowloading:life_stealer
+~ dungeonnowloading:spawner_sword
+~ dungeonnowloading:vertex_bow
+n: A dungeon weapon. It looks like it came with a curse.
+n: Life stealer. I did not like that name.
+s: A life stealer in your hand. Subtle.
+k: Keep it for the bad ones, {me}.
+
+=mutant_weapons
+@ hold
+~ mutantmonsters:hulk_hammer
+~ mutantmonsters:endersoul_hand
+~ mutantmonsters:creeper_shard
+~ mutantmore:hogfist_gauntlet
+n: A weapon from a mutant. It looks like it hit back.
+n: Heavy hammer, bigger problem. I admire you.
+s: You are carrying a trophy from a monster. Try not to swing it near me.
+k: A fine trophy, {me}.
+
+=mutant_weapons_2
+@ hold
+~ mutantmore:hoglance
+~ mutantmore:husk_hammer
+~ mutantmore:withered_scimitar
+~ mutantmore:adaptive_crossbow
+n: A weapon from a mutant. It looks like it hit back.
+n: Heavy hammer, bigger problem. I admire you.
+s: You are carrying a trophy from a monster. Try not to swing it near me.
+k: A fine trophy, {me}.
+
+=netherman_weapons
+@ hold
+~ netherman:azazel_scythe
+~ netherman:azazel_spear
+~ netherman:manipulator_stick
+n: Azazel's weapon. Nothing about that is subtle.
+n: A scythe. I will keep my distance.
+s: That is a lot of menace for one person.
+k: Handle it well. I am here.
+
+=fromtheshadows_weapon
+@ hold
+~ fromtheshadows:thirst_for_blood
+n: Thirst for Blood. A name like that, and I believe it.
+n: I am glad it is a sword and not a hobby.
+s: It has a very honest name.
+k: Please do not feed it more than necessary.
+
+=blazegear_weapons
+@ hold
+~ blazegear:brimsteel_
+~ blazegear:nethersteel_
+~ wstweaks:blaze_blade
+~ wstweaks:lava_blade
+n: A blade from the Nether. Warm to look at.
+n: A hot weapon. It makes me glow a bit more.
+s: Hot blade. Do not hug it.
+k: Warm and sharp. Like some of your jokes.
+
+=blazegear_weapons_2
+@ hold
+~ majruszsdifficulty:wither_sword
+n: A blade from the Nether. Warm to look at.
+n: A hot weapon. It makes me glow a bit more.
+s: Hot blade. Do not hug it.
+k: Warm and sharp. Like some of your jokes.
+
+=twilight_forest_weapons
+@ hold
+~ twilightforest:giant_sword
+~ twilightforest:ice_sword
+~ twilightforest:fiery_sword
+~ twilightforest:glass_sword
+n: A Twilight Forest weapon. It tastes like moss.
+n: That one has a story from the forest.
+s: Glass sword? Try not to use it.
+k: Forest magic suits you.
+
+=twilight_forest_weapons_2
+@ hold
+~ twilightforest:knightmetal_sword
+~ twilightforest:steeleaf_sword
+~ twilightforest:ironwood_sword
+~ twilightforest:triple_bow
+n: A Twilight Forest weapon. It tastes like moss.
+n: That one has a story from the forest.
+s: Glass sword? Try not to use it.
+k: Forest magic suits you.
+
+=twilight_forest_weapons_3
+@ hold
+~ twilightforest:seeker_bow
+~ twilightforest:ender_bow
+~ twilightforest:ice_bow
+n: A Twilight Forest weapon. It tastes like moss.
+n: That one has a story from the forest.
+s: Glass sword? Try not to use it.
+k: Forest magic suits you.
+
+=twilight_forest_giant_sword
+@ hold
+~ twilightforest:giant_sword
+n: The Giant's Sword. It is bigger than I am, which is not hard.
+n: That is a very large sword. I have a very small light.
+s: You are holding a giant's sword. Dainty.
+k: A gift from a giant. You are a good hero.
+
+=knavesneeds_hold
+@ hold
+~ knavesneeds:twilight_forest/fiery/
+~ knavesneeds:twilight_forest/ironwood/
+~ knavesneeds:twilight_forest/knightmetal/
+~ knavesneeds:twilight_forest/steeleaf/
+n: A weapon you do not see every day. It has style.
+n: Heavy and refined. I am impressed.
+s: A fancy weapon for a reckless hand.
+k: A beautiful weapon. I like how you use it.
+
+=enemyexpansion_weapons
+@ hold
+~ enemyexpansion:deathstick
+~ enemyexpansion:scorpion_tail
+n: A weapon from an enemy. It looks like it wants to be returned.
+n: A scorpion tail. Please keep it pointed away.
+s: Deathstick. Subtle name.
+k: Be careful with that, {me}.
+
+=aquaculture_neptunium_weapons
+@ hold
+~ aquaculture:neptunium_sword
+~ aquaculture:neptunium_axe
+~ aquaculture:neptunium_bow
+~ aquaculture:neptunium_fillet_knife
+n: A Neptunium weapon. Fisherman's steel.
+n: That looks sea-worthy.
+s: Do not fillet me.
+k: It is pretty, in a deep blue way.
+
+=alexscaves_weapons
+@ hold
+~ alexscaves:desolate_dagger
+~ alexscaves:dreadbow
+~ alexscaves:extinction_spear
+~ alexscaves:ortholance
+n: A weapon from a cave. Or a candy shop. Hard to tell.
+n: Prehistoric and a bit bitey.
+s: A club. Very subtle.
+k: A cave weapon. You carry it with grace.
+
+=alexscaves_weapons_2
+@ hold
+~ alexscaves:primitive_club
+~ alexscaves:sharpened_candy_cane
+~ alexscaves:totem_of_possession
+n: A weapon from a cave. Or a candy shop. Hard to tell.
+n: Prehistoric and a bit bitey.
+s: A club. Very subtle.
+k: A cave weapon. You carry it with grace.
+
+=alexsmobs_weapons
+@ hold
+~ alexsmobs:skelewag_sword
+~ alexsmobs:tendon_whip
+n: A weapon of an animal. Nature is rude.
+n: That whip looks like it knows how to snap.
+s: Whip. Do not crack it near me.
+k: Quite the tool, {me}. Careful.
+
+=stalwart_weapons
+@ hold
+~ stalwart_dungeons:awful_dagger
+~ stalwart_dungeons:tungsten_sword
+~ stalwart_dungeons:tungsten_axe
+~ stalwart_dungeons:chorundum_sword
+n: A dungeon blade. Honest and heavy.
+n: It looks like it has seen a few dungeons.
+s: Awful dagger. I believe the name.
+k: Sturdy. Like you.
+
+=stalwart_weapons_2
+@ hold
+~ stalwart_dungeons:chorundum_axe
+n: A dungeon blade. Honest and heavy.
+n: It looks like it has seen a few dungeons.
+s: Awful dagger. I believe the name.
+k: Sturdy. Like you.
+
+=torch_bow
+@ hold
+~ torchbowmod:torchbow
+n: A torch bow. I am worried about the competition.
+n: You shoot torches. I just stay lit.
+s: A bow that makes light. That is my entire job.
+k: Fine. Two lights. I am secretly flattered.
+
+=simply_bows
+@ hold
+~ simplybows:bee_bow
+~ simplybows:blossom_bow
+~ simplybows:bubble_bow
+~ simplybows:earth_bow
+n: A special bow. It looks like it has a personality.
+n: A bow with a theme. I like it.
+s: Do not shoot me. I am a very small target.
+k: A pretty bow. I like it.
+
+=simply_bows_2
+@ hold
+~ simplybows:echo_bow
+~ simplybows:ice_bow
+~ simplybows:vine_bow
+n: A special bow. It looks like it has a personality.
+n: A bow with a theme. I like it.
+s: Do not shoot me. I am a very small target.
+k: A pretty bow. I like it.
+
+=trident_hold
+@ hold
+~ minecraft:trident
+n: A trident. Poseidon would like a word.
+n: Wet and pointy. A good combination.
+s: A fork. A very big fork.
+k: A trident suits you. It looks regal.
+
+=netherite_sword_hold
+@ hold
+~ minecraft:netherite_sword
+~ minecraft:netherite_axe
+n: Netherite. It took a lot of digging to get that.
+n: Plain netherite. Honest weapon.
+s: Netherite. I suppose you think that makes you important.
+k: Good, solid netherite. Take care.
+
+=cuisine_skillet
+@ hold
+~ cuisinedelight:cuisine_skillet
+~ farmersdelight:skillet
+n: A skillet. A very serious weapon, I am told.
+n: Cooking or clobbering. Both are valid.
+s: You fight with a pan. Of course.
+k: Cook something warm. I will keep you company.
+
+=delightful_knives
+@ hold
+~ delightful:
+~ twilightdelight:
+~ farmersdelight:diamond_knife
+~ nethersdelight:diamond_machete
+n: A knife for the kitchen. Or for dinner. Be gentle.
+n: Cooking gear. Smells like dinner.
+s: That is a lot of knife for a vegetable.
+k: You cook, I watch. That is a fine arrangement.
+
+=apotheosis_gem
+@ hold
+~ apotheosis:gem
+n: A gem. Apotheosis gems are for socketing. Do not swallow it.
+n: That has a glow I like. Bing.
+s: A gem. Now try not to lose it in the lava.
+k: A lovely gem. You are the real treasure.
+
+=apotheosis_materials
+@ hold
+~ apotheosis:mythic_material
+~ apotheosis:ancient_material
+~ apotheosis:epic_material
+~ apotheosis:rare_material
+n: A rare crafting pearl. Smells of luck.
+n: Shiny and rare. I like it.
+s: Please do not drop that. I cannot pick things up.
+k: A treasure for my favorite hoarder.
+
+=apotheosis_sigils
+@ hold
+~ apotheosis:sigil_of_socketing
+~ apotheosis:superior_sigil_of_socketing
+~ apotheosis:sigil_of_enhancement
+~ apotheosis:superior_sigil_of_enhancement
+n: A sigil. Fancy enchanting stuff. It tingles.
+n: A tool for improving things. Not a person, sadly.
+s: A boss summoner? Please do not summon anything in front of me.
+k: It looks powerful. So do you.
+
+=apotheosis_sigils_2
+@ hold
+~ apotheosis:boss_summoner
+n: A sigil. Fancy enchanting stuff. It tingles.
+n: A tool for improving things. Not a person, sadly.
+s: A boss summoner? Please do not summon anything in front of me.
+k: It looks powerful. So do you.
+
+=apotheosis_tomes
+@ hold
+~ apotheosis:weapon_tome
+~ apotheosis:helmet_tome
+~ apotheosis:chestplate_tome
+~ apotheosis:leggings_tome
+n: A tome. All the enchantments, none of the reading.
+n: Books with a lot of promise.
+s: Another book you will not read.
+k: A lovely book. Read to me sometime.
+
+=apotheosis_tomes_2
+@ hold
+~ apotheosis:boots_tome
+~ apotheosis:pickaxe_tome
+~ apotheosis:bow_tome
+~ apotheosis:fishing_tome
+n: A tome. All the enchantments, none of the reading.
+n: Books with a lot of promise.
+s: Another book you will not read.
+k: A lovely book. Read to me sometime.
+
+=apotheosis_tomes_3
+@ hold
+~ apotheosis:other_tome
+~ apotheosis:scrap_tome
+~ apotheosis:improved_scrap_tome
+~ apotheosis:extraction_tome
+n: A tome. All the enchantments, none of the reading.
+n: Books with a lot of promise.
+s: Another book you will not read.
+k: A lovely book. Read to me sometime.
+
+=apotheosis_misc_hold
+@ hold
+~ apotheosis:warden_tendril
+~ apotheosis:lucky_foot
+~ apotheosis:hammer
+~ apotheosis:potion_charm
+n: Apotheosis oddities. The more weird, the more useful.
+n: A small and weird thing. I love those.
+s: What is that, and why is it in your hand?
+k: Odd little items. Like us.
+
+=apotheosis_misc_hold_2
+@ hold
+~ apotheosis:vial_of_unnaming
+~ apotheosis:vial_of_extraction
+~ apotheosis:vial_of_expulsion
+~ apotheosis:infused_breath
+n: Apotheosis oddities. The more weird, the more useful.
+n: A small and weird thing. I love those.
+s: What is that, and why is it in your hand?
+k: Odd little items. Like us.
+
+=apotheosis_charms
+@ wear
+~ apotheosis:potion_charm
+~ apotheosis:lucky_foot
+n: A little charm. I hope it brings you luck.
+n: A lucky foot. I would like one too.
+s: Luck. You will need it.
+k: May it keep you safe, {me}.
+
+=mowzie_like_ice_gauntlets
+@ hold
+~ simplyswords:diamond_
+~ simplyswords:gold_
+~ simplyswords:iron_
+n: A blade from Simply Swords. Plain but honest.
+n: Basic metal, good edge.
+s: You are using that? Okay.
+k: Simple and sturdy. A good start.
+
+=more_critters_weapons
+@ hold
+~ more_critters:cutlass
+~ more_critters:fungal_staff
+~ more_critters:nautical_axe
+~ more_critters:slashklub
+n: A critter weapon. It has a silly charm.
+n: Rough and lovely.
+s: It is a stick with ambitions.
+k: Fun weapon. Fun you.
+
+=more_critters_weapons_2
+@ hold
+~ mobcompack:hammer
+n: A critter weapon. It has a silly charm.
+n: Rough and lovely.
+s: It is a stick with ambitions.
+k: Fun weapon. Fun you.
+
+=endermanoverhaul_corrupted_blade
+@ hold
+~ endermanoverhaul:corrupted_blade
+n: A corrupted blade. I wish it had a friendlier name.
+n: It looks like it hums with a bad idea.
+s: A corrupted blade. Ask me again if that was wise.
+k: Take care of it, and of yourself.
+
+=hadean_weapons
+@ hold
+~ hadean_breathe:ash_hammer
+~ hadean_breathe:guardian_greatsword
+~ hadean_breathe:fury
+~ hadean_breathe:ember
+n: A weapon from the hot places. Heavy and a bit angry.
+n: That one smells of ash.
+s: It looks angry. So do you, a bit.
+k: A fiery thing. Very you, in a good way.
+
+=hadean_weapons_2
+@ hold
+~ hadean_breathe:platinum_sword
+~ hadean_breathe:flame_copper_sword
+n: A weapon from the hot places. Heavy and a bit angry.
+n: That one smells of ash.
+s: It looks angry. So do you, a bit.
+k: A fiery thing. Very you, in a good way.
+
+=eeeabs_weapons
+@ hold
+~ eeeabsmobs:guardian_axe
+~ eeeabsmobs:buster_gauntlet
+~ eeeabsmobs:chainsword
+~ eeeabsmobs:doombolt_battleaxe
+n: A weapon from the Nameless Guardian's realm. It looks heavy with history.
+n: Boss-grade weapon. I can feel it being important.
+s: Too big a weapon for this little light to comment on.
+k: A mighty tool, {me}. I am proud of how you got it.
+
+=eeeabs_weapons_2
+@ hold
+~ eeeabsmobs:skyfall_hammer
+~ eeeabsmobs:heart_of_pagan
+n: A weapon from the Nameless Guardian's realm. It looks heavy with history.
+n: Boss-grade weapon. I can feel it being important.
+s: Too big a weapon for this little light to comment on.
+k: A mighty tool, {me}. I am proud of how you got it.
+
+=eeeabs_boss_items
+@ wear
+~ eeeabsmobs:soul_summon_necklace
+n: A summoning necklace. Do not summon anything in front of me.
+n: Soul necklace. It looks very sad and very strong.
+s: Please do not summon things. I am nervous enough.
+k: Wear it carefully. I will watch the shadows.

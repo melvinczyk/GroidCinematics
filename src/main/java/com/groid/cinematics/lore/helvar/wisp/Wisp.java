@@ -63,7 +63,7 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH }
     /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
     public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
     private static final int HAUL_MAX = 12;
@@ -77,6 +77,11 @@ public final class Wisp extends PathfinderMob {
     private float sprint, sprintO;                // client: 0..1, how far out to the side it sits while its player sprints (the wider view would put it in the way)
     private int taskTicks, insideTicks;
     private double diveSpeed = 0.35;
+    private int sStage, sWait;                    // the stash trip: where it is in it, and ticks to wait where it is
+    private final java.util.ArrayDeque<WispStash.Deposit> deposits = new java.util.ArrayDeque<>();
+    private final java.util.List<WispStash.Move> moves = new java.util.ArrayList<>();
+    private BlockPos lidOpen;                     // a chest it has open and must close
+    private boolean catching;                     // it is flying back to its player's side, not pinned to it
     private int spokeAt = -9999;                  // tickCount of its last line (server)
     private int byeIn = -1;                       // ticks until it goes, once its farewell is up (server)
     private Runnable onExit;
@@ -208,10 +213,18 @@ public final class Wisp extends PathfinderMob {
     /** Stops whatever it is doing: the errand, the gathering, being inside its player. What it carried is handed over. True if it was doing something. */
     public boolean halt() {
         boolean was = task != Task.NONE || gathering() || inside();
+        if (level() instanceof ServerLevel sl0) closeLid(sl0);
         if (!haul.isEmpty() && level() instanceof ServerLevel sl && owner != null) {
             Player p = sl.getPlayerByUUID(owner);
-            if (p != null) drop(p);
+            if (p != null) {
+                if (task == Task.STASH) {
+                    if (p instanceof net.minecraft.server.level.ServerPlayer sp) WispStash.remember(sp, sl, moves);
+                    giveBack(p);
+                } else drop(p);
+            }
         }
+        deposits.clear();
+        moves.clear();
         task = Task.NONE;
         stops.clear();
         cur = null;
@@ -224,7 +237,7 @@ public final class Wisp extends PathfinderMob {
 
     /** How far from its player it will go for anything, and how fast it flies when it does (blocks a tick): it is a helper, not a courier. */
     public static final int REACH = 20;
-    private static final double FETCH_SPEED = 0.4;
+    private static final double FETCH_SPEED = 0.3, STASH_SPEED = 0.26, BRING_SPEED = 0.34, CATCH_MAX = 0.7;
 
     /** Goes to each stop in turn, takes what it was sent for and brings it all to its player in one trip. */
     public void errand(java.util.List<Stop> list) {
@@ -306,6 +319,11 @@ public final class Wisp extends PathfinderMob {
      * Client: how far the drawn wisp must move from where the server last put it to sit exactly where it belongs at its player's side this frame
      * (the server's position is a few ticks behind a player who walks backwards or turns, and the wisp would swing about). Null if it is not in orbit.
      */
+    public Player orbitPlayer() {
+        var o = entityData.get(ORBIT);
+        return o.isEmpty() ? null : level().getPlayerByUUID(o.get());
+    }
+
     public net.minecraft.world.phys.Vec3 orbitShift(float partial) {
         if (!level().isClientSide) return null;
         var o = entityData.get(ORBIT);
@@ -454,11 +472,14 @@ public final class Wisp extends PathfinderMob {
                 }
             }
             case BRING -> {
-                if (flyTo(p.position().add(0, 1.0, 0), 1.3) || taskTicks > 20 * 25) {
+                if (flyTo(p.position().add(0, 1.0, 0), 1.3, BRING_SPEED) || taskTicks > 20 * 25) {
                     gatherLeft -= haul.size();
                     drop(p);
                     return endTrip(gathering() ? null : DONE[random.nextInt(DONE.length)]);
                 }
+            }
+            case STASH -> {
+                return stashStep(sl, p);
             }
             case SEARCH -> {
                 if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > (selfStarted ? 20 * 6 : 20 * 60)) {
@@ -520,6 +541,115 @@ public final class Wisp extends PathfinderMob {
             }
         }
         return true;
+    }
+
+    /** Sets off to put its player's things away: to them, takes what goes into their chests, carries it to each chest, opens it, puts it in, closes it, and goes back. */
+    public void stash() {
+        halt();
+        deposits.clear();
+        moves.clear();
+        task = Task.STASH;
+        sStage = 0;
+        sWait = 0;
+        taskTicks = 0;
+        brief = false;
+        stay(20 * 90);
+    }
+
+    private void closeLid(ServerLevel sl) {
+        if (lidOpen != null) WispStash.lid(sl, lidOpen, false);
+        lidOpen = null;
+    }
+
+    /** Gives everything it carries back into its player's pack (what does not fit is dropped at their feet: never lost). */
+    private void giveBack(Player p) {
+        for (ItemStack st : haul) {
+            if (st.isEmpty()) continue;
+            if (!p.getInventory().add(st) && !st.isEmpty()) {
+                ItemEntity e = new ItemEntity(level(), p.getX(), p.getY() + 0.6, p.getZ(), st);
+                e.setPickUpDelay(0);
+                level().addFreshEntity(e);
+            }
+        }
+        haul.clear();
+    }
+
+    /** One tick of the stash trip; false when it is over. */
+    private boolean stashStep(ServerLevel sl, Player p) {
+        if (!(p instanceof net.minecraft.server.level.ServerPlayer sp)) return false;
+        if (taskTicks > 20 * 75 || distanceTo(p) > 96) return abortStash(sl, sp, "That was taking too long. I've given everything back.");
+        switch (sStage) {
+            case 0 -> {                                                                    // to the player
+                if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) sStage = 1;
+            }
+            case 1 -> {                                                                    // take what goes into the chests
+                String why = WispStash.check(sl, sp);
+                WispStash.Plan plan = why != null ? new WispStash.Plan(java.util.List.of(), why) : WispStash.plan(sl, sp);
+                if (plan.deposits().isEmpty()) {
+                    task = Task.NONE;
+                    tell(plan.why(), true);
+                    return false;
+                }
+                for (WispStash.Deposit d : plan.deposits()) haul.addAll(d.stacks());
+                deposits.addAll(plan.deposits());
+                level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.NEUTRAL, 0.8F, 1.4F);
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.2, getZ(), 6, 0.3, 0.3, 0.3, 0.02);
+                sStage = 2;
+                taskTicks = 0;
+            }
+            case 2 -> {                                                                    // to the next chest
+                WispStash.Deposit d = deposits.peekFirst();
+                if (d == null) {
+                    sStage = 5;
+                    taskTicks = 0;
+                } else if (flyTo(Vec3.atCenterOf(d.pos()).add(0, 0.9, 0), 1.1, STASH_SPEED)) {
+                    WispStash.lid(sl, d.pos(), true);
+                    lidOpen = d.pos();
+                    sStage = 3;
+                    sWait = 12;
+                } else if (taskTicks > 20 * 25) deposits.pollFirst();                      // could not get there: what was for it goes back to them
+            }
+            case 3 -> {                                                                    // the lid is up: put it in
+                if (--sWait <= 0) {
+                    WispStash.Deposit d = deposits.peekFirst();
+                    if (d != null) WispStash.deposit(sl, sp, d, moves);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.5F);
+                    sStage = 4;
+                    sWait = 10;
+                }
+            }
+            case 4 -> {                                                                    // and close it
+                if (--sWait <= 0) {
+                    closeLid(sl);
+                    deposits.pollFirst();
+                    sStage = 2;
+                    taskTicks = 0;
+                }
+            }
+            default -> {                                                                   // back to them with what did not fit
+                if (flyTo(p.position().add(0, 1.0, 0), 1.6, STASH_SPEED) || taskTicks > 20 * 20) {
+                    giveBack(sp);
+                    WispStash.remember(sp, sl, moves);
+                    String line = moves.isEmpty() ? "None of it would fit. Everything's back in your pack." : "Put away " + WispStash.summary(moves) + ". Say 'undo' within five minutes to take it back.";
+                    moves.clear();
+                    task = Task.NONE;
+                    tell(line, true);
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private boolean abortStash(ServerLevel sl, net.minecraft.server.level.ServerPlayer sp, String line) {
+        closeLid(sl);
+        WispStash.remember(sp, sl, moves);
+        moves.clear();
+        deposits.clear();
+        giveBack(sp);
+        task = Task.NONE;
+        tell(line, true);
+        return false;
     }
 
     /** Moves toward {@code goal}; true once within {@code reach}. */
@@ -594,6 +724,13 @@ public final class Wisp extends PathfinderMob {
     }
 
     private void startLeaving() {
+        if (task == Task.STASH && level() instanceof ServerLevel sl) {                  // it never leaves with their things: they go back before it goes
+            closeLid(sl);
+            Player p = owner == null ? null : sl.getPlayerByUUID(owner);
+            if (p != null) giveBack(p);
+            deposits.clear();
+            moves.clear();
+        }
         entityData.set(LEAVING, LEAVE);
         entityData.set(INSIDE, false);
         task = Task.NONE;
@@ -616,7 +753,23 @@ public final class Wisp extends PathfinderMob {
             faceOwner(p);
             return;
         }
-        // held in orbit: it keeps its place at their side however they move (it does not trail behind and get lost)
+        // far from its place (a task took it away, or they ran off): it flies back at a sensible speed instead of snapping to them, slowing as it nears, and only
+        // appears beside them if they are really far away. Close to its place it is held in orbit: it keeps its side however they move.
+        Vec3 here = position();
+        double dist = here.distanceTo(goal);
+        if (dist > 80) {
+            setPos(goal);
+            catching = false;
+        } else if (catching || dist > 3.0) {
+            catching = dist > 0.6;
+            if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
+            double step = Math.min(dist, Math.max(0.12, Math.min(CATCH_MAX, dist * 0.1 + 0.15)));
+            Vec3 next = here.add(goal.subtract(here).scale(step / Math.max(dist, 1.0E-4)));
+            setDeltaMovement(next.subtract(here));
+            setPos(next);
+            faceOwner(p);
+            return;
+        }
         setDeltaMovement(Vec3.ZERO);
         setPos(goal);
         if (!p.getUUID().equals(entityData.get(ORBIT).orElse(null))) entityData.set(ORBIT, java.util.Optional.of(p.getUUID()));
@@ -660,6 +813,7 @@ public final class Wisp extends PathfinderMob {
             else speak(g);
         } else if (tickCount >= nextChat && !brief) {
             nextChat = tickCount + 20 * 90;
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp && WispBrain.paused(sp, WispBrain.CHATTER, sp.serverLevel().getGameTime())) return;
             if (chatty > 0) chatty--;
             speak(Wisps.idle(random, p));
         }

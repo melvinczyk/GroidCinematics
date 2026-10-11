@@ -248,6 +248,10 @@ public final class Wisps {
 
     /** A remark for a quiet moment: about where they are and what they are doing if there is something worth saying, else a quip. */
     public static String idle(RandomSource r, Player p) {
+        if (p.level() instanceof ServerLevel sl && r.nextInt(3) == 0) {                      // where they are: the dimension's own remarks
+            String d = WispKnow.idle(sl, r);
+            if (d != null) return d;
+        }
         String o = r.nextInt(3) != 0 ? observation(r, p) : null;
         return o != null ? o : IDLE[r.nextInt(IDLE.length)];
     }
@@ -454,7 +458,7 @@ public final class Wisps {
         w.tell(text, false);
         meet(w, p);
         w.stay(stayTicks(mood));
-        if (mark != null && mark.isAlive()) mark.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false));
+        if (mark != null && mark.isAlive()) WispBosses.highlight(p, mark, 200);
         if (kind == Kind.SPARK) {
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1, true, true));
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.4, 0.7, 0.4, 0.02);
@@ -602,7 +606,7 @@ public final class Wisps {
 
     /** Things that are happening this second: a creeper hissing behind them, no air. */
     private static void urgentSenses(ServerLevel level, ServerPlayer p) {
-        if (p.isCreative()) return;
+        if (p.isCreative() || WispBrain.paused(p, WispBrain.WARN, level.getGameTime())) return;
         if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 60 && !p.canBreatheUnderwater()) warn(p, Kind.AIR);
         if (!level.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, p.getBoundingBox().inflate(22), wd -> wd.isAlive() && wd.getTarget() != null).isEmpty()) {
             warn(p, Kind.WARDEN);
@@ -713,6 +717,12 @@ public final class Wisps {
      * {@code summon} is the chance). Never for one who sent it away or asked it to be quiet.
      */
     static boolean remark(ServerPlayer p, double summon, int coolSeconds, String... lines) {
+        return remarkAs(WispBrain.QUIPS, p, summon, coolSeconds, lines);
+    }
+
+    /** As {@link #remark}, for a kind of comment the player can switch off ({@code habit}: "quips", "lore"). */
+    static boolean remarkAs(String habit, ServerPlayer p, double summon, int coolSeconds, String... lines) {
+        if (WispBrain.paused(p, habit, p.serverLevel().getGameTime())) return false;
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return false;
         Mood mood = mood(p);
         if (mood == Mood.OFF || mood == Mood.QUIET) return false;
@@ -864,7 +874,7 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void placed(net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l && WispItems.storage(e.getPlacedBlock())) WispOwned.get(l).claim(l, e.getPos(), p.getUUID());
+        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l && WispItems.storage(e.getPlacedBlock())) WispOwned.get(l).claimPlaced(l, e.getPos(), p.getUUID());
     }
 
     @SubscribeEvent
@@ -969,22 +979,8 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).executes(c -> {
-            CommandSourceStack src = c.getSource();
-            net.minecraft.server.MinecraftServer server = src.getServer();
-            if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
-                src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
-                return 0;
-            }
-            src.sendSuccess(() -> Component.literal("Setting up voice hearing: downloading about 65 MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background."), true);
-            com.groid.cinematics.voice.VoiceSetup.run(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"),
-                    m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
-                    ok -> server.execute(() -> {
-                        if (ok) voiceReload.run();
-                        src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
-                    }));
-            return 1;
-        })).executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
+        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
+                .executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
@@ -1007,6 +1003,23 @@ public final class Wisps {
             return 1;
         })));
         e.getDispatcher().register(root);
+    }
+
+    /** {@code /wisp voice setup [large]}: downloads the speech library and model on the server (an operator runs it once). */
+    private static int setupVoice(CommandSourceStack src, boolean large) {
+        net.minecraft.server.MinecraftServer server = src.getServer();
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
+            src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Setting up voice hearing: downloading about " + (large ? "155" : "67") + " MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background."), true);
+        com.groid.cinematics.voice.VoiceSetup.run(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_vosk"), large,
+                m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
+                ok -> server.execute(() -> {
+                    if (ok) voiceReload.run();
+                    src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
+                }));
+        return 1;
     }
 
     private static ServerPlayer p0(CommandSourceStack src) {

@@ -97,6 +97,17 @@ public final class WispFeelings {
         return Math.min(0.95, (-r - 10) / 80.0);
     }
 
+    /**
+     * How much longer its favours take to recharge for this player: 1 while it feels fine (a little shorter, x0.85, when it adores them), then longer the colder it is, to five times
+     * as long once it has had enough.
+     */
+    public static double cooldownFactor(ServerPlayer p, long now) {
+        double r = regard(p, now);
+        if (r >= 50) return 0.85;
+        if (r > -10) return 1.0;
+        return Math.min(5.0, 1.0 + (-r - 10) / 15.0);
+    }
+
     private static final String[] SNUB_COOL = {"Hm.", "Say it nicer.", "Not feeling it right now.", "Maybe. Maybe not.", "Ask me like you mean it.", "I heard. I'm thinking about it. ...No."};
     private static final String[] SNUB_HURT = {"No.", "You were rude. I remember.", "Do it yourself.", "I don't think I will.", "Find someone else to glow at.", "Nope."};
     private static final String[] SNUB_FED = {"...", "I'm not talking to you right now.", "Not today.", "Say sorry first.", "Hmph."};

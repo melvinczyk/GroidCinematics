@@ -33,7 +33,12 @@ final class Vosk {
         String vosk_recognizer_final_result(Pointer rec);
 
         void vosk_recognizer_reset(Pointer rec);
+
+        void vosk_recognizer_set_max_alternatives(Pointer rec, int max);
     }
+
+    /** How many readings of each utterance it keeps; the caller picks the one that makes most sense to the Wisp. */
+    static final int ALTS = 8;
 
     private static Lib lib;
     private static Pointer model;
@@ -76,18 +81,23 @@ final class Vosk {
     static final class Rec implements AutoCloseable {
         private Pointer r = lib.vosk_recognizer_new(model, 16000f);
 
+        Rec() {
+            lib.vosk_recognizer_set_max_alternatives(r, ALTS);
+        }
+
         /** Feeds speech; true when an utterance has just ended (a pause), its text then is {@link #result}. */
         boolean accept(short[] pcm) {
             return r != null && lib.vosk_recognizer_accept_waveform_s(r, pcm, pcm.length) != 0;
         }
 
-        String result() {
-            return r == null ? "" : text(lib.vosk_recognizer_result(r));
+        /** The readings of the utterance that has just ended, most likely first (Vosk's own confidence in each). */
+        java.util.List<Alt> result() {
+            return r == null ? java.util.List.of() : alts(lib.vosk_recognizer_result(r));
         }
 
         /** Whatever is still unfinished, as final: for when they stop talking mid-word. */
-        String finish() {
-            return r == null ? "" : text(lib.vosk_recognizer_final_result(r));
+        java.util.List<Alt> finish() {
+            return r == null ? java.util.List.of() : alts(lib.vosk_recognizer_final_result(r));
         }
 
         void reset() {
@@ -100,14 +110,23 @@ final class Vosk {
             r = null;
         }
 
-        private static String text(String json) {
-            if (json == null) return "";
+        private static java.util.List<Alt> alts(String json) {
+            java.util.List<Alt> out = new java.util.ArrayList<>();
+            if (json == null) return out;
             try {
                 var o = com.google.gson.JsonParser.parseString(json).getAsJsonObject();
-                return o.has("text") ? o.get("text").getAsString().trim() : "";
-            } catch (RuntimeException e) {
-                return "";
+                if (o.has("alternatives")) {
+                    for (var e : o.getAsJsonArray("alternatives")) {
+                        var a = e.getAsJsonObject();
+                        String t = a.has("text") ? a.get("text").getAsString().trim() : "";
+                        if (!t.isEmpty()) out.add(new Alt(t, a.has("confidence") ? a.get("confidence").getAsDouble() : 0));
+                    }
+                } else if (o.has("text") && !o.get("text").getAsString().isBlank()) out.add(new Alt(o.get("text").getAsString().trim(), 0));
+            } catch (RuntimeException ignored) {
             }
+            return out;
         }
     }
+
+    record Alt(String text, double confidence) {}
 }

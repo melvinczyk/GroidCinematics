@@ -1,0 +1,1621 @@
+# Wisp mob-awareness lines. Format: =group, ~ entity-id fragments, n: neutral, s: sarcastic, k: warm.
+# Specific groups come before general ones.
+
+
+=mutant_wither_skeleton
+~ mutant_wither_skeleton
+n: Have you seen that? You do not want to mess with that guy.
+n: That is a Mutant Wither Skeleton. Wither does not begin to cover it. Keep your distance.
+n: Big, bony, and withering things on contact. I would bring milk and a plan.
+s: Oh, it is a Mutant Wither Skeleton. Walk right up, I am sure it wants a hug.
+k: Stay behind me. Well, I'm a light, so stay far behind it. Please.
+
+=mutant_skeleton
+~ mutant_skeleton
+n: A Mutant Skeleton. It is mostly bones and bad intentions.
+n: That one is not a normal skeleton. Do not trade shots with it casually.
+s: Sure, trade arrows with the giant skeleton. That is a good idea.
+k: I would rather not see you hurt by a skeleton that size. Back up a little?
+
+=mutant_zombie
+~ mutant_zombie
+n: A Mutant Zombie. It hits like a falling house.
+n: Big, slow-ish, and very angry. Do not let it grab you.
+s: It is huge, it is angry, and you are standing right there. Bold.
+k: That one hits hard. Keep moving, I will keep glowing.
+
+=mutant_jungle_zombie
+~ mutant_jungle_zombie
+n: A jungle mutant zombie. Everything about it is heavier than it looks.
+n: It is a mutant, so assume the worst and plan for slightly worse.
+s: Another giant zombie. Your hobbies are so relaxing.
+k: Careful with that one. I like you in one piece.
+
+=mutant_creeper
+~ mutant_creeper
+n: A Mutant Creeper. When that goes off, the crater has opinions.
+n: Do not let it close the distance. Fight it from range, and quickly.
+s: It is a very large creeper. I am sure it will be very polite about it.
+k: Please do not stand next to that one. I would miss you.
+
+=mutant_enderman
+~ mutant_enderman
+n: A Mutant Enderman. Do not stare at it, and do not stand where it can reach.
+n: It teleports, it hits hard, and it is not shy. Be ready to move.
+s: Look it in the eyes. Go on. I'll watch.
+k: That one is dangerous. Stay close to cover and keep your head down.
+
+=mutant_hoglin
+~ mutant_hoglin
+n: A Mutant Hoglin. Tusks, mass, and a short temper.
+n: It is big and it charges. Sidestep, do not stand and trade blows.
+s: A charging wall of pork. Hold your ground, hero.
+k: Sidestep that one for me, would you? Thanks.
+
+=mutant_snow_golem
+~ mutant_snow_golem
+n: A mutant snow golem. Cute, until the snowballs start landing.
+n: It throws a lot more than a snowball. Keep a shield handy.
+s: It is only a snowman. Only.
+k: Even the cold things can be dangerous. Stay warm, stay moving.
+
+=mutant_iron_golem
+~ mutant_iron_golem
+n: A mutant iron golem. It is plenty strong and most things move out of its way.
+n: If it is not on your side, do not let it swing at you.
+s: Poke the iron golem. What could go wrong.
+k: Let us not annoy the big metal fellow. For me?
+
+=spider_pig
+~ spider_pig
+n: A Spider-Pig. I do not know either. It is mostly just funny.
+n: It is a pig. It is also a spider. Nature is wild, bing.
+s: Spider-Pig, Spider-Pig. Yes, I made that joke. You are welcome.
+k: It is oddly sweet, in a deeply strange way.
+
+=mutant_blaze
+~ mutant_blaze
+n: A mutant blaze. Expect fire in very large quantities.
+n: Bring fire resistance, or bring a lot of water.
+s: Nothing says fun like a fireball that is bigger than your head.
+k: Please bring fire resistance. I cannot put you out. I am a light, not water.
+
+=mutant_wither_skeleton_minion
+~ wither_skeleton_knight
+n: A Wither Skeleton Knight. Armored, patient, and not at all friendly.
+n: Wither effects are likely. Bring milk and a shield.
+s: A knight made of withering bones. I am sure it is just here for a chat.
+k: It looks tough. Let us not tangle with it more than we must.
+
+=wither_skeleton
+~ minecraft:wither_skeleton
+n: A Wither Skeleton. Its hits will wither you, so keep milk close.
+n: They guard fortresses and hit harder than you would hope. Watch the head, it is a prize.
+s: Walk into a fortress with no milk. Classic you.
+k: Wither skeletons hurt. Keep your health up and your back to a wall.
+
+=wither_knight
+~ soul_knight_wither_skeleton
+n: A Wither Knight. A skeleton with ambitions and better armor.
+n: Treat it as a miniboss. Do not trade blows in the open.
+s: It has a sword, armor, and a plan. You have a sandwich.
+k: Take care. That one has real power behind it.
+
+=soul_skeleton
+~ soul_skeleton
+n: A Soul Skeleton. The soul-fire kind. Keep your distance.
+n: It looks fragile. It is not. Be ready to dodge.
+s: Another skeleton. Surely it will not hurt this time.
+k: Move in short bursts, and I will light the way.
+
+=ravager
+~ minecraft:ravager
+n: A Ravager. It is a big horned thing that will knock you flat.
+n: Shields are your friend. So is distance.
+s: It is huge, it charges, and you are in its way. Great plan.
+k: Please do not stand in front of it. I would miss you.
+
+=evoker
+~ minecraft:evoker
+n: An Evoker. Fangs from the ground and little vex friends. Watch your feet.
+n: Hit it fast, before it calls help.
+s: It summons fangs. You stand still. Mm-hm.
+k: Keep moving. Those fangs hurt more than they look.
+
+=vex
+~ minecraft:vex
+n: Vexes. Small, fast, and they go through walls. Annoying.
+n: They are loud buzzy little menaces. Kill the summoner first.
+s: Tiny flying swords. What could be bothersome about that.
+k: They are quick but fragile. You can handle them.
+
+=vindicator
+~ minecraft:vindicator
+n: A Vindicator. Axe, grudge, and not much patience.
+n: It hits hard in melee. Use a shield or keep range.
+s: An axe-wielding fellow. I am sure he is friendly.
+k: Watch for the axe. It does not care that you are lovely.
+
+=pillager
+~ minecraft:pillager
+n: A Pillager. Crossbow, and often friends. Look for the rest of the raid.
+n: Stay behind cover and close in when it reloads.
+s: Walk straight at the crossbow. Very smooth.
+k: Use that shield. A raid is no joke.
+
+=illusioner
+~ illusioner
+n: An Illusioner. Clones, blindness, and a lot of trickery.
+n: Do not trust what you see. Attack the real one.
+s: There are many of it. Hit them all. One is real. Probably.
+k: The tricks are tricky. Stay calm and hit hard.
+
+=witch
+~ minecraft:witch
+n: A Witch. Potions in both directions. Mind the poison.
+n: She heals herself, and throws things that hurt. Close in quickly.
+s: Maybe she will share a potion. Probably not.
+k: Keep your distance from her potions. They sting.
+
+=piglin_brute
+~ piglin_brute
+n: A Piglin Brute. No gold bargain here. It simply wants to hit things.
+n: Do not rely on gold to calm it. It does not care.
+s: Offer it gold. It does not care. Offer it a fight.
+k: They hit hard. Keep your armor up in the bastion.
+
+=piglin
+~ minecraft:piglin, piglin_hunter, piglin_prisoner
+n: A piglin. Gold armor keeps most of them calm. Mostly.
+n: Do not open chests near them, and do not be rude.
+s: Wear no gold in the Nether. I am sure it is fine.
+k: Wear one piece of gold and they will play nice. Do it for me.
+
+=zombified_piglin
+~ zombified_piglin
+n: Zombified piglins. Leave one alone and the whole group will leave you alone.
+n: They are slow to anger and fast to call friends.
+s: Hit one. See what happens. I dare you.
+k: Let them be. Mostly harmless unless poked.
+
+=hoglin
+~ minecraft:hoglin
+n: A Hoglin. Tusks and a bad temper. It will charge you.
+n: Keep a wall at your back and sidestep.
+s: Hello, tiny angry pig.
+k: Give it room. It really hits hard.
+
+=zoglin
+~ zoglin
+n: A Zoglin. A zombified hoglin, which makes it angrier.
+n: It does not care who you are. It attacks everything.
+s: It is a zombie hoglin. Pet it.
+k: Do not let it corner you. Step back.
+
+=blaze
+~ minecraft:blaze, reinforced_blaze, giddy_blaze
+n: A Blaze. Fireballs in threes. Bring fire resistance.
+n: Snowballs work well. So does staying behind a block.
+s: Fireballs. Oh no. Who could have seen this coming.
+k: Keep your fire resistance handy, please.
+
+=ghast
+~ minecraft:ghast, awful_ghast
+n: A Ghast. It cries, then it burns. Reflect its fireball if you can.
+n: You can bat its fireball back with a good swing.
+s: Sad ghost, loud explosions. You are standing in the open.
+k: Take cover. Reflect if you can, run if you cannot.
+
+=wither
+~ minecraft:wither
+n: The Wither. I can feel it from here. This is not a casual encounter.
+n: Bring everything you have. And a plan for the skulls.
+s: Very brave, calling up the Wither. Do tell me how it goes.
+k: Please be careful. That thing is not to be taken lightly.
+
+=incomplete_wither
+~ incomplete_wither
+n: An Incomplete Wither. It is still a Wither, just missing a few pieces.
+n: Do not take it lightly. It is unfinished and furious.
+s: A half-finished Wither. Surely less dangerous.
+k: Careful with that one. Unfinished does not mean harmless.
+
+=warden
+~ minecraft:warden
+n: A Warden. Sneak, do not sprint. It senses everything.
+n: Do not fight it. Honestly, just leave.
+s: It is a Warden. Go ahead and say hello loudly.
+k: Quiet now. Walk away, softly. For me.
+
+=ender_dragon
+~ minecraft:ender_dragon
+n: The Ender Dragon. Everything here is a long way down.
+n: Destroy the crystals first. Mind the breath.
+s: Fighting a dragon with no plan. Heroic.
+k: Mind the edge. Please do not fall.
+
+=baby_ender_dragon
+~ baby_ender_dragon
+n: A baby Ender Dragon. Small, cute, and still a dragon.
+n: It is a baby. It may grow into a problem.
+s: Ah, a baby dragon. How very friendly.
+k: It is small and cute. I am a little jealous.
+
+=enderman
+~ minecraft:enderman, summonerscrolls:enderman
+n: An Enderman. Do not look it in the eyes.
+n: Water or a low ceiling helps. Do not stare.
+s: Stare at it. Go on. See how that goes.
+k: Look away, please. You will thank me.
+
+=enderman_variants
+~ endermanoverhaul
+n: Another kind of Enderman. Do not stare at it, same rules apply.
+n: It is a variant. The biome made it a little different, not any friendlier.
+s: A fancy Enderman. Still wants to hit you.
+k: Mind your gaze, please. Eyes down.
+
+=warped_enderman
+~ warped_enderman
+n: A Warped Enderman. Nether version, same temper.
+n: Do not stare. It teleports, and it hits hard.
+s: A nether Enderman. Stare at it. Do it.
+k: Please do not look at it. I like you intact.
+
+=endermite
+~ minecraft:endermite
+n: An Endermite. It is tiny, but Endermen hate them. Strangely helpful.
+n: Small and annoying. Not particularly dangerous.
+s: A tiny bug. Fear it. Or not.
+k: It is small. I think it is a little cute.
+
+=creeper
+~ minecraft:creeper, creeper_summon, charged_creeper
+n: A Creeper. You know what it does. I would back away.
+n: It hisses, then boom. Give it room.
+s: It hisses. You stand there. I see.
+k: Please keep your distance. Boom is not a nice word.
+
+=creeperling
+~ creeperling, creepling
+n: A creeperling. A small creeper, which is still a creeper.
+n: Little ones go off just the same. Watch your feet.
+s: It is small. Surely it is harmless. Surely.
+k: Little booms still hurt. Careful.
+
+=nucleeper
+~ nucleeper
+n: A Nucleeper. A radioactive creeper. Do not let it blow.
+n: That one leaves radiation behind. Keep far back and bring something to fight it from range.
+s: Radioactive explosions. How lovely.
+k: Stay far away from that one. For me.
+
+=skeleton_creeper
+~ skeleton_creeper
+n: A Skeleton Creeper. It shoots and it explodes. Pick one.
+n: Do not let it get close. Break its line of fire.
+s: A skeleton and a creeper in one. Efficient.
+k: Keep your distance, please.
+
+=skeleton
+~ minecraft:skeleton, minecraft:stray, skeleton_summon, stray_summon
+n: A skeleton. Arrows. Close in zigzag, or hide behind a shield.
+n: They are annoying but not scary. Keep moving.
+s: Stand still for the arrows. You will get some.
+k: Keep moving. I'll cheer from here.
+
+=zombie
+~ minecraft:zombie, minecraft:husk, minecraft:drowned, rising_zombie
+n: A zombie. Slow, stubborn, and everywhere.
+n: Easy on its own. Tough in groups.
+s: A zombie. I am sure you can handle one.
+k: Do not let them gang up on you.
+
+=zombie_villager
+~ zombie_villager
+n: A zombie villager. Gold apple and a potion can cure it. If you are feeling kind.
+n: It remembers being a villager. Sort of.
+s: Cure it. Or don't. Villagers are a lot of work.
+k: A little mercy goes a long way. Maybe cure it.
+
+=spider
+~ minecraft:spider, minecraft:cave_spider, spider_summon, cave_spider_summon
+n: A spider. It climbs. It leaps. It is quite quick.
+n: Cave spiders poison. Bring milk.
+s: Spiders. Eight legs, zero chill.
+k: Mind the poison. Keep your health up.
+
+=phantom
+~ minecraft:phantom
+n: A Phantom. That is what you get for not sleeping. Head for a bed.
+n: They swoop at night. Use a roof or a bed.
+s: Skip sleeping for a week. I am sure nothing will follow you.
+k: Please rest. I worry about you.
+
+=slime
+~ minecraft:slime, magma_cube, fire_slime, crystalline
+n: A slime. It splits when hit. Small ones multiply.
+n: Bouncy and sticky. Best handled from a distance.
+s: Hit it again. It will split again. Fun.
+k: Careful, it divides.
+
+=guardian
+~ minecraft:guardian
+n: A Guardian. It fires a beam. Keep out of its line of sight.
+n: Use the walls. Do not stand in the open.
+s: A beam-laser fish. Surely you will love that.
+k: Stay out of the water, I'd say.
+
+=elder_guardian
+~ elder_guardian
+n: An Elder Guardian. Mining fatigue and a long beam. Bring milk.
+n: It lives in monuments. They hit hard, and you will tire.
+s: Mining fatigue. Fun. Do you want a nap?
+k: Be careful at the monument. Bring milk.
+
+=iron_golem
+~ minecraft:iron_golem, iron_golem_summon
+n: An Iron Golem. A village defender. Do not hit it.
+n: It hits hard enough to fling you into the air.
+s: Poke it. I will wait.
+k: Let us not annoy the big metal fellow.
+
+=silverfish
+~ minecraft:silverfish
+n: A Silverfish. It hides in stone. Tap carefully.
+n: Small and bothersome.
+s: A tiny fish in stone. What a world.
+k: They are a nuisance, but you will cope.
+
+=wolf_and_pets
+~ minecraft:wolf, minecraft:cat, minecraft:fox, minecraft:ocelot
+n: A friendly animal nearby. Sweet, mostly.
+n: Not everything here wants to hurt you. This one probably does not.
+s: Oh good, something that is not trying to kill you. Rare.
+k: A friend! I approve.
+
+=bee
+~ minecraft:bee, bee_summon
+n: A bee. Leave the hive alone and it leaves you alone.
+n: They sting once. Do not hit the hive.
+s: Poke the hive. See what happens.
+k: Gentle with the bees, please.
+
+=frog
+~ minecraft:frog, minecraft:axolotl, minecraft:allay
+n: A frog or something similar. Quite harmless. Rare, I'd say.
+n: Cute and calm. A rare break.
+s: A harmless animal. You will probably find a way.
+k: It is cute. Let us let it be.
+
+=goat
+~ minecraft:goat, goat_stampede
+n: A goat. It rams. Do not stand near a cliff.
+n: Goats ram without warning. They do not fear heights.
+s: Stand by the cliff. A goat is coming.
+k: Mind your footing near the goats.
+
+=panda_polar
+~ minecraft:panda, minecraft:polar_bear, grizzly_bear, sea_bear
+n: A big bear. Calm until a cub is nearby. Then not calm.
+n: Bears hit hard. Do not approach the young.
+s: Walk up to the bear. It will be lovely.
+k: Give the bear space. They are fierce.
+
+=dolphin
+~ minecraft:dolphin
+n: A dolphin. Friendly, and a good swimmer.
+n: Let it lead you. They know where the treasure is.
+s: Follow the dolphin. It knows things.
+k: A friend in the water. Lovely.
+
+=netherite_monstrosity
+~ netherite_monstrosity
+n: A Netherite Monstrosity. Do not get close. I can feel it from here.
+n: It is huge, slow, and hits like a collapsing building. Dodge, do not block.
+s: Walk up to the giant furnace. What a great idea.
+k: Please stay away. I do not want to see you in the lava.
+
+=ignis
+~ cataclysm:ignis, ignited_berserker, ignited_revenant
+n: Ignis. A fire knight, and a serious fight. Bring fire resistance.
+n: Ignited things are hot, heavy, and fast. Keep your distance.
+s: Fire, armor, a very large sword. You are fine.
+k: Please bring fire resistance. I cannot put you out.
+
+=ender_guardian
+~ ender_guardian, ender_golem
+n: An Ender Guardian. It is a heavy fighter from the End. Bring everything.
+n: It hits far harder than it looks, and it is fast.
+s: A large angry guardian. Delightful.
+k: Do not take this one lightly. Stay mobile.
+
+=scylla
+~ scylla
+n: Scylla. A storm and a crown. Not a place to be.
+n: Lightning, water, and a lot of anger. I can feel it from here.
+s: A giant storm queen. Walk right in.
+k: Please be careful. Storms are not gentle.
+
+=leviathan
+~ the_leviathan, the_baby_leviathan
+n: A Leviathan. Deep, enormous, and it knows where you are.
+n: Even the small one is more than you want to cross.
+s: A sea monster. Fish with it. I dare you.
+k: Please keep away from deep water.
+
+=maledictus
+~ maledictus
+n: Maledictus. A cursed thing from the old tombs. I can feel it from here.
+n: It leaves curses and a lingering dread. Bring cleansing.
+s: A cursed spirit. Sounds like you.
+k: Stay careful. Those curses do not wash off.
+
+=harbinger
+~ the_harbinger
+n: The Harbinger. Machine, cold and relentless. It hurts to think about.
+n: It does not stop. You will need distance and a plan.
+s: A giant machine of doom. Great.
+k: Keep your distance. It is worth the effort to run.
+
+=ancient_remnant
+~ ancient_remnant, modern_remnant
+n: An Ancient Remnant. Desert tombs, old curses. Sand does not forget.
+n: It is large and ancient. It hits with sand and fury.
+s: Awaken the ancient tomb thing. Good call.
+k: Take your time. Sand hides a lot.
+
+=prowler
+~ the_prowler, the_watcher
+n: Something is watching. I do not like that one. Mind your back.
+n: It is large, quiet, and patient. That is the worst kind.
+s: It is staring at you. Keep walking.
+k: Do not turn your back. Please.
+
+=aptrgangr
+~ aptrgangr
+n: An Aptrgangr. A very big draugr with an axe and a grudge.
+n: It lives in the frozen deep. Do not tangle in the open.
+s: A big ghost with an axe. How nice.
+k: Please stay on your guard.
+
+=draugr
+~ cataclysm:draugr, elite_draugr, royal_draugr
+n: A draugr. Old sailors, long dead, still fighting.
+n: They are fast and they cut hard. Do not go in alone.
+s: A dead sailor. Say hi.
+k: Do not take them lightly.
+
+=deepling
+~ deepling, deepling_brute, deepling_angler, deepling_priest
+n: Deeplings. Strange, fast, and surprisingly smart.
+n: They guard the sunken ruins. A group can get ugly.
+s: Fish people with spears. Say hello.
+k: Do be careful at the ruins.
+
+=deepling_2
+~ deepling_warlock
+n: Deeplings. Strange, fast, and surprisingly smart.
+n: They guard the sunken ruins. A group can get ugly.
+s: Fish people with spears. Say hello.
+k: Do be careful at the ruins.
+
+=coral_golem
+~ coral_golem, coralssus
+n: A Coral Golem. Big, pretty, and not friendly.
+n: It hits hard, but it is slow. Dodge and hit back.
+s: A sea statue. Do not touch the art.
+k: Beautiful and heavy. Stay out of its reach.
+
+=clawdian
+~ clawdian, amethyst_crab, urchinkin
+n: A crab-like creature. Claws that do real harm. Keep an eye out.
+n: They guard the shores. Watch the claws.
+s: A crab. You are shocked by its pinching.
+k: They pinch hard. Stay clear.
+
+=kobolediator
+~ kobolediator, koboleton
+n: A Kobolediator. A bony fellow with a very big club.
+n: It is a miniboss. Stay mobile and hit when it swings.
+s: A skeleton with a giant hammer. Fun.
+k: Do keep moving. I will watch.
+
+=wadjet
+~ wadjet
+n: A Wadjet. Sand, snakes, and a great deal of magic.
+n: It lives among the tombs. Beware its bolts.
+s: Magic snake queen. Charming.
+k: Watch the bolts. They are fast.
+
+=drowned_host
+~ drowned_host, symbiocto, lionfish, hippocamtus
+n: One of the sea or nether things from Cataclysm. It looks unfriendly.
+n: Cataclysm mobs hit harder than vanilla. Do not be casual.
+s: Strange creature. Surely it is friendly.
+k: Take care. These are tougher than they look.
+
+=drowned_host_2
+~ endermaptera, cindaria
+n: One of the sea or nether things from Cataclysm. It looks unfriendly.
+n: Cataclysm mobs hit harder than vanilla. Do not be casual.
+s: Strange creature. Surely it is friendly.
+k: Take care. These are tougher than they look.
+
+=annihilation_pursuer
+~ annihilation_pursuer, the_obliterator
+n: An Annihilation Pursuer. It hunts. It is relentless. Avoid it if you can.
+n: Boss-grade. Do not try it without gear and a plan.
+s: A chaser that will not stop. You will love it.
+k: Please keep running. And keep me posted.
+
+=skeletosaurus
+~ skeletosaurus, skeloraptor
+n: A Skeletosaurus. A bony beast with a mean bite.
+n: It is big and fast. Keep a wall behind you.
+s: A dinosaur skeleton. It is not a museum piece.
+k: It runs fast. Please be careful.
+
+=shulker_mimic
+~ shulker_mimic
+n: A Shulker Mimic. It looks like a chest. Do not open it.
+n: A box that bites. Be wary of boxes.
+s: Open the suspicious box. Everyone does.
+k: Not every box is a gift. Check first.
+
+=possessed_paladin
+~ posessed_paladin, haunted_knight, haunted_guard, resurrected_knight
+n: A haunted knight. Old armor, restless will. They are tough.
+n: Hits hard and does not tire. Keep your shield up.
+s: A knight in old armor. Surely friendly.
+k: Please keep moving. Armor is heavy, and so is that sword.
+
+=possessed_paladin_2
+~ beheaded_knight, knights_armor
+n: A haunted knight. Old armor, restless will. They are tough.
+n: Hits hard and does not tire. Keep your shield up.
+s: A knight in old armor. Surely friendly.
+k: Please keep moving. Armor is heavy, and so is that sword.
+
+=dune_sentinel
+~ dune_sentinel, withered_abomination
+n: A big guardian from the desert or the dark. It is slow and heavy.
+n: Heavy hits. Keep distance and punish its recovery.
+s: A giant stone guardian. Poke it.
+k: Careful of those big hits.
+
+=lava_eater
+~ lava_eater, flame_drifter, flameborn_guard, flameborn_warrior
+n: A creature of lava and flame. Bring fire resistance.
+n: It is hot, and it hits hot. Be prepared.
+s: Nothing like fighting in lava. Brave.
+k: Fire resistance, please. I mean it.
+
+=cumulonimbus
+~ cloud_golem, hovering_hurricane, stratling
+n: A storm cloud creature. It zaps from above. Keep an eye up.
+n: Wind and lightning. Cover helps.
+s: It is just a cloud. A friendly cloud.
+k: Stay under cover during storms.
+
+=frostbitten_golem
+~ frostbitten_golem, mossy_golem, overgrown_colossus
+n: A big golem. Slow, heavy, and bored of you.
+n: It is huge. A shield will not save you, but distance will.
+s: A giant, angry, immovable thing. Poke it.
+k: Take your time with it. It is slow.
+
+=chorusent
+~ endersent, chorusling, fractured, wandering_eye
+n: A creature of chorus and shadow. I do not trust that one.
+n: It is not obvious, but it hurts. Watch your back.
+s: A spooky end creature. I am so frightened.
+k: Please keep an eye out. It sneaks.
+
+=chorusent_2
+~ ambusher, ancient_guardian
+n: A creature of chorus and shadow. I do not trust that one.
+n: It is not obvious, but it hurts. Watch your back.
+s: A spooky end creature. I am so frightened.
+k: Please keep an eye out. It sneaks.
+
+=bomber
+~ legendary_monsters:bomber, legendary_monsters:guard, spiky_bug
+n: A small trouble-maker. Not the worst, but not harmless.
+n: These tend to come in numbers. Keep moving.
+s: Tiny and annoying. Surely harmless.
+k: Easy to underestimate. Be careful.
+
+=tremorzilla
+~ tremorzilla
+n: Tremorzilla. I can feel it from here. Radioactive, roaring, and gigantic.
+n: Do not fight it unprepared. Run, and do not look back.
+s: A giant radioactive lizard. Go and say hello.
+k: Please, please be careful. That one is serious.
+
+=luxtructosaurus
+~ luxtructosaurus, tremorsaurus
+n: A Luxtructosaurus. A large armored dinosaur. Please do not annoy it.
+n: Huge, strong, and extremely stompy. Stay clear.
+s: A dinosaur the size of a house. You are fine.
+k: Move away from the stompy thing.
+
+=hullbreaker
+~ hullbreaker, gum_worm, forsaken, brainiac
+n: A cave monster. Alex's Caves is not gentle. Keep your wits.
+n: These are dangerous in their home biome. Do not wander alone.
+s: A cave monster. What a delightful surprise.
+k: Please stay near the exit. Caves can be mean.
+
+=hullbreaker_2
+~ relicheirus, atlatitan, grottoceratops
+n: A cave monster. Alex's Caves is not gentle. Keep your wits.
+n: These are dangerous in their home biome. Do not wander alone.
+s: A cave monster. What a delightful surprise.
+k: Please stay near the exit. Caves can be mean.
+
+=underzealot
+~ underzealot, deep_one, deep_one_knight, deep_one_mage
+n: Deep things from the dark. They look at you. They know.
+n: A group in the dark is bad news. Bring light.
+s: Spooky dark creatures. I will light the way, I suppose.
+k: I will glow brighter. Stay close.
+
+=underzealot_2
+~ vesper, gloomoth
+n: Deep things from the dark. They look at you. They know.
+n: A group in the dark is bad news. Bring light.
+s: Spooky dark creatures. I will light the way, I suppose.
+k: I will glow brighter. Stay close.
+
+=magnetron
+~ magnetron, boundroid, ferrouslime, notor
+n: A magnetic machine creature. Metal armor attracts trouble.
+n: They tug on iron. Plan your gear.
+s: A robot. It is magnetized. So are you, apparently.
+k: Metal and magnets. Be careful.
+
+=magnetron_2
+~ teletor, corrodent
+n: A magnetic machine creature. Metal armor attracts trouble.
+n: They tug on iron. Plan your gear.
+s: A robot. It is magnetized. So are you, apparently.
+k: Metal and magnets. Be careful.
+
+=candy_things
+~ gummy_bear, gingerbread_man, candicorn, caramel_cube
+n: Candy creatures. Sweet to look at, less sweet to fight.
+n: A cheery sugar monster. Do not let it fool you.
+s: Candy monsters. I do not have teeth, so I cannot say.
+k: A little sweetness. I will take it.
+
+=candy_things_2
+~ gumbeeper, sweetish_fish, caniac
+n: Candy creatures. Sweet to look at, less sweet to fight.
+n: A cheery sugar monster. Do not let it fool you.
+s: Candy monsters. I do not have teeth, so I cannot say.
+k: A little sweetness. I will take it.
+
+=radgill
+~ radgill, gammaroach, mine_guardian, raycat
+n: A creature of the caves and sea. Interesting, if you stay a safe distance.
+n: Some are friendly and some are not. Look first.
+s: A cave animal. Poke it, why not.
+k: Interesting things down here. Stay careful.
+
+=radgill_2
+~ trilocaris, lanternfish, tripodfish, sea_pig
+n: A creature of the caves and sea. Interesting, if you stay a safe distance.
+n: Some are friendly and some are not. Look first.
+s: A cave animal. Poke it, why not.
+k: Interesting things down here. Stay careful.
+
+=watcher
+~ alexscaves:watcher, licowitch, subterranodon, vallumraptor
+n: A cave creature that watches. Do not stay in its sight.
+n: It is quiet, which is worse.
+s: It is staring. Stare back.
+k: Move along. We do not need to meet it.
+
+=watcher_2
+~ nucleeper_part
+n: A cave creature that watches. Do not stay in its sight.
+n: It is quiet, which is worse.
+s: It is staring. Stare back.
+k: Move along. We do not need to meet it.
+
+=void_worm
+~ void_worm
+n: A Void Worm. It rises from the End. Large, and it has a lot of body to dodge.
+n: Do not try it without a plan. It strikes fast.
+s: A giant worm from the void. Say hi.
+k: Do be careful. Stay far from its head.
+
+=farseer
+~ farseer, enderiophage, endergrade, cosmic_cod
+n: A creature from the End. Fascinating, and sometimes helpful. Sometimes not.
+n: Strange End life. Keep your guard up.
+s: A weird End thing. I am sure it is nice.
+k: Strange, but not always hostile.
+
+=farseer_2
+~ cosmaw
+n: A creature from the End. Fascinating, and sometimes helpful. Sometimes not.
+n: Strange End life. Keep your guard up.
+s: A weird End thing. I am sure it is nice.
+k: Strange, but not always hostile.
+
+=warped_mosco
+~ warped_mosco, crimson_mosquito, mimicube, skelewag
+n: A nasty little pest. They drain, they swarm, they annoy.
+n: Mosquitos bite. Warped ones hit harder.
+s: A mosquito. Swat it.
+k: Keep your health up and swat quickly.
+
+=warped_mosco_2
+~ fly, flutter
+n: A nasty little pest. They drain, they swarm, they annoy.
+n: Mosquitos bite. Warped ones hit harder.
+s: A mosquito. Swat it.
+k: Keep your health up and swat quickly.
+
+=cachalot_whale
+~ cachalot_whale, orca, giant_squid, frilled_shark
+n: Big ocean things. Giants of the deep. Respect them.
+n: Do not provoke the big ones.
+s: A giant whale. Go ahead and pester it.
+k: Deep water is full of surprises. Be careful.
+
+=cachalot_whale_2
+~ hammerhead_shark, laviathan
+n: Big ocean things. Giants of the deep. Respect them.
+n: Do not provoke the big ones.
+s: A giant whale. Go ahead and pester it.
+k: Deep water is full of surprises. Be careful.
+
+=crocodile
+~ crocodile, caiman, alligator_snapping_turtle, anaconda
+n: A predator. Fast and strong. Keep your distance.
+n: Reptile or cat, it bites. Respect the teeth.
+s: A predator. Pet it.
+k: Do not wander near them. Please.
+
+=crocodile_2
+~ komodo_dragon, rattlesnake, tiger
+n: A predator. Fast and strong. Keep your distance.
+n: Reptile or cat, it bites. Respect the teeth.
+s: A predator. Pet it.
+k: Do not wander near them. Please.
+
+=rhinoceros
+~ rhinoceros, elephant, bison, moose
+n: A big animal. It charges if upset. Do not annoy it.
+n: Big and solid. If it is angry, run in a curve.
+s: Stand in front of the rhino. Why not.
+k: Give the big ones room.
+
+=rhinoceros_2
+~ tusklin, gorilla, grizzly
+n: A big animal. It charges if upset. Do not annoy it.
+n: Big and solid. If it is angry, run in a curve.
+s: Stand in front of the rhino. Why not.
+k: Give the big ones room.
+
+=bone_serpent
+~ bone_serpent, soul_vulture, spectre, straddler
+n: A creature of the nether or the dead. Bring fire resistance.
+n: It is not friendly. Watch for lava and bones.
+s: A snake made of bones. How charming.
+k: Please be careful around the lava.
+
+=bone_serpent_2
+~ stradpole
+n: A creature of the nether or the dead. Bring fire resistance.
+n: It is not friendly. Watch for lava and bones.
+s: A snake made of bones. How charming.
+k: Please be careful around the lava.
+
+=tarantula_hawk
+~ tarantula_hawk, cave_centipede, centipede_head, underminer
+n: A nasty creature. Fast, painful, and hard to hit. Keep your guard up.
+n: Some alexsmobs creatures are nasty. This is one of them.
+s: A stinging bug. Hit it, if you can.
+k: Be quick, and be careful.
+
+=tarantula_hawk_2
+~ murmur, skreecher, guster
+n: A nasty creature. Fast, painful, and hard to hit. Keep your guard up.
+n: Some alexsmobs creatures are nasty. This is one of them.
+s: A stinging bug. Hit it, if you can.
+k: Be quick, and be careful.
+
+=kangaroo_et_al
+~ kangaroo, emu, cassowary, roadrunner
+n: A fast and feisty animal. Kicks, pecks, and punches. It means it.
+n: Do not underestimate it. Some of the cutest ones hit hardest.
+s: A kangaroo. Box it. Let us see how it goes.
+k: A little mean, but fun to watch.
+
+=kangaroo_et_al_2
+~ shoebill, mantis_shrimp
+n: A fast and feisty animal. Kicks, pecks, and punches. It means it.
+n: Do not underestimate it. Some of the cutest ones hit hardest.
+s: A kangaroo. Box it. Let us see how it goes.
+k: A little mean, but fun to watch.
+
+=friendly_alexsmobs
+~ raccoon, capuchin_monkey, gelada_monkey, sugar_glider
+n: A friendly animal. A pleasant sight in a pack like this.
+n: I like this one. It looks harmless.
+s: Wow, an animal that is not trying to kill you. Enjoy it.
+k: A friend. I like it. Let us be gentle.
+
+=friendly_alexsmobs_2
+~ hummingbird, toucan, blue_jay, seal
+n: A friendly animal. A pleasant sight in a pack like this.
+n: I like this one. It looks harmless.
+s: Wow, an animal that is not trying to kill you. Enjoy it.
+k: A friend. I like it. Let us be gentle.
+
+=friendly_alexsmobs_3
+~ platypus
+n: A friendly animal. A pleasant sight in a pack like this.
+n: I like this one. It looks harmless.
+s: Wow, an animal that is not trying to kill you. Enjoy it.
+k: A friend. I like it. Let us be gentle.
+
+=skunk_etc
+~ skunk, mungus, bunfungus, banana_slug
+n: A funny little creature. Mostly harmless. Mostly.
+n: Some of the funniest mobs are in this pack.
+s: A skunk. Do not poke it.
+k: What a funny little thing.
+
+=skunk_etc_2
+~ jerboa, cockroach, dropbear
+n: A funny little creature. Mostly harmless. Mostly.
+n: Some of the funniest mobs are in this pack.
+s: A skunk. Do not poke it.
+k: What a funny little thing.
+
+=invoker
+~ invoker, necromancer, sorcerer, provoker
+n: Illager mages and fighters. They hit in groups. Look out for the pack.
+n: These are tougher than vanilla illagers. A shield helps.
+s: A mean illager. Walk up, say please.
+k: Illagers come in groups. Stay alert.
+
+=invoker_2
+~ inquisitor, marauder, basher, firecaller
+n: Illager mages and fighters. They hit in groups. Look out for the pack.
+n: These are tougher than vanilla illagers. A shield helps.
+s: A mean illager. Walk up, say please.
+k: Illagers come in groups. Stay alert.
+
+=invoker_3
+~ alchemist
+n: Illager mages and fighters. They hit in groups. Look out for the pack.
+n: These are tougher than vanilla illagers. A shield helps.
+s: A mean illager. Walk up, say please.
+k: Illagers come in groups. Stay alert.
+
+=absorber
+~ absorber, crashager, kaboomer, freakager
+n: A strange illager. These are harder than they look.
+n: A spillager. They have odd tricks and bigger hits.
+s: A weird illager. Be kind to it.
+k: Their tricks are unusual. Be on guard.
+
+=absorber_2
+~ magispeller, ragno, spiritcaller
+n: A strange illager. These are harder than they look.
+n: A spillager. They have odd tricks and bigger hits.
+s: A weird illager. Be kind to it.
+k: Their tricks are unusual. Be on guard.
+
+=illager_misc
+~ funnybone, eyesore, hinder, engineer
+n: Something odd from the illager workshop. Do not trust it.
+n: It looks silly. It is probably dangerous.
+s: A silly thing. Poke it.
+k: Please be careful. Strange things hit hard.
+
+=illager_misc_2
+~ igniter, faker, twittollager, dispenser
+n: Something odd from the illager workshop. Do not trust it.
+n: It looks silly. It is probably dangerous.
+s: A silly thing. Poke it.
+k: Please be careful. Strange things hit hard.
+
+=illager_misc_3
+~ illashooter, poker, preserver, chagrin_sentry
+n: Something odd from the illager workshop. Do not trust it.
+n: It looks silly. It is probably dangerous.
+s: A silly thing. Poke it.
+k: Please be careful. Strange things hit hard.
+
+=lich_champion
+~ graveyard:lich, graveyard:acolyte
+n: A Corrupted Champion. Dark, cursed, and quite deadly.
+n: Bring a lot of healing. It is a real fight.
+s: A cursed knight. Hello.
+k: Do bring healing. And a friend.
+
+=graveyard_mobs
+~ graveyard:ghoul, ghouling, nightmare, wraith
+n: A graveyard creature. They come out at night. Stay on guard.
+n: The dead do not rest here. Keep a torch handy.
+s: A ghoul. Pet it, see what happens.
+k: Stay near a light. I am one.
+
+=graveyard_mobs_2
+~ reaper, revenant, falling_corpse
+n: A graveyard creature. They come out at night. Stay on guard.
+n: The dead do not rest here. Keep a torch handy.
+s: A ghoul. Pet it, see what happens.
+k: Stay near a light. I am one.
+
+=corrupted_illagers
+~ corrupted_vindicator, corrupted_pillager
+n: A corrupted illager. It is faster and meaner than the usual kind.
+n: Do not underestimate it. A shield is useful.
+s: A corrupted illager. A bit grumpy.
+k: Do watch your health.
+
+=immortal
+~ eeeabsmobs:immortal, immortal_knight, immortal_skeleton, immortal_warrior
+n: The Immortal. I can feel that from here. Old, ancient, and angry.
+n: Its soldiers are fast and ruthless. Do not face them alone.
+s: An immortal army. I am sure you can handle them.
+k: Be extremely careful. There are a lot of them.
+
+=immortal_2
+~ immortal_archer, immortal_mage
+n: The Immortal. I can feel that from here. Old, ancient, and angry.
+n: Its soldiers are fast and ruthless. Do not face them alone.
+s: An immortal army. I am sure you can handle them.
+k: Be extremely careful. There are a lot of them.
+
+=immortal_big
+~ immortal_executioner, immortal_shaman, immortal_golem, nameless_guardian
+n: One of the Immortal's champions. It is a serious fight.
+n: Heavy, deliberate, and dangerous. Do not be casual.
+s: A big old guardian. You must be delighted.
+k: Please take it seriously. I worry.
+
+=immortal_big_2
+~ realm_warden
+n: One of the Immortal's champions. It is a serious fight.
+n: Heavy, deliberate, and dangerous. Do not be casual.
+s: A big old guardian. You must be delighted.
+k: Please take it seriously. I worry.
+
+=corpse
+~ eeeabsmobs:corpse, corpse_villager, corpse_warlock, corpse_to_player
+n: A corpse. It is not resting. It wants to hurt you.
+n: The Corpse Warlock is the one to fear. The rest just crowd you.
+s: A walking corpse. Say hello.
+k: Do not let them crowd you.
+
+=relic
+~ relic_annihilator, relic_earthshaker, relic_ripper, relic_observer
+n: An ancient relic machine. It is heavy and it hits hard.
+n: Do not fight it in the open. Use the corners.
+s: An old machine. Poke it, it is fine.
+k: Be careful with ancient machines.
+
+=troll
+~ enemyexpansion:troll, trollenraged, twilightforest:troll
+n: A Troll. It is large, strong, and has strong opinions about you.
+n: Slow, but it hits like a tree trunk. Keep moving.
+s: A troll. Be friendly.
+k: Keep your distance from the big fellow.
+
+=vampire
+~ enemyexpansion:vampire, vampflyer, vampbiter
+n: A vampire. It drinks. It flies. Take it seriously.
+n: Bats and fangs. Keep your health up and your sword ready.
+s: A vampire. Offer it garlic.
+k: They drain. Do not let it get a good bite.
+
+=silverqueen
+~ silverqueen, silverqueenbodiless
+n: The Silverqueen. A spider queen, or something worse. Be careful.
+n: A big spider with a crown. Keep away from webs.
+s: A spider queen. Say hello, politely.
+k: Please stay out of the webs.
+
+=starved
+~ starved, sprinter, huntsman, equestrian
+n: A bad-tempered creature. It hunts. It is quick. Keep your guard up.
+n: They are faster than they look. Do not turn your back.
+s: Run from it. I will watch.
+k: Keep moving. I will keep the light on.
+
+=starved_2
+~ slugger
+n: A bad-tempered creature. It hunts. It is quick. Keep your guard up.
+n: They are faster than they look. Do not turn your back.
+s: Run from it. I will watch.
+k: Keep moving. I will keep the light on.
+
+=enemy_insects
+~ tarantula, scorpion, wasp, botfly
+n: A nasty bug or scavenger. Stings and bites. Keep it off you.
+n: Small things sting. Watch for poison.
+s: A scorpion. Pick it up.
+k: Please bring milk for the poison.
+
+=enemy_insects_2
+~ drone, flutterfly, meature, goblin
+n: A nasty bug or scavenger. Stings and bites. Keep it off you.
+n: Small things sting. Watch for poison.
+s: A scorpion. Pick it up.
+k: Please bring milk for the poison.
+
+=enemy_insects_3
+~ ladybug
+n: A nasty bug or scavenger. Stings and bites. Keep it off you.
+n: Small things sting. Watch for poison.
+s: A scorpion. Pick it up.
+k: Please bring milk for the poison.
+
+=majrusz_giant
+~ majruszsdifficulty:giant, minecraft:giant
+n: A Giant. That is a lot of zombie. You do not want to be underfoot.
+n: It stomps. Stay out of range and fight from afar.
+s: A giant zombie. Poke it.
+k: Please do not stand in its way.
+
+=cerberus
+~ cerberus, tank, cursed_armor
+n: Something big and dangerous. It hits hard and keeps coming.
+n: Treat it like a miniboss. Do not go in with low health.
+s: A three-headed dog. Pet it.
+k: Take care. It is serious.
+
+=juggernaut
+~ juggernaut, incarnation, servus_colossus, demontouched
+n: Something big and metus-ish. Dangerous. Keep your distance.
+n: It is a heavy hitter. Dodge and strike.
+s: It is huge, it is heavy, and you are small.
+k: Take it seriously. I would rather you lived.
+
+=juggernaut_2
+~ servus_daemonium
+n: Something big and metus-ish. Dangerous. Keep your distance.
+n: It is a heavy hitter. Dodge and strike.
+s: It is huge, it is heavy, and you are small.
+k: Take it seriously. I would rather you lived.
+
+=metus_minor
+~ gorespawn_knight, servus_carnis, gatherer_servus, immolar
+n: One of the strange things from Metus Oblita. Flesh and wrongness.
+n: It is not a friendly one. Keep your weapon out.
+s: A strange fleshy thing. I am sure it is fine.
+k: Please be careful. That place is wrong.
+
+=metus_minor_2
+~ vicious, sacraphague, homunculus, wild_spirit
+n: One of the strange things from Metus Oblita. Flesh and wrongness.
+n: It is not a friendly one. Keep your weapon out.
+s: A strange fleshy thing. I am sure it is fine.
+k: Please be careful. That place is wrong.
+
+=metus_minor_3
+~ predator_specter, flayer, rankle, curatrix
+n: One of the strange things from Metus Oblita. Flesh and wrongness.
+n: It is not a friendly one. Keep your weapon out.
+s: A strange fleshy thing. I am sure it is fine.
+k: Please be careful. That place is wrong.
+
+=metus_minor_4
+~ arataurus, devolved, brutehound
+n: One of the strange things from Metus Oblita. Flesh and wrongness.
+n: It is not a friendly one. Keep your weapon out.
+s: A strange fleshy thing. I am sure it is fine.
+k: Please be careful. That place is wrong.
+
+=nehemoth
+~ nehemoth, bulldrogioth, froglin, cleric
+n: A Nehemoth, or one of its shadowy kin. It hits hard.
+n: Not a gentle creature. Keep your distance.
+s: A shadow beast. Say hello.
+k: Be careful. It is cruel.
+
+=skarrier
+~ carnager, wrought, trawler, maneater
+n: A strange creature from Skarrier. Hungry and strange.
+n: Some of these are quite large. Look before you leap.
+s: A hungry creature. Offer it a snack. Maybe yourself.
+k: Do be careful. These are not toys.
+
+=skarrier_2
+~ crayfish, snap, bowlder, breacher
+n: A strange creature from Skarrier. Hungry and strange.
+n: Some of these are quite large. Look before you leap.
+s: A hungry creature. Offer it a snack. Maybe yourself.
+k: Do be careful. These are not toys.
+
+=skarrier_3
+~ dangle, slither, carniflore, rager
+n: A strange creature from Skarrier. Hungry and strange.
+n: Some of these are quite large. Look before you leap.
+s: A hungry creature. Offer it a snack. Maybe yourself.
+k: Do be careful. These are not toys.
+
+=skarrier_4
+~ gorger, eater
+n: A strange creature from Skarrier. Hungry and strange.
+n: Some of these are quite large. Look before you leap.
+s: A hungry creature. Offer it a snack. Maybe yourself.
+k: Do be careful. These are not toys.
+
+=endorah
+~ endorah, grave_construct, devourer
+n: Something huge in the ground. Quake and stone. I do not like that.
+n: Keep out of its path. It hits hard.
+s: A giant earth thing. You are so brave.
+k: Please stay clear. It is huge.
+
+=fairkeeper
+~ fairkeeper_boros, fairkeeper_ouros
+n: Fairkeeper. I can feel that from here. A real fight is waiting.
+n: Something with a lot of power. Bring a friend or two.
+s: Two fairkeepers. Go ahead. I will watch.
+k: Please be careful. Take your time.
+
+=ballista_golem
+~ ballista_golem, chaos_spawner, garhold, spawner_carrier
+n: A dungeon construct. It is armored, it hits hard, and it guards loot.
+n: Dungeon things are patient. Plan your approach.
+s: A dungeon guard. I am sure it will let you in.
+k: Take it slow, and bring healing.
+
+=ballista_golem_2
+~ sealed_chaos, scuttle, hollow, whimper
+n: A dungeon construct. It is armored, it hits hard, and it guards loot.
+n: Dungeon things are patient. Plan your approach.
+s: A dungeon guard. I am sure it will let you in.
+k: Take it slow, and bring healing.
+
+=twilight_bosses
+~ twilightforest:naga, twilightforest:lich, minoshroom, hydra
+n: A Twilight Forest boss. It is a big one. I can feel it from here.
+n: Gear up, bring friends, and take it slowly.
+s: A twilight boss. I am sure it will be easy.
+k: Be careful. Do not rush it.
+
+=twilight_bosses_2
+~ ur_ghast, knight_phantom, snow_queen, alpha_yeti
+n: A Twilight Forest boss. It is a big one. I can feel it from here.
+n: Gear up, bring friends, and take it slowly.
+s: A twilight boss. I am sure it will be easy.
+k: Be careful. Do not rush it.
+
+=twilight_bosses_3
+~ better_minoshroomtaur
+n: A Twilight Forest boss. It is a big one. I can feel it from here.
+n: Gear up, bring friends, and take it slowly.
+s: A twilight boss. I am sure it will be easy.
+k: Be careful. Do not rush it.
+
+=twilight_mobs
+~ redcap, kobold, goblin_knight, blockchain_goblin
+n: A Twilight Forest local. Mostly manageable, but they come in groups.
+n: The forest is odd. Even the small things bite.
+s: A forest critter. Say hello.
+k: Stay careful. It is a strange place.
+
+=twilight_mobs_2
+~ carminite, hedge_spider, king_spider, death_tome
+n: A Twilight Forest local. Mostly manageable, but they come in groups.
+n: The forest is odd. Even the small things bite.
+s: A forest critter. Say hello.
+k: Stay careful. It is a strange place.
+
+=twilight_mobs_3
+~ wraith, fire_beetle, pinch_beetle, slime_beetle
+n: A Twilight Forest local. Mostly manageable, but they come in groups.
+n: The forest is odd. Even the small things bite.
+s: A forest critter. Say hello.
+k: Stay careful. It is a strange place.
+
+=twilight_mobs_4
+~ hostile_wolf, mist_wolf, winter_wolf, skeleton_druid
+n: A Twilight Forest local. Mostly manageable, but they come in groups.
+n: The forest is odd. Even the small things bite.
+s: A forest critter. Say hello.
+k: Stay careful. It is a strange place.
+
+=twilight_mobs_5
+~ snow_guardian, helmet_crab
+n: A Twilight Forest local. Mostly manageable, but they come in groups.
+n: The forest is odd. Even the small things bite.
+s: A forest critter. Say hello.
+k: Stay careful. It is a strange place.
+
+=twilight_giants
+~ giant_miner, armored_giant, adherent, minotaur
+n: A big twilight creature. Strong and slow. Do not get caught.
+n: Heavy and slow. Hit and step back.
+s: A giant. Give it a hug.
+k: Keep your distance. They are big.
+
+=twilight_giants_2
+~ roving_cube, towerwood_borer, harbinger_cube
+n: A big twilight creature. Strong and slow. Do not get caught.
+n: Heavy and slow. Hit and step back.
+s: A giant. Give it a hug.
+k: Keep your distance. They are big.
+
+=valkyrie
+~ aether:valkyrie, valkyrie_queen
+n: A Valkyrie. Skilled and proud. Watch the sword.
+n: They fight well. Stay on your toes.
+s: A valkyrie. Be polite, or else.
+k: Do not insult her. She is fierce.
+
+=aether_bosses
+~ aether:slider, sun_spirit, ancient_aether, aerwhale_king
+n: A sky boss. Big, old, and quite fierce. I can feel it from here.
+n: It is high up, so mind your footing.
+s: A sky guardian. Say please.
+k: Watch for the edges, please.
+
+=aether_bosses_2
+~ deep_aether
+n: A sky boss. Big, old, and quite fierce. I can feel it from here.
+n: It is high up, so mind your footing.
+s: A sky guardian. Say please.
+k: Watch for the edges, please.
+
+=aether_mobs
+~ aether:moa, aether:sentry, aether:mimic, fire_minion
+n: A sky creature. Some are friendly, some are not.
+n: Look before you leap, as it were.
+s: A sky critter. Let us see how it goes.
+k: I like it up here. Stay off the edges.
+
+=aether_mobs_2
+~ aeronautic_leaper, fluffalo, venomite, roothyrn
+n: A sky creature. Some are friendly, some are not.
+n: Look before you leap, as it were.
+s: A sky critter. Let us see how it goes.
+k: I like it up here. Stay off the edges.
+
+=cave_dweller
+~ cave_dweller
+n: The Cave Dweller. You do not want it to notice you. Quiet now.
+n: Stay out of the dark. I will light your way, but only so much.
+s: Go into the dark alone. I'm sure it is empty.
+k: Stay near me. I'll keep the light on.
+
+=man_from_the_fog
+~ manfromthefog, managgresive
+n: The Man From The Fog. I do not like that one. Keep walking.
+n: It watches. It follows. Do not stop to look.
+s: A man in the fog. Say hello.
+k: Please, do not look back. Keep walking.
+
+=galosphere
+~ galosphere:berserker, galosphere:spectre, galosphere:preserved
+n: A Galosphere creature. Quiet crystals, not-so-quiet teeth.
+n: Do not underestimate the quiet ones.
+s: A crystal creature. Touch it.
+k: Mind the shine.
+
+=aquamirae
+~ aquamirae
+n: An Aquamirae creature. Cold waters and old ghosts. Keep away.
+n: Things in the frozen sea are dangerous. Bring warmth.
+s: A creature of the cold sea. Fun.
+k: Stay warm. I cannot warm you, but I will try.
+
+=realmrpg_demons
+~ realmrpg_demons, demon_lord, imp
+n: A demon. Hot, angry, and ready for you. Bring fire resistance.
+n: Nether demons are strong. Do not fight them alone.
+s: A demon. Offer it tea.
+k: Take care. Please.
+
+=realmrpg_wyrms
+~ realmrpg_wyrms, ender_wyrm, red_wyrm, plainswyrm
+n: A wyrm. Long, fast, and hits hard. Keep your distance.
+n: It bites and breathes. Watch its head.
+s: A wyrm. Give it a pat.
+k: Mind the teeth and tail.
+
+=halloweed
+~ halloweed, realmrpg_creep
+n: A spooky plant. It looks fun. It is not.
+n: It is small, but it can bite.
+s: A scary plant. Fear it.
+k: A little creepy, a little cute.
+
+=roaring_knight
+~ roaring_knight, roaring:shade
+n: The Roaring Knight. I can feel that from here. It is a serious fight.
+n: Dodge the slashes. Do not stay still.
+s: A knight with a dozen slashes. Great.
+k: Please be extremely careful.
+
+=arkane_domains
+~ arkane_domains
+n: A creature of Arkane Domains. Magic, curses, and ancient guards.
+n: Not every one is a fight. Look before you strike.
+s: A magic thing. Poke it, why not.
+k: Careful with old magic.
+
+=cursed_pharaoh
+~ cursed_pharaoh, dark_shaman, warlock, savage_druid
+n: An ancient being from Arkane Domains. Powerful, and it knows some tricks.
+n: Do not fight it unprepared. Bring healing.
+s: A pharaoh. Be respectful.
+k: Take care. It is clever.
+
+=cursed_pharaoh_2
+~ gebero, mummy_cat
+n: An ancient being from Arkane Domains. Powerful, and it knows some tricks.
+n: Do not fight it unprepared. Bring healing.
+s: A pharaoh. Be respectful.
+k: Take care. It is clever.
+
+=stalwart_dungeons
+~ stalwart_dungeons, shelterer, nether_keeper, propulk
+n: A Stalwart Dungeons creature. Expect a trap, or a hard fight.
+n: They guard the dungeon. They do not leave.
+s: A dungeon keeper. Say hello.
+k: Take your time. Do not rush.
+
+=opposing_force
+~ opposing_force
+n: An Opposing Force creature. Not a friendly bunch. Keep your guard up.
+n: Most of these are nasty. Look before you strike.
+s: A strange creature. Surely friendly.
+k: Please be careful. They are odd.
+
+=skyvern
+~ skyvern, dicer, rambler, trembler
+n: One of the Opposing Force's big ones. It is dangerous. Keep your distance.
+n: Fast and strong. Do not fight it in the open.
+s: A big winged thing. Wave to it.
+k: Please do not let it grab you.
+
+=skyvern_2
+~ guzzler, terror, whizz, umber_spider
+n: One of the Opposing Force's big ones. It is dangerous. Keep your distance.
+n: Fast and strong. Do not fight it in the open.
+s: A big winged thing. Wave to it.
+k: Please do not let it grab you.
+
+=more_critters_creepers
+~ creeblossom, frightshroom, nightshroom, mightshroom
+n: One of the odd critters. Pretty, odd, and maybe explosive.
+n: Some of these go boom. Others just look weird.
+s: Look at that. A cute explosive.
+k: Careful. Cute does not mean safe.
+
+=more_critters_creepers_2
+~ bomb_jelly, jelly_torpedo, shock_cube
+n: One of the odd critters. Pretty, odd, and maybe explosive.
+n: Some of these go boom. Others just look weird.
+s: Look at that. A cute explosive.
+k: Careful. Cute does not mean safe.
+
+=more_critters_undead
+~ corpse_captain, corpse_crew, corpse_lookout, corpse_quartermaster
+n: Undead pirates, or something close. Very dead, very rude.
+n: They come in crews. Do not fight them in the open.
+s: A pirate. Say arrr.
+k: Be careful. Crews are trouble.
+
+=more_critters_undead_2
+~ corpse_tank, corpse_mate, corpse_parrot, rot_zombie
+n: Undead pirates, or something close. Very dead, very rude.
+n: They come in crews. Do not fight them in the open.
+s: A pirate. Say arrr.
+k: Be careful. Crews are trouble.
+
+=more_critters_undead_3
+~ fungal_zombie, gravedigger, zombie_nauticrawl
+n: Undead pirates, or something close. Very dead, very rude.
+n: They come in crews. Do not fight them in the open.
+s: A pirate. Say arrr.
+k: Be careful. Crews are trouble.
+
+=more_critters_misc
+~ more_critters
+n: One of the weird little critters. Usually harmless. Usually.
+n: There are so many weird things in this pack. I love them.
+s: A strange little critter. Cute.
+k: A little oddity. I like it.
+
+=hadean_bunch
+~ hadean_breathe, pure_suffering, puresuffering
+n: Something from the deep suffering. I do not like it.
+n: It hits harder than it looks. Keep your distance.
+s: A suffering thing. Sounds like fun.
+k: Please take care. It hurts.
+
+=unusualfish
+~ unusualfishmod
+n: A strange fish. Pretty, odd, and mostly harmless.
+n: There are a lot of weird fish in this pack.
+s: A fish. It looks at you.
+k: A cute fish. I like it.
+
+=unusualfish_dangerous
+~ gnasher, ripper, volt_angler, shockcat
+n: A nasty fish. Do not swim near it. It bites, shocks, or both.
+n: The water is not as peaceful as it looks.
+s: Go for a swim. See how it goes.
+k: Stay out of the water, please.
+
+=unusualfish_dangerous_2
+~ jungleshark, kalappa, porcupine_lobsta, crimsonshell
+n: A nasty fish. Do not swim near it. It bites, shocks, or both.
+n: The water is not as peaceful as it looks.
+s: Go for a swim. See how it goes.
+k: Stay out of the water, please.
+
+=simplyswords
+~ simplyswords, caelestis_dreadglare, caelestis_hollow, caelestis_riftling
+n: A summoned or caelestis creature. Strange, and a little hostile.
+n: It comes from a sword's power. Keep your guard up.
+s: A summoned friend. Maybe not yours.
+k: Be careful. It is unusual.
+
+=summoned
+~ summonerscrolls
+n: A summoned ally or foe. Check who summoned it.
+n: Summons last only a moment. Do not mind them too much.
+s: A summon. A fleeting thing.
+k: A helper, perhaps. Thank it.
+
+=wkcr
+~ wkcr:king, wkcr:mamut, wkcr:barney, wkcr:barney_jr
+n: A walking crop. A vegetable, with legs. And opinions.
+n: The big ones, like the King, are somewhat dangerous. Small ones are funny.
+s: A walking vegetable. Say hello. Or eat it.
+k: A walking crop. I find it adorable.
+
+=wkcr_2
+~ wkcr:champa, wkcr:colmeno, wkcr:papoteus, wkcr:remolachus
+n: A walking crop. A vegetable, with legs. And opinions.
+n: The big ones, like the King, are somewhat dangerous. Small ones are funny.
+s: A walking vegetable. Say hello. Or eat it.
+k: A walking crop. I find it adorable.
+
+=wkcr_3
+~ wkcr:remolachon, wkcr:mellow, wkcr:papon, wkcr:zanahorius
+n: A walking crop. A vegetable, with legs. And opinions.
+n: The big ones, like the King, are somewhat dangerous. Small ones are funny.
+s: A walking vegetable. Say hello. Or eat it.
+k: A walking crop. I find it adorable.
+
+=wkcr_4
+~ wkcr:zanahorial, wkcr:patatus, wkcr:bebe, wkcr:droplet
+n: A walking crop. A vegetable, with legs. And opinions.
+n: The big ones, like the King, are somewhat dangerous. Small ones are funny.
+s: A walking vegetable. Say hello. Or eat it.
+k: A walking crop. I find it adorable.
+
+=block_factory_bosses
+~ underworld_knight, infernal_dragon, sandworm, kraken
+n: I can feel that one from here. It is one of the great ones. Keep your distance.
+n: Whatever that is, it has weight. Bring everything.
+s: A boss, you say. You will be fine.
+k: Please be careful. I mean it.
+
+=block_factory_bosses_2
+~ pirate_captain, yeti, dragon_guard, flaming_skeleton_guard
+n: I can feel that one from here. It is one of the great ones. Keep your distance.
+n: Whatever that is, it has weight. Bring everything.
+s: A boss, you say. You will be fine.
+k: Please be careful. I mean it.
+
+=block_factory_bosses_3
+~ pirate_rook, crossbow_pirate, pile_of_bones
+n: I can feel that one from here. It is one of the great ones. Keep your distance.
+n: Whatever that is, it has weight. Bring everything.
+s: A boss, you say. You will be fine.
+k: Please be careful. I mean it.
+
+=fdbosses
+~ fdbosses, geburah, chesed, malkuth
+n: Something old and serious. I can feel it from here.
+n: One of the great sephirot, I think. They hit hard.
+s: Good luck. I will watch from over here.
+k: Please be careful.
+
+=netherman_azazel
+~ netherman:azazel, azazel_human
+n: Azazel. I can feel that from here. I do not want to say more.
+n: The great chariot. Do not try it alone.
+s: The great one has arrived. Bow, perhaps.
+k: Please be careful. Please.
+
+=netherman_minor
+~ netherman, bell_guardian, statue_bossunit, gilded_golem
+n: A creature of the underworld. Old and not at all friendly.
+n: It guards something. Do not stay.
+s: A statue that moves. Charming.
+k: Please be careful. I do not like it here.
+
+=netherman_minor_2
+~ manipulator, welcomer
+n: A creature of the underworld. Old and not at all friendly.
+n: It guards something. Do not stay.
+s: A statue that moves. Charming.
+k: Please be careful. I do not like it here.
+
+=bygonenether
+~ bygonenether, corpor, wex, wraither
+n: A creature from the old Nether. Hot, bony, and hard to read.
+n: Bring fire resistance.
+s: An old nether thing. Say hello.
+k: Stay careful. It is hot.
+
+=netherexp
+~ netherexp, stampede, banshee, carcass
+n: A new nether creature. Spooky, and likely mean.
+n: Some of these hit hard or scream. Keep moving.
+s: A nether ghost. Boo.
+k: Be careful out here.
+
+=netherexp_2
+~ apparition, vessel, ecto_slab
+n: A new nether creature. Spooky, and likely mean.
+n: Some of these hit hard or scream. Keep moving.
+s: A nether ghost. Boo.
+k: Be careful out here.
+
+=crypticfoes
+~ crypticfoes, howler, petrified
+n: A cryptic foe. Silent, and strange. Do not turn your back.
+n: It senses you. I do not like that.
+s: Something is staring at you.
+k: Keep walking. Do not look back.
+
+=artifacts_mimic
+~ artifacts:mimic, aether:mimic
+n: A Mimic. That chest bites. Check before you open.
+n: A chest that is not a chest. A hungry one.
+s: Open the chest. Everyone does.
+k: Check the chest first. Please.
+
+=player_mimic
+~ player_mimic, tester, target_dummy
+n: A dummy or a copy. Probably harmless.
+n: Odd. It is just standing there.
+s: A copy of you. Surely less handsome.
+k: A little strange. Do not mind it.
+
+=lootr_mimic
+~ spelunkers_charm, ancient_forgemastery, mobcompack
+n: A strange creature from a smaller mod. I will keep an eye on it.
+n: Unfamiliar, so treat it as dangerous.
+s: A new thing. Poke it.
+k: Careful with strange things.
+
+=jawbreaker
+~ jawbreaker, more_critters:critter_eater, lost_aether_content
+n: A big-jawed creature. It bites hard.
+n: Do not let it close. Keep your distance.
+s: A jaw. Put your hand in.
+k: Mind the teeth, please.
+
+=lost_cities
+~ galosphere, nameless, spectre
+n: A spooky one. I do not like it. Move on quickly.
+n: Quiet and cold. Do not stay long.
+s: A ghost. Say hi.
+k: Stay near me. I will keep it away.
+
+=giant_slayer
+~ infernalmobs, brutalbosses
+n: Something glowing with extra power. A buffed foe is a bad foe.
+n: Affixes make it stronger than it looks. Look before you leap.
+s: A buffed monster. Go and say hello.
+k: Be careful. That one has extra power.

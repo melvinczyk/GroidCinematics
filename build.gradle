@@ -83,6 +83,8 @@ dependencies {
     runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
+    // the curios slots the Wisp reads to know what a player wears (WispCurios; used only when Curios is installed)
+    compileOnly fg.deobf("local:curios:${curios_version}")
     // the Roaring Knight needs the player animation library at runtime
     runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
 }

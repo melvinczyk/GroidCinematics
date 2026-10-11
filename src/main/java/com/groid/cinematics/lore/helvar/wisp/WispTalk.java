@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -508,7 +508,23 @@ public final class WispTalk {
     private static final String[] AID_WORDS = {"heal", "healing", "cure", "curing", "aid", "help", "helping", "regen", "regeneration", "save", "saving", "revive", "reviving", "health", "autoheal"};
 
     /** Which habit a "stop..." or "start..." sentence is about: "pickup", "aid", or "all" (neither is named). Picking up wins over helping when both are in it ("help me pick up"). */
+    private static final Map<String, String[]> TOGGLE_WORDS = new java.util.LinkedHashMap<>();
+
+    static {
+        TOGGLE_WORDS.put("highlight", new String[]{"highlight", "highlighting", "highlighted", "glow", "glowing", "mark", "marking", "marked", "outline", "outlining", "ping", "pinging", "tag", "tagging", "spotlight", "lighting"});
+        TOGGLE_WORDS.put("warn", new String[]{"warn", "warning", "warnings", "alert", "alerts", "alerting", "nag", "nagging", "heads", "headsup", "notify", "notifying", "notification"});
+        TOGGLE_WORDS.put("quips", new String[]{"comment", "comments", "commenting", "quip", "quips", "quipping", "remark", "remarks", "remarking", "congratulating", "congratulate", "react", "reacting", "reactions"});
+        TOGGLE_WORDS.put("lore", new String[]{"lore", "story", "stories", "hints", "hint", "spoiler", "spoilers", "spoiling", "secrets", "backstory"});
+        TOGGLE_WORDS.put("chatter", new String[]{"chatter", "chatting", "random", "randomly", "idle", "interrupt", "interrupting", "babble", "babbling", "yapping", "rambling"});
+    }
+
+    /** Settings it keeps apart from picking up and helping: what they stop is not for fifteen minutes but until they say otherwise. */
+    static boolean isToggle(String slot) {
+        return TOGGLE_WORDS.containsKey(slot);
+    }
+
     private static String habit(List<String> t) {
+        for (var e : TOGGLE_WORDS.entrySet()) for (String w : t) for (String x : e.getValue()) if (w.equals(x)) return e.getKey();
         boolean pick = false, aid = false;
         for (String w : t) {
             for (String x : PICK_WORDS) pick |= w.equals(x);

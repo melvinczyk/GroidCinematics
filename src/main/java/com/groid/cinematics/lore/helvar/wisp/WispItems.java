@@ -105,6 +105,19 @@ final class WispItems {
         return be.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
     }
 
+    /**
+     * Storage the Wisp must never use, to put into or take from: anything from Lootr (its loot is per player and not ours to move), anything still holding a loot table, and
+     * anything inside a generated structure (a dungeon, a mineshaft, a bastion) unless the player put it down there themselves.
+     */
+    static boolean off_limits(ServerLevel level, BlockEntity be) {
+        var key = ForgeRegistries.BLOCKS.getKey(be.getBlockState().getBlock());
+        if (key != null && (key.getNamespace().equals("lootr") || key.getNamespace().contains("lootr") || key.getPath().contains("lootr"))) return true;
+        var tag = be.saveWithoutMetadata();
+        if (tag.contains("LootTable") || tag.contains("LootTableSeed") || tag.contains("LootrInfo") || tag.getAllKeys().stream().anyMatch(k -> k.toLowerCase(Locale.ROOT).contains("lootr"))) return true;
+        BlockPos at = be.getBlockPos();
+        return !WispOwned.get(level).wasPlaced(level, at) && level.structureManager().hasAnyStructureAt(at);
+    }
+
     /** Storage the player owns, that has been opened (its loot, if it had any, is theirs), is not locked, and is within {@code r} blocks of them. */
     static List<BlockEntity> owned(ServerLevel level, ServerPlayer p, int r) {
         List<BlockEntity> out = new ArrayList<>();
@@ -118,7 +131,7 @@ final class WispItems {
                     BlockPos at = be.getBlockPos();
                     if (at.distSqr(p.blockPosition()) > (double) r * r || !storage(be) || !owned.owns(level, at, p.getUUID())) continue;
                     if (be instanceof BaseContainerBlockEntity b && !b.canOpen(p)) continue;
-                    if (be.saveWithoutMetadata().contains("LootTable")) continue;               // not looted yet: not theirs to take from
+                    if (off_limits(level, be)) continue;                                        // Lootr, an unlooted loot chest, a dungeon's: not theirs to touch
                     out.add(be);
                 }
             }
@@ -149,7 +162,7 @@ final class WispItems {
     static List<ItemStack> take(ServerLevel level, BlockPos pos, ServerPlayer p, Predicate<ItemStack> want, int max) {
         List<ItemStack> out = new ArrayList<>();
         BlockEntity be = level.getBlockEntity(pos);
-        if (be == null || !storage(be) || !WispOwned.get(level).owns(level, pos, p.getUUID())) return out;
+        if (be == null || !storage(be) || !WispOwned.get(level).owns(level, pos, p.getUUID()) || off_limits(level, be)) return out;
         IItemHandler h = handler(be);
         if (h == null) return out;
         int left = max;

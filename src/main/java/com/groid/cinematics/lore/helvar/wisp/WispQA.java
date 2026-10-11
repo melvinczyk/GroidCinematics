@@ -21,7 +21,7 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt"};
+    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
     private static final Map<String, List<Ask>> BY_WORD = new HashMap<>();
     private static final Map<String, Integer> DF = new HashMap<>();
@@ -33,8 +33,78 @@ public final class WispQA {
 
     private WispQA() {}
 
+    /** Ways to ask about a thing by name, whatever the topic: expanded at load for every pool's own key words, so the files do not have to spell each one out. */
+    private static final String[] ABOUT = {"what is the deal with {k}", "whats the deal with {k}", "whats the story with {k}", "what is the story with {k}", "whats up with {k}", "what is up with {k}", "tell me about {k}", "tell me more about {k}",
+            "what do you know about {k}", "what can you tell me about {k}", "explain {k}", "explain {k} to me", "give me the lore on {k}", "any info on {k}", "info on {k}", "lore on {k}", "what about {k}", "so what is {k}", "so who is {k}", "what exactly is {k}",
+            "who exactly is {k}", "whats {k} all about", "what is {k} all about", "{k} what is it", "{k} who is that", "{k} explain", "can you explain {k}", "what should i know about {k}", "do you know anything about {k}", "have you heard of {k}",
+            "what is {k} about", "why does {k} matter", "is {k} dangerous", "how dangerous is {k}", "what is {k} like", "what are {k}", "who are {k}", "whats {k}", "who is {k}", "what is {k}", "hows {k}", "thoughts on {k}", "your thoughts on {k}", "what do you think of {k}",
+            "what do you think about {k}", "do you like {k}", "are you afraid of {k}", "is {k} bad", "is {k} evil", "is {k} strong", "how strong is {k}", "where is {k}", "where can i find {k}"};
+
+    /** The pool that is about a thing: key word -> its pool. */
+    private static final Map<String, Pool> OWNER = new HashMap<>();
+    private static final Map<String, Ask> OWNER_ASK = new HashMap<>();
+    private static final java.util.Set<String> STRONG = new java.util.HashSet<>();                  // subjects a pool is named for
+
+    private static boolean overview(String id) {
+        return id.startsWith("who_is_") || id.startsWith("what_is_") || id.startsWith("what_are_") || id.startsWith("who_are_") || id.startsWith("the_") || id.startsWith("feat_what");
+    }
+
+    /**
+     * Every pool's subject words (the ones most of its questions share and few others use: "azazel", "titan", "ledger") each get the generic ways of asking about a thing, but only
+     * for the ONE pool that is about it (an overview such as who_is_azazel rather than beat_azazel), so "what is the deal with X" lands on the answer to "who is X".
+     */
+    private static void synthesize() {
+        Map<Pool, List<Ask>> by = new HashMap<>();
+        Map<String, Integer> df = new HashMap<>();
+        for (Ask a : ASKS) {
+            by.computeIfAbsent(a.pool, k -> new ArrayList<>()).add(a);
+            for (String w : new java.util.HashSet<>(java.util.Arrays.asList(a.words))) df.merge(w, 1, Integer::sum);
+        }
+        Map<String, Double> best = new HashMap<>();
+        for (var e : by.entrySet()) {
+            Map<String, Integer> in = new HashMap<>();
+            for (Ask a : e.getValue()) for (String w : new java.util.HashSet<>(java.util.Arrays.asList(a.words))) in.merge(w, 1, Integer::sum);
+            int n = e.getValue().size();
+            for (var w : in.entrySet()) {
+                String k = w.getKey();
+                boolean named = overview(e.getKey().id) && e.getKey().id.contains(k);                    // who_is_helvar owns "helvar" however many questions mention him
+                if (k.length() < 4 || w.getValue() < Math.max(2, (int) Math.ceil(n * 0.4)) || df.getOrDefault(k, 0) > 60 && !named || STOP_KEYS.contains(k)) continue;
+                double score = w.getValue() + (overview(e.getKey().id) ? 100 : 0) + (e.getKey().id.contains(k) ? 50 : 0) - e.getKey().id.length() * 0.01;
+                if (score > best.getOrDefault(k, -1.0)) {
+                    best.put(k, score);
+                    OWNER.put(k, e.getKey());
+                }
+            }
+        }
+        for (Pool pl : by.keySet())                                                  // a pool named for its subject owns it: who_is_helvar -> "helvar", the_titans -> "titan"
+            if (overview(pl.id))
+                for (String part : pl.id.split("_")) {
+                    List<String> m = WispTalk.match(WispTalk.tokens(part));
+                    if (m.size() != 1 || m.get(0).length() < 4 || STOP_KEYS.contains(m.get(0)) || java.util.Set.of("what", "whos", "title", "those", "these", "origin").contains(m.get(0))) continue;
+                    double sc = 200 - pl.id.length() * 0.01;
+                    if (sc > best.getOrDefault(m.get(0), -1.0)) {
+                        best.put(m.get(0), sc);
+                        OWNER.put(m.get(0), pl);
+                        STRONG.add(m.get(0));
+                    }
+                }
+        List<Ask> add = new ArrayList<>();
+        for (var o : OWNER.entrySet())
+            for (String t : ABOUT) {
+                List<String> w = WispTalk.match(WispTalk.tokens(t.replace("{k}", o.getKey())));
+                if (w.isEmpty()) continue;
+                Ask a = new Ask(o.getValue(), w.toArray(new String[0]), 0);
+                add.add(a);
+                OWNER_ASK.putIfAbsent(o.getKey(), a);
+            }
+        ASKS.addAll(add);
+    }
+
+    private static final java.util.Set<String> STOP_KEYS = java.util.Set.of("about", "know", "tell", "think", "make", "have", "does", "that", "this", "with", "what", "when", "where", "which", "there", "their", "them", "your", "mean", "work", "like", "want", "need", "help", "good", "love");
+
     static {
         for (String f : FILES) load("/assets/groidcinematics/qa/" + f);
+        synthesize();
         for (Ask a : ASKS) for (String w : a.words) BY_WORD.computeIfAbsent(w, k -> new ArrayList<>()).add(a);
         for (String w : BY_WORD.keySet()) VOCAB.computeIfAbsent(w.charAt(0), k -> new ArrayList<>()).add(w);
     }
@@ -87,6 +157,16 @@ public final class WispQA {
         return pools;
     }
 
+    /** The words the pool files are about (names, places, bosses): what speech-to-text most often gets wrong, so the Wisp listens for them by sound. */
+    static java.util.Set<String> subjects() {
+        return new java.util.TreeSet<>(OWNER.keySet());
+    }
+
+    /** How well this text matches a question it knows (0..1). */
+    public static double confidence(String text) {
+        return best(text).score();
+    }
+
     /** An answer from a named pool (for lines it volunteers rather than answers), by temper like {@link #answer}; null if there is no such pool. */
     public static String line(String poolId, int temper) {
         Pool p = POOLS.get(poolId);
@@ -119,7 +199,7 @@ public final class WispQA {
         for (String w : said) {
             String k = known(w);
             mapped.add(k);
-            saidMass += idf(k != null ? k : w);
+            saidMass += k != null ? idf(k) : 0.4;                        // a word no question uses ("deal", "even", "problem") says little: it must not sink an otherwise exact match
         }
         Map<Ask, Double> shared = new HashMap<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
@@ -128,18 +208,33 @@ public final class WispQA {
             List<Ask> list = BY_WORD.get(k);
             if (list != null) for (Ask a : list) shared.merge(a, idf(k), Double::sum);
         }
+        String key = null;                                                       // the most telling word they used: a question that does not share it is about something else
+        double keyIdf = 0;
+        for (String k : mapped) if (k != null && OWNER.containsKey(k) && idf(k) + (STRONG.contains(k) ? 100 : 0) > keyIdf) {
+            keyIdf = idf(k) + (STRONG.contains(k) ? 100 : 0);
+            key = k;
+        }
+        boolean needKey = key != null;
         Ask top = null;
         double topScore = 0;
         for (var e : shared.entrySet()) {
             Ask a = e.getKey();
             double mass = 0;
-            for (String w : a.words) mass += idf(w);
-            double score = 2 * e.getValue() / (saidMass + mass);
+            boolean hasKey = !needKey;
+            for (String w : a.words) {
+                mass += idf(w);
+                hasKey |= w.equals(key);
+            }
+            double score = 2 * e.getValue() / (saidMass + mass) * (hasKey ? 1.0 : 0.45);
             if (score > topScore) {
                 topScore = score;
                 top = a;
             }
         }
+        int unknown = 0;
+        for (int i = 0; i < mapped.size(); i++) if (mapped.get(i) == null && said.get(i).length() >= 4) unknown++;
+        if (needKey && OWNER_ASK.containsKey(key) && topScore < 0.6) return new Hit(OWNER.get(key).id, 0.62, OWNER_ASK.get(key));     // it names a subject we know and asks something we have no answer for: what we know of the subject
+        if (unknown > 0 && !needKey) topScore *= 0.6;                           // a content word we have never seen and no subject to hang on: do not guess
         return new Hit(top == null ? null : top.pool.id, topScore, top);
     }
 
