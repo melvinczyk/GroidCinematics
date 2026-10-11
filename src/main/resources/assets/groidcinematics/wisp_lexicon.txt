@@ -9343,5 +9343,3 @@ C|STASH|2.7|my chests are messy
 C|STASH|2.7|my barrels are a mess
 C|STASH|2.7|im a mess
 C|STASH|2.7|im cluttered
-C|STASH|2.7|sort please
-C|STASH|2.7|organize please
