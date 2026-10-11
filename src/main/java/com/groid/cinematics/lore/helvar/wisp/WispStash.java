@@ -1,6 +1,8 @@
 package com.groid.cinematics.lore.helvar.wisp;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,14 +45,87 @@ final class WispStash {
 
     private WispStash() {}
 
-    /** May this stack leave the pack by itself? */
+    /** May this stack leave the pack by itself, to any chest it suits? */
     static boolean movable(ItemStack s) {
-        if (s.isEmpty() || s.isDamageableItem() || s.isEdible() || s.hasCustomHoverName() || s.isEnchanted() || EnchantmentHelper.getEnchantments(s).size() > 0) return false;
+        if (!storable(s) || s.isEnchanted() || EnchantmentHelper.getEnchantments(s).size() > 0) return false;
+        return s.getTag() == null || s.getTag().isEmpty();                    // anything carrying data (a bundle, a map, a potion's brew, a book's text) only goes where its kind already is
+    }
+
+    /**
+     * May this stack go into a chest that already holds the very same item? Wider than {@link #movable}: enchanted books, Apotheosis gems, potions and the like carry data,
+     * but a chest kept for them is plainly where they go. Never gear, food, named things, shulker boxes or the things kept to hand.
+     */
+    static boolean storable(ItemStack s) {
+        if (s.isEmpty() || s.isDamageableItem() || s.isEdible() || s.hasCustomHoverName()) return false;
         Item i = s.getItem();
         if (i instanceof ElytraItem || i == Items.TOTEM_OF_UNDYING || i == Items.ENDER_PEARL || i == Items.ENDER_EYE || i == Items.FIREWORK_ROCKET || i == Items.ENDER_CHEST || i == Items.COMPASS || i == Items.RECOVERY_COMPASS
                 || i == Items.CLOCK || i == Items.SHIELD || i == Items.WATER_BUCKET || i == Items.LAVA_BUCKET || i == Items.BUCKET) return false;
-        if (s.getItem() instanceof net.minecraft.world.item.BlockItem b && b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock) return false;
-        return s.getTag() == null || s.getTag().isEmpty();                    // anything carrying data (a bundle, a map, a potion's brew, a book's text) is left to them
+        return !(s.getItem() instanceof net.minecraft.world.item.BlockItem b && b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock);
+    }
+
+    // ---------------------------------------------------------------- where a thing belongs
+
+    /** What a chest holds: the kinds in it, how many of its stacks carry each (narrow) tag or come from each mod, and how many stacks there are. */
+    record Profile(BlockEntity be, java.util.Set<Item> items, Map<TagKey<Item>, Integer> tags, Map<String, Integer> mods, int stacks) {}
+
+    /** A tag with more members than this says little ("all items a mod adds to a creative tab"): it is not a theme. */
+    private static final int BROAD_TAG = 300;
+    private static final Map<TagKey<Item>, Boolean> NARROW = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static boolean narrow(TagKey<Item> t) {
+        return NARROW.computeIfAbsent(t, k -> BuiltInRegistries.ITEM.getTag(k).map(h -> h.size() > 1 && h.size() <= BROAD_TAG).orElse(false));
+    }
+
+    static Profile profile(BlockEntity be) {
+        IItemHandler h = handler(be);
+        java.util.Set<Item> items = new java.util.HashSet<>();
+        Map<TagKey<Item>, Integer> tags = new HashMap<>();
+        Map<String, Integer> mods = new HashMap<>();
+        int stacks = 0;
+        if (h != null) for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack s = h.getStackInSlot(i);
+            if (s.isEmpty()) continue;
+            stacks++;
+            items.add(s.getItem());
+            s.getTags().forEach(t -> {
+                if (narrow(t)) tags.merge(t, 1, Integer::sum);
+            });
+            mods.merge(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace(), 1, Integer::sum);
+        }
+        return new Profile(be, items, tags, mods, stacks);
+    }
+
+    /** Their chests near them, profiled, nearest first. */
+    static List<Profile> profiles(ServerLevel level, ServerPlayer p) {
+        List<Profile> out = new ArrayList<>();
+        for (BlockEntity be : chests(level, p)) if (handler(be) != null) out.add(profile(be));
+        return out;
+    }
+
+    /**
+     * How well a chest suits this stack: 2 if it already holds that item; else, for a plain stack, the largest share of the chest's stacks that share a narrow tag with it
+     * (logs with logs, ores with ores, ingots with ingots) or come from the same mod (not vanilla: Apotheosis with Apotheosis), if at least half; else 0. A chest with fewer
+     * than 3 stacks has no theme yet.
+     */
+    static double fit(Profile c, ItemStack s) {
+        if (c.items.contains(s.getItem())) return storable(s) ? 2 : 0;
+        if (!movable(s) || c.stacks < 3) return 0;
+        double best = 0;
+        for (var it = s.getTags().iterator(); it.hasNext(); ) {
+            TagKey<Item> t = it.next();
+            if (narrow(t)) best = Math.max(best, c.tags.getOrDefault(t, 0) / (double) c.stacks);
+        }
+        String mod = BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace();
+        if (!mod.equals("minecraft")) best = Math.max(best, c.mods.getOrDefault(mod, 0) / (double) c.stacks);
+        return best >= 0.5 ? best : 0;
+    }
+
+    /** The chests this stack would go to, best first (the same item before a theme, then nearer before farther). */
+    static List<Profile> targets(List<Profile> all, ItemStack s) {
+        List<Profile> out = new ArrayList<>();
+        for (Profile c : all) if (fit(c, s) > 0) out.add(c);
+        out.sort((a, b) -> Double.compare(fit(b, s), fit(a, s)));                // stable: equal fits stay nearest first
+        return out;
     }
 
     private static IItemHandler handler(BlockEntity be) {
@@ -85,57 +160,131 @@ final class WispStash {
         return plan(level, p, null);
     }
 
-    static final String NOTHING = "Nothing in your pack matches what your chests already hold. (I only add to a chest that has that item, and I leave your hotbar, gear and food alone.)";
+    static final String NOTHING = "Nothing in your pack has a place in your chests: none of them holds that thing or its kind. (I leave your hotbar, gear and food alone.)";
 
     /** The kinds of item it would put away, in pack order, one entry per kind: so it can take them one kind at a time. */
     static List<Item> types(ServerLevel level, ServerPlayer p) {
-        java.util.Set<Item> held = new java.util.HashSet<>();
-        for (BlockEntity be : chests(level, p)) {
-            IItemHandler h = handler(be);
-            if (h == null) continue;
-            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) held.add(h.getStackInSlot(i).getItem());
-        }
+        List<Profile> all = profiles(level, p);
         List<Item> out = new ArrayList<>();
         Inventory inv = p.getInventory();
         for (int slot = 9; slot < 36; slot++) {
             ItemStack s = inv.items.get(slot);
-            if (movable(s) && held.contains(s.getItem()) && !out.contains(s.getItem())) out.add(s.getItem());
+            if (!s.isEmpty() && !out.contains(s.getItem()) && !targets(all, s).isEmpty()) out.add(s.getItem());
         }
         return out;
     }
 
     /** As {@link #plan(ServerLevel, ServerPlayer)}, but only for {@code only} (null: everything). */
     static Plan plan(ServerLevel level, ServerPlayer p, Item only) {
-        List<BlockEntity> chests = chests(level, p);
-        Map<BlockEntity, java.util.Set<Item>> holds = new LinkedHashMap<>();
-        for (BlockEntity be : chests) {
-            IItemHandler h = handler(be);
-            if (h == null) continue;
-            java.util.Set<Item> set = new java.util.HashSet<>();
-            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) set.add(h.getStackInSlot(i).getItem());
-            holds.put(be, set);
-        }
+        List<Profile> all = profiles(level, p);
         Map<BlockPos, List<ItemStack>> by = new LinkedHashMap<>();
         Inventory inv = p.getInventory();
         for (int slot = 9; slot < 36; slot++) {                                // the main pack only: 0-8 is the hotbar
             ItemStack s = inv.items.get(slot);
-            if (!movable(s) || only != null && s.getItem() != only) continue;
-            for (var e : holds.entrySet()) {
-                if (!e.getValue().contains(s.getItem())) continue;
-                IItemHandler h = handler(e.getKey());
-                if (h == null) continue;
-                ItemStack rest = ItemHandlerHelper.insertItemStacked(h, s.copy(), true);
-                int fits = s.getCount() - rest.getCount();
-                if (fits <= 0) continue;                                       // this chest is full of it: try the next
-                ItemStack part = s.copy();
-                part.setCount(fits);
-                s.shrink(fits);
-                if (s.isEmpty()) inv.items.set(slot, ItemStack.EMPTY);
-                by.computeIfAbsent(e.getKey().getBlockPos(), k -> new ArrayList<>()).add(part);
-                if (s.isEmpty()) break;
+            if (s.isEmpty() || only != null && s.getItem() != only) continue;
+            for (Profile c : targets(all, s)) {
+                if (!offer(c.be(), s, by)) continue;
+                if (s.isEmpty()) {
+                    inv.items.set(slot, ItemStack.EMPTY);
+                    break;
+                }
             }
         }
         if (by.isEmpty()) return new Plan(List.of(), NOTHING);
+        p.containerMenu.broadcastChanges();
+        p.inventoryMenu.broadcastChanges();
+        List<Deposit> out = new ArrayList<>();
+        by.forEach((pos, l) -> out.add(new Deposit(pos, l)));
+        return new Plan(out, null);
+    }
+
+    /** Takes from {@code s} what this chest would accept (simulated), into {@code by}. False if it takes none. */
+    private static boolean offer(BlockEntity be, ItemStack s, Map<BlockPos, List<ItemStack>> by) {
+        IItemHandler h = handler(be);
+        if (h == null) return false;
+        ItemStack rest = ItemHandlerHelper.insertItemStacked(h, s.copy(), true);
+        int fits = s.getCount() - rest.getCount();
+        if (fits <= 0) return false;                                           // this chest is full: try the next
+        ItemStack part = s.copy();
+        part.setCount(fits);
+        s.shrink(fits);
+        by.computeIfAbsent(be.getBlockPos(), k -> new ArrayList<>()).add(part);
+        return true;
+    }
+
+    // ---------------------------------------------------------------- putting back what it fetched
+
+    private static final long FETCH_MS = 15 * 60 * 1000;
+    private static final Map<UUID, Log> FETCHED = new HashMap<>();
+
+    /** A new fetch was asked for: what it brings from now on is what "put it back" returns. */
+    static void startFetch(ServerPlayer p) {
+        FETCHED.remove(p.getUUID());
+    }
+
+    /** It took these out of the chest at {@code pos} for them. */
+    static void fetched(ServerPlayer p, ServerLevel level, BlockPos pos, List<ItemStack> got) {
+        Log log = FETCHED.get(p.getUUID());
+        if (log == null || log.dim != level.dimension() || System.currentTimeMillis() - log.at > FETCH_MS) log = new Log(System.currentTimeMillis(), level.dimension(), new ArrayList<>());
+        for (ItemStack g : got) log.moves.add(new Move(pos, g.copy()));
+        FETCHED.put(p.getUUID(), log);
+    }
+
+    /** Did it fetch anything for them lately (and so has something to put back)? */
+    static boolean hasFetched(ServerPlayer p) {
+        Log log = FETCHED.get(p.getUUID());
+        return log != null && !log.moves.isEmpty() && System.currentTimeMillis() - log.at <= FETCH_MS;
+    }
+
+    /**
+     * "Put it back" / "put my gem dust back": what it fetched lately (or only the things matching {@code want}) goes back to the chest it came from; what matches {@code want}
+     * and was not fetched goes where it belongs ({@link #targets}), else to the nearest of their chests with room. Taken from the whole pack, hotbar too: they named it.
+     * Like {@link #plan}, the stacks are already out of the pack when this returns.
+     */
+    static Plan putBack(ServerLevel level, ServerPlayer p, java.util.function.Predicate<ItemStack> want) {
+        List<Profile> all = profiles(level, p);
+        if (all.isEmpty()) return new Plan(List.of(), "I don't see a chest of yours within " + RANGE + " blocks.");
+        Map<BlockPos, List<ItemStack>> by = new LinkedHashMap<>();
+        Inventory inv = p.getInventory();
+        Log log = FETCHED.get(p.getUUID());
+        if (log != null && (log.dim != level.dimension() || System.currentTimeMillis() - log.at > FETCH_MS)) log = null;
+        if (log != null) {
+            List<Move> keep = new ArrayList<>();
+            for (Move m : log.moves) {
+                int need = m.stack.getCount();
+                BlockEntity be = level.getBlockEntity(m.pos);
+                if ((want == null || want.test(m.stack)) && be != null && WispOwned.get(level).owns(level, m.pos, p.getUUID()) && handler(be) != null)
+                    for (int slot = 0; slot < 36 && need > 0; slot++) {
+                        int at = slot < 27 ? slot + 9 : slot - 27;                     // the pack before the hotbar
+                        ItemStack s = inv.items.get(at);
+                        if (!ItemStack.isSameItemSameTags(s, m.stack)) continue;
+                        int portion = Math.min(need, s.getCount());
+                        ItemStack part = s.copy();
+                        part.setCount(portion);
+                        offer(be, part, by);
+                        int moved = portion - part.getCount();
+                        s.shrink(moved);
+                        if (s.isEmpty()) inv.items.set(at, ItemStack.EMPTY);
+                        need -= moved;
+                        if (moved < portion) break;                                   // that chest is full
+                    }
+                if (need > 0) keep.add(new Move(m.pos, copyN(m.stack, need)));
+            }
+            if (keep.isEmpty()) FETCHED.remove(p.getUUID());
+            else FETCHED.put(p.getUUID(), new Log(log.at, log.dim, keep));
+        }
+        if (want != null) {                                                    // named, and more of it than it fetched (or none fetched): where it belongs
+            for (int slot = 0; slot < 36; slot++) {
+                int at = slot < 27 ? slot + 9 : slot - 27;
+                ItemStack s = inv.items.get(at);
+                if (s.isEmpty() || !want.test(s) || !storable(s)) continue;
+                List<Profile> to = new ArrayList<>(targets(all, s));
+                for (Profile c : all) if (!to.contains(c)) to.add(c);           // nowhere it fits a theme: the nearest with room
+                for (Profile c : to) if (offer(c.be(), s, by) && s.isEmpty()) break;
+                if (s.isEmpty()) inv.items.set(at, ItemStack.EMPTY);
+            }
+        }
+        if (by.isEmpty()) return new Plan(List.of(), want == null ? "I haven't fetched you anything lately. Name it: 'put my iron away'." : "You're not carrying any of that, or your chests are full.");
         p.containerMenu.broadcastChanges();
         p.inventoryMenu.broadcastChanges();
         List<Deposit> out = new ArrayList<>();
@@ -262,6 +411,7 @@ final class WispStash {
 
     static void forget(UUID id) {
         LOGS.remove(id);
+        FETCHED.remove(id);
     }
 
     /** The nearest owned chest to them within range, in blocks, or -1 (for the "nearly full" nudge). */

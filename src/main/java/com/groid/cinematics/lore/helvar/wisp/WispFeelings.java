@@ -137,19 +137,20 @@ public final class WispFeelings {
 
     /** The chance it ignores this request: 0 while it feels fine, a few percent at the first chill, about 60% when hurt, nearly always when it has had enough. */
     public static double ignoreChance(ServerPlayer p, WispTalk.Intent in, long now) {
-        if (ALWAYS.contains(in)) return 0;
+        if (ALWAYS.contains(in) || !WispMoods.SOCIAL.contains(in)) return 0;           // requests are always heard; only chatter is ignored
         double r = regard(p, now);
         if (r > -15) return 0;
         return Math.min(0.95, (-r - 10) / 80.0);
     }
 
     /**
-     * How much longer its favours take to recharge for this player: 1 while it feels fine (a little shorter, x0.85, when it adores them), then longer the colder it is, to five times
+     * How much longer its favours take to recharge for this player: 1 while it feels fine (shorter when it likes them: x0.8 friendly, x0.6 adoring), then longer the colder it is, to five times
      * as long once it has had enough.
      */
     public static double cooldownFactor(ServerPlayer p, long now) {
         double r = regard(p, now);
-        if (r >= 50) return 0.85;
+        if (r >= 50) return 0.6;                                                     // it adores them: it is quicker to help again
+        if (r >= 15) return 0.8;
         if (r > -10) return 1.0;
         return Math.min(5.0, 1.0 + (-r - 10) / 15.0);
     }

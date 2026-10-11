@@ -4736,6 +4736,7 @@ G|GIFTS|lantern|light my way
 
 # regexes: the shapes of things people say (matched after slang is put right)
 R|HELLO|2.0|(what|whats|wat) (is )?(up|good|new|poppin|popping|crackin|cracking|happening|going on)
+R|PRESENT|3.0|\b(have|want|take|eat|enjoy|got you|brought you|made you|baked you|here is|heres|here have) (a |an |some |this |these |my |a little |the |one )?(cookie|cookies|cake|treat|treats|snack|snacks|sweet|sweets|candy|candies|flower|flowers|berries|berry|pie|chocolate|gift|present|banshee powder|glowstone|diamond|honey|muffin|cupcake)\b
 R|HELLO|2.0|(sup|wassup|wazzup|waddup|whaddup|hows life|hows everything|hows it hanging)
 R|HELLO|2.0|(are )?you (there|here|awake|alive|around|listening|with me|still there|still here)
 R|HELLO|2.0|(can|do) you hear me

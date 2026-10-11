@@ -305,7 +305,9 @@ public final class HostDirector {
         if (p != null) p.getPersistentData().putLong("GroidHostNext", level.getGameTime() + 20L * 60 * CineConfig.HOST_COOLDOWN.get());
         // the war horn, from where it musters
         HostSfx.horn(level, h.x, h.z, HEAR + 80);
-        if (p != null) com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.MUSTER, com.groid.cinematics.lore.helvar.wisp.Wisps.compass(p, h.x, h.z));
+        for (ServerPlayer near : level.players())                           // everyone who can hear the horn is warned, in red, not only the one it came for
+            if (near == p || Math.hypot(near.getX() - h.x, near.getZ() - h.z) <= HEAR + 80)
+                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(near, com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.MUSTER, com.groid.cinematics.lore.helvar.wisp.Wisps.compass(near, h.x, h.z));
         return h;
     }
 

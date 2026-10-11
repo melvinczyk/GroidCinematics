@@ -36,6 +36,10 @@ final class WispJunkAsk {
             Pattern.compile("^(?:you can |please )?(?:pick up|collect|grab) " + MORE + "(.+?) again$"),
             Pattern.compile("^(?:remove|take|delete|cross) " + MORE + "(.+?) (?:off|from|out of) (?:the |my )?(?:junk|trash)(?: list)?$"),
             Pattern.compile("^(?:unjunk|untrash) (.+)$"),
+            Pattern.compile("^(?:no more|not|stop junking|dont junk|quit junking) " + MORE + "(.+?),? (?:i|actually i|cause i|because i) (?:want|need|like|use) (?:it|them|those|that|em|these)(?: back| after all)?$"),
+            Pattern.compile("^(?:dont|do not|stop|quit) (?:junk|junking|trash|trashing) " + MORE + "(.+?)(?: anymore| any more)?$"),
+            Pattern.compile("^(?:take|get|put) " + MORE + "(.+?) (?:off|out of) (?:the |my )?(?:junk|trash)(?: list| pile)?$"),
+            Pattern.compile("^(?:i )?(?:want|need) " + MORE + "(.+?) (?:after all|again)$"),
             Pattern.compile("^(?:stop|quit|dont) (?:dropping|throwing out|throwing away|tossing|dumping|binning) " + MORE + "(.+?)(?: anymore| out)?$")};
     private static final Pattern LIST = Pattern.compile("^(?:whats|what is|what are|show me|show|list|tell me|read me)(?: on| in)? (?:my |the )?(?:junk|trash)(?: list| pile)?(?: is)?$|^(?:my |the )?junk list$"
             + "|^what (?:am i not|are you not|do you not|dont you|wont you) (?:collecting|picking up|letting me pick up|grabbing)$|^what do you (?:throw out|drop|toss|count as junk)$");

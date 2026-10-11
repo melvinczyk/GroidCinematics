@@ -314,6 +314,74 @@ final class LoreShots {
     }
 
     /**
+     * Autoshot {@code wisplisten}: a real chat that went wrong, replayed (a swear, then "what can you do", "help", "sort my inventory", "put it back", "sticks are junk",
+     * "wait nevermind"), then sorting by theme (enchanted books to the book chest, an ore to the ore chest), "where is the army", a thanks, and a treat (wisplisten_*.png;
+     * readings and replies in the log as [wisp] heard / says, inventories and chests as data dumps).
+     */
+    static void wispListenPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset");
+        // their chests: books, ores, dirt (and nothing else of theirs nearby: older tests left storage here)
+        cmd("fill -26 -60 -26 26 -57 26 minecraft:air");
+        cmd("setblock 4 -60 3 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:enchanted_book\",Count:1b,tag:{StoredEnchantments:[{id:\"minecraft:mending\",lvl:1s}]}},{Slot:1b,id:\"minecraft:enchanted_book\",Count:1b,tag:{StoredEnchantments:[{id:\"minecraft:unbreaking\",lvl:3s}]}}]}",
+                "setblock 4 -60 -3 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:iron_ore\",Count:12b},{Slot:1b,id:\"minecraft:gold_ore\",Count:5b},{Slot:2b,id:\"minecraft:coal_ore\",Count:9b},{Slot:3b,id:\"minecraft:diamond_ore\",Count:2b}]}",
+                "setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:dirt\",Count:30b}]}",
+                "groidlore wispown 4 -60 3", "groidlore wispown 4 -60 -3", "groidlore wispown -4 -60 0");
+        String[][] talk = {{"wisp", "01_wisp"}, {"hey", "02_hey"}, {"fuck you", "03_rude"}, {"what can you do", "04_what"}, {"wisp help", "05_help"}, {"wisp help me", "06_help_me"}};
+        for (String[] t : talk) {
+            say(t[0]);
+            AutoShot.wait(70);
+            shot("wisplisten_" + t[1] + ".png", null, 0);
+        }
+        cmd("item replace entity @s inventory.0 with minecraft:enchanted_book{StoredEnchantments:[{id:\"minecraft:sharpness\",lvl:5s}]}", "item replace entity @s inventory.1 with minecraft:copper_ore 7",
+                "item replace entity @s inventory.2 with minecraft:dirt 20", "item replace entity @s inventory.3 with minecraft:bread 4", "item replace entity @s inventory.4 with minecraft:diamond 3");
+        clearChat();
+        say("Yo wisp, sort my stuff");
+        AutoShot.wait(60);
+        shot("wisplisten_07_sort.png", null, 0);
+        for (int i = 0; i < 4; i++) {
+            AutoShot.wait(300);
+            cmd("data get entity @s Inventory", "data get block -4 -60 0 Items", "execute if entity @e[type=minecraft:item] run say items-on-ground");
+        }
+        shot("wisplisten_08_sorted.png", null, 0);
+        cmd("data get entity @s Inventory", "data get block 4 -60 3 Items", "data get block 4 -60 -3 Items", "data get block -4 -60 0 Items");
+        clearChat();
+        say("thanks");
+        AutoShot.wait(60);
+        clearChat();
+        say("wisp get me 10 dirt");
+        AutoShot.wait(300);
+        cmd("data get entity @s Inventory");
+        say("put it back");
+        AutoShot.wait(300);
+        shot("wisplisten_09_put_back.png", null, 0);
+        cmd("data get entity @s Inventory", "data get block -4 -60 0 Items");
+        cmd("give @s minecraft:stick 16");
+        clearChat();
+        say("wisp sticks are junk");
+        AutoShot.wait(70);
+        shot("wisplisten_10_junk.png", null, 0);
+        say("wait nevermind");
+        AutoShot.wait(70);
+        shot("wisplisten_11_nevermind.png", null, 0);
+        say("what is my junk");
+        AutoShot.wait(70);
+        shot("wisplisten_12_junklist.png", null, 0);
+        clearChat();
+        say("wisp where is the army");
+        AutoShot.wait(80);
+        shot("wisplisten_13_army.png", null, 0);
+        cmd("item replace entity @s weapon.mainhand with minecraft:cookie 3");
+        clearChat();
+        say("wisp have a cookie");
+        AutoShot.wait(60);
+        shot("wisplisten_14_cookie.png", null, 0);
+        AutoShot.wait(100);
+        shot("wisplisten_15_dance.png", null, 0);
+    }
+
+    /**
      * Autoshot {@code wispsmart2}: what's around (one kind, a boss, a threat report), junk (dropped from the inventory, then left on the ground when walked
      * over), what it can't know yet (the Obliterator before the End), /wispspot, an alarm (a creeper), new dances, and a bored fidget (wispsmart2_*.png).
      */

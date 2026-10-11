@@ -81,7 +81,28 @@ public final class WispMind {
         long queueUntil;
         int crowd;                                   // other players close by when this was said
         boolean voice;                               // said aloud (voice chat), not typed
+        String did = "";                             // the last thing it did that "nevermind" can take back: junk, fetch, stash, putback, color
+        List<String> didThings = List.of();          // for junk: what went on the list
+        long didAt;
+        long helpAt = -100000;                       // when it last put the whole list in their chat
+        long owedAt;                                 // it did what they asked at this time and a "thanks" would be nice (0: nothing owed)
+        long autoAt = -100000;                       // it last helped them unasked (healed, cured, caught a fall)
     }
+
+    /** It helped them without being asked: a thanks soon after counts for more. */
+    static void autoHelped(ServerPlayer p, long now) {
+        MEM.computeIfAbsent(p.getUUID(), k -> new Memory()).autoAt = now;
+    }
+
+    /** Requests that are work done for them: after one, it rather expects a thanks. */
+    private static final Set<Intent> WORK = EnumSet.of(Intent.FETCH, Intent.STASH, Intent.SORT, Intent.PUTBACK, Intent.GIVE_TO, Intent.GIFT, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME,
+            Intent.WAYPOINT_GO, Intent.LOCATE, Intent.TIMER, Intent.RECIPE);
+    /** How long it waits for a thanks before it notices there was none. */
+    private static final int THANKS_WAIT = 20 * 150;
+    private static final String[] UNTHANKED = {"You're welcome, by the way.", "...No thanks? Okay. Noted.", "A 'thanks' wouldn't kill you. Probably.", "I'll just thank myself, then. Thanks, me.",
+            "Glad I could help. Silently. Apparently."};
+    private static final String[] THANKED_AUTO = {"Oh! You noticed. ...I'm glowing. More than usual.", "Aw. I didn't think you saw that. Any time.", "You're welcome. I'll always do that. Just so you know.",
+            "That's the nicest thing anyone's said to a ball of light all day."};
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
     private record Pending(List<Seg> segs, int idx, List<net.minecraft.world.item.Item> options, long until) {}
@@ -195,10 +216,30 @@ public final class WispMind {
         if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] then {}", m.queue);
     }
 
+    /** It did what they asked and no thanks came: it thinks a little less of them, and now and then says so. */
+    private static void unthanked(net.minecraft.server.MinecraftServer server, UUID id, Memory m) {
+        ServerPlayer p = server.getPlayerList().getPlayer(id);
+        if (p == null) {
+            m.owedAt = 0;
+            return;
+        }
+        long now = p.level().getGameTime();
+        Wisp w = p.level() instanceof ServerLevel l ? Wisps.existing(l, p) : null;
+        if (w != null && w.busy()) {                                                   // still on it: the wait starts when it is done
+            m.owedAt = now;
+            return;
+        }
+        if (now - m.owedAt < THANKS_WAIT) return;
+        m.owedAt = 0;
+        WispFeelings.add(p, -1.5, now);
+        if (w != null && !w.leaving() && w.idleQuiet() && p.getRandom().nextInt(3) == 0) w.tell(any(p.getRandom(), UNTHANKED), false);
+    }
+
     /** From the server tick: the next request of a message that held several, once its Wisp is free (not on an errand) and quiet. */
     static void drain(net.minecraft.server.MinecraftServer server) {
         for (var e : new ArrayList<>(MEM.entrySet())) {
             Memory m = e.getValue();
+            if (m.owedAt > 0) unthanked(server, e.getKey(), m);
             if (m.queue.isEmpty()) continue;
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p == null || !(p.level() instanceof ServerLevel level) || level.getGameTime() > m.queueUntil) {
@@ -241,6 +282,7 @@ public final class WispMind {
         m.convoUntil = now + Math.max(20 * 25, CONVO - m.humanReplies * 20 * 15);
         // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like. "AYO WISP" is only a hello.
         Intent in0 = parse.intent();
+        if (in0 == Intent.ALERT && !WispTalk.shouted(said) && safe(level, p)) parse = new Parse(Intent.HELP, "", 3, null);       // "wisp help me" while nothing is wrong: what can you do
         if (WispTalk.shouted(said) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
 
         // how they spoke to it: rude words sink its regard, a kind word lifts it a little; a cold Wisp ignores a share of requests
@@ -265,7 +307,22 @@ public final class WispMind {
             Intent i0 = parse.intent();
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
-            if (parse.intent() == Intent.THANKS) WispFeelings.kindness(p, 2, now);
+            if (parse.intent() == Intent.THANKS) {
+                boolean auto = now - m.autoAt < 20 * 90;                                  // thanked for help it gave unasked: that means more
+                WispFeelings.kindness(p, auto ? 4 : m.owedAt > 0 ? 2 : 1, now);
+                m.owedAt = 0;
+                if (auto) {
+                    m.autoAt = -100000;
+                    Wisp wt = Wisps.existing(level, p);
+                    if (wt != null && !wt.leaving()) {
+                        wt.reply(L(any(level.random, THANKED_AUTO)));
+                        wt.emote(Wisp.WIGGLE);
+                        m.at = now;
+                        m.lastAt = now;
+                        return;
+                    }
+                }
+            }
             else for (String t : toks) if (t.equals("please") || t.equals("pls") || t.equals("plz")) WispFeelings.kindness(p, 0.5, now);
         }
         double ignore = WispFeelings.ignoreChance(p, parse.intent(), now);
@@ -284,6 +341,16 @@ public final class WispMind {
         if (heard.changed()) {                                          // from here on it is the request the correction stands for
             text = heard.text();
             toks = WispTalk.tokens(text);
+        }
+
+        // "wait nevermind" / "cancel that": take back the last thing. "put it back" / "put my gem dust back": into their chests. Read before the brain, which would only guess.
+        boolean answering = m.guess != null && now <= m.guessUntil || m.pend != null && now <= m.pend.until();
+        if (parse.intent() == Intent.PRESENT && parse.score() < 3) parse = new Parse(Intent.PRESENT, "", 3, null);     // "have a cookie": the treat rule is narrow, so it is sure enough
+        if (WispScanAsk.army(text)) parse = new Parse(Intent.THREATS, "army", 3.5, null);              // "where is the army": his hosts and camps
+        else if (!answering && WispUndo.nevermind(text)) parse = new Parse(Intent.UNDO, "last", 3.5, null);
+        else if (parse.intent() != Intent.JUNK && !WispJunk.asks(text)) {
+            List<String> back = WispUndo.putBack(text);
+            if (back != null) parse = new Parse(Intent.PUTBACK, String.join(" ", back), 3.5, null);
         }
 
         // what the sentence leans on from earlier in the talk
@@ -339,7 +406,7 @@ public final class WispMind {
             if (ask || text.contains("?")) parse = new Parse(Intent.PLAYERS, "", 2.5, null);
         }
         WispSpots.Spot spot = WispSpots.named(p, toks);
-        if (spot != null && !EnumSet.of(Intent.WAYPOINT_SET, Intent.WAYPOINT_LIST, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.FETCH, Intent.GIFT, Intent.ALERT, Intent.COME, Intent.STAY).contains(parse.intent())) {
+        if (spot != null && parse.intent() != Intent.UNDO && parse.intent() != Intent.PUTBACK && !EnumSet.of(Intent.WAYPOINT_SET, Intent.WAYPOINT_LIST, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.FETCH, Intent.GIFT, Intent.ALERT, Intent.COME, Intent.STAY).contains(parse.intent())) {
             boolean forget = false, ask = false;
             for (String t : toks) {
                 forget |= t.equals("forget") || t.equals("delete") || t.equals("remove") || t.equals("erase") || t.equals("clear") || t.equals("unmark") || t.equals("unsave");
@@ -450,6 +517,13 @@ public final class WispMind {
         }
         WispColor wasColor = WispColor.of(p);
         if (out == null) out = answer(level, p, w, parse, m, text);
+        noteDid(m, in, parse, w, text, now);
+        if (WORK.contains(in) && in != Intent.UNKNOWN && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) m.owedAt = now;     // asked and done: a thanks is due
+        String grumble = WispMoods.grumble(p, in, now);
+        if (grumble != null && out != null && !out.isEmpty()) {
+            out = new ArrayList<>(out);
+            out.add(0, grumble);
+        }
         if (WispColor.of(p) != wasColor) m.frame.prevColor = wasColor.lower();
         WispContext.remember(m.frame, in, meant, now);
         gesture(w, in);
@@ -463,6 +537,12 @@ public final class WispMind {
         reply(w, out, extra);
     }
 
+    /** Nothing wrong with them: well, not burning, not drowning, nothing hostile close. */
+    private static boolean safe(ServerLevel level, ServerPlayer p) {
+        if (p.getHealth() < p.getMaxHealth() * 0.6F || p.isOnFire() || p.getAirSupply() < p.getMaxAirSupply() || p.isFreezing()) return false;
+        return level.getEntities(p, p.getBoundingBox().inflate(12), e -> hostile(e, p)).isEmpty();
+    }
+
     /** In a conversation, is this plain message plausibly for it (a question, a greeting, a command, a short remark, talk of "you")? Long chatter and a bare "ok" are not. */
     private static boolean convoFits(Parse parse, List<String> toks, String text, Memory m) {
         if (toks.isEmpty() || toks.size() > 16) return false;
@@ -473,7 +553,7 @@ public final class WispMind {
         }
         if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
         boolean you = text.contains("?");
-        for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am");
+        for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am") || t.equals("i") || t.equals("it");
         return you && toks.size() <= 12 || toks.size() <= 4;
     }
 
@@ -557,6 +637,92 @@ public final class WispMind {
         return out;
     }
 
+    /** Put their stuff away: each thing into the chest that holds it, or holds its kind (WispStash). */
+    private static List<String> stash(ServerLevel level, ServerPlayer p, Wisp w, RandomSource r) {
+        String why = WispStash.check(level, p);
+        if (why != null) return L(why);
+        if (WispStash.types(level, p).isEmpty()) return L(WispStash.NOTHING);
+        w.stash();
+        WispRoutine.done(p, WispRoutine.Chore.STASH, p.blockPosition());
+        return L(any(r, new String[]{"On it. Everything that has a place in your chests goes there.", "Right. Taking your stuff to the chests, one kind at a time.", "On my way. Like with like. Don't move too fast, I'm carrying things.",
+                "Tidying you out. Books with books, ores with ores."}));
+    }
+
+    /** What it did that "nevermind" may take back, and when. */
+    private static void noteDid(Memory m, Intent in, Parse parse, Wisp w, String text, long now) {
+        String did = null;
+        List<String> things = List.of();
+        if (in == Intent.JUNK) {
+            WispJunkAsk.Q q = WispJunkAsk.read(text);
+            if (q != null && q.act() == WispJunkAsk.Act.ADD) {
+                did = "junk";
+                things = q.things();
+            }
+        } else if (in == Intent.FETCH && w.busy()) did = "fetch";
+        else if ((in == Intent.STASH || in == Intent.SORT && !parse.slot().equals("chest")) && w.busy()) did = "stash";
+        else if (in == Intent.PUTBACK && w.busy()) did = "putback";
+        else if (in == Intent.COLOR) did = "color";
+        if (did == null) return;
+        m.did = did;
+        m.didThings = things;
+        m.didAt = now;
+    }
+
+    /**
+     * "Wait, nevermind" / "undo": the last thing it did, taken back. A junk entry comes off the list; what it fetched goes back to its chest; what it put away comes back out; a
+     * colour goes back; a job under way stops. {@code loose}: said as "nevermind" (so with nothing to undo it is only "okay"), not as "undo".
+     */
+    private static List<String> undoLast(ServerLevel level, ServerPlayer p, Wisp w, Memory m, boolean loose) {
+        long now = level.getGameTime();
+        String did = now - m.didAt <= 20 * 60 * 5 ? m.did : "";
+        m.did = "";
+        switch (did) {
+            case "junk":
+                if (!m.didThings.isEmpty()) {
+                    List<String> out = WispJunk.answer(level, p, w, String.join(" and ", m.didThings) + " arent junk");
+                    if (out != null) return out;
+                }
+                break;
+            case "fetch":
+                if (w.busy()) w.halt();                                         // what it carries lands at their feet, and is put back with the rest when it gets to them
+                return putBack(level, p, w, m, "");
+            case "stash":
+            case "putback":
+                if (w.busy()) w.halt();
+                return WispStash.undo(level, p);
+            case "color":
+                return color(level, p, w, "turn " + m.frame.prevColor);
+            default:
+        }
+        if (w.busy()) {
+            w.halt();
+            return L(any(w.getRandom(), new String[]{"Okay, stopped.", "Dropping it. Not literally. Well, a bit literally.", "Fine, stopping."}));
+        }
+        if (!loose) return WispStash.undo(level, p);
+        return L(any(w.getRandom(), new String[]{"Okay, forget it.", "Never mind, then.", "Forgotten. Mostly.", "Sure. Nothing happened."}));
+    }
+
+    /** "Put it back" (what it last fetched, to the chest it came from) or "put my gem dust back / away" (that thing: back where it came from, else where it belongs). */
+    private static List<String> putBack(ServerLevel level, ServerPlayer p, Wisp w, Memory m, String what) {
+        List<String> words = what.isBlank() ? List.of() : java.util.Arrays.asList(what.split(" "));
+        if (words.isEmpty() && !WispStash.hasFetched(p)) {
+            if (m.did.equals("stash") && level.getGameTime() - m.didAt <= 20 * 60 * 5) return WispStash.undo(level, p);
+            return L("Put what back? I haven't brought you anything lately.", "Name it: 'put my iron away'.");
+        }
+        String why = WispStash.check(level, p);
+        if (why != null) return L(why);
+        java.util.function.Predicate<ItemStack> want = words.isEmpty() ? null : WispItems.matcher(words);
+        if (want != null) {
+            boolean has = false;
+            for (ItemStack s : p.getInventory().items) has |= !s.isEmpty() && want.test(s);
+            if (!has) return L("You're not carrying any " + what + ".");
+        }
+        if (w.busy() && !w.sweeping()) w.halt();
+        w.stash(() -> WispStash.putBack(level, p, want));
+        return L(any(w.getRandom(), words.isEmpty() ? new String[]{"Putting it back.", "Back it goes.", "Right. Back where I found it."}
+                : new String[]{"Putting the " + what + " away.", "Back in the chests it goes.", "On it. The " + what + " goes where it lives."}));
+    }
+
     private static List<String> answer(ServerLevel level, ServerPlayer p, Wisp w, Parse parse, Memory m, String text) {
         Wisps.Mood mood = Wisps.mood(p);
         RandomSource r = w.getRandom();
@@ -595,8 +761,10 @@ public final class WispMind {
             if (offer != null) return offer;
         }
         switch (parse.intent()) {
-            case SORT:
-                return parse.slot().equals("chest") ? WispSort.chest(level, p, w) : WispSort.inventory(level, p, w);
+            case SORT:                                                          // "sort my inventory" / "sort my stuff" means put it away into the chests, where each thing belongs
+                return parse.slot().equals("chest") ? WispSort.chest(level, p, w) : stash(level, p, w, r);
+            case PUTBACK:
+                return putBack(level, p, w, m, parse.slot());
             case GIVE_TO:
                 return WispGive.give(level, p, w, text);
             case KNOW: {
@@ -647,15 +815,10 @@ public final class WispMind {
                 return cooldowns(level, p, text);
             case SETTINGS:
                 return settings(level, p);
-            case STASH: {
-                String why = WispStash.check(level, p);
-                if (why != null) return L(why);
-                w.stash();
-                WispRoutine.done(p, WispRoutine.Chore.STASH, p.blockPosition());
-                return L(any(r, new String[]{"On it. I'll fetch your things and take them over to your chests.", "Right. Taking your stuff to the chests, one at a time.", "On my way. Don't move too fast, I'm carrying things."}));
-            }
+            case STASH:
+                return stash(level, p, w, r);
             case UNDO:
-                return WispStash.undo(level, p);
+                return undoLast(level, p, w, m, parse.slot().equals("last"));
             case AROUND:
                 return around(level, p, temper);
             case PLAYERS:
@@ -739,7 +902,7 @@ public final class WispMind {
             case LOCATE:
                 return locate(level, p, parse.slot());
             case THREATS:
-                return threats(level, p);
+                return parse.slot().equals("army") ? WispScan.army(level, p) : threats(level, p);
             case TIMER:
                 return WispHelp.timer(level, p, text);
             case RECIPE:
@@ -748,8 +911,13 @@ public final class WispMind {
                 return time(level);
             case WEATHER:
                 return weather(level);
-            case HELP:
+            case HELP: {
+                if (WispGuide.tour(text) && now - m.helpAt > 20 * 60) {        // the whole list, in chat; asked again within the minute, only the bubble
+                    m.helpAt = now;
+                    WispGuide.full(p);
+                }
                 return WispGuide.talk(text);
+            }
             case PROGRESS:
                 return WispProgress.next(p);
             case BOSSCOUNT:
@@ -1604,6 +1772,7 @@ public final class WispMind {
             if (follow) return null;
             return L("I can't find any " + String.join(", ", missing) + " on the ground or in your chests nearby.");
         }
+        WispStash.startFetch(p);                                             // what this brings is what "put it back" returns
         w.errand(stops);
         List<String> out = L(got.size() <= 3 ? "On it: " + joinNice(got) + "." : "On it. " + got.size() + " different things.");
         List<String> problems = new ArrayList<>();

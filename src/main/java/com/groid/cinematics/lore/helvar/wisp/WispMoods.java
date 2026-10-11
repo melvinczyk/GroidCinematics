@@ -67,17 +67,16 @@ public final class WispMoods {
      * Asked from {@link WispMind#hear} after the snub check.
      */
     static String refuse(ServerPlayer p, Intent in, long now) {
-        if (ALWAYS.contains(in) || in == Intent.UNKNOWN) return null;
+        if (ALWAYS.contains(in) || in == Intent.UNKNOWN || !SOCIAL.contains(in)) return null;     // a real request is always done: how it feels shows in how it answers (grumble)
         var tier = WispFeelings.tier(p, now);
         var r = p.getRandom();
         if (silent(p)) return r.nextInt(3) == 0 ? "" : WispLines.say(p, "silent_still");        // mostly a "...", sometimes nothing at all
-        boolean favour = FAVOURS.contains(in);
         switch (tier) {
             case COOL -> {
-                if (favour && r.nextFloat() < 0.25F) return WispLines.say(p, "refuse_cool");
+                if (r.nextFloat() < 0.25F) return WispLines.say(p, "refuse_cool");
             }
             case HURT -> {
-                if (favour && r.nextFloat() < 0.7F || !favour && r.nextFloat() < 0.3F) return WispLines.say(p, "refuse_hurt");
+                if (r.nextFloat() < 0.6F) return WispLines.say(p, "refuse_hurt");
             }
             case FED_UP -> {
                 return WispLines.say(p, "refuse_fed_up");
@@ -86,6 +85,27 @@ public final class WispMoods {
             }
         }
         return null;
+    }
+
+    /** Chatter, tricks and shows: the only things a cold Wisp turns down. Errands, answers and help it always gives (an assistant that sulks is useless). */
+    static final Set<Intent> SOCIAL = EnumSet.of(Intent.CHAT, Intent.JOKE, Intent.HOWRU, Intent.LAUGH, Intent.HELLO, Intent.WHO, Intent.OPINION, Intent.TRICK, Intent.IMPRESSION, Intent.PHOTO,
+            Intent.COLOR, Intent.ACK, Intent.LORE, Intent.MORE);
+
+    private static final String[] GRUMBLE_COOL = {"Fine.", "Mm. Doing it.", "Since you asked.", "Okay. Not because I like you right now.", "Sure. Whatever."};
+    private static final String[] GRUMBLE_HURT = {"I'll do it. I'm still sore, though.", "Doing it. Don't think this means we're fine.", "Fine. You could say sorry, you know.", "...Okay. For you. Again.",
+            "I'm doing this with a frown. You can't see it. It's there."};
+    private static final String[] GRUMBLE_FED = {"I'm only doing this because it's my job.", "Here. Don't talk to me.", "...Fine. Sorry would help, by the way.", "Doing it. Silently judging.", "*does it, dimly*"};
+
+    /** What a cold Wisp mutters as it does a favour anyway (null when it feels fine, and most of the time when only cool). */
+    static String grumble(ServerPlayer p, Intent in, long now) {
+        if (ALWAYS.contains(in) || in == Intent.UNKNOWN || SOCIAL.contains(in)) return null;
+        var r = p.getRandom();
+        return switch (WispFeelings.tier(p, now)) {
+            case COOL -> r.nextInt(3) == 0 ? GRUMBLE_COOL[r.nextInt(GRUMBLE_COOL.length)] : null;
+            case HURT -> r.nextBoolean() ? GRUMBLE_HURT[r.nextInt(GRUMBLE_HURT.length)] : null;
+            case FED_UP -> GRUMBLE_FED[r.nextInt(GRUMBLE_FED.length)];
+            default -> null;
+        };
     }
 
     /** Will it heal or save them right now (its reflexes and gifts)? A hurt Wisp half the time, a fed-up one not at all (it says so, now and then). */
@@ -260,9 +280,24 @@ public final class WispMoods {
             "honeycomb", "honey_bottle", "diamond", "emerald", "glow_ink_sac", "lantern", "soul_lantern", "torch", "sea_lantern", "shroomlight", "pumpkin_pie", "golden_apple", "nether_star", "heart_of_the_sea", "music_disc_cat");
     private static final Set<String> FLOWER_WORDS = Set.of("flower", "flowers", "bouquet", "blossom", "petal", "petals");
 
+    /** Treats from any mod, by a word in the item's id: sweets, cakes, candies, glowing and soulful things ("banshee powder"). */
+    private static final java.util.List<String> TREAT_WORDS = java.util.List.of("cookie", "cake", "candy", "candies", "sweet", "chocolate", "pie", "muffin", "donut", "doughnut", "cupcake", "lollipop", "toffee", "fudge",
+            "caramel", "marshmallow", "pudding", "tart", "honey", "berry", "berries", "glow", "banshee", "ecto", "soul_", "wisp", "lumen", "firefly", "crystal", "star", "macaron", "brownie", "icecream", "ice_cream", "sundae", "jelly");
+
     static boolean isGift(net.minecraft.world.item.ItemStack s) {
         var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
-        return !s.isEmpty() && id != null && (GIFTS.contains(id.getPath()) || s.is(net.minecraft.tags.ItemTags.FLOWERS));
+        if (s.isEmpty() || id == null) return false;
+        if (GIFTS.contains(id.getPath()) || s.is(net.minecraft.tags.ItemTags.FLOWERS)) return true;
+        if (s.isDamageableItem()) return false;                                               // "crystal sword" is not a treat
+        for (String w : TREAT_WORDS) if (id.getPath().contains(w)) return true;
+        return false;
+    }
+
+    /** What they just dropped near it (theirs, on the ground, within 6 blocks, in the last half minute), newest first. */
+    static java.util.List<net.minecraft.world.entity.item.ItemEntity> dropped(ServerPlayer p) {
+        var l = p.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(6), it -> it.isAlive() && it.tickCount < 20 * 30 && it.getOwner() == p && !it.getItem().isEmpty());
+        l.sort((a, b) -> Integer.compare(a.tickCount, b.tickCount));
+        return l;
     }
 
     /** Right-clicked holding something it likes (rarely possible, as it floats beside them; saying it or tossing it is the usual way). */
@@ -296,6 +331,22 @@ public final class WispMoods {
         }
         var held = p.getMainHandItem();
         if (pick == null && isGift(held)) pick = held;
+        if (pick == null) {                                                                    // dropped for it: "here wisp, this is for you"
+            var ground = dropped(p);
+            for (var it : ground) {
+                if (!isGift(it.getItem())) continue;
+                var stack = it.getItem();
+                String line = accept(w, p, stack, true);
+                if (stack.isEmpty()) it.discard();
+                else it.setItem(stack);
+                return java.util.List.of(line);
+            }
+            if (!ground.isEmpty()) {
+                String name = ground.get(0).getItem().getHoverName().getString().toLowerCase(java.util.Locale.ROOT);
+                return java.util.List.of(pick(p.getRandom(), "Thanks, but I don't want that. The " + name + " is all yours.", "Aw. That's sweet. But a " + name + "? No. Treats, flowers, shiny things.",
+                        "I'm going to leave the " + name + " where it is. Try a cookie."));
+            }
+        }
         if (pick == null) {
             if (held.isEmpty()) return java.util.List.of(p.getRandom().nextBoolean() ? "That's sweet. But your hands are empty. Is it an invisible gift?" : "For me? ...I don't see anything. Hold it, or toss it to me.");
             String name = held.getHoverName().getString().toLowerCase(java.util.Locale.ROOT);
@@ -307,7 +358,8 @@ public final class WispMoods {
     /** What it says to a gift; {@code take}: one is taken from that stack (a tossed one is taken from the ground). */
     static String accept(Wisp w, ServerPlayer p, net.minecraft.world.item.ItemStack held, boolean take) {
         long now = p.level().getGameTime();
-        if (now - p.getPersistentData().getLong(GIFT_AT) < 20L * 60 * 10)
+        long wait = WispFeelings.tier(p, now) == WispFeelings.Tier.ADORES ? 20L * 60 * 6 : 20L * 60 * 10;          // a treat now and then, not a feeding machine
+        if (now - p.getPersistentData().getLong(GIFT_AT) < wait)
             return p.getRandom().nextBoolean() ? "You already gave me something. Keep that one. I'm still glowing about the last." : "Save it. I'm still admiring the other one.";
         p.getPersistentData().putLong(GIFT_AT, now);
         String name = held.getHoverName().getString();
@@ -316,8 +368,13 @@ public final class WispMoods {
         if (WispFeelings.grudge(p, now) > 0) WispFeelings.apology(p, now);                  // a gift is a kind of sorry
         WispRecall.event(p, "gift", "you gave me " + name.toLowerCase(java.util.Locale.ROOT));
         ((ServerLevel) p.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);
+        if (!w.busy()) w.trick("dance");                                                     // a little dance for it
         String line = WispLines.say(p, "kind_gift", "item", name);
         return line != null ? line : "For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.";
+    }
+
+    private static String pick(net.minecraft.util.RandomSource r, String... s) {
+        return s[r.nextInt(s.length)];
     }
 
     private record Toss(net.minecraft.world.entity.item.ItemEntity item, UUID player, long until) {}

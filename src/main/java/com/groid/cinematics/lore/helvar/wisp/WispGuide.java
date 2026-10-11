@@ -14,12 +14,26 @@ final class WispGuide {
     private static final String[] TOUR = {
             "Hi! I'm your Wisp. Talk to me out loud or in chat, and start with 'wisp'.",
             "I fetch things, sort and deliver them, heal you, find places and your chests, know the game, and remember you.",
-            "Say 'wisp, help' and one of: fetching, favours, places, chests, sorting, giving, knowing, remembering, feelings, bosses, timers, habits, tricks.",
+            "Everything I can do is in your chat now. Say 'wisp, help' and a topic for just that: sorting, fetching, junk, favours, places, chests, giving, sums, knowing, remembering, feelings, bosses, timers, habits, tricks.",
             "Or just ask me anything. If I don't know, I'll say so."};
 
     private static final Section[] ALL = {
-            new Section("Sorting", new String[]{"sort", "sorting", "organise", "organize", "tidy", "inventory"},
-                    "'Sort my inventory' tidies your backpack (your hotbar stays as it is). 'Sort this chest' tidies the one you look at, if it's yours."),
+            new Section("Sorting and putting away", new String[]{"sort", "sorting", "organise", "organize", "tidy", "inventory", "stash", "store", "away", "deposit", "chest", "chests"},
+                    "'Sort my stuff', 'sort my inventory' or 'put my stuff away': I carry what's in your backpack to your chests. Each thing goes where it lives: the chest that has it already, or the one full of its kind (books with books, gems with gem dust, one mod's things together).",
+                    "Your hotbar, gear and food stay with you. 'Undo' within five minutes brings it back. 'Sort this chest' tidies the chest you're looking at."),
+            new Section("Putting back and changing your mind", new String[]{"back", "undo", "nevermind", "cancel", "return", "mind", "oops"},
+                    "'Put it back' returns what I just fetched to the chest it came from. 'Put my gem dust away' or 'return the iron' stores just that.",
+                    "'Wait, nevermind', 'cancel that', 'scratch that': I take back what I just did. A junk entry comes off, a fetch goes back, a put-away comes out, a colour changes back."),
+            new Section("Junk", new String[]{"junk", "trash", "garbage", "rubbish"},
+                    "'Sticks are junk', 'stop picking up rotten flesh': I drop it and keep it off you. Crouch over it to take it anyway.",
+                    "'What's my junk', 'sticks aren't junk', 'no more sticks, I want them', 'clear my junk list'."),
+            new Section("Sums and numbers", new String[]{"math", "sum", "calculate", "stacks", "coords", "coordinates", "nether", "far", "times", "plus"},
+                    "'What's 27 times 64', '20% of 300', 'how many stacks is 300 ender pearls', 'how many blocks is 100 iron'.",
+                    "'My nether coords', '800 -1200 in the nether', 'how far is 100 64 -300'."),
+            new Section("Several at once", new String[]{"several", "multiple", "then", "and"},
+                    "'Sort my stuff and then turn red', 'where is my grave? what time is it': I do them one after another."),
+            new Section("Opinions", new String[]{"think", "opinion", "trust", "friends", "like"},
+                    "'What do you think of me', 'do you trust me', 'are we friends', 'do you like my base', 'what do you think of Nate'. 'It' means the last thing we talked about."),
             new Section("Giving to friends", new String[]{"give", "giving", "send", "deliver", "friend", "trade", "transfer"},
                     "'Give Nate my diamond sword', 'send 5 iron to Sam': I fly it over and tell them who it's from.",
                     "They have to be in this dimension. If I can't hand it over, it comes back to you."),
@@ -31,7 +45,8 @@ final class WispGuide {
                     "'What do you know about me' and 'what's my name' ask what I remember. 'Forget what I told you' and I will."),
             new Section("Feelings", new String[]{"feel", "feelings", "mood", "love", "sad", "friend", "gift", "angry", "upset"},
                     "I notice how you talk to me, and how you treat things. Kindness and gifts (hold out a flower) make me glow.",
-                    "Cruelty, rudeness and hurting the harmless make me sulk, refuse, go silent. Push me far enough and I stop hiding you from him."),
+                    "Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.",
+                    "Say thanks when I do something for you; I notice when you don't. Treats (cookies, sweets, flowers, glow berries) make me happy, once in a while: hand one over, or drop it near me and say 'this is for you'."),
             new Section("Talking to me", new String[]{"talk", "start", "basic", "how", "use", "name"},
                     "Start with my name: 'wisp, ...'. Plain sentences work.",
                     "'Wisp, more' makes me say more. While we're chatting you can drop the name."),
@@ -52,7 +67,7 @@ final class WispGuide {
                     "'Remember this as camp' saves a spot. Then 'take me to camp', 'my waypoints', 'forget camp'."),
             new Section("Chests and your stuff", new String[]{"chest", "chests", "stash", "stuff", "grave", "bed", "home", "death", "storage", "put", "away", "undo", "restock"},
                     "'Take out 64 coal' or 'restock my torches' fetches from your chests. 'Where is my diamond' finds the chest that holds it.",
-                    "'Put my stuff away' stacks your pack into chests that already hold that item, one kind at a time. 'Undo' reverses it.",
+                    "'Put my stuff away' takes your pack to the chests where each thing belongs. 'Undo' reverses it.",
                     "'Where's my grave' finds where you died, 'where's my bed' leads you home."),
             new Section("You", new String[]{"me", "stats", "health", "armor", "wearing", "hunger", "pack", "inventory", "item", "holding", "day"},
                     "'How am I doing' tells you your health and hunger. 'What am I wearing' and 'how's my armor' check your gear.",
@@ -81,6 +96,19 @@ final class WispGuide {
     };
 
     private WispGuide() {}
+
+    /** Everything it can do, in their chat (the bubble only holds a few lines): one line a topic, the title in colour. */
+    static void full(net.minecraft.server.level.ServerPlayer p) {
+        p.sendSystemMessage(net.minecraft.network.chat.Component.literal("What your Wisp can do (say 'wisp, ...' or just talk while it's listening):").withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD));
+        for (Section s : ALL)
+            p.sendSystemMessage(net.minecraft.network.chat.Component.literal(s.title + ": ").withStyle(net.minecraft.ChatFormatting.AQUA)
+                    .append(net.minecraft.network.chat.Component.literal(String.join(" ", s.lines)).withStyle(net.minecraft.ChatFormatting.GRAY)));
+    }
+
+    /** Is this the general tour (no topic named)? Then the whole list goes to chat too. */
+    static boolean tour(String text) {
+        return talk(text).get(0).equals(TOUR[0]);
+    }
 
     /** What it says for "help": a topic if the words name one or two, else the tour. */
     static List<String> talk(String text) {

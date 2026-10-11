@@ -11,6 +11,7 @@ No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar
    - Carry-over: a message that names a new value for the frame and is otherwise a correction or almost nothing ("actually green", "what about white", "no, 3", "make that 10", "how about a fortress", "change back") is rewritten as the whole request ("turn green", "bring me 10 iron"). Everything after it sees an ordinary sentence.
    - A colour plus a word aimed at the Wisp ("look", "be", "glow", "you"...) in a sentence nothing else reads surely is a colour wish.
    - `WispMind.hear` reads feelings (shouting, rudeness, apologies) from the original words, and acts on the rewritten ones.
+   - Before the brain, `WispMind.hear1` takes a few exact shapes itself: "wait nevermind" / "cancel that" (UNDO of the last thing, `WispUndo`), "put it back" / "put my X away" (PUTBACK), "where is the army" (THREATS/army, `WispScanAsk.army`), and a treat offered ("have a cookie", PRESENT).
 3. **Brain** (`WispSense`, `WispEmbedder`, optional): bge-small-en-v1.5 (quantized ONNX, 34 MB) run by ONNX Runtime.
    - Installed by `/wisp brain setup` (operator) into `config/groidcinematics_brain/`. Only this machine's runtime library is kept (about 7 MB). The jar is loaded by reflection, as Whisper is.
    - Every phrasebook phrase is embedded once (about 100 s on Apple silicon, longer on a weak server CPU) and cached as `index-<hash>.bin`. The cache is rebuilt when the lexicon or the model changes.
