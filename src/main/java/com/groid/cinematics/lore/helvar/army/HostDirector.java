@@ -58,6 +58,7 @@ import java.util.UUID;
  * </ul>
  */
 public final class HostDirector {
+    public static final double CHARGE = 18;                      // the front is this close to the player: the line breaks into the charge
     public static final int HEAR = 320, MATERIALIZE = 96, LEAVE = 140, MUSTER_DIST = 220, PLANT_AFTER = 20 * 60 * 4, FLEE_PLANT = 20 * 150,
             SIEGE = 20 * 90;
     private static final double MARCH = 1.6;                       // blocks a second, on the map
@@ -80,6 +81,7 @@ public final class HostDirector {
         public long engagedAt = -1, farSince = -1, brokenAt = -1, arrivedAt = -1, nextHeard, startedAt;
         public int total, waves;
         public long lastWave, lastRead;
+        public boolean charged;                    // the line has broken into the charge (not saved: a reload re-forms it)
         public boolean wrath;                      // the Standard has gone below half and the host is enraged (not saved: a reload re-arms it)
         public Vec3 heading;                       // the way it faces and marches (kept while it has no goal)
         ServerBossEvent bar;
@@ -542,11 +544,30 @@ public final class HostDirector {
                 return;
             }
         } else h.farSince = -1;
+        // the line holds its formation while the player is still far: it marches on them in ranks and only breaks into the charge when the
+        // front is close (or it is struck), all together. Until then no unit takes a target (Aggro.target vetoes the mods' own goals too).
+        ServerPlayer near = null;
+        double nearD = 1e9;
+        boolean struck = false;
+        for (Mob m : alive) {
+            if (m instanceof HostEntities.Ephemeral) continue;
+            ServerPlayer p = Aggro.nearestPlayer(level, m, Aggro.HOST_REACH);
+            if (p != null && m.distanceTo(p) < nearD) { near = p; nearD = m.distanceTo(p); }
+            if (m.getLastHurtByMob() instanceof net.minecraft.world.entity.player.Player && m.tickCount - m.getLastHurtByMobTimestamp() < 100) struck = true;
+        }
+        if (near == null) h.charged = false;
+        else if (!h.charged && (nearD < CHARGE || struck)) h.charged = true;
+        boolean hold = near != null && !h.charged;
         // no unit of his ignores a player: it goes for the nearest one within reach, seen or not, and one that has found someone calls the host
         boolean engaged = false;
         ServerPlayer prey = null;
         for (Mob m : alive) {
             if (m instanceof HostEntities.Ephemeral) continue;
+            if (hold) {
+                m.getPersistentData().putLong(Aggro.HOLD, now);
+                if (m.getTarget() instanceof net.minecraft.world.entity.player.Player) m.setTarget(null);
+                continue;
+            }
             if (m.getTarget() != null && m.getTarget().isAlive() && !(m.getTarget() instanceof net.minecraft.world.entity.player.Player pl && (pl.isCreative() || pl.isSpectator()))) {
                 engaged = true;
                 if (prey == null && m.getTarget() instanceof ServerPlayer sp) prey = sp;
@@ -567,11 +588,16 @@ public final class HostDirector {
             HostSfx.horn(level, standard != null ? standard.getX() : lead.getX(), standard != null ? standard.getZ() : lead.getZ(), HEAR);
         }
         if (engaged) reinforce(level, h, standard, alive, now, prey);
-        Vec3 g = goal(level, h);
+        Vec3 g0 = goal(level, h);
+        Vec3 g = hold ? near.position() : g0;                        // marching on the player in ranks, or on its village
         Vec3 face = g == null ? Vec3.ZERO : new Vec3(g.x - lead.getX(), 0, g.z - lead.getZ());
         if (face.length() > 8) h.heading = face.normalize();
         // the march: the Standard-Bearer leads toward the goal in waypoints; every other unit keeps its own place in the formation round him
         for (Mob m : alive) {
+            if (!(m instanceof HostEntities.Ephemeral)) {                // an army approaches: walking pace until the fight is near
+                var tg = m.getTarget();
+                Units.pace(m, tg != null && tg.isAlive() ? m.distanceTo(tg) : hold ? nearD : 0);
+            }
             if (m.getTarget() != null && m.getTarget().isAlive()) continue;
             if (m == lead) {
                 if (!engaged && g != null && face.length() > 8) {
@@ -599,7 +625,7 @@ public final class HostDirector {
             }
         }
         // at its village with no one to stop it: it sacks it a while, then plants the standard there
-        if (h.objective != null && g != null && lead.distanceToSqr(g) < 30 * 30) {
+        if (h.objective != null && g0 != null && lead.distanceToSqr(g0) < 30 * 30) {
             if (h.arrivedAt < 0) h.arrivedAt = now;
             if (!engaged && now - h.arrivedAt > SIEGE && standard != null) plant(level, h, standard, alive);
             return;

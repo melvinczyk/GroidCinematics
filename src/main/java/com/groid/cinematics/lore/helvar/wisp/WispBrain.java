@@ -43,7 +43,7 @@ import java.util.UUID;
  */
 final class WispBrain {
     /** What a player can switch off. */
-    static final String PICKUP = "pickup", AID = "aid";
+    static final String PICKUP = "pickup", AID = "aid", HIGHLIGHT = "highlight", QUIPS = "quips", LORE = "lore", CHATTER = "chatter", WARN = "warn";
     private static final String PAUSE = "GroidWispPause_", R_HEAL = "GroidWispRHeal", R_CURE = "GroidWispRCure", GRAVE_NUDGE = "GroidWispGraveNudge", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid";
     private static final Map<UUID, Long> COLLECT = new HashMap<>();                    // player -> when to sweep up after a kill
     private record Return(long at, String why) {}
@@ -169,7 +169,7 @@ final class WispBrain {
         if (at != null && now >= at) {
             COLLECT.remove(p.getUUID());
             if (!paused(p, PICKUP, now) && !level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty()).isEmpty()) {
-                w.gather(s -> !s.isEmpty(), 20 * 20, 24, true);
+                w.gather(s -> !s.isEmpty(), 20 * 60 * 5, 100000, true);
                 return;
             }
         }
@@ -193,8 +193,7 @@ final class WispBrain {
         if (now >= d.getLong(MARKED))
             for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m instanceof Enemy && m.isAlive() && m.getTarget() == p))
                 if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
-        if (near != null) {
-            near.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 8, 0, false, false));
+        if (near != null && WispBosses.highlight(p, near, 20 * 8)) {
             if (now >= d.getLong(MARKED_SAID)) {
                 d.putLong(MARKED_SAID, now + 20 * 90);
                 w.tell(Wisps.pick(level.random, "Heads up. I've marked it.", "Something's onto you. Glowing now, so you can see it.", "Incoming. Marked.", "Company. I've lit it up so you can find it.", "Eyes on. I've put a glow on the nearest one."), false);
@@ -220,7 +219,12 @@ final class WispBrain {
 
     /** It was killed (the void, a command): it comes back after a rest. */
     static void fell(ServerLevel level, UUID owner) {
-        RETURN.put(owner, new Return(level.getGameTime() + 20 * 45, "fell"));
+        RETURN.putIfAbsent(owner, new Return(level.getGameTime() + 20 * 45, "fell"));
+    }
+
+    /** Its player died and is back: the wisp that left with them returns a moment later. */
+    static void respawned(ServerLevel level, UUID owner) {
+        RETURN.putIfAbsent(owner, new Return(level.getGameTime() + 60, "respawn"));
     }
 
     /** Its player went through a portal: it follows a moment later. */
@@ -230,6 +234,7 @@ final class WispBrain {
 
     private static final String[] BACK = {"Ow. Back. Don't ask what happened.", "I'm fine! I'm fine. That was a lot of nothing.", "Back. That was the void's idea, not mine.", "Re-glowing. Give me a second.",
             "Did I miss anything? I was a bit... elsewhere.", "Okay. That happened. I'm back."};
+    private static final String[] AGAIN = {"You're back! Good. I was worried. A little.", "Right. Up again. Let's not do that twice.", "There you are. I kept your spot warm.", "Welcome back. I'll pretend that was on purpose."};
     private static final String[] THROUGH = {"Through! Portals make me fizz.", "Made it. I'm all tingly.", "New place. Same glow.", "I'm here! That was a lot of purple.", "Right behind you. Always."};
 
     /** Every few ticks: wisps that are due come back, if their players still want them. */
@@ -248,8 +253,12 @@ final class WispBrain {
             if (mood == Wisps.Mood.OFF || mood == Wisps.Mood.QUIET || Wisps.away(p, level.getGameTime()) || Wisps.existing(level, p) != null) continue;
             Wisp w = Wisps.summonQuick(level, p);
             if (w == null) continue;
-            String[] pool = e.getValue().why().equals("fell") ? BACK : THROUGH;
+            String why = e.getValue().why();
+            String[] pool = why.equals("fell") ? BACK : why.equals("respawn") ? AGAIN : THROUGH;
             w.tell(pool[level.random.nextInt(pool.length)], false);
+            Wisps.Grave gr = why.equals("respawn") ? Wisps.grave(p) : null;
+            if (gr != null && gr.dim() == level.dimension() && Wisps.where(p, gr.dim(), gr.at()) != null && level.getServer().overworld().getGameTime() - gr.time() < 6000)
+                w.tell("Want your things back? Say 'take me to my grave' and I'll lead the way.", false);
         }
     }
 }

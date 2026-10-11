@@ -24,6 +24,8 @@ public final class Aggro {
     public static final double SIGHT = 30, HEAR = 11, SHOUT = 28, STRIKE_ALERT = 42;
     public static final int LOSE = 20 * 14;
     private static final String SEEN = "GroidSeen";
+    /** Game time at which the director last held this unit in formation (it takes no player as a target while it is fresh). */
+    public static final String HOLD = "GroidHold";
 
     public static final double HOST_REACH = 90;
 
@@ -106,6 +108,8 @@ public final class Aggro {
     @SubscribeEvent
     public static void target(LivingChangeTargetEvent e) {
         if (e.getNewTarget() != null && hosts(e.getEntity()) && hosts(e.getNewTarget())) e.setCanceled(true);
+        else if (e.getNewTarget() instanceof Player && hosts(e.getEntity()) && e.getEntity().level().getGameTime() - e.getEntity().getPersistentData().getLong(HOLD) < 30
+                && e.getEntity().getPersistentData().contains(HOLD)) e.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

@@ -18,6 +18,7 @@ import java.util.UUID;
 final class WispOwned extends SavedData {
     static final String NAME = "groid_wisp_owned";
     private final Map<String, UUID> owners = new HashMap<>();
+    private final java.util.Set<String> placed = new java.util.HashSet<>();                // storage a player put down themselves (not merely opened)
 
     static WispOwned get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(WispOwned::load, WispOwned::new, NAME);
@@ -32,6 +33,19 @@ final class WispOwned extends SavedData {
         if (owners.putIfAbsent(key(level, pos), who) == null) setDirty();
     }
 
+    /** {@code who} has just placed this: it is theirs, whatever stood here before. */
+    void claimPlaced(ServerLevel level, BlockPos pos, UUID who) {
+        String k = key(level, pos);
+        owners.put(k, who);
+        placed.add(k);
+        setDirty();
+    }
+
+    /** Was it put down by its owner (as opposed to being something they found and opened, like a dungeon chest)? */
+    boolean wasPlaced(ServerLevel level, BlockPos pos) {
+        return placed.contains(key(level, pos));
+    }
+
     UUID owner(ServerLevel level, BlockPos pos) {
         return owners.get(key(level, pos));
     }
@@ -41,6 +55,7 @@ final class WispOwned extends SavedData {
     }
 
     void release(ServerLevel level, BlockPos pos) {
+        placed.remove(key(level, pos));
         if (owners.remove(key(level, pos)) != null) setDirty();
     }
 
@@ -53,6 +68,7 @@ final class WispOwned extends SavedData {
             } catch (IllegalArgumentException ignored) {
             }
         }
+        for (net.minecraft.nbt.Tag e : t.getList("placed", Tag.TAG_STRING)) o.placed.add(e.getAsString());
         return o;
     }
 
@@ -66,6 +82,9 @@ final class WispOwned extends SavedData {
             l.add(c);
         });
         t.put("owned", l);
+        ListTag pl = new ListTag();
+        for (String k : placed) pl.add(net.minecraft.nbt.StringTag.valueOf(k));
+        t.put("placed", pl);
         return t;
     }
 }

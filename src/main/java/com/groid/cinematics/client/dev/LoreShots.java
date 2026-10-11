@@ -117,6 +117,27 @@ final class LoreShots {
         shot("wisp_late.png", null, 0);
     }
 
+    /** Autoshot {@code wispcall}: with no wisp out, it is called by name in plain chat ("wisp", "hey wisp", "wisp come", "hey wisp come"), also after it was killed (wispcall_*.png, wisp_test world). */
+    static void wispCallPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 0 8");
+        AutoShot.wait(40);
+        String[] calls = {"wisp", "hey wisp", "wisp come", "hey wisp come"};
+        for (int i = 0; i < calls.length; i++) {
+            say(calls[i]);
+            AutoShot.wait(60);
+            cmd("data get entity @s Health", "execute as @e[type=groidcinematics:wisp] run say wisp-alive");
+            shot("wispcall_" + i + "_out.png", null, 0);
+            cmd("kill @e[type=groidcinematics:wisp]");
+            AutoShot.wait(30);
+        }
+        say("wisp");                                                    // the mouth while it talks (comes and goes), then at rest (always there)
+        AutoShot.wait(30);
+        for (int i = 0; i < 6; i++) { AutoShot.wait(2); shot("wispcall_talk" + i + ".png", null, 0); }
+        AutoShot.wait(260);
+        shot("wispcall_rest.png", null, 0);
+    }
+
     private static void say(String msg) {
         AutoShot.step((mc, p) -> {
             AutoShot.chat(mc, msg);

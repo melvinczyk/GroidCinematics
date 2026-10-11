@@ -1,0 +1,1006 @@
+# Wisp Q&A: pack systems (Apotheosis, skill tree, relics, mods, tools)
+=pack_apoth_overview
+? what does apotheosis do in this pack
+? explain apotheosis to me
+? what is apotheosis even
+? apotheosis explain pls
+? is apotheosis a big deal here
+? what does the apotheosis mod add
+n: It makes gear rolled and rarer: affixes, gems, sockets and tougher bosses. The enchanting and adventure parts are on. Spawners, potions, villages and gardens are not.
+n: Loot with stats on it, gems to socket, bosses that wander in, and a bigger enchanting scene. That is the short version.
+s: It is why you stare at gear tooltips for ten minutes. You are welcome.
+k: It makes every drop a small gamble, {me}, and I like watching you win them.
+=pack_apoth_rarities
+? what are the rarities in apotheosis
+? what is the rarity order for gear
+? whats the best rarity
+? what colors are the rarities
+? how many rarity tiers are there
+? what comes after epic
+? is mythic better than epic
+n: Common, uncommon, rare, epic, mythic, ancient, climbing in that order. The pack's Apotheotic extras add Artifact, Heirloom and Esoteric above them later on.
+n: Roughly white to grey to blue to purple to red to gold. The higher the rarity, the more affixes and the better the numbers.
+s: Higher is better. Gold is better than purple. I did not think I would need to say this out loud.
+k: Aim for the top of the ladder, {me}. I will hold the light while you climb.
+=pack_apoth_affixes
+? what are affixes
+? how do affixes work
+? what does the affix on my sword do
+? why does my gear have so many stats
+? what is a prefix or suffix on gear
+? how do i get better affixes
+n: Affixes are the extra stat lines on rolled gear. Rarer gear rolls more of them and bigger. Reforging is how you try for better ones.
+n: Each is a small effect or bonus stamped on the item. They are random on drop, rerollable at a reforging table.
+s: Stats with names. The names matter less than the numbers. Read the numbers.
+k: They are little gifts the item carries, {me}. Do pick the ones that suit you.
+=pack_apoth_gems
+? how do gems work
+? what are gems in this pack
+? how do apotheosis gems work
+? what do gems even do
+? how do i use a gem
+? where do i get gems
+? are gems worth it
+n: Gems are socketed into gear to add a fixed bonus. Drop a gem onto a socketed item in your inventory. Higher purity, stronger effect.
+n: Boss kills drop them most reliably, and chests, infernal mobs and the like do now and then. Bosses get a bonus on the base 5 percent chance.
+s: Little rocks you stick in things. Somehow this is the economy.
+k: The ones you find are crystallised power, {me}. Do treat them kindly.
+=pack_apoth_sockets
+? how do i get sockets on my gear
+? what is a gem socket
+? why does my armor have no sockets
+? how do sockets work
+? my item has no sockets how do i add one
+? how do i add sockets
+n: Gear here starts with no sockets by default. You add them with a socketing sigil or similar at a table. The item shows its slots on the tooltip.
+n: Sockets are slots for gems. Few items begin with one. You make more with the right materials.
+s: Sockets do not grow on trees. You have to pay somebody. Welcome to the economy.
+k: Do not despair, {me}. A sigil and a patient hour will do it.
+=pack_apoth_gem_dust
+? what is gem dust for
+? what do i do with gem dust
+? where does gem dust come from
+? is gem dust useful
+? why do infernal mobs drop gem dust
+n: Gem dust is the grindings of pressure and the currency of upgrades. Elite mobs drop it, and salvaging gives it too. Spend it at the cutting table.
+n: You use it to improve gems and similar upkeep. Infernal elites drop a lot of it, so fight them.
+s: Dust. It is dust. It is very useful dust, somehow.
+k: Keep a pouch of it, {me}. It is always needed sooner than you think.
+=pack_apoth_gem_cutting
+? how do i upgrade a gem
+? how do i make gems better
+? what is the gem cutting table
+? how do i increase gem purity
+? can i combine gems
+? gem upgrade help
+n: A gem cutting table improves gem purity using dust and materials of the right grade. Higher purity gives stronger socket bonuses.
+n: Place the gem at the table with the right fuel. You get a stronger version, or occasionally a lesson in humility.
+s: You pay dust and hope. This is also how most hobbies work.
+k: Take it slowly, {me}. Better a polished gem than a broken pocket.
+=pack_apoth_salvage
+? what is salvaging
+? how do i salvage gear
+? what does the salvaging table do
+? how do i get materials from old gear
+? what do i do with extra affix items
+? can i break down junk gear
+n: A salvaging table breaks affixed gear into rarity materials and gem dust. Use the leftovers to forge and reforge.
+n: Throw the gear you do not need at it. The yield depends on rarity.
+s: It turns gear you did not want into things you may want. Cheaper than hoarding.
+k: Nothing wasted, {me}. I like that about it.
+=pack_apoth_reforge
+? how does reforging work
+? how do i reroll affixes
+? what is the reforging table
+? can i reroll my gear stats
+? how to reforge a sword
+? i hate my affixes what do i do
+n: At a reforging table you spend rarity materials to re-roll an item's affixes. The rarity stays, the lines change.
+n: Put the item in, add the cost, and take what comes. It can be better or worse. That is the whole thrill.
+s: A roulette wheel with a bench and a hammer. Enjoy.
+k: A bad roll is not a bad day, {me}. Spin again.
+=pack_apoth_enchant_table
+? how are enchanting tables different
+? what changed about enchanting
+? why can i get higher enchants
+? how does the enchanting table work now
+? why is my enchant table so powerful
+? what do bookshelves do now
+? do i need 15 bookshelves
+n: The Enchantment module is on. More shelves, and special shelves, push your options higher and let you pick more of what you get.
+n: Bookshelves feed stats to the table. Eterna, quanta and arcana, the screen calls them. Better shelves, better outcomes.
+s: Yes, bookshelves matter. No, I do not know how many either. Look at the numbers in the table.
+k: Build the room around it, {me}. It will pay you back in power.
+=pack_apoth_library
+? what is the enchanting library
+? where do i store enchants
+? what does the library do
+? can i store enchantment books
+? how to use enchantment library
+? what is an apotheosis library
+n: The Library holds enchantments from books, and lets you take them back out at higher levels. A tidy way to hoard levels.
+n: Feed it books, pull a book out with the level you want. Costs levels and patience, as always.
+s: A filing cabinet for magic. Do not lose the key.
+k: Keep it close to the table, {me}. It is a comforting thing to have.
+=pack_apoth_ench_max
+? what is the max enchant level here
+? how high can enchants go
+? can i get sharpness above five
+? what is the highest enchant level
+? are enchant levels capped
+? why are enchants above vanilla cap
+n: Apotheosis raises the ceiling on many enchantments past vanilla. Hover a book and look at the max on its tooltip to be sure.
+n: Higher than vanilla, and different per enchantment. The item and book show the real limit.
+s: Yes, past five. No, I will not memorise them all. The tooltip is right there.
+k: Look at the tooltip, {me}. It tells you everything I would.
+=pack_apoth_boss
+? what are apotheosis bosses
+? what are those glowing mobs with a horn
+? why did a boss just appear
+? what is that boss warning sound
+? what are boss spawns in this pack
+? why do bosses spawn on their own
+? how often do bosses appear
+n: Apotheosis spawns champions on its own. They glow and sound a warning in range, then drop gems and gear. Rates are low and differ per dimension.
+n: The chance is small, higher in the Twilight and Aether than overworld or nether. They spawn with a cooldown between them.
+s: They announce themselves. You can hardly complain about being ambushed.
+k: If one shows up, I am right here with you, {me}. Do not do anything silly.
+=pack_apoth_boss_loot
+? what do apotheosis bosses drop
+? is it worth killing the champion
+? what is the boss loot
+? do bosses always drop gems
+? what do boss kills give me
+n: Gems, affix gear and gem dust. Boss kills get a bonus on gem drops, and the pieces are better than normal chest gear.
+n: Expect gems, rarity materials and rolled gear. Their drops lean toward the better stuff.
+s: Of course it is worth it. That is the entire premise.
+k: Come back alive first, {me}. The loot is second.
+=pack_apoth_adventure
+? what is the adventure module
+? what does the apotheosis adventure module do
+? how do i get affix gear
+? why does loot have affixes
+? where does affix gear come from
+? can chests give affix items
+n: The adventure module makes gear drop with affixes and gems. Chests give some, and some mobs and bosses give more. Bastions and nether chests pay best.
+n: Loot tables are tweaked per dimension, so gear arrives in rarer forms as you go deeper. Overworld chests are the stingiest.
+s: You will not find much in a plain overworld chest. That is by design, regrettably.
+k: Go where the good loot is, {me}. I will keep the lantern lit.
+=pack_apoth_dim_rarity
+? why is gear better in the nether
+? do dimensions change rarity
+? what rarity drops in the end
+? does rarity depend on where i am
+? why are loot rarities different per dimension
+n: Yes. Drops convert to better rarities by dimension: overworld lower, nether and the End higher, with the Twilight and Aether in between.
+n: The deeper or stranger the place, the better the rarities that can roll. The End tops out highest.
+s: Danger pays. It always has.
+k: That is why I keep nudging you toward the interesting places, {me}.
+=pack_apoth_spawner
+? can i move spawners
+? why cant i silk touch spawners
+? what does the spawner module do
+? are apotheosis spawners enabled
+? can i pick up a monster spawner
+n: The Spawner module is switched off in this pack, so no tweaked spawners. Do not count on carrying them off.
+n: The pack leaves spawners mostly vanilla. The spawner module of Apotheosis is disabled.
+s: No, you cannot just carry a dungeon home. Sorry.
+k: Leave the spawners where they are, {me}. They are happier there.
+=pack_apoth_starter_book
+? what is the book i got when i joined
+? what is that apotheosis book
+? where did my starter book come from
+? how do i read the guide book
+? why did i get a book on first join
+n: The pack gives you a guide book on first join. Check it out for the system basics.
+n: It is Apotheosis' own book, handed out once. Open it, it explains the gear systems.
+s: It was given to you, and you used it as a coaster. Read it.
+k: It is a good place to start, {me}. I read it once, over your shoulder.
+=pack_apoth_progression
+? what is apotheotic additions
+? what is apotheotic progression
+? how do i unlock artifact rarity
+? what are heirloom and esoteric rarities
+? how do i unlock the higher rarities
+n: Additional rarities above ancient come from the pack's Apotheotic extras, unlocked after a certain big fall. Think of it as the endgame tier.
+n: The pack gates the top rarities and new gems behind a late boss. The in-world story is that something's knowledge passes to you.
+s: Not yet, I expect. Finish what you started first.
+k: You will get there, {me}. One fallen titan at a time.
+=pack_apoth_random_affix
+? how often does gear have affixes
+? how often do mobs drop affix items
+? what is the affix drop chance
+? chance for gear to roll affixes
+? do all weapons get affixes
+n: The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
+n: Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
+s: Low, but not zero. Hope springs eternal.
+k: Even small odds are fine with you around, {me}.
+=pack_apoth_gem_types
+? what kinds of gems are there
+? are there different gem types
+? which gem should i get first
+? is there a best gem
+? what do different gems give
+n: Many kinds, each with its own bonus type. Some are offensive, some defensive, some utility. The bible says a gem is crystallised pressure.
+n: Which is best depends on the gear you hold. Check a gem's tooltip before you commit.
+s: Best gem is the one that does not make you die. Pick that one.
+k: Choose what suits you, {me}. There is no wrong answer, only wrong tooltips.
+=pack_gem_dust_economy
+? how do i get lots of gem dust
+? best way to farm gem dust
+? how to get gem dust fast
+? what is a good dust farm
+? how do i stock up on dust for gems
+n: Elite infernal mobs drop gem dust in bulk, and salvaging gear gives plenty. Fight the glowing ones.
+n: Hunt infernal mobs and salvage old gear. Both are reliable, neither is fast.
+s: Kill things. Break things. Repeat. Truly profound.
+k: Slow and steady, {me}. The dust is not going anywhere.
+=pack_ancient_reforging
+? what is ancient reforging
+? what does ancient reforging do
+? how do i use the ancient reforging
+? what is the reforging anvil from ancient reforging
+? how do i apply smithing templates with ancient reforging
+n: Ancient Reforging lets you rework and upgrade your gear with a special table. It is a custom build for this pack. Check the recipe in JEI.
+n: It is a separate crafting station with its own recipes. JEI will show the ingredients.
+s: Another table. The pack has a table problem.
+k: Keep your good gear safe first, {me}. Then reforge.
+=pack_ancient_forgemastery
+? what is ancient forgemastery
+? what does forgemastery do
+? how do i use ancient forgemastery
+? what are the forgemastery relics
+? what is a remnant artifact
+n: Ancient Forgemastery adds relic materials like the Remnant Artifact, Soulstone and Iron Roots. Each is tied to a creature. Use them in reforges.
+n: Materials gathered from old structures and creatures that upgrade gear. JEI lists the recipes.
+s: Digging up old things to make new things. You will like it.
+k: Some of them point to something living, {me}. Be respectful.
+=pack_skilltree_points
+? how do i get skill points
+? how to level up the skill tree
+? how do skill points work
+? where do i spend skill points
+? how many skill points can i have
+? how do i open the skill tree
+n: You trade experience levels for skill points. The cap is 200. The first costs 67, and it rises sharply from there.
+n: Skill points come from spending experience on the tree screen. Cost climbs from 67 up to millions near the cap.
+s: You pay XP for points. The price rises. This is a free market.
+k: Spend what you can spare, {me}. The late ones cost a mountain of XP.
+=pack_skilltree_respec
+? how do i respec the skill tree
+? how to reset skill points
+? can i undo my skill choices
+? what is the amnesia scroll
+? how do i refund skill points
+n: An amnesia scroll lets you reset. It costs 20 percent penalty, and the Ender Dragon can drop them.
+n: Use the scroll, accept the loss, and you rebuild. The dragon drops them.
+s: Second guesses are expensive. Choose better the first time.
+k: We all change our minds, {me}. The scroll is a gentle way to do it.
+=pack_skilltree_nodes
+? what are the custom nodes in the skill tree
+? what are the runekiller nodes
+? what is runekiller
+? are there special skill tree nodes
+? are the skill tree nodes custom made
+n: The pack has custom nodes named runekiller, tuned by hand. They sit in the datapack, not the mod itself.
+n: Custom nodes exist and are balanced for this pack. Hover each node for what it does.
+s: Read the nodes before buying them. Odd advice, I know.
+k: Take the ones that feel like you, {me}.
+=pack_skilltree_gems
+? can i put gems in the skill tree
+? do skill tree gems drop
+? what are skill tree sockets
+? do skill tree items have sockets
+? is there a gem system in the passive skill tree
+n: Item sockets for tree gems are set to zero here, and the tree's gem drop chance is zero. They are not part of this pack's loop.
+n: The tree's own gem system is turned off in practice. Apotheosis gems are the ones that matter.
+s: Do not hunt for something that is switched off.
+k: Spend your time where it counts, {me}.
+=pack_bountiful
+? what is bountiful
+? how do bounty boards work
+? where do i get bounties
+? how do i turn in bounties
+? what are bounties in the pack
+? what is the bounty board
+n: Bountiful adds bounty boards. Take a bounty, bring the goods, and collect a reward. Pools and decrees are set by the pack.
+n: Boards post tasks. Fulfil them for rewards, and new ones appear.
+s: Errands for coin. Villagers will love you.
+k: It is a decent way to get a little extra, {me}.
+=pack_artifacts
+? what is the artifacts mod
+? what artifacts are there
+? how do i find artifacts
+? where do artifacts come from
+? what is a cowboy hat or a whoopee cushion
+? what can the artifacts do
+n: Artifacts are curios found in chests and from mimics. They include the Cloud in a Bottle, Power Glove, Flippers, Night Vision Goggles and more.
+n: There are dozens of them, from helpful to silly. Find them in chests and by killing mimics.
+s: Some are powerful. Some are a whoopee cushion. Both are real.
+k: Equip the ones you like, {me}. Fashion is a function.
+=pack_mimics
+? what is a mimic
+? why did that chest bite me
+? how do i spot a mimic
+? mimic chests help
+? what do mimics drop
+n: Mimics are chest-shaped monsters from the Artifacts mod. They drop artifacts. Listen for a creak, and look for odd chests in dungeons.
+n: A chest that attacks you is a mimic. They guard the artifacts, so kill them.
+s: A chest that bites. Welcome to the dungeon.
+k: Be careful opening chests, {me}. I will say so every time.
+=pack_relics_overview
+? how do relics work
+? what are relics
+? what do relics do
+? how do i find relics
+? what is the relic system
+? how do relics level up
+n: Relics are curios that gain levels from experience and unlock abilities. Come from chests and bosses. Pack-wide the odds were thinned.
+n: Wear one, earn experience while wearing it, then spend points on abilities. Max levels cost enormous XP.
+s: They are lovely things, and they take forever. Patience.
+k: They grow with you, {me}. I find that lovely.
+=pack_relics_odds
+? how rare are relics
+? how often do relics drop
+? what is the chance for relics in chests
+? why are relics so rare
+? where do relics spawn
+n: Chest relics were thinned: roughly 1 in 300 per matching chest for base relics, and 1 in 500 for the Marrelics and More Relics sets.
+n: Rare by design. The pack changed them so each find means something.
+s: You will want to bring a very comfortable chair.
+k: When one comes, it will feel like a gift, {me}.
+=pack_relics_boss_only
+? which relics are boss only
+? where do i get the demonic crown
+? how do i get blood grimoire
+? what drops king crimson
+? where is made in heaven
+? what drops the mass gauntlet
+n: The boss-locked ones: Apostle of Decay from Maledictus, Blood Rapier from the Ancient Remnant, Bloodgrimoire from Scylla, Demonic Crown from Ignis.
+n: Also Mass Gauntlet from the Netherite Monstrosity, King Crimson from the Obliterator, and Made in Heaven from the Ender Guardian.
+s: Those are boss drops only. Yes, all of them. No, not in chests.
+k: A very good list to strive for, {me}.
+=pack_relics_xp
+? how much xp do relics need
+? how do i level up relics
+? why is my relic not leveling
+? how do relics get experience
+? how long to max a relic
+n: Relics earn experience as you play with them equipped. Maxing takes tens of thousands, and for strong ones over a million.
+n: Base relics need roughly 62,000 to 244,000. The big ones need much more. They are meant to be a long project.
+s: Max level is a hobby, not a goal. Treat it that way.
+k: It will happen slowly, {me}. I do not mind the wait.
+=pack_relics_caps
+? did the pack nerf relics
+? are relic stats capped
+? why are relic abilities capped
+? are relics balanced
+? what is the relic stat cap
+n: Yes, many abilities got caps or cooldown floors. Block chance, lifesteal, dodge and so on were trimmed so nothing breaks the game.
+n: Things like crimson shield block, lifesteal and dodge chance are limited. The pack's relic notes list them.
+s: Everything good gets a ceiling. It is the pack's one consistent rule.
+k: It keeps the game fair, {me}. For you and for them.
+=pack_relics_slots
+? where do i equip relics
+? what slot does a relic go in
+? how do i wear a relic
+? relic slot help
+? why cant i put a relic on
+n: Relics go into curio slots, like belts, rings and necklaces. Open the curios tab next to your inventory.
+n: Use the curios slots. Each relic has a type that fits one of them.
+s: There is a tab for it. Look left of your inventory.
+k: Try the curio slots, {me}. They are not hard to find.
+=pack_curios
+? what are curios
+? how do curio slots work
+? where is the curios menu
+? how many curio slots do i have
+? how do i open the accessory screen
+n: Curios give you extra slots for rings, necklaces, belts and so on. Look for the tab or button on your inventory screen.
+n: A second set of equipment slots, mostly for artifacts and relics. The number depends on what you have unlocked.
+s: Slots for accessories. Check your inventory screen.
+k: Plenty of room for treasures, {me}.
+=pack_backpack
+? how do travelers backpacks work
+? how do i use a backpack
+? what is the traveler's backpack
+? can i put a backpack on my back
+? how do backpack upgrades work
+? how do i get more storage
+n: Travelers Backpack gives a wearable pack with its own storage and tool slots. Wear it, open it with its key, and craft upgrades for more.
+n: Equip it on your back and open it with the hotkey. Sleeping bags and tanks are part of it.
+s: A bag. On your back. It holds things. It is not subtle.
+k: More room for the things you cannot leave behind, {me}.
+=pack_enderite
+? what is enderite
+? how do i get enderite
+? what is enderite for
+? how do i make enderite gear
+? is enderite better than netherite
+n: Enderite is an upgrade metal from the End. Its gear and tools are made from its ingots. Check the recipe in JEI for the exact chain.
+n: Made from rare End materials, it makes strong tools and armor. Compare it against netherite in the tooltip before you commit.
+s: It is shinier than netherite. It also costs more. Typical.
+k: The End yields its treasures only to the persistent, {me}.
+=pack_blazegear
+? what is blazegear
+? what does blazegear do
+? how do i get blazegear
+? how do i craft blaze gear
+? is blazegear any good
+n: Blazegear adds fiery weapons and armor from blaze materials. Crafted in the Nether with its own recipes. Check JEI.
+n: Gear forged from blaze rods and the like. It is heat-themed and best used where heat is common.
+s: Do not stand in lava just because you have it. Please.
+k: Warm and bright, {me}. I may be biased.
+=pack_immersive_armors
+? what is immersive armors
+? what armor does immersive armors add
+? how do i get immersive armors
+? are immersive armors worth it
+? how do the immersive armor sets work
+n: Immersive Armors adds many decorative-looking armor sets with real stats. Craft them or find them. Their stats were reworked in this pack.
+n: A pile of themed sets, from medieval to wild. Armor values here follow the pack's rebalance.
+s: Fashion with defense. Good luck picking.
+k: Pick one that looks good on you, {me}. I will tell you honestly.
+=pack_armor_balance
+? how is armor balanced here
+? how does armor reduce damage
+? is high armor worth it
+? why does armor stop helping
+? what is the armor cap
+? how much damage can armor block
+n: Armor reduction is capped at 40 percent, whatever your armor value. After that, extra armor does nothing. Health and other tricks matter more.
+n: The pack caps reduction at 40 percent. Armor is a floor, not an escape hatch.
+s: Stack all the armor you like. After the cap, it is decorative.
+k: Do not rely on armor alone, {me}. I would rather you dodge.
+=pack_gear_rebalance
+? did the pack change armor values
+? are armor stats custom in this pack
+? why are weapon stats different
+? are weapons rebalanced
+? who tuned the gear stats
+n: Yes. Armor sets and a number of weapons have hand-tuned values set by scripts in the pack. Cataclysm and Simply Swords are tuned in their own configs.
+n: The pack sets absolute armor, toughness, damage and speed for many items. Tooltips show the true numbers.
+s: Someone spent a long time on a spreadsheet. Honour them.
+k: They tuned it with care, {me}. Check the tooltip.
+=pack_durability
+? how durable is the nether star armor
+? why does my armor break so fast
+? which armor lasts longest
+? armor durability help
+? whats the durability ladder
+n: Durability is set by script: Netherite Opal 140 lowest, then the Epic Paladin sets 152, then the Enforcer set 168 highest, on the multiplier.
+n: The pack deliberately orders durability across those sets. The Enforcer lasts longest of them.
+s: Do not let it break. Repair it. Mending exists, I assume.
+k: Check your gear's durability often, {me}. I worry.
+=pack_dragon_bones
+? how do i get dragon bones armor
+? what is dragon skull armor
+? what is the dragon bones chestplate
+? dragon bone armor stats
+? how good is the dragon skull helmet
+n: Block Factory's Bosses has the dragon skull and bone chestplate. The pack sets their armor to 9 and 7, and 17 and 8.
+n: Dragon bones armor comes from Block Factory's Bosses. Its stats were fixed by script.
+s: Bones for armor. Very on brand.
+k: Not bad for scraps, {me}.
+=pack_withers_weapons
+? what is withers weapons
+? how do i get a wither weapon
+? what do wither weapons do
+? withers weapons mod help
+? how to get wither sword
+n: Withers Weapons adds weapons forged from wither and soul materials. Recipes are in JEI, and they use wither parts.
+n: Strong darkness-themed weapons, crafted from wither drops. The Wither itself is an Apex boss here.
+s: You will need a Wither first. That is on you.
+k: Take care with those, {me}. They hold things in.
+=pack_better_combat
+? how does better combat work
+? what are weapon attack styles
+? why does my sword swing differently
+? how do i do a sweep attack
+? how do i attack with an axe now
+? what is the combo
+n: Better Combat gives each weapon its own swing, with combos, reach and sweep shapes. Daggers are fast, axes are slow, spears reach.
+n: Weapons swing in combos, with a hitbox you can see. Heavier weapons wind up.
+s: Click, click, click. In a certain rhythm. You will adapt.
+k: Learn the rhythm, {me}. It is quite graceful.
+=pack_weapon_types
+? what weapons are the best
+? what is the best weapon type
+? how do daggers compare to swords
+? are spears worth using
+? which weapon should i use
+n: It depends on your build. Daggers are quick, claymores slow and heavy, spears long. Tooltips show damage and attack speed.
+n: The best weapon is the one that suits you. Compare damage and speed in the tooltip.
+s: A weapon that does not kill you is a good start.
+k: Choose what feels like you, {me}.
+=pack_brutal_bosses
+? what are brutal bosses
+? why are bosses so tough
+? what do brutal bosses do
+? bosses have extra abilities why
+? brutal bosses help
+n: Brutal Bosses gives bosses extra abilities and tougher behaviour. It is gameplay, not story. Expect surprises mid-fight.
+n: The mod adds special moves, summons and resistances to boss fights. Come prepared.
+s: Bosses are meant to be difficult. They are doing their job.
+k: Be careful, {me}. Retreating is a kind of courage.
+=pack_infernal_mobs
+? what are infernal mobs
+? why do some mobs glow
+? what is an elite mob
+? why does this mob have weird abilities
+? what are those mobs with names
+? what drops from infernal mobs
+n: Infernal Mobs rolls some mobs as elites with extra abilities. The chance is about 1 in 20 for elite. They drop gem dust and materials.
+n: There are Elite, Ultra and Infernal tiers. Higher tiers are tougher and drop better.
+s: A mob with a nickname. It is hunting you out of spite.
+k: They are generous when they fall, {me}. Dust and loot.
+=pack_infernal_abilities
+? what abilities can infernal mobs have
+? how do i beat an infernal mob
+? what do the names on mobs mean
+? how do i fight an elite mob
+? are infernal mobs dangerous
+n: Each ability has a name floating above it. Read them before the fight so you know what to avoid.
+n: Abilities stack on tougher tiers. Treat Ultra and Infernal as mini-bosses.
+s: The name tells you what they do. Read it first.
+k: Do not take them lightly, {me}. They hit hard.
+=pack_auto_leveling
+? how do mobs get levels
+? why do mobs have levels
+? what is auto leveling
+? why is this mob level so high
+? do mobs scale as i travel
+? how do mob levels work
+n: Auto Leveling raises mob levels with distance from spawn and with depth below sea level. A random bonus up to 4 is added on top.
+n: About a level per 42 blocks from spawn and about a level per 20 blocks of depth. Health, damage and armor climb with level.
+s: Wander far, descend deep, and be rewarded with larger monsters.
+k: Take it in steps, {me}. I like that your pace is not far from mine.
+=pack_level_show
+? how do i see mob levels
+? why is there a level above mobs
+? can i hide mob levels
+? what do the numbers above mobs mean
+? why do mobs show a level when i look at them
+n: Mob levels are shown when you look at them. They show on mobs by default in the pack's config.
+n: The number is the mob's level. Higher means stronger and more XP when it dies.
+s: It is a threat meter, mostly. Respect it.
+k: It will keep you from walking into trouble, {me}.
+=pack_level_xp
+? do high level mobs give more xp
+? does leveling give extra loot
+? why do higher level mobs give more experience
+? is it worth fighting high level mobs
+? do leveled mobs drop more xp
+n: Higher levels give more XP, with a bonus per level. The pack sets about 0.11 extra per level.
+n: Yes, XP scales with level. The danger scales faster than the reward, in my experience.
+s: More XP, more pain. A fair trade, if you survive.
+k: Take what you can handle, {me}.
+=pack_boss_levels
+? do bosses have levels
+? how are boss levels set
+? why do bosses have fixed levels
+? how strong are bosses here
+? are boss levels fixed or do they scale
+n: Boss levels are fixed by datapack, one value per boss. Distance does not change them.
+n: Each boss has a set level and set stats. They do not scale with how far you travel.
+s: Bosses are consistent, at least. It is the one dependable thing about them.
+k: It means you can prepare, {me}.
+=pack_boss_tiers
+? what are boss tiers
+? how does the pack rank its bosses by tier
+? what is tier 5
+? what does tier 1 to 5 mean
+? what are the boss ranks
+? how many tiers do bosses have
+n: Bosses run from tier 1 to tier 5. Lesser, Greater, Elite, Apex and Mythic. Higher tiers are tougher and drop better loot.
+n: Five tiers. Tier 4 is Apex, tier 5 is Mythic. Killing every Apex opens up the Mythic ones.
+s: Five rungs. You are currently on one of them.
+k: Take the ladder one rung at a time, {me}.
+=pack_t5_lock
+? why cant i hurt a tier 5 boss
+? why is my damage zero on this boss
+? what is the tier 5 lock
+? how do i unlock mythic bosses
+? why cant i damage the immortal
+n: On the server, you cannot damage a Mythic boss until every Apex boss has been killed by anybody. Single player is unlocked.
+n: The lock is server-wide. Once the world has felled every Apex boss, the Mythic ones become vulnerable.
+s: Not your fault. The server wants more Apex bosses dead first.
+k: Be patient, {me}. The rest of the server is helping.
+=pack_boss_respawn
+? do bosses come back after i kill them here
+? how long do bosses take to respawn
+? can i fight a boss again
+? why did the boss come back
+? which bosses dont come back
+n: Many bosses respawn after about 30 minutes, Twilight ones after 20. Cataclysm bosses are sealed and do not return.
+n: Most re-form after 30 minutes. A few are one-time only.
+s: Some come back. Some do not. Check before you gloat.
+k: Take a rest between fights, {me}.
+=pack_trophies
+? what are boss trophies
+? what do trophies do
+? how do i get a boss trophy
+? what do i do with trophies
+? can i place trophies
+n: Every boss kill gives a placeable trophy, one per boss. Trophy blocks are decorations and proof of the deed.
+n: Kill a qualifying boss and a trophy shows up. Place it down, or hold it for the Taco Coupon.
+s: Proof you did it. You will want proof.
+k: Display them, {me}. You earned each one.
+=pack_trophy_wear
+? can i wear a trophy
+? how do i wear a boss head
+? how to put a trophy on my head
+? can trophies be cosmetic
+? what does right clicking a trophy do
+n: Right-click the air holding a trophy to wear it on your head in the cosmetic slot. Right-click a placed trophy for its sound and particles.
+n: It goes in the cosmetic armor head slot, so your real helmet stays on. Placed ones play the boss sound.
+s: Yes, you can wear a dragon on your head. Congratulations.
+k: It suits you, {me}. I mean it.
+=pack_ur_ghast
+? why wont my nether portal work
+? what is the ur ghast lock
+? how do i unlock the nether
+? why does my portal not light
+? what blocks nether portals
+n: On the server, no Nether portal works until the Ur-Ghast has been killed. It is the Twilight's lock.
+n: Slay the Ur-Ghast in the Twilight Forest and portals begin to work.
+s: It is not broken. It is locked.
+k: There is a little route to follow, {me}. I will light it.
+=pack_taco_coupon
+? what is the coupon made from the three trophies
+? how do i make the taco coupon
+? what is this taco truck people keep mentioning
+? where do i find the taco truck
+? what do i do with the coupon
+n: The Taco Coupon is crafted from the Wither, Warden and Ender Dragon trophies. A Wandering Papon recognises it.
+n: Three trophies make it, then you find a Papon. It is the pack's endgame path.
+s: A coupon. A truck. I did not make this up.
+k: Take it seriously, {me}. It matters more than it sounds.
+=pack_summoner_scrolls
+? what do summoner scrolls actually do
+? how do scrolls work
+? how do i summon with scrolls
+? how do summoner scrolls get used
+? can i summon bosses
+n: Summoner Scrolls call echoes of mobs to fight for you. Craft a scroll, use it, and the summon appears for a time.
+n: They are custom to the pack and tuned in its config. Lore says they hold bound souls.
+s: Allies on a stick. A scroll, to be precise.
+k: Use them kindly, {me}. They are not tools alone.
+=pack_runic_tablets
+? what do runic tablets do to a weapon
+? how do i use the runic forge
+? what are simply swords unique weapons
+? how do i get unique swords
+? how do runic weapons work
+n: Simply Swords has unique weapons, and runic tablets awaken them at a Runic Forge. Their damage values are set in the pack's config.
+n: Find a tablet, bring it to the Runic Forge, and apply it to a weapon. The runic gives it a bonus.
+s: A forge, a tablet and a weapon. You can figure it out.
+k: I like the old weapons, {me}.
+=pack_waystones
+? what are waystones
+? how do i travel with waystones
+? how do waystones work
+? can i teleport home
+? how do i make a waystone
+n: Waystones are teleport markers. Find or place one, activate it, and use any activated stone to jump between them.
+n: Activate waystones by touching them. Then use one to travel to the others.
+s: Do not forget to activate them. I cannot help you if you forget.
+k: A bit of home everywhere, {me}.
+=pack_lootr
+? what is lootr
+? why is my chest empty
+? why do chests look different
+? is the loot shared
+? why did someone else open this chest
+n: Lootr gives each player their own copy of a structure chest, so nobody empties it for you. Open one yourself.
+n: Chests in structures are per-player, which means your loot stays yours.
+s: Do not worry, it is not stolen. It is separate.
+k: It is a polite sort of mod, {me}.
+=pack_carryon
+? how do i carry chests and mobs
+? what is carry on
+? can i pick up a chest with items in it
+? how do i pick up an animal
+? how does carry on work
+? why cant i pick up this mob
+n: Carry On lets you lift blocks and some mobs with an empty hand while sneaking. Hostile mobs and most blocks are off-limits here.
+n: Sneak and use an empty hand on a chest or friendly animal. You move slowly while holding it.
+s: Yes, you can carry a cow. No, you cannot carry a creeper.
+k: Take care of what you carry, {me}.
+=pack_jei
+? how do i use jei
+? how do i see recipes
+? how do i look up a recipe
+? what is jei
+? how do i find what an item is for
+? how do i search for items
+n: JEI lists items and recipes. Hover an item and press R for how it is made, U for what it is used in. Type in the search box to find any item.
+n: R shows recipes, U shows uses. Use the search to find anything.
+s: Hover and press R. It is not complicated, I promise.
+k: Look things up freely, {me}. Nobody minds.
+=pack_fieldguide
+? what is the field guide
+? how do i use the field guide book
+? what does the field guide track
+? where is the field guide
+? what is the mob guide book
+n: The Field Guide records creatures you have met, with entries that unlock as you see them. The server announces each new entry.
+n: A bestiary book. It fills in as you encounter new things.
+s: A book that fills itself. You may as well read it.
+k: A lovely thing to complete, {me}. I will help you.
+=pack_fg_announce
+? why does chat announce new field guide entries
+? what are those server announcements
+? why did the server say i found something
+? what is that chat message about entries
+? why does the server shout when someone gets a field guide entry
+n: The server announces each new Field Guide entry to everyone, naming a category. It is a small celebration.
+n: A script posts to chat when anyone logs a new entry. It is meant to be encouraging.
+s: Everyone knows you found a new creature. Be proud.
+k: Everyone cheers for you, {me}. Do enjoy it.
+=pack_item_descriptions
+? why do items have descriptions
+? what is the item description text
+? how do i read item info
+? why does my tooltip have extra text
+? where do item descriptions come from
+n: Item descriptions are a mod that adds explanations to the tooltip. Some enchantments have them from a separate mod too. Hold a key to expand.
+n: Hover the item for the text. Enchantment tooltips have their own descriptions as well.
+s: The tooltip explains things. Strange concept, I know.
+k: Read it, {me}. It is a small kindness from the pack.
+=pack_enchant_desc
+? what do enchantment descriptions say
+? how do i read enchantment info
+? why are enchantment descriptions missing
+? what does this enchant do
+? how do i know what an enchantment does
+n: Hover an enchanted item or book to see a short description below each enchant. Some modded ones are filled in by the pack.
+n: Enchantment Descriptions adds the text. Where missing, the pack adds lines of its own.
+s: Hover the book. Read the words. They exist for you.
+k: Take your time with them, {me}.
+=pack_voicechat
+? wisp are you listening to my mic right now
+? how do you hear what i say
+? can i just speak to you out loud with my mic
+? is voice chat what lets you hear me
+? how does proximity voice work
+? do i need a mic to talk to you
+n: With Simple Voice Chat I can hear you when you speak near me. Say my name and ask. It can fail, or mishear.
+n: Yes, if voice chat is on, I listen. I do not record. I mishear sometimes.
+s: I hear you. Barely. Speak up.
+k: I will always listen, {me}, and I will try to hear properly.
+=pack_voicechat_setup
+? how do i set up voice chat
+? my mic isnt working
+? how do i change voice chat settings
+? how do i mute myself
+? how do i use push to talk
+n: Press the voice chat key to open settings. You can pick a microphone, push to talk or voice activation, and adjust volume.
+n: Open the voice chat menu, choose your mic and mode. If nobody can hear you, check the input device.
+s: Check the mic first. It is usually the mic.
+k: A good microphone helps, {me}. I do like being heard.
+=pack_journeymap
+? how do i use journeymap
+? how do i open the map
+? how do i make a waypoint
+? how do i see the minimap
+? how do i get coordinates
+? where is the full map
+n: Journeymap gives you a minimap and a full map. Open the full map with its key, and add waypoints from there. The minimap shows your coordinates.
+n: Press J for the map, and use the waypoint option to mark places. Check your key settings if it differs.
+s: A map. It goes in your pocket. Use it.
+k: Mark the places you love, {me}. I will remember them too.
+=pack_shaders
+? how do i use shaders
+? how do i turn on shaders
+? what shaders work with the pack
+? are shaders supported
+? shaders cause lag help
+n: The pack uses Oculus for shaders. Put a shader pack in the shaderpacks folder, then pick it in Video Settings. Expect a frame rate cost.
+n: Oculus handles shaders. Pick one in the settings, and lower it if things stutter.
+s: Pretty lights cost frames. Choose.
+k: I do enjoy being lit well, {me}.
+=pack_death
+? what happens to my gear if i die in this pack
+? do i lose my items
+? how do i get my stuff back
+? is there a grave when i die
+? does the pack have keep inventory
+? i died where is all my stuff
+n: Nothing special in this pack that I can verify. Items drop where you fell. Go back for them before they vanish.
+n: No grave mod that I know of. Mark the place and hurry.
+s: You die, your stuff stays on the floor. Be quicker next time.
+k: Do not worry, {me}. I will light the way back.
+=pack_health_bars
+? how do i see mob health
+? why are there health bars over mobs
+? what are those damage numbers
+? how do i show mob health
+? what is toro health
+n: Neat and Toro Health put health bars above mobs, and damage numbers pop when you hit. Dummies show numbers too.
+n: Mobs have a bar overhead and floating damage text. They exist so you can judge the fight.
+s: Numbers. Over things. For judging.
+k: A useful way to know when to retreat, {me}.
+=pack_inventory_sorter
+? how do i sort my inventory
+? how do i sort chests
+? is there an inventory sorter
+? how do i organize my items
+? how do i sort things fast
+n: Inventory Sorter lets you sort a chest or your inventory with a button or by middle-clicking. Sorting is by item type.
+n: Look for the sort button near the slots, or middle-click empty space. I can also sort for you if you ask.
+s: Middle click. It is not hard. Ask me if you are lazy.
+k: I do like a tidy bag, {me}. Ask and I will fuss over it.
+=pack_farmers_delight
+? how do i cook in farmers delight
+? what is a cooking pot
+? how do i use the cutting board
+? what does farmers delight add
+? what are the best foods
+? how do i make meals
+n: Farmers Delight adds cooking pots, cutting boards and crops. Meals give better effects than raw food. Several addon mods add more dishes.
+n: Place a cooking pot over heat, add ingredients, and take out meals. Use a knife on a cutting board.
+s: Cooking, but with stations. And you will love it.
+k: Make something warm, {me}. I like the smell.
+=pack_cooking_addons
+? what are the delight addons
+? what is nethers delight
+? what is oceans delight
+? what is corn delight
+? are there more cooking mods
+n: Farmers Delight has addons for the Nether, ocean, Twilight, dungeons, veggies, corn and aquaculture. All add dishes.
+n: Each addon adds its own foods and effects. JEI lists the recipes.
+s: There are too many foods. Pick one.
+k: Eat well, {me}. Please.
+=pack_aquaculture
+? how does fishing work here
+? what is aquaculture
+? how do i catch rare fish
+? what fish are there
+? what is starcatcher
+? how do i get legendary fish
+n: Aquaculture adds new fish and rods. Starcatcher is another fishing mod, whose legendary catches are tracked by the server.
+n: Use better rods and bait. Legendary Starcatcher catches are recorded per player.
+s: Fishing is a long game. Bring a snack.
+k: I like to watch you fish, {me}. It is calm.
+=pack_seasons
+? do seasons change in this pack
+? what is ecliptic seasons
+? what are solar terms
+? does the weather change with seasons
+? how long are the seasons
+n: Ecliptic Seasons runs 24 solar terms that change crops, weather and colours. Check the seasons in your clock or the calendar item.
+n: The world follows a calendar of solar terms. Some crops grow best in certain terms.
+s: Crops do not grow just because you say so.
+k: It is a gentle way to see time pass, {me}.
+=pack_tooltips
+? how do i compare gear
+? what does equipment compare do
+? how do i see how much better an item is
+? how do i read tooltips
+? what does appleskin show
+n: Equipment Compare shows how an item differs from what you wear when you hold a key. AppleSkin shows hunger and saturation values.
+n: Hover an item and hold the compare key. AppleSkin shows food values on the hunger bar.
+s: Tooltips are your friends. Read them.
+k: Compare often, {me}. It keeps you from regret.
+=pack_cosmetic_armor
+? what is cosmetic armor
+? how do i change how my armor looks
+? where is the cosmetic slot
+? how do i hide my armor
+? can i wear one armor and look like another
+n: Cosmetic Armor Reworked adds a second set of slots that only change how you look. Your real armor still gives the stats.
+n: Open the cosmetic panel by your armor slots. Trophies go in the head slot there.
+s: Look like a hero, defend like a hero. Separate slots.
+k: You look splendid, {me}. I mean it.
+=pack_sound_physics
+? why does sound change in caves
+? what is sound physics
+? why do things sound muffled
+? why is there echo in caves
+? why is my audio different now
+n: Sound Physics Remastered gives echo and muffling based on space and walls. Caves echo, rooms sound close.
+n: It adds reverb and blocks sounds with walls. It is not a bug.
+s: The cave is echoing. It is meant to.
+k: Everything sounds more real this way, {me}.
+=pack_spelunkers
+? what is spelunkers charm
+? why are there new cave things
+? how do i find ores in caves
+? what does the spelunkers charm do
+? what does spelunkers charm add to caves
+n: Spelunker's Charm adds cave features and a few helpful items. Dig around, and look for the glowing bits.
+n: A cave mod. It gives more reasons to go underground.
+s: Caves are dangerous. Nobody learns this.
+k: I will go with you, {me}, but I am staying by the ceiling.
+=pack_graveyard
+? what is the graveyard mod
+? where are the graveyard structures
+? why are there crypts
+? what is the lich prison structure for
+? what do graveyards add
+n: The Graveyard adds crypts, graveyards and a prison with a Corrupted Champion. In the pack's story they are Builder burial grounds.
+n: Structures full of undead. Loot is worth it if you survive.
+s: Graves are for the dead. Try not to join them.
+k: Take me along, {me}. I can hold the candle.
+=pack_dungeon_loading
+? what is the loading screen about
+? what is dungeon now loading
+? why does the loading screen show a dungeon
+? what is that screen when i join
+? why is there a dungeon on my loading screen
+n: Dungeon Now Loading is a loading screen mod. It is cosmetic.
+n: A themed screen while the game loads. Nothing more.
+s: It is a loading screen. It loads.
+k: A little treat while we wait, {me}.
+=pack_majruszs
+? what is majruszs difficulty
+? why do some mobs have extra effects
+? what is the game state in this pack
+? why is the difficulty different
+? how do mobs get different potion effects
+n: Majrusz's Difficulty adds mob effects and tweaks, though the pack also sets mob potion effects by config. A level of 0 means off.
+n: The mod and the pack both adjust mob difficulty. The pack's own configs win when they overlap.
+s: Everything in this game wants you dead. This is the mod.
+k: Stay careful, {me}. I will keep an eye out.
+=pack_polymorph
+? why do crafting recipes change
+? what is polymorph
+? why can i choose between recipes
+? what is the recipe selector
+? why does the crafting grid offer me two results
+n: Polymorph lets you choose between several recipes for the same ingredients. A small selector appears in the crafting screen.
+n: Where two recipes use the same items, you can pick which one you want.
+s: Pick one. Both are valid.
+k: Choose what you need, {me}.
+=pack_mob_health
+? how much health do mobs have
+? are mobs stronger in this pack
+? why do mobs take so long to kill
+? are monsters buffed
+? do mobs have more health
+n: Mobs scale with level through Auto Leveling, and some are tweaked by the pack. Bosses are tuned by tier.
+n: They get tougher with distance, depth and tier. Check the level number.
+s: Yes, they are buffed. You have noticed. Good.
+k: I will tell you when something looks dangerous, {me}.
+=pack_trophy_script_pot
+? what does the boss kill announcement do
+? why does chat announce boss kills
+? does chat say when someone kills a boss
+? who gets credit for boss kills
+? how do boss rewards get handed out
+n: A script rewards each qualifying player for a boss kill. The tier decides the rewards. Server-wide kills count for the lock.
+n: Everyone who qualifies gets the reward and a trophy. Chat may tell the server.
+s: Teamwork, or leaching. Either way, credit.
+k: Everyone who helped is thanked, {me}.
+=pack_nether_armor
+? did the nether armor change
+? what is nether armor script
+? are there nether armor buffs
+? why does nether armor have different stats
+? is the nether armor different in this pack
+n: A pack script changed how some Nether armor behaves. Tooltips show the real numbers.
+n: There is a script for it. Check your armor's tooltip for the final stats.
+s: Another script. The pack loves them.
+k: Stay warm, {me}.
+=pack_no_netherite_drops
+? why dont mobs drop netherite
+? where does netherite come from now
+? can i get netherite from piglins
+? no netherite drops why
+? where can i get netherite now
+n: A script stops netherite drops in some places. Look in JEI for how to make it.
+n: The pack blocks certain netherite sources. Smelt and craft instead.
+s: No free netherite. Truly tragic.
+k: There are other paths, {me}.
+=pack_torch_bow
+? what is the torch bow
+? how do i place torches with a bow
+? what does the torch bow do
+? can i shoot torches
+? is there a bow that shoots torches
+n: A torch bow lets you shoot torches to light distant places. The Apotheosis setting also lets a torch be placed from an item.
+n: Fire torches at walls and ceilings. It can be handy in a cave.
+s: Yes, a bow for torches. Do not wave it around.
+k: I would not mind a little help, {me}.

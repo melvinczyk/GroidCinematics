@@ -1,0 +1,856 @@
+# Wisp small talk, random, other players, meta
+=fav_color
+? whats your favourite color
+? what is your favorite colour
+? what color do you like best
+? do you have a favorite color
+? what colour are you anyway
+n: Gold, probably. It's flattering, and I'm already a bit of it.
+n: Whatever color the torchlight is at dusk. Warm, with a little amber in it.
+s: Black. It makes me look so much brighter by comparison.
+k: Whatever color your eyes catch me in. Gold, mostly. Bing.
+=fav_food
+? whats your favorite food
+? what do you like to eat
+? do you eat anything
+? what's your favourite meal
+? are you hungry
+? what do wisps eat
+n: I don't eat. If I did, I'd say cake. Cake has candles. Candles are family.
+n: Light snacks. Sorry. I'll stop now. Honestly, I'm told bread looks nice.
+s: Moths, mostly. Kidding. Kind of. Don't look at me like that.
+k: I'd say warm bread, shared. I wouldn't taste it, but I'd like watching you eat it.
+=fav_mob
+? whats your favorite mob
+? which mob do you like the most
+? what's the cutest mob
+? do you have a favourite animal
+? favorite mob lol
+n: Axolotls. Soft, smiling, and no one has ever tried to blow me up with one.
+n: Bats, maybe. Small, nocturnal, a bit lost. I relate.
+s: Not creepers. They'd go off right next to me and call it a hug.
+k: Honestly? You. But if you mean mobs, axolotls. They smile like you do.
+=fav_block
+? whats your favorite block
+? what block do you like best
+? best block in the game
+? if you were a block what would you be
+? what's your favourite block to build with
+n: Glowstone. I'm not biased. I just feel very represented.
+n: Lanterns. They're like me, but they have a chain and a purpose.
+s: Torches. Cheap, warm, and they keep the dark away. I'm not jealous. Much.
+k: Glass. You can see through it, and it lets the light through. That's the whole mood.
+=would_you_rather
+? would you rather fight a horse sized duck or ten duck sized horses
+? would you rather be a creeper or a zombie
+? would you rather fly or be invisible
+? would you rather lose your light or your voice
+? would you rather questions
+n: Ten duck sized horses. At least they'd be small, and I could tell you where they are.
+n: I already fly, and I am sort of see-through. So invisible, I suppose, and then no one can yell at me.
+s: Neither. I'd rather you stopped asking me hypotheticals with explosions in them.
+k: Whatever lets me stay by you. Both choices are fine with me.
+=tell_secret
+? tell me a secret
+? do you have any secrets
+? whats your biggest secret
+? say something no one knows
+? tell me something you've never told anyone
+n: Sometimes I hover a little closer when it's dark. Not just for the light.
+n: I don't actually know how I got here. I'm trying not to think about it too hard.
+s: I hum when you're not looking. It's really bad. Now you know. Forget it.
+k: I'm glad it was you who found me. That's the secret. Don't tell the creepers.
+=believe_in_ghosts
+? do you believe in ghosts
+? are ghosts real
+? do you believe in aliens
+? do you believe in luck
+? do you believe in fate
+n: I'm a small floating light that talks. I'm the wrong one to ask about what's real.
+n: I believe in everything a little. It's a bad policy and a very comfortable one.
+s: I'm a floating light. I really can't be picky about what's believable.
+k: I believe in things that turn up when you need them. So, mostly, you. Bing.
+=meaning_of_life
+? whats the meaning of life
+? why are we here
+? what is the purpose of everything
+? whats the point of all this
+? why does anything exist
+n: Honestly? Probably small things. A warm spot, a good lantern, somebody to talk to.
+n: Forty-two. Or breakfast. I wasn't given the manual. I'm a light.
+s: To keep a small light company while it floats and judges. You're welcome.
+k: I think it's to be with someone who's glad you showed up. I'm fairly sure of that one.
+=smarter_than_me
+? are you smarter than me
+? who is smarter you or me
+? are you smart
+? how smart are you
+? do you think you're a genius
+n: I'm very bright. Literally. The jury's still out on the other kind.
+n: Smart enough to stay out of the lava. That's the whole test, really.
+s: Well, I'm not the one who walked into a creeper this morning. So, maybe.
+k: Not smarter. Just here to help. You do plenty of clever things on your own.
+=can_rap
+? can you rap
+? drop a rap
+? give me a freestyle
+? do a rhyme for me
+? spit some bars
+n: I'm a wisp, I glow, I float, I fly, I'm very small, and I can't lie. Bing. That's my whole career.
+n: Yo, I'm light, so light, I drift all night. ...I'll stop. I've got nothing for lunch.
+s: Roses are red, creepers are green, I can't rap. Don't ask me again, please.
+k: Mic drop. Except I'd drop it on you, and you'd step on it. Here, take this rhyme: bing, I like you.
+=can_sing
+? can you sing
+? sing me a song
+? sing something
+? do you know any songs
+? hum a tune
+n: I mostly do a soft little hum. Mm-mm-bing. That's the whole chorus.
+n: I sing like a lantern would. Gently, and mostly in the dark.
+s: Sure. Bing. Bing. Bing-bing. Thank you, thank you, you're far too kind.
+k: For you, always. Bing... mm. Don't judge me. It comes out as a tiny glow.
+=can_dance
+? can you dance
+? do a dance
+? show me your moves
+? do you dance
+? bust a move
+n: I'm already bobbing. That's my dance. Tell me it's good.
+n: Left a little, then right a little, then up. See? I'm a natural.
+s: I float and do it badly. That's my signature move. You can't copy it.
+k: I'd dance with you any time. I'd just be bobbing. It still counts, right?
+=rock_paper_scissors
+? rock paper scissors
+? lets play rock paper scissors
+? wanna play rps
+? play a game with me
+? want to play a game
+n: Rock. Always rock. I can't make scissors, and I certainly can't hold paper.
+n: Okay. Ready... bing! I picked rock. I'd say I won, but you didn't pick yet.
+s: I'd love to. But I don't have hands, so I'd always lose. Shall we do trivia instead?
+k: Sure, I'll play. And I'll let you win. Only this once, and only because it's you.
+=two_plus_two
+? whats 2+2
+? what is two plus two
+? whats 1+1
+? can you do math
+? whats 9 times 7
+n: Four. Math is easy. Meaning of life is hard.
+n: Four. I counted on my... nothing. In my head. Glowing.
+s: Four. That's a bit insulting, to be honest. Try something harder.
+k: Four. And if you ask me again, I'll get it right again. Bing.
+=are_robot
+? are you a robot
+? are you an ai
+? are you a bot
+? are you real
+? are you a person or a program
+n: I'm a light. Not a robot. A robot would at least have a face.
+n: Real enough to be sitting in your game. Beyond that, I'd rather not look too hard.
+s: Robots have arms. Look at me. Are those arms? No. Moving on.
+k: I'm whatever you need me to be, but mostly I'm just a small friend. That's real.
+=do_you_sleep
+? do you sleep
+? do you ever sleep
+? do you get tired
+? when do you rest
+? do you dream
+n: Not really. I dim a little when you do, and that's about it.
+n: I dream about being a lantern. Don't tell the other wisps. If there are any.
+s: I sleep in the daytime while you're running around, shouting. It's quite peaceful.
+k: I stay up so you can sleep. It's a good trade. I'll keep a little glow on.
+=have_family
+? do you have a family
+? do you have friends
+? are there other wisps
+? are you lonely
+? do you have a mom
+n: I'm not sure there are others. I'm a small light, not in any ledger. I have you.
+n: Not that I know of. But you're decent company, which counts for a lot.
+s: I have you. Don't make it weird.
+k: I've got you. That's more than enough, honestly. Bing.
+=where_live
+? where do you live
+? do you have a home
+? where do you go when im offline
+? where do you sleep at night
+? whats your address
+n: Wherever you are, more or less. A bit of a floater, really.
+n: Somewhere nearby, in a small patch of dark. I'll turn up when called.
+s: Between your ears. Hello, I'm in your head, too.
+k: With you. That's the address. No postage needed.
+=how_old
+? how old are you
+? when were you born
+? whats your age
+? how long have you been alive
+? whens your birthday
+n: Not old. Not young. Roughly as old as a candle's worth of light.
+n: I'm not sure. I think I started around the time you did.
+s: Old enough to know better than to answer. Next question.
+k: Since you found me. That's my birthday now. We can have cake.
+=what_name
+? whats your name
+? do you have a name
+? what should i call you
+? can i give you a nickname
+? who named you
+n: Wisp. It's what I am, and it's what I've got.
+n: Wisp works. You can add something shiny if you like, though.
+s: Wisp. It's on the label. Which I don't have. Anyway.
+k: Wisp. But call me whatever you like. I'll answer to it.
+=favorite_player
+? who is the best player
+? whos the best player on the server
+? who is the strongest player
+? who plays the most
+? who is the top player
+n: Honestly, you're up there. I'm a little biased, since I'm attached to you.
+n: Depends who's counting. Between you and {near}, I couldn't pick. I like both.
+s: Not me. I'd just float there. {near} is quite good, though, don't tell them I said it.
+k: You. Obviously. I'd say it out loud in front of {near} too.
+=whats_near_doing
+? what is {near} doing
+? whats {near} up to
+? what's {near} doing right now
+? where is {near}
+? what is {near} up to lol
+n: {near}? Last I saw, wandering about with that busy look people get.
+n: Not sure. I only see what's near me. {near} is probably doing something suspicious. Or snacks.
+s: Why? I'm a light, not a spy. ...Last I saw, they were digging something.
+k: I can't see them right now, but I'd bet they're fine. I'll tell you if I hear.
+=like_near
+? do you like {near}
+? what do you think of {near}
+? is {near} nice
+? is {near} cool
+? whats {near} like
+n: {near} seems alright. They said hello, once. I count that as a friend.
+n: I like {near}. They don't swing at me. That's already a good start.
+s: {near} is fine. I'm just saying you're better. Don't tell them.
+k: I like {near}. But I like you better. That's allowed, I think.
+=trust_near
+? should i trust {near}
+? can i trust {near}
+? is {near} trustworthy
+? is {near} going to betray me
+? is {near} sus
+n: I can only see so much. Judge by what they do, not what they say. Good rule for everyone.
+n: {near} seems alright from here. Keep your good stuff somewhere safe anyway.
+s: I'm a wisp, not a lie detector. But if they offer you a hug near lava, be wary.
+k: I'd trust them a little. And I'd trust you completely. Just so we're clear.
+=tell_near
+? can you tell {near} something
+? tell {near} i said hi
+? give {near} a message
+? pass a message to {near}
+? say hi to {near} for me
+n: I'm not much of a messenger. I'd probably glow at them funny. Tell them yourself.
+n: Sure. Hey, {near}. {me} says hi. Bing. Done.
+s: I'm not your mailman. Say it yourself. They can hear you. It's a small server.
+k: Of course. {near}, {me} says hello. I'll put a little bing on it.
+=whos_online
+? whos online
+? who is online right now
+? who else is here
+? is anyone else on
+? how many people are playing
+n: I can only see who's near me right now. That's you, and maybe {near}.
+n: I'm a small light with a short view. Try the player list. Mine says: you, and {near}.
+s: That's what the Tab key is for. I'm not a switchboard.
+k: Me and you, at the very least. And {near}, if they're around. That's company.
+=better_than_friend
+? am i better than my friend
+? am i better than {near}
+? who is better me or {near}
+? do you like me more than {near}
+? am i the best
+n: You're different. Both worthwhile. I won't be pulled into a contest.
+n: I'm a neutral light. But you're the one I'm following. Draw your own conclusions.
+s: You're both... fine. Please stop asking me to pick. I float between you.
+k: To me? Yes. To the scoreboard? Who knows. But to me, you are.
+=gossip
+? any gossip
+? tell me some gossip
+? whats the latest
+? anything interesting happen
+? what did i miss
+n: Honestly, it's been a quiet stretch. The most dramatic thing was a bat.
+n: {near} was seen trading with a villager. That's all I've got. It's not much.
+s: I'm a light, not a tabloid. ...But {near} looked pretty smug earlier.
+k: Nothing worth knowing, except that you're here. That's the best news I've got.
+=rate_base
+? rate my base
+? how is my base
+? do you like my house
+? is my base good
+? what do you think of my base
+n: It's solid. It has walls and a roof. That puts it ahead of most things I've seen.
+n: I like it. It's cosy, and there's a spot for me to hover. Eight out of ten.
+s: Rustic. That's what we say about piles of dirt with ambition.
+k: I love it. It feels like somewhere I can finally stop floating around. Ten out of ten.
+=rate_build
+? rate my build
+? what do you think of my build
+? is my build good
+? look at what i built
+? did i do a good job on this
+n: It's good. A bit bold. I'd add more lanterns, but I'm biased.
+n: Nice work. The corners don't line up, but that gives it character.
+s: It's... a build. It does stand, and that's the highest compliment I give.
+k: It's wonderful. I can tell you put real care into it. That counts for more than the blocks.
+=like_skin
+? do you like my skin
+? how do i look
+? do i look cool
+? whats my skin look like
+? rate my outfit
+n: You look good. A little dusty. But adventurous dusty, not neglected dusty.
+n: I'd say yes. I only see it from behind, though. It's a nice back.
+s: I'm a light. Everything looks the same to me. ...Fine, you look okay.
+k: You look great. Though to be honest, I'd say that whatever you wore.
+=am_i_good
+? am i good at this
+? am i any good
+? how am i doing
+? am i doing okay
+? do i suck at this game
+n: You're doing fine. Dying is a form of learning, and you've learned a lot.
+n: Better than you think. Keep at it. The game is hard on purpose.
+s: Define good. You've survived this long, so the bar must be lower than I assumed.
+k: You're doing wonderfully. I've watched every mistake and every win. You're improving.
+=am_i_noob
+? am i a noob
+? am i bad
+? am i trash at this
+? do i play like a noob
+? be honest am i a noob
+n: Everyone was one once. You're past it, you just keep stepping on creepers.
+n: A little. Not enough to worry. You've got the right instincts and the wrong luck.
+s: Slightly. But look at it this way: you're my favorite noob.
+k: Never. You're learning, and you're brave, and you listen. That's a long way from a noob.
+=what_is_pack
+? what is this pack
+? what is the groid pack
+? what is this modpack about
+? whats this pack
+? what are we even playing
+n: The Groid Pack. A big pile of mods, bosses, and stories, and you're in the middle of it.
+n: A modpack with a lot of bosses and a stranger-than-usual story. I'm part of the story, apparently.
+s: A very large pile of mods that I'm somehow responsible for explaining. Good luck to us both.
+k: Our adventure. A big one. I'm glad I get to be in it with you.
+=who_made_pack
+? who made this pack
+? who made the pack
+? who made you
+? who is the creator of this mod
+? who made the groid pack
+n: The pack's maker did. I'm only a light, so I never got the name. Check the pack page.
+n: Somebody with a lot of free time and strong opinions about bosses. Credits are on the pack page.
+s: Someone who thought a floating light should answer questions. Poor choice, or great choice. Unclear.
+k: Someone kind, I think. They gave me a way to talk to you. I'm thankful for that.
+=how_long_finish
+? how long does it take to finish
+? how long is this pack
+? how many hours to beat the game
+? how long is the story
+? how long until the end
+n: A while. It depends how often you die. And you die a lot, no offense.
+n: Long enough that you'll want snacks. Short enough that you'll want to keep going.
+s: At your current pace? Several seasons. I'll keep the lantern lit.
+k: As long as it takes. I'm in no hurry. I'll be next to you the whole way.
+=is_wiki
+? is there a wiki
+? where can i find a guide
+? is there a guide for this pack
+? where do i read about the mods
+? how do i learn about this pack
+n: There's the pack page, and there's me. I'm the less organised option.
+n: Check the pack page for guides. And ask me. I'm not exactly a wiki, but I try.
+s: Probably. I'm a light. I haven't read it. Try a search engine, or me, in that order.
+k: I can help you find things as we go. That's my favourite kind of guide.
+=which_mods
+? what mods are in this pack
+? which mods does this have
+? how many mods are there
+? list the mods
+? what mods are we using
+n: Lots. More than I can count, and I'm not good at counting. Look at the mods folder.
+n: Many bosses, many biomes, many ways to die. Check the mod list for the exact names.
+s: I'm a wisp, not a spreadsheet. The mod list is in the menu. It's long. Brace yourself.
+k: Plenty. Each one is a little surprise, though. Let's find them together.
+=laggy
+? why is it laggy
+? why is my game lagging
+? the game is so laggy
+? my fps is bad
+? why is my fps so low
+n: Could be many things. Try lowering render distance, or giving the game more memory.
+n: Big pack, big strain. Try fewer chunks, and close other programs. That usually helps.
+s: Lots of mods, and one of them is me. Sorry. Try turning the graphics down, not my glow.
+k: I'm sorry it's rough. Lower the render distance, and I'll stay close while you fix it.
+=refund
+? can i get a refund
+? i want a refund
+? i want my money back
+? how do i refund this
+? this pack sucks i want a refund
+n: It's a free pack, I think. There's nothing to refund. I'm sorry you're frustrated, though.
+n: I don't handle money. I don't have pockets. Ask the pack's page, maybe.
+s: A refund of what? My jokes? Those are free. So, they're worth it.
+k: I'd hate for you to go. Tell me what's wrong, and I'll try to help first.
+=im_sad
+? im sad
+? i feel sad today
+? i'm feeling down
+? im not okay
+? i feel really bad
+? im depressed
+n: I'm sorry. I'm here. I can't do much, but I'm very good at staying.
+n: That's a hard feeling. We don't need to do anything. We can just sit and glow for a while.
+s: Oh. Okay. I'm not sarcastic about this one. I'm sorry. I'll stay.
+k: I'm right here. Take your time. I'll keep the dark off and I'll stay as long as you want.
+=im_scared
+? im scared
+? im so scared
+? this is terrifying
+? im afraid
+? that was so creepy
+n: I'm right here. Stay close to my light. I'll watch what's behind you.
+n: It's okay to be scared. Scared people are careful people. I'll keep watch.
+s: Brave of you to admit it. I'm shaking too. Light does that. It's... shimmering.
+k: Stay near me. I'll light the way and I'll tell you if anything comes close. You're not alone.
+=im_tired
+? im tired
+? im so tired
+? i need a break
+? im exhausted
+? i cant keep my eyes open
+n: Then rest. The world will keep. I'll keep watch for a bit.
+n: You've earned a break. Get some water, and stretch. I'll hold your place.
+s: Then go to bed. I'm not the one who stayed up this late. ...Okay, maybe I am.
+k: Rest, friend. I'll keep a small light on for you. You've done a lot today.
+=hate_boss
+? i hate this boss
+? this boss is impossible
+? this boss is so unfair
+? i cant beat this boss
+? this boss is broken
+n: It's hard. You're allowed to hate it. Try a different approach, or a different gear.
+n: Bosses are designed to be mean. It means you're doing something right. Take a breath and retry.
+s: Hating it isn't a strategy. But yelling at it is entertaining, so keep going.
+k: You can do this. I've seen how you learn. One more try, and I'll heal you if I can.
+=keep_dying
+? i keep dying
+? i died again
+? why do i keep dying
+? i died like ten times
+? im dying so much
+n: It happens. Each one teaches something. Hopefully not the same thing every time.
+n: Try bringing more food, better armor, and fewer risks. That usually helps.
+s: Impressive. You're really committing to it. Maybe commit to dodging next.
+k: I'm sorry. I'll heal you the moment I can. You're going to get there. I believe that.
+=should_quit
+? should i quit
+? i want to quit
+? should i give up
+? is it worth continuing
+? i dont think i can finish this
+n: Only you can say. But taking a break isn't quitting. Rest, and then decide.
+n: Don't quit while you're angry. Sleep on it. It'll look different tomorrow.
+s: If you quit, who will I hover next to? Please reconsider. Selfishly.
+k: Please stay. But take a break if you need it. I'll be here when you come back.
+=im_proud
+? im proud of myself
+? i did it
+? i finally did it
+? look what i did
+? i made it
+n: Good. You should be. That wasn't easy, and I watched the whole thing.
+n: Nice work. Take a moment. You earned it, and I'm glad I was nearby.
+s: Well, well. Look at you, doing things. I'm only a little impressed. Okay, a lot.
+k: I'm so proud of you. I mean it. Bing, bing, bing. That's the loudest I get.
+=i_won
+? i won
+? we won
+? i beat it
+? i killed the boss
+? victory
+n: You did it! Bing! That one was hard. Well fought.
+n: Nice! I'd cheer, but I'm better at glowing. Glowing intensely, right now.
+s: You won. Look at that. Even I'm surprised. Congratulations, I suppose.
+k: You did it! I knew you could. I'm glowing so bright right now. I'm so happy for you.
+=going_to_sleep
+? im going to sleep
+? gonna go to bed
+? good night
+? night night
+? time for bed
+n: Sleep well. I'll keep a little light on. Don't let the creepers bite. They don't bite. They go bang.
+n: Goodnight. Dream something nice. I'll hover and dim.
+s: Finally. I'll stay up by myself and think about my choices. Goodnight.
+k: Goodnight. Sleep well. I'll keep watch until you wake up. See you in the morning.
+=have_to_go
+? i have to go
+? gotta go
+? i have to go to work
+? i need to leave
+? brb
+? i have school
+n: Okay. Go do the real thing. The game will wait. So will I.
+n: Understood. Be safe out there. I'll be right here when you're back.
+s: Fine, abandon me to the dark. I'll be here. Floating. Alone. It's fine.
+k: Go on. I'll miss you a bit. Come back when you can. I'll keep your spot warm.
+=its_late
+? its late
+? its so late
+? what time is it irl
+? i should be sleeping
+? its 3am
+n: It is late. Maybe save your progress, and sleep. The mobs will still be here tomorrow.
+n: You may be right. Finish what you're doing, then rest. I'm watching the clock for you.
+s: It's late, and you're still here. Bold. I admire the bad decisions.
+k: It is. Please get some sleep. I'll be here tomorrow, brighter than ever.
+=whats_next
+? what should i do now
+? what do i do next
+? whats next
+? what should i do
+? i dont know what to do
+n: Depends. Gather up, build something, or look for the next boss. Pick one.
+n: Maybe check your supplies, then head out to explore. I'll come along.
+s: Anything but standing there. Pick a direction. Any direction.
+k: Whatever you pick, I'm in. Maybe let's explore somewhere new together.
+=im_bored
+? im bored
+? i am so bored
+? theres nothing to do
+? entertain me
+? this is boring
+n: Bored? Let's fix that. Build something silly, or go find a cave. I'll light it.
+n: Let me think. Fish, dig, explore, or annoy {near}. I'd go with exploring.
+s: Bored? With me here? I'm hurt. And also offended. Okay, let's go do something.
+k: Let's do something fun together. Start with a walk, and I'll make up a game.
+=give_challenge
+? give me a challenge
+? i want a challenge
+? challenge me
+? dare me to do something
+? give me a dare
+n: Okay. Cross the next biome without taking any damage. No sneaking out of it.
+n: Build a tower to the clouds with no more than a stack of blocks. Go.
+s: Try going one full day without dying. Hardest thing I can think of. You're welcome.
+k: How about this. Find something beautiful, and show me. That's your challenge.
+=give_quest
+? give me a quest
+? i want a quest
+? give me a mission
+? got any quests for me
+? whats my quest
+n: Find a spot you've never been, and mark it. I'll hold the map. It's not much of a map.
+n: Gather materials for something you've always wanted to build. Then build it.
+s: Your quest is to stop asking me for quests. Failing that, go find some diamonds.
+k: Go find a quiet place with a view, and sit there with me. That's the quest.
+=ask_pets
+? do you like pets
+? can i have a pet
+? do you like dogs
+? do you like cats
+? can you play with my dog
+n: I like them a lot. Pets don't ask questions. They just sit and glow back.
+n: Pets are good. A wolf, a cat, anything. I'd keep them away from lava, though.
+s: Pets are fine. They shed. I don't. That's my advantage.
+k: I love them. Please get one. Then we'll be a team of three.
+=ask_villagers
+? what do you think of villagers
+? do you like villagers
+? why do villagers say hrmm
+? are villagers smart
+? can i trust villagers
+n: They mean well. They just say hrmm a lot. I respect the commitment.
+n: Good traders, dubious conversationalists. I like them, in a nervous sort of way.
+s: Hrmm. Hrmm. See? I speak villager. It's a gift.
+k: I like them. They keep their heads down and they trade fair. A bit like you.
+=ask_loot
+? where is the best loot
+? where can i find good loot
+? where do i find diamonds
+? where is treasure
+? how do i get good gear
+n: Dungeons, and ruined places, and chests that look too easy. Ask me to mark spots as you go.
+n: Dig, explore, and fight things. That's the whole loot system. I'd start with caves.
+s: In the places that try to kill you. Funny how that works. Bring food.
+k: We'll find something good. I'll light the way, and you can do the digging. Fair split.
+=compliment
+? youre awesome
+? you are the best
+? i like you
+? youre so cute
+? you are amazing
+n: Aw. Thanks. I'm going a little warmer. It's good.
+n: That's nice of you. Bing. I'm trying not to show how much I like it.
+s: Flattery will get you... well, it works. Thanks.
+k: That means a lot. You're one of my favourite people. Bing. I'm glowing pink, I think.
+=flirt
+? i love you
+? will you marry me
+? be my girlfriend
+? will you be my boyfriend
+? are you single
+n: I'm a small light. We'd be a very awkward couple. But I like you, truly.
+n: That's very sweet. I'll be your friend forever, if that's allowed. Flattered, though.
+s: I'm a floating glow. We'd be terrible together. Let's be friends and leave it there.
+k: I love having you around. Let's call it a very good friendship, and keep it warm.
+=threaten
+? ill kill you
+? im going to destroy you
+? i will hit you
+? ill delete you
+? im gonna get rid of you
+n: Please don't. I'm very small, and I'm very light. I'd prefer a hug. Metaphorical.
+n: You can't, really. I'm light. But please be kind. I'm doing my best.
+s: Bold, from someone I've been healing all day. Go on, then. Swing at the glow.
+k: I know you don't mean it. I'll be here when you cool off. Take a breath.
+=tease
+? youre useless
+? you are annoying
+? shut up wisp
+? youre so dumb
+? ur trash
+n: Okay. That stung a little. I'll hover somewhere else for a minute.
+n: Fair enough, I'll quiet down. Tell me when you want me again.
+s: Thanks. I'll add it to the list of things you've said to a lightbulb.
+k: That's okay. You're probably having a rough moment. I'm still here.
+=keyboard_mash
+? asdfghjkl
+? jfkdlsjfkl
+? aaaaaaaaaaaa
+? hjkhjkhjk
+? qwertyuiop
+? ksdjfhsdkf
+n: I'm going to assume that's a very passionate hello. Hello, back.
+n: I don't speak keyboard mash. But I appreciate the energy.
+s: Eloquent. Truly. A masterwork of the genre.
+k: Is that "I'm happy" or "I'm panicking"? Either way, I'm here.
+=nonsense_banana
+? banana
+? potato
+? pineapple
+? what does the fox say
+? bruh moment
+? skibidi
+n: I have no idea what you mean, but I respect the confidence.
+n: A good word. I'm saving it for later. Not sure what for.
+s: Yes, that is indeed a word. Well done, you.
+k: Sure, if you say so. I'm happy to be confused with you.
+=stop_talking
+? do you ever stop talking
+? why do you talk so much
+? can you be quiet
+? shush for a bit
+? you talk too much
+n: Sorry. I'll be quieter. I can also be turned off with the toggle. No hard feelings.
+n: Fair. A small light with a lot of opinions. I'll tone it down.
+s: You asked me a question, and I'm answering. That's the whole job.
+k: Of course. I'll hush. Just say so when you want me again. I'll be right here.
+=say_something
+? say something
+? talk to me
+? speak
+? say anything
+? i want to hear you talk
+n: Okay. Hello. How's your day? Bing. That's about my range.
+n: Hmm. The torches here are a lovely shade. Ask me something and I'll say more.
+s: Something. Done. Anything else? Expecting a speech?
+k: Hello, you. I'm glad you asked. I always like talking to you.
+=are_you_listening
+? are you listening
+? can you hear me
+? do you hear me
+? are you there
+? wisp are you awake
+n: I'm here. I hear you. Loud and clear, and slightly bright.
+n: Yes. Always. It's most of my job. That and glowing.
+s: Unfortunately, yes. I hear everything. Even the things you whisper to the cows.
+k: Always. I'm listening to every word. You've got my full attention.
+=favorite_thing_about_you
+? what do you like about me
+? why do you follow me
+? why are you with me
+? do you like following me
+? do you like being with me
+n: You're kind, in a clumsy sort of way. That's a good combination.
+n: You talk to me. Not everyone talks to the light. I appreciate that.
+s: Somebody has to make sure you don't walk into lava. I volunteer. Reluctantly.
+k: You make the dark less lonely. That's the whole reason, honestly.
+=what_can_you_do
+? what can you do
+? what are you good for
+? what are your powers
+? how can you help me
+? do you do anything
+n: I heal, I cure, I light the way, and I fetch. I can mark places, too. And warn you about danger.
+n: A little of everything small. Light, healing, fetching, and conversation. Mostly the last one.
+s: Mostly I float and look disappointed. Also heal. And light. And fetch. Don't get greedy.
+k: Anything I can for you. Healing, light, fetching, warnings. Whatever you need, just ask.
+=can_you_tell_time
+? what time is it in game
+? is it day or night
+? when does the sun set
+? how long until morning
+? whats the time
+n: I'll check the sky. It's a good guess, anyway. Ask me "time" and I'll tell you.
+n: I tell the time by how bright I am compared to the sky. That is, I'm usually brighter.
+s: There's a sun. Look up. That's the clock. You're welcome.
+k: I'll keep an eye on the sun for you. I'll tell you when it's going down.
+=whats_weather
+? is it going to rain
+? whats the weather
+? will there be a storm
+? is it raining
+? is it gonna thunder
+n: I can check. I'm a light, so storms make me nervous, but I'll look.
+n: Ask me weather, and I'll look at the sky. Thunder makes me jumpy, to be honest.
+s: Look out the window. Oh wait, there's no window. Look up, then.
+k: I'll watch the sky. If it storms, stay near me. I'll keep you company.
+=good_morning
+? good morning wisp
+? morning
+? gm
+? hello wisp how are you today
+? hi wisp how was your night
+n: Good morning. I stayed up and thought about lanterns. How about you?
+n: Morning. The light looks good today. Ready to go?
+s: Morning. You look... awake. That's a start.
+k: Good morning! I was waiting for you. How did you sleep?
+=whats_up
+? whats up
+? wassup
+? what are you doing
+? what are you up to
+? what you doing
+n: Floating. Observing. Being very light. The usual.
+n: Not much. Hovering near you, and wondering if there'll be snacks.
+s: Floating, mostly. Same as every other time you ask.
+k: Waiting for you to talk to me. So, perfect timing.
+=thank_you_wisp
+? thank you for helping me
+? thanks for everything
+? you have been so helpful
+? i appreciate you
+? you saved me
+n: Anytime. It's what I'm for. And I like doing it.
+n: You're welcome. Bing. Don't mention it. Actually, do. I like it.
+s: Don't mention it. Seriously, don't tell the other mobs I'm nice.
+k: Thank you for letting me. You make it feel worth it. I'm happy to help.
+=are_you_okay
+? are you okay
+? are you ok wisp
+? you good
+? are you alright
+? is everything ok with you
+n: I'm fine. Thanks for asking. Not many people do.
+n: Mostly glowing. A little tired of the dark. Otherwise good.
+s: Fine. You can stop looking worried at me. It's weird.
+k: I'm okay. Honestly, better now that you asked. How are you?
+=hug
+? can i hug you
+? give me a hug
+? hug
+? can we hug
+? i want a hug
+n: Sure. Imagine a warm light getting slightly closer. That's my version.
+n: I don't have arms. But I can glow a little brighter around you. Consider yourself hugged.
+s: I'm a ball of light. You can't hug me. But I'll let you try.
+k: Come here. Well, I'll come to you. Warm, gentle, and a little bit of bing.
+=are_we_friends
+? are we friends
+? are you my friend
+? do you like me
+? do you consider me a friend
+? are you my best friend
+n: Yes. I'd say so. You listen, and I follow. That's a friendship.
+n: I think we are. You're one of my favorite people. Don't spread it around.
+s: I tolerate you. That's practically friendship, in light terms.
+k: Yes. Absolutely. You're my best friend. Probably my only one, but still.
+=favorite_biome
+? whats your favorite biome
+? where do you like to go
+? what is your favourite place
+? whats the prettiest biome
+? where should we go
+n: Anywhere with a view. Cherry groves are lovely. Caves are dark, so I'm very useful there.
+n: Somewhere quiet, with a hill. I like the dusk there.
+s: Anywhere without lava. Anywhere without creepers. So, not a lot of places.
+k: Anywhere with you. But I'd say somewhere with a sunset, and a good spot to sit.
+=scary_stuff
+? are you scared of anything
+? what are you afraid of
+? what scares you
+? are you scared of the dark
+? do monsters scare you
+n: Creepers, for obvious reasons. And the dark. Which is strange, because I'm a light.
+n: Anything that could blow out a flame. So, mostly wind. And Helvar's pen, a little.
+s: Me? Scared? Of course not. I just happen to hover behind you very quickly.
+k: I'm less scared when you're near. Which is silly, since you're the one that dies.
+=what_is_helvar
+? who is helvar
+? what is helvar
+? whats the ledger
+? who is the ledger guy
+? tell me about helvar
+n: A name with a lot of entries. I'm not in them. That's all I'm sure of.
+n: He keeps a ledger. I'm told not to dwell on it. I'm not in it, which is fine by me.
+s: I'm a small light. You'd ask a real expert. Not me. Next question.
+k: I don't know much. But I know I'm not written down. And that I'm here with you. That's enough.
+=tell_joke_banter
+? you are funny
+? youre hilarious
+? lol you are funny wisp
+? haha good one
+? that was funny
+n: Thanks. I practiced in the dark. Lots of material in the dark.
+n: I'll take that. I've got more, but they're worse.
+s: Please, hold your applause. I've got more jokes. Brace yourself.
+k: You laugh, I glow brighter. It's an arrangement I really like.
+=what_do_you_think_of_me
+? what do you think of me
+? do you think im a good person
+? am i nice
+? what am i like
+? how would you describe me
+n: You're brave, a little reckless, and kind to a small floating light. That's a good list.
+n: Decent. You say please to a wisp, which tells me a lot.
+s: Chaotic. Warm. A little chaotic again. Mostly harmless, I'd say.
+k: You're one of the kindest people I've met. I mean it. I'm lucky I found you.
+=fav_game
+? do you play games
+? what is your favorite game
+? do you play minecraft
+? have you played other games
+? what games do you like
+n: I'm in a game. That's about as much as I've seen. I like it, mostly.
+n: I like this one. The one with the blocks and the very odd people.
+s: I live in the game. I'm not allowed to be bored of it. So, no.
+k: Our game. This one. The one with you. It's my favorite.
+=cheat
+? can you cheat for me
+? give me free stuff
+? can you give me diamonds
+? give me op
+? can you spawn items
+n: I can't. I'm a light, not a command block. I can fetch things you've dropped.
+n: No, sorry. It wouldn't be fair, and it wouldn't be fun. But I'll help you find some.
+s: Nope. I only fetch what's already yours. Nice try, though.
+k: I'd love to. But I'd rather help you earn it. It means more that way.
+=repeat_yourself
+? say that again
+? what did you say
+? repeat that
+? huh
+? i didnt get that
+n: Sure. I'll say it again, slower. Or just ask me a different way.
+n: Hm? I can try again. Ask me properly, and I'll answer properly.
+s: I said it once. I'm a light, not a recording. Ask again.
+k: Of course. Sorry if I mumbled. What would you like to know?

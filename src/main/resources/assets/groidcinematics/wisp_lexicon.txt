@@ -4701,3 +4701,5460 @@ G|GIFTS|mend|heal me wisp
 G|GIFTS|mend|heal me up
 G|GIFTS|lantern|light up the way
 G|GIFTS|lantern|light my way
+
+# regexes: the shapes of things people say (matched after slang is put right)
+R|HELLO|2.0|(what|whats|wat) (is )?(up|good|new|poppin|popping|crackin|cracking|happening|going on)
+R|HELLO|2.0|(sup|wassup|wazzup|waddup|whaddup|hows life|hows everything|hows it hanging)
+R|HELLO|2.0|(are )?you (there|here|awake|alive|around|listening|with me|still there|still here)
+R|HELLO|2.0|(can|do) you hear me
+R|HOWRU|2.2|(how|hows) (are|r|is) (you|ya|u|it going|everything|life|things)( doing| holding up| feeling)?
+R|HOWRU|2.2|(you|u) (ok|okay|good|alright|fine|well|ready|bored|tired|happy|sad|sleepy|hungry|lonely)
+R|HOWRU|2.2|(what|wat) (are )?(you|u) (doing|up to|thinking|thinking about|been up to|got going)
+R|HOWRU|2.0|(how|hows) (about|abt) you
+R|HOWRU|2.0|(did|do) you (miss|like|enjoy) (me|it|this|being here)
+R|WHO|2.2|(who|what) (are|r|is) (you|u)( really| even| exactly)?
+R|WHO|2.2|(what|wat) (is )?your (deal|story|purpose|job|point)
+R|WHO|2.0|(what|wat) (are )?you (even )?(for|supposed to be|doing here)
+R|COME|2.2|(come|get|float|fly|swing|swoop|drift|hover) (back |over |down |closer )?(here|to me|over here|near me|by me|with me|back)
+R|COME|2.2|^(where|wher) (are|r|did) (you|u)( go| went| at| now)?$
+R|COME|2.0|(i|we) need you( here| now| back)?
+R|STAY|2.2|(follow|stick with|stay with|keep up with|stay close to|stay near) me
+R|STAY|2.0|dont (go|float|wander|fly) (off|away|far)
+R|HELP|2.2|(i|we) (need|want) (some |a |your )?(help|hand|assistance)
+R|HELP|2.2|(can|could|would|will) you (help|assist|give me a hand|lend a hand)
+R|HELP|2.0|what can you (do|help with|offer)
+R|HELP|2.0|what do you do
+R|THREATS|2.2|(is|are) (it|there|things|we|i) (safe|clear|ok|okay|dangerous)( here| nearby| around| ahead)?
+R|THREATS|2.2|(anything|anyone|any|something|somebody) (dangerous|hostile|scary|nasty|bad|coming|lurking|nearby|near|around|close)
+R|THREATS|2.2|(watch|check|look|scan|keep an eye) (out|around|ahead|behind|my back|for (danger|enemies|mobs|monsters|threats))
+R|MOBCHECK|2.0|(do|can) you (see|spot|sense|notice|detect) (any|anything|something|a|an|the)
+R|WHEREAMI|2.2|(where|wher) (am|are|is) (i|we|this|here)( at| right now| now)?
+R|WHEREAMI|2.2|(which|what) (way|direction) (is|do i|should i|do we|should we) (go|head|take|walk)?
+R|WHEREAMI|2.0|^(which|what) way$
+R|WHEREAMI|2.2|(i|we) (am|are|got|have gotten|have got) (lost|stuck|turned around|confused)
+R|THANKS|2.2|(thanks|thank you|thx|ty|tysm|tyvm|cheers|appreciate it|much appreciated|nice one|good one|good job|great job|well done|nice work|good work|you rock|youre the best|youre awesome|youre great|youre amazing|love you)
+R|THANKS|2.0|(you|u) (are|r) (so |really |actually )?(useful|helpful|good|great|awesome|amazing|the best|cool|cute|sweet|nice|handy|a lifesaver|a legend)
+R|THANKS|2.0|(good|nice|great|best|cute|brave|smart|clever) (wisp|boy|girl|ghost|light|friend|helper|little guy|little light|spirit)
+R|INSULT|2.2|(you|u) (are|r) (so |really |actually )?(useless|stupid|dumb|annoying|trash|garbage|worthless|bad|terrible|awful|dumb as|an idiot|a joke|pathetic|broken)
+R|INSULT|2.2|(shut|shutup) (up|it|your mouth)
+R|SILENCE|2.2|(shut|be|keep) (up|quiet|silent|still)
+R|SILENCE|2.0|(stop|quit) (talking|chatting|speaking|yapping|rambling|babbling|whining|nagging)
+R|GO_AWAY|2.2|(go|get|buzz|fly|float|drift|piss) (away|off|lost|out|home|elsewhere)
+R|GO_AWAY|2.0|(leave|ditch|beat|scram|shoo|vanish|disappear)( me| now| please)?
+R|GO_AWAY|2.0|(i|we) (dont|do not) need you( now| right now| anymore| today)?
+R|GOODBYE|2.2|(bye|goodbye|farewell|cya|see you|see ya|later|laters|goodnight|night night|gn|good night|im (off|out|leaving|done|going to bed|going offline|logging off|heading out)|gtg|ttyl|brb|afk|talk to you later)
+R|JOKE|2.2|(tell|say|give|hit) me (a |another |one |some )?(joke|pun|funny|something funny|something fun|story|fun fact|fact)
+R|JOKE|2.0|(im|i am|so) (bored|boring)
+R|JOKE|2.0|(make|cheer) me (laugh|smile|up)
+R|JOKE|2.0|(entertain|amuse) me
+R|YES|2.0|(yes|yeah|yep|yup|yas|sure|sure thing|of course|absolutely|definitely|please do|go ahead|do it|go for it|why not|sounds good|lets do it|lets go)
+R|NO|2.0|(no|nope|nah|not now|no thanks|no thank you|not really|never mind|nevermind|forget it|skip it|dont bother|dont worry about it)
+R|LAUGH|2.0|(lol|lmao|lmfao|rofl|haha|hahaha|hehe|heh|xd|kek|pfft)
+R|WHATISTHAT|2.2|(what|wat) (is|are|was|were) (that|this|these|those|it|they)( thing| noise| sound| over there| up there| down there)?
+R|WHATISTHAT|2.0|(what|wat) (the heck|the hell)? ?(is|was) (that|this)
+R|HELLO|1.5|(im|i am) (back|here|on|online|ready)
+R|ALERT|2.4|(im|i am|we are|were) (dying|about to die|going to die|gonna die|low|almost dead|nearly dead|in trouble|being attacked|getting (killed|destroyed|hit))
+R|ALERT|2.4|(help|save) (me|us)( now| please| quick| fast)?
+R|ALERT|2.2|(i|we) (almost|nearly|barely) (died|die|lost)
+R|HEAT|2.2|(how|what) (is|are|do) (it|things|we|i) (look|looking|looks)( like)?
+R|ACK|1.5|(ok|okay|alright|aight|fine|cool|nice|neat|sweet|got it|understood|i see|oh i see|makes sense|true|right|fair enough|good to know|noted|thats cool|thats nice|thats good|thats great)
+R|CHAT|1.6|(what|wat|how) (do|did|would|are|r) you (think|feel|like|know|remember|want|see)( about| of)?
+R|CHAT|1.6|(do|did) you (like|love|hate|know|remember|have|see|want|think|feel|ever)
+R|CHAT|1.6|(are|r) you (a |an |the |real|alive|human|ai|bot|ghost|spirit|friend|sentient|happy|scared|afraid|lonely)
+R|CHAT|1.6|(why|how|where|when) (are|r|did|do|were) you
+
+# players
+C|PLAYERS|2.4|who is online
+C|PLAYERS|2.4|whos online
+C|PLAYERS|2.4|who else is here
+C|PLAYERS|2.4|who else is online
+C|PLAYERS|2.4|who is around
+C|PLAYERS|2.4|whos around
+C|PLAYERS|2.4|who is near me
+C|PLAYERS|2.4|whos near me
+C|PLAYERS|2.4|who is nearby
+C|PLAYERS|2.4|any players near me
+C|PLAYERS|2.4|any players nearby
+C|PLAYERS|2.4|any players online
+C|PLAYERS|2.4|is anyone near me
+C|PLAYERS|2.4|is anyone online
+C|PLAYERS|2.4|is anybody online
+C|PLAYERS|2.4|is anyone around
+C|PLAYERS|2.4|are there other players
+C|PLAYERS|2.4|are there any players
+C|PLAYERS|2.4|who is playing
+C|PLAYERS|2.4|list players
+C|PLAYERS|2.4|player list
+C|PLAYERS|2.4|where are the other players
+C|PLAYERS|2.4|where is everyone
+C|PLAYERS|2.4|where is everybody
+C|PLAYERS|2.4|where are my friends
+C|PLAYERS|2.4|how many players are online
+C|PLAYERS|2.4|whos here
+C|PLAYERS|2.4|who is here
+
+# inventory: put my stuff away (STASH) and take it back (UNDO)
+C|STASH|2.7|put my stuff away
+C|STASH|2.7|put away my stuff
+C|STASH|2.7|put my things away
+C|STASH|2.7|put my loot away
+C|STASH|2.7|put my items away
+C|STASH|2.7|put it all away
+C|STASH|2.7|put everything away
+C|STASH|2.7|put this away
+C|STASH|2.7|put this in the chest
+C|STASH|2.7|put these in the chest
+C|STASH|2.7|put my stuff in the chest
+C|STASH|2.7|store my stuff
+C|STASH|2.7|store my items
+C|STASH|2.7|store my loot
+C|STASH|2.7|store my things
+C|STASH|2.7|stash my stuff
+C|STASH|2.7|stash my loot
+C|STASH|2.7|stash my items
+C|STASH|2.7|stash this
+C|STASH|2.7|stash it
+C|STASH|2.7|stash
+C|STASH|2.7|sort my loot
+C|STASH|2.7|sort my stuff
+C|STASH|2.7|sort my inventory
+C|STASH|2.7|sort my items
+C|STASH|2.7|sort my pack
+C|STASH|2.7|deposit my stuff
+C|STASH|2.7|deposit my loot
+C|STASH|2.7|deposit my items
+C|STASH|2.7|deposit everything
+C|STASH|2.7|unload my stuff
+C|STASH|2.7|unload my inventory
+C|STASH|2.7|unload my pack
+C|STASH|2.7|tidy my inventory
+C|STASH|2.7|tidy up my inventory
+C|STASH|2.7|tidy my pack
+C|STASH|2.7|clean my inventory
+C|STASH|2.7|clean up my inventory
+C|STASH|2.7|clean out my inventory
+C|STASH|2.7|empty my inventory
+C|STASH|2.7|empty my pack
+C|STASH|2.7|free up some space
+C|STASH|2.7|free up space
+C|STASH|2.7|make some space
+C|STASH|2.7|make some room
+C|STASH|2.7|make room in my pack
+C|STASH|2.7|quick stack
+C|STASH|2.7|quickstack
+C|STASH|2.7|top up my chests
+C|STASH|2.7|restock my chests
+C|STASH|2.7|my pack is full
+C|STASH|2.7|my inventory is full
+C|STASH|2.7|im full
+C|UNDO|2.7|undo
+C|UNDO|2.7|undo that
+C|UNDO|2.7|undo it
+C|UNDO|2.7|undo the stash
+C|UNDO|2.7|undo the sort
+C|UNDO|2.7|undo what you did
+C|UNDO|2.7|take it back
+C|UNDO|2.7|take that back
+C|UNDO|2.7|take them back out
+C|UNDO|2.7|take it back out
+C|UNDO|2.7|put it back
+C|UNDO|2.7|put it all back
+C|UNDO|2.7|put my stuff back
+C|UNDO|2.7|give it back
+C|UNDO|2.7|give me it back
+C|UNDO|2.7|give my stuff back
+C|UNDO|2.7|give me my stuff back
+C|UNDO|2.7|revert that
+C|UNDO|2.7|revert it
+C|UNDO|2.7|i want it back
+C|UNDO|2.7|i want my stuff back
+C|UNDO|2.7|get it back out
+C|UNDO|2.7|reverse that
+C|UNDO|2.7|oops put it back
+
+# toggles: stop / start the things it does on its own (PAUSE with the habit named, RESUME to undo)
+C|PAUSE|2.9|stop highlighting
+C|PAUSE|2.9|quit highlighting
+C|PAUSE|2.9|disable highlighting
+C|PAUSE|2.9|turn off highlighting
+C|PAUSE|2.9|dont highlighting
+C|PAUSE|2.9|no more highlighting
+C|PAUSE|2.9|enough highlighting
+C|PAUSE|2.9|cut out highlighting
+C|PAUSE|2.9|cease highlighting
+C|PAUSE|2.9|end highlighting
+C|PAUSE|2.9|kill highlighting
+C|PAUSE|2.9|shut off highlighting
+C|PAUSE|2.9|switch off highlighting
+C|PAUSE|2.9|stop all the highlighting
+C|PAUSE|2.9|stop with the highlighting
+C|PAUSE|2.9|i dont want highlighting
+C|PAUSE|2.9|i dont need highlighting
+C|PAUSE|2.9|no need for highlighting
+C|PAUSE|2.9|dont do any highlighting
+C|RESUME|2.9|start highlighting
+C|RESUME|2.9|resume highlighting
+C|RESUME|2.9|enable highlighting
+C|RESUME|2.9|turn on highlighting
+C|RESUME|2.9|switch on highlighting
+C|RESUME|2.9|bring back highlighting
+C|RESUME|2.9|go back to highlighting
+C|RESUME|2.9|you can start highlighting
+C|RESUME|2.9|you can resume highlighting
+C|RESUME|2.9|begin highlighting
+C|RESUME|2.9|do the highlighting
+C|RESUME|2.9|keep highlighting
+C|RESUME|2.9|restore highlighting
+C|RESUME|2.9|highlighting again
+C|RESUME|2.9|highlighting back on
+C|PAUSE|2.9|highlighting off
+C|PAUSE|2.9|stop highlighting everything
+C|PAUSE|2.9|quit highlighting everything
+C|PAUSE|2.9|disable highlighting everything
+C|PAUSE|2.9|turn off highlighting everything
+C|PAUSE|2.9|dont highlighting everything
+C|PAUSE|2.9|no more highlighting everything
+C|PAUSE|2.9|enough highlighting everything
+C|PAUSE|2.9|cut out highlighting everything
+C|PAUSE|2.9|cease highlighting everything
+C|PAUSE|2.9|end highlighting everything
+C|PAUSE|2.9|kill highlighting everything
+C|PAUSE|2.9|shut off highlighting everything
+C|PAUSE|2.9|switch off highlighting everything
+C|PAUSE|2.9|stop all the highlighting everything
+C|PAUSE|2.9|stop with the highlighting everything
+C|PAUSE|2.9|i dont want highlighting everything
+C|PAUSE|2.9|i dont need highlighting everything
+C|PAUSE|2.9|no need for highlighting everything
+C|PAUSE|2.9|dont do any highlighting everything
+C|RESUME|2.9|start highlighting everything
+C|RESUME|2.9|resume highlighting everything
+C|RESUME|2.9|enable highlighting everything
+C|RESUME|2.9|turn on highlighting everything
+C|RESUME|2.9|switch on highlighting everything
+C|RESUME|2.9|bring back highlighting everything
+C|RESUME|2.9|go back to highlighting everything
+C|RESUME|2.9|you can start highlighting everything
+C|RESUME|2.9|you can resume highlighting everything
+C|RESUME|2.9|begin highlighting everything
+C|RESUME|2.9|do the highlighting everything
+C|RESUME|2.9|keep highlighting everything
+C|RESUME|2.9|restore highlighting everything
+C|RESUME|2.9|highlighting everything again
+C|RESUME|2.9|highlighting everything back on
+C|PAUSE|2.9|highlighting everything off
+C|PAUSE|2.9|stop highlighting mobs
+C|PAUSE|2.9|quit highlighting mobs
+C|PAUSE|2.9|disable highlighting mobs
+C|PAUSE|2.9|turn off highlighting mobs
+C|PAUSE|2.9|dont highlighting mobs
+C|PAUSE|2.9|no more highlighting mobs
+C|PAUSE|2.9|enough highlighting mobs
+C|PAUSE|2.9|cut out highlighting mobs
+C|PAUSE|2.9|cease highlighting mobs
+C|PAUSE|2.9|end highlighting mobs
+C|PAUSE|2.9|kill highlighting mobs
+C|PAUSE|2.9|shut off highlighting mobs
+C|PAUSE|2.9|switch off highlighting mobs
+C|PAUSE|2.9|stop all the highlighting mobs
+C|PAUSE|2.9|stop with the highlighting mobs
+C|PAUSE|2.9|i dont want highlighting mobs
+C|PAUSE|2.9|i dont need highlighting mobs
+C|PAUSE|2.9|no need for highlighting mobs
+C|PAUSE|2.9|dont do any highlighting mobs
+C|RESUME|2.9|start highlighting mobs
+C|RESUME|2.9|resume highlighting mobs
+C|RESUME|2.9|enable highlighting mobs
+C|RESUME|2.9|turn on highlighting mobs
+C|RESUME|2.9|switch on highlighting mobs
+C|RESUME|2.9|bring back highlighting mobs
+C|RESUME|2.9|go back to highlighting mobs
+C|RESUME|2.9|you can start highlighting mobs
+C|RESUME|2.9|you can resume highlighting mobs
+C|RESUME|2.9|begin highlighting mobs
+C|RESUME|2.9|do the highlighting mobs
+C|RESUME|2.9|keep highlighting mobs
+C|RESUME|2.9|restore highlighting mobs
+C|RESUME|2.9|highlighting mobs again
+C|RESUME|2.9|highlighting mobs back on
+C|PAUSE|2.9|highlighting mobs off
+C|PAUSE|2.9|stop highlighting things
+C|PAUSE|2.9|quit highlighting things
+C|PAUSE|2.9|disable highlighting things
+C|PAUSE|2.9|turn off highlighting things
+C|PAUSE|2.9|dont highlighting things
+C|PAUSE|2.9|no more highlighting things
+C|PAUSE|2.9|enough highlighting things
+C|PAUSE|2.9|cut out highlighting things
+C|PAUSE|2.9|cease highlighting things
+C|PAUSE|2.9|end highlighting things
+C|PAUSE|2.9|kill highlighting things
+C|PAUSE|2.9|shut off highlighting things
+C|PAUSE|2.9|switch off highlighting things
+C|PAUSE|2.9|stop all the highlighting things
+C|PAUSE|2.9|stop with the highlighting things
+C|PAUSE|2.9|i dont want highlighting things
+C|PAUSE|2.9|i dont need highlighting things
+C|PAUSE|2.9|no need for highlighting things
+C|PAUSE|2.9|dont do any highlighting things
+C|RESUME|2.9|start highlighting things
+C|RESUME|2.9|resume highlighting things
+C|RESUME|2.9|enable highlighting things
+C|RESUME|2.9|turn on highlighting things
+C|RESUME|2.9|switch on highlighting things
+C|RESUME|2.9|bring back highlighting things
+C|RESUME|2.9|go back to highlighting things
+C|RESUME|2.9|you can start highlighting things
+C|RESUME|2.9|you can resume highlighting things
+C|RESUME|2.9|begin highlighting things
+C|RESUME|2.9|do the highlighting things
+C|RESUME|2.9|keep highlighting things
+C|RESUME|2.9|restore highlighting things
+C|RESUME|2.9|highlighting things again
+C|RESUME|2.9|highlighting things back on
+C|PAUSE|2.9|highlighting things off
+C|PAUSE|2.9|stop highlighting monsters
+C|PAUSE|2.9|quit highlighting monsters
+C|PAUSE|2.9|disable highlighting monsters
+C|PAUSE|2.9|turn off highlighting monsters
+C|PAUSE|2.9|dont highlighting monsters
+C|PAUSE|2.9|no more highlighting monsters
+C|PAUSE|2.9|enough highlighting monsters
+C|PAUSE|2.9|cut out highlighting monsters
+C|PAUSE|2.9|cease highlighting monsters
+C|PAUSE|2.9|end highlighting monsters
+C|PAUSE|2.9|kill highlighting monsters
+C|PAUSE|2.9|shut off highlighting monsters
+C|PAUSE|2.9|switch off highlighting monsters
+C|PAUSE|2.9|stop all the highlighting monsters
+C|PAUSE|2.9|stop with the highlighting monsters
+C|PAUSE|2.9|i dont want highlighting monsters
+C|PAUSE|2.9|i dont need highlighting monsters
+C|PAUSE|2.9|no need for highlighting monsters
+C|PAUSE|2.9|dont do any highlighting monsters
+C|RESUME|2.9|start highlighting monsters
+C|RESUME|2.9|resume highlighting monsters
+C|RESUME|2.9|enable highlighting monsters
+C|RESUME|2.9|turn on highlighting monsters
+C|RESUME|2.9|switch on highlighting monsters
+C|RESUME|2.9|bring back highlighting monsters
+C|RESUME|2.9|go back to highlighting monsters
+C|RESUME|2.9|you can start highlighting monsters
+C|RESUME|2.9|you can resume highlighting monsters
+C|RESUME|2.9|begin highlighting monsters
+C|RESUME|2.9|do the highlighting monsters
+C|RESUME|2.9|keep highlighting monsters
+C|RESUME|2.9|restore highlighting monsters
+C|RESUME|2.9|highlighting monsters again
+C|RESUME|2.9|highlighting monsters back on
+C|PAUSE|2.9|highlighting monsters off
+C|PAUSE|2.9|stop highlight
+C|PAUSE|2.9|quit highlight
+C|PAUSE|2.9|disable highlight
+C|PAUSE|2.9|turn off highlight
+C|PAUSE|2.9|dont highlight
+C|PAUSE|2.9|no more highlight
+C|PAUSE|2.9|enough highlight
+C|PAUSE|2.9|cut out highlight
+C|PAUSE|2.9|cease highlight
+C|PAUSE|2.9|end highlight
+C|PAUSE|2.9|kill highlight
+C|PAUSE|2.9|shut off highlight
+C|PAUSE|2.9|switch off highlight
+C|PAUSE|2.9|stop all the highlight
+C|PAUSE|2.9|stop with the highlight
+C|PAUSE|2.9|i dont want highlight
+C|PAUSE|2.9|i dont need highlight
+C|PAUSE|2.9|no need for highlight
+C|PAUSE|2.9|dont do any highlight
+C|RESUME|2.9|start highlight
+C|RESUME|2.9|resume highlight
+C|RESUME|2.9|enable highlight
+C|RESUME|2.9|turn on highlight
+C|RESUME|2.9|switch on highlight
+C|RESUME|2.9|bring back highlight
+C|RESUME|2.9|go back to highlight
+C|RESUME|2.9|you can start highlight
+C|RESUME|2.9|you can resume highlight
+C|RESUME|2.9|begin highlight
+C|RESUME|2.9|do the highlight
+C|RESUME|2.9|keep highlight
+C|RESUME|2.9|restore highlight
+C|RESUME|2.9|highlight again
+C|RESUME|2.9|highlight back on
+C|PAUSE|2.9|highlight off
+C|PAUSE|2.9|stop highlight everything
+C|PAUSE|2.9|quit highlight everything
+C|PAUSE|2.9|disable highlight everything
+C|PAUSE|2.9|turn off highlight everything
+C|PAUSE|2.9|dont highlight everything
+C|PAUSE|2.9|no more highlight everything
+C|PAUSE|2.9|enough highlight everything
+C|PAUSE|2.9|cut out highlight everything
+C|PAUSE|2.9|cease highlight everything
+C|PAUSE|2.9|end highlight everything
+C|PAUSE|2.9|kill highlight everything
+C|PAUSE|2.9|shut off highlight everything
+C|PAUSE|2.9|switch off highlight everything
+C|PAUSE|2.9|stop all the highlight everything
+C|PAUSE|2.9|stop with the highlight everything
+C|PAUSE|2.9|i dont want highlight everything
+C|PAUSE|2.9|i dont need highlight everything
+C|PAUSE|2.9|no need for highlight everything
+C|PAUSE|2.9|dont do any highlight everything
+C|RESUME|2.9|start highlight everything
+C|RESUME|2.9|resume highlight everything
+C|RESUME|2.9|enable highlight everything
+C|RESUME|2.9|turn on highlight everything
+C|RESUME|2.9|switch on highlight everything
+C|RESUME|2.9|bring back highlight everything
+C|RESUME|2.9|go back to highlight everything
+C|RESUME|2.9|you can start highlight everything
+C|RESUME|2.9|you can resume highlight everything
+C|RESUME|2.9|begin highlight everything
+C|RESUME|2.9|do the highlight everything
+C|RESUME|2.9|keep highlight everything
+C|RESUME|2.9|restore highlight everything
+C|RESUME|2.9|highlight everything again
+C|RESUME|2.9|highlight everything back on
+C|PAUSE|2.9|highlight everything off
+C|PAUSE|2.9|stop highlight mobs
+C|PAUSE|2.9|quit highlight mobs
+C|PAUSE|2.9|disable highlight mobs
+C|PAUSE|2.9|turn off highlight mobs
+C|PAUSE|2.9|dont highlight mobs
+C|PAUSE|2.9|no more highlight mobs
+C|PAUSE|2.9|enough highlight mobs
+C|PAUSE|2.9|cut out highlight mobs
+C|PAUSE|2.9|cease highlight mobs
+C|PAUSE|2.9|end highlight mobs
+C|PAUSE|2.9|kill highlight mobs
+C|PAUSE|2.9|shut off highlight mobs
+C|PAUSE|2.9|switch off highlight mobs
+C|PAUSE|2.9|stop all the highlight mobs
+C|PAUSE|2.9|stop with the highlight mobs
+C|PAUSE|2.9|i dont want highlight mobs
+C|PAUSE|2.9|i dont need highlight mobs
+C|PAUSE|2.9|no need for highlight mobs
+C|PAUSE|2.9|dont do any highlight mobs
+C|RESUME|2.9|start highlight mobs
+C|RESUME|2.9|resume highlight mobs
+C|RESUME|2.9|enable highlight mobs
+C|RESUME|2.9|turn on highlight mobs
+C|RESUME|2.9|switch on highlight mobs
+C|RESUME|2.9|bring back highlight mobs
+C|RESUME|2.9|go back to highlight mobs
+C|RESUME|2.9|you can start highlight mobs
+C|RESUME|2.9|you can resume highlight mobs
+C|RESUME|2.9|begin highlight mobs
+C|RESUME|2.9|do the highlight mobs
+C|RESUME|2.9|keep highlight mobs
+C|RESUME|2.9|restore highlight mobs
+C|RESUME|2.9|highlight mobs again
+C|RESUME|2.9|highlight mobs back on
+C|PAUSE|2.9|highlight mobs off
+C|PAUSE|2.9|stop highlight things
+C|PAUSE|2.9|quit highlight things
+C|PAUSE|2.9|disable highlight things
+C|PAUSE|2.9|turn off highlight things
+C|PAUSE|2.9|dont highlight things
+C|PAUSE|2.9|no more highlight things
+C|PAUSE|2.9|enough highlight things
+C|PAUSE|2.9|cut out highlight things
+C|PAUSE|2.9|cease highlight things
+C|PAUSE|2.9|end highlight things
+C|PAUSE|2.9|kill highlight things
+C|PAUSE|2.9|shut off highlight things
+C|PAUSE|2.9|switch off highlight things
+C|PAUSE|2.9|stop all the highlight things
+C|PAUSE|2.9|stop with the highlight things
+C|PAUSE|2.9|i dont want highlight things
+C|PAUSE|2.9|i dont need highlight things
+C|PAUSE|2.9|no need for highlight things
+C|PAUSE|2.9|dont do any highlight things
+C|RESUME|2.9|start highlight things
+C|RESUME|2.9|resume highlight things
+C|RESUME|2.9|enable highlight things
+C|RESUME|2.9|turn on highlight things
+C|RESUME|2.9|switch on highlight things
+C|RESUME|2.9|bring back highlight things
+C|RESUME|2.9|go back to highlight things
+C|RESUME|2.9|you can start highlight things
+C|RESUME|2.9|you can resume highlight things
+C|RESUME|2.9|begin highlight things
+C|RESUME|2.9|do the highlight things
+C|RESUME|2.9|keep highlight things
+C|RESUME|2.9|restore highlight things
+C|RESUME|2.9|highlight things again
+C|RESUME|2.9|highlight things back on
+C|PAUSE|2.9|highlight things off
+C|PAUSE|2.9|stop marking
+C|PAUSE|2.9|quit marking
+C|PAUSE|2.9|disable marking
+C|PAUSE|2.9|turn off marking
+C|PAUSE|2.9|dont marking
+C|PAUSE|2.9|no more marking
+C|PAUSE|2.9|enough marking
+C|PAUSE|2.9|cut out marking
+C|PAUSE|2.9|cease marking
+C|PAUSE|2.9|end marking
+C|PAUSE|2.9|kill marking
+C|PAUSE|2.9|shut off marking
+C|PAUSE|2.9|switch off marking
+C|PAUSE|2.9|stop all the marking
+C|PAUSE|2.9|stop with the marking
+C|PAUSE|2.9|i dont want marking
+C|PAUSE|2.9|i dont need marking
+C|PAUSE|2.9|no need for marking
+C|PAUSE|2.9|dont do any marking
+C|RESUME|2.9|start marking
+C|RESUME|2.9|resume marking
+C|RESUME|2.9|enable marking
+C|RESUME|2.9|turn on marking
+C|RESUME|2.9|switch on marking
+C|RESUME|2.9|bring back marking
+C|RESUME|2.9|go back to marking
+C|RESUME|2.9|you can start marking
+C|RESUME|2.9|you can resume marking
+C|RESUME|2.9|begin marking
+C|RESUME|2.9|do the marking
+C|RESUME|2.9|keep marking
+C|RESUME|2.9|restore marking
+C|RESUME|2.9|marking again
+C|RESUME|2.9|marking back on
+C|PAUSE|2.9|marking off
+C|PAUSE|2.9|stop marking things
+C|PAUSE|2.9|quit marking things
+C|PAUSE|2.9|disable marking things
+C|PAUSE|2.9|turn off marking things
+C|PAUSE|2.9|dont marking things
+C|PAUSE|2.9|no more marking things
+C|PAUSE|2.9|enough marking things
+C|PAUSE|2.9|cut out marking things
+C|PAUSE|2.9|cease marking things
+C|PAUSE|2.9|end marking things
+C|PAUSE|2.9|kill marking things
+C|PAUSE|2.9|shut off marking things
+C|PAUSE|2.9|switch off marking things
+C|PAUSE|2.9|stop all the marking things
+C|PAUSE|2.9|stop with the marking things
+C|PAUSE|2.9|i dont want marking things
+C|PAUSE|2.9|i dont need marking things
+C|PAUSE|2.9|no need for marking things
+C|PAUSE|2.9|dont do any marking things
+C|RESUME|2.9|start marking things
+C|RESUME|2.9|resume marking things
+C|RESUME|2.9|enable marking things
+C|RESUME|2.9|turn on marking things
+C|RESUME|2.9|switch on marking things
+C|RESUME|2.9|bring back marking things
+C|RESUME|2.9|go back to marking things
+C|RESUME|2.9|you can start marking things
+C|RESUME|2.9|you can resume marking things
+C|RESUME|2.9|begin marking things
+C|RESUME|2.9|do the marking things
+C|RESUME|2.9|keep marking things
+C|RESUME|2.9|restore marking things
+C|RESUME|2.9|marking things again
+C|RESUME|2.9|marking things back on
+C|PAUSE|2.9|marking things off
+C|PAUSE|2.9|stop marking everything
+C|PAUSE|2.9|quit marking everything
+C|PAUSE|2.9|disable marking everything
+C|PAUSE|2.9|turn off marking everything
+C|PAUSE|2.9|dont marking everything
+C|PAUSE|2.9|no more marking everything
+C|PAUSE|2.9|enough marking everything
+C|PAUSE|2.9|cut out marking everything
+C|PAUSE|2.9|cease marking everything
+C|PAUSE|2.9|end marking everything
+C|PAUSE|2.9|kill marking everything
+C|PAUSE|2.9|shut off marking everything
+C|PAUSE|2.9|switch off marking everything
+C|PAUSE|2.9|stop all the marking everything
+C|PAUSE|2.9|stop with the marking everything
+C|PAUSE|2.9|i dont want marking everything
+C|PAUSE|2.9|i dont need marking everything
+C|PAUSE|2.9|no need for marking everything
+C|PAUSE|2.9|dont do any marking everything
+C|RESUME|2.9|start marking everything
+C|RESUME|2.9|resume marking everything
+C|RESUME|2.9|enable marking everything
+C|RESUME|2.9|turn on marking everything
+C|RESUME|2.9|switch on marking everything
+C|RESUME|2.9|bring back marking everything
+C|RESUME|2.9|go back to marking everything
+C|RESUME|2.9|you can start marking everything
+C|RESUME|2.9|you can resume marking everything
+C|RESUME|2.9|begin marking everything
+C|RESUME|2.9|do the marking everything
+C|RESUME|2.9|keep marking everything
+C|RESUME|2.9|restore marking everything
+C|RESUME|2.9|marking everything again
+C|RESUME|2.9|marking everything back on
+C|PAUSE|2.9|marking everything off
+C|PAUSE|2.9|stop marking mobs
+C|PAUSE|2.9|quit marking mobs
+C|PAUSE|2.9|disable marking mobs
+C|PAUSE|2.9|turn off marking mobs
+C|PAUSE|2.9|dont marking mobs
+C|PAUSE|2.9|no more marking mobs
+C|PAUSE|2.9|enough marking mobs
+C|PAUSE|2.9|cut out marking mobs
+C|PAUSE|2.9|cease marking mobs
+C|PAUSE|2.9|end marking mobs
+C|PAUSE|2.9|kill marking mobs
+C|PAUSE|2.9|shut off marking mobs
+C|PAUSE|2.9|switch off marking mobs
+C|PAUSE|2.9|stop all the marking mobs
+C|PAUSE|2.9|stop with the marking mobs
+C|PAUSE|2.9|i dont want marking mobs
+C|PAUSE|2.9|i dont need marking mobs
+C|PAUSE|2.9|no need for marking mobs
+C|PAUSE|2.9|dont do any marking mobs
+C|RESUME|2.9|start marking mobs
+C|RESUME|2.9|resume marking mobs
+C|RESUME|2.9|enable marking mobs
+C|RESUME|2.9|turn on marking mobs
+C|RESUME|2.9|switch on marking mobs
+C|RESUME|2.9|bring back marking mobs
+C|RESUME|2.9|go back to marking mobs
+C|RESUME|2.9|you can start marking mobs
+C|RESUME|2.9|you can resume marking mobs
+C|RESUME|2.9|begin marking mobs
+C|RESUME|2.9|do the marking mobs
+C|RESUME|2.9|keep marking mobs
+C|RESUME|2.9|restore marking mobs
+C|RESUME|2.9|marking mobs again
+C|RESUME|2.9|marking mobs back on
+C|PAUSE|2.9|marking mobs off
+C|PAUSE|2.9|stop glowing mobs
+C|PAUSE|2.9|quit glowing mobs
+C|PAUSE|2.9|disable glowing mobs
+C|PAUSE|2.9|turn off glowing mobs
+C|PAUSE|2.9|dont glowing mobs
+C|PAUSE|2.9|no more glowing mobs
+C|PAUSE|2.9|enough glowing mobs
+C|PAUSE|2.9|cut out glowing mobs
+C|PAUSE|2.9|cease glowing mobs
+C|PAUSE|2.9|end glowing mobs
+C|PAUSE|2.9|kill glowing mobs
+C|PAUSE|2.9|shut off glowing mobs
+C|PAUSE|2.9|switch off glowing mobs
+C|PAUSE|2.9|stop all the glowing mobs
+C|PAUSE|2.9|stop with the glowing mobs
+C|PAUSE|2.9|i dont want glowing mobs
+C|PAUSE|2.9|i dont need glowing mobs
+C|PAUSE|2.9|no need for glowing mobs
+C|PAUSE|2.9|dont do any glowing mobs
+C|RESUME|2.9|start glowing mobs
+C|RESUME|2.9|resume glowing mobs
+C|RESUME|2.9|enable glowing mobs
+C|RESUME|2.9|turn on glowing mobs
+C|RESUME|2.9|switch on glowing mobs
+C|RESUME|2.9|bring back glowing mobs
+C|RESUME|2.9|go back to glowing mobs
+C|RESUME|2.9|you can start glowing mobs
+C|RESUME|2.9|you can resume glowing mobs
+C|RESUME|2.9|begin glowing mobs
+C|RESUME|2.9|do the glowing mobs
+C|RESUME|2.9|keep glowing mobs
+C|RESUME|2.9|restore glowing mobs
+C|RESUME|2.9|glowing mobs again
+C|RESUME|2.9|glowing mobs back on
+C|PAUSE|2.9|glowing mobs off
+C|PAUSE|2.9|stop making mobs glow
+C|PAUSE|2.9|quit making mobs glow
+C|PAUSE|2.9|disable making mobs glow
+C|PAUSE|2.9|turn off making mobs glow
+C|PAUSE|2.9|dont making mobs glow
+C|PAUSE|2.9|no more making mobs glow
+C|PAUSE|2.9|enough making mobs glow
+C|PAUSE|2.9|cut out making mobs glow
+C|PAUSE|2.9|cease making mobs glow
+C|PAUSE|2.9|end making mobs glow
+C|PAUSE|2.9|kill making mobs glow
+C|PAUSE|2.9|shut off making mobs glow
+C|PAUSE|2.9|switch off making mobs glow
+C|PAUSE|2.9|stop all the making mobs glow
+C|PAUSE|2.9|stop with the making mobs glow
+C|PAUSE|2.9|i dont want making mobs glow
+C|PAUSE|2.9|i dont need making mobs glow
+C|PAUSE|2.9|no need for making mobs glow
+C|PAUSE|2.9|dont do any making mobs glow
+C|RESUME|2.9|start making mobs glow
+C|RESUME|2.9|resume making mobs glow
+C|RESUME|2.9|enable making mobs glow
+C|RESUME|2.9|turn on making mobs glow
+C|RESUME|2.9|switch on making mobs glow
+C|RESUME|2.9|bring back making mobs glow
+C|RESUME|2.9|go back to making mobs glow
+C|RESUME|2.9|you can start making mobs glow
+C|RESUME|2.9|you can resume making mobs glow
+C|RESUME|2.9|begin making mobs glow
+C|RESUME|2.9|do the making mobs glow
+C|RESUME|2.9|keep making mobs glow
+C|RESUME|2.9|restore making mobs glow
+C|RESUME|2.9|making mobs glow again
+C|RESUME|2.9|making mobs glow back on
+C|PAUSE|2.9|making mobs glow off
+C|PAUSE|2.9|stop making things glow
+C|PAUSE|2.9|quit making things glow
+C|PAUSE|2.9|disable making things glow
+C|PAUSE|2.9|turn off making things glow
+C|PAUSE|2.9|dont making things glow
+C|PAUSE|2.9|no more making things glow
+C|PAUSE|2.9|enough making things glow
+C|PAUSE|2.9|cut out making things glow
+C|PAUSE|2.9|cease making things glow
+C|PAUSE|2.9|end making things glow
+C|PAUSE|2.9|kill making things glow
+C|PAUSE|2.9|shut off making things glow
+C|PAUSE|2.9|switch off making things glow
+C|PAUSE|2.9|stop all the making things glow
+C|PAUSE|2.9|stop with the making things glow
+C|PAUSE|2.9|i dont want making things glow
+C|PAUSE|2.9|i dont need making things glow
+C|PAUSE|2.9|no need for making things glow
+C|PAUSE|2.9|dont do any making things glow
+C|RESUME|2.9|start making things glow
+C|RESUME|2.9|resume making things glow
+C|RESUME|2.9|enable making things glow
+C|RESUME|2.9|turn on making things glow
+C|RESUME|2.9|switch on making things glow
+C|RESUME|2.9|bring back making things glow
+C|RESUME|2.9|go back to making things glow
+C|RESUME|2.9|you can start making things glow
+C|RESUME|2.9|you can resume making things glow
+C|RESUME|2.9|begin making things glow
+C|RESUME|2.9|do the making things glow
+C|RESUME|2.9|keep making things glow
+C|RESUME|2.9|restore making things glow
+C|RESUME|2.9|making things glow again
+C|RESUME|2.9|making things glow back on
+C|PAUSE|2.9|making things glow off
+C|PAUSE|2.9|stop making everything glow
+C|PAUSE|2.9|quit making everything glow
+C|PAUSE|2.9|disable making everything glow
+C|PAUSE|2.9|turn off making everything glow
+C|PAUSE|2.9|dont making everything glow
+C|PAUSE|2.9|no more making everything glow
+C|PAUSE|2.9|enough making everything glow
+C|PAUSE|2.9|cut out making everything glow
+C|PAUSE|2.9|cease making everything glow
+C|PAUSE|2.9|end making everything glow
+C|PAUSE|2.9|kill making everything glow
+C|PAUSE|2.9|shut off making everything glow
+C|PAUSE|2.9|switch off making everything glow
+C|PAUSE|2.9|stop all the making everything glow
+C|PAUSE|2.9|stop with the making everything glow
+C|PAUSE|2.9|i dont want making everything glow
+C|PAUSE|2.9|i dont need making everything glow
+C|PAUSE|2.9|no need for making everything glow
+C|PAUSE|2.9|dont do any making everything glow
+C|RESUME|2.9|start making everything glow
+C|RESUME|2.9|resume making everything glow
+C|RESUME|2.9|enable making everything glow
+C|RESUME|2.9|turn on making everything glow
+C|RESUME|2.9|switch on making everything glow
+C|RESUME|2.9|bring back making everything glow
+C|RESUME|2.9|go back to making everything glow
+C|RESUME|2.9|you can start making everything glow
+C|RESUME|2.9|you can resume making everything glow
+C|RESUME|2.9|begin making everything glow
+C|RESUME|2.9|do the making everything glow
+C|RESUME|2.9|keep making everything glow
+C|RESUME|2.9|restore making everything glow
+C|RESUME|2.9|making everything glow again
+C|RESUME|2.9|making everything glow back on
+C|PAUSE|2.9|making everything glow off
+C|PAUSE|2.9|stop the highlighting
+C|PAUSE|2.9|quit the highlighting
+C|PAUSE|2.9|disable the highlighting
+C|PAUSE|2.9|turn off the highlighting
+C|PAUSE|2.9|dont the highlighting
+C|PAUSE|2.9|no more the highlighting
+C|PAUSE|2.9|enough the highlighting
+C|PAUSE|2.9|cut out the highlighting
+C|PAUSE|2.9|cease the highlighting
+C|PAUSE|2.9|end the highlighting
+C|PAUSE|2.9|kill the highlighting
+C|PAUSE|2.9|shut off the highlighting
+C|PAUSE|2.9|switch off the highlighting
+C|PAUSE|2.9|stop all the the highlighting
+C|PAUSE|2.9|stop with the the highlighting
+C|PAUSE|2.9|i dont want the highlighting
+C|PAUSE|2.9|i dont need the highlighting
+C|PAUSE|2.9|no need for the highlighting
+C|PAUSE|2.9|dont do any the highlighting
+C|RESUME|2.9|start the highlighting
+C|RESUME|2.9|resume the highlighting
+C|RESUME|2.9|enable the highlighting
+C|RESUME|2.9|turn on the highlighting
+C|RESUME|2.9|switch on the highlighting
+C|RESUME|2.9|bring back the highlighting
+C|RESUME|2.9|go back to the highlighting
+C|RESUME|2.9|you can start the highlighting
+C|RESUME|2.9|you can resume the highlighting
+C|RESUME|2.9|begin the highlighting
+C|RESUME|2.9|do the the highlighting
+C|RESUME|2.9|keep the highlighting
+C|RESUME|2.9|restore the highlighting
+C|RESUME|2.9|the highlighting again
+C|RESUME|2.9|the highlighting back on
+C|PAUSE|2.9|the highlighting off
+C|PAUSE|2.9|stop the glowing
+C|PAUSE|2.9|quit the glowing
+C|PAUSE|2.9|disable the glowing
+C|PAUSE|2.9|turn off the glowing
+C|PAUSE|2.9|dont the glowing
+C|PAUSE|2.9|no more the glowing
+C|PAUSE|2.9|enough the glowing
+C|PAUSE|2.9|cut out the glowing
+C|PAUSE|2.9|cease the glowing
+C|PAUSE|2.9|end the glowing
+C|PAUSE|2.9|kill the glowing
+C|PAUSE|2.9|shut off the glowing
+C|PAUSE|2.9|switch off the glowing
+C|PAUSE|2.9|stop all the the glowing
+C|PAUSE|2.9|stop with the the glowing
+C|PAUSE|2.9|i dont want the glowing
+C|PAUSE|2.9|i dont need the glowing
+C|PAUSE|2.9|no need for the glowing
+C|PAUSE|2.9|dont do any the glowing
+C|RESUME|2.9|start the glowing
+C|RESUME|2.9|resume the glowing
+C|RESUME|2.9|enable the glowing
+C|RESUME|2.9|turn on the glowing
+C|RESUME|2.9|switch on the glowing
+C|RESUME|2.9|bring back the glowing
+C|RESUME|2.9|go back to the glowing
+C|RESUME|2.9|you can start the glowing
+C|RESUME|2.9|you can resume the glowing
+C|RESUME|2.9|begin the glowing
+C|RESUME|2.9|do the the glowing
+C|RESUME|2.9|keep the glowing
+C|RESUME|2.9|restore the glowing
+C|RESUME|2.9|the glowing again
+C|RESUME|2.9|the glowing back on
+C|PAUSE|2.9|the glowing off
+C|PAUSE|2.9|stop the marking
+C|PAUSE|2.9|quit the marking
+C|PAUSE|2.9|disable the marking
+C|PAUSE|2.9|turn off the marking
+C|PAUSE|2.9|dont the marking
+C|PAUSE|2.9|no more the marking
+C|PAUSE|2.9|enough the marking
+C|PAUSE|2.9|cut out the marking
+C|PAUSE|2.9|cease the marking
+C|PAUSE|2.9|end the marking
+C|PAUSE|2.9|kill the marking
+C|PAUSE|2.9|shut off the marking
+C|PAUSE|2.9|switch off the marking
+C|PAUSE|2.9|stop all the the marking
+C|PAUSE|2.9|stop with the the marking
+C|PAUSE|2.9|i dont want the marking
+C|PAUSE|2.9|i dont need the marking
+C|PAUSE|2.9|no need for the marking
+C|PAUSE|2.9|dont do any the marking
+C|RESUME|2.9|start the marking
+C|RESUME|2.9|resume the marking
+C|RESUME|2.9|enable the marking
+C|RESUME|2.9|turn on the marking
+C|RESUME|2.9|switch on the marking
+C|RESUME|2.9|bring back the marking
+C|RESUME|2.9|go back to the marking
+C|RESUME|2.9|you can start the marking
+C|RESUME|2.9|you can resume the marking
+C|RESUME|2.9|begin the marking
+C|RESUME|2.9|do the the marking
+C|RESUME|2.9|keep the marking
+C|RESUME|2.9|restore the marking
+C|RESUME|2.9|the marking again
+C|RESUME|2.9|the marking back on
+C|PAUSE|2.9|the marking off
+C|PAUSE|2.9|stop lighting up mobs
+C|PAUSE|2.9|quit lighting up mobs
+C|PAUSE|2.9|disable lighting up mobs
+C|PAUSE|2.9|turn off lighting up mobs
+C|PAUSE|2.9|dont lighting up mobs
+C|PAUSE|2.9|no more lighting up mobs
+C|PAUSE|2.9|enough lighting up mobs
+C|PAUSE|2.9|cut out lighting up mobs
+C|PAUSE|2.9|cease lighting up mobs
+C|PAUSE|2.9|end lighting up mobs
+C|PAUSE|2.9|kill lighting up mobs
+C|PAUSE|2.9|shut off lighting up mobs
+C|PAUSE|2.9|switch off lighting up mobs
+C|PAUSE|2.9|stop all the lighting up mobs
+C|PAUSE|2.9|stop with the lighting up mobs
+C|PAUSE|2.9|i dont want lighting up mobs
+C|PAUSE|2.9|i dont need lighting up mobs
+C|PAUSE|2.9|no need for lighting up mobs
+C|PAUSE|2.9|dont do any lighting up mobs
+C|RESUME|2.9|start lighting up mobs
+C|RESUME|2.9|resume lighting up mobs
+C|RESUME|2.9|enable lighting up mobs
+C|RESUME|2.9|turn on lighting up mobs
+C|RESUME|2.9|switch on lighting up mobs
+C|RESUME|2.9|bring back lighting up mobs
+C|RESUME|2.9|go back to lighting up mobs
+C|RESUME|2.9|you can start lighting up mobs
+C|RESUME|2.9|you can resume lighting up mobs
+C|RESUME|2.9|begin lighting up mobs
+C|RESUME|2.9|do the lighting up mobs
+C|RESUME|2.9|keep lighting up mobs
+C|RESUME|2.9|restore lighting up mobs
+C|RESUME|2.9|lighting up mobs again
+C|RESUME|2.9|lighting up mobs back on
+C|PAUSE|2.9|lighting up mobs off
+C|PAUSE|2.9|stop lighting up everything
+C|PAUSE|2.9|quit lighting up everything
+C|PAUSE|2.9|disable lighting up everything
+C|PAUSE|2.9|turn off lighting up everything
+C|PAUSE|2.9|dont lighting up everything
+C|PAUSE|2.9|no more lighting up everything
+C|PAUSE|2.9|enough lighting up everything
+C|PAUSE|2.9|cut out lighting up everything
+C|PAUSE|2.9|cease lighting up everything
+C|PAUSE|2.9|end lighting up everything
+C|PAUSE|2.9|kill lighting up everything
+C|PAUSE|2.9|shut off lighting up everything
+C|PAUSE|2.9|switch off lighting up everything
+C|PAUSE|2.9|stop all the lighting up everything
+C|PAUSE|2.9|stop with the lighting up everything
+C|PAUSE|2.9|i dont want lighting up everything
+C|PAUSE|2.9|i dont need lighting up everything
+C|PAUSE|2.9|no need for lighting up everything
+C|PAUSE|2.9|dont do any lighting up everything
+C|RESUME|2.9|start lighting up everything
+C|RESUME|2.9|resume lighting up everything
+C|RESUME|2.9|enable lighting up everything
+C|RESUME|2.9|turn on lighting up everything
+C|RESUME|2.9|switch on lighting up everything
+C|RESUME|2.9|bring back lighting up everything
+C|RESUME|2.9|go back to lighting up everything
+C|RESUME|2.9|you can start lighting up everything
+C|RESUME|2.9|you can resume lighting up everything
+C|RESUME|2.9|begin lighting up everything
+C|RESUME|2.9|do the lighting up everything
+C|RESUME|2.9|keep lighting up everything
+C|RESUME|2.9|restore lighting up everything
+C|RESUME|2.9|lighting up everything again
+C|RESUME|2.9|lighting up everything back on
+C|PAUSE|2.9|lighting up everything off
+C|PAUSE|2.9|stop outlining mobs
+C|PAUSE|2.9|quit outlining mobs
+C|PAUSE|2.9|disable outlining mobs
+C|PAUSE|2.9|turn off outlining mobs
+C|PAUSE|2.9|dont outlining mobs
+C|PAUSE|2.9|no more outlining mobs
+C|PAUSE|2.9|enough outlining mobs
+C|PAUSE|2.9|cut out outlining mobs
+C|PAUSE|2.9|cease outlining mobs
+C|PAUSE|2.9|end outlining mobs
+C|PAUSE|2.9|kill outlining mobs
+C|PAUSE|2.9|shut off outlining mobs
+C|PAUSE|2.9|switch off outlining mobs
+C|PAUSE|2.9|stop all the outlining mobs
+C|PAUSE|2.9|stop with the outlining mobs
+C|PAUSE|2.9|i dont want outlining mobs
+C|PAUSE|2.9|i dont need outlining mobs
+C|PAUSE|2.9|no need for outlining mobs
+C|PAUSE|2.9|dont do any outlining mobs
+C|RESUME|2.9|start outlining mobs
+C|RESUME|2.9|resume outlining mobs
+C|RESUME|2.9|enable outlining mobs
+C|RESUME|2.9|turn on outlining mobs
+C|RESUME|2.9|switch on outlining mobs
+C|RESUME|2.9|bring back outlining mobs
+C|RESUME|2.9|go back to outlining mobs
+C|RESUME|2.9|you can start outlining mobs
+C|RESUME|2.9|you can resume outlining mobs
+C|RESUME|2.9|begin outlining mobs
+C|RESUME|2.9|do the outlining mobs
+C|RESUME|2.9|keep outlining mobs
+C|RESUME|2.9|restore outlining mobs
+C|RESUME|2.9|outlining mobs again
+C|RESUME|2.9|outlining mobs back on
+C|PAUSE|2.9|outlining mobs off
+C|PAUSE|2.9|stop pinging mobs
+C|PAUSE|2.9|quit pinging mobs
+C|PAUSE|2.9|disable pinging mobs
+C|PAUSE|2.9|turn off pinging mobs
+C|PAUSE|2.9|dont pinging mobs
+C|PAUSE|2.9|no more pinging mobs
+C|PAUSE|2.9|enough pinging mobs
+C|PAUSE|2.9|cut out pinging mobs
+C|PAUSE|2.9|cease pinging mobs
+C|PAUSE|2.9|end pinging mobs
+C|PAUSE|2.9|kill pinging mobs
+C|PAUSE|2.9|shut off pinging mobs
+C|PAUSE|2.9|switch off pinging mobs
+C|PAUSE|2.9|stop all the pinging mobs
+C|PAUSE|2.9|stop with the pinging mobs
+C|PAUSE|2.9|i dont want pinging mobs
+C|PAUSE|2.9|i dont need pinging mobs
+C|PAUSE|2.9|no need for pinging mobs
+C|PAUSE|2.9|dont do any pinging mobs
+C|RESUME|2.9|start pinging mobs
+C|RESUME|2.9|resume pinging mobs
+C|RESUME|2.9|enable pinging mobs
+C|RESUME|2.9|turn on pinging mobs
+C|RESUME|2.9|switch on pinging mobs
+C|RESUME|2.9|bring back pinging mobs
+C|RESUME|2.9|go back to pinging mobs
+C|RESUME|2.9|you can start pinging mobs
+C|RESUME|2.9|you can resume pinging mobs
+C|RESUME|2.9|begin pinging mobs
+C|RESUME|2.9|do the pinging mobs
+C|RESUME|2.9|keep pinging mobs
+C|RESUME|2.9|restore pinging mobs
+C|RESUME|2.9|pinging mobs again
+C|RESUME|2.9|pinging mobs back on
+C|PAUSE|2.9|pinging mobs off
+C|PAUSE|2.9|stop tagging mobs
+C|PAUSE|2.9|quit tagging mobs
+C|PAUSE|2.9|disable tagging mobs
+C|PAUSE|2.9|turn off tagging mobs
+C|PAUSE|2.9|dont tagging mobs
+C|PAUSE|2.9|no more tagging mobs
+C|PAUSE|2.9|enough tagging mobs
+C|PAUSE|2.9|cut out tagging mobs
+C|PAUSE|2.9|cease tagging mobs
+C|PAUSE|2.9|end tagging mobs
+C|PAUSE|2.9|kill tagging mobs
+C|PAUSE|2.9|shut off tagging mobs
+C|PAUSE|2.9|switch off tagging mobs
+C|PAUSE|2.9|stop all the tagging mobs
+C|PAUSE|2.9|stop with the tagging mobs
+C|PAUSE|2.9|i dont want tagging mobs
+C|PAUSE|2.9|i dont need tagging mobs
+C|PAUSE|2.9|no need for tagging mobs
+C|PAUSE|2.9|dont do any tagging mobs
+C|RESUME|2.9|start tagging mobs
+C|RESUME|2.9|resume tagging mobs
+C|RESUME|2.9|enable tagging mobs
+C|RESUME|2.9|turn on tagging mobs
+C|RESUME|2.9|switch on tagging mobs
+C|RESUME|2.9|bring back tagging mobs
+C|RESUME|2.9|go back to tagging mobs
+C|RESUME|2.9|you can start tagging mobs
+C|RESUME|2.9|you can resume tagging mobs
+C|RESUME|2.9|begin tagging mobs
+C|RESUME|2.9|do the tagging mobs
+C|RESUME|2.9|keep tagging mobs
+C|RESUME|2.9|restore tagging mobs
+C|RESUME|2.9|tagging mobs again
+C|RESUME|2.9|tagging mobs back on
+C|PAUSE|2.9|tagging mobs off
+C|PAUSE|2.9|stop warning me
+C|PAUSE|2.9|quit warning me
+C|PAUSE|2.9|disable warning me
+C|PAUSE|2.9|turn off warning me
+C|PAUSE|2.9|dont warning me
+C|PAUSE|2.9|no more warning me
+C|PAUSE|2.9|enough warning me
+C|PAUSE|2.9|cut out warning me
+C|PAUSE|2.9|cease warning me
+C|PAUSE|2.9|end warning me
+C|PAUSE|2.9|kill warning me
+C|PAUSE|2.9|shut off warning me
+C|PAUSE|2.9|switch off warning me
+C|PAUSE|2.9|stop all the warning me
+C|PAUSE|2.9|stop with the warning me
+C|PAUSE|2.9|i dont want warning me
+C|PAUSE|2.9|i dont need warning me
+C|PAUSE|2.9|no need for warning me
+C|PAUSE|2.9|dont do any warning me
+C|RESUME|2.9|start warning me
+C|RESUME|2.9|resume warning me
+C|RESUME|2.9|enable warning me
+C|RESUME|2.9|turn on warning me
+C|RESUME|2.9|switch on warning me
+C|RESUME|2.9|bring back warning me
+C|RESUME|2.9|go back to warning me
+C|RESUME|2.9|you can start warning me
+C|RESUME|2.9|you can resume warning me
+C|RESUME|2.9|begin warning me
+C|RESUME|2.9|do the warning me
+C|RESUME|2.9|keep warning me
+C|RESUME|2.9|restore warning me
+C|RESUME|2.9|warning me again
+C|RESUME|2.9|warning me back on
+C|PAUSE|2.9|warning me off
+C|PAUSE|2.9|stop warnings
+C|PAUSE|2.9|quit warnings
+C|PAUSE|2.9|disable warnings
+C|PAUSE|2.9|turn off warnings
+C|PAUSE|2.9|dont warnings
+C|PAUSE|2.9|no more warnings
+C|PAUSE|2.9|enough warnings
+C|PAUSE|2.9|cut out warnings
+C|PAUSE|2.9|cease warnings
+C|PAUSE|2.9|end warnings
+C|PAUSE|2.9|kill warnings
+C|PAUSE|2.9|shut off warnings
+C|PAUSE|2.9|switch off warnings
+C|PAUSE|2.9|stop all the warnings
+C|PAUSE|2.9|stop with the warnings
+C|PAUSE|2.9|i dont want warnings
+C|PAUSE|2.9|i dont need warnings
+C|PAUSE|2.9|no need for warnings
+C|PAUSE|2.9|dont do any warnings
+C|RESUME|2.9|start warnings
+C|RESUME|2.9|resume warnings
+C|RESUME|2.9|enable warnings
+C|RESUME|2.9|turn on warnings
+C|RESUME|2.9|switch on warnings
+C|RESUME|2.9|bring back warnings
+C|RESUME|2.9|go back to warnings
+C|RESUME|2.9|you can start warnings
+C|RESUME|2.9|you can resume warnings
+C|RESUME|2.9|begin warnings
+C|RESUME|2.9|do the warnings
+C|RESUME|2.9|keep warnings
+C|RESUME|2.9|restore warnings
+C|RESUME|2.9|warnings again
+C|RESUME|2.9|warnings back on
+C|PAUSE|2.9|warnings off
+C|PAUSE|2.9|stop the warnings
+C|PAUSE|2.9|quit the warnings
+C|PAUSE|2.9|disable the warnings
+C|PAUSE|2.9|turn off the warnings
+C|PAUSE|2.9|dont the warnings
+C|PAUSE|2.9|no more the warnings
+C|PAUSE|2.9|enough the warnings
+C|PAUSE|2.9|cut out the warnings
+C|PAUSE|2.9|cease the warnings
+C|PAUSE|2.9|end the warnings
+C|PAUSE|2.9|kill the warnings
+C|PAUSE|2.9|shut off the warnings
+C|PAUSE|2.9|switch off the warnings
+C|PAUSE|2.9|stop all the the warnings
+C|PAUSE|2.9|stop with the the warnings
+C|PAUSE|2.9|i dont want the warnings
+C|PAUSE|2.9|i dont need the warnings
+C|PAUSE|2.9|no need for the warnings
+C|PAUSE|2.9|dont do any the warnings
+C|RESUME|2.9|start the warnings
+C|RESUME|2.9|resume the warnings
+C|RESUME|2.9|enable the warnings
+C|RESUME|2.9|turn on the warnings
+C|RESUME|2.9|switch on the warnings
+C|RESUME|2.9|bring back the warnings
+C|RESUME|2.9|go back to the warnings
+C|RESUME|2.9|you can start the warnings
+C|RESUME|2.9|you can resume the warnings
+C|RESUME|2.9|begin the warnings
+C|RESUME|2.9|do the the warnings
+C|RESUME|2.9|keep the warnings
+C|RESUME|2.9|restore the warnings
+C|RESUME|2.9|the warnings again
+C|RESUME|2.9|the warnings back on
+C|PAUSE|2.9|the warnings off
+C|PAUSE|2.9|stop warning me about creepers
+C|PAUSE|2.9|quit warning me about creepers
+C|PAUSE|2.9|disable warning me about creepers
+C|PAUSE|2.9|turn off warning me about creepers
+C|PAUSE|2.9|dont warning me about creepers
+C|PAUSE|2.9|no more warning me about creepers
+C|PAUSE|2.9|enough warning me about creepers
+C|PAUSE|2.9|cut out warning me about creepers
+C|PAUSE|2.9|cease warning me about creepers
+C|PAUSE|2.9|end warning me about creepers
+C|PAUSE|2.9|kill warning me about creepers
+C|PAUSE|2.9|shut off warning me about creepers
+C|PAUSE|2.9|switch off warning me about creepers
+C|PAUSE|2.9|stop all the warning me about creepers
+C|PAUSE|2.9|stop with the warning me about creepers
+C|PAUSE|2.9|i dont want warning me about creepers
+C|PAUSE|2.9|i dont need warning me about creepers
+C|PAUSE|2.9|no need for warning me about creepers
+C|PAUSE|2.9|dont do any warning me about creepers
+C|RESUME|2.9|start warning me about creepers
+C|RESUME|2.9|resume warning me about creepers
+C|RESUME|2.9|enable warning me about creepers
+C|RESUME|2.9|turn on warning me about creepers
+C|RESUME|2.9|switch on warning me about creepers
+C|RESUME|2.9|bring back warning me about creepers
+C|RESUME|2.9|go back to warning me about creepers
+C|RESUME|2.9|you can start warning me about creepers
+C|RESUME|2.9|you can resume warning me about creepers
+C|RESUME|2.9|begin warning me about creepers
+C|RESUME|2.9|do the warning me about creepers
+C|RESUME|2.9|keep warning me about creepers
+C|RESUME|2.9|restore warning me about creepers
+C|RESUME|2.9|warning me about creepers again
+C|RESUME|2.9|warning me about creepers back on
+C|PAUSE|2.9|warning me about creepers off
+C|PAUSE|2.9|stop warning me about stuff
+C|PAUSE|2.9|quit warning me about stuff
+C|PAUSE|2.9|disable warning me about stuff
+C|PAUSE|2.9|turn off warning me about stuff
+C|PAUSE|2.9|dont warning me about stuff
+C|PAUSE|2.9|no more warning me about stuff
+C|PAUSE|2.9|enough warning me about stuff
+C|PAUSE|2.9|cut out warning me about stuff
+C|PAUSE|2.9|cease warning me about stuff
+C|PAUSE|2.9|end warning me about stuff
+C|PAUSE|2.9|kill warning me about stuff
+C|PAUSE|2.9|shut off warning me about stuff
+C|PAUSE|2.9|switch off warning me about stuff
+C|PAUSE|2.9|stop all the warning me about stuff
+C|PAUSE|2.9|stop with the warning me about stuff
+C|PAUSE|2.9|i dont want warning me about stuff
+C|PAUSE|2.9|i dont need warning me about stuff
+C|PAUSE|2.9|no need for warning me about stuff
+C|PAUSE|2.9|dont do any warning me about stuff
+C|RESUME|2.9|start warning me about stuff
+C|RESUME|2.9|resume warning me about stuff
+C|RESUME|2.9|enable warning me about stuff
+C|RESUME|2.9|turn on warning me about stuff
+C|RESUME|2.9|switch on warning me about stuff
+C|RESUME|2.9|bring back warning me about stuff
+C|RESUME|2.9|go back to warning me about stuff
+C|RESUME|2.9|you can start warning me about stuff
+C|RESUME|2.9|you can resume warning me about stuff
+C|RESUME|2.9|begin warning me about stuff
+C|RESUME|2.9|do the warning me about stuff
+C|RESUME|2.9|keep warning me about stuff
+C|RESUME|2.9|restore warning me about stuff
+C|RESUME|2.9|warning me about stuff again
+C|RESUME|2.9|warning me about stuff back on
+C|PAUSE|2.9|warning me about stuff off
+C|PAUSE|2.9|stop alerts
+C|PAUSE|2.9|quit alerts
+C|PAUSE|2.9|disable alerts
+C|PAUSE|2.9|turn off alerts
+C|PAUSE|2.9|dont alerts
+C|PAUSE|2.9|no more alerts
+C|PAUSE|2.9|enough alerts
+C|PAUSE|2.9|cut out alerts
+C|PAUSE|2.9|cease alerts
+C|PAUSE|2.9|end alerts
+C|PAUSE|2.9|kill alerts
+C|PAUSE|2.9|shut off alerts
+C|PAUSE|2.9|switch off alerts
+C|PAUSE|2.9|stop all the alerts
+C|PAUSE|2.9|stop with the alerts
+C|PAUSE|2.9|i dont want alerts
+C|PAUSE|2.9|i dont need alerts
+C|PAUSE|2.9|no need for alerts
+C|PAUSE|2.9|dont do any alerts
+C|RESUME|2.9|start alerts
+C|RESUME|2.9|resume alerts
+C|RESUME|2.9|enable alerts
+C|RESUME|2.9|turn on alerts
+C|RESUME|2.9|switch on alerts
+C|RESUME|2.9|bring back alerts
+C|RESUME|2.9|go back to alerts
+C|RESUME|2.9|you can start alerts
+C|RESUME|2.9|you can resume alerts
+C|RESUME|2.9|begin alerts
+C|RESUME|2.9|do the alerts
+C|RESUME|2.9|keep alerts
+C|RESUME|2.9|restore alerts
+C|RESUME|2.9|alerts again
+C|RESUME|2.9|alerts back on
+C|PAUSE|2.9|alerts off
+C|PAUSE|2.9|stop the alerts
+C|PAUSE|2.9|quit the alerts
+C|PAUSE|2.9|disable the alerts
+C|PAUSE|2.9|turn off the alerts
+C|PAUSE|2.9|dont the alerts
+C|PAUSE|2.9|no more the alerts
+C|PAUSE|2.9|enough the alerts
+C|PAUSE|2.9|cut out the alerts
+C|PAUSE|2.9|cease the alerts
+C|PAUSE|2.9|end the alerts
+C|PAUSE|2.9|kill the alerts
+C|PAUSE|2.9|shut off the alerts
+C|PAUSE|2.9|switch off the alerts
+C|PAUSE|2.9|stop all the the alerts
+C|PAUSE|2.9|stop with the the alerts
+C|PAUSE|2.9|i dont want the alerts
+C|PAUSE|2.9|i dont need the alerts
+C|PAUSE|2.9|no need for the alerts
+C|PAUSE|2.9|dont do any the alerts
+C|RESUME|2.9|start the alerts
+C|RESUME|2.9|resume the alerts
+C|RESUME|2.9|enable the alerts
+C|RESUME|2.9|turn on the alerts
+C|RESUME|2.9|switch on the alerts
+C|RESUME|2.9|bring back the alerts
+C|RESUME|2.9|go back to the alerts
+C|RESUME|2.9|you can start the alerts
+C|RESUME|2.9|you can resume the alerts
+C|RESUME|2.9|begin the alerts
+C|RESUME|2.9|do the the alerts
+C|RESUME|2.9|keep the alerts
+C|RESUME|2.9|restore the alerts
+C|RESUME|2.9|the alerts again
+C|RESUME|2.9|the alerts back on
+C|PAUSE|2.9|the alerts off
+C|PAUSE|2.9|stop alerting me
+C|PAUSE|2.9|quit alerting me
+C|PAUSE|2.9|disable alerting me
+C|PAUSE|2.9|turn off alerting me
+C|PAUSE|2.9|dont alerting me
+C|PAUSE|2.9|no more alerting me
+C|PAUSE|2.9|enough alerting me
+C|PAUSE|2.9|cut out alerting me
+C|PAUSE|2.9|cease alerting me
+C|PAUSE|2.9|end alerting me
+C|PAUSE|2.9|kill alerting me
+C|PAUSE|2.9|shut off alerting me
+C|PAUSE|2.9|switch off alerting me
+C|PAUSE|2.9|stop all the alerting me
+C|PAUSE|2.9|stop with the alerting me
+C|PAUSE|2.9|i dont want alerting me
+C|PAUSE|2.9|i dont need alerting me
+C|PAUSE|2.9|no need for alerting me
+C|PAUSE|2.9|dont do any alerting me
+C|RESUME|2.9|start alerting me
+C|RESUME|2.9|resume alerting me
+C|RESUME|2.9|enable alerting me
+C|RESUME|2.9|turn on alerting me
+C|RESUME|2.9|switch on alerting me
+C|RESUME|2.9|bring back alerting me
+C|RESUME|2.9|go back to alerting me
+C|RESUME|2.9|you can start alerting me
+C|RESUME|2.9|you can resume alerting me
+C|RESUME|2.9|begin alerting me
+C|RESUME|2.9|do the alerting me
+C|RESUME|2.9|keep alerting me
+C|RESUME|2.9|restore alerting me
+C|RESUME|2.9|alerting me again
+C|RESUME|2.9|alerting me back on
+C|PAUSE|2.9|alerting me off
+C|PAUSE|2.9|stop creeper warnings
+C|PAUSE|2.9|quit creeper warnings
+C|PAUSE|2.9|disable creeper warnings
+C|PAUSE|2.9|turn off creeper warnings
+C|PAUSE|2.9|dont creeper warnings
+C|PAUSE|2.9|no more creeper warnings
+C|PAUSE|2.9|enough creeper warnings
+C|PAUSE|2.9|cut out creeper warnings
+C|PAUSE|2.9|cease creeper warnings
+C|PAUSE|2.9|end creeper warnings
+C|PAUSE|2.9|kill creeper warnings
+C|PAUSE|2.9|shut off creeper warnings
+C|PAUSE|2.9|switch off creeper warnings
+C|PAUSE|2.9|stop all the creeper warnings
+C|PAUSE|2.9|stop with the creeper warnings
+C|PAUSE|2.9|i dont want creeper warnings
+C|PAUSE|2.9|i dont need creeper warnings
+C|PAUSE|2.9|no need for creeper warnings
+C|PAUSE|2.9|dont do any creeper warnings
+C|RESUME|2.9|start creeper warnings
+C|RESUME|2.9|resume creeper warnings
+C|RESUME|2.9|enable creeper warnings
+C|RESUME|2.9|turn on creeper warnings
+C|RESUME|2.9|switch on creeper warnings
+C|RESUME|2.9|bring back creeper warnings
+C|RESUME|2.9|go back to creeper warnings
+C|RESUME|2.9|you can start creeper warnings
+C|RESUME|2.9|you can resume creeper warnings
+C|RESUME|2.9|begin creeper warnings
+C|RESUME|2.9|do the creeper warnings
+C|RESUME|2.9|keep creeper warnings
+C|RESUME|2.9|restore creeper warnings
+C|RESUME|2.9|creeper warnings again
+C|RESUME|2.9|creeper warnings back on
+C|PAUSE|2.9|creeper warnings off
+C|PAUSE|2.9|stop warning me about things
+C|PAUSE|2.9|quit warning me about things
+C|PAUSE|2.9|disable warning me about things
+C|PAUSE|2.9|turn off warning me about things
+C|PAUSE|2.9|dont warning me about things
+C|PAUSE|2.9|no more warning me about things
+C|PAUSE|2.9|enough warning me about things
+C|PAUSE|2.9|cut out warning me about things
+C|PAUSE|2.9|cease warning me about things
+C|PAUSE|2.9|end warning me about things
+C|PAUSE|2.9|kill warning me about things
+C|PAUSE|2.9|shut off warning me about things
+C|PAUSE|2.9|switch off warning me about things
+C|PAUSE|2.9|stop all the warning me about things
+C|PAUSE|2.9|stop with the warning me about things
+C|PAUSE|2.9|i dont want warning me about things
+C|PAUSE|2.9|i dont need warning me about things
+C|PAUSE|2.9|no need for warning me about things
+C|PAUSE|2.9|dont do any warning me about things
+C|RESUME|2.9|start warning me about things
+C|RESUME|2.9|resume warning me about things
+C|RESUME|2.9|enable warning me about things
+C|RESUME|2.9|turn on warning me about things
+C|RESUME|2.9|switch on warning me about things
+C|RESUME|2.9|bring back warning me about things
+C|RESUME|2.9|go back to warning me about things
+C|RESUME|2.9|you can start warning me about things
+C|RESUME|2.9|you can resume warning me about things
+C|RESUME|2.9|begin warning me about things
+C|RESUME|2.9|do the warning me about things
+C|RESUME|2.9|keep warning me about things
+C|RESUME|2.9|restore warning me about things
+C|RESUME|2.9|warning me about things again
+C|RESUME|2.9|warning me about things back on
+C|PAUSE|2.9|warning me about things off
+C|PAUSE|2.9|stop nagging me
+C|PAUSE|2.9|quit nagging me
+C|PAUSE|2.9|disable nagging me
+C|PAUSE|2.9|turn off nagging me
+C|PAUSE|2.9|dont nagging me
+C|PAUSE|2.9|no more nagging me
+C|PAUSE|2.9|enough nagging me
+C|PAUSE|2.9|cut out nagging me
+C|PAUSE|2.9|cease nagging me
+C|PAUSE|2.9|end nagging me
+C|PAUSE|2.9|kill nagging me
+C|PAUSE|2.9|shut off nagging me
+C|PAUSE|2.9|switch off nagging me
+C|PAUSE|2.9|stop all the nagging me
+C|PAUSE|2.9|stop with the nagging me
+C|PAUSE|2.9|i dont want nagging me
+C|PAUSE|2.9|i dont need nagging me
+C|PAUSE|2.9|no need for nagging me
+C|PAUSE|2.9|dont do any nagging me
+C|RESUME|2.9|start nagging me
+C|RESUME|2.9|resume nagging me
+C|RESUME|2.9|enable nagging me
+C|RESUME|2.9|turn on nagging me
+C|RESUME|2.9|switch on nagging me
+C|RESUME|2.9|bring back nagging me
+C|RESUME|2.9|go back to nagging me
+C|RESUME|2.9|you can start nagging me
+C|RESUME|2.9|you can resume nagging me
+C|RESUME|2.9|begin nagging me
+C|RESUME|2.9|do the nagging me
+C|RESUME|2.9|keep nagging me
+C|RESUME|2.9|restore nagging me
+C|RESUME|2.9|nagging me again
+C|RESUME|2.9|nagging me back on
+C|PAUSE|2.9|nagging me off
+C|PAUSE|2.9|stop the nagging
+C|PAUSE|2.9|quit the nagging
+C|PAUSE|2.9|disable the nagging
+C|PAUSE|2.9|turn off the nagging
+C|PAUSE|2.9|dont the nagging
+C|PAUSE|2.9|no more the nagging
+C|PAUSE|2.9|enough the nagging
+C|PAUSE|2.9|cut out the nagging
+C|PAUSE|2.9|cease the nagging
+C|PAUSE|2.9|end the nagging
+C|PAUSE|2.9|kill the nagging
+C|PAUSE|2.9|shut off the nagging
+C|PAUSE|2.9|switch off the nagging
+C|PAUSE|2.9|stop all the the nagging
+C|PAUSE|2.9|stop with the the nagging
+C|PAUSE|2.9|i dont want the nagging
+C|PAUSE|2.9|i dont need the nagging
+C|PAUSE|2.9|no need for the nagging
+C|PAUSE|2.9|dont do any the nagging
+C|RESUME|2.9|start the nagging
+C|RESUME|2.9|resume the nagging
+C|RESUME|2.9|enable the nagging
+C|RESUME|2.9|turn on the nagging
+C|RESUME|2.9|switch on the nagging
+C|RESUME|2.9|bring back the nagging
+C|RESUME|2.9|go back to the nagging
+C|RESUME|2.9|you can start the nagging
+C|RESUME|2.9|you can resume the nagging
+C|RESUME|2.9|begin the nagging
+C|RESUME|2.9|do the the nagging
+C|RESUME|2.9|keep the nagging
+C|RESUME|2.9|restore the nagging
+C|RESUME|2.9|the nagging again
+C|RESUME|2.9|the nagging back on
+C|PAUSE|2.9|the nagging off
+C|PAUSE|2.9|stop telling me about creepers
+C|PAUSE|2.9|quit telling me about creepers
+C|PAUSE|2.9|disable telling me about creepers
+C|PAUSE|2.9|turn off telling me about creepers
+C|PAUSE|2.9|dont telling me about creepers
+C|PAUSE|2.9|no more telling me about creepers
+C|PAUSE|2.9|enough telling me about creepers
+C|PAUSE|2.9|cut out telling me about creepers
+C|PAUSE|2.9|cease telling me about creepers
+C|PAUSE|2.9|end telling me about creepers
+C|PAUSE|2.9|kill telling me about creepers
+C|PAUSE|2.9|shut off telling me about creepers
+C|PAUSE|2.9|switch off telling me about creepers
+C|PAUSE|2.9|stop all the telling me about creepers
+C|PAUSE|2.9|stop with the telling me about creepers
+C|PAUSE|2.9|i dont want telling me about creepers
+C|PAUSE|2.9|i dont need telling me about creepers
+C|PAUSE|2.9|no need for telling me about creepers
+C|PAUSE|2.9|dont do any telling me about creepers
+C|RESUME|2.9|start telling me about creepers
+C|RESUME|2.9|resume telling me about creepers
+C|RESUME|2.9|enable telling me about creepers
+C|RESUME|2.9|turn on telling me about creepers
+C|RESUME|2.9|switch on telling me about creepers
+C|RESUME|2.9|bring back telling me about creepers
+C|RESUME|2.9|go back to telling me about creepers
+C|RESUME|2.9|you can start telling me about creepers
+C|RESUME|2.9|you can resume telling me about creepers
+C|RESUME|2.9|begin telling me about creepers
+C|RESUME|2.9|do the telling me about creepers
+C|RESUME|2.9|keep telling me about creepers
+C|RESUME|2.9|restore telling me about creepers
+C|RESUME|2.9|telling me about creepers again
+C|RESUME|2.9|telling me about creepers back on
+C|PAUSE|2.9|telling me about creepers off
+C|PAUSE|2.9|stop heads up
+C|PAUSE|2.9|quit heads up
+C|PAUSE|2.9|disable heads up
+C|PAUSE|2.9|turn off heads up
+C|PAUSE|2.9|dont heads up
+C|PAUSE|2.9|no more heads up
+C|PAUSE|2.9|enough heads up
+C|PAUSE|2.9|cut out heads up
+C|PAUSE|2.9|cease heads up
+C|PAUSE|2.9|end heads up
+C|PAUSE|2.9|kill heads up
+C|PAUSE|2.9|shut off heads up
+C|PAUSE|2.9|switch off heads up
+C|PAUSE|2.9|stop all the heads up
+C|PAUSE|2.9|stop with the heads up
+C|PAUSE|2.9|i dont want heads up
+C|PAUSE|2.9|i dont need heads up
+C|PAUSE|2.9|no need for heads up
+C|PAUSE|2.9|dont do any heads up
+C|RESUME|2.9|start heads up
+C|RESUME|2.9|resume heads up
+C|RESUME|2.9|enable heads up
+C|RESUME|2.9|turn on heads up
+C|RESUME|2.9|switch on heads up
+C|RESUME|2.9|bring back heads up
+C|RESUME|2.9|go back to heads up
+C|RESUME|2.9|you can start heads up
+C|RESUME|2.9|you can resume heads up
+C|RESUME|2.9|begin heads up
+C|RESUME|2.9|do the heads up
+C|RESUME|2.9|keep heads up
+C|RESUME|2.9|restore heads up
+C|RESUME|2.9|heads up again
+C|RESUME|2.9|heads up back on
+C|PAUSE|2.9|heads up off
+C|PAUSE|2.9|stop the heads up
+C|PAUSE|2.9|quit the heads up
+C|PAUSE|2.9|disable the heads up
+C|PAUSE|2.9|turn off the heads up
+C|PAUSE|2.9|dont the heads up
+C|PAUSE|2.9|no more the heads up
+C|PAUSE|2.9|enough the heads up
+C|PAUSE|2.9|cut out the heads up
+C|PAUSE|2.9|cease the heads up
+C|PAUSE|2.9|end the heads up
+C|PAUSE|2.9|kill the heads up
+C|PAUSE|2.9|shut off the heads up
+C|PAUSE|2.9|switch off the heads up
+C|PAUSE|2.9|stop all the the heads up
+C|PAUSE|2.9|stop with the the heads up
+C|PAUSE|2.9|i dont want the heads up
+C|PAUSE|2.9|i dont need the heads up
+C|PAUSE|2.9|no need for the heads up
+C|PAUSE|2.9|dont do any the heads up
+C|RESUME|2.9|start the heads up
+C|RESUME|2.9|resume the heads up
+C|RESUME|2.9|enable the heads up
+C|RESUME|2.9|turn on the heads up
+C|RESUME|2.9|switch on the heads up
+C|RESUME|2.9|bring back the heads up
+C|RESUME|2.9|go back to the heads up
+C|RESUME|2.9|you can start the heads up
+C|RESUME|2.9|you can resume the heads up
+C|RESUME|2.9|begin the heads up
+C|RESUME|2.9|do the the heads up
+C|RESUME|2.9|keep the heads up
+C|RESUME|2.9|restore the heads up
+C|RESUME|2.9|the heads up again
+C|RESUME|2.9|the heads up back on
+C|PAUSE|2.9|the heads up off
+C|PAUSE|2.9|stop commenting
+C|PAUSE|2.9|quit commenting
+C|PAUSE|2.9|disable commenting
+C|PAUSE|2.9|turn off commenting
+C|PAUSE|2.9|dont commenting
+C|PAUSE|2.9|no more commenting
+C|PAUSE|2.9|enough commenting
+C|PAUSE|2.9|cut out commenting
+C|PAUSE|2.9|cease commenting
+C|PAUSE|2.9|end commenting
+C|PAUSE|2.9|kill commenting
+C|PAUSE|2.9|shut off commenting
+C|PAUSE|2.9|switch off commenting
+C|PAUSE|2.9|stop all the commenting
+C|PAUSE|2.9|stop with the commenting
+C|PAUSE|2.9|i dont want commenting
+C|PAUSE|2.9|i dont need commenting
+C|PAUSE|2.9|no need for commenting
+C|PAUSE|2.9|dont do any commenting
+C|RESUME|2.9|start commenting
+C|RESUME|2.9|resume commenting
+C|RESUME|2.9|enable commenting
+C|RESUME|2.9|turn on commenting
+C|RESUME|2.9|switch on commenting
+C|RESUME|2.9|bring back commenting
+C|RESUME|2.9|go back to commenting
+C|RESUME|2.9|you can start commenting
+C|RESUME|2.9|you can resume commenting
+C|RESUME|2.9|begin commenting
+C|RESUME|2.9|do the commenting
+C|RESUME|2.9|keep commenting
+C|RESUME|2.9|restore commenting
+C|RESUME|2.9|commenting again
+C|RESUME|2.9|commenting back on
+C|PAUSE|2.9|commenting off
+C|PAUSE|2.9|stop comments
+C|PAUSE|2.9|quit comments
+C|PAUSE|2.9|disable comments
+C|PAUSE|2.9|turn off comments
+C|PAUSE|2.9|dont comments
+C|PAUSE|2.9|no more comments
+C|PAUSE|2.9|enough comments
+C|PAUSE|2.9|cut out comments
+C|PAUSE|2.9|cease comments
+C|PAUSE|2.9|end comments
+C|PAUSE|2.9|kill comments
+C|PAUSE|2.9|shut off comments
+C|PAUSE|2.9|switch off comments
+C|PAUSE|2.9|stop all the comments
+C|PAUSE|2.9|stop with the comments
+C|PAUSE|2.9|i dont want comments
+C|PAUSE|2.9|i dont need comments
+C|PAUSE|2.9|no need for comments
+C|PAUSE|2.9|dont do any comments
+C|RESUME|2.9|start comments
+C|RESUME|2.9|resume comments
+C|RESUME|2.9|enable comments
+C|RESUME|2.9|turn on comments
+C|RESUME|2.9|switch on comments
+C|RESUME|2.9|bring back comments
+C|RESUME|2.9|go back to comments
+C|RESUME|2.9|you can start comments
+C|RESUME|2.9|you can resume comments
+C|RESUME|2.9|begin comments
+C|RESUME|2.9|do the comments
+C|RESUME|2.9|keep comments
+C|RESUME|2.9|restore comments
+C|RESUME|2.9|comments again
+C|RESUME|2.9|comments back on
+C|PAUSE|2.9|comments off
+C|PAUSE|2.9|stop the comments
+C|PAUSE|2.9|quit the comments
+C|PAUSE|2.9|disable the comments
+C|PAUSE|2.9|turn off the comments
+C|PAUSE|2.9|dont the comments
+C|PAUSE|2.9|no more the comments
+C|PAUSE|2.9|enough the comments
+C|PAUSE|2.9|cut out the comments
+C|PAUSE|2.9|cease the comments
+C|PAUSE|2.9|end the comments
+C|PAUSE|2.9|kill the comments
+C|PAUSE|2.9|shut off the comments
+C|PAUSE|2.9|switch off the comments
+C|PAUSE|2.9|stop all the the comments
+C|PAUSE|2.9|stop with the the comments
+C|PAUSE|2.9|i dont want the comments
+C|PAUSE|2.9|i dont need the comments
+C|PAUSE|2.9|no need for the comments
+C|PAUSE|2.9|dont do any the comments
+C|RESUME|2.9|start the comments
+C|RESUME|2.9|resume the comments
+C|RESUME|2.9|enable the comments
+C|RESUME|2.9|turn on the comments
+C|RESUME|2.9|switch on the comments
+C|RESUME|2.9|bring back the comments
+C|RESUME|2.9|go back to the comments
+C|RESUME|2.9|you can start the comments
+C|RESUME|2.9|you can resume the comments
+C|RESUME|2.9|begin the comments
+C|RESUME|2.9|do the the comments
+C|RESUME|2.9|keep the comments
+C|RESUME|2.9|restore the comments
+C|RESUME|2.9|the comments again
+C|RESUME|2.9|the comments back on
+C|PAUSE|2.9|the comments off
+C|PAUSE|2.9|stop commenting on fights
+C|PAUSE|2.9|quit commenting on fights
+C|PAUSE|2.9|disable commenting on fights
+C|PAUSE|2.9|turn off commenting on fights
+C|PAUSE|2.9|dont commenting on fights
+C|PAUSE|2.9|no more commenting on fights
+C|PAUSE|2.9|enough commenting on fights
+C|PAUSE|2.9|cut out commenting on fights
+C|PAUSE|2.9|cease commenting on fights
+C|PAUSE|2.9|end commenting on fights
+C|PAUSE|2.9|kill commenting on fights
+C|PAUSE|2.9|shut off commenting on fights
+C|PAUSE|2.9|switch off commenting on fights
+C|PAUSE|2.9|stop all the commenting on fights
+C|PAUSE|2.9|stop with the commenting on fights
+C|PAUSE|2.9|i dont want commenting on fights
+C|PAUSE|2.9|i dont need commenting on fights
+C|PAUSE|2.9|no need for commenting on fights
+C|PAUSE|2.9|dont do any commenting on fights
+C|RESUME|2.9|start commenting on fights
+C|RESUME|2.9|resume commenting on fights
+C|RESUME|2.9|enable commenting on fights
+C|RESUME|2.9|turn on commenting on fights
+C|RESUME|2.9|switch on commenting on fights
+C|RESUME|2.9|bring back commenting on fights
+C|RESUME|2.9|go back to commenting on fights
+C|RESUME|2.9|you can start commenting on fights
+C|RESUME|2.9|you can resume commenting on fights
+C|RESUME|2.9|begin commenting on fights
+C|RESUME|2.9|do the commenting on fights
+C|RESUME|2.9|keep commenting on fights
+C|RESUME|2.9|restore commenting on fights
+C|RESUME|2.9|commenting on fights again
+C|RESUME|2.9|commenting on fights back on
+C|PAUSE|2.9|commenting on fights off
+C|PAUSE|2.9|stop commenting on my fights
+C|PAUSE|2.9|quit commenting on my fights
+C|PAUSE|2.9|disable commenting on my fights
+C|PAUSE|2.9|turn off commenting on my fights
+C|PAUSE|2.9|dont commenting on my fights
+C|PAUSE|2.9|no more commenting on my fights
+C|PAUSE|2.9|enough commenting on my fights
+C|PAUSE|2.9|cut out commenting on my fights
+C|PAUSE|2.9|cease commenting on my fights
+C|PAUSE|2.9|end commenting on my fights
+C|PAUSE|2.9|kill commenting on my fights
+C|PAUSE|2.9|shut off commenting on my fights
+C|PAUSE|2.9|switch off commenting on my fights
+C|PAUSE|2.9|stop all the commenting on my fights
+C|PAUSE|2.9|stop with the commenting on my fights
+C|PAUSE|2.9|i dont want commenting on my fights
+C|PAUSE|2.9|i dont need commenting on my fights
+C|PAUSE|2.9|no need for commenting on my fights
+C|PAUSE|2.9|dont do any commenting on my fights
+C|RESUME|2.9|start commenting on my fights
+C|RESUME|2.9|resume commenting on my fights
+C|RESUME|2.9|enable commenting on my fights
+C|RESUME|2.9|turn on commenting on my fights
+C|RESUME|2.9|switch on commenting on my fights
+C|RESUME|2.9|bring back commenting on my fights
+C|RESUME|2.9|go back to commenting on my fights
+C|RESUME|2.9|you can start commenting on my fights
+C|RESUME|2.9|you can resume commenting on my fights
+C|RESUME|2.9|begin commenting on my fights
+C|RESUME|2.9|do the commenting on my fights
+C|RESUME|2.9|keep commenting on my fights
+C|RESUME|2.9|restore commenting on my fights
+C|RESUME|2.9|commenting on my fights again
+C|RESUME|2.9|commenting on my fights back on
+C|PAUSE|2.9|commenting on my fights off
+C|PAUSE|2.9|stop commenting on kills
+C|PAUSE|2.9|quit commenting on kills
+C|PAUSE|2.9|disable commenting on kills
+C|PAUSE|2.9|turn off commenting on kills
+C|PAUSE|2.9|dont commenting on kills
+C|PAUSE|2.9|no more commenting on kills
+C|PAUSE|2.9|enough commenting on kills
+C|PAUSE|2.9|cut out commenting on kills
+C|PAUSE|2.9|cease commenting on kills
+C|PAUSE|2.9|end commenting on kills
+C|PAUSE|2.9|kill commenting on kills
+C|PAUSE|2.9|shut off commenting on kills
+C|PAUSE|2.9|switch off commenting on kills
+C|PAUSE|2.9|stop all the commenting on kills
+C|PAUSE|2.9|stop with the commenting on kills
+C|PAUSE|2.9|i dont want commenting on kills
+C|PAUSE|2.9|i dont need commenting on kills
+C|PAUSE|2.9|no need for commenting on kills
+C|PAUSE|2.9|dont do any commenting on kills
+C|RESUME|2.9|start commenting on kills
+C|RESUME|2.9|resume commenting on kills
+C|RESUME|2.9|enable commenting on kills
+C|RESUME|2.9|turn on commenting on kills
+C|RESUME|2.9|switch on commenting on kills
+C|RESUME|2.9|bring back commenting on kills
+C|RESUME|2.9|go back to commenting on kills
+C|RESUME|2.9|you can start commenting on kills
+C|RESUME|2.9|you can resume commenting on kills
+C|RESUME|2.9|begin commenting on kills
+C|RESUME|2.9|do the commenting on kills
+C|RESUME|2.9|keep commenting on kills
+C|RESUME|2.9|restore commenting on kills
+C|RESUME|2.9|commenting on kills again
+C|RESUME|2.9|commenting on kills back on
+C|PAUSE|2.9|commenting on kills off
+C|PAUSE|2.9|stop commenting on things
+C|PAUSE|2.9|quit commenting on things
+C|PAUSE|2.9|disable commenting on things
+C|PAUSE|2.9|turn off commenting on things
+C|PAUSE|2.9|dont commenting on things
+C|PAUSE|2.9|no more commenting on things
+C|PAUSE|2.9|enough commenting on things
+C|PAUSE|2.9|cut out commenting on things
+C|PAUSE|2.9|cease commenting on things
+C|PAUSE|2.9|end commenting on things
+C|PAUSE|2.9|kill commenting on things
+C|PAUSE|2.9|shut off commenting on things
+C|PAUSE|2.9|switch off commenting on things
+C|PAUSE|2.9|stop all the commenting on things
+C|PAUSE|2.9|stop with the commenting on things
+C|PAUSE|2.9|i dont want commenting on things
+C|PAUSE|2.9|i dont need commenting on things
+C|PAUSE|2.9|no need for commenting on things
+C|PAUSE|2.9|dont do any commenting on things
+C|RESUME|2.9|start commenting on things
+C|RESUME|2.9|resume commenting on things
+C|RESUME|2.9|enable commenting on things
+C|RESUME|2.9|turn on commenting on things
+C|RESUME|2.9|switch on commenting on things
+C|RESUME|2.9|bring back commenting on things
+C|RESUME|2.9|go back to commenting on things
+C|RESUME|2.9|you can start commenting on things
+C|RESUME|2.9|you can resume commenting on things
+C|RESUME|2.9|begin commenting on things
+C|RESUME|2.9|do the commenting on things
+C|RESUME|2.9|keep commenting on things
+C|RESUME|2.9|restore commenting on things
+C|RESUME|2.9|commenting on things again
+C|RESUME|2.9|commenting on things back on
+C|PAUSE|2.9|commenting on things off
+C|PAUSE|2.9|stop remarking
+C|PAUSE|2.9|quit remarking
+C|PAUSE|2.9|disable remarking
+C|PAUSE|2.9|turn off remarking
+C|PAUSE|2.9|dont remarking
+C|PAUSE|2.9|no more remarking
+C|PAUSE|2.9|enough remarking
+C|PAUSE|2.9|cut out remarking
+C|PAUSE|2.9|cease remarking
+C|PAUSE|2.9|end remarking
+C|PAUSE|2.9|kill remarking
+C|PAUSE|2.9|shut off remarking
+C|PAUSE|2.9|switch off remarking
+C|PAUSE|2.9|stop all the remarking
+C|PAUSE|2.9|stop with the remarking
+C|PAUSE|2.9|i dont want remarking
+C|PAUSE|2.9|i dont need remarking
+C|PAUSE|2.9|no need for remarking
+C|PAUSE|2.9|dont do any remarking
+C|RESUME|2.9|start remarking
+C|RESUME|2.9|resume remarking
+C|RESUME|2.9|enable remarking
+C|RESUME|2.9|turn on remarking
+C|RESUME|2.9|switch on remarking
+C|RESUME|2.9|bring back remarking
+C|RESUME|2.9|go back to remarking
+C|RESUME|2.9|you can start remarking
+C|RESUME|2.9|you can resume remarking
+C|RESUME|2.9|begin remarking
+C|RESUME|2.9|do the remarking
+C|RESUME|2.9|keep remarking
+C|RESUME|2.9|restore remarking
+C|RESUME|2.9|remarking again
+C|RESUME|2.9|remarking back on
+C|PAUSE|2.9|remarking off
+C|PAUSE|2.9|stop remarks
+C|PAUSE|2.9|quit remarks
+C|PAUSE|2.9|disable remarks
+C|PAUSE|2.9|turn off remarks
+C|PAUSE|2.9|dont remarks
+C|PAUSE|2.9|no more remarks
+C|PAUSE|2.9|enough remarks
+C|PAUSE|2.9|cut out remarks
+C|PAUSE|2.9|cease remarks
+C|PAUSE|2.9|end remarks
+C|PAUSE|2.9|kill remarks
+C|PAUSE|2.9|shut off remarks
+C|PAUSE|2.9|switch off remarks
+C|PAUSE|2.9|stop all the remarks
+C|PAUSE|2.9|stop with the remarks
+C|PAUSE|2.9|i dont want remarks
+C|PAUSE|2.9|i dont need remarks
+C|PAUSE|2.9|no need for remarks
+C|PAUSE|2.9|dont do any remarks
+C|RESUME|2.9|start remarks
+C|RESUME|2.9|resume remarks
+C|RESUME|2.9|enable remarks
+C|RESUME|2.9|turn on remarks
+C|RESUME|2.9|switch on remarks
+C|RESUME|2.9|bring back remarks
+C|RESUME|2.9|go back to remarks
+C|RESUME|2.9|you can start remarks
+C|RESUME|2.9|you can resume remarks
+C|RESUME|2.9|begin remarks
+C|RESUME|2.9|do the remarks
+C|RESUME|2.9|keep remarks
+C|RESUME|2.9|restore remarks
+C|RESUME|2.9|remarks again
+C|RESUME|2.9|remarks back on
+C|PAUSE|2.9|remarks off
+C|PAUSE|2.9|stop the remarks
+C|PAUSE|2.9|quit the remarks
+C|PAUSE|2.9|disable the remarks
+C|PAUSE|2.9|turn off the remarks
+C|PAUSE|2.9|dont the remarks
+C|PAUSE|2.9|no more the remarks
+C|PAUSE|2.9|enough the remarks
+C|PAUSE|2.9|cut out the remarks
+C|PAUSE|2.9|cease the remarks
+C|PAUSE|2.9|end the remarks
+C|PAUSE|2.9|kill the remarks
+C|PAUSE|2.9|shut off the remarks
+C|PAUSE|2.9|switch off the remarks
+C|PAUSE|2.9|stop all the the remarks
+C|PAUSE|2.9|stop with the the remarks
+C|PAUSE|2.9|i dont want the remarks
+C|PAUSE|2.9|i dont need the remarks
+C|PAUSE|2.9|no need for the remarks
+C|PAUSE|2.9|dont do any the remarks
+C|RESUME|2.9|start the remarks
+C|RESUME|2.9|resume the remarks
+C|RESUME|2.9|enable the remarks
+C|RESUME|2.9|turn on the remarks
+C|RESUME|2.9|switch on the remarks
+C|RESUME|2.9|bring back the remarks
+C|RESUME|2.9|go back to the remarks
+C|RESUME|2.9|you can start the remarks
+C|RESUME|2.9|you can resume the remarks
+C|RESUME|2.9|begin the remarks
+C|RESUME|2.9|do the the remarks
+C|RESUME|2.9|keep the remarks
+C|RESUME|2.9|restore the remarks
+C|RESUME|2.9|the remarks again
+C|RESUME|2.9|the remarks back on
+C|PAUSE|2.9|the remarks off
+C|PAUSE|2.9|stop quipping
+C|PAUSE|2.9|quit quipping
+C|PAUSE|2.9|disable quipping
+C|PAUSE|2.9|turn off quipping
+C|PAUSE|2.9|dont quipping
+C|PAUSE|2.9|no more quipping
+C|PAUSE|2.9|enough quipping
+C|PAUSE|2.9|cut out quipping
+C|PAUSE|2.9|cease quipping
+C|PAUSE|2.9|end quipping
+C|PAUSE|2.9|kill quipping
+C|PAUSE|2.9|shut off quipping
+C|PAUSE|2.9|switch off quipping
+C|PAUSE|2.9|stop all the quipping
+C|PAUSE|2.9|stop with the quipping
+C|PAUSE|2.9|i dont want quipping
+C|PAUSE|2.9|i dont need quipping
+C|PAUSE|2.9|no need for quipping
+C|PAUSE|2.9|dont do any quipping
+C|RESUME|2.9|start quipping
+C|RESUME|2.9|resume quipping
+C|RESUME|2.9|enable quipping
+C|RESUME|2.9|turn on quipping
+C|RESUME|2.9|switch on quipping
+C|RESUME|2.9|bring back quipping
+C|RESUME|2.9|go back to quipping
+C|RESUME|2.9|you can start quipping
+C|RESUME|2.9|you can resume quipping
+C|RESUME|2.9|begin quipping
+C|RESUME|2.9|do the quipping
+C|RESUME|2.9|keep quipping
+C|RESUME|2.9|restore quipping
+C|RESUME|2.9|quipping again
+C|RESUME|2.9|quipping back on
+C|PAUSE|2.9|quipping off
+C|PAUSE|2.9|stop the quips
+C|PAUSE|2.9|quit the quips
+C|PAUSE|2.9|disable the quips
+C|PAUSE|2.9|turn off the quips
+C|PAUSE|2.9|dont the quips
+C|PAUSE|2.9|no more the quips
+C|PAUSE|2.9|enough the quips
+C|PAUSE|2.9|cut out the quips
+C|PAUSE|2.9|cease the quips
+C|PAUSE|2.9|end the quips
+C|PAUSE|2.9|kill the quips
+C|PAUSE|2.9|shut off the quips
+C|PAUSE|2.9|switch off the quips
+C|PAUSE|2.9|stop all the the quips
+C|PAUSE|2.9|stop with the the quips
+C|PAUSE|2.9|i dont want the quips
+C|PAUSE|2.9|i dont need the quips
+C|PAUSE|2.9|no need for the quips
+C|PAUSE|2.9|dont do any the quips
+C|RESUME|2.9|start the quips
+C|RESUME|2.9|resume the quips
+C|RESUME|2.9|enable the quips
+C|RESUME|2.9|turn on the quips
+C|RESUME|2.9|switch on the quips
+C|RESUME|2.9|bring back the quips
+C|RESUME|2.9|go back to the quips
+C|RESUME|2.9|you can start the quips
+C|RESUME|2.9|you can resume the quips
+C|RESUME|2.9|begin the quips
+C|RESUME|2.9|do the the quips
+C|RESUME|2.9|keep the quips
+C|RESUME|2.9|restore the quips
+C|RESUME|2.9|the quips again
+C|RESUME|2.9|the quips back on
+C|PAUSE|2.9|the quips off
+C|PAUSE|2.9|stop congratulating me
+C|PAUSE|2.9|quit congratulating me
+C|PAUSE|2.9|disable congratulating me
+C|PAUSE|2.9|turn off congratulating me
+C|PAUSE|2.9|dont congratulating me
+C|PAUSE|2.9|no more congratulating me
+C|PAUSE|2.9|enough congratulating me
+C|PAUSE|2.9|cut out congratulating me
+C|PAUSE|2.9|cease congratulating me
+C|PAUSE|2.9|end congratulating me
+C|PAUSE|2.9|kill congratulating me
+C|PAUSE|2.9|shut off congratulating me
+C|PAUSE|2.9|switch off congratulating me
+C|PAUSE|2.9|stop all the congratulating me
+C|PAUSE|2.9|stop with the congratulating me
+C|PAUSE|2.9|i dont want congratulating me
+C|PAUSE|2.9|i dont need congratulating me
+C|PAUSE|2.9|no need for congratulating me
+C|PAUSE|2.9|dont do any congratulating me
+C|RESUME|2.9|start congratulating me
+C|RESUME|2.9|resume congratulating me
+C|RESUME|2.9|enable congratulating me
+C|RESUME|2.9|turn on congratulating me
+C|RESUME|2.9|switch on congratulating me
+C|RESUME|2.9|bring back congratulating me
+C|RESUME|2.9|go back to congratulating me
+C|RESUME|2.9|you can start congratulating me
+C|RESUME|2.9|you can resume congratulating me
+C|RESUME|2.9|begin congratulating me
+C|RESUME|2.9|do the congratulating me
+C|RESUME|2.9|keep congratulating me
+C|RESUME|2.9|restore congratulating me
+C|RESUME|2.9|congratulating me again
+C|RESUME|2.9|congratulating me back on
+C|PAUSE|2.9|congratulating me off
+C|PAUSE|2.9|stop reacting to things
+C|PAUSE|2.9|quit reacting to things
+C|PAUSE|2.9|disable reacting to things
+C|PAUSE|2.9|turn off reacting to things
+C|PAUSE|2.9|dont reacting to things
+C|PAUSE|2.9|no more reacting to things
+C|PAUSE|2.9|enough reacting to things
+C|PAUSE|2.9|cut out reacting to things
+C|PAUSE|2.9|cease reacting to things
+C|PAUSE|2.9|end reacting to things
+C|PAUSE|2.9|kill reacting to things
+C|PAUSE|2.9|shut off reacting to things
+C|PAUSE|2.9|switch off reacting to things
+C|PAUSE|2.9|stop all the reacting to things
+C|PAUSE|2.9|stop with the reacting to things
+C|PAUSE|2.9|i dont want reacting to things
+C|PAUSE|2.9|i dont need reacting to things
+C|PAUSE|2.9|no need for reacting to things
+C|PAUSE|2.9|dont do any reacting to things
+C|RESUME|2.9|start reacting to things
+C|RESUME|2.9|resume reacting to things
+C|RESUME|2.9|enable reacting to things
+C|RESUME|2.9|turn on reacting to things
+C|RESUME|2.9|switch on reacting to things
+C|RESUME|2.9|bring back reacting to things
+C|RESUME|2.9|go back to reacting to things
+C|RESUME|2.9|you can start reacting to things
+C|RESUME|2.9|you can resume reacting to things
+C|RESUME|2.9|begin reacting to things
+C|RESUME|2.9|do the reacting to things
+C|RESUME|2.9|keep reacting to things
+C|RESUME|2.9|restore reacting to things
+C|RESUME|2.9|reacting to things again
+C|RESUME|2.9|reacting to things back on
+C|PAUSE|2.9|reacting to things off
+C|PAUSE|2.9|stop the reactions
+C|PAUSE|2.9|quit the reactions
+C|PAUSE|2.9|disable the reactions
+C|PAUSE|2.9|turn off the reactions
+C|PAUSE|2.9|dont the reactions
+C|PAUSE|2.9|no more the reactions
+C|PAUSE|2.9|enough the reactions
+C|PAUSE|2.9|cut out the reactions
+C|PAUSE|2.9|cease the reactions
+C|PAUSE|2.9|end the reactions
+C|PAUSE|2.9|kill the reactions
+C|PAUSE|2.9|shut off the reactions
+C|PAUSE|2.9|switch off the reactions
+C|PAUSE|2.9|stop all the the reactions
+C|PAUSE|2.9|stop with the the reactions
+C|PAUSE|2.9|i dont want the reactions
+C|PAUSE|2.9|i dont need the reactions
+C|PAUSE|2.9|no need for the reactions
+C|PAUSE|2.9|dont do any the reactions
+C|RESUME|2.9|start the reactions
+C|RESUME|2.9|resume the reactions
+C|RESUME|2.9|enable the reactions
+C|RESUME|2.9|turn on the reactions
+C|RESUME|2.9|switch on the reactions
+C|RESUME|2.9|bring back the reactions
+C|RESUME|2.9|go back to the reactions
+C|RESUME|2.9|you can start the reactions
+C|RESUME|2.9|you can resume the reactions
+C|RESUME|2.9|begin the reactions
+C|RESUME|2.9|do the the reactions
+C|RESUME|2.9|keep the reactions
+C|RESUME|2.9|restore the reactions
+C|RESUME|2.9|the reactions again
+C|RESUME|2.9|the reactions back on
+C|PAUSE|2.9|the reactions off
+C|PAUSE|2.9|stop making comments
+C|PAUSE|2.9|quit making comments
+C|PAUSE|2.9|disable making comments
+C|PAUSE|2.9|turn off making comments
+C|PAUSE|2.9|dont making comments
+C|PAUSE|2.9|no more making comments
+C|PAUSE|2.9|enough making comments
+C|PAUSE|2.9|cut out making comments
+C|PAUSE|2.9|cease making comments
+C|PAUSE|2.9|end making comments
+C|PAUSE|2.9|kill making comments
+C|PAUSE|2.9|shut off making comments
+C|PAUSE|2.9|switch off making comments
+C|PAUSE|2.9|stop all the making comments
+C|PAUSE|2.9|stop with the making comments
+C|PAUSE|2.9|i dont want making comments
+C|PAUSE|2.9|i dont need making comments
+C|PAUSE|2.9|no need for making comments
+C|PAUSE|2.9|dont do any making comments
+C|RESUME|2.9|start making comments
+C|RESUME|2.9|resume making comments
+C|RESUME|2.9|enable making comments
+C|RESUME|2.9|turn on making comments
+C|RESUME|2.9|switch on making comments
+C|RESUME|2.9|bring back making comments
+C|RESUME|2.9|go back to making comments
+C|RESUME|2.9|you can start making comments
+C|RESUME|2.9|you can resume making comments
+C|RESUME|2.9|begin making comments
+C|RESUME|2.9|do the making comments
+C|RESUME|2.9|keep making comments
+C|RESUME|2.9|restore making comments
+C|RESUME|2.9|making comments again
+C|RESUME|2.9|making comments back on
+C|PAUSE|2.9|making comments off
+C|PAUSE|2.9|stop making remarks
+C|PAUSE|2.9|quit making remarks
+C|PAUSE|2.9|disable making remarks
+C|PAUSE|2.9|turn off making remarks
+C|PAUSE|2.9|dont making remarks
+C|PAUSE|2.9|no more making remarks
+C|PAUSE|2.9|enough making remarks
+C|PAUSE|2.9|cut out making remarks
+C|PAUSE|2.9|cease making remarks
+C|PAUSE|2.9|end making remarks
+C|PAUSE|2.9|kill making remarks
+C|PAUSE|2.9|shut off making remarks
+C|PAUSE|2.9|switch off making remarks
+C|PAUSE|2.9|stop all the making remarks
+C|PAUSE|2.9|stop with the making remarks
+C|PAUSE|2.9|i dont want making remarks
+C|PAUSE|2.9|i dont need making remarks
+C|PAUSE|2.9|no need for making remarks
+C|PAUSE|2.9|dont do any making remarks
+C|RESUME|2.9|start making remarks
+C|RESUME|2.9|resume making remarks
+C|RESUME|2.9|enable making remarks
+C|RESUME|2.9|turn on making remarks
+C|RESUME|2.9|switch on making remarks
+C|RESUME|2.9|bring back making remarks
+C|RESUME|2.9|go back to making remarks
+C|RESUME|2.9|you can start making remarks
+C|RESUME|2.9|you can resume making remarks
+C|RESUME|2.9|begin making remarks
+C|RESUME|2.9|do the making remarks
+C|RESUME|2.9|keep making remarks
+C|RESUME|2.9|restore making remarks
+C|RESUME|2.9|making remarks again
+C|RESUME|2.9|making remarks back on
+C|PAUSE|2.9|making remarks off
+C|PAUSE|2.9|stop commentary
+C|PAUSE|2.9|quit commentary
+C|PAUSE|2.9|disable commentary
+C|PAUSE|2.9|turn off commentary
+C|PAUSE|2.9|dont commentary
+C|PAUSE|2.9|no more commentary
+C|PAUSE|2.9|enough commentary
+C|PAUSE|2.9|cut out commentary
+C|PAUSE|2.9|cease commentary
+C|PAUSE|2.9|end commentary
+C|PAUSE|2.9|kill commentary
+C|PAUSE|2.9|shut off commentary
+C|PAUSE|2.9|switch off commentary
+C|PAUSE|2.9|stop all the commentary
+C|PAUSE|2.9|stop with the commentary
+C|PAUSE|2.9|i dont want commentary
+C|PAUSE|2.9|i dont need commentary
+C|PAUSE|2.9|no need for commentary
+C|PAUSE|2.9|dont do any commentary
+C|RESUME|2.9|start commentary
+C|RESUME|2.9|resume commentary
+C|RESUME|2.9|enable commentary
+C|RESUME|2.9|turn on commentary
+C|RESUME|2.9|switch on commentary
+C|RESUME|2.9|bring back commentary
+C|RESUME|2.9|go back to commentary
+C|RESUME|2.9|you can start commentary
+C|RESUME|2.9|you can resume commentary
+C|RESUME|2.9|begin commentary
+C|RESUME|2.9|do the commentary
+C|RESUME|2.9|keep commentary
+C|RESUME|2.9|restore commentary
+C|RESUME|2.9|commentary again
+C|RESUME|2.9|commentary back on
+C|PAUSE|2.9|commentary off
+C|PAUSE|2.9|stop the commentary
+C|PAUSE|2.9|quit the commentary
+C|PAUSE|2.9|disable the commentary
+C|PAUSE|2.9|turn off the commentary
+C|PAUSE|2.9|dont the commentary
+C|PAUSE|2.9|no more the commentary
+C|PAUSE|2.9|enough the commentary
+C|PAUSE|2.9|cut out the commentary
+C|PAUSE|2.9|cease the commentary
+C|PAUSE|2.9|end the commentary
+C|PAUSE|2.9|kill the commentary
+C|PAUSE|2.9|shut off the commentary
+C|PAUSE|2.9|switch off the commentary
+C|PAUSE|2.9|stop all the the commentary
+C|PAUSE|2.9|stop with the the commentary
+C|PAUSE|2.9|i dont want the commentary
+C|PAUSE|2.9|i dont need the commentary
+C|PAUSE|2.9|no need for the commentary
+C|PAUSE|2.9|dont do any the commentary
+C|RESUME|2.9|start the commentary
+C|RESUME|2.9|resume the commentary
+C|RESUME|2.9|enable the commentary
+C|RESUME|2.9|turn on the commentary
+C|RESUME|2.9|switch on the commentary
+C|RESUME|2.9|bring back the commentary
+C|RESUME|2.9|go back to the commentary
+C|RESUME|2.9|you can start the commentary
+C|RESUME|2.9|you can resume the commentary
+C|RESUME|2.9|begin the commentary
+C|RESUME|2.9|do the the commentary
+C|RESUME|2.9|keep the commentary
+C|RESUME|2.9|restore the commentary
+C|RESUME|2.9|the commentary again
+C|RESUME|2.9|the commentary back on
+C|PAUSE|2.9|the commentary off
+C|PAUSE|2.9|stop the lore
+C|PAUSE|2.9|quit the lore
+C|PAUSE|2.9|disable the lore
+C|PAUSE|2.9|turn off the lore
+C|PAUSE|2.9|dont the lore
+C|PAUSE|2.9|no more the lore
+C|PAUSE|2.9|enough the lore
+C|PAUSE|2.9|cut out the lore
+C|PAUSE|2.9|cease the lore
+C|PAUSE|2.9|end the lore
+C|PAUSE|2.9|kill the lore
+C|PAUSE|2.9|shut off the lore
+C|PAUSE|2.9|switch off the lore
+C|PAUSE|2.9|stop all the the lore
+C|PAUSE|2.9|stop with the the lore
+C|PAUSE|2.9|i dont want the lore
+C|PAUSE|2.9|i dont need the lore
+C|PAUSE|2.9|no need for the lore
+C|PAUSE|2.9|dont do any the lore
+C|RESUME|2.9|start the lore
+C|RESUME|2.9|resume the lore
+C|RESUME|2.9|enable the lore
+C|RESUME|2.9|turn on the lore
+C|RESUME|2.9|switch on the lore
+C|RESUME|2.9|bring back the lore
+C|RESUME|2.9|go back to the lore
+C|RESUME|2.9|you can start the lore
+C|RESUME|2.9|you can resume the lore
+C|RESUME|2.9|begin the lore
+C|RESUME|2.9|do the the lore
+C|RESUME|2.9|keep the lore
+C|RESUME|2.9|restore the lore
+C|RESUME|2.9|the lore again
+C|RESUME|2.9|the lore back on
+C|PAUSE|2.9|the lore off
+C|PAUSE|2.9|stop lore hints
+C|PAUSE|2.9|quit lore hints
+C|PAUSE|2.9|disable lore hints
+C|PAUSE|2.9|turn off lore hints
+C|PAUSE|2.9|dont lore hints
+C|PAUSE|2.9|no more lore hints
+C|PAUSE|2.9|enough lore hints
+C|PAUSE|2.9|cut out lore hints
+C|PAUSE|2.9|cease lore hints
+C|PAUSE|2.9|end lore hints
+C|PAUSE|2.9|kill lore hints
+C|PAUSE|2.9|shut off lore hints
+C|PAUSE|2.9|switch off lore hints
+C|PAUSE|2.9|stop all the lore hints
+C|PAUSE|2.9|stop with the lore hints
+C|PAUSE|2.9|i dont want lore hints
+C|PAUSE|2.9|i dont need lore hints
+C|PAUSE|2.9|no need for lore hints
+C|PAUSE|2.9|dont do any lore hints
+C|RESUME|2.9|start lore hints
+C|RESUME|2.9|resume lore hints
+C|RESUME|2.9|enable lore hints
+C|RESUME|2.9|turn on lore hints
+C|RESUME|2.9|switch on lore hints
+C|RESUME|2.9|bring back lore hints
+C|RESUME|2.9|go back to lore hints
+C|RESUME|2.9|you can start lore hints
+C|RESUME|2.9|you can resume lore hints
+C|RESUME|2.9|begin lore hints
+C|RESUME|2.9|do the lore hints
+C|RESUME|2.9|keep lore hints
+C|RESUME|2.9|restore lore hints
+C|RESUME|2.9|lore hints again
+C|RESUME|2.9|lore hints back on
+C|PAUSE|2.9|lore hints off
+C|PAUSE|2.9|stop the lore hints
+C|PAUSE|2.9|quit the lore hints
+C|PAUSE|2.9|disable the lore hints
+C|PAUSE|2.9|turn off the lore hints
+C|PAUSE|2.9|dont the lore hints
+C|PAUSE|2.9|no more the lore hints
+C|PAUSE|2.9|enough the lore hints
+C|PAUSE|2.9|cut out the lore hints
+C|PAUSE|2.9|cease the lore hints
+C|PAUSE|2.9|end the lore hints
+C|PAUSE|2.9|kill the lore hints
+C|PAUSE|2.9|shut off the lore hints
+C|PAUSE|2.9|switch off the lore hints
+C|PAUSE|2.9|stop all the the lore hints
+C|PAUSE|2.9|stop with the the lore hints
+C|PAUSE|2.9|i dont want the lore hints
+C|PAUSE|2.9|i dont need the lore hints
+C|PAUSE|2.9|no need for the lore hints
+C|PAUSE|2.9|dont do any the lore hints
+C|RESUME|2.9|start the lore hints
+C|RESUME|2.9|resume the lore hints
+C|RESUME|2.9|enable the lore hints
+C|RESUME|2.9|turn on the lore hints
+C|RESUME|2.9|switch on the lore hints
+C|RESUME|2.9|bring back the lore hints
+C|RESUME|2.9|go back to the lore hints
+C|RESUME|2.9|you can start the lore hints
+C|RESUME|2.9|you can resume the lore hints
+C|RESUME|2.9|begin the lore hints
+C|RESUME|2.9|do the the lore hints
+C|RESUME|2.9|keep the lore hints
+C|RESUME|2.9|restore the lore hints
+C|RESUME|2.9|the lore hints again
+C|RESUME|2.9|the lore hints back on
+C|PAUSE|2.9|the lore hints off
+C|PAUSE|2.9|stop lore drops
+C|PAUSE|2.9|quit lore drops
+C|PAUSE|2.9|disable lore drops
+C|PAUSE|2.9|turn off lore drops
+C|PAUSE|2.9|dont lore drops
+C|PAUSE|2.9|no more lore drops
+C|PAUSE|2.9|enough lore drops
+C|PAUSE|2.9|cut out lore drops
+C|PAUSE|2.9|cease lore drops
+C|PAUSE|2.9|end lore drops
+C|PAUSE|2.9|kill lore drops
+C|PAUSE|2.9|shut off lore drops
+C|PAUSE|2.9|switch off lore drops
+C|PAUSE|2.9|stop all the lore drops
+C|PAUSE|2.9|stop with the lore drops
+C|PAUSE|2.9|i dont want lore drops
+C|PAUSE|2.9|i dont need lore drops
+C|PAUSE|2.9|no need for lore drops
+C|PAUSE|2.9|dont do any lore drops
+C|RESUME|2.9|start lore drops
+C|RESUME|2.9|resume lore drops
+C|RESUME|2.9|enable lore drops
+C|RESUME|2.9|turn on lore drops
+C|RESUME|2.9|switch on lore drops
+C|RESUME|2.9|bring back lore drops
+C|RESUME|2.9|go back to lore drops
+C|RESUME|2.9|you can start lore drops
+C|RESUME|2.9|you can resume lore drops
+C|RESUME|2.9|begin lore drops
+C|RESUME|2.9|do the lore drops
+C|RESUME|2.9|keep lore drops
+C|RESUME|2.9|restore lore drops
+C|RESUME|2.9|lore drops again
+C|RESUME|2.9|lore drops back on
+C|PAUSE|2.9|lore drops off
+C|PAUSE|2.9|stop the lore drops
+C|PAUSE|2.9|quit the lore drops
+C|PAUSE|2.9|disable the lore drops
+C|PAUSE|2.9|turn off the lore drops
+C|PAUSE|2.9|dont the lore drops
+C|PAUSE|2.9|no more the lore drops
+C|PAUSE|2.9|enough the lore drops
+C|PAUSE|2.9|cut out the lore drops
+C|PAUSE|2.9|cease the lore drops
+C|PAUSE|2.9|end the lore drops
+C|PAUSE|2.9|kill the lore drops
+C|PAUSE|2.9|shut off the lore drops
+C|PAUSE|2.9|switch off the lore drops
+C|PAUSE|2.9|stop all the the lore drops
+C|PAUSE|2.9|stop with the the lore drops
+C|PAUSE|2.9|i dont want the lore drops
+C|PAUSE|2.9|i dont need the lore drops
+C|PAUSE|2.9|no need for the lore drops
+C|PAUSE|2.9|dont do any the lore drops
+C|RESUME|2.9|start the lore drops
+C|RESUME|2.9|resume the lore drops
+C|RESUME|2.9|enable the lore drops
+C|RESUME|2.9|turn on the lore drops
+C|RESUME|2.9|switch on the lore drops
+C|RESUME|2.9|bring back the lore drops
+C|RESUME|2.9|go back to the lore drops
+C|RESUME|2.9|you can start the lore drops
+C|RESUME|2.9|you can resume the lore drops
+C|RESUME|2.9|begin the lore drops
+C|RESUME|2.9|do the the lore drops
+C|RESUME|2.9|keep the lore drops
+C|RESUME|2.9|restore the lore drops
+C|RESUME|2.9|the lore drops again
+C|RESUME|2.9|the lore drops back on
+C|PAUSE|2.9|the lore drops off
+C|PAUSE|2.9|stop telling me lore
+C|PAUSE|2.9|quit telling me lore
+C|PAUSE|2.9|disable telling me lore
+C|PAUSE|2.9|turn off telling me lore
+C|PAUSE|2.9|dont telling me lore
+C|PAUSE|2.9|no more telling me lore
+C|PAUSE|2.9|enough telling me lore
+C|PAUSE|2.9|cut out telling me lore
+C|PAUSE|2.9|cease telling me lore
+C|PAUSE|2.9|end telling me lore
+C|PAUSE|2.9|kill telling me lore
+C|PAUSE|2.9|shut off telling me lore
+C|PAUSE|2.9|switch off telling me lore
+C|PAUSE|2.9|stop all the telling me lore
+C|PAUSE|2.9|stop with the telling me lore
+C|PAUSE|2.9|i dont want telling me lore
+C|PAUSE|2.9|i dont need telling me lore
+C|PAUSE|2.9|no need for telling me lore
+C|PAUSE|2.9|dont do any telling me lore
+C|RESUME|2.9|start telling me lore
+C|RESUME|2.9|resume telling me lore
+C|RESUME|2.9|enable telling me lore
+C|RESUME|2.9|turn on telling me lore
+C|RESUME|2.9|switch on telling me lore
+C|RESUME|2.9|bring back telling me lore
+C|RESUME|2.9|go back to telling me lore
+C|RESUME|2.9|you can start telling me lore
+C|RESUME|2.9|you can resume telling me lore
+C|RESUME|2.9|begin telling me lore
+C|RESUME|2.9|do the telling me lore
+C|RESUME|2.9|keep telling me lore
+C|RESUME|2.9|restore telling me lore
+C|RESUME|2.9|telling me lore again
+C|RESUME|2.9|telling me lore back on
+C|PAUSE|2.9|telling me lore off
+C|PAUSE|2.9|stop telling me the lore
+C|PAUSE|2.9|quit telling me the lore
+C|PAUSE|2.9|disable telling me the lore
+C|PAUSE|2.9|turn off telling me the lore
+C|PAUSE|2.9|dont telling me the lore
+C|PAUSE|2.9|no more telling me the lore
+C|PAUSE|2.9|enough telling me the lore
+C|PAUSE|2.9|cut out telling me the lore
+C|PAUSE|2.9|cease telling me the lore
+C|PAUSE|2.9|end telling me the lore
+C|PAUSE|2.9|kill telling me the lore
+C|PAUSE|2.9|shut off telling me the lore
+C|PAUSE|2.9|switch off telling me the lore
+C|PAUSE|2.9|stop all the telling me the lore
+C|PAUSE|2.9|stop with the telling me the lore
+C|PAUSE|2.9|i dont want telling me the lore
+C|PAUSE|2.9|i dont need telling me the lore
+C|PAUSE|2.9|no need for telling me the lore
+C|PAUSE|2.9|dont do any telling me the lore
+C|RESUME|2.9|start telling me the lore
+C|RESUME|2.9|resume telling me the lore
+C|RESUME|2.9|enable telling me the lore
+C|RESUME|2.9|turn on telling me the lore
+C|RESUME|2.9|switch on telling me the lore
+C|RESUME|2.9|bring back telling me the lore
+C|RESUME|2.9|go back to telling me the lore
+C|RESUME|2.9|you can start telling me the lore
+C|RESUME|2.9|you can resume telling me the lore
+C|RESUME|2.9|begin telling me the lore
+C|RESUME|2.9|do the telling me the lore
+C|RESUME|2.9|keep telling me the lore
+C|RESUME|2.9|restore telling me the lore
+C|RESUME|2.9|telling me the lore again
+C|RESUME|2.9|telling me the lore back on
+C|PAUSE|2.9|telling me the lore off
+C|PAUSE|2.9|stop telling me the story
+C|PAUSE|2.9|quit telling me the story
+C|PAUSE|2.9|disable telling me the story
+C|PAUSE|2.9|turn off telling me the story
+C|PAUSE|2.9|dont telling me the story
+C|PAUSE|2.9|no more telling me the story
+C|PAUSE|2.9|enough telling me the story
+C|PAUSE|2.9|cut out telling me the story
+C|PAUSE|2.9|cease telling me the story
+C|PAUSE|2.9|end telling me the story
+C|PAUSE|2.9|kill telling me the story
+C|PAUSE|2.9|shut off telling me the story
+C|PAUSE|2.9|switch off telling me the story
+C|PAUSE|2.9|stop all the telling me the story
+C|PAUSE|2.9|stop with the telling me the story
+C|PAUSE|2.9|i dont want telling me the story
+C|PAUSE|2.9|i dont need telling me the story
+C|PAUSE|2.9|no need for telling me the story
+C|PAUSE|2.9|dont do any telling me the story
+C|RESUME|2.9|start telling me the story
+C|RESUME|2.9|resume telling me the story
+C|RESUME|2.9|enable telling me the story
+C|RESUME|2.9|turn on telling me the story
+C|RESUME|2.9|switch on telling me the story
+C|RESUME|2.9|bring back telling me the story
+C|RESUME|2.9|go back to telling me the story
+C|RESUME|2.9|you can start telling me the story
+C|RESUME|2.9|you can resume telling me the story
+C|RESUME|2.9|begin telling me the story
+C|RESUME|2.9|do the telling me the story
+C|RESUME|2.9|keep telling me the story
+C|RESUME|2.9|restore telling me the story
+C|RESUME|2.9|telling me the story again
+C|RESUME|2.9|telling me the story back on
+C|PAUSE|2.9|telling me the story off
+C|PAUSE|2.9|stop the story hints
+C|PAUSE|2.9|quit the story hints
+C|PAUSE|2.9|disable the story hints
+C|PAUSE|2.9|turn off the story hints
+C|PAUSE|2.9|dont the story hints
+C|PAUSE|2.9|no more the story hints
+C|PAUSE|2.9|enough the story hints
+C|PAUSE|2.9|cut out the story hints
+C|PAUSE|2.9|cease the story hints
+C|PAUSE|2.9|end the story hints
+C|PAUSE|2.9|kill the story hints
+C|PAUSE|2.9|shut off the story hints
+C|PAUSE|2.9|switch off the story hints
+C|PAUSE|2.9|stop all the the story hints
+C|PAUSE|2.9|stop with the the story hints
+C|PAUSE|2.9|i dont want the story hints
+C|PAUSE|2.9|i dont need the story hints
+C|PAUSE|2.9|no need for the story hints
+C|PAUSE|2.9|dont do any the story hints
+C|RESUME|2.9|start the story hints
+C|RESUME|2.9|resume the story hints
+C|RESUME|2.9|enable the story hints
+C|RESUME|2.9|turn on the story hints
+C|RESUME|2.9|switch on the story hints
+C|RESUME|2.9|bring back the story hints
+C|RESUME|2.9|go back to the story hints
+C|RESUME|2.9|you can start the story hints
+C|RESUME|2.9|you can resume the story hints
+C|RESUME|2.9|begin the story hints
+C|RESUME|2.9|do the the story hints
+C|RESUME|2.9|keep the story hints
+C|RESUME|2.9|restore the story hints
+C|RESUME|2.9|the story hints again
+C|RESUME|2.9|the story hints back on
+C|PAUSE|2.9|the story hints off
+C|PAUSE|2.9|stop spoilers
+C|PAUSE|2.9|quit spoilers
+C|PAUSE|2.9|disable spoilers
+C|PAUSE|2.9|turn off spoilers
+C|PAUSE|2.9|dont spoilers
+C|PAUSE|2.9|no more spoilers
+C|PAUSE|2.9|enough spoilers
+C|PAUSE|2.9|cut out spoilers
+C|PAUSE|2.9|cease spoilers
+C|PAUSE|2.9|end spoilers
+C|PAUSE|2.9|kill spoilers
+C|PAUSE|2.9|shut off spoilers
+C|PAUSE|2.9|switch off spoilers
+C|PAUSE|2.9|stop all the spoilers
+C|PAUSE|2.9|stop with the spoilers
+C|PAUSE|2.9|i dont want spoilers
+C|PAUSE|2.9|i dont need spoilers
+C|PAUSE|2.9|no need for spoilers
+C|PAUSE|2.9|dont do any spoilers
+C|RESUME|2.9|start spoilers
+C|RESUME|2.9|resume spoilers
+C|RESUME|2.9|enable spoilers
+C|RESUME|2.9|turn on spoilers
+C|RESUME|2.9|switch on spoilers
+C|RESUME|2.9|bring back spoilers
+C|RESUME|2.9|go back to spoilers
+C|RESUME|2.9|you can start spoilers
+C|RESUME|2.9|you can resume spoilers
+C|RESUME|2.9|begin spoilers
+C|RESUME|2.9|do the spoilers
+C|RESUME|2.9|keep spoilers
+C|RESUME|2.9|restore spoilers
+C|RESUME|2.9|spoilers again
+C|RESUME|2.9|spoilers back on
+C|PAUSE|2.9|spoilers off
+C|PAUSE|2.9|stop spoiling things
+C|PAUSE|2.9|quit spoiling things
+C|PAUSE|2.9|disable spoiling things
+C|PAUSE|2.9|turn off spoiling things
+C|PAUSE|2.9|dont spoiling things
+C|PAUSE|2.9|no more spoiling things
+C|PAUSE|2.9|enough spoiling things
+C|PAUSE|2.9|cut out spoiling things
+C|PAUSE|2.9|cease spoiling things
+C|PAUSE|2.9|end spoiling things
+C|PAUSE|2.9|kill spoiling things
+C|PAUSE|2.9|shut off spoiling things
+C|PAUSE|2.9|switch off spoiling things
+C|PAUSE|2.9|stop all the spoiling things
+C|PAUSE|2.9|stop with the spoiling things
+C|PAUSE|2.9|i dont want spoiling things
+C|PAUSE|2.9|i dont need spoiling things
+C|PAUSE|2.9|no need for spoiling things
+C|PAUSE|2.9|dont do any spoiling things
+C|RESUME|2.9|start spoiling things
+C|RESUME|2.9|resume spoiling things
+C|RESUME|2.9|enable spoiling things
+C|RESUME|2.9|turn on spoiling things
+C|RESUME|2.9|switch on spoiling things
+C|RESUME|2.9|bring back spoiling things
+C|RESUME|2.9|go back to spoiling things
+C|RESUME|2.9|you can start spoiling things
+C|RESUME|2.9|you can resume spoiling things
+C|RESUME|2.9|begin spoiling things
+C|RESUME|2.9|do the spoiling things
+C|RESUME|2.9|keep spoiling things
+C|RESUME|2.9|restore spoiling things
+C|RESUME|2.9|spoiling things again
+C|RESUME|2.9|spoiling things back on
+C|PAUSE|2.9|spoiling things off
+C|PAUSE|2.9|stop the spoilers
+C|PAUSE|2.9|quit the spoilers
+C|PAUSE|2.9|disable the spoilers
+C|PAUSE|2.9|turn off the spoilers
+C|PAUSE|2.9|dont the spoilers
+C|PAUSE|2.9|no more the spoilers
+C|PAUSE|2.9|enough the spoilers
+C|PAUSE|2.9|cut out the spoilers
+C|PAUSE|2.9|cease the spoilers
+C|PAUSE|2.9|end the spoilers
+C|PAUSE|2.9|kill the spoilers
+C|PAUSE|2.9|shut off the spoilers
+C|PAUSE|2.9|switch off the spoilers
+C|PAUSE|2.9|stop all the the spoilers
+C|PAUSE|2.9|stop with the the spoilers
+C|PAUSE|2.9|i dont want the spoilers
+C|PAUSE|2.9|i dont need the spoilers
+C|PAUSE|2.9|no need for the spoilers
+C|PAUSE|2.9|dont do any the spoilers
+C|RESUME|2.9|start the spoilers
+C|RESUME|2.9|resume the spoilers
+C|RESUME|2.9|enable the spoilers
+C|RESUME|2.9|turn on the spoilers
+C|RESUME|2.9|switch on the spoilers
+C|RESUME|2.9|bring back the spoilers
+C|RESUME|2.9|go back to the spoilers
+C|RESUME|2.9|you can start the spoilers
+C|RESUME|2.9|you can resume the spoilers
+C|RESUME|2.9|begin the spoilers
+C|RESUME|2.9|do the the spoilers
+C|RESUME|2.9|keep the spoilers
+C|RESUME|2.9|restore the spoilers
+C|RESUME|2.9|the spoilers again
+C|RESUME|2.9|the spoilers back on
+C|PAUSE|2.9|the spoilers off
+C|PAUSE|2.9|stop dropping hints
+C|PAUSE|2.9|quit dropping hints
+C|PAUSE|2.9|disable dropping hints
+C|PAUSE|2.9|turn off dropping hints
+C|PAUSE|2.9|dont dropping hints
+C|PAUSE|2.9|no more dropping hints
+C|PAUSE|2.9|enough dropping hints
+C|PAUSE|2.9|cut out dropping hints
+C|PAUSE|2.9|cease dropping hints
+C|PAUSE|2.9|end dropping hints
+C|PAUSE|2.9|kill dropping hints
+C|PAUSE|2.9|shut off dropping hints
+C|PAUSE|2.9|switch off dropping hints
+C|PAUSE|2.9|stop all the dropping hints
+C|PAUSE|2.9|stop with the dropping hints
+C|PAUSE|2.9|i dont want dropping hints
+C|PAUSE|2.9|i dont need dropping hints
+C|PAUSE|2.9|no need for dropping hints
+C|PAUSE|2.9|dont do any dropping hints
+C|RESUME|2.9|start dropping hints
+C|RESUME|2.9|resume dropping hints
+C|RESUME|2.9|enable dropping hints
+C|RESUME|2.9|turn on dropping hints
+C|RESUME|2.9|switch on dropping hints
+C|RESUME|2.9|bring back dropping hints
+C|RESUME|2.9|go back to dropping hints
+C|RESUME|2.9|you can start dropping hints
+C|RESUME|2.9|you can resume dropping hints
+C|RESUME|2.9|begin dropping hints
+C|RESUME|2.9|do the dropping hints
+C|RESUME|2.9|keep dropping hints
+C|RESUME|2.9|restore dropping hints
+C|RESUME|2.9|dropping hints again
+C|RESUME|2.9|dropping hints back on
+C|PAUSE|2.9|dropping hints off
+C|PAUSE|2.9|stop the hints
+C|PAUSE|2.9|quit the hints
+C|PAUSE|2.9|disable the hints
+C|PAUSE|2.9|turn off the hints
+C|PAUSE|2.9|dont the hints
+C|PAUSE|2.9|no more the hints
+C|PAUSE|2.9|enough the hints
+C|PAUSE|2.9|cut out the hints
+C|PAUSE|2.9|cease the hints
+C|PAUSE|2.9|end the hints
+C|PAUSE|2.9|kill the hints
+C|PAUSE|2.9|shut off the hints
+C|PAUSE|2.9|switch off the hints
+C|PAUSE|2.9|stop all the the hints
+C|PAUSE|2.9|stop with the the hints
+C|PAUSE|2.9|i dont want the hints
+C|PAUSE|2.9|i dont need the hints
+C|PAUSE|2.9|no need for the hints
+C|PAUSE|2.9|dont do any the hints
+C|RESUME|2.9|start the hints
+C|RESUME|2.9|resume the hints
+C|RESUME|2.9|enable the hints
+C|RESUME|2.9|turn on the hints
+C|RESUME|2.9|switch on the hints
+C|RESUME|2.9|bring back the hints
+C|RESUME|2.9|go back to the hints
+C|RESUME|2.9|you can start the hints
+C|RESUME|2.9|you can resume the hints
+C|RESUME|2.9|begin the hints
+C|RESUME|2.9|do the the hints
+C|RESUME|2.9|keep the hints
+C|RESUME|2.9|restore the hints
+C|RESUME|2.9|the hints again
+C|RESUME|2.9|the hints back on
+C|PAUSE|2.9|the hints off
+C|PAUSE|2.9|stop lore
+C|PAUSE|2.9|quit lore
+C|PAUSE|2.9|disable lore
+C|PAUSE|2.9|turn off lore
+C|PAUSE|2.9|dont lore
+C|PAUSE|2.9|no more lore
+C|PAUSE|2.9|enough lore
+C|PAUSE|2.9|cut out lore
+C|PAUSE|2.9|cease lore
+C|PAUSE|2.9|end lore
+C|PAUSE|2.9|kill lore
+C|PAUSE|2.9|shut off lore
+C|PAUSE|2.9|switch off lore
+C|PAUSE|2.9|stop all the lore
+C|PAUSE|2.9|stop with the lore
+C|PAUSE|2.9|i dont want lore
+C|PAUSE|2.9|i dont need lore
+C|PAUSE|2.9|no need for lore
+C|PAUSE|2.9|dont do any lore
+C|RESUME|2.9|start lore
+C|RESUME|2.9|resume lore
+C|RESUME|2.9|enable lore
+C|RESUME|2.9|turn on lore
+C|RESUME|2.9|switch on lore
+C|RESUME|2.9|bring back lore
+C|RESUME|2.9|go back to lore
+C|RESUME|2.9|you can start lore
+C|RESUME|2.9|you can resume lore
+C|RESUME|2.9|begin lore
+C|RESUME|2.9|do the lore
+C|RESUME|2.9|keep lore
+C|RESUME|2.9|restore lore
+C|RESUME|2.9|lore again
+C|RESUME|2.9|lore back on
+C|PAUSE|2.9|lore off
+C|PAUSE|2.9|stop chatter
+C|PAUSE|2.9|quit chatter
+C|PAUSE|2.9|disable chatter
+C|PAUSE|2.9|turn off chatter
+C|PAUSE|2.9|dont chatter
+C|PAUSE|2.9|no more chatter
+C|PAUSE|2.9|enough chatter
+C|PAUSE|2.9|cut out chatter
+C|PAUSE|2.9|cease chatter
+C|PAUSE|2.9|end chatter
+C|PAUSE|2.9|kill chatter
+C|PAUSE|2.9|shut off chatter
+C|PAUSE|2.9|switch off chatter
+C|PAUSE|2.9|stop all the chatter
+C|PAUSE|2.9|stop with the chatter
+C|PAUSE|2.9|i dont want chatter
+C|PAUSE|2.9|i dont need chatter
+C|PAUSE|2.9|no need for chatter
+C|PAUSE|2.9|dont do any chatter
+C|RESUME|2.9|start chatter
+C|RESUME|2.9|resume chatter
+C|RESUME|2.9|enable chatter
+C|RESUME|2.9|turn on chatter
+C|RESUME|2.9|switch on chatter
+C|RESUME|2.9|bring back chatter
+C|RESUME|2.9|go back to chatter
+C|RESUME|2.9|you can start chatter
+C|RESUME|2.9|you can resume chatter
+C|RESUME|2.9|begin chatter
+C|RESUME|2.9|do the chatter
+C|RESUME|2.9|keep chatter
+C|RESUME|2.9|restore chatter
+C|RESUME|2.9|chatter again
+C|RESUME|2.9|chatter back on
+C|PAUSE|2.9|chatter off
+C|PAUSE|2.9|stop the chatter
+C|PAUSE|2.9|quit the chatter
+C|PAUSE|2.9|disable the chatter
+C|PAUSE|2.9|turn off the chatter
+C|PAUSE|2.9|dont the chatter
+C|PAUSE|2.9|no more the chatter
+C|PAUSE|2.9|enough the chatter
+C|PAUSE|2.9|cut out the chatter
+C|PAUSE|2.9|cease the chatter
+C|PAUSE|2.9|end the chatter
+C|PAUSE|2.9|kill the chatter
+C|PAUSE|2.9|shut off the chatter
+C|PAUSE|2.9|switch off the chatter
+C|PAUSE|2.9|stop all the the chatter
+C|PAUSE|2.9|stop with the the chatter
+C|PAUSE|2.9|i dont want the chatter
+C|PAUSE|2.9|i dont need the chatter
+C|PAUSE|2.9|no need for the chatter
+C|PAUSE|2.9|dont do any the chatter
+C|RESUME|2.9|start the chatter
+C|RESUME|2.9|resume the chatter
+C|RESUME|2.9|enable the chatter
+C|RESUME|2.9|turn on the chatter
+C|RESUME|2.9|switch on the chatter
+C|RESUME|2.9|bring back the chatter
+C|RESUME|2.9|go back to the chatter
+C|RESUME|2.9|you can start the chatter
+C|RESUME|2.9|you can resume the chatter
+C|RESUME|2.9|begin the chatter
+C|RESUME|2.9|do the the chatter
+C|RESUME|2.9|keep the chatter
+C|RESUME|2.9|restore the chatter
+C|RESUME|2.9|the chatter again
+C|RESUME|2.9|the chatter back on
+C|PAUSE|2.9|the chatter off
+C|PAUSE|2.9|stop idle chatter
+C|PAUSE|2.9|quit idle chatter
+C|PAUSE|2.9|disable idle chatter
+C|PAUSE|2.9|turn off idle chatter
+C|PAUSE|2.9|dont idle chatter
+C|PAUSE|2.9|no more idle chatter
+C|PAUSE|2.9|enough idle chatter
+C|PAUSE|2.9|cut out idle chatter
+C|PAUSE|2.9|cease idle chatter
+C|PAUSE|2.9|end idle chatter
+C|PAUSE|2.9|kill idle chatter
+C|PAUSE|2.9|shut off idle chatter
+C|PAUSE|2.9|switch off idle chatter
+C|PAUSE|2.9|stop all the idle chatter
+C|PAUSE|2.9|stop with the idle chatter
+C|PAUSE|2.9|i dont want idle chatter
+C|PAUSE|2.9|i dont need idle chatter
+C|PAUSE|2.9|no need for idle chatter
+C|PAUSE|2.9|dont do any idle chatter
+C|RESUME|2.9|start idle chatter
+C|RESUME|2.9|resume idle chatter
+C|RESUME|2.9|enable idle chatter
+C|RESUME|2.9|turn on idle chatter
+C|RESUME|2.9|switch on idle chatter
+C|RESUME|2.9|bring back idle chatter
+C|RESUME|2.9|go back to idle chatter
+C|RESUME|2.9|you can start idle chatter
+C|RESUME|2.9|you can resume idle chatter
+C|RESUME|2.9|begin idle chatter
+C|RESUME|2.9|do the idle chatter
+C|RESUME|2.9|keep idle chatter
+C|RESUME|2.9|restore idle chatter
+C|RESUME|2.9|idle chatter again
+C|RESUME|2.9|idle chatter back on
+C|PAUSE|2.9|idle chatter off
+C|PAUSE|2.9|stop random chatter
+C|PAUSE|2.9|quit random chatter
+C|PAUSE|2.9|disable random chatter
+C|PAUSE|2.9|turn off random chatter
+C|PAUSE|2.9|dont random chatter
+C|PAUSE|2.9|no more random chatter
+C|PAUSE|2.9|enough random chatter
+C|PAUSE|2.9|cut out random chatter
+C|PAUSE|2.9|cease random chatter
+C|PAUSE|2.9|end random chatter
+C|PAUSE|2.9|kill random chatter
+C|PAUSE|2.9|shut off random chatter
+C|PAUSE|2.9|switch off random chatter
+C|PAUSE|2.9|stop all the random chatter
+C|PAUSE|2.9|stop with the random chatter
+C|PAUSE|2.9|i dont want random chatter
+C|PAUSE|2.9|i dont need random chatter
+C|PAUSE|2.9|no need for random chatter
+C|PAUSE|2.9|dont do any random chatter
+C|RESUME|2.9|start random chatter
+C|RESUME|2.9|resume random chatter
+C|RESUME|2.9|enable random chatter
+C|RESUME|2.9|turn on random chatter
+C|RESUME|2.9|switch on random chatter
+C|RESUME|2.9|bring back random chatter
+C|RESUME|2.9|go back to random chatter
+C|RESUME|2.9|you can start random chatter
+C|RESUME|2.9|you can resume random chatter
+C|RESUME|2.9|begin random chatter
+C|RESUME|2.9|do the random chatter
+C|RESUME|2.9|keep random chatter
+C|RESUME|2.9|restore random chatter
+C|RESUME|2.9|random chatter again
+C|RESUME|2.9|random chatter back on
+C|PAUSE|2.9|random chatter off
+C|PAUSE|2.9|stop chatting randomly
+C|PAUSE|2.9|quit chatting randomly
+C|PAUSE|2.9|disable chatting randomly
+C|PAUSE|2.9|turn off chatting randomly
+C|PAUSE|2.9|dont chatting randomly
+C|PAUSE|2.9|no more chatting randomly
+C|PAUSE|2.9|enough chatting randomly
+C|PAUSE|2.9|cut out chatting randomly
+C|PAUSE|2.9|cease chatting randomly
+C|PAUSE|2.9|end chatting randomly
+C|PAUSE|2.9|kill chatting randomly
+C|PAUSE|2.9|shut off chatting randomly
+C|PAUSE|2.9|switch off chatting randomly
+C|PAUSE|2.9|stop all the chatting randomly
+C|PAUSE|2.9|stop with the chatting randomly
+C|PAUSE|2.9|i dont want chatting randomly
+C|PAUSE|2.9|i dont need chatting randomly
+C|PAUSE|2.9|no need for chatting randomly
+C|PAUSE|2.9|dont do any chatting randomly
+C|RESUME|2.9|start chatting randomly
+C|RESUME|2.9|resume chatting randomly
+C|RESUME|2.9|enable chatting randomly
+C|RESUME|2.9|turn on chatting randomly
+C|RESUME|2.9|switch on chatting randomly
+C|RESUME|2.9|bring back chatting randomly
+C|RESUME|2.9|go back to chatting randomly
+C|RESUME|2.9|you can start chatting randomly
+C|RESUME|2.9|you can resume chatting randomly
+C|RESUME|2.9|begin chatting randomly
+C|RESUME|2.9|do the chatting randomly
+C|RESUME|2.9|keep chatting randomly
+C|RESUME|2.9|restore chatting randomly
+C|RESUME|2.9|chatting randomly again
+C|RESUME|2.9|chatting randomly back on
+C|PAUSE|2.9|chatting randomly off
+C|PAUSE|2.9|stop talking randomly
+C|PAUSE|2.9|quit talking randomly
+C|PAUSE|2.9|disable talking randomly
+C|PAUSE|2.9|turn off talking randomly
+C|PAUSE|2.9|dont talking randomly
+C|PAUSE|2.9|no more talking randomly
+C|PAUSE|2.9|enough talking randomly
+C|PAUSE|2.9|cut out talking randomly
+C|PAUSE|2.9|cease talking randomly
+C|PAUSE|2.9|end talking randomly
+C|PAUSE|2.9|kill talking randomly
+C|PAUSE|2.9|shut off talking randomly
+C|PAUSE|2.9|switch off talking randomly
+C|PAUSE|2.9|stop all the talking randomly
+C|PAUSE|2.9|stop with the talking randomly
+C|PAUSE|2.9|i dont want talking randomly
+C|PAUSE|2.9|i dont need talking randomly
+C|PAUSE|2.9|no need for talking randomly
+C|PAUSE|2.9|dont do any talking randomly
+C|RESUME|2.9|start talking randomly
+C|RESUME|2.9|resume talking randomly
+C|RESUME|2.9|enable talking randomly
+C|RESUME|2.9|turn on talking randomly
+C|RESUME|2.9|switch on talking randomly
+C|RESUME|2.9|bring back talking randomly
+C|RESUME|2.9|go back to talking randomly
+C|RESUME|2.9|you can start talking randomly
+C|RESUME|2.9|you can resume talking randomly
+C|RESUME|2.9|begin talking randomly
+C|RESUME|2.9|do the talking randomly
+C|RESUME|2.9|keep talking randomly
+C|RESUME|2.9|restore talking randomly
+C|RESUME|2.9|talking randomly again
+C|RESUME|2.9|talking randomly back on
+C|PAUSE|2.9|talking randomly off
+C|PAUSE|2.9|stop random comments
+C|PAUSE|2.9|quit random comments
+C|PAUSE|2.9|disable random comments
+C|PAUSE|2.9|turn off random comments
+C|PAUSE|2.9|dont random comments
+C|PAUSE|2.9|no more random comments
+C|PAUSE|2.9|enough random comments
+C|PAUSE|2.9|cut out random comments
+C|PAUSE|2.9|cease random comments
+C|PAUSE|2.9|end random comments
+C|PAUSE|2.9|kill random comments
+C|PAUSE|2.9|shut off random comments
+C|PAUSE|2.9|switch off random comments
+C|PAUSE|2.9|stop all the random comments
+C|PAUSE|2.9|stop with the random comments
+C|PAUSE|2.9|i dont want random comments
+C|PAUSE|2.9|i dont need random comments
+C|PAUSE|2.9|no need for random comments
+C|PAUSE|2.9|dont do any random comments
+C|RESUME|2.9|start random comments
+C|RESUME|2.9|resume random comments
+C|RESUME|2.9|enable random comments
+C|RESUME|2.9|turn on random comments
+C|RESUME|2.9|switch on random comments
+C|RESUME|2.9|bring back random comments
+C|RESUME|2.9|go back to random comments
+C|RESUME|2.9|you can start random comments
+C|RESUME|2.9|you can resume random comments
+C|RESUME|2.9|begin random comments
+C|RESUME|2.9|do the random comments
+C|RESUME|2.9|keep random comments
+C|RESUME|2.9|restore random comments
+C|RESUME|2.9|random comments again
+C|RESUME|2.9|random comments back on
+C|PAUSE|2.9|random comments off
+C|PAUSE|2.9|stop random talk
+C|PAUSE|2.9|quit random talk
+C|PAUSE|2.9|disable random talk
+C|PAUSE|2.9|turn off random talk
+C|PAUSE|2.9|dont random talk
+C|PAUSE|2.9|no more random talk
+C|PAUSE|2.9|enough random talk
+C|PAUSE|2.9|cut out random talk
+C|PAUSE|2.9|cease random talk
+C|PAUSE|2.9|end random talk
+C|PAUSE|2.9|kill random talk
+C|PAUSE|2.9|shut off random talk
+C|PAUSE|2.9|switch off random talk
+C|PAUSE|2.9|stop all the random talk
+C|PAUSE|2.9|stop with the random talk
+C|PAUSE|2.9|i dont want random talk
+C|PAUSE|2.9|i dont need random talk
+C|PAUSE|2.9|no need for random talk
+C|PAUSE|2.9|dont do any random talk
+C|RESUME|2.9|start random talk
+C|RESUME|2.9|resume random talk
+C|RESUME|2.9|enable random talk
+C|RESUME|2.9|turn on random talk
+C|RESUME|2.9|switch on random talk
+C|RESUME|2.9|bring back random talk
+C|RESUME|2.9|go back to random talk
+C|RESUME|2.9|you can start random talk
+C|RESUME|2.9|you can resume random talk
+C|RESUME|2.9|begin random talk
+C|RESUME|2.9|do the random talk
+C|RESUME|2.9|keep random talk
+C|RESUME|2.9|restore random talk
+C|RESUME|2.9|random talk again
+C|RESUME|2.9|random talk back on
+C|PAUSE|2.9|random talk off
+C|PAUSE|2.9|stop interrupting me
+C|PAUSE|2.9|quit interrupting me
+C|PAUSE|2.9|disable interrupting me
+C|PAUSE|2.9|turn off interrupting me
+C|PAUSE|2.9|dont interrupting me
+C|PAUSE|2.9|no more interrupting me
+C|PAUSE|2.9|enough interrupting me
+C|PAUSE|2.9|cut out interrupting me
+C|PAUSE|2.9|cease interrupting me
+C|PAUSE|2.9|end interrupting me
+C|PAUSE|2.9|kill interrupting me
+C|PAUSE|2.9|shut off interrupting me
+C|PAUSE|2.9|switch off interrupting me
+C|PAUSE|2.9|stop all the interrupting me
+C|PAUSE|2.9|stop with the interrupting me
+C|PAUSE|2.9|i dont want interrupting me
+C|PAUSE|2.9|i dont need interrupting me
+C|PAUSE|2.9|no need for interrupting me
+C|PAUSE|2.9|dont do any interrupting me
+C|RESUME|2.9|start interrupting me
+C|RESUME|2.9|resume interrupting me
+C|RESUME|2.9|enable interrupting me
+C|RESUME|2.9|turn on interrupting me
+C|RESUME|2.9|switch on interrupting me
+C|RESUME|2.9|bring back interrupting me
+C|RESUME|2.9|go back to interrupting me
+C|RESUME|2.9|you can start interrupting me
+C|RESUME|2.9|you can resume interrupting me
+C|RESUME|2.9|begin interrupting me
+C|RESUME|2.9|do the interrupting me
+C|RESUME|2.9|keep interrupting me
+C|RESUME|2.9|restore interrupting me
+C|RESUME|2.9|interrupting me again
+C|RESUME|2.9|interrupting me back on
+C|PAUSE|2.9|interrupting me off
+C|PAUSE|2.9|stop interrupting
+C|PAUSE|2.9|quit interrupting
+C|PAUSE|2.9|disable interrupting
+C|PAUSE|2.9|turn off interrupting
+C|PAUSE|2.9|dont interrupting
+C|PAUSE|2.9|no more interrupting
+C|PAUSE|2.9|enough interrupting
+C|PAUSE|2.9|cut out interrupting
+C|PAUSE|2.9|cease interrupting
+C|PAUSE|2.9|end interrupting
+C|PAUSE|2.9|kill interrupting
+C|PAUSE|2.9|shut off interrupting
+C|PAUSE|2.9|switch off interrupting
+C|PAUSE|2.9|stop all the interrupting
+C|PAUSE|2.9|stop with the interrupting
+C|PAUSE|2.9|i dont want interrupting
+C|PAUSE|2.9|i dont need interrupting
+C|PAUSE|2.9|no need for interrupting
+C|PAUSE|2.9|dont do any interrupting
+C|RESUME|2.9|start interrupting
+C|RESUME|2.9|resume interrupting
+C|RESUME|2.9|enable interrupting
+C|RESUME|2.9|turn on interrupting
+C|RESUME|2.9|switch on interrupting
+C|RESUME|2.9|bring back interrupting
+C|RESUME|2.9|go back to interrupting
+C|RESUME|2.9|you can start interrupting
+C|RESUME|2.9|you can resume interrupting
+C|RESUME|2.9|begin interrupting
+C|RESUME|2.9|do the interrupting
+C|RESUME|2.9|keep interrupting
+C|RESUME|2.9|restore interrupting
+C|RESUME|2.9|interrupting again
+C|RESUME|2.9|interrupting back on
+C|PAUSE|2.9|interrupting off
+C|PAUSE|2.9|stop the random talk
+C|PAUSE|2.9|quit the random talk
+C|PAUSE|2.9|disable the random talk
+C|PAUSE|2.9|turn off the random talk
+C|PAUSE|2.9|dont the random talk
+C|PAUSE|2.9|no more the random talk
+C|PAUSE|2.9|enough the random talk
+C|PAUSE|2.9|cut out the random talk
+C|PAUSE|2.9|cease the random talk
+C|PAUSE|2.9|end the random talk
+C|PAUSE|2.9|kill the random talk
+C|PAUSE|2.9|shut off the random talk
+C|PAUSE|2.9|switch off the random talk
+C|PAUSE|2.9|stop all the the random talk
+C|PAUSE|2.9|stop with the the random talk
+C|PAUSE|2.9|i dont want the random talk
+C|PAUSE|2.9|i dont need the random talk
+C|PAUSE|2.9|no need for the random talk
+C|PAUSE|2.9|dont do any the random talk
+C|RESUME|2.9|start the random talk
+C|RESUME|2.9|resume the random talk
+C|RESUME|2.9|enable the random talk
+C|RESUME|2.9|turn on the random talk
+C|RESUME|2.9|switch on the random talk
+C|RESUME|2.9|bring back the random talk
+C|RESUME|2.9|go back to the random talk
+C|RESUME|2.9|you can start the random talk
+C|RESUME|2.9|you can resume the random talk
+C|RESUME|2.9|begin the random talk
+C|RESUME|2.9|do the the random talk
+C|RESUME|2.9|keep the random talk
+C|RESUME|2.9|restore the random talk
+C|RESUME|2.9|the random talk again
+C|RESUME|2.9|the random talk back on
+C|PAUSE|2.9|the random talk off
+C|PAUSE|2.9|stop idle talk
+C|PAUSE|2.9|quit idle talk
+C|PAUSE|2.9|disable idle talk
+C|PAUSE|2.9|turn off idle talk
+C|PAUSE|2.9|dont idle talk
+C|PAUSE|2.9|no more idle talk
+C|PAUSE|2.9|enough idle talk
+C|PAUSE|2.9|cut out idle talk
+C|PAUSE|2.9|cease idle talk
+C|PAUSE|2.9|end idle talk
+C|PAUSE|2.9|kill idle talk
+C|PAUSE|2.9|shut off idle talk
+C|PAUSE|2.9|switch off idle talk
+C|PAUSE|2.9|stop all the idle talk
+C|PAUSE|2.9|stop with the idle talk
+C|PAUSE|2.9|i dont want idle talk
+C|PAUSE|2.9|i dont need idle talk
+C|PAUSE|2.9|no need for idle talk
+C|PAUSE|2.9|dont do any idle talk
+C|RESUME|2.9|start idle talk
+C|RESUME|2.9|resume idle talk
+C|RESUME|2.9|enable idle talk
+C|RESUME|2.9|turn on idle talk
+C|RESUME|2.9|switch on idle talk
+C|RESUME|2.9|bring back idle talk
+C|RESUME|2.9|go back to idle talk
+C|RESUME|2.9|you can start idle talk
+C|RESUME|2.9|you can resume idle talk
+C|RESUME|2.9|begin idle talk
+C|RESUME|2.9|do the idle talk
+C|RESUME|2.9|keep idle talk
+C|RESUME|2.9|restore idle talk
+C|RESUME|2.9|idle talk again
+C|RESUME|2.9|idle talk back on
+C|PAUSE|2.9|idle talk off
+C|PAUSE|2.9|stop babbling
+C|PAUSE|2.9|quit babbling
+C|PAUSE|2.9|disable babbling
+C|PAUSE|2.9|turn off babbling
+C|PAUSE|2.9|dont babbling
+C|PAUSE|2.9|no more babbling
+C|PAUSE|2.9|enough babbling
+C|PAUSE|2.9|cut out babbling
+C|PAUSE|2.9|cease babbling
+C|PAUSE|2.9|end babbling
+C|PAUSE|2.9|kill babbling
+C|PAUSE|2.9|shut off babbling
+C|PAUSE|2.9|switch off babbling
+C|PAUSE|2.9|stop all the babbling
+C|PAUSE|2.9|stop with the babbling
+C|PAUSE|2.9|i dont want babbling
+C|PAUSE|2.9|i dont need babbling
+C|PAUSE|2.9|no need for babbling
+C|PAUSE|2.9|dont do any babbling
+C|RESUME|2.9|start babbling
+C|RESUME|2.9|resume babbling
+C|RESUME|2.9|enable babbling
+C|RESUME|2.9|turn on babbling
+C|RESUME|2.9|switch on babbling
+C|RESUME|2.9|bring back babbling
+C|RESUME|2.9|go back to babbling
+C|RESUME|2.9|you can start babbling
+C|RESUME|2.9|you can resume babbling
+C|RESUME|2.9|begin babbling
+C|RESUME|2.9|do the babbling
+C|RESUME|2.9|keep babbling
+C|RESUME|2.9|restore babbling
+C|RESUME|2.9|babbling again
+C|RESUME|2.9|babbling back on
+C|PAUSE|2.9|babbling off
+C|PAUSE|2.9|stop yapping
+C|PAUSE|2.9|quit yapping
+C|PAUSE|2.9|disable yapping
+C|PAUSE|2.9|turn off yapping
+C|PAUSE|2.9|dont yapping
+C|PAUSE|2.9|no more yapping
+C|PAUSE|2.9|enough yapping
+C|PAUSE|2.9|cut out yapping
+C|PAUSE|2.9|cease yapping
+C|PAUSE|2.9|end yapping
+C|PAUSE|2.9|kill yapping
+C|PAUSE|2.9|shut off yapping
+C|PAUSE|2.9|switch off yapping
+C|PAUSE|2.9|stop all the yapping
+C|PAUSE|2.9|stop with the yapping
+C|PAUSE|2.9|i dont want yapping
+C|PAUSE|2.9|i dont need yapping
+C|PAUSE|2.9|no need for yapping
+C|PAUSE|2.9|dont do any yapping
+C|RESUME|2.9|start yapping
+C|RESUME|2.9|resume yapping
+C|RESUME|2.9|enable yapping
+C|RESUME|2.9|turn on yapping
+C|RESUME|2.9|switch on yapping
+C|RESUME|2.9|bring back yapping
+C|RESUME|2.9|go back to yapping
+C|RESUME|2.9|you can start yapping
+C|RESUME|2.9|you can resume yapping
+C|RESUME|2.9|begin yapping
+C|RESUME|2.9|do the yapping
+C|RESUME|2.9|keep yapping
+C|RESUME|2.9|restore yapping
+C|RESUME|2.9|yapping again
+C|RESUME|2.9|yapping back on
+C|PAUSE|2.9|yapping off
+C|PAUSE|2.9|stop rambling
+C|PAUSE|2.9|quit rambling
+C|PAUSE|2.9|disable rambling
+C|PAUSE|2.9|turn off rambling
+C|PAUSE|2.9|dont rambling
+C|PAUSE|2.9|no more rambling
+C|PAUSE|2.9|enough rambling
+C|PAUSE|2.9|cut out rambling
+C|PAUSE|2.9|cease rambling
+C|PAUSE|2.9|end rambling
+C|PAUSE|2.9|kill rambling
+C|PAUSE|2.9|shut off rambling
+C|PAUSE|2.9|switch off rambling
+C|PAUSE|2.9|stop all the rambling
+C|PAUSE|2.9|stop with the rambling
+C|PAUSE|2.9|i dont want rambling
+C|PAUSE|2.9|i dont need rambling
+C|PAUSE|2.9|no need for rambling
+C|PAUSE|2.9|dont do any rambling
+C|RESUME|2.9|start rambling
+C|RESUME|2.9|resume rambling
+C|RESUME|2.9|enable rambling
+C|RESUME|2.9|turn on rambling
+C|RESUME|2.9|switch on rambling
+C|RESUME|2.9|bring back rambling
+C|RESUME|2.9|go back to rambling
+C|RESUME|2.9|you can start rambling
+C|RESUME|2.9|you can resume rambling
+C|RESUME|2.9|begin rambling
+C|RESUME|2.9|do the rambling
+C|RESUME|2.9|keep rambling
+C|RESUME|2.9|restore rambling
+C|RESUME|2.9|rambling again
+C|RESUME|2.9|rambling back on
+C|PAUSE|2.9|rambling off
+C|PAUSE|2.9|stop small talk
+C|PAUSE|2.9|quit small talk
+C|PAUSE|2.9|disable small talk
+C|PAUSE|2.9|turn off small talk
+C|PAUSE|2.9|dont small talk
+C|PAUSE|2.9|no more small talk
+C|PAUSE|2.9|enough small talk
+C|PAUSE|2.9|cut out small talk
+C|PAUSE|2.9|cease small talk
+C|PAUSE|2.9|end small talk
+C|PAUSE|2.9|kill small talk
+C|PAUSE|2.9|shut off small talk
+C|PAUSE|2.9|switch off small talk
+C|PAUSE|2.9|stop all the small talk
+C|PAUSE|2.9|stop with the small talk
+C|PAUSE|2.9|i dont want small talk
+C|PAUSE|2.9|i dont need small talk
+C|PAUSE|2.9|no need for small talk
+C|PAUSE|2.9|dont do any small talk
+C|RESUME|2.9|start small talk
+C|RESUME|2.9|resume small talk
+C|RESUME|2.9|enable small talk
+C|RESUME|2.9|turn on small talk
+C|RESUME|2.9|switch on small talk
+C|RESUME|2.9|bring back small talk
+C|RESUME|2.9|go back to small talk
+C|RESUME|2.9|you can start small talk
+C|RESUME|2.9|you can resume small talk
+C|RESUME|2.9|begin small talk
+C|RESUME|2.9|do the small talk
+C|RESUME|2.9|keep small talk
+C|RESUME|2.9|restore small talk
+C|RESUME|2.9|small talk again
+C|RESUME|2.9|small talk back on
+C|PAUSE|2.9|small talk off
+C|PAUSE|2.9|stop the small talk
+C|PAUSE|2.9|quit the small talk
+C|PAUSE|2.9|disable the small talk
+C|PAUSE|2.9|turn off the small talk
+C|PAUSE|2.9|dont the small talk
+C|PAUSE|2.9|no more the small talk
+C|PAUSE|2.9|enough the small talk
+C|PAUSE|2.9|cut out the small talk
+C|PAUSE|2.9|cease the small talk
+C|PAUSE|2.9|end the small talk
+C|PAUSE|2.9|kill the small talk
+C|PAUSE|2.9|shut off the small talk
+C|PAUSE|2.9|switch off the small talk
+C|PAUSE|2.9|stop all the the small talk
+C|PAUSE|2.9|stop with the the small talk
+C|PAUSE|2.9|i dont want the small talk
+C|PAUSE|2.9|i dont need the small talk
+C|PAUSE|2.9|no need for the small talk
+C|PAUSE|2.9|dont do any the small talk
+C|RESUME|2.9|start the small talk
+C|RESUME|2.9|resume the small talk
+C|RESUME|2.9|enable the small talk
+C|RESUME|2.9|turn on the small talk
+C|RESUME|2.9|switch on the small talk
+C|RESUME|2.9|bring back the small talk
+C|RESUME|2.9|go back to the small talk
+C|RESUME|2.9|you can start the small talk
+C|RESUME|2.9|you can resume the small talk
+C|RESUME|2.9|begin the small talk
+C|RESUME|2.9|do the the small talk
+C|RESUME|2.9|keep the small talk
+C|RESUME|2.9|restore the small talk
+C|RESUME|2.9|the small talk again
+C|RESUME|2.9|the small talk back on
+C|PAUSE|2.9|the small talk off
+
+# settings readout
+C|SETTINGS|2.9|what settings do you have
+C|SETTINGS|2.9|show your settings
+C|SETTINGS|2.9|what are your settings
+C|SETTINGS|2.9|what settings
+C|SETTINGS|2.9|your settings
+C|SETTINGS|2.9|what is turned off
+C|SETTINGS|2.9|whats turned off
+C|SETTINGS|2.9|what is turned on
+C|SETTINGS|2.9|whats turned on
+C|SETTINGS|2.9|what is disabled
+C|SETTINGS|2.9|whats disabled
+C|SETTINGS|2.9|what is enabled
+C|SETTINGS|2.9|what have i turned off
+C|SETTINGS|2.9|what did i turn off
+C|SETTINGS|2.9|what are you doing for me
+C|SETTINGS|2.9|list your settings
+C|SETTINGS|2.9|what can i toggle
+C|SETTINGS|2.9|what can i turn off
+C|SETTINGS|2.9|what can i turn on
+C|SETTINGS|2.9|what can i switch off
+C|SETTINGS|2.9|show me your toggles
+C|SETTINGS|2.9|what are the toggles
+C|SETTINGS|2.9|which features are on
+C|SETTINGS|2.9|which features are off
+C|SETTINGS|2.9|what features are on
+C|SETTINGS|2.9|what features are off
+C|SETTINGS|2.9|settings
+
+# cooldowns (live: they grow as its regard for the player falls)
+C|COOLDOWN|2.9|what is your cooldown
+C|COOLDOWN|2.9|whats your cooldown
+C|COOLDOWN|2.9|what is the cooldown
+C|COOLDOWN|2.9|whats the cooldown
+C|COOLDOWN|2.9|how long is your cooldown
+C|COOLDOWN|2.9|how long is the cooldown
+C|COOLDOWN|2.9|how long is your cooldown
+C|COOLDOWN|2.9|what are your cooldowns
+C|COOLDOWN|2.9|how long do you need to recharge
+C|COOLDOWN|2.9|how long is your recharge
+C|COOLDOWN|2.9|what is your cooldown for healing
+C|COOLDOWN|2.9|whats your cooldown for healing
+C|COOLDOWN|2.9|what is the cooldown for healing
+C|COOLDOWN|2.9|whats the cooldown for healing
+C|COOLDOWN|2.9|how long is your cooldown for healing
+C|COOLDOWN|2.9|how long is the cooldown for healing
+C|COOLDOWN|2.9|how long is your cooldown for healing
+C|COOLDOWN|2.9|what are your cooldowns for healing
+C|COOLDOWN|2.9|how long do you need to recharge for healing
+C|COOLDOWN|2.9|how long is your recharge for healing
+C|COOLDOWN|2.9|what is your cooldown for heal
+C|COOLDOWN|2.9|whats your cooldown for heal
+C|COOLDOWN|2.9|what is the cooldown for heal
+C|COOLDOWN|2.9|whats the cooldown for heal
+C|COOLDOWN|2.9|how long is your cooldown for heal
+C|COOLDOWN|2.9|how long is the cooldown for heal
+C|COOLDOWN|2.9|how long is your cooldown for heal
+C|COOLDOWN|2.9|what are your cooldowns for heal
+C|COOLDOWN|2.9|how long do you need to recharge for heal
+C|COOLDOWN|2.9|how long is your recharge for heal
+C|COOLDOWN|2.9|what is your cooldown for glow
+C|COOLDOWN|2.9|whats your cooldown for glow
+C|COOLDOWN|2.9|what is the cooldown for glow
+C|COOLDOWN|2.9|whats the cooldown for glow
+C|COOLDOWN|2.9|how long is your cooldown for glow
+C|COOLDOWN|2.9|how long is the cooldown for glow
+C|COOLDOWN|2.9|how long is your cooldown for glow
+C|COOLDOWN|2.9|what are your cooldowns for glow
+C|COOLDOWN|2.9|how long do you need to recharge for glow
+C|COOLDOWN|2.9|how long is your recharge for glow
+C|COOLDOWN|2.9|what is your cooldown for glowing
+C|COOLDOWN|2.9|whats your cooldown for glowing
+C|COOLDOWN|2.9|what is the cooldown for glowing
+C|COOLDOWN|2.9|whats the cooldown for glowing
+C|COOLDOWN|2.9|how long is your cooldown for glowing
+C|COOLDOWN|2.9|how long is the cooldown for glowing
+C|COOLDOWN|2.9|how long is your cooldown for glowing
+C|COOLDOWN|2.9|what are your cooldowns for glowing
+C|COOLDOWN|2.9|how long do you need to recharge for glowing
+C|COOLDOWN|2.9|how long is your recharge for glowing
+C|COOLDOWN|2.9|what is your cooldown for light
+C|COOLDOWN|2.9|whats your cooldown for light
+C|COOLDOWN|2.9|what is the cooldown for light
+C|COOLDOWN|2.9|whats the cooldown for light
+C|COOLDOWN|2.9|how long is your cooldown for light
+C|COOLDOWN|2.9|how long is the cooldown for light
+C|COOLDOWN|2.9|how long is your cooldown for light
+C|COOLDOWN|2.9|what are your cooldowns for light
+C|COOLDOWN|2.9|how long do you need to recharge for light
+C|COOLDOWN|2.9|how long is your recharge for light
+C|COOLDOWN|2.9|what is your cooldown for the lantern
+C|COOLDOWN|2.9|whats your cooldown for the lantern
+C|COOLDOWN|2.9|what is the cooldown for the lantern
+C|COOLDOWN|2.9|whats the cooldown for the lantern
+C|COOLDOWN|2.9|how long is your cooldown for the lantern
+C|COOLDOWN|2.9|how long is the cooldown for the lantern
+C|COOLDOWN|2.9|how long is your cooldown for the lantern
+C|COOLDOWN|2.9|what are your cooldowns for the lantern
+C|COOLDOWN|2.9|how long do you need to recharge for the lantern
+C|COOLDOWN|2.9|how long is your recharge for the lantern
+C|COOLDOWN|2.9|what is your cooldown for night vision
+C|COOLDOWN|2.9|whats your cooldown for night vision
+C|COOLDOWN|2.9|what is the cooldown for night vision
+C|COOLDOWN|2.9|whats the cooldown for night vision
+C|COOLDOWN|2.9|how long is your cooldown for night vision
+C|COOLDOWN|2.9|how long is the cooldown for night vision
+C|COOLDOWN|2.9|how long is your cooldown for night vision
+C|COOLDOWN|2.9|what are your cooldowns for night vision
+C|COOLDOWN|2.9|how long do you need to recharge for night vision
+C|COOLDOWN|2.9|how long is your recharge for night vision
+C|COOLDOWN|2.9|what is your cooldown for cure
+C|COOLDOWN|2.9|whats your cooldown for cure
+C|COOLDOWN|2.9|what is the cooldown for cure
+C|COOLDOWN|2.9|whats the cooldown for cure
+C|COOLDOWN|2.9|how long is your cooldown for cure
+C|COOLDOWN|2.9|how long is the cooldown for cure
+C|COOLDOWN|2.9|how long is your cooldown for cure
+C|COOLDOWN|2.9|what are your cooldowns for cure
+C|COOLDOWN|2.9|how long do you need to recharge for cure
+C|COOLDOWN|2.9|how long is your recharge for cure
+C|COOLDOWN|2.9|what is your cooldown for curing
+C|COOLDOWN|2.9|whats your cooldown for curing
+C|COOLDOWN|2.9|what is the cooldown for curing
+C|COOLDOWN|2.9|whats the cooldown for curing
+C|COOLDOWN|2.9|how long is your cooldown for curing
+C|COOLDOWN|2.9|how long is the cooldown for curing
+C|COOLDOWN|2.9|how long is your cooldown for curing
+C|COOLDOWN|2.9|what are your cooldowns for curing
+C|COOLDOWN|2.9|how long do you need to recharge for curing
+C|COOLDOWN|2.9|how long is your recharge for curing
+C|COOLDOWN|2.9|what is your cooldown for breathing
+C|COOLDOWN|2.9|whats your cooldown for breathing
+C|COOLDOWN|2.9|what is the cooldown for breathing
+C|COOLDOWN|2.9|whats the cooldown for breathing
+C|COOLDOWN|2.9|how long is your cooldown for breathing
+C|COOLDOWN|2.9|how long is the cooldown for breathing
+C|COOLDOWN|2.9|how long is your cooldown for breathing
+C|COOLDOWN|2.9|what are your cooldowns for breathing
+C|COOLDOWN|2.9|how long do you need to recharge for breathing
+C|COOLDOWN|2.9|how long is your recharge for breathing
+C|COOLDOWN|2.9|what is your cooldown for water breathing
+C|COOLDOWN|2.9|whats your cooldown for water breathing
+C|COOLDOWN|2.9|what is the cooldown for water breathing
+C|COOLDOWN|2.9|whats the cooldown for water breathing
+C|COOLDOWN|2.9|how long is your cooldown for water breathing
+C|COOLDOWN|2.9|how long is the cooldown for water breathing
+C|COOLDOWN|2.9|how long is your cooldown for water breathing
+C|COOLDOWN|2.9|what are your cooldowns for water breathing
+C|COOLDOWN|2.9|how long do you need to recharge for water breathing
+C|COOLDOWN|2.9|how long is your recharge for water breathing
+C|COOLDOWN|2.9|what is your cooldown for slow fall
+C|COOLDOWN|2.9|whats your cooldown for slow fall
+C|COOLDOWN|2.9|what is the cooldown for slow fall
+C|COOLDOWN|2.9|whats the cooldown for slow fall
+C|COOLDOWN|2.9|how long is your cooldown for slow fall
+C|COOLDOWN|2.9|how long is the cooldown for slow fall
+C|COOLDOWN|2.9|how long is your cooldown for slow fall
+C|COOLDOWN|2.9|what are your cooldowns for slow fall
+C|COOLDOWN|2.9|how long do you need to recharge for slow fall
+C|COOLDOWN|2.9|how long is your recharge for slow fall
+C|COOLDOWN|2.9|what is your cooldown for speed
+C|COOLDOWN|2.9|whats your cooldown for speed
+C|COOLDOWN|2.9|what is the cooldown for speed
+C|COOLDOWN|2.9|whats the cooldown for speed
+C|COOLDOWN|2.9|how long is your cooldown for speed
+C|COOLDOWN|2.9|how long is the cooldown for speed
+C|COOLDOWN|2.9|how long is your cooldown for speed
+C|COOLDOWN|2.9|what are your cooldowns for speed
+C|COOLDOWN|2.9|how long do you need to recharge for speed
+C|COOLDOWN|2.9|how long is your recharge for speed
+C|COOLDOWN|2.9|what is your cooldown for marking
+C|COOLDOWN|2.9|whats your cooldown for marking
+C|COOLDOWN|2.9|what is the cooldown for marking
+C|COOLDOWN|2.9|whats the cooldown for marking
+C|COOLDOWN|2.9|how long is your cooldown for marking
+C|COOLDOWN|2.9|how long is the cooldown for marking
+C|COOLDOWN|2.9|how long is your cooldown for marking
+C|COOLDOWN|2.9|what are your cooldowns for marking
+C|COOLDOWN|2.9|how long do you need to recharge for marking
+C|COOLDOWN|2.9|how long is your recharge for marking
+C|COOLDOWN|2.9|what is your cooldown for highlighting
+C|COOLDOWN|2.9|whats your cooldown for highlighting
+C|COOLDOWN|2.9|what is the cooldown for highlighting
+C|COOLDOWN|2.9|whats the cooldown for highlighting
+C|COOLDOWN|2.9|how long is your cooldown for highlighting
+C|COOLDOWN|2.9|how long is the cooldown for highlighting
+C|COOLDOWN|2.9|how long is your cooldown for highlighting
+C|COOLDOWN|2.9|what are your cooldowns for highlighting
+C|COOLDOWN|2.9|how long do you need to recharge for highlighting
+C|COOLDOWN|2.9|how long is your recharge for highlighting
+C|COOLDOWN|2.9|what is your cooldown for your favours
+C|COOLDOWN|2.9|whats your cooldown for your favours
+C|COOLDOWN|2.9|what is the cooldown for your favours
+C|COOLDOWN|2.9|whats the cooldown for your favours
+C|COOLDOWN|2.9|how long is your cooldown for your favours
+C|COOLDOWN|2.9|how long is the cooldown for your favours
+C|COOLDOWN|2.9|how long is your cooldown for your favours
+C|COOLDOWN|2.9|what are your cooldowns for your favours
+C|COOLDOWN|2.9|how long do you need to recharge for your favours
+C|COOLDOWN|2.9|how long is your recharge for your favours
+C|COOLDOWN|2.9|what is your cooldown for your favors
+C|COOLDOWN|2.9|whats your cooldown for your favors
+C|COOLDOWN|2.9|what is the cooldown for your favors
+C|COOLDOWN|2.9|whats the cooldown for your favors
+C|COOLDOWN|2.9|how long is your cooldown for your favors
+C|COOLDOWN|2.9|how long is the cooldown for your favors
+C|COOLDOWN|2.9|how long is your cooldown for your favors
+C|COOLDOWN|2.9|what are your cooldowns for your favors
+C|COOLDOWN|2.9|how long do you need to recharge for your favors
+C|COOLDOWN|2.9|how long is your recharge for your favors
+C|COOLDOWN|2.9|what is your cooldown for your gifts
+C|COOLDOWN|2.9|whats your cooldown for your gifts
+C|COOLDOWN|2.9|what is the cooldown for your gifts
+C|COOLDOWN|2.9|whats the cooldown for your gifts
+C|COOLDOWN|2.9|how long is your cooldown for your gifts
+C|COOLDOWN|2.9|how long is the cooldown for your gifts
+C|COOLDOWN|2.9|how long is your cooldown for your gifts
+C|COOLDOWN|2.9|what are your cooldowns for your gifts
+C|COOLDOWN|2.9|how long do you need to recharge for your gifts
+C|COOLDOWN|2.9|how long is your recharge for your gifts
+C|COOLDOWN|2.9|what is your cooldown on healing
+C|COOLDOWN|2.9|whats your cooldown on healing
+C|COOLDOWN|2.9|what is the cooldown on healing
+C|COOLDOWN|2.9|whats the cooldown on healing
+C|COOLDOWN|2.9|how long is your cooldown on healing
+C|COOLDOWN|2.9|how long is the cooldown on healing
+C|COOLDOWN|2.9|how long is your cooldown on healing
+C|COOLDOWN|2.9|what are your cooldowns on healing
+C|COOLDOWN|2.9|how long do you need to recharge on healing
+C|COOLDOWN|2.9|how long is your recharge on healing
+C|COOLDOWN|2.9|what is your cooldown on glow
+C|COOLDOWN|2.9|whats your cooldown on glow
+C|COOLDOWN|2.9|what is the cooldown on glow
+C|COOLDOWN|2.9|whats the cooldown on glow
+C|COOLDOWN|2.9|how long is your cooldown on glow
+C|COOLDOWN|2.9|how long is the cooldown on glow
+C|COOLDOWN|2.9|how long is your cooldown on glow
+C|COOLDOWN|2.9|what are your cooldowns on glow
+C|COOLDOWN|2.9|how long do you need to recharge on glow
+C|COOLDOWN|2.9|how long is your recharge on glow
+C|COOLDOWN|2.9|what is your cooldown on your favours
+C|COOLDOWN|2.9|whats your cooldown on your favours
+C|COOLDOWN|2.9|what is the cooldown on your favours
+C|COOLDOWN|2.9|whats the cooldown on your favours
+C|COOLDOWN|2.9|how long is your cooldown on your favours
+C|COOLDOWN|2.9|how long is the cooldown on your favours
+C|COOLDOWN|2.9|how long is your cooldown on your favours
+C|COOLDOWN|2.9|what are your cooldowns on your favours
+C|COOLDOWN|2.9|how long do you need to recharge on your favours
+C|COOLDOWN|2.9|how long is your recharge on your favours
+C|COOLDOWN|2.9|what is your cooldown on your powers
+C|COOLDOWN|2.9|whats your cooldown on your powers
+C|COOLDOWN|2.9|what is the cooldown on your powers
+C|COOLDOWN|2.9|whats the cooldown on your powers
+C|COOLDOWN|2.9|how long is your cooldown on your powers
+C|COOLDOWN|2.9|how long is the cooldown on your powers
+C|COOLDOWN|2.9|how long is your cooldown on your powers
+C|COOLDOWN|2.9|what are your cooldowns on your powers
+C|COOLDOWN|2.9|how long do you need to recharge on your powers
+C|COOLDOWN|2.9|how long is your recharge on your powers
+C|COOLDOWN|2.9|what is your cooldown on your abilities
+C|COOLDOWN|2.9|whats your cooldown on your abilities
+C|COOLDOWN|2.9|what is the cooldown on your abilities
+C|COOLDOWN|2.9|whats the cooldown on your abilities
+C|COOLDOWN|2.9|how long is your cooldown on your abilities
+C|COOLDOWN|2.9|how long is the cooldown on your abilities
+C|COOLDOWN|2.9|how long is your cooldown on your abilities
+C|COOLDOWN|2.9|what are your cooldowns on your abilities
+C|COOLDOWN|2.9|how long do you need to recharge on your abilities
+C|COOLDOWN|2.9|how long is your recharge on your abilities
+C|COOLDOWN|2.9|what is your cooldown for your abilities
+C|COOLDOWN|2.9|whats your cooldown for your abilities
+C|COOLDOWN|2.9|what is the cooldown for your abilities
+C|COOLDOWN|2.9|whats the cooldown for your abilities
+C|COOLDOWN|2.9|how long is your cooldown for your abilities
+C|COOLDOWN|2.9|how long is the cooldown for your abilities
+C|COOLDOWN|2.9|how long is your cooldown for your abilities
+C|COOLDOWN|2.9|what are your cooldowns for your abilities
+C|COOLDOWN|2.9|how long do you need to recharge for your abilities
+C|COOLDOWN|2.9|how long is your recharge for your abilities
+C|COOLDOWN|2.9|what is your cooldown for your powers
+C|COOLDOWN|2.9|whats your cooldown for your powers
+C|COOLDOWN|2.9|what is the cooldown for your powers
+C|COOLDOWN|2.9|whats the cooldown for your powers
+C|COOLDOWN|2.9|how long is your cooldown for your powers
+C|COOLDOWN|2.9|how long is the cooldown for your powers
+C|COOLDOWN|2.9|how long is your cooldown for your powers
+C|COOLDOWN|2.9|what are your cooldowns for your powers
+C|COOLDOWN|2.9|how long do you need to recharge for your powers
+C|COOLDOWN|2.9|how long is your recharge for your powers
+C|COOLDOWN|2.9|cooldown
+C|COOLDOWN|2.9|cooldowns
+C|COOLDOWN|2.9|your cooldown
+C|COOLDOWN|2.9|your cooldowns
+C|COOLDOWN|2.9|cooldown time
+C|COOLDOWN|2.9|cooldown timer
+C|COOLDOWN|2.9|how long until you can heal me again
+C|COOLDOWN|2.9|how long until you can glow again
+C|COOLDOWN|2.9|how long until you can help again
+C|COOLDOWN|2.9|how long until you are ready
+C|COOLDOWN|2.9|how long before you can heal me
+C|COOLDOWN|2.9|how long before you can help again
+C|COOLDOWN|2.9|when can you heal me again
+C|COOLDOWN|2.9|when can you glow again
+C|COOLDOWN|2.9|when can you help again
+C|COOLDOWN|2.9|when can you do it again
+C|COOLDOWN|2.9|when will you be ready
+C|COOLDOWN|2.9|are you ready yet
+C|COOLDOWN|2.9|are you ready again
+C|COOLDOWN|2.9|how long do i have to wait
+C|COOLDOWN|2.9|how long is the wait
+C|COOLDOWN|2.9|how often can you heal me
+C|COOLDOWN|2.9|how often can you glow
+C|COOLDOWN|2.9|how often can you help
+C|COOLDOWN|2.9|how often can you do that
+C|COOLDOWN|2.9|how long do your favours take to recharge
+C|COOLDOWN|2.9|how long do your favors take to recharge
+C|COOLDOWN|2.9|do you have a cooldown
+C|COOLDOWN|2.9|do your favours have a cooldown
+C|COOLDOWN|2.9|why are your cooldowns so long
+C|COOLDOWN|2.9|why is your cooldown so long
+C|COOLDOWN|2.9|why is it so long
+C|COOLDOWN|2.9|why is your cooldown longer
+C|COOLDOWN|2.9|why are your cooldowns longer now
+C|COOLDOWN|2.9|are your cooldowns longer because you hate me
+C|COOLDOWN|2.9|does your cooldown depend on how you feel
+C|COOLDOWN|2.9|do your cooldowns change
+C|COOLDOWN|2.9|how do i lower your cooldown
+C|COOLDOWN|2.9|how do i shorten your cooldown
+C|COOLDOWN|2.9|how do i reduce your cooldown
+C|COOLDOWN|2.9|how do i make your cooldown shorter
+C|COOLDOWN|2.9|recharge time
+C|COOLDOWN|2.9|how long to recharge
+C|COOLDOWN|2.9|are you recharged
+
+# sort / organize / tidy / stash: all mean put my stuff away (STASH)
+C|STASH|2.7|sort my chests
+C|STASH|2.7|sort my chest
+C|STASH|2.7|sort my barrels
+C|STASH|2.7|sort my barrel
+C|STASH|2.7|sort my items
+C|STASH|2.7|sort my item
+C|STASH|2.7|sort my inventory
+C|STASH|2.7|sort my inventories
+C|STASH|2.7|sort my stuff
+C|STASH|2.7|sort my loot
+C|STASH|2.7|sort my things
+C|STASH|2.7|sort my pack
+C|STASH|2.7|sort my backpack
+C|STASH|2.7|sort my bag
+C|STASH|2.7|sort my storage
+C|STASH|2.7|sort my crates
+C|STASH|2.7|sort my boxes
+C|STASH|2.7|sort my containers
+C|STASH|2.7|sort everything
+C|STASH|2.7|sort all my stuff
+C|STASH|2.7|sort all my items
+C|STASH|2.7|sort all my loot
+C|STASH|2.7|sort all my things
+C|STASH|2.7|sort the chests
+C|STASH|2.7|sort the barrels
+C|STASH|2.7|sort the items
+C|STASH|2.7|sort the inventory
+C|STASH|2.7|sort the stuff
+C|STASH|2.7|sort this stuff
+C|STASH|2.7|sort these items
+C|STASH|2.7|sort my junk
+C|STASH|2.7|sort my materials
+C|STASH|2.7|sort my blocks
+C|STASH|2.7|sort my ores
+C|STASH|2.7|sort my resources
+C|STASH|2.7|organize my chests
+C|STASH|2.7|organize my chest
+C|STASH|2.7|organize my barrels
+C|STASH|2.7|organize my barrel
+C|STASH|2.7|organize my items
+C|STASH|2.7|organize my item
+C|STASH|2.7|organize my inventory
+C|STASH|2.7|organize my inventories
+C|STASH|2.7|organize my stuff
+C|STASH|2.7|organize my loot
+C|STASH|2.7|organize my things
+C|STASH|2.7|organize my pack
+C|STASH|2.7|organize my backpack
+C|STASH|2.7|organize my bag
+C|STASH|2.7|organize my storage
+C|STASH|2.7|organize my crates
+C|STASH|2.7|organize my boxes
+C|STASH|2.7|organize my containers
+C|STASH|2.7|organize everything
+C|STASH|2.7|organize all my stuff
+C|STASH|2.7|organize all my items
+C|STASH|2.7|organize all my loot
+C|STASH|2.7|organize all my things
+C|STASH|2.7|organize the chests
+C|STASH|2.7|organize the barrels
+C|STASH|2.7|organize the items
+C|STASH|2.7|organize the inventory
+C|STASH|2.7|organize the stuff
+C|STASH|2.7|organize this stuff
+C|STASH|2.7|organize these items
+C|STASH|2.7|organize my junk
+C|STASH|2.7|organize my materials
+C|STASH|2.7|organize my blocks
+C|STASH|2.7|organize my ores
+C|STASH|2.7|organize my resources
+C|STASH|2.7|organise my chests
+C|STASH|2.7|organise my chest
+C|STASH|2.7|organise my barrels
+C|STASH|2.7|organise my barrel
+C|STASH|2.7|organise my items
+C|STASH|2.7|organise my item
+C|STASH|2.7|organise my inventory
+C|STASH|2.7|organise my inventories
+C|STASH|2.7|organise my stuff
+C|STASH|2.7|organise my loot
+C|STASH|2.7|organise my things
+C|STASH|2.7|organise my pack
+C|STASH|2.7|organise my backpack
+C|STASH|2.7|organise my bag
+C|STASH|2.7|organise my storage
+C|STASH|2.7|organise my crates
+C|STASH|2.7|organise my boxes
+C|STASH|2.7|organise my containers
+C|STASH|2.7|organise everything
+C|STASH|2.7|organise all my stuff
+C|STASH|2.7|organise all my items
+C|STASH|2.7|organise all my loot
+C|STASH|2.7|organise all my things
+C|STASH|2.7|organise the chests
+C|STASH|2.7|organise the barrels
+C|STASH|2.7|organise the items
+C|STASH|2.7|organise the inventory
+C|STASH|2.7|organise the stuff
+C|STASH|2.7|organise this stuff
+C|STASH|2.7|organise these items
+C|STASH|2.7|organise my junk
+C|STASH|2.7|organise my materials
+C|STASH|2.7|organise my blocks
+C|STASH|2.7|organise my ores
+C|STASH|2.7|organise my resources
+C|STASH|2.7|tidy my chests
+C|STASH|2.7|tidy my chest
+C|STASH|2.7|tidy my barrels
+C|STASH|2.7|tidy my barrel
+C|STASH|2.7|tidy my items
+C|STASH|2.7|tidy my item
+C|STASH|2.7|tidy my inventory
+C|STASH|2.7|tidy my inventories
+C|STASH|2.7|tidy my stuff
+C|STASH|2.7|tidy my loot
+C|STASH|2.7|tidy my things
+C|STASH|2.7|tidy my pack
+C|STASH|2.7|tidy my backpack
+C|STASH|2.7|tidy my bag
+C|STASH|2.7|tidy my storage
+C|STASH|2.7|tidy my crates
+C|STASH|2.7|tidy my boxes
+C|STASH|2.7|tidy my containers
+C|STASH|2.7|tidy everything
+C|STASH|2.7|tidy all my stuff
+C|STASH|2.7|tidy all my items
+C|STASH|2.7|tidy all my loot
+C|STASH|2.7|tidy all my things
+C|STASH|2.7|tidy the chests
+C|STASH|2.7|tidy the barrels
+C|STASH|2.7|tidy the items
+C|STASH|2.7|tidy the inventory
+C|STASH|2.7|tidy the stuff
+C|STASH|2.7|tidy this stuff
+C|STASH|2.7|tidy these items
+C|STASH|2.7|tidy my junk
+C|STASH|2.7|tidy my materials
+C|STASH|2.7|tidy my blocks
+C|STASH|2.7|tidy my ores
+C|STASH|2.7|tidy my resources
+C|STASH|2.7|tidy up my chests
+C|STASH|2.7|tidy up my chest
+C|STASH|2.7|tidy up my barrels
+C|STASH|2.7|tidy up my barrel
+C|STASH|2.7|tidy up my items
+C|STASH|2.7|tidy up my item
+C|STASH|2.7|tidy up my inventory
+C|STASH|2.7|tidy up my inventories
+C|STASH|2.7|tidy up my stuff
+C|STASH|2.7|tidy up my loot
+C|STASH|2.7|tidy up my things
+C|STASH|2.7|tidy up my pack
+C|STASH|2.7|tidy up my backpack
+C|STASH|2.7|tidy up my bag
+C|STASH|2.7|tidy up my storage
+C|STASH|2.7|tidy up my crates
+C|STASH|2.7|tidy up my boxes
+C|STASH|2.7|tidy up my containers
+C|STASH|2.7|tidy up everything
+C|STASH|2.7|tidy up all my stuff
+C|STASH|2.7|tidy up all my items
+C|STASH|2.7|tidy up all my loot
+C|STASH|2.7|tidy up all my things
+C|STASH|2.7|tidy up the chests
+C|STASH|2.7|tidy up the barrels
+C|STASH|2.7|tidy up the items
+C|STASH|2.7|tidy up the inventory
+C|STASH|2.7|tidy up the stuff
+C|STASH|2.7|tidy up this stuff
+C|STASH|2.7|tidy up these items
+C|STASH|2.7|tidy up my junk
+C|STASH|2.7|tidy up my materials
+C|STASH|2.7|tidy up my blocks
+C|STASH|2.7|tidy up my ores
+C|STASH|2.7|tidy up my resources
+C|STASH|2.7|clean up my chests
+C|STASH|2.7|clean up my chest
+C|STASH|2.7|clean up my barrels
+C|STASH|2.7|clean up my barrel
+C|STASH|2.7|clean up my items
+C|STASH|2.7|clean up my item
+C|STASH|2.7|clean up my inventory
+C|STASH|2.7|clean up my inventories
+C|STASH|2.7|clean up my stuff
+C|STASH|2.7|clean up my loot
+C|STASH|2.7|clean up my things
+C|STASH|2.7|clean up my pack
+C|STASH|2.7|clean up my backpack
+C|STASH|2.7|clean up my bag
+C|STASH|2.7|clean up my storage
+C|STASH|2.7|clean up my crates
+C|STASH|2.7|clean up my boxes
+C|STASH|2.7|clean up my containers
+C|STASH|2.7|clean up everything
+C|STASH|2.7|clean up all my stuff
+C|STASH|2.7|clean up all my items
+C|STASH|2.7|clean up all my loot
+C|STASH|2.7|clean up all my things
+C|STASH|2.7|clean up the chests
+C|STASH|2.7|clean up the barrels
+C|STASH|2.7|clean up the items
+C|STASH|2.7|clean up the inventory
+C|STASH|2.7|clean up the stuff
+C|STASH|2.7|clean up this stuff
+C|STASH|2.7|clean up these items
+C|STASH|2.7|clean up my junk
+C|STASH|2.7|clean up my materials
+C|STASH|2.7|clean up my blocks
+C|STASH|2.7|clean up my ores
+C|STASH|2.7|clean up my resources
+C|STASH|2.7|clean out my chests
+C|STASH|2.7|clean out my chest
+C|STASH|2.7|clean out my barrels
+C|STASH|2.7|clean out my barrel
+C|STASH|2.7|clean out my items
+C|STASH|2.7|clean out my item
+C|STASH|2.7|clean out my inventory
+C|STASH|2.7|clean out my inventories
+C|STASH|2.7|clean out my stuff
+C|STASH|2.7|clean out my loot
+C|STASH|2.7|clean out my things
+C|STASH|2.7|clean out my pack
+C|STASH|2.7|clean out my backpack
+C|STASH|2.7|clean out my bag
+C|STASH|2.7|clean out my storage
+C|STASH|2.7|clean out my crates
+C|STASH|2.7|clean out my boxes
+C|STASH|2.7|clean out my containers
+C|STASH|2.7|clean out everything
+C|STASH|2.7|clean out all my stuff
+C|STASH|2.7|clean out all my items
+C|STASH|2.7|clean out all my loot
+C|STASH|2.7|clean out all my things
+C|STASH|2.7|clean out the chests
+C|STASH|2.7|clean out the barrels
+C|STASH|2.7|clean out the items
+C|STASH|2.7|clean out the inventory
+C|STASH|2.7|clean out the stuff
+C|STASH|2.7|clean out this stuff
+C|STASH|2.7|clean out these items
+C|STASH|2.7|clean out my junk
+C|STASH|2.7|clean out my materials
+C|STASH|2.7|clean out my blocks
+C|STASH|2.7|clean out my ores
+C|STASH|2.7|clean out my resources
+C|STASH|2.7|declutter my chests
+C|STASH|2.7|declutter my chest
+C|STASH|2.7|declutter my barrels
+C|STASH|2.7|declutter my barrel
+C|STASH|2.7|declutter my items
+C|STASH|2.7|declutter my item
+C|STASH|2.7|declutter my inventory
+C|STASH|2.7|declutter my inventories
+C|STASH|2.7|declutter my stuff
+C|STASH|2.7|declutter my loot
+C|STASH|2.7|declutter my things
+C|STASH|2.7|declutter my pack
+C|STASH|2.7|declutter my backpack
+C|STASH|2.7|declutter my bag
+C|STASH|2.7|declutter my storage
+C|STASH|2.7|declutter my crates
+C|STASH|2.7|declutter my boxes
+C|STASH|2.7|declutter my containers
+C|STASH|2.7|declutter everything
+C|STASH|2.7|declutter all my stuff
+C|STASH|2.7|declutter all my items
+C|STASH|2.7|declutter all my loot
+C|STASH|2.7|declutter all my things
+C|STASH|2.7|declutter the chests
+C|STASH|2.7|declutter the barrels
+C|STASH|2.7|declutter the items
+C|STASH|2.7|declutter the inventory
+C|STASH|2.7|declutter the stuff
+C|STASH|2.7|declutter this stuff
+C|STASH|2.7|declutter these items
+C|STASH|2.7|declutter my junk
+C|STASH|2.7|declutter my materials
+C|STASH|2.7|declutter my blocks
+C|STASH|2.7|declutter my ores
+C|STASH|2.7|declutter my resources
+C|STASH|2.7|arrange my chests
+C|STASH|2.7|arrange my chest
+C|STASH|2.7|arrange my barrels
+C|STASH|2.7|arrange my barrel
+C|STASH|2.7|arrange my items
+C|STASH|2.7|arrange my item
+C|STASH|2.7|arrange my inventory
+C|STASH|2.7|arrange my inventories
+C|STASH|2.7|arrange my stuff
+C|STASH|2.7|arrange my loot
+C|STASH|2.7|arrange my things
+C|STASH|2.7|arrange my pack
+C|STASH|2.7|arrange my backpack
+C|STASH|2.7|arrange my bag
+C|STASH|2.7|arrange my storage
+C|STASH|2.7|arrange my crates
+C|STASH|2.7|arrange my boxes
+C|STASH|2.7|arrange my containers
+C|STASH|2.7|arrange everything
+C|STASH|2.7|arrange all my stuff
+C|STASH|2.7|arrange all my items
+C|STASH|2.7|arrange all my loot
+C|STASH|2.7|arrange all my things
+C|STASH|2.7|arrange the chests
+C|STASH|2.7|arrange the barrels
+C|STASH|2.7|arrange the items
+C|STASH|2.7|arrange the inventory
+C|STASH|2.7|arrange the stuff
+C|STASH|2.7|arrange this stuff
+C|STASH|2.7|arrange these items
+C|STASH|2.7|arrange my junk
+C|STASH|2.7|arrange my materials
+C|STASH|2.7|arrange my blocks
+C|STASH|2.7|arrange my ores
+C|STASH|2.7|arrange my resources
+C|STASH|2.7|stash my chests
+C|STASH|2.7|stash my chest
+C|STASH|2.7|stash my barrels
+C|STASH|2.7|stash my barrel
+C|STASH|2.7|stash my items
+C|STASH|2.7|stash my item
+C|STASH|2.7|stash my inventory
+C|STASH|2.7|stash my inventories
+C|STASH|2.7|stash my stuff
+C|STASH|2.7|stash my loot
+C|STASH|2.7|stash my things
+C|STASH|2.7|stash my pack
+C|STASH|2.7|stash my backpack
+C|STASH|2.7|stash my bag
+C|STASH|2.7|stash my storage
+C|STASH|2.7|stash my crates
+C|STASH|2.7|stash my boxes
+C|STASH|2.7|stash my containers
+C|STASH|2.7|stash everything
+C|STASH|2.7|stash all my stuff
+C|STASH|2.7|stash all my items
+C|STASH|2.7|stash all my loot
+C|STASH|2.7|stash all my things
+C|STASH|2.7|stash the chests
+C|STASH|2.7|stash the barrels
+C|STASH|2.7|stash the items
+C|STASH|2.7|stash the inventory
+C|STASH|2.7|stash the stuff
+C|STASH|2.7|stash this stuff
+C|STASH|2.7|stash these items
+C|STASH|2.7|stash my junk
+C|STASH|2.7|stash my materials
+C|STASH|2.7|stash my blocks
+C|STASH|2.7|stash my ores
+C|STASH|2.7|stash my resources
+C|STASH|2.7|store my chests
+C|STASH|2.7|store my chest
+C|STASH|2.7|store my barrels
+C|STASH|2.7|store my barrel
+C|STASH|2.7|store my items
+C|STASH|2.7|store my item
+C|STASH|2.7|store my inventory
+C|STASH|2.7|store my inventories
+C|STASH|2.7|store my stuff
+C|STASH|2.7|store my loot
+C|STASH|2.7|store my things
+C|STASH|2.7|store my pack
+C|STASH|2.7|store my backpack
+C|STASH|2.7|store my bag
+C|STASH|2.7|store my storage
+C|STASH|2.7|store my crates
+C|STASH|2.7|store my boxes
+C|STASH|2.7|store my containers
+C|STASH|2.7|store everything
+C|STASH|2.7|store all my stuff
+C|STASH|2.7|store all my items
+C|STASH|2.7|store all my loot
+C|STASH|2.7|store all my things
+C|STASH|2.7|store the chests
+C|STASH|2.7|store the barrels
+C|STASH|2.7|store the items
+C|STASH|2.7|store the inventory
+C|STASH|2.7|store the stuff
+C|STASH|2.7|store this stuff
+C|STASH|2.7|store these items
+C|STASH|2.7|store my junk
+C|STASH|2.7|store my materials
+C|STASH|2.7|store my blocks
+C|STASH|2.7|store my ores
+C|STASH|2.7|store my resources
+C|STASH|2.7|put away my chests
+C|STASH|2.7|put away my chest
+C|STASH|2.7|put away my barrels
+C|STASH|2.7|put away my barrel
+C|STASH|2.7|put away my items
+C|STASH|2.7|put away my item
+C|STASH|2.7|put away my inventory
+C|STASH|2.7|put away my inventories
+C|STASH|2.7|put away my stuff
+C|STASH|2.7|put away my loot
+C|STASH|2.7|put away my things
+C|STASH|2.7|put away my pack
+C|STASH|2.7|put away my backpack
+C|STASH|2.7|put away my bag
+C|STASH|2.7|put away my storage
+C|STASH|2.7|put away my crates
+C|STASH|2.7|put away my boxes
+C|STASH|2.7|put away my containers
+C|STASH|2.7|put away everything
+C|STASH|2.7|put away all my stuff
+C|STASH|2.7|put away all my items
+C|STASH|2.7|put away all my loot
+C|STASH|2.7|put away all my things
+C|STASH|2.7|put away the chests
+C|STASH|2.7|put away the barrels
+C|STASH|2.7|put away the items
+C|STASH|2.7|put away the inventory
+C|STASH|2.7|put away the stuff
+C|STASH|2.7|put away this stuff
+C|STASH|2.7|put away these items
+C|STASH|2.7|put away my junk
+C|STASH|2.7|put away my materials
+C|STASH|2.7|put away my blocks
+C|STASH|2.7|put away my ores
+C|STASH|2.7|put away my resources
+C|STASH|2.7|deposit my chests
+C|STASH|2.7|deposit my chest
+C|STASH|2.7|deposit my barrels
+C|STASH|2.7|deposit my barrel
+C|STASH|2.7|deposit my items
+C|STASH|2.7|deposit my item
+C|STASH|2.7|deposit my inventory
+C|STASH|2.7|deposit my inventories
+C|STASH|2.7|deposit my stuff
+C|STASH|2.7|deposit my loot
+C|STASH|2.7|deposit my things
+C|STASH|2.7|deposit my pack
+C|STASH|2.7|deposit my backpack
+C|STASH|2.7|deposit my bag
+C|STASH|2.7|deposit my storage
+C|STASH|2.7|deposit my crates
+C|STASH|2.7|deposit my boxes
+C|STASH|2.7|deposit my containers
+C|STASH|2.7|deposit everything
+C|STASH|2.7|deposit all my stuff
+C|STASH|2.7|deposit all my items
+C|STASH|2.7|deposit all my loot
+C|STASH|2.7|deposit all my things
+C|STASH|2.7|deposit the chests
+C|STASH|2.7|deposit the barrels
+C|STASH|2.7|deposit the items
+C|STASH|2.7|deposit the inventory
+C|STASH|2.7|deposit the stuff
+C|STASH|2.7|deposit this stuff
+C|STASH|2.7|deposit these items
+C|STASH|2.7|deposit my junk
+C|STASH|2.7|deposit my materials
+C|STASH|2.7|deposit my blocks
+C|STASH|2.7|deposit my ores
+C|STASH|2.7|deposit my resources
+C|STASH|2.7|file away my chests
+C|STASH|2.7|file away my chest
+C|STASH|2.7|file away my barrels
+C|STASH|2.7|file away my barrel
+C|STASH|2.7|file away my items
+C|STASH|2.7|file away my item
+C|STASH|2.7|file away my inventory
+C|STASH|2.7|file away my inventories
+C|STASH|2.7|file away my stuff
+C|STASH|2.7|file away my loot
+C|STASH|2.7|file away my things
+C|STASH|2.7|file away my pack
+C|STASH|2.7|file away my backpack
+C|STASH|2.7|file away my bag
+C|STASH|2.7|file away my storage
+C|STASH|2.7|file away my crates
+C|STASH|2.7|file away my boxes
+C|STASH|2.7|file away my containers
+C|STASH|2.7|file away everything
+C|STASH|2.7|file away all my stuff
+C|STASH|2.7|file away all my items
+C|STASH|2.7|file away all my loot
+C|STASH|2.7|file away all my things
+C|STASH|2.7|file away the chests
+C|STASH|2.7|file away the barrels
+C|STASH|2.7|file away the items
+C|STASH|2.7|file away the inventory
+C|STASH|2.7|file away the stuff
+C|STASH|2.7|file away this stuff
+C|STASH|2.7|file away these items
+C|STASH|2.7|file away my junk
+C|STASH|2.7|file away my materials
+C|STASH|2.7|file away my blocks
+C|STASH|2.7|file away my ores
+C|STASH|2.7|file away my resources
+C|STASH|2.7|pack away my chests
+C|STASH|2.7|pack away my chest
+C|STASH|2.7|pack away my barrels
+C|STASH|2.7|pack away my barrel
+C|STASH|2.7|pack away my items
+C|STASH|2.7|pack away my item
+C|STASH|2.7|pack away my inventory
+C|STASH|2.7|pack away my inventories
+C|STASH|2.7|pack away my stuff
+C|STASH|2.7|pack away my loot
+C|STASH|2.7|pack away my things
+C|STASH|2.7|pack away my pack
+C|STASH|2.7|pack away my backpack
+C|STASH|2.7|pack away my bag
+C|STASH|2.7|pack away my storage
+C|STASH|2.7|pack away my crates
+C|STASH|2.7|pack away my boxes
+C|STASH|2.7|pack away my containers
+C|STASH|2.7|pack away everything
+C|STASH|2.7|pack away all my stuff
+C|STASH|2.7|pack away all my items
+C|STASH|2.7|pack away all my loot
+C|STASH|2.7|pack away all my things
+C|STASH|2.7|pack away the chests
+C|STASH|2.7|pack away the barrels
+C|STASH|2.7|pack away the items
+C|STASH|2.7|pack away the inventory
+C|STASH|2.7|pack away the stuff
+C|STASH|2.7|pack away this stuff
+C|STASH|2.7|pack away these items
+C|STASH|2.7|pack away my junk
+C|STASH|2.7|pack away my materials
+C|STASH|2.7|pack away my blocks
+C|STASH|2.7|pack away my ores
+C|STASH|2.7|pack away my resources
+C|STASH|2.7|stow my chests
+C|STASH|2.7|stow my chest
+C|STASH|2.7|stow my barrels
+C|STASH|2.7|stow my barrel
+C|STASH|2.7|stow my items
+C|STASH|2.7|stow my item
+C|STASH|2.7|stow my inventory
+C|STASH|2.7|stow my inventories
+C|STASH|2.7|stow my stuff
+C|STASH|2.7|stow my loot
+C|STASH|2.7|stow my things
+C|STASH|2.7|stow my pack
+C|STASH|2.7|stow my backpack
+C|STASH|2.7|stow my bag
+C|STASH|2.7|stow my storage
+C|STASH|2.7|stow my crates
+C|STASH|2.7|stow my boxes
+C|STASH|2.7|stow my containers
+C|STASH|2.7|stow everything
+C|STASH|2.7|stow all my stuff
+C|STASH|2.7|stow all my items
+C|STASH|2.7|stow all my loot
+C|STASH|2.7|stow all my things
+C|STASH|2.7|stow the chests
+C|STASH|2.7|stow the barrels
+C|STASH|2.7|stow the items
+C|STASH|2.7|stow the inventory
+C|STASH|2.7|stow the stuff
+C|STASH|2.7|stow this stuff
+C|STASH|2.7|stow these items
+C|STASH|2.7|stow my junk
+C|STASH|2.7|stow my materials
+C|STASH|2.7|stow my blocks
+C|STASH|2.7|stow my ores
+C|STASH|2.7|stow my resources
+C|STASH|2.7|stow away my chests
+C|STASH|2.7|stow away my chest
+C|STASH|2.7|stow away my barrels
+C|STASH|2.7|stow away my barrel
+C|STASH|2.7|stow away my items
+C|STASH|2.7|stow away my item
+C|STASH|2.7|stow away my inventory
+C|STASH|2.7|stow away my inventories
+C|STASH|2.7|stow away my stuff
+C|STASH|2.7|stow away my loot
+C|STASH|2.7|stow away my things
+C|STASH|2.7|stow away my pack
+C|STASH|2.7|stow away my backpack
+C|STASH|2.7|stow away my bag
+C|STASH|2.7|stow away my storage
+C|STASH|2.7|stow away my crates
+C|STASH|2.7|stow away my boxes
+C|STASH|2.7|stow away my containers
+C|STASH|2.7|stow away everything
+C|STASH|2.7|stow away all my stuff
+C|STASH|2.7|stow away all my items
+C|STASH|2.7|stow away all my loot
+C|STASH|2.7|stow away all my things
+C|STASH|2.7|stow away the chests
+C|STASH|2.7|stow away the barrels
+C|STASH|2.7|stow away the items
+C|STASH|2.7|stow away the inventory
+C|STASH|2.7|stow away the stuff
+C|STASH|2.7|stow away this stuff
+C|STASH|2.7|stow away these items
+C|STASH|2.7|stow away my junk
+C|STASH|2.7|stow away my materials
+C|STASH|2.7|stow away my blocks
+C|STASH|2.7|stow away my ores
+C|STASH|2.7|stow away my resources
+C|STASH|2.7|unload my chests
+C|STASH|2.7|unload my chest
+C|STASH|2.7|unload my barrels
+C|STASH|2.7|unload my barrel
+C|STASH|2.7|unload my items
+C|STASH|2.7|unload my item
+C|STASH|2.7|unload my inventory
+C|STASH|2.7|unload my inventories
+C|STASH|2.7|unload my stuff
+C|STASH|2.7|unload my loot
+C|STASH|2.7|unload my things
+C|STASH|2.7|unload my pack
+C|STASH|2.7|unload my backpack
+C|STASH|2.7|unload my bag
+C|STASH|2.7|unload my storage
+C|STASH|2.7|unload my crates
+C|STASH|2.7|unload my boxes
+C|STASH|2.7|unload my containers
+C|STASH|2.7|unload everything
+C|STASH|2.7|unload all my stuff
+C|STASH|2.7|unload all my items
+C|STASH|2.7|unload all my loot
+C|STASH|2.7|unload all my things
+C|STASH|2.7|unload the chests
+C|STASH|2.7|unload the barrels
+C|STASH|2.7|unload the items
+C|STASH|2.7|unload the inventory
+C|STASH|2.7|unload the stuff
+C|STASH|2.7|unload this stuff
+C|STASH|2.7|unload these items
+C|STASH|2.7|unload my junk
+C|STASH|2.7|unload my materials
+C|STASH|2.7|unload my blocks
+C|STASH|2.7|unload my ores
+C|STASH|2.7|unload my resources
+C|STASH|2.7|dump my chests
+C|STASH|2.7|dump my chest
+C|STASH|2.7|dump my barrels
+C|STASH|2.7|dump my barrel
+C|STASH|2.7|dump my items
+C|STASH|2.7|dump my item
+C|STASH|2.7|dump my inventory
+C|STASH|2.7|dump my inventories
+C|STASH|2.7|dump my stuff
+C|STASH|2.7|dump my loot
+C|STASH|2.7|dump my things
+C|STASH|2.7|dump my pack
+C|STASH|2.7|dump my backpack
+C|STASH|2.7|dump my bag
+C|STASH|2.7|dump my storage
+C|STASH|2.7|dump my crates
+C|STASH|2.7|dump my boxes
+C|STASH|2.7|dump my containers
+C|STASH|2.7|dump everything
+C|STASH|2.7|dump all my stuff
+C|STASH|2.7|dump all my items
+C|STASH|2.7|dump all my loot
+C|STASH|2.7|dump all my things
+C|STASH|2.7|dump the chests
+C|STASH|2.7|dump the barrels
+C|STASH|2.7|dump the items
+C|STASH|2.7|dump the inventory
+C|STASH|2.7|dump the stuff
+C|STASH|2.7|dump this stuff
+C|STASH|2.7|dump these items
+C|STASH|2.7|dump my junk
+C|STASH|2.7|dump my materials
+C|STASH|2.7|dump my blocks
+C|STASH|2.7|dump my ores
+C|STASH|2.7|dump my resources
+C|STASH|2.7|sort out my chests
+C|STASH|2.7|sort out my chest
+C|STASH|2.7|sort out my barrels
+C|STASH|2.7|sort out my barrel
+C|STASH|2.7|sort out my items
+C|STASH|2.7|sort out my item
+C|STASH|2.7|sort out my inventory
+C|STASH|2.7|sort out my inventories
+C|STASH|2.7|sort out my stuff
+C|STASH|2.7|sort out my loot
+C|STASH|2.7|sort out my things
+C|STASH|2.7|sort out my pack
+C|STASH|2.7|sort out my backpack
+C|STASH|2.7|sort out my bag
+C|STASH|2.7|sort out my storage
+C|STASH|2.7|sort out my crates
+C|STASH|2.7|sort out my boxes
+C|STASH|2.7|sort out my containers
+C|STASH|2.7|sort out everything
+C|STASH|2.7|sort out all my stuff
+C|STASH|2.7|sort out all my items
+C|STASH|2.7|sort out all my loot
+C|STASH|2.7|sort out all my things
+C|STASH|2.7|sort out the chests
+C|STASH|2.7|sort out the barrels
+C|STASH|2.7|sort out the items
+C|STASH|2.7|sort out the inventory
+C|STASH|2.7|sort out the stuff
+C|STASH|2.7|sort out this stuff
+C|STASH|2.7|sort out these items
+C|STASH|2.7|sort out my junk
+C|STASH|2.7|sort out my materials
+C|STASH|2.7|sort out my blocks
+C|STASH|2.7|sort out my ores
+C|STASH|2.7|sort out my resources
+C|STASH|2.7|sort through my chests
+C|STASH|2.7|sort through my chest
+C|STASH|2.7|sort through my barrels
+C|STASH|2.7|sort through my barrel
+C|STASH|2.7|sort through my items
+C|STASH|2.7|sort through my item
+C|STASH|2.7|sort through my inventory
+C|STASH|2.7|sort through my inventories
+C|STASH|2.7|sort through my stuff
+C|STASH|2.7|sort through my loot
+C|STASH|2.7|sort through my things
+C|STASH|2.7|sort through my pack
+C|STASH|2.7|sort through my backpack
+C|STASH|2.7|sort through my bag
+C|STASH|2.7|sort through my storage
+C|STASH|2.7|sort through my crates
+C|STASH|2.7|sort through my boxes
+C|STASH|2.7|sort through my containers
+C|STASH|2.7|sort through everything
+C|STASH|2.7|sort through all my stuff
+C|STASH|2.7|sort through all my items
+C|STASH|2.7|sort through all my loot
+C|STASH|2.7|sort through all my things
+C|STASH|2.7|sort through the chests
+C|STASH|2.7|sort through the barrels
+C|STASH|2.7|sort through the items
+C|STASH|2.7|sort through the inventory
+C|STASH|2.7|sort through the stuff
+C|STASH|2.7|sort through this stuff
+C|STASH|2.7|sort through these items
+C|STASH|2.7|sort through my junk
+C|STASH|2.7|sort through my materials
+C|STASH|2.7|sort through my blocks
+C|STASH|2.7|sort through my ores
+C|STASH|2.7|sort through my resources
+C|STASH|2.7|straighten up my chests
+C|STASH|2.7|straighten up my chest
+C|STASH|2.7|straighten up my barrels
+C|STASH|2.7|straighten up my barrel
+C|STASH|2.7|straighten up my items
+C|STASH|2.7|straighten up my item
+C|STASH|2.7|straighten up my inventory
+C|STASH|2.7|straighten up my inventories
+C|STASH|2.7|straighten up my stuff
+C|STASH|2.7|straighten up my loot
+C|STASH|2.7|straighten up my things
+C|STASH|2.7|straighten up my pack
+C|STASH|2.7|straighten up my backpack
+C|STASH|2.7|straighten up my bag
+C|STASH|2.7|straighten up my storage
+C|STASH|2.7|straighten up my crates
+C|STASH|2.7|straighten up my boxes
+C|STASH|2.7|straighten up my containers
+C|STASH|2.7|straighten up everything
+C|STASH|2.7|straighten up all my stuff
+C|STASH|2.7|straighten up all my items
+C|STASH|2.7|straighten up all my loot
+C|STASH|2.7|straighten up all my things
+C|STASH|2.7|straighten up the chests
+C|STASH|2.7|straighten up the barrels
+C|STASH|2.7|straighten up the items
+C|STASH|2.7|straighten up the inventory
+C|STASH|2.7|straighten up the stuff
+C|STASH|2.7|straighten up this stuff
+C|STASH|2.7|straighten up these items
+C|STASH|2.7|straighten up my junk
+C|STASH|2.7|straighten up my materials
+C|STASH|2.7|straighten up my blocks
+C|STASH|2.7|straighten up my ores
+C|STASH|2.7|straighten up my resources
+C|STASH|2.7|neaten my chests
+C|STASH|2.7|neaten my chest
+C|STASH|2.7|neaten my barrels
+C|STASH|2.7|neaten my barrel
+C|STASH|2.7|neaten my items
+C|STASH|2.7|neaten my item
+C|STASH|2.7|neaten my inventory
+C|STASH|2.7|neaten my inventories
+C|STASH|2.7|neaten my stuff
+C|STASH|2.7|neaten my loot
+C|STASH|2.7|neaten my things
+C|STASH|2.7|neaten my pack
+C|STASH|2.7|neaten my backpack
+C|STASH|2.7|neaten my bag
+C|STASH|2.7|neaten my storage
+C|STASH|2.7|neaten my crates
+C|STASH|2.7|neaten my boxes
+C|STASH|2.7|neaten my containers
+C|STASH|2.7|neaten everything
+C|STASH|2.7|neaten all my stuff
+C|STASH|2.7|neaten all my items
+C|STASH|2.7|neaten all my loot
+C|STASH|2.7|neaten all my things
+C|STASH|2.7|neaten the chests
+C|STASH|2.7|neaten the barrels
+C|STASH|2.7|neaten the items
+C|STASH|2.7|neaten the inventory
+C|STASH|2.7|neaten the stuff
+C|STASH|2.7|neaten this stuff
+C|STASH|2.7|neaten these items
+C|STASH|2.7|neaten my junk
+C|STASH|2.7|neaten my materials
+C|STASH|2.7|neaten my blocks
+C|STASH|2.7|neaten my ores
+C|STASH|2.7|neaten my resources
+C|STASH|2.7|restock my chests
+C|STASH|2.7|restock my chest
+C|STASH|2.7|restock my barrels
+C|STASH|2.7|restock my barrel
+C|STASH|2.7|restock my items
+C|STASH|2.7|restock my item
+C|STASH|2.7|restock my inventory
+C|STASH|2.7|restock my inventories
+C|STASH|2.7|restock my stuff
+C|STASH|2.7|restock my loot
+C|STASH|2.7|restock my things
+C|STASH|2.7|restock my pack
+C|STASH|2.7|restock my backpack
+C|STASH|2.7|restock my bag
+C|STASH|2.7|restock my storage
+C|STASH|2.7|restock my crates
+C|STASH|2.7|restock my boxes
+C|STASH|2.7|restock my containers
+C|STASH|2.7|restock everything
+C|STASH|2.7|restock all my stuff
+C|STASH|2.7|restock all my items
+C|STASH|2.7|restock all my loot
+C|STASH|2.7|restock all my things
+C|STASH|2.7|restock the chests
+C|STASH|2.7|restock the barrels
+C|STASH|2.7|restock the items
+C|STASH|2.7|restock the inventory
+C|STASH|2.7|restock the stuff
+C|STASH|2.7|restock this stuff
+C|STASH|2.7|restock these items
+C|STASH|2.7|restock my junk
+C|STASH|2.7|restock my materials
+C|STASH|2.7|restock my blocks
+C|STASH|2.7|restock my ores
+C|STASH|2.7|restock my resources
+C|STASH|2.7|top up my chests
+C|STASH|2.7|top up my chest
+C|STASH|2.7|top up my barrels
+C|STASH|2.7|top up my barrel
+C|STASH|2.7|top up my items
+C|STASH|2.7|top up my item
+C|STASH|2.7|top up my inventory
+C|STASH|2.7|top up my inventories
+C|STASH|2.7|top up my stuff
+C|STASH|2.7|top up my loot
+C|STASH|2.7|top up my things
+C|STASH|2.7|top up my pack
+C|STASH|2.7|top up my backpack
+C|STASH|2.7|top up my bag
+C|STASH|2.7|top up my storage
+C|STASH|2.7|top up my crates
+C|STASH|2.7|top up my boxes
+C|STASH|2.7|top up my containers
+C|STASH|2.7|top up everything
+C|STASH|2.7|top up all my stuff
+C|STASH|2.7|top up all my items
+C|STASH|2.7|top up all my loot
+C|STASH|2.7|top up all my things
+C|STASH|2.7|top up the chests
+C|STASH|2.7|top up the barrels
+C|STASH|2.7|top up the items
+C|STASH|2.7|top up the inventory
+C|STASH|2.7|top up the stuff
+C|STASH|2.7|top up this stuff
+C|STASH|2.7|top up these items
+C|STASH|2.7|top up my junk
+C|STASH|2.7|top up my materials
+C|STASH|2.7|top up my blocks
+C|STASH|2.7|top up my ores
+C|STASH|2.7|top up my resources
+C|STASH|2.7|fill my chests
+C|STASH|2.7|fill my chest
+C|STASH|2.7|fill my barrels
+C|STASH|2.7|fill my barrel
+C|STASH|2.7|fill my items
+C|STASH|2.7|fill my item
+C|STASH|2.7|fill my inventory
+C|STASH|2.7|fill my inventories
+C|STASH|2.7|fill my stuff
+C|STASH|2.7|fill my loot
+C|STASH|2.7|fill my things
+C|STASH|2.7|fill my pack
+C|STASH|2.7|fill my backpack
+C|STASH|2.7|fill my bag
+C|STASH|2.7|fill my storage
+C|STASH|2.7|fill my crates
+C|STASH|2.7|fill my boxes
+C|STASH|2.7|fill my containers
+C|STASH|2.7|fill everything
+C|STASH|2.7|fill all my stuff
+C|STASH|2.7|fill all my items
+C|STASH|2.7|fill all my loot
+C|STASH|2.7|fill all my things
+C|STASH|2.7|fill the chests
+C|STASH|2.7|fill the barrels
+C|STASH|2.7|fill the items
+C|STASH|2.7|fill the inventory
+C|STASH|2.7|fill the stuff
+C|STASH|2.7|fill this stuff
+C|STASH|2.7|fill these items
+C|STASH|2.7|fill my junk
+C|STASH|2.7|fill my materials
+C|STASH|2.7|fill my blocks
+C|STASH|2.7|fill my ores
+C|STASH|2.7|fill my resources
+C|STASH|2.7|can you sort
+C|STASH|2.7|can you organize
+C|STASH|2.7|can you tidy
+C|STASH|2.7|can you sort them
+C|STASH|2.7|can you sort it
+C|STASH|2.7|sort it out
+C|STASH|2.7|sort it all
+C|STASH|2.7|sort everything out
+C|STASH|2.7|organize everything
+C|STASH|2.7|organise everything
+C|STASH|2.7|tidy everything
+C|STASH|2.7|tidy it up
+C|STASH|2.7|tidy this up
+C|STASH|2.7|clean this up
+C|STASH|2.7|clean it up
+C|STASH|2.7|declutter
+C|STASH|2.7|declutter me
+C|STASH|2.7|sort me out
+C|STASH|2.7|sort my pockets
+C|STASH|2.7|sort my hotbar
+C|STASH|2.7|do the sorting
+C|STASH|2.7|do the tidying
+C|STASH|2.7|do some tidying
+C|STASH|2.7|do some sorting
+C|STASH|2.7|do my chores
+C|STASH|2.7|do my storage
+C|STASH|2.7|do the stash
+C|STASH|2.7|make my inventory neat
+C|STASH|2.7|make my inventory tidy
+C|STASH|2.7|make my inventory less messy
+C|STASH|2.7|my inventory is a mess
+C|STASH|2.7|my inventory is messy
+C|STASH|2.7|my inventory is cluttered
+C|STASH|2.7|my chests are a mess
+C|STASH|2.7|my chests are messy
+C|STASH|2.7|my barrels are a mess
+C|STASH|2.7|im a mess
+C|STASH|2.7|im cluttered
+
+# colors: turn red / i like you green
+C|COLOR|2.9|turn blue
+C|COLOR|2.9|turn blue please
+C|COLOR|2.9|turn into blue
+C|COLOR|2.9|turn yourself blue
+C|COLOR|2.9|turn to blue
+C|COLOR|2.9|change to blue
+C|COLOR|2.9|change color to blue
+C|COLOR|2.9|change colour to blue
+C|COLOR|2.9|change your color to blue
+C|COLOR|2.9|change your colour to blue
+C|COLOR|2.9|switch to blue
+C|COLOR|2.9|switch color to blue
+C|COLOR|2.9|be blue
+C|COLOR|2.9|become blue
+C|COLOR|2.9|go blue
+C|COLOR|2.9|i like you blue
+C|COLOR|2.9|i like you better blue
+C|COLOR|2.9|i like you in blue
+C|COLOR|2.9|i want you blue
+C|COLOR|2.9|i want you to be blue
+C|COLOR|2.9|i want you in blue
+C|COLOR|2.9|i prefer you blue
+C|COLOR|2.9|i love you blue
+C|COLOR|2.9|make yourself blue
+C|COLOR|2.9|make you blue
+C|COLOR|2.9|make yourself turn blue
+C|COLOR|2.9|glow blue for me
+C|COLOR|2.9|can you be blue
+C|COLOR|2.9|can you turn blue
+C|COLOR|2.9|could you be blue
+C|COLOR|2.9|could you turn blue
+C|COLOR|2.9|how about blue
+C|COLOR|2.9|blue looks better
+C|COLOR|2.9|blue suits you
+C|COLOR|2.9|you look better blue
+C|COLOR|2.9|you would look good blue
+C|COLOR|2.9|i like blue
+C|COLOR|2.9|be blue again
+C|COLOR|2.9|back to blue
+C|COLOR|2.9|go back to blue
+C|COLOR|2.9|turn back to blue
+C|COLOR|2.9|color blue
+C|COLOR|2.9|colour blue
+C|COLOR|2.9|paint yourself blue
+C|COLOR|2.9|dye yourself blue
+C|COLOR|2.9|recolor yourself blue
+C|COLOR|2.9|recolour yourself blue
+C|COLOR|2.9|turn green
+C|COLOR|2.9|turn green please
+C|COLOR|2.9|turn into green
+C|COLOR|2.9|turn yourself green
+C|COLOR|2.9|turn to green
+C|COLOR|2.9|change to green
+C|COLOR|2.9|change color to green
+C|COLOR|2.9|change colour to green
+C|COLOR|2.9|change your color to green
+C|COLOR|2.9|change your colour to green
+C|COLOR|2.9|switch to green
+C|COLOR|2.9|switch color to green
+C|COLOR|2.9|be green
+C|COLOR|2.9|become green
+C|COLOR|2.9|go green
+C|COLOR|2.9|i like you green
+C|COLOR|2.9|i like you better green
+C|COLOR|2.9|i like you in green
+C|COLOR|2.9|i want you green
+C|COLOR|2.9|i want you to be green
+C|COLOR|2.9|i want you in green
+C|COLOR|2.9|i prefer you green
+C|COLOR|2.9|i love you green
+C|COLOR|2.9|make yourself green
+C|COLOR|2.9|make you green
+C|COLOR|2.9|make yourself turn green
+C|COLOR|2.9|glow green for me
+C|COLOR|2.9|can you be green
+C|COLOR|2.9|can you turn green
+C|COLOR|2.9|could you be green
+C|COLOR|2.9|could you turn green
+C|COLOR|2.9|how about green
+C|COLOR|2.9|green looks better
+C|COLOR|2.9|green suits you
+C|COLOR|2.9|you look better green
+C|COLOR|2.9|you would look good green
+C|COLOR|2.9|i like green
+C|COLOR|2.9|be green again
+C|COLOR|2.9|back to green
+C|COLOR|2.9|go back to green
+C|COLOR|2.9|turn back to green
+C|COLOR|2.9|color green
+C|COLOR|2.9|colour green
+C|COLOR|2.9|paint yourself green
+C|COLOR|2.9|dye yourself green
+C|COLOR|2.9|recolor yourself green
+C|COLOR|2.9|recolour yourself green
+C|COLOR|2.9|turn red
+C|COLOR|2.9|turn red please
+C|COLOR|2.9|turn into red
+C|COLOR|2.9|turn yourself red
+C|COLOR|2.9|turn to red
+C|COLOR|2.9|change to red
+C|COLOR|2.9|change color to red
+C|COLOR|2.9|change colour to red
+C|COLOR|2.9|change your color to red
+C|COLOR|2.9|change your colour to red
+C|COLOR|2.9|switch to red
+C|COLOR|2.9|switch color to red
+C|COLOR|2.9|be red
+C|COLOR|2.9|become red
+C|COLOR|2.9|go red
+C|COLOR|2.9|i like you red
+C|COLOR|2.9|i like you better red
+C|COLOR|2.9|i like you in red
+C|COLOR|2.9|i want you red
+C|COLOR|2.9|i want you to be red
+C|COLOR|2.9|i want you in red
+C|COLOR|2.9|i prefer you red
+C|COLOR|2.9|i love you red
+C|COLOR|2.9|make yourself red
+C|COLOR|2.9|make you red
+C|COLOR|2.9|make yourself turn red
+C|COLOR|2.9|glow red for me
+C|COLOR|2.9|can you be red
+C|COLOR|2.9|can you turn red
+C|COLOR|2.9|could you be red
+C|COLOR|2.9|could you turn red
+C|COLOR|2.9|how about red
+C|COLOR|2.9|red looks better
+C|COLOR|2.9|red suits you
+C|COLOR|2.9|you look better red
+C|COLOR|2.9|you would look good red
+C|COLOR|2.9|i like red
+C|COLOR|2.9|be red again
+C|COLOR|2.9|back to red
+C|COLOR|2.9|go back to red
+C|COLOR|2.9|turn back to red
+C|COLOR|2.9|color red
+C|COLOR|2.9|colour red
+C|COLOR|2.9|paint yourself red
+C|COLOR|2.9|dye yourself red
+C|COLOR|2.9|recolor yourself red
+C|COLOR|2.9|recolour yourself red
+C|COLOR|2.9|turn yellow
+C|COLOR|2.9|turn yellow please
+C|COLOR|2.9|turn into yellow
+C|COLOR|2.9|turn yourself yellow
+C|COLOR|2.9|turn to yellow
+C|COLOR|2.9|change to yellow
+C|COLOR|2.9|change color to yellow
+C|COLOR|2.9|change colour to yellow
+C|COLOR|2.9|change your color to yellow
+C|COLOR|2.9|change your colour to yellow
+C|COLOR|2.9|switch to yellow
+C|COLOR|2.9|switch color to yellow
+C|COLOR|2.9|be yellow
+C|COLOR|2.9|become yellow
+C|COLOR|2.9|go yellow
+C|COLOR|2.9|i like you yellow
+C|COLOR|2.9|i like you better yellow
+C|COLOR|2.9|i like you in yellow
+C|COLOR|2.9|i want you yellow
+C|COLOR|2.9|i want you to be yellow
+C|COLOR|2.9|i want you in yellow
+C|COLOR|2.9|i prefer you yellow
+C|COLOR|2.9|i love you yellow
+C|COLOR|2.9|make yourself yellow
+C|COLOR|2.9|make you yellow
+C|COLOR|2.9|make yourself turn yellow
+C|COLOR|2.9|glow yellow for me
+C|COLOR|2.9|can you be yellow
+C|COLOR|2.9|can you turn yellow
+C|COLOR|2.9|could you be yellow
+C|COLOR|2.9|could you turn yellow
+C|COLOR|2.9|how about yellow
+C|COLOR|2.9|yellow looks better
+C|COLOR|2.9|yellow suits you
+C|COLOR|2.9|you look better yellow
+C|COLOR|2.9|you would look good yellow
+C|COLOR|2.9|i like yellow
+C|COLOR|2.9|be yellow again
+C|COLOR|2.9|back to yellow
+C|COLOR|2.9|go back to yellow
+C|COLOR|2.9|turn back to yellow
+C|COLOR|2.9|color yellow
+C|COLOR|2.9|colour yellow
+C|COLOR|2.9|paint yourself yellow
+C|COLOR|2.9|dye yourself yellow
+C|COLOR|2.9|recolor yourself yellow
+C|COLOR|2.9|recolour yourself yellow
+C|COLOR|2.9|turn orange
+C|COLOR|2.9|turn orange please
+C|COLOR|2.9|turn into orange
+C|COLOR|2.9|turn yourself orange
+C|COLOR|2.9|turn to orange
+C|COLOR|2.9|change to orange
+C|COLOR|2.9|change color to orange
+C|COLOR|2.9|change colour to orange
+C|COLOR|2.9|change your color to orange
+C|COLOR|2.9|change your colour to orange
+C|COLOR|2.9|switch to orange
+C|COLOR|2.9|switch color to orange
+C|COLOR|2.9|be orange
+C|COLOR|2.9|become orange
+C|COLOR|2.9|go orange
+C|COLOR|2.9|i like you orange
+C|COLOR|2.9|i like you better orange
+C|COLOR|2.9|i like you in orange
+C|COLOR|2.9|i want you orange
+C|COLOR|2.9|i want you to be orange
+C|COLOR|2.9|i want you in orange
+C|COLOR|2.9|i prefer you orange
+C|COLOR|2.9|i love you orange
+C|COLOR|2.9|make yourself orange
+C|COLOR|2.9|make you orange
+C|COLOR|2.9|make yourself turn orange
+C|COLOR|2.9|glow orange for me
+C|COLOR|2.9|can you be orange
+C|COLOR|2.9|can you turn orange
+C|COLOR|2.9|could you be orange
+C|COLOR|2.9|could you turn orange
+C|COLOR|2.9|how about orange
+C|COLOR|2.9|orange looks better
+C|COLOR|2.9|orange suits you
+C|COLOR|2.9|you look better orange
+C|COLOR|2.9|you would look good orange
+C|COLOR|2.9|i like orange
+C|COLOR|2.9|be orange again
+C|COLOR|2.9|back to orange
+C|COLOR|2.9|go back to orange
+C|COLOR|2.9|turn back to orange
+C|COLOR|2.9|color orange
+C|COLOR|2.9|colour orange
+C|COLOR|2.9|paint yourself orange
+C|COLOR|2.9|dye yourself orange
+C|COLOR|2.9|recolor yourself orange
+C|COLOR|2.9|recolour yourself orange
+C|COLOR|2.9|turn black
+C|COLOR|2.9|turn black please
+C|COLOR|2.9|turn into black
+C|COLOR|2.9|turn yourself black
+C|COLOR|2.9|turn to black
+C|COLOR|2.9|change to black
+C|COLOR|2.9|change color to black
+C|COLOR|2.9|change colour to black
+C|COLOR|2.9|change your color to black
+C|COLOR|2.9|change your colour to black
+C|COLOR|2.9|switch to black
+C|COLOR|2.9|switch color to black
+C|COLOR|2.9|be black
+C|COLOR|2.9|become black
+C|COLOR|2.9|go black
+C|COLOR|2.9|i like you black
+C|COLOR|2.9|i like you better black
+C|COLOR|2.9|i like you in black
+C|COLOR|2.9|i want you black
+C|COLOR|2.9|i want you to be black
+C|COLOR|2.9|i want you in black
+C|COLOR|2.9|i prefer you black
+C|COLOR|2.9|i love you black
+C|COLOR|2.9|make yourself black
+C|COLOR|2.9|make you black
+C|COLOR|2.9|make yourself turn black
+C|COLOR|2.9|glow black for me
+C|COLOR|2.9|can you be black
+C|COLOR|2.9|can you turn black
+C|COLOR|2.9|could you be black
+C|COLOR|2.9|could you turn black
+C|COLOR|2.9|how about black
+C|COLOR|2.9|black looks better
+C|COLOR|2.9|black suits you
+C|COLOR|2.9|you look better black
+C|COLOR|2.9|you would look good black
+C|COLOR|2.9|i like black
+C|COLOR|2.9|be black again
+C|COLOR|2.9|back to black
+C|COLOR|2.9|go back to black
+C|COLOR|2.9|turn back to black
+C|COLOR|2.9|color black
+C|COLOR|2.9|colour black
+C|COLOR|2.9|paint yourself black
+C|COLOR|2.9|dye yourself black
+C|COLOR|2.9|recolor yourself black
+C|COLOR|2.9|recolour yourself black
+C|COLOR|2.9|turn white
+C|COLOR|2.9|turn white please
+C|COLOR|2.9|turn into white
+C|COLOR|2.9|turn yourself white
+C|COLOR|2.9|turn to white
+C|COLOR|2.9|change to white
+C|COLOR|2.9|change color to white
+C|COLOR|2.9|change colour to white
+C|COLOR|2.9|change your color to white
+C|COLOR|2.9|change your colour to white
+C|COLOR|2.9|switch to white
+C|COLOR|2.9|switch color to white
+C|COLOR|2.9|be white
+C|COLOR|2.9|become white
+C|COLOR|2.9|go white
+C|COLOR|2.9|i like you white
+C|COLOR|2.9|i like you better white
+C|COLOR|2.9|i like you in white
+C|COLOR|2.9|i want you white
+C|COLOR|2.9|i want you to be white
+C|COLOR|2.9|i want you in white
+C|COLOR|2.9|i prefer you white
+C|COLOR|2.9|i love you white
+C|COLOR|2.9|make yourself white
+C|COLOR|2.9|make you white
+C|COLOR|2.9|make yourself turn white
+C|COLOR|2.9|glow white for me
+C|COLOR|2.9|can you be white
+C|COLOR|2.9|can you turn white
+C|COLOR|2.9|could you be white
+C|COLOR|2.9|could you turn white
+C|COLOR|2.9|how about white
+C|COLOR|2.9|white looks better
+C|COLOR|2.9|white suits you
+C|COLOR|2.9|you look better white
+C|COLOR|2.9|you would look good white
+C|COLOR|2.9|i like white
+C|COLOR|2.9|be white again
+C|COLOR|2.9|back to white
+C|COLOR|2.9|go back to white
+C|COLOR|2.9|turn back to white
+C|COLOR|2.9|color white
+C|COLOR|2.9|colour white
+C|COLOR|2.9|paint yourself white
+C|COLOR|2.9|dye yourself white
+C|COLOR|2.9|recolor yourself white
+C|COLOR|2.9|recolour yourself white
+C|COLOR|2.9|turn purple
+C|COLOR|2.9|turn purple please
+C|COLOR|2.9|turn into purple
+C|COLOR|2.9|turn yourself purple
+C|COLOR|2.9|turn to purple
+C|COLOR|2.9|change to purple
+C|COLOR|2.9|change color to purple
+C|COLOR|2.9|change colour to purple
+C|COLOR|2.9|change your color to purple
+C|COLOR|2.9|change your colour to purple
+C|COLOR|2.9|switch to purple
+C|COLOR|2.9|switch color to purple
+C|COLOR|2.9|be purple
+C|COLOR|2.9|become purple
+C|COLOR|2.9|go purple
+C|COLOR|2.9|i like you purple
+C|COLOR|2.9|i like you better purple
+C|COLOR|2.9|i like you in purple
+C|COLOR|2.9|i want you purple
+C|COLOR|2.9|i want you to be purple
+C|COLOR|2.9|i want you in purple
+C|COLOR|2.9|i prefer you purple
+C|COLOR|2.9|i love you purple
+C|COLOR|2.9|make yourself purple
+C|COLOR|2.9|make you purple
+C|COLOR|2.9|make yourself turn purple
+C|COLOR|2.9|glow purple for me
+C|COLOR|2.9|can you be purple
+C|COLOR|2.9|can you turn purple
+C|COLOR|2.9|could you be purple
+C|COLOR|2.9|could you turn purple
+C|COLOR|2.9|how about purple
+C|COLOR|2.9|purple looks better
+C|COLOR|2.9|purple suits you
+C|COLOR|2.9|you look better purple
+C|COLOR|2.9|you would look good purple
+C|COLOR|2.9|i like purple
+C|COLOR|2.9|be purple again
+C|COLOR|2.9|back to purple
+C|COLOR|2.9|go back to purple
+C|COLOR|2.9|turn back to purple
+C|COLOR|2.9|color purple
+C|COLOR|2.9|colour purple
+C|COLOR|2.9|paint yourself purple
+C|COLOR|2.9|dye yourself purple
+C|COLOR|2.9|recolor yourself purple
+C|COLOR|2.9|recolour yourself purple
+C|COLOR|2.9|turn violet
+C|COLOR|2.9|turn violet please
+C|COLOR|2.9|turn into violet
+C|COLOR|2.9|turn yourself violet
+C|COLOR|2.9|turn to violet
+C|COLOR|2.9|change to violet
+C|COLOR|2.9|change color to violet
+C|COLOR|2.9|change colour to violet
+C|COLOR|2.9|change your color to violet
+C|COLOR|2.9|change your colour to violet
+C|COLOR|2.9|switch to violet
+C|COLOR|2.9|switch color to violet
+C|COLOR|2.9|be violet
+C|COLOR|2.9|become violet
+C|COLOR|2.9|go violet
+C|COLOR|2.9|i like you violet
+C|COLOR|2.9|i like you better violet
+C|COLOR|2.9|i like you in violet
+C|COLOR|2.9|i want you violet
+C|COLOR|2.9|i want you to be violet
+C|COLOR|2.9|i want you in violet
+C|COLOR|2.9|i prefer you violet
+C|COLOR|2.9|i love you violet
+C|COLOR|2.9|make yourself violet
+C|COLOR|2.9|make you violet
+C|COLOR|2.9|make yourself turn violet
+C|COLOR|2.9|glow violet for me
+C|COLOR|2.9|can you be violet
+C|COLOR|2.9|can you turn violet
+C|COLOR|2.9|could you be violet
+C|COLOR|2.9|could you turn violet
+C|COLOR|2.9|how about violet
+C|COLOR|2.9|violet looks better
+C|COLOR|2.9|violet suits you
+C|COLOR|2.9|you look better violet
+C|COLOR|2.9|you would look good violet
+C|COLOR|2.9|i like violet
+C|COLOR|2.9|be violet again
+C|COLOR|2.9|back to violet
+C|COLOR|2.9|go back to violet
+C|COLOR|2.9|turn back to violet
+C|COLOR|2.9|color violet
+C|COLOR|2.9|colour violet
+C|COLOR|2.9|paint yourself violet
+C|COLOR|2.9|dye yourself violet
+C|COLOR|2.9|recolor yourself violet
+C|COLOR|2.9|recolour yourself violet
+C|COLOR|2.9|turn pink
+C|COLOR|2.9|be pink
+C|COLOR|2.9|go pink
+C|COLOR|2.9|change to pink
+C|COLOR|2.9|change color to pink
+C|COLOR|2.9|i like you pink
+C|COLOR|2.9|can you be pink
+C|COLOR|2.9|make yourself pink
+C|COLOR|2.9|turn cyan
+C|COLOR|2.9|be cyan
+C|COLOR|2.9|go cyan
+C|COLOR|2.9|change to cyan
+C|COLOR|2.9|change color to cyan
+C|COLOR|2.9|i like you cyan
+C|COLOR|2.9|can you be cyan
+C|COLOR|2.9|make yourself cyan
+C|COLOR|2.9|turn brown
+C|COLOR|2.9|be brown
+C|COLOR|2.9|go brown
+C|COLOR|2.9|change to brown
+C|COLOR|2.9|change color to brown
+C|COLOR|2.9|i like you brown
+C|COLOR|2.9|can you be brown
+C|COLOR|2.9|make yourself brown
+C|COLOR|2.9|turn gray
+C|COLOR|2.9|be gray
+C|COLOR|2.9|go gray
+C|COLOR|2.9|change to gray
+C|COLOR|2.9|change color to gray
+C|COLOR|2.9|i like you gray
+C|COLOR|2.9|can you be gray
+C|COLOR|2.9|make yourself gray
+C|COLOR|2.9|turn grey
+C|COLOR|2.9|be grey
+C|COLOR|2.9|go grey
+C|COLOR|2.9|change to grey
+C|COLOR|2.9|change color to grey
+C|COLOR|2.9|i like you grey
+C|COLOR|2.9|can you be grey
+C|COLOR|2.9|make yourself grey
+C|COLOR|2.9|turn teal
+C|COLOR|2.9|be teal
+C|COLOR|2.9|go teal
+C|COLOR|2.9|change to teal
+C|COLOR|2.9|change color to teal
+C|COLOR|2.9|i like you teal
+C|COLOR|2.9|can you be teal
+C|COLOR|2.9|make yourself teal
+C|COLOR|2.9|turn gold
+C|COLOR|2.9|be gold
+C|COLOR|2.9|go gold
+C|COLOR|2.9|change to gold
+C|COLOR|2.9|change color to gold
+C|COLOR|2.9|i like you gold
+C|COLOR|2.9|can you be gold
+C|COLOR|2.9|make yourself gold
+C|COLOR|2.9|turn silver
+C|COLOR|2.9|be silver
+C|COLOR|2.9|go silver
+C|COLOR|2.9|change to silver
+C|COLOR|2.9|change color to silver
+C|COLOR|2.9|i like you silver
+C|COLOR|2.9|can you be silver
+C|COLOR|2.9|make yourself silver
+C|COLOR|2.9|turn magenta
+C|COLOR|2.9|be magenta
+C|COLOR|2.9|go magenta
+C|COLOR|2.9|change to magenta
+C|COLOR|2.9|change color to magenta
+C|COLOR|2.9|i like you magenta
+C|COLOR|2.9|can you be magenta
+C|COLOR|2.9|make yourself magenta
+C|COLOR|2.9|turn lime
+C|COLOR|2.9|be lime
+C|COLOR|2.9|go lime
+C|COLOR|2.9|change to lime
+C|COLOR|2.9|change color to lime
+C|COLOR|2.9|i like you lime
+C|COLOR|2.9|can you be lime
+C|COLOR|2.9|make yourself lime
+C|COLOR|2.9|turn rainbow
+C|COLOR|2.9|be rainbow
+C|COLOR|2.9|go rainbow
+C|COLOR|2.9|change to rainbow
+C|COLOR|2.9|change color to rainbow
+C|COLOR|2.9|i like you rainbow
+C|COLOR|2.9|can you be rainbow
+C|COLOR|2.9|make yourself rainbow
+C|COLOR|2.9|turn turquoise
+C|COLOR|2.9|be turquoise
+C|COLOR|2.9|go turquoise
+C|COLOR|2.9|change to turquoise
+C|COLOR|2.9|change color to turquoise
+C|COLOR|2.9|i like you turquoise
+C|COLOR|2.9|can you be turquoise
+C|COLOR|2.9|make yourself turquoise
+C|COLOR|2.9|turn maroon
+C|COLOR|2.9|be maroon
+C|COLOR|2.9|go maroon
+C|COLOR|2.9|change to maroon
+C|COLOR|2.9|change color to maroon
+C|COLOR|2.9|i like you maroon
+C|COLOR|2.9|can you be maroon
+C|COLOR|2.9|make yourself maroon
+C|COLOR|2.9|turn crimson
+C|COLOR|2.9|be crimson
+C|COLOR|2.9|go crimson
+C|COLOR|2.9|change to crimson
+C|COLOR|2.9|change color to crimson
+C|COLOR|2.9|i like you crimson
+C|COLOR|2.9|can you be crimson
+C|COLOR|2.9|make yourself crimson
+C|COLOR|2.9|turn indigo
+C|COLOR|2.9|be indigo
+C|COLOR|2.9|go indigo
+C|COLOR|2.9|change to indigo
+C|COLOR|2.9|change color to indigo
+C|COLOR|2.9|i like you indigo
+C|COLOR|2.9|can you be indigo
+C|COLOR|2.9|make yourself indigo
+C|COLOR|2.9|turn lavender
+C|COLOR|2.9|be lavender
+C|COLOR|2.9|go lavender
+C|COLOR|2.9|change to lavender
+C|COLOR|2.9|change color to lavender
+C|COLOR|2.9|i like you lavender
+C|COLOR|2.9|can you be lavender
+C|COLOR|2.9|make yourself lavender
+C|COLOR|2.9|what colors can you be
+C|COLOR|2.9|what colours can you be
+C|COLOR|2.9|what colors do you have
+C|COLOR|2.9|what colours do you have
+C|COLOR|2.9|what colors can you turn
+C|COLOR|2.9|which colors can you be
+C|COLOR|2.9|can you change color
+C|COLOR|2.9|can you change colour
+C|COLOR|2.9|can you change colors
+C|COLOR|2.9|can you change your color
+C|COLOR|2.9|can you change your colour
+C|COLOR|2.9|change color
+C|COLOR|2.9|change colour
+C|COLOR|2.9|change your color
+C|COLOR|2.9|change your colour
+C|COLOR|2.9|what color are you
+C|COLOR|2.9|what colour are you
+C|COLOR|2.9|what is your color
+C|COLOR|2.9|what is your colour
+C|COLOR|2.9|pick a color
+C|COLOR|2.9|pick a colour
+C|COLOR|2.9|choose a color
+C|COLOR|2.9|choose a colour
+C|COLOR|2.9|what colors are there
+C|COLOR|2.9|what colours are there
+C|COLOR|2.9|are you only blue
+C|COLOR|2.9|do you have other colors
+C|COLOR|2.9|do you have other colours
+C|COLOR|2.9|can you be another color
+C|COLOR|2.9|can you be a different color
+C|COLOR|2.9|can you be a different colour
+C|COLOR|2.9|recolor
+C|COLOR|2.9|recolour
+C|COLOR|2.9|new color
+C|COLOR|2.9|new colour
+C|COLOR|2.9|different color
+C|COLOR|2.9|different colour
+
+# stats and gear
+C|STAT|2.9|what are my stats
+C|STAT|2.9|whats my stats
+C|STAT|2.9|show me my stats
+C|STAT|2.9|show my stats
+C|STAT|2.9|list my stats
+C|STAT|2.9|list all my stats
+C|STAT|2.9|all my stats
+C|STAT|2.9|my full stats
+C|STAT|2.9|full stats
+C|STAT|2.9|what are my attributes
+C|STAT|2.9|show my attributes
+C|STAT|2.9|list my attributes
+C|STAT|2.9|all my attributes
+C|STAT|2.9|what are all my stats
+C|STAT|2.9|check my stats
+C|STAT|2.9|check my attributes
+C|STAT|2.9|stat check
+C|STAT|2.9|give me my stats
+C|STAT|2.9|tell me my stats
+C|STAT|2.9|what are my numbers
+C|STAT|2.9|how strong am i
+C|STAT|2.9|how tough am i
+C|STAT|2.9|how strong is my build
+C|STAT|2.9|what is my build
+C|WEAR|2.9|what am i wearing
+C|WEAR|2.9|what am i holding
+C|WEAR|2.9|what am i wielding
+C|WEAR|2.9|what do i have equipped
+C|WEAR|2.9|what do i have on
+C|WEAR|2.9|what do i have in my hand
+C|WEAR|2.9|what is in my hand
+C|WEAR|2.9|whats in my hand
+C|WEAR|2.9|check my gear
+C|WEAR|2.9|rate my gear
+C|WEAR|2.9|describe my gear
+C|WEAR|2.9|show me my gear
+C|WEAR|2.9|inspect my gear
+C|WEAR|2.9|inspect this
+C|WEAR|2.9|inspect this item
+C|WEAR|2.9|inspect my sword
+C|WEAR|2.9|inspect my weapon
+C|WEAR|2.9|inspect my armor
+C|WEAR|2.9|inspect my armour
+C|WEAR|2.9|what is on my sword
+C|WEAR|2.9|what is on this sword
+C|WEAR|2.9|what enchants are on this
+C|WEAR|2.9|what enchants are on my sword
+C|WEAR|2.9|what enchants do i have
+C|WEAR|2.9|what enchantments does this have
+C|WEAR|2.9|what enchantments are on this
+C|WEAR|2.9|what enchantments are on my sword
+C|WEAR|2.9|what are my enchants
+C|WEAR|2.9|what are my enchantments
+C|WEAR|2.9|list my enchants
+C|WEAR|2.9|list my enchantments
+C|WEAR|2.9|what enchants does this have
+C|WEAR|2.9|what does this sword do
+C|WEAR|2.9|what does this weapon do
+C|WEAR|2.9|what does this armor do
+C|WEAR|2.9|what does this armour do
+C|WEAR|2.9|what does this helmet do
+C|WEAR|2.9|what does this chestplate do
+C|WEAR|2.9|what does my armor do
+C|WEAR|2.9|what does my sword do
+C|WEAR|2.9|tell me about my sword
+C|WEAR|2.9|tell me about my weapon
+C|WEAR|2.9|tell me about my armor
+C|WEAR|2.9|tell me about my armour
+C|WEAR|2.9|tell me about my gear
+C|WEAR|2.9|tell me about this weapon
+C|WEAR|2.9|tell me about this sword
+C|WEAR|2.9|tell me about this item
+C|WEAR|2.9|what affixes does this have
+C|WEAR|2.9|what affixes are on this
+C|WEAR|2.9|what affixes are on my sword
+C|WEAR|2.9|what rarity is this
+C|WEAR|2.9|what rarity is my sword
+C|WEAR|2.9|what rarity is this sword
+C|WEAR|2.9|what is the rarity of this
+C|WEAR|2.9|how is my gear
+C|WEAR|2.9|is my gear good
+C|WEAR|2.9|is my armor good
+C|WEAR|2.9|is my sword good
+C|WEAR|2.9|is this sword good
+C|WEAR|2.9|is this weapon good
+C|WEAR|2.9|how good is my gear
+C|WEAR|2.9|how good is this sword
+C|WEAR|2.9|how good is my armor
+C|WEAR|2.9|describe this sword
+C|WEAR|2.9|describe this weapon
+C|WEAR|2.9|describe this item
+C|WEAR|2.9|describe my sword
+C|WEAR|2.9|describe my armor
+C|WEAR|2.9|describe what i am wearing
+C|WEAR|2.9|describe what i am holding
+C|WEAR|2.9|what is my sword
+C|WEAR|2.9|what is my weapon
+C|WEAR|2.9|what is my armor made of
+C|WEAR|2.9|what armor am i wearing
+C|WEAR|2.9|what weapon am i using
+C|WEAR|2.9|what sword am i using
+C|WEAR|2.9|what gear do i have
+C|WEAR|2.9|what gear am i wearing
+C|WEAR|2.9|show my armor
+C|WEAR|2.9|show my sword
+C|WEAR|2.9|show my weapon
+C|WEAR|2.9|check my sword
+C|WEAR|2.9|check my weapon
+C|WEAR|2.9|check my armor
+C|WEAR|2.9|check this sword
+C|WEAR|2.9|check this weapon
+C|WEAR|2.9|check this item
+C|WEAR|2.9|identify my sword
+C|WEAR|2.9|identify this item
+C|WEAR|2.9|identify this sword
+C|WEAR|2.9|examine this
+C|WEAR|2.9|examine my sword
+C|WEAR|2.9|examine my gear
+C|WEAR|2.9|how much durability does this have
+C|WEAR|2.9|how much durability is left
+C|WEAR|2.9|how durable is this
+C|WEAR|2.9|how damaged is my sword
+C|WEAR|2.9|how damaged is my armor
+C|WEAR|2.9|is my sword broken
+C|WEAR|2.9|is my armor damaged
+C|WEAR|2.9|what is the durability of this
+
+# find an item in my chests / what is in this chest
+C|FIND|2.6|where is my
+C|FIND|2.6|where are my
+C|FIND|2.6|wheres my
+C|FIND|2.6|where did i put my
+C|FIND|2.6|where did i leave my
+C|FIND|2.6|where did i store my
+C|FIND|2.6|where did i stash my
+C|FIND|2.6|where do i have my
+C|FIND|2.6|where can i find my
+C|FIND|2.6|which chest has my
+C|FIND|2.6|which chest has
+C|FIND|2.6|which chest is my
+C|FIND|2.6|which chest holds my
+C|FIND|2.6|what chest has my
+C|FIND|2.6|what chest has
+C|FIND|2.6|what chest is my
+C|FIND|2.6|find my
+C|FIND|2.6|locate my
+C|FIND|2.6|do i have any
+C|FIND|2.6|do i have a
+C|FIND|2.6|do i have enough
+C|FIND|2.6|have i got any
+C|FIND|2.6|how many do i have of
+C|FIND|2.6|cant find my
+C|FIND|2.6|i cant find my
+C|FIND|2.6|i lost my
+C|FIND|2.6|show me where my
+C|FIND|2.6|point me to my
+C|FIND|2.6|point me to the chest with my
+C|FIND|2.6|take me to my
+C|FIND|2.6|take me to the chest with my
+C|FIND|2.6|lead me to my
+C|FIND|2.6|lead me to the chest with my
+C|FIND|2.6|show me my
+C|FIND|2.6|where is the chest with my
+C|FIND|2.6|where is the chest that has my
+C|FIND|2.6|where is the chest with
+C|FIND|2.6|which barrel has my
+C|FIND|2.6|which barrel has
+C|FIND|2.6|where in my chests is my
+C|FIND|2.6|where is all my
+C|FIND|2.6|where are all my
+C|CHESTLOOK|2.9|whats in this chest
+C|CHESTLOOK|2.9|what is in this chest
+C|CHESTLOOK|2.9|whats in that chest
+C|CHESTLOOK|2.9|what is in that chest
+C|CHESTLOOK|2.9|whats in my chest
+C|CHESTLOOK|2.9|what is in my chest
+C|CHESTLOOK|2.9|whats in the chest
+C|CHESTLOOK|2.9|what is in the chest
+C|CHESTLOOK|2.9|whats in this barrel
+C|CHESTLOOK|2.9|what is in this barrel
+C|CHESTLOOK|2.9|what is in that barrel
+C|CHESTLOOK|2.9|whats in the barrel
+C|CHESTLOOK|2.9|what is in the barrel
+C|CHESTLOOK|2.9|whats in here
+C|CHESTLOOK|2.9|what is in here
+C|CHESTLOOK|2.9|what is in this container
+C|CHESTLOOK|2.9|what is inside this chest
+C|CHESTLOOK|2.9|what is inside this barrel
+C|CHESTLOOK|2.9|whats inside this chest
+C|CHESTLOOK|2.9|whats inside the chest
+C|CHESTLOOK|2.9|show me whats in this chest
+C|CHESTLOOK|2.9|show me what is in this chest
+C|CHESTLOOK|2.9|check this chest
+C|CHESTLOOK|2.9|check the chest
+C|CHESTLOOK|2.9|check my chest
+C|CHESTLOOK|2.9|check this barrel
+C|CHESTLOOK|2.9|check the barrel
+C|CHESTLOOK|2.9|look in this chest
+C|CHESTLOOK|2.9|look inside this chest
+C|CHESTLOOK|2.9|look in the chest
+C|CHESTLOOK|2.9|look in this barrel
+C|CHESTLOOK|2.9|look inside this barrel
+C|CHESTLOOK|2.9|open this chest
+C|CHESTLOOK|2.9|peek in this chest
+C|CHESTLOOK|2.9|peek inside this chest
+C|CHESTLOOK|2.9|what is in the nearest chest
+C|CHESTLOOK|2.9|whats in the closest chest
+C|CHESTLOOK|2.9|whats in the nearest chest
+C|CHESTLOOK|2.9|what is in the closest chest
+C|CHESTLOOK|2.9|what is in the nearest barrel
+C|CHESTLOOK|2.9|what do i have in this chest
+C|CHESTLOOK|2.9|what do i have in my chest
+C|CHESTLOOK|2.9|what do i have in that chest
+C|CHESTLOOK|2.9|what do i have in here
+C|CHESTLOOK|2.9|list this chest
+C|CHESTLOOK|2.9|list what is in this chest
+C|CHESTLOOK|2.9|what is stored in this chest
+C|CHESTLOOK|2.9|what is stored here
+C|CHESTLOOK|2.9|what have i stored here
+C|CHESTLOOK|2.9|whats stored in this chest
+C|CHESTLOOK|2.9|what is in the chest next to me
+C|CHESTLOOK|2.9|what is in the chest near me
+C|CHESTLOOK|2.9|whats in the chest near me

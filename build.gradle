@@ -41,11 +41,14 @@ minecraft {
 
 repositories {
     mavenCentral()
+    maven { name = 'Henkelmax'; url = 'https://maven.maxhenkel.de/repository/public/' }
     // the pack's own jars (copied from the instance's mods/ into libs/, gitignored): libs/<name>-<version>.jar
     flatDir { dirs 'libs' }
 }
 
 dependencies {
+    // Simple Voice Chat plugin API: compile only, the classes ship in the voice chat mod itself (the Wisp's ears, com.groid.cinematics.voice)
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("local:cataclysm:${cataclysm_version}")
     implementation fg.deobf("local:lionfishapi:${lionfish_version}")
@@ -80,6 +83,8 @@ dependencies {
     runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
     runtimeOnly fg.deobf("local:curios:${curios_version}")
+    // the curios slots the Wisp reads to know what a player wears (WispCurios; used only when Curios is installed)
+    compileOnly fg.deobf("local:curios:${curios_version}")
     // the Roaring Knight needs the player animation library at runtime
     runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
 }

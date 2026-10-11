@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -22,6 +22,16 @@ public final class WispTalk {
 
     private record Cue(Intent intent, double weight, String[] words, String text) {}
 
+    private static final java.util.Set<String> NAMES = java.util.Set.of("wisp", "wips", "whisp", "wisb", "wizp");
+    /** Real words close to its name that are not it. */
+    private static final java.util.Set<String> NOT_NAMES = java.util.Set.of("wish", "wise", "wasp", "wisps", "whip", "wimp", "wit", "wits", "win", "wins", "wip", "risp", "crisp", "lisp", "wisk", "wiki", "wick", "wist", "wisdom", "with", "wipe", "wire", "wine", "wind", "will", "wild", "wilt", "witch", "wipes");
+
+    /** Is this word its name, however it was typed ("wisp", "wsip", "wispp", "whisp", "wisop")? */
+    static boolean isName(String w) {
+        if (NAMES.contains(w)) return true;
+        if (w.length() < 3 || w.length() > 7 || NOT_NAMES.contains(w) || w.charAt(0) != 'w' && w.charAt(0) != 'v' && w.charAt(0) != 'q') return false;
+        return distance(w, "wisp") <= 1 || distance(w, "whisp") <= 1;
+    }
     /** Words that carry nothing for meaning: slang address and hedges ("bro", "bruh", "lowkey", "um"), dropped on both sides before cues are matched. */
     private static final java.util.Set<String> FILLER = new java.util.HashSet<>(java.util.Arrays.asList(
             "bro", "bruh", "bru", "brah", "brother", "bruv", "dude", "dud", "fam", "mate", "bud", "buddy", "homie", "chief", "bestie", "twin", "gang", "lowkey", "highkey", "ngl", "tbh", "imo", "imho", "literally", "actually",
@@ -44,7 +54,8 @@ public final class WispTalk {
                 {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
                 {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
                 {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"},
-                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"}};
+                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"},
+                {"wyd", "what are you doing"}, {"whatcha", "what are you"}, {"watcha", "what are you"}, {"whatchu", "what are you"}, {"whatsup", "whats up"}, {"whatup", "whats up"}, {"hbu", "how about you"}, {"wbu", "how about you"}, {"hru", "how are you"}, {"howru", "how are you"}, {"wru", "where are you"}};
         for (String[] p : pairs) SLANG.put(p[0], p[1]);
         NEG_FLIP.put(Intent.GO_AWAY, Intent.STAY);
         NEG_FLIP.put(Intent.GOODBYE, Intent.STAY);
@@ -57,6 +68,27 @@ public final class WispTalk {
         NEG_FLIP.put(Intent.WAYPOINT_SET, Intent.NO);
         NEG_FLIP.put(Intent.THANKS, Intent.INSULT);
         NEG_FLIP.put(Intent.YES, Intent.NO);
+    }
+
+    /** "what's around me", "look around", "anything nearby": a survey of everything near, not a hunt for one kind of mob. */
+    private static final java.util.regex.Pattern AROUND_RX = java.util.regex.Pattern.compile(
+            "(?:(?:what|whats|what is|what are|what all|what else) (?:is |are )?(?:around|nearby|near|close|out there|in there|here|going on around|lurking around|up around)(?: me| us| here| now)?"
+                    + "|(?:look|scan|check|survey|have a look|take a look|see|peek) (?:around|nearby|out)(?: me| us| here| for me)?"
+                    + "|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?"
+                    + "|(?:what do you|what can you|do you) (?:see|sense|feel|notice|detect)(?: around| nearby| near)?(?: me| us| here)?(?: right now)?"
+                    + "|(?:whats|what is) (?:going on|happening|up) (?:around|near|nearby)(?: me| us| here)?"
+                    + "|(?:whats|what is) (?:in|on) (?:my|the) (?:area|surroundings|vicinity)|my surroundings|(?:describe|tell me about) (?:my|the) (?:area|surroundings))(?: (?:please|now|right now|for me))?");
+
+    private record Rx(Intent intent, double weight, java.util.regex.Pattern pattern) {}
+
+    /** Regex cues ({@code R|INTENT|weight|regex} in the lexicon): matched against the sentence after slang is put right, for shapes a word list cannot say ("what(s| is) (up|good)"). */
+    static final List<Rx> REGEXES = new ArrayList<>();
+
+    static void rx(Intent i, double w, String regex) {
+        try {
+            REGEXES.add(new Rx(i, Math.min(w, 1.2), java.util.regex.Pattern.compile("(?<![a-z0-9])(?:" + regex + ")(?![a-z0-9])")));
+        } catch (java.util.regex.PatternSyntaxException ignored) {
+        }
     }
 
     static final List<Cue> CUES = new ArrayList<>();
@@ -263,7 +295,7 @@ public final class WispTalk {
             else if (b.length() > 0) {
                 String w = b.toString();
                 b.setLength(0);
-                if (w.equals("wisp") || w.equals("wisps") || w.equals("wips") || w.equals("whisp") || w.equals("please") || w.equals("pls") || w.equals("plz")) continue;
+                if (w.equals("wisps") || isName(w) || w.equals("please") || w.equals("pls") || w.equals("plz")) continue;
                 if (w.length() > 3 && w.endsWith("s") && !w.endsWith("ss") && !w.endsWith("us") && !w.endsWith("is")) w = w.substring(0, w.length() - 1);
                 out.add(w);
             }
@@ -306,7 +338,6 @@ public final class WispTalk {
         return bang >= 2 || (letters >= 4 && up >= letters * 0.8);
     }
 
-    private static final java.util.Set<String> NAMES = java.util.Set.of("wisp", "wips", "whisp", "wisb", "wizp");
     /** What may stand before its name when it is being spoken to ("hey wisp", "ok so wisp"). */
     private static final java.util.Set<String> LEAD = new java.util.HashSet<>(java.util.Arrays.asList("hey", "hi", "yo", "ayo", "oi", "oy", "hello", "hiya", "heya", "sup", "ok", "okay", "aight", "so", "um", "uh", "well", "and", "but", "please",
             "pls", "plz", "bro", "bruh", "dude", "man", "thanks", "thank", "ty", "thx", "sorry", "lol", "hmm", "wait", "no", "yes", "yeah", "nah", "yep", "ey", "eyo", "heyo", "bet", "fr", "omg", "oh", "ah", "hold", "on", "hang", "little", "dear",
@@ -338,7 +369,7 @@ public final class WispTalk {
         }
         String lower = text.toLowerCase(Locale.ROOT);
         for (int i = 0; i < w.size(); i++) {
-            if (!NAMES.contains(w.get(i))) continue;
+            if (!isName(w.get(i))) continue;
             String before = i > 0 ? w.get(i - 1) : "";
             boolean last = true;
             for (int j = i + 1; j < w.size() && last; j++) last = TRAIL.contains(w.get(j));
@@ -357,9 +388,38 @@ public final class WispTalk {
         return false;
     }
 
+    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers");
+    private static final java.util.Set<String> CALLS = java.util.Set.of("hey", "hi", "yo", "ok", "okay", "hello", "ayo", "sup", "oi", "and", "so", "well", "hey,", "um", "uh");
+
+    /**
+     * Speech-to-text hears "wisp" as "whisper", "wasp", "wish", "this"... and writes no punctuation. At the start or the end of what was said (where a name goes), a word it
+     * commonly makes of the name is put back: "hey whisper come here" is "hey wisp come here". Words in the middle of a sentence are left alone.
+     */
+    public static String voiceFix(String text) {
+        List<String> w = new ArrayList<>(java.util.Arrays.asList(text.trim().toLowerCase(Locale.ROOT).split("\\s+")));
+        if (w.isEmpty() || w.size() > 25) return text;
+        int lead = 0;
+        while (lead < w.size() - 1 && lead < 2 && CALLS.contains(w.get(lead))) lead++;
+        String f = w.get(lead), last = w.get(w.size() - 1);
+        boolean call = lead > 0;
+        if (HEARD_AS.contains(f) || call && java.util.Set.of("wish", "with", "this", "west", "wits", "wisps").contains(f)) w.set(lead, "wisp");
+        else if (w.size() > 1 && (HEARD_AS.contains(last) || java.util.Set.of("wish", "wisps").contains(last) && w.size() <= 6)) w.set(w.size() - 1, "wisp");
+        return String.join(" ", w);
+    }
+
+    /** For a conversation already going: a near miss of its name ("wip", "wis", "wispy") as the first or last word of a short message is its name. */
+    public static boolean looseNamed(String text) {
+        List<String> w = new ArrayList<>();
+        for (String x : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (!x.isEmpty()) w.add(x);
+        if (w.isEmpty() || w.size() > 8) return false;
+        for (String x : new String[]{w.get(0), w.get(w.size() - 1)})
+            if (java.util.Set.of("wip", "wis", "wips", "wispy", "wispie", "wispi", "wsp", "wisper", "wispo", "wisps").contains(x)) return true;
+        return false;
+    }
+
     /** Was the Wisp named at all (even as a thing talked about)? */
     public static boolean named(String text) {
-        for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisp") || w.equals("wisps") || w.equals("wips") || w.equals("whisp")) return true;
+        for (String w : text.toLowerCase(Locale.ROOT).split("[^a-z]+")) if (w.equals("wisps") || isName(w)) return true;
         return false;
     }
 
@@ -391,6 +451,9 @@ public final class WispTalk {
             score.merge(c.intent, c.weight, Math::max);
             hits.merge(c.intent, 1, Integer::sum);
         }
+        String flat = String.join(" ", m);
+        if (AROUND_RX.matcher(flat).matches()) return new Parse(Intent.AROUND, "", 2.8, null);
+        for (Rx r : REGEXES) if (r.pattern.matcher(flat).find()) score.merge(r.intent, r.weight, Math::max);
         for (var e : hits.entrySet()) if (e.getValue() > 1) score.merge(e.getKey(), Math.min(0.6, 0.25 * (e.getValue() - 1)), Double::sum);      // several cues agreeing counts for something, but not for everything
 
         String struct = slot(t, STRUCTURES), topic = slot(t, TOPICS), gift = slot(t, GIFTS), tally = slot(t, TALLIES);
@@ -424,7 +487,12 @@ public final class WispTalk {
             second = e.getValue();
             runner = e.getKey();
         }
-        if (runner != null && second >= 1.6 && top - second < 0.15 && !kin(best, runner)) return new Parse(Intent.UNKNOWN, "", top, best);
+        if (runner != null && second >= 1.6 && top - second < 0.15 && (best == Intent.HELLO || runner == Intent.HELLO) && !(best == Intent.HELLO && runner == Intent.HELLO)) {
+            if (best == Intent.HELLO) {                                  // "hey wisp come": a greeting and a request in one breath is the request
+                best = runner;
+                top = second;
+            }
+        } else if (runner != null && second >= 1.6 && top - second < 0.15 && !kin(best, runner)) return new Parse(Intent.UNKNOWN, "", top, best);
         // "don't shut up", "not now"-style turn-rounds: a request with a negator just before it means the opposite one
         Intent flip = NEG_FLIP.get(best);
         if (flip != null && at.containsKey(best)) {
@@ -440,7 +508,23 @@ public final class WispTalk {
     private static final String[] AID_WORDS = {"heal", "healing", "cure", "curing", "aid", "help", "helping", "regen", "regeneration", "save", "saving", "revive", "reviving", "health", "autoheal"};
 
     /** Which habit a "stop..." or "start..." sentence is about: "pickup", "aid", or "all" (neither is named). Picking up wins over helping when both are in it ("help me pick up"). */
+    private static final Map<String, String[]> TOGGLE_WORDS = new java.util.LinkedHashMap<>();
+
+    static {
+        TOGGLE_WORDS.put("highlight", new String[]{"highlight", "highlighting", "highlighted", "glow", "glowing", "mark", "marking", "marked", "outline", "outlining", "ping", "pinging", "tag", "tagging", "spotlight", "lighting"});
+        TOGGLE_WORDS.put("warn", new String[]{"warn", "warning", "warnings", "alert", "alerts", "alerting", "nag", "nagging", "heads", "headsup", "notify", "notifying", "notification"});
+        TOGGLE_WORDS.put("quips", new String[]{"comment", "comments", "commenting", "quip", "quips", "quipping", "remark", "remarks", "remarking", "congratulating", "congratulate", "react", "reacting", "reactions"});
+        TOGGLE_WORDS.put("lore", new String[]{"lore", "story", "stories", "hints", "hint", "spoiler", "spoilers", "spoiling", "secrets", "backstory"});
+        TOGGLE_WORDS.put("chatter", new String[]{"chatter", "chatting", "random", "randomly", "idle", "interrupt", "interrupting", "babble", "babbling", "yapping", "rambling"});
+    }
+
+    /** Settings it keeps apart from picking up and helping: what they stop is not for fifteen minutes but until they say otherwise. */
+    static boolean isToggle(String slot) {
+        return TOGGLE_WORDS.containsKey(slot);
+    }
+
     private static String habit(List<String> t) {
+        for (var e : TOGGLE_WORDS.entrySet()) for (String w : t) for (String x : e.getValue()) if (w.equals(x)) return e.getKey();
         boolean pick = false, aid = false;
         for (String w : t) {
             for (String x : PICK_WORDS) pick |= w.equals(x);
