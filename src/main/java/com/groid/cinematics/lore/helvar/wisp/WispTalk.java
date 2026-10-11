@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, PHOTO, TRICK, IMPRESSION, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, PHOTO, TRICK, IMPRESSION, SORT, GIVE_TO, KNOW, FEEL, TELL, RECALL, FORGET, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -459,6 +459,15 @@ public final class WispTalk {
     }
 
     public static Parse parse(String text) {
+        return beyond(text, cues(text));
+    }
+
+    /** The reading the cues alone give (no question, feeling or fact read out of it). */
+    static Parse cuesOnly(String text) {
+        return cues(text);
+    }
+
+    private static Parse cues(String text) {
         List<String> t = tokens(text);
         if (t.isEmpty()) return new Parse(Intent.HELLO, "", 1, null);
         List<String> m = match(t);                                     // slang put right, filler gone: what the cues are matched against
@@ -536,7 +545,36 @@ public final class WispTalk {
         }
         String slot = best == Intent.LOCATE ? struct : best == Intent.LORE ? topic : best == Intent.GIFT ? gift : best == Intent.TALLY ? tally : best == Intent.CHAT ? chat : "";
         if (best == Intent.PAUSE || best == Intent.RESUME) slot = habit(t);
+        if (best == Intent.SORT) slot = sortTarget(t);
         return new Parse(best, slot, top, null);
+    }
+
+    /** Readings no cue holds: a question the game's own data answers, a feeling, or something about themselves. Only over a weak or merely social reading. */
+    private static final java.util.Set<Intent> SOCIAL = java.util.EnumSet.of(Intent.UNKNOWN, Intent.THANKS, Intent.INSULT, Intent.CHAT, Intent.HELLO, Intent.COME, Intent.ACK, Intent.LORE, Intent.STATUS,
+            Intent.CHATTY, Intent.STAY, Intent.SORRY, Intent.WHO);
+
+    private static Parse beyond(String text, Parse p) {
+        boolean weak = p.intent() == Intent.UNKNOWN || p.score() < 2.6;
+        if ((weak || p.intent() == Intent.FETCH || p.intent() == Intent.HOME || p.intent() == Intent.FIND || p.intent() == Intent.WAYPOINT_GO) && p.intent() != Intent.RECIPE && WispAsk.asks(text))
+            return new Parse(Intent.KNOW, "", 3.1, null);
+        if (!SOCIAL.contains(p.intent()) && !weak) return p;
+        if (p.intent() == Intent.RECALL || p.intent() == Intent.FORGET) return p;
+        var facts = WispMemory.read(text);
+        WispAffect.Affect a = WispAffect.read(text);
+        if (!facts.isEmpty() && (a == null || !a.kind().toIt || a.strength() < 0.8)) return new Parse(Intent.TELL, facts.get(0).kind().name(), 3.0, null);
+        if (a == null || a.strength() < 0.6 || !SOCIAL.contains(p.intent()) && a.strength() < 0.85) return p;
+        // what the cues already read rightly stays: a thank-you is THANKS, a rude word is INSULT, a hello is a hello
+        if (p.intent() == Intent.THANKS && (a.kind() == WispAffect.Kind.THANKS || a.kind() == WispAffect.Kind.PRAISE) && p.score() >= 1.5) return p;
+        if (p.intent() == Intent.INSULT && a.kind() == WispAffect.Kind.COLD) return p;
+        if (p.intent() == Intent.SORRY) return p;
+        if ((p.intent() == Intent.HELLO || p.intent() == Intent.CHAT || p.intent() == Intent.CHATTY) && !a.kind().toIt && a.kind() != WispAffect.Kind.LONELY) return p;      // "good day" is a greeting
+        return new Parse(Intent.FEEL, a.kind().name(), 3.0, null);
+    }
+
+    /** What a "sort ..." is about: a chest (or barrel, crate, storage), else their inventory. */
+    static String sortTarget(List<String> t) {
+        for (String w : t) if (java.util.Set.of("chest", "barrel", "box", "crate", "storage", "container", "shulker", "drawer").contains(w)) return "chest";
+        return "inventory";
     }
 
     private static final String[] PICK_WORDS = {"pick", "picking", "collect", "collecting", "grab", "grabbing", "gather", "gathering", "drop", "loot", "fetch", "fetching", "bring", "bringing", "pickup", "autopickup", "item", "things", "stuff"};
@@ -653,6 +691,7 @@ public final class WispTalk {
                 continue;
             }
             Parse p = parse(c.text);
+            if (p.intent() == Intent.FEEL && SOCIAL.contains(c.intent)) continue;          // a feeling read out of a social phrase ("love you" was THANKS) is the finer reading, on purpose
             if (p.intent() != c.intent) bad.add(c.intent + " <- '" + c.text + "' parsed as " + p.intent() + " (" + p.score() + ")");
         }
         for (var e : GIFTS.entrySet()) {
@@ -679,6 +718,11 @@ public final class WispTalk {
             case TALLY -> slot(t, TALLIES);
             case CHAT -> slot(t, CHATS);
             case PAUSE, RESUME -> habit(t);
+            case SORT -> sortTarget(t);
+            case FEEL -> {
+                WispAffect.Affect a = WispAffect.read(text);
+                yield a == null ? "" : a.kind().name();
+            }
             default -> "";
         };
     }

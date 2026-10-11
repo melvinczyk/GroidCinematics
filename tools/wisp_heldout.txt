@@ -103,3 +103,17 @@ WAYPOINT_SET	save this place as my mine
 TRICK	do a trick
 TRICK	show me something cool
 PHOTO	take a picture
+FEEL	you are the reason i keep playing
+FEEL	i appreciate you being here with me
+FEEL	today honestly sucked
+FEEL	my grandma passed away last week
+FEEL	i got a new puppy today
+FEEL	you are honestly my favourite thing about this server
+FEEL	i feel like nobody cares about me
+FEEL	i am so proud of what i built
+SORT	can you clean up my backpack
+SORT	my chest is such a mess please fix it
+KNOW	what loot do creepers give
+KNOW	where can i find blazes
+TELL	people call me nicky
+RECALL	do you still know my name

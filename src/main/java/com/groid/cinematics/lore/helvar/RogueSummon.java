@@ -124,7 +124,7 @@ public final class RogueSummon {
         return level.structureManager().getStructureWithPieceAt(pos, SANCTUM).isValid();
     }
 
-    private static boolean isScroll(ItemStack s) {
+    public static boolean isScroll(ItemStack s) {
         ResourceLocation k = s.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(s.getItem());
         return k != null && k.getNamespace().equals("summonerscrolls") && k.getPath().endsWith("_summoner_scroll");
     }

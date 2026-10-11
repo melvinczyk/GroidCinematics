@@ -145,6 +145,67 @@ final class LoreShots {
         });
     }
 
+    /** Autoshot {@code wispcompanion}: memory, feelings, sorting, game knowledge, an offence, refusing and making up (wispcompanion_*.png; facts and inventories printed to chat). */
+    static void wispCompanionPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "wisp");
+        AutoShot.wait(150);
+        String[][] talk = {{"wisp my name is Nick", "01_name"}, {"whats my name", "02_recall_name"}, {"wisp I love you and you mean a lot to me", "03_love"},
+                {"wisp i had a really bad day", "04_sad"}, {"wisp my favourite food is pizza", "05_fav"}, {"wisp what do you know about me", "06_know_me"}};
+        for (String[] t : talk) {
+            say(t[0]);
+            AutoShot.wait(70);
+            shot("wispcompanion_" + t[1] + ".png", null, 0);
+        }
+        // a messy backpack
+        cmd("item replace entity @s inventory.0 with minecraft:dirt 10", "item replace entity @s inventory.1 with minecraft:bread 3", "item replace entity @s inventory.2 with minecraft:dirt 20",
+                "item replace entity @s inventory.5 with minecraft:iron_sword", "item replace entity @s inventory.7 with minecraft:cobblestone 12", "item replace entity @s inventory.9 with minecraft:bread 2",
+                "item replace entity @s inventory.12 with minecraft:iron_helmet", "item replace entity @s inventory.20 with minecraft:dirt 5");
+        AutoShot.wait(20);
+        say("wisp sort my inventory");
+        AutoShot.wait(60);
+        shot("wispcompanion_07_sort_inv.png", null, 0);
+        cmd("data get entity @s Inventory");
+        // a messy barrel of theirs, looked at
+        cmd("setblock 3 -60 0 minecraft:air", "setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\"minecraft:dirt\",Count:7b},{Slot:5b,id:\"minecraft:apple\",Count:2b},{Slot:9b,id:\"minecraft:dirt\",Count:9b},{Slot:14b,id:\"minecraft:stone_sword\",Count:1b}]}",
+                "groidlore wispown 3 -60 0", "tp @s 0.5 -60 0.5 facing 3.5 -60 0.5");
+        AutoShot.wait(20);
+        say("wisp sort this chest");
+        AutoShot.wait(40);
+        shot("wispcompanion_08_sort_chest.png", null, 0);
+        cmd("data get block 3 -60 0 Items", "tp @s 0.5 -60 0.5 facing 12 -60 0.5");
+        String[][] ask = {{"wisp what does a blaze drop", "09_blaze_drops"}, {"wisp where do blazes spawn", "10_blaze_spawn"}, {"wisp what does mending do", "11_mending"},
+                {"wisp what drops ender pearls", "12_pearls"}, {"wisp how much health does the warden have", "13_warden"}, {"wisp what is slime used for", "14_slime"}};
+        for (String[] t : ask) {
+            say(t[0]);
+            AutoShot.wait(90);
+            shot("wispcompanion_" + t[1] + ".png", null, 0);
+        }
+        // an offence it sees, then pushed until it is done with them
+        cmd("summon minecraft:villager 4 -60 3 {NoAI:1b}");
+        AutoShot.wait(20);
+        cmd("damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s");
+        AutoShot.wait(50);
+        shot("wispcompanion_15_villager.png", null, 0);
+        for (int i = 0; i < 3; i++) {
+            cmd("summon minecraft:villager 4 -60 3 {NoAI:1b}");
+            AutoShot.wait(10);
+            cmd("damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s");
+            AutoShot.wait(200);
+        }
+        say("wisp you are useless");
+        AutoShot.wait(120);
+        shot("wispcompanion_16_fed_up.png", null, 0);
+        say("wisp sort my inventory");
+        AutoShot.wait(60);
+        shot("wispcompanion_17_refused.png", null, 0);
+        say("wisp i'm sorry, i didn't mean it");
+        AutoShot.wait(80);
+        shot("wispcompanion_18_sorry.png", null, 0);
+        AutoShot.wait(60);
+    }
+
     /**
      * Autoshot {@code wispcontext}: corrections read against what came before ("I like you purple" / "no wait I mean blue", "actually green", "change back",
      * "make that 2"), a colour said in words the phrasebook lacks, and a sentence only the brain can place (wispcontext_*.png; its colour is printed to chat).

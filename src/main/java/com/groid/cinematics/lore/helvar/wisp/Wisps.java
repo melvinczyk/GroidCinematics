@@ -429,6 +429,7 @@ public final class Wisps {
 
     /** Clicked: it shows their heat, and it stays and listens. */
     public static void clicked(Wisp w, ServerPlayer p) {
+        if (WispMoods.gift(w, p)) return;                                                  // held out to it: a gift
         back(p);
         String extra = engage(w, p, false);
         readout(w, p);
@@ -590,6 +591,7 @@ public final class Wisps {
         if (slow) {
             for (ServerLevel l : e.getServer().getAllLevels()) if (!l.players().isEmpty()) WispBanter.tick(l, l.players());
             WispGifts.tick(e.getServer());
+            for (ServerLevel l : e.getServer().getAllLevels()) WispSort.tick(l);
             for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
         WispBrain.returns(e.getServer());
@@ -618,6 +620,8 @@ public final class Wisps {
                 vitals(level, p);
                 if (CineConfig.WISP_SENSES.get() && tc % 80 == 7) WispHelp.nudges(level, p);
                 WispReactions.tick(level, p);
+                WispMoods.tick(level, p);
+                WispDirector.tick(level, p);
                 if (now % 6000 < 40 && existing(level, p) != null) WispFeelings.company(p, now);
                 if (mood != Mood.QUIET) {
                     visit(level, p, mood);
@@ -744,7 +748,7 @@ public final class Wisps {
 
     /** As {@link #remark}, for a kind of comment the player can switch off ({@code habit}: "quips", "lore"). */
     static boolean remarkAs(String habit, ServerPlayer p, double summon, int coolSeconds, String... lines) {
-        if (WispBrain.paused(p, habit, p.serverLevel().getGameTime())) return false;
+        if (WispBrain.paused(p, habit, p.serverLevel().getGameTime()) || WispMoods.silent(p) && !habit.equals("offer")) return false;      // the silent treatment: nothing volunteered
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return false;
         Mood mood = mood(p);
         if (mood == Mood.OFF || mood == Mood.QUIET) return false;

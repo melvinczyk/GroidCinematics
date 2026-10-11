@@ -50,6 +50,10 @@ public final class WispSense {
     private static volatile float[][] points;
     private static volatile String state = "not set up";
     private static Map<String, Intent> examples;
+    /** A written Q&A question (as normalised) -> the pool it belongs to. */
+    private static final Map<String, String> POOLS = new java.util.HashMap<>();
+    /** How near a written question a sentence must be for its pool to answer it. */
+    static final double QA = 0.86;
     private static final Map<String, Guess> RECENT = Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, Guess> e) {
@@ -82,9 +86,14 @@ public final class WispSense {
             Intent own = WispTalk.parse(norm).intent();
             out.put(norm, own == Intent.UNKNOWN ? e.getKey() : own);
         }
-        // the Q&A's questions, as UNKNOWN: a sentence nearest one of them is a question for WispQA to answer, not a request the brain should guess at
+        // the Q&A's questions, as UNKNOWN: a sentence nearest one of them is a question for WispQA to answer (from that question's own pool)
         WispQA.questions();
-        for (String q : WispQA.WRITTEN) out.putIfAbsent(normal(q), Intent.UNKNOWN);
+        for (int i = 0; i < WispQA.WRITTEN.size(); i++) {
+            String q = normal(WispQA.WRITTEN.get(i));
+            if (out.putIfAbsent(q, Intent.UNKNOWN) == null) POOLS.put(q, WispQA.WRITTEN_POOL.get(i));
+        }
+        // what feelings sound like (WispAffect): "you're the reason I keep playing" is love, whatever its words
+        for (String[] f : WispAffect.PROTOTYPES) out.putIfAbsent(normal(f[1]), Intent.FEEL);
         return examples = out;
     }
 
@@ -226,6 +235,13 @@ public final class WispSense {
         return new Guess(win, best.get(win), like, true);
     }
 
+    /** The Q&A pool of the written question the brain found this message nearest, if it is near enough; null otherwise (or with no brain). */
+    static String pool(String text) {
+        Guess g = text == null ? null : RECENT.get(text);
+        if (g == null || !g.model() || g.intent() != Intent.UNKNOWN || g.score() < QA || g.like() == null) return null;
+        return POOLS.get(g.like());
+    }
+
     /** Intents it never acts on from a guess alone, only asks about: they send it away, change settings or move the player's things. */
     static boolean drastic(Intent i) {
         return switch (i) {
@@ -249,7 +265,7 @@ public final class WispSense {
         Guess g = guess(text);
         if (g == null || g.intent() == Intent.UNKNOWN || WispTalk.tokens(text).size() < 2) return null;
         if (!g.model()) return g.score() >= BAYES_ASK ? new Verdict(g, false) : null;
-        if (g.score() >= ACT && !drastic(g.intent())) return new Verdict(g, true);
+        if (g.score() >= ACT && !drastic(g.intent()) || g.intent() == Intent.FEEL && g.score() >= ASK) return new Verdict(g, true);       // a feeling is only answered, never acted on: no harm in a guess
         return g.score() >= ASK ? new Verdict(g, false) : null;
     }
 

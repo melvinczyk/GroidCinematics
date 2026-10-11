@@ -1,0 +1,326 @@
+package com.groid.cinematics.lore.helvar.wisp;
+
+import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.lore.helvar.wisp.WispTalk.Intent;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.AbstractGolem;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.WanderingTrader;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingConversionEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * What the Wisp does about how it feels. Regard and grudge live in {@link WispFeelings}; this is where they turn into behaviour:
+ * <ul>
+ * <li><b>Refusing</b>: a cool Wisp sometimes won't fetch or fly errands ("get it yourself for once"); a hurt one mostly won't; a fed-up one won't do anything
+ * for them at all, and stops healing them.</li>
+ * <li><b>The silent treatment</b>: once it is fed up it stops talking (idle chatter, remarks, answers) until they apologise or make it up to it.</li>
+ * <li><b>Revenge</b> (config {@code wispRevenge}): canon has it hiding them from Helvar (it is not in his ledger, and he does not know it is there). Pushed far
+ * enough it stops: first it warns them, then it lets them shine (their heat rises), and at worst one of his envoys finds them.</li>
+ * <li><b>Offences</b> it sees (its wisp is out): hitting it, killing villagers, traders, golems, pets or babies, attacking or killing players, taking from
+ * another player's chests, using one of Helvar's summoner scrolls, hitting another player's wisp. And the kindnesses: breeding animals, curing a zombie
+ * villager, a gift held out to it (right-click it holding a flower, a glow berry, a cookie...).</li>
+ * <li><b>Changes of heart</b>, said when they happen: it starts to like them, it adores them, it is cooling, hurt, done.</li>
+ * </ul>
+ */
+public final class WispMoods {
+    private WispMoods() {}
+
+    private static final String SILENT = "GroidWispSilent", WARNED = "GroidWispRevengeWarned", REVENGE_AT = "GroidWispRevengeAt", ENVOY_AT = "GroidWispEnvoyAt", TIER = "GroidWispTierWas",
+            OFFENCE_AT = "GroidWispOffenceAt", AVENGED = "GroidWispAvenged", GIFT_AT = "GroidWispGiftAt";
+
+    /** Things it will always hear, whatever it feels: being told to stop or go, an apology, a cry for help (answered or not is another matter), its status. */
+    private static final Set<Intent> ALWAYS = EnumSet.of(Intent.STOP, Intent.PAUSE, Intent.RESUME, Intent.GOODBYE, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.SORRY, Intent.INSULT,
+            Intent.STATUS, Intent.FEEL, Intent.FORGET, Intent.THANKS, Intent.HELP, Intent.SETTINGS, Intent.UNDO);
+    /** Favours: errands, gifts, flights, tricks. A cool Wisp may refuse these; a hurt one usually does. */
+    private static final Set<Intent> FAVOURS = EnumSet.of(Intent.FETCH, Intent.GIFT, Intent.STASH, Intent.SORT, Intent.GIVE_TO, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME, Intent.COLOR,
+            Intent.TRICK, Intent.PHOTO, Intent.IMPRESSION, Intent.WAYPOINT_GO, Intent.LOCATE, Intent.JOKE, Intent.TIMER, Intent.PING, Intent.COME);
+
+    static boolean silent(ServerPlayer p) {
+        return p.getPersistentData().getBoolean(SILENT);
+    }
+
+    /**
+     * Whether it does what it was asked, given how it feels: null if it will, else what it says instead (which may be nothing at all: "").
+     * Asked from {@link WispMind#hear} after the snub check.
+     */
+    static String refuse(ServerPlayer p, Intent in, long now) {
+        if (ALWAYS.contains(in) || in == Intent.UNKNOWN) return null;
+        var tier = WispFeelings.tier(p, now);
+        var r = p.getRandom();
+        if (silent(p)) return r.nextInt(3) == 0 ? "" : WispLines.say(p, "silent_still");        // mostly a "...", sometimes nothing at all
+        boolean favour = FAVOURS.contains(in);
+        switch (tier) {
+            case COOL -> {
+                if (favour && r.nextFloat() < 0.25F) return WispLines.say(p, "refuse_cool");
+            }
+            case HURT -> {
+                if (favour && r.nextFloat() < 0.7F || !favour && r.nextFloat() < 0.3F) return WispLines.say(p, "refuse_hurt");
+            }
+            case FED_UP -> {
+                return WispLines.say(p, "refuse_fed_up");
+            }
+            default -> {
+            }
+        }
+        return null;
+    }
+
+    /** Will it heal or save them right now (its reflexes and gifts)? A hurt Wisp half the time, a fed-up one not at all (it says so, now and then). */
+    static boolean willHelp(ServerPlayer p, long now) {
+        var tier = WispFeelings.tier(p, now);
+        if (tier == WispFeelings.Tier.FED_UP || tier == WispFeelings.Tier.HURT && p.getRandom().nextBoolean()) {
+            if (p.getRandom().nextInt(4) == 0) Wisps.remark(p, 0, 30, WispLines.say(p, "refuse_heal"));
+            return false;
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------- changes of heart, the silence, revenge (every few seconds per player, from Wisps.tick)
+
+    static void tick(ServerLevel level, ServerPlayer p) {
+        long now = level.getGameTime();
+        CompoundTag d = p.getPersistentData();
+        var tier = WispFeelings.tier(p, now);
+        int was = d.contains(TIER) ? d.getInt(TIER) : tier.ordinal();
+        d.putInt(TIER, tier.ordinal());
+        if (tier.ordinal() != was) changed(level, p, WispFeelings.Tier.values()[was], tier);
+        // the silence ends once it is no longer fed up, or they said sorry
+        if (silent(p) && (tier.ordinal() < WispFeelings.Tier.HURT.ordinal() || WispFeelings.apologisedLately(p, now))) d.remove(SILENT);
+        if (d.getBoolean(AVENGED) && tier.ordinal() <= WispFeelings.Tier.NEUTRAL.ordinal()) {
+            d.remove(AVENGED);
+            say(level, p, WispLines.say(p, "forgive_after"));
+        }
+        revenge(level, p, now);
+    }
+
+    private static void changed(ServerLevel level, ServerPlayer p, WispFeelings.Tier from, WispFeelings.Tier to) {
+        String id = switch (to) {
+            case ADORES -> "bond_adores";
+            case FRIENDLY -> from.ordinal() > to.ordinal() ? "bond_friendly" : null;
+            case COOL -> from.ordinal() < to.ordinal() ? "tier_cool" : null;
+            case HURT -> from.ordinal() < to.ordinal() ? "tier_hurt" : null;
+            case FED_UP -> "tier_fed_up";
+            default -> null;
+        };
+        if (id == null) return;
+        if (to == WispFeelings.Tier.FED_UP) {
+            say(level, p, WispLines.say(p, id));
+            p.getPersistentData().putBoolean(SILENT, true);
+            say(level, p, WispLines.say(p, "silent_start"));
+            WispRecall.event(p, "fed_up", "you pushed me too far");
+        } else {
+            say(level, p, WispLines.say(p, id));
+            if (to == WispFeelings.Tier.ADORES) WispRecall.event(p, "adores", "the day I knew you were my favourite");
+        }
+    }
+
+    /** Said by its wisp if it is out (raised for it if not, unless that would be absurd), else as a line in their action bar. */
+    private static void say(ServerLevel level, ServerPlayer p, String line) {
+        if (line == null || line.isEmpty()) return;
+        Wisp w = Wisps.existing(level, p);
+        if (w != null && !w.leaving()) w.tell(line, false);
+        else p.displayClientMessage(Component.literal("Wisp: " + line).withStyle(ChatFormatting.AQUA), true);
+    }
+
+    /** Fed up and still being wronged: it warns once, then lets them shine for him; pushed further, an envoy. Rare, and each step has a long wait after it. */
+    private static void revenge(ServerLevel level, ServerPlayer p, long now) {
+        if (!CineConfig.WISP_REVENGE.get() || p.isCreative()) return;
+        CompoundTag d = p.getPersistentData();
+        var tier = WispFeelings.tier(p, now);
+        double grudge = WispFeelings.grudge(p, now);
+        boolean fresh = now - d.getLong(OFFENCE_AT) < 20L * 60 * 10;            // only while the wrong is recent: it is not a timer that goes off by itself
+        if (!fresh || tier.ordinal() < WispFeelings.Tier.HURT.ordinal()) return;
+        if (!d.getBoolean(WARNED)) {
+            d.putBoolean(WARNED, true);
+            say(level, p, WispLines.say(p, "revenge_warn"));
+            return;
+        }
+        if (tier != WispFeelings.Tier.FED_UP || grudge < 50 || now - d.getLong(REVENGE_AT) < 20L * 60 * 20) return;
+        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD && level.dimension() != net.minecraft.world.level.Level.NETHER) return;     // his reach
+        d.putLong(REVENGE_AT, now);
+        d.putBoolean(AVENGED, true);
+        if (grudge >= 75 && now - d.getLong(ENVOY_AT) > 20L * 60 * 60 * 2 && com.groid.cinematics.lore.helvar.RogueSummon.summon(level, p)) {
+            d.putLong(ENVOY_AT, now);
+            say(level, p, WispLines.say(p, "revenge_envoy"));
+            WispRecall.event(p, "off_revenge", "I let him see you");
+            return;
+        }
+        com.groid.cinematics.lore.helvar.army.SoulRiders.heat(p, 10 + p.getRandom().nextInt(10));
+        say(level, p, WispLines.say(p, "revenge_heat"));
+    }
+
+    // ---------------------------------------------------------------- what it sees them do
+
+    private static final Map<UUID, Long> NEXT = new HashMap<>();
+
+    /** It saw them do something it hates: regard and grudge down, it says so, and it remembers. {@code sev}: 1 a wrong, 2 a cruelty. */
+    static void offence(ServerPlayer p, String id, int sev, String memory, String... vars) {
+        if (!(p.level() instanceof ServerLevel level) || p.isCreative()) return;
+        long now = level.getGameTime();
+        Long next = NEXT.get(p.getUUID());
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.leaving()) return;                                         // it only knows what it sees
+        p.getPersistentData().putLong(OFFENCE_AT, now);
+        WispFeelings.wound(p, sev, now);
+        if (memory != null) WispRecall.event(p, "off_" + id, memory);
+        if (next != null && now < next) return;                                      // it said its piece a moment ago
+        NEXT.put(p.getUUID(), now + 20 * 8);
+        String line = WispLines.say(p, "off_" + id, vars);
+        if (line != null) w.tell(line, true);
+    }
+
+    static void kind(ServerPlayer p, String id, double by, String... vars) {
+        if (!(p.level() instanceof ServerLevel level)) return;
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.leaving()) return;
+        WispFeelings.kindness(p, by, level.getGameTime());
+        Long next = NEXT.get(p.getUUID());
+        if (next != null && level.getGameTime() < next) return;
+        NEXT.put(p.getUUID(), level.getGameTime() + 20 * 30);
+        String line = WispLines.say(p, "kind_" + id, vars);
+        if (line != null) w.tell(line, false);
+    }
+
+    private static ServerPlayer culprit(Entity e) {
+        return e instanceof ServerPlayer sp ? sp : e instanceof net.minecraft.world.entity.projectile.Projectile pr && pr.getOwner() instanceof ServerPlayer sp ? sp : null;
+    }
+
+    @SubscribeEvent
+    public static void died(LivingDeathEvent e) {
+        ServerPlayer p = culprit(e.getSource().getEntity());
+        LivingEntity v = e.getEntity();
+        if (p == null || v == p) return;
+        if (v instanceof ServerPlayer other) offence(p, "pvp_kill", 2, "you killed " + other.getGameProfile().getName(), "you", other.getGameProfile().getName());
+        else if (v instanceof Villager vi && !vi.isBaby()) offence(p, "villager", 2, "you killed a villager");
+        else if (v instanceof Villager) offence(p, "baby", 2, "you killed a baby villager");
+        else if (v instanceof WanderingTrader) offence(p, "trader", 1, "you killed a wandering trader");
+        else if (v instanceof AbstractGolem g && g.getType() != net.minecraft.world.entity.EntityType.SHULKER && g.getTarget() != p)        // not one that was trying to kill them
+            offence(p, "golem", 1, "you killed a golem");
+        else if (v instanceof TamableAnimal t && t.isTame()) offence(p, "pet", 2, "you killed someone's " + t.getType().getDescription().getString().toLowerCase(java.util.Locale.ROOT));
+        else if (v instanceof Animal a && a.isBaby()) offence(p, "baby", 1, "you killed a baby " + a.getType().getDescription().getString().toLowerCase(java.util.Locale.ROOT));
+        else if (v instanceof net.minecraft.world.entity.animal.allay.Allay || v instanceof net.minecraft.world.entity.animal.axolotl.Axolotl && v.hasCustomName()) offence(p, "cruel", 1, "you killed something harmless");
+    }
+
+    private static final Map<UUID, Long> HIT = new HashMap<>();
+
+    @SubscribeEvent
+    public static void attacked(LivingAttackEvent e) {
+        ServerPlayer p = culprit(e.getSource().getEntity());
+        if (p == null || e.getEntity() == p || p.level().isClientSide) return;
+        long now = p.level().getGameTime();
+        Long last = HIT.get(p.getUUID());
+        if (last != null && now - last < 20 * 6) return;                                      // one swing counts once, not every tick of it
+        if (e.getEntity() instanceof Wisp w) {
+            HIT.put(p.getUUID(), now);
+            if (p.getUUID().equals(w.owner())) offence(p, "hit_wisp", 1, "you hit me");
+            else if (w.owner() != null) offence(p, "other_wisp", 1, "you hit someone else's wisp");
+        } else if (e.getEntity() instanceof ServerPlayer other && !other.isCreative() && other.isAlive()) {
+            HIT.put(p.getUUID(), now);
+            offence(p, "pvp_hit", 1, null, "you", other.getGameProfile().getName());
+        }
+    }
+
+    @SubscribeEvent
+    public static void bred(BabyEntitySpawnEvent e) {
+        if (e.getCausedByPlayer() instanceof ServerPlayer p) kind(p, "breed", 1);
+    }
+
+    @SubscribeEvent
+    public static void cured(LivingConversionEvent.Post e) {
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.monster.ZombieVillager) || !(e.getOutcome() instanceof Villager) || !(e.getEntity().level() instanceof ServerLevel level)) return;
+        Player p = level.getNearestPlayer(e.getEntity(), 16);
+        if (p instanceof ServerPlayer sp) {
+            kind(sp, "cure", 4);
+            WispRecall.event(sp, "kind_cure", "you cured a zombie villager");
+        }
+    }
+
+    /** A summoner scroll used: his craft, souls bound into paper. */
+    @SubscribeEvent
+    public static void usedItem(PlayerInteractEvent.RightClickItem e) {
+        if (e.getEntity() instanceof ServerPlayer p && com.groid.cinematics.lore.helvar.RogueSummon.isScroll(e.getItemStack())) offence(p, "scroll", 1, "you used one of his scrolls");
+    }
+
+    /** A gift held out to it: right-clicked holding something it likes. Once every ten minutes it takes one and is touched. */
+    private static final Set<String> GIFTS = Set.of("poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip", "oxeye_daisy", "cornflower", "lily_of_the_valley",
+            "sunflower", "lilac", "rose_bush", "peony", "torchflower", "pitcher_plant", "pink_petals", "spore_blossom", "glow_berries", "sweet_berries", "cookie", "cake", "glowstone_dust", "glowstone", "amethyst_shard",
+            "honeycomb", "honey_bottle", "diamond", "emerald", "glow_ink_sac", "lantern", "soul_lantern", "torch", "sea_lantern", "shroomlight", "pumpkin_pie", "golden_apple", "nether_star", "heart_of_the_sea", "music_disc_cat");
+
+    static boolean gift(Wisp w, ServerPlayer p) {
+        var held = p.getMainHandItem();
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem());
+        if (held.isEmpty() || id == null || !GIFTS.contains(id.getPath()) || !p.getUUID().equals(w.owner())) return false;
+        long now = p.level().getGameTime();
+        if (now - p.getPersistentData().getLong(GIFT_AT) < 20L * 60 * 10) {
+            w.tell(p.getRandom().nextBoolean() ? "You already gave me something. Keep that one. I'm still glowing about the last." : "Save it. I'm still admiring the other one.", true);
+            return true;
+        }
+        p.getPersistentData().putLong(GIFT_AT, now);
+        String name = held.getHoverName().getString();
+        if (!p.isCreative()) held.shrink(1);
+        WispFeelings.kindness(p, 3, now);
+        if (WispFeelings.grudge(p, now) > 0) WispFeelings.apology(p, now);                  // a gift is a kind of sorry
+        WispRecall.event(p, "gift", "you gave me " + name.toLowerCase(java.util.Locale.ROOT));
+        ((ServerLevel) p.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);
+        String line = WispLines.say(p, "kind_gift", "item", name);
+        w.tell(line != null ? line : "For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.", true);
+        return true;
+    }
+
+    // taking from another player's chests: counted when it was opened and when it is closed again
+    private record Peek(BlockPos pos, UUID owner, int count, long at) {}
+
+    private static final Map<UUID, Peek> PEEK = new HashMap<>();
+
+    @SubscribeEvent
+    public static void opened(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel level) || p.isShiftKeyDown()) return;
+        BlockEntity be = level.getBlockEntity(e.getPos());
+        if (be == null || !WispItems.storage(be)) return;
+        UUID owner = WispOwned.get(level).owner(level, e.getPos());
+        if (owner == null || owner.equals(p.getUUID())) return;
+        PEEK.put(p.getUUID(), new Peek(e.getPos().immutable(), owner, count(be), level.getGameTime()));
+    }
+
+    @SubscribeEvent
+    public static void closed(PlayerContainerEvent.Close e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel level)) return;
+        Peek pk = PEEK.remove(p.getUUID());
+        if (pk == null || level.getGameTime() - pk.at > 20 * 60 * 5) return;
+        BlockEntity be = level.getBlockEntity(pk.pos);
+        if (be == null || count(be) >= pk.count) return;
+        ServerPlayer owner = level.getServer().getPlayerList().getPlayer(pk.owner);
+        String name = owner != null ? owner.getGameProfile().getName() : "someone";
+        offence(p, "steal", 1, "you took from " + name + "'s chest", "you", name);
+    }
+
+    private static int count(BlockEntity be) {
+        var h = WispItems.handler(be);
+        int n = 0;
+        if (h != null) for (int i = 0; i < h.getSlots(); i++) n += h.getStackInSlot(i).getCount();
+        return n;
+    }
+}

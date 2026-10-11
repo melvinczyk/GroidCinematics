@@ -103,6 +103,11 @@ final class WispBrain {
         }
         if (!heal && bad == null) return;
         if (SceneManager.watching(p) || Wisps.mood(p) == Wisps.Mood.OFF) return;
+        if (!WispMoods.willHelp(p, now)) {                                                 // too hurt to help them: and it does not ask itself again four times a second
+            d.putLong(R_HEAL, now + 20 * 25);
+            d.putLong(R_CURE, now + 20 * 10);
+            return;
+        }
         // act first, then let it be seen: it is the help that has to be quick
         acted(p, now);
         RandomSource r = level.random;

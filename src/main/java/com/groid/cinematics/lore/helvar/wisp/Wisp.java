@@ -65,7 +65,7 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE, MEET, TRICK, PHOTO }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE, MEET, TRICK, PHOTO, DELIVER }
     /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
     public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
     private static final int HAUL_MAX = 12;
@@ -257,7 +257,8 @@ public final class Wisp extends PathfinderMob {
                 if (task == Task.STASH) {
                     if (p instanceof net.minecraft.server.level.ServerPlayer sp) WispStash.remember(sp, sl, moves);
                     giveBack(p);
-                } else drop(p);
+                } else if (task == Task.DELIVER) giveBack(p);                     // a gift it did not get to hand over goes back to the giver
+                else drop(p);
             }
         }
         deposits.clear();
@@ -525,6 +526,9 @@ public final class Wisp extends PathfinderMob {
             }
             case PHOTO -> {
                 return photoStep(sl, p);
+            }
+            case DELIVER -> {
+                return deliverStep(sl, p);
             }
             case GUIDE -> {
                 return guideStep(sl, p);
@@ -885,6 +889,65 @@ public final class Wisp extends PathfinderMob {
             }
         }
         haul.clear();
+    }
+
+    // ------------------------------------------------------------------ a gift from its player to another
+
+    private UUID dTo;
+    private String dFrom = "", dWhat = "";
+    private static final double DELIVER_SPEED = 0.55;
+
+    /** Carries {@code items} (already taken from its player) to {@code to} and hands them over, saying who they are from ({@link WispGive}). */
+    public void deliver(Player to, java.util.List<ItemStack> items, String fromName, String what) {
+        haul.clear();
+        haul.addAll(items);
+        dTo = to.getUUID();
+        dFrom = fromName;
+        dWhat = what;
+        task = Task.DELIVER;
+        taskTicks = 0;
+        stay(20 * 120);
+    }
+
+    /** One tick of a delivery: fly to them (fast, as the crow flies), hand it over, come home. False when it is over. */
+    private boolean deliverStep(ServerLevel sl, Player p) {
+        Player to = sl.getPlayerByUUID(dTo);
+        if (to == null || !to.isAlive() || to.level() != level() || taskTicks > 20 * 90) {         // gone, dead, elsewhere, or out of reach: it brings the gift back
+            giveBack(p);
+            task = Task.NONE;
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp) tell(WispLines.say(sp, "give_far", "to", to == null ? "them" : to.getGameProfile().getName(), "item", dWhat), true);
+            return false;
+        }
+        double dist = position().distanceTo(to.position());
+        if (dist > 96 && taskTicks % 20 == 0) {                                                  // a long way: it slips through the air faster than it flies
+            Vec3 toward = to.position().subtract(position()).normalize().scale(dist - 48);
+            setPos(getX() + toward.x, Math.max(to.getY() + 2, getY() + toward.y), getZ() + toward.z);
+        }
+        if (!flyTo(to.position().add(0, 1.4, 0), 1.6, DELIVER_SPEED)) return true;
+        faceOwner(to);
+        String line = p instanceof net.minecraft.server.level.ServerPlayer sp ? WispLines.say(sp, "give_arrive", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat) : null;
+        if (line == null) line = dFrom + " is giving you " + dWhat + "!";
+        speak(line);
+        to.displayClientMessage(net.minecraft.network.chat.Component.literal(dFrom + "'s Wisp: " + line).withStyle(net.minecraft.ChatFormatting.AQUA), false);
+        boolean full = false;
+        for (ItemStack st : haul) {
+            if (st.isEmpty()) continue;
+            if (!to.getInventory().add(st) && !st.isEmpty()) {
+                full = true;
+                ItemEntity e = new ItemEntity(level(), to.getX(), to.getY() + 0.6, to.getZ(), st);
+                e.setPickUpDelay(0);
+                level().addFreshEntity(e);
+            }
+        }
+        haul.clear();
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.9F, 1.3F);
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, to.getX(), to.getY() + 1.2, to.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+            String done = WispLines.say(sp, full ? "give_full" : "give_done", "to", to.getGameProfile().getName(), "item", dWhat);
+            if (done != null) sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Wisp: " + done).withStyle(net.minecraft.ChatFormatting.AQUA), true);
+        }
+        task = Task.NONE;
+        return false;
     }
 
     /** One tick of the stash trip; false when it is over. */

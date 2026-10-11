@@ -157,14 +157,15 @@ public final class WispBanter {
             ServerPlayer tp = pa; pa = pb; pb = tp;
             Wisp tw = a; a = b; b = tw;
         }
-        if (pa != pb && level.random.nextInt(10) < 7) dyn = moodScript(level, pa, pb);
+        if (pa != pb && level.random.nextInt(10) < 4) dyn = memoryScript(level, pa, pb);           // what each remembers of its own player
+        if (dyn == null && pa != pb && level.random.nextInt(10) < 7) dyn = moodScript(level, pa, pb);
         if (dyn == null) dyn = pa == pb ? null : level.random.nextInt(3) < 2 ? dynamic(level, pa, a, pb, b) : null;
         String[] script = dyn != null ? dyn : SCRIPTS[level.random.nextInt(SCRIPTS.length)];
         long t = level.getGameTime() + 10;
         for (int i = 0; i < script.length; i++) {
             boolean first = i % 2 == 0;
             Wisp w = first ? a : b;
-            String me = (first ? pa : pb).getName().getString(), you = (first ? pb : pa).getName().getString();
+            String me = WispRecall.call(first ? pa : pb), you = WispRecall.call(first ? pb : pa);
             String text = script[i].replace("{me}", me).replace("{you}", you);
             PENDING.add(new Line(t, w.getUUID(), text));
             t += Wisp.duration(text) + 25;
@@ -176,6 +177,31 @@ public final class WispBanter {
             a.meet(b, hold);
             b.meet(a, hold);
         }
+    }
+
+    /**
+     * An exchange about something one wisp remembers of its player ({@link WispRecall}): what they like or hate, a pet, a dream, a real name, that they said
+     * it means a lot to them, a wrong it has not forgotten, a run of deaths, a boss. Both like the same thing: they find out. Null if neither has anything.
+     */
+    private static String[] memoryScript(ServerLevel level, ServerPlayer pa, ServerPlayer pb) {
+        var r = level.random;
+        String both = WispRecall.common(pa, pb);
+        String line = null;
+        if (both != null && r.nextInt(3) == 0) line = WispLines.pick("ban_both_like", 0, r, "fact", both);
+        if (line == null) {
+            int deaths = WispRecall.count(pa, "death");
+            var tier = WispFeelings.tier(pa, level.getGameTime());
+            if (tier.ordinal() >= WispFeelings.Tier.HURT.ordinal() && r.nextBoolean()) line = WispLines.pick("ban_hurt", 0, r);
+            else if (deaths >= 4 && r.nextInt(3) == 0) line = WispLines.pick("ban_deaths", 0, r, "fact", String.valueOf(deaths));
+            else {
+                WispRecall.Share s = WispRecall.shareable(pa, r);
+                if (s == null) return null;
+                WispRecall.Share other = WispRecall.shareable(pb, r);
+                String fact2 = other != null && other.section().equals("ban_like") ? other.fact() : "nothing they'll admit to";
+                line = WispLines.pick(s.section(), 0, r, "fact", s.fact(), "fact2", fact2);
+            }
+        }
+        return line == null ? null : line.split(" \\|\\| ");
     }
 
     /** Test ({@code /groidlore wispbanter}): a second wisp of the same player's, and the two talk. */
