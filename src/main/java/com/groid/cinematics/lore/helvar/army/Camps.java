@@ -161,10 +161,11 @@ public final class Camps {
         return 30 + strength * 15;
     }
 
-    /** May a camp be planted here? Not near another, not near anyone's bed, not on water, and only so many in the world. */
+    /** May a camp be planted here? Not near another, not near anyone's bed or base, not on water, and only so many in the world. */
     public static boolean canPlant(ServerLevel level, BlockPos at) {
         if (data(level).camps.size() >= CineConfig.CAMP_MAX.get() || near(level, at, CineConfig.CAMP_SPACING.get())) return false;
         if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty()) return false;
+        if (com.groid.cinematics.lore.helvar.wisp.WispBases.near(level, at)) return false;                 // a base: dense with players' storage
         for (ServerPlayer o : level.getServer().getPlayerList().getPlayers()) {
             BlockPos home = o.getRespawnPosition();
             if (home != null && o.getRespawnDimension() == level.dimension() && home.distSqr(at) < (double) HOME * HOME) return false;

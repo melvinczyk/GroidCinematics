@@ -46,6 +46,14 @@ final class WispOwned extends SavedData {
         return placed.contains(key(level, pos));
     }
 
+    /** Where players have put storage down in this dimension (opened-only storage does not count). */
+    java.util.List<BlockPos> placedIn(ServerLevel level) {
+        String prefix = level.dimension().location() + "|";
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        for (String k : placed) if (k.startsWith(prefix)) out.add(BlockPos.of(Long.parseLong(k.substring(prefix.length()))));
+        return out;
+    }
+
     UUID owner(ServerLevel level, BlockPos pos) {
         return owners.get(key(level, pos));
     }

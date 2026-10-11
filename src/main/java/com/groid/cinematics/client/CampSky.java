@@ -60,6 +60,16 @@ public final class CampSky {
         e.setBlue(Mth.lerp(k, e.getBlue(), B * 1.4F));
     }
 
+    /** The air thickens and dims with the sky: the far edge of the world comes in as the dark deepens. */
+    @SubscribeEvent
+    public static void closeIn(ViewportEvent.RenderFog e) {
+        if (level <= 0.01F || e.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE) return;
+        float far = Mth.lerp(level * 0.8F, e.getFarPlaneDistance(), Math.min(e.getFarPlaneDistance(), 70F));
+        e.setNearPlaneDistance(Mth.lerp(level * 0.8F, e.getNearPlaneDistance(), 0F));
+        e.setFarPlaneDistance(far);
+        e.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void dome(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY || level <= 0.01F) return;
