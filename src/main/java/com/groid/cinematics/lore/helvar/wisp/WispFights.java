@@ -69,6 +69,12 @@ public final class WispFights {
         } else if (e.getSource().getEntity() instanceof ServerPlayer p && foe(victim)) touch(p, victim);
     }
 
+    /** Are they in a fight right now (hit or hit back within the last eight seconds)? */
+    static boolean inFight(ServerPlayer p, long now) {
+        Fight f = FIGHTS.get(p.getUUID());
+        return f != null && now - f.last <= END;
+    }
+
     /** A boss has just died to this player (or they were in the fight). True if it was one, and so is dealt with here. */
     static boolean bossDown(ServerPlayer p, LivingEntity dead) {
         if (!isBoss(dead)) return false;

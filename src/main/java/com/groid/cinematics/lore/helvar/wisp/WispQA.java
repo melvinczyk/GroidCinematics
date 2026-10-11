@@ -28,6 +28,7 @@ public final class WispQA {
     private static final Map<Character, List<String>> VOCAB = new HashMap<>();
     private static final Random RNG = new Random();
     private static final Map<Pool, Integer> LAST = new HashMap<>();
+    private static final Map<String, Pool> POOLS = new HashMap<>();
     private static int pools;
 
     private WispQA() {}
@@ -68,6 +69,7 @@ public final class WispQA {
         if (n.isEmpty()) n.addAll(!k.isEmpty() ? k : s);
         Pool pool = new Pool(id, n.toArray(new String[0]), s.toArray(new String[0]), k.toArray(new String[0]));
         pools++;
+        POOLS.put(id, pool);
         for (String q : qs) {
             List<String> w = WispTalk.match(WispTalk.tokens(q));
             if (w.isEmpty()) continue;
@@ -83,6 +85,14 @@ public final class WispQA {
 
     public static int pools() {
         return pools;
+    }
+
+    /** An answer from a named pool (for lines it volunteers rather than answers), by temper like {@link #answer}; null if there is no such pool. */
+    public static String line(String poolId, int temper) {
+        Pool p = POOLS.get(poolId);
+        if (p == null) return null;
+        String[] pick = temper < 0 && p.s.length > 0 ? p.s : temper > 0 && p.k.length > 0 && RNG.nextBoolean() ? p.k : p.n;
+        return pick[RNG.nextInt(pick.length)];
     }
 
     private static double idf(String w) {
