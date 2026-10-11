@@ -75,6 +75,10 @@ public final class WispReactions {
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() instanceof ServerPlayer) return;
+        if (e.getEntity() instanceof com.groid.cinematics.geckolib.host.RiderKnight rk && rk.isPale()) {
+            Wisps.remark(p, 1.0, 20, "The Pale Rider's DOWN. I... you actually did it. I'm going to need a moment.", "Pale Rider, felled. Whatever he sends next, it'll have heard about that.");
+            return;
+        }
         if (e.getEntity() instanceof com.groid.cinematics.geckolib.host.RiderKnight) {
             Wisps.remark(p, 1.0, 20, "The Rider falls. ...I'm not sure I'm allowed to cheer. I'm cheering.", "He's down. Your soul's yours again. Helvar will have noticed.");
             return;

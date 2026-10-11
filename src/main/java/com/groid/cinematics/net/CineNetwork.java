@@ -64,6 +64,7 @@ public final class CineNetwork {
         }, b -> new CampSky(b.readDouble(), b.readDouble(), b.readFloat()), CampSky::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(9, EnteredState.class, (m, b) -> b.writeBoolean(m.on()), b -> new EnteredState(b.readBoolean()), EnteredState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, Fetching.class, (m, b) -> b.writeBoolean(m.on()), b -> new Fetching(b.readBoolean()), Fetching::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(11, PaleOmen.class, (m, b) -> b.writeFloat(m.strength()), b -> new PaleOmen(b.readFloat()), PaleOmen::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -174,6 +175,14 @@ public final class CineNetwork {
     public record Fetching(boolean on) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.FetchingFx.set(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A Pale Rider is sent for the local player, or tolls near them: the ground shakes and the world goes dark with ash and soul-light for a while. {@code strength} 1 is the full omen. */
+    public record PaleOmen(float strength) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.PaleOmenFx.start(strength)));
             ctx.get().setPacketHandled(true);
         }
     }

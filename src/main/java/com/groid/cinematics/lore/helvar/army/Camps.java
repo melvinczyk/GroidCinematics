@@ -1,5 +1,6 @@
 package com.groid.cinematics.lore.helvar.army;
 
+import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.geckolib.host.Telegraphs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,16 +36,18 @@ import java.util.UUID;
  * round him ({@code geckolib.host.WarBanner}).</li>
  * <li><b>Warded.</b> While any banner stands the Standard cannot be harmed. A banner struck calls the garrison on whoever struck it.
  * Tear them all down and the Standard-Bearer stands up to fight for it; kill him and the land is released.</li>
- * <li><b>It grows if left alone.</b> Every {@link #GROW} ticks of world time its strength rises (to {@link #MAX_STRENGTH}): another banner,
+ * <li><b>It grows if left alone.</b> Every {@code campGrowDays} ticks of world time its strength rises (to {@code campMaxStrength}): another banner,
  * a bigger garrison and patrols, a richer prize. A strong camp sends out a host of its own at the nearest village.</li>
- * <li><b>Not a chore.</b> Never within {@link #HOME} blocks of anyone's bed, never more than {@link #MAX_CAMPS} in the world, and nothing
+ * <li><b>Not a chore.</b> Never within {@link #HOME} blocks of anyone's bed, never more than {@code campMax} in the world, and nothing
  * spawns from a camp with no player near it.</li>
  * </ul>
  */
 public final class Camps {
     private static final String NAME = "groid_helvar_camps";
-    public static final int NEAR = 72, HOME = 96, MAX_CAMPS = 6, MAX_STRENGTH = 4, SPACING = 200;
-    private static final int PATROL_EVERY = 20 * 40, RALLY_EVERY = 20 * 50, GROW = 24000 * 2, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
+    private static long grow() { return 24000L * CineConfig.CAMP_GROW_DAYS.get(); }
+
+    public static final int NEAR = 72, HOME = 96;
+    private static final int PATROL_EVERY = 20 * 40, RALLY_EVERY = 20 * 50, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;
@@ -160,7 +163,7 @@ public final class Camps {
 
     /** May a camp be planted here? Not near another, not near anyone's bed, not on water, and only so many in the world. */
     public static boolean canPlant(ServerLevel level, BlockPos at) {
-        if (data(level).camps.size() >= MAX_CAMPS || near(level, at, SPACING)) return false;
+        if (data(level).camps.size() >= CineConfig.CAMP_MAX.get() || near(level, at, CineConfig.CAMP_SPACING.get())) return false;
         if (!level.getFluidState(at).isEmpty() || !level.getFluidState(at.below()).isEmpty()) return false;
         for (ServerPlayer o : level.getServer().getPlayerList().getPlayers()) {
             BlockPos home = o.getRespawnPosition();
@@ -303,7 +306,7 @@ public final class Camps {
             Entity standard = level.getEntity(k.standard);
             if (standard == null || !standard.isAlive()) { fall(level, d, k, null); continue; }
             // it grows while it is left to stand (caught up when someone comes back to it)
-            int grown = Math.min(MAX_STRENGTH, 1 + (int) ((now - k.plantedAt) / GROW));
+            int grown = Math.min(CineConfig.CAMP_MAX_STRENGTH.get(), 1 + (int) ((now - k.plantedAt) / grow()));
             if (grown > k.strength) {
                 k.strength = grown;
                 if (livingBanners(level, k) > 0 || k.banners.isEmpty()) raiseBanner(level, k, k.banners.size(), banners(k.strength));
@@ -428,9 +431,9 @@ public final class Camps {
         plantNow(level, m);
         Camp k = campOf(level, m.getUUID());
         if (k == null) { m.discard(); return false; }
-        int s = Math.max(1, Math.min(MAX_STRENGTH, strength));
+        int s = Math.max(1, Math.min(CineConfig.CAMP_MAX_STRENGTH.get(), strength));
         k.strength = s;
-        k.plantedAt = level.getGameTime() - (long) (s - 1) * GROW;
+        k.plantedAt = level.getGameTime() - (long) (s - 1) * grow();
         k.warpR = 8 + 7 * s;
         for (int i = k.banners.size(); i < banners(s); i++) raiseBanner(level, k, i, banners(s));
         raise(level, k, kinds(level, k), null);

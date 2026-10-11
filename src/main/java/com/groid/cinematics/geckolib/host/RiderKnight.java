@@ -57,6 +57,11 @@ import java.util.UUID;
  * He pays out on death: scrolls and focuses of Summoner Scrolls, netherite, and what he drank is paid back.
  */
 public class RiderKnight extends RiderBoss {
+    @Override
+    protected String paleName() {
+        return "The Pale Knight";
+    }
+
     public static final int SWEEP_WIND = 24, SMASH_WIND = 22, HOOK_WIND = 14, RIPOSTE_WIND = 7, ROAR_WIND = 14, GUARD_TICKS = 40, LEAP_WIND = 10, LEAP_FLY = 20, STEP_WIND = 16, STEP_CUT = 6;
     private static final UUID RAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a110a");
     private static final RawAnimation GUARD = loop("soul_rider_knight", "guard"), SIPHON = loop("soul_rider_knight", "siphon");

@@ -84,7 +84,8 @@ public final class Wisps {
         STANDARD(false, true, 600, false), BINDER(false, true, 600, false), CLERK(false, true, 600, false), DRUMMER(false, true, 600, false), BEAST(false, true, 600, false),
         SPARK(true, true, 360, true), AIR(true, true, 40, true), CREEPER(true, true, 20, true),
         BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true),
-        GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true);
+        GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true),
+        PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -151,6 +152,18 @@ public final class Wisps {
                     "It hunts you and only you. I'll try to look supportive.",
                     "Hoofbeats. Far off. Heading for you and nobody else. Keep moving.",
                     "It's got your scent. It will find you, wherever you go. So be ready when it does."};
+            case PALE -> new String[]{
+                    "THAT'S not a Soul Rider. That's a Pale Rider. Helvar's best. Get ready, and keep moving.",
+                    "The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.",
+                    "Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.",
+                    "The ash is falling and the ground's shaking. Something pale is coming. I'd run, but it rides faster."};
+            case PALENEAR -> new String[]{
+                    "The Pale Rider's close! Mind the lances, mind the rings, and mind the hounds!",
+                    "It's here! Pale Rider! Don't stand still, don't run straight!",
+                    "I can see it through the ash. Eyes up! Keep moving!"};
+            case PALEHEAT -> new String[]{
+                    "You're burning too bright. Past this, he won't send a rider. He'll send the Pale one. Ease off.",
+                    "Your heat is very high. The next thing he sends won't be an ordinary Soul Rider. Stop killing his, or get ready."};
             case RIDERNEAR -> new String[]{
                     "It's close! Keep moving, and mind the lances.",
                     "The rider's near. Eyes up!",
@@ -673,7 +686,7 @@ public final class Wisps {
             if (seen.containsKey(k) && warn(p, k, seen.get(k))) return;
         Mob rider = SoulRiders.active(level, p);
         if (rider != null && rider.distanceTo(p) < 48) {
-            warn(p, Kind.RIDERNEAR, rider);
+            warn(p, rider instanceof com.groid.cinematics.geckolib.host.RiderBoss rb && rb.isPale() ? Kind.PALENEAR : Kind.RIDERNEAR, rider);
             if (!rider.hasEffect(MobEffects.GLOWING)) rider.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 6, 0, false, false));          // it keeps the rider lit through walls
         }
     }
@@ -887,6 +900,7 @@ public final class Wisps {
         else if (f < 0.5) line = "Warming. I think he's reading your name aloud.";
         else if (f < 0.75) line = "Hot. Fewer of his, please, if you can spare them.";
         else if (f < 1.0) line = "Nearly there. One more good fight and he sends someone.";
+        else if (SoulRiders.paleReady(heat)) line = "Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.";
         else line = "Burning. A rider could come any night now. Or any time, in the Nether.";
         long wait = SoulRiders.waitTicks(p);
         if (f >= 1.0 && wait > 0) line = "Burning, but he sent one lately. Not for another " + (wait / 1200 + 1) + " minutes.";

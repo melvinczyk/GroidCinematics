@@ -47,7 +47,7 @@ public final class Bearers {
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102"), ARMOR = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1104"),
             SPEED = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1105"), FOLLOW = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1106"),
             KB = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1107"), ARMOR2 = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1108");
-    private static final int MAX_KEPT = 6, KEPT_LIFE = 20 * 70;
+    private static final int MAX_KEPT = 6;
 
     /** Entity types that may carry the banner (only those installed matter). */
     private static final Set<String> HOSTS = Set.of(
@@ -95,8 +95,8 @@ public final class Bearers {
         m.getPersistentData().putBoolean(TAG, true);
         join(m, amp);
         dress(m);
-        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? CineConfig.ENVOY_HEALTH.get() - 1 : 2.0, AttributeModifier.Operation.MULTIPLY_BASE);
-        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? CineConfig.ENVOY_DAMAGE.get() : 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, HEALTH, Attributes.MAX_HEALTH, amp > 0 ? CineConfig.ENVOY_HEALTH.get() - 1 : CineConfig.BANNER_HEALTH.get(), AttributeModifier.Operation.MULTIPLY_BASE);
+        boost(m, DAMAGE, Attributes.ATTACK_DAMAGE, amp > 0 ? CineConfig.ENVOY_DAMAGE.get() : CineConfig.BANNER_DAMAGE.get(), AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, SPEED, Attributes.MOVEMENT_SPEED, amp > 0 ? CineConfig.ENVOY_SPEED.get() : 0.1, AttributeModifier.Operation.MULTIPLY_BASE);
         boost(m, FOLLOW, Attributes.FOLLOW_RANGE, 40, AttributeModifier.Operation.ADDITION);
         boost(m, KB, Attributes.KNOCKBACK_RESISTANCE, amp > 0 ? CineConfig.ENVOY_KNOCKBACK_RESIST.get() : 0.5, AttributeModifier.Operation.ADDITION);
@@ -198,8 +198,7 @@ public final class Bearers {
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, bearer.getX(), bearer.getY() + bearer.getBbHeight() + 0.4, bearer.getZ(), 3, 0.2, 0.1, 0.2, 0.01);
     }
 
-    private static final int ESCORT = 5;
-    /** Summoner Scrolls' own undead summons (their spectral look and all); vanilla undead if that mod is missing. */
+        /** Summoner Scrolls' own undead summons (their spectral look and all); vanilla undead if that mod is missing. */
     private static final String[] ESCORT_TYPES = {"summonerscrolls:zombie_summon", "summonerscrolls:skeleton_summon", "summonerscrolls:husk_summon",
             "summonerscrolls:stray_summon", "summonerscrolls:zombie_summon"};
     private static final String[] ESCORT_FALLBACK = {"minecraft:zombie", "minecraft:skeleton", "minecraft:husk", "minecraft:stray", "minecraft:zombie"};
@@ -208,7 +207,7 @@ public final class Bearers {
     private static boolean raiseKept(ServerLevel level, Mob bearer, Player target) {
         UUID me = bearer.getUUID();
         long mine = KEPT_SET.stream().filter(k -> k.isAlive() && me.toString().equals(k.getPersistentData().getString("GroidKeptBy"))).count();
-        int n = (int) (ESCORT - mine);
+        int n = (int) (CineConfig.BANNER_ESCORT.get() - mine);
         if (n <= 0) return false;
         int made = 0;
         for (int i = 0; i < n; i++) {
@@ -223,7 +222,7 @@ public final class Bearers {
             k.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.MOB_SUMMONED, null, null);
             k.getPersistentData().putBoolean(KEPT, true);
             k.getPersistentData().putString("GroidKeptBy", me.toString());
-            k.getPersistentData().putLong(KEPT_UNTIL, level.getGameTime() + KEPT_LIFE);
+            k.getPersistentData().putLong(KEPT_UNTIL, level.getGameTime() + 20L * CineConfig.BANNER_ESCORT_SECONDS.get());
             k.setPersistenceRequired();
             level.addFreshEntity(k);
             KEPT_SET.add(k);
