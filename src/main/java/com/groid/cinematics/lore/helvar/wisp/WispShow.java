@@ -2,6 +2,7 @@ package com.groid.cinematics.lore.helvar.wisp;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 
 import java.io.InputStreamReader;
@@ -50,15 +51,16 @@ final class WispShow {
     }
 
     /** One of a boss's own lines, in the Wisp's small voice. The boss is the one named in the text, or a random one. */
-    static List<String> impression(String text, RandomSource r) {
+    static List<String> impression(ServerPlayer p, String text, RandomSource r) {
         if (lines == null) load();
         if (lines.isEmpty()) return List.of("I'd love to, but I've forgotten how they sound.");
         String t = text.toLowerCase(Locale.ROOT), boss = null;
+        List<String> known = new ArrayList<>();                                                    // only the ones they have beaten: it has not heard the others speak
+        for (String k : lines.keySet()) if (WispProgress.felled(p, k)) known.add(k);
+        if (known.isEmpty()) return List.of("I haven't heard anyone worth imitating yet. Beat one of them first, and then I'll know how they sound.");
         for (String k : lines.keySet()) if (t.contains(k)) boss = k;
-        if (boss == null) {
-            List<String> keys = new ArrayList<>(lines.keySet());
-            boss = keys.get(r.nextInt(keys.size()));
-        }
+        if (boss != null && !known.contains(boss)) return List.of("I haven't heard " + NAMES.getOrDefault(boss, boss) + " speak yet. Beat " + (boss.equals("obliterator") ? "it" : "them") + ", and I'll give it a go.");
+        if (boss == null) boss = known.get(r.nextInt(known.size()));
         List<String> l = lines.get(boss);
         String name = NAMES.getOrDefault(boss, boss);
         return new ArrayList<>(List.of(String.format(OPEN[r.nextInt(OPEN.length)], name.startsWith("the ") ? name : name + " voice"), WispText.k("“" + l.get(r.nextInt(l.size())) + "”"), CLOSE[r.nextInt(CLOSE.length)]));

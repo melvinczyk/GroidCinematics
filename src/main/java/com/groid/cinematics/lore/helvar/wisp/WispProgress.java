@@ -44,6 +44,7 @@ final class WispProgress {
         b("azazel", 5, "A teacher has his mind in one place and his body in another. Find both.", "azazel");
         b("obliterator", 5, "There's a tyrant in the End's sea of nothing, and the dragon is its jailer.", "obliterator");
         // Apex: the Titans and the strange
+        b("helvar", 4, "Whoever is behind all of this keeps a ledger, and your name is not in it yet.", "helvar");
         b("titans", 4, "A titan sleeps or walks somewhere you haven't been yet. They're not all in the same place.", "luxtructosaurus", "tremorzilla", "void_worm", "sandworm", "kraken", "infernal_dragon");
         b("dragon", 4, "The End's titan is a jailer. Ask yourself what it's guarding.", "ender_dragon");
         b("wither", 4, "The great power the Builders tried to copy is something you can summon yourself.", "wither");
@@ -86,6 +87,11 @@ final class WispProgress {
 
     private static ListTag felled(ServerPlayer p) {
         return p.getPersistentData().getList(FELLED, Tag.TAG_STRING);
+    }
+
+    /** Has this player felled the boss with this group id ("ignis", "helvar"...)? */
+    static boolean felled(ServerPlayer p, String id) {
+        return has(p, id);
     }
 
     private static boolean has(ServerPlayer p, String id) {

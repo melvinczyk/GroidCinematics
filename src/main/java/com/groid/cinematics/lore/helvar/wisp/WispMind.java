@@ -552,7 +552,7 @@ public final class WispMind {
                 return L(any(r, new String[]{"Watch this.", "Oh, you want a show. Fine.", "Give me some room.", "Okay. Don't blink."}));
             }
             case IMPRESSION:
-                return WispShow.impression(text, r);
+                return WispShow.impression(p, text, r);
             case JOKE:
                 return L(any(r, JOKES));
             case WHO:
