@@ -71,16 +71,21 @@ public final class WispFeelings {
     /** How long since the last one before the same words count fully again. */
     private static final int DAMP_RESET = 20 * 60 * 10;
 
+    /** How many of the same words count before ten quiet minutes are needed: kind words 2, rude ones 5 (it takes praise to heart less readily than hurt). */
+    public static final int FOND_WINDOW = 2, RUDE_WINDOW = 5;
+
     /**
-     * Diminishing returns for the same kind of words said again and again ("I love you" x10, "I hate you" x10): the first counts fully, the second half, the
-     * third a third... Ten quiet minutes and they count fully again. Returns the factor for this one, and counts it.
+     * Diminishing returns for the same kind of words said again and again ("I love you" x10, "I hate you" x10). Kind words: the first counts fully, the second half,
+     * then nothing. Rude ones: full, then 0.8, 0.6, 0.4, 0.2, then nothing. Ten quiet minutes and they count fully again. Returns the factor for this one, and counts it.
      */
     public static double damp(ServerPlayer p, String kind, long now) {
         CompoundTag d = p.getPersistentData();
         int n = now - d.getLong(DAMP_AT + kind) > DAMP_RESET ? 0 : d.getInt(DAMP + kind);
         d.putInt(DAMP + kind, n + 1);
         d.putLong(DAMP_AT + kind, now);
-        return 1.0 / (1 + n);
+        boolean rude = kind.equals("rude");
+        if (n >= (rude ? RUDE_WINDOW : FOND_WINDOW)) return 0;
+        return rude ? 1.0 - n * 0.2 : 1.0 / (1 + n);
     }
 
     /** How many times in a row it has heard this kind lately (without counting this asking). */

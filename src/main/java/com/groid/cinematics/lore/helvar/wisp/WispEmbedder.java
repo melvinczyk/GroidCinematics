@@ -29,6 +29,9 @@ final class WispEmbedder {
     private final boolean typeIds;
     private final Map<String, Integer> vocab = new HashMap<>();
     private final int cls, sep, unk;
+    /** How the model wants its sentence read ({@code brain.properties} beside it, optional): {@code pooling=cls|mean}, {@code prefix=...} put before every text. */
+    private final boolean mean;
+    private final String prefix;
 
     private WispEmbedder(File dir) throws Exception {
         List<String> v = Files.readAllLines(new File(dir, "vocab.txt").toPath(), StandardCharsets.UTF_8);
@@ -36,6 +39,13 @@ final class WispEmbedder {
         cls = vocab.get("[CLS]");
         sep = vocab.get("[SEP]");
         unk = vocab.get("[UNK]");
+        java.util.Properties props = new java.util.Properties();
+        File pf = new File(dir, "brain.properties");
+        if (pf.isFile()) try (var r = Files.newBufferedReader(pf.toPath(), StandardCharsets.UTF_8)) {
+            props.load(r);
+        }
+        mean = props.getProperty("pooling", "cls").trim().equalsIgnoreCase("mean");
+        prefix = props.getProperty("prefix", "");
         URLClassLoader cl = new URLClassLoader(new URL[]{new File(dir, "onnxruntime.jar").toURI().toURL()}, ClassLoader.getPlatformClassLoader());
         Class<?> envC = cl.loadClass(PKG + "OrtEnvironment"), optC = cl.loadClass(PKG + "OrtSession$SessionOptions"), sessC = cl.loadClass(PKG + "OrtSession");
         env = envC.getMethod("getEnvironment").invoke(null);
@@ -111,7 +121,7 @@ final class WispEmbedder {
 
     /** The sentence's point, length one (the [CLS] position, as bge is trained), so the dot product of two is how alike they are. */
     synchronized float[] embed(String text) throws Exception {
-        long[] id = ids(text), mask = new long[id.length];
+        long[] id = ids(prefix + text), mask = new long[id.length];
         java.util.Arrays.fill(mask, 1);
         Map<String, Object> in = new HashMap<>();
         in.put("input_ids", createTensor.invoke(null, env, new long[][]{id}));
@@ -120,7 +130,12 @@ final class WispEmbedder {
         Object result = null;
         try {
             result = run.invoke(session, in);
-            float[] v = ((float[][][]) getValue.invoke(get.invoke(result, 0)))[0][0].clone();
+            float[][] tok = ((float[][][]) getValue.invoke(get.invoke(result, 0)))[0];
+            float[] v;
+            if (mean) {                                                         // the average of every token's vector (MiniLM, e5, nomic...)
+                v = new float[tok[0].length];
+                for (float[] t : tok) for (int k = 0; k < v.length; k++) v[k] += t[k];
+            } else v = tok[0].clone();                                          // the [CLS] position (bge, arctic)
             double n = 0;
             for (float x : v) n += x * x;
             float inv = (float) (1 / Math.sqrt(Math.max(n, 1e-12)));
