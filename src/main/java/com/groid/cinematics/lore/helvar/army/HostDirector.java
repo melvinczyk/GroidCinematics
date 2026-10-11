@@ -40,7 +40,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Helvar's host: an army that is in the world whether or not anyone is watching it.
+ * Helvar's Army: an army that is in the world whether or not anyone is watching it.
  * <ul>
  * <li><b>Mustering.</b> A player who has called the Wither (he is paying attention), on the Overworld's surface, is now and then made the
  * reason for a host: it musters some 220 blocks off and marches on its <b>objective</b>, the nearest village to that player if there is
@@ -50,7 +50,7 @@ import java.util.UUID;
  * within {@link #HEAR} blocks hears its drums from where it is ("Drums to the north-east"). When a player comes within
  * {@link #MATERIALIZE} blocks it stands up out of the ground there, in formation, and marches for real; when they leave, it sinks back
  * into the column and goes on.</li>
- * <li><b>The fight.</b> Its Standard-Bearer decides it. Kill him and the host breaks (its souls go, he pays out). Let him live four
+ * <li><b>The fight.</b> Its Standard-Bearer decides it. He cannot fall until a quarter of the army has; when he does the rest fight on leaderless. Let him live four
  * minutes of fighting, or run, and he plants the standard: a camp ({@link Camps}). At a village no one defends it plants there.</li>
  * <li><b>Attention.</b> Every host broken and camp fallen draws more of his attention ({@link #attention}): the next host is larger and
  * brings worse things (tier 1 to 4: Legionaries, Archers, a Binder; then the Drummer, Cavalry and a Clerk; then the Mutant Soul Zombie
@@ -60,7 +60,7 @@ import java.util.UUID;
 public final class HostDirector {
     public static final double CHARGE = 18;                      // the front is this close to the player: the line breaks into the charge
     public static final int HEAR = 320, MATERIALIZE = 96, LEAVE = 140, MUSTER_DIST = 220, PLANT_AFTER = 20 * 60 * 4, FLEE_PLANT = 20 * 150,
-            SIEGE = 20 * 90;
+            SIEGE = 20 * 90, MAX_UNITS = 90;
     private static final double MARCH = 1.6;                       // blocks a second, on the map
     private static final ResourceLocation WITHERING_HEIGHTS = new ResourceLocation("minecraft", "nether/summon_wither");
     private static final String NAME = "groid_helvar_hosts";
@@ -80,7 +80,9 @@ public final class HostDirector {
         public UUID standard;
         public long engagedAt = -1, farSince = -1, brokenAt = -1, arrivedAt = -1, nextHeard, startedAt;
         public int total, waves;
-        public long lastWave, lastRead;
+        public long lastWave, lastRead, lastHorn;
+        public float killed;                       // fraction of the army that has fallen (set each pass; gates the Standard-Bearer)
+        public boolean leaderFell;
         public boolean charged;                    // the line has broken into the charge (not saved: a reload re-forms it)
         public boolean wrath;                      // the Standard has gone below half and the host is enraged (not saved: a reload re-arms it)
         public Vec3 heading;                       // the way it faces and marches (kept while it has no goal)
@@ -486,7 +488,7 @@ public final class HostDirector {
         h.roster.clear();
         h.materialized = true;
         h.farSince = -1;
-        h.bar = new ServerBossEvent(Component.literal("Helvar's Host").withStyle(ChatFormatting.AQUA), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
+        h.bar = new ServerBossEvent(Component.literal("Helvar's Army").withStyle(ChatFormatting.AQUA), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
         h.bar.setDarkenScreen(false);
         HostSfx.horn(level, h.x, h.z, HEAR + 80);
         if (h.standard != null && level.getEntity(h.standard) instanceof HostEntities.Acts a) a.act("horn");
@@ -505,13 +507,15 @@ public final class HostDirector {
     private static void field(ServerLevel level, Data d, Host h, long now) {
         if (level.getServer().getTickCount() % 10 != 0) return;
         List<Mob> alive = alive(level, h);
+        h.killed = 1F - alive.size() / (float) Math.max(1, h.total);
         Mob standard = h.standard == null ? null : level.getEntity(h.standard) instanceof Mob s && s.isAlive() ? s : null;
         if (h.bar != null) {
-            h.bar.setName(Component.literal(h.brokenAt >= 0 ? "Helvar's Host (broken)" : h.objectiveName.isEmpty() ? "Helvar's Host" : "Helvar's Host, marching on " + h.objectiveName)
+            h.bar.setName(Component.literal(h.brokenAt >= 0 ? "Helvar's Army (broken)" : h.objectiveName.isEmpty() ? "Helvar's Army" : "Helvar's Army, marching on " + h.objectiveName)
                     .withStyle(ChatFormatting.AQUA));
             h.bar.setProgress(Math.max(0F, Math.min(1F, alive.size() / (float) Math.max(1, h.total))));
             for (ServerPlayer o : level.players()) {
-                boolean near = alive.stream().anyMatch(m -> m.distanceToSqr(o) < 130 * 130);
+                boolean near = false;
+                for (Mob m : alive) if (m.distanceToSqr(o) < 130 * 130) { near = true; break; }
                 if (near) h.bar.addPlayer(o); else h.bar.removePlayer(o);
             }
         }
@@ -527,16 +531,17 @@ public final class HostDirector {
             end(h);
             return;
         }
-        if (standard == null && h.standard != null) {   // he fell: the host breaks (see broke())
-            h.brokenAt = now;
-            return;
-        }
         Mob lead = standard != null ? standard : alive.get(0);
         h.x = lead.getX();
         h.z = lead.getZ();
         d.setDirty();
         // nobody near any more: it sinks back into the column
-        boolean watched = level.players().stream().anyMatch(o -> !o.isSpectator() && alive.stream().anyMatch(m -> m.distanceTo(o) < LEAVE));
+        boolean watched = false;
+        for (ServerPlayer o : level.players()) {
+            if (o.isSpectator()) continue;
+            for (Mob m : alive) if (m.distanceToSqr(o) < LEAVE * LEAVE) { watched = true; break; }
+            if (watched) break;
+        }
         if (!watched) {
             if (h.farSince < 0) h.farSince = now;
             if (now - h.farSince > 20 * 30) {
@@ -585,7 +590,11 @@ public final class HostDirector {
         if (engaged && h.engagedAt < 0) {
             h.engagedAt = now;
             if (standard instanceof HostEntities.Acts a) a.act("horn");
-            HostSfx.horn(level, standard != null ? standard.getX() : lead.getX(), standard != null ? standard.getZ() : lead.getZ(), HEAR);
+        }
+        if (engaged && now - h.lastHorn > 20 * 30) {                 // the horn sounds again and again through the fight
+            h.lastHorn = now;
+            if (standard instanceof HostEntities.Acts a) a.act("horn");
+            HostSfx.horn(level, lead.getX(), lead.getZ(), HEAR);
         }
         if (engaged) reinforce(level, h, standard, alive, now, prey);
         Vec3 g0 = goal(level, h);
@@ -607,7 +616,7 @@ public final class HostDirector {
                 }
                 continue;
             }
-            if ((now / 10 + m.getId()) % 2 != 0) continue;           // each re-plans once a second, not all at once
+            if ((now / 10 + m.getId()) % 4 != 0) continue;           // each re-plans every two seconds, not all at once
             Vec3 spot = place(level, h, m, lead);
             if (spot == null) {
                 double dl = m.distanceTo(lead);
@@ -653,6 +662,7 @@ public final class HostDirector {
     /** Raises {@code n} of this tier's units out of the ground round {@code around}, in the host's service. */
     private static void raiseWave(ServerLevel level, Host h, Mob around, int n, double min, double span, boolean heavy) {
         for (int i = 0; i < n; i++) {
+            if (Math.round(h.total * (1F - h.killed)) + i > MAX_UNITS) break;       // a hard ceiling on bodies at once (server load)
             double a = level.random.nextDouble() * Math.PI * 2, r = min + level.random.nextDouble() * span;
             BlockPos at = Land.find(level, around.getX() + Math.cos(a) * r, around.getZ() + Math.sin(a) * r, 12);
             if (at == null) continue;
@@ -756,12 +766,19 @@ public final class HostDirector {
     /** The Standard-Bearer of a host still on the march has fallen: the host breaks. */
     public static void broke(ServerLevel level, UUID hostId) {
         for (Host h : data(level.getServer()).hosts)
-            if (h.id.equals(hostId) && h.brokenAt < 0) {
-                h.brokenAt = level.getGameTime();
+            if (h.id.equals(hostId) && !h.leaderFell) {
+                h.leaderFell = true;
                 attend(level.getServer(), 1);
                 for (ServerPlayer o : level.players())
-                    if (Math.hypot(o.getX() - h.x, o.getZ() - h.z) < 160) Camps.title(o, "THE HOST IS BROKEN", "Its souls are let go");
+                    if (Math.hypot(o.getX() - h.x, o.getZ() - h.z) < 160) Camps.title(o, "THE ARMY'S BANNER HAS FALLEN", "Finish what is left");
             }
+    }
+
+    /** The Standard-Bearer of this host cannot fall until a quarter of the army has. */
+    public static boolean shielded(MinecraftServer server, String hostId) {
+        for (Host h : data(server).hosts)
+            if (h.id.toString().equals(hostId)) return !h.broken && h.materialized && !h.leaderFell && h.killed < 0.25F;
+        return false;
     }
 
     /** Is this host still on the march (its units are kept), or gone (its units are cleaned away)? */
