@@ -186,6 +186,13 @@ final class LoreShots {
             AutoShot.wait(90);
             shot("wispcompanion_" + t[1] + ".png", null, 0);
         }
+        // a delivery: flown off, brought back, handed over with who it is from
+        clearChat();
+        cmd("clear @s", "item replace entity @s weapon.mainhand with minecraft:diamond 3", "groidlore wispgivetest");
+        AutoShot.wait(60);
+        shot("wispcompanion_14b_give.png", null, 0);
+        cmd("clear @s minecraft:diamond 0");
+        AutoShot.wait(10);
         // an offence it sees, then pushed until it is done with them
         cmd("summon minecraft:villager 4 -60 3 {NoAI:1b}");
         AutoShot.wait(20);
@@ -228,7 +235,7 @@ final class LoreShots {
     static void wispContextPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "wisp", "wisp brain");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groidlore wispreset", "wisp", "wisp brain");
         AutoShot.wait(150);
         String[][] talk = {{"wisp I like you purple", "01_purple"}, {"no wait I mean blue", "02_blue"}, {"wisp turn red", "03_red"}, {"actually green", "04_green"},
                 {"hmm what about white", "05_white"}, {"change back", "06_back"}, {"not green, yellow", "07_yellow"}, {"wisp could you glow a bit more purple", "08_glow_purple"}};

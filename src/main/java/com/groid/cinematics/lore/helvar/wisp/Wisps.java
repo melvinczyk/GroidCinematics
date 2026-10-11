@@ -1050,6 +1050,16 @@ public final class Wisps {
         e.getDispatcher().register(root);
     }
 
+    /** Test ({@code /groidlore wispgivetest}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */
+    public static boolean testGive(ServerPlayer p) {
+        Wisp w = attend(p);
+        if (w == null || p.getMainHandItem().isEmpty()) return false;
+        var st = p.getMainHandItem().split(p.getMainHandItem().getCount());
+        w.setPos(p.getX() + 30, p.getY() + 4, p.getZ());
+        w.deliver(p, new java.util.ArrayList<>(java.util.List.of(st)), "Your friend", st.getCount() + "x " + st.getHoverName().getString());
+        return true;
+    }
+
     /** {@code /wisp voice setup [large]}: downloads the speech library and model on the server (an operator runs it once). */
     private static int setupVoice(CommandSourceStack src, boolean large) {
         net.minecraft.server.MinecraftServer server = src.getServer();

@@ -45,6 +45,7 @@ public final class LoreCommand {
             var p = c.getSource().getPlayerOrException();
             return com.groid.cinematics.lore.helvar.wisp.Wisps.testOwn(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0;
         })));
+        root.then(Commands.literal("wispgivetest").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.testGive(c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("wispreset").executes(c -> {                    // a fresh start with the Wisp: its feelings, memories and moods about this player forgotten (tests)
             var d = c.getSource().getPlayerOrException().getPersistentData();
             for (String k : new java.util.ArrayList<>(d.getAllKeys())) if (k.startsWith("GroidWisp") && !k.equals("GroidWispColor") && !k.equals("GroidWispSpots")) d.remove(k);

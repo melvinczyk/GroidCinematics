@@ -18,3 +18,6 @@ All under `src/main/resources/assets/groidcinematics/qa/`, parsed by `WispQA` (Q
 
 ## 0.43.0: context and the brain
 Corrections ("no wait, blue", "make that 10", "change back"), the optional sentence model (`/wisp brain setup`) and the parsing fixes: see `docs/wisp_understanding.md`.
+
+## 0.44.0: companion
+Sorting, deliveries between players, game knowledge from the game data, feelings, memory of what players say, moods that change what it does (refusing, silence, revenge), proactive remarks, wisp-to-wisp memories: see `docs/wisp_companion.md`.
