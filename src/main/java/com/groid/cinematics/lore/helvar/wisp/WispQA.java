@@ -21,7 +21,7 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
+    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
     private static final Map<String, List<Ask>> BY_WORD = new HashMap<>();
     private static final Map<String, Integer> DF = new HashMap<>();

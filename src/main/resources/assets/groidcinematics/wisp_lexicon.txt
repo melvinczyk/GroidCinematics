@@ -767,6 +767,9 @@ C|GO_AWAY|2.2|dont need you right now
 C|GO_AWAY|2.2|get out of here
 C|GO_AWAY|2.2|get outta my face
 C|GO_AWAY|2.2|give me some space
+C|GO_AWAY|2.2|give me some room
+C|GO_AWAY|2.2|give me room
+C|GO_AWAY|2.2|give me a little room
 C|GO_AWAY|2.2|go annoy the creepers
 C|GO_AWAY|2.2|go away wisp
 C|GO_AWAY|2.2|go bother the zombies
@@ -922,12 +925,19 @@ C|GRAVE|2.0|where did my loot go
 C|GRAVE|2.0|where did my stuff go
 C|GRAVE|2.0|where did my things go
 C|GRAVE|2.0|where is my body
+C|GRAVE|2.0|wheres my body
 C|GRAVE|2.0|where is my corpse
+C|GRAVE|2.0|wheres my corpse
 C|GRAVE|2.0|where is my gear
+C|GRAVE|2.0|wheres my gear
 C|GRAVE|2.0|where is my grave wisp
+C|GRAVE|2.0|wheres my grave
 C|GRAVE|2.0|where is my gravestone
+C|GRAVE|2.0|wheres my gravestone
 C|GRAVE|2.0|where is my loot
+C|GRAVE|2.0|wheres my loot
 C|GRAVE|2.0|where is my stuff
+C|GRAVE|2.0|wheres my stuff
 C|GRAVE|2.0|who did i die by
 C|GRAVE|2.0|who did i die from
 C|GRAVE|2.0|who did i die to
@@ -1317,24 +1327,41 @@ C|HOME|2.0|where do i sleep
 C|HOME|2.0|where do i spawn
 C|HOME|2.0|where do i wake up
 C|HOME|2.0|where is my anchor
+C|HOME|2.0|wheres my anchor
 C|HOME|2.0|where is my base wisp
 C|HOME|2.0|where is my bed wisp
 C|HOME|2.0|where is my cabin
+C|HOME|2.0|wheres my cabin
 C|HOME|2.0|where is my camp
+C|HOME|2.0|wheres my camp
 C|HOME|2.0|where is my castle
+C|HOME|2.0|wheres my castle
 C|HOME|2.0|where is my cottage
+C|HOME|2.0|wheres my cottage
 C|HOME|2.0|where is my crib
+C|HOME|2.0|wheres my crib
 C|HOME|2.0|where is my farm
+C|HOME|2.0|wheres my farm
 C|HOME|2.0|where is my fort
+C|HOME|2.0|wheres my fort
 C|HOME|2.0|where is my hideout
+C|HOME|2.0|wheres my hideout
 C|HOME|2.0|where is my home
+C|HOME|2.0|wheres my home
 C|HOME|2.0|where is my house
+C|HOME|2.0|wheres my house
 C|HOME|2.0|where is my hut
+C|HOME|2.0|wheres my hut
 C|HOME|2.0|where is my place
+C|HOME|2.0|wheres my place
 C|HOME|2.0|where is my respawn
+C|HOME|2.0|wheres my respawn
 C|HOME|2.0|where is my shelter
+C|HOME|2.0|wheres my shelter
 C|HOME|2.0|where is my spawn
+C|HOME|2.0|wheres my spawn
 C|HOME|2.0|where is my tower
+C|HOME|2.0|wheres my tower
 C|HOME|2.0|where will i respawn
 C|HOME|2.0|where will i spawn
 C|HOME|2.0|where would i respawn
@@ -1356,6 +1383,14 @@ C|HOME|2.0|which way to my base
 C|HOME|2.0|which way to my bed
 C|HOME|2.0|which way to my camp
 C|HOME|2.0|which way to my house
+C|HOME|2.8|where is my house
+C|HOME|2.8|wheres my house
+C|HOME|2.8|where is my base
+C|HOME|2.8|wheres my base
+C|HOME|2.8|where is my bed
+C|HOME|2.8|wheres my bed
+C|HOME|2.8|where is my home
+C|HOME|2.8|wheres my home
 C|HOME|2.0|which way to my spawn
 C|HOWRU|2.0|are you afraid wisp
 C|HOWRU|2.0|are you bored wisp
@@ -1796,10 +1831,10 @@ C|NEVER|2.7|stop coming to me
 C|NEVER|2.7|stop visiting
 C|NEVER|2.7|uninstall yourself
 C|NEVER|2.7|vanish forever
-C|NO|1.7|cancel it
-C|NO|1.7|cancel that wisp
-C|NO|1.7|cancel the order
-C|NO|1.7|cancel the request
+C|STOP|2.2|cancel it
+C|STOP|2.2|cancel that
+C|STOP|2.2|cancel the order
+C|STOP|2.2|cancel the request
 C|NO|1.7|disregard it
 C|NO|1.7|disregard that
 C|NO|1.7|dont bother
@@ -9345,557 +9380,54 @@ C|STASH|2.7|im a mess
 C|STASH|2.7|im cluttered
 
 # colors: turn red / i like you green
-C|COLOR|2.9|turn blue
-C|COLOR|2.9|turn blue please
-C|COLOR|2.9|turn into blue
-C|COLOR|2.9|turn yourself blue
-C|COLOR|2.9|turn to blue
-C|COLOR|2.9|change to blue
-C|COLOR|2.9|change color to blue
-C|COLOR|2.9|change colour to blue
-C|COLOR|2.9|change your color to blue
-C|COLOR|2.9|change your colour to blue
-C|COLOR|2.9|switch to blue
-C|COLOR|2.9|switch color to blue
-C|COLOR|2.9|be blue
-C|COLOR|2.9|become blue
-C|COLOR|2.9|go blue
-C|COLOR|2.9|i like you blue
-C|COLOR|2.9|i like you better blue
-C|COLOR|2.9|i like you in blue
-C|COLOR|2.9|i want you blue
-C|COLOR|2.9|i want you to be blue
-C|COLOR|2.9|i want you in blue
-C|COLOR|2.9|i prefer you blue
-C|COLOR|2.9|i love you blue
-C|COLOR|2.9|make yourself blue
-C|COLOR|2.9|make you blue
-C|COLOR|2.9|make yourself turn blue
-C|COLOR|2.9|glow blue for me
-C|COLOR|2.9|can you be blue
-C|COLOR|2.9|can you turn blue
-C|COLOR|2.9|could you be blue
-C|COLOR|2.9|could you turn blue
-C|COLOR|2.9|how about blue
-C|COLOR|2.9|blue looks better
-C|COLOR|2.9|blue suits you
-C|COLOR|2.9|you look better blue
-C|COLOR|2.9|you would look good blue
-C|COLOR|2.9|i like blue
-C|COLOR|2.9|be blue again
-C|COLOR|2.9|back to blue
-C|COLOR|2.9|go back to blue
-C|COLOR|2.9|turn back to blue
-C|COLOR|2.9|color blue
-C|COLOR|2.9|colour blue
-C|COLOR|2.9|paint yourself blue
-C|COLOR|2.9|dye yourself blue
-C|COLOR|2.9|recolor yourself blue
-C|COLOR|2.9|recolour yourself blue
-C|COLOR|2.9|turn green
-C|COLOR|2.9|turn green please
-C|COLOR|2.9|turn into green
-C|COLOR|2.9|turn yourself green
-C|COLOR|2.9|turn to green
-C|COLOR|2.9|change to green
-C|COLOR|2.9|change color to green
-C|COLOR|2.9|change colour to green
-C|COLOR|2.9|change your color to green
-C|COLOR|2.9|change your colour to green
-C|COLOR|2.9|switch to green
-C|COLOR|2.9|switch color to green
-C|COLOR|2.9|be green
-C|COLOR|2.9|become green
-C|COLOR|2.9|go green
-C|COLOR|2.9|i like you green
-C|COLOR|2.9|i like you better green
-C|COLOR|2.9|i like you in green
-C|COLOR|2.9|i want you green
-C|COLOR|2.9|i want you to be green
-C|COLOR|2.9|i want you in green
-C|COLOR|2.9|i prefer you green
-C|COLOR|2.9|i love you green
-C|COLOR|2.9|make yourself green
-C|COLOR|2.9|make you green
-C|COLOR|2.9|make yourself turn green
-C|COLOR|2.9|glow green for me
-C|COLOR|2.9|can you be green
-C|COLOR|2.9|can you turn green
-C|COLOR|2.9|could you be green
-C|COLOR|2.9|could you turn green
-C|COLOR|2.9|how about green
-C|COLOR|2.9|green looks better
-C|COLOR|2.9|green suits you
-C|COLOR|2.9|you look better green
-C|COLOR|2.9|you would look good green
-C|COLOR|2.9|i like green
-C|COLOR|2.9|be green again
-C|COLOR|2.9|back to green
-C|COLOR|2.9|go back to green
-C|COLOR|2.9|turn back to green
-C|COLOR|2.9|color green
-C|COLOR|2.9|colour green
-C|COLOR|2.9|paint yourself green
-C|COLOR|2.9|dye yourself green
-C|COLOR|2.9|recolor yourself green
-C|COLOR|2.9|recolour yourself green
-C|COLOR|2.9|turn red
-C|COLOR|2.9|turn red please
-C|COLOR|2.9|turn into red
-C|COLOR|2.9|turn yourself red
-C|COLOR|2.9|turn to red
-C|COLOR|2.9|change to red
-C|COLOR|2.9|change color to red
-C|COLOR|2.9|change colour to red
-C|COLOR|2.9|change your color to red
-C|COLOR|2.9|change your colour to red
-C|COLOR|2.9|switch to red
-C|COLOR|2.9|switch color to red
-C|COLOR|2.9|be red
-C|COLOR|2.9|become red
-C|COLOR|2.9|go red
-C|COLOR|2.9|i like you red
-C|COLOR|2.9|i like you better red
-C|COLOR|2.9|i like you in red
-C|COLOR|2.9|i want you red
-C|COLOR|2.9|i want you to be red
-C|COLOR|2.9|i want you in red
-C|COLOR|2.9|i prefer you red
-C|COLOR|2.9|i love you red
-C|COLOR|2.9|make yourself red
-C|COLOR|2.9|make you red
-C|COLOR|2.9|make yourself turn red
-C|COLOR|2.9|glow red for me
-C|COLOR|2.9|can you be red
-C|COLOR|2.9|can you turn red
-C|COLOR|2.9|could you be red
-C|COLOR|2.9|could you turn red
-C|COLOR|2.9|how about red
-C|COLOR|2.9|red looks better
-C|COLOR|2.9|red suits you
-C|COLOR|2.9|you look better red
-C|COLOR|2.9|you would look good red
-C|COLOR|2.9|i like red
-C|COLOR|2.9|be red again
-C|COLOR|2.9|back to red
-C|COLOR|2.9|go back to red
-C|COLOR|2.9|turn back to red
-C|COLOR|2.9|color red
-C|COLOR|2.9|colour red
-C|COLOR|2.9|paint yourself red
-C|COLOR|2.9|dye yourself red
-C|COLOR|2.9|recolor yourself red
-C|COLOR|2.9|recolour yourself red
-C|COLOR|2.9|turn yellow
-C|COLOR|2.9|turn yellow please
-C|COLOR|2.9|turn into yellow
-C|COLOR|2.9|turn yourself yellow
-C|COLOR|2.9|turn to yellow
-C|COLOR|2.9|change to yellow
-C|COLOR|2.9|change color to yellow
-C|COLOR|2.9|change colour to yellow
-C|COLOR|2.9|change your color to yellow
-C|COLOR|2.9|change your colour to yellow
-C|COLOR|2.9|switch to yellow
-C|COLOR|2.9|switch color to yellow
-C|COLOR|2.9|be yellow
-C|COLOR|2.9|become yellow
-C|COLOR|2.9|go yellow
-C|COLOR|2.9|i like you yellow
-C|COLOR|2.9|i like you better yellow
-C|COLOR|2.9|i like you in yellow
-C|COLOR|2.9|i want you yellow
-C|COLOR|2.9|i want you to be yellow
-C|COLOR|2.9|i want you in yellow
-C|COLOR|2.9|i prefer you yellow
-C|COLOR|2.9|i love you yellow
-C|COLOR|2.9|make yourself yellow
-C|COLOR|2.9|make you yellow
-C|COLOR|2.9|make yourself turn yellow
-C|COLOR|2.9|glow yellow for me
-C|COLOR|2.9|can you be yellow
-C|COLOR|2.9|can you turn yellow
-C|COLOR|2.9|could you be yellow
-C|COLOR|2.9|could you turn yellow
-C|COLOR|2.9|how about yellow
-C|COLOR|2.9|yellow looks better
-C|COLOR|2.9|yellow suits you
-C|COLOR|2.9|you look better yellow
-C|COLOR|2.9|you would look good yellow
-C|COLOR|2.9|i like yellow
-C|COLOR|2.9|be yellow again
-C|COLOR|2.9|back to yellow
-C|COLOR|2.9|go back to yellow
-C|COLOR|2.9|turn back to yellow
-C|COLOR|2.9|color yellow
-C|COLOR|2.9|colour yellow
-C|COLOR|2.9|paint yourself yellow
-C|COLOR|2.9|dye yourself yellow
-C|COLOR|2.9|recolor yourself yellow
-C|COLOR|2.9|recolour yourself yellow
-C|COLOR|2.9|turn orange
-C|COLOR|2.9|turn orange please
-C|COLOR|2.9|turn into orange
-C|COLOR|2.9|turn yourself orange
-C|COLOR|2.9|turn to orange
-C|COLOR|2.9|change to orange
-C|COLOR|2.9|change color to orange
-C|COLOR|2.9|change colour to orange
-C|COLOR|2.9|change your color to orange
-C|COLOR|2.9|change your colour to orange
-C|COLOR|2.9|switch to orange
-C|COLOR|2.9|switch color to orange
-C|COLOR|2.9|be orange
-C|COLOR|2.9|become orange
-C|COLOR|2.9|go orange
-C|COLOR|2.9|i like you orange
-C|COLOR|2.9|i like you better orange
-C|COLOR|2.9|i like you in orange
-C|COLOR|2.9|i want you orange
-C|COLOR|2.9|i want you to be orange
-C|COLOR|2.9|i want you in orange
-C|COLOR|2.9|i prefer you orange
-C|COLOR|2.9|i love you orange
-C|COLOR|2.9|make yourself orange
-C|COLOR|2.9|make you orange
-C|COLOR|2.9|make yourself turn orange
-C|COLOR|2.9|glow orange for me
-C|COLOR|2.9|can you be orange
-C|COLOR|2.9|can you turn orange
-C|COLOR|2.9|could you be orange
-C|COLOR|2.9|could you turn orange
-C|COLOR|2.9|how about orange
-C|COLOR|2.9|orange looks better
-C|COLOR|2.9|orange suits you
-C|COLOR|2.9|you look better orange
-C|COLOR|2.9|you would look good orange
-C|COLOR|2.9|i like orange
-C|COLOR|2.9|be orange again
-C|COLOR|2.9|back to orange
-C|COLOR|2.9|go back to orange
-C|COLOR|2.9|turn back to orange
-C|COLOR|2.9|color orange
-C|COLOR|2.9|colour orange
-C|COLOR|2.9|paint yourself orange
-C|COLOR|2.9|dye yourself orange
-C|COLOR|2.9|recolor yourself orange
-C|COLOR|2.9|recolour yourself orange
-C|COLOR|2.9|turn black
-C|COLOR|2.9|turn black please
-C|COLOR|2.9|turn into black
-C|COLOR|2.9|turn yourself black
-C|COLOR|2.9|turn to black
-C|COLOR|2.9|change to black
-C|COLOR|2.9|change color to black
-C|COLOR|2.9|change colour to black
-C|COLOR|2.9|change your color to black
-C|COLOR|2.9|change your colour to black
-C|COLOR|2.9|switch to black
-C|COLOR|2.9|switch color to black
-C|COLOR|2.9|be black
-C|COLOR|2.9|become black
-C|COLOR|2.9|go black
-C|COLOR|2.9|i like you black
-C|COLOR|2.9|i like you better black
-C|COLOR|2.9|i like you in black
-C|COLOR|2.9|i want you black
-C|COLOR|2.9|i want you to be black
-C|COLOR|2.9|i want you in black
-C|COLOR|2.9|i prefer you black
-C|COLOR|2.9|i love you black
-C|COLOR|2.9|make yourself black
-C|COLOR|2.9|make you black
-C|COLOR|2.9|make yourself turn black
-C|COLOR|2.9|glow black for me
-C|COLOR|2.9|can you be black
-C|COLOR|2.9|can you turn black
-C|COLOR|2.9|could you be black
-C|COLOR|2.9|could you turn black
-C|COLOR|2.9|how about black
-C|COLOR|2.9|black looks better
-C|COLOR|2.9|black suits you
-C|COLOR|2.9|you look better black
-C|COLOR|2.9|you would look good black
-C|COLOR|2.9|i like black
-C|COLOR|2.9|be black again
-C|COLOR|2.9|back to black
-C|COLOR|2.9|go back to black
-C|COLOR|2.9|turn back to black
-C|COLOR|2.9|color black
-C|COLOR|2.9|colour black
-C|COLOR|2.9|paint yourself black
-C|COLOR|2.9|dye yourself black
-C|COLOR|2.9|recolor yourself black
-C|COLOR|2.9|recolour yourself black
-C|COLOR|2.9|turn white
-C|COLOR|2.9|turn white please
-C|COLOR|2.9|turn into white
-C|COLOR|2.9|turn yourself white
-C|COLOR|2.9|turn to white
-C|COLOR|2.9|change to white
-C|COLOR|2.9|change color to white
-C|COLOR|2.9|change colour to white
-C|COLOR|2.9|change your color to white
-C|COLOR|2.9|change your colour to white
-C|COLOR|2.9|switch to white
-C|COLOR|2.9|switch color to white
-C|COLOR|2.9|be white
-C|COLOR|2.9|become white
-C|COLOR|2.9|go white
-C|COLOR|2.9|i like you white
-C|COLOR|2.9|i like you better white
-C|COLOR|2.9|i like you in white
-C|COLOR|2.9|i want you white
-C|COLOR|2.9|i want you to be white
-C|COLOR|2.9|i want you in white
-C|COLOR|2.9|i prefer you white
-C|COLOR|2.9|i love you white
-C|COLOR|2.9|make yourself white
-C|COLOR|2.9|make you white
-C|COLOR|2.9|make yourself turn white
-C|COLOR|2.9|glow white for me
-C|COLOR|2.9|can you be white
-C|COLOR|2.9|can you turn white
-C|COLOR|2.9|could you be white
-C|COLOR|2.9|could you turn white
-C|COLOR|2.9|how about white
-C|COLOR|2.9|white looks better
-C|COLOR|2.9|white suits you
-C|COLOR|2.9|you look better white
-C|COLOR|2.9|you would look good white
-C|COLOR|2.9|i like white
-C|COLOR|2.9|be white again
-C|COLOR|2.9|back to white
-C|COLOR|2.9|go back to white
-C|COLOR|2.9|turn back to white
-C|COLOR|2.9|color white
-C|COLOR|2.9|colour white
-C|COLOR|2.9|paint yourself white
-C|COLOR|2.9|dye yourself white
-C|COLOR|2.9|recolor yourself white
-C|COLOR|2.9|recolour yourself white
-C|COLOR|2.9|turn purple
-C|COLOR|2.9|turn purple please
-C|COLOR|2.9|turn into purple
-C|COLOR|2.9|turn yourself purple
-C|COLOR|2.9|turn to purple
-C|COLOR|2.9|change to purple
-C|COLOR|2.9|change color to purple
-C|COLOR|2.9|change colour to purple
-C|COLOR|2.9|change your color to purple
-C|COLOR|2.9|change your colour to purple
-C|COLOR|2.9|switch to purple
-C|COLOR|2.9|switch color to purple
-C|COLOR|2.9|be purple
-C|COLOR|2.9|become purple
-C|COLOR|2.9|go purple
-C|COLOR|2.9|i like you purple
-C|COLOR|2.9|i like you better purple
-C|COLOR|2.9|i like you in purple
-C|COLOR|2.9|i want you purple
-C|COLOR|2.9|i want you to be purple
-C|COLOR|2.9|i want you in purple
-C|COLOR|2.9|i prefer you purple
-C|COLOR|2.9|i love you purple
-C|COLOR|2.9|make yourself purple
-C|COLOR|2.9|make you purple
-C|COLOR|2.9|make yourself turn purple
-C|COLOR|2.9|glow purple for me
-C|COLOR|2.9|can you be purple
-C|COLOR|2.9|can you turn purple
-C|COLOR|2.9|could you be purple
-C|COLOR|2.9|could you turn purple
-C|COLOR|2.9|how about purple
-C|COLOR|2.9|purple looks better
-C|COLOR|2.9|purple suits you
-C|COLOR|2.9|you look better purple
-C|COLOR|2.9|you would look good purple
-C|COLOR|2.9|i like purple
-C|COLOR|2.9|be purple again
-C|COLOR|2.9|back to purple
-C|COLOR|2.9|go back to purple
-C|COLOR|2.9|turn back to purple
-C|COLOR|2.9|color purple
-C|COLOR|2.9|colour purple
-C|COLOR|2.9|paint yourself purple
-C|COLOR|2.9|dye yourself purple
-C|COLOR|2.9|recolor yourself purple
-C|COLOR|2.9|recolour yourself purple
-C|COLOR|2.9|turn violet
-C|COLOR|2.9|turn violet please
-C|COLOR|2.9|turn into violet
-C|COLOR|2.9|turn yourself violet
-C|COLOR|2.9|turn to violet
-C|COLOR|2.9|change to violet
-C|COLOR|2.9|change color to violet
-C|COLOR|2.9|change colour to violet
-C|COLOR|2.9|change your color to violet
-C|COLOR|2.9|change your colour to violet
-C|COLOR|2.9|switch to violet
-C|COLOR|2.9|switch color to violet
-C|COLOR|2.9|be violet
-C|COLOR|2.9|become violet
-C|COLOR|2.9|go violet
-C|COLOR|2.9|i like you violet
-C|COLOR|2.9|i like you better violet
-C|COLOR|2.9|i like you in violet
-C|COLOR|2.9|i want you violet
-C|COLOR|2.9|i want you to be violet
-C|COLOR|2.9|i want you in violet
-C|COLOR|2.9|i prefer you violet
-C|COLOR|2.9|i love you violet
-C|COLOR|2.9|make yourself violet
-C|COLOR|2.9|make you violet
-C|COLOR|2.9|make yourself turn violet
-C|COLOR|2.9|glow violet for me
-C|COLOR|2.9|can you be violet
-C|COLOR|2.9|can you turn violet
-C|COLOR|2.9|could you be violet
-C|COLOR|2.9|could you turn violet
-C|COLOR|2.9|how about violet
-C|COLOR|2.9|violet looks better
-C|COLOR|2.9|violet suits you
-C|COLOR|2.9|you look better violet
-C|COLOR|2.9|you would look good violet
-C|COLOR|2.9|i like violet
-C|COLOR|2.9|be violet again
-C|COLOR|2.9|back to violet
-C|COLOR|2.9|go back to violet
-C|COLOR|2.9|turn back to violet
-C|COLOR|2.9|color violet
-C|COLOR|2.9|colour violet
-C|COLOR|2.9|paint yourself violet
-C|COLOR|2.9|dye yourself violet
-C|COLOR|2.9|recolor yourself violet
-C|COLOR|2.9|recolour yourself violet
-C|COLOR|2.9|turn pink
-C|COLOR|2.9|be pink
-C|COLOR|2.9|go pink
-C|COLOR|2.9|change to pink
-C|COLOR|2.9|change color to pink
-C|COLOR|2.9|i like you pink
-C|COLOR|2.9|can you be pink
-C|COLOR|2.9|make yourself pink
-C|COLOR|2.9|turn cyan
-C|COLOR|2.9|be cyan
-C|COLOR|2.9|go cyan
-C|COLOR|2.9|change to cyan
-C|COLOR|2.9|change color to cyan
-C|COLOR|2.9|i like you cyan
-C|COLOR|2.9|can you be cyan
-C|COLOR|2.9|make yourself cyan
-C|COLOR|2.9|turn brown
-C|COLOR|2.9|be brown
-C|COLOR|2.9|go brown
-C|COLOR|2.9|change to brown
-C|COLOR|2.9|change color to brown
-C|COLOR|2.9|i like you brown
-C|COLOR|2.9|can you be brown
-C|COLOR|2.9|make yourself brown
-C|COLOR|2.9|turn gray
-C|COLOR|2.9|be gray
-C|COLOR|2.9|go gray
-C|COLOR|2.9|change to gray
-C|COLOR|2.9|change color to gray
-C|COLOR|2.9|i like you gray
-C|COLOR|2.9|can you be gray
-C|COLOR|2.9|make yourself gray
-C|COLOR|2.9|turn grey
-C|COLOR|2.9|be grey
-C|COLOR|2.9|go grey
-C|COLOR|2.9|change to grey
-C|COLOR|2.9|change color to grey
-C|COLOR|2.9|i like you grey
-C|COLOR|2.9|can you be grey
-C|COLOR|2.9|make yourself grey
-C|COLOR|2.9|turn teal
-C|COLOR|2.9|be teal
-C|COLOR|2.9|go teal
-C|COLOR|2.9|change to teal
-C|COLOR|2.9|change color to teal
-C|COLOR|2.9|i like you teal
-C|COLOR|2.9|can you be teal
-C|COLOR|2.9|make yourself teal
-C|COLOR|2.9|turn gold
-C|COLOR|2.9|be gold
-C|COLOR|2.9|go gold
-C|COLOR|2.9|change to gold
-C|COLOR|2.9|change color to gold
-C|COLOR|2.9|i like you gold
-C|COLOR|2.9|can you be gold
-C|COLOR|2.9|make yourself gold
-C|COLOR|2.9|turn silver
-C|COLOR|2.9|be silver
-C|COLOR|2.9|go silver
-C|COLOR|2.9|change to silver
-C|COLOR|2.9|change color to silver
-C|COLOR|2.9|i like you silver
-C|COLOR|2.9|can you be silver
-C|COLOR|2.9|make yourself silver
-C|COLOR|2.9|turn magenta
-C|COLOR|2.9|be magenta
-C|COLOR|2.9|go magenta
-C|COLOR|2.9|change to magenta
-C|COLOR|2.9|change color to magenta
-C|COLOR|2.9|i like you magenta
-C|COLOR|2.9|can you be magenta
-C|COLOR|2.9|make yourself magenta
-C|COLOR|2.9|turn lime
-C|COLOR|2.9|be lime
-C|COLOR|2.9|go lime
-C|COLOR|2.9|change to lime
-C|COLOR|2.9|change color to lime
-C|COLOR|2.9|i like you lime
-C|COLOR|2.9|can you be lime
-C|COLOR|2.9|make yourself lime
-C|COLOR|2.9|turn rainbow
-C|COLOR|2.9|be rainbow
-C|COLOR|2.9|go rainbow
-C|COLOR|2.9|change to rainbow
-C|COLOR|2.9|change color to rainbow
-C|COLOR|2.9|i like you rainbow
-C|COLOR|2.9|can you be rainbow
-C|COLOR|2.9|make yourself rainbow
-C|COLOR|2.9|turn turquoise
-C|COLOR|2.9|be turquoise
-C|COLOR|2.9|go turquoise
-C|COLOR|2.9|change to turquoise
-C|COLOR|2.9|change color to turquoise
-C|COLOR|2.9|i like you turquoise
-C|COLOR|2.9|can you be turquoise
-C|COLOR|2.9|make yourself turquoise
-C|COLOR|2.9|turn maroon
-C|COLOR|2.9|be maroon
-C|COLOR|2.9|go maroon
-C|COLOR|2.9|change to maroon
-C|COLOR|2.9|change color to maroon
-C|COLOR|2.9|i like you maroon
-C|COLOR|2.9|can you be maroon
-C|COLOR|2.9|make yourself maroon
-C|COLOR|2.9|turn crimson
-C|COLOR|2.9|be crimson
-C|COLOR|2.9|go crimson
-C|COLOR|2.9|change to crimson
-C|COLOR|2.9|change color to crimson
-C|COLOR|2.9|i like you crimson
-C|COLOR|2.9|can you be crimson
-C|COLOR|2.9|make yourself crimson
-C|COLOR|2.9|turn indigo
-C|COLOR|2.9|be indigo
-C|COLOR|2.9|go indigo
-C|COLOR|2.9|change to indigo
-C|COLOR|2.9|change color to indigo
-C|COLOR|2.9|i like you indigo
-C|COLOR|2.9|can you be indigo
-C|COLOR|2.9|make yourself indigo
-C|COLOR|2.9|turn lavender
-C|COLOR|2.9|be lavender
-C|COLOR|2.9|go lavender
-C|COLOR|2.9|change to lavender
-C|COLOR|2.9|change color to lavender
-C|COLOR|2.9|i like you lavender
-C|COLOR|2.9|can you be lavender
-C|COLOR|2.9|make yourself lavender
+# {color} is every colour word the Wisp knows (WispColor.WORDS), the ones it cannot be included: it says which it can
+C|COLOR|2.9|turn {color}
+C|COLOR|2.9|turn {color} please
+C|COLOR|2.9|turn into {color}
+C|COLOR|2.9|turn yourself {color}
+C|COLOR|2.9|turn to {color}
+C|COLOR|2.9|change to {color}
+C|COLOR|2.9|change color to {color}
+C|COLOR|2.9|change colour to {color}
+C|COLOR|2.9|change your color to {color}
+C|COLOR|2.9|change your colour to {color}
+C|COLOR|2.9|switch to {color}
+C|COLOR|2.9|switch color to {color}
+C|COLOR|2.9|be {color}
+C|COLOR|2.9|become {color}
+C|COLOR|2.9|go {color}
+C|COLOR|2.9|i like you {color}
+C|COLOR|2.9|i like you better {color}
+C|COLOR|2.9|i like you in {color}
+C|COLOR|2.9|i want you {color}
+C|COLOR|2.9|i want you to be {color}
+C|COLOR|2.9|i want you in {color}
+C|COLOR|2.9|i prefer you {color}
+C|COLOR|2.9|i love you {color}
+C|COLOR|2.9|make yourself {color}
+C|COLOR|2.9|make you {color}
+C|COLOR|2.9|make yourself turn {color}
+C|COLOR|2.9|glow {color} for me
+C|COLOR|2.9|can you be {color}
+C|COLOR|2.9|can you turn {color}
+C|COLOR|2.9|could you be {color}
+C|COLOR|2.9|could you turn {color}
+C|COLOR|2.9|how about {color}
+C|COLOR|2.9|{color} looks better
+C|COLOR|2.9|{color} suits you
+C|COLOR|2.9|you look better {color}
+C|COLOR|2.9|you would look good {color}
+C|COLOR|2.9|i like {color}
+C|COLOR|2.9|be {color} again
+C|COLOR|2.9|back to {color}
+C|COLOR|2.9|go back to {color}
+C|COLOR|2.9|turn back to {color}
+C|COLOR|2.9|color {color}
+C|COLOR|2.9|colour {color}
+C|COLOR|2.9|paint yourself {color}
+C|COLOR|2.9|dye yourself {color}
+C|COLOR|2.9|recolor yourself {color}
+C|COLOR|2.9|recolour yourself {color}
 C|COLOR|2.9|what colors can you be
 C|COLOR|2.9|what colours can you be
 C|COLOR|2.9|what colors do you have
@@ -9921,7 +9453,7 @@ C|COLOR|2.9|choose a color
 C|COLOR|2.9|choose a colour
 C|COLOR|2.9|what colors are there
 C|COLOR|2.9|what colours are there
-C|COLOR|2.9|are you only blue
+C|COLOR|2.9|are you only {color}
 C|COLOR|2.9|do you have other colors
 C|COLOR|2.9|do you have other colours
 C|COLOR|2.9|can you be another color

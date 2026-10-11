@@ -53,7 +53,7 @@ public final class WispTalk {
                 {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"ya", "ya"}, {"yh", "yeah"}, {"ye", "yeah"},
                 {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
                 {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
-                {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"},
+                {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"}, {"quit", "stop"},
                 {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"},
                 {"wyd", "what are you doing"}, {"whatcha", "what are you"}, {"watcha", "what are you"}, {"whatchu", "what are you"}, {"whatsup", "whats up"}, {"whatup", "whats up"}, {"hbu", "how about you"}, {"wbu", "how about you"}, {"hru", "how are you"}, {"howru", "how are you"}, {"wru", "where are you"}};
         for (String[] p : pairs) SLANG.put(p[0], p[1]);
@@ -232,7 +232,7 @@ public final class WispTalk {
                 "tell me a secret", "got any secrets", "know any secrets", "what do you want", "what do you like", "whats your deal", "whats your story", "what is your story", "tell me about yourself", "about yourself", "do you know me", "am i your friend", "are we friends");
         cue(Intent.MORE, 1.8, "more", "again", "what else", "go on", "continue", "elaborate", "tell me more", "explain", "what about it");
         cue(Intent.COME, 2, "come back", "come here", "come", "come out", "where are you", "where did you go", "appear", "show up", "return", "wake up", "get over here", "get back here", "i need you", "i missed you", "need you", "back", "over here", "hello again", "are you there");
-        cue(Intent.FETCH, 2.6, "fetch", "grab", "get that", "bring me", "bring", "pick up", "go get", "retrieve", "collect", "get my", "bring it", "get it", "go fetch", "pick up", "help me pick up", "help me collect", "help me gather", "gather", "for a while", "keep picking up", "keep collecting", "get me", "grab my", "get my", "bring my", "i need my", "grab em", "grab them", "grab these", "grab those", "get em", "get them", "get these", "get those", "pick em up", "pick them up", "pick these up", "pick those up", "pick that up",
+        cue(Intent.FETCH, 2.6, "fetch", "grab", "get that", "bring me", "bring", "pick up", "go get", "retrieve", "collect", "get my", "bring it", "get it", "go fetch", "pick up", "help me pick up", "help me collect", "help me gather", "gather", "keep picking up", "keep collecting", "get me", "grab my", "get my", "bring my", "i need my", "grab em", "grab them", "grab these", "grab those", "get em", "get them", "get these", "get those", "pick em up", "pick them up", "pick these up", "pick those up", "pick that up",
                 "pick it up", "scoop", "scoop up", "sweep up", "snag", "snatch", "fetch me", "gimme", "hand me", "can i get", "can i have",
                 "grab me", "pass me", "toss me", "yoink", "get the loot", "collect the loot", "collect drops", "grab the loot", "grab drops", "get drops", "pick up drops", "pick up the drops", "pick up loot", "pick up the loot", "round up");
         cue(Intent.FETCH, 2.1, "get", "give me", "i need", "grab me some", "get me some");
@@ -318,9 +318,29 @@ public final class WispTalk {
         return out;
     }
 
+    /**
+     * Words the Wisp knows to be real (every word of its phrasebook and of its Q&A): one of these is what the player meant, never a slip of another
+     * ("doing" is not "dying", "being" is not "bring", "quit" is not "quiet").
+     */
+    private static java.util.Set<String> words;
+
+    static java.util.Set<String> realWords() {
+        if (words != null) return words;
+        java.util.Set<String> w = new java.util.HashSet<>();
+        for (Cue c : CUES) w.addAll(java.util.Arrays.asList(c.words));
+        for (String v : SLANG.values()) w.addAll(java.util.Arrays.asList(v.split(" ")));
+        for (String f : WispQA.FILES)
+            try (var in = WispTalk.class.getResourceAsStream("/assets/groidcinematics/qa/" + f)) {
+                if (in != null) for (String x : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).toLowerCase(Locale.ROOT).replace("'", "").split("[^a-z]+")) if (x.length() >= 4) w.add(x);
+            } catch (java.io.IOException ignored) {
+            }
+        return words = w;
+    }
+
     /** Is {@code said} the cue word {@code cue}, allowing a slip in the longer ones? */
     static boolean same(String said, String cue) {
         if (said.equals(cue)) return true;
+        if (realWords().contains(said)) return false;
         if (cue.length() < 5 || said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
         return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
     }
@@ -642,6 +662,17 @@ public final class WispTalk {
         return bad;
     }
 
+    /** The cues a sentence sets off, strongest first: for working out why it was read the way it was ({@code --why}). */
+    static List<String> why(String text) {
+        List<String> m = match(tokens(text)), out = new ArrayList<>();
+        List<Cue> hit = new ArrayList<>();
+        for (Cue c : CUES) if (find(m, c.words) >= 0) hit.add(c);
+        hit.sort((a, b) -> Double.compare(b.weight, a.weight));
+        for (Cue c : hit) out.add(c.intent + " " + c.weight + " '" + c.text + "'");
+        for (Rx r : REGEXES) if (r.pattern.matcher(String.join(" ", m)).find()) out.add(r.intent + " " + r.weight + " /" + r.pattern.pattern() + "/");
+        return out;
+    }
+
     /** A manual check: {@code java WispTalk "where is the nearest village"}; {@code --check} tests every phrase it knows ({@code --clashes}: the ones left out); {@code --count} counts them. */
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("--count")) {
@@ -694,6 +725,10 @@ public final class WispTalk {
             List<String> bad = check();
             bad.forEach(System.out::println);
             System.out.println(bad.size() + " of " + (CUES.size() + GIFTS.size()) + " phrases do not parse to their own intent; " + CLASHES.size() + " more were left out as already meaning something else (see --clashes)");
+            return;
+        }
+        if (args.length >= 2 && args[0].equals("--why")) {
+            for (int i = 1; i < args.length; i++) System.out.println(args[i] + "  ->  " + parse(args[i]) + "\n    " + String.join("\n    ", why(args[i])));
             return;
         }
         for (String a : args) System.out.println(a + "  ->  " + parse(a));

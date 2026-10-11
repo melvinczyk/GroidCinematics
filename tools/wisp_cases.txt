@@ -146,7 +146,7 @@ STOP	wisp stop
 STOP	stop wisp
 STOP	bruh get out of me
 STOP	stop glowing
-NO	cancel that
+STOP	cancel that
 PAUSE/pickup	stop picking up drops for me
 PAUSE/pickup	bro dont pick up my stuff
 PAUSE/aid	dont heal me wisp
