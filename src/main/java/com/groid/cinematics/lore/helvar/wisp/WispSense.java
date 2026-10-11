@@ -52,6 +52,9 @@ public final class WispSense {
     private static Map<String, Intent> examples;
     /** A written Q&A question (as normalised) -> the pool it belongs to. */
     private static final Map<String, String> POOLS = new java.util.HashMap<>();
+    /** A known phrase (as normalised) -> the slot it means (a gift, chat or tally, or the one written beside it in {@link #EXAMPLES}). */
+    private static final Map<String, String> SLOTS = new java.util.HashMap<>();
+    static final String EXAMPLES = "/assets/groidcinematics/wisp_brain_examples.txt";
     /** How near a written question a sentence must be for its pool to answer it. */
     static final double QA = 0.86;
     private static final Map<String, Guess> RECENT = Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
@@ -85,6 +88,26 @@ public final class WispSense {
             if (norm.isEmpty() || out.containsKey(norm)) continue;
             Intent own = WispTalk.parse(norm).intent();
             out.put(norm, own == Intent.UNKNOWN ? e.getKey() : own);
+        }
+        // the gift, chat and tally tables ("gills", "do you dream", "how long have i played"), which are not cues; not the place and lore tables, bare names that
+        // would pull any sentence naming them
+        for (var t : List.of(Map.entry(Intent.GIFT, WispTalk.GIFTS), Map.entry(Intent.CHAT, WispTalk.CHATS), Map.entry(Intent.TALLY, WispTalk.TALLIES)))
+            for (var e : t.getValue().entrySet()) {
+                String norm = normal(e.getKey());
+                if (!norm.isEmpty() && out.putIfAbsent(norm, t.getKey()) == null) SLOTS.put(norm, e.getValue());
+            }
+        // whole sentences written for it (wisp_brain_examples.txt): how players word what the phrasebook holds as short cues, and the tables' intents
+        try (var in = WispSense.class.getResourceAsStream(EXAMPLES)) {
+            if (in != null) for (String line : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\n")) {
+                String[] f = line.trim().split("\\|", 3);
+                if (line.startsWith("#") || f.length < 3) continue;
+                try {
+                    String norm = normal(f[2]);
+                    if (!norm.isEmpty() && out.putIfAbsent(norm, Intent.valueOf(f[0])) == null && !f[1].isEmpty()) SLOTS.put(norm, f[1]);
+                } catch (IllegalArgumentException ignored) {                // an intent that no longer exists
+                }
+            }
+        } catch (java.io.IOException ignored) {
         }
         // the Q&A's questions, as UNKNOWN: a sentence nearest one of them is a question for WispQA to answer (from that question's own pool)
         WispQA.questions();
@@ -181,13 +204,21 @@ public final class WispSense {
     }
 
     /** Could this message need a guess: the phrasebook cannot read it, or reads it only weakly? */
-    static boolean unsure(Parse p) {
-        return p.intent() == Intent.UNKNOWN || p.score() < FIRM;
+    static boolean unsure(String text, Parse p) {
+        return p.intent() == Intent.UNKNOWN || p.score() < FIRM || WispTalk.loose(text, p.intent());
+    }
+
+    /** How alike a sentence must be to a known phrase for the brain to overrule a reading that rests on a loose cue ({@link WispTalk#loose}). */
+    static final double SURE = 0.93;
+
+    /** Is the brain's doubt about this reading strong enough to stand in for it (acted on or asked about, as for an unread sentence)? */
+    static boolean overrules(String text, Parse p, Guess doubt) {
+        return doubt != null && (p.score() < BARELY || doubt.score() >= SURE && WispTalk.loose(text, p.intent()));
     }
 
     /** Runs {@code then} once the model's guess for {@code text} is ready (straight away if there is no model, or the phrasebook is sure of it). */
     public static void prepare(String text, Runnable then) {
-        if (!ready() || !unsure(WispTalk.parse(text)) || RECENT.containsKey(text)) {
+        if (!ready() || !unsure(text, WispTalk.parse(text)) || RECENT.containsKey(text)) {
             then.run();
             return;
         }
@@ -252,6 +283,20 @@ public final class WispSense {
         return POOLS.get(g.like());
     }
 
+    /**
+     * The slot of a brain reading: the one its own words name ({@link WispTalk#slotFor}), else the one of the known phrase it was found nearest ({@code like}, or
+     * the brain's guess for {@code text} when null): "i keep running out of air" names no gift, but is nearest "im running out of air", which is breathing.
+     */
+    static String slot(Intent i, String text, String like) {
+        String s = WispTalk.slotFor(i, text);
+        if (!s.isEmpty()) return s;
+        if (like == null) {
+            Guess g = RECENT.get(text);
+            like = g != null && g.model() && g.intent() == i ? g.like() : null;
+        }
+        return like == null ? "" : SLOTS.getOrDefault(like, "");
+    }
+
     /** Intents it never acts on from a guess alone, only asks about: they send it away, change settings or move the player's things. */
     static boolean drastic(Intent i) {
         return switch (i) {
@@ -281,9 +326,11 @@ public final class WispSense {
 
     /** A weak reading of something that acts, which the model reads, surely, as something else (and not as a near relation of it): worth asking about first. */
     static Guess doubt(String text, Parse p) {
-        if (p.intent() == Intent.UNKNOWN || p.score() >= FIRM) return null;
+        if (p.intent() == Intent.UNKNOWN) return null;
         Guess g = RECENT.get(text);                                         // the model only: naive Bayes is not sure enough of anything to overrule a cue
         if (g == null || g.intent() == p.intent() || WispTalk.kin(g.intent(), p.intent())) return null;
+        if (g.intent() != Intent.UNKNOWN && g.score() >= SURE && WispTalk.loose(text, p.intent())) return g;     // a short cue in a longer sentence, against a sure brain
+        if (p.score() >= FIRM) return null;
         if (p.score() < BARELY) return g.score() >= ACT ? g : null;
         return acts(p.intent()) && p.score() < DOUBT && g.score() >= DOUBT_SIM ? g : null;
     }
@@ -315,7 +362,7 @@ public final class WispSense {
                 String did;
                 boolean ask = false;
                 Guess d = doubt(c[1], p);
-                if (p.intent() == Intent.UNKNOWN || d != null && p.score() < BARELY) {
+                if (p.intent() == Intent.UNKNOWN || overrules(c[1], p, d)) {
                     Verdict v = unknown(c[1]);
                     did = v == null ? p.intent().name() : v.guess().intent().name();
                     ask = v != null && !v.act();
