@@ -318,6 +318,11 @@ public final class Wisps {
             else if (e instanceof net.minecraft.world.entity.monster.Enemy) hostile++;
             else if (e instanceof net.minecraft.world.entity.animal.Animal) animals++;
         }
+        if (friend != null && p instanceof ServerPlayer sp && r.nextBoolean()) {
+            ServerPlayer fp = l.getServer().getPlayerList().getPlayerByName(friend);
+            String heard = fp == null ? null : WispHeart.aboutNear(sp, fp);                                       // what their wisp has said of them
+            if (heard != null) o.add(heard);
+        }
         if (friend != null) o.add(pick(r, "Oh, " + friend + "'s here. Say hi. I'll glow politely.", friend + " is close. Two of you, one of me. I like these odds.", "Is " + friend + " following us, or are we following " + friend + "?",
                 "Hi, " + friend + ". I'm the good-looking light."));
         if (otherWisp) o.add(pick(r, "Another wisp! We don't get out much.", "That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.", "Wisps in pairs. Helvar's ledger hates this one trick.",
@@ -1083,6 +1088,7 @@ public final class Wisps {
             if (WispTalk.parse(msg).intent() == WispTalk.Intent.STOP) p.getServer().execute(() -> WispMind.hear(p, msg, false));
             return;
         }
+        if (!named && !w.listening() && !convo && System.getProperty("groidcine.autoshot") != null) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] overheard '{}'", msg);
         if (!named && !w.listening() && !convo) {                           // not to it, but it is out and has ears
             p.getServer().execute(() -> WispMind.overhear(p, msg));
             return;

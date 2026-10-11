@@ -37,6 +37,17 @@ Measured at 0.43.0 (held-out set of 103 wordings, not in the phrasebook):
 
 The 169 regression sentences are unchanged: all right, no extra questions.
 
+Measured at 0.47.0 (bge-small kept: bge-base was 89 vs 88 alone at 3x the size, gte-small 78). Held-out set 2 (`tools/wisp_heldout2.txt`, 122 wordings as players type them; it informed the 0.47.0 phrases, so it flatters):
+
+| Version | Set | Right | Wrong | Asked | Unknown |
+|---|---|---|---|---|---|
+| 0.46.0 | heldout | 102 | 6 | 7 | 2 |
+| 0.47.0 | heldout | 105 | 4 | 6 | 2 |
+| 0.46.0 | heldout2 | 106 | 7 | 6 | 3 |
+| 0.47.0 | heldout2 | 113 | 5 | 4 | 0 |
+
+A feeling read only weakly as a request ("I had a rough day" as the time) now gives way to the feeling.
+
 Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).
 
 ## Setting the brain up on a dedicated server

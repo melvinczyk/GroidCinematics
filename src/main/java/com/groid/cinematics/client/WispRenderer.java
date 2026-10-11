@@ -44,7 +44,13 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(GroidCinematics.id("wisp"), "main");
     private static final ResourceLocation TEX = GroidCinematics.id("textures/entity/wisp.png"), GLOW = GroidCinematics.id("textures/entity/wisp_glow.png");
 
-    private static final java.util.Map<WispColor, ResourceLocation> TEXTURES = new java.util.EnumMap<>(WispColor.class);
+    private static final java.util.Map<String, ResourceLocation> TEXTURES = new java.util.HashMap<>();
+    private static final ResourceLocation GLOW_HAPPY = GroidCinematics.id("textures/entity/wisp_glow_happy.png"), GLOW_SAD = GroidCinematics.id("textures/entity/wisp_glow_sad.png");
+
+    /** Its face for how it feels about its player (tools/gen_wisp_faces.py draws them): "_happy", "_sad" or "". */
+    private static String mood(Wisp w) {
+        return w.face() > 0 ? "_happy" : w.face() < 0 ? "_sad" : "";
+    }
 
     public WispRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new Model(ctx.bakeLayer(LAYER)), 0F);
@@ -54,7 +60,10 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     @Override
     public ResourceLocation getTextureLocation(Wisp w) {
         WispColor c = w.color();
-        return c == WispColor.BLUE ? TEX : TEXTURES.computeIfAbsent(c, k -> GroidCinematics.id("textures/entity/wisp" + k.suffix + ".png"));
+        String m = mood(w);
+        if (c == WispColor.BLUE && m.isEmpty()) return TEX;
+        String key = (c == WispColor.BLUE ? "" : c.suffix) + m;
+        return TEXTURES.computeIfAbsent(key, k -> GroidCinematics.id("textures/entity/wisp" + k + ".png"));
     }
 
     @Override
@@ -88,15 +97,15 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         ps.popPose();
     }
 
-    /** What it is carrying (fetching, putting away), floating over it and turning, so you can see which thing it is taking. */
+    /** What it is carrying (fetching, putting away, a gift), big over its head and turning, so anyone can see which thing it is taking. */
     private static void carried(Wisp w, PoseStack ps, MultiBufferSource buffers, float partial) {
         var st = w.carried();
         if (st.isEmpty() || w.isInvisible()) return;
         float t = w.tickCount + partial;
         ps.pushPose();
-        ps.translate(0.0, 0.62 + 0.05 * Math.sin(t * 0.15), 0.0);
-        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(t * 4F));
-        ps.scale(0.42F, 0.42F, 0.42F);
+        ps.translate(0.0, 1.05 + 0.05 * Math.sin(t * 0.15), 0.0);                     // on top of its head, big: everyone can see what it took
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(t * 3F));
+        ps.scale(0.9F, 0.9F, 0.9F);
         Minecraft.getInstance().getItemRenderer().renderStatic(st, net.minecraft.world.item.ItemDisplayContext.GROUND, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ps, buffers, w.level(), w.getId());
         ps.popPose();
     }
@@ -243,6 +252,9 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             String said = w.said();
             boolean talking = !said.isEmpty() && w.bubbleAge(0F) < 6 + said.length() * 0.8F;
             mouth.visible = !talking || (Math.sin(age * 1.9F) > -0.2 && Math.sin(age * 0.6F) > -0.6);
+            boolean small = w.face() < 0;                                                    // cold with them: a small, tight mouth (one pixel tall, at the top)
+            mouth.yScale = small ? 0.34F : 1F;
+            mouth.y = small ? 0.99F : 0F;
         }
 
         /** Its body language on top of the idle (see {@link Wisp#emote}): a slow spin when bored, a nod, a head-shake, a hop, a wiggle, looking about, drooping sleepily. */
@@ -317,7 +329,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         @Override
         public void render(PoseStack ps, MultiBufferSource buffers, int light, Wisp w, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
             float pulse = 0.8F + 0.2F * (float) Math.sin(age * 0.2F);
-            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
+            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(w.face() > 0 ? GLOW_HAPPY : w.face() < 0 ? GLOW_SAD : GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
         }
     }
 

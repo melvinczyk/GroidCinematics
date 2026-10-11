@@ -51,6 +51,8 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** How it feels about its player, as its face shows it: 1 fond (happy eyes, a lively entrance), -1 cold (narrowed eyes, a small mouth, a slow one), 0 neither. */
+    private static final EntityDataAccessor<Integer> FACE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     /** Where its player wants it ({@link WispSpot}), so every client draws it there. */
     private static final EntityDataAccessor<Float> SPOT_S = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT), SPOT_A = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT),
             SPOT_H = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT);
@@ -137,6 +139,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(EMOTE, 0);
         entityData.define(ALARM, false);
         entityData.define(CARRY, ItemStack.EMPTY);
+        entityData.define(FACE, 0);
         entityData.define(COLOR, 0);
         entityData.define(ORBIT, java.util.Optional.empty());
     }
@@ -187,6 +190,7 @@ public final class Wisp extends PathfinderMob {
 
     public void setOwner(Player p, int stayTicks) {
         owner = p.getUUID();
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) entityData.set(FACE, faceFor(sp));
         setSpot(WispSpot.of(p));
         lifeUntil = stayTicks + RISE;
         nextChat = RISE + 20 * 150;
@@ -432,10 +436,27 @@ public final class Wisp extends PathfinderMob {
         return bubble + partial;
     }
 
-    /** 0..~1.15: how big it is drawn now: nothing until it pops, then up with a little overshoot; and back to nothing as it leaves. */
+    /** Its face: 1 fond, -1 cold, 0 neither (see {@link #FACE}). */
+    public int face() {
+        return entityData.get(FACE);
+    }
+
+    private static int faceFor(net.minecraft.server.level.ServerPlayer p) {
+        return switch (WispHeart.band(p, p.level().getGameTime())) {
+            case VPOS, POS -> 1;
+            case NEG, VNEG -> -1;
+            default -> 0;
+        };
+    }
+
+    /**
+     * 0..~1.3: how big it is drawn now: nothing until it pops, then up with a little overshoot; and back to nothing as it leaves. Fond, it bursts out with a big
+     * bounce; cold, it swells slowly, with none.
+     */
     public float size(float partial) {
-        float t = Math.max(0F, Math.min(1F, (tickCount + partial - pop()) / 8F));
-        float up = t < 1F ? 1F + 2.7F * (float) Math.pow(t - 1F, 3) + 1.7F * (float) Math.pow(t - 1F, 2) : 1F;
+        int f = face();
+        float t = Math.max(0F, Math.min(1F, (tickCount + partial - pop()) / (f < 0 ? 22F : f > 0 ? 7F : 8F)));
+        float up = f < 0 ? t * t * (3 - 2 * t) : t < 1F ? 1F + (f > 0 ? 4.2F : 2.7F) * (float) Math.pow(t - 1F, 3) + (f > 0 ? 3.0F : 1.7F) * (float) Math.pow(t - 1F, 2) : 1F;
         if (tickCount + partial < pop()) up = 0F;
         float away = leaving() ? Math.max(0F, (entityData.get(LEAVING) - partial) / LEAVE) : 1F;
         return Math.max(0F, up * away * (fadeO + (fade - fadeO) * partial));
@@ -512,6 +533,7 @@ public final class Wisp extends PathfinderMob {
             return;
         }
         if (p == null) return;
+        if (tickCount % 40 == 0 && p instanceof net.minecraft.server.level.ServerPlayer sp) entityData.set(FACE, faceFor(sp));
         if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);
         else if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
         talk(p);
@@ -874,6 +896,10 @@ public final class Wisp extends PathfinderMob {
         }
         setDeltaMovement(pos.subtract(position()));
         setPos(pos);
+        float face = (float) (Math.toDegrees(Math.atan2(p.getZ() - getZ(), p.getX() - getX())) - 90.0);      // it performs for them: it keeps its face on them
+        setYRot(face);
+        yRotO = face;
+        yBodyRot = yBodyRotO = yHeadRot = yHeadRotO = face;
         if (t >= dur) {
             task = Task.NONE;
             tell(TRICK_DONE[random.nextInt(TRICK_DONE.length)], true);
@@ -1041,6 +1067,7 @@ public final class Wisp extends PathfinderMob {
 
     /** What it is carrying is shown beside it (one item of the first stack): the icon follows the haul. */
     private void syncCarry() {
+        if (tickCount < showUntil && haul.isEmpty()) return;                    // holding up a gift a moment longer
         ItemStack show = ItemStack.EMPTY;
         for (ItemStack st : haul) if (!st.isEmpty()) {
             show = st;
@@ -1051,6 +1078,17 @@ public final class Wisp extends PathfinderMob {
         ItemStack c = show.copy();
         c.setCount(1);
         entityData.set(CARRY, c);
+    }
+
+    private int showUntil;
+
+    /** Holds this up over its head for a moment, so everyone sees what it was given or took (a gift, a junk item). */
+    public void show(ItemStack st, int ticks) {
+        if (st.isEmpty()) return;
+        ItemStack c = st.copy();
+        c.setCount(1);
+        entityData.set(CARRY, c);
+        showUntil = tickCount + ticks;
     }
 
     /** The item it is carrying, for its icon (empty if none). */
@@ -1334,8 +1372,19 @@ public final class Wisp extends PathfinderMob {
             if (tickCount == 1) level().playSound(null, getX(), getY(), getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.NEUTRAL, 0.8F, 1.3F);
             if (tickCount == 9) level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 0.6F, 1.1F);
             if (tickCount == pop()) {
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.5F);
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 2.0F);
+                int f = face();
+                if (f < 0) {                                                                       // cold: it arrives because it has to, with a sigh of a sound and a droop
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.5F, 0.7F);
+                    emote(DROOP);
+                } else {
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.5F);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 2.0F);
+                    if (f > 0) {                                                                   // fond: a happy little fanfare and a twirl
+                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.7F, 1.6F);
+                        level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.6F, 2.0F);
+                        emote(random.nextBoolean() ? TWIRL : BOUNCE);
+                    }
+                }
             }
             faceOwner(p);
             return;
@@ -1473,7 +1522,13 @@ public final class Wisp extends PathfinderMob {
                 level().addParticle(flame(), x + Math.cos(a) * r, h, z + Math.sin(a) * r, 0, 0.01, 0);
             }
         } else if (tickCount == pop()) {
-            for (int i = 0; i < 8; i++) {
+            int f = face();
+            if (f > 0)                                                                             // fond: a burst of sparkles and hearts
+                for (int i = 0; i < 10; i++) {
+                    double a = i / 10.0 * Math.PI * 2, sp = 0.12 + rnd.nextDouble() * 0.06;
+                    level().addParticle(i % 3 == 0 ? ParticleTypes.HEART : ParticleTypes.END_ROD, x, y, z, Math.cos(a) * sp, 0.04 + rnd.nextDouble() * 0.05, Math.sin(a) * sp);
+                }
+            for (int i = 0; i < (f < 0 ? 3 : 8); i++) {
                 double a = i / 8.0 * Math.PI * 2, sp = 0.06 + rnd.nextDouble() * 0.05;
                 level().addParticle(flame(), x, y, z, Math.cos(a) * sp, (rnd.nextDouble() - 0.4) * 0.05, Math.sin(a) * sp);
             }

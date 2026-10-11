@@ -87,6 +87,7 @@ public final class WispMind {
         long helpAt = -100000;                       // when it last put the whole list in their chat
         long owedAt;                                 // it did what they asked at this time and a "thanks" would be nice (0: nothing owed)
         long autoAt = -100000;                       // it last helped them unasked (healed, cured, caught a fall)
+        long servedAt = -100000;                     // it last finished (or started) a job they asked for
     }
 
     /** It helped them without being asked: a thanks soon after counts for more. */
@@ -98,11 +99,7 @@ public final class WispMind {
     private static final Set<Intent> WORK = EnumSet.of(Intent.FETCH, Intent.STASH, Intent.SORT, Intent.PUTBACK, Intent.GIVE_TO, Intent.GIFT, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME,
             Intent.WAYPOINT_GO, Intent.LOCATE, Intent.TIMER, Intent.RECIPE);
     /** How long it waits for a thanks before it notices there was none. */
-    private static final int THANKS_WAIT = 20 * 150;
-    private static final String[] UNTHANKED = {"You're welcome, by the way.", "...No thanks? Okay. Noted.", "A 'thanks' wouldn't kill you. Probably.", "I'll just thank myself, then. Thanks, me.",
-            "Glad I could help. Silently. Apparently."};
-    private static final String[] THANKED_AUTO = {"Oh! You noticed. ...I'm glowing. More than usual.", "Aw. I didn't think you saw that. Any time.", "You're welcome. I'll always do that. Just so you know.",
-            "That's the nicest thing anyone's said to a ball of light all day."};
+    private static final int THANKS_WAIT = 20 * 120;
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
     private record Pending(List<Seg> segs, int idx, List<net.minecraft.world.item.Item> options, long until) {}
@@ -216,6 +213,18 @@ public final class WispMind {
         if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] then {}", m.queue);
     }
 
+    /** A job went unthanked: counted (WispHeart), and what it says if this one tipped it over (only every few, by how it feels), else null. */
+    private static String missedThanks(ServerPlayer p, Memory m, long now) {
+        m.owedAt = 0;
+        boolean[] sorry = {false};
+        String line = WispHeart.unthanked(p, now, sorry);
+        if (sorry[0]) {
+            m.demand = "sorry";
+            m.demandUntil = now + 20 * 300;
+        }
+        return line;
+    }
+
     /** It did what they asked and no thanks came: it thinks a little less of them, and now and then says so. */
     private static void unthanked(net.minecraft.server.MinecraftServer server, UUID id, Memory m) {
         ServerPlayer p = server.getPlayerList().getPlayer(id);
@@ -231,8 +240,8 @@ public final class WispMind {
         }
         if (now - m.owedAt < THANKS_WAIT) return;
         m.owedAt = 0;
-        WispFeelings.add(p, -1.5, now);
-        if (w != null && !w.leaving() && w.idleQuiet() && p.getRandom().nextInt(3) == 0) w.tell(any(p.getRandom(), UNTHANKED), false);
+        String line = missedThanks(p, m, now);
+        if (line != null && w != null && !w.leaving()) w.tell(line, false);
     }
 
     /** From the server tick: the next request of a message that held several, once its Wisp is free (not on an errand) and quiet. */
@@ -276,7 +285,10 @@ public final class WispMind {
         }
         WispOpinion.noteFrom(p, said);                                         // what they named becomes what "it" is next time
         List<String> toks = WispTalk.tokens(text);
-        if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
+        if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) {
+            if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] not for it: '{}' ({} {}, convo {})", said, parse.intent(), parse.score(), convo);
+            return;
+        }      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
         m.unnamedAt = named ? 0 : now;
         m.convoUntil = now + Math.max(20 * 25, CONVO - m.humanReplies * 20 * 15);
@@ -307,20 +319,20 @@ public final class WispMind {
             Intent i0 = parse.intent();
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
-            if (parse.intent() == Intent.THANKS) {
-                boolean auto = now - m.autoAt < 20 * 90;                                  // thanked for help it gave unasked: that means more
-                WispFeelings.kindness(p, auto ? 4 : m.owedAt > 0 ? 2 : 1, now);
+            if (parse.intent() == Intent.THANKS) {                                       // manners matter, a little at a time (WispHeart)
+                boolean auto = now - m.autoAt < 20 * 90, owed = m.owedAt > 0 || now - m.servedAt < 20 * 240;
+                WispFeelings.kindness(p, auto ? 2.5 : owed ? 1 : 0.5, now);
                 m.owedAt = 0;
-                if (auto) {
-                    m.autoAt = -100000;
-                    Wisp wt = Wisps.existing(level, p);
-                    if (wt != null && !wt.leaving()) {
-                        wt.reply(L(any(level.random, THANKED_AUTO)));
-                        wt.emote(Wisp.WIGGLE);
-                        m.at = now;
-                        m.lastAt = now;
-                        return;
-                    }
+                String line = auto ? WispHeart.thankedAuto(p) : owed ? WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry")) : null;
+                if (auto) m.autoAt = -100000;
+                Wisp wt = line == null ? null : Wisps.existing(level, p);
+                if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] thanked ({}): {}", auto ? "unasked help" : owed ? "a job" : "nothing", line);
+                if (wt != null && !wt.leaving()) {
+                    wt.reply(L(line));
+                    wt.emote(Wisp.WIGGLE);
+                    m.at = now;
+                    m.lastAt = now;
+                    return;
                 }
             }
             else for (String t : toks) if (t.equals("please") || t.equals("pls") || t.equals("plz")) WispFeelings.kindness(p, 0.5, now);
@@ -501,7 +513,7 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({})", said, in, parse.slot(), heard.how());
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({}) regard {}", said, in, parse.slot(), heard.how(), String.format("%.1f", WispFeelings.regard(p, now)));
         List<String> out = null;
         String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
         if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
@@ -518,7 +530,16 @@ public final class WispMind {
         WispColor wasColor = WispColor.of(p);
         if (out == null) out = answer(level, p, w, parse, m, text);
         noteDid(m, in, parse, w, text, now);
-        if (WORK.contains(in) && in != Intent.UNKNOWN && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) m.owedAt = now;     // asked and done: a thanks is due
+        if (WORK.contains(in) && in != Intent.UNKNOWN && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) {     // asked and done: a thanks is due, and a treat some day
+            String nudge = m.owedAt > 0 ? missedThanks(p, m, now) : null;               // asked again before thanking for the last: that one went unthanked
+            m.owedAt = now;
+            m.servedAt = now;
+            String hint = nudge != null ? nudge : WispHeart.worked(p, now);
+            if (hint != null && out != null) {
+                out = new ArrayList<>(out);
+                out.add(hint);
+            }
+        }
         String grumble = WispMoods.grumble(p, in, now);
         if (grumble != null && out != null && !out.isEmpty()) {
             out = new ArrayList<>(out);
@@ -862,7 +883,7 @@ public final class WispMind {
                     w.dismiss(off);
                     return null;
                 }
-                String in = WispFeelings.insulted(p, sev, r, now);
+                String in = WispFeelings.heardLately(p, "rude", now) >= 4 ? any(r, RUDE_AGAIN) : WispFeelings.insulted(p, sev, r, now);
                 m.demand = WispFeelings.demands(in);
                 m.demandUntil = now + 20 * 150;
                 return L(in);
@@ -1054,6 +1075,10 @@ public final class WispMind {
     private static final long LOVE_NOTED = 20L * 60 * 20 * 24;
 
     /** A feeling said to it: answered for how it feels about them, and it changes how it feels. */
+    private static final String[] SAID_AGAIN = {"You keep saying that. It's sweeter when it's rare.", "I heard you the first few times. I'm still glowing from those.", "Okay, okay. I believe you. Save some for later.",
+            "Said that many times, it starts to sound like a spell.", "Mhm. You're very sweet. Also very repetitive."};
+    private static final String[] RUDE_AGAIN = {"Yeah, yeah. I heard you the first time.", "Again? You're running out of new ones.", "Same words, less sting. Keep going, it's getting boring.", "I'm tuning that out now."};
+
     private static List<String> feel(ServerLevel level, ServerPlayer p, Wisp w, String kind, Memory m) {
         WispAffect.Kind k;
         try {
@@ -1062,18 +1087,21 @@ public final class WispMind {
             k = WispAffect.Kind.LOVE;
         }
         long now = level.getGameTime();
+        boolean fond = k == WispAffect.Kind.LOVE || k == WispAffect.Kind.PRAISE || k == WispAffect.Kind.THANKS || k == WispAffect.Kind.MISSED;
+        double f = fond ? WispFeelings.damp(p, "fond", now) : 1;                       // said again and again, it means less each time
+        if (fond && f < 0.3) return L(any(w.getRandom(), SAID_AGAIN));
         switch (k) {
             case LOVE -> {
-                WispFeelings.kindness(p, 3, now);
+                WispFeelings.kindness(p, 3 * f, now);
                 if (now - p.getPersistentData().getLong("GroidWispLoveNoted") > LOVE_NOTED) {          // a day's worth of game time: it remembers the first one, not every one
                     p.getPersistentData().putLong("GroidWispLoveNoted", now);
                     WispRecall.event(p, "love", "you told me I mean a lot to you");
                 }
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 4, 0.3, 0.3, 0.3, 0.02);
             }
-            case PRAISE, THANKS -> WispFeelings.kindness(p, 2, now);
+            case PRAISE, THANKS -> WispFeelings.kindness(p, 2 * f, now);
             case MISSED -> {
-                WispFeelings.kindness(p, 1.5, now);
+                WispFeelings.kindness(p, 1.5 * f, now);
                 w.stay(20 * 60 * 3);
             }
             case SAD, GRIEF, LONELY, SCARED -> {

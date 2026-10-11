@@ -21,7 +21,7 @@ public final class WispLines {
 
     private record Section(String[] n, String[] s, String[] k) {}
 
-    private static final String[] FILES = {"/assets/groidcinematics/wisp_lines.txt", "/assets/groidcinematics/wisp_lines_world.txt"};
+    private static final String[] FILES = {"/assets/groidcinematics/wisp_lines.txt", "/assets/groidcinematics/wisp_lines_world.txt", "/assets/groidcinematics/wisp_lines_heart.txt"};
     private static final Map<String, Section> SECTIONS = new HashMap<>();
     private static final Map<String, Integer> LAST = new HashMap<>();
     private static final String[][] DEFAULTS = {{"{you}", "someone"}, {"{item}", "it"}, {"{to}", "them"}, {"{from}", "someone"}, {"{value}", "that"}, {"{key}", "thing"}, {"{count}", "a few"},

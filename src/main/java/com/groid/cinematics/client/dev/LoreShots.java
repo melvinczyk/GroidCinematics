@@ -102,7 +102,6 @@ final class LoreShots {
         AutoShot.wait(150);
         shot("wisp_greet3.png", null, 0);
         AutoShot.wait(100);
-        cmd("groidlore wispread");
         AutoShot.wait(24);
         shot("wisp_heat.png", null, 0);
         AutoShot.wait(140);
@@ -379,6 +378,59 @@ final class LoreShots {
         shot("wisplisten_14_cookie.png", null, 0);
         AutoShot.wait(100);
         shot("wisplisten_15_dance.png", null, 0);
+    }
+
+    /**
+     * Autoshot {@code wispheart}: its face and entrance when fond and when cold, a dance facing them, thanks asked of a neutral Wisp (every third job), a treat
+     * hinted for and given, spam of "I love you" wearing thin, and a gift held up over its head (wispheart_*.png; replies in the log).
+     */
+    static void wispHeartPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "fill -26 -60 -26 26 -57 26 minecraft:air", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "groidlore wispregard 70");
+        cmd("wisp");
+        for (int i = 0; i < 4; i++) {
+            AutoShot.wait(5);
+            shot("wispheart_01_fond_arrive" + i + ".png", null, 0);
+        }
+        AutoShot.wait(60);
+        shot("wispheart_02_fond_face.png", null, 0);
+        say("wisp go away");
+        AutoShot.wait(120);
+        cmd("groidlore wispregard -50");
+        say("wisp come back");
+        for (int i = 0; i < 4; i++) {
+            AutoShot.wait(6);
+            shot("wispheart_03_cold_arrive" + i + ".png", null, 0);
+        }
+        AutoShot.wait(60);
+        shot("wispheart_04_cold_face.png", null, 0);
+        cmd("groidlore wispregard 0");
+        AutoShot.wait(60);
+        say("wisp dance");
+        AutoShot.wait(50);
+        shot("wispheart_05_dance.png", null, 0);
+        AutoShot.wait(120);
+        // thanks: a neutral Wisp lets two go; the third unthanked job it mentions. Then one thanked.
+        for (int i = 0; i < 4; i++) {
+            say("wisp where is my bed");
+            AutoShot.wait(20 * 6);
+        }
+        shot("wispheart_06_no_thanks.png", null, 0);
+        say("thank you");
+        AutoShot.wait(50);
+        shot("wispheart_07_thanked.png", null, 0);
+        // spam
+        for (int i = 0; i < 5; i++) {
+            say("wisp i love you");
+            AutoShot.wait(30);
+        }
+        shot("wispheart_08_love_spam.png", null, 0);
+        // a treat, held up over its head
+        cmd("item replace entity @s weapon.mainhand with minecraft:cookie 3");
+        say("wisp have a cookie");
+        AutoShot.wait(30);
+        shot("wispheart_09_cookie.png", null, 0);
     }
 
     /**

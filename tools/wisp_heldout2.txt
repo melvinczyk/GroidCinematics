@@ -1,0 +1,124 @@
+# Held-out set 2 (0.47.0): wordings as players actually type them (slang, typos, no punctuation). Not copied into the phrasebook.
+# INTENT<TAB>sentence. Used with: WispSense <brain dir> tools/wisp_heldout2.txt
+SORT	yo sort my stuff
+SORT	can u organize my inv
+SORT	clean up my inventory pls
+SORT	my inv is a mess fix it
+STASH	dump everything in the chests
+STASH	unload my stuff
+STASH	empty my pockets into storage
+STASH	put all this away for me
+STASH	deposit everything
+STASH	store my loot
+FETCH	grab me some iron
+FETCH	i need like 20 torches
+FETCH	go get my pickaxe
+FETCH	bring me some food
+FETCH	can i have some cobble
+FETCH	fetch the diamonds from my chest
+FETCH	get me 3 gold ingots
+FETCH	hand me some arrows
+HELP	what can u do
+HELP	what are ur commands
+HELP	how do i use u
+HELP	what do you even do
+HELP	list ur abilities
+HELP	whats ur deal what can you do
+HELLO	yo
+HELLO	heyy wisp
+HELLO	sup little guy
+HELLO	hiii
+HELLO	wassup
+THANKS	ty
+THANKS	thx wisp
+THANKS	tysm
+THANKS	appreciate it
+THANKS	thank u so much
+THANKS	cheers mate
+THREATS	is it safe here
+THREATS	am i safe
+THREATS	any danger nearby
+THREATS	anything gonna kill me
+AROUND	whats around me
+AROUND	what mobs are near
+HOME	take me home
+HOME	where is my bed
+HOME	how do i get home
+HOME	lead me back to base
+GRAVE	where did i die
+GRAVE	wheres my stuff from when i died
+GRAVE	take me to my death spot
+TIME	what time is it
+TIME	is it night yet
+TIME	how long till night
+WEATHER	is it gonna rain
+WEATHER	whats the weather
+STOP	stop
+STOP	stop that
+STOP	quit it
+STOP	cut it out
+COME	come here
+COME	come back
+COME	get over here
+STAY	stay here
+STAY	stick around
+STAY	dont leave
+GO_AWAY	go away
+GO_AWAY	leave me alone
+GO_AWAY	buzz off
+SILENCE	be quiet
+SILENCE	shut up for a bit
+SILENCE	stop talking so much
+TRICK	do a trick
+TRICK	dance for me
+TRICK	do a flip
+TRICK	show me a move
+JOKE	tell me a joke
+JOKE	say something funny
+JOKE	make me laugh
+PRESENT	here this is for u
+PRESENT	i got u something
+PRESENT	take this its a gift
+COLOR	turn red
+COLOR	can u be blue
+COLOR	change ur color to green
+STATS	how am i doing
+STATS	how much health do i have
+WHEREAMI	where am i
+WHEREAMI	whats my coords
+FIND	where are my diamonds
+FIND	which chest has my iron
+FIND	where did i put my emeralds
+LOCATE	wheres the nearest village
+LOCATE	find me a fortress
+HOWRU	how r u
+HOWRU	hows it going
+HOWRU	u good
+WHO	who are u
+WHO	what are you
+FEEL	im so tired
+FEEL	i had a rough day
+FEEL	im scared
+FEEL	i love you wisp
+FEEL	ur the best
+INSULT	ur useless
+INSULT	stupid wisp
+INSULT	ur so annoying
+SORRY	sorry wisp
+SORRY	my bad
+SORRY	im sorry for being mean
+YES	yeah
+YES	yep do it
+YES	sure go ahead
+NO	nah
+NO	no thanks
+NO	nope
+ADVICE	what should i do
+ADVICE	im bored what now
+ADVICE	what should i do next
+PROGRESS	which boss should i fight next
+PROGRESS	whos the next boss
+TIMER	remind me in 5 min to eat
+TIMER	set a timer for 10 minutes
+RECIPE	how do i craft a furnace
+RECIPE	whats the recipe for a bucket

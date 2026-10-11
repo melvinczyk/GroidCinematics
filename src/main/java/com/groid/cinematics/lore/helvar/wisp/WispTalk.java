@@ -45,7 +45,7 @@ public final class WispTalk {
     private static final Map<Intent, Intent> NEG_FLIP = new EnumMap<>(Intent.class);
 
     static {
-        String[][] pairs = {{"u", "you"}, {"ur", "your"}, {"youre", "you"}, {"urself", "yourself"}, {"r", "are"}, {"wat", "what"}, {"wut", "what"}, {"wht", "what"}, {"whts", "whats"}, {"wher", "where"}, {"whr", "where"}, {"wen", "when"},
+        String[][] pairs = {{"u", "you"}, {"ur", "your"}, {"inv", "inventory"}, {"invy", "inventory"}, {"invo", "inventory"}, {"tysm", "thanks"}, {"tyvm", "thanks"}, {"thnx", "thanks"}, {"thanx", "thanks"}, {"youre", "you"}, {"urself", "yourself"}, {"r", "are"}, {"wat", "what"}, {"wut", "what"}, {"wht", "what"}, {"whts", "whats"}, {"wher", "where"}, {"whr", "where"}, {"wen", "when"},
                 {"hw", "how"}, {"abt", "about"}, {"bc", "because"}, {"cuz", "because"}, {"coz", "because"}, {"dis", "this"}, {"dat", "that"}, {"da", "the"}, {"tha", "the"}, {"wid", "with"}, {"wit", "with"}, {"dem", "them"}, {"em", "them"},
                 {"plz", "please"}, {"pls", "please"}, {"plss", "please"}, {"rn", "now"}, {"atm", "now"}, {"tho", "though"}, {"thru", "through"}, {"gimme", "give me"}, {"lemme", "let me"}, {"gonna", "going"}, {"wanna", "want"}, {"gotta", "got"},
                 {"dunno", "dont know"}, {"idc", "dont care"}, {"smth", "something"}, {"sth", "something"}, {"sumn", "something"}, {"sumthin", "something"}, {"somethin", "something"}, {"nothin", "nothing"}, {"nvm", "nevermind"}, {"nevamind", "nevermind"},
@@ -576,7 +576,7 @@ public final class WispTalk {
         var facts = WispMemory.read(text);
         WispAffect.Affect a = WispAffect.read(text);
         if (!facts.isEmpty() && (a == null || !a.kind().toIt || a.strength() < 0.8)) return new Parse(Intent.TELL, facts.get(0).kind().name(), 3.0, null);
-        if (a == null || a.strength() < 0.6 || !SOCIAL.contains(p.intent()) && a.strength() < 0.85) return p;
+        if (a == null || a.strength() < 0.6 || !SOCIAL.contains(p.intent()) && p.score() >= 1.5 && a.strength() < 0.85) return p;      // a barely-read request ("rough day" as the time) gives way to a plain feeling
         // what the cues already read rightly stays: a thank-you is THANKS, a rude word is INSULT, a hello is a hello
         if (p.intent() == Intent.THANKS && (a.kind() == WispAffect.Kind.THANKS || a.kind() == WispAffect.Kind.PRAISE) && p.score() >= 1.5) return p;
         if (p.intent() == Intent.INSULT && a.kind() == WispAffect.Kind.COLD) return p;

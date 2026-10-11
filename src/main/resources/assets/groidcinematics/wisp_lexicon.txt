@@ -10279,3 +10279,105 @@ C|TRICK|2.8|another dance
 C|TRICK|2.8|party time
 C|TRICK|2.8|lets party
 C|TRICK|2.8|do a dance
+
+# 0.47.0: wordings from real chat (tools/wisp_heldout2.txt measures them without being copied here)
+C|SORT|3.0|my inventory is a mess
+C|SORT|3.0|my inventory is messy
+C|SORT|3.0|fix my inventory
+C|SORT|3.0|clean my inventory
+C|SORT|3.0|tidy my stuff
+C|SORT|3.0|organize my stuff
+C|SORT|3.0|sort out my stuff
+C|SORT|3.0|sort my things
+C|SORT|3.0|my bag is a mess
+C|SORT|3.0|my pockets are a mess
+C|SORT|3.0|declutter my inventory
+C|SORT|3.0|make room in my inventory
+C|SORT|3.0|clear out my inventory
+C|SORT|3.0|my inventory is full
+C|STASH|2.7|unload my stuff
+C|STASH|2.7|unload everything
+C|STASH|2.7|offload my stuff
+C|STASH|2.7|drop off my stuff
+C|STASH|2.7|empty my pockets
+C|STASH|2.7|deposit everything
+C|STASH|2.7|store everything
+C|STASH|2.7|stash everything
+C|STASH|2.7|put all this away
+C|HELP|2.0|what do you even do
+C|HELP|2.0|what are you for
+C|HELP|2.0|what are you good for
+C|HELP|2.0|what can you help with
+C|HELP|2.0|what are your commands
+C|HELP|2.0|what can i ask you
+C|HELP|2.0|what can i tell you to do
+C|HELP|2.0|show me what you can do
+C|HELP|2.0|teach me how to use you
+C|HELP|2.0|how do you work
+C|HELP|2.0|what are your features
+C|HELP|2.0|what things can you do
+C|THREATS|2.0|anything going to kill me
+C|THREATS|2.0|is anything coming for me
+C|THREATS|2.0|am i in danger
+C|THREATS|2.0|is it dangerous here
+C|THREATS|2.0|anything dangerous around
+C|THREATS|2.0|anything nearby that can hurt me
+C|THREATS|2.0|watch my back
+C|GRAVE|2.0|my death spot
+C|GRAVE|2.0|where i died
+C|GRAVE|2.0|the place i died
+C|GRAVE|2.0|my death point
+C|GRAVE|2.0|my death location
+C|GRAVE|2.0|my stuff from when i died
+C|GRAVE|2.0|get my stuff back from dying
+C|STOP|2.6|cut it out
+C|STOP|2.6|knock it off
+C|STOP|2.6|stop it
+C|STOP|2.6|enough of that
+C|STOP|2.6|cancel it
+C|PROGRESS|2.6|which boss should i fight next
+C|PROGRESS|2.6|which boss next
+C|PROGRESS|2.6|what boss should i do
+C|PROGRESS|2.6|what boss should i fight
+C|PROGRESS|2.6|who should i fight
+C|PROGRESS|2.6|what should i fight next
+C|PROGRESS|2.6|what boss is next
+C|PROGRESS|2.6|next boss
+C|THANKS|2.0|you are a real one
+C|THANKS|2.0|you are the goat
+C|THANKS|2.0|lifesaver
+C|THANKS|2.0|you are a lifesaver
+C|THANKS|2.0|good looking out
+C|THANKS|2.0|good lookin out
+C|THANKS|2.0|much appreciated
+C|THANKS|2.0|big thanks
+C|THANKS|2.0|thanks a ton
+C|THANKS|2.0|thanks a bunch
+C|THANKS|2.0|cheers
+C|THANKS|2.0|nice one wisp
+C|THANKS|2.0|you rock
+C|HOME|2.0|how do i get back to where i sleep
+C|HOME|2.0|back to my base
+C|HOME|2.0|lead me to my base
+C|HOME|2.0|take me back to base
+C|HOME|2.0|which way is home
+C|HOME|2.0|where is my base
+C|HOME|2.0|how far is my base
+C|TRICK|2.0|show me something cool
+C|TRICK|2.0|show me a trick
+C|TRICK|2.0|show me a move
+C|TRICK|2.0|do something cool
+C|TRICK|2.0|entertain me
+C|TRICK|2.0|bust a move
+C|FETCH|2.1|i could use some
+C|FETCH|2.1|i could use a few
+C|FETCH|2.1|can you bring me
+C|FETCH|2.1|hand me some
+C|FETCH|2.1|pass me some
+C|FETCH|2.1|toss me some
+C|FETCH|2.1|get me my
+C|FETCH|2.1|go grab my
+C|FETCH|2.1|i need my
+C|AROUND|2.4|what mobs are near
+C|AROUND|2.4|scan the area
+C|AROUND|2.4|scan around
