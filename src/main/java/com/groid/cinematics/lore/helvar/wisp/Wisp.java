@@ -64,7 +64,7 @@ public final class Wisp extends PathfinderMob {
     private boolean engaged;                      // its player has clicked it or spoken to it this visit
     private int chatty;                           // idle remarks it still has in it this visit (a player who likes it gets a few)
     /** What it is doing besides keeping its player company. */
-    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE }
+    private enum Task { NONE, ERRAND, BRING, SEARCH, DIVE, INSIDE, STASH, GUIDE, MEET }
     /** One place to go on an errand: a chest (it takes up to {@code count} of what {@code want} accepts) or a dropped item ({@code ground}; {@code count} < 0: all of it). {@code sweep}: and what lies near it. */
     public record Stop(BlockPos chest, UUID ground, java.util.function.Predicate<ItemStack> want, int count, boolean sweep) {}
     private static final int HAUL_MAX = 12;
@@ -504,6 +504,9 @@ public final class Wisp extends PathfinderMob {
             case GUIDE -> {
                 return guideStep(sl, p);
             }
+            case MEET -> {
+                return meetStep(sl, p);
+            }
             case SEARCH -> {
                 if (tickCount >= gatherUntil || gatherLeft <= 0 || searching > (selfStarted ? 20 * 6 : 20 * 60)) {
                     task = Task.NONE;
@@ -640,6 +643,43 @@ public final class Wisp extends PathfinderMob {
                 }
             }
         }
+        return true;
+    }
+
+    private UUID mPartner;
+    private int mUntil;
+
+    /** Floats over to meet another player's wisp halfway between their players, and circles it, face to face, for {@code ticks} (it talks meanwhile): the two of them, side by side in the air. */
+    public void meet(Wisp other, int ticks) {
+        halt();
+        mPartner = other.getUUID();
+        mUntil = tickCount + ticks;
+        task = Task.MEET;
+        taskTicks = 0;
+        stay(ticks + 40);
+    }
+
+    private boolean meetStep(ServerLevel sl, Player p) {
+        Wisp o = mPartner != null && sl.getEntity(mPartner) instanceof Wisp w2 ? w2 : null;
+        Player po = o == null || o.owner == null ? null : sl.getPlayerByUUID(o.owner);
+        if (o == null || po == null || !o.isAlive() || o.leaving() || tickCount >= mUntil || p.distanceTo(po) > 40) {
+            task = Task.NONE;
+            return false;
+        }
+        Vec3 mid = spot(p, 0).add(spot(po, 0)).scale(0.5).add(0, 0.15, 0);
+        double ang = tickCount * 0.06 + (getUUID().compareTo(o.getUUID()) < 0 ? 0 : Math.PI);
+        Vec3 goal = mid.add(Math.cos(ang) * 1.1, Math.sin(tickCount * 0.11) * 0.18, Math.sin(ang) * 1.1);
+        if (position().distanceTo(goal) > 2.5) flyTo(goal, 0.3, 0.2);
+        else {
+            Vec3 next = position().add(goal.subtract(position()).scale(0.25));
+            setDeltaMovement(next.subtract(position()));
+            setPos(next);
+        }
+        double dx = o.getX() - getX(), dz = o.getZ() - getZ();
+        float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
         return true;
     }
 
