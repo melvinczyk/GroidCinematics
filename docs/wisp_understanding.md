@@ -17,6 +17,7 @@ No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar
    - Asked only when the phrasebook could not read a message, or read it weakly as something that acts. It runs on its own thread before the message reaches the server thread (`WispSense.prepare`).
    - It never overrides a firm reading, and never acts on its own for drastic intents (stash, go away, pause, fetch, waypoints...). For those it asks "Did you mean '...'?", and a "yes" acts on the original words.
    - `/wisp brain` shows its state. `wispBrain=false` turns it off.
+   - Phrases learned from "did you mean...?" answers (`WispLearn`, `config/groidcinematics_wisp_learned.txt`) join the phrasebook at server start and as they are learned.
 4. **No brain installed**: naive Bayes trained from the phrasebook at server start (`WispBayes`). Its confidence is unreliable, so it only ever asks, never acts.
 
 Tests (no game needed):
@@ -36,3 +37,13 @@ Measured at 0.43.0 (held-out set of 103 wordings, not in the phrasebook):
 The 169 regression sentences are unchanged: all right, no extra questions.
 
 Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).
+
+## Setting the brain up on a dedicated server
+
+1. Start the server with this jar once, and be an operator (`op <name>` in the console).
+2. In game (or the server console): `/wisp brain setup`. It downloads ONNX Runtime 1.19.2 from Maven Central and bge-small-en-v1.5 (quantized) from Hugging Face, about 130 MB, keeping about 50 MB in `config/groidcinematics_brain/` (`onnxruntime.jar` with only this machine's native library, `model.onnx`, `vocab.txt`). The server needs outbound HTTPS to `repo1.maven.org` and `huggingface.co`.
+3. It then embeds the phrasebook on a background thread at low priority (minutes on a desktop CPU, longer on a small VPS). Play is not blocked; until it is ready the naive-Bayes fallback is used. `/wisp brain` shows the state.
+4. The result is cached as `config/groidcinematics_brain/index-<hash>.bin`. It is rebuilt only when the phrasebook or model changes (that is, after a mod update that touches `wisp_lexicon.txt`).
+- No internet on the server: run `/wisp brain setup` in a single-player world on a machine of the same OS/CPU architecture, then copy `config/groidcinematics_brain/` to the server's `config/` folder (the `index-*.bin` can be copied too, to skip the first embedding). The native library is per platform: a jar set up on a Mac will not run on a Linux server.
+- Turn it off with `wispBrain=false` in the server config; the files can then be deleted.
+- Memory: the phrase index is about 16 MB (some 10,500 phrases x 384 floats), plus the ONNX session's native memory for a 34 MB model. Each unknown message is embedded on its own thread.

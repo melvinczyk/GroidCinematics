@@ -209,6 +209,58 @@ public final class WispContext {
         f.at = now;
     }
 
+    // ---------------------------------------------------------------- several requests in one message
+
+    /** Where one request ends and the next begins: "and then", "then", "after that", "and", a comma or a full stop. {@code group(1)}: words that make it a sequence. */
+    private static final java.util.regex.Pattern JOIN = java.util.regex.Pattern.compile(
+            "\\s*(?:[,;.!?]+\\s*(?:and\\s+)?((?:and\\s+)?then|after that|afterwards|also|next)?\\s*|\\s+(?:and\\s+)?((?:and\\s+)?then|after that|afterwards|also|plus|next)\\s+|\\s+and\\s+)", java.util.regex.Pattern.CASE_INSENSITIVE);
+    /** Readings too slight to be a request of their own ("hey", "ok", "thanks", "lol"): a message is not split round them. */
+    private static final Set<Intent> SLIGHT = EnumSet.of(Intent.UNKNOWN, Intent.ACK, Intent.HELLO, Intent.CHAT, Intent.THANKS, Intent.YES, Intent.NO, Intent.LAUGH, Intent.MORE, Intent.SORRY,
+            Intent.STAY, Intent.WHO, Intent.HOWRU, Intent.INSULT);
+    /** At most this many requests are taken from one message. */
+    static final int MAX_PARTS = 3;
+
+    /**
+     * The requests one message holds, in order: "sort my inventory and then turn red" is two, "bring me 5 iron and 3 gold" is one (a fetch of both), "thanks,
+     * now sort my chest" is one. Split only where each side alone is a clear request; a plain "and" also needs the two to be different requests.
+     */
+    public static List<String> split(String text) {
+        String t = text.trim();
+        List<String> pieces = new ArrayList<>(), seps = new ArrayList<>();
+        java.util.regex.Matcher m = JOIN.matcher(t);
+        int from = 0;
+        while (m.find()) {
+            if (m.start() == 0 || m.end() >= t.length()) continue;
+            pieces.add(t.substring(from, m.start()).trim());
+            seps.add(m.group());
+            from = m.end();
+        }
+        pieces.add(t.substring(from).trim());
+        List<String> out = new ArrayList<>();
+        String cur = pieces.get(0);
+        for (int i = 1; i < pieces.size(); i++) {
+            String next = pieces.get(i), sep = seps.get(i - 1);
+            boolean sequence = sep.matches("(?is).*\\b(then|after that|afterwards|also|plus|next)\\b.*|\\s*[.;!?]+\\s*");
+            double min = sequence ? 1.8 : 2.2;
+            Parse lp = out.size() < MAX_PARTS - 1 ? clear(cur, min) : null, rp = lp == null ? null : clear(next, min);
+            if (lp != null && rp != null && (sequence || lp.intent() != rp.intent() || lp.intent() == Intent.KNOW)) {      // "bring me iron and gold" is one fetch
+                out.add(cur);
+                cur = next;
+            } else cur = cur + sep + next;
+        }
+        out.add(cur);
+        return out;
+    }
+
+    /** The reading of a part, if it is a clear request on its own; else null. */
+    private static Parse clear(String part, double min) {
+        List<String> t = WispTalk.tokens(part);
+        if (t.isEmpty()) return null;
+        Parse p = WispTalk.parse(part);
+        if (SLIGHT.contains(p.intent())) return null;
+        return p.score() >= (t.size() >= 2 ? min : 2.6) ? p : null;
+    }
+
     /**
      * {@code --cases file}: conversations, one message a line ({@code WANT<TAB>message}, WANT being INTENT or INTENT:words-it-stands-for), a blank line
      * between conversations. Each message is resolved against the ones before it, as in play.
@@ -240,6 +292,24 @@ public final class WispContext {
                 remember(f, in, h.text(), now);
             }
             System.out.println((n - bad) + " of " + n + " messages understood in context");
+            return;
+        }
+        if (args.length == 2 && args[0].equals("--splits")) {          // lines: the parts it should find, " | " between them
+            int n = 0, bad = 0;
+            for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                if (line.startsWith("#") || line.isBlank()) continue;
+                String want = line.trim(), said = String.join(" and ", want.split(" \\| "));
+                String[] c = line.split("\t", 2);
+                if (c.length == 2) {
+                    want = c[0];
+                    said = c[1];
+                }
+                String got = String.join(" | ", split(said));
+                n++;
+                if (!got.equals(want)) bad++;
+                System.out.println((got.equals(want) ? "  ok   " : "  BAD  ") + "'" + said + "' -> " + got + (got.equals(want) ? "" : "   (wanted " + want + ")"));
+            }
+            System.out.println((n - bad) + " of " + n + " messages split right");
             return;
         }
         Frame f = new Frame();

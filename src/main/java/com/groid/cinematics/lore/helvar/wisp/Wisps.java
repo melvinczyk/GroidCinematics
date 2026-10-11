@@ -121,7 +121,7 @@ public final class Wisps {
         return switch (k) {
             case MUSTER -> new String[]{
                     "Drums, to the %s. Someone is throwing a war.",
-                    "Horns to the %s. His host is up and walking.",
+                    "Horns to the %s. His army is up and walking.",
                     "His host musters %s of here. Pack a lunch. And swords.",
                     "Boots on the road, %s of here. A lot of them. Wear something thick.",
                     "Hear that? That's a war, %s of you. Coming this way."};
@@ -595,7 +595,8 @@ public final class Wisps {
             for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
         WispBrain.returns(e.getServer());
-        WispKnowledge.warm(e.getServer());
+        WispMoods.catches(e.getServer());
+        WispMind.drain(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) continue;
             Mood mood = mood(p);
@@ -838,6 +839,7 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void started(net.minecraftforge.event.server.ServerStartedEvent e) {
+        if (CineConfig.WISP.get()) WispLearn.load();                        // what it learned from "did you mean...?" answers, before the brain learns the phrasebook
         if (CineConfig.WISP.get()) WispSense.start();                       // learns the phrasebook (and loads the brain, if it is set up) off the server thread
     }
 

@@ -21,7 +21,7 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt", "wisp_qa_talk.txt"};
+    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt", "wisp_qa_talk.txt", "wisp_qa_more.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
     /** The questions as written in the files (not the generic forms made from them): what the brain learns a question sounds like. */
     static final List<String> WRITTEN = new ArrayList<>(), WRITTEN_POOL = new ArrayList<>();
@@ -219,17 +219,19 @@ public final class WispQA {
             key = k;
         }
         boolean needKey = key != null;
+        java.util.Set<String> saidSet = new java.util.HashSet<>(mapped);
         Ask top = null;
         double topScore = 0;
         for (var e : shared.entrySet()) {
             Ask a = e.getKey();
             double mass = 0;
-            boolean hasKey = !needKey;
+            boolean hasKey = !needKey, elsewhere = false;
             for (String w : a.words) {
                 mass += idf(w);
                 hasKey |= w.equals(key);
+                elsewhere |= OWNER.containsKey(w) && !saidSet.contains(w);          // the question names a subject they did not ("...about helvar" is not "...about me")
             }
-            double score = 2 * e.getValue() / (saidMass + mass) * (hasKey ? 1.0 : 0.45);
+            double score = 2 * e.getValue() / (saidMass + mass) * (hasKey ? 1.0 : 0.45) * (elsewhere ? 0.5 : 1.0);
             if (score > topScore) {
                 topScore = score;
                 top = a;

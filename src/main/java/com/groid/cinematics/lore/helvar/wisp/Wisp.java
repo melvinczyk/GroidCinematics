@@ -143,6 +143,18 @@ public final class Wisp extends PathfinderMob {
         return c == WispColor.BLUE ? ParticleTypes.SOUL_FIRE_FLAME : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(c.r, c.g, c.b), 1.1F);
     }
 
+    private static net.minecraft.core.particles.ParticleOptions wispMote;
+    private static boolean lookedForMote;
+
+    /** What it sheds below: the Nether Expansion's own wisp mote when that mod is here and it is its own blue, else its flame. */
+    private net.minecraft.core.particles.ParticleOptions trail() {
+        if (!lookedForMote) {
+            lookedForMote = true;
+            if (net.minecraftforge.registries.ForgeRegistries.PARTICLE_TYPES.getValue(new net.minecraft.resources.ResourceLocation("netherexp", "wisp")) instanceof net.minecraft.core.particles.SimpleParticleType t) wispMote = t;
+        }
+        return wispMote != null && color() == WispColor.BLUE ? wispMote : flame();
+    }
+
     /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
     public void rush() {
         entityData.set(RUSH, true);
@@ -1280,9 +1292,14 @@ public final class Wisp extends PathfinderMob {
             Player near = level().getNearestPlayer(this, 6);
             if (near != null && tickCount % 10 == 0)
                 level().addParticle(flame(), near.getX() + (rnd.nextDouble() - 0.5) * 0.7, near.getY() + 0.3 + rnd.nextDouble() * 1.4, near.getZ() + (rnd.nextDouble() - 0.5) * 0.7, 0, 0.02, 0);
-        } else if (tickCount % 14 == 0) {
-            // a faint trail, so it is easy to find with the eye
-            level().addParticle(flame(), x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
+        } else {
+            // wisps of itself drifting down from under its tail, as the Nether Expansion wisp sheds them; drawn where the body is drawn (beside its player)
+            Vec3 o = orbitShift(1F);
+            double bx = getX() + (o == null ? 0 : o.x), by = getY() + (o == null ? 0 : o.y), bz = getZ() + (o == null ? 0 : o.z);
+            if (tickCount % 2 == 0)
+                level().addParticle(trail(), bx + (rnd.nextDouble() - 0.5) * 0.35, by + 0.02 + rnd.nextDouble() * 0.12, bz + (rnd.nextDouble() - 0.5) * 0.35, (rnd.nextDouble() - 0.5) * 0.01, -0.02 - rnd.nextDouble() * 0.015, (rnd.nextDouble() - 0.5) * 0.01);
+            if (tickCount % 5 == 0)
+                level().addParticle(flame(), bx + (rnd.nextDouble() - 0.5) * 0.25, by - 0.05, bz + (rnd.nextDouble() - 0.5) * 0.25, 0, -0.025, 0);
         }
     }
 
@@ -1322,6 +1339,22 @@ public final class Wisp extends PathfinderMob {
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
         return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+    }
+
+    /** Nothing can hit it: not a sword (it is never the crosshair's target), not an arrow, not a blast, and so it is never "hit". */
+    @Override
+    public boolean isAttackable() {
+        return false;
+    }
+
+    @Override
+    public boolean skipAttackInteraction(net.minecraft.world.entity.Entity attacker) {
+        return true;
+    }
+
+    @Override
+    public boolean ignoreExplosion() {
+        return true;
     }
 
     @Override

@@ -1,18 +1,19 @@
-# The Wisp as a companion (0.44.0)
+# The Wisp as a companion (0.45.0)
 
 No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.txt` (feelings, memory, moods) and `wisp_lines_world.txt` (errands, proactive remarks, banter), loaded by `WispLines`. Each `=section` has `n:` / `s:` / `k:` lines (neutral / cold / warm), plus the Q&A pools in `qa/` (`wisp_qa_talk.txt` is small talk). How messages are understood is in `wisp_understanding.md`.
 
 ## Abilities
 - **Sort** (`WispSort`, intent SORT): "sort my inventory" tidies the backpack (slots 9-35; hotbar, armour and off hand are left alone). "Sort this chest" tidies the storage the player looks at, else the nearest of theirs within 12 blocks. Same safety rules as stash: their own, never loot or Lootr.
 - **Give** (`WispGive` + `Wisp.Task.DELIVER`): "give Nate my diamond sword" / "send 5 iron to Sam". The item is taken from the giver; the Wisp flies it over (and slips ahead over long distances) and says "{from} is giving you {item}" in a bubble and in the recipient's chat. Same dimension only. If it can't hand the item over (player gone, too far, too long), it brings it back. If the recipient's inventory is full, the item lands at their feet.
-- **Knowledge** (`WispAsk` reads the question, `WispKnowledge` answers from the game's own data, so modded content is covered):
+- **Knowledge** (`WispAsk` reads the question, `WispKnowledge` answers from the game's own data, so modded content is covered). Only cheap lookups: nothing is indexed in the background.
   - mob drops: the loot table, rolled 40 times as if the player killed it
-  - what drops an item, and which chests have it: an index rolled a few ms per tick, starting a minute after the server starts
-  - where a mob spawns: biome spawn lists plus structure spawn overrides, e.g. the fortress for blazes
   - enchantments: a description mod's text if installed, else built-in vanilla lines
-  - what an item is used for (recipes)
+  - what an item is used for (recipes), how to get it (its recipe)
   - mob health, damage and armour
-  - how to get an item: recipe, drops, chests
+  - Cut in 0.45.0 for cost: "what drops X" / which chests have it (a loot index rolled every tick after start-up), "where does X spawn" (biome and structure scans), "can I beat X" and best-gear comparisons.
+- **Worked out** (`WispCalc` reads, `WispReason` answers; arithmetic only): sums ("what's 27 times 64", "20% of 300", "square root of 81"), stacks ("how many stacks is 300 ender pearls": the item's own stack size), storage blocks ("how many blocks is 100 iron ingots"), Nether/Overworld coordinates ("my nether coords", "800 -1200 in the nether"), and the way to coordinates ("how far is 100 64 -300").
+- **Several requests at once** (`WispContext.split`): "sort my inventory and then turn red", "where is my grave? what time is it". Split only where each side alone is a clear request; a plain "and" also needs two different requests ("bring me iron and gold" stays one fetch). The first is done now, each next one when the Wisp is free and has finished speaking (`WispMind.drain`). Anything new said drops the rest.
+- **Chores it learns** (`WispRoutine`): each sort of the inventory, sort of a chest or "put my stuff away" that works is remembered by place (spots merge within 16 blocks). After 3 at a spot, walking back to it (from 24+ blocks away) with something to do makes it ask ("Sort your stuff? Yes or no"); a plain "yes" does it. A no snoozes the spot for 2 hours; three noes and it stops offering there. It only asks, never acts alone.
 
 ## Memory (`WispMemory` reads, `WispRecall` keeps, on the player as `GroidWispMem`)
 - **Told:** name ("call me ..."), favourites, likes and dislikes, pets, "I'm a ...", goals. The name is used everywhere `{me}` appears. Up to 6 of each kind are kept.
@@ -29,6 +30,18 @@ No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.
   - love, praise and thanks raise regard
   - sad, grief, lonely or scared make it stay close longer
   - cold words wound it
+
+## Opinions and "it" (`WispView` reads, `WispOpinion` answers, `op_*` lines)
+- **Of the player** ("what do you think of me", "do you trust me", "am I annoying", "are you mad at me", "are we friends", "how good am I"): by its regard tier, plus one remembered reason (a boss beaten, a gift, a run of deaths, an offence it still holds, hours together, or that they are new).
+- **Of "it" / "that"**: the topic is the last mob, boss, player or lore topic named in their words or fought; else the nearest boss within 64 blocks; else what they look at. A boss gets a worried answer (`op_boss`, `op_boss_beaten`), a hostile mob a wary one, a harmless one a fond one.
+- **Of here** ("do you like my base", "what do you think of this place"): builds, the view, the biome, a cave, the Nether, the End.
+- **Of something named** ("what do you think of Nate", "...of the Wither"): another player, or a mob; anything else goes to the written Q&A.
+- The topic also lets a question lean on the last one: "what does it drop" after blazes came up is "what does a blaze drop".
+- The Q&A no longer answers a question with a pool about another subject ("what do you think about me" used to match the Helvar pool): a pool question naming a subject the sentence does not is marked down.
+
+## The moment (`WispSituation`)
+- "How are you" and greetings notice the moment some of the time: hurt, fighting, hungry, the Nether, the End, a cave, night, a storm, rain, dawn (`howru_*`, `hi_*`).
+- "What should I do" answers what they need most first (heal, eat, sleep at night, empty full pockets, mend nearly broken armour), then the next boss or something to try (`advice_*`).
 
 ## Moods into behaviour (`WispMoods`)
 Regard and grudge live in `WispFeelings`. Behaviour by tier:
@@ -59,13 +72,13 @@ Tier changes are announced as they happen (`bond_*`, `tier_*`).
 | Killing an allay or a named axolotl | 1 |
 | Hitting a player | 1 (once per 6 s) |
 | Killing a player | 2 |
-| Hitting its own Wisp or another player's | 1 |
 | Taking items out of another player's chest (counted on open and close) | 1 |
-| Using a summoner scroll | 1 |
+
+Not offences: summoner scrolls (removed in 0.45.0). The Wisp cannot be hit at all (not pickable, not attackable, ignores explosions).
 
 **Kindnesses:**
 - breeding animals (+1), curing a zombie villager (+4), taming an animal (+2), giving another player something through it (+1)
-- a gift held out to it: right-click it holding a flower, glow berries, a cookie, cake, glowstone, an amethyst shard, a diamond... Once every 10 minutes it takes one: +3, and it counts as an apology.
+- a gift (`WispMoods.present`): said ("here, have a cookie", "this is for you", "I brought you a flower": the thing named from their inventory, else what they hold), or tossed to it (dropped while looking at it, within 6 blocks). Flowers, glow berries, cookies, cake, glowstone, amethyst, diamonds... Once every 10 minutes it takes one: +3, and it counts as an apology. Something else is thanked for and left with them. (Right-clicking still works, but it floats beside them, so it rarely can be.)
 
 ## Director (`WispDirector`)
 Unprompted remarks, each with its own long cooldown, all through `Wisps.remarkAs` (so "stop commenting" and sulking silence them):
@@ -80,8 +93,16 @@ Unprompted remarks, each with its own long cooldown, all through `Wisps.remarkAs
 ## Wisp-to-wisp
 `WispBanter.memoryScript` (40% of meetings): the wisps trade what they remember of their players (`ban_*`: likes, both like the same thing, hates, pets, goals, real names, "mine said I mean a lot to them", an offence it hasn't forgotten, a run of deaths, a boss). A wisp whose player has hurt it gets comforted (`ban_hurt`).
 
+## Learning (`WispLearn`)
+A "yes" to its "Did you mean '...'?" turns that wording into a phrasebook phrase (server-wide, `config/groidcinematics_wisp_learned.txt`), so next time it just acts. Drastic requests (stash, go away, settings...) need two yeses. A "no" means it never asks that guess about those words again. The file is plain text: an operator may edit or delete it (restart to reload).
+
+## Body
+The Nether Expansion wisp's model, texture and idle animation as its keyframes have it (a quick 1-pixel bob, the body tilting round a slow square, the tail flame stretching to 1.3x and settling); the tail does not spin. Below it sheds the Nether Expansion's own wisp motes when that mod is installed and it is its own colour, else its flame colour, drawn where the body is drawn.
+
 ## Testing
 - Text only: `WispTalk --cases tools/wisp_cases.txt` (201), `WispContext --cases tools/wisp_context_cases.txt`, `WispAffect "..."`, `WispMemory "..."`.
+- `WispContext --splits tools/wisp_split_cases.txt` (several requests in one message), `WispView "..."` (opinion questions), `WispCalc "..."` (sums, stacks, coordinates).
+- In game: `./gradlew runClient -Pautoshot=wispsmart` runs opinions, "it", the moment, sums, two requests in one, a gift, a learned chore offered and accepted, and close-ups of its body.
 - In game: `./gradlew runClient -Pautoshot=wispcompanion` runs memory, feelings, both sorts, knowledge, a delivery, an offence, refusal and an apology. In autoshot runs every message's reading and reply is logged (`[wisp] heard ... / says ...`).
 - Dev commands: `/groidlore wispreset` (forget feelings and memories for this player), `/groidlore wispgivetest` (a delivery to yourself).
 - Not covered in game: a delivery between two real players (needs two clients), and revenge reaching the envoy step.

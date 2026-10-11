@@ -39,9 +39,9 @@ import java.util.UUID;
  * <li><b>The silent treatment</b>: once it is fed up it stops talking (idle chatter, remarks, answers) until they apologise or make it up to it.</li>
  * <li><b>Revenge</b> (config {@code wispRevenge}): canon has it hiding them from Helvar (it is not in his ledger, and he does not know it is there). Pushed far
  * enough it stops: first it warns them, then it lets them shine (their heat rises), and at worst one of his envoys finds them.</li>
- * <li><b>Offences</b> it sees (its wisp is out): hitting it, killing villagers, traders, golems, pets or babies, attacking or killing players, taking from
- * another player's chests, using one of Helvar's summoner scrolls, hitting another player's wisp. And the kindnesses: breeding animals, curing a zombie
- * villager, a gift held out to it (right-click it holding a flower, a glow berry, a cookie...).</li>
+ * <li><b>Offences</b> it sees (its wisp is out): killing villagers, traders, golems, pets or babies, attacking or killing players, taking from another
+ * player's chests. It cannot be hit, and summoner scrolls are not held against anyone. And the kindnesses: breeding animals, curing a zombie villager, a
+ * gift given to it (said: "here, have a cookie", or tossed to it).</li>
  * <li><b>Changes of heart</b>, said when they happen: it starts to like them, it adores them, it is cooling, hurt, done.</li>
  * </ul>
  */
@@ -53,7 +53,7 @@ public final class WispMoods {
 
     /** Things it will always hear, whatever it feels: being told to stop or go, an apology, a cry for help (answered or not is another matter), its status. */
     private static final Set<Intent> ALWAYS = EnumSet.of(Intent.STOP, Intent.PAUSE, Intent.RESUME, Intent.GOODBYE, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.SORRY, Intent.INSULT,
-            Intent.STATUS, Intent.FEEL, Intent.FORGET, Intent.THANKS, Intent.HELP, Intent.SETTINGS, Intent.UNDO);
+            Intent.STATUS, Intent.FEEL, Intent.FORGET, Intent.THANKS, Intent.HELP, Intent.SETTINGS, Intent.UNDO, Intent.PRESENT);
     /** Favours: errands, gifts, flights, tricks. A cool Wisp may refuse these; a hurt one usually does. */
     private static final Set<Intent> FAVOURS = EnumSet.of(Intent.FETCH, Intent.GIFT, Intent.STASH, Intent.SORT, Intent.GIVE_TO, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME, Intent.COLOR,
             Intent.TRICK, Intent.PHOTO, Intent.IMPRESSION, Intent.WAYPOINT_GO, Intent.LOCATE, Intent.JOKE, Intent.TIMER, Intent.PING, Intent.COME);
@@ -233,11 +233,7 @@ public final class WispMoods {
         long now = p.level().getGameTime();
         Long last = HIT.get(p.getUUID());
         if (last != null && now - last < 20 * 6) return;                                      // one swing counts once, not every tick of it
-        if (e.getEntity() instanceof Wisp w) {
-            HIT.put(p.getUUID(), now);
-            if (p.getUUID().equals(w.owner())) offence(p, "hit_wisp", 1, "you hit me");
-            else if (w.owner() != null) offence(p, "other_wisp", 1, "you hit someone else's wisp");
-        } else if (e.getEntity() instanceof ServerPlayer other && !other.isCreative() && other.isAlive()) {
+        if (e.getEntity() instanceof ServerPlayer other && !other.isCreative() && other.isAlive()) {
             HIT.put(p.getUUID(), now);
             offence(p, "pvp_hit", 1, null, "you", other.getGameProfile().getName());
         }
@@ -258,36 +254,106 @@ public final class WispMoods {
         }
     }
 
-    /** A summoner scroll used: his craft, souls bound into paper. */
-    @SubscribeEvent
-    public static void usedItem(PlayerInteractEvent.RightClickItem e) {
-        if (e.getEntity() instanceof ServerPlayer p && com.groid.cinematics.lore.helvar.RogueSummon.isScroll(e.getItemStack())) offence(p, "scroll", 1, "you used one of his scrolls");
-    }
-
-    /** A gift held out to it: right-clicked holding something it likes. Once every ten minutes it takes one and is touched. */
+    /** Things it takes as a gift (by item path). Once every ten minutes it takes one and is touched. */
     private static final Set<String> GIFTS = Set.of("poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip", "oxeye_daisy", "cornflower", "lily_of_the_valley",
             "sunflower", "lilac", "rose_bush", "peony", "torchflower", "pitcher_plant", "pink_petals", "spore_blossom", "glow_berries", "sweet_berries", "cookie", "cake", "glowstone_dust", "glowstone", "amethyst_shard",
             "honeycomb", "honey_bottle", "diamond", "emerald", "glow_ink_sac", "lantern", "soul_lantern", "torch", "sea_lantern", "shroomlight", "pumpkin_pie", "golden_apple", "nether_star", "heart_of_the_sea", "music_disc_cat");
+    private static final Set<String> FLOWER_WORDS = Set.of("flower", "flowers", "bouquet", "blossom", "petal", "petals");
 
+    static boolean isGift(net.minecraft.world.item.ItemStack s) {
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
+        return !s.isEmpty() && id != null && (GIFTS.contains(id.getPath()) || s.is(net.minecraft.tags.ItemTags.FLOWERS));
+    }
+
+    /** Right-clicked holding something it likes (rarely possible, as it floats beside them; saying it or tossing it is the usual way). */
     static boolean gift(Wisp w, ServerPlayer p) {
         var held = p.getMainHandItem();
-        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem());
-        if (held.isEmpty() || id == null || !GIFTS.contains(id.getPath()) || !p.getUUID().equals(w.owner())) return false;
-        long now = p.level().getGameTime();
-        if (now - p.getPersistentData().getLong(GIFT_AT) < 20L * 60 * 10) {
-            w.tell(p.getRandom().nextBoolean() ? "You already gave me something. Keep that one. I'm still glowing about the last." : "Save it. I'm still admiring the other one.", true);
-            return true;
+        if (!isGift(held) || !p.getUUID().equals(w.owner())) return false;
+        w.tell(accept(w, p, held, !p.isCreative()), true);
+        return true;
+    }
+
+    /**
+     * A gift said: "here, have a cookie", "this is for you", "I brought you a flower". The thing named (a flower, a cookie, a diamond in their inventory),
+     * else what they hold. Something it cannot take is thanked for and left with them.
+     */
+    static java.util.List<String> present(Wisp w, ServerPlayer p, String text) {
+        java.util.List<String> toks = WispTalk.tokens(text);
+        net.minecraft.world.item.ItemStack pick = null;
+        boolean flower = false;
+        for (String t : toks) flower |= FLOWER_WORDS.contains(t) || FLOWER_WORDS.contains(t + "s");
+        var inv = p.getInventory();
+        java.util.List<net.minecraft.world.item.ItemStack> order = new java.util.ArrayList<>();
+        order.add(p.getMainHandItem());
+        order.add(p.getOffhandItem());
+        order.addAll(inv.items);
+        for (var s : order) {
+            if (!isGift(s)) continue;
+            if (flower && s.is(net.minecraft.tags.ItemTags.FLOWERS)) { pick = s; break; }
+            java.util.List<String> q = new java.util.ArrayList<>();
+            for (String t : toks) if (t.length() >= 4 && WispItems.matches(s.getItem(), java.util.List.of(t))) q.add(t);
+            if (!q.isEmpty()) { pick = s; break; }
         }
+        var held = p.getMainHandItem();
+        if (pick == null && isGift(held)) pick = held;
+        if (pick == null) {
+            if (held.isEmpty()) return java.util.List.of(p.getRandom().nextBoolean() ? "That's sweet. But your hands are empty. Is it an invisible gift?" : "For me? ...I don't see anything. Hold it, or toss it to me.");
+            String name = held.getHoverName().getString().toLowerCase(java.util.Locale.ROOT);
+            return java.util.List.of(p.getRandom().nextBoolean() ? "That's kind of you. But I can't hold a " + name + ". Something that glows? A flower? A cookie?" : "Thank you, really. Keep the " + name + ", though. I like shiny things, flowers and cookies.");
+        }
+        return java.util.List.of(accept(w, p, pick, !p.isCreative()));
+    }
+
+    /** What it says to a gift; {@code take}: one is taken from that stack (a tossed one is taken from the ground). */
+    static String accept(Wisp w, ServerPlayer p, net.minecraft.world.item.ItemStack held, boolean take) {
+        long now = p.level().getGameTime();
+        if (now - p.getPersistentData().getLong(GIFT_AT) < 20L * 60 * 10)
+            return p.getRandom().nextBoolean() ? "You already gave me something. Keep that one. I'm still glowing about the last." : "Save it. I'm still admiring the other one.";
         p.getPersistentData().putLong(GIFT_AT, now);
         String name = held.getHoverName().getString();
-        if (!p.isCreative()) held.shrink(1);
+        if (take) held.shrink(1);
         WispFeelings.kindness(p, 3, now);
         if (WispFeelings.grudge(p, now) > 0) WispFeelings.apology(p, now);                  // a gift is a kind of sorry
         WispRecall.event(p, "gift", "you gave me " + name.toLowerCase(java.util.Locale.ROOT));
         ((ServerLevel) p.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);
         String line = WispLines.say(p, "kind_gift", "item", name);
-        w.tell(line != null ? line : "For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.", true);
-        return true;
+        return line != null ? line : "For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.";
+    }
+
+    private record Toss(net.minecraft.world.entity.item.ItemEntity item, UUID player, long until) {}
+
+    private static final java.util.List<Toss> TOSSED = new java.util.ArrayList<>();
+
+    /** A gift tossed to it (dropped while looking at it, within a few blocks): it catches it. Anything else dropped is none of its business. */
+    @SubscribeEvent
+    public static void tossed(net.minecraftforge.event.entity.item.ItemTossEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel level) || !isGift(e.getEntity().getItem())) return;
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.leaving()) return;
+        var eye = p.getEyePosition();
+        var to = w.position().add(0, w.getBbHeight() / 2, 0).subtract(eye);
+        double d = to.length();
+        if (d > 6 || d < 1e-3 || p.getLookAngle().dot(to.scale(1 / d)) < Math.cos(Math.toRadians(d < 2 ? 40 : 25))) return;
+        TOSSED.add(new Toss(e.getEntity(), p.getUUID(), level.getGameTime() + 20));
+    }
+
+    /** Catches what was tossed to it (a moment after, so the throw is seen). From the server tick. */
+    static void catches(net.minecraft.server.MinecraftServer server) {
+        if (TOSSED.isEmpty()) return;
+        for (var it = TOSSED.iterator(); it.hasNext(); ) {
+            Toss t = it.next();
+            if (t.item.tickCount < 4 && t.item.isAlive()) continue;
+            it.remove();
+            ServerPlayer p = server.getPlayerList().getPlayer(t.player);
+            if (p == null || !t.item.isAlive() || t.item.level() != p.level() || p.level().getGameTime() > t.until) continue;
+            Wisp w = Wisps.existing((ServerLevel) p.level(), p);
+            if (w == null || w.leaving()) continue;
+            var stack = t.item.getItem();
+            String line = accept(w, p, stack, true);
+            if (stack.isEmpty()) t.item.discard();
+            else t.item.setItem(stack);
+            w.reply(java.util.List.of(line));
+        }
     }
 
     // taking from another player's chests: counted when it was opened and when it is closed again

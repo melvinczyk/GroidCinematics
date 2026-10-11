@@ -198,11 +198,12 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     }
 
     public static final class Model extends EntityModel<Wisp> {
-        private final ModelPart root, body, tail, mouth;
+        private final ModelPart root, wisp, body, tail, mouth;
 
         public Model(ModelPart root) {
             this.root = root;
-            this.body = root.getChild("wisp").getChild("body");
+            this.wisp = root.getChild("wisp");
+            this.body = wisp.getChild("body");
             this.tail = body.getChild("tail");
             this.mouth = body.getChild("mouth");
         }
@@ -218,10 +219,22 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
         @Override
         public void setupAnim(Wisp w, float limb, float limbAmount, float age, float headYaw, float headPitch) {
-            body.xRot = (float) Math.sin(age * 0.09F) * 0.12F;
-            body.zRot = (float) Math.cos(age * 0.07F) * 0.12F;
-            tail.yRot = age * 0.18F;
-            tail.xRot = (float) Math.sin(age * 0.2F) * 0.2F;
+            // the Nether Expansion wisp's own idle, as its keyframes have it (2 s loop): a quick one-pixel bob, the body tilting round a slow square,
+            // and the flame of its tail stretching and settling. The tail never turns: a spinning skirt read as tentacles.
+            float sec = age / 20F;
+            float bob = sec % 0.5F / 0.25F;
+            wisp.y = 24F - (bob <= 1F ? 1F - bob : bob - 1F);
+            float loop = sec % 2F / 0.5F;                                                    // which of the four legs of the tilt, and how far along
+            int leg = (int) loop;
+            float f = loop - leg;
+            float[][] corner = {{12.5F, 12.5F}, {12.5F, -12.5F}, {-12.5F, -12.5F}, {-12.5F, 12.5F}};
+            float[] a = corner[leg % 4], b = corner[(leg + 1) % 4];
+            body.xRot = (a[0] + (b[0] - a[0]) * f) * Mth.DEG_TO_RAD;
+            body.zRot = (a[1] + (b[1] - a[1]) * f) * Mth.DEG_TO_RAD;
+            body.yRot = 0F;
+            tail.xRot = tail.yRot = tail.zRot = 0F;
+            float pulse = sec % 1F / 0.5F;
+            tail.yScale = 1F + 0.3F * (pulse <= 1F ? 1F - pulse : pulse - 1F);
             // talking: the glowing mouth goes (it is the body's own colour then) and comes back, quickly, only for as long as the words take; at rest it is open
             String said = w.said();
             boolean talking = !said.isEmpty() && w.bubbleAge(0F) < 6 + said.length() * 0.8F;

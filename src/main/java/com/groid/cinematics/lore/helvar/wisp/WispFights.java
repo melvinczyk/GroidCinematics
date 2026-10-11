@@ -61,6 +61,7 @@ public final class WispFights {
             f.foeHp = other.getMaxHealth();
             f.foe = WispMind.nameOf(other.getType());
             f.boss |= isBoss(other);
+            WispOpinion.note(p, other.getType());                              // what they are fighting is what "it" is
         }
         return f;
     }

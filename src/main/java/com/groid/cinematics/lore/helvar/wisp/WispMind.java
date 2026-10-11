@@ -77,6 +77,8 @@ public final class WispMind {
         boolean brainAsks;                           // the brain has a reading of this message to ask about: only a close Q&A match answers it instead
         Pending pend;
         final WispContext.Frame frame = new WispContext.Frame();
+        final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();     // the rest of "sort my stuff and then turn red", done in turn
+        long queueUntil;
     }
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
@@ -163,8 +165,44 @@ public final class WispMind {
         if (own != null && WispPlayers.named(speaker, WispTalk.tokens(text)) != null) own.convoUntil = 0;     // they said another player's name: it is for them
     }
 
-    /** {@code convo}: not named, but it is out and they have been talking to it, so a plausible message is taken as meant for it. */
+    /**
+     * {@code convo}: not named, but it is out and they have been talking to it, so a plausible message is taken as meant for it. A message holding several
+     * requests ("sort my inventory and then turn red") is done one request at a time: the first now, each next one when it is free and has said its piece.
+     */
     public static void hear(ServerPlayer p, String text, boolean named, boolean convo) {
+        Memory m = MEM.get(p.getUUID());
+        if (m != null) m.queue.clear();                                  // something new was said: what was left of the last message is dropped
+        List<String> parts = WispContext.split(text);
+        hear1(p, parts.get(0), named, convo);
+        if (parts.size() < 2 || !(p.level() instanceof ServerLevel level)) return;
+        m = MEM.get(p.getUUID());
+        if (m == null || m.at != level.getGameTime()) return;              // it was not taken as said to it
+        m.queue.addAll(parts.subList(1, parts.size()));
+        m.queueUntil = level.getGameTime() + 20 * 180;
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] then {}", m.queue);
+    }
+
+    /** From the server tick: the next request of a message that held several, once its Wisp is free (not on an errand) and quiet. */
+    static void drain(net.minecraft.server.MinecraftServer server) {
+        for (var e : new ArrayList<>(MEM.entrySet())) {
+            Memory m = e.getValue();
+            if (m.queue.isEmpty()) continue;
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p == null || !(p.level() instanceof ServerLevel level) || level.getGameTime() > m.queueUntil) {
+                m.queue.clear();
+                continue;
+            }
+            Wisp w = Wisps.existing(level, p);
+            if (w == null || w.leaving()) {
+                m.queue.clear();
+                continue;
+            }
+            if (w.busy() && !w.sweeping() || !w.idleQuiet() || level.getGameTime() - m.at < 10) continue;
+            hear1(p, m.queue.poll(), true, false);
+        }
+    }
+
+    private static void hear1(ServerPlayer p, String text, boolean named, boolean convo) {
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return;
         Wisps.Mood mood = Wisps.mood(p);
         if (mood == Wisps.Mood.OFF && !named) return;
@@ -175,6 +213,14 @@ public final class WispMind {
         m.said = text;
         WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now);      // "no wait, blue" after "turn red" is "turn blue"
         Parse parse = heard.parse();
+        if (!heard.changed() && (parse.intent() == Intent.UNKNOWN || parse.score() < 2.6 || parse.intent() == Intent.CHAT)) {   // "what does it drop", after blazes came up
+            String leaned = WispOpinion.lean(level, p, text);
+            if (leaned != null) {
+                text = leaned;
+                parse = WispTalk.parse(text);
+            }
+        }
+        WispOpinion.noteFrom(p, said);                                         // what they named becomes what "it" is next time
         List<String> toks = WispTalk.tokens(text);
         if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
@@ -247,13 +293,17 @@ public final class WispMind {
             }
         }
         if (m.guess != null && now <= m.guessUntil && (parse.intent() == Intent.YES || parse.intent() == Intent.NO || parse.intent() == Intent.STOP)) {
-            if (parse.intent() == Intent.YES) {                              // yes: what they first said, read as what it guessed
+            if (parse.intent() == Intent.YES) {                              // yes: what they first said, read as what it guessed (and learned: WispLearn)
                 if (!m.guessText.isEmpty()) {
+                    WispLearn.yes(m.guessText, m.guess);
                     text = m.guessText;
                     toks = WispTalk.tokens(text);
                 }
                 parse = new Parse(m.guess, WispTalk.slotFor(m.guess, text), 3, null);
-            } else parse = new Parse(Intent.ACK, "", 1.5, null);
+            } else {
+                if (parse.intent() == Intent.NO && !m.guessText.isEmpty()) WispLearn.no(m.guessText, m.guess);
+                parse = new Parse(Intent.ACK, "", 1.5, null);
+            }
             m.guess = null;
             m.guessText = "";
         }
@@ -420,7 +470,7 @@ public final class WispMind {
                 for (Item it : m.pend.options()) if (t.length() >= 3 && WispItems.name(it).toLowerCase().contains(t)) return true;
             }
         }
-        if (m.guess != null && now <= m.guessUntil && (in == Intent.YES || in == Intent.NO) && toks.size() <= 3) return true;
+        if ((m.guess != null && now <= m.guessUntil || WispRoutine.pending(p, now)) && (in == Intent.YES || in == Intent.NO) && toks.size() <= 3) return true;
         if (!w.spokeWithin(20 * 10) || toks.size() > 4 || parse.score() < 1.6) return false;
         return in == Intent.SILENCE || in == Intent.GO_AWAY || in == Intent.THANKS || in == Intent.LAUGH;
     }
@@ -495,7 +545,8 @@ public final class WispMind {
             if (qa != null) return L(fill(qa, level, p));
         }
         if (parse.intent() == Intent.YES || parse.intent() == Intent.NO) {                  // an answer to "want me to start again?"
-            List<String> offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
+            List<String> offer = WispRoutine.answer(level, p, w, parse.intent() == Intent.YES);   // "sort your stuff?" "yes"
+            if (offer == null) offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
             if (offer != null) return offer;
         }
         switch (parse.intent()) {
@@ -504,6 +555,8 @@ public final class WispMind {
             case GIVE_TO:
                 return WispGive.give(level, p, w, text);
             case KNOW: {
+                List<String> worked = WispReason.answer(level, p, text);
+                if (worked != null) return worked;
                 List<String> known = WispKnowledge.answer(level, p, text);
                 if (known != null) return known;
                 Parse plain = WispTalk.cuesOnly(text);                               // not a thing the game knows of: what the words say without the question
@@ -512,6 +565,15 @@ public final class WispMind {
             }
             case FEEL:
                 return feel(level, p, w, parse.slot(), m);
+            case PRESENT:
+                return WispMoods.present(w, p, text);
+            case OPINION: {
+                List<String> view = WispOpinion.answer(level, p, text);
+                if (view != null) return view;
+                String qa = WispQA.answer(text, temper, 0.6);                       // "do you like cake": a written answer, if there is one
+                if (qa != null) return L(fill(qa, level, p));
+                return unknown(parse, m, level, p, w, text);
+            }
             case TELL: {
                 String line = WispRecall.learn(p, WispMemory.read(text));
                 WispFeelings.kindness(p, 0.5, now);                                    // being told things is a kind of trust
@@ -542,6 +604,7 @@ public final class WispMind {
                 String why = WispStash.check(level, p);
                 if (why != null) return L(why);
                 w.stash();
+                WispRoutine.done(p, WispRoutine.Chore.STASH, p.blockPosition());
                 return L(any(r, new String[]{"On it. I'll fetch your things and take them over to your chests.", "Right. Taking your stuff to the chests, one at a time.", "On my way. Don't move too fast, I'm carrying things."}));
             }
             case UNDO:
@@ -552,7 +615,8 @@ public final class WispMind {
                 return WispPlayers.report(level, p, WispPlayers.named(p, WispTalk.tokens(text)), temper);
             case HELLO:
                 if (WispTalk.tokens(text).isEmpty()) return L(m.fresh ? "Here! What's up?" : "Yes?");
-                return L(any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
+                String hi = WispSituation.hello(level, p);
+                return L(hi != null ? hi : any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
             case ALERT:
                 return WispGifts.aid(level, p, w);
             case STATS:
@@ -664,8 +728,12 @@ public final class WispMind {
                 return L(any(r, JOKES));
             case WHO:
                 return L(any(r, WHO), "A soul he never wrote down, I think. I'd like to keep it that way.");
-            case HOWRU:
-                return L(any(r, HOWRU));
+            case HOWRU: {
+                String now0 = WispSituation.howAreYou(level, p);                 // on two hearts, in a storm, in the Nether: it answers about that
+                return L(now0 != null ? now0 : any(r, HOWRU));
+            }
+            case ADVICE:
+                return WispSituation.advice(level, p);
             case LAUGH:
                 return L(any(r, LAUGHS));
             case ACK:
@@ -1824,7 +1892,7 @@ public final class WispMind {
         }
         WispUnknownLog.add(text);
         m.lost++;
-        if (parse.guess() != null && m.guessTries < 2) {                       // a guess it asked about twice and did not hear a yes or no to is dropped
+        if (parse.guess() != null && m.guessTries < 2 && !WispLearn.refused(text, parse.guess())) {                       // a guess it asked about twice and did not hear a yes or no to is dropped
             m.guessTries++;
             m.guess = parse.guess();
             m.guessText = text;

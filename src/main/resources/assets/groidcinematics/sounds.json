@@ -1,4 +1,5 @@
 {
+  "host.warhorn": {"sounds": [{"name": "groidcinematics:host/warhorn", "attenuation_distance": 200}]},
   "host.boom": {"sounds": [{"name": "groidcinematics:host/boom1", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom2", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom3", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom4", "attenuation_distance": 80}, {"name": "groidcinematics:host/boom5", "attenuation_distance": 80}]},
   "music.helvar.calm": {"sounds": [{"name": "groidcinematics:music/helvar_calm", "stream": true}]},
   "music.helvar.war": {"sounds": [{"name": "groidcinematics:music/helvar_war", "stream": true}]},

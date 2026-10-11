@@ -99,7 +99,9 @@ public final class WispLines {
     /** A line of {@code id} as it would say it to {@code p} now, {@code {me}} and {@code {dim}} filled. */
     static String say(ServerPlayer p, String id, String... vars) {
         String line = pick(id, temper(p), p.getRandom(), vars);
-        return line == null ? null : line.replace("{me}", WispRecall.call(p)).replace("{dim}", WispKnow.dimName((net.minecraft.server.level.ServerLevel) p.level()));
+        if (line == null) return null;
+        line = line.replace("{me}", WispRecall.call(p)).replace("{dim}", WispKnow.dimName((net.minecraft.server.level.ServerLevel) p.level()));
+        return line.isEmpty() || !Character.isLowerCase(line.charAt(0)) ? line : Character.toUpperCase(line.charAt(0)) + line.substring(1);     // "{what} is cosy" -> "Your base is cosy"
     }
 
     /** The sections and how many lines each has: for the test harness. */

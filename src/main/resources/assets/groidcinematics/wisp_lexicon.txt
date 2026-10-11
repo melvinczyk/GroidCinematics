@@ -1201,7 +1201,6 @@ C|HELP|2.0|what functions do you have
 C|HELP|2.0|what options do you have
 C|HELP|2.0|what powers do you have
 C|HELP|2.0|what should i ask you
-C|HELP|2.0|what should i do
 C|HELP|2.0|what should i say to you
 C|HELP|2.0|what should i tell you
 C|HELP|2.0|what skills do you have
@@ -1564,7 +1563,6 @@ C|JOKE|2.0|im bored to death
 C|JOKE|2.0|im bored to tears
 C|JOKE|2.0|im dying of boredom
 C|JOKE|2.0|im really bored
-C|JOKE|2.0|im so bored
 C|JOKE|2.0|joke please
 C|JOKE|2.0|know any cool facts
 C|JOKE|2.0|know any facts
@@ -1575,7 +1573,6 @@ C|JOKE|2.0|lighten the mood
 C|JOKE|2.0|make me giggle
 C|JOKE|2.0|make me laugh wisp
 C|JOKE|2.0|make me smile
-C|JOKE|2.0|nothing to do
 C|JOKE|2.0|pun please
 C|JOKE|2.0|random fact
 C|JOKE|2.0|riddle please
@@ -9729,3 +9726,510 @@ C|FORGET|3.2|forget about me
 C|FORGET|3.2|forget everything about me
 C|FORGET|3.2|forget what you know about me
 R|FORGET|3.2|forget my (favou?rite|fav|pet|dog|cat|name)
+# a gift for the Wisp: what they hold, or the thing named (WispMoods.present)
+C|PRESENT|3.0|this is for you
+C|PRESENT|3.0|this ones for you
+C|PRESENT|3.0|these are for you
+C|PRESENT|3.0|its for you
+C|PRESENT|3.0|i got you something
+C|PRESENT|3.0|i brought you something
+C|PRESENT|3.0|something for you
+C|PRESENT|3.0|present for you
+C|PRESENT|3.0|gift for you
+C|PRESENT|3.0|my gift to you
+C|PRESENT|3.0|here have this
+C|PRESENT|3.0|take this gift
+C|PRESENT|3.0|accept my gift
+C|PRESENT|3.0|take my gift
+C|PRESENT|3.0|catch this
+C|PRESENT|3.0|i want to give you something
+C|PRESENT|3.0|can i give you something
+C|PRESENT|3.0|let me give you something
+C|PRESENT|3.0|i want to give you a gift
+C|PRESENT|3.0|i got you a present
+C|PRESENT|3.0|i got you a gift
+C|PRESENT|3.0|made this for you
+C|PRESENT|3.0|picked this for you
+C|PRESENT|3.0|bought you something
+C|PRESENT|3.0|here this is yours
+C|PRESENT|3.0|its yours now
+C|PRESENT|3.0|you can have this
+C|PRESENT|3.0|you deserve this
+C|PRESENT|3.0|you deserve a treat
+C|PRESENT|3.0|treat for you
+C|PRESENT|3.2|here have a cookie
+C|PRESENT|3.2|here have a flower
+C|PRESENT|3.2|here have a poppy
+C|PRESENT|3.2|here have a dandelion
+C|PRESENT|3.2|here have a diamond
+C|PRESENT|3.2|here have an emerald
+C|PRESENT|3.2|here have a cake
+C|PRESENT|3.2|here have a gift
+C|PRESENT|3.2|here have a present
+C|PRESENT|3.2|here have a treat
+C|PRESENT|3.2|here have a snack
+C|PRESENT|3.2|here have a glowstone
+C|PRESENT|3.2|here have a lantern
+C|PRESENT|3.2|here have a torch
+C|PRESENT|3.2|here have a berry
+C|PRESENT|3.2|here have a berries
+C|PRESENT|3.2|here have an amethyst
+C|PRESENT|3.2|here have a tulip
+C|PRESENT|3.2|here have a rose
+C|PRESENT|3.2|here have a daisy
+C|PRESENT|3.2|here have an orchid
+C|PRESENT|3.2|here have a pie
+C|PRESENT|3.2|here have a golden apple
+C|PRESENT|3.2|here have a honey
+C|PRESENT|3.2|here have a sunflower
+C|PRESENT|3.2|here have a lilac
+C|PRESENT|3.2|here have a peony
+C|PRESENT|3.2|here have a cornflower
+C|PRESENT|3.2|have a cookie on me
+C|PRESENT|3.2|have a flower on me
+C|PRESENT|3.2|have a poppy on me
+C|PRESENT|3.2|have a dandelion on me
+C|PRESENT|3.2|have a diamond on me
+C|PRESENT|3.2|have an emerald on me
+C|PRESENT|3.2|have a cake on me
+C|PRESENT|3.2|have a gift on me
+C|PRESENT|3.2|have a present on me
+C|PRESENT|3.2|have a treat on me
+C|PRESENT|3.2|have a snack on me
+C|PRESENT|3.2|have a glowstone on me
+C|PRESENT|3.2|have a lantern on me
+C|PRESENT|3.2|have a torch on me
+C|PRESENT|3.2|have a berry on me
+C|PRESENT|3.2|have a berries on me
+C|PRESENT|3.2|have an amethyst on me
+C|PRESENT|3.2|have a tulip on me
+C|PRESENT|3.2|have a rose on me
+C|PRESENT|3.2|have a daisy on me
+C|PRESENT|3.2|have an orchid on me
+C|PRESENT|3.2|have a pie on me
+C|PRESENT|3.2|have a golden apple on me
+C|PRESENT|3.2|have a honey on me
+C|PRESENT|3.2|have a sunflower on me
+C|PRESENT|3.2|have a lilac on me
+C|PRESENT|3.2|have a peony on me
+C|PRESENT|3.2|have a cornflower on me
+C|PRESENT|3.2|you can have a cookie
+C|PRESENT|3.2|you can have a flower
+C|PRESENT|3.2|you can have a poppy
+C|PRESENT|3.2|you can have a dandelion
+C|PRESENT|3.2|you can have a diamond
+C|PRESENT|3.2|you can have an emerald
+C|PRESENT|3.2|you can have a cake
+C|PRESENT|3.2|you can have a gift
+C|PRESENT|3.2|you can have a present
+C|PRESENT|3.2|you can have a treat
+C|PRESENT|3.2|you can have a snack
+C|PRESENT|3.2|you can have a glowstone
+C|PRESENT|3.2|you can have a lantern
+C|PRESENT|3.2|you can have a torch
+C|PRESENT|3.2|you can have a berry
+C|PRESENT|3.2|you can have a berries
+C|PRESENT|3.2|you can have an amethyst
+C|PRESENT|3.2|you can have a tulip
+C|PRESENT|3.2|you can have a rose
+C|PRESENT|3.2|you can have a daisy
+C|PRESENT|3.2|you can have an orchid
+C|PRESENT|3.2|you can have a pie
+C|PRESENT|3.2|you can have a golden apple
+C|PRESENT|3.2|you can have a honey
+C|PRESENT|3.2|you can have a sunflower
+C|PRESENT|3.2|you can have a lilac
+C|PRESENT|3.2|you can have a peony
+C|PRESENT|3.2|you can have a cornflower
+C|PRESENT|3.2|have yourself a cookie
+C|PRESENT|3.2|have yourself a flower
+C|PRESENT|3.2|have yourself a poppy
+C|PRESENT|3.2|have yourself a dandelion
+C|PRESENT|3.2|have yourself a diamond
+C|PRESENT|3.2|have yourself an emerald
+C|PRESENT|3.2|have yourself a cake
+C|PRESENT|3.2|have yourself a gift
+C|PRESENT|3.2|have yourself a present
+C|PRESENT|3.2|have yourself a treat
+C|PRESENT|3.2|have yourself a snack
+C|PRESENT|3.2|have yourself a glowstone
+C|PRESENT|3.2|have yourself a lantern
+C|PRESENT|3.2|have yourself a torch
+C|PRESENT|3.2|have yourself a berry
+C|PRESENT|3.2|have yourself a berries
+C|PRESENT|3.2|have yourself an amethyst
+C|PRESENT|3.2|have yourself a tulip
+C|PRESENT|3.2|have yourself a rose
+C|PRESENT|3.2|have yourself a daisy
+C|PRESENT|3.2|have yourself an orchid
+C|PRESENT|3.2|have yourself a pie
+C|PRESENT|3.2|have yourself a golden apple
+C|PRESENT|3.2|have yourself a honey
+C|PRESENT|3.2|have yourself a sunflower
+C|PRESENT|3.2|have yourself a lilac
+C|PRESENT|3.2|have yourself a peony
+C|PRESENT|3.2|have yourself a cornflower
+C|PRESENT|3.2|here is a cookie
+C|PRESENT|3.2|here is a flower
+C|PRESENT|3.2|here is a poppy
+C|PRESENT|3.2|here is a dandelion
+C|PRESENT|3.2|here is a diamond
+C|PRESENT|3.2|here is an emerald
+C|PRESENT|3.2|here is a cake
+C|PRESENT|3.2|here is a gift
+C|PRESENT|3.2|here is a present
+C|PRESENT|3.2|here is a treat
+C|PRESENT|3.2|here is a snack
+C|PRESENT|3.2|here is a glowstone
+C|PRESENT|3.2|here is a lantern
+C|PRESENT|3.2|here is a torch
+C|PRESENT|3.2|here is a berry
+C|PRESENT|3.2|here is a berries
+C|PRESENT|3.2|here is an amethyst
+C|PRESENT|3.2|here is a tulip
+C|PRESENT|3.2|here is a rose
+C|PRESENT|3.2|here is a daisy
+C|PRESENT|3.2|here is an orchid
+C|PRESENT|3.2|here is a pie
+C|PRESENT|3.2|here is a golden apple
+C|PRESENT|3.2|here is a honey
+C|PRESENT|3.2|here is a sunflower
+C|PRESENT|3.2|here is a lilac
+C|PRESENT|3.2|here is a peony
+C|PRESENT|3.2|here is a cornflower
+C|PRESENT|3.2|heres a cookie
+C|PRESENT|3.2|heres a flower
+C|PRESENT|3.2|heres a poppy
+C|PRESENT|3.2|heres a dandelion
+C|PRESENT|3.2|heres a diamond
+C|PRESENT|3.2|heres an emerald
+C|PRESENT|3.2|heres a cake
+C|PRESENT|3.2|heres a gift
+C|PRESENT|3.2|heres a present
+C|PRESENT|3.2|heres a treat
+C|PRESENT|3.2|heres a snack
+C|PRESENT|3.2|heres a glowstone
+C|PRESENT|3.2|heres a lantern
+C|PRESENT|3.2|heres a torch
+C|PRESENT|3.2|heres a berry
+C|PRESENT|3.2|heres a berries
+C|PRESENT|3.2|heres an amethyst
+C|PRESENT|3.2|heres a tulip
+C|PRESENT|3.2|heres a rose
+C|PRESENT|3.2|heres a daisy
+C|PRESENT|3.2|heres an orchid
+C|PRESENT|3.2|heres a pie
+C|PRESENT|3.2|heres a golden apple
+C|PRESENT|3.2|heres a honey
+C|PRESENT|3.2|heres a sunflower
+C|PRESENT|3.2|heres a lilac
+C|PRESENT|3.2|heres a peony
+C|PRESENT|3.2|heres a cornflower
+C|PRESENT|3.2|here take a cookie
+C|PRESENT|3.2|here take a flower
+C|PRESENT|3.2|here take a poppy
+C|PRESENT|3.2|here take a dandelion
+C|PRESENT|3.2|here take a diamond
+C|PRESENT|3.2|here take an emerald
+C|PRESENT|3.2|here take a cake
+C|PRESENT|3.2|here take a gift
+C|PRESENT|3.2|here take a present
+C|PRESENT|3.2|here take a treat
+C|PRESENT|3.2|here take a snack
+C|PRESENT|3.2|here take a glowstone
+C|PRESENT|3.2|here take a lantern
+C|PRESENT|3.2|here take a torch
+C|PRESENT|3.2|here take a berry
+C|PRESENT|3.2|here take a berries
+C|PRESENT|3.2|here take an amethyst
+C|PRESENT|3.2|here take a tulip
+C|PRESENT|3.2|here take a rose
+C|PRESENT|3.2|here take a daisy
+C|PRESENT|3.2|here take an orchid
+C|PRESENT|3.2|here take a pie
+C|PRESENT|3.2|here take a golden apple
+C|PRESENT|3.2|here take a honey
+C|PRESENT|3.2|here take a sunflower
+C|PRESENT|3.2|here take a lilac
+C|PRESENT|3.2|here take a peony
+C|PRESENT|3.2|here take a cornflower
+C|PRESENT|3.2|you want a cookie
+C|PRESENT|3.2|you want a flower
+C|PRESENT|3.2|you want a poppy
+C|PRESENT|3.2|you want a dandelion
+C|PRESENT|3.2|you want a diamond
+C|PRESENT|3.2|you want an emerald
+C|PRESENT|3.2|you want a cake
+C|PRESENT|3.2|you want a gift
+C|PRESENT|3.2|you want a present
+C|PRESENT|3.2|you want a treat
+C|PRESENT|3.2|you want a snack
+C|PRESENT|3.2|you want a glowstone
+C|PRESENT|3.2|you want a lantern
+C|PRESENT|3.2|you want a torch
+C|PRESENT|3.2|you want a berry
+C|PRESENT|3.2|you want a berries
+C|PRESENT|3.2|you want an amethyst
+C|PRESENT|3.2|you want a tulip
+C|PRESENT|3.2|you want a rose
+C|PRESENT|3.2|you want a daisy
+C|PRESENT|3.2|you want an orchid
+C|PRESENT|3.2|you want a pie
+C|PRESENT|3.2|you want a golden apple
+C|PRESENT|3.2|you want a honey
+C|PRESENT|3.2|you want a sunflower
+C|PRESENT|3.2|you want a lilac
+C|PRESENT|3.2|you want a peony
+C|PRESENT|3.2|you want a cornflower
+C|PRESENT|3.2|i got you a cookie
+C|PRESENT|3.2|i got you a flower
+C|PRESENT|3.2|i got you a poppy
+C|PRESENT|3.2|i got you a dandelion
+C|PRESENT|3.2|i got you a diamond
+C|PRESENT|3.2|i got you an emerald
+C|PRESENT|3.2|i got you a cake
+C|PRESENT|3.2|i got you a gift
+C|PRESENT|3.2|i got you a present
+C|PRESENT|3.2|i got you a treat
+C|PRESENT|3.2|i got you a snack
+C|PRESENT|3.2|i got you a glowstone
+C|PRESENT|3.2|i got you a lantern
+C|PRESENT|3.2|i got you a torch
+C|PRESENT|3.2|i got you a berry
+C|PRESENT|3.2|i got you a berries
+C|PRESENT|3.2|i got you an amethyst
+C|PRESENT|3.2|i got you a tulip
+C|PRESENT|3.2|i got you a rose
+C|PRESENT|3.2|i got you a daisy
+C|PRESENT|3.2|i got you an orchid
+C|PRESENT|3.2|i got you a pie
+C|PRESENT|3.2|i got you a golden apple
+C|PRESENT|3.2|i got you a honey
+C|PRESENT|3.2|i got you a sunflower
+C|PRESENT|3.2|i got you a lilac
+C|PRESENT|3.2|i got you a peony
+C|PRESENT|3.2|i got you a cornflower
+C|PRESENT|3.2|i brought you a cookie
+C|PRESENT|3.2|i brought you a flower
+C|PRESENT|3.2|i brought you a poppy
+C|PRESENT|3.2|i brought you a dandelion
+C|PRESENT|3.2|i brought you a diamond
+C|PRESENT|3.2|i brought you an emerald
+C|PRESENT|3.2|i brought you a cake
+C|PRESENT|3.2|i brought you a gift
+C|PRESENT|3.2|i brought you a present
+C|PRESENT|3.2|i brought you a treat
+C|PRESENT|3.2|i brought you a snack
+C|PRESENT|3.2|i brought you a glowstone
+C|PRESENT|3.2|i brought you a lantern
+C|PRESENT|3.2|i brought you a torch
+C|PRESENT|3.2|i brought you a berry
+C|PRESENT|3.2|i brought you a berries
+C|PRESENT|3.2|i brought you an amethyst
+C|PRESENT|3.2|i brought you a tulip
+C|PRESENT|3.2|i brought you a rose
+C|PRESENT|3.2|i brought you a daisy
+C|PRESENT|3.2|i brought you an orchid
+C|PRESENT|3.2|i brought you a pie
+C|PRESENT|3.2|i brought you a golden apple
+C|PRESENT|3.2|i brought you a honey
+C|PRESENT|3.2|i brought you a sunflower
+C|PRESENT|3.2|i brought you a lilac
+C|PRESENT|3.2|i brought you a peony
+C|PRESENT|3.2|i brought you a cornflower
+C|PRESENT|3.2|i made you a cookie
+C|PRESENT|3.2|i made you a flower
+C|PRESENT|3.2|i made you a poppy
+C|PRESENT|3.2|i made you a dandelion
+C|PRESENT|3.2|i made you a diamond
+C|PRESENT|3.2|i made you an emerald
+C|PRESENT|3.2|i made you a cake
+C|PRESENT|3.2|i made you a gift
+C|PRESENT|3.2|i made you a present
+C|PRESENT|3.2|i made you a treat
+C|PRESENT|3.2|i made you a snack
+C|PRESENT|3.2|i made you a glowstone
+C|PRESENT|3.2|i made you a lantern
+C|PRESENT|3.2|i made you a torch
+C|PRESENT|3.2|i made you a berry
+C|PRESENT|3.2|i made you a berries
+C|PRESENT|3.2|i made you an amethyst
+C|PRESENT|3.2|i made you a tulip
+C|PRESENT|3.2|i made you a rose
+C|PRESENT|3.2|i made you a daisy
+C|PRESENT|3.2|i made you an orchid
+C|PRESENT|3.2|i made you a pie
+C|PRESENT|3.2|i made you a golden apple
+C|PRESENT|3.2|i made you a honey
+C|PRESENT|3.2|i made you a sunflower
+C|PRESENT|3.2|i made you a lilac
+C|PRESENT|3.2|i made you a peony
+C|PRESENT|3.2|i made you a cornflower
+C|PRESENT|3.2|i picked you a cookie
+C|PRESENT|3.2|i picked you a flower
+C|PRESENT|3.2|i picked you a poppy
+C|PRESENT|3.2|i picked you a dandelion
+C|PRESENT|3.2|i picked you a diamond
+C|PRESENT|3.2|i picked you an emerald
+C|PRESENT|3.2|i picked you a cake
+C|PRESENT|3.2|i picked you a gift
+C|PRESENT|3.2|i picked you a present
+C|PRESENT|3.2|i picked you a treat
+C|PRESENT|3.2|i picked you a snack
+C|PRESENT|3.2|i picked you a glowstone
+C|PRESENT|3.2|i picked you a lantern
+C|PRESENT|3.2|i picked you a torch
+C|PRESENT|3.2|i picked you a berry
+C|PRESENT|3.2|i picked you a berries
+C|PRESENT|3.2|i picked you an amethyst
+C|PRESENT|3.2|i picked you a tulip
+C|PRESENT|3.2|i picked you a rose
+C|PRESENT|3.2|i picked you a daisy
+C|PRESENT|3.2|i picked you an orchid
+C|PRESENT|3.2|i picked you a pie
+C|PRESENT|3.2|i picked you a golden apple
+C|PRESENT|3.2|i picked you a honey
+C|PRESENT|3.2|i picked you a sunflower
+C|PRESENT|3.2|i picked you a lilac
+C|PRESENT|3.2|i picked you a peony
+C|PRESENT|3.2|i picked you a cornflower
+C|PRESENT|3.2|a cookie for you
+C|PRESENT|3.2|a flower for you
+C|PRESENT|3.2|a poppy for you
+C|PRESENT|3.2|a dandelion for you
+C|PRESENT|3.2|a diamond for you
+C|PRESENT|3.2|a emerald for you
+C|PRESENT|3.2|a cake for you
+C|PRESENT|3.2|a snack for you
+C|PRESENT|3.2|a glowstone for you
+C|PRESENT|3.2|a lantern for you
+C|PRESENT|3.2|a torch for you
+C|PRESENT|3.2|a berry for you
+C|PRESENT|3.2|a berries for you
+C|PRESENT|3.2|a amethyst for you
+C|PRESENT|3.2|a tulip for you
+C|PRESENT|3.2|a rose for you
+C|PRESENT|3.2|a daisy for you
+C|PRESENT|3.2|a orchid for you
+C|PRESENT|3.2|a pie for you
+C|PRESENT|3.2|a golden apple for you
+C|PRESENT|3.2|a honey for you
+C|PRESENT|3.2|a sunflower for you
+C|PRESENT|3.2|a lilac for you
+C|PRESENT|3.2|a peony for you
+C|PRESENT|3.2|a cornflower for you
+C|PRESENT|3.2|this cookie is for you
+C|PRESENT|3.2|this flower is for you
+C|PRESENT|3.2|this poppy is for you
+C|PRESENT|3.2|this dandelion is for you
+C|PRESENT|3.2|this diamond is for you
+C|PRESENT|3.2|this emerald is for you
+C|PRESENT|3.2|this cake is for you
+C|PRESENT|3.2|this gift is for you
+C|PRESENT|3.2|this present is for you
+C|PRESENT|3.2|this treat is for you
+C|PRESENT|3.2|this snack is for you
+C|PRESENT|3.2|this glowstone is for you
+C|PRESENT|3.2|this lantern is for you
+C|PRESENT|3.2|this torch is for you
+C|PRESENT|3.2|this berry is for you
+C|PRESENT|3.2|this berries is for you
+C|PRESENT|3.2|this amethyst is for you
+C|PRESENT|3.2|this tulip is for you
+C|PRESENT|3.2|this rose is for you
+C|PRESENT|3.2|this daisy is for you
+C|PRESENT|3.2|this orchid is for you
+C|PRESENT|3.2|this pie is for you
+C|PRESENT|3.2|this golden apple is for you
+C|PRESENT|3.2|this honey is for you
+C|PRESENT|3.2|this sunflower is for you
+C|PRESENT|3.2|this lilac is for you
+C|PRESENT|3.2|this peony is for you
+C|PRESENT|3.2|this cornflower is for you
+C|PRESENT|3.2|accept this cookie
+C|PRESENT|3.2|accept this flower
+C|PRESENT|3.2|accept this poppy
+C|PRESENT|3.2|accept this dandelion
+C|PRESENT|3.2|accept this diamond
+C|PRESENT|3.2|accept this emerald
+C|PRESENT|3.2|accept this cake
+C|PRESENT|3.2|accept this gift
+C|PRESENT|3.2|accept this present
+C|PRESENT|3.2|accept this treat
+C|PRESENT|3.2|accept this snack
+C|PRESENT|3.2|accept this glowstone
+C|PRESENT|3.2|accept this lantern
+C|PRESENT|3.2|accept this torch
+C|PRESENT|3.2|accept this berry
+C|PRESENT|3.2|accept this berries
+C|PRESENT|3.2|accept this amethyst
+C|PRESENT|3.2|accept this tulip
+C|PRESENT|3.2|accept this rose
+C|PRESENT|3.2|accept this daisy
+C|PRESENT|3.2|accept this orchid
+C|PRESENT|3.2|accept this pie
+C|PRESENT|3.2|accept this golden apple
+C|PRESENT|3.2|accept this honey
+C|PRESENT|3.2|accept this sunflower
+C|PRESENT|3.2|accept this lilac
+C|PRESENT|3.2|accept this peony
+C|PRESENT|3.2|accept this cornflower
+C|PRESENT|3.2|enjoy this cookie
+C|PRESENT|3.2|enjoy this flower
+C|PRESENT|3.2|enjoy this poppy
+C|PRESENT|3.2|enjoy this dandelion
+C|PRESENT|3.2|enjoy this diamond
+C|PRESENT|3.2|enjoy this emerald
+C|PRESENT|3.2|enjoy this cake
+C|PRESENT|3.2|enjoy this gift
+C|PRESENT|3.2|enjoy this present
+C|PRESENT|3.2|enjoy this treat
+C|PRESENT|3.2|enjoy this snack
+C|PRESENT|3.2|enjoy this glowstone
+C|PRESENT|3.2|enjoy this lantern
+C|PRESENT|3.2|enjoy this torch
+C|PRESENT|3.2|enjoy this berry
+C|PRESENT|3.2|enjoy this berries
+C|PRESENT|3.2|enjoy this amethyst
+C|PRESENT|3.2|enjoy this tulip
+C|PRESENT|3.2|enjoy this rose
+C|PRESENT|3.2|enjoy this daisy
+C|PRESENT|3.2|enjoy this orchid
+C|PRESENT|3.2|enjoy this pie
+C|PRESENT|3.2|enjoy this golden apple
+C|PRESENT|3.2|enjoy this honey
+C|PRESENT|3.2|enjoy this sunflower
+C|PRESENT|3.2|enjoy this lilac
+C|PRESENT|3.2|enjoy this peony
+C|PRESENT|3.2|enjoy this cornflower
+# what to do now: by what they need most (WispSituation.advice)
+C|ADVICE|3.1|what should i do
+C|ADVICE|3.1|what should i do now
+C|ADVICE|3.1|what should i do next
+C|ADVICE|3.1|what do i do now
+C|ADVICE|3.1|what do i do next
+C|ADVICE|3.1|what can i do now
+C|ADVICE|3.1|give me something to do
+C|ADVICE|3.1|give me an idea
+C|ADVICE|3.1|any ideas
+C|ADVICE|3.1|what now
+C|ADVICE|3.1|what to do
+C|ADVICE|3.1|i dont know what to do
+C|ADVICE|3.1|idk what to do
+C|ADVICE|3.1|nothing to do
+C|ADVICE|3.1|theres nothing to do
+C|ADVICE|3.1|what should we do
+C|ADVICE|3.1|what should we do now
+C|ADVICE|3.1|what should i work on
+C|ADVICE|3.1|what should i focus on
+C|ADVICE|3.1|suggest something
+C|ADVICE|3.1|whats a good idea
+C|ADVICE|3.1|help me decide what to do
+C|ADVICE|3.1|what would you do
+C|ADVICE|3.1|what should i do today
+C|ADVICE|3.1|where should i go
+C|ADVICE|3.1|where should i go next
+C|ADVICE|3.1|what should i do first
+
+C|JOKE|2.0|im so bored
+C|JOKE|2.0|nothing to do
