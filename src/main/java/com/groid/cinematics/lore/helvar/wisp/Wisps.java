@@ -870,7 +870,7 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void placed(net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l && WispItems.storage(e.getPlacedBlock())) WispOwned.get(l).claim(l, e.getPos(), p.getUUID());
+        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l && WispItems.storage(e.getPlacedBlock())) WispOwned.get(l).claimPlaced(l, e.getPos(), p.getUUID());
     }
 
     @SubscribeEvent

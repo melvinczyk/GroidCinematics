@@ -28,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -65,6 +66,15 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         if (d == null) {
             super.render(w, yaw, partial, ps, buffers, light);
             return;
+        }
+        // drawn at its place at its player's side, which is wherever their own settings put it, not where the server had it: so it turns to face them from where it is drawn
+        Player owner = w.orbitPlayer();
+        if (owner != null) {
+            double dx = Mth.lerp(partial, owner.xo, owner.getX()) - (Mth.lerp(partial, w.xo, w.getX()) + d.x), dz = Mth.lerp(partial, owner.zo, owner.getZ()) - (Mth.lerp(partial, w.zo, w.getZ()) + d.z);
+            float face = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+            w.yBodyRot = w.yBodyRotO = w.yHeadRot = w.yHeadRotO = face;
+            w.setYRot(face);
+            w.yRotO = face;
         }
         ps.pushPose();
         ps.translate(d.x, d.y, d.z);

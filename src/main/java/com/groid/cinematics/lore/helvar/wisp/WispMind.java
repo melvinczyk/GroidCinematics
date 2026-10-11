@@ -385,8 +385,12 @@ public final class WispMind {
                 return cooldowns(level, p, text);
             case SETTINGS:
                 return settings(level, p);
-            case STASH:
-                return WispStash.store(level, p);
+            case STASH: {
+                String why = WispStash.check(level, p);
+                if (why != null) return L(why);
+                w.stash();
+                return L(any(r, new String[]{"On it. I'll fetch your things and take them over to your chests.", "Right. Taking your stuff to the chests, one at a time.", "On my way. Don't move too fast, I'm carrying things."}));
+            }
             case UNDO:
                 return WispStash.undo(level, p);
             case AROUND:

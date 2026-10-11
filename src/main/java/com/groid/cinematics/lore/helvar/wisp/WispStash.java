@@ -35,7 +35,7 @@ final class WispStash {
     static final int RANGE = 24;
     private static final long UNDO_MS = 5 * 60 * 1000;
 
-    private record Move(BlockPos pos, ItemStack stack) {}
+    record Move(BlockPos pos, ItemStack stack) {}
 
     private record Log(long at, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, List<Move> moves) {}
 
@@ -57,12 +57,32 @@ final class WispStash {
         return be.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
     }
 
-    /** Result lines for the player. */
-    static List<String> store(ServerLevel level, ServerPlayer p) {
-        if (p.isCreative() || p.isSpectator()) return List.of("Creative has infinite room. I'll sit this one out.");
+    /** One chest and what is to go into it (the same stack objects the Wisp carries, so what does not fit is still in its hands). */
+    record Deposit(BlockPos pos, List<ItemStack> stacks) {}
+
+    /** What the Wisp is to take: the deposits, or why there are none. The stacks are already out of the pack, in the Wisp's hands. */
+    record Plan(List<Deposit> deposits, String why) {}
+
+    /** The chests it may use for this player: theirs, near them, not Lootr, not a dungeon's. Nearest first. */
+    static List<BlockEntity> chests(ServerLevel level, ServerPlayer p) {
         List<BlockEntity> chests = WispItems.owned(level, p, RANGE);
-        if (chests.isEmpty()) return List.of("I don't see a chest of yours within " + RANGE + " blocks. I only touch ones you placed or opened.");
         chests.sort((a, b) -> Double.compare(a.getBlockPos().distSqr(p.blockPosition()), b.getBlockPos().distSqr(p.blockPosition())));
+        return chests;
+    }
+
+    /** Can it be done at all? Null if so, else what to tell them. */
+    static String check(ServerLevel level, ServerPlayer p) {
+        if (p.isCreative() || p.isSpectator()) return "Creative has infinite room. I'll sit this one out.";
+        if (chests(level, p).isEmpty()) return "I don't see a chest of yours within " + RANGE + " blocks. I only use ones you placed yourself.";
+        return null;
+    }
+
+    /**
+     * Decides what goes where and takes it from the pack: each movable stack in the main pack goes to the nearest of their chests that already holds that item and has room
+     * for some of it. What is taken is in the returned deposits; nothing has been put into a chest yet.
+     */
+    static Plan plan(ServerLevel level, ServerPlayer p) {
+        List<BlockEntity> chests = chests(level, p);
         Map<BlockEntity, java.util.Set<Item>> holds = new LinkedHashMap<>();
         for (BlockEntity be : chests) {
             IItemHandler h = handler(be);
@@ -71,49 +91,88 @@ final class WispStash {
             for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) set.add(h.getStackInSlot(i).getItem());
             holds.put(be, set);
         }
-        List<Move> moves = new ArrayList<>();
-        Map<Item, Integer> total = new LinkedHashMap<>();
-        java.util.Set<BlockPos> used = new java.util.LinkedHashSet<>();
+        Map<BlockPos, List<ItemStack>> by = new LinkedHashMap<>();
         Inventory inv = p.getInventory();
         for (int slot = 9; slot < 36; slot++) {                                // the main pack only: 0-8 is the hotbar
             ItemStack s = inv.items.get(slot);
             if (!movable(s)) continue;
             for (var e : holds.entrySet()) {
                 if (!e.getValue().contains(s.getItem())) continue;
-                BlockEntity be = e.getKey();
-                if (level.getBlockEntity(be.getBlockPos()) != be || !WispOwned.get(level).owns(level, be.getBlockPos(), p.getUUID())) continue;     // changed under us: skip it
-                IItemHandler h = handler(be);
+                IItemHandler h = handler(e.getKey());
                 if (h == null) continue;
                 ItemStack rest = ItemHandlerHelper.insertItemStacked(h, s.copy(), true);
                 int fits = s.getCount() - rest.getCount();
                 if (fits <= 0) continue;                                       // this chest is full of it: try the next
                 ItemStack part = s.copy();
                 part.setCount(fits);
-                ItemStack left = ItemHandlerHelper.insertItemStacked(h, part, false);
-                int put = fits - left.getCount();
-                if (put <= 0) continue;
-                s.shrink(put);
+                s.shrink(fits);
                 if (s.isEmpty()) inv.items.set(slot, ItemStack.EMPTY);
-                ItemStack logged = part.copy();
-                logged.setCount(put);
-                moves.add(new Move(be.getBlockPos(), logged));
-                total.merge(part.getItem(), put, Integer::sum);
-                used.add(be.getBlockPos());
-                be.setChanged();
+                by.computeIfAbsent(e.getKey().getBlockPos(), k -> new ArrayList<>()).add(part);
                 if (s.isEmpty()) break;
             }
         }
-        if (moves.isEmpty()) return List.of("Nothing in your pack matches what your chests already hold. (I only add to a chest that has that item, and I leave your hotbar, gear and food alone.)");
-        LOGS.put(p.getUUID(), new Log(System.currentTimeMillis(), level.dimension(), moves));
+        if (by.isEmpty()) return new Plan(List.of(), "Nothing in your pack matches what your chests already hold. (I only add to a chest that has that item, and I leave your hotbar, gear and food alone.)");
         p.containerMenu.broadcastChanges();
         p.inventoryMenu.broadcastChanges();
+        List<Deposit> out = new ArrayList<>();
+        by.forEach((pos, l) -> out.add(new Deposit(pos, l)));
+        return new Plan(out, null);
+    }
+
+    /** Puts a deposit into its chest (checked again: it may have changed). What does not fit stays in the stacks (their count is reduced); what went in is added to {@code moves}. */
+    static void deposit(ServerLevel level, ServerPlayer p, Deposit d, List<Move> moves) {
+        BlockEntity be = level.getBlockEntity(d.pos);
+        IItemHandler h = be == null ? null : handler(be);
+        if (h == null || !WispOwned.get(level).owns(level, d.pos, p.getUUID()) || WispItems.off_limits(level, be)) return;
+        for (ItemStack st : d.stacks) {
+            if (st.isEmpty()) continue;
+            ItemStack rem = ItemHandlerHelper.insertItemStacked(h, st.copy(), false);
+            int in = st.getCount() - rem.getCount();
+            if (in <= 0) continue;
+            ItemStack logged = st.copy();
+            logged.setCount(in);
+            moves.add(new Move(d.pos, logged));
+            st.setCount(rem.getCount());
+        }
+        be.setChanged();
+    }
+
+    /** Lid up or down for a chest, a barrel, or anything with an "open" state (Metal Barrels and the like), with its sound. Harmless where there is nothing to open. */
+    static void lid(ServerLevel level, BlockPos pos, boolean open) {
+        var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock) {
+            level.blockEvent(pos, state.getBlock(), 1, open ? 1 : 0);
+            level.playSound(null, pos, open ? net.minecraft.sounds.SoundEvents.CHEST_OPEN : net.minecraft.sounds.SoundEvents.CHEST_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.1F);
+            return;
+        }
+        for (var prop : state.getProperties())
+            if (prop instanceof net.minecraft.world.level.block.state.properties.BooleanProperty b && b.getName().equals("open")) {
+                level.setBlock(pos, state.setValue(b, open), 3);
+                level.playSound(null, pos, open ? net.minecraft.sounds.SoundEvents.BARREL_OPEN : net.minecraft.sounds.SoundEvents.BARREL_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.1F);
+                return;
+            }
+    }
+
+    /** Saves what was moved so "undo" can take it back. */
+    static void remember(ServerPlayer p, ServerLevel level, List<Move> moves) {
+        if (!moves.isEmpty()) LOGS.put(p.getUUID(), new Log(System.currentTimeMillis(), level.dimension(), new ArrayList<>(moves)));
+    }
+
+    /** "12 cobblestone, 3 iron ingot in 2 chests". */
+    static String summary(List<Move> moves) {
+        Map<Item, Integer> total = new LinkedHashMap<>();
+        java.util.Set<BlockPos> used = new java.util.LinkedHashSet<>();
+        for (Move m : moves) {
+            total.merge(m.stack.getItem(), m.stack.getCount(), Integer::sum);
+            used.add(m.pos);
+        }
         List<String> bits = new ArrayList<>();
         int shown = 0;
         for (var e : total.entrySet()) {
             if (shown++ >= 4) break;
             bits.add(e.getValue() + " " + WispItems.name(e.getKey()));
         }
-        return List.of("Put away " + String.join(", ", bits) + (total.size() > 4 ? " and " + (total.size() - 4) + " more kinds" : "") + " in " + used.size() + " chest" + (used.size() == 1 ? "" : "s") + ". Say 'undo' within five minutes to take it back.");
+        return String.join(", ", bits) + (total.size() > 4 ? " and " + (total.size() - 4) + " more kinds" : "") + " in " + used.size() + " chest" + (used.size() == 1 ? "" : "s");
     }
 
     /** Takes back the last stash, as far as it can. */
