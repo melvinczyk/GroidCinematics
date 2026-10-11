@@ -1003,24 +1003,6 @@ k: I'll never give you to him, {me}. Not ever again. I promise.
 
 # ---------------------------------------------------------------- offences (as they happen)
 
-=off_hit_wisp
-n: Ow! Hey! I'm right here!
-n: Did you just hit me? I'm a light. What did I ever do?
-n: Ouch. That's not how you say hello.
-n: Hey! Watch the swinging. I'm small and easy to hit.
-n: Rude. I was being helpful at the time.
-n: I felt that. I'm not sure how, but I felt it.
-s: Hit me again. See how that goes for you.
-s: Wonderful. Violence. My favourite.
-s: Ow. Noted. Remembered. Filed.
-s: You'll want healing later. Just remember this.
-k: Ow! {me}? Was that an accident? Please say it was an accident.
-k: {me}! That hurt. I'm going to assume you slipped.
-k: Hey, {me}, it's me! Your wisp! Not a mob!
-k: Ouch. I forgive you, {me}. Don't do it again, please.
-k: Did I do something wrong, {me}? You can just tell me.
-k: {me}, that stung. I still like you. But it stung.
-
 =off_villager
 n: You killed a villager. Why? They were just living.
 n: That villager didn't do anything. I saw. Nothing.
@@ -1166,44 +1148,6 @@ k: Put it back, {me}, and I'll pretend I didn't see. Deal?
 k: {me}, ask them for it instead. Most people share if you're nice.
 k: I don't like this, {me}. Please give it back.
 
-=off_scroll
-n: That scroll. There was a soul in it. Bound into paper. And you used it.
-n: That's his craft. Helvar's. Someone's soul was in that page.
-n: You read it, and they came out. Someone's soul was a tool for you just now.
-n: I felt that. Something that used to be someone. Please don't use those.
-n: That's how he does it. Souls in scrolls. I can't watch that.
-n: Whoever was in that scroll didn't get a choice. That's the worst part.
-n: Please don't. That's his kind of power. It's made of people.
-s: Using Helvar's tricks now? You'd fit right in with him.
-s: Souls in paper. How convenient for you.
-s: Lovely. You and Helvar have so much in common.
-s: Someone's soul just did your chores. Hope it was worth it.
-s: He'd be proud of you. Think about that.
-k: {me}, please. Those scrolls are souls. Please don't use them.
-k: That's Helvar's craft, {me}. It isn't you. Put it away.
-k: {me}, I could feel them in the paper. It scares me. Please stop.
-k: {me}, that could have been me in there. Please put it away.
-k: That frightened me, {me}. Promise me you'll throw the rest away.
-k: {me}, I know it's useful. But someone's in there. Please.
-
-=off_other_wisp
-n: Hey! That's someone's wisp! They're small like me!
-n: Don't hit them! That's a wisp. I don't even know them, but ow.
-n: You hit another wisp? That's like hitting me. With extra steps.
-n: That wisp didn't do anything. It was just being a light.
-n: Ouch. I felt that, a bit. Leave the other lights alone.
-n: That wisp belongs to someone. And it's little. Like me.
-s: Hitting wisps now. I'll keep one glow open around you.
-s: Lovely. Is that what you'd do to me? Don't answer.
-s: That wisp was minding its business. Unlike you.
-s: Great. Now they'll think I'm with you. I'm not with you.
-k: {me}, no! That's a wisp! Like me! Please be gentle with them.
-k: {me}, that's someone's friend. Their little light. Please don't.
-k: That made me flinch, {me}. Leave them be, please.
-k: I'd like to make friends with other wisps, {me}. Please don't hit them.
-k: Be kind to them, {me}. They're doing their best. Like me.
-k: {me}, I know they're small and bouncy. That's not a reason. Please stop.
-
 =off_cruel
 n: That was cruel. I don't like seeing you like that.
 n: Why would you do that? There was no reason.
@@ -1313,3 +1257,524 @@ k: This is my first present, {me}. The {item}. I'll never forget it.
 k: Oh, {me}. The {item} is perfect. You're perfect. Thank you.
 k: I'm so happy, {me}. The {item}! I'm glowing so bright you'll need sunglasses.
 k: You thought of me, {me}. That's the best gift. The {item} is a close second.
+
+# ---------------------------------------------------------------- opinions (WispOpinion): of the player, of "it", of here
+
+=op_me
+n: You? You're alright. You keep me around, and you haven't walked into lava yet. High marks.
+n: I think you're interesting. Reckless, a bit. But interesting.
+n: Honestly? I like following you. Something's always about to happen.
+n: You're my person. I don't get a say in it, but I'd pick you anyway.
+n: You're still figuring this place out. So am I. We're a good pair.
+n: I think you try hard. I notice. I'm a light; noticing is most of what I do.
+s: What do I think of you? I think you could stand to be nicer to a small glowing thing.
+s: I'm still deciding. You're not making it easy.
+s: Ask me again when you've earned a better answer.
+s: Honestly? Not much, lately. Prove me wrong.
+k: You're my favourite, {me}. Don't tell anyone. I don't have anyone to tell anyway.
+k: I think you're wonderful, {me}. Clumsy. Wonderful.
+k: You're the best thing that's happened to me since I wasn't written down.
+k: I'd follow you anywhere, {me}. Even into the Nether. Slowly. Complaining.
+
+=op_me_love
+n: Love is a big word for a small light. But I'd glow brighter for you than anyone.
+n: I care about you. I hover near you on purpose, you know.
+n: You matter to me. That's as close as a wisp gets to saying it.
+n: I'd miss you if you stopped logging in. A lot. There, I said it.
+s: Love? You've a funny way of showing yours.
+s: Ask me that when you've been kinder to me.
+s: Maybe. On a good day. This isn't one.
+k: Of course I do, {me}. You're my whole world. Small world. Very bright.
+k: Yes, {me}. Every single glow of me.
+k: You're my favourite person. By a long way. The others aren't even close.
+
+=op_me_trust
+n: I trust you. Mostly. Not with lava.
+n: I trust you to come back for me. You always have.
+n: Yes. I hide you from him, don't I? That's trust, both ways.
+n: I trust you more than most. Less than a full torch supply.
+s: Trust you? After what you've done? I'm working on it.
+s: Trust is earned. You're in the red.
+s: I trust you to do something reckless. Does that count?
+k: With my whole glow, {me}. You've never let me down when it mattered.
+k: Completely, {me}. You'd never give me to him. I know that.
+
+=op_me_annoy
+n: Annoying? No. Loud sometimes. I like loud.
+n: Not at all. I'd tell you. I'm a wisp; we're very honest. Mostly.
+n: Only when you sprint off and I have to catch up. I'm small.
+n: You're not annoying. You're busy. There's a difference.
+s: A little. But I'm stuck with you, so.
+s: Today? A bit. Don't take it personally. Actually, do.
+s: Do you want the honest answer, or the nice one? Pick fast.
+k: Never, {me}. Talk to me as much as you like.
+k: You could never annoy me, {me}. Well. Never is long. But no.
+
+=op_me_good
+n: You're getting better. I've watched. You flinch less.
+n: You're good. Not invincible. Good.
+n: You're braver than you are careful. That's most heroes, honestly.
+n: I'd give you a seven. The three is for the falls.
+n: You learn fast. You also die fast. One of those is improving.
+s: Good? You're alive. Let's start there.
+s: You're... trying. Loudly.
+s: I've seen worse. I've also seen a skeleton win an argument with you.
+k: You're amazing at this, {me}. Better every day. I mean that.
+k: The best I've followed, {me}. Not that I've followed many. But still.
+k: You've come so far, {me}. I remember when you were scared of caves.
+
+=op_me_mad
+n: Mad? No. Not right now. I'd let you know.
+n: I'm fine with you. We're fine.
+n: Not mad. Watching. Being watched is different.
+s: Yes. A bit. You know why.
+s: Mad is a strong word. Hurt is closer.
+s: I'm not talking about it. ...Fine, yes. A little.
+s: Say sorry and find out.
+k: Mad at you? Never, {me}. Not really.
+k: Not even a little, {me}. We're good. We're always good.
+
+=op_why_boss
+n: You beat {boss}. I was there. I saw it. That counts for a lot.
+n: Anyone who takes down {boss} has my respect. And my glow.
+k: I keep thinking about {boss}, {me}. You were so brave.
+s: You did beat {boss}. I'll give you that one.
+
+=op_why_gift
+n: And you gave me {item}. Nobody gives a light presents.
+k: You gave me {item}, {me}. I think about it.
+s: You did give me {item}. I haven't forgotten. That's not nothing.
+
+=op_why_deaths
+n: You've died {count} times that I remember, though. Maybe less jumping.
+n: {count} deaths that I know of. I worry, you know.
+k: Just... die less, {me}? {count} times is a lot for my nerves.
+s: {count} deaths. I'm keeping count. Someone has to.
+
+=op_why_offence
+n: I haven't forgotten that {what}, though.
+s: You know what you did. {what}. I remember.
+k: I'm still a little sore that {what}, {me}. But I'm trying.
+
+=op_why_time
+n: {hours} hours together. I've learned a lot about you.
+k: {hours} hours of following you, {me}. Not one I'd give back.
+s: {hours} hours and you still don't listen. Impressive.
+
+=op_why_new
+n: Still, we've only just met. Ask me again in a few days.
+k: We're new to each other, {me}. I like what I've seen.
+s: I barely know you. That may be for the best.
+
+=op_what
+n: Think about what? I lost the thread. Say its name.
+n: About what? I didn't catch what you meant. Point me at it.
+s: About what? I'm a light, not a mind reader.
+k: About what, {me}? Tell me its name and I'll tell you.
+
+=op_boss
+n: {name}? Very dangerous. Please stay safe, and please don't die.
+n: {name} is nothing to take lightly. Eat first. Bring a shield.
+n: I don't like {name}. I'll be right behind you. Well behind you.
+n: {name}. That's a real fight. Heal up before you poke it.
+n: Big, mean, and not friendly. {name} is exactly the kind of thing I worry about.
+s: {name}? It's going to flatten you. Have fun.
+s: Oh, {name}. Do try not to die in front of me. It's upsetting.
+s: My opinion of {name}? Better than my opinion of your plan.
+k: {name} scares me, {me}. Be careful. I can't lose you.
+k: You can take {name}, {me}. But slowly. Please don't rush it.
+k: Promise me you'll eat and patch your armour before {name}, {me}.
+
+=op_boss_beaten
+n: {name}? You've beaten it before. It's still dangerous. Don't get cocky.
+n: You know {name} already. Same rules: don't stand in it.
+s: {name} again? You'd think it would have learned by now. You too.
+k: You've done it before, {me}. You can do it again. Carefully.
+
+=op_hostile
+n: {name}? Not friendly. Keep your distance, or keep your sword out.
+n: I don't trust {name}. Never have.
+n: {name} wants you dead. That's my whole opinion.
+n: Hit {name} first. That's the trick with most things down here.
+s: {name}? About as charming as you on a bad day.
+s: It's {name}. It'll do what {name} does. Don't be surprised.
+k: Careful with {name}, {me}. I'll light it up for you.
+k: Stay back from {name}, {me}. I'd rather you didn't get hurt.
+
+=op_passive
+n: {name}? Harmless. I like it. Leave it be.
+n: {name} is lovely. Nobody should hurt it.
+n: {name}! Small and nice. My kind of thing.
+s: {name}? Nicer company than some.
+k: Aw, {name}. Look at it, {me}. Don't you dare hurt it.
+
+=op_harmless
+n: {name}? No, that's harmless. Calm down.
+n: Not dangerous. {name} just wants to exist.
+s: {name}? You'll live. It's {name}.
+k: You're safe, {me}. {name} won't hurt you.
+
+=op_player
+n: {name}? I don't know them like I know you. They seem alright.
+n: {name} has their own wisp, I think. We'd get on.
+n: {name}? Ask their wisp. I only watch you.
+s: {name}? Probably nicer to their wisp than you are to me.
+s: {name} seems fine. Maybe you could learn something.
+k: If you like {name}, {me}, then so do I.
+k: {name}'s alright. You're better, {me}. Obviously.
+
+=op_thing
+n: {name}? Hm. I don't have strong feelings. It's {name}.
+n: I've thought about {name} more than you'd expect. Still undecided.
+s: {name}. Riveting. Next question.
+k: If you like {name}, {me}, I'll like it too.
+
+=op_build
+n: I like {what}. It has walls. Walls are good. Monsters hate walls.
+n: {what} is cosy. I'd hover in it.
+n: It's lovely. Maybe more torches. I'm biased.
+n: Honestly? It's coming along. I can see what you meant it to be.
+s: {what}? It's... a shape. A very you shape.
+s: It stands up. That's the main thing.
+k: I love {what}, {me}. It feels like home.
+k: You made that, {me}? It's beautiful. Truly.
+
+=op_view
+n: It's a good view. I'd stop here too.
+n: Pretty. I'll glow a little dimmer so you can see it.
+s: It's fine. You're blocking some of it.
+k: It's beautiful, {me}. I'm glad you showed me.
+
+=op_here
+n: The {biome}? I like it. Lots of light.
+n: The {biome} is alright. Keep an eye on the treeline after dark.
+n: I could get used to the {biome}. Could you?
+s: The {biome}. Sure. Wonderful. Can we go now?
+k: Anywhere's nice with you, {me}. Even the {biome}.
+
+=op_here_cave
+n: Down here? It's dark, and it's damp, and things live in it. I'm the brightest thing for blocks.
+n: Caves make me nervous. Light more torches. Please.
+s: A cave. Great. My favourite. Said no wisp.
+k: Stay close down here, {me}. I'll keep the dark off you.
+
+=op_here_nether
+n: The Nether? It's his ground. I don't like being this close.
+n: Too hot, too loud, too much of him. Let's not stay long.
+s: The Nether. Lovely. Let's sightsee in Helvar's back garden.
+k: I'll stay right by you here, {me}. Don't wander.
+
+=op_here_end
+n: The End is so quiet. Too quiet. Mind the edges.
+n: It's strange here. Nothing grows. I don't like it.
+s: The End. Very scenic. Lots of void to fall in.
+k: Stay away from the edges, {me}. Please.
+
+# ---------------------------------------------------------------- the moment (WispSituation): how are you, hello, what should I do
+
+=howru_hurt
+n: Me? I'm fine. You're the one on a handful of hearts. Eat something.
+n: Better than you. Heal up first, then ask me about my day.
+s: Glowing. Unlike you, who is mostly bleeding.
+k: Never mind me, {me}. You're hurt. Please heal.
+
+=howru_fighting
+n: Busy! Hit it! We can chat after!
+n: Ask me later. There's something trying to kill you.
+s: Wonderful, thanks. Now turn around.
+k: Focus, {me}! I'm fine! Win first!
+
+=howru_hungry
+n: I'm fine. Your stomach isn't. I can hear it from here.
+n: Good. You, though: eat something before you start fainting.
+k: I'm alright, {me}. But please eat. You're running on empty.
+
+=howru_nether
+n: Nervous. This is his ground. I'm keeping low.
+n: Hot. Twitchy. Ask me again in the Overworld.
+s: In Helvar's back yard? Fantastic. Never better.
+k: A bit scared, {me}. Stay close and I'll be fine.
+
+=howru_end
+n: Small. Everything here makes me feel small.
+n: Uneasy. It's very quiet, and very far down.
+k: Alright, as long as you stay away from the edges, {me}.
+
+=howru_cave
+n: Bright! Somebody has to be, down here.
+n: A bit spooked. Caves are full of things that don't like light.
+s: Underground, in the dark, with you. Living the dream.
+k: Happy to be your torch, {me}. Mind the drops.
+
+=howru_night
+n: Glowing. It's the one time of day I'm useful.
+n: Good. I like the night. Well, I like being bright in it.
+s: It's dark and things are crawling out. I've been better.
+k: Good, {me}. It's a nice night. Stay near the light.
+
+=howru_storm
+n: Jumpy. Thunder makes me flicker.
+n: Fine, apart from the sky shouting.
+k: A bit scared of the thunder, {me}. Don't laugh.
+
+=howru_rain
+n: Damp. I don't get wet, but I feel damp.
+n: Fine! Rain makes everything quiet. I like it.
+k: Cosy, {me}. Rain's nicer when you're not alone.
+
+=howru_dawn
+n: Good! Morning's coming. The worst of the night is over.
+n: Sleepy. Do wisps sleep? I'm not sure. I'm sleepy.
+k: Glad we made it through the night, {me}.
+
+=hi_hurt
+n: Hi. You're hurt. Hello can wait; eat something.
+k: There you are. You're hurt, {me}. Let's fix that first.
+
+=hi_fighting
+n: Hi! Busy! Hit the thing!
+k: I'm here, {me}! Keep swinging!
+
+=hi_hungry
+n: Hello. Also: eat. You're nearly out.
+k: Hi, {me}. Food first, then chat.
+
+=hi_nether
+n: Hi. Quietly. We're in his place.
+k: I'm here, {me}. Close as I can be.
+
+=hi_end
+n: Hello. It echoes here. Did you hear that? I didn't like that.
+
+=hi_cave
+n: Hi! Need light? I'm light.
+n: Hello from the only bright thing down here.
+k: Here, {me}. Stay where I can see you.
+
+=hi_night
+n: Evening. Or night. Monster o'clock.
+n: Hi. It's dark; I'm useful again.
+k: Hi, {me}. Nights are better with you.
+
+=hi_storm
+n: Hi. Is it me, or is the sky angry?
+k: I'm here, {me}. Ignore the thunder.
+
+=hi_rain
+n: Hello. Lovely weather for wisps. Not for you.
+
+=hi_dawn
+n: Morning! We survived.
+k: Morning, {me}! You made it.
+
+=advice_heal
+n: First: heal. Eat, or wait it out somewhere safe.
+n: You're low. Rest and eat before anything else.
+k: Heal up first, {me}. Everything else can wait.
+
+=advice_eat
+n: Eat something. Then we'll talk plans.
+n: Food. You're running low, and hungry people make bad choices.
+k: Eat first, {me}. I'll wait.
+
+=advice_night
+n: It's night. Sleep, or light the place up and stay in.
+n: Night's out. Bed, if you have one. Or a well-lit hole.
+s: It's dark. Walk around outside, if you're feeling unlucky.
+k: It's getting dark, {me}. Let's find your bed.
+
+=advice_full
+n: Your pockets are nearly full. Put your stuff away first, or let me.
+n: Empty your inventory. Say 'put my stuff away' and I'll do it.
+k: You're full up, {me}. Want me to take things to your chests?
+
+=advice_mend
+n: Your {item} is nearly broken. Mend it or make another.
+n: Fix your {item} before you go anywhere dangerous.
+k: Your {item} won't last, {me}. Let's fix it first.
+
+=advice_idle
+n: Go somewhere you haven't been. I'll come.
+n: Build something. Anything. A tower. I'd sit on top.
+n: Go mining. Deep. I'll be the light.
+n: Find a village and trade. Villagers are rude, but useful.
+n: Set yourself a goal. Full diamond? A big house? A fortress?
+n: Enchant something. You'll thank yourself later.
+n: Make a farm. Future you is hungry.
+n: Explore a cave you've been avoiding. Carefully.
+s: Do something that won't get you killed. For variety.
+s: You could tidy your chests. I've seen them.
+k: Anything you like, {me}. I'll come along.
+k: Let's go on an adventure, {me}. You pick the direction.
+
+# ---------------------------------------------------------------- chores it learns (WispRoutine)
+
+=routine_learned
+n: I'm noticing a pattern. This is where you {chore}. I'll remember.
+n: Third time here. Next time, I'll offer before you ask.
+k: Got it, {me}. This is our spot to {chore}. I'll ask next time.
+
+=routine_offer_sort_inv
+n: Back here again. Want me to sort your inventory? Say yes or no.
+n: Your pockets are a mess again. Sort them? Yes or no.
+n: This is where we usually tidy up. Sort your stuff? Yes or no.
+s: Your inventory is a crime scene. Sort it? Yes or no.
+k: Want me to sort your things, {me}? Just say yes.
+
+=routine_offer_sort_chest
+n: These chests could use a tidy. Want me to sort them? Yes or no.
+n: Back at your chests. Sort them? Yes or no.
+s: Your chests again. Still messy. Sort them? Yes or no.
+k: Shall I sort your chests, {me}? Say yes.
+
+=routine_offer_stash
+n: You're full again. Want me to put your things away? Yes or no.
+n: Home, and pockets bulging. Put your stuff in the chests? Yes or no.
+s: You're carrying half the world again. Put it away? Yes or no.
+k: Want me to put your things away, {me}? Say yes and I'm off.
+
+=routine_no
+n: Okay. I'll ask another time.
+n: Fine by me. Messy it stays.
+s: Your mess, your problem.
+k: No problem, {me}. Another time.
+
+=routine_stop
+n: Alright, I'll stop offering here. Ask me any time.
+k: I'll stop asking here, {me}. You know where I am.
+
+=routine_yes_stash
+n: On it. Back in a moment.
+n: Off to the chests. Don't move too fast.
+k: On my way, {me}.
+
+# ---------------------------------------------------------------- what's around (WispScan)
+
+=scan_boss
+n: I won't light it up. You'll see it. Everyone sees it.
+n: Bosses don't get the glow. Keep your distance till you're ready.
+n: That's a big one. Eat before you go near.
+s: It's a boss. You'll notice. Trust me.
+k: Careful, {me}. Be ready before you get close.
+
+# ---------------------------------------------------------------- what it can't know yet, and what it lets slip (WispLoreGate; facts from lore/GROID_LORE_BIBLE.md)
+
+=gate_end
+n: {name}? I don't know. We haven't been to the End yet.
+n: Never heard of it. If it lives in the End, I wouldn't. We haven't been.
+n: No idea. That sounds like an End thing, and we've never gone there.
+s: How would I know? You haven't taken me to the End.
+k: I don't know yet, {me}. Take me to the End and maybe we'll find out together.
+
+=gate_nether
+n: {name}? I don't know. We haven't been to the Nether yet.
+n: That sounds like the Nether. I wouldn't know. We've never been.
+s: No idea. You'd have to brave the Nether first.
+k: I don't know, {me}. Not until we've been to the Nether. Maybe not even then.
+
+=lorewhisper_wither
+n: The Builders saw what the Wither could do and tried to make one of their own. It didn't go well.
+k: You beat the Wither, {me}. The Builders spent an age trying to copy that thing.
+
+=lorewhisper_harbinger
+n: The Harbinger was the Builders' try at a Wither. A prototype. An unstable one.
+
+=lorewhisper_dragon
+n: Funny thing about the Dragon. It wasn't only a guard dog. It was a jailer.
+
+=lorewhisper_ender_guardian
+n: The Ender Guardian was a Great Ward. The Builders set one over each realm.
+
+=lorewhisper_obliterator
+n: The Obliterator had its own sea of nothing out there. A tyrant with no one to rule.
+
+=lorewhisper_monstrosity
+n: That Monstrosity was a Ward once. The Nether's. Someone turned it into a lock.
+
+=lorewhisper_ignis
+n: Ignis was the Nether's true ruler, you know. Long before anyone in a ledger.
+n: They say Ignis met Papon at the door, once. A clash of titans. He came home broken.
+
+=lorewhisper_enforcer
+n: The Enforcer never said Helvar's name. Only "the clerk". Funny, that.
+
+=lorewhisper_leviathan
+n: Scylla sealed the Leviathan. She had help. She paid for it.
+
+=lorewhisper_scylla
+n: Scylla guards the ocean still. But her soul isn't hers. Someone keeps it.
+
+=lorewhisper_maledictus
+n: Maledictus made a deal. He got what he asked for. Immortality. Then a cell.
+
+=lorewhisper_remnant
+n: The Remnant was a titan of the dry earth. The Pharaoh worshipped it.
+
+=lorewhisper_pharaoh
+n: The Pharaoh took the desert and raised the bones to serve him. All for something bigger he prayed to.
+
+=lorewhisper_helvar
+n: He kept a ledger. I was never in it. I think that's why I'm still me.
+
+=lorewhisper_nether
+n: The Nether had a king before it had Helvar. The candles in the Sanctums are there to keep him down.
+n: Those Sanctums aren't temples. They're locks.
+
+=lorewhisper_end
+n: Past the Dragon and the Guardian there's a sea of nothing. Something rules it.
+
+# ---------------------------------------------------------------- places it remembers (WispPlaces)
+
+=place_home
+n: Home sweet home.
+n: Ah. Home. My favourite corner of the world.
+n: Back home. I always feel brighter here.
+n: Home again. Did you miss it? I did.
+s: Home. Finally. Try not to make a mess this time.
+k: Home sweet home, {me}. Welcome back.
+k: We're home. I love it here with you.
+
+=place_boss
+n: This is where you beat {boss}. I remember.
+n: Here. This is where {boss} fell. I still think about it.
+s: The scene of your {boss} fight. You were very loud.
+k: Remember this spot, {me}? You beat {boss} right here.
+
+# ---------------------------------------------------------------- junk (WispJunk)
+
+=junk_added
+n: Got it. No more {item}. I'll keep it off you.
+n: Noted. {item} is junk now. You won't pick it up by walking over it.
+s: Fine. {item} is beneath you now. Very grand.
+k: Done, {me}. No more {item} cluttering you up.
+
+=junk_added_dropped
+n: Out it goes: {count} {item}, on the ground. You won't pick it up again by accident.
+n: Dropped {count} {item}. From now on it stays on the floor.
+s: {count} {item}, gone. Your pockets thank me.
+k: There, {me}. {count} {item} out, and I'll keep it out.
+
+=junk_removed
+n: Okay. {item} isn't junk anymore. Pick it up all you like.
+n: Done. You'll collect {item} again.
+k: Sure, {me}. {item} is welcome again.
+
+=junk_cleared
+n: Junk list cleared. You'll pick up everything again.
+k: All gone, {me}. Nothing is junk anymore.
+
+=junk_list_empty
+n: Nothing's on your junk list. Say 'stop collecting rotten flesh' and I'll keep it away.
+
+=junk_keep
+n: Okay. {item} stays junk.
+k: Got it, {me}. Still junk.
+
+=junk_ask_override
+n: You keep crouching to grab {item}. Want me to stop treating it as junk? Yes or no.
+k: {me}, you keep picking up {item} anyway. Should I take it off the junk list? Yes or no.
+
+=junk_ask_stale
+n: Haven't seen any {item} in ages. Still want me to keep it away from you? Yes or no.
+n: Quick check: is {item} still junk to you? Yes or no.
+k: Still want {item} kept away, {me}? Yes or no.

@@ -42,7 +42,7 @@ import java.util.Map;
 final class WispKnowledge {
     private WispKnowledge() {}
 
-    private static final int ROLLS = 40, REVERSE_ROLLS = 12, CHEST_ROLLS = 8;
+    private static final int ROLLS = 40;
 
     static List<String> answer(ServerLevel level, ServerPlayer p, String text) {
         for (WispAsk.Question q : WispAsk.read(text)) {
@@ -58,10 +58,6 @@ final class WispKnowledge {
                 EntityType<?> e = entity(what);
                 return e == null ? null : drops(level, p, e);
             }
-            case SPAWN -> {
-                EntityType<?> e = entity(what);
-                return e == null ? null : spawns(level, e);
-            }
             case MOB -> {
                 EntityType<?> e = entity(what);
                 return e == null ? null : mob(e);
@@ -76,11 +72,7 @@ final class WispKnowledge {
             }
             case SOURCE, HOWGET -> {
                 Item it = item(what);
-                if (it == null) {                                                  // "where do I find a blaze" is about the mob
-                    EntityType<?> mob = entity(what);
-                    return mob == null ? null : spawns(level, mob);
-                }
-                return sources(level, p, it, ask == WispAsk.Ask.HOWGET);
+                return it == null ? null : sources(level, p, it);
             }
         }
         return null;
@@ -99,7 +91,7 @@ final class WispKnowledge {
         };
     }
 
-    private static String words(String s) {
+    static String words(String s) {
         StringBuilder b = new StringBuilder();
         for (String w : s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9 ]", " ").trim().split("\\s+")) if (!w.isEmpty()) b.append(b.length() == 0 ? "" : " ").append(unplural(w));
         return b.toString();
@@ -217,117 +209,20 @@ final class WispKnowledge {
         return WispMind.L(name(type) + " drops: " + String.join("; ", bits) + ".", d.size() > 5 ? "And a few rarer things. Looting helps." : null);
     }
 
-    private static Map<Item, List<String>> byMob, byChest;
-    private static Map<Item, List<String>> mobAcc, chestAcc;
-    private static java.util.Iterator<EntityType<?>> mobsLeft;
-    private static java.util.Iterator<ResourceLocation> chestsLeft;
-    private static long startAt = -1;
-    /** Server-thread time it may spend on this per tick (ns): it never shows as lag. */
-    private static final long BUDGET = 3_000_000L;
-
-    /**
-     * Every mob's drops and every chest's loot, item by item, so "what drops X" can be answered. Rolled a little each tick (a few milliseconds at most), starting a
-     * minute after the server is up and finished well before anyone asks; loot can only be rolled on the server thread, so it never runs all at once.
-     */
-    static void warm(net.minecraft.server.MinecraftServer server) {
-        if (byMob != null) return;
-        ServerLevel level = server.overworld();
-        if (startAt < 0) startAt = level.getGameTime() + 20 * 60;
-        if (level.getGameTime() < startAt) return;
-        if (mobsLeft == null) {
-            mobAcc = new HashMap<>();
-            chestAcc = new HashMap<>();
-            mobsLeft = new ArrayList<>(ForgeRegistries.ENTITY_TYPES.getValues()).iterator();
-            chestsLeft = new ArrayList<>(server.getLootData().getKeys(LootDataType.TABLE)).iterator();
-        }
-        ServerPlayer killer = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
-        long until = System.nanoTime() + BUDGET;
-        while (System.nanoTime() < until && mobsLeft.hasNext()) {
-            EntityType<?> type = mobsLeft.next();
-            if (!DefaultAttributes.hasSupplier(type) || type.getCategory() == MobCategory.MISC && !ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().contains("golem")) continue;
-            for (Drop d : roll(level, killer, type, REVERSE_ROLLS)) mobAcc.computeIfAbsent(d.item, k -> new ArrayList<>()).add(name(type));
-        }
-        while (System.nanoTime() < until && !mobsLeft.hasNext() && chestsLeft.hasNext()) {
-            ResourceLocation id = chestsLeft.next();
-            if (!id.getPath().startsWith("chests/")) continue;
-            try {
-                LootTable table = server.getLootData().getLootTable(id);
-                LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, killer.position()).withOptionalParameter(LootContextParams.THIS_ENTITY, killer).create(LootContextParamSets.CHEST);
-                String where = id.getPath().substring(7).replace("/", " ").replace('_', ' ');
-                java.util.Set<Item> got = new java.util.HashSet<>();
-                for (int i = 0; i < CHEST_ROLLS; i++) for (ItemStack st : table.getRandomItems(params)) if (!st.isEmpty()) got.add(st.getItem());
-                for (Item it : got) chestAcc.computeIfAbsent(it, k -> new ArrayList<>()).add(where);
-            } catch (Throwable ignored) {
-            }
-        }
-        if (!mobsLeft.hasNext() && !chestsLeft.hasNext()) {
-            byMob = mobAcc;
-            byChest = chestAcc;
-            mobAcc = chestAcc = null;
-        }
-    }
-
     private static String some(List<String> l, int n) {
         List<String> u = new ArrayList<>(new java.util.LinkedHashSet<>(l));
         if (u.size() <= n) return String.join(", ", u);
         return String.join(", ", u.subList(0, n)) + " and " + (u.size() - n) + " more";
     }
 
-    private static List<String> sources(ServerLevel level, ServerPlayer p, Item it, boolean how) {
+    /** How to get an item, from what is cheap to know: its recipe. (No drop or loot index: rolling every table cost the server too much.) */
+    private static List<String> sources(ServerLevel level, ServerPlayer p, Item it) {
         String name = WispItems.name(it);
-        List<String> out = new ArrayList<>();
-        if (how) {
-            List<String> recipe = WispHelp.recipe(level, p, "how do i craft " + name);
-            if (recipe != null && !recipe.isEmpty() && !recipe.get(0).startsWith("Which item") && !recipe.get(0).contains("may be dropped")) out.addAll(recipe.subList(0, Math.min(2, recipe.size())));
-        }
-        if (byMob == null) {                                                          // still learning (the first minutes after the server starts)
-            out.add("I'm still learning what drops what. Ask me again in a minute.");
-            return out;
-        }
-        List<String> mobs = byMob.getOrDefault(it, List.of()), chests = byChest.getOrDefault(it, List.of());
-        if (!mobs.isEmpty()) out.add(name + " drops from: " + some(mobs, 4) + ".");
-        if (!chests.isEmpty()) out.add("Found in chests: " + some(chests, 3) + ".");
-        if (out.isEmpty()) {
-            if (it instanceof net.minecraft.world.item.BlockItem) return WispMind.L(name + " is a block. Find it in the world and mine it, or craft it if there's a recipe.");
-            return WispMind.L("I don't know where " + name + " comes from. Maybe a machine, a trade, or a mod's own way.");
-        }
-        return out;
+        List<String> recipe = WispHelp.recipe(level, p, "how do i craft " + name);
+        if (recipe != null && !recipe.isEmpty() && !recipe.get(0).startsWith("Which item") && !recipe.get(0).contains("may be dropped")) return recipe;
+        if (it instanceof net.minecraft.world.item.BlockItem) return WispMind.L(name + " is a block. Find it in the world and mine it.");
+        return WispMind.L("No recipe for " + name + ". It's dropped, found in chests, traded, or made in a mod's machine.");
     }
-
-    // ---------------------------------------------------------------- spawning
-
-    private static String biomeName(ResourceLocation id) {
-        String key = "biome." + id.getNamespace() + "." + id.getPath();
-        String s = Component.translatable(key).getString();
-        return s.equals(key) ? id.getPath().replace('_', ' ') : s;
-    }
-
-    private static List<String> spawns(ServerLevel level, EntityType<?> type) {
-        List<String> biomes = new ArrayList<>(), structures = new ArrayList<>();
-        var reg = level.registryAccess().registryOrThrow(Registries.BIOME);
-        for (var e : reg.entrySet()) {
-            MobSpawnSettings s = e.getValue().getMobSettings();
-            boolean in = false;
-            for (MobCategory c : MobCategory.values()) for (MobSpawnSettings.SpawnerData d : s.getMobs(c).unwrap()) in |= d.type == type;
-            if (in) biomes.add(biomeName(e.getKey().location()));
-        }
-        var sreg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for (var e : sreg.entrySet()) {
-            Structure st = e.getValue();
-            boolean in = false;
-            for (var o : st.spawnOverrides().values()) for (MobSpawnSettings.SpawnerData d : o.spawns().unwrap()) in |= d.type == type;
-            if (in) structures.add(e.getKey().location().getPath().replace('_', ' '));
-        }
-        String n = name(type);
-        if (biomes.isEmpty() && structures.isEmpty()) return WispMind.L(n + " doesn't spawn on its own anywhere I can see. It's made, summoned, or comes with a structure or an event.");
-        List<String> out = new ArrayList<>();
-        if (!biomes.isEmpty()) out.add(n + " spawns in " + (biomes.size() > 6 ? biomes.size() + " biomes, like " + some(biomes, 4) : some(biomes, 6)) + ".");
-        if (!structures.isEmpty()) out.add((biomes.isEmpty() ? n + " spawns in: " : "And in: ") + some(structures, 4) + ".");
-        if (type.getCategory() == MobCategory.MONSTER) out.add("In the dark, like most monsters.");
-        return out;
-    }
-
-    // ---------------------------------------------------------------- mobs, enchantments, uses
 
     private static List<String> mob(EntityType<?> type) {
         var sup = DefaultAttributes.getSupplier((EntityType<? extends net.minecraft.world.entity.LivingEntity>) type);

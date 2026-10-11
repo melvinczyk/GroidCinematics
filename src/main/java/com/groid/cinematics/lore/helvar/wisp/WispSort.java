@@ -81,6 +81,7 @@ final class WispSort {
         inv.setChanged();
         level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 14, 0.4, 0.5, 0.4, 0.02);
         level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BUNDLE_INSERT, net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.2F);
+        WispRoutine.done(p, WispRoutine.Chore.SORT_INV, p.blockPosition());                    // it learns where they like their things sorted
         return WispMind.L(WispLines.say(p, "sort_inv_done", "count", String.valueOf(n)));
     }
 
@@ -130,6 +131,7 @@ final class WispSort {
         WispStash.lid(level, at, true);
         OPEN.add(new Object[]{level, at, level.getGameTime() + 30});
         level.sendParticles(ParticleTypes.END_ROD, at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.02);
+        WispRoutine.done(p, WispRoutine.Chore.SORT_CHEST, at);
         return WispMind.L(WispLines.say(p, "sort_chest_done", "count", String.valueOf(n)));
     }
 

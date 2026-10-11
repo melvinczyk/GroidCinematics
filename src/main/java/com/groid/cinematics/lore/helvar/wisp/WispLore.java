@@ -104,6 +104,9 @@ final class WispLore {
     static void tick(ServerLevel level, ServerPlayer p) {
         places(level, p);
         WispOffers.tick(level, p);
+        WispRoutine.tick(level, p);
+        WispPlaces.tick(level, p);
+        WispJunk.tick(level, p);
         ListTag wait = list(p, WAIT);
         if (WispBrain.paused(p, WispBrain.LORE, level.getGameTime())) return;
         if (wait.isEmpty() || p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, level.getGameTime())) return;

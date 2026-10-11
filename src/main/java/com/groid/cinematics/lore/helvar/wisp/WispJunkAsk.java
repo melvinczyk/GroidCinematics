@@ -1,0 +1,79 @@
+package com.groid.cinematics.lore.helvar.wisp;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Talk about junk, read from the words alone ({@link WispJunk} acts on it): "I don't want to collect rotten flesh", "stop collecting seeds", "remove the
+ * dirt from my inventory", "poisonous potatoes are junk"; "bones aren't junk anymore", "start picking up string again"; "what's on my junk list".
+ * Pure text: {@code java WispJunkAsk "stop collecting rotten flesh"}.
+ */
+final class WispJunkAsk {
+    private WispJunkAsk() {}
+
+    enum Act {ADD, REMOVE, LIST, CLEAR}
+
+    /** {@code things}: the items named, as said ("rotten flesh", "seeds"). */
+    record Q(Act act, List<String> things) {}
+
+    private static final String MORE = "(?:any |anymore |any more |more |the |my |all the |all |of the |of my |those |these |that |this )*";
+    private static final Pattern[] ADD = {
+            Pattern.compile("^(?:i )?(?:dont|do not|never) (?:want|need|like)(?: to)?(?: (?:collect|pick up|pickup|keep|have|get|grab|carry|hold))? " + MORE + "(.+?)(?: anymore| any more| ever again| again)?$"),
+            Pattern.compile("^(?:stop|quit|no more) (?:collecting|picking up|picking|grabbing|taking|getting|gathering|giving me|bringing me|keeping) " + MORE + "(.+?)(?: up)?(?: anymore| any more| for me)?$"),
+            Pattern.compile("^(?:dont|never|do not) (?:collect|pick up|pickup|grab|take|gather|give me|bring me|keep) " + MORE + "(.+?)(?: up)?(?: anymore| any more| ever| for me)?$"),
+            Pattern.compile("^(?:remove|get rid of|throw out|throw away|toss out|toss|dump|trash|bin|chuck|chuck out|ditch|clear out|empty out|throw) " + MORE + "(.+?)(?: (?:from|out of|outta) (?:my )?(?:inventory|pockets|bag|stuff))?(?: for me)?$"),
+            Pattern.compile("^(.+?) (?:is|are|counts as|count as) (?:just )?(?:junk|trash|garbage|rubbish|useless|worthless)$"),
+            Pattern.compile("^(?:add|put) " + MORE + "(.+?) (?:to|on|in) (?:the |my )?(?:junk|trash)(?: list| pile)?$"),
+            Pattern.compile("^(?:mark|make|count|treat) " + MORE + "(.+?) (?:as )?(?:junk|trash)$"),
+            Pattern.compile("^(?:junk|trash) " + MORE + "(.+)$")};
+    private static final Pattern[] REMOVE = {
+            Pattern.compile("^(.+?) (?:is not|isnt|arent|are not|aint) (?:junk|trash|garbage)(?: anymore| any more)?$"),
+            Pattern.compile("^(?:start|resume|go back to|keep) (?:collecting|picking up|grabbing|taking|getting|gathering) " + MORE + "(.+?)(?: again| up again| up)?$"),
+            Pattern.compile("^(?:i )?(?:want|need|like) " + MORE + "(.+?) again$"),
+            Pattern.compile("^(?:you can |please )?(?:pick up|collect|grab) " + MORE + "(.+?) again$"),
+            Pattern.compile("^(?:remove|take|delete|cross) " + MORE + "(.+?) (?:off|from|out of) (?:the |my )?(?:junk|trash)(?: list)?$"),
+            Pattern.compile("^(?:unjunk|untrash) (.+)$"),
+            Pattern.compile("^(?:stop|quit|dont) (?:dropping|throwing out|throwing away|tossing|dumping|binning) " + MORE + "(.+?)(?: anymore| out)?$")};
+    private static final Pattern LIST = Pattern.compile("^(?:whats|what is|what are|show me|show|list|tell me|read me)(?: on| in)? (?:my |the )?(?:junk|trash)(?: list| pile)?(?: is)?$|^(?:my |the )?junk list$"
+            + "|^what (?:am i not|are you not|do you not|dont you|wont you) (?:collecting|picking up|letting me pick up|grabbing)$|^what do you (?:throw out|drop|toss|count as junk)$");
+    private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget) (?:my |the )?(?:whole )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
+    /** Words that are never an item: "stop collecting" alone is a pause, "I don't want to collect anything" too. */
+    private static final java.util.Set<String> NOT_THINGS = java.util.Set.of("it", "that", "this", "them", "things", "stuff", "anything", "everything", "drops", "drop", "loot", "items", "item", "my stuff", "my things",
+            "my drops", "my loot", "up", "now", "me", "you", "for me", "for a while", "for now", "it up", "them up", "that up", "help", "healing", "healing me", "to", "the", "my inventory", "inventory", "my items",
+            "me anything", "me things", "around", "here", "anymore", "any more");
+
+    private static String plain(String text) {
+        return text.toLowerCase(Locale.ROOT).replace("'", "").replace("’", "").replaceAll("[^a-z0-9 ,]", " ").replaceAll("\\s+", " ").trim()
+                .replaceAll("^(?:hey |yo |ok |so |um |wisp |please |can you |could you |would you |will you |i want you to |i need you to )+", "").replaceAll(" (?:please|pls|wisp|thanks|thank you|lol|bro)$", "").trim();
+    }
+
+    static Q read(String text) {
+        String t = plain(text);
+        if (t.isEmpty()) return null;
+        if (CLEAR.matcher(t).matches()) return new Q(Act.CLEAR, List.of());
+        if (LIST.matcher(t).matches()) return new Q(Act.LIST, List.of());
+        Q q = match(t, REMOVE, Act.REMOVE);
+        return q != null ? q : match(t, ADD, Act.ADD);
+    }
+
+    private static Q match(String t, Pattern[] ps, Act act) {
+        for (Pattern p : ps) {
+            Matcher m = p.matcher(t);
+            if (!m.matches()) continue;
+            List<String> things = new ArrayList<>();
+            for (String part : m.group(1).split(",| and | or |&")) {
+                String x = part.trim().replaceAll("^(?:and |or |also )", "").replaceAll(" (?:anymore|any more|again|for me|either)$", "").trim();
+                if (!x.isEmpty() && !NOT_THINGS.contains(x)) things.add(x);
+            }
+            if (!things.isEmpty()) return new Q(act, things);
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        for (String a : args) System.out.println(a + "  ->  " + read(a));
+    }
+}

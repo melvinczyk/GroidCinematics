@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public final class WispTalk {
     public enum Intent {
-        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, PHOTO, TRICK, IMPRESSION, SORT, GIVE_TO, KNOW, FEEL, TELL, RECALL, FORGET, UNKNOWN
+        HELLO, THANKS, SORRY, INSULT, STATUS, ALERT, STATS, WHEREAMI, TALLY, GOODBYE, GO_AWAY, SILENCE, NEVER, YES, NO, ACK, LAUGH, CHAT, WAYPOINT_SET, WAYPOINT_FORGET, WAYPOINT_LIST, WAYPOINT_GO, COME, STAY, CHATTY, HEAT, GRAVE, HOME, LOCATE, GIFT, FETCH, WHATISTHAT, PING, MOBCHECK, THREATS, TIME, WEATHER, HELP, JOKE, WHO, HOWRU, MORE, LORE, STOP, PAUSE, RESUME, AROUND, PLAYERS, STASH, UNDO, SETTINGS, COOLDOWN, COLOR, STAT, WEAR, FIND, CHESTLOOK, TIMER, RECIPE, PROGRESS, BOSSCOUNT, DAYS, ITEMINFO, PACKSPACE, PHOTO, TRICK, IMPRESSION, SORT, GIVE_TO, KNOW, FEEL, TELL, RECALL, FORGET, PRESENT, OPINION, ADVICE, JUNK, UNKNOWN
     }
 
     /** {@code slot}: the structure id or lore topic the sentence names (or ""); {@code guess}: for UNKNOWN, the intent it nearly was (or null). */
@@ -92,6 +92,17 @@ public final class WispTalk {
     }
 
     static final List<Cue> CUES = new ArrayList<>();
+    /** Phrases learned in play ({@link WispLearn}), added while other threads may be reading: kept apart from the written ones. */
+    static final List<Cue> LEARNED = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** A phrase learned in play: false if those words already belong to another intent. */
+    static boolean learn(Intent i, double w, String phrase) {
+        String[] words = match(tokens(phrase)).toArray(new String[0]);
+        Intent owner = OWNER.get(String.join(" ", words));
+        if (words.length == 0 || owner != null && owner != i) return false;
+        LEARNED.add(new Cue(i, w, words, phrase));
+        return true;
+    }
     static final Map<String, String> TALLIES = new java.util.LinkedHashMap<>();
     static final Map<String, String> CHATS = new java.util.LinkedHashMap<>();
     static final Map<String, String> STRUCTURES = new java.util.LinkedHashMap<>(), TOPICS = new java.util.LinkedHashMap<>(), GIFTS = new java.util.LinkedHashMap<>();
@@ -213,7 +224,7 @@ public final class WispTalk {
         cue(Intent.WEATHER, 2, "weather", "rain", "raining", "storm", "thunder", "will it rain", "forecast", "sunny", "is it going to rain");
         cue(Intent.HELP, 2, "help", "what can you do", "what do you do", "commands", "how do i talk to you", "how do you work", "abilities", "features", "options", "menu", "what do you know",
                 "how do i use you", "instructions");
-        cue(Intent.PROGRESS, 2.6, "who is next", "whos next", "who is up next", "what is next", "whats next", "what should i do next", "what should i do now", "what do i do now", "what now", "where do i go next",
+        cue(Intent.PROGRESS, 2.6, "who is next", "whos next", "who is up next", "what is next", "whats next", "where do i go next",
                 "what should i fight", "what should i fight next", "who should i fight", "who should i fight next", "which boss next", "next boss", "who is left", "whos left", "what is left", "whats left", "bosses left",
                 "who is still alive", "whos still alive", "what bosses are left", "what bosses remain", "any bosses left", "what is my goal", "whats my goal", "what is the goal", "objective", "my objective", "give me a hint", "hint", "a hint about the next boss");
         cue(Intent.BOSSCOUNT, 2.7, "how many bosses have i beaten", "how many bosses have i killed", "how many bosses have i defeated", "how many bosses", "boss progress", "my progress", "how far have i come", "how far along am i", "bosses beaten", "bosses defeated", "bosses killed", "progress");
@@ -477,13 +488,14 @@ public final class WispTalk {
         Map<Intent, Integer> at = new EnumMap<>(Intent.class);          // where the strongest cue of each intent starts
         List<Cue> found = new ArrayList<>();
         List<int[]> spans = new ArrayList<>();
-        for (Cue c : CUES) {
-            int i = find(m, c.words);
-            if (i >= 0) {
-                found.add(c);
-                spans.add(new int[]{i, i + c.words.length});
+        for (List<Cue> list : List.of(CUES, LEARNED))
+            for (Cue c : list) {
+                int i = find(m, c.words);
+                if (i >= 0) {
+                    found.add(c);
+                    spans.add(new int[]{i, i + c.words.length});
+                }
             }
-        }
         for (int k = 0; k < found.size(); k++) {
             // the longest phrase wins its words: "give me a minute" is a request for room, whatever "give me" alone would mean
             boolean covered = false;
@@ -555,6 +567,8 @@ public final class WispTalk {
 
     private static Parse beyond(String text, Parse p) {
         boolean weak = p.intent() == Intent.UNKNOWN || p.score() < 2.6;
+        if (p.score() < 3.2 && WispCalc.read(text) != null) return new Parse(Intent.KNOW, "", 3.2, null);      // a sum, stacks, coordinates: worked out, not looked up
+        if ((p.score() < 3.0 || SOCIAL.contains(p.intent())) && p.intent() != Intent.RECALL && WispView.read(text) != null) return new Parse(Intent.OPINION, "", 3.0, null);   // "what do you think of me", "is it dangerous"
         if ((weak || p.intent() == Intent.FETCH || p.intent() == Intent.HOME || p.intent() == Intent.FIND || p.intent() == Intent.WAYPOINT_GO) && p.intent() != Intent.RECIPE && WispAsk.asks(text))
             return new Parse(Intent.KNOW, "", 3.1, null);
         if (!SOCIAL.contains(p.intent()) && !weak) return p;

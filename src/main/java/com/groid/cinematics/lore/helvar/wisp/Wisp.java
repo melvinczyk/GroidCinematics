@@ -51,6 +51,13 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> RUSH = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** Where its player wants it ({@link WispSpot}), so every client draws it there. */
+    private static final EntityDataAccessor<Float> SPOT_S = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT), SPOT_A = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT),
+            SPOT_H = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.FLOAT);
+    /** A little bit of body language (see {@link #emote}): kind in the low byte, a counter above it so the same one can play twice. */
+    private static final EntityDataAccessor<Integer> EMOTE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.INT);
+    /** Raised in alarm: in front of its player's face, its words red and short. */
+    private static final EntityDataAccessor<Boolean> ALARM = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
 
@@ -124,6 +131,11 @@ public final class Wisp extends PathfinderMob {
         entityData.define(LISTEN, false);
         entityData.define(INSIDE, false);
         entityData.define(RUSH, false);
+        entityData.define(SPOT_S, (float) WispSpot.SIDE);
+        entityData.define(SPOT_A, (float) WispSpot.AHEAD);
+        entityData.define(SPOT_H, (float) WispSpot.HEIGHT);
+        entityData.define(EMOTE, 0);
+        entityData.define(ALARM, false);
         entityData.define(CARRY, ItemStack.EMPTY);
         entityData.define(COLOR, 0);
         entityData.define(ORBIT, java.util.Optional.empty());
@@ -141,6 +153,18 @@ public final class Wisp extends PathfinderMob {
     private net.minecraft.core.particles.ParticleOptions flame() {
         WispColor c = color();
         return c == WispColor.BLUE ? ParticleTypes.SOUL_FIRE_FLAME : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(c.r, c.g, c.b), 1.1F);
+    }
+
+    private static net.minecraft.core.particles.ParticleOptions wispMote;
+    private static boolean lookedForMote;
+
+    /** What it sheds below: the Nether Expansion's own wisp mote when that mod is here and it is its own blue, else its flame. */
+    private net.minecraft.core.particles.ParticleOptions trail() {
+        if (!lookedForMote) {
+            lookedForMote = true;
+            if (net.minecraftforge.registries.ForgeRegistries.PARTICLE_TYPES.getValue(new net.minecraft.resources.ResourceLocation("netherexp", "wisp")) instanceof net.minecraft.core.particles.SimpleParticleType t) wispMote = t;
+        }
+        return wispMote != null && color() == WispColor.BLUE ? wispMote : flame();
     }
 
     /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
@@ -163,6 +187,7 @@ public final class Wisp extends PathfinderMob {
 
     public void setOwner(Player p, int stayTicks) {
         owner = p.getUUID();
+        setSpot(WispSpot.of(p));
         lifeUntil = stayTicks + RISE;
         nextChat = RISE + 20 * 150;
         byeIn = -1;
@@ -170,6 +195,17 @@ public final class Wisp extends PathfinderMob {
 
     public UUID owner() {
         return owner;
+    }
+
+    /** Where its player wants it: {side, ahead, height}. */
+    public void setSpot(double[] spot) {
+        entityData.set(SPOT_S, (float) spot[0]);
+        entityData.set(SPOT_A, (float) spot[1]);
+        entityData.set(SPOT_H, (float) spot[2]);
+    }
+
+    public double[] spotPrefs() {
+        return new double[]{entityData.get(SPOT_S), entityData.get(SPOT_A), entityData.get(SPOT_H)};
     }
 
     /** More time with its player (a warning, a click). A brief visit never gets more than a few seconds. */
@@ -341,7 +377,8 @@ public final class Wisp extends PathfinderMob {
 
     /** Where it hovers for {@code p}: ahead and to the left, at about eye height, where they can see it. */
     public static Vec3 spot(Player p, double bob) {
-        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F, WispSpot.SIDE, WispSpot.AHEAD, WispSpot.HEIGHT);
+        double[] s = WispSpot.of(p);
+        return spotAt(p.position(), p.getYRot(), p.getEyeHeight(), bob, p.isSprinting() ? 1F : 0F, s[0], s[1], s[2]);
     }
 
     /** Where it hovers for a player at {@code pos} facing {@code yRot}: off to the left, ahead, a little below their eyes. */
@@ -369,7 +406,12 @@ public final class Wisp extends PathfinderMob {
         if (o.isEmpty()) return null;
         Player p = level().getPlayerByUUID(o.get());
         if (p == null) return null;
-        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint), WispSpot.side(), WispSpot.ahead(), WispSpot.height());
+        if (alarmed()) {                                                                      // right in front of their eyes
+            Vec3 eye = p.getEyePosition(partial), look = p.getViewVector(partial);
+            Vec3 goal = eye.add(look.scale(1.5)).add(0, -0.45, 0);
+            return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
+        }
+        Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint), entityData.get(SPOT_S), entityData.get(SPOT_A), entityData.get(SPOT_H));
         return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
     }
 
@@ -471,6 +513,54 @@ public final class Wisp extends PathfinderMob {
         if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);
         else if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
         talk(p);
+        if (alarmUntil > 0 && tickCount >= alarmUntil) {
+            alarmUntil = 0;
+            entityData.set(ALARM, false);
+        }
+        if (task == Task.NONE && alarmUntil == 0) fidget(p);
+    }
+
+    // ---------------------------------------------------------------- body language
+
+    /** The little things it does with itself (drawn by the renderer from {@link #emoteKind}). */
+    public static final int SPIN = 1, NOD = 2, SHAKE = 3, HOP = 4, WIGGLE = 5, LOOK = 6, DROOP = 7, TWIRL = 8, BOUNCE = 9, FLIP = 10;
+
+    /** Plays one: every client sees it from the moment it is sent. */
+    public void emote(int kind) {
+        entityData.set(EMOTE, kind | (((entityData.get(EMOTE) >> 8) + 1) << 8));
+    }
+
+    private int idleFor, nextFidget = 20 * 40;
+
+    /** Left to itself it gets bored: now and then it spins slowly, looks about, wiggles, hops, or (at night) droops sleepily. Never while it talks or works. */
+    private void fidget(Player p) {
+        if (!idleQuiet()) {
+            idleFor = 0;
+            return;
+        }
+        if (++idleFor < nextFidget) return;
+        idleFor = 0;
+        nextFidget = 20 * (35 + random.nextInt(60));
+        long day = level().getDayTime() % 24000;
+        boolean night = day >= 13000 && day < 23000;
+        int[] pick = night ? new int[]{SPIN, LOOK, DROOP, DROOP, WIGGLE} : new int[]{SPIN, SPIN, LOOK, WIGGLE, HOP, BOUNCE, TWIRL};
+        emote(pick[random.nextInt(pick.length)]);
+    }
+
+    // ---------------------------------------------------------------- alarm
+
+    private int alarmUntil;
+
+    /** Danger: it is right in front of their face, says one short line in red, and goes back to its place. */
+    public void alarm(String text) {
+        entityData.set(ALARM, true);
+        alarmUntil = tickCount + duration(text) + 6;
+        reply(java.util.List.of(text));
+        lifeUntil = Math.max(lifeUntil, tickCount + 20 * 20);
+    }
+
+    public boolean alarmed() {
+        return entityData.get(ALARM);
     }
 
     /** One tick of a task; false if it has finished (so it keeps its player company again). */
@@ -615,7 +705,9 @@ public final class Wisp extends PathfinderMob {
 
     // ---------------------------------------------------------------- tricks and the camera
 
-    public static final java.util.List<String> TRICKS = java.util.List.of("flip", "spin", "dance", "sing", "wave", "bow", "fireworks");
+    public static final java.util.List<String> TRICKS = java.util.List.of("flip", "spin", "dance", "sing", "wave", "bow", "fireworks", "jig", "waltz", "disco", "breakdance", "figure8", "hop", "zoom", "juggle", "highfive");
+    /** The dances "dance" picks from. */
+    public static final java.util.List<String> DANCES = java.util.List.of("dance", "jig", "waltz", "disco", "breakdance");
 
     /** Does a trick in front of its player: flies out to a spot ahead of them, then performs it (a flip, a spin, a dance, a song, a wave, a bow, fireworks). */
     public void trick(String name) {
@@ -648,18 +740,21 @@ public final class Wisp extends PathfinderMob {
         switch (trickName) {
             case "flip" -> {
                 dur = 56;
+                if (t == 0 || t == 28) emote(FLIP);
                 double a = Math.PI * 4 * t / dur;                                                     // two loops
                 pos = trickAt.add(up.scale(1.0 - Math.cos(a))).add(trickFwd.scale(Math.sin(a) * 1.0));
                 if (t % 4 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.0);
             }
             case "spin" -> {
                 dur = 60;
+                if (t == 0 || t == 30) emote(SPIN);
                 double a = Math.PI * 4 * t / dur;                                                     // twice round them
                 pos = center.add(Math.cos(a) * 1.8, 0.2 * Math.sin(a * 3), Math.sin(a) * 1.8);
                 if (t % 3 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.0);
             }
             case "dance" -> {
                 dur = 90;
+                if (t % 30 == 0) emote(BOUNCE);
                 pos = trickAt.add(right.scale(Math.sin(t * 0.2) * 1.3)).add(trickFwd.scale(Math.sin(t * 0.4) * 0.6)).add(up.scale(Math.sin(t * 0.55) * 0.3));
                 if (t % 5 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, getX(), getY() + 0.5, getZ(), 1, 0.3, 0.2, 0.3, 1.0);
                 if (t % 10 == 0) level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.5F, 0.8F + 0.1F * ((t / 10) % 4));
@@ -680,7 +775,80 @@ public final class Wisp extends PathfinderMob {
             }
             case "bow" -> {
                 dur = 36;
+                if (t == 4) emote(NOD);
                 pos = trickAt.add(up.scale(-0.7 * Math.sin(Math.PI * t / dur)));
+            }
+            case "jig" -> {                                                                          // quick side-hops, a bounce on every beat
+                dur = 80;
+                double side = (t / 10) % 2 == 0 ? -0.6 : 0.6, k = (t % 10) / 10.0;
+                pos = trickAt.add(right.scale(side * Math.sin(Math.PI * k))).add(up.scale(Math.abs(Math.sin(Math.PI * k)) * 0.45));
+                if (t % 10 == 0) {
+                    emote(HOP);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BANJO.value(), SoundSource.NEUTRAL, 0.5F, 0.9F + 0.15F * ((t / 10) % 3));
+                }
+            }
+            case "waltz" -> {                                                                        // slow circles, turning as it goes: one-two-three
+                dur = 120;
+                double a = Math.PI * 2 * t / 60;
+                pos = trickAt.add(right.scale(Math.cos(a) * 0.8)).add(trickFwd.scale(Math.sin(a) * 0.5)).add(up.scale(Math.sin(a * 3) * 0.12));
+                if (t % 20 == 0) emote(SPIN);
+                if (t % 20 == 0) level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.NEUTRAL, 0.5F, new float[]{0.8F, 1.0F, 1.2F}[(t / 20) % 3]);
+            }
+            case "disco" -> {                                                                        // every colour at once
+                dur = 90;
+                pos = trickAt.add(right.scale(Math.sin(t * 0.3) * 0.5)).add(up.scale(Math.abs(Math.sin(t * 0.3)) * 0.3));
+                if (t % 2 == 0) {
+                    float hue = (t % 30) / 30F;
+                    int rgb = java.awt.Color.HSBtoRGB(hue, 0.9F, 1F);
+                    sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(((rgb >> 16) & 255) / 255F, ((rgb >> 8) & 255) / 255F, (rgb & 255) / 255F), 1.2F),
+                            getX(), getY() + 0.3, getZ(), 3, 0.5, 0.4, 0.5, 0.0);
+                }
+                if (t % 15 == 0) emote(TWIRL);
+                if (t % 8 == 0) level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.NEUTRAL, 0.5F, 1.0F);
+            }
+            case "breakdance" -> {                                                                   // spins, a flip, more spins
+                dur = 80;
+                pos = trickAt.add(up.scale(-0.3 + 0.2 * Math.sin(t * 0.25)));
+                if (t == 0 || t == 50) emote(TWIRL);
+                if (t == 25) emote(FLIP);
+                if (t % 6 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, getX(), getY() - 0.2, getZ(), 1, 0.2, 0.0, 0.2, 0.01);
+            }
+            case "figure8" -> {
+                dur = 80;
+                double a = Math.PI * 2 * t / dur;
+                pos = trickAt.add(right.scale(Math.sin(a) * 1.2)).add(trickFwd.scale(Math.sin(a * 2) * 0.5));
+                if (t % 3 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY(), getZ(), 1, 0.02, 0.02, 0.02, 0.0);
+            }
+            case "hop" -> {
+                dur = 60;
+                pos = trickAt.add(up.scale(Math.abs(Math.sin(Math.PI * t / 15)) * 0.8));
+                if (t % 15 == 0) emote(HOP);
+            }
+            case "zoom" -> {                                                                         // a lap round them, fast, and back
+                dur = 40;
+                double a = Math.PI * 2 * t / dur;
+                pos = center.add(Math.cos(a) * 3.0, 0.4 * Math.sin(a * 2), Math.sin(a) * 3.0);
+                if (t % 2 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+            }
+            case "juggle" -> {                                                                       // three little lights, up and over
+                dur = 90;
+                pos = trickAt.add(up.scale(Math.sin(t * 0.2) * 0.08));
+                for (int b = 0; b < 3; b++) {
+                    double ph = (t * 0.12 + b * Math.PI * 2 / 3) % (Math.PI * 2);
+                    Vec3 ball = trickAt.add(right.scale(Math.cos(ph) * 0.45)).add(up.scale(0.4 + Math.abs(Math.sin(ph)) * 0.9));
+                    if (t % 2 == 0) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, ball.x, ball.y, ball.z, 1, 0, 0, 0, 0);
+                }
+            }
+            case "highfive" -> {                                                                     // to their hand, a tap, back
+                dur = 40;
+                Vec3 hand = p.getEyePosition().add(trickFwd.scale(0.8)).add(right.scale(-0.4)).add(0, -0.1, 0);
+                double k = t < 16 ? t / 16.0 : t < 24 ? 1.0 : 1.0 - (t - 24) / 16.0;
+                pos = trickAt.add(hand.subtract(trickAt).scale(k));
+                if (t == 16) {
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, hand.x, hand.y, hand.z, 12, 0.15, 0.15, 0.15, 0.2);
+                    level().playSound(null, hand.x, hand.y, hand.z, SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.NEUTRAL, 0.9F, 1.4F);
+                    emote(WIGGLE);
+                }
             }
             default -> {                                                                             // fireworks
                 dur = 70;
@@ -1105,6 +1273,7 @@ public final class Wisp extends PathfinderMob {
             if (st.isEmpty()) continue;
             ItemEntity e = new ItemEntity(level(), p.getX(), p.getY() + 0.6, p.getZ(), st);
             e.setPickUpDelay(0);
+            WispJunk.handed(e);                                                              // asked for: never kept from them as junk
             e.setDeltaMovement((random.nextDouble() - 0.5) * 0.1, 0.12, (random.nextDouble() - 0.5) * 0.1);
             level().addFreshEntity(e);
         }
@@ -1238,7 +1407,24 @@ public final class Wisp extends PathfinderMob {
 
     // ---------------------------------------------------------------- client: bubble clock and light
 
+    private int emoteSeen, emoteKind, emoteStart;
+
+    /** Client: the body language playing now (0 none), and how long it has played. */
+    public int emoteKind() {
+        return emoteKind;
+    }
+
+    public float emoteAge(float partial) {
+        return tickCount + partial - emoteStart;
+    }
+
     private void clientTick() {
+        int e = entityData.get(EMOTE);
+        if (e != emoteSeen) {
+            emoteSeen = e;
+            emoteKind = e & 0xFF;
+            emoteStart = tickCount;
+        }
         sprintO = sprint;
         var orb = entityData.get(ORBIT);
         Player who = orb.isPresent() ? level().getPlayerByUUID(orb.get()) : null;
@@ -1280,9 +1466,14 @@ public final class Wisp extends PathfinderMob {
             Player near = level().getNearestPlayer(this, 6);
             if (near != null && tickCount % 10 == 0)
                 level().addParticle(flame(), near.getX() + (rnd.nextDouble() - 0.5) * 0.7, near.getY() + 0.3 + rnd.nextDouble() * 1.4, near.getZ() + (rnd.nextDouble() - 0.5) * 0.7, 0, 0.02, 0);
-        } else if (tickCount % 14 == 0) {
-            // a faint trail, so it is easy to find with the eye
-            level().addParticle(flame(), x + (rnd.nextDouble() - 0.5) * 0.3, y - 0.2, z + (rnd.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
+        } else {
+            // wisps of itself drifting down from under its tail, as the Nether Expansion wisp sheds them; drawn where the body is drawn (beside its player)
+            Vec3 o = orbitShift(1F);
+            double bx = getX() + (o == null ? 0 : o.x), by = getY() + (o == null ? 0 : o.y), bz = getZ() + (o == null ? 0 : o.z);
+            if (tickCount % 2 == 0)
+                level().addParticle(trail(), bx + (rnd.nextDouble() - 0.5) * 0.35, by + 0.02 + rnd.nextDouble() * 0.12, bz + (rnd.nextDouble() - 0.5) * 0.35, (rnd.nextDouble() - 0.5) * 0.01, -0.02 - rnd.nextDouble() * 0.015, (rnd.nextDouble() - 0.5) * 0.01);
+            if (tickCount % 5 == 0)
+                level().addParticle(flame(), bx + (rnd.nextDouble() - 0.5) * 0.25, by - 0.05, bz + (rnd.nextDouble() - 0.5) * 0.25, 0, -0.025, 0);
         }
     }
 
@@ -1322,6 +1513,22 @@ public final class Wisp extends PathfinderMob {
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
         return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+    }
+
+    /** Nothing can hit it: not a sword (it is never the crosshair's target), not an arrow, not a blast, and so it is never "hit". */
+    @Override
+    public boolean isAttackable() {
+        return false;
+    }
+
+    @Override
+    public boolean skipAttackInteraction(net.minecraft.world.entity.Entity attacker) {
+        return true;
+    }
+
+    @Override
+    public boolean ignoreExplosion() {
+        return true;
     }
 
     @Override

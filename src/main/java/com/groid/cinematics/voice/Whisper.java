@@ -4,25 +4,45 @@ import java.io.File;
 import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Speech to text with Whisper (whisper.cpp through the {@code whisper-jni} bindings). Far more accurate than Vosk, but it takes a whole utterance at once, and runs on the CPU.
  * Neither the bindings nor the model are in this mod: {@code /wisp voice setup whisper} puts {@code whisper-jni.jar} (4.6 MB, Maven Central, carries the native libraries for
  * Windows, macOS and Linux) and {@code model.bin} into {@code config/groidcinematics_whisper/}. The jar is loaded here, by reflection, into a class loader of its own, so nothing
- * in the mod's jar depends on it. Used from one thread only.
+ * in the mod's jar depends on it. Plain Java (no Minecraft, no voice chat). Used from one thread at a time.
  */
 public final class Whisper {
     private static final String PKG = "io.github.givimad.whisperjni.";
     /** What Whisper tends to "hear" in silence and noise; an utterance that is only this is dropped. */
     private static final Set<String> PHANTOMS = Set.of("you", "thanks for watching", "thank you for watching", "bye", "bye bye", "hmm", "uh", "um", "huh", "the end", "mm", "mhm",
             "subtitles by the amara.org community");
+    /**
+     * What it is told it has just heard, so it expects the pack's names and the way players talk to the Wisp (and spells them right). Whisper reads it as the transcript so far:
+     * plain sentences work better than a bare list, and the end of it weighs most, so the commands come last. Under 200 tokens with the extras below.
+     */
+    static final String BASE_PROMPT = "Helvar, Azazel, the Obliterator, Ignis, the Leviathan, Scylla, Maledictus, the Harbinger, Nehemoth, Quetzalcoatl, Kukulkan, Tremorzilla, "
+            + "the Soul Rider, the Pale Rider, Groid, the Soul Clerk, the Standard-Bearer, netherite, enderite, diamonds, the Nether, the End, the Ender Dragon, the Warden. "
+            + "Wisp, come here. Wisp, follow me. Sort my inventory. Put my stuff away. Bring me iron ingots. Where is my grave? What's around here? Wisp, stop.";
+    /** At most this many characters of extra words (subjects, then player names) after the base prompt: about 60 tokens. */
+    private static final int EXTRA_CHARS = 200;
 
+    /** The words the Wisp knows about (names, places, bosses), set by the Wisp's side; the unusual ones are added to the prompt. */
+    public static volatile Supplier<Collection<String>> vocabulary = Set::of;
+
+    private static ClassLoader loader;
+    private static Class<?> paramsClass;
     private static Object jni, ctx, params;
-    private static Method full, segments, segmentText;
-    private static String prompt = "";
+    private static Method full, segments, segmentText, free;
+    private static String prompt = "", model = "";
+    private static long stamp;
+    private static boolean timed;
 
     private Whisper() {}
 
@@ -30,44 +50,55 @@ public final class Whisper {
         return new File(dir, "whisper-jni.jar").isFile() && new File(dir, "model.bin").isFile();
     }
 
-    /** Loads the bindings and the model from {@code dir}; false (and why, in {@code why[0]}) if either is missing or will not load. */
+    /** Which model is set up: what {@code model.txt} says ({@code base}, {@code small}, {@code medium}, {@code turbo}), else guessed from the size of {@code model.bin}. */
+    static String modelName(File dir) {
+        try {
+            String s = Files.readString(new File(dir, "model.txt").toPath()).trim().toLowerCase(Locale.ROOT);
+            if (!s.isEmpty()) return s;
+        } catch (Exception ignored) {
+        }
+        long mb = new File(dir, "model.bin").length() >> 20;
+        return mb > 400 ? "turbo" : mb > 120 ? "small" : "base";
+    }
+
+    /**
+     * Loads the bindings and the model from {@code dir}; false (and why, in {@code why[0]}) if either is missing or will not load. {@code promptWords} replaces the base prompt
+     * if not null. Called again after a new model is downloaded, it swaps the model; the bindings stay (a native library loads once per process).
+     */
     public static synchronized boolean load(File dir, String promptWords, String[] why) {
-        if (ctx != null) return true;
-        File jar = new File(dir, "whisper-jni.jar"), model = new File(dir, "model.bin");
-        if (!jar.isFile() || !model.isFile()) {
+        File jar = new File(dir, "whisper-jni.jar"), bin = new File(dir, "model.bin");
+        if (!jar.isFile() || !bin.isFile()) {
             why[0] = "no whisper-jni.jar / model.bin in " + dir;
             return false;
         }
+        prompt = promptWords == null ? BASE_PROMPT : promptWords;
+        long st = bin.length() * 31 + bin.lastModified();
+        if (ctx != null && st == stamp) return true;
         try {
-            URLClassLoader cl = new URLClassLoader(new URL[]{jar.toURI().toURL()}, ClassLoader.getPlatformClassLoader());
-            Class<?> j = cl.loadClass(PKG + "WhisperJNI"), c = cl.loadClass(PKG + "WhisperContext"), p = cl.loadClass(PKG + "WhisperFullParams"), s = cl.loadClass(PKG + "WhisperSamplingStrategy");
-            j.getMethod("loadLibrary").invoke(null);
-            jni = j.getConstructor().newInstance();
-            ctx = j.getMethod("init", Path.class).invoke(jni, model.toPath());
+            if (jni == null) {
+                loader = new URLClassLoader(new URL[]{jar.toURI().toURL()}, ClassLoader.getPlatformClassLoader());
+                Class<?> j = loader.loadClass(PKG + "WhisperJNI"), c = loader.loadClass(PKG + "WhisperContext");
+                paramsClass = loader.loadClass(PKG + "WhisperFullParams");
+                j.getMethod("loadLibrary").invoke(null);
+                jni = j.getConstructor().newInstance();
+                full = j.getMethod("full", c, paramsClass, float[].class, int.class);
+                segments = j.getMethod("fullNSegments", c);
+                segmentText = j.getMethod("fullGetSegmentText", c, int.class);
+                free = j.getMethod("free", c);
+            }
+            if (ctx != null) {                                                           // a new model: let go of the old one
+                free.invoke(jni, ctx);
+                ctx = null;
+            }
+            ctx = jni.getClass().getMethod("init", Path.class).invoke(jni, bin.toPath());
             if (ctx == null) {
-                why[0] = "the model at " + model + " would not load";
+                why[0] = "the model at " + bin + " would not load";
                 return false;
             }
-            params = p.getConstructor(s).newInstance(Enum.valueOf((Class<Enum>) s.asSubclass(Enum.class), "GREEDY"));
-            set(p, "nThreads", Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() - 1)));
-            set(p, "language", "en");
-            set(p, "noContext", true);
-            set(p, "singleSegment", false);
-            set(p, "noTimestamps", true);
-            set(p, "suppressBlank", true);
-            set(p, "suppressNonSpeechTokens", true);
-            set(p, "printProgress", false);
-            set(p, "printRealtime", false);
-            set(p, "printTimestamps", false);
-            set(p, "printSpecial", false);
-            set(p, "temperature", 0f);
-            set(p, "temperatureInc", 0f);                                                  // no fallback re-runs at higher temperature: they are slow, and make things up
-            set(p, "noSpeechThold", 0.6f);
-            prompt = promptWords == null ? "" : promptWords;
-            if (!prompt.isEmpty()) set(p, "initialPrompt", prompt);
-            full = j.getMethod("full", c, p, float[].class, int.class);
-            segments = j.getMethod("fullNSegments", c);
-            segmentText = j.getMethod("fullGetSegmentText", c, int.class);
+            stamp = st;
+            model = modelName(dir);
+            params = params(model);
+            timed = false;
             return true;
         } catch (Throwable t) {
             Throwable r = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
@@ -77,40 +108,157 @@ public final class Whisper {
         }
     }
 
-    private static void set(Class<?> p, String field, Object v) throws ReflectiveOperationException {
-        var f = p.getField(field);
-        if (v instanceof Integer i) f.setInt(params, i);
-        else if (v instanceof Boolean b) f.setBoolean(params, b);
-        else if (v instanceof Float x) f.setFloat(params, x);
-        else f.set(params, v);
+    /**
+     * How it decodes. Beam search (five guesses kept at each word, the best whole sentence wins) instead of taking the likeliest word each time: it costs a little more decoding,
+     * but the encoder, not the decoder, is most of the time on short speech, and it gets names and short commands right more often. English only, one segment, no carried-over
+     * context, no timestamps, no fallback re-runs at higher temperature (slow, and they make things up).
+     */
+    private static Object params(String model) throws ReflectiveOperationException {
+        Class<?> s = loader.loadClass(PKG + "WhisperSamplingStrategy");
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        Object beam = Enum.valueOf((Class<Enum>) s.asSubclass(Enum.class), "BEAN_SEARCH");      // sic: the bindings spell it so
+        Object p = paramsClass.getConstructor(s).newInstance(beam);
+        boolean big = model.equals("medium") || model.equals("turbo");
+        int cores = Runtime.getRuntime().availableProcessors();
+        set(p, "nThreads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(4, cores - 1)));
+        set(p, "beamSearchBeamSize", model.equals("medium") ? 3 : 5);                             // medium's decoder is as deep as its encoder: fewer beams
+        set(p, "beamSearchPatience", -1f);
+        set(p, "language", "en");
+        set(p, "detectLanguage", false);
+        set(p, "translate", false);
+        set(p, "noContext", true);
+        set(p, "singleSegment", true);
+        set(p, "noTimestamps", true);
+        set(p, "suppressBlank", true);
+        set(p, "suppressNonSpeechTokens", true);
+        set(p, "printProgress", false);
+        set(p, "printRealtime", false);
+        set(p, "printTimestamps", false);
+        set(p, "printSpecial", false);
+        set(p, "temperature", 0f);
+        set(p, "temperatureInc", 0f);
+        set(p, "noSpeechThold", 0.6f);
+        return p;
     }
 
-    /** Is this speech? Quiet noise and clicks are not worth a transcription (and are what Whisper invents words for). */
-    static boolean loudEnough(float[] pcm, int n) {
-        if (n < 16000 * 0.35) return false;
-        double sum = 0;
-        for (int i = 0; i < n; i++) sum += pcm[i] * pcm[i];
-        return Math.sqrt(sum / n) > 0.008;
+    private static void set(Object p, String field, Object v) throws ReflectiveOperationException {
+        var f = paramsClass.getField(field);
+        if (v instanceof Integer i) f.setInt(p, i);
+        else if (v instanceof Boolean b) f.setBoolean(p, b);
+        else if (v instanceof Float x) f.setFloat(p, x);
+        else f.set(p, v);
     }
 
-    /** The words in {@code pcm} (16 kHz mono, -1..1), or "" if there are none worth keeping. */
-    public static synchronized String transcribe(float[] pcm, int n) {
-        if (ctx == null || !loudEnough(pcm, n)) return "";
+    /** The prompt for the next utterance: the base, then the Wisp's unusual words and the names of the players online, as many as fit. */
+    static String prompt(Collection<String> players) {
+        String low = prompt.toLowerCase(Locale.ROOT);
+        LinkedHashSet<String> extra = new LinkedHashSet<>();
         try {
-            int rc = (Integer) full.invoke(jni, ctx, params, pcm, n);
+            vocabulary.get().stream().filter(w -> w != null && w.length() >= 6 && w.matches("[A-Za-z][A-Za-z' -]*") && !low.contains(w.toLowerCase(Locale.ROOT)))
+                    .sorted((a, b) -> b.length() != a.length() ? b.length() - a.length() : a.compareTo(b)).forEach(extra::add);  // the longest are the least like everyday English
+        } catch (RuntimeException ignored) {
+        }
+        StringBuilder names = new StringBuilder(), words = new StringBuilder();
+        for (String n : players) if (n != null && n.matches("[A-Za-z]{3,16}") && names.length() + n.length() < EXTRA_CHARS / 3) names.append(names.length() == 0 ? "" : ", ").append(n);
+        int room = EXTRA_CHARS - names.length();
+        for (String w : extra) if (words.length() + w.length() + 2 < room) words.append(words.length() == 0 ? "" : ", ").append(w);
+        StringBuilder sb = new StringBuilder();
+        if (words.length() > 0) sb.append(words).append(". ");
+        if (names.length() > 0) sb.append(names).append(". ");
+        return sb.append(prompt).toString();                                           // the base last, so the commands are what it read most recently
+    }
+
+    /**
+     * Gets speech ready for Whisper: the hum (DC) taken out, the silence at either end trimmed off (with a margin, so a soft first or last sound is kept), the level brought to a
+     * steady loudness, and a little silence before and after it so that it is at least 1.5 s long. Whisper does nothing at all with less than a second, so without the padding a
+     * quick "wisp, come" is lost. Null if there is no speech in it: too short, too quiet, or only a click.
+     */
+    static float[] prepare(float[] pcm, int n) {
+        final int frame = 320;                                                         // 20 ms
+        int frames = n / frame;
+        if (frames < 15) return null;                                                  // under 0.3 s
+        double dc = 0;
+        for (int i = 0; i < n; i++) dc += pcm[i];
+        dc /= n;
+        double[] rms = new double[frames];
+        double top = 0;
+        for (int f = 0; f < frames; f++) {
+            double s = 0;
+            for (int i = f * frame; i < (f + 1) * frame; i++) s += (pcm[i] - dc) * (pcm[i] - dc);
+            rms[f] = Math.sqrt(s / frame);
+            top = Math.max(top, rms[f]);
+        }
+        if (top < 0.004) return null;                                                  // quieter than -48 dB at its loudest: noise
+        double floor = Math.max(top * 0.1, 0.002), speech = 0;
+        int first = -1, last = -1, voiced = 0;
+        for (int f = 0; f < frames; f++)
+            if (rms[f] >= floor) {
+                if (first < 0) first = f;
+                last = f;
+                voiced++;
+                speech += rms[f] * rms[f];
+            }
+        if (voiced < 10) return null;                                                  // less than 0.2 s of anything: a click or a cough
+        speech = Math.sqrt(speech / voiced);
+        int from = Math.max(0, (first - 10) * frame), to = Math.min(n, (last + 16) * frame);   // 200 ms before, 300 ms after
+        double peak = 1e-6;
+        for (int i = from; i < to; i++) peak = Math.max(peak, Math.abs(pcm[i] - dc));
+        double gain = Math.min(Math.max(0.1 / speech, 0.25), 30.0);                    // speech at about -20 dB
+        gain = Math.min(gain, 0.95 / peak);                                            // never clipped
+        int lead = 4000, len = to - from, total = Math.max(24000, lead + len + 4000);    // 0.25 s before; at least 0.25 s after, and 1.5 s in all
+        float[] out = new float[total];
+        for (int i = 0; i < len; i++) out[lead + i] = (float) ((pcm[from + i] - dc) * gain);
+        return out;
+    }
+
+    /** The words in {@code pcm} (16 kHz mono, -1..1), or "" if there are none worth keeping. Uses the base prompt. */
+    public static String transcribe(float[] pcm, int n) {
+        return transcribe(pcm, n, java.util.List.of());
+    }
+
+    /** The words in {@code pcm} (16 kHz mono, -1..1), or "" if there are none worth keeping; {@code players} are names it may hear. */
+    public static synchronized String transcribe(float[] pcm, int n, Collection<String> players) {
+        if (ctx == null) return "";
+        float[] in = prepare(pcm, n);
+        if (in == null) return "";
+        try {
+            paramsClass.getField("initialPrompt").set(params, prompt(players));          // read by the bindings on every call
+            long t0 = System.nanoTime();
+            int rc = (Integer) full.invoke(jni, ctx, params, in, in.length);
+            if (!timed) {
+                timed = true;
+                double s = (System.nanoTime() - t0) / 1e9;
+                org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(String.format(Locale.ROOT, "Whisper (%s) took %.1f s for %.1f s of speech.%s", model, s, in.length / 16000.0,
+                        s > 3 ? " That is slow for talking to the Wisp: a smaller model (/wisp voice setup whisper small) would answer sooner." : ""));
+            }
             if (rc != 0) return "";
             int k = (Integer) segments.invoke(jni, ctx);
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < k; i++) sb.append(' ').append((String) segmentText.invoke(jni, ctx, i));
-            return clean(sb.toString());
+            String text = clean(sb.toString());
+            int words = text.isEmpty() ? 0 : text.split("\\s+").length;
+            if (words > 4 + 6 * (in.length / 16000.0)) return "";                    // more words than anyone says in that time: it is reciting the prompt or looping
+            return text;
         } catch (Throwable t) {
             return "";
         }
     }
 
-    /** Whisper's text as the Wisp wants it: no bracketed sounds ("[BLANK_AUDIO]", "(music)"), no stray punctuation or case, nothing that is only a phantom. */
+    /**
+     * Whisper's text as the Wisp wants it: no bracketed sounds ("[BLANK_AUDIO]", "(music)"), no stray punctuation or case, nothing that is only a phantom, and a sentence it
+     * got stuck on ("Wisp, stop. Wisp, stop. Wisp, stop.") said once.
+     */
     static String clean(String raw) {
         String t = raw.replaceAll("\\[[^\\]]*\\]|\\([^)]*\\)|\\*[^*]*\\*|♪[^♪]*♪?", " ").replaceAll("\\s+", " ").trim();
+        StringBuilder once = new StringBuilder();
+        String prev = null;
+        for (String s : t.split("(?<=[.?!])\\s+")) {
+            String k = s.toLowerCase(Locale.ROOT).replaceAll("[^a-z' ]", "").trim();
+            if (k.equals(prev)) continue;
+            prev = k;
+            once.append(once.length() == 0 ? "" : " ").append(s);
+        }
+        t = once.toString();
         String key = t.toLowerCase(Locale.ROOT).replaceAll("[^a-z' ]", "").trim();
         if (key.isEmpty() || PHANTOMS.contains(key)) return "";
         return t;

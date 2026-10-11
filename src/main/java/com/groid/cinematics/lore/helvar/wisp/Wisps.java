@@ -121,7 +121,7 @@ public final class Wisps {
         return switch (k) {
             case MUSTER -> new String[]{
                     "Drums, to the %s. Someone is throwing a war.",
-                    "Horns to the %s. His host is up and walking.",
+                    "Horns to the %s. His army is up and walking.",
                     "His host musters %s of here. Pack a lunch. And swords.",
                     "Boots on the road, %s of here. A lot of them. Wear something thick.",
                     "Hear that? That's a war, %s of you. Coming this way."};
@@ -264,6 +264,10 @@ public final class Wisps {
         if (p instanceof ServerPlayer sp) {                                                  // how it feels about them colours what it says
             String m = WispFeelings.idleMood(sp, sp.serverLevel().getGameTime(), r);
             if (m != null) return m;
+        }
+        if (p instanceof ServerPlayer sp && r.nextInt(7) == 0 && !WispBrain.paused(sp, WispBrain.LORE, sp.serverLevel().getGameTime())) {   // now and then, a little lore it has earned
+            String w = WispLoreGate.whisper(sp, r);
+            if (w != null) return w;
         }
         if (p.level() instanceof ServerLevel sl && r.nextInt(3) == 0) {                      // where they are: the dimension's own remarks
             String d = WispKnow.idle(sl, r);
@@ -473,9 +477,12 @@ public final class Wisps {
         String[] pool = pool(kind);
         String text = pool[level.random.nextInt(pool.length)];
         if (text.contains("%s")) text = String.format(text, fmt.length > 0 ? fmt[0] : "somewhere");
-        w.tell(text, false);
-        String coda = WispFeelings.warnCoda(WispFeelings.tier(p, now), level.random);
-        if (coda != null) w.tell(coda, false);
+        if (kind.urgent) w.alarm(brief(text));                              // danger: in front of their face, one short line in red
+        else {
+            w.tell(text, false);
+            String coda = WispFeelings.warnCoda(WispFeelings.tier(p, now), level.random);
+            if (coda != null) w.tell(coda, false);
+        }
         meet(w, p);
         w.stay(stayTicks(mood));
         if (mark != null && mark.isAlive()) WispBosses.highlight(p, mark, 200);
@@ -484,6 +491,17 @@ public final class Wisps {
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 5, 0.4, 0.7, 0.4, 0.02);
                     }
         return true;
+    }
+
+    /** A warning cut to what must be read at once: its first sentence, and "!" for urgency. */
+    static String brief(String text) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(.+?[.!?])(?:\\s|$)").matcher(text.trim());
+        String first = m.find() ? m.group(1) : text.trim();
+        if (first.length() < 14 && text.length() > first.length() + 1) {                // "Creeper!" alone says enough; "Oh." does not
+            java.util.regex.Matcher m2 = java.util.regex.Pattern.compile("^(.+?[.!?].+?[.!?])(?:\\s|$)").matcher(text.trim());
+            if (m2.find() && m2.group(1).length() <= 60) first = m2.group(1);
+        }
+        return first.endsWith(".") ? first.substring(0, first.length() - 1) + "!" : first;
     }
 
     /** The first time they meet it says what it is (after whatever brought it). */
@@ -595,7 +613,8 @@ public final class Wisps {
             for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
         WispBrain.returns(e.getServer());
-        WispKnowledge.warm(e.getServer());
+        WispMoods.catches(e.getServer());
+        WispMind.drain(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) continue;
             Mood mood = mood(p);
@@ -838,6 +857,7 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void started(net.minecraftforge.event.server.ServerStartedEvent e) {
+        if (CineConfig.WISP.get()) WispLearn.load();                        // what it learned from "did you mean...?" answers, before the brain learns the phrasebook
         if (CineConfig.WISP.get()) WispSense.start();                       // learns the phrasebook (and loads the brain, if it is set up) off the server thread
     }
 
@@ -969,21 +989,25 @@ public final class Wisps {
     /** What a player said aloud, as text: heard like chat, once the slips speech-to-text makes of its name are put right. */
     public static void hearVoice(ServerPlayer p, String text) {
         if (!hearsVoice(p)) return;
-        route(p, WispTalk.voiceFix(text));
+        route(p, WispTalk.voiceFix(text), true);
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST, receiveCanceled = true)
     public static void chat(ServerChatEvent e) {
         ServerPlayer p = e.getPlayer();
         if (!CineConfig.WISP.get() || !listens(p)) return;
-        route(p, e.getRawText());
+        route(p, e.getRawText(), false);
     }
 
-    /** Something a player said, typed or spoken: to it, about it, or to someone else. */
-    private static void route(ServerPlayer p, String msg) {
+    /**
+     * Something a player said, typed or spoken: to it, about it, or to someone else. {@code voice}: said aloud. With other players close by, they are
+     * more likely talking to each other, so an unnamed message needs more to count as said to the Wisp; on voice chat, more still (see {@link WispMind#crowd}).
+     */
+    private static void route(ServerPlayer p, String msg, boolean voice) {
         if (!(p.level() instanceof ServerLevel level)) return;
         Wisp w = existing(level, p);
         WispMind.noteChat(p, msg, level.getGameTime());
+        WispMind.crowd(p, WispPlayers.near(level, p, voice ? 32 : 20).size(), voice);
         boolean named = WispTalk.addressed(msg);
         boolean convo = w != null && !named && WispMind.inConvo(p, level.getGameTime());
         if (!named && w != null && convo && WispTalk.looseNamed(msg)) named = true;          // "hey wip", "yo wis": it is out and they are talking to it, so a slip of its name is its name                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
@@ -1015,10 +1039,11 @@ public final class Wisps {
 
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
+        com.groid.cinematics.voice.Whisper.vocabulary = WispQA::subjects;                     // the pack's own words, so Whisper is primed to hear them
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("whisper").then(Commands.literal("small").executes(c -> setupWhisper(c.getSource(), true))).executes(c -> setupWhisper(c.getSource(), false))).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
+        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("whisper").then(Commands.literal("base").executes(c -> setupWhisper(c.getSource(), "base"))).then(Commands.literal("small").executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("medium").executes(c -> setupWhisper(c.getSource(), "medium"))).then(Commands.literal("turbo").executes(c -> setupWhisper(c.getSource(), "turbo"))).executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
                 .executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
@@ -1048,6 +1073,19 @@ public final class Wisps {
             return 1;
         }).then(Commands.literal("setup").executes(c -> setupBrain(c.getSource()))));
         e.getDispatcher().register(root);
+        // where your own Wisp hovers (yours alone: everyone sees it there, and nobody else's setting moves it)
+        LiteralArgumentBuilder<CommandSourceStack> spot = Commands.literal("wispspot").executes(c -> spotShow(c.getSource()));
+        spot.then(Commands.literal("left").executes(c -> spotSet(c.getSource(), 0, Math.max(0.5, Math.abs(WispSpot.of(c.getSource().getPlayerOrException())[0])))));
+        spot.then(Commands.literal("right").executes(c -> spotSet(c.getSource(), 0, -Math.max(0.5, Math.abs(WispSpot.of(c.getSource().getPlayerOrException())[0])))));
+        spot.then(Commands.literal("side").then(Commands.argument("blocks", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-6, 6)).executes(c -> spotSet(c.getSource(), 0, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "blocks")))));
+        spot.then(Commands.literal("ahead").then(Commands.argument("blocks", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-4, 8)).executes(c -> spotSet(c.getSource(), 1, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "blocks")))));
+        spot.then(Commands.literal("height").then(Commands.argument("blocks", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-3, 3)).executes(c -> spotSet(c.getSource(), 2, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "blocks")))));
+        spot.then(Commands.literal("reset").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            WispSpot.reset(p);
+            return spotShow(c.getSource());
+        }));
+        e.getDispatcher().register(spot);
     }
 
     /** Test ({@code /groidlore wispgivetest}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */
@@ -1077,6 +1115,24 @@ public final class Wisps {
         return 1;
     }
 
+    private static int spotSet(CommandSourceStack src, int which, double to) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        double[] s = WispSpot.of(p);
+        s[which] = to;
+        WispSpot.set(p, s[0], s[1], s[2]);
+        return spotShow(src);
+    }
+
+    private static int spotShow(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        double[] s = WispSpot.of(p);
+        Wisp w = p.level() instanceof ServerLevel l ? existing(l, p) : null;
+        if (w != null) w.setSpot(s);
+        src.sendSuccess(() -> Component.literal(String.format(java.util.Locale.ROOT, "Your Wisp hovers %.1f to your %s, %.1f ahead, %.1f %s your eyes (only yours). /wispspot left|right|side|ahead|height <blocks>|reset",
+                Math.abs(s[0]), s[0] >= 0 ? "left" : "right", s[1], Math.abs(s[2]), s[2] >= 0 ? "above" : "below")), false);
+        return 1;
+    }
+
     /** {@code /wisp brain setup}: the sentence model that lets the Wisp understand wordings its phrasebook does not have (an operator runs it once). */
     private static int setupBrain(CommandSourceStack src) {
         net.minecraft.server.MinecraftServer server = src.getServer();
@@ -1091,14 +1147,14 @@ public final class Wisps {
     }
 
     /** {@code /wisp voice setup whisper [small]}: Whisper hears far better than Vosk and is used instead of it once it is there. */
-    private static int setupWhisper(CommandSourceStack src, boolean small) {
+    private static int setupWhisper(CommandSourceStack src, String model) {
         net.minecraft.server.MinecraftServer server = src.getServer();
         if (!net.minecraftforge.fml.ModList.get().isLoaded("voicechat")) {
             src.sendFailure(Component.literal("Simple Voice Chat isn't installed on this server, so there is nothing to hear."));
             return 0;
         }
-        src.sendSuccess(() -> Component.literal("Setting up Whisper: downloading about " + (small ? "195" : "65") + " MB from Maven Central and Hugging Face (open licences). It runs in the background."), true);
-        com.groid.cinematics.voice.VoiceSetup.runWhisper(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_whisper"), small,
+        src.sendSuccess(() -> Component.literal("Setting up Whisper: downloading about " + com.groid.cinematics.voice.VoiceSetup.whisperMB(model) + " MB from Maven Central and Hugging Face (open licences)" + (model.equals("turbo") ? ". Turbo is CPU-heavy: for a strong server only" : "") + ". It runs in the background."), true);
+        com.groid.cinematics.voice.VoiceSetup.runWhisper(new java.io.File(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().toFile(), "groidcinematics_whisper"), model,
                 m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
                 ok -> server.execute(() -> {
                     if (ok) voiceReload.run();

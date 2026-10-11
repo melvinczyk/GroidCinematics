@@ -69,9 +69,18 @@ final class WispShow {
     /** Which trick the text names ("do a flip", "dance", "sing me a song", "take a bow"...), or null for "do a trick": it picks one. */
     static String trickOf(String text) {
         String t = text.toLowerCase(Locale.ROOT);
+        if (t.contains("figure 8") || t.contains("figure eight") || t.contains("figure8") || t.contains("infinity")) return "figure8";
+        if (t.contains("breakdanc") || t.contains("break danc") || t.contains("headspin")) return "breakdance";
+        if (t.contains("disco") || t.contains("party") || t.contains("rave")) return "disco";
+        if (t.contains("waltz") || t.contains("ballroom") || t.contains("slow danc")) return "waltz";
+        if (t.contains("jig") || t.contains("hoedown") || t.contains("irish")) return "jig";
+        if (t.contains("high five") || t.contains("highfive") || t.contains("hi five") || t.contains("fist bump")) return "highfive";
+        if (t.contains("juggl")) return "juggle";
+        if (t.contains("zoom") || t.contains("lap") || t.contains("race") || t.contains("go fast") || t.contains("speed")) return "zoom";
+        if (t.contains("hop") || t.contains("jump") || t.contains("bounce")) return "hop";
         if (t.contains("flip") || t.contains("loop") || t.contains("barrel")) return "flip";
         if (t.contains("spin") || t.contains("twirl") || t.contains("circle")) return "spin";
-        if (t.contains("danc")) return "dance";
+        if (t.contains("danc") || t.contains("boogie") || t.contains("groove") || t.contains("bust a move")) return com.groid.cinematics.lore.helvar.wisp.Wisp.DANCES.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(Wisp.DANCES.size()));
         if (t.contains("sing") || t.contains("song") || t.contains("hum")) return "sing";
         if (t.contains("wave")) return "wave";
         if (t.contains("bow")) return "bow";

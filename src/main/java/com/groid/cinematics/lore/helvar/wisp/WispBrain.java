@@ -185,8 +185,8 @@ final class WispBrain {
         Long at = COLLECT.get(p.getUUID());
         if (at != null && now >= at) {
             COLLECT.remove(p.getUUID());
-            if (!paused(p, PICKUP, now) && !level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty()).isEmpty()) {
-                w.gather(s -> !s.isEmpty(), 20 * 60 * 5, 100000, true);
+            if (!paused(p, PICKUP, now) && !level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Wisp.REACH), it -> it.isAlive() && it.tickCount > 5 && it.getOwner() == null && !it.getItem().isEmpty() && !WispJunk.is(p, it.getItem())).isEmpty()) {
+                w.gather(s -> !s.isEmpty() && !WispJunk.is(p, s), 20 * 60 * 5, 100000, true);     // junk is left where it lies
                 return;
             }
         }

@@ -176,7 +176,6 @@ SORT/chest	tidy up this barrel
 STASH	put my stuff away
 KNOW	what does a blaze drop
 KNOW	what drops ender pearls
-KNOW	where do axolotls spawn
 KNOW	what does mending do
 KNOW	what is slime used for
 KNOW	how much health does the warden have
@@ -201,3 +200,23 @@ RECALL	whats my name
 RECALL	what do you know about me
 RECALL	whats my favourite food
 FORGET	forget what i told you
+OPINION	wisp what do you think about me
+OPINION	what do you think of me
+OPINION	am i annoying
+OPINION	do you trust me
+OPINION	are you mad at me
+OPINION	what do you think about it
+OPINION	is that dangerous
+OPINION	do you like my base
+OPINION	what do you think of this place
+ADVICE	what should i do
+ADVICE	im bored what should i do
+PRESENT	here have a cookie
+PRESENT	this is for you
+PRESENT	i got you a flower
+KNOW	what is 64 times 9
+KNOW	how many stacks is 300 ender pearls
+KNOW	my nether coords
+KNOW	how far is 100 64 -300
+THREATS	is it safe here
+ACK	were cool

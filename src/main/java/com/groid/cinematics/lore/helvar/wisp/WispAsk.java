@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 final class WispAsk {
     private WispAsk() {}
 
-    enum Ask {DROPS, SOURCE, SPAWN, ENCHANT, USES, MOB, HOWGET}
+    enum Ask {DROPS, SOURCE, ENCHANT, USES, MOB, HOWGET}
 
     /** {@code what}: the thing asked about, as said ("ender pearls", "a blaze"). */
     record Question(Ask ask, String what) {}
@@ -17,8 +17,6 @@ final class WispAsk {
                     Pattern.compile("(?<![a-z])(?:a |an |the )?(.+?) drops? what"), Pattern.compile("(?<![a-z])what do i get (?:from|for) (?:killing )?(?:a |an |the )?(.+)")},
             {Pattern.compile("(?<![a-z])(?:what|who|which mobs?|which mob) drops? (?:a |an |the )?(.+)"), Pattern.compile("(?<![a-z])where (?:do|does|can) (?:i|you|we) (?:get|find|obtain|farm) (?:a |an |some |the )?(.+)"),
                     Pattern.compile("(?<![a-z])where (?:do|does) (?:a |an |the )?(.+?) come from"), Pattern.compile("(?<![a-z])where (?:to|can i) (?:get|find|farm) (?:a |an |some |the )?(.+)")},
-            {Pattern.compile("(?<![a-z])where (?:do|does|can i find|to find|are|is) (?:a |an |the )?(.+?) (?:spawn|spawns|live|lives|found|be found)"), Pattern.compile("(?<![a-z])what biomes? (?:do|does|can) (?:a |an |the )?(.+?) (?:spawn|live)"),
-                    Pattern.compile("(?<![a-z])(?:where|how) (?:do|does|can) (?:a |an |the )?(.+?) spawn")},
             {Pattern.compile("(?<![a-z])what (?:does|do|is|is the) (?:the )?(.+?) (?:enchant(?:ment)?)? ?(?:do|does|for)$"), Pattern.compile("(?<![a-z])what is (?:the )?(.+?) enchant(?:ment)?"), Pattern.compile("(?<![a-z])(?:max|maximum|highest) level (?:of|for) (.+)"),
                     Pattern.compile("(?<![a-z])what can (?:i|you) put (.+?) on")},
             {Pattern.compile("(?<![a-z])what (?:is|are) (?:a |an |the )?(.+?) (?:used|good|useful) for"), Pattern.compile("(?<![a-z])what can (?:i|you) (?:make|craft|do|build) with (?:a |an |some |the |my )?(.+)"),
@@ -27,7 +25,7 @@ final class WispAsk {
                     Pattern.compile("(?<![a-z])is (?:a |an |the )?(.+?) (?:hostile|dangerous|friendly|passive|neutral|aggressive|safe)"), Pattern.compile("(?<![a-z])how (?:hard|much) (?:does|do) (?:a |an |the )?(.+?) hit")},
             {Pattern.compile("(?<![a-z])how (?:do|can|would|should) (?:i|you|we) (?:get|obtain|acquire|find) (?:a |an |some |the |more )?(.+)"), Pattern.compile("(?<![a-z])how to (?:get|obtain|find) (?:a |an |some |the |more )?(.+)")},
     };
-    private static final Ask[] ASKS = {Ask.DROPS, Ask.SOURCE, Ask.SPAWN, Ask.ENCHANT, Ask.USES, Ask.MOB, Ask.HOWGET};
+    private static final Ask[] ASKS = {Ask.DROPS, Ask.SOURCE, Ask.ENCHANT, Ask.USES, Ask.MOB, Ask.HOWGET};
     /** What they cannot mean as a thing ("how do I get home", "how do I get there"). */
     private static final java.util.Set<String> NOT_THING = java.util.Set.of("home", "back", "there", "here", "out", "up", "down", "to", "better", "good", "rich", "started", "it", "that", "this", "them", "him", "her", "you",
             "the nether", "the end", "my stuff", "my grave", "my items", "my bed", "i", "me", "we", "my health", "my hp", "it here", "my house", "my base", "my things", "my gear", "my loot");

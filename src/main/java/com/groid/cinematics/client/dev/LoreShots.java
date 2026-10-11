@@ -178,8 +178,8 @@ final class LoreShots {
         AutoShot.wait(40);
         shot("wispcompanion_08_sort_chest.png", null, 0);
         cmd("data get block 3 -60 0 Items", "tp @s 0.5 -60 0.5 facing 12 -60 0.5");
-        String[][] ask = {{"wisp what does a blaze drop", "09_blaze_drops"}, {"wisp where do blazes spawn", "10_blaze_spawn"}, {"wisp what does mending do", "11_mending"},
-                {"wisp what drops ender pearls", "12_pearls"}, {"wisp how much health does the warden have", "13_warden"}, {"wisp what is slime used for", "14_slime"}};
+        String[][] ask = {{"wisp what does a blaze drop", "09_blaze_drops"}, {"wisp what does mending do", "11_mending"},
+                {"wisp how much health does the warden have", "13_warden"}, {"wisp what is slime used for", "14_slime"}};
         for (String[] t : ask) {
             clearChat();
             say(t[0]);
@@ -219,6 +219,190 @@ final class LoreShots {
         AutoShot.wait(80);
         shot("wispcompanion_18_sorry.png", null, 0);
         AutoShot.wait(60);
+    }
+
+    /**
+     * Autoshot {@code wispsmart}: opinions (of them, of "it" after a mob came up, of a boss in front of them), the moment ("how are you" at night, "what
+     * should I do"), sums and coordinates, two requests in one message, a gift said and a gift tossed, a chore learned and then offered, and its body close up
+     * (wispsmart_*.png; every reading and reply is in the log as [wisp] heard / says).
+     */
+    static void wispSmartPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "wisp");
+        AutoShot.wait(150);
+        String[][] talk = {{"wisp what do you think about me", "01_think_me"}, {"wisp am i annoying", "02_annoying"}, {"wisp do you trust me", "03_trust"},
+                {"wisp what does a blaze drop", "04_blaze"}, {"wisp what do you think about it", "05_think_it"}, {"wisp is it dangerous", "06_dangerous"},
+                {"wisp what is 64 times 9", "07_math"}, {"wisp how many stacks is 300 ender pearls", "08_stacks"}, {"wisp my nether coords", "09_nether"},
+                {"wisp how far is 100 64 -300", "10_far"}, {"wisp what should i do", "11_advice"}, {"wisp do you like my base", "12_base"},
+                {"wisp what do you think of this place", "13_here"}};
+        for (String[] t : talk) {
+            clearChat();
+            say(t[0]);
+            AutoShot.wait(80);
+            shot("wispsmart_" + t[1] + ".png", null, 0);
+        }
+        // a boss in front of them: "what do you think about that"
+        cmd("summon minecraft:wither 8 -58 0.5 {NoAI:1b,Invul:1000}");
+        AutoShot.wait(40);
+        clearChat();
+        say("wisp what do you think about that");
+        AutoShot.wait(80);
+        shot("wispsmart_14_boss.png", null, 0);
+        cmd("kill @e[type=minecraft:wither]", "time set midnight", "weather rain");
+        AutoShot.wait(20);
+        clearChat();
+        say("wisp how are you");
+        AutoShot.wait(80);
+        shot("wispsmart_15_howru_night.png", null, 0);
+        cmd("time set noon", "weather clear");
+        // two requests in one
+        clearChat();
+        say("wisp turn red and then do a trick");
+        AutoShot.wait(260);
+        shot("wispsmart_16_two_requests.png", null, 0);
+        say("wisp turn cyan");
+        AutoShot.wait(60);
+        // a gift said, and a gift tossed
+        cmd("item replace entity @s weapon.mainhand with minecraft:cookie 3");
+        clearChat();
+        say("wisp here have a cookie");
+        AutoShot.wait(70);
+        shot("wispsmart_17_gift_said.png", null, 0);
+        cmd("data get entity @s SelectedItem");
+        // a chore learned: sorted three times here, then they walk off and come back with a messy backpack
+        for (int i = 0; i < 3; i++) {
+            cmd("clear @s", "item replace entity @s inventory.0 with minecraft:dirt 10", "item replace entity @s inventory.3 with minecraft:bread 3", "item replace entity @s inventory.6 with minecraft:dirt 20",
+                    "item replace entity @s inventory.9 with minecraft:cobblestone 12", "item replace entity @s inventory.14 with minecraft:bread 2", "item replace entity @s inventory.20 with minecraft:dirt 5");
+            clearChat();
+            say("wisp sort my inventory");
+            AutoShot.wait(90);
+        }
+        shot("wispsmart_18_learned.png", null, 0);
+        cmd("tp @s 60.5 -60 0.5");
+        AutoShot.wait(200);
+        cmd("clear @s", "item replace entity @s inventory.0 with minecraft:dirt 10", "item replace entity @s inventory.3 with minecraft:bread 3", "item replace entity @s inventory.6 with minecraft:dirt 20",
+                "item replace entity @s inventory.9 with minecraft:cobblestone 12", "item replace entity @s inventory.14 with minecraft:bread 2", "item replace entity @s inventory.20 with minecraft:dirt 5",
+                "tp @s 0.5 -60 0.5 facing 12 -60 0.5");
+        clearChat();
+        AutoShot.wait(300);
+        shot("wispsmart_19_offer.png", null, 0);
+        say("yes");
+        AutoShot.wait(70);
+        shot("wispsmart_20_offer_yes.png", null, 0);
+        cmd("data get entity @s Inventory");
+        // its body, close up: the Nether Expansion wisp's idle, and what it sheds below
+        cmd("time set midnight");
+        clearChat();
+        AutoShot.wait(200);
+        cmd("tp @s 0.5 -60 0.5 0 10");
+        AutoShot.step((mc, p) -> {                                         // it floats at their side, so it is seen over their shoulder, in third person
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        for (int i = 0; i < 4; i++) {
+            AutoShot.wait(5);
+            shot("wispsmart_21_body" + i + ".png", null, 0);
+        }
+        cmd("time set noon");
+        AutoShot.wait(10);
+        shot("wispsmart_22_body_day.png", null, 0);
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            return true;
+        });
+    }
+
+    /**
+     * Autoshot {@code wispsmart2}: what's around (one kind, a boss, a threat report), junk (dropped from the inventory, then left on the ground when walked
+     * over), what it can't know yet (the Obliterator before the End), /wispspot, an alarm (a creeper), new dances, and a bored fidget (wispsmart2_*.png).
+     */
+    static void wispSmart2Plan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "wisp");
+        AutoShot.wait(150);
+        cmd("summon minecraft:zombie 10 -60 4 {NoAI:1b}", "summon minecraft:zombie 12 -60 -3 {NoAI:1b}", "summon minecraft:skeleton -8 -60 6 {NoAI:1b}", "summon mutantmonsters:mutant_skeleton -12 -60 -6 {NoAI:1b}");
+        AutoShot.wait(20);
+        String[][] talk = {{"wisp is there a zombie around", "01_zombie"}, {"wisp any mutant skeletons?", "02_mutant"}, {"wisp how many zombies are near me", "03_count"},
+                {"wisp what mobs are around", "04_all"}, {"wisp any creepers nearby", "05_none"}};
+        for (String[] t : talk) {
+            clearChat();
+            say(t[0]);
+            AutoShot.wait(80);
+            shot("wispsmart2_" + t[1] + ".png", null, 0);
+        }
+        cmd("summon minecraft:wither 20 -57 0.5 {NoAI:1b,Invul:1000}");
+        AutoShot.wait(20);
+        clearChat();
+        say("wisp is the wither around");
+        AutoShot.wait(80);
+        shot("wispsmart2_06_boss.png", null, 0);
+        clearChat();
+        say("wisp threat report");
+        AutoShot.wait(80);
+        shot("wispsmart2_07_threats.png", null, 0);
+        cmd("kill @e[type=!minecraft:player,type=!groidcinematics:wisp]");
+        // junk: dropped from the inventory, then not picked up off the ground
+        cmd("clear @s", "give @s minecraft:rotten_flesh 12", "give @s minecraft:bread 3");
+        AutoShot.wait(10);
+        clearChat();
+        say("wisp stop collecting rotten flesh");
+        AutoShot.wait(80);
+        shot("wispsmart2_08_junk.png", null, 0);
+        cmd("data get entity @s Inventory");
+        cmd("summon minecraft:item ~ ~ ~ {Item:{id:\"minecraft:rotten_flesh\",Count:5b},PickupDelay:0s}", "summon minecraft:item ~ ~ ~ {Item:{id:\"minecraft:bone\",Count:2b},PickupDelay:0s}");
+        AutoShot.wait(40);
+        cmd("data get entity @s Inventory", "execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground");
+        clearChat();
+        say("wisp whats my junk list");
+        AutoShot.wait(70);
+        shot("wispsmart2_09_junklist.png", null, 0);
+        clearChat();
+        say("wisp rotten flesh isnt junk anymore");
+        AutoShot.wait(60);
+        shot("wispsmart2_10_unjunk.png", null, 0);
+        // what it can't know yet
+        clearChat();
+        say("wisp whats the obliterator");
+        AutoShot.wait(70);
+        shot("wispsmart2_11_obliterator.png", null, 0);
+        // its own spot, and an alarm
+        cmd("wispspot right", "wispspot height 0.4");
+        AutoShot.wait(60);
+        shot("wispsmart2_12_spot.png", null, 0);
+        cmd("wispspot reset", "kill @e[type=minecraft:item]");
+        clearChat();
+        cmd("summon minecraft:creeper ^ ^ ^3 {NoAI:1b}");
+        AutoShot.wait(30);
+        for (int i = 0; i < 3; i++) {
+            AutoShot.wait(4);
+            shot("wispsmart2_13_alarm" + i + ".png", null, 0);
+        }
+        cmd("kill @e[type=minecraft:creeper]");
+        AutoShot.wait(120);
+        // new dances, and a bored fidget seen from behind
+        clearChat();
+        say("wisp do the disco");
+        AutoShot.wait(60);
+        shot("wispsmart2_14_disco.png", null, 0);
+        AutoShot.wait(140);
+        clearChat();
+        say("wisp juggle");
+        AutoShot.wait(70);
+        shot("wispsmart2_15_juggle.png", null, 0);
+        AutoShot.wait(150);
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        cmd("time set midnight");
+        AutoShot.wait(20 * 100);                                           // bored: a fidget comes within 35-95 s of quiet
+        shot("wispsmart2_16_idle.png", null, 0);
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            return true;
+        });
     }
 
     private static void clearChat() {
