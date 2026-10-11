@@ -116,6 +116,14 @@ public final class WispReactions {
         }
         int free = 0;
         for (ItemStack s : p.getInventory().items) if (s.isEmpty()) free++;
+        if (free >= 1 && free <= 2 && now >= GEAR.getOrDefault(p.getUUID(), 0L)) {
+            int d = WispStash.nearestChest(level, p);
+            if (d >= 0) {
+                GEAR.put(p.getUUID(), now + 20 * 240);
+                Wisps.remark(p, 0.3, 60, "Your pack is nearly full. One of your chests is " + d + " blocks away: say 'put my stuff away' and I'll top them up.", "Only " + free + " slot" + (free == 1 ? "" : "s") + " free. A chest of yours is close (" + d + " blocks). 'Put my stuff away' and I'll see to it.");
+                return;
+            }
+        }
         if (free == 0) {
             GEAR.put(p.getUUID(), now + 20 * 150);
             Wisps.remark(p, 0.3, 60, "Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.", "No room. At all. I'd carry something, but I'm a light.");

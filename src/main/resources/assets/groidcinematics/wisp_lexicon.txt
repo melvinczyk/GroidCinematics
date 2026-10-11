@@ -4792,3 +4792,82 @@ C|PLAYERS|2.4|where are my friends
 C|PLAYERS|2.4|how many players are online
 C|PLAYERS|2.4|whos here
 C|PLAYERS|2.4|who is here
+
+# inventory: put my stuff away (STASH) and take it back (UNDO)
+C|STASH|2.7|put my stuff away
+C|STASH|2.7|put away my stuff
+C|STASH|2.7|put my things away
+C|STASH|2.7|put my loot away
+C|STASH|2.7|put my items away
+C|STASH|2.7|put it all away
+C|STASH|2.7|put everything away
+C|STASH|2.7|put this away
+C|STASH|2.7|put this in the chest
+C|STASH|2.7|put these in the chest
+C|STASH|2.7|put my stuff in the chest
+C|STASH|2.7|store my stuff
+C|STASH|2.7|store my items
+C|STASH|2.7|store my loot
+C|STASH|2.7|store my things
+C|STASH|2.7|stash my stuff
+C|STASH|2.7|stash my loot
+C|STASH|2.7|stash my items
+C|STASH|2.7|stash this
+C|STASH|2.7|stash it
+C|STASH|2.7|stash
+C|STASH|2.7|sort my loot
+C|STASH|2.7|sort my stuff
+C|STASH|2.7|sort my inventory
+C|STASH|2.7|sort my items
+C|STASH|2.7|sort my pack
+C|STASH|2.7|deposit my stuff
+C|STASH|2.7|deposit my loot
+C|STASH|2.7|deposit my items
+C|STASH|2.7|deposit everything
+C|STASH|2.7|unload my stuff
+C|STASH|2.7|unload my inventory
+C|STASH|2.7|unload my pack
+C|STASH|2.7|tidy my inventory
+C|STASH|2.7|tidy up my inventory
+C|STASH|2.7|tidy my pack
+C|STASH|2.7|clean my inventory
+C|STASH|2.7|clean up my inventory
+C|STASH|2.7|clean out my inventory
+C|STASH|2.7|empty my inventory
+C|STASH|2.7|empty my pack
+C|STASH|2.7|free up some space
+C|STASH|2.7|free up space
+C|STASH|2.7|make some space
+C|STASH|2.7|make some room
+C|STASH|2.7|make room in my pack
+C|STASH|2.7|quick stack
+C|STASH|2.7|quickstack
+C|STASH|2.7|top up my chests
+C|STASH|2.7|restock my chests
+C|STASH|2.7|my pack is full
+C|STASH|2.7|my inventory is full
+C|STASH|2.7|im full
+C|UNDO|2.7|undo
+C|UNDO|2.7|undo that
+C|UNDO|2.7|undo it
+C|UNDO|2.7|undo the stash
+C|UNDO|2.7|undo the sort
+C|UNDO|2.7|undo what you did
+C|UNDO|2.7|take it back
+C|UNDO|2.7|take that back
+C|UNDO|2.7|take them back out
+C|UNDO|2.7|take it back out
+C|UNDO|2.7|put it back
+C|UNDO|2.7|put it all back
+C|UNDO|2.7|put my stuff back
+C|UNDO|2.7|give it back
+C|UNDO|2.7|give me it back
+C|UNDO|2.7|give my stuff back
+C|UNDO|2.7|give me my stuff back
+C|UNDO|2.7|revert that
+C|UNDO|2.7|revert it
+C|UNDO|2.7|i want it back
+C|UNDO|2.7|i want my stuff back
+C|UNDO|2.7|get it back out
+C|UNDO|2.7|reverse that
+C|UNDO|2.7|oops put it back

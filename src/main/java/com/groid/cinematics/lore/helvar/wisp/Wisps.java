@@ -789,6 +789,7 @@ public final class Wisps {
         WispBrain.forget(e.getEntity().getUUID());
         if (e.getEntity() instanceof ServerPlayer p) WispGifts.sweep(p);
         voiceLeft.accept(e.getEntity().getUUID());
+        WispStash.forget(e.getEntity().getUUID());
     }
 
     @SubscribeEvent

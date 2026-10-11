@@ -381,6 +381,10 @@ public final class WispMind {
             if (qa != null) return L(fill(qa, level, p));
         }
         switch (parse.intent()) {
+            case STASH:
+                return WispStash.store(level, p);
+            case UNDO:
+                return WispStash.undo(level, p);
             case AROUND:
                 return around(level, p, temper);
             case PLAYERS:
