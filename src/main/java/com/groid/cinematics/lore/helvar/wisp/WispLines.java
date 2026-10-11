@@ -21,7 +21,8 @@ public final class WispLines {
 
     private record Section(String[] n, String[] s, String[] k) {}
 
-    private static final String[] FILES = {"/assets/groidcinematics/wisp_lines.txt", "/assets/groidcinematics/wisp_lines_world.txt", "/assets/groidcinematics/wisp_lines_heart.txt"};
+    private static final String[] FILES = {"/assets/groidcinematics/wisp_lines.txt", "/assets/groidcinematics/wisp_lines_world.txt", "/assets/groidcinematics/wisp_lines_heart.txt",
+            "/assets/groidcinematics/wisp_lines_care.txt", "/assets/groidcinematics/wisp_lines_news.txt", "/assets/groidcinematics/wisp_lines_whisper.txt"};
     private static final Map<String, Section> SECTIONS = new HashMap<>();
     private static final Map<String, Integer> LAST = new HashMap<>();
     private static final String[][] DEFAULTS = {{"{you}", "someone"}, {"{item}", "it"}, {"{to}", "them"}, {"{from}", "someone"}, {"{value}", "that"}, {"{key}", "thing"}, {"{count}", "a few"},
@@ -94,6 +95,12 @@ public final class WispLines {
         for (int v = 0; v + 1 < vars.length; v += 2) line = line.replace("{" + vars[v] + "}", vars[v + 1]);
         for (String[] d : DEFAULTS) line = line.replace(d[0], d[1]);                  // a value the caller did not have: something that still reads
         return line;
+    }
+
+    /** The {@code tier}-th line of {@code id} in order (a section whose lines go further each time), or null once they are all said. */
+    static String pickTier(String id, int tier) {
+        Section sec = SECTIONS.get(id);
+        return sec == null || tier >= sec.n.length ? null : sec.n[tier];
     }
 
     /** A line of {@code id} as it would say it to {@code p} now, {@code {me}} and {@code {dim}} filled. */

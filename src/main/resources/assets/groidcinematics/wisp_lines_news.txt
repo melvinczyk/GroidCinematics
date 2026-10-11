@@ -1,0 +1,281 @@
+=news_boss
+n: {me} beat {fact}. Properly beat it. || Did you watch? || From a safe height. Very safe. || Brave of you. Bing.
+n: Big news. {me} took down {fact}. || Mine would have done it faster. || Mine would have done it at all, you mean. || Ha. Fine. Well done, {me}.
+n: {me} defeated {fact} today. || Today? I'm still recovering from hearing it. || You were not there. || I'm recovering from the thought of it.
+n: {fact} is finished. {me} did it. || Impressive. I'm a little jealous. || Of me? || Of the glow you must be giving off.
+n: Guess who just beat {fact}. || {me}? || {me}! || I knew it. I said so. Quietly. To myself.
+n: {me} beat {fact} and didn't even brag. || That's suspicious. || I'm bragging for them. || That's the correct arrangement.
+n: {fact} fell today. {me} stood over it. || Was it dramatic? || There was a lot of shouting. || The best kind.
+
+=news_death
+n: {me} died to {fact}. || Oh no. Again? || Not again. First time. This week. || Comforting.
+n: Bad news. {fact} got {me}. || Is {me} all right? || Annoyed. Mostly at {fact}. || Fair. I'd be annoyed too.
+n: {me} was killed by {fact}. I was right there. || What did you do? || I glowed encouragingly. || That should have worked.
+n: {me} lost to {fact}. || Mine would never. || Mine did last week. Don't. || I've said nothing.
+n: {fact} got {me} today. Dropped everything. || Everything? || Everything. I helped look. By glowing near it. || Very practical of you.
+n: {me} is fine, but {fact} was not nice. || Nothing about {fact} is nice. || True. I'm just sad. || Come here. Glow beside me.
+n: Did you hear? {me} met {fact}. Briefly. || Briefly? || Lethally briefly. || The worst kind of brief.
+
+=news_upgrade
+n: {me} got {fact}. || Show me. || It's shiny. I'm shinier. || Debatable.
+n: Look at {me}. They have {fact} now. || I see it. I'm trying not to be envious. || You're glowing greener. || It's the light.
+n: {me} upgraded to {fact}. || Finally. The old one was embarrassing. || Be nice. || I am nice. I'm also correct.
+n: New gear. {fact}. {me} won't stop looking at it. || Mine looks at their own hands the same way. || Humans. || Humans.
+n: {fact}. {me} earned it. || Earned, or found? || Earned. There was effort. || Then I'm impressed. A little.
+n: {me} finally has {fact}. || Mine is jealous. Loudly. || Mine is bragging. Quietly. || Quiet bragging is worse.
+n: {me} crafted {fact} today. || Did it work first time? || Second. We don't speak of the first. || Of course.
+
+=news_relic
+n: {me} found {fact}. A relic. || A real one? || Humming and everything. || I felt that from here.
+n: {fact}. {me} actually has it. || I've heard about those. || It's older than I am. || Everything is older than you.
+n: {me} got hold of {fact}. || Is it dangerous? || It's heavy with meaning. Hard to say. || That's usually a yes.
+n: Relic news. {me} took {fact}. || My human would trade a lot for that. || Mine's not trading. Mine is guarding it with their life. || Their life. Bold.
+n: {fact} is real, and {me} has it. || You seem nervous. || It hums. At night. I don't love it. || I'd hum back.
+n: {me} carries {fact} now. || Heavy? || Not in the pack. In the mood. || I know that kind.
+n: {me} showed me {fact}. || Did it say anything? || It hummed. I hummed. It was awkward. || Humming is awkward.
+
+=news_place
+n: {me} went to {fact}. || Was it spooky? || I held very still. || That's bravery.
+n: We visited {fact} today. || Did you glow? || I glowed small. Cautiously. || The correct way.
+n: {me} went to {fact}. I went too. Obviously. || What was it like? || Big. Quiet. Not on my map. || Those are the best ones.
+n: {fact}. {me} walked right in. || Without a plan? || With me. Same thing, nearly. || Close enough.
+n: {me} came back from {fact}. Covered in dust. || Did you bring anything back? || A story. A small one. || Those weigh nothing. Good.
+n: {fact} was frightening. {me} loved it. || Mine would hate it. || Mine did hate it. Loved hating it. || Humans are strange.
+n: I saw {fact} today. First time. || Tell me everything. || Bigger than expected. Dimmer than expected. || Same as most things.
+
+=news_find
+n: {me} found {fact}. || Where? || I'm sworn to silence. || That's never worked on me.
+n: Guess what {me} dug up. {fact}. || Lucky human. || Lucky wisp. I carried the mood. || Nobody carries the mood like you.
+n: {fact}! {me} found {fact}! || Mine would pay to know where. || Mine wouldn't tell you. || So rude. And correct.
+n: {me} stumbled on {fact}. || Stumbled, or planned? || Stumbled. I held the torch. || Basically planned.
+n: {me} got {fact}. Almost fell in a hole. || Almost? || I screamed. Wisps scream. || I've heard it. I won't forget it.
+n: {fact} turned up today. {me} cheered. || Out loud? || Out loud. In a cave. || Echo's going to remember that.
+n: {me} found {fact} and now won't stop mining. || Mine needs a hobby like that. || Mine has one. It's complaining. || Same thing.
+
+=news_record
+n: {me} set a record. {fact}. || Official? || I wrote it down. Officially. || That counts.
+n: {fact}. That's {me}'s new best. || Mine has a best too. || Which is? || Under review.
+n: {me} did {fact}. A new record. || Say it slower. || {fact}. || Hmm. Mine will beat that. Eventually.
+n: {me} just broke their own record. {fact}. || They race themselves? || Constantly. It's tiring. || I'd watch.
+n: A record: {fact}. {me} is insufferable. || I'd be insufferable too. || You already are. || Fair.
+n: {fact}. Remember that number. || Why? || {me} will mention it every day. || Then I'll remember it for you.
+n: {me} did {fact}. I'm proud and tired. || Why tired? || Cheering takes it out of me. || Cheering is the job.
+
+=rumour_boss
+n: I heard {third} beat {fact}. || Alone? || Barehanded, I was told. || Barehanded. Sure.
+n: Apparently {third} took down {fact} in one hit. || One hit? || One hit. From across a canyon. || Rumours grow in the telling.
+n: {third} beat {fact}. Heard it from a wisp near the lake. || The lake wisps exaggerate. || They said {fact} cried. || Now I'm certain it's untrue.
+n: They say {third} defeated {fact} without armour. || Without armour? || That's the story. || The story is wearing armour. I can tell.
+
+=rumour_death
+n: I heard {third} died to {fact}. || Is that true? || A wisp told me. Twice. Loudly. || That's not proof.
+n: {third} lost to {fact}. In the most embarrassing way. || How embarrassing? || I wasn't told. That's what makes it bad. || I hate when gossip hides.
+n: Word is {third} was killed by {fact}. Seven times. || Seven? || Maybe three. The wisp was vague. || Three is plenty.
+n: {third} died to {fact}, they say. || They say a lot. || They said it with feeling. || Feeling is cheap.
+
+=rumour_upgrade
+n: {third} got {fact}. So I heard. || Is it enchanted? || Triple, the wisp said. || Triple. In my experience, double.
+n: I heard {third} has {fact} now. || Everyone has one. || With a name engraved. || Now I don't believe it.
+n: {third} upgraded to {fact}. They say it glows. || Everything glows. || This one glows at night. || You'd have said that about anything.
+n: Rumour: {third} found {fact}. || Found, or bought? || The wisp wouldn't say. || Then they bought it.
+
+=rumour_relic
+n: {third} has {fact}. A real relic. || Says who? || A wisp who heard it from a cousin. || A cousin! Solid source.
+n: I heard {third} found {fact}. || That's supposed to be impossible. || I know. That's why it's exciting. || It's why it's false.
+n: They say {third} carries {fact}. It hums at them. || Hums? || In a sad voice. || I'm sad enough already. Stop.
+n: Someone said {third} got {fact}. || Who? || Nobody I'll name. || So no one. Moving on.
+
+=rumour_place
+n: I heard {third} went to {fact}. || Alone? || With nothing but a sandwich. || A sandwich. Sure.
+n: {third} visited {fact}, apparently. || Apparently? || The wisp said they came back changed. || They said that about last week's rain.
+n: {third} was seen at {fact}. Glowing. || The human, or the wisp? || The human. Ominously. || Ominously. Probably the light.
+n: Word is {third} went into {fact} and walked out laughing. || Laughing? || That's what I'm told. || That does not fill me with confidence.
+
+=rumour_find
+n: {third} found {fact}. A great big one. || How big? || The wisp ran out of arms. || Wisps don't have arms.
+n: I heard {third} struck {fact} on the first swing. || Impossible. || Allegedly. || Allegedly carries a lot of weight.
+n: Gossip: {third} has {fact}. More than anyone. || More than who? || More than everyone. || That's a very large group.
+n: {third} found {fact}. Won't say where. || Smart. || Smart, or lying. || Probably both.
+
+=rumour_record
+n: {third} set a record. {fact}. || Official? || A wisp told me. Officially. || Officially is carrying a lot there.
+n: I heard {third} did {fact}. || Is that good? || That's what they said. || Is it good or not? Pick a lane.
+n: {third} broke a record: {fact}. || I heard it was fewer. || You've heard worse than I have, then. || That's a low bar.
+n: They say {third} made {fact} look easy. || Easy? || Barely trying, they said. || They say that about everyone.
+
+=bond_friends
+n: Missed you. || You saw me this morning. || It felt like longer. || That's the nicest thing you've said all week.
+n: Our humans get along. I'm glad. || Me too. Less awkward floating. || Easier on the glow, too. || Much.
+n: I saved you a spot to hover. || The best one? || Slightly left of {me}'s head. || You know me too well.
+n: Want to float together a while? || I thought you'd never ask. || I asked yesterday. || I was glowing too hard to hear.
+n: Having you around is nice. || Don't make it weird. || I'm just saying it. || Fine. Same. Mostly.
+n: Our humans make a good team. || Because of us. || Obviously because of us. || Obviously.
+n: You're brighter today. || It's my good mood. || Whose good mood? || Mine. {you}'s is on loan.
+n: Tell {you} I said hello. || They can't hear me. || Glow at them harder. || Doing it now. Hi.
+
+=bond_rivals
+n: {me} is the best human around. || {you} says the same about themselves. || {you} is wrong. || I'll let you tell them.
+n: Mine has more bosses beaten. || Mine has better hair. || Hair doesn't kill bosses. || It helps. Morale.
+n: {me} is faster than {you}. || {you} is more stylish. || Style doesn't win fights. || It wins arguments.
+n: My human could out-mine yours. || Could they? || Easily. || Then why are they asking mine for directions?
+n: Admit it, mine is better. || Never. || Not even a little? || A little. Don't tell anyone.
+n: A race, then. Our humans. || To where? || Anywhere. They'll find a reason. || Mine will win. || Mine will win louder.
+n: Mine has a better pickaxe. || Mine has a better attitude. || Attitude can't mine diamonds. || It can mine compliments.
+n: Your human is almost as good as mine. || Almost? || Within a few dozen bosses. || That's generous. Barely.
+
+=bond_mentor
+n: Listen, young one. Never trust an open door. || Why not? || Open doors are lying. || That seems unfair to doors.
+n: In my day, a good wisp could hover through a whole battle. || Without moving? || Without being noticed. || I'm very noticeable.
+n: Tell your human: shield, then strike. || I've told them. || And? || They struck first. They always strike first.
+n: You'll learn. Humans need a steady glow. || How steady? || Steady like me. || Steady like you is a lot to ask.
+n: Don't let {you} wander off alone at night. || I can't stop them. || You can nag. Gently. || I'm very good at gentle nagging.
+n: Back when I started, {me} was just like yours. || Really? || Brave. Foolish. Excellent. || That's what I'm hoping for.
+n: Remember: a wisp's job is to light the dark. || And to point at the dangerous things? || Especially the dangerous things. || Noted. Pointing.
+n: You'll get there. It takes a few bosses. || A few dozen? || Many dozen. Possibly a hundred. || Please stop saying that.
+
+=bond_neighbours
+n: You're hovering too close. || It's the same air. || It was my air first. || You're floating on it. It's shared.
+n: Your glow is too bright. || It's a normal glow. || It's an aggressive glow. || It's a friendly glow.
+n: You talk too much. || You listen too little. || I'd listen more if you said anything useful. || I said something useful yesterday.
+n: Stop humming. || I'm not humming. || It's a low hum. I know it's you. || It's {you}. They hum when they mine.
+n: Why are you hovering above me? || The view is better. || Of what? || Of you being annoyed.
+n: Your human is loud. || Yours is louder. || Mine is cheerful. || Mine is thorough.
+n: Could you glow a bit softer? || Could you float a bit further? || I'm not floating. I'm drifting. || Drift further.
+n: We have the same human problems. || We do. || Doesn't make you less irritating. || You are irritating as a form of love.
+
+=bond_comrades
+n: Another day. || Another day. || You look the same as the last time. || Same as the last hundred.
+n: Remember the first time? || Which first time? || The one with the dark and the screaming. || Narrowed it down to eleven.
+n: Still glowing? || Still glowing. || Good. That's all I need to know. || Same.
+n: We've been through worse. || Much worse. || I don't remember how we survived. || Luck. And stubborn humans.
+n: Nothing surprises me anymore. || {me} just fell in lava. || Okay, that surprised me. || They're fine. Mostly.
+n: Do you ever get tired? || Every day. || Me too. || Good. Not just me.
+n: Same time tomorrow? || Same time. Same place. Same trouble. || Excellent. Nothing changes. || Don't say that. It always changes.
+n: Quiet today. || Suspiciously quiet. || Something's coming. || Something's always coming.
+
+=reunion_long
+n: {days} days. Where have you been? || Around. Floating. || You look dimmer. || I look tired. There's a difference.
+n: It's been {days} days! || Has it? Felt like longer. || It's been far longer than that. || Well, I had a lot to glow about.
+n: You look dimmer. {days} days will do that. || It's the lighting. || It's you. || Okay. It's me.
+n: What did I miss? || A great deal. I'll have to start somewhere. || Start with {me}. || {me} is the same. A bit thinner.
+n: {days} days and not a single word. || I sent a glimmer. || It never arrived. || Typical.
+n: Look at you. Still bright. || Barely. How are you? || Existing. Floating. The usual. || Good. Stay usual.
+n: I thought you'd gone out. || Out like a light? || Out like gone forever. || Never. I'm hard to put out.
+n: {days} days is a long time. Did anything happen? || Things happened. Most were bad. || I'll make you a list. || Make it short. I'm a wisp.
+
+=reunion_short
+n: Oh. You again. || Me again. || Good.
+n: Back already. || Couldn't stay away.
+n: Hello again. || Hello again. || Still glowing.
+n: You. || Me.
+n: Spotted you. || Spotted back.
+n: Nod. || Nod.
+
+=callback_boss
+n: Remember {fact}? We talked about it. || Of course. Is it still bothering {me}? || They want a rematch. || I'd say good luck. Not very loudly.
+n: Last time we talked about {fact}. || And? || {me} thinks about it every night. || So does mine. It's a haunting.
+n: Still thinking about {fact}. || Our chat about it was good. || Was it? I forget the details. || It was the best chat we've had.
+n: About {fact}. I've been brooding. || You do that. || Mine wants to try again. || Mine wants a nap. We differ.
+n: You asked me about {fact}. || I did. || I've learned more. It's complicated. || Everything's complicated. Go on.
+
+=callback_death
+n: Remember how {me} died to {fact}? || Barely. I try not to. || It happened again. || Oh no. Not again.
+n: We talked about {fact} last time. || The one that got {me}? || The very one. || Mine is wary of it now.
+n: Do you remember {fact}? || How could I forget? || {me} is still not over it. || Mine isn't either. It's a long grudge.
+n: Last time. {fact}. I couldn't stop. || Thinking about it? || Glowing at it angrily. || I've done the same.
+n: You were right about {fact}. || I'm always right. About what? || Avoiding it. || Hmm. Late advice. But accepted.
+
+=callback_upgrade
+n: Remember {fact} we discussed? || The shiny one. || {me} finally got it. || Ha! I told you they would.
+n: About {fact}. It's perfect. || You said that last time. || It's more perfect now. || Is that possible?
+n: Remember how {me} wanted {fact}? || I do. || They finally have it. || Then I'm happy for them. And jealous.
+n: {fact}. We spoke of it. || We did. || Now it's broken. || Already?
+n: You were right about {fact}. || About what? || It's much better than the old one. || I accept your gratitude in silence.
+
+=callback_find
+n: Remember {fact}? We talked about it. || Of course. A good find. || {me} went back for more. || Did they find some?
+n: Last time. {fact}. I couldn't stop thinking. || You thought about it? || All night. || That's a lot of thinking.
+n: You asked about {fact}. || I did. || There's none left. || Oh no. Tragic.
+n: About {fact}. I told {me} what you said. || Did they listen? || They went straight there. || Humans listen to the strangest things.
+n: {fact}. Still on the map. || Still on the list. || I'll check again tomorrow. || Do that.
+
+=callback_place
+n: Remember {fact}? We talked about it. || Of course. A spooky one. || {me} went back. || Without me? || Without me. I'm still annoyed.
+n: Last time, you mentioned {fact}. || I did. || {me} wants to go. || Warn them. Gently.
+n: About {fact}. I dreamed about it. || Wisps don't dream. || I glowed about it. || Same thing.
+n: You described {fact} so well. || Did I? || {me} wouldn't stop asking. || Well, it's an interesting place.
+n: {fact}. Still on my mind. || It was on my mind too. || Funny how places stay. || Places are patient.
+
+=callback_relic
+n: Remember {fact}? The relic? || How could I forget. || {me} still holds it. || Does it still hum?
+n: We talked about {fact} last time. || Did the hum stop? || It got louder. || Worse, then.
+n: You said {fact} was dangerous. || I said possibly. || It's possible. Very. || I'd stay back, then.
+n: About {fact}. I've been reading its hum. || Reading? || It hums in patterns. || Patterns are worrying.
+n: {fact}. You were right. || I'm often right. || It does something at night. || I'm not going to ask. I'm going to float away.
+
+=callback_record
+n: Remember {fact}? The record. || Of course. A good one. || {me} beat it again. || Again? Honestly. Overachiever.
+n: Last time we spoke of {fact}. || I do remember. || It was broken. || By whom? || By {me}. Naturally.
+n: About {fact}. It's been a while. || It has. || {me} still has it. || Mine's still chasing.
+n: {fact}. Still standing. || For now. || It won't last. || You say that every time.
+n: You said {fact} couldn't be beaten. || I said it was very hard. || It's been beaten. || Then I was very wrong.
+
+=ban_rec_boss_time_ahead
+n: {me} beat a boss in {fact} seconds. Yours took {fact2}. || Slow and steady. || Slow and steady is very slow. || It's still a win.
+n: {fact} seconds versus {fact2} seconds. I rest my case. || Rest it quietly. || The case is loud. It's so fast. || Then I'll nod.
+n: Mine did it in {fact} seconds. Yours: {fact2}. || Mine was being careful. || Careful is slow in another coat. || Careful is alive.
+n: {fact} against {fact2}. Not close. || Close enough. || It's a difference of seconds. || Seconds matter. I'm gloating.
+
+=ban_rec_boss_time_behind
+n: {me} took {fact} seconds. {you} took {fact2}. || Yes. Faster. || I noticed. || Hmm. I'm still proud of mine.
+n: {fact} seconds. Yours: {fact2}. Ouch. || It was a hard boss. || Yours was the same boss. || It was a harder boss for me.
+n: {fact2} seconds. That's quick. || Mine was {fact}. || Slower. But thorough. || Slow is not thorough.
+n: Your human took {fact2}. Mine took {fact}. || Fine. You win. || I'm not saying it. || Don't. Save me the shame.
+
+=ban_rec_dive_ahead
+n: {me} dived {fact} blocks. Yours: {fact2}. || Mine likes daylight. || Daylight is overrated. || Daylight is where I live.
+n: {fact} below sea level versus {fact2}. || Mine's afraid of the dark. || Mine isn't. Mine is a mole. || Don't say mole.
+n: Deeper. Always deeper. {fact} blocks. || Mine did {fact2}. || Not deep. || Deep enough.
+n: {fact} versus {fact2}. Mine is deeper. || Your human is lower. || That's what I said. || You said it nicer.
+
+=ban_rec_dive_behind
+n: {me} went down {fact}. {you} went {fact2}. || Deeper. I see it. || I'm not jealous. || You're glowing envious.
+n: {fact2} blocks. That's the bottom of the world. || Almost. || Mine was {fact}. Shallower. || Shallow is safer. Say that.
+n: Yours went {fact2}. Mine only {fact}. || Mine's fearless. || Mine is wise. || Wise doesn't dive deep.
+n: {fact} versus {fact2}. Not even close. || It's the dark. || The dark loves yours. || It loves everyone. Eventually.
+
+=ban_rec_life_ahead
+n: {me} lasted {fact} minutes alive. Yours: {fact2}. || Mine likes to try new things. || Like dying? || Like learning.
+n: {fact} minutes alive. That's my human. || Mine did {fact2}. Shorter. || Much shorter. || Memorably short.
+n: Survival record: {fact} minutes. Yours? || {fact2}. || Ah. Short. || Dramatic.
+n: {fact} against {fact2}. Mine lives longer. || Mine lives harder. || Harder is shorter. || It's a different thing.
+
+=ban_rec_life_behind
+n: {me} lasted {fact} minutes. {you} lasted {fact2}. || Mine is more careful. || Mine is more stubborn. || Stubborn works.
+n: {fact2} minutes alive. That's long. || Mine lasted {fact}. || Short. || Honest. Short and honest.
+n: Your human lived {fact2} minutes. Mine {fact}. || You're jealous. || I'm very jealous. || Good. Be jealous louder.
+n: {fact} minutes. Not great. {fact2}. Great. || Don't be hard on mine. || I'm not. I'm hard on you. || That's worse.
+
+=ban_rec_streak_ahead
+n: {me} had a kill streak of {fact}. Yours: {fact2}. || Mine prefers variety. || Variety is for people who lose streaks. || Rude.
+n: {fact} kills in a row. That's mine. || Mine did {fact2}. || Small. || Small and elegant.
+n: Streak: {fact}. Yours: {fact2}. || Mine got distracted. || By what? || A butterfly. || Honestly.
+n: {fact} versus {fact2}. Mine is clearly the better hunter. || Mine is a better thinker. || Thinking doesn't count as kills. || It should.
+
+=ban_rec_streak_behind
+n: {me} had a streak of {fact}. {you} had {fact2}. || Mine is a legend. || Yours is a pest. || A legendary pest.
+n: Your streak: {fact2}. Mine: {fact}. || Yes, yours is longer. || Say it with feeling. || I'm trying. I'm failing.
+n: {fact2} in a row. That's scary. || Mine did {fact}. || Not scary. Cute. || I'll accept cute.
+n: {fact} against {fact2}. I lose. || You lose by a lot. || Thank you for rubbing it in. || It's what friends do.
+
+=ban_rec_bosses_ahead
+n: {me} beat {fact} bosses. Yours beat {fact2}. || Mine is still learning. || Mine is already teaching. || Teaching what? Gloating?
+n: {fact} bosses. {fact2} bosses. Do the math. || I can't. Math isn't for wisps. || Mine is ahead. That's the math. || Fine.
+n: Mine has beaten {fact} bosses. Yours: {fact2}. || Mine is catching up. || Mine will have a head start. || It's not a race. || It's absolutely a race.
+n: {fact} versus {fact2}. Bosses beaten. || You're very pleased. || I'm very pleased. || You're glowing about it.
+
+=ban_rec_bosses_behind
+n: {me} has beaten {fact} bosses. {you} has {fact2}. || Yes, more. || Many more. || Don't make me say it again.
+n: {fact2} bosses beaten. That's a lot. || Mine did {fact}. || Not many. || Mine is quality over quantity.
+n: Yours beat {fact2}. Mine, {fact}. || I'm not worried. || You should be. || Fine. A little.
+n: {fact} against {fact2}. Behind. || Behind, but loud. || Loud doesn't count. || It counts in my heart.

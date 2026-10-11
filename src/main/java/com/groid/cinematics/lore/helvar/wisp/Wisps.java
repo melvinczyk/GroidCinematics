@@ -808,6 +808,7 @@ public final class Wisps {
             st[0] = now - st[1] > 20 * 25 ? 1 : st[0] + 1;
             st[1] = now;
             WispBrain.killed(k, now);
+            WispCare.streak(k, (int) st[0]);
             if (st[0] == 6) remark(k, 0.4, 90, "Six! You're on a roll. Please don't make it seven by tripping.", "That's a lot of dead things. In a row. I'm impressed. And a little worried.", "Busy day for the undead. I mean, short.");
         }
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -861,6 +862,8 @@ public final class Wisps {
         var key = ForgeRegistries.BLOCKS.getKey(e.getState().getBlock());
         if (key == null) return;
         String b = key.getPath();
+        if (b.contains("diamond_ore")) WispNews.add(p, "find", "diamonds");
+        else if (b.equals("ancient_debris")) WispNews.add(p, "find", "ancient debris");
         if (b.contains("diamond_ore")) remark(p, 0.5, 120, "Diamonds! I'm not jealous. I'm shiny too.", "Oh, a diamond. Now I'm the second shiniest thing here.", "Shiny! Keep it. No, really. It's yours.");
         else if (b.equals("ancient_debris")) remark(p, 0.5, 120, "Ancient debris. Now THAT'S a find.", "Netherite, eventually. Someone's been lucky.");
     }
