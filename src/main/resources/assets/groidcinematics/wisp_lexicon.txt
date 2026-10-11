@@ -4850,11 +4850,11 @@ C|STASH|2.7|stash my items
 C|STASH|2.7|stash this
 C|STASH|2.7|stash it
 C|STASH|2.7|stash
-C|STASH|2.7|sort my loot
-C|STASH|2.7|sort my stuff
-C|STASH|2.7|sort my inventory
-C|STASH|2.7|sort my items
-C|STASH|2.7|sort my pack
+C|SORT|3.0|sort my loot
+C|SORT|3.0|sort my stuff
+C|SORT|3.0|sort my inventory
+C|SORT|3.0|sort my items
+C|SORT|3.0|sort my pack
 C|STASH|2.7|deposit my stuff
 C|STASH|2.7|deposit my loot
 C|STASH|2.7|deposit my items
@@ -4862,11 +4862,11 @@ C|STASH|2.7|deposit everything
 C|STASH|2.7|unload my stuff
 C|STASH|2.7|unload my inventory
 C|STASH|2.7|unload my pack
-C|STASH|2.7|tidy my inventory
-C|STASH|2.7|tidy up my inventory
-C|STASH|2.7|tidy my pack
+C|SORT|3.0|tidy my inventory
+C|SORT|3.0|tidy up my inventory
+C|SORT|3.0|tidy my pack
 C|STASH|2.7|clean my inventory
-C|STASH|2.7|clean up my inventory
+C|SORT|3.0|clean up my inventory
 C|STASH|2.7|clean out my inventory
 C|STASH|2.7|empty my inventory
 C|STASH|2.7|empty my pack
@@ -8430,216 +8430,216 @@ C|COOLDOWN|2.9|how long to recharge
 C|COOLDOWN|2.9|are you recharged
 
 # sort / organize / tidy / stash: all mean put my stuff away (STASH)
-C|STASH|2.7|sort my chests
-C|STASH|2.7|sort my chest
-C|STASH|2.7|sort my barrels
-C|STASH|2.7|sort my barrel
-C|STASH|2.7|sort my items
-C|STASH|2.7|sort my item
-C|STASH|2.7|sort my inventory
-C|STASH|2.7|sort my inventories
-C|STASH|2.7|sort my stuff
-C|STASH|2.7|sort my loot
-C|STASH|2.7|sort my things
-C|STASH|2.7|sort my pack
-C|STASH|2.7|sort my backpack
-C|STASH|2.7|sort my bag
-C|STASH|2.7|sort my storage
-C|STASH|2.7|sort my crates
-C|STASH|2.7|sort my boxes
-C|STASH|2.7|sort my containers
-C|STASH|2.7|sort everything
-C|STASH|2.7|sort all my stuff
-C|STASH|2.7|sort all my items
-C|STASH|2.7|sort all my loot
-C|STASH|2.7|sort all my things
-C|STASH|2.7|sort the chests
-C|STASH|2.7|sort the barrels
-C|STASH|2.7|sort the items
-C|STASH|2.7|sort the inventory
-C|STASH|2.7|sort the stuff
-C|STASH|2.7|sort this stuff
-C|STASH|2.7|sort these items
-C|STASH|2.7|sort my junk
-C|STASH|2.7|sort my materials
-C|STASH|2.7|sort my blocks
-C|STASH|2.7|sort my ores
-C|STASH|2.7|sort my resources
-C|STASH|2.7|organize my chests
-C|STASH|2.7|organize my chest
-C|STASH|2.7|organize my barrels
-C|STASH|2.7|organize my barrel
-C|STASH|2.7|organize my items
-C|STASH|2.7|organize my item
-C|STASH|2.7|organize my inventory
-C|STASH|2.7|organize my inventories
-C|STASH|2.7|organize my stuff
-C|STASH|2.7|organize my loot
-C|STASH|2.7|organize my things
-C|STASH|2.7|organize my pack
-C|STASH|2.7|organize my backpack
-C|STASH|2.7|organize my bag
-C|STASH|2.7|organize my storage
-C|STASH|2.7|organize my crates
-C|STASH|2.7|organize my boxes
-C|STASH|2.7|organize my containers
-C|STASH|2.7|organize everything
-C|STASH|2.7|organize all my stuff
-C|STASH|2.7|organize all my items
-C|STASH|2.7|organize all my loot
-C|STASH|2.7|organize all my things
-C|STASH|2.7|organize the chests
-C|STASH|2.7|organize the barrels
-C|STASH|2.7|organize the items
-C|STASH|2.7|organize the inventory
-C|STASH|2.7|organize the stuff
-C|STASH|2.7|organize this stuff
-C|STASH|2.7|organize these items
-C|STASH|2.7|organize my junk
-C|STASH|2.7|organize my materials
-C|STASH|2.7|organize my blocks
-C|STASH|2.7|organize my ores
-C|STASH|2.7|organize my resources
-C|STASH|2.7|organise my chests
-C|STASH|2.7|organise my chest
-C|STASH|2.7|organise my barrels
-C|STASH|2.7|organise my barrel
-C|STASH|2.7|organise my items
-C|STASH|2.7|organise my item
-C|STASH|2.7|organise my inventory
-C|STASH|2.7|organise my inventories
-C|STASH|2.7|organise my stuff
-C|STASH|2.7|organise my loot
-C|STASH|2.7|organise my things
-C|STASH|2.7|organise my pack
-C|STASH|2.7|organise my backpack
-C|STASH|2.7|organise my bag
-C|STASH|2.7|organise my storage
-C|STASH|2.7|organise my crates
-C|STASH|2.7|organise my boxes
-C|STASH|2.7|organise my containers
-C|STASH|2.7|organise everything
-C|STASH|2.7|organise all my stuff
-C|STASH|2.7|organise all my items
-C|STASH|2.7|organise all my loot
-C|STASH|2.7|organise all my things
-C|STASH|2.7|organise the chests
-C|STASH|2.7|organise the barrels
-C|STASH|2.7|organise the items
-C|STASH|2.7|organise the inventory
-C|STASH|2.7|organise the stuff
-C|STASH|2.7|organise this stuff
-C|STASH|2.7|organise these items
-C|STASH|2.7|organise my junk
-C|STASH|2.7|organise my materials
-C|STASH|2.7|organise my blocks
-C|STASH|2.7|organise my ores
-C|STASH|2.7|organise my resources
-C|STASH|2.7|tidy my chests
-C|STASH|2.7|tidy my chest
-C|STASH|2.7|tidy my barrels
-C|STASH|2.7|tidy my barrel
-C|STASH|2.7|tidy my items
-C|STASH|2.7|tidy my item
-C|STASH|2.7|tidy my inventory
-C|STASH|2.7|tidy my inventories
-C|STASH|2.7|tidy my stuff
-C|STASH|2.7|tidy my loot
-C|STASH|2.7|tidy my things
-C|STASH|2.7|tidy my pack
-C|STASH|2.7|tidy my backpack
-C|STASH|2.7|tidy my bag
-C|STASH|2.7|tidy my storage
-C|STASH|2.7|tidy my crates
-C|STASH|2.7|tidy my boxes
-C|STASH|2.7|tidy my containers
-C|STASH|2.7|tidy everything
-C|STASH|2.7|tidy all my stuff
-C|STASH|2.7|tidy all my items
-C|STASH|2.7|tidy all my loot
-C|STASH|2.7|tidy all my things
-C|STASH|2.7|tidy the chests
-C|STASH|2.7|tidy the barrels
-C|STASH|2.7|tidy the items
-C|STASH|2.7|tidy the inventory
-C|STASH|2.7|tidy the stuff
-C|STASH|2.7|tidy this stuff
-C|STASH|2.7|tidy these items
-C|STASH|2.7|tidy my junk
-C|STASH|2.7|tidy my materials
-C|STASH|2.7|tidy my blocks
-C|STASH|2.7|tidy my ores
-C|STASH|2.7|tidy my resources
-C|STASH|2.7|tidy up my chests
-C|STASH|2.7|tidy up my chest
-C|STASH|2.7|tidy up my barrels
-C|STASH|2.7|tidy up my barrel
-C|STASH|2.7|tidy up my items
-C|STASH|2.7|tidy up my item
-C|STASH|2.7|tidy up my inventory
-C|STASH|2.7|tidy up my inventories
-C|STASH|2.7|tidy up my stuff
-C|STASH|2.7|tidy up my loot
-C|STASH|2.7|tidy up my things
-C|STASH|2.7|tidy up my pack
-C|STASH|2.7|tidy up my backpack
-C|STASH|2.7|tidy up my bag
-C|STASH|2.7|tidy up my storage
-C|STASH|2.7|tidy up my crates
-C|STASH|2.7|tidy up my boxes
-C|STASH|2.7|tidy up my containers
-C|STASH|2.7|tidy up everything
-C|STASH|2.7|tidy up all my stuff
-C|STASH|2.7|tidy up all my items
-C|STASH|2.7|tidy up all my loot
-C|STASH|2.7|tidy up all my things
-C|STASH|2.7|tidy up the chests
-C|STASH|2.7|tidy up the barrels
-C|STASH|2.7|tidy up the items
-C|STASH|2.7|tidy up the inventory
-C|STASH|2.7|tidy up the stuff
-C|STASH|2.7|tidy up this stuff
-C|STASH|2.7|tidy up these items
-C|STASH|2.7|tidy up my junk
-C|STASH|2.7|tidy up my materials
-C|STASH|2.7|tidy up my blocks
-C|STASH|2.7|tidy up my ores
-C|STASH|2.7|tidy up my resources
+C|SORT|3.0|sort my chests
+C|SORT|3.0|sort my chest
+C|SORT|3.0|sort my barrels
+C|SORT|3.0|sort my barrel
+C|SORT|3.0|sort my items
+C|SORT|3.0|sort my item
+C|SORT|3.0|sort my inventory
+C|SORT|3.0|sort my inventories
+C|SORT|3.0|sort my stuff
+C|SORT|3.0|sort my loot
+C|SORT|3.0|sort my things
+C|SORT|3.0|sort my pack
+C|SORT|3.0|sort my backpack
+C|SORT|3.0|sort my bag
+C|SORT|3.0|sort my storage
+C|SORT|3.0|sort my crates
+C|SORT|3.0|sort my boxes
+C|SORT|3.0|sort my containers
+C|SORT|3.0|sort everything
+C|SORT|3.0|sort all my stuff
+C|SORT|3.0|sort all my items
+C|SORT|3.0|sort all my loot
+C|SORT|3.0|sort all my things
+C|SORT|3.0|sort the chests
+C|SORT|3.0|sort the barrels
+C|SORT|3.0|sort the items
+C|SORT|3.0|sort the inventory
+C|SORT|3.0|sort the stuff
+C|SORT|3.0|sort this stuff
+C|SORT|3.0|sort these items
+C|SORT|3.0|sort my junk
+C|SORT|3.0|sort my materials
+C|SORT|3.0|sort my blocks
+C|SORT|3.0|sort my ores
+C|SORT|3.0|sort my resources
+C|SORT|3.0|organize my chests
+C|SORT|3.0|organize my chest
+C|SORT|3.0|organize my barrels
+C|SORT|3.0|organize my barrel
+C|SORT|3.0|organize my items
+C|SORT|3.0|organize my item
+C|SORT|3.0|organize my inventory
+C|SORT|3.0|organize my inventories
+C|SORT|3.0|organize my stuff
+C|SORT|3.0|organize my loot
+C|SORT|3.0|organize my things
+C|SORT|3.0|organize my pack
+C|SORT|3.0|organize my backpack
+C|SORT|3.0|organize my bag
+C|SORT|3.0|organize my storage
+C|SORT|3.0|organize my crates
+C|SORT|3.0|organize my boxes
+C|SORT|3.0|organize my containers
+C|SORT|3.0|organize everything
+C|SORT|3.0|organize all my stuff
+C|SORT|3.0|organize all my items
+C|SORT|3.0|organize all my loot
+C|SORT|3.0|organize all my things
+C|SORT|3.0|organize the chests
+C|SORT|3.0|organize the barrels
+C|SORT|3.0|organize the items
+C|SORT|3.0|organize the inventory
+C|SORT|3.0|organize the stuff
+C|SORT|3.0|organize this stuff
+C|SORT|3.0|organize these items
+C|SORT|3.0|organize my junk
+C|SORT|3.0|organize my materials
+C|SORT|3.0|organize my blocks
+C|SORT|3.0|organize my ores
+C|SORT|3.0|organize my resources
+C|SORT|3.0|organise my chests
+C|SORT|3.0|organise my chest
+C|SORT|3.0|organise my barrels
+C|SORT|3.0|organise my barrel
+C|SORT|3.0|organise my items
+C|SORT|3.0|organise my item
+C|SORT|3.0|organise my inventory
+C|SORT|3.0|organise my inventories
+C|SORT|3.0|organise my stuff
+C|SORT|3.0|organise my loot
+C|SORT|3.0|organise my things
+C|SORT|3.0|organise my pack
+C|SORT|3.0|organise my backpack
+C|SORT|3.0|organise my bag
+C|SORT|3.0|organise my storage
+C|SORT|3.0|organise my crates
+C|SORT|3.0|organise my boxes
+C|SORT|3.0|organise my containers
+C|SORT|3.0|organise everything
+C|SORT|3.0|organise all my stuff
+C|SORT|3.0|organise all my items
+C|SORT|3.0|organise all my loot
+C|SORT|3.0|organise all my things
+C|SORT|3.0|organise the chests
+C|SORT|3.0|organise the barrels
+C|SORT|3.0|organise the items
+C|SORT|3.0|organise the inventory
+C|SORT|3.0|organise the stuff
+C|SORT|3.0|organise this stuff
+C|SORT|3.0|organise these items
+C|SORT|3.0|organise my junk
+C|SORT|3.0|organise my materials
+C|SORT|3.0|organise my blocks
+C|SORT|3.0|organise my ores
+C|SORT|3.0|organise my resources
+C|SORT|3.0|tidy my chests
+C|SORT|3.0|tidy my chest
+C|SORT|3.0|tidy my barrels
+C|SORT|3.0|tidy my barrel
+C|SORT|3.0|tidy my items
+C|SORT|3.0|tidy my item
+C|SORT|3.0|tidy my inventory
+C|SORT|3.0|tidy my inventories
+C|SORT|3.0|tidy my stuff
+C|SORT|3.0|tidy my loot
+C|SORT|3.0|tidy my things
+C|SORT|3.0|tidy my pack
+C|SORT|3.0|tidy my backpack
+C|SORT|3.0|tidy my bag
+C|SORT|3.0|tidy my storage
+C|SORT|3.0|tidy my crates
+C|SORT|3.0|tidy my boxes
+C|SORT|3.0|tidy my containers
+C|SORT|3.0|tidy everything
+C|SORT|3.0|tidy all my stuff
+C|SORT|3.0|tidy all my items
+C|SORT|3.0|tidy all my loot
+C|SORT|3.0|tidy all my things
+C|SORT|3.0|tidy the chests
+C|SORT|3.0|tidy the barrels
+C|SORT|3.0|tidy the items
+C|SORT|3.0|tidy the inventory
+C|SORT|3.0|tidy the stuff
+C|SORT|3.0|tidy this stuff
+C|SORT|3.0|tidy these items
+C|SORT|3.0|tidy my junk
+C|SORT|3.0|tidy my materials
+C|SORT|3.0|tidy my blocks
+C|SORT|3.0|tidy my ores
+C|SORT|3.0|tidy my resources
+C|SORT|3.0|tidy up my chests
+C|SORT|3.0|tidy up my chest
+C|SORT|3.0|tidy up my barrels
+C|SORT|3.0|tidy up my barrel
+C|SORT|3.0|tidy up my items
+C|SORT|3.0|tidy up my item
+C|SORT|3.0|tidy up my inventory
+C|SORT|3.0|tidy up my inventories
+C|SORT|3.0|tidy up my stuff
+C|SORT|3.0|tidy up my loot
+C|SORT|3.0|tidy up my things
+C|SORT|3.0|tidy up my pack
+C|SORT|3.0|tidy up my backpack
+C|SORT|3.0|tidy up my bag
+C|SORT|3.0|tidy up my storage
+C|SORT|3.0|tidy up my crates
+C|SORT|3.0|tidy up my boxes
+C|SORT|3.0|tidy up my containers
+C|SORT|3.0|tidy up everything
+C|SORT|3.0|tidy up all my stuff
+C|SORT|3.0|tidy up all my items
+C|SORT|3.0|tidy up all my loot
+C|SORT|3.0|tidy up all my things
+C|SORT|3.0|tidy up the chests
+C|SORT|3.0|tidy up the barrels
+C|SORT|3.0|tidy up the items
+C|SORT|3.0|tidy up the inventory
+C|SORT|3.0|tidy up the stuff
+C|SORT|3.0|tidy up this stuff
+C|SORT|3.0|tidy up these items
+C|SORT|3.0|tidy up my junk
+C|SORT|3.0|tidy up my materials
+C|SORT|3.0|tidy up my blocks
+C|SORT|3.0|tidy up my ores
+C|SORT|3.0|tidy up my resources
 C|STASH|2.7|clean up my chests
 C|STASH|2.7|clean up my chest
-C|STASH|2.7|clean up my barrels
-C|STASH|2.7|clean up my barrel
-C|STASH|2.7|clean up my items
-C|STASH|2.7|clean up my item
-C|STASH|2.7|clean up my inventory
-C|STASH|2.7|clean up my inventories
-C|STASH|2.7|clean up my stuff
-C|STASH|2.7|clean up my loot
-C|STASH|2.7|clean up my things
-C|STASH|2.7|clean up my pack
-C|STASH|2.7|clean up my backpack
-C|STASH|2.7|clean up my bag
-C|STASH|2.7|clean up my storage
-C|STASH|2.7|clean up my crates
-C|STASH|2.7|clean up my boxes
-C|STASH|2.7|clean up my containers
-C|STASH|2.7|clean up everything
-C|STASH|2.7|clean up all my stuff
-C|STASH|2.7|clean up all my items
-C|STASH|2.7|clean up all my loot
-C|STASH|2.7|clean up all my things
+C|SORT|3.0|clean up my barrels
+C|SORT|3.0|clean up my barrel
+C|SORT|3.0|clean up my items
+C|SORT|3.0|clean up my item
+C|SORT|3.0|clean up my inventory
+C|SORT|3.0|clean up my inventories
+C|SORT|3.0|clean up my stuff
+C|SORT|3.0|clean up my loot
+C|SORT|3.0|clean up my things
+C|SORT|3.0|clean up my pack
+C|SORT|3.0|clean up my backpack
+C|SORT|3.0|clean up my bag
+C|SORT|3.0|clean up my storage
+C|SORT|3.0|clean up my crates
+C|SORT|3.0|clean up my boxes
+C|SORT|3.0|clean up my containers
+C|SORT|3.0|clean up everything
+C|SORT|3.0|clean up all my stuff
+C|SORT|3.0|clean up all my items
+C|SORT|3.0|clean up all my loot
+C|SORT|3.0|clean up all my things
 C|STASH|2.7|clean up the chests
-C|STASH|2.7|clean up the barrels
-C|STASH|2.7|clean up the items
-C|STASH|2.7|clean up the inventory
-C|STASH|2.7|clean up the stuff
-C|STASH|2.7|clean up this stuff
-C|STASH|2.7|clean up these items
-C|STASH|2.7|clean up my junk
-C|STASH|2.7|clean up my materials
-C|STASH|2.7|clean up my blocks
-C|STASH|2.7|clean up my ores
-C|STASH|2.7|clean up my resources
+C|SORT|3.0|clean up the barrels
+C|SORT|3.0|clean up the items
+C|SORT|3.0|clean up the inventory
+C|SORT|3.0|clean up the stuff
+C|SORT|3.0|clean up this stuff
+C|SORT|3.0|clean up these items
+C|SORT|3.0|clean up my junk
+C|SORT|3.0|clean up my materials
+C|SORT|3.0|clean up my blocks
+C|SORT|3.0|clean up my ores
+C|SORT|3.0|clean up my resources
 C|STASH|2.7|clean out my chests
 C|STASH|2.7|clean out my chest
 C|STASH|2.7|clean out my barrels
@@ -8710,41 +8710,41 @@ C|STASH|2.7|declutter my materials
 C|STASH|2.7|declutter my blocks
 C|STASH|2.7|declutter my ores
 C|STASH|2.7|declutter my resources
-C|STASH|2.7|arrange my chests
-C|STASH|2.7|arrange my chest
-C|STASH|2.7|arrange my barrels
-C|STASH|2.7|arrange my barrel
-C|STASH|2.7|arrange my items
-C|STASH|2.7|arrange my item
-C|STASH|2.7|arrange my inventory
-C|STASH|2.7|arrange my inventories
-C|STASH|2.7|arrange my stuff
-C|STASH|2.7|arrange my loot
-C|STASH|2.7|arrange my things
-C|STASH|2.7|arrange my pack
-C|STASH|2.7|arrange my backpack
-C|STASH|2.7|arrange my bag
-C|STASH|2.7|arrange my storage
-C|STASH|2.7|arrange my crates
-C|STASH|2.7|arrange my boxes
-C|STASH|2.7|arrange my containers
-C|STASH|2.7|arrange everything
-C|STASH|2.7|arrange all my stuff
-C|STASH|2.7|arrange all my items
-C|STASH|2.7|arrange all my loot
-C|STASH|2.7|arrange all my things
-C|STASH|2.7|arrange the chests
-C|STASH|2.7|arrange the barrels
-C|STASH|2.7|arrange the items
-C|STASH|2.7|arrange the inventory
-C|STASH|2.7|arrange the stuff
-C|STASH|2.7|arrange this stuff
-C|STASH|2.7|arrange these items
-C|STASH|2.7|arrange my junk
-C|STASH|2.7|arrange my materials
-C|STASH|2.7|arrange my blocks
-C|STASH|2.7|arrange my ores
-C|STASH|2.7|arrange my resources
+C|SORT|3.0|arrange my chests
+C|SORT|3.0|arrange my chest
+C|SORT|3.0|arrange my barrels
+C|SORT|3.0|arrange my barrel
+C|SORT|3.0|arrange my items
+C|SORT|3.0|arrange my item
+C|SORT|3.0|arrange my inventory
+C|SORT|3.0|arrange my inventories
+C|SORT|3.0|arrange my stuff
+C|SORT|3.0|arrange my loot
+C|SORT|3.0|arrange my things
+C|SORT|3.0|arrange my pack
+C|SORT|3.0|arrange my backpack
+C|SORT|3.0|arrange my bag
+C|SORT|3.0|arrange my storage
+C|SORT|3.0|arrange my crates
+C|SORT|3.0|arrange my boxes
+C|SORT|3.0|arrange my containers
+C|SORT|3.0|arrange everything
+C|SORT|3.0|arrange all my stuff
+C|SORT|3.0|arrange all my items
+C|SORT|3.0|arrange all my loot
+C|SORT|3.0|arrange all my things
+C|SORT|3.0|arrange the chests
+C|SORT|3.0|arrange the barrels
+C|SORT|3.0|arrange the items
+C|SORT|3.0|arrange the inventory
+C|SORT|3.0|arrange the stuff
+C|SORT|3.0|arrange this stuff
+C|SORT|3.0|arrange these items
+C|SORT|3.0|arrange my junk
+C|SORT|3.0|arrange my materials
+C|SORT|3.0|arrange my blocks
+C|SORT|3.0|arrange my ores
+C|SORT|3.0|arrange my resources
 C|STASH|2.7|stash my chests
 C|STASH|2.7|stash my chest
 C|STASH|2.7|stash my barrels
@@ -9095,76 +9095,76 @@ C|STASH|2.7|dump my materials
 C|STASH|2.7|dump my blocks
 C|STASH|2.7|dump my ores
 C|STASH|2.7|dump my resources
-C|STASH|2.7|sort out my chests
-C|STASH|2.7|sort out my chest
-C|STASH|2.7|sort out my barrels
-C|STASH|2.7|sort out my barrel
-C|STASH|2.7|sort out my items
-C|STASH|2.7|sort out my item
-C|STASH|2.7|sort out my inventory
-C|STASH|2.7|sort out my inventories
-C|STASH|2.7|sort out my stuff
-C|STASH|2.7|sort out my loot
-C|STASH|2.7|sort out my things
-C|STASH|2.7|sort out my pack
-C|STASH|2.7|sort out my backpack
-C|STASH|2.7|sort out my bag
-C|STASH|2.7|sort out my storage
-C|STASH|2.7|sort out my crates
-C|STASH|2.7|sort out my boxes
-C|STASH|2.7|sort out my containers
-C|STASH|2.7|sort out everything
-C|STASH|2.7|sort out all my stuff
-C|STASH|2.7|sort out all my items
-C|STASH|2.7|sort out all my loot
-C|STASH|2.7|sort out all my things
-C|STASH|2.7|sort out the chests
-C|STASH|2.7|sort out the barrels
-C|STASH|2.7|sort out the items
-C|STASH|2.7|sort out the inventory
-C|STASH|2.7|sort out the stuff
-C|STASH|2.7|sort out this stuff
-C|STASH|2.7|sort out these items
-C|STASH|2.7|sort out my junk
-C|STASH|2.7|sort out my materials
-C|STASH|2.7|sort out my blocks
-C|STASH|2.7|sort out my ores
-C|STASH|2.7|sort out my resources
-C|STASH|2.7|sort through my chests
-C|STASH|2.7|sort through my chest
-C|STASH|2.7|sort through my barrels
-C|STASH|2.7|sort through my barrel
-C|STASH|2.7|sort through my items
-C|STASH|2.7|sort through my item
-C|STASH|2.7|sort through my inventory
-C|STASH|2.7|sort through my inventories
-C|STASH|2.7|sort through my stuff
-C|STASH|2.7|sort through my loot
-C|STASH|2.7|sort through my things
-C|STASH|2.7|sort through my pack
-C|STASH|2.7|sort through my backpack
-C|STASH|2.7|sort through my bag
-C|STASH|2.7|sort through my storage
-C|STASH|2.7|sort through my crates
-C|STASH|2.7|sort through my boxes
-C|STASH|2.7|sort through my containers
-C|STASH|2.7|sort through everything
-C|STASH|2.7|sort through all my stuff
-C|STASH|2.7|sort through all my items
-C|STASH|2.7|sort through all my loot
-C|STASH|2.7|sort through all my things
-C|STASH|2.7|sort through the chests
-C|STASH|2.7|sort through the barrels
-C|STASH|2.7|sort through the items
-C|STASH|2.7|sort through the inventory
-C|STASH|2.7|sort through the stuff
-C|STASH|2.7|sort through this stuff
-C|STASH|2.7|sort through these items
-C|STASH|2.7|sort through my junk
-C|STASH|2.7|sort through my materials
-C|STASH|2.7|sort through my blocks
-C|STASH|2.7|sort through my ores
-C|STASH|2.7|sort through my resources
+C|SORT|3.0|sort out my chests
+C|SORT|3.0|sort out my chest
+C|SORT|3.0|sort out my barrels
+C|SORT|3.0|sort out my barrel
+C|SORT|3.0|sort out my items
+C|SORT|3.0|sort out my item
+C|SORT|3.0|sort out my inventory
+C|SORT|3.0|sort out my inventories
+C|SORT|3.0|sort out my stuff
+C|SORT|3.0|sort out my loot
+C|SORT|3.0|sort out my things
+C|SORT|3.0|sort out my pack
+C|SORT|3.0|sort out my backpack
+C|SORT|3.0|sort out my bag
+C|SORT|3.0|sort out my storage
+C|SORT|3.0|sort out my crates
+C|SORT|3.0|sort out my boxes
+C|SORT|3.0|sort out my containers
+C|SORT|3.0|sort out everything
+C|SORT|3.0|sort out all my stuff
+C|SORT|3.0|sort out all my items
+C|SORT|3.0|sort out all my loot
+C|SORT|3.0|sort out all my things
+C|SORT|3.0|sort out the chests
+C|SORT|3.0|sort out the barrels
+C|SORT|3.0|sort out the items
+C|SORT|3.0|sort out the inventory
+C|SORT|3.0|sort out the stuff
+C|SORT|3.0|sort out this stuff
+C|SORT|3.0|sort out these items
+C|SORT|3.0|sort out my junk
+C|SORT|3.0|sort out my materials
+C|SORT|3.0|sort out my blocks
+C|SORT|3.0|sort out my ores
+C|SORT|3.0|sort out my resources
+C|SORT|3.0|sort through my chests
+C|SORT|3.0|sort through my chest
+C|SORT|3.0|sort through my barrels
+C|SORT|3.0|sort through my barrel
+C|SORT|3.0|sort through my items
+C|SORT|3.0|sort through my item
+C|SORT|3.0|sort through my inventory
+C|SORT|3.0|sort through my inventories
+C|SORT|3.0|sort through my stuff
+C|SORT|3.0|sort through my loot
+C|SORT|3.0|sort through my things
+C|SORT|3.0|sort through my pack
+C|SORT|3.0|sort through my backpack
+C|SORT|3.0|sort through my bag
+C|SORT|3.0|sort through my storage
+C|SORT|3.0|sort through my crates
+C|SORT|3.0|sort through my boxes
+C|SORT|3.0|sort through my containers
+C|SORT|3.0|sort through everything
+C|SORT|3.0|sort through all my stuff
+C|SORT|3.0|sort through all my items
+C|SORT|3.0|sort through all my loot
+C|SORT|3.0|sort through all my things
+C|SORT|3.0|sort through the chests
+C|SORT|3.0|sort through the barrels
+C|SORT|3.0|sort through the items
+C|SORT|3.0|sort through the inventory
+C|SORT|3.0|sort through the stuff
+C|SORT|3.0|sort through this stuff
+C|SORT|3.0|sort through these items
+C|SORT|3.0|sort through my junk
+C|SORT|3.0|sort through my materials
+C|SORT|3.0|sort through my blocks
+C|SORT|3.0|sort through my ores
+C|SORT|3.0|sort through my resources
 C|STASH|2.7|straighten up my chests
 C|STASH|2.7|straighten up my chest
 C|STASH|2.7|straighten up my barrels
@@ -9340,43 +9340,43 @@ C|STASH|2.7|fill my materials
 C|STASH|2.7|fill my blocks
 C|STASH|2.7|fill my ores
 C|STASH|2.7|fill my resources
-C|STASH|2.7|can you sort
-C|STASH|2.7|can you organize
-C|STASH|2.7|can you tidy
-C|STASH|2.7|can you sort them
-C|STASH|2.7|can you sort it
-C|STASH|2.7|sort it out
-C|STASH|2.7|sort it all
-C|STASH|2.7|sort everything out
-C|STASH|2.7|organize everything
-C|STASH|2.7|organise everything
-C|STASH|2.7|tidy everything
-C|STASH|2.7|tidy it up
-C|STASH|2.7|tidy this up
+C|SORT|3.0|can you sort
+C|SORT|3.0|can you organize
+C|SORT|3.0|can you tidy
+C|SORT|3.0|can you sort them
+C|SORT|3.0|can you sort it
+C|SORT|3.0|sort it out
+C|SORT|3.0|sort it all
+C|SORT|3.0|sort everything out
+C|SORT|3.0|organize everything
+C|SORT|3.0|organise everything
+C|SORT|3.0|tidy everything
+C|SORT|3.0|tidy it up
+C|SORT|3.0|tidy this up
 C|STASH|2.7|clean this up
 C|STASH|2.7|clean it up
 C|STASH|2.7|declutter
 C|STASH|2.7|declutter me
-C|STASH|2.7|sort me out
-C|STASH|2.7|sort my pockets
-C|STASH|2.7|sort my hotbar
-C|STASH|2.7|do the sorting
-C|STASH|2.7|do the tidying
-C|STASH|2.7|do some tidying
-C|STASH|2.7|do some sorting
+C|SORT|3.0|sort me out
+C|SORT|3.0|sort my pockets
+C|SORT|3.0|sort my hotbar
+C|SORT|3.0|do the sorting
+C|SORT|3.0|do the tidying
+C|SORT|3.0|do some tidying
+C|SORT|3.0|do some sorting
 C|STASH|2.7|do my chores
 C|STASH|2.7|do my storage
 C|STASH|2.7|do the stash
 C|STASH|2.7|make my inventory neat
-C|STASH|2.7|make my inventory tidy
-C|STASH|2.7|make my inventory less messy
-C|STASH|2.7|my inventory is a mess
-C|STASH|2.7|my inventory is messy
+C|SORT|3.0|make my inventory tidy
+C|SORT|3.0|make my inventory less messy
+C|SORT|3.0|my inventory is a mess
+C|SORT|3.0|my inventory is messy
 C|STASH|2.7|my inventory is cluttered
 C|STASH|2.7|my chests are a mess
 C|STASH|2.7|my chests are messy
-C|STASH|2.7|my barrels are a mess
-C|STASH|2.7|im a mess
+C|SORT|3.0|my barrels are a mess
+C|SORT|3.0|im a mess
 C|STASH|2.7|im cluttered
 
 # colors: turn red / i like you green
@@ -9690,3 +9690,42 @@ C|CHESTLOOK|2.9|whats stored in this chest
 C|CHESTLOOK|2.9|what is in the chest next to me
 C|CHESTLOOK|2.9|what is in the chest near me
 C|CHESTLOOK|2.9|whats in the chest near me
+# sort: like things together, in order (WispSort); "put my stuff away" is STASH
+C|SORT|3.0|sort my chest
+C|SORT|3.0|sort this chest
+C|SORT|3.0|sort the chest
+C|SORT|3.0|organize this chest
+C|SORT|3.0|organise this chest
+C|SORT|3.0|tidy this chest
+C|SORT|3.0|sort my inventory
+C|SORT|3.0|clean up my inventory
+C|SORT|3.0|clean my inventory
+C|SORT|3.0|fix my inventory
+C|SORT|3.0|my inventory is a mess
+C|SORT|3.0|my chest is a mess
+C|SORT|3.0|sort it
+C|SORT|3.0|sort this
+R|SORT|3.0|(sort|organi[sz]e|tidy|arrange|clean up|order) (out |up |through )?(my |the |this |that |these |those |all my )?(chest|chests|barrel|barrels|box|crate|storage|inventory|inv|stuff|items|things|bag|backpack|pack|hotbar)
+# remembering what they told it
+C|RECALL|3.0|what is my name
+C|RECALL|3.0|whats my name
+C|RECALL|3.0|do you know my name
+C|RECALL|3.0|do you remember my name
+C|RECALL|3.0|say my name
+C|RECALL|3.0|what do you know about me
+C|RECALL|3.0|what do you remember about me
+C|RECALL|3.0|what have i told you
+C|RECALL|3.0|what did i tell you
+C|RECALL|3.0|tell me about me
+C|RECALL|3.0|do you remember me
+C|RECALL|3.0|what do you call me
+R|RECALL|3.0|(what is|whats|what|do you know|do you remember|tell me) my (favou?rite|fav|fave)( [a-z]+)?
+R|RECALL|3.0|do you (still )?remember (that |when |my |what )
+C|FORGET|3.2|forget what i told you
+C|FORGET|3.2|forget everything i told you
+C|FORGET|3.2|forget everything i said
+C|FORGET|3.2|forget my name
+C|FORGET|3.2|forget about me
+C|FORGET|3.2|forget everything about me
+C|FORGET|3.2|forget what you know about me
+R|FORGET|3.2|forget my (favou?rite|fav|pet|dog|cat|name)

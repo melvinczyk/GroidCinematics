@@ -168,3 +168,36 @@ LORE/camp	what is a camp
 LORE/standard	tell me about the standard bearer
 CHAT/pet	can i pet you
 CHAT/fav	whats your favorite color
+# 0.44: sorting, knowledge, feelings, memory
+SORT/chest	sort my chest
+SORT/inventory	sort my inventory
+SORT/inventory	wisp can you organise my stuff
+SORT/chest	tidy up this barrel
+STASH	put my stuff away
+KNOW	what does a blaze drop
+KNOW	what drops ender pearls
+KNOW	where do axolotls spawn
+KNOW	what does mending do
+KNOW	what is slime used for
+KNOW	how much health does the warden have
+KNOW	how do i get netherite
+RECIPE	how do i craft a torch
+STATS	how much hp do i have
+FEEL/LOVE	wisp i love you and you mean a lot to me
+FEEL/LOVE	you mean the world to me
+FEEL/SAD	i had a really bad day
+FEEL/GRIEF	my dog died
+FEEL/MISSED	i missed you
+FEEL/HAPPY	im so happy
+FEEL/ANGRY	i hate this game
+INSULT	i dont love you
+THANKS	thanks
+TELL/NAME	my name is nick
+TELL/FAV	my favourite food is pizza
+TELL/LIKE	i love building castles
+TELL/PET	i have a dog named rex
+TELL/GOAL	i want to beat the ender dragon
+RECALL	whats my name
+RECALL	what do you know about me
+RECALL	whats my favourite food
+FORGET	forget what i told you

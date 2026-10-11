@@ -75,7 +75,10 @@ public final class WispReactions {
 
     @SubscribeEvent
     public static void tamed(AnimalTameEvent e) {
-        if (e.getTamer() instanceof ServerPlayer p) Wisps.remark(p, 0.6, 120, "A friend! I'm not jealous. A little jealous.", "Aww. Can I pet it? ...No hands. Right.");
+        if (!(e.getTamer() instanceof ServerPlayer p)) return;
+        WispFeelings.kindness(p, 2, p.level().getGameTime());                           // a friend made: it likes them for it
+        String line = WispLines.say(p, "kind_tame");
+        Wisps.remark(p, 0.6, 120, line != null ? line : "A friend! I'm not jealous. A little jealous.");
     }
 
     @SubscribeEvent

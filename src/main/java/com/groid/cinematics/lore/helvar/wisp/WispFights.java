@@ -89,6 +89,7 @@ public final class WispFights {
         long now = p.serverLevel().getGameTime();
         String name = WispMind.nameOf(dead.getType());
         LAST.put(p.getUUID(), new Down(name, now));
+        WispRecall.event(p, "boss", name);
         if (f == null || now - f.last > END) {
             Wisps.remark(p, 0.9, 20, name + " is down. I blinked and missed it.", name + ", gone. Well done.");
             return true;

@@ -116,7 +116,7 @@ final class WispKnow {
             if (!hit) continue;
             String line = g.line(temper(p, now), level.random, g.n);
             if (line == null) continue;
-            if (Wisps.remarkAs(WispBrain.QUIPS, p, 0.3, 90, line.replace("{me}", p.getGameProfile().getName()))) {
+            if (Wisps.remarkAs(WispBrain.QUIPS, p, 0.3, 90, line.replace("{me}", WispRecall.call(p)))) {
                 d.putLong(SEEN_ITEM + g.id, now + 20L * 60 * 90);                       // an hour and a half of game time before it says it again
                 return true;
             }
@@ -149,7 +149,7 @@ final class WispKnow {
         }
         if (found == null) return;
         String line = found.line(temper(p, now), level.random, found.n);
-        if (line != null && Wisps.remarkAs(WispBrain.QUIPS, p, 0.4, 45, line.replace("{me}", p.getGameProfile().getName())))
+        if (line != null && Wisps.remarkAs(WispBrain.QUIPS, p, 0.4, 45, line.replace("{me}", WispRecall.call(p))))
             d.putLong(SEEN_MOB + found.id, now + 20L * 60 * 12);
     }
 

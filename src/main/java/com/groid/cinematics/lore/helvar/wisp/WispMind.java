@@ -73,6 +73,7 @@ public final class WispMind {
         Intent guess;
         String guessText = "";                       // what they said that it asked "did you mean...?" about: a yes acts on those words
         String guessLike = "";                       // the known phrase the brain found it most like, to ask with
+        String said = "";                            // the words as they came, this message (the brain's guesses are kept by them)
         boolean brainAsks;                           // the brain has a reading of this message to ask about: only a close Q&A match answers it instead
         Pending pend;
         final WispContext.Frame frame = new WispContext.Frame();
@@ -171,6 +172,7 @@ public final class WispMind {
         long now = level.getGameTime();
         if (now - m.at < 5) return;
         String said = text;                                             // as they put it: how they spoke (shouting, rudeness, an apology) is read from this
+        m.said = text;
         WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now);      // "no wait, blue" after "turn red" is "turn blue"
         Parse parse = heard.parse();
         List<String> toks = WispTalk.tokens(text);
@@ -184,7 +186,9 @@ public final class WispMind {
 
         // how they spoke to it: rude words sink its regard, a kind word lifts it a little; a cold Wisp ignores a share of requests
         int sev = WispFeelings.severity(said, named);
-        if (sev == 0 && parse.intent() == Intent.INSULT) sev = 1;
+        boolean selfFeeling = parse.intent() == Intent.FEEL && !parse.slot().isEmpty() && !WispAffect.Kind.valueOf(parse.slot()).toIt;
+        if (selfFeeling) sev = 0;                                                     // "I had a really bad day" is not rude: it is sad
+        if (sev == 0 && (parse.intent() == Intent.INSULT || parse.intent() == Intent.FEEL && parse.slot().equals("COLD"))) sev = 1;
         boolean asked = now <= m.demandUntil;
         String demand = asked ? m.demand : "";
         if (sev == 0 && demand.equals("sorry") && APOLOGY.matcher(said.toLowerCase(java.util.Locale.ROOT)).find()
@@ -256,6 +260,8 @@ public final class WispMind {
         Intent sin = parse.intent();
         if ((sin == Intent.UNKNOWN || sin == Intent.CHAT || sin == Intent.STATS || sin == Intent.WHATISTHAT || sin == Intent.HOWRU || sin == Intent.WHO || sin == Intent.ACK || sin == Intent.HELP || sin == Intent.LORE || sin == Intent.STATUS
                 || sin == Intent.MORE || sin == Intent.TALLY || sin == Intent.HEAT || sin == Intent.MOBCHECK || sin == Intent.THREATS || sin == Intent.GIFT || sin == Intent.FETCH) && !toks.isEmpty() && WispStats.asks(toks)) parse = new Parse(Intent.STAT, "", 2.8, null);
+        if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && parse.score() < 3.2
+                && WispGive.asks(p, toks)) parse = new Parse(Intent.GIVE_TO, "", 3.2, null);         // "give Nate my sword": a delivery, not a fetch
         Intent pin = parse.intent();
         if ((pin == Intent.UNKNOWN || pin == Intent.CHAT || pin == Intent.WHEREAMI || pin == Intent.HOWRU || pin == Intent.WHO || pin == Intent.WHATISTHAT || pin == Intent.STATUS) && !toks.isEmpty() && WispPlayers.named(p, toks) != null) {
             boolean ask = false;                                              // "where is nate", "what is nate doing", "is nate close": a question about them, not a mention
@@ -278,7 +284,15 @@ public final class WispMind {
             Intent pi = parse.intent();
             WispSense.Guess doubt = pi == Intent.UNKNOWN ? null : WispSense.doubt(said, parse);
             WispSense.Verdict v = pi == Intent.UNKNOWN || doubt != null && parse.score() < WispSense.BARELY ? WispSense.unknown(said) : null;
-            if (v != null && v.act()) parse = new Parse(v.guess().intent(), WispTalk.slotFor(v.guess().intent(), text), 2.5, null);
+            if (v != null && v.act()) {
+                Intent gi = v.guess().intent();
+                String slot = WispTalk.slotFor(gi, text);
+                if (gi == Intent.FEEL) {                                            // a feeling worded like none it knows: the one it is nearest
+                    WispAffect.Affect a = v.guess().like() == null ? null : WispAffect.read(v.guess().like());
+                    slot = a == null ? "LOVE" : a.kind().name();
+                }
+                parse = new Parse(gi, slot, 2.5, null);
+            }
             else if (v != null || doubt != null) {
                 WispSense.Guess g = v != null ? v.guess() : doubt;
                 m.guessLike = g.model() && g.like() != null && g.intent() != Intent.COLOR ? g.like() : "";
@@ -287,6 +301,15 @@ public final class WispMind {
             }
         }
         if (parse.intent() == Intent.MORE && m.lastParse != null && repeatable(m.last) && now - m.lastAt < 20 * 120 && !text.toLowerCase().contains("more info")) parse = m.lastParse;   // "again", "one more time"
+        // how it feels about them decides whether it does it at all (WispMoods): a cool Wisp grumbles off some favours, a hurt one most, a fed-up one all, and a sulking one says "..."
+        String no = WispMoods.refuse(p, parse.intent(), now);
+        if (no != null) {
+            Wisp w0 = Wisps.attend(p);
+            if (w0 != null && !no.isEmpty()) w0.reply(L(no));
+            m.last = parse.intent();
+            m.lastAt = now;
+            return;
+        }
         Intent in = parse.intent();
 
         if (in == Intent.GO_AWAY || in == Intent.SILENCE || in == Intent.NEVER || in == Intent.GOODBYE) {                 // they want it gone: it goes, and is not raised just to say so
@@ -341,6 +364,7 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({})", said, in, parse.slot(), heard.how());
         List<String> out = null;
         String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
         if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
@@ -406,7 +430,11 @@ public final class WispMind {
         if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
+        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] says {}", out);
     }
+
+    /** Dev runs (autoshot) log what each message was read as and what it said back, so a test can be read without screenshots. */
+    private static final boolean TRACE = System.getProperty("groidcine.autoshot") != null || Boolean.getBoolean("groidcine.wisptrace");
 
     /** Things that can be asked for again ("again", "one more"). */
     private static boolean repeatable(Intent i) {
@@ -432,8 +460,11 @@ public final class WispMind {
         return any(r, forms);
     }
 
-    private static List<String> L(String... s) {
-        return new ArrayList<>(List.of(s));
+    /** Lines to say (a missing one, null, is left out). */
+    static List<String> L(String... s) {
+        List<String> out = new ArrayList<>();
+        for (String x : s) if (x != null) out.add(x);
+        return out;
     }
 
     private static List<String> answer(ServerLevel level, ServerPlayer p, Wisp w, Parse parse, Memory m, String text) {
@@ -452,6 +483,13 @@ public final class WispMind {
             default -> 0;
         };
         Intent qin = parse.intent();
+        if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.HOWRU || qin == Intent.WHO) {         // the brain found it nearest a written question: that question's answer
+            String pool = WispSense.pool(m.said);
+            if (pool != null) {
+                String line = WispQA.line(pool, temper);
+                if (line != null) return L(fill(line, level, p));
+            }
+        }
         if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.WHO || qin == Intent.HOWRU || qin == Intent.ACK || qin == Intent.LORE || qin == Intent.STATUS) {                    // (HELP is not here: "wisp help" must reach the real list, not a Q&A line that merely mentions it)
             String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN && !m.brainAsks ? 0.6 : 0.8);
             if (qa != null) return L(fill(qa, level, p));
@@ -461,6 +499,28 @@ public final class WispMind {
             if (offer != null) return offer;
         }
         switch (parse.intent()) {
+            case SORT:
+                return parse.slot().equals("chest") ? WispSort.chest(level, p, w) : WispSort.inventory(level, p, w);
+            case GIVE_TO:
+                return WispGive.give(level, p, w, text);
+            case KNOW: {
+                List<String> known = WispKnowledge.answer(level, p, text);
+                if (known != null) return known;
+                Parse plain = WispTalk.cuesOnly(text);                               // not a thing the game knows of: what the words say without the question
+                if (plain.intent() != Intent.UNKNOWN && plain.intent() != Intent.KNOW) return answer(level, p, w, plain, m, text);
+                return L(WispLines.say(p, "know_unknown"));
+            }
+            case FEEL:
+                return feel(level, p, w, parse.slot(), m);
+            case TELL: {
+                String line = WispRecall.learn(p, WispMemory.read(text));
+                WispFeelings.kindness(p, 0.5, now);                                    // being told things is a kind of trust
+                return L(line != null ? line : "I'll remember that.");
+            }
+            case RECALL:
+                return WispRecall.recall(p, text);
+            case FORGET:
+                return WispRecall.forget(p, text);
             case FIND:
                 return WispFind.where(level, p, w, WispTalk.tokens(text));
             case CHESTLOOK:
@@ -704,6 +764,44 @@ public final class WispMind {
             default -> new String[]{"Back to cyan. Classic. It suits me.", "Cyan again. It always felt right.", "Done. Cyan. Like a good soul."};
         };
         return L(any(r, lines));
+    }
+
+    private static final long LOVE_NOTED = 20L * 60 * 20 * 24;
+
+    /** A feeling said to it: answered for how it feels about them, and it changes how it feels. */
+    private static List<String> feel(ServerLevel level, ServerPlayer p, Wisp w, String kind, Memory m) {
+        WispAffect.Kind k;
+        try {
+            k = WispAffect.Kind.valueOf(kind);
+        } catch (IllegalArgumentException e) {
+            k = WispAffect.Kind.LOVE;
+        }
+        long now = level.getGameTime();
+        switch (k) {
+            case LOVE -> {
+                WispFeelings.kindness(p, 3, now);
+                if (now - p.getPersistentData().getLong("GroidWispLoveNoted") > LOVE_NOTED) {          // a day's worth of game time: it remembers the first one, not every one
+                    p.getPersistentData().putLong("GroidWispLoveNoted", now);
+                    WispRecall.event(p, "love", "you told me I mean a lot to you");
+                }
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 4, 0.3, 0.3, 0.3, 0.02);
+            }
+            case PRAISE, THANKS -> WispFeelings.kindness(p, 2, now);
+            case MISSED -> {
+                WispFeelings.kindness(p, 1.5, now);
+                w.stay(20 * 60 * 3);
+            }
+            case SAD, GRIEF, LONELY, SCARED -> {
+                w.stay(20 * 60 * 5);                                                        // it stays close a while
+                WispFeelings.company(p, now);
+                if (k == WispAffect.Kind.GRIEF) WispRecall.event(p, "grief", "you lost someone");
+            }
+            case HAPPY, PROUD -> level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, w.getX(), w.getY() + 0.4, w.getZ(), 8, 0.3, 0.3, 0.3, 0.03);
+            default -> {
+            }
+        }
+        String line = WispLines.say(p, "feel_" + k.name().toLowerCase(java.util.Locale.ROOT));
+        return L(line != null ? line : any(w.getRandom(), THX));
     }
 
     private static String span(long sec) {
@@ -978,7 +1076,7 @@ public final class WispMind {
     private static String fill(String line, ServerLevel level, ServerPlayer p) {
         if (line.indexOf('{') < 0) return line;
         String near = WispPlayers.nearest(level, p);
-        return line.replace("{me}", p.getGameProfile().getName()).replace("{near}", near != null ? near : "your friend").replace("{dim}", WispKnow.dimName(level));
+        return line.replace("{me}", WispRecall.call(p)).replace("{near}", near != null ? near : "your friend").replace("{dim}", WispKnow.dimName(level));
     }
 
     /** Anything that wants them dead: Enemy mobs, monsters by category (modded bosses and swarms often are not {@code Enemy}), and anything already after them. */

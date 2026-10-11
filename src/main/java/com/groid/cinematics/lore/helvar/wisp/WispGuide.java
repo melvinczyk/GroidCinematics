@@ -13,11 +13,25 @@ final class WispGuide {
 
     private static final String[] TOUR = {
             "Hi! I'm your Wisp. Talk to me out loud or in chat, and start with 'wisp'.",
-            "I fetch things, heal you, find places and your chests, warn you about danger, and set timers.",
-            "Say 'wisp, help' and one of: fetching, favours, places, chests, bosses, timers, habits, tricks. I'll explain that bit.",
+            "I fetch things, sort and deliver them, heal you, find places and your chests, know the game, and remember you.",
+            "Say 'wisp, help' and one of: fetching, favours, places, chests, sorting, giving, knowing, remembering, feelings, bosses, timers, habits, tricks.",
             "Or just ask me anything. If I don't know, I'll say so."};
 
     private static final Section[] ALL = {
+            new Section("Sorting", new String[]{"sort", "sorting", "organise", "organize", "tidy", "inventory"},
+                    "'Sort my inventory' tidies your backpack (your hotbar stays as it is). 'Sort this chest' tidies the one you look at, if it's yours."),
+            new Section("Giving to friends", new String[]{"give", "giving", "send", "deliver", "friend", "trade", "transfer"},
+                    "'Give Nate my diamond sword', 'send 5 iron to Sam': I fly it over and tell them who it's from.",
+                    "They have to be in this dimension. If I can't hand it over, it comes back to you."),
+            new Section("What I know", new String[]{"know", "knowing", "knowledge", "drop", "drops", "spawn", "spawns", "enchant", "enchantment", "used", "uses", "health", "mob"},
+                    "Ask about the game: 'what does a blaze drop', 'what drops ender pearls', 'where do axolotls spawn'.",
+                    "Or 'what does mending do', 'what is slime used for', 'how much health does the warden have', 'how do I get netherite'."),
+            new Section("Remembering you", new String[]{"remember", "remembering", "memory", "name", "favourite", "favorite", "forget", "me"},
+                    "Tell me about you: 'my name is ...', 'my favourite food is ...', 'I love building', 'I have a dog named Rex'.",
+                    "'What do you know about me' and 'what's my name' ask what I remember. 'Forget what I told you' and I will."),
+            new Section("Feelings", new String[]{"feel", "feelings", "mood", "love", "sad", "friend", "gift", "angry", "upset"},
+                    "I notice how you talk to me, and how you treat things. Kindness and gifts (hold out a flower) make me glow.",
+                    "Cruelty, rudeness and hurting the harmless make me sulk, refuse, go silent. Push me far enough and I stop hiding you from him."),
             new Section("Talking to me", new String[]{"talk", "start", "basic", "how", "use", "name"},
                     "Start with my name: 'wisp, ...'. Plain sentences work.",
                     "'Wisp, more' makes me say more. While we're chatting you can drop the name."),
