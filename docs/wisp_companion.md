@@ -1,4 +1,4 @@
-# The Wisp as a companion (0.46.0)
+# The Wisp as a companion (0.47.0)
 
 No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.txt` (feelings, memory, moods) and `wisp_lines_world.txt` (errands, proactive remarks, banter), loaded by `WispLines`. Each `=section` has `n:` / `s:` / `k:` lines (neutral / cold / warm), plus the Q&A pools in `qa/` (`wisp_qa_talk.txt` is small talk). How messages are understood is in `wisp_understanding.md`.
 
@@ -24,8 +24,20 @@ No LLM. Everything the Wisp says is written: `assets/groidcinematics/wisp_lines.
 - "Forget what I told you" (or "forget my name") forgets what they told it, but keeps the events.
 - Brought up unprompted at most once an hour (`mem_*` lines). When the player comes back after hours or days, it welcomes them back (`back_*`).
 
-## Thanks
-After work it was asked for (fetch, put away, deliver, find, a favour...) it expects a thanks within 150 s of finishing. None: regard -1.5, and now and then "You're welcome, by the way." A thanks after help it gave unasked (a heal, a cure, a caught fall) counts double and gets its own reply.
+## The heart (`WispHeart`, `wisp_lines_heart.txt`)
+How it feels moves slowly: every effect here is a point or two at most, so warmth and coldness build over an evening.
+
+Regard falls in seven bands: very fond (50+), fond (15+), a little fond (5+), neutral, a little cold (below -15), cold (below -35), done (below -60).
+
+**Thanks.** After work they asked for (fetch, put away, deliver, find, places, timers, recipes), it would like a thanks, but not every time. Unthanked jobs in a row before it minds: neutral 3; a little fond, fond, very fond, a little cold 2; cold and done 1. Done with them, it also wants a sorry for the missing ones (a thanks gets "Where's the sorry?"). When it minds, regard slips 1 (1.2 cold, 1.5 done) and it says so in its own words for that band (`nothanks_*`). A job counts as unthanked 120 s after it is finished, or as soon as another is asked for. Every thanks gets a reply for its band (`thanks_*`, 15 each); a thanks for help it gave unasked (a heal, a cure, a caught fall) counts most (`thanks_auto`).
+
+**Treats.** Each asked-for job adds to what it is owed. From 10 it hints now and then (`treat_hint_soft`: "Cookies are nice"); from 18 it grumbles (`treat_hint_hard`: "I feel like I deserve a cookie", "Helvar would have given me a cookie") and each further job costs half a point. A treat clears it. One given before it hinted is a surprise: more regard and its own reply (`treat_unprompted`).
+
+**Repeats.** The same kind of words again and again count for less: the first fully, then a half, a third... ("I love you" x5 gives about +7, not +15; insults likewise). Ten quiet minutes and they count fully again. After a few it says so ("Mhm. You're very sweet. Also very repetitive", "Same words, less sting").
+
+**Gossip.** When two wisps meet, each tells the other how its player treats it, and each takes a fifth of that in: what a wisp thinks of other players (`GroidWispRapport` on the player) is what their wisps have said. It shows when they come near ("{name}'s wisp says they never say thanks. Just saying.") and when asked "what do you think of {name}" (`op_rapport_*`).
+
+**Its face.** Fond or very fond: happy ^ ^ eyes, and it bursts in with a big bounce, hearts, sparkles and a little fanfare. Cold or done: narrowed, lidded eyes and a small mouth, and it swells in slowly, with a low chime and a droop. Otherwise its usual face (`tools/gen_wisp_faces.py` draws the `_happy` / `_sad` textures from every colour).
 
 ## Feelings (`WispAffect`)
 - Emotional sentences are read as feelings, not commands: love, praise, thanks, missed, cold toward the Wisp; sad, grief, happy, proud, scared, tired, bored, angry, lonely about the player.
@@ -120,6 +132,8 @@ End things (the Obliterator, the Pursuer, the Ender Guardian, the Void Worm) are
 Emotes (`Wisp.emote`: spin, twirl, flip, nod, shake, hop, bounce, wiggle, look about, droop) are synced and drawn by the renderer. Left idle and quiet, it fidgets every 35-95 s (droops sleepily at night). Replies gesture: a hop for hello, a nod for yes, a shake for no, a wiggle for thanks, a twirl for a laugh. Tricks: flip, spin, dance, sing, wave, bow, fireworks, jig, waltz, disco, breakdance, figure eight, hop, zoom, juggle, high five ("dance" picks one of the dances). The idle is the Nether Expansion's at half pace and gentler tilt.
 
 ## Warnings
+Anything it takes from them (a fetch, a put-away, a gift, junk) is held up big over its head so everyone can see what it is. It faces them while it does a trick.
+
 Urgent warnings (creeper, drowning, the Warden, a ghast, his riders, hosts and a host mustering: everyone within earshot of the horn...) put it right in front of the player's face with one short line (the first sentence) in red, then it goes back.
 
 ## Cooldowns
@@ -146,6 +160,7 @@ Whisper: clips shorter than 1 s used to be dropped by whisper.cpp; utterances ar
 ## Testing
 - Text only: `WispTalk --cases tools/wisp_cases.txt` (220), `WispUndo "..."` (nevermind / put back), `WispContext --cases tools/wisp_context_cases.txt`, `WispAffect "..."`, `WispMemory "..."`.
 - `WispContext --splits tools/wisp_split_cases.txt` (several requests in one message), `WispView "..."` (opinion questions), `WispCalc "..."` (sums, stacks, coordinates).
+- In game: `./gradlew runClient -Pautoshot=wispheart` shows the fond and cold faces and entrances, a dance facing you, thanks asked of a neutral Wisp, "I love you" wearing thin, and a treat held up. `/groidlore wispregard <-100..100>` sets how it feels about you.
 - In game: `./gradlew runClient -Pautoshot=wisplisten` replays a chat that went wrong (a swear, help, sort, put it back, junk and nevermind), sorting by theme, the army, a thanks and a treat.
 - In game: `./gradlew runClient -Pautoshot=wispsmart` runs opinions, "it", the moment, sums, two requests in one, a gift, a learned chore offered and accepted, and close-ups of its body.
 - In game: `./gradlew runClient -Pautoshot=wispcompanion` runs memory, feelings, both sorts, knowledge, a delivery, an offence, refusal and an apology. In autoshot runs every message's reading and reply is logged (`[wisp] heard ... / says ...`).

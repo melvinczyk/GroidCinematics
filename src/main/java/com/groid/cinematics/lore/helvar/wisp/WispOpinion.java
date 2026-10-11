@@ -259,7 +259,8 @@ final class WispOpinion {
         ServerPlayer other = WispPlayers.named(p, WispTalk.tokens(a.what()));
         if (other != null) {
             note(p, Kind.PLAYER, other.getGameProfile().getName(), other.getStringUUID());
-            return WispMind.L(WispLines.say(p, "op_player", "name", other.getGameProfile().getName()));
+            String heard = WispHeart.opinion(p, other);                                       // what their wisp has told it
+            return WispMind.L(heard != null ? heard : WispLines.say(p, "op_player", "name", other.getGameProfile().getName()));
         }
         EntityType<?> e = WispKnowledge.entity(a.what());
         if (e != null && e != EntityType.PLAYER) {

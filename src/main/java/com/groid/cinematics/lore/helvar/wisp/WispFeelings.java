@@ -60,11 +60,33 @@ public final class WispFeelings {
         return g >= 50 ? 3 : g >= 25 ? 2 : g >= 8 ? 1 : 0;
     }
 
-    /** They were rude to it: regard sinks and the grudge grows. */
+    /** They were rude to it: regard sinks and the grudge grows. Said over and over, each one counts for less ({@link #damp}). */
     public static void wound(ServerPlayer p, int sev, long now) {
-        double g = grudge(p, now);
-        add(p, sev >= 2 ? -14 : -6, now);
-        setGrudge(p, g + (sev >= 2 ? 10 : 4), now);
+        double g = grudge(p, now), f = damp(p, "rude", now);
+        add(p, (sev >= 2 ? -14 : -6) * f, now);
+        setGrudge(p, g + (sev >= 2 ? 10 : 4) * f, now);
+    }
+
+    private static final String DAMP = "GroidWispDamp_", DAMP_AT = "GroidWispDampAt_";
+    /** How long since the last one before the same words count fully again. */
+    private static final int DAMP_RESET = 20 * 60 * 10;
+
+    /**
+     * Diminishing returns for the same kind of words said again and again ("I love you" x10, "I hate you" x10): the first counts fully, the second half, the
+     * third a third... Ten quiet minutes and they count fully again. Returns the factor for this one, and counts it.
+     */
+    public static double damp(ServerPlayer p, String kind, long now) {
+        CompoundTag d = p.getPersistentData();
+        int n = now - d.getLong(DAMP_AT + kind) > DAMP_RESET ? 0 : d.getInt(DAMP + kind);
+        d.putInt(DAMP + kind, n + 1);
+        d.putLong(DAMP_AT + kind, now);
+        return 1.0 / (1 + n);
+    }
+
+    /** How many times in a row it has heard this kind lately (without counting this asking). */
+    public static int heardLately(ServerPlayer p, String kind, long now) {
+        CompoundTag d = p.getPersistentData();
+        return now - d.getLong(DAMP_AT + kind) > DAMP_RESET ? 0 : d.getInt(DAMP + kind);
     }
 
     private static void set(ServerPlayer p, double r, long now) {

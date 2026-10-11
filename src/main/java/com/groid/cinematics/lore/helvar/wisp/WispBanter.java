@@ -152,6 +152,7 @@ public final class WispBanter {
     }
 
     private static void start(ServerLevel level, ServerPlayer pa, Wisp a, ServerPlayer pb, Wisp b) {
+        if (pa != pb) WispHeart.gossip(level, pa, pb);                                        // each tells the other how its player treats it
         String[] dyn = null;
         if (pa != pb && level.random.nextInt(10) < 6 && sore(level, pb) > sore(level, pa)) {            // the sorer one speaks first
             ServerPlayer tp = pa; pa = pb; pb = tp;

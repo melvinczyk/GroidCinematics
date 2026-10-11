@@ -363,13 +363,16 @@ public final class WispMoods {
             return p.getRandom().nextBoolean() ? "You already gave me something. Keep that one. I'm still glowing about the last." : "Save it. I'm still admiring the other one.";
         p.getPersistentData().putLong(GIFT_AT, now);
         String name = held.getHoverName().getString();
+        net.minecraft.world.item.ItemStack given = held.copy();
         if (take) held.shrink(1);
-        WispFeelings.kindness(p, 3, now);
+        boolean unprompted = WispHeart.treated(p, now);                                       // given before it hinted: that means more
+        WispFeelings.kindness(p, unprompted ? 4 : 2.5, now);
         if (WispFeelings.grudge(p, now) > 0) WispFeelings.apology(p, now);                  // a gift is a kind of sorry
         WispRecall.event(p, "gift", "you gave me " + name.toLowerCase(java.util.Locale.ROOT));
         ((ServerLevel) p.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);
+        w.show(given, 20 * 6);                                                                  // holds it up for all to see
         if (!w.busy()) w.trick("dance");                                                     // a little dance for it
-        String line = WispLines.say(p, "kind_gift", "item", name);
+        String line = unprompted && p.getRandom().nextBoolean() ? WispLines.say(p, "treat_unprompted", "item", name.toLowerCase(java.util.Locale.ROOT)) : WispLines.say(p, "kind_gift", "item", name);
         return line != null ? line : "For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.";
     }
 

@@ -51,6 +51,12 @@ public final class LoreCommand {
             for (String k : new java.util.ArrayList<>(d.getAllKeys())) if (k.startsWith("GroidWisp") && !k.equals("GroidWispColor") && !k.equals("GroidWispSpots")) d.remove(k);
             return 1;
         }));
+        root.then(Commands.literal("wispregard").then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-100, 100)).executes(c -> {     // set how the Wisp feels about you (tests)
+            var p = c.getSource().getPlayerOrException();
+            long now = p.level().getGameTime();
+            com.groid.cinematics.lore.helvar.wisp.WispFeelings.add(p, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value") - com.groid.cinematics.lore.helvar.wisp.WispFeelings.regard(p, now), now);
+            return 1;
+        })));
         root.then(Commands.literal("wispgrave").executes(c -> {
             com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
             return 1;

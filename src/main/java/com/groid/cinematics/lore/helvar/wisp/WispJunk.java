@@ -176,6 +176,7 @@ public final class WispJunk {
         for (int i = 0; i < inv.items.size(); i++) {
             ItemStack s = inv.items.get(i);
             if (s.isEmpty() || s.getItem() != it) continue;
+            if (n == 0 && w != null) w.show(s, 20 * 4);                                    // held up first, so they see what is going
             n += s.getCount();
             ItemEntity e = new ItemEntity(level, p.getX(), p.getY() + 0.3, p.getZ(), s.copy());
             var look = p.getLookAngle();
