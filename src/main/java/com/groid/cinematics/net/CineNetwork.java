@@ -64,6 +64,7 @@ public final class CineNetwork {
         }, b -> new CampSky(b.readDouble(), b.readDouble(), b.readFloat()), CampSky::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(9, EnteredState.class, (m, b) -> b.writeBoolean(m.on()), b -> new EnteredState(b.readBoolean()), EnteredState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, Fetching.class, (m, b) -> b.writeBoolean(m.on()), b -> new Fetching(b.readBoolean()), Fetching::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(12, WispClick.class, (m, b) -> b.writeVarInt(m.entity()), b -> new WispClick(b.readVarInt()), WispClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(11, PaleOmen.class, (m, b) -> b.writeFloat(m.strength()), b -> new PaleOmen(b.readFloat()), PaleOmen::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
@@ -183,6 +184,17 @@ public final class CineNetwork {
     public record PaleOmen(float strength) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.PaleOmenFx.start(strength)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the player clicked a Wisp (found by the client's own ray, since a Wisp is never the crosshair's target). */
+    public record WispClick(int entity) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null && sender.level().getEntity(entity) instanceof com.groid.cinematics.lore.helvar.wisp.Wisp w && w.distanceToSqr(sender) < 8 * 8) w.click(sender);
+            });
             ctx.get().setPacketHandled(true);
         }
     }

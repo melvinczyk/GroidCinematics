@@ -64,7 +64,7 @@ public final class WispMind {
         Intent last = Intent.UNKNOWN;
         String slot = "", lastText = "";
         Parse lastParse;
-        int stage, lost, insults, chats;
+        int stage, lost, insults, chats, guessTries, pendTries;
         long at, lastAt, insultAt, overheardAt, guessUntil, convoUntil, unnamedAt;
         int humanReplies;
         String demand = "";                          // what its last cold line asked of them ("sorry", "polite"), so their next words answer it
@@ -214,7 +214,10 @@ public final class WispMind {
 
         // what the sentence leans on from earlier in the talk
         boolean pending = m.pend != null && now <= m.pend.until();
-        if (!pending) m.pend = null;
+        if (!pending) {
+            m.pend = null;
+            m.pendTries = 0;
+        }
         if (pending && (in0 == Intent.UNKNOWN || in0 == Intent.FETCH || in0 == Intent.YES || in0 == Intent.MORE || in0 == Intent.MOBCHECK || in0 == Intent.LORE || in0 == Intent.ACK || in0 == Intent.HOME) && !toks.isEmpty()) {
             Wisp w = Wisps.attend(p);
             if (w != null) {
@@ -390,7 +393,10 @@ public final class WispMind {
         RandomSource r = w.getRandom();
         long now = level.getGameTime();
         if (parse.intent() != Intent.MORE && parse.intent() != Intent.UNKNOWN) m.stage = 0;
-        if (parse.intent() != Intent.UNKNOWN) m.lost = 0;
+        if (parse.intent() != Intent.UNKNOWN) {
+            m.lost = 0;
+            m.guessTries = 0;
+        }
         if (parse.intent() != Intent.INSULT && now - m.insultAt > 20 * 120) m.insults = 0;
         int temper = switch (WispFeelings.tier(p, now)) {
             case ADORES, FRIENDLY -> 1;
@@ -1216,7 +1222,12 @@ public final class WispMind {
                     }
                     if (x == best) top.add(c);
                 }
+                if (top.size() > 1 && m.pendTries >= 2) {                   // it has asked twice and still cannot tell (a mishearing, most likely): it stops asking
+                    m.pendTries = 0;
+                    return L("I keep getting that wrong. Name the exact item, or ask me again from the start.");
+                }
                 if (top.size() > 1) {                                       // several things answer to it: ask
+                    m.pendTries++;
                     top.sort((a, b) -> WispItems.name(a).compareTo(WispItems.name(b)));
                     List<String> names = new ArrayList<>();
                     for (Item c : top.subList(0, Math.min(3, top.size()))) names.add(WispItems.name(c));
@@ -1599,15 +1610,15 @@ public final class WispMind {
         }
         WispUnknownLog.add(text);
         m.lost++;
-        if (parse.guess() != null) {
+        if (parse.guess() != null && m.guessTries < 2) {                       // a guess it asked about twice and did not hear a yes or no to is dropped
+            m.guessTries++;
             m.guess = parse.guess();
             m.guessUntil = level.getGameTime() + 20 * 40;
             return L("Did you mean '" + label(parse.guess()) + "'? Say yes and I'll answer.");
         }
-        if (m.lost >= 2) {
-            m.lost = 0;
-            return L("I'm just a wisp; I know a few things. 'Wisp, help' lists them.");
-        }
+        if (m.lost >= 4) return null;                                         // it has said enough: it waits until it hears something it knows (typing works too)
+        if (m.lost == 3) return L("I can't make that out. I'll wait until I can. 'Wisp, help' lists what I know.");
+        if (m.lost == 2) return L("I'm just a wisp; I know a few things. 'Wisp, help' lists them.");
         return L(any(w.getRandom(), new String[]{"Not sure what you mean. 'Wisp, help' lists what I know.", "Hm? I didn't catch that. Try 'wisp, help'.", "I'm just a light. Say it differently?"}));
     }
 

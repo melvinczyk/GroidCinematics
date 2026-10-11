@@ -1010,11 +1010,20 @@ public final class Wisp extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (!level().isClientSide && player instanceof ServerPlayer sp && !leaving() && tickCount >= rise()) {
-            if (sp.isShiftKeyDown()) Wisps.dismissed(this, sp);
-            else Wisps.clicked(this, sp);
-        }
+        if (player instanceof ServerPlayer sp) click(sp);
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** A player clicked it (sneak-click sends it away). It is not pickable, so the crosshair never lands on it (health-bar mods list what the crosshair is on): the client's own ray finds it and sends {@code WispClick}. */
+    public void click(ServerPlayer sp) {
+        if (level().isClientSide || leaving() || tickCount < rise()) return;
+        if (sp.isShiftKeyDown()) Wisps.dismissed(this, sp);
+        else Wisps.clicked(this, sp);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return false;
     }
 
     @Override

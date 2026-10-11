@@ -633,3 +633,5 @@ version + a `runtimeOnly fg.deobf("local:...")` line**.
 * Builder tablets/waystones/statues in the world; Azazel occult references beyond gems and affix names; dreams, Recipe Cards, the wordless opening.
 * Helvar voice for the host (horn, planting, the Standard falling) and for the camp; the planting/falling titles are text-only.
 * Balance numbers (slash 26, clerk drain 18%, beast x4, host cadence) are untested guesses for a late-mid-game server; tune from play.
+
+* **Wisp mishearing and clicks (0.38.1).** A garbled voice line no longer loops: a "did you mean...?" guess is asked at most twice (`Memory.guessTries`), "which one?" at most twice (`pendTries`, then "name the exact item"), and after the help hint and one "I can't make that out" it stays silent until it hears something it knows (`lost` only resets on a recognised intent). The Wisp is not pickable (ToroHealth, which lists whatever the crosshair is on, never shows it); `client.WispClicks` finds a right-click along the player's look at the wisp's drawn position and sends `WispClick`, handled by `Wisp#click`.
