@@ -53,7 +53,8 @@ import java.util.WeakHashMap;
  * {@code riderMaxDebt}), for {@code riderDebtSeconds} unless it is drunk again. It is paid back the moment the knight falls.
  */
 public final class SoulRiders {
-    public static final String RIDER = "groidcinematics:soul_rider", KNIGHT = "groidcinematics:soul_rider_knight";
+    public static final String RIDER = "groidcinematics:soul_rider", KNIGHT = "groidcinematics:soul_rider_knight",
+            PALE_RIDER = "groidcinematics:pale_soul_rider", PALE_KNIGHT = "groidcinematics:pale_soul_rider_knight";
     public static final String TAG = "GroidRider", TARGET = "GroidRiderTarget", HEAT = "GroidRiderHeat", NEXT = "GroidRiderNext", ACTIVE = "GroidRiderActive", HEAT_COOL_AT = "GroidRiderHeatCoolAt";
     public static final String DEBT = "GroidSoulDebt", DEBT_UNTIL = "GroidSoulDebtUntil";
     public static final String LAST_POS = "GroidRiderAt", LAST_DIM = "GroidRiderDim", LOST = "GroidRiderLost", ELSEWHERE = "GroidRiderElsewhere", HEARD = "GroidRiderHeard", HOUNDED = "GroidRiderHounded";
@@ -292,6 +293,7 @@ public final class SoulRiders {
 
     /** {@code follow}: it is crossing after a player into a dimension (any dimension: once it has your scent, it does not matter where you go). */
     private static Mob spawnMob(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen, int maxTries, boolean follow, boolean pale) {
+        if (pale && !id.contains("pale_")) id = id.replace("soul_rider", "pale_soul_rider");                      // the Pale Rider is its own entity
         var key = new ResourceLocation(id);
         if (!follow && level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return null;          // it is only sent in the Overworld and the Nether
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(key)) return null;

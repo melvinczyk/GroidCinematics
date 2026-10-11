@@ -27,11 +27,12 @@ public final class KeptRenderer<T extends KeptMob> extends GeoEntityRenderer<T> 
 
     /** The rider and its knight have a pale skin (and glow) for the Pale Rider: textures/entity/host/&lt;name&gt;_pale(.png|_glowmask.png). */
     private static <T extends KeptMob> DefaultedEntityGeoModel<T> model(String name) {
-        boolean riders = name.equals("soul_rider") || name.equals("soul_rider_knight");
-        return new DefaultedEntityGeoModel<T>(GroidCinematics.id("host/" + name), true) {
+        String base = name.startsWith("pale_") ? name.substring(5) : name;                  // the pale entities share the rider's and the knight's geo and animations
+        boolean riders = base.equals("soul_rider") || base.equals("soul_rider_knight");
+        return new DefaultedEntityGeoModel<T>(GroidCinematics.id("host/" + base), true) {
             @Override
             public ResourceLocation getTextureResource(T a) {
-                return riders && a instanceof RiderBoss b && b.isPale() ? GroidCinematics.id("textures/entity/host/" + name + "_pale.png") : super.getTextureResource(a);
+                return riders && a instanceof RiderBoss b && b.isPale() ? GroidCinematics.id("textures/entity/host/" + base + "_pale.png") : super.getTextureResource(a);
             }
         };
     }
