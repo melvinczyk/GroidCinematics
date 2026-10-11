@@ -88,6 +88,7 @@ public final class WispMind {
         long owedAt;                                 // it did what they asked at this time and a "thanks" would be nice (0: nothing owed)
         long autoAt = -100000;                       // it last helped them unasked (healed, cured, caught a fall)
         long servedAt = -100000;                     // it last finished (or started) a job they asked for
+        double owedWeight = 1;                       // how much thanks that job is owed (WispHeart.weight)
     }
 
     /** It helped them without being asked: a thanks soon after counts for more. */
@@ -97,6 +98,8 @@ public final class WispMind {
 
     /** Requests that are work done for them: after one, it rather expects a thanks. */
     private static final Set<Intent> WORK = EnumSet.of(Intent.FETCH, Intent.STASH, Intent.SORT, Intent.PUTBACK, Intent.GIVE_TO, Intent.GIFT, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME,
+            Intent.ALERT, Intent.TRICK, Intent.COLOR, Intent.PHOTO, Intent.PING, Intent.KNOW, Intent.MOBCHECK, Intent.THREATS, Intent.AROUND, Intent.TIME, Intent.WEATHER, Intent.WHEREAMI, Intent.STATS,
+            Intent.STAT, Intent.PLAYERS, Intent.PROGRESS, Intent.ADVICE,
             Intent.WAYPOINT_GO, Intent.LOCATE, Intent.TIMER, Intent.RECIPE);
     /** How long it waits for a thanks before it notices there was none. */
     private static final int THANKS_WAIT = 20 * 120;
@@ -217,7 +220,7 @@ public final class WispMind {
     private static String missedThanks(ServerPlayer p, Memory m, long now) {
         m.owedAt = 0;
         boolean[] sorry = {false};
-        String line = WispHeart.unthanked(p, now, sorry);
+        String line = WispHeart.unthanked(p, now, m.owedWeight, sorry);
         if (sorry[0]) {
             m.demand = "sorry";
             m.demandUntil = now + 20 * 300;
@@ -533,8 +536,9 @@ public final class WispMind {
         if (WORK.contains(in) && in != Intent.UNKNOWN && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) {     // asked and done: a thanks is due, and a treat some day
             String nudge = m.owedAt > 0 ? missedThanks(p, m, now) : null;               // asked again before thanking for the last: that one went unthanked
             m.owedAt = now;
+            m.owedWeight = WispHeart.weight(in);                                         // a question is owed far less thanks than "heal me"
             m.servedAt = now;
-            String hint = nudge != null ? nudge : WispHeart.worked(p, now);
+            String hint = nudge != null ? nudge : WispHeart.worked(p, now, m.owedWeight);
             if (hint != null && out != null) {
                 out = new ArrayList<>(out);
                 out.add(hint);
@@ -883,7 +887,7 @@ public final class WispMind {
                     w.dismiss(off);
                     return null;
                 }
-                String in = WispFeelings.heardLately(p, "rude", now) >= 4 ? any(r, RUDE_AGAIN) : WispFeelings.insulted(p, sev, r, now);
+                String in = WispFeelings.heardLately(p, "rude", now) > WispFeelings.RUDE_WINDOW ? any(r, RUDE_AGAIN) : WispFeelings.insulted(p, sev, r, now);
                 m.demand = WispFeelings.demands(in);
                 m.demandUntil = now + 20 * 150;
                 return L(in);
@@ -1089,7 +1093,7 @@ public final class WispMind {
         long now = level.getGameTime();
         boolean fond = k == WispAffect.Kind.LOVE || k == WispAffect.Kind.PRAISE || k == WispAffect.Kind.THANKS || k == WispAffect.Kind.MISSED;
         double f = fond ? WispFeelings.damp(p, "fond", now) : 1;                       // said again and again, it means less each time
-        if (fond && f < 0.3) return L(any(w.getRandom(), SAID_AGAIN));
+        if (fond && f <= 0) return L(any(w.getRandom(), SAID_AGAIN));                   // past its window: sweet, but it counts for nothing now
         switch (k) {
             case LOVE -> {
                 WispFeelings.kindness(p, 3 * f, now);

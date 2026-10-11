@@ -22,7 +22,7 @@ import java.util.UUID;
 final class WispHeart {
     private WispHeart() {}
 
-    private static final String RUN = "GroidWispThanksRun", TASKS = "GroidWispTreatOwed", HINT_AT = "GroidWispTreatHintAt", RAPPORT = "GroidWispRapport";
+    private static final String RUN = "GroidWispThanksRunW", TASKS = "GroidWispTreatOwedW", HINT_AT = "GroidWispTreatHintAt", RAPPORT = "GroidWispRapport";
 
     /** How it feels about them, in seven steps (the tiers split once more around neutral). */
     enum Band {
@@ -51,7 +51,7 @@ final class WispHeart {
 
     /** They thanked it for work they asked for. Its reply, in its own words for how it feels. */
     static String thanked(ServerPlayer p, long now, boolean wantsSorry) {
-        p.getPersistentData().putInt(RUN, 0);
+        p.getPersistentData().putDouble(RUN, 0);
         Band b = band(p, now);
         if (wantsSorry && b == Band.VNEG) return WispLines.say(p, "thanks_wants_sorry");
         return WispLines.say(p, "thanks_" + b.key());
@@ -59,7 +59,7 @@ final class WispHeart {
 
     /** They thanked it for something it did on its own. */
     static String thankedAuto(ServerPlayer p) {
-        p.getPersistentData().putInt(RUN, 0);
+        p.getPersistentData().putDouble(RUN, 0);
         return WispLines.say(p, "thanks_auto");
     }
 
@@ -67,15 +67,15 @@ final class WispHeart {
      * An asked-for job ended with no thanks. Counted; once the run reaches {@link #need} it minds: regard slips (a point, more when it is already cold)
      * and it says something. Null when it lets it go. {@code sorry} is set when it now wants an apology too.
      */
-    static String unthanked(ServerPlayer p, long now, boolean[] sorry) {
+    static String unthanked(ServerPlayer p, long now, double weight, boolean[] sorry) {
         CompoundTag d = p.getPersistentData();
         Band b = band(p, now);
-        int run = d.getInt(RUN) + 1;
-        if (run < need(b)) {
-            d.putInt(RUN, run);
+        double run = d.getDouble(RUN) + weight;
+        if (run < need(b) - 1e-6) {
+            d.putDouble(RUN, run);
             return null;
         }
-        d.putInt(RUN, 0);
+        d.putDouble(RUN, 0);
         WispFeelings.add(p, b == Band.VNEG ? -1.5 : b == Band.NEG ? -1.2 : -1, now);
         sorry[0] = b == Band.VNEG;
         return WispLines.say(p, "nothanks_" + b.key());
@@ -86,11 +86,21 @@ final class WispHeart {
     /** Jobs before it hints at a treat, and before it grumbles and starts to mind. */
     static final int HINT = 10, GRUMBLE = 18;
 
-    /** An asked-for job was done: what it is owed grows. A hint or a grumble to add to its answer, now and then, or null. */
-    static String worked(ServerPlayer p, long now) {
+    /** How much a request weighs, for thanks and treats: a real job (fetch, put away, heal me, deliver) 1; looking something up for them 0.5; a plain question 0.25. */
+    static double weight(com.groid.cinematics.lore.helvar.wisp.WispTalk.Intent in) {
+        return switch (in) {
+            case FETCH, STASH, SORT, PUTBACK, GIVE_TO, GIFT, ALERT, WAYPOINT_GO, TIMER, PHOTO, COLOR, TRICK -> 1.0;
+            case FIND, CHESTLOOK, LOCATE, RECIPE, HOME, GRAVE, KNOW, PING -> 0.5;
+            default -> 0.25;                                                      // "is there a creeper", "what time is it": an answer, not a favour
+        };
+    }
+
+    /** An asked-for job was done: what it is owed grows by its weight. A hint or a grumble to add to its answer, now and then, or null. */
+    static String worked(ServerPlayer p, long now, double weight) {
         CompoundTag d = p.getPersistentData();
-        int n = d.getInt(TASKS) + 1;
-        d.putInt(TASKS, n);
+        double owed = d.getDouble(TASKS) + weight;
+        d.putDouble(TASKS, owed);
+        int n = (int) owed;
         if (n < HINT) return null;
         if (n >= GRUMBLE) WispFeelings.add(p, -0.5, now);                     // past due: each job without a treat wears on it a little
         boolean hinted = now - d.getLong(HINT_AT) < 20L * 60 * 4;
@@ -102,8 +112,8 @@ final class WispHeart {
     /** A treat was accepted. True if it came before any hint (it means more then); the debt is cleared either way. */
     static boolean treated(ServerPlayer p, long now) {
         CompoundTag d = p.getPersistentData();
-        boolean unprompted = d.getInt(TASKS) < HINT || now - d.getLong(HINT_AT) > 20L * 60 * 30;
-        d.putInt(TASKS, 0);
+        boolean unprompted = d.getDouble(TASKS) < HINT || now - d.getLong(HINT_AT) > 20L * 60 * 30;
+        d.putDouble(TASKS, 0);
         d.remove(HINT_AT);
         return unprompted;
     }

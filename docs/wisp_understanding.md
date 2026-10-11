@@ -46,6 +46,22 @@ Measured at 0.47.0 (bge-small kept: bge-base was 89 vs 88 alone at 3x the size, 
 | 0.46.0 | heldout2 | 106 | 7 | 6 | 3 |
 | 0.47.0 | heldout2 | 113 | 5 | 4 | 0 |
 
+Measured at 0.48.0, model alone (no phrasebook), summed over heldout + heldout2 + `tools/wisp_heldout3.txt` (126 wordings written before any tuning and never copied into the phrasebook), with the 8-nearest vote weighted by likeness^20 now used (`WispSense.K`, `POW`):
+
+| Model (quantized ONNX) | Size | Alone, all three (old vote k5) | Alone, all three (k8, ^20) | heldout3 alone |
+|---|---|---|---|---|
+| bge-small-en-v1.5 (kept) | 34 MB | 271 | 282 | 93 |
+| e5-small-v2 ("query: ", mean) | 33 MB | 266 | 274 | 89 |
+| all-MiniLM-L12-v2 (mean) | 33 MB | 264 | 268 | 92 |
+| all-MiniLM-L6-v2 | 22 MB | 257 | | |
+| mxbai-embed-xsmall-v1 | 24 MB | 255 | | |
+| arctic-embed-xs | 22 MB | 251 | | |
+| paraphrase-MiniLM-L6-v2 | 23 MB | 247 | | |
+| arctic-embed-s | 33 MB | 241 | | |
+| bge-base-en-v1.5 | 110 MB | 285 | | 95 |
+
+bge-base is a little better but three times the size and slower to embed the phrasebook on a server; larger models (e5-base, arctic-m, nomic, gte-base) were not pursued. A softmax classifier trained over the phrase points did worse than the vote (82 vs 88 on heldout). A model can be swapped by replacing `model.onnx` / `vocab.txt` and adding `brain.properties` (`pooling=cls|mean`, `prefix=...`); the thresholds `ACT` / `ASK` are tuned for bge-small.
+
 A feeling read only weakly as a request ("I had a rough day" as the time) now gives way to the feeling.
 
 Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).

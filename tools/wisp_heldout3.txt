@@ -1,0 +1,128 @@
+# Held-out set 3 (0.48.0): written before any model or phrase was tuned against it, and never copied into the phrasebook. Keep it that way.
+# Mixed: typos, slang, long rambles, indirect asks. INTENT<TAB>sentence. Used with: WispSense <brain dir> tools/wisp_heldout3.txt
+SORT	can you sort out the mess in my bag
+SORT	my inventorys cluttered help me organize
+SORT	tidy my backpack up a bit
+SORT	organise my items
+STASH	go put all my blocks in storage
+STASH	throw my extra stuff into the chests
+STASH	i have too much stuff can you store some
+STASH	stow everything i dont need
+STASH	empty out my inventory into my chests please
+FETCH	could you go grab a stack of oak logs for me
+FETCH	i want 5 ender pearls
+FETCH	get me something to eat
+FETCH	bring over my bow
+FETCH	go fetch some coal from the chest
+FETCH	need some iron ingots real quick
+FETCH	can i get my shield back
+FETCH	give me a couple torches
+HELP	how does this work
+HELP	what are you able to help me with
+HELP	whats the list of things i can say to you
+HELP	explain what you do
+HELP	i dont know how to use you
+HELLO	hey there
+HELLO	good evening wisp
+HELLO	howdy
+HELLO	yo yo yo
+HELLO	oi wisp
+THANKS	thanks a lot buddy
+THANKS	you're a legend
+THANKS	ty ty
+THANKS	that was helpful thanks
+THANKS	much love for that
+THREATS	are there monsters around me
+THREATS	is there anything dangerous close by
+THREATS	should i be worried right now
+THREATS	is the coast clear
+THREATS	am i about to die
+HOME	which direction is my house
+HOME	guide me back to my bed
+HOME	im lost take me home
+HOME	where do i live again
+GRAVE	where did i die last time
+GRAVE	i died where is my loot
+GRAVE	help me find my items from my death
+TIME	what time of day is it
+TIME	when does it get dark
+TIME	is it daytime
+WEATHER	will it storm soon
+WEATHER	is it raining
+STOP	stop what youre doing
+STOP	hold up stop
+STOP	nevermind stop it
+STOP	halt
+COME	come over here
+COME	follow me
+COME	where are you come here
+STAY	wait right here
+STAY	dont go anywhere
+STAY	hang around for a while
+GO_AWAY	leave
+GO_AWAY	get lost wisp
+GO_AWAY	i want to be alone go away
+SILENCE	stop talking
+SILENCE	quiet down
+SILENCE	can you talk less
+TRICK	do a cool trick
+TRICK	spin around
+TRICK	show off a little
+TRICK	do the dance
+JOKE	got any jokes
+JOKE	tell me something funny
+JOKE	do you know any jokes
+PRESENT	here have this
+PRESENT	i brought you a gift
+PRESENT	a present for you
+COLOR	turn purple
+COLOR	be yellow
+COLOR	go back to blue
+STATS	how hurt am i
+STATS	how much hunger do i have left
+STATS	check my health
+WHEREAMI	where am i right now
+WHEREAMI	what are my coordinates
+WHEREAMI	what biome is this
+FIND	which chest is my gold in
+FIND	where did i put my netherite
+FIND	find my redstone
+LOCATE	where is the closest village
+LOCATE	is there a stronghold around
+LOCATE	find a nether fortress for me
+HOWRU	how are you doing today
+HOWRU	whats up with you
+HOWRU	you doing okay
+WHO	who even are you
+WHO	what is your name
+FEEL	im having a bad day
+FEEL	i feel lonely
+FEEL	im really happy today
+FEEL	you mean a lot to me
+FEEL	im exhausted
+INSULT	youre trash
+INSULT	worst wisp ever
+INSULT	you are dumb
+SORRY	sorry about that
+SORRY	i apologize
+SORRY	my bad wisp
+YES	yes please
+YES	go for it
+YES	sure thing
+NO	no
+NO	nah im good
+NO	dont do that
+ADVICE	what should i be doing
+ADVICE	give me something to do
+ADVICE	any tips
+PROGRESS	what boss do i fight next
+PROGRESS	who should i go after next
+TIMER	remind me to check the furnace in 3 minutes
+TIMER	set a 2 minute timer
+RECIPE	how do you make a crafting table
+RECIPE	how do i craft an anvil
+GIFT	heal me
+GIFT	i need healing
+GIFT	cure my poison
+GIFT	give me light
+GIFT	make me fast
