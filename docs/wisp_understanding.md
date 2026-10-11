@@ -1,0 +1,38 @@
+# How the Wisp understands what it is told
+
+No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar/wisp/`:
+
+1. **Phrasebook** (`WispTalk` + `wisp_lexicon.txt`): cue phrases per intent, typo-tolerant, longest phrase wins. This layer decides; the others only help it.
+   - A word that is itself real (in the phrasebook or the Q&A files) is never taken as a typo of another (`realWords`: "doing" is not "dying").
+   - `{color}` in a lexicon line expands to every word in `WispColor.WORDS` (one line instead of 28).
+   - `WispTalk --why "<sentence>"` lists the cues it sets off.
+2. **Context** (`WispContext`, pure text): each player has a `Frame`, the last request that took a value (COLOR, FETCH count, LOCATE place, LORE topic), kept for 90 s.
+   - Self-repair: "X, no wait, Y" / "I mean Y" / "actually Y" becomes Y when Y is a clear request.
+   - Carry-over: a message that names a new value for the frame and is otherwise a correction or almost nothing ("actually green", "what about white", "no, 3", "make that 10", "how about a fortress", "change back") is rewritten as the whole request ("turn green", "bring me 10 iron"). Everything after it sees an ordinary sentence.
+   - A colour plus a word aimed at the Wisp ("look", "be", "glow", "you"...) in a sentence nothing else reads surely is a colour wish.
+   - `WispMind.hear` reads feelings (shouting, rudeness, apologies) from the original words, and acts on the rewritten ones.
+3. **Brain** (`WispSense`, `WispEmbedder`, optional): bge-small-en-v1.5 (quantized ONNX, 34 MB) run by ONNX Runtime.
+   - Installed by `/wisp brain setup` (operator) into `config/groidcinematics_brain/`. Only this machine's runtime library is kept (about 7 MB). The jar is loaded by reflection, as Whisper is.
+   - Every phrasebook phrase is embedded once (about 100 s on Apple silicon, longer on a weak server CPU) and cached as `index-<hash>.bin`. The cache is rebuilt when the lexicon or the model changes.
+   - Asked only when the phrasebook could not read a message, or read it weakly as something that acts. It runs on its own thread before the message reaches the server thread (`WispSense.prepare`).
+   - It never overrides a firm reading, and never acts on its own for drastic intents (stash, go away, pause, fetch, waypoints...). For those it asks "Did you mean '...'?", and a "yes" acts on the original words.
+   - `/wisp brain` shows its state. `wispBrain=false` turns it off.
+4. **No brain installed**: naive Bayes trained from the phrasebook at server start (`WispBayes`). Its confidence is unreliable, so it only ever asks, never acts.
+
+Tests (no game needed):
+- `WispTalk --cases tools/wisp_cases.txt`: single sentences (regression).
+- `WispContext --cases tools/wisp_context_cases.txt`: conversations.
+- `WispSense <brain dir> tools/wisp_heldout.txt tools/wisp_cases.txt`: held-out wordings. It shows the phrasebook alone, the model alone, and the two together; use it to tune `ACT` / `ASK` / `DOUBT_SIM`.
+- In game: `./gradlew runClient -Pautoshot=wispcontext`.
+
+Measured at 0.43.0 (held-out set of 103 wordings, not in the phrasebook):
+
+| Version | Right | Wrong | Asked | Unknown |
+|---|---|---|---|---|
+| 0.42.3 phrasebook | 75 | — | — | — |
+| 0.43.0 phrasebook | 90 | — | — | — |
+| 0.43.0 with brain | 92 | 5 | 5 (4 right) | 1 |
+
+The 169 regression sentences are unchanged: all right, no extra questions.
+
+Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).

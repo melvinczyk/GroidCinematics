@@ -145,6 +145,48 @@ final class LoreShots {
         });
     }
 
+    /**
+     * Autoshot {@code wispcontext}: corrections read against what came before ("I like you purple" / "no wait I mean blue", "actually green", "change back",
+     * "make that 2"), a colour said in words the phrasebook lacks, and a sentence only the brain can place (wispcontext_*.png; its colour is printed to chat).
+     */
+    static void wispContextPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "wisp", "wisp brain");
+        AutoShot.wait(150);
+        String[][] talk = {{"wisp I like you purple", "01_purple"}, {"no wait I mean blue", "02_blue"}, {"wisp turn red", "03_red"}, {"actually green", "04_green"},
+                {"hmm what about white", "05_white"}, {"change back", "06_back"}, {"not green, yellow", "07_yellow"}, {"wisp could you glow a bit more purple", "08_glow_purple"}};
+        for (String[] t : talk) {
+            say(t[0]);
+            AutoShot.wait(50);
+            shot("wispcontext_" + t[1] + ".png", null, 0);
+            cmd("data get entity @s ForgeData.GroidWispColor");
+            AutoShot.wait(30);
+        }
+        cmd("setblock 4 -60 -4 minecraft:air", "setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:20b}]}", "groidlore wispown 4 -60 -4", "clear @s");
+        AutoShot.wait(20);
+        say("wisp bring me 5 diamonds");
+        AutoShot.wait(10);
+        say("make that 2");
+        AutoShot.wait(40);
+        shot("wispcontext_09_make_that_2.png", null, 0);
+        AutoShot.wait(260);
+        cmd("clear @s minecraft:diamond 0");
+        AutoShot.wait(30);
+        shot("wispcontext_10_count.png", null, 0);
+        say("wisp is anything trying to kill me");                     // nothing in the phrasebook: the brain's reading, asked about or acted on
+        AutoShot.wait(60);
+        shot("wispcontext_11_brain.png", null, 0);
+        say("yes");
+        AutoShot.wait(60);
+        shot("wispcontext_12_yes.png", null, 0);
+        say("wisp put all my junk in the chests");                      // drastic: only ever asked about
+        AutoShot.wait(60);
+        shot("wispcontext_13_ask.png", null, 0);
+        say("no");
+        AutoShot.wait(80);
+    }
+
     /** Autoshot {@code wisptalk}: it is talked to in plain chat (no command): a mob check, a fetch, a glow, "what is that", leaving and coming back, the banter of two wisps (wisptalk_*.png, wisp_test world). */
     static void wispTalkPlan() {
         AutoShot.wait(100);

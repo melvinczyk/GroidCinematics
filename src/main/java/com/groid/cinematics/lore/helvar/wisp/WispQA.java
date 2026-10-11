@@ -21,8 +21,10 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    private static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
+    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
+    /** The questions as written in the files (not the generic forms made from them): what the brain learns a question sounds like. */
+    static final List<String> WRITTEN = new ArrayList<>();
     private static final Map<String, List<Ask>> BY_WORD = new HashMap<>();
     private static final Map<String, Integer> DF = new HashMap<>();
     private static final Map<Character, List<String>> VOCAB = new HashMap<>();
@@ -143,6 +145,7 @@ public final class WispQA {
         for (String q : qs) {
             List<String> w = WispTalk.match(WispTalk.tokens(q));
             if (w.isEmpty()) continue;
+            WRITTEN.add(q);
             Ask a = new Ask(pool, w.toArray(new String[0]), 0);
             ASKS.add(a);
             for (String x : new java.util.HashSet<>(w)) DF.merge(x, 1, Integer::sum);

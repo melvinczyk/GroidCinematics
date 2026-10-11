@@ -71,7 +71,11 @@ public final class WispMind {
         long demandUntil;
         boolean fresh;
         Intent guess;
+        String guessText = "";                       // what they said that it asked "did you mean...?" about: a yes acts on those words
+        String guessLike = "";                       // the known phrase the brain found it most like, to ask with
+        boolean brainAsks;                           // the brain has a reading of this message to ask about: only a close Q&A match answers it instead
         Pending pend;
+        final WispContext.Frame frame = new WispContext.Frame();
     }
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
@@ -166,7 +170,9 @@ public final class WispMind {
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         long now = level.getGameTime();
         if (now - m.at < 5) return;
-        Parse parse = WispTalk.parse(text);
+        String said = text;                                             // as they put it: how they spoke (shouting, rudeness, an apology) is read from this
+        WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now);      // "no wait, blue" after "turn red" is "turn blue"
+        Parse parse = heard.parse();
         List<String> toks = WispTalk.tokens(text);
         if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) return;      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
@@ -174,14 +180,14 @@ public final class WispMind {
         m.convoUntil = now + Math.max(20 * 25, CONVO - m.humanReplies * 20 * 15);
         // shouted ("WISP!!!", "HELP!!"): they are in trouble, whatever else it sounded like. "AYO WISP" is only a hello.
         Intent in0 = parse.intent();
-        if (WispTalk.shouted(text) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
+        if (WispTalk.shouted(said) && (in0 == Intent.HELP || in0 == Intent.UNKNOWN || in0 == Intent.THREATS || in0 == Intent.STATS || (in0 == Intent.HELLO && toks.isEmpty()))) parse = new Parse(Intent.ALERT, "", 3, null);
 
         // how they spoke to it: rude words sink its regard, a kind word lifts it a little; a cold Wisp ignores a share of requests
-        int sev = WispFeelings.severity(text, named);
+        int sev = WispFeelings.severity(said, named);
         if (sev == 0 && parse.intent() == Intent.INSULT) sev = 1;
         boolean asked = now <= m.demandUntil;
         String demand = asked ? m.demand : "";
-        if (sev == 0 && demand.equals("sorry") && APOLOGY.matcher(text.toLowerCase(java.util.Locale.ROOT)).find()
+        if (sev == 0 && demand.equals("sorry") && APOLOGY.matcher(said.toLowerCase(java.util.Locale.ROOT)).find()
                 && (in0 == Intent.UNKNOWN || in0 == Intent.ACK || in0 == Intent.CHAT || in0 == Intent.HELLO || in0 == Intent.THANKS)) parse = new Parse(Intent.SORRY, "", 3, null);       // it asked for a sorry, and that is what this is
         boolean politeMet = false;
         if (sev == 0 && demand.equals("polite")) for (String t : toks) politeMet |= t.equals("please") || t.equals("pls") || t.equals("plz") || t.equals("thanks") || t.equals("thank");
@@ -212,6 +218,11 @@ public final class WispMind {
             return;
         }
 
+        if (heard.changed()) {                                          // from here on it is the request the correction stands for
+            text = heard.text();
+            toks = WispTalk.tokens(text);
+        }
+
         // what the sentence leans on from earlier in the talk
         boolean pending = m.pend != null && now <= m.pend.until();
         if (!pending) {
@@ -231,9 +242,16 @@ public final class WispMind {
                 }
             }
         }
-        if (m.guess != null && now <= m.guessUntil && (parse.intent() == Intent.YES || parse.intent() == Intent.NO)) {
-            parse = parse.intent() == Intent.YES ? new Parse(m.guess, "", 3, null) : new Parse(Intent.ACK, "", 1.5, null);
+        if (m.guess != null && now <= m.guessUntil && (parse.intent() == Intent.YES || parse.intent() == Intent.NO || parse.intent() == Intent.STOP)) {
+            if (parse.intent() == Intent.YES) {                              // yes: what they first said, read as what it guessed
+                if (!m.guessText.isEmpty()) {
+                    text = m.guessText;
+                    toks = WispTalk.tokens(text);
+                }
+                parse = new Parse(m.guess, WispTalk.slotFor(m.guess, text), 3, null);
+            } else parse = new Parse(Intent.ACK, "", 1.5, null);
             m.guess = null;
+            m.guessText = "";
         }
         Intent sin = parse.intent();
         if ((sin == Intent.UNKNOWN || sin == Intent.CHAT || sin == Intent.STATS || sin == Intent.WHATISTHAT || sin == Intent.HOWRU || sin == Intent.WHO || sin == Intent.ACK || sin == Intent.HELP || sin == Intent.LORE || sin == Intent.STATUS
@@ -253,6 +271,20 @@ public final class WispMind {
             }
             if (forget) parse = new Parse(Intent.WAYPOINT_FORGET, spot.name(), 3, null);
             else if (ask || parse.intent() == Intent.HOME || parse.intent() == Intent.LOCATE || parse.intent() == Intent.WHEREAMI || parse.intent() == Intent.UNKNOWN) parse = new Parse(Intent.WAYPOINT_GO, spot.name(), 3, null);
+        }
+        // what the phrasebook could not read, or read only weakly as something that acts: the brain's reading of it (WispSense), acted on when it is sure, else asked about
+        m.brainAsks = false;
+        if (!heard.changed()) {                                             // ("and 2 iron ingots too" after a fetch still goes to the fetch first: unknown() tries it before asking)
+            Intent pi = parse.intent();
+            WispSense.Guess doubt = pi == Intent.UNKNOWN ? null : WispSense.doubt(said, parse);
+            WispSense.Verdict v = pi == Intent.UNKNOWN || doubt != null && parse.score() < WispSense.BARELY ? WispSense.unknown(said) : null;
+            if (v != null && v.act()) parse = new Parse(v.guess().intent(), WispTalk.slotFor(v.guess().intent(), text), 2.5, null);
+            else if (v != null || doubt != null) {
+                WispSense.Guess g = v != null ? v.guess() : doubt;
+                m.guessLike = g.model() && g.like() != null && g.intent() != Intent.COLOR ? g.like() : "";
+                m.brainAsks = g.model();
+                parse = new Parse(Intent.UNKNOWN, "", 0, g.intent());         // unknown() asks "did you mean...?"; a yes acts on what they said
+            }
         }
         if (parse.intent() == Intent.MORE && m.lastParse != null && repeatable(m.last) && now - m.lastAt < 20 * 120 && !text.toLowerCase().contains("more info")) parse = m.lastParse;   // "again", "one more time"
         Intent in = parse.intent();
@@ -309,7 +341,23 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
-        List<String> out = answer(level, p, w, parse, m, text);
+        List<String> out = null;
+        String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
+        if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
+            int want = WispContext.count(text), had;
+            if (w.busy()) {
+                had = w.carrying();                                         // halting hands over what it carries
+                w.halt();
+            } else had = WispContext.count(m.frame.text);
+            if (want > 0 && had > 0) {
+                if (want <= had) out = L(any(w.getRandom(), new String[]{"You've got " + had + " already. Keep the spare.", "Too late, " + had + " are yours. Call it a tip.", "I already brought " + had + ". Extra for later."}));
+                else text = WispContext.recount(text, String.valueOf(want - had));
+            }
+        }
+        WispColor wasColor = WispColor.of(p);
+        if (out == null) out = answer(level, p, w, parse, m, text);
+        if (WispColor.of(p) != wasColor) m.frame.prevColor = wasColor.lower();
+        WispContext.remember(m.frame, in, meant, now);
         if (in != Intent.UNKNOWN && in != Intent.INSULT) WispFeelings.served(p, now);
         m.chats++;
         m.last = in;
@@ -405,7 +453,7 @@ public final class WispMind {
         };
         Intent qin = parse.intent();
         if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.WHO || qin == Intent.HOWRU || qin == Intent.ACK || qin == Intent.LORE || qin == Intent.STATUS) {                    // (HELP is not here: "wisp help" must reach the real list, not a Q&A line that merely mentions it)
-            String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN ? 0.6 : 0.8);
+            String qa = WispQA.answer(text, temper, qin == Intent.UNKNOWN && !m.brainAsks ? 0.6 : 0.8);
             if (qa != null) return L(fill(qa, level, p));
         }
         if (parse.intent() == Intent.YES || parse.intent() == Intent.NO) {                  // an answer to "want me to start again?"
@@ -634,13 +682,9 @@ public final class WispMind {
 
     /** "Wisp, turn red" / "I like you green": it takes the colour, if it likes them enough. */
     private static List<String> color(ServerLevel level, ServerPlayer p, Wisp w, String text) {
-        WispColor want = null;
-        boolean other = false;
-        for (String t : WispTalk.tokens(text)) {
-            WispColor c = WispColor.word(t);
-            if (c != null) want = c;
-            else other |= WispColor.other(t);
-        }
+        String asked = WispContext.color(WispTalk.tokens(text));                 // "not red, blue" is blue
+        WispColor want = asked == null ? null : WispColor.word(asked);
+        boolean other = asked != null && want == null;
         RandomSource r = level.random;
         if (want == null) return L(other ? "I only do " + WispColor.LIST + ". Pick one of those." : "I can be " + WispColor.LIST + ". Say 'turn red' and I will. Right now I'm " + WispColor.of(p).lower() + ".");
         var tier = WispFeelings.tier(p, level.getGameTime());
@@ -1685,8 +1729,11 @@ public final class WispMind {
         if (parse.guess() != null && m.guessTries < 2) {                       // a guess it asked about twice and did not hear a yes or no to is dropped
             m.guessTries++;
             m.guess = parse.guess();
+            m.guessText = text;
             m.guessUntil = level.getGameTime() + 20 * 40;
-            return L("Did you mean '" + label(parse.guess()) + "'? Say yes and I'll answer.");
+            String like = m.guessLike.isEmpty() ? label(parse.guess()) : m.guessLike;
+            m.guessLike = "";
+            return L("Did you mean '" + like + "'? Say yes and I'll do it.");
         }
         if (m.lost >= 4) return null;                                         // it has said enough: it waits until it hears something it knows (typing works too)
         if (m.lost == 3) return L("I can't make that out. I'll wait until I can. 'Wisp, help' lists what I know.");

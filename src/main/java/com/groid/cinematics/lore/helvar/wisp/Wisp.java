@@ -241,6 +241,13 @@ public final class Wisp extends PathfinderMob {
     }
 
     /** Stops whatever it is doing: the errand, the gathering, being inside its player. What it carried is handed over. True if it was doing something. */
+    /** How many items it is carrying for its player right now. */
+    public int carrying() {
+        int n = 0;
+        for (ItemStack st : haul) n += st.getCount();
+        return n;
+    }
+
     public boolean halt() {
         boolean was = task != Task.NONE || gathering() || inside();
         if (level() instanceof ServerLevel sl0) closeLid(sl0);

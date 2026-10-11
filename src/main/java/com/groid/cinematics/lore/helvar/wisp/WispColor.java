@@ -66,9 +66,20 @@ public enum WispColor {
         };
     }
 
+    private static final java.util.List<String> OTHER = java.util.List.of("pink", "brown", "gray", "grey", "gold", "golden", "silver", "magenta", "lime", "rainbow", "maroon", "beige", "indigo", "lavender", "crimson");
+
     /** Colours it knows nobody can ask for: it says which ones it can be. */
     public static boolean other(String w) {
-        return java.util.Set.of("pink", "brown", "gray", "grey", "gold", "golden", "silver", "magenta", "lime", "rainbow", "maroon", "beige", "indigo", "lavender", "crimson").contains(w);
+        return OTHER.contains(w);
+    }
+
+    /** Every colour word it knows, the ones it can be first: what a {@code {color}} slot in the phrasebook stands for. */
+    public static final java.util.List<String> WORDS;
+
+    static {
+        java.util.List<String> w = new java.util.ArrayList<>(java.util.List.of("blue", "cyan", "teal", "turquoise", "aqua", "green", "red", "yellow", "orange", "black", "white", "purple", "violet"));
+        w.addAll(OTHER);
+        WORDS = java.util.List.copyOf(w);
     }
 
     public static final String LIST = "cyan, green, red, yellow, orange, black, white or purple";

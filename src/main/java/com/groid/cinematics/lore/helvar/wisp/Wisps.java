@@ -832,6 +832,11 @@ public final class Wisps {
     }
 
     @SubscribeEvent
+    public static void started(net.minecraftforge.event.server.ServerStartedEvent e) {
+        if (CineConfig.WISP.get()) WispSense.start();                       // learns the phrasebook (and loads the brain, if it is set up) off the server thread
+    }
+
+    @SubscribeEvent
     public static void stopping(net.minecraftforge.event.server.ServerStoppingEvent e) {
         WispGifts.stopping(e.getServer());
     }
@@ -994,7 +999,7 @@ public final class Wisps {
             return;
         }
         final boolean isConvo = convo, isNamed = named;
-        p.getServer().execute(() -> WispMind.hear(p, msg, isNamed, isConvo)); // to it; or, if not named, a follow-up it may take only if it fits (see WispMind#followUp)
+        WispSense.prepare(msg, () -> p.getServer().execute(() -> WispMind.hear(p, msg, isNamed, isConvo)));    // to it; or, if not named, a follow-up it may take only if it fits (see WispMind#followUp)
     }
 
     @SubscribeEvent
@@ -1022,9 +1027,15 @@ public final class Wisps {
             return 1;
         }));
         root.then(Commands.literal("ask").requires(src -> src.hasPermission(2)).then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
-            WispMind.hear(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text"), true);
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            String text = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text");
+            WispSense.prepare(text, () -> p.getServer().execute(() -> WispMind.hear(p, text, true)));
             return 1;
         })));
+        root.then(Commands.literal("brain").requires(src -> src.hasPermission(2)).executes(c -> {
+            c.getSource().sendSuccess(() -> Component.literal("The Wisp's brain: " + WispSense.status() + "."), false);
+            return 1;
+        }).then(Commands.literal("setup").executes(c -> setupBrain(c.getSource()))));
         e.getDispatcher().register(root);
     }
 
@@ -1041,6 +1052,19 @@ public final class Wisps {
                 ok -> server.execute(() -> {
                     if (ok) voiceReload.run();
                     src.sendSuccess(() -> Component.literal(ok ? (voiceActive.getAsBoolean() ? "Voice hearing is on. Say 'wisp' out loud." : "Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.") : "Voice setup did not finish."), false);
+                }));
+        return 1;
+    }
+
+    /** {@code /wisp brain setup}: the sentence model that lets the Wisp understand wordings its phrasebook does not have (an operator runs it once). */
+    private static int setupBrain(CommandSourceStack src) {
+        net.minecraft.server.MinecraftServer server = src.getServer();
+        src.sendSuccess(() -> Component.literal("Setting up the Wisp's brain: downloading about 130 MB from Maven Central and Hugging Face (MIT), keeping about 50 MB. It runs in the background."), true);
+        com.groid.cinematics.voice.VoiceSetup.runBrain(WispSense.dir(),
+                m -> server.execute(() -> src.sendSuccess(() -> Component.literal(m), false)),
+                ok -> server.execute(() -> {
+                    if (ok) WispSense.start();
+                    src.sendSuccess(() -> Component.literal(ok ? "Done. '/wisp brain' says when it is ready." : "Brain setup did not finish."), false);
                 }));
         return 1;
     }
