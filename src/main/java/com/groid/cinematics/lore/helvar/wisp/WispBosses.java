@@ -35,6 +35,11 @@ final class WispBosses {
         return t.is(ALL) || t.is(BOSSES) || t.is(MINIBOSSES) || t.is(Tags.EntityTypes.BOSSES);
     }
 
+    /** A miniboss, by the pack's own list (not a full boss). */
+    static boolean minibossType(net.minecraft.world.entity.EntityType<?> t) {
+        return t.is(MINIBOSSES) && !t.is(BOSSES);
+    }
+
     /** May the Wisp highlight this for this player? */
     static boolean allowed(ServerPlayer p, LivingEntity e) {
         return !WispBrain.paused(p, WispBrain.HIGHLIGHT, p.serverLevel().getGameTime()) && e.isAlive() && !bossLike(e) && e.distanceTo(p) <= RANGE;

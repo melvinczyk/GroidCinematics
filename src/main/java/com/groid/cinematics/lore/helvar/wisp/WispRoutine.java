@@ -103,6 +103,23 @@ final class WispRoutine {
         save(p, spots);
     }
 
+    /** The spot where most chores have worked (three or more), or null: as good a guess at their base as any. */
+    static BlockPos busiest(ServerPlayer p) {
+        String d = dim(p);
+        Spot best = null;
+        int bestN = 0;
+        for (Spot s : spots(p)) {
+            if (!s.dim.equals(d)) continue;
+            int n = 0;
+            for (Spot o : spots(p)) if (o.dim.equals(d) && (o.x - s.x) * (o.x - s.x) + (o.z - s.z) * (o.z - s.z) <= RADIUS * RADIUS) n += o.done;
+            if (n > bestN) {
+                bestN = n;
+                best = s;
+            }
+        }
+        return best == null || bestN < LEARNED ? null : BlockPos.containing(best.x, best.y, best.z);
+    }
+
     static String label(Chore c) {
         return switch (c) {
             case SORT_INV -> "sort your inventory";

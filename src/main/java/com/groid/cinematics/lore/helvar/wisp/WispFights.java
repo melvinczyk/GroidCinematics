@@ -91,6 +91,7 @@ public final class WispFights {
         String name = WispMind.nameOf(dead.getType());
         LAST.put(p.getUUID(), new Down(name, now));
         WispRecall.event(p, "boss", name);
+        WispPlaces.boss(p, name, dead.blockPosition());                                     // where it happened, to remember when they pass by
         if (f == null || now - f.last > END) {
             Wisps.remark(p, 0.9, 20, name + " is down. I blinked and missed it.", name + ", gone. Well done.");
             return true;

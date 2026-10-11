@@ -58,7 +58,7 @@ final class WispOpinion {
     private static Map<String, EntityType<?>> names;
 
     /** Every living kind of mob by its name and its id, as words ("wither skeleton", "blaze"): only a whole name counts ("ender" is not the Ender Dragon). */
-    private static Map<String, EntityType<?>> names() {
+    static Map<String, EntityType<?>> names() {
         if (names != null) return names;
         Map<String, EntityType<?>> m = new HashMap<>();
         for (EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES) {

@@ -25,10 +25,19 @@ public final class VoiceSetup {
     static final String MODEL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip";
     /** The bigger English model (128 MB). On a laptop it was no better on the pack's words and five times slower, so it is not the default. */
     static final String MODEL_LARGE = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
-    /** Whisper: the bindings (4.6 MB, Apache-2.0/MIT) and a quantized English model from Hugging Face (base 60 MB, small 190 MB). */
+    /** Whisper: the bindings (4.6 MB, Apache-2.0/MIT) and a quantized model from Hugging Face (MIT). */
     static final String WHISPER_JAR = "https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.7.1/whisper-jni-1.7.1.jar";
     static final String WHISPER_BASE = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin";
     static final String WHISPER_SMALL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q5_1.bin";
+    /** English medium: clearly better than small on names and mumbling, but about three times slower; for a server with cores to spare. */
+    static final String WHISPER_MEDIUM = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-medium.en-q5_0.bin";
+    /**
+     * large-v3-turbo: near the best Whisper there is, with a small fast decoder, but its encoder is the large one: CPU-heavy, several seconds an utterance on a few cores.
+     * Meant for a strong dedicated server. (Multilingual; it is told the speech is English.)
+     */
+    static final String WHISPER_TURBO = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin";
+    /** The Whisper models {@code /wisp voice setup whisper <model>} knows: name, URL, size in MB. Base is the default. */
+    private static final String[][] WHISPER_MODELS = {{"base", WHISPER_BASE, "60"}, {"small", WHISPER_SMALL, "190"}, {"medium", WHISPER_MEDIUM, "540"}, {"turbo", WHISPER_TURBO, "575"}};
     /** The Wisp's brain: ONNX Runtime (Maven Central, MIT; only this machine's library is kept of its 94 MB) and bge-small-en-v1.5, quantized (34 MB, MIT). */
     static final String ORT_JAR = "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.19.2/onnxruntime-1.19.2.jar";
     static final String BRAIN_MODEL = "https://huggingface.co/Xenova/bge-small-en-v1.5/resolve/main/onnx/model_quantized.onnx";
@@ -119,8 +128,36 @@ public final class VoiceSetup {
         t.start();
     }
 
-    /** {@code /wisp voice setup whisper [small]}: the Whisper bindings and model into {@code root} ({@code config/groidcinematics_whisper/}), on a background thread. */
+    /** The Whisper model names it can set up, smallest first. */
+    public static java.util.List<String> whisperModels() {
+        return java.util.Arrays.stream(WHISPER_MODELS).map(m -> m[0]).toList();
+    }
+
+    /** The download size of a Whisper model in MB (with the bindings), or -1 if there is no such model. */
+    public static int whisperMB(String model) {
+        for (String[] m : WHISPER_MODELS) if (m[0].equals(model)) return Integer.parseInt(m[2]) + 5;
+        return -1;
+    }
+
+    /** {@code /wisp voice setup whisper [small]}: the Whisper bindings and the base or small model. */
     public static void runWhisper(File root, boolean small, Consumer<String> say, Consumer<Boolean> done) {
+        runWhisper(root, small ? "small" : "base", say, done);
+    }
+
+    /**
+     * {@code /wisp voice setup whisper [base|small|medium|turbo]}: the Whisper bindings and that model into {@code root} ({@code config/groidcinematics_whisper/}), on a
+     * background thread. The model replaces any there before; {@code model.txt} says which it is. The bindings are fetched once (they are in use once loaded, and on Windows a
+     * file in use cannot be replaced).
+     */
+    public static void runWhisper(File root, String model, Consumer<String> say, Consumer<Boolean> done) {
+        String[] pick = null;
+        for (String[] m : WHISPER_MODELS) if (m[0].equals(model)) pick = m;
+        if (pick == null) {
+            say.accept("No Whisper model called '" + model + "'. There are: " + String.join(", ", whisperModels()) + ".");
+            done.accept(false);
+            return;
+        }
+        String[] m = pick;
         if (running) {
             say.accept("Setup is already running.");
             return;
@@ -138,10 +175,14 @@ public final class VoiceSetup {
             try {
                 HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(java.time.Duration.ofSeconds(20)).build();
                 Files.createDirectories(root.toPath());
-                say.accept("Downloading the Whisper bindings (5 MB)...");
-                fetchTo(http, WHISPER_JAR, root.toPath().resolve("whisper-jni.jar"));
-                say.accept("Downloading the Whisper " + (small ? "small" : "base") + " English model (" + (small ? "190" : "60") + " MB)...");
-                fetchTo(http, small ? WHISPER_SMALL : WHISPER_BASE, root.toPath().resolve("model.bin"));
+                Path jar = root.toPath().resolve("whisper-jni.jar");
+                if (!Files.isRegularFile(jar) || Files.size(jar) == 0) {
+                    say.accept("Downloading the Whisper bindings (5 MB)...");
+                    fetchTo(http, WHISPER_JAR, jar);
+                }
+                say.accept("Downloading the Whisper " + m[0] + " model (" + m[2] + " MB)...");
+                fetchTo(http, m[1], root.toPath().resolve("model.bin"));
+                Files.writeString(root.toPath().resolve("model.txt"), m[0] + "\n");
                 ok = true;
                 say.accept("Downloaded. Loading it...");
             } catch (Exception e) {

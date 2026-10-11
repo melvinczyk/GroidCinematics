@@ -79,6 +79,8 @@ public final class WispMind {
         final WispContext.Frame frame = new WispContext.Frame();
         final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();     // the rest of "sort my stuff and then turn red", done in turn
         long queueUntil;
+        int crowd;                                   // other players close by when this was said
+        boolean voice;                               // said aloud (voice chat), not typed
     }
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
@@ -144,7 +146,18 @@ public final class WispMind {
      */
     static boolean inConvo(ServerPlayer p, long now) {
         Memory m = MEM.get(p.getUUID());
-        return m != null && now <= m.convoUntil;
+        if (m == null || now > m.convoUntil) return false;
+        if (m.crowd == 0) return true;
+        // others are near: only right after it spoke with them does an unnamed line still count; aloud, among two or more others, only its name does
+        long window = m.voice ? (m.crowd >= 2 ? 0 : 20 * 8) : (m.crowd >= 2 ? 20 * 10 : 20 * 20);
+        return now - m.lastAt <= window;
+    }
+
+    /** Who else is about as this is said: other players within earshot, and whether it was said aloud. */
+    static void crowd(ServerPlayer p, int others, boolean voice) {
+        Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
+        m.crowd = others;
+        m.voice = voice;
     }
 
     /**
@@ -312,6 +325,13 @@ public final class WispMind {
                 || sin == Intent.MORE || sin == Intent.TALLY || sin == Intent.HEAT || sin == Intent.MOBCHECK || sin == Intent.THREATS || sin == Intent.GIFT || sin == Intent.FETCH) && !toks.isEmpty() && WispStats.asks(toks)) parse = new Parse(Intent.STAT, "", 2.8, null);
         if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && parse.score() < 3.2
                 && WispGive.asks(p, toks)) parse = new Parse(Intent.GIVE_TO, "", 3.2, null);         // "give Nate my sword": a delivery, not a fetch
+        if ((parse.score() < 3.4 || EnumSet.of(Intent.PAUSE, Intent.RESUME, Intent.FETCH, Intent.STASH, Intent.GIFT).contains(parse.intent())) && !EnumSet.of(Intent.STOP, Intent.SORRY, Intent.RECALL, Intent.FORGET, Intent.OPINION).contains(parse.intent()) && WispJunk.asks(text))
+            parse = new Parse(Intent.JUNK, "", 3.4, null);                                    // "stop collecting rotten flesh": junk, not a pause of all pickups
+        if ((parse.score() < 3.0 || EnumSet.of(Intent.MOBCHECK, Intent.THREATS, Intent.AROUND, Intent.GIFT, Intent.LOCATE, Intent.PLAYERS, Intent.WHEREAMI).contains(parse.intent())) && !toks.isEmpty()
+                && parse.intent() != Intent.OPINION && WispScan.asks(p, text)) {                // "any mutant skeletons?", "is the wither around", "threat report"
+            WispScanAsk.Q sq = WispScanAsk.read(text);
+            parse = new Parse(sq != null && sq.kind() == WispScanAsk.Kind.THREATS ? Intent.THREATS : sq != null && sq.kind() == WispScanAsk.Kind.ALL ? Intent.AROUND : Intent.MOBCHECK, "", 3.0, null);
+        }
         Intent pin = parse.intent();
         if ((pin == Intent.UNKNOWN || pin == Intent.CHAT || pin == Intent.WHEREAMI || pin == Intent.HOWRU || pin == Intent.WHO || pin == Intent.WHATISTHAT || pin == Intent.STATUS) && !toks.isEmpty() && WispPlayers.named(p, toks) != null) {
             boolean ask = false;                                              // "where is nate", "what is nate doing", "is nate close": a question about them, not a mention
@@ -432,6 +452,7 @@ public final class WispMind {
         if (out == null) out = answer(level, p, w, parse, m, text);
         if (WispColor.of(p) != wasColor) m.frame.prevColor = wasColor.lower();
         WispContext.remember(m.frame, in, meant, now);
+        gesture(w, in);
         if (in != Intent.UNKNOWN && in != Intent.INSULT) WispFeelings.served(p, now);
         m.chats++;
         m.last = in;
@@ -446,6 +467,10 @@ public final class WispMind {
     private static boolean convoFits(Parse parse, List<String> toks, String text, Memory m) {
         if (toks.isEmpty() || toks.size() > 16) return false;
         Intent in = parse.intent();
+        if (m.crowd > 0) {                                                      // among friends: only a clear request or question, short, not to them
+            if (in == Intent.UNKNOWN || in == Intent.CHAT || in == Intent.ACK || in == Intent.LAUGH || in == Intent.INSULT) return false;
+            if (toks.size() > (m.voice ? 7 : 10) || parse.score() < 2.4 + 0.2 * Math.min(m.crowd, 2) + (m.voice ? 0.2 : 0)) return false;
+        }
         if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
         boolean you = text.contains("?");
         for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am");
@@ -470,9 +495,24 @@ public final class WispMind {
                 for (Item it : m.pend.options()) if (t.length() >= 3 && WispItems.name(it).toLowerCase().contains(t)) return true;
             }
         }
-        if ((m.guess != null && now <= m.guessUntil || WispRoutine.pending(p, now)) && (in == Intent.YES || in == Intent.NO) && toks.size() <= 3) return true;
+        if ((m.guess != null && now <= m.guessUntil || WispRoutine.pending(p, now) || WispJunk.pending(p, now)) && (in == Intent.YES || in == Intent.NO) && toks.size() <= 3) return true;
         if (!w.spokeWithin(20 * 10) || toks.size() > 4 || parse.score() < 1.6) return false;
         return in == Intent.SILENCE || in == Intent.GO_AWAY || in == Intent.THANKS || in == Intent.LAUGH;
+    }
+
+    /** A gesture to go with some answers: a hop for hello, a nod for yes, a head-shake for no, a wiggle for thanks, a twirl for a laugh, a droop for an insult. */
+    private static void gesture(Wisp w, Intent in) {
+        int e = switch (in) {
+            case HELLO -> Wisp.HOP;
+            case YES, ACK -> Wisp.NOD;
+            case NO -> Wisp.SHAKE;
+            case THANKS, PRESENT -> Wisp.WIGGLE;
+            case LAUGH, JOKE -> Wisp.TWIRL;
+            case INSULT -> Wisp.DROOP;
+            case SORRY -> Wisp.NOD;
+            default -> 0;
+        };
+        if (e != 0 && !w.busy()) w.emote(e);
     }
 
     private static void reply(Wisp w, List<String> out, String extra) {
@@ -533,6 +573,10 @@ public final class WispMind {
             default -> 0;
         };
         Intent qin = parse.intent();
+        if (EnumSet.of(Intent.UNKNOWN, Intent.CHAT, Intent.LORE, Intent.KNOW, Intent.OPINION, Intent.WHO, Intent.ACK, Intent.STATUS, Intent.MORE, Intent.WHATISTHAT).contains(qin)) {
+            String gate = WispLoreGate.unknown(p, text);                                 // "what's the Obliterator" before the End: it doesn't know yet
+            if (gate != null) return L(gate);
+        }
         if (qin == Intent.UNKNOWN || qin == Intent.CHAT || qin == Intent.HOWRU || qin == Intent.WHO) {         // the brain found it nearest a written question: that question's answer
             String pool = WispSense.pool(m.said);
             if (pool != null) {
@@ -545,7 +589,8 @@ public final class WispMind {
             if (qa != null) return L(fill(qa, level, p));
         }
         if (parse.intent() == Intent.YES || parse.intent() == Intent.NO) {                  // an answer to "want me to start again?"
-            List<String> offer = WispRoutine.answer(level, p, w, parse.intent() == Intent.YES);   // "sort your stuff?" "yes"
+            List<String> offer = WispJunk.reply(level, p, parse.intent() == Intent.YES);          // "still want me to keep X away?"
+            if (offer == null) offer = WispRoutine.answer(level, p, w, parse.intent() == Intent.YES);   // "sort your stuff?" "yes"
             if (offer == null) offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
             if (offer != null) return offer;
         }
@@ -567,6 +612,8 @@ public final class WispMind {
                 return feel(level, p, w, parse.slot(), m);
             case PRESENT:
                 return WispMoods.present(w, p, text);
+            case JUNK:
+                return WispJunk.answer(level, p, w, text);
             case OPINION: {
                 List<String> view = WispOpinion.answer(level, p, text);
                 if (view != null) return view;
@@ -668,8 +715,10 @@ public final class WispMind {
                 return whatIsThat(level, p);
             case PING:
                 return ping(level, p);
-            case MOBCHECK:
-                return mobCheck(level, p, text);
+            case MOBCHECK: {
+                List<String> scan = WispScan.answer(level, p, text);
+                return scan != null ? scan : mobCheck(level, p, text);
+            }
             case THANKS:
                 return L(any(r, THX));
             case STAY:
@@ -1095,6 +1144,13 @@ public final class WispMind {
     private static List<String> home(ServerLevel level, ServerPlayer p) {
         BlockPos at = p.getRespawnPosition();
         ResourceKey<Level> dim = p.getRespawnDimension();
+        if (at == null && WispPlaces.home(p) != null) {                                       // no bed, but it knows where they keep their things
+            BlockPos base = WispPlaces.home(p);
+            String where = Wisps.where(p, level.dimension(), base);
+            Wisp wb = Wisps.existing(level, p);
+            if (wb != null && where != null) wb.guide(Vec3.atCenterOf(base).add(0, 1.3, 0), null, "Home sweet home.");
+            return L(where == null ? "You're home. This is where you keep your things." : "No bed set, but your base is " + where + ". Follow me.");
+        }
         if (at == null) {
             at = level.getServer().overworld().getSharedSpawnPos();
             dim = Level.OVERWORLD;
@@ -1212,7 +1268,7 @@ public final class WispMind {
     }
 
     private static List<String> threats(ServerLevel level, ServerPlayer p) {
-        List<String> out = new ArrayList<>();
+        List<String> out = new ArrayList<>(WispScan.bosses(level, p));                     // bosses first: named, never lit up
         Mob rider = SoulRiders.active(level, p);
         if (rider != null) out.add((rider instanceof com.groid.cinematics.geckolib.host.RiderBoss rb && rb.isPale() ? "The PALE Rider is hunting you, " : "A Soul Rider is hunting you, ") + Math.round(rider.distanceTo(p) / 10) * 10 + " blocks " + Wisps.compass(p, rider.getX(), rider.getZ()) + ".");
         var host = HostDirector.active(level.getServer(), p);
@@ -1224,8 +1280,8 @@ public final class WispMind {
         if (Camps.near(level, p.blockPosition(), 160)) out.add("One of his camps is within 160 blocks.");
         int units = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(40), e -> e.isAlive() && e.getPersistentData().contains(Units.KIND)).size();
         if (units > 0) out.add(units + " of his within 40 blocks.");
-        int h = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), e -> hostile(e, p)).size();
-        if (h > 0) out.add(h + " hostile thing" + (h == 1 ? "" : "s") + " within 24 blocks.");
+        String hostiles = WispScan.hostiles(level, p);
+        if (hostiles != null) out.add(hostiles);
         if (out.isEmpty()) out.add(variant(level.random, "Nothing I can feel. For now.", "All quiet. Suspiciously quiet.", "Nothing near you that wants you dead. Enjoy it.", "Clear, as far as I can feel."));
         return out;
     }

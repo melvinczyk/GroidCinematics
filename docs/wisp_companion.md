@@ -99,6 +99,33 @@ A "yes" to its "Did you mean '...'?" turns that wording into a phrasebook phrase
 ## Body
 The Nether Expansion wisp's model, texture and idle animation as its keyframes have it (a quick 1-pixel bob, the body tilting round a slow square, the tail flame stretching to 1.3x and settling); the tail does not spin. Below it sheds the Nether Expansion's own wisp motes when that mod is installed and it is its own colour, else its flame colour, drawn where the body is drawn.
 
+## What's around (`WispScanAsk` reads, `WispScan` answers)
+"Is there a creeper around", "any mutant skeletons?", "how many zombies are near me", "is the Wither around", "any bosses nearby", "what mobs are around", "threat report" / "sitrep". Names are matched exactly (display name or id, modded too), or as a class: bosses, minibosses, monsters, animals, players. Count, distance and direction; the nearest few ordinary mobs are lit up. Bosses and minibosses are only named (96 blocks), never lit up. The threat report puts bosses first, then hostiles by kind, then Helvar's army.
+
+## Junk (`WispJunkAsk` reads, `WispJunk` acts; on the player as `GroidWispJunk`)
+"Stop collecting rotten flesh", "I don't want to collect seeds", "remove the dirt from my inventory", "bones are junk". What they carry of it is dropped at their feet once; after that, walking over it does not pick it up. Crouching over it does. Only ground pickups are stopped: chests, crafting, commands and the Wisp's own fetches are never affected, and its sweep after a kill leaves junk. "What's on my junk list", "bones aren't junk anymore", "clear my junk list". Every 30+ minutes at a quiet moment it checks one entry: first one they keep crouching to take ("take it off the list?"), then one not met in 3+ hours of play ("still junk?").
+
+## Places (`WispPlaces`)
+Home is the busiest chore spot (3+ sorts or stashes nearby), else the bed. Where a boss fell is remembered. Coming back after 3+ minutes away (64+ blocks): "Home sweet home", "This is where you beat the Wither" (per place every 2 hours, any at most every 5 minutes). "Take me home" with no bed guides to the base.
+
+## What it can't know yet (`WispLoreGate`)
+End things (the Obliterator, the Pursuer, the Ender Guardian, the Void Worm) are unknown until the player has entered the End; the Nether's old powers (Ignis, the Monstrosity, the Hadean Enforcer, the Ur-Ghast, the Sanctums) until the Nether. A beaten boss is always known. Idle chatter sometimes lets slip one line of lore about a beaten boss or a visited dimension (`lorewhisper_*`, from the lore bible; off with "no lore hints").
+
+## Body language and tricks
+Emotes (`Wisp.emote`: spin, twirl, flip, nod, shake, hop, bounce, wiggle, look about, droop) are synced and drawn by the renderer. Left idle and quiet, it fidgets every 35-95 s (droops sleepily at night). Replies gesture: a hop for hello, a nod for yes, a shake for no, a wiggle for thanks, a twirl for a laugh. Tricks: flip, spin, dance, sing, wave, bow, fireworks, jig, waltz, disco, breakdance, figure eight, hop, zoom, juggle, high five ("dance" picks one of the dances). The idle is the Nether Expansion's at half pace and gentler tilt.
+
+## Warnings
+Urgent warnings (creeper, drowning, the Warden, a ghast, his riders and hosts...) put it right in front of the player's face with one short line (the first sentence) in red, then it goes back.
+
+## Its spot
+`/wispspot left|right|side|ahead|height <blocks>|reset` is a server command stored on the player and carried by their Wisp: everyone sees each Wisp where its own player put it. (Before 0.45.0 it was a client setting applied to every Wisp you saw.)
+
+## Who it is talking to
+With other players within 20 blocks (32 on voice), an unnamed message only counts as said to the Wisp right after it spoke with them (20 s, 10 s with two or more others; 8 s on voice, and never among two or more others on voice), and must be a short, clear request. Its name always works.
+
+## Voice
+Whisper: clips shorter than 1 s used to be dropped by whisper.cpp; utterances are now padded to 1.5 s, trimmed and levelled, decoded with beam search, and primed with the pack's names, commands and online players. Pauses in voice activation within 300 ms (900 ms for a short start) join one utterance. `/wisp voice setup whisper base|small|medium|turbo` (small is the default; turbo is CPU-heavy).
+
 ## Testing
 - Text only: `WispTalk --cases tools/wisp_cases.txt` (201), `WispContext --cases tools/wisp_context_cases.txt`, `WispAffect "..."`, `WispMemory "..."`.
 - `WispContext --splits tools/wisp_split_cases.txt` (several requests in one message), `WispView "..."` (opinion questions), `WispCalc "..."` (sums, stacks, coordinates).

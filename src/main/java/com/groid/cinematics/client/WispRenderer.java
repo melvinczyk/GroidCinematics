@@ -148,12 +148,13 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         Matrix4f m = ps.last().pose();
         VertexConsumer vc = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
         int x0 = Math.round(-bw / 2F), x1 = Math.round(bw / 2F), y1 = -8, y0 = Math.round(y1 - bh);
-        int border = ((int) (a * 235) << 24) | w.color().border, fill = ((int) (a * 225) << 24) | w.color().fill;
+        boolean alarm = w.alarmed();                                                           // danger: red words, a red rim
+        int border = ((int) (a * 235) << 24) | (alarm ? 0xD02020 : w.color().border), fill = ((int) (a * 225) << 24) | (alarm ? 0x2A0606 : w.color().fill);
         rounded(vc, m, x0 - 1, y0 - 1, x1 + 1, y1 + 1, border, 0F);
         rounded(vc, m, x0, y0, x1, y1, fill, -0.01F);
         quad(vc, m, -3, y1 + 1, 3, y1 + 1, 0, y1 + 7, 0, y1 + 7, border, 0F);                 // the tail
         quad(vc, m, -2, y1, 2, y1, 0, y1 + 5, 0, y1 + 5, fill, -0.01F);
-        int text = ((int) (a * 255) << 24) | 0xFFFFFF;
+        int text = ((int) (a * 255) << 24) | (alarm ? 0xFF4040 : 0xFFFFFF);
         Matrix4f tm = new Matrix4f(m).translate(0F, 0F, -0.03F);
         for (int i = 0; i < lines.size(); i++) {
             FormattedCharSequence l = lines.get(i);
@@ -219,26 +220,86 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
         @Override
         public void setupAnim(Wisp w, float limb, float limbAmount, float age, float headYaw, float headPitch) {
-            // the Nether Expansion wisp's own idle, as its keyframes have it (2 s loop): a quick one-pixel bob, the body tilting round a slow square,
-            // and the flame of its tail stretching and settling. The tail never turns: a spinning skirt read as tentacles.
+            // the Nether Expansion wisp's own idle, slowed to half its pace and gentler so it does not pull the eye: a soft bob, the body tilting round a
+            // slow square, the flame of its tail stretching and settling. The tail never spins (a spinning skirt read as tentacles).
             float sec = age / 20F;
-            float bob = sec % 0.5F / 0.25F;
-            wisp.y = 24F - (bob <= 1F ? 1F - bob : bob - 1F);
-            float loop = sec % 2F / 0.5F;                                                    // which of the four legs of the tilt, and how far along
+            float bob = sec % 1F / 0.5F;
+            wisp.y = 24F - 0.7F * (bob <= 1F ? 1F - bob : bob - 1F);
+            wisp.xRot = wisp.yRot = wisp.zRot = 0F;
+            float loop = sec % 4F / 1F;                                                      // which of the four legs of the tilt, and how far along
             int leg = (int) loop;
             float f = loop - leg;
-            float[][] corner = {{12.5F, 12.5F}, {12.5F, -12.5F}, {-12.5F, -12.5F}, {-12.5F, 12.5F}};
+            f = f * f * (3 - 2 * f);
+            float[][] corner = {{8F, 8F}, {8F, -8F}, {-8F, -8F}, {-8F, 8F}};
             float[] a = corner[leg % 4], b = corner[(leg + 1) % 4];
             body.xRot = (a[0] + (b[0] - a[0]) * f) * Mth.DEG_TO_RAD;
             body.zRot = (a[1] + (b[1] - a[1]) * f) * Mth.DEG_TO_RAD;
             body.yRot = 0F;
             tail.xRot = tail.yRot = tail.zRot = 0F;
-            float pulse = sec % 1F / 0.5F;
-            tail.yScale = 1F + 0.3F * (pulse <= 1F ? 1F - pulse : pulse - 1F);
+            float pulse = sec % 2F;
+            tail.yScale = 1F + 0.25F * (pulse <= 1F ? pulse : 2F - pulse);
+            emote(w, age);
             // talking: the glowing mouth goes (it is the body's own colour then) and comes back, quickly, only for as long as the words take; at rest it is open
             String said = w.said();
             boolean talking = !said.isEmpty() && w.bubbleAge(0F) < 6 + said.length() * 0.8F;
             mouth.visible = !talking || (Math.sin(age * 1.9F) > -0.2 && Math.sin(age * 0.6F) > -0.6);
+        }
+
+        /** Its body language on top of the idle (see {@link Wisp#emote}): a slow spin when bored, a nod, a head-shake, a hop, a wiggle, looking about, drooping sleepily. */
+        private void emote(Wisp w, float age) {
+            int k = w.emoteKind();
+            if (k == 0) return;
+            float t = age - (w.tickCount - w.emoteAge(0F));
+            float ease;
+            switch (k) {
+                case Wisp.SPIN -> {
+                    if (t > 50) return;
+                    float x = t / 50F;
+                    wisp.yRot = x * x * (3 - 2 * x) * Mth.TWO_PI;
+                }
+                case Wisp.TWIRL -> {
+                    if (t > 24) return;
+                    float x = t / 24F;
+                    wisp.yRot = x * x * (3 - 2 * x) * Mth.TWO_PI * 2;
+                }
+                case Wisp.FLIP -> {
+                    if (t > 20) return;
+                    float x = t / 20F;
+                    body.xRot = x * x * (3 - 2 * x) * Mth.TWO_PI;
+                    wisp.y -= Mth.sin(x * Mth.PI) * 4F;
+                }
+                case Wisp.NOD -> {
+                    if (t > 24) return;
+                    body.xRot += Mth.sin(t * 0.8F) * 0.35F * (1 - t / 24F);
+                }
+                case Wisp.SHAKE -> {
+                    if (t > 24) return;
+                    wisp.yRot = Mth.sin(t * 0.9F) * 0.45F * (1 - t / 24F);
+                }
+                case Wisp.HOP, Wisp.BOUNCE -> {
+                    int len = k == Wisp.HOP ? 14 : 30;
+                    if (t > len) return;
+                    wisp.y -= Mth.abs(Mth.sin(t / len * Mth.PI * (k == Wisp.HOP ? 1 : 3))) * 3F;
+                    tail.yScale *= 1F + 0.25F * Mth.sin(t / len * Mth.PI);
+                }
+                case Wisp.WIGGLE -> {
+                    if (t > 30) return;
+                    wisp.zRot = Mth.sin(t * 0.9F) * 0.3F * (1 - t / 30F);
+                }
+                case Wisp.LOOK -> {
+                    if (t > 70) return;
+                    ease = Mth.sin(t / 70F * Mth.PI);
+                    wisp.yRot = Mth.sin(t * 0.09F) * 0.9F * ease;
+                }
+                case Wisp.DROOP -> {
+                    if (t > 90) return;
+                    ease = Mth.sin(t / 90F * Mth.PI);
+                    body.xRot += 0.45F * ease;
+                    wisp.y += 1.5F * ease;
+                }
+                default -> {
+                }
+            }
         }
 
         @Override

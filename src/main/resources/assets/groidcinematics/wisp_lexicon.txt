@@ -10233,3 +10233,48 @@ C|ADVICE|3.1|what should i do first
 
 C|JOKE|2.0|im so bored
 C|JOKE|2.0|nothing to do
+# more tricks and dances (Wisp.TRICKS)
+C|TRICK|2.8|do a jig
+C|TRICK|2.8|dance a jig
+C|TRICK|2.8|do the jig
+C|TRICK|2.8|waltz
+C|TRICK|2.8|do a waltz
+C|TRICK|2.8|dance a waltz
+C|TRICK|2.8|slow dance
+C|TRICK|2.8|disco
+C|TRICK|2.8|do the disco
+C|TRICK|2.8|disco time
+C|TRICK|2.8|breakdance
+C|TRICK|2.8|do a breakdance
+C|TRICK|2.8|break dance
+C|TRICK|2.8|do a headspin
+C|TRICK|2.8|figure eight
+C|TRICK|2.8|do a figure eight
+C|TRICK|2.8|figure 8
+C|TRICK|2.8|fly a figure eight
+C|TRICK|2.8|high five
+C|TRICK|2.8|give me a high five
+C|TRICK|2.8|high five me
+C|TRICK|2.8|fist bump
+C|TRICK|2.8|juggle
+C|TRICK|2.8|can you juggle
+C|TRICK|2.8|do some juggling
+C|TRICK|2.8|hop
+C|TRICK|2.8|do a hop
+C|TRICK|2.8|do some hops
+C|TRICK|2.8|jump around
+C|TRICK|2.8|zoom
+C|TRICK|2.8|zoom around
+C|TRICK|2.8|do a lap
+C|TRICK|2.8|race around me
+C|TRICK|2.8|boogie
+C|TRICK|2.8|bust a move
+C|TRICK|2.8|show me your moves
+C|TRICK|2.8|show me a dance
+C|TRICK|2.8|do a little dance
+C|TRICK|2.8|dance for me
+C|TRICK|2.8|dance again
+C|TRICK|2.8|another dance
+C|TRICK|2.8|party time
+C|TRICK|2.8|lets party
+C|TRICK|2.8|do a dance

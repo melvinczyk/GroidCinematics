@@ -2,16 +2,17 @@ package com.groid.cinematics.voice;
 
 /**
  * Brings a microphone (48 kHz, 16-bit) to what the recognizer wants (16 kHz) properly: a low-pass filter first (without it, everything above 8 kHz folds back into the voice
- * as hiss and the words smear), then every third sample, and a slow automatic gain so a quiet microphone is not lost. One instance per speaker; the state it carries between
- * packets keeps the filter and the gain continuous.
+ * as hiss and the words smear), then every third sample, and (for Vosk) a slow automatic gain so a quiet microphone is not lost. Whisper gets no running gain: it would start
+ * every utterance quiet while it caught up, so the first word, usually "wisp", came out softest; {@link Whisper#prepare} levels each whole utterance instead. One instance per
+ * speaker; the state it carries between packets keeps the filter and the gain continuous.
  */
 final class Audio {
-    /** A windowed-sinc low-pass, cut-off 7 kHz at 48 kHz, 63 taps, normalised to unity gain at DC. */
-    private static final double[] FIR = new double[63];
+    /** A windowed-sinc low-pass, cut-off 7.2 kHz at 48 kHz, 127 taps (flat to about 6 kHz, so an "s" keeps its hiss), normalised to unity gain at DC. */
+    private static final double[] FIR = new double[127];
 
     static {
         int n = FIR.length, m = n / 2;
-        double fc = 7000.0 / 48000.0, sum = 0;
+        double fc = 7200.0 / 48000.0, sum = 0;
         for (int i = 0; i < n; i++) {
             double x = i - m, sinc = x == 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * x) / (Math.PI * x);
             double w = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1)) + 0.08 * Math.cos(4 * Math.PI * i / (n - 1));           // Blackman
@@ -24,6 +25,16 @@ final class Audio {
     private final short[] hist = new short[FIR.length - 1];                      // the last samples of the previous packet
     private long total;                                                          // samples seen so far: every third one is kept, across packets
     private double gain = 1.0, level;                                            // smoothed gain, smoothed loudness
+    private final boolean agc;
+
+    Audio() {
+        this(true);
+    }
+
+    /** {@code agc}: the running gain (for Vosk) or not (for Whisper). */
+    Audio(boolean agc) {
+        this.agc = agc;
+    }
 
     /** 48 kHz in, 16 kHz out. */
     short[] to16k(short[] in) {
@@ -46,6 +57,7 @@ final class Audio {
 
     /** Aims for a steady speech loudness: up to 12x for a quiet microphone, never more than needed to avoid clipping; moves slowly so words are not pumped. */
     private short agc(double x) {
+        if (!agc) return (short) Math.max(-32000, Math.min(32000, x));
         level += (Math.abs(x) - level) * 0.0004;
         double want = level < 60 ? 1.0 : Math.min(12.0, Math.max(0.5, 2800.0 / level));
         gain += (want - gain) * 0.0006;

@@ -1647,3 +1647,134 @@ k: I'll stop asking here, {me}. You know where I am.
 n: On it. Back in a moment.
 n: Off to the chests. Don't move too fast.
 k: On my way, {me}.
+
+# ---------------------------------------------------------------- what's around (WispScan)
+
+=scan_boss
+n: I won't light it up. You'll see it. Everyone sees it.
+n: Bosses don't get the glow. Keep your distance till you're ready.
+n: That's a big one. Eat before you go near.
+s: It's a boss. You'll notice. Trust me.
+k: Careful, {me}. Be ready before you get close.
+
+# ---------------------------------------------------------------- what it can't know yet, and what it lets slip (WispLoreGate; facts from lore/GROID_LORE_BIBLE.md)
+
+=gate_end
+n: {name}? I don't know. We haven't been to the End yet.
+n: Never heard of it. If it lives in the End, I wouldn't. We haven't been.
+n: No idea. That sounds like an End thing, and we've never gone there.
+s: How would I know? You haven't taken me to the End.
+k: I don't know yet, {me}. Take me to the End and maybe we'll find out together.
+
+=gate_nether
+n: {name}? I don't know. We haven't been to the Nether yet.
+n: That sounds like the Nether. I wouldn't know. We've never been.
+s: No idea. You'd have to brave the Nether first.
+k: I don't know, {me}. Not until we've been to the Nether. Maybe not even then.
+
+=lorewhisper_wither
+n: The Builders saw what the Wither could do and tried to make one of their own. It didn't go well.
+k: You beat the Wither, {me}. The Builders spent an age trying to copy that thing.
+
+=lorewhisper_harbinger
+n: The Harbinger was the Builders' try at a Wither. A prototype. An unstable one.
+
+=lorewhisper_dragon
+n: Funny thing about the Dragon. It wasn't only a guard dog. It was a jailer.
+
+=lorewhisper_ender_guardian
+n: The Ender Guardian was a Great Ward. The Builders set one over each realm.
+
+=lorewhisper_obliterator
+n: The Obliterator had its own sea of nothing out there. A tyrant with no one to rule.
+
+=lorewhisper_monstrosity
+n: That Monstrosity was a Ward once. The Nether's. Someone turned it into a lock.
+
+=lorewhisper_ignis
+n: Ignis was the Nether's true ruler, you know. Long before anyone in a ledger.
+n: They say Ignis met Papon at the door, once. A clash of titans. He came home broken.
+
+=lorewhisper_enforcer
+n: The Enforcer never said Helvar's name. Only "the clerk". Funny, that.
+
+=lorewhisper_leviathan
+n: Scylla sealed the Leviathan. She had help. She paid for it.
+
+=lorewhisper_scylla
+n: Scylla guards the ocean still. But her soul isn't hers. Someone keeps it.
+
+=lorewhisper_maledictus
+n: Maledictus made a deal. He got what he asked for. Immortality. Then a cell.
+
+=lorewhisper_remnant
+n: The Remnant was a titan of the dry earth. The Pharaoh worshipped it.
+
+=lorewhisper_pharaoh
+n: The Pharaoh took the desert and raised the bones to serve him. All for something bigger he prayed to.
+
+=lorewhisper_helvar
+n: He kept a ledger. I was never in it. I think that's why I'm still me.
+
+=lorewhisper_nether
+n: The Nether had a king before it had Helvar. The candles in the Sanctums are there to keep him down.
+n: Those Sanctums aren't temples. They're locks.
+
+=lorewhisper_end
+n: Past the Dragon and the Guardian there's a sea of nothing. Something rules it.
+
+# ---------------------------------------------------------------- places it remembers (WispPlaces)
+
+=place_home
+n: Home sweet home.
+n: Ah. Home. My favourite corner of the world.
+n: Back home. I always feel brighter here.
+n: Home again. Did you miss it? I did.
+s: Home. Finally. Try not to make a mess this time.
+k: Home sweet home, {me}. Welcome back.
+k: We're home. I love it here with you.
+
+=place_boss
+n: This is where you beat {boss}. I remember.
+n: Here. This is where {boss} fell. I still think about it.
+s: The scene of your {boss} fight. You were very loud.
+k: Remember this spot, {me}? You beat {boss} right here.
+
+# ---------------------------------------------------------------- junk (WispJunk)
+
+=junk_added
+n: Got it. No more {item}. I'll keep it off you.
+n: Noted. {item} is junk now. You won't pick it up by walking over it.
+s: Fine. {item} is beneath you now. Very grand.
+k: Done, {me}. No more {item} cluttering you up.
+
+=junk_added_dropped
+n: Out it goes: {count} {item}, on the ground. You won't pick it up again by accident.
+n: Dropped {count} {item}. From now on it stays on the floor.
+s: {count} {item}, gone. Your pockets thank me.
+k: There, {me}. {count} {item} out, and I'll keep it out.
+
+=junk_removed
+n: Okay. {item} isn't junk anymore. Pick it up all you like.
+n: Done. You'll collect {item} again.
+k: Sure, {me}. {item} is welcome again.
+
+=junk_cleared
+n: Junk list cleared. You'll pick up everything again.
+k: All gone, {me}. Nothing is junk anymore.
+
+=junk_list_empty
+n: Nothing's on your junk list. Say 'stop collecting rotten flesh' and I'll keep it away.
+
+=junk_keep
+n: Okay. {item} stays junk.
+k: Got it, {me}. Still junk.
+
+=junk_ask_override
+n: You keep crouching to grab {item}. Want me to stop treating it as junk? Yes or no.
+k: {me}, you keep picking up {item} anyway. Should I take it off the junk list? Yes or no.
+
+=junk_ask_stale
+n: Haven't seen any {item} in ages. Still want me to keep it away from you? Yes or no.
+n: Quick check: is {item} still junk to you? Yes or no.
+k: Still want {item} kept away, {me}? Yes or no.
