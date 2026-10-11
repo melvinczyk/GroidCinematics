@@ -1,0 +1,922 @@
+# Wisp relic knowledge. Facts from the pack's relic_changes.md, relic_stat_sheet.md and config/*relics yaml. Format as wisp_items.txt.
+
+=relic_info_amphibian_boot
+@ any
+~ relics:amphibian_boot
+n: Amphibian Boot abilities by unlock level: swimming (lvl 0), slipping (lvl 0), gills (lvl 0).
+n: Amphibian Boot XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Amphibian Boot chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Amphibian Boot swimming, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 15-35 (at max 105); speed 0.005-0.01 (at max 0.035).
+n: Amphibian Boot slipping, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 15-25 (at max 62.5); speed 0.005-0.01 (at max 0.025).
+n: Amphibian Boot gills, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: chance 0.01-0.1 (at max 0.45).
+s: I have heard of Amphibian Boot. It needs real patience and a lot of experience.
+k: Amphibian Boot suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_aqua_walker
+@ any
+~ relics:aqua_walker
+n: Aqua Walker abilities by unlock level: walking (lvl 0).
+n: Aqua Walker XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Aqua Walker chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Aqua Walker walking, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: time 30-60 (at max 120).
+s: Aqua Walker. It does not level itself, you know.
+k: Whatever Aqua Walker becomes, {me}, I will be next to you while it learns.
+
+=relic_info_arrow_quiver
+@ any
+~ relics:arrow_quiver
+n: Arrow Quiver abilities by unlock level: receptacle (lvl 0), leap (lvl 5), agility (lvl 10), rain (lvl 15).
+n: Arrow Quiver XP to reach max relic level 20: now 244,000, was 122,000 in this pack.
+n: Arrow Quiver chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Arrow Quiver receptacle, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: slots 2-5 (at max 15).
+n: Arrow Quiver leap, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 4-6 (at max 12); multiplier 0.15-0.25 (at max 0.625); cooldown 15-12 (at max 0).
+n: Arrow Quiver has 20 relic levels and needs 244,000 XP. Leap needs lvl 5, agility lvl 10 and rain lvl 15, so most of it is long term.
+s: A relic, Arrow Quiver. Wear it long enough and it may start to matter.
+k: Keep Arrow Quiver equipped, {me}, and let it earn its levels.
+
+=relic_info_bastion_ring
+@ any
+~ relics:bastion_ring
+n: Bastion Ring abilities by unlock level: compass (lvl 0), trade (lvl 5).
+n: Bastion Ring XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Bastion Ring chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Bastion Ring trade, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: rolls 0-1 (at max 11).
+n: Bastion Ring's trade ability unlocks at relic lvl 5 with 0-1 rolls, +1 per level. 89,000 XP to max.
+s: Bastion Ring. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Bastion Ring with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_blazing_flask
+@ any
+~ relics:blazing_flask
+n: Blazing Flask abilities by unlock level: bonfire (lvl 0).
+n: Blazing Flask XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Blazing Flask chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Blazing Flask bonfire, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: step 1-2.5 (at max 5); speed 0.01-0.05 (at max 1); height 3-5 (at max 15).
+s: I have heard of Blazing Flask. It needs real patience and a lot of experience.
+k: Blazing Flask suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_chorus_inhibitor
+@ any
+~ relics:chorus_inhibitor
+n: Chorus Inhibitor abilities by unlock level: blink (lvl 0).
+n: Chorus Inhibitor XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Chorus Inhibitor chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Chorus Inhibitor blink, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: distance 16-32 (at max 96); cooldown 5-10 (at max 5).
+n: Chorus Inhibitor blink distance rolls 16-32 with a 5-10 cooldown that falls 0.5 per level. 62,000 XP to max.
+s: Chorus Inhibitor. It does not level itself, you know.
+k: Whatever Chorus Inhibitor becomes, {me}, I will be next to you while it learns.
+
+=relic_info_drowned_belt
+@ any
+~ relics:drowned_belt
+n: Drowned Belt abilities by unlock level: slots (lvl 0), anchor (lvl 0), pressure (lvl 0), riptide (lvl 0).
+n: Drowned Belt XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Drowned Belt chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Drowned Belt slots, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: charm 0-2 (at max 12).
+n: Drowned Belt anchor, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: sinking 5-3 (at max 2); slowness 0.5-0.25 (at max -0.25).
+n: Drowned Belt slots charm starts 0-2 and gains 1 per level. Riptide cooldown starts 10-5 and falls by 0.5 per level.
+s: A relic, Drowned Belt. Wear it long enough and it may start to matter.
+k: Keep Drowned Belt equipped, {me}, and let it earn its levels.
+
+=relic_info_elytra_booster
+@ any
+~ relics:elytra_booster
+n: Elytra Booster abilities by unlock level: boost (lvl 0).
+n: Elytra Booster XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Elytra Booster chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Elytra Booster boost, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: speed 1.1-1.5 (at max 3); capacity 50-100 (at max 350).
+n: Elytra Booster boost speed rolls 1.1-1.5 and capacity 50-100, both growing with level. 62,000 XP to max, double what it was before.
+s: Elytra Booster. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Elytra Booster with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_enders_hand
+@ any
+~ relics:enders_hand
+n: Ender's Hand abilities by unlock level: neutrality (lvl 0), swap (lvl 0).
+n: Ender's Hand XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Ender's Hand chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Ender's Hand swap, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: distance 16-32 (at max 80).
+n: Ender's Hand swap distance rolls 16-32. Neutrality has no numbers in the config. 62,000 XP to max.
+s: I have heard of Ender's Hand. It needs real patience and a lot of experience.
+k: Ender's Hand suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_holy_locket
+@ any
+~ relics:holy_locket
+n: Holy Locket abilities by unlock level: belief (lvl 0), repentance (lvl 5), blessing (lvl 10).
+n: Holy Locket XP to reach max relic level 15: now 138,000, was 69,000 in this pack.
+n: Holy Locket chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Holy Locket belief, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: amount 0.1-0.25 (at max 0.5); count 1-3 (at max 6); radius 3-6 (at max 18).
+n: Holy Locket repentance, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: damage 0.1-0.2 (at max 0.4); radius 2-6 (at max 15).
+n: Holy Locket has 15 relic levels and needs 138,000 XP to max. Repentance unlocks at relic lvl 5 and blessing at lvl 10.
+s: Holy Locket. It does not level itself, you know.
+k: Whatever Holy Locket becomes, {me}, I will be next to you while it learns.
+
+=relic_info_horse_flute
+@ any
+~ relics:horse_flute
+n: Horse Flute abilities by unlock level: paddock (lvl 0), heal (lvl 5).
+n: Horse Flute XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Horse Flute chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Horse Flute heal, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: amount 0.01-0.1 (at max 1.1).
+s: A relic, Horse Flute. Wear it long enough and it may start to matter.
+k: Keep Horse Flute equipped, {me}, and let it earn its levels.
+
+=relic_info_hunter_belt
+@ any
+~ relics:hunter_belt
+n: Hunter Belt abilities by unlock level: slots (lvl 0), training (lvl 0).
+n: Hunter Belt XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Hunter Belt chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Hunter Belt slots, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: charm 1-2 (at max 12).
+n: Hunter Belt training, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 0.3-0.5 (at max 0.75).
+n: Hunter Belt slots charm starts 1-2 and gains 1 per level, and training damage rolls 0.3-0.5. 62,000 XP to max.
+s: Hunter Belt. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Hunter Belt with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_ice_breaker
+@ any
+~ relics:ice_breaker
+n: Ice Breaker abilities by unlock level: sustainability (lvl 0), impact (lvl 0).
+n: Ice Breaker XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Ice Breaker chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Ice Breaker sustainability, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: modifier 0.75-0.5 (at max 0).
+n: Ice Breaker impact, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 2.5-5 (at max 17.5); size 2.5-5 (at max 20).
+s: I have heard of Ice Breaker. It needs real patience and a lot of experience.
+k: Ice Breaker suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_ice_skates
+@ any
+~ relics:ice_skates
+n: Ice Skates abilities by unlock level: skating (lvl 0), ram (lvl 5).
+n: Ice Skates XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Ice Skates chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Ice Skates skating, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 25-50 (at max 100); speed 0.01-0.035 (at max 0.0875).
+n: Ice Skates ram, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: damage 0.05-0.25 (at max 0.5).
+s: Ice Skates. It does not level itself, you know.
+k: Whatever Ice Skates becomes, {me}, I will be next to you while it learns.
+
+=relic_info_infinity_ham
+@ any
+~ relics:infinity_ham
+n: Infinity Ham abilities by unlock level: autophagy (lvl 0), infusion (lvl 5).
+n: Infinity Ham XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Infinity Ham chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Infinity Ham autophagy, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: feed 1-2 (at max 5).
+n: Infinity Ham infusion, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 1-3.5 (at max 21).
+s: A relic, Infinity Ham. Wear it long enough and it may start to matter.
+k: Keep Infinity Ham equipped, {me}, and let it earn its levels.
+
+=relic_info_jellyfish_necklace
+@ any
+~ relics:jellyfish_necklace
+n: Jellyfish Necklace abilities by unlock level: unsinkable (lvl 0), shock (lvl 0), paralysis (lvl 5).
+n: Jellyfish Necklace XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Jellyfish Necklace chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Jellyfish Necklace shock, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 0.5-2.5 (at max 7.5).
+n: Jellyfish Necklace paralysis, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 0.5-1.5 (at max 3).
+s: Jellyfish Necklace. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Jellyfish Necklace with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_leather_belt
+@ any
+~ relics:leather_belt
+n: Leather Belt abilities by unlock level: slots (lvl 0).
+n: Leather Belt XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Leather Belt chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Leather Belt slots, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: charm 1-3 (at max 13).
+n: Leather Belt slots charm starts 1-3 and gains 1 per level. 62,000 XP to max, double what it was.
+s: I have heard of Leather Belt. It needs real patience and a lot of experience.
+k: Leather Belt suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_magic_mirror
+@ any
+~ relics:magic_mirror
+n: Magic Mirror abilities by unlock level: teleport (lvl 0).
+n: Magic Mirror XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Magic Mirror chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Magic Mirror teleport, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: distance 500-1000 (at max 6000); cooldown 60-120 (at max 60).
+n: Magic Mirror teleport distance rolls 500-1000 and cooldown 60-120, so it is a long-range hop. It needs 89,000 XP to max after the pack's changes.
+s: Magic Mirror. It does not level itself, you know.
+k: Whatever Magic Mirror becomes, {me}, I will be next to you while it learns.
+
+=relic_info_magma_walker
+@ any
+~ relics:magma_walker
+n: Magma Walker abilities by unlock level: heat resistance (lvl 0), pace (lvl 0).
+n: Magma Walker XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Magma Walker chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Magma Walker pace, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: time 20-50 (at max 100).
+s: A relic, Magma Walker. Wear it long enough and it may start to matter.
+k: Keep Magma Walker equipped, {me}, and let it earn its levels.
+
+=relic_info_midnight_robe
+@ any
+~ relics:midnight_robe
+n: Midnight Robe abilities by unlock level: vanish (lvl 0), backstab (lvl 0).
+n: Midnight Robe XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Midnight Robe chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Midnight Robe vanish, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: light 1-2 (at max 12); speed 0.15-0.25 (at max 0.375).
+n: Midnight Robe backstab, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 0.5-0.75 (at max 1.12); distance 15-20 (at max 15).
+n: Midnight Robe vanish speed is capped at 0.6 and backstab damage at 1.25 in the config. 62,000 XP to max.
+s: Midnight Robe. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Midnight Robe with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_rage_glove
+@ any
+~ relics:rage_glove
+n: Rage Glove abilities by unlock level: rage (lvl 0), phlebotomy (lvl 5), spurt (lvl 10).
+n: Rage Glove XP to reach max relic level 20: now 244,000, was 122,000 in this pack.
+n: Rage Glove chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Rage Glove rage, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 2-4 (at max 8); incoming damage 0.05-0.025 (at max 0.0375); dealt damage 0.02-0.04 (at max 0.06).
+n: Rage Glove phlebotomy, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: heal 0.0001-0.00025 (at max 0.0005); attack speed 0.005-0.01 (at max 0.015); movement speed 0.01-0.025 (at max 0.05).
+n: Rage Glove has 20 relic levels and 244,000 XP to max. Phlebotomy opens at relic lvl 5 and spurt at lvl 10.
+s: I have heard of Rage Glove. It needs real patience and a lot of experience.
+k: Rage Glove suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_reflection_necklace
+@ any
+~ relics:reflection_necklace
+n: Reflection Necklace abilities by unlock level: explode (lvl 0).
+n: Reflection Necklace XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Reflection Necklace chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Reflection Necklace explode, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 0.25-0.5 (at max 3); stun 0.05-0.25 (at max 0.875); capacity 20-60 (at max 270).
+s: Reflection Necklace. It does not level itself, you know.
+k: Whatever Reflection Necklace becomes, {me}, I will be next to you while it learns.
+
+=relic_info_roller_skates
+@ any
+~ relics:roller_skates
+n: Roller Skates abilities by unlock level: skating (lvl 0).
+n: Roller Skates XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Roller Skates chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Roller Skates skating, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 15-35 (at max 105); speed 0.001-0.005 (at max 0.0125).
+s: A relic, Roller Skates. Wear it long enough and it may start to matter.
+k: Keep Roller Skates equipped, {me}, and let it earn its levels.
+
+=relic_info_shadow_glaive
+@ any
+~ relics:shadow_glaive
+n: Shadow Glaive abilities by unlock level: glaive (lvl 0), saw (lvl 5).
+n: Shadow Glaive XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Shadow Glaive chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Shadow Glaive glaive, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 2-5 (at max 15); recharge 30-10 (at max 1); bounces 3-5 (at max 15).
+n: Shadow Glaive saw, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: damage 0.75-1.5 (at max 4.5); speed 20-15 (at max 5).
+s: Shadow Glaive. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Shadow Glaive with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_space_dissector
+@ any
+~ relics:space_dissector
+n: Space Dissector abilities by unlock level: dissection (lvl 0).
+n: Space Dissector XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Space Dissector chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Space Dissector dissection, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: distance 16-32 (at max 112); time 5-10 (at max 60).
+s: I have heard of Space Dissector. It needs real patience and a lot of experience.
+k: Space Dissector suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_spatial_sign
+@ any
+~ relics:spatial_sign
+n: Spatial Sign abilities by unlock level: seal (lvl 0).
+n: Spatial Sign XP to reach max relic level 10: now 89,000, was 44,500 in this pack.
+n: Spatial Sign chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Spatial Sign seal, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: time 2-4 (at max 14).
+s: Spatial Sign. It does not level itself, you know.
+k: Whatever Spatial Sign becomes, {me}, I will be next to you while it learns.
+
+=relic_info_spore_sack
+@ any
+~ relics:spore_sack
+n: Spore Sack abilities by unlock level: spore (lvl 0), buffer (lvl 5), multiplying (lvl 10), explosion (lvl 15).
+n: Spore Sack XP to reach max relic level 20: now 244,000, was 122,000 in this pack.
+n: Spore Sack chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Spore Sack spore, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 2-4 (at max 12); damage 0.25-0.5 (at max 1); size 0.1-0.5 (at max 1.25).
+n: Spore Sack buffer, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: chance 0.025-0.075 (at max 0.15); capacity 2-5 (at max 15).
+n: Spore Sack has four abilities and unlocks them at relic lvls 0, 5, 10 and 15. It needs 244,000 XP to reach its max of 20.
+s: A relic, Spore Sack. Wear it long enough and it may start to matter.
+k: Keep Spore Sack equipped, {me}, and let it earn its levels.
+
+=relic_info_wool_mitten
+@ any
+~ relics:wool_mitten
+n: Wool Mitten abilities by unlock level: mold (lvl 0).
+n: Wool Mitten XP to reach max relic level 10: now 62,000, was 31,000 in this pack.
+n: Wool Mitten chest odds, per matching chest roll: now 1 in 300, was 1 in 40.
+n: Wool Mitten mold, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage 0.05-0.25 (at max 0.5); freeze 1-2 (at max 8); size 12-32 (at max 96).
+s: Wool Mitten. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Wool Mitten with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_apostle_of_decay
+@ any
+~ marrelics:apostle_of_decay
+n: Apostle of Decay abilities by unlock level: decay (lvl 0), rot (lvl 5), communion (lvl 10).
+n: Apostle of Decay XP to reach max relic level 15: now 1,336,050, was 44,535 in this pack.
+n: Apostle of Decay is boss drop only in this pack: it comes from Maledictus. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Apostle of Decay decay, unlocks at relic lvl 0, ability max lvl 15. Starts rolled as: damage 0.1-1 (at max 2.5); mana cost per sec 2-5 (at max 10.4); radius 5-10 (at max 18.3).
+n: Apostle of Decay rot, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: healing reduction 5-20 (at max 45).
+n: Apostle of Decay config limits: rot healing reduction hard cap 60.
+s: I have heard of Apostle of Decay. It needs real patience and a lot of experience.
+k: Apostle of Decay suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_blood_rapier
+@ any
+~ marrelics:blood_rapier
+n: Blood Rapier abilities by unlock level: blood empowerment (lvl 0), bleeding (lvl 5).
+n: Blood Rapier XP to reach max relic level 15: now 1,336,050, was 44,535 in this pack.
+n: Blood Rapier is boss drop only in this pack: it comes from the Ancient Remnant. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Blood Rapier blood empowerment, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage per 10k lp 0.05-0.25 (at max 0.917).
+n: Blood Rapier bleeding, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 8-14 (at max 20).
+s: Blood Rapier. It does not level itself, you know.
+k: Whatever Blood Rapier becomes, {me}, I will be next to you while it learns.
+
+=relic_info_blood_shield_ring
+@ any
+~ marrelics:blood_shield_ring
+n: Blood Shield Ring abilities by unlock level: blood shield (lvl 0), devour (lvl 5).
+n: Blood Shield Ring XP to reach max relic level 10: now 1,335,000, was 44,500 in this pack.
+n: Blood Shield Ring chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Blood Shield Ring blood shield, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: lp cost 400-300 (at max 133); absorption 0.1-0.25 (at max 1.03).
+n: Blood Shield Ring devour, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: lp multiplier 5-25 (at max 50).
+s: A relic, Blood Shield Ring. Wear it long enough and it may start to matter.
+k: Keep Blood Shield Ring equipped, {me}, and let it earn its levels.
+
+=relic_info_bloodgrimoire
+@ any
+~ marrelics:bloodgrimoire
+n: Blood Grimoire abilities by unlock level: bloodmagic (lvl 0), crimsonconvergence (lvl 5), bloodsentence (lvl 8).
+n: Blood Grimoire XP to reach max relic level 15: now 267,210, was 44,535 in this pack.
+n: Blood Grimoire is boss drop only in this pack: it comes from Scylla. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Blood Grimoire bloodmagic, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: lpconversion 500-300 (at max 200); blooddamage 0.1-0.2 (at max 0.35).
+n: Blood Grimoire crimsonconvergence, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 10-15 (at max 20); damage 0.0125-0.0187 (at max 0.025); lpcost 5000-3000 (at max 1000).
+n: Blood Grimoire bloodsentence, unlocks at relic lvl 8, ability max lvl 10. Starts rolled as: duration 8-12 (at max 16); damage 0.1-0.18 (at max 0.3); cooldown 270-180 (at max 120).
+s: Blood Grimoire. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Blood Grimoire with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_crimson_shield
+@ any
+~ marrelics:crimson_shield
+n: Crimson Shield abilities by unlock level: damage block (lvl 0), active guard (lvl 5).
+n: Crimson Shield XP to reach max relic level 20: now 1,334,400, was 44,480 in this pack.
+n: Crimson Shield chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Crimson Shield damage block, unlocks at relic lvl 0, ability max lvl 15. Starts rolled as: block chance 15-25 (at max 50); block amount 2-4 (at max 34).
+n: Crimson Shield active guard, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 3-5 (at max 10); hp percent block 2-4 (at max 50); cooldown 90-75 (at max 50).
+n: Crimson Shield block chance starts 15-25, +3 per level, and caps at 50. Active guard needs relic lvl 5, with a 90-75 cooldown dropping to 50.
+s: I have heard of Crimson Shield. It needs real patience and a lot of experience.
+k: Crimson Shield suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_damons_blessing
+@ any
+~ marrelics:damons_blessing
+n: Damon's Blessing abilities by unlock level: vampire (lvl 0), satanic wrath (lvl 5).
+n: Damon's Blessing XP to reach max relic level 15: now 267,210, was 44,535 in this pack.
+n: Damon's Blessing chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Damon's Blessing vampire, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: lifesteal 5-8 (at max 14); radius 9-9 (at max 9).
+n: Damon's Blessing satanic wrath, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 6-6 (at max 6); cooldown 120-120 (at max 20); bonus lifesteal 25-25 (at max 45).
+n: Damon's Blessing lifesteal is capped at 14 and satanic wrath bonus lifesteal at 45 in the config. Wrath cooldown falls from 120 by 10 per level.
+s: Damon's Blessing. It does not level itself, you know.
+k: Whatever Damon's Blessing becomes, {me}, I will be next to you while it learns.
+
+=relic_info_dead_light_lantern
+@ any
+~ marrelics:dead_light_lantern
+n: Dead Light Lantern abilities by unlock level: sever (lvl 0), swap (lvl 5), creep (lvl 10), haunt (lvl 10).
+n: Dead Light Lantern XP to reach max relic level 30: now 267,750, was 44,625 in this pack.
+n: Dead Light Lantern chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Dead Light Lantern sever, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: steal percent 0.35-0.45 (at max 0.62); lifespan 20-25 (at max 30.5); cooldown 90-76 (at max 58).
+n: Dead Light Lantern swap, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: cooldown 12-9 (at max 5.7); grace 0.5-1 (at max 1.55).
+n: Dead Light Lantern is the deepest sheet: haunt clones start at 3 and grow to 5, share of your stats 0.28-0.34 up to 0.48, haunt cooldown 150-130 down to 90. Haunt needs relic lvl 10.
+s: A relic, Dead Light Lantern. Wear it long enough and it may start to matter.
+k: Keep Dead Light Lantern equipped, {me}, and let it earn its levels.
+
+=relic_info_demonic_crown
+@ any
+~ marrelics:demonic_crown
+n: Demonic Crown abilities by unlock level: scorched earth (lvl 0), doom (lvl 10).
+n: Demonic Crown XP to reach max relic level 15: now 1,336,050, was 44,535 in this pack.
+n: Demonic Crown is boss drop only in this pack: it comes from Ignis. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Demonic Crown scorched earth, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 8-12 (at max 17); damage 2-4 (at max 7); cooldown 100-70 (at max 36).
+n: Demonic Crown doom, unlocks at relic lvl 10, ability max lvl 10. Starts rolled as: duration 8-13 (at max 20); percent damage 0.5-1 (at max 2.1); cooldown 1000-800 (at max 550).
+s: Demonic Crown. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Demonic Crown with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_heart_of_monster
+@ any
+~ marrelics:heart_of_monster
+n: Heart of the Monster abilities by unlock level: vitality surge (lvl 0), desperate recovery (lvl 5).
+n: Heart of the Monster XP to reach max relic level 25: now 267,000, was 44,500 in this pack.
+n: Heart of the Monster chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Heart of the Monster vitality surge, unlocks at relic lvl 0, ability max lvl 20. Starts rolled as: health bonus 6-12 (at max 60); regeneration 0.3-0.6 (at max 3).
+n: Heart of the Monster desperate recovery, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: heal boost 0.35-0.7 (at max 3).
+n: Heart of the Monster health bonus is capped at 60 and regeneration at 3, which the config reaches by ability level 20 for health. Heal boost caps at 3.
+s: I have heard of Heart of the Monster. It needs real patience and a lot of experience.
+k: Heart of the Monster suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_ichor_vessel
+@ any
+~ marrelics:ichor_vessel
+n: Ichor Vessel abilities by unlock level: golden blood (lvl 0), ascension (lvl 5), not today (lvl 10).
+n: Ichor Vessel XP to reach max relic level 30: now 1,338,750, was 44,625 in this pack.
+n: Ichor Vessel chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Ichor Vessel golden blood, unlocks at relic lvl 0, ability max lvl 20. Starts rolled as: fill rate 8-7.2 (at max 5.5); absorb rate 2-2.3 (at max 3.46); threshold 0.32-0.35 (at max 0.456).
+n: Ichor Vessel ascension, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: speed per ichor 0.004-0.0045 (at max 0.0061); duration 6-7 (at max 9.1); recoil per ichor 0.01-0.009 (at max 0.0058).
+n: Ichor Vessel ascension damage per ichor is capped at 0.014 and not today cooldown has a floor of 90 in the config. Golden blood capacity climbs 40-48 to about 71.
+s: Ichor Vessel. It does not level itself, you know.
+k: Whatever Ichor Vessel becomes, {me}, I will be next to you while it learns.
+
+=relic_info_illusion_cape
+@ any
+~ marrelics:illusion_cape
+n: Illusion Cape abilities by unlock level: illusion (lvl 0), immaterial (lvl 5), fracture (lvl 10), false reflection (lvl 15).
+n: Illusion Cape XP to reach max relic level 35: now 266,070, was 44,345 in this pack.
+n: Illusion Cape chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Illusion Cape illusion, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage multiplier 0.15-0.25 (at max 0.6); cooldown 90-75 (at max 35); vulnerability 2-2.3 (at max 1.3).
+n: Illusion Cape immaterial, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: dodge chance 10-20 (at max 30).
+n: Illusion Cape dodge chance is capped at 30, and the illusion cooldown is floored at 35 in the config. Fracture and false reflection unlock at relic lvl 10 and 15.
+s: A relic, Illusion Cape. Wear it long enough and it may start to matter.
+k: Keep Illusion Cape equipped, {me}, and let it earn its levels.
+
+=relic_info_immune_bar
+@ any
+~ marrelics:immune_bar
+n: Immune Bar abilities by unlock level: spell immune (lvl 0).
+n: Immune Bar XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Immune Bar chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Immune Bar spell immune, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 3-6 (at max 10.4); cooldown 150-140 (at max 62.2); magic resistance 30-40 (at max 50).
+n: Immune Bar magic resistance starts 30-40 and caps at 50. The spell immune cooldown starts 150-140 and falls to about 62 at max.
+n: Immune Bar config limits: spell immune magic resistance hard cap 50.
+s: Immune Bar. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Immune Bar with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_inexhaustible_chalice
+@ any
+~ marrelics:inexhaustible_chalice
+n: Inexhaustible Chalice abilities by unlock level: blood feast (lvl 0), blood wrath (lvl 5).
+n: Inexhaustible Chalice XP to reach max relic level 9: now 266,976, was 44,496 in this pack.
+n: Inexhaustible Chalice has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Inexhaustible Chalice blood feast, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: cooldown 600-500 (at max 278); blood amount 2-2 (at max 10.9).
+n: Inexhaustible Chalice blood wrath, unlocks at relic lvl 5, ability max lvl 4. Starts rolled as: wrath level 1-1 (at max 5); duration 10-10 (at max 25).
+n: Inexhaustible Chalice blood feast cooldown starts 600-500 and drops about 22 per level. It has no chest entries, so it comes from somewhere other than chests.
+s: I have heard of Inexhaustible Chalice. It needs real patience and a lot of experience.
+k: Inexhaustible Chalice suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_last_pack_vertebra
+@ any
+~ marrelics:last_pack_vertebra
+n: Last Pack Vertebra abilities by unlock level: unreturning trail (lvl 0), three hides (lvl 5).
+n: Last Pack Vertebra XP to reach max relic level 15: now 267,210, was 44,535 in this pack.
+n: Last Pack Vertebra chest odds, per matching chest roll: now 1 in 312, was 1 in 25.
+n: Last Pack Vertebra unreturning trail, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: duration 7-9 (at max 12); trace bonus 0.05-0.07 (at max 0.13); cooldown 38-34 (at max 24).
+n: Last Pack Vertebra three hides, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: bleeding duration 2.5-3.5 (at max 6); survival stride 3.3-3 (at max 2.5); beast bonus 0.12-0.18 (at max 0.3).
+n: Last Pack Vertebra has the best chest odds of the Marrelics at 1 in 312 per matching chest, down from 1 in 25. Max level is 15.
+s: Last Pack Vertebra. It does not level itself, you know.
+k: Whatever Last Pack Vertebra becomes, {me}, I will be next to you while it learns.
+
+=relic_info_mana_break
+@ any
+~ marrelics:mana_break
+n: Mana Break abilities by unlock level: mana burn (lvl 0), arcane suppression (lvl 5).
+n: Mana Break XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Mana Break chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Mana Break mana burn, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: mana burn flat 2-5 (at max 11.7); mana burn percent 1.5-3 (at max 6.89).
+n: Mana Break arcane suppression, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: suppression percent 0-0 (at max 50).
+s: A relic, Mana Break. Wear it long enough and it may start to matter.
+k: Keep Mana Break equipped, {me}, and let it earn its levels.
+
+=relic_info_mana_flux_veil
+@ any
+~ marrelics:mana_flux_veil
+n: Mana Flux Veil abilities by unlock level: manashield (lvl 0).
+n: Mana Flux Veil XP to reach max relic level 10: now 1,335,000, was 44,500 in this pack.
+n: Mana Flux Veil chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Mana Flux Veil manashield, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: dmg per mana 0.5-0.8 (at max 3).
+s: Mana Flux Veil. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Mana Flux Veil with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_not_yet_dead_ring
+@ any
+~ marrelics:not_yet_dead_ring
+n: Not Yet Dead Ring abilities by unlock level: not fallen yet (lvl 0), falling fist (lvl 0), still falling (lvl 5).
+n: Not Yet Dead Ring XP to reach max relic level 20: now 266,880, was 44,480 in this pack.
+n: Not Yet Dead Ring chest odds, per matching chest roll: now 1 in 625/1 in 417, was 1 in 50/1 in 33.
+n: Not Yet Dead Ring not fallen yet, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: distance 4.5-5 (at max 8); rewind 2-2.4 (at max 3); cooldown 27-25 (at max 45).
+n: Not Yet Dead Ring falling fist, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: chance 12-15 (at max 30); stun 0.3-0.4 (at max 0.7).
+n: Not Yet Dead Ring: falling fist chance caps at 30 and still falling dodge at 20, and the dash cooldown has a floor of 45 even though levels would push it toward 15.
+s: I have heard of Not Yet Dead Ring. It needs real patience and a lot of experience.
+k: Not Yet Dead Ring suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_oblivion_scepter
+@ any
+~ marrelics:oblivion_scepter
+n: Oblivion Scepter abilities by unlock level: arcane orb (lvl 0), mana echo (lvl 5), sanity eclipse (lvl 10).
+n: Oblivion Scepter XP to reach max relic level 20: now 1,334,400, was 44,480 in this pack.
+n: Oblivion Scepter chest odds, per matching chest roll: now 1 in 625, was 1 in 50.
+n: Oblivion Scepter arcane orb, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: mana ratio 3-3.6 (at max 7.5); cooldown 2-2 (at max 0.75).
+n: Oblivion Scepter mana echo, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: echo return 15-16 (at max 40.5); echo chance 10-11 (at max 30.5).
+n: Oblivion Scepter arcane orb mana per shot is capped at 7.5 and the orb cooldown is floored at 0.75. Sanity eclipse arrives at relic lvl 10.
+s: Oblivion Scepter. It does not level itself, you know.
+k: Whatever Oblivion Scepter becomes, {me}, I will be next to you while it learns.
+
+=relic_info_prism_of_retribution
+@ any
+~ marrelics:prism_of_retribution
+n: Prism of Retribution abilities by unlock level: facets of wrath (lvl 0), solitary verdict (lvl 0).
+n: Prism of Retribution XP to reach max relic level 15: now 1,336,050, was 44,535 in this pack.
+n: Prism of Retribution chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Prism of Retribution facets of wrath, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: absorb percent 2-7 (at max 27).
+n: Prism of Retribution solitary verdict, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: bonus damage 1-3 (at max 7.44).
+n: Prism of Retribution config limits: facets of wrath absorb percent hard cap 30.
+s: A relic, Prism of Retribution. Wear it long enough and it may start to matter.
+k: Keep Prism of Retribution equipped, {me}, and let it earn its levels.
+
+=relic_info_rime_giant_bracer
+@ any
+~ marrelics:rime_giant_bracer
+n: Rime Giant Bracer abilities by unlock level: primordial cold (lvl 0), rimed wounds (lvl 5).
+n: Rime Giant Bracer XP to reach max relic level 20: now 126,000, was 21,000 in this pack.
+n: Rime Giant Bracer chest odds, per matching chest roll: now 1 in 500/1 in 417, was 1 in 40/1 in 33.
+n: Rime Giant Bracer primordial cold, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: slow 12-15 (at max 24).
+n: Rime Giant Bracer rimed wounds, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: healing reduction 8-10 (at max 17).
+n: Rime Giant Bracer is the cheap Marrelic: 126,000 XP to max, up from 21,000. Slow caps at 24 and healing reduction at 17 in the config.
+s: Rime Giant Bracer. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Rime Giant Bracer with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_salted_shiv
+@ any
+~ marrelics:salted_shiv
+n: Salted Shiv abilities by unlock level: stat steal (lvl 0), speed steal (lvl 5), shadow dance (lvl 10).
+n: Salted Shiv XP to reach max relic level 25: now 267,000, was 44,500 in this pack.
+n: Salted Shiv chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Salted Shiv stat steal, unlocks at relic lvl 0, ability max lvl 15. Starts rolled as: duration 7-13 (at max 46.3).
+n: Salted Shiv speed steal, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: attack speed 0-0 (at max 0.05).
+n: Salted Shiv shadow dance, unlocks at relic lvl 10, ability max lvl 10. Starts rolled as: duration 4-8 (at max 12); regeneration 0.5-1.5 (at max 2.5); cooldown 125-100 (at max 50).
+s: I have heard of Salted Shiv. It needs real patience and a lot of experience.
+k: Salted Shiv suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_seth_blade
+@ any
+~ marrelics:seth_blade
+n: Seth Blade abilities by unlock level: seths command (lvl 1).
+n: Seth Blade XP to reach max relic level 1: now 267,000, was 44,500 in this pack.
+n: Seth Blade has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Seth Blade seths command, unlocks at relic lvl 1, ability max lvl 1. Starts rolled as: health per kill 0.01-0.01 (at max 0.01); damage per kill 0.01-0.01 (at max 0.01).
+n: Seth Blade is a one-level relic: seth's command gives 0.01 health and 0.01 damage per kill. Needs 267,000 XP, and it has no chest drops.
+s: Seth Blade. It does not level itself, you know.
+k: Whatever Seth Blade becomes, {me}, I will be next to you while it learns.
+
+=relic_info_shade_blade
+@ any
+~ marrelics:shade_blade
+n: Shade Blade abilities by unlock level: shadow void (lvl 0).
+n: Shade Blade XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Shade Blade chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Shade Blade shadow void, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: invis duration 10-15 (at max 26.1); cooldown 70-60 (at max 35); bonus damage 5-15 (at max 42.8).
+s: A relic, Shade Blade. Wear it long enough and it may start to matter.
+k: Keep Shade Blade equipped, {me}, and let it earn its levels.
+
+=relic_info_sunpiercer
+@ any
+~ marrelics:sunpiercer
+n: Sunpiercer abilities by unlock level: slayer (lvl 0).
+n: Sunpiercer XP to reach max relic level 20: now 266,880, was 44,480 in this pack.
+n: Sunpiercer has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Sunpiercer slayer, unlocks at relic lvl 0, ability max lvl 20. Starts rolled as: bonus damage 30-30 (at max 120).
+n: Sunpiercer slayer gives 30 bonus physical damage per ability level, hard capped at 120 in the config, so a few levels already reach the ceiling.
+n: Sunpiercer config limits: slayer bonus damage hard cap 120.
+s: Sunpiercer. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Sunpiercer with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_war_helmet
+@ any
+~ marrelics:war_helmet
+n: War Helmet abilities by unlock level: duelists advantage (lvl 0), grand duel (lvl 5), immortal duel (lvl 15).
+n: War Helmet XP to reach max relic level 16: now 267,360, was 44,560 in this pack.
+n: War Helmet chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: War Helmet duelists advantage, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: damage reduction 0.05-0.1 (at max 0.25); detection radius 5-5 (at max 5).
+n: War Helmet grand duel, unlocks at relic lvl 5, ability max lvl 10. Starts rolled as: duration 4-6 (at max 12.7); arena radius 6-11 (at max 11); cooldown 700-400 (at max 300).
+n: War Helmet grand duel cooldown starts 700-400, falls 20 per level, and is floored at 300 in the config. Victory reward is capped at 1.5. Immortal duel unlocks at relic lvl 15.
+s: I have heard of War Helmet. It needs real patience and a lot of experience.
+k: War Helmet suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_axolotl_cream
+@ any
+~ morerelics:axolotl_cream
+n: Axolotl Cream abilities by unlock level: mend moisturize (lvl 0).
+n: Axolotl Cream XP to reach max relic level 3: now 266,994, was 44,499 in this pack.
+n: Axolotl Cream chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Axolotl Cream mend moisturize, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: multip 0.6-1 (at max 1.3).
+s: Axolotl Cream. It does not level itself, you know.
+k: Whatever Axolotl Cream becomes, {me}, I will be next to you while it learns.
+
+=relic_info_biojoint
+@ any
+~ morerelics:biojoint
+n: Biojoint abilities by unlock level: suspension (lvl 0), cyberpsychosis (lvl 5).
+n: Biojoint XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Biojoint chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Biojoint suspension, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: max reduction 10-15 (at max 35); min reduction 4-6 (at max 16).
+n: Biojoint cyberpsychosis, unlocks at relic lvl 5, ability max lvl 3. Starts rolled as: duration 4-7 (at max 13); chance 3-5 (at max 8).
+n: Biojoint suspension max reduction 10-15 gains +4 per level to 35 at ability level 5. Cyberpsychosis is the same chance and duration pair also on Bionic Eye and Vertebrax.
+s: A relic, Biojoint. Wear it long enough and it may start to matter.
+k: Keep Biojoint equipped, {me}, and let it earn its levels.
+
+=relic_info_bionic_eye
+@ any
+~ morerelics:bionic_eye
+n: Bionic Eye abilities by unlock level: seeker (lvl 0), cyberpsychosis (lvl 5).
+n: Bionic Eye XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Bionic Eye chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Bionic Eye seeker, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: duration 10-15 (at max 40); cooldown 120-100 (at max 50); range 12-15 (at max 30).
+n: Bionic Eye cyberpsychosis, unlocks at relic lvl 5, ability max lvl 3. Starts rolled as: duration 4-7 (at max 13); chance 3-5 (at max 8).
+s: Bionic Eye. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Bionic Eye with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_converging_orb
+@ any
+~ morerelics:converging_orb
+n: Converging Orb abilities by unlock level: convergence (lvl 0).
+n: Converging Orb XP to reach max relic level 1: now 267,000, was 44,500 in this pack.
+n: Converging Orb has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Converging Orb has no numeric stats in the config, so its behaviour is not tunable. Needs 267,000 XP to hit lvl 1 and it has no chest drops.
+s: I have heard of Converging Orb. It needs real patience and a lot of experience.
+k: Converging Orb suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_crown_of_the_legend
+@ any
+~ morerelics:crown_of_the_legend
+n: Crown of the Legend abilities by unlock level: pig king (lvl 0), never die (lvl 3).
+n: Crown of the Legend XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Crown of the Legend chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Crown of the Legend pig king, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: perch 0.2-0.4 (at max 0.7).
+n: Crown of the Legend never die, unlocks at relic lvl 3, ability max lvl 5. Starts rolled as: potency 0.1-0.2 (at max 0.3).
+s: Crown of the Legend. It does not level itself, you know.
+k: Whatever Crown of the Legend becomes, {me}, I will be next to you while it learns.
+
+=relic_info_depleted_spool
+@ any
+~ morerelics:depleted_spool
+n: Depleted Spool abilities by unlock level: restoration (lvl 0).
+n: Depleted Spool XP to reach max relic level 1: now 267,000, was 44,500 in this pack.
+n: Depleted Spool chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Depleted Spool is a single-level relic costing 267,000 XP, with one ability, restoration, and no numeric stats to tune.
+s: A relic, Depleted Spool. Wear it long enough and it may start to matter.
+k: Keep Depleted Spool equipped, {me}, and let it earn its levels.
+
+=relic_info_eject_button
+@ any
+~ morerelics:eject_button
+n: Eject Button abilities by unlock level: nope (lvl 0).
+n: Eject Button XP to reach max relic level 3: now 266,994, was 44,499 in this pack.
+n: Eject Button chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Eject Button nope, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: speed 1.5-2 (at max 3.5).
+s: Eject Button. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Eject Button with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_epoch_apple
+@ any
+~ morerelics:epoch_apple
+n: Epoch Apple abilities by unlock level: persistent (lvl 0), ripen (lvl 8).
+n: Epoch Apple XP to reach max relic level 12: now 267,192, was 44,532 in this pack.
+n: Epoch Apple has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Epoch Apple persistent, unlocks at relic lvl 0, ability max lvl 8. Starts rolled as: cooldown 16-12 (at max 8).
+n: Epoch Apple ripen, unlocks at relic lvl 8, ability max lvl 4. Starts rolled as: cooldown 60-52 (at max 40).
+n: Epoch Apple persistent cooldown starts 16-12 and falls 0.5 per level. Ripen unlocks at relic lvl 8. It has no chest drops.
+s: I have heard of Epoch Apple. It needs real patience and a lot of experience.
+k: Epoch Apple suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_gravitum_glove
+@ any
+~ morerelics:gravitum_glove
+n: Gravitum Glove abilities by unlock level: all in (lvl 0), bonk (lvl 5).
+n: Gravitum Glove XP to reach max relic level 9: now 266,976, was 44,496 in this pack.
+n: Gravitum Glove chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Gravitum Glove all in, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: damage boost 1.4-1.7 (at max 2).
+n: Gravitum Glove bonk, unlocks at relic lvl 5, ability max lvl 4. Starts rolled as: duration 4-6 (at max 16); chance 3-5 (at max 10).
+s: Gravitum Glove. It does not level itself, you know.
+k: Whatever Gravitum Glove becomes, {me}, I will be next to you while it learns.
+
+=relic_info_gravitum_strider
+@ any
+~ morerelics:gravitum_strider
+n: Gravitum Strider abilities by unlock level: elevated steps (lvl 0), leap (lvl 5).
+n: Gravitum Strider XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Gravitum Strider chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Gravitum Strider elevated steps, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: gravity reduction 30-40 (at max 60).
+n: Gravitum Strider leap, unlocks at relic lvl 5, ability max lvl 3. Starts rolled as: jump force 0.2-0.28 (at max 0.4).
+n: Gravitum Strider elevated steps gravity reduction rolls 30-40, +4 per level to 60 at ability level 5. Leap unlocks at relic lvl 5.
+s: A relic, Gravitum Strider. Wear it long enough and it may start to matter.
+k: Keep Gravitum Strider equipped, {me}, and let it earn its levels.
+
+=relic_info_guts_orb
+@ any
+~ morerelics:guts_orb
+n: Guts Orb abilities by unlock level: guts (lvl 0).
+n: Guts Orb XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Guts Orb chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Guts Orb guts, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: damage perchantage 0.2-0.4 (at max 0.65).
+n: Guts Orb extra damage starts 0.2-0.4, +0.05 per level to 0.65 at ability level 5. It needs 25,500 XP per step, so leveling is steady rather than fast.
+s: Guts Orb. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Guts Orb with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_king_crimson
+@ any
+~ morerelics:king_crimson
+n: King Crimson abilities by unlock level: epitaph (lvl 0), talk to the wind (lvl 3), the court (lvl 7).
+n: King Crimson XP to reach max relic level 14: now 266,742, was 44,457 in this pack.
+n: King Crimson is boss drop only in this pack: it comes from the Obliterator. Chests used to roll it at 1 in 40 or not at all, now never.
+n: King Crimson epitaph, unlocks at relic lvl 0, ability max lvl 4. Starts rolled as: cooldown 200-140 (at max 20).
+n: King Crimson talk to the wind, unlocks at relic lvl 3, ability max lvl 5. Starts rolled as: seconds 3-6 (at max 10); chance 2-4 (at max 9).
+n: King Crimson the court, unlocks at relic lvl 7, ability max lvl 5. Starts rolled as: threshold 9-14 (at max 22).
+s: I have heard of King Crimson. It needs real patience and a lot of experience.
+k: King Crimson suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_made_in_heaven
+@ any
+~ morerelics:made_in_heaven
+n: Made In Heaven abilities by unlock level: as one (lvl 0), zenith (lvl 5), condemn (lvl 8), divine judgement (lvl 12).
+n: Made In Heaven XP to reach max relic level 18: now 267,192, was 44,532 in this pack.
+n: Made In Heaven is boss drop only in this pack: it comes from the Ender Guardian. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Made In Heaven as one, unlocks at relic lvl 0, ability max lvl 8. Starts rolled as: accel cooldown 44-32 (at max 16); initial boost 0.03-0.06 (at max 0.1).
+n: Made In Heaven zenith, unlocks at relic lvl 5, ability max lvl 3. Starts rolled as: stat boost 0.08-0.14 (at max 0.2); revive cooldown 1200-860 (at max 740).
+n: Made In Heaven condemn, unlocks at relic lvl 8, ability max lvl 4. Starts rolled as: damage 4-6 (at max 8); cooldown 60-45 (at max 25).
+s: Made In Heaven. It does not level itself, you know.
+k: Whatever Made In Heaven becomes, {me}, I will be next to you while it learns.
+
+=relic_info_mass_gauntlet
+@ any
+~ morerelics:mass_gauntlet
+n: Mass Gauntlet abilities by unlock level: heavy hitter (lvl 0).
+n: Mass Gauntlet XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Mass Gauntlet is boss drop only in this pack: it comes from the Netherite Monstrosity. Chests used to roll it at 1 in 40 or not at all, now never.
+n: Mass Gauntlet heavy hitter, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: perch 6-10 (at max 18).
+s: A relic, Mass Gauntlet. Wear it long enough and it may start to matter.
+k: Keep Mass Gauntlet equipped, {me}, and let it earn its levels.
+
+=relic_info_moodworm
+@ any
+~ morerelics:moodworm
+n: Moodworm abilities by unlock level: moody (lvl 0), tranquillity (lvl 5).
+n: Moodworm XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Moodworm chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Moodworm moody, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: multip 0.1-0.15 (at max 0.25); reduction 10-15 (at max 26).
+s: Moodworm. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Moodworm with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_opal_necklace
+@ any
+~ morerelics:opal_necklace
+n: Opal Necklace abilities by unlock level: bubble shield (lvl 0).
+n: Opal Necklace XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Opal Necklace chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Opal Necklace bubble shield, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: cooldown 240-160 (at max 100).
+n: Opal Necklace bubble shield cooldown starts 240-160 and falls 20 per level, but the config floors it at 100, so the lowest you will see is 100.
+n: Opal Necklace config limits: bubble shield cooldown floor 100.
+s: I have heard of Opal Necklace. It needs real patience and a lot of experience.
+k: Opal Necklace suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_runic_plate
+@ any
+~ morerelics:runic_plate
+n: Runic Plate abilities by unlock level: head start (lvl 0), peaceland (lvl 4), blood bond (lvl 8).
+n: Runic Plate XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Runic Plate chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Runic Plate head start, unlocks at relic lvl 0, ability max lvl 4. Starts rolled as: damage reduction 24-34 (at max 50); hit count 1-2 (at max 4).
+n: Runic Plate peaceland, unlocks at relic lvl 4, ability max lvl 4. Starts rolled as: heal amount 0.8-1.1 (at max 1.5); overheal amount 4-6 (at max 8).
+n: Runic Plate head start damage reduction starts 24-34, +4 per level, and caps at 50. The reduced attack count starts 1-2 and reaches 4.
+s: Runic Plate. It does not level itself, you know.
+k: Whatever Runic Plate becomes, {me}, I will be next to you while it learns.
+
+=relic_info_sentient_rust
+@ any
+~ morerelics:sentient_rust
+n: Sentient Rust abilities by unlock level: corrosive (lvl 0).
+n: Sentient Rust XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Sentient Rust chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Sentient Rust corrosive, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: seconds 20-30 (at max 55).
+s: A relic, Sentient Rust. Wear it long enough and it may start to matter.
+k: Keep Sentient Rust equipped, {me}, and let it earn its levels.
+
+=relic_info_shieldweave_cape
+@ any
+~ morerelics:shieldweave_cape
+n: Shieldweave Cape abilities by unlock level: impact shield (lvl 0), dynamic thread (lvl 5).
+n: Shieldweave Cape XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Shieldweave Cape chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Shieldweave Cape impact shield, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: flat chance 3-6 (at max 10); per armor 0.15-0.3 (at max 0.5).
+n: Shieldweave Cape dynamic thread, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: perch 4-8 (at max 15.5).
+n: Shieldweave Cape dynamic thread percentage reaches 15.5 at ability max. Impact shield flat chance runs 3-6 up to 10 and per armor up to 0.5.
+s: Shieldweave Cape. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Shieldweave Cape with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_slumbering_amulet
+@ any
+~ morerelics:slumbering_amulet
+n: Slumbering Amulet abilities by unlock level: odd aura (lvl 0), awakening potential (lvl 10).
+n: Slumbering Amulet XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Slumbering Amulet has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Slumbering Amulet has odd aura at lvl 0 and awakening potential at relic lvl 10, which is also its max. Neither has numeric stats. No chest drops.
+s: I have heard of Slumbering Amulet. It needs real patience and a lot of experience.
+k: Slumbering Amulet suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_swiftedge
+@ any
+~ morerelics:swiftedge
+n: Swiftedge abilities by unlock level: head start (lvl 0), modal soul (lvl 4), blood bond (lvl 8).
+n: Swiftedge XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Swiftedge chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Swiftedge head start, unlocks at relic lvl 0, ability max lvl 4. Starts rolled as: damage perch 0.2-0.3 (at max 0.5); hit count 2-3 (at max 5).
+n: Swiftedge modal soul, unlocks at relic lvl 4, ability max lvl 4. Starts rolled as: speed perch 0.12-0.24 (at max 0.4).
+n: Swiftedge head start damage rolls 0.2-0.3 over 2-3 hits, and modal soul speed unlocks at relic lvl 4. Max relic level 8.
+s: Swiftedge. It does not level itself, you know.
+k: Whatever Swiftedge becomes, {me}, I will be next to you while it learns.
+
+=relic_info_thermoseismic_heart
+@ any
+~ morerelics:thermoseismic_heart
+n: Thermoseismic Heart abilities by unlock level: pyromania (lvl 0), thermal discharge (lvl 3), cyberpsychosis (lvl 7).
+n: Thermoseismic Heart XP to reach max relic level 10: now 267,000, was 44,500 in this pack.
+n: Thermoseismic Heart chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Thermoseismic Heart pyromania, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: duration 20-30 (at max 45).
+n: Thermoseismic Heart thermal discharge, unlocks at relic lvl 3, ability max lvl 4. Starts rolled as: damage 3-5 (at max 10); radius 1-2 (at max 3).
+n: Thermoseismic Heart cyberpsychosis, unlocks at relic lvl 7, ability max lvl 3. Starts rolled as: duration 4-7 (at max 13); chance 3-5 (at max 8).
+s: A relic, Thermoseismic Heart. Wear it long enough and it may start to matter.
+k: Keep Thermoseismic Heart equipped, {me}, and let it earn its levels.
+
+=relic_info_twin_fangs
+@ any
+~ morerelics:twin_fangs
+n: Twin Fangs abilities by unlock level: two fold (lvl 0), blindside (lvl 5).
+n: Twin Fangs XP to reach max relic level 5: now 267,000, was 44,500 in this pack.
+n: Twin Fangs has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Twin Fangs two fold, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: bigger strike per 60-62.5 (at max 70); smaller strike per 40-42.5 (at max 50).
+n: Twin Fangs two fold rolls bigger strike 60-62.5 and smaller strike 40-42.5, +1.5 per level. Blindside unlocks at relic lvl 5. No chest drops.
+s: Twin Fangs. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Twin Fangs with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_tyrant_mask
+@ any
+~ morerelics:tyrant_mask
+n: Tyrant Mask abilities by unlock level: regrets (lvl 0), revenge (lvl 0), monotony (lvl 0), futility (lvl 0).
+n: Tyrant Mask XP to reach max relic level 1: now 267,000, was 44,500 in this pack.
+n: Tyrant Mask chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Tyrant Mask regrets, unlocks at relic lvl 0, ability max lvl 10. Starts rolled as: debuff 20-20 (at max 20).
+n: Tyrant Mask is a single-level relic costing 267,000 XP with four abilities: regrets, revenge, monotony and futility. Regrets rolls a debuff of 20.
+s: I have heard of Tyrant Mask. It needs real patience and a lot of experience.
+k: Tyrant Mask suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_vertebrax
+@ any
+~ morerelics:vertebrax
+n: Vertebrax abilities by unlock level: inoculation (lvl 0), fortification (lvl 3), acquired immunity (lvl 5), cyberpsychosis (lvl 5).
+n: Vertebrax XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Vertebrax chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Vertebrax fortification, unlocks at relic lvl 3, ability max lvl 5. Starts rolled as: reduction 12-20 (at max 40); increase 15-25 (at max 50).
+n: Vertebrax cyberpsychosis, unlocks at relic lvl 5, ability max lvl 3. Starts rolled as: duration 4-7 (at max 13); chance 3-5 (at max 8).
+n: Vertebrax config limits: fortification reduction hard cap 50.
+s: Vertebrax. It does not level itself, you know.
+k: Whatever Vertebrax becomes, {me}, I will be next to you while it learns.
+
+=relic_info_weavers_spool
+@ any
+~ morerelics:weavers_spool
+n: Weaver's Spool abilities by unlock level: weaver (lvl 0), bind (lvl 0), soar (lvl 3), unravel (lvl 6).
+n: Weaver's Spool XP to reach max relic level 12: now 267,192, was 44,532 in this pack.
+n: Weaver's Spool has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Weaver's Spool weaver, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: passive regen time 7-5 (at max 3.5).
+n: Weaver's Spool bind, unlocks at relic lvl 0, ability max lvl 3. Starts rolled as: healing amount 2-4 (at max 5.5).
+n: Weaver's Spool has four abilities opening at relic lvls 0, 0, 3 and 6. Max relic level is 12. No chest drops.
+s: A relic, Weaver's Spool. Wear it long enough and it may start to matter.
+k: Keep Weaver's Spool equipped, {me}, and let it earn its levels.
+
+=relic_info_whims_of_fate
+@ any
+~ morerelics:whims_of_fate
+n: Whims of Fate abilities by unlock level: just one more (lvl 0).
+n: Whims of Fate XP to reach max relic level 8: now 267,000, was 44,500 in this pack.
+n: Whims of Fate chest odds, per matching chest roll: now 1 in 500, was 1 in 40.
+n: Whims of Fate just one more, unlocks at relic lvl 0, ability max lvl 8. Starts rolled as: damage reduction per 0.5-1 (at max 1.8).
+n: Whims of Fate just_one_more reduction per number starts 0.5-1 and gains 0.1 per level up to 1.8 at ability level 8. It levels slowly: 8,850 XP per step.
+s: Whims of Fate. Check its tooltip, then check it again. It is that sort of relic.
+k: Level Whims of Fate with care, {me}. I will keep the count of how long you have worn it.
+
+=relic_info_whispering_amulett
+@ any
+~ morerelics:whispering_amulett
+n: Whispering Amulet abilities by unlock level: heaven ascend 5 (lvl 0).
+n: Whispering Amulet XP to reach max relic level 1: now 267,000, was 44,500 in this pack.
+n: Whispering Amulet has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Whispering Amulet is a single level relic that costs 267,000 XP, with no chest drops. It has no numeric stats in the config.
+s: I have heard of Whispering Amulet. It needs real patience and a lot of experience.
+k: Whispering Amulet suits you, {me}. I like seeing you with something old and patient.
+
+=relic_info_wonder_of_u
+@ any
+~ morerelics:wonder_of_u
+n: Wonder of U abilities by unlock level: entropy (lvl 0), flow of calamity (lvl 5), event horizon (lvl 10).
+n: Wonder of U XP to reach max relic level 13: now 267,072, was 44,512 in this pack.
+n: Wonder of U has no chest entries, so it will not turn up in loot chests. Look to other sources for it.
+n: Wonder of U entropy, unlocks at relic lvl 0, ability max lvl 5. Starts rolled as: perch 7-10 (at max 15).
+n: Wonder of U flow of calamity, unlocks at relic lvl 5, ability max lvl 5. Starts rolled as: cooldown 16-12 (at max 7).
+n: Wonder of U entropy reflect percent is capped at 15. Event horizon needs relic lvl 10 and its cooldown falls from 540-420 down to about 330 at max.
+s: Wonder of U. It does not level itself, you know.
+k: Whatever Wonder of U becomes, {me}, I will be next to you while it learns.

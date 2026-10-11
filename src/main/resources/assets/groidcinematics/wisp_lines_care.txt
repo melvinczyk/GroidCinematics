@@ -1,0 +1,307 @@
+# The Wisp's care lines: death autopsies, counter tips, tilt coach, armor guard, personal records.
+# =section_id, then n: neutral / s: cold / k: warm. {me} always allowed; other placeholders per section.
+
+=autopsy_mob
+n: {killer} got you at {where}. You had {hp} hearts a moment before. It happens.
+n: That was {killer}. {hp} hearts, then none. I saw the whole thing from over here.
+n: Cause of death: {killer}. You were at {hp} hearts. I'm sorry, I'm a very bad medic.
+n: {killer} ended that one near {where}. {hp} hearts isn't much of a buffer.
+n: Autopsy says {killer}. I'd say you were unlucky, but I was watching.
+s: {killer}. At {hp} hearts you walked right into it. I did say nothing, to be fair.
+s: You died to {killer}. I'm not shocked. I'm a little disappointed.
+s: {killer} again, basically. {hp} hearts and you swung anyway.
+k: Oh {me}, {killer} got you at {where}. You had {hp} hearts. I'm so sorry. Come here.
+k: That was {killer}, {me}. Not your fault, {hp} hearts goes fast. I'm glad you're back.
+k: {killer} did it. I hated watching that. Let's get your things, together.
+
+=autopsy_fall
+n: {killer}. You had {hp} hearts and the ground had other plans.
+n: Gravity won at {where}. It usually does.
+n: A long drop and a short stop. {hp} hearts weren't enough.
+n: You fell near {where}. I tried to catch you. I'm a light, not a net.
+n: The ground hit you. Hard. It was {hp} hearts to nothing.
+s: A fall. You walked off the edge. I'm not saying it was careless. I'm saying it.
+s: Gravity again. You really do trust that ledge, don't you.
+s: {hp} hearts and you still jumped. Bold. Wrong, but bold.
+k: Oh {me}, that fall at {where} looked awful. You're okay now, though. That's what counts.
+k: Gravity got you, {me}. I'd have caught you if I could. I tried, honestly.
+k: Falling is rude. I'm glad you're back on your feet, {me}.
+
+=autopsy_lava
+n: Lava. {hp} hearts, then a very hot goodbye near {where}.
+n: You went into {killer}. It doesn't forgive.
+n: Lava took you at {where}. It has a way of ending conversations.
+n: That was {killer}. I watched you glow orange. Not a good look.
+n: {killer} got you. At {hp} hearts it was already too late once you touched it.
+s: Lava. You walked into lava. I won't say what I'm thinking.
+s: {killer}. It's bright, it's orange, it's lava. You can see it, {me}.
+s: Another swim in lava? I'd call that a hobby by now.
+k: Oh {me}, lava at {where}. That must have been frightening. Let's be careful on the way back.
+k: {killer} got you, {me}. I'm just glad you're here again. Please look down more.
+k: Lava is the worst, {me}. Next time I'll shout early. Loudly.
+
+=autopsy_fire
+n: You burned. {hp} hearts and nothing to put it out near {where}.
+n: Fire got you. It spreads faster than you think.
+n: That was {killer}. A bucket of water would have been a good friend.
+n: Burned near {where}. You had {hp} hearts. Fire doesn't negotiate.
+
+=autopsy_drown
+n: You drowned near {where}. Air bubbles are a warning, not decoration.
+n: Out of air. {hp} hearts didn't matter when the breath ran out.
+n: Drowned. I can float, so I never worry. Clearly I should worry.
+n: {killer} got you at {where}. Water is soft until it isn't.
+
+=autopsy_void
+n: The void took you at {where}. It doesn't give anything back. Almost anything.
+n: You fell out of the world. {hp} hearts and a very long drop.
+n: Void. There's no floor there. I checked. Please don't check.
+n: Gone to the void. The nothing is greedy, it turns out.
+
+=autopsy_explosion
+n: Boom. {killer} got you at {where}. You had {hp} hearts.
+n: That blast ended things quickly. {hp} hearts and a loud, short goodbye.
+n: Explosion. I heard the hiss. You didn't, I think.
+n: {killer} went off at {where}. It's always the quiet ones.
+
+=autopsy_starve
+n: You starved. Food was the only thing you needed, and I never saw you eat.
+n: Hunger got you near {where}. Even bread would have helped.
+n: Starved at {hp} hearts. I didn't see a single snack. I should've said something.
+n: That was hunger. It's slow, it's quiet, and it's completely avoidable.
+
+=autopsy_magic
+n: Something magical got you. {killer} at {where}. Potions can be a bit rude.
+n: Spells and potions. {hp} hearts and no warning I could read.
+n: That was {killer}. Magic ignores armor, which seems unfair.
+n: Magic took you at {where}. I felt the sparkle, and I'm not even a fan.
+
+=autopsy_player
+n: {killer} did that. At {where}, with {hp} hearts left. I'm not impressed with them.
+n: Killed by {killer}. I remember the name. I'm good with names.
+n: {killer} got the best of you near {where}. This time.
+n: That was {killer}, with {hp} hearts to spare on your side. Not a fair one, I'd say.
+
+=autopsy_boss
+n: That was {killer}. At {where}, with {hp} hearts. You gave it a real fight.
+n: {killer} is no joke. You were at {hp} hearts when it landed the blow.
+n: Bosses hit hard. {killer} ended it near {where}. Rest, then try again.
+n: {killer}. You were brave, at least. Bravery isn't armor, but it counts for something.
+s: {killer}. You went in underprepared and it showed. I'm not surprised.
+s: You lost to {killer}. We had a plan, I thought. It wasn't a plan.
+k: {killer} was too strong this time, {me}. You were wonderful. We'll beat it together.
+k: I'm proud of how hard you fought, {me}. {killer} was just stronger today.
+
+=autopsy_other
+n: Something odd got you near {where}. {killer}, whatever that is. You had {hp} hearts.
+n: That one's a mystery. {killer} at {where}. I'll file it under unlucky.
+n: Cause of death: {killer}. I don't have a better name for it.
+n: You died to {killer}. {hp} hearts before it happened. Weird one.
+
+=autopsy_held
+n: You were holding {held} at the time. Not the best tool for that moment.
+n: You had {held} in hand. Interesting choice.
+n: In your hand: {held}. I'm only saying it for the record.
+n: {held} was in your hand. It didn't help.
+n: You died holding {held}. I'll remember it as a good item.
+
+=autopsy_bare
+n: Your hand was empty, {me}. A sword would've been nice.
+n: You were bare-handed. Brave, but not smart.
+n: Nothing in hand. Even a stick would have been something.
+n: Empty hand. I'd have handed you something if I could hold things.
+n: No weapon, no tool, nothing. Bold choice, {me}.
+
+=autopsy_lowhp
+n: You were already below three hearts. Eating or retreating earlier would've helped.
+n: You were nearly out of health before it even started. I noticed.
+n: You'd been low for a while. One more hit and that was it.
+n: Three hearts or less, and you kept going. Tough, but risky.
+n: You were running on fumes, {me}. Please heal sooner next time.
+
+=autopsy_lost
+n: You dropped {lost} near {where}. Hurry, they don't last.
+n: Your things are at {where}: {lost}. Let's go get them.
+n: You lost {lost}. They're lying near {where}. I'll light the way.
+n: Items on the ground at {where}: {lost}. Go quickly, {me}.
+n: That's {lost} waiting for you at {where}. I'd start walking.
+n: You left {lost} behind at {where}. Don't dawdle, the timer's ticking.
+
+=autopsy_lost_none
+n: You didn't drop anything valuable. Nothing to run back for.
+n: Nothing important on the ground. A lucky bit of poverty.
+n: You had nothing worth losing. Which saves a trip.
+n: No valuables lost. I'm calling that a small win.
+
+=autopsy_grave
+n: Your grave is {where}. Go get your things.
+n: Your stuff is waiting {where}.
+n: Head {where}. That's where you left everything.
+n: Your grave is {where}. I'll glow in that direction.
+n: Everything you dropped is {where}. Follow me.
+
+=autopsy_repeat
+n: {killer} again. That's {count} times now. It seems to like you.
+n: {count} deaths to {killer}. We might need a new approach.
+n: It was {killer} once more. Count: {count}. Maybe change something.
+n: {killer} got you for the {count} time. I'm only keeping score.
+n: {count} times {killer} has beaten you. At this point it's a rivalry.
+n: Again {killer}. That's {count}. Think about doing something different.
+
+=tilt_2
+n: Twice in a row. A tiny hiccup. Shake it off.
+n: Two deaths. Happens to the best of us. Even me, if I could die.
+n: Second time's not the charm. Let's make the third a good one.
+s: Two. Careful.
+s: Again? Hm.
+s: That's two. Pay attention.
+k: Two in a row, {me}. That's okay. You've got this.
+k: Oh, {me}. Two is nothing. Dust off and go again.
+k: A little unlucky, {me}. You're still wonderful.
+
+=tilt_3
+n: That's {count} in a row. {killer} again, I believe. I'm counting.
+n: {count} deaths. We could call it a streak, but nobody wants that kind of streak.
+n: {count} in a row. The numbers are getting a bit loud, {me}.
+s: {count}. In a row. Still going?
+s: {count} deaths. I'm only counting out loud.
+s: {count} in a row. That's a pattern, {me}.
+k: {count} in a row, {me}. It's fine. We'll turn it around.
+k: {count} deaths. Rough patch. I'm right here.
+k: That's {count}, {me}. Not your best, but I believe in you.
+
+=tilt_4
+n: {count} in a row. Check your gear, eat something, and slow down a little.
+n: {count} deaths. Practical advice: full armor, a shield, food, and take it slower.
+n: {count} deaths to {killer} and others. Heal up and fight smarter, not faster.
+s: {count}. Eat. Armor up. Go slower.
+s: {count} in a row. Slow down, {me}.
+s: {count}. Fix your gear before you try again.
+k: {count} in a row, {me}. Let's gear up properly and take it slow together.
+k: {count} deaths. Grab some food and a shield, {me}. Then we go again.
+k: Take a breath, {me}. {count} is a lot. Slow and steady will do it.
+
+=tilt_5
+n: {count} in a row. Maybe grab some water and take a short break. The world will wait.
+n: {count} deaths. That's a lot. A short break and a regroup could really help.
+n: {count} in a row, {me}. Step away for a minute. I'll keep watch.
+s: {count}. Take a break. Seriously.
+s: {count} in a row. You need a pause.
+s: {count} deaths. Stop, drink water, think.
+k: {count} in a row, {me}. Let's take a break. I'll be right here when you're ready.
+k: That's enough for now, {me}. {count} deaths. Water, stretch, then we regroup.
+k: {count} in a row. Rest a little, {me}. You're doing better than you think.
+
+=armor_low
+n: Your {item} is down to {pct} percent. You might want to fix it soon.
+n: {item} is at {pct} percent. Not urgent, but getting there.
+n: That {item} is at {pct} percent. I'd repair it before the next big fight.
+s: Your {item} is at {pct} percent. Maybe look after it for once.
+s: {item}, {pct} percent. You noticed? No? Now you know.
+s: {pct} percent on that {item}. Fix it.
+k: {me}, your {item} is at {pct} percent. Let's fix it before something bad happens.
+k: Your {item} is getting worn, {me}. {pct} percent left. I worry.
+k: Just a gentle nudge, {me}: {item} at {pct} percent.
+
+=armor_crit
+n: Your {item} is at {pct} percent. It'll break very soon.
+n: {item}: {pct} percent. Fix it now, or lose it.
+n: {pct} percent on your {item}. That's about one hit from gone.
+s: {item}, {pct} percent. It's about to break. Do something.
+s: {pct} percent. Your {item} is nearly gone. Act.
+s: Your {item} is dying and you're ignoring it. {pct} percent.
+k: {me}, your {item} is at {pct} percent. Please fix it before it breaks.
+k: Your {item} is nearly gone, {me}. {pct} percent. I'd hate to see you hurt.
+k: Quick, {me}. {item} at {pct} percent. Please repair it.
+
+=armor_low_epic
+n: That {item} is rare, and it's at {pct} percent. It deserves mending or an anvil visit.
+n: Your {item} is at {pct} percent. A piece like that shouldn't wear down. Mend it.
+n: {item}, {pct} percent. It's too good to lose. Take it to an anvil.
+n: I worry about your {item}. {pct} percent, and it's special. Please repair it.
+
+=armor_crit_epic
+n: Your {item} is at {pct} percent! A piece like that must not break. Anvil, now.
+n: {item}: {pct} percent. Rare gear like that deserves mending right away.
+n: Please, {me}, your {item} is almost gone at {pct} percent. Something that good should be saved.
+n: {pct} percent on your {item}. Repair it before you lose something irreplaceable.
+
+=armor_spare
+n: You're wearing {item}, but you carry {spare}. That looks better. Swap?
+n: {spare} in your pack beats the {item} you've got on. Just saying.
+n: Your spare {spare} is better than your worn {item}. Try it.
+n: Why wear {item} when you carry {spare}? I'd switch.
+
+=armor_after
+n: Quiet now.
+n: Fight's over.
+n: All clear.
+n: Safe, for the moment.
+n: Well, that's done.
+
+=rec_boss_first
+n: First {boss} kill, and in {secs} seconds. I'm very impressed.
+n: You've beaten {boss} for the first time. {secs} seconds. Well done, {me}.
+n: {boss} is down. Your first, in {secs} seconds. I'm glowing.
+n: First time against {boss}, and you did it in {secs}. Bing!
+
+=rec_boss_time
+n: A new record against {boss}: {secs} seconds, down from {old}. I knew you could.
+n: {boss} in {secs} seconds. Your old best was {old}. Faster and faster.
+n: New personal best on {boss}: {secs}. You beat {old}. Lovely.
+n: {secs} seconds on {boss}, beating {old}. I'm bragging about you.
+s: {secs} seconds on {boss}. Better than {old}. Finally.
+s: A new record, {secs}, against {old}. Don't let it go to your head.
+k: {secs} seconds, {me}! You beat {old} against {boss}. I'm so proud I could burst.
+k: A new best on {boss}: {secs}. You beat {old}, {me}. Wonderful.
+
+=rec_dive
+n: New deepest: Y level {y}. Down in the dark, aren't we.
+n: You've gone as deep as Y {y}. A new record. Mind the lava.
+n: Y {y}. That's the deepest you've been. Impressive and a bit worrying.
+n: New depth record at Y {y}. I hope you brought a torch.
+
+=rec_life
+n: {minutes} minutes alive. A new record, {me}.
+n: You've survived {minutes} minutes without dying. Your longest yet.
+n: New record: {minutes} minutes alive. I'm only a little surprised.
+n: {minutes} minutes without dying. That's a personal best. Keep it up.
+
+=rec_streak
+n: {count} kills in a row. A new record. Sharp work.
+n: A streak of {count}! That's your best yet.
+n: {count} in a row, {me}. I'm counting along.
+n: New kill streak: {count}. Impressive, really.
+s: {count} kills in a row. Not bad. Not bad at all.
+s: A streak of {count}. Don't get cocky.
+k: {count} in a row, {me}! A new record! I knew it!
+k: {count} kills straight. Wonderful, {me}. I'm so proud.
+
+=rec_flawless
+n: {boss} down without a scratch. A flawless kill, {me}.
+n: Not a single hit taken against {boss}. Flawless. I'm stunned.
+n: You beat {boss} without being touched. That's rare.
+n: Flawless against {boss}. I'm writing that down. Mentally.
+
+=rec_near_boss
+n: {boss} in {secs} seconds. Your best is {best}. So close.
+n: Only a few seconds off your best against {boss}: {secs} versus {best}.
+n: {secs} seconds. The record is {best}. You nearly had it.
+n: Close one, {me}. {boss} in {secs}, record {best}. Next time.
+
+=rec_total_bosses
+n: {count} bosses defeated. That's a proper collection.
+n: Boss number {count}. You're getting good at this.
+n: {count} bosses down in total. Impressive, {me}.
+n: Your boss tally is {count}. I'm quietly glowing.
+
+=relic_found
+n: A relic. {item}. I can feel it humming from here, {me}. Treat it kindly.
+n: Oh, that is a relic. {item}. Don't just stuff it in your bag, give it a proper look.
+n: {item}. That is not an ordinary thing. It has a long memory and, I suspect, opinions.
+n: A new relic, {item}. I am not jealous. I glow a little brighter, but that is not jealousy.
+n: Careful with {item}. Relics are generous, but they like being used, not hoarded.
+s: Another relic. {item}. Don't let it go to your head. It would have to fit first.
+s: {item}. Fine. A relic. I suppose you will say you found it yourself.
+k: {item}! A relic! You did it, {me}. I knew you would. Well. I hoped.
+k: Look at that, {item}. A relic with your name on it. I'm so proud I could dim.

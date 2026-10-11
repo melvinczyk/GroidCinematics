@@ -3563,3 +3563,793 @@ GIVE_TO||um give jake my my sword please
 GIVE_TO||hey give tom my wool
 GIVE_TO||ok give tess my lapis wisp
 GIVE_TO||give luna my bones
+THANKS||thanks dawg
+THANKS||wisp thanks twin
+THANKS||thanks homie
+THANKS||thx boi
+THANKS||thx broski
+THANKS||thx twin
+THANKS||ty g
+THANKS||wisp ty blud rn
+THANKS||ty bro
+THANKS||appreciate you bro
+THANKS||wisp appreciate you bruh
+THANKS||bro appreciae you fam bro
+THANKS||love you my guy
+THANKS||love you gang wisp
+THANKS||love you brodie
+THANKS||you the goat my bro
+THANKS||you the goat blud
+THANKS||you the goat broski wisp
+THANKS||brodie youre goated
+THANKS||bruh youre goated
+THANKS||my man youre goated
+THANKS||bro that was clean twin please
+THANKS||that was clean broski
+THANKS||that was clean bro
+THANKS||wisp good looks gang please
+THANKS||good looks my guy
+THANKS||good looks my bro
+THANKS||hey wisp good looking out twin please
+THANKS||good looking out bestie now
+THANKS||bro good looking out fam
+THANKS||brodie you saved me
+THANKS||hey wisp niga you saved me
+THANKS||niga you saved me
+THANKS||facts bruhh thanks
+THANKS||facts my man thanks
+THANKS||facts fam thanks
+THANKS||no cap you the best gang
+THANKS||no cap you the best broski bro
+THANKS||um no cap you the best homie rn
+THANKS||hey boi thats my guy lol
+THANKS||g thats my guy
+THANKS||brodie thats my guy
+THANKS||thans wisp gang
+THANKS||hey thanks wisp brodie now
+THANKS||thanks wisp bruh
+THANKS||ayy bruh thank you
+THANKS||hey wisp ayy bro thank you
+THANKS||ayy twin thank you
+THANKS||wisp you a legend twin pease
+THANKS||bro you a legend brodie
+THANKS||you a legend bro
+THANKS||w wisp bestie
+THANKS||w wisp niga
+THANKS||w wisp gang
+THANKS||bless you twin wisp
+THANKS||bless you broski now
+THANKS||bles you nigga lol
+THANKS||bestie i owe you one
+THANKS||my bro i owe you one
+THANKS||bro broski i owe you one wisp
+THANKS||respect rbuhh
+THANKS||wisp resepct dawg now
+THANKS||respect bro pls
+THANKS||fam ily now
+THANKS||fam ily
+THANKS||bro g ily bro
+THANKS||um much love boi now
+THANKS||much love g
+THANKS||much love bruh
+THANKS||you the man g
+THANKS||you the man g lol
+THANKS||wisp ride or die brodie
+THANKS||um ride or die bro now
+THANKS||um ride or die niga
+THANKS||you got my back brodie now
+THANKS||hey you got my back nigga please
+THANKS||wisp you got my back dawg bro
+THANKS||ayy broski you cooked
+THANKS||bro ayy bruh you cokoed rn
+THANKS||ok ayy my bro you cooked please
+INSULT||fuck you my bro rn
+INSULT||fuck you blud
+INSULT||fuck you fam
+INSULT||fuk u niga now
+INSULT||hey wisp fuk u my guy
+INSULT||fuk u nigga
+INSULT||wisp homie youre trash
+INSULT||bro g youre trash wisp
+INSULT||bruh youre trash
+INSULT||um youre useless homie please
+INSULT||youre useless twin
+INSULT||wisp youre useless my bro please
+INSULT||boi you suck
+INSULT||g you suck
+INSULT||niga you suck
+INSULT||um shut the fuck up gang pls
+INSULT||wisp shut the fuck up dawg now
+INSULT||ok shut the fuck up rbodie wisp
+INSULT||my guy youre dumb as hell
+INSULT||blud youre dumb as hell
+INSULT||broski youre dumb as hell
+INSULT||hey stupid ass wisp my nigga wisp
+INSULT||ok stupid ass wisp g
+INSULT||stupid ass wisp twin
+INSULT||nigga youre ass
+INSULT||hey g youe ass bro
+INSULT||um my man youre ass
+INSULT||hey wisp you dumbass my man pleae
+INSULT||you dumbass g
+INSULT||you dumbass homie
+INSULT||yo bestie nobody asked lol
+INSULT||dawg nobody asked
+INSULT||my man nobody asked now
+INSULT||g youre so annoying
+INSULT||yo twin youre so anoying please
+INSULT||dawg youre so annoying
+INSULT||bad wisp bro
+INSULT||yo bad wisp niga bro
+INSULT||bad wisp boi
+INSULT||wisp ur garbage dawg
+INSULT||wisp ur garbage boi lol
+INSULT||wisp ur garbage bro wisp
+INSULT||dawg i hate you pls
+INSULT||broski i hate you
+INSULT||gang i hate you lol
+INSULT||you useless piece of shit gang
+INSULT||bro you useless piece of shit bro
+INSULT||you useless piece of shit blud
+INSULT||twin youre a joke
+INSULT||wisp boi youre a joke please
+INSULT||wisp twin youre a joke
+INSULT||stfu bro rn
+INSULT||stfu bro
+INSULT||stfu bestie
+INSULT||bruh get fucked
+INSULT||wisp g get fucked please
+INSULT||my man get fucked
+SILENCE||wisp shut up broie wisp
+SILENCE||shut up boi
+SILENCE||shut up bestie
+SILENCE||bestie be quiet
+SILENCE||my bro be quiet
+SILENCE||nigga be quiet wisp
+SILENCE||wisp stfu my guy
+SILENCE||wisp stfu homie bro
+SILENCE||wisp stfu nigga please
+SILENCE||hey fam stop takling wisp
+SILENCE||bro boi stop talknig rn
+SILENCE||fam stop talking please
+SILENCE||um bestie shush rn
+SILENCE||yo gang shush please
+SILENCE||yo boi shush please
+SILENCE||zip it bruhh
+SILENCE||zip it dawg
+SILENCE||hey wisp zip it blud pls
+SILENCE||bestie qiet down pls
+SILENCE||my bro quiet down
+SILENCE||my nigga quiet down lol
+SILENCE||twin too much talking
+SILENCE||wisp broski too much talking bro
+SILENCE||bruh too much talknig now
+SILENCE||bestie hush
+SILENCE||bruh hush
+SILENCE||brodie hush
+GO_AWAY||my guy go away
+GO_AWAY||bestie go away wisp
+GO_AWAY||um dawg go away
+GO_AWAY||leave me alone brodie
+GO_AWAY||leave me alone nigga wisp
+GO_AWAY||laeve me alone bruhh
+GO_AWAY||my man get lost
+GO_AWAY||nigga get lost
+GO_AWAY||homie get lost
+GO_AWAY||fam beat it please
+GO_AWAY||hey homie beat it wisp
+GO_AWAY||blud beat it
+GO_AWAY||scram twin lol
+GO_AWAY||scram g rn
+GO_AWAY||yo scram my bro wisp
+GO_AWAY||bestie not now
+GO_AWAY||my bro not now bro
+GO_AWAY||wisp niga not now rn
+GO_AWAY||gang give me space
+GO_AWAY||dawg give me space
+GO_AWAY||bruhh give me space
+GO_AWAY||buzz off my guy now
+GO_AWAY||ok buzz off fam now
+GO_AWAY||yo buzz off boi
+GO_AWAY||twin fuck off
+GO_AWAY||bro broski fuck off
+GO_AWAY||bro fuck off
+GO_AWAY||go hide my bro
+GO_AWAY||go hide gang
+GO_AWAY||go hide fam
+HELLO||yo my bro
+HELLO||yo blud
+HELLO||yo gang
+HELLO||ayo nigga
+HELLO||ayo brodie bro
+HELLO||ok ayo bestie wisp
+HELLO||sup my guy
+HELLO||um sup gang bro
+HELLO||sup bestie please
+HELLO||boi wsg
+HELLO||blud wsg wisp
+HELLO||niga wsg
+HELLO||hey wassup bruhh now
+HELLO||wassup broski now
+HELLO||wassup my bro
+HELLO||yo wisp my man
+HELLO||yo wisp g bro
+HELLO||yo wisp boi wisp
+HELLO||hey my guy lol
+HELLO||ok hey my nigga
+HELLO||hey bestie
+HELLO||ayy my nigga whats good
+HELLO||ayy my man whats good
+HELLO||ayy broski whatts good wisp
+HELLO||hey fam you theere please
+HELLO||wisp my nigga you thhere lol
+HELLO||bro you there
+HELLO||hey heyyy bestie now
+HELLO||bro heyyy bestie rn
+HELLO||heyyy gang
+HELLO||wsup my bro
+HELLO||wsup my bro pls
+HELLO||wsup g
+HELLO||homie im back
+HELLO||my nigga im back
+HELLO||fam im back
+HELLO||ayo wisp brodie
+HELLO||ok ayo wisp broski wisp
+HELLO||ayo wisp nigga
+GOODBYE||bye my nigga please
+GOODBYE||bye g
+GOODBYE||bye niga rn
+GOODBYE||hey later brodie
+GOODBYE||later my man
+GOODBYE||yo laater homie
+GOODBYE||peace boi
+GOODBYE||um peace fam lol
+GOODBYE||peeace bro bro
+GOODBYE||yo gang im out lol
+GOODBYE||nigga im out
+GOODBYE||brodie im out
+GOODBYE||cya fam
+GOODBYE||cya bruhh
+GOODBYE||cya niga wisp
+GOODBYE||gtg boi
+GOODBYE||gtg fam
+GOODBYE||night broski
+GOODBYE||wisp night nigga bro
+GOODBYE||night twin
+GOODBYE||blud see you laater now
+GOODBYE||my man see you later
+GOODBYE||broski see you later
+GOODBYE||aight gang im off now
+GOODBYE||aight dawg im off
+GOODBYE||aight blud im off
+GOODBYE||bro ima go bruhh bro
+GOODBYE||hey ima go blud now
+GOODBYE||ima go broski
+SORRY||my bad blud
+SORRY||my bad my guy
+SORRY||my bad blud please
+SORRY||sorry homie pls
+SORRY||sorry fam
+SORRY||hey wisp sorry twin
+SORRY||hey homie i didnt mean it pls
+SORRY||my man i didnt mean it
+SORRY||yo my nigga i didnt mean it lol
+SORRY||bro boi forgive me pls
+SORRY||my bro forgive me
+SORRY||dawg forgive me
+SORRY||hey bruhh im sorry
+SORRY||dawg im sorry
+SORRY||my bro im sorry lol
+SORRY||my fault gang
+SORRY||my fault boi
+SORRY||my fault blud pls
+SORRY||hey wisp twin my bad i was joking
+SORRY||broski my bad i was joking
+SORRY||bro blud my bad i was joking
+SORRY||brodie i was just playing
+SORRY||wisp bruhh i was just playing rn
+SORRY||my man i was just playing
+YES||yeah my guy
+YES||ok yeah nigga wisp
+YES||yeah dawg
+YES||wisp yep bruh rn
+YES||yep my man
+YES||yep homie
+YES||bet dawg
+YES||wisp bet fam please
+YES||bet homie
+YES||homie yessir
+YES||hey wisp bruh yessir
+YES||my man yessir
+YES||um bordie for sure bro
+YES||wisp bro for sure pls
+YES||my man for sure
+YES||fr g
+YES||fr bro pls
+YES||fr my nigga wisp
+YES||bruh do it
+YES||my man do it
+YES||nigga do it
+YES||nigga go for it
+YES||ok niga go for it
+YES||my man go for it please
+YES||hey wisp say less bordie wisp
+YES||say less twin
+YES||say less gang
+YES||bro yea
+YES||dawg yea
+YES||niga yea
+NO||nah niga
+NO||hey wisp nah niga pls
+NO||nah my bro
+NO||bruhh no
+NO||fam no bro
+NO||hey boi no
+NO||nope gang
+NO||nope boi
+NO||hey nope niga please
+NO||fam dont
+NO||blud dont
+NO||bro dont
+NO||gang nah fam
+NO||fam nah fam
+NO||um fam nah fam lol
+NO||hell nah fam
+NO||hell nah homie
+NO||hell nah broski
+NO||bro naw
+NO||bro naw please
+NO||my guy naw
+LAUGH||bro lmao niga lol
+LAUGH||lmao twin
+LAUGH||lmao bro
+LAUGH||blud lol please
+LAUGH||broski lol
+LAUGH||nigga lol lol
+LAUGH||nigga im dead
+LAUGH||homie im dead
+LAUGH||um niga im dead
+LAUGH||hey blud thats funny
+LAUGH||wisp bestie thats funny
+LAUGH||dawg thats funny rn
+LAUGH||wisp nigga haha lol
+LAUGH||bruh haha
+LAUGH||my nigga haha
+LAUGH||lmaooo my nigga
+LAUGH||lamooo blud
+LAUGH||um lmaooo blud
+LAUGH||fam cracking up
+LAUGH||wisp my nigga crackng up lol
+LAUGH||niga cracking up
+LAUGH||blud bruh moment please
+LAUGH||broski bruh moment
+LAUGH||ok bruhh bruh moment pllease
+LAUGH||wisp blud im crying rn
+LAUGH||bestie im crying
+LAUGH||g im crying
+HELP||my bro help
+HELP||bestie help
+HELP||niga help
+HELP||help me gang pelase
+HELP||ok help me niga
+HELP||wisp help me my nigga
+HELP||blud i need help
+HELP||bro i need help pls
+HELP||dawg i need help
+HELP||brodie what can you do lol
+HELP||nigga what can you do
+HELP||boi what can you do
+HELP||fam how does this work bro
+HELP||fam how does this work
+HELP||g how does this work
+HELP||ok yo dawg help me out bro
+HELP||yo fam help me out
+HELP||yo my guy help me out
+HELP||wisp gang halp
+HELP||homie halp
+HELP||twin halp
+COME||brhuh come here
+COME||blud come here
+COME||boi come here
+COME||come blud
+COME||ok come blud
+COME||come brodie
+COME||fam get over here bro
+COME||nigga get over here
+COME||my man get over here
+COME||come back fam
+COME||come back homie
+COME||hey wisp gang come to me
+COME||dawg come to me
+COME||bestie come to me
+COME||get over here g
+COME||get over here my guy
+COME||wisp can you get over here my bro plase
+STAY||bruh stay
+STAY||my nigga stay
+STAY||niga stay rn
+STAY||stay with me bruhh
+STAY||stay with me dawg
+STAY||ok stay with me fam
+STAY||niga dont leave
+STAY||um boi dont leave bro
+STAY||dont go gang
+STAY||dont go brodie
+STAY||dont go fam lol
+STAY||dawg stay close
+STAY||bestie stay close
+STAY||hey wisp niga stay close now
+STOP||stop boi
+STOP||wisp stop bro
+STOP||stop fam
+STOP||fam stop it
+STOP||hey g stop it lol
+STOP||dawg stop it
+STOP||chill broski please
+STOP||ok chill twin rn
+STOP||bro chill twin bro
+STOP||bro boi cut it out
+STOP||boi cut it out
+STOP||bruh cut it out
+STOP||brodie knock it off
+STOP||fam knock it off lol
+STOP||g knock it off
+STOP||brodie cancel that
+STOP||my guy cancel that
+STOP||yo dawg cancel that
+SORT||bruh sort my inventory
+SORT||fam sort my inventory
+SORT||wisp brodie sort my inventory bro
+SORT||clean my inv fam
+SORT||clean my inv g
+SORT||wisp cleaan my inv bruh bro
+SORT||bro organize my stuff
+SORT||my guy organize my stuff
+SORT||bro bruhh my inv is a mess bro
+SORT||boi my inv is a mess rn
+SORT||ngga my inv is a mess pls
+SORT||tidy my shit my nigga
+SORT||hey tidy my shit bestie rn
+SORT||tidy my shit my guy
+SORT||broski put my tsuff away bro
+SORT||my bro put my stuff away lol
+SORT||my man put my stuff away
+HOWRU||how you doing broski
+HOWRU||how you doing my man
+HOWRU||how you doing bestie bro
+HOWRU||boi how are you
+HOWRU||blud how are you
+HOWRU||niga how are you now
+HOWRU||um you good fam lpease
+HOWRU||hey wisp you good g
+HOWRU||you good fam please
+HOWRU||brodie you ok pease
+HOWRU||my nigga you ok
+HOWRU||ok boi you ok
+HOWRU||wyd my man
+HOWRU||wyd gang
+HOWRU||wyd bro
+HOWRU||um hru fam lol
+HOWRU||hru g
+HOWRU||hru my bro
+HOWRU||my nigga hows it going
+HOWRU||bro twin hows it going wisp
+HOWRU||my bro hows it going
+FETCH||my nigga get me some iron
+FETCH||twin get me some iron please
+FETCH||um bruuhh get me some iron
+FETCH||grab me torches my guy
+FETCH||hey wisp grab me torches homie please
+FETCH||grab me torches dawg
+FETCH||g bring me food rn
+FETCH||bestie bring me food
+FETCH||my nigga bring me food
+FETCH||nigga go get my sword now
+FETCH||fam go get my sword
+FETCH||my bro go get my swod lol
+FETCH||wisp boi i need wood lol
+FETCH||my guy i need wood
+FETCH||wisp my man i need wood please
+FETCH||fetch me arrows brodie bro
+FETCH||fetch me arrows gang
+FETCH||fetch me arrows g
+GIVE_TO||ok my bro give ryan my sworrd rn
+GIVE_TO||homie give tom my sword
+GIVE_TO||ok my man give noah my sord
+GIVE_TO||give ryan some iron bestie
+GIVE_TO||give owen some iron homie wisp
+GIVE_TO||give zoe some iron niga
+GIVE_TO||twin send noah food
+GIVE_TO||fam send lily food
+GIVE_TO||yo dawg send fred food lol
+GIVE_TO||take this to ella fam
+GIVE_TO||yo take this to fred gang
+GIVE_TO||take this to bobby my nigga
+GIVE_TO||twin pass bobby the diamonds
+GIVE_TO||fam pass jon the diamonds
+GIVE_TO||homie pass rita the diamonds now
+GIVE_TO||give my boy bobby some torches brodie
+GIVE_TO||give my boy owen some torches my nigga
+GIVE_TO||give my boy mia some torches g now
+GIVE_TO||my man hand kyle my pickaxe
+GIVE_TO||bro my guy hand ryan my pickaxe
+GIVE_TO||wisp nigga hand pete my pickaxe
+THANKS||my nigga
+THANKS||yo my ngga lol
+THANKS||my nigga wisp
+THANKS||my nigga fr
+THANKS||my nigga fr pls
+THANKS||my nigga thanks
+THANKS||hey my nigga thanks
+THANKS||my nigga lol
+THANKS||um my nigga lol
+THANKS||my nigga for real
+THANKS||my nigga for real please
+THANKS||my nigga frfr
+THANKS||hey wisp my nigga frfr bro
+THANKS||my nigga ong
+THANKS||wisp my niigga ong
+THANKS||my bro
+THANKS||my bro lol
+THANKS||my bro wisp
+THANKS||my bro wisp rn
+THANKS||my bro fr
+THANKS||ok my bro fr now
+THANKS||my bro thanks
+THANKS||my bro for real
+THANKS||um my bro for real please
+THANKS||my bro frfr
+THANKS||bro my bro frfr
+THANKS||my bro ong
+THANKS||hey wisp my bro ong
+THANKS||my guy
+THANKS||hey my guy pls
+THANKS||my guy wisp
+THANKS||my guy wisp bro
+THANKS||my guy fr
+THANKS||bro my guy fr please
+THANKS||my guy thanks
+THANKS||my guy htanks pls
+THANKS||my guy lol
+THANKS||um my guy lol now
+THANKS||my guy for real
+THANKS||wisp my guy for real
+THANKS||my guy frfr
+THANKS||my guy frfr bro
+THANKS||my guy ong
+THANKS||hey wisp my guy ong wisp
+THANKS||my man
+THANKS||wisp my man
+THANKS||my man wisp
+THANKS||my man fr
+THANKS||my man fr wisp
+THANKS||my man thanks
+THANKS||um my man thanks
+THANKS||my man lol
+THANKS||wisp my man lol
+THANKS||my man for real
+THANKS||hey my man for real
+THANKS||my man frfr
+THANKS||hey my man frfr
+THANKS||my man ong
+THANKS||ayy my nigga
+THANKS||ayy my nigga please
+THANKS||ayy my nigga wisp
+THANKS||hey wisp ayy my nigga wisp pls
+THANKS||ayy my nigga fr
+THANKS||ayy my nigga fr bro
+THANKS||ayy my nigga thanks
+THANKS||hey ayy my nigga tahnks lol
+THANKS||ayy my nigga lol
+THANKS||wisp ayy my nigga lol wisp
+THANKS||ayy my nigga for real
+THANKS||ayy my nigga for real wisp
+THANKS||ayy my nigga frfr
+THANKS||hey wisp ayy my ngiga frfr pls
+THANKS||ayy my nigga ong
+THANKS||um ayy my nigga ong
+THANKS||hey wisp yo my bro
+THANKS||yo my bro wisp
+THANKS||yo my bro wisp lol
+THANKS||yo my bro fr
+THANKS||yo my bro fr lol
+THANKS||yo my bro thanks
+THANKS||hey wisp yo my bro thanks
+THANKS||yo my bro lol
+THANKS||yo my bro lol wisp
+THANKS||yo my bro for real
+THANKS||yo my bro frfr
+THANKS||yo my bro ong
+THANKS||um yo my bro ong
+THANKS||thats my nigga
+THANKS||wisp thats my nigga
+THANKS||thats my nigga wisp
+THANKS||ok thats my nigga wisp now
+THANKS||thats my nigga fr
+THANKS||bro thats my nigga fr pls
+THANKS||thats my nigga thanks
+THANKS||hey wisp thats my nigga thanks now
+THANKS||thats my nigga lol
+THANKS||hey wisp thats my nigga lol
+THANKS||thats my nigga for real
+THANKS||thats my nigga frfr
+THANKS||ok thats my ngiga frfr lol
+THANKS||thats my nigga ong
+THANKS||wisp thats my nigga ong lol
+THANKS||thats my bro
+THANKS||yo thats my bro
+THANKS||thats my bro wisp
+THANKS||thats my bro fr
+THANKS||um thats my bro fr
+THANKS||thats my bro thanks
+THANKS||bro thats my bro thanks
+THANKS||thats my bro lol
+THANKS||thats my bro lol please
+THANKS||thats my bro for real
+THANKS||thats my bro frfr
+THANKS||wisp thats my bro frfr now
+THANKS||thats my bro ong
+THANKS||thats my bro ong bro
+THANKS||thats my dawg
+THANKS||thats my dawg wisp
+THANKS||bro thats my dawg wisp please
+THANKS||thats my dawg fr
+THANKS||bro thtas my dawg fr pls
+THANKS||thats my dawg thanks
+THANKS||ok thats my dawg thanks
+THANKS||thats my dawg lol
+THANKS||wisp thats my dawg lol pls
+THANKS||thats my dawg for real
+THANKS||thats my dawg for real now
+THANKS||thats my dawg frfr
+THANKS||bro thhats my dawg frfr
+THANKS||thats my dawg ong
+THANKS||bro thats my dawg ong
+THANKS||my dawg
+THANKS||um my dawg
+THANKS||my dawg wisp
+THANKS||bro my dawg wisp rn
+THANKS||my dawg fr
+THANKS||hey my dawg fr pleaase
+THANKS||my dawg thanks
+THANKS||my dawg thanks rn
+THANKS||my dawg lol
+THANKS||ok my dawg lol
+THANKS||my dawg for real
+THANKS||my dawg for real pls
+THANKS||my dawg frfr
+THANKS||my dawg frfr wisp
+THANKS||my dawg ong
+THANKS||my dawg ong pls
+THANKS||mah nigga
+THANKS||wisp mah nigga now
+THANKS||mah nigga wisp
+THANKS||um mah niggga wisp pls
+THANKS||mah nigga fr
+THANKS||hey wisp mah nigga fr lol
+THANKS||mah nigga thanks
+THANKS||mah nigga lol
+THANKS||hey mah nigga lol please
+THANKS||mah nigga for real
+THANKS||mah nigga for real bro
+THANKS||mah nigga frfr
+THANKS||mah ngga frfr
+THANKS||mah nigga ong
+THANKS||mah nigga ong lol
+THANKS||my niggas
+THANKS||my niggas wisp
+THANKS||um my niggas wisp
+THANKS||my niggas fr
+THANKS||wisp my nigggas fr
+THANKS||my niggas thanks
+THANKS||hey my niggas thanks please
+THANKS||my niggas lol
+THANKS||hey my niggas lol
+THANKS||my niggas for real
+THANKS||hey wisp my niggas for real
+THANKS||my niggas frfr
+THANKS||wisp my niggas frfr now
+THANKS||my niggas ong
+THANKS||my niggas ong lol
+THANKS||my niga
+THANKS||my niga bro
+THANKS||my niga wisp
+THANKS||my niga wisp lol
+THANKS||my niga fr
+THANKS||my niga fr rn
+THANKS||my niga thanks
+THANKS||bro my niga thanks bro
+THANKS||my niga lol
+THANKS||my niga for real
+THANKS||ok my niga for real
+THANKS||my niga frfr
+THANKS||yo my niga frfr
+THANKS||my niga ong
+THANKS||wisp my niga ong rn
+THANKS||my boi
+THANKS||yo my boi pleaase
+THANKS||my boi wisp
+THANKS||my boi fr
+THANKS||my boi fr wisp
+THANKS||my boi thanks
+THANKS||my boi thanks rn
+THANKS||my boi lol
+THANKS||wisp my boi lol
+THANKS||my boi for real
+THANKS||my boi frfr
+THANKS||my boi frfr pls
+THANKS||my boi ong
+THANKS||my boi ong rn
+THANKS||my g
+THANKS||yo my g now
+THANKS||my g wisp
+THANKS||hey my g wisp bro
+THANKS||my g fr
+THANKS||ok my g fr now
+THANKS||my g thanks
+THANKS||my g lol
+THANKS||hey my g lol please
+THANKS||my g for real
+THANKS||wisp my g for real rn
+THANKS||my g frfr
+THANKS||um my g frfr bro
+THANKS||my g ong
+THANKS||yo my g ong
+THANKS||ride or die
+THANKS||ok ride or die now
+THANKS||ride or die wisp
+THANKS||um ride or die wisp wisp
+THANKS||ride or die fr
+THANKS||hey wisp ride or die fr please
+THANKS||ride or die thanks
+THANKS||ride or die thanks bro
+THANKS||ride or die lol
+THANKS||wisp ride or die lol
+THANKS||ride or die for real
+THANKS||ride or die for real pls
+THANKS||ride or die frfr
+THANKS||hey ride or die frfr now
+THANKS||ride or die ong
+THANKS||ride or die ong rn
+THANKS||day one
+THANKS||bro day one
+THANKS||day one wisp
+THANKS||yo day one wisp lol
+THANKS||day one fr
+THANKS||day one thanks
+THANKS||bro day one thanks bro
+THANKS||day one lol
+THANKS||yo day one lol please
+THANKS||day one for real
+THANKS||wisp day one for real now
+THANKS||day one frfr
+THANKS||wisp day one frfr
+THANKS||day one ong
+THANKS||ok day one ong
+THANKS||my day one
+THANKS||yo my day one lol
+THANKS||my day one wisp
+THANKS||my day one fr
+THANKS||um my day one fr pls
+THANKS||my day one thanks
+THANKS||my day one lol
+THANKS||my day one lol please
+THANKS||my day one for real
+THANKS||wisp my day one for real rn
+THANKS||my day one frfr
+THANKS||my day one ong
+THANKS||wisp my day one ong
+THANKS||my homie
+THANKS||my homie now
+THANKS||my homie wisp
+THANKS||my homie fr
+THANKS||ok my homie fr pls
+THANKS||my homie thanks
+THANKS||wisp my hommie thanks
+THANKS||my homie lol
+THANKS||yo my homie lol
+THANKS||my homie for real
+THANKS||my homie frfr
+THANKS||wisp my homie frfr pls
+THANKS||my homie ong
+THANKS||ok my home ong lol

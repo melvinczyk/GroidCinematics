@@ -765,6 +765,7 @@ public final class WispMind {
         };
         Intent qin = parse.intent();
         if (EnumSet.of(Intent.UNKNOWN, Intent.CHAT, Intent.LORE, Intent.KNOW, Intent.OPINION, Intent.WHO, Intent.ACK, Intent.STATUS, Intent.MORE, Intent.WHATISTHAT).contains(qin)) {
+            if (WispWhispers.asksJournal(text)) return L(WispWhispers.journal(p));
             String gate = WispLoreGate.unknown(p, text);                                 // "what's the Obliterator" before the End: it doesn't know yet
             if (gate != null) return L(gate);
         }

@@ -34,6 +34,7 @@ public final class WispReactions {
     public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         WispLore.dimension(p, e.getTo());
+        if (e.getTo() != Level.OVERWORLD && p.getRandom().nextInt(3) == 0) WispCare.later(p, "tip_prepare");
         String known = WispKnow.entering(p.serverLevel(), p.serverLevel().random);
         if (known != null) {
             Wisps.remark(p, 0.7, 120, known);
@@ -50,6 +51,7 @@ public final class WispReactions {
         var key = ForgeRegistries.ITEMS.getKey(e.getCrafting().getItem());
         if (key == null) return;
         String n = key.getPath();
+        if ((n.startsWith("netherite_") || n.startsWith("diamond_")) && !n.endsWith("scrap") && !n.endsWith("ingot") && !n.endsWith("block") && !n.endsWith("upgrade_smithing_template")) WispNews.add(p, "upgrade", "a " + n.replace('_', ' '));
         if (n.equals("beacon") || n.equals("conduit")) Wisps.remark(p, 0.6, 180, "A " + n + "! Now we're getting somewhere. A bit of light, a lot of ego.");
         else if (n.startsWith("netherite_") && !n.endsWith("scrap")) Wisps.remark(p, 0.5, 180, "Netherite. I'd say shiny, but it's mostly dark. Very smart, though.");
         else if (n.equals("enchanting_table") || n.equals("anvil") || n.equals("smithing_table")) Wisps.remark(p, 0.3, 240, "Ooh. Proper tools. Please don't hit your thumb. Mine are imaginary.");
@@ -110,6 +112,11 @@ public final class WispReactions {
     static void tick(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
         WispFights.tick(level, p);
+        WispCare.autopsy(level, p);
+        WispCare.armor(level, p);
+        WispCare.relics(level, p);
+        WispCare.dive(level, p);
+        WispWhispers.tick(level, p);
         WispLore.tick(level, p);
         WispKnow.tick(level, p);
         long now = level.getGameTime();

@@ -1,5 +1,6 @@
 package com.groid.cinematics.client;
 
+import com.groid.cinematics.lore.helvar.wisp.WispText;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.lore.helvar.army.HostEntities;
 import com.groid.cinematics.lore.helvar.wisp.Wisp;
@@ -171,10 +172,25 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             float y = y0 + pad + i * lh, clock = w.tickCount + partial;
             int[] n = {0};
             l.accept((idx, style, cp) -> {                                                   // a letter at a time, so a keyword can wiggle
-                var one = FormattedCharSequence.codepoint(cp, style);
-                boolean key = style.getColor() != null && style.getColor().getValue() == com.groid.cinematics.lore.helvar.wisp.WispText.KEY;
-                float dy = key ? (float) Math.sin(clock * 0.45F + n[0] * 0.8F) * 1.3F : 0F;
-                font.drawInBatch(one, x[0], y + dy, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+                int rgb = style.getColor() != null ? style.getColor().getValue() : -1;
+                float k = clock * 0.45F + n[0] * 0.8F, dx = 0F, dy = 0F;
+                var drawn = style;
+                if (rgb == WispText.KEY) dy = (float) Math.sin(k) * 1.3F;                                                           // a command: wiggles
+                else if (rgb == WispText.ITEM) dy = -Math.abs((float) Math.sin(clock * 0.3F + n[0] * 0.55F)) * 2.2F;                // an item: hops
+                else if (rgb == WispText.THING) dx = (float) Math.sin(clock * 0.18F + n[0] * 0.5F) * 1.1F;                         // a thing or place: sways
+                else if (rgb == WispText.EQUIP) {                                                                                   // equipment: a glint runs along it
+                    float g = Math.max(0F, (float) Math.sin(clock * 0.35F - n[0] * 0.7F));
+                    drawn = style.withColor(lighten(rgb, g * g * 0.75F));
+                    dy = -g * 0.8F;
+                } else if (rgb == WispText.MOB) {                                                                                   // a mob: shakes
+                    dx = (float) Math.sin(clock * 1.9F + n[0] * 2.3F) * 0.8F;
+                    dy = (float) Math.cos(clock * 2.3F + n[0] * 1.7F) * 0.7F;
+                } else if (rgb == WispText.LORE) {                                                                                  // lore: drifts, and glows slowly
+                    dy = (float) Math.sin(clock * 0.12F + n[0] * 0.35F) * 1.5F;
+                    drawn = style.withColor(lighten(rgb, 0.25F + 0.25F * (float) Math.sin(clock * 0.1F + n[0] * 0.3F)));
+                }
+                var one = FormattedCharSequence.codepoint(cp, drawn);
+                font.drawInBatch(one, x[0] + dx, y + dy, text, false, tm, buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
                 x[0] += font.width(one);
                 n[0]++;
                 return true;
@@ -182,6 +198,13 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         }
         ps.popPose();
         return true;
+    }
+
+    /** {@code rgb} toward white by {@code t} (0..1). */
+    private static int lighten(int rgb, float t) {
+        t = Math.max(0F, Math.min(1F, t));
+        int r = (rgb >> 16 & 255), g = (rgb >> 8 & 255), b = rgb & 255;
+        return (int) (r + (255 - r) * t) << 16 | (int) (g + (255 - g) * t) << 8 | (int) (b + (255 - b) * t);
     }
 
     /** A rectangle with its corners cut, so a bubble is not a box. */

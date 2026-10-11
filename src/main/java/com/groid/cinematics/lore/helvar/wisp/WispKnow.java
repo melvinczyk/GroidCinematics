@@ -47,7 +47,10 @@ final class WispKnow {
 
     static {
         load("/assets/groidcinematics/qa/wisp_items.txt", ITEMS);
+        load("/assets/groidcinematics/qa/wisp_items_relics.txt", ITEMS);
+        load("/assets/groidcinematics/qa/wisp_items_pack.txt", ITEMS);
         load("/assets/groidcinematics/qa/wisp_mobs.txt", MOBS);
+        load("/assets/groidcinematics/qa/wisp_mobs_pack.txt", MOBS);
         load("/assets/groidcinematics/qa/wisp_dims.txt", DIMS);
     }
 
@@ -117,6 +120,7 @@ final class WispKnow {
             String line = g.line(temper(p, now), level.random, g.n);
             if (line == null) continue;
             if (Wisps.remarkAs(WispBrain.QUIPS, p, 0.3, 90, line.replace("{me}", WispRecall.call(p)))) {
+                more(level, p, g, line);
                 d.putLong(SEEN_ITEM + g.id, now + 20L * 60 * 90);                       // an hour and a half of game time before it says it again
                 return true;
             }
@@ -149,8 +153,27 @@ final class WispKnow {
         }
         if (found == null) return;
         String line = found.line(temper(p, now), level.random, found.n);
-        if (line != null && Wisps.remarkAs(WispBrain.QUIPS, p, 0.4, 45, line.replace("{me}", WispRecall.call(p))))
+        if (line != null && Wisps.remarkAs(WispBrain.QUIPS, p, 0.4, 45, line.replace("{me}", WispRecall.call(p)))) {
+            more(level, p, found, line);
             d.putLong(SEEN_MOB + found.id, now + 20L * 60 * 12);
+        }
+    }
+
+    /** It does not skim: after the first fact it goes on with up to two more from the same group, in turn, each given its time on screen. */
+    private static void more(ServerLevel level, ServerPlayer p, Group g, String said) {
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || g.n.size() < 2) return;
+        List<String> rest = new ArrayList<>(g.n);
+        rest.remove(said);
+        java.util.Collections.shuffle(rest, new java.util.Random(level.random.nextLong()));
+        for (int i = 0; i < Math.min(2, rest.size()); i++) w.tell(rest.get(i).replace("{me}", WispRecall.call(p)), false);
+    }
+
+    /** A tip about this kind of mob (by registry id) from what it knows of it, or null. Used when it tells them how they died. */
+    static String tipFor(String entityId, int temper, RandomSource r) {
+        String k = entityId.toLowerCase(Locale.ROOT);
+        for (Group g : MOBS) if (g.matches(k)) return g.line(temper, r, g.n);
+        return null;
     }
 
     // ---------------------------------------------------------------- where they are

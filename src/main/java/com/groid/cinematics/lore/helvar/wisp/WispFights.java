@@ -92,8 +92,10 @@ public final class WispFights {
         LAST.put(p.getUUID(), new Down(name, now));
         WispRecall.event(p, "boss", name);
         WispPlaces.boss(p, name, dead.blockPosition());                                     // where it happened, to remember when they pass by
+        WispNews.add(p, "boss", name);
         if (f == null || now - f.last > END) {
             Wisps.remark(p, 0.9, 20, name + " is down. I blinked and missed it.", name + ", gone. Well done.");
+            WispCare.bossKill(p, name, -1, false);
             return true;
         }
         long secs = (now - f.start) / 20;
@@ -102,6 +104,7 @@ public final class WispFights {
         else if (f.minFrac <= 0.25) Wisps.remark(p, 1.0, 20, name + " is down. You had " + Math.max(1, Math.round(f.minFrac * p.getMaxHealth() / 2)) + " heart" + (f.minFrac * p.getMaxHealth() < 3 ? "" : "s") + " left at the worst. I aged a decade.", "That was a hair's breadth. " + name + " down. Please never do that again.", "You won. I thought we'd lost. We won. Breathe.");
         else if (secs >= 120) Wisps.remark(p, 1.0, 20, name + " finally down. " + (secs / 60) + " minutes. My glow went dim waiting.", "That took " + (secs / 60) + " minutes. But it's dead, so: worth it.", "Done. " + name + " is dead, and we have time to talk about how long that took. Later.");
         else Wisps.remark(p, 1.0, 20, name + " falls. Good fight.", name + " is down. Take a breath.", "That's " + name + " dealt with. I'd cheer, if cheering counted.");
+        WispCare.bossKill(p, name, secs, f.taken < 1);
         return true;
     }
 

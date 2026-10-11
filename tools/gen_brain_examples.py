@@ -185,6 +185,33 @@ ASKS = ("bring", "get", "go", "fetch", "put", "store", "stash", "take", "sort", 
         "dance", "spin", "show", "tell", "lead", "guide", "check", "look", "scan")
 
 
+# slang address (0.51.0): "bro", "bruh", "my nigga" and the like are only a way of speaking to someone; the rest of the sentence says if it is warm or angry
+ADDR = ["bro", "bruh", "bruhh", "nigga", "my nigga", "niga", "my bro", "dawg", "homie", "fam", "g", "blud", "boi", "brodie", "broski", "my guy", "my man", "twin", "gang", "bestie"]
+SLANG = {
+    "THANKS": ["thanks {a}", "thx {a}", "ty {a}", "appreciate you {a}", "love you {a}", "you the goat {a}", "{a} youre goated", "that was clean {a}", "good looks {a}", "good looking out {a}",
+               "{a} you saved me", "facts {a} thanks", "no cap you the best {a}", "{a} thats my guy", "thanks wisp {a}", "ayy {a} thank you", "you a legend {a}", "w wisp {a}", "bless you {a}",
+               "{a} i owe you one", "respect {a}", "{a} ily", "much love {a}", "you the man {a}", "ride or die {a}", "you got my back {a}", "ayy {a} you cooked"],
+    "INSULT": ["fuck you {a}", "fuk u {a}", "{a} youre trash", "youre useless {a}", "{a} you suck", "shut the fuck up {a}", "{a} youre dumb as hell", "stupid ass wisp {a}", "{a} youre ass", "you dumbass {a}",
+               "{a} nobody asked", "{a} youre so annoying", "bad wisp {a}", "wisp ur garbage {a}", "{a} i hate you", "you useless piece of shit {a}", "{a} youre a joke", "stfu {a}", "{a} get fucked"],
+    "SILENCE": ["shut up {a}", "{a} be quiet", "stfu {a}", "{a} stop talking", "{a} shush", "zip it {a}", "{a} quiet down", "{a} too much talking", "{a} hush"],
+    "GO_AWAY": ["{a} go away", "leave me alone {a}", "{a} get lost", "{a} beat it", "scram {a}", "{a} not now", "{a} give me space", "buzz off {a}", "{a} fuck off", "go hide {a}"],
+    "HELLO": ["yo {a}", "ayo {a}", "sup {a}", "{a} wsg", "wassup {a}", "yo wisp {a}", "hey {a}", "ayy {a} whats good", "{a} you there", "heyyy {a}", "wsup {a}", "{a} im back", "ayo wisp {a}"],
+    "GOODBYE": ["bye {a}", "later {a}", "peace {a}", "{a} im out", "cya {a}", "gtg {a}", "night {a}", "{a} see you later", "aight {a} im off", "ima go {a}"],
+    "SORRY": ["my bad {a}", "sorry {a}", "{a} i didnt mean it", "{a} forgive me", "{a} im sorry", "my fault {a}", "{a} my bad i was joking", "{a} i was just playing"],
+    "YES": ["yeah {a}", "yep {a}", "bet {a}", "{a} yessir", "{a} for sure", "fr {a}", "{a} do it", "{a} go for it", "say less {a}", "{a} yea"],
+    "NO": ["nah {a}", "{a} no", "nope {a}", "{a} dont", "{a} nah fam", "hell nah {a}", "{a} naw"],
+    "LAUGH": ["lmao {a}", "{a} lol", "{a} im dead", "{a} thats funny", "{a} haha", "lmaooo {a}", "{a} cracking up", "{a} bruh moment", "{a} im crying"],
+    "HELP": ["{a} help", "help me {a}", "{a} i need help", "{a} what can you do", "{a} how does this work", "yo {a} help me out", "{a} halp"],
+    "COME": ["{a} come here", "come {a}", "{a} get over here", "come back {a}", "{a} come to me", "get over here {a}"],
+    "STAY": ["{a} stay", "stay with me {a}", "{a} dont leave", "dont go {a}", "{a} stay close"],
+    "STOP": ["stop {a}", "{a} stop it", "chill {a}", "{a} cut it out", "{a} knock it off", "{a} cancel that"],
+    "SORT": ["{a} sort my inventory", "clean my inv {a}", "{a} organize my stuff", "{a} my inv is a mess", "tidy my shit {a}", "{a} put my stuff away"],
+    "HOWRU": ["how you doing {a}", "{a} how are you", "you good {a}", "{a} you ok", "wyd {a}", "hru {a}", "{a} hows it going"],
+    "FETCH": ["{a} get me some iron", "grab me torches {a}", "{a} bring me food", "{a} go get my sword", "{a} i need wood", "fetch me arrows {a}"],
+    "GIVE_TO": ["{a} give {u} my sword", "give {u} some iron {a}", "{a} send {u} food", "take this to {u} {a}", "{a} pass {u} the diamonds", "give my boy {u} some torches {a}", "{a} hand {u} my pickaxe"],
+}
+SLANG_WARM_ONLY = ["my nigga", "my bro", "my guy", "my man", "ayy my nigga", "yo my bro", "thats my nigga", "thats my bro", "thats my dawg", "my dawg", "mah nigga", "my niggas", "my niga", "my boi", "my g", "ride or die", "day one", "my day one", "my homie"]
+
 def typo(s, rnd):
     """One slip a fast typer makes: a dropped, doubled or swapped letter in one longer word."""
     w = s.split()
@@ -257,6 +284,19 @@ def main():
                 k = r2.randrange(1, len(u) - 1)
                 line = line.replace(u, u[:k] + u[k + 1:] if r2.random() < 0.5 else u[:k - 1] + u[k] + u[k - 1] + u[k + 1:])    # a slip in the name too
             add("GIVE_TO", "", dress(line, r2) if r2.random() < 0.6 else line)
+    r3 = random.Random(51)
+    for intent, frames in SLANG.items():
+        for fr in frames:
+            for _ in range(3):
+                a = r3.choice(ADDR)
+                line = fr.replace("{a}", a)
+                if "{u}" in line:
+                    line = line.replace("{u}", r3.choice(NAMES))
+                add(intent, "", dress(line, r3) if r3.random() < 0.5 else line)
+    for w in SLANG_WARM_ONLY:
+        for suffix in ["", " wisp", " fr", " thanks", " lol", " for real", " frfr", " ong"]:
+            add("THANKS", "", w + suffix)
+            add("THANKS", "", dress(w + suffix, r3))
     OUT.write_text(head + MARK + "\n" + "\n".join(out) + "\n", encoding="utf-8")
     print(f"{len(out)} generated lines, {sum(1 for l in head.splitlines() if l.count('|') >= 2 and not l.startswith('#'))} written by hand")
 

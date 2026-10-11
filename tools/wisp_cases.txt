@@ -220,3 +220,17 @@ KNOW	my nether coords
 KNOW	how far is 100 64 -300
 THREATS	is it safe here
 ACK	were cool
+THANKS	my nigga
+THANKS	thanks my nigga
+FEEL	love you nigga
+THANKS	ayy my bro wisp
+THANKS	wisp ur the goat bruh
+THANKS	thx nigga
+THANKS	my niga
+THANKS	mah nigguh
+SILENCE	shut the fuck up nigga
+SILENCE	fuck off nigga
+SILENCE	stfu bruh
+GO_AWAY	nigga go away
+HELLO	yo nigga
+THANKS	ayo my nigga wisp

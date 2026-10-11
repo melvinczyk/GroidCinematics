@@ -35,7 +35,18 @@ public final class WispTalk {
     /** Words that carry nothing for meaning: slang address and hedges ("bro", "bruh", "lowkey", "um"), dropped on both sides before cues are matched. */
     private static final java.util.Set<String> FILLER = new java.util.HashSet<>(java.util.Arrays.asList(
             "bro", "bruh", "bru", "brah", "brother", "bruv", "dude", "dud", "fam", "mate", "bud", "buddy", "homie", "chief", "bestie", "twin", "gang", "lowkey", "highkey", "ngl", "tbh", "imo", "imho", "literally", "actually",
-            "basically", "honestly", "tf", "fucking", "fuckin", "freaking", "damn", "dang", "shit", "fuck", "really", "very", "kinda", "sorta", "just", "um", "umm", "erm", "er", "yknow", "ykno", "idk", "man", "mans", "g", "sir", "dawg", "bozo"));
+            "nigga", "niggas", "nigger", "niggers", "nigguh", "niggah", "nigg", "nga", "ngga", "nigha", "nibba", "nibbas", "boi", "boii", "champ", "lad", "bruddah", "brotha", "bruvva", "blud", "sista", "bossman", "boyo", "amigo", "hermano", "bruhh", "bruhhh", "broo", "brooo", "bruhs", "bros", "broski", "brosky", "brodie", "bruda", "brudda", "breh", "bredda", "youngin", "yungin", "shawty", "fella", "fellas", "bruther", "brudder", "bruh", "bro", "basically", "honestly", "tf", "fucking", "fuckin", "freaking", "damn", "dang", "shit", "fuck", "really", "very", "kinda", "sorta", "just", "um", "umm", "erm", "er", "yknow", "ykno", "idk", "man", "mans", "g", "sir", "dawg", "bozo"));
+    /** Slang ways of addressing someone, whatever the word (including the n-word variants): never an insult by themselves, so "my nigga" is warm and "fuck you nigga" is rude by the rest of it. */
+    private static final java.util.Set<String> ADDRESS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "bro", "bruh", "bru", "brah", "brother", "bruv", "dude", "fam", "mate", "bud", "buddy", "homie", "bestie", "twin", "gang", "dawg", "g", "nigga", "niggas", "nigger", "niggers", "nigguh", "niggah", "nigg", "nga", "ngga", "nigha", "nibba",
+            "boi", "boii", "bruhh", "bruhhh", "broo", "brooo", "broski", "brosky", "brodie", "bruda", "brudda", "breh", "bredda", "brotha", "bruddah", "blud", "bruther", "brudder", "bros", "bruhs", "champ", "lad", "amigo", "hermano", "fella"));
+    /** An address word, misspelt or not ("niga", "nigaa", "bruhh", "homei"). */
+    private static boolean isAddress(String w) {
+        if (ADDRESS.contains(w)) return true;
+        if (w.length() < 4) return false;
+        for (String a : new String[]{"nigga", "bruh", "homie", "buddy", "dawg", "bestie"}) if (distance(w, a) <= 1) return true;
+        return false;
+    }
     /** Slang, shorthand and misspellings, put right before matching. */
     private static final Map<String, String> SLANG = new java.util.HashMap<>();
     /** Words that turn what follows round ("don't leave", "not now"); "no" and "nah" are not here: "no, go away" is a refusal followed by an order. */
@@ -138,10 +149,17 @@ public final class WispTalk {
      */
     static List<String> match(List<String> words) {
         List<String> out = new ArrayList<>();
+        String prev = "";
         for (String w : words) {
             String fixed = SLANG.getOrDefault(w, w);
+            if ((isAddress(w) || w.equals("man") || w.equals("guy")) && (prev.equals("my") || prev.equals("mah") || prev.equals("mai")) && !out.isEmpty() && (out.get(out.size() - 1).equals("my") || out.get(out.size() - 1).equals("mah") || out.get(out.size() - 1).equals("mai"))) {      // "my bro", "my nigga": a warm word, not filler
+                out.set(out.size() - 1, "mybro");
+                prev = w;
+                continue;
+            }
+            prev = w;
             for (String x : fixed.split(" ")) {
-                if (x.isEmpty() || FILLER.contains(x)) continue;
+                if (x.isEmpty() || FILLER.contains(x) || x.length() >= 5 && isAddress(x)) continue;
                 out.add(squeeze(x));
             }
         }
@@ -176,6 +194,14 @@ public final class WispTalk {
         cue(Intent.SORRY, 2.2, "sorry", "im sorry", "my bad", "apologies", "i apologise", "forgive me", "didnt mean it");
         cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic");
         cue(Intent.STATUS, 2.2, "status", "are you on", "are you off", "are you quiet", "what mood", "how do you feel about me", "do you like me", "are you mad");
+        // "my bro" / "my nigga" / "my dawg": warm address (every word of it is slang for a friend; the rest of the sentence says if it is angry: "fuck you nigga" is the INSULT/SILENCE cues and WispFeelings)
+        cue(Intent.THANKS, 1.7, "my bro", "mybro", "ay my bro", "thats my bro", "thats my guy", "my guy", "my man", "my dude", "my g", "my boy", "my homie", "my day one", "ride or die", "my ride or die", "love you bro", "love you man", "love ya", "luv u",
+                "i love you bro", "ily bro", "ily man", "you the goat", "youre the goat", "you a legend", "you the man", "youre the man", "youre my guy", "youre my bro",
+                "youre goated", "you goated", "goated", "bro is goated", "w wisp", "big w", "massive w", "you cooked", "you ate", "you ate that", "slay", "you slayed", "no cap", "ong", "on god", "fr fr",
+                "thats fire", "thats clean", "thats crazy good", "thats cold", "thats tuff", "respect", "much respect", "mad respect", "salute", "bless", "bless you", "blessed", "bless up", "god bless",
+                "appreciate you", "appreciate you bro", "i appreciate you", "i appreciate it bro", "thank you bro", "thanks bro", "thanks dawg", "thanks homie", "thanks fam", "thanks g", "ty bro", "ty fam", "tysm bro", "good looks", "good looking out",
+                "good lookin out", "you the best", "you are the best",
+                "best wisp ever", "best ghost", "best orb", "got my back", "you got my back", "got my back bro", "always got my back", "down bad for you", "wisp supremacy", "wisp gang", "wisp mains", "wisp is life");
         cue(Intent.THANKS, 1.1, "good", "nice", "great", "awesome", "lovely", "cool");
         cue(Intent.GOODBYE, 2, "bye", "goodbye", "see you", "see ya", "farewell", "cya", "later", "good night", "gotta go", "brb", "take a break", "go rest", "nap time", "for now", "peace", "peace out", "im out", "ttyl", "gtg", "g2g", "laters", "later", "catch you later", "catch ya", "adios", "ciao", "cheerio",
                 "toodles", "nini", "nighty night", "ill be back", "smell you later", "off i go", "heading out", "gotta run", "bai", "bye bye", "byebye", "tata", "l8r", "talk later", "see you later", "see you soon", "night night", "sleep well");

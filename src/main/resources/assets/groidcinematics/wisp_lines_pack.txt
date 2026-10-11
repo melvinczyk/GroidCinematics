@@ -1,0 +1,134 @@
+# Wisp pack-specific counter tips, armor upkeep, progress and prepare lines. Facts come from the Groid Pack configs and datapacks.
+# =section_id, then n: neutral lines. {me} always allowed; no other placeholders.
+
+=counter_creeper
+n: Creepers here blast about 26 percent wider and set fires three times in four. Do not trust vanilla distances, stay well back.
+n: Slain creepers can split into creeperlings, two on normal and more later. Clear the little ones before you relax.
+n: Once the world is on expert stage, creepers can blow through a wall and set each other off. Do not clump near them.
+n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent by rarity. It sits outside the armor cap, so it is worth a slot.
+
+=counter_skeleton
+n: Skeleton arrows scale with level, and the per-level projectile bonus is bigger than the melee one. Far from spawn, arrows hurt.
+n: Skeletons carry 0.15 armor shred and 1 pierce from the pack datapack, so armor counts for less. Cover beats plating here.
+n: Glowing skeletons and strays are Apotheosis boss variants. Check the glow and the rarity before you walk into range.
+n: A level-heavy archer outdamages your armor. Break line of sight, close the gap, or bring a shield up.
+
+=counter_zombie
+n: A zombie hits for about 3 near spawn and about 21 at 5000 blocks, by the pack's audit. If that was you, you went out too far.
+n: Zombies climb one level every 21 blocks from spawn in the Overworld. Check the number above its head before you swing.
+n: Pure Suffering night invasions bring zombies in numbers. Hold a doorway, do not fight in the open.
+n: A slain zombie can drop a botfly one time in twenty. Watch your feet after the kill.
+
+=counter_spider
+n: On expert stage, spiders poison you a quarter of the time. Bring milk and do not fight them at low health.
+n: Spiders go from about 2 damage near spawn to about 14 at 5000 blocks. Far from home they are not the nuisance they were.
+n: Cave mobs from Enemy Expansion spawn below Y 50. Light your tunnels and watch the corners.
+n: A glowing spider is an Apotheosis boss, usually uncommon. Still bigger than a plain spider, so read its level first.
+
+=counter_enderman
+n: Endermen and phantoms carry 0.15 armor shred and 1 pierce here. Armor helps less than usual.
+n: In the End, an enderman starts at level 200 and hits for about 42, growing to about 167 at 5000 blocks. Do not wander the outer islands unready.
+n: Once the dragon is dead, the world goes to master stage. Endermen can then teleport at you half the time.
+n: Apotheosis enderman bosses can roll ancient rarity in the End. Glow means stop and judge.
+
+=counter_fall
+n: Check your health before a drop. At low health a fall plus whatever is chasing you is a real risk far from spawn.
+n: Waystones cost no XP here. Set one near cliffs and ravines and hop home instead of climbing.
+n: A Cloud in a Bottle artifact gives a double jump. They come from chests and from mimics.
+n: Heal first, then jump. Armor at its cap does not undo a bad landing.
+
+=counter_lava
+n: Dwarven armor affixes cut fire damage by up to 30 percent at ancient, and Emberlined up to 20. Both sit outside the armor cap.
+n: Even at the Nether portal, mobs start at level 125. Do not fight beside lava, a knockback and a pool finish most runs.
+n: Brew fire resistance before you go. Apotheosis potions are switched off, so the plain version is what you have.
+n: A Magma Walker relic from the Relics mod handles hot floors, but it is a rare find. Do not count on one.
+
+=counter_fire
+n: Dwarven armor affixes cut fire damage by up to 30 percent at ancient, and Emberlined up to 20 percent. Look for them before the Nether.
+n: Blazes in the Nether start around level 125 and can roll epic boss rarity. Their fire adds up quickly, so keep moving.
+n: Enemy Expansion vampires explode when they burn. If one catches fire, back off.
+n: Bring fire resistance, and fight inside water or on stone, not near grass or wood that burns.
+
+=counter_drown
+n: Drowned can call lightning on expert stage. If you are wet and hear thunder, get out of the water.
+n: Aquamirae's Maelstrom has its own invasion settings. Treat it as a hostile sea, not a swim.
+n: The Opal Necklace relic grants a bubble shield and the Lunar gem on boots grants swim speed. Both help in water.
+n: Do not fight in deep water at low health. Mobs scale with distance and your reach and speed do not.
+
+=counter_void
+n: In the End, the dragon can snatch you, crash and dive bomb. The crash phase destroys blocks, so thin edges are bad ground.
+n: On master stage, phantoms can give levitation. Over the void that is a slow way to leave.
+n: Items lost to the void are gone. Leave spare gear in a chest before the outer islands.
+n: Waystones are free. Plant one on your approach so a death is a short walk, not a long one.
+
+=counter_explosion
+n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent. It is separate from armor, so the 40 percent cap does not touch it.
+n: Creeper blasts here are about 26 percent wider and often set fire. Add that to your idea of a safe distance.
+n: Mob levels barely change explosion damage, only 0.001 per level in the config. This hazard does not scale like the others.
+n: Mutant creepers and chain reactions mean spacing matters. Do not stand where one blast can reach two.
+
+=counter_starve
+n: Farmers Delight meals are better than raw food. Keep a stack of cooked meals on any long trip.
+n: Delight addons add dishes for the Nether, ocean, Twilight, dungeons, corn and veggies. JEI lists them.
+n: AppleSkin shows hunger and saturation values. Pick the high saturation foods for a long walk.
+n: A Traveler's Backpack carries a lot of food. Pack for twice the distance you think you need.
+
+=counter_magic
+n: Protection enchant points are a separate lever from armor. Each cuts about 2.5 percent, up to 85 percent in total.
+n: The Immune Bar relic gives magic resistance, capped at 40 percent in this pack.
+n: Magispeller, Spiritcaller and Invoker are Illager casters here, and Arkane Domains adds Dark Shaman and Warlock. Close in or break line of sight.
+n: Apotheosis potions are off. Plain milk clears most effects, so keep a bucket.
+
+=counter_boss
+n: Boss armor shred and pierce grow with tier. At tier 5 about 70 percent of your armor is removed. Dodge, heal and kill faster instead.
+n: Boss levels and stats are fixed by datapack. Distance does not change them, so read the tier and prepare for it.
+n: Most listed bosses respawn after 30 minutes, Twilight ones after 20. Cataclysm bosses, the Dragon, the Wither and the Warden do not.
+n: On the server a Mythic boss cannot be hurt until every Apex boss has a kill on record. Check the lock before you try.
+
+=counter_player
+n: If it was another player, tell the staff. Player data is saved every 10 minutes and can be restored with the player offline.
+n: Armor caps at 40 percent, so a geared player is not much sturdier than you. Dodging and damage decide those fights.
+n: Chests in structures are Lootr, one copy per player. Nobody can beat you to structure loot.
+n: Set a waystone near home. A death should be a short walk back, not a long one.
+
+=counter_other
+n: Mob levels climb with distance, so a death usually means you are under-geared for that radius. Check the level before you go further.
+n: Armor stops helping at 40 percent. Health, protection enchants, damage reduction affixes and gems carry the rest.
+n: Plant waystones as you travel. They cost no XP, and they make every retreat shorter.
+n: Bring food, a heal, and an exit. The pack scales faster than the rewards, so do not be proud about retreating.
+
+=armor_repair_pack
+n: Durability here is set by script for seven sets: Netherite Opal 140, the Epic Paladin sets 152 and the Enforcer set 168. Higher lasts longer.
+n: Rarer gear can roll a durability bonus: 10 percent at rare, 30 at epic, 35 at mythic and 75 at ancient.
+n: A salvaging table turns worn affixed gear into rarity materials and gem dust. Feed the dust into upgrades.
+n: Grindstones give only a tenth of the usual XP in this pack, so do not use them for levels.
+n: Keep the real set repaired. Cosmetic armor slots only change looks, the stats come from what you really wear.
+n: Check durability before a boss or a long trip. A set that breaks mid fight is worse than a smaller number.
+
+=tip_progress
+n: Start close to spawn. Overworld mobs there are level 3, and about 48 by 1000 blocks. Gear up before you go further.
+n: Take tier 1 bosses first. Thirteen of them, from Sun Spirit to Snow Queen, and the Twilight ones are a gentle start.
+n: Bosses drop gems most reliably. Fill your sockets before you climb a tier.
+n: Hunt elite mobs for gem dust and materials. Ultra and Infernal mobs add focuses and the suspicious bag.
+n: The first 60 skill points are cheap, then point 61 costs 7441. Fill the cheap ones early.
+n: Keep a relic equipped and leave it on. XP accrues as you play, and base relics need about 62,000 or more.
+n: Plant waystones as you go. They are free, and they make every trip safer.
+n: Kill the Ur-Ghast to open Nether portals on the server. It is in the Twilight Forest, tier 3.
+n: All 19 Apex bosses must fall before Mythic ones can be damaged on the server. That includes the Wither and the Dragon.
+n: Compare gear by tooltip and the attributes screen. Armor past the cap is wasted, so watch toughness, health and affixes.
+n: Do not rush the Cataclysm bosses. They are tier 5, one chance each for most of them.
+n: Check the Field Guide and Bountiful boards for steady rewards between boss fights.
+
+=tip_prepare
+n: Check the boss tier and level first. Stats are set by datapack and do not move with distance.
+n: Bring cooked Delight meals, a heal and a bucket of milk. Long fights eat food and effects.
+n: Set a waystone before the fight or trip. It costs no XP, and a death becomes a short walk.
+n: Leave spare gear in a chest. Items lost to the void or lava are gone.
+n: Look for Blast-Forged against explosions and Dwarven or Emberlined against fire. They sit outside the armor cap.
+n: Socket your gems first. Damage gems for the fight, health gems for the run.
+n: Check your durability. A scripted set at 168 outlasts one at 140.
+n: Apex and Mythic bosses shred your armor. Bring a plan that does not depend on it.
+n: Count your hearts and your levels. Mobs scale one level per 21 blocks in the Overworld and much faster in the End.
+n: On the server, ask who has killed what. The Mythic lock needs every Apex kill on record.
+n: Fire resistance for the Nether, and a way to heal for anywhere. Potions here are plain, not boosted.
+n: Bring a friend if you can. Many tier 3 and above bosses have several forms.
