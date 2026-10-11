@@ -590,6 +590,7 @@ public final class Wisps {
         if (slow) {
             for (ServerLevel l : e.getServer().getAllLevels()) if (!l.players().isEmpty()) WispBanter.tick(l, l.players());
             WispGifts.tick(e.getServer());
+            for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
         WispBrain.returns(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
@@ -615,6 +616,7 @@ public final class Wisps {
             if (tc % 40 == 7) {
                 scout(level, p);
                 vitals(level, p);
+                if (CineConfig.WISP_SENSES.get() && tc % 80 == 7) WispHelp.nudges(level, p);
                 WispReactions.tick(level, p);
                 if (now % 6000 < 40 && existing(level, p) != null) WispFeelings.company(p, now);
                 if (mood != Mood.QUIET) {

@@ -132,7 +132,7 @@ public final class WispGifts {
         PlayerTeam t = sb.getPlayerTeam(TEAM);
         if (t == null) {
             t = sb.addPlayerTeam(TEAM);
-            t.setColor(ChatFormatting.BLUE);
+            t.setColor(ChatFormatting.AQUA);
         }
         sb.addPlayerToTeam(p.getScoreboardName(), t);
         GLOWING.put(p.getUUID(), new Glowing(p.getScoreboardName(), p.serverLevel().getGameTime() + ticks));
