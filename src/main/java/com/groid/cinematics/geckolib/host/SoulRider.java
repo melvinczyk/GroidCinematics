@@ -447,7 +447,7 @@ public class SoulRider extends RiderBoss {
     }
 
     private void dismount() {
-        var type = ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(SoulRiders.KNIGHT));
+        var type = ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(isPale() ? SoulRiders.PALE_KNIGHT : SoulRiders.KNIGHT));
         ServerLevel l = server();
         if (type == null || !(type.create(l) instanceof RiderKnight k)) return;
         Vec3 f = Vec3.directionFromRotation(0, getYRot());

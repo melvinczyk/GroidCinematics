@@ -102,7 +102,12 @@ public abstract class RiderBoss extends KeptMob {
 
     /** Is this the Pale Rider (the harder, larger rider sent for a player whose heat is past {@code paleRiderMinHeat})? */
     public boolean isPale() {
-        return entityData.get(PALE);
+        return paleForm() || entityData.get(PALE);
+    }
+
+    /** True for the Pale Rider and Pale Knight entity types (their own entities); a plain rider can still be made pale by {@link #makePale}. */
+    protected boolean paleForm() {
+        return false;
     }
 
     /** What the pale form is called. */
