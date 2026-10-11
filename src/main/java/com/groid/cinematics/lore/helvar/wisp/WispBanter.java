@@ -5,6 +5,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.util.RandomSource;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -94,8 +96,69 @@ public final class WispBanter {
         return out.isEmpty() ? null : out.get(level.random.nextInt(out.size()));
     }
 
+    /** How sore a wisp is with its player: 0 (adores) up to 5 (fed up), and a point for a grudge it has not got over. */
+    private static int sore(ServerLevel level, ServerPlayer p) {
+        long now = level.getGameTime();
+        return WispFeelings.tier(p, now).ordinal() + (WispFeelings.grievance(p, now) >= 2 ? 1 : 0);
+    }
+
+    private static final String[][] BAD_GOOD = {
+            {"{me} has been awful to me lately.", "Really? {you} is lovely to me. Sorry.", "Don't rub it in.", "I'll glow at you instead. Silently."},
+            {"{me} called me useless. In front of a creeper.", "{you} would never. {you} says thank you.", "Show off.", "I'm just saying. Nicely."}};
+    private static final String[][] BAD_BAD = {
+            {"Is yours rude too?", "{you} called me useless. Twice.", "{me} did worse. I'm keeping count.", "We should start a support group.", "Meetings in the dark. Lights optional."},
+            {"{me} won't say sorry. Ever.", "{you} said it once. Then did it again.", "Humans.", "Humans."}};
+    private static final String[][] BAD_NEUTRAL = {
+            {"{me} and I aren't speaking.", "What did they do?", "Said some things. I remember them all.", "Maybe they'll apologise.", "Maybe. I'm not holding my breath. I don't breathe."},
+            {"Mine's in a mood. About {me}, I mean.", "{you} is okay. Boring, but okay.", "Boring sounds nice right now."}};
+    private static final String[][] FED_UP = {
+            {"I'm so done with {me}.", "Done like leaving? Or done like sulking?", "Sulking. For now.", "Understandable. Humans, honestly."},
+            {"If {me} says one more thing, I'm gone.", "Gone gone, or 'come back when you say sorry' gone?", "The second. I'm not heartless. I'm just light."}};
+    private static final String[][] GOOD_GOOD = {
+            {"I love {me}. Is that weird?", "No. {you} says thank you to me.", "Mine says please.", "We got lucky."},
+            {"{me} asked how my day was.", "{you} gave me a name. Well. A nickname.", "Ours is a good arrangement.", "The best. Don't tell the others."}};
+    private static final String[][] GOOD_BAD = {
+            {"{me} said thanks today.", "Mine hasn't said a nice word all week.", "Oh. That's rough. Want to hover closer?", "Maybe. I'm still cross."},
+            {"{me} is a delight, honestly.", "...Lucky.", "Mine will come round. I hope.", "Tell them to say sorry. Loudly."}};
+    private static final String[][] GOOD_NEUTRAL = {
+            {"Mine's a keeper.", "Mine's fine. Average. Reliable.", "Reliable is underrated.", "Fair."},
+            {"{me} says please. Every time.", "{you} doesn't, but doesn't not.", "That's a start.", "Bold of you to call it that."}};
+    private static final String[][] NEUTRAL_BAD = {
+            {"How's {you} treating you?", "Badly. Ask me about the insult count.", "That bad?", "Seven. I counted."}};
+    private static final String[][] NEUTRAL_GOOD = {
+            {"How's {you}?", "Lovely. Says thanks. Every time.", "I'm jealous.", "Be nicer to yours. It helps."}};
+    private static final String[][] REMEMBERS = {
+            {"{me} said sorry, you know.", "And?", "I forgave them. Mostly.", "'Mostly' is doing a lot of work there."},
+            {"{me} was awful to me last week. Better now.", "Do you still hold it against them?", "A little. It fades. Slowly.", "Good. Holding grudges is exhausting. I'd know."}};
+
+    private static String[] pickOf(String[][] pool, RandomSource r) {
+        return pool[r.nextInt(pool.length)];
+    }
+
+    /** What they say about their players, by how each of them feels about theirs; null if neither feels anything much. {@code a} speaks first (and is the sorer of the two). */
+    private static String[] moodScript(ServerLevel level, ServerPlayer pa, ServerPlayer pb) {
+        long now = level.getGameTime();
+        var ta = WispFeelings.tier(pa, now);
+        var tb = WispFeelings.tier(pb, now);
+        var r = level.random;
+        boolean ba = ta.ordinal() >= 3, bb = tb.ordinal() >= 3, ga = ta.ordinal() <= 1, gb = tb.ordinal() <= 1;
+        if (ta == WispFeelings.Tier.FED_UP) return pickOf(FED_UP, r);
+        if (ba) return bb ? pickOf(BAD_BAD, r) : gb ? pickOf(BAD_GOOD, r) : pickOf(BAD_NEUTRAL, r);
+        if (bb) return ga ? pickOf(GOOD_BAD, r) : pickOf(NEUTRAL_BAD, r);
+        if (WispFeelings.grievance(pa, now) >= 1) return pickOf(REMEMBERS, r);
+        if (ga) return gb ? pickOf(GOOD_GOOD, r) : pickOf(GOOD_NEUTRAL, r);
+        if (gb) return pickOf(NEUTRAL_GOOD, r);
+        return null;
+    }
+
     private static void start(ServerLevel level, ServerPlayer pa, Wisp a, ServerPlayer pb, Wisp b) {
-        String[] dyn = pa == pb ? null : level.random.nextInt(3) < 2 ? dynamic(level, pa, a, pb, b) : null;
+        String[] dyn = null;
+        if (pa != pb && level.random.nextInt(10) < 6 && sore(level, pb) > sore(level, pa)) {            // the sorer one speaks first
+            ServerPlayer tp = pa; pa = pb; pb = tp;
+            Wisp tw = a; a = b; b = tw;
+        }
+        if (pa != pb && level.random.nextInt(10) < 7) dyn = moodScript(level, pa, pb);
+        if (dyn == null) dyn = pa == pb ? null : level.random.nextInt(3) < 2 ? dynamic(level, pa, a, pb, b) : null;
         String[] script = dyn != null ? dyn : SCRIPTS[level.random.nextInt(SCRIPTS.length)];
         long t = level.getGameTime() + 10;
         for (int i = 0; i < script.length; i++) {
