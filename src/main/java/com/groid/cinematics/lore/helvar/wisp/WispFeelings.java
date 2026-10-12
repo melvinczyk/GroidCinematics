@@ -104,6 +104,13 @@ public final class WispFeelings {
         set(p, regard(p, now) + by, now);
     }
 
+    /** Admin: put the Wisp's feelings for them at the middle of a tier. A bad tier gets a grudge deep enough that time won't heal it. */
+    public static void setTier(ServerPlayer p, Tier t, long now) {
+        double r = switch (t) { case ADORES -> 75; case FRIENDLY -> 30; case NEUTRAL -> 0; case COOL -> -25; case HURT -> -47; case FED_UP -> -75; };
+        set(p, r, now);
+        setGrudge(p, r < 0 ? -r / 0.6 + 5 : 0, now);
+    }
+
     public static Tier tier(ServerPlayer p, long now) {
         double r = regard(p, now);
         return r >= 50 ? Tier.ADORES : r >= 15 ? Tier.FRIENDLY : r > -15 ? Tier.NEUTRAL : r > -35 ? Tier.COOL : r > -60 ? Tier.HURT : Tier.FED_UP;
