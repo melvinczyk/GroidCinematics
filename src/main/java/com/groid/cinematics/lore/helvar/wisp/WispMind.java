@@ -1721,7 +1721,7 @@ public final class WispMind {
                 w.errand(List.of(new Wisp.Stop(null, best.getUUID(), s -> true, -1, false)));
                 return L(any(w.getRandom(), new String[]{"On it.", "Got it.", "Fetching."}));
             }
-            w.gather(s -> !s.isEmpty(), 20 * 60 * 5, 100000);               // the drops, all of them, until they say stop or have no room
+            w.gather(s -> !s.isEmpty() && !WispJunk.is(p, s), 20 * 60 * 5, 100000);               // the drops, all of them but junk, until they say stop or have no room
             return L(any(w.getRandom(), new String[]{"On it. Sweeping up the drops.", "Collecting everything.", "Got it. I'll gather them up.", "Right, rounding them up."}));
         }
 
