@@ -24,19 +24,25 @@ final class WispBosses {
 
     private WispBosses() {}
 
-    /** One of the pack's bosses or minibosses: the lists the pack keeps as the entity tags groid:bosses (tiers 1-5), groid:minibosses and groid:all_bosses (and forge:bosses besides). */
+    /** One of the pack's bosses or minibosses: the lists the pack keeps as the entity tags groid:bosses (tiers 1-5), groid:minibosses and groid:all_bosses (and forge:bosses besides), or the roster. */
     static boolean bossLike(LivingEntity e) {
-        var t = e.getType();
-        return t.is(ALL) || t.is(BOSSES) || t.is(MINIBOSSES) || t.is(Tags.EntityTypes.BOSSES);
+        return bossType(e.getType());
     }
 
     /** The same, for a kind of mob rather than one standing there. */
     static boolean bossType(net.minecraft.world.entity.EntityType<?> t) {
+        var key = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(t);
+        if (key != null && (WispProgress.isRosterBoss(key) || WispProgress.isRosterMiniboss(key))) return true;
         return t.is(ALL) || t.is(BOSSES) || t.is(MINIBOSSES) || t.is(Tags.EntityTypes.BOSSES);
     }
 
-    /** A miniboss, by the pack's own list (not a full boss). */
+    /** A miniboss, by the pack's roster or entity tags (not a full boss). Excludes vanilla. */
     static boolean minibossType(net.minecraft.world.entity.EntityType<?> t) {
+        var key = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(t);
+        if (key != null) {
+            if ("minecraft".equals(key.getNamespace())) return false;
+            if (WispProgress.isRosterMiniboss(key)) return true;
+        }
         return t.is(MINIBOSSES) && !t.is(BOSSES);
     }
 

@@ -84,13 +84,13 @@ final class WispProgress {
     // wisp_boss_roster.tsv is the pack's kubejs/exported/bosses.json (id, name, tier; tier 0 = miniboss); wisp_boss_kills.json is boss_kills.json by player uuid, a one-time backfill of
     // what they felled before this was tracked. The full registry ids a player has beaten are kept on them, beside the group ids above.
 
-    private record Entry(String id, String name, int tier) {}
+    record Entry(String id, String name, int tier) {}
 
     private static final String BEATEN = "GroidWispBeaten", SYNCED = "GroidWispBeatenSync";
     private static java.util.Map<String, Entry> roster;
     private static java.util.Map<String, List<String>> kills;
 
-    private static synchronized java.util.Map<String, Entry> roster() {
+    static synchronized java.util.Map<String, Entry> roster() {
         if (roster != null) return roster;
         roster = new java.util.LinkedHashMap<>();
         try (var in = WispProgress.class.getResourceAsStream("/assets/groidcinematics/wisp_boss_roster.tsv")) {
@@ -101,6 +101,18 @@ final class WispProgress {
             }
         } catch (Exception ignored) {}
         return roster;
+    }
+
+    static boolean isRosterMiniboss(net.minecraft.resources.ResourceLocation key) {
+        if (key == null || "minecraft".equals(key.getNamespace())) return false;
+        Entry e = roster().get(key.toString());
+        return e != null && e.tier == 0;
+    }
+
+    static boolean isRosterBoss(net.minecraft.resources.ResourceLocation key) {
+        if (key == null || "minecraft".equals(key.getNamespace())) return false;
+        Entry e = roster().get(key.toString());
+        return e != null && e.tier > 0;
     }
 
     private static synchronized java.util.Map<String, List<String>> kills() {
