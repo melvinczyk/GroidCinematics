@@ -201,8 +201,8 @@ public final class Wisps {
             case WELL -> new String[]{"The ground's pulling! Get out of the ring, or jump when it bursts!", "A well! Run OUT, don't fight it!"};
             case ABSORB -> new String[]{"Your golden hearts are gone. It burns them off. Don't lean on them, it won't let you.", "No absorption near him. It all goes. Fight with what you've got."};
             case RIDERDOWN -> new String[]{"The horse is down! The knight's up, and he's worse on foot. Watch his feet.", "He's off the horse. Now he's angry. Stay out of the ring."};
-            case AIR -> new String[]{"AIR! Up, now!", "You're drowning! Surface!", "Bubbles! You're out of bubbles!", "Up! UP! You need air!"};
-            case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!", "Hsss! Hsss! Move!", "Creeper! Don't turn around, run!"};
+            case AIR -> new String[]{};
+            case CREEPER -> new String[]{};
             case GRAVETIME -> new String[]{"Your things are about to vanish. They're %s. Run.", "A minute left on your stuff. It's %s. Go!", "Clock's ticking on your gear: %s. Hurry."};
             case WARDEN -> new String[]{"WARDEN. Don't move. Sneak. Don't make a sound.", "Something huge is listening. Sneak, and back away slowly.", "It's a Warden! Quiet! Sneak! Go around!"};
             case EYE -> new String[]{
@@ -745,21 +745,9 @@ public final class Wisps {
     /** Things that are happening this second: a creeper hissing behind them, no air. */
     private static void urgentSenses(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || WispBrain.paused(p, WispBrain.WARN, level.getGameTime())) return;
-        if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 60 && !p.canBreatheUnderwater()) warn(p, Kind.AIR);
         if (!level.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, p.getBoundingBox().inflate(22), wd -> wd.isAlive() && wd.getTarget() != null).isEmpty()) {
             warn(p, Kind.WARDEN);
             return;
-        }
-        for (net.minecraft.world.entity.monster.Ghast g : level.getEntitiesOfClass(net.minecraft.world.entity.monster.Ghast.class, p.getBoundingBox().inflate(48), g -> g.isAlive() && g.getTarget() == p && g.distanceToSqr(p) > 100)) {
-            warn(p, Kind.GHAST);
-            return;
-        }
-        for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(7), c -> c.isAlive() && c.getSwelling(1F) > 0.05F)) {
-            Vec3 to = c.position().subtract(p.position()).normalize();
-            if (p.getLookAngle().dot(to) < 0.3) {
-                warn(p, Kind.CREEPER);
-                return;
-            }
         }
     }
 
