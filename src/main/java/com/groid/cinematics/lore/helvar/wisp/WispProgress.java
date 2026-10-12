@@ -14,9 +14,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * What the Wisp knows of how far a player has come, and the hints it will give about what is left. It keeps the bosses the player has felled (by group, on the player, so it
- * survives a restart) and, asked "who's next" or "what's left", it never names one: it lets slip one small thing it has heard, in its own voice, from the lore bible's own
- * descriptions of that boss. Where the bible says nothing of a boss, the hint is a plain one about its rank. The ranks are the pack's tiers (Lesser 1 ... Mythic 5).
+ * What the Wisp knows of how far a player has come. It keeps the bosses the player has felled (by group, on the player, so it survives a restart) and, asked "who's next" or
+ * "what's left", it never names one: it lets slip one small thing it has heard, in its own voice, from the lore bible's own descriptions of that boss, or a plain word about
+ * its rank where the bible says nothing. Asked how many minibosses or bosses the player has beaten, or which are left, it reads the pack's own live tables
+ * (kubejs/server_scripts/boss_rewards.js and kubejs/exported/boss_kills.json, straight from the game directory, never bundled) and answers in counts; asked "list them" right
+ * after, the whole list goes to their chat, one line per rank. The ranks are the pack's tiers (Lesser 1 ... Mythic 5; tier 0 is a miniboss).
  */
 final class WispProgress {
     private static final String FELLED = "GroidWispFelled", ROTATE = "GroidWispHintN";
@@ -293,19 +295,26 @@ final class WispProgress {
         return out;
     }
 
+    /** What a question about the pack's minibosses or bosses asks, read the same way in both count and list: whether it names minibosses, whether it asks for the ones left, and whether it asks at all. */
+    private static Ask ask(String text) {
+        String said = " " + WispKnowledge.words(text == null ? "" : text) + " ";                       // words(), not tokens(): it unplurals "minibosses" and "elites" properly
+        boolean mini = said.contains(" miniboss ") || said.contains(" mini boss ") || said.contains(" elite ") || said.contains(" sub boss ");
+        boolean left = said.contains(" left ") || said.contains(" remaining ") || said.contains(" remain ") || said.contains(" havent ") || said.contains(" haven t ")
+                || said.contains(" not beat") || said.contains(" to go ") || said.contains(" missing ");
+        boolean got = said.contains(" beat ") || said.contains(" beaten ") || said.contains(" killed ") || said.contains(" slain ") || said.contains(" felled ")
+                || said.contains(" done ") || said.contains(" defeated ") || said.contains(" list ") || said.contains(" count ") || said.contains(" many ") || said.contains(" which ");
+        return new Ask(mini, left, got);
+    }
+
+    private record Ask(boolean mini, boolean left, boolean got) {}
+
     /**
      * "Which minibosses have I beaten / are left / how many": it reads the pack's own roster (tier 0) and what this player has felled, and says how far along they are.
      * Null if the sentence is not that question. Only the pack's minibosses count: the plain-namespace ones are not the pack's.
      */
     static List<String> minibosses(ServerPlayer p, String text) {
-        String said = " " + WispKnowledge.words(text) + " ";                       // words(), not tokens(): it unplurals "minibosses" and "elites" properly
-        boolean mini = said.contains(" miniboss ") || said.contains(" mini boss ") || said.contains(" elite ") || said.contains(" sub boss ");
-        if (!mini) return null;
-        boolean left = said.contains(" left ") || said.contains(" remaining ") || said.contains(" remain ") || said.contains(" havent ") || said.contains(" haven t ")
-                || said.contains(" not beat") || said.contains(" to go ") || said.contains(" missing ");
-        boolean got = said.contains(" beat ") || said.contains(" beaten ") || said.contains(" killed ") || said.contains(" slain ") || said.contains(" felled ")
-                || said.contains(" done ") || said.contains(" defeated ") || said.contains(" list ") || said.contains(" count ") || said.contains(" many ") || said.contains(" which ");
-        if (!left && !got) return null;
+        Ask a = ask(text);
+        if (!a.mini || !a.left && !a.got) return null;
         sync(p);
         List<Entry> all = new ArrayList<>(), done = new ArrayList<>(), not = new ArrayList<>();
         for (Entry e : roster().values()) if (e.tier == 0 && !e.id.startsWith("minecraft:")) all.add(e);   // the pack's minibosses, not the plain-namespace ones
@@ -321,10 +330,8 @@ final class WispProgress {
      * it. It reads the last question the same way {@link #minibosses} does: minibosses or full bosses, and the ones felled unless they asked what is left.
      */
     static List<String> list(ServerPlayer p, String text) {
-        String said = " " + WispKnowledge.words(text == null ? "" : text) + " ";
-        boolean mini = said.contains(" miniboss ") || said.contains(" mini boss ") || said.contains(" elite ") || said.contains(" sub boss ");
-        boolean left = said.contains(" left ") || said.contains(" remaining ") || said.contains(" remain ") || said.contains(" havent ") || said.contains(" haven t ")
-                || said.contains(" not beat") || said.contains(" to go ") || said.contains(" missing ");
+        Ask a = ask(text);
+        boolean mini = a.mini, left = a.left;
         sync(p);
         List<Entry> l = new ArrayList<>();
         int all = 0;

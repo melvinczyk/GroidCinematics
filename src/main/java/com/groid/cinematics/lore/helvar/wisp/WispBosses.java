@@ -19,7 +19,7 @@ final class WispBosses {
     private static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> ALL = tag("all_bosses"), BOSSES = tag("bosses"), MINIBOSSES = tag("minibosses");
 
     private static net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> tag(String name) {
-        return net.minecraft.tags.TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groid", name));
+        return net.minecraft.tags.TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("groid", name));
     }
 
     private WispBosses() {}

@@ -8,8 +8,10 @@ import java.util.Map;
 
 /**
  * What a player said to the Wisp, understood without any model: the text is lowercased and split into words, and each {@link Intent} owns a few cue
- * phrases that are looked for in it (a word may be a typo or a speech-to-text slip away: edit distance 1, or 2 for long words; plurals do not matter).
- * The best-scoring intent wins; a structure or a topic named in the sentence is its slot. Pure text in, pure data out (no Minecraft here), so it costs
+ * phrases that are looked for in it (a word may be a typo or a speech-to-text slip away: edit distance 1, or 2 for long words; a plural tail that the typo
+ * ate is put back, so {@code whayts} reads as {@code whats}; short words may gain or lose exactly one letter, {@code lik} as {@code like} and {@code eyou}
+ * as {@code you}, but they never swap letters at equal length). The best-scoring intent wins; a structure or a topic named in the sentence is its slot.
+ * Pure text in, pure data out (no Minecraft here), so it costs
  * microseconds, and anything that can produce a transcript (chat today, a speech-to-text service tomorrow) can feed it.
  */
 public final class WispTalk {

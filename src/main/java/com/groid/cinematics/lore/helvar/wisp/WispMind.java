@@ -1403,7 +1403,7 @@ public final class WispMind {
         if (now < d.getLong(LOOKED)) return L("Give me a moment. Looking far makes me flicker.");
         d.putLong(LOOKED, now + 20 * 45);
         var reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        var holder = reg.getHolder(ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("minecraft", id)));
+        var holder = reg.getHolder(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("minecraft", id)));
         if (holder.isEmpty()) return L("I can't feel any of those in this world.");
         var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder.get()), p.blockPosition(), 48, false);
         if (found == null) return L("Nothing of the kind within a long walk. Try somewhere else.");

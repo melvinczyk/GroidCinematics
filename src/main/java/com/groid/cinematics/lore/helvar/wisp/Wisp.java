@@ -171,7 +171,7 @@ public final class Wisp extends PathfinderMob {
     private net.minecraft.core.particles.ParticleOptions trail() {
         if (!lookedForMote) {
             lookedForMote = true;
-            if (net.minecraftforge.registries.ForgeRegistries.PARTICLE_TYPES.getValue(new net.minecraft.resources.ResourceLocation("netherexp", "wisp")) instanceof net.minecraft.core.particles.SimpleParticleType t) wispMote = t;
+            if (net.minecraftforge.registries.ForgeRegistries.PARTICLE_TYPES.getValue(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("netherexp", "wisp")) instanceof net.minecraft.core.particles.SimpleParticleType t) wispMote = t;
         }
         return wispMote != null && color() == WispColor.BLUE ? wispMote : flame();
     }

@@ -80,7 +80,7 @@ final class WispJunkMenu extends ChestMenu {
             case COMMON -> {
                 List<Item> l = new ArrayList<>();
                 for (String id : COMMON_IDS) {
-                    Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", id));
+                    Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", id));
                     if (it != null && it != Items.AIR && !l.contains(it)) l.add(it);
                 }
                 return l;

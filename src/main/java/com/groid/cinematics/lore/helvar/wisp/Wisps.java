@@ -976,7 +976,7 @@ public final class Wisps {
     static Grave grave(ServerPlayer p) {
         if (!p.getPersistentData().contains(GRAVE)) return null;
         CompoundTag g = p.getPersistentData().getCompound(GRAVE);
-        ResourceKey<Level> dim = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(g.getString("Dim")));
+        ResourceKey<Level> dim = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(g.getString("Dim")));
         return new Grave(dim, new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z")), g.getLong("T"), g.getString("Cause"));
     }
 
