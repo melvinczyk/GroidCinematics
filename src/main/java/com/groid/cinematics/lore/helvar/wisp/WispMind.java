@@ -1047,8 +1047,8 @@ public final class WispMind {
     static {
         TOGGLE_ON.put("highlight", new String[]{"Highlighting is back on. Ordinary mobs near you only; never bosses.", "Okay, I'll light up what's hunting you again. Small things only."});
         TOGGLE_OFF.put("highlight", new String[]{"Okay, no more highlighting. Say 'start highlighting again' if you miss it.", "Done: I won't make anything glow. 'Highlight again' undoes it.", "Lights off for mobs. I'll just look at them."});
-        TOGGLE_ON.put("warn", new String[]{"Warnings are back on: creepers, drowning, the Warden, ghasts.", "Okay, I'll shout when something's about to go wrong again."});
-        TOGGLE_OFF.put("warn", new String[]{"Okay, I'll stop warning you about creepers, drowning and the like. 'Start warning me again' undoes it. (I'll still help if you shout.)", "Fine. Your funeral. 'Warn me again' if you change your mind."});
+        TOGGLE_ON.put("warn", new String[]{"Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the Warden, ghasts, and other dangerous events.", "Okay, I'll shout when something worth your attention is closing in."});
+        TOGGLE_OFF.put("warn", new String[]{"Okay, I'll keep quiet about big threats. 'Start warning me again' undoes it. (I'll still help if you shout.)", "Fine. I'll only speak when it really can't be ignored. 'Warn me again' if you change your mind."});
         TOGGLE_ON.put("quips", new String[]{"Comments are back. Brace yourself.", "Okay, I'll say something about fights and finds again."});
         TOGGLE_OFF.put("quips", new String[]{"Okay, no more comments on fights, kills or what you craft. 'Start commenting again' undoes it.", "Fine. I'll keep my opinions to myself. For now."});
         TOGGLE_ON.put("lore", new String[]{"Lore hints are back on. I'll let the odd thing slip.", "Okay, I'll tell you things when you reach them again."});
