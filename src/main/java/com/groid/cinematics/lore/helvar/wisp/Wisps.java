@@ -1172,6 +1172,20 @@ public final class Wisps {
             c.getSource().sendSuccess(() -> Component.literal("The Wisp's brain: " + WispSense.status() + "."), false);
             return 1;
         }).then(Commands.literal("setup").executes(c -> setupBrain(c.getSource()))));
+        root.then(Commands.literal("junk").executes(c -> {
+            WispJunk.show(c.getSource().getPlayerOrException());
+            return 1;
+        }).then(Commands.literal("remove").then(Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            boolean had = WispJunk.remove(p, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "item"));
+            if (had) WispJunk.show(p);
+            else p.displayClientMessage(Component.literal("That wasn't on your junk list."), false);
+            return had ? 1 : 0;
+        }))).then(Commands.literal("clear").executes(c -> {
+            WispJunk.clear(c.getSource().getPlayerOrException());
+            c.getSource().sendSuccess(() -> Component.literal("Junk list cleared."), false);
+            return 1;
+        })));
         e.getDispatcher().register(root);
         // where your own Wisp hovers (yours alone: everyone sees it there, and nobody else's setting moves it)
         LiteralArgumentBuilder<CommandSourceStack> spot = Commands.literal("wispspot").executes(c -> spotShow(c.getSource()));

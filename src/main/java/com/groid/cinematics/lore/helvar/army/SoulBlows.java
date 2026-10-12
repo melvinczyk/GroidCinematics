@@ -33,6 +33,24 @@ public final class SoulBlows {
     public static final String DRINK = "GroidDrink";
     private static final String LAST = "GroidDrunkAt";
 
+    private static final String WIN = "GroidDrainWin", SUM = "GroidDrainSum";
+
+    /** Is there room in this second's drink cap ({@code soulDrainCapPerSecond}) for one more drink of {@code fraction} on {@code v}? The first of a second always is. */
+    static boolean room(LivingEntity v, float fraction) {
+        double cap = com.groid.cinematics.CineConfig.DRAIN_CAP.get();
+        if (cap <= 0 || !(v.level() instanceof ServerLevel level)) return true;
+        long now = level.getGameTime();
+        var d = v.getPersistentData();
+        if (now - d.getLong(WIN) >= 20) return true;
+        return d.getFloat(SUM) + fraction <= cap + 1e-6;
+    }
+
+    private static void spend(LivingEntity v, float fraction, long now) {
+        var d = v.getPersistentData();
+        if (now - d.getLong(WIN) >= 20) { d.putLong(WIN, now); d.putFloat(SUM, 0F); }
+        d.putFloat(SUM, d.getFloat(SUM) + fraction);
+    }
+
     /**
      * Takes {@code fraction} of {@code v}'s <b>maximum</b> health as true damage: armour, absorption, Resistance and protection enchantments
      * do not turn it (only a totem, or a creative/spectator player, does). A stream of souls runs into {@code caster}. Returns what was taken
@@ -43,7 +61,9 @@ public final class SoulBlows {
         if (v instanceof Player p && (p.isCreative() || p.isSpectator() || p.getAbilities().invulnerable)) return 0F;
         long now = level.getGameTime();
         if (!force && now - v.getPersistentData().getLong(LAST) < 8) return 0F;
+        if (!force && !room(v, fraction)) return 0F;                                   // a crowd of drinkers: past the cap, a blow is an ordinary one
         v.getPersistentData().putLong(LAST, now);
+        spend(v, fraction, now);
         float take = Math.max(0.1F, v.getMaxHealth() * fraction);
         take(caster, v, take);
         if (v instanceof Player) {
@@ -105,9 +125,10 @@ public final class SoulBlows {
                 || e.getSource().is(DamageTypes.MAGIC) || Aggro.hosts(e.getEntity())) return;
         if (!(knight.level() instanceof ServerLevel level) || e.getAmount() <= 0 || e.getEntity() == knight) return;
         if (level.getGameTime() < knight.getPersistentData().getLong(NEXT)) return;          // cooling down: an ordinary blow
-        e.setCanceled(true);
         LivingEntity v = e.getEntity();
         float f = knight.getPersistentData().contains(DRINK) ? knight.getPersistentData().getFloat(DRINK) : com.groid.cinematics.CineConfig.HOST_DRAIN.get().floatValue();
+        if (!room(v, f)) return;                                                         // over the cap this second: the blow lands as an ordinary, armoured one
+        e.setCanceled(true);
         float took = drink(knight, v, f, false);
         if (took > 0) {
             knight.getPersistentData().putLong(NEXT, level.getGameTime() + COOLDOWN);

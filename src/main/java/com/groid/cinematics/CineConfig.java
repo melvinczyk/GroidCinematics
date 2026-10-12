@@ -14,10 +14,10 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
     public static final ForgeConfigSpec.DoubleValue RIDER_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
-    public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
+    public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS, MOB_GRIEFING;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED, SCROLL_BLACKLIST;
     public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN, RIDER_DRAIN,
-            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH, WISP_WARMTH;
+            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_TONE, ARMY_HEAVY, CAMP_SCALE, DRAIN_CAP, ARMY_HARDNESS, CLONE_STRENGTH, WISP_WARMTH;
     public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
     public static final ForgeConfigSpec.IntValue CLONE_FIRST_MINUTES, CLONE_HUNT_MINUTES;
     public static final ForgeConfigSpec.BooleanValue FETCHING_ENABLED, RIDER_HOUNDS;
@@ -30,7 +30,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue PALE_HEALTH, PALE_DAMAGE, PALE_DRAIN;
     public static final ForgeConfigSpec.DoubleValue BANNER_HEALTH, BANNER_DAMAGE, DRUM_RANGE, RIDER_DEBT_HEARTS;
     public static final ForgeConfigSpec.IntValue BANNER_ESCORT, BANNER_ESCORT_SECONDS, RIDER_DEBT_SECONDS, RIDER_MAX_DEBT,
-            CAMP_MAX, CAMP_SPACING, CAMP_MAX_STRENGTH, CAMP_GROW_DAYS, CLAIM_ONE_IN, CLAIM_FIRST_DAY;
+            CAMP_MAX, CAMP_PATROL_SECONDS, CAMP_HEAVY_MAX, CAMP_SPACING, CAMP_MAX_STRENGTH, CAMP_GROW_DAYS, CLAIM_ONE_IN, CLAIM_FIRST_DAY;
     public static final ForgeConfigSpec.BooleanValue WISP, WISP_SENSES, WISP_LOG_UNKNOWN, WISP_VOICE, WISP_BRAIN, WISP_REVENGE;
     /** After the Enforcer (docs/post_enforcer.md): the Eye, the Ledger at dawn, Heralds, the King stirring, dreams. */
     public static final ForgeConfigSpec.BooleanValue REGARD_REQUIRED, EYE_ENABLED, DAWN_LEDGER, HERALDS, KING_STIRS, LEDGER_DREAMS;
@@ -117,6 +117,16 @@ public final class CineConfig {
         HOST_COOLDOWN = b.comment("Minutes before another host may be sent for the same player.").defineInRange("hostCooldownMinutes", 60, 1, 1440);
         ARMY_SIZE = b.comment("Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).")
                 .defineInRange("armySizeMultiplier", 1.0, 0.1, 10.0);
+        MOB_GRIEFING = b.comment("Off (default): no mob of this mod (Helvar's host and camps, riders, clones, envoys, the bosses it adds) breaks, burns or blasts blocks, whatever the mobGriefing game rule says.")
+                .define("modMobGriefing", false);
+        ARMY_TONE = b.comment("Overall scale on a host's size, on top of armySizeMultiplier: 1 = the old 100-250 soldiers a host marched with, 0.35 = about a third of that (default).")
+                .defineInRange("armyScale", 0.35, 0.05, 2.0);
+        ARMY_HEAVY = b.comment("Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.")
+                .defineInRange("armyHeavyScale", 0.3, 0.0, 2.0);
+        CAMP_SCALE = b.comment("Scales a camp's garrison cap, the size of each patrol and of the rally when its garrison is thinned. 1 = the old numbers (a garrison of up to 90, patrols of 30+); 0.3 = default.")
+                .defineInRange("campGarrisonScale", 0.3, 0.05, 2.0);
+        DRAIN_CAP = b.comment("Most of a player's maximum health that all the soul-drinking blows of Helvar's host can take, together, in one second (armour does not turn a drink, so a crowd of drinkers would otherwise melt anyone). Past it, a blow lands as an ordinary, armoured one. 0.05 = 5%; 0 = no cap.")
+                .defineInRange("soulDrainCapPerSecond", 0.05, 0.0, 1.0);
         ARMY_HARDNESS = b.comment("Scales how much tougher each tier makes his soldiers (health, damage, armour, speed). 1 = default, 0 = the old unhardened army, 2 = twice the bonus.")
                 .defineInRange("armyHardness", 1.0, 0.0, 5.0);
         WISP_WARMTH = b.comment("How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).")
@@ -151,6 +161,8 @@ public final class CineConfig {
         RIDER_MAX_DEBT = b.comment("Most drinks of soul debt that can stack on one player.").defineInRange("riderMaxDebt", 5, 0, 20);
         RIDER_DEBT_SECONDS = b.comment("Seconds a soul debt lasts unless drunk again.").defineInRange("riderDebtSeconds", 120, 5, 3600);
         CAMP_MAX = b.comment("Most camps of Helvar's that can stand in a world at once (0: none).").defineInRange("campMax", 6, 0, 100);
+        CAMP_PATROL_SECONDS = b.comment("Seconds between patrols a camp sends out at a player near it (half as long at night).").defineInRange("campPatrolSeconds", 150, 10, 3600);
+        CAMP_HEAVY_MAX = b.comment("Most heavy units (Charred knights and revenants, mutants, Soul Knights, ossuaries, beasts) one camp keeps standing at once; no patrol or rally raises more.").defineInRange("campHeavyMax", 3, 0, 50);
         CAMP_SPACING = b.comment("Minimum blocks between camps.").defineInRange("campSpacing", 200, 32, 2000);
         CAMP_MAX_STRENGTH = b.comment("Greatest strength a camp can grow to (1-4: more banners and garrison with each).").defineInRange("campMaxStrength", 4, 1, 4);
         CAMP_GROW_DAYS = b.comment("Days of world time for a camp left alone to grow one strength.").defineInRange("campGrowDays", 2, 1, 100);

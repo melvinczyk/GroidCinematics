@@ -158,7 +158,30 @@ public final class Camps {
     }
 
     private static int cap(int strength) {
-        return 30 + strength * 15;
+        return Math.max(6, (int) Math.round((30 + strength * 15) * CineConfig.CAMP_SCALE.get()));
+    }
+
+    private static final java.util.Set<String> HEAVY = java.util.Set.of("charred", "revenant", "mutant", "mknight", "ossuary", "beast");
+
+    private static int heavyStanding(List<Mob> garrison) {
+        int n = 0;
+        for (Mob m : garrison) if (HEAVY.contains(m.getPersistentData().getString(Units.KIND))) n++;
+        return n;
+    }
+
+    /** Keeps a batch within what the camp may have: the basic kinds scaled by {@code campGarrisonScale}, and no more heavy ones than {@code campHeavyMax} less those already standing. */
+    private static List<String> limit(List<String> kinds, int heavyStanding) {
+        double s = CineConfig.CAMP_SCALE.get();
+        int room = Math.max(0, CineConfig.CAMP_HEAVY_MAX.get() - heavyStanding), basic = 0, total = 0;
+        for (String kind : kinds) if (!HEAVY.contains(kind) && !kind.equals("cav")) total++;
+        int allow = Math.max(3, (int) Math.round(total * s));
+        List<String> out = new ArrayList<>();
+        for (String kind : kinds) {
+            if (HEAVY.contains(kind) || kind.equals("cav")) {
+                if (room-- > 0) out.add(kind);
+            } else if (basic++ < allow) out.add(kind);
+        }
+        return out;
     }
 
     /** May a camp be planted here? Not near another, not near anyone's bed or base, not on water, and only so many in the world. */
@@ -355,7 +378,7 @@ public final class Camps {
             // blood drawn calls the warp: when the garrison is thinned and someone is in the camp, a fresh rank rises out of the ground
             if (rattled && garrison.size() < cap(k.strength) / 2 && now >= k.nextRally && p.distanceToSqr(k.pos.getX(), k.pos.getY(), k.pos.getZ()) < 50 * 50) {
                 k.nextRally = now + RALLY_EVERY;
-                rally(level, k, p, 6 + k.strength * 4);
+                rally(level, k, p, 6 + k.strength * 4, heavyStanding(garrison));
             }
             // a strong camp sends a host of its own at the nearest village
             if (k.strength >= 3 && now >= k.nextMuster) {
@@ -366,8 +389,8 @@ public final class Camps {
             }
             if (now < k.nextPatrol) continue;
             if (garrison.size() >= cap(k.strength)) { k.nextPatrol = now + 20 * 30; continue; }
-            patrol(level, k, p);
-            k.nextPatrol = now + (level.isNight() ? PATROL_EVERY / 2 : PATROL_EVERY);          // the dark is theirs: twice as often
+            patrol(level, k, p, heavyStanding(garrison));
+            k.nextPatrol = now + 20L * CineConfig.CAMP_PATROL_SECONDS.get() / (level.isNight() ? 2 : 1);          // the dark is theirs: twice as often
             k.patrols++;
             d.setDirty();
         }
@@ -403,8 +426,8 @@ public final class Camps {
     }
 
     /** A patrol marches out of the warped ground: Legionaries, Archers and Zombies in numbers, drummers to beat for them, and the larger things as the camp grows. */
-    private static void patrol(ServerLevel level, Camp k, Player target) {
-        raise(level, k, kinds(level, k), target);
+    private static void patrol(ServerLevel level, Camp k, Player target, int heavy) {
+        raise(level, k, limit(kinds(level, k), heavy), target);
         level.playSound(null, k.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2F, 0.5F);
         HostSfx.horn(level, k.pos.getX(), k.pos.getZ(), HostDirector.HEAR);
         if (level.getEntity(k.standard) instanceof HostEntities.Acts a) a.act("horn");
@@ -444,10 +467,15 @@ public final class Camps {
 
     /** A fresh rank out of the warp: a mix of the camp's kinds, hardened as the camp is, already on the one who thinned the last. */
     private static void rally(ServerLevel level, Camp k, Player target, int n) {
+        List<Mob> there = level.getEntitiesOfClass(Mob.class, new AABB(k.pos).inflate(NEAR + 10), m -> m.isAlive() && k.standard.toString().equals(m.getPersistentData().getString("GroidCamp")));
+        rally(level, k, target, n, heavyStanding(there));
+    }
+
+    private static void rally(ServerLevel level, Camp k, Player target, int n, int heavy) {
         List<String> kinds = new ArrayList<>();
         for (int i = 0; i < n; i++) kinds.add(i % 4 == 3 ? "archer" : i % 4 == 2 && k.strength >= 2 ? "charred" : i % 4 == 1 ? "zombie" : "legionary");
         if (k.strength >= 2) kinds.add("drummer");
-        raise(level, k, kinds, target);
+        raise(level, k, limit(kinds, heavy), target);
         HostSfx.boom(level, net.minecraft.world.phys.Vec3.atCenterOf(k.pos), 9F, 0.6F);
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, k.pos.getX() + 0.5, k.pos.getY() + 1, k.pos.getZ() + 0.5, 80, 6, 1, 6, 0.1);
     }

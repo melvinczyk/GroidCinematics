@@ -42,8 +42,15 @@ final class WispJunkAsk {
             Pattern.compile("^(?:i )?(?:want|need) " + MORE + "(.+?) (?:after all|again)$"),
             Pattern.compile("^(?:stop|quit|dont) (?:dropping|throwing out|throwing away|tossing|dumping|binning) " + MORE + "(.+?)(?: anymore| out)?$")};
     private static final Pattern LIST = Pattern.compile("^(?:whats|what is|what are|show me|show|list|tell me|read me)(?: on| in)? (?:my |the )?(?:junk|trash)(?: list| pile)?(?: is)?$|^(?:my |the )?junk list$"
-            + "|^what (?:am i not|are you not|do you not|dont you|wont you) (?:collecting|picking up|letting me pick up|grabbing)$|^what do you (?:throw out|drop|toss|count as junk)$");
-    private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget) (?:my |the )?(?:whole )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
+            + "|^what (?:am i not|are you not|do you not|dont you|wont you) (?:collecting|picking up|letting me pick up|grabbing)$|^what do you (?:throw out|drop|toss|count as junk)$"
+            + "|^(?:can i |could i |let me )?(?:see|view|check|open|display|get|pull up|bring up|look at|read|review) (?:me )?(?:my |the |our )?(?:whole |full |entire )?(?:junk|trash)(?: list| pile| items| things)?(?: please)?$"
+            + "|^(?:show|list|display|read) (?:me )?(?:all )?(?:my |the )?(?:junk|trash)(?: list| pile| items| things)?(?: please)?$"
+            + "|^(?:what|which) (?:junk|trash|items|things|stuff) (?:do i have|is|are|have i|did i)(?: (?:on|in) (?:my |the )?(?:junk|trash)(?: list| pile)?| junk| trash| marked(?: as)? (?:junk|trash))?$"
+            + "|^(?:what|which) (?:items|things|stuff) (?:are|is) (?:on )?(?:my |the )?(?:junk|trash)(?: list)?$"
+            + "|^(?:what|which) (?:are you|do you) (?:keeping|keep|stopping|stop) (?:away from me|me from (?:picking up|collecting|grabbing))$"
+            + "|^how many (?:junk|trash)(?: items| things)?(?: do i have| are there)?$|^(?:junk|trash) (?:list )?(?:please|status)$|^(?:whats|what is) (?:in )?(?:my )?(?:junk|trash)$"
+            + "|^(?:what|which) (?:is|are) (?:my |the )?(?:junk|trash)(?: items| things)?$|^(?:do i have|have i got) (?:any )?(?:junk|trash)(?: list)?$");
+    private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget|purge|flush) (?:out )?(?:all )?(?:of )?(?:my |the )?(?:whole |entire |full )?(?:junk|trash)(?: list| pile| items)?(?: please)?$|^(?:remove|take) (?:everything|all|all of it|it all) (?:off|from|out of) (?:my |the )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
     /** Words that are never an item: "stop collecting" alone is a pause, "I don't want to collect anything" too. */
     private static final java.util.Set<String> NOT_THINGS = java.util.Set.of("it", "that", "this", "them", "things", "stuff", "anything", "everything", "drops", "drop", "loot", "items", "item", "my stuff", "my things",
             "my drops", "my loot", "up", "now", "me", "you", "for me", "for a while", "for now", "it up", "them up", "that up", "help", "healing", "healing me", "to", "the", "my inventory", "inventory", "my items",
