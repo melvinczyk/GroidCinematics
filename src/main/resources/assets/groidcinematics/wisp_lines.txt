@@ -1719,6 +1719,11 @@ n: That sounds like the Nether. I wouldn't know. We've never been.
 s: No idea. You'd have to brave the Nether first.
 k: I don't know, {me}. Not until we've been to the Nether. Maybe not even then.
 
+=gate_papon
+n: Papon? There's a lot of them around. Just minding their business.
+n: Papons are everywhere. I wouldn't read too much into one.
+k: They're nice enough. Leave 'em be, I'd say.
+
 =lorewhisper_wither
 n: The Builders saw what the Wither could do and tried to make one of their own. It didn't go well.
 k: You beat the Wither, {me}. The Builders spent an age trying to copy that thing.
@@ -1763,12 +1768,112 @@ n: The Pharaoh took the desert and raised the bones to serve him. All for someth
 =lorewhisper_helvar
 n: He kept a ledger. I was never in it. I think that's why I'm still me.
 
+=lorewhisper_papons
+n: Potatoes, everywhere. People never look twice at something common.
+n: You'd think a secret would be in a vault. Not a field.
+k: Funny thing. Most folks look for a grand throne. Nobody thinks to look in a potato field.
+k: I see them too, {me}. They're good at keeping quiet.
+s: Hn. Even the weeds are watching, sometimes.
+
 =lorewhisper_nether
 n: The Nether had a king before it had Helvar. The candles in the Sanctums are there to keep him down.
 n: Those Sanctums aren't temples. They're locks.
 
+=lorewhisper_sanctum
+n: Those candles aren't there to keep the dark out. They're there to hold something down.
+k: Careful around those, {me}. They're more shackles than light.
+
 =lorewhisper_end
 n: Past the Dragon and the Guardian there's a sea of nothing. Something rules it.
+
+=lorewhisper_cycle
+n: Things are supposed to go back to the soil. Some people don't like that.
+n: Life turns. Death turns. It's not meant to stay.
+k: That's how the world keeps going, {me}. Round and round.
+s: The world hates when things won't stay dead. I can feel it.
+
+=lorewhisper_azazel_strings
+n: He thought he was king... I wonder who was whispering in his ear the whole time.
+n: Helvar thought he was king. I wonder if anyone ever told him who pulled his strings.
+k: Some teachers teach you how to think. Others teach you how to be used.
+
+=lorewhisper_grown
+n: This place feels looked after. Like something's tending it, patient-like.
+n: Too green here. Almost too alive. I like it.
+k: The Twilight feels different, {me}. Like it's being watched over. Not by a jailer. By a gardener.
+
+=lorewhisper_wardens
+n: Three of them, they say. One for each realm. Builders were thorough about their locks.
+n: Great Wards... they set one over each realm. Makes you wonder what they were afraid would get out.
+
+=lorewhisper_candles
+n: Those candles... they're weights. Holding something down. Not lighting the way up. Keeping something under.
+
+=lorewhisper_undead
+n: They shouldn't be walking. The cycle wants them back in the soil.
+n: Thread by thread, pulled against the turn.
+k: Some things are meant to rest, {me}. Pity when they can't.
+s: Another one pulled back up. Wasteful.
+
+=lorewhisper_reanimation
+n: False life leaves marks. I can feel them.
+n: Cheating the turn... it unravels things.
+k: Better to let things go back, {me}.
+s: He hoards the dead. As if hoarding could stop anything.
+
+=lorewhisper_deep
+n: Something down there remembers when he slept...
+n: They pray to something that shouldn't be waking.
+k: Stay close down there, {me}. They see more than they should.
+s: Things that crawl in the dark have long memories.
+
+=lorewhisper_underzealots
+n: Whispers find willing ears in the deep.
+n: Down there, in the dark... they remember.
+k: Not all gods deserve worship.
+s: Praying to the thing under the rock. Original.
+
+=lorewhisper_netherborn
+n: The Nether shapes them. Or they shape it.
+n: Heat does funny things to memory.
+k: Even here, things cling to old ways.
+s: It's all ash and spite down here.
+
+=lorewhisper_endborn
+n: The nothing leaks. A little at a time.
+n: Between places... hard to know where you belong.
+k: Lonely out here, isn't it?
+s: Too much void to be healthy.
+
+=lorewhisper_constructs
+n: Still doing the last order they were given. After all this time.
+n: Stone remembers. Its makers don't.
+k: Sad, really. No choice in it.
+s: Built to last. Built to never stop.
+
+=lorewhisper_raiders
+n: Power calls to grabby hands.
+n: Fear is a cheap way to make a blade sharp.
+k: Most of them just want a full belly, I think.
+s: Fancy hats, small thoughts.
+
+=lorewhisper_twisted
+n: That... isn't how the Grown shape things.
+n: Too much, forced into the wrong shape.
+k: The soil would reject most of those.
+s: Someone got impatient with nature.
+
+=lorewhisper_unbound
+n: Too much life, with nowhere to go.
+n: They remember when the world was less... shaped.
+k: Unbound things. They don't know their place.
+s: Slippery things. Like they ought not be.
+
+=lorewhisper_predators
+n: They hunt. As they should. Most things do.
+n: Eight legs and hungry. Can't blame them for that.
+k: Even the small hunters keep the balance.
+s: I can't fault them for hunting. I fault them for nothing else.
 
 # ---------------------------------------------------------------- places it remembers (WispPlaces)
 
@@ -1786,6 +1891,18 @@ n: This is where you beat {boss}. I remember.
 n: Here. This is where {boss} fell. I still think about it.
 s: The scene of your {boss} fight. You were very loud.
 k: Remember this spot, {me}? You beat {boss} right here.
+
+=place_jungle
+n: This jungle's old. Really old. It remembers things.
+k: Feels like home in a strange way, doesn't it, {me}?
+
+=place_potato_field
+n: Hm. Lots of Papons here. They all know something.
+k: Look around, {me}. Nobody ever guards a potato patch like this.
+
+=lore_chosen
+n: He kept a ledger. I was never in it. So I got to choose. I chose you.
+k: I wasn't supposed to be here, {me}. I'm glad I am.
 
 # ---------------------------------------------------------------- junk (WispJunk)
 
