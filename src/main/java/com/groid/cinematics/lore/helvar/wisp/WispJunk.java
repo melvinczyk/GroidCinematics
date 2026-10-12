@@ -1,6 +1,11 @@
 package com.groid.cinematics.lore.helvar.wisp;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
@@ -122,8 +127,8 @@ public final class WispJunk {
                     Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(e.id));
                     if (it != null) names.add(WispItems.name(it).toLowerCase(java.util.Locale.ROOT));
                 }
-                String shown = names.size() <= 8 ? String.join(", ", names) : String.join(", ", names.subList(0, 8)) + " and " + (names.size() - 8) + " more";
-                return WispMind.L("Junk I keep away from you: " + shown + ".", "Say 'X isn't junk' to take one off.");
+                show(p);
+                return WispMind.L("Your junk list is in chat. Click one to take it off.");
             }
             case CLEAR -> {
                 save(p, new ArrayList<>());
@@ -167,6 +172,54 @@ public final class WispJunk {
                 return out;
             }
         }
+    }
+
+    private static String when(long ticks, long now) {
+        long mins = Math.max(0, (now - ticks) / (20L * 60));
+        return mins < 60 ? mins + " min ago" : mins < 60 * 48 ? mins / 60 + " h ago" : mins / (60 * 24) + " days ago";
+    }
+
+    /**
+     * The junk list as a panel in their chat: every entry on its own line, most-stopped first, with what it has done on hover (how often a pickup was stopped, how often they took it
+     * anyway, when it last mattered) and a click to take it off. Clearing the lot only fills in the command, so a stray click never wipes it.
+     */
+    public static void show(ServerPlayer p) {
+        List<Entry> l = new ArrayList<>(load(p));
+        if (l.isEmpty()) {
+            p.displayClientMessage(Component.literal("Your junk list is empty.").withStyle(ChatFormatting.GRAY), false);
+            return;
+        }
+        l.sort((a, b) -> b.blocked != a.blocked ? b.blocked - a.blocked : a.id.compareTo(b.id));
+        long now = p.serverLevel().getGameTime();
+        p.displayClientMessage(Component.literal("\u2500\u2500 Junk the Wisp keeps from you (" + l.size() + ") \u2500\u2500").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+        for (Entry e : l) {
+            Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(e.id));
+            if (it == null) continue;
+            String name = WispItems.name(it);
+            String tip = e.blocked + " pickup" + (e.blocked == 1 ? "" : "s") + " stopped" + (e.overrides > 0 ? ", " + e.overrides + " taken anyway" : "") + (e.blocked > 0 ? ", last " + when(e.lastBlocked, now) : "") + "\nClick to take it off the list";
+            MutableComponent line = Component.literal(" \u2022 ").withStyle(ChatFormatting.DARK_GRAY)
+                    .append(Component.literal(name).withStyle(ChatFormatting.YELLOW))
+                    .append(Component.literal(e.blocked > 0 ? "  \u00d7" + e.blocked : "").withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal("  [remove]").withStyle(s -> s.withColor(ChatFormatting.RED)
+                            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/wisp junk remove " + e.id))
+                            .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(tip)))));
+            p.displayClientMessage(line, false);
+        }
+        p.displayClientMessage(Component.literal(" [clear all]").withStyle(s -> s.withColor(ChatFormatting.DARK_RED)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/wisp junk clear"))
+                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Fills in the command; press enter to clear the whole list")))), false);
+    }
+
+    /** Takes one entry off (by item id) from the panel's click; true if it was there. */
+    public static boolean remove(ServerPlayer p, String id) {
+        List<Entry> l = load(p);
+        boolean had = l.removeIf(e -> e.id.equals(id));
+        if (had) save(p, l);
+        return had;
+    }
+
+    public static void clear(ServerPlayer p) {
+        save(p, new ArrayList<>());
     }
 
     /** Takes every stack of {@code it} out of their inventory (never their armour or off hand) and drops it at their feet, flung a little away. */

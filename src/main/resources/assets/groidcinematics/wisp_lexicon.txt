@@ -10447,3 +10447,105 @@ C|STASH|3.0|send my stuff to storage
 C|WHO|3.0|tell me about yourself
 C|WHO|3.0|what exactly are you
 C|WHO|3.0|what kind of thing are you
+# Added: second broad pass
+C|BOSSCOUNT|3.0|list my boss kills
+C|BOSSCOUNT|3.0|my boss count
+C|BOSSCOUNT|3.0|what bosses are done
+C|BOSSCOUNT|3.0|what bosses have i taken down
+C|BOSSCOUNT|3.0|which bosses are dead
+C|COME|3.0|come hang with me
+C|COME|3.0|come help me
+C|COME|3.0|meet me here
+C|COME|3.0|swing by
+C|GOODBYE|3.0|see you next time
+C|GOODBYE|3.0|time for me to go
+C|GO_AWAY|3.0|i dont need you right now
+C|GO_AWAY|3.0|scoot
+C|GRAVE|3.0|find my tombstone
+C|GRAVE|3.0|take me to my death spot
+C|GRAVE|3.0|where is my death chest
+C|GRAVE|3.0|where is my death location
+C|GRAVE|3.0|where is my dropped gear
+C|GRAVE|3.0|where is my loot from dying
+C|GRAVE|3.0|where is my tombstone
+C|HELLO|3.0|morning
+C|HELP|3.0|explain what you can do
+C|HELP|3.0|give me a list of commands
+C|HELP|3.0|help me out
+C|HELP|3.0|i need help
+C|HOME|3.0|how do i get back home
+C|HOME|3.0|how do i get back to base
+C|HOME|3.0|whereabouts is my home
+C|HOWRU|3.0|everything okay with you
+C|HOWRU|3.0|how are things
+C|JOKE|3.0|do you know a good joke
+C|JOKE|3.0|give me a joke
+C|JOKE|3.0|joke time
+C|MOBCHECK|3.0|are there any mobs
+C|MOBCHECK|3.0|what is around here
+C|MOBCHECK|3.0|what is nearby
+C|MOBCHECK|3.0|what is out there
+C|PLAYERS|3.0|anyone else on the server
+C|PLAYERS|3.0|are others online
+C|PLAYERS|3.0|how many people are online
+C|PLAYERS|3.0|is anyone else on
+C|PLAYERS|3.0|list online players
+C|PLAYERS|3.0|players online
+C|PLAYERS|3.0|which players are online
+C|PLAYERS|3.0|who else is playing
+C|PLAYERS|3.0|who is in the game
+C|PLAYERS|3.0|who is logged in
+C|PLAYERS|3.0|who is on
+C|PROGRESS|3.0|show me my next boss
+C|PROGRESS|3.0|what boss comes after this one
+C|PROGRESS|3.0|what do i need to beat next
+C|PROGRESS|3.0|what should i kill next
+C|PROGRESS|3.0|whats my next fight
+C|PROGRESS|3.0|which boss is next
+C|PROGRESS|3.0|which boss should i do next
+C|SILENCE|3.0|enough chatter
+C|SILENCE|3.0|give me some quiet
+C|SORRY|3.0|pardon me
+C|SORT|3.0|clean this barrel
+C|SORT|3.0|clean up the chest
+C|STASH|3.0|clear my pockets into storage
+C|STASH|3.0|drop my stuff off in the chests
+C|STASH|3.0|get my loot into the chests
+C|STASH|3.0|get this stuff stored
+C|STASH|3.0|move my inventory to the chests
+C|STASH|3.0|pack my stuff into chests
+C|STASH|3.0|put my blocks away
+C|STASH|3.0|put my haul away
+C|STASH|3.0|put my materials away
+C|STASH|3.0|put my things in storage
+C|STASH|3.0|put these away
+C|STASH|3.0|store my gear
+C|STASH|3.0|store what i dont need
+C|STASH|3.0|take all of this and store it
+C|STAY|3.0|dont follow me
+C|STAY|3.0|hold position
+C|STAY|3.0|hover here
+C|STOP|3.0|cut it out
+C|STOP|3.0|stand down
+C|STOP|3.0|that is enough
+C|THANKS|3.0|thanks for your help
+C|THREATS|3.0|are monsters nearby
+C|THREATS|3.0|is anything hostile nearby
+C|TIME|3.0|will it be dark soon
+C|UNDO|3.0|give back my items
+C|UNDO|3.0|go back to how it was
+C|UNDO|3.0|restore my inventory
+C|UNDO|3.0|return my items
+C|UNDO|3.0|revert what you did
+C|WEATHER|3.0|is a thunderstorm coming
+C|WEATHER|3.0|is it a clear day
+C|WEATHER|3.0|is the sky clear
+C|WEATHER|3.0|is there a thunderstorm
+C|WEATHER|3.0|will the rain stop
+C|WHEREAMI|3.0|what are my xyz
+C|WHEREAMI|3.0|what is my current location
+C|WHEREAMI|3.0|what is my x y z
+C|WHO|3.0|are you alive
+C|WHO|3.0|give me your name
+C|WHO|3.0|what kind of creature are you
+C|WHO|3.0|who is this
