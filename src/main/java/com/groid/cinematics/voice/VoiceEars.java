@@ -46,7 +46,7 @@ public class VoiceEars implements VoicechatPlugin {
     /** What {@code /wisp voice status} reports: whether audio is reaching the server and what became of it. */
     private static final java.util.concurrent.atomic.AtomicInteger PACKETS = new java.util.concurrent.atomic.AtomicInteger(), HEARD = new java.util.concurrent.atomic.AtomicInteger(), BLANK = new java.util.concurrent.atomic.AtomicInteger();
     private static volatile long lastPacketAt, lastHeardAt;
-    private static volatile String lastHeard = "", model = "none", whyNot = "";
+    private static volatile String lastHeard = "", model = "none", whyNot = "", whisperWhy = "";
 
     /** One line for an operator: the model in use, packets received, utterances read, and the last thing heard. */
     public static String status() {
@@ -127,9 +127,14 @@ public class VoiceEars implements VoicechatPlugin {
         File cfg = FMLPaths.CONFIGDIR.get().toFile();
         File wdir = new File(cfg, "groidcinematics_whisper");
         Whisper.gate = CineConfig.VOICE_GATE.get();
-        whisper = Whisper.present(wdir) && Whisper.load(wdir, null, why);
+        boolean present = Whisper.present(wdir);
+        whisper = present && Whisper.load(wdir, null, why);
+        whisperWhy = present && !whisper ? why[0] : "";
+        if (present && !whisper)                                                       // Whisper is installed but will not run here: say why, once, instead of quietly using the weaker Vosk
+            org.apache.logging.log4j.LogManager.getLogger("groidcinematics").error("Whisper is set up in {} but would not load: {}. Voice hearing falls back to Vosk (much less accurate). The usual causes: no whisper-jni native library for this OS/CPU, a model.bin that did not finish downloading (check its size against the model's), or too little memory.", wdir, whisperWhy);
+        why[0] = "";
         ready = whisper || Vosk.load(new File(cfg, "groidcinematics_vosk"), why);
-        model = whisper ? "Whisper (" + Whisper.modelNameOf(wdir) + ")" : ready ? "Vosk (small, streaming: much less accurate than Whisper; /wisp voice setup whisper turbo)" : "none";
+        model = whisper ? "Whisper (" + Whisper.modelNameOf(wdir) + ")" : ready ? "Vosk (small, streaming: much less accurate than Whisper; " + (whisperWhy.isEmpty() ? "/wisp voice setup whisper turbo" : "Whisper is installed but would not load: " + whisperWhy) + ")" : "none";
         whyNot = ready ? "" : why[0];
         Wisps.voiceActive = VoiceEars::active;
         Wisps.voiceLeft = VoiceEars::left;
