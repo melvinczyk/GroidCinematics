@@ -1,8 +1,10 @@
 package com.groid.cinematics.lore.helvar.wisp;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -312,6 +314,49 @@ final class WispProgress {
         if (!not.isEmpty()) return List.of(not.size() + " minibosses left on the pack's list: " + names(not, 8) + ".",
                 "That's " + done.size() + " of " + all.size() + " felled. " + (not.size() > 8 ? "More than I can name here." : "Ask again and I'll remember the rest."));
         return List.of("That's every one of the pack's " + all.size() + " minibosses. All felled.", "The pack's miniboss list is empty. The full bosses are a different matter.");
+    }
+
+    /**
+     * "List them", after a count: the whole list the last answer was about. The bubble only holds a few lines, so the names go to their chat and a short line stays in
+     * it. It reads the last question the same way {@link #minibosses} does: minibosses or full bosses, and the ones felled unless they asked what is left.
+     */
+    static List<String> list(ServerPlayer p, String text) {
+        String said = " " + WispKnowledge.words(text == null ? "" : text) + " ";
+        boolean mini = said.contains(" miniboss ") || said.contains(" mini boss ") || said.contains(" elite ") || said.contains(" sub boss ");
+        boolean left = said.contains(" left ") || said.contains(" remaining ") || said.contains(" remain ") || said.contains(" havent ") || said.contains(" haven t ")
+                || said.contains(" not beat") || said.contains(" to go ") || said.contains(" missing ");
+        sync(p);
+        List<Entry> l = new ArrayList<>();
+        int all = 0;
+        for (Entry e : roster().values()) {
+            if (e.id.startsWith("minecraft:")) continue;                 // the plain-namespace ones are not the pack's
+            if (mini != (e.tier == 0)) continue;                          // miniboss when asked about minibosses, the full bosses otherwise
+            all++;
+            if (left != beaten(p, e.id)) l.add(e);                        // left: the ones not felled; otherwise the ones felled
+        }
+        String what = mini ? "minibosses" : "bosses";
+        if (l.isEmpty()) return List.of(left
+                ? "Nothing on the " + what + " list is left. All of it is down."
+                : "None of the pack's " + all + " " + what + " are down yet. Everyone starts somewhere.");
+        line(p, cap(what) + (left ? " still out there" : " felled") + " (" + l.size() + " of " + all + "):", l);
+        return List.of("That's all " + l.size() + " of them, in your chat.", "I don't repeat myself. Much.");
+    }
+
+    /** The whole list, one line per rank, strongest first, straight to chat: a speech bubble would cut it off. */
+    private static void line(ServerPlayer p, String head, List<Entry> l) {
+        p.sendSystemMessage(Component.literal(head).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+        for (int t = 5; t >= 0; t--) {
+            List<String> n = new ArrayList<>();
+            for (Entry e : l) if (e.tier == t && !n.contains(e.name)) n.add(e.name);
+            if (n.isEmpty()) continue;
+            String title = t == 0 ? "Minibosses" : cap(RANK[t]);
+            p.sendSystemMessage(Component.literal(title + " (" + n.size() + "): ").withStyle(ChatFormatting.AQUA)
+                    .append(Component.literal(String.join(", ", n)).withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
+    private static String cap(String s) {
+        return s == null || s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     static List<String> count(ServerPlayer p) {

@@ -80,6 +80,7 @@ public final class WispMind {
         final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();     // the rest of "sort my stuff and then turn red", done in turn
         long queueUntil;
         int crowd;                                   // other players close by when this was said
+        boolean alone;                               // no one else about (solo server, or aloud with nobody in earshot): an unnamed line is almost certainly for it
         boolean voice;                               // said aloud (voice chat), not typed
         String did = "";                             // the last thing it did that "nevermind" can take back: junk, fetch, stash, putback, color
         List<String> didThings = List.of();          // for junk: what went on the list
@@ -168,7 +169,9 @@ public final class WispMind {
      */
     static boolean inConvo(ServerPlayer p, long now) {
         Memory m = MEM.get(p.getUUID());
-        if (m == null || now > m.convoUntil) return false;
+        if (m == null) return false;
+        if (m.alone) return true;                    // nobody else to talk to: an unnamed line is meant for it
+        if (now > m.convoUntil) return false;
         if (m.crowd == 0) return true;
         // others are near: only right after it spoke with them does an unnamed line still count; aloud, among two or more others, only its name does
         long window = m.voice ? (m.crowd >= 2 ? 0 : 20 * 8) : (m.crowd >= 2 ? 20 * 10 : 20 * 20);
@@ -180,6 +183,8 @@ public final class WispMind {
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         m.crowd = others;
         m.voice = voice;
+        // With nobody else about, an unnamed line is almost certainly for it: no other player is online at all, or (spoken aloud) none is within earshot.
+        m.alone = others == 0 && (p.getServer().getPlayerList().getPlayerCount() <= 1 || voice);
     }
 
     /**
@@ -578,16 +583,21 @@ public final class WispMind {
     /** In a conversation, is this plain message plausibly for it (a question, a greeting, a command, a short remark, talk of "you")? Long chatter and a bare "ok" are not. */
     private static boolean convoFits(Parse parse, List<String> toks, String text, Memory m) {
         if (toks.isEmpty() || toks.size() > 16) return false;
+        if (m.alone) return true;                                               // no one else about: it is talking to it, however it is put
         Intent in = parse.intent();
         if (m.crowd > 0) {                                                      // among friends: only a clear request or question, short, not to them
             if (in == Intent.UNKNOWN || in == Intent.CHAT || in == Intent.ACK || in == Intent.LAUGH || in == Intent.INSULT) return false;
             if (toks.size() > (m.voice ? 7 : 10) || parse.score() < 2.4 + 0.2 * Math.min(m.crowd, 2) + (m.voice ? 0.2 : 0)) return false;
         }
         if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
-        boolean you = text.contains("?");
+        boolean you = text.contains("?") || !toks.isEmpty() && ASK_LEAD.contains(toks.get(0));     // a question, even without the mark, is for it
         for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am") || t.equals("i") || t.equals("it");
         return you && toks.size() <= 12 || toks.size() <= 4;
     }
+
+    /** How a question to it usually starts: when it is in a conversation and no one else is about, these are read as meant for it. */
+    private static final Set<String> ASK_LEAD = Set.of("what", "whats", "which", "who", "whos", "whose", "when", "where", "wheres", "why", "how", "is", "are", "was", "were",
+            "do", "does", "did", "can", "could", "would", "will", "should", "any", "anyone", "anybody", "anything");
 
     private static final Set<String> ORDINAL = Set.of("first", "second", "third", "last", "1st", "2nd", "3rd", "both", "all", "each", "every", "either", "latter", "former");
 
@@ -2140,6 +2150,9 @@ public final class WispMind {
     }
 
     private static List<String> more(ServerLevel level, ServerPlayer p, Memory m) {
+        // "list them", after a count: the whole list goes to their chat, the bubble only holds a few lines
+        if (m.last == Intent.BOSSCOUNT) return WispProgress.list(p, m.lastText);
+        if (m.last == Intent.PROGRESS) return WispProgress.next(p);                 // another hint about what's left, the same as asking again
         if (m.last == Intent.LORE && m.stage == 0 && LORE.containsKey(m.slot)) {
             m.stage = 1;
             return lore(level, p, m.slot, 1);

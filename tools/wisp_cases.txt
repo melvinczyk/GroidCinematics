@@ -2756,3 +2756,19 @@ BOSSCOUNT	how many mini bosses have we beaten
 BOSSCOUNT	how many bosses have we beaten
 BOSSCOUNT	which bosses have we killed
 BOSSCOUNT	how many minibosses have i defeated
+HOWRU	whayts up
+HOWRU	whatys up
+COLOR	i lik eyou red
+BOSSCOUNT	what bosses have we fought
+BOSSCOUNT	which bosses have we slain
+BOSSCOUNT	what minibosses have we fought
+BOSSCOUNT	which minibosses have we killed
+MORE	can you list them
+MORE	list them all
+MORE	list them all then
+MORE	name them
+MORE	which ones
+MORE	which ones are left
+MORE	the rest
+MORE	the full list
+MORE	what are they

@@ -923,8 +923,9 @@ final class LoreShots {
     /**
      * Autoshot {@code wispminiboss}: the world-aware scan, asked of the Wisp in chat (wispminiboss_*.png; each reading and reply is logged as
      * "[wisp] heard ... / says ..."). With none in range it says so off the pack's list; with several modded minibosses about it names the nearest
-     * few with distance and compass and adds the pack's own record of the closest; the full-boss list is kept apart from the minibosses; and the
-     * miniboss roster count is read per player. World {@code wisp_test}, flat.
+     * few with distance and compass and adds the pack's own record of the closest; the full-boss list is kept apart from the minibosses; the
+     * miniboss roster count is read per player; a bare follow-up ("can you list them all") gets the whole list; and a misspelling ("whayts up") is
+     * read as what was meant. World {@code wisp_test}, flat.
      */
     static void wispMinibossPlan() {
         AutoShot.wait(100);
@@ -957,9 +958,15 @@ final class LoreShots {
         say("wisp how many minibosses have we beaten");
         AutoShot.wait(80);
         shot("wispminiboss_6_killed.png", null, 0);
-        cmd("wisp trace 8");                                         // the dev trace: what it read each message as, and what it said
+        say("can you list them all");                                // a follow-up with no name: the count's own list, whole, to their chat
+        AutoShot.wait(80);
+        shot("wispminiboss_7_list.png", null, 0);
+        say("whayts up");                                            // a slip of the fingers: it reads it as "what's up"
+        AutoShot.wait(80);
+        shot("wispminiboss_8_typo.png", null, 0);
+        cmd("wisp trace 10");                                        // the dev trace: what it read each message as, and what it said
         AutoShot.wait(30);
-        shot("wispminiboss_7_trace.png", null, 0);
+        shot("wispminiboss_9_trace.png", null, 0);
         cmd("kill @e[type=!minecraft:player]");
         AutoShot.wait(40);
     }

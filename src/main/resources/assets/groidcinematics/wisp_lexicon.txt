@@ -10661,3 +10661,52 @@ C|BOSSCOUNT|3.0|which bosses have we killed
 C|BOSSCOUNT|3.0|which bosses have we beaten
 C|BOSSCOUNT|3.0|what bosses have we killed
 C|BOSSCOUNT|3.0|what bosses have we beaten
+
+# Added: fighting words for the count, and "list them" as a follow-up to a count or a hint (MORE carries the topic over)
+C|BOSSCOUNT|3.0|what bosses have we fought
+C|BOSSCOUNT|3.0|which bosses have we fought
+C|BOSSCOUNT|3.0|what bosses have i fought
+C|BOSSCOUNT|3.0|which bosses have i fought
+C|BOSSCOUNT|3.0|how many bosses have we fought
+C|BOSSCOUNT|3.0|what bosses have we slain
+C|BOSSCOUNT|3.0|which bosses have we slain
+C|BOSSCOUNT|3.0|what bosses have i slain
+C|BOSSCOUNT|3.0|how many bosses have we slain
+C|BOSSCOUNT|3.0|what bosses have we felled
+C|BOSSCOUNT|3.0|which bosses have we felled
+C|BOSSCOUNT|3.0|what bosses have i felled
+C|BOSSCOUNT|3.0|bosses we fought
+C|BOSSCOUNT|3.0|bosses i fought
+C|BOSSCOUNT|3.0|bosses we have fought
+C|BOSSCOUNT|3.0|bosses we have beaten
+C|BOSSCOUNT|3.0|bosses we have killed
+C|BOSSCOUNT|3.0|bosses we have defeated
+C|BOSSCOUNT|3.0|list the bosses we fought
+C|BOSSCOUNT|3.0|list the bosses we beat
+C|BOSSCOUNT|3.0|what minibosses have we fought
+C|BOSSCOUNT|3.0|what minibosses have i fought
+C|BOSSCOUNT|3.0|which minibosses have we fought
+C|BOSSCOUNT|3.0|which minibosses have i fought
+C|BOSSCOUNT|3.0|how many minibosses have we fought
+C|BOSSCOUNT|3.0|what minibosses have we slain
+C|BOSSCOUNT|3.0|which minibosses have we slain
+C|BOSSCOUNT|3.0|minibosses we fought
+C|BOSSCOUNT|3.0|minibosses we have fought
+C|BOSSCOUNT|3.0|list the minibosses we fought
+C|MORE|2.4|list them
+C|MORE|2.4|list them all
+C|MORE|2.4|list all of them
+C|MORE|2.4|list the rest
+C|MORE|2.4|name them
+C|MORE|2.4|name them all
+C|MORE|2.4|the full list
+C|MORE|2.2|all of them
+C|MORE|2.2|which ones
+C|MORE|2.2|which ones are left
+C|MORE|2.2|what are they
+C|MORE|2.2|what were they
+C|MORE|2.2|tell me all
+C|MORE|2.2|tell me all of them
+C|MORE|1.8|the rest
+C|MORE|1.8|and the rest
+C|MORE|1.8|the others

@@ -384,12 +384,25 @@ public final class WispTalk {
         return words = w;
     }
 
-    /** Is {@code said} the cue word {@code cue}, allowing a slip in the longer ones? */
+    /** Is {@code said} the cue word {@code cue}, allowing a slip of the keyboard or the ear? */
     static boolean same(String said, String cue) {
         if (said.equals(cue)) return true;
         if (realWords().contains(said)) return false;
-        if (cue.length() < 5 || said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
-        return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
+        if (slip(said, cue) || !said.endsWith("s") && slip(said + "s", cue)) return true;       // a plural 's' the tokenizer trimmed ("whayts" -> "whayt") is put back
+        return false;
+    }
+
+    /**
+     * One word read as another: a longer one takes one or two slips from its first letter; a short one takes a letter gained or lost ("lik" is "like", "eyou" is
+     * "you"), but not a swap ("ayy" is not "aye"), so short common words are not hauled around.
+     */
+    private static boolean slip(String said, String cue) {
+        if (cue.length() >= 5) {
+            if (said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
+            return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
+        }
+        if (cue.length() < 3 || said.length() < 3 || Math.abs(cue.length() - said.length()) != 1) return false;
+        return distance(said, cue) <= 1 && (said.charAt(0) == cue.charAt(0) || said.endsWith(cue) || cue.endsWith(said));
     }
 
     private static boolean has(List<String> t, String[] phrase) {
