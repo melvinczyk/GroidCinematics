@@ -195,6 +195,40 @@ public final class WispHearing {
         return out;
     }
 
+    private static final java.util.Set<String> CARRY = java.util.Set.of("give", "send", "pass", "hand", "tell", "relay", "say", "message", "msg", "let", "take", "deliver", "mail", "gift", "toss", "lend", "carry", "notify", "inform", "remind", "ping", "dm", "text");
+
+    /** Does this ask the Wisp to carry something or some words to a player ("give Gerben a seed")? Those are read with the players and items in front of it, not by sound alike. */
+    private static boolean carries(List<String> w) {
+        for (int i = 0; i < w.size() && i < 4; i++) {
+            String x = w.get(i);
+            if (WispTalk.isName(x) || java.util.Set.of("hey", "hi", "yo", "ok", "okay", "can", "could", "you", "please", "pls", "go", "would").contains(x)) continue;
+            return CARRY.contains(x);
+        }
+        return false;
+    }
+
+    private static boolean isThing(String w) {
+        try {
+            return WispKnowledge.item(w) != null;
+        } catch (Throwable t) {
+            return false;                                                                  // no game loaded (the stand-alone tool): no item names to protect
+        }
+    }
+
+    /** What the Wisp makes of a sentence, for the stand-alone voice tool: the command, or the kind of request that needs the game's players and items. */
+    public static String describe(String said) {
+        String t = WispTalk.voiceFix(said);
+        WispJunkAsk.Q junk = WispJunkAsk.read(t);
+        if (junk != null) return "JUNK/" + junk.act() + (junk.things().isEmpty() ? "" : " " + junk.things());
+        List<String> w = java.util.Arrays.asList(t.split(" "));
+        if (carries(w)) {
+            String msg = WispRelay.extract(t, c -> c.length() >= 3 && !CARRY.contains(c) && !WispTalk.isName(c) && !java.util.Set.of("the", "and", "for", "that", "this", "some", "was", "you", "with").contains(c));
+            return msg != null ? "TELL (a message: \"" + msg + "\"; the player must be online)" : "GIVE (an item to a player; the player must be online and carry the item)";
+        }
+        WispTalk.Parse p = WispTalk.parse(t);
+        return p.intent() == WispTalk.Intent.UNKNOWN ? "no command understood" : p.intent() + (p.slot().isEmpty() ? "" : "/" + p.slot());
+    }
+
     /**
      * Speech-to-text writes one sentence, wrong in a word or two ("sword my inventory", "stache my stuff", "bring me a diamond ore in"). If what it wrote is not understood or hardly,
      * try the sentence again with the words it may have got wrong put back (by what sounds alike, and by the words the Wisp listens for), and keep whichever reading the Wisp
@@ -207,11 +241,12 @@ public final class WispHearing {
         while (w.size() > 2 && FILLERS.contains(w.get(0))) w.remove(0);
         w.removeIf(x -> w.size() > 2 && FILLERS.contains(x));
         base = String.join(" ", w);
+        if (w.size() < 2 || carries(w)) return base;                                       // its name alone is a call; "give Nate a seed" is for the Wisp's own reading of players and items
         double f0 = fit(base);
         WispTalk.Parse p0 = WispTalk.parse(base);
         if (f0 >= 0.7 || p0.intent() != WispTalk.Intent.UNKNOWN && p0.score() >= 1.8 || w.size() > 18 || w.size() < 1) return base;       // already understood: leave it alone
         List<List<String>> alts = new java.util.ArrayList<>();
-        for (String x : w) alts.add(neighbours(x));
+        for (String x : w) alts.add(WispTalk.isName(x) || isThing(x) ? List.<String>of() : neighbours(x));       // never its own name, never an item the game knows
         String best = base;
         double top = f0;
         record Try(int at, String word, double fit) {}
