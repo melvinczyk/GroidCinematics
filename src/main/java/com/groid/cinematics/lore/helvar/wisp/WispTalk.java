@@ -361,6 +361,16 @@ public final class WispTalk {
      */
     private static java.util.Set<String> words;
 
+    private static java.util.Set<String> cueWords;
+
+    /** Every word the phrasebook's cues are made of: what the Wisp is listening for, so a mishearing can be repaired towards it. */
+    static synchronized java.util.Set<String> cueWords() {
+        if (cueWords != null) return cueWords;
+        java.util.Set<String> w = new java.util.HashSet<>();
+        for (Cue c : CUES) for (String x : c.words) if (x.length() >= 3 && x.matches("[a-z]+")) w.add(x);
+        return cueWords = w;
+    }
+
     static java.util.Set<String> realWords() {
         if (words != null) return words;
         java.util.Set<String> w = new java.util.HashSet<>();
@@ -460,7 +470,7 @@ public final class WispTalk {
         return false;
     }
 
-    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers");
+    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers", "visp", "vwisp", "wispy", "whispy", "wisby", "wisbe", "wesper", "whisperer", "whispered", "wispe", "wissp", "wisps'", "wasps", "wisp's", "wesk", "wusp", "wusk", "whisk", "whiskey", "wisped", "weasp", "wheesp", "weeps", "weasel", "wip", "wis", "wisb", "wizp", "wisf", "wisq");
     private static final java.util.Set<String> CALLS = java.util.Set.of("hey", "hi", "yo", "ok", "okay", "hello", "ayo", "sup", "oi", "and", "so", "well", "hey,", "um", "uh");
 
     /**
