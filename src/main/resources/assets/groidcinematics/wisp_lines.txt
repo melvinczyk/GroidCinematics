@@ -1657,6 +1657,13 @@ n: That's a big one. Eat before you go near.
 s: It's a boss. You'll notice. Trust me.
 k: Careful, {me}. Be ready before you get close.
 
+=scan_miniboss
+n: Modded elites don't play fair. Watch your flank.
+n: It's an elite, {me}. Don't get sloppy.
+n: Keep some distance until your cooldowns are ready.
+s: There's a miniboss. Go give it a reason to regret existing.
+k: Careful, {me}! Make sure your armor and buffs are ready.
+
 # ---------------------------------------------------------------- what it can't know yet, and what it lets slip (WispLoreGate; facts from lore/GROID_LORE_BIBLE.md)
 
 =gate_end

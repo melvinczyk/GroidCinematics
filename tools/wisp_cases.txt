@@ -2727,3 +2727,10 @@ WHO	wisp my friend what do i call you buddy
 WHO	wisp my friend who are you exactly for me
 WHO	wisp please what kind of creature are you buddy
 WHO	yo wisp what is your name again
+MOBCHECK	wisp where is the nearest miniboss near me
+MOBCHECK	where is the closest miniboss
+MOBCHECK	find the nearest miniboss
+MOBCHECK	scan for minibosses
+MOBCHECK	nearest miniboss
+MOBCHECK	any minibosses nearby
+MOBCHECK	where is the nearest boss near me

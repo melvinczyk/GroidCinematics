@@ -21,7 +21,7 @@ final class WispScan {
     private WispScan() {}
 
     /** How far it feels for ordinary mobs, and for bosses (which matter from further off). */
-    static final double RANGE = 48, BOSS_RANGE = 96;
+    static final double RANGE = 48, BOSS_RANGE = 128;
 
     /** What a named thing resolves to: a test for the mobs it means, a name to say it with, and whether it is bosses. */
     record Target(Predicate<LivingEntity> test, String name, boolean bosses, ServerPlayer player) {}
@@ -30,10 +30,10 @@ final class WispScan {
     static Target target(ServerPlayer p, String what) {
         String w = WispKnowledge.words(what);
         switch (w) {
-            case "boss", "big boss", "big bad" -> {
+            case "boss", "big boss", "big bad", "bosses" -> {
                 return new Target(e -> WispBosses.bossType(e.getType()) && !WispBosses.minibossType(e.getType()), "bosses", true, null);
             }
-            case "miniboss", "mini boss", "mini-boss", "elite" -> {
+            case "miniboss", "mini boss", "mini-boss", "elite", "minibosses", "mini bosses", "mini-bosses", "elites" -> {
                 return new Target(e -> WispBosses.minibossType(e.getType()), "minibosses", true, null);
             }
             case "monster", "mob", "hostile", "hostile mob", "enemy", "enemie", "bad guy", "anything", "something", "anything dangerou", "anything hostile", "baddie", "danger" -> {
@@ -108,6 +108,12 @@ final class WispScan {
         var r = p.getRandom();
         if (found.isEmpty()) {
             if (t.player != null) return WispMind.L(name + " isn't anywhere near. " + (t.player.level() != level ? "Not even in this dimension." : "Over " + Math.round(t.player.distanceTo(p) / 10) * 10 + " blocks off."));
+            if (t.name.equals("minibosses")) {
+                return WispMind.L(pick(r,
+                        "No modded minibosses within " + (int) range + " blocks.",
+                        "I scanned the area—no minibosses detected within " + (int) range + " blocks.",
+                        "None that I can feel within " + (int) range + " blocks. Coast is clear."));
+            }
             String none = name.toLowerCase(Locale.ROOT);
             return WispMind.L(pick(r, "No " + none + " within " + (int) range + " blocks.", "None. No " + none + " that I can feel.", "Not a single one. No " + none + " near you."));
         }
@@ -121,7 +127,10 @@ final class WispScan {
         }
         int n = found.size();
         boolean bossy = t.bosses || WispBosses.bossLike(first);
-        if (bossy) {
+        if (t.name.equals("minibosses")) {
+            out.add(n == 1 ? "Nearest miniboss: " + one + ", " + way + "." : n + " minibosses nearby. The closest is " + one + ", " + way + ".");
+            out.add(WispLines.say(p, "scan_miniboss", "name", one));
+        } else if (bossy) {
             out.add(n == 1 ? pick(r, "Yes. " + one + ", " + way + ".", one + " is here. " + cap(way) + ".") : n + " of them. The nearest, " + one + ", is " + way + ".");
             out.add(WispLines.say(p, "scan_boss", "name", one));                              // it will not light one up: they can see a boss for themselves
         } else {

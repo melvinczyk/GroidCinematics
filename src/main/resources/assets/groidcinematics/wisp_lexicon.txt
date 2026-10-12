@@ -10485,6 +10485,50 @@ C|MOBCHECK|3.0|are there any mobs
 C|MOBCHECK|3.0|what is around here
 C|MOBCHECK|3.0|what is nearby
 C|MOBCHECK|3.0|what is out there
+C|MOBCHECK|3.0|where is the nearest miniboss
+C|MOBCHECK|3.0|where is the closest miniboss
+C|MOBCHECK|3.0|where is the nearest miniboss near me
+C|MOBCHECK|3.0|where is the closest miniboss near me
+C|MOBCHECK|3.0|find the nearest miniboss
+C|MOBCHECK|3.0|find nearest miniboss
+C|MOBCHECK|3.0|locate the nearest miniboss
+C|MOBCHECK|3.0|locate nearest miniboss
+C|MOBCHECK|3.0|search for the nearest miniboss
+C|MOBCHECK|3.0|search for a miniboss
+C|MOBCHECK|3.0|search for minibosses
+C|MOBCHECK|3.0|scan for minibosses
+C|MOBCHECK|3.0|scan for a miniboss
+C|MOBCHECK|3.0|scan for the nearest miniboss
+C|MOBCHECK|3.0|nearest miniboss
+C|MOBCHECK|3.0|closest miniboss
+C|MOBCHECK|3.0|nearest miniboss near me
+C|MOBCHECK|3.0|any minibosses nearby
+C|MOBCHECK|3.0|any minibosses near me
+C|MOBCHECK|3.0|any minibosses around
+C|MOBCHECK|3.0|any miniboss nearby
+C|MOBCHECK|3.0|is there a miniboss near me
+C|MOBCHECK|3.0|is there a miniboss nearby
+C|MOBCHECK|3.0|is there a miniboss around here
+C|MOBCHECK|3.0|what miniboss is near me
+C|MOBCHECK|3.0|what miniboss is closest
+C|MOBCHECK|3.0|which miniboss is near me
+C|MOBCHECK|3.0|which miniboss is closest
+C|MOBCHECK|3.0|track nearest miniboss
+C|MOBCHECK|3.0|track the nearest miniboss
+C|MOBCHECK|3.0|where is the nearest boss
+C|MOBCHECK|3.0|where is the closest boss
+C|MOBCHECK|3.0|where is the nearest boss near me
+C|MOBCHECK|3.0|where is the closest boss near me
+C|MOBCHECK|3.0|find the nearest boss
+C|MOBCHECK|3.0|find nearest boss
+C|MOBCHECK|3.0|locate nearest boss
+C|MOBCHECK|3.0|locate the nearest boss
+C|MOBCHECK|3.0|nearest boss
+C|MOBCHECK|3.0|closest boss
+C|MOBCHECK|3.0|nearest boss near me
+C|MOBCHECK|3.0|any bosses near me
+C|MOBCHECK|3.0|is there a boss near me
+C|MOBCHECK|3.0|is there a boss nearby
 C|PLAYERS|3.0|anyone else on the server
 C|PLAYERS|3.0|are others online
 C|PLAYERS|3.0|how many people are online

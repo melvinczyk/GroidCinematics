@@ -1109,23 +1109,37 @@ k: They have their own stories, {me}. Not everything is about the Throne.
 
 =just_animals
 ? is everything a boss story
-? what are minibosses
-? do minibosses have lore
+? do random monsters have lore
 ? are all the mobs part of the story
-? what about the mutants
-n: Not everything means something. Plenty of minibosses are just animals, demons or monsters.
-n: Infernal Mobs, Auto Leveling and Brutal Bosses are gameplay only.
+? do beasts have deep backstory
+n: Not everything has a cosmic backstory. Plenty of beasts are just animals or wilderness monsters.
+n: Infernal Mobs, Auto Leveling and Brutal Bosses are gameplay challenges, not ancient prophecies.
 s: Sometimes a beast is just a beast. Sorry.
 k: Some things are only themselves, {me}. That's a nice thing too.
 
-=wisp_lore_unknown
+=who_is_dark_shaman
 ? what is the dark shaman
+? who is the dark shaman
+? tell me about the dark shaman
+n: An elite sorcerer from Arkane Domains who commands bone magic and hexes in dark groves.
+n: He raises skeletal thralls and casts draining curses from range. Break his stance quickly.
+s: A wizard with a skull mask and an attitude. Hit him before he starts chanting.
+k: Watch his spell circles, {me}. He loves slowing you down while his summons swarm.
+
+=who_is_lava_eater
 ? what is the lava eater
+? who is the lava eater
+? tell me about the lava eater
+n: A molten beast from Legendary Monsters that swims in Nether lava lakes and basalt caves.
+n: It spits fiery basalt chunks and smashes the ground. Fire resistance is mandatory.
+s: A walking volcano with teeth. Don't go swimming with it.
+k: Stay out of the magma around its feet, {me}! It hits like a falling meteor.
+
+=who_is_bulldrogioth
 ? what is the bulldrogioth
-? who is the lost hero
-? who is the secret boss
-? what is the hidden boss
-n: I don't know enough to say, and I'm not going to make something up.
-n: That one is beyond what I was told. Ask someone with more pages.
-s: If I knew I'd tell you. I don't. Sorry.
-k: I'd love to tell you, {me}. I just don't know.
+? who is the bulldrogioth
+? tell me about the bulldrogioth
+n: A subterranean behemoth from From The Shadows. Armored in impenetrable rock plates.
+n: Its charge shatters stone and ignores arrows. Dodge to the side when it lowers its head.
+s: Basically a boulder with horns and anger issues. Hit it from behind.
+k: That stone plating deflects projectiles, {me}! Keep your feet light and strike its back.
