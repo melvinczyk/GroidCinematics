@@ -1250,7 +1250,7 @@ public final class Wisp extends PathfinderMob {
         task = Task.NONE;
         if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
             String done = dMsg != null ? "Told " + (to == null ? "them" : to.getGameProfile().getName()) + "." : WispLines.say(sp, dFull ? "give_full" : dThanked ? "give_thanked" : "give_done", "to", dTo == null || to == null ? "them" : to.getGameProfile().getName(), "item", dWhat);
-            if (done != null) tell(done, true);
+            if (done != null && dFull) tell(done, true);                                    // back quietly; only a full pack is worth a word
         }
     }
 
@@ -1302,7 +1302,7 @@ public final class Wisp extends PathfinderMob {
             flyTo(before(p), 0.1, 0.35);
             faceOwner(p);
             if (taskTicks % 20 == 0) show(dIcon, 30);
-            if (taskTicks >= 30 && say <= 0 && lines.isEmpty() && gap <= 0 || taskTicks > 20 * 12) {
+            if (taskTicks >= 14 || taskTicks > 20 * 12) {
                 dStage = 1;
                 vanish(sl);
             }
@@ -1322,16 +1322,7 @@ public final class Wisp extends PathfinderMob {
             return true;
         }
         dWait++;
-        if (dWait >= (dReplied || dByeSaid ? 28 : 20 * 6)) {
-            if (!dReplied && !dByeSaid && to instanceof net.minecraft.server.level.ServerPlayer t) {      // nobody said anything: a parting word
-                dByeSaid = true;
-                dWait = 0;
-                String bye = WispLines.say(t, "give_bye", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat);
-                if (bye != null) {
-                    tell(bye, true);
-                    return true;
-                }
-            }
+        if (dWait >= (dReplied ? 28 : 26)) {
             dStage = 3;
             vanish(sl);
         }
