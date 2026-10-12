@@ -43,6 +43,20 @@ public class VoiceEars implements VoicechatPlugin {
     private static final int STOP_GRACE_MS = 300, SHORT_GRACE_MS = 900, SHORT_SAMPLES = 16000 * 3 / 2;
     /** Silence put back between two bursts of one utterance (at most), so the words either side do not run together. */
     private static final int GAP_SAMPLES = 16000 / 4;
+    /** What {@code /wisp voice status} reports: whether audio is reaching the server and what became of it. */
+    private static final java.util.concurrent.atomic.AtomicInteger PACKETS = new java.util.concurrent.atomic.AtomicInteger(), HEARD = new java.util.concurrent.atomic.AtomicInteger(), BLANK = new java.util.concurrent.atomic.AtomicInteger();
+    private static volatile long lastPacketAt, lastHeardAt;
+    private static volatile String lastHeard = "", model = "none", whyNot = "";
+
+    /** One line for an operator: the model in use, packets received, utterances read, and the last thing heard. */
+    public static String status() {
+        long now = System.currentTimeMillis();
+        return "Voice hearing: " + (ready ? model : "OFF (" + (whyNot.isEmpty() ? "no model set up" : whyNot) + ")") + ". Mic packets received: " + PACKETS.get()
+                + (lastPacketAt > 0 ? " (last " + (now - lastPacketAt) / 1000 + " s ago)" : " (none yet: voice chat is not sending the server anything)")
+                + ". Read as words: " + HEARD.get() + ", heard only silence or noise: " + BLANK.get()
+                + (lastHeard.isEmpty() ? "." : ". Last: \"" + lastHeard + "\" " + (now - lastHeardAt) / 1000 + " s ago.");
+    }
+
     private static volatile java.util.List<String> names = java.util.List.of();
     private static volatile long namesAt;
 
@@ -114,6 +128,8 @@ public class VoiceEars implements VoicechatPlugin {
         File wdir = new File(cfg, "groidcinematics_whisper");
         whisper = Whisper.present(wdir) && Whisper.load(wdir, null, why);
         ready = whisper || Vosk.load(new File(cfg, "groidcinematics_vosk"), why);
+        model = whisper ? "Whisper (" + Whisper.modelNameOf(wdir) + ")" : ready ? "Vosk (small, streaming: much less accurate than Whisper; /wisp voice setup whisper turbo)" : "none";
+        whyNot = ready ? "" : why[0];
         Wisps.voiceActive = VoiceEars::active;
         Wisps.voiceLeft = VoiceEars::left;
         Wisps.voiceReload = VoiceEars::reload;
@@ -129,6 +145,8 @@ public class VoiceEars implements VoicechatPlugin {
         if (!ready || e.getSenderConnection() == null || !(e.getSenderConnection().getPlayer().getPlayer() instanceof ServerPlayer p)) return;
         if (!CineConfig.WISP_VOICE.get() || !Wisps.hearsVoice(p)) return;
         byte[] opus = e.getPacket().getOpusEncodedData();
+        PACKETS.incrementAndGet();
+        lastPacketAt = System.currentTimeMillis();
         UUID id = p.getUUID();
         VoicechatServerApi a = api;
         if (a == null) return;
@@ -211,6 +229,10 @@ public class VoiceEars implements VoicechatPlugin {
         java.util.List<String> who = names;
         HEAR.execute(() -> {
             String text = Whisper.transcribe(pcm, pcm.length, who);
+            if (text.isBlank() && p != null) {
+                BLANK.incrementAndGet();
+                if (p.getServer() != null) p.getServer().execute(() -> Wisps.voiceNote(p, "heard nothing it could read (" + String.format(java.util.Locale.ROOT, "%.1f", pcm.length / 16000.0) + " s of audio: too quiet, too short or only noise)"));
+            }
             if (!text.isBlank() && p != null) say(p, java.util.List.of(new Vosk.Alt(text, 1)));
         });
     }
@@ -219,7 +241,14 @@ public class VoiceEars implements VoicechatPlugin {
         if (readings.isEmpty() || p.getServer() == null) return;
         String text = com.groid.cinematics.lore.helvar.wisp.WispHearing.pick(readings.stream().map(Vosk.Alt::text).toList());
         if (text.isBlank()) return;
-        p.getServer().execute(() -> Wisps.hearVoice(p, text));
+        String raw = readings.get(0).text();
+        HEARD.incrementAndGet();
+        lastHeard = text;
+        lastHeardAt = System.currentTimeMillis();
+        p.getServer().execute(() -> {
+            Wisps.voiceDebug(p, raw, text);
+            Wisps.hearVoice(p, text);
+        });
     }
 
     /** A player left: free their decoder and recognizer. */

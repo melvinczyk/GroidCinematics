@@ -1084,6 +1084,22 @@ public final class Wisps {
         return CineConfig.WISP.get() && listens(p) && !p.getPersistentData().getBoolean(NO_VOICE);
     }
 
+    private static final String VOICE_DEBUG = "GroidWispVoiceDebug";
+
+    /** For a player who ran {@code /wisp voice debug}: what the model heard, what the Wisp made of it, and why it may not have answered. */
+    public static void voiceDebug(ServerPlayer p, String raw, String fixed) {
+        String line = "heard \"" + raw + "\"" + (raw.equalsIgnoreCase(fixed) ? "" : " \u2192 \"" + fixed + "\"");
+        WispTalk.Parse parse = WispTalk.parse(WispTalk.voiceFix(fixed));
+        boolean named = WispTalk.addressed(WispTalk.voiceFix(fixed));
+        line += "  [" + (parse.intent() == WispTalk.Intent.UNKNOWN ? "no command understood" : parse.intent().name()) + (named ? "" : "; it wasn't addressed: start with 'wisp'") + "]";
+        org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp voice] {} said: {}", p.getGameProfile().getName(), line);
+        voiceNote(p, line);
+    }
+
+    public static void voiceNote(ServerPlayer p, String msg) {
+        if (p.getPersistentData().getBoolean(VOICE_DEBUG)) p.sendSystemMessage(Component.literal("[wisp ears] " + msg).withStyle(net.minecraft.ChatFormatting.GRAY));
+    }
+
     /** What a player said aloud, as text: heard like chat, once the slips speech-to-text makes of its name are put right. */
     public static void hearVoice(ServerPlayer p, String text) {
         if (!hearsVoice(p)) return;
@@ -1143,7 +1159,12 @@ public final class Wisps {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("wisp").executes(c -> c.getSource().hasPermission(2) && call(c.getSource().getPlayerOrException()) ? 1 : 0);
         root.then(Commands.literal("listen").executes(c -> listen(c.getSource(), !listens(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> listen(c.getSource(), true))).then(Commands.literal("off").executes(c -> listen(c.getSource(), false))));
-        root.then(Commands.literal("voice").then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("whisper").then(Commands.literal("base").executes(c -> setupWhisper(c.getSource(), "base"))).then(Commands.literal("small").executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("medium").executes(c -> setupWhisper(c.getSource(), "medium"))).then(Commands.literal("turbo").executes(c -> setupWhisper(c.getSource(), "turbo"))).executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
+        root.then(Commands.literal("voice").then(Commands.literal("status").executes(c -> {
+            c.getSource().sendSuccess(() -> Component.literal(com.groid.cinematics.voice.VoiceEars.status()), false);
+            return 1;
+        })).then(Commands.literal("debug").executes(c -> voiceDebugFlip(c.getSource(), !p0(c.getSource()).getPersistentData().getBoolean(VOICE_DEBUG)))
+                .then(Commands.literal("on").executes(c -> voiceDebugFlip(c.getSource(), true))).then(Commands.literal("off").executes(c -> voiceDebugFlip(c.getSource(), false))))
+                .then(Commands.literal("setup").requires(src -> src.hasPermission(2)).then(Commands.literal("whisper").then(Commands.literal("base").executes(c -> setupWhisper(c.getSource(), "base"))).then(Commands.literal("small").executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("medium").executes(c -> setupWhisper(c.getSource(), "medium"))).then(Commands.literal("turbo").executes(c -> setupWhisper(c.getSource(), "turbo"))).executes(c -> setupWhisper(c.getSource(), "small"))).then(Commands.literal("large").executes(c -> setupVoice(c.getSource(), true))).executes(c -> setupVoice(c.getSource(), false)))
                 .executes(c -> voice(c.getSource(), p0(c.getSource()).getPersistentData().getBoolean(NO_VOICE)))
                 .then(Commands.literal("on").executes(c -> voice(c.getSource(), true))).then(Commands.literal("off").executes(c -> voice(c.getSource(), false))));
         root.then(Commands.literal("off").requires(src -> src.hasPermission(2)).executes(c -> {
@@ -1175,7 +1196,10 @@ public final class Wisps {
         root.then(Commands.literal("junk").executes(c -> {
             WispJunk.show(c.getSource().getPlayerOrException());
             return 1;
-        }).then(Commands.literal("remove").then(Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+        }).then(Commands.literal("menu").executes(c -> {
+            WispJunk.openMenu(c.getSource().getPlayerOrException());
+            return 1;
+        })).then(Commands.literal("remove").then(Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             boolean had = WispJunk.remove(p, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "item"));
             if (had) WispJunk.show(p);
@@ -1286,6 +1310,13 @@ public final class Wisps {
     }
 
     /** {@code /wisp voice [on|off]}: whether it understands what they say on voice chat (the speech is turned into text on the server and thrown away). */
+    private static int voiceDebugFlip(CommandSourceStack src, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        p.getPersistentData().putBoolean(VOICE_DEBUG, on);
+        src.sendSuccess(() -> Component.literal(on ? "Voice debug on: everything the Wisp hears you say aloud is shown here, with what it made of it. " + com.groid.cinematics.voice.VoiceEars.status() : "Voice debug off."), false);
+        return 1;
+    }
+
     private static int voice(CommandSourceStack src, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer p = src.getPlayerOrException();
         p.getPersistentData().putBoolean(NO_VOICE, !on);
