@@ -1143,7 +1143,7 @@ public final class Wisp extends PathfinderMob {
     // who it is from and waits a moment to be thanked; 3: vanishes; 4 (hop): blinks in beside the giver again and reports.
 
     private UUID dTo;
-    private String dFrom = "", dWhat = "";
+    private String dFrom = "", dWhat = "", dMsg;
     private ItemStack dIcon = ItemStack.EMPTY;
     private int dStage, dWait;
     private boolean dHop, dReplied, dByeSaid, dThanked, dFull;
@@ -1164,9 +1164,17 @@ public final class Wisp extends PathfinderMob {
         dStage = 0;
         dWait = 0;
         dHop = dReplied = dByeSaid = dThanked = dFull = false;
+        dMsg = null;
         task = Task.DELIVER;
         taskTicks = 0;
         stay(20 * 120);
+    }
+
+    /** Carries just a spoken message to {@code to}: no item, it blinks in and says it ({@link WispGive#relay}). */
+    public void relay(Player to, String fromName, String msg) {
+        deliver(to, java.util.List.of(), fromName, msg);
+        dMsg = msg;
+        dByeSaid = true;
     }
 
     /** In front of {@code x}, well below their eyes and a few blocks out, so its bubble and the gift over its head stay on screen. */
@@ -1222,10 +1230,11 @@ public final class Wisp extends PathfinderMob {
             boolean warm = to instanceof net.minecraft.server.level.ServerPlayer t && WispLines.temper(t) > 0;
             blinkIn(sl, warm);
             emote(warm ? TWIRL : HOP);
-            String line = to instanceof net.minecraft.server.level.ServerPlayer t ? WispLines.say(t, "give_arrive", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat) : null;
-            if (line == null) line = dFrom + " is giving you " + dWhat + "!";
+            String line = dMsg == null && to instanceof net.minecraft.server.level.ServerPlayer t ? WispLines.say(t, "give_arrive", "from", dFrom, "to", to.getGameProfile().getName(), "item", dWhat) : null;
+            if (dMsg != null) line = dMsg;
+            else if (line == null) line = dFrom + " is giving you " + dWhat + "!";
             speak(line);
-            to.displayClientMessage(net.minecraft.network.chat.Component.literal(dFrom + "'s Wisp: " + line).withStyle(net.minecraft.ChatFormatting.AQUA), false);
+            to.displayClientMessage(net.minecraft.network.chat.Component.literal(dMsg != null ? dFrom + " says: " + line : dFrom + "'s Wisp: " + line).withStyle(net.minecraft.ChatFormatting.AQUA), false);
             dStage = 2;
             dWait = 0;
             return;
@@ -1240,7 +1249,7 @@ public final class Wisp extends PathfinderMob {
         blinkIn(sl, true);
         task = Task.NONE;
         if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
-            String done = WispLines.say(sp, dFull ? "give_full" : dThanked ? "give_thanked" : "give_done", "to", dTo == null || to == null ? "them" : to.getGameProfile().getName(), "item", dWhat);
+            String done = dMsg != null ? "Told " + (to == null ? "them" : to.getGameProfile().getName()) + "." : WispLines.say(sp, dFull ? "give_full" : dThanked ? "give_thanked" : "give_done", "to", dTo == null || to == null ? "them" : to.getGameProfile().getName(), "item", dWhat);
             if (done != null) tell(done, true);
         }
     }

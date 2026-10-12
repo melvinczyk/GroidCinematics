@@ -406,7 +406,9 @@ public final class WispMind {
         if ((sin == Intent.UNKNOWN || sin == Intent.CHAT || sin == Intent.STATS || sin == Intent.WHATISTHAT || sin == Intent.HOWRU || sin == Intent.WHO || sin == Intent.ACK || sin == Intent.HELP || sin == Intent.LORE || sin == Intent.STATUS
                 || sin == Intent.MORE || sin == Intent.TALLY || sin == Intent.HEAT || sin == Intent.MOBCHECK || sin == Intent.THREATS || sin == Intent.GIFT || sin == Intent.FETCH) && !toks.isEmpty() && WispStats.asks(toks)) parse = new Parse(Intent.STAT, "", 2.8, null);
         if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && parse.score() < 3.2
-                && WispGive.asks(p, toks)) parse = new Parse(Intent.GIVE_TO, "", 3.2, null);         // "give Nate my sword": a delivery, not a fetch
+                && WispGive.asks(p, toks)) parse = new Parse(Intent.GIVE_TO, "", 3.2, null);
+        if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && WispGive.relayMsg(p, text) != null)
+            parse = new Parse(Intent.GIVE_TO, "", 9.0, null);                                 // "tell Carter I said hi": a message to carry, not a chat about Carter         // "give Nate my sword": a delivery, not a fetch
         if ((parse.score() < 3.4 || EnumSet.of(Intent.PAUSE, Intent.RESUME, Intent.FETCH, Intent.STASH, Intent.GIFT).contains(parse.intent())) && !EnumSet.of(Intent.STOP, Intent.SORRY, Intent.RECALL, Intent.FORGET, Intent.OPINION).contains(parse.intent()) && WispJunk.asks(text))
             parse = new Parse(Intent.JUNK, "", 3.4, null);                                    // "stop collecting rotten flesh": junk, not a pause of all pickups
         if ((parse.score() < 3.0 || EnumSet.of(Intent.MOBCHECK, Intent.THREATS, Intent.AROUND, Intent.GIFT, Intent.LOCATE, Intent.PLAYERS, Intent.WHEREAMI).contains(parse.intent())) && !toks.isEmpty()
