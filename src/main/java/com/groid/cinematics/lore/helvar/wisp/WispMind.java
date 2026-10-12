@@ -214,7 +214,7 @@ public final class WispMind {
         if (m == null || m.at != level.getGameTime()) return;              // it was not taken as said to it
         m.queue.addAll(parts.subList(1, parts.size()));
         m.queueUntil = level.getGameTime() + 20 * 180;
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] then {}", m.queue);
+        WispTrace.note("then " + m.queue);
     }
 
     /** A job went unthanked: counted (WispHeart), and what it says if this one tipped it over (only every few, by how it feels), else null. */
@@ -290,7 +290,7 @@ public final class WispMind {
         WispOpinion.noteFrom(p, said);                                         // what they named becomes what "it" is next time
         List<String> toks = WispTalk.tokens(text);
         if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) {
-            if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] not for it: '{}' ({} {}, convo {})", said, parse.intent(), parse.score(), convo);
+            WispTrace.note(String.format(java.util.Locale.ROOT, "not for it: '%s' (%s %.1f, convo %s)", said, parse.intent(), parse.score(), convo));
             return;
         }      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
@@ -330,7 +330,7 @@ public final class WispMind {
                 String line = auto ? WispHeart.thankedAuto(p) : owed ? WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry")) : null;
                 if (auto) m.autoAt = -100000;
                 Wisp wt = line == null ? null : Wisps.existing(level, p);
-                if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] thanked ({}): {}", auto ? "unasked help" : owed ? "a job" : "nothing", line);
+                WispTrace.note(String.format(java.util.Locale.ROOT, "thanked (%s): %s", auto ? "unasked help" : owed ? "a job" : "nothing", line));
                 if (wt != null && !wt.leaving()) {
                     wt.reply(L(line));
                     wt.emote(Wisp.WIGGLE);
@@ -523,7 +523,7 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({}) regard {}", said, in, parse.slot(), heard.how(), String.format("%.1f", WispFeelings.regard(p, now)));
+        WispTrace.heard(said, in.toString(), parse.slot(), heard.how(), WispFeelings.regard(p, now));
         List<String> out = null;
         String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
         if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
@@ -632,11 +632,8 @@ public final class WispMind {
         if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] says {}", out);
+        WispTrace.says(out);
     }
-
-    /** Dev runs (autoshot) log what each message was read as and what it said back, so a test can be read without screenshots. */
-    private static final boolean TRACE = System.getProperty("groidcine.autoshot") != null || Boolean.getBoolean("groidcine.wisptrace");
 
     /** Things that can be asked for again ("again", "one more"). */
     private static boolean repeatable(Intent i) {
@@ -953,8 +950,10 @@ public final class WispMind {
             }
             case PROGRESS:
                 return WispProgress.next(p);
-            case BOSSCOUNT:
-                return WispProgress.count(p, text);
+            case BOSSCOUNT: {
+                List<String> mini = WispProgress.minibosses(p, text);            // "which minibosses are left": the pack's own list, not the group hints
+                return mini != null ? mini : WispProgress.count(p, text);
+            }
             case DAYS:
                 return WispExtras.days(level, p);
             case ITEMINFO:

@@ -920,6 +920,50 @@ final class LoreShots {
         shot("wisptalk2_18_status.png", null, 0);
     }
 
+    /**
+     * Autoshot {@code wispminiboss}: the world-aware scan, asked of the Wisp in chat (wispminiboss_*.png; each reading and reply is logged as
+     * "[wisp] heard ... / says ..."). With none in range it says so off the pack's list; with several modded minibosses about it names the nearest
+     * few with distance and compass and adds the pack's own record of the closest; the full-boss list is kept apart from the minibosses; and the
+     * miniboss roster count is read per player. World {@code wisp_test}, flat.
+     */
+    static void wispMinibossPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 4 true", "kill @e[type=!minecraft:player]",
+                "tp @s 0.5 -60 0.5 facing 30 -60 30", "groidlore heat 52", "wisp");
+        AutoShot.wait(150);
+        say("wisp where is the nearest miniboss near me");          // the pack's list: nothing in range yet
+        AutoShot.wait(80);
+        shot("wispminiboss_1_none.png", null, 0);
+        cmd("summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}",
+                "summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}",
+                "summon cataclysm:wadjet 34 -60 26 {NoAI:1b}",
+                "summon minecraft:wither 40 -58 40 {NoAI:1b,Invulnerable:1b}");
+        AutoShot.wait(80);
+        say("wisp where are the nearest minibosses");               // up to three, with how far and which way
+        AutoShot.wait(80);
+        shot("wispminiboss_2_three.png", null, 0);
+        say("wisp any minibosses in the area");
+        AutoShot.wait(80);
+        shot("wispminiboss_3_any.png", null, 0);
+        say("wisp where are the nearest bosses");                   // the minibosses are not bosses: only the wither is
+        AutoShot.wait(80);
+        shot("wispminiboss_4_boss.png", null, 0);
+        cmd("wisp resync");                                          // force the one-time merge from the pack's export, for the test world
+        AutoShot.wait(20);
+        say("wisp which minibosses are left");                       // the roster, per player (backfilled from the pack's own boss_kills.json export)
+        AutoShot.wait(80);
+        shot("wispminiboss_5_left.png", null, 0);
+        say("wisp how many minibosses have we beaten");
+        AutoShot.wait(80);
+        shot("wispminiboss_6_killed.png", null, 0);
+        cmd("wisp trace 8");                                         // the dev trace: what it read each message as, and what it said
+        AutoShot.wait(30);
+        shot("wispminiboss_7_trace.png", null, 0);
+        cmd("kill @e[type=!minecraft:player]");
+        AutoShot.wait(40);
+    }
+
     static void envoyPlan() {
         String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
         String heal = "effect give @s minecraft:instant_health 1 30 true";

@@ -535,7 +535,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
     **water breathing** when they are drowning, lends its eyes (**night vision**) deep in the dark with no sky and no light, **marks the nearest hostile that has picked them out** (Glowing 8 s; a line once in 90 s), gives Fire Resistance / Slow Falling when they
     burn or fall far (`WispGifts.autoAid`, once a minute), and **sweeps up the drops** a second or two after a kill (not what they threw: `Wisp#gather(.., self=true)`, silent). **Away, it sleeps**: none of this, no visits, no remarks, until it must warn, they need a heal
     (nearly dead: `Kind.SPARK`, fight or no fight), or they call it ("wisp", "come back", a click).
-* Config: `wisp`, `wispStaySeconds`, `wispVisitMinutes`, `wispSenses`, `heatCoolPerMinute`. Commands (any player): `/wisp`, `/wisp on|chatty|quiet|off|status`, `/wisp ask <text>`. Test:
+* Config: `wisp`, `wispStaySeconds`, `wispVisitMinutes`, `wispSenses`, `heatCoolPerMinute`. Commands (any player): `/wisp`, `/wisp on|chatty|quiet|off|status`, `/wisp ask <text>`, `/wisp trace [lines]` (dev: what it last read and said; `-Pwisptrace` also writes `run/logs/wisp_trace.log`), `/wisp resync` (op: merge `kubejs/exported/boss_kills.json` again). Test:
   `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groidlore wispread`,
   `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
 

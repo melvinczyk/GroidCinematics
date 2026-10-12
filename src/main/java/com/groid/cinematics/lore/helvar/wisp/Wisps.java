@@ -1186,9 +1186,20 @@ public final class Wisps {
         root.then(Commands.literal("ask").requires(src -> src.hasPermission(2)).then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             String text = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text");
+            WispTalk.Parse pr = WispTalk.parse(text);
+            c.getSource().sendSuccess(() -> Component.literal(String.format(java.util.Locale.ROOT, "[wisp] read '%s' as %s slot='%s' (%.1f)", text, pr.intent(), pr.slot(), pr.score())).withStyle(ChatFormatting.GRAY), false);
+            WispTrace.note(String.format(java.util.Locale.ROOT, "/wisp ask '%s' as %s slot='%s' (%.1f)", text, pr.intent(), pr.slot(), pr.score()));
             WispSense.prepare(text, () -> p.getServer().execute(() -> WispMind.hear(p, text, true)));
             return 1;
         })));
+        root.then(Commands.literal("trace").requires(src -> src.hasPermission(2)).executes(c -> wispTrace(c.getSource(), 25))
+                .then(Commands.argument("lines", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 120)).executes(c -> wispTrace(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "lines")))));
+        root.then(Commands.literal("resync").requires(src -> src.hasPermission(2)).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            WispProgress.resync(p);
+            c.getSource().sendSuccess(() -> Component.literal("[wisp] re-read the pack's boss_kills.json for " + p.getGameProfile().getName() + "."), false);
+            return 1;
+        }));
         root.then(Commands.literal("brain").requires(src -> src.hasPermission(2)).executes(c -> {
             c.getSource().sendSuccess(() -> Component.literal("The Wisp's brain: " + WispSense.status() + "."), false);
             return 1;
@@ -1224,6 +1235,18 @@ public final class Wisps {
             return spotShow(c.getSource());
         }));
         e.getDispatcher().register(spot);
+    }
+
+    /** {@code /wisp trace [lines]}: what the Wisp last heard and said, so a bad answer can be read in chat (dev/operator). */
+    private static int wispTrace(CommandSourceStack src, int n) {
+        var lines = WispTrace.recent(n);
+        if (lines.isEmpty()) {
+            src.sendSuccess(() -> Component.literal("Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here."), false);
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Last " + lines.size() + " Wisp exchanges" + (WispTrace.on() ? "" : " (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)") + ":"), false);
+        for (String l : lines) src.sendSuccess(() -> Component.literal(l).withStyle(ChatFormatting.GRAY), false);
+        return lines.size();
     }
 
     /** Test ({@code /groidlore wispgivetest}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */

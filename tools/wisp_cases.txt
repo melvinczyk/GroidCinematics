@@ -2734,3 +2734,25 @@ MOBCHECK	scan for minibosses
 MOBCHECK	nearest miniboss
 MOBCHECK	any minibosses nearby
 MOBCHECK	where is the nearest boss near me
+MOBCHECK	where are the minibosses
+MOBCHECK	where are the nearest minibosses
+MOBCHECK	where are the bosses
+MOBCHECK	how many minibosses are near me
+MOBCHECK	what modded minibosses are near
+MOBCHECK	any elites around
+MOBCHECK	nearest elites
+MOBCHECK	any modded bosses nearby
+BOSSCOUNT	which minibosses are left
+BOSSCOUNT	what minibosses have i killed
+BOSSCOUNT	how many minibosses have i killed
+BOSSCOUNT	which minibosses have i beaten
+BOSSCOUNT	how many minibosses are left
+BOSSCOUNT	list the minibosses i killed
+BOSSCOUNT	how many minibosses have we beaten
+BOSSCOUNT	how many minibosses have we killed
+BOSSCOUNT	which minibosses have we killed
+BOSSCOUNT	what minibosses have we beaten
+BOSSCOUNT	how many mini bosses have we beaten
+BOSSCOUNT	how many bosses have we beaten
+BOSSCOUNT	which bosses have we killed
+BOSSCOUNT	how many minibosses have i defeated

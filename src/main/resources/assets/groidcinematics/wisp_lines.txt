@@ -1661,8 +1661,12 @@ k: Careful, {me}. Be ready before you get close.
 n: Modded elites don't play fair. Watch your flank.
 n: It's an elite, {me}. Don't get sloppy.
 n: Keep some distance until your cooldowns are ready.
+n: That's from the pack's miniboss list, not the vanilla one. It hits like it.
+n: I read its name off the roster. The rest is on you.
 s: There's a miniboss. Go give it a reason to regret existing.
+s: An elite with a name and a bad attitude. Have fun.
 k: Careful, {me}! Make sure your armor and buffs are ready.
+k: I found this one for you. Now don't waste the head start.
 
 # ---------------------------------------------------------------- what it can't know yet, and what it lets slip (WispLoreGate; facts from lore/GROID_LORE_BIBLE.md)
 
