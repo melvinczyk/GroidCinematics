@@ -234,3 +234,375 @@ SILENCE	stfu bruh
 GO_AWAY	nigga go away
 HELLO	yo nigga
 THANKS	ayo my nigga wisp
+
+# Common ways to ask for a sort, stash or fetch
+SORT/inventory	wisp sort my stuff out
+SORT/inventory	sort out my inventory
+SORT/inventory	sort through my inventory
+SORT/inventory	sort my bag
+SORT/inventory	sort my backpack
+SORT/inventory	sort my junk
+SORT/inventory	sort all my items
+SORT/inventory	sort everything i have
+SORT/inventory	can you sort my inventory please
+SORT/inventory	could you sort my items
+SORT/inventory	wisp please sort my loot
+SORT/inventory	go sort my stuff
+STASH	sort my stuff into chests
+SORT/inventory	sort this mess
+SORT/inventory	sort my things
+SORT/inventory	organise my inventory
+SORT/inventory	organize my stuff
+SORT/inventory	organize my items please
+SORT/inventory	wisp organise my loot
+SORT/inventory	tidy my inventory
+SORT/inventory	tidy up my stuff
+SORT/inventory	tidy my bag
+SORT/inventory	clean up my inventory
+STASH	clean out my inventory
+SORT/inventory	clear out my inventory
+STASH	clear my inventory out
+STASH	declutter my bag
+STASH	put my stuff in the chests
+STASH	store my stuff
+STASH	store my items in chests
+STASH	put my loot away
+STASH	put everything away
+STASH	stash my stuff
+STASH	stash my loot
+STASH	stash my inventory
+STASH	stash everything
+STASH	wisp stash my junk
+STASH	file my items away
+STASH	file my stuff
+SORT/inventory	my inventory is a mess sort it
+STASH	my bag is full put it away
+SORT/inventory	i have too much stuff sort it
+STASH	wisp my inventory is full
+STASH	wisp make space in my inventory
+STASH	free up my inventory
+STASH	free up some space in my bag
+STASH	dump my stuff in chests
+STASH	dump my loot into storage
+STASH	empty my inventory into chests
+STASH	empty my bag into the chests
+STASH	unload my inventory
+STASH	unload my stuff
+STASH	offload my stuff
+STASH	offload my items
+STASH	deposit my items
+STASH	deposit my stuff into chests
+STASH	deposit my loot
+STASH	wisp take my stuff to the chests
+STASH	take my stuff to storage
+STASH	carry my loot to the chests
+STASH	move my stuff to chests
+STASH	move my items into storage
+STASH	send my stuff to the chests
+STASH	throw my stuff in the chests
+STASH	pack my stuff away
+STASH	wisp pack away my items
+SORT/chest	sort this chest
+SORT/chest	sort that chest
+SORT/chest	sort the chest
+SORT/chest	sort my chests
+SORT/chest	sort this barrel
+SORT/chest	sort this storage
+SORT/chest	sort this container
+SORT/chest	sort my storage
+SORT/chest	sort what is in this chest
+SORT/chest	sort out this chest
+SORT/chest	organise this chest
+SORT/chest	organize this chest
+SORT/chest	organize the chest please
+SORT/chest	organise my chests
+SORT/chest	tidy this chest
+SORT/chest	tidy up this chest
+SORT/chest	clean up this chest
+SORT/chest	clean this chest
+SORT/chest	declutter this chest
+SORT/chest	wisp sort the chest in front of me
+SORT/chest	wisp can you sort this box
+SORT/chest	sort this crate
+SORT/chest	sort my shulker
+SORT/chest	sort this shulker box
+SORT/chest	sort the barrel
+STASH	wisp put my stuff away
+STASH	please put my stuff away
+STASH	put my things away
+STASH	can you put my stuff away
+FETCH	wisp get me some iron
+FETCH	grab me some food
+FETCH	bring me my pickaxe
+FETCH	get me my sword
+FETCH	wisp get me 3 stacks of cobblestone
+FETCH	i need 20 oak logs
+FETCH	can you grab me a bow
+FETCH	wisp restock my arrows
+FETCH	could you bring me some torches
+FETCH	go get me some bread
+COME	wisp come to me
+COME	come over here wisp
+COME	wisp where are you
+COME	wisp i need you
+COME	come back to me
+STOP	wisp stop that
+STOP	wisp cancel
+STOP	wisp nevermind stop
+STOP	forget it wisp stop
+STOP	wisp stop what you are doing
+UNDO	wisp undo that
+UNDO	wisp put it back
+UNDO	wisp undo what you just did
+UNDO	wisp give me my stuff back
+
+# Everyday phrasings across intents
+HELLO	hello wisp
+HOWRU	hey wisp whats up
+HELLO	yo wisp
+HELLO	hi there wisp
+HELLO	heya wisp
+HELLO	good morning wisp
+HELLO	good evening wisp
+HELLO	sup wisp
+HOWRU	hiya wisp how are you doing
+HELLO	oh hey wisp
+HELLO	wisp hello
+HELLO	ayo wisp
+THANKS	thanks wisp
+THANKS	thank you wisp
+THANKS	thx wisp
+THANKS	ty wisp
+THANKS	wisp thanks a lot
+THANKS	thanks so much wisp
+THANKS	appreciate it wisp
+THANKS	wisp you are the best thank you
+THANKS	cheers wisp
+THANKS	nice one wisp thanks
+FEEL/THANKS	thanks for the help wisp
+THANKS	thank you so much wisp
+THANKS	wisp i appreciate you
+THANKS	much appreciated wisp
+SORRY	sorry wisp
+SORRY	wisp im sorry
+SORRY	i apologize wisp
+SORRY	my bad wisp
+SORRY	wisp i didnt mean that
+SORRY	sorry about that wisp
+SORRY	forgive me wisp
+SORRY	im really sorry wisp
+GOODBYE	bye wisp
+GOODBYE	goodbye wisp
+GOODBYE	see you later wisp
+GOODBYE	wisp see ya
+GOODBYE	gotta go wisp bye
+GOODBYE	cya wisp
+GOODBYE	later wisp
+GOODBYE	im heading out wisp
+GOODBYE	good night wisp
+GOODBYE	wisp im logging off
+COME	wisp come here
+COME	wisp come to me please
+COME	come here wisp
+COME	wisp get over here
+COME	wisp i need you here
+COME	wisp where did you go
+COME	wisp come back
+COME	come closer wisp
+COME	wisp over here
+STAY	wisp stay here
+STAY	wisp wait here
+STAY	stay wisp
+STAY	wisp dont move
+STAY	wisp hold still
+STAY	wisp wait for me
+STAY	wisp stay put
+STAY	wisp stay right there
+STOP	wisp stop
+STOP	wisp stop it
+STOP	wisp cancel that
+STOP	wisp abort
+NO	wisp nevermind
+NO	wisp forget it
+STOP	wisp stop doing that
+STOP	wisp halt
+SILENCE	wisp shut up
+SILENCE	wisp be quiet
+SILENCE	wisp quiet please
+SILENCE	wisp stop talking
+SILENCE	wisp hush
+SILENCE	wisp zip it
+SILENCE	wisp enough talking
+SILENCE	wisp too much chatter
+SILENCE	wisp can you stop talking
+SILENCE	wisp please be quiet
+GO_AWAY	wisp go away
+GO_AWAY	wisp leave me alone
+GO_AWAY	wisp disappear
+GO_AWAY	wisp scram
+GO_AWAY	wisp get lost
+GO_AWAY	wisp i want to be alone
+GO_AWAY	wisp vanish
+GO_AWAY	wisp go home
+GO_AWAY	wisp leave
+GO_AWAY	wisp please go away
+HOME	where is my bed
+HOME	wisp where is my home
+HOME	wisp which way is my bed
+HOME	wisp point me home
+HOME	wisp where is my spawn
+HOME	wisp take me to my bed
+HOME	wisp how do i get home
+HOME	wisp where is my base
+GRAVE	wisp where did i die
+GRAVE	wisp where is my grave
+GRAVE	wisp where are my things i died
+GRAVE	wisp where is my death pile
+GRAVE	wisp find my death spot
+GRAVE	wisp where is my stuff i died
+TIME	wisp what time is it
+TIME	wisp is it day or night
+TIME	wisp how long until morning
+TIME	wisp when is sunset
+TIME	wisp what is the time
+TIME	wisp is it dark out
+WEATHER	wisp is it raining
+WEATHER	wisp whats the weather like
+WEATHER	wisp will it rain
+WEATHER	wisp is a storm coming
+WEATHER	wisp is it thundering
+WEATHER	wisp how is the weather
+WHEREAMI	wisp where am i
+WHEREAMI	wisp what are my coordinates
+WHEREAMI	wisp whats my position
+WHEREAMI	wisp what are my coords
+WHEREAMI	wisp which biome am i in
+WHEREAMI	wisp what biome is this
+WHEREAMI	wisp where are we
+THREATS	wisp is anything dangerous nearby
+THREATS	wisp any threats nearby
+THREATS	wisp is it safe here
+THREATS	wisp are there enemies near me
+THREATS	wisp anything hostile around
+THREATS	wisp should i be worried
+MOBCHECK	wisp what mobs are around
+AROUND	wisp what is nearby
+MOBCHECK	wisp what monsters are near me
+MOBCHECK	wisp list mobs around me
+HELP	wisp help
+HELP	wisp what can you do
+HELP	wisp what commands do you have
+HELP	wisp how do i use you
+HELP	wisp help me understand you
+HELP	wisp what are you capable of
+HELP	wisp show me what you can do
+HELP	wisp tell me what you can do
+JOKE	wisp tell me a joke
+JOKE	wisp say something funny
+JOKE	wisp make me laugh
+JOKE	wisp got any jokes
+JOKE	wisp joke please
+HOWRU	wisp how are you
+HOWRU	wisp how are you feeling
+HOWRU	wisp how are you doing today
+HOWRU	wisp you good
+HOWRU	wisp how is it going
+HOWRU	wisp are you okay
+WHO	wisp who are you
+WHO	wisp what are you
+WHO	wisp what is your name
+WHO	wisp who made you
+WHO	wisp introduce yourself
+PLAYERS	wisp who is online
+PLAYERS	wisp who else is on
+PLAYERS	wisp list the players
+PLAYERS	wisp who is on the server
+PLAYERS	wisp are there other players online
+PROGRESS	wisp who is next
+PROGRESS	wisp what boss is next
+PROGRESS	wisp what should i fight next
+PROGRESS	wisp what is left
+PROGRESS	wisp whats my next boss
+PROGRESS	wisp give me a hint about the next boss
+BOSSCOUNT	wisp how many bosses have i beaten
+BOSSCOUNT	wisp how many bosses did i kill
+BOSSCOUNT	wisp what bosses have i killed
+BOSSCOUNT	wisp which bosses have i beaten
+BOSSCOUNT	wisp how far along am i
+BOSSCOUNT	wisp what is my boss progress
+UNDO	wisp undo that
+UNDO	wisp undo
+UNDO	wisp undo the last thing
+UNDO	wisp put it all back
+UNDO	wisp take that back
+UNDO	wisp revert that
+PAUSE/pickup	wisp stop picking up my drops
+PAUSE/pickup	wisp dont collect my items
+PAUSE/pickup	wisp stop collecting loot
+PAUSE/pickup	wisp leave my drops alone
+RESUME/pickup	wisp pick up my drops again
+RESUME/pickup	wisp you can collect loot again
+RESUME/pickup	wisp start picking up stuff again
+PAUSE/aid	wisp stop healing me
+PAUSE/aid	wisp dont help me
+PAUSE/aid	wisp no more healing
+RESUME/aid	wisp you can heal me again
+RESUME/aid	wisp help me again
+RESUME/all	wisp go back to normal
+RESUME/all	wisp carry on
+FETCH	wisp get me some wood
+FETCH	wisp bring me iron
+FETCH	wisp grab me a pickaxe
+FETCH	wisp fetch me food
+FETCH	wisp go get my sword
+FETCH	wisp pick that up
+FETCH	wisp grab my drops
+FETCH	wisp collect my loot
+FETCH	wisp bring me some torches
+FETCH	wisp get me 10 arrows
+STASH	wisp put my stuff away
+STASH	wisp stash my things
+STASH	wisp store my loot
+STASH	wisp put everything in the chests
+STASH	wisp send my junk to storage
+STASH	wisp store everything
+STASH	wisp put my items in the chest
+STASH	wisp stash all my stuff
+SORT/chest	wisp sort this chest
+SORT/chest	wisp organise this chest
+SORT/chest	wisp clean this chest up
+SORT/chest	wisp tidy the chest
+SORT/chest	wisp sort that barrel
+SORT/chest	wisp can you sort this chest for me
+SORT/inventory	wisp sort my inventory
+SORT/inventory	wisp organise my inventory
+SORT/inventory	wisp sort my items
+SORT/inventory	wisp sort my loot please
+SORT/inventory	wisp tidy up my inventory
+SORT/inventory	wisp sort my stuff
+YES	yes wisp
+YES	yeah wisp
+YES	yep
+YES	yes please wisp
+YES	sure wisp
+YES	do it wisp
+NO	no wisp
+NO	nope
+NO	no thanks wisp
+NO	no dont do that wisp
+LAUGH	lol wisp
+LAUGH	haha wisp
+LAUGH	wisp thats funny
+LAUGH	lmao wisp
+ACK	ok wisp
+ACK	okay wisp
+ACK	alright wisp
+ACK	got it wisp
+ACK	cool wisp
+FEEL/PRAISE	sounds good wisp
+INSULT	wisp you are stupid
+INSULT	wisp youre useless
+INSULT	wisp you suck
+INSULT	wisp i hate you
+INSULT	wisp you are dumb
+INSULT	wisp youre the worst

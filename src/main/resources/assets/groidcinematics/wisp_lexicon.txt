@@ -10381,3 +10381,48 @@ C|FETCH|2.1|i need my
 C|AROUND|2.4|what mobs are near
 C|AROUND|2.4|scan the area
 C|AROUND|2.4|scan around
+
+# Added: common ways to ask for a sort or a stash
+C|STASH|3.0|sort my stuff into chests
+C|STASH|3.0|clear my inventory out
+C|STASH|3.0|file my items away
+C|STASH|3.0|file my stuff
+C|STASH|3.0|my bag is full put it away
+C|STASH|3.0|make space in my inventory
+C|STASH|3.0|free up my inventory
+C|STASH|3.0|empty my bag into the chests
+C|STASH|3.0|offload my items
+C|STASH|3.0|take my stuff to the chests
+C|STASH|3.0|take my stuff to storage
+C|STASH|3.0|carry my loot to the chests
+C|STASH|3.0|move my stuff to chests
+C|STASH|3.0|move my items into storage
+C|STASH|3.0|send my stuff to the chests
+C|STASH|3.0|throw my stuff in the chests
+C|STASH|3.0|pack my stuff away
+C|SORT|3.0|sort what is in this chest
+C|SORT|3.0|sort out this chest
+C|SORT|3.0|tidy up this chest
+C|SORT|3.0|clean up this chest
+C|SORT|3.0|clean this chest
+C|SORT|3.0|declutter this chest
+C|SORT|3.0|sort my shulker
+# Added: more everyday phrasings
+C|SORRY|3.0|i apologize
+C|COME|3.0|follow me
+C|STAY|3.0|dont move
+C|STAY|3.0|hold still
+C|STOP|3.0|abort
+C|STOP|3.0|nevermind
+C|STOP|3.0|forget it
+C|HOME|3.0|how do i get home
+C|GRAVE|3.0|where is my death pile
+C|GRAVE|3.0|find my death spot
+C|THREATS|3.0|is anything dangerous nearby
+C|PLAYERS|3.0|who else is on
+C|PLAYERS|3.0|list the players
+C|PLAYERS|3.0|who is on the server
+C|STASH|3.0|put everything in the chests
+C|STASH|3.0|send my junk to storage
+C|STASH|3.0|put my items in the chest
+C|ACK|3.0|sounds good

@@ -80,6 +80,84 @@ final class WispProgress {
 
     private WispProgress() {}
 
+    // ------------------------------------------------------------------ the pack's own boss list and what each player has killed
+    // wisp_boss_roster.tsv is the pack's kubejs/exported/bosses.json (id, name, tier; tier 0 = miniboss); wisp_boss_kills.json is boss_kills.json by player uuid, a one-time backfill of
+    // what they felled before this was tracked. The full registry ids a player has beaten are kept on them, beside the group ids above.
+
+    private record Entry(String id, String name, int tier) {}
+
+    private static final String BEATEN = "GroidWispBeaten", SYNCED = "GroidWispBeatenSync";
+    private static java.util.Map<String, Entry> roster;
+    private static java.util.Map<String, List<String>> kills;
+
+    private static synchronized java.util.Map<String, Entry> roster() {
+        if (roster != null) return roster;
+        roster = new java.util.LinkedHashMap<>();
+        try (var in = WispProgress.class.getResourceAsStream("/assets/groidcinematics/wisp_boss_roster.tsv")) {
+            if (in != null) for (String ln : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\\R")) {
+                String[] f = ln.split("\t");
+                if (ln.startsWith("#") || f.length < 3) continue;
+                roster.put(f[0], new Entry(f[0], f[1], Integer.parseInt(f[2].trim())));
+            }
+        } catch (Exception ignored) {}
+        return roster;
+    }
+
+    private static synchronized java.util.Map<String, List<String>> kills() {
+        if (kills != null) return kills;
+        kills = new java.util.HashMap<>();
+        try (var in = WispProgress.class.getResourceAsStream("/assets/groidcinematics/wisp_boss_kills.json")) {
+            if (in != null) for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+                List<String> ids = new ArrayList<>();
+                e.getValue().getAsJsonArray().forEach(j -> ids.add(j.getAsString()));
+                kills.put(e.getKey(), ids);
+            }
+        } catch (Exception ignored) {}
+        return kills;
+    }
+
+    private static boolean beaten(ServerPlayer p, String id) {
+        ListTag l = p.getPersistentData().getList(BEATEN, Tag.TAG_STRING);
+        for (int i = 0; i < l.size(); i++) if (l.getString(i).equals(id)) return true;
+        return false;
+    }
+
+    private static void markBeaten(ServerPlayer p, String id) {
+        if (beaten(p, id)) return;
+        ListTag l = p.getPersistentData().getList(BEATEN, Tag.TAG_STRING);
+        l.add(StringTag.valueOf(id));
+        p.getPersistentData().put(BEATEN, l);
+        int c = id.indexOf(':');
+        Boss bs = groupOf((c < 0 ? id : id.substring(c + 1)).toLowerCase(Locale.ROOT));
+        if (bs != null && !has(p, bs.id)) {
+            ListTag f = felled(p);
+            f.add(StringTag.valueOf(bs.id));
+            p.getPersistentData().put(FELLED, f);
+        }
+    }
+
+    /** Once per player: what the pack's records say they had already felled becomes what the Wisp knows. */
+    private static void sync(ServerPlayer p) {
+        if (p.getPersistentData().getBoolean(SYNCED)) return;
+        p.getPersistentData().putBoolean(SYNCED, true);
+        for (String id : kills().getOrDefault(p.getUUID().toString(), List.of())) markBeaten(p, id);
+    }
+
+    /** Names of the pack's bosses (tier 1+) or minibosses (tier 0) this player has felled, strongest first. */
+    private static List<Entry> beatenList(ServerPlayer p) {
+        List<Entry> out = new ArrayList<>();
+        for (Entry e : roster().values()) if (beaten(p, e.id)) out.add(e);
+        out.sort(java.util.Comparator.comparingInt((Entry e) -> -e.tier));
+        return out;
+    }
+
+    private static String names(List<Entry> l, int max) {
+        List<String> n = new ArrayList<>();
+        for (Entry e : l) if (!n.contains(e.name)) n.add(e.name);
+        String more = n.size() > max ? ", and " + (n.size() - max) + " more" : "";
+        return String.join(", ", n.subList(0, Math.min(max, n.size()))) + more;
+    }
+
     private static Boss groupOf(String path) {
         for (Boss bs : BOSSES) for (String k : bs.keys) if (path.contains(k)) return bs;
         return null;
@@ -95,6 +173,7 @@ final class WispProgress {
     }
 
     private static boolean has(ServerPlayer p, String id) {
+        sync(p);
         ListTag l = felled(p);
         for (int i = 0; i < l.size(); i++) if (l.getString(i).equals(id)) return true;
         return false;
@@ -104,6 +183,8 @@ final class WispProgress {
     static void felled(ServerPlayer p, LivingEntity dead) {
         var key = ForgeRegistries.ENTITY_TYPES.getKey(dead.getType());
         if (key == null) return;
+        sync(p);
+        if (roster().containsKey(key.toString())) markBeaten(p, key.toString());
         Boss bs = groupOf(key.getPath().toLowerCase(Locale.ROOT));
         if (bs == null || has(p, bs.id)) return;
         ListTag l = felled(p);
@@ -136,6 +217,26 @@ final class WispProgress {
     }
 
     /** "How many bosses have I beaten": a feel for it, not a list. */
+    static List<String> count(ServerPlayer p, String text) {
+        sync(p);
+        String said = " " + String.join(" ", WispTalk.tokens(text)) + " ";
+        for (Entry e : roster().values()) {                                                // "did I beat the wither": a yes or a not yet, by the pack's own name for it
+            String n = String.join(" ", WispTalk.tokens(e.name));
+            if (n.length() >= 5 && said.contains(" " + n + " ")) {
+                return List.of(beaten(p, e.id) ? "Yes. You've felled " + e.name + "." : "Not yet. " + e.name + " is still out there.");
+            }
+        }
+        List<Entry> got = beatenList(p);
+        List<String> out = new ArrayList<>(count(p));
+        if (got.isEmpty()) return out;
+        for (int t = 5; t >= 0; t--) {
+            final int tier = t;
+            List<Entry> g = got.stream().filter(e -> e.tier == tier).toList();
+            if (!g.isEmpty()) out.add((t == 0 ? "Minibosses" : WispText.k(RANK[Math.min(t, 5)]).substring(0, 1).toUpperCase() + WispText.k(RANK[Math.min(t, 5)]).substring(1)) + ": " + names(g, 8) + ".");
+        }
+        return out;
+    }
+
     static List<String> count(ServerPlayer p) {
         int done = 0, all = BOSSES.size();
         for (Boss bs : BOSSES) if (has(p, bs.id)) done++;

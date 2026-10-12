@@ -34,40 +34,11 @@ final class WispGive {
         return false;
     }
 
-    private static final Set<String> RELAY = Set.of("tell", "relay", "say", "message", "msg", "notify");
-    private static final Set<String> MSG_LEAD = Set.of("that", "to", "i", "said", "say", "says", "saying", "know", "him", "her", "them", "hi to");
-
-    /** The message in "tell Carter I said hi" / "say hi to Carter" / "let Carter know dinner's ready", or null if this is not a relay. */
+    /** The message in "tell Carter I said hi" (and the rest of {@link WispRelay#extract}'s phrasings), or null if this is not a relay. */
     static String relayMsg(ServerPlayer p, String text) {
-        List<String> toks = WispTalk.tokens(text);
-        int i = 0;
-        while (i < toks.size() && (LEAD.contains(toks.get(i)) || WispTalk.isName(toks.get(i)))) i++;
-        if (i >= toks.size() || i > 3) return null;
-        String v = toks.get(i);
-        boolean let = v.equals("let");
-        if (!RELAY.contains(v) && !let) return null;
-        ServerPlayer to = WispPlayers.named(p, toks);
+        ServerPlayer to = WispPlayers.named(p, WispTalk.tokens(text));
         if (to == null) return null;
-        String[] raw = text.trim().split("\\s+");
-        int at = -1, pos = 0;
-        for (int k = 0; k < raw.length; k++) {
-            String c = raw[k].toLowerCase().replaceAll("[^a-z0-9_]", "");
-            if (c.equals(v) && pos == 0) pos = k + 1;
-            if (k >= pos && pos > 0 && WispPlayers.score(to, c) > 0) { at = k; break; }
-        }
-        if (at < 0) return null;
-        String msg;
-        if (!v.equals("tell") && !let && !v.equals("notify") && at >= 2 && raw[at - 1].equalsIgnoreCase("to")) msg = String.join(" ", java.util.Arrays.copyOfRange(raw, pos, at - 1));      // "say hi to Carter"
-        else msg = String.join(" ", java.util.Arrays.copyOfRange(raw, at + 1, raw.length));
-        msg = msg.replaceFirst("^[,:;\\s]+", "");
-        for (boolean again = true; again; ) {                                                  // "that", "I said", "know": the telling, not the message
-            again = false;
-            String low = msg.toLowerCase();
-            for (String l : new String[]{"that ", "i said ", "i say ", "i'm saying ", "to say ", "know ", "i said", "that"}) if (low.startsWith(l) && msg.length() > l.length()) { msg = msg.substring(l.length()).trim(); again = true; break; }
-        }
-        msg = msg.replaceAll("[\\s]+$", "");
-        if (msg.isEmpty()) return null;
-        return msg.length() > 200 ? msg.substring(0, 200) : msg;
+        return WispRelay.extract(text, c -> WispPlayers.score(to, c) > 0);
     }
 
     /** "Wisp, tell Carter I said hi": it flies over like a delivery with nothing in hand and just says the message. */
@@ -76,7 +47,7 @@ final class WispGive {
         String msg = relayMsg(p, text);
         if (to == null || msg == null) return WispMind.L("Tell who what?");
         String name = to.getGameProfile().getName();
-        if (to.level() != p.level() || to.distanceTo(p) > 1000) return WispMind.L(WispLines.say(p, "give_far", "to", name));
+        if (to.level() != p.level()) return WispMind.L(WispLines.say(p, "give_far", "to", name));
         if (w.busy()) return WispMind.L("One job at a time. I'm still on the last one.");
         w.relay(to, WispRecall.call(p), msg);
         return WispMind.L("Okay, telling " + name + ": \"" + msg + "\"");
@@ -145,7 +116,7 @@ final class WispGive {
             else for (int i = 0; i < inv.getContainerSize() && want.isEmpty(); i++) if (match.test(inv.getItem(i))) want = inv.getItem(i);
         }
         if (want.isEmpty()) return WispMind.L(WispLines.say(p, "give_noitem", "item", q.isEmpty() ? "anything in your hand" : String.join(" ", q)));
-        if (to.level() != p.level() || to.distanceTo(p) > 1000) return WispMind.L(WispLines.say(p, "give_far", "to", to.getGameProfile().getName()));
+        if (to.level() != p.level()) return WispMind.L(WispLines.say(p, "give_far", "to", to.getGameProfile().getName()));
         if (w.busy()) return WispMind.L("One job at a time. I'm still on the last one.");
         // take it: that many of that item, from wherever they have it (one unless a number, "stack", "these" or "all")
         int have = 0;
