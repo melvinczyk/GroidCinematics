@@ -27,6 +27,11 @@ public final class VoiceSetup {
     static final String MODEL_LARGE = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
     /** Whisper: the bindings (4.6 MB, Apache-2.0/MIT) and a quantized model from Hugging Face (MIT). */
     static final String WHISPER_JAR = "https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.7.1/whisper-jni-1.7.1.jar";
+    /**
+     * Linux gets 1.6.1 instead: the Linux libraries of 1.7.1 need OpenMP ({@code libgomp.so.1}), which game-server containers usually do not have, so Whisper would not load there.
+     * 1.6.1's do not, and take the same calls.
+     */
+    static final String WHISPER_JAR_LINUX = "https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.6.1/whisper-jni-1.6.1.jar";
     static final String WHISPER_BASE = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin";
     static final String WHISPER_SMALL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q5_1.bin";
     /** English medium: clearly better than small on names and mumbling, but about three times slower; for a server with cores to spare. */
@@ -176,9 +181,9 @@ public final class VoiceSetup {
                 HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(java.time.Duration.ofSeconds(20)).build();
                 Files.createDirectories(root.toPath());
                 Path jar = root.toPath().resolve("whisper-jni.jar");
-                if (!Files.isRegularFile(jar) || Files.size(jar) == 0) {
+                if (!Files.isRegularFile(jar) || Files.size(jar) == 0 || whisperJarOutdated(root)) {
                     say.accept("Downloading the Whisper bindings (5 MB)...");
-                    fetchTo(http, WHISPER_JAR, jar);
+                    fetchWhisperJar(http, root);
                 }
                 say.accept("Downloading the Whisper " + m[0] + " model (" + m[2] + " MB)...");
                 fetchTo(http, m[1], root.toPath().resolve("model.bin"));
@@ -194,6 +199,41 @@ public final class VoiceSetup {
         }, "groid-wisp-whisper-setup");
         t.setDaemon(true);
         t.start();
+    }
+
+    private static boolean linux() {
+        return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("linux");
+    }
+
+    /** On Linux, is the {@code whisper-jni.jar} in {@code root} a build that needs {@code libgomp.so.1} (everything but {@link #WHISPER_JAR_LINUX}, marked by {@code whisper-jni.txt})? */
+    static boolean whisperJarOutdated(File root) {
+        if (!linux()) return false;
+        try {
+            return !Files.readString(new File(root, "whisper-jni.txt").toPath()).trim().equals("1.6.1");
+        } catch (IOException e) {
+            return true;
+        }
+    }
+
+    /** Downloads this OS's whisper-jni.jar into {@code root}, replacing the one there (on Linux a file in use can be replaced). */
+    static void fetchWhisperJar(HttpClient http, File root) throws IOException, InterruptedException {
+        boolean lx = linux();
+        fetchTo(http, lx ? WHISPER_JAR_LINUX : WHISPER_JAR, new File(root, "whisper-jni.jar").toPath());
+        Files.writeString(new File(root, "whisper-jni.txt").toPath(), (lx ? "1.6.1" : "1.7.1") + "\n");
+    }
+
+    /** Swaps an old Linux whisper-jni.jar (needs libgomp) for the one that does not, if Whisper is set up in {@code root}; true if it did. Blocks for the 5 MB download. */
+    public static boolean upgradeWhisperJar(File root) {
+        if (!new File(root, "whisper-jni.jar").isFile() || !whisperJarOutdated(root)) return false;
+        try {
+            HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(java.time.Duration.ofSeconds(20)).build();
+            fetchWhisperJar(http, root);
+            org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.", root);
+            return true;
+        } catch (Exception e) {
+            org.apache.logging.log4j.LogManager.getLogger("groidcinematics").error("Could not download the Linux whisper-jni.jar: {}", e.toString());
+            return false;
+        }
     }
 
     /** ONNX Runtime's name for this machine's folder of native libraries, or null if it has none (it ships x64 and arm64 Linux and macOS, x64 Windows). */
