@@ -49,7 +49,9 @@ public final class WispMoods {
     private WispMoods() {}
 
     private static final String SILENT = "GroidWispSilent", WARNED = "GroidWispRevengeWarned", REVENGE_AT = "GroidWispRevengeAt", ENVOY_AT = "GroidWispEnvoyAt", TIER = "GroidWispTierWas",
-            OFFENCE_AT = "GroidWispOffenceAt", AVENGED = "GroidWispAvenged", GIFT_AT = "GroidWispGiftAt";
+            OFFENCE_AT = "GroidWispOffenceAt", AVENGED = "GroidWispAvenged", GIFT_AT = "GroidWispGiftAt",
+            BAND_PENDING = "GroidWispBandPending", BAND_DIR = "GroidWispBandDir", BAND_AT = "GroidWispBandAt_";
+    private static final double HYST = 4, BAND_GAP = 20L * 60 * 30;                     // how far inside a band, and how long between telling them of the same one
 
     /** Things it will always hear, whatever it feels: being told to stop or go, an apology, a cry for help (answered or not is another matter), its status. */
     private static final Set<Intent> ALWAYS = EnumSet.of(Intent.STOP, Intent.PAUSE, Intent.RESUME, Intent.GOODBYE, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.SORRY, Intent.INSULT,
@@ -123,7 +125,8 @@ public final class WispMoods {
         var tier = WispFeelings.tier(p, now);
         int was = d.contains(TIER) ? d.getInt(TIER) : tier.ordinal();
         d.putInt(TIER, tier.ordinal());
-        if (tier.ordinal() != was) changed(level, p, WispFeelings.Tier.values()[was], tier);
+        if (tier.ordinal() != was) begin(p, was, tier);
+        milestone(level, p, tier, now);
         // the silence ends once it is no longer fed up, or they said sorry
         if (silent(p) && (tier.ordinal() < WispFeelings.Tier.HURT.ordinal() || WispFeelings.apologisedLately(p, now))) d.remove(SILENT);
         if (d.getBoolean(AVENGED) && tier.ordinal() <= WispFeelings.Tier.NEUTRAL.ordinal()) {
@@ -133,25 +136,60 @@ public final class WispMoods {
         revenge(level, p, now);
     }
 
-    private static void changed(ServerLevel level, ServerPlayer p, WispFeelings.Tier from, WispFeelings.Tier to) {
-        String id = switch (to) {
-            case ADORES -> "bond_adores";
-            case FRIENDLY -> from.ordinal() > to.ordinal() ? "bond_friendly" : null;
-            case COOL -> from.ordinal() < to.ordinal() ? "tier_cool" : null;
-            case HURT -> from.ordinal() < to.ordinal() ? "tier_hurt" : null;
+    /**
+     * A band was crossed. Nothing is said of it just yet: it waits until the regard is well inside the new band ({@link #settled}), so a number
+     * wobbling over an edge does not make it fall for them and cool again every few minutes. Going quiet when done is the exception: that happens now.
+     */
+    private static void begin(ServerPlayer p, int from, WispFeelings.Tier to) {
+        CompoundTag d = p.getPersistentData();
+        if (to == WispFeelings.Tier.FED_UP) d.putBoolean(SILENT, true);
+        d.putInt(BAND_PENDING, to.ordinal());
+        d.putInt(BAND_DIR, to.ordinal() > from ? 1 : -1);                       // 1 cooling, -1 warming
+    }
+
+    /** Once it has settled into the band it crossed into, it says so: but not the same band more than once a half hour. */
+    private static void milestone(ServerLevel level, ServerPlayer p, WispFeelings.Tier t, long now) {
+        CompoundTag d = p.getPersistentData();
+        if (!d.contains(BAND_PENDING)) return;
+        if (d.getInt(BAND_PENDING) != t.ordinal()) {
+            d.putInt(BAND_PENDING, -1);                                         // wobbled back out before settling: never mind
+            return;
+        }
+        if (!settled(p, t, now)) return;
+        boolean cooling = d.getInt(BAND_DIR) > 0;
+        String id = switch (t) {
+            case ADORES -> cooling ? null : "bond_adores";
+            case FRIENDLY -> cooling ? null : "bond_friendly";
+            case COOL -> cooling ? "tier_cool" : null;
+            case HURT -> cooling ? "tier_hurt" : null;
             case FED_UP -> "tier_fed_up";
             default -> null;
         };
+        d.putInt(BAND_PENDING, -1);
         if (id == null) return;
-        if (to == WispFeelings.Tier.FED_UP) {
-            say(level, p, WispLines.say(p, id));
-            p.getPersistentData().putBoolean(SILENT, true);
+        String key = BAND_AT + t.name();
+        // going quiet is never held back: a silence nobody explained is worse than one said twice
+        if (t != WispFeelings.Tier.FED_UP && d.contains(key) && now - d.getLong(key) < BAND_GAP) return;
+        d.putLong(key, now);
+        say(level, p, WispLines.say(p, id));
+        if (t == WispFeelings.Tier.FED_UP) {
             say(level, p, WispLines.say(p, "silent_start"));
             WispRecall.event(p, "fed_up", "you pushed me too far");
-        } else {
-            say(level, p, WispLines.say(p, id));
-            if (to == WispFeelings.Tier.ADORES) WispRecall.event(p, "adores", "the day I knew you were my favourite");
         }
+        if (t == WispFeelings.Tier.ADORES) WispRecall.event(p, "adores", "the day I knew you were my favourite");
+    }
+
+    /** Some way inside the band, not right on its edge where the next point either way crosses back. */
+    private static boolean settled(ServerPlayer p, WispFeelings.Tier t, long now) {
+        double r = WispFeelings.regard(p, now);
+        return switch (t) {
+            case ADORES -> r >= 76 + HYST;
+            case FRIENDLY -> r >= 26 + HYST;
+            case NEUTRAL -> r >= -25 + HYST && r <= 25 - HYST;
+            case COOL -> r <= -25 - HYST && r >= -50 + HYST;
+            case HURT -> r <= -50 - HYST && r >= -75 + HYST;
+            case FED_UP -> r <= -75 - HYST;
+        };
     }
 
     /** Said by its wisp if it is out (raised for it if not, unless that would be absurd), else as a line in their action bar. */

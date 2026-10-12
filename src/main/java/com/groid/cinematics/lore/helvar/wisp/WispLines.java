@@ -26,7 +26,7 @@ public final class WispLines {
     private static final Map<String, Section> SECTIONS = new HashMap<>();
     private static final Map<String, Integer> LAST = new HashMap<>();
     private static final String[][] DEFAULTS = {{"{you}", "someone"}, {"{item}", "it"}, {"{to}", "them"}, {"{from}", "someone"}, {"{value}", "that"}, {"{key}", "thing"}, {"{count}", "a few"},
-            {"{days}", "a few"}, {"{biome}", "here"}, {"{fact}", "something"}, {"{fact2}", "something"}, {"{old}", "the old one"}};
+            {"{days}", "a few"}, {"{biome}", "here"}, {"{zone}", "somewhere"}, {"{fact}", "something"}, {"{fact2}", "something"}, {"{old}", "the old one"}};
 
     static {
         for (String f : FILES)

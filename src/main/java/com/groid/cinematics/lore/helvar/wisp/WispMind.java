@@ -1035,6 +1035,7 @@ public final class WispMind {
             case MORE:
                 return more(level, p, m);
             case LORE:
+                if (!trusts(p, level.getGameTime()) && TRUSTED.contains(parse.slot())) return L(WispLines.say(p, "lore_distrust"));
                 return lore(level, p, parse.slot(), 0);
             default:
                 return unknown(parse, m, level, p, w, text);
@@ -2103,6 +2104,14 @@ public final class WispMind {
 
     // ---------------------------------------------------------------- what it knows of Helvar
 
+    /** The topics it only opens up on for someone it has warmed to; everything else it will tell anyone who asks (a companion that hoards the useful things is no use). */
+    private static final Set<String> TRUSTED = Set.of("helvar");
+
+    /** Whether they are friend enough for the things it keeps to itself. */
+    private static boolean trusts(ServerPlayer p, long now) {
+        return WispFeelings.tier(p, now).ordinal() <= WispFeelings.Tier.FRIENDLY.ordinal();
+    }
+
     private static final Map<String, String[][]> LORE = new HashMap<>();
 
     private static void lore(String topic, String[] first, String... more) {
@@ -2165,6 +2174,7 @@ public final class WispMind {
         if (m.last == Intent.BOSSCOUNT) return WispProgress.list(p, m.lastText);
         if (m.last == Intent.PROGRESS) return WispProgress.next(p);                 // another hint about what's left, the same as asking again
         if (m.last == Intent.LORE && m.stage == 0 && LORE.containsKey(m.slot)) {
+            if (!trusts(p, level.getGameTime())) return L(WispLines.say(p, "lore_distrust"));       // the deeper telling is for a friend, not an acquaintance
             m.stage = 1;
             return lore(level, p, m.slot, 1);
         }

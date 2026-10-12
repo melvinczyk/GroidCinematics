@@ -34,7 +34,8 @@ import java.util.UUID;
 public final class WispDirector {
     private WispDirector() {}
 
-    private static final String CD = "GroidWispDir_", BIOMES = "GroidWispBiomes", WAS_NIGHT = "GroidWispDirNight", WAS_THUNDER = "GroidWispDirThunder", SPAWNER_AT = "GroidWispDirSpawner";
+    private static final String CD = "GroidWispDir_", BIOMES = "GroidWispBiomes", WAS_NIGHT = "GroidWispDirNight", WAS_THUNDER = "GroidWispDirThunder", SPAWNER_AT = "GroidWispDirSpawner",
+            ADORE_AT = "GroidWispAdoreAt";
     private static final Map<UUID, Long> JOINED = new HashMap<>(), WELCOME = new HashMap<>();
     private static final Map<UUID, String> WELCOME_LINE = new HashMap<>();
 
@@ -137,6 +138,28 @@ public final class WispDirector {
             String m = WispRecall.callback(p);
             if (m != null) Wisps.remarkAs(WispBrain.CHATTER, p, 0.1, 60, m);
         }
+        adoring(level, p, d, now);
+    }
+
+    /**
+     * Now and then, for a player it adores, a small thing done for no reason at all: a kindness nobody asked for. Never while they are fighting or badly hurt,
+     * and rarely enough that it stays a surprise.
+     */
+    private static void adoring(ServerLevel level, ServerPlayer p, CompoundTag d, long now) {
+        if (now < d.getLong(ADORE_AT) || p.getRandom().nextInt(300) != 0) return;
+        if (WispFeelings.tier(p, now) != WispFeelings.Tier.ADORES) return;
+        if (WispFights.inFight(p, now) || p.getHealth() < p.getMaxHealth() * 0.5F) return;
+        Wisp w = Wisps.existing(level, p);
+        if (w == null || w.busy()) return;
+        if (p.getRandom().nextInt(4) == 3) {
+            ItemStack s = new ItemStack(switch (p.getRandom().nextInt(4)) { case 0 -> Items.POPPY; case 1 -> Items.DANDELION; case 2 -> Items.TORCH; default -> Items.SWEET_BERRIES; });
+            if (!p.getInventory().add(s)) return;                                                               // no room: it lets the moment go
+            w.tell(WispLines.say(p, "adore_gift", "value", s.getHoverName().getString()), true);
+        } else {
+            if (p.getRandom().nextBoolean()) level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.4, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);
+            w.tell(WispLines.say(p, "adore_act"), true);
+        }
+        d.putLong(ADORE_AT, now + 20L * 60 * (10 + p.getRandom().nextInt(20)));
     }
 
     private static boolean holdsLight(ServerPlayer p) {
@@ -177,7 +200,9 @@ public final class WispDirector {
         if (!(e.getEntity() instanceof ServerPlayer dead) || !(dead.level() instanceof ServerLevel level)) return;
         for (ServerPlayer o : level.players()) if (o != dead && o.distanceTo(dead) < 64) once(o, "dir_friend_died", 5, "you", dead.getGameProfile().getName());
         // its own player: dying again and again worries it
-        WispRecall.event(dead, "death", "you died" + (e.getSource().getEntity() != null ? " to " + e.getSource().getEntity().getName().getString() : ""));
+        String by = e.getSource().getEntity() == null ? null : e.getSource().getEntity().getName().getString();
+        WispRecall.event(dead, "death", "you died" + (by != null ? " to " + by : ""));
+        WispDeeds.record(dead, "death", by != null ? by : "something", dead.blockPosition());       // where it happened, for later
         long recent = 0;
         for (var n : WispRecall.notes(dead)) if (n.kind().equals("EVENT") && n.key().equals("death") && System.currentTimeMillis() - n.at() < 30 * 60_000L) recent++;
         if (recent >= 3) once(dead, "wisp_worried", 30);

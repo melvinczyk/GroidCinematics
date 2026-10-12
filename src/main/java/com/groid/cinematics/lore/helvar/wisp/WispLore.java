@@ -106,6 +106,7 @@ final class WispLore {
         WispOffers.tick(level, p);
         WispRoutine.tick(level, p);
         WispPlaces.tick(level, p);
+        WispDeeds.tick(level, p);
         WispJunk.tick(level, p);
         ListTag wait = list(p, WAIT);
         if (WispBrain.paused(p, WispBrain.LORE, level.getGameTime())) return;

@@ -889,8 +889,13 @@ public final class Wisps {
         var key = ForgeRegistries.BLOCKS.getKey(e.getState().getBlock());
         if (key == null) return;
         String b = key.getPath();
-        if (b.contains("diamond_ore")) WispNews.add(p, "find", "diamonds");
-        else if (b.equals("ancient_debris")) WispNews.add(p, "find", "ancient debris");
+        if (b.contains("diamond_ore")) {
+            WispNews.add(p, "find", "diamonds");
+            WispDeeds.record(p, "find", "diamonds", e.getPos());
+        } else if (b.equals("ancient_debris")) {
+            WispNews.add(p, "find", "ancient debris");
+            WispDeeds.record(p, "find", "ancient debris", e.getPos());
+        }
         if (b.contains("diamond_ore")) remark(p, 0.5, 120, "Diamonds! I'm not jealous. I'm shiny too.", "Oh, a diamond. Now I'm the second shiniest thing here.", "Shiny! Keep it. No, really. It's yours.");
         else if (b.equals("ancient_debris")) remark(p, 0.5, 120, "Ancient debris. Now THAT'S a find.", "Netherite, eventually. Someone's been lucky.");
     }

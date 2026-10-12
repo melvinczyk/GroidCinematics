@@ -9719,6 +9719,18 @@ C|RECALL|3.0|do you remember me
 C|RECALL|3.0|what do you call me
 R|RECALL|3.0|(what is|whats|what|do you know|do you remember|tell me) my (favou?rite|fav|fave)( [a-z]+)?
 R|RECALL|3.0|do you (still )?remember (that |when |my |what )
+C|RECALL|3.0|what do you remember about us
+C|RECALL|3.0|what do you know about us
+C|RECALL|3.0|tell me about us
+C|RECALL|3.0|our history
+C|RECALL|3.0|our story
+C|RECALL|3.0|our friendship
+C|RECALL|3.0|what are we
+C|RECALL|3.0|do you remember us
+C|RECALL|3.0|how do you feel about us
+C|RECALL|3.0|what do you think of us
+C|RECALL|3.0|how long have we known each other
+C|RECALL|3.0|how long have we known one another
 C|FORGET|3.2|forget what i told you
 C|FORGET|3.2|forget everything i told you
 C|FORGET|3.2|forget everything i said

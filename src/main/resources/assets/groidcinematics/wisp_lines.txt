@@ -1825,3 +1825,45 @@ k: {me}, you keep picking up {item} anyway. Should I take it off the junk list? 
 n: Haven't seen any {item} in ages. Still want me to keep it away from you? Yes or no.
 n: Quick check: is {item} still junk to you? Yes or no.
 k: Still want {item} kept away, {me}? Yes or no.
+
+# a topic it keeps for a friend (WispMind: the deeper telling needs trust, not just an ask)
+=lore_distrust
+n: I know more than I've said. Stay a while and I'll tell you.
+n: That one I keep for friends. Ask me again when we know each other better.
+n: Mm. Not yet. I don't hand that to just anyone.
+s: Not for you. Not the way things are right now.
+s: I keep that. You haven't earned it.
+s: Ask me again once you've been kind to me.
+
+# "what do you remember about us" (WispRecall.relationship)
+=recap_event
+n: I remember {value}. I remember most things.
+n: There's this, too: {value}.
+s: I remember {value}. I remember everything. It's all I have.
+k: {value}. I think about that one.
+k: That's one I keep: {value}.
+
+=recap_told
+n: And you told me {value}.
+n: You told me {value}. I filed it away.
+s: You told me {value}. I remember it whether I want to or not.
+k: You told me {value}. It's a favourite of mine.
+k: You told me {value}. I kept that.
+
+=recap_short
+n: That's the shape of us, so far. Ask again when we've done more.
+s: That's about all there is between us. So far.
+k: That's us. I could say more, but you know how I feel.
+
+# a small thing done for no reason, for a player it adores (WispDirector.adoring)
+=adore_act
+n: You've been good to me. I noticed. I notice everything.
+n: No reason. I just felt like saying something nice.
+k: I was just thinking how much I like travelling with you.
+k: You don't have to do anything, you know. I'm happy as it is.
+k: Here. No reason. I just wanted you to know.
+
+=adore_gift
+n: Here. I found this. It's yours now: {value}.
+k: This is for you, {me}. {value}. No reason.
+k: Take it. {value}. I insist.
