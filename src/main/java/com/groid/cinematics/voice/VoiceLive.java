@@ -85,6 +85,11 @@ public final class VoiceLive {
                     speaking = false;
                     quiet = 0;
                     System.out.print("\r" + " ".repeat(70) + "\r");
+                    String gate = Whisper.notSpeech(pcm, pcm.length);
+                    if (gate != null) {
+                        System.out.printf("[%.1f s of audio] ignored: not speech (%s)%n%n", pcm.length / 16000.0, gate);
+                        continue;
+                    }
                     long t0 = System.nanoTime();
                     String raw = Whisper.transcribe(pcm, pcm.length, List.of("Carter", "Nick"));
                     double took = (System.nanoTime() - t0) / 1e9;
@@ -93,9 +98,8 @@ public final class VoiceLive {
                         continue;
                     }
                     String fixed = WispHearing.pick(List.of(raw));
-                    WispTalk.Parse p = WispTalk.parse(WispTalk.voiceFix(fixed));
                     System.out.printf("[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n", pcm.length / 16000.0, took, raw, fixed,
-                            p.intent() == WispTalk.Intent.UNKNOWN ? "no command understood" : p.intent() + (p.slot().isEmpty() ? "" : "/" + p.slot()), WispTalk.addressed(WispTalk.voiceFix(fixed)) ? "" : "  (not addressed: it would ignore this without 'wisp')");
+                            WispHearing.describe(fixed), WispTalk.addressed(WispTalk.voiceFix(fixed)) ? "" : "  (not addressed: it would ignore this without 'wisp')");
                 }
             }
         }

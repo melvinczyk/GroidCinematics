@@ -35,6 +35,8 @@ public final class Whisper {
 
     /** The words the Wisp knows about (names, places, bosses), set by the Wisp's side; the unusual ones are added to the prompt. */
     public static volatile Supplier<Collection<String>> vocabulary = Set::of;
+    /** Keystrokes, clicks and desk bumps are dropped before Whisper (see {@link #notSpeech}); the {@code wispVoiceNoiseGate} config. */
+    public static volatile boolean gate = true;
 
     private static ClassLoader loader;
     private static Class<?> paramsClass;
@@ -173,6 +175,47 @@ public final class Whisper {
     }
 
     /**
+     * Is this speech, or a keyboard, a click, a cough, a bump on the desk? Speech has stretches of voiced sound: steady energy for a tenth of a second or more, low in zero crossings
+     * (a vowel is a buzz, not hiss), and not spiky. A keystroke is a burst of a few milliseconds, crackling (many zero crossings) and all peak; a run of keystrokes is many bursts with
+     * silence between, never a stretch. Whisper turns noise into plausible words ("Holy crap, bro"), so noise must not reach it. Null if it is speech, else why not.
+     */
+    static String notSpeech(float[] pcm, int n) {
+        final int frame = 320;
+        int frames = n / frame;
+        if (frames < 10) return "too short";
+        double dc = 0;
+        for (int i = 0; i < n; i++) dc += pcm[i];
+        dc /= n;
+        boolean[] voiced = new boolean[frames];
+        int loud = 0;
+        for (int f = 0; f < frames; f++) {
+            double sum = 0, peak = 0;
+            int zc = 0;
+            double prev = pcm[f * frame] - dc;
+            for (int i = f * frame; i < (f + 1) * frame; i++) {
+                double x = pcm[i] - dc;
+                sum += x * x;
+                peak = Math.max(peak, Math.abs(x));
+                if ((x >= 0) != (prev >= 0)) zc++;
+                prev = x;
+            }
+            double rms = Math.sqrt(sum / frame), zcr = zc / (double) frame, crest = peak / Math.max(rms, 1e-9);
+            if (rms >= 0.004) loud++;
+            voiced[f] = rms >= 0.004 && zcr <= 0.30 && crest <= 5.5;                    // a buzz: energy, few crossings, not a spike
+        }
+        if (loud == 0) return "silence";
+        int best = 0, run = 0, gap = 0, total = 0;
+        for (int f = 0; f < frames; f++) {
+            if (voiced[f]) { run += 1 + gap; gap = 0; total++; best = Math.max(best, run); }
+            else if (run > 0 && ++gap > 2) { run = 0; gap = 0; }                         // a short dip between syllables does not end a stretch
+        }
+        if (best < 6) return "no voiced stretch (" + best + " frames: keyboard, click or breath)";
+        if (total < 8) return "too little voiced sound (" + total + " frames)";
+        if (total < loud * 0.25) return "mostly noise: only " + total + " of " + loud + " loud frames sound like a voice";
+        return null;
+    }
+
+    /**
      * Gets speech ready for Whisper: the hum (DC) taken out, the silence at either end trimmed off (with a margin, so a soft first or last sound is kept), the level brought to a
      * steady loudness, and a little silence before and after it so that it is at least 1.5 s long. Whisper does nothing at all with less than a second, so without the padding a
      * quick "wisp, come" is lost. Null if there is no speech in it: too short, too quiet, or only a click.
@@ -181,6 +224,7 @@ public final class Whisper {
         final int frame = 320;                                                         // 20 ms
         int frames = n / frame;
         if (frames < 15) return null;                                                  // under 0.3 s
+        if (gate && notSpeech(pcm, n) != null) return null;                            // keystrokes, clicks and desk bumps never reach Whisper
         double dc = 0;
         for (int i = 0; i < n; i++) dc += pcm[i];
         dc /= n;

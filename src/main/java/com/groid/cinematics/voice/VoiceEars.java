@@ -126,6 +126,7 @@ public class VoiceEars implements VoicechatPlugin {
         String[] why = {""};
         File cfg = FMLPaths.CONFIGDIR.get().toFile();
         File wdir = new File(cfg, "groidcinematics_whisper");
+        Whisper.gate = CineConfig.VOICE_GATE.get();
         whisper = Whisper.present(wdir) && Whisper.load(wdir, null, why);
         ready = whisper || Vosk.load(new File(cfg, "groidcinematics_vosk"), why);
         model = whisper ? "Whisper (" + Whisper.modelNameOf(wdir) + ")" : ready ? "Vosk (small, streaming: much less accurate than Whisper; /wisp voice setup whisper turbo)" : "none";
