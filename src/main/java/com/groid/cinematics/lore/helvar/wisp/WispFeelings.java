@@ -116,17 +116,17 @@ public final class WispFeelings {
         return r >= 50 ? Tier.ADORES : r >= 15 ? Tier.FRIENDLY : r > -15 ? Tier.NEUTRAL : r > -35 ? Tier.COOL : r > -60 ? Tier.HURT : Tier.FED_UP;
     }
 
-    /** It did something for them: a point, at most one every 20 s. */
+    /** It did something for them: a point, at most one a minute. */
     public static void served(ServerPlayer p, long now) {
         CompoundTag d = p.getPersistentData();
-        if (d.contains(SERVED) && now - d.getLong(SERVED) < 20 * 20) return;
+        if (d.contains(SERVED) && now - d.getLong(SERVED) < 20 * 60) return;
         d.putLong(SERVED, now);
         if (regard(p, now) < 60) add(p, 1, now);
         double g = grudge(p, now);
         if (g > 0) setGrudge(p, g - 0.5, now);
     }
 
-    /** A "please", "thanks" or "sorry" (not needed, but welcome): a little, at most 10 an hour. */
+    /** A "please", "thanks" or "sorry" (not needed, but welcome): a little, scaled by the wispWarmth config, at most 10 x that an hour. */
     public static void kindness(ServerPlayer p, double by, long now) {
         CompoundTag d = p.getPersistentData();
         double used = d.getDouble(KIND);
@@ -134,7 +134,8 @@ public final class WispFeelings {
             used = 0;
             d.putLong(KIND_AT, now);
         }
-        double give = Math.min(by, 10 - used);
+        double k = com.groid.cinematics.CineConfig.WISP_WARMTH.get();            // warmth builds slowly: half of what it was, and half the hourly cap
+        double give = Math.min(by * k, 10 * k - used);
         if (give <= 0) return;
         d.putDouble(KIND, used + give);
         add(p, give, now);

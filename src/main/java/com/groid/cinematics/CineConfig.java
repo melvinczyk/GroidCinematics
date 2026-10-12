@@ -17,7 +17,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED, SCROLL_BLACKLIST;
     public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN, RIDER_DRAIN,
-            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH;
+            SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH, WISP_WARMTH;
     public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
     public static final ForgeConfigSpec.IntValue CLONE_FIRST_MINUTES, CLONE_HUNT_MINUTES;
     public static final ForgeConfigSpec.BooleanValue FETCHING_ENABLED, RIDER_HOUNDS;
@@ -119,6 +119,8 @@ public final class CineConfig {
                 .defineInRange("armySizeMultiplier", 1.0, 0.1, 10.0);
         ARMY_HARDNESS = b.comment("Scales how much tougher each tier makes his soldiers (health, damage, armour, speed). 1 = default, 0 = the old unhardened army, 2 = twice the bonus.")
                 .defineInRange("armyHardness", 1.0, 0.0, 5.0);
+        WISP_WARMTH = b.comment("How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).")
+                .defineInRange("wispWarmth", 0.5, 0.0, 2.0);
         CLONE_ENABLED = b.comment("A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.")
                 .define("soulClones", true);
         CLONE_STRENGTH = b.comment("A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).").defineInRange("soulCloneStrength", 1.0, 0.1, 10.0);
