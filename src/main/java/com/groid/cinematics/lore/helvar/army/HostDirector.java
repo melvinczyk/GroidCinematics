@@ -188,7 +188,7 @@ public final class HostDirector {
             case 3 -> 200;
             default -> 200 + new java.util.Random().nextInt(51);
         };
-        base = (int) Math.round(base * CineConfig.ARMY_SIZE.get());
+        base = (int) Math.round(base * CineConfig.ARMY_SIZE.get() * CineConfig.ARMY_TONE.get());
         return base + extra * (base / 10);
     }
 
@@ -204,19 +204,25 @@ public final class HostDirector {
         add(r, "drummer", new int[]{2, 3, 5, 8}[t - 1]);
         add(r, "binder", new int[]{1, 2, 3, 4}[t - 1]);
         add(r, "clerk", new int[]{0, 1, 2, 3}[t - 1]);
-        add(r, "cav", new int[]{0, 4, 8, 16}[t - 1]);
-        add(r, "charred", new int[]{2, 4, 6, 10}[t - 1]);
-        add(r, "mutant", new int[]{0, 2, 4, 6}[t - 1]);
-        add(r, "revenant", new int[]{0, 2, 4, 8}[t - 1]);
-        add(r, "mknight", new int[]{0, 0, 2, 4}[t - 1]);
-        add(r, "ossuary", new int[]{0, 0, 0, 4}[t - 1]);
-        add(r, "bearer", new int[]{0, 0, 2, 6}[t - 1]);
+        add(r, "cav", heavy(new int[]{0, 4, 8, 16}[t - 1]));
+        add(r, "charred", heavy(new int[]{2, 4, 6, 10}[t - 1]));
+        add(r, "mutant", heavy(new int[]{0, 2, 4, 6}[t - 1]));
+        add(r, "revenant", heavy(new int[]{0, 2, 4, 8}[t - 1]));
+        add(r, "mknight", heavy(new int[]{0, 0, 2, 4}[t - 1]));
+        add(r, "ossuary", heavy(new int[]{0, 0, 0, 4}[t - 1]));
+        add(r, "bearer", heavy(new int[]{0, 0, 2, 6}[t - 1]));
         int fill = Math.max(0, size(t, extra) - r.size());
         int zombies = fill / 4, archers = fill / 4, legion = fill - zombies - archers;
         add(r, "legionary", legion);
         add(r, "zombie", zombies);
         add(r, "archer", archers);
         return r;
+    }
+
+    /** A tier's count of a heavy kind, scaled by {@code armyHeavyScale} (at least one while the tier has any and the scale is not 0). */
+    private static int heavy(int n) {
+        double k = CineConfig.ARMY_HEAVY.get();
+        return n <= 0 || k <= 0 ? 0 : Math.max(1, (int) Math.round(n * k));
     }
 
     private static void add(List<String> r, String kind, int n) {
