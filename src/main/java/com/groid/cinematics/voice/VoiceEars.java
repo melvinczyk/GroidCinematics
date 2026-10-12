@@ -127,6 +127,7 @@ public class VoiceEars implements VoicechatPlugin {
         File cfg = FMLPaths.CONFIGDIR.get().toFile();
         File wdir = new File(cfg, "groidcinematics_whisper");
         Whisper.gate = CineConfig.VOICE_GATE.get();
+        VoiceSetup.upgradeWhisperJar(wdir);                                            // Linux: the first jar set up there needed libgomp.so.1
         boolean present = Whisper.present(wdir);
         whisper = present && Whisper.load(wdir, null, why);
         whisperWhy = present && !whisper ? why[0] : "";
