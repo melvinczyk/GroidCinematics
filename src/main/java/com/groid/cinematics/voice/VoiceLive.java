@@ -51,7 +51,11 @@ public final class VoiceLive {
         float[] utt = new float[16000 * 15];
         int n = 0, quiet = 0;
         boolean speaking = false;
-        double floor = 0.01;
+        double floor = 0.01, peak = 0;
+        long started = System.currentTimeMillis();
+        boolean warned = false;
+        int frame = 0;
+        System.out.println("Microphone: " + (line.getLineInfo()) + "\n");
         while (true) {
             int r = line.read(buf, 0, buf.length);
             if (r <= 0) continue;
@@ -62,9 +66,15 @@ public final class VoiceLive {
                 s += f[i] * f[i];
             }
             double rms = Math.sqrt(s / Math.max(1, f.length));
+            peak = Math.max(peak, rms);
+            if (!warned && System.currentTimeMillis() - started > 6000) {
+                warned = true;
+                if (peak < 0.002) System.out.println("\nThe microphone is giving only silence (loudest sound so far: " + String.format("%.5f", peak) + "). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\n");
+                else System.out.println("\nMicrophone is live (loudest so far: " + String.format("%.4f", peak) + "). Speak a sentence and pause.\n");
+            }
             if (!speaking) floor = floor * 0.95 + rms * 0.05;                          // learns the room's noise
             boolean loud = rms > Math.max(0.012, floor * 3);
-            System.out.print("\r  level " + "#".repeat((int) Math.min(40, rms * 400)) + " ".repeat(40 - (int) Math.min(40, rms * 400)) + (speaking ? " speaking " : "          "));
+            if (++frame % 4 == 0) System.out.print("\r  level " + "#".repeat((int) Math.min(40, rms * 400)) + " ".repeat(40 - (int) Math.min(40, rms * 400)) + (speaking ? " speaking " : "          "));
             if (loud) { speaking = true; quiet = 0; }
             else if (speaking) quiet++;
             if (speaking) {
