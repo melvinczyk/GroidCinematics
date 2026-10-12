@@ -30,7 +30,8 @@ final class WispLoreGate {
             new Gate(new String[]{"netherite monstrosity", "monstrosity"}, "nether", "monstrosity"),
             new Gate(new String[]{"hadean enforcer", "enforcer"}, "nether", "enforcer"),
             new Gate(new String[]{"ur ghast", "urghast", "ur-ghast"}, "nether", "urghast"),
-            new Gate(new String[]{"sanctum", "sanctums", "treacherous candle", "treacherous candles"}, "nether", ""));
+            new Gate(new String[]{"sanctum", "sanctums", "treacherous candle", "treacherous candles"}, "nether", ""),
+            new Gate(new String[]{"papon", "papons"}, "papons", ""));
 
     static boolean been(ServerPlayer p, String place) {
         var adv = p.getServer().getAdvancements().getAdvancement(place.equals("end") ? END : NETHER);
@@ -57,8 +58,29 @@ final class WispLoreGate {
     static String whisper(ServerPlayer p, RandomSource r) {
         List<String> known = new ArrayList<>();
         for (String b : BOSSES) if (WispProgress.felled(p, b)) known.add("lorewhisper_" + b);
-        if (been(p, "nether")) known.add("lorewhisper_nether");
-        if (been(p, "end")) known.add("lorewhisper_end");
+        if (been(p, "nether")) {
+            known.add("lorewhisper_nether");
+            known.add("lorewhisper_sanctum");
+            known.add("lorewhisper_candles");
+        }
+        if (been(p, "end")) {
+            known.add("lorewhisper_end");
+            known.add("lorewhisper_wardens");
+        }
+        // Subtle cycle/azazel themes after significant progression
+        if (WispProgress.felled(p, "helvar")) {
+            known.add("lorewhisper_cycle");
+            known.add("lorewhisper_azazel_strings");
+            known.add("lorewhisper_chosen");
+        }
+        // Jungle/Papons context after some exploration in nether/end or after bosses
+        if (been(p, "nether") || been(p, "end") || WispProgress.felled(p, "dragon") || WispProgress.felled(p, "ignis")) {
+            known.add("lorewhisper_papons");
+        }
+        // Grown/twilight feeling after End or significant progress
+        if (been(p, "end") || WispProgress.felled(p, "dragon")) {
+            known.add("lorewhisper_grown");
+        }
         if (known.isEmpty()) return null;
         return WispLines.say(p, known.get(r.nextInt(known.size())));
     }
