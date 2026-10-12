@@ -328,17 +328,23 @@ public final class WispMind {
             Intent i0 = parse.intent();
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
-            if (parse.intent() == Intent.THANKS) {                                       // manners matter, a little at a time (WispHeart)
+            if (parse.intent() == Intent.THANKS) {                                       // manners count, but only for something it actually did
                 boolean auto = now - m.autoAt < 20 * 90, owed = m.owedAt > 0 || now - m.servedAt < 20 * 240;
-                WispFeelings.kindness(p, auto ? 2.5 : owed ? 1 : 0.5, now);
+                String line;
+                if (auto || owed) {                                                       // it helped unasked, or did the job they asked for
+                    WispFeelings.kindness(p, auto ? 2.5 : 1, now);
+                    line = auto ? WispHeart.thankedAuto(p) : WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry"));
+                    if (auto) m.autoAt = -100000;
+                } else {                                                                   // thanked for nothing: it cannot think what for
+                    line = WispHeart.thankedNothing(p);
+                }
                 m.owedAt = 0;
-                String line = auto ? WispHeart.thankedAuto(p) : owed ? WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry")) : null;
-                if (auto) m.autoAt = -100000;
-                Wisp wt = line == null ? null : Wisps.existing(level, p);
+                m.servedAt = -100000;                                                     // one thanks per job: saying it again earns nothing
                 WispTrace.note(String.format(java.util.Locale.ROOT, "thanked (%s): %s", auto ? "unasked help" : owed ? "a job" : "nothing", line));
+                Wisp wt = line == null ? null : Wisps.existing(level, p);
                 if (wt != null && !wt.leaving()) {
                     wt.reply(L(line));
-                    wt.emote(Wisp.WIGGLE);
+                    if (auto || owed) wt.emote(Wisp.WIGGLE);
                     m.at = now;
                     m.lastAt = now;
                     return;
@@ -863,10 +869,15 @@ public final class WispMind {
                 return around(level, p, temper);
             case PLAYERS:
                 return WispPlayers.report(level, p, WispPlayers.named(p, WispTalk.tokens(text)), temper);
-            case HELLO:
+            case HELLO: {
                 if (WispTalk.tokens(text).isEmpty()) return L(m.fresh ? "Here! What's up?" : "Yes?");
                 String hi = WispSituation.hello(level, p);
-                return L(hi != null ? hi : any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
+                if (hi == null) {
+                    var ht = WispFeelings.tier(p, now);                          // a warm hello when it is fond, a cold one when it is not
+                    hi = ht == WispFeelings.Tier.NEUTRAL ? any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N) : WispFeelings.hello(ht, r);
+                }
+                return L(hi);
+            }
             case ALERT:
                 return WispGifts.aid(level, p, w);
             case STATS:
@@ -885,7 +896,7 @@ public final class WispMind {
                 m.demand = "";
                 if (lately && (before < 0 || hurt >= 1)) return L(WispFeelings.sorryAgain(r));
                 if (before < 0 || hurt >= 1) {
-                    boolean deep = WispFeelings.regard(p, now) < -15 || WispFeelings.grievance(p, now) >= 2;
+                    boolean deep = WispFeelings.regard(p, now) < -25 || WispFeelings.grievance(p, now) >= 2;
                     return L(demanded ? WispFeelings.sorryAsked(deep, r) : WispFeelings.forgive(deep, r));
                 }
                 return L(m.fresh ? "It's fine. I'm back." : any(r, SORRY));

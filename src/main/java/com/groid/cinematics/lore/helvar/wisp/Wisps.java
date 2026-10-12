@@ -783,7 +783,7 @@ public final class Wisps {
             d.putLong(NEXT, now + 20L * 60 * 4);                                   // the first, a few minutes into their play
             return;
         }
-        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -35) return;
+        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -50) return;      // hurt or worse: no friendly visits
         double every = mins * 60.0 * 20.0 * (mood == Mood.FOND ? 0.5 : 1.0);
         d.putLong(NEXT, now + (long) (every * (0.8 + level.random.nextDouble() * 0.7)));
         Wisp w = create(level, p, false);
@@ -1180,7 +1180,9 @@ public final class Wisps {
         root.then(Commands.literal("chatty").requires(src -> src.hasPermission(2)).executes(c -> mood(c.getSource().getPlayerOrException(), Mood.FOND, c.getSource(), "Your Wisp will stay longer, chat, and visit more.")));
         root.then(Commands.literal("status").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            c.getSource().sendSuccess(() -> Component.literal("Your Wisp is " + mood(p).name().toLowerCase() + " (bond " + p.getPersistentData().getInt(BOND) + "). Say 'wisp, ...' in chat."), false);
+            long now = p.level().getGameTime();
+            c.getSource().sendSuccess(() -> Component.literal("Your Wisp is " + mood(p).name().toLowerCase() + " (bond " + p.getPersistentData().getInt(BOND) + ", " + WispFeelings.tier(p, now).name().toLowerCase()
+                    + " " + Math.round(WispFeelings.regard(p, now)) + "). Say 'wisp, ...' in chat."), false);
             return 1;
         }));
         root.then(Commands.literal("ask").requires(src -> src.hasPermission(2)).then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {

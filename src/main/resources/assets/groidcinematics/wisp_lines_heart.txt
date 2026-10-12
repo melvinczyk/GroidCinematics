@@ -140,6 +140,34 @@ k: You're my person. That's what I do.
 s: ...Oh. You said thanks. I still helped, didn't I.
 s: Even when you're like this, I'll patch you up. Thanks noted.
 
+# ---------------------------------------------------------------- thanked when it has done nothing (no job owed, no unasked help)
+
+=thanks_nothing
+n: For what?
+n: Thanks. For what, exactly?
+n: Oh. Thanks. What did I do?
+n: I didn't do anything, though. Are you sure that one was for me?
+n: Thanks. But I've just been floating. That's not really an achievement.
+n: For what? I've been here the whole time doing nothing. It's a talent.
+n: Aw. You don't have to thank me for nothing. But... thanks?
+n: I'm not sure I earned that. I'll take it anyway. I'm not proud.
+n: Did I do something? I don't think I did something. Thanks.
+n: I'll accept it. I'm just confused about the reason.
+s: For what. I haven't done anything for you.
+s: Don't. I've done nothing to deserve that. I'd know.
+s: Thanks. For nothing. Fitting.
+s: Save it. Thank me when I actually do something. If I do.
+s: Huh. Thanks for nothing. Literally.
+s: I haven't helped you today. But sure. Thanks.
+s: Words. Keep them until I earn one.
+s: For what? Explain it to me.
+k: Thanks, {me}. Even if I don't know what for. I'll take it.
+k: You're thanking me for nothing again. I love that about you. Bing.
+k: For what? ...For existing? I'll take that. Thank you.
+k: Oh, you. I haven't done anything. But thank you, {me}.
+k: I'll pretend I earned that. It feels nicer. Thank you.
+k: Thanks, {me}. Now ask me something so I can earn the next one.
+
 # ---------------------------------------------------------------- no thanks, after a few asks (how many depends on how it feels)
 
 =nothanks_vpos
