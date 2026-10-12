@@ -53,7 +53,7 @@ import java.util.UUID;
  * (a host musters or marches in, a camp, a Soul Rider (and near), an envoy, their own clone, a hunt of hounds, their heat climbing) and says so in a
  * speech bubble. It also <b>helps</b>: it <i>marks</i> the Standard-Bearer, Binder, Clerk, Drummer and Withered Beast when one is near
  * ({@link #scout}), spares a <i>spark</i> of Regeneration when the player is nearly dead in a fight, leads them back to their <i>grave</i>, senses
- * what is around them ({@link #hazards}: creepers behind, drowning, worn gear, hunger, unlooted chests and spawners) and answers questions
+ * what is around them (creepers behind, drowning, worn gear, hunger, unlooted chests and spawners) and answers questions
  * ({@link WispMind}). It is rationed: each kind has its own cooldown, the small remarks share a global gap, and it speaks idly only now and then.
  *
  * <p><b>It keeps to its player's wishes</b> ({@link Mood}). A player who has said nothing gets it for a short while when something is up and a friendly
@@ -100,7 +100,7 @@ public final class Wisps {
     }
 
     private static final String MET = "GroidWispMet", CD = "GroidWispCd_", OFF = "GroidWispOff", MOOD = "GroidWispMood", BOND = "GroidWispBond", NEXT = "GroidWispNext",
-            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid", AWAY = "GroidWispAway", REMARK = "GroidWispRemark";
+            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap", AWAY = "GroidWispAway", REMARK = "GroidWispRemark";
     private static final int GAP_TICKS = 20 * 25, FOND_AFTER = 3;
     private static final Map<UUID, UUID> LIVE = new HashMap<>();           // player -> their wisp
     /** Where, when (overworld game time) and to what a player last died; kept on the player so it survives restarts. */

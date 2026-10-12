@@ -37,7 +37,7 @@ import java.util.UUID;
 public final class WispCare {
     private WispCare() {}
 
-    private static final String PENDING = "GroidWispAutopsy", DEATHS = "GroidWispDeathKinds", TIMES = "GroidWispDeathTimes", REC = "GroidWispRecords", LIFE = "GroidWispLifeStart", TIP_AT = "GroidWispArmorAt";
+    private static final String PENDING = "GroidWispAutopsy", DEATHS = "GroidWispDeathKinds", TIMES = "GroidWispDeathTimes", REC = "GroidWispRecords", LIFE = "GroidWispLifeStart";
     private static final Map<UUID, Float> HP = new HashMap<>();                        // health before the last hit
     private static final Map<UUID, List<ItemStack>> DROPPED = new HashMap<>();
     private static final Map<Integer, Integer> WARNED = new HashMap<>();                  // per player and slot: the level (25 or 10) already warned about

@@ -54,9 +54,6 @@ public final class WispMoods {
     /** Things it will always hear, whatever it feels: being told to stop or go, an apology, a cry for help (answered or not is another matter), its status. */
     private static final Set<Intent> ALWAYS = EnumSet.of(Intent.STOP, Intent.PAUSE, Intent.RESUME, Intent.GOODBYE, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.SORRY, Intent.INSULT,
             Intent.STATUS, Intent.FEEL, Intent.FORGET, Intent.THANKS, Intent.HELP, Intent.SETTINGS, Intent.UNDO, Intent.PRESENT, Intent.JUNK);
-    /** Favours: errands, gifts, flights, tricks. A cool Wisp may refuse these; a hurt one usually does. */
-    private static final Set<Intent> FAVOURS = EnumSet.of(Intent.FETCH, Intent.GIFT, Intent.STASH, Intent.SORT, Intent.GIVE_TO, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME, Intent.COLOR,
-            Intent.TRICK, Intent.PHOTO, Intent.IMPRESSION, Intent.WAYPOINT_GO, Intent.LOCATE, Intent.JOKE, Intent.TIMER, Intent.PING, Intent.COME);
 
     static boolean silent(ServerPlayer p) {
         return p.getPersistentData().getBoolean(SILENT);

@@ -21,7 +21,7 @@ final class WispNews {
     /** The scripts to play, and whether the second wisp should speak first. */
     record Out(String[] script, boolean swap) {}
 
-    private static final String NEWS = "GroidWispNews", HEARD = "GroidWispHeard", MET = "GroidWispMet", ME = "@@ME@@", YOU = "@@YOU@@";
+    private static final String NEWS = "GroidWispNews", HEARD = "GroidWispHeard", MET = "GroidWispNewsMet", ME = "@@ME@@", YOU = "@@YOU@@";
     private static final String[] TYPES = {"boss", "death", "upgrade", "relic", "place", "find", "record"};
 
     /** Something that happened to {@code p}: kept for a while to tell other wisps about. */

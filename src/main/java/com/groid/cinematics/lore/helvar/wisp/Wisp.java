@@ -214,10 +214,6 @@ public final class Wisp extends PathfinderMob {
         entityData.set(SPOT_H, (float) spot[2]);
     }
 
-    public double[] spotPrefs() {
-        return new double[]{entityData.get(SPOT_S), entityData.get(SPOT_A), entityData.get(SPOT_H)};
-    }
-
     /** More time with its player (a warning, a click). A brief visit never gets more than a few seconds. */
     public void stay(int ticks) {
         if (brief) ticks = Math.min(ticks, 20 * 6);
@@ -286,7 +282,6 @@ public final class Wisp extends PathfinderMob {
         gap = 0;
     }
 
-    /** Stops whatever it is doing: the errand, the gathering, being inside its player. What it carried is handed over. True if it was doing something. */
     /** How many items it is carrying for its player right now. */
     public int carrying() {
         int n = 0;
@@ -294,6 +289,7 @@ public final class Wisp extends PathfinderMob {
         return n;
     }
 
+    /** Stops whatever it is doing: the errand, the gathering, being inside its player. What it carried is handed over. True if it was doing something. */
     public boolean halt() {
         boolean was = task != Task.NONE || gathering() || inside();
         preset = null;
@@ -1146,7 +1142,7 @@ public final class Wisp extends PathfinderMob {
     private String dFrom = "", dWhat = "", dMsg;
     private ItemStack dIcon = ItemStack.EMPTY;
     private int dStage, dWait;
-    private boolean dHop, dReplied, dByeSaid, dThanked, dFull;
+    private boolean dHop, dReplied, dThanked, dFull;
 
     /** Carries {@code items} (already taken from its player) to {@code to} and hands them over, saying who they are from ({@link WispGive}). */
     public void deliver(Player to, java.util.List<ItemStack> items, String fromName, String what) {
@@ -1163,7 +1159,7 @@ public final class Wisp extends PathfinderMob {
         dWhat = what;
         dStage = 0;
         dWait = 0;
-        dHop = dReplied = dByeSaid = dThanked = dFull = false;
+        dHop = dReplied = dThanked = dFull = false;
         dMsg = null;
         task = Task.DELIVER;
         taskTicks = 0;
@@ -1174,7 +1170,6 @@ public final class Wisp extends PathfinderMob {
     public void relay(Player to, String fromName, String msg) {
         deliver(to, java.util.List.of(), fromName, msg);
         dMsg = msg;
-        dByeSaid = true;
     }
 
     /** In front of {@code x}, well below their eyes and a few blocks out, so its bubble and the gift over its head stay on screen. */

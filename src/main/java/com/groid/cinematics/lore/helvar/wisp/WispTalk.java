@@ -53,7 +53,7 @@ public final class WispTalk {
     private static final Map<String, String> SLANG = new java.util.HashMap<>();
     /** Words that turn what follows round ("don't leave", "not now"); "no" and "nah" are not here: "no, go away" is a refusal followed by an order. */
     private static final java.util.Set<String> NEGATORS = new java.util.HashSet<>(java.util.Arrays.asList(
-            "dont", "didnt", "doesnt", "wont", "wouldnt", "shouldnt", "couldnt", "cant", "not", "never", "aint", "isnt", "arent", "wasnt", "dnt", "dont"));
+            "dont", "didnt", "doesnt", "wont", "wouldnt", "shouldnt", "couldnt", "cant", "not", "never", "aint", "isnt", "arent", "wasnt", "dnt"));
     /** What a negated request means instead: "don't shut up" is a wish for company. */
     private static final Map<Intent, Intent> NEG_FLIP = new EnumMap<>(Intent.class);
 
@@ -62,12 +62,12 @@ public final class WispTalk {
                 {"hw", "how"}, {"abt", "about"}, {"bc", "because"}, {"cuz", "because"}, {"coz", "because"}, {"dis", "this"}, {"dat", "that"}, {"da", "the"}, {"tha", "the"}, {"wid", "with"}, {"wit", "with"}, {"dem", "them"}, {"em", "them"},
                 {"plz", "please"}, {"pls", "please"}, {"plss", "please"}, {"rn", "now"}, {"atm", "now"}, {"tho", "though"}, {"thru", "through"}, {"gimme", "give me"}, {"lemme", "let me"}, {"gonna", "going"}, {"wanna", "want"}, {"gotta", "got"},
                 {"dunno", "dont know"}, {"idc", "dont care"}, {"smth", "something"}, {"sth", "something"}, {"sumn", "something"}, {"sumthin", "something"}, {"somethin", "something"}, {"nothin", "nothing"}, {"nvm", "nevermind"}, {"nevamind", "nevermind"},
-                {"wtf", "what"}, {"wth", "what"}, {"hlp", "help"}, {"hep", "help"}, {"hlep", "help"}, {"halp", "help"}, {"heal", "heal"}, {"hurtin", "hurting"}, {"dyin", "dying"}, {"lookin", "looking"}, {"comin", "coming"}, {"goin", "going"}, {"gettin", "getting"}, {"pickin", "picking"},
-                {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"ya", "ya"}, {"yh", "yeah"}, {"ye", "yeah"},
-                {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
-                {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
-                {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"}, {"quit", "stop"},
-                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"},
+                {"wtf", "what"}, {"wth", "what"}, {"hlp", "help"}, {"hep", "help"}, {"hlep", "help"}, {"halp", "help"}, {"hurtin", "hurting"}, {"dyin", "dying"}, {"lookin", "looking"}, {"comin", "coming"}, {"goin", "going"}, {"gettin", "getting"}, {"pickin", "picking"},
+                {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"yh", "yeah"}, {"ye", "yeah"},
+                {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
+                {"imma", "i will"}, {"ima", "i will"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
+                {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"stahp", "stop"}, {"stap", "stop"}, {"quit", "stop"},
+                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"omw", "on my way"},
                 {"wyd", "what are you doing"}, {"whatcha", "what are you"}, {"watcha", "what are you"}, {"whatchu", "what are you"}, {"whatsup", "whats up"}, {"whatup", "whats up"}, {"hbu", "how about you"}, {"wbu", "how about you"}, {"hru", "how are you"}, {"howru", "how are you"}, {"wru", "where are you"}};
         for (String[] p : pairs) SLANG.put(p[0], p[1]);
         NEG_FLIP.put(Intent.GO_AWAY, Intent.STAY);

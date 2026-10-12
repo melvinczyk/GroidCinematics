@@ -387,7 +387,7 @@ public final class WispFeelings {
 
     public static String back(ServerPlayer p, long now, boolean fond, RandomSource r) {
         String[] pool = switch (tier(p, now)) {
-            case ADORES, FRIENDLY -> fond ? BACK_WARM : BACK_WARM;
+            case ADORES, FRIENDLY -> fond ? BACK_WARM : BACK_PLAIN;
             case NEUTRAL -> BACK_PLAIN;
             case COOL -> BACK_COOL;
             case HURT -> BACK_HURT;

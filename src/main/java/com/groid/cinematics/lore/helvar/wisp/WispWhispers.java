@@ -173,7 +173,10 @@ final class WispWhispers {
             if (heard(p, d.id)) got.add(d.title);
             else if (!open(p, d)) waiting++;
         }
-        if (got.isEmpty()) return WispLines.say(p, "journal_none") != null ? WispLines.say(p, "journal_none") : "Nothing yet. I only say what the place makes me remember, and we haven't been anywhere that did.";
+        if (got.isEmpty()) {
+            String line = WispLines.say(p, "journal_none");
+            return line != null ? line : "Nothing yet. I only say what the place makes me remember, and we haven't been anywhere that did.";
+        }
         String more = waiting > 0 ? " There are " + (waiting == 1 ? "a thing" : "things") + " I can't say yet. Not until you've seen more." : "";
         return "I've told you about: " + String.join(", ", got) + "." + more;
     }
