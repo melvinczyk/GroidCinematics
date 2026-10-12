@@ -192,7 +192,7 @@ public final class WispTalk {
         cue(Intent.THANKS, 2, "thanks", "thank you", "thx", "cheers", "good job", "well done", "nice one", "appreciate it", "love you", "ty", "tysm", "thanks a lot", "thank you so much", "much appreciated", "youre the best", "best wisp", "good wisp", "goat", "youre a legend", "legend", "gg", "wp", "pog", "poggers", "based", "clutch",
                 "lifesaver", "saved me", "youre great", "youre amazing", "youre cute", "i love you", "ily", "good boy", "good girl", "proud of you");
         cue(Intent.SORRY, 2.2, "sorry", "im sorry", "my bad", "apologies", "i apologise", "forgive me", "didnt mean it");
-        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic", "i hate you", "hate your guts", "i hate this wisp", "go to hell", "screw you", "fuck you", "fuck this wisp", "eat shit", "you piss me off", "you are annoying", "youre the worst", "worst wisp", "worst helper", "useless wisp", "stupid wisp", "dumb wisp", "shut the hell up", "shut the fuck up", "nobody likes you", "i wish you were gone", "you are a waste", "waste of space", "bastard", "moron", "dumbass", "jackass", "asshole", "bitch", "bozo", "scum", "disgusting", "stupid light", "stupid ghost", "stupid thing", "dumb light", "dumb ghost", "dumb thing");
+        cue(Intent.INSULT, 1.8, "stupid", "dumb", "useless", "idiot", "hate you", "worthless", "trash", "garbage", "bad wisp", "you suck", "shut your face", "ugly", "lame", "cringe", "mid", "clown", "noob", "ratio", "shut your mouth", "youre trash", "youre dumb", "youre useless", "youre annoying", "loser", "pathetic", "i hate you", "hate your guts", "i hate this wisp", "go to hell", "screw you", "you piss me off", "you are annoying", "youre the worst", "worst wisp", "worst helper", "useless wisp", "stupid wisp", "dumb wisp", "shut the hell up", "shut the fuck up", "nobody likes you", "i wish you were gone", "you are a waste", "waste of space", "bastard", "moron", "dumbass", "jackass", "asshole", "bitch", "scum", "disgusting", "stupid light", "stupid ghost", "stupid thing", "dumb light", "dumb ghost", "dumb thing");
         cue(Intent.STATUS, 2.2, "status", "are you on", "are you off", "are you quiet", "what mood", "how do you feel about me", "do you like me", "are you mad");
         // "my bro" / "my nigga" / "my dawg": warm address (every word of it is slang for a friend; the rest of the sentence says if it is angry: "fuck you nigga" is the INSULT/SILENCE cues and WispFeelings)
         cue(Intent.THANKS, 1.7, "my bro", "mybro", "ay my bro", "thats my bro", "thats my guy", "my guy", "my man", "my dude", "my g", "my boy", "my homie", "my day one", "ride or die", "my ride or die", "love you bro", "love you man", "love ya", "luv u",
@@ -361,6 +361,16 @@ public final class WispTalk {
      */
     private static java.util.Set<String> words;
 
+    private static java.util.Set<String> cueWords;
+
+    /** Every word the phrasebook's cues are made of: what the Wisp is listening for, so a mishearing can be repaired towards it. */
+    static synchronized java.util.Set<String> cueWords() {
+        if (cueWords != null) return cueWords;
+        java.util.Set<String> w = new java.util.HashSet<>();
+        for (Cue c : CUES) for (String x : c.words) if (x.length() >= 3 && x.matches("[a-z]+")) w.add(x);
+        return cueWords = w;
+    }
+
     static java.util.Set<String> realWords() {
         if (words != null) return words;
         java.util.Set<String> w = new java.util.HashSet<>();
@@ -460,7 +470,7 @@ public final class WispTalk {
         return false;
     }
 
-    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers");
+    private static final java.util.Set<String> HEARD_AS = java.util.Set.of("whisper", "wasp", "whisp", "wesp", "wisk", "wist", "wiz", "whips", "wips", "wisper", "whispers", "visp", "vwisp", "wispy", "whispy", "wisby", "wisbe", "wesper", "whisperer", "whispered", "wispe", "wissp", "wisps'", "wasps", "wisp's", "wesk", "wusp", "wusk", "whisk", "whiskey", "wisped", "weasp", "wheesp", "weeps", "weasel", "wip", "wis", "wisb", "wizp", "wisf", "wisq");
     private static final java.util.Set<String> CALLS = java.util.Set.of("hey", "hi", "yo", "ok", "okay", "hello", "ayo", "sup", "oi", "and", "so", "well", "hey,", "um", "uh");
 
     /**

@@ -10426,3 +10426,24 @@ C|STASH|3.0|put everything in the chests
 C|STASH|3.0|send my junk to storage
 C|STASH|3.0|put my items in the chest
 C|ACK|3.0|sounds good
+# Added: more everyday phrasings (broad pass)
+C|BOSSCOUNT|3.0|list the bosses i beat
+C|HELLO|3.0|whats up
+C|MOBCHECK|3.0|any mobs nearby
+C|MOBCHECK|3.0|how many mobs are near
+C|MOBCHECK|3.0|what creatures are close
+C|MOBCHECK|3.0|what is around me
+C|MOBCHECK|3.0|what mobs are close
+C|MOBCHECK|3.0|whats lurking nearby
+C|PLAYERS|3.0|how many players are on
+C|PLAYERS|3.0|show me the players
+C|PROGRESS|3.0|what boss do i need to kill next
+C|PROGRESS|3.0|what boss is after this
+C|PROGRESS|3.0|which boss should i fight
+C|STASH|3.0|declutter my inventory
+C|STASH|3.0|put my junk away
+C|STASH|3.0|put my loot in chests
+C|STASH|3.0|send my stuff to storage
+C|WHO|3.0|tell me about yourself
+C|WHO|3.0|what exactly are you
+C|WHO|3.0|what kind of thing are you

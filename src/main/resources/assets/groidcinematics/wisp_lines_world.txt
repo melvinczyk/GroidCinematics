@@ -68,42 +68,27 @@ k: No chest here, {me}. Lead the way and I'll follow.
 
 # Said to the giver as it floats before them with the gift over its head. {item} = what it carries, {to} = the recipient's name
 =give_start
-n: Okay! Taking {item} to {to}. Hold that thought.
-n: Okay, taking {item} to {to}. Watch me disappear. It's my best trick.
-n: {item} for {to}. Got it. Going, going...
-n: Okay, off to {to} with {item}. Don't go anywhere.
-n: Taking {item} to {to}. I'm basically a postal service with better lighting.
-n: {item} to {to}, coming right up. Blink and I'm gone.
-n: Okay, {item} is mine for a moment. Delivering to {to}. Bing.
-s: Fine. Taking {item} to {to}. You could have walked, you know.
-s: Okay, okay. {item} to {to}. Couriers get tips, for the record.
-s: Taking {item} to {to}. Because walking is apparently beneath you.
-s: {item} for {to}. Sure. Why not. I'm not busy. I'm a light.
-k: Okay, {me}! Taking {item} to {to}. Back before you miss me!
-k: Ooh, a present! Taking {item} to {to}. That's so kind of you, {me}.
-k: {item} for {to}? Lovely. Off I go, {me}. Don't miss me too much.
-k: Taking {item} to {to} right now, {me}! Watch this!
+n: Taking {item} to {to}.
+n: On my way to {to}.
+n: Off to {to} with {item}.
+s: Fine. Taking {item} to {to}.
+s: Delivering {item} to {to}.
+k: Taking {item} to {to}, {me}!
+k: Off to {to}, {me}!
 
 # Said to the recipient as it blinks in before them with the gift over its head. {from} = the giver, {item} = the gift, {to} = the recipient
 =give_arrive
-n: Pop! {from} sent you {item}. Special delivery, {to}.
-n: Hello, {to}! {from} wanted you to have {item}. I just carry things.
-n: Delivery for {to}! {item}, courtesy of {from}. No signature needed.
-n: Surprise! {from} is giving you {item}. I blinked all the way here.
-n: Knock knock. It's me, the glowing one. {from} sent you {item}.
-n: {to}! Hi! {item}, from {from}. Hot off my glow.
-n: Express light-mail! {from} gave you {item}. You're welcome in advance.
-n: Special delivery from {from}: {item}. I do hope it's not a trap. It isn't. Probably.
-s: Ugh. Fine. {from} sent you {item}. Take it before my arms give out. I have no arms.
-s: Here. {from} is giving you {item}. I flew all this way. Be grateful.
-s: Delivery. {item}, from {from}. Don't say I never do anything for you.
-s: {from} gave you {item}. I'm the messenger, so please don't glare.
-s: {item}. From {from}. Take it already, I haven't got all day.
-k: Oh! {to}! It's you! {from} sent you {item}! I'm so happy to bring it!
-k: Hi hi hi, {to}! {from} is giving you {item}, and I got to deliver it!
-k: Surprise for my favourite, {to}! {item}, from {from}. Isn't that sweet?
-k: {to}! {from} thought of you, and so did I. Here is {item}!
-k: For you, {to}: {item}, from {from}. I flew extra fast. You're worth it.
+n: Hi {to}! {from} sent you {item}.
+n: Hello {to}! From {from}: {item}.
+n: Delivery for {to}, from {from}.
+n: Hey {to}. {from} wanted you to have {item}.
+n: Hi! {item}, from {from}.
+s: {from} sent you {item}. Here.
+s: Delivery. From {from}.
+s: {item}, from {from}. Take it.
+k: Hi {to}! {item}, from {from}!
+k: {to}! A gift from {from}!
+k: Hello {to}! This is from {from}!
 
 # The receiver says thanks while it waits. {from} = the giver, {item} = the gift, {to} = the recipient
 =give_welcome

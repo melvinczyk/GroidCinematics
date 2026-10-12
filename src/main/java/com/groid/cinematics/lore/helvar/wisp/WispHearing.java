@@ -78,7 +78,7 @@ public final class WispHearing {
             for (int n = Math.min(3, w.length - i); n >= 1 && !done; n--) {
                 String run = String.join("", java.util.Arrays.copyOfRange(w, i, i + n));
                 String word = sounds.get(skeleton(run));
-                if (word != null && !run.equals(word) && run.length() >= 4 && edit(run, word) <= word.length() / 3 + (n > 1 ? 1 : 0)) {
+                if (word != null && !run.equals(word) && run.length() >= 4 && !(n == 1 && (WispTalk.cueWords().contains(run) || skeleton(run).charAt(0) != skeleton(word).charAt(0))) && !java.util.Arrays.asList(w).subList(i, i + n).contains(word) && edit(run, word) <= (n > 1 ? word.length() / 4 + 1 : word.length() / 3)) {
                     out.add(word);
                     i += n;
                     done = true;
@@ -100,6 +100,152 @@ public final class WispHearing {
         return s;
     }
 
+    /** What a speech model writes for words it is not sure of, to the word that was said: homophones and near-sounds that distance and spelling alone cannot reach. */
+    private static final java.util.Map<String, String[]> CONFUSED = new java.util.HashMap<>();
+
+    private static void confuse(String meant, String... heard) {
+        for (String h : heard) CONFUSED.merge(h, new String[]{meant}, (a, b) -> {
+            String[] o = java.util.Arrays.copyOf(a, a.length + 1);
+            o[a.length] = b[0];
+            return o;
+        });
+    }
+
+    static {
+        confuse("sort", "sword", "sport", "short", "sought", "sorted", "sore", "court", "salt", "sorting");
+        confuse("stash", "stache", "slash", "stasha", "stashed", "stat", "stanch", "stass");
+        confuse("heal", "hill", "heel", "hail", "hell", "healed", "feel", "peel", "he'll");
+        confuse("come", "calm", "comb", "cum", "cut", "coming");
+        confuse("bring", "brain", "being", "ring", "bin", "brink", "brig", "bringing");
+        confuse("fetch", "fish", "fed", "fat", "etch", "catch", "fitch");
+        confuse("grab", "crab", "grub", "grad", "drab", "grabs");
+        confuse("chest", "just", "chess", "chase", "chats", "cheese", "jest");
+        confuse("chests", "chess", "chase", "cheats", "chats");
+        confuse("inventory", "inventor", "inventories", "in ventory", "in vent ory", "and ventory");
+        confuse("iron", "ion", "i earn", "irony", "eye ron", "ayran");
+        confuse("loot", "lute", "lit", "lewd", "lot", "loop");
+        confuse("follow", "fellow", "hollow", "fallow", "swallow");
+        confuse("stop", "shop", "top", "stomp", "step", "stoop");
+        confuse("grave", "great", "grade", "brave", "crave", "grain", "graves");
+        confuse("home", "whom", "hone", "holm", "ohm");
+        confuse("bed", "bad", "bid", "bet", "bead", "bread");
+        confuse("diamonds", "diamond", "diamonds's", "dime ends", "dime and");
+        confuse("gold", "goal", "gould", "old");
+        confuse("wood", "would", "wouldn't", "good");
+        confuse("stone", "stove", "stoned", "stow", "stun");
+        confuse("pickaxe", "pick axe", "pick ax", "pickax", "picks", "pig axe");
+        confuse("sword", "sord", "soared", "sword's");
+        confuse("armor", "armour", "arm or", "armer");
+        confuse("food", "foot", "fool", "good");
+        confuse("torch", "torches", "touch", "torque", "church");
+        confuse("where", "wear", "ware", "we're");
+        confuse("weather", "whether", "wether", "feather");
+        confuse("boss", "bus", "bass", "moss", "bos");
+        confuse("bosses", "bosses's", "bossy", "buses");
+        confuse("beaten", "beating", "beeten", "beat in");
+        confuse("defeated", "the feeted", "defeat it", "the feat it");
+        confuse("nearby", "near by", "nearly", "nearer");
+        confuse("around", "a round", "ground", "abound");
+        confuse("pause", "paws", "pores", "pours", "pas");
+        confuse("resume", "resumé", "re zoom", "assume", "resume's");
+        confuse("undo", "and do", "undue", "on do", "undid");
+        confuse("cancel", "can sell", "can't sell", "council", "counsel");
+        confuse("nether", "neither", "nether's", "nethr", "fether");
+        confuse("end", "and", "in");
+        confuse("spawn", "spawn's", "pawn", "span", "spun");
+        confuse("waypoint", "way point", "weigh point", "wait point");
+        confuse("cooldown", "cool down", "cooled down", "cold down");
+        confuse("organize", "organise", "organized", "organ eyes");
+        confuse("tidy", "tidied", "tidy's", "tie dee", "toddy");
+        confuse("junk", "chunk", "dunk", "jock", "junk's");
+        confuse("stuff", "stuffs", "stuffed", "stove");
+        confuse("items", "item's", "idems", "eye tems");
+        confuse("drops", "drop", "draws", "drips", "drobs");
+        confuse("storage", "story", "storing", "storages", "store age");
+        confuse("barrel", "barrels", "barrow", "beryl", "carol");
+        confuse("shulker", "shoulder", "shalker", "shulk her", "shul ker");
+        confuse("tell", "tail", "tel", "tell's", "telling");
+        confuse("message", "massage", "messages", "mess age");
+        confuse("deliver", "delivery", "deliver's", "the liver");
+        confuse("carry", "carrie", "kerry", "carry's");
+                confuse("tomorrow", "to morrow", "to marrow", "tomorrow's");
+    }
+
+    private static final java.util.Set<String> FILLERS = java.util.Set.of("um", "uh", "uhh", "umm", "er", "erm", "ah", "hmm", "mm", "mhm");
+
+    /** Words the phrasebook is made of that this one could have been: the same sounds, or a letter or two off, nearest first. */
+    private static List<String> neighbours(String w) {
+        List<String> out = new java.util.ArrayList<>();
+        String[] c = CONFUSED.get(w);
+        if (c != null) out.addAll(java.util.Arrays.asList(c));
+        java.util.Set<String> vocab = WispTalk.cueWords();
+        String sq = WispTalk.squeeze(w);                                                   // "heyyyy", "pleaseee"
+        if (!sq.equals(w) && !out.contains(sq)) out.add(sq);
+        if (vocab.contains(w) || w.length() < 3) return out;
+        String sk = skeleton(w);
+        record Near(String word, int d) {}
+        List<Near> near = new java.util.ArrayList<>();
+        for (String v : vocab) {
+            if (v.length() < 3 || Math.abs(v.length() - w.length()) > 2) continue;
+            int d = edit(w, v), lim = v.length() >= 7 ? 2 : 1;
+            if (d <= lim || skeleton(v).equals(sk) && d <= 3) near.add(new Near(v, d));
+        }
+        near.sort(java.util.Comparator.comparingInt(Near::d).thenComparing(Near::word));
+        for (int i = 0; i < near.size() && i < 5; i++) if (!out.contains(near.get(i).word)) out.add(near.get(i).word);
+        return out;
+    }
+
+    /**
+     * Speech-to-text writes one sentence, wrong in a word or two ("sword my inventory", "stache my stuff", "bring me a diamond ore in"). If what it wrote is not understood or hardly,
+     * try the sentence again with the words it may have got wrong put back (by what sounds alike, and by the words the Wisp listens for), and keep whichever reading the Wisp
+     * understands best, if that is clearly better. Fillers ("um", "like") are dropped first.
+     */
+    public static String rescue(String text) {
+        String base = WispTalk.voiceFix(correct(text));
+        List<String> w = new java.util.ArrayList<>(java.util.Arrays.asList(base.split(" ")));
+        while (w.size() > 2 && FILLERS.contains(w.get(w.size() - 1))) w.remove(w.size() - 1);
+        while (w.size() > 2 && FILLERS.contains(w.get(0))) w.remove(0);
+        w.removeIf(x -> w.size() > 2 && FILLERS.contains(x));
+        base = String.join(" ", w);
+        double f0 = fit(base);
+        WispTalk.Parse p0 = WispTalk.parse(base);
+        if (f0 >= 0.7 || p0.intent() != WispTalk.Intent.UNKNOWN && p0.score() >= 1.8 || w.size() > 18 || w.size() < 1) return base;       // already understood: leave it alone
+        List<List<String>> alts = new java.util.ArrayList<>();
+        for (String x : w) alts.add(neighbours(x));
+        String best = base;
+        double top = f0;
+        record Try(int at, String word, double fit) {}
+        List<Try> singles = new java.util.ArrayList<>();
+        for (int i = 0; i < w.size(); i++)
+            for (String a : alts.get(i)) {
+                List<String> v = new java.util.ArrayList<>(w);
+                v.set(i, a);
+                String s = String.join(" ", v).replaceAll("\\s+", " ").trim();
+                double f = fit(s);
+                singles.add(new Try(i, a, f));
+                if (f > top) {
+                    top = f;
+                    best = s;
+                }
+            }
+        singles.sort((a, b) -> Double.compare(b.fit, a.fit));                              // two words wrong: the best few single repairs, combined
+        for (int i = 0; i < Math.min(6, singles.size()); i++)
+            for (int j = i + 1; j < Math.min(8, singles.size()); j++) {
+                Try a = singles.get(i), b = singles.get(j);
+                if (a.at == b.at) continue;
+                List<String> v = new java.util.ArrayList<>(w);
+                v.set(a.at, a.word);
+                v.set(b.at, b.word);
+                String s = String.join(" ", v).replaceAll("\\s+", " ").trim();
+                double f = fit(s);
+                if (f > top) {
+                    top = f;
+                    best = s;
+                }
+            }
+        return top >= f0 + 0.25 && top >= 0.55 ? WispTalk.voiceFix(best) : base;
+    }
+
     /** The best of the readings (most likely first), put right for its name. */
     public static String pick(List<String> readings) {
         String best = null;
@@ -111,6 +257,6 @@ public final class WispHearing {
                 best = readings.get(i);
             }
         }
-        return best == null ? "" : WispTalk.voiceFix(correct(best));
+        return best == null ? "" : rescue(best);
     }
 }

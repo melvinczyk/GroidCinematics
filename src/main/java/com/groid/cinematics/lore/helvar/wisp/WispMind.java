@@ -97,6 +97,7 @@ public final class WispMind {
     }
 
     /** Requests that are work done for them: after one, it rather expects a thanks. */
+    private static final Set<String> REFUSALS = Set.of("broad_grant_effect", "broad_cant_boost", "broad_cant_item_ops", "broad_lewd", "broad_violent_request");
     private static final Set<Intent> WORK = EnumSet.of(Intent.FETCH, Intent.STASH, Intent.SORT, Intent.PUTBACK, Intent.GIVE_TO, Intent.GIFT, Intent.FIND, Intent.CHESTLOOK, Intent.GRAVE, Intent.HOME,
             Intent.ALERT, Intent.TRICK, Intent.COLOR, Intent.PHOTO, Intent.PING, Intent.KNOW, Intent.MOBCHECK, Intent.THREATS, Intent.AROUND, Intent.TIME, Intent.WEATHER, Intent.WHEREAMI, Intent.STATS,
             Intent.STAT, Intent.PLAYERS, Intent.PROGRESS, Intent.ADVICE,
@@ -405,6 +406,10 @@ public final class WispMind {
         Intent sin = parse.intent();
         if ((sin == Intent.UNKNOWN || sin == Intent.CHAT || sin == Intent.STATS || sin == Intent.WHATISTHAT || sin == Intent.HOWRU || sin == Intent.WHO || sin == Intent.ACK || sin == Intent.HELP || sin == Intent.LORE || sin == Intent.STATUS
                 || sin == Intent.MORE || sin == Intent.TALLY || sin == Intent.HEAT || sin == Intent.MOBCHECK || sin == Intent.THREATS || sin == Intent.GIFT || sin == Intent.FETCH) && !toks.isEmpty() && WispStats.asks(toks)) parse = new Parse(Intent.STAT, "", 2.8, null);
+        if (!toks.isEmpty() && parse.intent() != Intent.STOP && parse.intent() != Intent.SORRY) {                    // "give me strength", "carry my chest", "grow bigger": things it cannot do, answered as such and not mistaken for a fetch
+            WispQA.Hit refuse = WispQA.best(text);
+            if (refuse.score() >= 0.75 && refuse.pool() != null && REFUSALS.contains(refuse.pool())) parse = new Parse(Intent.CHAT, "", 3.4, null);
+        }
         if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && parse.score() < 3.2
                 && WispGive.asks(p, toks)) parse = new Parse(Intent.GIVE_TO, "", 3.2, null);
         if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.KNOW, Intent.RECALL, Intent.FORGET).contains(parse.intent()) && WispGive.relayMsg(p, text) != null)
