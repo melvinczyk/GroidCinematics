@@ -949,7 +949,7 @@ public final class WispMind {
             case PROGRESS:
                 return WispProgress.next(p);
             case BOSSCOUNT:
-                return WispProgress.count(p);
+                return WispProgress.count(p, text);
             case DAYS:
                 return WispExtras.days(level, p);
             case ITEMINFO:
