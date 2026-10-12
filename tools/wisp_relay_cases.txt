@@ -1,0 +1,60 @@
+# Relay phrasings: expected message (- = not a relay) <TAB> sentence. Names carter and nate are the targets. Run with a test class calling WispRelay.extract.
+hi	wisp tell carter I said hi
+hi	wisp tell carter hi
+hi	tell carter hi
+hi	wisp can you tell carter hi
+hi	wisp could you tell carter hi please
+hi	wisp go tell carter hi
+hi	wisp can you go tell carter I said hi
+hi	pls tell carter hi
+hi	wisp tell carter that hi
+hi	wisp tell carter hi for me
+hi	wisp tell carter to say hi
+hi	wisp say hi to carter
+hi	wisp say hi to carter for me
+hi	wisp can you say hi to carter
+hi	wisp go say hi to carter
+hi	wisp relay hi to carter
+hi	wisp relay to carter hi
+hi	wisp message carter hi
+hi	wisp message carter saying hi
+hi	wisp msg carter hi
+hi	wisp send carter a message saying hi
+hi	wisp send carter a message: hi
+hi	wisp send a message to carter saying hi
+hi	wisp send a message to carter: hi
+hi	wisp pass a message to carter hi
+hi	wisp give carter a message saying hi
+hi	wisp drop carter a note saying hi
+hi	wisp leave carter a note that says hi
+hi	wisp deliver a message to carter saying hi
+hi	wisp let carter know hi
+hi	wisp let carter know that hi
+hi	wisp can you let carter know hi
+hi	wisp please let nate know hi
+hi	wisp notify carter hi
+hi	wisp inform carter that hi
+hi	wisp ping carter hi
+hi	wisp dm carter hi
+hi	wisp text carter hi
+hi	wisp shout to carter hi
+hi	wisp yell at carter hi
+hi	hey wisp tell carter hi
+hi!	wisp tell carter i said hi!
+dinner is ready	wisp tell carter dinner is ready
+dinner is ready	wisp tell carter that dinner is ready
+dinner is ready	wisp let carter know dinner is ready
+dinner is ready	wisp remind carter dinner is ready
+dinner is ready	wisp warn carter dinner is ready
+dinner is ready	wisp tell nate i said dinner is ready
+dinner is ready	wisp tell nate that i said dinner is ready
+dinner is ready	wisp tell nate dinner is ready please
+come to base	wisp tell carter to come to base
+come to base	wisp tell carter come to base
+i need you to come to base	wisp tell carter i need you to come to base
+-	wisp give carter my sword
+-	give carter 5 iron
+-	wisp tell me about carter
+-	wisp where is carter
+-	wisp what is carter doing
+-	wisp sort my inventory
