@@ -29,15 +29,50 @@ final class WispPlayers {
         return n.isEmpty() ? null : n.get(0).getGameProfile().getName();
     }
 
-    /** The player a sentence names (a word that is their name, or close to it), other than the speaker. */
+    private static String clean(String s) {
+        return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+    }
+
+    /** Every way to name a player: their profile name (with and without trailing digits) and the name they told the Wisp (each word of it). */
+    static List<String> aliases(ServerPlayer o) {
+        List<String> l = new ArrayList<>();
+        String n = clean(o.getGameProfile().getName());
+        if (n.length() >= 3) l.add(n);
+        String bare = n.replaceAll("\\d+$", "");
+        if (bare.length() >= 3 && !bare.equals(n)) l.add(bare);
+        String told = WispRecall.told(o);
+        if (told != null) for (String w : told.toLowerCase(Locale.ROOT).split("\\s+")) {
+            w = clean(w);
+            if (w.length() >= 2 && !l.contains(w)) l.add(w);
+        }
+        return l;
+    }
+
+    /** How well a word names this player: 3 exactly, 2 the start of a name, 1 a slip or two off, 0 not at all. Real words ("diamond") only ever match exactly. */
+    static int score(ServerPlayer o, String t) {
+        int best = 0;
+        for (String n : aliases(o)) {
+            if (t.equals(n)) return 3;
+            if (t.length() < 3 || WispTalk.realWords().contains(t)) continue;
+            if (n.startsWith(t)) best = Math.max(best, 2);
+            else if (t.length() >= 4 && n.length() >= 4 && Math.abs(n.length() - t.length()) <= 2 && WispTalk.distance(t, n) <= (n.length() >= 7 ? 2 : 1)) best = Math.max(best, 1);
+        }
+        return best;
+    }
+
+    /** The player a sentence names (their name, a start of it, a slip of it, or the name they told the Wisp), other than the speaker. Two equally likely: none. */
     static ServerPlayer named(ServerPlayer p, List<String> toks) {
+        ServerPlayer best = null;
+        int top = 0;
+        boolean tie = false;
         for (ServerPlayer o : p.getServer().getPlayerList().getPlayers()) {
             if (o == p) continue;
-            String n = o.getGameProfile().getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
-            if (n.length() < 3) continue;
-            for (String t : toks) if (t.length() >= 3 && (t.equals(n) || n.startsWith(t) && t.length() >= 4 || WispTalk.same(t, n))) return o;
+            int sc = 0;
+            for (String t : toks) sc = Math.max(sc, score(o, t));
+            if (sc > top) { top = sc; best = o; tie = false; }
+            else if (sc == top && sc > 0) tie = true;
         }
-        return null;
+        return tie && top < 3 ? null : best;
     }
 
     private static String dist(ServerPlayer p, ServerPlayer o) {

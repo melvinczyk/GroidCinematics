@@ -64,12 +64,11 @@ final class WispGive {
 
     /** The words that name the thing to give (what is left once verbs, filler, counts and the recipient's name are taken out). */
     private static List<String> itemWords(List<String> toks, ServerPlayer to) {
-        String toName = to.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
         List<String> q = new ArrayList<>();
         for (int i = 0; i < toks.size(); i++) {
             String t = toks.get(i);
             if (t.matches("\\d{1,4}") || WORDS.containsKey(t) || t.equals("all") || t.equals("everything") || t.equals("every") || t.equals("stack")) continue;
-            if (!verb(t, i <= 3) && !LEAD.contains(t) && !FILLER.contains(t) && !(toName.startsWith(t) && t.length() >= 3) && !WispTalk.same(t, toName) && t.length() >= 2) q.add(t);
+            if (!verb(t, i <= 3) && !LEAD.contains(t) && !FILLER.contains(t) && WispPlayers.score(to, t) == 0 && t.length() >= 2) q.add(t);
         }
         return q;
     }
@@ -99,10 +98,11 @@ final class WispGive {
         if (want.isEmpty()) return WispMind.L(WispLines.say(p, "give_noitem", "item", q.isEmpty() ? "anything in your hand" : String.join(" ", q)));
         if (to.level() != p.level() || to.distanceTo(p) > 1000) return WispMind.L(WispLines.say(p, "give_far", "to", to.getGameProfile().getName()));
         if (w.busy()) return WispMind.L("One job at a time. I'm still on the last one.");
-        // take it: that many of that item, from wherever they have it (one stack at most, unless "all")
+        // take it: that many of that item, from wherever they have it (one unless a number, "stack", "these" or "all")
         int have = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) if (ItemStack.isSameItemSameTags(inv.getItem(i), want)) have += inv.getItem(i).getCount();
-        int n = all ? have : count > 0 ? Math.min(count, have) : Math.min(have, want.getCount());
+        boolean plural = toks.contains("these") || toks.contains("those");
+        int n = all ? have : count > 0 ? Math.min(count, have) : plural ? Math.min(have, want.getCount()) : Math.min(1, have);      // "give X a diamond": one, not the stack
         ItemStack proto = want.copy();
         List<ItemStack> taken = new ArrayList<>();
         int left = n;

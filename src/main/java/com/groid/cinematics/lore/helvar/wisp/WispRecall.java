@@ -53,6 +53,17 @@ public final class WispRecall {
         return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
+    /** The name they told it, or null. */
+    static String told(ServerPlayer p) {
+        for (Note n : notes(p)) if (n.kind.equals("NAME")) return n.value;
+        return null;
+    }
+
+    /** Admin: set the name it knows them by (their real name), so it can be used to point at them. */
+    public static void setName(ServerPlayer p, String name) {
+        learn(p, List.of(new Fact(Kind.NAME, "", name.toLowerCase(Locale.ROOT))));
+    }
+
     /** What it calls them: the name they told it, else their profile name. */
     public static String call(ServerPlayer p) {
         for (Note n : notes(p)) if (n.kind.equals("NAME")) return cap(n.value);
