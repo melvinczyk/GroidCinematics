@@ -15,7 +15,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue RIDER_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
     public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS;
-    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED, SCROLL_BLACKLIST;
     public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN, RIDER_DRAIN,
             SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_HARDNESS, CLONE_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue CLONE_ENABLED;
@@ -78,6 +78,8 @@ public final class CineConfig {
                 .defineListAllowEmpty("envoyBodies", () -> java.util.List.of("majruszsdifficulty:cerberus", "groidcinematics:charred_knight", "groidcinematics:charred_revenant",
                         "groidcinematics:mutant_soul_knight", "mutantmonsters:mutant_skeleton", "groidcinematics:mutant_soul_skeleton", "groidcinematics:mutant_soul_zombie"),
                         o -> o instanceof String);
+        SCROLL_BLACKLIST = b.comment("Summoner scrolls Helvar's host never drops (Soul Rider's knight, rogue souls, scroll-binders...): the scroll's name without \"_summoner_scroll\", e.g. \"mutant_shulker\".")
+                .defineListAllowEmpty("scrollBlacklist", () -> java.util.List.of("mutant_skeleton", "mutant_shulker"), o -> o instanceof String);
         ENVOY_HEALTH = b.comment("An envoy's health as a multiple of its body's (2 = double).").defineInRange("envoyHealthMultiplier", 2.0, 1.0, 20.0);
         ENVOY_DAMAGE = b.comment("Extra melee damage an envoy has over its body's (0.1 = +10%).").defineInRange("envoyDamageBonus", 0.1, 0.0, 5.0);
         ENVOY_SPEED = b.comment("Extra movement speed (0.1 = +10%).").defineInRange("envoySpeedBonus", 0.1, 0.0, 2.0);
