@@ -66,6 +66,13 @@ public final class LoreCommand {
                 return 1;
             })));
         root.then(feel);
+        root.then(Commands.literal("wispname").then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {     // the real name the Wisp knows a player by
+            var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
+            String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+            com.groid.cinematics.lore.helvar.wisp.WispRecall.setName(p, n);
+            c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("The Wisp knows " + p.getName().getString() + " as " + n), true);
+            return 1;
+        }))));
         root.then(Commands.literal("wispgrave").executes(c -> {
             com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
             return 1;
