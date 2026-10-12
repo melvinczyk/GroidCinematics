@@ -57,6 +57,15 @@ public final class LoreCommand {
             com.groid.cinematics.lore.helvar.wisp.WispFeelings.add(p, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value") - com.groid.cinematics.lore.helvar.wisp.WispFeelings.regard(p, now), now);
             return 1;
         })));
+        var feel = Commands.literal("wispfeel");                                   // set a player's Wisp emotion (its regard tier) by hand
+        for (var t : com.groid.cinematics.lore.helvar.wisp.WispFeelings.Tier.values())
+            feel.then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).then(Commands.literal(t.name().toLowerCase()).executes(c -> {
+                var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
+                com.groid.cinematics.lore.helvar.wisp.WispFeelings.setTier(p, t, p.level().getGameTime());
+                c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(p.getName().getString() + "'s Wisp now feels: " + t.name().toLowerCase()), true);
+                return 1;
+            })));
+        root.then(feel);
         root.then(Commands.literal("wispgrave").executes(c -> {
             com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
             return 1;
