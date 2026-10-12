@@ -325,7 +325,9 @@ public final class RogueSummon {
     /** Summoner Scrolls' own prizes: {@code scrolls} random miniboss scrolls, {@code focuses} different focuses, and maybe an enhancement scroll. */
     public static List<ItemStack> bounty(net.minecraft.util.RandomSource r, int scrolls, int focuses, float enhancement) {
         List<ItemStack> out = new ArrayList<>();
-        for (int i = 0; i < scrolls; i++) add(out, MINIBOSS_SCROLLS[r.nextInt(MINIBOSS_SCROLLS.length)] + "_summoner_scroll");
+        List<String> allowed = new ArrayList<>();
+        for (String sc : MINIBOSS_SCROLLS) if (!com.groid.cinematics.CineConfig.SCROLL_BLACKLIST.get().contains(sc)) allowed.add(sc);
+        for (int i = 0; i < scrolls && !allowed.isEmpty(); i++) add(out, allowed.get(r.nextInt(allowed.size())) + "_summoner_scroll");
         List<String> pool = new ArrayList<>(List.of(FOCUSES));
         for (int i = 0; i < focuses && !pool.isEmpty(); i++) add(out, pool.remove(r.nextInt(pool.size())) + "_focus");
         if (r.nextFloat() < enhancement) add(out, "enhancement_scroll");
