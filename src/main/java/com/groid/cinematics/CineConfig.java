@@ -14,7 +14,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
     public static final ForgeConfigSpec.DoubleValue RIDER_CHANCE;
     public static final ForgeConfigSpec.BooleanValue HELVAR_WATCH;
-    public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS, MOB_GRIEFING;
+    public static final ForgeConfigSpec.BooleanValue CAMP_CLAIMS, MOB_GRIEFING, ARMY_ROUT;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> ENVOY_BODIES, HEAT_KINDRED, SCROLL_BLACKLIST;
     public static final ForgeConfigSpec.DoubleValue ENVOY_HEALTH, ENVOY_DAMAGE, ENVOY_SPEED, ENVOY_ARMOR, ENVOY_KNOCKBACK_RESIST, ENVOY_DRAIN, HOST_DRAIN, RIDER_DRAIN,
             SANCTUM_CHANCE, BANNER_NETHER_MULT, ARMY_SIZE, ARMY_TONE, ARMY_HEAVY, CAMP_SCALE, DRAIN_CAP, ARMY_HARDNESS, CLONE_STRENGTH, WISP_WARMTH;
@@ -119,6 +119,8 @@ public final class CineConfig {
                 .defineInRange("armySizeMultiplier", 1.0, 0.1, 10.0);
         MOB_GRIEFING = b.comment("Off (default): no mob of this mod (Helvar's host and camps, riders, clones, envoys, the bosses it adds) breaks, burns or blasts blocks, whatever the mobGriefing game rule says.")
                 .define("modMobGriefing", false);
+        ARMY_ROUT = b.comment("When a host's Standard-Bearer falls, the rest of the army dissolves, soul by soul, within about eight seconds. Off: they fight on leaderless until cut down.")
+                .define("armyVanishOnBannerFall", true);
         ARMY_TONE = b.comment("Overall scale on a host's size, on top of armySizeMultiplier: 1 = the old 100-250 soldiers a host marched with, 0.35 = about a third of that (default).")
                 .defineInRange("armyScale", 0.35, 0.05, 2.0);
         ARMY_HEAVY = b.comment("Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.")

@@ -52,7 +52,7 @@ import java.util.UUID;
  * within {@link #HEAR} blocks hears its drums from where it is ("Drums to the north-east"). When a player comes within
  * {@link #MATERIALIZE} blocks it stands up out of the ground there, in formation, and marches for real; when they leave, it sinks back
  * into the column and goes on.</li>
- * <li><b>The fight.</b> Its Standard-Bearer decides it. He cannot fall until a quarter of the army has; when he does the rest fight on leaderless. Let him live two
+ * <li><b>The fight.</b> Its Standard-Bearer decides it. He cannot fall until a quarter of the army has; when he does the rest dissolve soul by soul within seconds (armyVanishOnBannerFall; off: they fight on leaderless). Let him live two
  * minutes of fighting, or run, and he plants the standard: a camp ({@link Camps}). At a village no one defends it plants there.</li>
  * <li><b>Attention.</b> Every host broken and camp fallen draws more of his attention ({@link #attention}): the next host is larger and
  * brings worse things (tier 1 to 4: Legionaries, Archers, a Binder; then the Drummer, Cavalry and a Clerk; then the Mutant Soul Zombie
@@ -555,8 +555,8 @@ public final class HostDirector {
             }
         }
         if (h.brokenAt >= 0) {                         // the Standard-Bearer fell: the rest go, soul by soul
-            for (Mob m : alive) if (level.random.nextFloat() < 0.2F) puff(level, m);
-            if (alive.isEmpty() || now - h.brokenAt > 20 * 20) {
+            for (Mob m : alive) if (level.random.nextFloat() < 0.35F) puff(level, m);
+            if (alive.isEmpty() || now - h.brokenAt > 20 * 8) {
                 alive.forEach(m -> puff(level, m));
                 end(h);
             }
@@ -877,9 +877,10 @@ public final class HostDirector {
         for (Host h : data(level.getServer()).hosts)
             if (h.id.equals(hostId) && !h.leaderFell) {
                 h.leaderFell = true;
+                if (CineConfig.ARMY_ROUT.get()) h.brokenAt = level.getGameTime();               // the rest go, soul by soul ({@link #field})
                 attend(level.getServer(), 1);
                 for (ServerPlayer o : level.players())
-                    if (Math.hypot(o.getX() - h.x, o.getZ() - h.z) < 160) Camps.title(o, "THE ARMY'S BANNER HAS FALLEN", "Finish what is left");
+                    if (Math.hypot(o.getX() - h.x, o.getZ() - h.z) < 160) Camps.title(o, "THE ARMY'S BANNER HAS FALLEN", CineConfig.ARMY_ROUT.get() ? "The host dissolves" : "Finish what is left");
             }
     }
 
