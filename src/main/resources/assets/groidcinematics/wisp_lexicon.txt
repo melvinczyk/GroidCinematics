@@ -10407,3 +10407,22 @@ C|SORT|3.0|clean up this chest
 C|SORT|3.0|clean this chest
 C|SORT|3.0|declutter this chest
 C|SORT|3.0|sort my shulker
+# Added: more everyday phrasings
+C|SORRY|3.0|i apologize
+C|COME|3.0|follow me
+C|STAY|3.0|dont move
+C|STAY|3.0|hold still
+C|STOP|3.0|abort
+C|STOP|3.0|nevermind
+C|STOP|3.0|forget it
+C|HOME|3.0|how do i get home
+C|GRAVE|3.0|where is my death pile
+C|GRAVE|3.0|find my death spot
+C|THREATS|3.0|is anything dangerous nearby
+C|PLAYERS|3.0|who else is on
+C|PLAYERS|3.0|list the players
+C|PLAYERS|3.0|who is on the server
+C|STASH|3.0|put everything in the chests
+C|STASH|3.0|send my junk to storage
+C|STASH|3.0|put my items in the chest
+C|ACK|3.0|sounds good
