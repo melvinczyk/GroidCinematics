@@ -106,14 +106,18 @@ public final class WispFeelings {
 
     /** Admin: put the Wisp's feelings for them at the middle of a tier. A bad tier gets a grudge deep enough that time won't heal it. */
     public static void setTier(ServerPlayer p, Tier t, long now) {
-        double r = switch (t) { case ADORES -> 75; case FRIENDLY -> 30; case NEUTRAL -> 0; case COOL -> -25; case HURT -> -47; case FED_UP -> -75; };
+        double r = switch (t) { case ADORES -> 88; case FRIENDLY -> 50; case NEUTRAL -> 0; case COOL -> -38; case HURT -> -63; case FED_UP -> -88; };
         set(p, r, now);
         setGrudge(p, r < 0 ? -r / 0.6 + 5 : 0, now);
     }
 
+    /**
+     * The band a regard falls in: strongly liked 76..100 (ADORES), liked 26..75 (FRIENDLY), neutral -25..25, disliked -26..-75 (COOL at the shallow end,
+     * HURT at the deep), strongly disliked -76..-100 (FED_UP).
+     */
     public static Tier tier(ServerPlayer p, long now) {
         double r = regard(p, now);
-        return r >= 50 ? Tier.ADORES : r >= 15 ? Tier.FRIENDLY : r > -15 ? Tier.NEUTRAL : r > -35 ? Tier.COOL : r > -60 ? Tier.HURT : Tier.FED_UP;
+        return r >= 76 ? Tier.ADORES : r >= 26 ? Tier.FRIENDLY : r >= -25 ? Tier.NEUTRAL : r >= -50 ? Tier.COOL : r >= -75 ? Tier.HURT : Tier.FED_UP;
     }
 
     /** It did something for them: a point, at most one a minute. */
@@ -154,7 +158,7 @@ public final class WispFeelings {
         if (apologisedLately(p, now)) return;
         p.getPersistentData().putLong(SORRY_AT, now);
         double r = regard(p, now), g = grudge(p, now);
-        if (r < 0) set(p, r + (r > -60 ? 20 : 10), now);
+        if (r < 0) set(p, r + (r > -75 ? 20 : 10), now);
         else kindness(p, 2, now);
         if (g > 0) setGrudge(p, g - (g >= 50 ? 12 : 18), now);
     }
@@ -174,8 +178,8 @@ public final class WispFeelings {
     public static double ignoreChance(ServerPlayer p, WispTalk.Intent in, long now) {
         if (ALWAYS.contains(in) || !WispMoods.SOCIAL.contains(in)) return 0;           // requests are always heard; only chatter is ignored
         double r = regard(p, now);
-        if (r > -15) return 0;
-        return Math.min(0.95, (-r - 10) / 80.0);
+        if (r > -25) return 0;
+        return Math.min(0.95, (-r - 25) / 70.0);
     }
 
     /**
@@ -184,18 +188,20 @@ public final class WispFeelings {
      */
     public static double cooldownFactor(ServerPlayer p, long now) {
         double r = regard(p, now);
-        if (r >= 50) return 0.6;                                                     // it adores them: it is quicker to help again
-        if (r >= 15) return 0.8;
-        if (r > -10) return 1.0;
-        return Math.min(5.0, 1.0 + (-r - 10) / 15.0);
+        if (r >= 76) return 0.6;                                                     // it adores them: it is quicker to help again
+        if (r >= 26) return 0.8;
+        if (r >= -25) return 1.0;
+        return Math.min(5.0, 1.0 + (-r - 25) / 15.0);
     }
 
     private static final String[] SNUB_COOL = {"Hm.", "Say it nicer.", "Not feeling it right now.", "Maybe. Maybe not.", "Ask me like you mean it.", "I heard. I'm thinking about it. ...No.",
-            "You could try 'please'. It's a whole word.", "Mm. Ask again, politely.", "I'm busy being a light.", "Manners cost nothing. I'd know, I cost nothing either.", "Interesting tone. Try another."};
+            "You could try 'please'. It's a whole word.", "Mm. Ask again, politely.", "I'm busy being a light.", "Manners cost nothing. I'd know, I cost nothing either.", "Interesting tone. Try another.",
+            "Try it with a 'please' and we'll see.", "Nope. And not even a little sorry.", "Ask me again once you've warmed me back up."};
     private static final String[] SNUB_HURT = {"No.", "You were rude. I remember.", "Do it yourself.", "I don't think I will.", "Find someone else to glow at.", "Nope.", "Say sorry first.",
-            "After what you said? Cute.", "I'm still stinging, thanks.", "Ask me again when you've apologised.", "You don't get favours for free. Not from me. Not today."};
+            "After what you said? Cute.", "I'm still stinging, thanks.", "Ask me again when you've apologised.", "You don't get favours for free. Not from me. Not today.",
+            "You may as well be talking to the wall. I'm just glowing at it.", "No. And I won't feel bad about it either.", "Ask again once you've said the word."};
     private static final String[] SNUB_FED = {"...", "I'm not talking to you right now.", "Not today.", "Say sorry first.", "Hmph.", "Talk to the wall. It has better manners.", "I have nothing for you.",
-            "You know what you did.", "Apologise. Then we'll talk.", "*turns away*"};
+            "You know what you did.", "Apologise. Then we'll talk.", "*turns away*", "We're past that.", "Do it yourself. In the dark. I'm fine here.", "The light you want isn't on right now."};
 
     /** What it says instead of doing it, or null: half the time it just doesn't answer. */
     public static String snub(Tier t, RandomSource r) {
@@ -302,16 +308,17 @@ public final class WispFeelings {
     // ---------------------------------------------------------------- what it says
 
     private static final String[] MILD_FRIEND = {"Ouch. Bad day?", "That stung. I'll assume it's the boss and not me.", "Rough. Want to talk about it? I'm a light, I'm a great listener.", "Hey. That was unkind.",
-            "That's not like you. Is something wrong?", "I'll forgive it. This once. Because I like you."};
+            "That's not like you. Is something wrong?", "I'll forgive it. This once. Because I like you.", "Hey. I'm on your side, remember?", "That one landed. From you, it always does."};
     private static final String[] MILD_PLAIN = {"Noted. I keep a list.", "Careful. I'm the one holding the light.", "Rude. Noted.", "I'm choosing to hear that as affection. It's getting harder.",
-            "That wasn't necessary.", "I have feelings. Small ones. They're glowing at you disapprovingly."};
+            "That wasn't necessary.", "I have feelings. Small ones. They're glowing at you disapprovingly.", "Alright. That's one for the list.", "You keep poking. I keep glowing. I'm not sure who's winning."};
     private static final String[] MILD_COLD = {"Right. Remember that when you need me.", "Wow. Okay.", "I'm remembering that.", "Keep going. I dare you.", "Add it to the pile.", "Same tone as last time. Same result.",
-            "You're really committed to this, aren't you."};
+            "You're really committed to this, aren't you.", "There it is. Right on schedule.", "I'd take that back if I were you. I'm not, though."};
     private static final String[] MILD_HURT = {"That's the last thing I needed.", "...I'm not even surprised anymore.", "I'm trying to help you, you know.", "You keep doing that. It adds up.",
-            "I'd say 'ouch', but you'd only do it again."};
-    private static final String[] MILD_FED = {"...", "Of course.", "I'm not going to answer that.", "That's why I don't talk to you.", "*dims a little*"};
+            "I'd say 'ouch', but you'd only do it again.", "You said it so easily. That's the part that stings.", "I can take a lot. Not this. Not from you."};
+    private static final String[] MILD_FED = {"...", "Of course.", "I'm not going to answer that.", "That's why I don't talk to you.", "*dims a little*", "I'm not even going to dignify that.", "Noted. Filed. Forgotten. Hopefully."};
     private static final String[] STRONG_LINES = {"Wow. That was uncalled for.", "I don't have to take that.", "That one hurt.", "Say that again and I'm gone.", "You can say that to the dark, then.",
-            "That was vicious. I won't forget it.", "I was right here. I heard every word.", "Okay. That's a line. You crossed it."};
+            "That was vicious. I won't forget it.", "I was right here. I heard every word.", "Okay. That's a line. You crossed it.",
+            "I was helping you. I was right here, helping you.", "Say it again. I dare you. I'm almost gone already."};
     /** Said on top when it is already holding a grudge: "again". */
     private static final String[] AGAIN = {"And again.", "Again. Of course.", "Not the first time.", "Still on the list.", "Still sore from last time, too."};
 
@@ -344,15 +351,21 @@ public final class WispFeelings {
         return pool[r.nextInt(pool.length)];
     }
 
-    private static final String[] FEEL_ADORES = {"I like you a lot. You're my favourite. Don't tell the others.", "You're my person. I'd glow for you all night.", "Honestly? Best human I've had. Don't let it go to your head."};
-    private static final String[] FEEL_FRIENDLY = {"We're good. You treat me well. I notice.", "I like you. You say please. Do you know how rare that is?", "Pretty well. You're one of the good ones."};
-    private static final String[] FEEL_NEUTRAL = {"We're fine. I've no complaints. Yet.", "Fine. Neutral. A solid, reliable glow.", "Nothing to report. Be nice and it gets better."};
-    private static final String[] FEEL_COOL = {"You've been a bit rough on me. I'm keeping my distance.", "A little cold, if I'm honest. You know why.", "Not warm. Not hostile. Wary."};
-    private static final String[] FEEL_HURT = {"Not great. You've been unkind. I'm hurt, a little.", "Hurt. And I'm good at holding it. It's the glow, it traps heat.", "I don't enjoy being your punching bag."};
-    private static final String[] FEEL_FED = {"No. Not after how you've talked to me. Say sorry and we'll see.", "I don't like you right now. That's the truth. An apology would be a start.", "Honestly? I can barely look at you."};
+    private static final String[] FEEL_ADORES = {"I like you a lot. You're my favourite. Don't tell the others.", "You're my person. I'd glow for you all night.", "Honestly? Best human I've had. Don't let it go to your head.",
+            "You're the reason I keep my glow up.", "I don't have a list, but if I did you'd be at the top of it. And the middle. And the bottom.", "Everyone else is scenery. You're the whole view."};
+    private static final String[] FEEL_FRIENDLY = {"We're good. You treat me well. I notice.", "I like you. You say please. Do you know how rare that is?", "Pretty well. You're one of the good ones.",
+            "You've been kind. I keep track of kind, and it's a short list.", "I look forward to you calling. That's a real thing I just said.", "Good. Keep it that way and I'll keep you lit."};
+    private static final String[] FEEL_NEUTRAL = {"We're fine. I've no complaints. Yet.", "Fine. Neutral. A solid, reliable glow.", "Nothing to report. Be nice and it gets better.",
+            "Fine. That's not a complaint. If it were, you'd know.", "We're at the part before the good part. Be patient with me.", "Neutral. A long way from done. That's the whole report."};
+    private static final String[] FEEL_COOL = {"You've been a bit rough on me. I'm keeping my distance.", "A little cold, if I'm honest. You know why.", "Not warm. Not hostile. Wary.",
+            "I'd be warmer if you'd been nicer. That's just maths.", "We're in the bit where I still help, just not happily.", "Cooling. Not cooled. There's a difference. Barely."};
+    private static final String[] FEEL_HURT = {"Not great. You've been unkind. I'm hurt, a little.", "Hurt. And I'm good at holding it. It's the glow, it traps heat.", "I don't enjoy being your punching bag.",
+            "Hurt, and still here. That's the hard part.", "You've been unkind, and it's sticking. Sorry is the word.", "I'm keeping my distance. Not far. Just enough to glow at you sideways."};
+    private static final String[] FEEL_FED = {"No. Not after how you've talked to me. Say sorry and we'll see.", "I don't like you right now. That's the truth. An apology would be a start.", "Honestly? I can barely look at you.",
+            "I'm done for now. Mean a sorry and I'll be here. Barely.", "I'm a light. Lights don't like being talked to like that.", "Ask me again once you've been nice. I'll know if you mean it."};
     /** Not hostile now, but it has not forgotten. */
     private static final String[] FEEL_REMEMBERS = {"We're okay now. I haven't forgotten how you talked to me, though.", "Mostly fine. Mostly. There's a bruise, and it's still there.",
-            "I've calmed down. I'm still keeping an eye on you."};
+            "I've calmed down. I'm still keeping an eye on you.", "Fine. Fine-ish. There's a mark where you were unkind.", "We're good again. I remember anyway. I remember everything. It's all I have."};
 
     /** What it makes of them, for "do you like me?" and its kin. */
     public static String feeling(Tier t) {
@@ -379,15 +392,15 @@ public final class WispFeelings {
 
     // ---------------------------------------------------------------- how it greets them again, and how it sounds in passing
 
-    private static final String[] BACK_WARM = {"There you are! Hello.", "You called! Hi!", "Hello again! I'm glad.", "Oh good, it's you."};
-    private static final String[] BACK_PLAIN = {"Hello again.", "Back again. What do you need?", "Yes? I'm here."};
-    private static final String[] BACK_COOL = {"Hello. I came, didn't I?", "Yes. I'm here. Don't make me regret it.", "What."};
-    private static final String[] BACK_HURT = {"I'm here. Not happy about it.", "You called. I came. That's all.", "What do you want?"};
-    private static final String[] BACK_FED = {"...I'm here. For now.", "Only because you called. Don't push it.", "What."};
+    private static final String[] BACK_WARM = {"There you are! Hello.", "You called! Hi!", "Hello again! I'm glad.", "Oh good, it's you.", "Hi! I was hoping it was you.", "You're back. I kept your spot. Well, the air where it is."};
+    private static final String[] BACK_PLAIN = {"Hello again.", "Back again. What do you need?", "Yes? I'm here.", "Hello. What are we doing?", "You called. I'm here."};
+    private static final String[] BACK_COOL = {"Hello. I came, didn't I?", "Yes. I'm here. Don't make me regret it.", "What.", "I came. That'll have to do.", "Hello. I'm being polite. Barely."};
+    private static final String[] BACK_HURT = {"I'm here. Not happy about it.", "You called. I came. That's all.", "What do you want?", "I came. We're not okay yet.", "I'm here. Don't read into it."};
+    private static final String[] BACK_FED = {"...I'm here. For now.", "Only because you called. Don't push it.", "What.", "I came. That's the whole thing.", "Yes. What."};
 
     public static String back(ServerPlayer p, long now, boolean fond, RandomSource r) {
         String[] pool = switch (tier(p, now)) {
-            case ADORES, FRIENDLY -> fond ? BACK_WARM : BACK_WARM;
+            case ADORES, FRIENDLY -> fond ? BACK_WARM : BACK_PLAIN;
             case NEUTRAL -> BACK_PLAIN;
             case COOL -> BACK_COOL;
             case HURT -> BACK_HURT;
@@ -396,13 +409,39 @@ public final class WispFeelings {
         return pool[r.nextInt(pool.length)];
     }
 
+    // ---------------------------------------------------------------- how it says hello, by how it feels
+
+    private static final String[] HELLO_ADORES = {"You're here!", "There's my favourite person!", "Hi! I was just thinking about you.", "Oh, hello! I'm so glad it's you.", "You! Hi! Good.", "Hello, hello. Best part of the day, right here."};
+    private static final String[] HELLO_FRIENDLY = {"Hey. Good to see you.", "Hello, you. What are we up to?", "Hi! I was hoping you'd say something.", "Hi! I'm here, obviously.", "Hello again. Nice one.", "Hey, you. I like this part of the day."};
+    private static final String[] HELLO_PLAIN = {"Hello.", "Hey. What's up?", "Yes? I'm here.", "Hello. Need something?", "Hi. I'm all light."};
+    private static final String[] HELLO_COOL = {"Hello.", "Hey. I'm still cooling off.", "Oh. It's you.", "Yes. Hello.", "Hi. Let's keep it civil."};
+    private static final String[] HELLO_HURT = {"Hello. We're not okay, you know that.", "Oh. Hello.", "Hi. I haven't forgotten.", "Hello. Say something kind or don't.", "You. Hi."};
+    private static final String[] HELLO_FED = {"Hello. That's all you're getting.", "Oh. It's you.", "Hi. Don't push it.", "Hello. Against my better judgement.", "You. ...Fine. Hello."};
+
+    /** A hello for how it feels about them. The plain middle is the caller's own greeting; the warm and cold ends are here. */
+    public static String hello(Tier t, RandomSource r) {
+        String[] pool = switch (t) {
+            case ADORES -> HELLO_ADORES;
+            case FRIENDLY -> HELLO_FRIENDLY;
+            case NEUTRAL -> HELLO_PLAIN;
+            case COOL -> HELLO_COOL;
+            case HURT -> HELLO_HURT;
+            case FED_UP -> HELLO_FED;
+        };
+        return pool[r.nextInt(pool.length)];
+    }
+
     private static final String[] IDLE_ADORES = {"I'm glad it's you I'm floating next to.", "You know, you're pretty great. For someone who walks into lava.", "If I had a heart, it'd be doing a thing right now.",
-            "Best light-to-human ratio in the whole pack, this.", "Stay safe, okay? I like our little walks."};
-    private static final String[] IDLE_FRIENDLY = {"Nice day. Well. Nice night. You know what I mean.", "I'm having a good time, you know. Thanks for the company.", "You're easy to follow. Mostly straight lines.", "Thanks for not swatting me. It's a low bar, but still."};
-    private static final String[] IDLE_COOL = {"I'm still here. Just so you know.", "Hm.", "Nothing to say. Nothing nice, anyway.", "I'm only here because I said I would be."};
-    private static final String[] IDLE_HURT = {"Still thinking about what you said.", "I hover quietly. It's all I've got left.", "Don't mind me. I'll just be here, hurt.", "You could say sorry, you know. The word's right there."};
-    private static final String[] IDLE_FED = {"...", "I'm not speaking to you. I'm just floating.", "Silent. On purpose.", "If you want me to talk, you know what to say."};
-    private static final String[] IDLE_REMEMBER = {"I'm over it. Mostly. I just wanted you to know I remember.", "I haven't forgotten, but I'm trying. Thanks for being better lately.", "It's getting easier. Keep it up."};
+            "Best light-to-human ratio in the whole pack, this.", "Stay safe, okay? I like our little walks.", "I'd follow you into the Nether. I have. I would again.", "You're the best thing I've got. And I've got a torch.", "Hey. Just checking you're still there. Good."};
+    private static final String[] IDLE_FRIENDLY = {"Nice day. Well. Nice night. You know what I mean.", "I'm having a good time, you know. Thanks for the company.", "You're easy to follow. Mostly straight lines.", "Thanks for not swatting me. It's a low bar, but still.",
+            "You're good company. I don't say that to just anyone. There's no one else anyway.", "I'm enjoying this. Whatever this is. Walking, mostly.", "You've got a nice way about you. Quiet. Nice."};
+    private static final String[] IDLE_COOL = {"I'm still here. Just so you know.", "Hm.", "Nothing to say. Nothing nice, anyway.", "I'm only here because I said I would be.", "Don't read into the quiet. ...Read into it a bit.", "Still annoyed. Still here. Figure that out."};
+    private static final String[] IDLE_HURT = {"Still thinking about what you said.", "I hover quietly. It's all I've got left.", "Don't mind me. I'll just be here, hurt.", "You could say sorry, you know. The word's right there.",
+            "The word's 'sorry'. I'll wait. I'm good at waiting.", "I'm not ignoring you. I'm just... not. It's different."};
+    private static final String[] IDLE_FED = {"...", "I'm not speaking to you. I'm just floating.", "Silent. On purpose.", "If you want me to talk, you know what to say.",
+            "I'll be over here. Glowing. Grudgingly.", "I only follow you because I don't trust you in the dark.", "Don't mistake this for forgiving."};
+    private static final String[] IDLE_REMEMBER = {"I'm over it. Mostly. I just wanted you to know I remember.", "I haven't forgotten, but I'm trying. Thanks for being better lately.", "It's getting easier. Keep it up.",
+            "I'm fine now. There's just a bit of it left, and it still glows wrong.", "You've been good. I noticed. I'm still cautious. That's fair."};
 
     /** An idle remark that comes from how it feels about them, or null (it is happy enough to say anything). */
     public static String idleMood(ServerPlayer p, long now, RandomSource r) {

@@ -110,9 +110,16 @@ final class WispScan {
             if (t.player != null) return WispMind.L(name + " isn't anywhere near. " + (t.player.level() != level ? "Not even in this dimension." : "Over " + Math.round(t.player.distanceTo(p) / 10) * 10 + " blocks off."));
             if (t.name.equals("minibosses")) {
                 return WispMind.L(pick(r,
+                        "I checked the pack's miniboss list—none within " + (int) range + " blocks.",
+                        "Ran through the miniboss list: nothing in range. Coast is clear.",
                         "No modded minibosses within " + (int) range + " blocks.",
-                        "I scanned the area—no minibosses detected within " + (int) range + " blocks.",
-                        "None that I can feel within " + (int) range + " blocks. Coast is clear."));
+                        "None of the pack's minibosses are within " + (int) range + " blocks."));
+            }
+            if (t.name.equals("bosses")) {
+                return WispMind.L(pick(r,
+                        "No bosses within " + (int) range + " blocks. Whatever's out there, it isn't here yet.",
+                        "Nothing on the boss list that close. You're clear for " + (int) range + " blocks.",
+                        "No full bosses in range—only minibosses or smaller."));
             }
             String none = name.toLowerCase(Locale.ROOT);
             return WispMind.L(pick(r, "No " + none + " within " + (int) range + " blocks.", "None. No " + none + " that I can feel.", "Not a single one. No " + none + " near you."));
@@ -128,11 +135,11 @@ final class WispScan {
         int n = found.size();
         boolean bossy = t.bosses || WispBosses.bossLike(first);
         if (t.name.equals("minibosses")) {
-            out.add(n == 1 ? "Nearest miniboss: " + one + ", " + way + "." : n + " minibosses nearby. The closest is " + one + ", " + way + ".");
-            out.add(WispLines.say(p, "scan_miniboss", "name", one));
+            out.add(nearestList("miniboss", "minibosses", found, p));
+            out.add(tip(p, first, "scan_miniboss", one));                                     // what the pack recorded of it, else a written line
         } else if (bossy) {
-            out.add(n == 1 ? pick(r, "Yes. " + one + ", " + way + ".", one + " is here. " + cap(way) + ".") : n + " of them. The nearest, " + one + ", is " + way + ".");
-            out.add(WispLines.say(p, "scan_boss", "name", one));                              // it will not light one up: they can see a boss for themselves
+            out.add(nearestList("boss", "bosses", found, p));
+            out.add(tip(p, first, "scan_boss", one));                                         // it will not light one up: they can see a boss for themselves
         } else {
             if (count) out.add(n + " " + plural(name, n) + " within " + (int) range + " blocks. The nearest is " + way + ".");
             else out.add(n == 1 ? pick(r, "Yes. One, " + way + ".", "Just the one: " + way + ".") : n <= 4 ? "Yes, " + n + ". The nearest is " + way + "." : "Yes, lots: " + n + ". The nearest is " + way + ".");
@@ -142,6 +149,30 @@ final class WispScan {
         }
         out.removeIf(java.util.Objects::isNull);
         return out;
+    }
+
+    /** The nearest few of a boss class, named with how far and which way: one line, up to three of them, then a count of the rest. */
+    private static String nearestList(String one, String many, List<LivingEntity> found, ServerPlayer p) {
+        LivingEntity f = found.get(0);
+        String way = Math.round(f.distanceTo(p)) + " blocks " + Wisps.compass(p, f.getX(), f.getZ()) + updown(p, f);
+        if (found.size() == 1) return "Nearest " + one + ": " + f.getName().getString() + ", " + way + ".";
+        StringBuilder b = new StringBuilder(found.size() + " " + many + " in range. Closest: " + f.getName().getString() + ", " + way + ".");
+        int shown = 0;
+        for (int i = 1; i < found.size() && shown < 2; i++, shown++) {
+            LivingEntity e = found.get(i);
+            b.append(shown == 0 ? " Also " : " and ").append(e.getName().getString()).append(", ")
+                    .append(Math.round(e.distanceTo(p))).append(" blocks ")
+                    .append(Wisps.compass(p, e.getX(), e.getZ())).append(updown(p, e)).append('.');
+        }
+        if (found.size() > 3) b.append(" And ").append(found.size() - 3).append(" more.");
+        return b.toString();
+    }
+
+    /** What the pack itself recorded of this mob ({@link WispKnow#tipFor}), or the Wisp's written line for the section if it has none. */
+    private static String tip(ServerPlayer p, LivingEntity e, String section, String name) {
+        var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        String line = id == null ? null : WispKnow.tipFor(id.toString(), WispLines.temper(p), p.getRandom());
+        return line != null ? line.replace("{me}", WispRecall.call(p)) : WispLines.say(p, section, "name", name);
     }
 
     /** The bosses and minibosses within {@link #BOSS_RANGE}, for a threat report (named, never lit up). */
@@ -183,10 +214,6 @@ final class WispScan {
 
     private static String plural(String n, int c) {
         return c == 1 || n.endsWith("s") ? n : n.endsWith("y") && !n.endsWith("ey") ? n.substring(0, n.length() - 1) + "ies" : n + "s";
-    }
-
-    private static String cap(String s) {
-        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     private static String pick(net.minecraft.util.RandomSource r, String... s) {

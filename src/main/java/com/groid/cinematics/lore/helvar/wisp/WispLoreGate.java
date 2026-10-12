@@ -19,7 +19,7 @@ final class WispLoreGate {
 
     private record Gate(String[] words, String place, String boss) {}
 
-    private static final ResourceLocation END = new ResourceLocation("minecraft", "story/enter_the_end"), NETHER = new ResourceLocation("minecraft", "story/enter_the_nether");
+    private static final ResourceLocation END = ResourceLocation.fromNamespaceAndPath("minecraft", "story/enter_the_end"), NETHER = ResourceLocation.fromNamespaceAndPath("minecraft", "story/enter_the_nether");
 
     private static final List<Gate> GATES = List.of(
             new Gate(new String[]{"obliterator"}, "end", "obliterator"),

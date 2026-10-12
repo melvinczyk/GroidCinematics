@@ -244,7 +244,7 @@ public final class WispHearing {
         if (w.size() < 2 || carries(w)) return base;                                       // its name alone is a call; "give Nate a seed" is for the Wisp's own reading of players and items
         double f0 = fit(base);
         WispTalk.Parse p0 = WispTalk.parse(base);
-        if (f0 >= 0.7 || p0.intent() != WispTalk.Intent.UNKNOWN && p0.score() >= 1.8 || w.size() > 18 || w.size() < 1) return base;       // already understood: leave it alone
+        if (f0 >= 0.7 || p0.intent() != WispTalk.Intent.UNKNOWN && p0.score() >= 1.8 || w.size() > 18) return base;       // already understood: leave it alone
         List<List<String>> alts = new java.util.ArrayList<>();
         for (String x : w) alts.add(WispTalk.isName(x) || isThing(x) ? List.<String>of() : neighbours(x));       // never its own name, never an item the game knows
         String best = base;

@@ -225,7 +225,7 @@ final class WispOpinion {
             case BOSS -> {
                 boolean beaten = false;
                 try {
-                    var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(t.id));
+                    var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(net.minecraft.resources.ResourceLocation.parse(t.id));
                     beaten = type != null && WispProgress.felled(p, net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(type).getPath());
                 } catch (RuntimeException ignored) {
                 }

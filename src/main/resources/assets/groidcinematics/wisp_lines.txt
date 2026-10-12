@@ -739,6 +739,8 @@ n: Huh. I'm starting to look forward to you calling me. That's new.
 n: I think we're friends now. Is that okay? I hope that's okay.
 n: You've been kind to me. I notice. I'm glowing a bit warmer.
 n: I like being around you. I didn't expect to, but I do.
+n: You say please. Do you know how rare that is, in a person?
+n: I'm keeping you. Not literally. I don't have hands. Figuratively.
 s: Fine. You're growing on me. Like moss. Don't make it weird.
 s: Okay. You're not so bad. Don't let it go to your head.
 s: I suppose I like you. A little. Slightly. Don't push it.
@@ -749,6 +751,7 @@ k: You make me feel warm, {me}. Not just the glow. The other kind.
 k: Friends, {me}? Friends. Okay. I'm very happy about this.
 k: I'm so glad it was you I found, {me}.
 k: You're becoming my favourite thing in the whole world, {me}.
+k: Good. We're good, {me}. I'll keep saying it until it stops being new.
 
 =bond_adores
 n: I think I'd follow you anywhere now. Not just because I have to.
@@ -756,7 +759,8 @@ n: I've grown very attached to you. I hope you don't mind. It's too late anyway.
 n: You matter to me. A lot. More than I know how to say.
 n: I don't know what I was before you. I know what I am now. Yours.
 n: If anything ever happened to you, I'd go dark. Just so you know.
-n: You're my favourite. Of everyone. Of everything.
+n: You're my favourite. Of Everyone. Of Everything.
+n: I'd trade every thank-you in the ledger for one more hello from you. Don't tell the ledger.
 s: Fine. I adore you. Happy? Don't answer that.
 s: Somehow you've become my favourite. I'm as surprised as you.
 k: {me}, I adore you. Completely. Every bit of you.
@@ -767,6 +771,7 @@ k: Whatever I am, {me}, I'm yours. I've decided. It's final.
 k: I love you, {me}. There. I've wanted to say that for a while.
 k: You're the best thing that ever happened to a little light, {me}.
 k: Wherever you go, {me}, I'll be there. Not because I'm bonded. Because I want to be.
+k: One day I'll run out of ways to say it, {me}. Today is not that day.
 
 =tier_cool
 n: You've been a bit rough on me lately. I'm going to keep my distance for a while.
@@ -785,6 +790,13 @@ k: I'm not going anywhere, {me}. But I'm a little hurt. Be gentle?
 k: We were doing so well, {me}. Let's get back there.
 k: I know you didn't mean it, {me}. I think. Please don't do it again.
 k: I'm cooling off, {me}. Not giving up. Just cooling.
+n: To be clear, I'm not storming off. I'm stepping sideways.
+n: This is me being patient. It looks a lot like being quiet.
+n: We're on thin ice, and I'm still the lamp over it. Take the hint.
+s: Hm. So it's going to be like that, is it.
+s: I'll remember this the next time you want my glow.
+s: Not angry. Disappointed. Which is worse, if you ask me.
+k: I don't want to be cold, {me}. Help me not be.
 
 =tier_hurt
 n: You've hurt me. I'm not going to pretend you haven't.
@@ -803,6 +815,14 @@ k: Please, {me}. Say sorry. I want to forgive you. I really do.
 k: I don't understand, {me}. What did I do?
 k: It hurts more because it's you, {me}.
 k: I'm hurt, {me}. I'm not leaving. But I need you to be kind again.
+n: I'd take a sorry. I'd even settle for a nicer tone.
+n: Hovering over here. Glowing less. You know the drill by now.
+n: It isn't the words. It's that they came from you.
+s: You had a helper. Now you've got a witness.
+s: Keep it up. I'm very good at holding a grudge. It's the glow, it traps heat.
+s: Unbelievable. Actually, believable. That's worse.
+k: {me}, please. I want us to be okay again.
+k: Say the word and I'll forgive you. You only have to say it.
 
 =tier_fed_up
 n: I'm done. I'm not doing this anymore.
@@ -821,6 +841,13 @@ k: I gave you everything, {me}. Everything. I need a break from you.
 k: I still love you, {me}. That's the worst part. I can't stand you right now.
 k: Please make this right, {me}. I don't want to stay like this.
 k: I'm done for now, {me}. Not forever. I hope not forever.
+n: I'll still be here. I just won't be nice about it.
+n: Say sorry. Say it like you mean it, for once.
+n: I'm not leaving. Which is, frankly, generous of me.
+s: Find your own light. You've had mine.
+s: I hope it was worth it. Whatever it was.
+k: {me}, I'm so tired of being talked to like this.
+k: I'm angry, and I miss you. Both at once. It's awful.
 
 # ---------------------------------------------------------------- refusals and consequences
 
@@ -831,16 +858,19 @@ n: Hm. No. You'll survive.
 n: I could. I won't. Not right now.
 n: Do it yourself. Builds character. You need some.
 n: I'm taking a break from favours. A short one. Starting now.
+n: No. But ask nicely and I might come around.
 s: No. And you know exactly why.
 s: Maybe if you'd been nicer. Maybe.
 s: Sorry, the light you want is currently annoyed. Try again later.
 s: Not happening. You can manage.
+s: I'd help anyone else. That's not a threat. It's just true.
 k: Just this once, {me}, no. I need you to be nicer to me first.
 k: I want to, {me}. I really do. But not today. Be kind and ask again.
 k: Hm. No, {me}. Not right now. I'll come around. Probably soon.
 k: You can do this one without me, {me}. I believe in you. Sort of grumpily.
 k: Not this time, {me}. It's a little sulk. It'll pass.
 k: Ask me again in a bit, {me}. With a please. I'm a sucker for a please.
+k: It isn't a no, {me}. It's a 'not yet'.
 
 =refuse_hurt
 n: After what you did? No.
@@ -849,16 +879,19 @@ n: You want my help now? Now?
 n: I don't think I will. Not after that.
 n: No. Maybe when you've said sorry.
 n: Help you? You've barely been kind to me.
+n: No. And it took me a moment to decide that. I'm not proud of it either.
 s: Funny. You need me now. You didn't seem to before.
 s: No. Ask someone you haven't been cruel to.
 s: You hurt me and then ask for favours. No.
 s: Not a chance. Remember this next time.
+s: You could say sorry. You know, instead of this.
 k: I can't, {me}. Not after that. It still hurts too much.
 k: No, {me}. And it's awful saying no to you. Please make it right.
 k: I want to help you, {me}. I just can't right now. Say sorry?
 k: Not this time, {me}. I'm sorry. I'm too hurt.
 k: Please don't ask me right now, {me}. I'll say no, and I'll hate it.
 k: Fix things with me first, {me}. Then I'll help with anything.
+k: I'll do it one day, {me}. Not today. Today I'm the one who needs the favour.
 
 =refuse_fed_up
 n: No.
@@ -867,16 +900,19 @@ n: Not for you.
 n: I'm not helping you.
 n: No. Find another light.
 n: Nothing. You get nothing from me.
+n: No. That word's easy for me now.
 s: No. Absolutely not.
 s: You've got some nerve asking.
 s: Do it yourself. You're good at being alone. You've made sure of it.
 s: Ask the dark. It might answer.
+s: No. And when you need me next, the answer will still be no.
 k: No, {me}. I'm sorry. I'm just done right now.
 k: I can't, {me}. I won't. Not until things change.
 k: Not now, {me}. Please understand. I've got nothing left.
 k: No, {me}. It hurts me too. Apologise, and mean it.
 k: I'm not able to, {me}. Not like this.
 k: Ask me after you've made this right, {me}. Not before.
+k: I hate saying no to you, {me}. And I'm saying it anyway.
 
 =refuse_heal
 n: I'm not healing you right now. I'm sorry. I'm just too upset.
@@ -1661,8 +1697,12 @@ k: Careful, {me}. Be ready before you get close.
 n: Modded elites don't play fair. Watch your flank.
 n: It's an elite, {me}. Don't get sloppy.
 n: Keep some distance until your cooldowns are ready.
+n: That's from the pack's miniboss list, not the vanilla one. It hits like it.
+n: I read its name off the roster. The rest is on you.
 s: There's a miniboss. Go give it a reason to regret existing.
+s: An elite with a name and a bad attitude. Have fun.
 k: Careful, {me}! Make sure your armor and buffs are ready.
+k: I found this one for you. Now don't waste the head start.
 
 # ---------------------------------------------------------------- what it can't know yet, and what it lets slip (WispLoreGate; facts from lore/GROID_LORE_BIBLE.md)
 
@@ -1785,3 +1825,45 @@ k: {me}, you keep picking up {item} anyway. Should I take it off the junk list? 
 n: Haven't seen any {item} in ages. Still want me to keep it away from you? Yes or no.
 n: Quick check: is {item} still junk to you? Yes or no.
 k: Still want {item} kept away, {me}? Yes or no.
+
+# a topic it keeps for a friend (WispMind: the deeper telling needs trust, not just an ask)
+=lore_distrust
+n: I know more than I've said. Stay a while and I'll tell you.
+n: That one I keep for friends. Ask me again when we know each other better.
+n: Mm. Not yet. I don't hand that to just anyone.
+s: Not for you. Not the way things are right now.
+s: I keep that. You haven't earned it.
+s: Ask me again once you've been kind to me.
+
+# "what do you remember about us" (WispRecall.relationship)
+=recap_event
+n: I remember {value}. I remember most things.
+n: There's this, too: {value}.
+s: I remember {value}. I remember everything. It's all I have.
+k: {value}. I think about that one.
+k: That's one I keep: {value}.
+
+=recap_told
+n: And you told me {value}.
+n: You told me {value}. I filed it away.
+s: You told me {value}. I remember it whether I want to or not.
+k: You told me {value}. It's a favourite of mine.
+k: You told me {value}. I kept that.
+
+=recap_short
+n: That's the shape of us, so far. Ask again when we've done more.
+s: That's about all there is between us. So far.
+k: That's us. I could say more, but you know how I feel.
+
+# a small thing done for no reason, for a player it adores (WispDirector.adoring)
+=adore_act
+n: You've been good to me. I noticed. I notice everything.
+n: No reason. I just felt like saying something nice.
+k: I was just thinking how much I like travelling with you.
+k: You don't have to do anything, you know. I'm happy as it is.
+k: Here. No reason. I just wanted you to know.
+
+=adore_gift
+n: Here. I found this. It's yours now: {value}.
+k: This is for you, {me}. {value}. No reason.
+k: Take it. {value}. I insist.

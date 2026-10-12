@@ -10,7 +10,6 @@ import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
@@ -47,7 +46,7 @@ final class WispStash {
 
     /** May this stack leave the pack by itself, to any chest it suits? */
     static boolean movable(ItemStack s) {
-        if (!storable(s) || s.isEnchanted() || EnchantmentHelper.getEnchantments(s).size() > 0) return false;
+        if (!storable(s) || s.isEnchanted()) return false;
         return s.getTag() == null || s.getTag().isEmpty();                    // anything carrying data (a bundle, a map, a potion's brew, a book's text) only goes where its kind already is
     }
 

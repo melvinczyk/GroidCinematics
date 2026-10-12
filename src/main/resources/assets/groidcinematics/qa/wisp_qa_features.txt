@@ -370,9 +370,9 @@ k: Anything that could hurt you, {me}.
 ? no more creeper alerts
 ? you keep warning me about creepers
 n: Say 'stop warning me' and I'll turn warnings off. I'll still help if you ask.
-n: Tell me to stop warning you. I'll hold my tongue about hissing.
-n: I can drop warnings entirely. It's all of them, not just creepers.
-s: Sure. I'll just watch you blow up in silence.
+n: Tell me to stop warning you. I'll hold my tongue about big threats.
+n: I can drop warnings entirely. That's all of them, not just that.
+s: Sure. I'll just watch from afar.
 k: If that's what you want, {me}. But I'll worry.
 
 =feat_stop_warn_all
@@ -408,10 +408,10 @@ k: Gladly, {me}. Say 'warn me again'.
 ? you warned me and nothing happened
 ? why do you keep warning me
 ? why are you so jumpy
-n: I only know what happens near me. Sometimes the danger moves off, or I hear a hiss and it's gone.
+n: I only know what happens near me. Sometimes the danger moves off or it wasn't quite what I thought.
 n: Better to warn too early than too late. I'm a small light, I worry.
-n: A false alarm costs less than a blast. Sorry if it was annoying.
-s: Better a false alarm than a crater. You can thank me later.
+n: A false alarm costs little. I'd rather warn and be wrong.
+s: Better a false alarm than a funeral. You can thank me later.
 k: I'd rather scare you than lose you, {me}.
 
 =feat_why_talking

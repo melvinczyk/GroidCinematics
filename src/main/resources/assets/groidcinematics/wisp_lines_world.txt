@@ -713,3 +713,70 @@ n: I think {me} and {you} were meant to be friends. Both into {fact}. || Fate. O
 n: Do you like {fact} too? I've decided I do, because {me} does. || Same reason. Mine's obsessed. || We're obsessed by association. || Best kind.
 n: Both of ours like {fact}! Both! || I know! I nearly fizzed! || Should we tell them? || They'll work it out. We'll just glow smugly.
 n: Here's a thing {me} and {you} share: {fact}. || Something to talk about, at last. || {me} only says 'huh' to most people. || Mine too. This could change everything.
+
+# {fact} = a foe A's player brought down, {zone} = where. A's wisp brags.
+=ban_brag_slay
+n: Mine felled a {fact} in {zone}. I'm still glowing about it. || Glowing is what you do. || Yes, but proudly. || Fine. Proudly.
+n: {me} took down a {fact} in {zone} today. || Did you help? || I glowed at the crucial moments. || The crucial job, that.
+n: Know what {me} did in {zone}? A {fact}. Down. || You sound pleased. || I am unbearable about it. || Good. Be unbearable to me.
+n: A {fact}, {zone}, and {me} walked out. || Walked, or staggered? || Walked. Mostly. || Then I'm impressed. Mostly.
+n: {zone}. {me}. A {fact}. It didn't end well for the {fact}. || You're gloating. || I'm narrating. || Same voice, though.
+n: Mine beat a {fact} in {zone} and barely broke stride. || Mine would have run. || Mine ran once. Then {me} happened. || That's not a plan.
+n: I have news from {zone}: {me} felled a {fact}. || And you're telling everyone. || Starting with you. || I'm honoured. Truly.
+n: {fact} fell to {me} in {zone}. Alone. || Alone is a choice. || A brave one. || A loud one, anyway.
+
+# {fact} = what A's player found, {zone} = where. A's wisp brags.
+=ban_brag_find
+n: {me} found {fact} in {zone}. I've been glowing about it since. || Found, or stumbled? || Stumbled beautifully. || The best way.
+n: Guess what {me} pulled out of {zone}. {fact}. || Mine's jealous. Loudly. || Mine's jealous quietly. || We're both jealous, then.
+n: There's {fact} in {zone}, if {you} is interested. {me} found it. || You're bragging. || I'm informing. Loudly. || Same thing.
+n: {fact}, from {zone}. {me} cheered. Out loud. || In a cave? || In a cave. The echo knows now. || Everything knows now.
+n: Mine struck {fact} in {zone} today. || Did they share? || With me, obviously. I'm a light. || Do lights need diamonds? || No. But I like being thought of.
+n: {fact} turned up in {zone} for {me}. Right into the pack. || Lucky human. || Lucky wisp. I carried the mood. || Nobody carries the mood like you.
+n: In {zone}, {me} dug up {fact}. || And? || And did a small dance. I joined. Badly. || You can't dance. || I can, technically.
+
+# {fact} = a foe B's player fell to, {zone} = where. A's wisp sneers.
+=ban_trash_fall
+n: I hear {you} fell to a {fact} in {zone}. || It was a big {fact}. || It was a {fact}. Mine faces those too. || Go on, then.
+n: {you} lost to a {fact} in {zone}. Mine would never. || Mine would. Mine has. || Then say that instead. || No.
+n: A {fact}, in {zone}, and {you} came off worse. || Rude. || Honest. There's a difference. || Barely.
+n: Mine walked out of {zone}. {you} was carried. || Once. || By a {fact}. || ...Fine. Once.
+n: {you} died in {zone}. To a {fact}. || Mine died there too. || To what? || A {fact}, actually. || Then we'll call it even.
+n: I won't say what happened to {you} in {zone}. || A {fact}, then. || A {fact}. || You could have just said.
+n: Word from {zone}: {you} met a {fact} and lost. || Stop. || I'm only reporting. || You're smiling.
+n: {you} and a {fact} in {zone}. You can guess which one got up. || That's cold. || It's {zone}. It's cold there.
+
+# {fact} = a foe the player once beat here; said on walking back into the place
+=deed_here_slay
+n: Remember the {fact} you put down right here? I was glowing so hard.
+n: This is the spot. You and that {fact}. I kept a note.
+n: We won here. Against a {fact}. I have it written down somewhere.
+s: I remember the {fact} you beat here. I'm still choosing to be impressed.
+s: The {fact} fell right about here. I haven't forgotten. Probably neither have you.
+k: Best fight I've seen was right here. That {fact} never stood a chance.
+k: Right here. You, a {fact}, and a very proud light.
+
+# {fact} = a foe they barely survived here
+=deed_here_close
+n: Remember the {fact} that nearly had you here? I do. Constantly.
+n: This is where the {fact} almost finished you. Let's not repeat it.
+s: You nearly lost to a {fact} right about here. I'm still annoyed about it.
+s: The {fact} almost had you, right here. I'd rather not remember. I do.
+k: This is where you very nearly fell to a {fact}. You didn't. I'm proud and furious.
+
+# {fact} = a foe they fell to here
+=deed_here_death
+n: This is where the {fact} got you. I remember the spot.
+n: You fell right about here. To a {fact}. I kept the place in mind.
+s: I remember the {fact} from here. Bad day.
+s: Right about here is where {fact} won. I've never liked this spot.
+k: This is where that {fact} got you. Bad day, that one.
+
+# {fact} = what they found here
+=deed_here_find
+n: You found {fact} right about here. I remember the noise.
+n: This is the spot. {fact}, and you, and a lot of cheering.
+s: I remember {fact} from around here. You were pleased with yourself.
+s: Right here is where {fact} turned up. A good day, that.
+k: This is the place. {fact}, right about here. I glowed so hard.
+k: You dug up {fact} here. Best day we've had in a while.

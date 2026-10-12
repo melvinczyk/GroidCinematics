@@ -53,7 +53,7 @@ import java.util.UUID;
  * (a host musters or marches in, a camp, a Soul Rider (and near), an envoy, their own clone, a hunt of hounds, their heat climbing) and says so in a
  * speech bubble. It also <b>helps</b>: it <i>marks</i> the Standard-Bearer, Binder, Clerk, Drummer and Withered Beast when one is near
  * ({@link #scout}), spares a <i>spark</i> of Regeneration when the player is nearly dead in a fight, leads them back to their <i>grave</i>, senses
- * what is around them ({@link #hazards}: creepers behind, drowning, worn gear, hunger, unlooted chests and spawners) and answers questions
+ * what is around them (creepers behind, drowning, worn gear, hunger, unlooted chests and spawners) and answers questions
  * ({@link WispMind}). It is rationed: each kind has its own cooldown, the small remarks share a global gap, and it speaks idly only now and then.
  *
  * <p><b>It keeps to its player's wishes</b> ({@link Mood}). A player who has said nothing gets it for a short while when something is up and a friendly
@@ -100,7 +100,7 @@ public final class Wisps {
     }
 
     private static final String MET = "GroidWispMet", CD = "GroidWispCd_", OFF = "GroidWispOff", MOOD = "GroidWispMood", BOND = "GroidWispBond", NEXT = "GroidWispNext",
-            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap", MARKED = "GroidWispMarked", MARKED_SAID = "GroidWispMarkedSaid", AWAY = "GroidWispAway", REMARK = "GroidWispRemark";
+            TAUGHT = "GroidWispTaught", HINTS = "GroidWispHints", GAP = "GroidWispGap", AWAY = "GroidWispAway", REMARK = "GroidWispRemark";
     private static final int GAP_TICKS = 20 * 25, FOND_AFTER = 3;
     private static final Map<UUID, UUID> LIVE = new HashMap<>();           // player -> their wisp
     /** Where, when (overworld game time) and to what a player last died; kept on the player so it survives restarts. */
@@ -201,8 +201,8 @@ public final class Wisps {
             case WELL -> new String[]{"The ground's pulling! Get out of the ring, or jump when it bursts!", "A well! Run OUT, don't fight it!"};
             case ABSORB -> new String[]{"Your golden hearts are gone. It burns them off. Don't lean on them, it won't let you.", "No absorption near him. It all goes. Fight with what you've got."};
             case RIDERDOWN -> new String[]{"The horse is down! The knight's up, and he's worse on foot. Watch his feet.", "He's off the horse. Now he's angry. Stay out of the ring."};
-            case AIR -> new String[]{"AIR! Up, now!", "You're drowning! Surface!", "Bubbles! You're out of bubbles!", "Up! UP! You need air!"};
-            case CREEPER -> new String[]{"Creeper! Right behind you!", "That hissing is behind you!", "Hsss! Hsss! Move!", "Creeper! Don't turn around, run!"};
+            case AIR -> new String[]{};
+            case CREEPER -> new String[]{};
             case GRAVETIME -> new String[]{"Your things are about to vanish. They're %s. Run.", "A minute left on your stuff. It's %s. Go!", "Clock's ticking on your gear: %s. Hurry."};
             case WARDEN -> new String[]{"WARDEN. Don't move. Sneak. Don't make a sound.", "Something huge is listening. Sneak, and back away slowly.", "It's a Warden! Quiet! Sneak! Go around!"};
             case EYE -> new String[]{
@@ -745,21 +745,9 @@ public final class Wisps {
     /** Things that are happening this second: a creeper hissing behind them, no air. */
     private static void urgentSenses(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || WispBrain.paused(p, WispBrain.WARN, level.getGameTime())) return;
-        if (p.isEyeInFluid(FluidTags.WATER) && p.getAirSupply() < 60 && !p.canBreatheUnderwater()) warn(p, Kind.AIR);
         if (!level.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, p.getBoundingBox().inflate(22), wd -> wd.isAlive() && wd.getTarget() != null).isEmpty()) {
             warn(p, Kind.WARDEN);
             return;
-        }
-        for (net.minecraft.world.entity.monster.Ghast g : level.getEntitiesOfClass(net.minecraft.world.entity.monster.Ghast.class, p.getBoundingBox().inflate(48), g -> g.isAlive() && g.getTarget() == p && g.distanceToSqr(p) > 100)) {
-            warn(p, Kind.GHAST);
-            return;
-        }
-        for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(7), c -> c.isAlive() && c.getSwelling(1F) > 0.05F)) {
-            Vec3 to = c.position().subtract(p.position()).normalize();
-            if (p.getLookAngle().dot(to) < 0.3) {
-                warn(p, Kind.CREEPER);
-                return;
-            }
         }
     }
 
@@ -783,7 +771,7 @@ public final class Wisps {
             d.putLong(NEXT, now + 20L * 60 * 4);                                   // the first, a few minutes into their play
             return;
         }
-        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -35) return;
+        if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -50) return;      // hurt or worse: no friendly visits
         double every = mins * 60.0 * 20.0 * (mood == Mood.FOND ? 0.5 : 1.0);
         d.putLong(NEXT, now + (long) (every * (0.8 + level.random.nextDouble() * 0.7)));
         Wisp w = create(level, p, false);
@@ -889,8 +877,13 @@ public final class Wisps {
         var key = ForgeRegistries.BLOCKS.getKey(e.getState().getBlock());
         if (key == null) return;
         String b = key.getPath();
-        if (b.contains("diamond_ore")) WispNews.add(p, "find", "diamonds");
-        else if (b.equals("ancient_debris")) WispNews.add(p, "find", "ancient debris");
+        if (b.contains("diamond_ore")) {
+            WispNews.add(p, "find", "diamonds");
+            WispDeeds.record(p, "find", "diamonds", e.getPos());
+        } else if (b.equals("ancient_debris")) {
+            WispNews.add(p, "find", "ancient debris");
+            WispDeeds.record(p, "find", "ancient debris", e.getPos());
+        }
         if (b.contains("diamond_ore")) remark(p, 0.5, 120, "Diamonds! I'm not jealous. I'm shiny too.", "Oh, a diamond. Now I'm the second shiniest thing here.", "Shiny! Keep it. No, really. It's yours.");
         else if (b.equals("ancient_debris")) remark(p, 0.5, 120, "Ancient debris. Now THAT'S a find.", "Netherite, eventually. Someone's been lucky.");
     }
@@ -976,7 +969,7 @@ public final class Wisps {
     static Grave grave(ServerPlayer p) {
         if (!p.getPersistentData().contains(GRAVE)) return null;
         CompoundTag g = p.getPersistentData().getCompound(GRAVE);
-        ResourceKey<Level> dim = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(g.getString("Dim")));
+        ResourceKey<Level> dim = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(g.getString("Dim")));
         return new Grave(dim, new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z")), g.getLong("T"), g.getString("Cause"));
     }
 
@@ -1180,15 +1173,28 @@ public final class Wisps {
         root.then(Commands.literal("chatty").requires(src -> src.hasPermission(2)).executes(c -> mood(c.getSource().getPlayerOrException(), Mood.FOND, c.getSource(), "Your Wisp will stay longer, chat, and visit more.")));
         root.then(Commands.literal("status").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            c.getSource().sendSuccess(() -> Component.literal("Your Wisp is " + mood(p).name().toLowerCase() + " (bond " + p.getPersistentData().getInt(BOND) + "). Say 'wisp, ...' in chat."), false);
+            long now = p.level().getGameTime();
+            c.getSource().sendSuccess(() -> Component.literal("Your Wisp is " + mood(p).name().toLowerCase() + " (bond " + p.getPersistentData().getInt(BOND) + ", " + WispFeelings.tier(p, now).name().toLowerCase()
+                    + " " + Math.round(WispFeelings.regard(p, now)) + "). Say 'wisp, ...' in chat."), false);
             return 1;
         }));
         root.then(Commands.literal("ask").requires(src -> src.hasPermission(2)).then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             String text = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text");
+            WispTalk.Parse pr = WispTalk.parse(text);
+            c.getSource().sendSuccess(() -> Component.literal(String.format(java.util.Locale.ROOT, "[wisp] read '%s' as %s slot='%s' (%.1f)", text, pr.intent(), pr.slot(), pr.score())).withStyle(ChatFormatting.GRAY), false);
+            WispTrace.note(String.format(java.util.Locale.ROOT, "/wisp ask '%s' as %s slot='%s' (%.1f)", text, pr.intent(), pr.slot(), pr.score()));
             WispSense.prepare(text, () -> p.getServer().execute(() -> WispMind.hear(p, text, true)));
             return 1;
         })));
+        root.then(Commands.literal("trace").requires(src -> src.hasPermission(2)).executes(c -> wispTrace(c.getSource(), 25))
+                .then(Commands.argument("lines", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 120)).executes(c -> wispTrace(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "lines")))));
+        root.then(Commands.literal("resync").requires(src -> src.hasPermission(2)).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            WispProgress.resync(p);
+            c.getSource().sendSuccess(() -> Component.literal("[wisp] re-read the pack's boss_kills.json for " + p.getGameProfile().getName() + "."), false);
+            return 1;
+        }));
         root.then(Commands.literal("brain").requires(src -> src.hasPermission(2)).executes(c -> {
             c.getSource().sendSuccess(() -> Component.literal("The Wisp's brain: " + WispSense.status() + "."), false);
             return 1;
@@ -1224,6 +1230,18 @@ public final class Wisps {
             return spotShow(c.getSource());
         }));
         e.getDispatcher().register(spot);
+    }
+
+    /** {@code /wisp trace [lines]}: what the Wisp last heard and said, so a bad answer can be read in chat (dev/operator). */
+    private static int wispTrace(CommandSourceStack src, int n) {
+        var lines = WispTrace.recent(n);
+        if (lines.isEmpty()) {
+            src.sendSuccess(() -> Component.literal("Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here."), false);
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Last " + lines.size() + " Wisp exchanges" + (WispTrace.on() ? "" : " (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)") + ":"), false);
+        for (String l : lines) src.sendSuccess(() -> Component.literal(l).withStyle(ChatFormatting.GRAY), false);
+        return lines.size();
     }
 
     /** Test ({@code /groidlore wispgivetest}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */

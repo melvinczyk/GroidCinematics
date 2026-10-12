@@ -1,8 +1,10 @@
 package com.groid.cinematics.lore.helvar.wisp;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -12,9 +14,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * What the Wisp knows of how far a player has come, and the hints it will give about what is left. It keeps the bosses the player has felled (by group, on the player, so it
- * survives a restart) and, asked "who's next" or "what's left", it never names one: it lets slip one small thing it has heard, in its own voice, from the lore bible's own
- * descriptions of that boss. Where the bible says nothing of a boss, the hint is a plain one about its rank. The ranks are the pack's tiers (Lesser 1 ... Mythic 5).
+ * What the Wisp knows of how far a player has come. It keeps the bosses the player has felled (by group, on the player, so it survives a restart) and, asked "who's next" or
+ * "what's left", it never names one: it lets slip one small thing it has heard, in its own voice, from the lore bible's own descriptions of that boss, or a plain word about
+ * its rank where the bible says nothing. Asked how many minibosses or bosses the player has beaten, or which are left, it reads the pack's own live tables
+ * (kubejs/server_scripts/boss_rewards.js and kubejs/exported/boss_kills.json, straight from the game directory, never bundled) and answers in counts; asked "list them" right
+ * after, the whole list goes to their chat, one line per rank. The ranks are the pack's tiers (Lesser 1 ... Mythic 5; tier 0 is a miniboss).
  */
 final class WispProgress {
     private static final String FELLED = "GroidWispFelled", ROTATE = "GroidWispHintN";
@@ -81,26 +85,51 @@ final class WispProgress {
     private WispProgress() {}
 
     // ------------------------------------------------------------------ the pack's own boss list and what each player has killed
-    // wisp_boss_roster.tsv is the pack's kubejs/exported/bosses.json (id, name, tier; tier 0 = miniboss); wisp_boss_kills.json is boss_kills.json by player uuid, a one-time backfill of
-    // what they felled before this was tracked. The full registry ids a player has beaten are kept on them, beside the group ids above.
+    // Both are the pack's own live files, read from the game directory (beside the mods folder) because the pack always writes them and may add bosses at any
+    // time, so they are never copied into resources: kubejs/server_scripts/boss_rewards.js holds the boss and miniboss tables (id, tier; the trailing comment is
+    // the display name), and kubejs/exported/boss_kills.json holds what each player has felled. The full registry ids a player has beaten are kept on them.
 
     record Entry(String id, String name, int tier) {}
 
     private static final String BEATEN = "GroidWispBeaten", SYNCED = "GroidWispBeatenSync";
     private static java.util.Map<String, Entry> roster;
     private static java.util.Map<String, List<String>> kills;
+    /** The pack's export was read at least once this session (even if this player is not in it): until then a player's one-time merge is left unspent. */
+    private static boolean exportSeen;
 
+    /** The pack's own boss and miniboss tables (kubejs/server_scripts/boss_rewards.js): {@code 'id': tier, // name}. Tier 0 is a miniboss. */
     static synchronized java.util.Map<String, Entry> roster() {
         if (roster != null) return roster;
         roster = new java.util.LinkedHashMap<>();
-        try (var in = WispProgress.class.getResourceAsStream("/assets/groidcinematics/wisp_boss_roster.tsv")) {
-            if (in != null) for (String ln : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\\R")) {
-                String[] f = ln.split("\t");
-                if (ln.startsWith("#") || f.length < 3) continue;
-                roster.put(f[0], new Entry(f[0], f[1], Integer.parseInt(f[2].trim())));
+        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("server_scripts").resolve("boss_rewards.js");
+        try {
+            String js = java.nio.file.Files.readString(f, java.nio.charset.StandardCharsets.UTF_8);
+            var pat = java.util.regex.Pattern.compile("'([^']+)'\\s*:\\s*(\\d+)");                        // 'mod:entity': tier,
+            for (String table : new String[]{"BOSSES", "MINIBOSSES"}) {
+                int at = js.indexOf("var " + table + " = {");
+                if (at < 0) continue;
+                int end = js.indexOf("\n}", at);
+                for (String ln : js.substring(at, end < 0 ? js.length() : end).split("\\R")) {
+                    var m = pat.matcher(ln);
+                    if (!m.find()) continue;
+                    String id = m.group(1), name = "";
+                    int c = ln.indexOf("//");
+                    if (c >= 0) name = ln.substring(c + 2).replaceFirst("^\\s*\\*?\\s*", "").trim();      // the display name is the trailing comment
+                    roster.put(id, new Entry(id, name.isEmpty() ? pretty(id) : name, Integer.parseInt(m.group(2))));
+                }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {}                                                                   // no pack files yet: it knows of no bosses
         return roster;
+    }
+
+    /** A readable name from a registry id, for any entry the pack left uncommented ("cataclysm:amethyst_crab" -> "Amethyst Crab"). */
+    private static String pretty(String id) {
+        int c = id.indexOf(':');
+        String path = (c < 0 ? id : id.substring(c + 1)).replace('_', ' ');
+        StringBuilder b = new StringBuilder();
+        for (String w : path.split(" ")) if (!w.isEmpty())
+            b.append(b.length() == 0 ? "" : " ").append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
+        return b.toString();
     }
 
     static boolean isRosterMiniboss(net.minecraft.resources.ResourceLocation key) {
@@ -115,16 +144,25 @@ final class WispProgress {
         return e != null && e.tier > 0;
     }
 
+    /**
+     * The pack's live export of what every player has felled (kubejs/exported/boss_kills.json, beside the mods folder): {name: {uuid, minibosses:{id:{...}}, bosses:{id:{...}}}}.
+     * Read from the game directory rather than bundled, because the pack always writes it and can add bosses and minibosses at any time, so it is the one unambiguous record.
+     */
     private static synchronized java.util.Map<String, List<String>> kills() {
         if (kills != null) return kills;
         kills = new java.util.HashMap<>();
-        try (var in = WispProgress.class.getResourceAsStream("/assets/groidcinematics/wisp_boss_kills.json")) {
-            if (in != null) for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("exported").resolve("boss_kills.json");
+        try (var in = java.nio.file.Files.newInputStream(f)) {
+            for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+                var rec = e.getValue().getAsJsonObject();
                 List<String> ids = new ArrayList<>();
-                e.getValue().getAsJsonArray().forEach(j -> ids.add(j.getAsString()));
-                kills.put(e.getKey(), ids);
+                for (String section : new String[]{"minibosses", "bosses"})                                   // both count as felled; the roster's tier tells them apart
+                    if (rec.has(section) && rec.get(section).isJsonObject())
+                        for (var m : rec.getAsJsonObject(section).entrySet()) ids.add(m.getKey());
+                kills.put(rec.has("uuid") ? rec.get("uuid").getAsString() : e.getKey(), ids);
             }
-        } catch (Exception ignored) {}
+            exportSeen = true;
+        } catch (Exception ignored) {}                                                                   // no export yet: they have felled nothing the pack knows of
         return kills;
     }
 
@@ -151,8 +189,16 @@ final class WispProgress {
     /** Once per player: what the pack's records say they had already felled becomes what the Wisp knows. */
     private static void sync(ServerPlayer p) {
         if (p.getPersistentData().getBoolean(SYNCED)) return;
+        List<String> ids = kills().getOrDefault(p.getUUID().toString(), List.of());
+        if (!exportSeen) return;                    // the pack's export is not readable yet: leave the one-time merge unspent, for a later session
         p.getPersistentData().putBoolean(SYNCED, true);
-        for (String id : kills().getOrDefault(p.getUUID().toString(), List.of())) markBeaten(p, id);
+        for (String id : ids) markBeaten(p, id);
+    }
+
+    /** Dev/operator ({@code /wisp resync}): forget the once-only merge and read the pack's export again. */
+    static void resync(ServerPlayer p) {
+        p.getPersistentData().remove(SYNCED);
+        sync(p);
     }
 
     /** Names of the pack's bosses (tier 1+) or minibosses (tier 0) this player has felled, strongest first. */
@@ -247,6 +293,77 @@ final class WispProgress {
             if (!g.isEmpty()) out.add((t == 0 ? "Minibosses" : WispText.k(RANK[Math.min(t, 5)]).substring(0, 1).toUpperCase() + WispText.k(RANK[Math.min(t, 5)]).substring(1)) + ": " + names(g, 8) + ".");
         }
         return out;
+    }
+
+    /** What a question about the pack's minibosses or bosses asks, read the same way in both count and list: whether it names minibosses, whether it asks for the ones left, and whether it asks at all. */
+    private static Ask ask(String text) {
+        String said = " " + WispKnowledge.words(text == null ? "" : text) + " ";                       // words(), not tokens(): it unplurals "minibosses" and "elites" properly
+        boolean mini = said.contains(" miniboss ") || said.contains(" mini boss ") || said.contains(" elite ") || said.contains(" sub boss ");
+        boolean left = said.contains(" left ") || said.contains(" remaining ") || said.contains(" remain ") || said.contains(" havent ") || said.contains(" haven t ")
+                || said.contains(" not beat") || said.contains(" to go ") || said.contains(" missing ");
+        boolean got = said.contains(" beat ") || said.contains(" beaten ") || said.contains(" killed ") || said.contains(" slain ") || said.contains(" felled ")
+                || said.contains(" done ") || said.contains(" defeated ") || said.contains(" list ") || said.contains(" count ") || said.contains(" many ") || said.contains(" which ");
+        return new Ask(mini, left, got);
+    }
+
+    private record Ask(boolean mini, boolean left, boolean got) {}
+
+    /**
+     * "Which minibosses have I beaten / are left / how many": it reads the pack's own roster (tier 0) and what this player has felled, and says how far along they are.
+     * Null if the sentence is not that question. Only the pack's minibosses count: the plain-namespace ones are not the pack's.
+     */
+    static List<String> minibosses(ServerPlayer p, String text) {
+        Ask a = ask(text);
+        if (!a.mini || !a.left && !a.got) return null;
+        sync(p);
+        List<Entry> all = new ArrayList<>(), done = new ArrayList<>(), not = new ArrayList<>();
+        for (Entry e : roster().values()) if (e.tier == 0 && !e.id.startsWith("minecraft:")) all.add(e);   // the pack's minibosses, not the plain-namespace ones
+        for (Entry e : all) (beaten(p, e.id) ? done : not).add(e);
+        if (done.isEmpty() && !not.isEmpty()) return List.of("None of the pack's " + all.size() + " minibosses yet. They sit one rank below the full bosses.", "Ask 'what's left' if you want a hint about a proper boss.");
+        if (!not.isEmpty()) return List.of(not.size() + " minibosses left on the pack's list: " + names(not, 8) + ".",
+                "That's " + done.size() + " of " + all.size() + " felled. " + (not.size() > 8 ? "More than I can name here." : "Ask again and I'll remember the rest."));
+        return List.of("That's every one of the pack's " + all.size() + " minibosses. All felled.", "The pack's miniboss list is empty. The full bosses are a different matter.");
+    }
+
+    /**
+     * "List them", after a count: the whole list the last answer was about. The bubble only holds a few lines, so the names go to their chat and a short line stays in
+     * it. It reads the last question the same way {@link #minibosses} does: minibosses or full bosses, and the ones felled unless they asked what is left.
+     */
+    static List<String> list(ServerPlayer p, String text) {
+        Ask a = ask(text);
+        boolean mini = a.mini, left = a.left;
+        sync(p);
+        List<Entry> l = new ArrayList<>();
+        int all = 0;
+        for (Entry e : roster().values()) {
+            if (e.id.startsWith("minecraft:")) continue;                 // the plain-namespace ones are not the pack's
+            if (mini != (e.tier == 0)) continue;                          // miniboss when asked about minibosses, the full bosses otherwise
+            all++;
+            if (left != beaten(p, e.id)) l.add(e);                        // left: the ones not felled; otherwise the ones felled
+        }
+        String what = mini ? "minibosses" : "bosses";
+        if (l.isEmpty()) return List.of(left
+                ? "Nothing on the " + what + " list is left. All of it is down."
+                : "None of the pack's " + all + " " + what + " are down yet. Everyone starts somewhere.");
+        line(p, cap(what) + (left ? " still out there" : " felled") + " (" + l.size() + " of " + all + "):", l);
+        return List.of("That's all " + l.size() + " of them, in your chat.", "I don't repeat myself. Much.");
+    }
+
+    /** The whole list, one line per rank, strongest first, straight to chat: a speech bubble would cut it off. */
+    private static void line(ServerPlayer p, String head, List<Entry> l) {
+        p.sendSystemMessage(Component.literal(head).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+        for (int t = 5; t >= 0; t--) {
+            List<String> n = new ArrayList<>();
+            for (Entry e : l) if (e.tier == t && !n.contains(e.name)) n.add(e.name);
+            if (n.isEmpty()) continue;
+            String title = t == 0 ? "Minibosses" : cap(RANK[t]);
+            p.sendSystemMessage(Component.literal(title + " (" + n.size() + "): ").withStyle(ChatFormatting.AQUA)
+                    .append(Component.literal(String.join(", ", n)).withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
+    private static String cap(String s) {
+        return s == null || s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     static List<String> count(ServerPlayer p) {

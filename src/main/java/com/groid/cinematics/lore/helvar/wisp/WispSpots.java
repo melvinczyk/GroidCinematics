@@ -35,7 +35,7 @@ final class WispSpots {
         ListTag l = p.getPersistentData().getList(KEY, Tag.TAG_COMPOUND);
         for (int i = 0; i < l.size(); i++) {
             CompoundTag t = l.getCompound(i);
-            out.add(new Spot(t.getString("Name"), ResourceKey.create(Registries.DIMENSION, new ResourceLocation(t.getString("Dim"))), new BlockPos(t.getInt("X"), t.getInt("Y"), t.getInt("Z"))));
+            out.add(new Spot(t.getString("Name"), ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(t.getString("Dim"))), new BlockPos(t.getInt("X"), t.getInt("Y"), t.getInt("Z"))));
         }
         return out;
     }

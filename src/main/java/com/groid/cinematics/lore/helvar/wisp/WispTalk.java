@@ -8,8 +8,10 @@ import java.util.Map;
 
 /**
  * What a player said to the Wisp, understood without any model: the text is lowercased and split into words, and each {@link Intent} owns a few cue
- * phrases that are looked for in it (a word may be a typo or a speech-to-text slip away: edit distance 1, or 2 for long words; plurals do not matter).
- * The best-scoring intent wins; a structure or a topic named in the sentence is its slot. Pure text in, pure data out (no Minecraft here), so it costs
+ * phrases that are looked for in it (a word may be a typo or a speech-to-text slip away: edit distance 1, or 2 for long words; a plural tail that the typo
+ * ate is put back, so {@code whayts} reads as {@code whats}; short words may gain or lose exactly one letter, {@code lik} as {@code like} and {@code eyou}
+ * as {@code you}, but they never swap letters at equal length). The best-scoring intent wins; a structure or a topic named in the sentence is its slot.
+ * Pure text in, pure data out (no Minecraft here), so it costs
  * microseconds, and anything that can produce a transcript (chat today, a speech-to-text service tomorrow) can feed it.
  */
 public final class WispTalk {
@@ -51,7 +53,7 @@ public final class WispTalk {
     private static final Map<String, String> SLANG = new java.util.HashMap<>();
     /** Words that turn what follows round ("don't leave", "not now"); "no" and "nah" are not here: "no, go away" is a refusal followed by an order. */
     private static final java.util.Set<String> NEGATORS = new java.util.HashSet<>(java.util.Arrays.asList(
-            "dont", "didnt", "doesnt", "wont", "wouldnt", "shouldnt", "couldnt", "cant", "not", "never", "aint", "isnt", "arent", "wasnt", "dnt", "dont"));
+            "dont", "didnt", "doesnt", "wont", "wouldnt", "shouldnt", "couldnt", "cant", "not", "never", "aint", "isnt", "arent", "wasnt", "dnt"));
     /** What a negated request means instead: "don't shut up" is a wish for company. */
     private static final Map<Intent, Intent> NEG_FLIP = new EnumMap<>(Intent.class);
 
@@ -60,12 +62,12 @@ public final class WispTalk {
                 {"hw", "how"}, {"abt", "about"}, {"bc", "because"}, {"cuz", "because"}, {"coz", "because"}, {"dis", "this"}, {"dat", "that"}, {"da", "the"}, {"tha", "the"}, {"wid", "with"}, {"wit", "with"}, {"dem", "them"}, {"em", "them"},
                 {"plz", "please"}, {"pls", "please"}, {"plss", "please"}, {"rn", "now"}, {"atm", "now"}, {"tho", "though"}, {"thru", "through"}, {"gimme", "give me"}, {"lemme", "let me"}, {"gonna", "going"}, {"wanna", "want"}, {"gotta", "got"},
                 {"dunno", "dont know"}, {"idc", "dont care"}, {"smth", "something"}, {"sth", "something"}, {"sumn", "something"}, {"sumthin", "something"}, {"somethin", "something"}, {"nothin", "nothing"}, {"nvm", "nevermind"}, {"nevamind", "nevermind"},
-                {"wtf", "what"}, {"wth", "what"}, {"hlp", "help"}, {"hep", "help"}, {"hlep", "help"}, {"halp", "help"}, {"heal", "heal"}, {"hurtin", "hurting"}, {"dyin", "dying"}, {"lookin", "looking"}, {"comin", "coming"}, {"goin", "going"}, {"gettin", "getting"}, {"pickin", "picking"},
-                {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"ya", "ya"}, {"yh", "yeah"}, {"ye", "yeah"},
-                {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"nope", "nope"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
-                {"imma", "i will"}, {"ima", "i will"}, {"ill", "ill"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
-                {"dont", "dont"}, {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"wasnt", "wasnt"}, {"stahp", "stop"}, {"stap", "stop"}, {"quit", "stop"},
-                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"gtg", "gtg"}, {"omw", "on my way"},
+                {"wtf", "what"}, {"wth", "what"}, {"hlp", "help"}, {"hep", "help"}, {"hlep", "help"}, {"halp", "help"}, {"hurtin", "hurting"}, {"dyin", "dying"}, {"lookin", "looking"}, {"comin", "coming"}, {"goin", "going"}, {"gettin", "getting"}, {"pickin", "picking"},
+                {"collectin", "collecting"}, {"followin", "following"}, {"talkin", "talking"}, {"doin", "doing"}, {"waitin", "waiting"}, {"helpin", "helping"}, {"grabbin", "grabbing"}, {"gatherin", "gathering"}, {"yh", "yeah"}, {"ye", "yeah"},
+                {"yeh", "yeah"}, {"yea", "yeah"}, {"yus", "yes"}, {"yass", "yes"}, {"noo", "no"}, {"ayoo", "ayo"}, {"yoo", "yo"}, {"heyy", "hey"}, {"hii", "hi"}, {"nay", "no"}, {"naw", "nah"}, {"k", "ok"}, {"kk", "ok"}, {"okie", "ok"}, {"okey", "ok"}, {"oke", "ok"}, {"alr", "alright"}, {"ight", "aight"},
+                {"imma", "i will"}, {"ima", "i will"}, {"bout", "about"}, {"cos", "because"}, {"tmrw", "tomorrow"}, {"mins", "minutes"}, {"min", "minute"}, {"sec", "second"}, {"secs", "seconds"}, {"hrs", "hours"}, {"hr", "hour"},
+                {"dnt", "dont"}, {"doesn", "doesnt"}, {"didn", "didnt"}, {"cannot", "cant"}, {"cannt", "cant"}, {"cnt", "cant"}, {"wnt", "wont"}, {"nd", "and"}, {"n", "and"}, {"stahp", "stop"}, {"stap", "stop"}, {"quit", "stop"},
+                {"stopp", "stop"}, {"shutup", "shut up"}, {"shaddup", "shut up"}, {"leavee", "leave"}, {"cmon", "come on"}, {"c'mon", "come on"}, {"comeon", "come on"}, {"omw", "on my way"},
                 {"wyd", "what are you doing"}, {"whatcha", "what are you"}, {"watcha", "what are you"}, {"whatchu", "what are you"}, {"whatsup", "whats up"}, {"whatup", "whats up"}, {"hbu", "how about you"}, {"wbu", "how about you"}, {"hru", "how are you"}, {"howru", "how are you"}, {"wru", "where are you"}};
         for (String[] p : pairs) SLANG.put(p[0], p[1]);
         NEG_FLIP.put(Intent.GO_AWAY, Intent.STAY);
@@ -384,12 +386,25 @@ public final class WispTalk {
         return words = w;
     }
 
-    /** Is {@code said} the cue word {@code cue}, allowing a slip in the longer ones? */
+    /** Is {@code said} the cue word {@code cue}, allowing a slip of the keyboard or the ear? */
     static boolean same(String said, String cue) {
         if (said.equals(cue)) return true;
         if (realWords().contains(said)) return false;
-        if (cue.length() < 5 || said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
-        return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
+        if (slip(said, cue) || !said.endsWith("s") && slip(said + "s", cue)) return true;       // a plural 's' the tokenizer trimmed ("whayts" -> "whayt") is put back
+        return false;
+    }
+
+    /**
+     * One word read as another: a longer one takes one or two slips from its first letter; a short one takes a letter gained or lost ("lik" is "like", "eyou" is
+     * "you"), but not a swap ("ayy" is not "aye"), so short common words are not hauled around.
+     */
+    private static boolean slip(String said, String cue) {
+        if (cue.length() >= 5) {
+            if (said.length() < 4 || Math.abs(cue.length() - said.length()) > 2 || said.charAt(0) != cue.charAt(0)) return false;       // a slip rarely changes the first letter ("night" is not "light")
+            return distance(said, cue) <= (cue.length() >= 9 ? 2 : 1);
+        }
+        if (cue.length() < 3 || said.length() < 3 || Math.abs(cue.length() - said.length()) != 1) return false;
+        return distance(said, cue) <= 1 && (said.charAt(0) == cue.charAt(0) || said.endsWith(cue) || cue.endsWith(said));
     }
 
     private static boolean has(List<String> t, String[] phrase) {

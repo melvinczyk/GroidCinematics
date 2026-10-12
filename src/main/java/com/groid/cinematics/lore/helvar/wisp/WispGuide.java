@@ -6,7 +6,8 @@ import java.util.Locale;
 
 /**
  * "Wisp, help": the Wisp tells you what it does, in its speech bubble, a few short lines at a time: a quick tour first, then a part of it when you ask ("wisp, help fetching",
- * "help places"). Nothing is written to chat: nobody reads a wall of text, and a Wisp that talks is the point.
+ * "help places"). Almost nothing is written to chat: nobody reads a wall of text, and a Wisp that talks is the point. The one exception is a full miniboss or boss list
+ * asked for after a count ("which ones?", "list them all"): a bubble would cut it, so {@link WispProgress#list} sends it to chat, one line per rank.
  */
 final class WispGuide {
     private record Section(String title, String[] keys, String... lines) {}

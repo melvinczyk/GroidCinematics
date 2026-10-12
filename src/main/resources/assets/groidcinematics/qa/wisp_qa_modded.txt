@@ -343,10 +343,39 @@ k: Check your heat with 'wisp, what is my heat', {me}! Rest in a safe base to le
 ? what minibosses exist
 ? which minibosses are in the pack
 ? tell me about the minibosses
+? can you find minibosses
+? how do you find minibosses
+? can you track minibosses
+? will you scan for minibosses
+? can you tell me where the minibosses are
+? do you know where the minibosses are
+? can you search the area for minibosses
+? how do you know where minibosses are
+n: I keep the pack's miniboss list, not the vanilla one. Ask 'where is the nearest miniboss' and I read that list, sweep the area around you, and name the closest few with distances.
 n: The pack features dozens of modded minibosses: Cataclysm's Amethyst Crab, Kobolediator, Coral Golem, Wadjet, and Prowler; Alex's Caves' Hullbreaker and Tremorsaurus; Born in Chaos's Skeleton Thrasher; Mutant Monsters; From The Shadows' Bulldrogioth; and more!
-n: Ask me 'where is the nearest miniboss' anytime, and I'll scan the surrounding area for any in range.
+n: When one is in range I also tell you what the pack recorded about it—damage, tier, whether it levels with distance.
 s: Too many scary elites to count. Mud crabs, mutant zombies, bone thrashers, and subterranean horrors. Pick your poison.
 k: There's an entire roster of dangerous modded elites out there, {me}! I can search the area whenever you're ready for a hunt.
+
+=miniboss_kill_count
+? which minibosses have i killed
+? which minibosses have i beaten
+? what minibosses have i killed
+? what minibosses have i beaten
+? how many minibosses have i killed
+? how many minibosses have i beaten
+? which minibosses are left
+? what minibosses are left
+? what minibosses remain
+? which minibosses remain
+? list the minibosses i killed
+? my miniboss count
+? miniboss kill count
+? have i beaten any minibosses
+n: I keep count against the pack's own list: which of its minibosses you have felled, and which are still out there.
+n: It is separate from the full bosses. A miniboss is the tier below them—ask 'how many bosses have I beaten' for the bigger ledger.
+s: I have a scoreboard for your monster trophies. It is the only paperwork I enjoy.
+k: Every one of them you take down is one more I do not have to worry about, {me}. Keep going.
 
 =cataclysm_minibosses
 ? tell me about cataclysm minibosses

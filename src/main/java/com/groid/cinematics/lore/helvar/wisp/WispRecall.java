@@ -138,9 +138,13 @@ public final class WispRecall {
 
     private static final java.util.Set<String> ASK_NAME = java.util.Set.of("whats my name", "what is my name", "do you know my name", "do you remember my name", "who am i", "say my name", "what do you call me", "remember my name");
 
-    /** "What's my name", "what's my favourite food", "do you remember my dog", "what do you know about me". */
+    private static final String[] RECAP_ASKS = {"about us", "between us", "our friendship", "our history", "our story", "how do you feel about us", "what do you think of us",
+            "tell me about us", "how long have we", "do you remember us", "what are we"};
+
+    /** "What's my name", "what's my favourite food", "do you remember my dog", "what do you know about me", "what do you remember about us". */
     static List<String> recall(ServerPlayer p, String text) {
         String t = WispMemory.plain(text);
+        for (String a : RECAP_ASKS) if (t.contains(a)) return relationship(p);
         List<Note> notes = notes(p);
         List<Note> told = new ArrayList<>();
         for (Note n : notes) if (!n.kind.equals("EVENT")) told.add(n);
@@ -169,6 +173,22 @@ public final class WispRecall {
         for (int i = 0; i < Math.min(4, told.size()); i++) b.append(i == 0 ? "" : i == Math.min(4, told.size()) - 1 ? ", and " : ", ").append(phrase(told.get(i)));
         out.add(cap(b.toString()) + ".");
         return out;
+    }
+
+    /** "What do you remember about us": how it feels about them, one thing they did together, one thing they told it. */
+    static List<String> relationship(ServerPlayer p) {
+        long now = p.serverLevel().getGameTime();
+        List<Note> events = new ArrayList<>(), told = new ArrayList<>();
+        for (Note n : notes(p)) {
+            if (n.kind.equals("EVENT")) events.add(n);
+            else if (!n.kind.equals("NAME")) told.add(n);
+        }
+        List<String> out = new ArrayList<>();
+        out.add(WispFeelings.feeling(WispFeelings.tier(p, now)));
+        if (!events.isEmpty()) out.add(WispLines.say(p, "recap_event", "value", events.get(p.getRandom().nextInt(events.size())).value));
+        if (!told.isEmpty()) out.add(WispLines.say(p, "recap_told", "value", phrase(told.get(p.getRandom().nextInt(told.size())))));
+        if (out.size() == 1) out.add(WispLines.say(p, "recap_short"));
+        return WispMind.L(out.toArray(new String[0]));
     }
 
     private static <T> void Collections_shuffle(List<T> l, RandomSource r) {

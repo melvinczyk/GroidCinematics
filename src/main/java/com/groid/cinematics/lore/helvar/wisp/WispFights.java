@@ -115,6 +115,7 @@ public final class WispFights {
         long now = level.getGameTime();
         if (now - f.last > END) {
             FIGHTS.remove(p.getUUID());
+            if (!f.boss) WispDeeds.fought(p, f.foe, f.foeHp, f.minFrac, f.taken, (now - f.start) / 20);       // a boss is remembered when it falls, not when the scrap ends
             if (p.isAlive() && f.minFrac <= 0.2 && f.taken >= 4 && now - f.start >= 20 * 4)
                 Wisps.remark(p, 0.8, 60, "That was close. You were down to " + Math.max(1, Math.round(f.minFrac * p.getMaxHealth() / 2)) + " heart" + (f.minFrac * p.getMaxHealth() < 3 ? "" : "s") + ". Eat something. Sit down.", "Don't ever do that to me again.", "You're still here. Good. I'd like that to continue.");
             return;

@@ -182,7 +182,7 @@ final class WispStats {
         List<String> extra = new ArrayList<>();
         for (Stat s : stats()) {
             AttributeInstance i = p.getAttribute(s.attr);
-            if (i == null || usual.length == 0) continue;
+            if (i == null) continue;
             boolean listed = false;
             for (String u : usual) listed |= s.id.getPath().equals(u) || s.id.getPath().equals(u.replace("generic.", ""));
             if (!listed && Math.abs(i.getValue() - i.getAttribute().getDefaultValue()) > 0.0005 && !s.id.getPath().contains("reach") && !s.id.getPath().contains("step")) extra.add(pretty(s.id) + " " + show(s, i.getValue()));

@@ -168,7 +168,17 @@ public final class WispBanter {
                 dyn = WispNews.fill(o.script(), WispRecall.call(pa), WispRecall.call(pb));
             }
         }
-        if (dyn == null && pa != pb && level.random.nextInt(10) < 4) dyn = memoryScript(level, pa, pb);           // what each remembers of its own player
+        if (dyn == null && pa != pb && level.random.nextInt(10) < 5) {                                              // what one of them did, or the other's fall, in a particular place
+            WispDeeds.Out o = WispDeeds.script(level, pa, pb);
+            if (o != null) {
+                if (o.swap()) {
+                    ServerPlayer tp = pa; pa = pb; pb = tp;
+                    Wisp tw = a; a = b; b = tw;
+                }
+                dyn = o.script();
+            }
+        }
+        if (dyn == null && pa != pb && level.random.nextInt(10) < 4) dyn = memoryScript(level, pa, pb);
         if (dyn == null && pa != pb && level.random.nextInt(10) < 7) dyn = moodScript(level, pa, pb);
         if (dyn == null) dyn = pa == pb ? null : level.random.nextInt(3) < 2 ? dynamic(level, pa, a, pb, b) : null;
         String[] script = dyn != null ? dyn : SCRIPTS[level.random.nextInt(SCRIPTS.length)];

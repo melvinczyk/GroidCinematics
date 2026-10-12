@@ -74,7 +74,7 @@ public final class AutoShot {
             world = "envoy_test";
             flat = true;
         }
-        if (MODE.equals("wisp") || MODE.equals("wisptalk") || MODE.equals("wisptalk2") || MODE.equals("wispcall") || MODE.equals("wispcontext") || MODE.equals("wispcompanion") || MODE.equals("wispsmart") || MODE.equals("wispsmart2") || MODE.equals("wisplisten") || MODE.equals("wispheart")) {
+        if (MODE.equals("wisp") || MODE.equals("wisptalk") || MODE.equals("wisptalk2") || MODE.equals("wispcall") || MODE.equals("wispcontext") || MODE.equals("wispcompanion") || MODE.equals("wispsmart") || MODE.equals("wispsmart2") || MODE.equals("wisplisten") || MODE.equals("wispheart") || MODE.equals("wispminiboss")) {
             world = "wisp_test";
             flat = true;
         }
@@ -282,6 +282,15 @@ public final class AutoShot {
         }
         if (MODE.equals("riderfight")) {
             LoreShots.riderFightPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("wispminiboss")) {
+            LoreShots.wispMinibossPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

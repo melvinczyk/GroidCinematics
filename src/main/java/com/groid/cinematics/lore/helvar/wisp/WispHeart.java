@@ -35,7 +35,7 @@ final class WispHeart {
 
     static Band band(ServerPlayer p, long now) {
         double r = WispFeelings.regard(p, now);
-        return r >= 50 ? Band.VPOS : r >= 15 ? Band.POS : r >= 5 ? Band.SPOS : r > -15 ? Band.NEUTRAL : r > -35 ? Band.SNEG : r > -60 ? Band.NEG : Band.VNEG;
+        return r >= 76 ? Band.VPOS : r >= 50 ? Band.POS : r >= 26 ? Band.SPOS : r >= -25 ? Band.NEUTRAL : r >= -50 ? Band.SNEG : r >= -75 ? Band.NEG : Band.VNEG;
     }
 
     /** How many asked-for jobs in a row may go without a thanks before it minds: neutral 3, a little either way or fond 2, cold 1. */
@@ -61,6 +61,12 @@ final class WispHeart {
     static String thankedAuto(ServerPlayer p) {
         p.getPersistentData().putDouble(RUN, 0);
         return WispLines.say(p, "thanks_auto");
+    }
+
+    /** They thanked it with nothing owing: no work asked for, no help given. It cannot think what for. */
+    static String thankedNothing(ServerPlayer p) {
+        String line = WispLines.say(p, "thanks_nothing");
+        return line != null ? line : "Thanks. For what, exactly? I haven't done anything.";
     }
 
     /**

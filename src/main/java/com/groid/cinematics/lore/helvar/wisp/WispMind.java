@@ -80,6 +80,7 @@ public final class WispMind {
         final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();     // the rest of "sort my stuff and then turn red", done in turn
         long queueUntil;
         int crowd;                                   // other players close by when this was said
+        boolean alone;                               // no one else about (solo server, or aloud with nobody in earshot): an unnamed line is almost certainly for it
         boolean voice;                               // said aloud (voice chat), not typed
         String did = "";                             // the last thing it did that "nevermind" can take back: junk, fetch, stash, putback, color
         List<String> didThings = List.of();          // for junk: what went on the list
@@ -168,7 +169,9 @@ public final class WispMind {
      */
     static boolean inConvo(ServerPlayer p, long now) {
         Memory m = MEM.get(p.getUUID());
-        if (m == null || now > m.convoUntil) return false;
+        if (m == null) return false;
+        if (m.alone) return true;                    // nobody else to talk to: an unnamed line is meant for it
+        if (now > m.convoUntil) return false;
         if (m.crowd == 0) return true;
         // others are near: only right after it spoke with them does an unnamed line still count; aloud, among two or more others, only its name does
         long window = m.voice ? (m.crowd >= 2 ? 0 : 20 * 8) : (m.crowd >= 2 ? 20 * 10 : 20 * 20);
@@ -180,6 +183,8 @@ public final class WispMind {
         Memory m = MEM.computeIfAbsent(p.getUUID(), k -> new Memory());
         m.crowd = others;
         m.voice = voice;
+        // With nobody else about, an unnamed line is almost certainly for it: no other player is online at all, or (spoken aloud) none is within earshot.
+        m.alone = others == 0 && (p.getServer().getPlayerList().getPlayerCount() <= 1 || voice);
     }
 
     /**
@@ -214,7 +219,7 @@ public final class WispMind {
         if (m == null || m.at != level.getGameTime()) return;              // it was not taken as said to it
         m.queue.addAll(parts.subList(1, parts.size()));
         m.queueUntil = level.getGameTime() + 20 * 180;
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] then {}", m.queue);
+        WispTrace.note("then " + m.queue);
     }
 
     /** A job went unthanked: counted (WispHeart), and what it says if this one tipped it over (only every few, by how it feels), else null. */
@@ -290,7 +295,7 @@ public final class WispMind {
         WispOpinion.noteFrom(p, said);                                         // what they named becomes what "it" is next time
         List<String> toks = WispTalk.tokens(text);
         if (!named && !(convo && convoFits(parse, toks, text, m)) && !followUp(level, p, m, parse, toks, now)) {
-            if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] not for it: '{}' ({} {}, convo {})", said, parse.intent(), parse.score(), convo);
+            WispTrace.note(String.format(java.util.Locale.ROOT, "not for it: '%s' (%s %.1f, convo %s)", said, parse.intent(), parse.score(), convo));
             return;
         }      // not spoken to, and not an answer to it: players talking to each other. It stays quiet.
         m.at = now;
@@ -323,17 +328,23 @@ public final class WispMind {
             Intent i0 = parse.intent();
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
-            if (parse.intent() == Intent.THANKS) {                                       // manners matter, a little at a time (WispHeart)
+            if (parse.intent() == Intent.THANKS) {                                       // manners count, but only for something it actually did
                 boolean auto = now - m.autoAt < 20 * 90, owed = m.owedAt > 0 || now - m.servedAt < 20 * 240;
-                WispFeelings.kindness(p, auto ? 2.5 : owed ? 1 : 0.5, now);
+                String line;
+                if (auto || owed) {                                                       // it helped unasked, or did the job they asked for
+                    WispFeelings.kindness(p, auto ? 2.5 : 1, now);
+                    line = auto ? WispHeart.thankedAuto(p) : WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry"));
+                    if (auto) m.autoAt = -100000;
+                } else {                                                                   // thanked for nothing: it cannot think what for
+                    line = WispHeart.thankedNothing(p);
+                }
                 m.owedAt = 0;
-                String line = auto ? WispHeart.thankedAuto(p) : owed ? WispHeart.thanked(p, now, now <= m.demandUntil && m.demand.equals("sorry")) : null;
-                if (auto) m.autoAt = -100000;
+                m.servedAt = -100000;                                                     // one thanks per job: saying it again earns nothing
+                WispTrace.note(String.format(java.util.Locale.ROOT, "thanked (%s): %s", auto ? "unasked help" : owed ? "a job" : "nothing", line));
                 Wisp wt = line == null ? null : Wisps.existing(level, p);
-                if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] thanked ({}): {}", auto ? "unasked help" : owed ? "a job" : "nothing", line);
                 if (wt != null && !wt.leaving()) {
                     wt.reply(L(line));
-                    wt.emote(Wisp.WIGGLE);
+                    if (auto || owed) wt.emote(Wisp.WIGGLE);
                     m.at = now;
                     m.lastAt = now;
                     return;
@@ -523,7 +534,7 @@ public final class WispMind {
         if (w == null) return;
         String extra = Wisps.engage(w, p, true);
         if (w.inside() && in != Intent.STOP && in != Intent.GIFT && in != Intent.ALERT) w.halt();       // called while glowing inside them: it comes out, or nobody would see it answer
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] heard '{}' as {} {} ({}) regard {}", said, in, parse.slot(), heard.how(), String.format("%.1f", WispFeelings.regard(p, now)));
+        WispTrace.heard(said, in.toString(), parse.slot(), heard.how(), WispFeelings.regard(p, now));
         List<String> out = null;
         String meant = text;                                                  // the request as they now mean it (the next correction is measured against this)
         if (heard.how().equals("carry") && in == Intent.FETCH) {             // "make that 2" after "bring me 5": what it has already brought counts
@@ -578,16 +589,21 @@ public final class WispMind {
     /** In a conversation, is this plain message plausibly for it (a question, a greeting, a command, a short remark, talk of "you")? Long chatter and a bare "ok" are not. */
     private static boolean convoFits(Parse parse, List<String> toks, String text, Memory m) {
         if (toks.isEmpty() || toks.size() > 16) return false;
+        if (m.alone) return true;                                               // no one else about: it is talking to it, however it is put
         Intent in = parse.intent();
         if (m.crowd > 0) {                                                      // among friends: only a clear request or question, short, not to them
             if (in == Intent.UNKNOWN || in == Intent.CHAT || in == Intent.ACK || in == Intent.LAUGH || in == Intent.INSULT) return false;
             if (toks.size() > (m.voice ? 7 : 10) || parse.score() < 2.4 + 0.2 * Math.min(m.crowd, 2) + (m.voice ? 0.2 : 0)) return false;
         }
         if (in != Intent.UNKNOWN) return in != Intent.ACK && in != Intent.YES && in != Intent.NO || m.last != Intent.UNKNOWN || toks.size() <= 3;
-        boolean you = text.contains("?");
+        boolean you = text.contains("?") || !toks.isEmpty() && ASK_LEAD.contains(toks.get(0));     // a question, even without the mark, is for it
         for (String t : toks) you |= t.equals("you") || t.equals("your") || t.equals("yourself") || t.equals("u") || t.equals("ur") || t.equals("my") || t.equals("me") || t.equals("am") || t.equals("i") || t.equals("it");
         return you && toks.size() <= 12 || toks.size() <= 4;
     }
+
+    /** How a question to it usually starts: when it is in a conversation and no one else is about, these are read as meant for it. */
+    private static final Set<String> ASK_LEAD = Set.of("what", "whats", "which", "who", "whos", "whose", "when", "where", "wheres", "why", "how", "is", "are", "was", "were",
+            "do", "does", "did", "can", "could", "would", "will", "should", "any", "anyone", "anybody", "anything");
 
     private static final Set<String> ORDINAL = Set.of("first", "second", "third", "last", "1st", "2nd", "3rd", "both", "all", "each", "every", "either", "latter", "former");
 
@@ -632,11 +648,8 @@ public final class WispMind {
         if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
-        if (TRACE) org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info("[wisp] says {}", out);
+        WispTrace.says(out);
     }
-
-    /** Dev runs (autoshot) log what each message was read as and what it said back, so a test can be read without screenshots. */
-    private static final boolean TRACE = System.getProperty("groidcine.autoshot") != null || Boolean.getBoolean("groidcine.wisptrace");
 
     /** Things that can be asked for again ("again", "one more"). */
     private static boolean repeatable(Intent i) {
@@ -856,10 +869,15 @@ public final class WispMind {
                 return around(level, p, temper);
             case PLAYERS:
                 return WispPlayers.report(level, p, WispPlayers.named(p, WispTalk.tokens(text)), temper);
-            case HELLO:
+            case HELLO: {
                 if (WispTalk.tokens(text).isEmpty()) return L(m.fresh ? "Here! What's up?" : "Yes?");
                 String hi = WispSituation.hello(level, p);
-                return L(hi != null ? hi : any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N));
+                if (hi == null) {
+                    var ht = WispFeelings.tier(p, now);                          // a warm hello when it is fond, a cold one when it is not
+                    hi = ht == WispFeelings.Tier.NEUTRAL ? any(r, mood == Wisps.Mood.FOND ? HI_F : HI_N) : WispFeelings.hello(ht, r);
+                }
+                return L(hi);
+            }
             case ALERT:
                 return WispGifts.aid(level, p, w);
             case STATS:
@@ -878,7 +896,7 @@ public final class WispMind {
                 m.demand = "";
                 if (lately && (before < 0 || hurt >= 1)) return L(WispFeelings.sorryAgain(r));
                 if (before < 0 || hurt >= 1) {
-                    boolean deep = WispFeelings.regard(p, now) < -15 || WispFeelings.grievance(p, now) >= 2;
+                    boolean deep = WispFeelings.regard(p, now) < -25 || WispFeelings.grievance(p, now) >= 2;
                     return L(demanded ? WispFeelings.sorryAsked(deep, r) : WispFeelings.forgive(deep, r));
                 }
                 return L(m.fresh ? "It's fine. I'm back." : any(r, SORRY));
@@ -953,8 +971,10 @@ public final class WispMind {
             }
             case PROGRESS:
                 return WispProgress.next(p);
-            case BOSSCOUNT:
-                return WispProgress.count(p, text);
+            case BOSSCOUNT: {
+                List<String> mini = WispProgress.minibosses(p, text);            // "which minibosses are left": the pack's own list, not the group hints
+                return mini != null ? mini : WispProgress.count(p, text);
+            }
             case DAYS:
                 return WispExtras.days(level, p);
             case ITEMINFO:
@@ -1015,6 +1035,7 @@ public final class WispMind {
             case MORE:
                 return more(level, p, m);
             case LORE:
+                if (!trusts(p, level.getGameTime()) && TRUSTED.contains(parse.slot())) return L(WispLines.say(p, "lore_distrust"));
                 return lore(level, p, parse.slot(), 0);
             default:
                 return unknown(parse, m, level, p, w, text);
@@ -1026,8 +1047,8 @@ public final class WispMind {
     static {
         TOGGLE_ON.put("highlight", new String[]{"Highlighting is back on. Ordinary mobs near you only; never bosses.", "Okay, I'll light up what's hunting you again. Small things only."});
         TOGGLE_OFF.put("highlight", new String[]{"Okay, no more highlighting. Say 'start highlighting again' if you miss it.", "Done: I won't make anything glow. 'Highlight again' undoes it.", "Lights off for mobs. I'll just look at them."});
-        TOGGLE_ON.put("warn", new String[]{"Warnings are back on: creepers, drowning, the Warden, ghasts.", "Okay, I'll shout when something's about to go wrong again."});
-        TOGGLE_OFF.put("warn", new String[]{"Okay, I'll stop warning you about creepers, drowning and the like. 'Start warning me again' undoes it. (I'll still help if you shout.)", "Fine. Your funeral. 'Warn me again' if you change your mind."});
+        TOGGLE_ON.put("warn", new String[]{"Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the King and the Eye, the Withered Beast, Brand/Wells, clones, MUSTER/CAMP, Warden, and other dangerous events.", "Okay, I'll shout when something worth your attention is closing in."});
+        TOGGLE_OFF.put("warn", new String[]{"Okay, I'll keep quiet about big threats. 'Start warning me again' undoes it. (I'll still help if you shout.)", "Fine. I'll only speak when it really can't be ignored. 'Warn me again' if you change your mind."});
         TOGGLE_ON.put("quips", new String[]{"Comments are back. Brace yourself.", "Okay, I'll say something about fights and finds again."});
         TOGGLE_OFF.put("quips", new String[]{"Okay, no more comments on fights, kills or what you craft. 'Start commenting again' undoes it.", "Fine. I'll keep my opinions to myself. For now."});
         TOGGLE_ON.put("lore", new String[]{"Lore hints are back on. I'll let the odd thing slip.", "Okay, I'll tell you things when you reach them again."});
@@ -1394,7 +1415,7 @@ public final class WispMind {
         if (now < d.getLong(LOOKED)) return L("Give me a moment. Looking far makes me flicker.");
         d.putLong(LOOKED, now + 20 * 45);
         var reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        var holder = reg.getHolder(ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("minecraft", id)));
+        var holder = reg.getHolder(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("minecraft", id)));
         if (holder.isEmpty()) return L("I can't feel any of those in this world.");
         var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder.get()), p.blockPosition(), 48, false);
         if (found == null) return L("Nothing of the kind within a long walk. Try somewhere else.");
@@ -2083,6 +2104,14 @@ public final class WispMind {
 
     // ---------------------------------------------------------------- what it knows of Helvar
 
+    /** The topics it only opens up on for someone it has warmed to; everything else it will tell anyone who asks (a companion that hoards the useful things is no use). */
+    private static final Set<String> TRUSTED = Set.of("helvar");
+
+    /** Whether they are friend enough for the things it keeps to itself. */
+    private static boolean trusts(ServerPlayer p, long now) {
+        return WispFeelings.tier(p, now).ordinal() <= WispFeelings.Tier.FRIENDLY.ordinal();
+    }
+
     private static final Map<String, String[][]> LORE = new HashMap<>();
 
     private static void lore(String topic, String[] first, String... more) {
@@ -2141,7 +2170,11 @@ public final class WispMind {
     }
 
     private static List<String> more(ServerLevel level, ServerPlayer p, Memory m) {
+        // "list them", after a count: the whole list goes to their chat, the bubble only holds a few lines
+        if (m.last == Intent.BOSSCOUNT) return WispProgress.list(p, m.lastText);
+        if (m.last == Intent.PROGRESS) return WispProgress.next(p);                 // another hint about what's left, the same as asking again
         if (m.last == Intent.LORE && m.stage == 0 && LORE.containsKey(m.slot)) {
+            if (!trusts(p, level.getGameTime())) return L(WispLines.say(p, "lore_distrust"));       // the deeper telling is for a friend, not an acquaintance
             m.stage = 1;
             return lore(level, p, m.slot, 1);
         }

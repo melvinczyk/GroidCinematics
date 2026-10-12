@@ -86,6 +86,8 @@ final class WispKnowledge {
             case "wolves" -> "wolf";
             case "silverfish", "sheep", "fish", "cod", "salmon" -> w;
             case "piglins" -> "piglin";
+            case "bosses" -> "boss";                       // not "bosse": the "ss" is part of the noun
+            case "minibosses", "mini-bosses" -> "miniboss";
             default -> w.endsWith("ies") ? w.substring(0, w.length() - 3) + "y" : w.endsWith("es") && (w.endsWith("ches") || w.endsWith("shes") || w.endsWith("xes")) ? w.substring(0, w.length() - 2)
                     : w.endsWith("s") && !w.endsWith("ss") && w.length() > 3 ? w.substring(0, w.length() - 1) : w;
         };

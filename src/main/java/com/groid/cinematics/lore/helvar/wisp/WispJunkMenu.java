@@ -80,7 +80,7 @@ final class WispJunkMenu extends ChestMenu {
             case COMMON -> {
                 List<Item> l = new ArrayList<>();
                 for (String id : COMMON_IDS) {
-                    Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", id));
+                    Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", id));
                     if (it != null && it != Items.AIR && !l.contains(it)) l.add(it);
                 }
                 return l;
@@ -122,10 +122,8 @@ final class WispJunkMenu extends ChestMenu {
             Item it = shown.get(at);
             ItemStack s = new ItemStack(it);
             boolean junk = WispJunk.listed(player, it);
-            if (junk) {
-                s.enchant(Enchantments.UNBREAKING, 1);
-                s.getOrCreateTag().putInt("HideFlags", 127);
-            } else s.getOrCreateTag().putInt("HideFlags", 127);
+            if (junk) s.enchant(Enchantments.UNBREAKING, 1);
+            s.getOrCreateTag().putInt("HideFlags", 127);
             ListTag l = new ListTag();
             l.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(junk ? "JUNK: click to keep picking it up" : "Click to declare it junk").withStyle(st -> st.withItalic(false).withColor(junk ? ChatFormatting.RED : ChatFormatting.GREEN)))));
             var key = ForgeRegistries.ITEMS.getKey(it);
@@ -170,7 +168,7 @@ final class WispJunkMenu extends ChestMenu {
                 if (at < shown.size()) {
                     Item it = shown.get(at);
                     boolean now = WispJunk.toggle(player, it, player.serverLevel().getGameTime());
-                    player.playNotifySound(now ? net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.get() : net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.get(), net.minecraft.sounds.SoundSource.MASTER, 0.5F, now ? 0.8F : 1.2F);
+                    player.playNotifySound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.get(), net.minecraft.sounds.SoundSource.MASTER, 0.5F, now ? 0.8F : 1.2F);
                 }
             } else if (slot < 49 && slot - 45 < 4) {
                 tab = slot - 45;

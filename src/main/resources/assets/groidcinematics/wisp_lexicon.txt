@@ -9719,6 +9719,18 @@ C|RECALL|3.0|do you remember me
 C|RECALL|3.0|what do you call me
 R|RECALL|3.0|(what is|whats|what|do you know|do you remember|tell me) my (favou?rite|fav|fave)( [a-z]+)?
 R|RECALL|3.0|do you (still )?remember (that |when |my |what )
+C|RECALL|3.0|what do you remember about us
+C|RECALL|3.0|what do you know about us
+C|RECALL|3.0|tell me about us
+C|RECALL|3.0|our history
+C|RECALL|3.0|our story
+C|RECALL|3.0|our friendship
+C|RECALL|3.0|what are we
+C|RECALL|3.0|do you remember us
+C|RECALL|3.0|how do you feel about us
+C|RECALL|3.0|what do you think of us
+C|RECALL|3.0|how long have we known each other
+C|RECALL|3.0|how long have we known one another
 C|FORGET|3.2|forget what i told you
 C|FORGET|3.2|forget everything i told you
 C|FORGET|3.2|forget everything i said
@@ -10593,3 +10605,120 @@ C|WHO|3.0|are you alive
 C|WHO|3.0|give me your name
 C|WHO|3.0|what kind of creature are you
 C|WHO|3.0|who is this
+# Added: world-aware scans and the miniboss roster (modded stuff the players ask about)
+C|MOBCHECK|3.0|where are the minibosses
+C|MOBCHECK|3.0|where are the nearest minibosses
+C|MOBCHECK|3.0|where are the closest minibosses
+C|MOBCHECK|3.0|where are all the minibosses
+C|MOBCHECK|3.0|where are the bosses
+C|MOBCHECK|3.0|where are the nearest bosses
+C|MOBCHECK|3.0|where are the closest bosses
+C|MOBCHECK|3.0|where are all the bosses
+C|MOBCHECK|3.0|any minibosses in the area
+C|MOBCHECK|3.0|any bosses in the area
+C|MOBCHECK|3.0|any minibosses close by
+C|MOBCHECK|3.0|any bosses close by
+C|MOBCHECK|3.0|is there a miniboss close by
+C|MOBCHECK|3.0|is there a boss close by
+C|MOBCHECK|3.0|any modded minibosses nearby
+C|MOBCHECK|3.0|any modded bosses nearby
+C|MOBCHECK|3.0|what modded minibosses are near
+C|MOBCHECK|3.0|what modded bosses are near
+C|MOBCHECK|3.0|nearest elites
+C|MOBCHECK|3.0|any elites around
+C|MOBCHECK|3.0|how many minibosses are nearby
+C|MOBCHECK|3.0|how many bosses are nearby
+C|MOBCHECK|3.0|how many minibosses are near me
+C|MOBCHECK|3.0|how many bosses are near me
+C|BOSSCOUNT|3.0|which minibosses have i beaten
+C|BOSSCOUNT|3.0|which minibosses have i killed
+C|BOSSCOUNT|3.0|what minibosses have i beaten
+C|BOSSCOUNT|3.0|what minibosses have i killed
+C|BOSSCOUNT|3.0|how many minibosses have i killed
+C|BOSSCOUNT|3.0|how many minibosses have i beaten
+C|BOSSCOUNT|3.0|list the minibosses i beat
+C|BOSSCOUNT|3.0|list the minibosses i killed
+C|BOSSCOUNT|3.0|my miniboss count
+C|BOSSCOUNT|3.0|miniboss kill count
+C|BOSSCOUNT|3.0|which minibosses are left
+C|BOSSCOUNT|3.0|what minibosses are left
+C|BOSSCOUNT|3.0|what minibosses remain
+C|BOSSCOUNT|3.0|which minibosses remain
+C|BOSSCOUNT|3.0|what minibosses havent i killed
+C|BOSSCOUNT|3.0|which minibosses havent i beaten
+C|BOSSCOUNT|3.0|how many minibosses are left
+C|BOSSCOUNT|3.0|how many minibosses left
+C|BOSSCOUNT|3.0|how many minibosses have we killed
+C|BOSSCOUNT|3.0|how many minibosses have we beaten
+C|BOSSCOUNT|3.0|how many minibosses have we defeated
+C|BOSSCOUNT|3.0|which minibosses have we killed
+C|BOSSCOUNT|3.0|which minibosses have we beaten
+C|BOSSCOUNT|3.0|which minibosses have we defeated
+C|BOSSCOUNT|3.0|what minibosses have we killed
+C|BOSSCOUNT|3.0|what minibosses have we beaten
+C|BOSSCOUNT|3.0|what minibosses have we defeated
+C|BOSSCOUNT|3.0|how many minibosses have i defeated
+C|BOSSCOUNT|3.0|which minibosses have i defeated
+C|BOSSCOUNT|3.0|what minibosses have i defeated
+C|BOSSCOUNT|3.0|list the minibosses we beat
+C|BOSSCOUNT|3.0|list the minibosses we killed
+C|BOSSCOUNT|3.0|minibosses we killed
+C|BOSSCOUNT|3.0|minibosses we beat
+C|BOSSCOUNT|3.0|how many mini bosses have we killed
+C|BOSSCOUNT|3.0|how many mini bosses have we beaten
+C|BOSSCOUNT|3.0|how many bosses have we killed
+C|BOSSCOUNT|3.0|how many bosses have we beaten
+C|BOSSCOUNT|3.0|how many bosses have we defeated
+C|BOSSCOUNT|3.0|which bosses have we killed
+C|BOSSCOUNT|3.0|which bosses have we beaten
+C|BOSSCOUNT|3.0|what bosses have we killed
+C|BOSSCOUNT|3.0|what bosses have we beaten
+
+# Added: fighting words for the count, and "list them" as a follow-up to a count or a hint (MORE carries the topic over)
+C|BOSSCOUNT|3.0|what bosses have we fought
+C|BOSSCOUNT|3.0|which bosses have we fought
+C|BOSSCOUNT|3.0|what bosses have i fought
+C|BOSSCOUNT|3.0|which bosses have i fought
+C|BOSSCOUNT|3.0|how many bosses have we fought
+C|BOSSCOUNT|3.0|what bosses have we slain
+C|BOSSCOUNT|3.0|which bosses have we slain
+C|BOSSCOUNT|3.0|what bosses have i slain
+C|BOSSCOUNT|3.0|how many bosses have we slain
+C|BOSSCOUNT|3.0|what bosses have we felled
+C|BOSSCOUNT|3.0|which bosses have we felled
+C|BOSSCOUNT|3.0|what bosses have i felled
+C|BOSSCOUNT|3.0|bosses we fought
+C|BOSSCOUNT|3.0|bosses i fought
+C|BOSSCOUNT|3.0|bosses we have fought
+C|BOSSCOUNT|3.0|bosses we have beaten
+C|BOSSCOUNT|3.0|bosses we have killed
+C|BOSSCOUNT|3.0|bosses we have defeated
+C|BOSSCOUNT|3.0|list the bosses we fought
+C|BOSSCOUNT|3.0|list the bosses we beat
+C|BOSSCOUNT|3.0|what minibosses have we fought
+C|BOSSCOUNT|3.0|what minibosses have i fought
+C|BOSSCOUNT|3.0|which minibosses have we fought
+C|BOSSCOUNT|3.0|which minibosses have i fought
+C|BOSSCOUNT|3.0|how many minibosses have we fought
+C|BOSSCOUNT|3.0|what minibosses have we slain
+C|BOSSCOUNT|3.0|which minibosses have we slain
+C|BOSSCOUNT|3.0|minibosses we fought
+C|BOSSCOUNT|3.0|minibosses we have fought
+C|BOSSCOUNT|3.0|list the minibosses we fought
+C|MORE|2.4|list them
+C|MORE|2.4|list them all
+C|MORE|2.4|list all of them
+C|MORE|2.4|list the rest
+C|MORE|2.4|name them
+C|MORE|2.4|name them all
+C|MORE|2.4|the full list
+C|MORE|2.2|all of them
+C|MORE|2.2|which ones
+C|MORE|2.2|which ones are left
+C|MORE|2.2|what are they
+C|MORE|2.2|what were they
+C|MORE|2.2|tell me all
+C|MORE|2.2|tell me all of them
+C|MORE|1.8|the rest
+C|MORE|1.8|and the rest
+C|MORE|1.8|the others

@@ -34,6 +34,8 @@ minecraft {
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
                 args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
             }
+            // ./gradlew runClient -Pwisptrace : write every Wisp exchange to the log and run/logs/wisp_trace.log (also shown by /wisp trace)
+            if (project.hasProperty('wisptrace')) property 'groidcine.wisptrace', 'true'
         }
         server { args '--nogui' }
     }
