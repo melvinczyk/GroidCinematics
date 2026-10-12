@@ -43,3 +43,15 @@ purge my junk list
 remove everything from my junk list
 take it all off my junk list
 nothing is junk anymore
+junk menu
+open the junk menu
+manage my junk
+let me pick what is junk
+i want to declare junk
+how do i declare junk
+what items can i mark as junk
+edit my junk list
+junk gui
+can i see a junk menu
+show me the junk menu
+mark items as junk

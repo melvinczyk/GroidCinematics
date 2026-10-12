@@ -46,6 +46,10 @@ public final class Whisper {
 
     private Whisper() {}
 
+    public static String modelNameOf(File dir) {
+        return modelName(dir);
+    }
+
     public static boolean present(File dir) {
         return new File(dir, "whisper-jni.jar").isFile() && new File(dir, "model.bin").isFile();
     }

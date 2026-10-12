@@ -110,7 +110,7 @@ public final class WispJunk {
     static boolean asks(String text) {
         WispJunkAsk.Q q = WispJunkAsk.read(text);
         if (q == null) return false;
-        if (q.act() == WispJunkAsk.Act.LIST || q.act() == WispJunkAsk.Act.CLEAR) return true;
+        if (q.act() == WispJunkAsk.Act.LIST || q.act() == WispJunkAsk.Act.CLEAR || q.act() == WispJunkAsk.Act.MENU) return true;
         for (String t : q.things()) if (item(t) != null) return true;
         return false;
     }
@@ -128,7 +128,11 @@ public final class WispJunk {
                     if (it != null) names.add(WispItems.name(it).toLowerCase(java.util.Locale.ROOT));
                 }
                 show(p);
-                return WispMind.L("Your junk list is in chat. Click one to take it off.");
+                return WispMind.L("Your junk list is in chat. Click one to take it off, or say 'junk menu' to pick more.");
+            }
+            case MENU -> {
+                WispJunkMenu.open(p);
+                return WispMind.L("Here. Click an item to declare it junk, click it again to keep it.");
             }
             case CLEAR -> {
                 save(p, new ArrayList<>());
@@ -205,9 +209,44 @@ public final class WispJunk {
                             .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(tip)))));
             p.displayClientMessage(line, false);
         }
+        p.displayClientMessage(Component.literal(" [open menu]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/wisp junk menu"))
+                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Pick items to declare junk from a menu")))), false);
         p.displayClientMessage(Component.literal(" [clear all]").withStyle(s -> s.withColor(ChatFormatting.DARK_RED)
                 .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/wisp junk clear"))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Fills in the command; press enter to clear the whole list")))), false);
+    }
+
+    public static void openMenu(ServerPlayer p) {
+        WispJunkMenu.open(p);
+    }
+
+    /** Is this item on their list? */
+    static boolean listed(ServerPlayer p, Item it) {
+        return set(p).contains(it);
+    }
+
+    /** The menu's click: on the list it comes off, off the list it goes on (what they carry already is left alone). True if it is junk now. */
+    static boolean toggle(ServerPlayer p, Item it, long now) {
+        List<Entry> l = load(p);
+        String id = id(it);
+        if (l.removeIf(e -> e.id.equals(id))) {
+            save(p, l);
+            return false;
+        }
+        if (l.size() >= MAX) l.remove(0);
+        l.add(new Entry(id, now, now, 0, 0));
+        save(p, l);
+        return true;
+    }
+
+    static List<Item> items(ServerPlayer p) {
+        List<Item> out = new ArrayList<>();
+        for (Entry e : load(p)) {
+            Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(e.id));
+            if (it != null && it != net.minecraft.world.item.Items.AIR) out.add(it);
+        }
+        return out;
     }
 
     /** Takes one entry off (by item id) from the panel's click; true if it was there. */

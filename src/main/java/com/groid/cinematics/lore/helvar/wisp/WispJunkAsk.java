@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 final class WispJunkAsk {
     private WispJunkAsk() {}
 
-    enum Act {ADD, REMOVE, LIST, CLEAR}
+    enum Act {ADD, REMOVE, LIST, CLEAR, MENU}
 
     /** {@code things}: the items named, as said ("rotten flesh", "seeds"). */
     record Q(Act act, List<String> things) {}
@@ -50,6 +50,11 @@ final class WispJunkAsk {
             + "|^(?:what|which) (?:are you|do you) (?:keeping|keep|stopping|stop) (?:away from me|me from (?:picking up|collecting|grabbing))$"
             + "|^how many (?:junk|trash)(?: items| things)?(?: do i have| are there)?$|^(?:junk|trash) (?:list )?(?:please|status)$|^(?:whats|what is) (?:in )?(?:my )?(?:junk|trash)$"
             + "|^(?:what|which) (?:is|are) (?:my |the )?(?:junk|trash)(?: items| things)?$|^(?:do i have|have i got) (?:any )?(?:junk|trash)(?: list)?$");
+    private static final Pattern MENU = Pattern.compile("^(?:open |show |pull up |bring up |display |give |give me |show me |open up |let me see |let me open |can i see |i want (?:to see |to open |to use |to edit )?)?(?:the |my |a )?(?:junk|trash) (?:menu|gui|screen|window|manager|picker|selector|chooser|settings|options|editor|panel)(?: please)?$"
+            + "|^(?:manage|edit|set up|setup|customi[sz]e|configure|change|update|pick|choose|select|decide|declare|mark|define|sort out|organi[sz]e) (?:my |the |what is |whats |what counts as |what i consider )?(?:junk|trash)(?: list| items| things| menu| settings)?(?: please)?$"
+            + "|^(?:let me |i want to |i would like to |id like to |can i |could i |how do i |how can i |how do you |where do i )(?:pick|choose|select|declare|mark|set|define|manage|edit|decide|say|tell you|tell it|choose) (?:what is|whats|what counts as|which items are|which things are|what items are|what things are|what stuff is|items as|things as|stuff as|items to be|what i want as)? ?(?:junk|trash)(?: items| things| list)?(?: myself| menu| easily| in a menu| from a menu)?$"
+            + "|^(?:what|which) (?:items|things|stuff) (?:can|could|may) (?:i|be|you) (?:mark|set|declare|make|put|choose|pick)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)(?: list)?$|^(?:what|which) (?:can|could) (?:i|be) (?:mark|set|declare|make|put)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)$"
+            + "|^(?:mark|declare|set|choose|pick|select) (?:some |these |those |more )?(?:items|things|stuff) as (?:junk|trash)$|^(?:menu|gui|screen) (?:for|of|to pick|to choose|to manage) (?:my |the )?(?:junk|trash)(?: items| list)?$|^(?:declare|mark|set|choose|pick) (?:items |things |stuff )?(?:as )?(?:junk|trash) (?:from |in |with |using )?(?:a |the )?(?:menu|list|screen|gui)$|^(?:junk|trash) (?:list )?(?:menu|manager)$");
     private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget|purge|flush) (?:out )?(?:all )?(?:of )?(?:my |the )?(?:whole |entire |full )?(?:junk|trash)(?: list| pile| items)?(?: please)?$|^(?:remove|take) (?:everything|all|all of it|it all) (?:off|from|out of) (?:my |the )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
     /** Words that are never an item: "stop collecting" alone is a pause, "I don't want to collect anything" too. */
     private static final java.util.Set<String> NOT_THINGS = java.util.Set.of("it", "that", "this", "them", "things", "stuff", "anything", "everything", "drops", "drop", "loot", "items", "item", "my stuff", "my things",
@@ -64,6 +69,7 @@ final class WispJunkAsk {
     static Q read(String text) {
         String t = plain(text);
         if (t.isEmpty()) return null;
+        if (MENU.matcher(t).matches()) return new Q(Act.MENU, List.of());
         if (CLEAR.matcher(t).matches()) return new Q(Act.CLEAR, List.of());
         if (LIST.matcher(t).matches()) return new Q(Act.LIST, List.of());
         Q q = match(t, REMOVE, Act.REMOVE);
