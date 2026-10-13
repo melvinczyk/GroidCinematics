@@ -2295,11 +2295,36 @@ public final class WispMind {
             m.guessLike = "";
             return L("Did you mean '" + like + "'? Say yes and I'll do it.");
         }
-        if (m.lost >= 4) return null;                                         // it has said enough: it waits until it hears something it knows (typing works too)
-        if (m.lost == 3) return L("I can't make that out. I'll wait until I can. 'Wisp, help' lists what I know.");
-        if (m.lost == 2) return L("I'm just a wisp; I know a few things. 'Wisp, help' lists them.");
-        return L(any(w.getRandom(), new String[]{"Not sure what you mean. 'Wisp, help' lists what I know.", "Hm? I didn't catch that. Try 'wisp, help'.", "I'm just a light. Say it differently?"}));
+        return L(any(w.getRandom(), lostSays(m.lost)));                       // the ladder below: honest about being lost, and never the silent treatment
     }
+
+    /**
+     * What it says when nothing they type lands: the first few say so plainly and point at {@code help}, and after that it stays in the conversation --
+     * asking again, joking about the run, admitting it has nothing -- changing flavour as the run goes on (cycling), never going quiet on them.
+     * Pure, so the CLI can pin it ({@code WispMind --lost}).
+     */
+    static String[] lostSays(int lost) {
+        if (lost >= 4) return LOST[(lost - 4) % LOST.length];
+        if (lost == 3) return new String[]{"I can't make that out. I'll wait until I can. 'Wisp, help' lists what I know."};
+        if (lost == 2) return new String[]{"I'm just a wisp; I know a few things. 'Wisp, help' lists them."};
+        return new String[]{"Not sure what you mean. 'Wisp, help' lists what I know.", "Hm? I didn't catch that. Try 'wisp, help'.", "I'm just a light. Say it differently?"};
+    }
+
+    /** The later rungs of the ladder above (lost 4+): one flavour per rung, a few lines each to pick from, cycling for as long as it goes on. */
+    private static final String[][] LOST = {
+            {"Still lost. Say it another way: I'm a light, not a mind reader.",
+             "That one didn't land either. What is it you're actually after?",
+             "Ask me 'help' and I'll list the edges of what I know."},
+            {"You're testing me, and I respect that, but the confusion is genuine.",
+             "That's a new one. Stranger questions exist, but they're mostly mine.",
+             "This is the bit where you find out what I do when I'm stumped: this."},
+            {"I've got nothing for that. Smaller words, or different ones?",
+             "No idea. I'd rather ask than pretend. Say it again for me?",
+             "That's past my light. What were you hoping I'd say?"},
+            {"Alright, you've thoroughly lost me now. Hello. I'm a wisp. I know about nine things.",
+             "I'm going to assume the keyboard is winning. Say 'help' when it stops.",
+             "Still nothing. My pride is intact. My vocabulary isn't."}
+    };
 
     private static String label(Intent i) {
         return switch (i) {
@@ -2326,6 +2351,28 @@ public final class WispMind {
      * WANT = JOB (a thanks for work it did counts), AUTO (for help it gave unasked), NOTHING (too late: it cannot think what for).
      */
     public static void main(String[] args) throws java.io.IOException {
+        if (args.length == 2 && args[0].equals("--lost")) {
+            int n = 0, bad = 0;
+            java.util.Set<String> all = new java.util.LinkedHashSet<>();
+            for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                if (line.startsWith("#") || line.isBlank()) continue;
+                String[] c = line.split("\t");
+                if (c.length < 3) continue;
+                int lost = Integer.parseInt(c[1].trim()), min = Integer.parseInt(c[2].trim());
+                String[] pool = lostSays(lost);
+                boolean ok = pool.length >= min;
+                for (String s : pool) {
+                    ok &= !s.isBlank() && s.length() <= 160;
+                    all.add(s);
+                }
+                ok &= pool != lostSays(lost + 1);                            // the next lost changes the flavour: no same rung twice running (4+ cycles LOST)
+                n++;
+                if (!ok) bad++;
+                System.out.println((ok ? "  ok   " : "  BAD  ") + String.format("lost=%-3d pool=%d e.g. %s", lost, pool.length, pool[0]));
+            }
+            System.out.println((n - bad) + " of " + n + " rungs of the lost ladder right (it never goes quiet; " + all.size() + " lines in all)");
+            return;
+        }
         if (args.length == 2 && args[0].equals("--thanks")) {
             int n = 0, bad = 0;
             for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
