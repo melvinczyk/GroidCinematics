@@ -34,6 +34,13 @@ GPU = os.environ.get('GROIDCINE_GPU', 'L4')
 WHISPER = os.environ.get('GROIDCINE_WHISPER', 'small')
 
 
+def line_tokens(text):
+    """How long the model may run for one line, from that line's own text: a generous speech rate over its words, plus a
+    constant for every dot (the model holds a pause open in tokens). Kept in step with voice_clone.line_tokens: this
+    image cannot import it."""
+    return int(30 * len(text.split()) + 12 * text.count('.') + 60)
+
+
 def _whisper():
     import os
     os.environ.setdefault('HF_HOME', '/data/hf')
@@ -73,11 +80,13 @@ def transcribe(audio_bytes: bytes, language: str = None) -> dict:
 
 
 @app.function(image=image, gpu=GPU, volumes={'/data': cache}, timeout=3600)
-def clone(refs: dict, lines: list, takes: int = 4) -> dict:
+def clone(refs: dict, lines: list, takes: int = 4, max_new_tokens: int = None) -> dict:
     """refs: {name: [audio bytes, transcript]}, the voices to clone (the same speaker, read calm or worked
     up: the clone copies the delivery of the clip it is given).
-    lines: [{'id', 'text', 'ref', 'language' / 'stt' (optional: what the TTS speaks and Whisper hears), 'instruct' (optional), 'gen' (optional sampling kwargs), 'seed0' (optional:
+    lines: [{'id', 'text', 'ref', 'language' / 'stt' (optional: what the TTS speaks and Whisper hears), 'instruct' (optional), 'gen' (optional sampling kwargs: 'max_new_tokens' is the line's own token budget; a line
+    without one is sized from its own text, never from the longest line beside it), 'seed0' (optional:
     the first take's seed index, to add takes to a line without repeating any)}].
+    max_new_tokens (optional): a default budget for the lines that carry none of their own.
     Returns {id: [{'wav': bytes, 'heard': str, 'seconds': float, 'sim': float}]}."""
     import os
     os.environ['HF_HOME'] = '/data/hf'
@@ -108,6 +117,10 @@ def clone(refs: dict, lines: list, takes: int = 4) -> dict:
     for line in lines:
         out[line['id']] = []
         gen = dict(line.get('gen') or {})
+        # a line is given the tokens its own text needs: the model stops early on a shared cap, and a line of dots,
+        # which it holds open as a pause, is stopped mid-word
+        if 'max_new_tokens' not in gen:
+            gen['max_new_tokens'] = max_new_tokens or line_tokens(line['text'])
         if line.get('instruct'):
             # the Base model's generate takes an instruction prompt too (the VoiceDesign/CustomVoice models are
             # trained on them): a nudge toward the delivery

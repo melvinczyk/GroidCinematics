@@ -173,7 +173,12 @@ power. He has no redemption. He is a villain.
   **Undead Version of Yourself** ✔, raised from a fallen player.
 - **His victims:**
   - **The Possessed Paladin**, a Builder warrior doomed to wander by Helvar's curse. *"One was slain.. A Soul Trapped.."* ✔
-    He becomes **Orion, the Fractured Omen** ✔.
+    He becomes **Orion, the Fractured Omen** ✔. ✎ *(approved 2026-10-12)*: he was **Orion, warden of the Collapsed Kingdom**
+    and its last faithful knight. When Helvar wrote the kingdom's dead into his ledger he wrote the entry in Orion's own name,
+    and the curse came on him for refusing it — his soul belongs to the book now. His knights died in the collapse and became
+    the Haunted, Fractured, Beheaded and Resurrected Knights ✔ that still walk the kingdom, souls stolen into Helvar's service.
+    Two voices ✎ *(G4, 2026-10-12)*: the curse reads through him coldly, Orion pushes back, and at his death the curse is gone
+    and only the man speaks. Scenes built 2026-10-13 (branch `claude/paladin-cinema`).
   - **The Corrupted Champion**, a noble Builder warrior reanimated by Helvar's curse in the Lich Prison ✔. *"Corrupted
     Champion escapes its prison."* ✔
   - **Maledictus**, sealed in the Frosted Prison in the frozen tundra. *(Canon, decided 2026-10-09:)* the two made a
@@ -336,7 +341,7 @@ husks, only shells of what they were. Their own mod's text tells their stories �
 |---|---|
 | **Cursed Pharaoh** | Took the desert, worships the Remnant, raised the bone mobs. |
 | **Ur-Ghast** [R] | The Grown's Nether gatekeeper. |
-| **Possessed Paladin / Orion** | A Builder warrior under Helvar's curse. |
+| **Possessed Paladin / Orion** | A Builder warrior under Helvar's curse; ✎ Orion, warden of the Collapsed Kingdom (2026-10-12). |
 | **Chaos Spawner** | A Builder spawner cursed by Azazel. |
 | **Grave Construct** | A bastardized attempt at the Wither. |
 | **Corpse Warlock** | Helvar's apprentice at the Bloody Altar (Nether), learning reanimation while folding in Azazel's cultic knowledge. |
@@ -579,8 +584,8 @@ on-screen text: inscriptions, ledgers, boot logs), `sound`, `shake`, `fade`, `ti
 | Priority | Bosses | Type |
 |---|---|---|
 | **A: full, story-critical** | Helvar, the Divine Chariot, the True Azazel, Ignis, the Obliterator (and the Dragon's death), the Ward awakening | Intro, phase, death |
-| **B: intro and death** | Netherite Monstrosity, Immortal, Ender Guardian, Scylla, Leviathan, Maledictus, Harbinger, Roaring Knight, Ancient Remnant, Corpse Warlock, Hadean Enforcer | |
-| **C: short intro (≤12 s)** | Titans (Luxtructosaurus, Tremorzilla, Sirok, Nerakyss, Void Worm, Ender Dragon), Fairkeepers, Three Husks, Cursed Pharaoh, Possessed Paladin / Orion, Corrupted Champion, Ashlord, Ur-Ghast, Wither | |
+| **B: intro and death** | Netherite Monstrosity, Immortal, Ender Guardian, Scylla, Leviathan, Maledictus, Harbinger, Roaring Knight, Ancient Remnant, Corpse Warlock, Hadean Enforcer, Possessed Paladin / Orion | |
+| **C: short intro (≤12 s)** | Titans (Luxtructosaurus, Tremorzilla, Sirok, Nerakyss, Void Worm, Ender Dragon), Fairkeepers, Three Husks, Cursed Pharaoh, Corrupted Champion, Ashlord, Ur-Ghast, Wither | |
 | **D: none** | everything else | |
 
 ---
@@ -815,7 +820,7 @@ Then a single low sound, and the Chronicle quietly gains a page written in Build
 | **Ancient Remnant** | Bone mobs chant at the Pharaoh's altar. The sand drains like an hourglass. |
 | **Corpse Warlock** | Bloody Altar ✔. He is reading two books at once, one in each hand. He doesn't notice the player until a corpse he is raising turns to look. |
 | **Hadean Enforcer** | The mod's own dialogue ✔ stays. Add a blue Treacherous Candle in the arena that goes out when it wakes. |
-| **Possessed Paladin / Orion** | The mod's own lines ✔ stay, voiced later. |
+| **Possessed Paladin / Orion** | The mod's own lines ✔ stay ("One was slain..", "A Soul Trapped..", "A Shadow will cover the stars once again", "Now i fight as.. / ..Orion, The Fractured Omen", "I.. / ..Am Free.."), to be voiced by a Brother Corhyn clone in three treatments (curse `c_` / Orion `o_` / freed `f_`). ✎ lines *(approved 2026-10-12)*: *"My soul was written, warrior... free it from the clerk."*, *"Entered."*, *"I am not yours."*, *"Then strike me from it."*, *"Thank you, warrior."*, *"My knights are still in his book. Every one."*, *"He is writing the living now. Before he reaches your name."* Built 2026-10-13: the Cursed Oath (the crypt's soul-lamps going out in strokes of ink over the sleeper, the seal on his breastplate, G5's silent knight at his post), the stinger, Orion (the mod's phase clip, wings out), Released (his soul in the paladin_of_justice skin, his knights kneeling, the ledger struck out — NO ENTRY). |
 | **Corrupted Champion** | Lich Prison ✔. Builder epitaphs on the prison walls. It wakes mid-sentence: *"...for the cities—"* |
 | **Fairkeepers** | Stone grinding. No voice: they are lifeless. Faint serpent hiss from nowhere. |
 | **Ur-Ghast** (death) | No text. A sound like every portal in the world drawing breath at once. |

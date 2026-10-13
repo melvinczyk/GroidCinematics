@@ -96,9 +96,13 @@ def references(boss):
     if boss in FILE_SOURCES:
         # a recording of the voice on disk, cut into clean stretches of speech (no music under it: no demucs)
         path, cuts = FILE_SOURCES[boss]
+        path = os.path.expanduser(path)
+        if not os.path.exists(path):
+            raise RuntimeError('%s: the reference recording is not there (%s): listen to it and set the cuts in '
+                               "FILE_SOURCES['%s'] (tools/voice_clone.py)" % (boss, path, boss))
         os.makedirs(d, exist_ok=True)
         meta = []
-        full = _ffmpeg_load(open(os.path.expanduser(path), 'rb').read())
+        full = _ffmpeg_load(open(path, 'rb').read())
         for i, (a, b, text) in enumerate(cuts):
             clip = full[int(a * SR):int(b * SR)]
             f = '%s_%d.wav' % (boss, i)
@@ -143,6 +147,13 @@ FILE_SOURCES = {
     'hadean': ('~/Desktop/enforcer.mp3', [
         (0.0, 7.44, "If it isn't Nerijus, the Bloody Finger. The end is nigh for you."),
         (19.22, 26.68, 'That alone deserves commendation. I am Yura, hunter of Bloody Fingers, Tarnished.')]),
+    # the Possessed Paladin (Legendary Monsters): Brother Corhyn (Elden Ring), the user's pick (2026-10-13). The three cuts were
+    # chosen mechanically from ffmpeg silencedetect gaps (n=-35dB): each begins and ends in the silence between Corhyn's lines,
+    # so no word is clipped. Listen to them and hand-tune the bounds (and the transcripts) if a cut is not clean enough.
+    'paladin': ('~/Downloads/Elden Ring - Brother Corhyn - All Voice Lines.mp3', [
+        (5.0, 13.4, "I'm Corhyn, a man of the cloth. I teach incantations. The strength granted us by the two fingers."),
+        (16.6, 23.0, 'So that one day, if a tarnished of the Round Table Hold should become Elden Lord.'),
+        (32.4, 40.5, 'Do you still see it? The guidance of grace? You do? Wonderful news!')]),
 }
 
 # which reference lines the clone hears (a long prompt is slow on an 8 GB card and no better): boss -> indices in SOURCES
@@ -214,6 +225,14 @@ def _stt_job(args):
     return ''.join(text).strip(), float(np.mean(words)) if words else 0.0, float(np.min(words)) if words else 0.0
 
 
+def line_tokens(text):
+    """How long the model may run for one line, from that line's own text: a generous speech rate over its words, plus a
+    constant for every dot (the model holds a pause open in tokens, so a line of "..." needs far more room than its
+    word count says). Sizing per line keeps a short line from being capped by the longest line beside it, and keeps a
+    line of pauses from being stopped mid-word."""
+    return int(30 * len(text.split()) + 12 * text.count('.') + 60)
+
+
 def clone(boss, lines, takes, meta, save=None):
     """lines: [{'id', 'text', 'instruct', 'seed0', 'temperature'}]. Every take of every line is one job; jobs go to the GPU
     BATCH at a time across lines (the card does nothing but generate), and each batch's takes are transcribed by a pool of
@@ -254,23 +273,36 @@ def clone(boss, lines, takes, meta, save=None):
     for i in range(0, len(jobs), batch):
         chunk = jobs[i:i + batch]
         torch.manual_seed(1000 * i + 7)
-        longest = max(len(l['text'].split()) for l, _ in chunk)
-        gen = {'temperature': 0.9, 'max_new_tokens': int(12 * (0.9 * longest + 3))}
-        if any(l.get('instruct') for l, _ in chunk):
-            gen['instruct_ids'] = [m._tokenize_texts([m._build_instruct_text(l.get('instruct') or '')])[0] for l, _ in chunk]
-        wavs, sr = m.generate_voice_clone(text=[l['text'] for l, _ in chunk], language=['English'] * len(chunk),
-                                          voice_clone_prompt=prompt * len(chunk), **gen)
-        for (line, k), w in zip(chunk, wavs):
-            wav = np.nan_to_num(np.asarray(w, dtype=np.float32))
-            if sr != SR:
-                wav = librosa.resample(wav, orig_sr=sr, target_sr=SR)
-            path = take_path(boss, line['id'], k)
-            soundfile.write(path, wav, SR, subtype='PCM_16')
-            if ref_emb is not None and np.abs(wav).max() > 1e-4:
-                e = _embedding(m.create_voice_clone_prompt(ref_audio=(wav, SR), x_vector_only_mode=True))
-                if e is not None:
-                    sims[(line['id'], k)] = float(torch.nn.functional.cosine_similarity(e, ref_emb, dim=0))
-            pending[pool.submit(_stt_job, path)] = (line, k, round(len(wav) / SR, 2))
+        # every line asks for the tokens its own text needs (one budget from the longest line used to cap them all: the
+        # short lines stopped early, and lines whose text carries long pauses, "...", got too few and ended mid-word).
+        # The jobs are sorted by length, so the chunk runs in a few runs that ask for the same budget.
+        runs, run, want = [], [], None
+        for job in chunk:
+            budget = line_tokens(job[0]['text'])
+            if run and budget != want:
+                runs.append((want, run))
+                run = []
+            want = budget
+            run.append(job)
+        if run:
+            runs.append((want, run))
+        for want, group in runs:
+            gen = {'temperature': 0.9, 'max_new_tokens': want}
+            if any(l.get('instruct') for l, _ in group):
+                gen['instruct_ids'] = [m._tokenize_texts([m._build_instruct_text(l.get('instruct') or '')])[0] for l, _ in group]
+            wavs, sr = m.generate_voice_clone(text=[l['text'] for l, _ in group], language=['English'] * len(group),
+                                              voice_clone_prompt=prompt * len(group), **gen)
+            for (line, k), w in zip(group, wavs):
+                wav = np.nan_to_num(np.asarray(w, dtype=np.float32))
+                if sr != SR:
+                    wav = librosa.resample(wav, orig_sr=sr, target_sr=SR)
+                path = take_path(boss, line['id'], k)
+                soundfile.write(path, wav, SR, subtype='PCM_16')
+                if ref_emb is not None and np.abs(wav).max() > 1e-4:
+                    e = _embedding(m.create_voice_clone_prompt(ref_audio=(wav, SR), x_vector_only_mode=True))
+                    if e is not None:
+                        sims[(line['id'], k)] = float(torch.nn.functional.cosine_similarity(e, ref_emb, dim=0))
+                pending[pool.submit(_stt_job, path)] = (line, k, round(len(wav) / SR, 2))
         print('batch %d/%d generated' % (i // batch + 1, (len(jobs) + batch - 1) // batch), flush=True)
         collect(False)
     collect(True)

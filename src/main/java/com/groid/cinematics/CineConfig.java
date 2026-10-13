@@ -48,6 +48,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
     public static final ForgeConfigSpec.BooleanValue LUXTRUCTOSAURUS;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
+    public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
@@ -212,6 +213,9 @@ public final class CineConfig {
         b.push("legendary_monsters");
         OBLITERATOR = b.comment("The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.")
                 .define("obliterator", true);
+        PALADIN = b.comment("The Possessed Paladin: the Cursed Oath (the sleeper approached, or one joining the world awake gets the short stinger),"
+                        + " Orion (his second phase), and Released (his death).")
+                .define("paladin", true);
         b.pop();
         b.push("netherman");
         AZAZEL = b.comment("The Divine Chariot (Azazel's mind): the Descent (every summon and re-form) and the Mind Broken (its death, which also unlocks the Fallen Gems ledger flag).")

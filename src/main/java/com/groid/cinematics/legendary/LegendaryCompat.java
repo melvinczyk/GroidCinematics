@@ -21,16 +21,25 @@ public final class LegendaryCompat {
 
     public static void init(IEventBus modBus) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.obliterator.ObliteratorDirector.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.paladin.PaladinDirector.class);
         com.groid.cinematics.legendary.host.BeastHost.init(modBus);
         com.groid.cinematics.legendary.host.CharredHost.init(modBus);
         if (System.getProperty("groidcine.debug") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ObliteratorCommands.class);
         CineCommand.branch(ObliteratorCommands::register);
+        CineCommand.branch(com.groid.cinematics.legendary.paladin.PaladinCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
 
     private static void client(IEventBus modBus) {
         // a fresh world each run (delete run/saves/obliterator_end first): the End, the real Space Station placed in it
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("obliterator")) com.groid.cinematics.client.dev.AutoShot.world = "obliterator_end";
+        if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("paladin")) {
+            com.groid.cinematics.client.dev.AutoShot.otherPlan = com.groid.cinematics.legendary.paladin.client.PaladinShots::plan;
+            // a fresh world each run (delete run/saves/paladin_crypt first): the crypt built by commands in the superflat
+            com.groid.cinematics.client.dev.AutoShot.world = "paladin_crypt";
+            com.groid.cinematics.client.dev.AutoShot.flat = true;
+        }
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.paladin.client.PaladinClientEvents.class);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it
             var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "the_obliterator"));
@@ -44,6 +53,14 @@ public final class LegendaryCompat {
             ClientScenes.register(ObliteratorBeats.FREED, ObliteratorFreedScript::new);
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "the_obliterator"));
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "annihilation_pursuer"));
+            var paladin = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "posessed_paladin"));
+            if (paladin != null) net.minecraft.client.renderer.entity.EntityRenderers.register((net.minecraft.world.entity.EntityType<net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity>) paladin,
+                    com.groid.cinematics.legendary.paladin.client.PaladinCineRenderer::new);
+            ClientScenes.register(com.groid.cinematics.legendary.paladin.PaladinBeats.WAKE, () -> new com.groid.cinematics.legendary.paladin.client.PaladinWakeScript(true));
+            ClientScenes.register(com.groid.cinematics.legendary.paladin.PaladinBeats.WAKE_SHORT, () -> new com.groid.cinematics.legendary.paladin.client.PaladinWakeScript(false));
+            ClientScenes.register(com.groid.cinematics.legendary.paladin.PaladinBeats.PHASE2, com.groid.cinematics.legendary.paladin.client.PaladinPhaseScript::new);
+            ClientScenes.register(com.groid.cinematics.legendary.paladin.PaladinBeats.DEATH, com.groid.cinematics.legendary.paladin.client.PaladinDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("legendary_monsters", "posessed_paladin"));
         }));
     }
 }
