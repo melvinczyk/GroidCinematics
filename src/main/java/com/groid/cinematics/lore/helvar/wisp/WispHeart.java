@@ -82,7 +82,7 @@ final class WispHeart {
             return null;
         }
         d.putDouble(RUN, 0);
-        WispFeelings.add(p, b == Band.VNEG ? -1.5 : b == Band.NEG ? -1.2 : -1, now);
+        WispFeelings.add(p, b == Band.VNEG ? -3 : b == Band.NEG ? -2.5 : -2, now);
         sorry[0] = b == Band.VNEG;
         return WispLines.say(p, "nothanks_" + b.key());
     }

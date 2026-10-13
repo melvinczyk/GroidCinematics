@@ -442,17 +442,6 @@ n: Immersive Armors adds many decorative-looking armor sets with real stats. Cra
 n: A pile of themed sets, from medieval to wild. Armor values here follow the pack's rebalance.
 s: Fashion with defense. Good luck picking.
 k: Pick one that looks good on you, {me}. I will tell you honestly.
-=pack_armor_balance
-? how is armor balanced here
-? how does armor reduce damage
-? is high armor worth it
-? why does armor stop helping
-? what is the armor cap
-? how much damage can armor block
-n: Armor reduction is capped at 40 percent, whatever your armor value. After that, extra armor does nothing. Health and other tricks matter more.
-n: The pack caps reduction at 40 percent. Armor is a floor, not an escape hatch.
-s: Stack all the armor you like. After the cap, it is decorative.
-k: Do not rely on armor alone, {me}. I would rather you dodge.
 =pack_gear_rebalance
 ? did the pack change armor values
 ? are armor stats custom in this pack

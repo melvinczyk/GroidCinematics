@@ -85,6 +85,10 @@ public final class WispReactions {
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer sp) {                                 // they died anyway: nothing to thank a totem-grab for
+            WispSave.cleared(sp);
+            return;
+        }
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() instanceof ServerPlayer) return;
         if (e.getEntity() instanceof com.groid.cinematics.geckolib.host.RiderKnight rk && rk.isPale()) {
             Wisps.remark(p, 1.0, 20, "The Pale Rider's DOWN. I... you actually did it. I'm going to need a moment.", "Pale Rider, felled. Whatever he sends next, it'll have heard about that.");
@@ -112,6 +116,7 @@ public final class WispReactions {
     static void tick(ServerLevel level, ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
         WispFights.tick(level, p);
+        WispSave.tick(level, p);
         WispCare.autopsy(level, p);
         WispCare.armor(level, p);
         WispCare.relics(level, p);

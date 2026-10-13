@@ -9,12 +9,13 @@ import java.util.regex.Pattern;
 /**
  * Talk about junk, read from the words alone ({@link WispJunk} acts on it): "I don't want to collect rotten flesh", "stop collecting seeds", "remove the
  * dirt from my inventory", "poisonous potatoes are junk"; "bones aren't junk anymore", "start picking up string again"; "what's on my junk list".
+ * "Get rid of the dirt" is not junk at all, but a one-shot {@link Act#DISCARD}: it drops what they carry and changes no list (see {@link WispJunk}).
  * Pure text: {@code java WispJunkAsk "stop collecting rotten flesh"}.
  */
 final class WispJunkAsk {
     private WispJunkAsk() {}
 
-    enum Act {ADD, REMOVE, LIST, CLEAR, MENU}
+    enum Act {ADD, REMOVE, DISCARD, LIST, CLEAR, MENU}
 
     /** {@code things}: the items named, as said ("rotten flesh", "seeds"). */
     record Q(Act act, List<String> things) {}
@@ -24,11 +25,17 @@ final class WispJunkAsk {
             Pattern.compile("^(?:i )?(?:dont|do not|never) (?:want|need|like)(?: to)?(?: (?:collect|pick up|pickup|keep|have|get|grab|carry|hold))? " + MORE + "(.+?)(?: anymore| any more| ever again| again)?$"),
             Pattern.compile("^(?:stop|quit|no more) (?:collecting|picking up|picking|grabbing|taking|getting|gathering|giving me|bringing me|keeping) " + MORE + "(.+?)(?: up)?(?: anymore| any more| for me)?$"),
             Pattern.compile("^(?:dont|never|do not) (?:collect|pick up|pickup|grab|take|gather|give me|bring me|keep) " + MORE + "(.+?)(?: up)?(?: anymore| any more| ever| for me)?$"),
-            Pattern.compile("^(?:remove|get rid of|throw out|throw away|toss out|toss|dump|trash|bin|chuck|chuck out|ditch|clear out|empty out|throw) " + MORE + "(.+?)(?: (?:from|out of|outta) (?:my )?(?:inventory|pockets|bag|stuff))?(?: for me)?$"),
+            Pattern.compile("^remove " + MORE + "(.+?)(?: (?:from|out of|outta) (?:my )?(?:inventory|pockets|bag|stuff))?(?: for me)?$"),
             Pattern.compile("^(.+?) (?:is|are|counts as|count as) (?:just )?(?:junk|trash|garbage|rubbish|useless|worthless)$"),
             Pattern.compile("^(?:add|put) " + MORE + "(.+?) (?:to|on|in) (?:the |my )?(?:junk|trash)(?: list| pile)?$"),
             Pattern.compile("^(?:mark|make|count|treat) " + MORE + "(.+?) (?:as )?(?:junk|trash)$"),
             Pattern.compile("^(?:junk|trash) " + MORE + "(.+)$")};
+    /** One-shot disposal: drop what they carry now; the list is not touched, so it is picked up again afterwards. */
+    private static final Pattern[] DISCARD = {
+            // The trailing "..., I don't want it" form first, so the lazy item group below does not swallow the clause.
+            Pattern.compile("^(?:get rid of|throw out|throw away|chuck out|clear out|empty out|ditch|dump|toss out|toss|throw|bin) (?:the |my |these |those )?(.+?),? (?:i|i just|i only|i really) (?:dont|do not) (?:want|need) (?:it|them|those|that|these)$"),
+            Pattern.compile("^(?:get rid of|throw out|throw away|throw|toss out|toss|dump|trash|bin|chuck out|chuck|ditch|clear out|empty out) " + MORE + "(.+?)(?: (?:from|out of|outta) (?:my )?(?:inventory|pockets|bag|stuff))?(?: for me)?$"),
+            Pattern.compile("^(?:i )?(?:dont|do not) (?:want|need) " + MORE + "(.+?) (?:in|on|taking up space in) (?:my )?(?:inventory|pockets|bag|stuff)$")};
     private static final Pattern[] REMOVE = {
             Pattern.compile("^(.+?) (?:is not|isnt|arent|are not|aint) (?:junk|trash|garbage)(?: anymore| any more)?$"),
             Pattern.compile("^(?:start|resume|go back to|keep) (?:collecting|picking up|grabbing|taking|getting|gathering) " + MORE + "(.+?)(?: again| up again| up)?$"),
@@ -54,7 +61,8 @@ final class WispJunkAsk {
             + "|^(?:manage|edit|set up|setup|customi[sz]e|configure|change|update|pick|choose|select|decide|declare|mark|define|sort out|organi[sz]e) (?:my |the |what is |whats |what counts as |what i consider )?(?:junk|trash)(?: list| items| things| menu| settings)?(?: please)?$"
             + "|^(?:let me |i want to |i would like to |id like to |can i |could i |how do i |how can i |how do you |where do i )(?:pick|choose|select|declare|mark|set|define|manage|edit|decide|say|tell you|tell it|choose) (?:what is|whats|what counts as|which items are|which things are|what items are|what things are|what stuff is|items as|things as|stuff as|items to be|what i want as)? ?(?:junk|trash)(?: items| things| list)?(?: myself| menu| easily| in a menu| from a menu)?$"
             + "|^(?:what|which) (?:items|things|stuff) (?:can|could|may) (?:i|be|you) (?:mark|set|declare|make|put|choose|pick)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)(?: list)?$|^(?:what|which) (?:can|could) (?:i|be) (?:mark|set|declare|make|put)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)$"
-            + "|^(?:mark|declare|set|choose|pick|select) (?:some |these |those |more )?(?:items|things|stuff) as (?:junk|trash)$|^(?:menu|gui|screen) (?:for|of|to pick|to choose|to manage) (?:my |the )?(?:junk|trash)(?: items| list)?$|^(?:declare|mark|set|choose|pick) (?:items |things |stuff )?(?:as )?(?:junk|trash) (?:from |in |with |using )?(?:a |the )?(?:menu|list|screen|gui)$|^(?:junk|trash) (?:list )?(?:menu|manager)$");
+            + "|^(?:mark|declare|set|choose|pick|select) (?:some |these |those |more )?(?:items|things|stuff) as (?:junk|trash)$|^(?:menu|gui|screen) (?:for|of|to pick|to choose|to manage) (?:my |the )?(?:junk|trash)(?: items| list)?$|^(?:declare|mark|set|choose|pick) (?:items |things |stuff )?(?:as )?(?:junk|trash) (?:from |in |with |using )?(?:a |the )?(?:menu|list|screen|gui)$|^(?:junk|trash) (?:list )?(?:menu|manager)$"
+            + "|^(?:the |my |a )?(?:junk|trash)$");                                        // just "junk": straight to the screen
     private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget|purge|flush) (?:out )?(?:all )?(?:of )?(?:my |the )?(?:whole |entire |full )?(?:junk|trash)(?: list| pile| items)?(?: please)?$|^(?:remove|take) (?:everything|all|all of it|it all) (?:off|from|out of) (?:my |the )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
     /** Words that are never an item: "stop collecting" alone is a pause, "I don't want to collect anything" too. */
     private static final java.util.Set<String> NOT_THINGS = java.util.Set.of("it", "that", "this", "them", "things", "stuff", "anything", "everything", "drops", "drop", "loot", "items", "item", "my stuff", "my things",
@@ -73,6 +81,8 @@ final class WispJunkAsk {
         if (CLEAR.matcher(t).matches()) return new Q(Act.CLEAR, List.of());
         if (LIST.matcher(t).matches()) return new Q(Act.LIST, List.of());
         Q q = match(t, REMOVE, Act.REMOVE);
+        if (q != null) return q;
+        q = match(t, DISCARD, Act.DISCARD);          // "get rid of the dirt": drop it now, but do not list it
         return q != null ? q : match(t, ADD, Act.ADD);
     }
 

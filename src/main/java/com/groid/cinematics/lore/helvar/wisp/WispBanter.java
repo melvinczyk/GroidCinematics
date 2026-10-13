@@ -59,23 +59,24 @@ public final class WispBanter {
             it.remove();
             if (level.getEntity(l.wisp) instanceof Wisp w && w.isAlive() && !w.leaving()) w.tell(l.text, false);
         }
-        List<ServerPlayer> out = new ArrayList<>();
-        List<Wisp> wisps = new ArrayList<>();
-        for (ServerPlayer p : players) {
-            if (p.level() != level) continue;
-            Wisp w = Wisps.existing(level, p);
-            if (w != null && !w.brief() && !w.busy() && w.tickCount > Wisp.RISE + 60 && w.idleQuiet() && Wisps.mood(p) != Wisps.Mood.QUIET) {
-                out.add(p);
-                wisps.add(w);
-            }
-        }
-        for (int i = 0; i < out.size(); i++)
-            for (int j = i + 1; j < out.size(); j++) {
-                ServerPlayer a = out.get(i), b = out.get(j);
+        List<ServerPlayer> near = new ArrayList<>();
+        for (ServerPlayer p : players) if (p.level() == level && !p.isSpectator()) near.add(p);
+        for (int i = 0; i < near.size(); i++)
+            for (int j = i + 1; j < near.size(); j++) {
+                ServerPlayer a = near.get(i), b = near.get(j);
+                if (a.distanceToSqr(b) > 24 * 24) continue;
                 long k = key(a.getUUID(), b.getUUID());
-                if (a.distanceToSqr(b) > 24 * 24 || now < NEXT.getOrDefault(k, 0L)) continue;
+                if (now < NEXT.getOrDefault(k, 0L)) continue;
+                // Two players near each other: the wisps come out to talk, whatever their players have them set to (fond, sent away, even off). A wisp mid-task
+                // or mid-sentence is not interrupted; if it is not out at all, it is raised for the chat and leaves again when the exchange is over.
+                Wisp wa = Wisps.existing(level, a), wb = Wisps.existing(level, b);
+                if (wa != null && (wa.brief() || wa.busy() || !wa.idleQuiet())) continue;
+                if (wb != null && (wb.brief() || wb.busy() || !wb.idleQuiet())) continue;
+                if (wa == null) wa = Wisps.summonQuick(level, a);
+                if (wb == null) wb = Wisps.summonQuick(level, b);
+                if (wa == null || wb == null || wa.brief() || wb.brief()) continue;
                 NEXT.put(k, now + 20L * 60 * 6);
-                start(level, a, wisps.get(i), b, wisps.get(j));
+                start(level, a, wa, b, wb);
                 return;
             }
     }

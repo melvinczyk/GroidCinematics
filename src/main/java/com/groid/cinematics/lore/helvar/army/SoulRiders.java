@@ -302,11 +302,12 @@ public final class SoulRiders {
             double a = level.random.nextDouble() * Math.PI * 2, r = near + level.random.nextDouble() * (far - near);
             int x = (int) Math.floor(p.getX() + Math.cos(a) * r), z = (int) Math.floor(p.getZ() + Math.sin(a) * r);
             BlockPos at = floor(level, p, x, z);
-            if (at == null || (omen && !RogueSummon.wild(level, p, at)) || !(type.create(level) instanceof Mob m)) continue;
-            m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - at.getZ(), p.getX() - at.getX())) - 90), 0);
-            if (!level.noCollision(m)) continue;
-            m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.TRIGGERED, null, null);
-            if (pale && m instanceof com.groid.cinematics.geckolib.host.RiderBoss rb) rb.makePale();
+            if (at == null || !(type.create(level) instanceof Mob m)) continue;
+            if (pale && m instanceof com.groid.cinematics.geckolib.host.RiderBoss rb) rb.makePale();   // enlarge first: the box we test is the box it will wear
+            Vec3 spot = Land.stand(level, m, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 8);
+            if (spot == null || (omen && !RogueSummon.wild(level, p, BlockPos.containing(spot)))) continue;
+            m.moveTo(spot.x, spot.y, spot.z, (float) (Math.toDegrees(Math.atan2(p.getZ() - spot.z, p.getX() - spot.x)) - 90), 0);
+            m.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(spot)), MobSpawnType.TRIGGERED, null, null);
             m.setPersistenceRequired();
             m.getPersistentData().putBoolean(TAG, true);
             m.getPersistentData().putString(TARGET, p.getStringUUID());
@@ -315,15 +316,15 @@ public final class SoulRiders {
             LIVE.add(m);
             claim(p, m);
             // far from anyone, its chunk would be let go the moment it was made: hold it, and remember where
-            ChunkPos home = new ChunkPos(at);
+            ChunkPos home = new ChunkPos(BlockPos.containing(spot));
             level.getChunkSource().addRegionTicket(HUNT_TICKET, home, 2, home);
-            p.getPersistentData().putLong(LAST_POS, at.asLong());
+            p.getPersistentData().putLong(LAST_POS, BlockPos.containing(spot).asLong());
             p.getPersistentData().putString(LAST_DIM, level.dimension().location().toString());
             p.getPersistentData().putInt(HEAT, 0);
             p.getPersistentData().putLong(NEXT, level.getGameTime() + 20L * 60 * (pale ? Math.max(CineConfig.PALE_COOLDOWN.get(), CineConfig.RIDER_COOLDOWN.get()) : CineConfig.RIDER_COOLDOWN.get()));
             if (omen) {
                 // he sends them as he sends his envoys: the seal burns, the ground quakes, and it climbs out of the earth in a pillar of soul-fire
-                RogueSummon.rise(level, m, at.getY(), p.getUUID(), false, 1.7F);
+                RogueSummon.rise(level, m, spot.y, p.getUUID(), false, 1.7F);
                 com.groid.cinematics.lore.helvar.wisp.Wisps.warn(p, pale ? com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.PALE : com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.RIDER);
                 boolean afar = m.distanceTo(p) > 150;
                 if (pale) {

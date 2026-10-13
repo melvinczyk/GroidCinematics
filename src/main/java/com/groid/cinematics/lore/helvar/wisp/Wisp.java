@@ -161,22 +161,23 @@ public final class Wisp extends PathfinderMob {
         entityData.set(COLOR, c.ordinal());
     }
 
-    /** A flame in its colour: the soul fire it always had when blue, a dust of the colour otherwise. */
+    /** A flame in its colour: the soul fire it always had when blue, a dust of the colour otherwise. In battle mode it burns dark red, whatever colour they chose. */
     private net.minecraft.core.particles.ParticleOptions flame() {
         WispColor c = color();
+        if (inBattle()) return new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.5F, 0.04F, 0.04F), 1.1F);
         return c == WispColor.BLUE ? ParticleTypes.SOUL_FIRE_FLAME : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(c.r, c.g, c.b), 1.1F);
     }
 
     private static net.minecraft.core.particles.ParticleOptions wispMote;
     private static boolean lookedForMote;
 
-    /** What it sheds below: the Nether Expansion's own wisp mote when that mod is here and it is its own blue, else its flame. */
+    /** What it sheds below: the Nether Expansion's own wisp mote when that mod is here and it is its own blue, else its flame; in battle mode it always burns the flame, dark red. */
     private net.minecraft.core.particles.ParticleOptions trail() {
         if (!lookedForMote) {
             lookedForMote = true;
             if (net.minecraftforge.registries.ForgeRegistries.PARTICLE_TYPES.getValue(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("netherexp", "wisp")) instanceof net.minecraft.core.particles.SimpleParticleType t) wispMote = t;
         }
-        return wispMote != null && color() == WispColor.BLUE ? wispMote : flame();
+        return wispMote != null && color() == WispColor.BLUE && !inBattle() ? wispMote : flame();
     }
 
     /** It comes in a blink (it was called back, or came to help): no long gathering of light. */
@@ -626,9 +627,25 @@ public final class Wisp extends PathfinderMob {
         entityData.set(BATTLE, on);
     }
 
-    /** A hot ring of motes while it is in battle mode. */
+    /** Client-side only: how long the body takes to cross-fade to and from its war look (ticks). */
+    private static final float BATTLE_FADE = 12F;
+    private boolean battleWas;
+    private float battleAt = -1000F;
+
+    /** 0..1 how far into the war face it is, eased over {@link #BATTLE_FADE} so the body fades rather than snaps. {@code age} is ticks incl. partial. */
+    public float battleFade(float age) {
+        boolean on = inBattle();
+        if (on != battleWas) {
+            battleWas = on;
+            battleAt = age;
+        }
+        float f = net.minecraft.util.Mth.clamp((age - battleAt) / BATTLE_FADE, 0F, 1F);
+        return on ? f : 1F - f;
+    }
+
+    /** A dark red ring of motes while it is in battle mode. */
     private void aura(ServerLevel sl) {
-        sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.24F, 0.2F), 0.9F), getX(), getY() + 0.55, getZ(), 2, 0.28, 0.32, 0.28, 0.0);
+        sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.52F, 0.05F, 0.05F), 0.95F), getX(), getY() + 0.55, getZ(), 2, 0.28, 0.32, 0.28, 0.0);
     }
 
     /** One tick of a task; false if it has finished (so it keeps its player company again). */

@@ -221,3 +221,125 @@ n: Every old thing in this world is still on duty. I find that a little reassuri
 =frag_n_urghast
 n: The gatekeeper is gone and the nether door opens now. I wonder who opened that gate in the first place, and why they thought it was needed.
 n: A ghast that big is not a monster, {me}. It is a lock someone grew. I try to be gentle about it.
+
+# --- places: lairs of the ledger
+=frag_frosted_prison
+n: A prison made of cold. They meant the ice to do the watching and the walls to keep the score.
+n: The floor remembers a bargain: two of them made it, one kept it badly, and the other has been counting winters ever since.
+
+=frag_cursed_pyramid
+n: The desert king built his temple around a sleeper he worships, and filled the sand with bones he woke to keep it.
+n: A pyramid this old is usually for something large. This one is for something drier.
+
+=frag_acropolis
+n: Steps up out of the water, watched by a whole sea's worth of patience. The ocean's keeper keeps her seat here.
+n: A captain once sailed her whole crew at this rock and lost. The water got her ships; the Deep got the rest.
+
+=frag_burning_arena
+n: Fire with a voice, {me}. It is the only part of him they could not lock up.
+n: They built an arena to hold a king and left him inside to hold the walls up. I would not clap.
+
+=frag_nether_mansion
+n: A mansion in the Nether, kept like a stage. The one who lives here is only a mind, and the rest of him sleeps under the earth.
+n: Grand hall, single actor, no audience that counts. It is the showiest cell I have ever seen.
+
+=frag_overworld_maze
+n: A maze cut under the world, swept clean to a sleeper's room. The faithful keep it neat for him.
+n: You are standing in the body's bedroom, {me}. Walk like the sleeper might stir.
+
+=frag_space_station
+n: Someone built a station out over the nothing to knock on a sealed door. The knocking worked.
+n: A long way over nothing, and a door that answers. Do not answer back, {me}.
+
+=frag_underworld_arena
+n: The clerk's field. The dead fight here, and the ledger writes it down; it is the only crowd he wants.
+n: An arena under the world for a knight who counts: rules, challengers, a door. Ceremony around a corpse pile.
+
+=frag_enforcer_arena
+n: A gate with a room built around it. Whoever held this door held it nine nights. The blue fire is his keeping.
+n: An antechamber full of swords, and one man's whole legion gone to hold a door nobody opens any more.
+
+# --- echoes: the kept, the shells, the copies
+=frag_e_beheaded
+n: That one stood against the clerk once. You can tell by how careful he is now.
+n: He fought Helvar and was kept for it, and now he keeps the halls. Some of them were brave. He was one.
+n: The kept ones were the fierce ones; the proud ones were burned. He is the fierce kind, and I think he knows it.
+
+=frag_e_resurrected
+n: This one was raised twice: once to serve, once to prove the lesson could be taught.
+n: He was a knight before the raising, and whatever he was did not survive the second time.
+n: He shows what happens to the stubborn. That is his whole purpose, and I would not like to be a purpose.
+
+=frag_e_pharaoh
+n: A king who took a whole desert and worships something drier than the sand.
+n: He raised the old bone mobs to stand guard. They do not know they are his; they belonged to someone else long ago.
+n: He built toward the Remnant and called it piety. It is collection, is what it is, and the bones are the receipts.
+
+=frag_e_paladin
+n: A knight under a curse that is not his. He still stands like one who used to mean well.
+n: The clerk cursed him for refusing, and now the curse hunts in his name. It is a robbery of a life.
+n: They say one was slain and a soul trapped. I believe it. Whatever walks here now is wearing the good one's armor.
+
+=frag_e_graves
+n: A mound that copies the Wither and cannot copy the patience. It keeps trying anyway.
+n: They fed a bad idea enough power that it learned to stand. The plan that should have stayed a draft.
+n: The original is somewhere being itself. This one is the copy the copyists could not stop making, and it is tired of being a copy.
+
+=frag_e_immortal
+n: A ward that will not stay down. The Overworld's own, and it does not know the job is done.
+n: It is the Great Ward of this world, made to sleep until threatened. Someone keeps convincing it otherwise.
+n: They built it to outlast everything, and it has. I am not sure it was ever told what winning looks like.
+
+=frag_e_unbreakable
+n: The Piglins' champion. He has heard his own name too many times and believes it.
+n: An arena fighter made of gold and iron and stubbornness. He has never been given a reason to stop.
+n: They call him unbreakable because nothing has broken him yet. That is not the same as unbreakable. Mind the difference.
+
+=frag_e_warlock
+n: An apprentice who learned the worst lesson, and now teaches it.
+n: He is the bridge, {me}: the dead-raising and the cult in one student. That is the whole alliance in a single person.
+n: He blends the clerk's craft with the Teacher's knowing and calls it mastery. Nobody has told him what the two of them use apprentices for.
+
+=frag_e_chesed
+n: A shell with a crown's worth of memory still stamped in it. The king is gone; the shell remains.
+n: He ruled a nation that fell, and the fall took everything except the shell. The shell remembered the throne.
+n: There are three of them, one per fallen nation. This one was first, and I think it is the emptiest, and I think it knows.
+
+=frag_e_geburah
+n: The second shell. It stayed in its armor longer than the first.
+n: A ruler who held on after the fall, past the point where there was anything left to hold.
+n: Two of the three still stand in their regalia like the audience is on its way. No audience is coming, {me}.
+
+=frag_e_malkuth
+n: The third shell, and the one that wears its crown heaviest.
+n: Of the three, I think this one remembers the most. Remembering the most is not remembering the best.
+n: Three nations fell, and this is how history keeps them: heavy, hollow crowns. Better than none, I suppose.
+
+# --- night: the kept, the army, the sleeper's folk
+=frag_n_kept
+n: Some nights I count them, the kept. They do not dream any more, I think. It is a pity and a mercy both.
+n: He kept the fierce ones and burned the proud ones. I could not tell you which I would rather be, {me}.
+
+=frag_n_walkers
+n: The drums are quiet tonight. It is the quiet I do not trust; the marching starts when you stop expecting it.
+n: An army of the fallen needs no food and no rest, only a drummer. Try to sleep anyway, {me}.
+
+=frag_n_faithful
+n: On a clear night you can almost hear them going down, one by one, to the sleeper's room.
+n: Faith is a good lantern until it is a leash. The road down is well kept, {me}. Someone is always sweeping it.
+
+=frag_n_mutants
+n: Someone's experiments sleep out there, dreaming of the power they were grown for. The dreaming is the worst of it.
+n: They were made to be weapons by people who wanted to be gods. Nobody asked them once. Nights are when I mind that most.
+
+=frag_n_station
+n: Out past the edge there is a door, and a station built to knock on it. I try not to dream about the knocking.
+n: Somewhere out there the nothing is watching a light it did not build. That is all the station is: a light that said hello first.
+
+=frag_n_old_ones
+n: Somewhere under these stars an old one is sealed, or sleeping, or being worshipped. It does not know the sky has changed.
+n: The world was theirs before there was a word for it. On nights like this I think they have earned the quiet.
+
+=frag_n_throne
+n: Somewhere in the deep jungle there is a warm seat with a long, patient waiter on it. The stone serpents at its door only pretend to be the real ones.
+n: A throne that is a hearth. I think about it on quiet nights, {me}. It is waiting, and I do not think that is a threat.

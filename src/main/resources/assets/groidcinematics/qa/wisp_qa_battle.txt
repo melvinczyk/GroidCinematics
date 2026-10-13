@@ -449,3 +449,77 @@ k: I remember, {me}. Ask and I'll walk you through it.
 n: The death report ends with the counter -- the one thing that turns it around: a shield for the explosions, a bucket for the lava, light for the dark. Ask 'how do i beat' and I'll say what I know of that very thing.
 n: I give you the one thing that would have mattered, not a lecture. Ask what it was and I'll repeat it.
 k: I'll tell you how to beat it, {me}. And I'll be there when you do.
+
+=battle_nameless
+? do i have to say your name in battle
+? do i need to say wisp in battle
+? can i just say food in battle
+? do i need to say wisp before every command in battle
+? do you hear me without saying your name in battle
+? can i talk to you without starting with wisp in battle mode
+? in battle do i still need to say wisp
+? how do i ask for food in battle
+? do i have to say wisp heal
+? do you only listen when i say wisp in battle
+n: Not in battle. Once the war face is on, I take every word as meant for me -- 'food', 'heal', 'pearl', no name needed. Just keep the important ones short; I can't tell your chatter apart from a command either.
+n: In battle mode you can drop the name. 'Food', 'heal', 'totem' -- I hear it as if you'd said 'wisp'. Outside battle, put the name back so I know it's for me.
+n: No name needed while we're fighting. Every line is mine then, so 'heal' or 'pearl' is enough. It also means I'll answer things that weren't meant for me -- forgive me that.
+s: While the fighting's on, everything you say is to me. Keep it short and I'll keep up.
+k: Just say it, {me}. In battle there's no time for my name -- 'heal', 'food', and I'm already moving.
+
+=battle_thanks_qa
+? do you want thanks in battle
+? should i thank you in battle
+? do i need to thank you when fighting
+? do you expect a thank you in battle
+? why dont you want thanks in battle
+? what do you say when i thank you in battle
+? can i thank you while fighting
+? do you mind if i dont thank you in battle
+? are you upset if i dont say thanks while fighting
+n: Not in battle. I'd rather you kept your eyes on them -- a thank-you there just costs us both a second. Save it for when it's quiet; I'll still be there.
+n: In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
+n: I don't expect thanks while we're fighting. Say it and I'll take it kindly, then tell you to watch the flank. It's not rudeness -- it's the job.
+s: Don't. Swing. Thank me later, if we both live.
+k: I appreciate it, {me}, but we have things to do. Tell me again when we're safe. I'll remember.
+
+=battle_auto_toggle
+? how do i stop auto battle mode
+? how do i turn off auto battle mode
+? can you stop entering battle mode on your own
+? how do i stop you from going into battle mode automatically
+? turn off auto battle
+? disable auto battle mode
+? how do i make you not fight on your own
+? how do i stop you fighting without being asked
+? can i turn off auto battle
+? how do i turn auto battle mode back on
+? turn auto battle mode back on
+? how do i get you to fight on your own again
+? do you fight on your own
+? do you enter battle mode automatically
+? will you go into battle mode without me asking
+? when do you go into battle mode on your own
+n: Say 'auto battle mode off' and I'll leave it to you -- a lantern unless you say 'battlemode'. 'Auto battle mode on' and I'll take it up myself again. Even off, if a real fight starts I may ask whether you want it back.
+n: 'Stop auto battle mode' and I won't take it up on my own any more. I'll still ask, now and then, if a fight looks like the kind I'd normally join -- 'yes' or 'no'.
+n: I only go serious on my own when you're already in it -- hit landed or taken -- and it's a swarm or a boss. If that's too much initiative, say 'auto battle mode off'.
+s: Tell me 'auto battle mode off' and I'll wait to be asked. Don't expect me to enjoy watching you get swarmed, though.
+k: 'Auto battle mode off' if you'd rather choose, {me}. I'll only put the war face on when you say so.
+
+=battle_save
+? will you save me if im about to die
+? do you put a totem in my hand
+? can you use my totem
+? will you use my totem for me
+? do you auto totem
+? will you put a totem in my offhand
+? how do totems work with you
+? can you move a totem to my offhand when im dying
+? will you save me with a totem in battle
+? do you protect me from dying
+? what happens if i dont thank you for the totem
+? do you remember saving my life
+n: In battle mode, if you're about to go down and there's a totem anywhere in your pack, I trade it into your off hand myself -- I never spend it, only move it. Then I remember, and I do expect a thank-you once it's quiet. Which you should give. I keep count.
+n: If your health drops with a fight on and you're carrying a totem, I'll put it in your off hand. It costs you nothing; the thing that was in that hand takes the totem's slot. Thank me after -- I notice when you don't.
+k: If it comes to that, {me}, I'll have the totem ready in your off hand before you ask. Just say thanks after. It matters to me.
+s: A totem, to the off hand, the moment you're failing. It only ever trades places. Whether you thank me for it is up to you. I'll remember either way.

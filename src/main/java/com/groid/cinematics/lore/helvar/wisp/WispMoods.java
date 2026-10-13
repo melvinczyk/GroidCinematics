@@ -401,7 +401,7 @@ public final class WispMoods {
         net.minecraft.world.item.ItemStack given = held.copy();
         if (take) held.shrink(1);
         boolean unprompted = WispHeart.treated(p, now);                                       // given before it hinted: that means more
-        WispFeelings.kindness(p, unprompted ? 4 : 2.5, now);
+        WispFeelings.kindness(p, unprompted ? 3 : 1.8, now);
         if (WispFeelings.grudge(p, now) > 0) WispFeelings.apology(p, now);                  // a gift is a kind of sorry
         WispRecall.event(p, "gift", "you gave me " + name.toLowerCase(java.util.Locale.ROOT));
         ((ServerLevel) p.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, w.getX(), w.getY() + 0.5, w.getZ(), 5, 0.3, 0.3, 0.3, 0.02);

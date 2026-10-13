@@ -5,7 +5,7 @@
 n: Creepers here blast about 26 percent wider and set fires three times in four. Do not trust vanilla distances, stay well back.
 n: Slain creepers can split into creeperlings, two on normal and more later. Clear the little ones before you relax.
 n: Once the world is on expert stage, creepers can blow through a wall and set each other off. Do not clump near them.
-n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent by rarity. It sits outside the armor cap, so it is worth a slot.
+n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent by rarity. It is worth a slot.
 
 =counter_skeleton
 n: Skeleton arrows scale with level, and the per-level projectile bonus is bigger than the melee one. Far from spawn, arrows hurt.
@@ -35,10 +35,10 @@ n: Apotheosis enderman bosses can roll ancient rarity in the End. Glow means sto
 n: Check your health before a drop. At low health a fall plus whatever is chasing you is a real risk far from spawn.
 n: Waystones cost no XP here. Set one near cliffs and ravines and hop home instead of climbing.
 n: A Cloud in a Bottle artifact gives a double jump. They come from chests and from mimics.
-n: Heal first, then jump. Armor at its cap does not undo a bad landing.
+n: Heal first, then jump. Armor does not undo a bad landing.
 
 =counter_lava
-n: Dwarven armor affixes cut fire damage by up to 30 percent at ancient, and Emberlined up to 20. Both sit outside the armor cap.
+n: Dwarven armor affixes cut fire damage by up to 30 percent at ancient, and Emberlined up to 20. Both are worth a slot.
 n: Even at the Nether portal, mobs start at level 125. Do not fight beside lava, a knockback and a pool finish most runs.
 n: Brew fire resistance before you go. Apotheosis potions are switched off, so the plain version is what you have.
 n: A Magma Walker relic from the Relics mod handles hot floors, but it is a rare find. Do not count on one.
@@ -62,7 +62,7 @@ n: Items lost to the void are gone. Leave spare gear in a chest before the outer
 n: Waystones are free. Plant one on your approach so a death is a short walk, not a long one.
 
 =counter_explosion
-n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent. It is separate from armor, so the 40 percent cap does not touch it.
+n: A Blast-Forged armor affix cuts explosion damage 15 to 35 percent. It stacks with your armor, so it is always worth a slot.
 n: Creeper blasts here are about 26 percent wider and often set fire. Add that to your idea of a safe distance.
 n: Mob levels barely change explosion damage, only 0.001 per level in the config. This hazard does not scale like the others.
 n: Mutant creepers and chain reactions mean spacing matters. Do not stand where one blast can reach two.
@@ -87,13 +87,13 @@ n: On the server a Mythic boss cannot be hurt until every Apex boss has a kill o
 
 =counter_player
 n: If it was another player, tell the staff. Player data is saved every 10 minutes and can be restored with the player offline.
-n: Armor caps at 40 percent, so a geared player is not much sturdier than you. Dodging and damage decide those fights.
+n: More armor will not save you from a geared player. Dodging and damage decide those fights.
 n: Chests in structures are Lootr, one copy per player. Nobody can beat you to structure loot.
 n: Set a waystone near home. A death should be a short walk back, not a long one.
 
 =counter_other
 n: Mob levels climb with distance, so a death usually means you are under-geared for that radius. Check the level before you go further.
-n: Armor stops helping at 40 percent. Health, protection enchants, damage reduction affixes and gems carry the rest.
+n: Armor only goes so far. Health, protection enchants, damage reduction affixes and gems carry the rest.
 n: Plant waystones as you travel. They cost no XP, and they make every retreat shorter.
 n: Bring food, a heal, and an exit. The pack scales faster than the rewards, so do not be proud about retreating.
 
@@ -115,7 +115,7 @@ n: Keep a relic equipped and leave it on. XP accrues as you play, and base relic
 n: Plant waystones as you go. They are free, and they make every trip safer.
 n: Kill the Ur-Ghast to open Nether portals on the server. It is in the Twilight Forest, tier 3.
 n: All 19 Apex bosses must fall before Mythic ones can be damaged on the server. That includes the Wither and the Dragon.
-n: Compare gear by tooltip and the attributes screen. Armor past the cap is wasted, so watch toughness, health and affixes.
+n: Compare gear by tooltip and the attributes screen. Watch toughness, health and affixes, not just the armor number.
 n: Do not rush the Cataclysm bosses. They are tier 5, one chance each for most of them.
 n: Check the Field Guide and Bountiful boards for steady rewards between boss fights.
 
@@ -124,7 +124,7 @@ n: Check the boss tier and level first. Stats are set by datapack and do not mov
 n: Bring cooked Delight meals, a heal and a bucket of milk. Long fights eat food and effects.
 n: Set a waystone before the fight or trip. It costs no XP, and a death becomes a short walk.
 n: Leave spare gear in a chest. Items lost to the void or lava are gone.
-n: Look for Blast-Forged against explosions and Dwarven or Emberlined against fire. They sit outside the armor cap.
+n: Look for Blast-Forged against explosions and Dwarven or Emberlined against fire. Both are worth a slot.
 n: Socket your gems first. Damage gems for the fight, health gems for the run.
 n: Check your durability. A scripted set at 168 outlasts one at 140.
 n: Apex and Mythic bosses shred your armor. Bring a plan that does not depend on it.

@@ -159,6 +159,21 @@ public final class WispJunk {
                 if (gone.isEmpty()) return WispMind.L("That wasn't on your junk list. " + (l.isEmpty() ? "Nothing is." : "Ask me what is."));
                 return WispMind.L(WispLines.say(p, "junk_removed", "item", String.join(" and ", gone)));
             }
+            case DISCARD -> {
+                List<String> gone = new ArrayList<>();
+                int dropped = 0;
+                for (String t : q.things()) {
+                    Item it = item(t);
+                    if (it == null) continue;
+                    int n = dropOut(level, p, w, it);
+                    if (n > 0) {
+                        gone.add(WispItems.name(it).toLowerCase(java.util.Locale.ROOT));
+                        dropped += n;
+                    }
+                }
+                if (gone.isEmpty()) return WispMind.L("You aren't carrying any of that.");
+                return WispMind.L(WispLines.say(p, "junk_discarded", "item", String.join(" and ", gone), "count", String.valueOf(dropped)));
+            }
             default -> {
                 long now = level.getGameTime();
                 List<String> added = new ArrayList<>();

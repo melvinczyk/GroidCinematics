@@ -10747,6 +10747,10 @@ C|BATTLE|3.0|turn off battle mode
 C|BATTLE|3.0|enter battle mode
 C|BATTLE|3.0|exit battle mode
 C|BATTLE|2.9|engage battle mode
+C|BATTLE|4.0|auto battle mode
+C|BATTLE|4.0|auto battlemode
+C|BATTLE|4.0|automatic battle mode
+C|BATTLE|4.0|automatic battlemode
 C|BATTLE|2.9|protect me
 C|BATTLE|2.9|guard me
 C|BATTLE|2.9|defend me

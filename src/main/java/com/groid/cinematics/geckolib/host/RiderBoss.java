@@ -1,6 +1,7 @@
 package com.groid.cinematics.geckolib.host;
 
 import com.groid.cinematics.lore.helvar.army.HostEntities;
+import com.groid.cinematics.lore.helvar.army.Land;
 import com.groid.cinematics.lore.helvar.army.SoulBlows;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
 import com.groid.cinematics.lore.helvar.army.SoulRiders;
@@ -26,7 +27,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -73,7 +73,7 @@ public abstract class RiderBoss extends KeptMob {
 
     protected final ServerBossEvent bar;
     protected float poise;
-    protected int openUntil, staggerUntil, nextStep, nextSiphon, nextRoad;
+    protected int openUntil, staggerUntil, nextStep, nextSiphon, nextRoad, nextUnstick;
     private final List<Spike> spikes = new ArrayList<>();
     private final List<Well> wells = new ArrayList<>();
     private int brandAt = -1, brandLen;
@@ -120,6 +120,7 @@ public abstract class RiderBoss extends KeptMob {
         boolean fresh = !getPersistentData().getBoolean(PALE_TAG);
         getPersistentData().putBoolean(PALE_TAG, true);
         if (!isPale()) entityData.set(PALE, true);
+        refreshDimensions();                                                // the server's own box must wear the pale size too
         paleMod(Attributes.MAX_HEALTH, PALE_HP, com.groid.cinematics.CineConfig.PALE_HEALTH.get() - 1);
         paleMod(Attributes.ATTACK_DAMAGE, PALE_DMG, com.groid.cinematics.CineConfig.PALE_DAMAGE.get() - 1);
         paleMod(Attributes.MOVEMENT_SPEED, PALE_SPD, 0.12);
@@ -376,32 +377,35 @@ public abstract class RiderBoss extends KeptMob {
         if (tickCount < nextStep || !(level() instanceof ServerLevel l)) return;
         for (int tries = 0; tries < 16; tries++) {
             double a = random.nextDouble() * Math.PI * 2, r = 16 + random.nextDouble() * 8;
-            int x = (int) Math.floor(t.getX() + Math.cos(a) * r), z = (int) Math.floor(t.getZ() + Math.sin(a) * r);
-            int y = l.dimension() == Level.OVERWORLD ? l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : t.getBlockY();
-            BlockPos at = new BlockPos(x, y, z);
-            for (int dy = 0; dy < 12 && l.dimension() != Level.OVERWORLD; dy++) {
-                BlockPos b = new BlockPos(x, t.getBlockY() + 6 - dy, z);
-                if (!l.getBlockState(b.below()).getCollisionShape(l, b.below()).isEmpty()) {
-                    at = b;
-                    break;
-                }
-            }
-            if (!l.getBlockState(at.below()).getCollisionShape(l, at.below()).isEmpty() && l.getBlockState(at).getCollisionShape(l, at).isEmpty()) {
-                l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
-                l.sendParticles(ParticleTypes.SOUL, getX(), getY() + 1, getZ(), 30, 0.9, 1.6, 0.9, 0.2);
-                moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yawTo(t.position()), 0);
-                getNavigation().stop();
-                if (!level().noCollision(this)) {
-                    moveTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
-                }
-                l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
-                l.sendParticles(ParticleTypes.SONIC_BOOM, getX(), getY() + 1, getZ(), 1, 0, 0, 0, 0);
-                sound(SoundEvents.WARDEN_SONIC_BOOM, 1.5F, 0.6F);
-                nextStep = tickCount + cooldown;
-                return;
-            }
+            Vec3 spot = Land.stand(l, this, t.getX() + Math.cos(a) * r, t.getY(), t.getZ() + Math.sin(a) * r, 8);
+            if (spot == null) continue;
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
+            l.sendParticles(ParticleTypes.SOUL, getX(), getY() + 1, getZ(), 30, 0.9, 1.6, 0.9, 0.2);
+            moveTo(spot.x, spot.y, spot.z, yawTo(t.position()), 0);
+            getNavigation().stop();
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
+            l.sendParticles(ParticleTypes.SONIC_BOOM, getX(), getY() + 1, getZ(), 1, 0, 0, 0, 0);
+            sound(SoundEvents.WARDEN_SONIC_BOOM, 1.5F, 0.6F);
+            nextStep = tickCount + cooldown;
+            return;
         }
         nextStep = tickCount + 40;
+    }
+
+    /**
+     * If it has ended up inside the world's own stone — a bad spawn, a bad wraith step, a wall thrown up over it — it rides
+     * the souls out to the nearest ground it can truly stand on, so it is never trapped where you cannot even reach it.
+     */
+    protected void unstick(LivingEntity t) {
+        if (!(level() instanceof ServerLevel l) || tickCount < nextUnstick) return;
+        Vec3 spot = Land.stand(l, this, getX(), getY(), getZ(), 8);
+        if (spot == null) spot = Land.stand(l, this, t.getX(), t.getY(), t.getZ(), 8);
+        nextUnstick = tickCount + 20;
+        if (spot == null) return;
+        l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 40, 0.9, 1.6, 0.9, 0.12);
+        moveTo(spot.x, spot.y, spot.z, getYRot(), 0);
+        getNavigation().stop();
+        l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 40, 0.9, 1.6, 0.9, 0.12);
     }
 
     /** Chases {@code t}: along the path, and by the souls if the path is not there. */
@@ -415,6 +419,9 @@ public abstract class RiderBoss extends KeptMob {
         getPersistentData().putInt("GroidRiderStuck", idle);
         if (d > stepFrom || idle > 6 && d > 14) wraithStep(t, 20 * 25);
         if (idle > 6 && d > 14) getPersistentData().putInt("GroidRiderStuck", 0);
+        // and if its body is in the stone, or it has ground to a halt with you near, it does not stay there
+        boolean buried = level().getBlockCollisions(this, getBoundingBox()).iterator().hasNext();
+        if (buried || idle > 10) unstick(t);
     }
 
 
@@ -602,21 +609,9 @@ public abstract class RiderBoss extends KeptMob {
             double reach = go * (1 - tries * 0.05), side = tries == 0 ? 0 : (random.nextDouble() - 0.5) * 28;
             int x = (int) Math.floor(getX() + dir.x * reach - dir.z * side), z = (int) Math.floor(getZ() + dir.z * reach + dir.x * side);
             l.getChunk(x >> 4, z >> 4);
-            BlockPos at = null;
-            if (l.dimension() == Level.OVERWORLD) at = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-            else for (int y = t.getBlockY() + 10; y > t.getBlockY() - 14; y--) {
-                BlockPos b = new BlockPos(x, y, z);
-                if (!l.getBlockState(b.below()).getCollisionShape(l, b.below()).isEmpty() && l.getBlockState(b).getCollisionShape(l, b).isEmpty()) {
-                    at = b;
-                    break;
-                }
-            }
-            if (at == null || !l.getFluidState(at.below()).isEmpty() || l.getBlockState(at.below()).getCollisionShape(l, at.below()).isEmpty()) continue;
-            moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yawTo(t.position()), 0);
-            if (!l.noCollision(this)) {
-                moveTo(from.x, from.y, from.z, getYRot(), 0);
-                continue;
-            }
+            Vec3 spot = Land.stand(l, this, x + 0.5, t.getY(), z + 0.5, 6);
+            if (spot == null) continue;
+            moveTo(spot.x, spot.y, spot.z, yawTo(t.position()), 0);
             l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, from.x, from.y + 1, from.z, 50, 0.9, 1.6, 0.9, 0.12);
             l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 50, 0.9, 1.6, 0.9, 0.12);
             getNavigation().stop();

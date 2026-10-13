@@ -5,14 +5,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LightLayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -25,16 +22,16 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The Wisp noticing things without being told: the sun going down, a biome it has never seen them in, three nights without sleep, Bad Omen and raids,
- * freezing, a dark night with no light in hand, a storm rolling in, hours of play, a pack full of valuables, a tired elytra, a skeleton drawing on them, a friend
- * hurt or killed, a trade, an enchantment, a brew, a catch, a spawner, sunrise after a long night. Each has its own long wait so none of it nags; all of it goes
+ * The Wisp noticing things without being told: a biome it has never seen them in, Bad Omen and raids,
+ * freezing, hours of play, a pack full of valuables, a tired elytra, a skeleton drawing on them, a friend
+ * hurt or killed, a trade, an enchantment, a brew, a catch, a spawner. Each has its own long wait so none of it nags; all of it goes
  * through {@link Wisps#remarkAs} (so "stop commenting" and a quiet or sulking Wisp silence it). Also: a welcome back after time away, and now and then
  * something the player once told it ({@link WispRecall#callback}).
  */
 public final class WispDirector {
     private WispDirector() {}
 
-    private static final String CD = "GroidWispDir_", BIOMES = "GroidWispBiomes", WAS_NIGHT = "GroidWispDirNight", WAS_THUNDER = "GroidWispDirThunder", SPAWNER_AT = "GroidWispDirSpawner",
+    private static final String CD = "GroidWispDir_", BIOMES = "GroidWispBiomes", SPAWNER_AT = "GroidWispDirSpawner",
             ADORE_AT = "GroidWispAdoreAt";
     private static final Map<UUID, Long> JOINED = new HashMap<>(), WELCOME = new HashMap<>();
     private static final Map<UUID, String> WELCOME_LINE = new HashMap<>();
@@ -63,23 +60,8 @@ public final class WispDirector {
             if (line != null) Wisps.remarkAs(WispBrain.CHATTER, p, 0.9, 20, line);
             return;
         }
-        boolean surface = level.canSeeSky(p.blockPosition());
-        long day = level.getDayTime() % 24000;
-        boolean night = day >= 12800 && day < 23200;
-        // the sun going down, and coming back up after they lasted the night
-        if (level.dimension() == Level.OVERWORLD) {
-            boolean wasNight = d.getBoolean(WAS_NIGHT);
-            if (night != wasNight) {
-                d.putBoolean(WAS_NIGHT, night);
-                if (night && surface && day < 13600) once(p, "dir_nightfall", 60);
-                else if (!night && surface) once(p, "dir_good_morning", 60);
-            }
-            boolean thunder = level.isThundering();
-            if (thunder && !d.getBoolean(WAS_THUNDER) && surface) once(p, "dir_thunder", 30);
-            d.putBoolean(WAS_THUNDER, thunder);
-            if (night && surface && level.getBrightness(LightLayer.BLOCK, p.blockPosition()) < 3 && !holdsLight(p)) once(p, "dir_dark_night", 90);
-            if (p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) > 72000 && night) once(p, "dir_phantoms", 120);
-        }
+        // no remarks about the hour or the weather -- they fight everywhere, at any time. A readiness check now and then.
+        if (!WispFights.inFight(p, now)) once(p, "dir_ready", 8);
         // a biome it has not seen them in before
         ResourceLocation biome = level.getBiome(p.blockPosition()).unwrapKey().map(k -> k.location()).orElse(null);
         if (biome != null) {
@@ -160,15 +142,6 @@ public final class WispDirector {
             w.tell(WispLines.say(p, "adore_act"), true);
         }
         d.putLong(ADORE_AT, now + 20L * 60 * (10 + p.getRandom().nextInt(20)));
-    }
-
-    private static boolean holdsLight(ServerPlayer p) {
-        for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
-            var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
-            if (id != null && (id.getPath().contains("torch") || id.getPath().contains("lantern") || id.getPath().contains("glowstone") || id.getPath().contains("shroomlight") || id.getPath().contains("light")))
-                return true;
-        }
-        return false;
     }
 
     // ---------------------------------------------------------------- events

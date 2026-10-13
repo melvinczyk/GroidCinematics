@@ -315,3 +315,102 @@ n: {item}? Not on you.
 n: Nothing I'd call a {item} in your pack.
 s: No {item}. Obviously.
 k: Sorry, {me} -- no {item} on you.
+
+=battle_swap_ok
+n: {item}.
+n: Done. {item}.
+n: {item}. Go.
+n: Yours. {item}.
+n: {item}. Up.
+s: {item}. Move.
+k: {item}, {me}. Go.
+
+=battle_swap_held
+n: {item}. Already up.
+n: It's already yours. {item}.
+n: Holding it. {item}.
+s: Your own hand. {item}.
+k: Already there, {me}.
+
+=battle_thanks
+n: I appreciate it -- but we have things to do. Eyes up.
+n: Thanks. Save it for after. We're not done.
+n: Kind of you. Now watch them; I can't do both.
+n: Noted. Right now the only thing that matters is what's in front of you.
+n: You can thank me when it's quiet. It isn't.
+n: Save the manners for the fireside. Threat first.
+s: Yes, yes. Grateful. Now swing.
+s: Don't thank me, dodge.
+k: I appreciate it, {me} -- but we have things to do. Stay sharp.
+k: That means something. Tell me again when we're safe.
+
+=battle_saved
+n: Easy. Totem's in your off hand now. Thank me when you can breathe.
+n: Not today. I moved a totem to your off hand -- you'll want to say something later.
+n: I just saved you. Totem, off hand. You're welcome in advance.
+n: Caught it. Totem's where it needs to be. Don't make me do it twice.
+s: I moved a totem for you. Do try not to need another.
+k: Not on my watch, {me}. Totem's in your off hand. Thank me later.
+
+=saved_thanked
+n: Now that's more like it. Don't make a habit of needing it.
+n: You're welcome. I'd do it again. Try not to make me.
+k: Of course, {me}. Anytime. Not that I want an anytime.
+s: Yes. I saved you. I remembered. Good.
+
+=saved_spurned
+n: I saved your life and you never said a word about it. I noticed.
+n: Not a thanks for the totem. I keep count, you know.
+k: I put a totem in your hand and you said nothing. That one hurt, {me}.
+s: A totem, a life, and silence. Noted.
+
+=saved_what
+n: For what? Do you remember what I did, or is that just a habit?
+n: Thanks for what, exactly? Think back.
+n: For what? I'd like you to actually name it.
+n: Thanks for what? You'll have to be more specific than that.
+k: For what, {me}? Something happened. Try to remember it.
+s: For what? Wrong answer. Name it.
+
+=battle_auto_off
+n: Auto battle mode off. I'll stay a lantern unless you call me in.
+n: Done. I won't take it up on my own. Say 'battlemode' when you want the war face.
+k: Alright, {me}. I'll stay quiet and let you choose. Say the word if it turns ugly.
+s: Off. I'll wait to be asked.
+
+=battle_auto_on
+n: Auto battle mode back on. I'll take it up myself again when it warrants.
+n: Right. Serious on my own again when the odds say so.
+k: Back on, {me}. I'll look after you without being asked.
+s: On again. Try to appreciate it.
+
+=battle_auto_no
+n: Fine. I'll wait to be asked.
+n: Understood. Just the lantern, then.
+k: Okay, {me}. Whenever you want it.
+s: Suit yourself.
+
+=battle_auto_ask
+n: There's a crowd on you. Want auto battle mode on again? 'yes' or 'no'.
+n: This is the sort of fight I'd take up on my own. Auto battle mode back on? 'yes' or 'no'.
+k: This looks like trouble, {me}. Shall I take battle mode up on my own again? 'yes' or 'no'.
+s: You turned off my auto battle mode. This looks like a reason for it. Back on? 'yes' or 'no'.
+
+=battle_auto_status_on
+n: Auto battle mode is on. I'll take it up myself when it warrants.
+k: On, {me}. I'll step in on my own when it's for the best.
+
+=battle_auto_status_off
+n: Auto battle mode is off. I'll only put the war face on if you ask.
+k: Off, {me}. Say 'battlemode' whenever you need it, and I'm in.
+
+=battle_no_time
+n: Not now -- I'm watching the fight. Ask me again when it's quiet.
+n: I've got eyes on something worse than that. Once the shooting stops.
+n: Busy. There's a fight on. That can wait.
+n: Ask me when we're not being attacked. Priorities.
+n: In battle mode. That's a job for after. Keep your guard up.
+s: No. There are things actively trying to kill you. Later.
+s: I'm a lookout right now, not a porter. It keeps.
+k: After the fight, {me}. I'm not letting go of your back to do that.
+k: It can wait, {me}. Let me keep you alive first.

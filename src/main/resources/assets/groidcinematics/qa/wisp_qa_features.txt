@@ -27,6 +27,8 @@ k: Just talk to me, {me}. I'll work out the rest.
 =feat_listen_window
 ? do i have to say your name every time
 ? do i need to say wisp each time
+? do i need to say wisp
+? do i have to say wisp
 ? how long do you keep listening
 ? why do you answer without my saying your name
 ? do i need to start every message with wisp

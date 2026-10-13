@@ -44,19 +44,21 @@ import net.minecraftforge.eventbus.api.IEventBus;
 public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(GroidCinematics.id("wisp"), "main");
     private static final ResourceLocation TEX = GroidCinematics.id("textures/entity/wisp.png"), GLOW = GroidCinematics.id("textures/entity/wisp_glow.png");
+    /** The dark-red war body it wears in battle mode, whatever colour its owner chose (tinted in the model). */
+    private static final ResourceLocation BATTLE = GroidCinematics.id("textures/entity/wisp_red_battle.png");
 
     private static final java.util.Map<String, ResourceLocation> TEXTURES = new java.util.HashMap<>();
     private static final ResourceLocation GLOW_HAPPY = GroidCinematics.id("textures/entity/wisp_glow_happy.png"), GLOW_SAD = GroidCinematics.id("textures/entity/wisp_glow_sad.png");
     private static final ResourceLocation GLOW_BATTLE = GroidCinematics.id("textures/entity/wisp_glow_battle.png");
 
-    /** Its face for how it feels about its player (tools/gen_wisp_faces.py draws them): "_battle" in battle mode, else "_happy", "_sad" or "". */
+    /** Its face for how it feels about its player (tools/gen_wisp_faces.py draws them): "_happy", "_sad" or "". The war face is a separate overlay. */
     private static String mood(Wisp w) {
-        if (w.inBattle()) return "_battle";
         return w.face() > 0 ? "_happy" : w.face() < 0 ? "_sad" : "";
     }
 
     public WispRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new Model(ctx.bakeLayer(LAYER)), 0F);
+        addLayer(new WarBody(this));
         addLayer(new Eyes(this));
     }
 
@@ -71,7 +73,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
     @Override
     protected void scale(Wisp w, PoseStack ps, float partial) {
-        float s = 0.8F * w.size(partial);
+        float fade = w.battleFade(w.tickCount + partial);
+        float s = 0.8F * w.size(partial) * (1F + 0.12F * (float) Math.sin(fade * Math.PI));      // a little swell as it goes to war and as it comes back
         ps.scale(s, s, s);
     }
 
@@ -161,8 +164,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         VertexConsumer vc = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
         int x0 = Math.round(-bw / 2F), x1 = Math.round(bw / 2F), y1 = -8, y0 = Math.round(y1 - bh);
         boolean alarm = w.alarmed();                                                           // danger: red words, a red rim
-        boolean battle = w.inBattle() && !alarm;                                               // battle mode: a hot crimson rim
-        int border = ((int) (a * 235) << 24) | (alarm ? 0xD02020 : battle ? 0xB01428 : w.color().border), fill = ((int) (a * 225) << 24) | (alarm ? 0x2A0606 : battle ? 0x2A0A12 : w.color().fill);
+        boolean battle = w.inBattle() && !alarm;                                               // battle mode: a dark crimson rim
+        int border = ((int) (a * 235) << 24) | (alarm ? 0xD02020 : battle ? 0x8C0D16 : w.color().border), fill = ((int) (a * 225) << 24) | (alarm ? 0x2A0606 : battle ? 0x1E0508 : w.color().fill);
         rounded(vc, m, x0 - 1, y0 - 1, x1 + 1, y1 + 1, border, 0F);
         rounded(vc, m, x0, y0, x1, y1, fill, -0.01F);
         quad(vc, m, -3, y1 + 1, 3, y1 + 1, 0, y1 + 7, 0, y1 + 7, border, 0F);                 // the tail
@@ -235,6 +238,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
     public static final class Model extends EntityModel<Wisp> {
         private final ModelPart root, wisp, body, tail, mouth;
+        private float fade;                                                                      // 0..1 how far into the war body (set each frame in setupAnim)
+        private float tint;                                                                      // 0..1 darkening applied to the draw in progress (the war body's overlay only)
 
         public Model(ModelPart root) {
             this.root = root;
@@ -281,6 +286,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
             boolean small = w.face() < 0;                                                    // cold with them: a small, tight mouth (one pixel tall, at the top)
             mouth.yScale = small ? 0.34F : 1F;
             mouth.y = small ? 0.99F : 0F;
+            fade = w.battleFade(age);                                                        // cross-fade toward the dark-red war body (0 normal .. 1 war)
         }
 
         /** Its body language on top of the idle (see {@link Wisp#emote}): a slow spin when bored, a nod, a head-shake, a hop, a wiggle, looking about, drooping sleepily. */
@@ -351,11 +357,33 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
         @Override
         public void renderToBuffer(PoseStack ps, VertexConsumer vc, int light, int overlay, float r, float g, float b, float a) {
+            if (tint > 0F) {                                                                 // the war body: the red battle texture taken down to a dark red
+                r = Mth.lerp(tint, r, 0.52F);
+                g = Mth.lerp(tint, g, 0.06F);
+                b = Mth.lerp(tint, b, 0.06F);
+            }
             root.render(ps, vc, light, overlay, r, g, b, a);
         }
     }
 
-    /** The eyes and the glint, full-bright and gently pulsing. */
+    /** The war body: the same shape with the dark-red battle texture, drawn over the ordinary body and cross-faded in and out with it. */
+    private static final class WarBody extends RenderLayer<Wisp, Model> {
+        WarBody(RenderLayerParent<Wisp, Model> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack ps, MultiBufferSource buffers, int light, Wisp w, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
+            Model model = getParentModel();
+            float f = model.fade;
+            if (f <= 0.01F) return;
+            model.tint = 1F;                                                                 // the war body is the battle texture taken to a dark red
+            model.renderToBuffer(ps, buffers.getBuffer(RenderType.entityTranslucent(BATTLE)), light, OverlayTexture.NO_OVERLAY, 1F, 1F, 1F, f);
+            model.tint = 0F;
+        }
+    }
+
+    /** The eyes and the glint, full-bright and gently pulsing, cross-faded between its ordinary face and its war face. */
     private static final class Eyes extends RenderLayer<Wisp, Model> {
         Eyes(RenderLayerParent<Wisp, Model> parent) {
             super(parent);
@@ -364,7 +392,16 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         @Override
         public void render(PoseStack ps, MultiBufferSource buffers, int light, Wisp w, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
             float pulse = 0.8F + 0.2F * (float) Math.sin(age * 0.2F);
-            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(w.inBattle() ? GLOW_BATTLE : w.face() > 0 ? GLOW_HAPPY : w.face() < 0 ? GLOW_SAD : GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
+            Model model = getParentModel();
+            float f = model.fade;
+            model.tint = 0F;                                                                 // the glow keeps its own colour, not the war body's dark red
+            if (f < 0.999F) {
+                ResourceLocation glow = w.face() > 0 ? GLOW_HAPPY : w.face() < 0 ? GLOW_SAD : GLOW;
+                model.renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(glow)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse * (1F - f), pulse * (1F - f), pulse * (1F - f), 1F);
+            }
+            if (f > 0.001F) {
+                model.renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(GLOW_BATTLE)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse * f, pulse * f, pulse * f, 1F);
+            }
         }
     }
 

@@ -1,28 +1,4 @@
-# Wisp Q&A: pack systems 2 (armor math, levelling numbers, boss tiers, gems, infernals, difficulty stages, relics, dimensions). Facts come from the pack's configs and datapacks.
-=pk2_armor_cap_why
-? why does armor stop helping
-? why is my armor not making me tanky
-? is there a cap on armor
-? how much damage can armor block here
-? why do i still take so much with full armor
-? whats the max armor reduction
-n: The pack's armor formula caps reduction at 40 percent. Past that point extra armor does nothing, so armor is a floor and not the lever.
-n: Whatever your armor number says, at most 40 percent of a hit is removed. The rest has to be solved with health, dodging, gems and killing faster.
-n: It is a config on the armor formula, limiting reduction to 40 percent. Do not chase armor points past the cap, there is no prize.
-s: Forty percent. Stacking more armor was never going to fix your aim.
-k: Armor is only one part of staying alive, {me}. I would rather you dodge well than wear a mountain.
-=pk2_armor_cap_math
-? how much armor do i need to hit the cap
-? at what armor does the 40 percent cap kick in
-? how much armor is enough
-? when is armor maxed out
-? armor needed for max reduction
-? how many armor points before it stops mattering
-n: Reduction is armor divided by (a plus armor). A hit under 20 damage uses a of 10, so about 7 armor already reaches the 40 percent cap.
-n: The cap needs armor of two thirds of a. For a 40 damage hit that is roughly 13 armor, for a 100 damage hit roughly 33, and 200 damage roughly 67.
-n: Bigger hits need more armor to reach the cap, because a grows with damage. That is why heavy bosses still sting even in good gear.
-s: Small hits cap out quickly. Big hits do not. Do the arithmetic, it is not long.
-k: Check the real numbers on your gear tooltip, {me}. You may already be at the cap for most trash mobs.
+# Wisp Q&A: pack systems 2 (levelling numbers, boss tiers, gems, infernals, difficulty stages, relics, dimensions). Facts come from the pack's configs and datapacks.
 =pk2_armor_shred_pierce
 ? what is armor shred
 ? what is armor pierce
@@ -368,7 +344,7 @@ k: A nice reason to explore, {me}. Each dimension has a prize.
 ? what gem helps me survive
 n: Guardian adds armor on chestplate and leggings. Brawlers and Warlord add max health. Tyrannical adds armor toughness. Ballast adds knockback resistance.
 n: Samurai gives dodge on a shield and movement on boots. Splendor boosts luck and experience, and Combatant gives damage reduction.
-n: With armor capped at 40 percent, health and damage reduction gems usually serve you better than more armor.
+n: Health and damage reduction gems often serve you better than a bigger armor number.
 s: Pick health over armor. The math says so.
 k: Think about what ends your runs, {me}, and pick a gem for that.
 =pk2_gem_offense
@@ -417,7 +393,7 @@ k: Do not despair at a low roll, {me}. The next one may surprise you.
 n: Armor reduction affixes: Blast-Forged cuts explosion damage, Dwarven and Emberlined cut fire, Blockading and Bulwarked cut physical damage. They stack with armor.
 n: Blast-Forged reaches 15 to 20 percent at rare and up to 35 at ancient. Dwarven reaches up to 30 percent fire at ancient.
 n: Blockading, Bulwarked and Emberlined are smaller, with ancient ranges of about 15 to 20 percent. Bulwarked and Emberlined are for helmet and boots.
-s: These reductions sit outside the armor cap. Use them.
+s: These reductions stack with your armor. Use them.
 k: Look at the tooltip, {me}. The right affix beats a bigger number.
 =pk2_affix_blast_fire
 ? how do i survive explosions
@@ -956,7 +932,7 @@ k: A trophy wall is a wonderful thing, {me}. I hope you build one.
 ? which armor lasts longest
 n: Scripts set absolute armor and toughness for 24 sets. Durability is ordered on purpose: Netherite Opal 140, Epic Paladins 152 and the Enforcer set 168.
 n: Dragon bones armor from Block Factory's Bosses has the dragon skull at 9 armor and 7 toughness and the chestplate at 17 and 8.
-n: Armor above the 40 percent cap does not help. Compare toughness, durability and set bonuses rather than only the armor number.
+n: Compare toughness, durability and set bonuses rather than only the armor number.
 s: The best armor is the one you actually wear. Compare first.
 k: Look at the whole piece, {me}. The number is not the story.
 =pk2_cosmetic_pack

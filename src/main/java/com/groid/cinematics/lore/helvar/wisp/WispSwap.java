@@ -15,14 +15,14 @@ import java.util.Map;
 
 /**
  * The quick-swap ("wisp enderpearl", "wisp food", "switch to my sword"): it puts what they named into their hand. A bare noun is enough while they are
- * talking to it, so long as it is short and not a fetch ("bring me food" is a fetch). If the hotbar already holds it, it just selects it; otherwise it
- * trades the held stack for it out of the pack.
+ * talking to it, so long as it is short and not a fetch ("bring me food" is a fetch). It only ever trades places: the named stack comes to hand and
+ * whatever was in hand takes its slot, whether it was in the pack or elsewhere on the hotbar. Nothing is ever spent, dropped or overwritten.
  */
 final class WispSwap {
     private WispSwap() {}
 
-    /** A named kind of thing it will reach for, and how to spot the first one it finds. */
-    private record Alias(String label, java.util.function.Predicate<ItemStack> test) {}
+    /** A named kind of thing it will reach for, how to spot the first one it finds, and whether it belongs in the off hand (a totem). */
+    private record Alias(String label, java.util.function.Predicate<ItemStack> test, boolean offhand) {}
 
     private static final Map<String, Alias> ALIASES = new LinkedHashMap<>();
 
@@ -37,9 +37,10 @@ final class WispSwap {
         alias("water bucket", "water bucket", s -> s.is(Items.WATER_BUCKET));
         alias("gapple", "golden apple", s -> s.is(Items.GOLDEN_APPLE) || s.is(Items.ENCHANTED_GOLDEN_APPLE));
         alias("golden apple", "golden apple", s -> s.is(Items.GOLDEN_APPLE) || s.is(Items.ENCHANTED_GOLDEN_APPLE));
-        alias("totem", "totem", s -> s.is(Items.TOTEM_OF_UNDYING));
-        alias("sword", "sword", s -> name(s).contains("sword") || name(s).contains("blade") || name(s).contains("katana") || name(s).contains("saber"));
-        alias("blade", "sword", s -> name(s).contains("sword") || name(s).contains("blade"));
+        alias("totem", "totem", s -> s.is(Items.TOTEM_OF_UNDYING), true);               // it goes to the off hand, where it can save them
+        alias("sword", "sword", WispSwap::weapon);
+        alias("blade", "sword", WispSwap::weapon);
+        alias("weapon", "weapon", WispSwap::weapon);
         alias("pickaxe", "pickaxe", s -> name(s).contains("pickaxe") || name(s).contains("pick"));
         alias("pick", "pickaxe", s -> name(s).contains("pickaxe") || name(s).contains("pick"));
         alias("axe", "axe", s -> (name(s).contains("axe") && !name(s).contains("pickaxe")) || name(s).contains("hatchet"));
@@ -59,15 +60,30 @@ final class WispSwap {
     }
 
     private static void alias(String key, String label, java.util.function.Predicate<ItemStack> test) {
-        ALIASES.put(key, new Alias(label, test));
+        alias(key, label, test, false);
+    }
+
+    private static void alias(String key, String label, java.util.function.Predicate<ItemStack> test, boolean offhand) {
+        ALIASES.put(key, new Alias(label, test, offhand));
     }
 
     private static String name(ItemStack s) {
         return s.getHoverName().getString().toLowerCase(Locale.ROOT);
     }
 
-    /** What a swap request found: the slot to reach into ({@code -1} if the label is known but they carry none), and what to call it. */
-    record Match(int slot, String label) {}
+    /** Anything that would serve as a hand weapon: "sword" reaches for a scythe, a spear, a greatsword, whatever is the nearest thing to one. */
+    private static boolean weapon(ItemStack s) {
+        String n = name(s);
+        return n.contains("sword") || n.contains("blade") || n.contains("katana") || n.contains("saber") || n.contains("sabre")
+                || n.contains("scythe") || n.contains("glaive") || n.contains("halberd") || n.contains("rapier")
+                || n.contains("cleaver") || n.contains("spear") || n.contains("trident") || n.contains("mace");
+    }
+
+    /** What a swap request found: the slot to reach into ({@code -1} if the label is known but they carry none), what to call it, and whether it goes to the off hand. */
+    record Match(int slot, String label, boolean offhand) {}
+
+    /** The off hand is not a numbered slot: this means it is already wearing it. */
+    private static final int WEARING = -2;
 
     /** Words that mean "put it in my hand" rather than "fetch me it". */
     private static final List<String> VERBS = List.of("switch", "swap", "equip", "wield", "hold", "hotbar", "select", "pull", "ready");
@@ -95,7 +111,13 @@ final class WispSwap {
         String key = String.join(" ", words);
         Alias a = ALIASES.get(key);
         if (a == null && words.size() > 1) a = ALIASES.get(norm(key));
-        if (a != null) return new Match(slotFor(p, a.test()), a.label());
+        if (a != null) {
+            if (a.offhand()) {                                                       // a totem belongs in the off hand, where it can save them
+                if (a.test().test(p.getInventory().offhand.get(0))) return new Match(WEARING, a.label(), true);
+                return new Match(slotFor(p, a.test()), a.label(), true);
+            }
+            return new Match(slotFor(p, a.test()), a.label(), false);
+        }
         if (key.length() < 3) return null;
         // any carried thing whose name or id carries every content word ("wisp pickaxe of doom", "wisp ancient sword")
         for (int i = 0; i < p.getInventory().items.size(); i++) {
@@ -104,7 +126,7 @@ final class WispSwap {
             String hay = norm(name(s) + " " + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem()));
             boolean all = true;
             for (String w : words) all &= hay.contains(norm(w));
-            if (all) return new Match(i, s.getHoverName().getString());
+            if (all) return new Match(i, s.getHoverName().getString(), false);
         }
         return null;
     }
@@ -124,23 +146,35 @@ final class WispSwap {
         return -1;
     }
 
-    /** Put it in their hand (selecting a hotbar slot, or trading the held stack for a pack one). */
+    /** Put it in their hand, trading places with what is there: never spent, never dropped. */
     static List<String> swap(ServerLevel level, ServerPlayer p, Wisp w, String text) {
         Match m = match(p, text);
         if (m == null) return null;
+        boolean battle = WispBattle.on(p);
         List<String> out = new ArrayList<>();
-        if (m.slot() < 0) {
-            out.add(WispLines.say(p, "swap_none", "item", m.label()));
-            return out;
-        }
         Inventory inv = p.getInventory();
-        if (m.slot() == inv.selected) {                                          // already in hand
-            out.add(WispLines.say(p, "swap_held", "item", m.label()));
-            return out;
-        }
-        if (m.slot() < 9) {                                                       // hotbar: just take it out
-            inv.selected = m.slot();
-        } else {                                                                 // pack: trade places with what they hold
+        if (m.offhand()) {                                                      // a totem: traded with whatever is in the off hand
+            if (m.slot() == WEARING) {                                          // already wearing it
+                out.add(WispLines.say(p, battle ? "battle_swap_held" : "swap_held", "item", m.label()));
+                return out;
+            }
+            if (m.slot() < 0) {
+                out.add(WispLines.say(p, "swap_none", "item", m.label()));
+                return out;
+            }
+            ItemStack want = inv.items.get(m.slot());                           // the totem comes to the off hand; the off-hand thing takes its slot
+            inv.items.set(m.slot(), inv.offhand.get(0));
+            inv.offhand.set(0, want);
+        } else {
+            if (m.slot() < 0) {
+                out.add(WispLines.say(p, "swap_none", "item", m.label()));
+                return out;
+            }
+            if (m.slot() == inv.selected) {                                     // already in hand
+                out.add(WispLines.say(p, battle ? "battle_swap_held" : "swap_held", "item", m.label()));
+                return out;
+            }
+            // trade places, always: the named stack comes to hand, the held stack takes its slot exactly. Both survive even if one is empty.
             ItemStack held = inv.items.get(inv.selected);
             inv.items.set(inv.selected, inv.items.get(m.slot()));
             inv.items.set(m.slot(), held);
@@ -149,8 +183,11 @@ final class WispSwap {
         p.inventoryMenu.broadcastChanges();
         p.containerMenu.broadcastChanges();
         p.stopUsingItem();
-        if (w != null) w.emote(Wisp.NOD);
-        out.add(WispLines.say(p, "swap_ok", "item", m.label()));
+        if (w != null) {
+            w.emote(Wisp.NOD);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, w.getX(), w.getY() + 0.4, w.getZ(), 8, 0.25, 0.25, 0.25, 0.02);     // the little puff: the thing is already in their hand
+        }
+        out.add(WispLines.say(p, battle ? "battle_swap_ok" : "swap_ok", "item", m.label()));
         return out;
     }
 }

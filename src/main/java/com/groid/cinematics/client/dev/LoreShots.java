@@ -971,6 +971,253 @@ final class LoreShots {
         AutoShot.wait(40);
     }
 
+    /**
+     * Autoshot {@code wispbattle} (wispbattle_*.png, wisp_test world): battle mode, done for real. A hostile close by makes the Wisp take it up on its
+     * own (war face, the nearest one marked and called every few seconds, a line of banter between calls); it quick-swaps a named thing into the player's
+     * hand; it answers where the blows have been coming from; it warns that a buff is nearly out; and it stands down when told. Every reading and reply
+     * lands in the log as [wisp] tells.
+     */
+    static void wispBattlePlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
+                "effect give @s minecraft:resistance 100000 0 true", "effect give @s minecraft:regeneration 100000 4 true", "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5",
+                "clear @s", "groidlore wispreset", "wisp");
+        AutoShot.wait(160);
+        clearChat();
+
+        // a crowd stands around them, but they have not joined in: it stays a lantern (no auto-engage without a real fight)
+        cmd("summon minecraft:zombie 4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 3 -60 -4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -3 -60 -4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 4 -60 -2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -4 -60 1 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 1 -60 4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -2 -60 4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 3 -60 2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -3 -60 2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}");
+        AutoShot.wait(60);
+        shot("wispbattle_00_bystander.png", null, 0);
+
+        // now they are in it -- a blow traded with a whole crowd -- and it takes battle mode up on its own
+        cmd("damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s");
+        AutoShot.wait(50);
+        shot("wispbattle_01_auto_engage.png", null, 0);
+        AutoShot.wait(120);                                    // past the first threat call (every 5 s)
+        shot("wispbattle_02_threat_call.png", null, 0);
+        cmd("tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes");
+        AutoShot.wait(30);
+        shot("wispbattle_03_war_face.png", null, 0);
+        AutoShot.wait(420);                                    // past a banter line (every 24 s)
+        shot("wispbattle_04_banter.png", null, 0);
+        cmd("kill @e[type=minecraft:zombie]");
+        AutoShot.wait(280);                                    // the quiet holds 12 s: it relaxes by itself
+        shot("wispbattle_05_relax.png", null, 0);
+
+        // asked to, with two of them about
+        clearChat();
+        say("wisp battlemode");
+        AutoShot.wait(40);
+        shot("wispbattle_06_manual_on.png", null, 0);
+        cmd("summon minecraft:zombie 4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:skeleton -4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}");
+        AutoShot.wait(130);
+        shot("wispbattle_07_calls.png", null, 0);
+
+        // a lookout, not a porter: chores are turned down while the war face is on (the reply says so; no sort/fetch starts)
+        clearChat();
+        say("wisp sort my stuff");
+        AutoShot.wait(40);
+        shot("wispbattle_07b_refuse_sort.png", null, 0);
+        clearChat();
+        say("wisp bring me my sword");
+        AutoShot.wait(40);
+        shot("wispbattle_07c_refuse_fetch.png", null, 0);
+
+        // quick-swap: a named thing into the hand -- and it only ever trades places, so every count comes back the same
+        clearChat();
+        cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:bread 5", "item replace entity @s hotbar.4 with minecraft:iron_sword",
+                "item replace entity @s inventory.12 with minecraft:ender_pearl 16");
+        AutoShot.wait(20);
+        say("wisp switch to my sword");
+        AutoShot.wait(40);
+        shot("wispbattle_08_swap_sword.png", null, 0);
+        swapCheck("after sword", 5, 1, 16, net.minecraft.world.item.Items.IRON_SWORD);
+        clearChat();
+        say("wisp enderpearl");
+        AutoShot.wait(40);
+        shot("wispbattle_09_swap_pearl.png", null, 0);
+        swapCheck("after pearl", 5, 1, 16, net.minecraft.world.item.Items.ENDER_PEARL);
+        clearChat();
+        say("wisp totem");
+        AutoShot.wait(40);
+        shot("wispbattle_10_swap_none.png", null, 0);
+
+        // a totem goes to the off hand, traded in place: nothing spent, and the off-hand thing takes its slot
+        clearChat();
+        cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:bread 5", "item replace entity @s hotbar.4 with minecraft:iron_sword",
+                "item replace entity @s inventory.12 with minecraft:totem_of_undying");
+        AutoShot.wait(20);
+        say("wisp totem");
+        AutoShot.wait(40);
+        shot("wispbattle_10e_swap_totem.png", null, 0);
+        swapCheckTotem("after totem", 5, 1, 1);
+
+        // about to die with a totem, battle mode on: it moves the totem to the off hand itself; it wants no thanks mid-fight
+        clearChat();
+        cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:iron_sword",
+                "item replace entity @s inventory.12 with minecraft:totem_of_undying 1", "effect clear @s");
+        AutoShot.wait(20);
+        cmd("damage @s 17 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]");
+        AutoShot.wait(20);
+        shot("wispbattle_10f_saved.png", null, 0);
+        autoSaveCheck("after auto-save", 1);
+        // ...and it truly saves them: a lethal blow with the Wisp's totem in the off hand is spent, and they live
+        cmd("damage @s 40 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]");
+        AutoShot.wait(20);
+        shot("wispbattle_10h_totem_activated.png", null, 0);
+        aliveCheck("after lethal blow", 0);
+        cmd("effect give @s minecraft:resistance 100000 0 true", "effect give @s minecraft:regeneration 100000 4 true");
+        AutoShot.wait(10);
+        // a bare thanks while the fight is still on only deflects: no job owed mid-fight, and the debt behind it waits
+        clearChat();
+        say("thanks");
+        AutoShot.wait(40);
+        shot("wispbattle_10g_battle_thanks_owed.png", null, 0);
+        // stand it down and let the fight lapse: now a bare thanks must ask what for -- and the debt still waits
+        clearChat();
+        say("wisp battlemode off");
+        AutoShot.wait(20 * 20);
+        clearChat();
+        say("thanks");
+        AutoShot.wait(40);
+        shot("wispbattle_10g_saved_what.png", null, 0);
+        // naming the save is the thanks it was waiting for
+        clearChat();
+        say("thanks for saving my life");
+        AutoShot.wait(40);
+        shot("wispbattle_10i_saved_thanked.png", null, 0);
+        clearChat();
+        say("wisp battlemode");                                        // back to the job for the swaps below
+        AutoShot.wait(40);
+
+        // "sword" also reaches for a scythe (any hand weapon): proving the alias, and the counts still come back the same
+        clearChat();
+        cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:bread 5",
+                "item replace entity @s hotbar.4 with minecraft:iron_hoe{display:{Name:'{\"text\":\"Rusty Scythe\"}'}}",
+                "item replace entity @s inventory.12 with minecraft:ender_pearl 16");
+        AutoShot.wait(20);
+        say("wisp sword");
+        AutoShot.wait(40);
+        shot("wispbattle_10b_swap_scythe.png", null, 0);
+        swapCheckScythe("after sword->scythe", 5, 16);
+
+        // in battle no name is needed: a bare "food" is taken as meant for it
+        clearChat();
+        cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:iron_sword",
+                "item replace entity @s hotbar.4 with minecraft:cooked_beef 8",
+                "item replace entity @s inventory.12 with minecraft:ender_pearl 16");
+        AutoShot.wait(20);
+        say("food");
+        AutoShot.wait(40);
+        shot("wispbattle_10c_bare_food.png", null, 0);
+        swapCheckBare("after bare food", 1, 8, 16, net.minecraft.world.item.Items.COOKED_BEEF);
+
+        // a thank-you in battle: taken kindly, then back to the job
+        clearChat();
+        say("thanks");
+        AutoShot.wait(40);
+        shot("wispbattle_10d_battle_thanks.png", null, 0);
+
+        // blows taken, and where they came from
+        clearChat();
+        cmd("damage @s 7 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]",
+                "damage @s 6 minecraft:mob_attack by @e[type=minecraft:skeleton,limit=1,sort=nearest]",
+                "damage @s 5 minecraft:fall");
+        AutoShot.wait(30);
+        say("wisp what's been hitting me");
+        AutoShot.wait(50);
+        shot("wispbattle_11_wounds.png", null, 0);
+
+        // a buff nearly out
+        clearChat();
+        cmd("effect give @s minecraft:speed 25 0 true");
+        AutoShot.wait(240);
+        shot("wispbattle_12_buff_fading.png", null, 0);
+
+        // told to stand down, and asked how it stands
+        clearChat();
+        say("wisp battlemode off");
+        AutoShot.wait(40);
+        shot("wispbattle_13_off.png", null, 0);
+        clearChat();
+        say("wisp is battle mode on");
+        AutoShot.wait(40);
+        shot("wispbattle_14_status_off.png", null, 0);
+        cmd("kill @e[type=minecraft:zombie]", "kill @e[type=minecraft:skeleton]");
+        AutoShot.wait(20);
+        clearChat();
+        say("wisp battle status");
+        AutoShot.wait(40);
+        shot("wispbattle_15_status.png", null, 0);
+        // and back on, then the other way off ("stand down" is the Wisp's own stop)
+        clearChat();
+        say("wisp battlemode");
+        AutoShot.wait(40);
+        shot("wispbattle_16_on_again.png", null, 0);
+        clearChat();
+        say("wisp stand down");
+        AutoShot.wait(40);
+        shot("wispbattle_17_stand_down.png", null, 0);
+
+        // declared by hand with nothing about, it does not latch: after the quiet it stands itself down again
+        clearChat();
+        say("wisp battlemode");
+        AutoShot.wait(40);
+        shot("wispbattle_17b_manual_on_empty.png", null, 0);
+        AutoShot.wait(20 * 70);                                                // past the minute it holds a quiet ready-up
+        clearChat();
+        say("wisp is battle mode on");
+        AutoShot.wait(40);
+        shot("wispbattle_17c_manual_auto_off.png", null, 0);
+
+        // auto battle mode off: it takes itself out, and a crowd with blows traded will not bring the war face back -- but it asks
+        clearChat();
+        say("wisp battlemode");                                               // clears the stand-down hold
+        AutoShot.wait(20);
+        say("wisp stop auto battle mode");
+        AutoShot.wait(30);
+        shot("wispbattle_18_auto_off.png", null, 0);
+        cmd("summon minecraft:zombie 4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 3 -60 -4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -3 -60 -4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 4 -60 -2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -4 -60 1 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 1 -60 4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -2 -60 4 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie 3 -60 2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}",
+                "summon minecraft:zombie -3 -60 2 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}");
+        AutoShot.wait(50);
+        shot("wispbattle_19_auto_off_no_engage.png", null, 0);
+        AutoShot.wait(600);                                                   // past its first ask (half a minute off)
+        cmd("damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s");   // in it again, so the swarm counts
+        AutoShot.wait(20);
+        shot("wispbattle_20_auto_ask.png", null, 0);
+        clearChat();
+        say("yes");
+        AutoShot.wait(60);
+        shot("wispbattle_21_auto_back_on.png", null, 0);
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]");
+        AutoShot.wait(20);
+        say("wisp battlemode off");                                           // stand down first: battle mode refuses chores, junk included
+        AutoShot.wait(30);
+        clearChat();
+        say("wisp junk");                                                     // bare "junk": straight to the junk screen
+        AutoShot.wait(40);
+        shot("wispbattle_22_junk_menu.png", null, 0);
+    }
+
     static void envoyPlan() {
         String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
         String heal = "effect give @s minecraft:instant_health 1 30 true";
@@ -1273,6 +1520,90 @@ final class LoreShots {
         AutoShot.wait(150);
         shot("clone_6_battle.png", null, 0);
         AutoShot.wait(20);
+    }
+
+    /** How many of a thing the player carries, pack, hotbar and offhand together. */
+    private static int carried(net.minecraft.world.entity.player.Player p, net.minecraft.world.item.Item it) {
+        int n = 0;
+        var inv = p.getInventory();
+        for (var s : inv.items) if (s.is(it)) n += s.getCount();
+        for (var s : inv.offhand) if (s.is(it)) n += s.getCount();
+        return n;
+    }
+
+    /** Logs the counts and whether the named thing is in hand: the swap is proven to trade places, never spend or drop a stack. */
+    private static void swapCheck(String what, int bread, int sword, int pearl, net.minecraft.world.item.Item inHand) {
+        AutoShot.step((mc, p) -> {
+            var inv = p.getInventory();
+            int b = carried(p, net.minecraft.world.item.Items.BREAD), s = carried(p, net.minecraft.world.item.Items.IRON_SWORD),
+                    e = carried(p, net.minecraft.world.item.Items.ENDER_PEARL);
+            boolean ok = b == bread && s == sword && e == pearl && inv.getSelected().is(inHand);
+            GroidCinematics.LOG.info("[swapcheck] {}: bread={}/{} sword={}/{} pearl={}/{} hand={} selected={} -> {}",
+                    what, b, bread, s, sword, e, pearl, inv.getSelected().getHoverName().getString(), inv.selected, ok ? "PASS" : "FAIL");
+            return true;
+        });
+    }
+
+    /** As {@link #swapCheck}, but for a renamed weapon: "sword" must have found the thing whose name says scythe, nothing spent. */
+    private static void swapCheckScythe(String what, int bread, int pearl) {
+        AutoShot.step((mc, p) -> {
+            var inv = p.getInventory();
+            int b = carried(p, net.minecraft.world.item.Items.BREAD), s = carried(p, net.minecraft.world.item.Items.IRON_HOE),
+                    e = carried(p, net.minecraft.world.item.Items.ENDER_PEARL);
+            String hand = inv.getSelected().getHoverName().getString();
+            boolean ok = b == bread && s == 1 && e == pearl && hand.toLowerCase(java.util.Locale.ROOT).contains("scythe");
+            GroidCinematics.LOG.info("[swapcheck] {}: bread={}/{} scythe={}/1 pearl={}/{} hand={} -> {}",
+                    what, b, bread, s, e, pearl, hand, ok ? "PASS" : "FAIL");
+            return true;
+        });
+    }
+
+    /** As {@link #swapCheck}, for a bare in-battle command: the named counts must survive and the thing be in hand. */
+    private static void swapCheckBare(String what, int sword, int beef, int pearl, net.minecraft.world.item.Item inHand) {
+        AutoShot.step((mc, p) -> {
+            var inv = p.getInventory();
+            int s = carried(p, net.minecraft.world.item.Items.IRON_SWORD), b = carried(p, net.minecraft.world.item.Items.COOKED_BEEF),
+                    e = carried(p, net.minecraft.world.item.Items.ENDER_PEARL);
+            boolean ok = s == sword && b == beef && e == pearl && inv.getSelected().is(inHand);
+            GroidCinematics.LOG.info("[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}",
+                    what, s, sword, b, beef, e, pearl, inv.getSelected().getHoverName().getString(), ok ? "PASS" : "FAIL");
+            return true;
+        });
+    }
+
+    /** As {@link #swapCheck}, for the totem: it must reach the off hand, traded in place, with the counts intact. */
+    private static void swapCheckTotem(String what, int bread, int sword, int totem) {
+        AutoShot.step((mc, p) -> {
+            var inv = p.getInventory();
+            int b = carried(p, net.minecraft.world.item.Items.BREAD), s = carried(p, net.minecraft.world.item.Items.IRON_SWORD),
+                    t = carried(p, net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            boolean ok = b == bread && s == sword && t == totem && inv.offhand.get(0).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            GroidCinematics.LOG.info("[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}",
+                    what, b, bread, s, sword, t, totem, inv.offhand.get(0).getHoverName().getString(), ok ? "PASS" : "FAIL");
+            return true;
+        });
+    }
+
+    /** The auto-save: with battle mode on and health dropping, the Wisp itself must have moved the totem to the off hand. */
+    private static void autoSaveCheck(String what, int totem) {
+        AutoShot.step((mc, p) -> {
+            var inv = p.getInventory();
+            int t = carried(p, net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            boolean ok = t == totem && inv.offhand.get(0).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            GroidCinematics.LOG.info("[swapcheck] {}: totem={}/{} offhand={} -> {}", what, t, totem, inv.offhand.get(0).getHoverName().getString(), ok ? "PASS" : "FAIL");
+            return true;
+        });
+    }
+
+    /** A lethal blow the Wisp's auto-placed totem must have caught: they are alive, and the totem is spent. */
+    private static void aliveCheck(String what, int totem) {
+        AutoShot.step((mc, p) -> {
+            int t = carried(p, net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            boolean alive = p.isAlive() && p.getHealth() > 0F;
+            boolean ok = alive && t == totem;
+            GroidCinematics.LOG.info("[swapcheck] {}: alive={} health={}/{} totem={}/{} -> {}", what, alive, Math.round(p.getHealth()), Math.round(p.getMaxHealth()), t, totem, ok ? "PASS" : "FAIL");
+            return true;
+        });
     }
 
     private static void cmd(String... cmds) {

@@ -67,6 +67,18 @@ public final class WispFeelings {
         setGrudge(p, g + (sev >= 2 ? 10 : 4) * f, now);
     }
 
+    /**
+     * They let it save their life and never said a word about it. That is worse than rude: it is being taken for granted at the one moment it counted,
+     * so the regard drops hard and a grudge takes hold. Once per save at most, so it cannot be farmed, and a repeated one counts for less ({@link #damp}).
+     */
+    public static void spurn(ServerPlayer p, long now) {
+        double f = damp(p, "spurn", now);
+        if (f <= 0) return;
+        double g = grudge(p, now);
+        add(p, -30 * f, now);
+        setGrudge(p, g + 20 * f, now);
+    }
+
     private static final String DAMP = "GroidWispDamp_", DAMP_AT = "GroidWispDampAt_";
     /** How long since the last one before the same words count fully again. */
     private static final int DAMP_RESET = 20 * 60 * 10;

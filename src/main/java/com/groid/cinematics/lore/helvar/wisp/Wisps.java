@@ -924,6 +924,18 @@ public final class Wisps {
         if (id != null && from != null && from.getEntity(id) instanceof Wisp w && w.isAlive() && !w.leaving() && !w.brief()) WispBrain.crossed(p.serverLevel(), p.getUUID());
     }
 
+    /**
+     * Dying makes a new player entity, and Forge carries over only the {@code PlayerPersisted} sub-tag of {@code getPersistentData()}: every key the Wisp
+     * keeps on them (its colour, how it looks, what it remembers, regard) sits at the top level and would vanish. Copy them across by hand. Only on a
+     * death: a dimension change keeps the same player and needs nothing.
+     */
+    @SubscribeEvent
+    public static void cloned(PlayerEvent.Clone e) {
+        if (!e.isWasDeath()) return;
+        CompoundTag from = e.getOriginal().getPersistentData(), to = e.getEntity().getPersistentData();
+        for (String k : from.getAllKeys()) if (k.startsWith("GroidWisp")) to.put(k, from.get(k).copy());
+    }
+
     @SubscribeEvent
     public static void respawned(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -1119,6 +1131,7 @@ public final class Wisps {
         WispMind.noteChat(p, msg, level.getGameTime());
         WispMind.crowd(p, WispPlayers.near(level, p, voice ? 32 : 20).size(), voice);
         boolean named = WispTalk.addressed(msg) || WispGive.plain(p, msg);       // "give Nate my sword" needs no "wisp" in it
+        if (!named && w != null && WispBattle.on(p)) named = true;                // in battle mode every word is meant for it: "food", "heal", no name needed
         boolean convo = w != null && !named && WispMind.inConvo(p, level.getGameTime());
         if (!named && w != null && convo && WispTalk.looseNamed(msg)) named = true;          // "hey wip", "yo wis": it is out and they are talking to it, so a slip of its name is its name                            // spoken to ("wisp, ...", "hey wisp"), not merely mentioned ("my wisp is cute") or not mentioned at all
         if (!named && w == null) return;                                    // nothing out to hear it

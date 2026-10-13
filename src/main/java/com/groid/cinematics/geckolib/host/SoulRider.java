@@ -1,6 +1,7 @@
 package com.groid.cinematics.geckolib.host;
 
 import com.groid.cinematics.lore.helvar.army.HostSfx;
+import com.groid.cinematics.lore.helvar.army.Land;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
 import com.groid.cinematics.lore.helvar.army.SoulRiders;
 import net.minecraft.ChatFormatting;
@@ -450,13 +451,19 @@ public class SoulRider extends RiderBoss {
         var type = ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(isPale() ? SoulRiders.PALE_KNIGHT : SoulRiders.KNIGHT));
         ServerLevel l = server();
         if (type == null || !(type.create(l) instanceof RiderKnight k)) return;
+        if (isPale()) k.makePale();                                         // wear the pale size before we measure where it fits
         Vec3 f = Vec3.directionFromRotation(0, getYRot());
-        k.moveTo(getX() + f.x * 3.2, getY(), getZ() + f.z * 3.2, getYRot(), 0);
-        for (int up = 0; up < 3 && !l.noCollision(k); up++) k.moveTo(k.getX(), k.getY() + 1, k.getZ());
+        Vec3 spot = Land.stand(l, k, getX() + f.x * 3.2, getY(), getZ() + f.z * 3.2, 8);
+        if (spot == null) spot = Land.stand(l, k, getX(), getY() + 1, getZ(), 8);
+        if (spot != null) {
+            k.moveTo(spot.x, spot.y, spot.z, getYRot(), 0);
+        } else {
+            k.moveTo(getX() + f.x * 3.2, getY(), getZ() + f.z * 3.2, getYRot(), 0);
+            for (int up = 0; up < 3 && !l.noCollision(k); up++) k.moveTo(k.getX(), k.getY() + 1, k.getZ());
+        }
         k.finalizeSpawn(l, l.getCurrentDifficultyAt(blockPosition()), MobSpawnType.TRIGGERED, null, null);
         k.beginRise();
         k.setPersistenceRequired();
-        if (isPale()) k.makePale();
         k.getPersistentData().putBoolean(SoulRiders.TAG, true);
         k.getPersistentData().putString(SoulRiders.TARGET, getPersistentData().getString(SoulRiders.TARGET));
         k.setTarget(getTarget());

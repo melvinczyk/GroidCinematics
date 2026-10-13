@@ -103,6 +103,10 @@ public final class WispMind {
             Intent.ALERT, Intent.TRICK, Intent.COLOR, Intent.PHOTO, Intent.PING, Intent.KNOW, Intent.MOBCHECK, Intent.THREATS, Intent.AROUND, Intent.TIME, Intent.WEATHER, Intent.WHEREAMI, Intent.STATS,
             Intent.STAT, Intent.PLAYERS, Intent.PROGRESS, Intent.ADVICE,
             Intent.WAYPOINT_GO, Intent.LOCATE, Intent.TIMER, Intent.RECIPE);
+    /** In battle mode it is a lookout, not a porter: the chores and errands it will not drop a fight for. Everything else it may still answer. */
+    private static final Set<Intent> BATTLE_NO = EnumSet.of(Intent.FETCH, Intent.STASH, Intent.SORT, Intent.PUTBACK, Intent.GIVE_TO, Intent.TRICK, Intent.COLOR, Intent.PHOTO,
+            Intent.IMPRESSION, Intent.PING, Intent.PROGRESS, Intent.ADVICE, Intent.WAYPOINT_GO, Intent.WAYPOINT_SET, Intent.WAYPOINT_FORGET, Intent.WAYPOINT_LIST,
+            Intent.TIMER, Intent.RECIPE, Intent.JUNK, Intent.UNDO);
     /** How long it waits for a thanks before it notices there was none. */
     private static final int THANKS_WAIT = 20 * 120;
 
@@ -243,6 +247,10 @@ public final class WispMind {
         }
         long now = p.level().getGameTime();
         Wisp w = p.level() instanceof ServerLevel l ? Wisps.existing(l, p) : null;
+        if (WispBattle.on(p)) {                                                        // in battle it does not expect a thanks: nothing owed, nothing minded
+            m.owedAt = 0;
+            return;
+        }
         if (w != null && w.busy()) {                                                   // still on it: the wait starts when it is done
             m.owedAt = now;
             return;
@@ -329,6 +337,43 @@ public final class WispMind {
             if (i0 == Intent.UNKNOWN || i0 == Intent.HELLO || i0 == Intent.ACK || i0 == Intent.CHAT || i0 == Intent.THANKS || i0 == Intent.STATUS) parse = new Parse(Intent.INSULT, "", 3, null);
         } else {
             if (parse.intent() == Intent.THANKS) {                                       // manners count, but only for something it actually did
+                if (WispSave.owes(p) && WispSave.named(text)) {                            // it saved their life earlier, and this thanks names it: the thanks it was waiting for
+                    String saved = WispSave.thanked(p, now);
+                    WispTrace.note("saved thank: " + saved);
+                    Wisp wsv = saved == null ? null : Wisps.existing(level, p);
+                    if (wsv != null && !wsv.leaving()) {
+                        wsv.reply(L(saved));
+                        wsv.emote(Wisp.WIGGLE);
+                    }
+                    m.at = now;
+                    m.lastAt = now;
+                    return;
+                }
+                if (WispSave.owes(p) && !WispBattle.on(p)) {                               // a bare "thanks" does not count: it asks what for, and holds the debt (in battle it just deflects below)
+                    String line = WispLines.say(p, "saved_what");
+                    WispTrace.note("saved thank (unnamed): " + line);
+                    Wisp ws = line == null ? null : Wisps.existing(level, p);
+                    if (ws != null && !ws.leaving()) {
+                        ws.reply(L(line));
+                        m.at = now;
+                        m.lastAt = now;
+                        return;
+                    }
+                }
+                if (WispBattle.on(p)) {                                                   // in battle it would rather they kept their eyes up: no thanks wanted, no job owed
+                    WispFeelings.kindness(p, 0.5, now);
+                    m.owedAt = 0;
+                    m.servedAt = -100000;
+                    String line = WispLines.say(p, "battle_thanks");
+                    WispTrace.note("battle thank: " + line);
+                    Wisp wt0 = line == null ? null : Wisps.existing(level, p);
+                    if (wt0 != null && !wt0.leaving()) {
+                        wt0.reply(L(line));
+                        m.at = now;
+                        m.lastAt = now;
+                        return;
+                    }
+                }
                 boolean auto = now - m.autoAt < 20 * 90, owed = m.owedAt > 0 || now - m.servedAt < 20 * 240;
                 String line;
                 if (auto || owed) {                                                       // it helped unasked, or did the job they asked for
@@ -483,6 +528,14 @@ public final class WispMind {
             return;
         }
         Intent in = parse.intent();
+        if (WispBattle.on(p) && BATTLE_NO.contains(in)) {                              // in battle it is a lookout, not a porter: no chores until the quiet
+            Wisp wb = Wisps.existing(level, p);
+            if (wb != null && !wb.leaving()) wb.reply(L(WispLines.say(p, "battle_no_time")));
+            WispTrace.note("battle mode: turned down " + in);
+            m.last = in;
+            m.lastAt = now;
+            return;
+        }
 
         if (in == Intent.GO_AWAY || in == Intent.SILENCE || in == Intent.NEVER || in == Intent.GOODBYE) {                 // they want it gone: it goes, and is not raised just to say so
             WispBattle.stand(p, now, 0);                                                                                // and it drops battle mode with them
@@ -554,7 +607,7 @@ public final class WispMind {
         WispColor wasColor = WispColor.of(p);
         if (out == null) out = answer(level, p, w, parse, m, text);
         noteDid(m, in, parse, w, text, now);
-        if (WORK.contains(in) && in != Intent.UNKNOWN && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) {     // asked and done: a thanks is due, and a treat some day
+        if (WORK.contains(in) && in != Intent.UNKNOWN && !WispBattle.on(p) && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) {     // asked and done: a thanks is due -- never in battle, where it expects none
             String nudge = m.owedAt > 0 ? missedThanks(p, m, now) : null;               // asked again before thanking for the last: that one went unthanked
             m.owedAt = now;
             m.owedWeight = WispHeart.weight(in);                                         // a question is owed far less thanks than "heal me"
@@ -648,7 +701,8 @@ public final class WispMind {
 
     private static void reply(Wisp w, List<String> out, String extra) {
         if (out == null) out = new ArrayList<>();
-        if (out.size() > 3) out = new ArrayList<>(out.subList(0, 3));
+        int cap = w != null && w.inBattle() ? 1 : 3;                           // in battle it says one short thing and gets out of the way
+        if (out.size() > cap) out = new ArrayList<>(out.subList(0, cap));
         if (extra != null) out.add(extra);
         if (!out.isEmpty()) w.reply(out);
         WispTrace.says(out);
@@ -805,8 +859,9 @@ public final class WispMind {
         }
         if (parse.intent() == Intent.YES || parse.intent() == Intent.NO) {                  // an answer to "want me to start again?"
             List<String> offer = WispJunk.reply(level, p, parse.intent() == Intent.YES);          // "still want me to keep X away?"
-            if (offer == null) offer = WispRoutine.answer(level, p, w, parse.intent() == Intent.YES);   // "sort your stuff?" "yes"
-            if (offer == null) offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
+            if (offer == null && !WispBattle.on(p)) offer = WispRoutine.answer(level, p, w, parse.intent() == Intent.YES);   // "sort your stuff?" "yes"
+            if (offer == null && !WispBattle.on(p)) offer = WispOffers.answer(level, p, parse.intent() == Intent.YES);
+            if (offer == null) offer = WispBattle.answerOffer(level, p, parse.intent() == Intent.YES);   // "want auto battle mode back on?"
             if (offer != null) return offer;
         }
         switch (parse.intent()) {

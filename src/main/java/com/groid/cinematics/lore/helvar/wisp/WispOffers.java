@@ -27,7 +27,7 @@ final class WispOffers {
         CompoundTag d = p.getPersistentData();
         if (now < d.getLong(CHECK)) return;                                                           // once every ten seconds is plenty
         d.putLong(CHECK, now + 200);
-        if (p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, now)) return;
+        if (p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, now) || WispBattle.on(p)) return;
         if (!d.getString(PENDING).isEmpty() && now - d.getLong(PENDING_AT) < ANSWER) return;           // still waiting for an answer
         for (String[] h : HABITS) {
             if (!WispBrain.paused(p, h[0], now)) continue;

@@ -269,20 +269,21 @@ k: No idea, {me}. Good question, though. You ask the best ones.
 
 # ---------------------------------------------------------------- proactive remarks
 
-=dir_nightfall
-n: The sun's going down. Time to find a roof, or a torch, or both.
-n: Sunset. Pretty, and also a warning.
-n: Getting dark. His dead don't need an invitation. Find some walls.
-n: There goes the sun. My shift starts now.
-n: Evening. I'll glow a bit brighter. You find a bed.
-n: Sun's setting. If you're far from home, now's the time to think about it.
-s: Sun's going. Shall we stand in a field and see what comes? No? Good.
-s: Night's coming. You'll ignore this, but I said it.
-s: It's getting dark. I'm sure you have a plan. I'm sure.
-k: Sun's setting, {me}. Let's get somewhere safe. Together.
-k: Look at that sky, {me}. Lovely. Now let's get inside.
-k: Night's coming, {me}. Don't worry. I'll be your light.
-k: Sunset with you is nice, {me}. Sunset without walls is less nice.
+=dir_ready
+n: Are we ready? Anything on you?
+n: Eyes up. Anything moving?
+n: Weapons handy. Let's keep it that way.
+n: Anything hunting us today?
+n: Quiet. I don't trust it.
+n: Stay sharp. It never stays quiet long.
+n: Check your gear. I'll watch the horizon.
+n: Ready when it starts.
+s: Are we ready, or are we doing this the usual way?
+s: Anything moving? No? Give it a minute.
+s: Keep your guard up. I'm not carrying you.
+k: Are we ready, {me}? I'm with you either way.
+k: Eyes up, {me}. I've got the flanks.
+k: Whenever it comes, we're ready. Both of us.
 
 # {biome} = the biome's name
 =dir_new_biome
@@ -299,20 +300,6 @@ k: {me}, look! A {biome}! I've never seen one with you.
 k: A brand new {biome}, {me}. Exploring with you is my favourite.
 k: {biome}! Our first one. I'm going to remember this.
 k: Everything's new in this {biome}, {me}. I'm so glad we came.
-
-=dir_phantoms
-n: You haven't slept in three nights. Something with wings is going to notice.
-n: Phantoms come for people who don't sleep. That's you now. Find a bed.
-n: Three nights awake. Look up soon. Or better, sleep.
-n: You need sleep. Not for your health, for the sky's.
-n: Bed. Soon. The phantoms are already circling the idea of you.
-s: No sleep in three nights. The phantoms love that. They're on their way.
-s: You've skipped sleep so long the sky's sending a reminder. With teeth.
-s: Sleeping is free, you know. Phantoms are expensive.
-k: Please sleep, {me}. Three nights is a lot. I'll watch over you.
-k: You look tired, {me}. A bed would keep the phantoms away.
-k: Get some rest, {me}. I'll keep the light low.
-k: Sleep, {me}. You deserve it, and the phantoms don't deserve you.
 
 =dir_bad_omen
 n: You've got Bad Omen. Walk into a village and there'll be a raid.
@@ -356,34 +343,6 @@ k: {me}! You're freezing! Get out of there!
 k: Out of the snow, {me}, please. I can't keep you warm.
 k: You're so cold, {me}. Climb out, I'll glow right beside you.
 k: That's powder snow, {me}! Out, out, out.
-
-=dir_dark_night
-n: It's night and you've got no light. Except me. I count, but only a little.
-n: No torch? At night? I'm flattered, but I'm not that bright.
-n: You're out in the dark with nothing to light it. Make a torch?
-n: Night, open sky, empty hands. That's how people get surprised.
-n: You could use a torch. I'm a light, not a lighthouse.
-s: No light at night. Bold. I'm doing all the work here.
-s: Dark out, and you've got nothing to see by. Good luck with that.
-s: A torch costs a stick and some coal. Just saying.
-k: It's dark, {me}, and you've got no torch. Stay close to me.
-k: I'll glow as bright as I can, {me}. A torch would help, though.
-k: Dark night, {me}. Let me be your light until you make one.
-k: Please make a torch, {me}. I worry when you can't see.
-
-=dir_thunder
-n: Thunder. The dead don't mind storms. Some of them seem to like it.
-n: Storm's here. Mind the lightning, and whatever it makes.
-n: A thunderstorm. It's dark enough for things to walk about, even now.
-n: Thunder! That was loud. I jumped. I don't have legs, but I jumped.
-n: Storm. Get under something that isn't a tree.
-s: A thunderstorm. Great time to be out in a field holding a sword.
-s: Thunder. Don't stand under trees. Or be a tree.
-s: Storm's started. You could go inside. Just an idea.
-k: Thunder, {me}! Let's find a roof together.
-k: I don't like storms, {me}. Stay close?
-k: It's storming, {me}. Stay safe. I'll keep my glow up.
-k: Thunder's loud, {me}. You're louder. That helps.
 
 =dir_long_session
 n: You've been at this for hours. Drink some water. Real water.
@@ -572,20 +531,6 @@ k: You're hungry, {me}, and you've got nothing. Let's find food.
 k: Eat something soon, {me}. Please. I worry.
 k: No food, {me}? Let's go find some animals. I'll point.
 k: Let's find you a snack, {me}. You need it.
-
-=dir_good_morning
-n: Morning. We made it through the night.
-n: Sun's up. The zombies are having a bad time, which means we aren't.
-n: Good morning. One more night survived.
-n: Dawn. Every one is a small win.
-n: There's the sun. I can relax my glow a little.
-s: Morning. You lived. I'm a little surprised.
-s: Sun's up. Night survived. Barely, but survived.
-s: Morning. Look at you, still here.
-k: Good morning, {me}! We made it!
-k: Morning, {me}. I'm so glad you're still with me.
-k: Sun's up, {me}. You did it. Bing.
-k: Another night survived together, {me}. Good morning.
 
 # ---------------------------------------------------------------- wisp-to-wisp banter (A || B || A || B)
 

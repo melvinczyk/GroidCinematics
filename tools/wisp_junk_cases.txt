@@ -55,3 +55,10 @@ junk gui
 can i see a junk menu
 show me the junk menu
 mark items as junk
+# bare "junk": straight to the screen
+junk
+wisp junk
+trash
+wisp trash
+my junk
+the junk

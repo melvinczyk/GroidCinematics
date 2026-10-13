@@ -153,7 +153,7 @@ final class WispRoutine {
             }
         }
         if (changed) save(p, spots);
-        if (offer == null || p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, now) || WispMoods.silent(p)) return;
+        if (offer == null || p.getHealth() < p.getMaxHealth() * 0.5F || WispFights.inFight(p, now) || WispBattle.on(p) || WispMoods.silent(p)) return;
         if (!d.getString(PENDING).isEmpty() && now - d.getLong(PENDING_AT) < ANSWER) return;
         Spot s = offer;
         if (!worth(level, p, s.chore)) {                                                       // nothing to do here this time: no need to ask
