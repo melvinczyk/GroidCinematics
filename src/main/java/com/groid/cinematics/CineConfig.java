@@ -52,6 +52,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
     public static final ForgeConfigSpec.BooleanValue FAIRKEEPERS;
+    /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
+    public static final ForgeConfigSpec.BooleanValue DEATH_TRACE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -229,6 +231,10 @@ public final class CineConfig {
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",
                         "Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.")
                 .define("helvar", true);
+        b.pop();
+        b.push("diagnostics");
+        DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
+                .define("deathTrace", true);
         b.pop();
         SPEC = b.build();
     }

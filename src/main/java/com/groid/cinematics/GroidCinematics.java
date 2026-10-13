@@ -42,6 +42,7 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.Aggro.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.SoulBlows.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.NoGrief.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.DeathTrace.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.RogueSummon.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.army.SoulRiders.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.helvar.Elite.class);
