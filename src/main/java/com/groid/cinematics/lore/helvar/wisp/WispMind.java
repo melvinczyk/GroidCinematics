@@ -88,7 +88,6 @@ public final class WispMind {
         long helpAt = -100000;                       // when it last put the whole list in their chat
         long owedAt;                                 // it did what they asked at this time and a "thanks" would be nice (0: nothing owed)
         long autoAt = -100000;                       // it last helped them unasked (healed, cured, caught a fall)
-        long servedAt = -100000;                     // it last finished (or started) a job they asked for
         double owedWeight = 1;                       // how much thanks that job is owed (WispHeart.weight)
     }
 
@@ -109,6 +108,18 @@ public final class WispMind {
             Intent.TIMER, Intent.RECIPE, Intent.JUNK, Intent.UNDO);
     /** How long it waits for a thanks before it notices there was none. */
     private static final int THANKS_WAIT = 20 * 120;
+    /** How long after the work a thanks still counts for it: only said right after (15 s). A task minutes old gets "thanked for nothing". */
+    private static final int THANKS_HOLD = 20 * 15;
+
+    /** Did it help them unasked (heal, cure, caught fall) recently enough that a thanks is for that? */
+    static boolean thanksCountsAuto(long now, long autoAt) {
+        return now - autoAt < THANKS_HOLD;
+    }
+
+    /** Is a job they asked for still owed, and finished recently enough that a thanks is for that? (owedAt is pushed to "now" while it is still busy.) */
+    static boolean thanksCountsJob(long now, long owedAt) {
+        return owedAt > 0 && now - owedAt < THANKS_HOLD;
+    }
 
     /** It asked "which one?" and is waiting to hear: the order so far, which part of it was unclear, and the things it offered. */
     private record Pending(List<Seg> segs, int idx, List<net.minecraft.world.item.Item> options, long until) {}
@@ -375,7 +386,6 @@ public final class WispMind {
                 if (WispBattle.on(p)) {                                                   // in battle it would rather they kept their eyes up: no thanks wanted, no job owed
                     WispFeelings.kindness(p, 0.5, now);
                     m.owedAt = 0;
-                    m.servedAt = -100000;
                     String line = WispLines.say(p, "battle_thanks");
                     WispTrace.note("battle thank: " + line);
                     Wisp wt0 = line == null ? null : Wisps.existing(level, p);
@@ -386,7 +396,7 @@ public final class WispMind {
                         return;
                     }
                 }
-                boolean auto = now - m.autoAt < 20 * 90, owed = m.owedAt > 0 || now - m.servedAt < 20 * 240;
+                boolean auto = thanksCountsAuto(now, m.autoAt), owed = thanksCountsJob(now, m.owedAt);   // said right after: within THANKS_HOLD of the work
                 String line;
                 if (auto || owed) {                                                       // it helped unasked, or did the job they asked for
                     WispFeelings.kindness(p, auto ? 2.5 : 1, now);
@@ -395,8 +405,7 @@ public final class WispMind {
                 } else {                                                                   // thanked for nothing: it cannot think what for
                     line = WispHeart.thankedNothing(p);
                 }
-                m.owedAt = 0;
-                m.servedAt = -100000;                                                     // one thanks per job: saying it again earns nothing
+                m.owedAt = 0;                                                              // one thanks per job: saying it again earns nothing
                 WispTrace.note(String.format(java.util.Locale.ROOT, "thanked (%s): %s", auto ? "unasked help" : owed ? "a job" : "nothing", line));
                 Wisp wt = line == null ? null : Wisps.existing(level, p);
                 if (wt != null && !wt.leaving()) {
@@ -621,9 +630,8 @@ public final class WispMind {
         noteDid(m, in, parse, w, text, now);
         if (WORK.contains(in) && in != Intent.UNKNOWN && !WispBattle.on(p) && (w.busy() || in != Intent.FETCH && in != Intent.STASH && in != Intent.SORT && in != Intent.PUTBACK)) {     // asked and done: a thanks is due -- never in battle, where it expects none
             String nudge = m.owedAt > 0 ? missedThanks(p, m, now) : null;               // asked again before thanking for the last: that one went unthanked
-            m.owedAt = now;
+            m.owedAt = now;                                                                // the wait starts when it is done: unthanked() pushes this on while it is still busy
             m.owedWeight = WispHeart.weight(in);                                         // a question is owed far less thanks than "heal me"
-            m.servedAt = now;
             String hint = nudge != null ? nudge : WispHeart.worked(p, now, m.owedWeight);
             if (hint != null && out != null) {
                 out = new ArrayList<>(out);
@@ -2311,5 +2319,31 @@ public final class WispMind {
             case LOCATE -> "where is the nearest village";
             default -> i.name().toLowerCase().replace('_', ' ');
         };
+    }
+
+    /**
+     * CLI test for the thank-you window, pure timings: {@code --thanks file} — lines of {@code WANT<TAB>jobAge<TAB>autoAge}, ages in seconds ("-" = none),
+     * WANT = JOB (a thanks for work it did counts), AUTO (for help it gave unasked), NOTHING (too late: it cannot think what for).
+     */
+    public static void main(String[] args) throws java.io.IOException {
+        if (args.length == 2 && args[0].equals("--thanks")) {
+            int n = 0, bad = 0;
+            for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                if (line.startsWith("#") || line.isBlank()) continue;
+                String[] c = line.split("\t");
+                if (c.length < 3) continue;
+                long now = 1_000_000;
+                long job = c[1].equals("-") ? -100000 : now - (long) (Double.parseDouble(c[1]) * 20);
+                long auto = c[2].equals("-") ? -100000 : now - (long) (Double.parseDouble(c[2]) * 20);
+                String got = thanksCountsAuto(now, auto) ? "AUTO" : thanksCountsJob(now, job) ? "JOB" : "NOTHING";
+                boolean ok = got.equals(c[0]);
+                n++;
+                if (!ok) bad++;
+                System.out.println((ok ? "  ok   " : "  BAD  ") + String.format("%-8s job=%-6s auto=%-6s -> %s", c[0], c[1], c[2], got) + (ok ? "" : "   (got " + got + ")"));
+            }
+            System.out.println((n - bad) + " of " + n + " thanks timed right (a thanks counts within " + (THANKS_HOLD / 20) + " s)");
+            return;
+        }
+        for (String a : args) System.out.println(a + "  ->  " + (thanksCountsAuto(0, Long.parseLong(a)) ? "AUTO" : "JOB"));
     }
 }
