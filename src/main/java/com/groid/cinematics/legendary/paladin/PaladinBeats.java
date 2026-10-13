@@ -48,23 +48,23 @@ public final class PaladinBeats {
      */
     public static final class Wake {
         /** Black to the first shot (the fade is over this). */
-        public final int fade = 24;
+        public final int fade = 40;
         /** The first crypt lamp goes out (ink stroke), and the curse speaks over the sleeping man: "One was slain.." */
-        public final int slain = 104;
+        public final int slain = 190;
         /** The second lamp: "A Soul Trapped.." */
-        public final int soul = slain + len("c_slain") + 18;
+        public final int soul = slain + len("c_slain") + 50;
         /** The ledger's seal stamps itself on his breastplate (a full turn of the sigil). */
-        public final int seal = soul + len("c_soul") + 18;
+        public final int seal = soul + len("c_soul") + 50;
         /** Orion pushes a plea out against the curse: "My soul was written, warrior... free it from the clerk." */
-        public final int plea = seal + 96;
+        public final int plea = seal + 150;
         /** He rises: the mod's own awaken clip (7.71s), the seal straining on him. */
-        public final int rise = plea + len("o_plea") + 20;
+        public final int rise = plea + len("o_plea") + 50;
         /** The curse answers: "A Shadow will cover the stars once again" — the fog floods the crypt blue and the lamps die. */
-        public final int shadow = rise + 72;
+        public final int shadow = rise + 150;
         /** POSSESSED PALADIN / The Cursed Oath. */
-        public final int title = shadow + len("c_shadow") - 24;
+        public final int title = shadow + len("c_shadow") + 20;
         /** Let go (standing, awake: the fight is the player's). */
-        public final int release = title + 60;
+        public final int release = title + 130;
         public final int end = release + 10;
     }
 
@@ -76,9 +76,9 @@ public final class PaladinBeats {
         public final int fade = 12;
         /** He turns: the mod's own awaken clip run short (the first third of it). */
         public final int turn = 14;
-        public final int title = 104;
-        public final int release = 150;
-        public final int end = 164;
+        public final int title = 130;
+        public final int release = 230;
+        public final int end = 244;
     }
 
     /**
@@ -89,21 +89,21 @@ public final class PaladinBeats {
      */
     public static final class Phase {
         /** Hard cut in: the seal stamps. */
-        public final int stamp = 18;
+        public final int stamp = 40;
         /** "Entered." (the curse, cold). */
         public final int entered = stamp;
         /** "I am not yours." (Orion). */
-        public final int mine = entered + len("c_entered") + 18;
+        public final int mine = entered + len("c_entered") + 50;
         /** "Then strike me from it." */
-        public final int strike = mine + len("o_mine") + 20;
+        public final int strike = mine + len("o_mine") + 50;
         /** The mod's own second-phase clip (7.38s): the wings out, the curse's hold torn. */
-        public final int morph = strike + len("o_strike") + 16;
+        public final int morph = strike + len("o_strike") + 40;
         /** "Now i fight as.." (the mod's line: his name taken back). */
-        public final int now = morph + 96;
+        public final int now = morph + 170;
         /** "..Orion, The Fractured Omen" — the name stands over him. */
-        public final int orion = now + len("o_now") + 10;
+        public final int orion = now + len("o_now") + 20;
         /** Let go, second phase, the fight on. */
-        public final int release = orion + len("o_orion") + 24;
+        public final int release = orion + len("o_orion") + 110;
         public final int end = release + 8;
     }
 
@@ -117,25 +117,25 @@ public final class PaladinBeats {
         /** The mod's own death clock held here (it removes him at 100): his wreck lies through our scene. */
         public static final int HOLD = 99;
         /** He lifts his head from the fall and looks at the player. */
-        public final int look = 44;
+        public final int look = 90;
         /** "I.." (the mod's line, verbatim). */
-        public final int iAm = look + 12;
+        public final int iAm = look + 30;
         /** "..Am Free.." */
-        public final int free = iAm + len("f_i") + 20;
+        public final int free = iAm + len("f_i") + 36;
         /** "Thank you, warrior." — the soul starts rising out of the wreck. */
-        public final int thanks = free + len("f_free") + 24;
+        public final int thanks = free + len("f_free") + 50;
         /** "My knights are still in his book. Every one." — the knights of the kingdom kneel out of the dark. */
-        public final int knights = thanks + len("f_thanks") + 40;
+        public final int knights = thanks + len("f_thanks") + 70;
         /** "He is writing the living now. Before he reaches your name." */
-        public final int name = knights + len("f_knights") + 30;
+        public final int name = knights + len("f_knights") + 50;
         /** The ledger: the knights' entries struck out in ink, and under the player's name — NO ENTRY. */
-        public final int strike = name + len("f_name") + 14;
+        public final int strike = name + len("f_name") + 30;
         /** The soul column: the lamps of the crypt flare back to life, gold. */
-        public final int rise = strike + 56;
+        public final int rise = strike + 110;
         /** RELEASED. */
-        public final int title = rise + 56;
+        public final int title = rise + 90;
         /** Let go: his death clock runs on and the mod removes him in the dark. */
-        public final int release = title + 70;
+        public final int release = title + 140;
         public final int end = release + 10;
     }
 }

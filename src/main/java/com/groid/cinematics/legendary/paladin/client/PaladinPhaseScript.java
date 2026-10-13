@@ -64,7 +64,8 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
             return new Shot(c.at(12.0 - 3.0 * k, 3.0 - 1.4 * k, 0.6 + 1.2 * k), at.add(0, 2.2 + 0.4 * k, 0), (float) Mth.lerp(k, 62, 50), (float) (5 * (1 - k)), false).asFree();
         }
         float k = smooth((t - b.orion) / (double) Math.max(1, b.end - b.orion));
-        return new Shot(c.at(8.4 - 1.4 * k, 0.6 + 0.6 * k, 1.3), at.add(0, 2.3, 0), 46, 0, false).asFree();
+        double a = Math.toRadians(-60 + 140 * k);
+        return new Shot(at.add(Math.cos(a) * 7.5, 0.8 + 1.2 * k, Math.sin(a) * 7.5), at.add(0, 2.3, 0), 46, (float) (3 * (1 - k)), false).asFree();
     }
 
     @Override
@@ -104,6 +105,21 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
         if (Minecraft.getInstance().level == null) return;
         track(c);
         RandomSource rnd = c.random(t);
+        if (t == b.stamp) flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.6F);
+        if (t == b.mine || t == b.strike) flat("minecraft:block.respawn_anchor.charge", 0.7F, 0.9F);
+        if (t >= b.morph && t < b.morph + 150 && (t - b.morph) % 14 == 2) at("minecraft:item.armor.equip_netherite", at, 0.9F, 0.5F + rnd.nextFloat() * 0.3F);
+        if (t == b.morph) {
+            flat("minecraft:entity.wither.spawn", 0.5F, 0.9F);
+            flat("minecraft:entity.ender_dragon.growl", 0.7F, 0.4F);
+            flat("minecraft:block.beacon.power_select", 0.8F, 0.5F);
+        }
+        if (t == b.morph + 70) flat("minecraft:item.trident.thunder", 0.8F, 0.6F);
+        if (t == b.orion) flat("minecraft:entity.lightning_bolt.thunder", 0.6F, 0.45F);
+        if (t == b.release - 4) {
+            flat(SWING, 1.0F, 0.55F);
+            CineFx.flash(0xFF4A3A, 0.25F, 0.12F);
+            CineFx.shake(at, 24, 0.9F, 9);
+        }
         Vec3 chest = at.add(0, 1.5, 0);
         if (t == 0) {
             // hard cut: no fade, the fight's clock stopped

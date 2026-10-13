@@ -125,6 +125,19 @@ public final class PaladinDeathScript implements CineScript, PaladinStage.Acting
         if (Minecraft.getInstance().level == null) return;
         track(c);
         RandomSource rnd = c.random(t);
+        if (t < b.free && t % 44 == 10) at("minecraft:entity.warden.heartbeat", at, 0.7F, 0.5F - 0.2F * t / b.free);
+        if (t == b.free) flat("minecraft:block.beacon.deactivate", 0.8F, 0.6F);
+        if (t == b.thanks) {
+            flat("minecraft:block.beacon.activate", 0.8F, 0.9F);
+            flat("minecraft:entity.player.levelup", 0.35F, 0.7F);
+        }
+        if (t == b.knights) flat("minecraft:block.respawn_anchor.deplete", 0.7F, 0.8F);
+        if (t == b.strike) flat("minecraft:entity.evoker.cast_spell", 0.7F, 0.6F);
+        if (t == b.rise) {
+            flat("minecraft:block.beacon.power_select", 0.9F, 1.1F);
+            flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.8F);
+            flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.8F);
+        }
         Vec3 chest = at.add(0, 1.0, 0);
         if (t == 0) {
             CineFx.fade(1F, 0.05F);

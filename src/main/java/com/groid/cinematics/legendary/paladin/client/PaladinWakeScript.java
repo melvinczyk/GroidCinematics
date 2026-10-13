@@ -121,7 +121,8 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
             return new Shot(c.at(8.0 - 2.2 * k, 1.8 - 0.8 * k, 1.6), at.add(0, 2.2, 0), (float) Mth.lerp(k, 52, 42), 0, false).asFree();
         }
         float k = smooth((t - b.title) / (double) Math.max(1, b.end - b.title));
-        return new Shot(c.at(5.8 + 1.8 * k, 0.8 + 0.8 * k, 1.4), at.add(0, 2.2, 0), 46, 0, false).asFree();
+        double a = Math.toRadians(-70 + 160 * k);
+        return new Shot(at.add(Math.cos(a) * (6.2 + 1.5 * k), 1.0 + 1.0 * k, Math.sin(a) * (6.2 + 1.5 * k)), at.add(0, 2.2, 0), 46, (float) (3 * (1 - k)), false).asFree();
     }
 
     @Override
@@ -171,6 +172,28 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
         track(c);
         RandomSource rnd = c.random(t);
         Vec3 eye = at.add(0, 1.55, 0);
+        if (full) {
+            // the sleeper's heart under the silence, then the armour waking
+            if (t < b.rise && t % 34 == 12) at("minecraft:entity.warden.heartbeat", at, 0.7F, 0.55F + 0.25F * t / b.rise);
+            if (t >= b.rise && t < b.rise + 150 && (t - b.rise) % 16 == 4) at("minecraft:item.armor.equip_netherite", at, 0.9F, 0.6F + rnd.nextFloat() * 0.3F);
+            if (t == b.seal) at("minecraft:block.respawn_anchor.charge", eye, 0.9F, 0.7F);
+            if (t == b.plea) flat("minecraft:entity.wither.ambient", 0.4F, 0.5F);
+            if (t == b.rise) {
+                flat("minecraft:entity.lightning_bolt.thunder", 0.55F, 0.55F);
+                flat("minecraft:block.beacon.power_select", 0.8F, 0.6F);
+            }
+            if (t == b.rise + 100) at("minecraft:item.trident.return", at, 0.8F, 0.5F);
+            if (t == b.shadow) {
+                flat("minecraft:entity.wither.spawn", 0.4F, 1.3F);
+                flat("minecraft:entity.ender_dragon.growl", 0.55F, 0.45F);
+            }
+            if (t == b.title) flat("minecraft:entity.lightning_bolt.thunder", 0.6F, 0.5F);
+            if (t == b.release - 4) {
+                flat(SWING, 1.0F, 0.6F);
+                CineFx.flash(0xFFFFFF, 0.25F, 0.12F);
+                CineFx.shake(at, 20, 0.8F, 8);
+            }
+        }
         if (full && t >= b.rise - 10 && t < b.shadow) {
             // his soul gathering into the armour as he rises
             for (int i = 0; i < 2; i++) {
