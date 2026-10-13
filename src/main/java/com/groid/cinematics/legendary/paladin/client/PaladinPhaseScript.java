@@ -152,6 +152,15 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
     public void render(SceneCtx c, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         if (at == null) return;
         float time = c.time(partial);
+        // the curse's ground flaring, and the morph's great pulses (his own soul-red answering the clerk's blue)
+        floorSeal(ps, buffers, cam, at, time, smooth(ramp(time, 0, 24)) * (1F - ramp(time, b.morph, b.morph + 40)),
+                1.3F, HELVAR);
+        floorSeal(ps, buffers, cam, at, -time, smooth(ramp(time, b.morph, b.morph + 30)) * (1F - 0.5F * ramp(time, b.orion, b.release)),
+                1.1F, 0xFF4A3A);
+        shockwave(ps, buffers, cam, at, time, b.stamp, 36, 11, HELVAR);
+        shockwave(ps, buffers, cam, at, time, b.morph, 56, 20, 0xFF4A3A);
+        shockwave(ps, buffers, cam, at, time, b.morph + 12, 56, 24, GOLD);
+        pillar(ps, buffers, cam, at, 16F, 1.3, smooth(ramp(time, b.morph, b.morph + 20)), 1F - ramp(time, b.morph + 40, b.morph + 110), 0xFF4A3A);
         // the seal, burning hotter than in the wake: the curse tightening its grip
         if (time >= b.stamp && time < b.morph + 40) {
             float open = smooth(ramp(time, b.stamp, b.stamp + 20));

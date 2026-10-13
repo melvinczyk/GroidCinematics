@@ -162,6 +162,41 @@ final class PaladinFx {
         return new com.groid.cinematics.client.CineScript.Fog(1F, far, Mth.lerp(k, 0.02F, 0.03F), Mth.lerp(k, 0.03F, 0.06F), Mth.lerp(k, 0.035F, 0.11F));
     }
 
+
+    /** An expanding shockwave ring on the floor: born at {@code start}, gone {@code dur} ticks later, {@code maxR} wide. */
+    static void shockwave(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, float time, float start, float dur, double maxR, int rgb) {
+        float k = (time - start) / dur;
+        if (k <= 0F || k >= 1F) return;
+        float e = 1F - (1F - k) * (1F - k);
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        double r = maxR * e;
+        Draw.ring(glow, ps, cam, at.add(0, 0.06, 0), r * 0.9, r, 56, col(rgb, 0.7F * (1F - k)), col(rgb, 0.1F * (1F - k)));
+        Draw.ring(glow, ps, cam, at.add(0, 0.5 * (1F - k) + 0.06, 0), r * 0.55, r * 0.6, 40, col(WHITE, 0.4F * (1F - k)), 0);
+    }
+
+    /** A column of light from the floor: {@code k} 0..1 how grown, {@code alpha} its strength. */
+    static void pillar(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, float height, double width, float k, float alpha, int rgb) {
+        if (k <= 0.01F || alpha <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        Draw.tube(glow, ps, cam, base, height * k, width * k, width * 0.35 * k, 16, col(rgb, 0.16F * alpha), col(WHITE, 0.30F * alpha), 1, 1, 0, 0);
+        Draw.ring(glow, ps, cam, base.add(0, 0.05, 0), width * 0.3, width * 2.4 * k, 40, col(rgb, 0.3F * alpha), 0);
+    }
+
+    /** The seal laid out on the floor under him, turning: the curse's ground, {@code open} 0..1, {@code burn} its heat. */
+    static void floorSeal(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, float time, float open, float burn, int rgb) {
+        if (open <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        double r = 4.6 * open;
+        Draw.ring(glow, ps, cam, at.add(0, 0.05, 0), r * 0.94, r, 64, col(rgb, 0.5F * burn), col(DEEP, 0.2F * burn));
+        Draw.ring(glow, ps, cam, at.add(0, 0.05, 0), r * 0.62, r * 0.645, 48, col(rgb, 0.4F * burn), 0);
+        for (int i = 0; i < 12; i++) {
+            float a = (float) Math.toRadians(time * 0.9F + i * 30F);
+            Vec3 p0 = at.add(Math.cos(a) * r * 0.645, 0.05, Math.sin(a) * r * 0.645);
+            Vec3 p1 = at.add(Math.cos(a) * r * 0.94, 0.05, Math.sin(a) * r * 0.94);
+            Draw.strip(glow, ps, cam, p0, p1, 0.07F, col(rgb, 0.45F * burn), col(DEEP, 0.2F * burn));
+        }
+    }
+
     /** Sound event ids of the mod's own (its combat sounds; never its music). */
     static final String SWING = "legendary_monsters:posessed_paladin_swing",
             ATTACK = "legendary_monsters:posessed_paladin_attack",

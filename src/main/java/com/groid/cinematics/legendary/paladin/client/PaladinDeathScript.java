@@ -174,6 +174,11 @@ public final class PaladinDeathScript implements CineScript, PaladinStage.Acting
     public void render(SceneCtx c, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         if (at == null) return;
         float time = c.time(partial);
+        // the freed soul's great pulses: gold floor-seal where the blue one was, shockwaves as he goes and as the lamps return
+        floorSeal(ps, buffers, cam, at, -time, smooth(ramp(time, b.thanks, b.thanks + 70)) * (1F - ramp(time, b.title + 20, b.title + 60)), 1.2F, GOLD);
+        shockwave(ps, buffers, cam, at, time, b.thanks, 60, 14, SOUL);
+        shockwave(ps, buffers, cam, at, time, b.rise, 60, 24, GOLD);
+        shockwave(ps, buffers, cam, at, time, b.rise + 16, 60, 30, SOUL);
         // his soul, risen out of him in his own true skin (the mod's paladin_of_justice), arms open, rising
         float riseK = smooth(ramp(time, b.thanks, b.thanks + 90));
         if (time >= b.thanks && time < b.title + 30) {

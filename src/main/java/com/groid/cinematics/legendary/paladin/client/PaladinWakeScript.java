@@ -249,6 +249,15 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
     public void render(SceneCtx c, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         if (at == null) return;
         float time = c.time(partial);
+        if (full) {
+            // the curse's ground opening under him, and the great pulses: the rise (gold) and the shadow (blue)
+            floorSeal(ps, buffers, cam, at, time, smooth(ramp(time, b.seal, b.seal + 60)) * (1F - 0.6F * ramp(time, b.title, b.title + 50)),
+                    1F + 0.8F * ramp(time, b.shadow, b.shadow + 10), HELVAR);
+            shockwave(ps, buffers, cam, at, time, b.rise, 40, 13, GOLD);
+            shockwave(ps, buffers, cam, at, time, b.shadow, 50, 18, HELVAR);
+            shockwave(ps, buffers, cam, at, time, b.shadow + 14, 50, 22, DEEP);
+            pillar(ps, buffers, cam, at, 14F, 1.1, smooth(ramp(time, b.rise, b.rise + 24)), 1F - ramp(time, b.rise + 30, b.rise + 80), GOLD);
+        }
         // the crypt's lamps: burning, guttering, and their strokes of ink going out
         for (int i = 0; i < 4; i++) {
             Vec3 base = lamp(c, i);
