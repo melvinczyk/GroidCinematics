@@ -136,6 +136,13 @@ Anything it takes from them (a fetch, a put-away, a gift, junk) is held up big o
 
 Urgent warnings (creeper, drowning, the Warden, a ghast, his riders, hosts and a host mustering: everyone within earshot of the horn...) put it right in front of the player's face with one short line (the first sentence) in red, then it goes back.
 
+## Battle mode (`WispBattle` reads and keeps it, on the player as `GroidWispBattle*`; lines in `wisp_lines_battle.txt`)
+"Wisp, battlemode" / "battle mode" / "combat mode" / "escort mode" / "guard mode" / "ready for battle" / "protect me" turns it on; "battlemode off" / "turn off battle mode" / "stand down" / "stop" turns it off (a stand-down also keeps it from taking the initiative for 5 minutes). "Is battlemode on", "battle status" says how it stands.
+
+It comes on by itself when a hostile is after them (or a hostile is within 12 blocks, or a fight has started): it takes the field, marks the nearest threat, and calls the rest out every 5 s -- what it is, which side (ahead/behind/left/right), and how many are on them. While in battle it spends its aid the moment health drops below 60%, watches their food bar, and only stands down once the quiet has held (12 s after a fight, a minute after a quiet ready-up), or when told. It does not fight: it looks, marks, calls and mends. Its look changes for the duration: slanted war face (`_battle` textures from `tools/gen_wisp_faces.py`), a hot red aura, and a crimson speech bubble.
+
+**Quick-swap** (`WispSwap`): "wisp enderpearl", "wisp food", "wisp sword", "switch to my pickaxe" puts what they named into their hand -- the first match if it is in the hotbar (selects it), else it trades the held stack for it out of the pack. Shortcuts: food, enderpearl, water, gapple, totem, sword, pickaxe, axe, shovel, bow, shield, torch, potion, arrow, block, bucket, firework; any other carried thing can be named. A bare thing is a swap only when the sentence is short and is not a fetch ("bring me food" is still a fetch) or a question ("what is a netherite ingot" still answers).
+
 ## Cooldowns
 Its unasked help rests between uses: a cure 90 s, a heal 60 s, an emergency aid 60 s; favours asked for have their own (`WispGifts.Gift`). All are multiplied by `WispFeelings.cooldownFactor`: x0.6 when it adores them, x0.8 friendly, x1 neutral, up to x5 when cold.
 

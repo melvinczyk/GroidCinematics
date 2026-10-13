@@ -64,6 +64,8 @@ public final class Wisp extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> ALARM = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** The alarm is far off (the Eye's): it hangs a few blocks out in front of them, shaking with fear, so its words can be read whole. */
     private static final EntityDataAccessor<Boolean> FAR = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
+    /** Battle mode ({@link WispBattle}): its face goes hard, the glow turns hot, and it keeps its player between itself and the fight. */
+    private static final EntityDataAccessor<Boolean> BATTLE = SynchedEntityData.defineId(Wisp.class, EntityDataSerializers.BOOLEAN);
     /** How long it keeps listening after its player last did something to it (ticks). */
     public static final int LISTEN_FOR = 20 * 25;
 
@@ -144,6 +146,7 @@ public final class Wisp extends PathfinderMob {
         entityData.define(EMOTE, 0);
         entityData.define(ALARM, false);
         entityData.define(FAR, false);
+        entityData.define(BATTLE, false);
         entityData.define(CARRY, ItemStack.EMPTY);
         entityData.define(FACE, 0);
         entityData.define(COLOR, 0);
@@ -547,6 +550,7 @@ public final class Wisp extends PathfinderMob {
         }
         if (p == null) return;
         if (tickCount % 40 == 0 && p instanceof net.minecraft.server.level.ServerPlayer sp) entityData.set(FACE, faceFor(sp));
+        if (entityData.get(BATTLE) && tickCount % 3 == 0) aura(sl);
         if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);
         else if (entityData.get(ORBIT).isPresent()) entityData.set(ORBIT, java.util.Optional.empty());
         talk(p);
@@ -610,6 +614,21 @@ public final class Wisp extends PathfinderMob {
 
     public boolean alarmed() {
         return entityData.get(ALARM);
+    }
+
+    /** In battle mode: drawn with its war face and a hot glow. */
+    public boolean inBattle() {
+        return entityData.get(BATTLE);
+    }
+
+    /** Turns battle mode's look on or off (the state itself lives with {@link WispBattle}). */
+    public void setBattle(boolean on) {
+        entityData.set(BATTLE, on);
+    }
+
+    /** A hot ring of motes while it is in battle mode. */
+    private void aura(ServerLevel sl) {
+        sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.24F, 0.2F), 0.9F), getX(), getY() + 0.55, getZ(), 2, 0.28, 0.32, 0.28, 0.0);
     }
 
     /** One tick of a task; false if it has finished (so it keeps its player company again). */

@@ -47,9 +47,11 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
     private static final java.util.Map<String, ResourceLocation> TEXTURES = new java.util.HashMap<>();
     private static final ResourceLocation GLOW_HAPPY = GroidCinematics.id("textures/entity/wisp_glow_happy.png"), GLOW_SAD = GroidCinematics.id("textures/entity/wisp_glow_sad.png");
+    private static final ResourceLocation GLOW_BATTLE = GroidCinematics.id("textures/entity/wisp_glow_battle.png");
 
-    /** Its face for how it feels about its player (tools/gen_wisp_faces.py draws them): "_happy", "_sad" or "". */
+    /** Its face for how it feels about its player (tools/gen_wisp_faces.py draws them): "_battle" in battle mode, else "_happy", "_sad" or "". */
     private static String mood(Wisp w) {
+        if (w.inBattle()) return "_battle";
         return w.face() > 0 ? "_happy" : w.face() < 0 ? "_sad" : "";
     }
 
@@ -159,7 +161,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         VertexConsumer vc = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
         int x0 = Math.round(-bw / 2F), x1 = Math.round(bw / 2F), y1 = -8, y0 = Math.round(y1 - bh);
         boolean alarm = w.alarmed();                                                           // danger: red words, a red rim
-        int border = ((int) (a * 235) << 24) | (alarm ? 0xD02020 : w.color().border), fill = ((int) (a * 225) << 24) | (alarm ? 0x2A0606 : w.color().fill);
+        boolean battle = w.inBattle() && !alarm;                                               // battle mode: a hot crimson rim
+        int border = ((int) (a * 235) << 24) | (alarm ? 0xD02020 : battle ? 0xB01428 : w.color().border), fill = ((int) (a * 225) << 24) | (alarm ? 0x2A0606 : battle ? 0x2A0A12 : w.color().fill);
         rounded(vc, m, x0 - 1, y0 - 1, x1 + 1, y1 + 1, border, 0F);
         rounded(vc, m, x0, y0, x1, y1, fill, -0.01F);
         quad(vc, m, -3, y1 + 1, 3, y1 + 1, 0, y1 + 7, 0, y1 + 7, border, 0F);                 // the tail
@@ -361,7 +364,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         @Override
         public void render(PoseStack ps, MultiBufferSource buffers, int light, Wisp w, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
             float pulse = 0.8F + 0.2F * (float) Math.sin(age * 0.2F);
-            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(w.face() > 0 ? GLOW_HAPPY : w.face() < 0 ? GLOW_SAD : GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
+            getParentModel().renderToBuffer(ps, buffers.getBuffer(RenderType.eyes(w.inBattle() ? GLOW_BATTLE : w.face() > 0 ? GLOW_HAPPY : w.face() < 0 ? GLOW_SAD : GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, pulse, pulse, pulse, 1F);
         }
     }
 

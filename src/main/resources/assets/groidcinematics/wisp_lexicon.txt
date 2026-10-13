@@ -10722,3 +10722,36 @@ C|MORE|2.2|tell me all of them
 C|MORE|1.8|the rest
 C|MORE|1.8|and the rest
 C|MORE|1.8|the others
+
+# Battle mode and the look it wears
+C|BATTLE|3.2|battlemode
+C|BATTLE|3.2|battle mode
+C|BATTLE|3.2|combat mode
+C|BATTLE|3.2|escort mode
+C|BATTLE|3.2|guard mode
+C|BATTLE|3.0|battle mode on
+C|BATTLE|3.0|battle mode off
+C|BATTLE|3.0|combat mode on
+C|BATTLE|3.0|combat mode off
+C|BATTLE|3.0|battle stations
+C|BATTLE|3.0|battle ready
+C|BATTLE|3.0|ready for battle
+C|BATTLE|3.0|are you ready for battle
+C|BATTLE|3.0|battle status
+C|BATTLE|3.0|is battlemode on
+C|BATTLE|3.0|is battle mode on
+C|BATTLE|3.0|turn on battlemode
+C|BATTLE|3.0|turn off battlemode
+C|BATTLE|3.0|turn on battle mode
+C|BATTLE|3.0|turn off battle mode
+C|BATTLE|3.0|enter battle mode
+C|BATTLE|3.0|exit battle mode
+C|BATTLE|2.9|engage battle mode
+C|BATTLE|2.9|protect me
+C|BATTLE|2.9|guard me
+C|BATTLE|2.9|defend me
+C|BATTLE|2.9|cover me
+C|BATTLE|2.9|escort me
+C|BATTLE|2.9|watch over me
+C|BATTLE|2.9|battle up
+C|BATTLE|2.9|combat readiness

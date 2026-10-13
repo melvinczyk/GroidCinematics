@@ -722,6 +722,7 @@ public final class Wisps {
                 if (where != null) warn(p, Kind.DEATH, where);
             }
             if (tc % 100 == 7) sweep(level, p);
+            if (CineConfig.WISP_SENSES.get()) WispBattle.tick(level, p);
             if (CineConfig.WISP_SENSES.get()) urgentSenses(level, p);
             if (CineConfig.WISP_SENSES.get()) {
                 WispBrain.chores(level, p, now);

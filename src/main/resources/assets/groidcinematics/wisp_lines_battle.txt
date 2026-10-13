@@ -1,0 +1,122 @@
+# Wisp battle mode, quick-swap and fight-watch lines. =section_id, then n:/s:/k: (neutral / cold / warm).
+# {me} is the player; battle_threat also has {mob}, {count} and {side} (ahead/behind/left/right); the swap sections have {item}.
+
+=battle_engage
+n: Something's hunting you. Battle mode on. I've got my eye on it.
+n: Contact. Going hard. Stay behind me and keep swinging.
+n: That one's not a pet. Ready for battle.
+n: Enemies in range. Battle mode on. I'll call them as I see them.
+n: Here we go. I'm with you. Watch your health.
+n: They've noticed you. So have I. Battle mode on.
+s: Fine. I'll do the looking. You do the hitting, if you must.
+s: Here we go again. Battle mode. Try to bleed less than last time.
+k: I've got you, {me}. Battle mode on. Nothing touches you while I'm watching.
+
+=battle_on
+n: Battle mode on. Threat marked, health watched, nearest one called out. Say 'stand down' when you're done.
+n: Ready for battle. I'll mark the nearest, tell you where it is, and spend my glow on you when it matters.
+n: Battle mode on. Armed, alert, and slightly dramatic about it.
+n: On it. I'll keep the nearest one lit and shout the ones behind you.
+n: Alright. War face on. Say 'battlemode off' or 'stand down' to end it.
+n: Battle mode. I'll stay on you, not in front of you. Not a shield. A lookout.
+s: Battle mode, then. Do try to aim.
+k: Ready when you are, {me}. I'll watch your back and everything else.
+
+=battle_on_again
+n: Battle mode's already on. Two of us are ready, which is one more than needed.
+n: Still in it. Threat's marked. Keep going.
+n: Already on. I haven't stopped watching.
+s: Still on. I don't forget that fast. Unlike some.
+k: Still right here with you, {me}. Go on.
+
+=battle_off
+n: Battle mode off. Standing down. Nothing's on us now.
+n: Standing down. War face away. I'll still shout if something new turns up.
+n: Battle mode off. Back to being a lantern with opinions.
+n: Off. Good fight. Or good hiding. Either way: off.
+s: Off. Finally. Do not make that a habit.
+k: Standing down, {me}. You did well. I'll be here.
+
+=battle_off_already
+n: Battle mode's already off. Nothing's after us. I checked twice.
+n: Already standing down. Just a light, me.
+n: It's off. But say the word and it's on.
+s: It's off. It has been off. Were you even listening?
+k: Already off, {me}. Quiet here. Rest.
+
+=battle_status_on
+n: Battle mode's on. Nearest threat marked, health watched. Say 'stand down' to end it.
+n: On. I'm in it with you. War face and all.
+n: Battle mode on. I'll keep calling the nearest one until it's quiet.
+s: On. Regrettably.
+k: On, {me}. I've got you.
+
+=battle_status_off
+n: Battle mode's off. Say 'battlemode' and I'll take it up.
+n: Off. Nothing's hunting us. I'd have said.
+n: Off, for now. It comes on itself when something's on you.
+s: Off. Would you like it otherwise?
+k: Off, {me}. Quiet. Enjoy it.
+
+=battle_status_near
+n: Battle mode's off, but something is very much on us. Say 'battlemode' and I'm in.
+n: I'm not in battle mode, and I don't love that, given what's over there. One word and I'm on it.
+n: Off, but I see them. Say the word.
+s: Off. And there's a thing eyeing you. Your call, I suppose.
+k: I'd rather be ready, {me}. Say 'battlemode'.
+
+=battle_relax
+n: Quiet again. Battle mode off. Good work.
+n: Nothing left standing. Standing down. Breathe.
+n: All clear. Off. That one's done.
+n: That's that. War face away. Any wounds worth me looking at?
+s: They're dealt with. I'm off. You can stop swinging now.
+k: It's over, {me}. Standing down. You were brilliant. Drink something.
+
+=battle_quiet
+n: No fight after all. I'll stand down. Call me if it changes.
+n: False alarm on my part. Off again. Nothing to see.
+n: Peaceful. I'll stop glaring. Say 'battlemode' when you want the glare back.
+n: Nothing to fight. Standing down. I'll keep the ordinary watch.
+s: Nothing. Off, then. Wasted a perfectly good war face.
+k: No danger, {me}. I'll relax. Say the word and I'm back.
+
+=battle_threat
+n: {mob}, {side}, {count} on us.
+n: {count} closing: {mob}, {side}.
+n: {side}. {mob}. Still {count} on you.
+n: Watch {side}: {mob}, {count} of them.
+n: {mob} {side}, {count} strong.
+n: Nearest is {side}: {mob}. {count} after you now.
+s: {side}. {mob}. Again.
+k: {mob} {side}, {me}. {count} on us. I've marked it.
+
+=battle_eat
+n: You're starving. Eat, before your swing slows.
+n: Food. Now. You can't fight on an empty bar.
+n: Low on food. Bite something.
+s: Eat. I'm not dragging you home again.
+k: Please eat, {me}. You'll feel better and hit harder.
+
+=swap_ok
+n: {item}. In hand.
+n: Got it. {item} up.
+n: Swapped. {item}'s ready.
+n: There. {item} in your hand.
+n: Done. {item}.
+s: {item}. There. Happy?
+k: Here you go, {me}. {item}.
+
+=swap_held
+n: You're already holding the {item}. It's right there.
+n: That's the {item} in your hand already.
+n: Already up. {item}. Look down.
+s: It's in your hand. You're holding it. {item}.
+k: Already in hand, {me}. {item}.
+
+=swap_none
+n: No {item} on you. Sorry.
+n: You haven't got a {item}. Check your chests.
+n: Nothing in your pack I'd call a {item}.
+s: No {item}. You're carrying rocks and hope.
+k: I can't find a {item}, {me}. Want me to look in your chests?

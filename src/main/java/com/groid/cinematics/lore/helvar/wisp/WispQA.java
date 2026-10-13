@@ -21,7 +21,7 @@ public final class WispQA {
 
     private record Ask(Pool pool, String[] words, double mass) {}
 
-    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt", "wisp_qa_talk.txt", "wisp_qa_more.txt", "wisp_qa_relics.txt", "wisp_qa_pack2.txt", "wisp_qa_broad.txt", "wisp_qa_modded.txt"};
+    static final String[] FILES = {"wisp_qa_self.txt", "wisp_qa_world.txt", "wisp_qa_lore.txt", "wisp_qa_chat.txt", "wisp_qa_features.txt", "wisp_qa_pack.txt", "wisp_qa_talk.txt", "wisp_qa_more.txt", "wisp_qa_relics.txt", "wisp_qa_pack2.txt", "wisp_qa_broad.txt", "wisp_qa_modded.txt", "wisp_qa_battle.txt"};
     private static final List<Ask> ASKS = new ArrayList<>();
     /** The questions as written in the files (not the generic forms made from them): what the brain learns a question sounds like. */
     static final List<String> WRITTEN = new ArrayList<>(), WRITTEN_POOL = new ArrayList<>();

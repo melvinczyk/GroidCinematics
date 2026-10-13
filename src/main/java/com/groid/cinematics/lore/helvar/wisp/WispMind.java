@@ -432,6 +432,8 @@ public final class WispMind {
             WispScanAsk.Q sq = WispScanAsk.read(text);
             parse = new Parse(sq != null && sq.kind() == WispScanAsk.Kind.THREATS ? Intent.THREATS : sq != null && sq.kind() == WispScanAsk.Kind.ALL ? Intent.AROUND : Intent.MOBCHECK, "", 3.0, null);
         }
+        if (!EnumSet.of(Intent.STOP, Intent.GO_AWAY, Intent.SILENCE, Intent.NEVER, Intent.GOODBYE, Intent.SORRY, Intent.RECALL, Intent.FORGET, Intent.OPINION, Intent.PUTBACK, Intent.UNDO).contains(parse.intent())
+                && WispSwap.asks(p, text)) parse = new Parse(Intent.SWAP, text, 3.5, null);      // "wisp enderpearl", "switch to my sword": into their hand
         Intent pin = parse.intent();
         if ((pin == Intent.UNKNOWN || pin == Intent.CHAT || pin == Intent.WHEREAMI || pin == Intent.HOWRU || pin == Intent.WHO || pin == Intent.WHATISTHAT || pin == Intent.STATUS) && !toks.isEmpty() && WispPlayers.named(p, toks) != null) {
             boolean ask = false;                                              // "where is nate", "what is nate doing", "is nate close": a question about them, not a mention
@@ -483,6 +485,7 @@ public final class WispMind {
         Intent in = parse.intent();
 
         if (in == Intent.GO_AWAY || in == Intent.SILENCE || in == Intent.NEVER || in == Intent.GOODBYE) {                 // they want it gone: it goes, and is not raised just to say so
+            WispBattle.stand(p, now, 0);                                                                                // and it drops battle mode with them
             Wisp w = Wisps.existing(level, p);
             String line;
             switch (in) {
@@ -828,6 +831,10 @@ public final class WispMind {
                 return WispMoods.present(w, p, text);
             case JUNK:
                 return WispJunk.answer(level, p, w, text);
+            case BATTLE:
+                return WispBattle.answer(level, p, w, text);
+            case SWAP:
+                return WispSwap.swap(level, p, w, text);
             case OPINION: {
                 List<String> view = WispOpinion.answer(level, p, text);
                 if (view != null) return view;
@@ -1027,7 +1034,12 @@ public final class WispMind {
                 boolean was = w.halt();
                 WispGifts.stopGlow(p);
                 WispBrain.cancelCollect(p);
-                return L(glowing ? any(r, OUT) : was ? any(r, STOPPED) : any(r, NOTHING_TO_STOP));
+                boolean battle = WispBattle.on(p);
+                if (battle) {
+                    WispBattle.stand(p, now, 20L * 60 * 5);
+                    w.setBattle(false);
+                }
+                return L(glowing ? any(r, OUT) : was ? any(r, STOPPED) : battle ? WispLines.say(p, "battle_off") : any(r, NOTHING_TO_STOP));
             }
             case PAUSE:
             case RESUME:
