@@ -230,6 +230,12 @@ final class WispProgress {
         return has(p, id);
     }
 
+    /** How many different bosses they have brought down (the deeper tellings wait on this). */
+    static int felledCount(ServerPlayer p) {
+        sync(p);
+        return felled(p).size();
+    }
+
     private static boolean has(ServerPlayer p, String id) {
         sync(p);
         ListTag l = felled(p);

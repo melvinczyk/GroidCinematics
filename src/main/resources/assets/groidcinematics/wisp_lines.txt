@@ -1984,3 +1984,93 @@ k: Here. No reason. I just wanted you to know.
 n: Here. I found this. It's yours now: {value}.
 k: This is for you, {me}. {value}. No reason.
 k: Take it. {value}. I insist.
+
+=lorewhisper_mutants
+n: It's been... grown too far. Pushed past what it was meant to be.
+n: The soil would reject that shape. Someone forced it.
+k: I don't like seeing things twisted like that, {me}.
+s: That's no natural thing. Not anymore.
+
+=lorewhisper_subterranean
+n: The deeper I go, the quieter the light gets.
+n: Some things have been awake down there longer than they should.
+k: Stay close down there, {me}. The hollow places don't like visitors.
+s: The deeper down, the older the grudges.
+
+=lorewhisper_cataclysm
+n: Some locks were built for a reason. Best not to break all of them.
+n: They buried some things too deep for a reason.
+k: Even the old ones feared what they locked away.
+s: Oh good. You woke another one. Just as I feared.
+
+=lorewhisper_constructed_horrors
+n: Old machineries, still waking up.
+n: They were made to break things. Still eager to.
+k: Better not linger near their forges.
+s: Some blueprints should've been burned.
+
+=lorewhisper_ordered_cruelty
+n: They march with purpose. Purpose makes them dangerous.
+n: Fear makes obedient blades.
+k: Cruelty with a banner is still cruelty.
+s: Righteousness is a fine excuse for blood.
+
+=lorewhisper_shadows
+n: There are things that only crawl out when the light is thin.
+n: The shadows remember things we'd rather forget.
+k: Stay in the light a while longer, if you can.
+s: It was waiting for you. It likes the dark.
+
+=lorewhisper_forbidden
+n: Best not to linger where it was waiting.
+n: Some doors are shut for a reason.
+k: Curiosity is brave. Caution is wiser.
+s: Yes, go poke the thing. What could go wrong?
+
+=lorewhisper_remnants
+n: Still keeps its oath. Even after all this time.
+n: Duty outlives its purpose. That makes it bitter.
+k: Poor thing. It doesn't know it can stop.
+s: Stubborn. I'll give it that.
+
+=lorewhisper_oaths
+n: It guards what no one remembers anymore.
+n: Left behind. Still doing what it was told.
+k: Oaths can chain just as much as iron.
+s: Promises are heavier than they look.
+
+=lorewhisper_forged_in_flame
+n: Forged in the heat and never cooled.
+n: Too much flame can anneal memory right out of them.
+k: The Nether burns away more than flesh.
+s: Still hot enough to hate, after all this time.
+
+=lorewhisper_cycle_broken
+n: Every one of them was robbed of their rest.
+n: The ledger tried to cheat death. They paid the price.
+k: The world isn't meant to hold onto all of them.
+s: He liked collecting them. Strings on bones.
+
+=lorewhisper_formless
+n: They haven't found their shape yet. Or forgot it.
+n: Instinct only. No memory. Maybe that's better.
+k: Some things were never meant to have names.
+s: Gooey little things, aren't they?
+
+=lorewhisper_wilds
+n: The world grows teeth where it's been left alone.
+n: Strange things breed in forgotten corners.
+k: Out here, it's just the hunt. As it always was.
+s: Yes, this is very natural. Still try not to get eaten.
+
+=lorewhisper_ordered_hostility
+n: Organized cruelty hits harder than wild claws.
+n: They planned for you. Did you plan for them?
+k: Be careful. Discipline makes them deadlier.
+s: At least the beasts are honest about wanting to eat you.
+
+=lorewhisper_small_hunters
+n: Eight legs and hungry. Can't fault them for that.
+n: Even the tiniest hunters have their place.
+k: They keep the small things in check. As it should be.
+s: Small fangs, big appetite.

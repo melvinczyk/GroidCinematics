@@ -54,61 +54,85 @@ final class WispLoreGate {
     /** Bosses with whispers, by {@link WispProgress} id, and the places. */
     private static final String[] BOSSES = {"wither", "harbinger", "dragon", "ender_guardian", "obliterator", "monstrosity", "ignis", "enforcer", "leviathan", "scylla", "maledictus", "remnant", "pharaoh", "helvar"};
 
+    /** Whether they have ever been down where the light goes quiet. It remembers. */
+    private static final String DEEP = "GroidWispDeep";
+
+    /** Notes a player standing deep down (all that lives there has been awake a long time); called while they play. */
+    static void noteDeep(ServerPlayer p) {
+        if (p.getBlockY() < 0) p.getPersistentData().putBoolean(DEEP, true);
+    }
+
+    private static boolean deep(ServerPlayer p) {
+        return p.getPersistentData().getBoolean(DEEP) || p.getBlockY() < 0;
+    }
+
     /** Now and then, a little of what it knows: about something they have beaten or somewhere they have been. Null most of the time. */
     static String whisper(ServerPlayer p, RandomSource r) {
         List<String> known = new ArrayList<>();
+        // A boss they have beaten is always known.
         for (String b : BOSSES) if (WispProgress.felled(p, b)) known.add("lorewhisper_" + b);
+        // Places, and the things that live in them.
         if (been(p, "nether")) {
             known.add("lorewhisper_nether");
             known.add("lorewhisper_sanctum");
             known.add("lorewhisper_candles");
+            known.add("lorewhisper_netherborn");
+            known.add("lorewhisper_forged_in_flame");
         }
         if (been(p, "end")) {
             known.add("lorewhisper_end");
             known.add("lorewhisper_wardens");
+            known.add("lorewhisper_endborn");
         }
-        // Subtle cycle/azazel themes after significant progression
+        if (deep(p)) {
+            known.add("lorewhisper_deep");
+            known.add("lorewhisper_underzealots");
+            known.add("lorewhisper_subterranean");
+            known.add("lorewhisper_shadows");
+            known.add("lorewhisper_forbidden");
+        }
+        // Undead: the oldest thing it knows about, and the one it minds most. They meet them anywhere.
+        if (been(p, "nether") || deep(p) || WispProgress.felled(p, "maledictus") || WispProgress.felled(p, "helvar") || WispProgress.felledCount(p) >= 1) {
+            known.add("lorewhisper_undead");
+            known.add("lorewhisper_reanimation");
+        }
+        // The deeper tellings, once they have brought down a few.
+        int down = WispProgress.felledCount(p);
+        if (down >= 1) {
+            known.add("lorewhisper_unbound");
+            known.add("lorewhisper_predators");
+            known.add("lorewhisper_small_hunters");
+            known.add("lorewhisper_wilds");
+        }
+        if (down >= 2) {
+            known.add("lorewhisper_raiders");
+            known.add("lorewhisper_ordered_cruelty");
+            known.add("lorewhisper_ordered_hostility");
+            known.add("lorewhisper_constructs");
+            known.add("lorewhisper_remnants");
+            known.add("lorewhisper_oaths");
+            known.add("lorewhisper_formless");
+        }
+        if (down >= 3) {
+            known.add("lorewhisper_mutants");
+            known.add("lorewhisper_twisted");
+            known.add("lorewhisper_cataclysm");
+            known.add("lorewhisper_constructed_horrors");
+            known.add("lorewhisper_cycle_broken");
+        }
+        // The papons, and the feeling of somewhere looked after.
+        if (been(p, "nether") || been(p, "end") || WispProgress.felled(p, "dragon") || WispProgress.felled(p, "ignis")) {
+            known.add("lorewhisper_papons");
+        }
+        if (been(p, "end") || WispProgress.felled(p, "dragon")) {
+            known.add("lorewhisper_grown");
+        }
+        // The deepest tellings: only for one who has felled Helvar.
         if (WispProgress.felled(p, "helvar")) {
             known.add("lorewhisper_cycle");
             known.add("lorewhisper_azazel_strings");
             known.add("lorewhisper_chosen");
         }
-        // Jungle/Papons context after some exploration in nether/end or after bosses
-        if (been(p, "nether") || been(p, "end") || WispProgress.felled(p, "dragon") || WispProgress.felled(p, "ignis")) {
-            known.add("lorewhisper_papons");
-        }
-        // Grown/twilight feeling after End or significant progress
-        if (been(p, "end") || WispProgress.felled(p, "dragon")) {
-            known.add("lorewhisper_grown");
-        }
-        // Mob lore themes - undead/reanimation
-        if (been(p, "nether") || WispProgress.felled(p, "maledictus") || WispProgress.felled(p, "helvar")) {
-            known.add("lorewhisper_undead");
-            known.add("lorewhisper_reanimation");
-        }
-        // Deep/underzealots - underground or significant progress
-        if (p.getBlockY() < 0 || been(p, "end") || WispProgress.felled(p, "dragon")) {
-            known.add("lorewhisper_deep");
-            known.add("lorewhisper_underzealots");
-        }
-        // Constructs
-        if (been(p, "nether") || been(p, "end") || WispProgress.felled(p, "remnant") || WispProgress.felled(p, "pharaoh")) {
-            known.add("lorewhisper_constructs");
-        }
-        if (been(p, "nether")) {
-            known.add("lorewhisper_netherborn");
-        }
-        if (been(p, "end")) {
-            known.add("lorewhisper_endborn");
-        }
-        if (been(p, "nether") || been(p, "end") || WispProgress.felled(p, "dragon")) {
-            known.add("lorewhisper_raiders");
-        }
-        if (WispProgress.felled(p, "helvar") || WispProgress.felled(p, "dragon")) {
-            known.add("lorewhisper_twisted");
-        }
-        known.add("lorewhisper_unbound");
-        known.add("lorewhisper_predators");
         if (known.isEmpty()) return null;
         return WispLines.say(p, known.get(r.nextInt(known.size())));
     }

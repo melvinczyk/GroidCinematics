@@ -103,6 +103,7 @@ final class WispLore {
     /** Every two seconds per player: say the next waiting one if it is a good moment. */
     static void tick(ServerLevel level, ServerPlayer p) {
         places(level, p);
+        WispLoreGate.noteDeep(p);
         WispOffers.tick(level, p);
         WispRoutine.tick(level, p);
         WispPlaces.tick(level, p);
