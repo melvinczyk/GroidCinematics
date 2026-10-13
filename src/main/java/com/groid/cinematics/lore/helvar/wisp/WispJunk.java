@@ -64,9 +64,19 @@ public final class WispJunk {
 
     private static List<Entry> load(ServerPlayer p) {
         List<Entry> out = new ArrayList<>();
+        boolean dirty = false;
         for (Tag t : p.getPersistentData().getList(KEY, Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            out.add(new Entry(c.getString("Id"), c.getLong("Ok"), c.getLong("Last"), c.getInt("N"), c.getInt("Over")));
+            String id = c.getString("Id");
+            Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+            if (it == null || it == net.minecraft.world.item.Items.AIR) {
+                dirty = true;
+                continue; // prune invalid entries
+            }
+            out.add(new Entry(id, c.getLong("Ok"), c.getLong("Last"), c.getInt("N"), c.getInt("Over")));
+        }
+        if (dirty) {
+            save(p, out);
         }
         return out;
     }
