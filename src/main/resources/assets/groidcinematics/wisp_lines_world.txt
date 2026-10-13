@@ -180,18 +180,14 @@ k: Delivered to {to}. Now I'm all yours again, {me}.
 
 # {to} = the recipient
 =give_far
-n: {to} is too far for me. I don't float that far from you.
-n: I can't reach {to} from here. Get closer and ask again.
-n: {to} is somewhere I can't follow. Another world, maybe. Or just very far.
-n: {to} is too far. If I went that far, I'd lose track of you.
-n: {to} is out of range. I'm a small light, not a carrier pigeon.
-s: {to} is miles away. I'm not flying that. I'd get lost. On purpose.
-s: Too far. You go visit {to}. Bring the item. Use your legs.
-s: {to} is in another place entirely. I have limits. This is one.
-k: {to} is too far, {me}. I don't want to go that far from you.
-k: I'd try, {me}, but {to} is out of reach. Get a bit closer?
-k: Sorry, {me}. {to} is too far away for me. I'd miss you on the way.
-k: Can't reach {to} from here, {me}. Let's find them together.
+n: {to} is in another dimension. I can fly anywhere in this one, but not between worlds.
+n: I can't reach {to}: they're in a different dimension. Same one as you and I'll find them.
+n: {to} is somewhere I can't follow. Another dimension. Ask again when you're in the same one.
+n: Not across dimensions. {to} would have to be in this one.
+s: {to} is in another dimension. I have limits. This is one.
+s: Another dimension? Do it yourself. Or get {to} over here.
+k: Sorry, {me}. {to} is in another dimension and I can't cross. Same one, and I'll go.
+k: I'd go anywhere in this world for you, {me}. But {to} is in another one.
 
 # {to} = the name they said
 =give_offline

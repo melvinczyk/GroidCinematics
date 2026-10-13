@@ -56,7 +56,21 @@ public final class WispRecall {
     /** The name they told it, or null. */
     static String told(ServerPlayer p) {
         for (Note n : notes(p)) if (n.kind.equals("NAME")) return n.value;
-        return null;
+        String kept = WispNames.of(p);                                          // not on the player (their data was lost or reset): the world still has it
+        if (kept != null) {
+            List<Note> notes = notes(p);
+            notes.add(new Note("NAME", "", kept, System.currentTimeMillis()));
+            save(p, notes);
+        }
+        return kept;
+    }
+
+    /** At login: the name on the player and the one in the world agree. A name only on the player (from before the world kept them) is kept in the world; one only in the world is put back. */
+    static void syncName(ServerPlayer p) {
+        String on = null;
+        for (Note n : notes(p)) if (n.kind.equals("NAME")) on = n.value;
+        if (on != null) WispNames.set(p, on);
+        else told(p);
     }
 
     /** Admin: set the name it knows them by (their real name), so it can be used to point at them. */
@@ -66,8 +80,8 @@ public final class WispRecall {
 
     /** What it calls them: the name they told it, else their profile name. */
     public static String call(ServerPlayer p) {
-        for (Note n : notes(p)) if (n.kind.equals("NAME")) return cap(n.value);
-        return p.getGameProfile().getName();
+        String told = told(p);
+        return told != null ? cap(told) : p.getGameProfile().getName();
     }
 
     /** Keeps what they told it, and says something about it. */
@@ -83,6 +97,7 @@ public final class WispRecall {
                 for (Note n : notes) if (n.kind.equals("NAME")) old = n.value;
                 notes.removeIf(n -> n.kind.equals("NAME"));
                 notes.add(new Note("NAME", "", f.value(), now));
+                WispNames.set(p, f.value());
                 said = old == null ? WispLines.say(p, "tell_name", "value", cap(f.value())) : old.equals(f.value()) ? WispLines.say(p, "tell_name_same", "value", cap(f.value()))
                         : WispLines.say(p, "tell_name_change", "value", cap(f.value()), "old", cap(old));
             } else {
@@ -199,10 +214,16 @@ public final class WispRecall {
     static List<String> forget(ServerPlayer p, String text) {
         String t = WispMemory.plain(text);
         List<Note> notes = notes(p);
-        if (t.contains("name")) notes.removeIf(n -> n.kind.equals("NAME"));
+        if (t.contains("name")) {
+            notes.removeIf(n -> n.kind.equals("NAME"));
+            WispNames.set(p, null);
+        }
         else if (t.contains("favourite") || t.contains("favorite") || t.contains("fav")) notes.removeIf(n -> n.kind.equals("FAV"));
         else if (t.contains("pet") || t.contains("dog") || t.contains("cat")) notes.removeIf(n -> n.kind.equals("PET"));
-        else notes.removeIf(n -> !n.kind.equals("EVENT"));
+        else {
+            notes.removeIf(n -> !n.kind.equals("EVENT"));
+            WispNames.set(p, null);
+        }
         save(p, notes);
         return WispMind.L(WispLines.say(p, "recall_forget"));
     }

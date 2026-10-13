@@ -149,6 +149,7 @@ public final class WispDirector {
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        WispRecall.syncName(p);                                          // the name it knows them by comes back from the world if their own data lost it
         JOINED.put(p.getUUID(), System.currentTimeMillis());
         long seen = WispRecall.lastSeen(p);
         if (seen > 0) {
