@@ -20,7 +20,7 @@ import java.util.List;
  */
 final class WispBattle {
     private static final String ON = "GroidWispBattleOn", HOLD = "GroidWispBattleHold", LAST = "GroidWispBattleLast",
-            FOUGHT = "GroidWispBattleFought", CALLED = "GroidWispBattleCalled", ATE = "GroidWispBattleAte";
+            FOUGHT = "GroidWispBattleFought", CALLED = "GroidWispBattleCalled", ATE = "GroidWispBattleAte", BANTER = "GroidWispBattleBanter";
     /** How far off a hostile can be and still count as a threat. */
     private static final double RANGE = 24;
     /** A hostile this close counts even before it has noticed them. */
@@ -31,6 +31,8 @@ final class WispBattle {
     private static final int READY_QUIET = 20 * 60;
     /** How often it calls out the nearest threat (ticks). */
     private static final int CALL_EVERY = 20 * 5;
+    /** How often, mid-fight, it says something that is not a threat call (ticks). */
+    private static final int BANTER_EVERY = 20 * 24;
     /** Told to stand down: how long before it may take the initiative again. */
     private static final long STAND_DOWN = 20L * 60 * 5;
 
@@ -49,6 +51,7 @@ final class WispBattle {
         d.putBoolean(FOUGHT, false);
         d.putLong(CALLED, 0);
         d.putLong(ATE, 0);
+        d.putLong(BANTER, now);
     }
 
     /** Turn it off; {@code holdFor} > 0 keeps it from taking the initiative again for that long (ticks). */
@@ -128,6 +131,11 @@ final class WispBattle {
         if (p.getFoodData().getFoodLevel() <= 5 && now - d.getLong(ATE) > 20L * 45) {
             d.putLong(ATE, now);
             say(w, p, "battle_eat");
+        }
+        if (now - d.getLong(BANTER) > BANTER_EVERY) {                          // something that is not a threat call
+            d.putLong(BANTER, now);
+            String line = WispLines.say(p, frac < 0.5 ? "battle_hurt" : "battle_banter");
+            if (line != null) w.tell(line, false);
         }
         if (now - d.getLong(CALLED) < CALL_EVERY) return;
         if (threat == null) return;
