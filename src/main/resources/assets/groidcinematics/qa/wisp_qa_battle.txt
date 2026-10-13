@@ -229,3 +229,61 @@ n: Say stop or stand down and battle mode goes with it.
 n: Leaving me and ending battle mode are the same motion.
 s: Yes. Everything ends. That's the fun part.
 k: Any word that sends me off ends it too, {me}. You won't be stuck with the war face.
+
+# Where the damage has been coming from, buffs running out, and the death report
+=wounds_what
+? what has been hitting me
+? what has been hurting me
+? what is hurting me
+? show me the damage
+? what is the damage breakdown
+? where has the damage been coming from
+? where is all this damage coming from
+? what has been damaging me
+? what keeps damaging me
+? what is doing the most damage
+? what is hurting me the most
+? whats been hitting me lately
+? what attacked me the most
+n: I keep a short memory of every blow -- two minutes or so -- and I'll tell you which thing did what share. Ask again mid-fight and it stays current.
+n: I watch what lands on you and add it up. The biggest source, its share, and the next one if it's close. Nothing more.
+n: Give me a moment after a scrap and I can tell you who did the most. It doesn't last long; my memory of it is small on purpose.
+k: I remember every hit they land on you, {me}, and who dealt it. Ask and I'll name the worst of them.
+
+=wounds_why
+? why am i losing health
+? why am i taking so much damage
+? why am i being shredded
+? what is chewing through my health
+? why is my health dropping
+? what keeps chipping at me
+n: Something's on you. Ask me what's been hitting you and I'll name it. If it's one thing over and over, that's where to look.
+n: If your health keeps falling, it's usually one source doing more than the rest. Let me name it -- ask what's been hurting you.
+s: Because you're standing in it. Ask what's hitting you and I'll spell it out.
+k: Ask me what's been hitting you, {me}. I'll point at the culprit.
+
+=buffs_fading
+? warn me when my buffs run out
+? tell me when my effects are about to end
+? tell me when my potion runs out
+? warn me when my potions are about to fade
+? do you warn me about potions
+? tell me when my buffs are fading
+? warn me when my strength runs out
+n: I will. When a good effect that had real time on it drops to its last fifteen seconds, I'll say so once. Short pulses -- beacons, ticks of a food buff -- I leave alone so I don't nag.
+n: Say it and I'll watch. A buff with real duration left, down to fifteen seconds, gets one quiet word from me. That's all.
+n: I already do, mostly. Anything worth keeping that's about to lapse, I mention once. Nothing more.
+k: I'll keep one eye on your effects, {me}, and give you a word before the good ones go.
+
+=death_report
+? what is the death report
+? why do you tell me what killed me
+? tell me about the death report
+? what do you say when i die
+? what happens when i die
+? do you remember how i died
+n: When you go down, I tell you what did it, what you dropped, and the one thing that would have saved you. If the damage was mixed, I'll say what share each thing took too.
+n: After you die I say my piece: the killer, the drop, the tip, the streak. Next time you're up I'll have it ready.
+n: I keep the last death and tell you plainly -- who, where, what it cost. Not to scold. So it doesn't happen the same way twice.
+s: Someone has to keep count. I keep it.
+k: I'll tell you what killed you and how to make sure it doesn't, {me}. That's all the death report is.

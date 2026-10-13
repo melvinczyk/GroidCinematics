@@ -120,3 +120,49 @@ n: You haven't got a {item}. Check your chests.
 n: Nothing in your pack I'd call a {item}.
 s: No {item}. You're carrying rocks and hope.
 k: I can't find a {item}, {me}. Want me to look in your chests?
+
+=wounds_report
+n: Mostly {top} -- about {pct}% of everything that's hit you lately.
+n: {top}, near enough. {pct}% of it came from that.
+n: If it's one thing, it's {top}: roughly {pct}% of the hurt.
+n: {top}. {pct}% of everything I've watched land on you.
+n: The last couple of minutes say {top}, about {pct}%.
+n: {top}, mostly. Around {pct}% of the total.
+n: Almost all of it {top}. {pct}%, give or take.
+s: {top}. {pct}%. You could simply step aside, you know.
+s: It's {top}, {pct}% of it. I'd have moved by now.
+k: {top} -- but you're still standing, {me}, so {pct}% of nothing.
+k: {top} took {pct}% of you. You took it well. Now let's return the favour.
+
+=wounds_report2
+n: {top} leads with {pct}%, but {second} is close at {spct}%.
+n: It's mixed: {top} {pct}%, {second} {spct}%.
+n: {top} at {pct}%, {second} at {spct}%. Two problems, not one.
+n: Mostly {top} ({pct}%), though {second} has done {spct}%.
+n: {top} {pct}%, {second} {spct}%. You're being nibbled from two sides.
+n: Two of them matter: {top} {pct}%, {second} {spct}%.
+s: {top} {pct}%, {second} {spct}%. You're collecting enemies again.
+s: A pair, then: {top} and {second}, {pct}% and {spct}% of the damage.
+k: {top} {pct}%, {second} {spct}% -- and you're still here, {me}. Good.
+k: {top} and {second} split it, {pct}% and {spct}%. Both can be taught manners.
+
+=wounds_none
+n: Nothing's touched you in the last couple of minutes. Long may it last.
+n: No fresh wounds. You've been careful, or lucky.
+n: I have nothing on you. No hits worth the name.
+s: Nothing. Either you've been careful or nothing's bothered.
+k: Not a scratch lately, {me}. You're doing something right.
+
+=buff_fading
+n: Your {buff} is fading -- about {secs} seconds left.
+n: Heads up: {buff} runs out in {secs} seconds.
+n: {buff}'s nearly done. {secs} seconds.
+n: You've got {secs} seconds of {buff} left.
+n: {buff} is down to its last {secs} seconds.
+n: Last call on your {buff} -- {secs} seconds.
+n: {buff}, {secs} seconds and gone.
+s: Your {buff} is about to lapse. {secs} seconds. Plan accordingly.
+s: {secs} seconds of {buff} left. Do whatever you're going to do.
+k: {buff} has {secs} seconds on it, {me}. Just so you know.
+k: Nearly out of {buff} -- {secs} seconds. I'll mind you anyway.
+

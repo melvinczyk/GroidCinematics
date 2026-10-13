@@ -10755,3 +10755,31 @@ C|BATTLE|2.9|escort me
 C|BATTLE|2.9|watch over me
 C|BATTLE|2.9|battle up
 C|BATTLE|2.9|combat readiness
+
+# Where the damage has been coming from
+C|WOUNDS|2.8|whats been hitting me
+C|WOUNDS|2.8|what has been hitting me
+C|WOUNDS|2.8|what is hitting me
+C|WOUNDS|2.8|whats hitting me
+C|WOUNDS|2.8|what keeps hitting me
+C|WOUNDS|2.8|whats been hurting me
+C|WOUNDS|2.8|what has been hurting me
+C|WOUNDS|2.8|what keeps hurting me
+C|WOUNDS|2.8|whats hurting me
+C|WOUNDS|2.8|what hurts me the most
+C|WOUNDS|2.8|whats been damaging me
+C|WOUNDS|2.8|what is damaging me
+C|WOUNDS|2.8|what keeps damaging me
+C|WOUNDS|2.8|whats doing the most damage
+C|WOUNDS|2.8|what is doing the most damage
+C|WOUNDS|2.8|where is all this damage coming from
+C|WOUNDS|2.8|where is the damage coming from
+C|WOUNDS|2.8|damage breakdown
+C|WOUNDS|2.8|breakdown of the damage
+C|WOUNDS|2.8|what is the damage breakdown
+C|WOUNDS|2.8|whats the damage breakdown
+C|WOUNDS|2.8|whats chipping away at me
+C|WOUNDS|2.8|whats eating my health
+C|WOUNDS|2.8|how much damage have i taken
+C|WOUNDS|2.8|what has been damaging me
+C|WOUNDS|2.8|what attacked me the most

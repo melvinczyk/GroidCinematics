@@ -148,6 +148,14 @@ n: {killer} got you for the {count} time. I'm only keeping score.
 n: {count} times {killer} has beaten you. At this point it's a rivalry.
 n: Again {killer}. That's {count}. Think about doing something different.
 
+=autopsy_share
+n: The damage was mixed, though: {top} {pct}%, {second} {spct}%.
+n: It wasn't one thing doing all the work -- {top} {pct}%, {second} {spct}%.
+n: For the record, {top} did {pct}% and {second} did {spct}%.
+n: Not one thing, either: {top} {pct}%, {second} {spct}%.
+s: You died to more than one thing. {top} {pct}%, {second} {spct}%.
+k: {top} {pct}%, {second} {spct}%. Neither of them gets to keep you, {me}.
+
 =tilt_2
 n: Twice in a row. A tiny hiccup. Shake it off.
 n: Two deaths. Happens to the best of us. Even me, if I could die.

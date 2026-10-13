@@ -835,6 +835,8 @@ public final class WispMind {
                 return WispBattle.answer(level, p, w, text);
             case SWAP:
                 return WispSwap.swap(level, p, w, text);
+            case WOUNDS:
+                return WispWounds.answer(level, p, w, text);
             case OPINION: {
                 List<String> view = WispOpinion.answer(level, p, text);
                 if (view != null) return view;

@@ -143,6 +143,11 @@ It comes on by itself when a hostile is after them (or a hostile is within 12 bl
 
 **Quick-swap** (`WispSwap`): "wisp enderpearl", "wisp food", "wisp sword", "switch to my pickaxe" puts what they named into their hand -- the first match if it is in the hotbar (selects it), else it trades the held stack for it out of the pack. Shortcuts: food, enderpearl, water, gapple, totem, sword, pickaxe, axe, shovel, bow, shield, torch, potion, arrow, block, bucket, firework; any other carried thing can be named. A bare thing is a swap only when the sentence is short and is not a fetch ("bring me food" is still a fetch) or a question ("what is a netherite ingot" still answers).
 
+## Where the hurt is coming from (`WispWounds`; lines in `wisp_lines_battle.txt` and `wisp_lines_care.txt`)
+It keeps a short memory (two minutes, in RAM) of every blow landed on them -- what dealt it and how much -- so "what's been hitting me", "what keeps hurting me", "what's doing the most damage", "damage breakdown", "where is all this damage coming from" gets the biggest source and its share, with the runner-up named when it dealt 15% or more ("{top} leads with {pct}%, but {second} is close at {spct}%"). Mobs are named by their display name, players by theirs, and everything else by kind (falling, lava, fire, drowning, the void, explosions, hunger, magic, the cold...). The share is also folded into the death report: when more than one thing did the killing, the autopsy adds a line for it.
+
+When a good effect that had real time left (more than 20 s seen) drops to its last 15 s, it says so once ("Your Strength is fading -- 9 seconds left"). Short pulses -- beacons, brief food buffs -- are left alone, and the whole thing follows the `warn` toggle in `WispBrain`.
+
 ## Cooldowns
 Its unasked help rests between uses: a cure 90 s, a heal 60 s, an emergency aid 60 s; favours asked for have their own (`WispGifts.Gift`). All are multiplied by `WispFeelings.cooldownFactor`: x0.6 when it adores them, x0.8 friendly, x1 neutral, up to x5 when cold.
 

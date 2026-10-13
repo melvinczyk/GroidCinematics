@@ -229,6 +229,10 @@ public final class WispCare {
         if (head == null) head = WispLines.say(p, "autopsy_other", "killer", who, "hp", a.getString("Hp"), "where", where);
         if (a.getInt("N") >= 3 && r.nextInt(2) == 0) head = WispLines.say(p, "autopsy_repeat", "killer", plain(who), "count", String.valueOf(a.getInt("N")));
         if (head != null) out.add(head);
+        WispWounds.Share share = WispWounds.share(p, now);                             // what share of the killing each thing did
+        if (share != null && share.second() != null)
+            out.add(WispLines.say(p, "autopsy_share", "top", share.top(), "pct", String.valueOf(share.pct()), "second", share.second(), "spct", String.valueOf(share.secondPct())));
+        WispWounds.clear(p);
         String held = a.getString("Held");
         if (a.getBoolean("LowHp") && r.nextInt(3) == 0) out.add(WispLines.say(p, "autopsy_lowhp"));
         else if (held.isEmpty() && r.nextInt(3) == 0) out.add(WispLines.say(p, "autopsy_bare"));
