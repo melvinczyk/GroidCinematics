@@ -6,10 +6,11 @@ No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar
    - A word that is itself real (in the phrasebook or the Q&A files) is never taken as a typo of another (`realWords`: "doing" is not "dying").
    - `{color}` in a lexicon line expands to every word in `WispColor.WORDS` (one line instead of 28).
    - `WispTalk --why "<sentence>"` lists the cues it sets off.
-2. **Context** (`WispContext`, pure text): each player has a `Frame`, the last request that took a value (COLOR, FETCH count, LOCATE place, LORE topic), kept for 90 s.
+2. **Context** (`WispContext`, pure text): each player has a `Frame`, the last request that took a value (COLOR, FETCH count, LOCATE place, LORE topic, and an item), kept for 90 s.
    - Self-repair: "X, no wait, Y" / "I mean Y" / "actually Y" becomes Y when Y is a clear request.
    - Carry-over: a message that names a new value for the frame and is otherwise a correction or almost nothing ("actually green", "what about white", "no, 3", "make that 10", "how about a fortress", "change back") is rewritten as the whole request ("turn green", "bring me 10 iron"). Everything after it sees an ordinary sentence.
-   - A colour plus a word aimed at the Wisp ("look", "be", "glow", "you"...) in a sentence nothing else reads surely is a colour wish.
+   - **Items as a typed slot:** a follow-up naming a thing is carried too — "where is my sword" then "and my pickaxe?" is "where is my pickaxe", "bring me 5 iron" then "and gold" is "bring me 5 gold" (`Frame.item`, `Slots.item`, `WispContext#rewrite`). Known words beat guesses: `WispMind` passes everything the player **carries** (`WispItems.words` per stack) into `resolve`/`remember`; with no dictionary the longest run of words that is not a number or filler is taken (`guessItem`), so it works in the pure-text CLI too. A place or topic still wins its own slot, and a colour word may be a thing ("and gold" after a fetch).
+   - A colour plus a word aimed at the Wisp ("look", "be", "glow", "you"...) in a sentence nothing else reads surely is a colour wish — even when the rest reads as a feeling ("I like you purple").
    - `WispMind.hear` reads feelings (shouting, rudeness, apologies) from the original words, and acts on the rewritten ones.
    - Before the brain, `WispMind.hear1` takes a few exact shapes itself: "wait nevermind" / "cancel that" (UNDO of the last thing, `WispUndo`), "put it back" / "put my X away" (PUTBACK), "where is the army" (THREATS/army, `WispScanAsk.army`), and a treat offered ("have a cookie", PRESENT).
 3. **Brain** (`WispSense`, `WispEmbedder`, optional): bge-small-en-v1.5 (quantized ONNX, 34 MB) run by ONNX Runtime.
@@ -77,7 +78,7 @@ The model alone now reads more of the held-out wordings than the phrasebook alon
 
 A feeling read only weakly as a request ("I had a rough day" as the time) now gives way to the feeling.
 
-Not done: items as a typed slot ("and my pickaxe?" after "where is my sword"); durations ("make it an hour" after a pause).
+Not done: durations ("make it an hour" after a pause). Items as a typed slot ("and my pickaxe?" after "where is my sword") are done: see Context above.
 
 ## Setting the brain up on a dedicated server
 

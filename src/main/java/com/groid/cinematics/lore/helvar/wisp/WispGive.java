@@ -53,11 +53,42 @@ final class WispGive {
         return WispMind.L("Okay, telling " + name + ": \"" + msg + "\"");
     }
 
-    /** Is this a request to take something to another player (named and online)? */
+    /** Is this a request to take something to another player — named and here, or named at all (an absent one gets "give_offline", the speaker's own name gets "give_self")? */
     static boolean asks(ServerPlayer p, List<String> toks) {
         boolean verb = false;
         for (int i = 0; i < toks.size(); i++) verb |= verb(toks.get(i), i <= 3);
-        return verb && WispPlayers.named(p, toks) != null;
+        return verb && (WispPlayers.named(p, toks) != null || whom(toks, carried(p)) != null);
+    }
+
+    /** Everything this player carries, in the words the Wisp knows it by: what a delivery leaves out of "who it is for" (that is the thing). */
+    private static java.util.Set<String> carried(ServerPlayer p) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        var inv = p.getInventory();
+        for (int k = 0; k < inv.getContainerSize(); k++) if (!inv.getItem(k).isEmpty()) out.addAll(WispItems.words(inv.getItem(k).getItem()));
+        return out;
+    }
+
+    /**
+     * Who the delivery names, when no player matched by name ("give david a raw iron" -> "david"): the first word after the verb that could be a person —
+     * not a count, not filler, not something they carry (that is the thing), and nothing when it is asked for themselves ("give me 5 iron" — that is a fetch).
+     * A name behind a "to" wins ("send 5 iron to steve" -> "steve").
+     */
+    static String whom(List<String> toks, java.util.Set<String> carried) {
+        int v = -1;
+        for (int i = 0; i < toks.size(); i++) if (verb(toks.get(i), i <= 3)) { v = i; break; }
+        if (v + 1 >= toks.size()) return null;
+        String at = toks.get(v + 1);
+        if (at.equals("me") || at.equals("us") || at.equals("myself")) return null;             // "give me 5 iron" is a fetch, not a delivery
+        String first = null, afterTo = null;
+        for (int i = v + 1; i < toks.size(); i++) {
+            String t = toks.get(i);
+            boolean count = t.matches("\\d{1,4}") || WORDS.containsKey(t);
+            boolean afterCount = i > v + 1 && (toks.get(i - 1).matches("\\d{1,4}") || WORDS.containsKey(toks.get(i - 1)));
+            if (count || afterCount || FILLER.contains(t) || LEAD.contains(t) || t.equals("me") || t.length() < 3 || carried.contains(t)) continue;
+            if (i > v + 1 && toks.get(i - 1).equals("to")) { afterTo = t; break; }               // "send 5 iron to steve"
+            if (first == null) first = t;
+        }
+        return afterTo != null ? afterTo : first;
     }
 
     /**
@@ -96,7 +127,11 @@ final class WispGive {
         if (relayMsg(p, text) != null) return relay(level, p, w, text);
         List<String> toks = WispTalk.tokens(text);
         ServerPlayer to = WispPlayers.named(p, toks);
-        if (to == null) return WispMind.L(WispLines.say(p, "give_offline", "to", "them"));
+        if (to == null) {
+            String who = whom(toks, carried(p));                                    // "give david raw iron" with David offline: it says so, by name
+            boolean mine = who != null && WispPlayers.self(p, who);
+            return WispMind.L(WispLines.say(p, mine ? "give_self" : "give_offline", "to", mine || who == null ? "them" : who));
+        }
         int count = 0;
         boolean all = false;
         for (String t : toks) {
@@ -137,5 +172,25 @@ final class WispGive {
         w.deliver(to, taken, WispRecall.call(p), what);
         WispFeelings.kindness(p, 1, level.getGameTime());                 // generosity: it likes that
         return WispMind.L(WispLines.say(p, "give_start", "to", to.getGameProfile().getName(), "item", what));
+    }
+
+    /** CLI test, pure text: {@code --cases file} — WANT<TAB>message, WANT = the one the delivery names (NONE = nobody, a fetch or chat). */
+    public static void main(String[] args) throws java.io.IOException {
+        if (args.length == 2 && args[0].equals("--cases")) {
+            int n = 0, bad = 0;
+            for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[1]))) {
+                if (line.startsWith("#") || line.isBlank()) continue;
+                String[] c = line.split("\t", 2);
+                if (c.length < 2) continue;
+                String got = whom(WispTalk.tokens(c[1]), java.util.Set.of());
+                boolean ok = (got == null ? "NONE" : got).equalsIgnoreCase(c[0]);
+                n++;
+                if (!ok) bad++;
+                System.out.println((ok ? "  ok   " : "  BAD  ") + String.format("%-34s -> %s", "'" + c[1] + "'", got == null ? "NONE" : got) + (ok ? "" : "   (wanted " + c[0] + ")"));
+            }
+            System.out.println((n - bad) + " of " + n + " deliveries named the right one");
+            return;
+        }
+        for (String a : args) System.out.println(a + "  ->  " + whom(WispTalk.tokens(a), java.util.Set.of()));
     }
 }

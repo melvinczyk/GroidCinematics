@@ -303,7 +303,7 @@ public final class WispMind {
                 return;
             }
         }
-        WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now);      // "no wait, blue" after "turn red" is "turn blue"
+        WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now, carriedWords(p));      // "no wait, blue" after "turn red" is "turn blue"
         Parse parse = heard.parse();
         if (!heard.changed() && (parse.intent() == Intent.UNKNOWN || parse.score() < 2.6 || parse.intent() == Intent.CHAT)) {   // "what does it drop", after blazes came up
             String leaned = WispOpinion.lean(level, p, text);
@@ -636,7 +636,7 @@ public final class WispMind {
             out.add(0, grumble);
         }
         if (WispColor.of(p) != wasColor) m.frame.prevColor = wasColor.lower();
-        WispContext.remember(m.frame, in, meant, now);
+        WispContext.remember(m.frame, in, meant, now, carriedWords(p));
         gesture(w, in);
         if (in != Intent.UNKNOWN && in != Intent.INSULT) WispFeelings.served(p, now);
         m.chats++;
@@ -646,6 +646,13 @@ public final class WispMind {
         m.lastParse = parse;
         m.lastAt = now;
         reply(w, out, extra);
+    }
+
+    /** The words of everything they carry: the follow-up context for a message ("and my pickaxe?") is what they hold, not a fixed vanilla list. */
+    private static Set<String> carriedWords(ServerPlayer p) {
+        Set<String> out = new HashSet<>();
+        for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) out.addAll(WispItems.words(s.getItem()));
+        return out;
     }
 
     /** Nothing wrong with them: well, not burning, not drowning, nothing hostile close. */

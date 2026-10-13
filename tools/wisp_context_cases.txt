@@ -67,3 +67,18 @@ COLOR	turn red
 AROUND	what is actually around me
 
 COLOR	i actually like you green
+
+FIND	where is my sword
+FIND:where is my pickaxe	and my pickaxe
+
+FIND	where did i put my iron sword
+FIND:where did i put my gold sword	and my gold sword
+
+FETCH	bring me 5 iron
+FETCH:bring me 5 gold	and gold
+
+FETCH	get me 4 iron ingots
+FETCH:get me 4 gold ingots	and gold ingots
+
+FETCH	bring me 5 iron
+FETCH:bring me 5 pickaxe	and my pickaxe

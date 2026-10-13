@@ -35,6 +35,8 @@ public final class WispContext {
         String text = "";
         long at;
         String prevColor = "";
+        String item = null;
+        String number = null;
     }
 
     /** {@code how}: "" (read as it was), "repair", "carry" or "colour". */
@@ -60,12 +62,13 @@ public final class WispContext {
     private static final Set<String> NEG = Set.of("not", "no", "nah", "dont", "never", "isnt");
 
     /** The values a message names. */
-    record Slots(String color, String number, String place, String topic, boolean back) {
+    record Slots(String color, String number, String place, String topic, String item, boolean back) {
         boolean fits(Intent i) {
             return switch (i) {
                 case COLOR -> color != null || back;
-                case FETCH -> number != null;
-                case LOCATE -> place != null;
+                case FETCH -> number != null || item != null;
+                case LOCATE -> place != null || item != null;
+                case FIND -> item != null;
                 case LORE -> topic != null;
                 default -> false;
             };
@@ -75,6 +78,7 @@ public final class WispContext {
         int words() {
             int n = 0;
             for (String s : new String[]{color, number, place, topic}) if (s != null) n += s.split(" ").length;
+            if (item != null && !item.equals(color) && !item.equals(place) && !item.equals(topic)) n += item.split(" ").length;   // the same words counted as a colour/place/topic already
             return n + (back ? 1 : 0);
         }
     }
@@ -89,7 +93,13 @@ public final class WispContext {
         return c;
     }
 
+    /** Slot extraction with no item dictionary: items are guessed from the words. */
     static Slots slots(List<String> t) {
+        return slots(t, java.util.Set.of());
+    }
+
+    /** Slot extraction: known items win; otherwise guess the longest useful item-like run of words. */
+    static Slots slots(List<String> t, java.util.Set<String> items) {
         String num = null;
         boolean back = false;
         for (int i = 0; i < t.size(); i++) {
@@ -97,7 +107,57 @@ public final class WispContext {
             if (w.matches("\\d{1,4}") || NUMBER_WORDS.contains(w)) num = (i > 0 && t.get(i - 1).equals("a") && w.equals("stack")) ? "a stack" : w;
             back |= w.equals("back") || w.equals("previous") || w.equals("before") || w.equals("old") || w.equals("undo");
         }
-        return new Slots(color(t), num, phrase(t, WispTalk.STRUCTURES), phrase(t, WispTalk.TOPICS), back);
+        String item = null;
+        if (items != null && !items.isEmpty()) {
+            String best = null;
+            int longest = 0;
+            for (String k : items) {
+                List<String> p = java.util.Arrays.asList(k.toLowerCase(java.util.Locale.ROOT).split("\\s+"));
+                if (p.size() > longest && java.util.Collections.indexOfSubList(t, p) >= 0) {
+                    best = k;
+                    longest = p.size();
+                }
+            }
+            item = best;
+        }
+        if (item == null) item = guessItem(t);
+        String color = color(t);
+        return new Slots(color, num, phrase(t, WispTalk.STRUCTURES), phrase(t, WispTalk.TOPICS), item, back);
+    }
+
+    /** Words no item can be: fillers, verbs and frame words. Numbers, places and topics have their own slots; colour words stay (gold ingots). */
+    private static final java.util.Set<String> NO_ITEM = new java.util.HashSet<>(java.util.Arrays.asList(
+            "my", "your", "our", "his", "her", "the", "a", "an", "this", "that", "these", "those", "and", "or", "but", "no", "not", "never", "dont", "please", "pls", "wisp", "whisp",
+            "hey", "hi", "yo", "so", "ok", "okay", "to", "of", "in", "on", "at", "for", "from", "with", "by", "me", "you", "him", "them", "us", "it", "some", "any", "all",
+            "is", "are", "was", "were", "be", "been", "am", "do", "did", "does", "can", "could", "would", "will", "should", "have", "has", "had", "there", "here",
+            "what", "whats", "what's", "where", "wheres", "when", "why", "which", "who", "how", "about", "if", "then", "than", "too", "very", "just", "only",
+            "make", "makes", "made", "get", "gets", "got", "bring", "brings", "fetch", "grab", "take", "give", "find", "locate", "search", "look", "want", "need", "like", "love",
+            "put", "place", "set", "go", "come", "turn", "turning", "change", "actually", "really", "wait", "back", "again",
+            "nearest", "near", "nearby", "around", "tell", "show", "say", "pick", "picking", "collect", "gather", "hold", "drop", "drops", "item", "items", "thing", "things", "stuff"));
+
+    /** A guess at a thing being talked about, when no dictionary is available: the longest run of words that is not a number or filler. (A place or topic is picked out by its own slot; {@link #rewrite} prefers it.) */
+    private static String guessItem(List<String> t) {
+        String best = null;
+        int bestLen = 0;
+        int run = 0, start = -1;
+        for (int i = 0; i <= t.size(); i++) {
+            String w = i < t.size() ? t.get(i) : null;
+            // colour words stay in runs: "gold ingots", "red bed" are things ("gold" alone is caught by the colour slot)
+            boolean stop = i == t.size() || NO_ITEM.contains(w) || w.matches("\\d{1,4}") || NUMBER_WORDS.contains(w);
+            if (stop) {
+                if (run > bestLen && start >= 0) {
+                    java.util.List<String> chunk = t.subList(start, start + run);
+                    bestLen = run;
+                    best = String.join(" ", chunk);
+                }
+                run = 0;
+                start = -1;
+            } else {
+                if (run == 0) start = i;
+                run++;
+            }
+        }
+        return best;
     }
 
     /** The longest phrase of a table found in the words, as the words themselves (null if none). */
@@ -128,8 +188,19 @@ public final class WispContext {
         return false;
     }
 
+    /** Is any of these words in the message? */
+    private static boolean anyWord(List<String> t, java.util.Set<String> words) {
+        for (String w : t) if (words.contains(w)) return true;
+        return false;
+    }
+
     /** {@code text} read against the frame: the request it stands for, or itself. {@code p} is {@code WispTalk.parse(text)}. */
     public static Heard resolve(Frame f, String text, Parse p, long now) {
+        return resolve(f, text, p, now, java.util.Set.of());
+    }
+
+    /** As above, with an optional set of item phrases the player may name. */
+    public static Heard resolve(Frame f, String text, Parse p, long now, java.util.Set<String> items) {
         List<String> t = WispTalk.tokens(text);
         boolean live = f.intent != Intent.UNKNOWN && now - f.at <= WINDOW;
         // 1) "X, no wait, Y": Y alone, when it is a clear request and the whole was read as the editing words ("wait" is STAY) or as Y anyway
@@ -139,11 +210,13 @@ public final class WispContext {
             rest = t.subList(cut, t.size());
             String tail = String.join(" ", rest);
             Parse tp = WispTalk.parse(tail);
-            boolean slotOnly = live && slots(rest).fits(f.intent) && WEAK.contains(tp.intent());
-            if (tp.intent() != Intent.UNKNOWN && tp.score() >= 1.6 && !slotOnly && (WEAK.contains(p.intent()) || p.intent() == tp.intent())) return new Heard(tp, tail, "repair");
+            Slots tr = slots(rest, items);
+            boolean colourWish = tr.color != null && anyWord(rest, TO_IT);          // "actually like you green" is still a colour wish, not a feeling
+            boolean slotOnly = live && tr.fits(f.intent) && WEAK.contains(tp.intent());
+            if (!colourWish && tp.intent() != Intent.UNKNOWN && tp.score() >= 1.6 && !slotOnly && (WEAK.contains(p.intent()) || p.intent() == tp.intent())) return new Heard(tp, tail, "repair");
         }
         // 2) a new value for the last request
-        Slots s = slots(rest);
+        Slots s = slots(rest, items);
         if (live && s.fits(f.intent) && (WEAK.contains(p.intent()) || p.intent() == f.intent)) {
             int other = rest.size() - s.words();
             if (cut > 0 || any(rest, CHANGE) || p.intent() == Intent.UNKNOWN && other <= 3 || other <= 1) {
@@ -152,7 +225,8 @@ public final class WispContext {
             }
         }
         // 3) a colour, said to it, in a sentence nothing else reads surely ("could you glow a bit more purple" is not a glow)
-        if ((p.intent() == Intent.UNKNOWN || p.score() < 2.2 && p.intent() != Intent.COLOR) && s.color != null) for (String w : t) if (TO_IT.contains(w)) return new Heard(new Parse(Intent.COLOR, "", 2.5, null), "turn " + s.color, "colour");
+        boolean weakish = p.intent() == Intent.UNKNOWN || p.intent() == Intent.FEEL || p.score() < 2.2 && p.intent() != Intent.COLOR;
+        if (weakish && s.color != null) for (String w : t) if (TO_IT.contains(w)) return new Heard(new Parse(Intent.COLOR, "", 2.5, null), "turn " + s.color, "colour");
         return new Heard(p, text, "");
     }
 
@@ -162,11 +236,29 @@ public final class WispContext {
             case COLOR:
                 return "turn " + (s.color != null ? s.color : f.prevColor.isEmpty() ? "cyan" : f.prevColor);
             case LOCATE:
-                return "where is the nearest " + s.place;
+                if (s.item != null) return "where is the nearest " + s.item;
+                if (s.place != null) return "where is the nearest " + s.place;
+                return f.item == null ? null : "where is the nearest " + f.item;
             case LORE:
-                return "tell me about " + s.topic;
+                return s.topic == null ? null : "tell me about " + s.topic;
             case FETCH:
+                if (s.item != null) {
+                    String amount = s.number != null ? s.number : (f.number == null ? "" : f.number);
+                    // keep the original request's wording, swapping only the thing it names
+                    if (f.item != null) {
+                        int i = f.text.lastIndexOf(f.item);
+                        if (i >= 0) return f.text.substring(0, i) + s.item + f.text.substring(i + f.item.length());
+                    }
+                    return (amount.isEmpty() ? "" : amount + " ") + s.item;
+                }
                 return recount(f.text, s.number);
+            case FIND:
+                if (s.item == null) return null;
+                if (f.item != null) {
+                    int i = f.text.lastIndexOf(f.item);
+                    if (i >= 0) return f.text.substring(0, i) + s.item + f.text.substring(i + f.item.length());
+                }
+                return "find " + s.item;
             default:
                 return null;
         }
@@ -203,10 +295,18 @@ public final class WispContext {
 
     /** After the Wisp acted on a request: if it took a value, it is what the next correction refers to. */
     static void remember(Frame f, Intent in, String text, long now) {
-        if (in != Intent.COLOR && in != Intent.FETCH && in != Intent.LOCATE && in != Intent.LORE) return;
+        remember(f, in, text, now, java.util.Set.of());
+    }
+
+    /** As above, with the item words they carry (so "and my pickaxe?" is remembered as the thing it names). */
+    static void remember(Frame f, Intent in, String text, long now, java.util.Set<String> items) {
+        if (in != Intent.COLOR && in != Intent.FETCH && in != Intent.FIND && in != Intent.LOCATE && in != Intent.LORE) return;
         f.intent = in;
         f.text = text;
         f.at = now;
+        Slots sl = slots(WispTalk.tokens(text), items);
+        f.item = sl.item();
+        f.number = sl.number();
     }
 
     // ---------------------------------------------------------------- several requests in one message

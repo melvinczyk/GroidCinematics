@@ -75,6 +75,14 @@ final class WispPlayers {
         return tie && top < 3 ? null : best;
     }
 
+    /** Does this word name the speaker themselves ("give nick 32 string" — there is nobody else to hand it to)? */
+    static boolean self(ServerPlayer p, String word) {
+        String w = clean(word);
+        if (w.length() < 2) return false;
+        for (String a : aliases(p)) if (a.equals(w)) return true;
+        return false;
+    }
+
     private static String dist(ServerPlayer p, ServerPlayer o) {
         return Math.round(o.distanceTo(p) / 5) * 5 + " blocks " + Wisps.compass(p, o.getX(), o.getZ());
     }
