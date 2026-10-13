@@ -29,6 +29,7 @@ import static com.groid.cinematics.legendary.paladin.client.PaladinFx.*;
  */
 public final class PaladinWakeScript implements CineScript, PaladinStage.Acting {
     static final Component CURSE = Component.translatable("cine.groidcinematics.paladin.curse");
+    static final Component NARR = Component.translatable("cine.groidcinematics.paladin.narr");
     static final Component ORION = Component.translatable("cine.groidcinematics.paladin.name");
 
     private final boolean full;
@@ -171,6 +172,14 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
         if (Minecraft.getInstance().level == null) return;
         track(c);
         RandomSource rnd = c.random(t);
+        ambient(at, rnd, t >= b.shadow && full ? HELVAR : GOLD);
+        if (full) {
+            if (t == 40) CineHud.say(NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story1"), 90);
+            if (t == 136) CineHud.say(NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story2"), 50);
+            if (t == b.seal + 14) CineHud.say(NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story3"), 66);
+            if (t == b.seal + 84) CineHud.say(NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story4"), 60);
+            if (t == b.rise + 70) CineHud.say(NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story5"), 80);
+        }
         Vec3 eye = at.add(0, 1.55, 0);
         if (full) {
             // the sleeper's heart under the silence, then the armour waking
@@ -317,11 +326,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
             com.groid.cinematics.client.fx.Draw.ring(buffers.getBuffer(CineRenderTypes.glow()), ps, cam, at.add(0, 0.05, 0),
                     0.3, 14 * k, 48, col(HELVAR, 0.10F * k * (1F - ramp(time, b.title, b.title + 40))), col(DEEP, 0.06F));
         }
-        // a knight of his, still at his post beside the sleeper (the bible's G5: silent, unmoved)
-        Entity guard = Ghost.actor("legendary_monsters:haunted_guard", "paladin_guard");
-        if (guard != null) {
-            Ghost.draw(guard, c.at(-1.4, -2.8, 0), yaw + 14F, 1F, 0xF0FFFFFF, ps, buffers, cam, partial, null, false, false, 14F, true);
-        }
+        hall(ps, buffers, cam, at, time, full ? 1F - 0.5F * ramp(time, b.shadow, b.shadow + 40) : 1F, time >= b.shadow && full ? HELVAR : VERDIGRIS);
     }
 
     @Override

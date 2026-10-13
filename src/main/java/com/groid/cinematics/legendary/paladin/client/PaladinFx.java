@@ -197,6 +197,45 @@ final class PaladinFx {
         }
     }
 
+    /** The hall round the arena: a ring of cold light-shafts and a faint floor ring, so the crypt is never an empty box. */
+    static void hall(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, float time, float alpha, int rgb) {
+        if (alpha <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        for (int i = 0; i < 10; i++) {
+            double a = Math.toRadians(i * 36 + 8);
+            double r = i % 2 == 0 ? 10.5 : 13.5;
+            Vec3 b = at.add(Math.cos(a) * r, 0, Math.sin(a) * r);
+            float flick = 0.75F + 0.25F * Mth.sin(time * 0.11F + i * 1.7F);
+            Draw.tube(glow, ps, cam, b, 11, 0.7, 0.25, 10, col(rgb, 0.07F * alpha * flick), col(rgb, 0.16F * alpha * flick), 1, 1, 0, 0);
+            Draw.ring(glow, ps, cam, b.add(0, 0.04, 0), 0.2, 1.6, 24, col(rgb, 0.16F * alpha * flick), 0);
+        }
+        Draw.ring(glow, ps, cam, at.add(0, 0.04, 0), 8.8, 9.0, 64, col(rgb, 0.3F * alpha), 0);
+    }
+
+    /** Ash and soul-motes drifting through the crypt, a few a tick. */
+    static void ambient(Vec3 at, RandomSource rnd, int rgb) {
+        for (int i = 0; i < 2; i++) {
+            Vec3 p = at.add((rnd.nextDouble() - 0.5) * 24, 0.2 + rnd.nextDouble() * 7, (rnd.nextDouble() - 0.5) * 24);
+            com.groid.cinematics.client.fx.Ember.drift(p, new Vec3((rnd.nextDouble() - 0.5) * 0.02, 0.025 + rnd.nextDouble() * 0.03, (rnd.nextDouble() - 0.5) * 0.02),
+                    "minecraft:soul_fire_flame", 60, 0.2F, rgb, 0.5F);
+        }
+    }
+
+    /** A bolt of light struck from the vault to the floor at {@code to}. */
+    static void bolt(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 to, float k, int rgb, long seed) {
+        if (k <= 0F || k >= 1F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        RandomSource r = RandomSource.create(seed);
+        Vec3 prev = to.add(0, 14, 0);
+        for (int i = 1; i <= 7; i++) {
+            Vec3 p = to.add((r.nextDouble() - 0.5) * 1.6 * (7 - i) / 7.0, 14 - 2.0 * i, (r.nextDouble() - 0.5) * 1.6 * (7 - i) / 7.0);
+            if (i == 7) p = to;
+            Draw.strip(glow, ps, cam, prev, p, 0.22F * (1F - k), col(rgb, 0.8F * (1F - k)), col(WHITE, 0.9F * (1F - k)));
+            prev = p;
+        }
+        Draw.ring(glow, ps, cam, to.add(0, 0.06, 0), 0.2, 2.2 * k + 0.4, 24, col(rgb, 0.6F * (1F - k)), 0);
+    }
+
     /** Sound event ids of the mod's own (its combat sounds; never its music). */
     static final String SWING = "legendary_monsters:posessed_paladin_swing",
             ATTACK = "legendary_monsters:posessed_paladin_attack",

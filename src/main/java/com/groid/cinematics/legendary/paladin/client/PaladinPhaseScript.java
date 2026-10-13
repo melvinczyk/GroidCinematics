@@ -105,6 +105,17 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
         if (Minecraft.getInstance().level == null) return;
         track(c);
         RandomSource rnd = c.random(t);
+        ambient(at, rnd, t >= b.morph ? 0xFF4A3A : HELVAR);
+        if (t == 2) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story6"), 70);
+        if (t == b.morph + 20) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story7"), 80);
+        if (t == b.morph + 110) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story8"), 70);
+        if (t > b.morph && t < b.morph + 170 && t % 11 == 0) {
+            // everything unleashed: the vault splitting with light
+            flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.5F + rnd.nextFloat() * 0.5F);
+            CineFx.flash(rnd.nextBoolean() ? 0xFF4A3A : 0xFFF3C4, 0.14F, 0.08F);
+            CineFx.shake(at, 14, 0.7F, 6);
+            for (int i = 0; i < 6; i++) dust(at, rnd);
+        }
         if (t == b.stamp) flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.6F);
         if (t == b.mine || t == b.strike) flat("minecraft:block.respawn_anchor.charge", 0.7F, 0.9F);
         if (t >= b.morph && t < b.morph + 150 && (t - b.morph) % 14 == 2) at("minecraft:item.armor.equip_netherite", at, 0.9F, 0.5F + rnd.nextFloat() * 0.3F);
@@ -176,6 +187,16 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
         shockwave(ps, buffers, cam, at, time, b.stamp, 36, 11, HELVAR);
         shockwave(ps, buffers, cam, at, time, b.morph, 56, 20, 0xFF4A3A);
         shockwave(ps, buffers, cam, at, time, b.morph + 12, 56, 24, GOLD);
+        hall(ps, buffers, cam, at, time, 1F, time >= b.morph ? 0xFF4A3A : HELVAR);
+        if (time > b.morph && time < b.morph + 180) {
+            for (int i = 0; i < 6; i++) {
+                float start = b.morph + 6 + i * 22 + (i % 2) * 7;
+                float k = (time - start) / 26F;
+                double a = i * 1.9 + 0.4;
+                bolt(ps, buffers, cam, at.add(Math.cos(a) * (3 + (i % 3) * 2.2), 0, Math.sin(a) * (3 + (i % 3) * 2.2)), k, i % 2 == 0 ? 0xFF4A3A : GOLD, 77L * i);
+            }
+            for (int i = 0; i < 3; i++) shockwave(ps, buffers, cam, at, time, b.morph + 30 + i * 28, 50, 16 + i * 4, i == 1 ? GOLD : 0xFF4A3A);
+        }
         pillar(ps, buffers, cam, at, 16F, 1.3, smooth(ramp(time, b.morph, b.morph + 20)), 1F - ramp(time, b.morph + 40, b.morph + 110), 0xFF4A3A);
         // the seal, burning hotter than in the wake: the curse tightening its grip
         if (time >= b.stamp && time < b.morph + 40) {

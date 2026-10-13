@@ -42,7 +42,25 @@ public final class PaladinDirector {
     /** Dev: no scenes (to look at his own animations, or to film a scene by command alone). */
     public static boolean quiet;
 
+    private static final java.util.Map<net.minecraft.world.entity.Mob, Boolean> PAUSED = new java.util.WeakHashMap<>();
+
     private PaladinDirector() {}
+
+    /** Every other creature near the scene is stopped (no AI) until {@link #thaw}. */
+    private static void pauseOthers(PossessedPaladinEntity e) {
+        for (net.minecraft.world.entity.Mob m : e.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, e.getBoundingBox().inflate(60), x -> x != e)) {
+            if (!PAUSED.containsKey(m)) PAUSED.put(m, m.isNoAi());
+            m.setNoAi(true);
+            m.setTarget(null);
+        }
+    }
+
+    private static void thaw() {
+        PAUSED.forEach((m, was) -> {
+            if (!m.isRemoved()) m.setNoAi(was);
+        });
+        PAUSED.clear();
+    }
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
@@ -82,6 +100,7 @@ public final class PaladinDirector {
                 return;
             }
             if (t < b.release) {
+                pauseOthers(e);
                 e.setPos(base);
                 e.setDeltaMovement(Vec3.ZERO);
                 hold(e, yaw);
@@ -94,7 +113,10 @@ public final class PaladinDirector {
                 e.getPersistentData().putBoolean(DONE_WAKE, true);
                 release(e);
             }
-        }, () -> release(e));
+        }, () -> {
+            thaw();
+            release(e);
+        });
         scene.setSubject(e);
         GroidCinematics.LOG.info("[cine] paladin cursed oath at {}", e.blockPosition());
         return true;
@@ -115,6 +137,7 @@ public final class PaladinDirector {
                 return;
             }
             if (t < b.release) {
+                pauseOthers(e);
                 e.setPos(base);
                 e.setDeltaMovement(Vec3.ZERO);
                 hold(e, yaw);
@@ -122,7 +145,10 @@ public final class PaladinDirector {
                 e.getPersistentData().putBoolean(DONE_WAKE, true);
                 release(e);
             }
-        }, () -> release(e));
+        }, () -> {
+            thaw();
+            release(e);
+        });
         scene.setSubject(e);
         GroidCinematics.LOG.info("[cine] paladin stinger at {}", e.blockPosition());
         return true;
@@ -145,13 +171,17 @@ public final class PaladinDirector {
             }
             if (t < b.release) {
                 // mid-fight: held where he stood, his phase already the mod's own (half health)
+                pauseOthers(e);
                 e.setPos(base);
                 e.setDeltaMovement(Vec3.ZERO);
                 hold(e, yaw);
             } else if (e.getPersistentData().contains(HELD)) {
                 release(e);
             }
-        }, () -> release(e));
+        }, () -> {
+            thaw();
+            release(e);
+        });
         scene.setSubject(e);
         GroidCinematics.LOG.info("[cine] paladin orion at {}", e.blockPosition());
         return true;
@@ -164,10 +194,11 @@ public final class PaladinDirector {
         Vec3 at = e.position();
         float yaw = yawTo(at, level.getNearestPlayer(e, 64), e.getYRot());
         ActiveScene scene = SceneManager.start(level, PaladinBeats.DEATH, at, yaw, b.end, (s, t) -> {
+            pauseOthers(e);
             if (e.isRemoved()) return;
             // his death clock is held (the mod removes him at 100) until our scene has let him go in the dark
             if (t < b.release) e.deathTime = Math.min(e.deathTime, PaladinBeats.Death.HOLD);
-        }, null);
+        }, PaladinDirector::thaw);
         scene.setSubject(e);
         GroidCinematics.LOG.info("[cine] paladin released at {}", e.blockPosition());
     }

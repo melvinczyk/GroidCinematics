@@ -125,6 +125,22 @@ public final class PaladinDeathScript implements CineScript, PaladinStage.Acting
         if (Minecraft.getInstance().level == null) return;
         track(c);
         RandomSource rnd = c.random(t);
+        ambient(at, rnd, t >= b.rise ? GOLD : SOUL);
+        if (t == 24) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story9"), 90);
+        if (t == b.strike + 8) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story10"), 90);
+        if (t >= b.rise && t < b.title + 80) {
+            // a thousand souls let go of the kingdom's dark: spiralling up round the column
+            for (int i = 0; i < 5; i++) {
+                double a = (t * 0.2 + i * 1.26);
+                double rr = 1.5 + rnd.nextDouble() * 7;
+                com.groid.cinematics.client.fx.Ember.drift(at.add(Math.cos(a) * rr, 0.1, Math.sin(a) * rr), new Vec3(-Math.sin(a) * 0.03, 0.12 + rnd.nextDouble() * 0.1, Math.cos(a) * 0.03),
+                        "minecraft:end_rod", 60, 0.3F, GOLD, 0.9F);
+            }
+        }
+        if (t == b.rise + 30 || t == b.rise + 55) {
+            CineFx.flash(0xFFF3C4, 0.25F, 0.06F);
+            CineFx.shake(at, 20, 0.6F, 10);
+        }
         if (t < b.free && t % 44 == 10) at("minecraft:entity.warden.heartbeat", at, 0.7F, 0.5F - 0.2F * t / b.free);
         if (t == b.free) flat("minecraft:block.beacon.deactivate", 0.8F, 0.6F);
         if (t == b.thanks) {
@@ -188,6 +204,8 @@ public final class PaladinDeathScript implements CineScript, PaladinStage.Acting
         if (at == null) return;
         float time = c.time(partial);
         // the freed soul's great pulses: gold floor-seal where the blue one was, shockwaves as he goes and as the lamps return
+        hall(ps, buffers, cam, at, time, 1F, time >= b.rise ? GOLD : VERDIGRIS);
+        if (time >= b.rise) pillar(ps, buffers, cam, at, 22F, 1.8, smooth(ramp(time, b.rise, b.rise + 40)), 1F - ramp(time, b.title + 60, b.title + 130), SOUL);
         floorSeal(ps, buffers, cam, at, -time, smooth(ramp(time, b.thanks, b.thanks + 70)) * (1F - ramp(time, b.title + 20, b.title + 60)), 1.2F, GOLD);
         shockwave(ps, buffers, cam, at, time, b.thanks, 60, 14, SOUL);
         shockwave(ps, buffers, cam, at, time, b.rise, 60, 24, GOLD);
