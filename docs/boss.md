@@ -171,6 +171,36 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 Always in the real arena (`hadean_breathe:enforcer_arena` placed in the Nether, a Hadean Echo summoned over the real altar). Delete
 `run/saves/hadean_flat` between runs (the template's own mobs pile up and lag the server) and kill everything but the player after placing it.
 
+## The Possessed Paladin / Orion (Legendary Monsters 2.2.3)
+
+Branch `claude/paladin-cinema`, package `com.groid.cinematics.legendary.paladin`, config `legendary_monsters.paladin`.
+Details: `docs/PALADIN_CINEMA.md`. Lore: the bible's ✎ fills of 2026-10-12 (Orion, warden of the Collapsed Kingdom).
+
+| Scene | Key | When | Length |
+|---|---|---|---|
+| The Cursed Oath | `paladin_wake` | a sleeper (`is_Sleep`) joined or approached within 26 blocks | ~33 s |
+| The stinger | `paladin_wake_short` | a Paladin joining the world awake (egg, scroll, command) | ~8 s |
+| Orion | `paladin_phase2` | the mod's own phase mark (half health), once | ~22 s |
+| Released | `paladin_death` | his death | ~32 s |
+
+- **Hold:** NoAI + unhurt + position and rotation pinned, turned to the nearest player; flags in his persistent data (a hold left by a
+  stopped server is released when he loads). Death: the mod's own death clock pinned at 99 (the mod removes him at 100) and let go in
+  the dark after the fade, so his removal is never seen.
+- **Body:** the Hadean pattern — his model is cleared and our performance laid on it through `PaladinStage.pose` (`PaladinPoseModel`,
+  a `Performance.Sink`); his own clips (`PPAnims.sleep/Awake/death`, `PossessedPaladinAnimations3.secondPhase`) play *through* it with
+  procedural touches on top. `PaladinStage.echo` poses a client-only `paladin_of_justice` ghost with the same sink (his soul, in the
+  mod's own justice skin: the renderer draws it for that custom name).
+- **Look:** a crypt lit only by the scenes — four soul-lamps drawn as film elements, guttering out one by one in strokes of ink; the
+  ledger's seal (two counter-turning rings) burning on his breastplate; the curse's blue flood; at the end the soul column and the
+  lamps alive again gold. The death HUD is the ledger in the air: his knights' entries struck out, and under them — NO ENTRY.
+- **Voice:** Brother Corhyn (Elden Ring; the pack owner's pick) cloned in three treatments (curse / Orion / freed). `tools/gen_voice.py
+  paladin` on Windows (the tools venv; the reference is cut from a Corhyn recording on disk), `tools/voice_clarity.py paladin` checks
+  that no line ends weak or cut off. The scenes run on `PaladinBeats` fallback ticks until the takes exist.
+
+Testing: `./gradlew runClient -Pautoshot=paladin` (also `paladinwake`, `paladinshort`, `paladinphase`, `paladindeath`): the crypt built
+by fill commands in the `paladin_crypt` superflat (delete `run/saves/paladin_crypt` to reset), the sleeper a command summon with
+`{is_Sleep:1b}`, the phase and the death by `/groidcine paladin …`. Dev commands: `/groidcine paladin wake|short|phase|death|quiet on|off`.
+
 ## The Luxtructosaurus (Alex's Caves `alexscaves`)
 
 Package `com.groid.cinematics.alexscaves.lux`, config `alexscaves.luxtructosaurus`. A Titan (lore: the Primordial Caves; made of primordial magma),

@@ -289,6 +289,26 @@ LINES = {
         't_d3': 'Hold it well, little thief. It will not let go of you either.',
         't_d4': 'Beneath the maze... the roots remember.',
     },
+    # The Possessed Paladin (Legendary Monsters, legendary_monsters:posessed_paladin -- the mod's own spelling): Orion, a good
+    # knight whose soul is trapped inside his own armour by a curse, cloned from Brother Corhyn (Elden Ring): an old, tired, deeply
+    # good holy warrior. Three voices in one: c_ the CURSE speaking through him (the ledger's clerk-voice), o_ Orion reclaiming his
+    # speech, f_ the freed ghost at death (the clone, untouched). The lines the mod prints in chat ('One was slain..') stay verbatim.
+    'paladin': {
+        'c_slain': "'One was slain..'",
+        'c_soul': "'A Soul Trapped..'",
+        'o_plea': 'My soul was written, warrior... free it from the clerk.',
+        'c_shadow': "'A Shadow will cover the stars once again'",
+        'c_entered': 'Entered.',
+        'o_mine': 'I am not yours.',
+        'o_strike': 'Then strike me from it.',
+        'o_now': "'Now i fight as..'",
+        'o_orion': "'..Orion, The Fractured Omen'",
+        'f_i': "'I..'",
+        'f_free': "'..Am Free..'",
+        'f_thanks': 'Thank you, warrior.',
+        'f_knights': 'My knights are still in his book. Every one.',
+        'f_name': 'He is writing the living now. Before he reaches your name.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
@@ -313,6 +333,11 @@ VOICES = {
     'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
     # his word to Helvar as he dies (h_*): the same cloned voice, made spectral: a ghost of it, doubled at ghostly intervals, in a long cold void
     'azazel:h_': dict(spectral=True, lufs=-11.0, ceiling=0.9, tail=0.05),
+    # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
+    # c_ the CURSE speaking through him, strongly deepened and distorted; f_ the freed ghost at death, the clone untouched
+    'paladin': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    'paladin:c_': dict(pitch=-4.0, sub=0.32, drive=2.4, room=(2.8, 0.26)),
+    'paladin:f_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.05),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
     'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.25, drive=1.7, room=(3.4, 0.28), air=0.0, doubles=((-5, 0.3, 0.012), (-9, 0.22, 0.026), (3, 0.12, 0.008))),
@@ -334,6 +359,8 @@ ENF = ('You are the Hadean Enforcer, the sworn sword of the Fire King and the la
        'weathered voice, courteous even to enemies, loyal, tired and quietly proud, never shouting, every word plain and deliberate. ')
 AZAZEL = ('You are Azazel, an ancient god-like being who taught mortals to chain gods and rules a cult: a smooth, silky, '
           'aristocratic voice, unhurried and utterly superior, amused contempt, every word savoured. ')
+PALADIN = ("You are Orion, the Possessed Paladin, a good knight whose soul is trapped inside his own armour by a curse: an old, "
+           "tired warrior's voice, deep in the chest, worn and breathy, with great weight and dignity beneath the strain. ")
 DIRECTION = {
     'az_cmd': AZAZEL + 'A single word of command to a kneeling crowd: quiet, absolute, final, not raised at all.',
     'az_mock': AZAZEL + 'Mildly amused, mocking, a little curious: a slow, sly observation.',
@@ -349,6 +376,11 @@ DIRECTION = {
     'az_regal': AZAZEL + 'A king granting an audience: slow, grand, silky, every word weighed, patronising and absolutely sure.',
     'az_scream': AZAZEL + 'A furious, desperate cry, cut off.',
     'az_last': AZAZEL + 'Fading away, a last whisper, still smug, a promise.',
+    'p_read': PALADIN + 'Reading an entry aloud from a ledger: cold, flat, clerical, unhurried, almost bored, to yourself.',
+    'p_plea': PALADIN + 'Tortured, forcing the words out against the curse: a broken plea, quiet, shaking, breath between the words, not shouted.',
+    'p_take': PALADIN + 'Reclaiming your own name: low and defiant, each word deliberate and hard-won, rising in strength.',
+    'p_free': PALADIN + 'Freed at last: gentle, warm, quiet and at peace, the weight gone, almost a whisper of gratitude.',
+    'p_firm': PALADIN + 'A grave warning given once: low and certain, measured, no heat.',
     'e_wake': ENF + 'Waking after ten thousand years, speaking to himself: hoarse, quiet, slow, a little stunned, a long breath between the words.',
     'e_king': ENF + 'Turning toward a voice he hopes is his king: soft, hopeful, almost eager, the loyalty of a lifetime in it.',
     'e_cold': ENF + 'Looking at a stranger who is not who he hoped: quiet, flat, the hope gone out of the voice, without hostility.',
@@ -440,6 +472,15 @@ MOOD = {
         'felt': 'weak', 'master': 'weak',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
+    },
+    # the Possessed Paladin: the curse reading its ledger (p_read), the man forcing a plea out (p_plea), the man taking his
+    # name back (p_take), the ghost freed (p_free), the ghost's one warning (p_firm)
+    'paladin': {
+        'c_slain': 'p_read', 'c_soul': 'p_read', 'c_shadow': 'p_read', 'c_entered': 'p_read',
+        'o_plea': 'p_plea', 'o_now': 'p_plea',
+        'o_mine': 'p_take', 'o_strike': 'p_take', 'o_orion': 'p_take',
+        'f_i': 'p_free', 'f_free': 'p_free', 'f_thanks': 'p_free',
+        'f_knights': 'p_firm', 'f_name': 'p_firm',
     },
 }
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
@@ -736,6 +777,32 @@ def clipped(y):
     return np.sqrt(np.mean(y[-int(0.05 * CLONE_SR):] ** 2)) / peak > 0.03
 
 
+def lev(a, b):
+    """Character edit distance between two words (wer, on one word)."""
+    row = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, cb in enumerate(b, 1):
+            cur = min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
+            prev, row[j] = row[j], cur
+    return row[-1]
+
+
+def same_word(want, got):
+    """Whisper's spelling of a word close enough to the word meant: within a third of its letters (one letter out in a
+    short word), the same tolerance the pick allows the rest of the transcript."""
+    return want == got or lev(want, got) <= max(1, len(want) // 3)
+
+
+def complete_take(boss, line, t):
+    """The take reaches the end of the line: its transcript finishes on the line's last word. A take whose ending was
+    cut off never gets there, however well it said the rest. (A word carried in the mod's own quotes, 'Now i fight
+    as..', is compared without them.)"""
+    want = [w.strip("'") for w in norm_words(LINES[boss][line]) if w.strip("'")]
+    got = [w.strip("'") for w in norm_words(t.get('heard') or '') if w.strip("'")]
+    return bool(want and got) and same_word(want[-1], got[-1])
+
+
 def signature(boss, line):
     """What a line's takes were made from: if any of it changes, the line is taken again."""
     text = SPOKEN.get(boss, {}).get(line, LINES[boss][line])
@@ -748,8 +815,9 @@ def speakable_clone(text):
 
 
 def pick_take(boss, line, info):
-    """Not cut off, then said right (Whisper, to a fifth of the words), then his voice (speaker similarity), then the
-    clearest, then a pace a man of his weight would speak at."""
+    """Said right to the end (the transcript has to finish on the line's last word: a take whose ending was cut off is
+    never picked), then not cut off mid-sound, then said right (Whisper, to a fifth of the words), then his voice
+    (speaker similarity), then the clearest, then a pace a man of his weight would speak at."""
     import voice_clone
     if (boss, line) in PICKED:
         return PICKED[(boss, line)]
@@ -763,6 +831,8 @@ def pick_take(boss, line, info):
         y, _ = soundfile.read(path, dtype='float32')
         if len(y) < CLONE_SR * 0.3 or np.abs(y).max() < 1e-3:
             continue
+        if not complete_take(boss, line, t):
+            continue            # it never reaches the last word: a truncated line, however well the rest went
         err = 0.0 if (line in CHORUS and boss != 'hadean') or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
         pace = t['seconds'] / words
         # the clone sometimes begins by repeating its reference recording (Ignis: "I see you...")
@@ -939,11 +1009,19 @@ def envelope_sr(y, speech_len, sr):
 
 
 def speech_ticks_sr(y, sr, thr=0.06):
+    """Ticks from the start to a little past the last of the voice. The fall of a last word is quieter than the rest of
+    the line: from the last frame above the caller's threshold the search goes on through every frame still above two
+    hundredths of the line's loudest (below that it really is silence), and the answer is padded a breath (0.4 s) after
+    it -- otherwise the quiet ending is taken for silence, and the trim takes it off."""
     hop = sr // 20
     n = len(y) // hop
     rms = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
     loud_ = np.where(rms > rms.max() * thr)[0]
-    return int(loud_[-1] + 1) if len(loud_) else n
+    if not len(loud_):
+        return n
+    soft = np.where(rms[loud_[-1]:] > rms.max() * min(thr, 0.02))[0]
+    end = loud_[-1] + (int(soft[-1]) if len(soft) else 0)
+    return min(n, end + 1 + 8)
 
 
 def cut_lead_burst(y, sr, most=0.6, gap=0.25):
@@ -998,7 +1076,7 @@ def ring_out(y, sr, seconds=0.32):
     return np.concatenate([out, tail[x:]]).astype(y.dtype)
 
 
-def trim(y, sr, floor_db=-50, lead=0.04, tail=0.2):
+def trim(y, sr, floor_db=-50, lead=0.04, tail=0.4):
     win = int(sr * 0.01)
     rms = np.sqrt(np.convolve(y * y, np.ones(win) / win, mode='same') + 1e-12)
     loud_ = np.where(20 * np.log10(rms / (np.abs(y).max() + 1e-9) + 1e-12) > floor_db)[0]
@@ -1029,7 +1107,10 @@ def clone_modal(boss, lines, meta, meta_path):
     for l in lines:
         sig = signature(boss, l)
         seed0 = max([t['k'] for t in meta[l]['takes']], default=-1) + 1
-        batch.append({'id': l, 'text': sig['text'], 'ref': 'ref', 'instruct': sig['instruct'], 'seed0': seed0, 'gen': {'temperature': 0.9}})
+        # each line asks for the tokens its own text needs (a shared cap stopped the short lines early, and lines whose
+        # text carries long pauses, "...", ended mid-word)
+        batch.append({'id': l, 'text': sig['text'], 'ref': 'ref', 'instruct': sig['instruct'], 'seed0': seed0,
+                      'gen': {'temperature': 0.9, 'max_new_tokens': voice_clone.line_tokens(sig['text'])}})
     os.makedirs(os.path.join(voice_clone.CACHE, boss, 'takes'), exist_ok=True)
     one = VOICES[boss].get('one_container', False)
     print('cloning %d lines x %d takes on Modal (%s), %d containers' % (len(batch), takes, voice_modal.GPU, 1 if one else len(batch)), flush=True)
@@ -1100,13 +1181,23 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
             todo.append(line)
         elif line in more or len(have['takes']) < VOICES[boss].get('takes', TAKES):
             extra.append(line)
-    if (todo or extra) and not build_only and os.environ.get('GROIDCINE_LOCAL') is None:
-        clone_modal(boss, todo + extra, meta, meta_path)
-    elif (todo or extra) and not build_only:
-        batch = [dict(id=l, text=signature(boss, l)['text'], instruct=signature(boss, l)['instruct'],
-                      seed0=max([t['k'] for t in meta[l]['takes']], default=-1) + 1) for l in todo + extra]
-        print('cloning %d lines x %d takes (%s)' % (len(batch), TAKES, voice_clone.TTS_MODEL))
-        voice_clone.clone(boss, batch, TAKES, meta, save=lambda: json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1))
+    def take_more(which):
+        if os.environ.get('GROIDCINE_LOCAL') is None:
+            clone_modal(boss, which, meta, meta_path)
+        else:
+            batch = [dict(id=l, text=signature(boss, l)['text'], instruct=signature(boss, l)['instruct'],
+                          seed0=max([t['k'] for t in meta[l]['takes']], default=-1) + 1) for l in which]
+            print('cloning %d lines x %d takes (%s)' % (len(batch), TAKES, voice_clone.TTS_MODEL))
+            voice_clone.clone(boss, batch, TAKES, meta, save=lambda: json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1))
+
+    if (todo or extra) and not build_only:
+        take_more(todo + extra)
+    if not build_only:
+        # a line none of whose takes reaches its last word is taken again at once (fresh seeds), rather than built cut off
+        retry = [l for l in lines if meta.get(l, {}).get('takes') and not any(complete_take(boss, l, t) for t in meta[l]['takes'])]
+        if retry:
+            print('%s: no take reaches the end of %s: taking them again' % (boss, ', '.join(retry)))
+            take_more(retry)
     for line in lines:
         # a line family can have its own treatment: VOICES['<boss>:<prefix>'] over the boss's
         v = dict(VOICES[boss])
@@ -1127,8 +1218,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         y = cut_lead_burst(y, CLONE_SR)
-        if boss == 'helvar' and (line == 'hold' or line.startswith(('v_', 'w_'))):
-            y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09)
+        y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09): every
+                                                # line now, it was once only some of Helvar's, and any line could end hard
         y = trim(y, CLONE_SR)
         if boss == 'azazel' and line.startswith('t_'):
             # his body's voice: broken up (the Chariot's, his mind, stays raw)

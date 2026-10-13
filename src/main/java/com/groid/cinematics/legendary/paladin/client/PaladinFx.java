@@ -1,0 +1,171 @@
+package com.groid.cinematics.legendary.paladin.client;
+
+import com.groid.cinematics.client.CineSound;
+import com.groid.cinematics.client.fx.CineRenderTypes;
+import com.groid.cinematics.client.fx.Draw;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The Possessed Paladin's effects, drawn by hand in three lights: his own (the gold and verdigris of the Collapsed Kingdom, the crypt
+ * soul-lamps that burn over his sleep), the clerk's (the ink-black stroke and cold blue of Helvar's ledger, the seal that stamps a name
+ * and takes it), and the soul's (the pale gold of a man freed of his armour at last). Client side only.
+ */
+final class PaladinFx {
+    /** The Collapsed Kingdom's gold. */
+    static final int GOLD = 0xC9A227;
+    /** Its verdigris: old bronze, the kingdom's green. */
+    static final int VERDIGRIS = 0x4E9E8F;
+    /** Helvar's blue: the clerk's light, cold and even. */
+    static final int HELVAR = 0x6FB7E0;
+    /** The deep of it: the ledger's page at night. */
+    static final int DEEP = 0x1B3A5C;
+    /** A soul let go: pale gold-white. */
+    static final int SOUL = 0xFFF3C4;
+    /** The ink the ledger writes with: near-black with a blue edge. */
+    static final int INK = 0x0B0E14;
+    static final int WHITE = 0xFFFFFFFF;
+
+    private PaladinFx() {}
+
+    /** His line, at {@code p} (the subtitle bar and the voice bank together: never called from the scripts' CineSound directly). */
+    static void line(String line, Vec3 p, Component who, int color) {
+        CineSound.line(com.groid.cinematics.legendary.paladin.PaladinBeats.BANK, line, p, who, color);
+    }
+
+    /** One of the mod's own combat sounds, in the world at {@code p}. */
+    static void at(String id, Vec3 p, float volume, float pitch) {
+        CineSound.at(id, p, volume, pitch);
+    }
+
+    /** One of the mod's own combat sounds, flat over the scene (no position). */
+    static void flat(String id, float volume, float pitch) {
+        CineSound.flat(id, volume, pitch);
+    }
+
+    /** 0 before {@code a}, 1 from {@code b}, a smooth step between. */
+    static float ramp(float t, float a, float b) {
+        return b <= a ? (t >= b ? 1F : 0F) : Mth.clamp((t - a) / (b - a), 0F, 1F);
+    }
+
+    static float smooth(double k) {
+        float f = Mth.clamp((float) k, 0F, 1F);
+        return f * f * (3F - 2F * f);
+    }
+
+    /** An argb colour at {@code alpha} strength. */
+    static int col(int rgb, float alpha) {
+        int a = Mth.clamp((int) (alpha * 255F), 0, 255);
+        return (a << 24) | (rgb & 0xFFFFFF);
+    }
+
+    /**
+     * A crypt soul-lamp burning at {@code base}: its glow on the floor, the shaft of it up the pillar, and its flame. {@code lit} how
+     * much of it is left (1 burning, 0 dead), {@code flick} its own guttering.
+     */
+    static void lamp(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, float lit, float flick, float size) {
+        if (lit <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        float a = lit * flick;
+        Draw.ring(glow, ps, cam, base.add(0, 0.02, 0), 0.08, 1.9 * lit, 28, col(VERDIGRIS, 0.20F * a), 0);
+        Draw.tube(glow, ps, cam, base.add(0, 0.28, 0), 1.5, 0.16 * lit, 0.05, 8, col(GOLD, 0.10F * a), col(VERDIGRIS, 0.16F * a), 1, 1, 0, 0);
+        flame(ps, buffers, cam, base.add(0, 0.42, 0), size * lit * (0.85F + 0.15F * flick), GOLD, 0.75F * a, 0);
+        flame(ps, buffers, cam, base.add(0, 0.40, 0), size * 0.55F * lit, SOUL, 0.8F * a, 3);
+    }
+
+    /** A soft flame: two additive billboards, the outer colour and the hot core. */
+    static void flame(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, float size, int rgb, float alpha, int salt) {
+        if (alpha <= 0.01F || size <= 0.001F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        Draw.billboard(glow, ps, cam, at, size, salt, col(rgb, alpha));
+        Draw.billboard(glow, ps, cam, at, size * 0.5F, salt + 1, col(WHITE, alpha * 0.55F));
+    }
+
+    /**
+     * The clerk's ink, drawn in the air from {@code from} to {@code to} as a stroke of a pen: the black line grows, its nib a wet
+     * head, a cold blue edge along it. {@code head} 0..1 how far along it is drawn.
+     */
+    static void stroke(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 from, Vec3 to, float width, float head, float alpha) {
+        if (head <= 0.01F) return;
+        Vec3 end = from.lerp(to, head);
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        Draw.strip(glow, ps, cam, from, end, width, col(INK, alpha), col(DEEP, alpha * 0.7F));
+        Draw.billboard(glow, ps, cam, end, width * 1.7F, 7, col(INK, alpha * 0.9F));
+        Draw.billboard(glow, ps, cam, end, width * 0.7F, 9, col(HELVAR, alpha * 0.5F));
+    }
+
+    /**
+     * The ledger's seal stamped in the air (and on his breastplate): two rings turning against each other, eight spokes, three glyphs
+     * burning in it. {@code open} how far it is written (0 none, 1 whole), {@code burn} how hard it burns (the curse's grip).
+     */
+    static void sigil(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double r, float spin, float open, float burn) {
+        if (open <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        double rr = r * open;
+        Draw.ring(glow, ps, cam, at, rr * 0.92, rr, 48, col(HELVAR, 0.55F * burn), col(DEEP, 0.25F * burn));
+        Draw.ring(glow, ps, cam, at, rr * 0.55, rr * 0.585, 40, col(HELVAR, 0.4F * burn), 0);
+        Draw.ring(glow, ps, cam, at, rr * 0.16, rr * 0.20, 24, col(HELVAR, 0.5F * burn), 0);
+        for (int i = 0; i < 8; i++) {
+            float a = (float) Math.toRadians(spin + i * 45F);
+            Vec3 p0 = at.add(Math.cos(a) * rr * 0.585, 0, Math.sin(a) * rr * 0.585);
+            Vec3 p1 = at.add(Math.cos(a) * rr * 0.92, 0, Math.sin(a) * rr * 0.92);
+            Draw.strip(glow, ps, cam, p0, p1, (float) (r * 0.045), col(HELVAR, 0.5F * burn), col(DEEP, 0.2F * burn));
+        }
+        for (int i = 0; i < 3; i++) {
+            float a = (float) Math.toRadians(-spin * 0.7F + i * 120F);
+            Vec3 g = at.add(Math.cos(a) * rr * 0.76, 0, Math.sin(a) * rr * 0.76);
+            Draw.billboard(glow, ps, cam, g, (float) (r * 0.16), i * 2, col(HELVAR, 0.6F * burn));
+        }
+    }
+
+    /** A line of the ledger written in the air, ready to be struck out: the page's own blue rule. */
+    static void ledgerLine(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double len, float alpha) {
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        Draw.strip(glow, ps, cam, at.add(-len / 2, 0, 0), at.add(len / 2, 0, 0), 0.03, col(HELVAR, 0.5F * alpha), col(DEEP, 0.25F * alpha));
+    }
+
+    /** The strike-out: a stroke of black ink drawn through a written line, left to right. */
+    static void strikeOut(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double len, float head, float alpha) {
+        if (head <= 0.01F) return;
+        stroke(ps, buffers, cam, at.add(-len / 2, 0, 0), at.add(len / 2, 0, 0), 0.055F, (float) head, alpha);
+    }
+
+    /** A soul's light going up from {@code base}: the shaft widening as it rises. */
+    static void soulColumn(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, float height, float k, float alpha) {
+        if (k <= 0.01F) return;
+        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
+        float h = height * k;
+        Draw.tube(glow, ps, cam, base, h, 0.55 * k, 0.02, 14, col(SOUL, 0.10F * alpha), col(SOUL, 0.22F * alpha), 1, 1, 0, 0);
+        Draw.ring(glow, ps, cam, base.add(0, 0.03, 0), 0.2, 2.4 * k, 36, col(GOLD, 0.22F * alpha), 0);
+    }
+
+    /** Soul-fire rising off {@code p} toward {@code to}, a few embers a tick (a converging drift: the soul being pulled up). */
+    static void soulEmbers(Vec3 p, Vec3 to, RandomSource rnd, int rgb, float alpha) {
+        Vec3 q = p.add((rnd.nextDouble() - 0.5) * 3.2, rnd.nextDouble() * 0.4, (rnd.nextDouble() - 0.5) * 3.2);
+        com.groid.cinematics.client.fx.Ember.converge(q, to, "minecraft:soul_fire_flame", 34, 0.28F, rgb, alpha);
+    }
+
+    /** Soul-dust kicked up off the floor at {@code p}: a few embers thrown out and up (a blow landing, a body rising). */
+    static void dust(Vec3 p, RandomSource rnd) {
+        Vec3 v = new Vec3((rnd.nextDouble() - 0.5) * 0.34, 0.10 + rnd.nextDouble() * 0.24, (rnd.nextDouble() - 0.5) * 0.34);
+        com.groid.cinematics.client.fx.Ember.drift(p.add((rnd.nextDouble() - 0.5) * 1.3, 0.12, (rnd.nextDouble() - 0.5) * 1.3), v,
+                "minecraft:soul_fire_flame", 26, 0.3F, SOUL, 0.7F);
+    }
+
+    /** The fog of the crypt, blue-cold with the clerk in it, at {@code k} (0 the crypt's own, 1 the curse's). */
+    static com.groid.cinematics.client.CineScript.Fog fog(float k, float far) {
+        return new com.groid.cinematics.client.CineScript.Fog(1F, far, Mth.lerp(k, 0.02F, 0.03F), Mth.lerp(k, 0.03F, 0.06F), Mth.lerp(k, 0.035F, 0.11F));
+    }
+
+    /** Sound event ids of the mod's own (its combat sounds; never its music). */
+    static final String SWING = "legendary_monsters:posessed_paladin_swing",
+            ATTACK = "legendary_monsters:posessed_paladin_attack",
+            ATTACK2 = "legendary_monsters:posessed_paladin_attack2",
+            ATTACK3 = "legendary_monsters:posessed_paladin_attack3",
+            ROLL = "legendary_monsters:posessed_paladin_roll";
+}
