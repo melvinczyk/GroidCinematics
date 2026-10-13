@@ -35,12 +35,12 @@ public class VoiceEars implements VoicechatPlugin {
 
     private static volatile VoicechatServerApi api;
     private static volatile boolean ready, tried, whisper;
-    private static final int MAX_SAMPLES = 16000 * 15, PAUSE_MS = 700;                // an utterance is cut at 15 s; a pause this long ends it (Whisper)
+    private static final int MAX_SAMPLES = 16000 * 15, PAUSE_MS = 500;                // an utterance is cut at 15 s; a pause this long ends it (Whisper)
     /**
      * Whisper, after voice chat says they stopped (it does so whenever voice activation drops, half a second into any pause): how long to wait for more before it is done. A
      * longer wait after only a word or two, since "wisp... bring me diamonds" is one thing to say, and "wisp" alone is too short for Whisper to hear at all.
      */
-    private static final int STOP_GRACE_MS = 300, SHORT_GRACE_MS = 900, SHORT_SAMPLES = 16000 * 3 / 2;
+    private static final int STOP_GRACE_MS = 150, SHORT_GRACE_MS = 600, SHORT_SAMPLES = 16000 * 3 / 2;
     /** Silence put back between two bursts of one utterance (at most), so the words either side do not run together. */
     private static final int GAP_SAMPLES = 16000 / 4;
     /** What {@code /wisp voice status} reports: whether audio is reaching the server and what became of it. */
@@ -102,7 +102,7 @@ public class VoiceEars implements VoicechatPlugin {
     @Override
     public void registerEvents(EventRegistration reg) {
         reg.registerEvent(VoicechatServerStartedEvent.class, e -> {
-            SWEEP.scheduleWithFixedDelay(() -> WORKER.execute(VoiceEars::sweep), 300, 200, TimeUnit.MILLISECONDS);
+            SWEEP.scheduleWithFixedDelay(() -> WORKER.execute(VoiceEars::sweep), 300, 50, TimeUnit.MILLISECONDS);
             api = e.getVoicechat();
             start();
         });

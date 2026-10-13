@@ -521,12 +521,13 @@ public final class WispTalk {
     }
 
     public static Parse parse(String text) {
+        text = WispBattleTalk.canon(text);                             // "battel mood", "bottle mode": battle mode spelt right first
         return beyond(text, cues(text));
     }
 
     /** The reading the cues alone give (no question, feeling or fact read out of it). */
     static Parse cuesOnly(String text) {
-        return cues(text);
+        return cues(WispBattleTalk.canon(text));
     }
 
     private static Parse cues(String text) {
@@ -541,6 +542,7 @@ public final class WispTalk {
         List<int[]> spans = new ArrayList<>();
         for (List<Cue> list : List.of(CUES, LEARNED))
             for (Cue c : list) {
+                if (c.words.length == 1 && c.words[0].equals("sort") && (m.size() > 3 || m.contains("of") || m.contains("what") || m.contains("which") || m.contains("kind"))) continue;   // the bare "sort" is a command only in a short sentence ("what sort of ore")
                 int i = find(m, c.words);
                 if (i >= 0) {
                     found.add(c);

@@ -4353,3 +4353,19 @@ THANKS||my homie frfr
 THANKS||wisp my homie frfr pls
 THANKS||my homie ong
 THANKS||ok my home ong lol
+
+# battle mode, with the slips players and speech-to-text make
+BATTLE||wisp battel mode
+BATTLE||wisp bottle mode on
+BATTLE||turn on batle mode please
+BATTLE||wisp i need you to guard me
+BATTLE||go into combat mode
+BATTLE||wisp lets fight these things
+BATTLE||get ready they are coming
+BATTLE||wisp time to fight
+BATTLE||can you protect me from these guys
+BATTLE||wisp turn off battel mode
+BATTLE||wisp battle mode of
+BATTLE||ok you can relax now battle mode off
+BATTLE||wisp stop auto battle mode
+BATTLE||is battle mode active

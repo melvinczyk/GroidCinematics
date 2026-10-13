@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 final class WispJunkAsk {
     private WispJunkAsk() {}
 
-    enum Act {ADD, REMOVE, DISCARD, LIST, CLEAR, MENU}
+    enum Act {ADD, REMOVE, DISCARD, LIST, CLEAR, MENU, PURGE}
 
     /** {@code things}: the items named, as said ("rotten flesh", "seeds"). */
     record Q(Act act, List<String> things) {}
@@ -63,7 +63,11 @@ final class WispJunkAsk {
             + "|^(?:what|which) (?:items|things|stuff) (?:can|could|may) (?:i|be|you) (?:mark|set|declare|make|put|choose|pick)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)(?: list)?$|^(?:what|which) (?:can|could) (?:i|be) (?:mark|set|declare|make|put)?(?: as| on| in)? ?(?:the |my )?(?:junk|trash)$"
             + "|^(?:mark|declare|set|choose|pick|select) (?:some |these |those |more )?(?:items|things|stuff) as (?:junk|trash)$|^(?:menu|gui|screen) (?:for|of|to pick|to choose|to manage) (?:my |the )?(?:junk|trash)(?: items| list)?$|^(?:declare|mark|set|choose|pick) (?:items |things |stuff )?(?:as )?(?:junk|trash) (?:from |in |with |using )?(?:a |the )?(?:menu|list|screen|gui)$|^(?:junk|trash) (?:list )?(?:menu|manager)$"
             + "|^(?:the |my |a )?(?:junk|trash)$");                                        // just "junk": straight to the screen
-    private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget|purge|flush) (?:out )?(?:all )?(?:of )?(?:my |the )?(?:whole |entire |full )?(?:junk|trash)(?: list| pile| items)?(?: please)?$|^(?:remove|take) (?:everything|all|all of it|it all) (?:off|from|out of) (?:my |the )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
+    /** The list itself wiped: it has to say "list" ("clear my junk list", "reset the junk list"), or be "nothing is junk". "Clear my junk" is the other thing: see {@link #PURGE}. */
+    private static final Pattern CLEAR = Pattern.compile("^(?:clear|empty|reset|delete|wipe|forget|purge|flush|erase) (?:out )?(?:all )?(?:of )?(?:my |the )?(?:whole |entire |full )?(?:junk|trash) (?:list|pile)(?: please)?$|^(?:remove|take) (?:everything|all|all of it|it all) (?:off|from|out of) (?:my |the )?(?:junk|trash)(?: list)?$|^(?:nothing is|nothings) junk(?: anymore)?$");
+    /** Throw out the junk they carry: "clear my junk", "dump my junk", "get rid of my junk", "empty my trash", "clean out the junk from my inventory". The list is untouched. */
+    private static final Pattern PURGE = Pattern.compile("^(?:clear|empty|clean|cleanse|clean out|clear out|empty out|dump|drop|toss|throw out|throw away|throw|bin|ditch|chuck|chuck out|get rid of|trash|delete|purge|flush|discard|remove|take out|take) (?:out )?(?:all )?(?:of )?(?:my |the |all my |all the |any )?(?:junk|trash|garbage|rubbish|crap|clutter)(?: items| stuff| things| pile)?(?: (?:from|out of|outta|in|off|on) (?:my )?(?:inventory|pockets|bag|pack|backpack|stuff|me))?(?: please| now)?$"
+            + "|^(?:junk|trash) (?:my |the )?(?:inventory|pockets|bag|pack)$|^(?:clear|clean|empty) (?:out )?(?:my |the )?(?:inventory|pockets|bag|pack) (?:of )?(?:the |my )?(?:junk|trash|garbage|rubbish)$");
     /** Words that are never an item: "stop collecting" alone is a pause, "I don't want to collect anything" too. */
     private static final java.util.Set<String> NOT_THINGS = java.util.Set.of("it", "that", "this", "them", "things", "stuff", "anything", "everything", "drops", "drop", "loot", "items", "item", "my stuff", "my things",
             "my drops", "my loot", "up", "now", "me", "you", "for me", "for a while", "for now", "it up", "them up", "that up", "help", "healing", "healing me", "to", "the", "my inventory", "inventory", "my items",
@@ -79,6 +83,7 @@ final class WispJunkAsk {
         if (t.isEmpty()) return null;
         if (MENU.matcher(t).matches()) return new Q(Act.MENU, List.of());
         if (CLEAR.matcher(t).matches()) return new Q(Act.CLEAR, List.of());
+        if (PURGE.matcher(t).matches()) return new Q(Act.PURGE, List.of());
         if (LIST.matcher(t).matches()) return new Q(Act.LIST, List.of());
         Q q = match(t, REMOVE, Act.REMOVE);
         if (q != null) return q;

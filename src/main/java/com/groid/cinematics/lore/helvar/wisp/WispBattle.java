@@ -21,16 +21,22 @@ import java.util.List;
 final class WispBattle {
     private static final String ON = "GroidWispBattleOn", HOLD = "GroidWispBattleHold", LAST = "GroidWispBattleLast",
             FOUGHT = "GroidWispBattleFought", CALLED = "GroidWispBattleCalled", ATE = "GroidWispBattleAte", BANTER = "GroidWispBattleBanter",
-            FOE = "GroidWispBattleFoe", FOECOUNT = "GroidWispBattleFoeCount",
+            FOE = "GroidWispBattleFoe", MARKAT = "GroidWispBattleMarkAt", FOECOUNT = "GroidWispBattleFoeCount",
             AUTO = "GroidWispBattleAuto", ASKAT = "GroidWispBattleAskAt", AUTOPEND = "GroidWispBattleAutoAsk", AUTOPENDAT = "GroidWispBattleAutoAskAt";
     /** How far off a hostile can be and still count as a threat. */
     private static final double RANGE = 24;
     /** A hostile this close counts even before it has noticed them. */
     private static final double NEAR = 12;
-    /** Quiet after a real fight before it relaxes (ticks). */
-    private static final int RELAX = 20 * 12;
-    /** Quiet after it went ready on its own with nothing to fight (ticks). */
-    private static final int READY_QUIET = 20 * 60;
+    /** Quiet after a real fight before it relaxes (ticks); the fight itself already counts eight quiet seconds, so this is the tail on top of that. */
+    private static final int RELAX = 20 * 4;
+    /** Quiet after it went ready with nothing to fight (ticks): called by hand with no enemy about, it does not sit in its war face for a minute. */
+    private static final int READY_QUIET = 20 * 25;
+    /** Hostiles after them at once that make a fight worth the war face, with no boss in it. */
+    private static final int PACK = 3;
+    /** A hostile this tough, after them, is a miniboss in all but its tags. */
+    private static final float ELITE_HP = 80;
+    /** Hostiles this many blocks off, and not after them, are no longer the fight. */
+    private static final double HUNT_RANGE = 28;
     /** The least gap between two calls (so a flickering threat is not a stutter), and how often it repeats itself when nothing has changed (ticks). */
     private static final int CALL_MIN = 20, CALL_REMIND = 20 * 20;
     /** How often, mid-fight, it says something that is not a threat call (ticks). */
@@ -39,9 +45,9 @@ final class WispBattle {
     private static final long STAND_DOWN = 20L * 60 * 5;
     /** A swarm: this many hostiles inside a 10x10 footprint (and a little above and below) around them. */
     private static final double SWARM_HALF = 5, SWARM_VERT = 5;
-    private static final int SWARM_MIN = 8;
+    private static final int SWARM_MIN = 5;
     /** A boss or miniboss this close, with them already trading blows, is reason enough on its own. */
-    private static final double BOSS_NEAR = 24;
+    private static final double BOSS_NEAR = 28;
     /** How often it may ask whether auto battle mode should come back, how long a "yes" or "no" to that counts, and how soon it may first ask after being switched off (ticks). */
     private static final long ASK_GAP = 20L * 180, ASK_WINDOW = 20L * 120, ASK_FIRST = 20L * 30;
 
@@ -106,12 +112,18 @@ final class WispBattle {
                 e -> e.isAlive() && !e.isDeadOrDying() && WispBosses.bossLike(e)).isEmpty();
     }
 
+    /** Hostile mobs actually after them (targeting them) close enough to matter. */
+    private static List<Mob> hunters(ServerLevel level, ServerPlayer p) {
+        return level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(HUNT_RANGE),
+                m -> m.isAlive() && !m.isDeadOrDying() && !m.isRemoved() && m.getTarget() == p && (m instanceof Enemy || WispBosses.bossLike(m)));
+    }
+
     /**
-     * Once a second, per player: decide whether it is in battle, and if so, do the job. On its own it only ever takes battle mode up when the player is
-     * already <em>in</em> it -- trading blows with something (a hit landed or taken) -- and it is a real fight: a swarm (a good few hostiles packed
-     * around them) or a boss/miniboss close by. A crowd stood quietly nearby, or one zombie that clipped them, is not enough. Once on it stays while the
-     * fight lasts -- blows still traded, the swarm still there, the boss still alive -- and stands down soon after the odds thin out or they walk away,
-     * not merely because something hostile is somewhere nearby. A battle mode they asked for by hand is theirs to keep until the quiet holds. They can
+     * Once a second, per player: decide whether it is in battle, and if so, do the job. On its own it takes battle mode up when the player is trading blows with, or is
+     * being hunted by, something worth the war face: a boss or miniboss that has turned on them (blows or not), a tough brute, a pack of three or more after them, or a
+     * swarm packed round them. A lone zombie that clipped them, or a crowd stood quietly nearby, is not enough. Once on it stays only while the fight is <em>live</em>
+     * -- blows still traded, or things still hunting them -- and stands down seconds after that stops: a sleeping crowd, a boss that has not noticed them, or a farm of
+     * hostiles that do not care is not a reason to keep the war face. A battle mode they called by hand with nothing to fight about runs out after a short quiet. They can
      * also switch the automatic part off: then it is a lantern unless called, and it only asks now and then, mid-fight, whether they want it back.
      */
     static void tick(ServerLevel level, ServerPlayer p) {
@@ -120,12 +132,19 @@ final class WispBattle {
         boolean wasOn = d.getBoolean(ON);
         LivingEntity threat = nearest(level, p);
         boolean engaged = WispFights.inFight(p, now);                          // they have traded blows with something, not merely stood near it
-        boolean crowd = hostiles(level, p) >= SWARM_MIN;                       // a real swarm on them, blows or not
-        boolean boss = bossNear(level, p);                                     // a boss or miniboss close by
-        boolean trigger = engaged && (crowd || boss) && !p.isCreative() && now >= d.getLong(HOLD);
-        // what keeps the war face on once it is on: still trading blows, still a swarm, still a boss. One mob loitering, or walking away from the fight,
-        // is not enough -- it stands down soon after the odds thin out (or they leave), not merely because something hostile is somewhere nearby.
-        boolean sustain = engaged || crowd || boss;
+        List<Mob> hunt = hunters(level, p);
+        boolean bossHunt = false, elite = false;
+        for (Mob m : hunt) {
+            bossHunt |= WispBosses.bossLike(m) && m.distanceToSqr(p) <= BOSS_NEAR * BOSS_NEAR;
+            elite |= m.getMaxHealth() >= ELITE_HP;
+        }
+        boolean bossFight = bossHunt || engaged && bossNear(level, p);         // it has turned on them, or they are already trading blows with it
+        boolean crowd = hostiles(level, p) >= SWARM_MIN;                       // a real swarm packed round them
+        boolean heavy = hunt.size() >= PACK || elite || engaged && crowd;
+        boolean trigger = (bossFight || heavy && (engaged || p.getHealth() < p.getMaxHealth() * 0.7F)) && !p.isCreative() && now >= d.getLong(HOLD);
+        // what keeps the war face on once it is on: the fight is live. Blows still traded, or hunters still after them (a boss that has not noticed them, a sleeping crowd
+        // or a mob farm of hostiles that ignore them is not a fight), so it stands down soon after the odds thin out or they walk away
+        boolean sustain = engaged || bossHunt || hunt.size() >= 2 || elite && !hunt.isEmpty();
         if (sustain) {
             d.putLong(LAST, now);
             if (wasOn) d.putBoolean(FOUGHT, true);
@@ -134,6 +153,7 @@ final class WispBattle {
         if (wasOn) {
             long quiet = now - d.getLong(LAST);
             want = quiet < (d.getBoolean(FOUGHT) ? RELAX : READY_QUIET) || trigger;     // stays while the quiet holds; a fresh trigger re-latches
+            if (p.isCreative() || p.isSpectator()) want = false;
         } else {
             want = trigger && auto(p);                                         // on its own only if they left that on
         }
@@ -141,6 +161,7 @@ final class WispBattle {
         if (want) {
             boolean fresh = !wasOn;
             if (fresh) engage(p, now);
+            if (fresh && sustain) d.putBoolean(FOUGHT, true);                  // it went up on a live fight: the short tail applies, not the quiet-ready one
             if (d.getBoolean(AUTOPEND)) d.remove(AUTOPEND);                    // it is in it now: the question answers itself
             if (w == null) w = Wisps.summonQuick(level, p);                    // it comes out for this
             if (w == null) return;
@@ -196,7 +217,7 @@ final class WispBattle {
     private static void duty(ServerLevel level, ServerPlayer p, Wisp w, LivingEntity threat, long now) {
         CompoundTag d = p.getPersistentData();
         WispSave.check(level, p, w);                                           // if they are about to go down, the totem goes to the off hand first
-        if (threat != null) WispBosses.highlight(p, threat, 20 * 8);
+        if (threat != null) WispBosses.markInBattle(p, threat, 20 * 8);                // bosses too: in battle it is the one to see
         double frac = p.getHealth() / p.getMaxHealth();
         if (frac < 0.6) WispGifts.autoAid(level, p, w);
         if (p.getFoodData().getFoodLevel() <= 5 && now - d.getLong(ATE) > 20L * 45) {
@@ -230,16 +251,64 @@ final class WispBattle {
         return dot > 0.5 ? "ahead" : dot < -0.5 ? "behind" : cross < 0 ? "left" : "right";
     }
 
-    private static final List<String> OFF_LEAD = List.of("off", "end", "cancel", "disable", "exit", "quit", "stop", "cease");
-    private static final List<String> ON_LEAD = List.of("on", "enable", "start", "resume", "again", "back", "reactivate", "yes", "true");
+    /** A terse call in battle ("heal", "mark that"), already read by {@link WispBattleTalk#quick}. */
+    static List<String> quick(ServerLevel level, ServerPlayer p, Wisp w, WispBattleTalk.Quick q) {
+        long now = level.getGameTime();
+        CompoundTag d = p.getPersistentData();
+        if (q == WispBattleTalk.Quick.HEAL) {
+            double frac = p.getHealth() / p.getMaxHealth();
+            long wait = d.getLong("GroidWispAid") - now;
+            if (wait > 0 && frac < 0.85) return L(WispLines.say(p, "battle_heal_wait", "secs", String.valueOf(Math.max(1, (wait + 19) / 20))));
+            if (frac >= 0.85 && p.getFoodData().getFoodLevel() > 5 && !p.isOnFire() && !p.hasEffect(net.minecraft.world.effect.MobEffects.POISON) && !p.hasEffect(net.minecraft.world.effect.MobEffects.WITHER))
+                return L(WispLines.say(p, "battle_heal_fine"));
+            List<String> out = WispGifts.aid(level, p, w, 0.85);
+            return out.size() > 1 ? new ArrayList<>(out.subList(0, 1)) : out;
+        }
+        if (now < d.getLong(MARKAT)) return L(WispLines.say(p, "battle_mark_wait"));
+        LivingEntity t = looked(p);
+        if (t == null) t = nearest(level, p);
+        if (t == null) return L(WispLines.say(p, "battle_mark_none"));
+        d.putLong(MARKAT, now + 20 * 3);
+        if (!WispBosses.markInBattle(p, t, 20 * 15)) return L(WispLines.say(p, "battle_mark_none"));
+        d.putLong(CALLED, now);                                                  // it has just said where it is: no second call on top
+        d.putString(FOE, t.getUUID().toString());
+        return L(WispLines.say(p, "battle_marked", "mob", WispMind.nameOf(t.getType()), "side", side(p, t)));
+    }
+
+    /** The living thing they are looking at (not a player or a Wisp), within 48 blocks, or null. */
+    private static LivingEntity looked(ServerPlayer p) {
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(48));
+        var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(p.level(), p, eye, end, p.getBoundingBox().expandTowards(p.getLookAngle().scale(48)).inflate(1.0),
+                e -> !e.isSpectator() && e.isPickable() && e instanceof LivingEntity && !(e instanceof net.minecraft.world.entity.player.Player) && !(e instanceof Wisp));
+        return hit != null && hit.getEntity() instanceof LivingEntity l && l.isAlive() ? l : null;
+    }
+
+    private static final List<String> OFF_LEAD = List.of("off", "end", "cancel", "disable", "exit", "quit", "stop", "cease", "relax", "disengage", "deactivate", "abort", "halt");
+    private static final List<String> ON_LEAD = List.of("on", "enable", "start", "resume", "again", "back", "reactivate", "yes", "true", "engage", "activate");
+    /** Slips of the on/off words: what is typed or heard for them. */
+    private static final java.util.Map<String, String> LEAD_HEARD = java.util.Map.ofEntries(java.util.Map.entry("of", "off"), java.util.Map.entry("oof", "off"), java.util.Map.entry("ofd", "off"), java.util.Map.entry("offf", "off"),
+            java.util.Map.entry("own", "on"), java.util.Map.entry("onn", "on"), java.util.Map.entry("dissable", "disable"), java.util.Map.entry("disabel", "disable"), java.util.Map.entry("disble", "disable"),
+            java.util.Map.entry("quite", "quit"), java.util.Map.entry("exitt", "exit"), java.util.Map.entry("enabel", "enable"), java.util.Map.entry("anable", "enable"), java.util.Map.entry("enble", "enable"));
+
+    /** One word of a command put right if it is a slip of an on/off word. */
+    private static String lead(String t) {
+        String h = LEAD_HEARD.get(t);
+        if (h != null) return h;
+        if (OFF_LEAD.contains(t) || ON_LEAD.contains(t) || EXPLAIN.contains(t) || ASK.contains(t) || t.length() < 5) return t;
+        for (String o : OFF_LEAD) if (o.length() >= 5 && WispBattleTalk.near(t, o)) return o;
+        for (String o : ON_LEAD) if (o.length() >= 5 && WispBattleTalk.near(t, o)) return o;
+        return t;
+    }
     private static final List<String> EXPLAIN = List.of("what", "how", "why", "when", "where", "who", "which", "explain", "tell", "does", "do", "can", "should", "will", "would", "could");
     private static final List<String> ASK = List.of("is", "are", "am", "status", "check");
 
     /** "wisp battlemode", "battle mode off", "am I in battlemode?": turn it on, off, answer the question, or say how it stands. */
     static List<String> answer(ServerLevel level, ServerPlayer p, Wisp w, String text) {
         long now = level.getGameTime();
+        text = WispBattleTalk.canon(text);                                         // "battel mood of" -> "battle mode of"
         String low = text.toLowerCase(java.util.Locale.ROOT);
-        List<String> toks = WispTalk.tokens(text);
+        List<String> toks = new ArrayList<>();
+        for (String t : WispTalk.tokens(text)) toks.add(lead(t));                  // "disabel", "of", "dissable", "quite": the lead words, through slips
         boolean ready = low.contains("ready for battle") || low.contains("battle stations") || low.contains("battle ready") || low.contains("combat ready");
         boolean off = false, how = false, ask = low.contains("?");
         for (String t : toks) {

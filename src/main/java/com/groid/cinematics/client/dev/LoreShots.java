@@ -1008,10 +1008,14 @@ final class LoreShots {
         cmd("tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes");
         AutoShot.wait(30);
         shot("wispbattle_03_war_face.png", null, 0);
-        AutoShot.wait(420);                                    // past a banter line (every 24 s)
+        for (int i = 0; i < 5; i++) {                          // the fight goes on (a blow every 5 s) past a banter line (every 24 s); a crowd that is merely there would not hold it
+            AutoShot.wait(100);
+            cmd("damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s");
+        }
+        AutoShot.wait(100);
         shot("wispbattle_04_banter.png", null, 0);
         cmd("kill @e[type=minecraft:zombie]");
-        AutoShot.wait(280);                                    // the quiet holds 12 s: it relaxes by itself
+        AutoShot.wait(320);                                    // the quiet holds 8 s + 4 s: it relaxes by itself
         shot("wispbattle_05_relax.png", null, 0);
 
         // asked to, with two of them about
@@ -1023,6 +1027,23 @@ final class LoreShots {
                 "summon minecraft:skeleton -4 -60 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"autoshot_foe\"]}");
         AutoShot.wait(130);
         shot("wispbattle_07_calls.png", null, 0);
+
+        // slips of its name and terse calls: "battel mood off" is battle mode off; "heel" / "mock that" in battle are heal and mark
+        clearChat();
+        say("wisp battel mood off");
+        AutoShot.wait(40);
+        shot("wispbattle_06b_slip_off.png", null, 0);
+        say("wisp bottle mode");
+        AutoShot.wait(40);
+        shot("wispbattle_06c_slip_on.png", null, 0);
+        clearChat();
+        cmd("effect give @s minecraft:instant_damage 1 1 true", "tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes");
+        say("heel");
+        AutoShot.wait(40);
+        shot("wispbattle_06d_heal.png", null, 0);
+        say("mock that");
+        AutoShot.wait(40);
+        shot("wispbattle_06e_mark.png", null, 0);
 
         // a lookout, not a porter: chores are turned down while the war face is on (the reply says so; no sort/fetch starts)
         clearChat();

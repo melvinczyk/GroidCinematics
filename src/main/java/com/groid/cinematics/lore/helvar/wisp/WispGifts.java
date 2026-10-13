@@ -177,6 +177,11 @@ public final class WispGifts {
 
     /** "WISP!!!": it looks them over and does the most useful thing it can (an effect, once a minute), and says what it sees. */
     static List<String> aid(ServerLevel level, ServerPlayer p, Wisp w) {
+        return aid(level, p, w, 0.45);
+    }
+
+    /** As {@link #aid(ServerLevel, ServerPlayer, Wisp)}, mending them once their health is under {@code hurt} (a fraction): battle mode asks for it sooner. */
+    static List<String> aid(ServerLevel level, ServerPlayer p, Wisp w, double hurt) {
         CompoundTag d = p.getPersistentData();
         long now = level.getGameTime();
         boolean ready = now >= d.getLong("GroidWispAid");
@@ -198,7 +203,7 @@ public final class WispGifts {
             cure = true;
             fx = new MobEffectInstance(MobEffects.REGENERATION, 20 * 5, 0, true, true);
             say = "Poison! Out, out, out. There. Cleaned.";
-        } else if (frac < 0.45) {
+        } else if (frac < hurt) {
             fx = new MobEffectInstance(MobEffects.REGENERATION, 20 * 8, 1, true, true);
             say = "You're hurt! Hold on, I'll patch you.";
         }

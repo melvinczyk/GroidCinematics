@@ -291,6 +291,18 @@ public final class WispMind {
         if (now - m.at < 5) return;
         String said = text;                                             // as they put it: how they spoke (shouting, rudeness, an apology) is read from this
         m.said = text;
+        text = WispBattleTalk.canon(text);                              // "battel mood", "bottle mode": battle mode spelt right before anything reads it
+        if (WispBattle.on(p)) {              // in battle a terse call ("heal", "mock that", "mark it") is answered at once, whatever its spelling
+            WispBattleTalk.Quick q = WispBattleTalk.quick(text);
+            Wisp wq = q == null ? null : Wisps.attend(p);
+            if (wq != null) {
+                m.at = now;
+                m.lastAt = now;
+                Wisps.engage(wq, p, true);
+                reply(wq, WispBattle.quick(level, p, wq, q), null);
+                return;
+            }
+        }
         WispContext.Heard heard = WispContext.resolve(m.frame, text, WispTalk.parse(text), now);      // "no wait, blue" after "turn red" is "turn blue"
         Parse parse = heard.parse();
         if (!heard.changed() && (parse.intent() == Intent.UNKNOWN || parse.score() < 2.6 || parse.intent() == Intent.CHAT)) {   // "what does it drop", after blazes came up

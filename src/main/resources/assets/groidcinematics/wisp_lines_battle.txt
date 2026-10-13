@@ -414,3 +414,34 @@ s: No. There are things actively trying to kill you. Later.
 s: I'm a lookout right now, not a porter. It keeps.
 k: After the fight, {me}. I'm not letting go of your back to do that.
 k: It can wait, {me}. Let me keep you alive first.
+
+# ---- quick calls in battle: heal, mark
+=battle_marked
+n: {mob}, {side}. Marked.
+n: Lit. {mob}, {side}.
+n: {mob} {side}. It glows.
+n: Marked: {mob}, {side}.
+s: There. {mob}, {side}. Try to hit it.
+k: Got it, {me}. {mob}, {side}, glowing.
+
+=battle_mark_none
+n: I can't see anything to mark.
+n: Nothing in range to light up.
+n: No target. Point at one.
+k: Nothing near, {me}. Aim at it and say it again.
+
+=battle_mark_wait
+n: Still lit. Give it a moment.
+n: It's marked already. Look at it.
+
+=battle_heal_wait
+n: Not yet. {secs} s. Block, back off.
+n: Spent. {secs} more seconds. Eat something.
+n: {secs} s until I can again. Hold on.
+k: I can't yet, {me}. {secs} seconds. Stay behind something.
+
+=battle_heal_fine
+n: You're fine. Keep going.
+n: You look fine from here. Don't waste it.
+n: Nothing wrong yet. I'll tell you when there is.
+k: You're holding up, {me}. I'll say when it's time.

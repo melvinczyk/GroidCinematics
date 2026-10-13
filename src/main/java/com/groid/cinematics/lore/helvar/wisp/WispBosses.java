@@ -51,6 +51,13 @@ final class WispBosses {
         return !WispBrain.paused(p, WispBrain.HIGHLIGHT, p.serverLevel().getGameTime()) && e.isAlive() && !bossLike(e) && e.distanceTo(p) <= RANGE;
     }
 
+    /** In battle mode a boss is marked too: it is the thing they most need to see. Still never past the range, never for a player who turned highlighting off. */
+    static boolean markInBattle(ServerPlayer p, LivingEntity e, int ticks) {
+        if (WispBrain.paused(p, WispBrain.HIGHLIGHT, p.serverLevel().getGameTime()) || !e.isAlive() || e.distanceTo(p) > RANGE) return false;
+        e.addEffect(new MobEffectInstance(MobEffects.GLOWING, ticks, 0, false, false));
+        return true;
+    }
+
     /** Lights {@code e} up for {@code ticks} if it may; true if it did. */
     static boolean highlight(ServerPlayer p, LivingEntity e, int ticks) {
         if (!allowed(p, e)) return false;

@@ -91,7 +91,7 @@ public final class WispHearing {
 
     /** How well this reading fits what the Wisp understands (0..~2). */
     static double fit(String text) {
-        String fixed = WispTalk.voiceFix(correct(text));
+        String fixed = WispTalk.voiceFix(WispBattleTalk.canon(correct(text)));
         double s = 0;
         WispTalk.Parse p = WispTalk.parse(fixed);
         if (p.intent() != WispTalk.Intent.UNKNOWN) s = Math.max(s, Math.min(1.0, p.score() / 3.0));
@@ -112,6 +112,12 @@ public final class WispHearing {
     }
 
     static {
+        confuse("battle", "bottle", "paddle", "cattle", "rattle", "battel", "batel", "batle", "baddle", "battled");
+        confuse("mode", "mood", "moat", "mold", "mowed", "moad", "moed");
+        confuse("combat", "comat", "combet", "kombat", "come bat", "calm bat");
+        confuse("escort", "escourt", "ecsort", "a score", "ask for", "he's court");
+        confuse("guard", "gard", "gaurd", "god", "guarded");
+        confuse("mark", "mock", "march", "mart", "park", "marc", "mac", "mach");
         confuse("sort", "sword", "sport", "short", "sought", "sorted", "sore", "court", "salt", "sorting");
         confuse("stash", "stache", "slash", "stasha", "stashed", "stat", "stanch", "stass");
         confuse("heal", "hill", "heel", "hail", "hell", "healed", "feel", "peel", "he'll");

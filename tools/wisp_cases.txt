@@ -2772,3 +2772,31 @@ MORE	which ones are left
 MORE	the rest
 MORE	the full list
 MORE	what are they
+
+# battle mode through slips (canon in WispBattleTalk is applied by the caller; these are the canonical-after-fix readings)
+
+# battle mode through slips
+BATTLE	wisp battel mode
+BATTLE	wisp bottle mode
+BATTLE	wisp battle moad off
+BATTLE	wisp batlemode
+BATTLE	wisp paddle mood
+BATTLE	wisp bttle mode on
+BATTLE	wisp gaurd mode
+BATTLE	wisp escourt mode
+BATTLE	wisp turn off battel mode
+BATTLE	wisp ready for batle
+BATTLE	wisp fight mode
+BATTLE	wisp war mode
+BATTLE	wisp are we in battle mode
+BATTLE	wisp activate battle mode
+BATTLE	battlemoad off
+BATTLE	combat moed on
+BATTLE	wisp battle mode of
+
+# a bare sort is the inventory sort
+SORT/inventory	wisp sort
+SORT/inventory	sort
+SORT/inventory	wisp sort please
+SORT/inventory	wisp sorting
+SORT/inventory	wisp sort up

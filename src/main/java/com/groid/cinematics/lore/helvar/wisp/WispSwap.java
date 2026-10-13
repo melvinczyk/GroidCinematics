@@ -104,6 +104,35 @@ final class WispSwap {
         return out.size() > 3 ? null : out;
     }
 
+    /** Words a speech model or a quick typist gives for the things they swap to: "pearl" as "purl", "gapple" as "gaple", "totem" as "toten". */
+    private static final Map<String, String> SLIPS = Map.ofEntries(Map.entry("purl", "pearl"), Map.entry("pearls", "pearl"), Map.entry("peril", "pearl"), Map.entry("pearl's", "pearl"), Map.entry("ender pearls", "pearl"),
+            Map.entry("gaple", "gapple"), Map.entry("food's", "food"), Map.entry("foot", "food"), Map.entry("fool", "food"),
+            Map.entry("toten", "totem"), Map.entry("totum", "totem"), Map.entry("totems", "totem"), Map.entry("potion's", "potion"), Map.entry("potions", "potion"), Map.entry("portion", "potion"), Map.entry("motion", "potion"),
+            Map.entry("swords", "sword"), Map.entry("sord", "sword"), Map.entry("soared", "sword"), Map.entry("sheild", "shield"), Map.entry("shields", "shield"), Map.entry("shiled", "shield"), Map.entry("bows", "bow"),
+            Map.entry("axes", "axe"), Map.entry("ax", "axe"), Map.entry("picks", "pickaxe"), Map.entry("pickax", "pickaxe"), Map.entry("heal potion", "potion"), Map.entry("healing potion", "potion"), Map.entry("health potion", "potion"),
+            Map.entry("bucket's", "bucket"), Map.entry("buckets", "bucket"), Map.entry("rockets", "rocket"), Map.entry("fireworks", "firework"), Map.entry("torches", "torch"));
+
+    /** The alias a slip of one of its words reaches ("sheild" is "shield", "enderpearl" misspelt), or null: one word, or two joined, never a short word nor a real unrelated one. */
+    private static Alias fuzzy(List<String> words) {
+        String key = String.join(" ", words), joined = norm(key);
+        String s = SLIPS.get(key);
+        if (s == null) s = SLIPS.get(joined);
+        if (s != null) return ALIASES.get(s);
+        if (joined.length() < 5) return null;
+        Alias best = null;
+        int bestD = 99;
+        for (var e : ALIASES.entrySet()) {
+            String k = norm(e.getKey());
+            if (k.length() < 5 || k.charAt(0) != joined.charAt(0)) continue;
+            int d = WispBattleTalk.edit(joined, k);
+            if (d <= (k.length() >= 8 ? 2 : 1) && d < bestD) {
+                bestD = d;
+                best = e.getValue();
+            }
+        }
+        return best;
+    }
+
     /** Does this look like a swap, and can it be resolved (to a slot, or to a known thing they simply lack)? */
     static Match match(ServerPlayer p, String text) {
         List<String> words = content(text);
@@ -111,6 +140,7 @@ final class WispSwap {
         String key = String.join(" ", words);
         Alias a = ALIASES.get(key);
         if (a == null && words.size() > 1) a = ALIASES.get(norm(key));
+        if (a == null) a = fuzzy(words);
         if (a != null) {
             if (a.offhand()) {                                                       // a totem belongs in the off hand, where it can save them
                 if (a.test().test(p.getInventory().offhand.get(0))) return new Match(WEARING, a.label(), true);

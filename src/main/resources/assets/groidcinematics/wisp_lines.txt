@@ -2396,3 +2396,21 @@ n: The seasons are the Serpents' turn, and sometimes they turn in the sky.
 n: An eclipse is the cycle showing its face. They do not mind being watched.
 s: Do not pray to an eclipse. It is not looking at you. It is turning.
 k: When the day goes dark, {me}, the world is just breathing.
+
+# ---- "clear my junk": throw out the junk they carry (the list stays)
+=junk_purged
+n: Junk out: {item}, {count} in all. On the floor.
+n: Tossed {count}: {item}. Your pockets thank me.
+n: Cleared your junk: {item}. {count} items, out.
+n: {count} pieces of junk, gone: {item}.
+s: {count} things you called junk, out of your pockets. Finally.
+k: Pockets lighter, {me}. {count} out: {item}.
+
+=junk_purge_none
+n: You're carrying none of your junk.
+n: Nothing on your junk list is on you. Already clean.
+n: Your pockets are clean. No junk here.
+
+=junk_purge_empty
+n: Your junk list is empty, so I don't know what's junk. Say 'junk menu' to pick some.
+n: I don't have anything marked as junk for you. 'Junk menu' and you can choose.

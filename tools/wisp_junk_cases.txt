@@ -35,7 +35,6 @@ list my trash
 do i have any junk
 what is junk
 clear my junk list
-clear junk
 reset my junk list
 wipe my junk list
 empty my junk list
@@ -62,3 +61,12 @@ trash
 wisp trash
 my junk
 the junk
+
+# throw out the junk they carry (PURGE), not the list
+clear my junk
+wisp clear my junk
+dump my junk
+get rid of my junk
+empty my trash
+throw out the junk
+clean out my junk from my inventory

@@ -105,6 +105,7 @@ public final class Whisper {
             model = modelName(dir);
             params = params(model);
             timed = false;
+            warm();
             return true;
         } catch (Throwable t) {
             Throwable r = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
@@ -112,6 +113,32 @@ public final class Whisper {
             ctx = null;
             return false;
         }
+    }
+
+    /**
+     * The first run after the model loads is several times slower than the rest (the model is paged in from disk, the work buffers are made): 10 s measured on the server for 2 s of
+     * speech. One throwaway pass over a second and a half of faint noise on a thread of its own, now, so the first real command is as quick as the second. {@code transcribe} is
+     * synchronized, so a command that arrives meanwhile waits for it rather than racing it.
+     */
+    private static void warm() {
+        Thread t = new Thread(() -> {
+            synchronized (Whisper.class) {
+                if (ctx == null) return;
+                try {
+                    float[] pcm = new float[24000];
+                    java.util.Random r = new java.util.Random(1);
+                    for (int i = 0; i < pcm.length; i++) pcm[i] = (float) (r.nextGaussian() * 0.01);
+                    long t0 = System.nanoTime();
+                    paramsClass.getField("initialPrompt").set(params, prompt(java.util.List.of()));
+                    paramsClass.getField("audioCtx").setInt(params, 384);
+                    full.invoke(jni, ctx, params, pcm, pcm.length);
+                    org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(String.format(Locale.ROOT, "Whisper (%s) warmed up in %.1f s.", model, (System.nanoTime() - t0) / 1e9));
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "groid-wisp-whisper-warm");
+        t.setDaemon(true);
+        t.start();
     }
 
     /**
@@ -126,8 +153,8 @@ public final class Whisper {
         Object p = paramsClass.getConstructor(s).newInstance(beam);
         boolean big = model.equals("medium") || model.equals("turbo");
         int cores = Runtime.getRuntime().availableProcessors();
-        set(p, "nThreads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(4, cores - 1)));
-        set(p, "beamSearchBeamSize", model.equals("medium") ? 3 : 5);                             // medium's decoder is as deep as its encoder: fewer beams
+        set(p, "nThreads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(6, cores - 1)));
+        set(p, "beamSearchBeamSize", model.equals("medium") ? 2 : 3);                             // medium's decoder is as deep as its encoder: fewer beams
         set(p, "beamSearchPatience", -1f);
         set(p, "language", "en");
         set(p, "detectLanguage", false);
@@ -253,7 +280,7 @@ public final class Whisper {
         for (int i = from; i < to; i++) peak = Math.max(peak, Math.abs(pcm[i] - dc));
         double gain = Math.min(Math.max(0.1 / speech, 0.25), 30.0);                    // speech at about -20 dB
         gain = Math.min(gain, 0.95 / peak);                                            // never clipped
-        int lead = 4000, len = to - from, total = Math.max(24000, lead + len + 4000);    // 0.25 s before; at least 0.25 s after, and 1.5 s in all
+        int lead = 4000, len = to - from, total = Math.max(19200, lead + len + 4000);    // 0.25 s before; at least 0.25 s after, and 1.2 s in all (whisper.cpp wants over a second)
         float[] out = new float[total];
         for (int i = 0; i < len; i++) out[lead + i] = (float) ((pcm[from + i] - dc) * gain);
         return out;
@@ -271,6 +298,10 @@ public final class Whisper {
         if (in == null) return "";
         try {
             paramsClass.getField("initialPrompt").set(params, prompt(players));          // read by the bindings on every call
+            // The encoder always works on a 30 s window (1500 frames, 50 per second) however short the speech, which is nearly all of the 5 s on a weak CPU. Cutting it to the
+            // length of this utterance (plus a margin, in steps of 64) makes a 2 s command several times cheaper to encode.
+            int ctx50 = (int) Math.ceil(in.length / 16000.0 * 50 * 1.25 / 64) * 64;
+            paramsClass.getField("audioCtx").setInt(params, Math.min(1500, Math.max(384, ctx50)));
             long t0 = System.nanoTime();
             int rc = (Integer) full.invoke(jni, ctx, params, in, in.length);
             if (!timed) {

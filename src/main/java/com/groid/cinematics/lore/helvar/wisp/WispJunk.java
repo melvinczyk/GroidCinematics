@@ -120,7 +120,7 @@ public final class WispJunk {
     static boolean asks(String text) {
         WispJunkAsk.Q q = WispJunkAsk.read(text);
         if (q == null) return false;
-        if (q.act() == WispJunkAsk.Act.LIST || q.act() == WispJunkAsk.Act.CLEAR || q.act() == WispJunkAsk.Act.MENU) return true;
+        if (q.act() == WispJunkAsk.Act.LIST || q.act() == WispJunkAsk.Act.CLEAR || q.act() == WispJunkAsk.Act.MENU || q.act() == WispJunkAsk.Act.PURGE) return true;
         for (String t : q.things()) if (item(t) != null) return true;
         return false;
     }
@@ -143,6 +143,23 @@ public final class WispJunk {
             case MENU -> {
                 WispJunkMenu.open(p);
                 return WispMind.L("Here. Click an item to declare it junk, click it again to keep it.");
+            }
+            case PURGE -> {                                                              // "clear my junk": throw out what they carry that is on the list; the list stays
+                if (l.isEmpty()) return WispMind.L(WispLines.say(p, "junk_purge_empty"));
+                List<String> gone = new ArrayList<>();
+                int dropped = 0;
+                for (Entry e : l) {
+                    Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(e.id));
+                    if (it == null) continue;
+                    int n = dropOut(level, p, w, it);
+                    if (n > 0) {
+                        gone.add(WispItems.name(it).toLowerCase(java.util.Locale.ROOT));
+                        dropped += n;
+                    }
+                }
+                if (gone.isEmpty()) return WispMind.L(WispLines.say(p, "junk_purge_none"));
+                String names = gone.size() > 3 ? gone.get(0) + ", " + gone.get(1) + " and " + (gone.size() - 2) + " more" : String.join(gone.size() == 2 ? " and " : ", ", gone);
+                return WispMind.L(WispLines.say(p, "junk_purged", "item", names, "count", String.valueOf(dropped)));
             }
             case CLEAR -> {
                 save(p, new ArrayList<>());
