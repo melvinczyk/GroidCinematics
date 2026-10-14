@@ -519,7 +519,7 @@ k: 'Auto battle mode off' if you'd rather choose, {me}. I'll only put the war fa
 ? do you protect me from dying
 ? what happens if i dont thank you for the totem
 ? do you remember saving my life
-n: In battle mode, if you're about to go down and there's a totem anywhere in your pack, I trade it into your off hand myself -- I never spend it, only move it. Then I remember, and I do expect a thank-you once it's quiet. Which you should give. I keep count.
-n: If your health drops with a fight on and you're carrying a totem, I'll put it in your off hand. It costs you nothing; the thing that was in that hand takes the totem's slot. Thank me after -- I notice when you don't.
-k: If it comes to that, {me}, I'll have the totem ready in your off hand before you ask. Just say thanks after. It matters to me.
-s: A totem, to the off hand, the moment you're failing. It only ever trades places. Whether you thank me for it is up to you. I'll remember either way.
+n: In battle mode, if a blow is going to take you down and there's a totem anywhere in your pack, I spend it for you where it lies -- no swapping, no holding it, no word from you needed. One totem, one save. Then I remember, and I do expect a thank-you once it's quiet. Which you should give. I keep count.
+n: With a fight on and a totem on you, the killing blow spends it myself, straight from whatever slot you packed it in. It costs you the totem and nothing else. Thank me after -- I notice when you don't.
+k: If it comes to that, {me}, your totem fires the moment you'd go down, wherever you're carrying it. Just say thanks after. It matters to me.
+s: A totem, spent from your pack the instant you're dying. You don't even have to hold it. Whether you thank me for it is up to you. I'll remember either way.

@@ -1084,20 +1084,23 @@ final class LoreShots {
         shot("wispbattle_10e_swap_totem.png", null, 0);
         swapCheckTotem("after totem", 5, 1, 1);
 
-        // about to die with a totem, battle mode on: it moves the totem to the off hand itself; it wants no thanks mid-fight
+        // a wound is not enough: with a totem in the pack and battle mode on, it stays put until the blow would actually kill them
         clearChat();
         cmd("clear @s", "item replace entity @s hotbar.0 with minecraft:iron_sword",
-                "item replace entity @s inventory.12 with minecraft:totem_of_undying 1", "effect clear @s");
+                "item replace entity @s inventory.12 with minecraft:totem_of_undying 2", "effect clear @s",
+                "effect give @s minecraft:instant_health 1 10 true");
         AutoShot.wait(20);
         cmd("damage @s 17 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]");
         AutoShot.wait(20);
+        autoSaveCheck("wounded, not lethal", 2);
+        // ...and a killing blow fires it: spent from the pack where it sat, hands untouched, no swap and no word from them -- and they live
+        cmd("damage @s 40 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]");
+        AutoShot.wait(10);
+        shot("wispbattle_10h_totem_activated.png", null, 0);
+        AutoShot.wait(30);
         shot("wispbattle_10f_saved.png", null, 0);
         autoSaveCheck("after auto-save", 1);
-        // ...and it truly saves them: a lethal blow with the Wisp's totem in the off hand is spent, and they live
-        cmd("damage @s 40 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]");
-        AutoShot.wait(20);
-        shot("wispbattle_10h_totem_activated.png", null, 0);
-        aliveCheck("after lethal blow", 0);
+        aliveCheck("after lethal blow", 1);
         cmd("effect give @s minecraft:resistance 100000 0 true", "effect give @s minecraft:regeneration 100000 4 true");
         AutoShot.wait(10);
         // a bare thanks while the fight is still on only deflects: no job owed mid-fight, and the debt behind it waits
@@ -1605,18 +1608,18 @@ final class LoreShots {
         });
     }
 
-    /** The auto-save: with battle mode on and health dropping, the Wisp itself must have moved the totem to the off hand. */
+    /** The auto-fire: with battle mode on, a totem is spent from the pack on a killing blow -- the counts come down by one, and nothing reaches the off hand. */
     private static void autoSaveCheck(String what, int totem) {
         AutoShot.step((mc, p) -> {
             var inv = p.getInventory();
             int t = carried(p, net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
-            boolean ok = t == totem && inv.offhand.get(0).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
+            boolean ok = t == totem && !inv.offhand.get(0).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
             GroidCinematics.LOG.info("[swapcheck] {}: totem={}/{} offhand={} -> {}", what, t, totem, inv.offhand.get(0).getHoverName().getString(), ok ? "PASS" : "FAIL");
             return true;
         });
     }
 
-    /** A lethal blow the Wisp's auto-placed totem must have caught: they are alive, and the totem is spent. */
+    /** A lethal blow the pack's own totem must have caught: they are alive, and one totem is spent. */
     private static void aliveCheck(String what, int totem) {
         AutoShot.step((mc, p) -> {
             int t = carried(p, net.minecraft.world.item.Items.TOTEM_OF_UNDYING);
