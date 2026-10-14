@@ -133,6 +133,7 @@ public final class HelvarDirector {
             if (h.level() != level) continue;
             if (h.isRemoved()) {
                 TRACKED.remove(h);
+                HelvarFight.end(level, h);
                 continue;
             }
             if (FRESH.remove(h)) settle(level, h);
@@ -146,6 +147,8 @@ public final class HelvarDirector {
                 startFall(level, h);
             } else if (state.equals("dead") && h.getTimer() <= 4) {
                 startDeath(level, h);
+            } else if ((phase == 0 || phase == 2) && !state.equals("intro") && !state.equals("fake_dead") && !state.equals("dead")) {
+                HelvarFight.tick(level, h);
             }
         }
     }
@@ -226,6 +229,7 @@ public final class HelvarDirector {
     }
 
     private static void startIntro(ServerLevel level, UnderworldKnightEntity h, @Nullable Player who) {
+        HelvarFight.end(level, h);
         HelvarBeats.Intro b = new HelvarBeats.Intro();
         float yaw = frontYaw(h);
         Vec3 at = h.position();
@@ -274,6 +278,7 @@ public final class HelvarDirector {
     }
 
     private static void startFall(ServerLevel level, UnderworldKnightEntity h) {
+        HelvarFight.end(level, h);
         HelvarBeats.Fall b = new HelvarBeats.Fall();
         Player near = level.getNearestPlayer(h, 64);
         float yaw = yawTo(h, near, h.getYRot());
@@ -324,6 +329,7 @@ public final class HelvarDirector {
     }
 
     private static void startDeath(ServerLevel level, UnderworldKnightEntity h) {
+        HelvarFight.end(level, h);
         HelvarBeats.Death b = new HelvarBeats.Death();
         Player near = level.getNearestPlayer(h, 64);
         float yaw = yawTo(h, near, h.getYRot());
