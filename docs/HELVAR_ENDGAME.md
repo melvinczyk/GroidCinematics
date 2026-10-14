@@ -77,11 +77,11 @@ missing ghost actors are skipped.
 
 ## Status
 - [x] Fight loop + Echo on the same entity (commits 7eacd2a, b9a4d63, a084e77)
-- [ ] This spec
-- [ ] Not Yet intensified
-- [ ] Echo rise rebuilt (sink → Rise → shake → ball → burst → line)
-- [ ] Azazel h_ re-treated (intelligible)
-- [ ] New lines voiced (helvar e_rise/d_kingdom/d_ledger, azazel h_fool/h_gate)
-- [ ] Entered built (rage, burst, overworld vision, Azazel's face)
+- [x] This spec
+- [x] Not Yet intensified (commit 2ead4c2: soul streams 8+26k from the whole hall, quickening heartbeat, low hero camera, double shockwave, soul crown + eye flare, hall darkening as its souls leave)
+- [x] Echo rise rebuilt (commit 2ead4c2: sink → red cracks → Rise → shake → erupt → ball → burst → blue spectral + `x_rise`; every camera ≥1.6 above the anchor, `SceneCtx.at(f, r, u)` up-coords audited)
+- [x] Azazel h_rise re-treated (intelligible: voice leads, pale octave + faint fourth over it, −12 low double only a shadow, shorter preverb; rebuilt from the cached take, no new GPU take)
+- [x] New lines voiced (Modal takes 2026-10-14, built with `gen_voice.py <boss> <line> --build`: helvar `x_rise` take 2 / 113t, `x_kingdom` take 3 / 131t, `x_ledger` take 1 / 125t; azazel re-treated `h_rise` take 2 / 93t, `h_fool` take 0 / 100t, `h_gate` take 0 / 147t; all tails ~0, subtitles + sound events auto-added)
+- [x] Entered built (commit 2ead4c2: rage + ledger, crack-through, 260-soul radial burst, dawn vision with villagers walking home + Charred/Kept falling with souls rising, Azazel's red face high above with `h_fool`/`h_gate`; BFB death let through on release; skips without `netherman`/Legendary Monsters/GeckoLib)
 - [ ] Autoshots reviewed: helvarfall, helvardeath, helvarfinal
 - [ ] `./gradlew build`, committed. Not merged or released until the user has seen it
