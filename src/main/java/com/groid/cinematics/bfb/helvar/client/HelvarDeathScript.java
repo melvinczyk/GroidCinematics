@@ -83,7 +83,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         if (!fin && t >= b.gather) {
             // the souls come up out of the floor: low, looking up at him standing
             float k = smooth((t - b.gather) / (float) (b.release - b.gather));
-            return new Shot(c.at(11 - 3 * k, 0.4 - 0.4 * k, 4 - 1.5 * k), a.add(0, 1.2 + 1.2 * k, 0), 62 - 8 * k, 0, t == b.gather);
+            return new Shot(c.at(11 - 3 * k, 0.4 - 0.4 * k, 1.2 - 1.2 * k), a.add(0, 1.4 + 1.0 * k, 0), 62 - 8 * k, 0, t == b.gather);
         }
         float k = smooth((t - b.sink) / (float) (b.end - b.sink));
         return new Shot(c.at(10 + 4 * k, 0, 3 + 4 * k), a.add(0, 1.5, 0), 58, 0, t == b.sink);
