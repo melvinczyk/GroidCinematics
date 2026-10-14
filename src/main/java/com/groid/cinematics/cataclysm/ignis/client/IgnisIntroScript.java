@@ -303,15 +303,15 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
     private void lines(SceneCtx c, int t, @Nullable Ignis_Entity ignis, Vec3 head) {
         Vec3 a = c.anchor;
         Vec3 voice = ignis != null ? head : a.add(0, 3, 0);
-        if (t == b.ashes) CineSound.line(IgnisBeats.BANK, "intro_ashes", a.add(0, 3, 0), NAME, NAME_COLOR);
-        if (t == b.helvar) CineSound.line(IgnisBeats.BANK, "intro_helvar", a.add(0, 3, 0), NAME, NAME_COLOR);
-        if (t == b.veins + 6) CineSound.line(IgnisBeats.BANK, "intro_dark", a.add(0, 3, 0), NAME, NAME_COLOR);
-        if (t == b.king) CineSound.line(IgnisBeats.BANK, "intro_king", voice, NAME, NAME_COLOR);
-        if (t == b.domain) CineSound.line(IgnisBeats.BANK, "intro_domain", voice, NAME, NAME_COLOR);
-        if (t == b.reclaim) CineSound.line(IgnisBeats.BANK, "intro_reclaim", voice, NAME, NAME_COLOR);
-        if (t == b.you) CineSound.line(IgnisBeats.BANK, "intro_you", voice, NAME, NAME_COLOR);
-        if (t == b.point) CineSound.line(IgnisBeats.BANK, "intro_rise", voice, NAME, NAME_COLOR);
-        if (t == b.burn) CineSound.line(IgnisBeats.BANK, "intro_burn", voice, NAME, NAME_COLOR);
+        if (t == b.ashes) IgnisFx.line("intro_ashes", a.add(0, 3, 0), NAME, NAME_COLOR);
+        if (t == b.helvar) IgnisFx.line("intro_helvar", a.add(0, 3, 0), NAME, NAME_COLOR);
+        if (t == b.veins + 6) IgnisFx.line("intro_dark", a.add(0, 3, 0), NAME, NAME_COLOR);
+        if (t == b.king) IgnisFx.line("intro_king", voice, NAME, NAME_COLOR);
+        if (t == b.domain) IgnisFx.line("intro_domain", voice, NAME, NAME_COLOR);
+        if (t == b.reclaim) IgnisFx.line("intro_reclaim", voice, NAME, NAME_COLOR);
+        if (t == b.you) IgnisFx.line("intro_you", voice, NAME, NAME_COLOR);
+        if (t == b.point) IgnisFx.line("intro_rise", voice, NAME, NAME_COLOR);
+        if (t == b.burn) IgnisFx.line("intro_burn", voice, NAME, NAME_COLOR);
     }
 
     /** The ashes laid, the fires dying. */

@@ -1,0 +1,109 @@
+package com.groid.cinematics.armor.client;
+
+import com.groid.cinematics.armor.ArmorSet;
+import com.groid.cinematics.armor.GroidArmorItem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.event.RenderArmEvent;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+
+/**
+ * A set's GeckoLib armor, with its glow layer, its {@code cape} bone (if any) swinging as the vanilla cape does, and its sleeve
+ * drawn over the player's own arm in first person (vanilla draws no armor there).
+ */
+public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
+    private HumanoidArm armOnly;  // while drawing the first-person arm: that arm's bone is the only one shown
+    private static boolean inHand;  // renderRightHand/LeftHand post the RenderArmEvent we handle: let that inner one through
+    public GroidArmorRenderer(ArmorSet set) {
+        super(new GeoModel<>() {
+            @Override public ResourceLocation getModelResource(GroidArmorItem item) { return set.geo(); }
+            @Override public ResourceLocation getTextureResource(GroidArmorItem item) { return set.texture(); }
+            @Override public ResourceLocation getAnimationResource(GroidArmorItem item) { return set.animation(); }
+        });
+        if (!set.glow()) return;
+        ResourceLocation glowTexture = set.glowTexture();
+        addRenderLayer(new GeoRenderLayer<>(this) {
+            @Override
+            public void render(PoseStack pose, GroidArmorItem item, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
+                               VertexConsumer buffer, float partialTick, int light, int overlay) {
+                RenderType glow = RenderType.eyes(glowTexture);
+                getRenderer().reRender(getDefaultBakedModel(item), pose, buffers, item, glow, buffers.getBuffer(glow), partialTick,
+                        0xF000F0, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+            }
+        });
+    }
+
+    @Override
+    public void preRender(PoseStack pose, GroidArmorItem item, BakedGeoModel model, MultiBufferSource buffers, VertexConsumer buffer,
+                          boolean isReRender, float partialTick, int light, int overlay, float r, float g, float b, float a) {
+        super.preRender(pose, item, model, buffers, buffer, isReRender, partialTick, light, overlay, r, g, b, a);
+        // negated: armor is drawn flipped in x and y, so a positive tilt here would swing the cape forward into the body
+        if (armOnly != null) {
+            setAllBonesVisible(false);
+            setBoneVisible(armOnly == HumanoidArm.RIGHT ? getRightArmBone() : getLeftArmBone(), true);
+        }
+        float swing = capeSwing(getCurrentEntity(), partialTick);
+        model.getBone("cape").ifPresent(cape -> cape.setRotX(-Mth.DEG_TO_RAD * swing));
+        // a cape hung in two halves (the Paladin's): the lower half trails the upper, always out behind it, with a slow ripple
+        model.getBone("lower").ifPresent(lower -> {
+            float age = getCurrentEntity() == null ? 0 : getCurrentEntity().tickCount + partialTick;
+            lower.setRotX(-Mth.DEG_TO_RAD * (swing * 0.6F + 3.0F + 3.0F * Mth.sin(age * 0.07F) + 2.0F * Mth.sin(age * 0.16F + 1.0F)));
+        });
+    }
+
+    /** First person: the player's arm as vanilla draws it, then this set's chestplate sleeve over it. On the Forge bus. */
+    public static void renderArm(RenderArmEvent e) {
+        if (inHand) return;
+        AbstractClientPlayer player = e.getPlayer();
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (!(chest.getItem() instanceof GroidArmorItem)
+                || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer skin)) return;
+        e.setCanceled(true);
+        inHand = true;
+        try {
+            if (e.getArm() == HumanoidArm.RIGHT) skin.renderRightHand(e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), player);
+            else skin.renderLeftHand(e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), player);
+        } finally {
+            inHand = false;
+        }
+        // the skin's model is now posed for the hand; the armor follows it
+        if (!(IClientItemExtensions.of(chest).getHumanoidArmorModel(player, chest, EquipmentSlot.CHEST, skin.getModel()) instanceof GroidArmorRenderer armor))
+            return;
+        armor.armOnly = e.getArm();
+        try {
+            armor.renderToBuffer(e.getPoseStack(), null, e.getPackedLight(), OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+        } finally {
+            armor.armOnly = null;
+        }
+    }
+
+    /** How far (degrees) the cape lifts back off the shoulders: vanilla's CapeLayer, from the lag of the player's cloak point. */
+    private static float capeSwing(Entity entity, float pt) {
+        if (!(entity instanceof AbstractClientPlayer p)) return entity != null && entity.isCrouching() ? 31.0F : 6.0F;
+        double dx = Mth.lerp(pt, p.xCloakO, p.xCloak) - Mth.lerp(pt, p.xo, p.getX());
+        double dy = Mth.lerp(pt, p.yCloakO, p.yCloak) - Mth.lerp(pt, p.yo, p.getY());
+        double dz = Mth.lerp(pt, p.zCloakO, p.zCloak) - Mth.lerp(pt, p.zo, p.getZ());
+        float yaw = Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * Mth.DEG_TO_RAD;
+        float lift = Mth.clamp((float) dy * 10.0F, -6.0F, 32.0F);
+        float back = Mth.clamp((float) (dx * Mth.sin(yaw) - dz * Mth.cos(yaw)) * 100.0F, 0.0F, 150.0F);
+        lift += Mth.sin(Mth.lerp(pt, p.walkDistO, p.walkDist) * 6.0F) * 32.0F * Mth.lerp(pt, p.oBob, p.bob);
+        if (p.isCrouching()) lift += 25.0F;
+        return 6.0F + back / 2.0F + lift;
+    }
+}

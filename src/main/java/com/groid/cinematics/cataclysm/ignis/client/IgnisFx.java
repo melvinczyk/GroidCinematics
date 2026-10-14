@@ -1,6 +1,7 @@
 package com.groid.cinematics.cataclysm.ignis.client;
 
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.fx.CineRenderTypes;
 import com.groid.cinematics.client.fx.Draw;
@@ -10,6 +11,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -34,6 +36,14 @@ public final class IgnisFx {
     public static final double GATE = 35.5;
     /** Ignis's orange, and his soul fire's blue. */
     public static final int FIRE_RGB = 0xFF8A2A, SOUL_RGB = 0x3FE0F0;
+
+    /** His voice is stacked this many times: one sound tops out at full volume (he was hard to hear at 1). */
+    public static final int VOICE_COPIES = 3;
+
+    /** One of his lines, at full voice volume. */
+    public static void line(String line, Vec3 p, Component who, int color) {
+        CineSound.line(com.groid.cinematics.cataclysm.ignis.IgnisBeats.BANK, line, p, who, color, VOICE_COPIES);
+    }
 
     private IgnisFx() {}
 

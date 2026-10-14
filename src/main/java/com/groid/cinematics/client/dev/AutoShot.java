@@ -50,6 +50,10 @@ public final class AutoShot {
     private static final int[][] PIECES = {{1, 0, 0, 0}, {2, 0, 0, 38}, {3, 47, 0, 0}, {4, 47, 0, 38}, {5, 0, 48, 0}, {6, 0, 48, 38}, {7, 47, 48, 0}, {8, 47, 48, 38}};
 
     static {
+        if (MODE.startsWith("harbingerarmor")) {  // always a superflat world
+            world = "armor_test";
+            flat = true;
+        }
         if (MODE.equals("host")) {            // Helvar's host: a flat world of its own
             world = "host_test";
             flat = true;
@@ -223,6 +227,15 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.startsWith("harbingerarmor")) {
+            LoreShots.harbingerArmorPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("host")) {
             LoreShots.hostPlan();
             step((mc, p) -> {

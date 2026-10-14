@@ -6,7 +6,6 @@ import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
-import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.Ember;
@@ -133,8 +132,8 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
             CataFx.ring(head, 0, 0, 6F, 40, 0xFFD27A, 0.8F, true, 1);
             CataFx.flat("minecraft:block.bell.resonate", 0.5F, 0.9F);
         }
-        if (t == b.quiet) CineSound.line(IgnisBeats.BANK, "death_quiet", head, IgnisIntroScript.NAME, 0xD8A070);
-        if (t == b.thanks) CineSound.line(IgnisBeats.BANK, "death_thanks", head, IgnisIntroScript.NAME, 0xD8A070);
+        if (t == b.quiet) IgnisFx.line("death_quiet", head, IgnisIntroScript.NAME, 0xD8A070);
+        if (t == b.thanks) IgnisFx.line("death_thanks", head, IgnisIntroScript.NAME, 0xD8A070);
         if (t == b.thanks + 16) {
             CataFx.at("minecraft:block.candle.extinguish", head, 2, 0.6F);
             for (int i = 0; i < 6; i++) {

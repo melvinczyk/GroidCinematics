@@ -358,8 +358,9 @@ VOICES = {
                        doubles=((-7, 0.22, 0.017), (-12, 0.15, 0.031))),
     'paladin:f_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.05),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
-    # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
-    'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.25, drive=1.7, room=(3.4, 0.28), air=0.0, doubles=((-5, 0.3, 0.012), (-9, 0.22, 0.026), (3, 0.12, 0.008))),
+    # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified,
+    # a little lower, a little chest. Single voice, no doubles choir, short dry room: he is a man, not a ghost.
+    'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
