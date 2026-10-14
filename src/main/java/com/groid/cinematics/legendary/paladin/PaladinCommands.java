@@ -23,13 +23,28 @@ public final class PaladinCommands {
                 }))
                 .then(Commands.literal("phase").executes(ctx -> {
                     var e = nearest(ctx.getSource());
-                    return e != null && PaladinDirector.phase(e) ? 1 : 0;
+                    boolean ok = e != null && PaladinDirector.phase(e);
+                    if (!ok) com.groid.cinematics.GroidCinematics.LOG.info("[cine] paladin phase by command refused: {}",
+                            e == null ? "no Paladin within 64 of " + ctx.getSource().getPosition() + "; tracked " + PaladinDirector.where() : "alive " + e.isAlive() + " at " + e.blockPosition());
+                    return ok ? 1 : 0;
                 }))
                 .then(Commands.literal("death").executes(ctx -> {
                     var src = ctx.getSource();
                     var e = nearest(src);
                     if (e == null) return 0;
-                    e.hurt(src.getEntity().damageSources().generic(), Float.MAX_VALUE);
+                    var dmg = src.getEntity().damageSources().generic();
+                    e.hurt(dmg, Float.MAX_VALUE);
+                    if (e.isAlive()) {
+                        // the mod caps any one blow and reads his health as max less the damage he has taken: all of it taken
+                        try {
+                            var f = net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedBoss.class.getDeclaredField("totalDamageTaken");
+                            f.setAccessible(true);
+                            f.setFloat(e, e.getMaxHealth() * 2F);
+                        } catch (ReflectiveOperationException ex) {
+                            com.groid.cinematics.GroidCinematics.LOG.warn("[cine] paladin death by command: {}", ex.toString());
+                        }
+                        e.die(dmg);
+                    }
                     return 1;
                 }))
                 .then(Commands.literal("quiet").then(Commands.literal("on").executes(ctx -> {

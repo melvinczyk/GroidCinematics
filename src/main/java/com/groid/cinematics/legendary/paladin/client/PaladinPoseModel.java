@@ -69,6 +69,12 @@ public final class PaladinPoseModel extends net.miauczel.legendary_monsters.enti
         rot("lowerarm2", -18F * w, 0, 0);
     }
 
+    /** The mod's sleep clip folds his legs under him but leaves the body where it stood: drop him onto his knees, {@code w} of the way. */
+    public void ground(float w) {
+        if (w <= 0F) return;
+        pos("root", 0, 9F * w, 0);
+    }
+
     /** The breath of a sleeping man, {@code k} of the way round (a slow rise and fall of the chest). */
     public void breathe(float k) {
         float b = (float) Math.sin(k * Mth.TWO_PI);

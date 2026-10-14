@@ -35,8 +35,8 @@ public final class LegendaryCompat {
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("obliterator")) com.groid.cinematics.client.dev.AutoShot.world = "obliterator_end";
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("paladin")) {
             com.groid.cinematics.client.dev.AutoShot.otherPlan = com.groid.cinematics.legendary.paladin.client.PaladinShots::plan;
-            // a fresh world each run (delete run/saves/paladin_crypt first): the crypt built by commands in the superflat
-            com.groid.cinematics.client.dev.AutoShot.world = "paladin_crypt";
+            // a fresh superflat each run (delete run/saves/paladin_arena first): his real boss room placed in it
+            com.groid.cinematics.client.dev.AutoShot.world = "paladin_arena";
             com.groid.cinematics.client.dev.AutoShot.flat = true;
         }
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.paladin.client.PaladinClientEvents.class);

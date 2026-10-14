@@ -33,6 +33,13 @@ final class PaladinActors {
      */
     static void knight(String key, Vec3 p, float face, float gold, float charred, float alpha, float tilt, PoseStack ps,
                        MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
+        knight(key, p, face, gold, charred, alpha, tilt, null, 0F, ps, buffers, cam, partial);
+    }
+
+    /** As above, the charred body playing {@code clip} (a {@link com.groid.cinematics.legendary.host.CharredCine} clip) {@code sec} in. */
+    static void knight(String key, Vec3 p, float face, float gold, float charred, float alpha, float tilt,
+                       @org.jetbrains.annotations.Nullable net.minecraft.client.animation.AnimationDefinition clip, float sec, PoseStack ps,
+                       MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         if (alpha <= 0.01F) return;
         Consumer<Entity> turn = e -> {
             if (e instanceof LivingEntity l) l.yBodyRot = face;
@@ -40,31 +47,30 @@ final class PaladinActors {
         if (gold > 0.01F) {
             Entity k = Ghost.actor(KNIGHT, key + "_g");
             if (k != null) {
-                Ghost.draw(k, p, face, 1F, col(0xFFE6B0, 0.85F * gold * alpha), ps, buffers, cam, partial, turn, false, false, tilt, true);
-                Ghost.draw(k, p, face, 1.02F, col(GOLD, 0.22F * gold * alpha), ps, buffers, cam, partial, turn, false, true, tilt, false);
+                Ghost.draw(k, p, face, 1F, col(0xFFE6B0, Math.min(1F, 1.2F * gold * alpha)), ps, buffers, cam, partial, turn, false, false, tilt, true);
+                Ghost.draw(k, p, face, 1.02F, col(GOLD, 0.16F * gold * alpha), ps, buffers, cam, partial, turn, false, true, tilt, false);
             }
         }
         if (charred > 0.01F) {
             Entity k = Ghost.actor(CHARRED, key + "_c");
             if (k == null) k = Ghost.actor("legendary_monsters:beheaded_knight", key + "_c");
             if (k != null) {
-                Ghost.draw(k, p, face, 1F, col(0xFFD2B8, 0.9F * charred * alpha), ps, buffers, cam, partial, turn, false, false, tilt, true);
-                Ghost.draw(k, p, face, 1.03F, col(EMBER, 0.20F * charred * alpha), ps, buffers, cam, partial, turn, false, true, tilt, false);
+                if (clip != null) com.groid.cinematics.legendary.host.CharredCine.pose(k, clip, sec);
+                Ghost.draw(k, p, face, 1F, col(0x9C8478, Math.min(1F, 1.2F * charred * alpha)), ps, buffers, cam, partial, turn, false, false, tilt, true);
+                Ghost.draw(k, p, face, 1.03F, col(EMBER, 0.08F * charred * alpha), ps, buffers, cam, partial, turn, false, true, tilt, false);
+                com.groid.cinematics.legendary.host.CharredCine.end();
             }
         }
     }
 
-    /** Helvar at {@code p} facing {@code face}, {@code alpha} present: a knight of cold light (nothing without Block Factory's Bosses). */
-    static boolean helvar(Vec3 p, float face, float alpha, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
-        if (alpha <= 0.01F) return false;
-        Entity h = Ghost.actor(HELVAR_BODY, "paladin_helvar");
-        if (h == null) return false;
-        Consumer<Entity> turn = e -> {
-            if (e instanceof LivingEntity l) l.yBodyRot = face;
-        };
-        Ghost.draw(h, p, face, 1F, col(0xB8D8F0, 0.55F * alpha), ps, buffers, cam, partial, turn, false, false, 0F, true);
-        Ghost.draw(h, p, face, 1.03F, col(HELVAR, 0.45F * alpha), ps, buffers, cam, partial, turn, false, true, 0F, false);
-        return true;
+    /**
+     * Helvar at {@code p} facing {@code face}, {@code alpha} present, doing {@code act} ({@link PaladinHelvar#WALK} etc.) {@code sec} into
+     * it, the gesture {@code gesture} of the way: his own body in his own clips. False without Block Factory's Bosses.
+     */
+    static boolean helvar(Vec3 p, float face, float alpha, int act, float sec, float gesture, PoseStack ps, MultiBufferSource.BufferSource buffers,
+                          Vec3 cam, float partial) {
+        if (alpha <= 0.01F || !net.minecraftforge.fml.ModList.get().isLoaded("block_factorys_bosses")) return false;
+        return PaladinHelvar.draw(p, face, alpha, act, sec, gesture, ps, buffers, cam, partial);
     }
 
     /** Orion as he was: his own body in his true skin, posed by {@code pose} (through our model, as the boss is), tinted {@code argb}. */
@@ -79,11 +85,19 @@ final class PaladinActors {
         PaladinStage.endEcho();
     }
 
-    /** Where knight {@code i} of {@code n} stands in the memory: two arcs behind and beside their warden, facing the way he faces. */
+    /** Where knight {@code i} stands in the memory: three ranks of four behind their warden, facing the way he faces. */
     static Vec3 rank(com.groid.cinematics.client.SceneCtx c, int i) {
         int row = i / 4, col = i % 4;
-        double r = (col - 1.5) * 2.1 * (row == 0 ? 1.0 : 1.25);
-        double f = row == 0 ? -1.9 - Math.abs(col - 1.5) * 0.5 : -4.0 - Math.abs(col - 1.5) * 0.6;
+        double r = (col - 1.5) * 2.3 + (row % 2 == 1 ? 0.6 : 0);
+        double f = -2.4 - row * 2.1;
+        return c.at(f, r, 0);
+    }
+
+    /** Where knight {@code i} stands in Helvar's wall: two rows across the hall between the warden and his new master. */
+    static Vec3 wall(com.groid.cinematics.client.SceneCtx c, int i) {
+        int row = i / 4, col = i % 4;
+        double r = (col - 1.5) * 2.6 + (row == 1 ? 1.3 : 0);
+        double f = 7.2 + row * 1.6;
         return c.at(f, r, 0);
     }
 }

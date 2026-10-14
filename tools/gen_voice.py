@@ -313,8 +313,10 @@ LINES = {
         'c_entered': 'Entered.',
         'o_mine': 'I am not yours.',
         'o_king': 'I held this gate for my king. I will never hold it for you.',
-        'o_now': "'Now i fight as..'",
-        'o_orion': "'..Orion, The Fractured Omen'",
+        # the curse takes his name (the user, 2026-10-14): the mod's own lines, in the curse's voice
+        'c_now': 'Now I fight as...',
+        # spoken without the mod's quote marks and leading dots (they made the clone swallow the name); the subtitle keeps them
+        'c_orion': 'Orion, the Fractured Omen.',
         # Released
         'f_i': "'I..'",
         'f_free': "'..Am Free..'",
@@ -350,7 +352,10 @@ VOICES = {
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
     # c_ the CURSE speaking through him, strongly deepened and distorted; f_ the freed ghost at death, the clone untouched
     'paladin': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
-    'paladin:c_': dict(pitch=-4.0, sub=0.32, drive=2.4, room=(2.8, 0.26)),
+    # the curse (the user, 2026-10-14: more distorted, then "a little too distorted"): lower, driven, a quiet choir of itself behind it,
+    # a touch of a low tone beaten into it
+    'paladin:c_': dict(pitch=-4.5, sub=0.36, drive=3.0, room=(3.0, 0.28), ring=(48.0, 0.2),
+                       doubles=((-7, 0.22, 0.017), (-12, 0.15, 0.031))),
     'paladin:f_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.05),
     # machine: a voice designed from a description (no recording), then a vocoder, a sub layer and a second, flat synthetic voice under it, in a void
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified, a little lower, a little chest
@@ -392,6 +397,7 @@ DIRECTION = {
     'az_last': AZAZEL + 'Fading away, a last whisper, still smug, a promise.',
     'p_read': PALADIN + 'Reading an entry aloud from a ledger: cold, flat, clerical, unhurried, almost bored, to yourself.',
     'p_plea': PALADIN + 'Tortured, forcing the words out against the curse: a broken plea, quiet, shaking, breath between the words, not shouted.',
+    'p_claim': PALADIN + 'Something cold and ancient wearing a man and taking his name for its own: slow, low, triumphant and cruel, every word savoured.',
     'p_take': PALADIN + 'Reclaiming your own name: low and defiant, each word deliberate and hard-won, rising in strength.',
     'p_tell': PALADIN + 'Telling an old story to a stranger by a fire: slow, weary, gentle and grave, an old knight remembering, quiet, never theatrical.',
     'p_grief': PALADIN + 'Remembering the worst day of your life: low, slow, heavy with grief held down, the voice nearly breaking but not breaking.',
@@ -495,8 +501,8 @@ MOOD = {
         'c_slain': 'p_read', 'c_soul': 'p_read', 'c_shadow': 'p_read', 'c_entered': 'p_read',
         'o_gate': 'p_tell', 'o_kingdom': 'p_tell', 'o_warden': 'p_tell', 'o_helvar': 'p_tell', 'o_souls': 'p_tell',
         'o_burn': 'p_grief', 'o_curse': 'p_grief',
-        'o_plea': 'p_plea', 'o_now': 'p_plea',
-        'o_mine': 'p_take', 'o_king': 'p_take', 'o_orion': 'p_take',
+        'o_plea': 'p_plea', 'c_now': 'p_claim', 'c_orion': 'p_claim',
+        'o_mine': 'p_take', 'o_king': 'p_take',
         'f_i': 'p_free', 'f_free': 'p_free', 'f_thanks': 'p_free', 'f_name': 'p_free',
         'f_knights': 'p_firm', 'f_rest': 'p_firm',
     },
@@ -672,6 +678,10 @@ def treat(y, v):
     voice = signal.lfilter(b, a, voice)
     # burnt: soft saturation, and a breath of crackle riding the voice's own loudness
     voice = np.tanh(voice * v['drive']) / np.tanh(v['drive'])
+    # ring: the voice beaten against a low tone, half of it (a metallic, inhuman grain: the curse speaking through a man)
+    if v.get('ring'):
+        hz, mix = v['ring']
+        voice = voice * (1 - mix + mix * np.sin(2 * np.pi * hz * np.arange(len(voice)) / sr))
     env = np.abs(signal.hilbert(voice))
     b, a = signal.butter(1, 30 / (SR / 2), 'low')
     env = signal.lfilter(b, a, env)
@@ -902,6 +912,10 @@ def treat_clone(y, v, chorus=False):
     b, a = signal.butter(2, 160 / (sr / 2), 'low')
     voice = voice + 0.35 * signal.lfilter(b, a, voice)
     voice = np.tanh(voice * v['drive']) / np.tanh(v['drive'])
+    # ring: the voice beaten against a low tone, half of it (a metallic, inhuman grain: the curse speaking through a man)
+    if v.get('ring'):
+        hz, mix = v['ring']
+        voice = voice * (1 - mix + mix * np.sin(2 * np.pi * hz * np.arange(len(voice)) / sr))
     seconds, wet = v['room']
     if chorus:
         seconds, wet = 4.0, 0.42
@@ -1235,7 +1249,11 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         heard = next((t['heard'] for t in info['takes'] if t['k'] == k), '')
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
-        y = cut_lead_burst(y, CLONE_SR)
+        # a short sound and a pause at the start is a scrap of the reference -- unless Whisper heard the line's own first word
+        # there ("Orion... the Fractured Omen": the name, then a breath; cutting it took the name off the line)
+        want, got = norm_words(speakable_clone(LINES[boss][line])), norm_words(heard)
+        if not (want and got and same_word(want[0], got[0])):
+            y = cut_lead_burst(y, CLONE_SR)
         y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09): every
                                                 # line now, it was once only some of Helvar's, and any line could end hard
         y = trim(y, CLONE_SR)

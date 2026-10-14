@@ -45,67 +45,74 @@ public final class PaladinBeats {
             Map.entry("o_gate", 130), Map.entry("o_kingdom", 120), Map.entry("o_warden", 84), Map.entry("o_helvar", 120),
             Map.entry("o_souls", 72), Map.entry("o_burn", 124), Map.entry("o_curse", 140), Map.entry("helvar:p_gate", 66),
             Map.entry("c_slain", 46), Map.entry("c_soul", 52), Map.entry("o_plea", 120), Map.entry("c_shadow", 96),
-            Map.entry("c_entered", 26), Map.entry("o_mine", 36), Map.entry("o_king", 92), Map.entry("o_now", 36),
-            Map.entry("o_orion", 84), Map.entry("f_i", 20), Map.entry("f_free", 50), Map.entry("f_thanks", 38),
+            Map.entry("c_entered", 26), Map.entry("o_mine", 36), Map.entry("o_king", 92), Map.entry("c_now", 36),
+            Map.entry("c_orion", 84), Map.entry("f_i", 20), Map.entry("f_free", 50), Map.entry("f_thanks", 38),
             Map.entry("f_knights", 70), Map.entry("f_rest", 80), Map.entry("f_name", 76));
 
     /**
-     * <b>The Cursed Oath</b>: the player comes on him kneeling asleep on his sword in the crypt. Orion speaks from inside the armour and
-     * the gate shows what it kept: a memory in gold — the kingdom's knights in their ranks, their warden at their head; Helvar walking
-     * in from the dark; the knights' souls torn out of them one by one and the bodies standing again, charred, his; Orion's charge, and
-     * the seal Helvar stamps on him that throws him to his knees — the same kneel the player found him in. Back in the crypt the curse
-     * reads the mod's own lines over him, Orion begs to be freed before it wields him, and he rises in the mod's own awakening as the
-     * curse takes him. POSSESSED PALADIN / The Cursed Oath.
+     * <b>The Cursed Oath</b>: the player finds him slumped on his knees over his sword in the crypt, a wreck that barely lifts its head.
+     * Orion speaks from inside the armour, and the gate shows what it kept — a memory in gold: the kingdom's army in its ranks, its
+     * warden walking the line; the horn, the cold, and Helvar walking in out of the dark; the knights' souls torn out one by one, the
+     * bodies standing again charred and marching to make a wall for him; Orion carving into them and leaping at Helvar; the seal that
+     * flings him back to his knees — the kneel the player found him in — and Helvar marching away with the army he stole. Back in the
+     * crypt the curse reads its lines over him, Orion begs to be freed, and the curse hauls the body up like a puppet. POSSESSED
+     * PALADIN / The Cursed Oath.
      */
     public static final class Wake {
         /** Black to the first shot (the fade is over this). */
         public final int fade = 40;
-        /** "Another one at the gate..." — Orion, from inside the armour. */
-        public final int gate = 130;
-        /** The memory opens: a gold flash, the lamps flare, the kingdom's knights stand up in their ranks round their warden. */
-        public final int memory = gate + len("o_gate") + 24;
+        /** "Another one at the gate..." — Orion, from inside the armour, barely lifting his head. */
+        public final int gate = 150;
+        /** The memory opens: a gold flash, the kingdom's horn, the army in its ranks, the warden walking the line. */
+        public final int memory = gate + len("o_gate") + 20;
         /** "This was a kingdom of the Builders..." */
-        public final int kingdom = memory + 40;
-        /** "I was its warden..." — his sword raised, the ranks answering. */
-        public final int warden = kingdom + len("o_kingdom") + 24;
-        /** Helvar walks in out of the dark (the light goes cold) — "Then Helvar came..." */
-        public final int helvar = warden + len("o_warden") + 30;
-        /** "He had no use for our land. He wanted my knights." */
-        public final int souls = helvar + len("o_helvar") + 20;
-        /** The first soul torn out (one knight every {@link #THEFT_STEP} ticks; each body stands again, charred). */
-        public final int theft = souls + len("o_souls") + 10;
+        public final int kingdom = memory + 30;
+        /** "I was its warden..." — he stops, turns to them and raises his sword; the ranks answer. */
+        public final int warden = kingdom + len("o_kingdom") + 16;
+        /** The cold: a gust through the hall, the gold light gone blue, a war horn out of the dark. */
+        public final int cold = warden + len("o_warden") + 20;
+        /** "Then Helvar came..." — he walks in out of the fog, seven blocks of him. */
+        public final int helvar = cold + 30;
+        /** He stops before the warden. */
+        public final int arrive = cold + 150;
+        /** "He had no use for our land. He wanted my knights." — his hand rises. */
+        public final int souls = Math.max(helvar + len("o_helvar") + 16, arrive + 10);
+        /** The first soul torn out (one knight every {@link #THEFT_STEP} ticks); each body stands again charred and marches to his wall. */
+        public final int theft = souls + 30;
         /** "He tore out their souls... and they rose again, burning..." */
-        public final int burn = theft + 24;
-        /** Orion charges him (the mod's jump slash). */
-        public final int charge = Math.max(burn + len("o_burn") + 20, theft + THEFT_STEP * KNIGHTS + 20);
-        /** Helvar's hand: the seal stamps on Orion's chest and throws him to his knees. */
-        public final int sealed = charge + 40;
+        public final int burn = theft + 20;
+        /** Orion carves into the wall (the mod's own combos). */
+        public final int fight = Math.max(burn + len("o_burn") + 10, theft + THEFT_STEP * KNIGHTS + 40);
+        /** He leaps at Helvar: the jump slash, slowed. */
+        public final int leap = fight + 140;
+        /** Helvar's seal: it hits him in the air and flings him back to his knees. */
+        public final int sealed = leap + 60;
         /** Helvar: "Keep your gate, warden. Forever." */
-        public final int verdict = sealed + 30;
-        /** "For standing against him, he sealed me in my own armour..." */
-        public final int curse = verdict + lenHelvar("p_gate") + 20;
-        /** The memory dissolves, the kneeling warden crossfading into the sleeper (the same kneel). */
-        public final int back = curse + len("o_curse") + 20;
+        public final int verdict = sealed + 40;
+        /** "For standing against him, he sealed me in my own armour..." — Helvar marches away with his new legion. */
+        public final int curse = verdict + lenHelvar("p_gate") + 16;
+        /** The memory dissolves into the crypt, the same kneel. */
+        public final int back = curse + len("o_curse") + 30;
         /** A crypt lamp goes out and the curse speaks over him: "One was slain.." */
-        public final int slain = back + 60;
+        public final int slain = back + 50;
         /** The second lamp: "A Soul Trapped.." */
         public final int soul = slain + len("c_slain") + 30;
-        /** The seal stamps itself on his breastplate, here and now. */
+        /** The seal burns on his breastplate, here and now. */
         public final int seal = soul + len("c_soul") + 30;
         /** "When the curse wakes, it wields me... free me." */
-        public final int plea = seal + 46;
-        /** He rises: the mod's own awakening (10.2 s), the gold of him going cold as the curse takes the body. */
-        public final int rise = plea + len("o_plea") + 26;
-        /** The curse answers: "A Shadow will cover the stars once again" — the crypt floods blue, the last lamp dies. */
+        public final int plea = seal + 40;
+        /** The curse hauls him up: the mod's own awakening under it, jerked like a puppet, head hanging. */
+        public final int rise = plea + len("o_plea") + 30;
+        /** The curse answers: "A Shadow will cover the stars once again" — his head snaps up, the crypt floods blue. */
         public final int shadow = rise + 150;
         /** POSSESSED PALADIN / The Cursed Oath. */
         public final int title = shadow + len("c_shadow") + 10;
-        /** Let go (standing, awake: the fight is the player's). */
+        /** Let go (the fight is the player's). */
         public final int release = title + 110;
         public final int end = release + 10;
 
         /** The knights of the kingdom in the memory, and the ticks between their souls being taken. */
-        public static final int KNIGHTS = 8, THEFT_STEP = 16;
+        public static final int KNIGHTS = 8, THEFT_STEP = 14, HOST = 4;
     }
 
     /**
@@ -123,57 +130,66 @@ public final class PaladinBeats {
 
     /**
      * <b>Orion</b>: his half health is crossed and the mod moves him to his second phase; the scene holds him for it. The seal stamps
-     * again ("Entered." — the curse); the gold of his knights flickers round him for a breath, and the man answers ("I am not yours."
-     * / "I held this gate for my king..."); he tears the curse's skin off in the mod's own phase clip, wings out, takes his name back
-     * (the mod's own talk, verbatim: "Now i fight as.. / ..Orion, The Fractured Omen") and comes on guard with a cut of the blade.
+     * again ("Entered." — the curse) and Helvar's shade stands up out of the dark at his back, cold, its hand on him; the curse drags
+     * him down to a knee on strings of ink. Behind him, gold, the knights he led stand in their ranks for a breath, and the man answers
+     * ("I am not yours." / "I held this gate for my king...") and stands against the strings — and loses: in the mod's own phase clip
+     * the shade pours into him, his red second form comes through (the mod's phase 2, set at {@link #torn}), his knights burn back to
+     * charred, and the curse takes his name (the mod's own talk, in the curse's voice: "Now i fight as.. / ..Orion, The Fractured
+     * Omen") and comes on guard with a cut of the blade.
      */
     public static final class Phase {
-        /** Hard cut in: the seal stamps. "Entered." (the curse). */
+        /** Hard cut in: the seal stamps, Helvar's shade rises at his back. "Entered." (the curse). */
         public final int stamp = 30;
-        /** His knights, gold, round him for a breath. */
-        public final int flicker = stamp + len("c_entered") + 10;
-        /** "I am not yours." (Orion). */
-        public final int mine = flicker + 30;
-        /** "I held this gate for my king. I will never hold it for you." */
+        /** The curse's strings drag him down to a knee. */
+        public final int grip = stamp + len("c_entered") + 20;
+        /** His knights, gold, stand in their ranks behind him. */
+        public final int memory = grip + 44;
+        /** "I am not yours." (Orion) — the head comes up. */
+        public final int mine = memory + 34;
+        /** "I held this gate for my king. I will never hold it for you." — he stands against the strings. */
         public final int king = mine + len("o_mine") + 24;
         /** The mod's own second-phase clip (7.38 s): the wings out, the curse's hold torn. */
         public final int morph = king + len("o_king") + 24;
-        /** "Now i fight as.." (the mod's line: his name taken back). */
+        /** The curse wins: the shade poured into him, his red form, the knights burned back to charred. */
+        public final int torn = morph + 44;
+        /** "Now i fight as.." (the mod's line, the curse taking his name). */
         public final int now = morph + 150;
         /** "..Orion, The Fractured Omen" — the name stands over him. */
-        public final int orion = now + len("o_now") + 10;
+        public final int orion = now + len("c_now") + 10;
         /** A cut of the blade (the mod's sword slam), then on guard. */
         public final int cut = orion + 24;
         /** Let go, second phase, the fight on. */
-        public final int release = orion + len("o_orion") + 70;
+        public final int release = orion + len("c_orion") + 70;
         public final int end = release + 8;
     }
 
     /**
      * <b>Released</b>: he dies and the mod's own death animation is held at {@link #HOLD} (it removes him at 100) while ours plays.
-     * The curse is gone with the body: only Orion speaks, and he is free. His soul rises out of him in his own true skin (the mod's
-     * paladin_of_justice) and thanks the warrior; his knights stand out of the dark round him, still charred, still Helvar's, and he
-     * asks the warrior to give them the same rest. For a breath they are gold again and kneel to their warden; and the man remembers
-     * the kingdom's name. The lamps come back to life and the title stands.
+     * The curse is gone with the body: the seal on his breastplate cracks and burns out, the strings of ink tear out of him into the
+     * dark, and only Orion speaks, free. His soul rises out of him in his own true skin (the mod's paladin_of_justice) and thanks the
+     * warrior; his knights stand up out of the floor round him, still charred, still Helvar's, and turn and march away into the dark;
+     * he calls after them and asks the warrior to give them the same rest. They stop, turn back, and for a breath are gold again and
+     * kneel to their warden; the kingdom's gold comes up round them and the man remembers its name. The lamps come back to life and
+     * the title stands.
      */
     public static final class Death {
         /** The mod's own death clock held here (it removes him at 100): his wreck lies through our scene. */
         public static final int HOLD = 99;
         /** "I.." (the mod's line, verbatim). */
         public final int iAm = 80;
-        /** "..Am Free.." */
+        /** "..Am Free.." — the seal cracks, the curse's strings tear out of him. */
         public final int free = iAm + len("f_i") + 30;
         /** "Thank you, warrior." — the soul rises out of the wreck. */
         public final int thanks = free + len("f_free") + 40;
-        /** His knights stand out of the dark round him, charred. */
+        /** His knights stand up out of the floor round him, charred. */
         public final int knights = thanks + len("f_thanks") + 40;
-        /** "My knights still march for him... burning." */
-        public final int march = knights + 40;
-        /** "Find them, warrior. Give them the rest you gave me." */
+        /** "My knights still march for him... burning." — they turn and march away into the dark. */
+        public final int march = knights + 50;
+        /** "Find them, warrior. Give them the rest you gave me." — they stop, and turn back to him. */
         public final int rest = march + len("f_knights") + 24;
         /** For a breath they are gold again, and kneel to him. */
         public final int kneel = rest + len("f_rest") + 10;
-        /** "I remember its name now... I remember." */
+        /** "I remember its name now... I remember." — the kingdom's gold round them. */
         public final int name = kneel + 60;
         /** The soul column: the lamps of the crypt flare back to life, gold. */
         public final int rise = name + len("f_name") + 30;
