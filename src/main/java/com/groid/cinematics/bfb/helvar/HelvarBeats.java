@@ -161,18 +161,27 @@ public final class HelvarBeats {
     }
 
     /**
-     * Entered: his death (Block Factory's revenge_to_death, held at its end). He drops; his sword is planted; the candles go
-     * out one by one back towards the door. "So. This is what they felt." "Master Azazel... you swore the door would hold." From
-     * far below, many voices: "Rise." He lifts his head towards it, and does not answer; he comes apart into souls that sink
-     * into the floor. And he is not dead: the souls rise out of the floor and gather, and he stands again, an Echo of himself, the
-     * same body (no drops, no end: Block Factory's death is only let go when the Echo falls). {@code fin}: the Echo's own death,
-     * wordless: the candles go out, he comes apart, HELVAR, Entered.
+     * His death, twice (docs/HELVAR_ENDGAME.md). Block Factory's {@code dead} state is held through both.
+     * <p><b>The Echo rises</b> ({@code fin} false, {@link #DEATH}): he drops; the candles go out; "So. This is what they felt."
+     * "Master Azazel... you swore the door would hold." His body sinks into the floor. Black. From below, Azazel: "Rise." The ground
+     * shakes; souls burst up out of it and gather into a great ball over his place; it bursts, and he stands in it, spectral: "Nothing
+     * that comes to me ever leaves. Not even me." HELVAR, The Echo. The same body is revived on the release (never let die).
+     * <p><b>Entered</b> ({@code fin} true, {@link #FINAL}): the Echo on his knee. "No... This was supposed to be MY kingdom!" "I wrote
+     * every name in that book... and not one of them was ever mine." Light cracks through him and he bursts into souls. A vision of the
+     * Overworld at dawn: the kept go home (villagers walk back, the Charred and the Kept fall and their souls go up). Back in the dark
+     * hall, Azazel's face over the place he died: "What a fool." "He held my gate... and called it his kingdom." HELVAR, Entered;
+     * Block Factory's death is let through on the release.
      */
     public static final class Death {
         /** His death state's length in Block Factory (he is removed when it is over): held until our release. */
         public static final int STATE = 155;
         public final boolean fin;
-        public final int fall = 0, felt, teacher, dark, rise, answer, sink, gather, stand, title, release, end;
+        public final int fall = 0;
+        // the Echo rises
+        public final int felt, teacher, sink, dark, rise, shake, erupt, ball, burst, speak;
+        // Entered
+        public final int rage, ledger, crack, vision, vision2, back, azazel, fool, gate, gone;
+        public final int title, release, end;
 
         public Death() {
             this(false);
@@ -180,29 +189,37 @@ public final class HelvarBeats {
 
         public Death(boolean fin) {
             this.fin = fin;
-            if (fin) {
-                felt = 40;
-                teacher = felt + 30;
-                dark = teacher + 30;
-                rise = dark + 20;
-                answer = rise + 20;
-                sink = answer + 10;
-                gather = stand = sink;
-                title = sink + 40;
-                release = title + 40;
-                end = release + 30;
-            } else {
+            if (!fin) {
                 felt = 70;
                 teacher = felt + len("felt", 50) + 22;
-                dark = teacher + len("master", 66) + 16;
-                rise = dark + 30;
-                answer = rise + VoiceBank.ticks("azazel", "h_rise", 50) + 20;
-                sink = answer + 30;
-                gather = sink + 60;
-                stand = gather + 70;
-                title = stand + 10;
+                sink = teacher + len("master", 66) + 12;
+                dark = sink + 50;
+                rise = dark + 16;
+                shake = rise + VoiceBank.ticks("azazel", "h_rise", 40) + 8;
+                erupt = shake + 50;
+                ball = erupt + 24;
+                burst = ball + 80;
+                speak = burst + 36;
+                title = speak + len("x_rise", 80) + 10;
                 release = title + 50;
+                end = release + 20;
+                rage = ledger = crack = vision = vision2 = back = azazel = fool = gate = gone = end;
+            } else {
+                rage = 40;
+                ledger = rage + len("x_kingdom", 60) + 18;
+                crack = ledger + len("x_ledger", 90) + 6;
+                burst = crack + 40;
+                vision = burst + 34;
+                vision2 = vision + 110;
+                back = vision2 + 120;
+                azazel = back + 40;
+                fool = azazel + 30;
+                gate = fool + VoiceBank.ticks("azazel", "h_fool", 30) + 14;
+                gone = gate + VoiceBank.ticks("azazel", "h_gate", 70) + 20;
+                title = gone + 10;
+                release = title + 40;
                 end = release + 30;
+                felt = teacher = sink = dark = rise = shake = erupt = ball = speak = 0;
             }
         }
     }

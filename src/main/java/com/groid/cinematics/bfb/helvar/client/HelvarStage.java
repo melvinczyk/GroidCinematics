@@ -29,6 +29,11 @@ public final class HelvarStage {
             return 0;
         }
 
+        /** Drawn as a spirit, blue (the Echo). */
+        default boolean spirit(SceneCtx c, float time) {
+            return false;
+        }
+
         /** Soul-light over him, 0..1 (his armour lit from inside). */
         default float glow(SceneCtx c, float time) {
             return 0;

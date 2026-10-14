@@ -64,7 +64,10 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
     @Override
     public Color getRenderColor(UnderworldKnightEntity e, float partial, int light) {
         float al = alpha(e, partial);
-        if (echo(e)) return Color.ofRGBA(0.6F, 0.9F, 1F, al);          // a spirit, lit blue
+        HelvarStage.Acting act = acting(e);
+        SceneCtx c = ClientScenes.ctx();
+        boolean spirit = act != null && c != null ? act.spirit(c, c.time(partial)) : echo(e);
+        if (spirit) return Color.ofRGBA(0.35F, 0.65F, 1F, al);          // a spirit, lit blue
         return al >= 1 ? Color.WHITE : Color.ofRGBA(1F, 1F, 1F, al);
     }
 
