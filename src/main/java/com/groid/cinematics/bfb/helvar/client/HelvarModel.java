@@ -66,8 +66,11 @@ public final class HelvarModel extends CustomEntityGeoModel<UnderworldKnightEnti
         super.setCustomAnimations(e, instanceId, state);
         for (String name : TRACKED) getBone(name).ifPresent(b -> b.setTrackingMatrices(true));
         SceneCtx c = ClientScenes.ctx();
-        if (c == null || !(ClientScenes.script() instanceof HelvarStage.Acting acting) || c.subject() != e) return;
-        HelvarAnims.Frame f = acting.frame(c, e, c.time(Minecraft.getInstance().getFrameTime()));
+        HelvarAnims.Frame f = HelvarStage.echoFrame(e);
+        if (f == null) {
+            if (c == null || !(ClientScenes.script() instanceof HelvarStage.Acting acting) || c.subject() != e) return;
+            f = acting.frame(c, e, c.time(Minecraft.getInstance().getFrameTime()));
+        }
         if (f == null || f.weight <= 0) return;
         float w = Mth.clamp(f.weight, 0, 1);
         if (f.additive) {

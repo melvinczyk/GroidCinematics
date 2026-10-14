@@ -129,11 +129,17 @@ public final class AutoShot {
 
     private static void openWorld(Minecraft mc) {
         worldAsked = true;
-        boolean exists = mc.getLevelSource().levelExists(world);
-        GroidCinematics.LOG.info("[autoshot] {} world {}", exists ? "opening" : "creating", world);
-        if (exists) {
-            mc.createWorldOpenFlows().loadLevel(mc.screen, world);
-        } else {
+        // a fresh world every run: the last one's leftovers (sleeping bosses, scenes saved mid-way) never leak into this one
+        if (mc.getLevelSource().levelExists(world)) {
+            try (var access = mc.getLevelSource().createAccess(world)) {
+                access.deleteLevel();
+                GroidCinematics.LOG.info("[autoshot] deleted old world {}", world);
+            } catch (Exception e) {
+                GroidCinematics.LOG.warn("[autoshot] could not delete old world {}: {}", world, e.toString());
+            }
+        }
+        GroidCinematics.LOG.info("[autoshot] creating world {}", world);
+        {
             GameRules rules = new GameRules();
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);

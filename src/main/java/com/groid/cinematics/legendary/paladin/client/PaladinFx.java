@@ -27,6 +27,10 @@ final class PaladinFx {
     static final int DEEP = 0x1B3A5C;
     /** A soul let go: pale gold-white. */
     static final int SOUL = 0xFFF3C4;
+    /** The charred: the ember the stolen knights burn with in Helvar's legion. */
+    static final int EMBER = 0xFF6A2A;
+    /** The memory's warm grade: an old gold, like light through dust. */
+    static final int MEMORY = 0xE8C57A;
     /** The ink the ledger writes with: near-black with a blue edge. */
     static final int INK = 0x0B0E14;
     static final int WHITE = 0xFFFFFFFF;
@@ -36,6 +40,12 @@ final class PaladinFx {
     /** His line, at {@code p} (the subtitle bar and the voice bank together: never called from the scripts' CineSound directly). */
     static void line(String line, Vec3 p, Component who, int color) {
         CineSound.line(com.groid.cinematics.legendary.paladin.PaladinBeats.BANK, line, p, who, color);
+    }
+
+    /** Helvar's own line (his bank), heard in the memory. */
+    static void helvarLine(String line, Vec3 p, int color) {
+        CineSound.line(com.groid.cinematics.legendary.paladin.PaladinBeats.HELVAR_BANK, line, p,
+                Component.translatable("cine.groidcinematics.paladin.helvar"), color);
     }
 
     /** One of the mod's own combat sounds, in the world at {@code p}. */
@@ -241,5 +251,52 @@ final class PaladinFx {
             ATTACK = "legendary_monsters:posessed_paladin_attack",
             ATTACK2 = "legendary_monsters:posessed_paladin_attack2",
             ATTACK3 = "legendary_monsters:posessed_paladin_attack3",
-            ROLL = "legendary_monsters:posessed_paladin_roll";
+            ROLL = "legendary_monsters:possessed_paladin_roll",
+            SPIN = "legendary_monsters:posessed_paladin_spin";
+
+    /**
+     * A memory's own space: the world veiled out of sight ({@code k} of the way), the depth cleared once it is mostly gone so what the
+     * memory draws next is never hidden by the room it is played in, and a floor of the memory's own laid at {@code floor}'s height.
+     * {@code top}/{@code bottom}: the void's colour above and below the horizon; {@code ground}: the floor's.
+     */
+    static void vision(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 floor, float k, int top, int bottom, int ground) {
+        if (k <= 0.01F) return;
+        buffers.endBatch();
+        org.joml.Matrix4f m = ps.last().pose();
+        VertexConsumer v = buffers.getBuffer(CineRenderTypes.veil());
+        float r = 60F;
+        int ct = col(top, k), cb = col(bottom, k);
+        float[][] faces = {
+                {-r, -r, -r, r, -r, -r, r, r, -r, -r, r, -r}, {-r, -r, r, -r, r, r, r, r, r, r, -r, r},
+                {-r, -r, -r, -r, r, -r, -r, r, r, -r, -r, r}, {r, -r, -r, r, -r, r, r, r, r, r, r, -r},
+                {-r, r, -r, r, r, -r, r, r, r, -r, r, r}, {-r, -r, -r, -r, -r, r, r, -r, r, r, -r, -r}};
+        for (float[] f : faces) {
+            for (int i = 0; i < 4; i++) {
+                float y = f[i * 3 + 1];
+                int cc = y > 0 ? ct : cb;
+                v.vertex(m, f[i * 3], y, f[i * 3 + 2]).color((cc >> 16) & 255, (cc >> 8) & 255, cc & 255, (cc >>> 24) & 255).endVertex();
+            }
+        }
+        buffers.endBatch(CineRenderTypes.veil());
+        if (k < 0.5F) return;
+        com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, net.minecraft.client.Minecraft.ON_OSX);
+        VertexConsumer g = buffers.getBuffer(CineRenderTypes.floor());
+        float y = (float) (floor.y - cam.y) + 0.01F, x0 = (float) (floor.x - cam.x), z0 = (float) (floor.z - cam.z), s = 70F;
+        int cg = col(ground, k);
+        int gr = (cg >> 16) & 255, gg = (cg >> 8) & 255, gb = cg & 255, ga = (cg >>> 24) & 255;
+        g.vertex(m, x0 - s, y, z0 - s).color(gr, gg, gb, ga).endVertex();
+        g.vertex(m, x0 - s, y, z0 + s).color(gr, gg, gb, ga).endVertex();
+        g.vertex(m, x0 + s, y, z0 + s).color(gr, gg, gb, ga).endVertex();
+        g.vertex(m, x0 + s, y, z0 - s).color(gr, gg, gb, ga).endVertex();
+        buffers.endBatch(CineRenderTypes.floor());
+    }
+
+    /** A handheld camera: {@code eye} drifting as a held camera does (slow sway and a little breath), {@code amp} blocks of it. */
+    static Vec3 handheld(Vec3 eye, float time, float amp) {
+        if (amp <= 0F) return eye;
+        double x = Math.sin(time * 0.071) * 0.6 + Math.sin(time * 0.193 + 1.3) * 0.3 + Math.sin(time * 0.53 + 0.4) * 0.1;
+        double y = Math.sin(time * 0.089 + 2.1) * 0.5 + Math.sin(time * 0.241 + 0.7) * 0.35 + Math.sin(time * 0.61) * 0.15;
+        double z = Math.sin(time * 0.063 + 4.2) * 0.6 + Math.sin(time * 0.177 + 2.9) * 0.4;
+        return eye.add(x * amp, y * amp, z * amp);
+    }
 }

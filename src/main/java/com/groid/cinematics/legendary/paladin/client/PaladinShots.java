@@ -6,21 +6,27 @@ import com.groid.cinematics.legendary.paladin.PaladinBeats;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Dev: AutoShot's {@code paladin*} modes. The Possessed Paladin's arena is wherever he sleeps — a sealed crypt, built by commands in
- * the superflat (deepslate room, no light of its own: the scenes light it), so that is where he is filmed:
+ * Dev: AutoShot's {@code paladin*} modes, filmed in his real boss room (Legendary Monsters' Collapsed Kingdom arena, placed whole in the
+ * superflat): that is where every scene of his plays.
  * <ul>
  * <li>{@code paladin}: the full run on one Paladin — the Cursed Oath (a sleeping summon, woken by the join), Orion (his phase by
  *     command), Released (killed).</li>
- * <li>{@code paladinwake}: the Cursed Oath alone (the sleeping summon).</li>
+ * <li>{@code paladinwake}: the Cursed Oath alone (the structure's own sleeper, woken by the approach).</li>
  * <li>{@code paladinshort}: the stinger (a Paladin summoned already awake).</li>
  * <li>{@code paladinphase}: Orion alone (a quiet awake summon, then the phase by command).</li>
+ * <li>{@code paladinlate}: Orion then Released, on one Paladin (a quiet awake summon).</li>
  * <li>{@code paladindeath}: Released alone (a quiet awake summon, then killed).</li>
  * </ul>
  */
 public final class PaladinShots {
-    /** The crypt: floor level y 5 (the floor blocks fill y 4), sealed at y 17, the sleeper at the middle. */
-    static final int X = 6000, Z = 6000;
-    static final double CX = X + 0.5, CZ = Z + 0.5;
+    /**
+     * His real boss room: Legendary Monsters' own {@code collapsed_kingdom_arena} template placed whole (its walls, its sleeping guards and
+     * apostles, the sleeping Paladin where the structure puts him), its corner here. He sleeps at template (23.5, 4, 28.5), so at
+     * ({@link #CX}, {@link #Y}, {@link #CZ}); the room is an oval about 40 across and 24 deep round him, its ceiling 17 over the floor.
+     */
+    static final int OX = 6000, OY = 60, OZ = 6000;
+    static final double CX = OX + 23.5, CZ = OZ + 28.5;
+    static final int Y = OY + 4;
 
     private PaladinShots() {}
 
@@ -38,6 +44,12 @@ public final class PaladinShots {
                 quietSummon();
                 phase();
             }
+            case "paladinlate" -> {
+                // his second phase and his death, on one Paladin
+                quietSummon();
+                phase();
+                death();
+            }
             case "paladindeath" -> {
                 quietSummon();
                 death();
@@ -54,53 +66,52 @@ public final class PaladinShots {
         });
     }
 
-    /** The crypt: gamerules, the room built around the spot, the player inside it in the dark. */
+    /** The arena: gamerules, the real room placed with the director quiet, the player standing in it 8 blocks before the sleeper. */
     private static void arrive() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "gamerule screenShake false");
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "groidcine paladin quiet off");
-            // hovering over the future crypt: the fills happen with the chunks loaded
-            AutoShot.cmd(p, "tp @s " + X + " 20 " + Z + " 180 90");
+            AutoShot.cmd(p, "groidcine paladin quiet on");
+            AutoShot.cmd(p, "tp @s " + CX + " " + (Y + 30) + " " + CZ + " 0 90");
             return true;
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            cmd(p, "forceload add " + (X - 16) + " " + (Z - 16) + " " + (X + 16) + " " + (Z + 16));
-            // a solid deepslate box, then the inside carved out of it: a sealed crypt with no light in it
-            cmd(p, "fill " + (X - 16) + " 4 " + (Z - 16) + " " + (X + 16) + " 17 " + (Z + 16) + " minecraft:deepslate_bricks");
-            cmd(p, "fill " + (X - 15) + " 5 " + (Z - 15) + " " + (X + 15) + " 16 " + (Z + 15) + " minecraft:air");
-            // pilasters against the four walls, so the wide shots have depth
-            cmd(p, "fill " + (X - 15) + " 5 " + (Z - 1) + " " + (X - 15) + " 16 " + (Z + 1) + " minecraft:polished_deepslate");
-            cmd(p, "fill " + (X + 15) + " 5 " + (Z - 1) + " " + (X + 15) + " 16 " + (Z + 1) + " minecraft:polished_deepslate");
-            cmd(p, "fill " + (X - 1) + " 5 " + (Z - 15) + " " + (X + 1) + " 16 " + (Z - 15) + " minecraft:polished_deepslate");
-            cmd(p, "fill " + (X - 1) + " 5 " + (Z + 15) + " " + (X + 1) + " 16 " + (Z + 15) + " minecraft:polished_deepslate");
-            return true;
-        });
-        AutoShot.wait(60);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "tp @s " + CX + " 5 " + (CZ + 12) + " 180 10");
+            cmd(p, "forceload add " + (OX - 8) + " " + (OZ - 8) + " " + (OX + 56) + " " + (OZ + 66));
+            cmd(p, "kill @e[type=!player,distance=..120]");
             return true;
         });
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
-            AutoShot.grab(mc, "paladin_crypt.png");
+            cmd(p, "place template legendary_monsters:collapsed_kingdom_arena " + OX + " " + OY + " " + OZ);
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            // inside, on the short axis before him (the tightest way into his room), facing him
+            AutoShot.cmd(p, "tp @s " + CX + " " + Y + " " + (CZ - 8) + " 0 10");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "paladin_arena.png");
             return true;
         });
         AutoShot.wait(10);
     }
 
-    /** A sleeping summon: the join wakes him (the Cursed Oath). */
+    /** The structure's own sleeper: the director let loose with the player standing in his room (the approach wakes him). */
     private static void wake() {
         PaladinBeats.Wake b = new PaladinBeats.Wake();
         AutoShot.shots(PaladinBeats.WAKE,
-                0, 30, b.slain - 8, b.slain + 12, b.soul + 6, b.seal - 4, b.seal + 16, b.plea + 8, b.plea + 44,
-                b.rise - 4, b.rise + 30, b.rise + 80, b.rise + 150, b.shadow - 4, b.shadow + 18, b.title - 4,
-                b.title + 30, b.release - 20);
+                0, 50, 110, b.gate + 30, b.memory + 30, b.kingdom + 70, b.warden + 24, b.cold + 30, b.helvar + 60, b.arrive - 20,
+                b.souls + 20, b.theft + 10, b.theft + 50, b.theft + 100, b.fight - 20, b.fight + 20, b.fight + 50, b.fight + 85,
+                b.fight + 120, b.leap + 30, b.sealed + 8, b.verdict + 20, b.curse + 60, b.back + 20, b.slain + 50, b.seal + 16,
+                b.plea + 40, b.rise + 50, b.rise + 120, b.shadow + 18, b.title + 30, b.release - 20);
         AutoShot.step((mc, p) -> {
-            cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " 5 " + CZ + " {is_Sleep:1b}");
+            AutoShot.cmd(p, "groidcine paladin quiet off");
             return true;
         });
         AutoShot.waitScene(PaladinBeats.WAKE);
@@ -109,9 +120,9 @@ public final class PaladinShots {
 
     /** An awake summon: the short stinger (the mod's own join, not the arena's sleeper). */
     private static void shortWake() {
-        AutoShot.shots(PaladinBeats.WAKE_SHORT, 0, 14, 30, 60, 104, 130, 150);
+        AutoShot.shots(PaladinBeats.WAKE_SHORT, 0, 14, 30, 60, 100, 130, 160);
         AutoShot.step((mc, p) -> {
-            cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " 5 " + CZ);
+            cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " " + Y + " " + CZ);
             return true;
         });
         AutoShot.waitScene(PaladinBeats.WAKE_SHORT);
@@ -122,7 +133,13 @@ public final class PaladinShots {
     private static void quietSummon() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine paladin quiet on");
-            cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " 5 " + CZ);
+            // any Paladin already here (the arena's sleeper, or one the saved world woke into a scene) out of the way: stopped,
+            // sent below the room (dying, he lingers 100 ticks) and killed
+            cmd(p, "groidcine stop");
+            cmd(p, "tp @e[type=legendary_monsters:posessed_paladin] " + CX + " " + (OY - 100) + " " + CZ);
+            cmd(p, "kill @e[type=legendary_monsters:posessed_paladin]");
+            // marked woken: his intro has passed, so only the command starts a scene on him
+            cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " " + Y + " " + CZ + " {ForgeData:{GroidCineWoken:1b}}");
             return true;
         });
         AutoShot.wait(80);
@@ -136,8 +153,8 @@ public final class PaladinShots {
     private static void phase() {
         PaladinBeats.Phase b = new PaladinBeats.Phase();
         AutoShot.shots(PaladinBeats.PHASE2,
-                0, b.stamp + 6, b.mine + 6, b.strike + 8, b.morph - 2, b.morph + 30, b.morph + 90, b.morph + 150,
-                b.now + 6, b.orion + 6, b.orion + 40, b.release - 20);
+                10, b.stamp + 20, b.grip + 20, b.memory + 24, b.mine + 10, b.king + 30, b.morph + 20, b.morph + 60, b.torn + 10,
+                b.morph + 120, b.now + 6, b.orion + 6, b.cut + 12, b.cut + 40, b.release - 20);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine paladin phase");
             return true;
@@ -149,9 +166,8 @@ public final class PaladinShots {
     private static void death() {
         PaladinBeats.Death b = new PaladinBeats.Death();
         AutoShot.shots(PaladinBeats.DEATH,
-                0, 20, b.look + 4, b.iAm + 4, b.free + 8, b.thanks + 8, b.thanks + 60, b.knights + 8, b.knights + 44,
-                b.name + 8, b.strike + 8, b.strike + 60, b.strike + 110, b.rise + 8, b.rise + 44, b.title + 8,
-                b.title + 44, b.release - 20);
+                20, 50, b.iAm + 4, b.free + 16, b.thanks + 30, b.thanks + 80, b.knights + 30, b.march + 40, b.rest + 10, b.rest + 40,
+                b.kneel + 30, b.name + 20, b.rise + 8, b.rise + 44, b.title + 8, b.title + 44, b.release - 20);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine paladin death");
             return true;

@@ -80,6 +80,13 @@ public final class PaladinDirector {
         });
     }
 
+    /** Dev: where every Paladin the director knows is (and whether he is still in the world). */
+    public static String where() {
+        StringBuilder sb = new StringBuilder();
+        for (PossessedPaladinEntity e : TRACKED) sb.append(e.blockPosition().toShortString()).append(e.isRemoved() ? " removed " + e.getRemovalReason() : "").append("; ");
+        return sb.toString();
+    }
+
     private static boolean inScene(PossessedPaladinEntity e) {
         for (ActiveScene s : SceneManager.active()) if (s.subjectId() == e.getId() && s.level == e.level()) return true;
         return false;
@@ -175,6 +182,9 @@ public final class PaladinDirector {
                 e.setPos(base);
                 e.setDeltaMovement(Vec3.ZERO);
                 hold(e, yaw);
+                // the curse's skin torn off: his red second form (the mod moves its phase in his AI, which is held, so it is moved here,
+                // at the tearing, and every renderer of his — body, eyes, wings, blades — reads it)
+                if (t >= b.torn && e.getPhase() < 2) e.setPhase(2);
             } else if (e.getPersistentData().contains(HELD)) {
                 release(e);
             }
@@ -190,6 +200,8 @@ public final class PaladinDirector {
     private static void startDeath(ServerLevel level, PossessedPaladinEntity e) {
         if (level.getNearestPlayer(e, 64) == null) return;
         e.getPersistentData().putBoolean(DONE_DEATH, true);
+        // he dies in the curse's red form, however he was brought down
+        if (e.getPhase() < 2) e.setPhase(2);
         PaladinBeats.Death b = new PaladinBeats.Death();
         Vec3 at = e.position();
         float yaw = yawTo(at, level.getNearestPlayer(e, 64), e.getYRot());
@@ -267,6 +279,10 @@ public final class PaladinDirector {
         e.setNoAi(was.getBoolean("NoAI"));
         e.setInvulnerable(was.getBoolean("Invulnerable"));
         tag.remove(HELD);
+        // his home (the mod walks him back to it out of a fight): a template placed without the mod's spawn setup keeps the one it was
+        // saved with, in another world's coordinates, and he would be sent there the moment he is let go
+        net.minecraft.core.BlockPos home = e.getSpawnBlockPos();
+        if (home == null || home.distSqr(e.blockPosition()) > 64 * 64) e.setSpawnBlockPos(e.blockPosition());
         if (e.isAlive() && e.getTarget() == null && e.level() instanceof ServerLevel level) {
             Player p = level.getNearestPlayer(e, 40);
             if (p != null && !p.isCreative() && !p.isSpectator()) e.setTarget(p);

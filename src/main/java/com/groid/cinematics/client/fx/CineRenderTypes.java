@@ -35,6 +35,24 @@ public final class CineRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                     .createCompositeState(false)));
 
+    /** A veil over the whole frame, blended normally and never depth-tested: the world put out of sight (a memory's own space). */
+    private static final RenderType VEIL = create("groidcine_veil", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, false,
+            CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL)
+                    .setDepthTestState(NO_DEPTH_TEST).setTransparencyState(TRANSLUCENT_TRANSPARENCY).createCompositeState(false));
+
+    /** A solid floor drawn into a veiled frame: blended, depth-tested and depth-writing, so what stands on it stands on it. */
+    private static final RenderType FLOOR = create("groidcine_floor", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, false,
+            CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setWriteMaskState(COLOR_DEPTH_WRITE).setCullState(NO_CULL)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY).createCompositeState(false));
+
+    public static RenderType veil() {
+        return VEIL;
+    }
+
+    public static RenderType floor() {
+        return FLOOR;
+    }
+
     private CineRenderTypes(String name, VertexFormat format, VertexFormat.Mode mode, int size, boolean crumbling, boolean sort,
                             Runnable setup, Runnable clear) {
         super(name, format, mode, size, crumbling, sort, setup, clear);

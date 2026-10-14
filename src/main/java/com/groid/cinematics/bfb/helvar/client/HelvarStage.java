@@ -35,6 +35,25 @@ public final class HelvarStage {
         }
     }
 
+    /** A client-only copy of him being drawn right now (another boss's memory of him): the body it is posed in. Set around the draw call. */
+    @Nullable private static net.minecraft.world.entity.Entity echoActor;
+    @Nullable private static HelvarAnims.Frame echoFrame;
+
+    public static void echo(net.minecraft.world.entity.Entity actor, HelvarAnims.Frame frame) {
+        echoActor = actor;
+        echoFrame = frame;
+    }
+
+    public static void endEcho() {
+        echoActor = null;
+        echoFrame = null;
+    }
+
+    @Nullable
+    static HelvarAnims.Frame echoFrame(net.minecraft.world.entity.Entity e) {
+        return echoActor == e ? echoFrame : null;
+    }
+
     @Nullable
     private static Vec3 bone(UnderworldKnightEntity e, String name) {
         if (!(net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof HelvarRenderer r)) return null;

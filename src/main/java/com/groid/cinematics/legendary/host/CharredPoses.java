@@ -54,7 +54,14 @@ final class CharredPoses {
         public void setupAnim(BeheadedKnightEntity e, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
             super.setupAnim(e, limbSwing, limbSwingAmount, age, netHeadYaw, headPitch);
             if (e instanceof CharredKnight k && k.drawing()) animate(k.drawPose, KNIGHT, age, 1F);
+            if (CharredCine.actor == e && CharredCine.clip != null) {
+                // a cutscene's copy of him: his own clips at the scene's clock, in place of whatever he was doing
+                root().getAllParts().forEach(net.minecraft.client.model.geom.ModelPart::resetPose);
+                net.minecraft.client.animation.KeyframeAnimations.animate(this, CharredCine.clip, (long) (CharredCine.seconds * 1000F), 1F, CINE_CACHE);
+            }
         }
+
+        private static final org.joml.Vector3f CINE_CACHE = new org.joml.Vector3f();
     }
 
     static final class RevenantModel extends ResurrectedKnightModel<ResurrectedKnightEntity> {

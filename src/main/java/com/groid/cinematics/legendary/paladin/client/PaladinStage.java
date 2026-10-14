@@ -22,6 +22,11 @@ public final class PaladinStage {
         default int light(SceneCtx c, PossessedPaladinEntity e, float time) {
             return -1;
         }
+
+        /** Not drawn at all this frame (his memory-self is on the stage in his place). */
+        default boolean hidden(SceneCtx c, PossessedPaladinEntity e, float time) {
+            return false;
+        }
     }
 
     /** An echo being drawn right now (a spectre, not the subject): how to pose it. Set around the draw call, cleared after. */
@@ -67,6 +72,11 @@ public final class PaladinStage {
         if (a == null) return;
         m.clear();
         a.act(ClientScenes.ctx(), e, m, time());
+    }
+
+    static boolean hidden(PossessedPaladinEntity e) {
+        Acting a = acting(e);
+        return a != null && a.hidden(ClientScenes.ctx(), e, time());
     }
 
     static int light(PossessedPaladinEntity e) {
