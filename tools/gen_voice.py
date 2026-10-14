@@ -129,6 +129,10 @@ LINES = {
         # Entered (his death)
         'felt': 'So. This is what they felt.',
         'master': 'Master Azazel... you swore the door would hold.',
+        # the Echo (after "Rise": the same body stands again, spectral) and his true death (docs/HELVAR_ENDGAME.md)
+        'x_rise': 'Nothing that comes to me ever leaves. Not even me.',
+        'x_kingdom': 'No... This was supposed to be MY kingdom!',
+        'x_ledger': 'I wrote every name in that book... and not one of them was ever mine.',
         # The Villain (the pack's opening, played on its own: no fight, no hall). Far off in the dark, then his face, then the ledger
         # (one short sentence a line, each its own take with a silence laid between: the old two long lines ran on)
         'v_warn1': 'Mortal.',
@@ -241,6 +245,9 @@ LINES = {
         'give': 'Kneel. Or give it back.',
         # in Helvar's Entered scene: the teacher's answer to his dying student (spectral, see VOICES 'azazel:h_')
         'h_rise': 'Rise.',
+        # over the place his student died for good: his face, high in the dark (docs/HELVAR_ENDGAME.md)
+        'h_fool': 'What a fool.',
+        'h_gate': 'He held my gate... and called it his kingdom.',
         # the Mask Cracks / the Mask Falls
         'phase1_a': 'You strike at the mind that chained gods.',
         'phase1_b': 'Then learn what they learned.',
@@ -441,6 +448,11 @@ DIRECTION = {
     'menace': HELVAR + 'A final, cold promise: very low, very calm, menacing.',
     'power': HELVAR + 'Power rising in you: the voice swelling, resonant and commanding, but still controlled.',
     'weak': HELVAR + 'Mortally wounded: breathing hard, the voice faltering and hollow, quietly stunned.',
+    # his true death: the one time he loses his calm (the user, 2026-10-14: "he needs to get angry")
+    'h_rage': ('You are Helvar, an ancient undead knight who rules the Nether: a deep, resonant, cold voice. Now, dying for good, '
+               'he loses control for the first time: a denial, then a furious, anguished shout, the last words torn out of him.'),
+    'h_break': ('You are Helvar, an ancient undead knight, dying: a deep voice gone quiet and hollow, broken, almost a whisper, '
+                'a bitter realisation said slowly, a pause in the middle.'),
     's_soft': SCYL + 'Speaking softly to the tide: calm, gentle, almost a murmur, with a quiet knowing sadness.',
     's_sorrow': SCYL + 'Heavy with old regret: low and quiet, each word set down carefully, grief held in check.',
     's_firm': SCYL + 'Quiet but unyielding, steel under silk: calm, measured, a warning given once, without anger.',
@@ -454,7 +466,7 @@ DIRECTION = {
 MOOD = {
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
-        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd',
+        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock',
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
@@ -493,6 +505,7 @@ MOOD = {
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace', 'p_gate': 'menace',
         'felt': 'weak', 'master': 'weak',
+        'x_rise': 'menace', 'x_kingdom': 'h_rage', 'x_ledger': 'h_break',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
     },
@@ -939,7 +952,9 @@ def treat_spectral(y, v):
     b, a = signal.butter(2, 140 / (sr / 2), 'high')
     y = signal.lfilter(b, a, y)
     layers = []
-    for st, g, d in ((0, 1.0, 0.0), (12, 0.38, 0.017), (-7, 0.5, 0.029), (5, 0.22, 0.045)):
+    # the words lead (the user, 2026-10-14: the old -7 double at 0.5 and the long wet void made "Rise" sound like the Leviathan, too low
+    # to understand): the voice itself on top, a pale octave and a faint fourth over it, the low double only a shadow
+    for st, g, d in ((0, 1.0, 0.0), (12, 0.22, 0.014), (5, 0.12, 0.03), (-12, 0.1, 0.022)):
         z = librosa.effects.pitch_shift(y, sr=sr, n_steps=st) if st else y
         layers.append(g * np.concatenate([np.zeros(int(d * sr)), z]))
     n = max(len(z) for z in layers)
@@ -948,15 +963,15 @@ def treat_spectral(y, v):
     t = np.arange(n) / sr
     delay = (0.0042 + 0.0016 * np.sin(2 * np.pi * 0.7 * t)) * sr
     idx = np.clip(np.arange(n) - delay, 0, n - 1)
-    voice = voice + 0.6 * np.interp(idx, np.arange(n), voice)
-    b, a = signal.butter(2, 6500 / (sr / 2), 'low')
+    voice = voice + 0.35 * np.interp(idx, np.arange(n), voice)
+    b, a = signal.butter(2, 8000 / (sr / 2), 'low')
     voice = signal.lfilter(b, a, voice)
     voice = voice / (np.max(np.abs(voice)) + 1e-9)
     ir = impulse(3.2, seed=23) if sr == SR else impulse_sr(3.2, sr)
     pre = signal.fftconvolve(voice[::-1], ir)[:len(voice) + len(ir)][::-1]
     pre = pre / (np.max(np.abs(pre)) + 1e-9)
-    voice = np.concatenate([pre[:len(pre) - len(voice)] * 0.3, voice + 0.4 * pre[len(pre) - len(voice):]])
-    seconds, wet = 5.0, 0.6
+    voice = np.concatenate([pre[:len(pre) - len(voice)] * 0.25, voice + 0.2 * pre[len(pre) - len(voice):]])
+    seconds, wet = 3.5, 0.32
     dry = np.concatenate([voice, np.zeros(int(seconds * sr))])
     ir = impulse(seconds) if sr == SR else impulse_sr(seconds, sr)
     rev = signal.fftconvolve(dry, ir)[:len(dry)]

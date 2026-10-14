@@ -1,0 +1,87 @@
+# Helvar endgame: Not Yet, the Echo, Entered
+
+Branch `claude/helvar-boss` (worktree `../GroidCinematics-helvar-boss`). This is the handoff spec. Any session can pick it up from
+here: read it, check the **Status** list, and carry on. Lore is in `lore/GROID_LORE_BIBLE.md` (Helvar §6.2, the scenes §II.5.1).
+
+## The fight, start to end
+1. **Ledger** (intro, unchanged).
+2. **Fight, first life** (phase 0). `HelvarFight`: Muster the Kept (soul-fire rings, then his undead climb out), false life (less
+   damage while his dead stand), the Tithe (deaths in his hall heal him).
+3. **Not Yet** (`helvar_fall`, phase 1 → 2). He takes every soul in the hall and comes back stronger. *To redo: more intimidating.*
+4. **Fight, second life** (phase 2 → BFB phase 3 revenge). War Banners added (a heavy ward while one stands; he is open for a few
+   seconds when the last one falls).
+5. **The Echo rises** (`helvar_death`, first death). *To redo, see below.* The same entity is never let die. Block Factory's `dead`
+   state is held (`clampTimer`), then `HelvarDirector.echo()` revives him: full health, phase 2, gates spent, `GroidHelvarEcho` set,
+   team `groid_helvar_echo`. The team is what clients draw him spectral by (`HelvarRenderer.echo`).
+6. **Fight, the Echo** (phase 2 → 3 → dead). `HelvarFight` echo tier: bigger and faster waves, two banners from the start,
+   tougher ward.
+7. **Entered** (`helvar_final`, the Echo's death). *New, see below.* Only this scene lets BFB's death through (drops, advancements,
+   removal; Entity Respawner re-forms him later, waiting, fresh: no echo flag, no team).
+
+Dev: `/groidcine helvar fall | death | final | wait`. Film: `./gradlew runClient -Pautoshot=helvarfall | helvardeath | helvarfinal`
+(the worktree needs `run/` junctioned to the main checkout's `run/`, and a `libs/` junction. Never commit either.)
+
+## 3. Not Yet, made intimidating (client `HelvarFallScript`; beats `HelvarBeats.Fall`; lines unchanged)
+Keep the existing lines and timing ("Not yet.", "O souls... become my flames once more.", "I told you. Nothing that comes to me ever
+leaves."). Add:
+- The pull: the souls come from the whole hall in long streams (not a few drifts), the candles bending toward him, the hall
+  darkening as they leave.
+- The rise: low hero camera looking up at him. A deep impact and shake as he stands. A blue-white flash, and a soul-fire
+  shockwave ring along the floor.
+- "Nothing that comes to me ever leaves": a slow push-in on his visor, his eyes flaring, a soul crown burning bigger over him.
+
+## 5. The Echo rises (client `HelvarDeathScript(false)`; beats `HelvarBeats.Death(false)`)
+| beat | what happens |
+|---|---|
+| fall | his last fall, held. The candles go out one by one back to the door |
+| felt | visor close-up. "So. This is what they felt." (existing) |
+| teacher | wider, alone. "Master Azazel... you swore the door would hold." (existing) |
+| sink | **his body sinks into the floor** and comes apart in souls going down. The camera stays above the floor |
+| dark | black. Red cracks under where he was |
+| rise | **Azazel: "Rise."** Spectral but **intelligible**. The old take sounded Leviathan-low: the −7 semitone double and the long wet void buried it. Re-treated in `treat_spectral` (cached take, `--build`, no new GPU take) |
+| shake | the ground shakes, building. The cracks spread and glow |
+| erupt | souls burst up out of the floor in streams |
+| ball | they converge into a **huge ball** of soul-light over his spot, growing and swirling |
+| burst | **explosion**: flash, shockwave, shake. **Helvar stands in it, spectral blue** (the body is invisible from sink to burst) |
+| speak | Helvar: **"Nothing that comes to me ever leaves. Not even me."** (`helvar.e_rise`) |
+| title | HELVAR / The Echo |
+| release | `HelvarDirector.echo()`: he fights |
+
+The camera must never go under the floor. Every shot keeps the camera ≥1.6 blocks above the anchor (the old rise shot sat at +0
+and clipped).
+
+## 7. Entered (client `HelvarDeathScript(true)`; beats `HelvarBeats.Death(true)`; scene `helvar_final`)
+| beat | what happens |
+|---|---|
+| fall | the Echo drops to his knee (revenge_to_death, held). The candles gutter |
+| rage | **"No... This was supposed to be MY kingdom!"** (`helvar.d_kingdom`). He throws his head up, red flash, shake |
+| ledger | quiet, head down: **"I wrote every name in that book... and not one of them was ever mine."** (`helvar.d_ledger`) |
+| crack | light cracks through his body |
+| burst | **he explodes into souls that go everywhere** (radial burst, flash, shake). The body is gone |
+| vision | white, then **the Overworld at dawn**: a vision staged in the arena, the same trick as the Paladin's gold memory. Bright fog, sky tint and a drawn ground hide the Nether. Ghost actors (`Ghost.actor`, textured, translucent): villagers walking home in a line; Charred Knights and Kept (legionary, archer) kneel, fall, and their souls rise to the sky in streams of light |
+| back | back in the dark arena |
+| azazel | **Azazel's face** (`netherman:azazel` ghost, textured, red, huge, translucent) fades in high above where Helvar died. **"What a fool."** (`azazel.h_fool`) then **"He held my gate... and called it his kingdom."** (`azazel.h_gate`). He fades out |
+| title | HELVAR / Entered |
+| release | BFB's death let through (drops), in the dark |
+
+Without Nether Mansion (`netherman`) the face is skipped (`Ghost.actor` returns null). Without Legendary Monsters / GeckoLib the
+missing ghost actors are skipped.
+
+## Voices (`tools/gen_voice.py`; cost first: one Modal container, L4, few takes)
+- Helvar (clone): `e_rise`, `d_kingdom`, `d_ledger` (moods in `MOOD['helvar']`).
+- Azazel (clone, spectral prefix `h_`): `h_fool`, `h_gate`. `h_rise` is re-treated, not re-taken.
+- Run from the main checkout's venv against the worktree (the cache `tools/.cache` is in the main checkout; junction it):
+  `tools/.cache/venv/Scripts/python tools/gen_voice.py helvar` (new lines only), the same for `azazel`, then `--build` after any
+  treatment change.
+- The scenes size their beats from `assets/groidcinematics/voice/<boss>.json` (`len()` / `VoiceBank.ticks` fallbacks until then).
+
+## Status
+- [x] Fight loop + Echo on the same entity (commits 7eacd2a, b9a4d63, a084e77)
+- [x] This spec
+- [x] Not Yet intensified (commit 2ead4c2: soul streams 8+26k from the whole hall, quickening heartbeat, low hero camera, double shockwave, soul crown + eye flare, hall darkening as its souls leave)
+- [x] Echo rise rebuilt (commit 2ead4c2: sink → red cracks → Rise → shake → erupt → ball → burst → blue spectral + `x_rise`; every camera ≥1.6 above the anchor, `SceneCtx.at(f, r, u)` up-coords audited)
+- [x] Azazel h_rise re-treated (intelligible: voice leads, pale octave + faint fourth over it, −12 low double only a shadow, shorter preverb; rebuilt from the cached take, no new GPU take)
+- [x] New lines voiced (Modal takes 2026-10-14, built with `gen_voice.py <boss> <line> --build`: helvar `x_rise` take 2 / 113t, `x_kingdom` take 3 / 131t, `x_ledger` take 1 / 125t; azazel re-treated `h_rise` take 2 / 93t, `h_fool` take 0 / 100t, `h_gate` take 0 / 147t; all tails ~0, subtitles + sound events auto-added)
+- [x] Entered built (commit 2ead4c2: rage + ledger, crack-through, 260-soul radial burst, dawn vision with villagers walking home + Charred/Kept falling with souls rising, Azazel's red face high above with `h_fool`/`h_gate`; BFB death let through on release; skips without `netherman`/Legendary Monsters/GeckoLib)
+- [ ] Autoshots reviewed: helvarfall, helvardeath, helvarfinal
+- [ ] `./gradlew build`, committed. Not merged or released until the user has seen it

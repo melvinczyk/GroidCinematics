@@ -57,7 +57,8 @@ final class BfbClient {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(HelvarBeats.INTRO, HelvarIntroScript::new);
             ClientScenes.register(HelvarBeats.FALL, HelvarFallScript::new);
-            ClientScenes.register(HelvarBeats.DEATH, HelvarDeathScript::new);
+            ClientScenes.register(HelvarBeats.DEATH, () -> new HelvarDeathScript(false));
+            ClientScenes.register(HelvarBeats.FINAL, () -> new HelvarDeathScript(true));
             ClientScenes.register(HelvarBeats.VILLAIN, HelvarVillainScript::new);
             ClientScenes.register(HelvarBeats.WATCHER, com.groid.cinematics.bfb.helvar.client.HelvarWatcherScript::new);
             ClientScenes.register(HelvarBeats.TABLEAU, com.groid.cinematics.bfb.helvar.client.HelvarTableauScript::new);
@@ -85,7 +86,7 @@ final class BfbClient {
     }
 
     private static boolean helvarScene() {
-        return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH)
+        return ClientScenes.running(HelvarBeats.INTRO) || ClientScenes.running(HelvarBeats.FALL) || ClientScenes.running(HelvarBeats.DEATH) || ClientScenes.running(HelvarBeats.FINAL)
                 || ClientScenes.running(HelvarBeats.VILLAIN) || ClientScenes.running(HelvarBeats.WATCHER) || ClientScenes.running(HelvarBeats.TABLEAU);
     }
 }

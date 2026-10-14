@@ -14,6 +14,7 @@ public final class BfbCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(HelvarDirector.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bfb.helvar.HelvarFight.class);
         CineCommand.branch(HelvarCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> BfbClient.init(modBus));
     }

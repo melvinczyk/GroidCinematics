@@ -32,6 +32,11 @@ public final class HelvarCommands {
             case "intro" -> HelvarDirector.begin(src.getLevel(), h);
             case "fall" -> HelvarDirector.fell(h);
             case "death" -> HelvarDirector.kill(h);
+            case "final" -> {
+                // the Echo's own death: he is already the Echo
+                h.getPersistentData().putBoolean(HelvarFight.ECHO, true);
+                HelvarDirector.kill(h);
+            }
             case "wait" -> {
                 // back on his dais, as the arena made him
                 h.getEntityData().get(UnderworldKnightEntity.DATA_HOME).ifPresent(home -> {
@@ -40,6 +45,8 @@ public final class HelvarCommands {
                     HelvarDirector.face(h, yaw);
                 });
                 h.setTarget(null);
+                h.getPersistentData().remove(HelvarFight.ECHO);
+                if (h.getTeam() != null && HelvarFight.ECHO_TEAM.equals(h.getTeam().getName())) h.level().getScoreboard().removePlayerFromTeam(h.getStringUUID(), (net.minecraft.world.scores.PlayerTeam) h.getTeam());
                 h.setBossPhase(-1);
                 h.setHealth(h.getMaxHealth());
                 h.getEntityData().set(UnderworldKnightEntity.DATA_TRANSFORMED, false);
@@ -53,7 +60,7 @@ public final class HelvarCommands {
 
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         LiteralArgumentBuilder<CommandSourceStack> h = Commands.literal("helvar");
-        for (String w : new String[]{"intro", "fall", "death", "wait"}) h.then(Commands.literal(w).executes(ctx -> run(ctx.getSource(), w)));
+        for (String w : new String[]{"intro", "fall", "death", "final", "wait"}) h.then(Commands.literal(w).executes(ctx -> run(ctx.getSource(), w)));
         // the pack's opening: its own Helvar, made for the scene and removed after (no Helvar needs to exist)
         h.then(Commands.literal("villain").executes(ctx -> HelvarVillain.play(ctx.getSource())));
         // the opening once the Hadean Enforcer is dead: the same stage, and he knows

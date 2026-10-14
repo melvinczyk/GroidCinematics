@@ -28,6 +28,15 @@ public final class HelvarAura {
             if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || h.distanceToSqr(cam) > 96 * 96) continue;
             if (!(mc.getEntityRenderDispatcher().getRenderer(h) instanceof HelvarRenderer)) continue;
             boolean risen = h.isTransformed();
+            if (HelvarRenderer.echo(h)) {
+                // the Echo: a column of souls going up off him, and a cold light on the floor
+                for (int i = 0; i < 2; i++) {
+                    Vec3 p = h.position().add((RND.nextFloat() - 0.5) * 1.6, RND.nextFloat() * 2.6, (RND.nextFloat() - 0.5) * 1.6);
+                    if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL, p.x, p.y, p.z, 0, 0.04, 0);
+                }
+                float pulse = 0.7F + 0.3F * Mth.sin(time * 0.12F);
+                HelvarFx.light(pose, buffers, cam, h.position().add(0, 1.3, 0), 6.5F * pulse, HelvarFx.argbA(0x6FE0FF, 0.10F), HelvarFx.GLOW, 0);
+            }
             float throb = 0.75F + 0.25F * Mth.sin(time * 0.21F + h.getId()) * Mth.sin(time * 0.13F);
             Vec3 eyes = HelvarStage.eyes(h);
             HelvarFx.light(pose, buffers, cam, eyes, (risen ? 1.25F : 0.85F) * throb, HelvarFx.argbA(0x7FF0FF, 0.55F * throb), HelvarFx.FLARE, time * 0.01F);

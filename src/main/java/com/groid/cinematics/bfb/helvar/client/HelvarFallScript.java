@@ -78,8 +78,9 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             return new Shot(a.add(dir.scale(10 - 2 * k)).add(0, 1.4 + 2.5 * k, 0), a.add(0, 2.8 + 2.4 * smooth(k), 0), 64, 0, t == b.pull);
         }
         if (t < b.stand) {
+            // low under him as he stands, the whole height of him over the camera
             float k = smooth((t - b.rise) / (float) (b.stand - b.rise));
-            return new Shot(c.at(13 + 3 * k, 0, 2 + 3 * k), a.add(0, 4.5, 0), 66, 0, t == b.rise);
+            return new Shot(c.at(8 + 2 * k, 1.2, 1.7), eyes(c).add(0, 0.6 - 0.8 * k, 0), 70 - 6 * k, (float) (2.5 * (1 - k)), t == b.rise);
         }
         if (t < b.title) {
             float k = smooth((t - b.stand) / (float) (b.title - b.stand));
@@ -140,10 +141,14 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         }
         if (t >= b.pull && t < b.rise) {
             float k = (t - b.pull) / (float) (b.rise - b.pull);
-            int count = 3 + (int) (10 * k);
+            int count = 8 + (int) (26 * k);
+            // the heart of him, quickening as they come
+            int beat = Math.max(6, 22 - (int) (16 * k));
+            if ((t - b.pull) % beat == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.9F + 0.3F * k, 0.5F + 0.2F * k);
+            if (t % 30 == 0) CineFx.shake(a, 18, 0.15F + 0.35F * k, 30);
             for (int i = 0; i < count; i++) {
                 Vec3 from;
-                if (n > 0 && rnd.nextFloat() < 0.4F) from = Vec3.atCenterOf(candles.flames.get(rnd.nextInt(n)).pos());
+                if (n > 0 && rnd.nextFloat() < 0.6F) from = Vec3.atCenterOf(candles.flames.get(rnd.nextInt(n)).pos());
                 else {
                     double ang = rnd.nextDouble() * Math.PI * 2, r = 8 + rnd.nextDouble() * 22;
                     from = a.add(Math.cos(ang) * r, rnd.nextDouble() * 10, Math.sin(ang) * r);
@@ -160,9 +165,10 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         }
         if (t == b.rise) {
             CineFx.flash(0xD8FCFF, 1.0F, 0.05F);
-            CineFx.shake(a, 40, 1.2F, 30);
+            CineFx.shake(a, 40, 1.6F, 40);
             CineFx.tint(0x1060FF, 0);
             CineSound.flat("minecraft:entity.generic.explode", 1.2F, 0.6F);
+            CineSound.flat("minecraft:entity.warden.sonic_boom", 0.6F, 0.5F);
             CineSound.flat("minecraft:entity.wither.spawn", 0.5F, 0.8F);
             CineSound.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.6F);
             candles.restore();
@@ -172,7 +178,11 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
                         "minecraft:soul_fire_flame", 26 + rnd.nextInt(12), 0.4F, 0xFFFFFF, 1);
             }
         }
-        if (t == b.stand) CineSound.line(HelvarBeats.BANK, "nothing", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
+        if (t == b.stand) {
+            CineSound.line(HelvarBeats.BANK, "nothing", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
+            CineSound.flat("minecraft:block.respawn_anchor.ambient", 0.8F, 0.4F);
+            CineFx.shake(a, 12, 0.3F, 14);
+        }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.fall"),
                     Component.translatable("cine.groidcinematics.helvar.fall.sub"), 0xFFFFFF, 0x1E8CFF, 12, 40, 18));
@@ -206,12 +216,31 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         HelvarFx.sigil(pose, buffers, cam, a, c.front, 5.5, seal, time);
         // the shockwave of his return
         float age = time - b.rise;
-        if (age > 0 && age < 30) {
+        if (age > 0 && age < 44) {
             var g = buffers.getBuffer(CineRenderTypes.glow());
-            double rr = 2 + age * 1.4;
-            float al = 1 - age / 30F;
-            Draw.ring(g, pose, cam, a.add(0, 0.1, 0), rr, rr + 1.4, 64, Draw.argb(0.8F * al, 0.6F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.5F, 1F));
+            for (int w = 0; w < 2; w++) {
+                float aw = age - w * 10;
+                if (aw <= 0 || aw >= 34) continue;
+                double rr = 2 + aw * (1.6 - 0.4 * w);
+                float al = (1 - aw / 34F) * (w == 0 ? 1F : 0.6F);
+                Draw.ring(g, pose, cam, a.add(0, 0.1, 0), rr, rr + 1.8, 72, Draw.argb(0.9F * al, 0.6F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.5F, 1F));
+            }
             buffers.endBatch(CineRenderTypes.glow());
+        }
+        // risen: his eyes burn, and a crown of soul-fire turns over him, larger than his own
+        if (c.subject() instanceof UnderworldKnightEntity h) {
+            float crown = ramp(time, b.rise + 10, b.stand) * (1 - ramp(time, b.title + 20, b.end));
+            if (crown > 0) {
+                Vec3 head = HelvarStage.head(h).add(0, 1.1, 0);
+                for (int i = 0; i < 12; i++) {
+                    double an = time * 0.035 + i * Math.PI * 2 / 12;
+                    Vec3 p = head.add(Math.cos(an) * 1.5, 0.15 * Mth.sin(time * 0.25F + i), Math.sin(an) * 1.5);
+                    HelvarFx.light(pose, buffers, cam, p, (0.55F + 0.15F * Mth.sin(time * 0.5F + i)) * crown, HelvarFx.argbA(0x52E4FF, 0.8F * crown), HelvarFx.GLOW, 0);
+                }
+                float flare = ramp(time, b.stand, b.stand + 12) * (1 - ramp(time, b.title, b.title + 30));
+                HelvarFx.light(pose, buffers, cam, eyes(c), 0.8F + 1.6F * flare, HelvarFx.argbA(0xBFF8FF, (0.5F + 0.4F * flare) * crown), HelvarFx.FLARE, time * 0.01F);
+                buffers.endBatch();
+            }
         }
     }
 
@@ -219,7 +248,8 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
     public @Nullable Fog fog(SceneCtx c, float partial) {
         float time = c.time(partial);
         float k = ramp(time, 0, 30) * (1 - 0.6F * ramp(time, b.rise, b.rise + 20)) * (1 - ramp(time, b.title, b.end));
-        return new Fog(k, 22 + 16 * ramp(time, b.pull, b.rise), 0.01F, 0.03F, 0.07F);
+        // the hall goes darker as its souls leave it for him
+        return new Fog(k, 22 - 8 * ramp(time, b.pull, b.souls) * (1 - ramp(time, b.rise, b.rise + 10)) + 16 * ramp(time, b.rise, b.stand), 0.01F, 0.03F, 0.07F);
     }
 
     @Override
