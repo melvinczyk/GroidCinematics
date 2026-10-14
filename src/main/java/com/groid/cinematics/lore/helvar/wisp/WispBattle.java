@@ -216,7 +216,6 @@ final class WispBattle {
     /** While it is in battle: mark the nearest, call out now and then, spend aid, and nag about food. */
     private static void duty(ServerLevel level, ServerPlayer p, Wisp w, LivingEntity threat, long now) {
         CompoundTag d = p.getPersistentData();
-        WispSave.check(level, p, w);                                           // if they are about to go down, the totem goes to the off hand first
         if (threat != null) WispBosses.markInBattle(p, threat, 20 * 8);                // bosses too: in battle it is the one to see
         double frac = p.getHealth() / p.getMaxHealth();
         if (frac < 0.6) WispGifts.autoAid(level, p, w);
