@@ -6,7 +6,6 @@ import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
-import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.Ember;
@@ -103,11 +102,11 @@ public final class IgnisBerserkScript implements CineScript, IgnisStage.Acting {
         CineFx.vignette(t < shatter ? 0.45F : 0.2F);
         CineFx.tint(0x600000, t >= b.cast && t < shatter ? 0.12F : t >= shatter && t < shatter + 30 ? 0.18F : 0);
         if (t == b.enough) {
-            CineSound.line(IgnisBeats.BANK, "berserk_enough", head, IgnisIntroScript.NAME, 0xFF5A2A);
+            IgnisFx.line("berserk_enough", head, IgnisIntroScript.NAME, 0xFF5A2A);
             CineFx.shake(head, 20, 0.5F, 12);
             CineFx.flash(0xFF3010, 0.18F, 0.05F);
         }
-        if (t == b.cast) CineSound.line(IgnisBeats.BANK, "berserk_cast", head, IgnisIntroScript.NAME, 0xFF5A2A);
+        if (t == b.cast) IgnisFx.line("berserk_cast", head, IgnisIntroScript.NAME, 0xFF5A2A);
         if (t > b.cast && t < shatter && (t - b.cast) % 14 == 0) {
             // the shield straining: metal groaning, sparks off its cracks
             CataFx.at(rnd.nextBoolean() ? "minecraft:block.anvil.use" : "minecraft:block.chain.break", shield, 2, 0.4F + rnd.nextFloat() * 0.3F);
@@ -137,7 +136,7 @@ public final class IgnisBerserkScript implements CineScript, IgnisStage.Acting {
                     Component.translatable("cine.groidcinematics.ignis.berserk.sub"), 0xFFB090, 0xC01008, 10, 40, 18, 3.4F));
             CataFx.flat("minecraft:entity.ravager.roar", 0.9F, 0.5F);
         }
-        if (t == b.burn) CineSound.line(IgnisBeats.BANK, "berserk_burn", head, IgnisIntroScript.NAME, 0xFF5A2A);
+        if (t == b.burn) IgnisFx.line("berserk_burn", head, IgnisIntroScript.NAME, 0xFF5A2A);
     }
 
     @Override

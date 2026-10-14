@@ -6,7 +6,6 @@ import com.groid.cinematics.cataclysm.ignis.IgnisBeats;
 import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
-import com.groid.cinematics.client.CineSound;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.Ember;
@@ -123,12 +122,12 @@ public final class IgnisSoulfireScript implements CineScript, IgnisStage.Acting 
             Ember.drift(heart.add((rnd.nextFloat() - 0.5) * 2, (rnd.nextFloat() - 0.5) * 2, (rnd.nextFloat() - 0.5) * 2), new Vec3(0, 0.05, 0),
                     "minecraft:big_smoke_" + rnd.nextInt(12), 40, 0.8F, 0x302828, 0.5F);
         }
-        if (t == b.dimmed) CineSound.line(IgnisBeats.BANK, "soul_dimmed", head, IgnisIntroScript.NAME, IgnisIntroScript.NAME_COLOR);
+        if (t == b.dimmed) IgnisFx.line("soul_dimmed", head, IgnisIntroScript.NAME, IgnisIntroScript.NAME_COLOR);
         if (t == b.dimmed + 32) {
             CataFx.at("minecraft:block.respawn_anchor.charge", heart, 2, 1.4F);
             CataFx.at("minecraft:particle.soul_escape", heart, 3, 0.7F);
         }
-        if (t == b.behold) CineSound.line(IgnisBeats.BANK, "soul_behold", head, IgnisIntroScript.NAME, 0x6FE6FF);
+        if (t == b.behold) IgnisFx.line("soul_behold", head, IgnisIntroScript.NAME, 0x6FE6FF);
         if (t >= b.behold && t < burst) {
             // souls off the walls, wound in to his heart
             float k = (t - b.behold) / (float) (burst - b.behold);

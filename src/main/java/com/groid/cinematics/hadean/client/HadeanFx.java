@@ -57,9 +57,12 @@ final class HadeanFx {
     private static final float BED = 0.6F, UNDER = 0.28F;
     private static long speaksUntil;
 
+    /** His voice is stacked this many times: one sound tops out at full volume (it was hard to hear at 1). */
+    private static final int VOICE_COPIES = 3;
+
     /** One of his lines, at full voice volume, with the effects under it ducked for its length. */
     static void line(String line) {
-        CineSound.line("hadean", line, Vec3.ZERO, NAME, NAME_COLOR);
+        CineSound.line("hadean", line, Vec3.ZERO, NAME, NAME_COLOR, VOICE_COPIES);
         speaksUntil = System.currentTimeMillis() + (VoiceBank.ticks("hadean", line, 60) + 4) * 50L;
     }
 

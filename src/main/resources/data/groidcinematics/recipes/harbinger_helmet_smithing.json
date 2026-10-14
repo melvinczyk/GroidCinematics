@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "groidcinematics:harbinger_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:netherite_helmet"
+  },
+  "addition": {
+    "item": "cataclysm:witherite_ingot"
+  },
+  "result": {
+    "item": "groidcinematics:harbinger_helmet"
+  }
+}

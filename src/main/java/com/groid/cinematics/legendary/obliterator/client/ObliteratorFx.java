@@ -43,9 +43,12 @@ final class ObliteratorFx {
     private static final float BED = 0.62F, UNDER = 0.26F;
     private static long speaksUntil;
 
+    /** His voice is stacked this many times: one sound tops out at full volume (Helvar's is 3; his was hard to hear at 1). */
+    private static final int VOICE_COPIES = 3;
+
     /** A line of its speech: played at full voice volume, and the effects under it ducked for its length. */
     static void line(String boss, String line, Vec3 p, Component who, int color) {
-        CineSound.line(boss, line, p, who, color);
+        CineSound.line(boss, line, p, who, color, VOICE_COPIES);
         speaksUntil = System.currentTimeMillis() + (VoiceBank.ticks(boss, line, 60) + 4) * 50L;
     }
 

@@ -1630,6 +1630,99 @@ final class LoreShots {
         });
     }
 
+    /** Autoshot {@code harbingerarmor}: every armor set worn (front, back, side; leggings alone for the first), the smithing recipes, the Harbinger's drops. */
+    static void harbingerArmorPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 6000", "gamemode creative", "tp @s 0.5 -60 0.5 180 10");
+        AutoShot.wait(40);
+        String[] sets = System.getenv("ARMOR_SETS") != null ? System.getenv("ARMOR_SETS").split(",") : new String[] {"harbinger", "roaring", "paladin", "helvar"};
+        for (String set : sets) {
+            // a helmet-only set (the Fairkeepers' heads) has no other pieces: the slots stay bare
+            cmd("item replace entity @s armor.chest with minecraft:air", "item replace entity @s armor.legs with minecraft:air",
+                    "item replace entity @s armor.feet with minecraft:air");
+            cmd("item replace entity @s armor.head with groidcinematics:" + set + "_helmet",
+                    "item replace entity @s armor.chest with groidcinematics:" + set + "_chestplate",
+                    "item replace entity @s armor.legs with groidcinematics:" + set + "_leggings",
+                    "item replace entity @s armor.feet with groidcinematics:" + set + "_boots");
+            AutoShot.step((mc, p) -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                return true;
+            });
+            shot("harmor_" + set + "_1_front.png", "tp @s 0.5 -60 0.5 180 10", 30);
+            AutoShot.step((mc, p) -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                return true;
+            });
+            shot("harmor_" + set + "_2_back.png", null, 20);
+            shot("harmor_" + set + "_3_side.png", "tp @s 0.5 -60 0.5 90 10", 30);
+            AutoShot.step((mc, p) -> {  // first person: the sleeve over the bare hand
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                return true;
+            });
+            shot("harmor_" + set + "_6_hand.png", "tp @s 0.5 -60 0.5 180 30", 20);
+            AutoShot.step((mc, p) -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                return true;
+            });
+            if (set.equals("helvar")) {  // walking off: the cape should lift behind him
+                cmd("tp @s 0.5 -60 0.5 180 10");
+                AutoShot.wait(20);
+                int[] n = {0};
+                AutoShot.step((mc, p) -> {
+                    p.teleportTo(p.getX(), p.getY(), p.getZ() - 0.3);
+                    if (++n[0] == 10) AutoShot.grab(mc, "harmor_" + set + "_5_walk.png");
+                    return n[0] >= 10;
+                });
+            }
+            if (set.equals("harbinger")) {
+                cmd("item replace entity @s armor.head with minecraft:air", "item replace entity @s armor.chest with minecraft:air", "item replace entity @s armor.feet with minecraft:air");
+                AutoShot.step((mc, p) -> {
+                    mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                    return true;
+                });
+                shot("harmor_" + set + "_4_legs_only.png", "tp @s 0.5 -60 0.5 180 10", 30);
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            var level = p.serverLevel();
+            var rm = level.getRecipeManager();
+            String[] parts = {"helmet", "chestplate", "leggings", "boots"};
+            for (String part : parts) {
+                var in = new net.minecraft.world.SimpleContainer(
+                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("groidcinematics", "harbinger_upgrade_smithing_template"))),
+                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("minecraft", "netherite_" + part))),
+                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("cataclysm", "witherite_ingot"))));
+                var r = rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, in, level);
+                GroidCinematics.LOG.info("[autoshot] smithing {} -> {}", part, r.map(x -> x.assemble(in, level.registryAccess())).orElse(null));
+            }
+            return true;
+        });
+        if (java.util.Arrays.asList(sets).contains("ouros")) {  // the Fairkeepers fall, ten of each: each drops only its own head
+            for (int i = 0; i < 10; i++)
+                cmd("summon dungeonnowloading:fairkeeper_ouros " + (i * 10 - 45) + ".5 -60 20.5", "summon dungeonnowloading:fairkeeper_boros " + (i * 10 - 45) + ".5 -60 40.5");
+            AutoShot.wait(80);
+            cmd("kill @e[type=dungeonnowloading:fairkeeper_ouros]", "kill @e[type=dungeonnowloading:fairkeeper_boros]");
+            AutoShot.wait(300);
+            AutoShot.step((mc, p) -> {
+                for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(80)))
+                    GroidCinematics.LOG.info("[autoshot] fairkeeper drop: {} at z {}", e.getItem(), (int) e.getZ());
+                return true;
+            });
+            return;
+        }
+        // the Harbinger falls (a real kill: Health:0 never calls die(), so no loot): what lies in the ash
+        cmd("summon cataclysm:the_harbinger 0.5 -60 12.5");
+        AutoShot.wait(80);
+        cmd("damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill");
+        AutoShot.wait(700);
+        AutoShot.step((mc, p) -> {
+            for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(80)))
+                GroidCinematics.LOG.info("[autoshot] drop: {}", e.getItem());
+            return true;
+        });
+        shot("harmor_4_drops.png", null, 0);
+    }
+
     private static void cmd(String... cmds) {
         AutoShot.step((mc, p) -> {
             for (String c : cmds) AutoShot.cmd(p, c);
