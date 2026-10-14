@@ -14,18 +14,19 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import net.miauczel.legendary_monsters.entity.AnimatedMonster.Animations.PossessedArmor.PossessedPaladin.NewPosessedPaladinAnimations;
+import net.miauczel.legendary_monsters.entity.AnimatedMonster.Animations.PossessedArmor.PossessedPaladin.PossessedPaladinAnimations1;
 import net.miauczel.legendary_monsters.entity.AnimatedMonster.Animations.PossessedArmor.PossessedPaladin.PossessedPaladinAnimations3;
-import net.miauczel.legendary_monsters.entity.animations.PPAnims;
 import org.jetbrains.annotations.Nullable;
 
 import static com.groid.cinematics.legendary.paladin.client.PaladinFx.*;
 
 /**
  * Orion (see {@link PaladinBeats.Phase}): his half health is crossed and the mod moves him to his second phase. The scene holds him
- * for it. The ledger's seal stamps itself on him again and the curse claims the entry ("Entered."); Orion answers it piece by piece
- * ("I am not yours." / "Then strike me from it.") and tears the second skin off in the mod's own phase clip — the wings out, the
- * crypt drowned in the clerk's blue — and takes his name back (the mod's own lines, verbatim: "Now i fight as.. / ..Orion, The
- * Fractured Omen").
+ * for it. Helvar's seal stamps itself on him again and the curse claims him ("Entered."); for a breath the knights he led stand
+ * round him in gold, and the man answers ("I am not yours." / "I held this gate for my king. I will never hold it for you.") and
+ * tears the curse's skin off in the mod's own phase clip — the wings out — takes his name back (the mod's own lines, verbatim:
+ * "Now i fight as.. / ..Orion, The Fractured Omen") and comes on guard with a cut of the blade.
  */
 public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting {
     private final PaladinBeats.Phase b = new PaladinBeats.Phase();
@@ -72,10 +73,11 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
     public void act(SceneCtx c, net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity e, PaladinPoseModel m, float time) {
         if (time < b.morph) {
             // bowed under the stamp, then straightening against it
-            float bow = ramp(time, b.stamp, b.mine + 10) * (1F - ramp(time, b.mine + 10, b.strike + 20));
+            float bow = ramp(time, b.stamp, b.mine + 10) * (1F - ramp(time, b.mine + 10, b.king + 20));
+            m.clip(NewPosessedPaladinAnimations.idle, (time % 80F) / 20F, 1F - bow);
             m.strain(0.6F * bow);
             // the man pushing back up: head up, one hand off the breastplate
-            float defy = ramp(time, b.strike, b.morph);
+            float defy = ramp(time, b.king, b.morph);
             m.rot("head", -14F * defy, 6F * defy, 0);
             m.rot("body", -8F * defy, 0, 0);
             m.level("rightArm", 0.35F * defy);
@@ -86,12 +88,13 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
             m.clip(PossessedPaladinAnimations3.secondPhase, (time - b.morph) / 20F, 1F);
             return;
         }
-        // Orion: battle stance, the wings open, the blade out
-        float stood = ramp(time, b.morph + 148, b.morph + 178);
+        // Orion: the phase clip's end pose eased into his guard, a cut of the blade on his name, then on guard
+        float stood = ramp(time, b.morph + 148, b.morph + 168);
+        float cut = ramp(time, b.cut, b.cut + 4) * (1F - ramp(time, b.cut + 30, b.cut + 40));
+        m.clip(PossessedPaladinAnimations3.secondPhase, 7.375F, 1F - stood);
+        m.clip(NewPosessedPaladinAnimations.idle, (time % 80F) / 20F, stood * (1F - cut));
+        if (cut > 0) m.clip(PossessedPaladinAnimations1.swordSlamCut, Mth.clamp((time - b.cut) / 20F, 0F, 1.54F), cut);
         m.wings(0.85F * stood);
-        m.level("rightArm", 0.8F * stood);
-        m.rot("head", -6F, 0, 0);
-        m.rot("body", -4F * stood, 0, 0);
     }
 
     @Override
@@ -106,9 +109,6 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
         track(c);
         RandomSource rnd = c.random(t);
         ambient(at, rnd, t >= b.morph ? 0xFF4A3A : HELVAR);
-        if (t == 2) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story6"), 70);
-        if (t == b.morph + 20) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story7"), 80);
-        if (t == b.morph + 110) CineHud.say(PaladinWakeScript.NARR, 0xB8A878, Component.translatable("cine.groidcinematics.paladin.story8"), 70);
         if (t > b.morph && t < b.morph + 170 && t % 11 == 0) {
             // everything unleashed: the vault splitting with light
             flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.5F + rnd.nextFloat() * 0.5F);
@@ -117,7 +117,21 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
             for (int i = 0; i < 6; i++) dust(at, rnd);
         }
         if (t == b.stamp) flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.6F);
-        if (t == b.mine || t == b.strike) flat("minecraft:block.respawn_anchor.charge", 0.7F, 0.9F);
+        if (t == b.mine || t == b.king) flat("minecraft:block.respawn_anchor.charge", 0.7F, 0.9F);
+        if (t == b.flicker) {
+            // his knights, for a breath, as they were
+            CineFx.flash(0xFFF3C4, 0.18F, 0.05F);
+            flat("minecraft:block.bell.resonate", 0.4F, 0.9F);
+            flat("minecraft:item.armor.equip_netherite", 0.7F, 0.8F);
+        }
+        if (t == b.cut) {
+            flat(SWING, 1.0F, 0.9F);
+            at(ATTACK2, at, 0.8F, 1.0F);
+        }
+        if (t == b.cut + 14) {
+            CineFx.shake(at, 24, 0.8F, 8);
+            for (int i = 0; i < 10; i++) dust(at.add(c.front.scale(2.2)), rnd);
+        }
         if (t >= b.morph && t < b.morph + 150 && (t - b.morph) % 14 == 2) at("minecraft:item.armor.equip_netherite", at, 0.9F, 0.5F + rnd.nextFloat() * 0.3F);
         if (t == b.morph) {
             flat("minecraft:entity.wither.spawn", 0.5F, 0.9F);
@@ -141,15 +155,15 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
             // the seal stamps a second time: the entry is claimed
             at("minecraft:block.anvil.land", chest, 0.6F, 1.4F);
             CineFx.shake(at, 24, 0.5F, 10);
-            line("c_entered", at, PaladinWakeScript.CURSE, 0x6FB7E0);
+            line("c_entered", at, PaladinWakeScript.CURSE, PaladinWakeScript.CURSE_COLOR);
         }
         if (t == b.mine) {
             line("o_mine", at, PaladinWakeScript.ORION, 0xE8C86A);
             CineFx.flash(0xFFF3C4, 0.08F, 0.10F);
             at("minecraft:block.enchantmentTable.enchant", chest, 0.45F, 1.6F);
         }
-        if (t == b.strike) {
-            line("o_strike", at, PaladinWakeScript.ORION, 0xE8C86A);
+        if (t == b.king) {
+            line("o_king", at, PaladinWakeScript.ORION, 0xE8C86A);
             flat(SWING, 0.9F, 0.7F);
             CineFx.shake(at, 30, 0.55F, 12);
             for (int i = 0; i < 4; i++) dust(at, rnd);
@@ -188,6 +202,17 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
         shockwave(ps, buffers, cam, at, time, b.morph, 56, 20, 0xFF4A3A);
         shockwave(ps, buffers, cam, at, time, b.morph + 12, 56, 24, GOLD);
         hall(ps, buffers, cam, at, time, 1F, time >= b.morph ? 0xFF4A3A : HELVAR);
+        // his knights as they were, round him for a breath, kneeling to their warden
+        float fl = ramp(time, b.flicker, b.flicker + 8) * (1F - ramp(time, b.mine + 10, b.king + 10));
+        if (fl > 0.01F) {
+            for (int i = 0; i < 6; i++) {
+                double ang = Math.toRadians(yaw + 30 + i * 60);
+                Vec3 p = at.add(-Math.sin(ang) * 4.2, 0, Math.cos(ang) * 4.2);
+                float face = (float) Math.toDegrees(Math.atan2(-(at.x - p.x), at.z - p.z));
+                float flick = 0.75F + 0.25F * Mth.sin(time * 1.3F + i * 1.9F);
+                PaladinActors.knight("pf" + i, p, face, 1F, 0F, 0.7F * fl * flick, -14F, ps, buffers, cam, partial);
+            }
+        }
         if (time > b.morph && time < b.morph + 180) {
             for (int i = 0; i < 6; i++) {
                 float start = b.morph + 6 + i * 22 + (i % 2) * 7;
@@ -234,5 +259,6 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
     public void end(SceneCtx c) {
         CineFx.vignette(0);
         CineFx.fade(0F, 0.1F);
+        com.groid.cinematics.client.fx.Ghost.forget();
     }
 }

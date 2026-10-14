@@ -27,6 +27,10 @@ final class PaladinFx {
     static final int DEEP = 0x1B3A5C;
     /** A soul let go: pale gold-white. */
     static final int SOUL = 0xFFF3C4;
+    /** The charred: the ember the stolen knights burn with in Helvar's legion. */
+    static final int EMBER = 0xFF6A2A;
+    /** The memory's warm grade: an old gold, like light through dust. */
+    static final int MEMORY = 0xE8C57A;
     /** The ink the ledger writes with: near-black with a blue edge. */
     static final int INK = 0x0B0E14;
     static final int WHITE = 0xFFFFFFFF;
@@ -36,6 +40,12 @@ final class PaladinFx {
     /** His line, at {@code p} (the subtitle bar and the voice bank together: never called from the scripts' CineSound directly). */
     static void line(String line, Vec3 p, Component who, int color) {
         CineSound.line(com.groid.cinematics.legendary.paladin.PaladinBeats.BANK, line, p, who, color);
+    }
+
+    /** Helvar's own line (his bank), heard in the memory. */
+    static void helvarLine(String line, Vec3 p, int color) {
+        CineSound.line(com.groid.cinematics.legendary.paladin.PaladinBeats.HELVAR_BANK, line, p,
+                Component.translatable("cine.groidcinematics.paladin.helvar"), color);
     }
 
     /** One of the mod's own combat sounds, in the world at {@code p}. */

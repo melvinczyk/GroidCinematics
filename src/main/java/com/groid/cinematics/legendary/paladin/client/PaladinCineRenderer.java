@@ -22,6 +22,7 @@ public final class PaladinCineRenderer extends PossessedPaladinRenderer {
 
     @Override
     public void render(PossessedPaladinEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (PaladinStage.hidden(e)) return;
         int custom = PaladinStage.light(e);
         super.render(e, yaw, partial, pose, buffers, custom < 0 ? light : LightTexture.pack(custom, custom));
     }

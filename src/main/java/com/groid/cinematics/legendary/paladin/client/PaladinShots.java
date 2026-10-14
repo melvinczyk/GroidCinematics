@@ -96,9 +96,9 @@ public final class PaladinShots {
     private static void wake() {
         PaladinBeats.Wake b = new PaladinBeats.Wake();
         AutoShot.shots(PaladinBeats.WAKE,
-                0, 30, b.slain - 8, b.slain + 12, b.soul + 6, b.seal - 4, b.seal + 16, b.plea + 8, b.plea + 44,
-                b.rise - 4, b.rise + 30, b.rise + 80, b.rise + 150, b.shadow - 4, b.shadow + 18, b.title - 4,
-                b.title + 30, b.release - 20);
+                0, 60, b.gate + 30, b.memory + 20, b.kingdom + 60, b.warden + 24, b.helvar + 10, b.helvar + 60, b.theft + 12,
+                b.theft + 60, b.theft + 120, b.charge + 20, b.sealed + 6, b.verdict + 20, b.curse + 40, b.back + 20, b.slain + 10,
+                b.seal + 16, b.plea + 40, b.rise + 40, b.rise + 120, b.shadow + 18, b.title + 30, b.release - 20);
         AutoShot.step((mc, p) -> {
             cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " 5 " + CZ + " {is_Sleep:1b}");
             return true;
@@ -109,7 +109,7 @@ public final class PaladinShots {
 
     /** An awake summon: the short stinger (the mod's own join, not the arena's sleeper). */
     private static void shortWake() {
-        AutoShot.shots(PaladinBeats.WAKE_SHORT, 0, 14, 30, 60, 104, 130, 150);
+        AutoShot.shots(PaladinBeats.WAKE_SHORT, 0, 14, 30, 60, 100, 130, 160);
         AutoShot.step((mc, p) -> {
             cmd(p, "summon legendary_monsters:posessed_paladin " + CX + " 5 " + CZ);
             return true;
@@ -136,8 +136,8 @@ public final class PaladinShots {
     private static void phase() {
         PaladinBeats.Phase b = new PaladinBeats.Phase();
         AutoShot.shots(PaladinBeats.PHASE2,
-                0, b.stamp + 6, b.mine + 6, b.strike + 8, b.morph - 2, b.morph + 30, b.morph + 90, b.morph + 150,
-                b.now + 6, b.orion + 6, b.orion + 40, b.release - 20);
+                0, b.stamp + 6, b.flicker + 12, b.mine + 6, b.king + 8, b.morph - 2, b.morph + 30, b.morph + 90, b.morph + 150,
+                b.now + 6, b.orion + 6, b.cut + 12, b.cut + 40, b.release - 20);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine paladin phase");
             return true;
@@ -149,9 +149,8 @@ public final class PaladinShots {
     private static void death() {
         PaladinBeats.Death b = new PaladinBeats.Death();
         AutoShot.shots(PaladinBeats.DEATH,
-                0, 20, b.look + 4, b.iAm + 4, b.free + 8, b.thanks + 8, b.thanks + 60, b.knights + 8, b.knights + 44,
-                b.name + 8, b.strike + 8, b.strike + 60, b.strike + 110, b.rise + 8, b.rise + 44, b.title + 8,
-                b.title + 44, b.release - 20);
+                0, 40, b.iAm + 4, b.free + 8, b.thanks + 30, b.thanks + 80, b.knights + 30, b.march + 20, b.rest + 30,
+                b.kneel + 30, b.name + 20, b.rise + 8, b.rise + 44, b.title + 8, b.title + 44, b.release - 20);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine paladin death");
             return true;
