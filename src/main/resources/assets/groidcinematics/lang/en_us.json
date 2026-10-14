@@ -442,5 +442,6 @@
   "groidcinematics.fight.helvar.banner": "His banner is raised. Break it.",
   "groidcinematics.fight.helvar.open": "His banner is down. He is open.",
   "groidcinematics.fight.helvar.false_life": "His dead hold his life. Cut them down.",
-  "groidcinematics.fight.helvar.feast": "A death feeds him."
+  "groidcinematics.fight.helvar.feast": "A death feeds him.",
+  "cine.groidcinematics.helvar.echo.sub": "The Echo"
 }

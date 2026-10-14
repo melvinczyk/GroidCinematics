@@ -2,6 +2,7 @@ package com.groid.cinematics.bfb.helvar;
 
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.lore.helvar.army.Units;
 import com.groid.cinematics.scene.ActiveScene;
 import com.groid.cinematics.scene.SceneManager;
 import net.minecraft.core.BlockPos;
@@ -147,7 +148,7 @@ public final class HelvarDirector {
                 startFall(level, h);
             } else if (state.equals("dead") && h.getTimer() <= 4) {
                 startDeath(level, h);
-            } else if ((phase == 0 || phase == 2) && !state.equals("intro") && !state.equals("fake_dead") && !state.equals("dead")) {
+            } else if ((phase == 0 || phase == 2 || phase == 3) && !state.equals("intro") && !state.equals("fake_dead") && !state.equals("dead")) {
                 HelvarFight.tick(level, h);
             }
         }
@@ -330,17 +331,21 @@ public final class HelvarDirector {
 
     private static void startDeath(ServerLevel level, UnderworldKnightEntity h) {
         HelvarFight.end(level, h);
-        HelvarBeats.Death b = new HelvarBeats.Death();
+        // the first time he dies he is not dead: after "Rise" the same body stands again as the Echo, and only the Echo's fall is his death
+        boolean fin = h.getPersistentData().getBoolean(HelvarFight.ECHO);
+        HelvarBeats.Death b = new HelvarBeats.Death(fin);
         Player near = level.getNearestPlayer(h, 64);
         float yaw = yawTo(h, near, h.getYRot());
         Vec3 at = h.position();
         hold(h, "death");
-        ActiveScene scene = SceneManager.start(level, HelvarBeats.DEATH, at, yaw, b.end, (s, t) -> {
+        ActiveScene scene = SceneManager.start(level, fin ? HelvarBeats.FINAL : HelvarBeats.DEATH, at, yaw, b.end, (s, t) -> {
             if (h.isRemoved()) return;
             h.setDeltaMovement(Vec3.ZERO);
             if (t < b.release) {
                 clampTimer(h, HelvarBeats.Death.STATE - 1);
                 face(h, yaw);
+            } else if (t == b.release && !fin) {
+                echo(level, h);
             } else if (t == b.release) {
                 // let him go: his own state ends on the next ticks, and he dies (his drops, his advancements)
                 h.setInvulnerable(h.getPersistentData().getCompound(HELD).getBoolean("Invulnerable"));
@@ -348,9 +353,32 @@ public final class HelvarDirector {
                 h.getPersistentData().remove(HELD);
             }
         }, () -> {
-            if (!h.isRemoved()) release(h, false);
+            if (h.isRemoved()) return;
+            release(h, false);
+            Player p = level.getNearestPlayer(h, 48);
+            if (!fin && h.getPersistentData().getBoolean(HelvarFight.ECHO) && p instanceof ServerPlayer sp && !sp.isCreative() && !sp.isSpectator()) h.setTarget(sp);
         });
         scene.setSubject(h);
+    }
+
+    /** After "Rise": the same body, never dead, stands again as the Echo (full life, his second form's gates spent, the fight's Echo tier on). */
+    private static void echo(ServerLevel level, UnderworldKnightEntity h) {
+        CompoundTag tag = h.getPersistentData();
+        h.setInvulnerable(tag.getCompound(HELD).getBoolean("Invulnerable"));
+        h.setNoAi(tag.getCompound(HELD).getBoolean("NoAI"));
+        h.getEntityData().set(UnderworldKnightEntity.DATA_CINEMATIC, false);
+        tag.remove(HELD);
+        tag.putBoolean(HelvarFight.ECHO, true);
+        Units.team(h, HelvarFight.ECHO_TEAM);
+        h.stopTriggeredAnimation("main_controller", "dead");
+        h.setBossPhase(2);
+        setFlag(h, "hpGate75", true);
+        setFlag(h, "hpGate50", true);
+        setFlag(h, "hpGate25", true);
+        h.setImmuneStacks(1);
+        h.setHealth(h.getMaxHealth());
+        h.setState("idle");
+        GroidCinematics.LOG.info("[cine] Helvar rises as the Echo");
     }
 
     // ------------------------------------------------------------------ holding him

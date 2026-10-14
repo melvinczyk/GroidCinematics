@@ -45,7 +45,7 @@ import java.util.WeakHashMap;
  */
 public final class HelvarFight {
     /** Set on a Helvar who has risen as the Echo. */
-    public static final String ECHO = "GroidHelvarEcho";
+    public static final String ECHO = "GroidHelvarEcho", ECHO_TEAM = "groid_helvar_echo";
     private static final String CAMP = "GroidCamp";
     private static final double ARENA = 48;
 

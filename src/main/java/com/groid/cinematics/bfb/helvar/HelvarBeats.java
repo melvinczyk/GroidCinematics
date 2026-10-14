@@ -8,7 +8,7 @@ import com.groid.cinematics.scene.VoiceBank;
  */
 public final class HelvarBeats {
     public static final String BANK = "helvar";
-    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", TABLEAU = "helvar_tableau";
+    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", FINAL = "helvar_final", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", TABLEAU = "helvar_tableau";
 
     /** The War Tableau (a still life for panoramas, {@code /groidcine helvar tableau}): how long it holds before it clears itself (ticks). */
     public static final int TABLEAU_HOLD = 20 * 60 * 20;
@@ -164,23 +164,46 @@ public final class HelvarBeats {
      * Entered: his death (Block Factory's revenge_to_death, held at its end). He drops; his sword is planted; the candles go
      * out one by one back towards the door. "So. This is what they felt." "Master Azazel... you swore the door would hold." From
      * far below, many voices: "Rise." He lifts his head towards it, and does not answer; he comes apart into souls that sink
-     * into the floor. HELVAR, Entered.
+     * into the floor. And he is not dead: the souls rise out of the floor and gather, and he stands again, an Echo of himself, the
+     * same body (no drops, no end: Block Factory's death is only let go when the Echo falls). {@code fin}: the Echo's own death,
+     * wordless: the candles go out, he comes apart, HELVAR, Entered.
      */
     public static final class Death {
         /** His death state's length in Block Factory (he is removed when it is over): held until our release. */
         public static final int STATE = 155;
-        public final int fall = 0, felt, teacher, dark, rise, answer, sink, title, release, end;
+        public final boolean fin;
+        public final int fall = 0, felt, teacher, dark, rise, answer, sink, gather, stand, title, release, end;
 
         public Death() {
-            felt = 70;
-            teacher = felt + len("felt", 50) + 22;
-            dark = teacher + len("master", 66) + 16;
-            rise = dark + 30;
-            answer = rise + VoiceBank.ticks("azazel", "h_rise", 50) + 20;
-            sink = answer + 30;
-            title = sink + 40;
-            release = title + 40;
-            end = release + 30;
+            this(false);
+        }
+
+        public Death(boolean fin) {
+            this.fin = fin;
+            if (fin) {
+                felt = 40;
+                teacher = felt + 30;
+                dark = teacher + 30;
+                rise = dark + 20;
+                answer = rise + 20;
+                sink = answer + 10;
+                gather = stand = sink;
+                title = sink + 40;
+                release = title + 40;
+                end = release + 30;
+            } else {
+                felt = 70;
+                teacher = felt + len("felt", 50) + 22;
+                dark = teacher + len("master", 66) + 16;
+                rise = dark + 30;
+                answer = rise + VoiceBank.ticks("azazel", "h_rise", 50) + 20;
+                sink = answer + 30;
+                gather = sink + 60;
+                stand = gather + 70;
+                title = stand + 10;
+                release = title + 50;
+                end = release + 30;
+            }
         }
     }
 }

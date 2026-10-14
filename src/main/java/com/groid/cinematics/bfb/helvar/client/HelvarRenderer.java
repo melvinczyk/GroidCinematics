@@ -37,10 +37,16 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         return c != null && c.subject() == e && ClientScenes.script() instanceof HelvarStage.Acting a ? a : null;
     }
 
+    /** The Echo: Helvar after "Rise" (the server puts him in this team; the team is what every client knows him by). */
+    static boolean echo(UnderworldKnightEntity e) {
+        var t = e.getTeam();
+        return t != null && t.getName().equals(com.groid.cinematics.bfb.helvar.HelvarFight.ECHO_TEAM);
+    }
+
     private static float alpha(UnderworldKnightEntity e, float partial) {
         HelvarStage.Acting a = acting(e);
         SceneCtx c = ClientScenes.ctx();
-        return a == null || c == null ? 1 : a.alpha(c, c.time(partial));
+        return a == null || c == null ? (echo(e) ? HelvarDeathScript.SPECTRAL : 1) : a.alpha(c, c.time(partial));
     }
 
     @Override
@@ -58,6 +64,7 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
     @Override
     public Color getRenderColor(UnderworldKnightEntity e, float partial, int light) {
         float al = alpha(e, partial);
+        if (echo(e)) return Color.ofRGBA(0.6F, 0.9F, 1F, al);          // a spirit, lit blue
         return al >= 1 ? Color.WHITE : Color.ofRGBA(1F, 1F, 1F, al);
     }
 

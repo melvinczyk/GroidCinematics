@@ -173,12 +173,22 @@ public final class HelvarShots {
         if (all || mode.equals("helvardeath")) {
             HelvarBeats.Death b = new HelvarBeats.Death();
             AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, 50, b.felt + 10, b.teacher + 20, b.dark + 20, b.rise + 10,
-                    b.answer + 10, b.sink + 20, b.title + 10, b.title + 40});
+                    b.answer + 10, b.sink + 20, b.gather + 20, b.gather + 50, b.stand + 10, b.title + 10, b.title + 40});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groidcine helvar death");
                 return true;
             });
             AutoShot.waitScene(HelvarBeats.DEATH);
+            AutoShot.wait(40);
+        }
+        if (all || mode.equals("helvarfinal")) {
+            HelvarBeats.Death b = new HelvarBeats.Death(true);
+            AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.felt + 10, b.dark + 10, b.sink + 10, b.title + 10, b.title + 40});
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groidcine helvar final");
+                return true;
+            });
+            AutoShot.waitScene(HelvarBeats.FINAL);
             AutoShot.wait(40);
         }
     }
