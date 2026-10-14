@@ -345,12 +345,13 @@ k: I appreciate it, {me} -- but we have things to do. Stay sharp.
 k: That means something. Tell me again when we're safe.
 
 =battle_saved
-n: Easy. Totem's in your off hand now. Thank me when you can breathe.
-n: Not today. I moved a totem to your off hand -- you'll want to say something later.
-n: I just saved you. Totem, off hand. You're welcome in advance.
-n: Caught it. Totem's where it needs to be. Don't make me do it twice.
-s: I moved a totem for you. Do try not to need another.
-k: Not on my watch, {me}. Totem's in your off hand. Thank me later.
+n: NIGGA WTF!?!?! LOCK TF IN!!!
+n: LOCK IN. A totem just died because you were sloppy.
+n: Not today. You're getting careless, and it's costing us totems.
+n: I just saved you. You're welcome in advance -- now play better.
+n: Saved you. Again. Thank me, then get it together.
+s: One totem, spent because you couldn't be bothered to dodge. Try to deserve the next one.
+k: Not on my watch, {me} -- but lock in; Thank me later.
 
 =saved_thanked
 n: Now that's more like it. Don't make a habit of needing it.
@@ -361,7 +362,7 @@ s: Yes. I saved you. I remembered. Good.
 =saved_spurned
 n: I saved your life and you never said a word about it. I noticed.
 n: Not a thanks for the totem. I keep count, you know.
-k: I put a totem in your hand and you said nothing. That one hurt, {me}.
+k: I spent a totem to keep you alive and you said nothing. That one hurt, {me}.
 s: A totem, a life, and silence. Noted.
 
 =saved_what
