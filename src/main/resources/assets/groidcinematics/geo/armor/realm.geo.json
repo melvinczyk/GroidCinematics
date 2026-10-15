@@ -2528,7 +2528,7 @@
      "name": "rwpack_Body_mainBooster",
      "parent": "armorBody",
      "pivot": [
-      0.0,
+      0.1008,
       21.6008,
       2.3
      ],
@@ -2542,14 +2542,14 @@
      "name": "rwpack_Body_cube_r9",
      "parent": "rwpack_Body_mainBooster",
      "pivot": [
-      0.0,
+      0.1008,
       21.6008,
       4.28
      ],
      "cubes": [
       {
        "origin": [
-        -2.083,
+        -1.9822,
         18.8438,
         0.9399
        ],
@@ -2628,7 +2628,7 @@
      "name": "rwpack_Body_exhaust1",
      "parent": "rwpack_Body_mainBooster",
      "pivot": [
-      0.337,
+      0.4378,
       21.2638,
       7.7599
      ]
@@ -2637,14 +2637,14 @@
      "name": "rwpack_Body_cube_r10",
      "parent": "rwpack_Body_exhaust1",
      "pivot": [
-      0.0,
+      0.1008,
       21.6008,
       9.34
      ],
      "cubes": [
       {
        "origin": [
-        -1.203,
+        -1.1022,
         19.7238,
         6.8799
        ],
@@ -2719,7 +2719,7 @@
       },
       {
        "origin": [
-        -1.203,
+        -1.1022,
         19.7238,
         6.8799
        ],
@@ -2797,7 +2797,7 @@
      "name": "rwpack_Body_axe_back",
      "parent": "rwpack_Body_mainBooster",
      "pivot": [
-      -0.1079,
+      -0.0072,
       21.7956,
       5.0802
      ],
@@ -2809,7 +2809,7 @@
      "cubes": [
       {
        "origin": [
-        -2.7479,
+        -2.6472,
         18.8989,
         4.3802
        ],
@@ -2888,7 +2888,7 @@
      "name": "rwpack_Body_haft",
      "parent": "rwpack_Body_axe_back",
      "pivot": [
-      -0.1079,
+      -0.0072,
       19.5956,
       5.0802
      ]
@@ -2897,14 +2897,14 @@
      "name": "rwpack_Body_join1",
      "parent": "rwpack_Body_haft",
      "pivot": [
-      -0.1079,
+      -0.0072,
       20.0356,
       5.0802
      ],
      "cubes": [
       {
        "origin": [
-        -0.7679,
+        -0.6672,
         15.8189,
         4.8202
        ],
@@ -2983,14 +2983,14 @@
      "name": "rwpack_Body_join2",
      "parent": "rwpack_Body_join1",
      "pivot": [
-      -0.1079,
+      -0.0072,
       19.1556,
       5.0802
      ],
      "cubes": [
       {
        "origin": [
-        -0.7679,
+        -0.6672,
         14.9389,
         4.8202
        ],
@@ -3069,7 +3069,7 @@
      "name": "rwpack_Body_leftSocket",
      "parent": "rwpack_Body_axe_back",
      "pivot": [
-      -2.4546,
+      -2.3538,
       21.9423,
       5.0802
      ],
@@ -3083,14 +3083,14 @@
      "name": "rwpack_Body_leftJoint",
      "parent": "rwpack_Body_leftSocket",
      "pivot": [
-      -2.4546,
+      -2.3538,
       21.9423,
       5.0802
      ],
      "cubes": [
       {
        "origin": [
-        -5.0051,
+        -4.9044,
         19.305,
         4.7712
        ],
@@ -3168,14 +3168,14 @@
      "name": "rwpack_Body_leftBlade",
      "parent": "rwpack_Body_leftSocket",
      "pivot": [
-      -10.8351,
+      -10.7344,
       19.855,
       5.4312
      ],
      "cubes": [
       {
        "origin": [
-        -10.7251,
+        -10.6244,
         16.665,
         4.3312
        ],
@@ -3249,7 +3249,7 @@
       },
       {
        "origin": [
-        -10.7251,
+        -10.6244,
         14.025,
         4.3312
        ],
@@ -3327,7 +3327,7 @@
      "name": "rwpack_Body_rightSocket",
      "parent": "rwpack_Body_axe_back",
      "pivot": [
-      2.2531,
+      2.3538,
       21.9423,
       5.0802
      ],
@@ -3341,14 +3341,14 @@
      "name": "rwpack_Body_rightJoint",
      "parent": "rwpack_Body_rightSocket",
      "pivot": [
-      2.2531,
+      2.3538,
       21.9423,
       5.0802
      ],
      "cubes": [
       {
        "origin": [
-        1.7236,
+        1.8244,
         19.305,
         4.7712
        ],
@@ -3426,14 +3426,14 @@
      "name": "rwpack_Body_rightBlade",
      "parent": "rwpack_Body_rightSocket",
      "pivot": [
-      10.6336,
+      10.7344,
       19.855,
       5.4312
      ],
      "cubes": [
       {
        "origin": [
-        4.8036,
+        4.9044,
         16.665,
         4.3312
        ],
@@ -3507,7 +3507,7 @@
       },
       {
        "origin": [
-        2.6036,
+        2.7044,
         14.025,
         4.3312
        ],

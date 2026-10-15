@@ -1329,7 +1329,7 @@ def nameless():
         return {**f, **{k: top for k in ('north', 'south', 'east', 'west')}}
 
     # his head is that hood turned 45 degrees, a corner forward: kept as a band round the brow, its corners standing out of the helm
-    tp(['cube_r1'], 'Head', (-0.256, 59.1, -11.16), (0, 30.6, 0), (0.92, 0.17, 0.92), 'brow', retex={('cube_r1', 0): band})
+    tp(['cube_r1'], 'Head', (-0.256, 59.1, -11.16), (0, 30.6, 0), (0.92, 0.17, 0.92), 'brow', drop=('cube_r1',), retex={('cube_r1', 0): band})
     # ---- chest: his ribbed torso as the shell, then his torso as he holds it, the visage leaning out with the core in its socket
     m.graft(ng, ['body'], 'Body', (-4.3, 11.3, -2.35, 4.3, 24.1, 2.35), cubes={'body': [0]}, flat=True)
     tp(['body'], 'Body', (0, 25.3, -2.0), (0, 11.2, 0.0), (0.31, 0.41, 0.4), 'torso', skip=('rightArm', 'leftArm'), drop=('body',))
@@ -1391,7 +1391,7 @@ def realm():
     tp(['cube_r2', 'cube_r3', 'waist', 'hydraumatic'], 'Body', *torso, 'torso')
     tp(['cube_r4', 'cube_r5'], 'Body', torso[0], (0, 12.75, 0.55), torso[2], 'pecs')
     # ---- back: the booster carrying the axe
-    tp(['mainBooster'], 'Body', (0.229, 53.94, 4.55), (0, 21.6, 2.3), 0.44, 'pack', skip=('join3',))
+    tp(['mainBooster'], 'Body', (0.0, 53.94, 4.55), (0, 21.6, 2.3), 0.44, 'pack', skip=('join3',))
     # ---- arms (its +x side is the player's left): plated sleeve, tilted pauldron with its screw, the gauntlet and exhaust
     for bone, sx, pa, scr, glove, exhaust in (('LeftArm', 1, 'rightPauldron', 'rightScrew1', 'rightGlove', 'exhaust3'),
                                               ('RightArm', -1, 'leftPauldron', 'leftScrew1', 'leftGlove', 'exhaust2')):
