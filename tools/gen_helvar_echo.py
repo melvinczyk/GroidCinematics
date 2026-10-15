@@ -48,9 +48,64 @@ def faces(patch):
     return {f: {'uv': [u, v], 'uv_size': [8, 8]} for f in ('north', 'east', 'south', 'west', 'up', 'down')}
 
 
+# the texture being made, and every patch of it a bone wears (lifted to bone afterwards)
+TEX = None
+WORN = []
+# which two of a cube's axes run across and down each of its faces
+AXES = {'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1), 'up': (0, 2), 'down': (0, 2)}
+
+
+def source_faces(c):
+    """name -> (x, y, w, h): where each face of an armour cube sits on his texture."""
+    uv = c.get('uv')
+    w, h, d = (abs(v) for v in c['size'])
+    if isinstance(uv, list):
+        u, v = uv
+        return {'up': (u + d, v, w, d), 'down': (u + d + w, v, w, d), 'east': (u, v + d, d, h), 'north': (u + d, v + d, w, h),
+                'west': (u + d + w, v + d, d, h), 'south': (u + 2 * d + w, v + d, w, h)}
+    out = {}
+    for name, f in (uv or {}).items():
+        (fu, fv), (fw, fh) = f['uv'], f.get('uv_size', [0, 0])
+        if fw and fh and fu >= 0 and fv >= 0:
+            out[name] = (min(fu, fu + fw), min(fv, fv + fh), abs(fw), abs(fh))
+    return out
+
+
+def solid(x, y, w, h):
+    """How much of that patch of his texture is there (not see-through)."""
+    if TEX is None:
+        return 1.0
+    box = (int(x), int(y), max(int(x) + 1, int(round(x + w))), max(int(y) + 1, int(round(y + h))))
+    a = TEX.getchannel('A').crop(box)
+    hist = a.histogram()
+    return sum(hist[41:]) / max(1, sum(hist))
+
+
 def cube(base, center, size, patch):
-    """A cube of {@code size} centred on {@code center}, in the frame (rotation, pivot) of {@code base}."""
-    c = {'origin': [round(center[i] - size[i] / 2, 3) for i in range(3)], 'size': [round(s, 3) for s in size], 'uv': faces(patch)}
+    """A cube of {@code size} centred on {@code center}, in the frame (rotation, pivot) of {@code base}, wearing the patch of the
+    armour it was cut from: each face takes the part of the armour's face that lies over where the bone is, so his engraving and his
+    veins run on along it. Where that part of his texture is see-through, the plain bone patch."""
+    o, S = base['origin'], [abs(v) for v in base['size']]
+    src = source_faces(base)
+    uvs = faces(patch)
+    for f, (au, av) in AXES.items():
+        if f not in src:
+            continue
+        x, y, fw, fh = src[f]
+        ru = min(1.0, size[au] / S[au]) if S[au] > 0 else 1.0
+        rv = min(1.0, size[av] / S[av]) if S[av] > 0 else 1.0
+        sw, sh = max(1.0, fw * ru), max(1.0, fh * rv)
+        cu = (center[au] - o[au]) / S[au] if S[au] > 0 else 0.5
+        cv = (center[av] - o[av]) / S[av] if S[av] > 0 else 0.5
+        if av == 1:
+            cv = 1 - cv                                        # the texture runs down where the cube runs up
+        u0 = min(max(x, x + cu * fw - sw / 2), x + fw - sw)
+        v0 = min(max(y, y + cv * fh - sh / 2), y + fh - sh)
+        if solid(u0, v0, sw, sh) < 0.6:
+            continue
+        uvs[f] = {'uv': [round(u0, 3), round(v0, 3)], 'uv_size': [round(sw, 3), round(sh, 3)]}
+        WORN.append((u0, v0, sw, sh))
+    c = {'origin': [round(center[i] - size[i] / 2, 3) for i in range(3)], 'size': [round(s, 3) for s in size], 'uv': uvs}
     for k in ('rotation', 'pivot'):
         if k in base:
             c[k] = base[k]
@@ -63,7 +118,7 @@ def limb(c, bone_p, knob_p):
     ctr = [o[i] + s[i] / 2 for i in range(3)]
     L = max(range(3), key=lambda i: s[i])
     others = [s[i] for i in range(3) if i != L]
-    t = max(1.4, min(3.0, min(others) * 0.28))
+    t = max(2.4, min(4.6, min(others) * 0.42))
     size = [t] * 3
     size[L] = s[L] * 0.88
     out = [cube(c, ctr, size, bone_p)]
@@ -91,8 +146,8 @@ def ribcage(c, bone_p, knob_p):
     o, s = c['origin'], c['size']
     ctr = [o[i] + s[i] / 2 for i in range(3)]
     w, h, d = s
-    out = [cube(c, ctr, [3.0, h * 0.95, 3.0], bone_p)]
-    t = 1.5
+    out = [cube(c, ctr, [4.0, h * 0.95, 4.0], bone_p)]
+    t = 2.4
     profile = [0.5, 0.68, 0.8, 0.84, 0.8, 0.66]
     for k, f in enumerate(profile):
         y = o[1] + h * (0.18 + 0.135 * k)
@@ -144,22 +199,28 @@ def main():
     geo = geo_all['minecraft:geometry'][0]
     base = Image.open(io.BytesIO(jar('assets/block_factorys_bosses/textures/entity/knight_boss_phase2.png'))).convert('RGBA')
     glow = Image.open(io.BytesIO(jar('assets/block_factorys_bosses/textures/entity/knight_boss_phase2_emissive.png'))).convert('RGBA')
+    global TEX
+    TEX = base
     px, py = free_spot(base, 16, 8)
     bone_p, knob_p = (px, py), (px + 8, py)
-    # the patches: old bone, pale, a darker edge; the knob a little whiter
-    rnd = random.Random(7)
-    d = ImageDraw.Draw(base)
-    for x in range(16):
-        for y in range(8):
-            edge = x in (0, 7, 8, 15) or y in (0, 7)
-            n = rnd.randint(-8, 8)
-            if x < 8:
-                col = (196 + n, 206 + n, 214 + n) if not edge else (150 + n, 162 + n, 176 + n)
-            else:
-                col = (222 + n, 230 + n, 236 + n) if not edge else (170 + n, 182 + n, 194 + n)
-            d.point((px + x, py + y), fill=col + (255,))
-    gd = ImageDraw.Draw(glow)
-    gd.rectangle([px, py, px + 15, py + 7], fill=(90, 190, 255, 110))
+    # the patches a bone wears where the armour it was cut from is see-through there: two pieces of his own engraved breastplate (the
+    # most patterned, most solid 8 x 8 squares on it), lit like the rest, with their own glow
+    chest = next(c for b in geo['bones'] if b['name'] == 'chest' for c in b['cubes'] if c.get('inflate', 0) < 0.25 and max(c['size']) >= 25)
+    fx, fy, fw, fh = source_faces(chest)['north']
+    best = []
+    for yy in range(int(fy), int(fy + fh) - 8):
+        for xx in range(int(fx), int(fx + fw) - 8):
+            sq = base.crop((xx, yy, xx + 8, yy + 8))
+            if sq.getchannel('A').getextrema()[0] < 200:
+                continue
+            var = sum(sq.convert('L').getextrema()) and (sq.convert('L').getextrema()[1] - sq.convert('L').getextrema()[0])
+            best.append((var, xx, yy))
+    best.sort(reverse=True)
+    picks = [best[0]] + [b for b in best if abs(b[1] - best[0][1]) > 8 or abs(b[2] - best[0][2]) > 8][:1]
+    for n, (_, xx, yy) in enumerate(picks):
+        base.paste(base.crop((xx, yy, xx + 8, yy + 8)), (px + 8 * n, py))
+        glow.paste(glow.crop((xx, yy, xx + 8, yy + 8)), (px + 8 * n, py))
+    WORN.append((px, py, 16, 8))
 
     for b in geo['bones']:
         name = b['name']
@@ -186,6 +247,32 @@ def main():
             else:
                 out += limb(c, bone_p, knob_p)
         b['cubes'] = out
+    # what the bones wear: his own steel and engraving, lit a little; his own glow left on it
+    keep_px = set()
+    for b in geo['bones']:
+        if b['name'] in KEEP:
+            for c in b.get('cubes', []):
+                for (x, y, w, h) in source_faces(c).values():
+                    for xx in range(int(x), int(x + w)):
+                        for yy in range(int(y), int(y + h)):
+                            keep_px.add((xx, yy))
+    W, H = base.size
+    pix = base.load()
+    done = set()
+    for (x, y, w, h) in WORN:
+        for xx in range(int(x), min(W, int(round(x + w)) + 1)):
+            for yy in range(int(y), min(H, int(round(y + h)) + 1)):
+                if (xx, yy) in done or (xx, yy) in keep_px:
+                    continue
+                done.add((xx, yy))
+                r, g, bl, a = pix[xx, yy]
+                if a == 0:
+                    continue
+                cyan = g > r + 40 and bl > r + 40                # his soul-light: kept as it is
+                if cyan:
+                    continue
+                # his own steel and its engraving, kept, only lit enough to read through the soul's blue
+                pix[xx, yy] = (min(255, int(r * 1.7 + 18)), min(255, int(g * 1.7 + 22)), min(255, int(bl * 1.7 + 30)), a)
     geo['description']['identifier'] = 'geometry.helvar_echo'
     os.makedirs(os.path.join(ASSETS, 'geo/entity'), exist_ok=True)
     os.makedirs(os.path.join(ASSETS, 'textures/entity'), exist_ok=True)

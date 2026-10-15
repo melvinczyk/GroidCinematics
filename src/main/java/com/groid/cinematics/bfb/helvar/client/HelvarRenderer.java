@@ -60,7 +60,24 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         pose.translate(0, -sink, 0);
         super.render(e, yaw, partial, pose, buffers, light);
         pose.popPose();
+        // his soul's aura: his own shape again, a little larger, in a slow swirl of soul-light
+        if (HelvarModel.soul(e)) {
+            pose.pushPose();
+            pose.translate(0, -sink - 0.12, 0);
+            pose.scale(1.07F, 1.05F, 1.07F);
+            aura = true;
+            try {
+                super.render(e, yaw, partial, pose, buffers, light);
+            } finally {
+                aura = false;
+            }
+            pose.popPose();
+        }
     }
+
+    /** The second, aura pass of the Echo is being drawn. */
+    private static boolean aura;
+    private static final ResourceLocation SWIRL = new ResourceLocation("textures/entity/creeper/creeper_armor.png");
 
     @Override
     public Color getRenderColor(UnderworldKnightEntity e, float partial, int light) {
@@ -68,13 +85,18 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         HelvarStage.Acting act = acting(e);
         SceneCtx c = ClientScenes.ctx();
         boolean spirit = act != null && c != null ? act.spirit(c, c.time(partial)) : echo(e);
-        if (spirit) return Color.ofRGBA(0.45F, 0.78F, 1F, Math.min(0.72F, al * 1.2F));   // his soul: bones under his helmet, see-through, blue
+        if (aura) return Color.ofRGBA(0.18F, 0.5F, 0.95F, 0.32F);
+        if (spirit) return Color.ofRGBA(0.8F, 0.93F, 1F, Math.min(0.85F, al * 1.4F));   // his soul: his own bones under his helmet, see-through, lit blue
         return al >= 1 ? Color.WHITE : Color.ofRGBA(1F, 1F, 1F, al);
     }
 
     @Nullable
     @Override
     public RenderType getRenderType(UnderworldKnightEntity e, ResourceLocation texture, @Nullable MultiBufferSource buffers, float partial) {
+        if (aura) {
+            float t = (e.tickCount + partial) * 0.008F;
+            return RenderType.energySwirl(SWIRL, t % 1F, (t * 0.7F) % 1F);
+        }
         if (alpha(e, Minecraft.getInstance().getFrameTime()) < 1) return RenderType.entityTranslucent(texture);
         return super.getRenderType(e, texture, buffers, partial);
     }
