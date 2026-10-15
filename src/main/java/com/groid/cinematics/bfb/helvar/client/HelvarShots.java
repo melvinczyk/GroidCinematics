@@ -351,27 +351,30 @@ public final class HelvarShots {
             return true;
         });
         move("status", 40);
-        move("muster", 20, 40, 80, 140);
-        move("grab", 10, 30, 52, 70);
-        move("clerk", 20, 80);
-        move("pillars", 10, 20, 34, 48);
-        move("lines", 10, 30, 36, 50);
-        move("candlefall", 15, 30, 45, 70);
-        move("grasp", 12, 26, 50);
-        move("fissure", 4, 10, 20);
-        move("shockwave", 4, 10, 18);
-        move("half", 20, 60, 120);
+        // Lord of the Nether
+        move("candles", 10, 30, 60);
+        move("candlefall", 15, 30, 45);
+        move("pillars", 10, 20, 34);
+        move("fissure", 4, 10);
+        move("open", 5, 20, 60);
+        // Undead
         move("second", 40);
-        move("blades", 6, 14, 22);
-        move("lance", 4, 10, 16);
-        move("nova", 20, 50, 66, 74);
-        move("banners", 20, 80);
-        move("open", 5, 20, 60, 120);
-        move("column", 20, 80);
-        move("kept", 30, 60);
+        move("muster", 20, 40);
+        move("legion", 10, 30, 40, 60);
+        move("banners", 20, 60);
+        move("open", 5, 20);
+        move("clerk", 20);
+        move("half", 20, 60);
+        move("kept", 30);
+        // the Echo
         move("echo", 40);
-        move("blink", 10, 25, 34, 50);
-        move("blink", 10, 25, 34, 50);
+        move("grab", 10, 30, 52);
+        move("grasp", 12, 26);
+        move("sink", 10, 25, 34);
+        move("souls", 5);
+        move("nova", 20, 50, 66, 74);
+        move("blades", 6, 14);
+        move("lance", 4, 10);
         move("status", 20);
     }
 

@@ -67,48 +67,32 @@ and clipped).
 Without Nether Mansion (`netherman`) the face is skipped (`Ghost.actor` returns null). Without Legendary Monsters / GeckoLib the
 missing ghost actors are skipped.
 
-## The fight (`HelvarFight`, built 2026-10-14, branch `claude/helvar-voice-fight`)
-On top of Block Factory's moveset and the first pass (Muster, War Banners, false life, Tithe):
-- **His voice.** The 12 combat barks (`b_hurt*`, `b_idle*`, `b_kill*`, `b_low*`) are built (they were taken but never built, so the fight was
-  silent). Moves speak through `BarkDirector.cue`: "Rise." (`c_rise1`) on every muster, "Hold still." (`hold`) on the soul-grab.
-- **"Hold still."** Every ~28 s (Echo ~20 s) he stops and draws on every player within 22 blocks who can see him (soul threads, sonic charge).
-  After 2.5 s each pays 15% (Echo 20%) of their max health as true damage (`SoulBlows.drink`) and he heals 2.5% a soul. Breaking line of
-  sight dodges it; blows worth 4% of his max health during the wind-up (before his ward) break his hold and knock him down.
-- **The Clerk.** A Soul Clerk (`SoulClerk`: three entries is a sentence, killing it strikes the names out) enters the hall 12 blocks off
-  every ~40 s while none stands.
-- **The Kept.** A player who dies in the hall stands back up 2.5 s later as their `SoulClone` (their gear, drops nothing), one of his dead.
-  Off with `soulCloneEnabled=false`.
-- **Visible wards.** A soul thread from each of his nearest 8 dead into him every second; his boss bar adds what holds him
-  (warded by his banner / held by his dead / open).
-- **Open means down.** When his last banner falls he is put into Block Factory's own knockdown (`idle_to_knocked_down`, `revenge_knocked_down`
-  in phase 3), the same as a broken soul-grab.
-- **Edicts**, once a life at half health (the Echo at 66% and 33%): **the candles** (Darkness for 25 s; muster rings grow and burn before his
-  dead climb out) in his first life; **the column** (a Dirge Drummer 16 blocks off: waves come 40% faster, `Drums` drive his dead) in his second.
-- **The Echo** sinks into the floor (invisible 0.75 s, a soul decal where he will stand) and stands up 3 blocks behind a player every 16-24 s.
-  His wave dead rise once more where they fall, unless cut down while he is open.
+## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
+The user's direction (2026-10-14): too much at once and too much warning text. Now **one move of ours at a time** (a rest of 7 / 6 / 5 s
+after each where only Block Factory's own blows play), **no action-bar text** (the floor shows every attack before it lands; only his
+voiced/subtitled lines speak), and **each life has its own kit and its own ward**. Breaking the ward always ends the same way: Block
+Factory's own knockdown, and he is open (x1.3) for 8 s.
 
-- **Attacks** (`HelvarAttacks`, every one shown on the floor first). *Follow-throughs* on Block Factory's own blows: a leap lands in a
-  rolling soul-fire **shockwave** (jump it); a heavy blow opens a **fissure** erupting forward; from his second life a combo looses
-  **soul blades** at the furthest player and a thrust runs on as a spectral **lance**. *Casts* (one every 9 s / 7 s / 5.5 s by life, he
-  stands for them): **Soul Pillars** (three rings close under each player in turn, then erupt), **the Ledger Lines** (ink lines through
-  where you stand, burning a breath later), **Candlefall** (blue fire falling on and round each player and across the hall, burning on),
-  **Grasp of the Kept** (a soul tentacle under one player, two for the Echo; step off the ring), **Soul Nova** (second life / Echo below
-  60%, once per 40 s: a 12-block ring closes on him for 3 s to "Nothing that comes to me ever leaves."; out of it or out of his sight).
-  The Echo lands from his sink in a short shockwave.
+| life | ward (damage taken) | his moves | his blow, followed through |
+|---|---|---|---|
+| **Lord of the Nether** (phase 0) | Treacherous Candles burning: x0.4 | **Treacherous Candles** (first, and 30 s after they all go out): 3-5 lit blue candles 9-13 blocks out, each player chained to one ("Stay where I put you."): slowed, dragged back past 6 blocks. Snuff (right-click) or break every one and he falls. **Candlefall**, **Soul Pillars** | heavy blow: **fissure** |
+| **Undead** (phase 2/3) | banner: x0.35; his dead standing: x0.7 | **War Banners** (whenever none stand; break the last and he falls), **Muster** (rings round him, "Rise."), **the Legion** (a rank of 5-9 rises across one player's path and charges), the **Soul Clerk** (now and then); at half health a **Dirge Drummer** | leap: **shockwave** |
+| **The Echo** | each stolen soul circling him: -12% (max 5) | **"Hold still."** (blows worth 4% of his health in the 2.5 s wind-up break it: he falls and his souls scatter; otherwise 18% of each seen player's life, a soul each), **Grasp of the Kept** (a soul each), **Sink** (stands up behind a player in a small shockwave); under half health **Soul Nova** every 40 s (spends every soul: +25% each) | combo: **soul blades**; thrust: **lance** |
 
-Dev: `/groidcine helvar fight start|second|echo|muster|grab|clerk|banners|open|candles|column|half|blink|kept|pillars|lines|candlefall|grasp|nova|shockwave|fissure|blades|lance|status`.
-Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`, state in the log after `Helvar fight`).
+Any life: the Tithe (deaths in his hall heal him), and a player who falls there rises as their **Kept** (`SoulClone`, drops nothing).
+The 12 combat barks (`b_*`) are voiced.
+
+Dev: `/groidcine helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|nova|shockwave|fissure|blades|lance|status`.
+Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`; the fight's state and the test player's
+health in the log).
 
 **Lines waiting on the user's wording** (subtitled only, lang `cine.groidcinematics.helvar.f_*`; voice them with `gen_voice.py` once approved):
 | key | when | placeholder |
 |---|---|---|
+| `f_candles` | the candles bind | Stay where I put you. *(after his intro's "He will stay where I put him.")* |
 | `f_banner` | banners raised | Raise my standard. |
-| `f_clerk` | the Clerk enters | Clerk. Enter this one. |
 | `f_kept` | a fallen player rises | Kept. *(the bible's own word, II.6.3)* |
-| `f_candles` | the candles' edict | Put out the candles. |
-| `f_column` | the column's edict | Beat the drums. The column walks. |
-| `f_lines` | the Ledger Lines | Every name, a line. |
-| `f_candlefall` | Candlefall | Let the candles fall. |
+| `f_column` | the Drummer | Beat the drums. The column walks. |
 
 ## Voices (`tools/gen_voice.py`; cost first: one Modal container, L4, few takes)
 - Helvar (clone): `e_rise`, `d_kingdom`, `d_ledger` (moods in `MOOD['helvar']`).
