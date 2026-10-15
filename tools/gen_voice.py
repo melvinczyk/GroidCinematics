@@ -352,8 +352,9 @@ VOICES = {
     'helvar:v_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     'helvar:w_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
-    # Cost first on Modal: one container for every line, four takes a line.
-    'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True),
+    # Cost first on Modal: one container for every line, four takes a line. filler: his clone begins every take with an
+    # "ehhh" before a pause (the user, 2026-10-14), so the burst before the pause is always cut, see clone_boss.
+    'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True, filler=True),
     # his word to Helvar as he dies (h_*): the same cloned voice, made spectral: a ghost of it, doubled at ghostly intervals, in a long cold void
     'azazel:h_': dict(spectral=True, lufs=-11.0, ceiling=0.9, tail=0.05),
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
@@ -1266,9 +1267,11 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         if boss in LEAKS_BY and ' '.join(norm_words(heard)).startswith(tuple(' '.join(norm_words(l)) for l in LEAKS_BY[boss])):
             y = cut_leak(boss, voice_clone.take_path(boss, line, k), y, LINES[boss][line])
         # a short sound and a pause at the start is a scrap of the reference -- unless Whisper heard the line's own first word
-        # there ("Orion... the Fractured Omen": the name, then a breath; cutting it took the name off the line)
+        # there ("Orion... the Fractured Omen": the name, then a breath; cutting it took the name off the line). A boss whose
+        # clone always opens with the same breath cuts it either way: azazel's "ehhh" is folded into the first word's span by
+        # Whisper, so his transcript always reads clean and this check alone never fired (the user, 2026-10-14).
         want, got = norm_words(speakable_clone(LINES[boss][line])), norm_words(heard)
-        if not (want and got and same_word(want[0], got[0])):
+        if v.get('filler') or not (want and got and same_word(want[0], got[0])):
             y = cut_lead_burst(y, CLONE_SR)
         y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09): every
                                                 # line now, it was once only some of Helvar's, and any line could end hard
