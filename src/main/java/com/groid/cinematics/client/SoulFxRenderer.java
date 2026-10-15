@@ -50,7 +50,7 @@ public final class SoulFxRenderer extends EntityRenderer<SoulFx> {
             case SoulFx.STREAM -> stream(e, ps, buf, time, partial);
             case SoulFx.DECAL -> decal(e, ps, buf, time, partial);
             case SoulFx.FLAME -> flame(e, ps, buf, time, partial);
-            default -> {}
+            default -> HelvarFxDraw.render(e, partial, ps, buf);
         }
     }
 

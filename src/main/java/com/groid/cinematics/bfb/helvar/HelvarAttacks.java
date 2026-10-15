@@ -5,7 +5,6 @@ import com.groid.cinematics.geckolib.host.Telegraphs;
 import com.groid.cinematics.lore.helvar.army.Abilities;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -114,14 +113,10 @@ public final class HelvarAttacks {
         long now = level.getGameTime();
         Set<UUID> hit = new HashSet<>();
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.4F, 0.6F);
+        SoulFx.spawn(level, SoulFx.WAVE, at, reach + 4, 1, reach, 0);
         for (int k = 0; k <= reach; k++) {
             double r = 1.5 + k * 0.9;
             at(h, now + k, () -> {
-                int n = Math.max(12, (int) (r * 4));
-                for (int i = 0; i < n; i++) {
-                    double a = i * Math.PI * 2 / n;
-                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x + Math.cos(a) * r, at.y + 0.15, at.z + Math.sin(a) * r, 1, 0, 0.1, 0, 0.01);
-                }
                 for (LivingEntity v : victims(level, h, at, r + 0.8, 1.6)) {
                     double d = v.position().subtract(at).horizontalDistance();
                     if (d < r - 0.8 || !v.onGround() || !hit.add(v.getUUID())) continue;
@@ -137,15 +132,18 @@ public final class HelvarAttacks {
         Vec3 fwd = Vec3.directionFromRotation(0, h.getYRot());
         Vec3 from = h.position();
         Set<UUID> hit = new HashSet<>();
+        int reach = 0;
         for (int k = 0; k < 9; k++) {
             Vec3 at = ground(level, h, from.add(fwd.scale(2.5 + k * 1.8)));
             if (at == null) break;
+            reach = k;
             at(h, now + 2 + k * 2, () -> {
-                column(level, at, 2.8, 20);
                 level.playSound(null, BlockPos.containing(at), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 0.8F, 0.5F);
                 for (LivingEntity v : victims(level, h, at, 1.6, 2.5)) if (hit.add(v.getUUID())) hurt(h, v, dmg * 0.9F, at, 0.2, 0.75);
             });
         }
+        Vec3 floor = ground(level, h, from);
+        SoulFx.spawn(level, SoulFx.FISSURE, floor == null ? from : floor, 2 + 2 * reach + 30, 1, (float) (2.5 + 1.8 * reach), h.getYRot());
     }
 
     /** Soul blades, shown over his head for a moment, then thrown at the furthest of you. */
@@ -160,50 +158,48 @@ public final class HelvarAttacks {
             ServerPlayer t = targets.get(i % targets.size());
             double a = (i - (n - 1) / 2.0) * 0.6;
             Vec3 start = h.position().add(Vec3.directionFromRotation(0, h.getYRot() + 90).scale(Math.sin(a) * 2.2)).add(0, 4.2 + Math.cos(a) * 0.6, 0);
-            for (int w = 0; w < 10; w += 2)
-                at(h, now + w, () -> level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, start.x, start.y, start.z, 3, 0.08, 0.3, 0.08, 0.0));
-            at(h, now + 10 + i * 3, () -> {
-                Vec3 aim = t.isAlive() ? t.position().add(0, 1.0, 0) : start.add(Vec3.directionFromRotation(0, h.getYRot()).scale(10));
+            // it hangs over him turned to its mark, then flies: the same line on every side (the blade flies itself, the hits are ours)
+            Vec3 dir = t.position().add(0, 1.0, 0).subtract(start).normalize();
+            int hover = 10 + i * 3;
+            SoulFx fx = SoulFx.blade(level, start, dir.scale(1.4), hover + 32);
+            fx.setParam(hover);
+            at(h, now + hover, () -> {
                 level.playSound(null, BlockPos.containing(start), SoundEvents.TRIDENT_THROW, SoundSource.HOSTILE, 1.4F, 0.6F);
-                fly(level, h, start, aim.subtract(start).normalize(), dmg, 0);
+                fly(level, h, fx, start, dir, dmg, 0);
             });
         }
     }
 
     /** One soul blade in flight: 1.4 blocks a tick, until it strikes something or a wall, or has gone 40 blocks. */
-    private static void fly(ServerLevel level, UnderworldKnightEntity h, Vec3 at, Vec3 dir, float dmg, int step) {
+    private static void fly(ServerLevel level, UnderworldKnightEntity h, SoulFx fx, Vec3 at, Vec3 dir, float dmg, int step) {
         Vec3 next = at.add(dir.scale(1.4));
         if (step > 28 || !level.getBlockState(BlockPos.containing(next)).getCollisionShape(level, BlockPos.containing(next)).isEmpty()) {
-            level.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 8, 0.2, 0.2, 0.2, 0.04);
+            fx.discard();
+            SoulFx.spawn(level, SoulFx.BURST, at, 12, 0.6F, 0, 0);
             return;
-        }
-        for (int i = 0; i < 4; i++) {
-            Vec3 p = at.add(dir.scale(0.35 * i));
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0, 0, 0, 0);
         }
         for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(next, next).inflate(0.9), v -> isFoe(h, v))) {
             hurt(h, v, dmg, at, 0.4, 0.2);
-            level.sendParticles(ParticleTypes.SOUL, next.x, next.y, next.z, 12, 0.3, 0.3, 0.3, 0.06);
+            fx.discard();
+            SoulFx.spawn(level, SoulFx.BURST, next, 14, 0.9F, 0, 0);
             return;
         }
-        at(h, level.getGameTime() + 1, () -> fly(level, h, next, dir, dmg, step + 1));
+        at(h, level.getGameTime() + 1, () -> fly(level, h, fx, next, dir, dmg, step + 1));
     }
 
     /** His thrust runs on as a spectral lance: the line ahead of him, shown for a breath, then struck through. */
     static void lance(ServerLevel level, UnderworldKnightEntity h, float dmg) {
         Vec3 fwd = Vec3.directionFromRotation(0, h.getYRot());
         Vec3 from = h.position().add(0, 1.6, 0);
-        for (int k = 2; k <= 16; k += 2) {
-            Vec3 at = from.add(fwd.scale(k));
-            level.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 2, 0.1, 0.1, 0.1, 0.0);
-        }
+        double len = 1.5;
+        while (len < 18 && level.getBlockState(BlockPos.containing(from.add(fwd.scale(len + 0.5)))).getCollisionShape(level, BlockPos.containing(from.add(fwd.scale(len + 0.5)))).isEmpty()) len += 0.5;
+        SoulFx.spawn(level, SoulFx.LANCE, from, 18, 1, (float) len, h.getYRot());
         at(h, level.getGameTime() + 8, () -> {
             Set<UUID> hit = new HashSet<>();
             level.playSound(null, h.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.HOSTILE, 1.6F, 0.6F);
             for (double k = 1.5; k <= 18; k += 0.5) {
                 Vec3 at = from.add(fwd.scale(k));
                 if (!level.getBlockState(BlockPos.containing(at)).getCollisionShape(level, BlockPos.containing(at)).isEmpty()) break;
-                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y, at.z, 2, 0.05, 0.05, 0.05, 0.01);
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(0.9), v -> isFoe(h, v)))
                     if (hit.add(v.getUUID())) hurt(h, v, dmg, h.position(), 0.9, 0.2);
             }
@@ -223,9 +219,9 @@ public final class HelvarAttacks {
                     if (!p.isAlive()) return;
                     Vec3 at = ground(level, h, p.position());
                     if (at == null) return;
-                    SoulFx.decal(level, at, 1.7F, 18);
+                    SoulFx.spawn(level, SoulFx.SEAL, at, 18, 1.7F, 0, 0);
                     at(h, level.getGameTime() + 18, () -> {
-                        column(level, at, 4.5, 36);
+                        SoulFx.spawn(level, SoulFx.PILLAR, at, 20, 1.5F, 4.8F, 0);
                         level.playSound(null, BlockPos.containing(at), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.2F, 0.4F);
                         for (LivingEntity v : victims(level, h, at, 1.7, 3.5)) hurt(h, v, dmg * 0.8F, at, 0.1, 0.85);
                     });
@@ -254,13 +250,9 @@ public final class HelvarAttacks {
             Vec3 at = ground(level, h, spots.get(i));
             if (at == null) continue;
             int land = 26 + i * 3;
-            SoulFx.decal(level, at, 1.8F, land);
-            for (int f = 5; f >= 1; f--) {
-                int ff = f;
-                at(h, now + land - ff, () -> level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + ff * 1.8, at.z, 4, 0.12, 0.3, 0.12, 0.0));
-            }
+            SoulFx.spawn(level, SoulFx.SEAL, at, land, 1.8F, 0, 0);
+            SoulFx.spawn(level, SoulFx.METEOR, at, land + 14, 1.8F, land, 0);
             at(h, now + land, () -> {
-                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 0.2, at.z, 20, 0.5, 0.2, 0.5, 0.1);
                 level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.6F, 1.5F);
                 Telegraphs.fire(level, h, at, 1.4, 20 * 3);
                 for (LivingEntity v : victims(level, h, at, 1.8, 2.5)) hurt(h, v, dmg * 0.9F, at, 0.3, 0.3);
@@ -280,10 +272,10 @@ public final class HelvarAttacks {
         Vec3 at = ground(level, h, p.position());
         if (at == null) return 0;
         level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_DIG, SoundSource.HOSTILE, 2F, 0.7F);
-        SoulFx.decal(level, at, 1.6F, 22);
+        SoulFx.spawn(level, SoulFx.SEAL, at, 22, 1.6F, 0, 0);
         at(h, now + 22, () -> {
             if (!p.isAlive() || p.position().subtract(at).horizontalDistance() > 1.9) {
-                column(level, at, 2.5, 16);
+                SoulFx.spawn(level, SoulFx.RISE, at, 16, 1, 0, 0);
                 return;
             }
             Grasp.grab(level, h, p, at, 20 * 4, 0.04F);
@@ -300,24 +292,13 @@ public final class HelvarAttacks {
         long now = level.getGameTime();
         int wind = 64;
         double reach = 12;
-        SoulFx.decal(level, h.position(), (float) reach, wind);
-        level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3F, 0.5F);
         Vec3 c = h.position();
-        for (int t = 0; t < wind; t += 4) {
-            at(h, now + t, () -> {
-                for (int i = 0; i < 6; i++) {
-                    double a = level.random.nextDouble() * Math.PI * 2, r = reach + 2;
-                    Vec3 from = c.add(Math.cos(a) * r, 0.5 + level.random.nextDouble() * 4, Math.sin(a) * r);
-                    Vec3 dir = c.add(0, 2.2, 0).subtract(from).normalize();
-                    level.sendParticles(ParticleTypes.SOUL, from.x, from.y, from.z, 0, dir.x, dir.y, dir.z, 0.9);
-                }
-            });
-        }
+        SoulFx.spawn(level, SoulFx.NOVA, c, wind + 32, (float) reach, wind, 0);
+        level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3F, 0.5F);
         float blast = dmg * 2.2F * (1 + 0.25F * souls);
         at(h, now + wind, () -> {
             level.playSound(null, h.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.5F);
             level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3F, 0.5F);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.x, c.y + 1.5, c.z, 200, reach * 0.5, 1.2, reach * 0.5, 0.2);
             for (LivingEntity v : victims(level, h, c, reach, 6)) {
                 if (!h.hasLineOfSight(v)) continue;           // behind a pillar: spared
                 hurt(h, v, blast, c, 1.6, 0.6);
@@ -327,12 +308,6 @@ public final class HelvarAttacks {
     }
 
     // ------------------------------------------------------------------ what they share
-
-    /** A pillar of soul fire standing {@code height} blocks over {@code at}. */
-    static void column(ServerLevel level, Vec3 at, double height, int n) {
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + height * 0.5, at.z, n, 0.25, height * 0.35, 0.25, 0.04);
-        level.sendParticles(ParticleTypes.SOUL, at.x, at.y + height * 0.8, at.z, Math.max(2, n / 6), 0.3, 0.4, 0.3, 0.05);
-    }
 
     /** The floor under {@code p} (his hall's floor, near his feet), or null if there is none. */
     static Vec3 ground(ServerLevel level, UnderworldKnightEntity h, Vec3 p) {

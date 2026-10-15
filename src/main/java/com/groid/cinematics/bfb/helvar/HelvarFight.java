@@ -2,12 +2,13 @@ package com.groid.cinematics.bfb.helvar;
 
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.bark.BarkDirector;
+import com.groid.cinematics.lore.helvar.army.HostEntities;
 import com.groid.cinematics.lore.helvar.army.SoulBlows;
 import com.groid.cinematics.lore.helvar.army.SoulFx;
+import com.groid.cinematics.lore.helvar.army.TreacherousCandle;
 import com.groid.cinematics.lore.helvar.army.Units;
 import com.groid.cinematics.lore.helvar.clone.SoulClone;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,12 +16,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CandleBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -46,7 +45,7 @@ import java.util.WeakHashMap;
  *     all and he falls, open. Between them, <i>Candlefall</i> and <i>Soul Pillars</i>; his heavy blow splits the floor.</li>
  * <li><b>Undead</b> (second life, after Not Yet). <i>His legions</i>: the kept climb out of rings round him ("Rise."), or a rank of them
  *     rises across your path and charges; his <i>War Banners</i> ward him (break the last and he falls, open); a <i>Soul Clerk</i> comes to
- *     write you into his ledger; at half his life a <i>Dirge Drummer</i> drives them. While his dead stand he takes less. His leap lands in a
+ *     write you into his ledger. While his dead stand he takes less. His leap lands in a
  *     shockwave.</li>
  * <li><b>The Echo</b> (after "Rise"). <i>Soul theft</i>: "Hold still." (he draws on every soul that can see him: break his sight, or strike
  *     him hard enough and he falls, open), <i>Grasp of the Kept</i>, and he <i>sinks</i> and stands up behind one of you. Every soul he
@@ -83,15 +82,16 @@ public final class HelvarFight {
         final List<UUID> banners = new ArrayList<>();
         final List<Vec3> bannerAt = new ArrayList<>();
         final List<Pending> pending = new ArrayList<>();
-        final List<BlockPos> candles = new ArrayList<>();
-        final Map<UUID, BlockPos> bound = new HashMap<>();
+        final List<UUID> candles = new ArrayList<>();
+        final Map<UUID, UUID> bound = new HashMap<>();
+        final Map<UUID, SoulFx> chains = new HashMap<>();
+        SoulFx wardFx, orbitFx;
         long lastSeen, nextMove, moveUntil, openUntil, nextCandles, nextBanner, nextClerk, nextNova;
         long grabAt = -1, blinkAt = -1;
         float grabHurt;
         int wave, souls, lastPhase = -9;
-        boolean drummed;
         String lastMove = "";
-        UUID clerk, drummer;
+        UUID clerk;
         Vec3 blinkTo;
     }
 
@@ -135,24 +135,19 @@ public final class HelvarFight {
             }
         }
         if (now % 2 == 0) watchCandles(level, h, f, ps, now);
-        if (life == ECHO_LIFE && now % 3 == 0) orbit(level, h, f, now);
+        if (life == ECHO_LIFE && now % 5 == 0) orbit(level, h, f, now);
         if (f.grabAt >= 0) grabbing(level, h, f, ps, now);
         if (f.blinkAt >= 0) sinking(level, h, f, ps, now);
 
         boolean ours = now < f.moveUntil || f.grabAt >= 0 || f.blinkAt >= 0;
         if (ours) still(h);
         HelvarAttacks.followThrough(level, h, life, ps, !ours, now);
-        if (life == UNDEAD && !f.drummed && h.getHealth() < h.getMaxHealth() * 0.5F && !ours) {
-            f.drummed = true;
-            column(level, h, f, ps.size(), now);
-            f.nextMove = Math.max(f.nextMove, now + 60);
-        }
         if (!ours && now >= f.nextMove) {
             int took = move(level, h, f, ps, life, now, null);
             f.nextMove = now + (took > 0 ? took + REST[life] : 20);
         }
 
-        if (now % 5 == 0) wardRing(level, h, f, life, now);
+        if (now % 10 == 0) wardRing(level, h, f, life, now);
         if (now % 20 == 0) for (UUID id : f.banners) if (level.getEntity(id) instanceof Mob b && b.isAlive()) SoulFx.stream(level, b, h, 24);
     }
 
@@ -262,6 +257,7 @@ public final class HelvarFight {
         f.moveUntil = 0;
         f.nextMove = Math.max(f.nextMove, f.openUntil + 40);
         level.playSound(null, h.blockPosition(), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3F, 0.6F);
+        SoulFx.spawn(level, SoulFx.BURST, h.position().add(0, h.getBbHeight() * 0.6, 0), 20, 3F, 0, 0);
         knock(h);
     }
 
@@ -293,43 +289,40 @@ public final class HelvarFight {
 
     // ------------------------------------------------------------------ Lord of the Nether: the Treacherous Candles
 
-    private static BlockState candle() {
-        return Blocks.BLUE_CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 4).setValue(CandleBlock.LIT, true);
-    }
-
-    private static boolean burning(ServerLevel level, BlockPos p) {
-        BlockState s = level.getBlockState(p);
-        return s.is(Blocks.BLUE_CANDLE) && s.getValue(CandleBlock.LIT);
-    }
-
-    /** Blue candles stand up round the hall, each chained to one of you. */
+    /** Treacherous Candles stand up round the hall ({@link TreacherousCandle}), each chained to one of you. */
     private static int raiseCandles(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
         int n = Math.min(5, 2 + ps.size());
         double a0 = level.random.nextDouble() * Math.PI * 2;
+        List<TreacherousCandle> made = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             BlockPos at = ringFloor(level, h, 9 + level.random.nextDouble() * 4, a0 + i * Math.PI * 2 / n);
-            if (at == null || !level.getBlockState(at).canBeReplaced() || !level.getFluidState(at).isEmpty() || f.candles.contains(at)) continue;
-            level.setBlock(at, candle(), 3);
-            f.candles.add(at);
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.getX() + 0.5, at.getY() + 0.3, at.getZ() + 0.5, 30, 0.3, 0.6, 0.3, 0.05);
+            if (at == null) continue;
+            TreacherousCandle c = HostEntities.TREACHEROUS_CANDLE.get().create(level);
+            if (c == null) continue;
+            c.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360F, 0);
+            level.addFreshEntity(c);
+            f.candles.add(c.getUUID());
+            made.add(c);
+            SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
         }
-        if (f.candles.isEmpty()) {
+        if (made.isEmpty()) {
             f.nextCandles = now + 20 * 10;
             return 0;
         }
         // each of you chained to the nearest candle not already holding someone (with fewer candles than you, to the nearest at all)
         for (ServerPlayer p : ps) {
             if (p.isCreative()) continue;
-            BlockPos best = null;
-            for (BlockPos c : f.candles) {
+            TreacherousCandle best = null;
+            for (TreacherousCandle c : made) {
                 if (best == null) {
                     best = c;
                     continue;
                 }
-                boolean freeC = !f.bound.containsValue(c), freeB = !f.bound.containsValue(best);
-                if (freeC && !freeB || freeC == freeB && c.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = c;
+                boolean freeC = !f.bound.containsValue(c.getUUID()), freeB = !f.bound.containsValue(best.getUUID());
+                if (freeC && !freeB || freeC == freeB && c.distanceToSqr(p) < best.distanceToSqr(p)) best = c;
             }
-            f.bound.put(p.getUUID(), best);
+            f.bound.put(p.getUUID(), best.getUUID());
+            f.chains.put(p.getUUID(), SoulFx.chain(level, best, p, SoulFx.FOREVER));
         }
         level.playSound(null, h.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.5F);
         level.playSound(null, h.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 3F, 0.5F);
@@ -337,22 +330,21 @@ public final class HelvarFight {
         return 30;
     }
 
-    /** The candles: burning, chaining their players to them; snuffed or broken, letting them go; all out, and he falls. */
+    /** The candles: burning, chaining their players to them; put out, letting them go; all out, and he falls. */
     private static void watchCandles(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
         if (f.candles.isEmpty()) return;
         for (int i = f.candles.size() - 1; i >= 0; i--) {
-            BlockPos c = f.candles.get(i);
-            if (burning(level, c)) {
-                if (now % 6 == 0) level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.getX() + 0.5, c.getY() + 0.6, c.getZ() + 0.5, 2, 0.12, 0.1, 0.12, 0.01);
-                continue;
-            }
+            UUID c = f.candles.get(i);
+            if (level.getEntity(c) instanceof TreacherousCandle tc && tc.isAlive()) continue;
             f.candles.remove(i);
-            f.bound.values().removeIf(c::equals);
-            level.sendParticles(ParticleTypes.SOUL, c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 20, 0.3, 0.4, 0.3, 0.06);
-            level.playSound(null, c, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
-            if (level.getBlockState(c).is(Blocks.BLUE_CANDLE)) level.removeBlock(c, false);
+            for (var it = f.bound.entrySet().iterator(); it.hasNext(); ) {
+                var e = it.next();
+                if (!e.getValue().equals(c)) continue;
+                unchain(f, e.getKey());
+                it.remove();
+            }
+            level.playSound(null, h.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
             if (f.candles.isEmpty()) {
-                f.bound.clear();
                 f.nextCandles = now + 20 * 30;
                 open(level, h, f, now);
                 return;
@@ -361,33 +353,35 @@ public final class HelvarFight {
         for (var it = f.bound.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(e.getKey());
-            if (p == null || !p.isAlive() || p.level() != level || !ps.contains(p)) {
+            Entity c = level.getEntity(e.getValue());
+            if (p == null || c == null || !p.isAlive() || p.level() != level || !ps.contains(p)) {
+                unchain(f, e.getKey());
                 it.remove();
                 continue;
             }
-            Vec3 c = Vec3.atBottomCenterOf(e.getValue()).add(0, 0.6, 0), at = p.position().add(0, 1.0, 0);
-            if (now % 4 == 0) {
-                Vec3 d = at.subtract(c);
-                for (int k = 1; k < 10; k++) {
-                    Vec3 q = c.add(d.scale(k / 10.0));
-                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, q.x, q.y, q.z, 1, 0, 0, 0, 0);
-                }
-            }
             if (now % 20 == 0) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0, false, false));
-            double dist = at.subtract(c).horizontalDistance();
+            Vec3 at = p.position(), cp = c.position();
+            double dist = at.subtract(cp).horizontalDistance();
             if (dist > 6) {
-                Vec3 back = c.subtract(at).multiply(1, 0, 1).normalize().scale(Math.min(0.6, 0.12 * (dist - 6)));
+                Vec3 back = cp.subtract(at).multiply(1, 0, 1).normalize().scale(Math.min(0.6, 0.12 * (dist - 6)));
                 p.push(back.x, 0, back.z);
                 p.hurtMarked = true;
             }
         }
     }
 
-    /** The candles out (his first life over, the fight over): no blocks of ours are left in his hall. */
+    private static void unchain(Fight f, UUID player) {
+        SoulFx fx = f.chains.remove(player);
+        if (fx != null) fx.discard();
+    }
+
+    /** The candles out (his first life over, the fight over). */
     private static void snuff(ServerLevel level, Fight f) {
-        for (BlockPos c : f.candles) if (level.getBlockState(c).is(Blocks.BLUE_CANDLE)) level.removeBlock(c, false);
+        for (UUID c : f.candles) if (level.getEntity(c) instanceof TreacherousCandle tc) tc.discard();
+        for (SoulFx fx : f.chains.values()) fx.discard();
         f.candles.clear();
         f.bound.clear();
+        f.chains.clear();
     }
 
     // ------------------------------------------------------------------ Undead: his legions
@@ -405,7 +399,7 @@ public final class HelvarFight {
             BlockPos at = floor(level, h, h.getX() + Math.cos(a) * r, h.getZ() + Math.sin(a) * r);
             if (at == null) continue;
             f.pending.add(new Pending(at, kind(i, f.wave), now + 36, false, null, null));
-            SoulFx.decal(level, Vec3.atBottomCenterOf(at), 1.6F, 36);
+            SoulFx.spawn(level, SoulFx.SEAL, Vec3.atBottomCenterOf(at), 36, 1.3F, 0, 0);
             made++;
         }
         if (made == 0) return 0;
@@ -436,7 +430,7 @@ public final class HelvarFight {
             BlockPos b = floor(level, h, at.x, at.z);
             if (b == null) continue;
             f.pending.add(new Pending(b, i % 3 == 1 ? "charred" : "legionary", now + 30, true, null, prey.getUUID()));
-            SoulFx.decal(level, Vec3.atBottomCenterOf(b), 1.2F, 30);
+            SoulFx.spawn(level, SoulFx.SEAL, Vec3.atBottomCenterOf(b), 30, 1.1F, 0, 0);
             made++;
         }
         if (made == 0) return 0;
@@ -463,7 +457,7 @@ public final class HelvarFight {
             if (p.charge) m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, false, false));
             level.addFreshEntity(m);
             f.adds.add(m.getUUID());
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getY() + 0.2, m.getZ(), 16, 0.4, 0.2, 0.4, 0.05);
+            SoulFx.spawn(level, SoulFx.RISE, m.position(), 16, 1, 0, 0);
             if (p.ready != null) BarkDirector.cue(h, "f_kept");
         }
     }
@@ -482,7 +476,7 @@ public final class HelvarFight {
             level.addFreshEntity(b);
             f.banners.add(b.getUUID());
             f.bannerAt.add(Vec3.atBottomCenterOf(at));
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, b.getX(), b.getY() + 0.2, b.getZ(), 60, 1, 0.3, 1, 0.1);
+            SoulFx.spawn(level, SoulFx.PILLAR, b.position(), 20, 1.2F, 6F, 0);
             level.playSound(null, at, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.2F, 0.6F);
         }
         if (f.banners.isEmpty()) {
@@ -504,7 +498,7 @@ public final class HelvarFight {
             Vec3 at = f.bannerAt.get(i);
             f.banners.remove(i);
             f.bannerAt.remove(i);
-            level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 1.5, at.z, 30, 0.8, 1, 0.8, 0.08);
+            SoulFx.spawn(level, SoulFx.BURST, at.add(0, 1.5, 0), 18, 2F, 0, 0);
         }
         if (f.banners.isEmpty()) {
             f.nextBanner = now + 20 * 40;
@@ -527,23 +521,9 @@ public final class HelvarFight {
         level.addFreshEntity(c);
         f.clerk = c.getUUID();
         f.adds.add(c.getUUID());
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.getX(), c.getY() + 0.2, c.getZ(), 30, 0.6, 0.3, 0.6, 0.06);
+        SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
         level.playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 2F, 0.6F);
         return 15;
-    }
-
-    /** At half his second life, a Dirge Drummer at the edge of the hall: its drums drive his dead ({@code Drums}) until it falls. */
-    private static void column(ServerLevel level, UnderworldKnightEntity h, Fight f, int pc, long now) {
-        BlockPos at = ringFloor(level, h, 16, level.random.nextDouble() * Math.PI * 2);
-        Mob d = at == null ? null : Units.unit(level, "drummer", at, h.getUUID());
-        if (d == null) return;
-        Units.scale(d, Attributes.MAX_HEALTH, 0.3 * (pc - 1));
-        d.setHealth(d.getMaxHealth());
-        d.getPersistentData().putString(CAMP, h.getUUID().toString());
-        level.addFreshEntity(d);
-        f.drummer = d.getUUID();
-        f.adds.add(d.getUUID());
-        BarkDirector.cue(h, "f_column");
     }
 
     // ------------------------------------------------------------------ the Echo: soul theft
@@ -556,6 +536,7 @@ public final class HelvarFight {
         f.grabAt = now;
         f.grabHurt = 0;
         for (ServerPlayer p : seen) SoulFx.stream(level, p, h, GRAB_WIND);
+        SoulFx.follow(level, SoulFx.VORTEX, h, GRAB_WIND, 1, 0);
         level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3F, 0.6F);
         BarkDirector.cue(h, "hold");                          // "Hold still."
         return GRAB_WIND;
@@ -592,16 +573,19 @@ public final class HelvarFight {
 
     /** His stolen souls let go: burst from him when he falls ({@code scatter}), spent in the nova otherwise. */
     private static void releaseSouls(ServerLevel level, UnderworldKnightEntity h, Fight f, boolean scatter) {
-        if (f.souls > 0 && scatter) level.sendParticles(ParticleTypes.SOUL, h.getX(), h.getY() + 2.2, h.getZ(), 12 * f.souls, 1.2, 0.8, 1.2, 0.12);
+        if (f.souls > 0 && scatter) SoulFx.spawn(level, SoulFx.BURST, h.position().add(0, h.getBbHeight() * 0.95, 0), 20, 1.2F + 0.3F * f.souls, 0, 0);
         f.souls = 0;
     }
 
-    /** The souls he has stolen, circling his head. */
+    /** The souls he has stolen, circling his head (one effect that follows him, told how many). */
     private static void orbit(ServerLevel level, UnderworldKnightEntity h, Fight f, long now) {
-        for (int i = 0; i < f.souls; i++) {
-            double a = now * 0.12 + i * Math.PI * 2 / f.souls;
-            level.sendParticles(ParticleTypes.SOUL, h.getX() + Math.cos(a) * 1.7, h.getY() + 2.6, h.getZ() + Math.sin(a) * 1.7, 1, 0, 0, 0, 0);
+        if (f.souls <= 0) {
+            if (f.orbitFx != null) f.orbitFx.discard();
+            f.orbitFx = null;
+            return;
         }
+        if (f.orbitFx == null || f.orbitFx.isRemoved()) f.orbitFx = SoulFx.follow(level, SoulFx.ORBIT, h, SoulFx.FOREVER, f.souls, 0);
+        else if (Math.round(f.orbitFx.radius()) != f.souls) f.orbitFx.setRadius(f.souls);
     }
 
     /** He sinks into the floor (a soul ring where he will stand) and stands up behind one of you. */
@@ -615,7 +599,8 @@ public final class HelvarFight {
         if (at == null || Math.abs(at.getY() - prey.getY()) > 3) return 0;
         f.blinkTo = Vec3.atBottomCenterOf(at);
         f.blinkAt = now + 30;
-        SoulFx.decal(level, f.blinkTo, 1.4F, 30);
+        SoulFx.spawn(level, SoulFx.RIFT, h.position(), 34, 1.6F, 0, 0);
+        SoulFx.spawn(level, SoulFx.RIFT, f.blinkTo, 40, 1.4F, 1, 0);
         level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 2.5F, 0.4F);
         level.playSound(null, at, SoundEvents.WARDEN_DIG, SoundSource.HOSTILE, 1.2F, 1.3F);
         return 30;
@@ -623,10 +608,7 @@ public final class HelvarFight {
 
     private static void sinking(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
         if (now == f.blinkAt - 15) h.setInvisible(true);
-        if (now < f.blinkAt) {
-            if (now % 3 == 0) level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, h.getX(), h.getY() + 0.3, h.getZ(), 4, 0.5, 0.2, 0.5, 0.01);
-            return;
-        }
+        if (now < f.blinkAt) return;
         f.blinkAt = -1;
         h.teleportTo(f.blinkTo.x, f.blinkTo.y, f.blinkTo.z);
         h.setInvisible(false);
@@ -654,16 +636,17 @@ public final class HelvarFight {
         };
     }
 
-    /** What holds him, drawn at his feet (the Echo's souls are drawn circling him instead). */
+    /** What holds him, drawn at his feet: his seal turning (one effect that follows him; the Echo's souls are drawn circling him instead). */
     private static void wardRing(ServerLevel level, UnderworldKnightEntity h, Fight f, int life, long now) {
-        if (life == ECHO_LIFE || now < f.openUntil || wardFactor(f, life, now) >= 1.0) return;
-        boolean strong = !f.candles.isEmpty() || !f.banners.isEmpty();
-        int n = strong ? 16 : 10;
-        double r = strong ? 2.2 : 1.8, turn = now * 0.05;
-        for (int i = 0; i < n; i++) {
-            double a = turn + i * Math.PI * 2 / n;
-            level.sendParticles(strong ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.SOUL, h.getX() + Math.cos(a) * r, h.getY() + 0.15, h.getZ() + Math.sin(a) * r, 1, 0, 0.02, 0, 0);
+        boolean on = life != ECHO_LIFE && now >= f.openUntil && wardFactor(f, life, now) < 1.0;
+        if (!on) {
+            if (f.wardFx != null) f.wardFx.discard();
+            f.wardFx = null;
+            return;
         }
+        int kind = life == LORD ? 0 : !f.banners.isEmpty() ? 1 : 2;
+        if (f.wardFx == null || f.wardFx.isRemoved()) f.wardFx = SoulFx.follow(level, SoulFx.WARD, h, SoulFx.FOREVER, 1, kind);
+        else if (Math.round(f.wardFx.param()) != kind) f.wardFx.setParam(kind);
     }
 
     @SubscribeEvent
@@ -697,7 +680,7 @@ public final class HelvarFight {
                     SoulClone c = SoulClone.make(level, sp.getUUID(), sp.getGameProfile().getName(), SoulClone.snapshot(sp), sp.getX(), sp.getY(), sp.getZ(), false);
                     if (c != null) {
                         f.pending.add(new Pending(sp.blockPosition(), "kept", now + 50, false, c, null));
-                        SoulFx.decal(level, sp.position(), 1.4F, 50);
+                        SoulFx.spawn(level, SoulFx.SEAL, sp.position(), 50, 1.4F, 0, 0);
                     }
                 }
             }
@@ -718,11 +701,13 @@ public final class HelvarFight {
         if (f == null) return;
         h.setInvisible(false);
         snuff(level, f);
+        if (f.wardFx != null) f.wardFx.discard();
+        if (f.orbitFx != null) f.orbitFx.discard();
         List<UUID> all = new ArrayList<>(f.adds);
         all.addAll(f.banners);
         for (UUID id : all) {
             if (!(level.getEntity(id) instanceof Mob m) || !m.isAlive()) continue;
-            level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 12, 0.3, 0.8, 0.3, 0.05);
+            SoulFx.spawn(level, SoulFx.BURST, m.position().add(0, 1, 0), 14, 0.8F, 0, 0);
             m.discard();
         }
     }
@@ -754,7 +739,7 @@ public final class HelvarFight {
             case "half" -> h.setHealth(h.getMaxHealth() * 0.49F);
             case "open" -> {
                 // his ward broken, whatever it is in this life
-                for (BlockPos c : f.candles) if (level.getBlockState(c).is(Blocks.BLUE_CANDLE)) level.removeBlock(c, false);
+                for (UUID c : f.candles) if (level.getEntity(c) instanceof TreacherousCandle tc) tc.discard();
                 for (UUID id : f.banners) if (level.getEntity(id) instanceof Mob b) b.kill();
                 if (life == ECHO_LIFE) {
                     releaseSouls(level, h, f, true);

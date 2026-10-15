@@ -30,6 +30,10 @@ public final class HostEntities {
     public static final RegistryObject<EntityType<SoulFx>> SOUL_FX = ENTITIES.register("soul_fx", () -> EntityType.Builder.<SoulFx>of(SoulFx::new, MobCategory.MISC)
             .sized(0.1F, 0.1F).noSave().fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:soul_fx"));
 
+    /** Helvar's Treacherous Candle, set burning in his hall in his first life ({@link TreacherousCandle}). */
+    public static final RegistryObject<EntityType<TreacherousCandle>> TREACHEROUS_CANDLE = ENTITIES.register("treacherous_candle", () -> EntityType.Builder.<TreacherousCandle>of(TreacherousCandle::new, MobCategory.MISC)
+            .sized(0.8F, 1.6F).noSave().fireImmune().clientTrackingRange(10).updateInterval(20).build("groidcinematics:treacherous_candle"));
+
     /** The Wisp: not his. A small light on the player's side that warns of him ({@code lore.helvar.wisp}). */
     public static final RegistryObject<EntityType<com.groid.cinematics.lore.helvar.wisp.Wisp>> WISP = ENTITIES.register("wisp", () ->
             EntityType.Builder.<com.groid.cinematics.lore.helvar.wisp.Wisp>of(com.groid.cinematics.lore.helvar.wisp.Wisp::new, MobCategory.MISC)

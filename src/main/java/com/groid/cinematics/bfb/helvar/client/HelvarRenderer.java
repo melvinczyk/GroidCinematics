@@ -55,6 +55,7 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         SceneCtx c = ClientScenes.ctx();
         float sink = a == null || c == null ? 0 : a.sink(c, c.time(partial));
         if (alpha(e, partial) <= 0.01F) return;
+        if (e.isInvisible() && a == null) return;                // the Echo sunk into the floor (his fight's sink): nothing of him, not even his glow
         pose.pushPose();
         pose.translate(0, -sink, 0);
         super.render(e, yaw, partial, pose, buffers, light);
