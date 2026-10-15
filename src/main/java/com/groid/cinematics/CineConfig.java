@@ -47,6 +47,10 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue HELVAR;
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
     public static final ForgeConfigSpec.BooleanValue LUXTRUCTOSAURUS;
+    public static final ForgeConfigSpec.BooleanValue TREMORZILLA;
+    public static final ForgeConfigSpec.DoubleValue TREMORZILLA_SCALE;
+    public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_DISTANCE;
+    public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_CHANCE;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
@@ -212,6 +216,12 @@ public final class CineConfig {
         b.pop();
         b.push("alexscaves");
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);
+        TREMORZILLA = b.comment("The Tremorzilla as an apex boss: every wild adult is the angrytremorzilla addon's Ultimate form, bigger, faster in water, with a normal and an",
+                "Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).").define("tremorzilla", true);
+        TREMORZILLA_SCALE = b.comment("How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.").defineInRange("tremorzilla_scale", 1.8, 1.0, 3.0);
+        TREMORZILLA_SPAWN_DISTANCE = b.comment("Natural spawns: only around players at least this many blocks from the Overworld's spawn.").defineInRange("tremorzilla_spawn_distance", 4000, 0, 1000000);
+        TREMORZILLA_SPAWN_CHANCE = b.comment("Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).")
+                .defineInRange("tremorzilla_spawn_chance", 600, 0, 1000000);
         b.pop();
         b.push("legendary_monsters");
         OBLITERATOR = b.comment("The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.")

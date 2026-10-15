@@ -585,7 +585,7 @@ on-screen text: inscriptions, ledgers, boot logs), `sound`, `shake`, `fade`, `ti
 |---|---|---|
 | **A: full, story-critical** | Helvar, the Divine Chariot, the True Azazel, Ignis, the Obliterator (and the Dragon's death), the Ward awakening | Intro, phase, death |
 | **B: intro and death** | Netherite Monstrosity, Immortal, Ender Guardian, Scylla, Leviathan, Maledictus, Harbinger, Roaring Knight, Ancient Remnant, Corpse Warlock, Hadean Enforcer, Possessed Paladin / Orion | |
-| **C: short intro (≤12 s)** | Titans (Luxtructosaurus, Tremorzilla, Sirok, Nerakyss, Void Worm, Ender Dragon), Fairkeepers, Three Husks, Cursed Pharaoh, Corrupted Champion, Ashlord, Ur-Ghast, Wither | |
+| **C: short intro (≤12 s)** | Titans (Luxtructosaurus, Tremorzilla (also an Ultra phase and a death: it is an apex boss fight), Sirok, Nerakyss, Void Worm, Ender Dragon), Fairkeepers, Three Husks, Cursed Pharaoh, Corrupted Champion, Ashlord, Ur-Ghast, Wither | |
 | **D: none** | everything else | |
 
 ---
