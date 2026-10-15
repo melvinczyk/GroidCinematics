@@ -653,7 +653,10 @@ TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 PICKED = {('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
           # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
           ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
-          ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12}
+          ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
+          ('helvar', 'b_hurt1'): 6, ('helvar', 'b_hurt2'): 5, ('helvar', 'b_hurt3'): 3, ('helvar', 'b_idle1'): 2, ('helvar', 'b_idle2'): 4,
+          ('helvar', 'b_idle3'): 2, ('helvar', 'b_idle4'): 0, ('helvar', 'b_kill1'): 1, ('helvar', 'b_kill2'): 5, ('helvar', 'b_kill3'): 0,
+          ('helvar', 'b_low1'): 2, ('helvar', 'b_low2'): 0}
 
 
 def speakable(text):
