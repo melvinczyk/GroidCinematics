@@ -41,6 +41,7 @@ public final class VoiceBench {
             System.out.println(clips == null ? "Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]" : "Whisper would not load: " + why[0]);
             return;
         }
+        Whisper.sense = WispHearing::sense;
         Thread.sleep(4000);                                                    // the warm-up pass
         File[] wavs = clips.listFiles((d, n) -> n.endsWith(".wav"));
         Arrays.sort(wavs);
@@ -84,16 +85,18 @@ public final class VoiceBench {
             total++;
             if (ok) right++;
             if (same) exact++;
-            Listener.Timing t = timing[0] == null ? new Listener.Timing(0, 0, 0, 0) : timing[0];
-            rows.add(new long[]{lat, t.ran()});
-            System.out.printf(Locale.ROOT, "%-24s %5d ms (whisper %4d ms) %s %s%n    want: %s%n    got : %s%n", wav.getName(), lat, t.ran(),
+            Listener.Timing t = timing[0] == null ? new Listener.Timing(0, 0, 0, 0, false) : timing[0];
+            rows.add(new long[]{lat, t.ran(), t.early() ? 1 : 0});
+            System.out.printf(Locale.ROOT, "%-24s %5d ms (waited %4d, queued %4d, whisper %4d ms%s) %s %s%n    want: %s%n    got : %s%n", wav.getName(), lat, t.waited(), t.queued(), t.ran(),
+                    t.early() ? ", read while talking" : "",
                     ok ? "ok  " : "MISS", same ? "" : "(words differ)", want, heard);
             Thread.sleep(600);
         }
         long[] lat = rows.stream().mapToLong(r -> r[0]).filter(x -> x >= 0).sorted().toArray();
         double wh = rows.stream().mapToLong(r -> r[1]).average().orElse(0);
-        System.out.printf(Locale.ROOT, "%n%s, %s: latency from end of speech median %d ms, mean %.0f ms, p90 %d ms; whisper run mean %.0f ms; understood %d/%d, words exact %d/%d%n",
-                Whisper.modelNameOf(dir), ptt ? "push to talk" : "voice activation", lat[lat.length / 2], Arrays.stream(lat).average().orElse(0), lat[(int) (lat.length * 0.9)], wh, right, total, exact, total);
+        long early = rows.stream().filter(r -> r[2] == 1).count();
+        System.out.printf(Locale.ROOT, "%n%s, %s: latency from end of speech median %d ms, mean %.0f ms, p90 %d ms; whisper after the end mean %.0f ms; read while talking %d/%d; understood %d/%d, words exact %d/%d%n",
+                Whisper.modelNameOf(dir), ptt ? "push to talk" : "voice activation", lat[lat.length / 2], Arrays.stream(lat).average().orElse(0), lat[(int) (lat.length * 0.9)], wh, early, total, right, total, exact, total);
         System.exit(0);
     }
 

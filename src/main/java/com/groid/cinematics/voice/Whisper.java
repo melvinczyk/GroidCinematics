@@ -37,10 +37,16 @@ public final class Whisper {
     public static volatile Supplier<Collection<String>> vocabulary = Set::of;
     /** Keystrokes, clicks and desk bumps are dropped before Whisper (see {@link #notSpeech}); the {@code wispVoiceNoiseGate} config. */
     public static volatile boolean gate = true;
+    /**
+     * How much sense words make to the Wisp (about 0 to 1.4: {@code WispHearing.fit}), set by the Wisp's side; 1 for words not meant for it. A greedy reading under {@link #RETRY}
+     * is read again with beam search, so chatter among players never costs two runs.
+     */
+    public static volatile java.util.function.ToDoubleFunction<String> sense = t -> 1;
+    private static final double RETRY = 0.5;
 
     private static ClassLoader loader;
     private static Class<?> paramsClass;
-    private static Object jni, ctx, params;
+    private static Object jni, ctx, greedy, beam;
     private static Method full, segments, segmentText, free;
     private static String prompt = "", model = "";
     private static long stamp;
@@ -103,7 +109,8 @@ public final class Whisper {
             }
             stamp = st;
             model = modelName(dir);
-            params = params(model);
+            greedy = params(model, false);
+            beam = params(model, true);
             timed = false;
             warm();
             return true;
@@ -129,9 +136,8 @@ public final class Whisper {
                     java.util.Random r = new java.util.Random(1);
                     for (int i = 0; i < pcm.length; i++) pcm[i] = (float) (r.nextGaussian() * 0.01);
                     long t0 = System.nanoTime();
-                    paramsClass.getField("initialPrompt").set(params, prompt(java.util.List.of()));
-                    paramsClass.getField("audioCtx").setInt(params, 384);
-                    full.invoke(jni, ctx, params, pcm, pcm.length);
+                    run(greedy, pcm, prompt(java.util.List.of()));
+                    run(beam, pcm, prompt(java.util.List.of()));
                     org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(String.format(Locale.ROOT, "Whisper (%s) warmed up in %.1f s.", model, (System.nanoTime() - t0) / 1e9));
                 } catch (Throwable ignored) {
                 }
@@ -142,15 +148,14 @@ public final class Whisper {
     }
 
     /**
-     * How it decodes. Beam search (five guesses kept at each word, the best whole sentence wins) instead of taking the likeliest word each time: it costs a little more decoding,
-     * but the encoder, not the decoder, is most of the time on short speech, and it gets names and short commands right more often. English only, one segment, no carried-over
-     * context, no timestamps, no fallback re-runs at higher temperature (slow, and they make things up).
+     * How it decodes: greedy (the likeliest word each time) or beam search (a few guesses kept at each word, the best whole sentence wins: a little better on names, but the
+     * decoder runs once per beam). English only, one segment, no carried-over context, no timestamps, no fallback re-runs at higher temperature (slow, and they make things up).
      */
-    private static Object params(String model) throws ReflectiveOperationException {
+    private static Object params(String model, boolean beamSearch) throws ReflectiveOperationException {
         Class<?> s = loader.loadClass(PKG + "WhisperSamplingStrategy");
         @SuppressWarnings({"unchecked", "rawtypes"})
-        Object beam = Enum.valueOf((Class<Enum>) s.asSubclass(Enum.class), "BEAN_SEARCH");      // sic: the bindings spell it so
-        Object p = paramsClass.getConstructor(s).newInstance(beam);
+        Object how = Enum.valueOf((Class<Enum>) s.asSubclass(Enum.class), beamSearch ? "BEAN_SEARCH" : "GREEDY");      // sic: the bindings spell it so
+        Object p = paramsClass.getConstructor(s).newInstance(how);
         boolean big = model.equals("medium") || model.equals("turbo");
         int cores = Runtime.getRuntime().availableProcessors();
         int threads = Integer.getInteger("groid.whisper.threads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(6, cores - 1)));   // the property: VoiceBench, as a weaker CPU
@@ -172,6 +177,10 @@ public final class Whisper {
         set(p, "temperature", 0f);
         set(p, "temperatureInc", 0f);
         set(p, "noSpeechThold", 0.6f);
+        try {
+            set(p, "greedyBestOf", 1);                                                 // one greedy pass (more only matter with temperature)
+        } catch (ReflectiveOperationException ignored) {
+        }
         return p;
     }
 
@@ -293,35 +302,58 @@ public final class Whisper {
     }
 
     /** The words in {@code pcm} (16 kHz mono, -1..1), or "" if there are none worth keeping; {@code players} are names it may hear. */
-    public static synchronized String transcribe(float[] pcm, int n, Collection<String> players) {
+    public static String transcribe(float[] pcm, int n, Collection<String> players) {
+        return transcribe(pcm, n, players, true);
+    }
+
+    /** Would a closer reading (beam search) be worth it: words said to the Wisp that it makes nothing of? */
+    static boolean unclear(String text) {
+        return !text.isEmpty() && sense.applyAsDouble(text) < RETRY;
+    }
+
+    /**
+     * As above; {@code closer}: words said to the Wisp that it makes nothing of are read again with beam search. Off for a guess taken while they may still be talking (half a
+     * sentence, "wisp...", would always be unclear, and the second run would hold up the real one).
+     */
+    public static synchronized String transcribe(float[] pcm, int n, Collection<String> players, boolean closer) {
         if (ctx == null) return "";
         float[] in = prepare(pcm, n);
         if (in == null) return "";
         try {
-            paramsClass.getField("initialPrompt").set(params, prompt(players));          // read by the bindings on every call
-            // The encoder always works on a 30 s window (1500 frames, 50 per second) however short the speech, which is nearly all of the 5 s on a weak CPU. Cutting it to the
-            // length of this utterance (plus a margin, in steps of 64) makes a 2 s command several times cheaper to encode.
-            int ctx50 = (int) Math.ceil(in.length / 16000.0 * 50 * 1.25 / 64) * 64;
-            paramsClass.getField("audioCtx").setInt(params, Math.min(1500, Math.max(384, ctx50)));
+            String pr = prompt(players);
             long t0 = System.nanoTime();
-            int rc = (Integer) full.invoke(jni, ctx, params, in, in.length);
+            String text = run(greedy, in, pr);
+            if (closer && unclear(text)) {                    // meant for the Wisp, but it makes nothing of it: a closer reading
+                String again = run(beam, in, pr);
+                if (!again.isEmpty() && sense.applyAsDouble(again) > sense.applyAsDouble(text)) text = again;
+            }
             if (!timed) {
                 timed = true;
                 double s = (System.nanoTime() - t0) / 1e9;
                 org.apache.logging.log4j.LogManager.getLogger("groidcinematics").info(String.format(Locale.ROOT, "Whisper (%s) took %.1f s for %.1f s of speech.%s", model, s, in.length / 16000.0,
                         s > 3 ? " That is slow for talking to the Wisp: a smaller model (/wisp voice setup whisper small) would answer sooner." : ""));
             }
-            if (rc != 0) return "";
-            int k = (Integer) segments.invoke(jni, ctx);
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < k; i++) sb.append(' ').append((String) segmentText.invoke(jni, ctx, i));
-            String text = clean(sb.toString());
-            int words = text.isEmpty() ? 0 : text.split("\\s+").length;
-            if (words > 4 + 6 * (in.length / 16000.0)) return "";                    // more words than anyone says in that time: it is reciting the prompt or looping
             return text;
         } catch (Throwable t) {
             return "";
         }
+    }
+
+    /** One pass of Whisper over prepared audio with these settings: the cleaned words, or "" (nothing, or more words than anyone says in that time: reciting the prompt, or looping). */
+    private static String run(Object params, float[] in, String prompt) throws ReflectiveOperationException {
+        paramsClass.getField("initialPrompt").set(params, prompt);                    // read by the bindings on every call
+        // The encoder always works on a 30 s window (1500 frames, 50 per second) however short the speech, which is nearly all of the 5 s on a weak CPU. Cutting it to the
+        // length of this utterance (plus a margin, in steps of 64) makes a 2 s command several times cheaper to encode.
+        int ctx50 = (int) Math.ceil(in.length / 16000.0 * 50 * 1.25 / 64) * 64;
+        paramsClass.getField("audioCtx").setInt(params, Math.min(1500, Math.max(384, ctx50)));
+        int rc = (Integer) full.invoke(jni, ctx, params, in, in.length);
+        if (rc != 0) return "";
+        int k = (Integer) segments.invoke(jni, ctx);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < k; i++) sb.append(' ').append((String) segmentText.invoke(jni, ctx, i));
+        String text = clean(sb.toString());
+        int words = text.isEmpty() ? 0 : text.split("\\s+").length;
+        return words > 4 + 6 * (in.length / 16000.0) ? "" : text;
     }
 
     /**

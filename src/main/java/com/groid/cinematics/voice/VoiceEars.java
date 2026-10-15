@@ -59,10 +59,10 @@ public class VoiceEars implements VoicechatPlugin {
         }
         if (t.isEmpty()) return "";
         Listener.Timing l = t.get(t.size() - 1);
-        return String.format(java.util.Locale.ROOT, " Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio); over the last %d: %.0f ms (%.0f / %.0f / %.0f).",
-                l.total(), l.waited(), l.queued(), l.ran(), l.seconds(), t.size(),
+        return String.format(java.util.Locale.ROOT, " Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.",
+                l.total(), l.waited(), l.queued(), l.ran(), l.seconds(), l.early() ? ", read while they were still talking" : "", t.size(),
                 t.stream().mapToLong(Listener.Timing::total).average().orElse(0), t.stream().mapToLong(Listener.Timing::waited).average().orElse(0),
-                t.stream().mapToLong(Listener.Timing::queued).average().orElse(0), t.stream().mapToLong(Listener.Timing::ran).average().orElse(0));
+                t.stream().mapToLong(Listener.Timing::queued).average().orElse(0), t.stream().mapToLong(Listener.Timing::ran).average().orElse(0), t.stream().filter(Listener.Timing::early).count());
     }
 
     private static volatile java.util.List<String> names = java.util.List.of();
@@ -127,6 +127,7 @@ public class VoiceEars implements VoicechatPlugin {
         File cfg = FMLPaths.CONFIGDIR.get().toFile();
         File wdir = new File(cfg, "groidcinematics_whisper");
         Whisper.gate = CineConfig.VOICE_GATE.get();
+        Whisper.sense = com.groid.cinematics.lore.helvar.wisp.WispHearing::sense;
         VoiceSetup.upgradeWhisperJar(wdir);                                            // Linux: the first jar set up there needed libgomp.so.1
         boolean present = Whisper.present(wdir);
         whisper = present && Whisper.load(wdir, null, why);
