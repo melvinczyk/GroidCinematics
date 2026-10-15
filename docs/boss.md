@@ -18,7 +18,7 @@ Azazel (`azazel_human`, Overworld Maze) is below (0.15.0, branch `claude/true-az
 
 ### The fight (`AzazelFight`, branch `claude/azazel-harder`, config `netherman.azazel_hard` / `azazel_ward` / `azazel_tithe`)
 The mod's Chariot prays while his statues are killed, so the fight was only that. Now he strikes himself, one move at a time, shown on the floor first,
-**no on-screen text** (the Wisp talks). Health, hit caps and damage are the server's (kubejs), not ours. Particles are vanilla dust, no textures of ours.
+**no on-screen text** (the Wisp talks). Health, hit caps and damage are the server's (kubejs), not ours. Judgment and the Tithe use the mod's own `AzazelSpikeEntity` (its model, texture and animation; its damage is the server's `HUMAN_SPIKE_DAMAGE`); the rings are vanilla dust, no textures of ours.
 - Phase 0: Gilded Judgment (rings then pillar), Wing Wake (jump it), Kneel (glow holds you down). Statues alive 20 s feed him (heal + gold thread).
 - Mask Cracks: Condense (pull then blast), Chains (statue rises beside a player, drag to him; kill it to break; 12 s then pulled and struck),
   Gilded Ground (gold fire patches, 14 s), the Tithe (armour wear; off by default).

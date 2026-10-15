@@ -2,6 +2,7 @@ package com.groid.cinematics.azazel;
 
 import com.benji.netherman.NetherExp;
 import com.benji.netherman.entity.AzazelEntity;
+import com.benji.netherman.entity.AzazelSpikeEntity;
 import com.benji.netherman.entity.StatueBossunitEntity;
 import com.benji.netherman.entity.StatueEntity;
 import com.groid.cinematics.CineConfig;
@@ -264,7 +265,6 @@ public final class AzazelFight {
         long now = level.getGameTime();
         int rings = 1 + phase;
         int warn = 36 - phase * 4;
-        float dmg = damage(phase) * 1.1F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.6F);
         for (Player p : ps) {
             Vec3 lead = p.getDeltaMovement().multiply(1, 0, 1).scale(10);
@@ -275,20 +275,30 @@ public final class AzazelFight {
                     final int tt = t;
                     at(s, land - warn + t, () -> ring(level, at, 2.6 - 1.6 * tt / warn, 14));
                 }
-                at(s, land, () -> pillar(level, a, at, dmg));
+                at(s, land - SPIKE_LEAD, () -> spike(level, a, at));
+                at(s, land, () -> settle(level, a, at));
             }
         }
         return warn + rings * 22 + 10;
     }
 
-    private static void pillar(ServerLevel level, AzazelEntity a, Vec3 at, float dmg) {
+    /** Ticks from a Spike's spawn to its strike (the mod's own AzazelSpikeEntity: its model, its animation, its damage from the server's config). */
+    private static final int SPIKE_LEAD = 25;
+
+    /** The mod's own spike rises from the floor at {@code at}; it strikes {@link #SPIKE_LEAD} ticks later, as in the True Azazel's fight. */
+    private static void spike(ServerLevel level, AzazelEntity a, Vec3 at) {
+        if (!NetherExp.SPIKE_ENTITY.isPresent()) return;
+        AzazelSpikeEntity sp = NetherExp.SPIKE_ENTITY.get().create(level);
+        if (sp == null) return;
+        sp.setPos(at.x, at.y, at.z);
+        sp.setOwner(a);
+        level.addFreshEntity(sp);
+    }
+
+    /** What the spike leaves: it holds you in the dust a moment (the spike itself hurts). */
+    private static void settle(ServerLevel level, AzazelEntity a, Vec3 at) {
         level.playSound(null, BlockPos.containing(at), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.4F);
-        for (int y = 0; y < 16; y++) level.sendParticles(GOLD, at.x, at.y + y * 0.5, at.z, 6, 0.5, 0.1, 0.5, 0);
-        ring(level, at, 2.2, 28);
-        for (LivingEntity v : near(level, a, at, 2.2, 3)) {
-            hit(a, v, dmg, at, 0.5, 0.7);
-            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
-        }
+        for (LivingEntity v : near(level, a, at, 1.6, 3)) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
     }
 
     /** His wings come down; a ring of gold runs out across the floor and takes everyone standing on it. */
@@ -487,8 +497,9 @@ public final class AzazelFight {
             final int tt = t;
             at(s, now + t, () -> ring(level, at, 3.2 - 2.0 * tt / warn, 18));
         }
+        at(s, now + warn - SPIKE_LEAD, () -> spike(level, a, at));
         at(s, now + warn, () -> {
-            pillar(level, a, at, damage(phase) * 0.5F);
+            settle(level, a, at);
             for (LivingEntity v : near(level, a, at, 2.2, 3)) {
                 for (EquipmentSlot slot : EquipmentSlot.values()) {
                     if (slot.getType() != EquipmentSlot.Type.ARMOR) continue;
