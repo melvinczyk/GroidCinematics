@@ -39,10 +39,10 @@ import java.util.WeakHashMap;
  * Its mercy offer (a weapon handed over, and it leaves) is the mod's, untouched.
  */
 public final class AzazelDirector {
-    private static final String HELD = "GroidCineHeld";
-    private static final String WAITING = "GroidCineWaiting";
+    static final String HELD = "GroidCineHeld";
+    static final String WAITING = "GroidCineWaiting";
     /** Its scene is over and the mod is finishing it: not one to film again. */
-    private static final String DONE = "GroidCineDone";
+    static final String DONE = "GroidCineDone";
     /** The mod's states (AzazelEntity.ATTACK_STATE): 9 its death, 10 its spawn (it does nothing in it and cannot be hurt). */
     private static final int DEATH = 9, SPAWN = 10;
     private static final double WATCH = 56;
@@ -103,7 +103,7 @@ public final class AzazelDirector {
         a.getEntityData().set(AzazelEntity.MERCY_TICK, 2);
     }
 
-    private static boolean inScene(AzazelEntity a) {
+    static boolean inScene(AzazelEntity a) {
         for (ActiveScene s : SceneManager.active()) if (s.subjectId() == a.getId() && s.level == a.level()) return true;
         return false;
     }

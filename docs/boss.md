@@ -16,6 +16,13 @@ Azazel (`azazel_human`, Overworld Maze) is below (0.15.0, branch `claude/true-az
 | The Mind Broken | `azazel_fall` | its death (state 9), or any instant kill | done |
 | Mercy offer (hand over a weapon, it leaves) | none | the mod's own, left as is | untouched |
 
+### The fight (`AzazelFight`, branch `claude/azazel-harder`, config `netherman.azazel_*`)
+The mod's Chariot prays while his statues are killed, so the fight was only that. Now he strikes himself, one move at a time (rest 7 / 5.5 / 4 s
+by phase), each shown on the floor first: **Gilded Judgment** (gold rings close under each player, pillar after; 2 rings from the Mask Cracks, 3 from the
+Mask Falls), **Wing Wake** (ring across the floor, jump it), **Condense** (from the Mask Cracks: a pull into him, then a blast). Also x2.5 health (phases are by
+percent), a cap of 2.5% of his health on any one blow, x0.5 damage taken while any of his statues stand, statues with x2 health and x1.5 damage. Untested in-game
+as of writing; gold dust particles are a placeholder for proper FX like Helvar's.
+
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
 
 - **Rite:** place any block beside a Blackstone Socle (`netherman:nether_spawner`) ringed by 4 gold blocks (N/E/S/W) and 4 ancient debris

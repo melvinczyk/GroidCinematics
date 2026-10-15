@@ -51,6 +51,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
+    public static final ForgeConfigSpec.BooleanValue AZAZEL_HARD;
+    public static final ForgeConfigSpec.DoubleValue AZAZEL_HEALTH, AZAZEL_HIT_CAP, AZAZEL_DAMAGE, AZAZEL_WARD;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
     public static final ForgeConfigSpec.BooleanValue FAIRKEEPERS;
     /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
@@ -222,6 +224,12 @@ public final class CineConfig {
                 .define("azazel", true);
         AZAZEL_TRUE = b.comment("The True Azazel (his body, in the Maze): the Sleeper Wakes (his mask used on him), the choice (Bow or Refuse), two phases and the Hand Opens (his death).")
                 .define("azazel_true", true);
+        AZAZEL_HARD = b.comment("The Divine Chariot fights back himself (Gilded Judgment, Wing Wake, Condense), with more health, a cap on what one blow can take, a ward while his statues stand, and harder statues. Off: the mod's fight untouched.")
+                .define("azazel_hard", true);
+        AZAZEL_HEALTH = b.comment("The Chariot's health, times the mod's own (800 by default).").defineInRange("azazel_health", 2.5, 1.0, 20.0);
+        AZAZEL_HIT_CAP = b.comment("No single blow takes more than this share of the Chariot's health (a stack of burst damage cannot melt him).").defineInRange("azazel_hit_cap", 0.025, 0.002, 1.0);
+        AZAZEL_DAMAGE = b.comment("Damage of the Chariot's own moves, and of his statues' blows, times this.").defineInRange("azazel_damage", 1.0, 0.1, 10.0);
+        AZAZEL_WARD = b.comment("Damage the Chariot takes while any of his statues stand (1 = no ward).").defineInRange("azazel_ward", 0.5, 0.05, 1.0);
         b.pop();
         b.push("dungeonnowloading");
         FAIRKEEPERS = b.comment("The Fairkeepers, Boros and Ouros: the Duel of Duality (a Serpent Caller woken, by the Redstone Idol or any other way).")
