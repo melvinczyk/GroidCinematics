@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -194,16 +195,20 @@ public final class AzazelFight {
         return out;
     }
 
-    private static float damage(int phase) {
-        return BASE * (1 + 0.3F * phase);
+    /** Azazel's own attack damage (the datapack's: 36 plus, with armour shred and pierce on it), more as he weakens. */
+    private static float damage(AzazelEntity a, int phase) {
+        double ad = a.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return (float) ((ad > 1 ? ad : BASE) * (0.45 + 0.15 * phase));
     }
+
+    private static final int[][] MOVES = {{0, 1, 2, 7, 9}, {0, 1, 2, 3, 4, 5, 7, 8, 9}, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}};
 
     /** Chooses the next move (never the same twice running); returns its length in ticks. */
     private static int pick(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
-        int n = phase == 0 ? 3 : phase == 1 ? 6 : 7;
+        int[] pool = MOVES[phase];
         int m;
         do {
-            m = level.random.nextInt(n);
+            m = pool[level.random.nextInt(pool.length)];
         } while (m == s.move);
         s.move = m;
         return switch (m) {
@@ -213,6 +218,9 @@ public final class AzazelFight {
             case 3 -> condense(level, a, s, phase);
             case 4 -> chains(level, a, s, ps, phase);
             case 5 -> ground(level, a, s, ps, phase);
+            case 7 -> rush(level, a, s, ps, phase);
+            case 8 -> smite(level, a, s, ps, phase);
+            case 9 -> cleave(level, a, s, ps, phase);
             default -> CineConfig.AZAZEL_TITHE.get() ? tithe(level, a, s, ps, phase) : judgment(level, a, s, ps, phase);
         };
     }
@@ -305,7 +313,7 @@ public final class AzazelFight {
     private static int wake(ServerLevel level, AzazelEntity a, State s, int phase) {
         long now = level.getGameTime();
         int reach = 17 + phase * 2;
-        float dmg = damage(phase);
+        float dmg = damage(a, phase);
         Vec3 c = floor(level, a.position());
         int warn = 34 - phase * 4;
         level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.5F);
@@ -329,7 +337,7 @@ public final class AzazelFight {
     private static int kneel(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
         int warn = 34 - phase * 4;
-        float dmg = damage(phase) * 0.6F;
+        float dmg = damage(a, phase) * 0.6F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 3F, 0.5F);
         for (Player p : ps) {
             Vec3 at = floor(level, p.position());
@@ -360,7 +368,7 @@ public final class AzazelFight {
         long now = level.getGameTime();
         int wind = 70 - phase * 10;
         double reach = 8 + phase;
-        float dmg = damage(phase) * 1.6F;
+        float dmg = damage(a, phase) * 1.6F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 4F, 0.5F);
         for (int t = 0; t < wind; t += 2) {
             final int tt = t;
@@ -436,7 +444,7 @@ public final class AzazelFight {
                 chainDead.add(p.getUUID());
                 Vec3 to = a.position();
                 p.teleportTo(to.x + 2, to.y, to.z);
-                hit(a, p, damage(phase) * 1.3F, to, 0.9, 0.5);
+                hit(a, p, damage(a, phase) * 1.3F, to, 0.9, 0.5);
                 level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.5F);
             });
         }
@@ -479,7 +487,7 @@ public final class AzazelFight {
             if (now % 10 == 0) {
                 for (LivingEntity v : near(level, a, z.at, z.r, 1.5)) {
                     v.invulnerableTime = 0;
-                    v.hurt(a.damageSources().mobAttack(a), damage(Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE))) * 0.3F);
+                    v.hurt(a.damageSources().mobAttack(a), damage(a, Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE))) * 0.3F);
                     v.setSecondsOnFire(2);
                 }
             }
@@ -574,6 +582,137 @@ public final class AzazelFight {
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 6F, 0.6F);
         level.playSound(null, a.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4F, 0.5F);
         for (int i = 0; i < 4; i++) ring(level, a.position().add(0, 1 + i * 0.7, 0), 1.5 + i, 40);
+    }
+
+    // ------------------------------------------------------------------ he comes for you himself
+
+    private static Player nearest(AzazelEntity a, List<Player> ps) {
+        Player best = ps.get(0);
+        for (Player p : ps) if (p.distanceToSqr(a) < best.distanceToSqr(a)) best = p;
+        return best;
+    }
+
+    private static Vec3 flat(Vec3 v) {
+        Vec3 f = v.multiply(1, 0, 1);
+        return f.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : f.normalize();
+    }
+
+    private static void face(AzazelEntity a, Vec3 dir) {
+        float yaw = (float) (Math.atan2(dir.z, dir.x) * 180 / Math.PI) - 90F;
+        a.setYRot(yaw);
+        a.yBodyRot = yaw;
+        a.yHeadRot = yaw;
+    }
+
+    /** Wheel Rush: a lane is drawn from him through a player, and he charges down it (jump the slam at its end, or leave the lane). */
+    private static int rush(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
+        long now = level.getGameTime();
+        Player p = ps.get(level.random.nextInt(ps.size()));
+        Vec3 from = a.position();
+        Vec3 dir = flat(p.position().subtract(from));
+        double len = Math.min(34, Math.max(14, p.position().subtract(from).horizontalDistance() + 8));
+        int warn = 36 - phase * 6, run = 14;
+        float dmg = damage(a, phase) * 1.1F;
+        level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4F, 0.4F);
+        for (int t = 0; t < warn; t += 3) {
+            at(s, now + t, () -> {
+                face(a, dir);
+                for (double d = 0; d <= len; d += 1.5) {
+                    Vec3 mid = floor(level, from.add(dir.scale(d)));
+                    Vec3 side = new Vec3(-dir.z, 0, dir.x).scale(1.6);
+                    level.sendParticles(GOLD, mid.x + side.x, mid.y + 0.15, mid.z + side.z, 1, 0, 0, 0, 0);
+                    level.sendParticles(GOLD, mid.x - side.x, mid.y + 0.15, mid.z - side.z, 1, 0, 0, 0, 0);
+                }
+            });
+        }
+        Set<UUID> hit = new HashSet<>();
+        Vec3 step = dir.scale(len / run);
+        for (int i = 0; i < run; i++) {
+            at(s, now + warn + i, () -> {
+                AABB moved = a.getBoundingBox().move(step);
+                if (level.noCollision(a, moved)) a.setPos(a.getX() + step.x, a.getY(), a.getZ() + step.z);
+                a.setDeltaMovement(Vec3.ZERO);
+                face(a, dir);
+                for (int k = 0; k < 6; k++) level.sendParticles(GOLD, a.getX(), a.getY() + 0.5 + k * 0.5, a.getZ(), 3, 0.8, 0.1, 0.8, 0);
+                for (LivingEntity v : near(level, a, a.position(), 2.4, 2.5)) if (hit.add(v.getUUID())) hit(a, v, dmg, a.position().subtract(dir), 1.3, 0.45);
+            });
+        }
+        at(s, now + warn + run, () -> {
+            Vec3 c = floor(level, a.position());
+            level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F);
+            for (int r = 2; r <= 7; r += 1) ring(level, c, r, 6 * r);
+            for (LivingEntity v : near(level, a, c, 7, 1.6)) if (v.onGround()) hit(a, v, dmg * 0.8F, c, 1.0, 0.55);
+        });
+        return warn + run + 14;
+    }
+
+    /** Smite: the mod's spikes follow one of you, five in a row (two of you, from the Mask Falls), each where you now stand. */
+    private static int smite(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
+        long now = level.getGameTime();
+        List<Player> pool = new ArrayList<>(ps);
+        int n = Math.min(pool.size(), 1 + phase / 2);
+        level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.8F);
+        for (int k = 0; k < n; k++) {
+            Player p = pool.remove(level.random.nextInt(pool.size()));
+            for (int i = 0; i < 5; i++) {
+                long t = now + 10 + i * 13L;
+                at(s, t, () -> {
+                    if (!p.isAlive()) return;
+                    Vec3 lead = p.getDeltaMovement().multiply(1, 0, 1).scale(6);
+                    Vec3 where = floor(level, p.position().add(lead));
+                    for (int w = 0; w < 24; w += 6) {
+                        final int ww = w;
+                        at(s, level.getGameTime() + w, () -> ring(level, where, 2.2 - ww * 0.07, 14));
+                    }
+                    spike(level, a, where);
+                });
+            }
+        }
+        return 10 + 5 * 13 + 40;
+    }
+
+    /** Wing Cleave: a gold fan is drawn in front of him, then his wings cut through it (he turns to the nearest of you; twice, from the Mask Falls). */
+    private static int cleave(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
+        long now = level.getGameTime();
+        int cuts = phase == 2 ? 2 : 1;
+        double reach = 9 + phase * 1.5;
+        float dmg = damage(a, phase) * 1.25F;
+        int warn = 26 - phase * 4;
+        for (int c = 0; c < cuts; c++) {
+            long start = now + c * (warn + 14L);
+            at(s, start, () -> {
+                Vec3 dir = flat(nearest(a, ps).position().subtract(a.position()));
+                face(a, dir);
+                level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.6F);
+                Vec3 o = floor(level, a.position());
+                for (int t = 0; t < warn; t += 3) {
+                    final int tt = t;
+                    at(s, level.getGameTime() + t, () -> fan(level, o, dir, reach * (0.35 + 0.65 * tt / warn), 50));
+                }
+                at(s, level.getGameTime() + warn, () -> {
+                    level.playSound(null, a.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 4F, 0.5F);
+                    fan(level, o, dir, reach, 50);
+                    fan(level, o.add(0, 0.8, 0), dir, reach, 50);
+                    double cos = Math.cos(Math.toRadians(50));
+                    for (LivingEntity v : near(level, a, o, reach, 3)) {
+                        Vec3 to = flat(v.position().subtract(o));
+                        if (to.dot(dir) >= cos) hit(a, v, dmg, o, 1.2, 0.4);
+                    }
+                });
+            });
+        }
+        return cuts * (warn + 14) + 16;
+    }
+
+    private static void fan(ServerLevel level, Vec3 o, Vec3 dir, double r, int deg) {
+        double base = Math.atan2(dir.z, dir.x);
+        for (int d = -deg; d <= deg; d += 5) {
+            double ang = base + Math.toRadians(d);
+            boolean edge = Math.abs(d) >= deg - 4;
+            for (double q = edge ? 1 : r; q <= r; q += edge ? 1.2 : 1) {
+                level.sendParticles(GOLD, o.x + Math.cos(ang) * q, o.y + 0.15, o.z + Math.sin(ang) * q, 1, 0, 0, 0, 0);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ what they share

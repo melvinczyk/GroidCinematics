@@ -24,6 +24,7 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   Gilded Ground (gold fire patches, 14 s), the Tithe (armour wear; off by default).
 - Mask Falls: rests 130 / 95 / 45 ticks, 2 chains, 3 judgment rings, **Apotheosis** every ~26-36 s (5 s gather fed by 3 statues; wall or >38 blocks stops it,
   killing every statue fizzles it and leaves him open x1.35 for 7 s; otherwise 60% of your max health).
+- He comes for you himself (all phases; Smite from the Mask Cracks): **Wheel Rush** (a lane drawn through a player, he charges down it, slam at the end), **Smite** (the mod's spikes follow one player, five in a row), **Wing Cleave** (a gold fan, then his wings cut it; twice from the Mask Falls). Our hits are `mobAttack(Azazel)` scaled from his own attack_damage, so the datapack's armor shred/pierce (`Boss Base Armor.zip`, tier 5) applies.
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
 Untested in-game.
 
