@@ -132,6 +132,10 @@ public final class HelvarShots {
             return true;
         });
         AutoShot.wait(60);
+        if (mode.equals("helvarfight")) {
+            fight();
+            return;
+        }
         if (all || mode.equals("helvarintro")) {
             HelvarBeats.Intro b = new HelvarBeats.Intro();
             AutoShot.shots(HelvarBeats.INTRO, video ? every(b.end) : new int[]{6, 40, b.hold + 10, b.farmer + 40, b.pull + 20, b.entered + 10,
@@ -321,6 +325,62 @@ public final class HelvarShots {
         int[] t = new int[end / 2 + 1];
         for (int i = 0; i < t.length; i++) t[i] = i * 2;
         return t;
+    }
+
+    /**
+     * {@code helvarfight}: his fight's moves forced one by one ({@code /groidcine helvar fight <move>}), with stills and the fight's state in the
+     * log: his dead rising, "Hold still.", the Clerk, the candles' edict, his second life's banners and their fall, the column, a fallen
+     * player's Kept, and the Echo sinking and standing up behind you.
+     */
+    private static void fight() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "groidcine helvar fight start");
+            // from behind the player: him, his dead and the floor round him in frame
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            Vec3 stand = at.add(front().scale(16));
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 2, at.z));
+            return true;
+        });
+        move("status", 40);
+        move("muster", 20, 40, 80, 140);
+        move("grab", 10, 30, 52, 70);
+        move("clerk", 20, 80);
+        move("half", 20, 60, 120);
+        move("second", 40);
+        move("banners", 20, 80);
+        move("open", 5, 20, 60, 120);
+        move("column", 20, 80);
+        move("kept", 30, 60);
+        move("echo", 40);
+        move("blink", 10, 25, 34, 50);
+        move("blink", 10, 25, 34, 50);
+        move("status", 20);
+    }
+
+    private static int moves;
+
+    private static void move(String m, int... shots) {
+        int n = ++moves;
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine helvar fight " + m);
+            return true;
+        });
+        int t = 0;
+        for (int k : shots) {
+            AutoShot.wait(k - t);
+            t = k;
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, String.format("cine_helvarfight_%02d_%s_%03d.png", n, m, k));
+                AutoShot.cmd(p, "groidcine helvar fight status");
+                return true;
+            });
+        }
     }
 
     private static Vec3 front() {

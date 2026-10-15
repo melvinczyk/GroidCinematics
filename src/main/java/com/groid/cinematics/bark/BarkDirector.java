@@ -121,14 +121,27 @@ public final class BarkDirector {
         return false;
     }
 
-    /** Says a line to everyone near enough: unless it is too soon, a scene is playing, or it is the line it said last. {@code force}: ignores the cooldown. */
+    /**
+     * A line the fight itself calls for (Helvar's moves: "Hold still." as he draws souls, "Rise." as his dead climb out): said over the
+     * cooldown, and a line not recorded yet is still sent, as a subtitle only (new lines waiting on the user's wording).
+     */
+    public static boolean cue(LivingEntity e, String line) {
+        Boss b = boss(e);
+        return b != null && e.level() instanceof ServerLevel level && on() && say(level, e, b, line, true, true);
+    }
+
     private static boolean say(ServerLevel level, LivingEntity e, Boss b, String line, boolean force) {
+        return say(level, e, b, line, force, false);
+    }
+
+    /** Says a line to everyone near enough: unless it is too soon, a scene is playing, or it is the line it said last. {@code force}: ignores the cooldown. */
+    private static boolean say(ServerLevel level, LivingEntity e, Boss b, String line, boolean force, boolean unvoiced) {
         long now = level.getGameTime();
         long[] clock = CLOCK.computeIfAbsent(e, k -> new long[]{0, now + 200 + e.getRandom().nextInt(IDLE_RANGE)});
         if (!e.isAlive() || inScene(level, e) || (!force && now < clock[0]) || (force && now < clock[0] - COOLDOWN + 40)) return false;
-        // a line not recorded yet (its voice is not in the jar) is not said
-        if (com.groid.cinematics.scene.VoiceBank.ticks(b.bank, line, -1) <= 0) return false;
-        if (line.equals(e.getPersistentData().getString(LAST))) return false;
+        // a line not recorded yet (its voice is not in the jar) is not said, unless the fight calls for it (subtitled only)
+        if (!unvoiced && com.groid.cinematics.scene.VoiceBank.ticks(b.bank, line, -1) <= 0) return false;
+        if (!unvoiced && line.equals(e.getPersistentData().getString(LAST))) return false;    // a move's cue is said every time
         e.getPersistentData().putString(LAST, line);
         clock[0] = now + COOLDOWN;
         int sent = 0;

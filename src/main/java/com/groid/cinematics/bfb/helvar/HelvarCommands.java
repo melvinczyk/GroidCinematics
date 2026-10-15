@@ -22,6 +22,20 @@ public final class HelvarCommands {
                 .min(Comparator.comparingDouble(h -> h.distanceToSqr(src.getPosition()))).orElse(null);
     }
 
+    private static int fight(CommandSourceStack src, String move) {
+        UnderworldKnightEntity h = nearest(src);
+        if (h == null) {
+            src.sendFailure(Component.literal("No Helvar within 300 blocks."));
+            return 0;
+        }
+        boolean ok = move.equals("status") || HelvarFight.force(src.getLevel(), h, move, src.getEntity() instanceof net.minecraft.server.level.ServerPlayer p ? p : null);
+        String state = HelvarFight.describe(src.getLevel(), h);
+        com.groid.cinematics.GroidCinematics.LOG.info("[cine] Helvar fight {}: {} | {}", move, ok ? "done" : "not now", state);
+        if (!move.equals("status") || !(src.getEntity() instanceof net.minecraft.server.level.ServerPlayer))      // status: the log only (it would cover the stills)
+            src.sendSuccess(() -> Component.literal("Helvar fight " + move + (ok ? "" : " (no fight)") + ": " + state), false);
+        return ok ? 1 : 0;
+    }
+
     private static int run(CommandSourceStack src, String what) {
         UnderworldKnightEntity h = nearest(src);
         if (h == null) {
@@ -62,6 +76,11 @@ public final class HelvarCommands {
         LiteralArgumentBuilder<CommandSourceStack> h = Commands.literal("helvar");
         for (String w : new String[]{"intro", "fall", "death", "final", "wait"}) h.then(Commands.literal(w).executes(ctx -> run(ctx.getSource(), w)));
         // the pack's opening: its own Helvar, made for the scene and removed after (no Helvar needs to exist)
+        // dev: one of his fight's moves now (start: phase 0 without the intro; second: his second life)
+        var fight = Commands.literal("fight");
+        for (String m : new String[]{"start", "second", "echo", "muster", "grab", "clerk", "banners", "open", "candles", "column", "half", "blink", "kept", "status"})
+            fight.then(Commands.literal(m).executes(ctx -> fight(ctx.getSource(), m)));
+        h.then(fight);
         h.then(Commands.literal("villain").executes(ctx -> HelvarVillain.play(ctx.getSource())));
         // the opening once the Hadean Enforcer is dead: the same stage, and he knows
         h.then(Commands.literal("watcher").executes(ctx -> HelvarVillain.play(ctx.getSource(), HelvarBeats.WATCHER, new HelvarBeats.Watcher().end, "watcher")));

@@ -67,6 +67,38 @@ and clipped).
 Without Nether Mansion (`netherman`) the face is skipped (`Ghost.actor` returns null). Without Legendary Monsters / GeckoLib the
 missing ghost actors are skipped.
 
+## The fight (`HelvarFight`, built 2026-10-14, branch `claude/helvar-voice-fight`)
+On top of Block Factory's moveset and the first pass (Muster, War Banners, false life, Tithe):
+- **His voice.** The 12 combat barks (`b_hurt*`, `b_idle*`, `b_kill*`, `b_low*`) are built (they were taken but never built, so the fight was
+  silent). Moves speak through `BarkDirector.cue`: "Rise." (`c_rise1`) on every muster, "Hold still." (`hold`) on the soul-grab.
+- **"Hold still."** Every ~28 s (Echo ~20 s) he stops and draws on every player within 22 blocks who can see him (soul threads, sonic charge).
+  After 2.5 s each pays 15% (Echo 20%) of their max health as true damage (`SoulBlows.drink`) and he heals 2.5% a soul. Breaking line of
+  sight dodges it; blows worth 4% of his max health during the wind-up (before his ward) break his hold and knock him down.
+- **The Clerk.** A Soul Clerk (`SoulClerk`: three entries is a sentence, killing it strikes the names out) enters the hall 12 blocks off
+  every ~40 s while none stands.
+- **The Kept.** A player who dies in the hall stands back up 2.5 s later as their `SoulClone` (their gear, drops nothing), one of his dead.
+  Off with `soulCloneEnabled=false`.
+- **Visible wards.** A soul thread from each of his nearest 8 dead into him every second; his boss bar adds what holds him
+  (warded by his banner / held by his dead / open).
+- **Open means down.** When his last banner falls he is put into Block Factory's own knockdown (`idle_to_knocked_down`, `revenge_knocked_down`
+  in phase 3), the same as a broken soul-grab.
+- **Edicts**, once a life at half health (the Echo at 66% and 33%): **the candles** (Darkness for 25 s; muster rings grow and burn before his
+  dead climb out) in his first life; **the column** (a Dirge Drummer 16 blocks off: waves come 40% faster, `Drums` drive his dead) in his second.
+- **The Echo** sinks into the floor (invisible 0.75 s, a soul decal where he will stand) and stands up 3 blocks behind a player every 16-24 s.
+  His wave dead rise once more where they fall, unless cut down while he is open.
+
+Dev: `/groidcine helvar fight start|second|echo|muster|grab|clerk|banners|open|candles|column|half|blink|kept|status`.
+Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`, state in the log after `Helvar fight`).
+
+**Lines waiting on the user's wording** (subtitled only, lang `cine.groidcinematics.helvar.f_*`; voice them with `gen_voice.py` once approved):
+| key | when | placeholder |
+|---|---|---|
+| `f_banner` | banners raised | Raise my standard. |
+| `f_clerk` | the Clerk enters | Clerk. Enter this one. |
+| `f_kept` | a fallen player rises | Kept. *(the bible's own word, II.6.3)* |
+| `f_candles` | the candles' edict | Put out the candles. |
+| `f_column` | the column's edict | Beat the drums. The column walks. |
+
 ## Voices (`tools/gen_voice.py`; cost first: one Modal container, L4, few takes)
 - Helvar (clone): `e_rise`, `d_kingdom`, `d_ledger` (moods in `MOOD['helvar']`).
 - Azazel (clone, spectral prefix `h_`): `h_fool`, `h_gate`. `h_rise` is re-treated, not re-taken.
