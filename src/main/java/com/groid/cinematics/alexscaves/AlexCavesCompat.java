@@ -8,7 +8,10 @@ import com.groid.cinematics.alexscaves.tremorzilla.TremorBeats;
 import com.groid.cinematics.alexscaves.tremorzilla.TremorBoss;
 import com.groid.cinematics.alexscaves.tremorzilla.TremorCommands;
 import com.groid.cinematics.alexscaves.tremorzilla.TremorSpawner;
+import com.groid.cinematics.alexscaves.tremorzilla.client.TremorBossRenderer;
 import com.groid.cinematics.alexscaves.tremorzilla.client.TremorRender;
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import com.groid.cinematics.alexscaves.tremorzilla.client.TremorScript;
 import com.groid.cinematics.client.ClientScenes;
 import com.groid.cinematics.client.CullingCompat;
@@ -53,6 +56,8 @@ public final class AlexCavesCompat {
             ClientScenes.register(TremorBeats.ULTRA, () -> new TremorScript(TremorBeats.Kind.ULTRA));
             ClientScenes.register(TremorBeats.DEATH, () -> new TremorScript(TremorBeats.Kind.DEATH));
             CullingCompat.protect(new ResourceLocation("alexscaves", "tremorzilla"));
+            // after Alex's Caves' own (it registers in its client setup; we load after it)
+            EntityRenderers.register(ACEntityRegistry.TREMORZILLA.get(), TremorBossRenderer::new);
         }));
     }
 }

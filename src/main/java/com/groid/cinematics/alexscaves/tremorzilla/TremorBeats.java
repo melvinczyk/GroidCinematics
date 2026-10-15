@@ -12,18 +12,27 @@ public final class TremorBeats {
 
     private TremorBeats() {}
 
-    /** The Kaiju Rises: a green storm over the spot, lightning into it, then it is there, and roars. */
+    /**
+     * It Rises: a green storm over the spot, lightning into it, then it is there; it roars, then throws its atomic breath
+     * straight up into the storm and the clouds burn.
+     */
     public static final class Wake {
-        public final int storm = 0, strike = 48, reveal = 112, roar = 124, title = 144, end = 236;
+        public final int storm = 0, strike = 48, reveal = 112, roar = 124, charge = 172, beam = 196, beamEnd = 262, title = 214, end = 320;
     }
 
-    /** Ultra: held in place, its spines charge to full and burn, then the second roar. */
+    /**
+     * Ultra, the transformation: held, its spines charge and flicker between green and violet as the core goes critical,
+     * a white flash and it is black and violet; the second roar, and a violet breath into the sky.
+     */
     public static final class Ultra {
-        public final int charge = 10, full = 78, roar = 84, title = 104, end = 196;
+        public final int charge = 10, flicker = 70, turn = 118, roar = 128, beam = 182, beamEnd = 246, title = 196, end = 300;
     }
 
-    /** The Kaiju Falls: it goes over, its core runs away, and the meltdown takes the body. */
+    /**
+     * It Falls: it does not go over. It staggers, roars at the sky one last time, its breath sputters out of it, the core
+     * runs away until it is lit through, and the meltdown takes it whole.
+     */
     public static final class Death {
-        public final int fall = 0, core = 70, melt = 140, title = 150, end = 236;
+        public final int stagger = 0, roar = 30, beam = 60, beamEnd = 110, core = 110, melt = 190, title = 204, end = 300;
     }
 }

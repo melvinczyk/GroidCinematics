@@ -31,17 +31,15 @@ public final class TremorShots {
         });
         AutoShot.wait(30);
         TremorBeats.Wake w = new TremorBeats.Wake();
-        AutoShot.shots("tremor_wake", 10, 50, 66, 100, w.reveal + 4, w.roar + 8, w.roar + 30, w.title + 20, w.end - 6);
+        AutoShot.shots("tremor_wake", 30, 66, w.reveal + 4, w.roar + 14, w.roar + 40, w.charge + 14, w.beam + 12, w.beam + 40, w.title + 30, w.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
             return true;
         });
         AutoShot.waitScene("tremor_wake");
         AutoShot.wait(60);
-        AutoShot.shots("game_tremor_size", 1);
-        AutoShot.wait(20);
         TremorBeats.Ultra u = new TremorBeats.Ultra();
-        AutoShot.shots("tremor_ultra", 10, 40, 70, u.roar + 6, u.roar + 30, u.title + 20, u.end - 6);
+        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 36, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine tremor ultra");
             return true;
@@ -49,7 +47,7 @@ public final class TremorShots {
         AutoShot.waitScene("tremor_ultra");
         AutoShot.wait(40);
         TremorBeats.Death d = new TremorBeats.Death();
-        AutoShot.shots("tremor_fall", 10, 30, 60, 100, d.melt + 4, d.melt + 30, d.end - 6);
+        AutoShot.shots("tremor_fall", 14, d.roar + 14, d.beam + 10, d.beam + 36, d.core + 40, d.melt - 6, d.melt + 6, d.melt + 40, d.end - 10);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groidcine tremor death");
             return true;
