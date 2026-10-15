@@ -10,6 +10,7 @@ public final class AzazelCompat {
     private AzazelCompat() {}
 
     public static void init(IEventBus modBus) {
+        AzazelFx.ENTITIES.register(modBus);
         MinecraftForge.EVENT_BUS.register(AzazelDirector.class);
         MinecraftForge.EVENT_BUS.register(AzazelTrueDirector.class);
         MinecraftForge.EVENT_BUS.register(AzazelFight.class);

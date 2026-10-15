@@ -78,6 +78,7 @@ public final class AzazelFight {
         final Vec3 at;
         final long until;
         int held;
+        AzazelFx rune;
 
         Sigil(Vec3 at, long until) {
             this.at = at;
@@ -99,7 +100,25 @@ public final class AzazelFight {
 
     private static final Map<AzazelEntity, State> STATES = new WeakHashMap<>();
 
+    /** Dev: no moves of his own choosing (they are forced with {@link #force}). */
+    public static boolean manual;
+
+    public static final String[] NAMES = {"judgment", "wake", "kneel", "condense", "chains", "ground", "tithe", "rush", "smite", "cleave", "rain", "gale", "blades", "summon", "apotheosis"};
+
     private AzazelFight() {}
+
+    /** Dev: run move {@code name} now on this Chariot (at its phase, or {@code phase} if 0..2). Returns its length in ticks, or -1. */
+    public static int force(AzazelEntity a, String name, int phase) {
+        if (!(a.level() instanceof ServerLevel level)) return -1;
+        int m = java.util.Arrays.asList(NAMES).indexOf(name);
+        List<Player> ps = foes(level, a);
+        if (m < 0 || ps.isEmpty()) return -1;
+        State s = state(a);
+        int ph = phase >= 0 ? Math.min(2, phase) : Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
+        int len = run(level, a, s, ps, ph, m);
+        s.busyUntil = level.getGameTime() + len;
+        return len;
+    }
 
     private static boolean on() {
         return CineConfig.on(CineConfig.AZAZEL_HARD);
@@ -189,6 +208,7 @@ public final class AzazelFight {
             }
             List<Player> ps = foes(level, a);
             if (ps.isEmpty()) continue;
+            if (manual) continue;
             s.enraged = now - s.lastHurt > 400;
             if (s.nextSummon == 0) s.nextSummon = now + 400;
             if (now >= s.nextSummon && now >= s.busyUntil && statues.size() <= 4) {
@@ -247,6 +267,11 @@ public final class AzazelFight {
             m = pool[level.random.nextInt(pool.length)];
         } while (m == s.move);
         s.move = m;
+        return run(level, a, s, ps, phase, m);
+    }
+
+    private static int run(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase, int m) {
+        com.groid.cinematics.GroidCinematics.LOG.info("[azazel] move {} (phase {}), {} foe(s), {} statue(s)", NAMES[m], phase, ps.size(), statues(level, a).size());
         return switch (m) {
             case 0 -> judgment(level, a, s, ps, phase);
             case 1 -> wake(level, a, s, phase);
@@ -260,8 +285,18 @@ public final class AzazelFight {
             case 10 -> rain(level, a, s, ps, phase);
             case 11 -> gale(level, a, s, phase);
             case 12 -> blades(level, a, s, ps, phase);
+            case 13 -> summon(level, a, s, phase, statues(level, a).size());
+            case 14 -> apotheosis(level, a, s);
             default -> CineConfig.AZAZEL_TITHE.get() ? tithe(level, a, s, ps, phase) : judgment(level, a, s, ps, phase);
         };
+    }
+
+    private static AzazelFx fx(ServerLevel level, int kind, Vec3 at, int ticks, float radius, float param, float aim) {
+        return AzazelFx.spawn(level, kind, at, ticks, radius, param, aim);
+    }
+
+    private static float angle(Vec3 dir) {
+        return (float) Math.atan2(dir.z, dir.x);
     }
 
     private static void at(State s, long when, Runnable r) {
@@ -287,10 +322,7 @@ public final class AzazelFight {
     private static void rise(ServerLevel level, State s, Vec3 pos, boolean keeper, boolean risen) {
         long now = level.getGameTime();
         level.playSound(null, BlockPos.containing(pos), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2F, keeper ? 0.5F : 0.9F);
-        for (int t = 0; t < 40; t += 4) {
-            final int tt = t;
-            at(s, now + t, () -> ring(level, pos, 2.6 - 1.6 * tt / 40.0, 16));
-        }
+        fx(level, AzazelFx.SIGIL, pos, 40, 2.6F, 0, 0);
         at(s, now + 40, () -> {
             var type = keeper && NetherExp.STATUE_BOSSUNIT.isPresent() ? NetherExp.STATUE_BOSSUNIT.get() : NetherExp.STATUE.isPresent() ? NetherExp.STATUE.get() : null;
             if (type == null) return;
@@ -303,7 +335,8 @@ public final class AzazelFight {
             level.addFreshEntity(le);
             if (risen) le.setHealth(le.getMaxHealth() * 0.5F);
             level.playSound(null, BlockPos.containing(pos), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.6F);
-            for (int y = 0; y < 8; y++) level.sendParticles(GOLD, pos.x, pos.y + y * 0.4, pos.z, 4, 0.4, 0.1, 0.4, 0);
+            fx(level, AzazelFx.PILLAR, pos, 18, 1.2F, 8F, 0);
+            if (keeper) AzazelFx.follow(level, AzazelFx.MARK, le, AzazelFx.FOREVER, 0, 0);
             at(s, level.getGameTime() + 30, () -> le.setInvulnerable(false));
         });
     }
@@ -337,11 +370,14 @@ public final class AzazelFight {
             s.openUntil = now + 100;
             s.apoGen++;
             level.playSound(null, v.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 5F, 0.5F);
-            for (int i = 0; i < 4; i++) ring(level, floor(level, v.position()).add(0, i * 0.5, 0), 2 + i * 1.5, 40);
+            fx(level, AzazelFx.WAVE, floor(level, v.position()), 22, 0, 10F, 0);
+            fx(level, AzazelFx.PILLAR, floor(level, v.position()), 24, 1.6F, 14F, 0);
             return;
         }
         if (v.getPersistentData().getBoolean(RISEN)) return;
-        s.sigils.add(new Sigil(floor(level, v.position()), now + 160));
+        Sigil g = new Sigil(floor(level, v.position()), now + 160);
+        g.rune = fx(level, AzazelFx.RUNE, g.at, 160, 2.2F, 0, 0);
+        s.sigils.add(g);
     }
 
     private static void tickSigils(ServerLevel level, AzazelEntity a, State s, long now) {
@@ -349,19 +385,19 @@ public final class AzazelFight {
             Sigil g = it.next();
             if (now >= g.until) {
                 it.remove();
+                if (g.rune != null) g.rune.discard();
                 if (fighting(a)) rise(level, s, g.at, false, true);
                 continue;
             }
             if (now % 5 != 0) continue;
-            ring(level, g.at, 2.2, 18);
-            ring(level, g.at.add(0, 0.3, 0), 1.2 + (now % 20) * 0.05, 10);
             boolean on = false;
             for (Player p : level.players()) if (p.isAlive() && !p.isSpectator() && p.position().subtract(g.at).horizontalDistance() < 2.2) on = true;
             g.held = on ? g.held + 5 : Math.max(0, g.held - 5);
             if (g.held >= 40) {
                 it.remove();
                 level.playSound(null, BlockPos.containing(g.at), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
-                for (int i = 0; i < 3; i++) ring(level, g.at.add(0, i * 0.4, 0), 1 + i, 24);
+                if (g.rune != null) g.rune.discard();
+                fx(level, AzazelFx.PILLAR, g.at, 16, 1F, 5F, 0);
             }
         }
     }
@@ -372,7 +408,7 @@ public final class AzazelFight {
         if (st == null) return;
         st.setPos(at.x, at.y, at.z);
         level.addFreshEntity(st);
-        for (int y = 0; y < 8; y++) level.sendParticles(GOLD, at.x, at.y + y * 0.4, at.z, 4, 0.4, 0.1, 0.4, 0);
+        fx(level, AzazelFx.PILLAR, at, 18, 1.2F, 8F, 0);
     }
 
     /** Statues left alive for twenty seconds feed him: a sliver of health each second, a gold thread running to him. */
@@ -381,16 +417,9 @@ public final class AzazelFight {
         for (LivingEntity st : statues) {
             if (st.tickCount < 400 || fed >= 4) continue;
             fed++;
-            thread(level, st.position().add(0, 1.5, 0), a.position().add(0, 2.5, 0), 14);
+            AzazelFx.chain(level, st, a, 24);
         }
         if (fed > 0) a.heal(a.getMaxHealth() * 0.003F * fed);
-    }
-
-    private static void thread(ServerLevel level, Vec3 from, Vec3 to, int pts) {
-        for (int i = 0; i <= pts; i++) {
-            Vec3 p = from.lerp(to, (double) i / pts);
-            level.sendParticles(BRIGHT, p.x, p.y, p.z, 1, 0, 0, 0, 0);
-        }
     }
 
     // ------------------------------------------------------------------ phase 0
@@ -407,10 +436,7 @@ public final class AzazelFight {
             for (int r = 0; r < rings; r++) {
                 long land = now + warn + r * 22;
                 Vec3 at = floor(level, p.position().add(lead.scale(r)));
-                for (int t = 0; t < warn; t += 3) {
-                    final int tt = t;
-                    at(s, land - warn + t, () -> ring(level, at, 2.6 - 1.6 * tt / warn, 14));
-                }
+                at(s, land - warn, () -> fx(level, AzazelFx.SIGIL, at, warn, 2.6F, 0, 0));
                 at(s, land - SPIKE_LEAD, () -> spike(level, a, at));
                 at(s, land, () -> settle(level, a, at));
             }
@@ -434,6 +460,7 @@ public final class AzazelFight {
     /** What the spike leaves: it holds you in the dust a moment (the spike itself hurts). */
     private static void settle(ServerLevel level, AzazelEntity a, Vec3 at) {
         level.playSound(null, BlockPos.containing(at), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.4F);
+        fx(level, AzazelFx.WAVE, at, 12, 0, 4.5F, 0);
         for (LivingEntity v : near(level, a, at, 1.6, 3)) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
     }
 
@@ -446,13 +473,15 @@ public final class AzazelFight {
         Vec3 c = floor(level, a.position());
         int warn = 34 - phase * 4;
         level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.5F);
-        for (int t = 0; t < warn; t += 4) at(s, now + t, () -> ring(level, c, reach, 48));
+        fx(level, AzazelFx.SIGIL, c, warn, reach, 0, 0);
         Set<UUID> hit = new HashSet<>();
-        at(s, now + warn, () -> level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F));
+        at(s, now + warn, () -> {
+            level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F);
+            fx(level, AzazelFx.WAVE, c, reach + 2, 0, (float) (1.5 + 0.9 * reach), 0);
+        });
         for (int k = 0; k <= reach; k++) {
             double r = 1.5 + k * 0.9;
             at(s, now + warn + k, () -> {
-                ring(level, c, r, 40);
                 for (LivingEntity v : near(level, a, c, r + 0.8, 1.6)) {
                     if (v.position().subtract(c).horizontalDistance() < r - 0.8 || !v.onGround() || !hit.add(v.getUUID())) continue;
                     hit(a, v, dmg, c, 0.8, 0.55);
@@ -471,16 +500,10 @@ public final class AzazelFight {
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 3F, 0.5F);
         for (Player p : ps) {
             Vec3 at = floor(level, p.position());
-            for (int t = 0; t < warn; t += 3) {
-                final int tt = t;
-                at(s, now + t, () -> {
-                    ring(level, at, 2.2, 16);
-                    ring(level, at.add(0, 0.2 + 1.8 * tt / warn, 0), 1.6, 10);
-                });
-            }
+            fx(level, AzazelFx.SIGIL, at, warn, 2.2F, 0, 0);
             at(s, now + warn, () -> {
                 level.playSound(null, BlockPos.containing(at), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.5F);
-                ring(level, at, 2.2, 30);
+                fx(level, AzazelFx.PILLAR, at, 14, 1.1F, 6F, 0);
                 for (LivingEntity v : near(level, a, at, 2.2, 2.5)) {
                     hit(a, v, dmg, at, 0, -0.2);
                     v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6));
@@ -501,12 +524,11 @@ public final class AzazelFight {
         double reach = 8 + phase;
         float dmg = damage(a, phase) * 1.6F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 4F, 0.5F);
+        AzazelFx.follow(level, AzazelFx.ORB, a, wind + 2, (float) reach, 0);
         for (int t = 0; t < wind; t += 2) {
             final int tt = t;
             at(s, now + t, () -> {
                 Vec3 c = a.position();
-                ring(level, c, reach, 40);
-                ring(level, c.add(0, 1.4, 0), reach * (1 - (double) tt / wind) + 1, 24);
                 double pull = 0.02 + 0.07 * tt / wind;
                 for (LivingEntity v : near(level, a, c, reach + 7, 4)) {
                     Vec3 in = c.subtract(v.position()).multiply(1, 0, 1);
@@ -520,7 +542,8 @@ public final class AzazelFight {
         at(s, now + wind, () -> {
             Vec3 c = a.position();
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F);
-            for (int i = 0; i < 6; i++) ring(level, c.add(0, 0.2 + i * 0.5, 0), reach, 60);
+            fx(level, AzazelFx.WAVE, floor(level, c), 18, 0, (float) reach + 1F, 0);
+            fx(level, AzazelFx.PILLAR, floor(level, c), 16, 2.2F, 10F, 0);
             for (LivingEntity v : near(level, a, c, reach, 4)) hit(a, v, dmg, c, 1.4, 0.7);
         });
         return wind + 12;
@@ -553,6 +576,7 @@ public final class AzazelFight {
             final LivingEntity anc = anchor;
             chainDead.remove(p.getUUID());
             long until = now + 240;
+            AzazelFx.chain(level, a, p, 220);
             for (long t = 20; t < 240; t += 2) {
                 at(s, now + t, () -> {
                     if (level.getGameTime() > until || chainDead.contains(p.getUUID())) return;
@@ -561,7 +585,6 @@ public final class AzazelFight {
                         level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.8F);
                         return;
                     }
-                    thread(level, a.position().add(0, 2.5, 0), p.position().add(0, 1.0, 0), 24);
                     Vec3 in = a.position().subtract(p.position()).multiply(1, 0, 1);
                     if (in.horizontalDistance() > 4) {
                         in = in.normalize();
@@ -596,6 +619,7 @@ public final class AzazelFight {
             Vec3 base = i < ps.size() ? ps.get(i).position() : a.position();
             Vec3 at = floor(level, base.add((level.random.nextDouble() - 0.5) * 12, 0, (level.random.nextDouble() - 0.5) * 12));
             s.zones.add(new Zone(at, 3.2, now + 34, now + 34 + 280));
+            fx(level, AzazelFx.FIRE, at, 34 + 280, 3.2F, 34F, 0);
         }
         return 50;
     }
@@ -607,16 +631,7 @@ public final class AzazelFight {
                 it.remove();
                 continue;
             }
-            if (now < z.from) {
-                if (now % 4 == 0) ring(level, z.at, z.r, 20);
-                continue;
-            }
-            if (now % 3 == 0) {
-                for (int i = 0; i < 5; i++) {
-                    double ang = level.random.nextDouble() * Math.PI * 2, rr = Math.sqrt(level.random.nextDouble()) * z.r;
-                    level.sendParticles(DEEP, z.at.x + Math.cos(ang) * rr, z.at.y + 0.2 + level.random.nextDouble() * 0.8, z.at.z + Math.sin(ang) * rr, 1, 0, 0.05, 0, 0);
-                }
-            }
+            if (now < z.from) continue;
             if (now % 10 == 0) {
                 for (LivingEntity v : near(level, a, z.at, z.r, 1.5)) {
                     v.invulnerableTime = 0;
@@ -635,10 +650,7 @@ public final class AzazelFight {
         Vec3 at = floor(level, p.position());
         int warn = 40;
         level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 3F, 0.5F);
-        for (int t = 0; t < warn; t += 3) {
-            final int tt = t;
-            at(s, now + t, () -> ring(level, at, 3.2 - 2.0 * tt / warn, 18));
-        }
+        fx(level, AzazelFx.SIGIL, at, warn, 3.2F, 0, 0);
         at(s, now + warn - SPIKE_LEAD, () -> spike(level, a, at));
         at(s, now + warn, () -> {
             settle(level, a, at);
@@ -671,6 +683,9 @@ public final class AzazelFight {
             spawnStatue(level, floor(level, a.position().add(Math.cos(ang) * 9, 0, Math.sin(ang) * 9)));
         }
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 6F, 0.4F);
+        AzazelFx.follow(level, AzazelFx.ORB, a, wind + 2, 14F, 0);
+        for (LivingEntity st : statues(level, a)) AzazelFx.chain(level, st, a, wind);
+        fx(level, AzazelFx.SIGIL, floor(level, a.position()), wind, 38F, 0, 0);
         for (int t = 0; t < wind; t += 2) {
             final int tt = t;
             at(s, now + t, () -> {
@@ -681,13 +696,6 @@ public final class AzazelFight {
                     fizzle(level, a, s);
                     return;
                 }
-                Vec3 c = a.position().add(0, 2.5, 0);
-                for (LivingEntity st : sts) thread(level, st.position().add(0, 1.5, 0), c, 16);
-                double r = 7 * (1 - (double) tt / wind) + 0.8;
-                for (int i = 0; i < 14; i++) {
-                    double ang = Math.PI * 2 * i / 14 + tt * 0.25;
-                    level.sendParticles(GOLD, c.x + Math.cos(ang) * r, c.y + Math.sin(tt * 0.1 + i) * 1.2, c.z + Math.sin(ang) * r, 1, 0, 0, 0, 0);
-                }
                 if (tt % 20 == 0) level.playSound(null, a.blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 5F, 0.4F + tt / 200F);
             });
         }
@@ -695,7 +703,8 @@ public final class AzazelFight {
             if (s.apoGen != gen) return;
             Vec3 eye = a.position().add(0, 2.5, 0);
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 8F, 0.4F);
-            for (int i = 0; i < 10; i++) ring(level, a.position().add(0, 0.3 + i * 0.6, 0), 3 + i * 4, 90);
+            fx(level, AzazelFx.WAVE, floor(level, a.position()), 26, 0, 40F, 0);
+            fx(level, AzazelFx.PILLAR, floor(level, a.position()), 30, 3.5F, 34F, 0);
             for (Player p : foes(level, a)) {
                 if (p.distanceTo(a) > 38) continue;
                 Vec3 to = p.position().add(0, p.getBbHeight() * 0.6, 0);
@@ -716,7 +725,7 @@ public final class AzazelFight {
         s.busyUntil = now + 40;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 6F, 0.6F);
         level.playSound(null, a.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4F, 0.5F);
-        for (int i = 0; i < 4; i++) ring(level, a.position().add(0, 1 + i * 0.7, 0), 1.5 + i, 40);
+        fx(level, AzazelFx.WAVE, floor(level, a.position()), 14, 0, 10F, 0);
     }
 
     // ------------------------------------------------------------------ he comes for you himself
@@ -750,17 +759,10 @@ public final class AzazelFight {
         int warn = 36 - phase * 6, run = 14;
         float dmg = damage(a, phase) * 1.1F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4F, 0.4F);
-        for (int t = 0; t < warn; t += 3) {
-            at(s, now + t, () -> {
-                face(a, dir);
-                for (double d = 0; d <= len; d += 1.5) {
-                    Vec3 mid = floor(level, from.add(dir.scale(d)));
-                    Vec3 side = new Vec3(-dir.z, 0, dir.x).scale(1.6);
-                    level.sendParticles(GOLD, mid.x + side.x, mid.y + 0.15, mid.z + side.z, 1, 0, 0, 0, 0);
-                    level.sendParticles(GOLD, mid.x - side.x, mid.y + 0.15, mid.z - side.z, 1, 0, 0, 0, 0);
-                }
-            });
-        }
+        Vec3 lane0 = floor(level, from);
+        fx(level, AzazelFx.LANE, lane0, warn, 1.6F, (float) len, angle(dir));
+        for (int t = 0; t < warn; t += 3) at(s, now + t, () -> face(a, dir));
+        at(s, now + warn, () -> fx(level, AzazelFx.LANE_FLASH, lane0, run + 4, 1.6F, (float) len, angle(dir)));
         Set<UUID> hit = new HashSet<>();
         Vec3 step = dir.scale(len / run);
         for (int i = 0; i < run; i++) {
@@ -769,14 +771,14 @@ public final class AzazelFight {
                 if (level.noCollision(a, moved)) a.setPos(a.getX() + step.x, a.getY(), a.getZ() + step.z);
                 a.setDeltaMovement(Vec3.ZERO);
                 face(a, dir);
-                for (int k = 0; k < 6; k++) level.sendParticles(GOLD, a.getX(), a.getY() + 0.5 + k * 0.5, a.getZ(), 3, 0.8, 0.1, 0.8, 0);
                 for (LivingEntity v : near(level, a, a.position(), 2.4, 2.5)) if (hit.add(v.getUUID())) hit(a, v, dmg, a.position().subtract(dir), 1.3, 0.45);
             });
         }
         at(s, now + warn + run, () -> {
             Vec3 c = floor(level, a.position());
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F);
-            for (int r = 2; r <= 7; r += 1) ring(level, c, r, 6 * r);
+            fx(level, AzazelFx.WAVE, c, 12, 0, 8F, 0);
+            fx(level, AzazelFx.PILLAR, c, 14, 1.6F, 7F, 0);
             for (LivingEntity v : near(level, a, c, 7, 1.6)) if (v.onGround()) hit(a, v, dmg * 0.8F, c, 1.0, 0.55);
         });
         return warn + run + 14;
@@ -797,10 +799,7 @@ public final class AzazelFight {
                     if (!p.isAlive()) return;
                     Vec3 lead = p.getDeltaMovement().multiply(1, 0, 1).scale(6);
                     Vec3 where = floor(level, p.position().add(lead));
-                    for (int w = 0; w < 24; w += 6) {
-                        final int ww = w;
-                        at(s, level.getGameTime() + w, () -> ring(level, where, 2.2 - ww * 0.07, 14));
-                    }
+                    fx(level, AzazelFx.SIGIL, where, SPIKE_LEAD, 2.2F, 0, 0);
                     spike(level, a, where);
                 });
             }
@@ -823,14 +822,10 @@ public final class AzazelFight {
                 anim(a, "f_strike", Math.round(warn / 0.66F));
                 level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.6F);
                 Vec3 o = floor(level, a.position());
-                for (int t = 0; t < warn; t += 3) {
-                    final int tt = t;
-                    at(s, level.getGameTime() + t, () -> fan(level, o, dir, reach * (0.35 + 0.65 * tt / warn), 50));
-                }
+                fx(level, AzazelFx.FAN, o, warn, 0.8727F, (float) reach, angle(dir));
                 at(s, level.getGameTime() + warn, () -> {
                     level.playSound(null, a.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 4F, 0.5F);
-                    fan(level, o, dir, reach, 50);
-                    fan(level, o.add(0, 0.8, 0), dir, reach, 50);
+                    fx(level, AzazelFx.FAN_FLASH, o, 10, 0.8727F, (float) reach, angle(dir));
                     double cos = Math.cos(Math.toRadians(50));
                     for (LivingEntity v : near(level, a, o, reach, 3)) {
                         Vec3 to = flat(v.position().subtract(o));
@@ -840,17 +835,6 @@ public final class AzazelFight {
             });
         }
         return cuts * (warn + 14) + 16;
-    }
-
-    private static void fan(ServerLevel level, Vec3 o, Vec3 dir, double r, int deg) {
-        double base = Math.atan2(dir.z, dir.x);
-        for (int d = -deg; d <= deg; d += 5) {
-            double ang = base + Math.toRadians(d);
-            boolean edge = Math.abs(d) >= deg - 4;
-            for (double q = edge ? 1 : r; q <= r; q += edge ? 1.2 : 1) {
-                level.sendParticles(GOLD, o.x + Math.cos(ang) * q, o.y + 0.15, o.z + Math.sin(ang) * q, 1, 0, 0, 0, 0);
-            }
-        }
     }
 
     /** Gilded Rain: marks all over the arena (most of them on you), each struck by a falling column of gold a moment after. */
@@ -865,13 +849,10 @@ public final class AzazelFight {
             double spread = i < n / 2 ? 2 : 9;
             Vec3 spot = floor(level, p.position().add((level.random.nextDouble() - 0.5) * spread * 2, 0, (level.random.nextDouble() - 0.5) * spread * 2));
             long land = now + 28 + i * 3L;
-            for (long t = land - 28; t < land; t += 5) at(s, t, () -> ring(level, spot, 1.8, 12));
-            at(s, land - 6, () -> {
-                for (int y = 0; y < 24; y++) level.sendParticles(BRIGHT, spot.x, spot.y + y * 0.7, spot.z, 1, 0.1, 0, 0.1, 0);
-            });
+            at(s, land - 28, () -> fx(level, AzazelFx.SIGIL, spot, 28, 1.8F, 0, 0));
             at(s, land, () -> {
                 level.playSound(null, BlockPos.containing(spot), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.8F, 1.6F);
-                ring(level, spot, 1.8, 24);
+                fx(level, AzazelFx.PILLAR, spot, 12, 0.9F, 26F, 0);
                 for (LivingEntity v : near(level, a, spot, 1.8, 3)) hit(a, v, dmg, spot, 0.4, 0.5);
             });
         }
@@ -885,17 +866,11 @@ public final class AzazelFight {
         float dmg = damage(a, phase) * 0.5F;
         anim(a, "f_strike", Math.round(warn / 0.66F));
         level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 5F, 0.5F);
-        for (int t = 0; t < warn; t += 3) {
-            final int tt = t;
-            at(s, now + t, () -> {
-                Vec3 c = floor(level, a.position());
-                ring(level, c, 14 - 11.0 * tt / warn, 40);
-            });
-        }
+        fx(level, AzazelFx.SIGIL, floor(level, a.position()), warn, 14F, 0, 0);
         at(s, now + warn, () -> {
             Vec3 c = floor(level, a.position());
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F);
-            for (int r = 3; r <= 15; r += 3) ring(level, c.add(0, 0.5, 0), r, 6 * r);
+            fx(level, AzazelFx.WAVE, c, 16, 0, 15F, 0);
             for (LivingEntity v : near(level, a, c, 15, 4)) {
                 hit(a, v, dmg, c, 2.6, 0.35);
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
@@ -967,7 +942,13 @@ public final class AzazelFight {
 
     private static void hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
-        if (!v.hurt(a.damageSources().mobAttack(a), dmg)) return;
+        float before = v.getHealth();
+        boolean hurt = v.hurt(a.damageSources().mobAttack(a), dmg);
+        if (v instanceof Player) {
+            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})", v.getName().getString(), dmg, before - v.getHealth(), hurt,
+                    v.getAttributeValue(Attributes.ARMOR));
+        }
+        if (!hurt) return;
         Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
         away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
         v.push(away.x, lift, away.z);

@@ -28,6 +28,7 @@ public final class AzazelClient {
                 e.registerEntityRenderer(NetherExp.AZAZEL.get(), AzazelCineRenderer::new));
         modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerEntityRenderer(NetherExp.AZAZEL_HUMAN.get(), AzazelTrueRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.groid.cinematics.azazel.AzazelFx.TYPE.get(), AzazelFxRenderer::new));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AzazelTrueChoice.class);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(AzazelTrueBeats.WAKE, AzazelTrueWakeScript::new);
