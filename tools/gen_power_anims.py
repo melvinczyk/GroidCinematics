@@ -514,6 +514,62 @@ a.pose(2.1, right_arm=(-46, 0, -6), left_arm=(-46, 0, 6), torso=(32, 0, 0), body
 a.rest(2.4)
 A['soul_sword_smash'] = a
 
+# Fractured Omen: the blade turned in the hand, held up and let burn (the form change).
+a = Anim(1.0)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.3, ease='easeOutQuad', right_arm=(-150, 0, 20), left_arm=(-40, 0, -30), torso=(-10, 0, 0), head=(-14, 0, 0))
+a.pose(0.7, right_arm=(-155, 0, 22), torso=(-12, 0, 0), head=(-16, 0, 0))
+a.rest(1.0)
+A['soul_sword_form'] = a
+
+# Double Slash Slam (Omen): slash across at tick 8, back at 17, the blade up and down at 30 (1.5 s).
+a = Anim(2.2)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.15, ease='easeInQuad', right_arm=(-95, 80, 0), left_arm=(-60, 40, -20), torso=(6, 45, 0), head=(0, -30, 0), right_leg=(-20, 0, 6), left_leg=(20, 0, -6))
+a.pose(0.4, ease='easeOutExpo', right_arm=(-90, -70, 0), left_arm=(-60, -40, 20), torso=(10, -45, 0), head=(0, 28, 0), body_pos=(0, -1.5, 0))
+a.pose(0.6, ease='easeInQuad', right_arm=(-92, -75, 0), torso=(8, -48, 0))
+a.pose(0.85, ease='easeOutExpo', right_arm=(-88, 70, 0), left_arm=(-60, 30, -20), torso=(8, 42, 0), head=(0, -25, 0))
+a.pose(1.2, ease='easeInOutSine', right_arm=(-175, 0, -6), left_arm=(-165, 0, 8), torso=(-16, 0, 0), head=(-12, 0, 0), body_pos=(0, 0, 0))
+a.pose(1.5, ease='easeOutExpo', right_arm=(-40, 0, -4), left_arm=(-42, 0, 4), torso=(34, 0, 0), head=(16, 0, 0), body=(8, 0, 0), body_pos=(0, -3.5, 0),
+       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
+a.pose(1.8, right_arm=(-42, 0, -4), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
+a.rest(2.2)
+A['soul_sword_omen_slash'] = a
+
+# Phantom Daggers (Omen): the blade drawn back over the shoulder, then thrown out in a fan at tick 10 (0.5 s), the arm held out.
+a = Anim(1.6)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.3, ease='easeInOutSine', right_arm=(-150, -30, 40), left_arm=(-30, 0, -40), torso=(-8, -30, 0), head=(-8, 20, 0), right_leg=(10, 0, 6), left_leg=(-14, 0, -6))
+a.pose(0.5, ease='easeOutExpo', right_arm=(-88, 20, 6), left_arm=(-20, 0, -50), torso=(10, 25, 0), head=(0, -14, 0), body_pos=(0, -1.5, 0))
+a.pose(1.1, right_arm=(-86, 18, 6), torso=(8, 22, 0))
+a.rest(1.6)
+A['soul_sword_daggers'] = a
+
+# Knight's Combo: dash and slash across (tick 7), back (15), the spin (25).
+a = Anim(1.9)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.1, ease='easeInQuad', right_arm=(-100, 75, 0), left_arm=(-70, 40, -20), torso=(8, 45, 0), head=(0, -25, 0), right_leg=(-25, 0, 6), left_leg=(25, 0, -6))
+a.pose(0.35, ease='easeOutExpo', right_arm=(-90, -70, 0), left_arm=(-60, -35, 20), torso=(8, -45, 0), head=(0, 25, 0))
+a.pose(0.5, ease='easeInQuad', right_arm=(-92, -75, 0), torso=(8, -48, 0), right_leg=(25, 0, 6), left_leg=(-25, 0, -6))
+a.pose(0.75, ease='easeOutExpo', right_arm=(-88, 70, 0), left_arm=(-60, 30, -20), torso=(8, 42, 0), head=(0, -22, 0))
+a.pose(1.0, ease='easeInQuad', right_arm=(-90, 80, 10), torso=(8, 60, 0))
+a.pose(1.25, ease='linear', body=(0, 360, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(8, -40, 0))
+a.pose(1.45, ease='easeOutQuad', body=(0, 360, 0), right_arm=(-50, -10, 20), left_arm=(-30, 0, -20), torso=(20, 10, 0), body_pos=(0, -2, 0))
+a.rest(1.9)
+A['knight_combo'] = a
+
+# Stab and Slam: the lunge at tick 6 (0.3 s), the point held out while the foe is dragged in, the blade overhead and down at tick 28 (1.4 s).
+a = Anim(2.2)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.2, ease='easeInQuad', right_arm=(-60, 30, 10), left_arm=(-50, -20, -10), torso=(10, 20, 0), body_pos=(0, -2, 0), right_leg=(18, 0, 6), left_leg=(-30, 0, -6))
+a.pose(0.32, ease='easeOutExpo', right_arm=(-90, 0, 0), left_arm=(-86, 6, 0), torso=(22, 0, 0), head=(8, 0, 0), body=(10, 0, 0), body_pos=(0, -2, 0), right_leg=(-40, 0, 6), left_leg=(20, 0, -6))
+a.pose(0.85, right_arm=(-90, 0, 0), left_arm=(-88, 6, 0), torso=(20, 0, 0))
+a.pose(1.2, ease='easeInOutSine', right_arm=(-172, 0, -6), left_arm=(-165, 0, 8), torso=(-16, 0, 0), head=(-12, 0, 0), body=(0, 0, 0), body_pos=(0, 0, 0), right_leg=(0, 0, 4), left_leg=(0, 0, -4))
+a.pose(1.42, ease='easeOutExpo', right_arm=(-40, 0, -4), left_arm=(-42, 0, 4), torso=(34, 0, 0), head=(16, 0, 0), body=(8, 0, 0), body_pos=(0, -3.5, 0), right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
+a.pose(1.8, right_arm=(-42, 0, -4), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
+a.rest(2.2)
+A['knight_stab'] = a
+
 
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}

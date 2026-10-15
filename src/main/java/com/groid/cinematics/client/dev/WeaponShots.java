@@ -19,7 +19,8 @@ final class WeaponShots {
     private static final String[][] WEAPONS = {
             {"helvar", "block_factorys_bosses:knight_sword", "0"}, {"helvar_soul", "block_factorys_bosses:knight_sword", "1"},
             {"roaring", "roaring:roaring_blade_tool", "0"}, {"roaring_full", "roaring:roaring_blade_tool{roaring_blade_charge_px:40}", "0"},
-            {"ember", "hadean_breathe:ember", "0"}, {"soulsword", "legendary_monsters:soul_great_sword", "0"}};
+            {"ember", "hadean_breathe:ember", "0"}, {"soulsword", "legendary_monsters:soul_great_sword", "0"},
+            {"omen", "legendary_monsters:soul_great_sword", "1"}, {"knight", "legendary_monsters:knights_sword", "0"}};
 
     private WeaponShots() {}
 

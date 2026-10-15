@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
@@ -36,7 +37,18 @@ public final class Weapons {
 
     private static final Map<ResourceLocation, WeaponArt> ARTS = new LinkedHashMap<>();
 
+    /** What other mods' systems (Simply Swords' runic powers) do when a boss weapon lands a blow. */
+    public interface StrikeHook {
+        void struck(ServerPlayer p, ItemStack weapon, LivingEntity victim);
+    }
+
+    private static final java.util.List<StrikeHook> HOOKS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     private Weapons() {}
+
+    public static void onStrike(StrikeHook hook) {
+        HOOKS.add(hook);
+    }
 
     /** Called by the boss mod's compat: {@code item} the boss mod's weapon. */
     public static void register(ResourceLocation item, WeaponArt art) {
@@ -149,7 +161,9 @@ public final class Weapons {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || !e.getSource().is(DamageTypes.PLAYER_ATTACK)) return;
         ItemStack stack = p.getMainHandItem();
         WeaponArt art = art(stack);
-        if (art != null) e.setAmount(art.strike(p, stack, form(stack), e.getEntity(), e.getAmount()));
+        if (art == null) return;
+        e.setAmount(art.strike(p, stack, form(stack), e.getEntity(), e.getAmount()));
+        for (StrikeHook h : HOOKS) h.struck(p, stack, e.getEntity());
     }
 
     @SubscribeEvent
