@@ -62,12 +62,12 @@ public final class HelvarModel extends CustomEntityGeoModel<UnderworldKnightEnti
 
     @Override
     public ResourceLocation getModelResource(UnderworldKnightEntity knight) {
-        return soul(knight) ? ECHO_MODEL : super.getModelResource(knight);
+        return super.getModelResource(knight);            // the Echo wears his own body: only the drawing (HelvarRenderer) makes it a spirit
     }
 
     @Override
     public ResourceLocation getTextureResource(UnderworldKnightEntity knight) {
-        if (soul(knight)) return ECHO_TEXTURE;
+        if (soul(knight)) return PHASE_2_TEXTURE;
         return knight.isTransformed() ? PHASE_2_TEXTURE : super.getTextureResource(knight);
     }
 

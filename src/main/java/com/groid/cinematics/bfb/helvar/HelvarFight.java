@@ -67,7 +67,7 @@ public final class HelvarFight {
     private static final double GRAB_REACH = 22;
     private static final float GRAB_BREAK = 0.04F;
     /** How long after one of his moves before the next (his first, second, Echo life). */
-    private static final int[] REST = {140, 120, 100};
+    private static final int[] REST = {140, 120, 55};
     private static final int MAX_SOULS = 5;
 
     private static final Map<UnderworldKnightEntity, Fight> FIGHTS = new WeakHashMap<>();
@@ -87,7 +87,8 @@ public final class HelvarFight {
         final Map<UUID, SoulFx> chains = new HashMap<>();
         SoulFx wardFx, orbitFx;
         long lastSeen, nextMove, moveUntil, openUntil, nextCandles, nextBanner, nextClerk, nextNova;
-        long grabAt = -1, blinkAt = -1;
+        long grabAt = -1, blinkAt = -1, comboAt = -1;
+        int comboLeft;
         float grabHurt;
         int wave, souls, lastPhase = -9;
         String lastMove = "";
@@ -138,8 +139,9 @@ public final class HelvarFight {
         if (life == ECHO_LIFE && now % 5 == 0) orbit(level, h, f, now);
         if (f.grabAt >= 0) grabbing(level, h, f, ps, now);
         if (f.blinkAt >= 0) sinking(level, h, f, ps, now);
+        if (f.comboAt >= 0) haunting(level, h, f, ps, now);
 
-        boolean ours = now < f.moveUntil || f.grabAt >= 0 || f.blinkAt >= 0;
+        boolean ours = now < f.moveUntil || f.grabAt >= 0 || f.blinkAt >= 0 || f.comboAt >= 0;
         if (ours) still(h);
         HelvarAttacks.followThrough(level, h, life, ps, !ours, now);
         if (!ours && now >= f.nextMove) {
@@ -168,6 +170,7 @@ public final class HelvarFight {
             case "grab" -> startGrab(level, h, f, ps, now);
             case "grasp" -> HelvarAttacks.grasp(level, h, ps);
             case "sink" -> startSink(level, h, f, ps, now);
+            case "haunt" -> startHaunt(level, h, f, ps, now);
             case "nova" -> {
                 int t = HelvarAttacks.nova(level, h, dmg, f.souls);
                 releaseSouls(level, h, f, false);
@@ -178,7 +181,7 @@ public final class HelvarFight {
         };
         if (took > 0) {
             f.lastMove = m;
-            if (!m.equals("grab") && !m.equals("sink")) f.moveUntil = now + took;
+            if (!m.equals("grab") && !m.equals("sink") && !m.equals("haunt")) f.moveUntil = now + took;
         }
         return took;
     }
@@ -202,6 +205,8 @@ public final class HelvarFight {
                 can.add("grab");
                 can.add("grasp");
                 can.add("sink");
+                can.add("haunt");
+                can.add("haunt");
             }
         }
         can.remove(f.lastMove);
@@ -603,6 +608,42 @@ public final class HelvarFight {
         level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 2.5F, 0.4F);
         level.playSound(null, at, SoundEvents.WARDEN_DIG, SoundSource.HOSTILE, 1.2F, 1.3F);
         return 30;
+    }
+
+    /** The haunting: a spirit's combo. He blinks from foe to foe, each landing a blow of soul-light, the last one loosing a fan of blades. */
+    private static int startHaunt(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
+        if (ps.stream().allMatch(ServerPlayer::isCreative)) return 0;
+        f.comboLeft = 4;
+        f.comboAt = now + 12;
+        SoulFx.spawn(level, SoulFx.RIFT, h.position(), 24, 1.6F, 0, 0);
+        level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 2.5F, 0.3F);
+        return 12 + 4 * 15;
+    }
+
+    private static void haunting(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
+        if (now < f.comboAt) return;
+        ServerPlayer prey = null;
+        for (ServerPlayer p : ps) if (!p.isCreative() && (prey == null || level.random.nextBoolean())) prey = p;
+        if (prey == null || f.comboLeft <= 0) {
+            f.comboAt = -1;
+            return;
+        }
+        double an = level.random.nextDouble() * Math.PI * 2;
+        BlockPos at = floor(level, h, prey.getX() + Math.cos(an) * 3, prey.getZ() + Math.sin(an) * 3);
+        if (at != null && Math.abs(at.getY() - prey.getY()) <= 3) {
+            SoulFx.spawn(level, SoulFx.RIFT, h.position(), 14, 1.2F, 0, 0);
+            h.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            float yaw = (float) (Mth.atan2(prey.getZ() - h.getZ(), prey.getX() - h.getX()) * (180 / Math.PI)) - 90F;
+            h.setYRot(yaw);
+            h.setYHeadRot(yaw);
+            h.yBodyRot = yaw;
+            SoulFx.spawn(level, SoulFx.RIFT, h.position(), 18, 1.2F, 1, 0);
+            level.playSound(null, at, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 1.4F, 1.6F);
+            HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(ECHO_LIFE) * 0.5F, 5);
+            if (f.comboLeft == 1) HelvarAttacks.blades(level, h, ps, HelvarAttacks.damage(ECHO_LIFE) * 0.8F, 5);
+        }
+        f.comboLeft--;
+        f.comboAt = f.comboLeft > 0 ? now + 15 : -1;
     }
 
     private static void sinking(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, long now) {
