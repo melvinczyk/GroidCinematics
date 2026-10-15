@@ -42,7 +42,9 @@ public final class GroidArmors {
             new ArmorSet("helvar", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "underworld_knight"), NETHERITE, 55, APEX, 5.0F, 0.2F, 0.2F, true, false),
             // the Fairkeepers: each serpent's own head, worn as a helm
             new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
-            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true));
+            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
+            new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, false),
+            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, false));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the boss armor sets' GeckoLib models, textures, glow layers and item icons.
 
-  python tools/gen_armor.py roaring|paladin|helvar|ouros|boros|all
+  python tools/gen_armor.py roaring|paladin|helvar|ouros|boros|nameless|realm|all
 
 Writes (under src/main/resources/assets/groidcinematics/):
   geo/armor/<set>.geo.json, animations/armor/<set>.animation.json, textures/models/armor/<set>[_glow].png,
@@ -474,9 +474,10 @@ class Boss:
         rz = ((cz, -sz, 0), (sz, cz, 0), (0, 0, 1))
         return _mm(rz, _mm(ry, rx))
 
-    def world(self, names, cubes=None):
+    def world(self, names, cubes=None, flat=False, retex=None):
         """The named bones' cubes baked into model space at rest: [(origin, size, inflate, faces)]. Only cubes whose rest
-        rotations cancel out (the boss's lying-down rig) can be baked; others are skipped."""
+        rotations cancel out (the boss's lying-down rig) can be baked; others are skipped. `flat` drops every rest rotation
+        instead, standing each cube up where it was modelled (posed parts made upright); `retex` as in Model.transplant."""
         by = {b['name']: b for b in self.bones}
         out = []
         for name in names:
@@ -488,9 +489,11 @@ class Boss:
                 pts = [(o[0] + dx * sz[0], o[1] + dy * sz[1], o[2] + dz * sz[2]) for dx in (0, 1) for dy in (0, 1) for dz in (0, 1)]
                 net = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
                 steps = []
-                if c.get('rotation') and any(c['rotation']):
+                if flat:
+                    pass
+                elif c.get('rotation') and any(c['rotation']):
                     steps.append((self._rot(c['rotation']), c.get('pivot', [0, 0, 0])))
-                bb = b
+                bb = None if flat else b
                 while bb:
                     if bb.get('rotation') and any(bb['rotation']):
                         steps.append((self._rot(bb['rotation']), bb.get('pivot', [0, 0, 0])))
@@ -503,7 +506,10 @@ class Boss:
                     continue
                 lo = [min(p_[k] for p_ in pts) for k in range(3)]
                 hi = [max(p_[k] for p_ in pts) for k in range(3)]
-                out.append((lo, [hi[k] - lo[k] for k in range(3)], c.get('inflate', 0), self.faces(c)))
+                fdict = self.faces(c)
+                if retex and (name, i) in retex:
+                    fdict = retex[(name, i)](fdict)
+                out.append((lo, [hi[k] - lo[k] for k in range(3)], c.get('inflate', 0), fdict))
         return out
 
     def _crop(self, u, v, w, h):
@@ -706,12 +712,12 @@ class Model:
                 nb['cubes'] = out
             self.extra.append(nb)
 
-    def graft(self, boss, names, target, dst, cubes=None, mirror=False, cut=None, grow=0.0, src=None):
+    def graft(self, boss, names, target, dst, cubes=None, mirror=False, cut=None, grow=0.0, src=None, flat=False, retex=None):
         """Boss cubes (baked to model space) fitted into a box on the player: the selection's bounds (or `src`) are stretched
         onto dst = (x0, y0, z0, x1, y1, z1). `cut` = (lo, hi) keeps only that height band of the selection, as fractions from
         the bottom, cropping the side faces to match (the boss's long legs split into greave and boot). `mirror` flips across x
-        for the other side. `grow` adds inflate. Faces keep the boss's own pixels."""
-        parts = boss.world(names, cubes)
+        for the other side. `grow` adds inflate. `flat`/`retex` as in Boss.world. Faces keep the boss's own pixels."""
+        parts = boss.world(names, cubes, flat, retex)
         if not parts:
             return
         lo = [min(p[0][k] for p in parts) for k in range(3)]
@@ -1260,7 +1266,166 @@ def boros():
     return serpent_helm('boros')
 
 
-SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'ouros': ouros, 'boros': boros}
+# ================================================================ EEEAB's Mobs (Nameless Guardian, Realm Warden)
+EB = 'assets/eeeabsmobs/textures/entity/'
+
+
+def eeeab(name, model, tex):
+    """One of EEEAB's Mobs' bosses (converted from the mod's Java model on first use, tools/.cache/eeeab) with its texture and glow."""
+    geo = os.path.join(ROOT, 'tools', '.cache', 'eeeab', f'{model}.geo.json')
+    if not os.path.exists(geo):
+        import subprocess
+        os.makedirs(os.path.dirname(geo), exist_ok=True)
+        jar = sorted(f for f in os.listdir(LIBS) if f.startswith('eeeabsmobs') and f.endswith('.jar'))[-1]
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'java_model_geo.py'), os.path.join(LIBS, jar),
+                        f'com.eeeab.eeeabsmobs.client.model.entity.{model}', geo], check=True)
+    return Boss(name, 'eeeabsmobs', geo, EB + tex + '.png', EB + tex + '_glow.png')
+
+
+def corner(a, b, at, side=None):
+    """retex for a cube the boss wears turned 45 degrees (its face is the corner between faces a and b): the halves either side of
+    that corner joined across a new front, `at` pixels from it on each side; the sides become `side` (a face name), mirrored on one."""
+    def r(f):
+        ia, ga = f[a]
+        ib, gb = f[b]
+        w, h = ia.size
+        front, glow = Image.new('RGBA', (2 * at, h)), Image.new('RGBA', (2 * at, h))
+        front.paste(ia.crop((w - at, 0, w, h)), (0, 0)); front.paste(ib.crop((0, 0, at, h)), (at, 0))
+        glow.paste(ga.crop((w - at, 0, w, h)), (0, 0)); glow.paste(gb.crop((0, 0, at, h)), (at, 0))
+        out = dict(f)
+        out['north'] = (front, glow)
+        if side:
+            si, sg = f[side]
+            out['east'], out['west'] = (si, sg), (si.transpose(Image.FLIP_LEFT_RIGHT), sg.transpose(Image.FLIP_LEFT_RIGHT))
+        return out
+    return r
+
+
+def nameless():
+    """The Nameless Guardian's own stone on the player, every face his own texture, his parts kept as he wears them: his hood as the
+    helm (squared up, the T-slit he shows across a corner joined across the front, and open, so the wearer's face looks out through
+    it where his eyes were) with his tusks splayed forward under it; his carved visage leaning out over the ribs with the Guardian
+    Core glowing in its socket; his great tilted pauldrons with their rims over pale bone arms; stone gauntlets with his pale fists;
+    pale thighs; his stone shins with their toe plates as boots."""
+    ng = eeeab('ng', 'ModelNamelessGuardian', 'nameless_guardian')
+    m = Model()
+
+    def tp(roots, target, src, dst, scale, tag, drop=(), **kw):
+        """Model.transplant, with the named bones' own rest rotations dropped (stood up straight)."""
+        m.transplant(ng, roots, target, src, dst, scale, tag=tag, **kw)
+        prefix = f'ng{tag}_{target}_'
+        for b in m.extra:
+            if b['name'].startswith(prefix) and b['name'][len(prefix):] in drop:
+                b.pop('rotation', None)
+
+    # ---- helm: the hood squared up and open behind its slit, the tusks splayed forward under it as on him
+    m.graft(ng, ['cube_r1'], 'Head', (-4.95, 22.6, -4.95, 4.95, 34.4, 4.95), flat=True, grow=0.37, retex={('cube_r1', 0): corner('north', 'west', 6, 'east')})
+    tp(['tooth'], 'Head', (0, 51.65, -17.87), (0, 24.0, -5.1), (0.5, 0.75, 0.75), 'tusk', drop=('tooth',))
+
+    def band(f):
+        # the hood's solid upper band (above the slit) on every side
+        img, glow = f['east']
+        top = (img.crop((0, 0, img.size[0], 6)), glow.crop((0, 0, glow.size[0], 6)))
+        return {**f, **{k: top for k in ('north', 'south', 'east', 'west')}}
+
+    # his head is that hood turned 45 degrees, a corner forward: kept as a band round the brow, its corners standing out of the helm
+    tp(['cube_r1'], 'Head', (-0.256, 59.1, -11.16), (0, 30.6, 0), (0.92, 0.17, 0.92), 'brow', retex={('cube_r1', 0): band})
+    # ---- chest: his ribbed torso as the shell, then his torso as he holds it, the visage leaning out with the core in its socket
+    m.graft(ng, ['body'], 'Body', (-4.3, 11.3, -2.35, 4.3, 24.1, 2.35), cubes={'body': [0]}, flat=True)
+    tp(['body'], 'Body', (0, 25.3, -2.0), (0, 11.2, 0.0), (0.31, 0.41, 0.4), 'torso', skip=('rightArm', 'leftArm'), drop=('body',))
+    # ---- arms (his +x side is the player's left): pale bone sleeve, the tilted pauldron and its rim, the gauntlet and fist
+    for bone, sx, above, up, under_arm in (('LeftArm', 1, 'rightArmAbove', 'cube_r7', 'rightArmUnder'),
+                                           ('RightArm', -1, 'leftArmAbove', 'cube_r14', 'leftArmUnder')):
+        x0, x1 = (3.65, 8.35) if sx > 0 else (-8.35, -3.65)
+        m.graft(ng, [up], bone, (x0, 11.8, -2.35, x1, 24.2, 2.35), flat=True)
+        tp([above], bone, (17.3 * sx, 51.0, -1.0), (7.2 * sx, 23.0, 0.0), 0.4, 'pa' + bone, drop=(up,), skip=(up,))
+        tp([under_arm], bone, (20.7 * sx, 30.3, 0.9), (6.1 * sx, 14.4, 0.0), (0.38, 0.43, 0.43), 'ga' + bone, skip=('axe',), drop=(under_arm, 'cube_r8', 'cube_r15'))
+    # ---- legs: bone thighs; the stone shins with their toe plates as boots
+    for bone, boot, sx, above, shin in (('LeftLeg', 'LeftBoot', 1, 'rightLegAbove', 'cube_r16'), ('RightLeg', 'RightBoot', -1, 'leftLegAbove', 'cube_r17')):
+        x0, x1 = (0.0, 4.4) if sx > 0 else (-4.4, 0.0)
+        m.graft(ng, [above], bone, (x0, 4.6, -2.35, x1, 12.4, 2.35), flat=True)
+        tp([shin], boot, (7.36 * sx, 0.57, -0.15), (2.15 * sx, 0.0, 0.1), (0.37, 0.43, 0.43), 'sh' + boot, drop=(shin,))
+    glow = m.write('nameless')
+    st, sh, pale, ph, core = (40, 40, 43), (64, 64, 68), (150, 150, 152), (190, 190, 192), (80, 200, 235)
+    p = {'X': st, 'H': sh, 'P': pale, 'Q': ph, 'C': core, 'K': (8, 8, 10)}
+    icon('nameless', 'helmet', ['.....XXXXXX.....', '....XHHHHHHX....', '...XHXXXXXXHX...', '...XKKCKKCKKX...', '...XXXKKKKXXX...',
+                                '...XHXXKKXXHX...', '...XXXXKKXXXX...', '....QXXXXXXQ....', '....Q......Q....'], p, (6, 6, 8))
+    icon('nameless', 'chestplate', ['XXXX....XXXX', 'XHHXXXXXXHHX', 'XXXXHXXHXXXX', '.PXXXCCXXXP.', '.PXXCQQCXXP.', '..XXXCCXXX..',
+                                    '..XHXXXXHX..', '..PPPPPPPP..', '..XXXXXXXX..'], p, (6, 6, 8))
+    icon('nameless', 'leggings', ['XXXXXXXXXXXX', 'PPPPXXXXPPPP', 'PQPP....PPQP', 'PPPP....PPPP', 'PQPP....PPQP', 'PPPP....PPPP',
+                                  'PPPP....PPPP', 'PPPP....PPPP'], p, (6, 6, 8))
+    icon('nameless', 'boots', ['XXXX....XXXX', 'XHHX....XHHX', 'XXXX....XXXX', 'XHHXX..XXHHX', 'PPPPP..PPPPP'], p, (6, 6, 8))
+    return glow
+
+
+def realm():
+    """The Realm Warden's own machine on the player, built like the Harbinger's: a shell of its plating with its mechanisms standing
+    off it, every face its own texture. The helm is its U-visor head with its shoulder screws bolted on as ear sensors; the chest its
+    barrel torso as it holds it (tilted chest plate, angled pec plates, diamond abdomen, waist and codpiece, hydraulic pistons) with its
+    cyan seams glowing, and on the back its main booster carrying the twin-bladed axe, blades spread like wings; the arms its tilted
+    vented pauldrons and screws over plated sleeves, and its gauntlets (knuckle ribs, the exhaust up the back) on the forearms; the legs
+    its thigh plates, knees and outer calf pistons; the boots its shins, ankle cuffs, toe caps and heel claws."""
+    rw = eeeab('rw', 'ModelRealmWarden', 'realm_warden')
+    m = Model()
+
+    def visor(f):
+        # it wears its head tipped 45 degrees forward, so its face is the cube's top: that face turned to the front
+        img, glow = f['up']
+        return {**f, 'north': (img, glow), 'up': f['north']}
+
+    def tp(roots, target, src, dst, scale, tag, drop=(), **kw):
+        """Model.transplant, with the named bones' own rest rotations dropped (stood up straight)."""
+        m.transplant(rw, roots, target, src, dst, scale, tag=tag, **kw)
+        prefix = f'rw{tag}_{target}_'
+        for b in m.extra:
+            if b['name'].startswith(prefix) and b['name'][len(prefix):] in drop:
+                b.pop('rotation', None)
+
+    # ---- helm: the visor head, its shoulder screws bolted on either side as ear sensors
+    m.graft(rw, ['cube_r8'], 'Head', (-4.8, 23.4, -4.8, 4.8, 33.0, 4.8), flat=True, grow=1.12, retex={('cube_r8', 0): visor})
+    for sx, scr in ((1, 'rightScrew1'), (-1, 'leftScrew1')):
+        tp([scr], 'Head', (22.6 * sx, 58.5, 1.1), (6.15 * sx, 27.6, 0.4), 0.45, 'ear' + str(sx))
+    # ---- chest: its waist plating as the shell, then its torso as it holds it
+    m.graft(rw, ['waist'], 'Body', (-4.3, 11.3, -2.35, 4.3, 24.1, 2.35), cubes={'waist': [0]}, flat=True)
+    torso = (0, 32.0, 0.0), (0, 13.4, -0.3), (0.42, 0.4, 0.34)
+    tp(['cube_r2', 'cube_r3', 'waist', 'hydraumatic'], 'Body', *torso, 'torso')
+    tp(['cube_r4', 'cube_r5'], 'Body', torso[0], (0, 12.75, 0.55), torso[2], 'pecs')
+    # ---- back: the booster carrying the axe
+    tp(['mainBooster'], 'Body', (0.229, 53.94, 4.55), (0, 21.6, 2.3), 0.44, 'pack', skip=('join3',))
+    # ---- arms (its +x side is the player's left): plated sleeve, tilted pauldron with its screw, the gauntlet and exhaust
+    for bone, sx, pa, scr, glove, exhaust in (('LeftArm', 1, 'rightPauldron', 'rightScrew1', 'rightGlove', 'exhaust3'),
+                                              ('RightArm', -1, 'leftPauldron', 'leftScrew1', 'leftGlove', 'exhaust2')):
+        x0, x1 = (3.65, 8.35) if sx > 0 else (-8.35, -3.65)
+        m.graft(rw, ['rightArmUnder' if sx > 0 else 'leftArmUnder'], bone, (x0, 11.8, -2.35, x1, 24.2, 2.35), flat=True)
+        tp([pa], bone, (13.67 * sx, 59.5, 0.26), (6.8 * sx, 24.6, 0.2), 0.4, 'pa' + bone)
+        tp([scr], bone, (22.6 * sx, 58.5, 1.1), (8.2 * sx, 26.0, 0.2), 0.4, 'sc' + bone)
+        tp([glove], bone, (20.7 * sx, 1.1, 3.5), (6.3 * sx, 10.6, 0.0), (0.32, 0.24, 0.36), 'gl' + bone, drop=(glove,), skip=(exhaust,))
+        tp([exhaust], bone, (20.62 * sx, 35.2, 10.1), (6.0 * sx, 17.2, 2.7), 0.34, 'ex' + bone)
+    # ---- legs (its +x leg is the player's left): thigh plating as the shell, its thigh plates, knee and outer calf piston over it
+    for bone, boot, sx, th, th2, kn, pis, calf, cuff, shin, foot in (
+            ('LeftLeg', 'LeftBoot', 1, 'cube_r40', 'cube_r41', 'cube_r39', 'cube_r42', 'cube_r45', 'cube_r44', 'cube_r46', 'rightFoot'),
+            ('RightLeg', 'RightBoot', -1, 'cube_r29', 'cube_r30', 'cube_r28', 'cube_r31', 'cube_r33', 'cube_r34', 'cube_r35', 'leftFoot')):
+        x0, x1 = (0.0, 4.4) if sx > 0 else (-4.4, 0.0)
+        m.graft(rw, [th2], bone, (x0, 4.4, -2.35, x1, 12.2, 2.35), flat=True)
+        leg = (9.2 * sx, 37.0, 0.0), (2.1 * sx, 12.6, 0.0), (0.5, 0.38, 0.38)
+        tp([th, kn, calf], bone, *leg, 'leg' + bone)
+        tp([pis], bone, *leg, 'pis' + bone, cubes={pis: [0]})
+        m.graft(rw, [shin], boot, (x0 - 0.2, 1.4, -2.6, x1 + 0.2, 7.0, 2.6), flat=True)
+        m.graft(rw, [cuff], boot, (x0 - 0.4, 4.6, -2.85, x1 + 0.4, 5.8, 2.85), flat=True)
+        tp([foot], boot, (9.2 * sx, 0.0, 0.0), (2.2 * sx, 0.0, -0.2), (0.42, 0.45, 0.42), 'ft' + boot)
+    glow = m.write('realm')
+    p = {'X': (30, 31, 34), 'H': (60, 62, 66), 'S': (150, 152, 156), 'T': (190, 192, 196), 'C': (70, 180, 230), 'K': (10, 10, 12)}
+    icon('realm', 'helmet', ['...SS.KKK.SS....', '...ST.KKK.TS....', '...SS.KKK.SS....', '..CSS.KKK.SSC...', '...SS.KKK.SS....',
+                             '...SSSSSSSSS....', '...HSSSSSSSH....', '....XXXXXXX.....'], p, (6, 6, 8))
+    icon('realm', 'chestplate', ['SSS......SSS', 'STSSXXXXSSTS', 'SSXXCXXCXXSS', '.SXXCXXCXXS.', '.XXHXXXXHXX.', '..XXXCCXXX..',
+                                 '..XXHHHHXX..', '..XXXXXXXX..', '..SSSSSSSS..'], p, (6, 6, 8))
+    icon('realm', 'leggings', ['XXXXXXXXXXXX', 'XSSXXCCXXSSX', 'XHXX....XXHX', 'XCXX....XXCX', 'SSSS....SSSS', 'XXXX....XXXX',
+                               'XHXX....XXHX', 'XXXX....XXXX'], p, (6, 6, 8))
+    icon('realm', 'boots', ['XXXX....XXXX', 'XCHX....XHCX', 'XXXX....XXXX', 'SSSSS..SSSSS', 'TSTST..TSTST'], p, (6, 6, 8))
+    return glow
+
+
+SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'ouros': ouros, 'boros': boros, 'nameless': nameless, 'realm': realm}
 
 if __name__ == '__main__':
     want = sys.argv[1:] or ['all']
