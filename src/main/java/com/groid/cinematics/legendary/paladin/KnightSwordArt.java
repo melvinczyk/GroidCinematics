@@ -2,7 +2,6 @@ package com.groid.cinematics.legendary.paladin;
 
 import com.groid.cinematics.armor.power.Powers;
 import com.groid.cinematics.weapon.WeaponArt;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -11,27 +10,29 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
+import static com.groid.cinematics.legendary.paladin.PaladinMoves.WEIGHT;
+import static com.groid.cinematics.legendary.paladin.PaladinMoves.beat;
+
 /**
- * <b>The Knight's Sword</b>, the blade the Paladin carried before the curse hardened it (his old attacks, ATTACK1 to ATTACK7), in steel:
+ * <b>The Knight's Sword</b>, the Paladin's blade before the curse took it (in steel; his first-phase moves), each with his own clip on
+ * the holder and his own beats at the holder's pace:
  * <ul>
- * <li><b>Knight's Combo</b>: two dashing slashes, each cutting the arc ahead, and a spin to finish, as his triple combo does.</li>
- * <li><b>Stab and Slam</b> (sneak): a lunge at the foe aimed at; the point takes hold of it, drags it back, and the blade comes down
- * on it with a ring of soul fire's weight.</li>
+ * <li><b>Double Slash</b> (his double_slash): a dashing cut across, then back.</li>
+ * <li><b>Flip Smash</b> (sneak; his flip_smash, then flip_smash_end): the leap and front flip at the foe, the blade brought over and down:
+ * soul pillars burst out in a line ahead and everything on it is cut and thrown; then he steps back out of it.</li>
  * <li>Always: its blows stagger.</li>
  * </ul>
  */
 public final class KnightSwordArt extends WeaponArt {
-    private static final float WEIGHT = 1.4F;
-
     @Override
     public int cooldown(int form, int move) {
-        return move == 0 ? 120 : 220;
+        return move == 0 ? 100 : 180;
     }
 
     @Override
     public boolean use(ServerPlayer p, ItemStack weapon, int form, int move, Powers.Use u) {
         ServerLevel level = p.serverLevel();
-        return move == 0 ? combo(level, p) : stab(level, p);
+        return move == 0 ? doubleSlash(level, p) : flipSmash(level, p, u);
     }
 
     @Override
@@ -40,59 +41,41 @@ public final class KnightSwordArt extends WeaponArt {
         return amount * 1.25F;
     }
 
-    /** His combo's beats (dashes at 43 and 60, blows at 47 and 64, the spin at 82) at the holder's pace: blows at 7, 15 and 25. */
-    private static boolean combo(ServerLevel level, ServerPlayer p) {
-        Powers.anim(p, "knight_combo");
-        SoulGreatSwordArt.dash(level, p, 2, 8, 0.55, false);
-        SoulGreatSwordArt.dash(level, p, 10, 16, 0.55, false);
-        SoulGreatSwordArt.dash(level, p, 19, 26, 0.45, false);
-        for (int i = 0; i < 3; i++) {
-            boolean last = i == 2;
-            int at = new int[] {7, 15, 25}[i];
-            Powers.at(p, at - 2, () -> SoulGreatSwordArt.sweep(level, p, false, last ? 2.8F : 2.2F));
-            Powers.at(p, at, () -> {
-                Vec3 c = p.position(), face = Vec3.directionFromRotation(0, p.getYRot());
-                for (LivingEntity v : Powers.foes(p, c, last ? 4.4 : 3.8, 2.5)) {
-                    Vec3 to = v.position().subtract(c).multiply(1, 0, 1);
-                    if (!last && to.lengthSqr() > 1 && to.normalize().dot(face) < 0.1) continue;
-                    Powers.hit(p, v, (last ? 18F : 13F) * WEIGHT, c, last ? 1.0 : 0.5, last ? 0.35 : 0.15);
-                    Vec3 b = v.getBoundingBox().getCenter();
-                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, b.x, b.y, b.z, 5, 0.3, 0.4, 0.3, 0.05);
-                }
-                Powers.shake(level, c, 6, last ? 0.3F : 0.15F, 6);
-            });
-        }
+    /** double_slash: cuts at his 20 and 36, the sweep and the dash three ticks before each. */
+    private static boolean doubleSlash(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "knight_double_slash");
+        Powers.at(p, beat(17), () -> {
+            PaladinMoves.sweep(level, p, false, false, false);
+            PaladinMoves.dash(p, 0.8);
+        });
+        PaladinMoves.swing(level, p, beat(20), 4, 180, 15F * WEIGHT, 0.5, 0.15, false);
+        Powers.at(p, beat(33), () -> {
+            PaladinMoves.sweep(level, p, false, true, false);
+            PaladinMoves.dash(p, 0.8);
+        });
+        PaladinMoves.swing(level, p, beat(36), 4, 180, 17F * WEIGHT, 0.6, 0.2, false);
         return true;
     }
 
-    /** The lunge at tick 6, the point taking hold (and dragging the foe back) at 9, the blade down at 28. */
-    private static boolean stab(ServerLevel level, ServerPlayer p) {
-        LivingEntity target = Powers.aimed(p, 10);
-        if (target == null) return false;
-        Powers.anim(p, "knight_stab");
-        Powers.sound(level, p.position(), "legendary_monsters:posessed_paladin_swing", 1F, 1.1F);
-        Powers.at(p, 6, () -> {
-            Vec3 d = target.position().subtract(p.position()).multiply(1, 0, 1);
-            if (d.lengthSqr() < 1e-4) return;
-            d = d.normalize();
-            p.setDeltaMovement(d.x * 0.9, 0.1, d.z * 0.9);
+    /**
+     * flip_smash: the leap at the foe at his tick 6, the overhead sweep at 16, the smash at 19 (pillars in a line, the line cut, and the
+     * arc right in front); then flip_smash_end (from 1.63 s of his): the step back at its 18.
+     */
+    private static boolean flipSmash(ServerLevel level, ServerPlayer p, Powers.Use u) {
+        Powers.anim(p, "knight_flip_smash");
+        LivingEntity target = Powers.aimed(p, 20);
+        Powers.at(p, beat(6), () -> {
+            PaladinMoves.leap(p, target, 0.62);
+            u.noFallUntil = level.getGameTime() + 60;
+            Powers.sound(level, p.position(), "legendary_monsters:possessed_paladin_roll", 1F, 1F);
+        });
+        Powers.at(p, beat(16), () -> PaladinMoves.sweep(level, p, false, false, true));
+        Powers.at(p, beat(19), () -> PaladinMoves.lineSlam(level, p, 6, 18F * WEIGHT, 5, false));
+        PaladinMoves.swing(level, p, beat(19), 2.5, 140, 18F * WEIGHT, 0.4, 0.6, false);
+        Powers.at(p, beat(33 + 18), () -> {
+            Vec3 back = Vec3.directionFromRotation(0, p.getYRot()).scale(-0.6);
+            p.setDeltaMovement(back.x, 0.3, back.z);
             p.hurtMarked = true;
-        });
-        Powers.at(p, 9, () -> {
-            if (!target.isAlive() || target.distanceToSqr(p) > 100) return;
-            Vec3 front = p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(1.8));
-            Powers.hit(p, target, 10F * WEIGHT, p.position(), 0, 0);
-            target.teleportTo(front.x, p.getY(), front.z);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 5, false, false));
-            Powers.sound(level, front, "legendary_monsters:soul_shield_smash", 0.8F, 1.3F);
-        });
-        Powers.at(p, 28, () -> {
-            Vec3 c = p.position();
-            Powers.sound(level, c, "legendary_monsters:soul_shield_smash", 1.2F, 0.8F);
-            Powers.shake(level, c, 10, 0.3F, 12);
-            level.sendParticles(ParticleTypes.SOUL, c.x, c.y + 0.2, c.z, 26, 2, 0.1, 2, 0.03);
-            for (LivingEntity v : Powers.foes(p, c, 4.5, 3)) Powers.hit(p, v, 22F * WEIGHT, c, 0.9, 0.5);
-            SoulGreatSwordArt.slam(level, p, 0F, 1, false);
         });
         return true;
     }

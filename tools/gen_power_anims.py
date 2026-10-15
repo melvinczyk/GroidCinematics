@@ -480,95 +480,37 @@ a.pose(1.4, right_arm=(-22, 0, 10), left_arm=(-22, 0, -10), torso=(36, 0, 0), bo
 a.rest(1.8)
 A['ember_rupture'] = a
 
-# ---------------------------------------------------------------- the Soul Great Sword
-# Side-Roll Spin Slash (the Paladin's own: roll aside at tick 3, the sword drawn back, spins landing at ticks 21 and 32).
-a = Anim(2.2)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
-a.pose(0.12, ease='easeInQuad', body=(0, 0, 0), body_pos=(0, -3, 0), right_arm=(-40, 0, 40), left_arm=(-30, 0, -40), right_leg=(-20, 0, 6), left_leg=(20, 0, -6))
-a.pose(0.5, ease='linear', body=(0, 0, 0), body_pos=(0, -1, 0), right_arm=(-60, 40, 30), left_arm=(-40, 0, -60), torso=(18, -30, 0), head=(-6, 25, 0))
-a.pose(0.8, ease='easeInOutSine', body=(0, 0, 0), body_pos=(0, -2, 0), right_arm=(-70, 70, 40), left_arm=(-50, 30, -30), torso=(12, -55, 0), head=(-8, 45, 0),
-       right_leg=(-18, 0, 6), left_leg=(18, 0, -6))
-a.pose(0.9, ease='easeInQuad', right_arm=(-90, 80, 10), torso=(8, -70, 0))
-a.pose(1.05, ease='linear', body=(0, 360, 0), body_pos=(0, -1.5, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(8, 40, 0), head=(-6, -20, 0))
-a.pose(1.2, ease='easeOutQuad', body=(0, 360, 0), right_arm=(-80, 70, 40), left_arm=(-50, 30, -30), torso=(12, -55, 0), head=(-8, 45, 0))
-a.pose(1.45, ease='easeInQuad', body=(0, 360, 0), right_arm=(-90, 80, 10), torso=(8, -70, 0))
-a.pose(1.6, ease='linear', body=(0, 0, 0), body_pos=(0, -2, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(14, 40, 0), head=(-6, -20, 0))
-a.pose(1.8, ease='easeOutQuad', right_arm=(-50, -10, 20), left_arm=(-30, 0, -20), torso=(20, 10, 0), body_pos=(0, -2.5, 0))
-a.rest(2.2)
-A['soul_sword_spin'] = a
+# ---------------------------------------------------------------- the Paladin's blades: his own clips, retargeted (paladin_retarget.py)
+# name: ([(his clip class, field, from s, to s)], speed over his pace, seconds the last frame is held). The server's beats for each move are
+# his own ticks divided by the speed (see SoulGreatSwordArt, KnightSwordArt). Each clip runs as long as his goal for it does.
+PALADIN_SPEED = 1.25
+RETARGET = {
+    'soul_sword_spin': ([('3', 'SideRollSpinSlash2', 0, 4.88)], PALADIN_SPEED, 0),
+    'soul_sword_jump': ([('2', 'JumpPre', 0, 1.2), ('2', 'JumpFall', 0, 0)], PALADIN_SPEED, 2.5),
+    'soul_sword_smash': ([('2', 'JumpSlamLonger', 0, 3.25)], PALADIN_SPEED, 0),
+    'soul_sword_omen_slash': ([('1', 'DoubleSlashSlamVisual2', 0, 3.46)], PALADIN_SPEED, 0),
+    'soul_sword_daggers': ([('3', 'throw5', 0, 3.5)], PALADIN_SPEED, 0),
+    'knight_double_slash': ([('1', 'DoubleSlashVisualEnd4', 0, 3.4)], PALADIN_SPEED, 0),
+    'knight_flip_smash': ([('2', 'flipSmashCut', 0, 1.63), ('2', 'flipSmashEnd', 0, 1.04)], PALADIN_SPEED, 0),
+}
 
-# Jump Smash: crouch, the leap at tick 4 (sword overhead), down on the landing (about 1.0 s), up again and down at 1.7 s.
-a = Anim(2.4)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
-a.pose(0.2, ease='easeOutQuad', body_pos=(0, -4, 0), torso=(14, 0, 0), right_arm=(-30, 0, 20), left_arm=(-25, 0, -20), right_leg=(-50, 0, 6), left_leg=(-35, 0, -6))
-a.pose(0.35, ease='easeOutQuad', body_pos=(0, 3, 0), torso=(-14, 0, 0), right_arm=(-170, 10, -8), left_arm=(-165, -10, 8), right_leg=(-30, 0, 6), left_leg=(-10, 0, -6), head=(-14, 0, 0))
-a.pose(0.8, ease='linear', right_arm=(-175, 10, -8), left_arm=(-170, -10, 8), torso=(-18, 0, 0), right_leg=(-20, 0, 6), left_leg=(-5, 0, -6))
-a.pose(0.98, ease='easeOutExpo', right_arm=(-50, 10, -6), left_arm=(-48, -10, 6), torso=(32, 0, 0), head=(16, 0, 0), body=(10, 0, 0), body_pos=(0, -3.5, 0),
-       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
-a.pose(1.35, ease='easeInOutSine', right_arm=(-52, 10, -6), left_arm=(-50, -10, 6), torso=(30, 0, 0), body_pos=(0, -3.2, 0))
-a.pose(1.65, ease='easeInQuad', right_arm=(-175, 0, -8), left_arm=(-170, 0, 8), torso=(-18, 0, 0), head=(-14, 0, 0), body=(0, 0, 0), body_pos=(0, 0, 0),
-       right_leg=(-10, 0, 4), left_leg=(8, 0, -4))
-a.pose(1.8, ease='easeOutExpo', right_arm=(-45, 0, -6), left_arm=(-45, 0, 6), torso=(34, 0, 0), head=(18, 0, 0), body=(10, 0, 0), body_pos=(0, -3.5, 0),
-       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
-a.pose(2.1, right_arm=(-46, 0, -6), left_arm=(-46, 0, 6), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
-a.rest(2.4)
-A['soul_sword_smash'] = a
 
-# Fractured Omen: the blade turned in the hand, held up and let burn (the form change).
-a = Anim(1.0)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
-a.pose(0.3, ease='easeOutQuad', right_arm=(-150, 0, 20), left_arm=(-40, 0, -30), torso=(-10, 0, 0), head=(-14, 0, 0))
-a.pose(0.7, right_arm=(-155, 0, 22), torso=(-12, 0, 0), head=(-16, 0, 0))
-a.rest(1.0)
-A['soul_sword_form'] = a
+def retargeted(spec):
+    import paladin_retarget as R
+    parts, speed, hold = spec
+    length, tracks = R.retarget(parts, speed, hold)
+    a = Anim(length)
+    for bone, keys in tracks.items():
+        for t, v in keys:
+            if bone == 'body_pos':
+                a.p('body', t, *v, ease='linear')
+            else:
+                a.r(bone, t, *v, ease='linear')
+    return a
 
-# Double Slash Slam (Omen): slash across at tick 8, back at 17, the blade up and down at 30 (1.5 s).
-a = Anim(2.2)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
-a.pose(0.15, ease='easeInQuad', right_arm=(-95, 80, 0), left_arm=(-60, 40, -20), torso=(6, 45, 0), head=(0, -30, 0), right_leg=(-20, 0, 6), left_leg=(20, 0, -6))
-a.pose(0.4, ease='easeOutExpo', right_arm=(-90, -70, 0), left_arm=(-60, -40, 20), torso=(10, -45, 0), head=(0, 28, 0), body_pos=(0, -1.5, 0))
-a.pose(0.6, ease='easeInQuad', right_arm=(-92, -75, 0), torso=(8, -48, 0))
-a.pose(0.85, ease='easeOutExpo', right_arm=(-88, 70, 0), left_arm=(-60, 30, -20), torso=(8, 42, 0), head=(0, -25, 0))
-a.pose(1.2, ease='easeInOutSine', right_arm=(-175, 0, -6), left_arm=(-165, 0, 8), torso=(-16, 0, 0), head=(-12, 0, 0), body_pos=(0, 0, 0))
-a.pose(1.5, ease='easeOutExpo', right_arm=(-40, 0, -4), left_arm=(-42, 0, 4), torso=(34, 0, 0), head=(16, 0, 0), body=(8, 0, 0), body_pos=(0, -3.5, 0),
-       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
-a.pose(1.8, right_arm=(-42, 0, -4), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
-a.rest(2.2)
-A['soul_sword_omen_slash'] = a
 
-# Phantom Daggers (Omen): the blade drawn back over the shoulder, then thrown out in a fan at tick 10 (0.5 s), the arm held out.
-a = Anim(1.6)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
-a.pose(0.3, ease='easeInOutSine', right_arm=(-150, -30, 40), left_arm=(-30, 0, -40), torso=(-8, -30, 0), head=(-8, 20, 0), right_leg=(10, 0, 6), left_leg=(-14, 0, -6))
-a.pose(0.5, ease='easeOutExpo', right_arm=(-88, 20, 6), left_arm=(-20, 0, -50), torso=(10, 25, 0), head=(0, -14, 0), body_pos=(0, -1.5, 0))
-a.pose(1.1, right_arm=(-86, 18, 6), torso=(8, 22, 0))
-a.rest(1.6)
-A['soul_sword_daggers'] = a
-
-# Knight's Combo: dash and slash across (tick 7), back (15), the spin (25).
-a = Anim(1.9)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
-a.pose(0.1, ease='easeInQuad', right_arm=(-100, 75, 0), left_arm=(-70, 40, -20), torso=(8, 45, 0), head=(0, -25, 0), right_leg=(-25, 0, 6), left_leg=(25, 0, -6))
-a.pose(0.35, ease='easeOutExpo', right_arm=(-90, -70, 0), left_arm=(-60, -35, 20), torso=(8, -45, 0), head=(0, 25, 0))
-a.pose(0.5, ease='easeInQuad', right_arm=(-92, -75, 0), torso=(8, -48, 0), right_leg=(25, 0, 6), left_leg=(-25, 0, -6))
-a.pose(0.75, ease='easeOutExpo', right_arm=(-88, 70, 0), left_arm=(-60, 30, -20), torso=(8, 42, 0), head=(0, -22, 0))
-a.pose(1.0, ease='easeInQuad', right_arm=(-90, 80, 10), torso=(8, 60, 0))
-a.pose(1.25, ease='linear', body=(0, 360, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(8, -40, 0))
-a.pose(1.45, ease='easeOutQuad', body=(0, 360, 0), right_arm=(-50, -10, 20), left_arm=(-30, 0, -20), torso=(20, 10, 0), body_pos=(0, -2, 0))
-a.rest(1.9)
-A['knight_combo'] = a
-
-# Stab and Slam: the lunge at tick 6 (0.3 s), the point held out while the foe is dragged in, the blade overhead and down at tick 28 (1.4 s).
-a = Anim(2.2)
-a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
-a.pose(0.2, ease='easeInQuad', right_arm=(-60, 30, 10), left_arm=(-50, -20, -10), torso=(10, 20, 0), body_pos=(0, -2, 0), right_leg=(18, 0, 6), left_leg=(-30, 0, -6))
-a.pose(0.32, ease='easeOutExpo', right_arm=(-90, 0, 0), left_arm=(-86, 6, 0), torso=(22, 0, 0), head=(8, 0, 0), body=(10, 0, 0), body_pos=(0, -2, 0), right_leg=(-40, 0, 6), left_leg=(20, 0, -6))
-a.pose(0.85, right_arm=(-90, 0, 0), left_arm=(-88, 6, 0), torso=(20, 0, 0))
-a.pose(1.2, ease='easeInOutSine', right_arm=(-172, 0, -6), left_arm=(-165, 0, 8), torso=(-16, 0, 0), head=(-12, 0, 0), body=(0, 0, 0), body_pos=(0, 0, 0), right_leg=(0, 0, 4), left_leg=(0, 0, -4))
-a.pose(1.42, ease='easeOutExpo', right_arm=(-40, 0, -4), left_arm=(-42, 0, 4), torso=(34, 0, 0), head=(16, 0, 0), body=(8, 0, 0), body_pos=(0, -3.5, 0), right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
-a.pose(1.8, right_arm=(-42, 0, -4), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
-a.rest(2.2)
-A['knight_stab'] = a
+for _name, _spec in RETARGET.items():
+    A[_name] = retargeted(_spec)
 
 
 def main():
