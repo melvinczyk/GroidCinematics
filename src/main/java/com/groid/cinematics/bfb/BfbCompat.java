@@ -14,7 +14,11 @@ public final class BfbCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(HelvarDirector.class);
+        com.groid.cinematics.armor.power.Powers.register("helvar", new com.groid.cinematics.bfb.helvar.HelvarPower());
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.bfb.helvar.HelvarFight.class);
+        // his own sword, as he drops it: his moves, in steel and in souls
+        com.groid.cinematics.weapon.Weapons.register(new net.minecraft.resources.ResourceLocation("block_factorys_bosses", "knight_sword"),
+                new com.groid.cinematics.bfb.helvar.HelvarSwordArt());
         CineCommand.branch(HelvarCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> BfbClient.init(modBus));
     }

@@ -38,25 +38,50 @@ public final class KeptFx {
      * its soul into the same page and is written under the last, and the page stays open while the fight goes on.
      */
     private static final class Ledger {
-        final Vec3 front, at, target;
+        Vec3 front, at, target;
         final List<HelvarFx.Entry> entries = new ArrayList<>();
         final List<Soul> souls = new ArrayList<>();
         int age, until = LEDGER_LIFE;
+        /** A wearer of Helvar's armor whose own ledger this is: it hangs at their shoulder and goes with them (-1: his, where it opened). */
+        final int follow;
 
         Ledger(Vec3 corpse, Vec3 front) {
-            this.front = front;
-            Vec3 right = new Vec3(front.z, 0, -front.x);
-            at = corpse.add(right.scale(2.0)).add(front.scale(0.8)).add(0, 3.4, 0);
-            target = at.add(right.scale(-0.9 * SIZE)).add(0, -0.65 * SIZE, 0).add(front.scale(0.05));
+            this.follow = -1;
+            place(corpse.add(new Vec3(front.z, 0, -front.x).scale(2.0)).add(front.scale(0.8)).add(0, 3.4, 0), front);
             List<String[]> old = new ArrayList<>(List.of(OLD));
             Collections.shuffle(old, RNG);
             for (int i = 0; i < 3; i++) entries.add(new HelvarFx.Entry(old.get(i)[0], old.get(i)[1], 6 + i * 3, FAINT, false, false));
         }
 
+        Ledger(int follow) {
+            this.follow = follow;
+            front = new Vec3(0, 0, 1);
+            at = target = Vec3.ZERO;
+            follow(1);
+        }
+
+        private void place(Vec3 at, Vec3 front) {
+            this.front = front;
+            this.at = at;
+            Vec3 right = new Vec3(front.z, 0, -front.x);
+            target = at.add(right.scale(-0.9 * SIZE)).add(0, -0.65 * SIZE, 0).add(front.scale(0.05));
+        }
+
+        /** Ahead of the wearer and off to their right, a little above their eyes, turned to them: where they can watch it written. */
+        void follow(float pt) {
+            var level = Minecraft.getInstance().level;
+            if (follow < 0 || level == null || !(level.getEntity(follow) instanceof net.minecraft.world.entity.LivingEntity w)) return;
+            Vec3 face = Vec3.directionFromRotation(0, Mth.rotLerp(pt, w.yHeadRotO, w.yHeadRot));
+            Vec3 right = new Vec3(-face.z, 0, face.x);
+            Vec3 off = right.scale(1.1).add(face.scale(1.7));
+            Vec3 pos = w.getPosition(pt).add(off).add(0, w.getEyeHeight() + 0.45 + 0.06 * Math.sin((age + pt) * 0.08), 0);
+            place(pos, off.scale(-1).normalize());
+        }
+
         void take(Vec3 corpse, String mob, int kind) {
             souls.add(new Soul(corpse, age));
             String name = mob;                                                       // the name and one word: the page says no more
-            String status = kind == 1 ? "RETURNED" : kind == 2 ? "ENTERED" : "KEPT";
+            String status = kind == 1 ? "RETURNED" : kind == 2 ? "ENTERED" : kind == 3 ? "MINE" : "KEPT";
             entries.add(new HelvarFx.Entry(name, status, age + ARRIVE + 4, HelvarFx.INK, false, true));
             while (entries.size() > MAX_LINES) entries.remove(0);                    // the page scrolls: the oldest lines go first
             until = Math.max(until, age + ARRIVE + 110);
@@ -89,7 +114,7 @@ public final class KeptFx {
         if (mc.player == null) return;
         String mob = Component.translatable(mobKey).getString();
         for (Ledger l : LEDGERS)
-            if (l.age < l.until - 40 && l.at.subtract(pos).horizontalDistance() < JOIN) {
+            if (l.follow < 0 && l.age < l.until - 40 && l.at.subtract(pos).horizontalDistance() < JOIN) {
                 l.take(pos, mob, kind);
                 return;
             }
@@ -98,6 +123,25 @@ public final class KeptFx {
         front = front.lengthSqr() < 0.01 ? new Vec3(0, 0, 1) : front.normalize();
         Ledger l = new Ledger(pos, front);
         l.take(pos, mob, kind);
+        LEDGERS.add(l);
+        while (LEDGERS.size() > 4) LEDGERS.remove(0);
+    }
+
+    /**
+     * Something fell near a wearer of Helvar's armor ({@code wearer}, an entity id): its soul arcs into the wearer's own ledger, open at their
+     * shoulder, and its name is written there as theirs.
+     */
+    public static void harvest(String mobKey, Vec3 pos, int wearer) {
+        var mc = Minecraft.getInstance();
+        if (ClientScenes.running() || mc.player == null) return;
+        String mob = Component.translatable(mobKey).getString();
+        for (Ledger l : LEDGERS)
+            if (l.follow == wearer && l.age < l.until - 40) {
+                l.take(pos, mob, 3);
+                return;
+            }
+        Ledger l = new Ledger(wearer);
+        l.take(pos, mob, 3);
         LEDGERS.add(l);
         while (LEDGERS.size() > 4) LEDGERS.remove(0);
     }
@@ -116,6 +160,7 @@ public final class KeptFx {
         for (var it = LEDGERS.iterator(); it.hasNext(); ) {
             Ledger l = it.next();
             l.age++;
+            l.follow(1);
             if (l.age == 1) CineSound.at("minecraft:item.book.page_turn", l.at, 2F, 0.6F);
             for (Soul s : l.souls) {
                 int t = l.age - s.from();
@@ -170,6 +215,7 @@ public final class KeptFx {
         }
         for (Ledger l : LEDGERS) {
             float t = l.age + pt;
+            l.follow(pt);
             float open = HelvarFx.smooth(HelvarFx.ramp(t, 0, 18));
             float alpha = Mth.clamp((l.until - t) / 25F, 0, 1);
             HelvarFx.ledger(pose, buffers, cam, l.at, l.front, open, alpha, l.entries, t, SIZE);

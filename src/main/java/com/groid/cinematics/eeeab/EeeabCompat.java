@@ -20,6 +20,8 @@ public final class EeeabCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(ImmortalDirector.class);
+        com.groid.cinematics.armor.power.Powers.register("nameless", new NamelessPower());
+        com.groid.cinematics.armor.power.Powers.register("realm", new RealmPower());
         CineCommand.branch(ImmortalCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }

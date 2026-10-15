@@ -40,7 +40,21 @@ final class BfbClient {
 
     private BfbClient() {}
 
+    /** His sword in a player's hands: the sword of his own model, at his scale for them; steel, or lit with souls (his phase 2 texture). */
+    private static void weapon() {
+        var sword = new ResourceLocation("block_factorys_bosses", "knight_sword");
+        String tex = "textures/entity/knight_boss";
+        com.groid.cinematics.weapon.client.WeaponModels.geo(sword, com.groid.cinematics.GroidCinematics.id("item/weapon/helvar_sword"),
+                new com.groid.cinematics.weapon.client.GeoWeapon(com.groid.cinematics.GroidCinematics.id("geo/weapon/helvar_sword.geo.json"), 0.38F,
+                        new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + ".png"), new ResourceLocation("block_factorys_bosses", tex + "_phase2.png")},
+                        new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + "_emissive.png"),
+                                new ResourceLocation("block_factorys_bosses", tex + "_phase2_emissive.png")}));
+        com.groid.cinematics.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#0", "minecraft:blaze_powder", "minecraft:anvil");
+        com.groid.cinematics.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#1", "minecraft:echo_shard", "minecraft:trident");
+    }
+
     static void init(IEventBus modBus) {
+        weapon();
         if (AutoShot.mode().startsWith("helvar")) {
             AutoShot.otherPlan = HelvarShots::plan;
             // a fresh superflat world each run (the gradle task deletes it), one arena placed clean in it

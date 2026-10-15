@@ -58,6 +58,12 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
             setAllBonesVisible(false);
             setBoneVisible(armOnly == HumanoidArm.RIGHT ? getRightArmBone() : getLeftArmBone(), true);
         }
+        // a Fairkeeper's jaw drops while its serpent's working pours out of it
+        Entity wearer = getCurrentEntity();
+        String move = wearer == null ? "" : com.groid.cinematics.armor.power.Moving.of(wearer);
+        float jaw = move.startsWith("ouros_") || move.startsWith("boros_") ? 28F : 0F;
+        model.getBone("ohl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
+        model.getBone("bhl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         float swing = capeSwing(getCurrentEntity(), partialTick);
         model.getBone("cape").ifPresent(cape -> cape.setRotX(-Mth.DEG_TO_RAD * swing));
         // a cape hung in two halves (the Paladin's): the lower half trails the upper, always out behind it, with a slow ripple

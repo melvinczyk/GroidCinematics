@@ -405,6 +405,9 @@ public final class HelvarFxDraw {
     /** The nova: his seal across the whole blast, the hall's souls spiralling into him, his light swelling; then it breaks. {@code param}: the wind-up. */
     private static void nova(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float wind = e.param(), reach = e.radius();
+        // a wearer of his armor casting it (aim 1): they stand in its heart, so its light is kept small enough to see through
+        boolean worn = e.aim() != 0;
+        float glare = worn ? 0.45F : 1F;
         Vec3 core = o.add(0, 2.4, 0);
         if (t < wind) {
             float k = t / wind, a = ease(t / 10F);
@@ -421,16 +424,16 @@ public final class HelvarFxDraw {
             }
             // his light swelling, beating faster
             float beat = 0.8F + 0.2F * Mth.sin(t * (0.3F + k * 0.9F));
-            sprite(b, GLOW, ps, o, core, (1.2F + 3.2F * k) * beat, 0, col(BLUE, 0.8F * a));
-            sprite(b, FLARE, ps, o, core, (0.8F + 2.0F * k) * beat, t * 0.05F, col(HOT, a));
+            sprite(b, GLOW, ps, o, core, (1.2F + 3.2F * k) * beat * glare, 0, col(BLUE, 0.8F * a));
+            sprite(b, FLARE, ps, o, core, (0.8F + 2.0F * k) * beat * glare, t * 0.05F, col(HOT, a));
             return;
         }
         float age = t - wind, k = age / 30F;
         if (k > 1) return;
         float a = 1F - k * k;
         HadeanFx.shockwave(ps, b, o, o, age, reach + 3, 26, BLUE);
-        sprite(b, LIGHT, ps, o, core, reach * 1.4F * (1 - 0.6F * k), 0, col(HOT, a));
-        sprite(b, IMPACT, ps, o, core, reach * 1.2F * ease(k * 2), 0, col(BLUE, a));
+        sprite(b, LIGHT, ps, o, core, (worn ? 2.5F : reach * 1.4F) * (1 - 0.6F * k), 0, col(HOT, a * glare));
+        sprite(b, IMPACT, ps, o, core, (worn ? 3.5F : reach * 1.2F) * ease(k * 2), 0, col(BLUE, a * glare));
         Draw.tube(add(b, FIRE), ps, o, o, 4.5 * a, reach * ease(k * 1.5F), reach * ease(k * 1.5F) * 0.6, 64, col(BLUE, a), 0, 10, 1, -age * 0.1F, 0.4);
         for (int i = 0; i < 16; i++) {
             double ang = i * Math.PI / 8;

@@ -77,6 +77,51 @@ public final class CineNetwork {
             b.writeVarInt(m.ticks());
         }, b -> new FightMove(b.readVarInt(), b.readUtf(), b.readVarInt()), FightMove::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(18, KingStir.class, (m, b) -> b.writeVarInt(m.ticks()), b -> new KingStir(b.readVarInt()), KingStir::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(20, PowerKey.class, (m, b) -> b.writeByte(m.slot()), b -> new PowerKey(b.readByte()), PowerKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(21, PowerJet.class, (m, b) -> b.writeBoolean(m.on()), b -> new PowerJet(b.readBoolean()), PowerJet::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(22, PowerCd.class, (m, b) -> {
+            b.writeByte(m.slot());
+            b.writeVarInt(m.ticks());
+        }, b -> new PowerCd(b.readByte(), b.readVarInt()), PowerCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(23, PowerAnim.class, (m, b) -> {
+            b.writeVarInt(m.entity());
+            b.writeUtf(m.anim());
+        }, b -> new PowerAnim(b.readVarInt(), b.readUtf()), PowerAnim::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(24, PowerShake.class, (m, b) -> {
+            b.writeDouble(m.at().x);
+            b.writeDouble(m.at().y);
+            b.writeDouble(m.at().z);
+            b.writeFloat(m.radius());
+            b.writeFloat(m.magnitude());
+            b.writeVarInt(m.ticks());
+        }, b -> new PowerShake(new Vec3(b.readDouble(), b.readDouble(), b.readDouble()), b.readFloat(), b.readFloat(), b.readVarInt()), PowerShake::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(25, PowerHarvest.class, (m, b) -> {
+            b.writeUtf(m.mob());
+            b.writeDouble(m.x());
+            b.writeDouble(m.y());
+            b.writeDouble(m.z());
+            b.writeVarInt(m.wearer());
+        }, b -> new PowerHarvest(b.readUtf(), b.readDouble(), b.readDouble(), b.readDouble(), b.readVarInt()), PowerHarvest::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(26, PowerActor.class, (m, b) -> {
+            b.writeUtf(m.type());
+            for (Vec3 v : new Vec3[] {m.from(), m.to()}) {
+                b.writeDouble(v.x);
+                b.writeDouble(v.y);
+                b.writeDouble(v.z);
+            }
+            b.writeFloat(m.yaw());
+            b.writeVarInt(m.still());
+            b.writeVarInt(m.move());
+            b.writeVarInt(m.life());
+            b.writeFloat(m.scale());
+        }, b -> new PowerActor(b.readUtf(), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()),
+                b.readFloat(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readFloat()), PowerActor::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(27, WeaponCd.class, (m, b) -> {
+            b.writeUtf(m.weapon());
+            b.writeByte(m.move());
+            b.writeVarInt(m.ticks());
+        }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -262,6 +307,80 @@ public final class CineNetwork {
             ctx.get().enqueueWork(() -> {
                 if (sender != null && sender.level().getEntity(entity) instanceof com.groid.cinematics.lore.helvar.wisp.Wisp w && w.distanceToSqr(sender) < 8 * 8) w.click(sender);
             });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: a power key was pressed ({@code slot} 0 the set's first move, 1 its second; armor/power/Powers). */
+    public record PowerKey(int slot) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null) com.groid.cinematics.armor.power.Powers.key(sender, slot);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the Harbinger's thrusters lit or cut (the flight itself is the client's own movement). */
+    public record PowerJet(boolean on) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null) com.groid.cinematics.armor.power.Powers.jet(sender, on);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A power's move is ready again in {@code ticks} (the wearer's HUD). */
+    public record PowerCd(int slot, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.armor.power.client.PowerHud.cooldown(slot, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A player moves as their armor's power does ({@code anim} a player animation, "" to stop the one looping). */
+    public record PowerAnim(int entity, String anim) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.armor.power.client.PowerClient.anim(entity, anim)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A power's blow shakes the ground at {@code at}. */
+    public record PowerShake(Vec3 at, float radius, float magnitude, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.CineFx.shake(at, radius, magnitude, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Something fell near a wearer of Helvar's armor: its soul goes into their own ledger ({@code mob} the entity type's description id). */
+    public record PowerHarvest(String mob, double x, double y, double z, int wearer) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KeptFx.harvest(mob, new Vec3(x, y, z), wearer)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /**
+     * A power's visual: a boss mod's own model ({@code type}, an entity type id: the Roaring Knight's blades and slashes, which only work
+     * for a mob of his) drawn as a client-only actor at {@code from}, holding still {@code still} ticks, then flying to {@code to} over
+     * {@code move}, gone at {@code life}. What it strikes is the power's business, on the server.
+     */
+    public record PowerActor(String type, Vec3 from, Vec3 to, float yaw, int still, int move, int life, float scale) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.armor.power.client.PowerActors.add(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A boss weapon's move ({@code weapon} its item id and form, "id#form") is ready again in {@code ticks} (the holder's HUD). */
+    public record WeaponCd(String weapon, int move, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.weapon.client.WeaponHud.cooldown(weapon, move, ticks)));
             ctx.get().setPacketHandled(true);
         }
     }
