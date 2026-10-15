@@ -366,6 +366,120 @@ a.pose(0.45, right_arm=(-18, 0, -6), left_arm=(-18, 0, 6), torso=(34, 0, 0), bod
 a.rest(0.8)
 A['enforcer_slam'] = a
 
+# ================================================================ the boss weapons (weapon/Weapons): held in the right hand
+# ---------------------------------------------------------------- Helvar's sword
+# Rending Fissure: raised in both hands, driven into the floor at tick 10 (0.5 s), held there while the floor splits.
+a = Anim(1.4)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), body=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.35, ease='easeOutQuad', right_arm=(-175, 0, -8), left_arm=(-165, 25, 0), torso=(-14, 0, 0), head=(-12, 0, 0),
+       right_leg=(-6, 0, 4), left_leg=(8, 0, -4))
+a.pose(0.5, ease='easeInQuad', right_arm=(-38, 0, 0), left_arm=(-40, 28, 0), torso=(34, 0, 0), head=(12, 0, 0), body_pos=(0, -3.5, 0),
+       right_leg=(-34, 0, 5), left_leg=(28, 0, -5))
+a.pose(0.95, right_arm=(-40, 0, 0), left_arm=(-42, 28, 0), torso=(32, 0, 0), body_pos=(0, -3, 0))
+a.rest(1.4)
+A['helvar_sword_rend'] = a
+
+# Leaping Ruin: a crouch, thrown up at tick 4, the sword up over the head through the air (held until helvar_sword_land).
+a = Anim(0.6)
+a.loop = 'hold'
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.15, ease='easeInQuad', right_arm=(-40, 0, 10), left_arm=(-30, 0, -10), torso=(24, 0, 0), body_pos=(0, -3, 0),
+       right_leg=(-40, 0, 4), left_leg=(-30, 0, -4))
+a.pose(0.35, ease='easeOutQuad', right_arm=(-170, 0, -6), left_arm=(-160, 20, 0), torso=(-16, 0, 0), body_pos=(0, 0, 0),
+       right_leg=(20, 0, 4), left_leg=(-30, 0, -4), head=(-20, 0, 0))
+a.pose(0.6, right_arm=(-175, 0, -4), left_arm=(-165, 22, 0), torso=(-10, 0, 0), right_leg=(-30, 0, 4), left_leg=(-20, 0, -4), head=(-6, 0, 0))
+A['helvar_sword_leap'] = a
+
+# ... and down, sword first into the floor.
+a = Anim(0.9)
+a.pose(0, right_arm=(-175, 0, -4), left_arm=(-165, 22, 0), torso=(-10, 0, 0), right_leg=(-30, 0, 4), left_leg=(-20, 0, -4))
+a.pose(0.08, ease='easeOutQuad', right_arm=(-30, 0, 0), left_arm=(-32, 28, 0), torso=(38, 0, 0), body_pos=(0, -4.5, 0), head=(16, 0, 0),
+       right_leg=(-60, 0, 10), left_leg=(30, 0, -10))
+a.pose(0.5, right_arm=(-32, 0, 0), left_arm=(-34, 28, 0), torso=(34, 0, 0), body_pos=(0, -4, 0))
+a.rest(0.9)
+A['helvar_sword_land'] = a
+
+# Soul Blades: the sword raised to the sky as the blades rise over the head, then pointed at the marks as each is thrown (ticks 10, 13, 16).
+a = Anim(1.3)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.35, ease='easeOutQuad', right_arm=(-178, 0, -12), left_arm=(-20, 0, -25), torso=(-10, 0, 0), head=(-25, 0, 0))
+for i, t in enumerate((0.5, 0.65, 0.8)):
+    a.pose(t, ease='easeOutQuad', right_arm=(-95 - i * 4, 8 - i * 8, 0), torso=(6, -6 + i * 6, 0), head=(0, 0, 0))
+a.pose(0.9, right_arm=(-92, -8, 0), torso=(5, 6, 0))
+a.rest(1.3)
+A['helvar_sword_blades'] = a
+
+# Spectral Lance: drawn back, the thrust at tick 8 (0.4 s), held out while the lance strikes through (tick 12).
+a = Anim(1.2)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.3, ease='easeOutQuad', right_arm=(-70, 35, 0), left_arm=(-40, -20, 0), torso=(-4, -32, 0), head=(0, 28, 0),
+       right_leg=(14, 0, 4), left_leg=(-18, 0, -4))
+a.pose(0.4, ease='easeOutExpo', right_arm=(-92, -6, 0), left_arm=(-10, 0, -30), torso=(14, 26, 0), head=(-6, -22, 0), body_pos=(0, -1.5, 0),
+       right_leg=(-36, 0, 6), left_leg=(30, 0, -6))
+a.pose(0.8, right_arm=(-90, -4, 0), torso=(12, 24, 0), body_pos=(0, -1.2, 0))
+a.rest(1.2)
+A['helvar_sword_lance'] = a
+
+# Turning the blade: held up before the face, a breath, lowered.
+a = Anim(0.9)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.2, ease='easeOutQuad', right_arm=(-115, -35, 0), left_arm=(-60, 25, 20), head=(6, 0, 0))
+a.pose(0.55, right_arm=(-118, -38, 0), left_arm=(-62, 28, 22))
+a.rest(0.9)
+A['helvar_sword_form'] = a
+
+# ---------------------------------------------------------------- the Roaring Blade
+# Dark Slash: three wide cuts, thrown at ticks 3, 8 and 13: across, back, and down.
+a = Anim(1.1)
+a.pose(0, right_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
+cuts = (((-100, 70, 0), (-6, 30, 0)), ((-95, -60, 0), (6, -30, 0)), ((-150, 10, 0), (-10, 0, 0)))
+ends = (((-85, -55, 0), (6, -30, 0)), ((-80, 55, 0), (-4, 28, 0)), ((-30, -10, 0), (24, 0, 0)))
+for i, t in enumerate((0.05, 0.3, 0.55)):
+    a.pose(t, ease='easeInQuad', right_arm=cuts[i][0], torso=cuts[i][1])
+    a.pose(t + 0.1, ease='easeOutQuad', right_arm=ends[i][0], torso=ends[i][1], left_arm=(-20, 0, -30))
+a.pose(0.85, right_arm=(-32, -8, 0), torso=(20, 0, 0))
+a.rest(1.1)
+A['roaring_blade_slash'] = a
+
+# Final Cut: his ultra slash. Raised behind the head as the dark is drawn in (to tick 28, 1.4 s), the great slashes fall at 2.4 s and 2.7 s.
+a = Anim(3.2)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.5, right_arm=(-160, 40, -30), left_arm=(-80, -30, 10), torso=(-8, 35, 0), head=(-6, -30, 0), body_pos=(0, -1.5, 0),
+       right_leg=(14, 0, 6), left_leg=(-20, 0, -6))
+a.pose(1.35, ease='easeInQuad', right_arm=(-170, 50, -36), left_arm=(-90, -36, 12), torso=(-12, 42, 0), head=(-10, -36, 0), body_pos=(0, -2, 0))
+a.pose(1.45, ease='easeOutExpo', right_arm=(-40, -60, 30), left_arm=(-20, 0, -40), torso=(26, -38, 0), head=(14, 30, 0), body_pos=(0, -3, 0),
+       right_leg=(-40, 0, 6), left_leg=(30, 0, -6))
+a.pose(1.75, right_arm=(-150, -40, 30), torso=(-6, -20, 0), head=(-12, 18, 0), body_pos=(0, -2, 0))
+a.pose(1.85, ease='easeOutExpo', right_arm=(-40, 50, -20), torso=(24, 30, 0), head=(10, -20, 0), body_pos=(0, -3, 0))
+a.pose(2.6, right_arm=(-42, 48, -20), torso=(22, 28, 0), body_pos=(0, -2.8, 0))
+a.rest(3.2)
+A['roaring_blade_ultra'] = a
+
+# ---------------------------------------------------------------- Ember
+# Hadean Sweep: across at tick 7, back at 14, overhead at 23 (the arcs show three ticks before each).
+a = Anim(1.6)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.25, ease='easeInQuad', right_arm=(-95, 75, 0), torso=(-4, 40, 0), head=(0, -30, 0), right_leg=(10, 0, 4), left_leg=(-10, 0, -4))
+a.pose(0.35, ease='easeOutQuad', right_arm=(-88, -60, 0), torso=(8, -35, 0), head=(0, 25, 0))
+a.pose(0.6, ease='easeInQuad', right_arm=(-92, -70, 0), torso=(4, -40, 0))
+a.pose(0.7, ease='easeOutQuad', right_arm=(-86, 60, 0), torso=(-6, 32, 0), head=(0, -22, 0))
+a.pose(0.95, ease='easeInQuad', right_arm=(-175, 0, -6), left_arm=(-160, 22, 0), torso=(-14, 0, 0), head=(-12, 0, 0))
+a.pose(1.15, ease='easeOutExpo', right_arm=(-36, 0, 0), left_arm=(-38, 26, 0), torso=(32, 0, 0), head=(12, 0, 0), body_pos=(0, -3, 0),
+       right_leg=(-32, 0, 5), left_leg=(28, 0, -5))
+a.pose(1.35, right_arm=(-38, 0, 0), left_arm=(-40, 26, 0), torso=(30, 0, 0), body_pos=(0, -2.6, 0))
+a.rest(1.6)
+A['ember_sweep'] = a
+
+# Ember Rupture: the sword turned point down and raised (0.4 s), driven into the ground at tick 12; held while the spikes rise.
+a = Anim(1.8)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.4, ease='easeOutQuad', right_arm=(-165, 0, 10), left_arm=(-165, 0, -10), torso=(-10, 0, 0), head=(-15, 0, 0), body_pos=(0, 0.5, 0))
+a.pose(0.6, ease='easeInQuad', right_arm=(-20, 0, 10), left_arm=(-20, 0, -10), torso=(38, 0, 0), head=(20, 0, 0), body_pos=(0, -4.5, 0),
+       right_leg=(-60, 0, 8), left_leg=(20, 0, -8))
+a.pose(1.4, right_arm=(-22, 0, 10), left_arm=(-22, 0, -10), torso=(36, 0, 0), body_pos=(0, -4, 0))
+a.rest(1.8)
+A['ember_rupture'] = a
+
 
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}

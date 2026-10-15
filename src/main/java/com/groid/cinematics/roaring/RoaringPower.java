@@ -39,7 +39,7 @@ import java.util.UUID;
  */
 public final class RoaringPower extends ArmorPower {
     /** How long his slash shows before it falls (the boss's own: it cuts at its twentieth tick). */
-    private static final int CUT = 20;
+    static final int CUT = 20;
     /** His quick slash falls almost as it shows. */
     private static final int QUICK_CUT = 6;
     private static final String[] BLADES = {"roaring_blade_north", "roaring_blade_northeast", "roaring_blade_east", "roaring_blade_southeast", "roaring_blade",
@@ -65,7 +65,7 @@ public final class RoaringPower extends ArmorPower {
      * His slash entity for a cut along {@code yaw} (degrees; his slashes lie on the world's own axes: north-south, west-east and the two
      * diagonals), the quick kind or the full one.
      */
-    private static String slash(float yaw, boolean quick) {
+    static String slash(float yaw, boolean quick) {
         int k = Math.floorMod(Math.round(yaw / 45F), 4);
         String[] full = {"north_to_south_slash", "northeast_to_southwest_slash", "west_to_east_slash", "northwest_to_southeast_slash"};
         String[] fast = {"north_to_south_quick_slash", "northeast_to_southwest_quickslash", "west_to_east_quick_slash", "northwest_to_southeast_quick_slash"};
@@ -73,7 +73,7 @@ public final class RoaringPower extends ArmorPower {
     }
 
     /** His blade pointing the way it flies (his blades are made one per heading). */
-    private static String blade(Vec3 dir) {
+    static String blade(Vec3 dir) {
         double ang = Math.toDegrees(Math.atan2(dir.x, -dir.z));
         return "roaring:" + BLADES[Math.floorMod((int) Math.round(ang / 45.0), 8)];
     }
@@ -134,7 +134,7 @@ public final class RoaringPower extends ArmorPower {
         return true;
     }
 
-    private static SimpleParticleType fx(String which) {
+    static SimpleParticleType fx(String which) {
         return switch (which) {
             case "black" -> RoaringModParticleTypes.BLACK_SLASH.get();
             case "red" -> RoaringModParticleTypes.RED_SLASH.get();

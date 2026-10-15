@@ -13,6 +13,13 @@ public final class RoaringCompat {
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(RoaringDirector.class);
         com.groid.cinematics.armor.power.Powers.register("roaring", new RoaringPower());
+        // the blade forged from what he leaves: his slashes
+        net.minecraft.resources.ResourceLocation blade = new net.minecraft.resources.ResourceLocation("roaring", "roaring_blade_tool");
+        com.groid.cinematics.weapon.Weapons.register(blade, new RoaringBladeArt());
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            com.groid.cinematics.weapon.client.WeaponModels.json(blade, com.groid.cinematics.GroidCinematics.id("item/weapon/roaring_blade"));
+            com.groid.cinematics.weapon.client.WeaponHud.marks("roaring:roaring_blade_tool#0", "minecraft:netherite_sword", "minecraft:wither_rose");
+        });
         com.groid.cinematics.command.CineCommand.branch(RoaringCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.roaring.client.RoaringClientEvents.class));
         // registered after the mod's own (mods.toml: AFTER), so ours is the one kept

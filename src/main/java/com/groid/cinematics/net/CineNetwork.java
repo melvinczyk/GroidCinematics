@@ -117,6 +117,11 @@ public final class CineNetwork {
             b.writeFloat(m.scale());
         }, b -> new PowerActor(b.readUtf(), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()),
                 b.readFloat(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readFloat()), PowerActor::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(27, WeaponCd.class, (m, b) -> {
+            b.writeUtf(m.weapon());
+            b.writeByte(m.move());
+            b.writeVarInt(m.ticks());
+        }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -368,6 +373,14 @@ public final class CineNetwork {
     public record PowerActor(String type, Vec3 from, Vec3 to, float yaw, int still, int move, int life, float scale) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.armor.power.client.PowerActors.add(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A boss weapon's move ({@code weapon} its item id and form, "id#form") is ready again in {@code ticks} (the holder's HUD). */
+    public record WeaponCd(String weapon, int move, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.weapon.client.WeaponHud.cooldown(weapon, move, ticks)));
             ctx.get().setPacketHandled(true);
         }
     }

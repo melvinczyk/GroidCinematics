@@ -54,7 +54,7 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
-        if (MODE.equals("armorpowers")) {     // the armor powers: a flat world of their own
+        if (MODE.equals("armorpowers") || MODE.equals("weapons")) {     // the armor powers and boss weapons: a flat world of their own
             world = "power_test";
             flat = true;
         }
@@ -233,6 +233,15 @@ public final class AutoShot {
     private static void plan() {
         if (MODE.startsWith("harbingerarmor")) {
             LoreShots.harbingerArmorPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("weapons")) {
+            WeaponShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

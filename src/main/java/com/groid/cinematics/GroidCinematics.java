@@ -82,6 +82,11 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.armor.GroidArmors.init(bus);
         if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.mutantmonsters.MutantCompat.init(bus);
         if (ModList.get().isLoaded("mutantmore") && ModList.get().isLoaded("geckolib")) com.groid.cinematics.mutantmore.MutantMoreCompat.init(bus);
+        // the boss weapons (each registered by its boss's compat above); their moves run on the armor powers' beats (GroidArmors.init)
+        if (ModList.get().isLoaded("geckolib") && com.groid.cinematics.weapon.Weapons.any()) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.weapon.Weapons.class);
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.weapon.client.WeaponClient.init(bus));
+        }
     }
 
     private void setup(FMLCommonSetupEvent event) {
