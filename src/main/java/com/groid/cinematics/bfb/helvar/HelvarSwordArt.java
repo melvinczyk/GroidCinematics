@@ -142,8 +142,11 @@ public final class HelvarSwordArt extends WeaponArt {
             p.setDeltaMovement(p.getDeltaMovement().x * 0.5, -1.4, p.getDeltaMovement().z * 0.5);
             p.hurtMarked = true;
         }
-        if (since > 9 && (p.onGround() || since > 60)) {
+        // landed: it has been off the ground (the server may not have seen it leave yet), and is on it again
+        if (!p.onGround()) u.data.put("helvarAir", true);
+        if (since > 9 && (p.onGround() && u.data.containsKey("helvarAir") || since > 60)) {
             u.data.remove("helvarLeap");
+            u.data.remove("helvarAir");
             land(level, p);
         }
     }

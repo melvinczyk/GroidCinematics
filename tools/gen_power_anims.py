@@ -480,6 +480,40 @@ a.pose(1.4, right_arm=(-22, 0, 10), left_arm=(-22, 0, -10), torso=(36, 0, 0), bo
 a.rest(1.8)
 A['ember_rupture'] = a
 
+# ---------------------------------------------------------------- the Soul Great Sword
+# Side-Roll Spin Slash (the Paladin's own: roll aside at tick 3, the sword drawn back, spins landing at ticks 21 and 32).
+a = Anim(2.2)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.12, ease='easeInQuad', body=(0, 0, 0), body_pos=(0, -3, 0), right_arm=(-40, 0, 40), left_arm=(-30, 0, -40), right_leg=(-20, 0, 6), left_leg=(20, 0, -6))
+a.pose(0.5, ease='linear', body=(0, 0, 0), body_pos=(0, -1, 0), right_arm=(-60, 40, 30), left_arm=(-40, 0, -60), torso=(18, -30, 0), head=(-6, 25, 0))
+a.pose(0.8, ease='easeInOutSine', body=(0, 0, 0), body_pos=(0, -2, 0), right_arm=(-70, 70, 40), left_arm=(-50, 30, -30), torso=(12, -55, 0), head=(-8, 45, 0),
+       right_leg=(-18, 0, 6), left_leg=(18, 0, -6))
+a.pose(0.9, ease='easeInQuad', right_arm=(-90, 80, 10), torso=(8, -70, 0))
+a.pose(1.05, ease='linear', body=(0, 360, 0), body_pos=(0, -1.5, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(8, 40, 0), head=(-6, -20, 0))
+a.pose(1.2, ease='easeOutQuad', body=(0, 360, 0), right_arm=(-80, 70, 40), left_arm=(-50, 30, -30), torso=(12, -55, 0), head=(-8, 45, 0))
+a.pose(1.45, ease='easeInQuad', body=(0, 360, 0), right_arm=(-90, 80, 10), torso=(8, -70, 0))
+a.pose(1.6, ease='linear', body=(0, 0, 0), body_pos=(0, -2, 0), right_arm=(-90, -30, 70), left_arm=(-60, 20, -50), torso=(14, 40, 0), head=(-6, -20, 0))
+a.pose(1.8, ease='easeOutQuad', right_arm=(-50, -10, 20), left_arm=(-30, 0, -20), torso=(20, 10, 0), body_pos=(0, -2.5, 0))
+a.rest(2.2)
+A['soul_sword_spin'] = a
+
+# Jump Smash: crouch, the leap at tick 4 (sword overhead), down on the landing (about 1.0 s), up again and down at 1.7 s.
+a = Anim(2.4)
+a.pose(0, right_arm=(0, 0, 0), left_arm=(0, 0, 0), torso=(0, 0, 0), head=(0, 0, 0), body=(0, 0, 0))
+a.pose(0.2, ease='easeOutQuad', body_pos=(0, -4, 0), torso=(14, 0, 0), right_arm=(-30, 0, 20), left_arm=(-25, 0, -20), right_leg=(-50, 0, 6), left_leg=(-35, 0, -6))
+a.pose(0.35, ease='easeOutQuad', body_pos=(0, 3, 0), torso=(-14, 0, 0), right_arm=(-170, 10, -8), left_arm=(-165, -10, 8), right_leg=(-30, 0, 6), left_leg=(-10, 0, -6), head=(-14, 0, 0))
+a.pose(0.8, ease='linear', right_arm=(-175, 10, -8), left_arm=(-170, -10, 8), torso=(-18, 0, 0), right_leg=(-20, 0, 6), left_leg=(-5, 0, -6))
+a.pose(0.98, ease='easeOutExpo', right_arm=(-50, 10, -6), left_arm=(-48, -10, 6), torso=(32, 0, 0), head=(16, 0, 0), body=(10, 0, 0), body_pos=(0, -3.5, 0),
+       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
+a.pose(1.35, ease='easeInOutSine', right_arm=(-52, 10, -6), left_arm=(-50, -10, 6), torso=(30, 0, 0), body_pos=(0, -3.2, 0))
+a.pose(1.65, ease='easeInQuad', right_arm=(-175, 0, -8), left_arm=(-170, 0, 8), torso=(-18, 0, 0), head=(-14, 0, 0), body=(0, 0, 0), body_pos=(0, 0, 0),
+       right_leg=(-10, 0, 4), left_leg=(8, 0, -4))
+a.pose(1.8, ease='easeOutExpo', right_arm=(-45, 0, -6), left_arm=(-45, 0, 6), torso=(34, 0, 0), head=(18, 0, 0), body=(10, 0, 0), body_pos=(0, -3.5, 0),
+       right_leg=(-40, 0, 4), left_leg=(30, 0, -4))
+a.pose(2.1, right_arm=(-46, 0, -6), left_arm=(-46, 0, 6), torso=(32, 0, 0), body_pos=(0, -3.2, 0))
+a.rest(2.4)
+A['soul_sword_smash'] = a
+
 
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}
