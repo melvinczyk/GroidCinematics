@@ -16,12 +16,17 @@ public final class HadeanCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(HadeanDirector.class);
+        // the Enforcer's own armor (Hadean Breathe's set) carries his moves
+        com.groid.cinematics.armor.power.Powers.register("enforcer", new EnforcerPower(), new ResourceLocation("hadean_breathe", "enforcer_hood"),
+                new ResourceLocation("hadean_breathe", "enforcer_chestplate"), new ResourceLocation("hadean_breathe", "enforcer_leggings"),
+                new ResourceLocation("hadean_breathe", "enforcer_boots"));
         CineCommand.branch(HadeanCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
 
     private static void client(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.hadean.client.HadeanClientEvents.class);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.hadean.client.EnforcerTornado::render);
         if (com.groid.cinematics.client.dev.AutoShot.mode().startsWith("hadean")) {
             com.groid.cinematics.client.dev.AutoShot.otherPlan = com.groid.cinematics.hadean.client.HadeanShots::plan;
             // a fresh world each run (delete run/saves/hadean_flat first): the Nether is the Nether whatever the overworld is

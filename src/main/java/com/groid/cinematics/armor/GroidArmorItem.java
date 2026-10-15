@@ -51,8 +51,8 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "idle", 0, state -> {
-            state.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));
+        controllers.add(new AnimationController<>(this, "idle", 3, state -> {
+            state.getController().setAnimation(RawAnimation.begin().thenLoop(clip(state.getData(software.bernie.geckolib.constant.DataTickets.ENTITY))));
             return PlayState.CONTINUE;
         }));
     }
@@ -60,8 +60,18 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
+    /** The set's own clip for what its wearer is doing: the Harbinger's launchers open as it fires and its jets flare as it flies. */
+    private String clip(@Nullable net.minecraft.world.entity.Entity wearer) {
+        if (wearer == null || !set.id().equals("harbinger")) return "idle";
+        String move = com.groid.cinematics.armor.power.Moving.of(wearer);
+        if (move.equals("harbinger_laser") || move.equals("harbinger_barrage")) return "laser_launch";
+        if (move.equals("harbinger_hover")) return "jetpack_thrust";
+        return wearer instanceof LivingEntity l && l.isFallFlying() ? "fall_flying" : "idle";
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.groidcinematics." + set.id() + "_armor.tooltip").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        com.groid.cinematics.armor.power.PowerTips.append(set.id(), set.helmetOnly(), tip);
     }
 }

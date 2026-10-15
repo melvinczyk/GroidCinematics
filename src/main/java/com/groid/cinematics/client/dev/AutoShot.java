@@ -54,6 +54,10 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
+        if (MODE.equals("armorpowers")) {     // the armor powers: a flat world of their own
+            world = "power_test";
+            flat = true;
+        }
         if (MODE.equals("host")) {            // Helvar's host: a flat world of its own
             world = "host_test";
             flat = true;
@@ -229,6 +233,15 @@ public final class AutoShot {
     private static void plan() {
         if (MODE.startsWith("harbingerarmor")) {
             LoreShots.harbingerArmorPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("armorpowers")) {
+            PowerShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

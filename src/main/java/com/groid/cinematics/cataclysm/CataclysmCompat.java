@@ -12,6 +12,7 @@ public final class CataclysmCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(IgnisDirector.class);
+        com.groid.cinematics.armor.power.Powers.register("harbinger", new com.groid.cinematics.cataclysm.harbinger.HarbingerPower());
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.cataclysm.monstrosity.MonstrosityDirector.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.cataclysm.harbinger.HarbingerDirector.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.cataclysm.scylla.ScyllaDirector.class);

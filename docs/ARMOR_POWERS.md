@@ -1,0 +1,70 @@
+# Armor powers
+
+A full boss armor set (or a Fairkeeper's head, or Hadean Breathe's own Enforcer set) gives its wearer that boss's own moves.
+Three keys, all rebindable under *Groid Cinematics* in Controls: **X** (first move), **Y** (second move) and **mouse side
+button 4** (third move, on the sets that have one). Every letter is bound in the pack; X and Y only collide with other armors'
+ability keys (Cataclysm, Arkane), which cannot be worn at the same time.
+
+## Layout
+
+| Where | What |
+|---|---|
+| `armor/power/Powers` | Registry, per-player state (cooldowns, scheduled beats), key handling, friendly-fire guard, shared helpers (`foes`, `hit`, `aimed`, `anim`, `shake`, `own`) |
+| `armor/power/ArmorPower` | One set's moves: `use(slot)`, `cooldown`, `tick`, `nearbyDeath`, `hurt`, `jetpack` |
+| `armor/power/SoulLedger`, `KeptGuard` | Helvar's ledger item and the AI of the kept it raises |
+| `armor/power/Moving` | Client: which move each player is in (drives the armor's own GeckoLib clips and the Fairkeepers' jaws) |
+| `armor/power/PowerTips` | Tooltip lines (set bonus + the player's own key bindings), also for foreign sets via `ItemTooltipEvent` |
+| `armor/power/client/PowerActors` | Client-only actors of a boss mod's own entity (the Knight's blades and slashes) sent by `Powers.actor` |
+| `armor/power/client/*` | Keys + Harbinger thrusters (`PowerKeys`), HUD (`PowerHud`), Player Animator layer (`PowerAnims`), ledger pages (`LedgerScreen`) |
+| `<mod>/...Power` | Each boss's moves, registered from its mod's compat `init` (so only class-loaded with that mod) |
+| `tools/gen_power_anims.py` | Writes `player_animation/powers.json` (all the wearer animations) |
+
+Network: `PowerKey`/`PowerJet` (client to server), `PowerCd`, `PowerAnim`, `PowerShake`, `PowerHarvest`, `PowerActor` (server to
+client).
+
+Foreign sets (another mod's own armor) register with `Powers.register(set, power, head, chest, legs, feet)` item ids.
+
+Player Animator is optional (`mods.toml`); without it the moves work unanimated. It is compiled against (`compileOnly`) and
+only touched from `PowerAnims` when `playeranimator` is loaded.
+
+## Rules every move follows
+
+* **What a move hits** is `Powers.isFoe`: hostile mobs (`Enemy`) and whatever is fighting the wearer. Never the wearer, their
+  pets, the kept they raised, or other players unless the server allows PvP.
+* **Boss mods' own projectiles** are used where they accept a player as owner (Cataclysm's missiles and death laser, the
+  Paladin's soul blades, EEEAB's guardian blades and laser, DNL's vertex orbs and arrows). Each is tagged with `Powers.own`
+  so `Powers.attacked` turns it aside from the wearer and their allies.
+* **Never anything that breaks blocks.** DNL's vertex pillars, vertex domain, Borus arrows and flame projectiles all grief
+  terrain or place fire, so the Fairkeepers use orbs/vertex arrows and a drawn flamethrower instead. The Roaring Knight's
+  blade and slash entities only reposition/strike for a `Mob` owner, so they are shown as client actors (`Powers.actor`) and the
+  power does the damage (so kills count as the player's).
+* Moves wait on `Powers.at(p, ticks, ...)` beats so the damage lands on the animation's hit frame (the generator's comments
+  give each beat's tick).
+
+## The sets
+
+| Set | First move (X) | Second move (Y) | Third move (mouse 4) | Always |
+|---|---|---|---|---|
+| Harbinger | Wither Missiles: 6 Cataclysm homing missiles (needs a target) | Death Laser: Cataclysm's beam from the chest, 5 s, steerable, hovers in air | | Thrusters: hold jump in the air (fuel bar) |
+| Roaring Knight | Dark Step: blink 10 blocks, his slash falls on the line | Roaring: draw, roar, three of his slashes on every foe, final throw | Knives of the Dark World: 8 of his blades hang then strike, star-shard volley | Shade: a heavy hit is dodged by blinking behind the attacker (15 s) |
+| Possessed Paladin | Soul Rend: a line of erupting soul blades + blades falling on the target | Fractured Omen: backflip, rings of blades on landing, rain on foes | Soul Bulwark: two rings of soul shields sweep outward; Resistance III | Rally below 30% HP (60 s) |
+| Helvar | Grasp of the Kept: his soul tentacle grips and drains the target | Soul Nova: spends up to 20 ledger souls for a heavier blast | | Harvest: nearby deaths are written into the Ledger of the Kept |
+| Ouros (head) | Vertex Orbs (drawn; DNL's own orbs crater the ground) | Vertex Storm: orbs at every foe near | | |
+| Boros (head) | Serpent's Breath: 2 s flame cone | Arrow Hail: marked vertex arrows rain on every foe near | | |
+| Nameless Guardian | Guardian Blades: two waves of EEEAB ground blades | Guardian Laser: EEEAB's beam from the eyes, 5 s | | |
+| Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | |
+| Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
+
+**Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
+up to three Soul Zombies (3 souls each) that fight for a minute. Sneak-use: read the pages. Holds 99 souls, oldest struck
+out first.
+
+## Testing
+
+```bash
+./gradlew runClient -Pautoshot=armorpowers
+```
+
+Films every set's two moves from the side against still zombies (`run/screenshots/power_*.png`), plus the thrusters, the
+harvest and a raise. `ARMOR_SETS=harbinger,helvar` limits the sets, `POWER_SLOTS=3` the moves, and `POWER_CAM=close` films
+from beside the wearer to judge the animations.

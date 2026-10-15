@@ -62,12 +62,21 @@ public final class GroidArmors {
             PIECES.put(set, pieces);
             if (set.template()) TEMPLATES.put(set, ITEMS.register(set.id() + "_upgrade_smithing_template", () -> template(set)));
         }
+        // Helvar's armor writes the souls it drinks into a ledger of the wearer's own
+        if (ModList.get().isLoaded("block_factorys_bosses"))
+            LEDGER = ITEMS.register("helvar_ledger", () -> new com.groid.cinematics.armor.power.SoulLedger(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)));
         ITEMS.register(modBus);
         modBus.addListener(GroidArmors::tab);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(GroidArmors.class);
-        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () ->
-                net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.armor.client.GroidArmorRenderer::renderArm));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.armor.power.Powers.class);
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.armor.client.GroidArmorRenderer::renderArm);
+            com.groid.cinematics.armor.power.client.PowerClient.init(modBus);
+        });
     }
+
+    /** Helvar's ledger (null without Block Factory's Bosses). */
+    public static RegistryObject<Item> LEDGER;
 
     private static SmithingTemplateItem template(ArmorSet set) {
         String key = "item.groidcinematics." + set.id() + "_upgrade";
@@ -88,6 +97,7 @@ public final class GroidArmors {
             if (TEMPLATES.containsKey(set)) e.accept(TEMPLATES.get(set));
             PIECES.get(set).forEach(e::accept);
         }
+        if (LEDGER != null) e.accept(LEDGER);
     }
 
     @SubscribeEvent

@@ -129,6 +129,7 @@ public final class Abilities {
     public static boolean helvars(LivingEntity e) {
         CompoundTag t = e.getPersistentData();
         if (e instanceof com.groid.cinematics.lore.helvar.wisp.Wisp) return false;            // ours, but on the player's side
+        if (t.hasUUID(com.groid.cinematics.armor.power.Powers.OWN)) return false;            // raised from a player's own ledger (Helvar's armor)
         return e instanceof HostEntities.Acts || e instanceof SoulZombie || !t.getString(Units.HOST).isEmpty() || !t.getString("GroidCamp").isEmpty()
                 || t.getBoolean(Bearers.KEPT) || e.getType().getDescriptionId().startsWith("entity.groidcinematics.");
     }

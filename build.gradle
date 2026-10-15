@@ -89,6 +89,8 @@ dependencies {
     compileOnly fg.deobf("local:curios:${curios_version}")
     // the Roaring Knight needs the player animation library at runtime
     runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
+    // the armor powers' player animations (armor/power/client/PowerAnims; used only when the library is installed)
+    compileOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {

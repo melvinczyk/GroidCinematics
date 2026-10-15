@@ -12,6 +12,8 @@ public final class DnlCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(FairkeeperDirector.class);
+        com.groid.cinematics.armor.power.Powers.register("ouros", new FairkeeperPowers.Ouros());
+        com.groid.cinematics.armor.power.Powers.register("boros", new FairkeeperPowers.Boros());
         CineCommand.branch(FairkeeperCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DnlClient.init(modBus));
     }

@@ -12,6 +12,7 @@ public final class RoaringCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(RoaringDirector.class);
+        com.groid.cinematics.armor.power.Powers.register("roaring", new RoaringPower());
         com.groid.cinematics.command.CineCommand.branch(RoaringCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.roaring.client.RoaringClientEvents.class));
         // registered after the mod's own (mods.toml: AFTER), so ours is the one kept

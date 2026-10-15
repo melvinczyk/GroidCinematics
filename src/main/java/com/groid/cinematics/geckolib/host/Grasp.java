@@ -12,7 +12,7 @@ public final class Grasp {
         return net.minecraftforge.fml.ModList.get().isLoaded("geckolib") && HostMobs.TENTACLE != null;
     }
 
-    public static void grab(ServerLevel level, LivingEntity caster, LivingEntity victim, Vec3 at, int hold, float drain) {
-        SoulTentacle.grab(level, caster, victim, at, hold, drain);
+    public static Object grab(ServerLevel level, LivingEntity caster, LivingEntity victim, Vec3 at, int hold, float drain) {
+        return SoulTentacle.grab(level, caster, victim, at, hold, drain);
     }
 }
