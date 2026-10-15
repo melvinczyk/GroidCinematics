@@ -13,6 +13,7 @@ public final class AzazelCompat {
         AzazelFx.ENTITIES.register(modBus);
         MinecraftForge.EVENT_BUS.register(AzazelDirector.class);
         MinecraftForge.EVENT_BUS.register(AzazelTrueDirector.class);
+        MinecraftForge.EVENT_BUS.register(MansionSeal.class);
         MinecraftForge.EVENT_BUS.register(AzazelFight.class);
         com.groid.cinematics.command.CineCommand.branch(AzazelCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.azazel.client.AzazelClient.init(modBus));
