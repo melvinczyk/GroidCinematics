@@ -336,8 +336,11 @@ public final class HelvarShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "groidcine helvar fight start");
-            // from behind the player: him, his dead and the floor round him in frame
-            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            // hurt enough to show on the hearts (his attacks land), never enough to die of in a run
+            AutoShot.cmd(p, "effect clear @s minecraft:resistance");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 2 true");
+            AutoShot.cmd(p, "effect give @s minecraft:health_boost 100000 9 true");
+            AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 9 true");
             return true;
         });
         AutoShot.wait(10);
@@ -351,8 +354,17 @@ public final class HelvarShots {
         move("muster", 20, 40, 80, 140);
         move("grab", 10, 30, 52, 70);
         move("clerk", 20, 80);
+        move("pillars", 10, 20, 34, 48);
+        move("lines", 10, 30, 36, 50);
+        move("candlefall", 15, 30, 45, 70);
+        move("grasp", 12, 26, 50);
+        move("fissure", 4, 10, 20);
+        move("shockwave", 4, 10, 18);
         move("half", 20, 60, 120);
         move("second", 40);
+        move("blades", 6, 14, 22);
+        move("lance", 4, 10, 16);
+        move("nova", 20, 50, 66, 74);
         move("banners", 20, 80);
         move("open", 5, 20, 60, 120);
         move("column", 20, 80);
@@ -368,6 +380,7 @@ public final class HelvarShots {
     private static void move(String m, int... shots) {
         int n = ++moves;
         AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 9 true");
             AutoShot.cmd(p, "groidcine helvar fight " + m);
             return true;
         });
@@ -376,6 +389,11 @@ public final class HelvarShots {
             AutoShot.wait(k - t);
             t = k;
             AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet");
+                return true;
+            });
+            AutoShot.step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] fight {} +{}: health {}", m, k, p.getHealth());
                 AutoShot.grab(mc, String.format("cine_helvarfight_%02d_%s_%03d.png", n, m, k));
                 AutoShot.cmd(p, "groidcine helvar fight status");
                 return true;

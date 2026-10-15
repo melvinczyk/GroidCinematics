@@ -87,7 +87,16 @@ On top of Block Factory's moveset and the first pass (Muster, War Banners, false
 - **The Echo** sinks into the floor (invisible 0.75 s, a soul decal where he will stand) and stands up 3 blocks behind a player every 16-24 s.
   His wave dead rise once more where they fall, unless cut down while he is open.
 
-Dev: `/groidcine helvar fight start|second|echo|muster|grab|clerk|banners|open|candles|column|half|blink|kept|status`.
+- **Attacks** (`HelvarAttacks`, every one shown on the floor first). *Follow-throughs* on Block Factory's own blows: a leap lands in a
+  rolling soul-fire **shockwave** (jump it); a heavy blow opens a **fissure** erupting forward; from his second life a combo looses
+  **soul blades** at the furthest player and a thrust runs on as a spectral **lance**. *Casts* (one every 9 s / 7 s / 5.5 s by life, he
+  stands for them): **Soul Pillars** (three rings close under each player in turn, then erupt), **the Ledger Lines** (ink lines through
+  where you stand, burning a breath later), **Candlefall** (blue fire falling on and round each player and across the hall, burning on),
+  **Grasp of the Kept** (a soul tentacle under one player, two for the Echo; step off the ring), **Soul Nova** (second life / Echo below
+  60%, once per 40 s: a 12-block ring closes on him for 3 s to "Nothing that comes to me ever leaves."; out of it or out of his sight).
+  The Echo lands from his sink in a short shockwave.
+
+Dev: `/groidcine helvar fight start|second|echo|muster|grab|clerk|banners|open|candles|column|half|blink|kept|pillars|lines|candlefall|grasp|nova|shockwave|fissure|blades|lance|status`.
 Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`, state in the log after `Helvar fight`).
 
 **Lines waiting on the user's wording** (subtitled only, lang `cine.groidcinematics.helvar.f_*`; voice them with `gen_voice.py` once approved):
@@ -98,6 +107,8 @@ Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine
 | `f_kept` | a fallen player rises | Kept. *(the bible's own word, II.6.3)* |
 | `f_candles` | the candles' edict | Put out the candles. |
 | `f_column` | the column's edict | Beat the drums. The column walks. |
+| `f_lines` | the Ledger Lines | Every name, a line. |
+| `f_candlefall` | Candlefall | Let the candles fall. |
 
 ## Voices (`tools/gen_voice.py`; cost first: one Modal container, L4, few takes)
 - Helvar (clone): `e_rise`, `d_kingdom`, `d_ledger` (moods in `MOOD['helvar']`).

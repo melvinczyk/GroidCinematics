@@ -132,14 +132,16 @@ public final class HelvarFight {
             bar(h, f, now);
         }
         edicts(level, h, f, ps, pc, echo, phase, now);
-        grab(level, h, f, ps, echo, now);
-        if (echo) blink(level, h, f, ps, now);
+        boolean casting = HelvarAttacks.busy(h, now);
+        if (!casting) grab(level, h, f, ps, echo, now);
+        if (echo && !casting) blink(level, h, f, ps, now);
+        HelvarAttacks.tick(level, h, ps, echo, phase, now, f.grabAt < 0 && f.blinkAt < 0);
 
         if (now >= f.nextMuster && f.pending.isEmpty() && f.grabAt < 0) {
             if (!muster(level, h, f, pc, echo, phase, now)) f.nextMuster = now + 100;
         }
         if ((phase == 2 || echo) && f.banners.isEmpty() && now >= f.nextBanner) raiseBanners(level, h, f, pc, echo, ps);
-        if (f.clerk == null && now >= f.nextClerk && f.grabAt < 0) clerk(level, h, f, ps, pc, echo, now);
+        if (f.clerk == null && now >= f.nextClerk && f.grabAt < 0 && !HelvarAttacks.busy(h, now)) clerk(level, h, f, ps, pc, echo, now);
 
         if (now % 5 == 0) wardRing(level, h, f, now);
         if (now % 20 == 0) {
@@ -231,7 +233,7 @@ public final class HelvarFight {
     }
 
     /** A standable floor near {@code hy} at (x, z): his hall has a roof, so the heightmap is no use. */
-    private static BlockPos floor(ServerLevel level, UnderworldKnightEntity h, double x, double z) {
+    static BlockPos floor(ServerLevel level, UnderworldKnightEntity h, double x, double z) {
         int bx = Mth.floor(x), bz = Mth.floor(z), top = Mth.floor(h.getY()) + 3;
         for (int y = top; y > top - 8; y--) {
             BlockPos p = new BlockPos(bx, y, bz);
@@ -320,7 +322,7 @@ public final class HelvarFight {
     }
 
     /** Breaks off whatever blow he is in (unless he is down, or in something that must not be cut): he stands, for a move of ours. */
-    private static void settle(UnderworldKnightEntity h) {
+    static void settle(UnderworldKnightEntity h) {
         String state = h.getState().name();
         for (String busy : new String[]{"knock", "dead", "fake", "intro", "resurrect", "stuck", "cinematic"})
             if (state.contains(busy)) return;
@@ -329,7 +331,7 @@ public final class HelvarFight {
     }
 
     /** Keeps him standing: his idle's timer (it counts up) held at its start and his attack cooldown kept up, so he starts no blow while ours plays. */
-    private static void still(UnderworldKnightEntity h) {
+    static void still(UnderworldKnightEntity h) {
         if (!h.getState().name().equals("idle")) return;
         HelvarDirector.park(h, "idle", 0);
         var cd = net.unusual.block_factorys_bosses.entity.boss.AbstractBossEntity.DATA_ATTACK_COOLDOWN;
@@ -492,6 +494,7 @@ public final class HelvarFight {
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, h.getX(), h.getY() + 0.2, h.getZ(), 60, 0.8, 0.2, 0.8, 0.12);
             level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 3F, 0.6F);
             level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.5F, 1.2F);
+            HelvarAttacks.arrive(level, h);
             return;
         }
         if (now < f.nextBlink || f.grabAt >= 0 || now < f.openUntil) return;
@@ -625,6 +628,7 @@ public final class HelvarFight {
 
     /** The fight is over for this Helvar (a scene begins, nobody is left, he is gone): what he raised burns away. */
     static void end(ServerLevel level, UnderworldKnightEntity h) {
+        HelvarAttacks.end(h);
         Fight f = FIGHTS.remove(h);
         if (f == null) return;
         h.setInvisible(false);
@@ -673,6 +677,9 @@ public final class HelvarFight {
             case "column" -> column(level, h, f, ps.size(), echo, now);
             case "half" -> h.setHealth(h.getMaxHealth() * 0.49F);
             case "blink" -> { f.nextBlink = now; f.openUntil = 0; }
+            case "pillars", "lines", "candlefall", "grasp", "nova", "shockwave", "fissure", "blades", "lance" -> {
+                return HelvarAttacks.cast(level, h, move, ps, echo, h.getBossPhase());
+            }
             case "kept" -> {
                 if (by == null) return false;
                 SoulClone c = SoulClone.make(level, by.getUUID(), by.getGameProfile().getName(), SoulClone.snapshot(by), by.getX() + 2, by.getY(), by.getZ(), false);
