@@ -75,7 +75,7 @@ final class HadeanChains {
      * Draws a path of chain. {@code thick}: how wide a link is (1 is a block's chain). {@code alpha}: its light. {@code burst}: ticks since the path was
      * broken (links fly off the centre and fall, and fade), or a negative number if whole. {@code center}: where the break throws them from.
      */
-    static void draw(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, List<Vec3> pts, float thick, float alpha, int rgb, float time, float burst, Vec3 center) {
+    static void draw(PoseStack ps, MultiBufferSource buffers, Vec3 cam, List<Vec3> pts, float thick, float alpha, int rgb, float time, float burst, Vec3 center) {
         if (alpha <= 0.01F || pts.size() < 2) return;
         BlockState state = Blocks.CHAIN.defaultBlockState();
         var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);

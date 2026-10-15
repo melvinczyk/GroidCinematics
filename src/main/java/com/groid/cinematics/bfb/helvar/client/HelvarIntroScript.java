@@ -44,6 +44,9 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
     private boolean started;
     /** Block Factory's camera as last seen (held through the hand-off). */
     @Nullable private Vec3[] lastCam;
+    /** Where the dead challenger fell (his own intro's skeleton), and the page his soul is written into. */
+    @Nullable private Vec3 slain;
+    @Nullable private List<HelvarFx.Entry> slainEntries;
     /** The ledger hangs where it was when his throne scene began. */
     @Nullable private Vec3 ledgerAt;
 
@@ -281,6 +284,10 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             candles.find(c);
             candles.snuff();
             entries = HelvarFx.entries(new int[]{b.entered, b.orion, b.champion, b.scylla, b.entered2 + 6, b.you}, "You");
+            int writ = b.entered2 + 22;
+            slainEntries = List.of(new HelvarFx.Entry("The river village, six more", "KEPT", writ - 60, 0x5FA9B8, false, false),
+                    new HelvarFx.Entry("A farmer of the river village", "ENTERED", writ - 50, HelvarFx.INK, false, true),
+                    new HelvarFx.Entry("A wanderer, name unknown", "ENTERED", writ, HelvarFx.INK, false, true));
         }
         if (h != null && t % 10 == 0 && Boolean.getBoolean("groidcine.debug")) debugSwords(h, b.clip(t));
         CineFx.vignette(t < b.walkin ? 0.6F : 0.35F);
@@ -420,12 +427,20 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:block.bone_block.break", 1.2F, 0.6F);
             CineFx.shake(c.anchor, 30, 0.35F, 10);
             Vec3 sk = h != null ? HelvarStage.at(h, "torso2") : null;
+            if (sk != null) slain = sk;
             if (sk != null) {
                 for (int i = 0; i < 30; i++) Ember.drift(sk.add(0, 1, 0), new Vec3((rnd.nextFloat() - 0.5) * 0.1, 0.12 + rnd.nextFloat() * 0.1, (rnd.nextFloat() - 0.5) * 0.1),
                         "minecraft:soul_" + rnd.nextInt(11), 40, 0.4F, 0xFFFFFF, 1);
             }
         }
         line(c, t, b.entered2, "entered");
+        if (t == b.entered2 - 4 && slain != null) CineSound.at("minecraft:item.book.page_turn", slain.add(0, 2.6, 0), 2F, 0.5F);
+        if (t == b.entered2 + 22 && slain != null) {
+            // his soul hits the page: written
+            CineSound.at("minecraft:block.enchantment_table.use", slain.add(0, 2.6, 0), 2F, 0.6F);
+            CineSound.at("minecraft:particle.soul_escape", slain.add(0, 2.6, 0), 2F, 0.4F);
+        }
+        if (t == b.entered2 + 44 && slain != null) CineSound.at("minecraft:item.book.put", slain.add(0, 2.6, 0), 2F, 0.5F);
         if (t == b.walkin + (int) (HelvarBeats.Intro.LEAP * 20)) CineSound.flat("minecraft:entity.ender_dragon.flap", 1.0F, 0.5F);
         if (t == b.land - 4) {
             CineSound.flat("minecraft:entity.generic.explode", 1.0F, 0.5F);
@@ -552,6 +567,32 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
                 boolean knight = (i / 2) % 3 != 1;
                 HelvarFx.spectre(knight ? KNIGHT : SOUL_SKELETON, knight ? "helvar_kept" : "helvar_kept_skel", pos, yaw, knight ? 1.15F : 1.0F,
                         HelvarFx.argbA(knight ? 0x2A9CE8 : 0x48D0F0, 0.12F * k), pose, buffers, cam, partial);
+            }
+        }
+        // the dead challenger's soul torn up out of him into a ledger opened over where he fell, written in, and shut
+        if (slain != null && slainEntries != null) {
+            float open2 = ramp(time, b.entered2 - 8, b.entered2 + 2) * (1 - ramp(time, b.entered2 + 40, b.entered2 + 50));
+            Vec3 book = slain.add(0, 3.4, 0);
+            Vec3 eye = lastCam != null ? lastCam[0] : cam;
+            Vec3 toEye = eye.subtract(book).multiply(1, 0, 1);
+            Vec3 face = toEye.lengthSqr() < 1e-4 ? c.front : toEye.normalize();
+            if (open2 > 0) HelvarFx.ledger(pose, buffers, cam, book, face, open2, open2, slainEntries, time, 0.55F);
+            float rise = ramp(time, b.entered2 - 2, b.entered2 + 22);
+            float soul2 = ramp(time, b.entered2 - 6, b.entered2) * (1 - ramp(time, b.entered2 + 18, b.entered2 + 24));
+            if (soul2 > 0) {
+                Vec3 at = slain.add(0, 0.6, 0).lerp(book.add(0, -1.1, 0), smooth(rise));
+                float shrink = 1 - 0.75F * rise;
+                float writhe = 22 * Mth.sin(time * 1.1F) + 12 * Mth.sin(time * 2.7F);
+                HelvarFx.spectre(SOUL_SKELETON, "helvar_wanderer", at.add(0, -0.8 * shrink, 0), yawOf(face) + writhe, 0.9F * shrink,
+                        HelvarFx.argbA(0x7FE8FF, 0.18F * soul2), pose, buffers, cam, partial);
+                HelvarFx.light(pose, buffers, cam, at.add(0, 0.3, 0), 2.6F * shrink, HelvarFx.argbA(0x38E8FF, 0.5F * soul2), HelvarFx.GLOW, 0);
+                HelvarFx.light(pose, buffers, cam, at.add(0, 0.3, 0), 1.0F * shrink, HelvarFx.argbA(0xDFFFFF, 0.7F * soul2), HelvarFx.FLARE, time * 0.05F);
+                buffers.endBatch();
+            }
+            float hit = ramp(time, b.entered2 + 20, b.entered2 + 23) * (1 - ramp(time, b.entered2 + 23, b.entered2 + 34));
+            if (hit > 0) {
+                HelvarFx.light(pose, buffers, cam, book.add(0, -1.0, 0), 3.2F, HelvarFx.argbA(0x9FF4FF, 0.8F * hit), HelvarFx.GLOW, 0);
+                buffers.endBatch();
             }
         }
         // the ledger, before his throne

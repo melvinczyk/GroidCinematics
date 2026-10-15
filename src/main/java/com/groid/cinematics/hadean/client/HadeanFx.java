@@ -19,35 +19,35 @@ import net.minecraft.world.phys.Vec3;
  * The Enforcer's effects, drawn by hand in his two fires: his own (the red of the King's flame, the embers of a burned legion) and the
  * clerk's (the pale blue of Helvar's candles and the chains of blue fire he was kept with). Client side only.
  */
-final class HadeanFx {
+public final class HadeanFx {
     /** The King's fire (red), its hot core, gold; the clerk's blue and its pale heart. */
-    static final int RED = 0xE8321A, EMBER = 0xFF7424, GOLD = 0xFFC060, HOT = 0xFFEBC0, BLUE = 0x4FB4FF, PALE = 0xC4EBFF;
+    public static final int RED = 0xE8321A, EMBER = 0xFF7424, GOLD = 0xFFC060, HOT = 0xFFEBC0, BLUE = 0x4FB4FF, PALE = 0xC4EBFF;
     static final int NAME_COLOR = 0xE8541C;
     static final Component NAME = Component.translatable("cine.groidcinematics.hadean.name");
 
-    static final ResourceLocation FIRE = GroidCinematics.id("textures/fx/fire_column.png");
+    public static final ResourceLocation FIRE = GroidCinematics.id("textures/fx/fire_column.png");
     static final ResourceLocation FLAME_STRIKE = new ResourceLocation("cataclysm", "textures/entity/flame_strike_sigil.png");
     static final ResourceLocation SOUL_STRIKE = new ResourceLocation("cataclysm", "textures/entity/soul_flame_strike_sigil.png");
-    static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
-    static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
-    static final ResourceLocation WHITE = GroidCinematics.id("textures/fx/white.png");
+    public static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
+    public static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
+    public static final ResourceLocation WHITE = GroidCinematics.id("textures/fx/white.png");
 
     private HadeanFx() {}
 
-    static float smooth(double k) {
+    public static float smooth(double k) {
         k = Mth.clamp(k, 0, 1);
         return (float) (k * k * (3 - 2 * k));
     }
 
-    static float ramp(float t, float a, float z) {
+    public static float ramp(float t, float a, float z) {
         return smooth((t - a) / (z - a));
     }
 
-    static int col(int rgb, float a) {
+    public static int col(int rgb, float a) {
         return Draw.argb(a, (rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F);
     }
 
-    static int mix(int a, int b, float k) {
+    public static int mix(int a, int b, float k) {
         int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), bl = (int) Mth.lerp(k, a & 255, b & 255);
         return (r << 16) | (g << 8) | bl;
     }
@@ -81,7 +81,7 @@ final class HadeanFx {
     // ------------------------------------------------------------------ light
 
     /** A flame of light at {@code p}: a hot flare in a halo, flickering. */
-    static void flame(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 p, float size, int rgb, float a, float time, int seed) {
+    public static void flame(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 p, float size, int rgb, float a, float time, int seed) {
         if (a <= 0.01F) return;
         float f = 0.82F + 0.18F * Mth.sin(time * 0.9F + seed * 1.7F) * Mth.sin(time * 0.37F + seed);
         VertexConsumer glow = buffers.getBuffer(CineRenderTypes.additive(GLOW));
@@ -91,12 +91,12 @@ final class HadeanFx {
     }
 
     /** A chain (Minecraft's own links, as blue light) from {@code a} to {@code b}, sagging; {@code taut} 0..1 how straight it is pulled. */
-    static void chain(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, float taut, float alpha, int rgb, float time, int seed) {
+    public static void chain(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, float taut, float alpha, int rgb, float time, int seed) {
         HadeanChains.draw(ps, buffers, cam, HadeanChains.sag(a, b, taut), 0.5F, alpha, rgb, time, -1F, a);
     }
 
     /** A sigil on the floor: rings, spokes and a ring of marks, turning. {@code k} 0..1 draws it in. */
-    static void sigil(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double r, float k, float a, int rgb, float time) {
+    public static void sigil(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 at, double r, float k, float a, int rgb, float time) {
         if (k <= 0.01F || a <= 0.01F) return;
         if (net.minecraftforge.fml.ModList.get().isLoaded("cataclysm")) {
             // Ignis's own circle, the one under his flame strikes (the soul-fire one for the clerk's blue), turning slowly
@@ -132,7 +132,7 @@ final class HadeanFx {
     }
 
     /** A column of fire up from {@code base}. */
-    static void pillar(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, double height, double r, float a, int rgb, float time) {
+    public static void pillar(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 base, double height, double r, float a, int rgb, float time) {
         if (a <= 0.01F || height <= 0.05) return;
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(FIRE));
         int outer = col(rgb, a * 0.85F), outerTop = col(rgb, a * 0.12F), inner = col(mix(rgb, HOT, 0.7F), a), innerTop = col(mix(rgb, HOT, 0.5F), a * 0.25F);
@@ -145,7 +145,7 @@ final class HadeanFx {
     }
 
     /** A shockwave across the floor from {@code at}, {@code age} ticks old, out to {@code reach}. */
-    static void shockwave(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, float age, double reach, int life, int rgb) {
+    public static void shockwave(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 at, float age, double reach, int life, int rgb) {
         if (age < 0 || age > life) return;
         float k = age / life;
         double e = 1 - Math.pow(1 - k, 3);
@@ -160,7 +160,7 @@ final class HadeanFx {
     }
 
     /** A vertical shaft of light (a beam from the dark above), {@code a} 0..1. */
-    static void beam(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, double height, double r, float a, int rgb) {
+    public static void beam(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 base, double height, double r, float a, int rgb) {
         if (a <= 0.01F) return;
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.glow());
         int c0 = col(rgb, a * 0.55F), c1 = col(rgb, 0);
@@ -173,7 +173,7 @@ final class HadeanFx {
     }
 
     /** A soul: a glowing orb with a tail of light behind it ({@code from} is where it was a moment ago). */
-    static void orb(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 p, Vec3 from, float size, int rgb, float a, float time) {
+    public static void orb(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 p, Vec3 from, float size, int rgb, float a, float time) {
         if (a <= 0.01F) return;
         VertexConsumer glow = buffers.getBuffer(CineRenderTypes.additive(GLOW));
         VertexConsumer flare = buffers.getBuffer(CineRenderTypes.additive(FLARE));

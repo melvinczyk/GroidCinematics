@@ -67,6 +67,57 @@ and clipped).
 Without Nether Mansion (`netherman`) the face is skipped (`Ghost.actor` returns null). Without Legendary Monsters / GeckoLib the
 missing ghost actors are skipped.
 
+## Cutscene pass 2 (2026-10-15)
+- **Intro:** the thrown sword shows again (`sword2` is moved but never scaled by Block Factory's clip; the sampler now draws such props at
+  full size). The dead challenger's soul is torn up into a ledger opened over his body on "Entered." (`slain`, `slainEntries`).
+- **Not Yet:** impact ring as he hits the floor; near-black silence with heartbeats; close-up as his eyes relight; soul streams off the
+  candles into him; soul lightning; his seal; eight pillars and a shockwave on the rise.
+- **The Echo rises:** a full blackout before "Rise."; Azazel's red eyes over the place; eight soul geysers streaming into a ball
+  wreathed in lightning over his seal; a white burst (fire dome, rings, bolts), every candle relit; then a lurch into his face, eyes
+  burning white, for "Not even me."
+- **Entered:** the real Azazel (`AzazelActor`, the Chariot with his own clips; Nether Mansion only) unfurls out of a red pillar over the
+  place, and speaks: "What a fool." / "He held my gate... and called it his kingdom." / *"I gave him the craft to hold the Nether. He
+  thought it made him a king."* / then to you: *"And you... you opened my door."* / *"Come down to me. Kneel... or give it back."*
+  (new lines in italics, voiced 2026-10-15, wording for the user to approve), and goes in red fire.
+- **The Echo's body** is his soul: `geo/entity/helvar_echo.geo.json` + `textures/entity/helvar_echo(_emissive).png`, made by
+  `tools/gen_helvar_echo.py` from Block Factory's rig (same bones and pivots, so every animation drives it): armour off, bones under his
+  helmet, drawn see-through and blue. `/groidcine helvar fight echo` or `-Pautoshot=helvarecho` to look at it.
+- The fight's Soul Nova no longer says "Nothing that comes to me ever leaves" (his cutscene line).
+
+## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
+The user's direction (2026-10-14): too much at once and too much warning text. Now **one move of ours at a time** (a rest of 7 / 6 / 5 s
+after each where only Block Factory's own blows play), **no action-bar text** (the floor shows every attack before it lands; only his
+voiced/subtitled lines speak), and **each life has its own kit and its own ward**. Breaking the ward always ends the same way: Block
+Factory's own knockdown, and he is open (x1.3) for 8 s.
+
+| life | ward (damage taken) | his moves | his blow, followed through |
+|---|---|---|---|
+| **Lord of the Nether** (phase 0) | Treacherous Candles burning: x0.4 | **Treacherous Candles** (first, and 30 s after they all go out): 3-5 candles 9-13 blocks out, each player chained to one ("Stay where I put you."): slowed, dragged back past 6 blocks. Three blows or a hand on the wick puts one out; all out and he falls. **Candlefall**, **Soul Pillars** | heavy blow: **fissure** |
+| **Undead** (phase 2/3) | banner: x0.35; his dead standing: x0.7 | **War Banners** (whenever none stand; break the last and he falls), **Muster** (rings round him, "Rise."), **the Legion** (a rank of 5-9 rises across one player's path and charges), the **Soul Clerk** (now and then) | leap: **shockwave** |
+| **The Echo** | each stolen soul circling him: -12% (max 5) | **"Hold still."** (blows worth 4% of his health in the 2.5 s wind-up break it: he falls and his souls scatter; otherwise 18% of each seen player's life, a soul each), **Grasp of the Kept** (a soul each), **Sink** (stands up behind a player in a small shockwave); under half health **Soul Nova** every 40 s (spends every soul: +25% each) | combo: **soul blades**; thrust: **lance** |
+
+**FX** (2026-10-14, the user: "they look like normal particles"): no vanilla particles in his fight. Every effect is a `SoulFx` kind
+(`SEAL`..`RISE`) drawn by `client/HelvarFxDraw` from the cutscenes' tools (`HadeanFx` flame/chain/pillar/shockwave/orb), the Underworld
+Knight's own sprites in Block Factory (soul faces, swooping souls, his flame, impulse, rift, ring) and three textures of ours in
+`textures/fx/`: `helvar_seal.png` (his sigil, a closed eye over a key, in rings of tally marks: every telegraph and his ward),
+`crack.png` (the fissure), `soul_blade.png`. The **Treacherous Candles** are entities (`TreacherousCandle`), drawn with Jaden's Nether
+Expansion's own block model (`NetherExpCandle`, as in the Enforcer's scene; a blue candle without it): three blows or a hand on the wick
+put one out. Nothing in his hall is placed or broken.
+
+Any life: the Tithe (deaths in his hall heal him), and a player who falls there rises as their **Kept** (`SoulClone`, drops nothing).
+The 12 combat barks (`b_*`) are voiced.
+
+Dev: `/groidcine helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|nova|shockwave|fissure|blades|lance|status`.
+Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`; the fight's state and the test player's
+health in the log).
+
+**Lines waiting on the user's wording** (subtitled only, lang `cine.groidcinematics.helvar.f_*`; voice them with `gen_voice.py` once approved):
+| key | when | placeholder |
+|---|---|---|
+| `f_candles` | the candles bind | Stay where I put you. *(after his intro's "He will stay where I put him.")* |
+| `f_banner` | banners raised | Raise my standard. |
+| `f_kept` | a fallen player rises | Kept. *(the bible's own word, II.6.3)* |
+
 ## Voices (`tools/gen_voice.py`; cost first: one Modal container, L4, few takes)
 - Helvar (clone): `e_rise`, `d_kingdom`, `d_ledger` (moods in `MOOD['helvar']`).
 - Azazel (clone, spectral prefix `h_`): `h_fool`, `h_gate`. `h_rise` is re-treated, not re-taken.

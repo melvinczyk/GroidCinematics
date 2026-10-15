@@ -40,6 +40,13 @@ public final class HelvarStage {
         }
     }
 
+    /** Drawn in his soul form right now: a scene of his says so (the Echo's rise and his end), whatever his team. */
+    static boolean soulForm(UnderworldKnightEntity e) {
+        SceneCtx c = com.groid.cinematics.client.ClientScenes.ctx();
+        if (c == null || c.subject() != e || !(com.groid.cinematics.client.ClientScenes.script() instanceof Acting a)) return false;
+        return a.spirit(c, c.time(net.minecraft.client.Minecraft.getInstance().getFrameTime()));
+    }
+
     /** A client-only copy of him being drawn right now (another boss's memory of him): the body it is posed in. Set around the draw call. */
     @Nullable private static net.minecraft.world.entity.Entity echoActor;
     @Nullable private static HelvarAnims.Frame echoFrame;

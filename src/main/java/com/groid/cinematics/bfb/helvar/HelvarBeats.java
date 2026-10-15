@@ -169,7 +169,9 @@ public final class HelvarBeats {
      * <p><b>Entered</b> ({@code fin} true, {@link #FINAL}): the Echo on his knee. "No... This was supposed to be MY kingdom!" "I wrote
      * every name in that book... and not one of them was ever mine." Light cracks through him and he bursts into souls. A vision of the
      * Overworld at dawn: the kept go home (villagers walk back, the Charred and the Kept fall and their souls go up). Back in the dark
-     * hall, Azazel's face over the place he died: "What a fool." "He held my gate... and called it his kingdom." HELVAR, Entered;
+     * hall, Azazel himself (the Chariot, animated) unfurling over the place he died: "What a fool." "He held my gate... and called it his
+     * kingdom." "I gave him the craft to hold the Nether. He thought it made him a king." Then to you: "And you... you opened my door."
+     * "Come down to me. Kneel... or give it back." Gone in red fire. HELVAR, Entered;
      * Block Factory's death is let through on the release.
      */
     public static final class Death {
@@ -178,9 +180,9 @@ public final class HelvarBeats {
         public final boolean fin;
         public final int fall = 0;
         // the Echo rises
-        public final int felt, teacher, sink, dark, rise, shake, erupt, ball, burst, speak;
+        public final int felt, teacher, sink, dark, rise, shake, erupt, ball, burst, face, speak;
         // Entered
-        public final int rage, ledger, crack, vision, vision2, back, azazel, fool, gate, gone;
+        public final int rage, ledger, crack, vision, vision2, back, azazel, fool, gate, craft, you, come, gone;
         public final int title, release, end;
 
         public Death() {
@@ -194,16 +196,17 @@ public final class HelvarBeats {
                 teacher = felt + len("felt", 50) + 22;
                 sink = teacher + len("master", 66) + 12;
                 dark = sink + 50;
-                rise = dark + 16;
+                rise = dark + 44;                                   // a long black: nothing at all, then the voice
                 shake = rise + VoiceBank.ticks("azazel", "h_rise", 40) + 8;
                 erupt = shake + 50;
                 ball = erupt + 24;
                 burst = ball + 80;
-                speak = burst + 36;
-                title = speak + len("x_rise", 80) + 10;
+                face = burst + 54;                                  // the lurch into his face
+                speak = face + 18;
+                title = speak + len("x_rise", 80) + 14;
                 release = title + 50;
                 end = release + 20;
-                rage = ledger = crack = vision = vision2 = back = azazel = fool = gate = gone = end;
+                rage = ledger = crack = vision = vision2 = back = azazel = fool = gate = craft = you = come = gone = end;
             } else {
                 rage = 40;
                 ledger = rage + len("x_kingdom", 60) + 18;
@@ -212,14 +215,17 @@ public final class HelvarBeats {
                 vision = burst + 34;
                 vision2 = vision + 110;
                 back = vision2 + 120;
-                azazel = back + 40;
-                fool = azazel + 30;
+                azazel = back + 30;                                 // he comes: a cocoon of red light over the place, unfurling
+                fool = azazel + 60;
                 gate = fool + VoiceBank.ticks("azazel", "h_fool", 30) + 14;
-                gone = gate + VoiceBank.ticks("azazel", "h_gate", 70) + 20;
+                craft = gate + VoiceBank.ticks("azazel", "h_gate", 70) + 16;
+                you = craft + VoiceBank.ticks("azazel", "h_craft", 110) + 26;   // he turns to you
+                come = you + VoiceBank.ticks("azazel", "h_you", 60) + 14;
+                gone = come + VoiceBank.ticks("azazel", "h_come", 80) + 34;
                 title = gone + 10;
                 release = title + 40;
                 end = release + 30;
-                felt = teacher = sink = dark = rise = shake = erupt = ball = speak = 0;
+                felt = teacher = sink = dark = rise = shake = erupt = ball = face = speak = 0;
             }
         }
     }

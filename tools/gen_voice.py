@@ -248,6 +248,10 @@ LINES = {
         # over the place his student died for good: his face, high in the dark (docs/HELVAR_ENDGAME.md)
         'h_fool': 'What a fool.',
         'h_gate': 'He held my gate... and called it his kingdom.',
+        # then he turns from the dead to the one who killed him (Entered, 2026-10-15: the user asked him to talk to the player)
+        'h_craft': 'I gave him the craft to hold the Nether. He thought it made him a king.',
+        'h_you': 'And you... you opened my door.',
+        'h_come': 'Come down to me. Kneel... or give it back.',
         # the Mask Cracks / the Mask Falls
         'phase1_a': 'You strike at the mind that chained gods.',
         'phase1_b': 'Then learn what they learned.',
@@ -467,7 +471,7 @@ DIRECTION = {
 MOOD = {
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
-        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock',
+        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock', 'h_craft': 'az_mock', 'h_you': 'az_mock', 'h_come': 'az_menace',
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
@@ -650,7 +654,13 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('helvar', 'orion'): 11, ('helvar', 'hold'): 3, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_see'): 6, ('helvar', 'w_allow'): 8}          # 'Orion, the paladin, mine.' (the automatic pick dropped 'mine'); 'Hold still.': take 3 says 'still' as loud as 'hold' (the auto pick let it fade out under the soul's sounds)
+PICKED = {('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
+          # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
+          ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
+          ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
+          ('helvar', 'b_hurt1'): 6, ('helvar', 'b_hurt2'): 5, ('helvar', 'b_hurt3'): 3, ('helvar', 'b_idle1'): 2, ('helvar', 'b_idle2'): 4,
+          ('helvar', 'b_idle3'): 2, ('helvar', 'b_idle4'): 0, ('helvar', 'b_kill1'): 1, ('helvar', 'b_kill2'): 5, ('helvar', 'b_kill3'): 0,
+          ('helvar', 'b_low1'): 2, ('helvar', 'b_low2'): 0}
 
 
 def speakable(text):
@@ -1219,8 +1229,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
     import voice_clone
     meta_path = os.path.join(voice_clone.CACHE, boss, 'takes.json')
     meta = read_json(meta_path, {})
-    # a trailing * takes every line that starts so (azazel 't_*': only the True Azazel's, the Chariot's recordings left alone)
-    lines = [l for l in LINES[boss] if not only_line or l == only_line or (only_line.endswith('*') and l.startswith(only_line[:-1]))]
+    # a comma takes several lines (one Modal container for all); a trailing * takes every line that starts so (azazel 't_*': only the True Azazel's, the Chariot's recordings left alone)
+    lines = [l for l in LINES[boss] if not only_line or any(l == o or (o.endswith('*') and l.startswith(o[:-1])) for o in only_line.split(','))]
     todo, extra = [], []
     for line in lines:
         sig = signature(boss, line)

@@ -21,13 +21,13 @@ import org.jetbrains.annotations.Nullable;
  * The Treacherous Candle of Jaden's Nether Expansion (the Sanctum's seal on Ignis and on the Enforcer), drawn as the real block. Found by
  * registry name only, so the mod stays optional: without it {@link #state} is null and the scene draws its own candle.
  */
-final class NetherExpCandle {
+public final class NetherExpCandle {
     private static final ResourceLocation ID = new ResourceLocation("netherexp", "treacherous_candle");
 
     private NetherExpCandle() {}
 
     @Nullable
-    static BlockState state(boolean lit) {
+    public static BlockState state(boolean lit) {
         Block b = ForgeRegistries.BLOCKS.getValue(ID);
         if (b == null || b == Blocks.AIR) return null;
         BlockState s = b.defaultBlockState();
@@ -37,7 +37,7 @@ final class NetherExpCandle {
     }
 
     /** The candle standing on {@code base}, {@code scale} times a block, turned {@code yaw} degrees. False if the mod is not there. */
-    static boolean draw(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 base, float scale, float yaw, boolean lit) {
+    public static boolean draw(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 base, float scale, float yaw, boolean lit) {
         BlockState s = state(lit);
         if (s == null) return false;
         ps.pushPose();
