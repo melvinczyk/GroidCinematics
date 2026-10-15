@@ -153,7 +153,8 @@ public final class Whisper {
         Object p = paramsClass.getConstructor(s).newInstance(beam);
         boolean big = model.equals("medium") || model.equals("turbo");
         int cores = Runtime.getRuntime().availableProcessors();
-        set(p, "nThreads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(6, cores - 1)));
+        int threads = Integer.getInteger("groid.whisper.threads", big ? Math.max(1, Math.min(8, cores - 2)) : Math.max(1, Math.min(6, cores - 1)));   // the property: VoiceBench, as a weaker CPU
+        set(p, "nThreads", threads);
         set(p, "beamSearchBeamSize", model.equals("medium") ? 2 : 3);                             // medium's decoder is as deep as its encoder: fewer beams
         set(p, "beamSearchPatience", -1f);
         set(p, "language", "en");

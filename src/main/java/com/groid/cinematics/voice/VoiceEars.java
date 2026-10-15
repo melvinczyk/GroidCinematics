@@ -35,18 +35,12 @@ public class VoiceEars implements VoicechatPlugin {
 
     private static volatile VoicechatServerApi api;
     private static volatile boolean ready, tried, whisper;
-    private static final int MAX_SAMPLES = 16000 * 15, PAUSE_MS = 500;                // an utterance is cut at 15 s; a pause this long ends it (Whisper)
-    /**
-     * Whisper, after voice chat says they stopped (it does so whenever voice activation drops, half a second into any pause): how long to wait for more before it is done. A
-     * longer wait after only a word or two, since "wisp... bring me diamonds" is one thing to say, and "wisp" alone is too short for Whisper to hear at all.
-     */
-    private static final int STOP_GRACE_MS = 150, SHORT_GRACE_MS = 600, SHORT_SAMPLES = 16000 * 3 / 2;
-    /** Silence put back between two bursts of one utterance (at most), so the words either side do not run together. */
-    private static final int GAP_SAMPLES = 16000 / 4;
     /** What {@code /wisp voice status} reports: whether audio is reaching the server and what became of it. */
     private static final java.util.concurrent.atomic.AtomicInteger PACKETS = new java.util.concurrent.atomic.AtomicInteger(), HEARD = new java.util.concurrent.atomic.AtomicInteger(), BLANK = new java.util.concurrent.atomic.AtomicInteger();
     private static volatile long lastPacketAt, lastHeardAt;
     private static volatile String lastHeard = "", model = "none", whyNot = "", whisperWhy = "";
+    /** Whisper: how long the last utterances took (see {@link Listener.Timing}), newest last. */
+    private static final java.util.ArrayDeque<Listener.Timing> TIMES = new java.util.ArrayDeque<>();
 
     /** One line for an operator: the model in use, packets received, utterances read, and the last thing heard. */
     public static String status() {
@@ -54,7 +48,21 @@ public class VoiceEars implements VoicechatPlugin {
         return "Voice hearing: " + (ready ? model : "OFF (" + (whyNot.isEmpty() ? "no model set up" : whyNot) + ")") + ". Mic packets received: " + PACKETS.get()
                 + (lastPacketAt > 0 ? " (last " + (now - lastPacketAt) / 1000 + " s ago)" : " (none yet: voice chat is not sending the server anything)")
                 + ". Read as words: " + HEARD.get() + ", heard only silence or noise: " + BLANK.get()
-                + (lastHeard.isEmpty() ? "." : ". Last: \"" + lastHeard + "\" " + (now - lastHeardAt) / 1000 + " s ago.");
+                + (lastHeard.isEmpty() ? "." : ". Last: \"" + lastHeard + "\" " + (now - lastHeardAt) / 1000 + " s ago.") + times();
+    }
+
+    /** Whisper: where the time goes between the end of what was said and the words, over the last utterances. */
+    private static String times() {
+        java.util.List<Listener.Timing> t;
+        synchronized (TIMES) {
+            t = java.util.List.copyOf(TIMES);
+        }
+        if (t.isEmpty()) return "";
+        Listener.Timing l = t.get(t.size() - 1);
+        return String.format(java.util.Locale.ROOT, " Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio); over the last %d: %.0f ms (%.0f / %.0f / %.0f).",
+                l.total(), l.waited(), l.queued(), l.ran(), l.seconds(), t.size(),
+                t.stream().mapToLong(Listener.Timing::total).average().orElse(0), t.stream().mapToLong(Listener.Timing::waited).average().orElse(0),
+                t.stream().mapToLong(Listener.Timing::queued).average().orElse(0), t.stream().mapToLong(Listener.Timing::ran).average().orElse(0));
     }
 
     private static volatile java.util.List<String> names = java.util.List.of();
@@ -64,12 +72,10 @@ public class VoiceEars implements VoicechatPlugin {
     private static final class Ear {
         OpusDecoder dec;
         Vosk.Rec rec;
+        Listener hear;                                                            // Whisper
         ServerPlayer player;
-        float[] buf = new float[16000 * 4];                                       // Whisper: the utterance so far
-        int n;
         final Audio audio = new Audio(!whisper);
         long lastPacket;
-        boolean stopped;                                                          // Whisper: voice chat said they stopped, waiting a moment for more
     }
 
     private static final java.util.concurrent.ScheduledExecutorService SWEEP = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
@@ -80,12 +86,6 @@ public class VoiceEars implements VoicechatPlugin {
     private static final Map<UUID, Ear> EARS = new ConcurrentHashMap<>();
     private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(MAX_QUEUE), r -> {
         Thread t = new Thread(r, "groid-wisp-ears");
-        t.setDaemon(true);
-        return t;
-    }, new ThreadPoolExecutor.DiscardPolicy());
-    /** Whisper's own thread: utterances wait here (a few at most) while the one before is turned into words. */
-    private static final ThreadPoolExecutor HEAR = new ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(6), r -> {
-        Thread t = new Thread(r, "groid-wisp-whisper");
         t.setDaemon(true);
         return t;
     }, new ThreadPoolExecutor.DiscardPolicy());
@@ -181,24 +181,20 @@ public class VoiceEars implements VoicechatPlugin {
                 Ear n = new Ear();
                 n.dec = a.createDecoder();
                 n.player = p;
-                if (!whisper) n.rec = new Vosk.Rec();
+                if (whisper) n.hear = listener(p);
+                else n.rec = new Vosk.Rec();
                 return n;
             });
             if (whisper) {
                 if (opus == null || opus.length == 0) {                            // they let go of the key, or stopped talking: wait a moment for more (see sweep)
-                    ear.stopped = true;
+                    ear.hear.stop(now);
                     ear.dec.resetState();
                     return;
                 }
-                if (ear.n > 0 && now - ear.lastPacket > grace(ear)) flush(ear);     // a fresh burst after a pause the sweep has not caught yet
-                if (ear.n > 0 && ear.stopped)                                       // more of the same utterance after they had stopped: some silence between, as it was said
-                    for (int i = Math.min(GAP_SAMPLES, (int) ((now - ear.lastPacket - 20) * 16)); i > 0 && ear.n < ear.buf.length; i--) ear.buf[ear.n++] = 0f;
-                ear.lastPacket = now;
-                ear.stopped = false;
                 short[] low = ear.audio.to16k(ear.dec.decode(opus));
-                if (ear.n + low.length > ear.buf.length) ear.buf = java.util.Arrays.copyOf(ear.buf, Math.min(MAX_SAMPLES, Math.max(ear.buf.length * 2, ear.n + low.length)));
-                for (short x : low) if (ear.n < ear.buf.length) ear.buf[ear.n++] = x / 32768f;
-                if (ear.n >= MAX_SAMPLES) flush(ear);
+                float[] f = new float[low.length];
+                for (int i = 0; i < low.length; i++) f[i] = low[i] / 32768f;
+                ear.hear.packet(f, now);
                 return;
             }
             if (opus == null || opus.length == 0) {                                // they let go of the key: whatever is half-said is done
@@ -215,33 +211,27 @@ public class VoiceEars implements VoicechatPlugin {
         }
     }
 
-    /** Worker thread, every 200 ms (Whisper): an utterance is over once the speaker has been quiet for a moment. */
+    /** Worker thread, every 50 ms (Whisper): an utterance is over once the speaker has been quiet for a moment. */
     private static void sweep() {
         long now = System.currentTimeMillis();
-        for (Ear ear : EARS.values()) if (ear.n > 0 && now - ear.lastPacket > grace(ear)) flush(ear);
+        for (Ear ear : EARS.values()) if (ear.hear != null) ear.hear.sweep(now);
     }
 
-    /** How long a quiet spell ends what they are saying (Whisper): short once voice chat says they stopped, longer if they have only said a word or two. */
-    private static long grace(Ear ear) {
-        return !ear.stopped ? PAUSE_MS : ear.n < SHORT_SAMPLES ? SHORT_GRACE_MS : STOP_GRACE_MS;
-    }
-
-    /** Worker thread (Whisper): what they have said so far is handed to Whisper's thread to be turned into words. */
-    private static void flush(Ear ear) {
-        if (ear.n == 0) return;
-        float[] pcm = java.util.Arrays.copyOf(ear.buf, ear.n);
-        ear.n = 0;
-        ear.stopped = false;
-        ServerPlayer p = ear.player;
-        java.util.List<String> who = names;
-        HEAR.execute(() -> {
-            String text = Whisper.transcribe(pcm, pcm.length, who);
-            if (text.isBlank() && p != null) {
-                BLANK.incrementAndGet();
-                if (p.getServer() != null) p.getServer().execute(() -> Wisps.voiceNote(p, "heard nothing it could read (" + String.format(java.util.Locale.ROOT, "%.1f", pcm.length / 16000.0) + " s of audio: too quiet, too short or only noise)"));
+    /** A player's Whisper ears: their words go where chat goes, on the server thread. */
+    private static Listener listener(ServerPlayer p) {
+        Listener l = new Listener();
+        l.names = () -> names;
+        l.out = (text, t) -> {
+            synchronized (TIMES) {
+                TIMES.addLast(t);
+                while (TIMES.size() > 20) TIMES.removeFirst();
             }
-            if (!text.isBlank() && p != null) say(p, java.util.List.of(new Vosk.Alt(text, 1)));
-        });
+            if (text.isBlank()) {
+                BLANK.incrementAndGet();
+                if (p.getServer() != null) p.getServer().execute(() -> Wisps.voiceNote(p, "heard nothing it could read (" + String.format(java.util.Locale.ROOT, "%.1f", t.seconds()) + " s of audio: too quiet, too short or only noise)"));
+            } else say(p, java.util.List.of(new Vosk.Alt(text, 1)));
+        };
+        return l;
     }
 
     private static void say(ServerPlayer p, java.util.List<Vosk.Alt> readings) {
