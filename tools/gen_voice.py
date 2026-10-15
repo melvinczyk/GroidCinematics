@@ -248,6 +248,10 @@ LINES = {
         # over the place his student died for good: his face, high in the dark (docs/HELVAR_ENDGAME.md)
         'h_fool': 'What a fool.',
         'h_gate': 'He held my gate... and called it his kingdom.',
+        # then he turns from the dead to the one who killed him (Entered, 2026-10-15: the user asked him to talk to the player)
+        'h_craft': 'I gave him the craft to hold the Nether. He thought it made him a king.',
+        'h_you': 'And you... you opened my door.',
+        'h_come': 'Come down to me. Kneel... or give it back.',
         # the Mask Cracks / the Mask Falls
         'phase1_a': 'You strike at the mind that chained gods.',
         'phase1_b': 'Then learn what they learned.',
@@ -467,7 +471,7 @@ DIRECTION = {
 MOOD = {
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
-        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock',
+        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock', 'h_craft': 'az_mock', 'h_you': 'az_mock', 'h_come': 'az_menace',
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',

@@ -136,11 +136,15 @@ public final class HelvarShots {
             fight();
             return;
         }
+        if (mode.equals("helvarecho")) {
+            echoLook();
+            return;
+        }
         if (all || mode.equals("helvarintro")) {
             HelvarBeats.Intro b = new HelvarBeats.Intro();
             AutoShot.shots(HelvarBeats.INTRO, video ? every(b.end) : new int[]{6, 40, b.hold + 10, b.farmer + 40, b.pull + 20, b.entered + 10,
                     b.orion + 20, b.scylla + 40, b.you + 20, b.iam + 40, b.azazel + 60, b.gift + 40, b.ignis + 60, b.warden + 50, b.kingdom + 30,
-                    b.walkin + 60, b.walkin + 150, b.throwT - 4, b.throwT + 4, b.land - 6, b.land + 20, b.walkin + 260, b.walkin + 300,
+                    b.walkin + 60, b.walkin + 150, b.throwT - 4, b.throwT + 4, b.entered2 + 4, b.entered2 + 14, b.entered2 + 24, b.entered2 + 36, b.land - 6, b.land + 20, b.walkin + 260, b.walkin + 300,
                     b.throne + 10, b.levelled - 2, b.levelled + 6, b.title + 30, b.title + 80});
             // walk in: he wakes at 24 blocks
             AutoShot.step((mc, p) -> {
@@ -162,8 +166,8 @@ public final class HelvarShots {
         }
         if (all || mode.equals("helvarfall")) {
             HelvarBeats.Fall b = new HelvarBeats.Fall();
-            AutoShot.shots(HelvarBeats.FALL, video ? every(b.end) : new int[]{10, b.silence + 20, b.notyet + 10, b.pull + 20, b.souls + 10,
-                    b.souls + 50, b.rise + 2, b.rise + 20, b.stand + 20, b.title + 20, b.end - 6, b.end + 14});
+            AutoShot.shots(HelvarBeats.FALL, video ? every(b.end) : new int[]{10, 28, b.silence + 20, b.silence + 70, b.notyet + 2, b.notyet + 16, b.pull + 20, b.pull + 45, b.souls + 10,
+                    b.souls + 50, b.rise + 2, b.rise + 8, b.rise + 20, b.stand + 20, b.title + 20, b.end - 6, b.end + 14});
             AutoShot.step((mc, p) -> {
                 if (at == null) return true;
                 Vec3 stand = at.add(front().scale(12));
@@ -176,8 +180,8 @@ public final class HelvarShots {
         }
         if (all || mode.equals("helvardeath")) {
             HelvarBeats.Death b = new HelvarBeats.Death();
-            AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, b.felt + 10, b.teacher + 20, b.sink + 20, b.sink + 45, b.rise + 6,
-                    b.shake + 25, b.erupt + 12, b.ball + 30, b.ball + 70, b.burst + 2, b.burst + 16, b.speak + 20, b.title + 10, b.title + 40});
+            AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, b.felt + 10, b.teacher + 20, b.sink + 20, b.sink + 45, b.dark + 20, b.rise + 6, b.rise + 20,
+                    b.shake + 25, b.erupt + 12, b.ball + 30, b.ball + 70, b.burst + 2, b.burst + 16, b.burst + 34, b.face + 2, b.face + 8, b.speak + 30, b.title + 10, b.title + 40});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groidcine helvar death");
                 return true;
@@ -188,7 +192,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvarfinal")) {
             HelvarBeats.Death b = new HelvarBeats.Death(true);
             AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision + 30, b.vision + 90,
-                    b.vision2 + 30, b.vision2 + 90, b.back + 20, b.fool + 10, b.gate + 30, b.title + 10});
+                    b.vision2 + 30, b.vision2 + 90, b.back + 20, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groidcine helvar final");
                 return true;
@@ -376,6 +380,33 @@ public final class HelvarShots {
         move("blades", 6, 14);
         move("lance", 4, 10);
         move("status", 20);
+    }
+
+    /** {@code helvarecho}: the Echo's body (his soul: bones under his helmet) from four sides, still, and then in his own blows. */
+    private static void echoLook() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "groidcine helvar fight echo");
+            return true;
+        });
+        AutoShot.wait(40);
+        String[] side = {"front", "left", "back", "right", "high"};
+        double[][] at = {{0, 2.5, 8}, {8, 2.5, 0}, {0, 2.5, -8}, {-8, 2.5, 0}, {3, 7, 6}};
+        for (int i = 0; i < side.length; i++) {
+            int k = i;
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, String.format("execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes",
+                        at[k][0], at[k][1], at[k][2]));
+                return true;
+            });
+            AutoShot.wait(8);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "cine_helvarecho_" + side[k] + ".png");
+                return true;
+            });
+            AutoShot.wait(4);
+        }
     }
 
     private static int moves;

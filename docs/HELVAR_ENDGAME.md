@@ -67,6 +67,23 @@ and clipped).
 Without Nether Mansion (`netherman`) the face is skipped (`Ghost.actor` returns null). Without Legendary Monsters / GeckoLib the
 missing ghost actors are skipped.
 
+## Cutscene pass 2 (2026-10-15)
+- **Intro:** the thrown sword shows again (`sword2` is moved but never scaled by Block Factory's clip; the sampler now draws such props at
+  full size). The dead challenger's soul is torn up into a ledger opened over his body on "Entered." (`slain`, `slainEntries`).
+- **Not Yet:** impact ring as he hits the floor; near-black silence with heartbeats; close-up as his eyes relight; soul streams off the
+  candles into him; soul lightning; his seal; eight pillars and a shockwave on the rise.
+- **The Echo rises:** a full blackout before "Rise."; Azazel's red eyes over the place; eight soul geysers streaming into a ball
+  wreathed in lightning over his seal; a white burst (fire dome, rings, bolts), every candle relit; then a lurch into his face, eyes
+  burning white, for "Not even me."
+- **Entered:** the real Azazel (`AzazelActor`, the Chariot with his own clips; Nether Mansion only) unfurls out of a red pillar over the
+  place, and speaks: "What a fool." / "He held my gate... and called it his kingdom." / *"I gave him the craft to hold the Nether. He
+  thought it made him a king."* / then to you: *"And you... you opened my door."* / *"Come down to me. Kneel... or give it back."*
+  (new lines in italics, voiced 2026-10-15, wording for the user to approve), and goes in red fire.
+- **The Echo's body** is his soul: `geo/entity/helvar_echo.geo.json` + `textures/entity/helvar_echo(_emissive).png`, made by
+  `tools/gen_helvar_echo.py` from Block Factory's rig (same bones and pivots, so every animation drives it): armour off, bones under his
+  helmet, drawn see-through and blue. `/groidcine helvar fight echo` or `-Pautoshot=helvarecho` to look at it.
+- The fight's Soul Nova no longer says "Nothing that comes to me ever leaves" (his cutscene line).
+
 ## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
 The user's direction (2026-10-14): too much at once and too much warning text. Now **one move of ours at a time** (a rest of 7 / 6 / 5 s
 after each where only Block Factory's own blows play), **no action-bar text** (the floor shows every attack before it lands; only his

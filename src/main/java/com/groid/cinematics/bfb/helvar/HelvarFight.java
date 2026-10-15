@@ -169,7 +169,6 @@ public final class HelvarFight {
             case "grasp" -> HelvarAttacks.grasp(level, h, ps);
             case "sink" -> startSink(level, h, f, ps, now);
             case "nova" -> {
-                BarkDirector.cue(h, "nothing");               // "I told you. Nothing that comes to me ever leaves."
                 int t = HelvarAttacks.nova(level, h, dmg, f.souls);
                 releaseSouls(level, h, f, false);
                 f.nextNova = now + 20 * 40;

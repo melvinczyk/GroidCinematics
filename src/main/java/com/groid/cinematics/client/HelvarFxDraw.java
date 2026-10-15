@@ -24,12 +24,12 @@ import net.minecraftforge.fml.ModList;
  */
 public final class HelvarFxDraw {
     private static final boolean BFB = ModList.get().isLoaded("block_factorys_bosses");
-    static final int BLUE = HadeanFx.BLUE, PALE = HadeanFx.PALE, HOT = 0xE8F8FF, DEEP = 0x1E46B4, VOID = 0x05081A;
-    private static final ResourceLocation SEAL = GroidCinematics.id("textures/fx/helvar_seal.png"), CRACK = GroidCinematics.id("textures/fx/crack.png"),
+    public static final int BLUE = HadeanFx.BLUE, PALE = HadeanFx.PALE, HOT = 0xE8F8FF, DEEP = 0x1E46B4, VOID = 0x05081A;
+    public static final ResourceLocation SEAL = GroidCinematics.id("textures/fx/helvar_seal.png"), CRACK = GroidCinematics.id("textures/fx/crack.png"),
             BLADE = GroidCinematics.id("textures/fx/soul_blade.png"), FIRE = HadeanFx.FIRE, GLOW = HadeanFx.GLOW, FLARE = HadeanFx.FLARE,
             WHITE = HadeanFx.WHITE;
-    private static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact");
-    private static final ResourceLocation[] FACES = seq("knight/souls_%d", 1, 9), SWOOP = seq("knight/spin_soul_%02d", 1, 32), FLAMES = seq("knight/flame_%02d", 0, 29),
+    public static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact");
+    public static final ResourceLocation[] FACES = seq("knight/souls_%d", 1, 9), SWOOP = seq("knight/spin_soul_%02d", 1, 32), FLAMES = seq("knight/flame_%02d", 0, 29),
             RINGS = seq("ring_%d", 1, 8), RIFTS = seq("rift_%d", 1, 20), IMPULSE = seq("knight/impulse_%d", 0, 9), SMOKE = seq("fancy_smoke_%d", 1, 16),
             GUST = seq("knight/gust_%02d", 1, 12);
 
@@ -46,20 +46,20 @@ public final class HelvarFxDraw {
     }
 
     /** A one-shot sequence at {@code k} 0..1. */
-    private static ResourceLocation at(ResourceLocation[] s, float k) {
+    public static ResourceLocation at(ResourceLocation[] s, float k) {
         return s[Mth.clamp((int) (k * s.length), 0, s.length - 1)];
     }
 
     /** A looping sequence. */
-    private static ResourceLocation loop(ResourceLocation[] s, float t, float speed, int seed) {
+    public static ResourceLocation loop(ResourceLocation[] s, float t, float speed, int seed) {
         return s[Math.floorMod((int) (t * speed) + seed * 7, s.length)];
     }
 
-    static int col(int rgb, float a) {
+    public static int col(int rgb, float a) {
         return HadeanFx.col(rgb, Mth.clamp(a, 0, 1));
     }
 
-    private static float ease(float k) {
+    public static float ease(float k) {
         k = Mth.clamp(k, 0, 1);
         return 1 - (1 - k) * (1 - k) * (1 - k);
     }
@@ -77,18 +77,18 @@ public final class HelvarFxDraw {
     }
 
     /** A texture laid flat on the floor, {@code r} its half-size, turned {@code rot}. */
-    private static void flat(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 c, double r, double rot, int col) {
+    public static void flat(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 c, double r, double rot, int col) {
         Vec3 ex = new Vec3(Math.cos(rot) * r, 0, Math.sin(rot) * r), ez = new Vec3(-Math.sin(rot) * r, 0, Math.cos(rot) * r);
         Draw.quadUv(add(b, tex), ps, o, c.subtract(ex).subtract(ez), c.add(ex).subtract(ez), c.add(ex).add(ez), c.subtract(ex).add(ez), col, 0, 0, 1, 1);
     }
 
-    private static void sprite(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 p, float size, float spin, int col) {
+    public static void sprite(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 p, float size, float spin, int col) {
         if (((col >>> 24) & 255) < 3) return;
         Draw.billboard(add(b, tex), ps, o, p, size, spin, col);
     }
 
     /** Standing up from {@code base}, turned to face the camera round the vertical only: a rift, a flame, a soul climbing. */
-    private static void upright(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 base, double w, double h, int col) {
+    public static void upright(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 base, double w, double h, int col) {
         if (((col >>> 24) & 255) < 3) return;
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         Vec3 to = cam.subtract(base).multiply(1, 0, 1);
@@ -97,7 +97,94 @@ public final class HelvarFxDraw {
         Draw.quadUv(add(b, tex), ps, o, base.subtract(side).add(up), base.add(side).add(up), base.add(side), base.subtract(side), col, 0, 0, 1, 1);
     }
 
-    private static Vec3 chest(Entity e, float partial) {
+    // ------------------------------------------------------------------ for his scenes (world coordinates; {@code cam} the camera)
+
+    /** Souls running from {@code from} to {@code to} along a bowed, swaying path: faces and swooping souls, {@code n} of them, a trail of light under them. */
+    public static void soulStream(MultiBufferSource b, PoseStack ps, Vec3 cam, Vec3 from, Vec3 to, float t, int n, float a, int seed) {
+        if (a <= 0.01F) return;
+        Vec3 span = to.subtract(from), side = span.cross(new Vec3(0, 1, 0));
+        side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
+        double bow = 0.6 + span.length() * 0.12;
+        Vec3 prev = null;
+        for (int i = 0; i < n; i++) {
+            float k = (t * 0.035F + i / (float) n + seed * 0.137F) % 1F;
+            double sway = Math.sin(t * 0.17 + k * 7 + seed) * 0.35 * Math.sin(k * Math.PI);
+            Vec3 p = from.lerp(to, k).add(0, Math.sin(k * Math.PI) * bow, 0).add(side.scale(sway));
+            float fa = a * Mth.sin(k * Mth.PI);
+            sprite(b, i % 3 == 0 ? FACES[(seed + i) % FACES.length] : loop(SWOOP, t, 0.9F, i + seed), ps, cam, p, i % 3 == 0 ? 0.42F : 0.55F, k * 5, col(PALE, fa));
+            sprite(b, GLOW, ps, cam, p, 0.6F, 0, col(BLUE, 0.4F * fa));
+        }
+    }
+
+    /** A jagged bolt of light from {@code a} to {@code z}, re-struck every couple of ticks. */
+    public static void lightning(MultiBufferSource b, PoseStack ps, Vec3 cam, Vec3 a, Vec3 z, float t, int seed, float width, int rgb, float alpha) {
+        if (alpha <= 0.01F) return;
+        java.util.Random r = new java.util.Random(seed * 7919L + (long) (t / 2));
+        VertexConsumer g = glow(b);
+        Vec3 d = z.subtract(a);
+        double len = d.length();
+        int segs = Math.max(4, (int) (len * 1.5));
+        Vec3 prev = a;
+        for (int i = 1; i <= segs; i++) {
+            Vec3 p = a.add(d.scale(i / (double) segs));
+            if (i < segs) p = p.add((r.nextDouble() - 0.5) * len * 0.12, (r.nextDouble() - 0.5) * len * 0.12, (r.nextDouble() - 0.5) * len * 0.12);
+            Vec3 view = cam.subtract(prev);
+            Vec3 sd = p.subtract(prev).cross(view);
+            if (sd.lengthSqr() > 1e-8) {
+                sd = sd.normalize().scale(width);
+                Draw.quad(g, ps, cam, prev.add(sd), p.add(sd), p.subtract(sd), prev.subtract(sd), col(HOT, alpha), col(HOT, alpha), col(HOT, alpha), col(HOT, alpha));
+                Vec3 sd2 = sd.scale(3);
+                Draw.quad(g, ps, cam, prev.add(sd2), p.add(sd2), p, prev, col(rgb, 0), col(rgb, 0), col(rgb, alpha * 0.6F), col(rgb, alpha * 0.6F));
+                Draw.quad(g, ps, cam, prev, p, p.subtract(sd2), prev.subtract(sd2), col(rgb, alpha * 0.6F), col(rgb, alpha * 0.6F), col(rgb, 0), col(rgb, 0));
+            }
+            prev = p;
+        }
+    }
+
+    /** Soul faces turning round {@code c} in a ring of radius {@code r}, tilted {@code tilt} radians. */
+    public static void orbitFaces(MultiBufferSource b, PoseStack ps, Vec3 cam, Vec3 c, double r, float t, int n, double tilt, double speed, float a, int seed) {
+        if (a <= 0.01F) return;
+        for (int i = 0; i < n; i++) {
+            double an = t * speed + i * Math.PI * 2 / n;
+            Vec3 p = c.add(Math.cos(an) * r, Math.sin(an) * Math.sin(tilt) * r, Math.sin(an) * Math.cos(tilt) * r);
+            sprite(b, i % 2 == 0 ? FACES[(i + seed) % FACES.length] : loop(SWOOP, t, 1F, i + seed), ps, cam, p, 0.5F, (float) an, col(PALE, a));
+        }
+    }
+
+    /** His seal on the floor at {@code c}. */
+    public static void seal(MultiBufferSource b, PoseStack ps, Vec3 cam, Vec3 c, double r, double rot, int rgb, float a) {
+        if (a <= 0.01F) return;
+        flat(b, GLOW, ps, cam, c, r * 1.4, 0, col(DEEP, 0.45F * a));
+        flat(b, SEAL, ps, cam, c.add(0, 0.01, 0), r, rot, col(rgb, a));
+    }
+
+    /** A sprite sequence played once over {@code life} ticks, camera-facing. */
+    public static void burstSprite(MultiBufferSource b, PoseStack ps, Vec3 cam, ResourceLocation[] seq, Vec3 p, float size, float age, float life, int rgb) {
+        if (age < 0 || age > life) return;
+        sprite(b, at(seq, age / life), ps, cam, p, size, 0, col(rgb, 1F - age / life));
+    }
+
+    public static ResourceLocation[] rings() {
+        return RINGS;
+    }
+
+    public static ResourceLocation[] impulse() {
+        return IMPULSE;
+    }
+
+    public static ResourceLocation[] rifts() {
+        return RIFTS;
+    }
+
+    public static ResourceLocation[] flames() {
+        return FLAMES;
+    }
+
+    public static ResourceLocation[] gusts() {
+        return GUST;
+    }
+
+        private static Vec3 chest(Entity e, float partial) {
         return e.getPosition(partial).add(0, e.getBbHeight() * 0.62, 0);
     }
 
@@ -160,7 +247,7 @@ public final class HelvarFxDraw {
         // the blast at its foot: a flash, the ring
         sprite(b, LIGHT, ps, o, o.add(0, 0.4, 0), (float) (r * 1.5 * (1 - k)), 0, col(BLUE, 0.6F * a));    // not white: stood on, it would blind
         flat(b, at(RINGS, k * 1.4F), ps, o, o.add(0, 0.08, 0), r * (1.2 + 2.2 * ease(k * 1.5F)), 0, col(BLUE, a));
-        flat(b, at(IMPULSE, k * 1.2F), ps, o, o.add(0, 0.1, 0), r * (0.8 + 1.4 * k), t * 0.1, col(PALE, 0.8F * a));
+        
         // the souls it carries up, swooping round it
         for (int i = 0; i < 5; i++) {
             float y = (float) ((t * 0.32 + i * 0.9) % Math.max(1, h));
@@ -441,7 +528,7 @@ public final class HelvarFxDraw {
     private static void burst(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float life = e.life(), k = t / life, a = 1F - k, r = e.radius();
         sprite(b, LIGHT, ps, o, o, r * 2F * (1 - 0.5F * k), 0, col(HOT, a));
-        sprite(b, at(IMPULSE, k), ps, o, o, r * (0.6F + 1.4F * ease(k)), 0, col(BLUE, a));
+        sprite(b, at(RINGS, k), ps, o, o, r * (0.6F + 1.4F * ease(k)), 0, col(BLUE, a));
         for (int i = 0; i < 8; i++) {
             double ang = i * Math.PI / 4 + e.getId();
             Vec3 p = o.add(Math.cos(ang) * r * 1.6 * ease(k), Math.sin(i * 1.3) * 0.6 * k + 0.4 * k, Math.sin(ang) * r * 1.6 * ease(k));

@@ -6,6 +6,8 @@ import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
 import com.groid.cinematics.client.CineSound;
+import com.groid.cinematics.client.HelvarFxDraw;
+import com.groid.cinematics.hadean.client.HadeanFx;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.CineRenderTypes;
@@ -42,11 +44,18 @@ import static com.groid.cinematics.bfb.helvar.client.HelvarFx.smooth;
 public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
     private static final ResourceLocation COLUMN = GroidCinematics.id("textures/fx/fire_column.png");
     private final HelvarBeats.Fall b = new HelvarBeats.Fall();
+    /** When his collapse hits the floor; how many pillars go up round him when he rises. */
+    private static final int IMPACT = 26, PILLARS = 8;
     private final HelvarFx.Candles candles = new HelvarFx.Candles();
     private boolean started;
 
     private Vec3 eyes(SceneCtx c) {
         return c.subject() instanceof UnderworldKnightEntity h ? HelvarStage.eyes(h) : c.anchor.add(0, 3.5, 0);
+    }
+
+    private Vec3 pillar(SceneCtx c, int i) {
+        double an = i * Math.PI * 2 / PILLARS + 0.4;
+        return c.anchor.add(Math.cos(an) * 8, 0, Math.sin(an) * 8);
     }
 
     private Vec3 chest(SceneCtx c) {
@@ -61,14 +70,15 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             float k = smooth(t / (float) b.silence);
             return new Shot(c.at(11 - 2 * k, 4 + 2 * k, 2.2 + 1.5 * k), a.add(0, 2.5, 0), 60, 0, t == 0);
         }
-        if (t < b.notyet) {
-            float k = smooth((t - b.silence) / (float) (b.notyet - b.silence));
+        if (t < b.notyet - 6) {
+            float k = smooth((t - b.silence) / (float) (b.notyet - 6 - b.silence));
             return new Shot(c.at(10 + 2 * k, -2, 4 + 1.5 * k), a.add(0, 1.5, 0), 56, 0, t == b.silence);
         }
         if (t < b.pull) {
-            // him on the floor, low and close: the voice out of the wreck of him
-            float k = (t - b.notyet) / (float) (b.pull - b.notyet);
-            return new Shot(c.at(5.5 - k, 2.2, 1.6), chest(c).lerp(c.anchor, 0.3), 46, 0, t == b.notyet);
+            // his visor, as close as it goes: the light in it coming back
+            Vec3 e = eyes(c);
+            float k = smooth((t - b.notyet + 6) / (float) (b.pull - b.notyet + 6));
+            return new Shot(e.add(c.front.scale(4.2 - 0.8 * k)).add(c.right.scale(0.6)).add(0, 0.9 - 0.3 * k, 0), e, 34 - 4 * k, 0, t == b.notyet - 6);
         }
         if (t < b.rise) {
             // circling him low as the souls come in, rising with him
@@ -132,7 +142,21 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
                 Ember.drift(Vec3.atCenterOf(f.pos()), new Vec3(0, 0.05, 0), "minecraft:big_smoke_" + rnd.nextInt(12), 30, 0.3F, 0x8090A0, 0.6F);
             }
         }
-        if (t >= b.silence && t < b.notyet && (t - b.silence) % 22 == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 1.0F, 0.5F);
+        // he hits the floor
+        if (t == IMPACT) {
+            CineSound.flat("minecraft:entity.generic.big_fall", 1.4F, 0.5F);
+            CineSound.flat("minecraft:block.anvil.land", 0.7F, 0.4F);
+            CineFx.shake(a, 30, 0.9F, 16);
+        }
+        // the silence: the hall all but black, his heart the only thing in it
+        if (t >= b.silence && t < b.notyet) {
+            CineFx.fade(0.7F, 0.04F);
+            if ((t - b.silence) % 22 == 0) {
+                CineSound.flat("minecraft:entity.warden.heartbeat", 1.2F, 0.45F);
+                CineFx.vignette(1F);
+            }
+        }
+        if (t == b.notyet - 2) CineFx.fade(0F, 0.25F);
         if (t == b.notyet) CineSound.line(HelvarBeats.BANK, "notyet", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
         // every soul in the hall to him
         if (t == b.pull) {
@@ -146,16 +170,7 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             int beat = Math.max(6, 22 - (int) (16 * k));
             if ((t - b.pull) % beat == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.9F + 0.3F * k, 0.5F + 0.2F * k);
             if (t % 30 == 0) CineFx.shake(a, 18, 0.15F + 0.35F * k, 30);
-            for (int i = 0; i < count; i++) {
-                Vec3 from;
-                if (n > 0 && rnd.nextFloat() < 0.6F) from = Vec3.atCenterOf(candles.flames.get(rnd.nextInt(n)).pos());
-                else {
-                    double ang = rnd.nextDouble() * Math.PI * 2, r = 8 + rnd.nextDouble() * 22;
-                    from = a.add(Math.cos(ang) * r, rnd.nextDouble() * 10, Math.sin(ang) * r);
-                }
-                Ember.converge(from, chest(c), rnd.nextFloat() < 0.5F ? "minecraft:soul_fire_flame" : "minecraft:soul_" + rnd.nextInt(11),
-                        26 + rnd.nextInt(16), 0.3F + rnd.nextFloat() * 0.25F, 0xFFFFFF, 1);
-            }
+            if (t % 6 == 0 && count > 0) CineSound.at("minecraft:block.soul_sand.break", chest(c), 0.6F, 0.6F + 0.4F * k);
             if (t % 12 == 0) CineSound.flat("minecraft:particle.soul_escape", 1.0F, 0.5F + 0.6F * k);
             CineFx.tint(0x1060FF, 0.12F * k);
         }
@@ -164,7 +179,7 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:block.respawn_anchor.charge", 1.0F, 0.5F);
         }
         if (t == b.rise) {
-            CineFx.flash(0xD8FCFF, 1.0F, 0.05F);
+            CineFx.flash(0xD8FCFF, 0.8F, 0.1F);
             CineFx.shake(a, 40, 1.6F, 40);
             CineFx.tint(0x1060FF, 0);
             CineSound.flat("minecraft:entity.generic.explode", 1.2F, 0.6F);
@@ -172,12 +187,9 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:entity.wither.spawn", 0.5F, 0.8F);
             CineSound.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.6F);
             candles.restore();
-            for (int i = 0; i < 80; i++) {
-                double ang = rnd.nextDouble() * Math.PI * 2;
-                Ember.drift(a.add(0, 0.3, 0), new Vec3(Math.cos(ang) * (0.4 + rnd.nextDouble() * 0.5), 0.05 + rnd.nextDouble() * 0.2, Math.sin(ang) * (0.4 + rnd.nextDouble() * 0.5)),
-                        "minecraft:soul_fire_flame", 26 + rnd.nextInt(12), 0.4F, 0xFFFFFF, 1);
-            }
         }
+        // the pillars of his return go up round him, one after another
+        for (int i = 0; i < PILLARS; i++) if (t == b.rise + 2 + i * 3) CineSound.at("minecraft:entity.blaze.shoot", pillar(c, i), 1.6F, 0.4F);
         if (t == b.stand) {
             CineSound.line(HelvarBeats.BANK, "nothing", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
             CineSound.flat("minecraft:block.respawn_anchor.ambient", 0.8F, 0.4F);
@@ -211,9 +223,58 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
                     2, 1F, -time * 0.05F, -time * 0.03);
             buffers.endBatch();
         }
-        // his seal flares under him as he rises
+        // the dust of his fall
+        float fallAge = time - IMPACT;
+        if (fallAge > 0 && fallAge < 24) {
+            HadeanFx.shockwave(pose, buffers, cam, a, fallAge, 9, 24, 0x7FA0C0);
+            HelvarFxDraw.flat(buffers, HelvarFxDraw.at(HelvarFxDraw.rings(), fallAge / 18F), pose, cam, a.add(0, 0.08, 0), 2 + 5 * HelvarFxDraw.ease(fallAge / 18F), 0, HelvarFxDraw.col(0xA8C8E0, Math.max(0, 1 - fallAge / 18F)));
+        }
+        // the souls of the hall, in streams off its candles and its dead, into him
+        float stream = ramp(time, b.pull, b.pull + 20) * (1 - ramp(time, b.rise - 4, b.rise));
+        if (stream > 0) {
+            int n = candles.flames.size();
+            Vec3 into = chest(c);
+            for (int i = 0; i < 14; i++) {
+                Vec3 from = n > 0 && i < 10 ? Vec3.atCenterOf(candles.flames.get((i * 7) % n).pos())
+                        : a.add(c.front.scale(-12 + i * 3)).add(c.right.scale(i % 2 == 0 ? 9 : -9)).add(0, 1.5, 0);
+                float on = ramp(time, b.pull + i * 3, b.pull + i * 3 + 14) * stream;
+                HelvarFxDraw.soulStream(buffers, pose, cam, from, into, time, 6, on, i);
+            }
+            // and the souls thrashing round him as they go in
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, into, 2.6 - 0.8 * ramp(time, b.pull, b.rise), time, 10, 0.5, 0.12, stream, 3);
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, into.add(0, 0.8, 0), 2.0, time, 8, -0.9, -0.16, stream * 0.8F, 7);
+            buffers.endBatch();
+        }
+        // soul lightning off him as they fill him
+        float arcs = ramp(time, b.souls, b.souls + 20) * (1 - ramp(time, b.rise, b.rise + 6));
+        if (arcs > 0) {
+            Vec3 from = chest(c);
+            for (int i = 0; i < 5; i++) {
+                double an = i * 1.256 + (int) (time / 5) * 0.9;
+                Vec3 to = a.add(Math.cos(an) * (4 + i), 0.1, Math.sin(an) * (4 + i));
+                HelvarFxDraw.lightning(buffers, pose, cam, from, to, time, i + 11, 0.05F, HelvarFxDraw.BLUE, arcs * (0.6F + 0.4F * Mth.sin(time * 1.3F + i)));
+            }
+            buffers.endBatch();
+        }
+        // his seal under him, burning in as the souls come, flaring as he rises
         float seal = ramp(time, b.pull, b.souls) * (1 - ramp(time, b.title, b.end));
-        HelvarFx.sigil(pose, buffers, cam, a, c.front, 5.5, seal, time);
+        float sealFlare = ramp(time, b.rise - 2, b.rise) * (1 - ramp(time, b.rise, b.rise + 30));
+        HelvarFxDraw.seal(buffers, pose, cam, a.add(0, 0.06, 0), 6.5 + 2 * sealFlare, time * 0.01, HadeanFx.mix(HelvarFxDraw.BLUE, 0xFFFFFF, sealFlare), seal * (0.8F + 0.6F * sealFlare));
+        buffers.endBatch();
+        // the pillars of his return
+        for (int i = 0; i < PILLARS; i++) {
+            float pa = time - (b.rise + 2 + i * 3);
+            if (pa < 0 || pa > 40) continue;
+            float k = 1 - pa / 40F;
+            HadeanFx.pillar(pose, buffers, cam, pillar(c, i), 11 * HelvarFxDraw.ease(pa / 4F) * (0.5F + 0.5F * k), 0.9, k, HelvarFxDraw.BLUE, time + i);
+            HelvarFxDraw.burstSprite(buffers, pose, cam, HelvarFxDraw.rings(), pillar(c, i).add(0, 0.3, 0), 3F, pa, 14, 0xBFF8FF);
+        }
+        float riseAge = time - b.rise;
+        if (riseAge > 0 && riseAge < 30) {
+            HadeanFx.shockwave(pose, buffers, cam, a, riseAge, 22, 30, HelvarFxDraw.BLUE);
+            HelvarFxDraw.burstSprite(buffers, pose, cam, new net.minecraft.resources.ResourceLocation[]{HelvarFxDraw.IMPACT}, chest(c), 4F, riseAge, 14, 0x9FE8FF);
+        }
+        buffers.endBatch();
         // the shockwave of his return
         float age = time - b.rise;
         if (age > 0 && age < 44) {
@@ -226,6 +287,17 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
                 Draw.ring(g, pose, cam, a.add(0, 0.1, 0), rr, rr + 1.8, 72, Draw.argb(0.9F * al, 0.6F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.5F, 1F));
             }
             buffers.endBatch(CineRenderTypes.glow());
+        }
+        // "Not yet.": the light in his visor coming back from nothing
+        float relit = ramp(time, b.notyet - 4, b.notyet + 18) * (1 - ramp(time, b.pull + 10, b.pull + 30));
+        if (relit > 0) {
+            Vec3 e = eyes(c);
+            Vec3 side = c.right.scale(0.22);
+            for (int s2 = -1; s2 <= 1; s2 += 2) {
+                HelvarFx.light(pose, buffers, cam, e.add(side.scale(s2)), 0.08F + 0.16F * relit, HelvarFx.argbA(0xBFF8FF, relit), HelvarFx.FLARE, time * 0.02F);
+                HelvarFx.light(pose, buffers, cam, e.add(side.scale(s2)), 0.25F + 0.35F * relit, HelvarFx.argbA(0x38A8FF, 0.6F * relit), HelvarFx.GLOW, 0);
+            }
+            buffers.endBatch();
         }
         // risen: his eyes burn, and a crown of soul-fire turns over him, larger than his own
         if (c.subject() instanceof UnderworldKnightEntity h) {
@@ -255,6 +327,7 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
     @Override
     public void end(SceneCtx c) {
         candles.restore();
+        CineFx.fade(0, 1);
         CineFx.vignette(0);
         CineFx.tint(0, 0);
     }

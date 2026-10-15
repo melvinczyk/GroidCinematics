@@ -68,7 +68,7 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         HelvarStage.Acting act = acting(e);
         SceneCtx c = ClientScenes.ctx();
         boolean spirit = act != null && c != null ? act.spirit(c, c.time(partial)) : echo(e);
-        if (spirit) return Color.ofRGBA(0.35F, 0.65F, 1F, al);          // a spirit, lit blue
+        if (spirit) return Color.ofRGBA(0.45F, 0.78F, 1F, Math.min(0.72F, al * 1.2F));   // his soul: bones under his helmet, see-through, blue
         return al >= 1 ? Color.WHITE : Color.ofRGBA(1F, 1F, 1F, al);
     }
 

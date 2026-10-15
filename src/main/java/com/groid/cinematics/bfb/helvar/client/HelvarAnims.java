@@ -307,6 +307,10 @@ public final class HelvarAnims {
                     v[6] = tmp[0];
                     v[7] = tmp[1];
                     v[8] = tmp[2];
+                } else if (HIDDEN.contains(e.getKey()) && (ba.rot != null || ba.pos != null)) {
+                    // a prop the clip moves but never scales is there at its own size (the intro's sword2, in the dead challenger:
+                    // Block Factory shows it, and it was drawn invisible here)
+                    v[6] = v[7] = v[8] = 1;
                 }
             }
         }

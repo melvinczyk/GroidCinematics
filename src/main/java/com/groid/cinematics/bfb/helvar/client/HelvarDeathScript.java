@@ -5,6 +5,8 @@ import com.groid.cinematics.client.CineFx;
 import com.groid.cinematics.client.CineHud;
 import com.groid.cinematics.client.CineScript;
 import com.groid.cinematics.client.CineSound;
+import com.groid.cinematics.client.HelvarFxDraw;
+import com.groid.cinematics.hadean.client.HadeanFx;
 import com.groid.cinematics.client.SceneCtx;
 import com.groid.cinematics.client.Shot;
 import com.groid.cinematics.client.fx.CineRenderTypes;
@@ -61,6 +63,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     /** The Echo's solidity: he is a spirit now. */
     static final float SPECTRAL = 0.6F;
     private static final int DAWN = 0xFFE7C2, SOUL = 0x7FE8FF;
+    private static final float AZ_SCALE = 1.15F;
     /** What falls in the vision: his Charred and his Kept (our own bodies; skipped without their mod). */
     private static final String[] FALLEN = {"groidcinematics:charred_knight", "groidcinematics:kept_legionary", "groidcinematics:charred_knight",
             "groidcinematics:kept_archer", "groidcinematics:kept_legionary"};
@@ -84,6 +87,15 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         return c.subject() instanceof UnderworldKnightEntity h ? HelvarStage.chest(h) : c.anchor.add(0, 2, 0);
     }
 
+    private static final int GEYSERS = 8;
+
+    /** Where the souls burst up out of the floor, round his place. */
+    private Vec3 geyser(SceneCtx c, int i) {
+        double an = i * Math.PI * 2 / GEYSERS + 0.2;
+        double r = 5 + (i % 3) * 2.5;
+        return c.anchor.add(Math.cos(an) * r, 0.05, Math.sin(an) * r);
+    }
+
     /** The ball the souls gather into, over his place. */
     private Vec3 ballAt(SceneCtx c) {
         return c.anchor.add(0, 3.2, 0);
@@ -92,6 +104,24 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     /** Azazel's face, high over the place his student died. */
     private Vec3 faceAt(SceneCtx c) {
         return c.anchor.add(0, 9.5, 0).add(c.front.scale(-2));
+    }
+
+    /** Where Azazel himself hangs over the place (his feet), and his mask. */
+    private Vec3 azazelAt(SceneCtx c, float time) {
+        double come = 1 - smooth(ramp(time, b.azazel, b.azazel + 50));
+        double bob = 0.25 * Math.sin(time * 0.07);
+        return c.anchor.add(c.front.scale(-1.5)).add(0, 1.6 + 6 * come + bob, 0);
+    }
+
+    private Vec3 azazelFace(SceneCtx c) {
+        return azazelAt(c, c.t()).add(0, 2.94 * AZ_SCALE, 0);
+    }
+
+    /** The one watching (their feet), or a stand-in down the hall. */
+    private Vec3 viewer(SceneCtx c) {
+        var p = Minecraft.getInstance().player;
+        if (p != null && p.position().distanceTo(c.anchor) < 40) return p.position();
+        return c.at(10, 0, 0);
     }
 
     private Vec3 fallenAt(SceneCtx c, int i) {
@@ -127,10 +157,14 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             float k = smooth((t - b.teacher) / (float) (b.sink - b.teacher));
             return new Shot(c.at(9 + 3 * k, -5, 5 + 3 * k), a.add(0, 2, 0), 60, 0, t == b.teacher);
         }
-        if (t < b.rise) {
+        if (t < b.dark) {
             // above him, looking down as the floor takes him
-            float k = smooth((t - b.sink) / (float) (b.rise - b.sink));
+            float k = smooth((t - b.sink) / (float) (b.dark - b.sink));
             return new Shot(c.at(7 + 2 * k, 2.5, 6 + k), a.add(0, 0.8 - 0.6 * k, 0), 58, 0, t == b.sink);
+        }
+        if (t < b.rise) {
+            // nothing: black, the camera on the place he went down
+            return new Shot(c.at(9, 2.5, 7), a.add(0, 0.2, 0), 58, 0, t == b.dark);
         }
         if (t < b.erupt) {
             // the voice from below, the floor shaking: high and wide over the cracks
@@ -142,15 +176,23 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             float k = smooth((t - b.erupt) / (float) (b.burst - b.erupt));
             return new Shot(c.at(14 - 2 * k, 2, 2.5 + 1.5 * k), ballAt(c).add(0, -1 + k, 0), 66, 0, t == b.erupt);
         }
-        if (t < b.speak) {
+        if (t < b.face) {
             // the burst: low under him (but above the floor), the whole of him standing in it
-            float k = smooth((t - b.burst) / (float) (b.speak - b.burst));
+            float k = smooth((t - b.burst) / (float) (b.face - b.burst));
             return new Shot(c.at(9 - k, 1.8, 1.8), eyes(c).add(0, 0.4 - 0.4 * k, 0), 66 - 4 * k, (float) (2 * (1 - k)), t == b.burst);
         }
-        // his last words, then the title: a slow push in on the visor
-        float k = smooth((t - b.speak) / (float) Math.max(1, b.end - b.speak));
         Vec3 e = eyes(c);
-        return new Shot(e.add(c.front.scale(6 - 2.5 * k)).add(c.right.scale(1.2)).add(0, -0.2, 0), e, 48 - 8 * k, 0, t == b.speak);
+        if (t < b.title) {
+            // the lurch: torn in to his face, as close as it goes, and held there while he speaks
+            float lurch = smooth(ramp(t, b.face, b.face + 5));
+            float drift = (t - b.face) / (float) Math.max(1, b.title - b.face);
+            float roll = (float) ((1 - ramp(t, b.face, b.face + 14)) * 6 * Math.sin(t * 2.3));
+            double d = 5.5 - 4.0 * lurch - 0.25 * drift;
+            return new Shot(e.add(c.front.scale(d)).add(c.right.scale(0.15)).add(0, -0.1, 0), e, 44 - 16 * lurch, roll, t == b.face);
+        }
+        // the title: pulled back and low, the storm round him
+        float k = smooth((t - b.title) / (float) Math.max(1, b.end - b.title));
+        return new Shot(c.at(8 + 4 * k, 1.8, 1.8 + k), e.add(0, -0.6, 0), 60, 0, t == b.title);
     }
 
     private Shot shotFinal(SceneCtx c) {
@@ -189,9 +231,30 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             float k = smooth((t - b.back) / (float) (b.azazel - b.back));
             return new Shot(c.at(12 - k, 2, 2.2), a.add(0, 1.5, 0), 60, 0, t == b.back);
         }
-        // up at the face in the dark over his place
-        float k = smooth((t - b.azazel) / (float) Math.max(1, b.end - b.azazel));
-        return new Shot(c.at(11 - 2 * k, 1.2, 2.2), a.lerp(faceAt(c), 0.6 + 0.35 * k), 62 - 8 * k, 0, t == b.azazel);
+        Vec3 face = azazelFace(c);
+        if (t < b.fool) {
+            // he comes: low and wide, up at the light breaking open over the place
+            float k = smooth((t - b.azazel) / (float) (b.fool - b.azazel));
+            return new Shot(c.at(13 - 2 * k, 1.8, 1.6), face.add(0, -1.5 + 1.2 * k, 0), 64 - 4 * k, 0, t == b.azazel);
+        }
+        if (t < b.craft) {
+            // his mask, over his dead student
+            float k = smooth((t - b.fool) / (float) (b.craft - b.fool));
+            return new Shot(face.add(c.front.scale(7.5 - 2 * k)).add(c.right.scale(2.2)).add(0, -0.8, 0), face, 46 - 6 * k, 0, t == b.fool);
+        }
+        if (t < b.you) {
+            // round him as he tells it
+            float k = smooth((t - b.craft) / (float) (b.you - b.craft));
+            Vec3 dir = c.front.yRot((float) Math.toRadians(30 - 70 * k));
+            return new Shot(face.add(dir.scale(8)).add(0, -1.4, 0), face.add(0, -0.4, 0), 50, 0, t == b.craft);
+        }
+        // he turns to you: from where you stand, up at him, and in
+        Vec3 me = viewer(c).add(0, 1.62, 0);
+        float k = smooth((t - b.you) / (float) Math.max(1, b.gone - b.you));
+        Vec3 back = me.subtract(face);
+        double dist = Math.max(7.0, back.length() * (0.9 - 0.3 * k));
+        Vec3 eye = face.add(back.normalize().scale(dist));
+        return new Shot(eye, face, 50 - 14 * k, 0, t == b.you);
     }
 
     // ================================================================ his body
@@ -295,9 +358,15 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         }
         if (t == b.sink) CineSound.flat("minecraft:block.sculk.charge", 1.0F, 0.4F);
         if (t == b.dark) {
-            CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 1.0F, 0.4F);
             CineSound.flat("minecraft:block.beacon.deactivate", 1.0F, 0.4F);
+            CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 1.0F, 0.3F);
         }
+        // everything goes dark: all of it
+        if (t >= b.dark && t < b.rise - 6) CineFx.fade(1F, 0.06F);
+        if (t >= b.rise - 6 && t < b.erupt) CineFx.fade(0.55F, 0.05F);
+        if (t >= b.erupt && t < b.burst) CineFx.fade(0.25F, 0.05F);
+        if (t == b.burst - 1) CineFx.fade(0F, 1F);
+        if (t == b.rise - 6) CineSound.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.35F);
         if (t == b.rise) {
             CineSound.line("azazel", "h_rise", a.add(0, -2, 0), AZAZEL, 0xFF4A3A);
             CineFx.tint(0x400000, 0.18F);
@@ -320,16 +389,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         if (t >= b.erupt && t < b.burst) {
             float k = ramp(t, b.erupt, b.burst);
             Vec3 ball = ballAt(c);
-            for (int i = 0; i < 6 + (int) (14 * k); i++) {
-                double ang = rnd.nextDouble() * Math.PI * 2, r = 3 + rnd.nextDouble() * 12;
-                Vec3 p = a.add(Math.cos(ang) * r, 0.1, Math.sin(ang) * r);
-                Ember.converge(p, ball, rnd.nextFloat() < 0.5F ? "minecraft:soul_fire_flame" : "minecraft:soul_" + rnd.nextInt(11),
-                        24 + rnd.nextInt(14), 0.3F + rnd.nextFloat() * 0.25F, 0xFFFFFF, 1);
-            }
-            float rad = 0.6F + 2.4F * smooth(ramp(t, b.ball, b.burst));
-            if (t >= b.ball) for (int i = 0; i < 4; i++)
-                Ember.spiral(ball.add((rnd.nextFloat() - 0.5) * rad, (rnd.nextFloat() - 0.5) * rad, (rnd.nextFloat() - 0.5) * rad), ball, 0.5, 0,
-                        "minecraft:soul_" + rnd.nextInt(11), 18, 0.35F, 0xFFFFFF, 1);
+            for (int i = 0; i < GEYSERS; i++) if (t == b.erupt + i * 4) CineSound.at("minecraft:entity.blaze.shoot", geyser(c, i), 1.6F, 0.4F);
+            if ((t - b.erupt) % 7 == 0) CineSound.at("minecraft:entity.lightning_bolt.thunder", ball, 0.35F + 0.4F * k, 1.6F);
             if ((t - b.erupt) % 12 == 0) CineSound.at("minecraft:particle.soul_escape", ball, 1.5F, 0.4F + 0.6F * k);
             if (t == b.ball) CineSound.flat("minecraft:block.beacon.ambient", 1.0F, 0.5F);
             if (t == b.burst - 30) CineSound.flat("minecraft:block.portal.trigger", 0.5F, 0.6F);
@@ -341,19 +402,22 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:entity.generic.explode", 1.2F, 0.5F);
             CineSound.flat("minecraft:entity.warden.sonic_boom", 0.6F, 0.5F);
             CineSound.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.5F);
-            Vec3 ball = ballAt(c);
-            for (int i = 0; i < 140; i++) {
-                Vec3 d = new Vec3(rnd.nextDouble() - 0.5, rnd.nextDouble() - 0.4, rnd.nextDouble() - 0.5).normalize().scale(0.35 + rnd.nextDouble() * 0.6);
-                Ember.drift(ball, d, rnd.nextFloat() < 0.5F ? "minecraft:soul_fire_flame" : "minecraft:soul_" + rnd.nextInt(11), 30 + rnd.nextInt(16), 0.4F, 0xFFFFFF, 1);
-            }
+            CineSound.flat("minecraft:entity.lightning_bolt.impact", 1.2F, 0.6F);
+            // every candle in the hall at once, blue
+            candles.restore();
         }
+        // the lurch into his face
+        if (t == b.face) {
+            CineSound.flat("minecraft:entity.warden.roar", 1.0F, 0.55F);
+            CineSound.flat("minecraft:entity.ghast.scream", 0.6F, 0.4F);
+            CineSound.flat("minecraft:entity.wither.ambient", 0.8F, 0.5F);
+            CineFx.flash(0x9FE8FF, 0.55F, 0.12F);
+            CineFx.shake(a, 30, 1.4F, 16);
+        }
+        if (t >= b.face && t < b.title) CineFx.vignette(0.9F);
         if (t == b.burst + 20) CineFx.tint(0x3070FF, 0.06F);
         if (t == b.speak) CineSound.line(HelvarBeats.BANK, "x_rise", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
-        // the spirit: souls going up off him
-        if (t > b.burst && t % 2 == 0 && c.subject() instanceof UnderworldKnightEntity h) {
-            Vec3 p = HelvarStage.chest(h).add((rnd.nextFloat() - 0.5) * 2, (rnd.nextFloat() - 0.5) * 3, (rnd.nextFloat() - 0.5) * 2);
-            Ember.drift(p, new Vec3(0, 0.06, 0), "minecraft:soul_" + rnd.nextInt(11), 30, 0.3F, 0xFFFFFF, 0.9F);
-        }
+
         if (t == b.release) CineFx.tint(0, 0);
     }
 
@@ -421,14 +485,32 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             CineFx.flash(0x000000, 1.0F, 0.05F);
             CineFx.tint(0, 0);
         }
-        // ---- his teacher
+        // ---- his teacher, himself
         if (t == b.azazel) {
             CineSound.flat("minecraft:block.beacon.deactivate", 0.8F, 0.35F);
-            CineSound.at("netherman:breath_azazel", faceAt(c), 2F, 0.5F);
-            CineFx.tint(0x400000, 0.12F);
+            CineSound.flat("minecraft:block.bell.resonate", 1.0F, 0.4F);
+            CineSound.at("netherman:breath_azazel", azazelFace(c), 2F, 0.5F);
+            CineFx.tint(0x400000, 0.14F);
         }
-        if (t == b.fool) CineSound.line("azazel", "h_fool", faceAt(c), AZAZEL, 0xFF4A3A);
-        if (t == b.gate) CineSound.line("azazel", "h_gate", faceAt(c), AZAZEL, 0xFF4A3A);
+        if (t == b.azazel + 22) {
+            CineSound.at("netherman:azazel_phase", azazelFace(c), 3F, 0.6F);
+            CineFx.flash(0xFF3020, 0.4F, 0.06F);
+            CineFx.shake(a, 30, 0.6F, 14);
+        }
+        if (t == b.fool) CineSound.line("azazel", "h_fool", azazelFace(c), AZAZEL, 0xFF4A3A);
+        if (t == b.gate) CineSound.line("azazel", "h_gate", azazelFace(c), AZAZEL, 0xFF4A3A);
+        if (t == b.craft) CineSound.line("azazel", "h_craft", azazelFace(c), AZAZEL, 0xFF4A3A);
+        if (t == b.you - 6) CineSound.at("netherman:azazel_voice", azazelFace(c), 2F, 0.55F);
+        if (t == b.you) CineSound.line("azazel", "h_you", azazelFace(c), AZAZEL, 0xFF4A3A);
+        if (t == b.come) CineSound.line("azazel", "h_come", azazelFace(c), AZAZEL, 0xFF4A3A);
+        if (t == b.gone - 20) {
+            CineSound.at("netherman:azazel_idle4", azazelFace(c), 3F, 0.5F);
+            CineSound.flat("minecraft:entity.blaze.shoot", 1.2F, 0.4F);
+        }
+        if (t == b.gone - 8) {
+            CineFx.flash(0xFF2A10, 0.6F, 0.08F);
+            CineFx.shake(a, 30, 0.8F, 14);
+        }
         if (t == b.gone) {
             CineFx.tint(0, 0);
             CineSound.flat("minecraft:block.fire.extinguish", 0.8F, 0.4F);
@@ -467,11 +549,51 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             HelvarFx.light(pose, buffers, cam, a.add(0, 0.4, 0), 4.5F * red * reach, HelvarFx.argbA(0xFF2010, 0.4F * red * (0.8F + 0.2F * Mth.sin(time * 0.4F))), HelvarFx.GLOW, 0);
             buffers.endBatch();
         }
+        // his teacher's eyes, red in the black over the place, as the voice comes up
+        float eyesK = ramp(time, b.rise - 10, b.rise + 6) * (1 - ramp(time, b.erupt, b.erupt + 20));
+        if (eyesK > 0) {
+            RandomSource r = c.random(77);
+            Vec3 top = a.add(0, 9, 0).add(c.front.scale(-3));
+            HelvarFx.light(pose, buffers, cam, top, 12F, HelvarFx.argbA(0xFF2A10, 0.3F * eyesK), HelvarFx.GLOW, 0);
+            for (int i = 0; i < 13; i++) {
+                float open = ramp(time, b.rise - 8 + i * 2, b.rise + 2 + i * 2) * eyesK;
+                Vec3 p = top.add(c.right.scale((r.nextFloat() - 0.5) * 16)).add(0, (r.nextFloat() - 0.5) * 6, 0).add(c.front.scale((r.nextFloat() - 0.5) * 4));
+                HelvarFx.light(pose, buffers, cam, p, 0.8F + r.nextFloat() * 0.9F, HelvarFx.argbA(0xFF5030, open), HelvarFx.FLARE, 0);
+            }
+            buffers.endBatch();
+        }
+        // geysers of souls up out of the cracks, streams of them into the ball
+        float storm = ramp(time, b.erupt, b.erupt + 10) * (1 - ramp(time, b.burst, b.burst + 3));
+        if (storm > 0) {
+            Vec3 ballP = ballAt(c);
+            for (int i = 0; i < GEYSERS; i++) {
+                float ga = time - (b.erupt + i * 4);
+                if (ga < 0) continue;
+                Vec3 g = geyser(c, i);
+                HadeanFx.pillar(pose, buffers, cam, g, (4 + 3 * Mth.sin(time * 0.2F + i)) * HelvarFxDraw.ease(ga / 6F), 0.55, storm, HelvarFxDraw.BLUE, time + i);
+                HelvarFxDraw.soulStream(buffers, pose, cam, g.add(0, 2, 0), ballP, time, 5, storm, i);
+                if (ga < 14) HelvarFxDraw.burstSprite(buffers, pose, cam, HelvarFxDraw.rings(), g.add(0, 0.3, 0), 2.6F, ga, 14, 0xBFF8FF);
+            }
+            buffers.endBatch();
+        }
         // the ball of souls
         float ball = ramp(time, b.erupt + 6, b.ball + 10) * (1 - ramp(time, b.burst, b.burst + 3));
         if (ball > 0) {
-            Vec3 at = ballAt(c);
+            Vec3 bp = ballAt(c);
             float grow = smooth(ramp(time, b.erupt, b.burst));
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, bp, 1.2 + 2.4 * grow, time, 12, 0.4, 0.09, ball, 1);
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, bp, 1.0 + 2.2 * grow, time, 10, -1.1, -0.12, ball, 5);
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, bp, 0.8 + 2.0 * grow, time, 8, 1.4, 0.15, ball, 9);
+            // lightning off it to the floor, more and more
+            int bolts = 1 + (int) (6 * grow);
+            for (int i = 0; i < bolts; i++) {
+                double an = i * 2.4 + (int) (time / 4) * 1.3;
+                Vec3 to = a.add(Math.cos(an) * (3 + i * 1.2), 0.1, Math.sin(an) * (3 + i * 1.2));
+                HelvarFxDraw.lightning(buffers, pose, cam, bp, to, time, i + 31, 0.06F, HelvarFxDraw.BLUE, ball * (0.5F + 0.5F * Mth.sin(time * 1.7F + i)));
+            }
+            HelvarFxDraw.seal(buffers, pose, cam, a.add(0, 0.06, 0), 4 + 7 * grow, -time * 0.015, HelvarFxDraw.BLUE, ball * 0.9F);
+            buffers.endBatch();
+            Vec3 at = bp;
             float pulse = 0.85F + 0.15F * Mth.sin(time * (0.4F + 0.6F * grow));
             HelvarFx.light(pose, buffers, cam, at, (1.2F + 4.2F * grow) * pulse, HelvarFx.argbA(SOUL, 0.55F * ball), HelvarFx.GLOW, 0);
             HelvarFx.light(pose, buffers, cam, at, (0.6F + 2.4F * grow) * pulse, HelvarFx.argbA(0xE8FCFF, 0.7F * ball), HelvarFx.FLARE, time * 0.02F);
@@ -485,10 +607,38 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             buffers.endBatch();
         }
         shockwave(pose, buffers, cam, a, time - b.burst);
-        // the spirit: a cold light round him
+        // the burst itself: a dome of soul fire, light, rings, bolts flung out
+        float age = time - b.burst;
+        if (age > 0 && age < 40) {
+            float k = age / 40F;
+            HadeanFx.shockwave(pose, buffers, cam, a, age, 26, 34, HelvarFxDraw.BLUE);
+            Draw.tube(buffers.getBuffer(CineRenderTypes.additive(HadeanFx.FIRE)), pose, cam, a, 9 * (1 - k), 14 * HelvarFxDraw.ease(k * 1.4F), 9 * HelvarFxDraw.ease(k * 1.4F), 64,
+                    Draw.argb(1 - k, 0.4F, 0.85F, 1F), 0, 10, 1, -age * 0.1F, 0.4);
+            HelvarFxDraw.burstSprite(buffers, pose, cam, new net.minecraft.resources.ResourceLocation[]{HelvarFxDraw.IMPACT}, ballAt(c), 14F, age, 22, 0xD8FCFF);
+            HelvarFxDraw.burstSprite(buffers, pose, cam, HelvarFxDraw.rings(), ballAt(c), 10F, age, 16, 0x9FE8FF);
+            if (age < 12) for (int i = 0; i < 8; i++) {
+                double an = i * Math.PI / 4;
+                HelvarFxDraw.lightning(buffers, pose, cam, ballAt(c), a.add(Math.cos(an) * 12, 0.2, Math.sin(an) * 12), time, i + 51, 0.08F, HelvarFxDraw.BLUE, 1 - age / 12F);
+            }
+            buffers.endBatch();
+        }
+        // the spirit: a cold light round him, a storm of the souls he has kept turning round him, and his eyes
         float spirit = ramp(time, b.burst, b.burst + 10);
         if (spirit > 0) {
-            HelvarFx.light(pose, buffers, cam, chest(c), 5.5F, HelvarFx.argbA(0x3FA8FF, 0.14F * spirit), HelvarFx.GLOW, 0);
+            Vec3 ch = chest(c);
+            HelvarFx.light(pose, buffers, cam, ch, 5.5F, HelvarFx.argbA(0x3FA8FF, 0.14F * spirit), HelvarFx.GLOW, 0);
+            float wide = 1 - ramp(time, b.face, b.face + 5) * (1 - ramp(time, b.title, b.title + 10));
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, ch, 3.4, time, 12, 0.25, 0.07, spirit * wide, 2);
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, ch.add(0, 1.2, 0), 2.6, time, 9, -0.5, -0.1, spirit * 0.8F * wide, 6);
+            // his eyes: in the close-up they burn white, too bright to look at
+            Vec3 e = eyes(c);
+            float stare = ramp(time, b.face, b.face + 4) * (1 - ramp(time, b.title + 10, b.title + 40));
+            Vec3 side = c.right.scale(0.22);
+            for (int s2 = -1; s2 <= 1; s2 += 2) {
+                float pulse = 0.85F + 0.15F * Mth.sin(time * 1.9F + s2);
+                HelvarFx.light(pose, buffers, cam, e.add(side.scale(s2)), (0.18F + 0.45F * stare) * pulse, HelvarFx.argbA(0xFFFFFF, 0.6F * spirit + 0.4F * stare), HelvarFx.FLARE, time * 0.03F * s2);
+                HelvarFx.light(pose, buffers, cam, e.add(side.scale(s2)), (0.6F + 1.6F * stare) * pulse, HelvarFx.argbA(0x38A8FF, 0.5F * spirit + 0.4F * stare), HelvarFx.GLOW, 0);
+            }
             buffers.endBatch();
         }
     }
@@ -544,19 +694,32 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             }
             buffers.endBatch();
         }
-        // ---- his teacher's face
-        float face = ramp(time, b.azazel, b.azazel + 30) * (1 - ramp(time, b.gone - 14, b.gone + 6));
-        if (face > 0.01F) {
-            Entity e = Ghost.actor("netherman:azazel", "hv_azazel_face");
-            if (e != null) {
-                float yaw = (float) Math.toDegrees(Math.atan2(c.front.x, -c.front.z)) + 180F;
-                float scale = 1.6F;
-                Vec3 feet = faceAt(c).add(0, -2.94 * scale, 0);
-                Ghost.draw(e, feet, yaw, scale, HelvarFx.argbA(0xFF6A5A, 0.6F * face), pose, buffers, cam, partial, null, true, true, 0F, true);
-            }
-            HelvarFx.light(pose, buffers, cam, faceAt(c), 6F, HelvarFx.argbA(0xFF2010, 0.2F * face), HelvarFx.GLOW, 0);
+        // ---- his teacher, himself: a cocoon of red light breaking open over the place, the Chariot unfurling out of it
+        float here = ramp(time, b.azazel, b.azazel + 20) * (1 - ramp(time, b.gone - 8, b.gone));
+        if (here > 0.01F) {
+            Vec3 at = azazelAt(c, time), face = at.add(0, 2.94 * AZ_SCALE, 0);
+            float bloom = ramp(time, b.azazel, b.azazel + 24) * (1 - ramp(time, b.azazel + 24, b.azazel + 60));
+            HelvarFx.light(pose, buffers, cam, face, 9F * (0.3F + bloom), HelvarFx.argbA(0xFF2010, (0.18F + 0.5F * bloom) * here), HelvarFx.GLOW, 0);
+            HelvarFx.light(pose, buffers, cam, face, 4F * bloom, HelvarFx.argbA(0xFFD0B0, bloom), HelvarFx.FLARE, time * 0.02F);
+            HadeanFx.pillar(pose, buffers, cam, c.anchor, 30 * bloom, 1.6, bloom, 0xFF3A20, time);
             buffers.endBatch();
+            if (net.minecraftforge.fml.ModList.get().isLoaded("netherman")) AzazelActor.draw(c, at, yawTo(c, at, time), AZ_SCALE, time - b.azazel, b, pose, buffers, cam, partial);
+            // he goes in red fire
+            float out = ramp(time, b.gone - 22, b.gone);
+            if (out > 0) {
+                HadeanFx.pillar(pose, buffers, cam, at, 12 * out, 2.4, out * (1 - ramp(time, b.gone, b.gone + 10)), 0xFF3A20, time);
+                HelvarFx.light(pose, buffers, cam, face, 10F * out, HelvarFx.argbA(0xFF6040, out), HelvarFx.GLOW, 0);
+                buffers.endBatch();
+            }
         }
+    }
+
+    /** Azazel turned over the hall (where the camera has watched from), then from {@code you} round to the one watching. */
+    private float yawTo(SceneCtx c, Vec3 at, float time) {
+        Vec3 hall = c.front, me = viewer(c).subtract(at).multiply(1, 0, 1);
+        if (me.lengthSqr() < 1e-4) me = hall;
+        float yHall = (float) Math.toDegrees(Math.atan2(-hall.x, hall.z)), yMe = (float) Math.toDegrees(Math.atan2(-me.x, me.z));
+        return yHall + Mth.wrapDegrees(yMe - yHall) * smooth(ramp(time, b.you - 16, b.you + 4));
     }
 
     private static void shockwave(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a, float age) {

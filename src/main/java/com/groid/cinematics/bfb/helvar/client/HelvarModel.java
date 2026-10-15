@@ -27,6 +27,7 @@ import java.util.Map;
 public final class HelvarModel extends CustomEntityGeoModel<UnderworldKnightEntity> {
     public static final ResourceLocation MODEL = new ResourceLocation("block_factorys_bosses", "knight_boss");
     private static final ResourceLocation PHASE_2_TEXTURE = new ResourceLocation("block_factorys_bosses", "textures/entity/knight_boss_phase2.png");
+    static final ResourceLocation ECHO_TEXTURE = com.groid.cinematics.GroidCinematics.id("textures/entity/helvar_echo.png");
     static final String[] TRACKED = {"head", "eyes", "chest", "sword", "sword6", "right_hand", "left_hand", "hips", "camera", "torso2", "sword9"};
 
     private final MatrixAnimationProcessorTwo<UnderworldKnightEntity> processor = new MatrixAnimationProcessorTwo<>(this);
@@ -52,8 +53,21 @@ public final class HelvarModel extends CustomEntityGeoModel<UnderworldKnightEnti
         return processor;
     }
 
+    /** The Echo's body: his own rig with the armour taken off, his bones under it (tools/gen_helvar_echo.py). */
+    static final ResourceLocation ECHO_MODEL = com.groid.cinematics.GroidCinematics.id("geo/entity/helvar_echo.geo.json");
+
+    static boolean soul(UnderworldKnightEntity knight) {
+        return HelvarRenderer.echo(knight) || HelvarStage.soulForm(knight);
+    }
+
+    @Override
+    public ResourceLocation getModelResource(UnderworldKnightEntity knight) {
+        return soul(knight) ? ECHO_MODEL : super.getModelResource(knight);
+    }
+
     @Override
     public ResourceLocation getTextureResource(UnderworldKnightEntity knight) {
+        if (soul(knight)) return ECHO_TEXTURE;
         return knight.isTransformed() ? PHASE_2_TEXTURE : super.getTextureResource(knight);
     }
 

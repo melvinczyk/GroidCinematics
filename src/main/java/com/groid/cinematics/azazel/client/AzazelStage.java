@@ -26,7 +26,7 @@ import java.util.List;
  * What the Chariot's scenes share: the set's floor and frame, easing, the actor and how it is drawn, the congregation, and Azazel's
  * condensed power as the pack shows it (Apotheosis's, Apotheotic Additions' and Fallen Gems' own icons, tools/gen_azazel_assets.py).
  */
-final class AzazelStage {
+public final class AzazelStage {
     /** The world's elements, condensed: Apotheosis's own gems, as the player first finds them. */
     static final String[] ELEMENT_GEMS = {"solar", "lunar", "inferno", "lightning", "forest", "earth", "endersurge", "splendor", "warlord", "samurai",
             "royalty", "guardian", "tyrannical", "queen", "mageslayer", "slipstream", "blood_lord", "brawlers", "combatant", "breach", "ballast"};
@@ -128,7 +128,7 @@ final class AzazelStage {
 
     /** A client-only Chariot to film (made once a scene), lit gold and awake. */
     @Nullable
-    static AzazelEntity actor(int phase) {
+    public static AzazelEntity actor(int phase) {
         Entity e = Ghost.actor("netherman:azazel", "azazel_cine");
         if (!(e instanceof AzazelEntity a)) return null;
         a.getEntityData().set(AzazelEntity.IS_AGGRO, true);
@@ -138,7 +138,7 @@ final class AzazelStage {
     }
 
     /** Draws the actor at {@code pos} turned to {@code yaw}, {@code scale} times his size, performing {@code frame}. */
-    static void drawActor(@Nullable AzazelEntity e, Vec3 pos, float yaw, float scale, AzazelAnims.Frame frame, PoseStack ps,
+    public static void drawActor(@Nullable AzazelEntity e, Vec3 pos, float yaw, float scale, AzazelAnims.Frame frame, PoseStack ps,
                           MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         if (e == null) return;
         e.setPos(pos.x, pos.y, pos.z);
@@ -168,7 +168,7 @@ final class AzazelStage {
     }
 
     /** The mask's centre for an actor standing at {@code pos} (the rig's body is 47 px up). */
-    static Vec3 face(Vec3 pos, float scale) {
+    public static Vec3 face(Vec3 pos, float scale) {
         return pos.add(0, 2.94 * scale, 0);
     }
 
