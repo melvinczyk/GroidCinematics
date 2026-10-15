@@ -35,7 +35,12 @@ public final class HelvarAura {
                     if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL, p.x, p.y, p.z, 0, 0.04, 0);
                 }
                 float pulse = 0.7F + 0.3F * Mth.sin(time * 0.12F);
-                HelvarFx.light(pose, buffers, cam, h.position().add(0, 1.3, 0), 6.5F * pulse, HelvarFx.argbA(0x6FE0FF, 0.10F), HelvarFx.GLOW, 0);
+                HelvarFx.light(pose, buffers, cam, h.position().add(0, 1.3, 0), 6.5F * pulse, HelvarFx.argbA(0x6FE0FF, 0.16F), HelvarFx.GLOW, 0);
+                // the souls he keeps, turning slowly round him, and his seal faint under his feet
+                Vec3 ch = HelvarStage.chest(h);
+                com.groid.cinematics.client.HelvarFxDraw.orbitFaces(buffers, pose, cam, ch, 2.4, time, 7, 0.3, 0.04, 0.55F, h.getId());
+                com.groid.cinematics.client.HelvarFxDraw.orbitFaces(buffers, pose, cam, ch.add(0, 1.4, 0), 1.7, time, 5, -0.6, -0.06, 0.45F, h.getId() + 3);
+                com.groid.cinematics.client.HelvarFxDraw.seal(buffers, pose, cam, h.position().add(0, 0.05, 0), 3.0, time * 0.008, 0x4FB4FF, 0.35F * pulse);
             }
             float throb = 0.75F + 0.25F * Mth.sin(time * 0.21F + h.getId()) * Mth.sin(time * 0.13F);
             Vec3 eyes = HelvarStage.eyes(h);
