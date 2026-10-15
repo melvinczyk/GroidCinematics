@@ -90,6 +90,11 @@ public final class WispHearing {
     }
 
     /** How well this reading fits what the Wisp understands (0..~2). */
+    /** How much sense heard words make, for Whisper's second, closer reading: {@link #fit}, or 1 for words not said to the Wisp (chatter is not worth reading twice). */
+    public static double sense(String text) {
+        return WispTalk.addressed(WispTalk.voiceFix(WispBattleTalk.canon(correct(text)))) ? fit(text) : 1;
+    }
+
     static double fit(String text) {
         String fixed = WispTalk.voiceFix(WispBattleTalk.canon(correct(text)));
         double s = 0;
