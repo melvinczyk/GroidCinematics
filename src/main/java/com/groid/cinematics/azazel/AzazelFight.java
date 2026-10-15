@@ -3,9 +3,11 @@ package com.groid.cinematics.azazel;
 import com.benji.netherman.NetherExp;
 import com.benji.netherman.entity.AzazelEntity;
 import com.benji.netherman.entity.AzazelSpikeEntity;
+import com.benji.netherman.entity.AzazelSpikesProjectileEntity;
 import com.benji.netherman.entity.StatueBossunitEntity;
 import com.benji.netherman.entity.StatueEntity;
 import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.net.CineNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -25,9 +27,11 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.network.PacketDistributor;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
@@ -63,18 +67,34 @@ public final class AzazelFight {
     private static final int[] REST = {130, 95, 45};
     private static final double RANGE = 48;
     private static final int STATUE_CAP = 12;
+    private static final int[] SUMMON = {900, 700, 520};
 
     private record Task(long at, Runnable run) {}
 
     private record Zone(Vec3 at, double r, long from, long until) {}
 
+    /** Where a statue fell: it rises again (once, at half health) unless one of you stands in the sigil for two seconds. */
+    private static final class Sigil {
+        final Vec3 at;
+        final long until;
+        int held;
+
+        Sigil(Vec3 at, long until) {
+            this.at = at;
+            this.until = until;
+        }
+    }
+
+    private static final String KEEPER = "GroidGemKeeper", RISEN = "GroidRisen";
+
     private static final class State {
         final List<Task> tasks = new ArrayList<>();
         final List<Zone> zones = new ArrayList<>();
-        long next, busyUntil, wardCheck, nextGem, nextApo, lastHurt, openUntil;
+        final List<Sigil> sigils = new ArrayList<>();
+        long next, busyUntil, wardCheck, nextGem, nextApo, nextSummon, lastHurt, openUntil;
         int move = -1, lastPhase;
         int apoGen;
-        boolean wardUp, enraged;
+        boolean wardUp, keeperUp, enraged;
     }
 
     private static final Map<AzazelEntity, State> STATES = new WeakHashMap<>();
@@ -87,6 +107,11 @@ public final class AzazelFight {
 
     private static State state(AzazelEntity a) {
         return STATES.computeIfAbsent(a, k -> new State());
+    }
+
+    /** The Chariot acts a move: our clip {@code clip} over {@code ticks} ticks, on every client that can see him. */
+    private static void anim(AzazelEntity a, String clip, int ticks) {
+        CineNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> a), new CineNetwork.FightMove(a.getId(), clip, ticks));
     }
 
     @SubscribeEvent
@@ -108,7 +133,7 @@ public final class AzazelFight {
         float dmg = event.getAmount();
         if (level.getGameTime() < s.openUntil) dmg *= 1.35F;
         else if (s.wardUp) {
-            dmg *= CineConfig.AZAZEL_WARD.get().floatValue();
+            dmg *= CineConfig.AZAZEL_WARD.get().floatValue() * (s.keeperUp ? 0.6F : 1F);
             if (level.getGameTime() % 4 == 0) level.sendParticles(BRIGHT, a.getX(), a.getY() + 2, a.getZ(), 6, 1.2, 1.4, 1.2, 0);
         }
         event.setAmount(dmg);
@@ -135,14 +160,17 @@ public final class AzazelFight {
                 } else i++;
             }
             tickZones(level, a, s, now);
+            tickSigils(level, a, s, now);
             List<LivingEntity> statues = statues(level, a);
             if (now >= s.wardCheck) {
                 s.wardCheck = now + 10;
                 s.wardUp = !statues.isEmpty();
+                s.keeperUp = statues.stream().anyMatch(st -> st.getPersistentData().getBoolean(KEEPER));
             }
             if (!fighting(a)) {
                 s.next = Math.max(s.next, now + 60);
                 s.zones.clear();
+                s.sigils.clear();
                 s.tasks.clear();
                 s.apoGen++;
                 continue;
@@ -150,9 +178,10 @@ public final class AzazelFight {
             int phase = Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
             if (phase > s.lastPhase) {
                 s.lastPhase = phase;
-                wave(level, a, 4 + 2 * phase, statues.size());
+                wave(level, a, s, 3 + 2 * phase, statues.size());
                 s.next = Math.max(s.next, now + 80);
                 s.nextApo = now + 400;
+                s.nextSummon = now + 500;
             }
             if (now >= s.nextGem) {
                 s.nextGem = now + 20;
@@ -161,6 +190,13 @@ public final class AzazelFight {
             List<Player> ps = foes(level, a);
             if (ps.isEmpty()) continue;
             s.enraged = now - s.lastHurt > 400;
+            if (s.nextSummon == 0) s.nextSummon = now + 400;
+            if (now >= s.nextSummon && now >= s.busyUntil && statues.size() <= 4) {
+                s.nextSummon = now + SUMMON[phase] + level.random.nextInt(200);
+                s.busyUntil = now + summon(level, a, s, phase, statues.size());
+                s.next = s.busyUntil + 30;
+                continue;
+            }
             if (phase >= 2 && now >= s.nextApo && now >= s.busyUntil) {
                 s.nextApo = now + 520 + level.random.nextInt(200);
                 s.busyUntil = now + apotheosis(level, a, s) + 20;
@@ -201,7 +237,7 @@ public final class AzazelFight {
         return (float) ((ad > 1 ? ad : BASE) * (0.45 + 0.15 * phase));
     }
 
-    private static final int[][] MOVES = {{0, 1, 2, 7, 9}, {0, 1, 2, 3, 4, 5, 7, 8, 9}, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}};
+    private static final int[][] MOVES = {{0, 1, 2, 7, 9, 11}, {0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12}, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}};
 
     /** Chooses the next move (never the same twice running); returns its length in ticks. */
     private static int pick(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
@@ -221,6 +257,9 @@ public final class AzazelFight {
             case 7 -> rush(level, a, s, ps, phase);
             case 8 -> smite(level, a, s, ps, phase);
             case 9 -> cleave(level, a, s, ps, phase);
+            case 10 -> rain(level, a, s, ps, phase);
+            case 11 -> gale(level, a, s, phase);
+            case 12 -> blades(level, a, s, ps, phase);
             default -> CineConfig.AZAZEL_TITHE.get() ? tithe(level, a, s, ps, phase) : judgment(level, a, s, ps, phase);
         };
     }
@@ -231,11 +270,99 @@ public final class AzazelFight {
 
     // ------------------------------------------------------------------ the statues: waves, and what they feed him
 
-    private static void wave(ServerLevel level, AzazelEntity a, int n, int alive) {
+    /** A wave: a rite at each spot, and a Gem-Keeper among them if none stands. */
+    private static void wave(ServerLevel level, AzazelEntity a, State s, int n, int alive) {
         level.playSound(null, a.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 5F, 0.5F);
+        boolean keeper = statues(level, a).stream().noneMatch(st -> st.getPersistentData().getBoolean(KEEPER));
         for (int i = 0; i < n && alive + i < STATUE_CAP; i++) {
             double ang = Math.PI * 2 * i / n;
-            spawnStatue(level, floor(level, a.position().add(Math.cos(ang) * 11, 0, Math.sin(ang) * 11)));
+            rise(level, s, floor(level, a.position().add(Math.cos(ang) * 11, 0, Math.sin(ang) * 11)), keeper && i == 0, false);
+        }
+    }
+
+    /**
+     * A statue rises: a gold ring closes on the spot for two seconds, then it stands up (untouchable for another second and a half). A
+     * Gem-Keeper is the Bossunit, a gold pillar marking it: while it stands his ward is thicker, and its fall opens him.
+     */
+    private static void rise(ServerLevel level, State s, Vec3 pos, boolean keeper, boolean risen) {
+        long now = level.getGameTime();
+        level.playSound(null, BlockPos.containing(pos), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2F, keeper ? 0.5F : 0.9F);
+        for (int t = 0; t < 40; t += 4) {
+            final int tt = t;
+            at(s, now + t, () -> ring(level, pos, 2.6 - 1.6 * tt / 40.0, 16));
+        }
+        at(s, now + 40, () -> {
+            var type = keeper && NetherExp.STATUE_BOSSUNIT.isPresent() ? NetherExp.STATUE_BOSSUNIT.get() : NetherExp.STATUE.isPresent() ? NetherExp.STATUE.get() : null;
+            if (type == null) return;
+            Entity st = type.create(level);
+            if (!(st instanceof LivingEntity le)) return;
+            le.setPos(pos.x, pos.y, pos.z);
+            if (keeper) le.getPersistentData().putBoolean(KEEPER, true);
+            if (risen) le.getPersistentData().putBoolean(RISEN, true);
+            le.setInvulnerable(true);
+            level.addFreshEntity(le);
+            if (risen) le.setHealth(le.getMaxHealth() * 0.5F);
+            level.playSound(null, BlockPos.containing(pos), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.6F);
+            for (int y = 0; y < 8; y++) level.sendParticles(GOLD, pos.x, pos.y + y * 0.4, pos.z, 4, 0.4, 0.1, 0.4, 0);
+            at(s, level.getGameTime() + 30, () -> le.setInvulnerable(false));
+        });
+    }
+
+    /** He calls his statues up between his blows. */
+    private static int summon(ServerLevel level, AzazelEntity a, State s, int phase, int alive) {
+        anim(a, "f_summon", 80);
+        level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4F, 0.5F);
+        boolean keeper = statues(level, a).stream().noneMatch(st -> st.getPersistentData().getBoolean(KEEPER));
+        int n = Math.min(1 + phase + level.random.nextInt(2), STATUE_CAP - alive);
+        for (int i = 0; i < n; i++) {
+            double ang = level.random.nextDouble() * Math.PI * 2, d = 8 + level.random.nextDouble() * 6;
+            rise(level, s, floor(level, a.position().add(Math.cos(ang) * d, 0, Math.sin(ang) * d)), keeper && i == 0, false);
+        }
+        return 70;
+    }
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        LivingEntity v = event.getEntity();
+        if (!on() || !(v.level() instanceof ServerLevel level) || !(v instanceof StatueEntity || v instanceof StatueBossunitEntity)) return;
+        AzazelEntity a = null;
+        for (AzazelEntity c : STATES.keySet()) {
+            if (c.isAlive() && c.level() == level && c.distanceToSqr(v) < RANGE * RANGE) a = c;
+        }
+        if (a == null) return;
+        State s = state(a);
+        long now = level.getGameTime();
+        if (v.getPersistentData().getBoolean(KEEPER)) {
+            // the gem is out of the ward: he is open a few seconds, and what he was feeding on is gone
+            s.openUntil = now + 100;
+            s.apoGen++;
+            level.playSound(null, v.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 5F, 0.5F);
+            for (int i = 0; i < 4; i++) ring(level, floor(level, v.position()).add(0, i * 0.5, 0), 2 + i * 1.5, 40);
+            return;
+        }
+        if (v.getPersistentData().getBoolean(RISEN)) return;
+        s.sigils.add(new Sigil(floor(level, v.position()), now + 160));
+    }
+
+    private static void tickSigils(ServerLevel level, AzazelEntity a, State s, long now) {
+        for (var it = s.sigils.iterator(); it.hasNext(); ) {
+            Sigil g = it.next();
+            if (now >= g.until) {
+                it.remove();
+                if (fighting(a)) rise(level, s, g.at, false, true);
+                continue;
+            }
+            if (now % 5 != 0) continue;
+            ring(level, g.at, 2.2, 18);
+            ring(level, g.at.add(0, 0.3, 0), 1.2 + (now % 20) * 0.05, 10);
+            boolean on = false;
+            for (Player p : level.players()) if (p.isAlive() && !p.isSpectator() && p.position().subtract(g.at).horizontalDistance() < 2.2) on = true;
+            g.held = on ? g.held + 5 : Math.max(0, g.held - 5);
+            if (g.held >= 40) {
+                it.remove();
+                level.playSound(null, BlockPos.containing(g.at), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
+                for (int i = 0; i < 3; i++) ring(level, g.at.add(0, i * 0.4, 0), 1 + i, 24);
+            }
         }
     }
 
@@ -271,6 +398,7 @@ public final class AzazelFight {
     /** A ring closes under each of you; the pillar takes whoever has not moved. */
     private static int judgment(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_cast", 36 - phase * 4 + (1 + phase) * 22 + 10);
         int rings = 1 + phase;
         int warn = 36 - phase * 4;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.6F);
@@ -312,6 +440,7 @@ public final class AzazelFight {
     /** His wings come down; a ring of gold runs out across the floor and takes everyone standing on it. */
     private static int wake(ServerLevel level, AzazelEntity a, State s, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_strike", Math.round((34 - phase * 4) / 0.66F));
         int reach = 17 + phase * 2;
         float dmg = damage(a, phase);
         Vec3 c = floor(level, a.position());
@@ -336,6 +465,7 @@ public final class AzazelFight {
     /** "Kneel.": the glow under each of you holds you to the floor, if you are still on it when it closes. */
     private static int kneel(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_summon", 34 - phase * 4 + 20);
         int warn = 34 - phase * 4;
         float dmg = damage(a, phase) * 0.6F;
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 3F, 0.5F);
@@ -366,6 +496,7 @@ public final class AzazelFight {
     /** The power in the hall is drawn into him, pulling at you, and let go. */
     private static int condense(ServerLevel level, AzazelEntity a, State s, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_gather", Math.round((70 - phase * 10) / 0.88F));
         int wind = 70 - phase * 10;
         double reach = 8 + phase;
         float dmg = damage(a, phase) * 1.6F;
@@ -401,6 +532,7 @@ public final class AzazelFight {
      */
     private static int chains(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_summon", 80);
         List<Player> pool = new ArrayList<>(ps);
         int n = Math.min(pool.size(), 1 + phase / 2);
         level.playSound(null, a.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 4F, 0.5F);
@@ -457,6 +589,7 @@ public final class AzazelFight {
     /** Gold fire left burning on the floor, shown first: the arena shrinks as it goes on. */
     private static int ground(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_cast", 50);
         int n = 3 + phase * 2;
         level.playSound(null, a.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 3F, 0.5F);
         for (int i = 0; i < n; i++) {
@@ -497,6 +630,7 @@ public final class AzazelFight {
     /** "Every blade you break gives my power back as dust": a ring under one of you that wears the armour it strikes. */
     private static int tithe(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_cast", 60);
         Player p = ps.get(level.random.nextInt(ps.size()));
         Vec3 at = floor(level, p.position());
         int warn = 40;
@@ -528,6 +662,7 @@ public final class AzazelFight {
      */
     private static int apotheosis(ServerLevel level, AzazelEntity a, State s) {
         long now = level.getGameTime();
+        anim(a, "f_gather", 125);
         int gen = ++s.apoGen;
         int wind = 110;
         int have = statues(level, a).size();
@@ -607,6 +742,7 @@ public final class AzazelFight {
     /** Wheel Rush: a lane is drawn from him through a player, and he charges down it (jump the slam at its end, or leave the lane). */
     private static int rush(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_charge", 36 - phase * 6 + 14 + 14);
         Player p = ps.get(level.random.nextInt(ps.size()));
         Vec3 from = a.position();
         Vec3 dir = flat(p.position().subtract(from));
@@ -649,6 +785,7 @@ public final class AzazelFight {
     /** Smite: the mod's spikes follow one of you, five in a row (two of you, from the Mask Falls), each where you now stand. */
     private static int smite(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
+        anim(a, "f_cast", 115);
         List<Player> pool = new ArrayList<>(ps);
         int n = Math.min(pool.size(), 1 + phase / 2);
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.8F);
@@ -683,6 +820,7 @@ public final class AzazelFight {
             at(s, start, () -> {
                 Vec3 dir = flat(nearest(a, ps).position().subtract(a.position()));
                 face(a, dir);
+                anim(a, "f_strike", Math.round(warn / 0.66F));
                 level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.6F);
                 Vec3 o = floor(level, a.position());
                 for (int t = 0; t < warn; t += 3) {
@@ -713,6 +851,96 @@ public final class AzazelFight {
                 level.sendParticles(GOLD, o.x + Math.cos(ang) * q, o.y + 0.15, o.z + Math.sin(ang) * q, 1, 0, 0, 0, 0);
             }
         }
+    }
+
+    /** Gilded Rain: marks all over the arena (most of them on you), each struck by a falling column of gold a moment after. */
+    private static int rain(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
+        long now = level.getGameTime();
+        int n = 8 + phase * 5;
+        float dmg = damage(a, phase) * 0.7F;
+        anim(a, "f_cast", 28 + n * 3 + 10);
+        level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4F, 0.7F);
+        for (int i = 0; i < n; i++) {
+            Player p = ps.get(level.random.nextInt(ps.size()));
+            double spread = i < n / 2 ? 2 : 9;
+            Vec3 spot = floor(level, p.position().add((level.random.nextDouble() - 0.5) * spread * 2, 0, (level.random.nextDouble() - 0.5) * spread * 2));
+            long land = now + 28 + i * 3L;
+            for (long t = land - 28; t < land; t += 5) at(s, t, () -> ring(level, spot, 1.8, 12));
+            at(s, land - 6, () -> {
+                for (int y = 0; y < 24; y++) level.sendParticles(BRIGHT, spot.x, spot.y + y * 0.7, spot.z, 1, 0.1, 0, 0.1, 0);
+            });
+            at(s, land, () -> {
+                level.playSound(null, BlockPos.containing(spot), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.8F, 1.6F);
+                ring(level, spot, 1.8, 24);
+                for (LivingEntity v : near(level, a, spot, 1.8, 3)) hit(a, v, dmg, spot, 0.4, 0.5);
+            });
+        }
+        return 28 + n * 3 + 10;
+    }
+
+    /** Wing Gale: a wind-up all round him, then everything within fourteen blocks is thrown outward. Take the throw to the edge, not the fire. */
+    private static int gale(ServerLevel level, AzazelEntity a, State s, int phase) {
+        long now = level.getGameTime();
+        int warn = 30 - phase * 4;
+        float dmg = damage(a, phase) * 0.5F;
+        anim(a, "f_strike", Math.round(warn / 0.66F));
+        level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 5F, 0.5F);
+        for (int t = 0; t < warn; t += 3) {
+            final int tt = t;
+            at(s, now + t, () -> {
+                Vec3 c = floor(level, a.position());
+                ring(level, c, 14 - 11.0 * tt / warn, 40);
+            });
+        }
+        at(s, now + warn, () -> {
+            Vec3 c = floor(level, a.position());
+            level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F);
+            for (int r = 3; r <= 15; r += 3) ring(level, c.add(0, 0.5, 0), r, 6 * r);
+            for (LivingEntity v : near(level, a, c, 15, 4)) {
+                hit(a, v, dmg, c, 2.6, 0.35);
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            }
+        });
+        return warn + 20;
+    }
+
+    /** Orbit Blades: the mod's own spikes circle him (two rings), then every one that is left flies at the nearest of you. */
+    private static int blades(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
+        long now = level.getGameTime();
+        int n = 6 + phase * 2;
+        anim(a, "f_cast", 150);
+        level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4F, 0.9F);
+        List<AzazelSpikesProjectileEntity> blades = new ArrayList<>();
+        if (NetherExp.SPIKE_PROJECTILE_ENTITY.isPresent()) {
+            for (int i = 0; i < n; i++) {
+                final int idx = i;
+                at(s, now + 10 + i * 3L, () -> {
+                    AzazelSpikesProjectileEntity b = NetherExp.SPIKE_PROJECTILE_ENTITY.get().create(level);
+                    if (b == null) return;
+                    float ang = 360F * idx / n;
+                    b.setOwner(a);
+                    b.setPivotId(a.getId());
+                    b.setOrbitRadius(idx % 2 == 0 ? 5F : 8F);
+                    b.setOrbitAngle(ang);
+                    b.setMode(1);
+                    b.setPos(a.getX(), a.getY() + 0.5, a.getZ());
+                    level.addFreshEntity(b);
+                    blades.add(b);
+                });
+            }
+        }
+        at(s, now + 100, () -> {
+            level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.HOSTILE, 4F, 0.8F);
+            for (AzazelSpikesProjectileEntity b : blades) {
+                if (!b.isAlive()) continue;
+                Player t = null;
+                for (Player p : ps) if (p.isAlive() && (t == null || p.distanceToSqr(b) < t.distanceToSqr(b))) t = p;
+                if (t == null) continue;
+                b.setMode(0);
+                b.setDeltaMovement(t.position().add(0, 1.0, 0).subtract(b.position()).normalize().scale(0.9));
+            }
+        });
+        return 100 + 40;
     }
 
     // ------------------------------------------------------------------ what they share

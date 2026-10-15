@@ -71,6 +71,11 @@ public final class CineNetwork {
         CHANNEL.registerMessage(15, EyeState.class, (m, b) -> b.writeVarInt(m.state()), b -> new EyeState(b.readVarInt()), EyeState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(16, DawnLedger.class, (m, b) -> b.writeVarInt(m.kept()), b -> new DawnLedger(b.readVarInt()), DawnLedger::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(17, LedgerDream.class, (m, b) -> b.writeUtf(m.name()), b -> new LedgerDream(b.readUtf()), LedgerDream::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(19, FightMove.class, (m, b) -> {
+            b.writeVarInt(m.entity());
+            b.writeUtf(m.clip());
+            b.writeVarInt(m.ticks());
+        }, b -> new FightMove(b.readVarInt(), b.readUtf(), b.readVarInt()), FightMove::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(18, KingStir.class, (m, b) -> b.writeVarInt(m.ticks()), b -> new KingStir(b.readVarInt()), KingStir::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
@@ -219,6 +224,14 @@ public final class CineNetwork {
     }
 
     /** The King stirs: the Nether shakes and ash falls for {@code ticks}. */
+    /** The Divine Chariot does a move in his fight: the client poses him with our clip {@code clip} over {@code ticks} ticks (AzazelCineModel). */
+    public record FightMove(int entity, String clip, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.azazel.client.FightMoves.start(entity, clip, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
     public record KingStir(int ticks) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.KingStirFx.start(ticks)));

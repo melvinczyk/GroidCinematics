@@ -216,6 +216,52 @@ def _(t):
     return add(DROOP, {**shiver, 'main_p': (0, -0.8 * s, 0), 'ring': (0, 0, 5.625 * t)})
 
 
+
+# ---------------------------------------------------------------- fight clips (played over the real entity; the blow lands ~0.66 of the way in)
+STRIKE_BACK = pose(wings((-40, -20), -20, -14, upper=(-6, -12), lower=(0, 8)), main=(-14, 0, 0), mask=(-6, 0, 0))
+CHARGE = pose(wings((-60, 14), -36, -26, upper=(-8, 0), lower=(0, 8)), main=(28, 0, 0), mask=(12, 0, 0))
+
+
+@clip('f_strike', 1.6)
+def _(t):
+    """Wings drawn back, held a breath, then cut forward all at once (cleave, wake, gale; the blow at 1.05)."""
+    p = timeline([(0, SPREAD, 'smooth'), (0.7, STRIKE_BACK, 'out'), (0.98, STRIKE_BACK, 'linear'), (1.05, MANTLE, 'in'),
+                  (1.25, MANTLE, 'linear'), (1.6, SPREAD, 'smooth')])(t)
+    return add(p, {'ring': (0, 0, 360 * ease('out', t / 1.6)), 'mask': (0, 0, 3 * math.sin(t * 50) * max(0, 1 - abs(t - 1.0) / 0.3))})
+
+
+@clip('f_charge', 2.0)
+def _(t):
+    """Leaning into the charge, the wings swept back, the wheel racing."""
+    p = timeline([(0, SPREAD, 'smooth'), (0.5, CHARGE, 'out'), (1.6, CHARGE, 'linear'), (2.0, SPREAD, 'smooth')])(t)
+    return add(p, {'ring': (0, 0, 1080 * t), 'nimb': (0, 0, -540 * t), 'main_p': (0, 0, 1.5 * math.sin(t * 40))})
+
+
+@clip('f_cast', 2.4)
+def _(t):
+    """Wings raised into the arch, the mask lifted; the wheel turning up (judgment, smite, rain, blades)."""
+    p = timeline([(0, SPREAD, 'smooth'), (0.5, HIGH, 'out'), (1.9, HIGH, 'linear'), (2.4, SPREAD, 'smooth')])(t)
+    s = math.sin(2 * math.pi * t / 1.2)
+    return add(p, {**beat(t, 1.2, 5, 5, 6, lift=3), 'mask': (-8 * ease('out', t / 0.6), 0, 0), 'main_p': (0, 1.4 * s, 0),
+                   'ring': (0, 0, 540 * t), 'nimb': (0, 0, 4 * s)})
+
+
+@clip('f_gather', 5.5)
+def _(t):
+    """The power drawn in: the wings close round him tighter and tighter, the wheel accelerating, then flung wide (the release at 4.85)."""
+    p = timeline([(0, SPREAD, 'smooth'), (1.2, MANTLE, 'smooth'), (4.2, COCOON_TIGHT, 'smooth'), (4.7, COCOON_TIGHT, 'linear'),
+                  (4.85, FLARE, 'out'), (5.5, SPREAD, 'smooth')])(t)
+    tremble = 1.4 * min(1, t / 4.0) * math.sin(t * 38)
+    return add(p, {'ring': (0, 0, 60 * t * t), 'nimb': (0, 0, -30 * t * t), 'main_p': (0, 0.5 * tremble, 0), 'mask': (0, 0, tremble * 2)})
+
+
+@clip('f_summon', 3.0)
+def _(t):
+    """Both arms of the wings brought down over the floor, pulsing, as he calls the statues up."""
+    p = timeline([(0, SPREAD, 'smooth'), (0.6, HIGH, 'out'), (2.4, HIGH, 'linear'), (3.0, SPREAD, 'smooth')])(t)
+    return add(p, {**beat(t, 1.5, 12, 10, 8, lift=5), 'main': (10 * ease('out', t / 0.8), 0, 0), 'ring': (0, 0, 200 * t)})
+
+
 # ---------------------------------------------------------------- output
 def r3(v):
     return [round(float(x), 3) for x in v]
