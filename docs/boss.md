@@ -16,12 +16,16 @@ Azazel (`azazel_human`, Overworld Maze) is below (0.15.0, branch `claude/true-az
 | The Mind Broken | `azazel_fall` | its death (state 9), or any instant kill | done |
 | Mercy offer (hand over a weapon, it leaves) | none | the mod's own, left as is | untouched |
 
-### The fight (`AzazelFight`, branch `claude/azazel-harder`, config `netherman.azazel_*`)
-The mod's Chariot prays while his statues are killed, so the fight was only that. Now he strikes himself, one move at a time (rest 7 / 5.5 / 4 s
-by phase), each shown on the floor first: **Gilded Judgment** (gold rings close under each player, pillar after; 2 rings from the Mask Cracks, 3 from the
-Mask Falls), **Wing Wake** (ring across the floor, jump it), **Condense** (from the Mask Cracks: a pull into him, then a blast). Also x2.5 health (phases are by
-percent), a cap of 2.5% of his health on any one blow, x0.5 damage taken while any of his statues stand, statues with x2 health and x1.5 damage. Untested in-game
-as of writing; gold dust particles are a placeholder for proper FX like Helvar's.
+### The fight (`AzazelFight`, branch `claude/azazel-harder`, config `netherman.azazel_hard` / `azazel_ward` / `azazel_tithe`)
+The mod's Chariot prays while his statues are killed, so the fight was only that. Now he strikes himself, one move at a time, shown on the floor first,
+**no on-screen text** (the Wisp talks). Health, hit caps and damage are the server's (kubejs), not ours. Particles are vanilla dust, no textures of ours.
+- Phase 0: Gilded Judgment (rings then pillar), Wing Wake (jump it), Kneel (glow holds you down). Statues alive 20 s feed him (heal + gold thread).
+- Mask Cracks: Condense (pull then blast), Chains (statue rises beside a player, drag to him; kill it to break; 12 s then pulled and struck),
+  Gilded Ground (gold fire patches, 14 s), the Tithe (armour wear; off by default).
+- Mask Falls: rests 130 / 95 / 45 ticks, 2 chains, 3 judgment rings, **Apotheosis** every ~26-36 s (5 s gather fed by 3 statues; wall or >38 blocks stops it,
+  killing every statue fizzles it and leaves him open x1.35 for 7 s; otherwise 60% of your max health).
+- A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
+Untested in-game.
 
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
 
