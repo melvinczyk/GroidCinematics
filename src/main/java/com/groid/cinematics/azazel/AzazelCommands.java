@@ -110,6 +110,29 @@ public final class AzazelCommands {
                                     AzazelTrueDirector.quiet = false;
                                     return 1;
                                 }))))
+                .then(Commands.literal("move")
+                        .then(Commands.argument("name", StringArgumentType.word())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(AzazelFight.NAMES, b))
+                                .executes(ctx -> move(ctx.getSource(), StringArgumentType.getString(ctx, "name"), -1))
+                                .then(Commands.argument("phase", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 2)).executes(ctx ->
+                                        move(ctx.getSource(), StringArgumentType.getString(ctx, "name"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "phase"))))))
+                .then(Commands.literal("auto")
+                        .then(Commands.literal("on").executes(ctx -> {
+                            AzazelFight.manual = false;
+                            return 1;
+                        }))
+                        .then(Commands.literal("off").executes(ctx -> {
+                            AzazelFight.manual = true;
+                            return 1;
+                        })))
+                .then(Commands.literal("aggro").executes(ctx -> {
+                    var a = nearest(ctx.getSource());
+                    if (a == null) return 0;
+                    a.getEntityData().set(AzazelEntity.IS_AGGRO, true);
+                    var pl = ctx.getSource().getPlayer();
+                    if (pl != null) a.setTarget(pl);
+                    return 1;
+                }))
                 .then(Commands.literal("quiet")
                         .then(Commands.literal("on").executes(ctx -> {
                             AzazelDirector.quiet = true;
@@ -136,6 +159,18 @@ public final class AzazelCommands {
         a.getEntityData().set(com.benji.netherman.entity.AzazelHumanEntity.BOSS_STATE, state);
         a.getEntityData().set(com.benji.netherman.entity.AzazelHumanEntity.DIALOGUE_TICK, 0);
         return 1;
+    }
+
+    private static int move(CommandSourceStack src, String name, int phase) {
+        var a = nearest(src);
+        if (a == null) return 0;
+        int len = AzazelFight.force(a, name, phase);
+        if (len < 0) {
+            src.sendFailure(Component.literal("No such move, or no one in range of him."));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal(name + ": " + len + " ticks"), false);
+        return len;
     }
 
     private static AzazelEntity nearest(CommandSourceStack src) {

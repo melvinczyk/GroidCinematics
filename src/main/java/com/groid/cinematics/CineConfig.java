@@ -51,6 +51,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
+    public static final ForgeConfigSpec.BooleanValue AZAZEL_HARD;
+    public static final ForgeConfigSpec.DoubleValue AZAZEL_WARD;
+    public static final ForgeConfigSpec.BooleanValue AZAZEL_TITHE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
     public static final ForgeConfigSpec.BooleanValue FAIRKEEPERS;
     /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
@@ -222,6 +225,11 @@ public final class CineConfig {
                 .define("azazel", true);
         AZAZEL_TRUE = b.comment("The True Azazel (his body, in the Maze): the Sleeper Wakes (his mask used on him), the choice (Bow or Refuse), two phases and the Hand Opens (his death).")
                 .define("azazel_true", true);
+        AZAZEL_HARD = b.comment("The Divine Chariot fights back himself (Judgment, Wing Wake, Kneel, Condense, Chains, Gilded Ground, Apotheosis), chains, gilded ground, Apotheosis, waves of statues, a ward while his statues stand. Health and damage are the server's (kubejs). Off: the mod's fight untouched.")
+                .define("azazel_hard", true);
+        AZAZEL_TITHE = b.comment("The Tithe: a telegraphed blow that also wears down the armour it hits (\"every blade you break gives my power back as dust\"). Off by default; it costs players gear.")
+                .define("azazel_tithe", false);
+        AZAZEL_WARD = b.comment("Damage the Chariot takes while any of his statues stand (1 = no ward).").defineInRange("azazel_ward", 0.5, 0.05, 1.0);
         b.pop();
         b.push("dungeonnowloading");
         FAIRKEEPERS = b.comment("The Fairkeepers, Boros and Ouros: the Duel of Duality (a Serpent Caller woken, by the Redstone Idol or any other way).")

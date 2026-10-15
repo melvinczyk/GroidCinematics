@@ -52,6 +52,10 @@ public final class AzazelShots {
         boolean all = mode.equals("azazel");
         rite();
         descent(1);
+        if (mode.equals("azazelfight")) {
+            fight();
+            return;
+        }
         if (all || mode.equals("azazelfall") || mode.equals("azazelphase")) {
             phases();
         }
@@ -66,6 +70,61 @@ public final class AzazelShots {
             summonAgain();
             descent(3);
             death(2);
+        }
+    }
+
+    /** Every move of the fight, forced one at a time (the Chariot aggro, his own choosing off), three frames each, the state in the log. */
+    private static void fight() {
+        final String vantage = "tp @s " + RX + ".5 " + (floor + 5) + " " + (RZ + 15) + ".5 180 22";
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groidcine azazel auto off");
+            AutoShot.cmd(p, "groidcine azazel aggro");
+            // no Resistance: the damage of every move is read from the log; a big health pool and regeneration keep the test going
+            cmd(p, "effect clear @s minecraft:resistance");
+            cmd(p, "attribute @s minecraft:generic.max_health base 400");
+            cmd(p, "effect give @s minecraft:instant_health 5 20 true");
+            cmd(p, vantage);
+            return true;
+        });
+        AutoShot.wait(60);
+        String[] moves = com.groid.cinematics.azazel.AzazelFight.NAMES;
+        int[] at = {20, 48, 80};
+        for (int ph = 0; ph <= 2; ph += 1) {
+            final int phase = ph;
+            for (String mv : moves) {
+                if (mv.equals("tithe")) continue;
+                if (phase > 0 && !(mv.equals("rush") || mv.equals("smite") || mv.equals("cleave") || mv.equals("blades") || mv.equals("chains") || mv.equals("rain")
+                        || (phase == 2 && mv.equals("apotheosis")))) continue;
+                if (phase == 0 && mv.equals("apotheosis")) continue;
+                AutoShot.step((mc, p) -> {
+                    cmd(p, vantage);
+                    AutoShot.cmd(p, "groidcine azazel move " + mv + " " + phase);
+                    return true;
+                });
+                int last = 0;
+                for (int t : at) {
+                    AutoShot.wait(t - last - 2);
+                    last = t;
+                    final int tt = t;
+                    AutoShot.step((mc, p) -> {
+                        cmd(p, vantage);
+                        return true;
+                    });
+                    AutoShot.wait(2);
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.grab(mc, "az_fight_p" + phase + "_" + mv + "_" + tt + ".png");
+                        return true;
+                    });
+                }
+                AutoShot.wait(mv.equals("apotheosis") ? 100 : 60);
+                AutoShot.step((mc, p) -> {
+                    for (var a : com.groid.cinematics.azazel.AzazelDirector.near(p, 80)) {
+                        GroidCinematics.LOG.info("[autoshot] after {} p{}: chariot health {}/{} player health {}", mv, phase, a.getHealth(), a.getMaxHealth(), p.getHealth());
+                    }
+                    cmd(p, "effect give @s minecraft:instant_health 5 20 true");
+                    return true;
+                });
+            }
         }
     }
 

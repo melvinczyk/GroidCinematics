@@ -22,7 +22,8 @@ public final class AzazelCineModel extends AzazelModel {
     public void setCustomAnimations(AzazelEntity e, long instanceId, AnimationState<AzazelEntity> state) {
         super.setCustomAnimations(e, instanceId, state);
         AzazelAnims.Frame f = frame;
-        if (e != actor || f == null || f.weight <= 0) return;
+        if (e != actor || f == null) f = FightMoves.frame(e, state.getPartialTick());
+        if (f == null || f.weight <= 0) return;
         float w = Mth.clamp(f.weight, 0, 1);
         for (CoreGeoBone b : getAnimationProcessor().getRegisteredBones()) {
             float[] v = f.bones.get(b.getName());

@@ -16,6 +16,21 @@ Azazel (`azazel_human`, Overworld Maze) is below (0.15.0, branch `claude/true-az
 | The Mind Broken | `azazel_fall` | its death (state 9), or any instant kill | done |
 | Mercy offer (hand over a weapon, it leaves) | none | the mod's own, left as is | untouched |
 
+### The fight (`AzazelFight`, branch `claude/azazel-harder`, config `netherman.azazel_hard` / `azazel_ward` / `azazel_tithe`)
+The mod's Chariot prays while his statues are killed, so the fight was only that. Now he strikes himself, one move at a time, shown on the floor first,
+**no on-screen text** (the Wisp talks). Health, hit caps and damage are the server's (kubejs), not ours. Judgment and the Tithe use the mod's own `AzazelSpikeEntity` (its model, texture and animation; its damage is the server's `HUMAN_SPIKE_DAMAGE`); the rings are vanilla dust, no textures of ours.
+- Phase 0: Gilded Judgment (rings then pillar), Wing Wake (jump it), Kneel (glow holds you down). Statues alive 20 s feed him (heal + gold thread).
+- Mask Cracks: Condense (pull then blast), Chains (statue rises beside a player, drag to him; kill it to break; 12 s then pulled and struck),
+  Gilded Ground (gold fire patches, 14 s), the Tithe (armour wear; off by default).
+- Mask Falls: rests 130 / 95 / 45 ticks, 2 chains, 3 judgment rings, **Apotheosis** every ~26-36 s (5 s gather fed by 3 statues; wall or >38 blocks stops it,
+  killing every statue fizzles it and leaves him open x1.35 for 7 s; otherwise 60% of your max health).
+- He comes for you himself (all phases; Smite from the Mask Cracks): **Wheel Rush** (a lane drawn through a player, he charges down it, slam at the end), **Smite** (the mod's spikes follow one player, five in a row), **Wing Cleave** (a gold fan, then his wings cut it; twice from the Mask Falls). Our hits are `mobAttack(Azazel)` scaled from his own attack_damage, so the datapack's armor shred/pierce (`Boss Base Armor.zip`, tier 5) applies.
+- More: **Gilded Rain** (marked columns of gold all over the arena), **Wing Gale** (everything within 14 blocks thrown outward), **Orbit Blades** (the mod's `AzazelSpikesProjectileEntity` circles him in two rings, then flies at you).
+- **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
+- **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
+- A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
+Untested in-game.
+
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
 
 - **Rite:** place any block beside a Blackstone Socle (`netherman:nether_spawner`) ringed by 4 gold blocks (N/E/S/W) and 4 ancient debris
