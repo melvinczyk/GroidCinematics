@@ -25,6 +25,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
+    public static final ForgeConfigSpec.BooleanValue HAND_CALLING;
+    public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE;
+    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
     public static final ForgeConfigSpec.IntValue PALE_MIN_HEAT, PALE_COOLDOWN;
     public static final ForgeConfigSpec.DoubleValue PALE_HEALTH, PALE_DAMAGE, PALE_DRAIN;
@@ -51,7 +54,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue TREMORZILLA_SCALE;
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_DISTANCE;
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_CHANCE;
-    public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
+    public static final ForgeConfigSpec.BooleanValue OBLITERATOR, HUNT;
+    public static final ForgeConfigSpec.DoubleValue HUNT_SCAN_SECONDS, HUNT_SIGHT;
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
@@ -200,6 +204,18 @@ public final class CineConfig {
         KING_MINUTES = b.comment("About this many minutes pass between stirrings of the King while a player is in the Nether.").defineInRange("kingStirMinutes", 25, 1, 1440);
         LEDGER_DREAMS = b.comment("On waking after an Eye night a short wordless dream of the ledger (the player's name half written). At most one a night.").define("ledgerDreams", true);
         b.pop();
+        b.push("openHand");
+        HAND_HARDNESS = b.comment("The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.")
+                .defineInRange("handHardness", 1.0, 0.25, 4.0);
+        HAND_CALLING = b.comment("The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid world calling).").define("calling", true);
+        HAND_CALLING_CHANCE = b.comment("The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).")
+                .defineInRange("callingChance", 0.35, 0.0, 1.0);
+        HAND_CALLING_MAX = b.comment("Most altars in the world at once.").defineInRange("callingMax", 2, 1, 8);
+        HAND_RITE_SECONDS = b.comment("Seconds the rite takes when nobody interferes (breaking a seal sets it back).").defineInRange("riteSeconds", 120, 20, 1800);
+        HAND_CALLING_RADIUS = b.comment("Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.").defineInRange("callingRadius", 52, 12, 120);
+        HAND_CALLING_GROW_SECONDS = b.comment("Seconds the Hierophant needs to stand for the altar's ground to reach its full radius.").defineInRange("callingGrowSeconds", 600, 60, 7200);
+        HAND_CALLING_GUARDS = b.comment("Most of the cult's guards (Occultores, Seepings, Weavers) alive round one altar at once.").defineInRange("callingGuards", 14, 2, 60);
+        b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")
                 .define("ignis", true);
@@ -226,6 +242,10 @@ public final class CineConfig {
         b.push("legendary_monsters");
         OBLITERATOR = b.comment("The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.")
                 .define("obliterator", true);
+        HUNT = b.comment("The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.")
+                .define("hunt", true);
+        HUNT_SCAN_SECONDS = b.comment("Seconds a Watcher must keep a player in sight to mark them.").defineInRange("huntScanSeconds", 3.0, 1.0, 30.0);
+        HUNT_SIGHT = b.comment("The farthest a Watcher sees a player, in blocks.").defineInRange("huntSight", 30.0, 8.0, 128.0);
         PALADIN = b.comment("The Possessed Paladin: the Cursed Oath (the sleeper approached, or one joining the world awake gets the short stinger),"
                         + " Orion (his second phase), and Released (his death).")
                 .define("paladin", true);

@@ -22,6 +22,10 @@ public final class LegendaryCompat {
     public static void init(IEventBus modBus) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.obliterator.ObliteratorDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.paladin.PaladinDirector.class);
+        com.groid.cinematics.compat.legendary.obliterator.hunt.NullEye.register(modBus);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.obliterator.hunt.Watchers.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.obliterator.hunt.Pursuers.class);
+        CineCommand.branch(com.groid.cinematics.compat.legendary.obliterator.hunt.HuntCommands::register);
         com.groid.cinematics.gear.armor.power.Powers.register("paladin", new com.groid.cinematics.compat.legendary.paladin.PaladinPower());
         // the Soul Great Sword, his own: his spin and his smash
         com.groid.cinematics.gear.weapon.Weapons.register(new ResourceLocation("legendary_monsters", "soul_great_sword"),

@@ -1,4 +1,4 @@
-435	
+436	
 507	 
 5	  
 1	    
@@ -680,7 +680,7 @@
 1	)(?![a-z])
 1	))(?![\\\\p{L}\\\\p{N}_])
 1	))|(?<item>
-2	).
+3	).
 1	). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\\n
 1	). Run again with: --setup turbo
 1	). Say 'wisp, ...' in chat.
@@ -731,6 +731,7 @@
 1	, though.
 1	, though. I like shiny things, flowers and cookies.
 1	, total 
+1	, veiled
 1	, who looks real.
 1	, with 
 1	, your 
@@ -750,7 +751,7 @@
 1	--thanks
 1	--threads
 1	--why
-121	.
+124	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -838,6 +839,7 @@
 1	.form.
 1	.geo.json
 2	.groid_whisper
+1	.idle
 1	.ingredients
 2	.jar
 1	.json
@@ -849,6 +851,7 @@
 1	.sub
 1	.switch
 1	.txt
+1	.walk
 1	.wav
 1	.zip
 15	/
@@ -950,6 +953,8 @@
 1	54
 1	540
 1	575
+1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01
+1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a01
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a02
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101
@@ -964,6 +969,7 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a110a
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a2201
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
+1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
 1	60
 1	67
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -1013,12 +1019,15 @@
 1	A Nether lord, far from home. And angry about it.
 1	A Pale Rider's health as a multiple of a Soul Rider's.
 1	A Pale Rider's melee damage as a multiple of a Soul Rider's.
+1	A Pursuer opens a rift.
+1	A Pursuer! Out of a rift, close by. It won't stop.
 1	A Soul Rider far from the player it hunts sends Soul Hounds ahead of it, to run them down.
 1	A Soul Rider hunts one player: you. It comes once his heat on you reaches %d, at night, or any time in the Nether.
 1	A Soul Rider is hunting you, 
 1	A Soul Rider sends two ahead of itself when it's far off.
 1	A Soul Rider. Fell the horse, then mind the knight.
 1	A Titan, fallen.
+1	A Watcher drifts in.
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
 1	A boss? I'll hover near the exit. Supportively.
@@ -1046,6 +1055,7 @@
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
+1	A rift is opening here. It followed you through.
 1	A ruined portal
 1	A sealed singleton. Once gone, it stays gone.
 1	A sealed singleton. Once gone, it's gone.
@@ -1121,6 +1131,7 @@
 1	Alright. We're okay. For now.
 1	Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.
 1	Also: 
+1	An Eye, %s of you. It sees you. Break its line, now.
 1	An ancient city
 1	An apprentice is learning to raise the dead at an altar in the Nether.
 1	An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).
@@ -1308,6 +1319,7 @@
 1	Creative has infinite room. I'll sit this one out.
 2	Creepers are just shy explosions.
 1	Crops are great. They never talk back.
+1	Crossing worlds won't lose it. It's following.
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
 1	Cyan again. It always felt right.
@@ -1560,6 +1572,7 @@
 1	Green. Cosy. A bit creeper, but cosy.
 2	Groid Tremorzilla Ultra
 1	Groid ledger
+1	GroidAlpha
 1	GroidBanner
 1	GroidBarkLast
 1	GroidBarkLow
@@ -1593,6 +1606,7 @@
 1	GroidEyeUntil
 1	GroidForm
 1	GroidGemKeeper
+1	GroidHand
 1	GroidHelvarEcho
 1	GroidHerald
 1	GroidHeraldAt
@@ -1607,6 +1621,8 @@
 1	GroidHoundEvent
 1	GroidHoundFor
 1	GroidHoundUntil
+1	GroidHuntMark
+1	GroidHuntVeil
 2	GroidJunkSeen
 1	GroidKept
 3	GroidKeptArrow
@@ -1619,6 +1635,8 @@
 1	GroidPale
 2	GroidPhase
 1	GroidPowerOf
+1	GroidPursuer
+1	GroidPursuerFor
 1	GroidQuarry
 1	GroidReturned
 2	GroidRider
@@ -1658,6 +1676,7 @@
 1	GroidTzPulseCd
 1	GroidTzUltra
 1	GroidUnit
+1	GroidWatcher
 2	GroidWisp
 1	GroidWispAdoreAt
 4	GroidWispAid
@@ -1803,6 +1822,7 @@
 1	HOLD THE KING
 1	HOLD THE §kGATE
 1	HTTP 
+1	HUNT_
 1	Ha. I'd laugh too, but it comes out as 'bing'.
 1	Ha. Wait, are we laughing at me or with me?
 1	Half of him, and he's still a god. Stay moving.
@@ -1923,6 +1943,7 @@
 1	Heralds: a messenger of the host walks into a village, reads an Edict, and the village is marched on the next night (kill it first to stop it).
 1	Here I come. Try not to sneeze.
 1	Here is 
+1	Here it comes. It has your trail.
 1	Here you go.
 1	Here! Missed me?
 1	Here! What's up?
@@ -2259,7 +2280,9 @@
 1	It has taken a piece of your soul. Kill it to have it back.
 1	It hunts for something sealed. Keep moving.
 1	It hunts you and only you. I'll try to look supportive.
+1	It knows where you went. Another is coming through.
 1	It marked you! Break its guard, quick!
+1	It marked you. They are coming for you now.
 1	It never loses you. Past 110 blocks it rides the soul road. Fell the horse, then mind the knight.
 1	It points. Something else points back.
 1	It re-forms. A ward isn't built to die.
@@ -2403,6 +2426,7 @@
 1	Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
+2	Mark 
 1	Marked.
 1	Marking a mob rests for 
 1	Maybe they'll apologise.
@@ -2460,10 +2484,12 @@
 1	More than I can name here.
 1	Morning! The night shift is clocking off.
 1	Morning. I kept watch. Well, I hovered.
+1	Most altars in the world at once.
 1	Most camps of Helvar's that can stand in a world at once (0: none).
 1	Most drinks of soul debt that can stack on one player.
 1	Most heavy units (Charred knights and revenants, mutants, Soul Knights, ossuaries, beasts) one camp keeps standing at once; no patrol or rally raises more.
 1	Most of a player's maximum health that all the soul-drinking blows of Helvar's host can take, together, in one second (armour does not turn a drink, so a crowd of drinkers would otherwise melt anyone). Past it, a blow lands as an ordinary, armoured one. 0.05 = 5%; 0 = no cap.
+1	Most of the cult's guards (Occultores, Seepings, Weavers) alive round one altar at once.
 1	Mostly I'm afraid of the quiet. Then the noise. It's a whole thing.
 1	Mostly fine. Mostly. There's a bruise, and it's still there.
 1	Mostly harmless: 
@@ -2548,6 +2574,8 @@
 1	No body for '
 1	No boss Tremorzilla within 160 blocks.
 1	No bosses within 
+1	No floor for a Pursuer.
+1	No floor for the Alpha.
 1	No full bosses in range—only minibosses or smaller.
 1	No grave that I know of. You haven't died since I've been watching.
 1	No ground for a 
@@ -2562,6 +2590,7 @@
 1	No problem. Say the word if you want something.
 1	No recipe for 
 1	No respawner block entity at 
+1	No room for a Watcher.
 1	No room to rise nearby.
 1	No room. At all. I'd carry something, but I'm a light.
 1	No sleep. I just dim a little. Don't tell anyone.
@@ -2622,6 +2651,7 @@
 1	Nothing in your hand. I'd feel safer if there were.
 1	Nothing in your pack has a place in your chests: none of them holds that thing or its kind. (I leave your hotbar, gear and food alone.)
 1	Nothing is junk yet
+1	Nothing is looking for you.
 1	Nothing is.
 1	Nothing near you that wants you dead. Enjoy it.
 1	Nothing of his marching that I can feel. Quiet. For now.
@@ -2807,6 +2837,7 @@
 1	Prototype or not, it hits hard.
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
+1	Pursuer! Fight it or run, it follows.
 1	Put away 
 1	Put what back? I haven't brought you anything lately.
 1	Putting back and changing your mind
@@ -2817,6 +2848,7 @@
 1	R
 1	RETURNED
 1	Radius
+1	Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.
 1	Raiders have champions of their own, with names nobody remembers.
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
@@ -2903,6 +2935,7 @@
 1	Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.
 1	Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).
 1	Scales how much tougher each tier makes his soldiers (health, damage, armour, speed). 1 = default, 0 = the old unhardened army, 2 = twice the bonus.
+1	Scanned. Something will hunt you. Find a Null Eye.
 1	Scared? Only of him. And creepers. And being written down.
 2	Scene
 1	Scylla
@@ -2912,6 +2945,7 @@
 1	Scylla. The ocean's neutral guardian. She sealed the Leviathan, and her soul belongs to Helvar for it.
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
+1	Seconds a Watcher must keep a player in sight to mark them.
 1	Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).
 1	Seconds a bearer's raised summon lasts.
 1	Seconds a soul debt lasts unless drunk again.
@@ -2922,6 +2956,8 @@
 1	Seconds between waves (two at a time, up to seven alive) of banner-bearers the Eye sends at a player it sees (0: it sends none).
 1	Seconds the Eye stays open
 1	Seconds the Eye stays open (it also closes at dawn).
+1	Seconds the Hierophant needs to stand for the altar's ground to reach its full radius.
+1	Seconds the rite takes when nobody interferes (breaking a seal sets it back).
 1	See you.
 1	See? Dark is just light that hasn't arrived yet.
 1	See? That wasn't hard. Now, what do you need?
@@ -3077,6 +3113,7 @@
 1	Thanks. That helped.
 1	Thanks. Your 
 1	That 
+1	That Eye is looking at you from the %s. Hide!
 1	That bad?
 1	That looked bad. Fixing.
 1	That looks expensive.
@@ -3147,6 +3184,7 @@
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
+1	The Alpha comes.
 1	The Ancient Remnant. Titan of the dry earth. The Pharaoh worships it.
 1	The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).
 1	The Annihilation Pursuer. The Obliterator's hound, sent when the Dragon fell.
@@ -3155,6 +3193,7 @@
 1	The Builders built it to last.
 1	The Builders left machines and golems behind. Some of them are still on duty.
 1	The Builders' mistake is dead.
+1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid world calling).
 3	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
 1	The Chariot falls. The True Azazel is still down in the Maze.
@@ -3179,6 +3218,7 @@
 1	The Eye is already open.
 1	The Eye is closed (regard 
 1	The Eye opens on 
+1	The Eye saw. Be ready, a Pursuer is on its way.
 1	The Eye: now and then on a night in the Overworld Helvar's closed eye opens over the whole sky and looks for every player who is not under cover.
 1	The Fairkeepers, Boros and Ouros: the Duel of Duality (a Serpent Caller woken, by the Redstone Idol or any other way).
 1	The Fetching is on: hounds are loose. Put walls round you.
@@ -3191,6 +3231,9 @@
 1	The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).
 1	The Harbinger. A mechanical Wither: the Builders' unstable prototype.
 1	The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).
+1	The Hunt Alpha
+1	The Hunt is over.
+1	The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.
 1	The Immortal falls. For a while.
 1	The Immortal. The Great Ward of the Overworld.
 1	The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).
@@ -3198,6 +3241,8 @@
 1	The Leviathan. Titan of the Abyss. Scylla sealed it, with Helvar's help, and paid with her soul.
 1	The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).
 1	The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).
+1	The Mark is gone.
+1	The Mark weakens (
 1	The Monstrosity is down. Whatever it held is stirring.
 1	The Nether has a gatekeeper that grows back.
 1	The Nether has a true ruler. He's scarred and sealed, and someone has the key.
@@ -3211,6 +3256,7 @@
 1	The Obliterator falls back into its nothing. It'll come again.
 1	The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.
 1	The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.
+1	The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.
 1	The Overworld has a ward too, and it doesn't stay dead.
 1	The PALE Rider is hunting you, 
 1	The Pale Knight
@@ -3267,6 +3313,7 @@
 1	The best. Don't tell the others.
 1	The brand breaks.
 1	The captain's last voyage is over.
+1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
 1	The chance, each night, a Herald is sent to a village near a player (0 turns it off).
 1	The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).
 1	The chance, each night, that the Fetching comes (0 turns it off).
@@ -3279,6 +3326,7 @@
 1	The drums will be beaten at dusk and the column will walk until it finds a village.\\n\\nWhat it takes, it keeps. What it loses, I will write again.\\n\\n- the closed eye
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
+1	The farthest a Watcher sees a player, in blocks.
 1	The first Ward is at rest.
 1	The first ward of the Overworld went mad, and a Builder's blade holds it in a dark world.
 1	The fraction of a player's maximum health one drink of a Soul Rider (or its dismounted knight) takes, every half second of its channel (about 6 drinks; each also adds a heart of soul debt). 0.03 = 3%.
@@ -3421,6 +3469,7 @@
 1	VII
 1	VIII
 1	VITALITY ......... 
+1	Veiled for a minute.
 1	Villagers hum at me. I hum back. Quietly.
 1	Villagers. 
 1	Voice chat: sound that is not a voice (keystrokes, clicks, bumps on the desk) is thrown away before speech-to-text, which would otherwise turn it into words. Off: everything goes through.
@@ -3448,6 +3497,7 @@
 1	Was that a joke? I'm laughing. Internally.
 1	Watch the fireballs.
 1	Watch this.
+1	Watcher %s! Get out of its sight or smash it.
 1	Water under the portal.
 1	We ARE the lights.
 1	We got lucky.
@@ -3812,6 +3862,7 @@
 1	[cine] Helvar animations: {}
 1	[cine] Helvar fight {}: {} | {}
 1	[cine] Helvar intro clip {}s:{}
+1	[cine] Helvar is dead to the world: the Closed Door
 1	[cine] Helvar rises as the Echo
 1	[cine] Helvar wakes for {}
 1	[cine] Helvar {} at {}: waiting{}
@@ -4126,7 +4177,7 @@
 4	accumulating
 4	accumulating_end
 2	acropolis
-2	act
+4	act
 1	activate
 4	active
 1	activeBars
@@ -4201,6 +4252,9 @@
 1	all alone
 1	all_bosses
 1	allium
+1	alpha
+1	alpha bite
+1	alpha life
 1	alpha_yeti
 1	alr
 3	alright
@@ -4250,7 +4304,7 @@
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
 1	animals
-5	animation.
+10	animation.
 1	animation.general_stuck
 1	animation.heavy_attack_idle_1
 11	animation.idle1
@@ -4274,7 +4328,7 @@
 1	animations/weapon/empty.animation.json
 2	annihilate
 1	annihilation pursuer
-3	annihilation_pursuer
+4	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -4382,7 +4436,7 @@
 1	assume
 12	at
 1	atm
-19	attack
+26	attack
 1	attack_stomp
 4	attention
 1	attention_mask
@@ -4712,7 +4766,7 @@
 2	blud
 3	blue
 1	blue_orchid
-70	body
+71	body
 2	boi
 2	boii
 1	bond_
@@ -4891,6 +4945,12 @@
 2	call
 1	callback_
 1	called
+1	calling
+1	callingChance
+1	callingGrowSeconds
+1	callingGuards
+1	callingMax
+1	callingRadius
 1	calm
 1	calm bat
 1	calm down
@@ -5408,7 +5468,7 @@
 1	dead_bush
 1	deal
 1	dear
-45	death
+47	death
 1	death count
 1	death.sub
 1	deathTrace
@@ -5682,7 +5742,7 @@
 3	each
 4	earth
 2	easing
-3	east
+4	east
 6	eat
 9	echo
 1	echo:
@@ -5746,6 +5806,7 @@
 1	ember_rupture
 1	ember_sweep
 2	emerald
+1	emerge
 2	emergency
 5	empty
 1	en
@@ -6219,7 +6280,7 @@
 1	gaurd
 4	gear
 1	geburah
-6	geckolib
+7	geckolib
 3	gem
 1	gems
 4	generic.
@@ -6597,6 +6658,7 @@
 2	groid_beast
 1	groid_cav
 2	groid_clerk
+1	groid_hand_hardness
 1	groid_helvar_camps
 1	groid_helvar_claims
 1	groid_helvar_dawn
@@ -6630,7 +6692,7 @@
 1	groidcine_sky
 1	groidcine_veil
 18	groidcinematics
-4	groidcinematics:
+5	groidcinematics:
 1	groidcinematics:azazel_fx
 10	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
@@ -6730,6 +6792,8 @@
 1	hammer
 7	hand
 2	hand me
+1	hand/
+1	handHardness
 2	hang
 1	hang around
 1	happy
@@ -6850,6 +6914,7 @@
 2	helvar_banner
 1	helvar_brand
 1	helvar_death
+1	helvar_entered
 1	helvar_fall
 1	helvar_farmer
 1	helvar_final
@@ -7129,7 +7194,9 @@
 3	hunger
 2	hungry
 1	hungry starving food eat
-1	hunt
+3	hunt
+1	huntScanSeconds
+1	huntSight
 1	hunted
 2	hurry
 1	hurry up
@@ -7690,7 +7757,7 @@
 5	left_wing
 2	left_wing2
 3	legend
-13	legendary_monsters
+15	legendary_monsters
 14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
@@ -8051,7 +8118,7 @@
 1	mar
 2	marc
 3	march
-8	mark
+9	mark
 1	mark her
 1	mark here
 1	mark him
@@ -8513,7 +8580,7 @@
 4	myself
 3	mythic
 1	mythic_material
-4	n
+6	n
 2	n:
 1	nThreads
 1	nag
@@ -8690,9 +8757,9 @@
 1	noo
 2	noob
 2	nope
-3	north
-4	north-east
-3	north-west
+4	north
+5	north-east
+4	north-west
 1	north_to_south_quick_slash
 1	north_to_south_slash
 1	northeast_to_southwest_quickslash
@@ -8734,6 +8801,7 @@
 10	nova
 12	now
 1	null
+1	null_eye
 1	nullification
 2	nvm
 2	o
@@ -8767,6 +8835,7 @@
 1	obliteratorlook
 1	obliteratorstationdoor
 1	obliteratorstationlook
+2	occultore
 1	ocean
 2	ocean_monument
 14	of
@@ -8855,6 +8924,7 @@
 1	op_why_offence
 1	op_why_time
 5	open
+1	openHand
 1	opinion
 1	options
 2	or
@@ -9162,7 +9232,7 @@
 1	purify
 1	purl
 2	purple
-7	pursuer
+8	pursuer
 1	push to talk
 4	put
 1	put it back
@@ -9406,6 +9476,7 @@
 1	risen
 1	risp
 1	rite
+1	riteSeconds
 1	rivals
 1	rk_after.png
 1	rk_again_after.png
@@ -9617,6 +9688,7 @@
 1	seek
 1	seems
 2	seen
+2	seeping
 1	select
 2	selfie
 1	sen
@@ -9855,13 +9927,13 @@
 6	souls
 1	soulsword
 1	sound like
-3	south
-3	south-east
-3	south-west
+4	south
+4	south-east
+4	south-west
 1	spade
 1	span
 1	spare
-9	spawn
+10	spawn
 1	spawn's
 1	spawn_idle
 1	spawns
@@ -9927,7 +9999,7 @@
 2	state
 1	station
 1	stats
-13	status
+14	status
 5	stay
 1	stay a while
 1	stay close
@@ -10674,7 +10746,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-13	unchecked
+15	unchecked
 1	uncommon
 1	uncommon_material
 1	under a minute
@@ -10739,6 +10811,7 @@
 1	var 
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	vector
+1	veil
 1	velocity
 2	very
 1	view
@@ -10814,6 +10887,7 @@
 1	walk
 5	waltz
 1	wand
+1	wandering_eye
 4	wanna
 1	wanna fight
 13	want
@@ -10844,7 +10918,7 @@
 1	waste of space
 1	wat
 1	watcha
-2	watcher
+3	watcher
 1	watcher_enforcer
 3	water
 1	water breathing
@@ -10887,6 +10961,7 @@
 4	weather
 3	weather clear
 1	weather rain
+2	weaver
 1	weeps
 1	weigh point
 1	welcome back
@@ -10898,7 +10973,7 @@
 1	wesk
 1	wesp
 1	wesper
-4	west
+5	west
 1	west_to_east_quick_slash
 1	west_to_east_slash
 2	wet
