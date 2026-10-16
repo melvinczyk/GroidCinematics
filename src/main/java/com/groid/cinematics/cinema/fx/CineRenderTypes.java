@@ -45,6 +45,15 @@ public final class CineRenderTypes extends RenderType {
             CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setWriteMaskState(COLOR_DEPTH_WRITE).setCullState(NO_CULL)
                     .setTransparencyState(TRANSLUCENT_TRANSPARENCY).createCompositeState(false));
 
+    /** Something solid hung in the sky: blended normally (so it can be dark as well as bright), depth-tested, never depth-writing. */
+    private static final RenderType SKY = create("groidcine_sky", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1024, false, false,
+            CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY).createCompositeState(false));
+
+    public static RenderType sky() {
+        return SKY;
+    }
+
     public static RenderType veil() {
         return VEIL;
     }

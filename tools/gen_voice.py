@@ -218,6 +218,10 @@ LINES = {
         'free_thanks': 'Thank you for killing the Titan. Now I can roam free.',
         'free_rule': 'The End was never the Dragon\'s. Every island, every walker, every shulker... is mine.',
         'free_see': 'I see all.',
+        'free_scan': 'Analysing.',
+        'free_weak': 'Flesh. Fragile. And yet it brought down the jailer.',
+        'free_mark': 'Marked. You will be found.',
+        'free_quarry': 'This is what you hunt. Do not lose it.',
         'free_pursuer': 'Hound. The one who opened my gate is no longer needed.',
         # the Door (an Eye Crystal in the Teleport Machine): a sovereign machine who wanted one thing, and has it
         'door_answer': 'I sent my eyes into your world. You answered.',
@@ -1312,6 +1316,10 @@ MACHINE_DIRECTION = {
     'free_thanks': MACHINE + 'Quiet, patient, and utterly without warmth, a long cold pause between the two sentences, the second slower and hungrier.',
     'free_rule': MACHINE + 'Rising authority, each word heavier than the last, a tyrant claiming a realm, the last two words slow and absolute.',
     'free_see': MACHINE + 'Three slow words, close and intimate, almost a whisper but still a machine, absolute.',
+    'free_scan': MACHINE + 'One cold word, flat and clinical, the voice of an instrument taking a measurement.',
+    'free_weak': MACHINE + 'A clinical reading of a specimen, flat, then a flicker of cold interest on the last part.',
+    'free_mark': MACHINE + 'A slow, quiet verdict, two short sentences, the second a promise, absolute and calm.',
+    'free_quarry': MACHINE + 'A flat, clipped briefing to a hound, the last order heavier and slower.',
     'free_pursuer': MACHINE + 'A flat, clipped order to a hound, the last words dismissive and utterly cold.',
     'door_answer': MACHINE + 'Measured and ominous, a pause before the last word.',
     'door_gate': MACHINE + 'Cold contempt for the builders, then a flat satisfaction.',
@@ -1452,7 +1460,7 @@ def machine_boss(only_line, redo, more, build_only, bank, out_dir):
     meta_path = os.path.join(ROOT, 'tools/.cache/voice', boss, 'takes.json')
     os.makedirs(os.path.dirname(machine_take_path('x', 0)), exist_ok=True)
     meta = read_json(meta_path, {})
-    lines = [l for l in LINES[boss] if not only_line or l == only_line]
+    lines = [l for l in LINES[boss] if not only_line or l in only_line.split(',')]
     todo = []
     for line in lines:
         sig = machine_signature(line)

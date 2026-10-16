@@ -145,8 +145,8 @@ public final class ObliteratorShots {
         });
         ObliteratorBeats.Freed f = new ObliteratorBeats.Freed();
         AutoShot.shots(ObliteratorBeats.FREED, 4, 40, f.climb - 10, f.climb + 50, f.voidAt + 8, f.seal + 26, f.dead + 40, f.crack + 20, f.open + 30, f.thanks + 40, f.shatter + 6, f.shatter + 24,
-                f.rule + 10, f.rule + 70, f.rule + 140, f.scout + 6, f.scout + 30, f.scout + 56, f.arrive + 6, f.arrive + 30, f.stare + 20, f.see + 8, f.hound + 12, f.hound + 36, f.face + 16, f.face + 36,
-                f.ignite + 3, f.ignite + 20, f.wake + 20, f.wake + 38, f.order + 24, f.hunt + 10, f.hunt + 34, f.hunt + 50, f.hunt + 64, f.hunt + 74, f.hunt + 84, f.home + 20, f.release + 6, f.end - 6);
+                f.rule + 10, f.rule + 70, f.rule + 140, f.scout + 6, f.scout + 30, f.scout + 56, f.arrive + 6, f.arrive + 30, f.stare + 20, f.see + 8, f.skyLook + 20, f.skyLook + 56, f.pov + 8, f.pov + 34, f.weak + 30, f.lock + 8, f.mark + 24, f.hound + 12, f.hound + 36, f.face + 16, f.face + 36,
+                f.ignite + 3, f.ignite + 20, f.wake + 20, f.wake + 38, f.quarry + 12, f.quarry + 44, f.order - 22, f.order + 24, f.hunt + 10, f.hunt + 34, f.hunt + 50, f.hunt + 64, f.hunt + 74, f.hunt + 84, f.home + 20, f.release + 6, f.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "data merge entity @e[type=minecraft:ender_dragon,limit=1,sort=nearest] {Health:0f}");
             return true;
