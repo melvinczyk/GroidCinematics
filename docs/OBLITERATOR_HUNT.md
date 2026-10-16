@@ -22,7 +22,7 @@ keeper and the Obliterator is free: from then on the Hunt runs in **every dimens
 **The Mark (0-5)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
 - **+1**: a Watcher's finished scan (3 s in sight, 30 blocks, clear line), or a **Seeker Drone's** finished scan (its 3 s beam, held to the end).
 - **-1**: killing **any Wandering Eye** (ours or the Station's own) or a **Seeker Drone**.
-- **0**: being killed by the hound hunting you.
+- **0**: killing the hound hunting you (the Hunt on you is over), or being killed by it.
 - The Dragon's death scene marks everyone who saw it to 3 at "Marked. You will be found." (the hound it sends off in the scene comes 40 s after it ends).
 
 **Who comes**
@@ -39,7 +39,7 @@ toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it w
 its side. **Follows through every world**, the same hound with the same wounds, `max(3, 13 - 2 x Mark)` seconds after the crossing. **Bite unmakes**:
 each bite takes a heart off max health (up to 5) until it is gone. **No sleeping** while it hunts you.
 It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 2 or less, when it has killed you (Mark to 0), when you log
-out, or when the Hunt ends. **Killed**, its bites come back and the next waits 3 minutes (the Alpha: 6). It drops its own loot, the Eye Crystal included:
+out, or when the Hunt ends. **Killed**, the Hunt on its quarry is over: the Mark is wiped to 0 and its bites come back (the Watchers can mark you again). It drops its own loot, the Eye Crystal included:
 the key to the Door, where the Hunt can be ended.
 
 The Null Eye is no longer dropped (the item stays registered so worlds keep it; using one still takes a Mark off).

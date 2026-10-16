@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 /**
  * The Obliterator's Mark on a player, 0 to {@link #MAX}, like Helvar's heat: a Watcher's or a Seeker Drone's finished scan puts one more on; killing a
  * Wandering Eye or a Seeker Drone takes one off. At {@link #HUNTED} a Pursuer is sent; at {@link #MAX} it is the Hunt Alpha. It never fades with time.
- * Kept in the player's persisted data, so it survives death (only a death to the Pursuer itself clears it).
+ * Kept in the player's persisted data, so it survives death. It is wiped to 0 when the hound dies, or when the hound kills them.
  */
 public final class Mark {
     public static final int MAX = 5, HUNTED = 3;
