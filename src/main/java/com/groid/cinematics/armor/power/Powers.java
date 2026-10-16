@@ -49,7 +49,7 @@ import java.util.UUID;
  * their own caster are marked with {@link #own} and turned aside from the wearer.
  */
 public final class Powers {
-    public static final int PRIMARY = 0, ULTIMATE = 1, THIRD = 2, SLOTS = 3;
+    public static final int PRIMARY = 0, ULTIMATE = 1, THIRD = 2, FOURTH = 3, SLOTS = 4;
     /** How near a death must be for a set to notice it (Helvar's harvest). */
     public static final double NEAR_DEATH = 16;
     /** On what a move made: whose it is (a UUID). */

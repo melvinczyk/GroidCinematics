@@ -44,7 +44,9 @@ public final class GroidArmors {
             new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
             new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
             new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, false),
-            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, false));
+            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, false),
+            // the Bone King's skull and plate (tools/gen_lux_armor.py)
+            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, 5.0F, 0.3F, 0.25F, true, false));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

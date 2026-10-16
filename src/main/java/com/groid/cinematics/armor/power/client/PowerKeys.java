@@ -27,7 +27,10 @@ public final class PowerKeys {
     /** The third move, on the sets that have one: the mouse's side button (the one input the pack leaves free). */
     public static final KeyMapping THIRD = new KeyMapping("key.groidcinematics.power_third", KeyConflictContext.IN_GAME,
             InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_4, "key.categories.groidcinematics");
-    public static final KeyMapping[] KEYS = {PRIMARY, ULTIMATE, THIRD};
+    /** The fourth move, on the few sets that have one: the mouse's other side button. */
+    public static final KeyMapping FOURTH = new KeyMapping("key.groidcinematics.power_fourth", KeyConflictContext.IN_GAME,
+            InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_5, "key.categories.groidcinematics");
+    public static final KeyMapping[] KEYS = {PRIMARY, ULTIMATE, THIRD, FOURTH};
 
     /** Ticks of thrust a full tank holds, and how long the thrusters have been off the ground (a jump must leave it first). */
     public static final int FUEL = 120;
