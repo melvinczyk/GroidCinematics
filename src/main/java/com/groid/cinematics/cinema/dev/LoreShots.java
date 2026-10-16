@@ -1448,6 +1448,48 @@ final class LoreShots {
         cmd("groid world fetching end");
     }
 
+    /** Autoshot {@code hunt}: the Sky Lance and the Seeker Drone held still and seen from four sides, then the Hunt live at Mark 3 (a lance rises, charges, fires). */
+    static void huntPlan() {
+        AutoShot.wait(100);
+        String lance = "@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]", drone = "@e[type=groidcinematics:seeker_drone,limit=1,sort=nearest]";
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]");
+        AutoShot.wait(30);
+        cmd("summon groidcinematics:sky_lance 0.5 -60 12.5 {NoAI:1b,Rotation:[0f,0f]}", "summon groidcinematics:seeker_drone 7.5 -58 6.5 {NoAI:1b,Rotation:[0f,0f]}");
+        AutoShot.wait(60);
+        shot("hunt_1_lance_front.png", "tp @s 0.5 -57 4.5 facing entity " + lance + " eyes", 0);
+        cmd("tp @s 7.5 -57 14.5 facing entity " + lance + " eyes");
+        AutoShot.wait(15);
+        shot("hunt_2_lance_side.png", null, 0);
+        cmd("tp @s 0.5 -55 17 facing entity " + lance + " eyes");
+        AutoShot.wait(15);
+        shot("hunt_3_lance_head.png", "tp @s 4 -56 4 facing 0.5 -56 12.5", 0);
+        cmd("tp @s 7.5 -58 3 facing entity " + drone + " eyes");
+        AutoShot.wait(15);
+        shot("hunt_4_drone_front.png", null, 0);
+        cmd("tp @s 11 -57.5 8 facing entity " + drone + " eyes");
+        AutoShot.wait(15);
+        shot("hunt_5_drone_side.png", null, 0);
+        cmd("kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(20);
+        cmd("groid boss hunt mark 3");
+        AutoShot.wait(60);
+        shot("hunt_6_mark3.png", "tp @s 0.5 -60 0.5 facing entity " + lance + " eyes", 0);
+        for (int i = 0; i < 6; i++) {
+            AutoShot.wait(14);
+            shot("hunt_live_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + lance + " eyes", 0);
+        }
+        AutoShot.wait(60);
+        shot("hunt_7_drone_live.png", "tp @s 0.5 -60 0.5 facing entity " + drone + " eyes", 0);
+        for (int i = 0; i < 14; i++) {                                  // its scan is 3 s every 14 s: catch it
+            AutoShot.wait(20);
+            shot("hunt_scan_" + i + ".png", "tp @s -5 -59 -5 facing entity " + drone + " eyes", 0);
+        }
+        cmd("groid boss hunt mark 0", "kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]");
+    }
+
     /** Autoshot {@code palerider}: the Pale Rider is sent (the omen: shake, dark, ash, then lifting), then seen close up. */
     static void paleRiderPlan() {
         AutoShot.wait(100);

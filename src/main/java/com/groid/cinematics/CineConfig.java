@@ -54,7 +54,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue TREMORZILLA_SCALE;
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_DISTANCE;
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_CHANCE;
-    public static final ForgeConfigSpec.BooleanValue OBLITERATOR;
+    public static final ForgeConfigSpec.BooleanValue OBLITERATOR, HUNT;
+    public static final ForgeConfigSpec.DoubleValue HUNT_SCAN_SECONDS, HUNT_SIGHT;
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
@@ -241,6 +242,10 @@ public final class CineConfig {
         b.push("legendary_monsters");
         OBLITERATOR = b.comment("The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.")
                 .define("obliterator", true);
+        HUNT = b.comment("The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.")
+                .define("hunt", true);
+        HUNT_SCAN_SECONDS = b.comment("Seconds a Watcher must keep a player in sight to mark them.").defineInRange("huntScanSeconds", 3.0, 1.0, 30.0);
+        HUNT_SIGHT = b.comment("The farthest a Watcher sees a player, in blocks.").defineInRange("huntSight", 30.0, 8.0, 128.0);
         PALADIN = b.comment("The Possessed Paladin: the Cursed Oath (the sleeper approached, or one joining the world awake gets the short stinger),"
                         + " Orion (his second phase), and Released (his death).")
                 .define("paladin", true);

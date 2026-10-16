@@ -86,7 +86,8 @@ public final class Wisps {
         BRAND(true, true, 40, true), WELL(true, true, 25, true), ABSORB(true, true, 240, true), RIDERDOWN(true, true, 60, true),
         GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true),
         PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false),
-        EYE(true, true, 150, true), EYESEEN(true, true, 60, true), KING(true, true, 300, false), HERALD(true, true, 60, false), HERALDREAD(true, true, 30, false), HERALDBROKE(true, true, 30, false), HERALDDONE(true, true, 60, false);
+        EYE(true, true, 150, true), EYESEEN(true, true, 60, true), KING(true, true, 300, false), HERALD(true, true, 60, false), HERALDREAD(true, true, 30, false), HERALDBROKE(true, true, 30, false), HERALDDONE(true, true, 60, false),
+        HUNT_WATCHER(true, true, 90, true), HUNT_SCANNED(true, true, 30, true), HUNT_PURSUER(true, true, 60, true), HUNT_CROSSING(true, true, 60, true), HUNT_LANCE(true, true, 90, true), HUNT_DRONE(true, true, 90, true);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -186,6 +187,30 @@ public final class Wisps {
             case CAMP -> new String[]{
                     "He's planted a standard. The ground is going wrong.",
                     "A camp! Banners first, then the Standard. Don't fight on his ground."};
+            case HUNT_WATCHER -> new String[]{
+                    "An Eye, %s of you. It sees you. Break its line, now.",
+                    "Watcher %s! Get out of its sight or smash it.",
+                    "That Eye is looking at you from the %s. Hide!"};
+            case HUNT_SCANNED -> new String[]{
+                    "It marked you. They are coming for you now.",
+                    "Scanned. Something will hunt you. Find a Null Eye.",
+                    "The Eye saw. Be ready, a Pursuer is on its way."};
+            case HUNT_PURSUER -> new String[]{
+                    "A Pursuer! Out of a rift, close by. It won't stop.",
+                    "Here it comes. It has your trail.",
+                    "Pursuer! Fight it or run, it follows."};
+            case HUNT_CROSSING -> new String[]{
+                    "It knows where you went. Another is coming through.",
+                    "Crossing worlds won't lose it. It's following.",
+                    "A rift is opening here. It followed you through."};
+            case HUNT_LANCE -> new String[]{
+                    "A Sky Lance! Keep out of its line when it charges.",
+                    "That pylon is aiming at you. Watch the green line, then move.",
+                    "Lance %s... it fires after the line shows. Sidestep!"};
+            case HUNT_DRONE -> new String[]{
+                    "A Seeker is tagging you. Smash it or they find you faster.",
+                    "Little Eye circling you! Kill it, it calls the Pursuers.",
+                    "A Seeker drone. Take it down."};
             case HOUNDS -> new String[]{
                     "Hounds! They have your scent. Put your back to a wall.",
                     "Something's running. Lots of feet. Find a wall."};
@@ -548,7 +573,7 @@ public final class Wisps {
     /** As {@link #warn(ServerPlayer, Kind, Object...)}; {@code mark} is the mob it points out (it glows for a few seconds). False if it kept quiet. */
     public static boolean warn(ServerPlayer p, Kind kind, Mob mark, Object... fmt) {
         if (!CineConfig.WISP.get() || p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) return false;
-        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER) return false;
+        if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.NETHER && !(level.dimension() == Level.END && kind.name().startsWith("HUNT_"))) return false;
         CompoundTag data = p.getPersistentData();
         long now = level.getGameTime();
         Mood mood = mood(p);
