@@ -256,8 +256,10 @@ held**.
 - **The Ender Dragon** is the Obliterator's jailer.
 - **The Obliterator** is the tyrant of the End, ruling a sea of nothingness, its own domain. Azazel's influence never
   reached it. It is sealed, and summoned only through the Space Station's teleport machine ✔.
-- **The Annihilation Pursuer** is its construct, a hound dog. When the Dragon dies, the Obliterator starts looking
-  for you while still sealed, and sends the Pursuer.
+- **The Annihilation Pursuer** is its construct, a hound dog. When the Dragon dies the gate between the End and the
+  other worlds has no keeper, and the Obliterator is free. It does not need you any more: it sends its eyes (the
+  Wandering Eyes, the Seeker Drones) and its soldiers (the Pursuer, the Sky Lance) across every dimension to find you
+  and kill you. This goes on until the Obliterator itself is killed.
 - **The Ender Guardian** is the Builders' Great Ward of the End.
 
 ### 6.7 The Aether (its own world)
@@ -963,9 +965,10 @@ A skippable 40 s wordless sequence at first join:
    ✔ from Summoner Scrolls, in Helvar's colours) comes for them. It drops **Ledger Pages** (documents).
 4. **Gathering souls.** Before an Echo-bound boss re-forms (Entity Respawner ✔), its souls visibly gather in the arena for
    a minute. Throwing a Rested Soul into them delays the respawn a few minutes.
-5. **The Obliterator's watch.** After the Dragon dies, for each player who has been to the End, at long random intervals
-   a **Wandering Eye** ✔ appears at the edge of their view, watches for 30 s, and blinks out. Very rarely (config), the
-   **Annihilation Pursuer** ✔ hunts them in the End. Nothing ever explains it.
+5. **The Obliterator's watch (the Hunt).** After the Dragon dies, its eyes are in every world: a **Wandering Eye** ✔
+   comes near a player, watches, and blinks out; one that holds them in sight marks them. Marked enough, the
+   **Annihilation Pursuer** ✔ is sent and follows them through every dimension; at the most, the Hunt Alpha. It ends
+   only with the Obliterator's death. Built: `docs/OBLITERATOR_HUNT.md`.
 6. **The Ward awakening** (§II.5.6).
 7. **Azazel's offer** (True Azazel). **Bow**: the fight is skipped *this time* (it never counts as a kill, so the T5
    ledger and trophy still need a later fight; he stays, waiting). The player gains a permanent **Azazel's Mark** (a

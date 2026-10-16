@@ -66,19 +66,19 @@ public final class HuntEntities {
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.getGameTime() % 20 != 11) return;
-        if (!CineConfig.on(CineConfig.HUNT) || !available()) return;
+        if (!CineConfig.on(CineConfig.HUNT) || !available() || !HuntState.on(level.getServer())) return;
         long now = level.getGameTime();
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || p.isCreative()) continue;
             int mark = Mark.get(p);
-            if (mark >= 3 && now >= NEXT_LANCE.getOrDefault(p.getUUID(), 0L) && count(level, p, SkyLance.class) == 0) {
+            if (mark >= Mark.HUNTED && now >= NEXT_LANCE.getOrDefault(p.getUUID(), 0L) && count(level, p, SkyLance.class) == 0) {
                 Mob m = spawn(level, p, LANCE, 30, 44, false);
                 NEXT_LANCE.put(p.getUUID(), now + 20L * (m != null ? 70 : 10));
                 if (m != null) Wisps.warn(p, Wisps.Kind.HUNT_LANCE, m);
             }
-            if (mark >= 2 && now >= NEXT_DRONE.getOrDefault(p.getUUID(), 0L) && count(level, p, SeekerDrone.class) == 0) {
+            if (mark >= 1 && mark < Mark.MAX && now >= NEXT_DRONE.getOrDefault(p.getUUID(), 0L) && count(level, p, SeekerDrone.class) == 0) {
                 Mob m = spawn(level, p, DRONE, 14, 22, true);
-                NEXT_DRONE.put(p.getUUID(), now + 20L * (m != null ? 90 : 10));
+                NEXT_DRONE.put(p.getUUID(), now + 20L * (m != null ? 150 - 20 * mark : 10));
                 if (m != null) Wisps.warn(p, Wisps.Kind.HUNT_DRONE, m);
             }
         }

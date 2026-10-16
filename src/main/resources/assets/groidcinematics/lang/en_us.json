@@ -474,6 +474,8 @@
   "item.groidcinematics.boros_armor.tooltip": "Stone carved to look like a Serpent. It fooled searchers for a long time.",
   "item.groidcinematics.boros_helmet": "Head of Boros",
   "item.groidcinematics.null_eye": "Null Eye",
+  "entity.groidcinematics.sky_lance": "Sky Lance",
+  "entity.groidcinematics.seeker_drone": "Seeker Drone",
   "item.groidcinematics.harbinger_armor.tooltip": "Cut from the Builders' unfinished Wither.",
   "item.groidcinematics.harbinger_boots": "Harbinger Treads",
   "item.groidcinematics.harbinger_chestplate": "Harbinger Chassis",

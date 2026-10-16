@@ -20,8 +20,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The <b>Null Eye</b>: a Watcher's blind lens. Hold it up for three seconds and the Obliterator's Mark on you drops by one; it is the only
- * thing that lowers it.
+ * The <b>Null Eye</b>: a Watcher's blind lens. Hold it up for three seconds and the Obliterator's Mark on you drops by one. No longer dropped (the Mark
+ * now comes down by killing Wandering Eyes and Seeker Drones); kept registered so the ones already in worlds still work.
  */
 public final class NullEye extends Item {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);

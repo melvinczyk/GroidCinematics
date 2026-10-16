@@ -1,6 +1,6 @@
 # The Hunt (Obliterator, after the Dragon)
 
-Status: design, nothing built. Code lives only in `compat/legendary/obliterator/` (gated by `ModList.isLoaded`). Test commands go under `/groid boss hunt ...`.
+Status: built (see below). Code lives only in `compat/legendary/obliterator/` (gated by `ModList.isLoaded`). Test commands go under `/groid boss hunt ...`.
 
 ## Palette (sampled from Legendary Monsters 2.2.3: Annihilation Pursuer, Wandering Eye, Flameborn Guard, enderstone, Annihilation Lantern)
 
@@ -13,18 +13,36 @@ Status: design, nothing built. Code lives only in `compat/legendary/obliterator/
 
 Endersent purple is a different faction: do not use it. New mobs reuse the Pursuer / Wandering Eye / Guard bodies and the enderstone brick look; glow layers use the Pursuer glow style.
 
-## Loop: Watch, Mark, Pursue, Break
+## The Hunt (as built, 0.70.0)
 
-1. **Watcher** (the Wandering Eye, plus a few new variants). Drifts in the End; rare in the Nether and the Overworld (night / high altitude only). Never attacks.
-   - Sees a player from **at most 30 blocks**, with line of sight.
-   - **Scan takes 3 seconds** of unbroken sight; green ring HUD and a rising tone. Break line of sight, kill it, or go invisible and it cancels.
-   - A finished scan adds one **Mark** (0 to 5).
-2. **Mark** only goes down through the **Null Eye** (below). It does not decay with time, sleep or distance.
-3. **Annihilation Pursuer** arrives through a rift 40-60 blocks off and tracks the marked player.
-   - It **follows through dimensions**: when the player changes dimension (portal, End gateway, command) a Pursuer arrives in the new one a short while after, from a rift; the time is shorter at higher Mark.
-   - Pounce and cold bite as the Soul Hound, with a green unmake bite that shaves max health for a while.
-   - Mark 1-2: one Pursuer. Mark 3-4: two, plus an Eye trailing overhead. Mark 5: the **Hunt Alpha**, a larger Pursuer; killing it ends the Hunt and sets Mark to 0.
-4. **Null Eye** (the only way to lower Mark): dropped by a Watcher (small chance, better at higher Mark). Used at an Eye-Seal (craftable from enderstone bricks + the Null Eye), or consumed from the hand with a short channel: Mark -1 each. Killing the Alpha clears Mark fully.
+The Dragon was the Obliterator's jailer. When one dies (`HuntState.open`, also seeded from the End's own `hasPreviouslyKilledDragon`) the gate has no
+keeper and the Obliterator is free: from then on the Hunt runs in **every dimension**, forever, until the Obliterator is killed (`HuntState.end`, on any
+`the_obliterator` death; then every hound leaves and nothing spawns again). Like Helvar's heat, but harder.
+
+**The Mark (0-5)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
+- **+1**: a Watcher's finished scan (3 s in sight, 30 blocks, clear line), or a **Seeker Drone's** finished scan (its 3 s beam, held to the end).
+- **-1**: killing **any Wandering Eye** (ours or the Station's own) or a **Seeker Drone**.
+- **0**: being killed by the hound hunting you.
+- The Dragon's death scene marks everyone who saw it to 3 at "Marked. You will be found." (the hound it sends off in the scene comes 40 s after it ends).
+
+**Who comes**
+| Mark | What |
+|---|---|
+| any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
+| 1-4 | A Seeker Drone circles you (one at a time, every 130-70 s); its scan every 20 s marks you; while it lives the hound comes and steps sooner. |
+| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none). |
+| 5 | The hound is the **Hunt Alpha**: one already out is crowned where it stands. 1.35x larger, its own skin (`tools/host_mobs/hunt_alpha.py`), 2x life, 1.6x bite, faster. |
+
+**The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
+toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**
+18-26 blocks toward you every 4 s (each Drone second shortens it; past 160 blocks it lands 40-60 off you); within it, its own AI fights. Heard every 10 s from
+its side. **Follows through every world**, the same hound with the same wounds, `max(3, 13 - 2 x Mark)` seconds after the crossing. **Bite unmakes**:
+each bite takes a heart off max health (up to 5) until it is gone. **No sleeping** while it hunts you.
+It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 2 or less, when it has killed you (Mark to 0), when you log
+out, or when the Hunt ends. **Killed**, its bites come back and the next waits 3 minutes (the Alpha: 6). It drops its own loot, the Eye Crystal included:
+the key to the Door, where the Hunt can be ended.
+
+The Null Eye is no longer dropped (the item stays registered so worlds keep it; using one still takes a Mark off).
 
 ## The Wisp helps (it is the ally here)
 
@@ -52,15 +70,12 @@ Textures sampled from the base mod's, low contrast. Models designed in Blockbenc
 - Whether Mark persists through death (suggest: yes).
 - One cue scene for the first Mark (no music, per rules); voice lines via `tools/gen_voice.py`.
 
-## Built so far (branch `claude/obliterator-hunt`, unreleased)
+## Commands
 
-`compat/legendary/obliterator/hunt/`: `Mark` (0-5, persisted, survives death; veil timestamp), `Watchers` (the mod's own `legendary_monsters:wandering_eye`, tagged, no AI, drifting;
-spawns End 6%/s cap 3, Nether and night-sky Overworld rare; scan by `huntScanSeconds` 3 and `huntSight` 30; Null Eye drop 12% + 8% per Mark), `Pursuers` (the mod's own
-`annihilation_pursuer`; 1 at Mark 1-2, 2 at 3+, the Alpha at 5; follows through dimensions, arriving 14 - 2 x Mark seconds after the crossing; killing the Alpha clears the Mark),
-`NullEye` (item, 3 s channel, -1 Mark), `HuntCommands` (`/groid boss hunt mark <n> | watcher | pursuer | alpha | veil | status`). Wisp kinds `HUNT_WATCHER`, `HUNT_SCANNED`,
-`HUNT_PURSUER`, `HUNT_CROSSING` (the Wisp may speak in the End for these). Config: `hunt`, `huntScanSeconds`, `huntSight`.
+`/groid boss hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status`. Autoshots: `-Pautoshot=hunt` (the
+Lance and Drone), `-Pautoshot=huntpack` (the hound sent, its steps, crowned, beside a plain one, leaving).
 
-Not yet: the scan HUD (particles and chime only), the `/wisp veil` player command (only the dev command sets it), Eye-Seal block, Sky Lance, Seeker Drone, in-game verification.
+Not yet: Watcher scans, a portal crossing and the Freed scene's marking checked in a real playthrough; the `/wisp veil` player command.
 
 ## Models (Sky Lance, Seeker Drone)
 

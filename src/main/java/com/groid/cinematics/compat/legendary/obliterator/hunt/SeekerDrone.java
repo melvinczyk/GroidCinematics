@@ -8,14 +8,14 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The <b>Seeker Drone</b>: a Wandering Eye's small tag that drifts after a player marked 2 or more, circling 8 to 11 blocks off, a little above them. While it
- * lives, the Pursuers sent for them come twice as fast ({@link Pursuers#hasten}); smash it. It flies, never attacks, and every 14 seconds runs a visible
- * scan (its rings spread and spin). It goes when its quarry is unmarked or far.
+ * The <b>Seeker Drone</b>: a Wandering Eye's small tag that drifts after a marked player, circling 8 to 11 blocks off, a little above them. It flies and
+ * never attacks, but every 20 seconds it runs a scan, its beam laid on them for three seconds: <b>held to the end</b> (a clear line all the way), it puts
+ * one more {@link Mark} on them, as a Watcher's does. While it lives the hound sent for them comes sooner and rift-steps sooner ({@link Pursuers#hasten}).
+ * <b>Killing it takes one Mark off.</b> It goes when its quarry is unmarked or far.
  */
 public class SeekerDrone extends HuntMob {
     private static final int SCAN = 60;
@@ -23,6 +23,8 @@ public class SeekerDrone extends HuntMob {
     public static final double RING_DROP = 1.0;
     private int absent;
     private int scan;
+    /** The scan has kept its line so far. */
+    private boolean held;
 
     @Override
     public boolean beamRings() {
@@ -65,7 +67,7 @@ public class SeekerDrone extends HuntMob {
         if (level().isClientSide() || isDeadOrDying() || !(level() instanceof ServerLevel level)) return;
         ServerPlayer p = owner();
         if (tickCount % 20 == 0) {
-            if (p == null || Mark.get(p) < 2 || distanceTo(p) > 120) {
+            if (p == null || Mark.get(p) < 1 || distanceTo(p) > 120 || !HuntState.on(level.getServer())) {
                 if (++absent >= 10) {
                     level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY(), getZ(), 20, 0.3, 0.3, 0.3, 0.1);
                     discard();
@@ -74,9 +76,10 @@ public class SeekerDrone extends HuntMob {
             } else {
                 absent = 0;
                 Pursuers.hasten(p, 20);
-                if (tickCount % 280 == 100) {
+                if (tickCount % 400 == 200 && Mark.get(p) < Mark.MAX) {
                     act("scan");
                     scan = SCAN;
+                    held = true;
                     sound(SoundEvents.NOTE_BLOCK_CHIME.get(), 0.5F, 0.6F);
                 }
             }
@@ -89,6 +92,8 @@ public class SeekerDrone extends HuntMob {
         // the scan: the cutscene's beam, laid from its lantern on them for the length of the animation, rings spreading from their feet
         if (scan > 0) {
             scan--;
+            if (!hasLineOfSight(p) || p.isInvisible()) held = false;
+            if (scan == 0 && held) Watchers.scanned(level, p, this);
             float k = Math.min(Math.min(SCAN - scan, scan) / 12F, 1F);
             beam(position().add(0, 0.2, 0), p.position().add(0, RING_DROP, 0), k);
         } else beam(Vec3.ZERO, Vec3.ZERO, 0F);
@@ -114,8 +119,8 @@ public class SeekerDrone extends HuntMob {
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recent) {
-        super.dropCustomDeathLoot(source, looting, recent);
-        if (random.nextFloat() < 0.3F + 0.1F * looting) spawnAtLocation(new ItemStack(NullEye.ITEM.get()));
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!level().isClientSide() && source.getEntity() instanceof ServerPlayer p) Watchers.eased(p);
     }
 }
