@@ -1431,3 +1431,7 @@ if __name__ == '__main__':
     want = sys.argv[1:] or ['all']
     for n in (SETS if 'all' in want else want):
         print(n, 'glow layer' if SETS[n]() else 'no glow')
+    import gen_icons  # gen_icons' item icons override the flat ones above
+    for n in gen_icons.SETS:
+        if 'all' in want or n in want:
+            gen_icons.build(n)

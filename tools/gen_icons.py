@@ -1,103 +1,222 @@
 #!/usr/bin/env python3
-"""Hand-drawn armor item icons (16x16), one silhouette and 2-3 materials per set. Art = LEFT half of each piece (8 cols, mirrored,
-light from the left) then a texture pass (bevel + speckle) makes the halves differ. Roaring's icons are the Roaring mod's own;
-Harbinger's come from tools/gen_armor.py.  Usage: python3 tools/gen_icons.py [sheet.png]
-Chars: o edge | d m l h w body dark->specular | s a A B trim | z c C cloth | y g G glow | k void | . empty"""
-import os, sys
+"""Boss armor item icons. Helvar, Nameless, Paladin and Realm are pack armor sets repainted in the colours each set wears
+(Epic Paladins' sculk, Ice and Fire's black dragonscale, Epic Paladins' moonlight, Cataclysm's ignitium). Ouros and Boros share one serpent helm (Epic
+Paladins' bloodstone helm, repainted in stone with its jaw opened and teeth added): Boros all grey, Ouros grey with red horns.
+Roaring keeps its original icons and Harbinger its own (both from tools/gen_armor.py).
+Usage: python3 tools/gen_icons.py [sheet.png]   (gen_armor.py also runs this after it, so a regen keeps these icons)"""
+import colorsys
+import glob
+import io
+import json
+import os
+import sys
+import zipfile
+
 from PIL import Image
 
-RES = os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/assets/groidcinematics/textures/item')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+PACK = os.path.expanduser('~/Documents/curseforge/minecraft/Instances/Groid Pack/mods')
+PIECES = ('helmet', 'chestplate', 'leggings', 'boots')
 
-def sc(c, k): return tuple(max(0, min(255, int(v * k))) for v in c)
+# ---------------------------------------------------------------- sets cloned from pack armor
+# Each set takes a pack armor set whose shape suits it and repaints it in the colours the set actually wears (see
+# tools/bb_armor.py renders): every source pixel is sorted into a class by hue/saturation/brightness and repainted along that
+# class's gradient by its brightness.
+CHARCOAL = [(10, 10, 12), (22, 23, 27), (36, 38, 43), (54, 57, 63), (78, 83, 90)]
+SPIKE = [(70, 76, 78), (120, 128, 130), (176, 184, 184)]
+TEAL = [(18, 52, 54), (34, 92, 92), (60, 134, 130)]
+EYE = [(40, 160, 176), (110, 230, 240), (190, 255, 255)]
+BLACK = [(6, 6, 8), (16, 16, 19), (28, 28, 32), (44, 44, 50), (66, 66, 72), (96, 96, 102)]
+WHITE = [(70, 74, 84), (130, 134, 142), (180, 184, 190), (218, 220, 226), (246, 247, 250)]
+WING = [(16, 100, 120), (40, 170, 192), (130, 232, 242)]
+CAPE = [(12, 50, 62), (24, 96, 112), (52, 150, 166)]
+FRAME = [(84, 86, 92), (138, 140, 146), (186, 188, 194)]
+IRON = [(8, 8, 10), (24, 24, 28), (42, 42, 48), (66, 66, 74), (98, 98, 106), (140, 140, 148)]
+GLOW = [(28, 84, 160), (60, 140, 220), (140, 204, 250)]
 
-def pal(body, trim, cloth, glow):
-    p = {'o': sc(body, 0.22), 'd': sc(body, 0.45), 'm': sc(body, 0.72), 'l': body, 'h': sc(body, 1.4), 'w': sc(body, 1.95),
-         's': sc(trim, 0.5), 'a': sc(trim, 0.8), 'A': sc(trim, 1.15), 'B': sc(trim, 1.5),
-         'z': sc(cloth, 0.5), 'c': sc(cloth, 0.85), 'C': sc(cloth, 1.3),
-         'y': sc(glow, 0.55), 'g': glow, 'G': tuple(min(255, int(v * 0.45 + 140)) for v in glow), 'k': sc(body, 0.1)}
-    return p
+warm = lambda h: h < 70 or h > 330
+CLONES = {
+    'helvar': ('epicpaladins-*.jar', 'assets/epicpaladins/textures/item/sculk_',
+               [(lambda h, s, v: s > 0.4 and v > 0.6, EYE), (lambda h, s, v: s < 0.3 and v > 0.5, SPIKE),
+                (lambda h, s, v: s > 0.35 and v > 0.3, TEAL), (lambda h, s, v: True, CHARCOAL)]),
+    'nameless': ('iceandfire-*.jar', 'assets/iceandfire/textures/item/armor_black_',
+                 [(lambda h, s, v: True, IRON)]),
+    'paladin': ('epicpaladins-*.jar', 'assets/epicpaladins/textures/item/moonlight_',
+                [(lambda h, s, v: s > 0.3 and 170 <= h <= 205, WING), (lambda h, s, v: s > 0.25 and 205 < h <= 290, CAPE),
+                 (lambda h, s, v: True, WHITE)]),
+    'realm': ('cataclysm-*.jar', 'assets/cataclysm/textures/item/ignitium_',
+              [(lambda h, s, v: s > 0.5 and v > 0.9 and h < 40, GLOW), (lambda h, s, v: s > 0.4 and v > 0.5 and warm(h), FRAME),
+               (lambda h, s, v: True, BLACK)]),
+}
+# each set's own changes on top of the repaint: the parts its own armor has and its source lacks
+def _put(img, x, y, c):
+    img.putpixel((x, y), tuple(c) + (255,))
 
-BODY = 'dmlhw'
-def texture(px, p):
-    """bevel against empty pixels and a deterministic speckle so the two halves are not mirror images"""
-    out = dict(px)
-    for (x, y), ch in px.items():
-        if ch not in BODY: continue
-        i = BODY.index(ch)
-        up, lf = (x, y - 1) not in px, (x - 1, y) not in px
-        dn, rt = (x, y + 1) not in px, (x + 1, y) not in px
-        if (up or lf) and i < 3: i += 1
-        if (dn or rt) and i > 0: i -= 1
-        h = (x * 7 + y * 13 + (x * y) % 5) % 11
-        if h == 0 and i < 4: i += 1
-        elif h == 5 and i > 0: i -= 1
-        out[(x, y)] = BODY[i]
+
+def _lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+def _regrad(img, test, grad):
+    """repaint the opaque pixels test(x, y) picks along grad by their own brightness"""
+    ks = [(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3] and test(x, y)]
+    if not ks:
+        return
+    ls = [_lum(img.getpixel(k)) for k in ks]
+    lo, hi = min(ls), max(ls)
+    for k in ks:
+        _put(img, *k, sample(grad, (_lum(img.getpixel(k)) - lo) / (hi - lo) if hi > lo else 0.6))
+
+
+def _outline(img, c):
+    src = img.copy()
+    for y in range(16):
+        for x in range(16):
+            if not src.getpixel((x, y))[3] and any(0 <= x + dx < 16 and 0 <= y + dy < 16 and src.getpixel((x + dx, y + dy))[3]
+                                                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                _put(img, x, y, c)
+
+
+def helvar_helmet(img):
+    # his crown of five grey spikes, tallest in the middle, over the helm; his two cyan eyes in the dark face
+    for y in range(0, 4):
+        for x in range(16):
+            img.putpixel((x, y), (0, 0, 0, 0))
+    for x, top in ((3, 2), (5, 1), (7, 0), (8, 0), (10, 1), (12, 2)):
+        for y in range(top, 4):
+            _put(img, x, y, SPIKE[2] if x < 8 else SPIKE[1])
+    for x in range(2, 14):
+        _put(img, x, 3, CHARCOAL[3] if x < 8 else CHARCOAL[2])
+    for x in (5, 6, 9, 10):
+        _put(img, x, 8, EYE[2])
+    for x in (5, 10):
+        _put(img, x, 9, EYE[1])
+    _outline(img, CHARCOAL[0])
+
+
+def nameless_helmet(img):
+    # no horns: the plain banded helm, its eye slit a black bar
+    for y in range(16):
+        for x in range(16):
+            if y < 4 or (y < 7 and (x < 3 or x > 12)):
+                img.putpixel((x, y), (0, 0, 0, 0))
+    for x in range(4, 12):
+        _put(img, x, 9, IRON[0])
+    for x in range(3, 13):
+        _put(img, x, 6, IRON[4] if x < 8 else IRON[3])
+        _put(img, x, 11, IRON[3] if x < 8 else IRON[2])
+    _outline(img, IRON[0])
+
+
+def paladin_horns_to_wings(img):
+    # the moonlight horns become the paladin's cyan wings
+    _regrad(img, lambda x, y: y <= 5 and (x <= 3 or x >= 12), WING)
+
+
+def paladin_helmet(img):
+    paladin_horns_to_wings(img)
+    for y, c in ((1, WING[2]), (2, WING[2]), (3, WING[1]), (4, WING[1])):   # his plume
+        _put(img, 7, y, c)
+        _put(img, 8, y, WING[0] if y > 2 else WING[1])
+    _outline(img, WHITE[0])
+
+
+def realm_helmet(img):
+    # blue lights in the visor slit
+    for x in (4, 5, 10, 11):
+        _put(img, x, 8, GLOW[2] if x in (5, 10) else GLOW[1])
+
+
+EDITS = {('helvar', 'helmet'): helvar_helmet, ('nameless', 'helmet'): nameless_helmet, ('paladin', 'helmet'): paladin_helmet,
+         ('paladin', 'chestplate'): paladin_horns_to_wings, ('realm', 'helmet'): realm_helmet}
+
+
+def clone(name, piece):
+    pattern, prefix, classes = CLONES[name]
+    z = zipfile.ZipFile(jar(pattern))
+    src = Image.open(io.BytesIO(z.read(f'{prefix}{piece}.png'))).convert('RGBA').crop((0, 0, 16, 16))
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    px = {(x, y): src.getpixel((x, y)) for y in range(16) for x in range(16) if src.getpixel((x, y))[3]}
+    pick = {}
+    for k, c in px.items():
+        h, s, v = colorsys.rgb_to_hsv(*(t / 255 for t in c[:3]))
+        pick[k] = next(i for i, (test, _) in enumerate(classes) if test(h * 360, s, v))
+    out = Image.new('RGBA', (16, 16))
+    for i, (_, grad) in enumerate(classes):
+        ks = [k for k in px if pick[k] == i]
+        if ks:
+            ls = [lum(px[k]) for k in ks]
+            lo, hi = min(ls), max(ls)
+            for k in ks:
+                out.putpixel(k, sample(grad, (lum(px[k]) - lo) / (hi - lo) if hi > lo else 0.6) + (255,))
+    if (name, piece) in EDITS:
+        EDITS[name, piece](out)
     return out
 
-KEEP = {'leggings': {1, 2, 8, 12}, 'boots': {3, 4, 10}}
 
-def render(half, p, piece=None):
-    px = {}
-    for y, row in enumerate(half):
-        if piece in KEEP and y not in KEEP[piece]:
-            row = row.translate(str.maketrans('AaBs', 'lmhd'))
-        row = row[:8].ljust(8, '.')
-        for x, ch in enumerate(row):
-            if ch == '.': continue
-            px[(x, y)] = ch
-            px[(15 - x, y)] = {'h': 'l', 'l': 'm', 'A': 'a', 'C': 'c', 'w': 'h'}.get(ch, ch) if x < 7 else ch
-    px = texture(px, p)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for (x, y), ch in px.items(): img.putpixel((x, y), p[ch] + (255,))
-    return img
+# ---------------------------------------------------------------- the serpent helm
+STONE = [(30, 28, 32), (58, 56, 62), (86, 84, 90), (114, 112, 116), (146, 144, 144), (178, 176, 170)]
+EMBER = [(90, 14, 6), (170, 36, 14), (236, 84, 40)]
+MOUTH, TOOTH = (34, 28, 30), (206, 202, 188)
 
-SETS = {}
 
-# ---- Possessed Paladin: silver plate + teal cloth, cyan soul-flame
-SETS['paladin'] = dict(p=pal((178, 184, 196), (214, 178, 96), (40, 138, 146), (70, 224, 255)),
- helmet=['......yG', '.....yGG', '....oyGg', '..oooZAa'.replace('Z', 'h'), '.ohwllAa', 'ohwhllAa', 'ohlllmmm', 'oAAaaaaa', 'ohlkkkkk', 'ohlkkGgk', 'ohmkkkkk',
-         'oamkdkdk', '.ohmdkdk', '..oAmddd', '...ooazz'],
- chestplate=['.oooo.oo', 'ohwhlozc', 'ohhllmoc', 'oAaAaoAa', 'ohlmmoah', '.ohlmoaC', '.oAaaoca', '.ohlmmdk', '.oAamoGg', '..odmmoG', '..oAaaoa', '...ocCcz', '....ozzc', '.....ozc'],
- leggings=['..oooooo', '.oAaAaAa', '.ohwhlll', '.ohlllmm', '.ohlmmdd', '.oAaAoadk'[:8], '..ohlmoo', '..ohlmoc', '..oAaaoC', '..ohlmoc', '..ohlmod', '..oAaaod', '..ohlmod', '..odmdoo', '..ooooo.'],
- boots=['........', '........', '........', '..oooo..', '..oAaao.', '..ohlmo.', '..ohlmo.', '.ooAaaoo', '.ohhllmo', 'ohwhllmd', 'oAaAaadd', 'ooddmddo', '.oooooo.'])
+def jar(pattern):
+    return (sorted(glob.glob(os.path.join(ROOT, 'libs', pattern))) or sorted(glob.glob(os.path.join(PACK, pattern))))[-1]
 
-# ---- Helvar (Underworld Knight): slate steel, bone horns and ribs, teal rags, cyan eyes
-SETS['helvar'] = dict(p=pal((78, 90, 98), (226, 218, 192), (40, 134, 130), (96, 240, 242)),
- helmet=['.oB...Bo', '.oAo.oAo', '..oAooAa', '..oaaoaB', '..ooooaa', '.ohwlllm', 'ohhllmmd', 'oAAaAaAa', 'ohlkkkkk', 'ohlkgGkk', 'ohmkgGkk', '.omdkkkk',
-         '.oaAAdkk', '..osaaDD'.replace('D', 'd'), '...ossz'],
- chestplate=['.oo.ooBo', '.oAaoABa', 'oAaAaoaA', 'ohwhlmoa', 'ohlllmoo', 'oAaAaAaA', '.ohlmocz', '.oAaaoCc', '.ohlmocz', '..odmoGg', '..ooAaoG', '...ozcCc', '....ozcz', '.....ozc'],
- leggings=['..oooooo', '.oczczcz', '.ohwhlll', '.ohlllmm', '.ohlmmdd', '.oAaaAaoo', '..ohlmoc', '..oAaaoC', '..ohlmoc', '..ohlmod', '..oAaaod', '..ohlmod', '..odmdoo', '..ooooo.'],
- boots=['........', '........', '........', '..oooo..', '..ozczo.', '..ohlmo.', '..oAaao.', '..ohlmo.', '.ooAaaoo', '.ohhllmo', 'ohwhllmd', 'oAaAaadd', 'ooddmddo', '.oooooo.'])
 
-# ---- Nameless Guardian: blackened plate, ash-white ribs/spikes, cyan core
-SETS['nameless'] = dict(p=pal((56, 60, 78), (196, 196, 208), (36, 40, 62), (80, 222, 255)),
- helmet=['.......o', '......oa', '.....oaA', '....ohlA', '...ohhll', '..ohwhll', '..ohllmm', '.ooAaAaa', '.ohlkkkk', '.ohlkGgk', '.ohmkkkk', '.oamkAkA', '..ooakkd', '...ooAAa', '.....ooo'],
- chestplate=['oo......', 'oAo.....', 'oAAo.ooo', 'ohAaooAh', 'ohwhaoAa', '.ohhlmoA', '.oAaAaoo', '.ohlmmoG', '.oamdoGg', '..oddoGG', '..oAaaoG', '...oaAaoa', '....oddo.', '.....ooo'],
- leggings=['..oooooo', '.oAaAaAa', '.ohwhlll', '.ohlllmm', '.ohlmmdd', '.oaAaoooo', '..ohgGoo', '..ohlmoc', '..oAaaoC', '..ohlmoc', '..ohlmod', '..oAaaod', '.oohlmod', '.oAaaado', '.ooooooo'],
- boots=['........', '........', '..oooo..', '..oAAo..', '..ohlmo.', '..ohlmo.', '..oAaao.', '..ohlmo.', '.oohlmoo', '.ohhllmo', 'ohwhllmd', 'oAaAaadd', 'ooddmddo', '.oooooo.'])
+def sample(grad, t):
+    t = max(0.0, min(1.0, t)) * (len(grad) - 1)
+    i = min(int(t), len(grad) - 2)
+    return tuple(round(a + (b - a) * (t - i)) for a, b in zip(grad[i], grad[i + 1]))
 
-# ---- Realm Warden: dark steel, tall silver horns, winged pauldrons, blue light
-SETS['realm'] = dict(p=pal((52, 60, 74), (200, 204, 212), (30, 50, 100), (84, 190, 244)),
- helmet=['.oA....o', '.oAA..oA', '..oAAooA', '..oaAAoo', '..oaaaoo', '.ohwlllm', 'ohhllmmd', 'oAAaAaAa', 'ohlkkkkk', 'ohlkGgkk', 'ohmkkkkk', '.omdkkkk', '.oaAdkdk', '..ooaAdd', '....ooo.'],
- chestplate=['oo......', 'oAo.oo..', 'oAAoohlo', 'ohAaoAhl', 'ohwhaoAa', '.ohhlmoc', '.oAaAaoz', '.ohlmmoG', '.oamdoGg', '..oddoGG', '..oAaaoG', '...oaAaoa', '....oddo.', '.....ooo'],
- leggings=['.ooooooo', '.oAaAaAa', 'oohwhlll', 'ohhlllmm', 'oAlmmmdd', '.oAaooao', '..ohlmoc', '..ohgGoc', '..oAaaoC', '..ohlmoc', '..ohlmod', '..oAaaod', '..ohlmod', '..odmdoo', '..ooooo.'],
- boots=['........', '........', '........', '..oooo..', '..ohlmo.', '..ohlmo.', '..oAaao.', '..ohlmo.', '.ohhllmo', 'oAhwllmd', 'oAaAaadd', 'oAaaddoo', '.oooooo.'])
 
-# ---- Dungeon Now Loading's Fairkeepers: stone maw helmets
-SETS['ouros'] = dict(p=pal((140, 140, 148), (222, 218, 204), (150, 24, 8), (240, 44, 18)), only='helmet',
- helmet=['.oz.....', '.ozco...', '.occzooo', '.ozcohhh', '.oohwllll', '.ohhllllm'[:8], 'ohlllmmm', 'ohgkkkkk', 'ohlkkkkk', 'oAdAkAkA', 'oadkkkkk', 'oAdAkAkA', '.oamdddd', '..ooaadd', '....ooo.'])
-SETS['boros'] = dict(p=pal((140, 140, 148), (222, 218, 204), (150, 24, 8), (240, 44, 18)), only='helmet',
- helmet=['.ooo....', '.ohlo...', '.olmoooo', '.ohwllll', 'ohhlllmm', 'ohlllmmm', 'ohgkkkkk', 'ohlkkkkk', 'oAdAkAkA', 'oadkkkkk', 'oAdAkAkA', '.oamdddd', '..ooaadd', '....ooo.'])
+def serpent(red_horns):
+    z = zipfile.ZipFile(jar('epicpaladins-*.jar'))
+    src = Image.open(io.BytesIO(z.read('assets/epicpaladins/textures/item/bloodstone_helmet.png'))).convert('RGBA').crop((0, 0, 16, 16))
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    px = {(x, y): src.getpixel((x, y)) for y in range(16) for x in range(16) if src.getpixel((x, y))[3]}
+    lo, hi = min(map(lum, px.values())), max(map(lum, px.values()))
+    out = Image.new('RGBA', (16, 16))
+    for (x, y), c in px.items():
+        t = (lum(c) - lo) / (hi - lo)
+        s = colorsys.rgb_to_hsv(*(v / 255 for v in c[:3]))[1]
+        horn = y <= 3 and s > 0.45   # the two horns are the top four rows' red
+        out.putpixel((x, y), sample(EMBER if horn and red_horns else STONE, t) + (255,))
+    # open the jaw: a dark mouth with little teeth top and bottom
+    for x in range(5, 11):
+        out.putpixel((x, 10), (TOOTH if x % 2 else MOUTH) + (255,))
+        out.putpixel((x, 11), MOUTH + (255,))
+        out.putpixel((x, 12), (MOUTH if x % 2 else TOOTH) + (255,))
+    return out
+
+
+ICONS = {**{(n, p): (lambda n=n, p=p: clone(n, p)) for n in CLONES for p in PIECES},
+         ('ouros', 'helmet'): lambda: serpent(True), ('boros', 'helmet'): lambda: serpent(False)}
+
+
+def build(name):
+    imgs = {}
+    for (n, piece), make in ICONS.items():
+        if n != name:
+            continue
+        img = make()
+        img.save(os.path.join(RES, 'textures/item', f'{name}_{piece}.png'))
+        json.dump({'parent': 'item/generated', 'textures': {'layer0': f'groidcinematics:item/{name}_{piece}'}},
+                  open(os.path.join(RES, 'models/item', f'{name}_{piece}.json'), 'w'), indent=2)
+        imgs[piece] = img
+    return imgs
+
+
+SETS = list(dict.fromkeys(n for n, _ in ICONS))
 
 if __name__ == '__main__':
-    for n, s in SETS.items():
-        for piece in ('helmet', 'chestplate', 'leggings', 'boots'):
-            if s.get('only', piece) != piece or piece not in s: continue
-            render(s[piece], s['p'], piece).save(os.path.join(RES, f'{n}_{piece}.png'))
+    built = {n: build(n) for n in SETS}
     if len(sys.argv) > 1:
-        sh = Image.new('RGBA', (128 * 4, 128 * len(SETS)), (70, 70, 70, 255))
-        for r, n in enumerate(SETS):
-            for c, p in enumerate(('helmet', 'chestplate', 'leggings', 'boots')):
-                f = os.path.join(RES, f'{n}_{p}.png')
-                if os.path.exists(f): sh.alpha_composite(Image.open(f).convert('RGBA').resize((128, 128), 0), (c * 128, r * 128))
-        sh.save(sys.argv[1])
+        sheet = Image.new('RGBA', (4 * 136, len(built) * 136), (60, 60, 60, 255))
+        for j, n in enumerate(built):
+            for i, pc in enumerate(PIECES):
+                if pc in built[n]:
+                    a = built[n][pc].resize((128, 128), Image.NEAREST)
+                    sheet.paste(a, (i * 136 + 4, j * 136 + 4), a)
+        sheet.save(sys.argv[1])
