@@ -61,3 +61,10 @@ spawns End 6%/s cap 3, Nether and night-sky Overworld rare; scan by `huntScanSec
 `HUNT_PURSUER`, `HUNT_CROSSING` (the Wisp may speak in the End for these). Config: `hunt`, `huntScanSeconds`, `huntSight`.
 
 Not yet: the scan HUD (particles and chime only), the `/wisp veil` player command (only the dev command sets it), Eye-Seal block, Sky Lance, Seeker Drone, in-game verification.
+
+## Models (Sky Lance, Seeker Drone)
+
+`python tools/host_mobs/hunt_mobs.py` writes geo, animations, textures and glow masks under `*/entity/hunt/` (engine `atlas.py`, palette painter `paint_hunt.py`, colours sampled from the
+Pursuer, Wandering Eye, Flameborn Guard, enderstone bricks and Annihilation Lantern). Preview in Blockbench: `MOB=sky_lance|seeker_drone python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`.
+Sky Lance: idle, charge, fire, spawn, death. Seeker Drone: idle, move, scan, death. **Models only: no entity classes, renderers or behaviour yet.** Known rough spots: the drone's halo reads as a bar from the
+front and its antenna tip is large; the lance's dark shards read nearly black.
