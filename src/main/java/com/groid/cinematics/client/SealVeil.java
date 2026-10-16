@@ -24,6 +24,7 @@ import org.joml.Matrix4f;
 public final class SealVeil {
     private static final ResourceLocation FORCEFIELD = new ResourceLocation("textures/misc/forcefield.png");
     private static final double SHOW = 64, TILE = 8;
+    private static final boolean DEBUG = "mansionsealdebug".equals(System.getProperty("groidcine.autoshot", ""));
     private static boolean logged;
     private static volatile int[] boxes = new int[0];
 
@@ -51,11 +52,13 @@ public final class SealVeil {
             logged = true;
             GroidCinematics.LOG.info("[sealveil] drawing, camera at {}", cam);
         }
-        float time = (System.currentTimeMillis() % 3000L) / 3000F;
+        float time = DEBUG ? 0F : (System.currentTimeMillis() % 3000L) / 3000F;
         float pulse = 0.55F + 0.15F * Mth.sin((System.currentTimeMillis() % 4000L) / 4000F * Mth.TWO_PI);
         BufferBuilder bb = Tesselator.getInstance().getBuilder();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.enableDepthTest();                                                            // blocks must hide the border (and the part of it under the ground)
+        RenderSystem.depthFunc(515);
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.setShaderTexture(0, FORCEFIELD);
         RenderSystem.depthMask(false);
@@ -81,14 +84,15 @@ public final class SealVeil {
                         double mx = (a + a1) / 2, my = (y + yy) / 2, off = (side & 1) == 0 ? -0.5 : 0.5;
                         if (inAny(b, xFace ? fixed + off : mx, my, xFace ? mx : fixed + off)) continue;       // a wall between two sealed pieces is not the border
                         double dist = Math.sqrt(Mth.square((xFace ? fixed : mx) - cam.x) + Mth.square(my - cam.y) + Mth.square((xFace ? mx : fixed) - cam.z));
-                        float alpha = (float) Mth.clamp((SHOW - dist) / SHOW * 1.4, 0, 1) * pulse;
+                        float alpha = DEBUG ? 0.55F : (float) Mth.clamp((SHOW - dist) / SHOW * 1.4, 0, 1) * pulse;
+                        boolean alt = DEBUG && ((int) Math.floor(a / TILE) + (int) Math.floor(y / TILE)) % 2 == 0;
                         if (alpha <= 0.01F) continue;
                         float u0 = (float) (a * 0.25 % 1.0) + time, u1 = u0 + (float) ((a1 - a) * 0.25), v0 = (float) (y * 0.25 % 1.0) + time, v1 = v0 + (float) ((yy - y) * 0.25);
                         double xa = xFace ? fixed : a, za = xFace ? a : fixed, xb = xFace ? fixed : a1, zb = xFace ? a1 : fixed;
-                        vtx(bb, m, xa - cam.x, y - cam.y, za - cam.z, u0, v0, alpha);
-                        vtx(bb, m, xb - cam.x, y - cam.y, zb - cam.z, u1, v0, alpha);
-                        vtx(bb, m, xb - cam.x, yy - cam.y, zb - cam.z, u1, v1, alpha);
-                        vtx(bb, m, xa - cam.x, yy - cam.y, za - cam.z, u0, v1, alpha);
+                        vtx(bb, m, xa - cam.x, y - cam.y, za - cam.z, u0, v0, alpha, alt);
+                        vtx(bb, m, xb - cam.x, y - cam.y, zb - cam.z, u1, v0, alpha, alt);
+                        vtx(bb, m, xb - cam.x, yy - cam.y, zb - cam.z, u1, v1, alpha, alt);
+                        vtx(bb, m, xa - cam.x, yy - cam.y, za - cam.z, u0, v1, alpha, alt);
                         any = true;
                     }
                 }
@@ -103,7 +107,7 @@ public final class SealVeil {
         RenderSystem.disableBlend();
     }
 
-    private static void vtx(BufferBuilder bb, Matrix4f m, double x, double y, double z, float u, float v, float a) {
-        bb.vertex(m, (float) x, (float) y, (float) z).uv(u, v).color(0.75F, 0.07F, 0.09F, a).endVertex();
+    private static void vtx(BufferBuilder bb, Matrix4f m, double x, double y, double z, float u, float v, float a, boolean alt) {
+        bb.vertex(m, (float) x, (float) y, (float) z).uv(u, v).color(alt ? 0.1F : 0.75F, alt ? 0.8F : 0.07F, 0.09F, a).endVertex();
     }
 }

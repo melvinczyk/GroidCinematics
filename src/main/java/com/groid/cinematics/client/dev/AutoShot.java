@@ -97,7 +97,7 @@ public final class AutoShot {
     }
 
     static {
-        if (MODE.equals("mansionseal") || MODE.equals("mansionsealplay")) {
+        if (MODE.equals("mansionseal") || MODE.startsWith("mansionseal")) {
             world = "seal_test";
             flat = true;
             netherFlat = true;
@@ -264,6 +264,10 @@ public final class AutoShot {
                 mc.stop();
                 return true;
             });
+            return;
+        }
+        if (MODE.equals("mansionsealdebug")) {
+            SealShots.debugPlan();
             return;
         }
         if (MODE.equals("mansionsealplay")) {

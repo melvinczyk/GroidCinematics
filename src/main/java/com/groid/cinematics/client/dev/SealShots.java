@@ -84,6 +84,32 @@ final class SealShots {
         });
     }
 
+    /** Measures the veil: a glowstone column on the border plane and screenshots from three distances, same view direction. */
+    static void debugPlan() {
+        stubRoster();
+        AutoShot.wait(60);
+        srv(p -> {
+            locate(p);
+            p.setGameMode(GameType.SURVIVAL);
+            ServerLevel n = nether(p);
+            for (int dy = 1; dy <= 10; dy++) n.setBlockAndUpdate(new BlockPos(-97, 31 + dy, 24), net.minecraft.world.level.block.Blocks.GLOWSTONE.defaultBlockState());
+            p.teleportTo(n, -118.5, 32, 24.5, 270, 0);
+        });
+        for (int x : new int[]{-118, -110, -103}) {
+            AutoShot.wait(250);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s " + x + ".5 32 24.5 270 0");
+                return true;
+            });
+            AutoShot.wait(120);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "dbg_" + (-x));
+                GroidCinematics.LOG.info("[sealtest] shot at x={} player={} ", x, p.position());
+                return true;
+            });
+        }
+    }
+
     static void plan() {
         stubRoster();
         AutoShot.wait(60);
