@@ -3,7 +3,7 @@
 
   python3 tools/gen_lux_armor.py
 
-Takes the Tectonic Crest geo/texture out of the traveloptics jar (libs/ or a pack instance), drops its hood, adds a bone brow and fangs
+Takes the Tectonic Crest geo/texture out of the traveloptics jar (libs/ or a pack instance), drops its hood, adds bone fangs
 to the helm, runs a bone ridge down the back, and
 repaints everything in the Luxtructosaurus's own palette: charcoal plate, blood-red flesh, ivory bone, its molten seams now
 crimson with the soul-blue of its eyes at the hottest points. Writes geo/armor/lux.geo.json,
@@ -128,8 +128,8 @@ def cube(atlas, origin, size, rot=None, pivot=None, kind='bone', inflate=None):
 
 
 def brow_and_jaw(atlas):
-    """Bone added to the Tectonic helm: a brow band across the forehead and two fangs at the jaw."""
-    cubes = [cube(atlas, (-4.5, 29.4, -4.95), (9, 1.2, 1))]
+    """Bone added to the Tectonic helm: two fangs at the jaw."""
+    cubes = []
     for s in (-1, 1):
         cubes.append(cube(atlas, (3.3 * s - 0.5, 24.2, -4.75), (1, 2.2, 0.6)))
     return cubes
