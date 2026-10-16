@@ -2571,7 +2571,7 @@
 1	Name it: 'put my iron away'.
 2	Names
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
-1	Natural spawns: only around players at least this many blocks from the Overworld's spawn.
+1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
 1	Nearest 
 1	Nearest war camp: 
 1	Nearly done.

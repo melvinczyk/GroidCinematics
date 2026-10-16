@@ -3,6 +3,7 @@ package com.groid.cinematics.compat.alexscaves.tremorzilla;
 import com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity;
 import com.groid.cinematics.CineConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,8 +22,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The Tremorzilla's only natural spawn: the Overworld, around a survival player at least
  * {@link CineConfig#TREMORZILLA_SPAWN_DISTANCE} blocks from world spawn, a 1 in {@link CineConfig#TREMORZILLA_SPAWN_CHANCE}
- * chance a minute, never with another boss Tremorzilla within 512 blocks. It rises 80 to 120 blocks off, on land or on the
- * sea floor, and {@link TremorBoss} crowns it (the Kaiju Rises).
+ * chance a minute, never with another boss Tremorzilla within 512 blocks. It rises 80 to 120 blocks off, on the deep ocean floor
+ * (natural spawns only; the command may use any floor), and {@link TremorBoss} crowns it (the Kaiju Rises).
  */
 public final class TremorSpawner {
     private static final ResourceLocation TYPE = new ResourceLocation("alexscaves", "tremorzilla");
@@ -43,18 +44,23 @@ public final class TremorSpawner {
             if (dx * dx + dz * dz < min * min) continue;
             if (level.random.nextInt(chance) != 0) continue;
             if (!level.getEntitiesOfClass(TremorzillaEntity.class, new AABB(p.blockPosition()).inflate(512), TremorBoss::isBoss).isEmpty()) continue;
-            spawnNear(level, p, level.random);
+            spawnNear(level, p, level.random, true);
         }
     }
 
     /** One rises near the player; null if no place was found. Also {@code /groid boss tremor spawn}. */
     public static @Nullable TremorzillaEntity spawnNear(ServerLevel level, ServerPlayer p, RandomSource rnd) {
+        return spawnNear(level, p, rnd, false);
+    }
+
+    private static @Nullable TremorzillaEntity spawnNear(ServerLevel level, ServerPlayer p, RandomSource rnd, boolean deepOceanOnly) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(TYPE);
         if (type == null) return null;
         for (int tries = 0; tries < 12; tries++) {
             double a = rnd.nextDouble() * Math.PI * 2, r = 80 + rnd.nextDouble() * 40;
             int x = (int) (p.getX() + Math.cos(a) * r), z = (int) (p.getZ() + Math.sin(a) * r);
             if (!level.hasChunkAt(new BlockPos(x, 0, z))) continue;
+            if (deepOceanOnly && !level.getBiome(new BlockPos(x, level.getSeaLevel() - 20, z)).is(BiomeTags.IS_DEEP_OCEAN)) continue;
             int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
             if (y <= level.getMinBuildHeight() + 1) continue;
             Entity e = type.spawn(level, new BlockPos(x, y, z), MobSpawnType.EVENT);
