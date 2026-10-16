@@ -30,7 +30,7 @@ other mods' content is found **by registry name** (see "Compat rules").
 | Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `helvar/client/SoulFxRenderer`, `helvar/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
 | The Wisp (friendly helper: warns, marks, shows heat) | `wisp/*`, `wisp/client/WispRenderer` | section 7h |
 | The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `helvar/eye/*`, `helvar/client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
-| Test commands / test films | `helvar/HelvarTestCommands` (`/groid helvar`, `/groid world`), `cinema/dev/LoreShots` | `-Pautoshot=lore` / `host` |
+| Test commands / test films | `helvar/HelvarTestCommands` (`/groid helvar`, `/groid eye|fetching|regard|dawn|king`), `cinema/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`,
 `HostDirector`, `Abilities`. Client classes use `@Mod.EventBusSubscriber(value = Dist.CLIENT)` except `LoreTooltips`/`LoreQuotes`, which the constructor
@@ -390,7 +390,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   (Overworld 30 min, Nether 15 min). It is raised **for that player** (`GroidQuarry`) and never turns from them (`Elite#quarry`). **Never in a base**
   (`RogueSummon#wild`, also used for the Soul Rider's hunt): not within 48 of the player's bed/anchor; in the Overworld only under open sky on natural
   ground; and not among three or more of a player's works (beds, doors, chests, planks, wool, glass, torches...) within 8 blocks. A **Soul Rider** now rises
-  with the envoy's seal, quake, pillar and roar (`RogueSummon#rise`, drawn 1.7x; `/groid helvar rider soul near` to see it).
+  with the envoy's seal, quake, pillar and roar (`RogueSummon#rise`, drawn 1.7x; `/groid helvar soulrider near` to see it).
 * **More envoy triggers**: a summoner scroll *held* (either hand) is four times as likely as one merely carried, and **entering a Sanctum** (Jaden's
   `netherexp:sanctum`, by structure piece) sends one at once; the per-player cooldown still holds, and the Sanctum's own candles and chests do not count as a base.
 * **Soul-drinking has a cooldown** (`SoulBlows.COOLDOWN`, 2.5 s): after a blow that drinks, the next blows land as ordinary blows (no heal, no brand) until it
@@ -442,7 +442,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 * **New attacks.** Both use `RiderBoss#lance` (a decal closing in, then a soul-fire lance: 14-18 damage, thrown up, slowed). *Soul Lances* (mounted, 5-34
   blocks, rears): one under you, one where you are running (velocity x18 ticks), a ring of 3 (5 frenzied) round you. *Grave Wave* (knight, 4-20 blocks, faces
   you): a line of lances down the lane he faces, 2 blocks apart, 14-32 ticks after the strike (two lines +-22 degrees when enraged).
-* Test: `/groid helvar rider soul far` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groid helvar clone enter` then find a Clerk.
+* Test: `/groid helvar soulrider far` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groid helvar clone enter` then find a Clerk.
 
 ### 7h. Soul Hounds and the Fetching (`claude/soul-hounds`)
 
@@ -460,7 +460,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   dark over 5 s with souls rising all round (client `FetchingFx`: black-green fog 34 blocks out, a dark wash over the world under the HUD, soul particles; **no
   title or banner**), and hounds are loosed: up to `12 + 5 per player` (max 36) running at once, 3 new a second, until `fetchingHounds` (80) are slain
   or the dawn (dusk-to-dawn is time-of-day 13000 to 23000), when the rest burn away. A hound left 80 blocks from every player is put back near one.
-  Overworld only; peaceful never. Test: `/groid world fetching start | end | status`, `/groid helvar hound`; `-Pautoshot=hound`.
+  Overworld only; peaceful never. Test: `/groid fetching start | end | status`, `/groid helvar hound`; `-Pautoshot=hound`.
 
 ### 7i. The Wisp, and a cooler heat (Oct 2026, `claude/helvar-mechanics-spawn-rate`)
 
@@ -581,7 +581,7 @@ client draws it), and permanent attribute modifiers (health `paleRiderHealthMult
   `paleRiderOmen` turns the screen effect off.
 * **Wisp:** `PALEHEAT` (heat crosses the threshold: "he'll send the Pale one"), `PALE` (sent), `PALENEAR` (within 48), a different reaction when its knight
   falls, heat readout "Blazing...", threat line, and `pale` lore / `hears(...)` answers.
-* **Test:** `/groid helvar rider pale`, `/groid helvar rider pale near`, `/groid helvar rider omen`; `-Pautoshot=palerider`.
+* **Test:** `/groid helvar palerider`, `/groid helvar palerider near`, `/groid helvar omen`; `-Pautoshot=palerider`.
 * Open: a Pale Rider has no cutscene or Helvar line, and no unique drop (the knight drops what a Soul Rider's does).
 
 ## 8. Testing

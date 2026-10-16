@@ -14,10 +14,10 @@ Typing `/groid` alone prints the groups; tab completion shows the rest.
 | Group | What it does | Code |
 |---|---|---|
 | `scene stop` / `scene list` | stop / list every running scene | `CineCommand` |
-| `boss <name> ...` | each boss's scenes and fight controls (`/groid boss ignis intro`, `/groid boss azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
+| `<boss> ...` | each boss's scenes and fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
 | `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |
-| `helvar ...` | Helvar's voice and bodies: `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `rider soul [near\|far]`, `rider pale [near]`, `rider knight`, `rider omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
-| `world ...` | world events: `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
+| `helvar ...` | Helvar's voice and bodies: `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `soulrider [near\|far]`, `palerider [near]`, `knight`, `omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
+| `regard`, `eye`, `fetching`, `dawn`, `king` | world events (no `world` prefix): `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
 
 Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `obliterator`, `paladin`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
 
@@ -35,7 +35,11 @@ The Wisp's own dialogue (`qa/wisp_qa_features.txt`) names `/wisp status`, `/wisp
 
 ## Renamed in 0.67.0
 
-`/groidcine X` became `/groid boss X` (`stop`/`list` became `/groid scene stop|list`). `/groidlore` was split into `/groid wisp|helvar|world`:
+`/groidcine X` became `/groid X` (`stop`/`list` became `/groid scene stop|list`). `/groidlore` was split into `/groid wisp|helvar|world`:
 `wispreset` became `wisp reset` (and likewise for every `wisp*` command), `wisp <warning>` became `wisp call <warning>`, `soulrider[close|far]` became `helvar rider soul [near|far]`,
 `palerider[close]` became `helvar rider pale [near]`, `soulknight` became `helvar rider knight`, `paleomen` became `helvar rider omen`, `kingtest` became `world king preview`.
 `/wispspot` became `/wisp spot`.
+
+## Renamed after 0.72.0
+
+`/groid boss X` is now `/groid X`. `/groid world X` lost `world` (`eye`, `fetching`, `regard`, `dawn`, `king`). `world hand status|helvar gone|reigns` is `/groid age [status|on|off]` (`on` = post-Helvar age, his events stop). `world calling ...` is `/groid altar ...`. `helvar rider soul|pale|knight|omen` is `helvar soulrider|palerider|knight|omen`.

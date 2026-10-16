@@ -21,7 +21,7 @@ com.groid.cinematics
 ├─ cinema/   scene/, perform/, client/ (CineScript, Shot, CineCamera, CineFx, CineHud, CineSound, ClientScenes, SceneCtx, BlurFx, CullingCompat, CineClientEvents), fx/, dev/ (autoshot)
 ├─ wisp/     the Wisp + wisp/client (renderer, clicks, photo); WispTestCommands (/groid wisp)
 ├─ voice/    voice chat hearing
-├─ helvar/   Helvar's world (army, clone, eye) + host/ (GeckoLib mobs) + client/ (his Fx and renderers); HelvarTestCommands (/groid helvar, /groid world)
+├─ helvar/   Helvar's world (army, clone, eye) + host/ (GeckoLib mobs) + client/ (his Fx and renderers); HelvarTestCommands (/groid helvar, plus eye/fetching/regard/dawn/king)
 ├─ gear/     armor/, weapon/
 ├─ lore/     LoreData, LoreEvents + client/ (tooltips, quotes)
 └─ compat/   one package per optional mod. compat/bfb/helvar is Helvar's BFB boss fight; it stays under compat because it needs Block Factory's Bosses.

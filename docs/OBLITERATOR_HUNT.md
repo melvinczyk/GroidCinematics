@@ -1,6 +1,6 @@
 # The Hunt (Obliterator, after the Dragon)
 
-Status: built (see below). Code lives only in `compat/legendary/obliterator/` (gated by `ModList.isLoaded`). Test commands go under `/groid boss hunt ...`.
+Status: built (see below). Code lives only in `compat/legendary/obliterator/` (gated by `ModList.isLoaded`). Test commands go under `/groid hunt ...`.
 
 ## Palette (sampled from Legendary Monsters 2.2.3: Annihilation Pursuer, Wandering Eye, Flameborn Guard, enderstone, Annihilation Lantern)
 
@@ -72,7 +72,7 @@ Textures sampled from the base mod's, low contrast. Models designed in Blockbenc
 
 ## Commands
 
-`/groid boss hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status`. Autoshots: `-Pautoshot=hunt` (the
+`/groid hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status`. Autoshots: `-Pautoshot=hunt` (the
 Lance and Drone), `-Pautoshot=huntpack` (the hound sent, its steps, crowned, beside a plain one, leaving).
 
 Not yet: Watcher scans, a portal crossing and the Freed scene's marking checked in a real playthrough; the `/wisp veil` player command.
@@ -98,5 +98,5 @@ Preview: `MOB=sky_lance|seeker_drone|rift_lurker python tools/bb_hunt.py sheet o
 follows 1.2 s, then freezes and shows a green line for 0.6 s, fires: 7 magic damage along it plus Slowness II, 80 tick cool-down; sinks away when its owner is below Mark 3 or gone 15 s; 20% Null Eye),
 `SeekerDrone` (flies, circles its owner 9.5 blocks off and 4 above, never attacks, runs a visible scan every 14 s; while alive `Pursuers.hasten` doubles the Pursuer clock; 30% Null Eye),
 `HuntEntities` (registry, attributes, spawning: a Lance for Mark 3+ every 70 s if none, a Drone for Mark 2+ every 90 s if none), `client/HuntRenderer`. Only when GeckoLib is installed.
-Wisp kinds `HUNT_LANCE`, `HUNT_DRONE`. Dev: `/groid boss hunt lance | drone`; `./gradlew runClient -Pautoshot=hunt` (stills of both, then the Hunt live at Mark 3).
+Wisp kinds `HUNT_LANCE`, `HUNT_DRONE`. Dev: `/groid hunt lance | drone`; `./gradlew runClient -Pautoshot=hunt` (stills of both, then the Hunt live at Mark 3).
 Not yet verified in game: the Lance's hit (beam damage), the scan/charge animations in motion, Pursuer crossing a real portal, Watcher scans.
