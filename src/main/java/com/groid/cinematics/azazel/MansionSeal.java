@@ -79,6 +79,11 @@ public final class MansionSeal {
         return null;
     }
 
+    /** For dev tests: is this position inside a sealed piece of a mansion? */
+    public static boolean isSealed(ServerLevel level, BlockPos pos) {
+        return sealedAt(level, pos) != null;
+    }
+
     private static boolean sealed(StructurePiece piece) {
         if (!(piece instanceof PoolElementStructurePiece pe)) return false;
         String t = pe.getElement().toString();
@@ -148,15 +153,31 @@ public final class MansionSeal {
         }
         Vec3 back = SAFE.get(p.getUUID());
         if (back != null) p.teleportTo(l, back.x, back.y, back.z, p.getYRot(), p.getXRot());
-        else {                                                                                     // logged in inside, or arrived without a trail: out the nearest side, else home
-            int x = pos.getX(), z = pos.getZ();
-            int[] d = {x - box.minX(), box.maxX() - x, z - box.minZ(), box.maxZ() - z};
-            int m = 0;
-            for (int i = 1; i < 4; i++) if (d[i] < d[m]) m = i;
-            int ox = m == 0 ? box.minX() - 3 : m == 1 ? box.maxX() + 3 : x, oz = m == 2 ? box.minZ() - 3 : m == 3 ? box.maxZ() + 3 : z;
-            BlockPos out = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(ox, pos.getY(), oz));
-            if (l.hasChunkAt(out)) p.teleportTo(l, ox + 0.5, Math.abs(out.getY() - pos.getY()) < 24 ? out.getY() : pos.getY(), oz + 0.5, p.getYRot(), p.getXRot());
-            else {
+        else {                                                                                     // logged in inside, or arrived without a trail: out the nearest side that is clear of every sealed piece, else home
+            BlockPos out = null;
+            int best = Integer.MAX_VALUE;
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                for (int d = 4; d <= 240 && d < best; d += 4) {
+                    BlockPos q = pos.relative(dir, d);
+                    if (!l.hasChunkAt(q)) break;
+                    if (sealedAt(l, q) == null) {
+                        out = q;
+                        best = d;
+                        break;
+                    }
+                }
+            }
+            if (out != null) {
+                int y = out.getY();
+                for (int dy = 0; dy < 48; dy++) {                                                  // down to the nearest floor with room above
+                    BlockPos f = out.below(dy);
+                    if (!l.getBlockState(f).isAir() && l.getBlockState(f.above()).isAir() && l.getBlockState(f.above(2)).isAir()) {
+                        y = f.getY() + 1;
+                        break;
+                    }
+                }
+                p.teleportTo(l, out.getX() + 0.5, y, out.getZ() + 0.5, p.getYRot(), p.getXRot());
+            } else {
                 BlockPos home = p.getRespawnPosition() != null ? p.getRespawnPosition() : p.server.overworld().getSharedSpawnPos();
                 ServerLevel hl = p.server.getLevel(p.getRespawnPosition() != null ? p.getRespawnDimension() : Level.OVERWORLD);
                 p.teleportTo(hl != null ? hl : p.server.overworld(), home.getX() + 0.5, home.getY(), home.getZ() + 0.5, p.getYRot(), p.getXRot());

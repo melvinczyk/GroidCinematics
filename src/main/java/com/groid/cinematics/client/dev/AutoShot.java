@@ -96,6 +96,14 @@ public final class AutoShot {
         }
     }
 
+    static {
+        if (MODE.equals("mansionseal") || MODE.equals("mansionsealplay")) {
+            world = "seal_test";
+            flat = true;
+            netherFlat = true;
+        }
+    }
+
     private static int tick;
     private static boolean worldAsked;
     private static final Deque<Step> STEPS = new ArrayDeque<>();
@@ -251,6 +259,19 @@ public final class AutoShot {
         }
         if (MODE.equals("armorpowers")) {
             PowerShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("mansionsealplay")) {
+            SealShots.playPlan();
+            return;
+        }
+        if (MODE.equals("mansionseal")) {
+            SealShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
