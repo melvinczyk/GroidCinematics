@@ -9,7 +9,7 @@ import java.util.List;
 
 /** The lines a piece of a powered set adds to its tooltip: what the set does and on which keys (they follow the player's own bindings). */
 public final class PowerTips {
-    private static final String[] KEYS = {"key.groidcinematics.power_primary", "key.groidcinematics.power_ultimate", "key.groidcinematics.power_third"};
+    private static final String[] KEYS = {"key.groidcinematics.power_primary", "key.groidcinematics.power_ultimate", "key.groidcinematics.power_third", "key.groidcinematics.power_fourth"};
 
     private PowerTips() {}
 

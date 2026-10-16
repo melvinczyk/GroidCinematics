@@ -31,10 +31,10 @@ public final class PowerHud {
             "boros", new String[] {"minecraft:fire_charge", "minecraft:spectral_arrow"},
             "nameless", new String[] {"minecraft:iron_axe", "minecraft:lightning_rod"},
             "realm", new String[] {"minecraft:piston", "minecraft:anvil", "minecraft:copper_block"},
-            "lux", new String[] {"minecraft:blaze_powder", "minecraft:magma_block", "minecraft:fire_charge"},
+            "lux", new String[] {"minecraft:blaze_powder", "minecraft:magma_block", "minecraft:fire_charge", "minecraft:magma_cream"},
             "enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream"});
     private static final long[] READY = new long[Powers.SLOTS];
-    private static final int[] TOTAL = {1, 1, 1};
+    private static final int[] TOTAL = {1, 1, 1, 1};
 
     private PowerHud() {}
 

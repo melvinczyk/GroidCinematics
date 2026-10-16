@@ -24,6 +24,8 @@ import java.util.UUID;
  * <li><b>Titan Stomp</b>: its leap, then the landing: the ground erupts in rings of magma round them, throwing and burning all on it.</li>
  * <li><b>Wrath of the Mountain</b> (third key): its roar, and tephra rains on every foe near. Drawn, not the mod's own tephra: that
  * one's blast breaks blocks.</li>
+ * <li><b>Primordial Meteor</b> (fourth key): one great stone called down on where they aim: marked, falling, and a blast that throws
+ * everything near and leaves the ground erupting. Breaks nothing.</li>
  * <li>Always: fire and lava do not hurt them, and they take no fall from their own leap.</li>
  * </ul>
  */
@@ -37,7 +39,7 @@ public final class LuxPower extends ArmorPower {
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 480 : 600;
+        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 480 : slot == Powers.THIRD ? 600 : 700;
     }
 
     @Override
@@ -50,6 +52,7 @@ public final class LuxPower extends ArmorPower {
             return true;
         }
         if (slot == Powers.THIRD) return wrath(level, p);
+        if (slot == Powers.FOURTH) return meteor(level, p);
         Powers.anim(p, "realm_smash");
         Powers.sound(level, p.position(), "alexscaves:luxtructosaurus_jump", 1.1F, 1.2F);
         Powers.at(p, 6, () -> {
@@ -194,5 +197,65 @@ public final class LuxPower extends ArmorPower {
             for (LivingEntity v : Powers.foes(p, land, 2.8, 2.5))
                 if (Powers.hit(p, v, 10F, land, 0.5, 0.4)) v.setSecondsOnFire(5);
         });
+    }
+
+    /** The fourth move: the ground marked where they aim, then one great stone down out of the sky on a slant, and its blast. */
+    private static boolean meteor(ServerLevel level, ServerPlayer p) {
+        // the foe under the crosshair, else the nearest foe in front, else where they aim
+        LivingEntity aimed = Powers.aimed(p, 32);
+        if (aimed == null) aimed = Powers.foes(p, p.position(), 24, 8).stream()
+                .filter(v -> v.position().subtract(p.position()).normalize().dot(p.getLookAngle()) > 0.3)
+                .min(java.util.Comparator.comparingDouble(v -> v.distanceToSqr(p))).orElse(null);
+        Vec3 land = Powers.floor(level, aimed != null ? aimed.position() : Powers.aimPoint(p, 20));
+        Powers.anim(p, "roaring_roar");
+        Powers.sound(level, p.position(), "alexscaves:luxtructosaurus_summon", 1.5F, 0.8F);
+        Powers.sound(level, land, "alexscaves:tephra_whistle", 2F, 0.6F);
+        Vec3 dir = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z).normalize();
+        Vec3 sky = land.add(dir.scale(-14)).add(0, 30, 0);
+        int fall = 30;
+        for (int t = 0; t < fall; t++) {
+            double k = (t + 1) / (double) fall;
+            Vec3 at = sky.lerp(land, k * k);
+            Powers.at(p, t, () -> {
+                // the mark on the ground, a ring tightening
+                double r = 4.5 * (1 - k) + 1;
+                for (int i = 0; i < 10; i++) {
+                    double a = i * Math.PI / 5 + k * 3;
+                    level.sendParticles(ParticleTypes.FLAME, land.x + Math.cos(a) * r, land.y + 0.1, land.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+                }
+                level.sendParticles(ACParticleRegistry.TEPHRA.get(), at.x, at.y, at.z, 3, 0.4, 0.4, 0.4, 0);
+                level.sendParticles(ACParticleRegistry.TEPHRA_FLAME.get(), at.x, at.y + 0.8, at.z, 8, 0.6, 0.8, 0.6, 0.03);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1.5, at.z, 4, 0.5, 0.6, 0.5, 0.01);
+                level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 1, 0.4, 0.4, 0.4, 0);
+            });
+        }
+        Powers.at(p, fall, () -> {
+            Powers.sound(level, land, "alexscaves:tephra_hit", 2F, 0.6F);
+            Powers.sound(level, land, "alexscaves:luxtructosaurus_attack_stomp", 1.8F, 0.8F);
+            Powers.shake(level, land, 22, 1.2F, 30);
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, land.x, land.y + 0.5, land.z, 2, 0.6, 0.2, 0.6, 0);
+            level.sendParticles(ParticleTypes.LAVA, land.x, land.y + 0.3, land.z, 30, 2, 0.4, 2, 0);
+            level.sendParticles(ParticleTypes.FLAME, land.x, land.y + 0.5, land.z, 80, 3, 0.6, 3, 0.15);
+            level.sendParticles(ACParticleRegistry.LUXTRUCTOSAURUS_ASH.get(), land.x, land.y + 2, land.z, 40, 3, 2, 3, 0.05);
+            for (LivingEntity v : Powers.foes(p, land, 6, 4)) {
+                double d = v.position().distanceTo(land);
+                if (Powers.hit(p, v, (float) (26 - d * 2.5), land, 1.2, 0.9)) v.setSecondsOnFire(8);
+            }
+        });
+        // the ground keeps erupting round the crater
+        for (int k = 1; k <= 4; k++) {
+            int n = k;
+            Powers.at(p, fall + n * 6, () -> {
+                for (int i = 0; i < 8; i++) {
+                    double a = level.random.nextDouble() * Math.PI * 2, r = 1.5 + level.random.nextDouble() * 4;
+                    Vec3 at = Powers.floor(level, land.add(Math.cos(a) * r, 0, Math.sin(a) * r));
+                    level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.1, at.z, 2, 0.2, 0.1, 0.2, 0);
+                    level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.3, at.z, 5, 0.15, 0.6, 0.15, 0.08);
+                }
+                for (LivingEntity v : Powers.foes(p, land, 5.5, 3))
+                    if (Powers.hit(p, v, 3F, land, 0.1, 0.3)) v.setSecondsOnFire(4);
+            });
+        }
+        return true;
     }
 }
