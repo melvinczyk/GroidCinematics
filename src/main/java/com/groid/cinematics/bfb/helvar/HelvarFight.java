@@ -90,7 +90,7 @@ public final class HelvarFight {
         long grabAt = -1, blinkAt = -1, comboAt = -1;
         int comboLeft;
         float grabHurt;
-        int wave, souls, lastPhase = -9;
+        int wave, souls, lastPhase = -9, lastLife = -9;
         String lastMove = "";
         UUID clerk;
         Vec3 blinkTo;
@@ -120,6 +120,10 @@ public final class HelvarFight {
             FIGHTS.put(h, f);
         }
         f.lastSeen = now;
+        if (life != f.lastLife) {
+            if (f.lastLife >= 0 && life > f.lastLife) for (ServerPlayer sp : ps) com.groid.cinematics.lore.helvar.wisp.WispFights.helvarLife(sp, life);
+            f.lastLife = life;
+        }
         if (phase != f.lastPhase) {
             f.lastPhase = phase;
             if (life != LORD) snuff(level, f);

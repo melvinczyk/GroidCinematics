@@ -214,7 +214,7 @@ public final class HelvarBeats {
                 burst = crack + 40;
                 vision = burst + 34;
                 vision2 = vision;                                   // no walk home: straight to the fallen
-                back = vision2 + 290;
+                back = vision2 + 300;
                 azazel = back + 30;                                 // he comes: a cocoon of red light over the place, unfurling
                 fool = azazel + 60;
                 gate = fool + VoiceBank.ticks("azazel", "h_fool", 30) + 14;

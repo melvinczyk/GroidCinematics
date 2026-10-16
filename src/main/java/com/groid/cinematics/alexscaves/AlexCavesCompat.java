@@ -20,6 +20,7 @@ public final class AlexCavesCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(LuxDirector.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.alexscaves.lux.LuxFight.class);
         CineCommand.branch(LuxCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
