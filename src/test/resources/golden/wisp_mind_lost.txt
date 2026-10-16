@@ -1,0 +1,12 @@
+  ok   lost=1   pool=3 e.g. Not sure what you mean. 'Wisp, help' lists what I know.
+  ok   lost=2   pool=1 e.g. I'm just a wisp; I know a few things. 'Wisp, help' lists them.
+  ok   lost=3   pool=1 e.g. I can't make that out. I'll wait until I can. 'Wisp, help' lists what I know.
+  ok   lost=4   pool=3 e.g. Still lost. Say it another way: I'm a light, not a mind reader.
+  ok   lost=5   pool=3 e.g. You're testing me, and I respect that, but the confusion is genuine.
+  ok   lost=6   pool=3 e.g. I've got nothing for that. Smaller words, or different ones?
+  ok   lost=7   pool=3 e.g. Alright, you've thoroughly lost me now. Hello. I'm a wisp. I know about nine things.
+  ok   lost=8   pool=3 e.g. Still lost. Say it another way: I'm a light, not a mind reader.
+  ok   lost=12  pool=3 e.g. Still lost. Say it another way: I'm a light, not a mind reader.
+  ok   lost=20  pool=3 e.g. Still lost. Say it another way: I'm a light, not a mind reader.
+  ok   lost=100 pool=3 e.g. Still lost. Say it another way: I'm a light, not a mind reader.
+11 of 11 rungs of the lost ladder right (it never goes quiet; 17 lines in all)

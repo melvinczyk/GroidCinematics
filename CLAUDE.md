@@ -16,7 +16,7 @@ The full lore source is `lore/GROID_LORE_BIBLE.md`. Do not duplicate the lore he
 
 * **Never push to or modify the Groid server unattended.**
 * Copying the built jar into the pack instance is a pack change: **ask first**.
-* Boss mods are optional. Keep compat isolated under `com.groid.cinematics.<mod>` and respect `mods.toml` optional dependencies.
+* Boss mods are optional. Keep compat isolated under `com.groid.cinematics.compat.<mod>` and respect `mods.toml` optional dependencies.
 * Do not rewrite working code without a reason.
 * Before major changes, inspect the existing implementation and follow its patterns.
 * Prefer small, targeted changes over broad refactors.
@@ -61,10 +61,10 @@ On the Windows box, do not use `gh`; use the GitHub REST API with the available 
 ### Scenes
 
 Server:
-`scene/SceneManager`, `ActiveScene`
+`cinema/scene/SceneManager`, `ActiveScene`
 
 Client:
-`client/ClientScenes`, `CineScript`
+`cinema/client/ClientScenes`, `CineScript`
 
 Scene flow:
 
@@ -84,11 +84,15 @@ When changing scene infrastructure, inspect existing scene implementations first
 
 Boss-specific code belongs under:
 
-`com.groid.cinematics.<mod>`
+`com.groid.cinematics.compat.<mod>`
 
 Boss mods are optional and must not make the base mod fail to load.
 
 Compile against pack jars in `libs/`; `libs/` is gitignored.
+
+### Layout
+
+Domains: `cinema/` (scene engine), `wisp/`, `voice/`, `helvar/`, `gear/` (armor, weapons), `lore/`, `core/` (net, commands), `compat/<mod>` (optional boss mods). Details: `docs/RESTRUCTURE_STATUS.md`. Tests: `./gradlew test` (golden snapshots, `-Pgolden.update` re-records).
 
 ### Lore
 

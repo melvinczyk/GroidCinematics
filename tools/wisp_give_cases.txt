@@ -1,5 +1,5 @@
 # Deliveries the Wisp picks up: WANT<TAB>message — WANT = who the delivery names (NONE = nobody: a fetch or chatter).
-# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispGive --cases tools/wisp_give_cases.txt
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispGive --cases tools/wisp_give_cases.txt
 david	wisp give david a raw iron
 david	wisp give david raw iron
 carter	wisp give carter reaw iron

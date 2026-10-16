@@ -1,0 +1,57 @@
+  ok   'wisp I like you purple'           -> COLOR             
+  ok   'no wait I mean blue'              -> COLOR     carry   "turn blue"
+  ok   'turn red'                         -> COLOR             
+  ok   'actually green'                   -> COLOR     carry   "turn green"
+  ok   'hmm what about white'             -> COLOR     carry   "turn white"
+  ok   'change back'                      -> COLOR     carry   "turn green"
+  ok   'turn red'                         -> COLOR             
+  ok   'not red, yellow'                  -> COLOR     carry   "turn yellow"
+  ok   'turn red'                         -> COLOR             
+  ok   'blue, not red'                    -> COLOR     carry   "turn blue"
+  ok   'go orange'                        -> COLOR             
+  ok   'or pink?'                         -> COLOR     carry   "turn pink"
+  ok   'bring me 5 iron ingots'           -> FETCH             
+  ok   'make that 10'                     -> FETCH     carry   "bring me 10 iron ingots"
+  ok   'bring me iron'                    -> FETCH             
+  ok   'no, 3'                            -> FETCH     carry   "3 bring me iron"
+  ok   'get me a stack of torches'        -> FETCH             
+  ok   'make it 32'                       -> FETCH     carry   "get me 32 torches"
+  ok   'where is the nearest village'     -> LOCATE            
+  ok   'how about a fortress'             -> LOCATE    carry   "where is the nearest fortress"
+  ok   'is there a village nearby'        -> LOCATE            
+  ok   'what about an ancient city'       -> LOCATE    carry   "where is the nearest ancient city"
+  ok   'turn red'                         -> COLOR             
+  ok   'no wait come here'                -> COME      repair  "come here"
+  ok   'stay here'                        -> STAY              
+  ok   'no wait, come here'               -> COME      repair  "come here"
+  ok   'turn black'                       -> COLOR             
+  ok   'no wait'                          -> STAY              
+  ok   'what time is it'                  -> TIME              
+  ok   'could you be blue'                -> COLOR             
+  ok   'what time is it'                  -> TIME              
+  ok   'actually blue'                    -> UNKNOWN           
+  ok   'how would you look in white'      -> COLOR     colour  "turn white"
+  ok   'turn red'                         -> COLOR             
+  ok   'thanks'                           -> THANKS            
+  ok   'actually green'                   -> COLOR     carry   "turn green"
+  ok   'turn red'                         -> COLOR             
+  ok   'whats the weather'                -> WEATHER           
+  ok   'and green'                        -> COLOR     carry   "turn green"
+  ok   'turn red'                         -> COLOR             
+  ok   'the blue team is winning the game right now' -> ACK               
+  ok   'bring me 5 iron'                  -> FETCH             
+  ok   'where is my grave'                -> GRAVE             
+  ok   'turn red'                         -> COLOR             
+  ok   'what is actually around me'       -> AROUND            
+  ok   'i actually like you green'        -> COLOR             
+  ok   'where is my sword'                -> FIND              
+  ok   'and my pickaxe'                   -> FIND      carry   "where is my pickaxe"
+  ok   'where did i put my iron sword'    -> FIND              
+  ok   'and my gold sword'                -> FIND      carry   "where did i put my gold sword"
+  ok   'bring me 5 iron'                  -> FETCH             
+  ok   'and gold'                         -> FETCH     carry   "bring me 5 gold"
+  ok   'get me 4 iron ingots'             -> FETCH             
+  ok   'and gold ingots'                  -> FETCH     carry   "get me 4 gold ingots"
+  ok   'bring me 5 iron'                  -> FETCH             
+  ok   'and my pickaxe'                   -> FETCH     carry   "bring me 5 pickaxe"
+56 of 56 messages understood in context

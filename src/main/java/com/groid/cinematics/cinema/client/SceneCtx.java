@@ -1,0 +1,71 @@
+package com.groid.cinematics.cinema.client;
+
+import com.groid.cinematics.core.net.CineNetwork;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+/** A scene as this client knows it: the message it was started with, its clock, and its boss once he exists. */
+public final class SceneCtx {
+    public final int id;
+    public final String key;
+    /** The point the scene is staged round. */
+    public final Vec3 anchor;
+    /** The scene's front: horizontal, from the anchor towards whoever the scene faces. */
+    public final Vec3 front;
+    /** Its right (front turned a quarter clockwise seen from above). */
+    public final Vec3 right;
+    public final float yaw;
+    public final long start;
+    public final int duration;
+    public final long seed;
+    int subjectId;
+    /** The scene's tick on this client when it was first seen (a scene joined late starts there). */
+    int lastTick = Integer.MIN_VALUE;
+
+    SceneCtx(CineNetwork.Start m) {
+        id = m.id();
+        key = m.key();
+        anchor = m.anchor();
+        yaw = m.yaw();
+        front = Vec3.directionFromRotation(0, m.yaw());
+        right = new Vec3(-front.z, 0, front.x);
+        start = m.start();
+        duration = m.duration();
+        seed = m.seed();
+        subjectId = m.subject();
+    }
+
+    public Minecraft mc() {
+        return Minecraft.getInstance();
+    }
+
+    /** The scene's tick now (0 at its start). */
+    public int t() {
+        var level = Minecraft.getInstance().level;
+        return level == null ? 0 : (int) (level.getGameTime() - start);
+    }
+
+    /** The scene's time now, in ticks, between ticks included. */
+    public float time(float partial) {
+        return t() + partial;
+    }
+
+    @Nullable
+    public Entity subject() {
+        var level = Minecraft.getInstance().level;
+        return level == null || subjectId < 0 ? null : level.getEntity(subjectId);
+    }
+
+    /** A random source that gives every viewer the same numbers for the same {@code salt}. */
+    public RandomSource random(long salt) {
+        return RandomSource.create(seed * 31 + salt);
+    }
+
+    /** {@code anchor + front*f + right*r + up*u}. */
+    public Vec3 at(double f, double r, double u) {
+        return anchor.add(front.scale(f)).add(right.scale(r)).add(0, u, 0);
+    }
+}

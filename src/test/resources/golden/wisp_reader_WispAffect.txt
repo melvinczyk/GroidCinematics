@@ -1,0 +1,3042 @@
+yo wisp  ->  null
+bruh wisp  ->  null
+heyyyy wisp whats good  ->  null
+ayooo  ->  null
+wsg wisp  ->  null
+hey bro  ->  null
+thanks bro  ->  Affect[kind=THANKS, strength=0.7]
+ty wisp ur the goat  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+bruh that was clutch  ->  null
+appreciate it man  ->  Affect[kind=THANKS, strength=0.7]
+nice save wisp  ->  null
+lifesaver fr  ->  null
+my bad wisp  ->  null
+sorry bro i didnt mean it  ->  null
+mb wisp  ->  null
+gtg wisp  ->  null
+bro im gonna log off  ->  null
+aight im out  ->  null
+brb wisp  ->  null
+heading to bed  ->  null
+cya later wisp  ->  null
+bruh go away  ->  null
+wisp leave rn  ->  null
+not now wisp  ->  null
+i got this you can go  ->  null
+scram  ->  null
+bro give me some space  ->  null
+wisp shut up  ->  null
+bruh stfu  ->  null
+you talk too much bro  ->  null
+wisp only warn me about danger  ->  null
+stop yapping  ->  null
+be quiet  ->  null
+turn off wisp  ->  null
+never come back  ->  null
+i dont want you around anymore  ->  null
+wisp disable yourself  ->  null
+wisp stay  ->  null
+dont leave bro  ->  null
+stick around a bit  ->  null
+dont go yet  ->  null
+talk to me more wisp  ->  null
+dont shut up  ->  null
+i like when you talk  ->  null
+come around more often  ->  null
+help me wisp  ->  null
+bruh im about to die  ->  null
+im low save me  ->  Affect[kind=SAD, strength=0.8]
+i need backup  ->  null
+someone help me  ->  null
+how am i doing wisp  ->  null
+how much hp do i have  ->  null
+am i ok  ->  null
+check my health bro  ->  null
+where am i  ->  null
+wisp wat biome is this  ->  null
+im lost wisp  ->  null
+whats my y level  ->  null
+bro where tf am i  ->  null
+where did i die  ->  null
+wisp where is my stuff  ->  null
+i lost all my gear  ->  null
+what killed me  ->  null
+take me to my grave  ->  null
+where is my bed  ->  null
+which way is home  ->  null
+take me home wisp  ->  null
+where do i respawn  ->  null
+how hot am i  ->  null
+is helvar watching me  ->  null
+will a rider come  ->  null
+check my heat  ->  null
+is it safe here  ->  null
+anything hunting me  ->  null
+any danger nearby  ->  null
+bro is the coast clear  ->  null
+what time is it  ->  null
+wisp when does it get dark  ->  null
+how long until night  ->  null
+is it night yet  ->  null
+whats the weather  ->  null
+is it gonna rain  ->  null
+wisp will it storm  ->  null
+what can you do  ->  null
+wisp help  ->  null
+how do i use you  ->  null
+list your commands  ->  null
+tell me a joke wisp  ->  null
+got any jokes  ->  null
+im bored make me laugh  ->  Affect[kind=BORED, strength=0.5]
+who are you  ->  null
+what even are you  ->  null
+whats your name  ->  null
+how are you wisp  ->  null
+hows it going  ->  null
+you good bro  ->  null
+lmaooo  ->  null
+hahaha  ->  null
+thats hilarious  ->  null
+yeah do it  ->  null
+yup  ->  null
+sure thing  ->  null
+nah forget it  ->  null
+never mind  ->  null
+nope not that one  ->  null
+ok  ->  null
+aight bet  ->  null
+got it wisp  ->  null
+come back wisp  ->  null
+wisp come here  ->  null
+where did you go  ->  null
+bruh i need you  ->  null
+get over here  ->  null
+grab that for me  ->  null
+wisp pick up my drops  ->  null
+bro get my sword  ->  null
+collect the loot  ->  null
+bring me 6 diamonds  ->  null
+snag those  ->  null
+what is that  ->  null
+bruh whats that thing  ->  null
+wtf is that  ->  null
+what mob is that  ->  null
+mark that wisp  ->  null
+ping that mob  ->  null
+remember this spot as camp  ->  null
+save this place wisp  ->  null
+what places do you remember  ->  null
+forget this spot  ->  null
+wisp glow  ->  null
+go inside me  ->  null
+its too dark wisp  ->  null
+i cant see shit  ->  null
+heal me  ->  null
+patch me up bro  ->  null
+i cant breathe  ->  null
+water breathing please  ->  null
+slow fall wisp  ->  null
+catch me wisp  ->  null
+cure me  ->  null
+im poisoned bro  ->  null
+give me speed  ->  null
+speed wisp  ->  null
+wisp stop  ->  null
+stop wisp  ->  null
+bruh get out of me  ->  null
+stop glowing  ->  null
+cancel that  ->  null
+stop picking up drops for me  ->  null
+bro dont pick up my stuff  ->  null
+dont heal me wisp  ->  null
+stop healing me bro  ->  null
+ill pick it up myself  ->  null
+you can pick up drops again  ->  null
+heal me again wisp  ->  null
+resume  ->  null
+where is the nearest village  ->  null
+wisp is there a nether fortress near me  ->  null
+is there a creeper near me  ->  null
+do you see any zombies  ->  null
+how many times have i died  ->  null
+how many kills do i have  ->  null
+how long have i played  ->  null
+tell me more  ->  null
+what is a soul rider  ->  null
+what is a camp  ->  null
+tell me about the standard bearer  ->  null
+can i pet you  ->  null
+whats your favorite color  ->  null
+sort my chest  ->  null
+sort my inventory  ->  null
+wisp can you organise my stuff  ->  null
+tidy up this barrel  ->  null
+put my stuff away  ->  null
+what does a blaze drop  ->  null
+what drops ender pearls  ->  null
+what does mending do  ->  null
+what is slime used for  ->  null
+how much health does the warden have  ->  null
+how do i get netherite  ->  null
+how do i craft a torch  ->  null
+how much hp do i have  ->  null
+wisp i love you and you mean a lot to me  ->  Affect[kind=LOVE, strength=1.0]
+you mean the world to me  ->  Affect[kind=LOVE, strength=1.0]
+i had a really bad day  ->  Affect[kind=SAD, strength=0.88]
+my dog died  ->  Affect[kind=GRIEF, strength=1.0]
+i missed you  ->  Affect[kind=MISSED, strength=0.9]
+im so happy  ->  Affect[kind=HAPPY, strength=0.8799999999999999]
+i hate this game  ->  Affect[kind=ANGRY, strength=0.7]
+i dont love you  ->  Affect[kind=COLD, strength=1.0]
+thanks  ->  Affect[kind=THANKS, strength=0.7]
+my name is nick  ->  null
+my favourite food is pizza  ->  null
+i love building castles  ->  null
+i have a dog named rex  ->  null
+i want to beat the ender dragon  ->  null
+whats my name  ->  null
+what do you know about me  ->  null
+whats my favourite food  ->  null
+forget what i told you  ->  null
+wisp what do you think about me  ->  null
+what do you think of me  ->  null
+am i annoying  ->  null
+do you trust me  ->  null
+are you mad at me  ->  null
+what do you think about it  ->  null
+is that dangerous  ->  null
+do you like my base  ->  null
+what do you think of this place  ->  null
+what should i do  ->  null
+im bored what should i do  ->  Affect[kind=BORED, strength=0.5]
+here have a cookie  ->  null
+this is for you  ->  null
+i got you a flower  ->  null
+what is 64 times 9  ->  null
+how many stacks is 300 ender pearls  ->  null
+my nether coords  ->  null
+how far is 100 64 -300  ->  null
+is it safe here  ->  null
+were cool  ->  null
+my nigga  ->  null
+thanks my nigga  ->  Affect[kind=THANKS, strength=0.7]
+love you nigga  ->  Affect[kind=LOVE, strength=0.9]
+ayy my bro wisp  ->  null
+wisp ur the goat bruh  ->  Affect[kind=PRAISE, strength=0.7]
+thx nigga  ->  Affect[kind=THANKS, strength=0.7]
+my niga  ->  null
+mah nigguh  ->  null
+shut the fuck up nigga  ->  null
+fuck off nigga  ->  null
+stfu bruh  ->  null
+nigga go away  ->  null
+yo nigga  ->  null
+ayo my nigga wisp  ->  null
+wisp sort my stuff out  ->  null
+sort out my inventory  ->  null
+sort through my inventory  ->  null
+sort my bag  ->  null
+sort my backpack  ->  null
+sort my junk  ->  null
+sort all my items  ->  null
+sort everything i have  ->  null
+can you sort my inventory please  ->  null
+could you sort my items  ->  null
+wisp please sort my loot  ->  null
+go sort my stuff  ->  null
+sort my stuff into chests  ->  null
+sort this mess  ->  null
+sort my things  ->  null
+organise my inventory  ->  null
+organize my stuff  ->  null
+organize my items please  ->  null
+wisp organise my loot  ->  null
+tidy my inventory  ->  null
+tidy up my stuff  ->  null
+tidy my bag  ->  null
+clean up my inventory  ->  null
+clean out my inventory  ->  null
+clear out my inventory  ->  null
+clear my inventory out  ->  null
+declutter my bag  ->  null
+put my stuff in the chests  ->  null
+store my stuff  ->  null
+store my items in chests  ->  null
+put my loot away  ->  null
+put everything away  ->  null
+stash my stuff  ->  null
+stash my loot  ->  null
+stash my inventory  ->  null
+stash everything  ->  null
+wisp stash my junk  ->  null
+file my items away  ->  null
+file my stuff  ->  null
+my inventory is a mess sort it  ->  null
+my bag is full put it away  ->  null
+i have too much stuff sort it  ->  null
+wisp my inventory is full  ->  null
+wisp make space in my inventory  ->  null
+free up my inventory  ->  null
+free up some space in my bag  ->  null
+dump my stuff in chests  ->  null
+dump my loot into storage  ->  null
+empty my inventory into chests  ->  null
+empty my bag into the chests  ->  null
+unload my inventory  ->  null
+unload my stuff  ->  null
+offload my stuff  ->  null
+offload my items  ->  null
+deposit my items  ->  null
+deposit my stuff into chests  ->  null
+deposit my loot  ->  null
+wisp take my stuff to the chests  ->  null
+take my stuff to storage  ->  null
+carry my loot to the chests  ->  null
+move my stuff to chests  ->  null
+move my items into storage  ->  null
+send my stuff to the chests  ->  null
+throw my stuff in the chests  ->  null
+pack my stuff away  ->  null
+wisp pack away my items  ->  null
+sort this chest  ->  null
+sort that chest  ->  null
+sort the chest  ->  null
+sort my chests  ->  null
+sort this barrel  ->  null
+sort this storage  ->  null
+sort this container  ->  null
+sort my storage  ->  null
+sort what is in this chest  ->  null
+sort out this chest  ->  null
+organise this chest  ->  null
+organize this chest  ->  null
+organize the chest please  ->  null
+organise my chests  ->  null
+tidy this chest  ->  null
+tidy up this chest  ->  null
+clean up this chest  ->  null
+clean this chest  ->  null
+declutter this chest  ->  null
+wisp sort the chest in front of me  ->  null
+wisp can you sort this box  ->  null
+sort this crate  ->  null
+sort my shulker  ->  null
+sort this shulker box  ->  null
+sort the barrel  ->  null
+wisp put my stuff away  ->  null
+please put my stuff away  ->  null
+put my things away  ->  null
+can you put my stuff away  ->  null
+wisp get me some iron  ->  null
+grab me some food  ->  null
+bring me my pickaxe  ->  null
+get me my sword  ->  null
+wisp get me 3 stacks of cobblestone  ->  null
+i need 20 oak logs  ->  null
+can you grab me a bow  ->  null
+wisp restock my arrows  ->  null
+could you bring me some torches  ->  null
+go get me some bread  ->  null
+wisp come to me  ->  null
+come over here wisp  ->  null
+wisp where are you  ->  null
+wisp i need you  ->  null
+come back to me  ->  null
+wisp stop that  ->  null
+wisp cancel  ->  null
+wisp nevermind stop  ->  null
+forget it wisp stop  ->  null
+wisp stop what you are doing  ->  null
+wisp undo that  ->  null
+wisp put it back  ->  null
+wisp undo what you just did  ->  null
+wisp give me my stuff back  ->  null
+hello wisp  ->  null
+hey wisp whats up  ->  null
+yo wisp  ->  null
+hi there wisp  ->  null
+heya wisp  ->  null
+good morning wisp  ->  null
+good evening wisp  ->  null
+sup wisp  ->  null
+hiya wisp how are you doing  ->  null
+oh hey wisp  ->  null
+wisp hello  ->  null
+ayo wisp  ->  null
+thanks wisp  ->  Affect[kind=THANKS, strength=0.7]
+thank you wisp  ->  Affect[kind=THANKS, strength=0.7]
+thx wisp  ->  Affect[kind=THANKS, strength=0.7]
+ty wisp  ->  Affect[kind=THANKS, strength=0.7]
+wisp thanks a lot  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+thanks so much wisp  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+appreciate it wisp  ->  Affect[kind=THANKS, strength=0.7]
+wisp you are the best thank you  ->  Affect[kind=THANKS, strength=0.7]
+cheers wisp  ->  Affect[kind=THANKS, strength=0.7]
+nice one wisp thanks  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+thanks for the help wisp  ->  Affect[kind=THANKS, strength=0.7]
+thank you so much wisp  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp i appreciate you  ->  Affect[kind=THANKS, strength=0.7]
+much appreciated wisp  ->  Affect[kind=THANKS, strength=0.7]
+sorry wisp  ->  null
+wisp im sorry  ->  null
+i apologize wisp  ->  null
+my bad wisp  ->  null
+wisp i didnt mean that  ->  null
+sorry about that wisp  ->  null
+forgive me wisp  ->  null
+im really sorry wisp  ->  null
+bye wisp  ->  null
+goodbye wisp  ->  null
+see you later wisp  ->  null
+wisp see ya  ->  null
+gotta go wisp bye  ->  null
+cya wisp  ->  null
+later wisp  ->  null
+im heading out wisp  ->  null
+good night wisp  ->  null
+wisp im logging off  ->  null
+wisp come here  ->  null
+wisp come to me please  ->  null
+come here wisp  ->  null
+wisp get over here  ->  null
+wisp i need you here  ->  null
+wisp where did you go  ->  null
+wisp come back  ->  null
+come closer wisp  ->  null
+wisp over here  ->  null
+wisp stay here  ->  null
+wisp wait here  ->  null
+stay wisp  ->  null
+wisp dont move  ->  null
+wisp hold still  ->  null
+wisp wait for me  ->  null
+wisp stay put  ->  null
+wisp stay right there  ->  null
+wisp stop  ->  null
+wisp stop it  ->  null
+wisp cancel that  ->  null
+wisp abort  ->  null
+wisp nevermind  ->  null
+wisp forget it  ->  null
+wisp stop doing that  ->  null
+wisp halt  ->  null
+wisp shut up  ->  null
+wisp be quiet  ->  null
+wisp quiet please  ->  null
+wisp stop talking  ->  null
+wisp hush  ->  null
+wisp zip it  ->  null
+wisp enough talking  ->  null
+wisp too much chatter  ->  null
+wisp can you stop talking  ->  null
+wisp please be quiet  ->  null
+wisp go away  ->  null
+wisp leave me alone  ->  null
+wisp disappear  ->  null
+wisp scram  ->  null
+wisp get lost  ->  null
+wisp i want to be alone  ->  null
+wisp vanish  ->  null
+wisp go home  ->  null
+wisp leave  ->  null
+wisp please go away  ->  null
+where is my bed  ->  null
+wisp where is my home  ->  null
+wisp which way is my bed  ->  null
+wisp point me home  ->  null
+wisp where is my spawn  ->  null
+wisp take me to my bed  ->  null
+wisp how do i get home  ->  null
+wisp where is my base  ->  null
+wisp where did i die  ->  null
+wisp where is my grave  ->  null
+wisp where are my things i died  ->  null
+wisp where is my death pile  ->  null
+wisp find my death spot  ->  null
+wisp where is my stuff i died  ->  null
+wisp what time is it  ->  null
+wisp is it day or night  ->  null
+wisp how long until morning  ->  null
+wisp when is sunset  ->  null
+wisp what is the time  ->  null
+wisp is it dark out  ->  null
+wisp is it raining  ->  null
+wisp whats the weather like  ->  null
+wisp will it rain  ->  null
+wisp is a storm coming  ->  null
+wisp is it thundering  ->  null
+wisp how is the weather  ->  null
+wisp where am i  ->  null
+wisp what are my coordinates  ->  null
+wisp whats my position  ->  null
+wisp what are my coords  ->  null
+wisp which biome am i in  ->  null
+wisp what biome is this  ->  null
+wisp where are we  ->  null
+wisp is anything dangerous nearby  ->  null
+wisp any threats nearby  ->  null
+wisp is it safe here  ->  null
+wisp are there enemies near me  ->  null
+wisp anything hostile around  ->  null
+wisp should i be worried  ->  null
+wisp what mobs are around  ->  null
+wisp what is nearby  ->  null
+wisp what monsters are near me  ->  null
+wisp list mobs around me  ->  null
+wisp help  ->  null
+wisp what can you do  ->  null
+wisp what commands do you have  ->  null
+wisp how do i use you  ->  null
+wisp help me understand you  ->  null
+wisp what are you capable of  ->  null
+wisp show me what you can do  ->  null
+wisp tell me what you can do  ->  null
+wisp tell me a joke  ->  null
+wisp say something funny  ->  null
+wisp make me laugh  ->  null
+wisp got any jokes  ->  null
+wisp joke please  ->  null
+wisp how are you  ->  null
+wisp how are you feeling  ->  null
+wisp how are you doing today  ->  null
+wisp you good  ->  null
+wisp how is it going  ->  null
+wisp are you okay  ->  null
+wisp who are you  ->  null
+wisp what are you  ->  null
+wisp what is your name  ->  null
+wisp who made you  ->  null
+wisp introduce yourself  ->  null
+wisp who is online  ->  null
+wisp who else is on  ->  null
+wisp list the players  ->  null
+wisp who is on the server  ->  null
+wisp are there other players online  ->  null
+wisp who is next  ->  null
+wisp what boss is next  ->  null
+wisp what should i fight next  ->  null
+wisp what is left  ->  null
+wisp whats my next boss  ->  null
+wisp give me a hint about the next boss  ->  null
+wisp how many bosses have i beaten  ->  null
+wisp how many bosses did i kill  ->  null
+wisp what bosses have i killed  ->  null
+wisp which bosses have i beaten  ->  null
+wisp how far along am i  ->  null
+wisp what is my boss progress  ->  null
+wisp undo that  ->  null
+wisp undo  ->  null
+wisp undo the last thing  ->  null
+wisp put it all back  ->  null
+wisp take that back  ->  null
+wisp revert that  ->  null
+wisp stop picking up my drops  ->  null
+wisp dont collect my items  ->  null
+wisp stop collecting loot  ->  null
+wisp leave my drops alone  ->  null
+wisp pick up my drops again  ->  null
+wisp you can collect loot again  ->  null
+wisp start picking up stuff again  ->  null
+wisp stop healing me  ->  null
+wisp dont help me  ->  null
+wisp no more healing  ->  null
+wisp you can heal me again  ->  null
+wisp help me again  ->  null
+wisp go back to normal  ->  null
+wisp carry on  ->  null
+wisp get me some wood  ->  null
+wisp bring me iron  ->  null
+wisp grab me a pickaxe  ->  null
+wisp fetch me food  ->  null
+wisp go get my sword  ->  null
+wisp pick that up  ->  null
+wisp grab my drops  ->  null
+wisp collect my loot  ->  null
+wisp bring me some torches  ->  null
+wisp get me 10 arrows  ->  null
+wisp put my stuff away  ->  null
+wisp stash my things  ->  null
+wisp store my loot  ->  null
+wisp put everything in the chests  ->  null
+wisp send my junk to storage  ->  null
+wisp store everything  ->  null
+wisp put my items in the chest  ->  null
+wisp stash all my stuff  ->  null
+wisp sort this chest  ->  null
+wisp organise this chest  ->  null
+wisp clean this chest up  ->  null
+wisp tidy the chest  ->  null
+wisp sort that barrel  ->  null
+wisp can you sort this chest for me  ->  null
+wisp sort my inventory  ->  null
+wisp organise my inventory  ->  null
+wisp sort my items  ->  null
+wisp sort my loot please  ->  null
+wisp tidy up my inventory  ->  null
+wisp sort my stuff  ->  null
+yes wisp  ->  null
+yeah wisp  ->  null
+yep  ->  null
+yes please wisp  ->  null
+sure wisp  ->  null
+do it wisp  ->  null
+no wisp  ->  null
+nope  ->  null
+no thanks wisp  ->  Affect[kind=THANKS, strength=0.7]
+no dont do that wisp  ->  null
+lol wisp  ->  null
+haha wisp  ->  null
+wisp thats funny  ->  null
+lmao wisp  ->  null
+ok wisp  ->  null
+okay wisp  ->  null
+alright wisp  ->  null
+got it wisp  ->  null
+cool wisp  ->  null
+sounds good wisp  ->  Affect[kind=PRAISE, strength=0.7]
+wisp you are stupid  ->  null
+wisp youre useless  ->  Affect[kind=COLD, strength=0.8]
+wisp you suck  ->  Affect[kind=COLD, strength=0.8]
+wisp i hate you  ->  Affect[kind=COLD, strength=0.9]
+wisp you are dumb  ->  null
+wisp youre the worst  ->  Affect[kind=COLD, strength=0.8]
+can you list the bosses i beat pls  ->  Affect[kind=PROUD, strength=0.8]
+can you what bosses have i defeated wisp  ->  null
+could you how many bosses have i defeated wisp  ->  null
+could you which bosses have i beaten thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp can you how many bosses have i beaten now  ->  null
+hey wisp how many bosses did i kill please  ->  null
+how far along am i  ->  null
+how many bosses are left  ->  null
+how many bosses did i kill  ->  null
+how many bosses have i beaten  ->  null
+how many bosses have i defeated  ->  null
+list the bosses i beat  ->  Affect[kind=PROUD, strength=0.8]
+ok wisp how many bosses did i kill wisp  ->  null
+ok wisp what is my boss progress for me  ->  null
+ok wisp what is my boss progress wisp  ->  null
+please how many bosses are left pls  ->  null
+please how many bosses have i beaten for me  ->  null
+please what bosses have i killed  ->  null
+pls what bosses have i killed when you can  ->  null
+what bosses have i defeated  ->  null
+what bosses have i killed  ->  null
+what is my boss progress  ->  null
+which bosses have i beaten  ->  null
+wisp can you how many bosses did i kill please  ->  null
+wisp can you how many bosses have i defeated for me  ->  null
+wisp can you what is my boss progress pls  ->  null
+wisp could you list the bosses i beat  ->  Affect[kind=PROUD, strength=0.8]
+wisp could you which bosses have i beaten pls  ->  null
+wisp go list the bosses i beat for me  ->  Affect[kind=PROUD, strength=0.8]
+wisp go what bosses have i killed please  ->  null
+wisp how many bosses have i beaten when you can  ->  null
+wisp what bosses have i defeated wisp  ->  null
+wisp which bosses have i beaten now  ->  null
+wisp would you how far along am i bro  ->  null
+wisp would you how far along am i now  ->  null
+wisp would you how many bosses are left bro  ->  null
+wisp would you how many bosses have i defeated wisp  ->  null
+wisp would you what bosses have i defeated bro  ->  null
+come back  ->  null
+come back to me  ->  null
+come closer  ->  null
+come here  ->  null
+come over here  ->  null
+come over here bro  ->  null
+come to me  ->  null
+get over here  ->  null
+hey wisp over here  ->  null
+i need you here  ->  null
+ok wisp where are you for me  ->  null
+over here  ->  null
+over here now  ->  null
+please come back to me  ->  null
+please get over here when you can  ->  null
+pls come back to me now  ->  null
+pls come over here for me  ->  null
+where are you  ->  null
+wisp come back when you can  ->  null
+wisp come back wisp  ->  null
+wisp come closer bro  ->  null
+wisp come closer please  ->  null
+wisp come here  ->  null
+wisp come here for me  ->  null
+wisp come to me please  ->  null
+wisp get over here  ->  null
+wisp i need you here please  ->  null
+wisp i need you here when you can  ->  null
+wisp please come to me for me  ->  null
+wisp please i need you here for me  ->  null
+yo wisp come to me when you can  ->  null
+yo wisp where are you please  ->  null
+bring me a bow  ->  null
+bring me a bow wisp  ->  null
+bring me bread  ->  null
+bring me some food  ->  null
+bring me some food pls  ->  null
+bring me torches  ->  null
+bring me torches now  ->  null
+can you bring me bread when you can  ->  null
+can you bring me some food bro  ->  null
+can you pick that up for me  ->  null
+collect my drops  ->  null
+could you get me iron  ->  null
+fetch my sword  ->  null
+get me 10 arrows  ->  null
+get me 10 arrows for me  ->  null
+get me iron  ->  null
+get me iron pls  ->  null
+get me some wood  ->  null
+go get my drops  ->  null
+grab me a pickaxe  ->  null
+grab me diamonds  ->  null
+grab my loot  ->  null
+hey wisp bring me some food please  ->  null
+hey wisp can you grab my loot now  ->  null
+hey wisp fetch my sword when you can  ->  null
+hey wisp get me 10 arrows thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp grab me a pickaxe please  ->  null
+hey wisp grab me diamonds  ->  null
+ok wisp collect my drops for me  ->  null
+ok wisp grab me a pickaxe bro  ->  null
+pick that up  ->  null
+please collect my drops now  ->  null
+please get me iron pls  ->  null
+please grab me diamonds now  ->  null
+pls fetch my sword thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls fetch my sword when you can  ->  null
+pls grab me diamonds now  ->  null
+pls grab my loot thanks  ->  Affect[kind=THANKS, strength=0.7]
+restock my arrows  ->  null
+wisp can you collect my drops wisp  ->  null
+wisp could you go get my drops now  ->  null
+wisp get me some wood please  ->  null
+wisp go go get my drops wisp  ->  null
+wisp please bring me a bow  ->  null
+wisp please bring me bread bro  ->  null
+wisp please go get my drops when you can  ->  null
+wisp please pick that up bro  ->  null
+wisp please pick that up for me  ->  null
+wisp would you get me some wood wisp  ->  null
+wisp would you grab me a pickaxe bro  ->  null
+wisp would you restock my arrows pls  ->  null
+yo wisp bring me torches thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp get me some wood thanks  ->  Affect[kind=THANKS, strength=0.7]
+bye  ->  null
+cya  ->  null
+good night  ->  null
+goodbye  ->  null
+gotta go  ->  null
+hey wisp cya  ->  null
+hey wisp im logging off pls  ->  null
+hey wisp see ya  ->  null
+im logging off  ->  null
+later  ->  null
+ok wisp good night  ->  null
+please im logging off  ->  null
+pls talk to you later  ->  null
+see ya  ->  null
+see you later  ->  null
+talk to you later  ->  null
+wisp bye bro  ->  null
+wisp bye pls  ->  null
+wisp bye wisp  ->  null
+wisp good night  ->  null
+wisp goodbye  ->  null
+wisp gotta go  ->  null
+wisp gotta go bro  ->  null
+wisp gotta go please  ->  null
+wisp later  ->  null
+wisp later please  ->  null
+wisp see ya  ->  null
+wisp see ya please  ->  null
+wisp see you later  ->  null
+wisp see you later pls  ->  null
+wisp talk to you later  ->  null
+yo wisp cya  ->  null
+begone  ->  null
+disappear  ->  null
+get lost  ->  null
+go away  ->  null
+go home  ->  null
+go home please  ->  null
+hey wisp get lost bro  ->  null
+hey wisp scram now  ->  null
+leave  ->  null
+leave me alone  ->  null
+ok wisp shoo when you can  ->  null
+ok wisp vanish for me  ->  null
+please go home for me  ->  null
+scram  ->  null
+shoo  ->  null
+vanish  ->  null
+wisp begone  ->  null
+wisp begone for me  ->  null
+wisp disappear pls  ->  null
+wisp disappear thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp get lost pls  ->  null
+wisp get lost when you can  ->  null
+wisp go away please  ->  null
+wisp leave me alone bro  ->  null
+wisp leave me alone now  ->  null
+wisp leave thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp leave when you can  ->  null
+wisp please go away when you can  ->  null
+wisp please scram wisp  ->  null
+wisp scram bro  ->  null
+wisp shoo when you can  ->  null
+wisp vanish for me  ->  null
+yo wisp disappear  ->  null
+yo wisp go home bro  ->  null
+yo wisp leave for me  ->  null
+could you take me to my grave when you can  ->  null
+could you where is my grave pls  ->  null
+find my death spot  ->  null
+find my grave  ->  null
+hey wisp can you where did i die  ->  null
+hey wisp i died where is my stuff now  ->  null
+hey wisp i died where is my stuff wisp  ->  null
+hey wisp where is my corpse when you can  ->  null
+i died where is my stuff  ->  null
+please take me to my grave wisp  ->  null
+please where did i die now  ->  null
+pls find my death spot please  ->  null
+pls where did i die for me  ->  null
+pls where is my stuff from when i died for me  ->  null
+take me to my grave  ->  null
+where are my things i died with  ->  null
+where did i die  ->  null
+where is my corpse  ->  null
+where is my death pile  ->  null
+where is my grave  ->  null
+where is my stuff from when i died  ->  null
+wisp can you find my grave pls  ->  null
+wisp can you where are my things i died with please  ->  null
+wisp could you where is my death pile  ->  null
+wisp could you where is my grave bro  ->  null
+wisp could you where is my grave now  ->  null
+wisp go find my death spot  ->  null
+wisp go take me to my grave now  ->  null
+wisp go where is my corpse bro  ->  null
+wisp go where is my corpse thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp please find my death spot bro  ->  null
+wisp please where is my death pile wisp  ->  null
+wisp please where is my stuff from when i died please  ->  null
+wisp where is my death pile wisp  ->  null
+wisp where is my stuff from when i died when you can  ->  null
+wisp would you find my grave when you can  ->  null
+yo wisp i died where is my stuff bro  ->  null
+yo wisp where are my things i died with thanks  ->  Affect[kind=THANKS, strength=0.7]
+good evening  ->  null
+good morning  ->  null
+hello  ->  null
+hey  ->  null
+hey wisp hello  ->  null
+heya  ->  null
+hi  ->  null
+hiya  ->  null
+ok wisp yo please  ->  null
+please hey bro  ->  null
+please heya  ->  null
+please hi  ->  null
+please hi wisp  ->  null
+sup  ->  null
+wisp good evening  ->  null
+wisp good morning  ->  null
+wisp good morning pls  ->  null
+wisp hello bro  ->  null
+wisp hey  ->  null
+wisp hey bro  ->  null
+wisp heya  ->  null
+wisp heya bro  ->  null
+wisp hi bro  ->  null
+wisp hiya  ->  null
+wisp sup  ->  null
+wisp yo  ->  null
+yo  ->  null
+yo wisp hiya  ->  null
+yo wisp sup  ->  null
+help  ->  null
+help me understand you  ->  null
+hey wisp help wisp  ->  null
+how do i use you  ->  null
+how do you work  ->  null
+how do you work pls  ->  null
+list your commands  ->  null
+ok wisp what are your features wisp  ->  null
+please how do i use you  ->  null
+please how do you work bro  ->  null
+please show me what you can do  ->  null
+pls list your commands when you can  ->  null
+pls what are your features wisp  ->  null
+pls what commands do you have pls  ->  null
+show me what you can do  ->  null
+what are you capable of  ->  null
+what are your features  ->  null
+what can you do  ->  null
+what commands do you have  ->  null
+what commands do you have wisp  ->  null
+wisp help bro  ->  null
+wisp help me understand you for me  ->  null
+wisp help me understand you pls  ->  null
+wisp help when you can  ->  null
+wisp how do i use you  ->  null
+wisp how do i use you please  ->  null
+wisp list your commands for me  ->  null
+wisp show me what you can do now  ->  null
+wisp show me what you can do when you can  ->  null
+wisp what are you capable of for me  ->  null
+wisp what are you capable of please  ->  null
+wisp what are you capable of pls  ->  null
+wisp what are your features pls  ->  null
+wisp what can you do for me  ->  null
+wisp what can you do when you can  ->  null
+wisp what can you do wisp  ->  null
+wisp what commands do you have  ->  null
+can you where is my base wisp  ->  null
+can you where is my home bro  ->  null
+can you where is my home wisp  ->  null
+could you where is my bed wisp  ->  null
+hey wisp can you where do i respawn bro  ->  null
+hey wisp can you where is my base thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp can you where is my bed wisp  ->  null
+hey wisp can you where is my spawn pls  ->  null
+how do i get home  ->  null
+ok wisp point me home please  ->  null
+ok wisp where do i respawn when you can  ->  null
+ok wisp where is my home for me  ->  null
+please point me home  ->  null
+please take me home bro  ->  null
+please where is my spawn pls  ->  null
+pls how do i get home  ->  null
+point me home  ->  null
+take me home  ->  null
+where do i respawn  ->  null
+where is my base  ->  null
+where is my bed  ->  null
+where is my home  ->  null
+where is my spawn  ->  null
+which way is home  ->  null
+which way is my bed  ->  null
+wisp can you which way is my bed bro  ->  null
+wisp could you how do i get home  ->  null
+wisp could you where is my base real quick  ->  null
+wisp go how do i get home wisp  ->  null
+wisp go take me home when you can  ->  null
+wisp go which way is home please  ->  null
+wisp please point me home wisp  ->  null
+wisp where is my spawn for me  ->  null
+wisp which way is my bed for me  ->  null
+wisp would you which way is my bed  ->  null
+yo wisp where is my bed bro  ->  null
+are you alright  ->  null
+are you alright now  ->  null
+are you okay  ->  null
+can you how are you doing bro  ->  null
+can you how are you feeling for me  ->  null
+can you hows it going pls  ->  null
+can you you good bro  ->  null
+could you you good now  ->  null
+hey wisp can you are you alright please  ->  null
+hey wisp can you how is it going wisp  ->  null
+hey wisp how you doing  ->  null
+how are you  ->  null
+how are you doing  ->  null
+how are you feeling  ->  null
+how do you feel  ->  null
+how is it going  ->  null
+how you doing  ->  null
+hows it going  ->  null
+hows it going when you can  ->  null
+please how are you doing for me  ->  null
+please how are you doing wisp  ->  null
+wisp are you alright wisp  ->  null
+wisp could you how are you bro  ->  null
+wisp go how are you now  ->  null
+wisp how are you feeling now  ->  null
+wisp how do you feel wisp  ->  null
+wisp please are you okay pls  ->  null
+wisp please how are you  ->  null
+wisp please how is it going bro  ->  null
+wisp would you how you doing now  ->  null
+wisp would you how you doing pls  ->  null
+wisp you good for me  ->  null
+yo wisp how do you feel now  ->  null
+you good  ->  null
+can you know any jokes when you can  ->  null
+cheer me up with a joke  ->  null
+could you know any jokes please  ->  null
+got any jokes  ->  null
+hey wisp can you cheer me up with a joke bro  ->  null
+hey wisp can you cheer me up with a joke now  ->  null
+hey wisp can you say a pun bro  ->  null
+hey wisp can you tell me a joke pls  ->  null
+joke please  ->  null
+know any jokes  ->  null
+make me laugh  ->  null
+ok wisp joke please bro  ->  null
+please make me laugh please  ->  null
+pls cheer me up with a joke please  ->  null
+pls got any jokes  ->  null
+pls joke please now  ->  null
+pls tell a joke when you can  ->  null
+say a pun  ->  null
+say something funny  ->  null
+tell a joke  ->  null
+tell me a joke  ->  null
+tell me a joke please  ->  null
+tell me something funny  ->  null
+wisp can you say a pun please  ->  null
+wisp can you say something funny  ->  null
+wisp can you tell a joke wisp  ->  null
+wisp could you make me laugh bro  ->  null
+wisp go say something funny bro  ->  null
+wisp please joke please  ->  null
+wisp say a pun  ->  null
+wisp say something funny now  ->  null
+wisp tell me something funny pls  ->  null
+wisp would you got any jokes for me  ->  null
+wisp would you make me laugh pls  ->  null
+wisp would you tell me something funny please  ->  null
+yo wisp tell me a joke wisp  ->  null
+any mobs nearby  ->  null
+are there mobs near me  ->  null
+hey wisp can you any mobs nearby when you can  ->  null
+hey wisp can you how many mobs are near real quick  ->  null
+hey wisp can you what creatures are close real quick  ->  null
+hey wisp can you whats lurking nearby for me  ->  null
+hey wisp how many mobs are near wisp  ->  null
+hey wisp what mobs are close thanks  ->  Affect[kind=THANKS, strength=0.7]
+how many mobs are near  ->  null
+list mobs around me  ->  null
+ok wisp what monsters are near me now  ->  null
+please list mobs around me  ->  null
+please what mobs are around for me  ->  null
+please what mobs are around wisp  ->  null
+what creatures are close  ->  null
+what mobs are around  ->  null
+what mobs are close  ->  null
+what monsters are near me  ->  null
+whats lurking nearby  ->  null
+wisp are there mobs near me  ->  null
+wisp can you what is around me now  ->  null
+wisp could you list mobs around me when you can  ->  null
+wisp could you what mobs are close for me  ->  null
+wisp go any mobs nearby real quick  ->  null
+wisp go what mobs are around now  ->  null
+wisp go whats lurking nearby now  ->  null
+wisp please list mobs around me when you can  ->  null
+wisp what creatures are close when you can  ->  null
+wisp what monsters are near me for me  ->  null
+wisp whats lurking nearby please  ->  null
+wisp would you any mobs nearby wisp  ->  null
+wisp would you what is around me bro  ->  null
+wisp would you what mobs are close wisp  ->  null
+yo wisp how many mobs are near for me  ->  null
+yo wisp what creatures are close pls  ->  null
+are there other players online  ->  null
+can you who else is on now  ->  null
+can you who is here pls  ->  null
+can you who is online thanks  ->  Affect[kind=THANKS, strength=0.7]
+can you who is playing please  ->  null
+could you who is on the server wisp  ->  null
+could you who is online please  ->  null
+hey wisp can you who is on the server when you can  ->  null
+hey wisp who is on the server now  ->  null
+how many players are on  ->  null
+list the players  ->  null
+ok wisp show me the players now  ->  null
+ok wisp who is here now  ->  null
+please are there other players online pls  ->  null
+please how many players are on pls  ->  null
+show me the players  ->  null
+who else is on  ->  null
+who is here  ->  null
+who is here pls  ->  null
+who is on the server  ->  null
+who is online  ->  null
+who is playing  ->  null
+wisp could you list the players bro  ->  null
+wisp could you list the players now  ->  null
+wisp could you show me the players thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp go are there other players online  ->  null
+wisp go how many players are on thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp go show me the players real quick  ->  null
+wisp go who else is on thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp how many players are on bro  ->  null
+wisp please list the players thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp who is online thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp who is playing please  ->  null
+wisp would you are there other players online when you can  ->  null
+wisp would you who else is on for me  ->  null
+can you give me a hint about the next boss  ->  null
+can you what should i fight next bro  ->  null
+could you what boss is next please  ->  null
+could you who is next pls  ->  null
+give me a hint about the next boss  ->  null
+give me a hint about the next boss when you can  ->  null
+hey wisp can you give me a hint about the next boss when you can  ->  null
+hey wisp can you whats my next boss for me  ->  null
+hey wisp what boss do i need to kill next pls  ->  null
+ok wisp what boss do i need to kill next real quick  ->  null
+ok wisp what boss is after this pls  ->  null
+please what boss do i need to kill next when you can  ->  null
+please what bosses are left pls  ->  null
+please what is left  ->  null
+please what is left now  ->  null
+pls what boss is next thanks  ->  Affect[kind=THANKS, strength=0.7]
+what boss do i need to kill next  ->  null
+what boss is after this  ->  null
+what boss is next  ->  null
+what bosses are left  ->  null
+what is left  ->  null
+what should i fight next  ->  null
+whats my next boss  ->  null
+which boss should i fight  ->  null
+which boss should i fight now  ->  null
+who is next  ->  null
+wisp can you what is left pls  ->  null
+wisp could you what boss is after this for me  ->  null
+wisp could you what boss is after this wisp  ->  null
+wisp go what bosses are left now  ->  null
+wisp please which boss should i fight bro  ->  null
+wisp please who is next please  ->  null
+wisp what should i fight next wisp  ->  null
+wisp which boss should i fight please  ->  null
+wisp who is next pls  ->  null
+wisp would you what boss is next please  ->  null
+be quiet  ->  null
+enough talking  ->  null
+hey wisp pipe down bro  ->  null
+hush  ->  null
+ok wisp shut up when you can  ->  null
+pipe down  ->  null
+pipe down now  ->  null
+please hush wisp  ->  null
+please stop talking please  ->  null
+pls enough talking now  ->  null
+pls quiet down please  ->  null
+quiet down  ->  null
+shut up  ->  null
+stop chatting  ->  null
+stop talking  ->  null
+too much talking  ->  null
+wisp be quiet  ->  null
+wisp be quiet for me  ->  null
+wisp enough talking bro  ->  null
+wisp pipe down please  ->  null
+wisp please enough talking pls  ->  null
+wisp please hush wisp  ->  null
+wisp please stop chatting pls  ->  null
+wisp please stop talking please  ->  null
+wisp quiet down thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp shut up now  ->  null
+wisp stop chatting bro  ->  null
+wisp stop chatting when you can  ->  null
+wisp too much talking  ->  null
+wisp too much talking bro  ->  null
+wisp too much talking for me  ->  null
+wisp zip it please  ->  null
+wisp zip it wisp  ->  null
+yo wisp be quiet for me  ->  null
+yo wisp hush for me  ->  null
+yo wisp quiet down now  ->  null
+yo wisp shut up when you can  ->  null
+zip it  ->  null
+forgive me  ->  null
+hey wisp forgive me  ->  null
+hey wisp i apologize bro  ->  null
+i apologize  ->  null
+i didnt mean that  ->  null
+im really sorry  ->  null
+im sorry  ->  null
+my bad  ->  null
+ok wisp i didnt mean that  ->  null
+ok wisp im really sorry  ->  null
+ok wisp im sorry  ->  null
+ok wisp my bad please  ->  null
+please forgive me  ->  null
+please i apologize thanks  ->  Affect[kind=THANKS, strength=0.7]
+please sorry about that  ->  null
+pls i didnt mean that pls  ->  null
+sorry  ->  null
+sorry about earlier  ->  null
+sorry about that  ->  null
+wisp i apologize  ->  null
+wisp im really sorry thanks  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp im sorry bro  ->  null
+wisp im sorry wisp  ->  null
+wisp my bad pls  ->  null
+wisp please forgive me  ->  null
+wisp please forgive me pls  ->  null
+wisp please sorry thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp sorry  ->  null
+wisp sorry about earlier  ->  null
+wisp sorry about earlier please  ->  null
+wisp sorry about that  ->  null
+wisp sorry about that wisp  ->  null
+wisp sorry wisp  ->  null
+yo wisp i didnt mean that  ->  null
+yo wisp my bad thanks  ->  Affect[kind=THANKS, strength=0.7]
+can you organize this chest pls  ->  null
+can you sort the barrel please  ->  null
+can you sort this shulker box real quick  ->  null
+clean up this chest  ->  null
+could you sort this chest for me  ->  null
+hey wisp can you clean up this chest  ->  null
+hey wisp can you organise the chest in front of me for me  ->  null
+hey wisp clean up this chest please  ->  null
+hey wisp sort my storage bro  ->  null
+ok wisp sort the barrel real quick  ->  null
+organise the chest in front of me  ->  null
+organize this chest  ->  null
+please sort my chests pls  ->  null
+please sort my storage pls  ->  null
+pls sort my chests wisp  ->  null
+pls tidy this chest real quick  ->  null
+sort my chests  ->  null
+sort my storage  ->  null
+sort that chest out  ->  null
+sort the barrel  ->  null
+sort the barrel pls  ->  null
+sort this chest  ->  null
+sort this chest real quick  ->  null
+sort this shulker box  ->  null
+tidy this chest  ->  null
+wisp can you sort that chest out bro  ->  null
+wisp can you tidy this chest for me  ->  null
+wisp could you organise the chest in front of me when you can  ->  null
+wisp could you sort that chest out wisp  ->  null
+wisp go organize this chest  ->  null
+wisp go sort that chest out for me  ->  null
+wisp please clean up this chest pls  ->  null
+wisp please organise the chest in front of me bro  ->  null
+wisp please organize this chest wisp  ->  null
+wisp sort my chests now  ->  null
+wisp sort my storage please  ->  null
+wisp would you sort this shulker box for me  ->  null
+yo wisp sort this chest bro  ->  null
+yo wisp sort this shulker box  ->  null
+yo wisp tidy this chest  ->  null
+could you sort my inventory pls  ->  null
+hey wisp organize my inventory real quick  ->  null
+hey wisp sort my backpack real quick  ->  null
+hey wisp sort my backpack thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp sort through my things please  ->  null
+ok wisp sort my backpack wisp  ->  null
+organise my bag  ->  null
+organise my bag pls  ->  null
+organize my inventory  ->  null
+please organise my bag now  ->  null
+please organize my inventory when you can  ->  null
+please sort my inventory real quick  ->  null
+pls sort my items for me  ->  null
+pls sort my loot now  ->  null
+pls sort through my things when you can  ->  null
+sort my backpack  ->  null
+sort my inventory  ->  null
+sort my items  ->  null
+sort my loot  ->  null
+sort my stuff  ->  null
+sort my stuff please  ->  null
+sort through my things  ->  null
+tidy up my inventory  ->  null
+wisp can you organize my inventory for me  ->  null
+wisp can you sort my loot pls  ->  null
+wisp can you tidy up my inventory please  ->  null
+wisp could you sort my inventory please  ->  null
+wisp could you sort my items real quick  ->  null
+wisp go organise my bag  ->  null
+wisp please sort my stuff for me  ->  null
+wisp sort my items  ->  null
+wisp sort my loot  ->  null
+wisp sort through my things  ->  null
+wisp tidy up my inventory when you can  ->  null
+wisp tidy up my inventory wisp  ->  null
+wisp would you sort my stuff bro  ->  null
+can you dump my stuff in the chests please  ->  null
+can you put away my things bro  ->  null
+can you store my items thanks  ->  Affect[kind=THANKS, strength=0.7]
+could you file my stuff away bro  ->  null
+could you put away my things please  ->  null
+deposit my loot  ->  null
+deposit my loot bro  ->  null
+dump my stuff in the chests  ->  null
+empty my inventory into chests  ->  null
+file my stuff away  ->  null
+hey wisp can you deposit my loot please  ->  null
+hey wisp can you put my junk away pls  ->  null
+hey wisp can you send my stuff to storage real quick  ->  null
+hey wisp put everything in the chests  ->  null
+hey wisp put my loot in chests real quick  ->  null
+hey wisp stash my inventory thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp store everything i have pls  ->  null
+ok wisp put my loot in chests for me  ->  null
+ok wisp send my stuff to storage thanks  ->  Affect[kind=THANKS, strength=0.7]
+ok wisp stash all my items please  ->  null
+please stash my inventory  ->  null
+please stash my loot pls  ->  null
+pls empty my inventory into chests thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls put my stuff away thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls put my stuff away when you can  ->  null
+put away my things  ->  null
+put everything in the chests  ->  null
+put everything in the chests when you can  ->  null
+put my junk away  ->  null
+put my junk away thanks  ->  Affect[kind=THANKS, strength=0.7]
+put my loot in chests  ->  null
+put my stuff away  ->  null
+send my stuff to storage  ->  null
+stash all my items  ->  null
+stash my inventory  ->  null
+stash my loot  ->  null
+store everything i have  ->  null
+store my items  ->  null
+wisp can you store my items please  ->  null
+wisp could you empty my inventory into chests when you can  ->  null
+wisp could you put everything in the chests pls  ->  null
+wisp could you stash my loot please  ->  null
+wisp go put my loot in chests  ->  null
+wisp go stash all my items now  ->  null
+wisp please dump my stuff in the chests for me  ->  null
+wisp please file my stuff away thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp please file my stuff away wisp  ->  null
+wisp please put my stuff away wisp  ->  null
+wisp please send my stuff to storage when you can  ->  null
+wisp put away my things thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp put my junk away for me  ->  null
+wisp store my items pls  ->  null
+wisp would you stash my inventory bro  ->  null
+yo wisp deposit my loot wisp  ->  null
+yo wisp store everything i have bro  ->  null
+dont move  ->  null
+hang on here  ->  null
+hey wisp dont move for me  ->  null
+hey wisp hang on here when you can  ->  null
+hey wisp stay there wisp  ->  null
+hold still  ->  null
+ok wisp stay close bro  ->  null
+ok wisp wait here wisp  ->  null
+please stay close wisp  ->  null
+please stay right there for me  ->  null
+please wait here wisp  ->  null
+pls dont move when you can  ->  null
+pls hang on here bro  ->  null
+stay close  ->  null
+stay here  ->  null
+stay put  ->  null
+stay right there  ->  null
+stay there  ->  null
+wait for me  ->  null
+wait for me pls  ->  null
+wait here  ->  null
+wisp dont move when you can  ->  null
+wisp hold still pls  ->  null
+wisp hold still real quick  ->  null
+wisp hold still when you can  ->  null
+wisp please stay here please  ->  null
+wisp stay here  ->  null
+wisp stay here when you can  ->  null
+wisp stay put pls  ->  null
+wisp stay put when you can  ->  null
+wisp stay right there when you can  ->  null
+wisp stay there when you can  ->  null
+wisp wait for me  ->  null
+wisp wait for me when you can  ->  null
+yo wisp stay right there when you can  ->  null
+abort  ->  null
+cancel  ->  null
+cancel that  ->  null
+halt  ->  null
+ok wisp stop please  ->  null
+ok wisp stop that now  ->  null
+ok wisp stop what youre doing for me  ->  null
+ok wisp stop what youre doing pls  ->  null
+please abort please  ->  null
+please abort pls  ->  null
+please stop when you can  ->  null
+stop  ->  null
+stop doing that  ->  null
+stop it  ->  null
+stop that  ->  null
+stop what youre doing  ->  null
+wisp abort pls  ->  null
+wisp cancel for me  ->  null
+wisp cancel that  ->  null
+wisp cancel that for me  ->  null
+wisp halt bro  ->  null
+wisp halt when you can  ->  null
+wisp please cancel when you can  ->  null
+wisp please halt when you can  ->  null
+wisp please stop bro  ->  null
+wisp please stop doing that for me  ->  null
+wisp stop doing that wisp  ->  null
+wisp stop it  ->  null
+wisp stop it for me  ->  null
+wisp stop that for me  ->  null
+wisp stop what youre doing wisp  ->  null
+yo wisp stop doing that wisp  ->  null
+yo wisp stop it when you can  ->  null
+appreciate it  ->  Affect[kind=THANKS, strength=0.7]
+cheers  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp nice one thanks please  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+hey wisp thank you so much wisp  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+much appreciated  ->  Affect[kind=THANKS, strength=0.7]
+nice one thanks  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+ok wisp much appreciated  ->  Affect[kind=THANKS, strength=0.7]
+please much appreciated thanks  ->  Affect[kind=THANKS, strength=0.7999999999999999]
+please nice one thanks wisp  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+please thx please  ->  Affect[kind=THANKS, strength=0.7]
+pls nice one thanks pls  ->  Affect[kind=PRAISE, strength=0.7999999999999999]
+pls thank you pls  ->  Affect[kind=THANKS, strength=0.7]
+thank you  ->  Affect[kind=THANKS, strength=0.7]
+thank you so much  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+thanks  ->  Affect[kind=THANKS, strength=0.7]
+thanks a lot  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+thx  ->  Affect[kind=THANKS, strength=0.7]
+ty  ->  Affect[kind=THANKS, strength=0.7]
+wisp appreciate it  ->  Affect[kind=THANKS, strength=0.7]
+wisp cheers  ->  Affect[kind=THANKS, strength=0.7]
+wisp much appreciated  ->  Affect[kind=THANKS, strength=0.7]
+wisp please appreciate it  ->  Affect[kind=THANKS, strength=0.7]
+wisp please cheers  ->  Affect[kind=THANKS, strength=0.7]
+wisp thank you  ->  Affect[kind=THANKS, strength=0.7]
+wisp thank you pls  ->  Affect[kind=THANKS, strength=0.7]
+wisp thank you so much  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp thank you so much please  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp thanks a lot  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp thanks a lot please  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp thanks bro  ->  Affect[kind=THANKS, strength=0.7]
+wisp thanks please  ->  Affect[kind=THANKS, strength=0.7]
+wisp thanks thanks  ->  Affect[kind=THANKS, strength=0.7999999999999999]
+wisp thx  ->  Affect[kind=THANKS, strength=0.7]
+wisp ty  ->  Affect[kind=THANKS, strength=0.7]
+wisp ty pls  ->  Affect[kind=THANKS, strength=0.7]
+am i in danger  ->  null
+any threats nearby  ->  null
+anything hostile around  ->  null
+are there enemies near me  ->  null
+can you am i in danger wisp  ->  null
+can you is it safe here  ->  null
+could you anything hostile around pls  ->  null
+could you is anything dangerous nearby bro  ->  null
+could you should i be worried pls  ->  null
+hey wisp any threats nearby for me  ->  null
+hey wisp can you are there enemies near me please  ->  null
+hey wisp can you are there enemies near me when you can  ->  null
+hey wisp can you is anything coming for me  ->  null
+hey wisp can you is it safe here when you can  ->  null
+is anything coming for me  ->  null
+is anything dangerous nearby  ->  null
+is anything dangerous nearby now  ->  null
+is it safe  ->  null
+is it safe here  ->  null
+please is it safe here please  ->  null
+pls am i in danger when you can  ->  null
+pls is anything coming for me now  ->  null
+pls is it safe  ->  null
+should i be worried  ->  null
+wisp am i in danger pls  ->  null
+wisp anything hostile around when you can  ->  null
+wisp can you is it safe please  ->  null
+wisp could you anything hostile around for me  ->  null
+wisp go are there enemies near me bro  ->  null
+wisp go is anything coming for me  ->  null
+wisp go is it safe for me  ->  null
+wisp is anything dangerous nearby real quick  ->  null
+yo wisp should i be worried please  ->  null
+yo wisp should i be worried when you can  ->  null
+can you how long until morning when you can  ->  null
+can you is it night yet please  ->  null
+can you when does it get dark when you can  ->  null
+could you how long till sunrise when you can  ->  null
+could you is it dark out bro  ->  null
+hey wisp can you is it dark out  ->  null
+hey wisp how long till sunrise now  ->  null
+hey wisp how long until night please  ->  null
+hey wisp when is sunset please  ->  null
+how long till sunrise  ->  null
+how long until morning  ->  null
+how long until night  ->  null
+is it dark out  ->  null
+is it day or night  ->  null
+is it day or night for me  ->  null
+is it night yet  ->  null
+please when is sunset now  ->  null
+pls what time is it  ->  null
+pls what time is it please  ->  null
+pls when is sunset bro  ->  null
+what is the time  ->  null
+what time is it  ->  null
+when does it get dark  ->  null
+when is sunset  ->  null
+wisp can you how long till sunrise for me  ->  null
+wisp can you what is the time pls  ->  null
+wisp could you is it dark out please  ->  null
+wisp could you what is the time wisp  ->  null
+wisp go when does it get dark now  ->  null
+wisp please how long until morning for me  ->  null
+wisp please how long until night bro  ->  null
+wisp would you is it night yet pls  ->  null
+yo wisp is it day or night thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp what is the time wisp  ->  null
+give me my stuff back  ->  null
+hey wisp give me my stuff back  ->  null
+hey wisp take that back thanks  ->  Affect[kind=THANKS, strength=0.7]
+ok wisp take that back for me  ->  null
+ok wisp undo  ->  null
+ok wisp undo the sort thanks  ->  Affect[kind=THANKS, strength=0.7]
+please undo wisp  ->  null
+pls revert that wisp  ->  null
+put it all back  ->  null
+revert that  ->  null
+take that back  ->  null
+undo  ->  null
+undo that  ->  null
+undo the last thing  ->  null
+undo the sort  ->  null
+undo the sort wisp  ->  null
+undo what you just did  ->  null
+wisp give me my stuff back when you can  ->  null
+wisp give me my stuff back wisp  ->  null
+wisp please take that back now  ->  null
+wisp put it all back for me  ->  null
+wisp put it all back pls  ->  null
+wisp put it all back wisp  ->  null
+wisp revert that wisp  ->  null
+wisp undo that when you can  ->  null
+wisp undo the last thing for me  ->  null
+wisp undo the last thing please  ->  null
+wisp undo the last thing thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp undo the sort please  ->  null
+wisp undo what you just did now  ->  null
+wisp undo what you just did please  ->  null
+wisp undo what you just did thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp revert that when you can  ->  null
+yo wisp undo bro  ->  null
+yo wisp undo that  ->  null
+can you is a storm coming for me  ->  null
+could you is it raining pls  ->  null
+could you is it storming now  ->  null
+hey wisp can you is it thundering now  ->  null
+hey wisp can you whats the weather like pls  ->  null
+hey wisp is it clear out when you can  ->  null
+hey wisp is it going to rain wisp  ->  null
+how is the weather  ->  null
+is a storm coming  ->  null
+is it clear out  ->  null
+is it going to rain  ->  null
+is it going to rain for me  ->  null
+is it raining  ->  null
+is it storming  ->  null
+is it thundering  ->  null
+ok wisp is it clear out pls  ->  null
+ok wisp is it storming please  ->  null
+ok wisp whats the weather for me  ->  null
+ok wisp will it rain for me  ->  null
+please is it raining now  ->  null
+pls whats the weather like please  ->  null
+pls whats the weather like wisp  ->  null
+pls will it rain please  ->  null
+whats the weather  ->  null
+whats the weather bro  ->  null
+whats the weather like  ->  null
+will it rain  ->  null
+wisp can you how is the weather pls  ->  null
+wisp can you is it raining bro  ->  null
+wisp go is it thundering when you can  ->  null
+wisp please how is the weather pls  ->  null
+wisp please how is the weather when you can  ->  null
+wisp would you is it clear out wisp  ->  null
+yo wisp is a storm coming pls  ->  null
+can you where are we thanks  ->  Affect[kind=THANKS, strength=0.7]
+can you which biome am i in please  ->  null
+can you which biome am i in wisp  ->  null
+could you whats my location bro  ->  null
+could you where am i right now bro  ->  null
+hey wisp can you what biome is this pls  ->  null
+hey wisp what are my coordinates thanks  ->  Affect[kind=THANKS, strength=0.7]
+ok wisp what biome is this when you can  ->  null
+ok wisp where am i right now when you can  ->  null
+ok wisp where are we  ->  null
+please whats my location thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls whats my position  ->  null
+what are my coordinates  ->  null
+what are my coords  ->  null
+what biome is this  ->  null
+what dimension am i in  ->  null
+whats my location  ->  null
+whats my position  ->  null
+whats my position wisp  ->  null
+where am i  ->  null
+where am i right now  ->  null
+where are we  ->  null
+which biome am i in  ->  null
+wisp can you where am i please  ->  null
+wisp can you which biome am i in when you can  ->  null
+wisp could you what are my coordinates pls  ->  null
+wisp could you what are my coords wisp  ->  null
+wisp go what are my coords bro  ->  null
+wisp please whats my position bro  ->  null
+wisp what are my coordinates wisp  ->  null
+wisp what are my coords bro  ->  null
+wisp what dimension am i in bro  ->  null
+wisp where am i for me  ->  null
+wisp where are we wisp  ->  null
+yo wisp what dimension am i in thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp whats my location pls  ->  null
+yo wisp where am i right now when you can  ->  null
+are you a person  ->  null
+can you what are you pls  ->  null
+could you who made you bro  ->  null
+hey wisp what exactly are you for me  ->  null
+hey wisp who are you bro  ->  null
+introduce yourself  ->  null
+please what exactly are you pls  ->  null
+please who made you when you can  ->  null
+pls introduce yourself bro  ->  null
+pls what should i call you bro  ->  null
+what are you  ->  null
+what exactly are you  ->  null
+what exactly are you real quick  ->  null
+what is your name  ->  null
+what kind of thing are you  ->  null
+what should i call you  ->  null
+who are you  ->  null
+who made you  ->  null
+wisp are you a person for me  ->  null
+wisp can you are you a person bro  ->  null
+wisp can you introduce yourself when you can  ->  null
+wisp can you what is your name  ->  null
+wisp can you what is your name when you can  ->  null
+wisp can you what should i call you for me  ->  null
+wisp please what kind of thing are you wisp  ->  null
+wisp what is your name for me  ->  null
+wisp what kind of thing are you  ->  null
+wisp what kind of thing are you now  ->  null
+wisp would you introduce yourself now  ->  null
+wisp would you what should i call you when you can  ->  null
+bosses i have beaten  ->  null
+can you bosses i have beaten when you get a chance  ->  null
+can you how many bosses are behind me for me  ->  null
+can you how many bosses do i have left pls  ->  null
+can you list my boss kills  ->  null
+can you what bosses have i taken down for me  ->  null
+could you how many bosses are down  ->  null
+could you how many have i beaten if you can  ->  null
+could you which bosses are dead wisp  ->  null
+hey wisp can you how many bosses did i beat  ->  Affect[kind=PROUD, strength=0.8]
+how many bosses are behind me  ->  null
+how many bosses are down  ->  null
+how many bosses did i beat  ->  Affect[kind=PROUD, strength=0.8]
+how many bosses do i have left  ->  null
+how many bosses do i have left wisp  ->  null
+how many bosses have i killed so far  ->  null
+how many bosses have i killed so far when you get a chance  ->  null
+how many bosses have i slain  ->  null
+how many have i beaten  ->  null
+list my boss kills  ->  null
+list my boss kills buddy  ->  null
+my boss count  ->  null
+oh wisp what bosses are done pls  ->  null
+ok wisp how many bosses are down  ->  null
+ok wisp show my boss progress pls  ->  null
+please how many bosses have i killed so far if you can  ->  null
+please what bosses are done thanks  ->  Affect[kind=THANKS, strength=0.7]
+please which bosses have i killed please  ->  null
+pls bosses i have beaten if you can  ->  null
+pls which bosses are dead for me  ->  null
+show my boss progress  ->  null
+what bosses are done  ->  null
+what bosses have i taken down  ->  null
+which bosses are dead  ->  null
+which bosses have i killed  ->  null
+wisp buddy how many bosses have i slain my dude  ->  null
+wisp buddy how many have i beaten  ->  null
+wisp could you show my boss progress ok  ->  null
+wisp could you which bosses have i killed ok  ->  null
+wisp how many bosses are behind me  ->  null
+wisp my friend how many bosses have i slain please  ->  null
+wisp please how many bosses did i beat thanks  ->  Affect[kind=PROUD, strength=0.8]
+wisp please my boss count thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp quick my boss count wisp  ->  null
+wisp quick what bosses have i taken down when you get a chance  ->  null
+come find me  ->  null
+come hang with me  ->  null
+come help me  ->  null
+come here buddy  ->  null
+come near me  ->  null
+come on over  ->  null
+come over  ->  null
+come to me  ->  null
+come to my side  ->  null
+could you come to my side if you can  ->  null
+drift over to me  ->  null
+float over here  ->  null
+get back here  ->  null
+get here  ->  null
+get over here now  ->  null
+head over here  ->  null
+hey wisp can you come to me ok  ->  null
+hey wisp head over here if you can  ->  null
+hey wisp meet me here buddy  ->  null
+i need you over here  ->  null
+meet me here  ->  null
+oh wisp come to my side wisp  ->  null
+ok wisp come help me wisp  ->  null
+please get over here now pls  ->  null
+please swing by pls  ->  null
+pls come to me ok  ->  null
+pls float over here buddy  ->  null
+swing by  ->  null
+where did you go  ->  null
+wisp buddy meet me here when you get a chance  ->  null
+wisp can you come help me buddy  ->  null
+wisp come here buddy  ->  null
+wisp could you come hang with me when you get a chance  ->  null
+wisp could you float over here if you can  ->  null
+wisp get over here now when you get a chance  ->  null
+wisp my friend come over wisp  ->  null
+wisp my friend head over here please  ->  null
+wisp quick come hang with me buddy  ->  null
+wisp swing by  ->  null
+bring me a bucket  ->  null
+bring me a stack of cobble  ->  null
+bring me ender pearls  ->  null
+bring me gold  ->  null
+bring me my armor  ->  null
+bring me my sword  ->  null
+bring me some steak  ->  null
+bring me the iron  ->  null
+could you bring me my armor if you can  ->  null
+could you bring me the iron buddy  ->  null
+fetch me a crossbow  ->  null
+fetch me a crossbow wisp  ->  null
+fetch me a shield  ->  null
+fetch me an axe  ->  null
+fetch me some bread  ->  null
+fetch some wood  ->  null
+get me a stack of dirt  ->  null
+get me a torch  ->  null
+get me food  ->  null
+get me food wisp  ->  null
+get me my elytra  ->  null
+get me some arrows  ->  null
+get me some coal  ->  null
+go get me some iron  ->  null
+grab me a stack of logs  ->  null
+grab me some redstone  ->  null
+grab me some string  ->  null
+grab me three diamonds  ->  null
+grab my pickaxe  ->  null
+grab my pickaxe my dude  ->  null
+hey wisp bring me gold buddy  ->  null
+hey wisp can you fetch me a shield  ->  null
+hey wisp can you get me a stack of dirt ok  ->  null
+hey wisp fetch me an axe wisp  ->  null
+oh wisp bring me some steak pls  ->  null
+oh wisp grab me a stack of logs  ->  null
+oh wisp grab me three diamonds ok  ->  null
+oh wisp grab my pickaxe if you can  ->  null
+ok wisp bring me a bucket wisp  ->  null
+ok wisp bring me ender pearls for me  ->  null
+ok wisp bring me my sword buddy  ->  null
+ok wisp fetch me a shield please  ->  null
+ok wisp fetch me some bread thanks  ->  Affect[kind=THANKS, strength=0.7]
+ok wisp get me a torch ok  ->  null
+ok wisp get me a torch please  ->  null
+ok wisp go get me some iron when you get a chance  ->  null
+please bring me a bucket for me  ->  null
+pls bring me gold pls  ->  null
+pls bring me my armor pls  ->  null
+pls get me my elytra buddy  ->  null
+pls grab me some string please  ->  null
+wisp bring me some steak  ->  null
+wisp buddy fetch me an axe if you can  ->  null
+wisp can you get me food pls  ->  null
+wisp can you get me my elytra buddy  ->  null
+wisp could you bring me a stack of cobble ok  ->  null
+wisp could you fetch me some bread if you can  ->  null
+wisp could you grab me some redstone  ->  null
+wisp could you grab me some string for me  ->  null
+wisp fetch some wood pls  ->  null
+wisp grab me three diamonds if you can  ->  null
+wisp my friend bring me a stack of cobble pls  ->  null
+wisp my friend go get me some iron ok  ->  null
+wisp please bring me the iron if you can  ->  null
+yo wisp fetch me a crossbow thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp get me some coal buddy  ->  null
+yo wisp grab me a stack of logs for me  ->  null
+yo wisp grab me some redstone wisp  ->  null
+bye for now  ->  null
+can you time for me to go thanks  ->  Affect[kind=THANKS, strength=0.7]
+catch you later  ->  null
+catch you later buddy  ->  null
+could you goodnight buddy  ->  null
+could you goodnight for me  ->  null
+could you see you next time please  ->  null
+farewell  ->  null
+goodbye for now  ->  null
+goodnight  ->  null
+have a good night  ->  null
+hey wisp can you goodbye for now buddy  ->  null
+hey wisp can you have a good night for me  ->  null
+hey wisp can you im off now ok  ->  null
+hey wisp can you until next time please  ->  null
+hey wisp have a good night wisp  ->  null
+i have to go now  ->  null
+im going to bed  ->  null
+im leaving now  ->  null
+im off now  ->  null
+oh wisp im off now for me  ->  null
+pls bye for now my dude  ->  null
+pls farewell please  ->  null
+pls signing off buddy  ->  null
+see you next time  ->  null
+see you tomorrow  ->  null
+signing off  ->  null
+time for me to go  ->  null
+until next time  ->  null
+wisp buddy i have to go now please  ->  null
+wisp farewell  ->  null
+wisp my friend catch you later buddy  ->  null
+wisp my friend goodbye for now if you can  ->  null
+wisp my friend see you next time if you can  ->  null
+wisp my friend until next time please  ->  null
+wisp please i have to go now if you can  ->  null
+wisp please time for me to go  ->  null
+away with you  ->  null
+can you scoot buddy  ->  null
+can you you can go wisp  ->  null
+could you give me space if you can  ->  null
+could you give me space thanks  ->  Affect[kind=THANKS, strength=0.7]
+get out of here  ->  null
+give me space  ->  null
+go away for a while  ->  null
+go away now  ->  null
+go hide  ->  null
+go somewhere else  ->  null
+hey wisp can you go away for a while thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp get out of here my dude  ->  null
+hey wisp leave me be pls  ->  null
+i dont need you right now  ->  null
+i want to be alone  ->  null
+i want to be alone buddy  ->  null
+leave for now  ->  null
+leave me be  ->  null
+oh wisp please go away thanks  ->  Affect[kind=THANKS, strength=0.7]
+ok wisp go hide for me  ->  null
+please go away  ->  null
+please go somewhere else thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls scoot thanks  ->  Affect[kind=THANKS, strength=0.7]
+pls you can leave now wisp  ->  null
+scoot  ->  null
+wisp buddy get out of here pls  ->  null
+wisp could you i want to be alone please  ->  null
+wisp could you leave for now ok  ->  null
+wisp i dont need you right now wisp  ->  null
+wisp leave me be if you can  ->  null
+wisp my friend go away now for me  ->  null
+wisp please away with you buddy  ->  null
+wisp please go hide my dude  ->  null
+yo wisp go somewhere else please  ->  null
+yo wisp i dont need you right now wisp  ->  null
+yo wisp you can go if you can  ->  null
+yo wisp you can leave now my dude  ->  null
+you can go  ->  null
+you can leave now  ->  null
+can you where is my dropped gear thanks  ->  Affect[kind=THANKS, strength=0.7]
+find my tombstone  ->  null
+find my tombstone ok  ->  null
+find where i died  ->  null
+guide me to my grave  ->  null
+hey wisp can you take me to my death spot when you get a chance  ->  null
+hey wisp quick where is my loot from dying  ->  null
+hey wisp where did my stuff drop when i died for me  ->  null
+hey wisp where is my body for me  ->  null
+hey wisp where is my tombstone thanks  ->  Affect[kind=THANKS, strength=0.7]
+how do i get back to my grave  ->  null
+oh wisp guide me to my grave for me  ->  null
+oh wisp how do i get back to my grave buddy  ->  null
+oh wisp where is the place i died please  ->  null
+ok wisp take me to my death spot please  ->  null
+please find where i died if you can  ->  null
+please where did i die last for me  ->  null
+pls how do i get back to my grave for me  ->  null
+pls where is my death location  ->  null
+show me where i died  ->  null
+take me to my death spot  ->  null
+where did i die last  ->  null
+where did my stuff drop when i died  ->  null
+where did my stuff drop when i died wisp  ->  null
+where is my body  ->  null
+where is my death chest  ->  null
+where is my death location  ->  null
+where is my dropped gear  ->  null
+where is my loot from dying  ->  null
+where is my tombstone  ->  null
+where is the place i died  ->  null
+wisp buddy find where i died please  ->  null
+wisp can you where did i die last please  ->  null
+wisp could you show me where i died  ->  null
+wisp my friend where is my tombstone  ->  null
+wisp please where is my death chest buddy  ->  null
+wisp please where is my loot from dying my dude  ->  null
+wisp quick where is my death location wisp  ->  null
+yo wisp find my tombstone pls  ->  null
+yo wisp where is my death chest buddy  ->  null
+yo wisp where is my dropped gear buddy  ->  null
+can you hello there ok  ->  null
+evening  ->  null
+good afternoon  ->  null
+greetings  ->  null
+hello friend  ->  null
+hello hello  ->  null
+hello there  ->  null
+hey buddy  ->  null
+hey hey  ->  null
+hey there  ->  null
+hey wisp can you hi hi for me  ->  null
+hey wisp can you morning  ->  null
+hey wisp evening wisp  ->  null
+hi friend  ->  null
+hi hi  ->  null
+hi there  ->  null
+howdy  ->  null
+howdy pls  ->  null
+oh wisp good afternoon  ->  null
+ok wisp hi friend buddy  ->  null
+please hello there buddy  ->  null
+well hello  ->  null
+well hello if you can  ->  null
+wisp could you hey hey buddy  ->  null
+wisp could you hi hi pls  ->  null
+wisp good afternoon wisp  ->  null
+wisp my friend hey buddy wisp  ->  null
+wisp my friend hey there if you can  ->  null
+wisp please evening if you can  ->  null
+wisp please hello hello if you can  ->  null
+wisp please hello hello please  ->  null
+wisp please hey buddy  ->  null
+wisp please hi friend please  ->  null
+yo wisp well hello pls  ->  null
+can you what can i ask you my dude  ->  null
+explain what you can do  ->  null
+give me a list of commands  ->  null
+help me out  ->  null
+help me use you  ->  null
+hey wisp can you what are you for ok  ->  null
+hey wisp show me your commands please  ->  null
+hey wisp what can you help with if you can  ->  null
+how can you help  ->  null
+list what you can do  ->  null
+ok wisp help me out for me  ->  null
+please explain what you can do my dude  ->  null
+please what are your abilities  ->  null
+show me your commands  ->  null
+teach me how to use you  ->  null
+what are you for  ->  null
+what are your abilities  ->  null
+what can i ask you  ->  null
+what can you help with  ->  null
+what can you help with for me  ->  null
+what do you do  ->  null
+wisp can you help me out ok  ->  null
+wisp could you how can you help if you can  ->  null
+wisp could you teach me how to use you  ->  null
+wisp give me a list of commands please  ->  null
+wisp my friend explain what you can do  ->  null
+wisp my friend how can you help wisp  ->  null
+wisp please what do you do ok  ->  null
+wisp quick give me a list of commands pls  ->  null
+can you show me where my bed is buddy  ->  null
+direction of my bed  ->  null
+guide me home  ->  null
+guide me to my bed  ->  null
+hey wisp can you lead me home wisp  ->  null
+hey wisp whereabouts is my home  ->  null
+hey wisp whereabouts is my home buddy  ->  null
+how do i get back home  ->  null
+how do i get back home when you get a chance  ->  null
+how do i get back to base  ->  null
+lead me home  ->  null
+ok wisp guide me home please  ->  null
+ok wisp show me the way home ok  ->  null
+ok wisp where is my home base thanks  ->  Affect[kind=THANKS, strength=0.7]
+please where did i set my spawn pls  ->  null
+please where is my house buddy  ->  null
+pls where did i set my spawn if you can  ->  null
+point to my bed  ->  null
+show me the way home  ->  null
+show me where my bed is  ->  null
+where did i set my spawn  ->  null
+where is my home base  ->  null
+where is my house  ->  null
+where is my respawn point  ->  null
+whereabouts is my home  ->  null
+which direction is my bed  ->  null
+wisp can you guide me home pls  ->  null
+wisp can you which direction is my bed buddy  ->  null
+wisp could you how do i get back to base my dude  ->  null
+wisp could you point to my bed if you can  ->  null
+wisp could you show me where my bed is  ->  null
+wisp please how do i get back to base buddy  ->  null
+wisp please where is my home base if you can  ->  null
+yo wisp how do i get back home buddy  ->  null
+yo wisp where is my respawn point for me  ->  null
+are you doing okay  ->  null
+are you having a good day  ->  Affect[kind=HAPPY, strength=0.7]
+can you hows life  ->  null
+could you how are things ok  ->  null
+could you how are you today ok  ->  null
+could you you doing alright for me  ->  null
+everything okay with you  ->  null
+how are things  ->  null
+how are you holding up  ->  null
+how are you today  ->  null
+how do you feel today  ->  null
+how have you been  ->  null
+how is your day going  ->  null
+hows it hanging  ->  null
+hows life  ->  null
+hows your day  ->  null
+oh wisp are you doing okay pls  ->  null
+ok wisp everything okay with you  ->  null
+please how do you feel today buddy  ->  null
+please hows it hanging if you can  ->  null
+please hows it hanging pls  ->  null
+pls how is your day going wisp  ->  null
+what is up with you  ->  null
+wisp buddy are you doing okay ok  ->  null
+wisp buddy hows life buddy  ->  null
+wisp buddy what is up with you ok  ->  null
+wisp can you how are things thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp can you how have you been wisp  ->  null
+wisp my friend are you having a good day please  ->  Affect[kind=HAPPY, strength=0.7]
+wisp please how have you been  ->  null
+wisp quick everything okay with you for me  ->  null
+yo wisp you feeling good  ->  Affect[kind=HAPPY, strength=0.7]
+you doing alright  ->  null
+you feeling good  ->  Affect[kind=HAPPY, strength=0.7]
+can you got a joke for me please  ->  null
+can you make a joke pls  ->  null
+could you do you know a good joke buddy  ->  null
+could you do you know a good joke pls  ->  null
+could you tell me something amusing for me  ->  null
+crack a joke  ->  null
+do you know a good joke  ->  null
+entertain me with a joke  ->  null
+give me a joke  ->  null
+got a joke for me  ->  null
+got any puns  ->  null
+hey wisp can you tell me another joke if you can  ->  null
+hey wisp crack a joke please  ->  null
+hey wisp give me a joke ok  ->  null
+hit me with a joke  ->  null
+hit me with a joke wisp  ->  null
+joke time  ->  null
+make a joke  ->  null
+make me smile  ->  null
+make me smile if you can  ->  null
+pls tell me another joke pls  ->  null
+say a joke  ->  null
+tell me a funny one  ->  null
+tell me a pun  ->  null
+tell me another joke  ->  null
+tell me something amusing  ->  null
+wisp buddy entertain me with a joke  ->  null
+wisp buddy give me a joke please  ->  null
+wisp can you got any puns wisp  ->  null
+wisp can you tell me a funny one if you can  ->  null
+wisp could you got any puns for me  ->  null
+wisp could you make a joke buddy  ->  null
+wisp could you say a joke ok  ->  null
+wisp entertain me with a joke wisp  ->  null
+wisp my friend tell me a pun buddy  ->  null
+wisp please joke time for me  ->  null
+wisp tell me something amusing for me  ->  null
+yo wisp got a joke for me please  ->  null
+anything alive around here  ->  null
+are there any mobs  ->  null
+can you what is out there please  ->  null
+check for mobs  ->  null
+could you show me nearby mobs ok  ->  null
+count the mobs near me  ->  null
+hey wisp are there any mobs buddy  ->  null
+list nearby mobs  ->  null
+oh wisp tell me what mobs are close  ->  null
+oh wisp tell me what mobs are close for me  ->  null
+oh wisp what animals are near me if you can  ->  null
+ok wisp check for mobs  ->  null
+ok wisp what is nearby for me  ->  null
+ok wisp what monsters are nearby buddy  ->  null
+pls show me nearby mobs buddy  ->  null
+pls what animals are near me buddy  ->  null
+scan for mobs  ->  null
+show me nearby mobs  ->  null
+tell me what mobs are close  ->  null
+what animals are near me  ->  null
+what creatures are around me  ->  null
+what mobs are nearby  ->  null
+what monsters are nearby  ->  null
+wisp buddy what mobs are nearby if you can  ->  null
+wisp buddy what monsters are nearby wisp  ->  null
+wisp can you anything alive around here pls  ->  null
+wisp could you anything alive around here pls  ->  null
+wisp could you what creatures are around me for me  ->  null
+wisp could you what is around here my dude  ->  null
+wisp could you what is nearby ok  ->  null
+wisp my friend what is around here  ->  null
+wisp quick are there any mobs my dude  ->  null
+anyone else on the server  ->  null
+are others online  ->  null
+can you are others online if you can  ->  null
+can you who is on when you get a chance  ->  null
+could you which players are online if you can  ->  null
+could you who is logged in if you can  ->  null
+could you who is on the server now pls  ->  null
+hey wisp can you show me who is online pls  ->  null
+hey wisp players online when you get a chance  ->  null
+hey wisp quick how many people are online thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp quick which players are online when you get a chance  ->  null
+hey wisp quick who else is playing ok  ->  null
+hey wisp who is in the game wisp  ->  null
+hey wisp who is on the server now when you get a chance  ->  null
+how many people are online  ->  null
+is anyone else on  ->  null
+list online players  ->  null
+oh wisp how many people are online when you get a chance  ->  null
+oh wisp list online players thanks  ->  Affect[kind=THANKS, strength=0.7]
+players online  ->  null
+please is anyone else on when you get a chance  ->  null
+please list online players if you can  ->  null
+pls who is in the game wisp  ->  null
+show me who is online  ->  null
+which players are online  ->  null
+who else is playing  ->  null
+who is in the game  ->  null
+who is logged in  ->  null
+who is logged in my dude  ->  null
+who is on  ->  null
+who is on the server now  ->  null
+who is online right now  ->  null
+who is playing right now  ->  null
+wisp are others online thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp buddy is anyone else on when you get a chance  ->  null
+wisp buddy who is online right now when you get a chance  ->  null
+wisp buddy who is playing right now  ->  null
+wisp can you anyone else on the server thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp can you players online my dude  ->  null
+wisp can you who is online right now thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp my friend show me who is online when you get a chance  ->  null
+wisp my friend who is on if you can  ->  null
+wisp please anyone else on the server for me  ->  null
+wisp quick who else is playing buddy  ->  null
+can you hint at my next boss ok  ->  null
+could you give me a hint on the next boss when you get a chance  ->  null
+could you hint me on the next fight wisp  ->  null
+could you whats my next fight pls  ->  null
+give me a hint on the next boss  ->  null
+hey wisp what is the next boss if you can  ->  null
+hint at my next boss  ->  null
+hint me on the next fight  ->  null
+oh wisp what boss comes after this one ok  ->  null
+oh wisp what should i kill next my dude  ->  null
+ok wisp hint at my next boss when you get a chance  ->  null
+ok wisp hint me on the next fight when you get a chance  ->  null
+ok wisp show me my next boss  ->  null
+ok wisp whats next for me to fight for me  ->  null
+please what boss is next for me for me  ->  null
+please what should i kill next please  ->  null
+pls what boss comes after this one if you can  ->  null
+pls which boss should i do next ok  ->  null
+show me my next boss  ->  null
+tell me about the next boss  ->  null
+what boss comes after this one  ->  null
+what boss is next for me  ->  null
+what do i need to beat next  ->  null
+what do i need to beat next wisp  ->  null
+what is the next boss  ->  null
+what should i kill next  ->  null
+whats my next fight  ->  null
+whats next for me to fight  ->  null
+which boss is next  ->  null
+which boss is next my dude  ->  null
+which boss should i do next  ->  null
+who should i fight next  ->  null
+who should i fight next please  ->  null
+wisp buddy tell me about the next boss for me  ->  null
+wisp buddy what is the next boss when you get a chance  ->  null
+wisp buddy whats my next fight wisp  ->  null
+wisp can you give me a hint on the next boss ok  ->  null
+wisp can you which boss is next please  ->  null
+wisp my friend which boss should i do next pls  ->  null
+wisp please tell me about the next boss for me  ->  null
+wisp show me my next boss ok  ->  null
+yo wisp what do i need to beat next please  ->  null
+yo wisp whats next for me to fight if you can  ->  null
+be silent  ->  null
+can you be quiet  ->  null
+can you give me some quiet ok  ->  null
+can you no more talking wisp  ->  null
+could you be silent if you can  ->  null
+could you hush now pls  ->  null
+could you less talking wisp  ->  null
+dont talk  ->  null
+give me some quiet  ->  null
+give me some quiet thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp can you can you be quiet thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp dont talk  ->  null
+hey wisp hush now if you can  ->  null
+hush now  ->  null
+less talking  ->  null
+no more talking  ->  null
+oh wisp stop the chatter please  ->  null
+ok wisp less talking if you can  ->  null
+please be quiet  ->  null
+please stop talking  ->  null
+please stop the chatter ok  ->  null
+pls quiet please for me  ->  null
+quiet please  ->  null
+stop talking so much  ->  null
+stop the chatter  ->  null
+stop yapping  ->  null
+wisp buddy please stop talking if you can  ->  null
+wisp buddy stop yapping ok  ->  null
+wisp buddy stop yapping pls  ->  null
+wisp can you be quiet buddy  ->  null
+wisp can you be silent please  ->  null
+wisp can you no more talking if you can  ->  null
+wisp can you please be quiet please  ->  null
+wisp could you please stop talking buddy  ->  null
+wisp could you you talk too much pls  ->  null
+wisp dont talk thanks  ->  Affect[kind=COLD, strength=0.5]
+wisp my friend stop talking so much thanks  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp stop talking so much  ->  null
+yo wisp please be quiet wisp  ->  null
+you talk too much  ->  null
+apologies  ->  null
+can you i am sorry thanks  ->  Affect[kind=THANKS, strength=0.7]
+can you so sorry pls  ->  null
+could you i was wrong sorry wisp  ->  null
+hey wisp can you i didnt mean to be mean buddy  ->  null
+hey wisp can you so sorry if you can  ->  null
+hey wisp can you sorry i yelled my dude  ->  null
+hey wisp i am sorry for me  ->  null
+hey wisp sorry for being rude thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp sorry i snapped ok  ->  null
+i am sorry  ->  null
+i didnt mean to be mean  ->  null
+i shouldnt have said that  ->  null
+i take it back  ->  null
+i was wrong sorry  ->  null
+im sorry i said that  ->  null
+my apologies  ->  null
+oh wisp i shouldnt have said that wisp  ->  null
+ok wisp im sorry i said that please  ->  null
+pardon me  ->  null
+please apologies  ->  null
+please i didnt mean to be mean if you can  ->  null
+please im sorry i said that please  ->  null
+please sorry about the insult  ->  null
+please sorry for being rude my dude  ->  null
+so sorry  ->  null
+sorry about the insult  ->  null
+sorry for being rude  ->  null
+sorry i snapped  ->  null
+sorry i yelled  ->  null
+wisp apologies for me  ->  null
+wisp buddy pardon me for me  ->  null
+wisp can you i was wrong sorry ok  ->  null
+wisp could you i shouldnt have said that thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp could you sorry about the insult ok  ->  null
+wisp could you sorry i snapped for me  ->  null
+wisp pardon me thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp please my apologies if you can  ->  null
+wisp sorry i yelled  ->  null
+yo wisp my apologies ok  ->  null
+arrange the chest  ->  null
+arrange the chest wisp  ->  null
+arrange this chest  ->  null
+can you sort my shulker box if you can  ->  null
+can you sort this chest for me please  ->  null
+can you sort this container for me  ->  null
+clean this barrel  ->  null
+could you sort the chest next to me my dude  ->  null
+hey wisp can you sort my shulker box ok  ->  null
+hey wisp clean this barrel if you can  ->  null
+hey wisp organise my chest thanks  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp quick clean this barrel if you can  ->  null
+hey wisp quick sort this chest out please  ->  null
+hey wisp tidy the barrel please  ->  null
+organise my chest  ->  null
+organise this barrel  ->  null
+organize the storage here  ->  null
+please sort these chests  ->  null
+pls sort this chest out  ->  null
+sort everything in this chest  ->  null
+sort everything in this chest my dude  ->  null
+sort my shulker box  ->  null
+sort out the chest in front of me  ->  null
+sort out this storage  ->  null
+sort that box  ->  null
+sort the chest next to me  ->  null
+sort the chest next to me when you get a chance  ->  null
+sort the crate  ->  null
+sort these chests  ->  null
+sort this chest for me  ->  null
+sort this chest out  ->  null
+sort this container  ->  null
+tidy the barrel  ->  null
+tidy up this storage  ->  null
+wisp can you sort everything in this chest thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp can you sort these chests if you can  ->  null
+wisp my friend arrange this chest if you can  ->  null
+wisp my friend organise my chest ok  ->  null
+wisp my friend organise this barrel for me  ->  null
+wisp my friend sort out the chest in front of me buddy  ->  null
+wisp my friend sort this chest for me  ->  null
+wisp my friend tidy the barrel ok  ->  null
+wisp please arrange the chest my dude  ->  null
+wisp please sort that box  ->  null
+wisp please sort this container when you get a chance  ->  null
+wisp quick sort out the chest in front of me pls  ->  null
+can you get my loot into the chests my dude  ->  null
+can you put these away please  ->  null
+can you stash this stuff if you can  ->  null
+clear my pockets into storage  ->  null
+could you drop my stuff off in the chests buddy  ->  null
+could you pack my stuff into chests my dude  ->  null
+could you stash my haul please  ->  null
+drop my stuff off in the chests  ->  null
+dump all my loot  ->  null
+dump all my loot for me  ->  null
+get my loot into the chests  ->  null
+get this stuff stored  ->  null
+hey wisp can you put my materials away buddy  ->  null
+hey wisp can you stash everything i dont need thanks  ->  Affect[kind=COLD, strength=0.5]
+hey wisp can you take all of this and store it my dude  ->  null
+hey wisp drop my stuff off in the chests when you get a chance  ->  null
+hey wisp quick put my materials away  ->  null
+move my inventory to the chests  ->  null
+oh wisp stash my supplies if you can  ->  null
+ok wisp put my haul away buddy  ->  null
+ok wisp stash my haul buddy  ->  null
+pack my stuff into chests  ->  null
+please stash this stuff ok  ->  null
+please store my items  ->  null
+pls get my loot into the chests buddy  ->  null
+pls stash my ore pls  ->  null
+pls store all my loot my dude  ->  null
+pls store my gear wisp  ->  null
+put away my materials  ->  null
+put my blocks away  ->  null
+put my haul away  ->  null
+put my materials away  ->  null
+put my things in storage  ->  null
+put these away  ->  null
+put these away buddy  ->  null
+stash everything i dont need  ->  null
+stash my haul  ->  null
+stash my ore  ->  null
+stash my supplies  ->  null
+stash my supplies ok  ->  null
+stash this stuff  ->  null
+store all my loot  ->  null
+store my gear  ->  null
+store my ores  ->  null
+store what i dont need  ->  null
+stow my things  ->  null
+take all of this and store it  ->  null
+take all of this and store it wisp  ->  null
+wisp buddy pack my stuff into chests for me  ->  null
+wisp can you put away my materials please  ->  null
+wisp could you move my inventory to the chests ok  ->  null
+wisp could you move my inventory to the chests wisp  ->  null
+wisp could you please store my items when you get a chance  ->  null
+wisp could you put my things in storage buddy  ->  null
+wisp could you store what i dont need when you get a chance  ->  null
+wisp dump all my loot ok  ->  null
+wisp get this stuff stored  ->  null
+wisp my friend stash everything i dont need wisp  ->  null
+wisp my friend stash my ore pls  ->  null
+wisp please put my things in storage thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp please store my gear pls  ->  null
+wisp please store my ores pls  ->  null
+wisp put my blocks away for me  ->  null
+wisp put my haul away buddy  ->  null
+wisp quick get this stuff stored if you can  ->  null
+wisp quick put my blocks away thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp store all my loot buddy  ->  null
+yo wisp clear my pockets into storage if you can  ->  null
+yo wisp clear my pockets into storage please  ->  null
+yo wisp put away my materials when you get a chance  ->  null
+yo wisp store what i dont need if you can  ->  null
+yo wisp stow my things please  ->  null
+can you dont go anywhere if you can  ->  null
+can you dont go anywhere pls  ->  null
+can you stay where you are please  ->  null
+could you stay around  ->  null
+dont follow me  ->  null
+dont follow me for me  ->  null
+dont go anywhere  ->  null
+hey wisp can you stay around my dude  ->  null
+hey wisp dont follow me my dude  ->  null
+hey wisp stay in place wisp  ->  null
+hey wisp wait right here please  ->  null
+hold position  ->  null
+hover here  ->  null
+just wait here  ->  null
+just wait here wisp  ->  null
+oh wisp hover here ok  ->  null
+ok wisp hold position please  ->  null
+ok wisp wait a sec here pls  ->  null
+please stay here for now  ->  null
+stay and wait  ->  null
+stay around  ->  null
+stay behind  ->  null
+stay here for now  ->  null
+stay here for now buddy  ->  null
+stay in place  ->  null
+stay put for a moment  ->  null
+stay where you are  ->  null
+stay where you are ok  ->  null
+wait a sec here  ->  null
+wait right here  ->  null
+wait there  ->  null
+wisp can you stay and wait pls  ->  null
+wisp can you stay behind wisp  ->  null
+wisp my friend hover here pls  ->  null
+wisp my friend stay in place wisp  ->  null
+wisp my friend stay put for a moment buddy  ->  null
+wisp please stay behind when you get a chance  ->  null
+wisp please wait there ok  ->  null
+wisp stay and wait my dude  ->  null
+wisp wait a sec here ok  ->  null
+wisp wait right here when you get a chance  ->  null
+yo wisp hold position pls  ->  null
+cancel  ->  null
+could you freeze please  ->  null
+freeze  ->  null
+halt that  ->  null
+hey wisp can you freeze wisp  ->  null
+hold it  ->  null
+knock it off  ->  null
+never mind stop  ->  null
+oh wisp knock it off please  ->  null
+ok wisp stop that now my dude  ->  null
+pls cancel my dude  ->  null
+pls quit it please  ->  null
+pls stop right there my dude  ->  null
+quit it  ->  null
+stand down  ->  null
+stop doing that  ->  null
+stop everything  ->  null
+stop right there  ->  null
+stop that now  ->  null
+stop what you are doing  ->  null
+that is enough  ->  null
+wisp buddy halt that if you can  ->  null
+wisp buddy quit it if you can  ->  null
+wisp buddy stop doing that ok  ->  null
+wisp buddy stop what you are doing my dude  ->  null
+wisp can you stop right there  ->  null
+wisp can you that is enough please  ->  null
+wisp could you never mind stop wisp  ->  null
+wisp my friend stand down ok  ->  null
+wisp my friend stop what you are doing my dude  ->  null
+wisp please halt that my dude  ->  null
+wisp please hold it pls  ->  null
+wisp please stand down wisp  ->  null
+wisp please stop everything wisp  ->  null
+wisp please stop that now please  ->  null
+yo wisp hold it wisp  ->  null
+yo wisp never mind stop buddy  ->  null
+yo wisp that is enough buddy  ->  null
+appreciate you  ->  Affect[kind=THANKS, strength=0.7]
+big thanks  ->  Affect[kind=THANKS, strength=0.7]
+could you thanks a bunch ok  ->  Affect[kind=THANKS, strength=0.7]
+could you thanks pal buddy  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp thank you kindly for me  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp thanks buddy  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp thanks for that for me  ->  Affect[kind=THANKS, strength=0.7]
+many thanks  ->  Affect[kind=THANKS, strength=0.7]
+many thanks ok  ->  Affect[kind=THANKS, strength=0.7]
+oh wisp thanks a bunch  ->  Affect[kind=THANKS, strength=0.7]
+oh wisp thanks for that my dude  ->  Affect[kind=THANKS, strength=0.7]
+oh wisp thanks so much thanks  ->  Affect[kind=THANKS, strength=0.8799999999999999]
+ok wisp thanks again  ->  Affect[kind=THANKS, strength=0.7]
+please thanks pal for me  ->  Affect[kind=THANKS, strength=0.7]
+pls thanks a ton  ->  Affect[kind=THANKS, strength=0.7]
+thank you kindly  ->  Affect[kind=THANKS, strength=0.7]
+thank you so much for that  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+thank you very much  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+thanks a bunch  ->  Affect[kind=THANKS, strength=0.7]
+thanks a ton  ->  Affect[kind=THANKS, strength=0.7]
+thanks a ton wisp  ->  Affect[kind=THANKS, strength=0.7]
+thanks again  ->  Affect[kind=THANKS, strength=0.7]
+thanks buddy  ->  Affect[kind=THANKS, strength=0.7]
+thanks for that  ->  Affect[kind=THANKS, strength=0.7]
+thanks for your help  ->  Affect[kind=THANKS, strength=0.7]
+thanks mate  ->  Affect[kind=THANKS, strength=0.7]
+thanks pal  ->  Affect[kind=THANKS, strength=0.7]
+thanks so much  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp appreciate you  ->  Affect[kind=THANKS, strength=0.7]
+wisp buddy thank you so much for that ok  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp buddy thanks so much wisp  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp can you thank you kindly please  ->  Affect[kind=THANKS, strength=0.7]
+wisp can you thanks again  ->  Affect[kind=THANKS, strength=0.7]
+wisp could you thanks for your help  ->  Affect[kind=THANKS, strength=0.7]
+wisp my friend thanks buddy for me  ->  Affect[kind=THANKS, strength=0.7]
+wisp my friend thanks for your help my dude  ->  Affect[kind=THANKS, strength=0.7]
+wisp please big thanks please  ->  Affect[kind=THANKS, strength=0.7]
+wisp please thank you very much  ->  Affect[kind=THANKS, strength=0.7799999999999999]
+wisp thank you so much for that thanks  ->  Affect[kind=THANKS, strength=0.8799999999999999]
+yo wisp big thanks  ->  Affect[kind=THANKS, strength=0.7]
+am i safe here  ->  null
+any danger  ->  null
+anything dangerous around  ->  null
+anything scary around me  ->  null
+are enemies close  ->  null
+are monsters nearby  ->  null
+are monsters nearby thanks  ->  Affect[kind=THANKS, strength=0.7]
+are there any threats  ->  null
+are there hostile mobs close  ->  null
+can you anything dangerous around buddy  ->  null
+could you any danger buddy  ->  null
+could you is it dangerous here pls  ->  null
+do i need to worry  ->  null
+hey wisp are enemies close if you can  ->  null
+is anything hostile nearby  ->  null
+is it dangerous here  ->  null
+is it safe nearby  ->  null
+is the area safe  ->  null
+is there danger nearby  ->  null
+ok wisp am i safe here ok  ->  null
+ok wisp are monsters nearby thanks  ->  Affect[kind=THANKS, strength=0.7]
+please are there any threats please  ->  null
+pls any danger buddy  ->  null
+pls anything scary around me ok  ->  null
+pls are there any threats ok  ->  null
+watch for danger  ->  null
+wisp are there hostile mobs close wisp  ->  null
+wisp buddy are there hostile mobs close wisp  ->  null
+wisp buddy is the area safe ok  ->  null
+wisp can you do i need to worry ok  ->  null
+wisp can you is there danger nearby wisp  ->  null
+wisp could you are enemies close wisp  ->  null
+wisp is anything hostile nearby pls  ->  null
+wisp my friend anything dangerous around wisp  ->  null
+wisp please anything scary around me ok  ->  null
+wisp please is it safe nearby wisp  ->  null
+yo wisp is anything hostile nearby thanks  ->  Affect[kind=THANKS, strength=0.7]
+yo wisp watch for danger  ->  null
+can you is it daytime ok  ->  null
+can you when will it be night if you can  ->  null
+could you is it nighttime for me  ->  null
+could you what time is it in game wisp  ->  null
+hey wisp can you will it be dark soon wisp  ->  null
+hey wisp quick will it be dark soon please  ->  null
+how long until dawn  ->  null
+how long until nightfall  ->  null
+how long until nightfall for me  ->  null
+how long until the sun comes up  ->  null
+how much daylight is left  ->  null
+is it day  ->  null
+is it daytime  ->  null
+is it nighttime  ->  null
+is the sun going down soon  ->  null
+ok wisp is it daytime pls  ->  null
+please how much daylight is left ok  ->  null
+please is it day if you can  ->  null
+pls how much daylight is left please  ->  null
+time check  ->  null
+what is the time right now  ->  null
+what part of the day is it  ->  null
+what time is it in game  ->  null
+when does the night end  ->  null
+when will it be night  ->  null
+will it be dark soon  ->  null
+wisp buddy is the sun going down soon for me  ->  null
+wisp can you what is the time right now ok  ->  null
+wisp could you is the sun going down soon  ->  null
+wisp how long until dawn ok  ->  null
+wisp please when does the night end wisp  ->  null
+yo wisp how long until the sun comes up ok  ->  null
+can you revert what you did please  ->  null
+could you undo the last action please  ->  null
+give back my items  ->  null
+go back to how it was  ->  null
+hey wisp can you give back my items ok  ->  null
+hey wisp can you reverse that ok  ->  null
+hey wisp can you take it back wisp  ->  null
+hey wisp can you undo that please wisp  ->  null
+hey wisp return my items please  ->  null
+oh wisp return my items thanks  ->  Affect[kind=THANKS, strength=0.7]
+oh wisp undo the stash if you can  ->  null
+ok wisp revert what you did when you get a chance  ->  null
+please undo the last sort please  ->  null
+pls undo my last request pls  ->  null
+pls undo my last request wisp  ->  null
+put it all back where it was  ->  null
+put my stuff back please  ->  null
+restore my inventory  ->  null
+return my items  ->  null
+reverse that  ->  null
+reverse that ok  ->  null
+revert what you did  ->  null
+take it back  ->  null
+undo my last request  ->  null
+undo that please  ->  null
+undo the last action  ->  null
+undo the last sort  ->  null
+undo the stash  ->  null
+undo what you did  ->  null
+wisp buddy undo what you did pls  ->  null
+wisp can you put it all back where it was please  ->  null
+wisp can you undo the last action when you get a chance  ->  null
+wisp could you put my stuff back please buddy  ->  null
+wisp could you undo the stash please  ->  null
+wisp go back to how it was if you can  ->  null
+wisp please undo that please ok  ->  null
+wisp please undo the last sort  ->  null
+wisp put it all back where it was pls  ->  null
+wisp quick go back to how it was wisp  ->  null
+wisp quick restore my inventory my dude  ->  null
+wisp restore my inventory for me  ->  null
+yo wisp give back my items when you get a chance  ->  null
+yo wisp take it back my dude  ->  null
+can you is it a clear day buddy  ->  null
+check the weather  ->  null
+could you check the weather please  ->  null
+could you when will the rain stop pls  ->  null
+do we have rain  ->  null
+hey wisp can you check the weather ok  ->  null
+hey wisp can you is the sky clear please  ->  null
+hey wisp can you weather report for me  ->  null
+hey wisp is it raining right now  ->  null
+hey wisp quick is a thunderstorm coming when you get a chance  ->  null
+hey wisp quick is it a clear day  ->  null
+how is the weather outside  ->  null
+is a thunderstorm coming  ->  null
+is it a clear day  ->  null
+is it going to storm  ->  null
+is it raining right now  ->  null
+is it sunny  ->  null
+is the sky clear  ->  null
+is the weather clear  ->  null
+is there a thunderstorm  ->  null
+oh wisp will the rain stop please  ->  null
+please is a thunderstorm coming pls  ->  null
+pls is the weather clear  ->  null
+weather report  ->  null
+whats the weather doing  ->  null
+when will the rain stop  ->  null
+will the rain stop  ->  null
+wisp can you is there a thunderstorm pls  ->  null
+wisp could you is there a thunderstorm buddy  ->  null
+wisp do we have rain please  ->  null
+wisp is the sky clear  ->  null
+wisp my friend how is the weather outside pls  ->  null
+wisp my friend is it sunny ok  ->  null
+wisp please is it going to storm ok  ->  null
+wisp weather report please  ->  null
+can you where am i right now thanks  ->  Affect[kind=THANKS, strength=0.7]
+can you which way am i facing if you can  ->  null
+could you tell me where i am ok  ->  null
+could you what are my current coordinates thanks  ->  Affect[kind=THANKS, strength=0.7]
+give me my coordinates  ->  null
+hey wisp can you what are my current coordinates please  ->  null
+hey wisp can you what are the coordinates here pls  ->  null
+hey wisp can you what is my current location wisp  ->  null
+hey wisp can you where exactly am i if you can  ->  null
+hey wisp quick what is my x y z please  ->  null
+hey wisp what biome am i standing in pls  ->  null
+oh wisp what are my xyz if you can  ->  null
+oh wisp what world am i in wisp  ->  null
+ok wisp what dimension is this  ->  null
+pls what is my current location buddy  ->  null
+tell me my coords  ->  null
+tell me my coords for me  ->  null
+tell me where i am  ->  null
+what are my current coordinates  ->  null
+what are my xyz  ->  null
+what are the coordinates here  ->  null
+what biome am i standing in  ->  null
+what dimension is this  ->  null
+what dimension is this for me  ->  null
+what is my current location  ->  null
+what is my x y z  ->  null
+what world am i in  ->  null
+where am i right now  ->  null
+where exactly am i  ->  null
+which biome is this  ->  null
+which way am i facing  ->  null
+wisp buddy what are my xyz my dude  ->  null
+wisp buddy what world am i in for me  ->  null
+wisp buddy where exactly am i pls  ->  null
+wisp can you give me my coordinates if you can  ->  null
+wisp can you tell me my coords wisp  ->  null
+wisp can you what biome am i standing in if you can  ->  null
+wisp can you where am i right now thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp could you which biome is this please  ->  null
+wisp tell me where i am thanks  ->  Affect[kind=THANKS, strength=0.7]
+wisp what is my x y z ok  ->  null
+are you a robot  ->  null
+are you real  ->  null
+could you who built you  ->  null
+give me your name  ->  null
+hey wisp can you what is your name again please  ->  null
+hey wisp give me your name for me  ->  null
+hey wisp who are you exactly for me  ->  null
+oh wisp what do i call you buddy  ->  null
+ok wisp what even are you please  ->  null
+ok wisp what kind of creature are you wisp  ->  null
+pls are you a robot pls  ->  null
+tell me who you are  ->  null
+what are you called  ->  null
+what are you called buddy  ->  null
+what are you supposed to be  ->  null
+what are you supposed to be wisp  ->  null
+what do i call you  ->  null
+what even are you  ->  null
+what is your name again  ->  null
+what kind of creature are you  ->  null
+who am i talking to  ->  null
+who are you exactly  ->  null
+who built you  ->  null
+wisp are you real please  ->  null
+wisp buddy are you real ok  ->  null
+wisp buddy who built you pls  ->  null
+wisp can you give me your name if you can  ->  null
+wisp can you what are you supposed to be for me  ->  null
+wisp could you are you a robot if you can  ->  null
+wisp could you what even are you if you can  ->  null
+wisp my friend what do i call you buddy  ->  null
+wisp my friend who are you exactly for me  ->  null
+wisp please what kind of creature are you buddy  ->  null
+yo wisp what is your name again  ->  null
+wisp where is the nearest miniboss near me  ->  null
+where is the closest miniboss  ->  null
+find the nearest miniboss  ->  null
+scan for minibosses  ->  null
+nearest miniboss  ->  null
+any minibosses nearby  ->  null
+where is the nearest boss near me  ->  null
+where are the minibosses  ->  null
+where are the nearest minibosses  ->  null
+where are the bosses  ->  null
+how many minibosses are near me  ->  null
+what modded minibosses are near  ->  null
+any elites around  ->  null
+nearest elites  ->  null
+any modded bosses nearby  ->  null
+which minibosses are left  ->  null
+what minibosses have i killed  ->  null
+how many minibosses have i killed  ->  null
+which minibosses have i beaten  ->  null
+how many minibosses are left  ->  null
+list the minibosses i killed  ->  null
+how many minibosses have we beaten  ->  null
+how many minibosses have we killed  ->  null
+which minibosses have we killed  ->  null
+what minibosses have we beaten  ->  null
+how many mini bosses have we beaten  ->  null
+how many bosses have we beaten  ->  null
+which bosses have we killed  ->  null
+how many minibosses have i defeated  ->  null
+whayts up  ->  null
+whatys up  ->  null
+i lik eyou red  ->  null
+what bosses have we fought  ->  null
+which bosses have we slain  ->  null
+what minibosses have we fought  ->  null
+which minibosses have we killed  ->  null
+can you list them  ->  null
+list them all  ->  null
+list them all then  ->  null
+name them  ->  null
+which ones  ->  null
+which ones are left  ->  null
+the rest  ->  null
+the full list  ->  null
+what are they  ->  null
+wisp battel mode  ->  null
+wisp bottle mode  ->  null
+wisp battle moad off  ->  null
+wisp batlemode  ->  null
+wisp paddle mood  ->  null
+wisp bttle mode on  ->  null
+wisp gaurd mode  ->  null
+wisp escourt mode  ->  null
+wisp turn off battel mode  ->  null
+wisp ready for batle  ->  null
+wisp fight mode  ->  null
+wisp war mode  ->  null
+wisp are we in battle mode  ->  null
+wisp activate battle mode  ->  null
+battlemoad off  ->  null
+combat moed on  ->  null
+wisp battle mode of  ->  null
+wisp sort  ->  null
+sort  ->  null
+wisp sort please  ->  null
+wisp sorting  ->  null
+wisp sort up  ->  null
+wisp I like you purple  ->  Affect[kind=LOVE, strength=0.7]
+no wait I mean blue  ->  null
+turn red  ->  null
+actually green  ->  null
+hmm what about white  ->  null
+change back  ->  null
+turn red  ->  null
+not red, yellow  ->  null
+turn red  ->  null
+blue, not red  ->  null
+go orange  ->  null
+or pink?  ->  null
+bring me 5 iron ingots  ->  null
+make that 10  ->  null
+bring me iron  ->  null
+no, 3  ->  null
+get me a stack of torches  ->  null
+make it 32  ->  null
+where is the nearest village  ->  null
+how about a fortress  ->  null
+is there a village nearby  ->  null
+what about an ancient city  ->  null
+turn red  ->  null
+no wait come here  ->  null
+stay here  ->  null
+no wait, come here  ->  null
+turn black  ->  null
+no wait  ->  null
+what time is it  ->  null
+could you be blue  ->  null
+what time is it  ->  null
+actually blue  ->  null
+how would you look in white  ->  null
+turn red  ->  null
+thanks  ->  Affect[kind=THANKS, strength=0.7]
+actually green  ->  null
+turn red  ->  null
+whats the weather  ->  null
+and green  ->  null
+turn red  ->  null
+the blue team is winning the game right now  ->  null
+bring me 5 iron  ->  null
+where is my grave  ->  null
+turn red  ->  null
+what is actually around me  ->  null
+i actually like you green  ->  Affect[kind=LOVE, strength=0.6]
+where is my sword  ->  null
+and my pickaxe  ->  null
+where did i put my iron sword  ->  null
+and my gold sword  ->  null
+bring me 5 iron  ->  null
+and gold  ->  null
+get me 4 iron ingots  ->  null
+and gold ingots  ->  null
+bring me 5 iron  ->  null
+and my pickaxe  ->  null
+wisp give david a raw iron  ->  null
+wisp give david raw iron  ->  null
+wisp give carter reaw iron  ->  null
+wisp give nick 32 string  ->  null
+send 5 iron to steve  ->  null
+pass my iron ingots to steve  ->  null
+wisp take this to sam  ->  null
+wisp hand david my sword  ->  null
+give me 5 iron  ->  null
+give me the torches  ->  null
+hand me the sword  ->  null
+wisp bring me 2 apples  ->  null
+wisp tell carter I said hi  ->  null
+wisp tell carter hi  ->  null
+tell carter hi  ->  null
+wisp can you tell carter hi  ->  null
+wisp could you tell carter hi please  ->  null
+wisp go tell carter hi  ->  null
+wisp can you go tell carter I said hi  ->  null
+pls tell carter hi  ->  null
+wisp tell carter that hi  ->  null
+wisp tell carter hi for me  ->  null
+wisp tell carter to say hi  ->  null
+wisp say hi to carter  ->  null
+wisp say hi to carter for me  ->  null
+wisp can you say hi to carter  ->  null
+wisp go say hi to carter  ->  null
+wisp relay hi to carter  ->  null
+wisp relay to carter hi  ->  null
+wisp message carter hi  ->  null
+wisp message carter saying hi  ->  null
+wisp msg carter hi  ->  null
+wisp send carter a message saying hi  ->  null
+wisp send carter a message: hi  ->  null
+wisp send a message to carter saying hi  ->  null
+wisp send a message to carter: hi  ->  null
+wisp pass a message to carter hi  ->  null
+wisp give carter a message saying hi  ->  null
+wisp drop carter a note saying hi  ->  null
+wisp leave carter a note that says hi  ->  null
+wisp deliver a message to carter saying hi  ->  null
+wisp let carter know hi  ->  null
+wisp let carter know that hi  ->  null
+wisp can you let carter know hi  ->  null
+wisp please let nate know hi  ->  null
+wisp notify carter hi  ->  null
+wisp inform carter that hi  ->  null
+wisp ping carter hi  ->  null
+wisp dm carter hi  ->  null
+wisp text carter hi  ->  null
+wisp shout to carter hi  ->  null
+wisp yell at carter hi  ->  null
+hey wisp tell carter hi  ->  null
+wisp tell carter i said hi!  ->  null
+wisp tell carter dinner is ready  ->  null
+wisp tell carter that dinner is ready  ->  null
+wisp let carter know dinner is ready  ->  null
+wisp remind carter dinner is ready  ->  null
+wisp warn carter dinner is ready  ->  null
+wisp tell nate i said dinner is ready  ->  null
+wisp tell nate that i said dinner is ready  ->  null
+wisp tell nate dinner is ready please  ->  null
+wisp tell carter to come to base  ->  null
+wisp tell carter come to base  ->  null
+wisp tell carter i need you to come to base  ->  null
+wisp give carter my sword  ->  null
+give carter 5 iron  ->  null
+wisp tell me about carter  ->  null
+wisp where is carter  ->  null
+wisp what is carter doing  ->  null
+wisp sort my inventory  ->  null
+sort my inventory and then turn red  ->  null
+sort my inventory then turn red  ->  null
+sort my inventory, then turn red  ->  null
+sort my inventory and do a trick  ->  null
+where is my grave? what time is it  ->  null
+put my stuff away and then go away  ->  null
+bring me 5 iron, then sort my inventory  ->  null
+what does a blaze drop and what does mending do  ->  null
+sort my chest, then sort my inventory, then turn blue  ->  null
+bring me 5 iron and 3 gold  ->  null
+where is my sword and my pickaxe  ->  null
+thanks, sort my inventory  ->  Affect[kind=THANKS, strength=0.7]
+hey wisp, sort my inventory  ->  null
+turn red and blue  ->  null
+i love you and you mean a lot to me  ->  Affect[kind=LOVE, strength=1.0]
+i had a really bad day and my dog died  ->  Affect[kind=GRIEF, strength=1.0]
+stop picking up drops and stop healing me  ->  null
+what is 64 times 9  ->  null
+give nate my diamond sword  ->  null
+wisp  ->  null
+wisp grab that  ->  null
+wisp, grab that  ->  null
+hey wisp  ->  null
+yo wisp can you heal me  ->  null
+ok so wisp, what time is it  ->  null
+can you grab that wisp  ->  null
+grab that for me wisp pls  ->  null
+thanks wisp  ->  Affect[kind=THANKS, strength=0.7]
+thanks wisp lol  ->  Affect[kind=THANKS, strength=0.7]
+good wisp  ->  Affect[kind=PRAISE, strength=0.7]
+bruh wisp where am i  ->  null
+hey bro wisp come back  ->  null
+Wisp: stop  ->  null
+WISP!!!  ->  null
+ayo wisp  ->  null
+sorry wisp my bad  ->  null
+wisp is there a creeper near me  ->  null
+wisp is that a zombie  ->  null
+my wisp is so cute  ->  Affect[kind=PRAISE, strength=0.8799999999999999]
+the wisp is following me again  ->  null
+did you see the wisp  ->  null
+why does wisp keep following me  ->  null
+wisp keeps talking lol  ->  null
+wisp is annoying af  ->  null
+that wisp is useful tho  ->  null
+i love this wisp thing  ->  null
+have you seen his wisp  ->  null
+i named my wisp steve  ->  Affect[kind=LOVE, strength=0.6]
+where is the wisp  ->  null
+bro how did you get that  ->  null
+nice one steve  ->  Affect[kind=PRAISE, strength=0.7]
+can you grab that for me  ->  null
+who has the diamonds  ->  null
+what time is it  ->  null
+lol that creeper almost got me  ->  null
+go get the sword  ->  null
+bro stop  ->  null
+wisps are cool  ->  null
+look at the wisp go  ->  null
+its wisp's turn  ->  null
+the wisp thing is op  ->  null
+show my junk list  ->  null
+show me my junk list  ->  null
+show junk  ->  null
+display my junk list  ->  null
+view my junk list  ->  null
+see my junk list  ->  null
+can i see my junk list  ->  null
+check my junk list  ->  null
+open my junk list  ->  null
+pull up my junk list  ->  null
+list my junk  ->  null
+list junk  ->  null
+list all my junk  ->  null
+what is on my junk list  ->  null
+whats on my junk list  ->  null
+what junk do i have  ->  null
+which junk do i have  ->  null
+what items are junk  ->  null
+what items are on my junk list  ->  null
+which items are on the junk list  ->  null
+what things are on my junk list  ->  null
+what are you keeping away from me  ->  null
+what are you stopping me from picking up  ->  null
+what do you stop me from collecting  ->  null
+how many junk items do i have  ->  null
+junk list please  ->  null
+my junk list  ->  null
+the junk list  ->  null
+whats my junk  ->  null
+what is my junk  ->  null
+whats in my trash  ->  null
+show my trash list  ->  null
+list my trash  ->  null
+do i have any junk  ->  null
+what is junk  ->  null
+clear my junk list  ->  null
+reset my junk list  ->  null
+wipe my junk list  ->  null
+empty my junk list  ->  null
+purge my junk list  ->  null
+remove everything from my junk list  ->  null
+take it all off my junk list  ->  null
+nothing is junk anymore  ->  null
+junk menu  ->  null
+open the junk menu  ->  null
+manage my junk  ->  null
+let me pick what is junk  ->  null
+i want to declare junk  ->  null
+how do i declare junk  ->  null
+what items can i mark as junk  ->  null
+edit my junk list  ->  null
+junk gui  ->  null
+can i see a junk menu  ->  null
+show me the junk menu  ->  null
+mark items as junk  ->  null
+junk  ->  null
+wisp junk  ->  null
+trash  ->  null
+wisp trash  ->  null
+my junk  ->  null
+the junk  ->  null
+clear my junk  ->  null
+wisp clear my junk  ->  null
+dump my junk  ->  null
+get rid of my junk  ->  null
+empty my trash  ->  null
+throw out the junk  ->  null
+clean out my junk from my inventory  ->  null

@@ -1,4 +1,4 @@
-# Is the message spoken TO the Wisp? YES<tab>message, or NO<tab>message. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --address tools/wisp_addressing_cases.txt
+# Is the message spoken TO the Wisp? YES<tab>message, or NO<tab>message. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispTalk --address tools/wisp_addressing_cases.txt
 YES	wisp
 YES	wisp grab that
 YES	wisp, grab that

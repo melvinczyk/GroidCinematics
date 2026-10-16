@@ -590,7 +590,7 @@ BARKS = {
         'c_rise3': ('You carry my pages. Let them be read to you.', 'menace'),
         # the Fetching (a night of soul hounds): said once as the dark falls
         'c_fetch1': ('Fetch me their souls.', 'menace'),
-        # the Eye (lore.helvar.eye.Eye): said once to a player it finds, never twice in a minute and a half. Cold, quiet, certain; the last word must not be cut.
+        # the Eye (helvar.eye.Eye): said once to a player it finds, never twice in a minute and a half. Cold, quiet, certain; the last word must not be cut.
         'c_eye1': ('I see you.', 'grave'),
     },
     'scylla': {

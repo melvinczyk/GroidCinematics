@@ -1,9 +1,9 @@
 package com.groid.cinematics.lore;
 
-import com.groid.cinematics.lore.helvar.Bearers;
-import com.groid.cinematics.lore.helvar.HelvarVoice;
-import com.groid.cinematics.lore.helvar.RogueSummon;
-import com.groid.cinematics.net.CineNetwork;
+import com.groid.cinematics.helvar.Bearers;
+import com.groid.cinematics.helvar.HelvarVoice;
+import com.groid.cinematics.helvar.RogueSummon;
+import com.groid.cinematics.core.net.CineNetwork;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,19 +33,19 @@ public final class LoreCommand {
                 HelvarVoice.speak(p.serverLevel(), p.blockPosition(), p, k);
                 return 1;
             })));
-        var wisp = Commands.literal("wisp").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.call(c.getSource().getPlayerOrException()) ? 1 : 0);
-        for (var k : com.groid.cinematics.lore.helvar.wisp.Wisps.Kind.values())       // test: the wisp comes with this warning (cooldowns apply: wait 45 s to repeat one)
+        var wisp = Commands.literal("wisp").executes(c -> com.groid.cinematics.wisp.Wisps.call(c.getSource().getPlayerOrException()) ? 1 : 0);
+        for (var k : com.groid.cinematics.wisp.Wisps.Kind.values())       // test: the wisp comes with this warning (cooldowns apply: wait 45 s to repeat one)
             wisp.then(Commands.literal(k.name().toLowerCase()).executes(c -> {
-                com.groid.cinematics.lore.helvar.wisp.Wisps.warn(c.getSource().getPlayerOrException(), k, "north-east");
+                com.groid.cinematics.wisp.Wisps.warn(c.getSource().getPlayerOrException(), k, "north-east");
                 return 1;
             }));
         root.then(wisp);
-        root.then(Commands.literal("wispbanter").executes(c -> com.groid.cinematics.lore.helvar.wisp.WispBanter.test(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("wispbanter").executes(c -> com.groid.cinematics.wisp.WispBanter.test(c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("wispown").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
             var p = c.getSource().getPlayerOrException();
-            return com.groid.cinematics.lore.helvar.wisp.Wisps.testOwn(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0;
+            return com.groid.cinematics.wisp.Wisps.testOwn(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0;
         })));
-        root.then(Commands.literal("wispgivetest").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.testGive(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("wispgivetest").executes(c -> com.groid.cinematics.wisp.Wisps.testGive(c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("wispreset").executes(c -> {                    // a fresh start with the Wisp: its feelings, memories and moods about this player forgotten (tests)
             var d = c.getSource().getPlayerOrException().getPersistentData();
             for (String k : new java.util.ArrayList<>(d.getAllKeys())) if (k.startsWith("GroidWisp") && !k.equals("GroidWispColor") && !k.equals("GroidWispSpots")) d.remove(k);
@@ -54,14 +54,14 @@ public final class LoreCommand {
         root.then(Commands.literal("wispregard").then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-100, 100)).executes(c -> {     // set how the Wisp feels about you (tests)
             var p = c.getSource().getPlayerOrException();
             long now = p.level().getGameTime();
-            com.groid.cinematics.lore.helvar.wisp.WispFeelings.add(p, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value") - com.groid.cinematics.lore.helvar.wisp.WispFeelings.regard(p, now), now);
+            com.groid.cinematics.wisp.WispFeelings.add(p, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value") - com.groid.cinematics.wisp.WispFeelings.regard(p, now), now);
             return 1;
         })));
         var feel = Commands.literal("wispfeel");                                   // set a player's Wisp emotion (its regard tier) by hand
-        for (var t : com.groid.cinematics.lore.helvar.wisp.WispFeelings.Tier.values())
+        for (var t : com.groid.cinematics.wisp.WispFeelings.Tier.values())
             feel.then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).then(Commands.literal(t.name().toLowerCase()).executes(c -> {
                 var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
-                com.groid.cinematics.lore.helvar.wisp.WispFeelings.setTier(p, t, p.level().getGameTime());
+                com.groid.cinematics.wisp.WispFeelings.setTier(p, t, p.level().getGameTime());
                 c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(p.getName().getString() + "'s Wisp now feels: " + t.name().toLowerCase()), true);
                 return 1;
             })));
@@ -69,17 +69,17 @@ public final class LoreCommand {
         root.then(Commands.literal("wispname").then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {     // the real name the Wisp knows a player by
             var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
             String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
-            com.groid.cinematics.lore.helvar.wisp.WispRecall.setName(p, n);
+            com.groid.cinematics.wisp.WispRecall.setName(p, n);
             c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("The Wisp knows " + p.getName().getString() + " as " + n), true);
             return 1;
         }))));
         root.then(Commands.literal("wispgrave").executes(c -> {
-            com.groid.cinematics.lore.helvar.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
+            com.groid.cinematics.wisp.Wisps.testGrave(c.getSource().getPlayerOrException());
             return 1;
         }));
-        root.then(Commands.literal("wispread").executes(c -> com.groid.cinematics.lore.helvar.wisp.Wisps.readout(c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("wispread").executes(c -> com.groid.cinematics.wisp.Wisps.readout(c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("heat").then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 400)).executes(c -> {
-            c.getSource().getPlayerOrException().getPersistentData().putInt(com.groid.cinematics.lore.helvar.army.SoulRiders.HEAT, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount"));
+            c.getSource().getPlayerOrException().getPersistentData().putInt(com.groid.cinematics.helvar.army.SoulRiders.HEAT, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount"));
             return 1;
         })));
         root.then(Commands.literal("ledger").executes(c -> {
@@ -100,51 +100,51 @@ public final class LoreCommand {
         root.then(Commands.literal("brand").executes(c -> {       // test: the last envoy keeps four pieces of your soul (see Brand)
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (RogueSummon.last == null || !RogueSummon.last.isAlive()) return 0;
-            for (int i = 0; i < 4; i++) com.groid.cinematics.lore.helvar.Brand.strike(p, RogueSummon.last);
+            for (int i = 0; i < 4; i++) com.groid.cinematics.helvar.Brand.strike(p, RogueSummon.last);
             return 1;
         }));
         root.then(Commands.literal("hound").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            return com.groid.cinematics.lore.helvar.army.Hounds.spawn(p.serverLevel(), p, 7, 10, 20L * 90, false, true) != null ? 1 : 0;
+            return com.groid.cinematics.helvar.army.Hounds.spawn(p.serverLevel(), p, 7, 10, 20L * 90, false, true) != null ? 1 : 0;
         }));
         var fetching = Commands.literal("fetching");
-        fetching.then(Commands.literal("start").executes(c -> com.groid.cinematics.lore.helvar.army.Fetching.start(c.getSource().getServer()) ? 1 : 0));
+        fetching.then(Commands.literal("start").executes(c -> com.groid.cinematics.helvar.army.Fetching.start(c.getSource().getServer()) ? 1 : 0));
         fetching.then(Commands.literal("end").executes(c -> {
-            com.groid.cinematics.lore.helvar.army.Fetching.end(c.getSource().getServer(), false);
+            com.groid.cinematics.helvar.army.Fetching.end(c.getSource().getServer(), false);
             return 1;
         }));
         fetching.then(Commands.literal("status").executes(c -> {
-            var d = com.groid.cinematics.lore.helvar.army.Fetching.data(c.getSource().getServer());
+            var d = com.groid.cinematics.helvar.army.Fetching.data(c.getSource().getServer());
             c.getSource().sendSuccess(() -> Component.literal("Fetching " + (d.active ? "ACTIVE" : "quiet") + ", " + d.kills + " hounds slain, began at tick " + d.startedAt), false);
             return 1;
         }));
         root.then(fetching);
-        root.then(Commands.literal("soulriderfar").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntFar(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
-        root.then(Commands.literal("soulriderclose").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("soulriderfar").executes(c -> com.groid.cinematics.helvar.army.SoulRiders.huntFar(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("soulriderclose").executes(c -> com.groid.cinematics.helvar.army.SoulRiders.huntNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("soulrider").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.hunt(p.serverLevel(), p)) {
+            if (!com.groid.cinematics.helvar.army.SoulRiders.hunt(p.serverLevel(), p)) {
                 c.getSource().sendFailure(Component.literal("No ground for a rider (or GeckoLib is missing)."));
                 return 0;
             }
             return 1;
         }));
-        root.then(Commands.literal("paleriderclose").executes(c -> com.groid.cinematics.lore.helvar.army.SoulRiders.huntPaleNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
+        root.then(Commands.literal("paleriderclose").executes(c -> com.groid.cinematics.helvar.army.SoulRiders.huntPaleNear(c.getSource().getPlayerOrException().serverLevel(), c.getSource().getPlayerOrException()) ? 1 : 0));
         root.then(Commands.literal("palerider").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.huntPale(p.serverLevel(), p)) {
+            if (!com.groid.cinematics.helvar.army.SoulRiders.huntPale(p.serverLevel(), p)) {
                 c.getSource().sendFailure(Component.literal("No ground for a rider (or GeckoLib is missing)."));
                 return 0;
             }
             return 1;
         }));
         root.then(Commands.literal("paleomen").executes(c -> {
-            com.groid.cinematics.net.CineNetwork.send(c.getSource().getPlayerOrException(), new com.groid.cinematics.net.CineNetwork.PaleOmen(1F));
+            com.groid.cinematics.core.net.CineNetwork.send(c.getSource().getPlayerOrException(), new com.groid.cinematics.core.net.CineNetwork.PaleOmen(1F));
             return 1;
         }));
         root.then(Commands.literal("soulknight").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            if (!com.groid.cinematics.lore.helvar.army.SoulRiders.spawnKnight(p.serverLevel(), p)) {
+            if (!com.groid.cinematics.helvar.army.SoulRiders.spawnKnight(p.serverLevel(), p)) {
                 c.getSource().sendFailure(Component.literal("No ground for a knight (or GeckoLib is missing)."));
                 return 0;
             }
@@ -183,7 +183,7 @@ public final class LoreCommand {
                 if (step.equals("done")) st = set(st, "completed", true);
                 if (step.equals("lost")) st = set(set(st, "lit", false), "completed", false);
                 level.setBlock(pos, st, 3);
-                com.groid.cinematics.lore.helvar.SanctumWatcher.track(level, pos, p);
+                com.groid.cinematics.helvar.SanctumWatcher.track(level, pos, p);
                 return 1;
             })));
         }
@@ -191,17 +191,17 @@ public final class LoreCommand {
         var host = Commands.literal("host");
         host.then(Commands.literal("spawn").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
+            com.groid.cinematics.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90);
             return 1;
         }).then(Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 4)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            com.groid.cinematics.lore.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90,
+            com.groid.cinematics.helvar.army.HostDirector.spawnNow(p.serverLevel(), p, 62, p.getYRot() + 90,
                     com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "tier"));
             return 1;
         })));
         host.then(Commands.literal("warn").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            com.groid.cinematics.lore.helvar.army.HostDirector.muster(p.serverLevel(), p, null);
+            com.groid.cinematics.helvar.army.HostDirector.muster(p.serverLevel(), p, null);
             return 1;
         }));
         var unit = Commands.literal("unit");
@@ -213,7 +213,7 @@ public final class LoreCommand {
                 var look = p.getLookAngle();
                 var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         net.minecraft.core.BlockPos.containing(p.getX() + look.x * 9, 0, p.getZ() + look.z * 9));
-                var m = com.groid.cinematics.lore.helvar.army.Units.unit(level, kind, at, java.util.UUID.randomUUID());
+                var m = com.groid.cinematics.helvar.army.Units.unit(level, kind, at, java.util.UUID.randomUUID());
                 if (m == null) {
                     c.getSource().sendFailure(Component.literal("No body for '" + kind + "' (its mod is missing)."));
                     return 0;
@@ -230,11 +230,11 @@ public final class LoreCommand {
             var look = p.getLookAngle();
             var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     net.minecraft.core.BlockPos.containing(p.getX() + look.x * 14, 0, p.getZ() + look.z * 14));
-            var m = com.groid.cinematics.lore.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
+            var m = com.groid.cinematics.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
             if (m == null) return 0;
             m.getPersistentData().putString("GroidCamp", m.getUUID().toString());          // a camp's, before it joins (Abilities#joined)
             level.addFreshEntity(m);
-            com.groid.cinematics.lore.helvar.army.Camps.plantNow(level, m);
+            com.groid.cinematics.helvar.army.Camps.plantNow(level, m);
             return 1;
         }));
         root.then(host);
@@ -242,12 +242,12 @@ public final class LoreCommand {
         var clone = Commands.literal("clone");
         clone.then(Commands.literal("enter").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            com.groid.cinematics.lore.helvar.clone.Ledger.enter(p);
+            com.groid.cinematics.helvar.clone.Ledger.enter(p);
             return 1;
         }));
         clone.then(Commands.literal("hunt").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            if (!com.groid.cinematics.lore.helvar.clone.Ledger.huntNow(p)) c.getSource().sendFailure(Component.literal("Not entered (use 'enter'), or no wild ground near."));
+            if (!com.groid.cinematics.helvar.clone.Ledger.huntNow(p)) c.getSource().sendFailure(Component.literal("Not entered (use 'enter'), or no wild ground near."));
             return 1;
         }));
         clone.then(Commands.literal("call").executes(c -> {
@@ -256,8 +256,8 @@ public final class LoreCommand {
             var look = p.getLookAngle();
             var at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     net.minecraft.core.BlockPos.containing(p.getX() + look.x * 10, 0, p.getZ() + look.z * 10));
-            var std = com.groid.cinematics.lore.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
-            if (std == null || !com.groid.cinematics.lore.helvar.clone.Ledger.call(level, std, p, true)) {
+            var std = com.groid.cinematics.helvar.army.Units.unit(level, "standard", at, java.util.UUID.randomUUID());
+            if (std == null || !com.groid.cinematics.helvar.clone.Ledger.call(level, std, p, true)) {
                 c.getSource().sendFailure(Component.literal("Nothing to read: no name in the ledger (use 'enter')."));
                 return 0;
             }
@@ -265,39 +265,39 @@ public final class LoreCommand {
         }));
         clone.then(Commands.literal("free").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            return com.groid.cinematics.lore.helvar.clone.Ledger.free(p.getServer(), p.getUUID()) ? 1 : 0;
+            return com.groid.cinematics.helvar.clone.Ledger.free(p.getServer(), p.getUUID()) ? 1 : 0;
         }));
         root.then(clone);
         // After the Enforcer (docs/post_enforcer.md): Regard, the Eye (with its settings, live), the dawn ledger, a dream, a Herald, the King
         var regard = Commands.literal("regard");
         regard.then(Commands.literal("on").executes(c -> {
-            com.groid.cinematics.lore.helvar.eye.Regard.set(c.getSource().getServer(), true);
+            com.groid.cinematics.helvar.eye.Regard.set(c.getSource().getServer(), true);
             c.getSource().sendSuccess(() -> Component.literal("Helvar's Regard is ON."), true);
             return 1;
         }));
         regard.then(Commands.literal("off").executes(c -> {
-            com.groid.cinematics.lore.helvar.eye.Regard.set(c.getSource().getServer(), false);
+            com.groid.cinematics.helvar.eye.Regard.set(c.getSource().getServer(), false);
             c.getSource().sendSuccess(() -> Component.literal("Helvar's Regard is OFF."), true);
             return 1;
         }));
         regard.then(Commands.literal("status").executes(c -> {
-            boolean on = com.groid.cinematics.lore.helvar.eye.Regard.on(c.getSource().getServer());
+            boolean on = com.groid.cinematics.helvar.eye.Regard.on(c.getSource().getServer());
             c.getSource().sendSuccess(() -> Component.literal("Regard " + (on ? "ON" : "off") + (com.groid.cinematics.CineConfig.REGARD_REQUIRED.get() ? "" : " (not required: the post-Enforcer mechanics run anyway)") + "."), false);
             return 1;
         }));
         root.then(regard);
         var eye = Commands.literal("eye");
         eye.then(Commands.literal("start").executes(c -> {
-            boolean ok = com.groid.cinematics.lore.helvar.eye.Eye.start(c.getSource().getServer());
+            boolean ok = com.groid.cinematics.helvar.eye.Eye.start(c.getSource().getServer());
             if (!ok) c.getSource().sendFailure(Component.literal("The Eye is already open."));
             return ok ? 1 : 0;
         }));
         eye.then(Commands.literal("end").executes(c -> {
-            com.groid.cinematics.lore.helvar.eye.Eye.end(c.getSource().getServer());
+            com.groid.cinematics.helvar.eye.Eye.end(c.getSource().getServer());
             return 1;
         }));
         eye.then(Commands.literal("status").executes(c -> {
-            String msg = com.groid.cinematics.lore.helvar.eye.Eye.status(c.getSource().getServer());
+            String msg = com.groid.cinematics.helvar.eye.Eye.status(c.getSource().getServer());
             c.getSource().sendSuccess(() -> Component.literal(msg), false);
             return 1;
         }));
@@ -336,8 +336,8 @@ public final class LoreCommand {
         eye.then(eyeInt("hounds", 0, 3600, com.groid.cinematics.CineConfig.EYE_HOUND_SECONDS, "Seconds between scent-hounds (0 off)"));
         root.then(eye);
         root.then(Commands.literal("dawn").executes(c -> {
-            var d = com.groid.cinematics.lore.helvar.eye.Dawn.data(c.getSource().getServer());
-            com.groid.cinematics.lore.helvar.eye.Dawn.show(c.getSource().getServer(), Math.max(d.kept, 13));
+            var d = com.groid.cinematics.helvar.eye.Dawn.data(c.getSource().getServer());
+            com.groid.cinematics.helvar.eye.Dawn.show(c.getSource().getServer(), Math.max(d.kept, 13));
             return 1;
         }));
         root.then(Commands.literal("dream").executes(c -> {
@@ -346,22 +346,22 @@ public final class LoreCommand {
             return 1;
         }));
         root.then(Commands.literal("king").executes(c -> {
-            if (!com.groid.cinematics.lore.helvar.eye.KingStirs.stir(c.getSource().getServer())) {
+            if (!com.groid.cinematics.helvar.eye.KingStirs.stir(c.getSource().getServer())) {
                 c.getSource().sendFailure(Component.literal("No one is in the Nether to feel it (go there, or use /groidlore kingtest)."));
                 return 0;
             }
             return 1;
         }));
         root.then(Commands.literal("kingtest").executes(c -> {
-            CineNetwork.send(c.getSource().getPlayerOrException(), new CineNetwork.KingStir(com.groid.cinematics.lore.helvar.eye.KingStirs.DURATION));
+            CineNetwork.send(c.getSource().getPlayerOrException(), new CineNetwork.KingStir(com.groid.cinematics.helvar.eye.KingStirs.DURATION));
             return 1;
         }));
         root.then(Commands.literal("herald").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             var level = p.serverLevel();
-            var bell = com.groid.cinematics.lore.helvar.army.HostDirector.village(level, p.blockPosition(), 200);
+            var bell = com.groid.cinematics.helvar.army.HostDirector.village(level, p.blockPosition(), 200);
             if (bell == null) bell = p.blockPosition();                      // no village near: it reads at your feet
-            if (com.groid.cinematics.lore.helvar.eye.Herald.send(level, bell, p) == null) {
+            if (com.groid.cinematics.helvar.eye.Herald.send(level, bell, p) == null) {
                 c.getSource().sendFailure(Component.literal("No ground for a Herald, one is already on its way there, or GeckoLib is missing."));
                 return 0;
             }
@@ -369,7 +369,7 @@ public final class LoreCommand {
         }));
         root.then(Commands.literal("edict").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
-            p.getInventory().add(com.groid.cinematics.lore.helvar.eye.Herald.edict());
+            p.getInventory().add(com.groid.cinematics.helvar.eye.Herald.edict());
             return 1;
         }));
         e.getDispatcher().register(root);

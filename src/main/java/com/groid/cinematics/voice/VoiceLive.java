@@ -1,7 +1,7 @@
 package com.groid.cinematics.voice;
 
-import com.groid.cinematics.lore.helvar.wisp.WispHearing;
-import com.groid.cinematics.lore.helvar.wisp.WispTalk;
+import com.groid.cinematics.wisp.WispHearing;
+import com.groid.cinematics.wisp.WispTalk;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
