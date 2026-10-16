@@ -18,7 +18,16 @@ import net.minecraft.world.phys.Vec3;
  * scan (its rings spread and spin). It goes when its quarry is unmarked or far.
  */
 public class SeekerDrone extends HuntMob {
+    private static final int SCAN = 60;
+    /** The beam ends this far above its quarry's feet, where the rings are drawn. */
+    public static final double RING_DROP = 1.0;
     private int absent;
+    private int scan;
+
+    @Override
+    public boolean beamRings() {
+        return true;
+    }
 
     public SeekerDrone(EntityType<? extends Monster> type, Level level) {
         super(type, level, "seeker_drone");
@@ -67,11 +76,22 @@ public class SeekerDrone extends HuntMob {
                 Pursuers.hasten(p, 20);
                 if (tickCount % 280 == 100) {
                     act("scan");
+                    scan = SCAN;
                     sound(SoundEvents.NOTE_BLOCK_CHIME.get(), 0.5F, 0.6F);
                 }
             }
         }
-        if (p == null) return;
+        if (p == null) {
+            scan = 0;
+            beam(Vec3.ZERO, Vec3.ZERO, 0F);
+            return;
+        }
+        // the scan: the cutscene's beam, laid from its lantern on them for the length of the animation, rings spreading from their feet
+        if (scan > 0) {
+            scan--;
+            float k = Math.min(Math.min(SCAN - scan, scan) / 12F, 1F);
+            beam(position().add(0, 0.2, 0), p.position().add(0, RING_DROP, 0), k);
+        } else beam(Vec3.ZERO, Vec3.ZERO, 0F);
         double a = tickCount * 0.03 + (getId() % 7);
         double r = 9.5;
         Vec3 want = p.position().add(Math.cos(a) * r, 4.2 + Math.sin(tickCount * 0.05) * 0.6, Math.sin(a) * r);

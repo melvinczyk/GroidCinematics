@@ -1483,6 +1483,10 @@ final class LoreShots {
         }
         AutoShot.wait(60);
         shot("hunt_7_drone_live.png", "tp @s 0.5 -60 0.5 facing entity " + drone + " eyes", 0);
+        for (int i = 0; i < 14; i++) {                                  // its scan is 3 s every 14 s: catch it
+            AutoShot.wait(20);
+            shot("hunt_scan_" + i + ".png", "tp @s -5 -59 -5 facing entity " + drone + " eyes", 0);
+        }
         cmd("groid boss hunt mark 0", "kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]");
     }
 

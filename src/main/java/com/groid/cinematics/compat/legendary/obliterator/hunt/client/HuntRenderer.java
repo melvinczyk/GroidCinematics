@@ -3,6 +3,11 @@ package com.groid.cinematics.compat.legendary.obliterator.hunt.client;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.compat.legendary.obliterator.hunt.HuntEntities;
 import com.groid.cinematics.compat.legendary.obliterator.hunt.HuntMob;
+import com.groid.cinematics.compat.legendary.obliterator.hunt.SeekerDrone;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -18,6 +23,16 @@ public final class HuntRenderer extends GeoEntityRenderer<HuntMob> {
         addRenderLayer(new AutoGlowingGeoLayer<>(this));
         withScale(scale);
         shadowRadius = shadow;
+    }
+
+    @Override
+    public void render(HuntMob mob, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        super.render(mob, yaw, partial, pose, buffers, light);
+        float k = mob.beamStrength();
+        if (k <= 0.01F || mob.isDeadOrDying()) return;
+        // the pose sits on the mob: world points are drawn relative to where it stands
+        Vec3 at = new Vec3(Mth.lerp(partial, mob.xOld, mob.getX()), Mth.lerp(partial, mob.yOld, mob.getY()), Mth.lerp(partial, mob.zOld, mob.getZ()));
+        HuntBeam.draw(pose, buffers, at, mob.beamFrom(), mob.beamTo(), k, mob.beamRings(), SeekerDrone.RING_DROP, mob.tickCount + partial);
     }
 
     @Override

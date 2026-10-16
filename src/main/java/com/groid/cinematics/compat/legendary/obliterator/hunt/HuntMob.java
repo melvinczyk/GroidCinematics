@@ -1,6 +1,9 @@
 package com.groid.cinematics.compat.legendary.obliterator.hunt;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -14,6 +17,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -47,6 +52,45 @@ public abstract class HuntMob extends Monster implements GeoEntity {
 
     protected String moveName() {
         return "idle";
+    }
+
+    // ------------------------------------------------------------------ the beam it lays (drawn on the client, the cutscene's own scan beam)
+
+    private static final EntityDataAccessor<Float> BEAM = SynchedEntityData.defineId(HuntMob.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Vector3f> BEAM_FROM = SynchedEntityData.defineId(HuntMob.class, EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<Vector3f> BEAM_TO = SynchedEntityData.defineId(HuntMob.class, EntityDataSerializers.VECTOR3);
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(BEAM, 0F);
+        entityData.define(BEAM_FROM, new Vector3f());
+        entityData.define(BEAM_TO, new Vector3f());
+    }
+
+    /** Lays the beam from {@code from} to {@code to} at {@code strength} 0 to 1 (0 puts it out). */
+    protected void beam(Vec3 from, Vec3 to, float strength) {
+        entityData.set(BEAM, strength);
+        if (strength <= 0F) return;
+        entityData.set(BEAM_FROM, from.toVector3f());
+        entityData.set(BEAM_TO, to.toVector3f());
+    }
+
+    public float beamStrength() {
+        return entityData.get(BEAM);
+    }
+
+    public Vec3 beamFrom() {
+        return new Vec3(entityData.get(BEAM_FROM));
+    }
+
+    public Vec3 beamTo() {
+        return new Vec3(entityData.get(BEAM_TO));
+    }
+
+    /** True if the beam makes rings where it lands, as the cutscene's does on you. */
+    public boolean beamRings() {
+        return false;
     }
 
     protected static AttributeSupplier.Builder base(double hp, double speed) {

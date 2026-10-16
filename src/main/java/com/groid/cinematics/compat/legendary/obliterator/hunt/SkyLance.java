@@ -1,6 +1,5 @@
 package com.groid.cinematics.compat.legendary.obliterator.hunt;
 
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 /**
  * The <b>Sky Lance</b>: a pylon the Hunt raises 30 to 44 blocks from a player marked 3 or more. It never moves. Once its quarry is in sight within
@@ -26,8 +24,7 @@ import org.joml.Vector3f;
  */
 public class SkyLance extends HuntMob {
     public static final double RANGE = 46;
-    private static final int CHARGE = 36, LOCK = 24, COOL = 80;
-    private static final DustParticleOptions LINE = new DustParticleOptions(new Vector3f(0.71F, 0.89F, 0.35F), 1.0F);
+    private static final int CHARGE = 36, LOCK = 24, COOL = 80, FLASH = 10;
 
     private int phase;                       // 0 waiting, 1 charging, 2 cooling
     private int phaseTick;
@@ -74,13 +71,17 @@ public class SkyLance extends HuntMob {
                 }
             } else absent = 0;
         }
-        if (p == null) return;
+        if (p == null) {
+            beam(Vec3.ZERO, Vec3.ZERO, 0F);
+            return;
+        }
         Vec3 head = position().add(0, 3.0, 0);
         Vec3 eye = p.getEyePosition().subtract(0, 0.4, 0);
         face(p);
         phaseTick++;
         switch (phase) {
             case 0 -> {
+                lay(head, 0F);
                 if (phaseTick > 20 && distanceTo(p) <= RANGE && hasLineOfSight(p)) {
                     phase = 1;
                     phaseTick = 0;
@@ -91,8 +92,8 @@ public class SkyLance extends HuntMob {
             }
             case 1 -> {
                 if (phaseTick < LOCK) aim = eye;
-                if (phaseTick % 4 == 0) level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 3.2, getZ(), 2, 0.2, 0.2, 0.2, 0.02);
-                if (phaseTick >= LOCK && phaseTick % 2 == 0) line(level, head, aim, 0.8);
+                // the beam finds them, then holds still on the line it will fire along
+                lay(head, phaseTick < LOCK ? 0.2F + 0.35F * phaseTick / LOCK : 0.75F);
                 if (phaseTick >= CHARGE) {
                     fire(level, head);
                     phase = 2;
@@ -100,6 +101,7 @@ public class SkyLance extends HuntMob {
                 }
             }
             default -> {
+                lay(head, 1F - phaseTick / (float) FLASH);                      // the shot, going out
                 if (phaseTick >= COOL) {
                     phase = 0;
                     phaseTick = 0;
@@ -117,14 +119,14 @@ public class SkyLance extends HuntMob {
         setYHeadRot(yaw);
     }
 
-    private void line(ServerLevel level, Vec3 from, Vec3 to, double step) {
-        Vec3 dir = to.subtract(from);
-        double len = Math.min(dir.length(), RANGE + 10);
-        dir = dir.normalize();
-        for (double d = 2; d < len; d += step * 2) {
-            Vec3 at = from.add(dir.scale(d));
-            level.sendParticles(LINE, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+    /** The beam from the lance's head along the aim, as far as the shot reaches; at 0 or less it is out. */
+    private void lay(Vec3 head, float strength) {
+        Vec3 dir = aim.subtract(head);
+        if (strength <= 0F || dir.lengthSqr() < 1e-4) {
+            beam(head, head, 0F);
+            return;
         }
+        beam(head, head.add(dir.normalize().scale(RANGE + 10)), strength);
     }
 
     private void fire(ServerLevel level, Vec3 head) {
@@ -133,10 +135,6 @@ public class SkyLance extends HuntMob {
         sound(SoundEvents.BEACON_DEACTIVATE, 1.2F, 1.8F);
         Vec3 dir = aim.subtract(head).normalize();
         Vec3 end = head.add(dir.scale(RANGE + 10));
-        for (double d = 1; d < RANGE + 10; d += 0.7) {
-            Vec3 at = head.add(dir.scale(d));
-            level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0.03, 0.03, 0.03, 0.0);
-        }
         AABB box = new AABB(head, end).inflate(1.2);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, v -> v != this && !(v instanceof HuntMob) && v.isAlive())) {
             if (distToSegment(e.getBoundingBox().getCenter(), head, end) <= 0.9 + e.getBbWidth() * 0.5) {
