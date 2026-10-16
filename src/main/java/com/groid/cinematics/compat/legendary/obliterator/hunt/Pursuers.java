@@ -59,6 +59,11 @@ public final class Pursuers {
         NEXT.merge(p.getUUID(), first, Math::min);
     }
 
+    /** The player's next pursuer comes {@code ticks} sooner (a Seeker Drone is tagging them). */
+    public static void hasten(ServerPlayer p, long ticks) {
+        NEXT.computeIfPresent(p.getUUID(), (k, v) -> v - ticks);
+    }
+
     private static int wanted(int mark) {
         return mark <= 0 ? 0 : mark <= 2 ? 1 : 2;
     }
@@ -165,7 +170,7 @@ public final class Pursuers {
     }
 
     /** Open floor at (x, z): the surface in the Overworld, any floor within reach of the player elsewhere (the End's islands included). */
-    private static BlockPos floor(ServerLevel level, ServerPlayer p, int x, int z) {
+    static BlockPos floor(ServerLevel level, ServerPlayer p, int x, int z) {
         if (!level.hasChunk(x >> 4, z >> 4)) return null;
         for (int y = p.getBlockY() + 10; y > p.getBlockY() - 14; y--) {
             BlockPos b = new BlockPos(x, y, z);

@@ -87,7 +87,7 @@ public final class Wisps {
         GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true),
         PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false),
         EYE(true, true, 150, true), EYESEEN(true, true, 60, true), KING(true, true, 300, false), HERALD(true, true, 60, false), HERALDREAD(true, true, 30, false), HERALDBROKE(true, true, 30, false), HERALDDONE(true, true, 60, false),
-        HUNT_WATCHER(true, true, 90, true), HUNT_SCANNED(true, true, 30, true), HUNT_PURSUER(true, true, 60, true), HUNT_CROSSING(true, true, 60, true);
+        HUNT_WATCHER(true, true, 90, true), HUNT_SCANNED(true, true, 30, true), HUNT_PURSUER(true, true, 60, true), HUNT_CROSSING(true, true, 60, true), HUNT_LANCE(true, true, 90, true), HUNT_DRONE(true, true, 90, true);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -203,6 +203,14 @@ public final class Wisps {
                     "It knows where you went. Another is coming through.",
                     "Crossing worlds won't lose it. It's following.",
                     "A rift is opening here. It followed you through."};
+            case HUNT_LANCE -> new String[]{
+                    "A Sky Lance! Keep out of its line when it charges.",
+                    "That pylon is aiming at you. Watch the green line, then move.",
+                    "Lance %s... it fires after the line shows. Sidestep!"};
+            case HUNT_DRONE -> new String[]{
+                    "A Seeker is tagging you. Smash it or they find you faster.",
+                    "Little Eye circling you! Kill it, it calls the Pursuers.",
+                    "A Seeker drone. Take it down."};
             case HOUNDS -> new String[]{
                     "Hounds! They have your scent. Put your back to a wall.",
                     "Something's running. Lots of feet. Find a wall."};

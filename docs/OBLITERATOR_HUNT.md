@@ -76,3 +76,12 @@ source cube (`paint_hunt.py`: Drifter head, cannon, muzzle and ring; the Eye's f
 - **Seeker Drone**: the Wandering Eye exactly as the mod draws it (eye cube, shell, wire ring), made a Seeker by a cream brow plate over the lid (it lifts when scanning), a chin plate and a lantern on a short antenna. Idle, move, scan, death.
 Every cream texel is eased 22% toward the mod's teal so nothing washes out.
 Preview: `MOB=sky_lance|seeker_drone|rift_lurker python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`. **Models only: no entity classes, renderers or behaviour yet.**
+
+## Entities (built, tested in `-Pautoshot=hunt`)
+
+`HuntMob` (base: GeckoLib body from `entity/hunt/<name>`, idle/move loops, named "act" moves, owner = the marked player), `SkyLance` (never moves; sees its quarry within 46 blocks, charges 1.8 s, aim
+follows 1.2 s, then freezes and shows a green line for 0.6 s, fires: 7 magic damage along it plus Slowness II, 80 tick cool-down; sinks away when its owner is below Mark 3 or gone 15 s; 20% Null Eye),
+`SeekerDrone` (flies, circles its owner 9.5 blocks off and 4 above, never attacks, runs a visible scan every 14 s; while alive `Pursuers.hasten` doubles the Pursuer clock; 30% Null Eye),
+`HuntEntities` (registry, attributes, spawning: a Lance for Mark 3+ every 70 s if none, a Drone for Mark 2+ every 90 s if none), `client/HuntRenderer`. Only when GeckoLib is installed.
+Wisp kinds `HUNT_LANCE`, `HUNT_DRONE`. Dev: `/groid boss hunt lance | drone`; `./gradlew runClient -Pautoshot=hunt` (stills of both, then the Hunt live at Mark 3).
+Not yet verified in game: the Lance's hit (beam damage), the scan/charge animations in motion, Pursuer crossing a real portal, Watcher scans.

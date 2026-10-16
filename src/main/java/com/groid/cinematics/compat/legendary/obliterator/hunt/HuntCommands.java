@@ -7,7 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** {@code /groid boss hunt mark <n> | watcher | pursuer | alpha | veil | status}: dev and testing. */
+/** {@code /groid boss hunt mark <n> | watcher | pursuer | alpha | lance | drone | veil | status}: dev and testing. */
 public final class HuntCommands {
     private HuntCommands() {}
 
@@ -30,6 +30,14 @@ public final class HuntCommands {
                 .then(Commands.literal("alpha").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     return say(ctx.getSource(), Pursuers.spawn(p.serverLevel(), p, true) != null ? "The Alpha comes." : "No floor for the Alpha.");
+                }))
+                .then(Commands.literal("lance").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    return say(ctx.getSource(), HuntEntities.spawn(p.serverLevel(), p, HuntEntities.LANCE, 18, 26, false) != null ? "A Sky Lance rises." : "No floor for a Sky Lance (or GeckoLib is missing).");
+                }))
+                .then(Commands.literal("drone").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    return say(ctx.getSource(), HuntEntities.spawn(p.serverLevel(), p, HuntEntities.DRONE, 8, 12, true) != null ? "A Seeker Drone arrives." : "No room for a Seeker Drone (or GeckoLib is missing).");
                 }))
                 .then(Commands.literal("veil").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

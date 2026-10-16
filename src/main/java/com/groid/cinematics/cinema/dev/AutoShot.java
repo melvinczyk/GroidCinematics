@@ -80,6 +80,10 @@ public final class AutoShot {
             world = "hound_test";
             flat = true;
         }
+        if (MODE.equals("hunt")) {
+            world = "hunt_test";
+            flat = true;
+        }
         if (MODE.equals("envoy")) {
             world = "envoy_test";
             flat = true;
@@ -308,6 +312,24 @@ public final class AutoShot {
         }
         if (MODE.equals("houndwalk")) {
             LoreShots.houndWalkPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("calling") || MODE.equals("callingmobs")) {
+            LoreShots.callingPlan(MODE.equals("callingmobs"));
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("hunt")) {
+            LoreShots.huntPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
