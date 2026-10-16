@@ -58,7 +58,7 @@ import java.util.WeakHashMap;
  * <li>No sleeping while it hunts you.</li>
  * </ul>
  * It goes, with its own teleport, when its quarry's Mark falls to 2 or less, or when it has killed them (which wipes the Mark to 0). Killed, it buys
- * a respite before the next is sent. All of it lasts until the Obliterator itself is dead ({@link HuntState}).
+ * the Hunt on its quarry: their Mark is wiped to 0. All of it lasts until the Obliterator itself is dead ({@link HuntState}).
  */
 public final class Pursuers {
     public static final String TAG = "GroidPursuer", OWNER = "GroidPursuerFor", ALPHA = "GroidAlpha", LEAVING = "GroidPursuerLeaving";
@@ -469,16 +469,16 @@ public final class Pursuers {
             }
             return;
         }
-        // the hound, killed: its bites are given back, and the next is a while coming
+        // the hound, killed: the Hunt on its quarry is over. The Mark is wiped and its bites are given back (the Watchers may mark them again)
         if (!(event.getEntity() instanceof Mob m) || !m.getPersistentData().getBoolean(TAG)) return;
         LIVE.remove(m);
         com.groid.cinematics.GroidCinematics.LOG.info("[hunt] hound killed at {} by {}", m.blockPosition(), event.getSource().getMsgId());
         ServerPlayer p = owner(server, m);
         if (p == null) return;
-        boolean alpha = m.getPersistentData().getBoolean(ALPHA);
+        Mark.set(p, 0);
         clearDebt(p);
         p.getPersistentData().remove(LAST_DIM);
-        setNext(p, now(p) + 20L * (alpha ? 360 : 180));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.0F, 0.7F);
         Wisps.warn(p, Wisps.Kind.HUNT_FELLED);
     }
 

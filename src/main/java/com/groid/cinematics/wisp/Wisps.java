@@ -216,8 +216,8 @@ public final class Wisps {
                     "It lost your scent. It's gone, for now.",
                     "The hound went back. Keep the Mark down."};
             case HUNT_FELLED -> new String[]{
-                    "You killed it! Another will come while you're marked. Get the Mark down.",
-                    "It's down. That buys you a little time."};
+                    "You killed it! The Hunt is off you. Your Mark is gone.",
+                    "It's down, and the Mark with it. Stay out of the Eyes' sight."};
             case HUNT_EASED -> new String[]{
                     "One less Eye on you.",
                     "That's the Mark down a little.",
