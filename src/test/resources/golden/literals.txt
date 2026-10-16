@@ -1,4 +1,4 @@
-435	
+437	
 507	 
 5	  
 1	    
@@ -25,6 +25,7 @@
 2	 '
 16	 (
 1	 ( $1 / 100 ) * 
+1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (?:(.+?) )?(?:is how many|in|into|to|as) stacks$
 1	 (?:(.+?) )?(?:is|are|makes|equals) how many stacks$
 1	 (?:(.+?) )?blocks?$
@@ -72,6 +73,7 @@
 1	 (or similar)
 1	 (ours)
 1	 (ready in 
+1	 (the Calling is not enabled: it will not call a Hierophant without Illage and Spillage).
 2	 * 
 1	 + 
 1	 - 
@@ -86,6 +88,7 @@
 4	 0 
 1	 0 10
 5	 0 90
+1	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	 10
 1	 110 
 1	 180 10
@@ -155,7 +158,7 @@
 1	 arent junk
 1	 armour
 2	 as 
-1	 at 
+2	 at 
 1	 at tick 
 1	 away.
 1	 back out of the chests.
@@ -168,6 +171,7 @@
 14	 blocks 
 1	 blocks away. 'Put my stuff away' and I'll carry it over.
 1	 blocks away: say 'put my stuff away' and I'll top them up.
+1	 blocks changed
 3	 blocks off.
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
@@ -269,6 +273,7 @@
 1	 is my 
 1	 is nearly broken. 
 1	 is nearly gone. Mend it, or say goodbye.
+1	 is not registered (GeckoLib is needed).
 1	 is on its last legs. It has legs?
 1	 is our 
 1	 is still out there.
@@ -396,6 +401,7 @@
 2	 removed=
 1	 rests 
 1	 right now, so that's without any item.
+1	 rises.
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
 1	 rungs of the lost ladder right (it never goes quiet; 
@@ -704,7 +710,7 @@
 7	+
 1	+-*/^
 7	,
-64	, 
+65	, 
 2	, about 
 1	, above you
 5	, and 
@@ -722,11 +728,14 @@
 1	, no apex kills; /gamemode creative to compare
 1	, one of 
 1	, or 
+1	, radius 
 1	, read while talking
 1	, read while they were still talking
 1	, real people.
 1	, right near you
 1	, right near you. Look about.
+1	, rite 
+1	, seals up 
 1	, state 
 1	, though.
 1	, though. I like shiny things, flowers and cookies.
@@ -735,6 +744,7 @@
 1	, with 
 1	, your 
 1	,:!;
+2	,limit=1] eyes
 1	,| and | or |&
 12	-
 1	- the closed eye
@@ -750,7 +760,7 @@
 1	--thanks
 1	--threads
 1	--why
-121	.
+127	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -838,6 +848,7 @@
 1	.form.
 1	.geo.json
 2	.groid_whisper
+1	.idle
 1	.ingredients
 2	.jar
 1	.json
@@ -849,9 +860,10 @@
 1	.sub
 1	.switch
 1	.txt
+1	.walk
 1	.wav
 1	.zip
-15	/
+16	/
 1	//
 2	/assets/
 3	/assets/groidcinematics/qa/
@@ -964,6 +976,7 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a110a
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a2201
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
+1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
 1	60
 1	67
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -1047,6 +1060,7 @@
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
 1	A ruined portal
+1	A seal is broken.
 1	A sealed singleton. Once gone, it stays gone.
 1	A sealed singleton. Once gone, it's gone.
 1	A secret? Alright: I'm afraid of the dark. Don't tell anyone. I AM the light. It's awkward.
@@ -1121,6 +1135,9 @@
 1	Alright. We're okay. For now.
 1	Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.
 1	Also: 
+1	Altars ended: 
+1	An altar is planted at 
+1	An altar is planted beside you. The Gathering begins
 1	An ancient city
 1	An apprentice is learning to raise the dead at an altar in the Nether.
 1	An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).
@@ -1565,6 +1582,8 @@
 1	GroidBarkLow
 3	GroidBrandHp
 1	GroidBrands
+1	GroidCallingBoss
+1	GroidCallingSite
 28	GroidCamp
 2	GroidCaptive
 1	GroidCineChoosing
@@ -1593,6 +1612,7 @@
 1	GroidEyeUntil
 1	GroidForm
 1	GroidGemKeeper
+1	GroidHand
 1	GroidHelvarEcho
 1	GroidHerald
 1	GroidHeraldAt
@@ -1899,6 +1919,8 @@
 1	Helvar couldn't break him, so he kept him: chained in blue fire under a Treacherous Candle, to guard a door no one would open.
 1	Helvar fight 
 1	Helvar has claimed ground out in the world: exploring far from spawn, you find his camps (a planted Standard, banners, a garrison) without a host having to plant them. Off: camps only come from hosts.
+1	Helvar is dead to the world (flag helvar_entered).
+1	Helvar reigns again (flag cleared).
 1	Helvar speaks when a Sanctum's Treacherous Candle is relit, held or lost, and now and then a rogue soul of his rises.
 1	Helvar was a Builder-era knight who wanted false life, and took it.
 1	Helvar wrote the kingdom's dead into his ledger, and wrote Orion's name beside them. He refused. That's the curse.
@@ -2460,10 +2482,12 @@
 1	More than I can name here.
 1	Morning! The night shift is clocking off.
 1	Morning. I kept watch. Well, I hovered.
+1	Most altars in the world at once.
 1	Most camps of Helvar's that can stand in a world at once (0: none).
 1	Most drinks of soul debt that can stack on one player.
 1	Most heavy units (Charred knights and revenants, mutants, Soul Knights, ossuaries, beasts) one camp keeps standing at once; no patrol or rally raises more.
 1	Most of a player's maximum health that all the soul-drinking blows of Helvar's host can take, together, in one second (armour does not turn a drink, so a crowd of drinkers would otherwise melt anyone). Past it, a blow lands as an ordinary, armoured one. 0.05 = 5%; 0 = no cap.
+1	Most of the cult's guards (Occultores, Seepings, Weavers) alive round one altar at once.
 1	Mostly I'm afraid of the quiet. Then the noise. It's a whole thing.
 1	Mostly fine. Mostly. There's a bruise, and it's still there.
 1	Mostly harmless: 
@@ -2526,6 +2550,7 @@
 1	No Hadean Enforcer within 64 blocks.
 1	No Harbinger within 64 blocks.
 2	No Helvar within 300 blocks.
+1	No Hierophant stands.
 1	No Ignis within 64 blocks.
 1	No Immortal within 64 blocks.
 1	No Leviathan within 96 blocks.
@@ -2541,6 +2566,8 @@
 1	No True Azazel within 96 blocks.
 1	No Whisper model called '
 1	No absorption near him. It all goes. Fight with what you've got.
+1	No altar is gathering.
+1	No altar is in its rite yet.
 1	No altar there: 
 1	No armour at all. Bold. Or forgetful.
 1	No army on the march. No camps either. Enjoy it.
@@ -2564,9 +2591,11 @@
 1	No respawner block entity at 
 1	No room to rise nearby.
 1	No room. At all. I'd carry something, but I'm a light.
+1	No seal stands.
 1	No sleep. I just dim a little. Don't tell anyone.
 1	No such move, or no one in range of him.
 1	No such structure
+1	No suitable ground within 120 blocks of any player.
 1	No sun in here. Time is a rumour.
 1	No timers running. Say 'remind me in 10 minutes to eat' or 'set a timer for 90 seconds'.
 1	No timers to cancel.
@@ -2817,6 +2846,7 @@
 1	R
 1	RETURNED
 1	Radius
+1	Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.
 1	Raiders have champions of their own, with names nobody remembers.
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
@@ -2922,6 +2952,8 @@
 1	Seconds between waves (two at a time, up to seven alive) of banner-bearers the Eye sends at a player it sees (0: it sends none).
 1	Seconds the Eye stays open
 1	Seconds the Eye stays open (it also closes at dawn).
+1	Seconds the Hierophant needs to stand for the altar's ground to reach its full radius.
+1	Seconds the rite takes when nobody interferes (breaking a seal sets it back).
 1	See you.
 1	See? Dark is just light that hasn't arrived yet.
 1	See? That wasn't hard. Now, what do you need?
@@ -2991,6 +3023,7 @@
 1	Souls
 1	Special delivery.
 1	Speed incoming.
+1	Stage 
 1	Standard-Bearer of Helvar
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
@@ -3155,6 +3188,7 @@
 1	The Builders built it to last.
 1	The Builders left machines and golems behind. Some of them are still on duty.
 1	The Builders' mistake is dead.
+1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid world calling).
 3	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
 1	The Chariot falls. The True Azazel is still down in the Maze.
@@ -3184,6 +3218,8 @@
 1	The Fetching is on: hounds are loose. Put walls round you.
 1	The Fetching: now and then on a night in the Overworld Helvar sends the world dark and a pack of Soul Hounds after the players, until enough are slain or the dawn.
 1	The Fire King is dead. His revenants and berserkers will wake now. Watch your back.
+1	The Gathering is finished.
+1	The Gathering is finished; run again in a second.
 1	The Grave Construct. A bastardized attempt at the Wither.
 1	The Great Ward of the End is gone for good.
 1	The Hadean Enforcer
@@ -3211,6 +3247,7 @@
 1	The Obliterator falls back into its nothing. It'll come again.
 1	The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.
 1	The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.
+1	The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.
 1	The Overworld has a ward too, and it doesn't stay dead.
 1	The PALE Rider is hunting you, 
 1	The Pale Knight
@@ -3260,6 +3297,7 @@
 1	The Wither. Down. I did nothing. Supportively.
 1	The Withered Beast slams the ground in a ring. Stay out of the ring, and hit it after the slam.
 1	The air is attentive.
+1	The altar's ground is wider.
 1	The apprentice is down. One bridge between the two villains, burned.
 1	The apprentice is failing. Finish him before he calls something back.
 1	The ash is falling and the ground's shaking. Something pale is coming. I'd run, but it rides faster.
@@ -3267,6 +3305,7 @@
 1	The best. Don't tell the others.
 1	The brand breaks.
 1	The captain's last voyage is over.
+1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
 1	The chance, each night, a Herald is sent to a village near a player (0 turns it off).
 1	The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).
 1	The chance, each night, that the Fetching comes (0 turns it off).
@@ -3308,6 +3347,7 @@
 1	The prototype is scrap.
 1	The reading's done. They'll march on that village tomorrow night. Get ready, or get them out.
 1	The rider's near. Eyes up!
+1	The rite is three seconds from done.
 3	The river village, six more
 1	The second. I'm not heartless. I'm just light.
 1	The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner.
@@ -3762,7 +3802,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-41	[autoshot] done
+42	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -3812,6 +3852,7 @@
 1	[cine] Helvar animations: {}
 1	[cine] Helvar fight {}: {} | {}
 1	[cine] Helvar intro clip {}s:{}
+1	[cine] Helvar is dead to the world: the Closed Door
 1	[cine] Helvar rises as the Echo
 1	[cine] Helvar wakes for {}
 1	[cine] Helvar {} at {}: waiting{}
@@ -3877,6 +3918,9 @@
 1	[cine] scene {} '{}' over at tick {}
 1	[cine] tableau: Helvar at {}, {} units
 1	[cine] tableau: ground dressed in {} ms
+1	[cine] the Calling at {} ends ({})
+1	[cine] the Calling is complete at {}: the Hierophant stands
+1	[cine] the cult plants an altar at {}
 1	[cine] the mod's own answer to the offer failed
 1	[cine] true azazel actor failed to draw
 1	[cine] true azazel dies at {}
@@ -4050,6 +4094,7 @@
 1	_epic
 1	_fight.png
 1	_focus
+1	_front.png
 1	_g
 1	_glow
 1	_glow.png
@@ -4071,6 +4116,7 @@
 1	_red
 1	_rise.png
 1	_sad
+1	_side.png
 2	_summoner_scroll
 1	_sword
 1	_trophy
@@ -4126,7 +4172,7 @@
 4	accumulating
 4	accumulating_end
 2	acropolis
-2	act
+4	act
 1	activate
 4	active
 1	activeBars
@@ -4250,9 +4296,14 @@
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
 1	animals
-5	animation.
+10	animation.
 1	animation.general_stuck
 1	animation.heavy_attack_idle_1
+1	animation.hierophant.attack
+1	animation.hierophant.attack_loop
+1	animation.hierophant.idle
+1	animation.hierophant.walk
+1	animation.hierophant.wings
 11	animation.idle1
 1	animation.idle2
 1	animation.intro_animation_pose
@@ -4380,9 +4431,9 @@
 1	ask for
 2	asshole
 1	assume
-12	at
+14	at
 1	atm
-19	attack
+26	attack
 1	attack_stomp
 4	attention
 1	attention_mask
@@ -4535,6 +4586,9 @@
 7	banners
 1	banshee
 1	banter
+2	bar.groidcinematics.calling
+1	bar.groidcinematics.calling.open
+1	bar.groidcinematics.calling.ward
 5	bare
 1	barks
 6	barrel
@@ -4712,7 +4766,7 @@
 2	blud
 3	blue
 1	blue_orchid
-70	body
+72	body
 2	boi
 2	boii
 1	bond_
@@ -4730,12 +4784,13 @@
 3	boots
 3	bored
 1	bored boring
+2	born
 6	boros
 1	boros_
 3	boros_breath
 2	boros_volley
 1	bos
-35	boss
+38	boss
 1	boss progress
 1	boss stands
 1	boss:
@@ -4846,6 +4901,7 @@
 2	builderguard
 6	builders
 2	builderthings
+2	built
 1	builtin/missing
 1	bulb
 1	bulldrogioth
@@ -4888,9 +4944,33 @@
 2	cake
 1	calcite
 1	calculate
-2	call
+3	call
 1	callback_
 1	called
+2	calledAt
+4	calling
+1	callingChance
+1	callingGrowSeconds
+1	callingGuards
+1	callingMax
+1	callingRadius
+1	calling_10_grown_wide.png
+1	calling_11_restored.png
+1	calling_1_circle.png
+1	calling_2_altar.png
+1	calling_3_seals.png
+1	calling_4_rite.png
+1	calling_5_called.png
+1	calling_6_hierophant.png
+1	calling_7_seal_broken.png
+1	calling_8_open.png
+1	calling_9_grown.png
+2	calling_mob_
+1	calling_mob_hierophant_back.png
+1	calling_mob_hierophant_front.png
+1	calling_mob_hierophant_side.png
+1	calling_test
+3	callingmobs
 1	calm
 1	calm bat
 1	calm down
@@ -5408,7 +5488,7 @@
 1	dead_bush
 1	deal
 1	dear
-45	death
+47	death
 1	death count
 1	death.sub
 1	deathTrace
@@ -5726,7 +5806,7 @@
 16	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-36	effect give @s minecraft:resistance 100000 4 true
+37	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
@@ -5746,6 +5826,7 @@
 1	ember_rupture
 1	ember_sweep
 2	emerald
+1	emerge
 2	emergency
 5	empty
 1	en
@@ -5760,7 +5841,7 @@
 1	enchant enchanting enchanted
 1	enchanting_table
 1	enchantment
-14	end
+15	end
 1	end guardian
 3	end_fire
 3	end_gate
@@ -5806,6 +5887,7 @@
 1	entity
 1	entity.
 1	entity.groidcinematics.
+2	entity.groidcinematics.hierophant
 1	entity.knight.death
 1	entity.knight.fake_death
 1	entity.knight.intro
@@ -6196,15 +6278,15 @@
 1	gale
 2	gallop
 1	game
-33	gamemode creative
+34	gamemode creative
 9	gamemode spectator
 46	gamemode survival
 2	gamerule announceAdvancements false
-48	gamerule doDaylightCycle false
-55	gamerule doMobSpawning false
+49	gamerule doDaylightCycle false
+56	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
-7	gamerule sendCommandFeedback false
+8	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -6219,7 +6301,7 @@
 1	gaurd
 4	gear
 1	geburah
-6	geckolib
+7	geckolib
 3	gem
 1	gems
 4	generic.
@@ -6371,6 +6453,7 @@
 1	golden_sword
 1	golem
 2	golems2
+1	gone
 3	gonna
 8	good
 1	good boy
@@ -6570,6 +6653,11 @@
 1	groid wisp regard 0
 1	groid wisp regard 70
 7	groid wisp reset
+1	groid world calling call
+1	groid world calling grow 40
+4	groid world calling seal
+1	groid world calling start
+2	groid world calling status
 1	groid world dawn
 1	groid world eye banners 0
 1	groid world eye banners 5
@@ -6582,6 +6670,7 @@
 4	groid world eye status
 1	groid world fetching end
 1	groid world fetching start
+1	groid world hand helvar gone
 1	groid world king preview
 2	groid world regard on
 1	groid-wisp-brain-setup
@@ -6595,8 +6684,10 @@
 2	groid.whisper.threads
 2	groid_banner
 2	groid_beast
+1	groid_calling
 1	groid_cav
 2	groid_clerk
+1	groid_hand_hardness
 1	groid_helvar_camps
 1	groid_helvar_claims
 1	groid_helvar_dawn
@@ -6630,11 +6721,12 @@
 1	groidcine_sky
 1	groidcine_veil
 18	groidcinematics
-4	groidcinematics:
+5	groidcinematics:
 1	groidcinematics:azazel_fx
 10	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
 1	groidcinematics:dirge_drummer
+1	groidcinematics:hierophant
 5	groidcinematics:kept_archer
 1	groidcinematics:kept_cavalier
 7	groidcinematics:kept_legionary
@@ -6667,6 +6759,7 @@
 1	groidcinematics_wisp_unknown.log
 1	groove
 3	ground
+1	grow
 1	grub
 1	gtfo
 1	gtg
@@ -6728,8 +6821,11 @@
 1	halp
 2	halt
 1	hammer
-7	hand
+8	hand
 2	hand me
+1	hand/
+1	hand/hierophant
+1	handHardness
 2	hang
 1	hang around
 1	happy
@@ -6832,7 +6928,7 @@
 1	help me pick up
 1	helpin
 2	helping
-43	helvar
+44	helvar
 1	helvar.
 1	helvar:
 1	helvar:p_gate
@@ -6850,6 +6946,7 @@
 2	helvar_banner
 1	helvar_brand
 1	helvar_death
+1	helvar_entered
 1	helvar_fall
 1	helvar_farmer
 1	helvar_final
@@ -6919,6 +7016,7 @@
 1	hidden
 2	hide
 1	hiel
+1	hierophant
 1	high
 1	high five
 4	highfive
@@ -7239,7 +7337,7 @@
 2	iam
 1	ice_cream
 1	icecream
-4	id
+6	id
 1	idc
 1	idems
 1	identify that
@@ -7251,6 +7349,7 @@
 2	idle2
 1	idle_1_to_knockdown
 1	idle_to_knocked_down
+2	idx
 2	ies
 1	if
 1	ight
@@ -7265,6 +7364,7 @@
 1	ill get them myself
 1	ill pick it up myself
 1	ill pick up
+1	illageandspillage
 1	illuminate
 2	ily
 1	ily bro
@@ -7542,11 +7642,12 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 25	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-2	kill @e[type=!player]
+5	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
 1	kill @e[type=dungeonnowloading:fairkeeper_ouros]
+1	kill @e[type=groidcinematics:hierophant]
 1	kill @e[type=groidcinematics:kept_archer]
 1	kill @e[type=groidcinematics:kept_legionary]
 1	kill @e[type=groidcinematics:scroll_binder]
@@ -7640,6 +7741,7 @@
 1	laser_launch
 4	last
 1	last death
+2	lastRollDay
 2	later
 1	laters
 1	latter
@@ -8353,7 +8455,7 @@
 2	mm
 2	moad
 2	moat
-14	mob
+15	mob
 1	mob drops
 2	mobs
 2	mock
@@ -8582,16 +8684,21 @@
 2	netherman:believer
 1	netherman:bell_beast
 2	netherman:bell_beast_laugh
+1	netherman:blackstone_column
 10	netherman:breath_azazel
 3	netherman:church_ambient
+1	netherman:crimson_honey_block
+1	netherman:crimson_web
 1	netherman:damned
 1	netherman:entrance
+1	netherman:eye_block
 1	netherman:flash
 15	netherman:giant_bell
 1	netherman:grand_door
 5	netherman:guardian_walk
 2	netherman:idle_pray
 5	netherman:laugh
+1	netherman:mosaic_church
 2	netherman:prison
 3	netherman:riftsound
 5	netherman:roar
@@ -8651,6 +8758,7 @@
 15	no
 1	no 
 1	no Paladin within 64 of 
+1	no altar
 1	no auto heal
 1	no auto healing
 1	no cap
@@ -8767,6 +8875,7 @@
 1	obliteratorlook
 1	obliteratorstationdoor
 1	obliteratorstationlook
+11	occultore
 1	ocean
 2	ocean_monument
 14	of
@@ -8855,6 +8964,8 @@
 1	op_why_offence
 1	op_why_time
 5	open
+1	openHand
+2	openUntil
 1	opinion
 1	options
 2	or
@@ -8945,6 +9056,7 @@
 2	pale_soul_rider
 1	pale_soul_rider_knight
 2	palerider
+2	palette
 1	panorama_
 1	pants
 2	papon
@@ -8990,7 +9102,7 @@
 1	petals
 2	ph
 3	pharaoh
-7	phase
+9	phase
 5	phase2
 2	phase_take
 1	photo
@@ -9068,7 +9180,7 @@
 2	placed
 1	places
 1	plains
-3	plant
+4	plant
 1	planted
 2	plantedAt
 1	plate
@@ -9101,7 +9213,7 @@
 1	portal
 1	portal ruin
 1	portion
-6	pos
+8	pos
 3	pose
 1	posessed
 3	posessed_paladin
@@ -9189,6 +9301,7 @@
 1	rabbit_hide
 1	race
 1	radiance
+4	radius
 5	rage
 1	rage quit
 1	ragequit
@@ -9243,6 +9356,7 @@
 2	realm_warden
 2	reap
 4	rear
+2	rebuild
 1	rec_boss_first
 1	rec_boss_time
 1	rec_dive
@@ -9283,6 +9397,7 @@
 4	regen
 1	regenerate
 2	regeneration
+1	reigns
 1	relax
 2	relay
 2	relic
@@ -9405,7 +9520,8 @@
 2	riseAt
 1	risen
 1	risp
-1	rite
+4	rite
+1	riteSeconds
 1	rivals
 1	rk_after.png
 1	rk_again_after.png
@@ -9593,11 +9709,12 @@
 2	scythe
 1	sea_lantern
 1	seagrass
-2	seal
+3	seal
 1	seal_ejected
 1	seal_test
 1	seal_veil
 1	seal_veil_b
+2	seals
 1	search
 3	sec
 10	second
@@ -9617,6 +9734,7 @@
 1	seek
 1	seems
 2	seen
+7	seeping
 1	select
 2	selfie
 1	sen
@@ -9736,6 +9854,7 @@
 1	sirok_sandworm
 1	sista
 1	sit
+2	sites
 5	six
 3	sixty
 1	skedaddle
@@ -9861,7 +9980,7 @@
 1	spade
 1	span
 1	spare
-9	spawn
+10	spawn
 1	spawn's
 1	spawn_idle
 1	spawns
@@ -9906,7 +10025,7 @@
 3	standard_bearer
 1	stap
 1	star
-8	start
+9	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -9927,7 +10046,7 @@
 2	state
 1	station
 1	stats
-13	status
+15	status
 5	stay
 1	stay a while
 1	stay close
@@ -10057,6 +10176,8 @@
 1	summon dungeonnowloading:fairkeeper_boros 
 1	summon dungeonnowloading:fairkeeper_ouros 
 1	summon eeeabsmobs:immortal 
+1	summon groidcinematics:
+1	summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:soul_hound 0.5 -60 8.5 {NoAI:1b,Rotation:[0f,0f]}
 3	summon hadean_breathe:hadean_enforcer 
 2	summon husk 
@@ -10355,6 +10476,7 @@
 16	the
 4	the 
 3	the End
+1	the Hierophant fell
 4	the Nether
 1	the Obliterator
 4	the Overworld
@@ -10377,6 +10499,7 @@
 1	the nether
 1	the old one
 1	the reason i (?:keep playing|play|log on)
+1	the rite was broken
 1	the stuff you brought
 1	the village
 2	the village at 
@@ -10467,7 +10590,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-14	time set noon
+15	time set noon
 4	timer
 2	timers
 1	times
@@ -10539,6 +10662,9 @@
 1	tp @s -104 40 24 300 -10
 1	tp @s 0.5 -52 -6.5 0 30
 1	tp @s 0.5 -55 0.5 -90 0
+1	tp @s 0.5 -56.0 -3.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
+1	tp @s 0.5 -56.5 24.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
+1	tp @s 0.5 -58.4 2.5 facing entity @e[type=groidcinematics:
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -60 0.5 -60 -70
@@ -10549,7 +10675,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-23	tp @s 0.5 -60 0.5 0 5
+25	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -10568,16 +10694,26 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
+1	tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
+1	tp @s 16.5 -57 0.5 facing 8.5 -58 0.5
 1	tp @s 16.5 -60 0.5 0 8
 1	tp @s 16.5 -60 0.5 90 18
+1	tp @s 18.5 -56 0.5 facing 8.5 -58 0.5
+2	tp @s 22.5 -55 8.5 facing 8.5 -57 0.5
 1	tp @s 22.5 40 30.5 90 5
+1	tp @s 24.5 -54 0.5 facing 8.5 -57 0.5
+1	tp @s 24.5 -54 0.5 facing 8.5 -58 0.5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
+2	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
+1	tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5
 1	tp @s 35.5 -60 0.5 90 0
+1	tp @s 52.5 -35 0.5 facing 8.5 -58 0.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 6.5 -60 5.5 90 6
 1	tp @s 60.5 -60 0.5
 1	tp @s 60.5 -60 40.5
 1	tp @s 600 -60 600 0 5
+1	tp @s 7.5 -58.6 9.5 facing entity @e[type=groidcinematics:
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
@@ -10674,7 +10810,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-13	unchecked
+15	unchecked
 1	uncommon
 1	uncommon_material
 1	under a minute
@@ -10697,7 +10833,7 @@
 1	unseal
 1	until you say otherwise
 1	unused
-7	up
+9	up
 3	upAt
 1	up_p
 2	upgrade
@@ -10887,6 +11023,7 @@
 4	weather
 3	weather clear
 1	weather rain
+6	weaver
 1	weeps
 1	weigh point
 1	welcome back
@@ -11144,6 +11281,7 @@
 1	wing_left3
 1	wing_right2
 1	wing_right3
+1	wings
 1	wins
 4	wip
 1	wipe

@@ -1740,4 +1740,57 @@ final class LoreShots {
             return true;
         });
     }
+
+    /**
+     * Autoshot {@code callingmobs} (the cult's bodies close up: Occultore, Seeping, Weaver, the Hierophant) and {@code calling} (the whole Calling: the altar drawn, the rite,
+     * the Hierophant stepping out, seals broken, the ground widening, then unmade). Frames go to run/screenshots/calling_*.png.
+     */
+    static void callingPlan(boolean mobsOnly) {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid world hand helvar gone");
+        AutoShot.wait(40);
+        String[] kinds = {"occultore", "seeping", "weaver"};
+        for (int i = 0; i < kinds.length; i++) {
+            cmd("kill @e[type=!player]", "summon groidcinematics:" + kinds[i] + " 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}");
+            AutoShot.wait(30);
+            shot("calling_mob_" + kinds[i] + "_front.png", "tp @s 0.5 -58.4 2.5 facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+            shot("calling_mob_" + kinds[i] + "_side.png", "tp @s 7.5 -58.6 9.5 facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+        }
+        cmd("kill @e[type=!player]", "summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}");
+        AutoShot.wait(40);
+        shot("calling_mob_hierophant_front.png", "tp @s 0.5 -56.0 -3.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes", 10);
+        shot("calling_mob_hierophant_back.png", "tp @s 0.5 -56.5 24.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes", 10);
+        shot("calling_mob_hierophant_side.png", "tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes", 10);
+        cmd("kill @e[type=!player]");
+        if (mobsOnly) return;
+        // the Calling
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid world calling start");
+        AutoShot.wait(60);
+        shot("calling_1_circle.png", "tp @s 30.5 -50 0.5 facing 8.5 -58 0.5", 120);
+        shot("calling_2_altar.png", null, 260);
+        shot("calling_3_seals.png", "tp @s 22.5 -55 8.5 facing 8.5 -57 0.5", 200);
+        shot("calling_4_rite.png", "tp @s 24.5 -54 0.5 facing 8.5 -57 0.5", 180);
+        cmd("groid world calling call");
+        AutoShot.wait(120);
+        shot("calling_5_called.png", "tp @s 24.5 -54 0.5 facing 8.5 -58 0.5", 40);
+        shot("calling_6_hierophant.png", "tp @s 16.5 -57 0.5 facing 8.5 -58 0.5", 60);
+        cmd("groid world calling seal");
+        AutoShot.wait(30);
+        shot("calling_7_seal_broken.png", "tp @s 22.5 -55 8.5 facing 8.5 -57 0.5", 20);
+        cmd("groid world calling seal", "groid world calling seal", "groid world calling seal");
+        AutoShot.wait(80);
+        shot("calling_8_open.png", "tp @s 18.5 -56 0.5 facing 8.5 -58 0.5", 20);
+        cmd("groid world calling grow 40");
+        AutoShot.wait(260);
+        shot("calling_9_grown.png", "tp @s 52.5 -35 0.5 facing 8.5 -58 0.5", 30);
+        shot("calling_10_grown_wide.png", "tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5", 30);
+        cmd("kill @e[type=groidcinematics:hierophant]");
+        AutoShot.wait(60);
+        cmd("groid world calling status");
+        AutoShot.wait(300);
+        shot("calling_11_restored.png", "tp @s 30.5 -50 0.5 facing 8.5 -58 0.5", 20);
+        cmd("groid world calling status");
+        AutoShot.wait(20);
+    }
 }

@@ -166,6 +166,8 @@ public final class HelvarTestCommands {
         }));
         root.then(regard);
         root.then(eye());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.hand());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.calling());
         var fetching = Commands.literal("fetching");
         fetching.then(Commands.literal("start").executes(c -> Fetching.start(c.getSource().getServer()) ? 1 : 0));
         fetching.then(Commands.literal("end").executes(c -> {

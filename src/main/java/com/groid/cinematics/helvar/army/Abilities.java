@@ -129,6 +129,7 @@ public final class Abilities {
     public static boolean helvars(LivingEntity e) {
         CompoundTag t = e.getPersistentData();
         if (e instanceof com.groid.cinematics.wisp.Wisp) return false;            // ours, but on the player's side
+        if (com.groid.cinematics.openhand.mob.OccultMob.isHand(e)) return false;        // the Open Hand's (Azazel's cult): not his kept, never entered in his ledger
         if (t.hasUUID(com.groid.cinematics.gear.armor.power.Powers.OWN)) return false;            // raised from a player's own ledger (Helvar's armor)
         return e instanceof HostEntities.Acts || e instanceof SoulZombie || !t.getString(Units.HOST).isEmpty() || !t.getString("GroidCamp").isEmpty()
                 || t.getBoolean(Bearers.KEPT) || e.getType().getDescriptionId().startsWith("entity.groidcinematics.");

@@ -30,6 +30,11 @@ import java.util.Set;
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
 public final class AzazelLedger extends SavedData {
     public static final String CHARIOT_DEAD = "chariot_dead";
+    /**
+     * Helvar's first Entered has played: for the world he is dead (docs/AGE_OF_THE_OPEN_HAND.md). Written once and never cleared by a re-kill of
+     * the arena boss. Everything of his that is a world event reads it (see {@code openhand.OpenHand#helvarGone}).
+     */
+    public static final String HELVAR_ENTERED = "helvar_entered";
     /** The True Azazel (his body) has died. */
     public static final String TRUE_DEAD = "azazel_dead";
     public static final String OBJECTIVE = "groid_ledger";
