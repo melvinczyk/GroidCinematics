@@ -205,7 +205,7 @@ public final class WispQA {
             mapped.add(k);
             saidMass += k != null ? idf(k) : 0.4;                        // a word no question uses ("deal", "even", "problem") says little: it must not sink an otherwise exact match
         }
-        Map<Ask, Double> shared = new HashMap<>();
+        Map<Ask, Double> shared = new java.util.LinkedHashMap<>();     // insertion order: a tie goes to the same question every run
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (String k : mapped) {
             if (k == null || !seen.add(k)) continue;

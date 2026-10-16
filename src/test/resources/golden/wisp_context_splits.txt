@@ -1,0 +1,20 @@
+  ok   'sort my inventory and then turn red' -> sort my inventory | turn red
+  ok   'sort my inventory then turn red' -> sort my inventory | turn red
+  ok   'sort my inventory, then turn red' -> sort my inventory | turn red
+  ok   'sort my inventory and do a trick' -> sort my inventory | do a trick
+  ok   'where is my grave? what time is it' -> where is my grave | what time is it
+  ok   'put my stuff away and then go away' -> put my stuff away | go away
+  ok   'bring me 5 iron, then sort my inventory' -> bring me 5 iron | sort my inventory
+  ok   'what does a blaze drop and what does mending do' -> what does a blaze drop | what does mending do
+  ok   'sort my chest, then sort my inventory, then turn blue' -> sort my chest | sort my inventory | turn blue
+  ok   'bring me 5 iron and 3 gold' -> bring me 5 iron and 3 gold
+  ok   'where is my sword and my pickaxe' -> where is my sword and my pickaxe
+  ok   'thanks, sort my inventory' -> thanks, sort my inventory
+  ok   'hey wisp, sort my inventory' -> hey wisp, sort my inventory
+  ok   'turn red and blue' -> turn red and blue
+  ok   'i love you and you mean a lot to me' -> i love you and you mean a lot to me
+  ok   'i had a really bad day and my dog died' -> i had a really bad day and my dog died
+  ok   'stop picking up drops and stop healing me' -> stop picking up drops and stop healing me
+  ok   'what is 64 times 9' -> what is 64 times 9
+  ok   'give nate my diamond sword' -> give nate my diamond sword
+19 of 19 messages split right

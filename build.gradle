@@ -49,6 +49,9 @@ repositories {
 }
 
 dependencies {
+    // refactor safety net: golden snapshots of the Wisp's text runners and the mod's string literals (src/test)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
     // Simple Voice Chat plugin API: compile only, the classes ship in the voice chat mod itself (the Wisp's ears, com.groid.cinematics.voice)
     compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -150,4 +153,12 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// ./gradlew test ; -Pgolden.update rewrites the snapshots in src/test/resources/golden (only after a deliberate behaviour change)
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    workingDir = projectDir
+    if (project.hasProperty('golden.update')) systemProperty 'golden.update', 'true'
+    testLogging { events 'failed'; exceptionFormat 'full' }
 }

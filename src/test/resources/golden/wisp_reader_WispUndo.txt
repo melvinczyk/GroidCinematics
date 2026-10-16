@@ -1,0 +1,3042 @@
+yo wisp  ->  nevermind=false putBack=null
+bruh wisp  ->  nevermind=false putBack=null
+heyyyy wisp whats good  ->  nevermind=false putBack=null
+ayooo  ->  nevermind=false putBack=null
+wsg wisp  ->  nevermind=false putBack=null
+hey bro  ->  nevermind=false putBack=null
+thanks bro  ->  nevermind=false putBack=null
+ty wisp ur the goat  ->  nevermind=false putBack=null
+bruh that was clutch  ->  nevermind=false putBack=null
+appreciate it man  ->  nevermind=false putBack=null
+nice save wisp  ->  nevermind=false putBack=null
+lifesaver fr  ->  nevermind=false putBack=null
+my bad wisp  ->  nevermind=false putBack=null
+sorry bro i didnt mean it  ->  nevermind=false putBack=null
+mb wisp  ->  nevermind=false putBack=null
+gtg wisp  ->  nevermind=false putBack=null
+bro im gonna log off  ->  nevermind=false putBack=null
+aight im out  ->  nevermind=false putBack=null
+brb wisp  ->  nevermind=false putBack=null
+heading to bed  ->  nevermind=false putBack=null
+cya later wisp  ->  nevermind=false putBack=null
+bruh go away  ->  nevermind=false putBack=null
+wisp leave rn  ->  nevermind=false putBack=null
+not now wisp  ->  nevermind=false putBack=null
+i got this you can go  ->  nevermind=false putBack=null
+scram  ->  nevermind=false putBack=null
+bro give me some space  ->  nevermind=false putBack=null
+wisp shut up  ->  nevermind=false putBack=null
+bruh stfu  ->  nevermind=false putBack=null
+you talk too much bro  ->  nevermind=false putBack=null
+wisp only warn me about danger  ->  nevermind=false putBack=null
+stop yapping  ->  nevermind=false putBack=null
+be quiet  ->  nevermind=false putBack=null
+turn off wisp  ->  nevermind=false putBack=null
+never come back  ->  nevermind=false putBack=null
+i dont want you around anymore  ->  nevermind=false putBack=[you, around]
+wisp disable yourself  ->  nevermind=false putBack=null
+wisp stay  ->  nevermind=false putBack=null
+dont leave bro  ->  nevermind=false putBack=null
+stick around a bit  ->  nevermind=false putBack=null
+dont go yet  ->  nevermind=false putBack=null
+talk to me more wisp  ->  nevermind=false putBack=null
+dont shut up  ->  nevermind=false putBack=null
+i like when you talk  ->  nevermind=false putBack=null
+come around more often  ->  nevermind=false putBack=null
+help me wisp  ->  nevermind=false putBack=null
+bruh im about to die  ->  nevermind=false putBack=null
+im low save me  ->  nevermind=false putBack=null
+i need backup  ->  nevermind=false putBack=null
+someone help me  ->  nevermind=false putBack=null
+how am i doing wisp  ->  nevermind=false putBack=null
+how much hp do i have  ->  nevermind=false putBack=null
+am i ok  ->  nevermind=false putBack=null
+check my health bro  ->  nevermind=false putBack=null
+where am i  ->  nevermind=false putBack=null
+wisp wat biome is this  ->  nevermind=false putBack=null
+im lost wisp  ->  nevermind=false putBack=null
+whats my y level  ->  nevermind=false putBack=null
+bro where tf am i  ->  nevermind=false putBack=null
+where did i die  ->  nevermind=false putBack=null
+wisp where is my stuff  ->  nevermind=false putBack=null
+i lost all my gear  ->  nevermind=false putBack=null
+what killed me  ->  nevermind=false putBack=null
+take me to my grave  ->  nevermind=false putBack=null
+where is my bed  ->  nevermind=false putBack=null
+which way is home  ->  nevermind=false putBack=null
+take me home wisp  ->  nevermind=false putBack=null
+where do i respawn  ->  nevermind=false putBack=null
+how hot am i  ->  nevermind=false putBack=null
+is helvar watching me  ->  nevermind=false putBack=null
+will a rider come  ->  nevermind=false putBack=null
+check my heat  ->  nevermind=false putBack=null
+is it safe here  ->  nevermind=false putBack=null
+anything hunting me  ->  nevermind=false putBack=null
+any danger nearby  ->  nevermind=false putBack=null
+bro is the coast clear  ->  nevermind=false putBack=null
+what time is it  ->  nevermind=false putBack=null
+wisp when does it get dark  ->  nevermind=false putBack=null
+how long until night  ->  nevermind=false putBack=null
+is it night yet  ->  nevermind=false putBack=null
+whats the weather  ->  nevermind=false putBack=null
+is it gonna rain  ->  nevermind=false putBack=null
+wisp will it storm  ->  nevermind=false putBack=null
+what can you do  ->  nevermind=false putBack=null
+wisp help  ->  nevermind=false putBack=null
+how do i use you  ->  nevermind=false putBack=null
+list your commands  ->  nevermind=false putBack=null
+tell me a joke wisp  ->  nevermind=false putBack=null
+got any jokes  ->  nevermind=false putBack=null
+im bored make me laugh  ->  nevermind=false putBack=null
+who are you  ->  nevermind=false putBack=null
+what even are you  ->  nevermind=false putBack=null
+whats your name  ->  nevermind=false putBack=null
+how are you wisp  ->  nevermind=false putBack=null
+hows it going  ->  nevermind=false putBack=null
+you good bro  ->  nevermind=false putBack=null
+lmaooo  ->  nevermind=false putBack=null
+hahaha  ->  nevermind=false putBack=null
+thats hilarious  ->  nevermind=false putBack=null
+yeah do it  ->  nevermind=false putBack=null
+yup  ->  nevermind=false putBack=null
+sure thing  ->  nevermind=false putBack=null
+nah forget it  ->  nevermind=true putBack=null
+never mind  ->  nevermind=true putBack=null
+nope not that one  ->  nevermind=false putBack=null
+ok  ->  nevermind=false putBack=null
+aight bet  ->  nevermind=false putBack=null
+got it wisp  ->  nevermind=false putBack=null
+come back wisp  ->  nevermind=false putBack=null
+wisp come here  ->  nevermind=false putBack=null
+where did you go  ->  nevermind=false putBack=null
+bruh i need you  ->  nevermind=false putBack=null
+get over here  ->  nevermind=false putBack=null
+grab that for me  ->  nevermind=false putBack=null
+wisp pick up my drops  ->  nevermind=false putBack=null
+bro get my sword  ->  nevermind=false putBack=null
+collect the loot  ->  nevermind=false putBack=null
+bring me 6 diamonds  ->  nevermind=false putBack=null
+snag those  ->  nevermind=false putBack=null
+what is that  ->  nevermind=false putBack=null
+bruh whats that thing  ->  nevermind=false putBack=null
+wtf is that  ->  nevermind=false putBack=null
+what mob is that  ->  nevermind=false putBack=null
+mark that wisp  ->  nevermind=false putBack=null
+ping that mob  ->  nevermind=false putBack=null
+remember this spot as camp  ->  nevermind=false putBack=null
+save this place wisp  ->  nevermind=false putBack=null
+what places do you remember  ->  nevermind=false putBack=null
+forget this spot  ->  nevermind=false putBack=null
+wisp glow  ->  nevermind=false putBack=null
+go inside me  ->  nevermind=false putBack=null
+its too dark wisp  ->  nevermind=false putBack=null
+i cant see shit  ->  nevermind=false putBack=null
+heal me  ->  nevermind=false putBack=null
+patch me up bro  ->  nevermind=false putBack=null
+i cant breathe  ->  nevermind=false putBack=null
+water breathing please  ->  nevermind=false putBack=null
+slow fall wisp  ->  nevermind=false putBack=null
+catch me wisp  ->  nevermind=false putBack=null
+cure me  ->  nevermind=false putBack=null
+im poisoned bro  ->  nevermind=false putBack=null
+give me speed  ->  nevermind=false putBack=null
+speed wisp  ->  nevermind=false putBack=null
+wisp stop  ->  nevermind=false putBack=null
+stop wisp  ->  nevermind=false putBack=null
+bruh get out of me  ->  nevermind=false putBack=null
+stop glowing  ->  nevermind=false putBack=null
+cancel that  ->  nevermind=true putBack=null
+stop picking up drops for me  ->  nevermind=false putBack=null
+bro dont pick up my stuff  ->  nevermind=false putBack=null
+dont heal me wisp  ->  nevermind=false putBack=null
+stop healing me bro  ->  nevermind=false putBack=null
+ill pick it up myself  ->  nevermind=false putBack=null
+you can pick up drops again  ->  nevermind=false putBack=null
+heal me again wisp  ->  nevermind=false putBack=null
+resume  ->  nevermind=false putBack=null
+where is the nearest village  ->  nevermind=false putBack=null
+wisp is there a nether fortress near me  ->  nevermind=false putBack=null
+is there a creeper near me  ->  nevermind=false putBack=null
+do you see any zombies  ->  nevermind=false putBack=null
+how many times have i died  ->  nevermind=false putBack=null
+how many kills do i have  ->  nevermind=false putBack=null
+how long have i played  ->  nevermind=false putBack=null
+tell me more  ->  nevermind=false putBack=null
+what is a soul rider  ->  nevermind=false putBack=null
+what is a camp  ->  nevermind=false putBack=null
+tell me about the standard bearer  ->  nevermind=false putBack=null
+can i pet you  ->  nevermind=false putBack=null
+whats your favorite color  ->  nevermind=false putBack=null
+sort my chest  ->  nevermind=false putBack=null
+sort my inventory  ->  nevermind=false putBack=null
+wisp can you organise my stuff  ->  nevermind=false putBack=null
+tidy up this barrel  ->  nevermind=false putBack=null
+put my stuff away  ->  nevermind=false putBack=null
+what does a blaze drop  ->  nevermind=false putBack=null
+what drops ender pearls  ->  nevermind=false putBack=null
+what does mending do  ->  nevermind=false putBack=null
+what is slime used for  ->  nevermind=false putBack=null
+how much health does the warden have  ->  nevermind=false putBack=null
+how do i get netherite  ->  nevermind=false putBack=null
+how do i craft a torch  ->  nevermind=false putBack=null
+how much hp do i have  ->  nevermind=false putBack=null
+wisp i love you and you mean a lot to me  ->  nevermind=false putBack=null
+you mean the world to me  ->  nevermind=false putBack=null
+i had a really bad day  ->  nevermind=false putBack=null
+my dog died  ->  nevermind=false putBack=null
+i missed you  ->  nevermind=false putBack=null
+im so happy  ->  nevermind=false putBack=null
+i hate this game  ->  nevermind=false putBack=null
+i dont love you  ->  nevermind=false putBack=null
+thanks  ->  nevermind=false putBack=null
+my name is nick  ->  nevermind=false putBack=null
+my favourite food is pizza  ->  nevermind=false putBack=null
+i love building castles  ->  nevermind=false putBack=null
+i have a dog named rex  ->  nevermind=false putBack=null
+i want to beat the ender dragon  ->  nevermind=false putBack=null
+whats my name  ->  nevermind=false putBack=null
+what do you know about me  ->  nevermind=false putBack=null
+whats my favourite food  ->  nevermind=false putBack=null
+forget what i told you  ->  nevermind=false putBack=null
+wisp what do you think about me  ->  nevermind=false putBack=null
+what do you think of me  ->  nevermind=false putBack=null
+am i annoying  ->  nevermind=false putBack=null
+do you trust me  ->  nevermind=false putBack=null
+are you mad at me  ->  nevermind=false putBack=null
+what do you think about it  ->  nevermind=false putBack=null
+is that dangerous  ->  nevermind=false putBack=null
+do you like my base  ->  nevermind=false putBack=null
+what do you think of this place  ->  nevermind=false putBack=null
+what should i do  ->  nevermind=false putBack=null
+im bored what should i do  ->  nevermind=false putBack=null
+here have a cookie  ->  nevermind=false putBack=null
+this is for you  ->  nevermind=false putBack=null
+i got you a flower  ->  nevermind=false putBack=null
+what is 64 times 9  ->  nevermind=false putBack=null
+how many stacks is 300 ender pearls  ->  nevermind=false putBack=null
+my nether coords  ->  nevermind=false putBack=null
+how far is 100 64 -300  ->  nevermind=false putBack=null
+is it safe here  ->  nevermind=false putBack=null
+were cool  ->  nevermind=false putBack=null
+my nigga  ->  nevermind=false putBack=null
+thanks my nigga  ->  nevermind=false putBack=null
+love you nigga  ->  nevermind=false putBack=null
+ayy my bro wisp  ->  nevermind=false putBack=null
+wisp ur the goat bruh  ->  nevermind=false putBack=null
+thx nigga  ->  nevermind=false putBack=null
+my niga  ->  nevermind=false putBack=null
+mah nigguh  ->  nevermind=false putBack=null
+shut the fuck up nigga  ->  nevermind=false putBack=null
+fuck off nigga  ->  nevermind=false putBack=null
+stfu bruh  ->  nevermind=false putBack=null
+nigga go away  ->  nevermind=false putBack=null
+yo nigga  ->  nevermind=false putBack=null
+ayo my nigga wisp  ->  nevermind=false putBack=null
+wisp sort my stuff out  ->  nevermind=false putBack=null
+sort out my inventory  ->  nevermind=false putBack=null
+sort through my inventory  ->  nevermind=false putBack=null
+sort my bag  ->  nevermind=false putBack=null
+sort my backpack  ->  nevermind=false putBack=null
+sort my junk  ->  nevermind=false putBack=null
+sort all my items  ->  nevermind=false putBack=null
+sort everything i have  ->  nevermind=false putBack=null
+can you sort my inventory please  ->  nevermind=false putBack=null
+could you sort my items  ->  nevermind=false putBack=null
+wisp please sort my loot  ->  nevermind=false putBack=null
+go sort my stuff  ->  nevermind=false putBack=null
+sort my stuff into chests  ->  nevermind=false putBack=null
+sort this mess  ->  nevermind=false putBack=null
+sort my things  ->  nevermind=false putBack=null
+organise my inventory  ->  nevermind=false putBack=null
+organize my stuff  ->  nevermind=false putBack=null
+organize my items please  ->  nevermind=false putBack=null
+wisp organise my loot  ->  nevermind=false putBack=null
+tidy my inventory  ->  nevermind=false putBack=null
+tidy up my stuff  ->  nevermind=false putBack=null
+tidy my bag  ->  nevermind=false putBack=null
+clean up my inventory  ->  nevermind=false putBack=null
+clean out my inventory  ->  nevermind=false putBack=null
+clear out my inventory  ->  nevermind=false putBack=null
+clear my inventory out  ->  nevermind=false putBack=null
+declutter my bag  ->  nevermind=false putBack=null
+put my stuff in the chests  ->  nevermind=false putBack=null
+store my stuff  ->  nevermind=false putBack=null
+store my items in chests  ->  nevermind=false putBack=null
+put my loot away  ->  nevermind=false putBack=null
+put everything away  ->  nevermind=false putBack=null
+stash my stuff  ->  nevermind=false putBack=null
+stash my loot  ->  nevermind=false putBack=null
+stash my inventory  ->  nevermind=false putBack=null
+stash everything  ->  nevermind=false putBack=null
+wisp stash my junk  ->  nevermind=false putBack=null
+file my items away  ->  nevermind=false putBack=null
+file my stuff  ->  nevermind=false putBack=null
+my inventory is a mess sort it  ->  nevermind=false putBack=null
+my bag is full put it away  ->  nevermind=false putBack=null
+i have too much stuff sort it  ->  nevermind=false putBack=null
+wisp my inventory is full  ->  nevermind=false putBack=null
+wisp make space in my inventory  ->  nevermind=false putBack=null
+free up my inventory  ->  nevermind=false putBack=null
+free up some space in my bag  ->  nevermind=false putBack=null
+dump my stuff in chests  ->  nevermind=false putBack=null
+dump my loot into storage  ->  nevermind=false putBack=null
+empty my inventory into chests  ->  nevermind=false putBack=null
+empty my bag into the chests  ->  nevermind=false putBack=null
+unload my inventory  ->  nevermind=false putBack=null
+unload my stuff  ->  nevermind=false putBack=null
+offload my stuff  ->  nevermind=false putBack=null
+offload my items  ->  nevermind=false putBack=null
+deposit my items  ->  nevermind=false putBack=null
+deposit my stuff into chests  ->  nevermind=false putBack=null
+deposit my loot  ->  nevermind=false putBack=null
+wisp take my stuff to the chests  ->  nevermind=false putBack=null
+take my stuff to storage  ->  nevermind=false putBack=null
+carry my loot to the chests  ->  nevermind=false putBack=null
+move my stuff to chests  ->  nevermind=false putBack=null
+move my items into storage  ->  nevermind=false putBack=null
+send my stuff to the chests  ->  nevermind=false putBack=null
+throw my stuff in the chests  ->  nevermind=false putBack=null
+pack my stuff away  ->  nevermind=false putBack=null
+wisp pack away my items  ->  nevermind=false putBack=null
+sort this chest  ->  nevermind=false putBack=null
+sort that chest  ->  nevermind=false putBack=null
+sort the chest  ->  nevermind=false putBack=null
+sort my chests  ->  nevermind=false putBack=null
+sort this barrel  ->  nevermind=false putBack=null
+sort this storage  ->  nevermind=false putBack=null
+sort this container  ->  nevermind=false putBack=null
+sort my storage  ->  nevermind=false putBack=null
+sort what is in this chest  ->  nevermind=false putBack=null
+sort out this chest  ->  nevermind=false putBack=null
+organise this chest  ->  nevermind=false putBack=null
+organize this chest  ->  nevermind=false putBack=null
+organize the chest please  ->  nevermind=false putBack=null
+organise my chests  ->  nevermind=false putBack=null
+tidy this chest  ->  nevermind=false putBack=null
+tidy up this chest  ->  nevermind=false putBack=null
+clean up this chest  ->  nevermind=false putBack=null
+clean this chest  ->  nevermind=false putBack=null
+declutter this chest  ->  nevermind=false putBack=null
+wisp sort the chest in front of me  ->  nevermind=false putBack=null
+wisp can you sort this box  ->  nevermind=false putBack=null
+sort this crate  ->  nevermind=false putBack=null
+sort my shulker  ->  nevermind=false putBack=null
+sort this shulker box  ->  nevermind=false putBack=null
+sort the barrel  ->  nevermind=false putBack=null
+wisp put my stuff away  ->  nevermind=false putBack=null
+please put my stuff away  ->  nevermind=false putBack=null
+put my things away  ->  nevermind=false putBack=null
+can you put my stuff away  ->  nevermind=false putBack=null
+wisp get me some iron  ->  nevermind=false putBack=null
+grab me some food  ->  nevermind=false putBack=null
+bring me my pickaxe  ->  nevermind=false putBack=null
+get me my sword  ->  nevermind=false putBack=null
+wisp get me 3 stacks of cobblestone  ->  nevermind=false putBack=null
+i need 20 oak logs  ->  nevermind=false putBack=null
+can you grab me a bow  ->  nevermind=false putBack=null
+wisp restock my arrows  ->  nevermind=false putBack=null
+could you bring me some torches  ->  nevermind=false putBack=null
+go get me some bread  ->  nevermind=false putBack=null
+wisp come to me  ->  nevermind=false putBack=null
+come over here wisp  ->  nevermind=false putBack=null
+wisp where are you  ->  nevermind=false putBack=null
+wisp i need you  ->  nevermind=false putBack=null
+come back to me  ->  nevermind=false putBack=null
+wisp stop that  ->  nevermind=false putBack=null
+wisp cancel  ->  nevermind=true putBack=null
+wisp nevermind stop  ->  nevermind=false putBack=null
+forget it wisp stop  ->  nevermind=false putBack=null
+wisp stop what you are doing  ->  nevermind=false putBack=null
+wisp undo that  ->  nevermind=true putBack=null
+wisp put it back  ->  nevermind=false putBack=[]
+wisp undo what you just did  ->  nevermind=false putBack=null
+wisp give me my stuff back  ->  nevermind=false putBack=null
+hello wisp  ->  nevermind=false putBack=null
+hey wisp whats up  ->  nevermind=false putBack=null
+yo wisp  ->  nevermind=false putBack=null
+hi there wisp  ->  nevermind=false putBack=null
+heya wisp  ->  nevermind=false putBack=null
+good morning wisp  ->  nevermind=false putBack=null
+good evening wisp  ->  nevermind=false putBack=null
+sup wisp  ->  nevermind=false putBack=null
+hiya wisp how are you doing  ->  nevermind=false putBack=null
+oh hey wisp  ->  nevermind=false putBack=null
+wisp hello  ->  nevermind=false putBack=null
+ayo wisp  ->  nevermind=false putBack=null
+thanks wisp  ->  nevermind=false putBack=null
+thank you wisp  ->  nevermind=false putBack=null
+thx wisp  ->  nevermind=false putBack=null
+ty wisp  ->  nevermind=false putBack=null
+wisp thanks a lot  ->  nevermind=false putBack=null
+thanks so much wisp  ->  nevermind=false putBack=null
+appreciate it wisp  ->  nevermind=false putBack=null
+wisp you are the best thank you  ->  nevermind=false putBack=null
+cheers wisp  ->  nevermind=false putBack=null
+nice one wisp thanks  ->  nevermind=false putBack=null
+thanks for the help wisp  ->  nevermind=false putBack=null
+thank you so much wisp  ->  nevermind=false putBack=null
+wisp i appreciate you  ->  nevermind=false putBack=null
+much appreciated wisp  ->  nevermind=false putBack=null
+sorry wisp  ->  nevermind=false putBack=null
+wisp im sorry  ->  nevermind=false putBack=null
+i apologize wisp  ->  nevermind=false putBack=null
+my bad wisp  ->  nevermind=false putBack=null
+wisp i didnt mean that  ->  nevermind=true putBack=null
+sorry about that wisp  ->  nevermind=false putBack=null
+forgive me wisp  ->  nevermind=false putBack=null
+im really sorry wisp  ->  nevermind=false putBack=null
+bye wisp  ->  nevermind=false putBack=null
+goodbye wisp  ->  nevermind=false putBack=null
+see you later wisp  ->  nevermind=false putBack=null
+wisp see ya  ->  nevermind=false putBack=null
+gotta go wisp bye  ->  nevermind=false putBack=null
+cya wisp  ->  nevermind=false putBack=null
+later wisp  ->  nevermind=false putBack=null
+im heading out wisp  ->  nevermind=false putBack=null
+good night wisp  ->  nevermind=false putBack=null
+wisp im logging off  ->  nevermind=false putBack=null
+wisp come here  ->  nevermind=false putBack=null
+wisp come to me please  ->  nevermind=false putBack=null
+come here wisp  ->  nevermind=false putBack=null
+wisp get over here  ->  nevermind=false putBack=null
+wisp i need you here  ->  nevermind=false putBack=null
+wisp where did you go  ->  nevermind=false putBack=null
+wisp come back  ->  nevermind=false putBack=null
+come closer wisp  ->  nevermind=false putBack=null
+wisp over here  ->  nevermind=false putBack=null
+wisp stay here  ->  nevermind=false putBack=null
+wisp wait here  ->  nevermind=false putBack=null
+stay wisp  ->  nevermind=false putBack=null
+wisp dont move  ->  nevermind=false putBack=null
+wisp hold still  ->  nevermind=false putBack=null
+wisp wait for me  ->  nevermind=false putBack=null
+wisp stay put  ->  nevermind=false putBack=null
+wisp stay right there  ->  nevermind=false putBack=null
+wisp stop  ->  nevermind=false putBack=null
+wisp stop it  ->  nevermind=false putBack=null
+wisp cancel that  ->  nevermind=true putBack=null
+wisp abort  ->  nevermind=false putBack=null
+wisp nevermind  ->  nevermind=true putBack=null
+wisp forget it  ->  nevermind=true putBack=null
+wisp stop doing that  ->  nevermind=false putBack=null
+wisp halt  ->  nevermind=false putBack=null
+wisp shut up  ->  nevermind=false putBack=null
+wisp be quiet  ->  nevermind=false putBack=null
+wisp quiet please  ->  nevermind=false putBack=null
+wisp stop talking  ->  nevermind=false putBack=null
+wisp hush  ->  nevermind=false putBack=null
+wisp zip it  ->  nevermind=false putBack=null
+wisp enough talking  ->  nevermind=false putBack=null
+wisp too much chatter  ->  nevermind=false putBack=null
+wisp can you stop talking  ->  nevermind=false putBack=null
+wisp please be quiet  ->  nevermind=false putBack=null
+wisp go away  ->  nevermind=false putBack=null
+wisp leave me alone  ->  nevermind=false putBack=null
+wisp disappear  ->  nevermind=false putBack=null
+wisp scram  ->  nevermind=false putBack=null
+wisp get lost  ->  nevermind=false putBack=null
+wisp i want to be alone  ->  nevermind=false putBack=null
+wisp vanish  ->  nevermind=false putBack=null
+wisp go home  ->  nevermind=false putBack=null
+wisp leave  ->  nevermind=false putBack=null
+wisp please go away  ->  nevermind=false putBack=null
+where is my bed  ->  nevermind=false putBack=null
+wisp where is my home  ->  nevermind=false putBack=null
+wisp which way is my bed  ->  nevermind=false putBack=null
+wisp point me home  ->  nevermind=false putBack=null
+wisp where is my spawn  ->  nevermind=false putBack=null
+wisp take me to my bed  ->  nevermind=false putBack=null
+wisp how do i get home  ->  nevermind=false putBack=null
+wisp where is my base  ->  nevermind=false putBack=null
+wisp where did i die  ->  nevermind=false putBack=null
+wisp where is my grave  ->  nevermind=false putBack=null
+wisp where are my things i died  ->  nevermind=false putBack=null
+wisp where is my death pile  ->  nevermind=false putBack=null
+wisp find my death spot  ->  nevermind=false putBack=null
+wisp where is my stuff i died  ->  nevermind=false putBack=null
+wisp what time is it  ->  nevermind=false putBack=null
+wisp is it day or night  ->  nevermind=false putBack=null
+wisp how long until morning  ->  nevermind=false putBack=null
+wisp when is sunset  ->  nevermind=false putBack=null
+wisp what is the time  ->  nevermind=false putBack=null
+wisp is it dark out  ->  nevermind=false putBack=null
+wisp is it raining  ->  nevermind=false putBack=null
+wisp whats the weather like  ->  nevermind=false putBack=null
+wisp will it rain  ->  nevermind=false putBack=null
+wisp is a storm coming  ->  nevermind=false putBack=null
+wisp is it thundering  ->  nevermind=false putBack=null
+wisp how is the weather  ->  nevermind=false putBack=null
+wisp where am i  ->  nevermind=false putBack=null
+wisp what are my coordinates  ->  nevermind=false putBack=null
+wisp whats my position  ->  nevermind=false putBack=null
+wisp what are my coords  ->  nevermind=false putBack=null
+wisp which biome am i in  ->  nevermind=false putBack=null
+wisp what biome is this  ->  nevermind=false putBack=null
+wisp where are we  ->  nevermind=false putBack=null
+wisp is anything dangerous nearby  ->  nevermind=false putBack=null
+wisp any threats nearby  ->  nevermind=false putBack=null
+wisp is it safe here  ->  nevermind=false putBack=null
+wisp are there enemies near me  ->  nevermind=false putBack=null
+wisp anything hostile around  ->  nevermind=false putBack=null
+wisp should i be worried  ->  nevermind=false putBack=null
+wisp what mobs are around  ->  nevermind=false putBack=null
+wisp what is nearby  ->  nevermind=false putBack=null
+wisp what monsters are near me  ->  nevermind=false putBack=null
+wisp list mobs around me  ->  nevermind=false putBack=null
+wisp help  ->  nevermind=false putBack=null
+wisp what can you do  ->  nevermind=false putBack=null
+wisp what commands do you have  ->  nevermind=false putBack=null
+wisp how do i use you  ->  nevermind=false putBack=null
+wisp help me understand you  ->  nevermind=false putBack=null
+wisp what are you capable of  ->  nevermind=false putBack=null
+wisp show me what you can do  ->  nevermind=false putBack=null
+wisp tell me what you can do  ->  nevermind=false putBack=null
+wisp tell me a joke  ->  nevermind=false putBack=null
+wisp say something funny  ->  nevermind=false putBack=null
+wisp make me laugh  ->  nevermind=false putBack=null
+wisp got any jokes  ->  nevermind=false putBack=null
+wisp joke please  ->  nevermind=false putBack=null
+wisp how are you  ->  nevermind=false putBack=null
+wisp how are you feeling  ->  nevermind=false putBack=null
+wisp how are you doing today  ->  nevermind=false putBack=null
+wisp you good  ->  nevermind=false putBack=null
+wisp how is it going  ->  nevermind=false putBack=null
+wisp are you okay  ->  nevermind=false putBack=null
+wisp who are you  ->  nevermind=false putBack=null
+wisp what are you  ->  nevermind=false putBack=null
+wisp what is your name  ->  nevermind=false putBack=null
+wisp who made you  ->  nevermind=false putBack=null
+wisp introduce yourself  ->  nevermind=false putBack=null
+wisp who is online  ->  nevermind=false putBack=null
+wisp who else is on  ->  nevermind=false putBack=null
+wisp list the players  ->  nevermind=false putBack=null
+wisp who is on the server  ->  nevermind=false putBack=null
+wisp are there other players online  ->  nevermind=false putBack=null
+wisp who is next  ->  nevermind=false putBack=null
+wisp what boss is next  ->  nevermind=false putBack=null
+wisp what should i fight next  ->  nevermind=false putBack=null
+wisp what is left  ->  nevermind=false putBack=null
+wisp whats my next boss  ->  nevermind=false putBack=null
+wisp give me a hint about the next boss  ->  nevermind=false putBack=null
+wisp how many bosses have i beaten  ->  nevermind=false putBack=null
+wisp how many bosses did i kill  ->  nevermind=false putBack=null
+wisp what bosses have i killed  ->  nevermind=false putBack=null
+wisp which bosses have i beaten  ->  nevermind=false putBack=null
+wisp how far along am i  ->  nevermind=false putBack=null
+wisp what is my boss progress  ->  nevermind=false putBack=null
+wisp undo that  ->  nevermind=true putBack=null
+wisp undo  ->  nevermind=true putBack=null
+wisp undo the last thing  ->  nevermind=false putBack=null
+wisp put it all back  ->  nevermind=false putBack=[]
+wisp take that back  ->  nevermind=true putBack=[]
+wisp revert that  ->  nevermind=true putBack=null
+wisp stop picking up my drops  ->  nevermind=false putBack=null
+wisp dont collect my items  ->  nevermind=false putBack=null
+wisp stop collecting loot  ->  nevermind=false putBack=null
+wisp leave my drops alone  ->  nevermind=false putBack=null
+wisp pick up my drops again  ->  nevermind=false putBack=null
+wisp you can collect loot again  ->  nevermind=false putBack=null
+wisp start picking up stuff again  ->  nevermind=false putBack=null
+wisp stop healing me  ->  nevermind=false putBack=null
+wisp dont help me  ->  nevermind=false putBack=null
+wisp no more healing  ->  nevermind=false putBack=null
+wisp you can heal me again  ->  nevermind=false putBack=null
+wisp help me again  ->  nevermind=false putBack=null
+wisp go back to normal  ->  nevermind=false putBack=null
+wisp carry on  ->  nevermind=false putBack=null
+wisp get me some wood  ->  nevermind=false putBack=null
+wisp bring me iron  ->  nevermind=false putBack=null
+wisp grab me a pickaxe  ->  nevermind=false putBack=null
+wisp fetch me food  ->  nevermind=false putBack=null
+wisp go get my sword  ->  nevermind=false putBack=null
+wisp pick that up  ->  nevermind=false putBack=null
+wisp grab my drops  ->  nevermind=false putBack=null
+wisp collect my loot  ->  nevermind=false putBack=null
+wisp bring me some torches  ->  nevermind=false putBack=null
+wisp get me 10 arrows  ->  nevermind=false putBack=null
+wisp put my stuff away  ->  nevermind=false putBack=null
+wisp stash my things  ->  nevermind=false putBack=null
+wisp store my loot  ->  nevermind=false putBack=null
+wisp put everything in the chests  ->  nevermind=false putBack=null
+wisp send my junk to storage  ->  nevermind=false putBack=null
+wisp store everything  ->  nevermind=false putBack=null
+wisp put my items in the chest  ->  nevermind=false putBack=null
+wisp stash all my stuff  ->  nevermind=false putBack=null
+wisp sort this chest  ->  nevermind=false putBack=null
+wisp organise this chest  ->  nevermind=false putBack=null
+wisp clean this chest up  ->  nevermind=false putBack=null
+wisp tidy the chest  ->  nevermind=false putBack=null
+wisp sort that barrel  ->  nevermind=false putBack=null
+wisp can you sort this chest for me  ->  nevermind=false putBack=null
+wisp sort my inventory  ->  nevermind=false putBack=null
+wisp organise my inventory  ->  nevermind=false putBack=null
+wisp sort my items  ->  nevermind=false putBack=null
+wisp sort my loot please  ->  nevermind=false putBack=null
+wisp tidy up my inventory  ->  nevermind=false putBack=null
+wisp sort my stuff  ->  nevermind=false putBack=null
+yes wisp  ->  nevermind=false putBack=null
+yeah wisp  ->  nevermind=false putBack=null
+yep  ->  nevermind=false putBack=null
+yes please wisp  ->  nevermind=false putBack=null
+sure wisp  ->  nevermind=false putBack=null
+do it wisp  ->  nevermind=false putBack=null
+no wisp  ->  nevermind=false putBack=null
+nope  ->  nevermind=false putBack=null
+no thanks wisp  ->  nevermind=false putBack=null
+no dont do that wisp  ->  nevermind=true putBack=null
+lol wisp  ->  nevermind=false putBack=null
+haha wisp  ->  nevermind=false putBack=null
+wisp thats funny  ->  nevermind=false putBack=null
+lmao wisp  ->  nevermind=false putBack=null
+ok wisp  ->  nevermind=false putBack=null
+okay wisp  ->  nevermind=false putBack=null
+alright wisp  ->  nevermind=false putBack=null
+got it wisp  ->  nevermind=false putBack=null
+cool wisp  ->  nevermind=false putBack=null
+sounds good wisp  ->  nevermind=false putBack=null
+wisp you are stupid  ->  nevermind=false putBack=null
+wisp youre useless  ->  nevermind=false putBack=null
+wisp you suck  ->  nevermind=false putBack=null
+wisp i hate you  ->  nevermind=false putBack=null
+wisp you are dumb  ->  nevermind=false putBack=null
+wisp youre the worst  ->  nevermind=false putBack=null
+can you list the bosses i beat pls  ->  nevermind=false putBack=null
+can you what bosses have i defeated wisp  ->  nevermind=false putBack=null
+could you how many bosses have i defeated wisp  ->  nevermind=false putBack=null
+could you which bosses have i beaten thanks  ->  nevermind=false putBack=null
+hey wisp can you how many bosses have i beaten now  ->  nevermind=false putBack=null
+hey wisp how many bosses did i kill please  ->  nevermind=false putBack=null
+how far along am i  ->  nevermind=false putBack=null
+how many bosses are left  ->  nevermind=false putBack=null
+how many bosses did i kill  ->  nevermind=false putBack=null
+how many bosses have i beaten  ->  nevermind=false putBack=null
+how many bosses have i defeated  ->  nevermind=false putBack=null
+list the bosses i beat  ->  nevermind=false putBack=null
+ok wisp how many bosses did i kill wisp  ->  nevermind=false putBack=null
+ok wisp what is my boss progress for me  ->  nevermind=false putBack=null
+ok wisp what is my boss progress wisp  ->  nevermind=false putBack=null
+please how many bosses are left pls  ->  nevermind=false putBack=null
+please how many bosses have i beaten for me  ->  nevermind=false putBack=null
+please what bosses have i killed  ->  nevermind=false putBack=null
+pls what bosses have i killed when you can  ->  nevermind=false putBack=null
+what bosses have i defeated  ->  nevermind=false putBack=null
+what bosses have i killed  ->  nevermind=false putBack=null
+what is my boss progress  ->  nevermind=false putBack=null
+which bosses have i beaten  ->  nevermind=false putBack=null
+wisp can you how many bosses did i kill please  ->  nevermind=false putBack=null
+wisp can you how many bosses have i defeated for me  ->  nevermind=false putBack=null
+wisp can you what is my boss progress pls  ->  nevermind=false putBack=null
+wisp could you list the bosses i beat  ->  nevermind=false putBack=null
+wisp could you which bosses have i beaten pls  ->  nevermind=false putBack=null
+wisp go list the bosses i beat for me  ->  nevermind=false putBack=null
+wisp go what bosses have i killed please  ->  nevermind=false putBack=null
+wisp how many bosses have i beaten when you can  ->  nevermind=false putBack=null
+wisp what bosses have i defeated wisp  ->  nevermind=false putBack=null
+wisp which bosses have i beaten now  ->  nevermind=false putBack=null
+wisp would you how far along am i bro  ->  nevermind=false putBack=null
+wisp would you how far along am i now  ->  nevermind=false putBack=null
+wisp would you how many bosses are left bro  ->  nevermind=false putBack=null
+wisp would you how many bosses have i defeated wisp  ->  nevermind=false putBack=null
+wisp would you what bosses have i defeated bro  ->  nevermind=false putBack=null
+come back  ->  nevermind=false putBack=null
+come back to me  ->  nevermind=false putBack=null
+come closer  ->  nevermind=false putBack=null
+come here  ->  nevermind=false putBack=null
+come over here  ->  nevermind=false putBack=null
+come over here bro  ->  nevermind=false putBack=null
+come to me  ->  nevermind=false putBack=null
+get over here  ->  nevermind=false putBack=null
+hey wisp over here  ->  nevermind=false putBack=null
+i need you here  ->  nevermind=false putBack=null
+ok wisp where are you for me  ->  nevermind=false putBack=null
+over here  ->  nevermind=false putBack=null
+over here now  ->  nevermind=false putBack=null
+please come back to me  ->  nevermind=false putBack=null
+please get over here when you can  ->  nevermind=false putBack=null
+pls come back to me now  ->  nevermind=false putBack=null
+pls come over here for me  ->  nevermind=false putBack=null
+where are you  ->  nevermind=false putBack=null
+wisp come back when you can  ->  nevermind=false putBack=null
+wisp come back wisp  ->  nevermind=false putBack=null
+wisp come closer bro  ->  nevermind=false putBack=null
+wisp come closer please  ->  nevermind=false putBack=null
+wisp come here  ->  nevermind=false putBack=null
+wisp come here for me  ->  nevermind=false putBack=null
+wisp come to me please  ->  nevermind=false putBack=null
+wisp get over here  ->  nevermind=false putBack=null
+wisp i need you here please  ->  nevermind=false putBack=null
+wisp i need you here when you can  ->  nevermind=false putBack=null
+wisp please come to me for me  ->  nevermind=false putBack=null
+wisp please i need you here for me  ->  nevermind=false putBack=null
+yo wisp come to me when you can  ->  nevermind=false putBack=null
+yo wisp where are you please  ->  nevermind=false putBack=null
+bring me a bow  ->  nevermind=false putBack=null
+bring me a bow wisp  ->  nevermind=false putBack=null
+bring me bread  ->  nevermind=false putBack=null
+bring me some food  ->  nevermind=false putBack=null
+bring me some food pls  ->  nevermind=false putBack=null
+bring me torches  ->  nevermind=false putBack=null
+bring me torches now  ->  nevermind=false putBack=null
+can you bring me bread when you can  ->  nevermind=false putBack=null
+can you bring me some food bro  ->  nevermind=false putBack=null
+can you pick that up for me  ->  nevermind=false putBack=null
+collect my drops  ->  nevermind=false putBack=null
+could you get me iron  ->  nevermind=false putBack=null
+fetch my sword  ->  nevermind=false putBack=null
+get me 10 arrows  ->  nevermind=false putBack=null
+get me 10 arrows for me  ->  nevermind=false putBack=null
+get me iron  ->  nevermind=false putBack=null
+get me iron pls  ->  nevermind=false putBack=null
+get me some wood  ->  nevermind=false putBack=null
+go get my drops  ->  nevermind=false putBack=null
+grab me a pickaxe  ->  nevermind=false putBack=null
+grab me diamonds  ->  nevermind=false putBack=null
+grab my loot  ->  nevermind=false putBack=null
+hey wisp bring me some food please  ->  nevermind=false putBack=null
+hey wisp can you grab my loot now  ->  nevermind=false putBack=null
+hey wisp fetch my sword when you can  ->  nevermind=false putBack=null
+hey wisp get me 10 arrows thanks  ->  nevermind=false putBack=null
+hey wisp grab me a pickaxe please  ->  nevermind=false putBack=null
+hey wisp grab me diamonds  ->  nevermind=false putBack=null
+ok wisp collect my drops for me  ->  nevermind=false putBack=null
+ok wisp grab me a pickaxe bro  ->  nevermind=false putBack=null
+pick that up  ->  nevermind=false putBack=null
+please collect my drops now  ->  nevermind=false putBack=null
+please get me iron pls  ->  nevermind=false putBack=null
+please grab me diamonds now  ->  nevermind=false putBack=null
+pls fetch my sword thanks  ->  nevermind=false putBack=null
+pls fetch my sword when you can  ->  nevermind=false putBack=null
+pls grab me diamonds now  ->  nevermind=false putBack=null
+pls grab my loot thanks  ->  nevermind=false putBack=null
+restock my arrows  ->  nevermind=false putBack=null
+wisp can you collect my drops wisp  ->  nevermind=false putBack=null
+wisp could you go get my drops now  ->  nevermind=false putBack=null
+wisp get me some wood please  ->  nevermind=false putBack=null
+wisp go go get my drops wisp  ->  nevermind=false putBack=null
+wisp please bring me a bow  ->  nevermind=false putBack=null
+wisp please bring me bread bro  ->  nevermind=false putBack=null
+wisp please go get my drops when you can  ->  nevermind=false putBack=null
+wisp please pick that up bro  ->  nevermind=false putBack=null
+wisp please pick that up for me  ->  nevermind=false putBack=null
+wisp would you get me some wood wisp  ->  nevermind=false putBack=null
+wisp would you grab me a pickaxe bro  ->  nevermind=false putBack=null
+wisp would you restock my arrows pls  ->  nevermind=false putBack=null
+yo wisp bring me torches thanks  ->  nevermind=false putBack=null
+yo wisp get me some wood thanks  ->  nevermind=false putBack=null
+bye  ->  nevermind=false putBack=null
+cya  ->  nevermind=false putBack=null
+good night  ->  nevermind=false putBack=null
+goodbye  ->  nevermind=false putBack=null
+gotta go  ->  nevermind=false putBack=null
+hey wisp cya  ->  nevermind=false putBack=null
+hey wisp im logging off pls  ->  nevermind=false putBack=null
+hey wisp see ya  ->  nevermind=false putBack=null
+im logging off  ->  nevermind=false putBack=null
+later  ->  nevermind=false putBack=null
+ok wisp good night  ->  nevermind=false putBack=null
+please im logging off  ->  nevermind=false putBack=null
+pls talk to you later  ->  nevermind=false putBack=null
+see ya  ->  nevermind=false putBack=null
+see you later  ->  nevermind=false putBack=null
+talk to you later  ->  nevermind=false putBack=null
+wisp bye bro  ->  nevermind=false putBack=null
+wisp bye pls  ->  nevermind=false putBack=null
+wisp bye wisp  ->  nevermind=false putBack=null
+wisp good night  ->  nevermind=false putBack=null
+wisp goodbye  ->  nevermind=false putBack=null
+wisp gotta go  ->  nevermind=false putBack=null
+wisp gotta go bro  ->  nevermind=false putBack=null
+wisp gotta go please  ->  nevermind=false putBack=null
+wisp later  ->  nevermind=false putBack=null
+wisp later please  ->  nevermind=false putBack=null
+wisp see ya  ->  nevermind=false putBack=null
+wisp see ya please  ->  nevermind=false putBack=null
+wisp see you later  ->  nevermind=false putBack=null
+wisp see you later pls  ->  nevermind=false putBack=null
+wisp talk to you later  ->  nevermind=false putBack=null
+yo wisp cya  ->  nevermind=false putBack=null
+begone  ->  nevermind=false putBack=null
+disappear  ->  nevermind=false putBack=null
+get lost  ->  nevermind=false putBack=null
+go away  ->  nevermind=false putBack=null
+go home  ->  nevermind=false putBack=null
+go home please  ->  nevermind=false putBack=null
+hey wisp get lost bro  ->  nevermind=false putBack=null
+hey wisp scram now  ->  nevermind=false putBack=null
+leave  ->  nevermind=false putBack=null
+leave me alone  ->  nevermind=false putBack=null
+ok wisp shoo when you can  ->  nevermind=false putBack=null
+ok wisp vanish for me  ->  nevermind=false putBack=null
+please go home for me  ->  nevermind=false putBack=null
+scram  ->  nevermind=false putBack=null
+shoo  ->  nevermind=false putBack=null
+vanish  ->  nevermind=false putBack=null
+wisp begone  ->  nevermind=false putBack=null
+wisp begone for me  ->  nevermind=false putBack=null
+wisp disappear pls  ->  nevermind=false putBack=null
+wisp disappear thanks  ->  nevermind=false putBack=null
+wisp get lost pls  ->  nevermind=false putBack=null
+wisp get lost when you can  ->  nevermind=false putBack=null
+wisp go away please  ->  nevermind=false putBack=null
+wisp leave me alone bro  ->  nevermind=false putBack=null
+wisp leave me alone now  ->  nevermind=false putBack=null
+wisp leave thanks  ->  nevermind=false putBack=null
+wisp leave when you can  ->  nevermind=false putBack=null
+wisp please go away when you can  ->  nevermind=false putBack=null
+wisp please scram wisp  ->  nevermind=false putBack=null
+wisp scram bro  ->  nevermind=false putBack=null
+wisp shoo when you can  ->  nevermind=false putBack=null
+wisp vanish for me  ->  nevermind=false putBack=null
+yo wisp disappear  ->  nevermind=false putBack=null
+yo wisp go home bro  ->  nevermind=false putBack=null
+yo wisp leave for me  ->  nevermind=false putBack=null
+could you take me to my grave when you can  ->  nevermind=false putBack=null
+could you where is my grave pls  ->  nevermind=false putBack=null
+find my death spot  ->  nevermind=false putBack=null
+find my grave  ->  nevermind=false putBack=null
+hey wisp can you where did i die  ->  nevermind=false putBack=null
+hey wisp i died where is my stuff now  ->  nevermind=false putBack=null
+hey wisp i died where is my stuff wisp  ->  nevermind=false putBack=null
+hey wisp where is my corpse when you can  ->  nevermind=false putBack=null
+i died where is my stuff  ->  nevermind=false putBack=null
+please take me to my grave wisp  ->  nevermind=false putBack=null
+please where did i die now  ->  nevermind=false putBack=null
+pls find my death spot please  ->  nevermind=false putBack=null
+pls where did i die for me  ->  nevermind=false putBack=null
+pls where is my stuff from when i died for me  ->  nevermind=false putBack=null
+take me to my grave  ->  nevermind=false putBack=null
+where are my things i died with  ->  nevermind=false putBack=null
+where did i die  ->  nevermind=false putBack=null
+where is my corpse  ->  nevermind=false putBack=null
+where is my death pile  ->  nevermind=false putBack=null
+where is my grave  ->  nevermind=false putBack=null
+where is my stuff from when i died  ->  nevermind=false putBack=null
+wisp can you find my grave pls  ->  nevermind=false putBack=null
+wisp can you where are my things i died with please  ->  nevermind=false putBack=null
+wisp could you where is my death pile  ->  nevermind=false putBack=null
+wisp could you where is my grave bro  ->  nevermind=false putBack=null
+wisp could you where is my grave now  ->  nevermind=false putBack=null
+wisp go find my death spot  ->  nevermind=false putBack=null
+wisp go take me to my grave now  ->  nevermind=false putBack=null
+wisp go where is my corpse bro  ->  nevermind=false putBack=null
+wisp go where is my corpse thanks  ->  nevermind=false putBack=null
+wisp please find my death spot bro  ->  nevermind=false putBack=null
+wisp please where is my death pile wisp  ->  nevermind=false putBack=null
+wisp please where is my stuff from when i died please  ->  nevermind=false putBack=null
+wisp where is my death pile wisp  ->  nevermind=false putBack=null
+wisp where is my stuff from when i died when you can  ->  nevermind=false putBack=null
+wisp would you find my grave when you can  ->  nevermind=false putBack=null
+yo wisp i died where is my stuff bro  ->  nevermind=false putBack=null
+yo wisp where are my things i died with thanks  ->  nevermind=false putBack=null
+good evening  ->  nevermind=false putBack=null
+good morning  ->  nevermind=false putBack=null
+hello  ->  nevermind=false putBack=null
+hey  ->  nevermind=false putBack=null
+hey wisp hello  ->  nevermind=false putBack=null
+heya  ->  nevermind=false putBack=null
+hi  ->  nevermind=false putBack=null
+hiya  ->  nevermind=false putBack=null
+ok wisp yo please  ->  nevermind=false putBack=null
+please hey bro  ->  nevermind=false putBack=null
+please heya  ->  nevermind=false putBack=null
+please hi  ->  nevermind=false putBack=null
+please hi wisp  ->  nevermind=false putBack=null
+sup  ->  nevermind=false putBack=null
+wisp good evening  ->  nevermind=false putBack=null
+wisp good morning  ->  nevermind=false putBack=null
+wisp good morning pls  ->  nevermind=false putBack=null
+wisp hello bro  ->  nevermind=false putBack=null
+wisp hey  ->  nevermind=false putBack=null
+wisp hey bro  ->  nevermind=false putBack=null
+wisp heya  ->  nevermind=false putBack=null
+wisp heya bro  ->  nevermind=false putBack=null
+wisp hi bro  ->  nevermind=false putBack=null
+wisp hiya  ->  nevermind=false putBack=null
+wisp sup  ->  nevermind=false putBack=null
+wisp yo  ->  nevermind=false putBack=null
+yo  ->  nevermind=false putBack=null
+yo wisp hiya  ->  nevermind=false putBack=null
+yo wisp sup  ->  nevermind=false putBack=null
+help  ->  nevermind=false putBack=null
+help me understand you  ->  nevermind=false putBack=null
+hey wisp help wisp  ->  nevermind=false putBack=null
+how do i use you  ->  nevermind=false putBack=null
+how do you work  ->  nevermind=false putBack=null
+how do you work pls  ->  nevermind=false putBack=null
+list your commands  ->  nevermind=false putBack=null
+ok wisp what are your features wisp  ->  nevermind=false putBack=null
+please how do i use you  ->  nevermind=false putBack=null
+please how do you work bro  ->  nevermind=false putBack=null
+please show me what you can do  ->  nevermind=false putBack=null
+pls list your commands when you can  ->  nevermind=false putBack=null
+pls what are your features wisp  ->  nevermind=false putBack=null
+pls what commands do you have pls  ->  nevermind=false putBack=null
+show me what you can do  ->  nevermind=false putBack=null
+what are you capable of  ->  nevermind=false putBack=null
+what are your features  ->  nevermind=false putBack=null
+what can you do  ->  nevermind=false putBack=null
+what commands do you have  ->  nevermind=false putBack=null
+what commands do you have wisp  ->  nevermind=false putBack=null
+wisp help bro  ->  nevermind=false putBack=null
+wisp help me understand you for me  ->  nevermind=false putBack=null
+wisp help me understand you pls  ->  nevermind=false putBack=null
+wisp help when you can  ->  nevermind=false putBack=null
+wisp how do i use you  ->  nevermind=false putBack=null
+wisp how do i use you please  ->  nevermind=false putBack=null
+wisp list your commands for me  ->  nevermind=false putBack=null
+wisp show me what you can do now  ->  nevermind=false putBack=null
+wisp show me what you can do when you can  ->  nevermind=false putBack=null
+wisp what are you capable of for me  ->  nevermind=false putBack=null
+wisp what are you capable of please  ->  nevermind=false putBack=null
+wisp what are you capable of pls  ->  nevermind=false putBack=null
+wisp what are your features pls  ->  nevermind=false putBack=null
+wisp what can you do for me  ->  nevermind=false putBack=null
+wisp what can you do when you can  ->  nevermind=false putBack=null
+wisp what can you do wisp  ->  nevermind=false putBack=null
+wisp what commands do you have  ->  nevermind=false putBack=null
+can you where is my base wisp  ->  nevermind=false putBack=null
+can you where is my home bro  ->  nevermind=false putBack=null
+can you where is my home wisp  ->  nevermind=false putBack=null
+could you where is my bed wisp  ->  nevermind=false putBack=null
+hey wisp can you where do i respawn bro  ->  nevermind=false putBack=null
+hey wisp can you where is my base thanks  ->  nevermind=false putBack=null
+hey wisp can you where is my bed wisp  ->  nevermind=false putBack=null
+hey wisp can you where is my spawn pls  ->  nevermind=false putBack=null
+how do i get home  ->  nevermind=false putBack=null
+ok wisp point me home please  ->  nevermind=false putBack=null
+ok wisp where do i respawn when you can  ->  nevermind=false putBack=null
+ok wisp where is my home for me  ->  nevermind=false putBack=null
+please point me home  ->  nevermind=false putBack=null
+please take me home bro  ->  nevermind=false putBack=null
+please where is my spawn pls  ->  nevermind=false putBack=null
+pls how do i get home  ->  nevermind=false putBack=null
+point me home  ->  nevermind=false putBack=null
+take me home  ->  nevermind=false putBack=null
+where do i respawn  ->  nevermind=false putBack=null
+where is my base  ->  nevermind=false putBack=null
+where is my bed  ->  nevermind=false putBack=null
+where is my home  ->  nevermind=false putBack=null
+where is my spawn  ->  nevermind=false putBack=null
+which way is home  ->  nevermind=false putBack=null
+which way is my bed  ->  nevermind=false putBack=null
+wisp can you which way is my bed bro  ->  nevermind=false putBack=null
+wisp could you how do i get home  ->  nevermind=false putBack=null
+wisp could you where is my base real quick  ->  nevermind=false putBack=null
+wisp go how do i get home wisp  ->  nevermind=false putBack=null
+wisp go take me home when you can  ->  nevermind=false putBack=null
+wisp go which way is home please  ->  nevermind=false putBack=null
+wisp please point me home wisp  ->  nevermind=false putBack=null
+wisp where is my spawn for me  ->  nevermind=false putBack=null
+wisp which way is my bed for me  ->  nevermind=false putBack=null
+wisp would you which way is my bed  ->  nevermind=false putBack=null
+yo wisp where is my bed bro  ->  nevermind=false putBack=null
+are you alright  ->  nevermind=false putBack=null
+are you alright now  ->  nevermind=false putBack=null
+are you okay  ->  nevermind=false putBack=null
+can you how are you doing bro  ->  nevermind=false putBack=null
+can you how are you feeling for me  ->  nevermind=false putBack=null
+can you hows it going pls  ->  nevermind=false putBack=null
+can you you good bro  ->  nevermind=false putBack=null
+could you you good now  ->  nevermind=false putBack=null
+hey wisp can you are you alright please  ->  nevermind=false putBack=null
+hey wisp can you how is it going wisp  ->  nevermind=false putBack=null
+hey wisp how you doing  ->  nevermind=false putBack=null
+how are you  ->  nevermind=false putBack=null
+how are you doing  ->  nevermind=false putBack=null
+how are you feeling  ->  nevermind=false putBack=null
+how do you feel  ->  nevermind=false putBack=null
+how is it going  ->  nevermind=false putBack=null
+how you doing  ->  nevermind=false putBack=null
+hows it going  ->  nevermind=false putBack=null
+hows it going when you can  ->  nevermind=false putBack=null
+please how are you doing for me  ->  nevermind=false putBack=null
+please how are you doing wisp  ->  nevermind=false putBack=null
+wisp are you alright wisp  ->  nevermind=false putBack=null
+wisp could you how are you bro  ->  nevermind=false putBack=null
+wisp go how are you now  ->  nevermind=false putBack=null
+wisp how are you feeling now  ->  nevermind=false putBack=null
+wisp how do you feel wisp  ->  nevermind=false putBack=null
+wisp please are you okay pls  ->  nevermind=false putBack=null
+wisp please how are you  ->  nevermind=false putBack=null
+wisp please how is it going bro  ->  nevermind=false putBack=null
+wisp would you how you doing now  ->  nevermind=false putBack=null
+wisp would you how you doing pls  ->  nevermind=false putBack=null
+wisp you good for me  ->  nevermind=false putBack=null
+yo wisp how do you feel now  ->  nevermind=false putBack=null
+you good  ->  nevermind=false putBack=null
+can you know any jokes when you can  ->  nevermind=false putBack=null
+cheer me up with a joke  ->  nevermind=false putBack=null
+could you know any jokes please  ->  nevermind=false putBack=null
+got any jokes  ->  nevermind=false putBack=null
+hey wisp can you cheer me up with a joke bro  ->  nevermind=false putBack=null
+hey wisp can you cheer me up with a joke now  ->  nevermind=false putBack=null
+hey wisp can you say a pun bro  ->  nevermind=false putBack=null
+hey wisp can you tell me a joke pls  ->  nevermind=false putBack=null
+joke please  ->  nevermind=false putBack=null
+know any jokes  ->  nevermind=false putBack=null
+make me laugh  ->  nevermind=false putBack=null
+ok wisp joke please bro  ->  nevermind=false putBack=null
+please make me laugh please  ->  nevermind=false putBack=null
+pls cheer me up with a joke please  ->  nevermind=false putBack=null
+pls got any jokes  ->  nevermind=false putBack=null
+pls joke please now  ->  nevermind=false putBack=null
+pls tell a joke when you can  ->  nevermind=false putBack=null
+say a pun  ->  nevermind=false putBack=null
+say something funny  ->  nevermind=false putBack=null
+tell a joke  ->  nevermind=false putBack=null
+tell me a joke  ->  nevermind=false putBack=null
+tell me a joke please  ->  nevermind=false putBack=null
+tell me something funny  ->  nevermind=false putBack=null
+wisp can you say a pun please  ->  nevermind=false putBack=null
+wisp can you say something funny  ->  nevermind=false putBack=null
+wisp can you tell a joke wisp  ->  nevermind=false putBack=null
+wisp could you make me laugh bro  ->  nevermind=false putBack=null
+wisp go say something funny bro  ->  nevermind=false putBack=null
+wisp please joke please  ->  nevermind=false putBack=null
+wisp say a pun  ->  nevermind=false putBack=null
+wisp say something funny now  ->  nevermind=false putBack=null
+wisp tell me something funny pls  ->  nevermind=false putBack=null
+wisp would you got any jokes for me  ->  nevermind=false putBack=null
+wisp would you make me laugh pls  ->  nevermind=false putBack=null
+wisp would you tell me something funny please  ->  nevermind=false putBack=null
+yo wisp tell me a joke wisp  ->  nevermind=false putBack=null
+any mobs nearby  ->  nevermind=false putBack=null
+are there mobs near me  ->  nevermind=false putBack=null
+hey wisp can you any mobs nearby when you can  ->  nevermind=false putBack=null
+hey wisp can you how many mobs are near real quick  ->  nevermind=false putBack=null
+hey wisp can you what creatures are close real quick  ->  nevermind=false putBack=null
+hey wisp can you whats lurking nearby for me  ->  nevermind=false putBack=null
+hey wisp how many mobs are near wisp  ->  nevermind=false putBack=null
+hey wisp what mobs are close thanks  ->  nevermind=false putBack=null
+how many mobs are near  ->  nevermind=false putBack=null
+list mobs around me  ->  nevermind=false putBack=null
+ok wisp what monsters are near me now  ->  nevermind=false putBack=null
+please list mobs around me  ->  nevermind=false putBack=null
+please what mobs are around for me  ->  nevermind=false putBack=null
+please what mobs are around wisp  ->  nevermind=false putBack=null
+what creatures are close  ->  nevermind=false putBack=null
+what mobs are around  ->  nevermind=false putBack=null
+what mobs are close  ->  nevermind=false putBack=null
+what monsters are near me  ->  nevermind=false putBack=null
+whats lurking nearby  ->  nevermind=false putBack=null
+wisp are there mobs near me  ->  nevermind=false putBack=null
+wisp can you what is around me now  ->  nevermind=false putBack=null
+wisp could you list mobs around me when you can  ->  nevermind=false putBack=null
+wisp could you what mobs are close for me  ->  nevermind=false putBack=null
+wisp go any mobs nearby real quick  ->  nevermind=false putBack=null
+wisp go what mobs are around now  ->  nevermind=false putBack=null
+wisp go whats lurking nearby now  ->  nevermind=false putBack=null
+wisp please list mobs around me when you can  ->  nevermind=false putBack=null
+wisp what creatures are close when you can  ->  nevermind=false putBack=null
+wisp what monsters are near me for me  ->  nevermind=false putBack=null
+wisp whats lurking nearby please  ->  nevermind=false putBack=null
+wisp would you any mobs nearby wisp  ->  nevermind=false putBack=null
+wisp would you what is around me bro  ->  nevermind=false putBack=null
+wisp would you what mobs are close wisp  ->  nevermind=false putBack=null
+yo wisp how many mobs are near for me  ->  nevermind=false putBack=null
+yo wisp what creatures are close pls  ->  nevermind=false putBack=null
+are there other players online  ->  nevermind=false putBack=null
+can you who else is on now  ->  nevermind=false putBack=null
+can you who is here pls  ->  nevermind=false putBack=null
+can you who is online thanks  ->  nevermind=false putBack=null
+can you who is playing please  ->  nevermind=false putBack=null
+could you who is on the server wisp  ->  nevermind=false putBack=null
+could you who is online please  ->  nevermind=false putBack=null
+hey wisp can you who is on the server when you can  ->  nevermind=false putBack=null
+hey wisp who is on the server now  ->  nevermind=false putBack=null
+how many players are on  ->  nevermind=false putBack=null
+list the players  ->  nevermind=false putBack=null
+ok wisp show me the players now  ->  nevermind=false putBack=null
+ok wisp who is here now  ->  nevermind=false putBack=null
+please are there other players online pls  ->  nevermind=false putBack=null
+please how many players are on pls  ->  nevermind=false putBack=null
+show me the players  ->  nevermind=false putBack=null
+who else is on  ->  nevermind=false putBack=null
+who is here  ->  nevermind=false putBack=null
+who is here pls  ->  nevermind=false putBack=null
+who is on the server  ->  nevermind=false putBack=null
+who is online  ->  nevermind=false putBack=null
+who is playing  ->  nevermind=false putBack=null
+wisp could you list the players bro  ->  nevermind=false putBack=null
+wisp could you list the players now  ->  nevermind=false putBack=null
+wisp could you show me the players thanks  ->  nevermind=false putBack=null
+wisp go are there other players online  ->  nevermind=false putBack=null
+wisp go how many players are on thanks  ->  nevermind=false putBack=null
+wisp go show me the players real quick  ->  nevermind=false putBack=null
+wisp go who else is on thanks  ->  nevermind=false putBack=null
+wisp how many players are on bro  ->  nevermind=false putBack=null
+wisp please list the players thanks  ->  nevermind=false putBack=null
+wisp who is online thanks  ->  nevermind=false putBack=null
+wisp who is playing please  ->  nevermind=false putBack=null
+wisp would you are there other players online when you can  ->  nevermind=false putBack=null
+wisp would you who else is on for me  ->  nevermind=false putBack=null
+can you give me a hint about the next boss  ->  nevermind=false putBack=null
+can you what should i fight next bro  ->  nevermind=false putBack=null
+could you what boss is next please  ->  nevermind=false putBack=null
+could you who is next pls  ->  nevermind=false putBack=null
+give me a hint about the next boss  ->  nevermind=false putBack=null
+give me a hint about the next boss when you can  ->  nevermind=false putBack=null
+hey wisp can you give me a hint about the next boss when you can  ->  nevermind=false putBack=null
+hey wisp can you whats my next boss for me  ->  nevermind=false putBack=null
+hey wisp what boss do i need to kill next pls  ->  nevermind=false putBack=null
+ok wisp what boss do i need to kill next real quick  ->  nevermind=false putBack=null
+ok wisp what boss is after this pls  ->  nevermind=false putBack=null
+please what boss do i need to kill next when you can  ->  nevermind=false putBack=null
+please what bosses are left pls  ->  nevermind=false putBack=null
+please what is left  ->  nevermind=false putBack=null
+please what is left now  ->  nevermind=false putBack=null
+pls what boss is next thanks  ->  nevermind=false putBack=null
+what boss do i need to kill next  ->  nevermind=false putBack=null
+what boss is after this  ->  nevermind=false putBack=null
+what boss is next  ->  nevermind=false putBack=null
+what bosses are left  ->  nevermind=false putBack=null
+what is left  ->  nevermind=false putBack=null
+what should i fight next  ->  nevermind=false putBack=null
+whats my next boss  ->  nevermind=false putBack=null
+which boss should i fight  ->  nevermind=false putBack=null
+which boss should i fight now  ->  nevermind=false putBack=null
+who is next  ->  nevermind=false putBack=null
+wisp can you what is left pls  ->  nevermind=false putBack=null
+wisp could you what boss is after this for me  ->  nevermind=false putBack=null
+wisp could you what boss is after this wisp  ->  nevermind=false putBack=null
+wisp go what bosses are left now  ->  nevermind=false putBack=null
+wisp please which boss should i fight bro  ->  nevermind=false putBack=null
+wisp please who is next please  ->  nevermind=false putBack=null
+wisp what should i fight next wisp  ->  nevermind=false putBack=null
+wisp which boss should i fight please  ->  nevermind=false putBack=null
+wisp who is next pls  ->  nevermind=false putBack=null
+wisp would you what boss is next please  ->  nevermind=false putBack=null
+be quiet  ->  nevermind=false putBack=null
+enough talking  ->  nevermind=false putBack=null
+hey wisp pipe down bro  ->  nevermind=false putBack=null
+hush  ->  nevermind=false putBack=null
+ok wisp shut up when you can  ->  nevermind=false putBack=null
+pipe down  ->  nevermind=false putBack=null
+pipe down now  ->  nevermind=false putBack=null
+please hush wisp  ->  nevermind=false putBack=null
+please stop talking please  ->  nevermind=false putBack=null
+pls enough talking now  ->  nevermind=false putBack=null
+pls quiet down please  ->  nevermind=false putBack=null
+quiet down  ->  nevermind=false putBack=null
+shut up  ->  nevermind=false putBack=null
+stop chatting  ->  nevermind=false putBack=null
+stop talking  ->  nevermind=false putBack=null
+too much talking  ->  nevermind=false putBack=null
+wisp be quiet  ->  nevermind=false putBack=null
+wisp be quiet for me  ->  nevermind=false putBack=null
+wisp enough talking bro  ->  nevermind=false putBack=null
+wisp pipe down please  ->  nevermind=false putBack=null
+wisp please enough talking pls  ->  nevermind=false putBack=null
+wisp please hush wisp  ->  nevermind=false putBack=null
+wisp please stop chatting pls  ->  nevermind=false putBack=null
+wisp please stop talking please  ->  nevermind=false putBack=null
+wisp quiet down thanks  ->  nevermind=false putBack=null
+wisp shut up now  ->  nevermind=false putBack=null
+wisp stop chatting bro  ->  nevermind=false putBack=null
+wisp stop chatting when you can  ->  nevermind=false putBack=null
+wisp too much talking  ->  nevermind=false putBack=null
+wisp too much talking bro  ->  nevermind=false putBack=null
+wisp too much talking for me  ->  nevermind=false putBack=null
+wisp zip it please  ->  nevermind=false putBack=null
+wisp zip it wisp  ->  nevermind=false putBack=null
+yo wisp be quiet for me  ->  nevermind=false putBack=null
+yo wisp hush for me  ->  nevermind=false putBack=null
+yo wisp quiet down now  ->  nevermind=false putBack=null
+yo wisp shut up when you can  ->  nevermind=false putBack=null
+zip it  ->  nevermind=false putBack=null
+forgive me  ->  nevermind=false putBack=null
+hey wisp forgive me  ->  nevermind=false putBack=null
+hey wisp i apologize bro  ->  nevermind=false putBack=null
+i apologize  ->  nevermind=false putBack=null
+i didnt mean that  ->  nevermind=true putBack=null
+im really sorry  ->  nevermind=false putBack=null
+im sorry  ->  nevermind=false putBack=null
+my bad  ->  nevermind=false putBack=null
+ok wisp i didnt mean that  ->  nevermind=true putBack=null
+ok wisp im really sorry  ->  nevermind=false putBack=null
+ok wisp im sorry  ->  nevermind=false putBack=null
+ok wisp my bad please  ->  nevermind=false putBack=null
+please forgive me  ->  nevermind=false putBack=null
+please i apologize thanks  ->  nevermind=false putBack=null
+please sorry about that  ->  nevermind=false putBack=null
+pls i didnt mean that pls  ->  nevermind=false putBack=null
+sorry  ->  nevermind=false putBack=null
+sorry about earlier  ->  nevermind=false putBack=null
+sorry about that  ->  nevermind=false putBack=null
+wisp i apologize  ->  nevermind=false putBack=null
+wisp im really sorry thanks  ->  nevermind=false putBack=null
+wisp im sorry bro  ->  nevermind=false putBack=null
+wisp im sorry wisp  ->  nevermind=false putBack=null
+wisp my bad pls  ->  nevermind=false putBack=null
+wisp please forgive me  ->  nevermind=false putBack=null
+wisp please forgive me pls  ->  nevermind=false putBack=null
+wisp please sorry thanks  ->  nevermind=false putBack=null
+wisp sorry  ->  nevermind=false putBack=null
+wisp sorry about earlier  ->  nevermind=false putBack=null
+wisp sorry about earlier please  ->  nevermind=false putBack=null
+wisp sorry about that  ->  nevermind=false putBack=null
+wisp sorry about that wisp  ->  nevermind=false putBack=null
+wisp sorry wisp  ->  nevermind=false putBack=null
+yo wisp i didnt mean that  ->  nevermind=true putBack=null
+yo wisp my bad thanks  ->  nevermind=false putBack=null
+can you organize this chest pls  ->  nevermind=false putBack=null
+can you sort the barrel please  ->  nevermind=false putBack=null
+can you sort this shulker box real quick  ->  nevermind=false putBack=null
+clean up this chest  ->  nevermind=false putBack=null
+could you sort this chest for me  ->  nevermind=false putBack=null
+hey wisp can you clean up this chest  ->  nevermind=false putBack=null
+hey wisp can you organise the chest in front of me for me  ->  nevermind=false putBack=null
+hey wisp clean up this chest please  ->  nevermind=false putBack=null
+hey wisp sort my storage bro  ->  nevermind=false putBack=null
+ok wisp sort the barrel real quick  ->  nevermind=false putBack=null
+organise the chest in front of me  ->  nevermind=false putBack=null
+organize this chest  ->  nevermind=false putBack=null
+please sort my chests pls  ->  nevermind=false putBack=null
+please sort my storage pls  ->  nevermind=false putBack=null
+pls sort my chests wisp  ->  nevermind=false putBack=null
+pls tidy this chest real quick  ->  nevermind=false putBack=null
+sort my chests  ->  nevermind=false putBack=null
+sort my storage  ->  nevermind=false putBack=null
+sort that chest out  ->  nevermind=false putBack=null
+sort the barrel  ->  nevermind=false putBack=null
+sort the barrel pls  ->  nevermind=false putBack=null
+sort this chest  ->  nevermind=false putBack=null
+sort this chest real quick  ->  nevermind=false putBack=null
+sort this shulker box  ->  nevermind=false putBack=null
+tidy this chest  ->  nevermind=false putBack=null
+wisp can you sort that chest out bro  ->  nevermind=false putBack=null
+wisp can you tidy this chest for me  ->  nevermind=false putBack=null
+wisp could you organise the chest in front of me when you can  ->  nevermind=false putBack=null
+wisp could you sort that chest out wisp  ->  nevermind=false putBack=null
+wisp go organize this chest  ->  nevermind=false putBack=null
+wisp go sort that chest out for me  ->  nevermind=false putBack=null
+wisp please clean up this chest pls  ->  nevermind=false putBack=null
+wisp please organise the chest in front of me bro  ->  nevermind=false putBack=null
+wisp please organize this chest wisp  ->  nevermind=false putBack=null
+wisp sort my chests now  ->  nevermind=false putBack=null
+wisp sort my storage please  ->  nevermind=false putBack=null
+wisp would you sort this shulker box for me  ->  nevermind=false putBack=null
+yo wisp sort this chest bro  ->  nevermind=false putBack=null
+yo wisp sort this shulker box  ->  nevermind=false putBack=null
+yo wisp tidy this chest  ->  nevermind=false putBack=null
+could you sort my inventory pls  ->  nevermind=false putBack=null
+hey wisp organize my inventory real quick  ->  nevermind=false putBack=null
+hey wisp sort my backpack real quick  ->  nevermind=false putBack=null
+hey wisp sort my backpack thanks  ->  nevermind=false putBack=null
+hey wisp sort through my things please  ->  nevermind=false putBack=null
+ok wisp sort my backpack wisp  ->  nevermind=false putBack=null
+organise my bag  ->  nevermind=false putBack=null
+organise my bag pls  ->  nevermind=false putBack=null
+organize my inventory  ->  nevermind=false putBack=null
+please organise my bag now  ->  nevermind=false putBack=null
+please organize my inventory when you can  ->  nevermind=false putBack=null
+please sort my inventory real quick  ->  nevermind=false putBack=null
+pls sort my items for me  ->  nevermind=false putBack=null
+pls sort my loot now  ->  nevermind=false putBack=null
+pls sort through my things when you can  ->  nevermind=false putBack=null
+sort my backpack  ->  nevermind=false putBack=null
+sort my inventory  ->  nevermind=false putBack=null
+sort my items  ->  nevermind=false putBack=null
+sort my loot  ->  nevermind=false putBack=null
+sort my stuff  ->  nevermind=false putBack=null
+sort my stuff please  ->  nevermind=false putBack=null
+sort through my things  ->  nevermind=false putBack=null
+tidy up my inventory  ->  nevermind=false putBack=null
+wisp can you organize my inventory for me  ->  nevermind=false putBack=null
+wisp can you sort my loot pls  ->  nevermind=false putBack=null
+wisp can you tidy up my inventory please  ->  nevermind=false putBack=null
+wisp could you sort my inventory please  ->  nevermind=false putBack=null
+wisp could you sort my items real quick  ->  nevermind=false putBack=null
+wisp go organise my bag  ->  nevermind=false putBack=null
+wisp please sort my stuff for me  ->  nevermind=false putBack=null
+wisp sort my items  ->  nevermind=false putBack=null
+wisp sort my loot  ->  nevermind=false putBack=null
+wisp sort through my things  ->  nevermind=false putBack=null
+wisp tidy up my inventory when you can  ->  nevermind=false putBack=null
+wisp tidy up my inventory wisp  ->  nevermind=false putBack=null
+wisp would you sort my stuff bro  ->  nevermind=false putBack=null
+can you dump my stuff in the chests please  ->  nevermind=false putBack=null
+can you put away my things bro  ->  nevermind=false putBack=null
+can you store my items thanks  ->  nevermind=false putBack=null
+could you file my stuff away bro  ->  nevermind=false putBack=null
+could you put away my things please  ->  nevermind=false putBack=null
+deposit my loot  ->  nevermind=false putBack=null
+deposit my loot bro  ->  nevermind=false putBack=null
+dump my stuff in the chests  ->  nevermind=false putBack=null
+empty my inventory into chests  ->  nevermind=false putBack=null
+file my stuff away  ->  nevermind=false putBack=null
+hey wisp can you deposit my loot please  ->  nevermind=false putBack=null
+hey wisp can you put my junk away pls  ->  nevermind=false putBack=null
+hey wisp can you send my stuff to storage real quick  ->  nevermind=false putBack=null
+hey wisp put everything in the chests  ->  nevermind=false putBack=null
+hey wisp put my loot in chests real quick  ->  nevermind=false putBack=null
+hey wisp stash my inventory thanks  ->  nevermind=false putBack=null
+hey wisp store everything i have pls  ->  nevermind=false putBack=null
+ok wisp put my loot in chests for me  ->  nevermind=false putBack=null
+ok wisp send my stuff to storage thanks  ->  nevermind=false putBack=null
+ok wisp stash all my items please  ->  nevermind=false putBack=null
+please stash my inventory  ->  nevermind=false putBack=null
+please stash my loot pls  ->  nevermind=false putBack=null
+pls empty my inventory into chests thanks  ->  nevermind=false putBack=null
+pls put my stuff away thanks  ->  nevermind=false putBack=null
+pls put my stuff away when you can  ->  nevermind=false putBack=null
+put away my things  ->  nevermind=false putBack=null
+put everything in the chests  ->  nevermind=false putBack=null
+put everything in the chests when you can  ->  nevermind=false putBack=null
+put my junk away  ->  nevermind=false putBack=null
+put my junk away thanks  ->  nevermind=false putBack=null
+put my loot in chests  ->  nevermind=false putBack=null
+put my stuff away  ->  nevermind=false putBack=null
+send my stuff to storage  ->  nevermind=false putBack=null
+stash all my items  ->  nevermind=false putBack=null
+stash my inventory  ->  nevermind=false putBack=null
+stash my loot  ->  nevermind=false putBack=null
+store everything i have  ->  nevermind=false putBack=null
+store my items  ->  nevermind=false putBack=null
+wisp can you store my items please  ->  nevermind=false putBack=null
+wisp could you empty my inventory into chests when you can  ->  nevermind=false putBack=null
+wisp could you put everything in the chests pls  ->  nevermind=false putBack=null
+wisp could you stash my loot please  ->  nevermind=false putBack=null
+wisp go put my loot in chests  ->  nevermind=false putBack=null
+wisp go stash all my items now  ->  nevermind=false putBack=null
+wisp please dump my stuff in the chests for me  ->  nevermind=false putBack=null
+wisp please file my stuff away thanks  ->  nevermind=false putBack=null
+wisp please file my stuff away wisp  ->  nevermind=false putBack=null
+wisp please put my stuff away wisp  ->  nevermind=false putBack=null
+wisp please send my stuff to storage when you can  ->  nevermind=false putBack=null
+wisp put away my things thanks  ->  nevermind=false putBack=null
+wisp put my junk away for me  ->  nevermind=false putBack=null
+wisp store my items pls  ->  nevermind=false putBack=null
+wisp would you stash my inventory bro  ->  nevermind=false putBack=null
+yo wisp deposit my loot wisp  ->  nevermind=false putBack=null
+yo wisp store everything i have bro  ->  nevermind=false putBack=null
+dont move  ->  nevermind=false putBack=null
+hang on here  ->  nevermind=false putBack=null
+hey wisp dont move for me  ->  nevermind=false putBack=null
+hey wisp hang on here when you can  ->  nevermind=false putBack=null
+hey wisp stay there wisp  ->  nevermind=false putBack=null
+hold still  ->  nevermind=false putBack=null
+ok wisp stay close bro  ->  nevermind=false putBack=null
+ok wisp wait here wisp  ->  nevermind=false putBack=null
+please stay close wisp  ->  nevermind=false putBack=null
+please stay right there for me  ->  nevermind=false putBack=null
+please wait here wisp  ->  nevermind=false putBack=null
+pls dont move when you can  ->  nevermind=false putBack=null
+pls hang on here bro  ->  nevermind=false putBack=null
+stay close  ->  nevermind=false putBack=null
+stay here  ->  nevermind=false putBack=null
+stay put  ->  nevermind=false putBack=null
+stay right there  ->  nevermind=false putBack=null
+stay there  ->  nevermind=false putBack=null
+wait for me  ->  nevermind=false putBack=null
+wait for me pls  ->  nevermind=false putBack=null
+wait here  ->  nevermind=false putBack=null
+wisp dont move when you can  ->  nevermind=false putBack=null
+wisp hold still pls  ->  nevermind=false putBack=null
+wisp hold still real quick  ->  nevermind=false putBack=null
+wisp hold still when you can  ->  nevermind=false putBack=null
+wisp please stay here please  ->  nevermind=false putBack=null
+wisp stay here  ->  nevermind=false putBack=null
+wisp stay here when you can  ->  nevermind=false putBack=null
+wisp stay put pls  ->  nevermind=false putBack=null
+wisp stay put when you can  ->  nevermind=false putBack=null
+wisp stay right there when you can  ->  nevermind=false putBack=null
+wisp stay there when you can  ->  nevermind=false putBack=null
+wisp wait for me  ->  nevermind=false putBack=null
+wisp wait for me when you can  ->  nevermind=false putBack=null
+yo wisp stay right there when you can  ->  nevermind=false putBack=null
+abort  ->  nevermind=false putBack=null
+cancel  ->  nevermind=true putBack=null
+cancel that  ->  nevermind=true putBack=null
+halt  ->  nevermind=false putBack=null
+ok wisp stop please  ->  nevermind=false putBack=null
+ok wisp stop that now  ->  nevermind=false putBack=null
+ok wisp stop what youre doing for me  ->  nevermind=false putBack=null
+ok wisp stop what youre doing pls  ->  nevermind=false putBack=null
+please abort please  ->  nevermind=false putBack=null
+please abort pls  ->  nevermind=false putBack=null
+please stop when you can  ->  nevermind=false putBack=null
+stop  ->  nevermind=false putBack=null
+stop doing that  ->  nevermind=false putBack=null
+stop it  ->  nevermind=false putBack=null
+stop that  ->  nevermind=false putBack=null
+stop what youre doing  ->  nevermind=false putBack=null
+wisp abort pls  ->  nevermind=false putBack=null
+wisp cancel for me  ->  nevermind=false putBack=null
+wisp cancel that  ->  nevermind=true putBack=null
+wisp cancel that for me  ->  nevermind=false putBack=null
+wisp halt bro  ->  nevermind=false putBack=null
+wisp halt when you can  ->  nevermind=false putBack=null
+wisp please cancel when you can  ->  nevermind=false putBack=null
+wisp please halt when you can  ->  nevermind=false putBack=null
+wisp please stop bro  ->  nevermind=false putBack=null
+wisp please stop doing that for me  ->  nevermind=false putBack=null
+wisp stop doing that wisp  ->  nevermind=false putBack=null
+wisp stop it  ->  nevermind=false putBack=null
+wisp stop it for me  ->  nevermind=false putBack=null
+wisp stop that for me  ->  nevermind=false putBack=null
+wisp stop what youre doing wisp  ->  nevermind=false putBack=null
+yo wisp stop doing that wisp  ->  nevermind=false putBack=null
+yo wisp stop it when you can  ->  nevermind=false putBack=null
+appreciate it  ->  nevermind=false putBack=null
+cheers  ->  nevermind=false putBack=null
+hey wisp nice one thanks please  ->  nevermind=false putBack=null
+hey wisp thank you so much wisp  ->  nevermind=false putBack=null
+much appreciated  ->  nevermind=false putBack=null
+nice one thanks  ->  nevermind=false putBack=null
+ok wisp much appreciated  ->  nevermind=false putBack=null
+please much appreciated thanks  ->  nevermind=false putBack=null
+please nice one thanks wisp  ->  nevermind=false putBack=null
+please thx please  ->  nevermind=false putBack=null
+pls nice one thanks pls  ->  nevermind=false putBack=null
+pls thank you pls  ->  nevermind=false putBack=null
+thank you  ->  nevermind=false putBack=null
+thank you so much  ->  nevermind=false putBack=null
+thanks  ->  nevermind=false putBack=null
+thanks a lot  ->  nevermind=false putBack=null
+thx  ->  nevermind=false putBack=null
+ty  ->  nevermind=false putBack=null
+wisp appreciate it  ->  nevermind=false putBack=null
+wisp cheers  ->  nevermind=false putBack=null
+wisp much appreciated  ->  nevermind=false putBack=null
+wisp please appreciate it  ->  nevermind=false putBack=null
+wisp please cheers  ->  nevermind=false putBack=null
+wisp thank you  ->  nevermind=false putBack=null
+wisp thank you pls  ->  nevermind=false putBack=null
+wisp thank you so much  ->  nevermind=false putBack=null
+wisp thank you so much please  ->  nevermind=false putBack=null
+wisp thanks a lot  ->  nevermind=false putBack=null
+wisp thanks a lot please  ->  nevermind=false putBack=null
+wisp thanks bro  ->  nevermind=false putBack=null
+wisp thanks please  ->  nevermind=false putBack=null
+wisp thanks thanks  ->  nevermind=false putBack=null
+wisp thx  ->  nevermind=false putBack=null
+wisp ty  ->  nevermind=false putBack=null
+wisp ty pls  ->  nevermind=false putBack=null
+am i in danger  ->  nevermind=false putBack=null
+any threats nearby  ->  nevermind=false putBack=null
+anything hostile around  ->  nevermind=false putBack=null
+are there enemies near me  ->  nevermind=false putBack=null
+can you am i in danger wisp  ->  nevermind=false putBack=null
+can you is it safe here  ->  nevermind=false putBack=null
+could you anything hostile around pls  ->  nevermind=false putBack=null
+could you is anything dangerous nearby bro  ->  nevermind=false putBack=null
+could you should i be worried pls  ->  nevermind=false putBack=null
+hey wisp any threats nearby for me  ->  nevermind=false putBack=null
+hey wisp can you are there enemies near me please  ->  nevermind=false putBack=null
+hey wisp can you are there enemies near me when you can  ->  nevermind=false putBack=null
+hey wisp can you is anything coming for me  ->  nevermind=false putBack=null
+hey wisp can you is it safe here when you can  ->  nevermind=false putBack=null
+is anything coming for me  ->  nevermind=false putBack=null
+is anything dangerous nearby  ->  nevermind=false putBack=null
+is anything dangerous nearby now  ->  nevermind=false putBack=null
+is it safe  ->  nevermind=false putBack=null
+is it safe here  ->  nevermind=false putBack=null
+please is it safe here please  ->  nevermind=false putBack=null
+pls am i in danger when you can  ->  nevermind=false putBack=null
+pls is anything coming for me now  ->  nevermind=false putBack=null
+pls is it safe  ->  nevermind=false putBack=null
+should i be worried  ->  nevermind=false putBack=null
+wisp am i in danger pls  ->  nevermind=false putBack=null
+wisp anything hostile around when you can  ->  nevermind=false putBack=null
+wisp can you is it safe please  ->  nevermind=false putBack=null
+wisp could you anything hostile around for me  ->  nevermind=false putBack=null
+wisp go are there enemies near me bro  ->  nevermind=false putBack=null
+wisp go is anything coming for me  ->  nevermind=false putBack=null
+wisp go is it safe for me  ->  nevermind=false putBack=null
+wisp is anything dangerous nearby real quick  ->  nevermind=false putBack=null
+yo wisp should i be worried please  ->  nevermind=false putBack=null
+yo wisp should i be worried when you can  ->  nevermind=false putBack=null
+can you how long until morning when you can  ->  nevermind=false putBack=null
+can you is it night yet please  ->  nevermind=false putBack=null
+can you when does it get dark when you can  ->  nevermind=false putBack=null
+could you how long till sunrise when you can  ->  nevermind=false putBack=null
+could you is it dark out bro  ->  nevermind=false putBack=null
+hey wisp can you is it dark out  ->  nevermind=false putBack=null
+hey wisp how long till sunrise now  ->  nevermind=false putBack=null
+hey wisp how long until night please  ->  nevermind=false putBack=null
+hey wisp when is sunset please  ->  nevermind=false putBack=null
+how long till sunrise  ->  nevermind=false putBack=null
+how long until morning  ->  nevermind=false putBack=null
+how long until night  ->  nevermind=false putBack=null
+is it dark out  ->  nevermind=false putBack=null
+is it day or night  ->  nevermind=false putBack=null
+is it day or night for me  ->  nevermind=false putBack=null
+is it night yet  ->  nevermind=false putBack=null
+please when is sunset now  ->  nevermind=false putBack=null
+pls what time is it  ->  nevermind=false putBack=null
+pls what time is it please  ->  nevermind=false putBack=null
+pls when is sunset bro  ->  nevermind=false putBack=null
+what is the time  ->  nevermind=false putBack=null
+what time is it  ->  nevermind=false putBack=null
+when does it get dark  ->  nevermind=false putBack=null
+when is sunset  ->  nevermind=false putBack=null
+wisp can you how long till sunrise for me  ->  nevermind=false putBack=null
+wisp can you what is the time pls  ->  nevermind=false putBack=null
+wisp could you is it dark out please  ->  nevermind=false putBack=null
+wisp could you what is the time wisp  ->  nevermind=false putBack=null
+wisp go when does it get dark now  ->  nevermind=false putBack=null
+wisp please how long until morning for me  ->  nevermind=false putBack=null
+wisp please how long until night bro  ->  nevermind=false putBack=null
+wisp would you is it night yet pls  ->  nevermind=false putBack=null
+yo wisp is it day or night thanks  ->  nevermind=false putBack=null
+yo wisp what is the time wisp  ->  nevermind=false putBack=null
+give me my stuff back  ->  nevermind=false putBack=null
+hey wisp give me my stuff back  ->  nevermind=false putBack=null
+hey wisp take that back thanks  ->  nevermind=true putBack=[]
+ok wisp take that back for me  ->  nevermind=false putBack=null
+ok wisp undo  ->  nevermind=true putBack=null
+ok wisp undo the sort thanks  ->  nevermind=false putBack=null
+please undo wisp  ->  nevermind=true putBack=null
+pls revert that wisp  ->  nevermind=false putBack=null
+put it all back  ->  nevermind=false putBack=[]
+revert that  ->  nevermind=true putBack=null
+take that back  ->  nevermind=true putBack=[]
+undo  ->  nevermind=true putBack=null
+undo that  ->  nevermind=true putBack=null
+undo the last thing  ->  nevermind=false putBack=null
+undo the sort  ->  nevermind=false putBack=null
+undo the sort wisp  ->  nevermind=false putBack=null
+undo what you just did  ->  nevermind=false putBack=null
+wisp give me my stuff back when you can  ->  nevermind=false putBack=null
+wisp give me my stuff back wisp  ->  nevermind=false putBack=null
+wisp please take that back now  ->  nevermind=false putBack=null
+wisp put it all back for me  ->  nevermind=false putBack=null
+wisp put it all back pls  ->  nevermind=false putBack=[]
+wisp put it all back wisp  ->  nevermind=false putBack=[]
+wisp revert that wisp  ->  nevermind=true putBack=null
+wisp undo that when you can  ->  nevermind=false putBack=null
+wisp undo the last thing for me  ->  nevermind=false putBack=null
+wisp undo the last thing please  ->  nevermind=false putBack=null
+wisp undo the last thing thanks  ->  nevermind=false putBack=null
+wisp undo the sort please  ->  nevermind=false putBack=null
+wisp undo what you just did now  ->  nevermind=false putBack=null
+wisp undo what you just did please  ->  nevermind=false putBack=null
+wisp undo what you just did thanks  ->  nevermind=false putBack=null
+yo wisp revert that when you can  ->  nevermind=false putBack=null
+yo wisp undo bro  ->  nevermind=true putBack=null
+yo wisp undo that  ->  nevermind=true putBack=null
+can you is a storm coming for me  ->  nevermind=false putBack=null
+could you is it raining pls  ->  nevermind=false putBack=null
+could you is it storming now  ->  nevermind=false putBack=null
+hey wisp can you is it thundering now  ->  nevermind=false putBack=null
+hey wisp can you whats the weather like pls  ->  nevermind=false putBack=null
+hey wisp is it clear out when you can  ->  nevermind=false putBack=null
+hey wisp is it going to rain wisp  ->  nevermind=false putBack=null
+how is the weather  ->  nevermind=false putBack=null
+is a storm coming  ->  nevermind=false putBack=null
+is it clear out  ->  nevermind=false putBack=null
+is it going to rain  ->  nevermind=false putBack=null
+is it going to rain for me  ->  nevermind=false putBack=null
+is it raining  ->  nevermind=false putBack=null
+is it storming  ->  nevermind=false putBack=null
+is it thundering  ->  nevermind=false putBack=null
+ok wisp is it clear out pls  ->  nevermind=false putBack=null
+ok wisp is it storming please  ->  nevermind=false putBack=null
+ok wisp whats the weather for me  ->  nevermind=false putBack=null
+ok wisp will it rain for me  ->  nevermind=false putBack=null
+please is it raining now  ->  nevermind=false putBack=null
+pls whats the weather like please  ->  nevermind=false putBack=null
+pls whats the weather like wisp  ->  nevermind=false putBack=null
+pls will it rain please  ->  nevermind=false putBack=null
+whats the weather  ->  nevermind=false putBack=null
+whats the weather bro  ->  nevermind=false putBack=null
+whats the weather like  ->  nevermind=false putBack=null
+will it rain  ->  nevermind=false putBack=null
+wisp can you how is the weather pls  ->  nevermind=false putBack=null
+wisp can you is it raining bro  ->  nevermind=false putBack=null
+wisp go is it thundering when you can  ->  nevermind=false putBack=null
+wisp please how is the weather pls  ->  nevermind=false putBack=null
+wisp please how is the weather when you can  ->  nevermind=false putBack=null
+wisp would you is it clear out wisp  ->  nevermind=false putBack=null
+yo wisp is a storm coming pls  ->  nevermind=false putBack=null
+can you where are we thanks  ->  nevermind=false putBack=null
+can you which biome am i in please  ->  nevermind=false putBack=null
+can you which biome am i in wisp  ->  nevermind=false putBack=null
+could you whats my location bro  ->  nevermind=false putBack=null
+could you where am i right now bro  ->  nevermind=false putBack=null
+hey wisp can you what biome is this pls  ->  nevermind=false putBack=null
+hey wisp what are my coordinates thanks  ->  nevermind=false putBack=null
+ok wisp what biome is this when you can  ->  nevermind=false putBack=null
+ok wisp where am i right now when you can  ->  nevermind=false putBack=null
+ok wisp where are we  ->  nevermind=false putBack=null
+please whats my location thanks  ->  nevermind=false putBack=null
+pls whats my position  ->  nevermind=false putBack=null
+what are my coordinates  ->  nevermind=false putBack=null
+what are my coords  ->  nevermind=false putBack=null
+what biome is this  ->  nevermind=false putBack=null
+what dimension am i in  ->  nevermind=false putBack=null
+whats my location  ->  nevermind=false putBack=null
+whats my position  ->  nevermind=false putBack=null
+whats my position wisp  ->  nevermind=false putBack=null
+where am i  ->  nevermind=false putBack=null
+where am i right now  ->  nevermind=false putBack=null
+where are we  ->  nevermind=false putBack=null
+which biome am i in  ->  nevermind=false putBack=null
+wisp can you where am i please  ->  nevermind=false putBack=null
+wisp can you which biome am i in when you can  ->  nevermind=false putBack=null
+wisp could you what are my coordinates pls  ->  nevermind=false putBack=null
+wisp could you what are my coords wisp  ->  nevermind=false putBack=null
+wisp go what are my coords bro  ->  nevermind=false putBack=null
+wisp please whats my position bro  ->  nevermind=false putBack=null
+wisp what are my coordinates wisp  ->  nevermind=false putBack=null
+wisp what are my coords bro  ->  nevermind=false putBack=null
+wisp what dimension am i in bro  ->  nevermind=false putBack=null
+wisp where am i for me  ->  nevermind=false putBack=null
+wisp where are we wisp  ->  nevermind=false putBack=null
+yo wisp what dimension am i in thanks  ->  nevermind=false putBack=null
+yo wisp whats my location pls  ->  nevermind=false putBack=null
+yo wisp where am i right now when you can  ->  nevermind=false putBack=null
+are you a person  ->  nevermind=false putBack=null
+can you what are you pls  ->  nevermind=false putBack=null
+could you who made you bro  ->  nevermind=false putBack=null
+hey wisp what exactly are you for me  ->  nevermind=false putBack=null
+hey wisp who are you bro  ->  nevermind=false putBack=null
+introduce yourself  ->  nevermind=false putBack=null
+please what exactly are you pls  ->  nevermind=false putBack=null
+please who made you when you can  ->  nevermind=false putBack=null
+pls introduce yourself bro  ->  nevermind=false putBack=null
+pls what should i call you bro  ->  nevermind=false putBack=null
+what are you  ->  nevermind=false putBack=null
+what exactly are you  ->  nevermind=false putBack=null
+what exactly are you real quick  ->  nevermind=false putBack=null
+what is your name  ->  nevermind=false putBack=null
+what kind of thing are you  ->  nevermind=false putBack=null
+what should i call you  ->  nevermind=false putBack=null
+who are you  ->  nevermind=false putBack=null
+who made you  ->  nevermind=false putBack=null
+wisp are you a person for me  ->  nevermind=false putBack=null
+wisp can you are you a person bro  ->  nevermind=false putBack=null
+wisp can you introduce yourself when you can  ->  nevermind=false putBack=null
+wisp can you what is your name  ->  nevermind=false putBack=null
+wisp can you what is your name when you can  ->  nevermind=false putBack=null
+wisp can you what should i call you for me  ->  nevermind=false putBack=null
+wisp please what kind of thing are you wisp  ->  nevermind=false putBack=null
+wisp what is your name for me  ->  nevermind=false putBack=null
+wisp what kind of thing are you  ->  nevermind=false putBack=null
+wisp what kind of thing are you now  ->  nevermind=false putBack=null
+wisp would you introduce yourself now  ->  nevermind=false putBack=null
+wisp would you what should i call you when you can  ->  nevermind=false putBack=null
+bosses i have beaten  ->  nevermind=false putBack=null
+can you bosses i have beaten when you get a chance  ->  nevermind=false putBack=null
+can you how many bosses are behind me for me  ->  nevermind=false putBack=null
+can you how many bosses do i have left pls  ->  nevermind=false putBack=null
+can you list my boss kills  ->  nevermind=false putBack=null
+can you what bosses have i taken down for me  ->  nevermind=false putBack=null
+could you how many bosses are down  ->  nevermind=false putBack=null
+could you how many have i beaten if you can  ->  nevermind=false putBack=null
+could you which bosses are dead wisp  ->  nevermind=false putBack=null
+hey wisp can you how many bosses did i beat  ->  nevermind=false putBack=null
+how many bosses are behind me  ->  nevermind=false putBack=null
+how many bosses are down  ->  nevermind=false putBack=null
+how many bosses did i beat  ->  nevermind=false putBack=null
+how many bosses do i have left  ->  nevermind=false putBack=null
+how many bosses do i have left wisp  ->  nevermind=false putBack=null
+how many bosses have i killed so far  ->  nevermind=false putBack=null
+how many bosses have i killed so far when you get a chance  ->  nevermind=false putBack=null
+how many bosses have i slain  ->  nevermind=false putBack=null
+how many have i beaten  ->  nevermind=false putBack=null
+list my boss kills  ->  nevermind=false putBack=null
+list my boss kills buddy  ->  nevermind=false putBack=null
+my boss count  ->  nevermind=false putBack=null
+oh wisp what bosses are done pls  ->  nevermind=false putBack=null
+ok wisp how many bosses are down  ->  nevermind=false putBack=null
+ok wisp show my boss progress pls  ->  nevermind=false putBack=null
+please how many bosses have i killed so far if you can  ->  nevermind=false putBack=null
+please what bosses are done thanks  ->  nevermind=false putBack=null
+please which bosses have i killed please  ->  nevermind=false putBack=null
+pls bosses i have beaten if you can  ->  nevermind=false putBack=null
+pls which bosses are dead for me  ->  nevermind=false putBack=null
+show my boss progress  ->  nevermind=false putBack=null
+what bosses are done  ->  nevermind=false putBack=null
+what bosses have i taken down  ->  nevermind=false putBack=null
+which bosses are dead  ->  nevermind=false putBack=null
+which bosses have i killed  ->  nevermind=false putBack=null
+wisp buddy how many bosses have i slain my dude  ->  nevermind=false putBack=null
+wisp buddy how many have i beaten  ->  nevermind=false putBack=null
+wisp could you show my boss progress ok  ->  nevermind=false putBack=null
+wisp could you which bosses have i killed ok  ->  nevermind=false putBack=null
+wisp how many bosses are behind me  ->  nevermind=false putBack=null
+wisp my friend how many bosses have i slain please  ->  nevermind=false putBack=null
+wisp please how many bosses did i beat thanks  ->  nevermind=false putBack=null
+wisp please my boss count thanks  ->  nevermind=false putBack=null
+wisp quick my boss count wisp  ->  nevermind=false putBack=null
+wisp quick what bosses have i taken down when you get a chance  ->  nevermind=false putBack=null
+come find me  ->  nevermind=false putBack=null
+come hang with me  ->  nevermind=false putBack=null
+come help me  ->  nevermind=false putBack=null
+come here buddy  ->  nevermind=false putBack=null
+come near me  ->  nevermind=false putBack=null
+come on over  ->  nevermind=false putBack=null
+come over  ->  nevermind=false putBack=null
+come to me  ->  nevermind=false putBack=null
+come to my side  ->  nevermind=false putBack=null
+could you come to my side if you can  ->  nevermind=false putBack=null
+drift over to me  ->  nevermind=false putBack=null
+float over here  ->  nevermind=false putBack=null
+get back here  ->  nevermind=false putBack=null
+get here  ->  nevermind=false putBack=null
+get over here now  ->  nevermind=false putBack=null
+head over here  ->  nevermind=false putBack=null
+hey wisp can you come to me ok  ->  nevermind=false putBack=null
+hey wisp head over here if you can  ->  nevermind=false putBack=null
+hey wisp meet me here buddy  ->  nevermind=false putBack=null
+i need you over here  ->  nevermind=false putBack=null
+meet me here  ->  nevermind=false putBack=null
+oh wisp come to my side wisp  ->  nevermind=false putBack=null
+ok wisp come help me wisp  ->  nevermind=false putBack=null
+please get over here now pls  ->  nevermind=false putBack=null
+please swing by pls  ->  nevermind=false putBack=null
+pls come to me ok  ->  nevermind=false putBack=null
+pls float over here buddy  ->  nevermind=false putBack=null
+swing by  ->  nevermind=false putBack=null
+where did you go  ->  nevermind=false putBack=null
+wisp buddy meet me here when you get a chance  ->  nevermind=false putBack=null
+wisp can you come help me buddy  ->  nevermind=false putBack=null
+wisp come here buddy  ->  nevermind=false putBack=null
+wisp could you come hang with me when you get a chance  ->  nevermind=false putBack=null
+wisp could you float over here if you can  ->  nevermind=false putBack=null
+wisp get over here now when you get a chance  ->  nevermind=false putBack=null
+wisp my friend come over wisp  ->  nevermind=false putBack=null
+wisp my friend head over here please  ->  nevermind=false putBack=null
+wisp quick come hang with me buddy  ->  nevermind=false putBack=null
+wisp swing by  ->  nevermind=false putBack=null
+bring me a bucket  ->  nevermind=false putBack=null
+bring me a stack of cobble  ->  nevermind=false putBack=null
+bring me ender pearls  ->  nevermind=false putBack=null
+bring me gold  ->  nevermind=false putBack=null
+bring me my armor  ->  nevermind=false putBack=null
+bring me my sword  ->  nevermind=false putBack=null
+bring me some steak  ->  nevermind=false putBack=null
+bring me the iron  ->  nevermind=false putBack=null
+could you bring me my armor if you can  ->  nevermind=false putBack=null
+could you bring me the iron buddy  ->  nevermind=false putBack=null
+fetch me a crossbow  ->  nevermind=false putBack=null
+fetch me a crossbow wisp  ->  nevermind=false putBack=null
+fetch me a shield  ->  nevermind=false putBack=null
+fetch me an axe  ->  nevermind=false putBack=null
+fetch me some bread  ->  nevermind=false putBack=null
+fetch some wood  ->  nevermind=false putBack=null
+get me a stack of dirt  ->  nevermind=false putBack=null
+get me a torch  ->  nevermind=false putBack=null
+get me food  ->  nevermind=false putBack=null
+get me food wisp  ->  nevermind=false putBack=null
+get me my elytra  ->  nevermind=false putBack=null
+get me some arrows  ->  nevermind=false putBack=null
+get me some coal  ->  nevermind=false putBack=null
+go get me some iron  ->  nevermind=false putBack=null
+grab me a stack of logs  ->  nevermind=false putBack=null
+grab me some redstone  ->  nevermind=false putBack=null
+grab me some string  ->  nevermind=false putBack=null
+grab me three diamonds  ->  nevermind=false putBack=null
+grab my pickaxe  ->  nevermind=false putBack=null
+grab my pickaxe my dude  ->  nevermind=false putBack=null
+hey wisp bring me gold buddy  ->  nevermind=false putBack=null
+hey wisp can you fetch me a shield  ->  nevermind=false putBack=null
+hey wisp can you get me a stack of dirt ok  ->  nevermind=false putBack=null
+hey wisp fetch me an axe wisp  ->  nevermind=false putBack=null
+oh wisp bring me some steak pls  ->  nevermind=false putBack=null
+oh wisp grab me a stack of logs  ->  nevermind=false putBack=null
+oh wisp grab me three diamonds ok  ->  nevermind=false putBack=null
+oh wisp grab my pickaxe if you can  ->  nevermind=false putBack=null
+ok wisp bring me a bucket wisp  ->  nevermind=false putBack=null
+ok wisp bring me ender pearls for me  ->  nevermind=false putBack=null
+ok wisp bring me my sword buddy  ->  nevermind=false putBack=null
+ok wisp fetch me a shield please  ->  nevermind=false putBack=null
+ok wisp fetch me some bread thanks  ->  nevermind=false putBack=null
+ok wisp get me a torch ok  ->  nevermind=false putBack=null
+ok wisp get me a torch please  ->  nevermind=false putBack=null
+ok wisp go get me some iron when you get a chance  ->  nevermind=false putBack=null
+please bring me a bucket for me  ->  nevermind=false putBack=null
+pls bring me gold pls  ->  nevermind=false putBack=null
+pls bring me my armor pls  ->  nevermind=false putBack=null
+pls get me my elytra buddy  ->  nevermind=false putBack=null
+pls grab me some string please  ->  nevermind=false putBack=null
+wisp bring me some steak  ->  nevermind=false putBack=null
+wisp buddy fetch me an axe if you can  ->  nevermind=false putBack=null
+wisp can you get me food pls  ->  nevermind=false putBack=null
+wisp can you get me my elytra buddy  ->  nevermind=false putBack=null
+wisp could you bring me a stack of cobble ok  ->  nevermind=false putBack=null
+wisp could you fetch me some bread if you can  ->  nevermind=false putBack=null
+wisp could you grab me some redstone  ->  nevermind=false putBack=null
+wisp could you grab me some string for me  ->  nevermind=false putBack=null
+wisp fetch some wood pls  ->  nevermind=false putBack=null
+wisp grab me three diamonds if you can  ->  nevermind=false putBack=null
+wisp my friend bring me a stack of cobble pls  ->  nevermind=false putBack=null
+wisp my friend go get me some iron ok  ->  nevermind=false putBack=null
+wisp please bring me the iron if you can  ->  nevermind=false putBack=null
+yo wisp fetch me a crossbow thanks  ->  nevermind=false putBack=null
+yo wisp get me some coal buddy  ->  nevermind=false putBack=null
+yo wisp grab me a stack of logs for me  ->  nevermind=false putBack=null
+yo wisp grab me some redstone wisp  ->  nevermind=false putBack=null
+bye for now  ->  nevermind=false putBack=null
+can you time for me to go thanks  ->  nevermind=false putBack=null
+catch you later  ->  nevermind=false putBack=null
+catch you later buddy  ->  nevermind=false putBack=null
+could you goodnight buddy  ->  nevermind=false putBack=null
+could you goodnight for me  ->  nevermind=false putBack=null
+could you see you next time please  ->  nevermind=false putBack=null
+farewell  ->  nevermind=false putBack=null
+goodbye for now  ->  nevermind=false putBack=null
+goodnight  ->  nevermind=false putBack=null
+have a good night  ->  nevermind=false putBack=null
+hey wisp can you goodbye for now buddy  ->  nevermind=false putBack=null
+hey wisp can you have a good night for me  ->  nevermind=false putBack=null
+hey wisp can you im off now ok  ->  nevermind=false putBack=null
+hey wisp can you until next time please  ->  nevermind=false putBack=null
+hey wisp have a good night wisp  ->  nevermind=false putBack=null
+i have to go now  ->  nevermind=false putBack=null
+im going to bed  ->  nevermind=false putBack=null
+im leaving now  ->  nevermind=false putBack=null
+im off now  ->  nevermind=false putBack=null
+oh wisp im off now for me  ->  nevermind=false putBack=null
+pls bye for now my dude  ->  nevermind=false putBack=null
+pls farewell please  ->  nevermind=false putBack=null
+pls signing off buddy  ->  nevermind=false putBack=null
+see you next time  ->  nevermind=false putBack=null
+see you tomorrow  ->  nevermind=false putBack=null
+signing off  ->  nevermind=false putBack=null
+time for me to go  ->  nevermind=false putBack=null
+until next time  ->  nevermind=false putBack=null
+wisp buddy i have to go now please  ->  nevermind=false putBack=null
+wisp farewell  ->  nevermind=false putBack=null
+wisp my friend catch you later buddy  ->  nevermind=false putBack=null
+wisp my friend goodbye for now if you can  ->  nevermind=false putBack=null
+wisp my friend see you next time if you can  ->  nevermind=false putBack=null
+wisp my friend until next time please  ->  nevermind=false putBack=null
+wisp please i have to go now if you can  ->  nevermind=false putBack=null
+wisp please time for me to go  ->  nevermind=false putBack=null
+away with you  ->  nevermind=false putBack=null
+can you scoot buddy  ->  nevermind=false putBack=null
+can you you can go wisp  ->  nevermind=false putBack=null
+could you give me space if you can  ->  nevermind=false putBack=null
+could you give me space thanks  ->  nevermind=false putBack=null
+get out of here  ->  nevermind=false putBack=null
+give me space  ->  nevermind=false putBack=null
+go away for a while  ->  nevermind=false putBack=null
+go away now  ->  nevermind=false putBack=null
+go hide  ->  nevermind=false putBack=null
+go somewhere else  ->  nevermind=false putBack=null
+hey wisp can you go away for a while thanks  ->  nevermind=false putBack=null
+hey wisp get out of here my dude  ->  nevermind=false putBack=null
+hey wisp leave me be pls  ->  nevermind=false putBack=null
+i dont need you right now  ->  nevermind=false putBack=[you, right]
+i want to be alone  ->  nevermind=false putBack=null
+i want to be alone buddy  ->  nevermind=false putBack=null
+leave for now  ->  nevermind=false putBack=null
+leave me be  ->  nevermind=false putBack=null
+oh wisp please go away thanks  ->  nevermind=false putBack=null
+ok wisp go hide for me  ->  nevermind=false putBack=null
+please go away  ->  nevermind=false putBack=null
+please go somewhere else thanks  ->  nevermind=false putBack=null
+pls scoot thanks  ->  nevermind=false putBack=null
+pls you can leave now wisp  ->  nevermind=false putBack=null
+scoot  ->  nevermind=false putBack=null
+wisp buddy get out of here pls  ->  nevermind=false putBack=null
+wisp could you i want to be alone please  ->  nevermind=false putBack=null
+wisp could you leave for now ok  ->  nevermind=false putBack=null
+wisp i dont need you right now wisp  ->  nevermind=false putBack=[you, right]
+wisp leave me be if you can  ->  nevermind=false putBack=null
+wisp my friend go away now for me  ->  nevermind=false putBack=null
+wisp please away with you buddy  ->  nevermind=false putBack=null
+wisp please go hide my dude  ->  nevermind=false putBack=null
+yo wisp go somewhere else please  ->  nevermind=false putBack=null
+yo wisp i dont need you right now wisp  ->  nevermind=false putBack=[you, right]
+yo wisp you can go if you can  ->  nevermind=false putBack=null
+yo wisp you can leave now my dude  ->  nevermind=false putBack=null
+you can go  ->  nevermind=false putBack=null
+you can leave now  ->  nevermind=false putBack=null
+can you where is my dropped gear thanks  ->  nevermind=false putBack=null
+find my tombstone  ->  nevermind=false putBack=null
+find my tombstone ok  ->  nevermind=false putBack=null
+find where i died  ->  nevermind=false putBack=null
+guide me to my grave  ->  nevermind=false putBack=null
+hey wisp can you take me to my death spot when you get a chance  ->  nevermind=false putBack=null
+hey wisp quick where is my loot from dying  ->  nevermind=false putBack=null
+hey wisp where did my stuff drop when i died for me  ->  nevermind=false putBack=null
+hey wisp where is my body for me  ->  nevermind=false putBack=null
+hey wisp where is my tombstone thanks  ->  nevermind=false putBack=null
+how do i get back to my grave  ->  nevermind=false putBack=null
+oh wisp guide me to my grave for me  ->  nevermind=false putBack=null
+oh wisp how do i get back to my grave buddy  ->  nevermind=false putBack=null
+oh wisp where is the place i died please  ->  nevermind=false putBack=null
+ok wisp take me to my death spot please  ->  nevermind=false putBack=null
+please find where i died if you can  ->  nevermind=false putBack=null
+please where did i die last for me  ->  nevermind=false putBack=null
+pls how do i get back to my grave for me  ->  nevermind=false putBack=null
+pls where is my death location  ->  nevermind=false putBack=null
+show me where i died  ->  nevermind=false putBack=null
+take me to my death spot  ->  nevermind=false putBack=null
+where did i die last  ->  nevermind=false putBack=null
+where did my stuff drop when i died  ->  nevermind=false putBack=null
+where did my stuff drop when i died wisp  ->  nevermind=false putBack=null
+where is my body  ->  nevermind=false putBack=null
+where is my death chest  ->  nevermind=false putBack=null
+where is my death location  ->  nevermind=false putBack=null
+where is my dropped gear  ->  nevermind=false putBack=null
+where is my loot from dying  ->  nevermind=false putBack=null
+where is my tombstone  ->  nevermind=false putBack=null
+where is the place i died  ->  nevermind=false putBack=null
+wisp buddy find where i died please  ->  nevermind=false putBack=null
+wisp can you where did i die last please  ->  nevermind=false putBack=null
+wisp could you show me where i died  ->  nevermind=false putBack=null
+wisp my friend where is my tombstone  ->  nevermind=false putBack=null
+wisp please where is my death chest buddy  ->  nevermind=false putBack=null
+wisp please where is my loot from dying my dude  ->  nevermind=false putBack=null
+wisp quick where is my death location wisp  ->  nevermind=false putBack=null
+yo wisp find my tombstone pls  ->  nevermind=false putBack=null
+yo wisp where is my death chest buddy  ->  nevermind=false putBack=null
+yo wisp where is my dropped gear buddy  ->  nevermind=false putBack=null
+can you hello there ok  ->  nevermind=false putBack=null
+evening  ->  nevermind=false putBack=null
+good afternoon  ->  nevermind=false putBack=null
+greetings  ->  nevermind=false putBack=null
+hello friend  ->  nevermind=false putBack=null
+hello hello  ->  nevermind=false putBack=null
+hello there  ->  nevermind=false putBack=null
+hey buddy  ->  nevermind=false putBack=null
+hey hey  ->  nevermind=false putBack=null
+hey there  ->  nevermind=false putBack=null
+hey wisp can you hi hi for me  ->  nevermind=false putBack=null
+hey wisp can you morning  ->  nevermind=false putBack=null
+hey wisp evening wisp  ->  nevermind=false putBack=null
+hi friend  ->  nevermind=false putBack=null
+hi hi  ->  nevermind=false putBack=null
+hi there  ->  nevermind=false putBack=null
+howdy  ->  nevermind=false putBack=null
+howdy pls  ->  nevermind=false putBack=null
+oh wisp good afternoon  ->  nevermind=false putBack=null
+ok wisp hi friend buddy  ->  nevermind=false putBack=null
+please hello there buddy  ->  nevermind=false putBack=null
+well hello  ->  nevermind=false putBack=null
+well hello if you can  ->  nevermind=false putBack=null
+wisp could you hey hey buddy  ->  nevermind=false putBack=null
+wisp could you hi hi pls  ->  nevermind=false putBack=null
+wisp good afternoon wisp  ->  nevermind=false putBack=null
+wisp my friend hey buddy wisp  ->  nevermind=false putBack=null
+wisp my friend hey there if you can  ->  nevermind=false putBack=null
+wisp please evening if you can  ->  nevermind=false putBack=null
+wisp please hello hello if you can  ->  nevermind=false putBack=null
+wisp please hello hello please  ->  nevermind=false putBack=null
+wisp please hey buddy  ->  nevermind=false putBack=null
+wisp please hi friend please  ->  nevermind=false putBack=null
+yo wisp well hello pls  ->  nevermind=false putBack=null
+can you what can i ask you my dude  ->  nevermind=false putBack=null
+explain what you can do  ->  nevermind=false putBack=null
+give me a list of commands  ->  nevermind=false putBack=null
+help me out  ->  nevermind=false putBack=null
+help me use you  ->  nevermind=false putBack=null
+hey wisp can you what are you for ok  ->  nevermind=false putBack=null
+hey wisp show me your commands please  ->  nevermind=false putBack=null
+hey wisp what can you help with if you can  ->  nevermind=false putBack=null
+how can you help  ->  nevermind=false putBack=null
+list what you can do  ->  nevermind=false putBack=null
+ok wisp help me out for me  ->  nevermind=false putBack=null
+please explain what you can do my dude  ->  nevermind=false putBack=null
+please what are your abilities  ->  nevermind=false putBack=null
+show me your commands  ->  nevermind=false putBack=null
+teach me how to use you  ->  nevermind=false putBack=null
+what are you for  ->  nevermind=false putBack=null
+what are your abilities  ->  nevermind=false putBack=null
+what can i ask you  ->  nevermind=false putBack=null
+what can you help with  ->  nevermind=false putBack=null
+what can you help with for me  ->  nevermind=false putBack=null
+what do you do  ->  nevermind=false putBack=null
+wisp can you help me out ok  ->  nevermind=false putBack=null
+wisp could you how can you help if you can  ->  nevermind=false putBack=null
+wisp could you teach me how to use you  ->  nevermind=false putBack=null
+wisp give me a list of commands please  ->  nevermind=false putBack=null
+wisp my friend explain what you can do  ->  nevermind=false putBack=null
+wisp my friend how can you help wisp  ->  nevermind=false putBack=null
+wisp please what do you do ok  ->  nevermind=false putBack=null
+wisp quick give me a list of commands pls  ->  nevermind=false putBack=null
+can you show me where my bed is buddy  ->  nevermind=false putBack=null
+direction of my bed  ->  nevermind=false putBack=null
+guide me home  ->  nevermind=false putBack=null
+guide me to my bed  ->  nevermind=false putBack=null
+hey wisp can you lead me home wisp  ->  nevermind=false putBack=null
+hey wisp whereabouts is my home  ->  nevermind=false putBack=null
+hey wisp whereabouts is my home buddy  ->  nevermind=false putBack=null
+how do i get back home  ->  nevermind=false putBack=null
+how do i get back home when you get a chance  ->  nevermind=false putBack=null
+how do i get back to base  ->  nevermind=false putBack=null
+lead me home  ->  nevermind=false putBack=null
+ok wisp guide me home please  ->  nevermind=false putBack=null
+ok wisp show me the way home ok  ->  nevermind=false putBack=null
+ok wisp where is my home base thanks  ->  nevermind=false putBack=null
+please where did i set my spawn pls  ->  nevermind=false putBack=null
+please where is my house buddy  ->  nevermind=false putBack=null
+pls where did i set my spawn if you can  ->  nevermind=false putBack=null
+point to my bed  ->  nevermind=false putBack=null
+show me the way home  ->  nevermind=false putBack=null
+show me where my bed is  ->  nevermind=false putBack=null
+where did i set my spawn  ->  nevermind=false putBack=null
+where is my home base  ->  nevermind=false putBack=null
+where is my house  ->  nevermind=false putBack=null
+where is my respawn point  ->  nevermind=false putBack=null
+whereabouts is my home  ->  nevermind=false putBack=null
+which direction is my bed  ->  nevermind=false putBack=null
+wisp can you guide me home pls  ->  nevermind=false putBack=null
+wisp can you which direction is my bed buddy  ->  nevermind=false putBack=null
+wisp could you how do i get back to base my dude  ->  nevermind=false putBack=null
+wisp could you point to my bed if you can  ->  nevermind=false putBack=null
+wisp could you show me where my bed is  ->  nevermind=false putBack=null
+wisp please how do i get back to base buddy  ->  nevermind=false putBack=null
+wisp please where is my home base if you can  ->  nevermind=false putBack=null
+yo wisp how do i get back home buddy  ->  nevermind=false putBack=null
+yo wisp where is my respawn point for me  ->  nevermind=false putBack=null
+are you doing okay  ->  nevermind=false putBack=null
+are you having a good day  ->  nevermind=false putBack=null
+can you hows life  ->  nevermind=false putBack=null
+could you how are things ok  ->  nevermind=false putBack=null
+could you how are you today ok  ->  nevermind=false putBack=null
+could you you doing alright for me  ->  nevermind=false putBack=null
+everything okay with you  ->  nevermind=false putBack=null
+how are things  ->  nevermind=false putBack=null
+how are you holding up  ->  nevermind=false putBack=null
+how are you today  ->  nevermind=false putBack=null
+how do you feel today  ->  nevermind=false putBack=null
+how have you been  ->  nevermind=false putBack=null
+how is your day going  ->  nevermind=false putBack=null
+hows it hanging  ->  nevermind=false putBack=null
+hows life  ->  nevermind=false putBack=null
+hows your day  ->  nevermind=false putBack=null
+oh wisp are you doing okay pls  ->  nevermind=false putBack=null
+ok wisp everything okay with you  ->  nevermind=false putBack=null
+please how do you feel today buddy  ->  nevermind=false putBack=null
+please hows it hanging if you can  ->  nevermind=false putBack=null
+please hows it hanging pls  ->  nevermind=false putBack=null
+pls how is your day going wisp  ->  nevermind=false putBack=null
+what is up with you  ->  nevermind=false putBack=null
+wisp buddy are you doing okay ok  ->  nevermind=false putBack=null
+wisp buddy hows life buddy  ->  nevermind=false putBack=null
+wisp buddy what is up with you ok  ->  nevermind=false putBack=null
+wisp can you how are things thanks  ->  nevermind=false putBack=null
+wisp can you how have you been wisp  ->  nevermind=false putBack=null
+wisp my friend are you having a good day please  ->  nevermind=false putBack=null
+wisp please how have you been  ->  nevermind=false putBack=null
+wisp quick everything okay with you for me  ->  nevermind=false putBack=null
+yo wisp you feeling good  ->  nevermind=false putBack=null
+you doing alright  ->  nevermind=false putBack=null
+you feeling good  ->  nevermind=false putBack=null
+can you got a joke for me please  ->  nevermind=false putBack=null
+can you make a joke pls  ->  nevermind=false putBack=null
+could you do you know a good joke buddy  ->  nevermind=false putBack=null
+could you do you know a good joke pls  ->  nevermind=false putBack=null
+could you tell me something amusing for me  ->  nevermind=false putBack=null
+crack a joke  ->  nevermind=false putBack=null
+do you know a good joke  ->  nevermind=false putBack=null
+entertain me with a joke  ->  nevermind=false putBack=null
+give me a joke  ->  nevermind=false putBack=null
+got a joke for me  ->  nevermind=false putBack=null
+got any puns  ->  nevermind=false putBack=null
+hey wisp can you tell me another joke if you can  ->  nevermind=false putBack=null
+hey wisp crack a joke please  ->  nevermind=false putBack=null
+hey wisp give me a joke ok  ->  nevermind=false putBack=null
+hit me with a joke  ->  nevermind=false putBack=null
+hit me with a joke wisp  ->  nevermind=false putBack=null
+joke time  ->  nevermind=false putBack=null
+make a joke  ->  nevermind=false putBack=null
+make me smile  ->  nevermind=false putBack=null
+make me smile if you can  ->  nevermind=false putBack=null
+pls tell me another joke pls  ->  nevermind=false putBack=null
+say a joke  ->  nevermind=false putBack=null
+tell me a funny one  ->  nevermind=false putBack=null
+tell me a pun  ->  nevermind=false putBack=null
+tell me another joke  ->  nevermind=false putBack=null
+tell me something amusing  ->  nevermind=false putBack=null
+wisp buddy entertain me with a joke  ->  nevermind=false putBack=null
+wisp buddy give me a joke please  ->  nevermind=false putBack=null
+wisp can you got any puns wisp  ->  nevermind=false putBack=null
+wisp can you tell me a funny one if you can  ->  nevermind=false putBack=null
+wisp could you got any puns for me  ->  nevermind=false putBack=null
+wisp could you make a joke buddy  ->  nevermind=false putBack=null
+wisp could you say a joke ok  ->  nevermind=false putBack=null
+wisp entertain me with a joke wisp  ->  nevermind=false putBack=null
+wisp my friend tell me a pun buddy  ->  nevermind=false putBack=null
+wisp please joke time for me  ->  nevermind=false putBack=null
+wisp tell me something amusing for me  ->  nevermind=false putBack=null
+yo wisp got a joke for me please  ->  nevermind=false putBack=null
+anything alive around here  ->  nevermind=false putBack=null
+are there any mobs  ->  nevermind=false putBack=null
+can you what is out there please  ->  nevermind=false putBack=null
+check for mobs  ->  nevermind=false putBack=null
+could you show me nearby mobs ok  ->  nevermind=false putBack=null
+count the mobs near me  ->  nevermind=false putBack=null
+hey wisp are there any mobs buddy  ->  nevermind=false putBack=null
+list nearby mobs  ->  nevermind=false putBack=null
+oh wisp tell me what mobs are close  ->  nevermind=false putBack=null
+oh wisp tell me what mobs are close for me  ->  nevermind=false putBack=null
+oh wisp what animals are near me if you can  ->  nevermind=false putBack=null
+ok wisp check for mobs  ->  nevermind=false putBack=null
+ok wisp what is nearby for me  ->  nevermind=false putBack=null
+ok wisp what monsters are nearby buddy  ->  nevermind=false putBack=null
+pls show me nearby mobs buddy  ->  nevermind=false putBack=null
+pls what animals are near me buddy  ->  nevermind=false putBack=null
+scan for mobs  ->  nevermind=false putBack=null
+show me nearby mobs  ->  nevermind=false putBack=null
+tell me what mobs are close  ->  nevermind=false putBack=null
+what animals are near me  ->  nevermind=false putBack=null
+what creatures are around me  ->  nevermind=false putBack=null
+what mobs are nearby  ->  nevermind=false putBack=null
+what monsters are nearby  ->  nevermind=false putBack=null
+wisp buddy what mobs are nearby if you can  ->  nevermind=false putBack=null
+wisp buddy what monsters are nearby wisp  ->  nevermind=false putBack=null
+wisp can you anything alive around here pls  ->  nevermind=false putBack=null
+wisp could you anything alive around here pls  ->  nevermind=false putBack=null
+wisp could you what creatures are around me for me  ->  nevermind=false putBack=null
+wisp could you what is around here my dude  ->  nevermind=false putBack=null
+wisp could you what is nearby ok  ->  nevermind=false putBack=null
+wisp my friend what is around here  ->  nevermind=false putBack=null
+wisp quick are there any mobs my dude  ->  nevermind=false putBack=null
+anyone else on the server  ->  nevermind=false putBack=null
+are others online  ->  nevermind=false putBack=null
+can you are others online if you can  ->  nevermind=false putBack=null
+can you who is on when you get a chance  ->  nevermind=false putBack=null
+could you which players are online if you can  ->  nevermind=false putBack=null
+could you who is logged in if you can  ->  nevermind=false putBack=null
+could you who is on the server now pls  ->  nevermind=false putBack=null
+hey wisp can you show me who is online pls  ->  nevermind=false putBack=null
+hey wisp players online when you get a chance  ->  nevermind=false putBack=null
+hey wisp quick how many people are online thanks  ->  nevermind=false putBack=null
+hey wisp quick which players are online when you get a chance  ->  nevermind=false putBack=null
+hey wisp quick who else is playing ok  ->  nevermind=false putBack=null
+hey wisp who is in the game wisp  ->  nevermind=false putBack=null
+hey wisp who is on the server now when you get a chance  ->  nevermind=false putBack=null
+how many people are online  ->  nevermind=false putBack=null
+is anyone else on  ->  nevermind=false putBack=null
+list online players  ->  nevermind=false putBack=null
+oh wisp how many people are online when you get a chance  ->  nevermind=false putBack=null
+oh wisp list online players thanks  ->  nevermind=false putBack=null
+players online  ->  nevermind=false putBack=null
+please is anyone else on when you get a chance  ->  nevermind=false putBack=null
+please list online players if you can  ->  nevermind=false putBack=null
+pls who is in the game wisp  ->  nevermind=false putBack=null
+show me who is online  ->  nevermind=false putBack=null
+which players are online  ->  nevermind=false putBack=null
+who else is playing  ->  nevermind=false putBack=null
+who is in the game  ->  nevermind=false putBack=null
+who is logged in  ->  nevermind=false putBack=null
+who is logged in my dude  ->  nevermind=false putBack=null
+who is on  ->  nevermind=false putBack=null
+who is on the server now  ->  nevermind=false putBack=null
+who is online right now  ->  nevermind=false putBack=null
+who is playing right now  ->  nevermind=false putBack=null
+wisp are others online thanks  ->  nevermind=false putBack=null
+wisp buddy is anyone else on when you get a chance  ->  nevermind=false putBack=null
+wisp buddy who is online right now when you get a chance  ->  nevermind=false putBack=null
+wisp buddy who is playing right now  ->  nevermind=false putBack=null
+wisp can you anyone else on the server thanks  ->  nevermind=false putBack=null
+wisp can you players online my dude  ->  nevermind=false putBack=null
+wisp can you who is online right now thanks  ->  nevermind=false putBack=null
+wisp my friend show me who is online when you get a chance  ->  nevermind=false putBack=null
+wisp my friend who is on if you can  ->  nevermind=false putBack=null
+wisp please anyone else on the server for me  ->  nevermind=false putBack=null
+wisp quick who else is playing buddy  ->  nevermind=false putBack=null
+can you hint at my next boss ok  ->  nevermind=false putBack=null
+could you give me a hint on the next boss when you get a chance  ->  nevermind=false putBack=null
+could you hint me on the next fight wisp  ->  nevermind=false putBack=null
+could you whats my next fight pls  ->  nevermind=false putBack=null
+give me a hint on the next boss  ->  nevermind=false putBack=null
+hey wisp what is the next boss if you can  ->  nevermind=false putBack=null
+hint at my next boss  ->  nevermind=false putBack=null
+hint me on the next fight  ->  nevermind=false putBack=null
+oh wisp what boss comes after this one ok  ->  nevermind=false putBack=null
+oh wisp what should i kill next my dude  ->  nevermind=false putBack=null
+ok wisp hint at my next boss when you get a chance  ->  nevermind=false putBack=null
+ok wisp hint me on the next fight when you get a chance  ->  nevermind=false putBack=null
+ok wisp show me my next boss  ->  nevermind=false putBack=null
+ok wisp whats next for me to fight for me  ->  nevermind=false putBack=null
+please what boss is next for me for me  ->  nevermind=false putBack=null
+please what should i kill next please  ->  nevermind=false putBack=null
+pls what boss comes after this one if you can  ->  nevermind=false putBack=null
+pls which boss should i do next ok  ->  nevermind=false putBack=null
+show me my next boss  ->  nevermind=false putBack=null
+tell me about the next boss  ->  nevermind=false putBack=null
+what boss comes after this one  ->  nevermind=false putBack=null
+what boss is next for me  ->  nevermind=false putBack=null
+what do i need to beat next  ->  nevermind=false putBack=null
+what do i need to beat next wisp  ->  nevermind=false putBack=null
+what is the next boss  ->  nevermind=false putBack=null
+what should i kill next  ->  nevermind=false putBack=null
+whats my next fight  ->  nevermind=false putBack=null
+whats next for me to fight  ->  nevermind=false putBack=null
+which boss is next  ->  nevermind=false putBack=null
+which boss is next my dude  ->  nevermind=false putBack=null
+which boss should i do next  ->  nevermind=false putBack=null
+who should i fight next  ->  nevermind=false putBack=null
+who should i fight next please  ->  nevermind=false putBack=null
+wisp buddy tell me about the next boss for me  ->  nevermind=false putBack=null
+wisp buddy what is the next boss when you get a chance  ->  nevermind=false putBack=null
+wisp buddy whats my next fight wisp  ->  nevermind=false putBack=null
+wisp can you give me a hint on the next boss ok  ->  nevermind=false putBack=null
+wisp can you which boss is next please  ->  nevermind=false putBack=null
+wisp my friend which boss should i do next pls  ->  nevermind=false putBack=null
+wisp please tell me about the next boss for me  ->  nevermind=false putBack=null
+wisp show me my next boss ok  ->  nevermind=false putBack=null
+yo wisp what do i need to beat next please  ->  nevermind=false putBack=null
+yo wisp whats next for me to fight if you can  ->  nevermind=false putBack=null
+be silent  ->  nevermind=false putBack=null
+can you be quiet  ->  nevermind=false putBack=null
+can you give me some quiet ok  ->  nevermind=false putBack=null
+can you no more talking wisp  ->  nevermind=false putBack=null
+could you be silent if you can  ->  nevermind=false putBack=null
+could you hush now pls  ->  nevermind=false putBack=null
+could you less talking wisp  ->  nevermind=false putBack=null
+dont talk  ->  nevermind=false putBack=null
+give me some quiet  ->  nevermind=false putBack=null
+give me some quiet thanks  ->  nevermind=false putBack=null
+hey wisp can you can you be quiet thanks  ->  nevermind=false putBack=null
+hey wisp dont talk  ->  nevermind=false putBack=null
+hey wisp hush now if you can  ->  nevermind=false putBack=null
+hush now  ->  nevermind=false putBack=null
+less talking  ->  nevermind=false putBack=null
+no more talking  ->  nevermind=false putBack=null
+oh wisp stop the chatter please  ->  nevermind=false putBack=null
+ok wisp less talking if you can  ->  nevermind=false putBack=null
+please be quiet  ->  nevermind=false putBack=null
+please stop talking  ->  nevermind=false putBack=null
+please stop the chatter ok  ->  nevermind=false putBack=null
+pls quiet please for me  ->  nevermind=false putBack=null
+quiet please  ->  nevermind=false putBack=null
+stop talking so much  ->  nevermind=false putBack=null
+stop the chatter  ->  nevermind=false putBack=null
+stop yapping  ->  nevermind=false putBack=null
+wisp buddy please stop talking if you can  ->  nevermind=false putBack=null
+wisp buddy stop yapping ok  ->  nevermind=false putBack=null
+wisp buddy stop yapping pls  ->  nevermind=false putBack=null
+wisp can you be quiet buddy  ->  nevermind=false putBack=null
+wisp can you be silent please  ->  nevermind=false putBack=null
+wisp can you no more talking if you can  ->  nevermind=false putBack=null
+wisp can you please be quiet please  ->  nevermind=false putBack=null
+wisp could you please stop talking buddy  ->  nevermind=false putBack=null
+wisp could you you talk too much pls  ->  nevermind=false putBack=null
+wisp dont talk thanks  ->  nevermind=false putBack=null
+wisp my friend stop talking so much thanks  ->  nevermind=false putBack=null
+wisp stop talking so much  ->  nevermind=false putBack=null
+yo wisp please be quiet wisp  ->  nevermind=false putBack=null
+you talk too much  ->  nevermind=false putBack=null
+apologies  ->  nevermind=false putBack=null
+can you i am sorry thanks  ->  nevermind=false putBack=null
+can you so sorry pls  ->  nevermind=false putBack=null
+could you i was wrong sorry wisp  ->  nevermind=true putBack=null
+hey wisp can you i didnt mean to be mean buddy  ->  nevermind=false putBack=null
+hey wisp can you so sorry if you can  ->  nevermind=false putBack=null
+hey wisp can you sorry i yelled my dude  ->  nevermind=false putBack=null
+hey wisp i am sorry for me  ->  nevermind=false putBack=null
+hey wisp sorry for being rude thanks  ->  nevermind=false putBack=null
+hey wisp sorry i snapped ok  ->  nevermind=false putBack=null
+i am sorry  ->  nevermind=false putBack=null
+i didnt mean to be mean  ->  nevermind=false putBack=null
+i shouldnt have said that  ->  nevermind=false putBack=null
+i take it back  ->  nevermind=true putBack=null
+i was wrong sorry  ->  nevermind=true putBack=null
+im sorry i said that  ->  nevermind=false putBack=null
+my apologies  ->  nevermind=false putBack=null
+oh wisp i shouldnt have said that wisp  ->  nevermind=false putBack=null
+ok wisp im sorry i said that please  ->  nevermind=false putBack=null
+pardon me  ->  nevermind=false putBack=null
+please apologies  ->  nevermind=false putBack=null
+please i didnt mean to be mean if you can  ->  nevermind=false putBack=null
+please im sorry i said that please  ->  nevermind=false putBack=null
+please sorry about the insult  ->  nevermind=false putBack=null
+please sorry for being rude my dude  ->  nevermind=false putBack=null
+so sorry  ->  nevermind=false putBack=null
+sorry about the insult  ->  nevermind=false putBack=null
+sorry for being rude  ->  nevermind=false putBack=null
+sorry i snapped  ->  nevermind=false putBack=null
+sorry i yelled  ->  nevermind=false putBack=null
+wisp apologies for me  ->  nevermind=false putBack=null
+wisp buddy pardon me for me  ->  nevermind=false putBack=null
+wisp can you i was wrong sorry ok  ->  nevermind=false putBack=null
+wisp could you i shouldnt have said that thanks  ->  nevermind=false putBack=null
+wisp could you sorry about the insult ok  ->  nevermind=false putBack=null
+wisp could you sorry i snapped for me  ->  nevermind=false putBack=null
+wisp pardon me thanks  ->  nevermind=false putBack=null
+wisp please my apologies if you can  ->  nevermind=false putBack=null
+wisp sorry i yelled  ->  nevermind=false putBack=null
+yo wisp my apologies ok  ->  nevermind=false putBack=null
+arrange the chest  ->  nevermind=false putBack=null
+arrange the chest wisp  ->  nevermind=false putBack=null
+arrange this chest  ->  nevermind=false putBack=null
+can you sort my shulker box if you can  ->  nevermind=false putBack=null
+can you sort this chest for me please  ->  nevermind=false putBack=null
+can you sort this container for me  ->  nevermind=false putBack=null
+clean this barrel  ->  nevermind=false putBack=null
+could you sort the chest next to me my dude  ->  nevermind=false putBack=null
+hey wisp can you sort my shulker box ok  ->  nevermind=false putBack=null
+hey wisp clean this barrel if you can  ->  nevermind=false putBack=null
+hey wisp organise my chest thanks  ->  nevermind=false putBack=null
+hey wisp quick clean this barrel if you can  ->  nevermind=false putBack=null
+hey wisp quick sort this chest out please  ->  nevermind=false putBack=null
+hey wisp tidy the barrel please  ->  nevermind=false putBack=null
+organise my chest  ->  nevermind=false putBack=null
+organise this barrel  ->  nevermind=false putBack=null
+organize the storage here  ->  nevermind=false putBack=null
+please sort these chests  ->  nevermind=false putBack=null
+pls sort this chest out  ->  nevermind=false putBack=null
+sort everything in this chest  ->  nevermind=false putBack=null
+sort everything in this chest my dude  ->  nevermind=false putBack=null
+sort my shulker box  ->  nevermind=false putBack=null
+sort out the chest in front of me  ->  nevermind=false putBack=null
+sort out this storage  ->  nevermind=false putBack=null
+sort that box  ->  nevermind=false putBack=null
+sort the chest next to me  ->  nevermind=false putBack=null
+sort the chest next to me when you get a chance  ->  nevermind=false putBack=null
+sort the crate  ->  nevermind=false putBack=null
+sort these chests  ->  nevermind=false putBack=null
+sort this chest for me  ->  nevermind=false putBack=null
+sort this chest out  ->  nevermind=false putBack=null
+sort this container  ->  nevermind=false putBack=null
+tidy the barrel  ->  nevermind=false putBack=null
+tidy up this storage  ->  nevermind=false putBack=null
+wisp can you sort everything in this chest thanks  ->  nevermind=false putBack=null
+wisp can you sort these chests if you can  ->  nevermind=false putBack=null
+wisp my friend arrange this chest if you can  ->  nevermind=false putBack=null
+wisp my friend organise my chest ok  ->  nevermind=false putBack=null
+wisp my friend organise this barrel for me  ->  nevermind=false putBack=null
+wisp my friend sort out the chest in front of me buddy  ->  nevermind=false putBack=null
+wisp my friend sort this chest for me  ->  nevermind=false putBack=null
+wisp my friend tidy the barrel ok  ->  nevermind=false putBack=null
+wisp please arrange the chest my dude  ->  nevermind=false putBack=null
+wisp please sort that box  ->  nevermind=false putBack=null
+wisp please sort this container when you get a chance  ->  nevermind=false putBack=null
+wisp quick sort out the chest in front of me pls  ->  nevermind=false putBack=null
+can you get my loot into the chests my dude  ->  nevermind=false putBack=null
+can you put these away please  ->  nevermind=false putBack=[]
+can you stash this stuff if you can  ->  nevermind=false putBack=null
+clear my pockets into storage  ->  nevermind=false putBack=null
+could you drop my stuff off in the chests buddy  ->  nevermind=false putBack=null
+could you pack my stuff into chests my dude  ->  nevermind=false putBack=null
+could you stash my haul please  ->  nevermind=false putBack=null
+drop my stuff off in the chests  ->  nevermind=false putBack=null
+dump all my loot  ->  nevermind=false putBack=null
+dump all my loot for me  ->  nevermind=false putBack=null
+get my loot into the chests  ->  nevermind=false putBack=null
+get this stuff stored  ->  nevermind=false putBack=null
+hey wisp can you put my materials away buddy  ->  nevermind=false putBack=null
+hey wisp can you stash everything i dont need thanks  ->  nevermind=false putBack=null
+hey wisp can you take all of this and store it my dude  ->  nevermind=false putBack=null
+hey wisp drop my stuff off in the chests when you get a chance  ->  nevermind=false putBack=null
+hey wisp quick put my materials away  ->  nevermind=false putBack=null
+move my inventory to the chests  ->  nevermind=false putBack=null
+oh wisp stash my supplies if you can  ->  nevermind=false putBack=null
+ok wisp put my haul away buddy  ->  nevermind=false putBack=null
+ok wisp stash my haul buddy  ->  nevermind=false putBack=null
+pack my stuff into chests  ->  nevermind=false putBack=null
+please stash this stuff ok  ->  nevermind=false putBack=null
+please store my items  ->  nevermind=false putBack=null
+pls get my loot into the chests buddy  ->  nevermind=false putBack=null
+pls stash my ore pls  ->  nevermind=false putBack=null
+pls store all my loot my dude  ->  nevermind=false putBack=null
+pls store my gear wisp  ->  nevermind=false putBack=null
+put away my materials  ->  nevermind=false putBack=[materials]
+put my blocks away  ->  nevermind=false putBack=[blocks]
+put my haul away  ->  nevermind=false putBack=[haul]
+put my materials away  ->  nevermind=false putBack=[materials]
+put my things in storage  ->  nevermind=false putBack=null
+put these away  ->  nevermind=false putBack=[]
+put these away buddy  ->  nevermind=false putBack=null
+stash everything i dont need  ->  nevermind=false putBack=null
+stash my haul  ->  nevermind=false putBack=null
+stash my ore  ->  nevermind=false putBack=null
+stash my supplies  ->  nevermind=false putBack=null
+stash my supplies ok  ->  nevermind=false putBack=null
+stash this stuff  ->  nevermind=false putBack=null
+store all my loot  ->  nevermind=false putBack=null
+store my gear  ->  nevermind=false putBack=null
+store my ores  ->  nevermind=false putBack=null
+store what i dont need  ->  nevermind=false putBack=null
+stow my things  ->  nevermind=false putBack=null
+take all of this and store it  ->  nevermind=false putBack=null
+take all of this and store it wisp  ->  nevermind=false putBack=null
+wisp buddy pack my stuff into chests for me  ->  nevermind=false putBack=null
+wisp can you put away my materials please  ->  nevermind=false putBack=[materials]
+wisp could you move my inventory to the chests ok  ->  nevermind=false putBack=null
+wisp could you move my inventory to the chests wisp  ->  nevermind=false putBack=null
+wisp could you please store my items when you get a chance  ->  nevermind=false putBack=null
+wisp could you put my things in storage buddy  ->  nevermind=false putBack=null
+wisp could you store what i dont need when you get a chance  ->  nevermind=false putBack=null
+wisp dump all my loot ok  ->  nevermind=false putBack=null
+wisp get this stuff stored  ->  nevermind=false putBack=null
+wisp my friend stash everything i dont need wisp  ->  nevermind=false putBack=null
+wisp my friend stash my ore pls  ->  nevermind=false putBack=null
+wisp please put my things in storage thanks  ->  nevermind=false putBack=null
+wisp please store my gear pls  ->  nevermind=false putBack=null
+wisp please store my ores pls  ->  nevermind=false putBack=null
+wisp put my blocks away for me  ->  nevermind=false putBack=null
+wisp put my haul away buddy  ->  nevermind=false putBack=null
+wisp quick get this stuff stored if you can  ->  nevermind=false putBack=null
+wisp quick put my blocks away thanks  ->  nevermind=false putBack=null
+wisp store all my loot buddy  ->  nevermind=false putBack=null
+yo wisp clear my pockets into storage if you can  ->  nevermind=false putBack=null
+yo wisp clear my pockets into storage please  ->  nevermind=false putBack=null
+yo wisp put away my materials when you get a chance  ->  nevermind=false putBack=[materials, when, you, get, a, chance]
+yo wisp store what i dont need if you can  ->  nevermind=false putBack=null
+yo wisp stow my things please  ->  nevermind=false putBack=null
+can you dont go anywhere if you can  ->  nevermind=false putBack=null
+can you dont go anywhere pls  ->  nevermind=false putBack=null
+can you stay where you are please  ->  nevermind=false putBack=null
+could you stay around  ->  nevermind=false putBack=null
+dont follow me  ->  nevermind=false putBack=null
+dont follow me for me  ->  nevermind=false putBack=null
+dont go anywhere  ->  nevermind=false putBack=null
+hey wisp can you stay around my dude  ->  nevermind=false putBack=null
+hey wisp dont follow me my dude  ->  nevermind=false putBack=null
+hey wisp stay in place wisp  ->  nevermind=false putBack=null
+hey wisp wait right here please  ->  nevermind=false putBack=null
+hold position  ->  nevermind=false putBack=null
+hover here  ->  nevermind=false putBack=null
+just wait here  ->  nevermind=false putBack=null
+just wait here wisp  ->  nevermind=false putBack=null
+oh wisp hover here ok  ->  nevermind=false putBack=null
+ok wisp hold position please  ->  nevermind=false putBack=null
+ok wisp wait a sec here pls  ->  nevermind=false putBack=null
+please stay here for now  ->  nevermind=false putBack=null
+stay and wait  ->  nevermind=false putBack=null
+stay around  ->  nevermind=false putBack=null
+stay behind  ->  nevermind=false putBack=null
+stay here for now  ->  nevermind=false putBack=null
+stay here for now buddy  ->  nevermind=false putBack=null
+stay in place  ->  nevermind=false putBack=null
+stay put for a moment  ->  nevermind=false putBack=null
+stay where you are  ->  nevermind=false putBack=null
+stay where you are ok  ->  nevermind=false putBack=null
+wait a sec here  ->  nevermind=false putBack=null
+wait right here  ->  nevermind=false putBack=null
+wait there  ->  nevermind=false putBack=null
+wisp can you stay and wait pls  ->  nevermind=false putBack=null
+wisp can you stay behind wisp  ->  nevermind=false putBack=null
+wisp my friend hover here pls  ->  nevermind=false putBack=null
+wisp my friend stay in place wisp  ->  nevermind=false putBack=null
+wisp my friend stay put for a moment buddy  ->  nevermind=false putBack=null
+wisp please stay behind when you get a chance  ->  nevermind=false putBack=null
+wisp please wait there ok  ->  nevermind=false putBack=null
+wisp stay and wait my dude  ->  nevermind=false putBack=null
+wisp wait a sec here ok  ->  nevermind=false putBack=null
+wisp wait right here when you get a chance  ->  nevermind=false putBack=null
+yo wisp hold position pls  ->  nevermind=false putBack=null
+cancel  ->  nevermind=true putBack=null
+could you freeze please  ->  nevermind=false putBack=null
+freeze  ->  nevermind=false putBack=null
+halt that  ->  nevermind=false putBack=null
+hey wisp can you freeze wisp  ->  nevermind=false putBack=null
+hold it  ->  nevermind=false putBack=null
+knock it off  ->  nevermind=false putBack=null
+never mind stop  ->  nevermind=false putBack=null
+oh wisp knock it off please  ->  nevermind=false putBack=null
+ok wisp stop that now my dude  ->  nevermind=false putBack=null
+pls cancel my dude  ->  nevermind=false putBack=null
+pls quit it please  ->  nevermind=false putBack=null
+pls stop right there my dude  ->  nevermind=false putBack=null
+quit it  ->  nevermind=false putBack=null
+stand down  ->  nevermind=false putBack=null
+stop doing that  ->  nevermind=false putBack=null
+stop everything  ->  nevermind=false putBack=null
+stop right there  ->  nevermind=false putBack=null
+stop that now  ->  nevermind=false putBack=null
+stop what you are doing  ->  nevermind=false putBack=null
+that is enough  ->  nevermind=false putBack=null
+wisp buddy halt that if you can  ->  nevermind=false putBack=null
+wisp buddy quit it if you can  ->  nevermind=false putBack=null
+wisp buddy stop doing that ok  ->  nevermind=false putBack=null
+wisp buddy stop what you are doing my dude  ->  nevermind=false putBack=null
+wisp can you stop right there  ->  nevermind=false putBack=null
+wisp can you that is enough please  ->  nevermind=false putBack=null
+wisp could you never mind stop wisp  ->  nevermind=false putBack=null
+wisp my friend stand down ok  ->  nevermind=false putBack=null
+wisp my friend stop what you are doing my dude  ->  nevermind=false putBack=null
+wisp please halt that my dude  ->  nevermind=false putBack=null
+wisp please hold it pls  ->  nevermind=false putBack=null
+wisp please stand down wisp  ->  nevermind=false putBack=null
+wisp please stop everything wisp  ->  nevermind=false putBack=null
+wisp please stop that now please  ->  nevermind=false putBack=null
+yo wisp hold it wisp  ->  nevermind=false putBack=null
+yo wisp never mind stop buddy  ->  nevermind=false putBack=null
+yo wisp that is enough buddy  ->  nevermind=false putBack=null
+appreciate you  ->  nevermind=false putBack=null
+big thanks  ->  nevermind=false putBack=null
+could you thanks a bunch ok  ->  nevermind=false putBack=null
+could you thanks pal buddy  ->  nevermind=false putBack=null
+hey wisp thank you kindly for me  ->  nevermind=false putBack=null
+hey wisp thanks buddy  ->  nevermind=false putBack=null
+hey wisp thanks for that for me  ->  nevermind=false putBack=null
+many thanks  ->  nevermind=false putBack=null
+many thanks ok  ->  nevermind=false putBack=null
+oh wisp thanks a bunch  ->  nevermind=false putBack=null
+oh wisp thanks for that my dude  ->  nevermind=false putBack=null
+oh wisp thanks so much thanks  ->  nevermind=false putBack=null
+ok wisp thanks again  ->  nevermind=false putBack=null
+please thanks pal for me  ->  nevermind=false putBack=null
+pls thanks a ton  ->  nevermind=false putBack=null
+thank you kindly  ->  nevermind=false putBack=null
+thank you so much for that  ->  nevermind=false putBack=null
+thank you very much  ->  nevermind=false putBack=null
+thanks a bunch  ->  nevermind=false putBack=null
+thanks a ton  ->  nevermind=false putBack=null
+thanks a ton wisp  ->  nevermind=false putBack=null
+thanks again  ->  nevermind=false putBack=null
+thanks buddy  ->  nevermind=false putBack=null
+thanks for that  ->  nevermind=false putBack=null
+thanks for your help  ->  nevermind=false putBack=null
+thanks mate  ->  nevermind=false putBack=null
+thanks pal  ->  nevermind=false putBack=null
+thanks so much  ->  nevermind=false putBack=null
+wisp appreciate you  ->  nevermind=false putBack=null
+wisp buddy thank you so much for that ok  ->  nevermind=false putBack=null
+wisp buddy thanks so much wisp  ->  nevermind=false putBack=null
+wisp can you thank you kindly please  ->  nevermind=false putBack=null
+wisp can you thanks again  ->  nevermind=false putBack=null
+wisp could you thanks for your help  ->  nevermind=false putBack=null
+wisp my friend thanks buddy for me  ->  nevermind=false putBack=null
+wisp my friend thanks for your help my dude  ->  nevermind=false putBack=null
+wisp please big thanks please  ->  nevermind=false putBack=null
+wisp please thank you very much  ->  nevermind=false putBack=null
+wisp thank you so much for that thanks  ->  nevermind=false putBack=null
+yo wisp big thanks  ->  nevermind=false putBack=null
+am i safe here  ->  nevermind=false putBack=null
+any danger  ->  nevermind=false putBack=null
+anything dangerous around  ->  nevermind=false putBack=null
+anything scary around me  ->  nevermind=false putBack=null
+are enemies close  ->  nevermind=false putBack=null
+are monsters nearby  ->  nevermind=false putBack=null
+are monsters nearby thanks  ->  nevermind=false putBack=null
+are there any threats  ->  nevermind=false putBack=null
+are there hostile mobs close  ->  nevermind=false putBack=null
+can you anything dangerous around buddy  ->  nevermind=false putBack=null
+could you any danger buddy  ->  nevermind=false putBack=null
+could you is it dangerous here pls  ->  nevermind=false putBack=null
+do i need to worry  ->  nevermind=false putBack=null
+hey wisp are enemies close if you can  ->  nevermind=false putBack=null
+is anything hostile nearby  ->  nevermind=false putBack=null
+is it dangerous here  ->  nevermind=false putBack=null
+is it safe nearby  ->  nevermind=false putBack=null
+is the area safe  ->  nevermind=false putBack=null
+is there danger nearby  ->  nevermind=false putBack=null
+ok wisp am i safe here ok  ->  nevermind=false putBack=null
+ok wisp are monsters nearby thanks  ->  nevermind=false putBack=null
+please are there any threats please  ->  nevermind=false putBack=null
+pls any danger buddy  ->  nevermind=false putBack=null
+pls anything scary around me ok  ->  nevermind=false putBack=null
+pls are there any threats ok  ->  nevermind=false putBack=null
+watch for danger  ->  nevermind=false putBack=null
+wisp are there hostile mobs close wisp  ->  nevermind=false putBack=null
+wisp buddy are there hostile mobs close wisp  ->  nevermind=false putBack=null
+wisp buddy is the area safe ok  ->  nevermind=false putBack=null
+wisp can you do i need to worry ok  ->  nevermind=false putBack=null
+wisp can you is there danger nearby wisp  ->  nevermind=false putBack=null
+wisp could you are enemies close wisp  ->  nevermind=false putBack=null
+wisp is anything hostile nearby pls  ->  nevermind=false putBack=null
+wisp my friend anything dangerous around wisp  ->  nevermind=false putBack=null
+wisp please anything scary around me ok  ->  nevermind=false putBack=null
+wisp please is it safe nearby wisp  ->  nevermind=false putBack=null
+yo wisp is anything hostile nearby thanks  ->  nevermind=false putBack=null
+yo wisp watch for danger  ->  nevermind=false putBack=null
+can you is it daytime ok  ->  nevermind=false putBack=null
+can you when will it be night if you can  ->  nevermind=false putBack=null
+could you is it nighttime for me  ->  nevermind=false putBack=null
+could you what time is it in game wisp  ->  nevermind=false putBack=null
+hey wisp can you will it be dark soon wisp  ->  nevermind=false putBack=null
+hey wisp quick will it be dark soon please  ->  nevermind=false putBack=null
+how long until dawn  ->  nevermind=false putBack=null
+how long until nightfall  ->  nevermind=false putBack=null
+how long until nightfall for me  ->  nevermind=false putBack=null
+how long until the sun comes up  ->  nevermind=false putBack=null
+how much daylight is left  ->  nevermind=false putBack=null
+is it day  ->  nevermind=false putBack=null
+is it daytime  ->  nevermind=false putBack=null
+is it nighttime  ->  nevermind=false putBack=null
+is the sun going down soon  ->  nevermind=false putBack=null
+ok wisp is it daytime pls  ->  nevermind=false putBack=null
+please how much daylight is left ok  ->  nevermind=false putBack=null
+please is it day if you can  ->  nevermind=false putBack=null
+pls how much daylight is left please  ->  nevermind=false putBack=null
+time check  ->  nevermind=false putBack=null
+what is the time right now  ->  nevermind=false putBack=null
+what part of the day is it  ->  nevermind=false putBack=null
+what time is it in game  ->  nevermind=false putBack=null
+when does the night end  ->  nevermind=false putBack=null
+when will it be night  ->  nevermind=false putBack=null
+will it be dark soon  ->  nevermind=false putBack=null
+wisp buddy is the sun going down soon for me  ->  nevermind=false putBack=null
+wisp can you what is the time right now ok  ->  nevermind=false putBack=null
+wisp could you is the sun going down soon  ->  nevermind=false putBack=null
+wisp how long until dawn ok  ->  nevermind=false putBack=null
+wisp please when does the night end wisp  ->  nevermind=false putBack=null
+yo wisp how long until the sun comes up ok  ->  nevermind=false putBack=null
+can you revert what you did please  ->  nevermind=false putBack=null
+could you undo the last action please  ->  nevermind=false putBack=null
+give back my items  ->  nevermind=false putBack=null
+go back to how it was  ->  nevermind=false putBack=null
+hey wisp can you give back my items ok  ->  nevermind=false putBack=null
+hey wisp can you reverse that ok  ->  nevermind=false putBack=null
+hey wisp can you take it back wisp  ->  nevermind=true putBack=[]
+hey wisp can you undo that please wisp  ->  nevermind=true putBack=null
+hey wisp return my items please  ->  nevermind=false putBack=null
+oh wisp return my items thanks  ->  nevermind=false putBack=null
+oh wisp undo the stash if you can  ->  nevermind=false putBack=null
+ok wisp revert what you did when you get a chance  ->  nevermind=false putBack=null
+please undo the last sort please  ->  nevermind=false putBack=null
+pls undo my last request pls  ->  nevermind=false putBack=null
+pls undo my last request wisp  ->  nevermind=false putBack=null
+put it all back where it was  ->  nevermind=false putBack=null
+put my stuff back please  ->  nevermind=false putBack=null
+restore my inventory  ->  nevermind=false putBack=null
+return my items  ->  nevermind=false putBack=null
+reverse that  ->  nevermind=true putBack=null
+reverse that ok  ->  nevermind=false putBack=null
+revert what you did  ->  nevermind=false putBack=null
+take it back  ->  nevermind=true putBack=[]
+undo my last request  ->  nevermind=false putBack=null
+undo that please  ->  nevermind=true putBack=null
+undo the last action  ->  nevermind=false putBack=null
+undo the last sort  ->  nevermind=false putBack=null
+undo the stash  ->  nevermind=false putBack=null
+undo what you did  ->  nevermind=false putBack=null
+wisp buddy undo what you did pls  ->  nevermind=false putBack=null
+wisp can you put it all back where it was please  ->  nevermind=false putBack=null
+wisp can you undo the last action when you get a chance  ->  nevermind=false putBack=null
+wisp could you put my stuff back please buddy  ->  nevermind=false putBack=null
+wisp could you undo the stash please  ->  nevermind=false putBack=null
+wisp go back to how it was if you can  ->  nevermind=false putBack=null
+wisp please undo that please ok  ->  nevermind=false putBack=null
+wisp please undo the last sort  ->  nevermind=false putBack=null
+wisp put it all back where it was pls  ->  nevermind=false putBack=null
+wisp quick go back to how it was wisp  ->  nevermind=false putBack=null
+wisp quick restore my inventory my dude  ->  nevermind=false putBack=null
+wisp restore my inventory for me  ->  nevermind=false putBack=null
+yo wisp give back my items when you get a chance  ->  nevermind=false putBack=null
+yo wisp take it back my dude  ->  nevermind=false putBack=null
+can you is it a clear day buddy  ->  nevermind=false putBack=null
+check the weather  ->  nevermind=false putBack=null
+could you check the weather please  ->  nevermind=false putBack=null
+could you when will the rain stop pls  ->  nevermind=false putBack=null
+do we have rain  ->  nevermind=false putBack=null
+hey wisp can you check the weather ok  ->  nevermind=false putBack=null
+hey wisp can you is the sky clear please  ->  nevermind=false putBack=null
+hey wisp can you weather report for me  ->  nevermind=false putBack=null
+hey wisp is it raining right now  ->  nevermind=false putBack=null
+hey wisp quick is a thunderstorm coming when you get a chance  ->  nevermind=false putBack=null
+hey wisp quick is it a clear day  ->  nevermind=false putBack=null
+how is the weather outside  ->  nevermind=false putBack=null
+is a thunderstorm coming  ->  nevermind=false putBack=null
+is it a clear day  ->  nevermind=false putBack=null
+is it going to storm  ->  nevermind=false putBack=null
+is it raining right now  ->  nevermind=false putBack=null
+is it sunny  ->  nevermind=false putBack=null
+is the sky clear  ->  nevermind=false putBack=null
+is the weather clear  ->  nevermind=false putBack=null
+is there a thunderstorm  ->  nevermind=false putBack=null
+oh wisp will the rain stop please  ->  nevermind=false putBack=null
+please is a thunderstorm coming pls  ->  nevermind=false putBack=null
+pls is the weather clear  ->  nevermind=false putBack=null
+weather report  ->  nevermind=false putBack=null
+whats the weather doing  ->  nevermind=false putBack=null
+when will the rain stop  ->  nevermind=false putBack=null
+will the rain stop  ->  nevermind=false putBack=null
+wisp can you is there a thunderstorm pls  ->  nevermind=false putBack=null
+wisp could you is there a thunderstorm buddy  ->  nevermind=false putBack=null
+wisp do we have rain please  ->  nevermind=false putBack=null
+wisp is the sky clear  ->  nevermind=false putBack=null
+wisp my friend how is the weather outside pls  ->  nevermind=false putBack=null
+wisp my friend is it sunny ok  ->  nevermind=false putBack=null
+wisp please is it going to storm ok  ->  nevermind=false putBack=null
+wisp weather report please  ->  nevermind=false putBack=null
+can you where am i right now thanks  ->  nevermind=false putBack=null
+can you which way am i facing if you can  ->  nevermind=false putBack=null
+could you tell me where i am ok  ->  nevermind=false putBack=null
+could you what are my current coordinates thanks  ->  nevermind=false putBack=null
+give me my coordinates  ->  nevermind=false putBack=null
+hey wisp can you what are my current coordinates please  ->  nevermind=false putBack=null
+hey wisp can you what are the coordinates here pls  ->  nevermind=false putBack=null
+hey wisp can you what is my current location wisp  ->  nevermind=false putBack=null
+hey wisp can you where exactly am i if you can  ->  nevermind=false putBack=null
+hey wisp quick what is my x y z please  ->  nevermind=false putBack=null
+hey wisp what biome am i standing in pls  ->  nevermind=false putBack=null
+oh wisp what are my xyz if you can  ->  nevermind=false putBack=null
+oh wisp what world am i in wisp  ->  nevermind=false putBack=null
+ok wisp what dimension is this  ->  nevermind=false putBack=null
+pls what is my current location buddy  ->  nevermind=false putBack=null
+tell me my coords  ->  nevermind=false putBack=null
+tell me my coords for me  ->  nevermind=false putBack=null
+tell me where i am  ->  nevermind=false putBack=null
+what are my current coordinates  ->  nevermind=false putBack=null
+what are my xyz  ->  nevermind=false putBack=null
+what are the coordinates here  ->  nevermind=false putBack=null
+what biome am i standing in  ->  nevermind=false putBack=null
+what dimension is this  ->  nevermind=false putBack=null
+what dimension is this for me  ->  nevermind=false putBack=null
+what is my current location  ->  nevermind=false putBack=null
+what is my x y z  ->  nevermind=false putBack=null
+what world am i in  ->  nevermind=false putBack=null
+where am i right now  ->  nevermind=false putBack=null
+where exactly am i  ->  nevermind=false putBack=null
+which biome is this  ->  nevermind=false putBack=null
+which way am i facing  ->  nevermind=false putBack=null
+wisp buddy what are my xyz my dude  ->  nevermind=false putBack=null
+wisp buddy what world am i in for me  ->  nevermind=false putBack=null
+wisp buddy where exactly am i pls  ->  nevermind=false putBack=null
+wisp can you give me my coordinates if you can  ->  nevermind=false putBack=null
+wisp can you tell me my coords wisp  ->  nevermind=false putBack=null
+wisp can you what biome am i standing in if you can  ->  nevermind=false putBack=null
+wisp can you where am i right now thanks  ->  nevermind=false putBack=null
+wisp could you which biome is this please  ->  nevermind=false putBack=null
+wisp tell me where i am thanks  ->  nevermind=false putBack=null
+wisp what is my x y z ok  ->  nevermind=false putBack=null
+are you a robot  ->  nevermind=false putBack=null
+are you real  ->  nevermind=false putBack=null
+could you who built you  ->  nevermind=false putBack=null
+give me your name  ->  nevermind=false putBack=null
+hey wisp can you what is your name again please  ->  nevermind=false putBack=null
+hey wisp give me your name for me  ->  nevermind=false putBack=null
+hey wisp who are you exactly for me  ->  nevermind=false putBack=null
+oh wisp what do i call you buddy  ->  nevermind=false putBack=null
+ok wisp what even are you please  ->  nevermind=false putBack=null
+ok wisp what kind of creature are you wisp  ->  nevermind=false putBack=null
+pls are you a robot pls  ->  nevermind=false putBack=null
+tell me who you are  ->  nevermind=false putBack=null
+what are you called  ->  nevermind=false putBack=null
+what are you called buddy  ->  nevermind=false putBack=null
+what are you supposed to be  ->  nevermind=false putBack=null
+what are you supposed to be wisp  ->  nevermind=false putBack=null
+what do i call you  ->  nevermind=false putBack=null
+what even are you  ->  nevermind=false putBack=null
+what is your name again  ->  nevermind=false putBack=null
+what kind of creature are you  ->  nevermind=false putBack=null
+who am i talking to  ->  nevermind=false putBack=null
+who are you exactly  ->  nevermind=false putBack=null
+who built you  ->  nevermind=false putBack=null
+wisp are you real please  ->  nevermind=false putBack=null
+wisp buddy are you real ok  ->  nevermind=false putBack=null
+wisp buddy who built you pls  ->  nevermind=false putBack=null
+wisp can you give me your name if you can  ->  nevermind=false putBack=null
+wisp can you what are you supposed to be for me  ->  nevermind=false putBack=null
+wisp could you are you a robot if you can  ->  nevermind=false putBack=null
+wisp could you what even are you if you can  ->  nevermind=false putBack=null
+wisp my friend what do i call you buddy  ->  nevermind=false putBack=null
+wisp my friend who are you exactly for me  ->  nevermind=false putBack=null
+wisp please what kind of creature are you buddy  ->  nevermind=false putBack=null
+yo wisp what is your name again  ->  nevermind=false putBack=null
+wisp where is the nearest miniboss near me  ->  nevermind=false putBack=null
+where is the closest miniboss  ->  nevermind=false putBack=null
+find the nearest miniboss  ->  nevermind=false putBack=null
+scan for minibosses  ->  nevermind=false putBack=null
+nearest miniboss  ->  nevermind=false putBack=null
+any minibosses nearby  ->  nevermind=false putBack=null
+where is the nearest boss near me  ->  nevermind=false putBack=null
+where are the minibosses  ->  nevermind=false putBack=null
+where are the nearest minibosses  ->  nevermind=false putBack=null
+where are the bosses  ->  nevermind=false putBack=null
+how many minibosses are near me  ->  nevermind=false putBack=null
+what modded minibosses are near  ->  nevermind=false putBack=null
+any elites around  ->  nevermind=false putBack=null
+nearest elites  ->  nevermind=false putBack=null
+any modded bosses nearby  ->  nevermind=false putBack=null
+which minibosses are left  ->  nevermind=false putBack=null
+what minibosses have i killed  ->  nevermind=false putBack=null
+how many minibosses have i killed  ->  nevermind=false putBack=null
+which minibosses have i beaten  ->  nevermind=false putBack=null
+how many minibosses are left  ->  nevermind=false putBack=null
+list the minibosses i killed  ->  nevermind=false putBack=null
+how many minibosses have we beaten  ->  nevermind=false putBack=null
+how many minibosses have we killed  ->  nevermind=false putBack=null
+which minibosses have we killed  ->  nevermind=false putBack=null
+what minibosses have we beaten  ->  nevermind=false putBack=null
+how many mini bosses have we beaten  ->  nevermind=false putBack=null
+how many bosses have we beaten  ->  nevermind=false putBack=null
+which bosses have we killed  ->  nevermind=false putBack=null
+how many minibosses have i defeated  ->  nevermind=false putBack=null
+whayts up  ->  nevermind=false putBack=null
+whatys up  ->  nevermind=false putBack=null
+i lik eyou red  ->  nevermind=false putBack=null
+what bosses have we fought  ->  nevermind=false putBack=null
+which bosses have we slain  ->  nevermind=false putBack=null
+what minibosses have we fought  ->  nevermind=false putBack=null
+which minibosses have we killed  ->  nevermind=false putBack=null
+can you list them  ->  nevermind=false putBack=null
+list them all  ->  nevermind=false putBack=null
+list them all then  ->  nevermind=false putBack=null
+name them  ->  nevermind=false putBack=null
+which ones  ->  nevermind=false putBack=null
+which ones are left  ->  nevermind=false putBack=null
+the rest  ->  nevermind=false putBack=null
+the full list  ->  nevermind=false putBack=null
+what are they  ->  nevermind=false putBack=null
+wisp battel mode  ->  nevermind=false putBack=null
+wisp bottle mode  ->  nevermind=false putBack=null
+wisp battle moad off  ->  nevermind=false putBack=null
+wisp batlemode  ->  nevermind=false putBack=null
+wisp paddle mood  ->  nevermind=false putBack=null
+wisp bttle mode on  ->  nevermind=false putBack=null
+wisp gaurd mode  ->  nevermind=false putBack=null
+wisp escourt mode  ->  nevermind=false putBack=null
+wisp turn off battel mode  ->  nevermind=false putBack=null
+wisp ready for batle  ->  nevermind=false putBack=null
+wisp fight mode  ->  nevermind=false putBack=null
+wisp war mode  ->  nevermind=false putBack=null
+wisp are we in battle mode  ->  nevermind=false putBack=null
+wisp activate battle mode  ->  nevermind=false putBack=null
+battlemoad off  ->  nevermind=false putBack=null
+combat moed on  ->  nevermind=false putBack=null
+wisp battle mode of  ->  nevermind=false putBack=null
+wisp sort  ->  nevermind=false putBack=null
+sort  ->  nevermind=false putBack=null
+wisp sort please  ->  nevermind=false putBack=null
+wisp sorting  ->  nevermind=false putBack=null
+wisp sort up  ->  nevermind=false putBack=null
+wisp I like you purple  ->  nevermind=false putBack=null
+no wait I mean blue  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+actually green  ->  nevermind=false putBack=null
+hmm what about white  ->  nevermind=false putBack=null
+change back  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+not red, yellow  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+blue, not red  ->  nevermind=false putBack=null
+go orange  ->  nevermind=false putBack=null
+or pink?  ->  nevermind=false putBack=null
+bring me 5 iron ingots  ->  nevermind=false putBack=null
+make that 10  ->  nevermind=false putBack=null
+bring me iron  ->  nevermind=false putBack=null
+no, 3  ->  nevermind=false putBack=null
+get me a stack of torches  ->  nevermind=false putBack=null
+make it 32  ->  nevermind=false putBack=null
+where is the nearest village  ->  nevermind=false putBack=null
+how about a fortress  ->  nevermind=false putBack=null
+is there a village nearby  ->  nevermind=false putBack=null
+what about an ancient city  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+no wait come here  ->  nevermind=false putBack=null
+stay here  ->  nevermind=false putBack=null
+no wait, come here  ->  nevermind=false putBack=null
+turn black  ->  nevermind=false putBack=null
+no wait  ->  nevermind=false putBack=null
+what time is it  ->  nevermind=false putBack=null
+could you be blue  ->  nevermind=false putBack=null
+what time is it  ->  nevermind=false putBack=null
+actually blue  ->  nevermind=false putBack=null
+how would you look in white  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+thanks  ->  nevermind=false putBack=null
+actually green  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+whats the weather  ->  nevermind=false putBack=null
+and green  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+the blue team is winning the game right now  ->  nevermind=false putBack=null
+bring me 5 iron  ->  nevermind=false putBack=null
+where is my grave  ->  nevermind=false putBack=null
+turn red  ->  nevermind=false putBack=null
+what is actually around me  ->  nevermind=false putBack=null
+i actually like you green  ->  nevermind=false putBack=null
+where is my sword  ->  nevermind=false putBack=null
+and my pickaxe  ->  nevermind=false putBack=null
+where did i put my iron sword  ->  nevermind=false putBack=null
+and my gold sword  ->  nevermind=false putBack=null
+bring me 5 iron  ->  nevermind=false putBack=null
+and gold  ->  nevermind=false putBack=null
+get me 4 iron ingots  ->  nevermind=false putBack=null
+and gold ingots  ->  nevermind=false putBack=null
+bring me 5 iron  ->  nevermind=false putBack=null
+and my pickaxe  ->  nevermind=false putBack=null
+wisp give david a raw iron  ->  nevermind=false putBack=null
+wisp give david raw iron  ->  nevermind=false putBack=null
+wisp give carter reaw iron  ->  nevermind=false putBack=null
+wisp give nick 32 string  ->  nevermind=false putBack=null
+send 5 iron to steve  ->  nevermind=false putBack=null
+pass my iron ingots to steve  ->  nevermind=false putBack=null
+wisp take this to sam  ->  nevermind=false putBack=null
+wisp hand david my sword  ->  nevermind=false putBack=null
+give me 5 iron  ->  nevermind=false putBack=null
+give me the torches  ->  nevermind=false putBack=null
+hand me the sword  ->  nevermind=false putBack=null
+wisp bring me 2 apples  ->  nevermind=false putBack=null
+wisp tell carter I said hi  ->  nevermind=false putBack=null
+wisp tell carter hi  ->  nevermind=false putBack=null
+tell carter hi  ->  nevermind=false putBack=null
+wisp can you tell carter hi  ->  nevermind=false putBack=null
+wisp could you tell carter hi please  ->  nevermind=false putBack=null
+wisp go tell carter hi  ->  nevermind=false putBack=null
+wisp can you go tell carter I said hi  ->  nevermind=false putBack=null
+pls tell carter hi  ->  nevermind=false putBack=null
+wisp tell carter that hi  ->  nevermind=false putBack=null
+wisp tell carter hi for me  ->  nevermind=false putBack=null
+wisp tell carter to say hi  ->  nevermind=false putBack=null
+wisp say hi to carter  ->  nevermind=false putBack=null
+wisp say hi to carter for me  ->  nevermind=false putBack=null
+wisp can you say hi to carter  ->  nevermind=false putBack=null
+wisp go say hi to carter  ->  nevermind=false putBack=null
+wisp relay hi to carter  ->  nevermind=false putBack=null
+wisp relay to carter hi  ->  nevermind=false putBack=null
+wisp message carter hi  ->  nevermind=false putBack=null
+wisp message carter saying hi  ->  nevermind=false putBack=null
+wisp msg carter hi  ->  nevermind=false putBack=null
+wisp send carter a message saying hi  ->  nevermind=false putBack=null
+wisp send carter a message: hi  ->  nevermind=false putBack=null
+wisp send a message to carter saying hi  ->  nevermind=false putBack=null
+wisp send a message to carter: hi  ->  nevermind=false putBack=null
+wisp pass a message to carter hi  ->  nevermind=false putBack=null
+wisp give carter a message saying hi  ->  nevermind=false putBack=null
+wisp drop carter a note saying hi  ->  nevermind=false putBack=null
+wisp leave carter a note that says hi  ->  nevermind=false putBack=null
+wisp deliver a message to carter saying hi  ->  nevermind=false putBack=null
+wisp let carter know hi  ->  nevermind=false putBack=null
+wisp let carter know that hi  ->  nevermind=false putBack=null
+wisp can you let carter know hi  ->  nevermind=false putBack=null
+wisp please let nate know hi  ->  nevermind=false putBack=null
+wisp notify carter hi  ->  nevermind=false putBack=null
+wisp inform carter that hi  ->  nevermind=false putBack=null
+wisp ping carter hi  ->  nevermind=false putBack=null
+wisp dm carter hi  ->  nevermind=false putBack=null
+wisp text carter hi  ->  nevermind=false putBack=null
+wisp shout to carter hi  ->  nevermind=false putBack=null
+wisp yell at carter hi  ->  nevermind=false putBack=null
+hey wisp tell carter hi  ->  nevermind=false putBack=null
+wisp tell carter i said hi!  ->  nevermind=false putBack=null
+wisp tell carter dinner is ready  ->  nevermind=false putBack=null
+wisp tell carter that dinner is ready  ->  nevermind=false putBack=null
+wisp let carter know dinner is ready  ->  nevermind=false putBack=null
+wisp remind carter dinner is ready  ->  nevermind=false putBack=null
+wisp warn carter dinner is ready  ->  nevermind=false putBack=null
+wisp tell nate i said dinner is ready  ->  nevermind=false putBack=null
+wisp tell nate that i said dinner is ready  ->  nevermind=false putBack=null
+wisp tell nate dinner is ready please  ->  nevermind=false putBack=null
+wisp tell carter to come to base  ->  nevermind=false putBack=null
+wisp tell carter come to base  ->  nevermind=false putBack=null
+wisp tell carter i need you to come to base  ->  nevermind=false putBack=null
+wisp give carter my sword  ->  nevermind=false putBack=null
+give carter 5 iron  ->  nevermind=false putBack=null
+wisp tell me about carter  ->  nevermind=false putBack=null
+wisp where is carter  ->  nevermind=false putBack=null
+wisp what is carter doing  ->  nevermind=false putBack=null
+wisp sort my inventory  ->  nevermind=false putBack=null
+sort my inventory and then turn red  ->  nevermind=false putBack=null
+sort my inventory then turn red  ->  nevermind=false putBack=null
+sort my inventory, then turn red  ->  nevermind=false putBack=null
+sort my inventory and do a trick  ->  nevermind=false putBack=null
+where is my grave? what time is it  ->  nevermind=false putBack=null
+put my stuff away and then go away  ->  nevermind=false putBack=[stuff, away, and, then, go]
+bring me 5 iron, then sort my inventory  ->  nevermind=false putBack=null
+what does a blaze drop and what does mending do  ->  nevermind=false putBack=null
+sort my chest, then sort my inventory, then turn blue  ->  nevermind=false putBack=null
+bring me 5 iron and 3 gold  ->  nevermind=false putBack=null
+where is my sword and my pickaxe  ->  nevermind=false putBack=null
+thanks, sort my inventory  ->  nevermind=false putBack=null
+hey wisp, sort my inventory  ->  nevermind=false putBack=null
+turn red and blue  ->  nevermind=false putBack=null
+i love you and you mean a lot to me  ->  nevermind=false putBack=null
+i had a really bad day and my dog died  ->  nevermind=false putBack=null
+stop picking up drops and stop healing me  ->  nevermind=false putBack=null
+what is 64 times 9  ->  nevermind=false putBack=null
+give nate my diamond sword  ->  nevermind=false putBack=null
+wisp  ->  nevermind=false putBack=null
+wisp grab that  ->  nevermind=false putBack=null
+wisp, grab that  ->  nevermind=false putBack=null
+hey wisp  ->  nevermind=false putBack=null
+yo wisp can you heal me  ->  nevermind=false putBack=null
+ok so wisp, what time is it  ->  nevermind=false putBack=null
+can you grab that wisp  ->  nevermind=false putBack=null
+grab that for me wisp pls  ->  nevermind=false putBack=null
+thanks wisp  ->  nevermind=false putBack=null
+thanks wisp lol  ->  nevermind=false putBack=null
+good wisp  ->  nevermind=false putBack=null
+bruh wisp where am i  ->  nevermind=false putBack=null
+hey bro wisp come back  ->  nevermind=false putBack=null
+Wisp: stop  ->  nevermind=false putBack=null
+WISP!!!  ->  nevermind=false putBack=null
+ayo wisp  ->  nevermind=false putBack=null
+sorry wisp my bad  ->  nevermind=false putBack=null
+wisp is there a creeper near me  ->  nevermind=false putBack=null
+wisp is that a zombie  ->  nevermind=false putBack=null
+my wisp is so cute  ->  nevermind=false putBack=null
+the wisp is following me again  ->  nevermind=false putBack=null
+did you see the wisp  ->  nevermind=false putBack=null
+why does wisp keep following me  ->  nevermind=false putBack=null
+wisp keeps talking lol  ->  nevermind=false putBack=null
+wisp is annoying af  ->  nevermind=false putBack=null
+that wisp is useful tho  ->  nevermind=false putBack=null
+i love this wisp thing  ->  nevermind=false putBack=null
+have you seen his wisp  ->  nevermind=false putBack=null
+i named my wisp steve  ->  nevermind=false putBack=null
+where is the wisp  ->  nevermind=false putBack=null
+bro how did you get that  ->  nevermind=false putBack=null
+nice one steve  ->  nevermind=false putBack=null
+can you grab that for me  ->  nevermind=false putBack=null
+who has the diamonds  ->  nevermind=false putBack=null
+what time is it  ->  nevermind=false putBack=null
+lol that creeper almost got me  ->  nevermind=false putBack=null
+go get the sword  ->  nevermind=false putBack=null
+bro stop  ->  nevermind=false putBack=null
+wisps are cool  ->  nevermind=false putBack=null
+look at the wisp go  ->  nevermind=false putBack=null
+its wisp's turn  ->  nevermind=false putBack=null
+the wisp thing is op  ->  nevermind=false putBack=null
+show my junk list  ->  nevermind=false putBack=null
+show me my junk list  ->  nevermind=false putBack=null
+show junk  ->  nevermind=false putBack=null
+display my junk list  ->  nevermind=false putBack=null
+view my junk list  ->  nevermind=false putBack=null
+see my junk list  ->  nevermind=false putBack=null
+can i see my junk list  ->  nevermind=false putBack=null
+check my junk list  ->  nevermind=false putBack=null
+open my junk list  ->  nevermind=false putBack=null
+pull up my junk list  ->  nevermind=false putBack=null
+list my junk  ->  nevermind=false putBack=null
+list junk  ->  nevermind=false putBack=null
+list all my junk  ->  nevermind=false putBack=null
+what is on my junk list  ->  nevermind=false putBack=null
+whats on my junk list  ->  nevermind=false putBack=null
+what junk do i have  ->  nevermind=false putBack=null
+which junk do i have  ->  nevermind=false putBack=null
+what items are junk  ->  nevermind=false putBack=null
+what items are on my junk list  ->  nevermind=false putBack=null
+which items are on the junk list  ->  nevermind=false putBack=null
+what things are on my junk list  ->  nevermind=false putBack=null
+what are you keeping away from me  ->  nevermind=false putBack=null
+what are you stopping me from picking up  ->  nevermind=false putBack=null
+what do you stop me from collecting  ->  nevermind=false putBack=null
+how many junk items do i have  ->  nevermind=false putBack=null
+junk list please  ->  nevermind=false putBack=null
+my junk list  ->  nevermind=false putBack=null
+the junk list  ->  nevermind=false putBack=null
+whats my junk  ->  nevermind=false putBack=null
+what is my junk  ->  nevermind=false putBack=null
+whats in my trash  ->  nevermind=false putBack=null
+show my trash list  ->  nevermind=false putBack=null
+list my trash  ->  nevermind=false putBack=null
+do i have any junk  ->  nevermind=false putBack=null
+what is junk  ->  nevermind=false putBack=null
+clear my junk list  ->  nevermind=false putBack=null
+reset my junk list  ->  nevermind=false putBack=null
+wipe my junk list  ->  nevermind=false putBack=null
+empty my junk list  ->  nevermind=false putBack=null
+purge my junk list  ->  nevermind=false putBack=null
+remove everything from my junk list  ->  nevermind=false putBack=null
+take it all off my junk list  ->  nevermind=false putBack=null
+nothing is junk anymore  ->  nevermind=false putBack=null
+junk menu  ->  nevermind=false putBack=null
+open the junk menu  ->  nevermind=false putBack=null
+manage my junk  ->  nevermind=false putBack=null
+let me pick what is junk  ->  nevermind=false putBack=null
+i want to declare junk  ->  nevermind=false putBack=null
+how do i declare junk  ->  nevermind=false putBack=null
+what items can i mark as junk  ->  nevermind=false putBack=null
+edit my junk list  ->  nevermind=false putBack=null
+junk gui  ->  nevermind=false putBack=null
+can i see a junk menu  ->  nevermind=false putBack=null
+show me the junk menu  ->  nevermind=false putBack=null
+mark items as junk  ->  nevermind=false putBack=null
+junk  ->  nevermind=false putBack=null
+wisp junk  ->  nevermind=false putBack=null
+trash  ->  nevermind=false putBack=null
+wisp trash  ->  nevermind=false putBack=null
+my junk  ->  nevermind=false putBack=null
+the junk  ->  nevermind=false putBack=null
+clear my junk  ->  nevermind=false putBack=null
+wisp clear my junk  ->  nevermind=false putBack=null
+dump my junk  ->  nevermind=false putBack=null
+get rid of my junk  ->  nevermind=false putBack=null
+empty my trash  ->  nevermind=false putBack=null
+throw out the junk  ->  nevermind=false putBack=null
+clean out my junk from my inventory  ->  nevermind=false putBack=null
