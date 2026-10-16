@@ -1,5 +1,5 @@
 440	
-508	 
+531	 
 5	  
 1	    
 1	          
@@ -304,7 +304,7 @@
 1	 messages told apart (to the Wisp, or only about it / not about it)
 1	 messages understood in context
 1	 min ago
-7	 minecraft:air
+8	 minecraft:air
 3	 minecraft:ancient_debris
 2	 minecraft:basalt
 1	 minecraft:bedrock
@@ -318,7 +318,7 @@
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
 1	 minecraft:sea_lantern
-1	 minecraft:stone
+3	 minecraft:stone
 1	 minecraft:stone hollow
 1	 minecraft:stone_bricks
 1	 minecraft:water
@@ -506,7 +506,7 @@
 5	%.2f
 1	%.4f
 1	%.5f
-1	%02d
+3	%02d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
 1	%d kill%s. That's a lot of quiet dead.
@@ -828,17 +828,18 @@
 1	...are we?
 1	.0
 1	.1
-14	.5
-47	.5 
+16	.5
+51	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
+1	.5 180 -5
 1	.5 180 0
 4	.5 180 10
 1	.5 180 12
 1	.5 180 22
 1	.5 180 4
-7	.5 180 5
+8	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
 4	.5 facing 
@@ -3897,7 +3898,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-43	[autoshot] done
+45	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -3929,7 +3930,9 @@
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
+1	[autoshot] tremor fight filmed
 1	[autoshot] tremor filmed
+1	[autoshot] tremor walk filmed
 1	[autoshot] true azazel filmed
 1	[autoshot] {}
 1	[autoshot] {} (subject {}{})
@@ -4051,6 +4054,7 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
+1	[tremor-step] {} foot at {} {} walk={}
 1	[weapons] could not draw {} ourselves
 1	[weapons] no model for {} ({})
 1	[wisp ears] 
@@ -4775,6 +4779,7 @@
 1	be silent
 1	beacon
 1	bead
+2	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
 1	beam_end
@@ -5925,10 +5930,10 @@
 8	effect give @s minecraft:night_vision 100000 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-18	effect give @s minecraft:regeneration 100000 4 true
+20	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-39	effect give @s minecraft:resistance 100000 4 true
+41	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6082,7 +6087,7 @@
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
-14	execute in minecraft:overworld run tp @s 
+16	execute in minecraft:overworld run tp @s 
 6	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 2	execute in minecraft:overworld run tp @s 0 -60 0 0 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
@@ -6263,7 +6268,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-22	fill 
+25	fill 
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	filled_map
 2	final
@@ -6404,12 +6409,12 @@
 1	gale
 2	gallop
 1	game
-36	gamemode creative
+38	gamemode creative
 9	gamemode spectator
-48	gamemode survival
+50	gamemode survival
 2	gamerule announceAdvancements false
-52	gamerule doDaylightCycle false
-59	gamerule doMobSpawning false
+54	gamerule doDaylightCycle false
+61	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
 11	gamerule sendCommandFeedback false
@@ -6617,7 +6622,7 @@
 1	gotta go
 1	gotta run
 1	gould
-13	grab
+15	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -6744,6 +6749,9 @@
 1	groid boss scylla lab
 2	groid boss scylla seek
 1	groid boss tremor death
+1	groid boss tremor hp 30
+1	groid boss tremor hp 60
+3	groid boss tremor move 
 1	groid boss tremor ultra
 1	groid helvar banner
 1	groid helvar brand
@@ -7339,7 +7347,7 @@
 1	hows it going
 1	hows my health
 1	hows {k}
-5	hp
+6	hp
 1	hp 
 2	hpGate25
 2	hpGate50
@@ -7795,7 +7803,7 @@
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-25	kill @e[type=!minecraft:player]
+27	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 5	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
@@ -7936,7 +7944,7 @@
 4	ledger
 1	ledgerDreams
 1	leeching
-6	left
+7	left
 5	leftArm
 2	left_
 25	left_arm
@@ -8662,7 +8670,7 @@
 1	motion
 1	mountain
 4	mouth
-3	move
+4	move
 2	mowed
 1	mrak
 1	mraks
@@ -8780,7 +8788,7 @@
 2	naga
 1	nagging
 5	nah
-30	name
+32	name
 1	named
 4	nameless
 1	nameless_cleave
@@ -9256,7 +9264,7 @@
 6	pendingDay
 1	peony
 1	people
-2	percent
+4	percent
 1	perform
 1	peril
 2	permanently
@@ -9660,7 +9668,7 @@
 2	riderfight
 1	riderfight_
 1	rift_%d
-8	right
+9	right
 2	right by you
 1	right here.
 9	rightArm
@@ -9780,7 +9788,7 @@
 1	runic_power
 1	runic_tablet
 1	running out of air
-3	rush
+5	rush
 2	rx
 2	ry
 2	rz
@@ -10233,7 +10241,7 @@
 1	stick around
 2	still
 2	stock me up
-10	stomp
+12	stomp
 2	stompAt
 1	stomp_attack
 2	stone
@@ -10334,7 +10342,7 @@
 1	sum
 2	summon
 2	summon alexscaves:luxtructosaurus 
-1	summon alexscaves:tremorzilla 
+3	summon alexscaves:tremorzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
 1	summon cataclysm:netherite_monstrosity 
@@ -10479,7 +10487,7 @@
 2	tag
 1	tag that
 1	tagging
-5	tail
+6	tail
 8	take
 1	take a bow
 1	take a break
@@ -10763,7 +10771,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-18	time set noon
+20	time set noon
 4	timer
 2	timers
 1	times
@@ -10833,7 +10841,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-35	tp @s 
+37	tp @s 
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
@@ -10927,8 +10935,12 @@
 3	tremor
 3	tremor_fall
 1	tremor_flat
-3	tremor_ultra
-3	tremor_wake
+4	tremor_ultra
+5	tremor_wake
+1	tremorfight
+1	tremorfight_
+1	tremorwalk
+1	tremorwalk_
 7	tremorzilla
 1	tremorzilla_ash
 1	tremorzilla_ash_glow
@@ -10948,7 +10960,7 @@
 1	tremorzilla_scale
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
-3	tremorzilla_stomp_attack
+4	tremorzilla_stomp_attack
 1	trick
 1	tricks
 2	trident

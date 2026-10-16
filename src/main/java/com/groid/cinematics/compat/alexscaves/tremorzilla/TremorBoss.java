@@ -286,6 +286,7 @@ public final class TremorBoss {
             Player near = sl.getNearestPlayer(m, 120);
             if (near != null && !near.isCreative() && !near.isSpectator()) m.setTarget(near);
         }
+        if (m.level() instanceof ServerLevel sl3) TremorStep.tick(sl3, m, ultra);
         boolean busy = m.level() instanceof ServerLevel sl2 && TremorAttacks.tick(sl2, m, target, phase(m));
         if (busy) return;
         if (target != null && target.isAlive() && m.isInWaterOrBubble() && !m.isVehicle()) {

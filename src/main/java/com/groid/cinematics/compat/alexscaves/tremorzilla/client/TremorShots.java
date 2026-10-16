@@ -119,4 +119,41 @@ public final class TremorShots {
         }
         AutoShot.wait(60);
     }
+
+    /** Dev: AutoShot's {@code tremorwalk} mode: it walks at a player standing 60 blocks off, a frame every 10 ticks, for its steps. */
+    public static void walkPlan() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + Y + " " + (Z - 48) + " " + (X + 48) + " " + Y + " " + (Z + 48) + " minecraft:stone");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 40) + ".5 180 -5");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + (Z - 30) + ".5");
+            return true;
+        });
+        AutoShot.waitScene("tremor_wake");
+        for (int i = 0; i < 30; i++) {
+            final String name = "tremorwalk_" + String.format("%02d", i);
+            AutoShot.wait(8);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
+        GroidCinematics.LOG.info("[autoshot] tremor walk filmed");
+    }
 }

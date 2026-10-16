@@ -41,8 +41,20 @@ public class TremorBossRenderer extends TremorzillaRenderer {
     private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ember_beam_end_0"), tex("tremorzilla_ember_beam_end_1"), tex("tremorzilla_ember_beam_end_2")};
     private static final TremorzillaBeamModel BEAM_END = new TremorzillaBeamModel();
 
+    /**
+     * Alex's Caves' walk cycle runs by distance walked (about eight blocks a cycle), tuned for its own size. Drawn
+     * {@link TremorBoss#scale()} times larger, a cycle must take that much further to look like steps instead of a scurry.
+     */
+    private static final class BossModel extends TremorzillaModel {
+        @Override
+        public void setupAnim(TremorzillaEntity m, float swing, float amount, float age, float yaw, float pitch) {
+            super.setupAnim(m, TremorBoss.isBoss(m) ? swing / TremorBoss.scale() : swing, amount, age, yaw, pitch);
+        }
+    }
+
     public TremorBossRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
+        this.model = new BossModel();
         // Alex's Caves' glow layer, kept for every other Tremorzilla; ours draws violet over the Ultra one
         for (int i = 0; i < layers.size(); i++) {
             RenderLayer<TremorzillaEntity, TremorzillaModel> glow = layers.get(i);
