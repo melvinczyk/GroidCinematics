@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Boss armor item icons. Helvar, Nameless, Paladin and Realm are pack armor sets repainted in the colours each set wears
-(Epic Paladins' sculk, Ice and Fire's black dragonscale, Epic Paladins' moonlight, Cataclysm's ignitium). Ouros and Boros share one serpent helm (Epic
+"""Boss armor item icons. Helvar, Nameless, Paladin and Realm are hand-drawn from how each set looks on the player. Ouros and Boros share one serpent helm (Epic
 Paladins' bloodstone helm, repainted in stone with its jaw opened and teeth added): Boros all grey, Ouros grey with red horns.
 Roaring keeps its original icons and Harbinger its own (both from tools/gen_armor.py).
 Usage: python3 tools/gen_icons.py [sheet.png]   (gen_armor.py also runs this after it, so a regen keeps these icons)"""
@@ -19,139 +18,71 @@ RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
 PACK = os.path.expanduser('~/Documents/curseforge/minecraft/Instances/Groid Pack/mods')
 PIECES = ('helmet', 'chestplate', 'leggings', 'boots')
 
-# ---------------------------------------------------------------- sets cloned from pack armor
-# Each set takes a pack armor set whose shape suits it and repaints it in the colours the set actually wears (see
-# tools/bb_armor.py renders): every source pixel is sorted into a class by hue/saturation/brightness and repainted along that
-# class's gradient by its brightness.
-CHARCOAL = [(10, 10, 12), (22, 23, 27), (36, 38, 43), (54, 57, 63), (78, 83, 90)]
-SPIKE = [(70, 76, 78), (120, 128, 130), (176, 184, 184)]
-TEAL = [(18, 52, 54), (34, 92, 92), (60, 134, 130)]
-EYE = [(40, 160, 176), (110, 230, 240), (190, 255, 255)]
-BLACK = [(6, 6, 8), (16, 16, 19), (28, 28, 32), (44, 44, 50), (66, 66, 72), (96, 96, 102)]
-WHITE = [(70, 74, 84), (130, 134, 142), (180, 184, 190), (218, 220, 226), (246, 247, 250)]
-WING = [(16, 100, 120), (40, 170, 192), (130, 232, 242)]
-CAPE = [(12, 50, 62), (24, 96, 112), (52, 150, 166)]
-FRAME = [(84, 86, 92), (138, 140, 146), (186, 188, 194)]
-IRON = [(8, 8, 10), (24, 24, 28), (42, 42, 48), (66, 66, 74), (98, 98, 106), (140, 140, 148)]
-GLOW = [(28, 84, 160), (60, 140, 220), (140, 204, 250)]
-
-warm = lambda h: h < 70 or h > 330
-CLONES = {
-    'helvar': ('epicpaladins-*.jar', 'assets/epicpaladins/textures/item/sculk_',
-               [(lambda h, s, v: s > 0.4 and v > 0.6, EYE), (lambda h, s, v: s < 0.3 and v > 0.5, SPIKE),
-                (lambda h, s, v: s > 0.35 and v > 0.3, TEAL), (lambda h, s, v: True, CHARCOAL)]),
-    'nameless': ('iceandfire-*.jar', 'assets/iceandfire/textures/item/armor_black_',
-                 [(lambda h, s, v: True, IRON)]),
-    'paladin': ('epicpaladins-*.jar', 'assets/epicpaladins/textures/item/moonlight_',
-                [(lambda h, s, v: s > 0.3 and 170 <= h <= 205, WING), (lambda h, s, v: s > 0.25 and 205 < h <= 290, CAPE),
-                 (lambda h, s, v: True, WHITE)]),
-    'realm': ('cataclysm-*.jar', 'assets/cataclysm/textures/item/ignitium_',
-              [(lambda h, s, v: s > 0.5 and v > 0.9 and h < 40, GLOW), (lambda h, s, v: s > 0.4 and v > 0.5 and warm(h), FRAME),
-               (lambda h, s, v: True, BLACK)]),
+# ---------------------------------------------------------------- hand-drawn sets
+# Drawn from how each set looks on the player (tools/bb_armor.py renders). Each map is the LEFT half (8 columns, lit from the
+# left); the right half is its mirror one body tone darker, and the outline goes round everything. Digits are the set's body
+# ramp dark->light, letters its own materials (spikes, cloth, glow, visor, frame), '.' empty.
+PAL = {
+ 'helvar': dict(o=(10,10,14), **{'1':(22,24,28),'2':(34,37,42),'3':(50,54,60),'4':(70,76,82),'5':(98,106,110)},
+     A=(200,206,204), B=(146,154,154), C=(98,106,108), T=(56,130,126), t=(32,88,88), E=(190,255,255), e=(70,200,220)),
+ 'nameless': dict(o=(4,4,6), **{'1':(14,14,16),'2':(26,26,30),'3':(40,40,46),'4':(58,58,66),'5':(82,82,90),'6':(112,112,120)},
+     W=(156,156,164)),
+ 'paladin': dict(o=(40,42,56), **{'1':(96,100,114),'2':(138,142,154),'3':(174,178,188),'4':(206,210,218),'5':(232,234,240),'6':(252,252,254)},
+     K=(16,16,22), q=(16,96,116), x=(34,156,178), X=(110,222,236), c=(30,110,128)),
+ 'realm': dict(o=(4,4,6), **{'1':(12,12,14),'2':(22,22,26),'3':(34,34,40),'4':(50,50,58),'5':(70,70,80)},
+     G=(184,186,192), g=(130,132,140), b=(40,110,196), B=(110,190,246)),
 }
-# each set's own changes on top of the repaint: the parts its own armor has and its source lacks
-def _put(img, x, y, c):
-    img.putpixel((x, y), tuple(c) + (255,))
+H = {
+ ('helvar','helmet'): ["........",".......A",".....A.A","...A.B.B","...B.C.C","..455555","..434444","..433333",
+                       "..3eEEE1","..31eEE1","..321111","..322222","..321212","...22222","........","........"],
+ ('helvar','chestplate'): ["........",".455....","45454...","54545433","TtTtT443","t.t.3443","...3443T","...3443T",
+                       "...3433t","...1111T","...3443t","...3433t","....222t","........","........","........"],
+ ('helvar','leggings'): ["........","........","...44444","...4334T","...343Tt","...343Tt","...343Tt","...343..",
+                       "...454..","...343..","...343..","...232..","...121..","........","........","........"],
+ ('helvar','boots'): ["........","........","........","........","........","........","...TtT..","...343..",
+                       "...343..","..4343..",".54432..",".ABBBC..","........","........","........","........"],
+ ('nameless','helmet'): ["........","........","........","..566666","..455556","..222226","..455556","..444446",
+                       "..111131","..444446","..222226","..434446","..333336","...33333","........","........"],
+ ('nameless','chestplate'): ["........",".5.5....","45454...","535354..","3535354.","1212123.","...34456","...344W5",
+                       "...34W12","...34WWW","...34444","...22222","...34333","....2222","........","........"],
+ ('nameless','leggings'): ["........","........","...56666","...34444","...22222","...34444","...344..","...344..",
+                       "...566..","...455..","...233..","...344..","...122..","........","........","........"],
+ ('nameless','boots'): ["........","........","........","........","........","........","...456..","...344..",
+                       "...233..","..3344..",".54433..",".22222..","........","........","........","........"],
+ ('paladin','helmet'): ["........",".......X",".......x",".......q","...55566","...45555","...4KKK6","...43KKK",
+                       "...434KK","...4344K","...43444","...32333","...21222","........","........","........"],
+ ('paladin','chestplate'): ["........","X.......","xX......","qxX.....","qxX5665.","cqx45555","cq.44556","...34555",
+                       "...3445X","...344xX","...34455","...23444","...34555","....2333","........","........"],
+ ('paladin','leggings'): ["........","........","...55666","...34444","...22222","...456x.","...445..","...345..",
+                       "...566..","...345..","...234..","...456..","...123..","........","........","........"],
+ ('paladin','boots'): ["........","........","........","........","........","........","...456..","...345..",
+                       "...234..","..3345..",".56544..",".22222..","........","........","........","........"],
+ ('realm','helmet'): ["........","........","...GGGGG","...Gggg2","...G1233","...G1234","..BG1234","..bG1234",
+                       "...G1123","...G1112","...gG111","...ggggg","........","........","........","........"],
+ ('realm','chestplate'): ["........","........","GGgg....","4B43....","GGgg2233","4B431234","GGgg1G23","...31GGG",
+                       "...31g11","...3B1gg","...31111","...Ggggg","...32222","....1111","........","........"],
+ ('realm','leggings'): ["........","........","...GGGGG","...42332","...4232B","...423..","...423..","...BbB..",
+                       "...423..","...423..","...Ggg..","...423..","...312..","........","........","........"],
+ ('realm','boots'): ["........","........","........","........","........","........","...BbB..","...423..",
+                       "...312..","..4423..",".44322..",".GGGgg..","........","........","........","........"],
+}
 
 
-def _lum(c):
-    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
-
-
-def _regrad(img, test, grad):
-    """repaint the opaque pixels test(x, y) picks along grad by their own brightness"""
-    ks = [(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3] and test(x, y)]
-    if not ks:
-        return
-    ls = [_lum(img.getpixel(k)) for k in ks]
-    lo, hi = min(ls), max(ls)
-    for k in ks:
-        _put(img, *k, sample(grad, (_lum(img.getpixel(k)) - lo) / (hi - lo) if hi > lo else 0.6))
-
-
-def _outline(img, c):
-    src = img.copy()
+def hand(name, piece):
+    pal = PAL[name]
+    img = Image.new('RGBA', (16, 16))
+    for y, half in enumerate(H[name, piece]):
+        assert len(half) == 8, (name, piece, y)
+        right = ''.join(str(max(1, int(c) - 1)) if c.isdigit() else c for c in reversed(half))
+        for x, ch in enumerate(half + right):
+            if ch != '.':
+                img.putpixel((x, y), pal[ch] + (255,))
+    out = img.copy()
     for y in range(16):
         for x in range(16):
-            if not src.getpixel((x, y))[3] and any(0 <= x + dx < 16 and 0 <= y + dy < 16 and src.getpixel((x + dx, y + dy))[3]
+            if not img.getpixel((x, y))[3] and any(0 <= x + dx < 16 and 0 <= y + dy < 16 and img.getpixel((x + dx, y + dy))[3]
                                                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                _put(img, x, y, c)
-
-
-def helvar_helmet(img):
-    # his crown of five grey spikes, tallest in the middle, over the helm; his two cyan eyes in the dark face
-    for y in range(0, 4):
-        for x in range(16):
-            img.putpixel((x, y), (0, 0, 0, 0))
-    for x, top in ((3, 2), (5, 1), (7, 0), (8, 0), (10, 1), (12, 2)):
-        for y in range(top, 4):
-            _put(img, x, y, SPIKE[2] if x < 8 else SPIKE[1])
-    for x in range(2, 14):
-        _put(img, x, 3, CHARCOAL[3] if x < 8 else CHARCOAL[2])
-    for x in (5, 6, 9, 10):
-        _put(img, x, 8, EYE[2])
-    for x in (5, 10):
-        _put(img, x, 9, EYE[1])
-    _outline(img, CHARCOAL[0])
-
-
-def nameless_helmet(img):
-    # no horns: the plain banded helm, its eye slit a black bar
-    for y in range(16):
-        for x in range(16):
-            if y < 4 or (y < 7 and (x < 3 or x > 12)):
-                img.putpixel((x, y), (0, 0, 0, 0))
-    for x in range(4, 12):
-        _put(img, x, 9, IRON[0])
-    for x in range(3, 13):
-        _put(img, x, 6, IRON[4] if x < 8 else IRON[3])
-        _put(img, x, 11, IRON[3] if x < 8 else IRON[2])
-    _outline(img, IRON[0])
-
-
-def paladin_horns_to_wings(img):
-    # the moonlight horns become the paladin's cyan wings
-    _regrad(img, lambda x, y: y <= 5 and (x <= 3 or x >= 12), WING)
-
-
-def paladin_helmet(img):
-    paladin_horns_to_wings(img)
-    for y, c in ((1, WING[2]), (2, WING[2]), (3, WING[1]), (4, WING[1])):   # his plume
-        _put(img, 7, y, c)
-        _put(img, 8, y, WING[0] if y > 2 else WING[1])
-    _outline(img, WHITE[0])
-
-
-def realm_helmet(img):
-    # blue lights in the visor slit
-    for x in (4, 5, 10, 11):
-        _put(img, x, 8, GLOW[2] if x in (5, 10) else GLOW[1])
-
-
-EDITS = {('helvar', 'helmet'): helvar_helmet, ('nameless', 'helmet'): nameless_helmet, ('paladin', 'helmet'): paladin_helmet,
-         ('paladin', 'chestplate'): paladin_horns_to_wings, ('realm', 'helmet'): realm_helmet}
-
-
-def clone(name, piece):
-    pattern, prefix, classes = CLONES[name]
-    z = zipfile.ZipFile(jar(pattern))
-    src = Image.open(io.BytesIO(z.read(f'{prefix}{piece}.png'))).convert('RGBA').crop((0, 0, 16, 16))
-    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
-    px = {(x, y): src.getpixel((x, y)) for y in range(16) for x in range(16) if src.getpixel((x, y))[3]}
-    pick = {}
-    for k, c in px.items():
-        h, s, v = colorsys.rgb_to_hsv(*(t / 255 for t in c[:3]))
-        pick[k] = next(i for i, (test, _) in enumerate(classes) if test(h * 360, s, v))
-    out = Image.new('RGBA', (16, 16))
-    for i, (_, grad) in enumerate(classes):
-        ks = [k for k in px if pick[k] == i]
-        if ks:
-            ls = [lum(px[k]) for k in ks]
-            lo, hi = min(ls), max(ls)
-            for k in ks:
-                out.putpixel(k, sample(grad, (lum(px[k]) - lo) / (hi - lo) if hi > lo else 0.6) + (255,))
-    if (name, piece) in EDITS:
-        EDITS[name, piece](out)
+                out.putpixel((x, y), pal['o'] + (255,))
     return out
 
 
@@ -191,7 +122,7 @@ def serpent(red_horns):
     return out
 
 
-ICONS = {**{(n, p): (lambda n=n, p=p: clone(n, p)) for n in CLONES for p in PIECES},
+ICONS = {**{k: (lambda k=k: hand(*k)) for k in H},
          ('ouros', 'helmet'): lambda: serpent(True), ('boros', 'helmet'): lambda: serpent(False)}
 
 
