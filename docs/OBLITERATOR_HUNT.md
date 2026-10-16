@@ -64,9 +64,14 @@ Not yet: the scan HUD (particles and chime only), the `/wisp veil` player comman
 
 ## Models (Sky Lance, Seeker Drone)
 
-Built from the mod's own parts. `python tools/host_mobs/hunt_mobs.py` writes geo, animations, textures and glow masks under `*/entity/hunt/` (needs `libs/legendarymonsters-*.jar`).
-- **Seeker Drone** is the Wandering Eye itself: its eye cube and two wire rings, converted from the mod's Java model by `tools/java_model_geo.py`, at 55%, on the Eye's own texture
-  (a derived copy, as the host models derive theirs), plus two fins, an antenna and a thruster cut from single texels of it. Idle, move, scan (rings spread and spin), death.
-- **Sky Lance**: textures sampled from the mod's enderstone bricks, chiseled bricks, Annihilation Lantern and the Flameborn Guard's cloth (`paint_hunt.py`); its lens is the Wandering Eye's own
-  iris in a translucent glass shell held by four prongs. Idle, charge, fire, spawn, death.
+What the mod's end mobs share (studied from the Pursuer, Guard, Warrior, Flame Drifter, Wandering Eye, Annihilator armour, buckler and the projectile armour): **cream/bone plating**
+bordered in teal-green with lime piping, **nested squares with a dark core**, Greek-key meanders, **fluted teal-green columns** (the Drifter's cannons), thin lime **wire frames** (the Drifter's
+rings, the Eye's rings), black noisy under-cloth, and the Eye's slit iris. Armour and shields are mostly cream plate; the base mobs add the fluted green and the black cloth; the Eye is the
+brightest lime. The first attempt flat-coloured everything and was wrong.
+
+`python tools/host_mobs/hunt_mobs.py` writes geo, animations, textures and glow masks under `*/entity/hunt/` (needs `libs/legendarymonsters-*.jar`). **Every face is a crop of a real face** of a
+source cube (`paint_hunt.py`: Drifter head, cannon, muzzle and ring; the Eye's face, shell and ring; the Guard's cloth; the Lantern), scaled nearest-neighbour: no flat or generated colour.
+- **Sky Lance**: built like a Drifter cannon: cream stepped base, fluted column, cream collars, two turning wire rings, a cream head block with the Eye's iris, four fluted prongs with lantern tips and a
+  lantern core; four cored shards circle the foot. Idle, charge, fire, spawn, death.
+- **Seeker Drone**: the Wandering Eye's own cube and wire rings at 80%, a cream brow plate (it lifts when scanning), fluted fins, an antenna ending in a lantern, a dark-cored thruster. Idle, move, scan, death.
 Preview: `MOB=sky_lance|seeker_drone python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`. **Models only: no entity classes, renderers or behaviour yet.**

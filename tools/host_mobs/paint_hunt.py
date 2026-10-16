@@ -1,26 +1,42 @@
-"""Materials for the Hunt's mobs (Sky Lance, Seeker Drone): sampled from Legendary Monsters' own textures (read from libs/legendarymonsters-*.jar), so
-the colours and the pixel work are the mod's: enderstone bricks, chiseled bricks, the Annihilation Lantern, the Flameborn Guard's dark cloth and the
-Wandering Eye's iris. Same API as paint2: material(name, w, h, face, seed) -> (image, glowmask or None).
+"""Materials for the Hunt's mobs (Sky Lance, Seeker Drone), cut from Legendary Monsters' own textures (read from libs/legendarymonsters-*.jar).
+
+Nothing here is a flat colour: every face is a crop of a real face of a real mob, so the cream plates with their nested squares and meanders, the
+fluted green columns, the dark-cored square tiles, the Eye's iris and the black under-cloth keep the mod's own pixel work. A material is a name for
+a cube of the source model: texture, its UV origin, and its size (w, h, d); a face of ours is the matching face of that cube, scaled (nearest) to fit.
+
+    drifter_head    Flame Drifter's head 26x19x19: cream plates, nested squares, meander, a vent
+    drifter_cannon  its cannon 10x23x10: fluted teal-green column, lime inlay
+    drifter_core    its cannon's muzzle 6x8x8: dark-cored squares on cream
+    drifter_ring    its ring 16x2x16: the thin lime wire frame
+    eye_eye         Wandering Eye's face 10x10x5 (the slit iris)    eye_shell 10x4x10    eye_ring 20x4x20 (the wire ring)
+    guard_cloth     Flameborn Guard's black body cloth 8x12x4
+    lantern         Annihilation Lantern block (glows)
+Same API as paint2: material(name, w, h, face, seed) -> (image, glowmask or None).
 """
 import glob
 import io
 import os
 import zipfile
-import random
 
 from PIL import Image
 
-HEX = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
-SHADOW, DEEP, DARK = HEX('#111111'), HEX('#132e37'), HEX('#18353e')
-STONE, PLATE, MID = HEX('#24433b'), HEX('#2f584e'), HEX('#316364')
-TEAL, GREEN, LIME, LEAF = HEX('#427367'), HEX('#579143'), HEX('#71ac49'), HEX('#88c35a')
-SOFT, BRIGHT, PALE, WHITE = HEX('#659b7d'), HEX('#b5e45a'), HEX('#c0f09b'), HEX('#cbfcdd')
-
-
-
-
 _JAR = (sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'libs', 'legendarymonsters-*.jar'))) or [None])[-1]
 _CACHE = {}
+T = 'entity/flame_drifter/flame_drifter.png'
+EYE = 'entity/wandering_eye.png'
+GUARD = 'entity/flameborn/flameborn_guard/flameborn_guard.png'
+
+MATERIALS = {
+    'drifter_head': (T, 0, 0, 26, 19, 19),
+    'drifter_cannon': (T, 64, 38, 10, 23, 10),
+    'drifter_core': (T, 64, 71, 6, 8, 8),
+    'drifter_ring': (T, 0, 38, 16, 2, 16),
+    'eye_eye': (EYE, 0, 38, 10, 10, 5),
+    'eye_shell': (EYE, 0, 24, 10, 4, 10),
+    'eye_ring': (EYE, 0, 0, 20, 4, 20),
+    'guard_cloth': (GUARD, 40, 0, 8, 12, 4),
+}
+GLOWING = {'lantern', 'eye_eye', 'drifter_core', 'drifter_ring'}
 
 
 def src(name):
@@ -31,35 +47,13 @@ def src(name):
     return _CACHE[name]
 
 
-def tiled(im, box, w, h, rng):
-    """w x h texels of the region box=(x, y, w, h) of im, repeated from a random start."""
-    bx, by, bw, bh = box
-    ox, oy = rng.randrange(bw), rng.randrange(bh)
-    out = Image.new('RGBA', (w, h))
-    px, sp = out.load(), im.load()
-    for y in range(h):
-        for x in range(w):
-            px[x, y] = sp[bx + (x + ox) % bw, by + (y + oy) % bh]
-    return out
+def face_box(u, v, w, h, d, face):
+    """The (x, y, w, h) of a box-mapped cube's face in its texture (Java box layout: north = front)."""
+    return {'up': (u + d, v, w, d), 'down': (u + d + w, v, w, d), 'east': (u, v + d, d, h), 'north': (u + d, v + d, w, h),
+            'west': (u + d + w, v + d, d, h), 'south': (u + 2 * d + w, v + d, w, h)}[face]
 
 
-def stone(w, h, face, rng):
-    return tiled(src('block/enderstone_bricks.png'), (0, 0, 16, 16), w, h, rng)
-
-
-def plate(w, h, face, rng):
-    return tiled(src('block/chiseled_enderstone_bricks.png'), (0, 0, 16, 16), w, h, rng)
-
-
-def smooth(w, h, face, rng):
-    return tiled(src('block/smooth_enderstone.png'), (0, 0, 16, 16), w, h, rng)
-
-
-def dark(w, h, face, rng):
-    return tiled(src('entity/flameborn/flameborn_guard/flameborn_guard.png'), (42, 4, 12, 10), w, h, rng)
-
-
-def _lit(im):
+def lit(im):
     """The glow mask of a face: its bright, green-lit texels."""
     g = Image.new('RGBA', im.size, (0, 0, 0, 0))
     gp, ip = g.load(), im.load()
@@ -71,40 +65,16 @@ def _lit(im):
     return g
 
 
-def glow(w, h, face, rng):
-    """The Annihilation Lantern's light."""
-    im = tiled(src('block/annihilation_lantern.png'), (4, 4, 8, 8), w, h, rng)
-    return im, im.copy()
-
-
-def trim(w, h, face, rng):
-    """The lantern's green frame."""
-    im = tiled(src('block/annihilation_lantern.png'), (0, 0, 16, 2), w, h, rng)
-    return im, None
-
-
-def glass(w, h, face, rng):
-    im = tiled(src('block/annihilation_lantern.png'), (5, 5, 6, 6), w, h, rng)
-    g = im.copy()
-    g.putalpha(110)
-    im.putalpha(70)                                                  # the lens shows what is behind it
-    return im, g
-
-
-def iris(w, h, face, rng):
-    """The Wandering Eye's own face (its 10 x 10 front), stretched to this face."""
-    eye = src('entity/wandering_eye.png').crop((5, 43, 15, 53)).resize((w, h), Image.NEAREST)
-    return eye, _lit(eye)
-
-
-MATERIALS = {'stone': stone, 'plate': plate, 'smooth': smooth, 'dark': dark, 'trim': trim, 'glow': glow, 'glass': glass, 'iris': iris}
-
-
 def material(name, w, h, face, seed):
-    out = MATERIALS[name](w, h, face, random.Random(seed))
-    if isinstance(out, tuple):
-        im, gl = out
-        if gl is not None and gl.getbbox() is None:
-            gl = None
-        return im, gl
-    return out, None
+    if name == 'lantern':
+        im = src('block/annihilation_lantern.png').crop((3, 3, 13, 13)).resize((w, h), Image.NEAREST)
+        return im, im.copy()
+    tex, u, v, sw, sh, sd = MATERIALS[name]
+    x, y, fw, fh = face_box(u, v, sw, sh, sd, face)
+    im = src(tex).crop((x, y, x + fw, y + fh)).resize((w, h), Image.NEAREST)
+    if face == 'down':
+        im = im.transpose(Image.FLIP_TOP_BOTTOM)
+    gl = lit(im) if name in GLOWING else None
+    if gl is not None and gl.getbbox() is None:
+        gl = None
+    return im, gl
