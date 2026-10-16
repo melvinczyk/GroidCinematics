@@ -78,6 +78,7 @@
 2	 * 
 1	 + 
 1	 - 
+1	 -58.6 
 3	 -60 
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
@@ -213,6 +214,7 @@
 1	 eye 
 15	 eyes
 2	 facing entity 
+2	 facing entity @e[type=groidcinematics:
 1	 falls. Good fight.
 2	 feet
 1	 felled
@@ -1681,6 +1683,7 @@
 4	GroidNoEscort
 1	GroidPale
 2	GroidPhase
+3	GroidPlinth
 1	GroidPowerOf
 1	GroidPursuer
 1	GroidPursuerFor
@@ -4403,6 +4406,7 @@
 1	animal
 1	animals
 14	animation.
+1	animation.believer.pray_loop
 1	animation.general_stuck
 1	animation.heavy_attack_idle_1
 1	animation.hierophant.attack
@@ -4539,7 +4543,7 @@
 1	assume
 14	at
 1	atm
-26	attack
+29	attack
 1	attack_stomp
 4	attention
 1	attention_mask
@@ -4796,6 +4800,8 @@
 1	beige
 1	being
 1	being here
+4	believer
+4	bell_ringer
 1	below
 1	berries
 1	berry
@@ -5066,10 +5072,14 @@
 1	calling_11_restored.png
 1	calling_1_circle.png
 1	calling_2_altar.png
+1	calling_2b_congregation.png
 1	calling_3_seals.png
+1	calling_3b_above.png
 1	calling_4_rite.png
+1	calling_4b_bell.png
 1	calling_5_called.png
 1	calling_6_hierophant.png
+1	calling_6b_gilded.png
 1	calling_7_seal_broken.png
 1	calling_8_open.png
 1	calling_9_grown.png
@@ -6358,6 +6368,7 @@
 6	from
 1	front
 2	front_cloth1
+2	frontiers
 1	frost_walker
 1	frostbitten_golem
 1	frostmaw
@@ -6476,6 +6487,8 @@
 1	gifft
 9	gift
 1	gifts
+2	gilded
+5	gilded_occultore
 1	gills
 3	gimme
 1	gimmie
@@ -6888,7 +6901,7 @@
 1	gtg
 10	guard
 2	guarded
-2	guardian
+3	guardian
 1	guardian_of_hell
 1	guarding
 1	guards
@@ -7368,7 +7381,7 @@
 1	hunted
 2	hurry
 1	hurry up
-3	hurt
+5	hurt
 1	hurt dying low health
 1	hurtin
 1	hurting
@@ -8811,7 +8824,7 @@
 3	netherite_
 1	netherite_ingot
 3	netherite_monstrosity
-16	netherman
+17	netherman
 1	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -9659,10 +9672,12 @@
 2	right_wing2
 5	ring
 1	ring_%d
+3	ringer
+2	ringerBack
 1	rip oof ugh f
 3	riposte
 1	riptide
-2	rise
+4	rise
 2	riseAt
 1	risen
 1	risp
@@ -10770,6 +10785,7 @@
 1	toggle
 2	token_type_ids
 3	told
+2	toll
 2	tomorrow
 1	tomorrow's
 1	tone
@@ -10812,7 +10828,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-34	tp @s 
+35	tp @s 
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
@@ -10825,7 +10841,7 @@
 1	tp @s 0.5 -57 4.5 facing entity 
 2	tp @s 0.5 -58 -2 0 8
 1	tp @s 0.5 -58 24 180 8
-1	tp @s 0.5 -58.4 2.5 facing entity @e[type=groidcinematics:
+1	tp @s 0.5 -58.4 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -60 0.5 -60 -70
@@ -10856,18 +10872,22 @@
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
 1	tp @s 11 -57.5 8 facing entity 
+1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
 1	tp @s 14 -58 12 90 8
 1	tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
-1	tp @s 16.5 -57 0.5 facing 8.5 -58 0.5
 1	tp @s 16.5 -60 0.5 0 8
 1	tp @s 16.5 -60 0.5 90 18
+1	tp @s 17.5 -56 6.5 facing 8.5 -55 0.5
 1	tp @s 18.5 -56 0.5 facing 8.5 -58 0.5
-2	tp @s 22.5 -55 8.5 facing 8.5 -57 0.5
+1	tp @s 22.5 -55 -12.5 facing entity @e[type=groidcinematics:gilded_occultore,limit=1] eyes
+1	tp @s 22.5 -55 8.5 facing 8.5 -57 0.5
+1	tp @s 22.5 -55.5 9.5 facing 8.5 -57 -2.5
 1	tp @s 22.5 40 30.5 90 5
-1	tp @s 24.5 -54 0.5 facing 8.5 -57 0.5
-1	tp @s 24.5 -54 0.5 facing 8.5 -58 0.5
+1	tp @s 24.5 -53 0.5 facing 8.5 -57 0.5
+1	tp @s 26.5 -50 18.5 facing 8.5 -58 0.5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
-2	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
+1	tp @s 30.5 -48 14.5 facing 8.5 -59 0.5
+1	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
 1	tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
@@ -10879,7 +10899,8 @@
 1	tp @s 600 -60 600 0 5
 1	tp @s 7.5 -57 14.5 facing entity 
 1	tp @s 7.5 -58 3 facing entity 
-1	tp @s 7.5 -58.6 9.5 facing entity @e[type=groidcinematics:
+1	tp @s 8.5 -36 14.5 facing 8.5 -60 0.5
+1	tp @s 8.5 -56.5 15.5 facing 8.5 -57 -6.5
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
