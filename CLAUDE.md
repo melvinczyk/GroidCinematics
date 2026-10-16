@@ -94,6 +94,8 @@ Compile against pack jars in `libs/`; `libs/` is gitignored.
 
 Domains: `cinema/` (scene engine), `wisp/`, `voice/`, `helvar/`, `gear/` (armor, weapons), `lore/`, `core/` (net, commands), `compat/<mod>` (optional boss mods). Details: `docs/RESTRUCTURE_STATUS.md`. Tests: `./gradlew test` (golden snapshots, `-Pgolden.update` re-records).
 
+Commands: operators use one root, `/groid scene|boss|wisp|helvar|world`; players use `/wisp`. Never add a new root. See `docs/COMMANDS.md`.
+
 ### Lore
 
 Canonical lore:

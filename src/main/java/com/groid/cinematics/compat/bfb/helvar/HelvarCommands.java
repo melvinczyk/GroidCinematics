@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 
-/** {@code /groidcine helvar intro|fall|death|wait}: Helvar's scenes on the nearest Helvar (within 300 blocks); {@code villain}: the opening, on a Helvar of its own. */
+/** {@code /groid boss helvar intro|fall|death|wait}: Helvar's scenes on the nearest Helvar (within 300 blocks); {@code villain}: the opening, on a Helvar of its own. */
 public final class HelvarCommands {
     private HelvarCommands() {}
 

@@ -6,7 +6,6 @@ import com.groid.cinematics.cinema.scene.SceneManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -406,8 +405,4 @@ public final class Powers {
         v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false));
     }
 
-    /** Is the source one of the wearer's own moves (so a passive does not answer it)? */
-    public static boolean ownSource(Player p, DamageSource s) {
-        return s.getEntity() == p;
-    }
 }

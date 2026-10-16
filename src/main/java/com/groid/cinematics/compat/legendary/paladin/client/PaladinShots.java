@@ -73,7 +73,7 @@ public final class PaladinShots {
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "gamerule screenShake false");
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "groidcine paladin quiet on");
+            AutoShot.cmd(p, "groid boss paladin quiet on");
             AutoShot.cmd(p, "tp @s " + CX + " " + (Y + 30) + " " + CZ + " 0 90");
             return true;
         });
@@ -111,7 +111,7 @@ public final class PaladinShots {
                 b.fight + 120, b.leap + 30, b.sealed + 8, b.verdict + 20, b.curse + 60, b.back + 20, b.slain + 50, b.seal + 16,
                 b.plea + 40, b.rise + 50, b.rise + 120, b.shadow + 18, b.title + 30, b.release - 20);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine paladin quiet off");
+            AutoShot.cmd(p, "groid boss paladin quiet off");
             return true;
         });
         AutoShot.waitScene(PaladinBeats.WAKE);
@@ -132,10 +132,10 @@ public final class PaladinShots {
     /** An awake Paladin with the director off: for the phase and the death to start from the command alone. */
     private static void quietSummon() {
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine paladin quiet on");
+            AutoShot.cmd(p, "groid boss paladin quiet on");
             // any Paladin already here (the arena's sleeper, or one the saved world woke into a scene) out of the way: stopped,
             // sent below the room (dying, he lingers 100 ticks) and killed
-            cmd(p, "groidcine stop");
+            cmd(p, "groid scene stop");
             cmd(p, "tp @e[type=legendary_monsters:posessed_paladin] " + CX + " " + (OY - 100) + " " + CZ);
             cmd(p, "kill @e[type=legendary_monsters:posessed_paladin]");
             // marked woken: his intro has passed, so only the command starts a scene on him
@@ -144,7 +144,7 @@ public final class PaladinShots {
         });
         AutoShot.wait(80);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine paladin quiet off");
+            AutoShot.cmd(p, "groid boss paladin quiet off");
             return true;
         });
         AutoShot.wait(20);
@@ -156,7 +156,7 @@ public final class PaladinShots {
                 10, b.stamp + 20, b.grip + 20, b.memory + 24, b.mine + 10, b.king + 30, b.morph + 20, b.morph + 60, b.torn + 10,
                 b.morph + 120, b.now + 6, b.orion + 6, b.cut + 12, b.cut + 40, b.release - 20);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine paladin phase");
+            AutoShot.cmd(p, "groid boss paladin phase");
             return true;
         });
         AutoShot.waitScene(PaladinBeats.PHASE2);
@@ -169,7 +169,7 @@ public final class PaladinShots {
                 20, 50, b.iAm + 4, b.free + 16, b.thanks + 30, b.thanks + 80, b.knights + 30, b.march + 40, b.rest + 10, b.rest + 40,
                 b.kneel + 30, b.name + 20, b.rise + 8, b.rise + 44, b.title + 8, b.title + 44, b.release - 20);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine paladin death");
+            AutoShot.cmd(p, "groid boss paladin death");
             return true;
         });
         AutoShot.waitScene(PaladinBeats.DEATH);

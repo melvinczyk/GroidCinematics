@@ -11,7 +11,7 @@ import vzling.hadean.breathe.client.model.animation.HadeanEnforcerEntityAnimatio
 import vzling.hadean.breathe.entity.mob.boss.HadeanEnforcerEntity;
 
 /**
- * Dev: his own clips scrubbed in time for the camera ({@code /groidcine hadean look}): the spawn (18.5 s), then the death (6 s), then
+ * Dev: his own clips scrubbed in time for the camera ({@code /groid boss hadean look}): the spawn (18.5 s), then the death (6 s), then
  * the phase change, the summon... each from the front and three-quarters, to see what the clips do before a scene is built on them.
  */
 public final class HadeanLookScript implements CineScript, HadeanStage.Acting {

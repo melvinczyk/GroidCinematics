@@ -40,7 +40,7 @@ public final class ImmortalShots {
                 b.release + 12, b.release + 50, b.release + 80, b.strike1 - 8, b.strike1 + 2, b.strike1 + 10, b.g2 + 6, b.strike2 + 2, b.strike2 + 12,
                 b.g3 + 10, b.burst - 6, b.burst + 3, b.burst + 14, b.title + 10, b.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine immortal wake");
+            AutoShot.cmd(p, "groid boss immortal wake");
             return true;
         });
         AutoShot.waitScene("immortal_wake");
@@ -48,7 +48,7 @@ public final class ImmortalShots {
         ImmortalBeats.Stage st = new ImmortalBeats.Stage();
         AutoShot.shots("immortal_stage", 4, st.ranks + 8, st.release - 4, st.release + 8, st.release + 30);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine immortal stage");
+            AutoShot.cmd(p, "groid boss immortal stage");
             return true;
         });
         AutoShot.waitScene("immortal_stage");
@@ -56,7 +56,7 @@ public final class ImmortalShots {
         ImmortalBeats.Death dt = new ImmortalBeats.Death();
         AutoShot.shots("immortal_death", 4, dt.ranks + 10, dt.circle + 10, dt.script + 24, dt.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine immortal death");
+            AutoShot.cmd(p, "groid boss immortal death");
             return true;
         });
         AutoShot.waitScene("immortal_death");

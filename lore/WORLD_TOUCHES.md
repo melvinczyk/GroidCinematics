@@ -10,14 +10,14 @@ Where each in-world lore system lives. Text is data; canon is `GROID_LORE_BIBLE.
 | Death / loading quotes | `client/LoreQuotes` | `lore/quotes.json` |
 | Majrusz stage omens | lang override | `assets/majruszsdifficulty/lang/en_us.json` |
 | Eye of Ender whispers, trophy right-click inscription | `lore/LoreEvents` | tooltips.json (Deed-Mark lines) |
-| Helvar at the Sanctum candles (start, wave, held, lost) | `lore/helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` BARKS |
+| Helvar at the Sanctum candles (start, wave, held, lost) | `helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` BARKS |
 | Helvar's face / laugh | `client/HelvarClient` | face drawn in code (no texture) |
-| Banner-bearers (Helvar's banner, empowers, raises kept, soul puff) | `lore/helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_banner.png` |
+| Banner-bearers (Helvar's banner, empowers, raises kept, soul puff) | `helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_banner.png` |
 | Ledger animation when a bearer / rogue falls | `client/LedgerClient` | formats in the class |
-| Rogue summon (spectral kept rises; pays scrolls + focuses) | `lore/helvar/RogueSummon` | |
+| Rogue summon (spectral kept rises; pays scrolls + focuses) | `helvar/RogueSummon` | |
 
-| **Helvar's host** (an army that marches on villages and players, plants camps) | `lore/helvar/army/HostDirector`, `Camps`, `Units`, `Abilities` | |
-| Its bodies: existing mobs reused and made his (BFB soul knights and skeletons with his gear, soul reskins of zombies, mutants and the Collapsed Kingdom's knights), War Banners | `geckolib/host`, `mutantmonsters/host`, `legendary/host`, `client/ClerkFx` | `tools/host_mobs/` (see docs/world_mechanics.md 7a) |
+| **Helvar's host** (an army that marches on villages and players, plants camps) | `helvar/army/HostDirector`, `Camps`, `Units`, `Abilities` | |
+| Its bodies: existing mobs reused and made his (BFB soul knights and skeletons with his gear, soul reskins of zombies, mutants and the Collapsed Kingdom's knights), War Banners | `helvar/host`, `mutantmonsters/host`, `legendary/host`, `client/ClerkFx` | `tools/host_mobs/` (see docs/world_mechanics.md 7a) |
 | His ledger takes every one of his that falls (one ledger per battlefield) | `army/Abilities#died`, `client/KeptFx` | |
 
 **The host.** Eligible: a player on the Overworld surface who has summoned the Wither (advancement `nether/summon_wither`), at most one an hour
@@ -29,7 +29,7 @@ Standard**: a camp of entities only (no block is changed). War Banners ward the 
 rise as Soul Zombies.
 
 Config (`groidcinematics-common.toml`): `helvarWatches`, `helvarFace`, `helvarBannerChance`, `helvarRogueChance`, `helvarHostChance`.
-Test: `/groidlore face|ledger|banner|rogue|candle <place|lit|done|lost>|host <spawn [tier]|warn|camp|unit <kind>>|say <start|mid|win|fail|rise>`; `./gradlew runClient -Pautoshot=lore` / `-Pautoshot=host` film them.
+Test: `/groid helvar face|ledger|banner|rogue|candle <place|lit|done|lost>|host <spawn [tier]|warn|camp|unit <kind>>|say <start|mid|win|fail|rise>`; `./gradlew runClient -Pautoshot=lore` / `-Pautoshot=host` film them.
 
 Canon decided 2026-10-09: the Deep is the Leviathan's reach; Maledictus traded his prison to Helvar (to store the undead) for
 immortality, was betrayed and sealed in it (see bible §6.2).

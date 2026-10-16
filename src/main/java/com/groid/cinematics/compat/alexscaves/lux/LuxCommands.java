@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.Comparator;
 
-/** {@code /groidcine lux wake|rage|death}: the nearest Luxtructosaurus (within 96 blocks) summoned (re-risen), made to roar, or killed, for testing. */
+/** {@code /groid boss lux wake|rage|death}: the nearest Luxtructosaurus (within 96 blocks) summoned (re-risen), made to roar, or killed, for testing. */
 public final class LuxCommands {
     private LuxCommands() {}
 

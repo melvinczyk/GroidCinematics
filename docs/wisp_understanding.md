@@ -1,6 +1,6 @@
 # How the Wisp understands what it is told
 
-No LLM, and nothing is sent anywhere. Four layers, in order, all in `lore/helvar/wisp/`:
+No LLM, and nothing is sent anywhere. Four layers, in order, all in `wisp/`:
 
 1. **Phrasebook** (`WispTalk` + `wisp_lexicon.txt`): cue phrases per intent, typo-tolerant, longest phrase wins. This layer decides; the others only help it.
    - A word that is itself real (in the phrasebook or the Q&A files) is never taken as a typo of another (`realWords`: "doing" is not "dying").

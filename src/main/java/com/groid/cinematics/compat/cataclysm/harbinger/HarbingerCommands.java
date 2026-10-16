@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.Comparator;
 
-/** {@code /groidcine harbinger boot|death}: the nearest Harbinger (within 64 blocks), booted as if a star had been offered, or killed. */
+/** {@code /groid boss harbinger boot|death}: the nearest Harbinger (within 64 blocks), booted as if a star had been offered, or killed. */
 public final class HarbingerCommands {
     private HarbingerCommands() {}
 

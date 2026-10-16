@@ -8,7 +8,6 @@ import com.groid.cinematics.compat.cataclysm.ignis.IgnisDirector;
 import com.groid.cinematics.cinema.client.CineFx;
 import com.groid.cinematics.cinema.client.CineHud;
 import com.groid.cinematics.cinema.client.CineScript;
-import com.groid.cinematics.cinema.client.CineSound;
 import com.groid.cinematics.cinema.client.SceneCtx;
 import com.groid.cinematics.cinema.client.Shot;
 import com.groid.cinematics.cinema.fx.Ember;
@@ -148,12 +147,6 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
         // his name: a slow push on him, a little below his eyes
         double k = smooth((t - b.title) / (double) (b.end - b.title));
         return new Shot(c.at(11 - 2.5 * k, 0.8, 1.8), head.add(0, -0.7, 0), 54 - 4 * (float) k, near(t, b.title));
-    }
-
-    /** Road i's direction (0 = towards the summoner, then round). */
-    private Vec3 veinDir(SceneCtx c, int i) {
-        if (veins == null) veins = IgnisFx.veins(c);
-        return veins.get(i).dir();
     }
 
     @Override

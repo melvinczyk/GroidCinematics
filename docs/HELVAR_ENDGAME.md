@@ -18,7 +18,7 @@ here: read it, check the **Status** list, and carry on. Lore is in `lore/GROID_L
 7. **Entered** (`helvar_final`, the Echo's death). *New, see below.* Only this scene lets BFB's death through (drops, advancements,
    removal; Entity Respawner re-forms him later, waiting, fresh: no echo flag, no team).
 
-Dev: `/groidcine helvar fall | death | final | wait`. Film: `./gradlew runClient -Pautoshot=helvarfall | helvardeath | helvarfinal`
+Dev: `/groid boss helvar fall | death | final | wait`. Film: `./gradlew runClient -Pautoshot=helvarfall | helvardeath | helvarfinal`
 (the worktree needs `run/` junctioned to the main checkout's `run/`, and a `libs/` junction. Never commit either.)
 
 ## 3. Not Yet, made intimidating (client `HelvarFallScript`; beats `HelvarBeats.Fall`; lines unchanged)
@@ -79,9 +79,9 @@ missing ghost actors are skipped.
   place, and speaks: "What a fool." / "He held my gate... and called it his kingdom." / *"I gave him the craft to hold the Nether. He
   thought it made him a king."* / then to you: *"And you... you opened my door."* / *"Come down to me. Kneel... or give it back."*
   (new lines in italics, voiced 2026-10-15, wording for the user to approve), and goes in red fire.
-- **The Echo's body** is his soul: `geo/entity/helvar_echo.geo.json` + `textures/entity/helvar_echo(_emissive).png`, made by
-  `tools/gen_helvar_echo.py` from Block Factory's rig (same bones and pivots, so every animation drives it): armour off, bones under his
-  helmet, drawn see-through and blue. `/groidcine helvar fight echo` or `-Pautoshot=helvarecho` to look at it.
+- **The Echo's body** is his own (Block Factory's rig, phase 2 skin), drawn see-through and blue by `HelvarRenderer` (`HelvarModel.soul`).
+  The earlier custom soul body (`helvar_echo.geo.json`, `tools/gen_helvar_echo.py`) was dropped in dc58c7d and its files removed.
+  `/groid boss helvar fight echo` or `-Pautoshot=helvarecho` to look at it.
 - The fight's Soul Nova no longer says "Nothing that comes to me ever leaves" (his cutscene line).
 
 ## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
@@ -107,7 +107,7 @@ put one out. Nothing in his hall is placed or broken.
 Any life: the Tithe (deaths in his hall heal him), and a player who falls there rises as their **Kept** (`SoulClone`, drops nothing).
 The 12 combat barks (`b_*`) are voiced.
 
-Dev: `/groidcine helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|nova|shockwave|fissure|blades|lance|status`.
+Dev: `/groid boss helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|nova|shockwave|fissure|blades|lance|status`.
 Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`; the fight's state and the test player's
 health in the log).
 

@@ -19,17 +19,17 @@ other mods' content is found **by registry name** (see "Compat rules").
 | Death / loading-screen quotes | `client/LoreQuotes` | `lore/quotes.json` |
 | Majrusz stage messages as omens | lang override | `assets/majruszsdifficulty/lang/en_us.json` |
 | Eye of Ender whispers, trophy right-click inscription | `lore/LoreEvents` | tooltips.json (Deed-Mark lines) |
-| Helvar speaks at Sanctum candles | `lore/helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` |
+| Helvar speaks at Sanctum candles | `helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` |
 | Helvar's face / short phrase before a line | `client/HelvarClient` | face cut from his own texture |
-| Banner-bearers (undead with Helvar's banner) | `lore/helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
+| Banner-bearers (undead with Helvar's banner) | `helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
 | Ledger animation when any of his fall (one ledger per battlefield) | `client/KeptFx` (reuses `bfb/helvar/client/HelvarFx#ledger`) | |
-| Rogue summon ("Envoy of Helvar") | `lore/helvar/RogueSummon`, `client/KeptFx` | |
-| Helvar's host (army), camps | `lore/helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
-| The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `geckolib/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
-| The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `lore/helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groidlore clone ...` |
-| Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `geckolib/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
-| The Wisp (friendly helper: warns, marks, shows heat) | `lore/helvar/wisp/*`, `client/WispRenderer` | section 7h |
-| The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `lore/helvar/eye/*`, `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
+| Rogue summon ("Envoy of Helvar") | `helvar/RogueSummon`, `client/KeptFx` | |
+| Helvar's host (army), camps | `helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
+| The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `helvar/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
+| The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groid helvar clone ...` |
+| Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `helvar/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
+| The Wisp (friendly helper: warns, marks, shows heat) | `wisp/*`, `client/WispRenderer` | section 7h |
+| The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `helvar/eye/*`, `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
 | Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
 Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
@@ -216,14 +216,14 @@ Players talk to each other in chat; the Wisp must not butt in. It stays quiet un
   never "Not sure what you mean" for words that were not to it (and they are not written to the unknown-phrase log).
 * **A tie is not a guess** (`WispTalk#parse`): two unrelated readings within 0.15 of each other become UNKNOWN with the leading one as the guess, so it asks "Did you mean...?" when addressed and says nothing otherwise.
 * **Calmer overhearing:** the keyword quips are 45 s apart (was 15) and half as likely, the "say wisp first" nag is gone, and a question asked of nobody ("what time is it?") is only answered when the player is the only one in that dimension.
-* **Feelings (0.31.0).** `WispFeelings`: one number per player, *regard* (-100..100, player data `GroidWispRegard`). Nobody has to say thanks: each request it serves lifts it a point (one per 20 s), company a point per 5 min, "please"/"thanks"/"sorry" a little (max 10/hour; a thanks counts only for work it did or help it gave unasked, and only said within 15 s of that work finishing (0.61.0), and the owed job is spent with it), an apology +20 (+10 if it is past -75). Insults sink it: `WispFeelings#severity` (1 = insult, 2 = vicious: "fuck you", "piss off", "retard", "fucking useless"...; typos fixed; "this boss is trash" is not at it) cost 6 / 14. Without its name an insult counts only if it names it ("stupid ghost") or it is listening. Negative regard heals a point every 4 minutes (0.38.0: it was a point a minute, so a hated player was forgiven in under an hour), and only up to -0.6 x *grudge* (`GroidWispGrudge`, 0..100: +4 per insult, +10 per vicious one, fades a point per 15 min; an apology takes 12-18 off, kindness/serving a little; a second "sorry" within 3 minutes does nothing). `WispFeelings#grievance` (0-3) makes it say it remembers ("we're okay now, but I haven't forgotten"), greets a player it is cold to curtly (`back`), tacks a curt line on its warnings (`warnCoda`) and colours its idle remarks (`idleMood`). Conversation context: a cold line that asks for "sorry" or "nicer/please" sets `Memory.demand` (150 s), so a following "sorry" is answered as the apology it asked for (`sorryAsked`) and a "please" as the manners it asked for (`politeOk`, and that message is not snubbed). Wisps that meet (`WispBanter#moodScript`) gossip about how their players treat them, the sorer wisp first. Tiers (`WispFeelings.Tier`), on the five states (strongly liked 76+, liked 26+, neutral -25..25, disliked -26..-75, strongly disliked below -75): adores 76, friendly 26, neutral, cool -25, hurt -50, fed up -75. Below -25 it ignores a share of requests (`ignoreChance`: (-regard-25)/70, max 95%; half the time silently, else a curt line); never a stop/pause, goodbye, go-away, apology, status or shout for help. A vicious insult at <= -40 (any at <= -70) sends it away 10/20 min; at <= -50 it stops its friendly visits. "Do you like me?" / "are you mad" answers with how it feels. `/wispspot left|right|side|ahead|height <n>|reset` (client command, saved to `groidcinematics-client.toml`, `WispSpot`) moves where the player sees it; other players see the server default.
+* **Feelings (0.31.0).** `WispFeelings`: one number per player, *regard* (-100..100, player data `GroidWispRegard`). Nobody has to say thanks: each request it serves lifts it a point (one per 20 s), company a point per 5 min, "please"/"thanks"/"sorry" a little (max 10/hour; a thanks counts only for work it did or help it gave unasked, and only said within 15 s of that work finishing (0.61.0), and the owed job is spent with it), an apology +20 (+10 if it is past -75). Insults sink it: `WispFeelings#severity` (1 = insult, 2 = vicious: "fuck you", "piss off", "retard", "fucking useless"...; typos fixed; "this boss is trash" is not at it) cost 6 / 14. Without its name an insult counts only if it names it ("stupid ghost") or it is listening. Negative regard heals a point every 4 minutes (0.38.0: it was a point a minute, so a hated player was forgiven in under an hour), and only up to -0.6 x *grudge* (`GroidWispGrudge`, 0..100: +4 per insult, +10 per vicious one, fades a point per 15 min; an apology takes 12-18 off, kindness/serving a little; a second "sorry" within 3 minutes does nothing). `WispFeelings#grievance` (0-3) makes it say it remembers ("we're okay now, but I haven't forgotten"), greets a player it is cold to curtly (`back`), tacks a curt line on its warnings (`warnCoda`) and colours its idle remarks (`idleMood`). Conversation context: a cold line that asks for "sorry" or "nicer/please" sets `Memory.demand` (150 s), so a following "sorry" is answered as the apology it asked for (`sorryAsked`) and a "please" as the manners it asked for (`politeOk`, and that message is not snubbed). Wisps that meet (`WispBanter#moodScript`) gossip about how their players treat them, the sorer wisp first. Tiers (`WispFeelings.Tier`), on the five states (strongly liked 76+, liked 26+, neutral -25..25, disliked -26..-75, strongly disliked below -75): adores 76, friendly 26, neutral, cool -25, hurt -50, fed up -75. Below -25 it ignores a share of requests (`ignoreChance`: (-regard-25)/70, max 95%; half the time silently, else a curt line); never a stop/pause, goodbye, go-away, apology, status or shout for help. A vicious insult at <= -40 (any at <= -70) sends it away 10/20 min; at <= -50 it stops its friendly visits. "Do you like me?" / "are you mad" answers with how it feels. `/wisp spot left|right|side|ahead|height <n>|reset` (client command, saved to `groidcinematics-client.toml`, `WispSpot`) moves where the player sees it; other players see the server default.
 * **Chat listening, names, pickups (0.30.0).** `/wisp listen [on|off]` (any player) toggles whether it reads their chat (`Wisps#chat` runs at HIGHEST and receives cancelled chat events, so chat-formatting mods cannot hide a message from it). Its name is matched with typos (`WispTalk#isName`: edit distance 1 from "wisp"/"whisp", minus real words like wish/wise/wasp). Mob drops and chest fetches have no cooldown: after a kill it keeps sweeping (up to 5 min, ends after 6 s with nothing left) and an asked sweep waits up to a minute for more; it only stops when told to (`STOP`/`PAUSE pickup`) or when the player has no room (`Wisp#roomFor`, then "Your inventory's full"). A new fetch request interrupts a sweep (`Wisp#sweeping`). Plural "drops/mobs/items" count as the generic words.
 * **Greeting + request = the request** ("hey wisp come" was a HELLO/COME tie, so it asked "did you mean hello?"); called while glowing inside the player (hidden), it comes out to answer. It hovers 2.6 ahead and 1.8 to the left (2.5 while they sprint, eased, so the wider view does not put it in the way), 0.3 below eye level, bobs less, bubbles wrap at 150 px, and its glowing mouth (the stem on its face, a separate model part) vanishes into the body colour and returns in quick bursts for as long as the words take (about 0.8 ticks a character); at rest it is shown (`WispRenderer.Model`). It is **held in orbit**: the server pins it to its player's side and the client draws it there every frame (`Wisp#orbitShift`, synced `ORBIT`), so walking backwards or turning never leaves it behind; it is only free while on an errand or gathering. Keyword quips (overhearing): 40 s apart, 30% likely (50% when fond). Test: `-Pautoshot=wispcall`.
 * Tests: `--address tools/wisp_addressing_cases.txt` (42 of 42), `--cases tools/wisp_cases.txt` (169 of 169), `--check` (0 failures).
 
 ---
 
-## 7. Helvar's host (the army) — `lore/helvar/army/`
+## 7. Helvar's host (the army) — `helvar/army/`
 
 * **`HostDirector`** (saved: `groid_helvar_hosts`): a player on the Overworld surface who has summoned the Wither rolls `helvarHostChance` per
   second (one an hour, `GroidHostNext`). A host **musters ~220 blocks off** (raid horn, "Helvar's host musters to the north-east. It marches on
@@ -269,7 +269,7 @@ the base's own painted ribs, the gaps lit softly); on reskins the soul light fol
 | Charred Knight / Revenant | Legendary Monsters' Beheaded / Resurrected Knight (retexture) | arms-up **draw** pose (our `AnimationDefinition`, played by a model subclass) | Builder warriors he burned into his service: **blows take the soul** (armour-bypassing, streamed, heal them); **the draw** (`SoulDraw`: danger zone, then souls pulled out of everyone in it; the Revenant drags them in; hit it for 13% of its life to break it) |
 | Withered Beast | Legendary Monsters' Withered Abomination (retexture) | | ring slam |
 
-GeckoLib bodies (`geckolib.host.*`, base `KeptMob`: undead, rise out of the ground for 48 ticks, die slowly while the ledger opens, moves
+GeckoLib bodies (`helvar.host.*`, base `KeptMob`: undead, rise out of the ground for 48 ticks, die slowly while the ledger opens, moves
 on an "act" controller timed to the Java `*_AT` constants) are registered by `HostMobs` only with GeckoLib; reskins by `MutantCompat` /
 `CharredHost` / `BeastHost` only with their mods. A missing mod only drops that unit. Their teams: only stand-in (vanilla) bodies are put in
 `groid_standard` (HelvarBannerRender would draw a second banner on a body that carries its own); the Clerk is in `groid_clerk` for `ClerkFx`.
@@ -341,7 +341,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   Mutant Soul Knight obsidian black with teal; the Charred a lighter gunmetal with teal. The maul is `mutant_soul_maul*.png` (made in code).
 * **Mutant More** is a compile dependency (`libs/mutantmore-2.0.0.jar`, `mutantmore_version`) and an optional runtime one. Its entity
   attributes read its config, which is not loaded when attributes are created (a startup crash): `MutantMoreCompat` sets its own numbers.
-* Test: `/groidlore host unit mknight|revenant|charred|binder|mutant|ossuary`; `-Pautoshot=host`.
+* Test: `/groid helvar host unit mknight|revenant|charred|binder|mutant|ossuary`; `-Pautoshot=host`.
 
 ### 7d. The third pass (Oct 2026, `claude/helvar-army-polish`)
 
@@ -352,7 +352,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 * **Soul drinking is true damage** (`SoulBlows#drink`): `fraction` of the victim's **maximum** health, past armour, absorption, Resistance and
   protection (only a totem answers a lethal one). 5% by default (`GroidDrink` on the mob overrides); half a second between drinks per victim unless
   `force`. Used by `SoulBlows` (Charred, Mutant Soul Skeleton/Knight, bearers, envoys), the tentacle, the Draw, the cage, the Clerk (15%, sentence 33%).
-* **The Soul-Drawn** (`lore/helvar/Brand`): every blow of a **bearer or envoy** also keeps a piece of the victim's *max* health (2 HP a blow, 4 for an
+* **The Soul-Drawn** (`helvar/Brand`): every blow of a **bearer or envoy** also keeps a piece of the victim's *max* health (2 HP a blow, 4 for an
   envoy; one mob never keeps more than half, together never below two hearts). A per-mob attribute modifier (`helvar_brand`) plus the infinite
   effect `groidcinematics:soul_drawn` (level = souls held; milk does not cure it). **Killing the holder gives it back** (`Brand#died`); dying also
   clears everything (`PlayerEvent.Clone`); a holder gone from the world for 15 minutes releases it. Data: player `GroidBrands`.
@@ -368,7 +368,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 
 ### 7e. Elites and claimed ground (Oct 2026, `claude/helvar-elites`)
 
-* **Elites** (`lore/helvar/Elite`): banner-bearers and envoys (rogue souls) are no longer tougher zombies. No single blow takes more than 10% (bearer) /
+* **Elites** (`helvar/Elite`): banner-bearers and envoys (rogue souls) are no longer tougher zombies. No single blow takes more than 10% (bearer) /
   7% (envoy, min 12) of their life. Their workings are drawn on the ground first (`SoulFx.decal`), then land: the **grasp** (a danger zone under each
   player in reach, then a soul tentacle grips and drinks; one more zone each reckoning) and the **nova** (ring round it, 14 + 8% true damage, throws you back).
   Bearers: health x3, grasp + nova, no escort timer change. **Envoy**: health x6, boss bar, plus the **volley** and the **blink** (nothing out-runs it:
@@ -390,7 +390,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   (Overworld 30 min, Nether 15 min). It is raised **for that player** (`GroidQuarry`) and never turns from them (`Elite#quarry`). **Never in a base**
   (`RogueSummon#wild`, also used for the Soul Rider's hunt): not within 48 of the player's bed/anchor; in the Overworld only under open sky on natural
   ground; and not among three or more of a player's works (beds, doors, chests, planks, wool, glass, torches...) within 8 blocks. A **Soul Rider** now rises
-  with the envoy's seal, quake, pillar and roar (`RogueSummon#rise`, drawn 1.7x; `/groidlore soulriderclose` to see it).
+  with the envoy's seal, quake, pillar and roar (`RogueSummon#rise`, drawn 1.7x; `/groid helvar rider soul near` to see it).
 * **More envoy triggers**: a summoner scroll *held* (either hand) is four times as likely as one merely carried, and **entering a Sanctum** (Jaden's
   `netherexp:sanctum`, by structure piece) sends one at once; the per-player cooldown still holds, and the Sanctum's own candles and chests do not count as a base.
 * **Soul-drinking has a cooldown** (`SoulBlows.COOLDOWN`, 2.5 s): after a blow that drinks, the next blows land as ordinary blows (no heal, no brand) until it
@@ -402,7 +402,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 
 ### 7f. The Entered, and a harder host (Oct 2026, `claude/helvar-soul-clones`)
 
-* **The Entered** (`lore/helvar/clone/`): a player killed by his soul-drinking (a host unit, bearer, envoy, Soul Rider, the Clerk's sentence, or another
+* **The Entered** (`helvar/clone/`): a player killed by his soul-drinking (a host unit, bearer, envoy, Soul Rider, the Clerk's sentence, or another
   clone) is **entered in his ledger** (`Ledger`, saved: `groid_helvar_souls`, one entry per player, refreshed with the newest gear if entered again).
   The entry is a snapshot (`SoulClone#snapshot`): armour and both hands, **every attribute** (base values and permanent modifiers via
   `AttributeMap#save`, so modded attributes come along; item-granted modifiers return by themselves when the clone wears the gear; `helvar_brand`
@@ -420,7 +420,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   far/elsewhere for 2 minutes (the entry stays, it returns). *Battle:* a host's Standard-Bearer **reads the name** (`Ledger#call`, from `HostDirector#reinforce`):
   after 25 s of fighting and every 40 s, at most `1 + tier/2` clones beside the host; the engaged player's own soul first, in a tier 3+ host any name in the book.
 * **Struck out:** killing a clone (anyone) removes the entry: the owner gets Regeneration II 10 s and Resistance 30 s, the killer 60 XP. Dying to it again just keeps
-  the entry. Test: `/groidlore clone enter | hunt | call | free`; `-Pautoshot=clone`.
+  the entry. Test: `/groid helvar clone enter | hunt | call | free`; `-Pautoshot=clone`.
 * **The host is harder.** `HostDirector#harden`, every tier, scaled by `armyHardness`: health +30%/tier, damage +15%/tier, +2 armour/tier, speed +4.5%/tier from
   tier 3 (was 0/25/50/75% health and 0/15/30/45% damage only above tier 1). **Reinforcements** every 20 s (was 28), `8 + 5*tier` at a time (was `6 + 4*tier`), up to
   `5 + 3*tier` waves (was `4 + 2*tier`), and from tier 2 they include Charred Knights, from 3 Revenants and Binders, at 4 mutants and a Mutant Soul Knight
@@ -442,11 +442,11 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 * **New attacks.** Both use `RiderBoss#lance` (a decal closing in, then a soul-fire lance: 14-18 damage, thrown up, slowed). *Soul Lances* (mounted, 5-34
   blocks, rears): one under you, one where you are running (velocity x18 ticks), a ring of 3 (5 frenzied) round you. *Grave Wave* (knight, 4-20 blocks, faces
   you): a line of lances down the lane he faces, 2 blocks apart, 14-32 ticks after the strike (two lines +-22 degrees when enraged).
-* Test: `/groidlore soulriderfar` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groidlore clone enter` then find a Clerk.
+* Test: `/groid helvar rider soul far` (rider 360-400 away: watch it hop), `soulrider`, `soulriderclose`, `soulknight`; `/groid helvar clone enter` then find a Clerk.
 
 ### 7h. Soul Hounds and the Fetching (`claude/soul-hounds`)
 
-* **The Soul Hound** (`geckolib/host/SoulHound`, `HostMobs.HOUND`; `soul_hound` geo/animations/textures under `entity/host`, built by
+* **The Soul Hound** (`helvar/host/SoulHound`, `HostMobs.HOUND`; `soul_hound` geo/animations/textures under `entity/host`, built by
   `tools/host_mobs/hound.py`, which writes the geo, the animations and both textures: `python3.11 tools/host_mobs/hound.py`). Drawn after a stalking
   skeleton-beast: hunched, an oversized skull with a dropped jaw of blunt teeth and sockets that burn teal, a rotted mane over the neck and shoulders only,
   bare ribs and spine behind it, long knuckled legs, stray bones through the mane, a bone-whip tail. Every face has its own UV at 4 texels per model pixel
@@ -460,13 +460,13 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   dark over 5 s with souls rising all round (client `FetchingFx`: black-green fog 34 blocks out, a dark wash over the world under the HUD, soul particles; **no
   title or banner**), and hounds are loosed: up to `12 + 5 per player` (max 36) running at once, 3 new a second, until `fetchingHounds` (80) are slain
   or the dawn (dusk-to-dawn is time-of-day 13000 to 23000), when the rest burn away. A hound left 80 blocks from every player is put back near one.
-  Overworld only; peaceful never. Test: `/groidlore fetching start | end | status`, `/groidlore hound`; `-Pautoshot=hound`.
+  Overworld only; peaceful never. Test: `/groid world fetching start | end | status`, `/groid helvar hound`; `-Pautoshot=hound`.
 
 ### 7i. The Wisp, and a cooler heat (Oct 2026, `claude/helvar-mechanics-spawn-rate`)
 
 * **Heat.** A Soul Rider now needs **90** heat (`riderMinHeat`, was 20: about 80-90 kills; a Standard-Bearer is 12). Heat **cools** `heatCoolPerMinute` (1) a minute
   (`SoulRiders#cool`). Existing configs keep their old `riderMinHeat`: edit or delete it.
-* **The Wisp** (`lore/helvar/wisp/Wisp`, `Wisps`, `client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
+* **The Wisp** (`wisp/Wisp`, `Wisps`, `client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
   ledger never wrote down, on the player's side. Canon-by-inference (confirm): it is a soul that was never *entered*. Body = the shape of Jaden's Wisp, recoloured blue.
   It hovers ahead-left of its player, speaks in a **speech bubble** over its head (synced `SAY`; never in chat), is invulnerable and nobody's target.
   **Summoning** (client particles + `size()`): a soul-ring opens on the ground, two helixes of blue flame wind in, it pops out at tick 34 (overshoot, chime). Leaving shrinks it with a puff.
@@ -491,9 +491,9 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
     `GroidWispHints`; `GroidWispTaught` once they have). Clicking it shows heat and, twice, how to talk to it.
 * **Visits** (`Wisps#visit`, every `wispVisitMinutes` = 20, x0.5 fond, x0.8-1.5 jitter, first one 4 minutes into play): when nothing is wrong (not in a fight, hurt in the last 10 s, asleep, swimming,
   gliding, in a cinematic, under a host, a rider or the Fetching) it drops by with one remark; never for quiet/off players. A friend within 16 blocks gets their wisp out too (see banter).
-  `/groidlore wisp` and the kind names still force a warning.
+  `/groid wisp call` and the kind names still force a warning.
 * **Each player has their own wisp** (`Wisps.LIVE`, owner UUID); what a player says in chat goes only to theirs. Bubbles are seen by everyone near. **Banter** (`WispBanter`): two players' wisps out within 24
-  blocks, both idle, strike up a scripted exchange (12 of them, in turn, with each player's name: `{me}`, `{you}`), once per pair per 6 minutes. Test: `/groidlore wispbanter`.
+  blocks, both idle, strike up a scripted exchange (12 of them, in turn, with each player's name: `{me}`, `{you}`), once per pair per 6 minutes. Test: `/groid wisp banter`.
 * **Talking** (`WispTalk`, `WispMind`; **no model, nothing leaves the server**): the text is split into words and matched against cue phrases per *intent* (typos and speech-to-text slips within edit
   distance 1-2 still match, plurals are ignored), the best score wins, a structure or topic named in the sentence is its slot, and `WispMind` answers from the game. Ways in: any chat message
   naming it ("wisp, where is my grave"), any chat while it is **listening** (a small ring of light turns over its head for 25 s after a click or an answer), and `/wisp ask <text>`.
@@ -536,8 +536,8 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
     burn or fall far (`WispGifts.autoAid`, once a minute), and **sweeps up the drops** a second or two after a kill (not what they threw: `Wisp#gather(.., self=true)`, silent). **Away, it sleeps**: none of this, no visits, no remarks, until it must warn, they need a heal
     (nearly dead: `Kind.SPARK`, fight or no fight), or they call it ("wisp", "come back", a click).
 * Config: `wisp`, `wispStaySeconds`, `wispVisitMinutes`, `wispSenses`, `heatCoolPerMinute`. Commands (any player): `/wisp`, `/wisp on|chatty|quiet|off|status`, `/wisp ask <text>`, `/wisp trace [lines]` (dev: what it last read and said; `-Pwisptrace` also writes `run/logs/wisp_trace.log`), `/wisp resync` (op: merge `kubejs/exported/boss_kills.json` again). Test:
-  `/groidlore wisp [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groidlore wispread`,
-  `/groidlore heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
+  `/groid wisp call [muster|host|rider|envoy|clone|warm|hot|camp|hounds|standard|binder|clerk|drummer|beast|spark|air|creeper|...]`, `/groid wisp read`,
+  `/groid helvar heat <n>`; `-Pautoshot=wisp` (its comings) and `-Pautoshot=wisptalk` (asking, sending it away, the urgent visit, calling it back; world `wisp_test`) and `-Pautoshot=wisptalk2` (slang, several things from a barrel, which-one, drops, places, cure, leaving not for good).
 
 ### 7k. A deadlier Soul Rider, and a Wisp that does more on its own (Oct 2026, `claude/wisp-soul-rider-improvements`)
 
@@ -581,16 +581,16 @@ client draws it), and permanent attribute modifiers (health `paleRiderHealthMult
   `paleRiderOmen` turns the screen effect off.
 * **Wisp:** `PALEHEAT` (heat crosses the threshold: "he'll send the Pale one"), `PALE` (sent), `PALENEAR` (within 48), a different reaction when its knight
   falls, heat readout "Blazing...", threat line, and `pale` lore / `hears(...)` answers.
-* **Test:** `/groidlore palerider`, `/groidlore paleriderclose`, `/groidlore paleomen`; `-Pautoshot=palerider`.
+* **Test:** `/groid helvar rider pale`, `/groid helvar rider pale near`, `/groid helvar rider omen`; `-Pautoshot=palerider`.
 * Open: a Pale Rider has no cutscene or Helvar line, and no unique drop (the knight drops what a Soul Rider's does).
 
 ## 8. Testing
 
 ```
-/groidlore face | ledger | banner | rogue | say <start|mid|win|fail|rise>
-/groidlore candle <place|lit|done|lost>           # a Treacherous Candle 3 blocks ahead, walked through its beats
-/groidlore host spawn [tier] | warn | camp         # whole army ahead | a host musters | a camp planted where you look
-/groidlore host unit <legionary|archer|standard|drummer|binder|clerk|cav|zombie|mutant|ossuary|mknight|charred|revenant|beast|bearer|banner>
+/groid helvar face | ledger | banner | rogue | say <start|mid|win|fail|rise>
+/groid helvar candle <place|lit|done|lost>           # a Treacherous Candle 3 blocks ahead, walked through its beats
+/groid helvar host spawn [tier] | warn | camp         # whole army ahead | a host musters | a camp planted where you look
+/groid helvar host unit <legionary|archer|standard|drummer|binder|clerk|cav|zombie|mutant|ossuary|mknight|charred|revenant|beast|bearer|banner>
 ./gradlew runClient -Pautoshot=lore    # face, bearer + escort, ledger, Sanctum candle, rogue rise (flat world lore_test) -> run/screenshots/lore_*.png
 ./gradlew runClient -Pautoshot=host    # host marching, every unit rising and fighting, one ledger taking three souls, a camp's banners and Standard (flat world host_test) -> host_*.png
 ```

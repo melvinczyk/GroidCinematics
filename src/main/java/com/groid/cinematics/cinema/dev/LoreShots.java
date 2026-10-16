@@ -15,11 +15,11 @@ final class LoreShots {
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(40);
-        shot("lore_face.png", "groidlore face", 9);
+        shot("lore_face.png", "groid helvar face", 9);
         AutoShot.wait(50);
 
         // the bearer, held still in front of us, its five raised round it
-        cmd("groidlore banner");
+        cmd("groid helvar banner");
         AutoShot.wait(8);
         cmd("data merge entity @e[type=minecraft:zombie,limit=1] {NoAI:1b}");
         AutoShot.wait(90);
@@ -44,21 +44,21 @@ final class LoreShots {
         AutoShot.wait(20);
 
         // a Sanctum's Treacherous Candle: relit, held, lost
-        cmd("groidlore candle place");
+        cmd("groid helvar candle place");
         AutoShot.wait(10);
-        cmd("groidlore candle lit");
+        cmd("groid helvar candle lit");
         AutoShot.wait(16);
         shot("lore_candle_lit.png", null, 0);
         AutoShot.wait(100);
-        cmd("groidlore candle done");
+        cmd("groid helvar candle done");
         AutoShot.wait(16);
         shot("lore_candle_won.png", null, 0);
         AutoShot.wait(160);
-        cmd("groidlore candle place");
+        cmd("groid helvar candle place");
         AutoShot.wait(10);
-        cmd("groidlore candle lit");
+        cmd("groid helvar candle lit");
         AutoShot.wait(30);
-        cmd("groidlore candle lost");
+        cmd("groid helvar candle lost");
         AutoShot.wait(16);
         shot("lore_candle_lost.png", null, 0);
         AutoShot.wait(120);
@@ -66,7 +66,7 @@ final class LoreShots {
         AutoShot.wait(30);
 
         // the envoy
-        cmd("groidlore rogue");
+        cmd("groid helvar rogue");
         AutoShot.wait(25);
         shot("lore_rogue_1_seal.png", null, 0);
         AutoShot.wait(24);
@@ -93,9 +93,9 @@ final class LoreShots {
     static void wispPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
-                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 8", "groidlore heat 52");
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 8", "groid helvar heat 52");
         AutoShot.wait(30);
-        cmd("groidlore wisp muster");
+        cmd("groid wisp call muster");
         for (int i = 0; i < 9; i++) { AutoShot.wait(6); shot("wisp_rise" + i + ".png", null, 0); }
         AutoShot.wait(60);
         shot("wisp_greet1.png", null, 0);
@@ -105,7 +105,7 @@ final class LoreShots {
         AutoShot.wait(24);
         shot("wisp_heat.png", null, 0);
         AutoShot.wait(140);
-        cmd("groidlore host unit standard");
+        cmd("groid helvar host unit standard");
         AutoShot.wait(100);
         shot("wisp_mark.png", null, 0);
         AutoShot.wait(100);
@@ -144,9 +144,9 @@ final class LoreShots {
     static void eyePlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -75", "groidlore regard on", "groidlore eye hounds 0", "groidlore eye banners 0", "groidlore heat 0");
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -75", "groid world regard on", "groid world eye hounds 0", "groid world eye banners 0", "groid helvar heat 0");
         AutoShot.wait(30);
-        cmd("groidlore eye start");
+        cmd("groid world eye start");
         AutoShot.wait(25);
         shot("eye_1_seam.png", null, 0);
         AutoShot.wait(70);
@@ -159,25 +159,25 @@ final class LoreShots {
         shot("eye_5_open.png", "tp @s 0.5 -60 0.5 0 -45", 10);
         shot("eye_6_horizon.png", "tp @s 0.5 -60 0.5 0 0", 10);
         shot("eye_7_up_left.png", "tp @s 0.5 -60 0.5 -60 -70", 10);
-        cmd("groidlore eye status", "data get entity @s ForgeData.GroidRiderHeat");
+        cmd("groid world eye status", "data get entity @s ForgeData.GroidRiderHeat");
         AutoShot.wait(6);
         shot("eye_8_status.png", null, 0);
         // under three blocks of roof: it cannot see
         cmd("setblock 0 -57 0 minecraft:stone", "setblock 0 -56 0 minecraft:stone", "setblock 0 -55 0 minecraft:stone", "tp @s 0.5 -60 0.5 0 0");
         AutoShot.wait(40);
-        cmd("groidlore eye status");
+        cmd("groid world eye status");
         shot("eye_9_covered.png", null, 6);
         cmd("setblock 0 -55 0 minecraft:air");                                    // two blocks are not enough
         AutoShot.wait(30);
-        cmd("groidlore eye status");
+        cmd("groid world eye status");
         shot("eye_10_one_block.png", null, 6);
         cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:glass", "setblock 0 -57 0 minecraft:glass");      // glass does not hide you
         AutoShot.wait(30);
-        cmd("groidlore eye status");
+        cmd("groid world eye status");
         shot("eye_11_glass.png", null, 6);
         cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:air");
         // banners and the footprints
-        cmd("groidlore eye banners 5", "groidlore eye hounds 5");
+        cmd("groid world eye banners 5", "groid world eye hounds 5");
         for (int i = 0; i < 8; i++) {
             cmd("tp @s " + (0.5 + i * 2) + " -60 0.5 -90 12");
             AutoShot.wait(12);
@@ -185,16 +185,16 @@ final class LoreShots {
         AutoShot.wait(100);
         shot("eye_12_trail.png", "tp @s 16.5 -60 0.5 90 18", 20);
         shot("eye_13_banner.png", "tp @s 16.5 -60 0.5 0 8", 120);
-        cmd("groidlore eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        cmd("groid world eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
         AutoShot.wait(60);
         shot("eye_14_closed.png", "tp @s 0.5 -60 0.5 0 -75", 10);
         // the ledger at dawn, and the dream
-        cmd("groidlore dawn");
+        cmd("groid world dawn");
         AutoShot.wait(120);
         shot("eye_15_dawn_a.png", "tp @s 0.5 -60 0.5 0 -80", 10);
         shot("eye_16_dawn_b.png", "tp @s 0.5 -60 0.5 90 -55", 10);
         AutoShot.wait(60);
-        cmd("groidlore dream");
+        cmd("groid helvar dream");
         AutoShot.wait(50);
         shot("eye_17_dream_a.png", null, 0);
         AutoShot.wait(60);
@@ -205,7 +205,7 @@ final class LoreShots {
         shot("eye_20_dream_d.png", null, 0);
         AutoShot.wait(80);
         // a Herald, left to read; another cut down
-        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groidlore herald");
+        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groid helvar herald");
         AutoShot.wait(60);
         shot("eye_21_herald_far.png", null, 0);
         AutoShot.wait(280);
@@ -216,13 +216,13 @@ final class LoreShots {
         shot("eye_24_reading_b.png", null, 0);
         AutoShot.wait(160);
         shot("eye_25_done.png", null, 0);
-        cmd("groidlore herald");
+        cmd("groid helvar herald");
         AutoShot.wait(60);
         cmd("kill @e[name=\"Herald of Helvar\"]");
         AutoShot.wait(30);
         shot("eye_26_herald_cut_down.png", null, 0);
         // the King stirs
-        cmd("gamemode spectator", "execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15", "groidlore kingtest");
+        cmd("gamemode spectator", "execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15", "groid world king preview");
         AutoShot.wait(80);
         shot("eye_27_king_a.png", null, 0);
         AutoShot.wait(160);
@@ -235,9 +235,9 @@ final class LoreShots {
     static void eyeActsPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -20", "groidlore regard on", "groidlore eye banners 8", "groidlore eye hounds 8", "groidlore heat 0");
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -20", "groid world regard on", "groid world eye banners 8", "groid world eye hounds 8", "groid helvar heat 0");
         AutoShot.wait(30);
-        cmd("groidlore eye start");
+        cmd("groid world eye start");
         for (int i = 0; i < 14; i++) {
             cmd("tp @s " + (0.5 + i * 2.5) + " -60 0.5 -90 -5");
             AutoShot.wait(14);
@@ -247,9 +247,9 @@ final class LoreShots {
             cmd("execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos");
         }
         shot("eyeacts_1.png", "tp @s 35.5 -60 0.5 90 0", 10);
-        cmd("groidlore eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        cmd("groid world eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
         AutoShot.wait(40);
-        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groidlore herald");
+        cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groid helvar herald");
         for (int i = 0; i < 16; i++) {
             AutoShot.wait(60);
             shot("eyeacts_herald_" + i + ".png", null, 0);
@@ -257,7 +257,7 @@ final class LoreShots {
         cmd("tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(100);
         cmd("kill @e[type=minecraft:item]");
-        shot("eyeacts_edict.png", "groidlore herald", 800);
+        shot("eyeacts_edict.png", "groid helvar herald", 800);
         cmd("kill @e[name=\"Herald of Helvar\"]");
         AutoShot.wait(20);
         shot("eyeacts_drop.png", "data get entity @e[type=minecraft:item,limit=1] Item", 10);
@@ -274,7 +274,7 @@ final class LoreShots {
     static void wispCompanionPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "wisp");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groid wisp reset", "wisp");
         AutoShot.wait(150);
         String[][] talk = {{"wisp my name is Nick", "01_name"}, {"whats my name", "02_recall_name"}, {"wisp I love you and you mean a lot to me", "03_love"},
                 {"wisp i had a really bad day", "04_sad"}, {"wisp my favourite food is pizza", "05_fav"}, {"wisp what do you know about me", "06_know_me"}};
@@ -296,7 +296,7 @@ final class LoreShots {
         cmd("data get entity @s Inventory");
         // a messy barrel of theirs, looked at
         cmd("setblock 3 -60 0 minecraft:air", "setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\"minecraft:dirt\",Count:7b},{Slot:5b,id:\"minecraft:apple\",Count:2b},{Slot:9b,id:\"minecraft:dirt\",Count:9b},{Slot:14b,id:\"minecraft:stone_sword\",Count:1b}]}",
-                "groidlore wispown 3 -60 0", "tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5");
+                "groid wisp own 3 -60 0", "tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5");
         AutoShot.wait(20);
         clearChat();
         say("wisp sort this chest");
@@ -313,7 +313,7 @@ final class LoreShots {
         }
         // a delivery: floats before the giver with the gift, vanishes, blinks in before the receiver, is thanked, comes home
         clearChat();
-        cmd("clear @s", "item replace entity @s weapon.mainhand with minecraft:diamond 3", "groidlore wispgivetest");
+        cmd("clear @s", "item replace entity @s weapon.mainhand with minecraft:diamond 3", "groid wisp give");
         AutoShot.wait(25);
         shot("wispcompanion_14b_give_send.png", null, 0);
         AutoShot.wait(70);
@@ -361,7 +361,7 @@ final class LoreShots {
     static void wispSmartPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "wisp");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groid wisp reset", "wisp");
         AutoShot.wait(150);
         String[][] talk = {{"wisp what do you think about me", "01_think_me"}, {"wisp am i annoying", "02_annoying"}, {"wisp do you trust me", "03_trust"},
                 {"wisp what does a blaze drop", "04_blaze"}, {"wisp what do you think about it", "05_think_it"}, {"wisp is it dangerous", "06_dangerous"},
@@ -453,13 +453,13 @@ final class LoreShots {
     static void wispListenPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groid wisp reset");
         // their chests: books, ores, dirt (and nothing else of theirs nearby: older tests left storage here)
         cmd("fill -26 -60 -26 26 -57 26 minecraft:air");
         cmd("setblock 4 -60 3 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:enchanted_book\",Count:1b,tag:{StoredEnchantments:[{id:\"minecraft:mending\",lvl:1s}]}},{Slot:1b,id:\"minecraft:enchanted_book\",Count:1b,tag:{StoredEnchantments:[{id:\"minecraft:unbreaking\",lvl:3s}]}}]}",
                 "setblock 4 -60 -3 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:iron_ore\",Count:12b},{Slot:1b,id:\"minecraft:gold_ore\",Count:5b},{Slot:2b,id:\"minecraft:coal_ore\",Count:9b},{Slot:3b,id:\"minecraft:diamond_ore\",Count:2b}]}",
                 "setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:dirt\",Count:30b}]}",
-                "groidlore wispown 4 -60 3", "groidlore wispown 4 -60 -3", "groidlore wispown -4 -60 0");
+                "groid wisp own 4 -60 3", "groid wisp own 4 -60 -3", "groid wisp own -4 -60 0");
         String[][] talk = {{"wisp", "01_wisp"}, {"hey", "02_hey"}, {"fuck you", "03_rude"}, {"what can you do", "04_what"}, {"wisp help", "05_help"}, {"wisp help me", "06_help_me"}};
         for (String[] t : talk) {
             say(t[0]);
@@ -520,7 +520,7 @@ final class LoreShots {
     static void wispHeartPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "fill -26 -60 -26 26 -57 26 minecraft:air", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "groidlore wispregard 70");
+                "kill @e[type=!minecraft:player]", "fill -26 -60 -26 26 -57 26 minecraft:air", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groid wisp reset", "groid wisp regard 70");
         cmd("wisp");
         for (int i = 0; i < 4; i++) {
             AutoShot.wait(5);
@@ -530,7 +530,7 @@ final class LoreShots {
         shot("wispheart_02_fond_face.png", null, 0);
         say("wisp go away");
         AutoShot.wait(120);
-        cmd("groidlore wispregard -50");
+        cmd("groid wisp regard -50");
         say("wisp come back");
         for (int i = 0; i < 4; i++) {
             AutoShot.wait(6);
@@ -538,7 +538,7 @@ final class LoreShots {
         }
         AutoShot.wait(60);
         shot("wispheart_04_cold_face.png", null, 0);
-        cmd("groidlore wispregard 0");
+        cmd("groid wisp regard 0");
         AutoShot.wait(60);
         say("wisp dance");
         AutoShot.wait(50);
@@ -568,12 +568,12 @@ final class LoreShots {
 
     /**
      * Autoshot {@code wispsmart2}: what's around (one kind, a boss, a threat report), junk (dropped from the inventory, then left on the ground when walked
-     * over), what it can't know yet (the Obliterator before the End), /wispspot, an alarm (a creeper), new dances, and a bored fidget (wispsmart2_*.png).
+     * over), what it can't know yet (the Obliterator before the End), /wisp spot, an alarm (a creeper), new dances, and a bored fidget (wispsmart2_*.png).
      */
     static void wispSmart2Plan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groidlore wispreset", "wisp");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5", "clear @s", "groid wisp reset", "wisp");
         AutoShot.wait(150);
         cmd("summon minecraft:zombie 10 -60 4 {NoAI:1b}", "summon minecraft:zombie 12 -60 -3 {NoAI:1b}", "summon minecraft:skeleton -8 -60 6 {NoAI:1b}", "summon mutantmonsters:mutant_skeleton -12 -60 -6 {NoAI:1b}");
         AutoShot.wait(20);
@@ -621,10 +621,10 @@ final class LoreShots {
         AutoShot.wait(70);
         shot("wispsmart2_11_obliterator.png", null, 0);
         // its own spot, and an alarm
-        cmd("wispspot right", "wispspot height 0.4");
+        cmd("wisp spot right", "wisp spot height 0.4");
         AutoShot.wait(60);
         shot("wispsmart2_12_spot.png", null, 0);
-        cmd("wispspot reset", "kill @e[type=minecraft:item]");
+        cmd("wisp spot reset", "kill @e[type=minecraft:item]");
         clearChat();
         cmd("summon minecraft:creeper ^ ^ ^3 {NoAI:1b}");
         AutoShot.wait(30);
@@ -672,7 +672,7 @@ final class LoreShots {
     static void wispContextPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groidlore wispreset", "wisp", "wisp brain");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groid wisp reset", "wisp", "wisp brain");
         AutoShot.wait(150);
         String[][] talk = {{"wisp I like you purple", "01_purple"}, {"no wait I mean blue", "02_blue"}, {"wisp turn red", "03_red"}, {"actually green", "04_green"},
                 {"hmm what about white", "05_white"}, {"change back", "06_back"}, {"not green, yellow", "07_yellow"}, {"wisp could you glow a bit more purple", "08_glow_purple"}};
@@ -683,7 +683,7 @@ final class LoreShots {
             cmd("data get entity @s ForgeData.GroidWispColor");
             AutoShot.wait(30);
         }
-        cmd("setblock 4 -60 -4 minecraft:air", "setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:20b}]}", "groidlore wispown 4 -60 -4", "clear @s");
+        cmd("setblock 4 -60 -4 minecraft:air", "setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:20b}]}", "groid wisp own 4 -60 -4", "clear @s");
         AutoShot.wait(20);
         say("wisp bring me 5 diamonds");
         AutoShot.wait(10);
@@ -711,7 +711,7 @@ final class LoreShots {
     static void wispTalkPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groidlore heat 52", "wisp");
+                "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 12", "groid helvar heat 52", "wisp");
         AutoShot.wait(150);
         say("wisp is there a creeper near me");
         AutoShot.wait(60);
@@ -751,7 +751,7 @@ final class LoreShots {
         cmd("tp @s 0.5 -60 0.5 facing 12 -60 12");
         cmd("effect clear @s", "kill @e[type=!minecraft:player,type=!groidcinematics:wisp]");
         AutoShot.wait(20 * 32);
-        cmd("groidlore wispbanter");
+        cmd("groid wisp banter");
         AutoShot.wait(100);
         shot("wisptalk_10_banter1.png", null, 0);
         AutoShot.wait(200);
@@ -764,7 +764,7 @@ final class LoreShots {
         say("wisp grab my cooked beef");
         AutoShot.wait(60);
         shot("wisptalk_20_notmine.png", null, 0);
-        cmd("groidlore wispown 4 -60 -4", "groidlore wispown 6 -60 5");
+        cmd("groid wisp own 4 -60 -4", "groid wisp own 6 -60 5");
         say("wisp get my cooked beef from the barrel");
         for (int i = 0; i < 6; i++) { AutoShot.wait(40); shot("wisptalk_21_barrel" + i + ".png", null, 0); }
         AutoShot.wait(60);
@@ -789,7 +789,7 @@ final class LoreShots {
         say("WISP!!!");
         AutoShot.wait(70);
         shot("wisptalk_26_shout.png", null, 0);
-        cmd("groidlore wispgrave");
+        cmd("groid wisp grave");
         say("wisp where did I die last");
         AutoShot.wait(80);
         shot("wisptalk_27_grave.png", null, 0);
@@ -809,7 +809,7 @@ final class LoreShots {
         say("shut up wisp");
         AutoShot.wait(140);
         shot("wisptalk_13_gone.png", null, 0);
-        cmd("groidlore wisp standard");                          // not urgent: nothing comes
+        cmd("groid wisp call standard");                          // not urgent: nothing comes
         AutoShot.wait(80);
         shot("wisptalk_14_nothing.png", null, 0);
         say("wisp, come back");
@@ -839,7 +839,7 @@ final class LoreShots {
         shot("wisptalk2_02_chat.png", null, 0);
         // several things out of a barrel at once, no rest between
         cmd("setblock 4 -60 -4 minecraft:air", "setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:10b},{Slot:1b,id:\"minecraft:nether_star\",Count:1b},{Slot:2b,id:\"minecraft:netherite_helmet\",Count:1b},{Slot:3b,id:\"minecraft:iron_sword\",Count:1b},{Slot:4b,id:\"minecraft:diamond_sword\",Count:1b}]}",
-                "groidlore wispown 4 -60 -4", "clear @s");
+                "groid wisp own 4 -60 -4", "clear @s");
         AutoShot.wait(20);
         say("wisp grab em 6 diamonds, 1 nether star, and a netherite helmet");
         AutoShot.wait(60);
@@ -907,7 +907,7 @@ final class LoreShots {
         say("leave wisp");
         for (int i = 0; i < 8; i++) { AutoShot.wait(25); shot("wisptalk2_16_left" + i + ".png", null, 0); }
         AutoShot.wait(100);
-        cmd("groidlore wisp host");
+        cmd("groid wisp call host");
         AutoShot.wait(110);
         shot("wisptalk2_17_warned.png", null, 0);
         say("leave wisp");
@@ -931,7 +931,7 @@ final class LoreShots {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 4 true", "kill @e[type=!minecraft:player]",
-                "tp @s 0.5 -60 0.5 facing 30 -60 30", "groidlore heat 52", "wisp");
+                "tp @s 0.5 -60 0.5 facing 30 -60 30", "groid helvar heat 52", "wisp");
         AutoShot.wait(150);
         say("wisp where is the nearest miniboss near me");          // the pack's list: nothing in range yet
         AutoShot.wait(80);
@@ -981,7 +981,7 @@ final class LoreShots {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 0 true", "effect give @s minecraft:regeneration 100000 4 true", "kill @e[type=!minecraft:player]", "tp @s 0.5 -60 0.5 facing 12 -60 0.5",
-                "clear @s", "groidlore wispreset", "wisp");
+                "clear @s", "groid wisp reset", "wisp");
         AutoShot.wait(160);
         clearChat();
 
@@ -1252,10 +1252,10 @@ final class LoreShots {
         AutoShot.wait(30);
         cmd("attribute @s minecraft:generic.max_health get");
         AutoShot.wait(30);
-        cmd("groidlore rogue");
+        cmd("groid helvar rogue");
         for (int i = 0; i < 17; i++) { cmd(heal); AutoShot.wait(10); }
         // branded (max health 60 -> less), then a hundred blocks and more away: it comes back, the +40 stays. In creative so the envoy cannot interfere
-        cmd("gamemode creative", "groidlore brand", "attribute @s minecraft:generic.max_health get");
+        cmd("gamemode creative", "groid helvar brand", "attribute @s minecraft:generic.max_health get");
         AutoShot.wait(30);
         cmd("tp @s 600 -60 600 0 5");
         AutoShot.wait(60);
@@ -1291,7 +1291,7 @@ final class LoreShots {
         // a Soul Rider sent for us: the same grand rising
         cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5", heal);
         AutoShot.wait(30);
-        cmd("groidlore soulriderclose");
+        cmd("groid helvar rider soul near");
         AutoShot.step((mc, p) -> { mc.options.hideGui = true; return true; });          // the shots show the rising, not the test commands
         AutoShot.wait(12);
         String rider = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
@@ -1314,7 +1314,7 @@ final class LoreShots {
         AutoShot.wait(40);
         String[] units = {"binder", "mutant", "charred", "revenant", "mknight", "ossuary"};
         for (String u : units) {
-            cmd("groidlore host unit " + u);
+            cmd("groid helvar host unit " + u);
             AutoShot.wait(70);
             shot("fx_" + u + "_a.png", null, 0);
             for (int i = 0; i < 8; i++) {
@@ -1331,7 +1331,7 @@ final class LoreShots {
                 "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(40);
         // the host sighted: a column on the horizon, coming
-        cmd("groidlore host spawn 4");
+        cmd("groid helvar host spawn 4");
         AutoShot.wait(60);
         shot("host_1_horizon.png", null, 0);
         AutoShot.wait(220);
@@ -1345,7 +1345,7 @@ final class LoreShots {
         String[] units = {"legionary", "archer", "cav", "drummer", "binder", "clerk", "standard", "ossuary", "mutant", "charred", "revenant", "mknight"};
         for (int i = 0; i < units.length; i++) {
             String u = units[i];
-            cmd("groidlore host unit " + u);
+            cmd("groid helvar host unit " + u);
             AutoShot.wait(24);
             shot("host_u" + i + "_" + u + "_rise.png", null, 0);
             AutoShot.wait(60);
@@ -1355,7 +1355,7 @@ final class LoreShots {
             clear();
         }
         // three fall at once: one ledger, three souls into it
-        cmd("groidlore host unit legionary", "groidlore host unit archer", "groidlore host unit binder");
+        cmd("groid helvar host unit legionary", "groid helvar host unit archer", "groid helvar host unit binder");
         AutoShot.wait(70);
         cmd("kill @e[type=groidcinematics:kept_legionary]", "kill @e[type=groidcinematics:kept_archer]", "kill @e[type=groidcinematics:scroll_binder]");
         AutoShot.wait(40);
@@ -1365,7 +1365,7 @@ final class LoreShots {
         AutoShot.wait(120);
         clear();
         // the camp: planted, its banners risen; torn down; then the Standard
-        cmd("groidlore host camp");
+        cmd("groid helvar host camp");
         AutoShot.wait(70);
         shot("host_c1_planted.png", null, 0);
         cmd("tp @s 0.5 -52 -6.5 0 30");
@@ -1405,7 +1405,7 @@ final class LoreShots {
         AutoShot.wait(60);
         cmd("effect give @s minecraft:instant_health 1 10 true");
         AutoShot.wait(20);
-        cmd("tp @s 0.5 -60 0.5 0 5", "data get entity @s Health", "groidlore hound");
+        cmd("tp @s 0.5 -60 0.5 0 5", "data get entity @s Health", "groid helvar hound");
         for (int i = 0; i < 120; i++) {                                                   // a step is about two ticks: 0.44 a step is 4.4 blocks a second
             AutoShot.wait(1);
             cmd("tp @s ^ ^ ^" + (i < 60 ? "0.44" : "0.56"));
@@ -1433,19 +1433,19 @@ final class LoreShots {
         shot("hound_4_back.png", null, 0);
         cmd("kill @e[type=groidcinematics:soul_hound]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(20);
-        cmd("groidlore hound");
+        cmd("groid helvar hound");
         for (int i = 0; i < 6; i++) {
             AutoShot.wait(7);
             shot("hound_run_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes", 0);
         }
         cmd("kill @e[type=groidcinematics:soul_hound]", "time set midnight", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(30);
-        cmd("groidlore fetching start");
+        cmd("groid world fetching start");
         AutoShot.wait(220);
         shot("hound_5_dark.png", null, 0);
         AutoShot.wait(100);
         shot("hound_6_pack.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes", 0);
-        cmd("groidlore fetching end");
+        cmd("groid world fetching end");
     }
 
     /** Autoshot {@code palerider}: the Pale Rider is sent (the omen: shake, dark, ash, then lifting), then seen close up. */
@@ -1457,7 +1457,7 @@ final class LoreShots {
         cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "effect give @s minecraft:instant_health 5 4 true");          // riders left in the saved test world
         AutoShot.wait(30);
         shot("pale_0_before.png", null, 0);
-        cmd("groidlore paleriderclose");
+        cmd("groid helvar rider pale near");
         int[] waits = {4, 14, 30, 60, 60, 60, 80, 80, 80, 60};
         for (int i = 0; i < waits.length; i++) {
             AutoShot.wait(waits[i]);
@@ -1478,7 +1478,7 @@ final class LoreShots {
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(20);
-        cmd("effect give @s minecraft:absorption 100000 4 true", "groidlore soulriderclose");
+        cmd("effect give @s minecraft:absorption 100000 4 true", "groid helvar rider soul near");
         String face = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
         for (int i = 0; i < 16; i++) {
             cmd(face, heal);
@@ -1489,7 +1489,7 @@ final class LoreShots {
         }
         cmd("kill @e[type=groidcinematics:soul_rider]", "tp @s 0.5 -60 0.5 0 5", heal);
         AutoShot.wait(20);
-        cmd("groidlore soulknight");
+        cmd("groid helvar rider knight");
         String kface = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider_knight,limit=1] eyes";
         for (int i = 0; i < 16; i++) {
             cmd(kface, heal);
@@ -1511,7 +1511,7 @@ final class LoreShots {
                 "item replace entity @s weapon.offhand with minecraft:shield", "give @s minecraft:golden_apple 3");
         AutoShot.wait(10);
         // the real thing: one of his, a soul-drink that kills; we respawn bare and the ledger holds who we were
-        cmd("effect clear @s", "groidlore host unit charred");
+        cmd("effect clear @s", "groid helvar host unit charred");
         AutoShot.wait(10);
         cmd("damage @s 1000 minecraft:indirect_magic by @e[type=!minecraft:player,distance=..25,limit=1,sort=nearest]");
         AutoShot.wait(30);
@@ -1523,7 +1523,7 @@ final class LoreShots {
         AutoShot.wait(30);
         cmd("kill @e[type=!minecraft:player,type=!minecraft:item]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(20);
-        cmd("groidlore clone hunt");
+        cmd("groid helvar clone hunt");
         AutoShot.wait(30);
         shot("clone_1_seal.png", null, 0);
         AutoShot.wait(100);
@@ -1538,9 +1538,9 @@ final class LoreShots {
         shot("clone_5_fights.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes", 0);
         cmd("kill @e[type=groidcinematics:soul_clone]");
         AutoShot.wait(30);
-        cmd("groidlore clone enter");
+        cmd("groid helvar clone enter");
         AutoShot.wait(10);
-        cmd("groidlore clone call");
+        cmd("groid helvar clone call");
         AutoShot.wait(150);
         shot("clone_6_battle.png", null, 0);
         AutoShot.wait(20);

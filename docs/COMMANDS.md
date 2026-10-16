@@ -1,0 +1,41 @@
+# Commands
+
+Two roots. Everything an operator uses lives under `/groid`; the only player command is `/wisp`.
+
+| Root | Who | Where in code |
+|---|---|---|
+| `/groid` | operators (permission 2) | `core/command/CineCommand` builds the root |
+| `/wisp` | every player (some branches op-only) | `wisp/Wisps#commands` |
+
+## `/groid` (operators)
+
+Typing `/groid` alone prints the groups; tab completion shows the rest.
+
+| Group | What it does | Code |
+|---|---|---|
+| `scene stop` / `scene list` | stop / list every running scene | `CineCommand` |
+| `boss <name> ...` | each boss's scenes and fight controls (`/groid boss ignis intro`, `/groid boss azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
+| `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |
+| `helvar ...` | Helvar's voice and bodies: `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `rider soul [near\|far]`, `rider pale [near]`, `rider knight`, `rider omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
+| `world ...` | world events: `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
+
+Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `obliterator`, `paladin`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
+
+## `/wisp` (players)
+
+`listen [on|off]`, `voice [on|off|status|debug]`, `junk [menu|remove <item>|clear]`, `spot [left|right|side|ahead|height <blocks>|reset]`.
+Operator-only branches: bare `/wisp` (call it), `on|off|quiet|chatty`, `status`, `ask <text>`, `trace [lines]`, `resync`, `brain [setup]`, `voice setup ...`.
+The Wisp's own dialogue (`qa/wisp_qa_features.txt`) names `/wisp status`, `/wisp quiet` and others, so rename those only together with its lines.
+
+## Adding a command
+
+- A boss: a `register(LiteralArgumentBuilder)` in `compat/<mod>/<Boss>Commands` that adds `Commands.literal("<boss>")`, registered from the compat's init with `CineCommand.branch(...)`.
+- Anything else: a branch in the matching group (`WispTestCommands`, `HelvarTestCommands`). Do not add a new root.
+- Dev scripts call commands by string (`cinema/dev/LoreShots`, `AutoShot`, `compat/*/client/*Shots`); `LiteralsTest` pins every string, so a rename shows up in `./gradlew test` (re-record with `-Pgolden.update` once the change is deliberate).
+
+## Renamed in 0.67.0
+
+`/groidcine X` became `/groid boss X` (`stop`/`list` became `/groid scene stop|list`). `/groidlore` was split into `/groid wisp|helvar|world`:
+`wispreset` became `wisp reset` (and likewise for every `wisp*` command), `wisp <warning>` became `wisp call <warning>`, `soulrider[close|far]` became `helvar rider soul [near|far]`,
+`palerider[close]` became `helvar rider pale [near]`, `soulknight` became `helvar rider knight`, `paleomen` became `helvar rider omen`, `kingtest` became `world king preview`.
+`/wispspot` became `/wisp spot`.

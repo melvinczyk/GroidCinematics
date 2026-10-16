@@ -47,7 +47,7 @@ public final class Camps {
     private static long grow() { return 24000L * CineConfig.CAMP_GROW_DAYS.get(); }
 
     public static final int NEAR = 72, HOME = 96;
-    private static final int PATROL_EVERY = 20 * 40, RALLY_EVERY = 20 * 50, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
+    private static final int RALLY_EVERY = 20 * 50, MUSTER_EVERY = 24000 * 3, BANNER_R = 9, LEASH = 22;
 
     public static final class Camp {
         public UUID standard;

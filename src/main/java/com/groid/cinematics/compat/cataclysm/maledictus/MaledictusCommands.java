@@ -16,7 +16,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groidcine maledictus rise|death}: {@code rise} puts a Cursed Tombstone 8 blocks ahead of you (facing you) and lights
+ * {@code /groid boss maledictus rise|death}: {@code rise} puts a Cursed Tombstone 8 blocks ahead of you (facing you) and lights
  * it, the real summon; {@code death} kills the nearest Maledictus within 64 blocks.
  */
 public final class MaledictusCommands {

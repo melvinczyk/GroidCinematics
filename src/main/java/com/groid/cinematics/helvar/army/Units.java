@@ -18,7 +18,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.UUID;
 
 /**
- * Helvar's host, one unit at a time. Every unit is undead: his castle's own soldiers in our bodies (geckolib.host: the Legionary, Archer,
+ * Helvar's host, one unit at a time. Every unit is undead: his castle's own soldiers in our bodies (helvar.host: the Legionary, Archer,
  * Standard-Bearer, Dirge Drummer, Scroll Binder, Soul Clerk, Cavalier), soul zombies and their mutant, the Charred Knights (Builder
  * warriors he burned into his service) and the Withered Beast. Each is made by registry name, so a missing mod only drops that unit
  * (or falls back to another undead of his: never anything that is not his).

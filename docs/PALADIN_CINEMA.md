@@ -4,7 +4,7 @@ Source: `com.groid.cinematics.legendary.paladin` (optional Legendary Monsters co
 (`paladin_wake`, the sleeper approached), its short stinger (`paladin_wake_short`, a Paladin joining the world awake), **Orion**
 (`paladin_phase2`, his second phase) and **Released** (`paladin_death`, his death). Beats: `PaladinBeats` — ticks laid out from the
 voice bank (`len()` reads `VoiceBank.ticks` with per-line fallbacks), the same numbers on the server and every client. Config:
-`legendary_monsters.paladin`. Commands: `/groidcine paladin wake|short|phase|death|quiet on|off`.
+`legendary_monsters.paladin`. Commands: `/groid boss paladin wake|short|phase|death|quiet on|off`.
 
 ## How a scene holds him (`PaladinDirector`)
 Every way in is *an entity joining the world*: the join hook holds him at once (his first aiStep would otherwise start the mod's own

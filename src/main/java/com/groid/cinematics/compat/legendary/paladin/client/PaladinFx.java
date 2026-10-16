@@ -133,18 +133,6 @@ final class PaladinFx {
         }
     }
 
-    /** A line of the ledger written in the air, ready to be struck out: the page's own blue rule. */
-    static void ledgerLine(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double len, float alpha) {
-        VertexConsumer glow = buffers.getBuffer(CineRenderTypes.glow());
-        Draw.strip(glow, ps, cam, at.add(-len / 2, 0, 0), at.add(len / 2, 0, 0), 0.03, col(HELVAR, 0.5F * alpha), col(DEEP, 0.25F * alpha));
-    }
-
-    /** The strike-out: a stroke of black ink drawn through a written line, left to right. */
-    static void strikeOut(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 at, double len, float head, float alpha) {
-        if (head <= 0.01F) return;
-        stroke(ps, buffers, cam, at.add(-len / 2, 0, 0), at.add(len / 2, 0, 0), 0.055F, (float) head, alpha);
-    }
-
     /** A soul's light going up from {@code base}: the shaft widening as it rises. */
     static void soulColumn(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 base, float height, float k, float alpha) {
         if (k <= 0.01F) return;

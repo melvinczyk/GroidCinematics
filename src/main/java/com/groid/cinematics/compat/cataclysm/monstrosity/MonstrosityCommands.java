@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.Comparator;
 
-/** {@code /groidcine monstrosity wake|death}: the nearest Netherite Monstrosity (within 64 blocks) woken, or killed, for testing. */
+/** {@code /groid boss monstrosity wake|death}: the nearest Netherite Monstrosity (within 64 blocks) woken, or killed, for testing. */
 public final class MonstrosityCommands {
     private MonstrosityCommands() {}
 

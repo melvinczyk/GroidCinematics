@@ -47,7 +47,6 @@ public final class Bearers {
     private static final UUID HEALTH = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101"), DAMAGE = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102"), ARMOR = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1104"),
             SPEED = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1105"), FOLLOW = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1106"),
             KB = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1107"), ARMOR2 = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1108");
-    private static final int MAX_KEPT = 6;
 
     /** Entity types that may carry the banner (only those installed matter). */
     private static final Set<String> HOSTS = Set.of(

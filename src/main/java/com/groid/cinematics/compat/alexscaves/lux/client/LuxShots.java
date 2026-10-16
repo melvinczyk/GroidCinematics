@@ -40,7 +40,7 @@ public final class LuxShots {
                 w.release + 4, w.release + 24, w.release + 44, w.release + 64, w.release + 90, w.roar - 4, w.roar + 4, w.roar + 14, w.roar + 30, w.roar + 60,
                 w.title + 20, w.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine lux wake");
+            AutoShot.cmd(p, "groid boss lux wake");
             return true;
         });
         AutoShot.waitScene("lux_wake");
@@ -48,7 +48,7 @@ public final class LuxShots {
         LuxBeats.Rage r = new LuxBeats.Rage();
         AutoShot.shots("lux_rage", 4, 20, r.release - 14, r.release + 4, r.release + 18, r.release + 34, r.release + 60, r.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine lux rage");
+            AutoShot.cmd(p, "groid boss lux rage");
             return true;
         });
         AutoShot.waitScene("lux_rage");
@@ -56,7 +56,7 @@ public final class LuxShots {
         LuxBeats.Death d = new LuxBeats.Death();
         AutoShot.shots("lux_fall", 4, 30, 60, 100, d.soul + 4, d.soul + 30, d.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine lux death");
+            AutoShot.cmd(p, "groid boss lux death");
             return true;
         });
         AutoShot.waitScene("lux_fall");

@@ -226,7 +226,7 @@ public final class WispBanter {
         return line == null ? null : line.split(" \\|\\| ");
     }
 
-    /** Test ({@code /groidlore wispbanter}): a second wisp of the same player's, and the two talk. */
+    /** Test ({@code /groid wisp banter}): a second wisp of the same player's, and the two talk. */
     public static boolean test(ServerPlayer p) {
         if (!(p.level() instanceof ServerLevel level)) return false;
         Wisp a = Wisps.existing(level, p), b = Wisps.extra(p);

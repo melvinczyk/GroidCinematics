@@ -28,7 +28,7 @@ public final class ObliteratorShots {
         });
         AutoShot.wait(160);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator clear");
+            AutoShot.cmd(p, "groid boss obliterator clear");
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
             for (int x = X - 40; x <= X + 40; x += 8) {
                 AutoShot.cmd(p, "fill " + x + " " + Y + " " + (Z - 40) + " " + Math.min(x + 7, X + 40) + " " + Y + " " + (Z + 40) + " minecraft:gray_concrete");
@@ -61,7 +61,7 @@ public final class ObliteratorShots {
         });
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator station");
+            AutoShot.cmd(p, "groid boss obliterator station");
             return true;
         });
         AutoShot.wait(400);
@@ -70,7 +70,7 @@ public final class ObliteratorShots {
             final int[] a = at[i];
             final int n = i;
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groidcine obliterator look " + a[0] + " " + a[1] + " " + a[2]);
+                AutoShot.cmd(p, "groid boss obliterator look " + a[0] + " " + a[1] + " " + a[2]);
                 return true;
             });
             AutoShot.wait(50);
@@ -98,16 +98,16 @@ public final class ObliteratorShots {
         });
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator station");
+            AutoShot.cmd(p, "groid boss obliterator station");
             return true;
         });
         AutoShot.wait(300);
         AutoShot.step((mc, p) -> {
             // every other mob and boss out of the way before anything is filmed (the station's own guards, drifters, pursuers, eyes)
-            AutoShot.cmd(p, "groidcine obliterator clear");
+            AutoShot.cmd(p, "groid boss obliterator clear");
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "groidcine obliterator look 0 0 8");
+            AutoShot.cmd(p, "groid boss obliterator look 0 0 8");
             return true;
         });
         AutoShot.wait(60);
@@ -122,7 +122,7 @@ public final class ObliteratorShots {
         int n = at.length;
         AutoShot.shots(ObliteratorBeats.WAKE, java.util.Arrays.copyOf(at, n));
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator crystal");
+            AutoShot.cmd(p, "groid boss obliterator crystal");
             return true;
         });
         AutoShot.waitScene(ObliteratorBeats.WAKE);
@@ -217,7 +217,7 @@ public final class ObliteratorShots {
             int[] states = {1, 2, 48, 53, 60};
             for (int s : states) {
                 AutoShot.step((mc, p) -> {
-                    AutoShot.cmd(p, "groidcine obliterator state " + s);
+                    AutoShot.cmd(p, "groid boss obliterator state " + s);
                     return true;
                 });
                 for (int k = 0; k < 8; k++) {
@@ -230,7 +230,7 @@ public final class ObliteratorShots {
                 }
                 AutoShot.wait(40);
                 AutoShot.step((mc, p) -> {
-                    AutoShot.cmd(p, "groidcine obliterator state 0");
+                    AutoShot.cmd(p, "groid boss obliterator state 0");
                     return true;
                 });
                 AutoShot.wait(20);
@@ -248,7 +248,7 @@ public final class ObliteratorShots {
             ObliteratorBeats.Death de = new ObliteratorBeats.Death();
             AutoShot.shots(ObliteratorBeats.DEATH, 4, 10, 44, de.eye + 6, de.eye + 40, de.drain + 10, de.close + 8, de.black - 4, de.title + 6, de.title + 40, de.end - 6);
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groidcine obliterator death");
+                AutoShot.cmd(p, "groid boss obliterator death");
                 return true;
             });
             AutoShot.waitScene(ObliteratorBeats.DEATH);
@@ -266,7 +266,7 @@ public final class ObliteratorShots {
         AutoShot.shots(ObliteratorBeats.WAKE, 4, 6, w.eye + 30, w.eye + 70, w.hounds + 10, w.hounds + 40, w.door - 6, w.door + 12, w.spawn + 6, w.spawn + 40, w.build + 4, w.build + 24,
                 w.build + 44, w.stand + 4, w.stand + 30, w.doom + 8, w.doom + 30, w.title + 10, w.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator wake");
+            AutoShot.cmd(p, "groid boss obliterator wake");
             return true;
         });
         AutoShot.waitScene(ObliteratorBeats.WAKE);
@@ -274,7 +274,7 @@ public final class ObliteratorShots {
         ObliteratorBeats.Phase2 p2 = new ObliteratorBeats.Phase2();
         AutoShot.shots(ObliteratorBeats.PHASE2, 4, 4, p2.portals + 14, p2.hounds + 8, 44, p2.title + 6, p2.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator p2");
+            AutoShot.cmd(p, "groid boss obliterator p2");
             return true;
         });
         AutoShot.waitScene(ObliteratorBeats.PHASE2);
@@ -282,7 +282,7 @@ public final class ObliteratorShots {
         ObliteratorBeats.Phase3 p3 = new ObliteratorBeats.Phase3();
         AutoShot.shots(ObliteratorBeats.PHASE3, 4, 4, p3.dark + 24, 52, p3.title - 6, p3.ring + 8, p3.ring + 24, p3.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator p3");
+            AutoShot.cmd(p, "groid boss obliterator p3");
             return true;
         });
         AutoShot.waitScene(ObliteratorBeats.PHASE3);
@@ -290,7 +290,7 @@ public final class ObliteratorShots {
         ObliteratorBeats.Death de = new ObliteratorBeats.Death();
         AutoShot.shots(ObliteratorBeats.DEATH, 4, 10, 44, de.eye + 6, de.eye + 40, de.drain + 10, de.close + 8, de.black - 4, de.title + 6, de.title + 40, de.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine obliterator death");
+            AutoShot.cmd(p, "groid boss obliterator death");
             return true;
         });
         AutoShot.waitScene(ObliteratorBeats.DEATH);

@@ -6,8 +6,6 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.lang.reflect.Field;
@@ -83,16 +81,6 @@ public final class PaladinPoseModel extends net.miauczel.legendary_monsters.enti
         rot("head", 0.8F * b, 0, 0);
     }
 
-    /** The head lifted from the fall, {@code w} of the way: propped on one forearm, looking at whoever killed him. */
-    public void lookUp(float w) {
-        if (w <= 0F) return;
-        rot("body", -10F * w, 0, 0);
-        rot("head", -34F * w, 0, 0);
-        rot("rightArm", -46F * w, 0, 14F * w);
-        rot("lowerarm2", -64F * w, 0, 0);
-        rot("leftArm", 18F * w, 0, -6F * w);
-    }
-
     /** The ghost's arms opened, {@code w} of the way: the man who was finally free of the armour's weight. */
     public void armsOpen(float w) {
         if (w <= 0F) return;
@@ -155,11 +143,4 @@ public final class PaladinPoseModel extends net.miauczel.legendary_monsters.enti
         KeyframeAnimations.animate(this, def, (long) (seconds * 1000F), weight, cache);
     }
 
-    /** Where a bone of this model sits in the world once {@code at} is placed (for effects hung off his body). */
-    public Vec3 boneAt(String bone, Vec3 at, float yaw) {
-        ModelPart p = parts.get(bone);
-        if (p == null) return at;
-        double ry = Math.toRadians(yaw);
-        return at.add(new Vec3(p.x, -p.y, 0).yRot((float) ry).scale(1 / 16D));
-    }
 }
