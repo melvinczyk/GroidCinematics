@@ -1,131 +1,146 @@
-# The Age of the Open Hand (design proposal, nothing built)
+# The Age of the Open Hand
 
-Branch `claude/age-open-hand`. Companion to `docs/post_enforcer.md` (the same kind of document for Helvar's reign). Canon is `lore/GROID_LORE_BIBLE.md`;
-how Helvar's systems work is `docs/world_mechanics.md`. Everything marked *proposal* needs the pack owner's yes before it is built.
+Branch `claude/age-open-hand` (worktree `../GroidCinematics-open-hand`). Companion to `docs/post_enforcer.md` and `docs/HELVAR_ENDGAME.md`. Canon is `lore/GROID_LORE_BIBLE.md`;
+how Helvar's systems work is `docs/world_mechanics.md`. **Built** below means built and filmed in the dev client; **Decided** means the pack owner said so but it is not built;
+**Proposal** needs a yes.
 
-## Where the server is
+## 1. Where it sits in the story
 
-Helvar is in full reign and the Hadean Enforcer is dead (Regard on). The player's road: the Paladin, then Helvar, then the rest of the Apex bosses
-(including the Dragon), then the Divine Chariot. The Chariot's death releases three new rarity tiers and 30+ gems, and every Mythic boss opens.
+Server order: the Paladin, Helvar, every other Apex (the Titans and the rest; the players already hold Ancient gear and have killed the Dragon, so the Obliterator's watch is
+already running), then the Divine Chariot (summonable only once every Apex has fallen; the Mansion is sealed until then). The Chariot's death releases three new rarity tiers and
+30+ gems and opens every Mythic boss.
 
-## What the scenes already promise
+The age is Helvar's opposite. **Helvar's reign was false life**: pursuit, fear, an army that hunts you. **Azazel's age is false power**: temptation, gold, bells, bargains, a cult that
+waits for you to reach. Gold and crimson against Helvar's blue; dawn and bells against his night and drums. Azazel's own lines (`cine.groidcinematics.azazel.*`) are the source:
+*"Every gem you carry is a piece of me"*, *"Kneel… or give it back"*, *"It will not let go of you either"*. Helvar's own *Entered* ends on Azazel's face: *"You opened my door."*
 
-The mythic scenes are written as if Helvar is dead (Ignis: *"The traitor's candles are cold. Helvar is dead… and it was you who killed him"*; Maledictus; Scylla:
-*"The clerk is dead. And still, I am not free"*; the Leviathan). Helvar's own *Entered* ends on Azazel's face: *"You opened my door. Come down to me. Kneel… or
-give it back."* The Chariot's death ends: *"Keep it, then. My body will come for it."* The True Azazel's: *"Hold it well, little thief. It will not let go of you
-either."* The Age is those promises kept.
+### Stages (`openhand/OpenHand`, read from the ledger; nothing extra is saved)
 
-**Theme.** Helvar's reign was false life, and it hunted you. Azazel's age is false power, and it *offers*. The player has been getting stronger on his work
-(gems, rarities) all along. The age asks whether they are holding the power or it is holding them. Where Helvar is a clerk with an army (pursuit, fear,
-records), Azazel is a priest with a hand held out (temptation, bargains, gold). **Gold against Helvar's blue; day and bells against his night and drums.**
-
-## The three stages (the world changes at each, as it did with Regard)
-
-A world flag, like `Regard`, with a level. Proposal: `OpenHand.level` 0..3, saved as `groid_open_hand`, told to clients, `/groid world hand 0-3|status`, a
-`handRequired` config like `regardRequired`. Flags already in `AzazelLedger` (`chariot_dead`, `azazel_dead`) drive levels 2 and 3; level 1 needs one new flag,
-`helvar_entered`, written when Helvar's **first** Entered scene ends (the Echo's death is the one that counts; a re-formed Helvar does not unset it).
-
-| Level | Trigger | Name | What changes |
+| Stage | Name | Trigger | Flag |
 |---|---|---|---|
-| 1 | Helvar's first Entered | **The Door** | Helvar's world loosens, Azazel's begins. Quiet. |
-| 2 | `chariot_dead` | **The Gilding** | The big marker: new tiers, new gems, every Mythic open, the cult becomes visible. |
-| 3 | `azazel_dead` | **The Hand Opens** | The age resolves; the cult falls; the road to the Writ opens. |
+| 0 | Helvar reigns | | |
+| 1 | **The Closed Door** | Helvar's first Entered scene ends | `helvar_entered` (new, `AzazelLedger`) |
+| 2 | The Gilding | the Chariot dies | `chariot_dead` |
+| 3 | The Hand Opens | the True Azazel dies | `azazel_dead` |
 
-If the Chariot dies before Helvar (the Chariot only needs the Apex), level 2 simply implies level 1.
+Later stages imply earlier ones. **Built:** the flag, `OpenHand.stage/on/helvarGone`, the write in `HelvarDirector` (at the Entered's release; a re-formed arena Helvar writes nothing:
+the flag is set once). Dev: `/groid world hand status`, `/groid world hand helvar gone|reigns`.
 
-### Level 1, The Door (Helvar falls)
+## 2. What Helvar's death changes (Decided; only the flag and the ledger rule are built)
 
-- **Helvar's world after his fall** *(open decision, recommendation first)*: the host and camps keep going **leaderless**: no Standard-Bearer discipline,
-  fewer reinforcements, no muster drums; the Eye **closes for good** (its sigil dies); the Fetching stops; the Entered clones stop being raised but those
-  already entered stay. His Echo re-forms and waits in the hall, as canon. So the player feels Helvar's *pressure* end while his *dead* remain a mess to clean up.
-  Alternatives: pause everything until the Echo re-forms; or leave it all unchanged.
-- **The one scripted moment** (no title, no text, no voice): at the next dawn, every online player sees the first sunrise that is *wrong*: honey-gold, warm, too
-  bright, a single bell tolled once from a direction (toward the nearest Maze). Silence after. Candles in Helvar's places that burned blue now burn gold for the
-  rest of that night. Then nothing more is said.
-- **Quotes and tooltips switch pool** (the `Regard` pattern, `LoreQuotes`): death and loading screens now speak in the Cult's voice and Azazel's lines (e.g.
-  *"Hold out your hands."*, *"Wider."*, and the sermon lines from bible III.6.5), not Helvar's.
-- **Wisp**: new kind `DOOR`: one line, once ("Something else is awake.").
+- Helvar is **canonically dead** from his first Entered. The arena boss still re-forms and may be fought again for his drops; a re-kill sets nothing and changes nothing in the world.
+- **The pressure lifts.** Ending, all gated on `OpenHand.helvarGone`: the Eye, Heralds and Edicts, the dawn ledger script, the Fetching and every hound, Soul Riders and the Pale Rider,
+  host musters and marches, camps and `Claims` (existing camps release their land: `Warp#heal`, lazily where chunks are unloaded; claims must stop replanting), the Entered clones,
+  rogue summons and envoys (including the Sanctum-entry envoy), his Sanctum lines (`SanctumWatcher`, `HelvarVoice`).
+- **Stays:** undead everywhere, scrolls (they predate his mechanics), tooltips and death/loading quotes **as they are** (no pool switch), the Nether *King stirs* sign, the Sanctum
+  candles' own waves, and banner-bearers, **rarer** (`helvarBannerChance` about 0.025; the owner will tune).
+- **The ledger is freed.** Every player is struck out; clones still walking sink as souls and drop nothing; Soul-Drawn brands lift (`Brand#died` for every holder); marching hosts dissolve
+  soul by soul; camps give their land back.
+- **The Wisp** speaks of Helvar in the past tense, learns the age's signs (the gold dawn, bells, the cult), remembers killing him and what the player did, and knows the state of the
+  world. Per player, a short cutscene with the player's own model and own Wisp: the Wisp, moved, thanks them for staying with it. It plays after Azazel's end beat of the Entered
+  (placement to confirm: end of the Entered, or after the True Azazel's death). Open: a physical change or new abilities for the Wisp.
 
-### Level 2, The Gilding (the Chariot falls)
+**Built already:** `Abilities#helvars` now returns false for the Open Hand's bodies (`OccultMob.isHand`: our `OccultMob`s, anything tagged `GroidHand`, the Hierophant's type), so his ledger
+(`Bearers.ledger`), heat, Tithe and damage caps never touch the cult's mobs. Previously any entity of this mod counted as his, and the cult's guards were entered in his ledger.
 
-**This is the visible change.** Everything below is gated on level >= 2.
+## 3. The Mansion gate (Decided, not built)
 
-1. **The Gilded Hour (the sky sign; the Eye's counterpart).** Once each in-game day (a chance, raised by how many gems the player carries), at **dawn**, the
-   sky turns honey-gold and a vast **open hand of light** forms in the clouds, palm down, fingers wide, bells faint. It does not look at anyone. It
-   *offers*: a shaft of light falls on the nearest player under open sky (the Eye's `cover` rule, reversed: you must be out in the open to be offered).
-   *Proposal.* Client: `RenderLevelStageEvent` sky pass like `EyeFx`; the geometry is a hand drawn in code like the Eye (no textures needed).
-2. **Offers (the heart of the age; Helvar's Heralds, turned around).** The player under the shaft is offered a **Bargain**: an item or boon, plainly
-   better than anything else they could get right now, with a **cost that shows**. Examples (*all proposal; numbers are guesses*): a free gem of a tier above
-   what they carry, at the price of one of their other gems turning to gold dust; +hearts at the price of a slot of armour durability; a refilled ability
-   cooldown at the price of a Mark. They accept or refuse on a small screen (reuse the True Azazel's `AzazelTrueChoice` screen: **Take** / **Refuse**).
-   Accepting writes a hidden tally; refusing writes another. **Neither is shown as a meter.** Both feed Papon's final fight (bible II.8, mechanic 16) and
-   the True Azazel's Bow scene.
-3. **The Pilgrim's Road (the host's counterpart).** Processions of the cult (Believers and a Preacher, ringing a bell, carrying a litter) walk the roads at
-   dawn toward the nearest village. A village they reach and ring in **converts** its villagers (the Cult mod's own villager conversion) and it flies Azazel's
-   banner (a gold open hand on white, drawn like `HelvarBannerRender`), and its trades change (every villager offers gems and nothing else). Stop the Preacher
-   before the third bell and the procession breaks and drops a **Pilgrim Note** (a document, bible II.7.2) pointing down the road to the Mansion and the Maze.
-   Where Helvar's hosts break by killing the Standard-Bearer, these break by killing the one ringing the bell.
-4. **Underzealot unrest.** More Underzealots spawn at depth, and visible tunnels (never block changes: ore-free cave-style carved by existing worldgen, or just a
-   darker particle trail) lead toward the nearest Maze (bible mechanic 9). Following them is how a player finds the True Azazel.
-5. **The Gilded Hands (the Envoy's counterpart).** A player carrying a high count of Azazel's gems is sought out at dawn by a **Hand**: a gilded
-   believer (Cult mod mob, reskinned like the host's bodies) who stands off and *asks*. Refuse and it fights (reuse `AzazelFight` moves: Judgment, Wing Wake,
-   Kneel); accept and you are handed a Bargain as above. A Hand never ambushes: it is only ever seen first. It is the age's first "mob that talks you into
-   it".
-6. **The Grown pull back.** Crops within sight of an Underzealot tunnel mouth stop growing (growth event cancelled, gold dust drifting): the Hand closing
-   round the root. Counter: Release (bible mechanic 1, not built yet), or sealing the tunnel. Ordinary Papons stay silent and wander away from a player who has
-   *taken* Bargains (bible mechanic 7). They never speak.
-7. **Gems speak.** `gems.json` lore chance rises (45% to ~70%) and its voice shifts to Azazel's: *"Every gem you carry is a piece of me."*
-8. **The new content gating.** The 3 rarities and the 30+ gems are Fallen Gems / Apotheotic Additions pack data gated on `chariot_dead`
-   (`AzazelConditions`). The Gilding is the moment that data turns on; the in-world signs above should arrive with it, not before.
-9. **The Mythics open.** Each Mythic arena gets a small sign of whose chain it was (see below), not a new scene.
-10. **The Obliterator, in parallel.** The Dragon dies first, so the End's own sign (the Wandering Eye, hounds) is already running. Keep it visibly different
-    (green and flame, purple-black, an eye) from the Gilded Hour (gold, a hand, bells). The Wisp teaches the difference ("That's not his. That's from the End.").
+`compat/azazel/MansionSeal` seals the Nether Mansion until `WispProgress.apexLeft(player) == 0`: **per player**, the tier-4 entries of `kubejs/server_scripts/boss_rewards.js` this
+player has personally felled (`kubejs/exported/boss_kills.json`, read once and never refreshed). To change:
 
-### Level 3, The Hand Opens (the True Azazel falls)
+- Make it **server-wide**: a saved Apex ledger seeded from the union of every player in `boss_kills.json`, added to on every Apex death by anyone; the seal and the Wisp read it.
+- **Check the live roster:** in the instance copy of `boss_rewards.js` the Chariot (`netherman:azazel`) is tier **4** (an Apex). If the live file is the same, the seal can never open
+  (the Chariot is fought inside the Mansion). The Chariot must be excluded from the count either way. Helvar (`underworld_knight`) is tier 4 and counts.
+- `kubejs/server_scripts/boss_gating.js` already enforces Helvar → Chariot → True Azazel world-wide.
+- **Telling the player** (no sleeping in this pack, so no dreams): (1) one line from Azazel at the end of the Entered, in his command voice, wording the owner approves; (2) the Wisp
+  answers "what's left?" / "why can't I enter?" and remarks as each Apex falls; (3) Pilgrim Notes at Cult places (needs the Documents system); (4) the remaining count shown on the
+  Mansion's doors and in the sky as a gilded numeral that bleeds as it falls (the owner mentioned the Cult's `traphive` block as the style: confirm which block).
 
-- The cult collapses: processions stop, converted villages return over a few days (bible mechanic 2), Underzealots stop spawning, the tunnels fall silent.
-- Gilded crops and tunnel blight clear. The Gilded Hour is the last sky sign of the age: the hand **opens**, empty, and the gold drains from the dawn.
-- Flag `azazel_dead` already exists. The next phase (the Wards wake at `apex_complete`, then the Writ) takes over.
+The era between Helvar and the Chariot is **the Closed Door**. It must never make a player wait: no mechanic depends on where an Apex died or on a clock.
 
-## The Mythics are Azazel's chains (world-building to add at the arenas)
+## 4. Influence in the world (Decided direction; only the Calling is built)
 
-A line or an object at each, never a lecture; the same rule as every Edict.
+The cult grows as the Apex count falls: a few lone Pilgrims and the first bells (many Apex left), caravans that arrive by their own portals (about half), altars and rites calling
+monstrosities (a few left). All of it ambient, location-free, tied to the server-wide count. Chosen: the **wheel in the Nether sky** (the Chariot's red wheel over the Mansion, its hub
+the numeral), **bells** at dawn, **caravans** (Believers and a Preacher, Gilded Golems and Gehinnom Guards as escorts, chained Prisoner Villagers and Piglins to rescue; kill the one
+ringing the bell to break it; it opens its own portal; Metus Oblita's *Shroud of Intrusion Portal* is the candidate, behaviour unread), and **Jaden's Nether Expansion candles recoloured
+red** (open: permanent for everyone or only after Helvar; a runtime swap is harder than a texture override; and red may read as Ignis's, so Azazel's fire should be a darker crimson with
+a gold core, with ambiguity left on purpose whether it means "the Teacher holds the lock" or "Ignis is breaking free").
 
-| Mythic | Whose chain | World sign |
+After the Chariot (the Age proper): the Wards awaken (the three-cut scene), every Mythic opens, the new tiers and gems unlock, the Mark / Recall / giving-gems-back ideas (Provenance,
+the Unbinding, roots under the world), Ignis stays sealed until the Netherite Monstrosity dies, then his release escalates. None built.
+
+## 5. The Calling (Built)
+
+The cult plants an altar in the wild at dawn and performs a rite that calls the **Hierophant**. Package `openhand/calling` (`Calling`, `Palette`), saved as `groid_calling`.
+
+1. **Gathering** (35 s). The circle is drawn outward from the centre block by block (half a block a second), in Azazel's materials (`Palette`: `netherman:` crimson honey, mosaic,
+   blackstone columns, eye block, crimson web when the Cult mod is installed; gilded blackstone, crimson nylium, polished blackstone bricks otherwise); a gold-and-crying-obsidian
+   altar rises in the middle; four **seals** (crying obsidian, three gilded blackstone, an eye on top) rise at the diagonals; a ring of columns at the edge; the guards climb out
+   (four Occultores, two Seepings, a Weaver).
+2. **The rite** (`riteSeconds`, 120). A crimson bar fills and a bell tolls each second, deeper as it nears the end. Breaking a seal (it takes the seal's eye block; the break is
+   cancelled and handled) sets the rite back a fifth, costs the breaker 6 magic damage, and the cult answers with two Occultores at the seal. Break all four before it completes and
+   the Calling is broken (the cult withdraws, the land is given back, 250 XP to those near).
+3. **Called.** The Hierophant steps out of the altar (column of flame, bells, wither-spawn sound). **While any seal stands it takes 12% of every blow** (`Calling.WARD`). Break all
+   four and it is **open for 14 s** (x1.35); then the seals are raised again one by one (160 ticks apart) and the ward returns, and the fight repeats until it dies. It cannot leave
+   the altar's ground (it is brought back in smoke past the edge). Guards climb out of the frontier every 20 s, up to `callingGuards` (14).
+4. **The ground widens** from 12 blocks to `callingRadius` (52) over `callingGrowSeconds` (600), only while a player is within 96. About 110 natural-ground columns a second become
+   gilded blackstone, blackstone, crimson nylium, netherrack, magma, red bricks, honey, with webs and columns standing up out of it. A peace of ash, spores and bells for anyone inside.
+5. **Its fall** (`LivingDeathEvent`) ends it: the guards fall, 1500 XP to those near, and the land is restored (last block first, 500 a second, only where loaded; an altar with
+   unloaded blocks waits for someone to come back). Every block ever changed is recorded in a palette in the saved data.
+
+Rolls: each in-game dawn (first half minute of the day), once Helvar is gone, `callingChance` (0.35), at most `callingMax` (2) altars, 70-120 blocks from a random survival player on
+open, flat, dry, natural ground that passes `RogueSummon.wild` (not within 48 of the player's bed, never in a base), 200 apart. Never on Peaceful. Not started without the Hierophant's
+body (Illage and Spillage) installed.
+
+Config (`openHand`): `handHardness` (x health and damage of the cult's bodies, 1.0), `calling`, `callingChance`, `callingMax`, `riteSeconds`, `callingRadius`, `callingGrowSeconds`,
+`callingGuards`.
+
+Dev: `/groid world calling start | plant | status | rite | call | seal | grow <r> | end | mob occultore|seeping|weaver`, `/groid world hand ...`. Film: `./gradlew runClient
+-Pautoshot=callingmobs` (the bodies) or `-Pautoshot=calling` (the whole sequence); frames in `run/screenshots/calling_*.png`.
+
+## 6. The cult's bodies (Built)
+
+All carry the persistent tag `GroidHand`, never hurt each other, target only players (villagers last), are fire-immune and immune to wither/poison, **rise** out of the ground when
+called, **die slowly**, and show every working on the ground first. Health and damage follow `handHardness`. Package `openhand/mob` (`OccultMob` base; registered by `HandMobs` into
+`HostEntities.ENTITIES`, only with GeckoLib; renderer `openhand/client/HandRenderer`).
+
+| Body | Role | Workings |
 |---|---|---|
-| Ignis | Helvar's candles, with Azazel's craft behind them | Cold Sanctum candles stay cold; on the Throne Room wall, scorched gold handprints |
-| Leviathan / Scylla | Scylla's soul-debt to Helvar | Her Pearl hums quieter once the clerk is dead |
-| Maledictus | Helvar's bargain | Tablets with the name scratched out; one now has a gold handprint over the scratches |
-| Remnant | The Pharaoh | The offering bowls: sand turned to gold dust |
-| Harbinger / Monstrosity | The Builders (*HOLD*) | The tablets reading *HOLD THE GATE* are not Azazel's; a second line under them is, in gold: *The Teacher approves.* |
-| Roaring Knight | The Builders' blade | The Dark Fountain's rim shows a hand mark |
-| Obliterator | The Builders, behind the End's gate | **No** Azazel sign. His influence never reached it. Deliberate. |
-| True Azazel | himself | everything above converges here |
+| **Occultore** (115 hp, 14 armour, 17 dmg, fast) | Gehinnom's soldier | every blow sets its mark alight (4 s); **blinks** behind its quarry every ~7.5 s (crimson smoke stands there half a second first) |
+| **Seeping** (95 hp) | the cult's archer, ink-born | holds 9-18 blocks off; **ink spit** at where you are going (ring closes for 22 ticks, then 1.4x damage, blindness, slowness) |
+| **Weaver** (210 hp, 5 wide) | support | **weave**: rings under up to three players, a second later they root and wither; **mend**: heals the cult's own 10% every ~5 s, so it is the one to kill first |
+| **The Hierophant** (2600 hp, 14 armour, no blow takes more than 5% of its health) | the high priest, `compat/illage` | the Spiritcaller's own AI and attacks (laser, imps, hands, stolen souls) plus: **the Open Hand** (arms rise, a ring closes, a gilded hand comes down: damage, thrown up, alight); **the Gate** (rifts open about the players, Occultores climb out); **Crimson Rain** (three waves of marked columns of red fire); **the Closing Hand** (everything within 18 is dragged in, then a blast) |
 
-## Voices
+The Hierophant is **Illage and Spillage's Spiritcaller** (class `SpiritcallerEntity`, subclassed; `compat/illage`, optional at runtime, `ordering AFTER` in `mods.toml`). It needs no
+illagers nearby, never leaves on its own, plays no boss music, and `/kill` and the void bypass its ward. Its own spirit wings and its body model are not drawn: **it wears the Cult of
+Azazel's body**.
 
-- **Azazel speaks outside his scenes about as often as Helvar does.** Proposal: five lines in the age, each once per player, subtitle plus the Chariot's cloned
-  voice: *"Wider."* (the first Offer), *"There. You see?"* (the first accepted Bargain), *"Still not enough?"* (the first refused), *"My body stirs."* (the
-  True Azazel can be reached, level 2 plus 7 days), and *"The hand is empty."* (level 3).
-- Helvar speaks once more: *"…Master."* (bible II.6.3, heard far off) when the Chariot dies. Not before.
-- The Grown never speak. Their proverbs appear only in writing (Recipe Cards, carvings).
+**Art, all from the Cult of Azazel mod (MIT) and the Occult mod (MIT), built by `tools/gen_hand_assets.py`, never hand-edited; credits in `NOTICE-occult.txt`:**
+- Hierophant: the Cult's **Manipulator** (its priest: cape, scepter, magic rings) with **Azazel's own wings** (all three pairs, three segments each) set on its back, on one texture
+  atlas with an emissive glow mask; the wings flap on their own clip taken from Azazel's idle; rendered by `HierophantRenderer` (the Spiritcaller's renderer keeps drawing its beams and
+  effects, its body and layers are hidden) at 1.9x.
+- Guards: Occult's models, textures **palette-mapped from Cult of Azazel textures** (Occultore from the Gehinnom Guard; Seeping from the Manipulator; Weaver from the Manipulator and
+  the Guard) with Occult's red eyes kept and lit. Illage and Spillage (All Rights Reserved) is never copied: only subclassed.
 
-## Continuity to settle first
+## 7. Not built
 
-1. **The Descent's *"He still thinks it is his."*** (about Helvar) after Helvar is dead. Keep (the Echo waits) or add a variant.
-2. **Ignis's last line** is *"Visit the potato… and show him a good time."* in the game; the bible has *"tell him the sky is still broken."* Pick one.
-3. **Maledictus calls the player "god-killer".** Helvar, or the Chariot? Make it one.
-4. **Which Serpent is which** (bible §15.1). The Writ needs it; the Open Hand does not.
-5. The Cult mod's entity ids and its villager-conversion hook need to be read from `libs/cultofazazelforge-1.1.4.12.jar` before items 3 and 5 are scoped.
-   Nothing here assumes a mob that has not been seen.
+- Every Helvar shutdown in section 2 beyond the ledger rule, and the freed ledger payoff.
+- The Wisp's past tense, new age lines, and the thank-you scene.
+- The server-wide Apex ledger, the Mansion changes and the telling (section 3).
+- The Nether wheel and numeral, bells, caravans and portals, recoloured candles, lone Pilgrims, Underzealot unrest, the cult waking its existing places (Believer Houses, Head Altars, Pipes).
+- The Hierophant's tier in the pack data: add it to `boss_rewards.js` as **tier 3, never 4** (a tier-4 entry joins the Mansion gate). Drops for it. The two other new bosses
+  (the Called Thing, the Lord of Gehinnom) and Gilded elites.
+- A client sky/fog dome over an altar (the Camps' `CampSky` is the model); a proper hand for the Open Hand strike (a drawn gilded hand, not a flame column).
+- Documents and the Chronicle (Pilgrim Notes, Edicts found in Helvar's old places), dreams (useless here: players never sleep), Release / giving gems back.
+- Unverified: restoring the altar when its chunks were unloaded; balance of every number above (guesses for players in Ancient gear); the Spiritcaller's laser still draws under our renderer.
 
-## Build order (proposal)
+## 8. Open questions for the owner
 
-1. `OpenHand` flag + `/groid world hand`, `helvar_entered` written, Helvar's world loosens (level 1), the one dawn moment, quote/gem pool swap.
-2. The Gilded Hour sky sign (client only), then Offers on a new screen (Take/Refuse, hidden tallies).
-3. Pilgrim processions and villager conversion, Pilgrim Notes, Underzealot tunnels.
-4. The Gilded Hand envoy, the Grown's pullback, the arena signs.
-5. Voices (cost first: one Modal container, L4), then level 3.
-
-Not building here: the Wards, the Writ, Release, Documents/Chronicle. The Chronicle and Documents system in particular would carry this age's notes and
-should come first or alongside.
+1. Do the Wisp's thank-you scene end the Entered or follow the True Azazel's death?
+2. Candles: red from the start, or only after Helvar? (and Azazel's fire colour vs Ignis's red)
+3. The Chariot's tier on the live server (tier 4 breaks the seal).
+4. Which block was meant by "the traphive" for the numeral.
+5. Scroll supply once the host, envoys and camps end (decided: fine, scrolls predate them).
+6. Continuity: the Descent says *"He still thinks it is his"* of a dead Helvar; Ignis's last line in game (*"Visit the potato…"*) differs from the bible; Maledictus calls the player
+   "god-killer"; which Serpent is which; the Wither's origin; the Realm Warden, Nameless Guardian and Twisted Warden have no story.
