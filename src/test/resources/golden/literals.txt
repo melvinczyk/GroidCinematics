@@ -2356,7 +2356,7 @@
 1	It's crowded with things that want you dead. 
 1	It's cursed.
 1	It's day 
-1	It's down. That buys you a little time.
+1	It's down, and the Mark with it. Stay out of the Eyes' sight.
 1	It's drinking you. Every heart it takes comes back when he falls.
 4	It's failing.
 1	It's falling apart.
@@ -3727,7 +3727,7 @@
 1	You keep doing that. It adds up.
 1	You keep poking. I keep glowing. I'm not sure who's winning.
 1	You keep saying that. It's sweeter when it's rare.
-1	You killed it! Another will come while you're marked. Get the Mark down.
+1	You killed it! The Hunt is off you. Your Mark is gone.
 1	You know there's armour for that, right?
 1	You know what you did.
 1	You know, you smell like adventure. Which is mostly dirt.
