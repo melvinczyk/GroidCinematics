@@ -1,0 +1,25 @@
+package com.groid.cinematics.compat.bfb;
+
+import com.groid.cinematics.compat.bfb.helvar.HelvarCommands;
+import com.groid.cinematics.compat.bfb.helvar.HelvarDirector;
+import com.groid.cinematics.core.command.CineCommand;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+
+/** Block Factory's Bosses (only loaded with it installed). Helvar, the Underworld Knight. */
+public final class BfbCompat {
+    private BfbCompat() {}
+
+    public static void init(IEventBus modBus) {
+        MinecraftForge.EVENT_BUS.register(HelvarDirector.class);
+        com.groid.cinematics.gear.armor.power.Powers.register("helvar", new com.groid.cinematics.compat.bfb.helvar.HelvarPower());
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.bfb.helvar.HelvarFight.class);
+        // his own sword, as he drops it: his moves, in steel and in souls
+        com.groid.cinematics.gear.weapon.Weapons.register(new net.minecraft.resources.ResourceLocation("block_factorys_bosses", "knight_sword"),
+                new com.groid.cinematics.compat.bfb.helvar.HelvarSwordArt());
+        CineCommand.branch(HelvarCommands::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> BfbClient.init(modBus));
+    }
+}

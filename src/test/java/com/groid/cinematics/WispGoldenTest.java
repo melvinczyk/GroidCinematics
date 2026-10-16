@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
  */
 class WispGoldenTest {
     /** The Wisp's package: the one line to change when it moves. */
-    static final String WISP = "com.groid.cinematics.lore.helvar.wisp.";
+    static final String WISP = "com.groid.cinematics.wisp.";
 
     static String run(String cls, String... args) throws Exception {
         return Golden.runMain(WISP + cls, args);
@@ -32,9 +32,10 @@ class WispGoldenTest {
         String[] all = sentences();
         var rng = Class.forName(WISP + "WispQA").getDeclaredField("RNG");      // its sample answer is a random pick: seed it
         rng.setAccessible(true);
-        ((java.util.Random) rng.get(null)).setSeed(7);
-        for (String cls : List.of("WispCalc", "WispQA", "WispJunkAsk", "WispScanAsk", "WispUndo", "WispAffect", "WispMemory", "WispView", "WispGive"))
+        for (String cls : List.of("WispCalc", "WispQA", "WispJunkAsk", "WispScanAsk", "WispUndo", "WispAffect", "WispMemory", "WispView", "WispGive")) {
+            ((java.util.Random) rng.get(null)).setSeed(7);                       // right before each run: other tests draw from it too
             Golden.check("wisp_reader_" + cls, run(cls, all));
+        }
     }
 
     /** The full parse (intent, slot, score, guess) and the hearing repair of every case sentence, not only the runner's pass count. */

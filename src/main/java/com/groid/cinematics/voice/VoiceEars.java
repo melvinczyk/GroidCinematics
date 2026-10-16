@@ -1,7 +1,7 @@
 package com.groid.cinematics.voice;
 
 import com.groid.cinematics.CineConfig;
-import com.groid.cinematics.lore.helvar.wisp.Wisps;
+import com.groid.cinematics.wisp.Wisps;
 import de.maxhenkel.voicechat.api.ForgeVoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatApi;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
@@ -127,7 +127,7 @@ public class VoiceEars implements VoicechatPlugin {
         File cfg = FMLPaths.CONFIGDIR.get().toFile();
         File wdir = new File(cfg, "groidcinematics_whisper");
         Whisper.gate = CineConfig.VOICE_GATE.get();
-        Whisper.sense = com.groid.cinematics.lore.helvar.wisp.WispHearing::sense;
+        Whisper.sense = com.groid.cinematics.wisp.WispHearing::sense;
         VoiceSetup.upgradeWhisperJar(wdir);                                            // Linux: the first jar set up there needed libgomp.so.1
         boolean present = Whisper.present(wdir);
         whisper = present && Whisper.load(wdir, null, why);
@@ -237,7 +237,7 @@ public class VoiceEars implements VoicechatPlugin {
 
     private static void say(ServerPlayer p, java.util.List<Vosk.Alt> readings) {
         if (readings.isEmpty() || p.getServer() == null) return;
-        String text = com.groid.cinematics.lore.helvar.wisp.WispHearing.pick(readings.stream().map(Vosk.Alt::text).toList());
+        String text = com.groid.cinematics.wisp.WispHearing.pick(readings.stream().map(Vosk.Alt::text).toList());
         if (text.isBlank()) return;
         String raw = readings.get(0).text();
         HEARD.incrementAndGet();

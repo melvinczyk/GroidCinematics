@@ -1,6 +1,6 @@
 // Mishearing benchmark: mutates one word of each tools/wisp_cases.txt sentence and compares what the Wisp understands before and after WispHearing.rescue.
-// Compile into package com.groid.cinematics.lore.helvar.wisp against build/classes; run: java HearT tools/wisp_cases.txt tools/wisp_heldout2.txt
-package com.groid.cinematics.lore.helvar.wisp;
+// Compile into package com.groid.cinematics.wisp against build/classes; run: java HearT tools/wisp_cases.txt tools/wisp_heldout2.txt
+package com.groid.cinematics.wisp;
 import java.util.*;
 public class HearT {
     static final Set<String> STOP = Set.of("wisp","can","you","please","my","the","a","me","to","i","it","is","are","what","where","how","do","hey");

@@ -1,5 +1,5 @@
 # Conversations for WispContext: WANT<TAB>message, WANT = INTENT or INTENT:the request it stands for. A blank line starts a new conversation.
-# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispContext --cases tools/wisp_context_cases.txt
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispContext --cases tools/wisp_context_cases.txt
 COLOR	wisp I like you purple
 COLOR:turn blue	no wait I mean blue
 

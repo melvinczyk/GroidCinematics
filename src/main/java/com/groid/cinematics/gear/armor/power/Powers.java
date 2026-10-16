@@ -1,0 +1,413 @@
+package com.groid.cinematics.gear.armor.power;
+
+import com.groid.cinematics.gear.armor.GroidArmorItem;
+import com.groid.cinematics.core.net.CineNetwork;
+import com.groid.cinematics.cinema.scene.SceneManager;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.minecraftforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The armor powers: a full boss set (or a Fairkeeper's head) gives its wearer that boss's moves. The client sends the power keys
+ * ({@link CineNetwork.PowerKey}); here each set's {@link ArmorPower} does the move, its cooldown is kept and told back
+ * ({@link CineNetwork.PowerCd}), and its animation is shown to everyone near ({@link CineNetwork.PowerAnim}).
+ * <p>
+ * What a move strikes is decided here too ({@link #foes}): hostile things, and whatever is fighting the wearer; never the wearer, their
+ * pets, the kept they raised, or other players (unless the server allows PvP). Projectiles that belong to a boss's mod and would strike
+ * their own caster are marked with {@link #own} and turned aside from the wearer.
+ */
+public final class Powers {
+    public static final int PRIMARY = 0, ULTIMATE = 1, THIRD = 2, FOURTH = 3, SLOTS = 4;
+    /** How near a death must be for a set to notice it (Helvar's harvest). */
+    public static final double NEAR_DEATH = 16;
+    /** On what a move made: whose it is (a UUID). */
+    public static final String OWN = "GroidPowerOf";
+
+    private static final Map<String, ArmorPower> POWERS = new HashMap<>();
+    /** Sets that are another mod's own armor (the Enforcer's): head, chest, legs, feet item ids. */
+    private static final Map<String, net.minecraft.resources.ResourceLocation[]> FOREIGN = new HashMap<>();
+    private static final Map<UUID, Use> USES = new HashMap<>();
+    private static Field aboveGround;
+
+    private Powers() {}
+
+    /** Called by the boss mod's compat: {@code set} is the armor set's id. */
+    public static void register(String set, ArmorPower power) {
+        POWERS.put(set, power);
+    }
+
+    /** Another mod's own armor set gives powers too: {@code pieces} its head, chest, legs and feet item ids. */
+    public static void register(String set, ArmorPower power, net.minecraft.resources.ResourceLocation... pieces) {
+        POWERS.put(set, power);
+        FOREIGN.put(set, pieces);
+    }
+
+    public static boolean has(String set) {
+        return POWERS.containsKey(set);
+    }
+
+    @Nullable
+    public static ArmorPower get(String set) {
+        return POWERS.get(set);
+    }
+
+    /** The set a foreign armor piece belongs to (the Enforcer's), or null. */
+    @Nullable
+    public static String foreignSet(net.minecraft.world.item.Item item) {
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
+        for (var e : FOREIGN.entrySet()) for (var piece : e.getValue()) if (piece.equals(id)) return e.getKey();
+        return null;
+    }
+
+    /** One wearer's state: cooldowns, what is due, scratch for the set's own use. */
+    public static final class Use {
+        final long[] ready = new long[SLOTS];
+        final List<Task> tasks = new ArrayList<>();
+        /** The thrusters are lit (the client says). */
+        public boolean jet;
+        public int jetTicks;
+        /** No fall damage before this game time (a leap, a slam, a flight). */
+        public long noFallUntil;
+        /** The set's own state, by name. */
+        public final Map<String, Object> data = new HashMap<>();
+        String wornWas = "";
+        String loop = "";
+
+        @SuppressWarnings("unchecked")
+        public <T> T get(String key) {
+            return (T) data.get(key);
+        }
+    }
+
+    private record Task(long at, Runnable run) {}
+
+    public static Use use(Player p) {
+        return USES.computeIfAbsent(p.getUUID(), k -> new Use());
+    }
+
+    /** The set whose powers {@code p} has: all four pieces of one set, or a head-only set's head. Empty when none. */
+    public static String worn(Player p) {
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        foreign:
+        for (var e : FOREIGN.entrySet()) {
+            for (int i = 0; i < 4; i++)
+                if (!e.getValue()[i].equals(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(p.getItemBySlot(slots[i]).getItem()))) continue foreign;
+            return e.getKey();
+        }
+        if (!(p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GroidArmorItem head)) return "";
+        if (head.set().helmetOnly()) return head.set().id();
+        for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+            if (!(p.getItemBySlot(slot).getItem() instanceof GroidArmorItem a) || a.set() != head.set()) return "";
+        return head.set().id();
+    }
+
+    @Nullable
+    public static ArmorPower power(Player p) {
+        return POWERS.get(worn(p));
+    }
+
+    // ------------------------------------------------------------------ keys
+
+    /** The wearer pressed a power key. */
+    public static void key(ServerPlayer p, int slot) {
+        if (slot < 0 || slot >= SLOTS || !p.isAlive() || p.isSpectator() || SceneManager.watching(p)) return;
+        ArmorPower power = power(p);
+        if (power == null || !power.has(slot)) return;
+        Use u = use(p);
+        long now = p.level().getGameTime();
+        if (now < u.ready[slot]) return;
+        if (!power.use(p, slot, u)) return;
+        int cd = power.cooldown(slot);
+        u.ready[slot] = now + cd;
+        CineNetwork.send(p, new CineNetwork.PowerCd(slot, cd));
+    }
+
+    /** The client lit or cut the thrusters. */
+    public static void jet(ServerPlayer p, boolean on) {
+        ArmorPower power = power(p);
+        Use u = use(p);
+        boolean was = u.jet;
+        u.jet = on && power != null && power.jetpack() && !p.onGround();
+        if (u.jet == was) return;
+        u.jetTicks = 0;
+        if (u.jet) loop(p, "harbinger_hover");
+        else if (u.loop.equals("harbinger_hover")) stopLoop(p);
+    }
+
+    /** Lets a move change its own cooldown (one that ended early, one that refunds). */
+    public static void cooldown(ServerPlayer p, int slot, int ticks) {
+        use(p).ready[slot] = p.level().getGameTime() + ticks;
+        CineNetwork.send(p, new CineNetwork.PowerCd(slot, ticks));
+    }
+
+    // ------------------------------------------------------------------ what moves share
+
+    /** {@code r} runs {@code delay} ticks from now, if the wearer is still alive then. */
+    public static void at(ServerPlayer p, int delay, Runnable r) {
+        use(p).tasks.add(new Task(p.level().getGameTime() + Math.max(0, delay), r));
+    }
+
+    /** Plays {@code anim} (player_animation/*.json) on the wearer, for everyone who can see them. */
+    public static void anim(ServerPlayer p, String anim) {
+        CineNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p), new CineNetwork.PowerAnim(p.getId(), anim));
+    }
+
+    /** A looping animation that runs until {@link #stopLoop}. */
+    public static void loop(ServerPlayer p, String anim) {
+        use(p).loop = anim;
+        anim(p, anim);
+    }
+
+    public static void stopLoop(ServerPlayer p) {
+        Use u = use(p);
+        if (u.loop.isEmpty()) return;
+        u.loop = "";
+        anim(p, "");
+    }
+
+    /** A sound by its id (a boss mod's own, "cataclysm:harbinger_laser"), at {@code at}, if the game has it. */
+    public static void sound(ServerLevel level, Vec3 at, String id, float volume, float pitch) {
+        var s = net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(new net.minecraft.resources.ResourceLocation(id));
+        if (s != null) level.playSound(null, at.x, at.y, at.z, s, net.minecraft.sounds.SoundSource.PLAYERS, volume, pitch);
+    }
+
+    /** A boss mod's own model shown to everyone near as a visual (see {@link CineNetwork.PowerActor}). */
+    public static void actor(ServerLevel level, String type, Vec3 from, Vec3 to, float yaw, int still, int move, int life, float scale) {
+        var msg = new CineNetwork.PowerActor(type, from, to, yaw, still, move, life, scale);
+        for (ServerPlayer o : level.players()) if (o.distanceToSqr(from) < 96 * 96) CineNetwork.send(o, msg);
+    }
+
+    /** The ground shakes at {@code at} for everyone near. */
+    public static void shake(ServerLevel level, Vec3 at, float radius, float magnitude, int ticks) {
+        for (ServerPlayer o : level.players())
+            if (o.distanceToSqr(at) < radius * radius * 4) CineNetwork.send(o, new CineNetwork.PowerShake(at, radius, magnitude, ticks));
+    }
+
+    /** Marks something a move made (a projectile, a beam) as the wearer's: it never strikes them. */
+    public static <E extends Entity> E own(E e, Player p) {
+        e.getPersistentData().putUUID(OWN, p.getUUID());
+        return e;
+    }
+
+    /** Whom the wearer's moves are for: not themselves, nor theirs, nor (without PvP) other players; hostile, or in a fight with them. */
+    public static boolean isFoe(Player p, Entity e) {
+        if (!(e instanceof LivingEntity v) || v == p || !v.isAlive() || v instanceof ArmorStand || v.isInvulnerable()) return false;
+        if (isAlly(p, v)) return false;
+        if (v instanceof Player o) return !o.isCreative() && !o.isSpectator() && p.getServer() != null && p.getServer().isPvpAllowed() && p.canHarmPlayer(o);
+        if (v instanceof Enemy) return true;
+        return v == p.getLastHurtMob() || v == p.getLastHurtByMob() || (v instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p);
+    }
+
+    /** The wearer's own: pets, the kept they raised. */
+    public static boolean isAlly(Player p, LivingEntity v) {
+        if (v instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID())) return true;
+        CompoundTag t = v.getPersistentData();
+        return t.hasUUID(OWN) && t.getUUID(OWN).equals(p.getUUID());
+    }
+
+    /** The wearer's foes within {@code r} of {@code at} (and {@code up} above and below). */
+    public static List<LivingEntity> foes(Player p, Vec3 at, double r, double up) {
+        return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r, up, r),
+                v -> isFoe(p, v) && v.position().subtract(at).horizontalDistance() <= r);
+    }
+
+    /** A blow by the wearer's move: counts as theirs (kills, loot, aggro), through the last blow's grace, pushed away from {@code from}. */
+    public static boolean hit(Player p, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
+        v.invulnerableTime = 0;
+        if (!v.hurt(p.damageSources().playerAttack(p), dmg)) return false;
+        Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
+        away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
+        if (push > 0 || lift > 0) {
+            v.push(away.x, lift, away.z);
+            v.hurtMarked = true;
+        }
+        return true;
+    }
+
+    /** What the wearer is aiming at within {@code range}: a foe under the crosshair (generously), else null. */
+    @Nullable
+    public static LivingEntity aimed(Player p, double range) {
+        Vec3 eye = p.getEyePosition(), look = p.getViewVector(1);
+        Vec3 end = eye.add(look.scale(range));
+        HitResult block = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        if (block.getType() != HitResult.Type.MISS) end = block.getLocation();
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(p.level(), p, eye, end, new AABB(eye, end).inflate(1.5), e -> isFoe(p, e), 0);
+        if (hit != null) return (LivingEntity) hit.getEntity();
+        // nothing on the line: the nearest foe in a narrow cone round it
+        LivingEntity best = null;
+        double bestD = Double.MAX_VALUE;
+        for (LivingEntity v : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), e -> isFoe(p, e) && p.hasLineOfSight(e))) {
+            Vec3 to = v.getBoundingBox().getCenter().subtract(eye);
+            double d = to.length();
+            if (d > range || to.normalize().dot(look) < 0.96) continue;
+            if (d < bestD) {
+                bestD = d;
+                best = v;
+            }
+        }
+        return best;
+    }
+
+    /** Where the wearer is aiming within {@code range}: the block (or air) under the crosshair. */
+    public static Vec3 aimPoint(Player p, double range) {
+        Vec3 eye = p.getEyePosition();
+        Vec3 end = eye.add(p.getViewVector(1).scale(range));
+        HitResult block = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        return block.getType() == HitResult.Type.MISS ? end : block.getLocation();
+    }
+
+    /** The floor at or below {@code at} (within 12 blocks), or {@code at} if there is none. */
+    public static Vec3 floor(ServerLevel level, Vec3 at) {
+        HitResult r = level.clip(new ClipContext(at.add(0, 1.5, 0), at.add(0, -12, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null));
+        return r.getType() == HitResult.Type.MISS ? at : r.getLocation();
+    }
+
+    // ------------------------------------------------------------------ events
+
+    @SubscribeEvent
+    public static void tick(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
+        Use u = USES.get(p.getUUID());
+        String worn = worn(p);
+        ArmorPower power = POWERS.get(worn);
+        if (u == null && power == null) return;
+        if (u == null) u = use(p);
+        long now = p.level().getGameTime();
+        if (!worn.equals(u.wornWas)) {
+            // took the set off (or put on another): what was running stops, and the client's cooldowns are told afresh
+            u.wornWas = worn;
+            u.jet = false;
+            stopLoop(p);
+            for (int s = 0; s < SLOTS; s++) CineNetwork.send(p, new CineNetwork.PowerCd(s, (int) Math.max(0, u.ready[s] - now)));
+        }
+        for (int i = 0; i < u.tasks.size(); ) {
+            Task t = u.tasks.get(i);
+            if (now >= t.at) {
+                u.tasks.remove(i);
+                if (p.isAlive()) t.run.run();
+            } else i++;
+        }
+        if (!p.isAlive()) u.tasks.clear();
+        if (u.jet) {
+            u.jetTicks++;
+            p.fallDistance = 0;
+            noKick(p);
+            if (p.onGround() && u.jetTicks > 4) jet(p, false);
+        }
+        if (power != null && p.isAlive()) power.tick(p, u);
+    }
+
+    /** While a move holds the wearer in the air, the server must not think them a cheat. */
+    public static void noKick(ServerPlayer p) {
+        try {
+            if (aboveGround == null) aboveGround = ObfuscationReflectionHelper.findField(net.minecraft.server.network.ServerGamePacketListenerImpl.class, "f_9737_");
+            aboveGround.setInt(p.connection, 0);
+        } catch (Exception ignored) {
+            // a different server: it may kick for floating, nothing worse
+        }
+    }
+
+    @SubscribeEvent
+    public static void died(LivingDeathEvent e) {
+        LivingEntity dead = e.getEntity();
+        if (!(dead.level() instanceof ServerLevel level)) return;
+        for (ServerPlayer p : level.players()) {
+            if (p == dead || p.distanceToSqr(dead) > NEAR_DEATH * NEAR_DEATH) continue;
+            ArmorPower power = power(p);
+            if (power != null) power.nearbyDeath(p, dead, use(p));
+        }
+    }
+
+    /** A move's own projectiles and beams turn aside from their wearer and the wearer's allies. */
+    @SubscribeEvent
+    public static void attacked(LivingAttackEvent e) {
+        LivingEntity v = e.getEntity();
+        if (v.level().isClientSide) return;
+        Entity direct = e.getSource().getDirectEntity();
+        UUID owner = direct != null && direct.getPersistentData().hasUUID(OWN) ? direct.getPersistentData().getUUID(OWN) : null;
+        // a boss mod's working that names the wearer as its source outright (the Paladin's blades): their own are spared it
+        if (owner == null && e.getSource().getEntity() instanceof Player w && !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                && POWERS.containsKey(worn(w)) && (isAlly(w, v) || v instanceof Player && !isFoe(w, v))) {
+            e.setCanceled(true);
+            return;
+        }
+        if (owner == null) return;
+        Player p = v.level().getPlayerByUUID(owner);
+        if (v.getUUID().equals(owner) || p != null && !isFoe(p, v) && (v instanceof Player || isAlly(p, v))) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void hurt(LivingHurtEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        ArmorPower power = power(p);
+        if (power == null) return;
+        float to = power.hurt(p, e.getSource(), e.getAmount(), use(p));
+        if (to <= 0) e.setCanceled(true);
+        else e.setAmount(to);
+    }
+
+    @SubscribeEvent
+    public static void fall(LivingFallEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Use u = USES.get(p.getUUID());
+        if (u != null && (u.jet || p.level().getGameTime() < u.noFallUntil)) e.setCanceled(true);
+    }
+
+    /** What a wearer raised never turns on them, or on another of theirs. */
+    @SubscribeEvent
+    public static void retarget(LivingChangeTargetEvent e) {
+        CompoundTag t = e.getEntity().getPersistentData();
+        if (!t.hasUUID(OWN) || e.getNewTarget() == null) return;
+        UUID owner = t.getUUID(OWN);
+        LivingEntity to = e.getNewTarget();
+        if (to.getUUID().equals(owner) || to instanceof Player || to.getPersistentData().hasUUID(OWN) && to.getPersistentData().getUUID(OWN).equals(owner))
+            e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void left(PlayerEvent.PlayerLoggedOutEvent e) {
+        USES.remove(e.getEntity().getUUID());
+    }
+
+    /** A move that keeps a foe still for a while: no motion, no AI, until it ends. */
+    public static void hold(LivingEntity v, int ticks) {
+        v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false));
+    }
+
+    /** Is the source one of the wearer's own moves (so a passive does not answer it)? */
+    public static boolean ownSource(Player p, DamageSource s) {
+        return s.getEntity() == p;
+    }
+}

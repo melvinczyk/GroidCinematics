@@ -6,7 +6,7 @@ read by derive.Derived.base_anims) and gains its moves here. Keyframes carry Gec
 
 Conventions (Bedrock file values, both rigs after derive straightens the Soul Skeleton's arms): +X pitches a bone forward and
 down (a hanging arm swings back), -X lifts an arm forward; Y turns; Z rolls. Props hang from the fist and are counter-rotated
-to stay upright. Timings match the server windups in geckolib.host (named *_AT / *_WIND there): change both together.
+to stay upright. Timings match the server windups in helvar.host (named *_AT / *_WIND there): change both together.
 """
 import json
 

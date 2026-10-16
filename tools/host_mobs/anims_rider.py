@@ -2,7 +2,7 @@
 
 Nothing here is a pose held still: every loop is layered sines whose phases lag down the chain (body -> neck -> head -> jaw, cloak ->
 cloak2 -> cloak3, tail -> tail2 -> tail3), so the weight appears to travel; every strike has an anticipation, an overshoot and a settle.
-Timings are shared with the server (geckolib.host.SoulRider / RiderKnight: *_AT constants): change both together.
+Timings are shared with the server (helvar.host.SoulRider / RiderKnight: *_AT constants): change both together.
 Conventions: -X lifts a hanging limb forward / raises a body's front; +X drops a muzzle or jaw; Y turns; Z rolls (a right arm out = +Z).
 """
 from anims2 import anim, pack, rot, pos, scl, m, wave   # noqa: F401

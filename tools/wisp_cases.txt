@@ -1,4 +1,4 @@
-# Held-out test sentences for the Wisp's parser: EXPECTED_INTENT[/slot] <tab> what a player might type. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --cases tools/wisp_cases.txt
+# Held-out test sentences for the Wisp's parser: EXPECTED_INTENT[/slot] <tab> what a player might type. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispTalk --cases tools/wisp_cases.txt
 HELLO	yo wisp
 HELLO	bruh wisp
 HELLO	heyyyy wisp whats good

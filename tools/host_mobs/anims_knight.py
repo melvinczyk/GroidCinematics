@@ -1,7 +1,7 @@
 """The Soul Rider on foot (see rider.py): a huge knight with a chained flail, a cloak that pours behind him and a plume that streams.
 
 Same rules as anims_rider: layered, lagging sines for everything that lives, anticipation / overshoot / settle for everything that
-strikes. Server timings (geckolib.host.RiderKnight): SWEEP_AT 24 ticks (1.2 s), SMASH_AT 22 (1.1 s), HOOK_AT 14 (0.7 s), RIPOSTE_AT 7 (0.35 s).
+strikes. Server timings (helvar.host.RiderKnight): SWEEP_AT 24 ticks (1.2 s), SMASH_AT 22 (1.1 s), HOOK_AT 14 (0.7 s), RIPOSTE_AT 7 (0.35 s).
 The flail's haft is in the fist with the chain trailing from its foot, so with the arm raised the chain points up: droop() folds
 it back under gravity, and a straight chain (links 0) is the arm's own line.
 """

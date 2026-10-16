@@ -4,7 +4,7 @@ Everything below was built on branch `claude/lore-tooltips` (Oct 2026), after ev
 story into the world itself: item text, screens, speech, mobs, an army, and land that can be captured. **Canon is `lore/GROID_LORE_BIBLE.md`**;
 this file is how the *code* works. A shorter table lives in `lore/WORLD_TOUCHES.md`. Read `CLAUDE.md` first for the project rules.
 
-Package roots: server/common `com.groid.cinematics.lore.*`, client `com.groid.cinematics.client.*`. Nothing here needs a boss mod to load;
+Package roots: server/common `com.groid.cinematics.lore.*`, client `com.groid.cinematics.cinema.client.*`. Nothing here needs a boss mod to load;
 other mods' content is found **by registry name** (see "Compat rules").
 
 ---
@@ -201,7 +201,7 @@ No model, nothing leaves the server: the same cue matcher (`wisp/WispTalk`), mad
 * **Longest phrase wins its words** (`give me a minute` is a request for room, not a fetch), several cues agreeing add at most 0.6, identical phrases count once, and the first intent to claim
   a phrase keeps it.
 * **Negation.** A negator right before a request flips it: `don't shut up` -> wants company, `don't leave` -> stay, `don't come` -> go (`WispTalk#NEG_FLIP`).
-* **Checks that replace reading phrases by eye:** `java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispTalk --check` parses every phrase back (0 failures
+* **Checks that replace reading phrases by eye:** `java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispTalk --check` parses every phrase back (0 failures
   now; `--clashes` lists the ones left out for already meaning something else), and `--cases tools/wisp_cases.txt` runs held-out sentences (169 of 169). `--count` counts, or pass a sentence to see its parse.
 * **It learns from play.** What the Wisp did not understand goes (words only, once each, up to 4,000 lines) to `config/groidcinematics_wisp_unknown.log` (`wispLogUnknown`). Read it, copy the good
   lines into the lexicon under the intent they meant, run `--check` and `--cases`.
@@ -292,7 +292,7 @@ keyframes). Blockbench caches textures by path: `build2.open_in_bb` loads them a
 
 A camp places **no structure**; it only turns the natural surface of the ground (section 7d, `Warp`), recording every block so it can be restored. Entities:
 * **Planted:** the Standard-Bearer drives the great standard in and kneels to it (`StandardBearer#plantStandard`, `PLANT_AT`); `Camps.plant`
-  makes the record and raises **War Banners** round him at radius 9 (`geckolib.host.WarBanner`: a pole with his flag, a crowned skull with soul
+  makes the record and raises **War Banners** round him at radius 9 (`helvar.host.WarBanner`: a pole with his flag, a crowned skull with soul
   fire, a soul brazier; it rises out of the ground and topples when it dies). The host that planted it stays as its garrison.
 * **Warded:** while any of its banners stands, the Standard cannot be harmed ("Tear down its banners"). A struck banner turns the garrison on
   whoever struck it. When the last falls ("THE STANDARD IS OPEN"), striking the Standard makes him stand and fight; his death releases the land.
@@ -316,7 +316,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   flowing victim to caster: Block Factory's Bosses' `particle/knight/souls_*` faces and `spin_soul_*` swooping souls on a thread), a
   **decal** (BFB's `danger_zone` frame, closing in until it lands) and **flame** (vanilla `soul_fire_0` strips standing up). Without BFB the
   vanilla soul sprites stand in. `Telegraphs.fire`, the volley marks, the Drummer's pulse and the Beast's ring use them now.
-* **Soul tentacle** (`geckolib.host.SoulTentacle`): BFB's Kraken ghost tentacle (geo and animations copied, texture recoloured to soul-cyan,
+* **Soul tentacle** (`helvar.host.SoulTentacle`): BFB's Kraken ghost tentacle (geo and animations copied, texture recoloured to soul-cyan,
   `soul_tentacle*`). `SoulTentacle.grab(level, caster, victim, at, hold, drain)`: it rises where the zone was drawn, grips whoever is still
   there (slowed, held), drains `drain` of their life every half second (magic: armour does not turn it) into the caster, with a stream drawn.
   Cut it down (70 life) to be let go. `HostEntities.Ephemeral` marks workings that are not units (no ledger line, no damage cap).
@@ -515,7 +515,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   `findNearestMapStructure`, 48 chunks, direction and distance only, 45 s per player), **is it safe**, and one line on each of **Helvar's units** ("more" gives the next). It does not volunteer ore, spawner
   or inventory advice. Something it does not follow gets a "did you mean ...?". Answers are at most 3 short lines, and a bubble stays up `40 + 1.7 x characters` ticks.
   Add a thing it knows: cue lines in `WispTalk`'s static block and a case in `WispMind#answer`.
-  Quick check without the game: `javac -d /tmp/wt WispTalk.java && java -cp /tmp/wt com.groid.cinematics.lore.helvar.wisp.WispTalk "wisp, is there a creeper near me"`.
+  Quick check without the game: `javac -d /tmp/wt WispTalk.java && java -cp /tmp/wt com.groid.cinematics.wisp.WispTalk "wisp, is there a creeper near me"`.
 * **Voice, not built (design):** the wisp's *own* voice is best baked, not generated live: its fixed lines (about 150) go through `tools/gen_voice.py` like Helvar's, as `.ogg` sound events played at the
   wisp (zero runtime cost; numbers and compass points can be word clips). GroidVoice speaks *as a player*, so a live wisp voice would need a small `speakAt(position, preset, text)` added to
   GroidVoice. Hearing the player: SVC's server plugin API gives each player's microphone packets; only while the wisp is **listening** (after a click or "wisp" in chat) would they be decoded and

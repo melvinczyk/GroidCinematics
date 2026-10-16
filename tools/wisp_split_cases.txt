@@ -1,5 +1,5 @@
 # Messages holding several requests: WANT<TAB>message, WANT = the parts, " | " between them. One part means it must not be split.
-# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.lore.helvar.wisp.WispContext --splits tools/wisp_split_cases.txt
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispContext --splits tools/wisp_split_cases.txt
 sort my inventory | turn red	sort my inventory and then turn red
 sort my inventory | turn red	sort my inventory then turn red
 sort my inventory | turn red	sort my inventory, then turn red
