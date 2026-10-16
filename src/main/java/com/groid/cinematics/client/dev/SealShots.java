@@ -70,6 +70,11 @@ final class SealShots {
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.FLINT_AND_STEEL));
             log("ready: survival at " + p.blockPosition() + ", no apex kills; /gamemode creative to compare");
         });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "seal_veil");
+            return true;
+        });
     }
 
     static void plan() {

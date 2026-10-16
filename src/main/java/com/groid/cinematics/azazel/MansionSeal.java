@@ -1,7 +1,10 @@
 package com.groid.cinematics.azazel;
 
+import com.groid.cinematics.net.CineNetwork;
 import com.groid.cinematics.lore.helvar.wisp.ApexGate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -44,8 +47,6 @@ import java.util.UUID;
  */
 public final class MansionSeal {
     private static final ResourceLocation MANSION = new ResourceLocation("netherman", "mansion_nether");
-    /** The templates that are the mansion proper; the open city and the church tops are not sealed. */
-    private static final String[] SEALED = {"mansion_cor", "mansion_cave", "mansion_boss", "mansion_entercity"};
     private static final String[] DOORS = {"netherman:grand_door", "netherman:entrance"};
 
     private static Structure structure;
@@ -84,11 +85,9 @@ public final class MansionSeal {
         return sealedAt(level, pos) != null;
     }
 
+    /** Every piece of the mansion is inside the border. */
     private static boolean sealed(StructurePiece piece) {
-        if (!(piece instanceof PoolElementStructurePiece pe)) return false;
-        String t = pe.getElement().toString();
-        for (String s : SEALED) if (t.contains(s)) return true;
-        return false;
+        return piece instanceof PoolElementStructurePiece;
     }
 
     private static boolean mayPass(ServerPlayer p) {
@@ -137,37 +136,73 @@ public final class MansionSeal {
         e.getAffectedBlocks().removeIf(pos -> sealedAt(l, pos) != null);
     }
 
-    // ------------------------------------------------------------------ nobody inside who may not be: put them back, and show the veil
+    // ------------------------------------------------------------------ nobody inside who may not be: put them back at once, and show the veil
+    /** The sealed pieces' boxes around each player, refreshed once a second so the every-tick check is only box maths. */
+    private static final Map<UUID, List<BoundingBox>> NEAR = new HashMap<>();
+
+    private static List<BoundingBox> sealedBoxes(ServerLevel l, BlockPos pos) {
+        List<BoundingBox> out = new ArrayList<>();
+        Structure s = structure(l);
+        if (s == null) return out;
+        List<Long> seen = new ArrayList<>();
+        ChunkPos c = new ChunkPos(pos);
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -3; dz <= 3; dz++)
+                for (StructureStart start : l.structureManager().startsForStructure(new ChunkPos(c.x + dx, c.z + dz), st -> st == s)) {
+                    if (!start.isValid() || seen.contains(start.getChunkPos().toLong())) continue;
+                    seen.add(start.getChunkPos().toLong());
+                    for (StructurePiece piece : start.getPieces()) if (sealed(piece)) out.add(piece.getBoundingBox());
+                }
+        return out;
+    }
+
+    private static boolean inAny(List<BoundingBox> boxes, int x, int y, int z) {
+        for (BoundingBox b : boxes) if (b.isInside(x, y, z)) return true;
+        return false;
+    }
+
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
         ServerLevel l = p.serverLevel();
-        if (l.dimension() != Level.NETHER) return;
+        if (l.dimension() != Level.NETHER) {
+            if (SENT.containsKey(p.getUUID())) {                                                   // left the Nether: the border goes with it
+                NEAR.remove(p.getUUID());
+                sync(p, List.of());
+            }
+            return;
+        }
+        if (p.tickCount % 20 == 0 || !NEAR.containsKey(p.getUUID())) {
+            NEAR.put(p.getUUID(), mayPass(p) ? List.of() : sealedBoxes(l, p.blockPosition()));
+            sync(p, NEAR.get(p.getUUID()));
+        }
+        List<BoundingBox> boxes = NEAR.get(p.getUUID());
+        if (boxes.isEmpty() || mayPass(p)) return;
         BlockPos pos = p.blockPosition();
-        BoundingBox box = sealedAt(l, pos);
-        if (mayPass(p)) return;
-        if (box == null) {
-            if (p.onGround()) SAFE.put(p.getUUID(), p.position());
-            if (p.tickCount % 20 == 0) veil(l, p, pos);
+        if (!inAny(boxes, pos.getX(), pos.getY(), pos.getZ())) {
+            if (p.onGround() && p.tickCount % 2 == 0) SAFE.put(p.getUUID(), p.position());
+            if (p.tickCount % 4 == 0) veil(l, p, pos, boxes);
             return;
         }
         Vec3 back = SAFE.get(p.getUUID());
-        if (back != null) p.teleportTo(l, back.x, back.y, back.z, p.getYRot(), p.getXRot());
-        else {                                                                                     // logged in inside, or arrived without a trail: out the nearest side that is clear of every sealed piece, else home
+        if (back != null && !inAny(boxes, Mth.floor(back.x), Mth.floor(back.y), Mth.floor(back.z))) {
+            p.teleportTo(l, back.x, back.y, back.z, p.getYRot(), p.getXRot());
+            p.setDeltaMovement(Vec3.ZERO);
+            p.hurtMarked = true;
+        } else {                                                                                   // logged in inside, or arrived without a trail: out the nearest side that is clear of every sealed piece, else home
             BlockPos out = null;
             int best = Integer.MAX_VALUE;
             for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                for (int d = 4; d <= 240 && d < best; d += 4) {
+                for (int d = 2; d <= 240 && d < best; d += 2) {
                     BlockPos q = pos.relative(dir, d);
-                    if (!l.hasChunkAt(q)) break;
-                    if (sealedAt(l, q) == null) {
+                    if (!inAny(boxes, q.getX(), q.getY(), q.getZ())) {
                         out = q;
                         best = d;
                         break;
                     }
                 }
             }
-            if (out != null) {
+            if (out != null && l.hasChunkAt(out)) {
                 int y = out.getY();
                 for (int dy = 0; dy < 48; dy++) {                                                  // down to the nearest floor with room above
                     BlockPos f = out.below(dy);
@@ -177,41 +212,48 @@ public final class MansionSeal {
                     }
                 }
                 p.teleportTo(l, out.getX() + 0.5, y, out.getZ() + 0.5, p.getYRot(), p.getXRot());
+                p.setDeltaMovement(Vec3.ZERO);
+                p.hurtMarked = true;
             } else {
                 BlockPos home = p.getRespawnPosition() != null ? p.getRespawnPosition() : p.server.overworld().getSharedSpawnPos();
                 ServerLevel hl = p.server.getLevel(p.getRespawnPosition() != null ? p.getRespawnDimension() : Level.OVERWORLD);
                 p.teleportTo(hl != null ? hl : p.server.overworld(), home.getX() + 0.5, home.getY(), home.getZ() + 0.5, p.getYRot(), p.getXRot());
             }
         }
-        deny(p, pos);
+        l.sendParticles(ParticleTypes.CRIMSON_SPORE, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 25, 0.4, 0.8, 0.4, 0.05);
+        if (p.tickCount % 10 == 0) deny(p, pos);
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         SAFE.remove(e.getEntity().getUUID());
+        NEAR.remove(e.getEntity().getUUID());
+        SENT.remove(e.getEntity().getUUID());
     }
 
-    /** Crimson spores on the mansion's doors near a player who may not pass. */
-    private static void veil(ServerLevel l, ServerPlayer p, BlockPos pos) {
-        Structure s = structure(l);
-        if (s == null) return;
-        StructureStart start = l.structureManager().getStructureWithPieceAt(pos.offset(0, 0, 0), s);
-        // nearby: look for a start within reach by sampling the player's surroundings
-        if (!start.isValid()) {
-            for (BlockPos q : new BlockPos[]{pos.east(40), pos.west(40), pos.north(40), pos.south(40), pos.above(20), pos.below(20)}) {
-                start = l.structureManager().getStructureWithPieceAt(q, s);
-                if (start.isValid()) break;
-            }
-            if (!start.isValid()) return;
-        }
-        for (StructurePiece piece : start.getPieces()) {
-            if (!sealed(piece)) continue;
-            BoundingBox b = piece.getBoundingBox();
+    /** Crimson spores on the mansion's doors, for those who may not pass. (The border itself is drawn by the client from {@link CineNetwork.SealBoxes}.) */
+    private static void veil(ServerLevel l, ServerPlayer p, BlockPos pos, List<BoundingBox> boxes) {
+        for (BoundingBox b : boxes) {
             if (!b.inflatedBy(32).isInside(pos)) continue;
             for (BlockPos d : doors(l, b))
                 if (d.closerThan(pos, 28))
                     l.sendParticles(p, ParticleTypes.CRIMSON_SPORE, false, d.getX() + 0.5, d.getY() + 1.5, d.getZ() + 0.5, 12, 1.2, 1.5, 1.2, 0.01);
         }
+    }
+
+    /** What each player's client was last told to draw the border around. */
+    private static final Map<UUID, List<BoundingBox>> SENT = new HashMap<>();
+
+    private static void sync(ServerPlayer p, List<BoundingBox> boxes) {
+        if (boxes.equals(SENT.get(p.getUUID())) || boxes.isEmpty() && !SENT.containsKey(p.getUUID())) return;
+        SENT.put(p.getUUID(), boxes);
+        int[] d = new int[boxes.size() * 6];
+        for (int i = 0; i < boxes.size(); i++) {
+            BoundingBox b = boxes.get(i);
+            d[i * 6] = b.minX(); d[i * 6 + 1] = b.minY(); d[i * 6 + 2] = b.minZ();
+            d[i * 6 + 3] = b.maxX(); d[i * 6 + 4] = b.maxY(); d[i * 6 + 5] = b.maxZ();
+        }
+        CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new CineNetwork.SealBoxes(d));
     }
 
     private static List<BlockPos> doors(ServerLevel l, BoundingBox b) {
