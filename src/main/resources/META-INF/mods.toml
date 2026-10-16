@@ -111,6 +111,14 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# The Hierophant: Illage and Spillage's Spiritcaller, wearing the Cult's body (compat/illage).
+[[dependencies.${mod_id}]]
+    modId="illageandspillage"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # The Obliterator (Legendary Monsters).
 [[dependencies.${mod_id}]]
     modId="legendary_monsters"

@@ -92,6 +92,10 @@ public final class AutoShot {
             world = "lore_test";
             flat = true;
         }
+        if (MODE.equals("calling") || MODE.equals("callingmobs")) {     // the Age of the Open Hand: the cult's bodies, the altar, the rite and the Hierophant
+            world = "calling_test";
+            flat = true;
+        }
         if (MODE.equals("eye") || MODE.equals("eyeacts")) {             // the post-Enforcer mechanics: the Eye, the dawn ledger, the dream, a Herald, the King
             world = "eye_test";
             flat = true;
@@ -308,6 +312,15 @@ public final class AutoShot {
         }
         if (MODE.equals("houndwalk")) {
             LoreShots.houndWalkPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("calling") || MODE.equals("callingmobs")) {
+            LoreShots.callingPlan(MODE.equals("callingmobs"));
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

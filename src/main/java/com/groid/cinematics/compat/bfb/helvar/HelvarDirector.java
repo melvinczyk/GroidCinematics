@@ -347,6 +347,8 @@ public final class HelvarDirector {
             } else if (t == b.release && !fin) {
                 echo(level, h);
             } else if (t == b.release) {
+                // for the world he is dead from here on; a re-formed arena Helvar sets nothing (the flag is written once)
+                com.groid.cinematics.openhand.OpenHand.helvarEntered(level.getServer());
                 // let him go: his own state ends on the next ticks, and he dies (his drops, his advancements)
                 h.setInvulnerable(h.getPersistentData().getCompound(HELD).getBoolean("Invulnerable"));
                 h.getEntityData().set(UnderworldKnightEntity.DATA_CINEMATIC, false);

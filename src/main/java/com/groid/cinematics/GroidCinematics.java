@@ -63,6 +63,7 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.eye.Dawn.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.eye.Herald.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.eye.KingStirs.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.openhand.calling.Calling.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             bus.addListener(com.groid.cinematics.lore.client.LoreTooltips::registerReload);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.client.LoreQuotes.class);
@@ -79,6 +80,8 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.compat.bfb.BfbCompat.init(bus);
         if (ModList.get().isLoaded("simplyswords")) com.groid.cinematics.compat.simplyswords.SimplySwordsCompat.init();
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.helvar.host.HostMobs.init(bus);
+        if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.openhand.HandMobs.init(bus);
+        if (ModList.get().isLoaded("illageandspillage")) com.groid.cinematics.compat.illage.IllageCompat.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.gear.armor.GroidArmors.init(bus);
         if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.compat.mutantmonsters.MutantCompat.init(bus);
         if (ModList.get().isLoaded("mutantmore") && ModList.get().isLoaded("geckolib")) com.groid.cinematics.compat.mutantmore.MutantMoreCompat.init(bus);
