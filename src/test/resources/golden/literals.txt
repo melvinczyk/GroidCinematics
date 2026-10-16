@@ -205,7 +205,7 @@
 1	 dying 
 1	 elite 
 1	 eye 
-2	 eyes
+10	 eyes
 2	 facing entity 
 1	 falls. Good fight.
 2	 feet
@@ -751,7 +751,7 @@
 1	--thanks
 1	--threads
 1	--why
-124	.
+123	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -834,7 +834,7 @@
 1	.base_slot
 2	.bin
 1	.dSYM
-1	.death
+2	.death
 2	.desc
 1	.form.
 1	.geo.json
@@ -846,12 +846,11 @@
 1	.part
 4	.passive
 1	.pdb
-57	.png
+58	.png
 1	.rise
 1	.sub
 1	.switch
 1	.txt
-1	.walk
 1	.wav
 1	.zip
 15	/
@@ -969,14 +968,13 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a110a
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a2201
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
-1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
 1	60
 1	67
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
-8	:
+10	:
 15	: 
 1	: \\"
 1	: found 
@@ -1006,6 +1004,8 @@
 1	@e[type=cataclysm:ancient_remnant,limit=1]
 1	@e[type=cataclysm:scylla,limit=1]
 1	@e[type=dungeonnowloading:fairkeeper_serpent_caller,limit=1]
+1	@e[type=groidcinematics:seeker_drone,limit=1,sort=nearest]
+1	@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]
 2	A
 3	A 
 1	A BRAND! Stagger it, hit it from the side, before it bursts!
@@ -1021,6 +1021,11 @@
 1	A Pale Rider's melee damage as a multiple of a Soul Rider's.
 1	A Pursuer opens a rift.
 1	A Pursuer! Out of a rift, close by. It won't stop.
+1	A Seeker Drone arrives.
+1	A Seeker drone. Take it down.
+1	A Seeker is tagging you. Smash it or they find you faster.
+1	A Sky Lance rises.
+1	A Sky Lance! Keep out of its line when it charges.
 1	A Soul Rider far from the player it hunts sends Soul Hounds ahead of it, to run them down.
 1	A Soul Rider hunts one player: you. It comes once his heat on you reaches %d, at night, or any time in the Nether.
 1	A Soul Rider is hunting you, 
@@ -1606,7 +1611,6 @@
 1	GroidEyeUntil
 1	GroidForm
 1	GroidGemKeeper
-1	GroidHand
 1	GroidHelvarEcho
 1	GroidHerald
 1	GroidHeraldAt
@@ -1622,6 +1626,7 @@
 1	GroidHoundFor
 1	GroidHoundUntil
 1	GroidHuntMark
+1	GroidHuntOwner
 1	GroidHuntVeil
 2	GroidJunkSeen
 1	GroidKept
@@ -2368,6 +2373,7 @@
 1	LOCKED
 3	LONELY
 19	LOVE
+1	Lance %s... it fires after the line shows. Sidestep!
 2	Last
 1	Last 
 1	Later. I'll keep your seat warm. Glowing.
@@ -2393,6 +2399,7 @@
 1	Lights out, then?
 1	Listen: 'What it takes, it keeps. What it loses, I will write again.' That's an Edict. Cut the Herald down, now!
 1	Lit up.
+1	Little Eye circling you! Kill it, it calls the Pursuers.
 1	Loads. Don't count them.
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
 1	Look at a mob and ask again.
@@ -2575,6 +2582,7 @@
 1	No boss Tremorzilla within 160 blocks.
 1	No bosses within 
 1	No floor for a Pursuer.
+1	No floor for a Sky Lance (or GeckoLib is missing).
 1	No floor for the Alpha.
 1	No full bosses in range—only minibosses or smaller.
 1	No grave that I know of. You haven't died since I've been watching.
@@ -2590,6 +2598,7 @@
 1	No problem. Say the word if you want something.
 1	No recipe for 
 1	No respawner block entity at 
+1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
 1	No room to rise nearby.
 1	No room. At all. I'd carry something, but I'm a light.
@@ -3122,6 +3131,7 @@
 1	That one landed. From you, it always does.
 1	That one's far too strong for me to light up. I'd rather not poke it.
 1	That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.
+1	That pylon is aiming at you. Watch the green line, then move.
 1	That scene is already playing (/groid scene stop).
 1	That shaking? The King stirring in his sleep, not waking. The gate held, and someone told him. Stay calm. Watch your footing.
 1	That stomach noise? Not me.
@@ -3812,7 +3822,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-41	[autoshot] done
+42	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -3862,7 +3872,6 @@
 1	[cine] Helvar animations: {}
 1	[cine] Helvar fight {}: {} | {}
 1	[cine] Helvar intro clip {}s:{}
-1	[cine] Helvar is dead to the world: the Closed Door
 1	[cine] Helvar rises as the Echo
 1	[cine] Helvar wakes for {}
 1	[cine] Helvar {} at {}: waiting{}
@@ -4304,7 +4313,7 @@
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
 1	animals
-10	animation.
+9	animation.
 1	animation.general_stuck
 1	animation.heavy_attack_idle_1
 11	animation.idle1
@@ -4436,7 +4445,7 @@
 1	assume
 12	at
 1	atm
-26	attack
+19	attack
 1	attack_stomp
 4	attention
 1	attention_mask
@@ -5080,7 +5089,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-5	charge
+7	charge
 2	chargeHit
 3	chargeLeft
 2	charge_complete
@@ -5468,7 +5477,7 @@
 1	dead_bush
 1	deal
 1	dear
-47	death
+45	death
 1	death count
 1	death.sub
 1	deathTrace
@@ -5697,6 +5706,7 @@
 1	dripstone_block
 1	drives me crazy
 1	drobs
+1	drone
 10	drop
 1	drop a waypoint
 1	dropped
@@ -5783,10 +5793,10 @@
 8	effect give @s minecraft:night_vision 100000 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-16	effect give @s minecraft:regeneration 100000 4 true
+17	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-36	effect give @s minecraft:resistance 100000 4 true
+38	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
@@ -5806,7 +5816,6 @@
 1	ember_rupture
 1	ember_sweep
 2	emerald
-1	emerge
 2	emergency
 5	empty
 1	en
@@ -6126,7 +6135,7 @@
 14	find
 1	find 
 1	fine
-6	fire
+8	fire
 1	fire king
 1	fire_aspect
 1	fire_protection
@@ -6257,15 +6266,15 @@
 1	gale
 2	gallop
 1	game
-33	gamemode creative
+34	gamemode creative
 9	gamemode spectator
-46	gamemode survival
+47	gamemode survival
 2	gamerule announceAdvancements false
-48	gamerule doDaylightCycle false
-55	gamerule doMobSpawning false
+49	gamerule doDaylightCycle false
+56	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
-7	gamerule sendCommandFeedback false
+8	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -6280,7 +6289,7 @@
 1	gaurd
 4	gear
 1	geburah
-7	geckolib
+8	geckolib
 3	gem
 1	gems
 4	generic.
@@ -6539,6 +6548,8 @@
 1	groid boss helvar final
 1	groid boss helvar villain
 1	groid boss helvar watcher
+1	groid boss hunt mark 0
+1	groid boss hunt mark 3
 1	groid boss ignis bare
 1	groid boss ignis berserk
 1	groid boss ignis death
@@ -6658,7 +6669,6 @@
 2	groid_beast
 1	groid_cav
 2	groid_clerk
-1	groid_hand_hardness
 1	groid_helvar_camps
 1	groid_helvar_claims
 1	groid_helvar_dawn
@@ -6692,7 +6702,7 @@
 1	groidcine_sky
 1	groidcine_veil
 18	groidcinematics
-5	groidcinematics:
+4	groidcinematics:
 1	groidcinematics:azazel_fx
 10	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
@@ -6792,7 +6802,6 @@
 1	hammer
 7	hand
 2	hand me
-1	hand/
 1	handHardness
 2	hang
 1	hang around
@@ -6914,7 +6923,6 @@
 2	helvar_banner
 1	helvar_brand
 1	helvar_death
-1	helvar_entered
 1	helvar_fall
 1	helvar_farmer
 1	helvar_final
@@ -7194,9 +7202,19 @@
 3	hunger
 2	hungry
 1	hungry starving food eat
-3	hunt
+5	hunt
+1	hunt/
 1	huntScanSeconds
 1	huntSight
+1	hunt_1_lance_front.png
+1	hunt_2_lance_side.png
+1	hunt_3_lance_head.png
+1	hunt_4_drone_front.png
+1	hunt_5_drone_side.png
+1	hunt_6_mark3.png
+1	hunt_7_drone_live.png
+1	hunt_live_
+1	hunt_test
 1	hunted
 2	hurry
 1	hurry up
@@ -7313,7 +7331,7 @@
 1	identify this item
 3	idiot
 1	idk
-24	idle
+25	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -7601,7 +7619,7 @@
 1	kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]
 2	kill @e[type=!minecraft:player,type=!groidcinematics:wisp]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]
-1	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
+2	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
 3	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..60]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\\"Envoy of Helvar\\",distance=..60]
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
@@ -7617,6 +7635,8 @@
 1	kill @e[type=groidcinematics:kept_archer]
 1	kill @e[type=groidcinematics:kept_legionary]
 1	kill @e[type=groidcinematics:scroll_binder]
+2	kill @e[type=groidcinematics:seeker_drone]
+2	kill @e[type=groidcinematics:sky_lance]
 1	kill @e[type=groidcinematics:soul_clone]
 4	kill @e[type=groidcinematics:soul_hound]
 1	kill @e[type=groidcinematics:soul_rider]
@@ -7695,7 +7715,7 @@
 1	lag
 1	lag laggy
 2	lame
-4	lance
+5	lance
 1	land
 1	language
 14	lantern
@@ -8469,7 +8489,7 @@
 1	motion
 1	mountain
 4	mouth
-2	move
+3	move
 2	mowed
 1	mrak
 1	mraks
@@ -8835,7 +8855,6 @@
 1	obliteratorlook
 1	obliteratorstationdoor
 1	obliteratorstationlook
-2	occultore
 1	ocean
 2	ocean_monument
 14	of
@@ -9618,7 +9637,7 @@
 1	saying 
 1	says 
 2	scale
-2	scan
+4	scan
 1	scan me
 1	scan_boss
 1	scan_miniboss
@@ -9686,9 +9705,9 @@
 1	see you later
 1	see you soon
 1	seek
+2	seeker_drone
 1	seems
 2	seen
-2	seeping
 1	select
 2	selfie
 1	sen
@@ -9815,6 +9834,7 @@
 1	skeleton_summoner_scroll
 1	skeletosaurus
 1	skor
+2	sky_lance
 6	slam
 5	slash
 1	slash_prepare
@@ -9933,7 +9953,7 @@
 1	spade
 1	span
 1	spare
-10	spawn
+11	spawn
 1	spawn's
 1	spawn_idle
 1	spawns
@@ -10129,6 +10149,8 @@
 1	summon dungeonnowloading:fairkeeper_boros 
 1	summon dungeonnowloading:fairkeeper_ouros 
 1	summon eeeabsmobs:immortal 
+1	summon groidcinematics:seeker_drone 7.5 -58 6.5 {NoAI:1b,Rotation:[0f,0f]}
+1	summon groidcinematics:sky_lance 0.5 -60 12.5 {NoAI:1b,Rotation:[0f,0f]}
 1	summon groidcinematics:soul_hound 0.5 -60 8.5 {NoAI:1b,Rotation:[0f,0f]}
 3	summon hadean_breathe:hadean_enforcer 
 2	summon husk 
@@ -10539,7 +10561,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-14	time set noon
+15	time set noon
 4	timer
 2	timers
 1	times
@@ -10611,6 +10633,8 @@
 1	tp @s -104 40 24 300 -10
 1	tp @s 0.5 -52 -6.5 0 30
 1	tp @s 0.5 -55 0.5 -90 0
+1	tp @s 0.5 -55 17 facing entity 
+1	tp @s 0.5 -57 4.5 facing entity 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -60 0.5 -60 -70
@@ -10621,7 +10645,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-23	tp @s 0.5 -60 0.5 0 5
+25	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -10631,7 +10655,7 @@
 8	tp @s 0.5 -60 0.5 facing 12 -60 0.5
 4	tp @s 0.5 -60 0.5 facing 12 -60 12
 1	tp @s 0.5 -60 0.5 facing 30 -60 30
-1	tp @s 0.5 -60 0.5 facing entity 
+4	tp @s 0.5 -60 0.5 facing entity 
 4	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -10640,16 +10664,20 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
+1	tp @s 11 -57.5 8 facing entity 
 1	tp @s 16.5 -60 0.5 0 8
 1	tp @s 16.5 -60 0.5 90 18
 1	tp @s 22.5 40 30.5 90 5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 35.5 -60 0.5 90 0
+1	tp @s 4 -56 4 facing 0.5 -56 12.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 6.5 -60 5.5 90 6
 1	tp @s 60.5 -60 0.5
 1	tp @s 60.5 -60 40.5
 1	tp @s 600 -60 600 0 5
+1	tp @s 7.5 -57 14.5 facing entity 
+1	tp @s 7.5 -58 3 facing entity 
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
@@ -10961,7 +10989,6 @@
 4	weather
 3	weather clear
 1	weather rain
-2	weaver
 1	weeps
 1	weigh point
 1	welcome back

@@ -319,15 +319,6 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("calling") || MODE.equals("callingmobs")) {
-            LoreShots.callingPlan(MODE.equals("callingmobs"));
-            step((mc, p) -> {
-                GroidCinematics.LOG.info("[autoshot] done");
-                mc.stop();
-                return true;
-            });
-            return;
-        }
         if (MODE.equals("hunt")) {
             LoreShots.huntPlan();
             step((mc, p) -> {
