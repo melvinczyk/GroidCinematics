@@ -1,7 +1,11 @@
-"""Materials for the Hunt's mobs (Sky Lance, Seeker Drone), drawn only in the Annihilation palette sampled from Legendary Monsters 2.2.3
-(the Pursuer, the Wandering Eye, the Flameborn Guard, enderstone bricks, the Annihilation Lantern). Low contrast, like the base textures.
-Same API as paint2: material(name, w, h, face, seed) -> (image, glowmask or None).
+"""Materials for the Hunt's mobs (Sky Lance, Seeker Drone): sampled from Legendary Monsters' own textures (read from libs/legendarymonsters-*.jar), so
+the colours and the pixel work are the mod's: enderstone bricks, chiseled bricks, the Annihilation Lantern, the Flameborn Guard's dark cloth and the
+Wandering Eye's iris. Same API as paint2: material(name, w, h, face, seed) -> (image, glowmask or None).
 """
+import glob
+import io
+import os
+import zipfile
 import random
 
 from PIL import Image
@@ -13,107 +17,87 @@ TEAL, GREEN, LIME, LEAF = HEX('#427367'), HEX('#579143'), HEX('#71ac49'), HEX('#
 SOFT, BRIGHT, PALE, WHITE = HEX('#659b7d'), HEX('#b5e45a'), HEX('#c0f09b'), HEX('#cbfcdd')
 
 
-def _img(w, h, fn):
-    im = Image.new('RGBA', (w, h))
-    px = im.load()
+
+
+_JAR = (sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'libs', 'legendarymonsters-*.jar'))) or [None])[-1]
+_CACHE = {}
+
+
+def src(name):
+    """A texture of the mod (path under assets/legendary_monsters/textures/) as RGBA."""
+    if name not in _CACHE:
+        with zipfile.ZipFile(_JAR) as z:
+            _CACHE[name] = Image.open(io.BytesIO(z.read('assets/legendary_monsters/textures/' + name))).convert('RGBA')
+    return _CACHE[name]
+
+
+def tiled(im, box, w, h, rng):
+    """w x h texels of the region box=(x, y, w, h) of im, repeated from a random start."""
+    bx, by, bw, bh = box
+    ox, oy = rng.randrange(bw), rng.randrange(bh)
+    out = Image.new('RGBA', (w, h))
+    px, sp = out.load(), im.load()
     for y in range(h):
         for x in range(w):
-            px[x, y] = fn(x, y) + (255,)
-    return im
-
-
-def _jit(c, rng, k=4):
-    d = rng.randint(-k, k)
-    return tuple(max(0, min(255, v + d)) for v in c)
+            px[x, y] = sp[bx + (x + ox) % bw, by + (y + oy) % bh]
+    return out
 
 
 def stone(w, h, face, rng):
-    """Enderstone brick: courses of two-tone teal blocks, dark mortar."""
-    row = 4
-
-    def f(x, y):
-        if y % row == 0:
-            return DEEP
-        if (x + (y // row) * 3) % 8 == 0:
-            return DARK
-        return _jit(STONE if (x // 4 + y // row) % 3 else PLATE, rng, 3)
-    return _img(w, h, f)
+    return tiled(src('block/enderstone_bricks.png'), (0, 0, 16, 16), w, h, rng)
 
 
 def plate(w, h, face, rng):
-    """Smooth teal armour plate with a bevelled edge."""
-    def f(x, y):
-        if x in (0, w - 1) or y in (0, h - 1):
-            return DARK
-        if x in (1, w - 2) or y in (1, h - 2):
-            return _jit(TEAL, rng, 2)
-        return _jit(PLATE if (x + y) % 5 else MID, rng, 3)
-    return _img(w, h, f)
+    return tiled(src('block/chiseled_enderstone_bricks.png'), (0, 0, 16, 16), w, h, rng)
+
+
+def smooth(w, h, face, rng):
+    return tiled(src('block/smooth_enderstone.png'), (0, 0, 16, 16), w, h, rng)
 
 
 def dark(w, h, face, rng):
-    return _img(w, h, lambda x, y: _jit(SHADOW if (x * 7 + y * 3) % 11 else DEEP, rng, 2))
+    return tiled(src('entity/flameborn/flameborn_guard/flameborn_guard.png'), (42, 4, 12, 10), w, h, rng)
 
 
-def trim(w, h, face, rng):
-    """Green inlay lines like the Guard's trim; lightly lit."""
-    def f(x, y):
-        edge = x in (0, w - 1) or y in (0, h - 1)
-        return _jit(GREEN if edge else LIME, rng, 3)
-    im = _img(w, h, f)
-    return im, _img(w, h, lambda x, y: (0, 0, 0)).convert('RGBA').point(lambda v: 0)
+def _lit(im):
+    """The glow mask of a face: its bright, green-lit texels."""
+    g = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    gp, ip = g.load(), im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, gr, b, a = ip[x, y]
+            if a and gr > 150 and gr > r - 20:
+                gp[x, y] = (r, gr, b, 255)
+    return g
 
 
 def glow(w, h, face, rng):
-    """Lantern light: lime to pale, brightest in the middle. Full-bright through the glow mask."""
-    cx, cy = (w - 1) / 2, (h - 1) / 2
-
-    def f(x, y):
-        d = max(abs(x - cx) / max(cx, .5), abs(y - cy) / max(cy, .5))
-        return WHITE if d < .34 else PALE if d < .62 else BRIGHT if d < .9 else LEAF
-    im = _img(w, h, f)
+    """The Annihilation Lantern's light."""
+    im = tiled(src('block/annihilation_lantern.png'), (4, 4, 8, 8), w, h, rng)
     return im, im.copy()
 
 
-def glass(w, h, face, rng):
-    """A lens: soft green with a darker rim; a faint glow."""
-    cx, cy = (w - 1) / 2, (h - 1) / 2
+def trim(w, h, face, rng):
+    """The lantern's green frame."""
+    im = tiled(src('block/annihilation_lantern.png'), (0, 0, 16, 2), w, h, rng)
+    return im, None
 
-    def f(x, y):
-        d = max(abs(x - cx) / max(cx, .5), abs(y - cy) / max(cy, .5))
-        return DARK if d > .9 else SOFT if d > .5 else _jit(LEAF, rng, 3)
-    im = _img(w, h, f)
+
+def glass(w, h, face, rng):
+    im = tiled(src('block/annihilation_lantern.png'), (5, 5, 6, 6), w, h, rng)
     g = im.copy()
     g.putalpha(110)
+    im.putalpha(70)                                                  # the lens shows what is behind it
     return im, g
 
 
 def iris(w, h, face, rng):
-    """The Eye's face: sclera ring, green iris, a dark slit, a lit centre (as the Wandering Eye's)."""
-    cx, cy = (w - 1) / 2, (h - 1) / 2
-
-    def f(x, y):
-        dx, dy = abs(x - cx) / max(cx, .5), abs(y - cy) / max(cy, .5)
-        d = max(dx, dy)
-        if d > .92:
-            return DARK
-        if d > .62:
-            return SOFT
-        if dx < .18:
-            return SHADOW
-        return LEAF if d > .35 else BRIGHT
-    im = _img(w, h, f)
-    g = _img(w, h, lambda x, y: (0, 0, 0))
-    g.putalpha(0)
-    gp, ip = g.load(), im.load()
-    for y in range(h):
-        for x in range(w):
-            if ip[x, y][:3] in (LEAF, BRIGHT):
-                gp[x, y] = ip[x, y]
-    return im, g
+    """The Wandering Eye's own face (its 10 x 10 front), stretched to this face."""
+    eye = src('entity/wandering_eye.png').crop((5, 43, 15, 53)).resize((w, h), Image.NEAREST)
+    return eye, _lit(eye)
 
 
-MATERIALS = {'stone': stone, 'plate': plate, 'dark': dark, 'trim': trim, 'glow': glow, 'glass': glass, 'iris': iris}
+MATERIALS = {'stone': stone, 'plate': plate, 'smooth': smooth, 'dark': dark, 'trim': trim, 'glow': glow, 'glass': glass, 'iris': iris}
 
 
 def material(name, w, h, face, seed):

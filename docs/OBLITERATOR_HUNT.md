@@ -64,7 +64,9 @@ Not yet: the scan HUD (particles and chime only), the `/wisp veil` player comman
 
 ## Models (Sky Lance, Seeker Drone)
 
-`python tools/host_mobs/hunt_mobs.py` writes geo, animations, textures and glow masks under `*/entity/hunt/` (engine `atlas.py`, palette painter `paint_hunt.py`, colours sampled from the
-Pursuer, Wandering Eye, Flameborn Guard, enderstone bricks and Annihilation Lantern). Preview in Blockbench: `MOB=sky_lance|seeker_drone python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`.
-Sky Lance: idle, charge, fire, spawn, death. Seeker Drone: idle, move, scan, death. **Models only: no entity classes, renderers or behaviour yet.** Known rough spots: the drone's halo reads as a bar from the
-front and its antenna tip is large; the lance's dark shards read nearly black.
+Built from the mod's own parts. `python tools/host_mobs/hunt_mobs.py` writes geo, animations, textures and glow masks under `*/entity/hunt/` (needs `libs/legendarymonsters-*.jar`).
+- **Seeker Drone** is the Wandering Eye itself: its eye cube and two wire rings, converted from the mod's Java model by `tools/java_model_geo.py`, at 55%, on the Eye's own texture
+  (a derived copy, as the host models derive theirs), plus two fins, an antenna and a thruster cut from single texels of it. Idle, move, scan (rings spread and spin), death.
+- **Sky Lance**: textures sampled from the mod's enderstone bricks, chiseled bricks, Annihilation Lantern and the Flameborn Guard's cloth (`paint_hunt.py`); its lens is the Wandering Eye's own
+  iris in a translucent glass shell held by four prongs. Idle, charge, fire, spawn, death.
+Preview: `MOB=sky_lance|seeker_drone python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`. **Models only: no entity classes, renderers or behaviour yet.**
