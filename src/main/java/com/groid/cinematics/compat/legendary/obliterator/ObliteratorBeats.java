@@ -118,7 +118,7 @@ public final class ObliteratorBeats {
     public static final class Freed {
         /** The Dragon's own death clock is held here while the scene plays (it begins to burst at 180 and ends at 200). */
         public static final int HOLD = 150;
-        public final int climb, voidAt, seal, dead, crack, open, thanks, shatter, rule, scout, arrive, stare, see, hound, face, ignite, wake, order, hunt, home, release, end;
+        public final int climb, voidAt, seal, dead, crack, open, thanks, shatter, rule, scout, arrive, stare, see, skyLook, pov, weak, lock, mark, hound, quarry, face, ignite, wake, order, hunt, home, release, end;
 
         public Freed() {
             climb = 96;
@@ -134,15 +134,23 @@ public final class ObliteratorBeats {
             arrive = scout + 74;
             stare = arrive + 18;
             see = stare + 14;
-            hound = see + len("free_see", 40) + 36;
+            // it analyses you: the sky eye paints you with its beam ({@code skyLook}), then the lens itself, its view of you ({@code pov}): it reads you
+            // ({@code weak}), locks on ({@code lock}) and marks you ({@code mark}); then the vision
+            skyLook = see + len("free_see", 40) + 24;
+            pov = skyLook + 40 + len("free_scan", 30) + 20;
+            weak = pov + 40;
+            lock = weak + len("free_weak", 80) + 14;
+            mark = lock + 26;
+            hound = mark + len("free_mark", 50) + 50;
             face = hound + 46;
             ignite = face + 44;
             wake = ignite + 10;
-            order = wake + 34;
+            quarry = wake + 56;
+            order = quarry + len("free_quarry", 80) + 36;
             hunt = Math.max(wake + 100, order + len("free_pursuer", 100) + 6);
             home = hunt + 92;
             release = home + 10;
-            end = release + 70;
+            end = release + 110;
         }
     }
 

@@ -84,6 +84,15 @@ final class ObliteratorFx {
         return new float[]{Mth.lerp(u, hash(k * 2 - 2), hash(k * 2)), Mth.lerp(u, hash(k * 2 - 1), hash(k * 2 + 1))};
     }
 
+    /** Where its gaze is, for the sky eye: how locked on the camera it is (0..1), and where it looks while it searches. */
+    static float lock(float time) {
+        return lockAt(time);
+    }
+
+    static float[] search(float time) {
+        return saccade(time);
+    }
+
     private static float lockAt(float time) {
         if (lockOverride >= 0F) return lockOverride;
         float c = time % 190F;

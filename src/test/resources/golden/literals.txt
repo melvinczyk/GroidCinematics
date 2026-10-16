@@ -82,7 +82,7 @@
 1	 -> makes 
 2	 .
 1	 /
-3	 / 
+4	 / 
 4	 0 
 1	 0 10
 5	 0 90
@@ -481,7 +481,7 @@
 1	$checked
 1	$whitelisted
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
-5	%
+6	%
 1	% more
 1	%)
 1	%,.2f
@@ -990,7 +990,7 @@
 1	> PATTERN .............. WITHER
 1	> STABILITY ............ @
 1	> UNIT ................. PROTOTYPE 01
-15	?
+17	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 4	@
@@ -1075,10 +1075,12 @@
 1	ACTIVE
 1	ALERT/GIFT
 1	AM
+1	ANALYSING  
 3	ANGRY
 1	ANNIHILATE
 1	ARMED ............ YES
 3	ARMOR_SETS
+1	ARMOUR ........... 
 1	ASK 
 2	AUTO
 1	AYO WISP
@@ -1245,6 +1247,7 @@
 2	Bye for now.
 3	C
 1	C creative dig: destroyBlock=
+1	CARRIES .......... 
 1	CHATS
 1	CHATTY/STAY
 5	COLD
@@ -2320,6 +2323,7 @@
 1	Just us. I know, riveting.
 6	K
 10	KEPT
+1	KIND ............. WALKER
 1	KING
 1	Keep a totem in your off hand. He drinks souls, not totems. ...I think.
 1	Keep at him. The apotheosis is slipping.
@@ -2338,6 +2342,7 @@
 5	LIKE
 1	LIVING ........... ???
 1	LOCATE/HOME
+1	LOCKED
 3	LONELY
 19	LOVE
 2	Last
@@ -2385,6 +2390,7 @@
 1	Lovely. Says thanks. Every time.
 2	LowHp
 1	MALEDICTUS
+2	MARKED
 1	MAXIMUM
 1	MEND
 6	MINE
@@ -2475,7 +2481,7 @@
 2	NONE
 2	NOT
 2	NOT YET ENTERED
-2	NOTHING
+3	NOTHING
 6	Name
 1	Name it: 'put my iron away'.
 2	Names
@@ -2864,11 +2870,14 @@
 1	SEALED
 1	SHALL NOT
 1	SILENCE/NEVER
+1	SLAIN ............ ENDER DRAGON
+1	SOURCE ........... ???
 1	STABILITY
 1	STATS/ALERT
 1	STOP/PAUSE
 1	STRUCTURES
 1	SUBJECT ........ HUMAN ?
+1	SUBJECT .......... 
 1	SWIFT
 2	Said
 1	Said some things. I remember them all.
@@ -3036,6 +3045,7 @@
 1	THE STANDARD HAS FALLEN
 1	THE STANDARD IS OPEN
 2	THREAT
+1	THREAT ........... 
 1	THREAT ANNIHILATE
 1	THREAT LEVEL
 1	THREAT LEVEL ..... 
@@ -3387,6 +3397,7 @@
 1	Typical. Mine says 'huh' too.
 4	U
 1	UNKNOWN
+1	UNMEASURED
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
 1	Understandable. Humans, honestly.
 1	Understood. Call me by name if you change your mind.
@@ -3409,6 +3420,7 @@
 1	VI
 1	VII
 1	VIII
+1	VITALITY ......... 
 1	Villagers hum at me. I hum back. Quietly.
 1	Villagers. 
 1	Voice chat: sound that is not a voice (keystrokes, clicks, bumps on the desk) is thrown away before speech-to-text, which would otherwise turn it into words. Off: everything goes through.
@@ -4094,7 +4106,7 @@
 2	a village
 1	a water creature
 3	aarch64
-1	abcdefghijklmnopqrstuvwxyz
+2	abcdefghijklmnopqrstuvwxyz
 1	abilities
 1	abort
 1	abound
@@ -4193,7 +4205,7 @@
 1	alr
 3	alright
 6	also
-4	alt
+5	alt
 2	alternatives
 3	always
 1	always being there
@@ -5117,6 +5129,7 @@
 1	cine.groidcinematics.obliterator.p3a
 1	cine.groidcinematics.obliterator.p3b
 1	cine.groidcinematics.obliterator.title
+1	cine.groidcinematics.obliterator.unknown
 1	cine.groidcinematics.paladin.curse
 1	cine.groidcinematics.paladin.death
 2	cine.groidcinematics.paladin.epithet
@@ -6137,10 +6150,14 @@
 2	free
 1	free slots
 3	free_dead
+3	free_mark
 4	free_pursuer
+3	free_quarry
 3	free_rule
+3	free_scan
 4	free_see
 5	free_thanks
+4	free_weak
 2	freeze
 5	friend
 6	friends
@@ -6610,6 +6627,7 @@
 1	groidcine_helvar_thrones
 1	groidcine_nointro
 1	groidcine_plain
+1	groidcine_sky
 1	groidcine_veil
 18	groidcinematics
 4	groidcinematics:
@@ -7673,7 +7691,7 @@
 2	left_wing2
 3	legend
 13	legendary_monsters
-12	legendary_monsters:annihilation_laser_charge
+14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:dagger_throw
@@ -7682,7 +7700,7 @@
 5	legendary_monsters:huge_energy_explosion
 1	legendary_monsters:knights_sword
 1	legendary_monsters:knights_sword#0
-2	legendary_monsters:ominous_windup
+3	legendary_monsters:ominous_windup
 1	legendary_monsters:posessed_paladin
 1	legendary_monsters:posessed_paladin_attack
 1	legendary_monsters:posessed_paladin_attack2
@@ -8102,7 +8120,7 @@
 3	min
 1	mind
 5	mine
-24	minecraft
+25	minecraft
 3	minecraft:
 3	minecraft:air
 4	minecraft:ambient.basalt_deltas.loop
@@ -8129,10 +8147,10 @@
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-21	minecraft:block.beacon.activate
+22	minecraft:block.beacon.activate
 12	minecraft:block.beacon.ambient
 28	minecraft:block.beacon.deactivate
-19	minecraft:block.beacon.power_select
+21	minecraft:block.beacon.power_select
 43	minecraft:block.bell.resonate
 4	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
@@ -8162,7 +8180,7 @@
 2	minecraft:block.note_block.basedrum
 1	minecraft:block.note_block.bass
 2	minecraft:block.note_block.bell
-3	minecraft:block.note_block.bit
+4	minecraft:block.note_block.bit
 2	minecraft:block.note_block.chime
 1	minecraft:block.note_block.didgeridoo
 1	minecraft:block.piston.contract
@@ -8226,7 +8244,7 @@
 4	minecraft:entity.player.attack.sweep
 2	minecraft:entity.player.levelup
 1	minecraft:entity.ravager.death
-10	minecraft:entity.ravager.roar
+11	minecraft:entity.ravager.roar
 1	minecraft:entity.ravager.step
 4	minecraft:entity.skeleton.ambient
 2	minecraft:entity.skeleton.death
@@ -8240,11 +8258,11 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 3	minecraft:entity.warden.emerge
-47	minecraft:entity.warden.heartbeat
+49	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-13	minecraft:entity.warden.sonic_boom
+14	minecraft:entity.warden.sonic_boom
 10	minecraft:entity.warden.sonic_charge
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
@@ -10269,7 +10287,7 @@
 1	textures/fx/crack.png
 4	textures/fx/fire_column.png
 7	textures/fx/flare.png
-15	textures/fx/glow.png
+16	textures/fx/glow.png
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png

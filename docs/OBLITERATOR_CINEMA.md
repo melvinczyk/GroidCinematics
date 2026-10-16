@@ -25,3 +25,9 @@ The Obliterator has no body here (it is at its Station): only its eye. The scout
 (`meet`/`scoutEnd`, 4.2 -> 2.2 blocks over the player's eyes) so the lens never looks at the ground. The hound vision is: dormant
 (`hound`), its face (`face`), eyes lit (`ignite`), it stands (`wake`), the order, its stance (`hunt`), the run (`RUN`), the leap
 (`LEAP`), through the portal (`GONE`). `HEAD_KNEEL/HEAD_STAND/EYE_*` place its helm and eyes for the close-up and the eye flares.
+
+## The Dragon's death, 0.68.0
+- Its eye here is `ObliteratorSkyEye` (built like Helvar's `EyeFx`: lens, sclera, veins, iris, slit; Eye-of-Ender greens), huge in the sky. The Door keeps `ObliteratorFx.eye`.
+- The speaker is `???` in this scene only (`cine.groidcinematics.obliterator.unknown`); the Door names it.
+- After "I see all": sky eye + beam on you (`skyLook`), the lens's own view with the scan HUD (`pov`, `weak`, `lock`, `mark`; your body is shown via `showSelf`), then the vision. In the hall a likeness of you is shown to the hound (`quarry`).
+- New lines `free_scan/weak/mark/quarry` (gen_voice accepts `obliterator a,b,c`). The scout model is drawn `SCOUT_LIFT` lower so the lens centres on the eye.
