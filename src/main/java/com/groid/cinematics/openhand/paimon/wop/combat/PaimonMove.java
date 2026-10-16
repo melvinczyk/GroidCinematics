@@ -178,6 +178,11 @@ public abstract class PaimonMove {
       return this.boss.effects().add(this.id, cue, start, end, radius, ticks, this.seed ^ salt * 73244475);
    }
 
+   /** GROID: an effect drawn with another working's look (a new working of ours reusing his visuals). */
+   protected int fxAs(MoveId look, int cue, Vec3 start, Vec3 end, float radius, int ticks, int salt) {
+      return this.boss.effects().add(look, cue, start, end, radius, ticks, this.seed ^ salt * 73244475);
+   }
+
    protected void impact(Vec3 at, float radius, boolean heavy) {
       WopAudio.impact(this.boss, at);
       this.fx(2, at, at, radius, 14);

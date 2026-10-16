@@ -106,7 +106,7 @@ public final class PaimonCombatDirector {
          } else {
             double distance = (double)this.boss.distanceTo(target);
             this.updateTrend(distance);
-            if (distance >= 26.0D && this.teleportCooldown <= 0 && this.teleportVanishTicks <= 0) {
+            if (distance >= 14.0D && this.teleportCooldown <= 0 && this.teleportVanishTicks <= 0) {
                this.teleportNear(target);
             } else {
                if (distance >= 13.0D && this.waitTicks > 6) {
@@ -138,6 +138,22 @@ public final class PaimonCombatDirector {
                         this.start(MoveId.KNEEL);
                         return;
                      }
+                  }
+
+                  // GROID: whoever keeps away is not let go: his new workings come first at range
+                  if (distance >= 9.0D && this.cooldowns.getOrDefault(MoveId.SEVERING_STEPS, 0) <= 0) {
+                     this.start(MoveId.SEVERING_STEPS);
+                     return;
+                  }
+
+                  if (this.boss.secondPhase() && distance >= 7.0D && distance <= 20.0D && this.cooldowns.getOrDefault(MoveId.THRONE_GRASP, 0) <= 0 && this.boss.getRandom().nextBoolean()) {
+                     this.start(MoveId.THRONE_GRASP);
+                     return;
+                  }
+
+                  if (distance >= 10.0D && this.cooldowns.getOrDefault(MoveId.HEAVENBREAKER_RUSH, 0) <= 0) {
+                     this.start(MoveId.HEAVENBREAKER_RUSH);
+                     return;
                   }
 
                   List<PaimonCombatDirector.Scored> candidates = this.score(target, distance, false);
@@ -178,7 +194,7 @@ public final class PaimonCombatDirector {
 
       this.boss.setInvisible(true);
       this.teleportVanishTicks = 8;
-      this.teleportCooldown = 120;
+      this.teleportCooldown = 40;              // GROID: was 120: nobody outruns him
       this.waitTicks = 11;
    }
 
@@ -370,6 +386,10 @@ public final class PaimonCombatDirector {
          case HEAVENFALL_ARSENAL:
             var10000 = PaimonCombatDirector.Role.GIANT_BEAM;
             break;
+         case SEVERING_STEPS:                       // GROID: the new workings
+         case THRONE_GRASP:
+            var10000 = PaimonCombatDirector.Role.MELEE;
+            break;
          default:
             throw new IncompatibleClassChangeError();
       }
@@ -560,7 +580,7 @@ public final class PaimonCombatDirector {
             }
 
             if (finished == MoveId.ROYAL_CLEAVE_CHAIN) {
-               this.teleportCooldown = Math.max(this.teleportCooldown, 100);
+               this.teleportCooldown = Math.max(this.teleportCooldown, 40);
                this.waitTicks = this.fast(this.boss.secondPhase() ? 16 : 20);
             } else {
                this.waitTicks = this.fast(this.boss.secondPhase() ? 24 + this.boss.getRandom().nextInt(15) : 31 + this.boss.getRandom().nextInt(18));
@@ -576,7 +596,7 @@ public final class PaimonCombatDirector {
 
       if (id.phase > 0 && !this.boss.secondPhase()) {
          this.waitTicks = this.fast(10);
-      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER) {
+      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP) {
          this.waitTicks = this.fast(10);
       } else {
          if (this.current != null) {

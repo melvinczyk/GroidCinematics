@@ -5,7 +5,11 @@
 > clips. Our changes: two tiers (`isTruePaimon`, health 1500/700 a phase before player scaling), pauses and cooldowns shortened (x0.5 True, x0.65 Echo) while each
 > working keeps its own timing, no mercy choice (the True falls and rises into phase two; an Echo dies in phase one), no boss music, no title text, the Calling's
 > seal ward and altar tether, the door opens on his final death (`PaimonGate.ashed`). Registered by `wop/WopBoot` only with GeckoLib. Dev:
-> `/groid world paimon move <moveid>` (his twelve), `phase <1|2>`. **Not yet verified in game** after the port.
+> `/groid world paimon move <moveid>` (his twelve), `phase <1|2>`. Filmed in game (autoshot `paimon`): all his workings fire with his own effects.
+> **Faster (2026-10-16):** a tempo (`PaimonEntity.TRUE_TEMPO` 1.6, `ECHO_TEMPO` 1.35) runs his combat clock, attack clips and effect ages faster together;
+> walk speed x1.65; he teleports to anyone past 14 blocks (was 26), every 2 s (was 6). The effects need the world camera, taken at `AFTER_SKY` (his mod used a mixin).
+> **New workings (ours, on his framework and visuals):** *Severing Steps* (at 9+ blocks: three blinks to your side, each a drawn cleave; Royal Cleave's look) and
+> *Throne's Grasp* (second phase, 7-20 blocks: everyone within 20 dragged in, then a ring bursts; Kneel's look). Heavenbreaker Rush is also used at 10+ blocks.
 
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 

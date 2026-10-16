@@ -1872,7 +1872,7 @@ final class LoreShots {
                 "setblock 0 -60 -13 minecraft:water", "tp @s 0.5 -60 -12.5 0 10", "groid world paimon true");   // standing in water: his fire never covers the frame
         AutoShot.wait(140);
         shot("paimon_fight_0_risen.png", null, 0);
-        String[][] moves = {{"royal_cleave_chain", "70"}, {"heavenbreaker_rush", "100"}, {"seraphic_comet", "130"}, {"crimson_horizon", "150"},
+        String[][] moves = {{"severing_steps", "60"}, {"throne_grasp", "50"}, {"royal_cleave_chain", "70"}, {"heavenbreaker_rush", "100"}, {"seraphic_comet", "130"}, {"crimson_horizon", "150"},
                 {"funeral_constellation", "110"}, {"heavenfall_arsenal", "110"}, {"imperial_halo_barrage", "140"}, {"black_sun_collapse", "200"},
                 {"throne_breaker".replace("throne_breaker", "thronebreaker"), "200"}, {"phantom_procession", "140"}, {"kneel", "200"}, {"final_sentence", "200"}};
         for (String[] m : moves) {

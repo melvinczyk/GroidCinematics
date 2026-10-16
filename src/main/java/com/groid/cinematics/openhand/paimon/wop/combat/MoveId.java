@@ -15,7 +15,10 @@ public enum MoveId {
    THRONEBREAKER(1, 296, 300, "crimson_horizon_maximum", "Crimson Horizon Maximum!", false),
    PHANTOM_PROCESSION(1, 130, 410, "phantom_procession", "Phantom Procession", false),
    KNEEL(1, 238, 1450, "kneel", "Kneel — Crownless Edict", true),
-   FINAL_SENTENCE(1, 260, 1800, "fractured_heaven", "Fractured Heaven — Cathedral Rupture", true);
+   FINAL_SENTENCE(1, 260, 1800, "fractured_heaven", "Fractured Heaven — Cathedral Rupture", true),
+   // GROID: new workings of ours, on his framework and visuals
+   SEVERING_STEPS(0, 50, 150, "severing_steps", "Severing Steps", false),
+   THRONE_GRASP(1, 44, 240, "throne_grasp", "Throne's Grasp", false);
 
    public final int phase;
    public final int duration;

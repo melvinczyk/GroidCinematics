@@ -155,6 +155,24 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       this.bossBar.setPlayBossMusic(false);                       // GROID: no music
    }
 
+   /** GROID: how much faster than his own mod he fights (his combat clock, effects and attack clips all run at this rate). */
+   public static final float TRUE_TEMPO = 1.6F, ECHO_TEMPO = 1.35F;
+   private double tempoCarry;
+
+   public float tempo() {
+      return this.isTruePaimon() ? TRUE_TEMPO : ECHO_TEMPO;
+   }
+
+   /** GROID: how many combat steps this tick takes (1 or 2), so the clock averages {@link #tempo()}. */
+   private int steps() {
+      this.tempoCarry += this.tempo() - 1.0D;
+      if (this.tempoCarry >= 1.0D) {
+         this.tempoCarry -= 1.0D;
+         return 2;
+      }
+      return 1;
+   }
+
    public boolean isTruePaimon() {
       return this.entityData.get(TRUE_PAIMON);
    }
@@ -172,7 +190,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    }
 
    public static AttributeSupplier.Builder attributes() {
-      return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 400.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.ATTACK_DAMAGE, 9.0D).add(Attributes.FOLLOW_RANGE, 170.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.ARMOR, 6.0D);
+      return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 400.0D).add(Attributes.MOVEMENT_SPEED, 0.33D).add(Attributes.ATTACK_DAMAGE, 9.0D).add(Attributes.FOLLOW_RANGE, 170.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.ARMOR, 6.0D);
    }
 
    protected void defineSynchedData() {
@@ -520,9 +538,12 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.poise = Math.max(0.0F, this.poise - 3.0F);
          }
 
-         this.director.tick();
-         if (this.state().fighting()) {
-            this.hazards.tick();
+         for (int step = this.steps(); step > 0; --step) {          // GROID: the tempo
+            this.director.tick();
+            if (this.state().fighting()) {
+               this.hazards.tick();
+               if (step > 1) this.effects.tick();
+            }
          }
 
       } else {
@@ -870,7 +891,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       if (this.stateTicks >= 600) {
          this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * 1.25D * this.encounterScale);
          this.setHealth(this.getMaxHealth());
-         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.23D);
+         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.38D);
          this.setNoAi(false);
          this.setInvisible(false);
          this.changeState(EncounterState.PHASE_TWO);
@@ -983,7 +1004,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       this.bossBar.removeAllPlayers();
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400.0D);
       this.setHealth(this.getMaxHealth());
-      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2D);
+      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
       this.bossBar.setName(Component.translatable(this.isTruePaimon() ? "entity.groidcinematics.paimon.true" : "entity.groidcinematics.paimon"));
       this.bossBar.setColor(BossBarColor.YELLOW);
       this.arena.debug(-1);
@@ -1082,7 +1103,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             if (hard) {
                this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * 1.25D * this.encounterScale);
                this.setHealth(this.getMaxHealth());
-               this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.23D);
+               this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.38D);
                this.changeState(EncounterState.PHASE_TWO);
                this.animate(0);
                this.setTarget(player);
@@ -1090,7 +1111,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             } else {
                this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * this.encounterScale);
                this.setHealth(this.getMaxHealth());
-               this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2D);
+               this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
                this.changeState(EncounterState.PHASE_ONE);
                this.animate(0);
                this.setTarget(player);
@@ -1169,7 +1190,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
          this.director.reset();
          this.bossBar.removeAllPlayers();
          this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * this.encounterScale);
-         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2D);
+         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
          this.setHealth(this.getMaxHealth());
          this.changeState(EncounterState.FRIENDLY);
          this.animate(0);
@@ -1205,7 +1226,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.changeState(EncounterState.PHASE_TWO);
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * 1.25D * this.encounterScale);
             this.setHealth(this.getMaxHealth());
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.23D);
+            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.38D);
             this.bossBar.setColor(BossBarColor.PURPLE);
             this.bossBar.setName(Component.translatable("entity.groidcinematics.paimon.phase_two"));
          }
@@ -1229,7 +1250,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.changeState(EncounterState.PHASE_TWO);
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * 1.25D * this.encounterScale);
             this.setHealth(this.getMaxHealth());
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.23D);
+            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.38D);
             this.bossBar.setColor(BossBarColor.PURPLE);
             this.bossBar.setName(Component.translatable("entity.groidcinematics.paimon.phase_two"));
             this.director.phaseTwoOpener();
@@ -1237,7 +1258,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.changeState(EncounterState.PHASE_ONE);
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * this.encounterScale);
             this.setHealth(this.getMaxHealth());
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2D);
+            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
             this.bossBar.setColor(BossBarColor.YELLOW);
             this.bossBar.setName(Component.translatable(this.isTruePaimon() ? "entity.groidcinematics.paimon.true" : "entity.groidcinematics.paimon"));
             this.director.grace(10);
@@ -1282,6 +1303,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
          }
 
          int animation = this.entityData.get(ANIMATION);
+         event.getController().setAnimationSpeed(animation != 0 && this.state().fighting() ? this.tempo() : 1.0D);   // GROID: his clips keep pace with the tempo
          return animation == 0 && event.isMoving() && !this.state().fallen() && !this.friendly() ? event.setAndContinue(WALK_ANIM) : event.setAndContinue(ANIMATIONS[Math.max(0, Math.min(ANIMATIONS.length - 1, animation))]);
       })});
    }
@@ -1342,7 +1364,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       this.setNoGravity(false);
       this.setDeltaMovement(Vec3.ZERO);
       this.director.grace(24);
-      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.secondPhase() ? 0.23D : 0.2D);
+      this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.secondPhase() ? 0.38D : 0.33D);
       if (!this.state().fallen() && (this.state() != EncounterState.REVIVING || this.stateTicks >= 76)) {
          if (this.state() != EncounterState.SPARING && this.state() != EncounterState.REVIVING) {
             this.animate(0);

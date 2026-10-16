@@ -45,7 +45,13 @@ public final class PaimonFxCast {
    }
 
    public double age() {
-      return Math.min((double)this.packet.duration(), (double)this.packet.age() + (double)(PaimonClientClock.now() - this.received) / 50.0D);
+      return Math.min((double)this.packet.duration(), (double)this.packet.age() + (double)(PaimonClientClock.now() - this.received) / 50.0D * this.tempo());
+   }
+
+   /** GROID: effects age at their boss's tempo (PaimonEntity#tempo), so they land with his clock. */
+   private double tempo() {
+      PaimonEntity boss = this.owner();
+      return boss == null ? 1.0D : boss.tempo();
    }
 
    public boolean expired() {

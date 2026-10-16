@@ -11,6 +11,8 @@ import com.groid.cinematics.openhand.paimon.wop.combat.moves.ImperialHaloBarrage
 import com.groid.cinematics.openhand.paimon.wop.combat.moves.KneelHandler;
 import com.groid.cinematics.openhand.paimon.wop.combat.moves.PhantomProcessionHandler;
 import com.groid.cinematics.openhand.paimon.wop.combat.moves.RoyalCleaveChainHandler;
+import com.groid.cinematics.openhand.paimon.wop.combat.moves.SeveringStepsHandler;
+import com.groid.cinematics.openhand.paimon.wop.combat.moves.ThroneGraspHandler;
 import com.groid.cinematics.openhand.paimon.wop.combat.moves.SeraphicCometHandler;
 import com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity;
 
@@ -59,6 +61,12 @@ public final class PaimonMoveFactory {
                break;
             case FUNERAL_CONSTELLATION:
                var10000 = null;
+               break;
+            case SEVERING_STEPS:
+               var10000 = new SeveringStepsHandler(boss);
+               break;
+            case THRONE_GRASP:
+               var10000 = new ThroneGraspHandler(boss);
                break;
             default:
                throw new IncompatibleClassChangeError();
