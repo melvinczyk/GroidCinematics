@@ -1,142 +1,79 @@
 #!/usr/bin/env python3
-"""Armor item icons (16x16, shaded silhouettes + per-set trim/glow). Run after tools/gen_armor.py: it overwrites these icons
-(Harbinger's are left as generated there). Usage: python3 tools/gen_icons.py [sheet.png]"""
+"""Hand-drawn armor item icons (16x16): each set has its own silhouette. Art is the LEFT half of each piece (8 columns,
+mirrored; the lit side stays on the left). Roaring's icons are the Roaring mod's own; Harbinger's come from tools/gen_armor.py.
+Usage: python3 tools/gen_icons.py [sheet.png]"""
 import os, sys
 from PIL import Image
 
 RES = os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/assets/groidcinematics/textures/item')
 
-BASE = {
- 'helmet': ['................', '................', '................', '...XXXXXXXXXX...', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..',
-            '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XXX......XXX..', '..XXX......XXX..', '................',
-            '................', '................', '................', '................'],
- 'chestplate': ['................', '................', '..XXXX....XXXX..', '.XXXXXX..XXXXXX.', '.XXXXXXXXXXXXXX.', '.XXXXXXXXXXXXXX.',
-                '.XXXXXXXXXXXXXX.', '.XXXXXXXXXXXXXX.', '.XXX.XXXXXX.XXX.', '.XXX.XXXXXX.XXX.', '.XXX.XXXXXX.XXX.', '.....XXXXXX.....',
-                '.....XXXXXX.....', '................', '................', '................'],
- 'leggings': ['................', '................', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..',
-              '..XXXXXXXXXXXX..', '..XXXXX..XXXXX..', '..XXXX....XXXX..', '..XXXX....XXXX..', '..XXXX....XXXX..', '..XXXX....XXXX..',
-              '..XXXX....XXXX..', '..XXXX....XXXX..', '................', '................'],
- 'boots': ['................', '................', '................', '................', '................', '................',
-           '..XXXX....XXXX..', '..XXXX....XXXX..', '..XXXX....XXXX..', '..XXXX....XXXX..', '.XXXXX....XXXXX.', '.XXXXX....XXXXX.',
-           '.XXXXX....XXXXX.', '................', '................', '................'],
-}
+def tones(c, k=(0.35, 0.55, 0.78, 1.0, 1.3, 1.65)):
+    return [tuple(min(255, int(v * f)) for v in c) for f in k]
 
-def ramp(c):  # highlight, mid, shade, dark
-    f = lambda k: tuple(max(0, min(255, int(v * k))) for v in c)
-    return [f(1.45), c, f(0.72), f(0.5)]
+def pal(body, trim, glow, outline=(12, 12, 16)):
+    d, s, m, _, l, h = tones(body)[0], tones(body)[1], tones(body)[3], 0, tones(body)[4], tones(body)[5]
+    ts, tm, tl = tones(trim)[1], tones(trim)[3], tones(trim)[5]
+    return {'o': outline, 'd': tones(body)[1], 's': ts, 'm': m, 'l': l, 'h': h, 'a': tm, 'A': tl, 'g': glow,
+            'G': tuple(min(255, int(v * 0.4 + 150)) for v in glow), 'k': (8, 8, 12), 'e': tones(body)[2], 't': tones(trim)[2]}
 
-def shade(rows, body):
-    hl, mid, sh, dk = ramp(body)
-    m = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == 'X'}
-    out = {}
-    for (x, y) in m:
-        up, lf = (x, y - 1) not in m, (x - 1, y) not in m
-        dn, rt = (x, y + 1) not in m, (x + 1, y) not in m
-        c = mid
-        if up or lf: c = hl
-        if dn or rt: c = sh
-        if (dn and rt) or (dn and lf and not up) or (rt and up and not lf): c = dk if (dn and rt) else sh
-        if c == mid and ((x + y) % 7 == 0): c = hl if y < 8 else sh  # faint plating texture
-        out[(x, y)] = c
-    return out
-
-def make(piece, body, pal, overlay, outline):
-    px = shade(BASE[piece], body)
-    for y, row in enumerate(overlay):
-        for x, ch in enumerate(row):
-            if ch != '.': px[(x, y)] = pal[ch]
+def render(half, p):
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for (x, y), c in px.items(): img.putpixel((x, y), c + (255,))
-    out = img.copy()
     for y in range(16):
-        for x in range(16):
-            if (x, y) not in px and any((x + dx, y + dy) in px for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                out.putpixel((x, y), outline + (255,))
-    return out
-
-def pad(rows): return [r.ljust(16, '.') for r in rows] + ['.' * 16] * (16 - len(rows))
-
-# overlay chars: b trim light, t trim dark, g glow, G glow bright, k black, a accent
-def common(trim_waist=True):
-    return {
-     'chestplate': {2: '..bbbb....bbbb..', 3: '.bttbb..bbttb.b.'[:16], 12: '.....tttttt.....'},
-     'leggings': {2: '..bbbbbbbbbbbb..', 7: '..bbbb....bbbb..'},
-     'boots': {6: '..bbbb....bbbb..', 10: '.tttt.....tttt...'[:16]},
-    }
-
-def build(name, body, pal, outline, helm, chest, legs, boots):
-    for piece, ov in (('helmet', helm), ('chestplate', chest), ('leggings', legs), ('boots', boots)):
-        grid = [list('.' * 16) for _ in range(16)]
-        for y, row in ov.items():
-            for x, ch in enumerate(row):
-                if ch != '.': grid[y][x] = ch
-        make(piece, body, pal, [''.join(r) for r in grid], outline).save(os.path.join(RES, f'{name}_{piece}.png'))
+        row = half[y] if y < len(half) else ''
+        row = row.ljust(8, '.')
+        assert len(row) == 8, (y, row)
+        for x, ch in enumerate(row):
+            if ch == '.': continue
+            img.putpixel((x, y), p[ch] + (255,))
+            mir = {'h': 'l', 'l': 'm', 'A': 'a'}.get(ch, ch)  # light falls from the left
+            img.putpixel((15 - x, y), p[mir] + (255,))
+    return img
 
 SETS = {}
 
-# Possessed Paladin: bright silver plate, teal cloth, cyan soul-light
-SETS['paladin'] = dict(body=(168, 174, 184), outline=(26, 30, 38),
-  pal={'b': (60, 168, 172), 't': (34, 110, 116), 'g': (96, 232, 255), 'k': (28, 30, 38)},
-  helm={0: '.......bb.......', 1: '......bbbb......', 2: '......bttb......', 3: '...XXXbbXXXX....'.replace('X', '.'), 6: '...kkkkkkkkkk...',
-        7: '...kgkkkkkkgk...', 8: '...kkkktkkkk....'.replace('t', 'k'), 9: '..bkk......kkb..'},
-  chest={2: '..bbbb....bbbb..', 5: '.......gg.......', 6: '......gbbg......', 7: '.......gg.......', 8: '.bbb.tttttt.bbb.',
-         10: '.bbb.tttttt.bbb.', 12: '.....bbbbbb.....'},
-  legs={2: '..tttttttttttt..', 4: '.......bb.......', 5: '.......bb.......', 7: '..gggg....gggg..', 12: '..bbbb....bbbb..'},
-  boots={6: '..tttt....tttt..', 10: '.bbbbb....bbbbb.', 12: '.bbbbb....bbbbb.'})
+# ---- Possessed Paladin: bright silver plate, round pauldrons, cyan soul-flame crest
+SETS['paladin'] = dict(p=pal((176, 182, 192), (56, 160, 168), (70, 220, 255)),
+ helmet=['......oG', '......og', '.....ooA', '...ooolm', '..ohhlll', '..ohllll', '..ohllll', '..ohlllm', '..oakkkk', '..oakggk', '..odmkkk',
+         '...odmmd', '....oodd', '.....ooo'],
+ chestplate=['...ooo..', '..ohhlo.', '.ohhllmo', '.ohllmmo', '.oAaaaso', '.ohlmoll', '.ohlmoll', '.odmmomm', '.oodoomg', '...oooog', '.....oom'],
+ leggings=['..oooooo', '..oAaaaa', '..ohllll', '..ohllll', '..ohllmm', '..ohlmoo', '..ohlmo.', '..oAaao.', '..ohlmo.', '..ohlmo.', '..ohlmo.', '..odmdo.', '..oaaao.', '...ooo..'],
+ boots=['........', '........', '........', '........', '........', '........', '..oooo..', '..ohlmo.', '..ohlmo.', '..oAaao.', '..ohlmo.', '.ohhllmo', '.oAlllmo', '.oodddoo', '..oooooo'])
 
-# Helvar (Underworld Knight): slate steel, bone horns, teal cloth, cyan eyes
-SETS['helvar'] = dict(body=(66, 76, 82), outline=(8, 10, 12),
-  pal={'b': (222, 214, 190), 't': (36, 130, 128), 'g': (90, 236, 240), 'k': (10, 12, 14)},
-  helm={0: '..b.b......b.b..', 1: '..bbb......bbb..', 2: '...bbbbbbbbbb...', 3: '...bXXXXXXXb....'.replace('X', 'b'), 6: '...kkkkkkkkkk...',
-        7: '...kggkkkkggk...', 8: '..kkkkkkkkkkkk..', 9: '..tkk......kkt..'},
-  chest={2: '..bbbb....bbbb..', 3: '.bbbbbb..bbbbbb.', 5: '.tttttttttttttt.', 6: '.......gg.......', 7: '.......gg.......',
-         8: '.bbb.tttttt.bbb.', 10: '.bbb.tttttt.bbb.', 12: '.....bbbbbb.....'},
-  legs={2: '..tttttttttttt..', 3: '..tttttttttttt..', 7: '..bbbb....bbbb..', 9: '..tttt....tttt..', 13: '..bbbb....bbbb..'},
-  boots={6: '..tttt....tttt..', 7: '..tttt....tttt..', 10: '.bbbbb....bbbbb.', 12: '.bbbbb....bbbbb.'})
+# ---- Helvar (Underworld Knight): slate steel, bone horns, teal tabard
+SETS['helvar'] = dict(p=pal((74, 84, 92), (222, 214, 188), (96, 238, 240), (6, 8, 10)),
+ helmet=['.o....ao', '.oa..oAo', '..oaooAa', '..oaaoAa', '..ooooAA', '..ohllll', '..ohllll', '..oommmm', '..odkkkk', '..odkgkk', '..odkgkk', '...odmmm', '....oddd', '.....ooo'],
+ chestplate=['.oo.oo..', '.oAaoAa.', '.oaAaAao', '.ohhllmo', '.ohllmmo', '.ohlmoll', '.ohlmosl', '.odmmost', '..oddotg', '...ootgt', '....ottg', '....ostt', '.....ott'],
+ leggings=['..oooooo', '..osssss', '..ohllll', '..ohllll', '..ohllmm', '..ohlmoo', '..ohlmo.', '..oAAao.', '..ohlmo.', '..ohlmo.', '..odddo.', '..ossso.', '...ooo..'],
+ boots=['........', '........', '........', '........', '........', '........', '..oooo..', '..ossso..'[:8], '..ohlmo.', '..ohlmo.', '.ohhllmo', '.oAAaamo', '.ooooooo'])
 
-# Nameless Guardian: near-black, pale ash plates, cyan core
-SETS['nameless'] = dict(body=(44, 46, 56), outline=(6, 6, 10),
-  pal={'b': (176, 176, 186), 't': (110, 112, 124), 'g': (80, 220, 255), 'k': (8, 8, 10)},
-  helm={2: '....bbbbbbbb....', 3: '...bbbbbbbbbb...', 6: '...kkkkkkkkkk...', 7: '...kgkkkkkkgk...', 8: '...kkkkggkkk....'.replace('gg', 'kk'),
-        9: '..bkk......kkb..', 10: '..b..........b..'.replace('..b..........b..', '..b........ b..').replace(' ', '.')},
-  chest={2: '..bbbb....bbbb..', 3: '.bttbb..bbttb.b.'[:16], 5: '.......gg.......', 6: '......gggg......', 7: '.......gg.......',
-         8: '.ttt.bbbbbb.ttt.', 10: '.ttt.tttttt.ttt.', 12: '.....bbbbbb.....'},
-  legs={2: '..bbbbbbbbbbbb..', 5: '..tttttttttttt..', 7: '..bbbb....bbbb..', 9: '..gggg....gggg..', 13: '..tttt....tttt..'},
-  boots={6: '..bbbb....bbbb..', 9: '..tttt....tttt..', 12: '.bbbbb....bbbbb.'})
+# ---- Nameless Guardian: black cowled plate, ash shoulders, cyan core
+SETS['nameless'] = dict(p=pal((52, 54, 66), (172, 172, 184), (80, 220, 255), (4, 4, 8)),
+ helmet=['.......o', '......om', '.....omm', '....ohmm', '...ohlmm', '...ohlmm', '..oohmmm', '..oakkkk', '..oaskgk', '..odkkkk', '..oodkkk', '...oodmm', '....ooAA'],
+ chestplate=['.oo.....', 'ohAo.oo.', 'ohhaoohl', 'ohlmoohl', '.ohlmooh', '.ohaaaoo', '.ohlmoga', '.odmmoGg', '..oddoGg', '...oooog', '.....oom'],
+ leggings=['..oooooo', '..ohllmm', '..ohgggm', '..ohlmmd', '..ohlmoo', '..oahmo.', '..oalmo.', '..ohlmo.', '..oaaao.', '..ohlmo.', '.oohlmo.', '.oaaaao.', '..oooooo'],
+ boots=['........', '........', '..oooo..', '..ohlmo.', '..ohlmo.', '..ohlmo.', '..oaaao.', '..ohlmo.', '.ohhllmo', '.ohllmmd', '.oAaadoo', '.ooooo..'])
 
-# Realm Warden: dark plate, silver horns/pauldrons, blue light
-SETS['realm'] = dict(body=(46, 48, 54), outline=(6, 6, 10),
-  pal={'b': (190, 192, 198), 't': (136, 138, 146), 'g': (80, 190, 240), 'k': (10, 10, 12)},
-  helm={0: '...b........b...', 1: '...bb......bb...', 2: '...bb.bbbb.bb...', 3: '...bbbbbbbbbb...', 6: '...kkkkkkkkkk...', 7: '...kgkkkkkkgk...',
-        8: '..tttttttttttt..', 9: '..tkk......kkt..'},
-  chest={1: '..bb........bb..', 2: '.bbbbb....bbbbb.', 3: '.bttbbb..bbbttb.', 5: '.......gg.......', 6: '......gbbg......', 7: '.......gg.......',
-         8: '.ttt.bbbbbb.ttt.', 10: '.bbb.tttttt.bbb.', 12: '.....bbbbbb.....'},
-  legs={2: '..bbbbbbbbbbbb..', 4: '.......gg.......', 7: '..bbbb....bbbb..', 9: '..gggg....gggg..', 13: '..tttt....tttt..'},
-  boots={6: '..bbbb....bbbb..', 9: '..tttt....tttt..', 12: '.bbbbb....bbbbb.'})
+# ---- Realm Warden: dark plate, tall silver horns, winged pauldrons, blue light
+SETS['realm'] = dict(p=pal((46, 50, 58), (192, 194, 200), (80, 190, 240), (4, 4, 8)),
+ helmet=['.oA....o', '.oAA..oA', '..oAAooA', '..oaAAoo', '...oaaao', '..ohllmo', '..ohllll', '..oommmm', '..oakkkk', '..odkgkk', '..odkkkk', '...odmmm', '....ooAA'],
+ chestplate=['oo......', 'oAo.....', 'oAAo.ooo', 'ohAaoohl', '.ohhaohl', '.ohllmoo', '.ohlmoGg', '.odmmogg', '..oddoGg', '...oooog', '.....oom'],
+ leggings=['.ooooooo', '.oAaaaaa', 'oohllllm', 'ohhllllm', 'oAlllmmd', '.ohlmooo', '..ohlmo.', '..oggmo.', '..ohlmo.', '..ohlmo.', '..odmdo.', '..oaaao.', '...ooo..'],
+ boots=['........', '........', '........', '........', '..oooo..', '..ohlmo.', '..ohlmo.', '..oaaao.', '.ohhllmo', 'oAhllmmd', 'oAaadooo', '.oooo...'])
 
-HELM_ONLY = {  # Dungeon Now Loading's Fairkeepers: stone-grey, red eyes, toothed maw
- 'ouros': dict(body=(132, 132, 136), outline=(24, 24, 28),
-   pal={'b': (214, 212, 202), 't': (88, 88, 94), 'g': (240, 40, 16), 'k': (30, 26, 28), 'r': (176, 24, 4)},
-   helm={0: '..r..........r..', 1: '..rr........rr..', 2: '...r........r...', 6: '...kkkkkkkkkk...', 7: '...gkkkkkkkkg...', 8: '..tbtbtbtbtbtt..',
-         9: '..tkkkkkkkkkkt..', 10: '..tbtbtbtbtbtt..'}),
- 'boros': dict(body=(132, 132, 136), outline=(24, 24, 28),
-   pal={'b': (214, 212, 202), 't': (88, 88, 94), 'g': (240, 40, 16), 'k': (30, 26, 28), 'r': (150, 150, 156)},
-   helm={0: '..rr........rr..', 1: '..rkr......rkr..', 2: '..rrr......rrr..', 6: '...kkkkkkkkkk...', 7: '...gkkkkkkkkg...', 8: '..tbtbtbtbtbtt..',
-         9: '..tkkkkkkkkkkt..', 10: '..tbtbtbtbtbtt..'}),
-}
-
-def pad_rows(d): return {y: r.ljust(16, '.')[:16] for y, r in d.items()}
+# ---- Dungeon Now Loading's Fairkeepers: stone maw helmets
+SETS['ouros'] = dict(p=pal((136, 136, 142), (214, 212, 202), (240, 40, 16), (24, 24, 28)), only='helmet',
+ helmet=['.og.....', '.ogo....', '.oggoooo', '.ohhllll', '.ohllllm', '.ohllmmm', '.oglkkkk', '.ohlkkkk', '.oddAkAk', '.oddkkkk', '.ooAkAkA', '..oodddd', '....oooo'])
+SETS['boros'] = dict(p=pal((136, 136, 142), (214, 212, 202), (240, 40, 16), (24, 24, 28)), only='helmet',
+ helmet=['.ooo....', '.ohlo...', '.oldoooo', '.ohhlllm', '.ohllllm', '.ohllmmm', '.oglkkkk', '.ohlkkkk', '.oddAkAk', '.oddkkkk', '.ooAkAkA', '..oodddd', '....oooo'])
 
 if __name__ == '__main__':
     for n, s in SETS.items():
-        build(n, s['body'], s['pal'], s['outline'], pad_rows(s['helm']), pad_rows(s['chest']), pad_rows(s['legs']), pad_rows(s['boots']))
-    for n, s in HELM_ONLY.items():
-        make('helmet', s['body'], s['pal'], [''.join(r) for r in [list(pad_rows(s['helm']).get(y, '.' * 16)) for y in range(16)]], s['outline']).save(
-            os.path.join(RES, f'{n}_helmet.png'))
+        for piece in ('helmet', 'chestplate', 'leggings', 'boots'):
+            if s.get('only', piece) != piece or piece not in s: continue
+            render(s[piece], s['p']).save(os.path.join(RES, f'{n}_{piece}.png'))
     if len(sys.argv) > 1:
-        names = list(SETS) + list(HELM_ONLY)
-        sh = Image.new('RGBA', (128 * 4, 128 * len(names)), (70, 70, 70, 255))
-        for r, n in enumerate(names):
+        sh = Image.new('RGBA', (128 * 4, 128 * len(SETS)), (70, 70, 70, 255))
+        for r, n in enumerate(SETS):
             for c, p in enumerate(('helmet', 'chestplate', 'leggings', 'boots')):
                 f = os.path.join(RES, f'{n}_{p}.png')
                 if os.path.exists(f): sh.alpha_composite(Image.open(f).convert('RGBA').resize((128, 128), 0), (c * 128, r * 128))
