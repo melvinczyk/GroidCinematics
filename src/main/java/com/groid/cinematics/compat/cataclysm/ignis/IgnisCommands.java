@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss ignis ...}: his scenes on demand, for testing.
+ * {@code /groid ignis ...}: his scenes on demand, for testing.
  * <ul>
  * <li>{@code intro}: the nearest Altar of Fire within 24 blocks (or one put down 6 ahead of you) given Burning Ashes, the
  *     Rekindling with you as the summoner.</li>

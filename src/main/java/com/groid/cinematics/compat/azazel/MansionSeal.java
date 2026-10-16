@@ -55,7 +55,7 @@ public final class MansionSeal {
     /** Door positions per sealed piece (keyed by its minimum corner), found once from the loaded blocks. */
     private static final Map<Long, List<BlockPos>> DOOR_CACHE = new HashMap<>();
 
-    /** The ledger flag that switches the whole seal off, world-wide ({@code /groid boss azazel seal off}). */
+    /** The ledger flag that switches the whole seal off, world-wide ({@code /groid azazel seal off}). */
     public static final String OFF_FLAG = "mansion_seal_off";
     private static volatile boolean off;
 

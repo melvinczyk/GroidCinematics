@@ -11,7 +11,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * <b>Regard.</b> The world flag every post-Enforcer mechanic reads (docs/post_enforcer.md): once a Hadean Enforcer has fallen, Helvar stops treating the
- * living as "not yet entered" and starts reading them. Set by the Enforcer's death ({@code hadean.HadeanDirector}) or {@code /groid world regard on}, saved
+ * living as "not yet entered" and starts reading them. Set by the Enforcer's death ({@code hadean.HadeanDirector}) or {@code /groid regard on}, saved
  * with the world, and told to every client (the death and loading quotes change with it). With {@link CineConfig#REGARD_REQUIRED} off the mechanics ignore it.
  */
 public final class Regard {

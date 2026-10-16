@@ -11,7 +11,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss roaring unseal|death|anim <name>|quiet on|off}: the Unsealing at the player's feet (the mod's own intro
+ * {@code /groid roaring unseal|death|anim <name>|quiet on|off}: the Unsealing at the player's feet (the mod's own intro
  * entity, as the Dark World makes it), the nearest Knight killed, its animation set (dev), the director silenced (dev).
  */
 public final class RoaringCommands {

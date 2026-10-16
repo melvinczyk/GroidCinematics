@@ -87,6 +87,10 @@ public final class Fetching {
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 7 || !CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get()) return;
         MinecraftServer server = e.getServer();
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(server)) {
+            end(server, false);
+            return;
+        }
         ServerLevel level = server.overworld();
         Data d = data(server);
         if (d.active) {

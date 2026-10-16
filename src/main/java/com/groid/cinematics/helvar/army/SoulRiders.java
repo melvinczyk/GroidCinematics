@@ -109,7 +109,7 @@ public final class SoulRiders {
             applyDebt(p, now);
             cool(p, now);
             if (CineConfig.ENABLED.get()) track(server, p);
-            if (!CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get() || !(p.level() instanceof ServerLevel level)) continue;
+            if (!CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get() || com.groid.cinematics.openhand.OpenHand.helvarGone(server) || !(p.level() instanceof ServerLevel level)) continue;
             double chance = CineConfig.RIDER_CHANCE.get();
             int heat = p.getPersistentData().getInt(HEAT);
             if (chance <= 0 || heat < CineConfig.RIDER_MIN_HEAT.get() || heat <= 0 || p.isCreative() || p.isSpectator() || level.getDifficulty() == Difficulty.PEACEFUL) continue;

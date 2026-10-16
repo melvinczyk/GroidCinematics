@@ -10,7 +10,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss tremor spawn|wake|ultra|death}: one risen near you as a natural spawn would; the nearest boss
+ * {@code /groid tremor spawn|wake|ultra|death}: one risen near you as a natural spawn would; the nearest boss
  * Tremorzilla (within 160 blocks) made to rise again, pushed into Ultra, or killed, for testing.
  */
 public final class TremorCommands {

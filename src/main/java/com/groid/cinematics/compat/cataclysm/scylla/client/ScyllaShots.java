@@ -16,19 +16,19 @@ public final class ScyllaShots {
                 AutoShot.cmd(p, "gamerule doMobSpawning false");
                 AutoShot.cmd(p, "gamemode spectator");
                 AutoShot.cmd(p, "time set midnight");
-                AutoShot.cmd(p, "groid boss scylla find");
+                AutoShot.cmd(p, "groid scylla find");
                 return true;
             });
             // the search blocks the server a good while: wait for the teleport it ends with
             AutoShot.step((mc, p) -> p.getY() > 100);
             AutoShot.wait(400);
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groid boss scylla seek");
+                AutoShot.cmd(p, "groid scylla seek");
                 return true;
             });
             AutoShot.wait(80);
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groid boss scylla seek");
+                AutoShot.cmd(p, "groid scylla seek");
                 return true;
             });
             AutoShot.wait(60);
@@ -55,7 +55,7 @@ public final class ScyllaShots {
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "groid boss scylla acropolis" + (AutoShot.mode().endsWith("wet") ? " wet" : ""));
+            AutoShot.cmd(p, "groid scylla acropolis" + (AutoShot.mode().endsWith("wet") ? " wet" : ""));
             return true;
         });
         AutoShot.wait(80);
@@ -64,7 +64,7 @@ public final class ScyllaShots {
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
                 AutoShot.cmd(p, "tp @s " + X + " " + (Y + 183) + " " + (Z + 56));
-                AutoShot.cmd(p, "groid boss scylla lab");
+                AutoShot.cmd(p, "groid scylla lab");
                 return true;
             });
             AutoShot.step((mc, p) -> java.nio.file.Files.exists(java.nio.file.Path.of("lab", "quit")));

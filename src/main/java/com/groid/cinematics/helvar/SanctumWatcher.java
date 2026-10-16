@@ -82,6 +82,10 @@ public final class SanctumWatcher {
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || WATCHED.isEmpty() || e.getServer().getTickCount() % 10 != 0) return;
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(e.getServer())) {                                                                       // his Sanctum lines end with him
+            WATCHED.clear();
+            return;
+        }
         for (var it : new ArrayList<>(WATCHED.entrySet())) {
             Watch w = it.getValue();
             ServerLevel level = e.getServer().getLevel(w.dim);

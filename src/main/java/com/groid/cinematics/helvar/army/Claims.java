@@ -80,7 +80,7 @@ public final class Claims {
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 100 != 17 || !CineConfig.ENABLED.get() || !CineConfig.CAMP_CLAIMS.get()) return;
+        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 100 != 17 || !CineConfig.ENABLED.get() || !CineConfig.CAMP_CLAIMS.get() || com.groid.cinematics.openhand.OpenHand.helvarGone(e.getServer())) return;
         ServerLevel level = e.getServer().overworld();
         if (level.getDifficulty() == Difficulty.PEACEFUL || level.getGameTime() / 24000 < CineConfig.CLAIM_FIRST_DAY.get()) return;
         Data d = data(level);

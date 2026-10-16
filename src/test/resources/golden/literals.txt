@@ -897,7 +897,7 @@
 1	/assets/groidcinematics/wisp_lines_whisper.txt
 1	/assets/groidcinematics/wisp_lines_world.txt
 1	/assets/groidcinematics/wisp_whispers.txt
-1	/groid scene stop|list, boss <name>, wisp, helvar, world (tab completes the rest)
+1	/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)
 1	/lore/
 1	/voice/
 1	/wisp ask '%s' as %s slot='%s' (%.1f)
@@ -1970,8 +1970,6 @@
 1	Helvar couldn't break him, so he kept him: chained in blue fire under a Treacherous Candle, to guard a door no one would open.
 1	Helvar fight 
 1	Helvar has claimed ground out in the world: exploring far from spawn, you find his camps (a planted Standard, banners, a garrison) without a host having to plant them. Off: camps only come from hosts.
-1	Helvar is dead to the world (flag helvar_entered).
-1	Helvar reigns again (flag cleared).
 1	Helvar speaks when a Sanctum's Treacherous Candle is relit, held or lost, and now and then a rogue soul of his rises.
 1	Helvar was a Builder-era knight who wanted false life, and took it.
 1	Helvar wrote the kingdom's dead into his ledger, and wrote Orion's name beside them. He refused. That's the curse.
@@ -2647,7 +2645,7 @@
 1	No idea. I'd rather ask than pretend. Say it again for me?
 1	No modded minibosses within 
 1	No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.
-1	No one is in the Nether to feel it (go there, or use /groid world king preview).
+1	No one is in the Nether to feel it (go there, or use /groid king preview).
 1	No place for a Tremorzilla found.
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
@@ -2898,6 +2896,8 @@
 1	Point yourself at something alive and ask again.
 1	Poison! Out, out, out. There. Cleaned.
 1	Popped out. Still shiny?
+1	Post-Helvar age OFF: Helvar reigns again (flag cleared).
+1	Post-Helvar age ON: Helvar is dead to the world (flag helvar_entered).
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
@@ -3268,7 +3268,7 @@
 1	The Builders built it to last.
 1	The Builders left machines and golems behind. Some of them are still on duty.
 1	The Builders' mistake is dead.
-1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid world calling).
+1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid altar).
 3	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
 1	The Chariot falls. The True Azazel is still down in the Maze.
@@ -3432,7 +3432,7 @@
 1	The moon's up. So are the dead, usually.
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The post-Enforcer mechanics 
-1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid world regard on|off). Off: they run whether or not the Enforcer has fallen.
+1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
 1	The prison's lock is broken. Helvar's kept dead have lost a home.
 1	The prototype is scrap.
 1	The reading's done. They'll march on that village tomorrow night. Get ready, or get them out.
@@ -3444,7 +3444,7 @@
 1	The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
-1	The tableau is already up (/groid boss helvar tableau clear).
+1	The tableau is already up (/groid helvar tableau clear).
 1	The villain is dead. All those souls he kept: they're free of him now.
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
 1	The word's 'sorry'. I'll wait. I'm good at waiting.
@@ -4311,7 +4311,7 @@
 1	after totem
 1	afternoon
 9	again
-4	age
+5	age
 1	aggro
 3	ah
 3	ahead
@@ -4361,6 +4361,7 @@
 3	alright
 6	also
 5	alt
+1	altar
 2	alternatives
 3	always
 1	always being there
@@ -4904,7 +4905,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-38	boss
+37	boss
 1	boss progress
 1	boss stands
 1	boss:
@@ -5062,7 +5063,7 @@
 1	callback_
 1	called
 2	calledAt
-4	calling
+3	calling
 1	callingChance
 1	callingGrowSeconds
 1	callingGuards
@@ -6074,7 +6075,7 @@
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
-1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid boss helvar wait
+1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait
 1	execute in minecraft:overworld run forceload add %d %d %d %d
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
@@ -6085,7 +6086,7 @@
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
 2	execute in minecraft:the_end run tp @s 3000 100 3000
 2	execute in minecraft:the_nether run 
-1	execute in minecraft:the_nether run groid boss helvar tableau
+1	execute in minecraft:the_nether run groid helvar tableau
 1	execute in minecraft:the_nether run place template cataclysm:burning_arena
 1	execute in minecraft:the_nether run place template netherman:mansion_boss 
 1	execute in minecraft:the_nether run setblock 
@@ -6579,7 +6580,6 @@
 1	golden_sword
 1	golem
 2	golems2
-1	gone
 3	gonna
 8	good
 1	good boy
@@ -6656,92 +6656,46 @@
 1	grief
 1	grieving
 5	groid
-1	groid boss azazel aggro
-1	groid boss azazel auto off
-1	groid boss azazel descend
-2	groid boss azazel ledger clear chariot_dead
-2	groid boss azazel ledger get
-1	groid boss azazel ledger set chariot_dead
-1	groid boss azazel move 
-2	groid boss azazel purge
-1	groid boss azazel quiet off
-1	groid boss azazel quiet on
-1	groid boss azazel true hurt 
-1	groid boss azazel true kill
-1	groid boss azazel true purge
-1	groid boss azazel true quiet off
-1	groid boss azazel true quiet on
-1	groid boss azazel true wake
-1	groid boss fairkeepers start
-1	groid boss hadean death
-1	groid boss hadean look
-2	groid boss hadean quiet off
-3	groid boss hadean quiet on
-1	groid boss harbinger boot
-1	groid boss helvar death
-1	groid boss helvar fall
-1	groid boss helvar fight 
-1	groid boss helvar fight echo
-1	groid boss helvar fight start
-1	groid boss helvar fight status
-1	groid boss helvar final
-1	groid boss helvar villain
-1	groid boss helvar watcher
-1	groid boss hunt alpha
-2	groid boss hunt gate open
-4	groid boss hunt mark 0
-2	groid boss hunt mark 2
-2	groid boss hunt mark 3
-1	groid boss hunt mark 4
-1	groid boss hunt mark 5
-2	groid boss hunt pursuer
-1	groid boss ignis bare
-1	groid boss ignis berserk
-1	groid boss ignis death
-1	groid boss ignis intro
-1	groid boss ignis soulfire
-1	groid boss immortal death
-1	groid boss immortal stage
-1	groid boss immortal wake
-1	groid boss leviathan anim 
-1	groid boss leviathan clear
-1	groid boss leviathan death
-1	groid boss leviathan phase2
-1	groid boss leviathan wake
-1	groid boss lux death
-1	groid boss lux rage
-1	groid boss lux wake
-2	groid boss maledictus death
-1	groid boss maledictus pose 
-1	groid boss maledictus prison
-1	groid boss maledictus relight
-1	groid boss maledictus respawner
-1	groid boss monstrosity wake
-2	groid boss obliterator clear
-1	groid boss obliterator crystal
-2	groid boss obliterator death
-1	groid boss obliterator look 
-1	groid boss obliterator look 0 0 8
-1	groid boss obliterator p2
-1	groid boss obliterator p3
-1	groid boss obliterator state 
-1	groid boss obliterator state 0
-2	groid boss obliterator station
-1	groid boss obliterator wake
-1	groid boss paladin death
-1	groid boss paladin phase
-2	groid boss paladin quiet off
-2	groid boss paladin quiet on
-1	groid boss remnant pyramid
-1	groid boss remnant wake
-1	groid boss roaring anim 
-1	groid boss roaring quiet on
-1	groid boss scylla acropolis
-1	groid boss scylla find
-1	groid boss scylla lab
-2	groid boss scylla seek
-1	groid boss tremor death
-1	groid boss tremor ultra
+1	groid age on
+1	groid altar call
+1	groid altar grow 40
+4	groid altar seal
+1	groid altar start
+2	groid altar status
+1	groid azazel aggro
+1	groid azazel auto off
+1	groid azazel descend
+2	groid azazel ledger clear chariot_dead
+2	groid azazel ledger get
+1	groid azazel ledger set chariot_dead
+1	groid azazel move 
+2	groid azazel purge
+1	groid azazel quiet off
+1	groid azazel quiet on
+1	groid azazel true hurt 
+1	groid azazel true kill
+1	groid azazel true purge
+1	groid azazel true quiet off
+1	groid azazel true quiet on
+1	groid azazel true wake
+1	groid dawn
+1	groid eye banners 0
+1	groid eye banners 5
+1	groid eye banners 8
+2	groid eye end
+1	groid eye hounds 0
+1	groid eye hounds 5
+1	groid eye hounds 8
+2	groid eye start
+4	groid eye status
+1	groid fairkeepers start
+1	groid fetching end
+1	groid fetching start
+1	groid hadean death
+1	groid hadean look
+2	groid hadean quiet off
+3	groid hadean quiet on
+1	groid harbinger boot
 1	groid helvar banner
 1	groid helvar brand
 1	groid helvar candle done
@@ -6751,8 +6705,15 @@
 1	groid helvar clone call
 1	groid helvar clone enter
 1	groid helvar clone hunt
+1	groid helvar death
 1	groid helvar dream
 1	groid helvar face
+1	groid helvar fall
+1	groid helvar fight 
+1	groid helvar fight echo
+1	groid helvar fight start
+1	groid helvar fight status
+1	groid helvar final
 2	groid helvar heat 0
 3	groid helvar heat 52
 4	groid helvar herald
@@ -6765,12 +6726,70 @@
 1	groid helvar host unit legionary
 1	groid helvar host unit standard
 2	groid helvar hound
-1	groid helvar rider knight
-1	groid helvar rider pale near
-2	groid helvar rider soul near
+1	groid helvar knight
+1	groid helvar palerider near
 2	groid helvar rogue
-2	groid lux rage
+2	groid helvar soulrider near
+1	groid helvar villain
+1	groid helvar watcher
+1	groid hunt alpha
+2	groid hunt gate open
+4	groid hunt mark 0
+2	groid hunt mark 2
+2	groid hunt mark 3
+1	groid hunt mark 4
+1	groid hunt mark 5
+2	groid hunt pursuer
+1	groid ignis bare
+1	groid ignis berserk
+1	groid ignis death
+1	groid ignis intro
+1	groid ignis soulfire
+1	groid immortal death
+1	groid immortal stage
+1	groid immortal wake
+1	groid king preview
+1	groid leviathan anim 
+1	groid leviathan clear
+1	groid leviathan death
+1	groid leviathan phase2
+1	groid leviathan wake
+1	groid lux death
+3	groid lux rage
+1	groid lux wake
+2	groid maledictus death
+1	groid maledictus pose 
+1	groid maledictus prison
+1	groid maledictus relight
+1	groid maledictus respawner
+1	groid monstrosity wake
+2	groid obliterator clear
+1	groid obliterator crystal
+2	groid obliterator death
+1	groid obliterator look 
+1	groid obliterator look 0 0 8
+1	groid obliterator p2
+1	groid obliterator p3
+1	groid obliterator state 
+1	groid obliterator state 0
+2	groid obliterator station
+1	groid obliterator wake
+1	groid paladin death
+1	groid paladin phase
+2	groid paladin quiet off
+2	groid paladin quiet on
+2	groid regard on
+1	groid remnant pyramid
+1	groid remnant wake
+1	groid roaring anim 
+1	groid roaring quiet on
 1	groid scene stop
+1	groid scylla acropolis
+1	groid scylla find
+1	groid scylla lab
+2	groid scylla seek
+1	groid tremor death
+1	groid tremor ultra
 1	groid wisp banter
 1	groid wisp call host
 1	groid wisp call muster
@@ -6787,26 +6806,6 @@
 1	groid wisp regard 0
 1	groid wisp regard 70
 7	groid wisp reset
-1	groid world calling call
-1	groid world calling grow 40
-4	groid world calling seal
-1	groid world calling start
-2	groid world calling status
-1	groid world dawn
-1	groid world eye banners 0
-1	groid world eye banners 5
-1	groid world eye banners 8
-2	groid world eye end
-1	groid world eye hounds 0
-1	groid world eye hounds 5
-1	groid world eye hounds 8
-2	groid world eye start
-4	groid world eye status
-1	groid world fetching end
-1	groid world fetching start
-1	groid world hand helvar gone
-1	groid world king preview
-2	groid world regard on
 1	groid-wisp-brain-setup
 1	groid-wisp-ears
 1	groid-wisp-ears-sweep
@@ -6957,7 +6956,7 @@
 1	halp
 2	halt
 1	hammer
-8	hand
+7	hand
 2	hand me
 1	hand/
 1	hand/hierophant
@@ -7064,7 +7063,7 @@
 1	help me pick up
 1	helpin
 2	helping
-44	helvar
+43	helvar
 1	helvar.
 1	helvar:
 1	helvar:p_gate
@@ -9035,7 +9034,7 @@
 2	ocean_monument
 14	of
 1	ofd
-23	off
+24	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -9064,7 +9063,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-28	on
+29	on
 1	on again
 1	on do
 2	on fire
@@ -9198,7 +9197,7 @@
 1	paladinphase
 1	paladinshort
 1	paladinwake
-2	pale
+1	pale
 1	pale ash
 1	paleRider
 1	paleRiderCooldownMinutes
@@ -9214,7 +9213,7 @@
 1	pale_rider_
 2	pale_soul_rider
 1	pale_soul_rider_knight
-2	palerider
+3	palerider
 2	palette
 1	panorama_
 1	pants
@@ -9556,7 +9555,6 @@
 4	regen
 1	regenerate
 2	regeneration
-1	reigns
 1	relax
 2	relay
 2	relic
@@ -9638,7 +9636,7 @@
 1	reviving
 1	rich
 1	ride or die
-15	rider
+14	rider
 1	rider coming
 1	rider horse horseman knight
 1	riderCooldownMinutes
@@ -10098,7 +10096,7 @@
 2	sorting
 1	sos
 1	sought
-4	soul
+3	soul
 1	soul drawn
 1	soul rider
 1	soulCloneFirstMinutes
@@ -10135,6 +10133,7 @@
 1	soul_torch
 3	soul_zombie
 4	soulfire
+1	soulrider
 6	souls
 1	soulsword
 1	sound like

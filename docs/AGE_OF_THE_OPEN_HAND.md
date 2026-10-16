@@ -24,7 +24,7 @@ waits for you to reach. Gold and crimson against Helvar's blue; dawn and bells a
 | 3 | The Hand Opens | the True Azazel dies | `azazel_dead` |
 
 Later stages imply earlier ones. **Built:** the flag, `OpenHand.stage/on/helvarGone`, the write in `HelvarDirector` (at the Entered's release; a re-formed arena Helvar writes nothing:
-the flag is set once). Dev: `/groid world hand status`, `/groid world hand helvar gone|reigns`.
+the flag is set once). Dev: `/groid age status`, `/groid age on|reigns`.
 
 ## 2. What Helvar's death changes (Decided; only the flag and the ledger rule are built)
 
@@ -108,7 +108,7 @@ body (Illage and Spillage) installed.
 Config (`openHand`): `handHardness` (x health and damage of the cult's bodies, 1.0), `calling`, `callingChance`, `callingMax`, `riteSeconds`, `callingRadius`, `callingGrowSeconds`,
 `callingGuards`.
 
-Dev: `/groid world calling start | plant | status | rite | call | seal | grow <r> | end | mob occultore|seeping|weaver|gilded_occultore|believer|bell_ringer`, `/groid world hand ...`. Film: `./gradlew runClient
+Dev: `/groid altar start | plant | status | rite | call | seal | grow <r> | end | mob occultore|seeping|weaver|gilded_occultore|believer|bell_ringer`, `/groid age ...`. Film: `./gradlew runClient
 -Pautoshot=callingmobs` (the bodies) or `-Pautoshot=calling` (the whole sequence); frames in `run/screenshots/calling_*.png`.
 
 ## 6. The cult's bodies (Built)

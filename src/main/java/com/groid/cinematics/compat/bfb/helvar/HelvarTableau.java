@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The War Tableau ({@code /groid boss helvar tableau}): a still life for panoramas. Where the player stands and looks, {@link #DIST} blocks
+ * The War Tableau ({@code /groid helvar tableau}): a still life for panoramas. Where the player stands and looks, {@link #DIST} blocks
  * off, Helvar sits on his throne (a dais of black stone, the throne drawn by the scene) over the whole of his host: ranks lining the
  * aisle to the dais, his Charred guard ringing it, bearers and banners everywhere, and, all round the viewer, the rest of the host
  * at war with iron golems (the last defenders of some village). Everything is built from what already exists: his host's own units
@@ -98,7 +98,7 @@ public final class HelvarTableau {
         ServerLevel level = src.getLevel();
         for (ActiveScene s : SceneManager.active()) {
             if (s.key.equals(HelvarBeats.TABLEAU)) {
-                src.sendFailure(Component.literal("The tableau is already up (/groid boss helvar tableau clear)."));
+                src.sendFailure(Component.literal("The tableau is already up (/groid helvar tableau clear)."));
                 return 0;
             }
         }

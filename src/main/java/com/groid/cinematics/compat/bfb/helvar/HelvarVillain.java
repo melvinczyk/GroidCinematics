@@ -15,7 +15,7 @@ import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEnti
 import net.unusual.block_factorys_bosses.init.BossesRiseEntities;
 
 /**
- * The Villain (the pack's opening): {@code /groid boss helvar villain}. Nothing of the fight is involved: a Helvar is made on
+ * The Villain (the pack's opening): {@code /groid helvar villain}. Nothing of the fight is involved: a Helvar is made on
  * open ground {@link #DIST} blocks ahead of whoever runs it, turned to face them, held as a prop (no AI, no bar, never
  * tracked by {@link HelvarDirector}), and removed when the scene ends. The camera is theirs and the scene is staged on him.
  */

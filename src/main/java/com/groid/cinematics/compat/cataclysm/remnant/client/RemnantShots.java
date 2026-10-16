@@ -31,7 +31,7 @@ public final class RemnantShots {
         AutoShot.wait(140);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "groid boss remnant pyramid");
+            AutoShot.cmd(p, "groid remnant pyramid");
             return true;
         });
         AutoShot.wait(60);
@@ -63,7 +63,7 @@ public final class RemnantShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamemode survival");
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
-            AutoShot.cmd(p, "groid boss remnant wake");
+            AutoShot.cmd(p, "groid remnant wake");
             return true;
         });
         AutoShot.waitScene(RemnantBeats.WAKE);

@@ -24,7 +24,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Dev: a pose lab. A scene that never ends, on a Scylla held in idle ({@code /groid boss scylla lab}), whose pose, camera and
+ * Dev: a pose lab. A scene that never ends, on a Scylla held in idle ({@code /groid scylla lab}), whose pose, camera and
  * screenshots are read from {@code run/lab/lab.json} whenever it changes, so a pose can be tuned without restarting the game:
  * <pre>
  * { "cam":  {"eye": [front, right, up], "look": [front, right, up], "fov": 50},      blocks, in her frame, from her feet

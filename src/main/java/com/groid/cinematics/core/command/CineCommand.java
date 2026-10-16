@@ -21,7 +21,7 @@ import java.util.function.Consumer;
  * {@code /groid} (operators): every test and control command of the mod, under one root.
  * <ul>
  *   <li>{@code scene stop|list}: the scenes running.</li>
- *   <li>{@code boss <name> ...}: each boss mod's compat adds its own branch ({@code /groid boss ignis intro}).</li>
+ *   <li>{@code boss <name> ...}: each boss mod's compat adds its own branch ({@code /groid ignis intro}).</li>
  *   <li>{@code wisp ...}: the Wisp's tests ({@link WispTestCommands}). Players' own Wisp settings stay on {@code /wisp}.</li>
  *   <li>{@code helvar ...}: Helvar's voice, host, riders, envoys and ledger ({@link HelvarTestCommands#helvar}).</li>
  *   <li>{@code world ...}: the world events: Regard, the Eye, the Fetching, dawn, the King ({@link HelvarTestCommands#world}).</li>
@@ -33,7 +33,7 @@ public final class CineCommand {
 
     private CineCommand() {}
 
-    /** A boss mod's compat adds its branch under {@code /groid boss}. */
+    /** A boss mod's compat adds its branch directly under {@code /groid}. */
     public static void branch(Consumer<LiteralArgumentBuilder<CommandSourceStack>> b) {
         BOSSES.add(b);
     }
@@ -41,7 +41,7 @@ public final class CineCommand {
     @SubscribeEvent
     public static void onRegister(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("groid").requires(s -> s.hasPermission(2)).executes(ctx -> {
-            ctx.getSource().sendSuccess(() -> Component.literal("/groid scene stop|list, boss <name>, wisp, helvar, world (tab completes the rest)"), false);
+            ctx.getSource().sendSuccess(() -> Component.literal("/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)"), false);
             return 1;
         });
         var scene = Commands.literal("scene");
@@ -62,12 +62,12 @@ public final class CineCommand {
             return SceneManager.active().size();
         }));
         root.then(scene);
-        var boss = Commands.literal("boss");
-        for (var b : BOSSES) b.accept(boss);
-        root.then(boss);
+        for (var b : BOSSES) b.accept(root);                                  // /groid <boss> ...
         root.then(WispTestCommands.build());
         root.then(HelvarTestCommands.helvar());
-        root.then(HelvarTestCommands.world());
+        for (var child : HelvarTestCommands.world().getArguments()) root.then(child);      // regard, eye, fetching, dawn, king
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.age());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.altar());
         event.getDispatcher().register(root);
     }
 }

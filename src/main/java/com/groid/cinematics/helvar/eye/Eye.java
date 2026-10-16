@@ -140,6 +140,10 @@ public final class Eye {
         MinecraftServer server = e.getServer();
         ServerLevel level = server.overworld();
         Data d = data(server);
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(server)) {                                                                       // Helvar is gone: the Eye closes and does not open again
+            if (d.active) end(server);
+            return;
+        }
         if (!d.active) {
             if (!CineConfig.EYE_ENABLED.get() || CineConfig.EYE_CHANCE.get() <= 0 || !Regard.gate(server)) return;
             long t = tod(level), day = level.getDayTime() / 24000L;
