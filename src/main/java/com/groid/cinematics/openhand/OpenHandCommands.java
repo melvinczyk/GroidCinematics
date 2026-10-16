@@ -53,26 +53,23 @@ public final class OpenHandCommands {
                 var m = com.groid.cinematics.openhand.paimon.PaimonGate.raise(p.serverLevel(), p.position().add(look), tier.equals("true"));
                 return say(c.getSource(), m == null ? "Paimon is not registered." : (tier.equals("true") ? "The True Paimon" : "An Echo of Paimon") + " rises.");
             }));
+        // his own workings by name (MoveId, the ported fight), at whatever he is fighting, else you
         var move = Commands.literal("move");
-        for (String w : com.groid.cinematics.openhand.paimon.Paimon.WORKINGS)
-            move.then(Commands.literal(w).executes(c -> {
+        for (var id : com.groid.cinematics.openhand.paimon.wop.combat.MoveId.values())
+            move.then(Commands.literal(id.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
-                var box = p.getBoundingBox().inflate(64);
-                var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.Paimon.class, box);
+                var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64));
                 if (all.isEmpty()) return say(c.getSource(), "No Paimon within 64.");
-                var m = all.get(0);
-                // his own quarry, else the nearest villager (the autoshot's pen), else you
-                var pen = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, m.getBoundingBox().inflate(48));
-                pen.sort(java.util.Comparator.comparingDouble(m::distanceToSqr));
-                net.minecraft.world.entity.LivingEntity t = m.getTarget() != null ? m.getTarget() : !pen.isEmpty() ? pen.get(0) : p;
-                return say(c.getSource(), m.perform(w, t) ? "Paimon: " + w + "." : "Unknown working.");
+                all.get(0).debugAttack(id);
+                return say(c.getSource(), "Paimon: " + id.title + ".");
             }));
         root.then(move);
-        root.then(Commands.literal("phase").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 3)).executes(c -> {
+        root.then(Commands.literal("phase").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 2)).executes(c -> {
             var p = c.getSource().getPlayerOrException();
-            var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.Paimon.class, p.getBoundingBox().inflate(64));
-            all.forEach(m -> m.forcePhase(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")));
-            return say(c.getSource(), all.size() + " Paimon set to phase " + com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n") + ".");
+            var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64));
+            int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
+            all.forEach(m -> m.debugPhase(n));
+            return say(c.getSource(), all.size() + " Paimon set to phase " + n + ".");
         })));
         root.then(Commands.literal("ash").executes(c -> {
             AzazelLedger.set(c.getSource().getServer(), com.groid.cinematics.openhand.paimon.PaimonGate.ASH);

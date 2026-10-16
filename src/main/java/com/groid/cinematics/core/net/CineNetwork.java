@@ -123,8 +123,6 @@ public final class CineNetwork {
             b.writeVarInt(m.ticks());
         }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(28, SealBoxes.class, (m, b) -> b.writeVarIntArray(m.boxes()), b -> new SealBoxes(b.readVarIntArray()), SealBoxes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(29, com.groid.cinematics.openhand.paimon.PaimonCast.class, com.groid.cinematics.openhand.paimon.PaimonCast::encode,
-                com.groid.cinematics.openhand.paimon.PaimonCast::decode, com.groid.cinematics.openhand.paimon.PaimonCast::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());

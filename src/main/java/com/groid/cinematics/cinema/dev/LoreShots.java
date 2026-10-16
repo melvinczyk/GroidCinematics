@@ -1866,29 +1866,23 @@ final class LoreShots {
         shot("paimon_echo_front.png", "tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
         cmd("kill @e[type=!player]");
         if (bodyOnly) return;
-        // the fight: a pen of villagers for him to hunt (the creative camera is never his quarry), the True Paimon in the middle
-        cmd("fill -14 -60 -14 14 -58 14 minecraft:air", "fill -15 -61 -15 15 -61 15 minecraft:polished_blackstone",
-                "summon minecraft:villager 0.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:\"generic.max_health\",Base:1000}]}",
-                "summon minecraft:villager 6.5 -60 -4.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:\"generic.max_health\",Base:1000}]}",
-                "tp @s 0.5 -60 -9.5 0 0", "groid world paimon true");
-        AutoShot.wait(80);
-        shot("paimon_fight_0_risen.png", "tp @s 18.5 -52 -6.5 facing 0.5 -58 0.5", 30);
-        String[][] plan = {
-                {"royal", "6", "16", "30"}, {"rush", "8", "22", "30"}, {"horizon", "10", "22", "30"}, {"blink", "5", "12", "40"},
-        };
-        film(plan, "paimon_fight_1_");
-        cmd("groid world paimon phase 2");
-        AutoShot.wait(10);
-        shot("paimon_fight_2_awaken.png", "tp @s 18.5 -52 -6.5 facing 0.5 -58 0.5", 30);
-        String[][] plan2 = {{"comet", "14", "40", "30"}, {"halo", "18", "34", "40"}, {"kneel", "14", "30", "40"}};
-        film(plan2, "paimon_fight_2_");
-        cmd("groid world paimon move ash");
-        AutoShot.wait(30);
-        shot("paimon_fight_3_ash.png", "tp @s 12.5 -55 -8.5 facing 0.5 -58 0.5", 40);
-        shot("paimon_fight_3_rise.png", null, 30);
-        String[][] plan3 = {{"phantoms", "14", "30", "40"}, {"rush", "8", "22", "40"}};
-        film(plan3, "paimon_fight_3_");
-        cmd("kill @e[type=!player]", "groid world paimon status");
+        // the fight: the True Paimon against you (survival, unhurt by resistance), each of his twelve workings in turn, three frames of each
+        cmd("fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 -12.5 0 10", "groid world paimon true");
+        AutoShot.wait(140);
+        shot("paimon_fight_0_risen.png", null, 0);
+        String[][] moves = {{"royal_cleave_chain", "70"}, {"heavenbreaker_rush", "100"}, {"seraphic_comet", "130"}, {"crimson_horizon", "150"},
+                {"funeral_constellation", "110"}, {"heavenfall_arsenal", "110"}, {"imperial_halo_barrage", "140"}, {"black_sun_collapse", "200"},
+                {"throne_breaker".replace("throne_breaker", "thronebreaker"), "200"}, {"phantom_procession", "140"}, {"kneel", "200"}, {"final_sentence", "200"}};
+        for (String[] m : moves) {
+            int len = Integer.parseInt(m[1]);
+            cmd("tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", "groid world paimon move " + m[0]);
+            shot("paimon_m_" + m[0] + "_1.png", null, len / 5);
+            shot("paimon_m_" + m[0] + "_2.png", null, len / 4);
+            shot("paimon_m_" + m[0] + "_3.png", null, len / 4);
+            AutoShot.wait(len / 3);
+        }
+        cmd("gamemode creative", "kill @e[type=!player]", "groid world paimon status");
         AutoShot.wait(20);
         // an altar left alone: at full strength it raises an Echo, not the Hierophant
         cmd("fill -15 -61 -15 15 -61 15 minecraft:grass_block", "tp @s 0.5 -60 0.5 0 5", "groid world paimon ash", "groid world calling start");

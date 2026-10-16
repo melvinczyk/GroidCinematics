@@ -3,7 +3,9 @@ package com.groid.cinematics.openhand.paimon;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.compat.azazel.AzazelLedger;
-import com.groid.cinematics.openhand.HandMobs;
+import com.groid.cinematics.openhand.paimon.wop.PaimonContent;
+import com.groid.cinematics.openhand.paimon.wop.WopBoot;
+import com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -31,8 +33,12 @@ public final class PaimonGate {
 
     private PaimonGate() {}
 
+    static net.minecraft.sounds.SoundEvent sfx(String name) {
+        return net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("paimon." + name));
+    }
+
     public static boolean exists() {
-        return HandMobs.PAIMON != null && CineConfig.PAIMON.get();
+        return WopBoot.active && CineConfig.PAIMON.get();
     }
 
     /** May someone the Apex rule lets in pass the Mansion's door? */
@@ -41,7 +47,7 @@ public final class PaimonGate {
     }
 
     /** The True Paimon is broken: ash, and the door opens. */
-    public static void ashed(MinecraftServer server, Paimon p) {
+    public static void ashed(MinecraftServer server, PaimonEntity p) {
         AzazelLedger.set(server, ASH);
         for (ServerPlayer pl : server.getPlayerList().getPlayers())
             if (pl.level() == p.level() && pl.distanceToSqr(p) < 96 * 96)
@@ -56,7 +62,7 @@ public final class PaimonGate {
         ServerLevel nether = server.getLevel(Level.NETHER);
         for (ServerPlayer pl : server.getPlayerList().getPlayers()) {
             pl.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.reborn").withStyle(net.minecraft.ChatFormatting.DARK_RED), true);
-            if (pl.level() == nether) pl.playNotifySound(Paimon.sfx("rebirth"), SoundSource.HOSTILE, 1F, 0.6F);
+            if (pl.level() == nether) pl.playNotifySound(sfx("rebirth"), SoundSource.HOSTILE, 1F, 0.6F);
         }
         GroidCinematics.LOG.info("[cine] a Calling at full strength: the True Paimon is reborn; the Mansion's door is shut");
     }
@@ -68,31 +74,29 @@ public final class PaimonGate {
     public static void holdDoor(ServerPlayer player, BlockPos door) {
         if (!exists()) return;
         ServerLevel level = player.serverLevel();
-        if (!level.getEntitiesOfClass(Paimon.class, new AABB(door).inflate(96), Paimon::isTrue).isEmpty()) return;
+        if (!level.getEntitiesOfClass(PaimonEntity.class, new AABB(door).inflate(96), PaimonEntity::isTruePaimon).isEmpty()) return;
         Vec3 d = player.position().subtract(Vec3.atBottomCenterOf(door)).multiply(1, 0, 1);
         Vec3 at = d.lengthSqr() < 1 ? player.position() : Vec3.atBottomCenterOf(door).add(d.normalize().scale(Math.min(5, d.length() * 0.5)));
-        Paimon p = raise(level, new Vec3(at.x, player.getY(), at.z), true);
+        PaimonEntity p = raise(level, new Vec3(at.x, player.getY(), at.z), true);
         if (p != null) p.lookAt(player, 180, 180);
     }
 
     /** Raises a Paimon (True or an Echo) out of ash at a point, in the world, and returns it. */
-    public static Paimon raise(ServerLevel level, Vec3 at, boolean isTrue) {
+    public static PaimonEntity raise(ServerLevel level, Vec3 at, boolean isTrue) {
         if (!exists()) return null;
-        Paimon p = HandMobs.PAIMON.get().create(level);
+        PaimonEntity p = PaimonContent.paimon().create(level);
         if (p == null) return null;
         p.moveTo(at.x, at.y, at.z, level.random.nextFloat() * 360, 0);
         p.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(at)), MobSpawnType.EVENT, null, null);
         if (isTrue) p.makeTrue();
         level.addFreshEntity(p);
-        PaimonCast.sendNear(level, PaimonCast.PILLAR, at, at, 2.2, 40);
-        PaimonCast.sendNear(level, PaimonCast.SUN, at.add(0, 5, 0), at, 1.6, 40);
-        level.playSound(null, BlockPos.containing(at), Paimon.sfx("summon"), SoundSource.HOSTILE, 3F, 0.8F);
+        level.playSound(null, BlockPos.containing(at), sfx("summon"), SoundSource.HOSTILE, 3F, 0.8F);
         return p;
     }
 
     /** What the Calling raises when its rite completes at full strength: an Echo of Paimon in the Hierophant's place, and the True Paimon is reborn. */
-    public static Paimon echo(ServerLevel level, Vec3 at) {
-        Paimon p = raise(level, at, false);
+    public static PaimonEntity echo(ServerLevel level, Vec3 at) {
+        PaimonEntity p = raise(level, at, false);
         if (p != null) reborn(level.getServer());
         return p;
     }

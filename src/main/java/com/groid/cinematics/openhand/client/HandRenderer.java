@@ -32,8 +32,7 @@ public final class HandRenderer<T extends OccultMob> extends GeoEntityRenderer<T
     public static void register(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             for (HandMobs.Kind k : HandMobs.KINDS)
-                if (k.name().equals("paimon")) e.registerEntityRenderer(HandMobs.PAIMON.get(), PaimonRenderer::new);
-                else e.registerEntityRenderer((EntityType<OccultMob>) k.type().get(), ctx -> new HandRenderer<>(ctx, k.name(), k.scale(), k.shadow()));
+                e.registerEntityRenderer((EntityType<OccultMob>) k.type().get(), ctx -> new HandRenderer<>(ctx, k.name(), k.scale(), k.shadow()));
         });
     }
 }

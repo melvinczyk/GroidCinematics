@@ -240,8 +240,8 @@ def glow(tex):
 
 
 # his sounds we keep (sounds/finish/<name>.ogg -> sounds/paimon/<name>.ogg, event groidcinematics:paimon.<name>), merged into our sounds.json
-SOUNDS = ["blade_draw", "slash", "hit", "impact", "cast", "edict", "verdict", "beam_charge", "beam", "comet", "halo", "phantom", "rush", "storm", "spear",
-          "fire_cast", "slam_charge", "teleport", "rebirth", "summon", "soul"]
+SOUNDS = ["affix", "beam", "beam_charge", "bind", "blade_draw", "cast", "comet", "dialogue", "edict", "fire_cast", "halo", "hit", "impact", "item_use", "mob_death",
+          "mob_hurt", "mode", "phantom", "rebirth", "rush", "slam_charge", "slash", "soul", "spear", "storm", "summon", "teleport", "unsummon", "verdict"]
 
 
 def sounds():
@@ -309,21 +309,28 @@ def fx_textures():
     ob.save(os.path.join(d, "fx_obsidian.png"))
 
 
+# his assets as his own code (openhand/paimon/wop) reads them, under our namespace at the same paths; json that names his namespace is rewritten
+PORTED = ["geo/paimon.geo.json", "animations/paimon.animation.json", "textures/entity/paimon.png", "textures/paimon_vfx/flow_engraving.png",
+          "textures/paimon_vfx/basalt_surface.png"]
+PORTED_DIRS = ["shaders/entropy/", "shaders/post/", "shaders/program/"]
+
+
+def ported():
+    with zipfile.ZipFile(JAR) as z:
+        names = [n[len(SRC):] for n in z.namelist() if n.startswith(SRC) and not n.endswith("/")]
+    for rel in PORTED + [n for n in names for d in PORTED_DIRS if n.startswith(d)]:
+        data = jar(rel)
+        if rel.endswith(".json"): data = data.replace(b"wrathofpaimon:", b"groidcinematics:")
+        out = os.path.join(OUT, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "wb") as f:
+            f.write(data)
+        print("  " + rel)
+
+
 def main():
     sounds()
-    fx_textures()
-    for d in ("geo/entity/hand", "animations/entity/hand", "textures/entity/hand"):
-        os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    with open(os.path.join(OUT, "geo/entity/hand/paimon.geo.json"), "w") as f:
-        json.dump(rig(json.loads(jar("geo/paimon.geo.json"))), f, indent=1)
-    tex = Image.open(io.BytesIO(jar("textures/entity/paimon.png"))).convert("RGBA")
-    tex.save(os.path.join(OUT, "textures/entity/hand/paimon.png"))
-    glow(tex).save(os.path.join(OUT, "textures/entity/hand/paimon_glowmask.png"))
-    anims = {name: to_json(frames, n, loop) for name, (frames, n, loop) in clips().items()}
-    out = {"format_version": "1.8.0", "animations": {f"animation.paimon.{k}": v for k, v in anims.items()}}
-    with open(os.path.join(OUT, "animations/entity/hand/paimon.animation.json"), "w") as f:
-        json.dump(out, f, separators=(",", ":"))
-    for k, v in sorted(anims.items()): print(f"{k:16s} {v['animation_length']:5.2f}s{' loop' if v.get('loop') else ''}")
+    ported()
 
 
 if __name__ == "__main__":

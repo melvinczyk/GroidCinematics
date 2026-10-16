@@ -1,5 +1,12 @@
 # Paimon, Azazel's lieutenant
 
+> **2026-10-16, superseding the "Built" notes below on the body, fight and effects:** at the owner's request his own fight and effects are now **ported**
+> from Wrath of Paimon and Cosmic Entropy (MIT) into `openhand/paimon/wop` (decompiled, remapped, trimmed; changes marked `GROID`), with his original model and
+> clips. Our changes: two tiers (`isTruePaimon`, health 1500/700 a phase before player scaling), pauses and cooldowns shortened (x0.5 True, x0.65 Echo) while each
+> working keeps its own timing, no mercy choice (the True falls and rises into phase two; an Echo dies in phase one), no boss music, no title text, the Calling's
+> seal ward and altar tether, the door opens on his final death (`PaimonGate.ashed`). Registered by `wop/WopBoot` only with GeckoLib. Dev:
+> `/groid world paimon move <moveid>` (his twelve), `phase <1|2>`. **Not yet verified in game** after the port.
+
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 
 ## What the owner decided (2026-10-16)

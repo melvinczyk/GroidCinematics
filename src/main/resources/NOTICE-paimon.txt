@@ -1,6 +1,9 @@
-Paimon's model, texture, animations (rebuilt by tools/gen_paimon_assets.py) and sounds come from
-"Cult of Azazel: Wrath of Paimon" (modid wrathofpaimon) by wal_bos, released under the MIT License
-(as declared in its mods.toml). No code was copied; the fight and its systems are Groid Cinematics' own.
+Paimon's model, texture, animations, effect shaders, effect textures and sounds, and the code of his fight and
+its effects (src/main/java/com/groid/cinematics/openhand/paimon/wop), come from "Cult of Azazel: Wrath of Paimon"
+(modid wrathofpaimon) by wal_bos, and the GPU classes under wop/ce from "Cosmic Entropy" (modid cosmicentropy) by
+wal_bos, both released under the MIT License (as declared in their mods.toml). The code was decompiled, remapped to
+official names, trimmed (no Fallen Realm, dialogue, mercy screen or castle quests) and changed where marked GROID
+(tiers, faster pacing, the Calling and the Mansion gate). Assets are copied by tools/gen_paimon_assets.py.
 
 MIT License
 

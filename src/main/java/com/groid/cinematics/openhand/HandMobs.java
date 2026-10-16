@@ -36,8 +36,6 @@ public final class HandMobs {
     public static RegistryObject<EntityType<GildedOccultore>> GILDED;
     public static RegistryObject<EntityType<Believer>> BELIEVER;
     public static RegistryObject<EntityType<BellRinger>> BELL_RINGER;
-    /** Paimon (paimon/Paimon): Azazel's lieutenant, from "Cult of Azazel: Wrath of Paimon" (MIT; NOTICE-paimon.txt). Drawn by its own renderer. */
-    public static RegistryObject<EntityType<com.groid.cinematics.openhand.paimon.Paimon>> PAIMON;
 
     private HandMobs() {}
 
@@ -56,8 +54,7 @@ public final class HandMobs {
         GILDED = reg("gilded_occultore", GildedOccultore::new, 1.2F, 3.6F, GildedOccultore::attributes, 1.4F, 1.0F);
         BELIEVER = reg("believer", Believer::new, 0.6F, 1.9F, Believer::attributes, 1.0F, 0.5F);
         BELL_RINGER = reg("bell_ringer", BellRinger::new, 2.2F, 4.4F, BellRinger::attributes, 0.85F, 1.6F);
-        PAIMON = reg("paimon", com.groid.cinematics.openhand.paimon.Paimon::new, 1.1F, 3.3F, com.groid.cinematics.openhand.paimon.Paimon::attributes,
-                com.groid.cinematics.openhand.paimon.Paimon.ECHO_SCALE, 1.3F);
+        com.groid.cinematics.openhand.paimon.wop.WopBoot.init(modBus);              // Paimon (ported, openhand/paimon/wop; docs/PAIMON.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
         });
