@@ -24,6 +24,7 @@ import org.joml.Matrix4f;
 public final class SealVeil {
     private static final ResourceLocation FORCEFIELD = new ResourceLocation("textures/misc/forcefield.png");
     private static final double SHOW = 64, TILE = 8;
+    private static boolean logged;
     private static volatile int[] boxes = new int[0];
 
     private SealVeil() {}
@@ -41,9 +42,15 @@ public final class SealVeil {
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent e) {
         int[] b = boxes;
-        if (b.length == 0 || e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        if (b.length == 0 || e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
         Vec3 cam = e.getCamera().getPosition();
-        Matrix4f m = e.getPoseStack().last().pose();
+        // drawn exactly where and how vanilla draws the world border (right after this stage): the camera's rotation is already in the model-view matrix
+        // and the render target is the right one, so the vertices are plain camera-relative coordinates
+        Matrix4f m = new Matrix4f();
+        if (!logged) {
+            logged = true;
+            GroidCinematics.LOG.info("[sealveil] drawing, camera at {}", cam);
+        }
         float time = (System.currentTimeMillis() % 3000L) / 3000F;
         float pulse = 0.55F + 0.15F * Mth.sin((System.currentTimeMillis() % 4000L) / 4000F * Mth.TWO_PI);
         BufferBuilder bb = Tesselator.getInstance().getBuilder();

@@ -136,6 +136,16 @@ public final class MansionSeal {
         e.getAffectedBlocks().removeIf(pos -> sealedAt(l, pos) != null);
     }
 
+    // ------------------------------------------------------------------ no teleporting past a wall either: pearls and chorus fruit cannot land inside the mansion
+    @SubscribeEvent
+    public static void onTeleport(net.minecraftforge.event.entity.EntityTeleportEvent e) {
+        if (!(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.EnderPearl) && !(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.ChorusFruit)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || p.level().dimension() != Level.NETHER) return;
+        if (sealedAt(p.serverLevel(), BlockPos.containing(e.getTargetX(), e.getTargetY(), e.getTargetZ())) == null) return;
+        e.setCanceled(true);
+        p.displayClientMessage(Component.literal("\u00a74The veil turns you aside. Go in by the door."), true);
+    }
+
     // ------------------------------------------------------------------ nobody inside who may not be: put them back at once, and show the veil
     /** The sealed pieces' boxes around each player, refreshed once a second so the every-tick check is only box maths. */
     private static final Map<UUID, List<BoundingBox>> NEAR = new HashMap<>();

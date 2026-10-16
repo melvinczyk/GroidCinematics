@@ -64,15 +64,22 @@ final class SealShots {
             ServerLevel n = nether(p);
             int x = -104, z = 24, y = 100;
             for (; y > 20; y--) if (!n.getBlockState(new BlockPos(x, y, z)).isAir()) break;
+            for (int dz = -4; dz <= 4; dz++) for (int dy = 1; dy <= 8; dy++) n.setBlockAndUpdate(new BlockPos(x + 4, y + dy, z + dz), net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState());   // a wall in front of the veil, to see it hide
             p.teleportTo(n, x + 0.5, y + 1, z + 0.5, 270, 0);
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.NETHERITE_PICKAXE));
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.TNT, 16));
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.FLINT_AND_STEEL));
             log("ready: survival at " + p.blockPosition() + ", no apex kills; /gamemode creative to compare");
         });
-        AutoShot.wait(100);
+        AutoShot.wait(400);
         AutoShot.step((mc, p) -> {
             AutoShot.grab(mc, "seal_veil");
+            AutoShot.cmd(p, "tp @s -104 40 24 300 -10");
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "seal_veil_b");
             return true;
         });
     }
