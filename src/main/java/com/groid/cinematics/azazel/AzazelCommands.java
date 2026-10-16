@@ -55,12 +55,12 @@ public final class AzazelCommands {
                 .then(Commands.literal("seal")                    // the mansion's border, world-wide
                         .then(Commands.literal("off").executes(ctx -> {
                             MansionSeal.setOff(ctx.getSource().getServer(), true);
-                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is OFF: anyone may enter, dig and build there."), true);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is OFF: anyone may enter by the doors. The walls still cannot be dug, built into or blasted."), true);
                             return 1;
                         }))
                         .then(Commands.literal("on").executes(ctx -> {
                             MansionSeal.setOff(ctx.getSource().getServer(), false);
-                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is ON: only players who have felled every apex boss may enter, and nobody but creative/spectator may dig."), true);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is ON: only players who have felled every apex boss may enter (the walls cannot be dug, built into or blasted either way)."), true);
                             return 1;
                         }))
                         .then(Commands.literal("status").executes(ctx -> {

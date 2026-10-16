@@ -64,7 +64,6 @@ final class SealShots {
             ServerLevel n = nether(p);
             int x = -104, z = 24, y = 100;
             for (; y > 20; y--) if (!n.getBlockState(new BlockPos(x, y, z)).isAir()) break;
-            for (int dz = -4; dz <= 4; dz++) for (int dy = 1; dy <= 8; dy++) n.setBlockAndUpdate(new BlockPos(x + 4, y + dy, z + dz), net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState());   // a wall in front of the veil, to see it hide
             p.teleportTo(n, x + 0.5, y + 1, z + 0.5, 270, 0);
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.NETHERITE_PICKAXE));
             p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.TNT, 16));
@@ -134,7 +133,7 @@ final class SealShots {
         srv(p -> {                                                    // A: a survival player teleported into the sealed piece is put back out
             if (box == null) return;
             p.setGameMode(GameType.SURVIVAL);
-            p.teleportTo(nether(p), box.minX() - 6, box.minY() + 2, box.minZ() - 6, 0, 0);
+            p.teleportTo(nether(p), -130, 33, 24, 0, 0);
         });
         AutoShot.wait(30);
         srv(p -> {
@@ -167,6 +166,10 @@ final class SealShots {
                 var res = p.gameMode.useItemOn(p, n, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(door), net.minecraft.core.Direction.UP, door, false));
                 log("D door use: " + res + " -> " + (res == net.minecraft.world.InteractionResult.FAIL ? "PASS" : "FAIL"));
             } else log("D door: none found in this piece");
+            MansionSeal.setOff(p.getServer(), true);                  // gate switched off: the walls must still hold
+            boolean r2 = p.gameMode.destroyBlock(solid);
+            log("B2 survival dig with the gate OFF: destroyBlock=" + r2 + " still there=" + (n.getBlockState(solid) == before) + " -> " + (n.getBlockState(solid) == before ? "PASS" : "FAIL"));
+            MansionSeal.setOff(p.getServer(), false);
             p.setGameMode(GameType.CREATIVE);
             p.teleportTo(n, solid.getX() + 0.5, solid.getY() + 1, solid.getZ() + 0.5, 0, 0);
             boolean c = p.gameMode.destroyBlock(solid);

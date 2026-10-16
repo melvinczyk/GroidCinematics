@@ -65,7 +65,10 @@ public final class MansionSeal {
         return off;
     }
 
-    /** Switches the seal (border, break/place/blast protection, door and teleport rules, ejection) off or on, saved in the world's ledger. */
+    /**
+     * Switches the entry gate off or on, saved in the world's ledger: off lifts only the border, the doors' refusal and the ejection, so anyone may walk in by the doors.
+     * The walls themselves never come down: nobody but creative / spectator digs, builds or blasts into the mansion, and no pearl or chorus fruit lands in it.
+     */
     public static void setOff(net.minecraft.server.MinecraftServer server, boolean value) {
         if (value) AzazelLedger.set(server, OFF_FLAG);
         else AzazelLedger.clear(server, OFF_FLAG);
@@ -111,7 +114,7 @@ public final class MansionSeal {
     }
 
     private static boolean mayPass(ServerPlayer p) {
-        return exempt(p) || ApexGate.apexLeft(p) == 0;
+        return exempt(p) || off || ApexGate.apexLeft(p) == 0;
     }
 
     private static void deny(ServerPlayer p, BlockPos at) {
@@ -139,7 +142,6 @@ public final class MansionSeal {
     // ------------------------------------------------------------------ no digging, building or blasting in: the door is the way
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (off) return;
         if (exempt(e.getPlayer()) || !(e.getLevel() instanceof ServerLevel l) || sealedAt(l, e.getPos()) == null) return;
         e.setCanceled(true);
         if (e.getPlayer() instanceof ServerPlayer p)
@@ -148,14 +150,12 @@ public final class MansionSeal {
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {
-        if (off) return;
         if (e.getEntity() instanceof Player p && (exempt(p) || p instanceof ServerPlayer sp && mayPass(sp))) return;
         if (e.getLevel() instanceof ServerLevel l && sealedAt(l, e.getPos()) != null) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onExplode(ExplosionEvent.Detonate e) {
-        if (off) return;
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.NETHER) return;
         e.getAffectedBlocks().removeIf(pos -> sealedAt(l, pos) != null);
     }
@@ -163,7 +163,6 @@ public final class MansionSeal {
     // ------------------------------------------------------------------ no teleporting past a wall either: pearls and chorus fruit cannot land inside the mansion
     @SubscribeEvent
     public static void onTeleport(net.minecraftforge.event.entity.EntityTeleportEvent e) {
-        if (off) return;
         if (!(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.EnderPearl) && !(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.ChorusFruit)) return;
         if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || p.level().dimension() != Level.NETHER) return;
         if (sealedAt(p.serverLevel(), BlockPos.containing(e.getTargetX(), e.getTargetY(), e.getTargetZ())) == null) return;
@@ -244,7 +243,7 @@ public final class MansionSeal {
                     }
                 }
             }
-            if (out != null && l.hasChunkAt(out)) {
+            if (out != null) {
                 int y = out.getY();
                 for (int dy = 0; dy < 48; dy++) {                                                  // down to the nearest floor with room above
                     BlockPos f = out.below(dy);

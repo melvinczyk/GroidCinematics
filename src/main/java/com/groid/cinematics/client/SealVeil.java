@@ -26,6 +26,46 @@ public final class SealVeil {
     private static final double SHOW = 64, TILE = 8;
     private static final boolean DEBUG = "mansionsealdebug".equals(System.getProperty("groidcine.autoshot", ""));
     private static boolean logged;
+    /** The Traphive's veins (netherman's own textures, read at runtime): one tile of its red weave with its seven glowing frames laid over it. Null: fall back to the force field. */
+    private static ResourceLocation[] frames;
+    private static boolean framesTried;
+
+    private static void loadFrames() {
+        framesTried = true;
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        var rm = mc.getResourceManager();
+        try {
+            net.minecraft.server.packs.resources.Resource baseRes = rm.getResource(new ResourceLocation("netherman", "textures/block/traphive.png")).orElseThrow();
+            com.mojang.blaze3d.platform.NativeImage base;
+            try (var in = baseRes.open()) {
+                base = com.mojang.blaze3d.platform.NativeImage.read(in);
+            }
+            final int ox = 0, oy = 16, size = 16;                                                     // a tile of the weave (it repeats every 16 px)
+            ResourceLocation[] out = new ResourceLocation[7];
+            for (int f = 0; f < 7; f++) {
+                com.mojang.blaze3d.platform.NativeImage emis;
+                try (var in = rm.getResource(new ResourceLocation("netherman", "textures/block/traphive_emissive_" + f + ".png")).orElseThrow().open()) {
+                    emis = com.mojang.blaze3d.platform.NativeImage.read(in);
+                }
+                var img = new com.mojang.blaze3d.platform.NativeImage(size, size, false);
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++) {
+                        int bc = base.getPixelRGBA(ox + x, oy + y), ec = emis.getPixelRGBA(ox + x, oy + y);
+                        float ea = (ec >>> 24 & 255) / 255F;
+                        int r = Math.min(255, (bc & 255) + Math.round((ec & 255) * ea * 1.4F));
+                        int g = Math.min(255, (bc >> 8 & 255) + Math.round((ec >> 8 & 255) * ea * 1.4F));
+                        int b = Math.min(255, (bc >> 16 & 255) + Math.round((ec >> 16 & 255) * ea * 1.4F));
+                        img.setPixelRGBA(x, y, 0xFF000000 | b << 16 | g << 8 | r);
+                    }
+                emis.close();
+                out[f] = mc.getTextureManager().register("groidcinematics_seal_veil_" + f, new net.minecraft.client.renderer.texture.DynamicTexture(img));
+            }
+            base.close();
+            frames = out;
+        } catch (Exception ex) {
+            GroidCinematics.LOG.warn("[sealveil] no Traphive texture, using the force field: {}", ex.toString());
+        }
+    }
     private static volatile int[] boxes = new int[0];
 
     private SealVeil() {}
@@ -60,7 +100,10 @@ public final class SealVeil {
         RenderSystem.enableDepthTest();                                                            // blocks must hide the border (and the part of it under the ground)
         RenderSystem.depthFunc(515);
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        RenderSystem.setShaderTexture(0, FORCEFIELD);
+        if (!framesTried) loadFrames();
+        long now = System.currentTimeMillis();
+        int step = (int) (now / 110 % 12);                                                         // the veins pulse through their seven frames and back
+        RenderSystem.setShaderTexture(0, frames != null ? frames[step < 7 ? step : 12 - step] : FORCEFIELD);
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         RenderSystem.enablePolygonOffset();
@@ -87,7 +130,7 @@ public final class SealVeil {
                         float alpha = DEBUG ? 0.55F : (float) Mth.clamp((SHOW - dist) / SHOW * 1.4, 0, 1) * pulse;
                         boolean alt = DEBUG && ((int) Math.floor(a / TILE) + (int) Math.floor(y / TILE)) % 2 == 0;
                         if (alpha <= 0.01F) continue;
-                        float u0 = (float) (a * 0.25 % 1.0) + time, u1 = u0 + (float) ((a1 - a) * 0.25), v0 = (float) (y * 0.25 % 1.0) + time, v1 = v0 + (float) ((yy - y) * 0.25);
+                        float uv = frames != null ? 0.5F : 0.25F, u0 = (float) (a * uv % 1.0) + time * 0.5F, u1 = u0 + (float) ((a1 - a) * uv), v0 = (float) (y * uv % 1.0) - time, v1 = v0 + (float) ((yy - y) * uv);
                         double xa = xFace ? fixed : a, za = xFace ? a : fixed, xb = xFace ? fixed : a1, zb = xFace ? a1 : fixed;
                         vtx(bb, m, xa - cam.x, y - cam.y, za - cam.z, u0, v0, alpha, alt);
                         vtx(bb, m, xb - cam.x, y - cam.y, zb - cam.z, u1, v0, alpha, alt);
@@ -108,6 +151,6 @@ public final class SealVeil {
     }
 
     private static void vtx(BufferBuilder bb, Matrix4f m, double x, double y, double z, float u, float v, float a, boolean alt) {
-        bb.vertex(m, (float) x, (float) y, (float) z).uv(u, v).color(alt ? 0.1F : 0.75F, alt ? 0.8F : 0.07F, 0.09F, a).endVertex();
+        bb.vertex(m, (float) x, (float) y, (float) z).uv(u, v).color(alt ? 0.1F : frames != null ? 1F : 0.75F, alt ? 0.8F : frames != null ? 1F : 0.07F, alt ? 0.09F : frames != null ? 1F : 0.09F, a).endVertex();
     }
 }
