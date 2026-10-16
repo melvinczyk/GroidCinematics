@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  */
 public final class PaladinPower extends ArmorPower {
-    private static final float BLADE = 12F;
+    static final float BLADE = 12F;
 
     @Override
     public boolean has(int slot) {
@@ -140,7 +140,7 @@ public final class PaladinPower extends ArmorPower {
     }
 
     /** {@code n} blades fall on and round {@code v}, starting {@code delay} ticks from now. */
-    private static void rain(ServerLevel level, ServerPlayer p, LivingEntity v, int n, int delay) {
+    static void rain(ServerLevel level, ServerPlayer p, LivingEntity v, int n, int delay) {
         for (int i = 0; i < n; i++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = i == 0 ? 0 : 0.8 + level.random.nextDouble() * 1.2;
             blade(level, p, v.getX() + Math.cos(a) * r, v.getZ() + Math.sin(a) * r, v.getY() - 4, v.getY() + 2, (float) a, delay + i * 3, true);
@@ -148,7 +148,7 @@ public final class PaladinPower extends ArmorPower {
     }
 
     /** One of the curse's blades at (x, z), on the floor between {@code minY} and {@code maxY} (none if there is no floor there). */
-    private static void blade(ServerLevel level, ServerPlayer p, double x, double z, double minY, double maxY, float rot, int delay, boolean falling) {
+    static void blade(ServerLevel level, ServerPlayer p, double x, double z, double minY, double maxY, float rot, int delay, boolean falling) {
         Double y = floorY(level, x, z, minY, maxY);
         if (y == null) return;
         if (falling) level.addFreshEntity(Powers.own(new FallingSoulBladeEntity(level, x, y, z, rot, delay, p, BLADE, false), p));
@@ -157,7 +157,7 @@ public final class PaladinPower extends ArmorPower {
 
     /** The top of the first solid floor at (x, z) going down from {@code maxY} to {@code minY}, or null. */
     @Nullable
-    private static Double floorY(ServerLevel level, double x, double z, double minY, double maxY) {
+    static Double floorY(ServerLevel level, double x, double z, double minY, double maxY) {
         BlockPos at = BlockPos.containing(x, maxY, z);
         while (at.getY() >= Mth.floor(minY) - 1) {
             BlockPos below = at.below();

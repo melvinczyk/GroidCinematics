@@ -23,6 +23,12 @@ public final class LegendaryCompat {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.obliterator.ObliteratorDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.paladin.PaladinDirector.class);
         com.groid.cinematics.armor.power.Powers.register("paladin", new com.groid.cinematics.legendary.paladin.PaladinPower());
+        // the Soul Great Sword, his own: his spin and his smash
+        com.groid.cinematics.weapon.Weapons.register(new ResourceLocation("legendary_monsters", "soul_great_sword"),
+                new com.groid.cinematics.legendary.paladin.SoulGreatSwordArt());
+        // the Knight's Sword, the old Paladin's blade: his old combo, and the stab
+        com.groid.cinematics.weapon.Weapons.register(new ResourceLocation("legendary_monsters", "knights_sword"),
+                new com.groid.cinematics.legendary.paladin.KnightSwordArt());
         com.groid.cinematics.legendary.host.BeastHost.init(modBus);
         com.groid.cinematics.legendary.host.CharredHost.init(modBus);
         if (System.getProperty("groidcine.debug") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ObliteratorCommands.class);
@@ -40,6 +46,12 @@ public final class LegendaryCompat {
             com.groid.cinematics.client.dev.AutoShot.world = "paladin_arena";
             com.groid.cinematics.client.dev.AutoShot.flat = true;
         }
+        // the Soul Great Sword in its two states (the mod's own model; the Omen's red and lit), at the mod's own size in a player's hands
+        com.groid.cinematics.weapon.client.WeaponModels.json(new ResourceLocation("legendary_monsters", "soul_great_sword"),
+                com.groid.cinematics.GroidCinematics.id("item/weapon/soul_great_sword"), com.groid.cinematics.GroidCinematics.id("item/weapon/soul_great_sword_omen"));
+        com.groid.cinematics.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#0", "minecraft:soul_lantern", "minecraft:anvil");
+        com.groid.cinematics.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#1", "minecraft:redstone_torch", "minecraft:arrow");
+        com.groid.cinematics.weapon.client.WeaponHud.marks("legendary_monsters:knights_sword#0", "minecraft:iron_sword", "minecraft:iron_chain");
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.legendary.paladin.client.PaladinClientEvents.class);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it

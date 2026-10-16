@@ -44,7 +44,7 @@ def write_json(rel, data):
 
 # ---------------------------------------------------------------- Helvar
 # His sword hangs off his right forearm: arm_R > sword (the grip, rotated so the blade points away from the hand) > sword6 (the cubes).
-HELVAR_GRIP = (-27, 41, 91)   # the sword bone's pivot: where his fist closes on it
+HELVAR_GRIP = (-27, 41, 91 + 13)   # his fist closes on the middle of the handle (the sword bone's pivot, 91, is its butt end)
 
 
 def rot(v, deg):

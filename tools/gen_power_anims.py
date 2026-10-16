@@ -480,6 +480,38 @@ a.pose(1.4, right_arm=(-22, 0, 10), left_arm=(-22, 0, -10), torso=(36, 0, 0), bo
 a.rest(1.8)
 A['ember_rupture'] = a
 
+# ---------------------------------------------------------------- the Paladin's blades: his own clips, retargeted (paladin_retarget.py)
+# name: ([(his clip class, field, from s, to s)], speed over his pace, seconds the last frame is held). The server's beats for each move are
+# his own ticks divided by the speed (see SoulGreatSwordArt, KnightSwordArt). Each clip runs as long as his goal for it does.
+PALADIN_SPEED = 1.25
+RETARGET = {
+    'soul_sword_spin': ([('3', 'SideRollSpinSlash2', 0, 4.88)], PALADIN_SPEED, 0),
+    'soul_sword_jump': ([('2', 'JumpPre', 0, 1.2), ('2', 'JumpFall', 0, 0)], PALADIN_SPEED, 2.5),
+    'soul_sword_smash': ([('2', 'JumpSlamLonger', 0, 3.25)], PALADIN_SPEED, 0),
+    'soul_sword_omen_slash': ([('1', 'DoubleSlashSlamVisual2', 0, 3.46)], PALADIN_SPEED, 0),
+    'soul_sword_daggers': ([('3', 'throw5', 0, 3.5)], PALADIN_SPEED, 0),
+    'knight_double_slash': ([('1', 'DoubleSlashVisualEnd4', 0, 3.4)], PALADIN_SPEED, 0),
+    'knight_flip_smash': ([('2', 'flipSmashCut', 0, 1.63), ('2', 'flipSmashEnd', 0, 1.04)], PALADIN_SPEED, 0),
+}
+
+
+def retargeted(spec):
+    import paladin_retarget as R
+    parts, speed, hold = spec
+    length, tracks = R.retarget(parts, speed, hold)
+    a = Anim(length)
+    for bone, keys in tracks.items():
+        for t, v in keys:
+            if bone == 'body_pos':
+                a.p('body', t, *v, ease='linear')
+            else:
+                a.r(bone, t, *v, ease='linear')
+    return a
+
+
+for _name, _spec in RETARGET.items():
+    A[_name] = retargeted(_spec)
+
 
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}

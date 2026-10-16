@@ -45,7 +45,7 @@ final class BfbClient {
         var sword = new ResourceLocation("block_factorys_bosses", "knight_sword");
         String tex = "textures/entity/knight_boss";
         com.groid.cinematics.weapon.client.WeaponModels.geo(sword, com.groid.cinematics.GroidCinematics.id("item/weapon/helvar_sword"),
-                new com.groid.cinematics.weapon.client.GeoWeapon(com.groid.cinematics.GroidCinematics.id("geo/weapon/helvar_sword.geo.json"), 0.38F,
+                new com.groid.cinematics.weapon.client.GeoWeapon(com.groid.cinematics.GroidCinematics.id("geo/weapon/helvar_sword.geo.json"), 1.0F,
                         new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + ".png"), new ResourceLocation("block_factorys_bosses", tex + "_phase2.png")},
                         new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + "_emissive.png"),
                                 new ResourceLocation("block_factorys_bosses", tex + "_phase2_emissive.png")}));

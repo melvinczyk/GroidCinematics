@@ -91,6 +91,9 @@ dependencies {
     runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
     // the armor powers' player animations (armor/power/client/PowerAnims; used only when the library is installed)
     compileOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
+    // Better Combat (and the Cloth Config it needs), dev client only: the boss weapons' weapon_attributes and swings tested with it
+    runtimeOnly fg.deobf("local:bettercombat-forge:${bettercombat_version}")
+    runtimeOnly fg.deobf("local:cloth-config:${clothconfig_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {
