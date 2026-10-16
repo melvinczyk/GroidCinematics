@@ -53,6 +53,7 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 | Boros (head) | Serpent's Breath: 2 s flame cone | Arrow Hail: marked vertex arrows rain on every foe near | | |
 | Nameless Guardian | Guardian Blades: two waves of EEEAB ground blades | Guardian Laser: EEEAB's beam from the eyes, 5 s | | |
 | Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | |
+| Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks) | Fire and lava do not hurt |
 | Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
 
 **Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
