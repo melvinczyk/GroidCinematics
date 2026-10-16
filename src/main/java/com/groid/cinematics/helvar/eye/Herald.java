@@ -47,7 +47,7 @@ import java.util.UUID;
 public final class Herald {
     private static final String NAME = "groid_helvar_edicts", TAG = "GroidHerald", AT = "GroidHeraldAt", STATE = "GroidHeraldState", FROM = "GroidHeraldWhen";
     private static final UUID RANGE_ID = UUID.fromString("5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301");
-    private static final int DUSK = 13000, ROLL_AT = 13500, ROLL_END = 17000, READ_TICKS = 20 * 14;
+    private static final int ROLL_FROM = 12000, DUSK = 13000, ROLL_AT = 13500, ROLL_END = 17000, READ_TICKS = 20 * 14;
     /** The Edict on the Undead Army (bible III.6.3), a page turned at each line (the Wisp reads it out). */
     static final String[] LINES = {"The drums will be beaten at dusk", "and the column will walk until it finds a village.", "What it takes, it keeps.", "What it loses, I will write again.", "- the closed eye"};
 
@@ -98,8 +98,13 @@ public final class Herald {
         long t = level.getDayTime() % 24000L, now = level.getGameTime();
         Data d = data(server);
         if (t >= ROLL_AT && t <= 22000 && Regard.gate(server) && level.getDifficulty() != Difficulty.PEACEFUL) march(level, d);
-        for (var en : level.getAllEntities()) if (en instanceof Mob m && m.isAlive() && herald(m)) walk(level, m, now);
-        if (t < ROLL_AT || t > ROLL_END || d.rolledDay == level.getDayTime() / 24000L || CineConfig.HERALD_CHANCE.get() <= 0 || !Regard.gate(server)
+        boolean any = false;
+        for (var en : level.getAllEntities()) if (en instanceof Mob m && m.isAlive() && herald(m)) {
+            walk(level, m, now);
+            any = true;
+        }
+        walking = any;
+        if (t < ROLL_FROM || t > ROLL_END || d.rolledDay == level.getDayTime() / 24000L || CineConfig.HERALD_CHANCE.get() <= 0 || !Regard.gate(server)
                 || level.getDifficulty() == Difficulty.PEACEFUL || server.getTickCount() % 200 != 11) return;            // looked for every 10 s through the window
         // the night's roll is spent only once someone is out near a village: before, a night with nobody outdoors by one at the first check was lost
         List<ServerPlayer> ps = new ArrayList<>();
@@ -225,6 +230,15 @@ public final class Herald {
     }
 
     // ------------------------------------------------------------------ cutting it down
+
+    /** A Herald is on its way to a village (no sleeping it away: the roll is made from sunset, before beds work). */
+    private static boolean walking;
+
+    @SubscribeEvent
+    public static void sleep(net.minecraftforge.event.entity.player.PlayerSleepInBedEvent e) {
+        if (walking && e.getEntity() instanceof ServerPlayer p && p.getServer() != null && p.level() == p.getServer().overworld())
+            e.setResult(net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_SAFE);
+    }
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {

@@ -31,7 +31,7 @@ import java.util.List;
 public final class Fetching {
     private static final String NAME = "groid_helvar_fetching";
     /** Night, by the Overworld clock: dusk is at 13000 and the dawn begins at 23000. The roll comes a little after dusk. */
-    private static final int DUSK = 13000, ROLL_AT = 13500, DAWN = 23000;
+    private static final int ROLL_FROM = 12000, DUSK = 13000, ROLL_AT = 13500, DAWN = 23000;
 
     private Fetching() {}
 
@@ -39,6 +39,8 @@ public final class Fetching {
         public boolean active;
         public int kills;
         public long startedAt = -1_000_000, rolledDay = -1;
+        /** The day whose night the dusk roll gave the Fetching (it begins at ROLL_AT); -1 none. */
+        public long pendingDay = -1;
 
         static Data load(CompoundTag t) {
             Data d = new Data();
@@ -46,6 +48,7 @@ public final class Fetching {
             d.kills = t.getInt("kills");
             d.startedAt = t.getLong("startedAt");
             d.rolledDay = t.getLong("rolledDay");
+            d.pendingDay = t.contains("pendingDay") ? t.getLong("pendingDay") : -1;
             return d;
         }
 
@@ -55,6 +58,7 @@ public final class Fetching {
             t.putInt("kills", kills);
             t.putLong("startedAt", startedAt);
             t.putLong("rolledDay", rolledDay);
+            t.putLong("pendingDay", pendingDay);
             return t;
         }
     }
@@ -91,12 +95,18 @@ public final class Fetching {
         }
         if (!CineConfig.FETCHING_ENABLED.get() || CineConfig.FETCHING_CHANCE.get() <= 0) return;
         long t = tod(level), day = level.getDayTime() / 24000L;
-        if (t < ROLL_AT || t > DAWN - 2000 || d.rolledDay == day) return;                 // once a night, early in it
         if (level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;  // not spent until someone is there to hunt
+        if (d.pendingDay == day && t >= ROLL_AT && t <= DAWN - 2000) {                      // the night the roll gave it
+            d.pendingDay = -1;
+            d.setDirty();
+            start(server);
+            return;
+        }
+        if (t < ROLL_FROM || t > DAWN - 2000 || d.rolledDay == day) return;              // once a night, from sunset (before anyone can sleep it away)
         d.rolledDay = day;
         d.setDirty();
         if (level.getGameTime() - d.startedAt < 24000L * CineConfig.FETCHING_COOLDOWN_DAYS.get()) return;
-        if (level.random.nextDouble() < CineConfig.FETCHING_CHANCE.get()) start(server);
+        if (level.random.nextDouble() < CineConfig.FETCHING_CHANCE.get()) d.pendingDay = day;
     }
 
     /** Begins it now (the dusk's roll, or a command). */
@@ -174,6 +184,14 @@ public final class Fetching {
             level.playSound(null, at, SoundEvents.WOLF_GROWL, SoundSource.HOSTILE, 2.0F, 0.32F);
             level.playSound(null, at, SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1.2F, 0.5F);
         }
+    }
+
+    /** No sleeping through a night its roll has claimed, or while it runs: the roll is made at sunset, before beds work (12542). */
+    @SubscribeEvent
+    public static void sleep(net.minecraftforge.event.entity.player.PlayerSleepInBedEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.getServer() == null || p.level() != p.getServer().overworld()) return;
+        Data d = data(p.getServer());
+        if (d.active || d.pendingDay == p.level().getDayTime() / 24000L) e.setResult(net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_SAFE);
     }
 
     @SubscribeEvent
