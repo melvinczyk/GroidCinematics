@@ -64,8 +64,12 @@ public final class TremorBoss {
     public static final String NAME = "X9v3mQzT";
     /** The Ultra look (black and violet) rides a scoreboard team: teams sync to every client. */
     public static final String ULTRA_TEAM = "groid_tz_ultra";
+    /** The charred grey look (phase two), and the frozen one (staggered). */
+    public static final String ASH_TEAM = "groid_tz_ash", STAGGER_TEAM = "groid_tz_stagger";
+    private static final String PHASE = "GroidTzPhase";
     private static final String BOSS = "GroidTzBoss", ULTRA = "GroidTzUltra", HELD = "GroidCineHeld", PULSE_CD = "GroidTzPulseCd", PULSE = "GroidTzPulse";
     private static final UUID ULTRA_SPEED = UUID.fromString("6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11");
+    private static final UUID ASH_SPEED = UUID.fromString("a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33");
     private static final UUID ULTRA_DAMAGE = UUID.fromString("0b9d4e33-52aa-4f6e-8c07-91e2d4f6b822");
     private static final float ULTIMATE_HEALTH = 1425F;
     private static final ResourceLocation IMMORTALITY = new ResourceLocation("angrytremorzilla", "immortality");
@@ -96,21 +100,43 @@ public final class TremorBoss {
         }
     }
 
-    /** Both sides: drawn black and violet (Ultra, or flickering into it). */
-    public static boolean ultraLook(Entity e) {
-        return e.getTeam() != null && ULTRA_TEAM.equals(e.getTeam().getName());
+    /** Both sides: 0 green, 1 charred grey (phase two), 2 red-veined (Ultra, or flickering into it), 3 frozen (staggered). */
+    public static int look(Entity e) {
+        if (e.getTeam() == null) return 0;
+        String n = e.getTeam().getName();
+        return STAGGER_TEAM.equals(n) ? 3 : ULTRA_TEAM.equals(n) ? 2 : ASH_TEAM.equals(n) ? 1 : 0;
     }
 
-    static void setUltraLook(TremorzillaEntity m, boolean on) {
-        if (ultraLook(m) == on) return;
+    public static boolean ultraLook(Entity e) {
+        return look(e) == 2;
+    }
+
+    /** 1 to 3: green, ash (under two thirds health), Ultra (under a third). */
+    public static int phase(TremorzillaEntity m) {
+        return isUltra(m) ? 3 : Math.max(1, m.getPersistentData().getInt(PHASE));
+    }
+
+    private static void setTeam(TremorzillaEntity m, @Nullable String name) {
         Scoreboard board = m.level().getScoreboard();
-        if (on) {
-            PlayerTeam team = board.getPlayerTeam(ULTRA_TEAM);
-            if (team == null) team = board.addPlayerTeam(ULTRA_TEAM);
-            board.addPlayerToTeam(m.getStringUUID(), team);
-        } else {
+        PlayerTeam now = board.getPlayersTeam(m.getStringUUID());
+        if (now != null && now.getName().equals(name)) return;
+        if (name == null) {
             board.removePlayerFromTeam(m.getStringUUID());
+            return;
         }
+        PlayerTeam team = board.getPlayerTeam(name);
+        if (team == null) team = board.addPlayerTeam(name);
+        board.addPlayerToTeam(m.getStringUUID(), team);
+    }
+
+    /** The look its state calls for: frozen while staggered, else by phase. */
+    static void applyLook(TremorzillaEntity m) {
+        setTeam(m, TremorAttacks.staggered(m) ? STAGGER_TEAM : isUltra(m) ? ULTRA_TEAM : phase(m) >= 2 ? ASH_TEAM : null);
+    }
+
+    /** The Ultra transformation scene flickers between the two looks. */
+    static void setUltraLook(TremorzillaEntity m, boolean on) {
+        setTeam(m, on ? ULTRA_TEAM : phase(m) >= 2 ? ASH_TEAM : null);
     }
 
     // ------------------------------------------------------------------ size (both sides)
@@ -185,7 +211,10 @@ public final class TremorBoss {
                 m.setAnimationTick(0);
             }
             if (t >= b.core && t < b.melt) m.setCharge(1000);
-            if (t == b.melt) meltFx(level, m.position(), m.getBbWidth());
+            if (t == b.melt) {
+                meltFx(level, m.position(), m.getBbWidth());
+                TremorAttacks.chain(level, m, 14, 3);
+            }
         }, null);
         scene.setSubject(m);
     }
@@ -211,12 +240,14 @@ public final class TremorBoss {
             }
             bar(level, m);
             if (m.getPersistentData().contains(HELD) || inScene(m)) continue;
-            if (isUltra(m)) setUltraLook(m, true);
+            if (m.tickCount % 10 == 0) applyLook(m);
             ultimate(m);
-            if (!isUltra(m) && m.getHealth() <= m.getMaxHealth() * 0.5F) {
+            float hp = m.getHealth() / m.getMaxHealth();
+            if (!isUltra(m) && hp <= 0.33F) {
                 startUltra(level, m);
                 continue;
             }
+            if (phase(m) == 1 && hp <= 0.66F) startAsh(level, m);
             hunt(m);
         }
     }
@@ -250,6 +281,13 @@ public final class TremorBoss {
     private static void hunt(TremorzillaEntity m) {
         boolean ultra = isUltra(m);
         LivingEntity target = m.getTarget();
+        // relentless: with no target it picks the nearest player in range
+        if ((target == null || !target.isAlive()) && m.level() instanceof ServerLevel sl && m.tickCount % 20 == 0) {
+            Player near = sl.getNearestPlayer(m, 120);
+            if (near != null && !near.isCreative() && !near.isSpectator()) m.setTarget(near);
+        }
+        boolean busy = m.level() instanceof ServerLevel sl2 && TremorAttacks.tick(sl2, m, target, phase(m));
+        if (busy) return;
         if (target != null && target.isAlive() && m.isInWaterOrBubble() && !m.isVehicle()) {
             Vec3 to = target.getEyePosition().subtract(m.position().add(0, m.getBbHeight() * 0.3, 0));
             if (to.lengthSqr() > 16) {
@@ -309,7 +347,7 @@ public final class TremorBoss {
         level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 8F, ultra ? 0.7F : 0.9F);
     }
 
-    private static void release(ServerLevel level, TremorzillaEntity m, boolean ultra, @Nullable LivingEntity target) {
+    static void release(ServerLevel level, TremorzillaEntity m, boolean ultra, @Nullable LivingEntity target) {
         double reach = 10 + m.getBbWidth() * 1.2;
         float dmg = ultra ? 30F : 20F;
         Vec3 c = m.position();
@@ -350,6 +388,12 @@ public final class TremorBoss {
         }
     }
 
+    /** A blast at {@code at}, marked until game time {@code when}. */
+    static void strike(ServerLevel level, Vec3 at, long when, TremorzillaEntity by) {
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(at.x), Mth.floor(at.z));
+        STRIKES.add(new Strike(level, new Vec3(at.x, y, at.z), when, by));
+    }
+
     private record Strike(ServerLevel level, Vec3 at, long when, TremorzillaEntity by) {}
 
     private static final List<Strike> STRIKES = new ArrayList<>();
@@ -376,7 +420,7 @@ public final class TremorBoss {
         level.sendParticles(ParticleTypes.GLOW, c.x, c.y + 2, c.z, 200, width * 0.6, 4, width * 0.6, 0.6);
     }
 
-    private static SoundEvent sound(String id) {
+    static SoundEvent sound(String id) {
         SoundEvent e = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("alexscaves", id));
         return e != null ? e : SoundEvents.GENERIC_EXPLODE;
     }
@@ -456,6 +500,7 @@ public final class TremorBoss {
 
     static void startUltra(ServerLevel level, TremorzillaEntity m) {
         m.getPersistentData().putBoolean(ULTRA, true);
+        m.getPersistentData().putInt(PHASE, 3);
         m.getPersistentData().remove(PULSE);
         if (!CineConfig.on(CineConfig.TREMORZILLA)) {
             empower(m);
@@ -493,6 +538,19 @@ public final class TremorBoss {
         scene.setSubject(m);
     }
 
+    /** Two thirds health: it roars, the pulse goes off with a chain of blasts behind it, and it is charred grey and faster. */
+    private static void startAsh(ServerLevel level, TremorzillaEntity m) {
+        m.getPersistentData().putInt(PHASE, 2);
+        applyLook(m);
+        AttributeInstance speed = m.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null && speed.getModifier(ASH_SPEED) == null)
+            speed.addPermanentModifier(new AttributeModifier(ASH_SPEED, "Groid Tremorzilla Ash", 0.2, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
+        m.setAnimationTick(0);
+        release(level, m, false, m.getTarget());
+        TremorAttacks.chain(level, m, 8, 5);
+    }
+
     private static void empower(TremorzillaEntity m) {
         AttributeInstance speed = m.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null && speed.getModifier(ULTRA_SPEED) == null)
@@ -501,7 +559,7 @@ public final class TremorBoss {
         if (dmg != null && dmg.getModifier(ULTRA_DAMAGE) == null)
             dmg.addPermanentModifier(new AttributeModifier(ULTRA_DAMAGE, "Groid Tremorzilla Ultra", 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL));
         m.setCharge(1000);
-        setUltraLook(m, true);
+        applyLook(m);
     }
 
     private static void freeze(TremorzillaEntity m, float yaw) {

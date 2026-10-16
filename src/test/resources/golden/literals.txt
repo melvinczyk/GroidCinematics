@@ -1607,6 +1607,7 @@
 1	Greatest strength a camp can grow to (1-4: more banners and garrison with each).
 1	Green it is. Don't call me a slime.
 1	Green. Cosy. A bit creeper, but cosy.
+1	Groid Tremorzilla Ash
 2	Groid Tremorzilla Ultra
 1	Groid ledger
 1	GroidAlpha
@@ -1723,6 +1724,7 @@
 1	GroidTableau
 1	GroidTitheAt
 1	GroidTzBoss
+1	GroidTzPhase
 1	GroidTzPulse
 1	GroidTzPulseCd
 1	GroidTzUltra
@@ -4251,6 +4253,7 @@
 1	a thrown trident calls lightning in a storm.
 2	a village
 1	a water creature
+1	a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33
 3	aarch64
 2	abcdefghijklmnopqrstuvwxyz
 1	abilities
@@ -6837,6 +6840,8 @@
 1	groid_pursuer
 1	groid_rider
 2	groid_standard
+1	groid_tz_ash
+1	groid_tz_stagger
 1	groid_tz_ultra
 1	groid_wisp
 1	groid_wisp_owned
@@ -10925,20 +10930,25 @@
 3	tremor_ultra
 3	tremor_wake
 7	tremorzilla
-1	tremorzilla_beam_start
-1	tremorzilla_charge_normal
+1	tremorzilla_ash
+1	tremorzilla_ash_glow
+1	tremorzilla_ash_glow_powered
+2	tremorzilla_beam_start
+4	tremorzilla_charge_normal
+1	tremorzilla_ember
+1	tremorzilla_ember_beam_end_0
+1	tremorzilla_ember_beam_end_1
+1	tremorzilla_ember_beam_end_2
+1	tremorzilla_ember_beam_inner
+1	tremorzilla_ember_beam_outer
+1	tremorzilla_ember_empty
+1	tremorzilla_ember_glow
+1	tremorzilla_ember_glow_powered
+1	tremorzilla_frozen
 1	tremorzilla_scale
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
-1	tremorzilla_stomp_attack
-1	tremorzilla_ultra
-1	tremorzilla_ultra_beam_end_0
-1	tremorzilla_ultra_beam_end_1
-1	tremorzilla_ultra_beam_end_2
-1	tremorzilla_ultra_beam_inner
-1	tremorzilla_ultra_beam_outer
-1	tremorzilla_ultra_glow
-1	tremorzilla_ultra_glow_powered
+3	tremorzilla_stomp_attack
 1	trick
 1	tricks
 2	trident

@@ -5,6 +5,7 @@ import com.groid.cinematics.compat.alexscaves.lux.LuxCommands;
 import com.groid.cinematics.compat.alexscaves.lux.LuxDirector;
 import com.groid.cinematics.compat.alexscaves.lux.client.LuxScript;
 import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorBeats;
+import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorAttacks;
 import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorBoss;
 import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorCommands;
 import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorSpawner;
@@ -33,6 +34,7 @@ public final class AlexCavesCompat {
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxFight.class);
         CineCommand.branch(LuxCommands::register);
         MinecraftForge.EVENT_BUS.register(TremorBoss.class);
+        MinecraftForge.EVENT_BUS.register(TremorAttacks.class);
         MinecraftForge.EVENT_BUS.register(TremorSpawner.class);
         CineCommand.branch(TremorCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
