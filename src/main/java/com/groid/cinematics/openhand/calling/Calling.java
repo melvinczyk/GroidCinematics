@@ -6,6 +6,9 @@ import com.groid.cinematics.helvar.RogueSummon;
 import com.groid.cinematics.openhand.HandFx;
 import com.groid.cinematics.openhand.HandMobs;
 import com.groid.cinematics.openhand.OpenHand;
+import com.groid.cinematics.openhand.mob.BellRinger;
+import com.groid.cinematics.openhand.mob.Believer;
+import com.groid.cinematics.openhand.mob.GildedOccultore;
 import com.groid.cinematics.openhand.mob.OccultMob;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +18,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +30,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -53,14 +58,18 @@ import java.util.function.BiFunction;
  * <b>The Calling.</b> Once Helvar is gone (docs/AGE_OF_THE_OPEN_HAND.md) the cult plants an altar in the wild at dawn and performs a rite that calls the Hierophant.
  * Nothing about it is hurried and nothing is free:
  * <ol>
- * <li><b>Gathering</b> (~35 s). The circle is drawn outward from the centre, block by block, in Azazel's materials ({@link Palette}); four <b>seals</b> rise round it and
- *     the cult's guards (Occultores, Seepings, a Weaver) climb out of the ground. Players can already be in the way.</li>
- * <li><b>The rite</b> ({@code riteSeconds}). A crimson bar fills. Break a seal (a few blows on its eye) and the rite is set back a fifth and the cult answers with a wave;
- *     break all four and the Calling is broken. Left alone, it completes.</li>
+ * <li><b>Gathering</b> (~35 s). The {@link Shrine} is raised piece by piece in Azazel's materials ({@link Palette}): the court levelled and paved outward from the
+ *     centre, the dais and its pillar, braziers, the bell plinth, four <b>seals</b>, the wall and the eye columns. Six <b>Believers</b> climb out and kneel round the
+ *     dais, the <b>Bell-Ringer</b> takes its plinth at the north gate, and the cult's guards (Occultores, Seepings, a Weaver, a Gehinnom Guard) climb out of the ground.
+ *     Players can already be in the way.</li>
+ * <li><b>The rite</b> ({@code riteSeconds}). A crimson bar fills while the Bell-Ringer tolls; each Believer's prayer quickens it. Break a seal (a few blows on its eye)
+ *     and the rite is set back a fifth and the cult answers; break all four, or fell the Bell-Ringer (the Believers' prayer wards it), and the Calling is broken. Well
+ *     along, a Gilded Occultore climbs out. Left alone, it completes.</li>
  * <li><b>Called.</b> The Hierophant steps out of the altar. The longer it stands the wider the altar's ground reaches ({@code callingRadius} over
  *     {@code callingGrowSeconds}): the land is turned into Azazel's, the cult's guards climb out of the frontier, and the Hierophant cannot be hurt while a seal stands
  *     (it takes {@link #WARD} of every blow). Break them all and it is open for {@link #OPEN_TICKS} ticks; then the seals are raised again, one by one, and the fight
- *     goes on. Its fall unmakes the altar and gives the land back, exactly.</li>
+ *     goes on. The Believers' prayer mends it while they live; the Bell-Ringer steps down and tolls for the cult, and rises again a minute after it falls. Its fall
+ *     unmakes the altar and gives the land back, exactly.</li>
  * </ol>
  * Every block the altar changes is recorded and restored (the same discipline as Helvar's camps). Peaceful difficulty never starts a rite.
  */
@@ -76,7 +85,13 @@ public final class Calling {
     public static final int OPEN_TICKS = 14 * 20;
     private static final int GATHER_SECONDS = 35;
     private static final int SEALS = 4;
-    private static final double SEAL_R = 7.0;
+    /** How much each praying Believer quickens the rite (rite seconds a second, each). */
+    private static final double PRAYER = 0.10;
+    /** What each praying Believer mends of the Hierophant's health a second. */
+    private static final float MEND = 0.001F;
+    private static final int RINGER_BACK_TICKS = 60 * 20;
+    /** The Cult of Azazel's own soldier, an escort of the rite when that mod is installed. */
+    private static final ResourceLocation CULT_GUARD = new ResourceLocation("netherman", "guardian");
     private static final String NAME = "groid_calling";
 
     /** Set by the compat that provides the Hierophant (illage): spawns it at the point, in the world, and returns it. Null: the rite never starts. */
@@ -93,8 +108,12 @@ public final class Calling {
         long born, calledAt, openUntil;
         int rite, built, tithe;
         double radius = 10;
-        UUID boss;
-        boolean wild = true;
+        UUID boss, ringer;
+        long ringerBack;
+        boolean wild = true, gilded;
+        int frontiers;
+        /** Prayer not yet turned into rite seconds (not saved: under a second's worth). */
+        double prayer;
         final List<BlockPos> seals = new ArrayList<>();
         final List<Boolean> up = new ArrayList<>();
         final List<Long> rebuildAt = new ArrayList<>();
@@ -121,6 +140,10 @@ public final class Calling {
             t.putInt("built", built);
             t.putDouble("radius", radius);
             if (boss != null) t.putUUID("boss", boss);
+            if (ringer != null) t.putUUID("ringer", ringer);
+            t.putLong("ringerBack", ringerBack);
+            t.putBoolean("gilded", gilded);
+            t.putInt("frontiers", frontiers);
             long[] sp = new long[seals.size()];
             long[] rb = new long[seals.size()];
             byte[] upb = new byte[seals.size()];
@@ -166,6 +189,10 @@ public final class Calling {
             s.built = t.getInt("built");
             s.radius = t.getDouble("radius");
             if (t.hasUUID("boss")) s.boss = t.getUUID("boss");
+            if (t.hasUUID("ringer")) s.ringer = t.getUUID("ringer");
+            s.ringerBack = t.getLong("ringerBack");
+            s.gilded = t.getBoolean("gilded");
+            s.frontiers = t.getInt("frontiers");
             long[] sp = t.getLongArray("seals"), rb = t.getLongArray("rebuild");
             byte[] upb = t.getByteArray("up");
             for (int i = 0; i < sp.length; i++) {
@@ -232,14 +259,14 @@ public final class Calling {
     /** A body of the cult climbs out near {@code near} for this altar's Hierophant (nothing if the altar already has all the guards it may). */
     public static void summon(Entity boss, String kind, BlockPos near, double r) {
         Site s = siteOfBoss(boss);
-        if (s == null || !(boss.level() instanceof ServerLevel ow) || guards(ow, s).size() >= CineConfig.HAND_CALLING_GUARDS.get() + 4) return;
+        if (s == null || !(boss.level() instanceof ServerLevel ow) || fighters(ow, s).size() >= CineConfig.HAND_CALLING_GUARDS.get() + 4) return;
         spawnAt(ow, s, kind, near, r);
     }
 
     /** Is there room for more of the cult's guards round the Hierophant (they never outnumber {@code callingGuards})? */
     public static boolean guardRoom(Entity boss) {
         Site s = siteOfBoss(boss);
-        return s == null || guards((ServerLevel) boss.level(), s).size() < CineConfig.HAND_CALLING_GUARDS.get();
+        return s == null || fighters((ServerLevel) boss.level(), s).size() < CineConfig.HAND_CALLING_GUARDS.get();
     }
 
     /** The altar's centre and ground radius for this Hierophant, or null. */
@@ -318,7 +345,7 @@ public final class Calling {
         s.pos = at.immutable();
         s.born = ow.getGameTime();
         for (int i = 0; i < SEALS; i++) {
-            s.seals.add(sealBase(s, i));
+            s.seals.add(Shrine.seal(s, i));
             s.up.add(false);
             s.rebuildAt.add(0L);
         }
@@ -329,14 +356,8 @@ public final class Calling {
         return s;
     }
 
-    private static BlockPos sealBase(Site s, int i) {
-        double a = Math.PI / 2 * i + Math.PI / 4;
-        return ground(null, s.pos.getX() + (int) Math.round(Math.cos(a) * SEAL_R), s.pos.getZ() + (int) Math.round(Math.sin(a) * SEAL_R), s.pos);
-    }
-
-    /** A column's surface block position near the altar (its y follows the altar's when the level is not at hand). */
-    private static BlockPos ground(ServerLevel level, int x, int z, BlockPos near) {
-        if (level == null) return new BlockPos(x, near.getY() - 1, z);
+    /** A column's surface block. */
+    private static BlockPos ground(ServerLevel level, int x, int z) {
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
     }
 
@@ -387,65 +408,25 @@ public final class Calling {
     private static void beginGather(ServerLevel ow, Site s) {
         s.built = 1;
         HandFx.bell(ow, s.pos, 5F, 0.45F);
-        for (int i = 0; i < 4; i++) spawn(ow, s, "occultore", 11);
-        for (int i = 0; i < 2; i++) spawn(ow, s, "seeping", 13);
-        spawn(ow, s, "weaver", 10);
+        for (int i = 0; i < 4; i++) spawn(ow, s, "occultore", 14);
     }
 
+    /** A second of the Gathering: the shrine rises a piece at a time, the congregation and the keeper of the rite take their places, the guards climb out. */
     private static void gather(ServerLevel ow, Site s) {
-        // the floor ring by ring, outward: radius grows half a block a second
-        double r = s.built * 0.5;
-        if (r <= 9) {
-            circle(ow, s, r);
-            s.built++;
-        }
         long secs = (ow.getGameTime() - s.born) / 20;
-        if (secs == 2) altar(ow, s);
-        for (int i = 0; i < SEALS; i++) if (secs == 18 + i * 3 && !s.up.get(i)) raiseSeal(ow, s, i);
-        if (secs == 24) for (int i = 0; i < 8; i++) {                                  // the columns round the edge
-            double a = Math.PI * 2 * i / 8;
-            BlockPos g = ground(ow, s.pos.getX() + (int) Math.round(Math.cos(a) * 10), s.pos.getZ() + (int) Math.round(Math.sin(a) * 10), s.pos);
-            for (int h = 1; h <= 3; h++) put(ow, s, g.above(h), h == 3 ? Palette.eye() : Palette.column());
-        }
-    }
-
-    private static void circle(ServerLevel ow, Site s, double r) {
-        int rr = (int) Math.ceil(r) + 1;
-        for (int dx = -rr; dx <= rr; dx++)
-            for (int dz = -rr; dz <= rr; dz++) {
-                double d = Math.sqrt(dx * dx + dz * dz);
-                if (d > r || d < r - 1.0) continue;
-                BlockPos g = ground(ow, s.pos.getX() + dx, s.pos.getZ() + dz, s.pos);
-                if (Math.abs(g.getY() - s.pos.getY()) > 4) continue;
-                put(ow, s, g, floor(ow, d));
-                clearAbove(ow, s, g, 3);
-            }
-        ow.sendParticles(HandFx.GOLD, s.pos.getX() + 0.5, s.pos.getY() + 0.3, s.pos.getZ() + 0.5, 6, r * 0.6, 0.3, r * 0.6, 0);
-    }
-
-    /** The floor's material by distance from the centre. */
-    private static BlockState floor(ServerLevel ow, double d) {
-        int roll = ow.random.nextInt(100);
-        if (d <= 2.5) return roll < 60 ? Palette.mosaic() : Blocks.GILDED_BLACKSTONE.defaultBlockState();
-        if (d <= 5.5) return roll < 45 ? Blocks.GILDED_BLACKSTONE.defaultBlockState() : roll < 80 ? Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-        return roll < 55 ? Blocks.CRIMSON_NYLIUM.defaultBlockState() : roll < 80 ? Blocks.NETHERRACK.defaultBlockState() : roll < 92 ? Blocks.BLACKSTONE.defaultBlockState() : Palette.honey();
-    }
-
-    private static void altar(ServerLevel ow, Site s) {
-        BlockPos g = ground(ow, s.pos.getX(), s.pos.getZ(), s.pos);
-        put(ow, s, g, Blocks.CRYING_OBSIDIAN.defaultBlockState());
-        for (int h = 1; h <= 3; h++) put(ow, s, g.above(h), Blocks.GILDED_BLACKSTONE.defaultBlockState());
-        put(ow, s, g.above(4), Blocks.GOLD_BLOCK.defaultBlockState());
-        put(ow, s, g.above(5), Palette.eye());
-        HandFx.column(ow, Vec3.atBottomCenterOf(g.above()), 1.5, 5);
-        HandFx.bell(ow, g, 3F, 0.6F);
+        Shrine.build(ow, s, secs);
+        if (secs >= 15 && secs < 15 + Shrine.BELIEVERS) believer(ow, s, (int) (secs - 15));
+        if (secs == 18) ringer(ow, s);
+        if (secs == 10) for (int i = 0; i < 2; i++) spawn(ow, s, "seeping", 15);
+        if (secs == 20) spawn(ow, s, "weaver", 13);
+        if (secs == 30) cultGuard(ow, s, 15);
+        for (int i = 0; i < SEALS; i++) if (secs == 21 + i * 3 && !s.up.get(i)) raiseSeal(ow, s, i);
     }
 
     private static void raiseSeal(ServerLevel ow, Site s, int i) {
-        BlockPos base = s.seals.get(i);
-        BlockPos g = ground(ow, base.getX(), base.getZ(), s.pos);
-        s.seals.set(i, g);                                                              // the real surface now the ground is made
-        clearAbove(ow, s, g, 6);
+        BlockPos g = s.seals.get(i);
+        Shrine.sealPlinth(ow, s, i);
+        clearAbove(ow, s, g.below(), 6);
         put(ow, s, g, Blocks.CRYING_OBSIDIAN.defaultBlockState());
         for (int h = 1; h <= 3; h++) put(ow, s, g.above(h), Blocks.GILDED_BLACKSTONE.defaultBlockState());
         put(ow, s, g.above(4), Palette.eye());
@@ -457,12 +438,28 @@ public final class Calling {
 
     // ------------------------------------------------------------------ the rite
 
+    /** A second of the rite: it goes on only while the Bell-Ringer tolls, and each praying Believer quickens it (their prayer drawn to the bell in gold). */
     private static void rite(ServerLevel ow, Site s) {
         int total = CineConfig.HAND_RITE_SECONDS.get();
-        s.rite++;
-        HandFx.bell(ow, s.pos, 2.5F + 2F * s.rite / total, 0.5F + 0.4F * s.rite / total);
-        // the guards stay; a few more climb out as it nears its end
-        if (s.rite % 20 == 0 && guards(ow, s).size() < CineConfig.HAND_CALLING_GUARDS.get()) spawn(ow, s, ow.random.nextBoolean() ? "occultore" : "seeping", 12);
+        BellRinger r = ringer(ow, s, true);
+        if (r == null || r.isRising()) return;
+        List<Believer> praying = believers(ow, s);
+        int before = s.rite;
+        s.prayer += 1 + PRAYER * praying.size();
+        while (s.prayer >= 1) {
+            s.rite++;
+            s.prayer -= 1;
+        }
+        if (ow.getGameTime() / 20 % 2 == 0) r.ring(2.5F + 2F * s.rite / total, 0.5F + 0.4F * s.rite / total);
+        for (Believer b : praying) HandFx.line(ow, b.position().add(0, 0.8, 0), r.position().add(0, 2.6, 0), HandFx.GOLD);
+        // the guards stay; a few more climb out as it nears its end, and the Gilded once it is well along
+        if (s.rite / 20 != before / 20 && fighters(ow, s).size() < CineConfig.HAND_CALLING_GUARDS.get()) spawn(ow, s, ow.random.nextBoolean() ? "occultore" : "seeping", 12);
+        if (!s.gilded && s.rite >= total * 0.6) {
+            s.gilded = true;
+            spawn(ow, s, "gilded_occultore", 9);
+            HandFx.bell(ow, s.pos, 4F, 0.4F);
+        }
+        rouse(ow, s);
         if (s.rite >= total) call(ow, s);
     }
 
@@ -472,7 +469,8 @@ public final class Calling {
             end(ow, s, false);
             return;
         }
-        Vec3 at = Vec3.atBottomCenterOf(s.pos.above(2));
+        Shrine.openPillar(ow, s);
+        Vec3 at = Shrine.top(s);
         LivingEntity boss = bossFactory.apply(ow, at);
         if (boss == null) {
             end(ow, s, false);
@@ -486,6 +484,8 @@ public final class Calling {
         s.radius = 12;
         HandFx.column(ow, at, 3, 9);
         HandFx.bell(ow, s.pos, 6F, 0.4F);
+        BellRinger r = ringer(ow, s, false);
+        if (r != null) r.anchor(null);                                                   // it steps down from its plinth and fights
         ow.playSound(null, s.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.5F);
         GroidCinematics.LOG.info("[cine] the Calling is complete at {}: the Hierophant stands", s.pos);
     }
@@ -503,13 +503,29 @@ public final class Calling {
             double grow = Math.min(1.0, (now - s.calledAt) / (CineConfig.HAND_CALLING_GROW_SECONDS.get() * 20.0));
             s.radius = 12 + (CineConfig.HAND_CALLING_RADIUS.get() - 12) * grow;
             transform(ow, s);
-            if (now % 400 < 20 && guards(ow, s).size() < CineConfig.HAND_CALLING_GUARDS.get()) frontier(ow, s);
+            if (now % 400 < 20 && fighters(ow, s).size() < CineConfig.HAND_CALLING_GUARDS.get()) frontier(ow, s);
         }
+        // the congregation's prayer mends it, drawn to it in gold
+        for (Believer b : believers(ow, s)) {
+            boss.heal(boss.getMaxHealth() * MEND);
+            if (now / 20 % 2 == 0) HandFx.line(ow, b.position().add(0, 0.8, 0), boss.position().add(0, boss.getBbHeight() * 0.6, 0), HandFx.GOLD);
+        }
+        // the Bell-Ringer, fallen, climbs back onto its plinth a while later and steps down again
+        if (ringer(ow, s, false) == null) {
+            if (s.ringerBack == 0) s.ringerBack = now + RINGER_BACK_TICKS;
+            else if (now >= s.ringerBack && near) {
+                s.ringerBack = 0;
+                BellRinger r = ringer(ow, s);
+                if (r != null) r.anchor(null);
+            }
+        }
+        rouse(ow, s);
         // it is bound to the altar's ground: it is brought back, in smoke, when it strays past the edge
         Vec3 c = Vec3.atBottomCenterOf(s.pos);
         if (boss.position().subtract(c).multiply(1, 0, 1).length() > s.radius + 3) {
             ow.sendParticles(HandFx.DEEP, boss.getX(), boss.getY() + 1, boss.getZ(), 30, 0.6, 1.2, 0.6, 0.02);
-            boss.teleportTo(c.x, s.pos.getY() + 1, c.z);
+            Vec3 top = Shrine.top(s);
+            boss.teleportTo(top.x, top.y, top.z);
             ow.sendParticles(HandFx.CRIMSON, boss.getX(), boss.getY() + 1, boss.getZ(), 30, 0.6, 1.2, 0.6, 0.05);
         }
         // the seals: all down opens it for a while, then they are raised again one by one
@@ -536,7 +552,7 @@ public final class Calling {
             double a = ow.random.nextDouble() * Math.PI * 2, r = Math.sqrt(ow.random.nextDouble()) * s.radius;
             int x = s.pos.getX() + (int) Math.round(Math.cos(a) * r), z = s.pos.getZ() + (int) Math.round(Math.sin(a) * r);
             if (!ow.hasChunk(x >> 4, z >> 4)) continue;
-            BlockPos top = ground(ow, x, z, s.pos);
+            BlockPos top = ground(ow, x, z);
             if (s.touched.contains(top.asLong()) || Math.abs(top.getY() - s.pos.getY()) > 14) continue;
             BlockState was = ow.getBlockState(top);
             if (!com.groid.cinematics.helvar.army.Warp.natural(was)) continue;
@@ -555,9 +571,96 @@ public final class Calling {
 
     // ------------------------------------------------------------------ the cult's guards
 
-    private static List<OccultMob> guards(ServerLevel ow, Site s) {
-        return ow.getEntitiesOfClass(OccultMob.class, new AABB(s.pos).inflate(CineConfig.HAND_CALLING_RADIUS.get() + 40, 40, CineConfig.HAND_CALLING_RADIUS.get() + 40),
+    /** Everything of this altar's: guards, the congregation, the Bell-Ringer, the Cult's own escorts. */
+    private static List<Mob> guards(ServerLevel ow, Site s) {
+        return ow.getEntitiesOfClass(Mob.class, new AABB(s.pos).inflate(CineConfig.HAND_CALLING_RADIUS.get() + 40, 40, CineConfig.HAND_CALLING_RADIUS.get() + 40),
                 m -> m.isAlive() && m.getPersistentData().hasUUID(GUARD_TAG) && m.getPersistentData().getUUID(GUARD_TAG).equals(s.id));
+    }
+
+    /** The ones that fight (what {@code callingGuards} counts): not the Believers, not the Bell-Ringer. */
+    private static List<Mob> fighters(ServerLevel ow, Site s) {
+        List<Mob> l = guards(ow, s);
+        l.removeIf(m -> m instanceof Believer || m instanceof BellRinger);
+        return l;
+    }
+
+    private static List<Believer> believers(ServerLevel ow, Site s) {
+        List<Believer> out = new ArrayList<>();
+        for (Mob m : guards(ow, s)) if (m instanceof Believer b && !b.isRising() && b.distanceToSqr(Vec3.atCenterOf(s.pos)) < 30 * 30) out.add(b);
+        return out;
+    }
+
+    /** This altar's Bell-Ringer, or null. {@code raise}: none standing (never seen, or lost to an unloaded chunk) means one climbs onto the plinth now. */
+    private static BellRinger ringer(ServerLevel ow, Site s, boolean raise) {
+        if (s.ringer != null && ow.getEntity(s.ringer) instanceof BellRinger r && r.isAlive()) return r;
+        return raise ? ringer(ow, s) : null;
+    }
+
+    /** The Bell-Ringer climbs onto its plinth (held there for the rite). */
+    private static BellRinger ringer(ServerLevel ow, Site s) {
+        if (HandMobs.BELL_RINGER == null) return null;
+        BellRinger r = HandMobs.BELL_RINGER.get().create(ow);
+        if (r == null) return null;
+        BlockPos p = Shrine.plinth(s);
+        r.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0F, 0);                     // facing south, into the court
+        r.getPersistentData().putUUID(GUARD_TAG, s.id);
+        r.finalizeSpawn(ow, ow.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null, null);
+        r.setPersistenceRequired();
+        r.anchor(p);
+        ow.addFreshEntity(r);
+        s.ringer = r.getUUID();
+        HandFx.column(ow, Vec3.atBottomCenterOf(p), 1.6, 5);
+        HandFx.bell(ow, p, 4F, 0.45F);
+        return r;
+    }
+
+    /** The k-th Believer climbs out at its place in the ring, facing the altar, and bows. */
+    private static void believer(ServerLevel ow, Site s, int k) {
+        if (HandMobs.BELIEVER == null) return;
+        Believer b = HandMobs.BELIEVER.get().create(ow);
+        if (b == null) return;
+        BlockPos p = Shrine.believer(s, k);
+        float face = (float) Math.toDegrees(Math.atan2(s.pos.getZ() - p.getZ(), s.pos.getX() - p.getX())) - 90F;
+        b.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, face, 0);
+        b.setYHeadRot(face);
+        b.setYBodyRot(face);
+        b.getPersistentData().putUUID(GUARD_TAG, s.id);
+        b.finalizeSpawn(ow, ow.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null, null);
+        b.setPersistenceRequired();
+        ow.addFreshEntity(b);
+    }
+
+    /** The Cult of Azazel's own Gehinnom Guard (when that mod is installed) climbs out as an escort: tagged as the cult's, hardened, set on players. */
+    private static void cultGuard(ServerLevel ow, Site s, double r) {
+        var reg = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES;
+        EntityType<?> type = reg.containsKey(CULT_GUARD) ? reg.getValue(CULT_GUARD) : null;
+        if (type == null) return;
+        for (int tries = 0; tries < 8; tries++) {
+            double a = ow.random.nextDouble() * Math.PI * 2;
+            int x = s.pos.getX() + (int) Math.round(Math.cos(a) * r), z = s.pos.getZ() + (int) Math.round(Math.sin(a) * r);
+            if (!ow.hasChunk(x >> 4, z >> 4)) continue;
+            BlockPos g = ow.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            if (Math.abs(g.getY() - s.pos.getY()) > 6) continue;
+            if (!(type.create(ow) instanceof Mob m)) return;
+            m.moveTo(g.getX() + 0.5, g.getY(), g.getZ() + 0.5, ow.random.nextFloat() * 360F, 0);
+            m.getPersistentData().putUUID(GUARD_TAG, s.id);
+            m.getPersistentData().putBoolean(OccultMob.TAG, true);
+            m.finalizeSpawn(ow, ow.getCurrentDifficultyAt(g), MobSpawnType.EVENT, null, null);
+            m.setPersistenceRequired();
+            OccultMob.harden(m);
+            ow.addFreshEntity(m);
+            HandFx.column(ow, m.position(), 1.4, 5);
+            return;
+        }
+    }
+
+    /** The Cult's escorts are set on the nearest player (their own AI may wait to be provoked). */
+    private static void rouse(ServerLevel ow, Site s) {
+        for (Mob m : guards(ow, s)) {
+            if (m instanceof OccultMob || m.getTarget() != null && m.getTarget().isAlive()) continue;
+            Player p = ow.getNearestPlayer(m, 32);
+            if (p != null && !p.isCreative() && !p.isSpectator()) m.setTarget(p);
+        }
     }
 
     /** A body of the cult climbs out of the ground about {@code r} blocks from the altar. */
@@ -584,9 +687,13 @@ public final class Calling {
     /** A batch from the frontier of the gilded ground: a few Occultores and a caster. */
     private static void frontier(ServerLevel ow, Site s) {
         double r = Math.max(14, s.radius * 0.85);
+        s.frontiers++;
         spawn(ow, s, "occultore", r);
         spawn(ow, s, "occultore", r);
         spawn(ow, s, ow.random.nextInt(3) == 0 ? "weaver" : "seeping", r);
+        List<Mob> all = guards(ow, s);
+        if (s.frontiers % 4 == 0 && all.stream().noneMatch(m -> m instanceof GildedOccultore)) spawn(ow, s, "gilded_occultore", r);
+        if (s.frontiers % 3 == 0 && all.stream().filter(m -> !(m instanceof OccultMob)).count() < 2) cultGuard(ow, s, r);
     }
 
     // ------------------------------------------------------------------ the seals break
@@ -650,7 +757,7 @@ public final class Calling {
     /** {@code won}: the Hierophant fell (the Calling is undone and the guards fall with it); otherwise the rite was broken (the cult withdraws). */
     private static void end(ServerLevel ow, Site s, boolean won) {
         s.phase = Phase.ENDED;
-        for (OccultMob m : guards(ow, s)) {
+        for (Mob m : guards(ow, s)) {
             ow.sendParticles(HandFx.CRIMSON, m.getX(), m.getY() + 1, m.getZ(), 20, 0.4, 1.0, 0.4, 0.04);
             m.discard();
         }
@@ -680,7 +787,7 @@ public final class Calling {
     // ------------------------------------------------------------------ the world changes block by block
 
     /** Sets a block, remembering what was there (once). */
-    private static void put(ServerLevel ow, Site s, BlockPos p, BlockState to) {
+    static void put(ServerLevel ow, Site s, BlockPos p, BlockState to) {
         if (!ow.hasChunkAt(p) || to.isAir() && ow.getBlockState(p).isAir()) return;
         if (s.touched.add(p.asLong())) {
             s.changed.add(p.immutable());
@@ -690,7 +797,7 @@ public final class Calling {
     }
 
     /** Clears plants and loose growth above a made block (never a player's own building). */
-    private static void clearAbove(ServerLevel ow, Site s, BlockPos g, int h) {
+    static void clearAbove(ServerLevel ow, Site s, BlockPos g, int h) {
         for (int i = 1; i <= h; i++) {
             BlockPos q = g.above(i);
             BlockState st = ow.getBlockState(q);
@@ -740,9 +847,9 @@ public final class Calling {
                 if (ow.random.nextInt(8) == 0) ow.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_CRIMSON_FOREST_MOOD.get(), SoundSource.AMBIENT, 1.2F, 0.7F);
             }
         }
-        Vec3 c = Vec3.atBottomCenterOf(s.pos).add(0, 5.5, 0);
+        Vec3 c = Shrine.crown(s);
         for (int i = 0; i < s.seals.size(); i++) if (s.up.get(i)) {
-            Vec3 top = Vec3.atBottomCenterOf(s.seals.get(i)).add(0, 5, 0);
+            Vec3 top = Vec3.atCenterOf(s.seals.get(i).above(4));
             HandFx.line(ow, top, c, HandFx.GOLD);
             ow.sendParticles(HandFx.CRIMSON, top.x, top.y, top.z, 4, 0.15, 0.3, 0.15, 0.02);
         }
@@ -752,6 +859,17 @@ public final class Calling {
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
+        if (e.getEntity() instanceof BellRinger r && r.getPersistentData().hasUUID(GUARD_TAG) && r.level() instanceof ServerLevel rl) {
+            UUID id = r.getPersistentData().getUUID(GUARD_TAG);
+            Data d = data(rl.getServer().overworld());
+            for (Site s : new ArrayList<>(d.sites)) if (s.id.equals(id) && (s.phase == Phase.GATHER || s.phase == Phase.RITE)) {
+                HandFx.bell(rl, r.blockPosition(), 6F, 0.3F);                                // the bell falls silent before the rite is done: the Calling is broken
+                rl.playSound(null, r.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 4F, 0.3F);
+                end(rl, s, false);
+                d.setDirty();
+            }
+            return;
+        }
         if (!e.getEntity().getPersistentData().hasUUID(BOSS_TAG) || !(e.getEntity().level() instanceof ServerLevel sl)) return;
         Site s = siteOfBoss(e.getEntity());
         if (s != null && s.phase == Phase.CALLED) {

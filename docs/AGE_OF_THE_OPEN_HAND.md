@@ -72,18 +72,30 @@ the Unbinding, roots under the world), Ignis stays sealed until the Netherite Mo
 
 ## 5. The Calling (Built)
 
-The cult plants an altar in the wild at dawn and performs a rite that calls the **Hierophant**. Package `openhand/calling` (`Calling`, `Palette`), saved as `groid_calling`.
+The cult plants an altar in the wild at dawn and performs a rite that calls the **Hierophant**. Package `openhand/calling` (`Calling`, `Shrine`, `Palette`), saved as `groid_calling`.
 
-1. **Gathering** (35 s). The circle is drawn outward from the centre block by block (half a block a second), in Azazel's materials (`Palette`: `netherman:` crimson honey, mosaic,
-   blackstone columns, eye block, crimson web when the Cult mod is installed; gilded blackstone, crimson nylium, polished blackstone bricks otherwise); a gold-and-crying-obsidian
-   altar rises in the middle; four **seals** (crying obsidian, three gilded blackstone, an eye on top) rise at the diagonals; a ring of columns at the edge; the guards climb out
-   (four Occultores, two Seepings, a Weaver).
-2. **The rite** (`riteSeconds`, 120). A crimson bar fills and a bell tolls each second, deeper as it nears the end. Breaking a seal (it takes the seal's eye block; the break is
-   cancelled and handled) sets the rite back a fifth, costs the breaker 6 magic damage, and the cult answers with two Occultores at the seal. Break all four before it completes and
-   the Calling is broken (the cult withdraws, the land is given back, 250 XP to those near).
-3. **Called.** The Hierophant steps out of the altar (column of flame, bells, wither-spawn sound). **While any seal stands it takes 12% of every blow** (`Calling.WARD`). Break all
+**The shrine** (`Shrine`, 0.71). A built place, not a patch of colour, raised a piece a second during the Gathering and recorded block by block like everything else:
+- the **court** (radius 12) levelled to the centre's height (natural ground cut away or a dip filled with blackstone; a hill, a hole or anything a player built is left alone)
+  and paved in rings: polished blackstone under the dais, a gilded ring, red-brick spokes to the seals, gilded paths to the four gates, a field of polished and plain blackstone with
+  honey set in it, a band of chiselled stone, a low wall with a gap at each gate and lantern posts either side, and a ragged fringe of crimson nylium, netherrack and blackstone;
+- the **dais**: three round tiers with stairs on every edge (the top one gold-cornered with crying obsidian at its heart) under a **pillar** of gilded blackstone, gold and the eye;
+  the Hierophant steps out of the pillar (it is opened when the rite completes), and its tether brings it back to the dais top;
+- four **braziers** (campfires on walls) on the first tier's corners; the **bell plinth** at the north gate; the four **seals** on slab plinths at (±5, ±5), their gold
+  threads meeting at the pillar's eye; eight **eye columns** outside the wall.
+
+1. **Gathering** (35 s). The court is drawn outward (0.9 blocks a second) and the pieces rise on their seconds (tiers 6/8/10, pillar 12, braziers 14, plinth 16, seals 21-30,
+   wall 25, columns 28). Six **Believers** climb out (15-20 s) and kneel in a ring between the dais and the seals, facing it; the **Bell-Ringer** climbs onto its plinth (18 s).
+   Guards: four Occultores at once, two Seepings at 10 s, a Weaver at 20 s, and (with the Cult of Azazel installed) one of its own **Gehinnom Guards** at 30 s.
+2. **The rite** (`riteSeconds`, 120). The crimson bar fills **only while the Bell-Ringer tolls** (every other second, deeper as it nears the end), and each praying Believer
+   quickens it by a tenth (six: about 75 s); their prayer is drawn to the bell in gold. Breaking a seal (it takes the seal's eye block; the break is cancelled and handled) sets the
+   rite back a fifth, costs the breaker 6 magic damage, and the cult answers with two Occultores at the seal. **Break all four, or fell the Bell-Ringer, before it completes and the
+   Calling is broken** (the cult withdraws, the land is given back, 250 XP to those near). The Believers ward the Bell-Ringer (12% less of every blow each, never under 28%), so
+   the quiet way in is to kill the congregation first. At 60% a **Gilded Occultore** climbs out.
+3. **Called.** The pillar opens and the Hierophant steps out (column of flame, bells, wither-spawn sound). **While any seal stands it takes 12% of every blow** (`Calling.WARD`). Break all
    four and it is **open for 14 s** (x1.35); then the seals are raised again one by one (160 ticks apart) and the ward returns, and the fight repeats until it dies. It cannot leave
-   the altar's ground (it is brought back in smoke past the edge). Guards climb out of the frontier every 20 s, up to `callingGuards` (14).
+   the altar's ground (it is brought back in smoke past the edge). Guards climb out of the frontier every 20 s, up to `callingGuards` (14, the Believers and the Bell-Ringer not
+   counted); every fourth batch brings a Gilded Occultore if none stands, every third a Gehinnom Guard (two at most). **Each living Believer mends the Hierophant 0.1% a second**
+   (drawn in gold). The Bell-Ringer steps down and fights; fallen, it climbs back onto its plinth a minute later.
 4. **The ground widens** from 12 blocks to `callingRadius` (52) over `callingGrowSeconds` (600), only while a player is within 96. About 110 natural-ground columns a second become
    gilded blackstone, blackstone, crimson nylium, netherrack, magma, red bricks, honey, with webs and columns standing up out of it. A peace of ash, spores and bells for anyone inside.
 5. **Its fall** (`LivingDeathEvent`) ends it: the guards fall, 1500 XP to those near, and the land is restored (last block first, 500 a second, only where loaded; an altar with
@@ -96,20 +108,24 @@ body (Illage and Spillage) installed.
 Config (`openHand`): `handHardness` (x health and damage of the cult's bodies, 1.0), `calling`, `callingChance`, `callingMax`, `riteSeconds`, `callingRadius`, `callingGrowSeconds`,
 `callingGuards`.
 
-Dev: `/groid world calling start | plant | status | rite | call | seal | grow <r> | end | mob occultore|seeping|weaver`, `/groid world hand ...`. Film: `./gradlew runClient
+Dev: `/groid world calling start | plant | status | rite | call | seal | grow <r> | end | mob occultore|seeping|weaver|gilded_occultore|believer|bell_ringer`, `/groid world hand ...`. Film: `./gradlew runClient
 -Pautoshot=callingmobs` (the bodies) or `-Pautoshot=calling` (the whole sequence); frames in `run/screenshots/calling_*.png`.
 
 ## 6. The cult's bodies (Built)
 
-All carry the persistent tag `GroidHand`, never hurt each other, target only players (villagers last), are fire-immune and immune to wither/poison, **rise** out of the ground when
+All carry the persistent tag `GroidHand`, never hurt each other (`HandPeace` also holds the Cult's own Gehinnom Guards and the Hierophant to it: a target or a blow of
+the cult's on the cult is refused), target only players (villagers last), are fire-immune and immune to wither/poison, **rise** out of the ground when
 called, **die slowly**, and show every working on the ground first. Health and damage follow `handHardness`. Package `openhand/mob` (`OccultMob` base; registered by `HandMobs` into
 `HostEntities.ENTITIES`, only with GeckoLib; renderer `openhand/client/HandRenderer`).
 
 | Body | Role | Workings |
 |---|---|---|
-| **Occultore** (115 hp, 14 armour, 17 dmg, fast) | Gehinnom's soldier | every blow sets its mark alight (4 s); **blinks** behind its quarry every ~7.5 s (crimson smoke stands there half a second first) |
-| **Seeping** (95 hp) | the cult's archer, ink-born | holds 9-18 blocks off; **ink spit** at where you are going (ring closes for 22 ticks, then 1.4x damage, blindness, slowness) |
-| **Weaver** (210 hp, 5 wide) | support | **weave**: rings under up to three players, a second later they root and wither; **mend**: heals the cult's own 10% every ~5 s, so it is the one to kill first |
+| **Occultore** (115 hp, 14 armour, 17 dmg, fast; drawn 1.15x, the Guard's gilded disc behind its head) | Gehinnom's soldier | every blow sets its mark alight (4 s); **blinks** behind its quarry every ~7.5 s (crimson smoke stands there half a second first); **lunge** at 4-11 blocks: a gold line through its quarry for 14 ticks, then it runs it (1.2x, alight) |
+| **Seeping** (95 hp; 1.1x) | the cult's archer, ink-born | holds 9-18 blocks off; **ink spit** at where you are going (ring closes for 22 ticks, then 1.4x damage, blindness, slowness); every third spit a **volley** of three rings in a line that burst one after another, away from it; caught within 5 it **sinks** and rises 10-14 blocks off (the pool shows first; every 10 s) |
+| **Weaver** (210 hp, 5 wide; 1.1x, the disc on its crown) | support | **weave**: rings under up to three players, a second later they root and wither; **mend**: heals the cult's own 10% every ~5 s; **thread**: a gold thread to the strongest of the cult within 14 (the Gilded first), which takes half of every blow while it holds and the Weaver lives; so it is the one to kill first |
+| **Gilded Occultore** (360 hp, 20 armour, 24 dmg, no knockback; 1.4x, gold) | the rite's elite | everything an Occultore does, and the **Gilded Cleave**: a gold fan (6.5 blocks, 124°) is drawn before it for 18 ticks, then 1.8x and thrown up and back. One at 60% of the rite, one in every fourth frontier batch, never two |
+| **Believer** (40 hp; the Cult's Believer, praying) | the congregation | does nothing but pray (never moves, never fights): quickens the rite, wards the Bell-Ringer, mends the Hierophant |
+| **Bell-Ringer** (420 hp, 16 armour, 20 dmg, no knockback; the Cult's Bellemoth, 0.85x, over four blocks tall) | keeper of the rite | the rite goes on only while it tolls; its fall before the rite is done breaks the Calling; warded by the Believers. Called: fights, and every 8 s **tolls for the cult** (a gold ring of 12 drawn while its hammers rise; on the blow the cult within 16 gets Strength and Speed for 6 s, players inside are struck (0.4x), slowed and thrown out) |
 | **The Hierophant** (2600 hp, 14 armour, no blow takes more than 5% of its health) | the high priest, `compat/illage` | the Spiritcaller's own AI and attacks (laser, imps, hands, stolen souls) plus: **the Open Hand** (arms rise, a ring closes, a gilded hand comes down: damage, thrown up, alight); **the Gate** (rifts open about the players, Occultores climb out); **Crimson Rain** (three waves of marked columns of red fire); **the Closing Hand** (everything within 18 is dragged in, then a blast) |
 
 The Hierophant is **Illage and Spillage's Spiritcaller** (class `SpiritcallerEntity`, subclassed; `compat/illage`, optional at runtime, `ordering AFTER` in `mods.toml`). It needs no
@@ -121,7 +137,12 @@ Azazel's body**.
   atlas with an emissive glow mask; the wings flap on their own clip taken from Azazel's idle; rendered by `HierophantRenderer` (the Spiritcaller's renderer keeps drawing its beams and
   effects, its body and layers are hidden) at 1.9x.
 - Guards: Occult's models, textures **palette-mapped from Cult of Azazel textures** (Occultore from the Gehinnom Guard; Seeping from the Manipulator; Weaver from the Manipulator and
-  the Guard) with Occult's red eyes kept and lit. Illage and Spillage (All Rights Reserved) is never copied: only subclassed.
+  the Guard) with Occult's red eyes kept and lit, and the lightest tenth softly **gilded** from the Gilded Golem's golds. The Occultore and the Weaver wear the Gehinnom Guard's
+  **sun-disc** (its own cube at its own scale, gilded, on one atlas with the body's texture).
+- Gilded Occultore: the Occultore's model and clips, coloured from the Guard's darks and the Gilded Golem's golds (Occult's reds deepened to crimson).
+- Believer and Bell-Ringer: the Cult's Believer (its praying skin and glow) and Bellemoth, their own clips renamed, plus generated **rise** clips (climbing out of the ground) and
+  the Bell-Ringer's **toll** (the yoke lifts both hammers and brings them down on the bell). `tools/bb_hand.py` renders any of these bodies in Blockbench for review.
+- Illage and Spillage (All Rights Reserved) is never copied: only subclassed.
 
 ## 7. Not built
 

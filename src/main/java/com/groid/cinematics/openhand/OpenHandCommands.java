@@ -62,7 +62,7 @@ public final class OpenHandCommands {
                 Calling.growTo(c.getSource().getServer(), DoubleArgumentType.getDouble(c, "radius")) ? say(c.getSource(), "The altar's ground is wider.") : say(c.getSource(), "No Hierophant stands."))));
         root.then(Commands.literal("end").executes(c -> say(c.getSource(), "Altars ended: " + Calling.clear(c.getSource().getServer()) + ".")));
         var mob = Commands.literal("mob");
-        for (String k : new String[]{"occultore", "seeping", "weaver"})
+        for (String k : new String[]{"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer"})
             mob.then(Commands.literal(k).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 EntityType<? extends OccultMob> t = HandMobs.byName(k);

@@ -21,13 +21,16 @@ import java.util.List;
 /**
  * The Weaver: a many-armed cultist that weaves the dark into the ground. Two workings, one at a time: the <b>weave</b> (a ring of threads drawn under up to three
  * players; a second later it closes and holds whoever is still in it, rooted and withering) and the <b>mend</b> (it stitches the wounds of the cult's own about
- * it). It is the one to kill first, and it knows.
+ * it). And always, a gold <b>thread</b> runs from it to one of the cult's own nearby: while the thread holds (and the Weaver lives) the bound one takes half of every
+ * blow. It wears the Gehinnom Guard's gilded disc on its crown. It is the one to kill first, and it knows.
  */
 public final class Weaver extends OccultMob {
     private static final int WEAVE_EVERY = 150, WEAVE_WARN = 24, MEND_EVERY = 110;
-    private static final double RING = 3.2;
+    private static final double RING = 3.2, THREAD_R = 14;
+    private static final int THREAD_TICKS = 200;
     private final List<Vec3> rings = new ArrayList<>();
-    private int weaveLands, nextWeave = 60, nextMend = 90;
+    private int weaveLands, nextWeave = 60, nextMend = 90, nextThread = 40;
+    private OccultMob threaded;
 
     public Weaver(EntityType<? extends Monster> type, Level level) {
         super(type, level, "weaver", null, 0, null, 30);
@@ -46,6 +49,31 @@ public final class Weaver extends OccultMob {
     @Override
     protected String[] moves() {
         return new String[]{"attack"};
+    }
+
+    /** The thread (server, every tick, target or not): bound to one of the cult's own within reach, drawn while it holds, tied again when it lapses. */
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || isRising()) return;
+        if (threaded != null && (!threaded.isAlive() || threaded.distanceTo(this) > THREAD_R + 4 || !threaded.bound())) threaded = null;
+        if (threaded == null && tickCount >= nextThread) {
+            nextThread = tickCount + 40;
+            OccultMob best = null;
+            for (OccultMob m : level.getEntitiesOfClass(OccultMob.class, getBoundingBox().inflate(THREAD_R), e -> e != this && e.isAlive() && !(e instanceof Weaver) && !(e instanceof Believer) && !e.bound()))
+                if (best == null || m.getMaxHealth() > best.getMaxHealth()) best = m;           // the strongest it can reach: the Gilded first, the Bell-Ringer next
+            if (best != null) {
+                best.bind(this, THREAD_TICKS);
+                threaded = best;
+                sound(SoundEvents.SPIDER_AMBIENT, 1.0F, 1.4F);
+            }
+        }
+        if (threaded != null && tickCount % 4 == 0)
+            HandFx.line(level, position().add(0, getBbHeight() * 0.7, 0), threaded.position().add(0, threaded.getBbHeight() * 0.6, 0), HandFx.GOLD);
+        if (threaded != null && !threaded.bound()) {
+            threaded = null;
+            nextThread = tickCount + 20;
+        }
     }
 
     @Override

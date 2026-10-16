@@ -1851,12 +1851,13 @@ final class LoreShots {
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
                 "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid world hand helvar gone");
         AutoShot.wait(40);
-        String[] kinds = {"occultore", "seeping", "weaver"};
+        String[] kinds = {"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer"};
+        double[] back = {7, 7, 8, 8, 4, 11};                                  // how far the camera stands off each (the Bell-Ringer is over four blocks tall)
         for (int i = 0; i < kinds.length; i++) {
             cmd("kill @e[type=!player]", "summon groidcinematics:" + kinds[i] + " 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}");
-            AutoShot.wait(30);
-            shot("calling_mob_" + kinds[i] + "_front.png", "tp @s 0.5 -58.4 2.5 facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
-            shot("calling_mob_" + kinds[i] + "_side.png", "tp @s 7.5 -58.6 9.5 facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+            AutoShot.wait(60);
+            shot("calling_mob_" + kinds[i] + "_front.png", "tp @s 0.5 -58.4 " + (9.5 - back[i]) + " facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+            shot("calling_mob_" + kinds[i] + "_side.png", "tp @s " + (0.5 + back[i] * 0.8) + " -58.6 " + (9.5 - back[i] * 0.6) + " facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
         }
         cmd("kill @e[type=!player]", "summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}");
         AutoShot.wait(40);
@@ -1868,14 +1869,18 @@ final class LoreShots {
         // the Calling
         cmd("tp @s 0.5 -60 0.5 0 5", "groid world calling start");
         AutoShot.wait(60);
-        shot("calling_1_circle.png", "tp @s 30.5 -50 0.5 facing 8.5 -58 0.5", 120);
-        shot("calling_2_altar.png", null, 260);
-        shot("calling_3_seals.png", "tp @s 22.5 -55 8.5 facing 8.5 -57 0.5", 200);
-        shot("calling_4_rite.png", "tp @s 24.5 -54 0.5 facing 8.5 -57 0.5", 180);
+        shot("calling_1_circle.png", "tp @s 30.5 -48 14.5 facing 8.5 -59 0.5", 180);
+        shot("calling_2_altar.png", null, 200);
+        shot("calling_2b_congregation.png", "tp @s 8.5 -56.5 15.5 facing 8.5 -57 -6.5", 40);
+        shot("calling_3_seals.png", "tp @s 26.5 -50 18.5 facing 8.5 -58 0.5", 160);
+        shot("calling_3b_above.png", "tp @s 8.5 -36 14.5 facing 8.5 -60 0.5", 20);
+        shot("calling_4_rite.png", "tp @s 22.5 -55.5 9.5 facing 8.5 -57 -2.5", 140);
+        shot("calling_4b_bell.png", "tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5", 30);
         cmd("groid world calling call");
         AutoShot.wait(120);
-        shot("calling_5_called.png", "tp @s 24.5 -54 0.5 facing 8.5 -58 0.5", 40);
-        shot("calling_6_hierophant.png", "tp @s 16.5 -57 0.5 facing 8.5 -58 0.5", 60);
+        shot("calling_5_called.png", "tp @s 24.5 -53 0.5 facing 8.5 -57 0.5", 40);
+        shot("calling_6_hierophant.png", "tp @s 17.5 -56 6.5 facing 8.5 -55 0.5", 60);
+        shot("calling_6b_gilded.png", "tp @s 22.5 -55 -12.5 facing entity @e[type=groidcinematics:gilded_occultore,limit=1] eyes", 10);
         cmd("groid world calling seal");
         AutoShot.wait(30);
         shot("calling_7_seal_broken.png", "tp @s 22.5 -55 8.5 facing 8.5 -57 0.5", 20);
