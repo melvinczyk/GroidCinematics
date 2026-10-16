@@ -56,7 +56,7 @@ import java.util.WeakHashMap;
  */
 public final class Eye {
     private static final String NAME = "groid_helvar_eye";
-    private static final int DUSK = 13000, ROLL_AT = 13500, ROLL_END = 18500, DAWN = 23000;
+    private static final int ROLL_FROM = 12000, DUSK = 13000, ROLL_AT = 13500, ROLL_END = 18500, DAWN = 23000;
     public static final String FOR = "GroidEyeFor", UNTIL = "GroidEyeUntil", SCENT = "GroidScent", SNIFF = "GroidSniffing";
     private static final int TRAIL_MAX = 48, TRAIL_TICKS = 20 * 60;
     /** The Wisp panics this long before the sky begins to open, so its warning is heard first. */
@@ -71,6 +71,8 @@ public final class Eye {
         public boolean active;
         public long startedAt = -1_000_000;
         public long rolledDay = -1;
+        /** The day whose night the dusk roll gave the Eye (it opens at {@link #ROLL_AT}); -1 none. */
+        public long pendingDay = -1;
         /** The night (by the day its dusk falls on) the Eye last opened. */
         public long nightDay = -1;
 
@@ -79,6 +81,7 @@ public final class Eye {
             d.active = t.getBoolean("active");
             d.startedAt = t.getLong("startedAt");
             d.rolledDay = t.getLong("rolledDay");
+            d.pendingDay = t.contains("pendingDay") ? t.getLong("pendingDay") : -1;
             d.nightDay = t.getLong("nightDay");
             return d;
         }
@@ -88,6 +91,7 @@ public final class Eye {
             t.putBoolean("active", active);
             t.putLong("startedAt", startedAt);
             t.putLong("rolledDay", rolledDay);
+            t.putLong("pendingDay", pendingDay);
             t.putLong("nightDay", nightDay);
             return t;
         }
@@ -139,11 +143,17 @@ public final class Eye {
         if (!d.active) {
             if (!CineConfig.EYE_ENABLED.get() || CineConfig.EYE_CHANCE.get() <= 0 || !Regard.gate(server)) return;
             long t = tod(level), day = level.getDayTime() / 24000L;
-            if (t < ROLL_AT || t > ROLL_END || d.rolledDay == day) return;                 // once a night, early in it
             if (level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;   // not spent until someone is there to see it
+            if (d.pendingDay == day && t >= ROLL_AT && t <= ROLL_END) {                       // the night the roll gave it
+                d.pendingDay = -1;
+                d.setDirty();
+                start(server);
+                return;
+            }
+            if (t < ROLL_FROM || t > ROLL_END || d.rolledDay == day) return;               // once a night, from sunset (before anyone can sleep it away)
             d.rolledDay = day;
+            if (level.random.nextDouble() < CineConfig.EYE_CHANCE.get()) d.pendingDay = day;
             d.setDirty();
-            if (level.random.nextDouble() < CineConfig.EYE_CHANCE.get()) start(server);
             return;
         }
         long t = tod(level);
@@ -399,6 +409,14 @@ public final class Eye {
     }
 
     // ------------------------------------------------------------------ the second reading
+
+    /** No sleeping through a night its roll has claimed, or while it runs: the roll is made at sunset, before beds work (12542). */
+    @SubscribeEvent
+    public static void sleep(net.minecraftforge.event.entity.player.PlayerSleepInBedEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.getServer() == null || p.level() != p.getServer().overworld()) return;
+        Data d = data(p.getServer());
+        if (d.active || d.pendingDay == p.level().getDayTime() / 24000L) e.setResult(net.minecraft.world.entity.player.Player.BedSleepingProblem.NOT_SAFE);
+    }
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
