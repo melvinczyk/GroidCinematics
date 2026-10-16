@@ -13,9 +13,12 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 /** Draws one of the cult's bodies from its geo, animations and texture under entity/hand/&lt;name&gt;. */
 public final class HandRenderer<T extends OccultMob> extends GeoEntityRenderer<T> {
+    /** Bodies whose glow mask has no lit pixel (the Believer's): drawn without the glow layer. */
+    private static final java.util.Set<String> NO_GLOW = java.util.Set.of("believer");
+
     public HandRenderer(EntityRendererProvider.Context ctx, String name, float scale, float shadow) {
         super(ctx, new DefaultedEntityGeoModel<>(GroidCinematics.id("hand/" + name), true));
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        if (!NO_GLOW.contains(name)) addRenderLayer(new AutoGlowingGeoLayer<>(this));   // GeckoLib refuses (crashes on) an empty glow mask
         withScale(scale);
         shadowRadius = shadow;
     }

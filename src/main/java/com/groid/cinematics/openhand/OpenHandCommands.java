@@ -42,6 +42,51 @@ public final class OpenHandCommands {
         return root;
     }
 
+    /** {@code /groid paimon}: raise the True Paimon or an Echo before you, break him to ash, rebirth him, his state. */
+    public static LiteralArgumentBuilder<CommandSourceStack> paimon() {
+        var root = Commands.literal("paimon");
+        root.then(Commands.literal("status").executes(c -> {
+            var server = c.getSource().getServer();
+            return say(c.getSource(), !com.groid.cinematics.openhand.paimon.PaimonGate.exists() ? "Paimon is not registered (GeckoLib is needed) or switched off."
+                    : "Paimon: " + (AzazelLedger.has(server, com.groid.cinematics.openhand.paimon.PaimonGate.ASH) ? "ash (the Mansion's door is open)" : "standing (he holds the Mansion's door)")
+                    + (com.groid.cinematics.openhand.paimon.PaimonGate.open(server) ? "; the door is open to those past the Apex rule." : "; the door is shut."));
+        }));
+        for (String tier : new String[]{"true", "echo"})
+            root.then(Commands.literal(tier).executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                var look = p.getLookAngle().multiply(1, 0, 1).normalize().scale(9);
+                var m = com.groid.cinematics.openhand.paimon.PaimonGate.raise(p.serverLevel(), p.position().add(look), tier.equals("true"));
+                return say(c.getSource(), m == null ? "Paimon is not registered." : (tier.equals("true") ? "The True Paimon" : "An Echo of Paimon") + " rises.");
+            }));
+        // his own workings by name (MoveId, the ported fight), at whatever he is fighting, else you
+        var move = Commands.literal("move");
+        for (var id : com.groid.cinematics.openhand.paimon.wop.combat.MoveId.values())
+            move.then(Commands.literal(id.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64));
+                if (all.isEmpty()) return say(c.getSource(), "No Paimon within 64.");
+                all.get(0).debugAttack(id);
+                return say(c.getSource(), "Paimon: " + id.title + ".");
+            }));
+        root.then(move);
+        root.then(Commands.literal("phase").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 2)).executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64));
+            int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
+            all.forEach(m -> m.debugPhase(n));
+            return say(c.getSource(), all.size() + " Paimon set to phase " + n + ".");
+        })));
+        root.then(Commands.literal("ash").executes(c -> {
+            AzazelLedger.set(c.getSource().getServer(), com.groid.cinematics.openhand.paimon.PaimonGate.ASH);
+            return say(c.getSource(), "Paimon is ash (flag paimon_ash).");
+        }));
+        root.then(Commands.literal("reborn").executes(c -> {
+            com.groid.cinematics.openhand.paimon.PaimonGate.reborn(c.getSource().getServer());
+            return say(c.getSource(), "Paimon is reborn (flag cleared, unless the Chariot has fallen).");
+        }));
+        return root;
+    }
+
     public static LiteralArgumentBuilder<CommandSourceStack> altar() {
         var root = Commands.literal("altar");
         root.then(Commands.literal("status").executes(c -> {

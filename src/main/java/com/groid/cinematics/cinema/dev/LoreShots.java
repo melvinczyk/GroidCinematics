@@ -1846,6 +1846,71 @@ final class LoreShots {
      * Autoshot {@code callingmobs} (the cult's bodies close up: Occultore, Seeping, Weaver, the Hierophant) and {@code calling} (the whole Calling: the altar drawn, the rite,
      * the Hierophant stepping out, seals broken, the ground widening, then unmade). Frames go to run/screenshots/calling_*.png.
      */
+    /**
+     * Autoshot {@code paimonbody} (the True Paimon and an Echo close up, still and in a few clips) and {@code paimon} (that, then the True Paimon fighting a villager
+     * in a pen: every working, the second phase, the ash, the third; then a Calling left alone, which raises an Echo). Frames in run/screenshots/paimon_*.png.
+     */
+    static void paimonPlan(boolean bodyOnly) {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid age on", "kill @e[type=!player]");
+        AutoShot.wait(40);
+        // the bodies
+        cmd("summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}");
+        AutoShot.wait(60);
+        shot("paimon_true_front.png", "tp @s 0.5 -56.5 3.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        shot("paimon_true_side.png", "tp @s 8.5 -57 9.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        shot("paimon_true_back.png", "tp @s 0.5 -56.5 21.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        cmd("kill @e[type=!player]", "summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}");
+        AutoShot.wait(60);
+        shot("paimon_echo_front.png", "tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        cmd("kill @e[type=!player]");
+        if (bodyOnly) return;
+        // the fight: the True Paimon against you (survival, unhurt by resistance), each of his twelve workings in turn, three frames of each
+        cmd("fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
+                "effect give @s minecraft:regeneration 100000 4 true", "effect give @s minecraft:fire_resistance 100000 0 true",
+                "setblock 0 -60 -13 minecraft:water", "tp @s 0.5 -60 -12.5 0 10", "groid paimon true");   // standing in water: his fire never covers the frame
+        AutoShot.wait(140);
+        shot("paimon_fight_0_risen.png", null, 0);
+        String[][] moves = {{"severing_steps", "60"}, {"throne_grasp", "50"}, {"royal_cleave_chain", "70"}, {"heavenbreaker_rush", "100"}, {"seraphic_comet", "130"}, {"crimson_horizon", "150"},
+                {"funeral_constellation", "110"}, {"heavenfall_arsenal", "110"}, {"imperial_halo_barrage", "140"}, {"black_sun_collapse", "200"},
+                {"throne_breaker".replace("throne_breaker", "thronebreaker"), "200"}, {"phantom_procession", "140"}, {"kneel", "200"}, {"final_sentence", "200"}};
+        for (String[] m : moves) {
+            int len = Integer.parseInt(m[1]);
+            cmd("tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", "groid paimon move " + m[0]);
+            shot("paimon_m_" + m[0] + "_1.png", null, len / 5);
+            shot("paimon_m_" + m[0] + "_2.png", null, len / 4);
+            shot("paimon_m_" + m[0] + "_3.png", null, len / 4);
+            AutoShot.wait(len / 3);
+        }
+        cmd("gamemode creative", "kill @e[type=!player]", "groid paimon status");
+        AutoShot.wait(20);
+        // an altar left alone: at full strength it raises an Echo, not the Hierophant
+        cmd("fill -15 -61 -15 15 -61 15 minecraft:grass_block", "tp @s 0.5 -60 0.5 0 5", "groid paimon ash", "groid altar start");
+        AutoShot.wait(60);
+        AutoShot.wait(720);                                              // the whole Gathering, so every seal and Believer stands (the dev skip would leave them out)
+        shot("paimon_echo_altar.png", "tp @s 26.5 -50 18.5 facing 8.5 -58 0.5", 20);
+        cmd("groid altar call");
+        AutoShot.wait(140);
+        shot("paimon_echo_called.png", "tp @s 24.5 -53 0.5 facing 8.5 -57 0.5", 40);
+        shot("paimon_echo_close.png", "tp @s 16.5 -56 4.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 40);
+        cmd("groid paimon status", "groid altar status");
+        AutoShot.wait(20);
+        cmd("groid altar end");
+        AutoShot.wait(40);
+    }
+
+    /** Each row: the working, the tick of the first frame (its wind-up drawn), the tick of the second (it lands), and the wait after. Camera off to the side. */
+    private static void film(String[][] plan, String prefix) {
+        for (String[] w : plan) {
+            int first = Integer.parseInt(w[1]), second = Integer.parseInt(w[2]), after = Integer.parseInt(w[3]);
+            cmd("tp @s 24.5 -50 -12.5 facing 0.5 -58 0.5", "groid paimon move " + w[0]);
+            shot(prefix + w[0] + "_a.png", null, first);                // shot() waits, then grabs
+            shot(prefix + w[0] + "_b.png", null, second - first);
+            AutoShot.wait(after);
+        }
+    }
+
     static void callingPlan(boolean mobsOnly) {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",

@@ -1,6 +1,7 @@
 package com.groid.cinematics.compat.azazel;
 
 import com.groid.cinematics.core.net.CineNetwork;
+import com.groid.cinematics.openhand.paimon.PaimonGate;
 import com.groid.cinematics.wisp.ApexGate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -114,12 +115,16 @@ public final class MansionSeal {
     }
 
     private static boolean mayPass(ServerPlayer p) {
-        return exempt(p) || off || ApexGate.apexLeft(p) == 0;
+        return exempt(p) || off || ApexGate.apexLeft(p) == 0 && PaimonGate.open(p.getServer());
     }
 
     private static void deny(ServerPlayer p, BlockPos at) {
         int left = ApexGate.apexLeft(p);
-        p.displayClientMessage(Component.literal("§4The way is sealed. " + left + " apex " + (left == 1 ? "boss stands" : "bosses stand") + " between you and this place."), true);
+        if (left == 0) {                                        // every Apex is down: what still holds the door is Paimon
+            p.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.door").withStyle(net.minecraft.ChatFormatting.DARK_RED), true);
+            PaimonGate.holdDoor(p, at);
+        } else
+            p.displayClientMessage(Component.literal("§4The way is sealed. " + left + " apex " + (left == 1 ? "boss stands" : "bosses stand") + " between you and this place."), true);
         ServerLevel l = p.serverLevel();
         l.playSound(null, at, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 1.0F, 0.6F);
         l.sendParticles(p, ParticleTypes.CRIMSON_SPORE, true, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.6, 0.8, 0.6, 0.02);
@@ -129,7 +134,7 @@ public final class MansionSeal {
     @SubscribeEvent
     public static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (off) return;
-        if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || ApexGate.apexLeft(p) == 0) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || mayPass(p)) return;
         Block b = p.level().getBlockState(e.getPos()).getBlock();
         ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
         if (id == null || !id.getNamespace().equals("netherman")) return;

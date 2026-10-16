@@ -170,9 +170,14 @@ public abstract class OccultMob extends Monster implements GeoEntity {
             }
             if (!level().isClientSide() && r == riseTicks) sound(SoundEvents.ROOTED_DIRT_BREAK, 1.4F, 0.5F);
         }
-        if (level().isClientSide()) {
+        if (level().isClientSide() && ambientFlames()) {
             if (random.nextInt(5) == 0) level().addParticle(ParticleTypes.FLAME, getRandomX(0.5), getY() + getBbHeight() * (0.2 + random.nextDouble() * 0.6), getRandomZ(0.5), 0, 0.01, 0);
         }
+    }
+
+    /** The small flames every cult body sheds (Paimon sheds none: his look is his own). */
+    protected boolean ambientFlames() {
+        return true;
     }
 
     @Override

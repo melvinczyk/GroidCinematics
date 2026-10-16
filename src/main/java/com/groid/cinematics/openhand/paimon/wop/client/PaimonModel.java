@@ -1,0 +1,30 @@
+// Ported 1:1 from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT, see NOTICE-paimon.txt); decompiled and remapped to official names. Changes are marked GROID.
+package com.groid.cinematics.openhand.paimon.wop.client;
+
+import com.groid.cinematics.openhand.paimon.wop.PaimonContent;
+import com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.GeoModel;
+
+public final class PaimonModel extends GeoModel<PaimonEntity> {
+   private static final ResourceLocation MODEL = PaimonContent.id("geo/paimon.geo.json");
+   private static final ResourceLocation TEXTURE = PaimonContent.id("textures/entity/paimon.png");
+   private static final ResourceLocation ANIMATIONS = PaimonContent.id("animations/paimon.animation.json");
+
+   public ResourceLocation getModelResource(PaimonEntity entity) {
+      return MODEL;
+   }
+
+   public ResourceLocation getTextureResource(PaimonEntity entity) {
+      return TEXTURE;
+   }
+
+   public ResourceLocation getAnimationResource(PaimonEntity entity) {
+      return ANIMATIONS;
+   }
+
+   public RenderType getRenderType(PaimonEntity entity, ResourceLocation texture) {
+      return RenderType.entityTranslucent(texture);
+   }
+}

@@ -68,6 +68,7 @@ public final class CineCommand {
         for (var child : HelvarTestCommands.world().getArguments()) root.then(child);      // regard, eye, fetching, dawn, king
         root.then(com.groid.cinematics.openhand.OpenHandCommands.age());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.altar());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.paimon());
         event.getDispatcher().register(root);
     }
 }

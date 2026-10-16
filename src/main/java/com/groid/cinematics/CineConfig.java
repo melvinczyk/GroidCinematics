@@ -25,9 +25,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
-    public static final ForgeConfigSpec.BooleanValue HAND_CALLING;
+    public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON;
     public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE;
-    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS;
+    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
     public static final ForgeConfigSpec.IntValue PALE_MIN_HEAT, PALE_COOLDOWN;
     public static final ForgeConfigSpec.DoubleValue PALE_HEALTH, PALE_DAMAGE, PALE_DRAIN;
@@ -215,6 +215,10 @@ public final class CineConfig {
         HAND_CALLING_RADIUS = b.comment("Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.").defineInRange("callingRadius", 52, 12, 120);
         HAND_CALLING_GROW_SECONDS = b.comment("Seconds the Hierophant needs to stand for the altar's ground to reach its full radius.").defineInRange("callingGrowSeconds", 600, 60, 7200);
         HAND_CALLING_GUARDS = b.comment("Most of the cult's guards (Occultores, Seepings, Weavers) alive round one altar at once.").defineInRange("callingGuards", 14, 2, 60);
+        PAIMON = b.comment("Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/PAIMON.md).")
+                .define("paimon", true);
+        PAIMON_STRENGTH = b.comment("How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).")
+                .defineInRange("paimonStrength", 10, 0, 11);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")
