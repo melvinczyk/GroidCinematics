@@ -69,10 +69,15 @@ public abstract class OccultMob extends Monster implements GeoEntity {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     protected final String ident;
-    private final RawAnimation idle, walk, rise, death;
+    private final RawAnimation walk, rise, death;
+    /** What it does standing (its own idle; a Believer's is its prayer). */
+    protected RawAnimation idle;
     private final int riseTicks, deathTicks;
     /** Server: no new working before this tick. */
     protected int busyUntil;
+    /** Server: a Weaver's thread holds this one (half of every blow is taken by the thread) until this tick, while that Weaver lives. */
+    private UUID boundBy;
+    private int boundUntil;
 
     protected OccultMob(EntityType<? extends Monster> type, Level level, String ident, @Nullable String riseAnim, int riseTicks, @Nullable String deathAnim, int deathTicks) {
         super(type, level);
@@ -196,6 +201,31 @@ public abstract class OccultMob extends Monster implements GeoEntity {
     }
 
     // ------------------------------------------------------------------ what it is
+
+    // ------------------------------------------------------------------ what a blow takes
+
+    /** Bound by a Weaver's thread (server): half of every blow is taken by the thread until {@code until}. */
+    public void bind(Weaver by, int ticks) {
+        boundBy = by.getUUID();
+        boundUntil = tickCount + ticks;
+    }
+
+    public boolean bound() {
+        if (boundBy == null || tickCount >= boundUntil || !(level() instanceof ServerLevel sl)) return false;
+        Entity w = sl.getEntity(boundBy);
+        return w instanceof Weaver && w.isAlive();
+    }
+
+    /** What this body takes of a blow (1 by default; the thread and the Believers' ward lower it). */
+    protected float wardFactor(DamageSource source) {
+        return bound() ? 0.5F : 1F;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) amount *= wardFactor(source);
+        return super.hurt(source, amount);
+    }
 
     @Override
     public boolean isAlliedTo(Entity other) {

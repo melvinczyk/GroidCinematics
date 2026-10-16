@@ -1,6 +1,9 @@
 package com.groid.cinematics.openhand;
 
 import com.groid.cinematics.helvar.army.HostEntities;
+import com.groid.cinematics.openhand.mob.BellRinger;
+import com.groid.cinematics.openhand.mob.Believer;
+import com.groid.cinematics.openhand.mob.GildedOccultore;
 import com.groid.cinematics.openhand.mob.Occultore;
 import com.groid.cinematics.openhand.mob.OccultMob;
 import com.groid.cinematics.openhand.mob.Seeping;
@@ -21,7 +24,7 @@ import java.util.function.Supplier;
 
 /**
  * The Open Hand's own bodies (GeckoLib; only registered with GeckoLib installed): the Occultore, the Seeping and the Weaver, ported from the MIT-licensed mod
- * "Occult" (NOTICE-occult.txt). Models, textures and animations are under assets/groidcinematics/{geo,textures,animations}/entity/hand/&lt;name&gt;.
+ * "Occult", the Gilded Occultore (the Occultore in gold), and the Believer and the Bell-Ringer, the Cult of Azazel's own Believer and Bellemoth (MIT; NOTICE-occult.txt). Models, textures and animations are under assets/groidcinematics/{geo,textures,animations}/entity/hand/&lt;name&gt;.
  */
 public final class HandMobs {
     public record Kind(String name, RegistryObject<? extends EntityType<? extends Monster>> type, Supplier<AttributeSupplier.Builder> attrs, float scale, float shadow) {}
@@ -30,6 +33,9 @@ public final class HandMobs {
     public static RegistryObject<EntityType<Occultore>> OCCULTORE;
     public static RegistryObject<EntityType<Seeping>> SEEPING;
     public static RegistryObject<EntityType<Weaver>> WEAVER;
+    public static RegistryObject<EntityType<GildedOccultore>> GILDED;
+    public static RegistryObject<EntityType<Believer>> BELIEVER;
+    public static RegistryObject<EntityType<BellRinger>> BELL_RINGER;
 
     private HandMobs() {}
 
@@ -42,9 +48,12 @@ public final class HandMobs {
     }
 
     public static void init(IEventBus modBus) {
-        OCCULTORE = reg("occultore", Occultore::new, 0.9F, 2.6F, Occultore::attributes, 1.0F, 0.7F);
-        SEEPING = reg("seeping", Seeping::new, 1.0F, 3.2F, Seeping::attributes, 1.0F, 0.8F);
-        WEAVER = reg("weaver", Weaver::new, 2.4F, 3.4F, Weaver::attributes, 1.0F, 1.4F);
+        OCCULTORE = reg("occultore", Occultore::new, 1.0F, 3.0F, Occultore::attributes, 1.15F, 0.8F);
+        SEEPING = reg("seeping", Seeping::new, 1.1F, 3.5F, Seeping::attributes, 1.1F, 0.9F);
+        WEAVER = reg("weaver", Weaver::new, 2.6F, 3.7F, Weaver::attributes, 1.1F, 1.5F);
+        GILDED = reg("gilded_occultore", GildedOccultore::new, 1.2F, 3.6F, GildedOccultore::attributes, 1.4F, 1.0F);
+        BELIEVER = reg("believer", Believer::new, 0.6F, 1.9F, Believer::attributes, 1.0F, 0.5F);
+        BELL_RINGER = reg("bell_ringer", BellRinger::new, 2.2F, 4.4F, BellRinger::attributes, 0.85F, 1.6F);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
         });

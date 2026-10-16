@@ -48,6 +48,17 @@ public final class HandFx {
         }
     }
 
+    /** A fan on the ground (a sweep's reach): its two edges and its arc, from {@code c} along {@code dir} out to {@code r}, {@code half} radians either side. */
+    public static void fan(ServerLevel level, Vec3 c, Vec3 dir, double r, double half, ParticleOptions p) {
+        double yaw = Math.atan2(dir.z, dir.x);
+        for (double a : new double[]{yaw - half, yaw + half}) line(level, c, c.add(Math.cos(a) * r, 0, Math.sin(a) * r), p);
+        int n = Math.max(6, (int) (r * half * 3));
+        for (int i = 0; i <= n; i++) {
+            double a = yaw - half + 2 * half * i / n;
+            for (double k : new double[]{0.55, 1.0}) level.sendParticles(p, c.x + Math.cos(a) * r * k, c.y, c.z + Math.sin(a) * r * k, 1, 0, 0, 0, 0);
+        }
+    }
+
     /** Fire standing up out of the ground (the strike itself): red flame with embers in a tall column. */
     public static void column(ServerLevel level, Vec3 c, double r, double height) {
         for (int i = 0; i < 26; i++) {

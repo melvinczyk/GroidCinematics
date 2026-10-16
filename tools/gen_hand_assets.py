@@ -65,9 +65,21 @@ def ramp(refs, n=64):
     return out
 
 
-def recolour(name):
-    src = Image.open(io.BytesIO(occult(f"assets/occult/textures/entities/{name}.png"))).convert("RGBA")
-    r = ramp(SKINS[name])
+def gold_ramp(n=64):
+    """The Gilded Golem's golds, dark to light (its gilding, not its crimson cloth or its stone)."""
+    im = Image.open(io.BytesIO(cult("assets/netherman/textures/entity/gilded_golem.png"))).convert("RGBA")
+    px = sorted((p[:3] for p in im.getdata() if p[3] > 200 and p[0] > 120 and p[1] > 70 and p[2] < p[1] * 0.8), key=lum)
+    return [px[min(len(px) - 1, int(len(px) * (i + 0.5) / n))] for i in range(n)]
+
+
+def recolour(name, source=None, refs=None, power=1.35, trim=0.9):
+    """Occult's texture {source} (default {name}) in the Cult's colours ({refs}, default SKINS[name]). The lightest ranks above {trim} become gilding: the Gilded Golem's
+    gold, blended in softly so it reads as a trim on the edges, not a new colour."""
+    source = source or name
+    refs = refs or SKINS[name]
+    src = Image.open(io.BytesIO(occult(f"assets/occult/textures/entities/{source}.png"))).convert("RGBA")
+    g = gold_ramp()
+    r = ramp(refs) if refs != ["gold"] else ramp(["guardian"])[:24] + [g[int(i * (len(g) - 1) / 39)] for i in range(40)]
     opaque = [p for p in src.getdata() if p[3] > 8]
     ls = sorted(lum(p) for p in opaque)
     rank = lambda v: min(1.0, max(0.0, _bisect(ls, v) / max(1, len(ls) - 1)))
@@ -79,20 +91,121 @@ def recolour(name):
             px.append(p)
             gp.append((0, 0, 0, 0))
             continue
-        if p[0] > 140 and p[1] < 100 and p[2] < 100:                   # Occult's red eyes and brands: kept, and lit
-            px.append(p)
-            gp.append(p)
+        if p[0] > 140 and p[1] < 100 and p[2] < 100:                   # Occult's red eyes and brands: kept (deepened to crimson under gold), and lit
+            q = p if refs != ["gold"] else (int(p[0] * 0.62), int(p[1] * 0.4), int(p[2] * 0.4), p[3])
+            px.append(q)
+            gp.append(q)
             continue
-        i = int(rank(lum(p)) ** 1.35 * (len(r) - 1))               # soft: most of a body sits in the Cult's darks; only the lit edges reach its gold
-        c = r[i]
+        k = rank(lum(p))
+        c = r[int(k ** power * (len(r) - 1))]                       # soft: most of a body sits in the Cult's darks; only the lit edges reach its gold
+        if k > trim:                                                 # the gilded trim
+            t = (k - trim) / (1 - trim)
+            gc = g[int((0.35 + 0.6 * t) * (len(g) - 1))]
+            a = 0.35 + 0.4 * t
+            c = tuple(int(c[j] * (1 - a) + gc[j] * a) for j in range(3))
         px.append((c[0], c[1], c[2], p[3]))
         gp.append((0, 0, 0, 0))
     out.putdata(px)
     glow.putdata(gp)
+    print("skin", name, src.size, "from", refs)
+    return out, glow
+
+
+# ------------------------------------------------------------------ gear: pieces of the Gehinnom Guard (the Cult's) worn by Occult's bodies, at the Guard's own scale
+
+GEAR = {
+    # body: [(Guard bone, parent bone on the body, where its cube's centre sits (model units))]
+    "occultore": [("wave", "head", [0, 33, 3.6])],                                    # the Guard's sun-disc behind the head
+    "weaver": [("wave", "head", [0, 44, 3])],                                         # standing on its crown like a halo
+    "gilded_occultore": [("wave", "head", [0, 33, 3.6])],
+}
+
+
+def with_gear(body, base_geo, base_tex, base_glow):
+    """The body's geo and textures with GEAR[body] set on it: the Guard's texture is placed under the body's on one atlas and the gear's UVs moved to match."""
+    guard = json.loads(cult("assets/netherman/geo/guardian.geo.json"))["minecraft:geometry"][0]
+    gtex = Image.open(io.BytesIO(cult("assets/netherman/textures/entity/guardian.png"))).convert("RGBA")
+    gglow = Image.open(io.BytesIO(cult("assets/netherman/textures/entity/guardian_emissive.png"))).convert("RGBA")
+    geo = copy.deepcopy(base_geo)
+    g = geo["minecraft:geometry"][0]
+    bw, bh = base_tex.size
+    aw, ah = max(bw, gtex.width), bh + gtex.height
+    g["description"]["texture_width"], g["description"]["texture_height"] = aw, ah
+    for bone, parent, centre in GEAR[body]:
+        src = next(b for b in guard["bones"] if b["name"] == bone)
+        cube = shift_uv(src["cubes"][0], bh)
+        o, s = cube["origin"], cube["size"]
+        cube["origin"] = [centre[i] - s[i] / 2 for i in range(3)]
+        g["bones"].append({"name": "gear_" + bone, "parent": parent, "pivot": list(centre), "cubes": [cube]})
+    tex = Image.new("RGBA", (aw, ah), (0, 0, 0, 0))
+    tex.paste(base_tex, (0, 0))
+    g_ramp = gold_ramp()                                             # the Guard's silver ring is gilded: Azazel's metal is gold
+    gtex.putdata([(*g_ramp[int(min(1.0, lum(p) / 255) * 0.85 * (len(g_ramp) - 1))], p[3]) if p[3] > 8 and max(p[:3]) - min(p[:3]) < 30 and lum(p) > 70 else p
+                  for p in gtex.getdata()])
+    tex.paste(gtex, (0, bh))
+    glow = Image.new("RGBA", (aw, ah), (0, 0, 0, 0))
+    glow.paste(base_glow, (0, 0))
+    glow.paste(gglow, (0, bh))
+    return geo, tex, glow
+
+
+def guard_body(name, source=None, refs=None, power=1.35, trim=0.9):
+    """One of Occult's bodies in the Cult's colours, wearing its gear; its geo and animations are Occult's (the animation names stay the source's)."""
+    source = source or name
+    tex, glow = recolour(name, source, refs, power, trim)
+    base = json.loads(occult(f"assets/occult/geo/{source}.geo.json"))
+    if name in GEAR:
+        geo, tex, glow = with_gear(name, base, tex, glow)
+    else:
+        geo = base
     d = os.path.join(OUT, "textures/entity/hand")
-    out.save(os.path.join(d, f"{name}.png"))
+    tex.save(os.path.join(d, f"{name}.png"))
     glow.save(os.path.join(d, f"{name}_glowmask.png"))
-    print("skin", name, src.size, "from", SKINS[name])
+    json.dump(geo, open(os.path.join(OUT, f"geo/entity/hand/{name}.geo.json"), "w", encoding="utf8"), indent=1)
+    if source != name:
+        anims = json.load(open(os.path.join(OUT, f"animations/entity/hand/{source}.animation.json"), encoding="utf8"))      # ours, as shipped
+        json.dump(anims, open(os.path.join(OUT, f"animations/entity/hand/{name}.animation.json"), "w", encoding="utf8"), indent=1)
+
+
+# ------------------------------------------------------------------ the Cult's own bodies, worn by ours: the Believer (the congregation) and the Bell-Ringer (the Bellemoth)
+
+def rise_clip(bone, depth, length):
+    """Climbing out of the ground: {bone} from {depth} model units under to where it stands."""
+    return {"animation_length": length, "bones": {bone: {"position": {"0.0": [0, -depth, 0], str(length * 0.8): [0, 1, 0], str(length): [0, 0, 0]}}}}
+
+
+def cult_body(name, source, texture, emissive, extra):
+    geo = json.loads(cult(f"assets/netherman/geo/{source}.geo.json"))
+    json.dump(geo, open(os.path.join(OUT, f"geo/entity/hand/{name}.geo.json"), "w", encoding="utf8"), indent=1)
+    src = json.loads(cult(f"assets/netherman/animations/{source}.animation.json"))
+    anims = {f"animation.{name}.{k}": v for k, v in src["animations"].items()}
+    for k, v in extra.items():
+        anims[f"animation.{name}.{k}"] = v
+    json.dump({"format_version": src.get("format_version", "1.8.0"), "animations": anims},
+              open(os.path.join(OUT, f"animations/entity/hand/{name}.animation.json"), "w", encoding="utf8"), indent=1)
+    tex = Image.open(io.BytesIO(cult(f"assets/netherman/textures/entity/{texture}.png"))).convert("RGBA")
+    d = os.path.join(OUT, "textures/entity/hand")
+    tex.save(os.path.join(d, f"{name}.png"))
+    if emissive:
+        glow = Image.open(io.BytesIO(cult(f"assets/netherman/textures/entity/{emissive}.png"))).convert("RGBA")
+    else:                                                            # no emissive of its own: its brightest golds (the lanterns) are lit
+        glow = Image.new("RGBA", tex.size, (0, 0, 0, 0))
+        glow.putdata([p if p[3] > 200 and p[0] > 200 and p[1] > 150 and p[2] < 120 else (0, 0, 0, 0) for p in tex.getdata()])
+    glow.save(os.path.join(d, f"{name}_glowmask.png"))
+    print("body", name, "from the Cult's", source, list(anims))
+
+
+def toll_clip():
+    """The Bell-Ringer tolls: the yoke lifts both hammers, holds, and brings them down on the bell; the bell swings with the blow."""
+    lift, hold, hit, end = "0.0", "0.45", "0.6", "1.2"
+    return {"animation_length": 1.2, "bones": {
+        "ear_left": {"rotation": {lift: [0, 0, 0], hold: [0, 0, -22], hit: [0, 0, 4], end: [0, 0, 0]}},
+        "ear_right": {"rotation": {lift: [0, 0, 0], hold: [0, 0, 22], hit: [0, 0, -4], end: [0, 0, 0]}},
+        "hammer_left": {"rotation": {lift: [0, 0, 0], hold: [0, 0, -30], hit: [0, 0, 12], end: [0, 0, 0]}},
+        "hammer_right": {"rotation": {lift: [0, 0, 0], hold: [0, 0, 30], hit: [0, 0, -12], end: [0, 0, 0]}},
+        "bell": {"rotation": {lift: [0, 0, 0], hit: [0, 0, 0], "0.75": [7, 0, 0], "0.95": [-4, 0, 0], end: [0, 0, 0]}},
+        "body": {"position": {lift: [0, 0, 0], hold: [0, 1.5, 0], hit: [0, -1.5, 0], end: [0, 0, 0]}},
+    }}
 
 
 def _bisect(a, v):
@@ -190,7 +303,10 @@ def hierophant():
 
 def main():
     for name in SKINS:
-        recolour(name)
+        guard_body(name)
+    guard_body("gilded_occultore", "occultore", ["gold"], power=0.9, trim=0.8)   # the elite: gold to the bone, Gehinnom's dark only in the creases
+    cult_body("believer", "believer", "believer_pray", None, {"rise": rise_clip("main", 30, 1.0)})
+    cult_body("bell_ringer", "bell_guardian", "bell_guardian", None, {"rise": rise_clip("main", 70, 1.75), "toll": toll_clip()})
     hierophant()
 
 
