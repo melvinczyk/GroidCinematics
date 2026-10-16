@@ -100,6 +100,12 @@ public final class PaimonEntropyDriver {
       }
    }
 
+   /** GROID: his mod captured the world camera with a mixin on GameRenderer#renderLevel; the same pose is Forge's at AFTER_SKY, so it is taken there. */
+   @SubscribeEvent
+   public static void captureCamera(RenderLevelStageEvent event) {
+      if (event.getStage() == Stage.AFTER_SKY) beforeWorld(event.getPoseStack());
+   }
+
    public static void render(RenderLevelStageEvent event) {
       if (event.getStage() == Stage.AFTER_LEVEL) {
          Minecraft mc = Minecraft.getInstance();

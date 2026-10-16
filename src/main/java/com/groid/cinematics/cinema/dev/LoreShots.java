@@ -1868,7 +1868,8 @@ final class LoreShots {
         if (bodyOnly) return;
         // the fight: the True Paimon against you (survival, unhurt by resistance), each of his twelve workings in turn, three frames of each
         cmd("fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 -12.5 0 10", "groid world paimon true");
+                "effect give @s minecraft:regeneration 100000 4 true", "effect give @s minecraft:fire_resistance 100000 0 true",
+                "setblock 0 -60 -13 minecraft:water", "tp @s 0.5 -60 -12.5 0 10", "groid world paimon true");   // standing in water: his fire never covers the frame
         AutoShot.wait(140);
         shot("paimon_fight_0_risen.png", null, 0);
         String[][] moves = {{"royal_cleave_chain", "70"}, {"heavenbreaker_rush", "100"}, {"seraphic_comet", "130"}, {"crimson_horizon", "150"},
