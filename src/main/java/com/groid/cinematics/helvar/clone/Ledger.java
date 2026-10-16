@@ -247,6 +247,7 @@ public final class Ledger {
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 40 != 17 || !CineConfig.CLONE_ENABLED.get() || !CineConfig.ENABLED.get()) return;
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(e.getServer())) return;
         Data d = data(e.getServer());
         if (d.entries.isEmpty()) return;
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {

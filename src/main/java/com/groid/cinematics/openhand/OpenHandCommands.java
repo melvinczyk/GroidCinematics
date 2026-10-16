@@ -4,6 +4,7 @@ import com.groid.cinematics.compat.azazel.AzazelLedger;
 import com.groid.cinematics.openhand.calling.Calling;
 import com.groid.cinematics.openhand.mob.OccultMob;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -12,7 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 
 /**
- * Operator tests for the Age of the Open Hand, under {@code /groid world}: {@code hand} (the stage, and a switch to set Helvar gone) and {@code calling} (the altar and
+ * Operator tests for the Age of the Open Hand, under {@code /groid}: {@code age} (the stage, and an on/off switch for the post-Helvar age) and {@code altar} (the altar and
  * its Hierophant: plant, skip ahead, break a seal, grow, end).
  */
 public final class OpenHandCommands {
@@ -23,22 +24,26 @@ public final class OpenHandCommands {
         return 1;
     }
 
-    public static LiteralArgumentBuilder<CommandSourceStack> hand() {
-        var root = Commands.literal("hand");
-        root.then(Commands.literal("status").executes(c -> say(c.getSource(), "Stage " + OpenHand.stage(c.getSource().getServer())
-                + " (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: " + OpenHand.helvarGone(c.getSource().getServer()))));
-        root.then(Commands.literal("helvar").then(Commands.literal("gone").executes(c -> {
+    /** {@code /groid age [status] | on | off}: the post-Helvar age. {@code on} = Helvar is gone (his events stop), {@code off} = he reigns again. */
+    public static LiteralArgumentBuilder<CommandSourceStack> age() {
+        var root = Commands.literal("age");
+        Command<CommandSourceStack> status = c -> say(c.getSource(), "Stage " + OpenHand.stage(c.getSource().getServer())
+                + " (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: " + OpenHand.helvarGone(c.getSource().getServer()));
+        root.executes(status);
+        root.then(Commands.literal("status").executes(status));
+        root.then(Commands.literal("on").executes(c -> {
             OpenHand.helvarEntered(c.getSource().getServer());
-            return say(c.getSource(), "Helvar is dead to the world (flag helvar_entered).");
-        })).then(Commands.literal("reigns").executes(c -> {
+            return say(c.getSource(), "Post-Helvar age ON: Helvar is dead to the world (flag helvar_entered).");
+        }));
+        root.then(Commands.literal("off").executes(c -> {
             AzazelLedger.clear(c.getSource().getServer(), AzazelLedger.HELVAR_ENTERED);
-            return say(c.getSource(), "Helvar reigns again (flag cleared).");
-        })));
+            return say(c.getSource(), "Post-Helvar age OFF: Helvar reigns again (flag cleared).");
+        }));
         return root;
     }
 
-    public static LiteralArgumentBuilder<CommandSourceStack> calling() {
-        var root = Commands.literal("calling");
+    public static LiteralArgumentBuilder<CommandSourceStack> altar() {
+        var root = Commands.literal("altar");
         root.then(Commands.literal("status").executes(c -> {
             for (String l : Calling.status(c.getSource().getServer())) say(c.getSource(), l);
             return 1;

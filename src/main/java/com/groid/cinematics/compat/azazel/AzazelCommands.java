@@ -11,7 +11,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss azazel descend|fall|purge|seal on|off|status|ledger get|set|clear|quiet on|off}: the Descent at the player's feet (a Chariot made, as an
+ * {@code /groid azazel descend|fall|purge|seal on|off|status|ledger get|set|clear|quiet on|off}: the Descent at the player's feet (a Chariot made, as an
  * egg would), the nearest Chariot put into the mod's own death state (its health taken, so the Mind Broken plays as it would in a
  * fight), the world's ledger, the director silenced (dev).
  */

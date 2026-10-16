@@ -247,6 +247,10 @@ public final class HostDirector {
         if (e.phase != TickEvent.Phase.END || !CineConfig.ENABLED.get()) return;
         MinecraftServer server = e.getServer();
         ServerLevel level = server.overworld();
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(server)) {                  // Helvar is dead to the world: nothing marches, nothing is planted
+            if (server.getTickCount() % 20 == 0) dissolve(server, level);
+            return;
+        }
         long now = level.getGameTime();
         boolean second = server.getTickCount() % 20 == 0;
         if (server.getTickCount() % 40 == 0) Drums.tick(level);
@@ -267,6 +271,25 @@ public final class HostDirector {
             else if (second) column(level, d, h, now);
         }
         if (d.hosts.removeIf(h -> h.broken)) d.setDirty();
+    }
+
+    /** The pressure lifts (docs/AGE_OF_THE_OPEN_HAND.md §2): every camp gives its land back and every host dissolves, soul by soul. */
+    private static void dissolve(MinecraftServer server, ServerLevel level) {
+        for (var k : new ArrayList<>(Camps.data(level).camps)) Camps.fall(level, Camps.data(level), k, null);
+        Data d = data(server);
+        if (d.hosts.isEmpty()) return;
+        for (Host h : d.hosts) {
+            for (UUID u : h.units)
+                for (ServerLevel l : server.getAllLevels())
+                    if (l.getEntity(u) instanceof Mob m) {
+                        puff(l, m);
+                        break;
+                    }
+            h.broken = true;
+            if (h.bar != null) h.bar.removeAllPlayers();
+        }
+        d.hosts.clear();
+        d.setDirty();
     }
 
     private static boolean eligible(ServerLevel level, ServerPlayer p) {

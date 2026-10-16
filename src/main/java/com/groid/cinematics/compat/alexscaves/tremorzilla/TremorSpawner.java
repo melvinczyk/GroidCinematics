@@ -47,7 +47,7 @@ public final class TremorSpawner {
         }
     }
 
-    /** One rises near the player; null if no place was found. Also {@code /groid boss tremor spawn}. */
+    /** One rises near the player; null if no place was found. Also {@code /groid tremor spawn}. */
     public static @Nullable TremorzillaEntity spawnNear(ServerLevel level, ServerPlayer p, RandomSource rnd) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(TYPE);
         if (type == null) return null;

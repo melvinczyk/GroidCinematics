@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 
-/** {@code /groid boss fairkeepers start}: a Serpent Caller put down before you and woken as the Redstone Idol wakes it (dev). */
+/** {@code /groid fairkeepers start}: a Serpent Caller put down before you and woken as the Redstone Idol wakes it (dev). */
 public final class FairkeeperCommands {
     private FairkeeperCommands() {}
 

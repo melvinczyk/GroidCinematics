@@ -45,7 +45,7 @@ public final class MonstrosityShots {
         AutoShot.shots("monstrosity_charter", 4, b.crane + 30, b.script + 30, b.tug + 20, b.rewrite + 6, b.rewrite + 24, b.sense + 8, b.voice + 20, b.voice + 80,
                 b.release + 2, b.release + 8, b.release + 16, b.release + 30, b.title + 10, b.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss monstrosity wake");
+            AutoShot.cmd(p, "groid monstrosity wake");
             return true;
         });
         AutoShot.waitScene("monstrosity_charter");

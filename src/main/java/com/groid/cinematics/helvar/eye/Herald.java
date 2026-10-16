@@ -94,6 +94,7 @@ public final class Herald {
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 11 || !CineConfig.ENABLED.get() || !CineConfig.HERALDS.get()) return;
         MinecraftServer server = e.getServer();
+        if (com.groid.cinematics.openhand.OpenHand.helvarGone(server)) return;
         ServerLevel level = server.overworld();
         long t = level.getDayTime() % 24000L, now = level.getGameTime();
         Data d = data(server);

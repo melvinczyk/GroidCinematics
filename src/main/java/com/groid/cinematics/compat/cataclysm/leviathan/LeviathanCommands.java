@@ -14,7 +14,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss leviathan wake|death}: {@code wake} makes the Awakening at the Altar of Abyss within 16 blocks (or puts one
+ * {@code /groid leviathan wake|death}: {@code wake} makes the Awakening at the Altar of Abyss within 16 blocks (or puts one
  * where you stand) with the sacrifice laid on it, the real summon; {@code death} kills the nearest Leviathan within 96 blocks.
  */
 public final class LeviathanCommands {

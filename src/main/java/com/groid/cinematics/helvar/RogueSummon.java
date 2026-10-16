@@ -85,7 +85,7 @@ public final class RogueSummon {
         if (!RISING.isEmpty()) rise();
         if (e.getServer().getTickCount() % 20 != 0 || !CineConfig.ENABLED.get() || !CineConfig.HELVAR_WATCH.get()) return;
         double base = CineConfig.ROGUE_CHANCE.get();
-        if (base <= 0) return;
+        if (base <= 0 || com.groid.cinematics.openhand.OpenHand.helvarGone(e.getServer())) return;
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (!(p.level() instanceof ServerLevel level) || p.isSpectator() || p.gameMode.getGameModeForPlayer() == GameType.CREATIVE) continue;
             if (level.getDifficulty() == Difficulty.PEACEFUL) continue;

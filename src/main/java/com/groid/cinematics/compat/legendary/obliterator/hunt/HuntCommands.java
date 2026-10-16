@@ -7,7 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** {@code /groid boss hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status}: dev and testing. */
+/** {@code /groid hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status}: dev and testing. */
 public final class HuntCommands {
     private HuntCommands() {}
 

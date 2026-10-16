@@ -144,9 +144,9 @@ final class LoreShots {
     static void eyePlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -75", "groid world regard on", "groid world eye hounds 0", "groid world eye banners 0", "groid helvar heat 0");
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -75", "groid regard on", "groid eye hounds 0", "groid eye banners 0", "groid helvar heat 0");
         AutoShot.wait(30);
-        cmd("groid world eye start");
+        cmd("groid eye start");
         AutoShot.wait(25);
         shot("eye_1_seam.png", null, 0);
         AutoShot.wait(70);
@@ -159,25 +159,25 @@ final class LoreShots {
         shot("eye_5_open.png", "tp @s 0.5 -60 0.5 0 -45", 10);
         shot("eye_6_horizon.png", "tp @s 0.5 -60 0.5 0 0", 10);
         shot("eye_7_up_left.png", "tp @s 0.5 -60 0.5 -60 -70", 10);
-        cmd("groid world eye status", "data get entity @s ForgeData.GroidRiderHeat");
+        cmd("groid eye status", "data get entity @s ForgeData.GroidRiderHeat");
         AutoShot.wait(6);
         shot("eye_8_status.png", null, 0);
         // under three blocks of roof: it cannot see
         cmd("setblock 0 -57 0 minecraft:stone", "setblock 0 -56 0 minecraft:stone", "setblock 0 -55 0 minecraft:stone", "tp @s 0.5 -60 0.5 0 0");
         AutoShot.wait(40);
-        cmd("groid world eye status");
+        cmd("groid eye status");
         shot("eye_9_covered.png", null, 6);
         cmd("setblock 0 -55 0 minecraft:air");                                    // two blocks are not enough
         AutoShot.wait(30);
-        cmd("groid world eye status");
+        cmd("groid eye status");
         shot("eye_10_one_block.png", null, 6);
         cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:glass", "setblock 0 -57 0 minecraft:glass");      // glass does not hide you
         AutoShot.wait(30);
-        cmd("groid world eye status");
+        cmd("groid eye status");
         shot("eye_11_glass.png", null, 6);
         cmd("setblock 0 -57 0 minecraft:air", "setblock 0 -56 0 minecraft:air");
         // banners and the footprints
-        cmd("groid world eye banners 5", "groid world eye hounds 5");
+        cmd("groid eye banners 5", "groid eye hounds 5");
         for (int i = 0; i < 8; i++) {
             cmd("tp @s " + (0.5 + i * 2) + " -60 0.5 -90 12");
             AutoShot.wait(12);
@@ -185,11 +185,11 @@ final class LoreShots {
         AutoShot.wait(100);
         shot("eye_12_trail.png", "tp @s 16.5 -60 0.5 90 18", 20);
         shot("eye_13_banner.png", "tp @s 16.5 -60 0.5 0 8", 120);
-        cmd("groid world eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        cmd("groid eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
         AutoShot.wait(60);
         shot("eye_14_closed.png", "tp @s 0.5 -60 0.5 0 -75", 10);
         // the ledger at dawn, and the dream
-        cmd("groid world dawn");
+        cmd("groid dawn");
         AutoShot.wait(120);
         shot("eye_15_dawn_a.png", "tp @s 0.5 -60 0.5 0 -80", 10);
         shot("eye_16_dawn_b.png", "tp @s 0.5 -60 0.5 90 -55", 10);
@@ -222,7 +222,7 @@ final class LoreShots {
         AutoShot.wait(30);
         shot("eye_26_herald_cut_down.png", null, 0);
         // the King stirs
-        cmd("gamemode spectator", "execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15", "groid world king preview");
+        cmd("gamemode spectator", "execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15", "groid king preview");
         AutoShot.wait(80);
         shot("eye_27_king_a.png", null, 0);
         AutoShot.wait(160);
@@ -235,9 +235,9 @@ final class LoreShots {
     static void eyeActsPlan() {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
-                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -20", "groid world regard on", "groid world eye banners 8", "groid world eye hounds 8", "groid helvar heat 0");
+                "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 -20", "groid regard on", "groid eye banners 8", "groid eye hounds 8", "groid helvar heat 0");
         AutoShot.wait(30);
-        cmd("groid world eye start");
+        cmd("groid eye start");
         for (int i = 0; i < 14; i++) {
             cmd("tp @s " + (0.5 + i * 2.5) + " -60 0.5 -90 -5");
             AutoShot.wait(14);
@@ -247,7 +247,7 @@ final class LoreShots {
             cmd("execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos");
         }
         shot("eyeacts_1.png", "tp @s 35.5 -60 0.5 90 0", 10);
-        cmd("groid world eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
+        cmd("groid eye end", "kill @e[type=!minecraft:player,type=!minecraft:item]");
         AutoShot.wait(40);
         cmd("time set midnight", "tp @s 0.5 -60 0.5 0 5", "groid helvar herald");
         for (int i = 0; i < 16; i++) {
@@ -1291,7 +1291,7 @@ final class LoreShots {
         // a Soul Rider sent for us: the same grand rising
         cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]", "tp @s 0.5 -60 0.5 0 5", heal);
         AutoShot.wait(30);
-        cmd("groid helvar rider soul near");
+        cmd("groid helvar soulrider near");
         AutoShot.step((mc, p) -> { mc.options.hideGui = true; return true; });          // the shots show the rising, not the test commands
         AutoShot.wait(12);
         String rider = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
@@ -1440,12 +1440,12 @@ final class LoreShots {
         }
         cmd("kill @e[type=groidcinematics:soul_hound]", "time set midnight", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(30);
-        cmd("groid world fetching start");
+        cmd("groid fetching start");
         AutoShot.wait(220);
         shot("hound_5_dark.png", null, 0);
         AutoShot.wait(100);
         shot("hound_6_pack.png", "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes", 0);
-        cmd("groid world fetching end");
+        cmd("groid fetching end");
     }
 
     /** Autoshot {@code hunt}: the Sky Lance and the Seeker Drone held still and seen from four sides, then the Hunt live at Mark 3 (a lance rises, charges, fires). */
@@ -1474,7 +1474,7 @@ final class LoreShots {
         cmd("kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]", "gamemode survival", "effect give @s minecraft:resistance 100000 4 true",
                 "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(20);
-        cmd("groid boss hunt mark 3");
+        cmd("groid hunt mark 3");
         AutoShot.wait(60);
         shot("hunt_6_mark3.png", "tp @s 0.5 -60 0.5 facing entity " + lance + " eyes", 0);
         for (int i = 0; i < 6; i++) {
@@ -1487,7 +1487,7 @@ final class LoreShots {
             AutoShot.wait(20);
             shot("hunt_scan_" + i + ".png", "tp @s -5 -59 -5 facing entity " + drone + " eyes", 0);
         }
-        cmd("groid boss hunt mark 0", "kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]");
+        cmd("groid hunt mark 0", "kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]");
     }
 
     /** Autoshot {@code huntalpha}: the Hunt Alpha held still beside a plain Pursuer, from the front, the side and close; then the Alpha's own teleport out. */
@@ -1495,9 +1495,9 @@ final class LoreShots {
         AutoShot.wait(100);
         String hound = "@e[type=legendary_monsters:annihilation_pursuer";
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
-                "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid boss hunt gate open", "groid boss hunt mark 4");
+                "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid hunt gate open", "groid hunt mark 4");
         AutoShot.wait(20);
-        cmd("groid boss hunt alpha", "groid boss hunt pursuer");
+        cmd("groid hunt alpha", "groid hunt pursuer");
         AutoShot.wait(10);
         cmd("execute as " + hound + "] run data merge entity @s {NoAI:1b}",
                 "tp " + hound + ",name=\"The Hunt Alpha\"] -3 -60 12 180 0", "tp " + hound + ",name=!\"The Hunt Alpha\"] 4 -60 12 180 0");
@@ -1507,12 +1507,12 @@ final class LoreShots {
         shot("alpha_1_side.png", "tp @s 14 -58 12 90 8", 0);
         shot("alpha_2_close.png", "tp @s -3 -57 6 0 12", 0);
         shot("alpha_3_back.png", "tp @s 0.5 -58 24 180 8", 0);
-        cmd("groid boss hunt mark 2");                                   // the Alpha (the hunter) goes, with its own teleport
+        cmd("groid hunt mark 2");                                   // the Alpha (the hunter) goes, with its own teleport
         for (int i = 0; i < 6; i++) {
             AutoShot.wait(3);
             shot("alpha_leave_" + i + ".png", "tp @s 0.5 -58 -2 0 8", 0);
         }
-        cmd("groid boss hunt mark 0", "kill " + hound + "]");
+        cmd("groid hunt mark 0", "kill " + hound + "]");
     }
 
     /** Autoshot {@code huntpack}: the hound sent at Mark 3 (its rift, its steps toward you), made the Alpha at Mark 5, close up beside a plain one, then gone with its own teleport at Mark 2. */
@@ -1522,31 +1522,31 @@ final class LoreShots {
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival",
                 "effect give @s minecraft:regeneration 100000 4 true", "attribute @s minecraft:generic.max_health base set 1000",
                 "effect give @s minecraft:instant_health 1 8 true", "tp @s 0.5 -60 0.5 0 5");         // its hits go through resistance: a deep well of life instead
-        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid boss hunt gate open", "groid boss hunt mark 0");
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid hunt gate open", "groid hunt mark 0");
         AutoShot.wait(40);
-        cmd("groid boss hunt mark 3");                                   // armed 5 s out: it comes from 70 to 110 blocks off, then steps in
+        cmd("groid hunt mark 3");                                   // armed 5 s out: it comes from 70 to 110 blocks off, then steps in
         for (int i = 0; i < 16; i++) {
             AutoShot.wait(i < 4 ? 40 : 30);
             shot("pack_come_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
         }
-        cmd("effect give @s minecraft:instant_health 1 4 true", "groid boss hunt mark 5");
+        cmd("effect give @s minecraft:instant_health 1 4 true", "groid hunt mark 5");
         AutoShot.wait(30);
         shot("pack_crown.png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
-        cmd("groid boss hunt pursuer", "effect give @s minecraft:slowness 3 255 true");
+        cmd("groid hunt pursuer", "effect give @s minecraft:slowness 3 255 true");
         AutoShot.wait(20);
         for (int i = 0; i < 4; i++) {
             cmd("effect give @s minecraft:instant_health 1 4 true", "execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p");
             shot("pack_alpha_" + i + ".png", "tp @s 0.5 -55 -12 facing entity " + hound + " eyes", 0);
             AutoShot.wait(30);
         }
-        cmd("kill @e[type=legendary_monsters:annihilation_pursuer,name=!\"The Hunt Alpha\"]", "groid boss hunt mark 2");
+        cmd("kill @e[type=legendary_monsters:annihilation_pursuer,name=!\"The Hunt Alpha\"]", "groid hunt mark 2");
         AutoShot.wait(20);
         for (int i = 0; i < 8; i++) {
             AutoShot.wait(4);
             shot("pack_leave_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
         }
         AutoShot.wait(60);
-        cmd("groid boss hunt mark 0", "attribute @s minecraft:generic.max_health base set 20");
+        cmd("groid hunt mark 0", "attribute @s minecraft:generic.max_health base set 20");
     }
 
     /** Autoshot {@code palerider}: the Pale Rider is sent (the omen: shake, dark, ash, then lifting), then seen close up. */
@@ -1558,7 +1558,7 @@ final class LoreShots {
         cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "effect give @s minecraft:instant_health 5 4 true");          // riders left in the saved test world
         AutoShot.wait(30);
         shot("pale_0_before.png", null, 0);
-        cmd("groid helvar rider pale near");
+        cmd("groid helvar palerider near");
         int[] waits = {4, 14, 30, 60, 60, 60, 80, 80, 80, 60};
         for (int i = 0; i < waits.length; i++) {
             AutoShot.wait(waits[i]);
@@ -1579,7 +1579,7 @@ final class LoreShots {
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival",
                 "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "tp @s 0.5 -60 0.5 0 5");
         AutoShot.wait(20);
-        cmd("effect give @s minecraft:absorption 100000 4 true", "groid helvar rider soul near");
+        cmd("effect give @s minecraft:absorption 100000 4 true", "groid helvar soulrider near");
         String face = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider,limit=1] eyes";
         for (int i = 0; i < 16; i++) {
             cmd(face, heal);
@@ -1590,7 +1590,7 @@ final class LoreShots {
         }
         cmd("kill @e[type=groidcinematics:soul_rider]", "tp @s 0.5 -60 0.5 0 5", heal);
         AutoShot.wait(20);
-        cmd("groid helvar rider knight");
+        cmd("groid helvar knight");
         String kface = "tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_rider_knight,limit=1] eyes";
         for (int i = 0; i < 16; i++) {
             cmd(kface, heal);
@@ -1849,7 +1849,7 @@ final class LoreShots {
     static void callingPlan(boolean mobsOnly) {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
-                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid world hand helvar gone");
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid age on");
         AutoShot.wait(40);
         String[] kinds = {"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer"};
         double[] back = {7, 7, 8, 8, 4, 11};                                  // how far the camera stands off each (the Bell-Ringer is over four blocks tall)
@@ -1867,7 +1867,7 @@ final class LoreShots {
         cmd("kill @e[type=!player]");
         if (mobsOnly) return;
         // the Calling
-        cmd("tp @s 0.5 -60 0.5 0 5", "groid world calling start");
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid altar start");
         AutoShot.wait(60);
         shot("calling_1_circle.png", "tp @s 30.5 -48 14.5 facing 8.5 -59 0.5", 180);
         shot("calling_2_altar.png", null, 200);
@@ -1876,27 +1876,27 @@ final class LoreShots {
         shot("calling_3b_above.png", "tp @s 8.5 -36 14.5 facing 8.5 -60 0.5", 20);
         shot("calling_4_rite.png", "tp @s 22.5 -55.5 9.5 facing 8.5 -57 -2.5", 140);
         shot("calling_4b_bell.png", "tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5", 30);
-        cmd("groid world calling call");
+        cmd("groid altar call");
         AutoShot.wait(120);
         shot("calling_5_called.png", "tp @s 24.5 -53 0.5 facing 8.5 -57 0.5", 40);
         shot("calling_6_hierophant.png", "tp @s 17.5 -56 6.5 facing 8.5 -55 0.5", 60);
         shot("calling_6b_gilded.png", "tp @s 22.5 -55 -12.5 facing entity @e[type=groidcinematics:gilded_occultore,limit=1] eyes", 10);
-        cmd("groid world calling seal");
+        cmd("groid altar seal");
         AutoShot.wait(30);
         shot("calling_7_seal_broken.png", "tp @s 22.5 -55 8.5 facing 8.5 -57 0.5", 20);
-        cmd("groid world calling seal", "groid world calling seal", "groid world calling seal");
+        cmd("groid altar seal", "groid altar seal", "groid altar seal");
         AutoShot.wait(80);
         shot("calling_8_open.png", "tp @s 18.5 -56 0.5 facing 8.5 -58 0.5", 20);
-        cmd("groid world calling grow 40");
+        cmd("groid altar grow 40");
         AutoShot.wait(260);
         shot("calling_9_grown.png", "tp @s 52.5 -35 0.5 facing 8.5 -58 0.5", 30);
         shot("calling_10_grown_wide.png", "tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5", 30);
         cmd("kill @e[type=groidcinematics:hierophant]");
         AutoShot.wait(60);
-        cmd("groid world calling status");
+        cmd("groid altar status");
         AutoShot.wait(300);
         shot("calling_11_restored.png", "tp @s 30.5 -50 0.5 facing 8.5 -58 0.5", 20);
-        cmd("groid world calling status");
+        cmd("groid altar status");
         AutoShot.wait(20);
     }
 }

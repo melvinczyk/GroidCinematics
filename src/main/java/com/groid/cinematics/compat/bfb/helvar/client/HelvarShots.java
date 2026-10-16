@@ -98,7 +98,7 @@ public final class HelvarShots {
         // back on his dais (a test fight may have left him anywhere), then found again
         AutoShot.step((mc, p) -> {
             if (at == null) return true;
-            AutoShot.cmd(p, String.format("execute in minecraft:overworld positioned %.1f %.1f %.1f run groid boss helvar wait", at.x, at.y, at.z));
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait", at.x, at.y, at.z));
             return true;
         });
         AutoShot.wait(10);
@@ -172,7 +172,7 @@ public final class HelvarShots {
                 if (at == null) return true;
                 Vec3 stand = at.add(front().scale(12));
                 AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
-                AutoShot.cmd(p, "groid boss helvar fall");
+                AutoShot.cmd(p, "groid helvar fall");
                 return true;
             });
             AutoShot.waitScene(HelvarBeats.FALL);
@@ -183,7 +183,7 @@ public final class HelvarShots {
             AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, b.felt + 10, b.teacher + 20, b.sink + 20, b.sink + 45, b.dark + 20, b.rise + 6, b.rise + 20,
                     b.shake + 25, b.erupt + 12, b.ball + 30, b.ball + 70, b.burst + 2, b.burst + 16, b.burst + 34, b.face + 2, b.face + 8, b.speak + 30, b.title + 10, b.title + 40});
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groid boss helvar death");
+                AutoShot.cmd(p, "groid helvar death");
                 return true;
             });
             AutoShot.waitScene(HelvarBeats.DEATH);
@@ -194,7 +194,7 @@ public final class HelvarShots {
             AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 235, b.vision2 + 280,
                     b.back + 20, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groid boss helvar final");
+                AutoShot.cmd(p, "groid helvar final");
                 return true;
             });
             AutoShot.waitScene(HelvarBeats.FINAL);
@@ -217,7 +217,7 @@ public final class HelvarShots {
         AutoShot.shots(HelvarBeats.VILLAIN, new int[]{4, 50, b.warn + 10, b.warn + 60, b.push + 10, b.push + 40, b.push + 64, b.claim + 10, b.claim + 50,
                 b.ledger + 6, b.ledger + 24, b.ledger + 50, b.ledger + 90, b.ledger + 120, b.whip + 1, b.whip + 4, b.whip + 8, b.far + 6, b.far + 40});
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss helvar villain");
+            AutoShot.cmd(p, "groid helvar villain");
             return true;
         });
         AutoShot.waitScene(HelvarBeats.VILLAIN);
@@ -239,7 +239,7 @@ public final class HelvarShots {
         AutoShot.shots(HelvarBeats.WATCHER, new int[]{2, b.kill - 6, b.kill + 3, b.snap + 3, b.snap + 16, b.down - 4, b.down + 18, b.dead + 8, b.dead + 40, b.gate + 20, b.cold + 10, b.cold + 30, b.cold + 56,
                 b.wisps + 10, b.wisps + 30, b.wisps + 55, b.wisps + 80, b.allow + 10, b.allow + 28, b.see + 6, b.see + 30, b.see + 56, b.fade - 10, b.fade + 20});
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss helvar watcher");
+            AutoShot.cmd(p, "groid helvar watcher");
             return true;
         });
         AutoShot.waitScene(HelvarBeats.WATCHER);
@@ -261,7 +261,7 @@ public final class HelvarShots {
         });
         AutoShot.wait(160);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "execute in minecraft:the_nether run groid boss helvar tableau");
+            AutoShot.cmd(p, "execute in minecraft:the_nether run groid helvar tableau");
             return true;
         });
         AutoShot.wait(8);
@@ -332,14 +332,14 @@ public final class HelvarShots {
     }
 
     /**
-     * {@code helvarfight}: his fight's moves forced one by one ({@code /groid boss helvar fight <move>}), with stills and the fight's state in the
+     * {@code helvarfight}: his fight's moves forced one by one ({@code /groid helvar fight <move>}), with stills and the fight's state in the
      * log: his dead rising, "Hold still.", the Clerk, the candles' edict, his second life's banners and their fall, the column, a fallen
      * player's Kept, and the Echo sinking and standing up behind you.
      */
     private static void fight() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
-            AutoShot.cmd(p, "groid boss helvar fight start");
+            AutoShot.cmd(p, "groid helvar fight start");
             // hurt enough to show on the hearts (his attacks land), never enough to die of in a run
             AutoShot.cmd(p, "effect clear @s minecraft:resistance");
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 2 true");
@@ -387,7 +387,7 @@ public final class HelvarShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "groid boss helvar fight echo");
+            AutoShot.cmd(p, "groid helvar fight echo");
             return true;
         });
         AutoShot.wait(40);
@@ -415,7 +415,7 @@ public final class HelvarShots {
         int n = ++moves;
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 9 true");
-            AutoShot.cmd(p, "groid boss helvar fight " + m);
+            AutoShot.cmd(p, "groid helvar fight " + m);
             return true;
         });
         int t = 0;
@@ -429,7 +429,7 @@ public final class HelvarShots {
             AutoShot.step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] fight {} +{}: health {}", m, k, p.getHealth());
                 AutoShot.grab(mc, String.format("cine_helvarfight_%02d_%s_%03d.png", n, m, k));
-                AutoShot.cmd(p, "groid boss helvar fight status");
+                AutoShot.cmd(p, "groid helvar fight status");
                 return true;
             });
         }

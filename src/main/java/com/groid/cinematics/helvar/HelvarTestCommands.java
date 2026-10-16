@@ -41,7 +41,7 @@ import java.util.UUID;
 import java.util.function.BiPredicate;
 
 /**
- * {@code /groid helvar} and {@code /groid world} (operators): try Helvar's world-lore touches without waiting for them.
+ * {@code /groid helvar} and the world events (regard, eye, fetching, dawn, king; hoisted to {@code /groid}) (operators): try Helvar's world-lore touches without waiting for them.
  * {@code helvar} is his voice and his bodies (host, riders, envoys, the Entered); {@code world} is the events that run on their own
  * (Regard, the Eye and its settings, the Fetching, the dawn ledger, the King).
  */
@@ -122,19 +122,18 @@ public final class HelvarTestCommands {
             player(c).getInventory().add(Herald.edict());
             return 1;
         }));
-        // the riders: /groid helvar rider soul [near|far] | pale [near] | knight | omen
-        var rider = Commands.literal("rider");
-        rider.then(Commands.literal("soul").executes(c -> spawned(c, SoulRiders::hunt, "rider"))
+        // the riders: /groid helvar soulrider [near|far] | palerider [near] | knight | omen
+        var rider = root;
+        rider.then(Commands.literal("soulrider").executes(c -> spawned(c, SoulRiders::hunt, "rider"))
                 .then(Commands.literal("near").executes(c -> spawned(c, SoulRiders::huntNear, "rider")))
                 .then(Commands.literal("far").executes(c -> spawned(c, SoulRiders::huntFar, "rider"))));
-        rider.then(Commands.literal("pale").executes(c -> spawned(c, SoulRiders::huntPale, "rider"))
+        rider.then(Commands.literal("palerider").executes(c -> spawned(c, SoulRiders::huntPale, "rider"))
                 .then(Commands.literal("near").executes(c -> spawned(c, SoulRiders::huntPaleNear, "rider"))));
         rider.then(Commands.literal("knight").executes(c -> spawned(c, SoulRiders::spawnKnight, "knight")));
         rider.then(Commands.literal("omen").executes(c -> {
             CineNetwork.send(player(c), new CineNetwork.PaleOmen(1F));
             return 1;
         }));
-        root.then(rider);
         // a Treacherous Candle (Jaden's Nether Expansion) three blocks ahead, walked through its beats by hand: place, lit, done, lost
         var candle = Commands.literal("candle");
         for (String step : new String[]{"place", "lit", "done", "lost"})
@@ -166,8 +165,6 @@ public final class HelvarTestCommands {
         }));
         root.then(regard);
         root.then(eye());
-        root.then(com.groid.cinematics.openhand.OpenHandCommands.hand());
-        root.then(com.groid.cinematics.openhand.OpenHandCommands.calling());
         var fetching = Commands.literal("fetching");
         fetching.then(Commands.literal("start").executes(c -> Fetching.start(c.getSource().getServer()) ? 1 : 0));
         fetching.then(Commands.literal("end").executes(c -> {
@@ -187,7 +184,7 @@ public final class HelvarTestCommands {
         }));
         root.then(Commands.literal("king").executes(c -> {
             if (!KingStirs.stir(c.getSource().getServer())) {
-                c.getSource().sendFailure(Component.literal("No one is in the Nether to feel it (go there, or use /groid world king preview)."));
+                c.getSource().sendFailure(Component.literal("No one is in the Nether to feel it (go there, or use /groid king preview)."));
                 return 0;
             }
             return 1;

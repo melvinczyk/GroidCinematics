@@ -77,8 +77,8 @@ public final class AzazelShots {
     private static void fight() {
         final String vantage = "tp @s " + RX + ".5 " + (floor + 5) + " " + (RZ + 15) + ".5 180 22";
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss azazel auto off");
-            AutoShot.cmd(p, "groid boss azazel aggro");
+            AutoShot.cmd(p, "groid azazel auto off");
+            AutoShot.cmd(p, "groid azazel aggro");
             // no Resistance: the damage of every move is read from the log; a big health pool and regeneration keep the test going
             cmd(p, "effect clear @s minecraft:resistance");
             cmd(p, "attribute @s minecraft:generic.max_health base 400");
@@ -98,7 +98,7 @@ public final class AzazelShots {
                 if (phase == 0 && mv.equals("apotheosis")) continue;
                 AutoShot.step((mc, p) -> {
                     cmd(p, vantage);
-                    AutoShot.cmd(p, "groid boss azazel move " + mv + " " + phase);
+                    AutoShot.cmd(p, "groid azazel move " + mv + " " + phase);
                     return true;
                 });
                 int last = 0;
@@ -146,7 +146,7 @@ public final class AzazelShots {
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
             // every boss left from an earlier run goes first; the structure's own people are placed with it
-            AutoShot.cmd(p, "groid boss azazel purge");
+            AutoShot.cmd(p, "groid azazel purge");
             cmd(p, "kill @e[type=netherman:azazel_human]");
             cmd(p, "place template netherman:mansion_boss " + X + " " + Y + " " + Z);
             return true;
@@ -302,7 +302,7 @@ public final class AzazelShots {
         AutoShot.step((mc, p) -> {
             var list = com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80);
             GroidCinematics.LOG.info("[autoshot] after death {}: {} chariot(s) left; ledger flag cmd follows", n, list.size());
-            cmd(p, "groid boss azazel ledger get");
+            cmd(p, "groid azazel ledger get");
             AutoShot.grab(mc, "az_after_death_" + n + ".png");
             return true;
         });
@@ -315,7 +315,7 @@ public final class AzazelShots {
     private static void ledger() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "groid boss azazel ledger clear chariot_dead");
+            AutoShot.cmd(p, "groid azazel ledger clear chariot_dead");
             AutoShot.cmd(p, "clear @s");
             AutoShot.cmd(p, "loot give @s loot groid:gated");
             return true;
@@ -324,7 +324,7 @@ public final class AzazelShots {
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] ledger test: flag unset: gated loot gave {} diamond(s), recipe present: {}", p.getInventory().countItem(Items.DIAMOND),
                     p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
-            AutoShot.cmd(p, "groid boss azazel ledger set chariot_dead");
+            AutoShot.cmd(p, "groid azazel ledger set chariot_dead");
             AutoShot.cmd(p, "loot give @s loot groid:gated");
             return true;
         });
@@ -340,7 +340,7 @@ public final class AzazelShots {
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] ledger test: after /reload: recipe present: {}",
                     p.getServer().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("groid", "gated")).isPresent());
-            AutoShot.cmd(p, "groid boss azazel ledger clear chariot_dead");
+            AutoShot.cmd(p, "groid azazel ledger clear chariot_dead");
             return true;
         });
         AutoShot.wait(10);
@@ -350,13 +350,13 @@ public final class AzazelShots {
         AutoShot.step((mc, p) -> {
             cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 11) + ".5 180 8");
             cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "groid boss azazel quiet on");
+            AutoShot.cmd(p, "groid azazel quiet on");
             cmd(p, "summon netherman:azazel " + RX + ".5 " + floor + " " + RZ + ".5");
             return true;
         });
         AutoShot.wait(50);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss azazel quiet off");
+            AutoShot.cmd(p, "groid azazel quiet off");
             return true;
         });
         AutoShot.wait(10);
@@ -373,12 +373,12 @@ public final class AzazelShots {
 
     private static void summonAgain() {
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss azazel purge");
+            AutoShot.cmd(p, "groid azazel purge");
             return true;
         });
         AutoShot.wait(20);
         AutoShot.step((mc, p) -> {
-            cmd(p, "groid boss azazel descend");
+            cmd(p, "groid azazel descend");
             return true;
         });
     }

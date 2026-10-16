@@ -39,7 +39,7 @@ public final class FairkeeperShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamemode survival");
             AutoShot.cmd(p, "execute at " + caller + " run tp @s ^ ^-13 ^14 facing entity " + caller + " eyes");
-            AutoShot.cmd(p, "groid boss fairkeepers start");
+            AutoShot.cmd(p, "groid fairkeepers start");
             return true;
         });
         AutoShot.waitScene(com.groid.cinematics.compat.dnl.FairkeeperBeats.WAKE);

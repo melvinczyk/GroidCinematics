@@ -37,7 +37,7 @@ public final class MaledictusShots {
                 b.notyou + 6, b.walk + 30, b.dead + 12, b.dead + 40, d2 + 12, d3 + 12, b.away + 10, b.away + 60, b.atStone - 20, b.atStone + 10, b.spin + 4, b.spin + 16, b.spin + 40,
                 b.spin + 90, b.rise - 6, b.rise + 22, b.point + 6, b.point + 30, b.leap + 6, b.land + 3, b.land + 22, b.witness + 10, b.witness + 40, b.title - 20, b.title + 16, b.end - 8);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus prison");
+            AutoShot.cmd(p, "groid maledictus prison");
             return true;
         });
         AutoShot.wait(10);
@@ -52,7 +52,7 @@ public final class MaledictusShots {
         MaledictusBeats.Death d = new MaledictusBeats.Death();
         AutoShot.shots(MaledictusBeats.DEATH, 6, d.end1 + 6, d.end2 + 6, d.title + 4, d.title + 30, d.release + 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus death");
+            AutoShot.cmd(p, "groid maledictus death");
             return true;
         });
         AutoShot.waitScene(MaledictusBeats.DEATH);
@@ -61,20 +61,20 @@ public final class MaledictusShots {
         MaledictusBeats.Rise s = new MaledictusBeats.Rise(false);
         AutoShot.shots(MaledictusBeats.RISE_SHORT, 4, s.helvar + 6, s.settle + 4, s.walk + 40, s.dead + 40, s.atStone, s.spin + 20, s.rise + 40, s.land + 6, s.title + 16);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus respawner");
+            AutoShot.cmd(p, "groid maledictus respawner");
             return true;
         });
         AutoShot.waitScene(MaledictusBeats.RISE_SHORT);
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus death");
+            AutoShot.cmd(p, "groid maledictus death");
             return true;
         });
         AutoShot.waitScene(MaledictusBeats.DEATH);
         // 3. the tombstone again, lit again: the full Rising a second time (the log says whether it played)
         AutoShot.wait(80);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus relight");
+            AutoShot.cmd(p, "groid maledictus relight");
             return true;
         });
         AutoShot.waitScene(MaledictusBeats.RISE);
@@ -147,7 +147,7 @@ public final class MaledictusShots {
         AutoShot.shots(MaledictusPreview.KEY, shots);
         int dur = ticks;
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss maledictus pose " + dur);
+            AutoShot.cmd(p, "groid maledictus pose " + dur);
             return true;
         });
         AutoShot.waitScene(MaledictusPreview.KEY);

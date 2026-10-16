@@ -758,7 +758,7 @@ public final class HelvarFight {
 
     // ------------------------------------------------------------------ dev
 
-    /** Dev ({@code /groid boss helvar fight <move>}): a life begun, or one of his moves now. False if there is no fight to do it in. */
+    /** Dev ({@code /groid helvar fight <move>}): a life begun, or one of his moves now. False if there is no fight to do it in. */
     static boolean force(ServerLevel level, UnderworldKnightEntity h, String move, ServerPlayer by) {
         long now = level.getGameTime();
         if (move.equals("start") || move.equals("second") || move.equals("echo")) {

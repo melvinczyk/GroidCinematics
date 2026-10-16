@@ -68,7 +68,7 @@ public final class HadeanShots {
         });
         AutoShot.wait(120);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss hadean quiet on");
+            AutoShot.cmd(p, "groid hadean quiet on");
             cmd(p, "kill @e[type=hadean_breathe:hadean_enforcer]");
             cmd(p, "place template hadean_breathe:enforcer_arena " + X + " " + Y + " " + Z);
             return true;
@@ -80,7 +80,7 @@ public final class HadeanShots {
             var state = mc.level.getBlockState(new net.minecraft.core.BlockPos(AX, AY, AZ));
             GroidCinematics.LOG.info("[autoshot] the altar spot {} {} {} is {}", AX, AY, AZ, state);
             // the player ten blocks off, facing the altar, safe
-            AutoShot.cmd(p, "groid boss hadean quiet off");
+            AutoShot.cmd(p, "groid hadean quiet off");
             cmd(p, "tp @s " + AX + ".5 " + (AY + 1) + " " + (AZ + 11) + ".5 180 10");
             cmd(p, "gamemode survival");
             cmd(p, "effect give @s minecraft:resistance 100000 4 true");
@@ -136,14 +136,14 @@ public final class HadeanShots {
         for (int i = 0; i < at.length; i++) at[i] = 18 + i * 20;
         AutoShot.shots(HadeanLookScript.KEY, at);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss hadean quiet on");
+            AutoShot.cmd(p, "groid hadean quiet on");
             cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
             cmd(p, "summon hadean_breathe:hadean_enforcer " + AX + ".5 " + AY + " " + AZ + ".5");
             return true;
         });
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss hadean look");
+            AutoShot.cmd(p, "groid hadean look");
             return true;
         });
         AutoShot.waitScene(HadeanLookScript.KEY);
@@ -152,13 +152,13 @@ public final class HadeanShots {
 
     private static void quietEnforcer() {
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss hadean quiet on");
+            AutoShot.cmd(p, "groid hadean quiet on");
             cmd(p, "summon hadean_breathe:hadean_enforcer " + AX + ".5 " + AY + " " + AZ + ".5");
             return true;
         });
         AutoShot.wait(60);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss hadean quiet off");
+            AutoShot.cmd(p, "groid hadean quiet off");
             return true;
         });
     }
@@ -169,7 +169,7 @@ public final class HadeanShots {
                 b.blast - 6, b.blast + 8, b.blast + 30, b.ember + 20, b.ember + 60, b.title + 12, b.title + 50, b.release});
         AutoShot.step((mc, p) -> {
             cmd(p, "tp @s " + AX + ".5 " + (AY + 1) + " " + (AZ + 11) + ".5 180 10");
-            AutoShot.cmd(p, "groid boss hadean death");
+            AutoShot.cmd(p, "groid hadean death");
             return true;
         });
         AutoShot.waitScene(HadeanBeats.DEATH);

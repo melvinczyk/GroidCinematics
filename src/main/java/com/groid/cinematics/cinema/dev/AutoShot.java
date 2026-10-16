@@ -683,7 +683,7 @@ public final class AutoShot {
                     b.ignite + 2, b.ignite + 8, b.forged + 20, b.eyes + 16, b.raise, b.king + 6, b.king + 40, b.domain + 15, b.domain + 40, b.reclaim + 20, b.reclaim + 50,
                     b.you + 25, b.point + 20, b.burn + 6, b.slam + 2, b.slam + 12, b.title + 40});
             step((mc, p) -> {
-                cmd(p, MODE.equals("bare") ? "groid boss ignis bare" : "groid boss ignis intro");
+                cmd(p, MODE.equals("bare") ? "groid ignis bare" : "groid ignis intro");
                 return true;
             });
             waitScene("ignis_intro");
@@ -704,7 +704,7 @@ public final class AutoShot {
             int burst = s.release + 9;
             SHOTS.put("ignis_soulfire", new int[]{8, 40, s.dimmed + 10, s.dimmed + 50, s.behold + 20, s.behold + 55, burst + 1, burst + 10, burst + 24, s.end - 6});
             step((mc, p) -> {
-                cmd(p, "groid boss ignis soulfire");
+                cmd(p, "groid ignis soulfire");
                 return true;
             });
             waitScene("ignis_soulfire");
@@ -715,7 +715,7 @@ public final class AutoShot {
             int shatter = s.release + 38;
             SHOTS.put("ignis_berserk", new int[]{8, s.enough + 4, s.cast + 20, s.cast + 50, s.release + 10, shatter + 1, shatter + 14, s.burn + 10});
             step((mc, p) -> {
-                cmd(p, "groid boss ignis berserk");
+                cmd(p, "groid ignis berserk");
                 return true;
             });
             waitScene("ignis_berserk");
@@ -725,7 +725,7 @@ public final class AutoShot {
             com.groid.cinematics.compat.cataclysm.ignis.IgnisBeats.Death s = new com.groid.cinematics.compat.cataclysm.ignis.IgnisBeats.Death();
             SHOTS.put("ignis_death", new int[]{10, 40, 60, s.quiet + 20, s.thanks + 8, s.title + 20, s.title + 60, s.release + 56});
             step((mc, p) -> {
-                cmd(p, "groid boss ignis death");
+                cmd(p, "groid ignis death");
                 return true;
             });
             waitScene("ignis_death");

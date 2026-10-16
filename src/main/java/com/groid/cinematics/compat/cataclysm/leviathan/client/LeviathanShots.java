@@ -31,7 +31,7 @@ public final class LeviathanShots {
         });
         AutoShot.wait(160);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss leviathan clear");
+            AutoShot.cmd(p, "groid leviathan clear");
             AutoShot.cmd(p, "kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]");
             // the shell, in slices (a fill is capped at 32768 blocks)
             for (int x = X - R - 2; x <= X + R + 2; x += 7) {
@@ -76,7 +76,7 @@ public final class LeviathanShots {
             String[] names = {"stun", "phase2", "dimension", "tail", "bite", "blast", "hold", "death"};
             for (String name : names) {
                 AutoShot.step((mc, p) -> {
-                    AutoShot.cmd(p, "groid boss leviathan anim " + name);
+                    AutoShot.cmd(p, "groid leviathan anim " + name);
                     return true;
                 });
                 for (int k = 0; k < 4; k++) {
@@ -130,7 +130,7 @@ public final class LeviathanShots {
         AutoShot.shots(LeviathanBeats.WAKE, 4, w.seals + 30, w.clerk + 30, w.sealdie + 20, w.sealdie + 44, w.tides + 30, w.tides + 80, w.shatter + 2, w.shatter + 14,
                 w.rift + 30, w.emerge - 6, w.emerge + 20, w.emerge + 50, w.sea + 20, w.sea + 60, w.arrive, w.kneel + 4, w.kneel + 24, w.kneel + 50, w.title + 10, w.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss leviathan wake");
+            AutoShot.cmd(p, "groid leviathan wake");
             return true;
         });
         AutoShot.waitScene(LeviathanBeats.WAKE);
@@ -138,7 +138,7 @@ public final class LeviathanShots {
         LeviathanBeats.Phase ph = new LeviathanBeats.Phase();
         AutoShot.shots(LeviathanBeats.PHASE2, 4, ph.doors + 4, ph.doors + 24, ph.line + 30, ph.release + 4, ph.release + 40, ph.title + 6, ph.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss leviathan phase2");
+            AutoShot.cmd(p, "groid leviathan phase2");
             return true;
         });
         AutoShot.waitScene(LeviathanBeats.PHASE2);
@@ -146,7 +146,7 @@ public final class LeviathanShots {
         LeviathanBeats.Death de = new LeviathanBeats.Death();
         AutoShot.shots(LeviathanBeats.DEATH, 6, 40, de.line + 20, de.line + 90, de.clear + 4, de.title + 10, de.release + 20, de.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid boss leviathan death");
+            AutoShot.cmd(p, "groid leviathan death");
             return true;
         });
         AutoShot.waitScene(LeviathanBeats.DEATH);
