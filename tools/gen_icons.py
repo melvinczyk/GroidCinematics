@@ -74,16 +74,6 @@ def build(name, body, pal, outline, helm, chest, legs, boots):
 
 SETS = {}
 
-# Roaring Knight: black steel, bone-white trim and horns, white eyes
-SETS['roaring'] = dict(body=(52, 54, 66), outline=(14, 14, 20),
-  pal={'b': (236, 236, 240), 't': (170, 172, 184), 'g': (255, 255, 255), 'k': (8, 8, 12)},
-  helm={0: '.b............b.', 1: '.bb..........bb.', 2: '..bb........bb..', 3: '...b........b...', 4: '..bbbbbbbbbbbb..',
-        6: '...kkkkkkkkkk...', 7: '...kgkkkkkkgk...', 8: '..tttttttttttt..', 9: '..bkb......bkb..'},
-  chest={2: '..bbbb....bbbb..', 3: '.bbbbbb..bbbbbb.', 5: '.......bb.......', 6: '......bggb......', 7: '.......bb.......',
-         8: '.ttt.bbbbbb.ttt.', 10: '.bbb.tttttt.bbb.', 12: '.....bbbbbb.....'},
-  legs={2: '..bbbbbbbbbbbb..', 4: '.......kk.......', 5: '.......kk.......', 7: '..bbbb....bbbb..', 9: '..tttt....tttt..', 13: '..bbbb....bbbb..'},
-  boots={6: '..bbbb....bbbb..', 9: '..tttt....tttt..', 12: '.bbbbb....bbbbb.'})
-
 # Possessed Paladin: bright silver plate, teal cloth, cyan soul-light
 SETS['paladin'] = dict(body=(168, 174, 184), outline=(26, 30, 38),
   pal={'b': (60, 168, 172), 't': (34, 110, 116), 'g': (96, 232, 255), 'k': (28, 30, 38)},
