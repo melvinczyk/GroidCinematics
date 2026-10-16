@@ -11,7 +11,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groidcine azazel descend|fall|purge|ledger get|set|clear|quiet on|off}: the Descent at the player's feet (a Chariot made, as an
+ * {@code /groidcine azazel descend|fall|purge|seal on|off|status|ledger get|set|clear|quiet on|off}: the Descent at the player's feet (a Chariot made, as an
  * egg would), the nearest Chariot put into the mod's own death state (its health taken, so the Mind Broken plays as it would in a
  * fight), the world's ledger, the director silenced (dev).
  */
@@ -52,6 +52,22 @@ public final class AzazelCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Removed " + count + " Divine Chariot(s)."), true);
                     return n;
                 }))
+                .then(Commands.literal("seal")                    // the mansion's border, world-wide
+                        .then(Commands.literal("off").executes(ctx -> {
+                            MansionSeal.setOff(ctx.getSource().getServer(), true);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is OFF: anyone may enter, dig and build there."), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("on").executes(ctx -> {
+                            MansionSeal.setOff(ctx.getSource().getServer(), false);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is ON: only players who have felled every apex boss may enter, and nobody but creative/spectator may dig."), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("status").executes(ctx -> {
+                            boolean on = !MansionSeal.isOff();
+                            ctx.getSource().sendSuccess(() -> Component.literal("Azazel's mansion seal is " + (on ? "ON" : "OFF") + "."), false);
+                            return on ? 1 : 0;
+                        })))
                 .then(Commands.literal("ledger")
                         .then(Commands.literal("get").executes(ctx -> {
                             boolean dead = AzazelLedger.has(ctx.getSource().getServer(), AzazelLedger.CHARIOT_DEAD);

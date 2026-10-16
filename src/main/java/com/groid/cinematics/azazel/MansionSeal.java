@@ -55,7 +55,27 @@ public final class MansionSeal {
     /** Door positions per sealed piece (keyed by its minimum corner), found once from the loaded blocks. */
     private static final Map<Long, List<BlockPos>> DOOR_CACHE = new HashMap<>();
 
+    /** The ledger flag that switches the whole seal off, world-wide ({@code /groidcine azazel seal off}). */
+    public static final String OFF_FLAG = "mansion_seal_off";
+    private static volatile boolean off;
+
     private MansionSeal() {}
+
+    public static boolean isOff() {
+        return off;
+    }
+
+    /** Switches the seal (border, break/place/blast protection, door and teleport rules, ejection) off or on, saved in the world's ledger. */
+    public static void setOff(net.minecraft.server.MinecraftServer server, boolean value) {
+        if (value) AzazelLedger.set(server, OFF_FLAG);
+        else AzazelLedger.clear(server, OFF_FLAG);
+        off = value;
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent e) {
+        off = AzazelLedger.has(e.getServer(), OFF_FLAG);
+    }
 
     static boolean exempt(Player p) {
         return p.isCreative() || p.isSpectator();
@@ -105,6 +125,7 @@ public final class MansionSeal {
     // ------------------------------------------------------------------ the doors: only for those who may pass
     @SubscribeEvent
     public static void onUse(PlayerInteractEvent.RightClickBlock e) {
+        if (off) return;
         if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || ApexGate.apexLeft(p) == 0) return;
         Block b = p.level().getBlockState(e.getPos()).getBlock();
         ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
@@ -118,6 +139,7 @@ public final class MansionSeal {
     // ------------------------------------------------------------------ no digging, building or blasting in: the door is the way
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
+        if (off) return;
         if (exempt(e.getPlayer()) || !(e.getLevel() instanceof ServerLevel l) || sealedAt(l, e.getPos()) == null) return;
         e.setCanceled(true);
         if (e.getPlayer() instanceof ServerPlayer p)
@@ -126,12 +148,14 @@ public final class MansionSeal {
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (off) return;
         if (e.getEntity() instanceof Player p && (exempt(p) || p instanceof ServerPlayer sp && mayPass(sp))) return;
         if (e.getLevel() instanceof ServerLevel l && sealedAt(l, e.getPos()) != null) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onExplode(ExplosionEvent.Detonate e) {
+        if (off) return;
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.NETHER) return;
         e.getAffectedBlocks().removeIf(pos -> sealedAt(l, pos) != null);
     }
@@ -139,6 +163,7 @@ public final class MansionSeal {
     // ------------------------------------------------------------------ no teleporting past a wall either: pearls and chorus fruit cannot land inside the mansion
     @SubscribeEvent
     public static void onTeleport(net.minecraftforge.event.entity.EntityTeleportEvent e) {
+        if (off) return;
         if (!(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.EnderPearl) && !(e instanceof net.minecraftforge.event.entity.EntityTeleportEvent.ChorusFruit)) return;
         if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || p.level().dimension() != Level.NETHER) return;
         if (sealedAt(p.serverLevel(), BlockPos.containing(e.getTargetX(), e.getTargetY(), e.getTargetZ())) == null) return;
@@ -175,6 +200,13 @@ public final class MansionSeal {
     public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
         ServerLevel l = p.serverLevel();
+        if (off) {                                                                                 // switched off: the border comes down for everyone
+            if (SENT.containsKey(p.getUUID()) && !SENT.get(p.getUUID()).isEmpty()) {
+                NEAR.remove(p.getUUID());
+                sync(p, List.of());
+            }
+            return;
+        }
         if (l.dimension() != Level.NETHER) {
             if (SENT.containsKey(p.getUUID())) {                                                   // left the Nether: the border goes with it
                 NEAR.remove(p.getUUID());
