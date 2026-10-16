@@ -100,6 +100,10 @@ public final class AutoShot {
             world = "calling_test";
             flat = true;
         }
+        if (MODE.startsWith("paimon")) {                                // Paimon: his body, every working, the ash, an Echo at a full-strength altar
+            world = "paimon_test";
+            flat = true;
+        }
         if (MODE.equals("eye") || MODE.equals("eyeacts")) {             // the post-Enforcer mechanics: the Eye, the dawn ledger, the dream, a Herald, the King
             world = "eye_test";
             flat = true;
@@ -316,6 +320,15 @@ public final class AutoShot {
         }
         if (MODE.equals("houndwalk")) {
             LoreShots.houndWalkPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.startsWith("paimon")) {
+            LoreShots.paimonPlan(MODE.equals("paimonbody"));
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

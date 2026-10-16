@@ -471,7 +471,10 @@ public final class Calling {
         }
         Shrine.openPillar(ow, s);
         Vec3 at = Shrine.top(s);
-        LivingEntity boss = bossFactory.apply(ow, at);
+        // an altar at full strength (no seal broken, the whole congregation praying) raises an Echo of Paimon instead, and feeds the True Paimon's ash
+        int strength = s.sealsUp() + believers(ow, s).size();
+        boolean paimon = com.groid.cinematics.openhand.paimon.PaimonGate.exists() && strength >= CineConfig.PAIMON_STRENGTH.get();
+        LivingEntity boss = paimon ? com.groid.cinematics.openhand.paimon.PaimonGate.echo(ow, at) : bossFactory.apply(ow, at);
         if (boss == null) {
             end(ow, s, false);
             return;
@@ -487,7 +490,7 @@ public final class Calling {
         BellRinger r = ringer(ow, s, false);
         if (r != null) r.anchor(null);                                                   // it steps down from its plinth and fights
         ow.playSound(null, s.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.5F);
-        GroidCinematics.LOG.info("[cine] the Calling is complete at {}: the Hierophant stands", s.pos);
+        GroidCinematics.LOG.info("[cine] the Calling is complete at {} (strength {}): {} stands", s.pos, strength, paimon ? "an Echo of Paimon" : "the Hierophant");
     }
 
     // ------------------------------------------------------------------ called: the ground widens, the cult climbs out, the seals hold

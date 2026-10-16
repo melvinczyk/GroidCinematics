@@ -1846,6 +1846,76 @@ final class LoreShots {
      * Autoshot {@code callingmobs} (the cult's bodies close up: Occultore, Seeping, Weaver, the Hierophant) and {@code calling} (the whole Calling: the altar drawn, the rite,
      * the Hierophant stepping out, seals broken, the ground widening, then unmade). Frames go to run/screenshots/calling_*.png.
      */
+    /**
+     * Autoshot {@code paimonbody} (the True Paimon and an Echo close up, still and in a few clips) and {@code paimon} (that, then the True Paimon fighting a villager
+     * in a pen: every working, the second phase, the ash, the third; then a Calling left alone, which raises an Echo). Frames in run/screenshots/paimon_*.png.
+     */
+    static void paimonPlan(boolean bodyOnly) {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid world hand helvar gone", "kill @e[type=!player]");
+        AutoShot.wait(40);
+        // the bodies
+        cmd("summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}");
+        AutoShot.wait(60);
+        shot("paimon_true_front.png", "tp @s 0.5 -56.5 3.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        shot("paimon_true_side.png", "tp @s 8.5 -57 9.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        shot("paimon_true_back.png", "tp @s 0.5 -56.5 21.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        cmd("kill @e[type=!player]", "summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}");
+        AutoShot.wait(60);
+        shot("paimon_echo_front.png", "tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        cmd("kill @e[type=!player]");
+        if (bodyOnly) return;
+        // the fight: a pen of villagers for him to hunt (the creative camera is never his quarry), the True Paimon in the middle
+        cmd("fill -14 -60 -14 14 -58 14 minecraft:air", "fill -15 -61 -15 15 -61 15 minecraft:polished_blackstone",
+                "summon minecraft:villager 0.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:\"generic.max_health\",Base:1000}]}",
+                "summon minecraft:villager 6.5 -60 -4.5 {NoAI:1b,PersistenceRequired:1b,Health:1000f,Attributes:[{Name:\"generic.max_health\",Base:1000}]}",
+                "tp @s 0.5 -60 -9.5 0 0", "groid world paimon true");
+        AutoShot.wait(80);
+        shot("paimon_fight_0_risen.png", "tp @s 18.5 -52 -6.5 facing 0.5 -58 0.5", 30);
+        String[][] plan = {
+                {"royal", "6", "16", "30"}, {"rush", "8", "22", "30"}, {"horizon", "10", "22", "30"}, {"blink", "5", "12", "40"},
+        };
+        film(plan, "paimon_fight_1_");
+        cmd("groid world paimon phase 2");
+        AutoShot.wait(10);
+        shot("paimon_fight_2_awaken.png", "tp @s 18.5 -52 -6.5 facing 0.5 -58 0.5", 30);
+        String[][] plan2 = {{"comet", "14", "40", "30"}, {"halo", "18", "34", "40"}, {"kneel", "14", "30", "40"}};
+        film(plan2, "paimon_fight_2_");
+        cmd("groid world paimon move ash");
+        AutoShot.wait(30);
+        shot("paimon_fight_3_ash.png", "tp @s 12.5 -55 -8.5 facing 0.5 -58 0.5", 40);
+        shot("paimon_fight_3_rise.png", null, 30);
+        String[][] plan3 = {{"phantoms", "14", "30", "40"}, {"rush", "8", "22", "40"}};
+        film(plan3, "paimon_fight_3_");
+        cmd("kill @e[type=!player]", "groid world paimon status");
+        AutoShot.wait(20);
+        // an altar left alone: at full strength it raises an Echo, not the Hierophant
+        cmd("fill -15 -61 -15 15 -61 15 minecraft:grass_block", "tp @s 0.5 -60 0.5 0 5", "groid world paimon ash", "groid world calling start");
+        AutoShot.wait(60);
+        AutoShot.wait(720);                                              // the whole Gathering, so every seal and Believer stands (the dev skip would leave them out)
+        shot("paimon_echo_altar.png", "tp @s 26.5 -50 18.5 facing 8.5 -58 0.5", 20);
+        cmd("groid world calling call");
+        AutoShot.wait(140);
+        shot("paimon_echo_called.png", "tp @s 24.5 -53 0.5 facing 8.5 -57 0.5", 40);
+        shot("paimon_echo_close.png", "tp @s 16.5 -56 4.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 40);
+        cmd("groid world paimon status", "groid world calling status");
+        AutoShot.wait(20);
+        cmd("groid world calling end");
+        AutoShot.wait(40);
+    }
+
+    /** Each row: the working, the tick of the first frame (its wind-up drawn), the tick of the second (it lands), and the wait after. Camera off to the side. */
+    private static void film(String[][] plan, String prefix) {
+        for (String[] w : plan) {
+            int first = Integer.parseInt(w[1]), second = Integer.parseInt(w[2]), after = Integer.parseInt(w[3]);
+            cmd("tp @s 24.5 -50 -12.5 facing 0.5 -58 0.5", "groid world paimon move " + w[0]);
+            shot(prefix + w[0] + "_a.png", null, first);                // shot() waits, then grabs
+            shot(prefix + w[0] + "_b.png", null, second - first);
+            AutoShot.wait(after);
+        }
+    }
+
     static void callingPlan(boolean mobsOnly) {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",

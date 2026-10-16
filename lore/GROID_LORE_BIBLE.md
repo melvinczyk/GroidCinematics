@@ -219,6 +219,12 @@ back as dust and shards, common to Ancient). That is Apotheosis.
 
 He is Papon's Cortés: the god who arrives asking to be let in.
 
+**Paimon** ✎ (the pack owner, 2026-10-16). Azazel's lieutenant, **the last gatekeeper of his mind**: he holds the door of the Nether Mansion, and nobody who has felled
+every Apex walks in while he stands. He does not die. Broken, he falls to **ash**, and the door is open until an altar of the cult is strong enough to raise him again;
+then he is **reborn** and the door shuts. A strong altar in the Overworld can also raise an **Echo** of him, a lesser shape of ash that fights like him; the Paimon at the
+Mansion is the real one. Once the Chariot has fallen there is no mind left to guard, and he is not reborn. His body comes from *Cult of Azazel: Wrath of Paimon* (MIT);
+nothing of that mod's story is canon here. He has no lines yet. Mechanics: `docs/PAIMON.md`.
+
 ### 6.4 Ignis and the Sanctums
 **Ignis** was the true ruler of the Nether. His war with Papon was a **clash of titans**: two beings of extraordinary
 power, and a collision that was always coming, because the Nether's forces would inevitably march on the Overworld and
