@@ -65,6 +65,20 @@ def lit(im):
     return g
 
 
+TONE, EASE = (0x2f, 0x58, 0x4e), 0.22        # the mod's teal; the share of it mixed into every non-glowing texel (the cream is the loudest)
+
+
+def ease(im):
+    """Lower the contrast a little: each opaque texel moves a fifth of the way to the teal. The glow mask is cut before this, from the original."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a:
+                px[x, y] = (round(r + (TONE[0] - r) * EASE), round(g + (TONE[1] - g) * EASE), round(b + (TONE[2] - b) * EASE), a)
+    return im
+
+
 def material(name, w, h, face, seed):
     if name == 'lantern':
         im = src('block/annihilation_lantern.png').crop((3, 3, 13, 13)).resize((w, h), Image.NEAREST)
@@ -77,4 +91,6 @@ def material(name, w, h, face, seed):
     gl = lit(im) if name in GLOWING else None
     if gl is not None and gl.getbbox() is None:
         gl = None
+    if name not in GLOWING:
+        ease(im)
     return im, gl

@@ -35,27 +35,28 @@ def sky_lance():
     m.bone('lance', None, [0, 0, 0])
     m.bone('base', 'lance', [0, 0, 0])
     block(m, 'base', 0, 0, 0, 22, 4, 22, 'drifter_head')
-    block(m, 'base', 0, 4, 0, 16, 4, 16, 'drifter_head')
+    block(m, 'base', 0, 4, 0, 15, 4, 15, 'drifter_head')
     m.bone('shaft', 'lance', [0, 8, 0])
-    block(m, 'shaft', 0, 8, 0, 10, 22, 10, 'drifter_cannon')
-    block(m, 'shaft', 0, 30, 0, 13, 3, 13, 'drifter_head')
-    block(m, 'shaft', 0, 33, 0, 8, 14, 8, 'drifter_cannon')
-    block(m, 'shaft', 0, 47, 0, 11, 2, 11, 'drifter_head')
-    m.bone('ring1', 'shaft', [0, 27, 0])
-    block(m, 'ring1', 0, 26, 0, 16, 2, 16, 'drifter_ring')
-    m.bone('ring2', 'shaft', [0, 40, 0])
-    block(m, 'ring2', 0, 39, 0, 14, 2, 14, 'drifter_ring')
-    m.bone('head', 'shaft', [0, 54, 0])
-    block(m, 'head', 0, 49, 0, 14, 10, 14, 'drifter_head')
-    block(m, 'head', 0, 51, -7.4, 8, 8, 2.6, 'eye_eye')                     # the Wandering Eye's own iris, set in the face
-    block(m, 'head', 0, 59, 0, 8, 2, 8, 'drifter_head')
-    m.bone('core', 'head', [0, 61, 0])
-    block(m, 'core', 0, 61, 0, 3, 3, 3, 'lantern')
-    for name, (cx, cz), (w, d), pv in (('prong_n', (0, -8.2), (3, 2), (0, 59, -7.5)), ('prong_s', (0, 8.2), (3, 2), (0, 59, 7.5)),
-                                       ('prong_e', (8.2, 0), (2, 3), (7.5, 59, 0)), ('prong_w', (-8.2, 0), (2, 3), (-7.5, 59, 0))):
+    block(m, 'shaft', 0, 8, 0, 8, 24, 8, 'drifter_cannon')
+    block(m, 'shaft', 0, 32, 0, 11, 3, 11, 'drifter_head')
+    block(m, 'shaft', 0, 35, 0, 6, 14, 6, 'drifter_cannon')
+    block(m, 'shaft', 0, 49, 0, 10, 2, 10, 'drifter_head')
+    m.bone('ring1', 'shaft', [0, 28, 0])
+    block(m, 'ring1', 0, 27, 0, 16, 2, 16, 'drifter_ring')
+    m.bone('ring2', 'shaft', [0, 42, 0])
+    block(m, 'ring2', 0, 41, 0, 13, 2, 13, 'drifter_ring')
+    m.bone('head', 'shaft', [0, 57, 0])
+    block(m, 'head', 0, 51, 0, 16, 12, 16, 'drifter_head')                   # the head block: the Drifter's plated head, larger
+    block(m, 'head', 0, 52, -8.6, 10, 10, 3, 'eye_eye')                      # the Wandering Eye's iris, proud of the face, plain to see
+    block(m, 'head', 0, 63, 0, 18, 2, 18, 'drifter_head')                    # a brow of cream plate over it
+    block(m, 'head', 0, 65, 0, 10, 2, 10, 'drifter_head')
+    m.bone('core', 'head', [0, 68, 0])
+    block(m, 'core', 0, 67, 0, 4, 4, 4, 'lantern')
+    for name, (cx, cz), (w, d), pv in (('prong_n', (0, -9.6), (3, 2), (0, 63, -8.6)), ('prong_s', (0, 9.6), (3, 2), (0, 63, 8.6)),
+                                       ('prong_e', (9.6, 0), (2, 3), (8.6, 63, 0)), ('prong_w', (-9.6, 0), (2, 3), (-8.6, 63, 0))):
         m.bone(name, 'shaft', list(pv))
-        block(m, name, cx, 59, cz, w, 10, d, 'drifter_cannon')
-        block(m, name, cx, 69, cz, w - 0.6, 1.6, d - 0.6, 'lantern')
+        block(m, name, cx, 63, cz, w, 12, d, 'drifter_cannon')
+        block(m, name, cx, 75, cz, w - 0.6, 1.6, d - 0.6, 'lantern')
     for i in range(4):                                                    # shards circling the foot
         n = 'shard%d' % (i + 1)
         m.bone(n, 'lance', [0, 8, 0])
@@ -120,21 +121,26 @@ def seeker_drone():
     m.bone('drone', None, [0, 0, 0])
     m.bone('body', 'drone', [0, 9, 0])
     block(m, 'body', 0, 5, 0, 8, 8, 4, 'eye_eye')                          # the Wandering Eye's own cube, at 80%
+    block(m, 'body', 0, 5.5, 1.6, 7, 7, 4, 'guard_cloth')                  # the dark under-cloth behind it
+    for sx in (1, -1):                                                    # cream cheek plates cup the eye
+        block(m, 'body', sx * 4.6, 5.2, 0, 1.6, 7.6, 6.4, 'guard_cloth')
+    block(m, 'body', 0, 12.6, -0.4, 8, 1.4, 6, 'guard_cloth')
+    block(m, 'body', 0, 3.6, -0.4, 8, 1.4, 6, 'guard_cloth')
     m.bone('ring1', 'body', [0, 9, 0])
     block(m, 'ring1', 0, 8, 0, 16, 3, 16, 'eye_ring')                      # its wire rings
     m.bone('ring2', 'body', [0, 9, 0])
-    block(m, 'ring2', 0, 1.5, 0, 8, 3, 8, 'eye_shell')
-    m.bone('brow', 'body', [0, 13, 2])
-    block(m, 'brow', 0, 13, 0.5, 10, 2, 7, 'drifter_head')                 # a cream brow plate from the Drifter's head
+    block(m, 'ring2', 0, 0.4, 0, 8, 3, 8, 'eye_shell')
+    m.bone('brow', 'body', [0, 14, 2])
+    block(m, 'brow', 0, 14, 0.3, 10, 2, 7, 'drifter_head')                 # a cream brow plate from the Drifter's head
     for side, sx in (('l', 1), ('r', -1)):
         n = 'fin_' + side
-        m.bone(n, 'body', [sx * 4, 9, 0.5])
-        block(m, n, sx * 6.2, 7.5, 0.5, 4, 2, 5, 'drifter_cannon')
-    m.bone('ant', 'body', [0, 13, 2])
-    block(m, 'ant', 0, 14, 2.4, 1, 5, 1, 'drifter_cannon')
-    block(m, 'ant', 0, 19, 2.4, 2, 2, 2, 'lantern')
+        m.bone(n, 'body', [sx * 5.4, 8, 0.5])
+        m.cube(n, [sx * 5.4 - (0 if sx > 0 else 5.5), 7.4, -1.5], [5.5, 1.5, 4], 'drifter_cannon', 0.0, [0, -sx * 22, -sx * 8], [sx * 5.4, 8, 0.5])
+    m.bone('ant', 'body', [0, 14, 2])
+    block(m, 'ant', 0, 16, 2.4, 1, 4, 1, 'drifter_cannon')
+    block(m, 'ant', 0, 20, 2.4, 2, 2, 2, 'lantern')
     m.bone('jet', 'body', [0, 9, 2])
-    block(m, 'jet', 0, 7.5, 3.4, 3, 3, 2.6, 'drifter_core')
+    block(m, 'jet', 0, 7.5, 3.6, 3, 3, 2.6, 'drifter_core')
     return m
 
 
@@ -174,11 +180,83 @@ def drone_anims():
             'animation.seeker_drone.death': death}
 
 
+# ---------------------------------------------------------------------------------------------------------------- Rift Lurker
+
+def rift_lurker():
+    """A low crawler that climbs out of the rift a Pursuer opens: a cream-plated carapace over a black belly, four fluted legs, a maw of cream blades
+    and one Wandering Eye in front, a wire ring for a tail."""
+    m = atlas.Model('rift_lurker', 128)
+    m.painter = 'paint_hunt'
+    m.bone('lurker', None, [0, 0, 0])
+    m.bone('body', 'lurker', [0, 9, 0])
+    block(m, 'body', 0, 6, 0, 14, 5, 22, 'guard_cloth')                    # the belly
+    block(m, 'body', 0, 10, 1, 16, 4, 22, 'drifter_head')                  # the carapace
+    block(m, 'body', 0, 14, 2, 12, 2, 16, 'drifter_head')
+    for z in (-2, 3, 8):                                                  # ribs of the Drifter's cannon along the back
+        block(m, 'body', 0, 16, z, 5, 2, 2.4, 'drifter_cannon')
+    m.bone('head', 'body', [0, 10, -10])
+    block(m, 'head', 0, 6, -14, 10, 8, 8, 'drifter_head')
+    block(m, 'head', 0, 7, -18.4, 6, 6, 1.6, 'eye_eye')                    # the Wandering Eye's face, a single eye
+    m.bone('jaw', 'head', [0, 6, -12])
+    block(m, 'jaw', -2.6, 3, -17, 1.8, 3, 5, 'drifter_cannon')
+    block(m, 'jaw', 2.6, 3, -17, 1.8, 3, 5, 'drifter_cannon')
+    block(m, 'jaw', 0, 3.4, -18, 3, 2, 3, 'drifter_core')
+    for name, x, z in (('leg_fl', 8, -7), ('leg_fr', -8, -7), ('leg_bl', 8, 7), ('leg_br', -8, 7)):
+        sx = 1 if x > 0 else -1
+        m.bone(name, 'body', [x, 9, z])
+        block(m, name, x + sx * 1.5, 5, z, 3, 5, 3, 'drifter_cannon')       # the upper leg, splayed out
+        m.bone(name + '2', name, [x + sx * 3, 5, z])
+        block(m, name + '2', x + sx * 3, 0, z, 3, 5, 3, 'drifter_cannon')   # the lower leg
+        block(m, name + '2', x + sx * 3, 0, z - 0.8, 4, 1.4, 4.6, 'drifter_head')   # the cream foot
+    m.bone('tail', 'body', [0, 11, 11])
+    block(m, 'tail', 0, 10, 15, 3, 3, 8, 'drifter_cannon')
+    m.bone('tail_ring', 'tail', [0, 11, 19])
+    block(m, 'tail_ring', 0, 9.5, 19, 10, 2, 10, 'drifter_ring')
+    return m
+
+
+def lurker_anims():
+    T = math.tau
+    legs = ('fl', 'fr', 'bl', 'br')
+    phase = {'fl': 0.0, 'br': 0.0, 'fr': 0.5, 'bl': 0.5}
+
+    def gait(L, n, swing):
+        out = {}
+        for k in legs:
+            out['leg_' + k] = {'rotation': _cyc(L, n, lambda p, k=k: [_r(swing * math.sin((p + phase[k]) * T)), 0, 0])}
+            out['leg_' + k + '2'] = {'rotation': _cyc(L, n, lambda p, k=k: [_r(max(0, swing * 0.9 * math.cos((p + phase[k]) * T))), 0, 0])}
+        return out
+    idle = {'loop': True, 'animation_length': 3.0, 'bones': {
+        'body': {'position': _cyc(3.0, 8, lambda p: [0, _r(0.3 * math.sin(p * T)), 0])},
+        'head': {'rotation': _cyc(3.0, 8, lambda p: [_r(3 * math.sin(p * T)), _r(8 * math.sin(p * T + 1)), 0])},
+        'jaw': {'rotation': _cyc(3.0, 8, lambda p: [_r(5 + 3 * math.sin(p * T * 2)), 0, 0])},
+        'tail': {'rotation': _cyc(3.0, 8, lambda p: [0, _r(14 * math.sin(p * T)), 0])},
+        'tail_ring': {'rotation': _cyc(3.0, 8, lambda p: [0, _r(p * 360), 0])}}}
+    walk = {'loop': True, 'animation_length': 0.9, 'bones': {
+        'body': {'position': _cyc(0.9, 8, lambda p: [0, _r(-0.4 * abs(math.sin(p * T * 2))), 0]), 'rotation': _cyc(0.9, 8, lambda p: [0, 0, _r(2 * math.sin(p * T))])},
+        'head': {'rotation': _cyc(0.9, 8, lambda p: [_r(-4 + 2 * math.sin(p * T * 2)), _r(5 * math.sin(p * T)), 0])},
+        'tail': {'rotation': _cyc(0.9, 8, lambda p: [0, _r(18 * math.sin(p * T + 1)), 0])},
+        'tail_ring': {'rotation': _cyc(0.9, 8, lambda p: [0, _r(p * 720), 0])},
+        **gait(0.9, 12, 32)}}
+    attack = {'animation_length': 0.7, 'bones': {
+        'body': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [-14, 0, 0]), (0.4, [10, 0, 0]), (0.7, [0, 0, 0])]),
+                 'position': _kf([(0, [0, 0, 0]), (0.25, [0, -1.5, 3]), (0.4, [0, 0, -5]), (0.7, [0, 0, 0])])},
+        'jaw': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [30, 0, 0]), (0.4, [-8, 0, 0]), (0.7, [0, 0, 0])])},
+        'head': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [-12, 0, 0]), (0.4, [14, 0, 0]), (0.7, [0, 0, 0])])}}}
+    death = {'animation_length': 1.2, 'bones': {
+        'body': {'position': _kf([(0, [0, 0, 0]), (1.2, [0, -6, 0])]), 'rotation': _kf([(0, [0, 0, 0]), (0.5, [0, 0, 25]), (1.2, [0, 0, 80])])},
+        'jaw': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [34, 0, 0])])},
+        'tail_ring': {'scale': _kf([(0, [1, 1, 1]), (1.0, [0.01, 0.01, 0.01])])},
+        **{'leg_' + k: {'rotation': _kf([(0, [0, 0, 0]), (1.2, [(-40 if k[0] == 'f' else 40), 0, 0])])} for k in legs}}}
+    return {'animation.rift_lurker.idle': idle, 'animation.rift_lurker.walk': walk, 'animation.rift_lurker.attack': attack,
+            'animation.rift_lurker.death': death}
+
+
 def main():
     geo_dir, tex_dir = os.path.join(ROOT, 'geo/entity/hunt'), os.path.join(ROOT, 'textures/entity/hunt')
     adir = os.path.join(ROOT, 'animations/entity/hunt')
     os.makedirs(adir, exist_ok=True)
-    for model, anims in ((sky_lance(), lance_anims()), (seeker_drone(), drone_anims())):
+    for model, anims in ((sky_lance(), lance_anims()), (seeker_drone(), drone_anims()), (rift_lurker(), lurker_anims())):
         tex, _ = model.write(None, geo_dir, tex_dir)
         with open(os.path.join(adir, model.ident + '.animation.json'), 'w') as f:
             json.dump({'format_version': '1.8.0', 'animations': anims}, f, indent=1)
