@@ -11,7 +11,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -63,7 +62,7 @@ public class SkyLance extends HuntMob {
         }
         ServerPlayer p = owner();
         if (tickCount % 20 == 0) {
-            if (p == null || Mark.get(p) < 3 || distanceTo(p) > RANGE + 40) {
+            if (p == null || !Mark.hunted(p) || !HuntState.on(level.getServer()) || distanceTo(p) > RANGE + 40) {
                 if (++absent >= 15) {
                     level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 2, getZ(), 40, 0.4, 1.4, 0.4, 0.1);
                     discard();
@@ -149,11 +148,5 @@ public class SkyLance extends HuntMob {
         Vec3 ab = b.subtract(a);
         double t = Math.max(0, Math.min(1, p.subtract(a).dot(ab) / ab.lengthSqr()));
         return p.distanceTo(a.add(ab.scale(t)));
-    }
-
-    @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recent) {
-        super.dropCustomDeathLoot(source, looting, recent);
-        if (random.nextFloat() < 0.2F + 0.1F * looting) spawnAtLocation(new ItemStack(NullEye.ITEM.get()));
     }
 }

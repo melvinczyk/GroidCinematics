@@ -1,5 +1,5 @@
-438	
-507	 
+440	
+508	 
 5	  
 1	    
 1	          
@@ -62,6 +62,7 @@
 1	 (an operator can run /wisp voice setup).
 1	 (base 
 1	 (bond 
+1	 (in another world)
 1	 (last 
 1	 (nearest 
 1	 (needs one more yes)
@@ -172,6 +173,7 @@
 1	 blocks away. 'Put my stuff away' and I'll carry it over.
 1	 blocks away: say 'put my stuff away' and I'll top them up.
 1	 blocks changed
+1	 blocks off
 3	 blocks off.
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
@@ -209,7 +211,7 @@
 1	 dying 
 1	 elite 
 1	 eye 
-11	 eyes
+15	 eyes
 2	 facing entity 
 1	 falls. Good fight.
 2	 feet
@@ -723,6 +725,7 @@
 1	, gone. Well done.
 1	, heard only silence or noise: 
 1	, hits for about 
+1	, hunted by 
 1	, if I'm counting right.
 1	, last 
 1	, no apex kills; /gamemode creative to compare
@@ -737,6 +740,9 @@
 1	, rite 
 1	, seals up 
 1	, state 
+1	, the Hunt is on
+1	, the Hunt is over
+1	, the gate is shut
 1	, though.
 1	, though. I like shiny things, flowers and cookies.
 1	, total 
@@ -746,6 +752,8 @@
 1	, your 
 1	,:!;
 2	,limit=1] eyes
+1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
+1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,| and | or |&
 12	-
 1	- the closed eye
@@ -856,7 +864,7 @@
 1	.part
 4	.passive
 1	.pdb
-59	.png
+63	.png
 1	.rise
 1	.sub
 1	.switch
@@ -965,6 +973,8 @@
 1	575
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02
+1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e03
+1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e10
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a01
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a02
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101
@@ -1018,6 +1028,8 @@
 1	@e[type=dungeonnowloading:fairkeeper_serpent_caller,limit=1]
 1	@e[type=groidcinematics:seeker_drone,limit=1,sort=nearest]
 1	@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]
+1	@e[type=legendary_monsters:annihilation_pursuer
+1	@e[type=legendary_monsters:annihilation_pursuer,limit=1,sort=nearest]
 2	A
 3	A 
 1	A BRAND! Stagger it, hit it from the side, before it bursts!
@@ -1136,6 +1148,7 @@
 10	Almost.
 1	Almost. Let him go with the curse, not before.
 1	Almost. Nothing that comes to him leaves, he says. Prove him wrong.
+1	Alpha
 1	Already forgotten. I'm very forgetful. It's the glow.
 1	Alright, I won't fuss over you %s. Shout if you need me.
 1	Alright, no more picking up %s.
@@ -1574,6 +1587,7 @@
 1	Good luck. I'll be the glowing thing at the back.
 1	Good thing we're not on the list.
 1	Good! A bit bright. How are you holding up?
+1	Good, it sees you less now.
 1	Good. Back to 
 1	Good. Holding grudges is exhausting. I'd know.
 1	Good. Keep it that way and I'll keep you lit.
@@ -1644,8 +1658,17 @@
 1	GroidHoundEvent
 1	GroidHoundFor
 1	GroidHoundUntil
+1	GroidHuntAt
+1	GroidHuntBit
+1	GroidHuntDebt
+1	GroidHuntDim
+1	GroidHuntElsewhere
+1	GroidHuntHeard
+1	GroidHuntLost
 1	GroidHuntMark
+1	GroidHuntNext
 1	GroidHuntOwner
+1	GroidHuntStep
 1	GroidHuntVeil
 2	GroidJunkSeen
 1	GroidKept
@@ -1661,6 +1684,7 @@
 1	GroidPowerOf
 1	GroidPursuer
 1	GroidPursuerFor
+1	GroidPursuerLeaving
 1	GroidQuarry
 1	GroidReturned
 2	GroidRider
@@ -2302,11 +2326,13 @@
 1	It blinks. Nothing out-runs it. Don't stand on its seal.
 1	It finished the Edict. That village is on the host's list. Tomorrow at dusk, the drums.
 1	It gives 
+1	It goes.
 1	It guards the whole Overworld. Don't underestimate it.
 1	It has taken a piece of your soul. Kill it to have it back.
 1	It hunts for something sealed. Keep moving.
 1	It hunts you and only you. I'll try to look supportive.
 1	It knows where you went. Another is coming through.
+1	It lost your scent. It's gone, for now.
 1	It marked you! Break its guard, quick!
 1	It marked you. They are coming for you now.
 1	It never loses you. Past 110 blocks it rides the soul road. Fell the horse, then mind the knight.
@@ -2330,6 +2356,7 @@
 1	It's crowded with things that want you dead. 
 1	It's cursed.
 1	It's day 
+1	It's down. That buys you a little time.
 1	It's drinking you. Every heart it takes comes back when he falls.
 4	It's failing.
 1	It's falling apart.
@@ -2355,6 +2382,7 @@
 1	It's the glow. They're jealous.
 1	It's very dark here. A torch wouldn't kill you.
 1	Its banners are down
+1	Its biggest hound. Don't let it bite you, it takes you apart.
 1	Its death frees the reef's Coral Golems.
 1	Its influence still reaches the surface. Cornelia felt it.
 1	Its lances and its grave wave are drawn on the ground first. Move before they close. It doesn't start in a base, but it will walk into one.
@@ -2420,7 +2448,7 @@
 1	Lights out, then?
 1	Listen: 'What it takes, it keeps. What it loses, I will write again.' That's an Edict. Cut the Herald down, now!
 1	Lit up.
-1	Little Eye circling you! Kill it, it calls the Pursuers.
+1	Little Eye circling you! Kill it before its scan marks you.
 1	Loads. Don't count them.
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
 1	Look at a mob and ask again.
@@ -2683,6 +2711,7 @@
 1	Nothing alive within 32 blocks. Quiet.
 1	Nothing but blue for ages.
 1	Nothing hostile. Just 
+1	Nothing hunts you.
 1	Nothing in your hand. I'd feel safer if there were.
 1	Nothing in your pack has a place in your chests: none of them holds that thing or its kind. (I leave your hotbar, gear and food alone.)
 1	Nothing is junk yet
@@ -2791,6 +2820,7 @@
 1	Once was enough. Now be nice for a while.
 2	One job at a time. Ask me again when I'm done.
 3	One job at a time. I'm still on the last one.
+1	One less Eye on you.
 1	One more push.
 1	One of his camps is within 160 blocks.
 1	One of his: 
@@ -2872,6 +2902,7 @@
 1	Prototype or not, it hits hard.
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
+1	Pursuer
 1	Pursuer! Fight it or run, it follows.
 1	Put away 
 1	Put what back? I haven't brought you anything lately.
@@ -2970,7 +3001,7 @@
 1	Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.
 1	Scales how many soldiers a host marches with (1 = 100/150/200/200-250 by tier; the named specials do not scale).
 1	Scales how much tougher each tier makes his soldiers (health, damage, armour, speed). 1 = default, 0 = the old unhardened army, 2 = twice the bonus.
-1	Scanned. Something will hunt you. Find a Null Eye.
+1	Scanned. Too many and something hunts you. Smash the Eyes to wear it down.
 1	Scared? Only of him. And creepers. And being written down.
 2	Scene
 1	Scylla
@@ -3114,6 +3145,7 @@
 1	THE ARMY'S BANNER HAS FALLEN
 1	THE EYE IS OPEN! HE'S WATCHING, HE'S LOOKING FOR YOU!!!
 1	THE LAND
+1	THE MARK  
 1	THE STANDARD HAS FALLEN
 1	THE STANDARD IS OPEN
 2	THREAT
@@ -3155,6 +3187,7 @@
 1	That looks expensive.
 1	That one didn't land either. What is it you're actually after?
 1	That one hurt.
+1	That one is bigger. The Alpha. It won't stop for anything.
 1	That one landed. From you, it always does.
 1	That one's far too strong for me to light up. I'd rather not poke it.
 1	That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.
@@ -3205,6 +3238,7 @@
 1	That's past my light. What were you hoping I'd say?
 1	That's sweet. But your hands are empty. Is it an invisible gift?
 1	That's the Clerk. Don't let it finish your name.
+1	That's the Mark down a little.
 1	That's the job. Supportively.
 1	That's the last of my air.
 1	That's the last thing I needed.
@@ -3222,6 +3256,7 @@
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
 1	The Alpha comes.
+1	The Alpha is coming. Kill Eyes, get the Mark down, or fight it on your ground.
 1	The Ancient Remnant. Titan of the dry earth. The Pharaoh worships it.
 1	The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).
 1	The Annihilation Pursuer. The Obliterator's hound, sent when the Dragon fell.
@@ -3271,7 +3306,6 @@
 1	The Harbinger. A mechanical Wither: the Builders' unstable prototype.
 1	The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).
 1	The Hunt Alpha
-1	The Hunt is over.
 1	The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.
 1	The Immortal falls. For a while.
 1	The Immortal. The Great Ward of the Overworld.
@@ -3293,6 +3327,7 @@
 1	The Netherite Monstrosity. The Nether's Great Ward, now Ignis's lock.
 1	The Netherite Monstrosity: the Charter (its waking).
 1	The Obliterator falls back into its nothing. It'll come again.
+1	The Obliterator is dead (as far as the Hunt knows): it is over.
 1	The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.
 1	The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.
 1	The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.
@@ -3373,6 +3408,8 @@
 1	The fraction of a player's maximum health one soul-drink of an envoy takes (its blows, its grasp's tentacle every half second, its nova). 0.01 = 1%.
 1	The fraction of a player's maximum health one soul-drink of the rest of his host takes (the Charred Knights' blows and draw, the Mutant Soul Knight's blows, the Mutant Soul Skeleton's bolts and cage, every half second at most). 0.02 = 2%.
 1	The gate held. If you ever see the King, tell him so.
+1	The gate is open: the Hunt is on.
+1	The gate is shut (it opens again if this world's Dragon has ever died).
 1	The gatekeeper falls. It'll grow back.
 1	The great power the Builders tried to copy is something you can summon yourself.
 1	The ground ahead is not loaded.
@@ -3381,6 +3418,7 @@
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
 1	The hound is dead. The master is not.
+1	The hound went back. Keep the Mark down.
 1	The hunted player's screen shakes and the world goes dark with ash and soul-light for a few seconds when a Pale Rider is sent (and, lighter, when it roars). Off: no screen effect.
 1	The jailer is dead. The Obliterator will be looking for us now.
 1	The land is released
@@ -3689,6 +3727,7 @@
 1	You keep doing that. It adds up.
 1	You keep poking. I keep glowing. I'm not sure who's winning.
 1	You keep saying that. It's sweeter when it's rare.
+1	You killed it! Another will come while you're marked. Get the Mark down.
 1	You know there's armour for that, right?
 1	You know what you did.
 1	You know, you smell like adventure. Which is mostly dirt.
@@ -3982,6 +4021,11 @@
 1	[cine] watching '{}' from tick {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
+1	[hunt] hound killed at {} by {}
+1	[hunt] hound leaves from {}
+1	[hunt] hound out of the world at {}: {}
+1	[hunt] rift-step {} -> {} ({} blocks off)
+1	[hunt] {} sent for {} at {} ({} blocks)
 1	[lab] shot {}
 1	[note] 
 1	[obl] crystal used on {}: {}
@@ -4049,7 +4093,8 @@
 11	\\t
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
-1	]
+2	]
+1	] run data merge entity @s {NoAI:1b}
 4	^
 1	^ (?:(?:what is|whats|what does|how much is|how much does|calculate|compute|work out|solve|do the math|math|quick math|can you do|can you calculate|what do you get for|what do i get for|what would) )+
 1	^(.+?) (?:is not|isnt|arent|are not|aint) (?:junk|trash|garbage)(?: anymore| any more)?$
@@ -4179,6 +4224,7 @@
 1	_yellow
 17	a
 9	a 
+1	a Pursuer
 1	a Zombie
 2	a bit hurt
 1	a blast furnace
@@ -4301,6 +4347,12 @@
 1	alpha
 1	alpha bite
 1	alpha life
+1	alpha pace
+1	alpha_0_pair.png
+1	alpha_1_side.png
+1	alpha_2_close.png
+1	alpha_3_back.png
+1	alpha_leave_
 1	alpha_yeti
 1	alr
 3	alright
@@ -4379,7 +4431,7 @@
 1	animations/weapon/empty.animation.json
 2	annihilate
 1	annihilation pursuer
-4	annihilation_pursuer
+5	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -4492,6 +4544,8 @@
 4	attention
 1	attention_mask
 1	attribute @s minecraft:generic.max_health base 400
+1	attribute @s minecraft:generic.max_health base set 1000
+1	attribute @s minecraft:generic.max_health base set 20
 4	attribute @s minecraft:generic.max_health get
 1	attribute @s minecraft:generic.max_health modifier add 11111111-1111-1111-1111-111111111111 testbonus 40 add
 1	attributeslib
@@ -5843,25 +5897,26 @@
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
 1	eel
-5	effect clear @s
+6	effect clear @s
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
 5	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
-1	effect give @s minecraft:instant_health 1 30 true
-2	effect give @s minecraft:instant_health 1 4 true
+4	effect give @s minecraft:instant_health 1 4 true
+2	effect give @s minecraft:instant_health 1 8 true
 2	effect give @s minecraft:instant_health 1 9 true
 2	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
 8	effect give @s minecraft:night_vision 100000 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-17	effect give @s minecraft:regeneration 100000 4 true
+18	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
 39	effect give @s minecraft:resistance 100000 4 true
+1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
@@ -5896,7 +5951,7 @@
 1	enchant enchanting enchanted
 1	enchanting_table
 1	enchantment
-15	end
+16	end
 1	end guardian
 3	end_fire
 3	end_gate
@@ -6000,8 +6055,10 @@
 1	examine this item
 1	excuse
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
+1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
+1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 3	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
@@ -6333,21 +6390,22 @@
 1	gale
 2	gallop
 1	game
-35	gamemode creative
+36	gamemode creative
 9	gamemode spectator
-47	gamemode survival
+48	gamemode survival
 2	gamerule announceAdvancements false
-50	gamerule doDaylightCycle false
-57	gamerule doMobSpawning false
+52	gamerule doDaylightCycle false
+59	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
-9	gamerule sendCommandFeedback false
+11	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
 3	garbage
 1	gard
 1	garrison
+3	gate
 1	gate_
 3	gated
 6	gather
@@ -6616,8 +6674,14 @@
 1	groid boss helvar final
 1	groid boss helvar villain
 1	groid boss helvar watcher
-1	groid boss hunt mark 0
-1	groid boss hunt mark 3
+1	groid boss hunt alpha
+2	groid boss hunt gate open
+4	groid boss hunt mark 0
+2	groid boss hunt mark 2
+2	groid boss hunt mark 3
+1	groid boss hunt mark 4
+1	groid boss hunt mark 5
+2	groid boss hunt pursuer
 1	groid boss ignis bare
 1	groid boss ignis berserk
 1	groid boss ignis death
@@ -6757,6 +6821,7 @@
 1	groid_helvar_souls
 2	groid_kept
 1	groid_ledger
+1	groid_pursuer
 1	groid_rider
 2	groid_standard
 1	groid_tz_ultra
@@ -6808,6 +6873,7 @@
 1	groidcinematics_azazel
 1	groidcinematics_brain
 1	groidcinematics_ears
+1	groidcinematics_hunt
 1	groidcinematics_seal_veil_
 2	groidcinematics_vosk
 2	groidcinematics_whisper
@@ -7284,7 +7350,7 @@
 3	hunger
 2	hungry
 1	hungry starving food eat
-5	hunt
+6	hunt
 1	hunt/
 1	huntScanSeconds
 1	huntSight
@@ -7298,6 +7364,7 @@
 1	hunt_live_
 1	hunt_scan_
 1	hunt_test
+1	huntalpha
 1	hunted
 2	hurry
 1	hurry up
@@ -7698,13 +7765,13 @@
 1	key.swapOffhand
 1	key.use
 2	kill
-1	kill 
+2	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
 1	kill @e[type=!minecraft:player,distance=..200]
 1	kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]
 2	kill @e[type=!minecraft:player,type=!groidcinematics:wisp]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]
-2	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
+4	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
 3	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..60]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\\"Envoy of Helvar\\",distance=..60]
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
@@ -7733,6 +7800,7 @@
 1	kill @e[type=hadean_breathe:hadean_enforcer]
 4	kill @e[type=husk]
 2	kill @e[type=item]
+1	kill @e[type=legendary_monsters:annihilation_pursuer,name=!\\"The Hunt Alpha\\"]
 1	kill @e[type=legendary_monsters:posessed_paladin]
 1	kill @e[type=minecraft:creeper]
 5	kill @e[type=minecraft:item]
@@ -7832,7 +7900,7 @@
 1	leather_chestplate
 1	leather_helmet
 1	leather_leggings
-7	leave
+8	leave
 1	leave for a bit
 1	leave for a while
 1	leave for now
@@ -7864,7 +7932,7 @@
 5	left_wing
 2	left_wing2
 3	legend
-15	legendary_monsters
+17	legendary_monsters
 14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
@@ -8940,6 +9008,7 @@
 1	obliterator_freed
 1	obliterator_phase2
 1	obliterator_phase3
+1	obliterator_unmade
 1	obliterator_wake
 1	obliterator_wake_short
 1	obliteratoranims
@@ -9036,7 +9105,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-5	open
+6	open
 1	openHand
 2	openUntil
 1	opinion
@@ -9074,7 +9143,7 @@
 2	outline
 1	outlining
 1	outpost
-2	over
+4	over
 1	over here
 1	overgrown_colossus
 2	overworld
@@ -9088,6 +9157,10 @@
 2	p_gate
 3	pack
 1	pack space
+1	pack_alpha_
+1	pack_come_
+1	pack_crown.png
+1	pack_leave_
 3	paddle
 1	pages
 2	paint
@@ -9901,6 +9974,7 @@
 3	shulker
 1	shulker_mimic
 1	shush
+1	shut
 1	shut it
 3	shut up
 1	shut up wisp
@@ -10468,6 +10542,7 @@
 2	textures/entity/host/
 1	textures/entity/host/withered_beast.png
 1	textures/entity/host/withered_beast_glow.png
+1	textures/entity/hunt/hunt_alpha.png
 1	textures/entity/knight_boss
 1	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
@@ -10552,6 +10627,7 @@
 1	that|this|that thing|this thing|that guy|this guy|that one|this one|that boss|this boss|that mob|this mob|the boss
 16	the
 4	the 
+1	the Alpha
 3	the End
 1	the Hierophant fell
 4	the Nether
@@ -10593,7 +10669,7 @@
 1	the_immortal
 2	the_leviathan
 2	the_nether
-3	the_obliterator
+4	the_obliterator
 1	the_prowler
 1	the_twilight
 1	the_wither_origin
@@ -10667,7 +10743,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-16	time set noon
+18	time set noon
 4	timer
 2	timers
 1	times
@@ -10734,16 +10810,21 @@
 1	toughness
 5	tower
 1	town
+2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 34	tp @s 
 1	tp @s -104 40 24 300 -10
+1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
 1	tp @s 0.5 -52 -6.5 0 30
+1	tp @s 0.5 -55 -12 facing entity 
 1	tp @s 0.5 -55 0.5 -90 0
 1	tp @s 0.5 -55 17 facing entity 
 1	tp @s 0.5 -56.0 -3.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
 1	tp @s 0.5 -56.5 24.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
 1	tp @s 0.5 -57 4.5 facing entity 
+2	tp @s 0.5 -58 -2 0 8
+1	tp @s 0.5 -58 24 180 8
 1	tp @s 0.5 -58.4 2.5 facing entity @e[type=groidcinematics:
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -10755,7 +10836,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-27	tp @s 0.5 -60 0.5 0 5
+29	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -10765,7 +10846,7 @@
 8	tp @s 0.5 -60 0.5 facing 12 -60 0.5
 4	tp @s 0.5 -60 0.5 facing 12 -60 12
 1	tp @s 0.5 -60 0.5 facing 30 -60 30
-4	tp @s 0.5 -60 0.5 facing entity 
+7	tp @s 0.5 -60 0.5 facing entity 
 4	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -10775,6 +10856,7 @@
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
 1	tp @s 11 -57.5 8 facing entity 
+1	tp @s 14 -58 12 90 8
 1	tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
 1	tp @s 16.5 -57 0.5 facing 8.5 -58 0.5
 1	tp @s 16.5 -60 0.5 0 8
@@ -11451,6 +11533,7 @@
 1	wisp my favourite food is pizza
 1	wisp my name is Nick
 1	wisp my nether coords
+1	wisp off
 1	wisp ping that
 1	wisp put all my junk in the chests
 1	wisp remember this spot as camp
@@ -12064,5 +12147,7 @@
 1	⇧
 1	▮
 1	▯
+1	◉ 
+1	○ 
 1	☠ 
 1	﻿

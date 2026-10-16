@@ -1244,7 +1244,7 @@ final class LoreShots {
 
     static void envoyPlan() {
         String envoy = "@e[name=\"Envoy of Helvar\",limit=1]";
-        String heal = "effect give @s minecraft:instant_health 1 30 true";
+        String heal = "effect give @s minecraft:instant_health 1 8 true";
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode survival", "difficulty hard",
                 "tp @s 0.5 -60 0.5 0 5",
@@ -1488,6 +1488,65 @@ final class LoreShots {
             shot("hunt_scan_" + i + ".png", "tp @s -5 -59 -5 facing entity " + drone + " eyes", 0);
         }
         cmd("groid boss hunt mark 0", "kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]");
+    }
+
+    /** Autoshot {@code huntalpha}: the Hunt Alpha held still beside a plain Pursuer, from the front, the side and close; then the Alpha's own teleport out. */
+    static void huntAlphaPlan() {
+        AutoShot.wait(100);
+        String hound = "@e[type=legendary_monsters:annihilation_pursuer";
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid boss hunt gate open", "groid boss hunt mark 4");
+        AutoShot.wait(20);
+        cmd("groid boss hunt alpha", "groid boss hunt pursuer");
+        AutoShot.wait(10);
+        cmd("execute as " + hound + "] run data merge entity @s {NoAI:1b}",
+                "tp " + hound + ",name=\"The Hunt Alpha\"] -3 -60 12 180 0", "tp " + hound + ",name=!\"The Hunt Alpha\"] 4 -60 12 180 0");
+        cmd("effect clear @s", "wisp off");
+        AutoShot.wait(60);
+        shot("alpha_0_pair.png", "tp @s 0.5 -58 -2 0 8", 0);
+        shot("alpha_1_side.png", "tp @s 14 -58 12 90 8", 0);
+        shot("alpha_2_close.png", "tp @s -3 -57 6 0 12", 0);
+        shot("alpha_3_back.png", "tp @s 0.5 -58 24 180 8", 0);
+        cmd("groid boss hunt mark 2");                                   // the Alpha (the hunter) goes, with its own teleport
+        for (int i = 0; i < 6; i++) {
+            AutoShot.wait(3);
+            shot("alpha_leave_" + i + ".png", "tp @s 0.5 -58 -2 0 8", 0);
+        }
+        cmd("groid boss hunt mark 0", "kill " + hound + "]");
+    }
+
+    /** Autoshot {@code huntpack}: the hound sent at Mark 3 (its rift, its steps toward you), made the Alpha at Mark 5, close up beside a plain one, then gone with its own teleport at Mark 2. */
+    static void huntPackPlan() {
+        AutoShot.wait(100);
+        String hound = "@e[type=legendary_monsters:annihilation_pursuer,limit=1,sort=nearest]";
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival",
+                "effect give @s minecraft:regeneration 100000 4 true", "attribute @s minecraft:generic.max_health base set 1000",
+                "effect give @s minecraft:instant_health 1 8 true", "tp @s 0.5 -60 0.5 0 5");         // its hits go through resistance: a deep well of life instead
+        cmd("kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid boss hunt gate open", "groid boss hunt mark 0");
+        AutoShot.wait(40);
+        cmd("groid boss hunt mark 3");                                   // armed 5 s out: it comes from 70 to 110 blocks off, then steps in
+        for (int i = 0; i < 16; i++) {
+            AutoShot.wait(i < 4 ? 40 : 30);
+            shot("pack_come_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
+        }
+        cmd("effect give @s minecraft:instant_health 1 4 true", "groid boss hunt mark 5");
+        AutoShot.wait(30);
+        shot("pack_crown.png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
+        cmd("groid boss hunt pursuer", "effect give @s minecraft:slowness 3 255 true");
+        AutoShot.wait(20);
+        for (int i = 0; i < 4; i++) {
+            cmd("effect give @s minecraft:instant_health 1 4 true", "execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p");
+            shot("pack_alpha_" + i + ".png", "tp @s 0.5 -55 -12 facing entity " + hound + " eyes", 0);
+            AutoShot.wait(30);
+        }
+        cmd("kill @e[type=legendary_monsters:annihilation_pursuer,name=!\"The Hunt Alpha\"]", "groid boss hunt mark 2");
+        AutoShot.wait(20);
+        for (int i = 0; i < 8; i++) {
+            AutoShot.wait(4);
+            shot("pack_leave_" + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + hound + " eyes", 0);
+        }
+        AutoShot.wait(60);
+        cmd("groid boss hunt mark 0", "attribute @s minecraft:generic.max_health base set 20");
     }
 
     /** Autoshot {@code palerider}: the Pale Rider is sent (the omen: shake, dark, ash, then lifting), then seen close up. */

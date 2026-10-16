@@ -2,50 +2,91 @@ package com.groid.cinematics.compat.legendary.obliterator.hunt;
 
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.wisp.Wisps;
+import net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedMonster;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
-import java.util.Set;
-import java.util.WeakHashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 /**
- * <b>Annihilation Pursuers</b>, sent for a {@link Mark}ed player: the Space Station's own hound, tagged to its quarry. It comes through a rift
- * 40 to 60 blocks off, never gives up, and <b>follows through every dimension</b>: the player changes world and, a little later, one steps out
- * of a rift in the new one. At Mark 5 the <b>Hunt Alpha</b> comes too (twice the life and bite); killing it clears the Mark.
+ * The <b>Annihilation Pursuer</b>, the Obliterator's hound, sent for a player {@link Mark}ed {@link Mark#HUNTED} or more: one at a time, and at
+ * {@link Mark#MAX} it is the <b>Hunt Alpha</b> (larger, its own skin, twice the life and a heavier bite; a hound already out is made the Alpha where
+ * it stands). It is the Soul Rider's hunt made harder:
+ * <ul>
+ * <li>It steps out of a rift 70 to 110 blocks off, and its chunks are kept loaded wherever it is: it does not get lost.</li>
+ * <li>Too far off, it <b>rift-steps</b> toward its quarry every few seconds (sooner while a Seeker Drone is tagging them), and is heard from its side.</li>
+ * <li>It <b>follows through every world</b>, the same hound with the same wounds, a few seconds after the crossing (sooner the higher the Mark).</li>
+ * <li>Its bite <b>unmakes</b>: each one takes a heart off its quarry's maximum health until the hound is gone.</li>
+ * <li>No sleeping while it hunts you.</li>
+ * </ul>
+ * It goes, with its own teleport, when its quarry's Mark falls to 2 or less, or when it has killed them (which wipes the Mark to 0). Killed, it buys
+ * a respite before the next is sent. All of it lasts until the Obliterator itself is dead ({@link HuntState}).
  */
 public final class Pursuers {
-    public static final String TAG = "GroidPursuer", OWNER = "GroidPursuerFor", ALPHA = "GroidAlpha";
+    public static final String TAG = "GroidPursuer", OWNER = "GroidPursuerFor", ALPHA = "GroidAlpha", LEAVING = "GroidPursuerLeaving";
+    private static final String NEXT = "GroidHuntNext", LAST_POS = "GroidHuntAt", LAST_DIM = "GroidHuntDim", LOST = "GroidHuntLost", ELSEWHERE = "GroidHuntElsewhere",
+            STEP = "GroidHuntStep", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
     private static final ResourceLocation ID = new ResourceLocation("legendary_monsters", "annihilation_pursuer");
-    private static final AttributeModifier ALPHA_LIFE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01"), "alpha life", 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final ResourceLocation OBLITERATOR = new ResourceLocation("legendary_monsters", "the_obliterator");
+    public static final UUID ALPHA_LIFE_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01");
+    private static final AttributeModifier ALPHA_LIFE = new AttributeModifier(ALPHA_LIFE_ID, "alpha life", 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL);
     private static final AttributeModifier ALPHA_BITE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02"), "alpha bite", 0.6, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final AttributeModifier ALPHA_PACE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e03"), "alpha pace", 0.15, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final UUID DEBT_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e10");
+    /**
+     * The Pursuer's own teleport (its "teleport chase" clip), played as it goes. Its own logic jumps it onto its target 8 ticks in, so it is held
+     * where it stands and taken out of the world the tick before, as it thins to a streak.
+     */
+    private static final int TELEPORT_STATE = 18, LEAVE_TICKS = 7;
+    /** The most hearts its bites can take off. */
+    private static final int MAX_DEBT = 5;
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("groid_pursuer", Comparator.comparingLong(ChunkPos::toLong), 60);
 
-    /** Seconds between pursuers for each Mark. */
-    private static final int[] EVERY = {0, 150, 110, 80, 55, 40};
-    private static final Map<UUID, Long> NEXT = new HashMap<>();
     /** Every tagged pursuer that is loaded (so no wide searches). */
     private static final Set<Mob> LIVE = Collections.newSetFromMap(new WeakHashMap<>());
+    /** Hounds on their way out: the tick they go. */
+    private static final Map<Mob, Integer> GOING = new WeakHashMap<>();
+    private static final Map<Mob, Vec3> GOING_AT = new WeakHashMap<>();
+    /** Respites (game time) kept in memory beside the player's data, so a relog or a respawn is not a free reset. */
+    private static final Map<UUID, Long> RESPITE = new HashMap<>();
 
     private Pursuers() {}
 
@@ -53,123 +94,305 @@ public final class Pursuers {
         return ForgeRegistries.ENTITY_TYPES.containsKey(ID);
     }
 
-    /** A scan has just raised the Mark: the first pursuer is due sooner than the usual gap. */
-    public static void arm(ServerPlayer p, ServerLevel level, int mark) {
-        long first = level.getGameTime() + 20L * Math.max(8, EVERY[Math.min(mark, 5)] / 3);
-        NEXT.merge(p.getUUID(), first, Math::min);
+    /** The Mark has just reached the hunting level (a scan, the Dragon's death): the hound comes in {@code seconds}, unless it was already due sooner. */
+    public static void arm(ServerPlayer p, int seconds) {
+        long at = now(p) + 20L * seconds;
+        if (next(p) == 0 || next(p) > at) setNext(p, at);
     }
 
-    /** The player's next pursuer comes {@code ticks} sooner (a Seeker Drone is tagging them). */
+    /** Dev: the next hound comes in {@code seconds}, whatever respite was due. */
+    public static void due(ServerPlayer p, int seconds) {
+        setNext(p, now(p) + 20L * seconds);
+    }
+
+    /** The player's next hound comes {@code ticks} sooner, and the one out rift-steps sooner (a Seeker Drone is tagging them). */
     public static void hasten(ServerPlayer p, long ticks) {
-        NEXT.computeIfPresent(p.getUUID(), (k, v) -> v - ticks);
+        var d = p.getPersistentData();
+        if (next(p) > 0) setNext(p, next(p) - ticks);
+        d.putInt(STEP, d.getInt(STEP) + 1);
     }
 
-    private static int wanted(int mark) {
-        return mark <= 0 ? 0 : mark <= 2 ? 1 : 2;
+    private static long now(ServerPlayer p) {
+        return p.getServer().overworld().getGameTime();
+    }
+
+    private static long next(ServerPlayer p) {
+        return Math.max(p.getPersistentData().getLong(NEXT), RESPITE.getOrDefault(p.getUUID(), 0L));
+    }
+
+    private static void setNext(ServerPlayer p, long at) {
+        p.getPersistentData().putLong(NEXT, at);
+        RESPITE.put(p.getUUID(), at);
     }
 
     // ------------------------------------------------------------------ the hunt, a second at a time
 
     @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.getGameTime() % 20 != 3) return;
-        if (!CineConfig.on(CineConfig.HUNT) || !available()) return;
-        long now = level.getGameTime();
-        for (Mob m : new ArrayList<>(LIVE)) {
-            if (m.level() != level || m.isRemoved()) continue;
-            ServerPlayer owner = level.getServer().getPlayerList().getPlayer(UUID.fromString(m.getPersistentData().getString(OWNER)));
-            if (owner == null || !owner.isAlive() || owner.level() != level || Mark.get(owner) <= 0) {
-                vanish(level, m);                                          // its quarry is gone, elsewhere (a fresh one is sent there) or free
-            } else if (m.getTarget() != owner) m.setTarget(owner);
-        }
-        for (ServerPlayer p : level.players()) {
-            int mark = Mark.get(p);
-            if (mark <= 0 || p.isSpectator() || p.isCreative()) continue;
-            int have = mine(level, p).size();
-            if (have >= wanted(mark) || now < NEXT.getOrDefault(p.getUUID(), 0L)) continue;
-            if (mark >= Mark.MAX && !hasAlpha(level, p)) {
-                if (spawn(level, p, true) != null) Wisps.warn(p, Wisps.Kind.HUNT_PURSUER);
-            } else if (spawn(level, p, false) != null) {
-                Wisps.warn(p, Wisps.Kind.HUNT_PURSUER);
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        MinecraftServer server = event.getServer();
+        if (!GOING.isEmpty()) going();
+        if (server.getTickCount() % 20 != 3 || !available()) return;
+        boolean on = CineConfig.on(CineConfig.HUNT) && HuntState.on(server);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            Mob m = hunter(server, p);
+            if (!on) {
+                if (m != null) leave(m);
+                clearDebt(p);
+                continue;
             }
-            NEXT.put(p.getUUID(), now + 20L * EVERY[mark]);
+            track(server, p, m);
+        }
+        // a hound whose quarry has gone (logged out, or the Hunt is over) goes too
+        for (Mob m : new ArrayList<>(LIVE)) {
+            if (m.isRemoved() || !m.isAlive() || GOING.containsKey(m)) continue;
+            ServerPlayer owner = owner(server, m);
+            if (owner == null || !on) leave(m);
         }
     }
 
-    private static List<Mob> mine(ServerLevel level, ServerPlayer p) {
-        String id = p.getStringUUID();
-        List<Mob> out = new ArrayList<>();
-        for (Mob m : LIVE) if (m.level() == level && m.isAlive() && id.equals(m.getPersistentData().getString(OWNER))) out.add(m);
-        return out;
-    }
-
-    private static boolean hasAlpha(ServerLevel level, ServerPlayer p) {
-        for (Mob m : mine(level, p)) if (m.getPersistentData().getBoolean(ALPHA)) return true;
-        return false;
-    }
-
-    // ------------------------------------------------------------------ crossing worlds
-
-    @SubscribeEvent
-    public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !CineConfig.on(CineConfig.HUNT) || p.getServer() == null) return;
+    private static void track(MinecraftServer server, ServerPlayer p, Mob m) {
+        var data = p.getPersistentData();
         int mark = Mark.get(p);
-        if (mark <= 0) return;
-        String id = p.getStringUUID();
-        for (ServerLevel other : p.getServer().getAllLevels()) {
-            if (other == p.level()) continue;
-            for (Mob m : new ArrayList<>(LIVE)) if (m.level() == other && id.equals(m.getPersistentData().getString(OWNER))) vanish(other, m);
+        long now = now(p);
+        applyDebt(p, m != null);
+        if (m == null) {
+            // not loaded (a restart, or its chunk let go): wake where it was last, and if nothing is there for half a minute, send another
+            if (data.contains(LAST_DIM) && data.getInt(LOST) < 30) {
+                ServerLevel at = server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(data.getString(LAST_DIM))));
+                if (at != null) {
+                    ChunkPos cp = new ChunkPos(BlockPos.of(data.getLong(LAST_POS)));
+                    at.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
+                }
+                data.putInt(LOST, data.getInt(LOST) + 1);
+                return;
+            }
+            data.remove(LAST_DIM);
+            if (mark < Mark.HUNTED || !huntable(p) || now < next(p)) return;
+            Mob sent = spawn((ServerLevel) p.level(), p, mark >= Mark.MAX, 70, 110);
+            if (sent == null) sent = spawn((ServerLevel) p.level(), p, mark >= Mark.MAX, 36, 60);
+            if (sent != null) Wisps.warn(p, mark >= Mark.MAX ? Wisps.Kind.HUNT_ALPHA : Wisps.Kind.HUNT_PURSUER);
+            else setNext(p, now + 20L * 10);                                       // no ground here: it looks again shortly
+            return;
         }
-        // it knows where you went: 12, 10, 8, 6 or 4 seconds after the crossing
-        NEXT.put(p.getUUID(), p.level().getGameTime() + 20L * (14 - 2 * mark));
-        Wisps.warn(p, Wisps.Kind.HUNT_CROSSING);
+        data.putInt(LOST, 0);
+        if (GOING.containsKey(m)) return;
+        if (mark < Mark.HUNTED) {                                                  // the Mark has worn down: it has lost the scent
+            leave(m);
+            Wisps.warn(p, Wisps.Kind.HUNT_GONE);
+            setNext(p, now + 20L * 60);
+            return;
+        }
+        if (mark >= Mark.MAX && !m.getPersistentData().getBoolean(ALPHA)) {
+            crown(m);
+            Wisps.warn(p, Wisps.Kind.HUNT_ALPHA);
+        }
+        ServerLevel ml = (ServerLevel) m.level();
+        ChunkPos cp = new ChunkPos(m.blockPosition());
+        ml.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
+        data.putLong(LAST_POS, m.blockPosition().asLong());
+        data.putString(LAST_DIM, ml.dimension().location().toString());
+        if (ml != p.level()) {
+            // they crossed: a few seconds later the same hound, with the same wounds, comes out of a rift in their world
+            int gone = data.getInt(ELSEWHERE) + 1;
+            data.putInt(ELSEWHERE, gone);
+            if (gone == 1) Wisps.warn(p, Wisps.Kind.HUNT_CROSSING);
+            if (gone >= Math.max(3, 13 - 2 * mark) && huntable(p)) {
+                float frac = m.getHealth() / m.getMaxHealth();
+                Mob n = spawn((ServerLevel) p.level(), p, m.getPersistentData().getBoolean(ALPHA), 24, 40);
+                if (n != null) {
+                    rift(ml, m.position());
+                    LIVE.remove(m);
+                    m.discard();
+                    n.setHealth(Math.max(1F, n.getMaxHealth() * frac));
+                    data.putInt(ELSEWHERE, 0);
+                }
+            }
+            return;
+        }
+        data.putInt(ELSEWHERE, 0);
+        if (m.getTarget() != p) m.setTarget(p);
+        double d = m.distanceTo(p);
+        // too far to run: it steps through a rift toward them, every few seconds (each Seeker tagging them shortens the wait)
+        int step = data.getInt(STEP) + 1;
+        data.putInt(STEP, step);
+        if (d > 44 && step >= 4 && !busy(m)) {
+            data.putInt(STEP, 0);
+            riftStep(ml, m, p, d);
+        }
+        // and it is heard coming, from its side
+        if (d > 32 && now - data.getLong(HEARD) > 20 * 10) {
+            data.putLong(HEARD, now);
+            Vec3 way = m.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(20);
+            BlockPos at = BlockPos.containing(p.getX() + way.x, p.getY() + 2, p.getZ() + way.z);
+            ml.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.4F, 0.45F);
+            ml.playSound(null, at, SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 1.2F, 0.6F);
+            ml.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 16, 1.2, 1.0, 1.2, 0.05);
+        }
     }
 
-    // ------------------------------------------------------------------ coming, going
+    private static boolean huntable(ServerPlayer p) {
+        return p.isAlive() && !p.isSpectator() && !p.isCreative() && p.level().getDifficulty() != Difficulty.PEACEFUL;
+    }
 
-    /** One Pursuer (or, {@code alpha}, the Hunt Alpha) out of a rift 40 to 60 blocks from {@code p}. Null if no floor was found. */
-    public static Mob spawn(ServerLevel level, ServerPlayer p, boolean alpha) {
+    /** Mid-swing: its own moves are left to finish. */
+    private static boolean busy(Mob m) {
+        return m instanceof IAnimatedMonster a && a.getAttackState() != 0;
+    }
+
+    /** The hound hunting {@code p}, in whatever world it is loaded in; null if none. */
+    public static Mob hunter(MinecraftServer server, Player p) {
+        String id = p.getStringUUID();
+        for (Mob m : LIVE) if (!m.isRemoved() && m.isAlive() && id.equals(m.getPersistentData().getString(OWNER))) return m;
+        return null;
+    }
+
+    private static ServerPlayer owner(MinecraftServer server, Mob m) {
+        try {
+            return server.getPlayerList().getPlayer(UUID.fromString(m.getPersistentData().getString(OWNER)));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------------ coming, stepping, going
+
+    /** A Pursuer (or, {@code alpha}, the Hunt Alpha) out of a rift {@code near} to {@code far} blocks from {@code p}. Null if no floor was found. */
+    public static Mob spawn(ServerLevel level, ServerPlayer p, boolean alpha, double near, double far) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(ID);
         if (type == null) return null;
         for (int tries = 0; tries < 30; tries++) {
-            double a = level.random.nextDouble() * Math.PI * 2, r = 40 + level.random.nextDouble() * 20;
+            double a = level.random.nextDouble() * Math.PI * 2, r = near + level.random.nextDouble() * (far - near);
             int x = (int) Math.floor(p.getX() + Math.cos(a) * r), z = (int) Math.floor(p.getZ() + Math.sin(a) * r);
             BlockPos at = floor(level, p, x, z);
             if (at == null || !(type.create(level) instanceof Mob m)) continue;
-            m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) (Math.toDegrees(Math.atan2(p.getZ() - at.getZ(), p.getX() - at.getX())) - 90), 0);
+            m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yawTo(at.getCenter(), p.position()), 0);
             if (!level.noCollision(m)) continue;
             m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.TRIGGERED, null, null);
             m.setPersistenceRequired();
             var tag = m.getPersistentData();
             tag.putBoolean(TAG, true);
             tag.putString(OWNER, p.getStringUUID());
-            if (alpha) {
-                tag.putBoolean(ALPHA, true);
-                var life = m.getAttribute(Attributes.MAX_HEALTH);
-                if (life != null) life.addPermanentModifier(ALPHA_LIFE);
-                m.setHealth(m.getMaxHealth());
-                var bite = m.getAttribute(Attributes.ATTACK_DAMAGE);
-                if (bite != null) bite.addPermanentModifier(ALPHA_BITE);
-                m.setCustomName(Component.literal("The Hunt Alpha"));
-                m.setCustomNameVisible(true);
-            }
+            if (alpha) crown(m);
             m.setTarget(p);
             level.addFreshEntity(m);
             LIVE.add(m);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY() + 1.4, m.getZ(), 60, 0.5, 1.0, 0.5, 0.15);
-            level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.4, m.getZ(), 20, 0.4, 0.9, 0.4, 0.05);
-            level.playSound(null, at, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.5F, 1.3F);
+            ChunkPos cp = new ChunkPos(at);
+            level.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
+            p.getPersistentData().putLong(LAST_POS, at.asLong());
+            p.getPersistentData().putString(LAST_DIM, level.dimension().location().toString());
+            rift(level, m.position());
+            com.groid.cinematics.GroidCinematics.LOG.info("[hunt] {} sent for {} at {} ({} blocks)", alpha ? "Alpha" : "Pursuer", p.getGameProfile().getName(), at, (int) Math.sqrt(at.distSqr(p.blockPosition())));
+            level.playSound(null, at, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.6F, alpha ? 0.8F : 1.3F);
+            // far off, its arrival is felt before it is seen: a low toll at the player, and the light dims for a moment
+            level.playSound(null, p.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 0.9F, 0.5F);
+            p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, alpha ? 80 : 40, 0, true, false));
             return m;
         }
         return null;
     }
 
-    private static void vanish(ServerLevel level, Mob m) {
-        level.sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY() + 1.4, m.getZ(), 30, 0.4, 0.9, 0.4, 0.1);
-        m.discard();
+    /** Makes a hound the Hunt Alpha where it stands (or as it is made): larger (drawn so), its own skin, twice the life, a heavier bite, a faster run. */
+    static void crown(Mob m) {
+        m.getPersistentData().putBoolean(ALPHA, true);
+        add(m.getAttribute(Attributes.MAX_HEALTH), ALPHA_LIFE);
+        add(m.getAttribute(Attributes.ATTACK_DAMAGE), ALPHA_BITE);
+        add(m.getAttribute(Attributes.MOVEMENT_SPEED), ALPHA_PACE);
+        m.setHealth(m.getMaxHealth());
+        m.setCustomName(Component.literal("The Hunt Alpha"));
+        m.setCustomNameVisible(true);
+        if (m.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.6, m.getZ(), 50, 0.6, 1.2, 0.6, 0.12);
+            level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 0.7F, 1.5F);
+        }
     }
 
-    /** Open floor at (x, z): the surface in the Overworld, any floor within reach of the player elsewhere (the End's islands included). */
+    private static void add(AttributeInstance at, AttributeModifier mod) {
+        if (at != null && at.getModifier(mod.getId()) == null) at.addPermanentModifier(mod);
+    }
+
+    /** True for the Alpha, on either side: the life modifier is synced to the client with the attribute. */
+    public static boolean isAlpha(Mob m) {
+        AttributeInstance life = m.getAttribute(Attributes.MAX_HEALTH);
+        return life != null && life.getModifier(ALPHA_LIFE_ID) != null;
+    }
+
+    /** Through a rift toward its quarry: it lands 18 to 26 blocks nearer (or, very far behind, 40 to 60 off them). */
+    private static void riftStep(ServerLevel level, Mob m, ServerPlayer p, double d) {
+        Vec3 from = m.position();
+        BlockPos at = null;
+        for (int tries = 0; tries < 12 && at == null; tries++) {
+            Vec3 to;
+            if (d > 160) {
+                double a = level.random.nextDouble() * Math.PI * 2, r = 40 + level.random.nextDouble() * 20;
+                to = p.position().add(Math.cos(a) * r, 0, Math.sin(a) * r);
+            } else {
+                Vec3 dir = p.position().subtract(from).multiply(1, 0, 1).normalize();
+                double k = Math.min(d - 16, 18 + level.random.nextDouble() * 8);
+                Vec3 side = new Vec3(-dir.z, 0, dir.x).scale((level.random.nextDouble() - 0.5) * 10);
+                to = from.add(dir.scale(k)).add(side);
+            }
+            at = floor(level, p, (int) Math.floor(to.x), (int) Math.floor(to.z));
+        }
+        if (at == null) return;
+        com.groid.cinematics.GroidCinematics.LOG.debug("[hunt] rift-step {} -> {} ({} blocks off)", BlockPos.containing(from), at, (int) d);
+        rift(level, from);
+        level.playSound(null, BlockPos.containing(from), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.5F);
+        m.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        m.setYRot(yawTo(m.position(), p.position()));
+        rift(level, m.position());
+        level.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.6F);
+    }
+
+    /** It goes: still, its own teleport clip, and gone a moment later through a rift. */
+    public static void leave(Mob m) {
+        if (GOING.containsKey(m) || !(m.level() instanceof ServerLevel level)) return;
+        m.getPersistentData().putBoolean(LEAVING, true);
+        com.groid.cinematics.GroidCinematics.LOG.info("[hunt] hound leaves from {}", m.blockPosition());
+        m.setNoAi(true);
+        m.setTarget(null);
+        m.setDeltaMovement(Vec3.ZERO);
+        if (m instanceof IAnimatedMonster a) a.setAttackState(TELEPORT_STATE);
+        level.playSound(null, m.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.0F, 0.6F);
+        GOING.put(m, m.tickCount + LEAVE_TICKS);
+        GOING_AT.put(m, m.position());
+    }
+
+    private static void going() {
+        for (var e : new ArrayList<>(GOING.entrySet())) {
+            Mob m = e.getKey();
+            if (m.isRemoved()) {
+                GOING.remove(m);
+                continue;
+            }
+            Vec3 at = GOING_AT.get(m);
+            if (at != null && m.position().distanceToSqr(at) > 0.01) m.setPos(at);
+            if (m.level() instanceof ServerLevel level && m.tickCount % 3 == 0) {
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, m.getX(), m.getY() + 1.4, m.getZ(), 10, 0.5, 1.0, 0.5, 0.08);
+            }
+            if (m.tickCount >= e.getValue()) {
+                if (m.level() instanceof ServerLevel level) {
+                    rift(level, m.position());
+                    level.playSound(null, m.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.2F, 0.5F);
+                }
+                GOING.remove(m);
+                GOING_AT.remove(m);
+                LIVE.remove(m);
+                m.discard();
+            }
+        }
+    }
+
+    private static void rift(ServerLevel level, Vec3 at) {
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1.4, at.z, 60, 0.5, 1.0, 0.5, 0.15);
+        level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 1.4, at.z, 20, 0.4, 0.9, 0.4, 0.05);
+    }
+
+    private static float yawTo(Vec3 from, Vec3 to) {
+        return (float) (Math.toDegrees(Math.atan2(to.z - from.z, to.x - from.x)) - 90);
+    }
+
+    /** Open floor at (x, z): any floor within reach of the player's height (the End's islands included). */
     static BlockPos floor(ServerLevel level, ServerPlayer p, int x, int z) {
         if (!level.hasChunk(x >> 4, z >> 4)) return null;
         for (int y = p.getBlockY() + 10; y > p.getBlockY() - 14; y--) {
@@ -185,21 +408,113 @@ public final class Pursuers {
                 && level.getBlockState(b.above(2)).getCollisionShape(level, b.above(2)).isEmpty();
     }
 
+    // ------------------------------------------------------------------ the unmaking bite
+
     @SubscribeEvent
-    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
-        if (event.getEntity() instanceof Mob m && !event.getLevel().isClientSide && m.getPersistentData().getBoolean(TAG)) LIVE.add(m);
+    public static void onHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !(event.getSource().getEntity() instanceof Mob m) || !m.getPersistentData().getBoolean(TAG)) return;
+        if (!p.getStringUUID().equals(m.getPersistentData().getString(OWNER))) return;
+        var d = p.getPersistentData();
+        long now = now(p);
+        if (now - d.getLong(BIT) < 10) return;                                         // one bite, not each hit of a combo
+        d.putLong(BIT, now);
+        d.putInt(DEBT, Math.min(MAX_DEBT, d.getInt(DEBT) + 1));
+        applyDebt(p, true);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 0.9F, 0.5F);
+        ((ServerLevel) p.level()).sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 10, 0.3, 0.5, 0.3, 0.04);
     }
+
+    /** Keeps the player's maximum health at what the hound has taken, while it hunts; all of it back once it is gone. */
+    private static void applyDebt(ServerPlayer p, boolean hunted) {
+        AttributeInstance max = p.getAttribute(Attributes.MAX_HEALTH);
+        if (max == null) return;
+        int stacks = hunted ? p.getPersistentData().getInt(DEBT) : 0;
+        if (!hunted) p.getPersistentData().putInt(DEBT, 0);
+        AttributeModifier old = max.getModifier(DEBT_ID);
+        double want = -2.0 * stacks;
+        if (stacks == 0) {
+            if (old != null) max.removeModifier(DEBT_ID);
+        } else if (old == null || old.getAmount() != want) {
+            if (old != null) max.removeModifier(DEBT_ID);
+            max.addTransientModifier(new AttributeModifier(DEBT_ID, "obliterator_unmade", want, AttributeModifier.Operation.ADDITION));
+        }
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+    }
+
+    private static void clearDebt(ServerPlayer p) {
+        applyDebt(p, false);
+    }
+
+    // ------------------------------------------------------------------ endings
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof Mob m) || m.level().isClientSide || !m.getPersistentData().getBoolean(ALPHA)) return;
-        if (m.level() instanceof ServerLevel level) {
-            ServerPlayer p = level.getServer().getPlayerList().getPlayer(UUID.fromString(m.getPersistentData().getString(OWNER)));
-            if (p == null) return;
-            Mark.set(p, 0);
-            NEXT.remove(p.getUUID());
-            p.displayClientMessage(Component.literal("The Hunt is over."), true);
-            level.playSound(null, p.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.0F, 0.7F);
+        if (event.getEntity().level().isClientSide() || event.getEntity().getServer() == null) return;
+        MinecraftServer server = event.getEntity().getServer();
+        // the Obliterator itself, however it died: the Hunt is over for good
+        if (OBLITERATOR.equals(ForgeRegistries.ENTITY_TYPES.getKey(event.getEntity().getType()))) {
+            HuntState.end(server);
+            endAll(server);
+            return;
         }
+        // its quarry, killed by it: the hound has done what it was sent for, wipes the Mark and goes
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Entity killer = event.getSource().getEntity();
+            Mob m = hunter(server, p);
+            if (m != null && killer == m) {
+                Mark.set(p, 0);
+                clearDebt(p);
+                leave(m);
+                setNext(p, now(p) + 20L * 60);
+            }
+            return;
+        }
+        // the hound, killed: its bites are given back, and the next is a while coming
+        if (!(event.getEntity() instanceof Mob m) || !m.getPersistentData().getBoolean(TAG)) return;
+        LIVE.remove(m);
+        com.groid.cinematics.GroidCinematics.LOG.info("[hunt] hound killed at {} by {}", m.blockPosition(), event.getSource().getMsgId());
+        ServerPlayer p = owner(server, m);
+        if (p == null) return;
+        boolean alpha = m.getPersistentData().getBoolean(ALPHA);
+        clearDebt(p);
+        p.getPersistentData().remove(LAST_DIM);
+        setNext(p, now(p) + 20L * (alpha ? 360 : 180));
+        Wisps.warn(p, Wisps.Kind.HUNT_FELLED);
+    }
+
+    @SubscribeEvent
+    public static void onLeave(net.minecraftforge.event.entity.EntityLeaveLevelEvent event) {
+        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Mob m && m.getPersistentData().getBoolean(TAG)) {
+            com.groid.cinematics.GroidCinematics.LOG.info("[hunt] hound out of the world at {}: {}", m.blockPosition(), m.getRemovalReason());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onSleep(PlayerSleepInBedEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && p.getServer() != null && hunter(p.getServer(), p) != null) {
+            event.setResult(Player.BedSleepingProblem.NOT_SAFE);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && Mark.hunted(p)) arm(p, 45);   // back in the world: it picks up the scent in a while
+    }
+
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (event.getEntity() instanceof Mob m && !event.getLevel().isClientSide && m.getPersistentData().getBoolean(TAG)) {
+            if (m.getPersistentData().getBoolean(LEAVING)) {
+                m.discard();                                               // it was going when the world was saved
+                return;
+            }
+            LIVE.add(m);
+        }
+    }
+
+    /** The Obliterator is dead: every hound goes, every bite is given back. */
+    public static void endAll(MinecraftServer server) {
+        for (Mob m : new ArrayList<>(LIVE)) leave(m);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) clearDebt(p);
     }
 }

@@ -72,6 +72,10 @@ public final class LegendaryCompat {
             ClientScenes.register(ObliteratorBeats.FREED, ObliteratorFreedScript::new);
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "the_obliterator"));
             CullingCompat.protect(new ResourceLocation("legendary_monsters", "annihilation_pursuer"));
+            // the Hunt Alpha: the Pursuer's renderer, larger and in its own skin for the one hound that is the Alpha
+            var pursuer = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "annihilation_pursuer"));
+            if (pursuer != null) net.minecraft.client.renderer.entity.EntityRenderers.register((net.minecraft.world.entity.EntityType<net.miauczel.legendary_monsters.entity.AnimatedMonster.Mobs.SpaceStation.Flameborn.AnnihilationPursuer.AnnihilationPursuerEntity>) pursuer,
+                    com.groid.cinematics.compat.legendary.obliterator.hunt.client.AlphaRenderer::new);
             var paladin = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "posessed_paladin"));
             if (paladin != null) net.minecraft.client.renderer.entity.EntityRenderers.register((net.minecraft.world.entity.EntityType<net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity>) paladin,
                     com.groid.cinematics.compat.legendary.paladin.client.PaladinCineRenderer::new);

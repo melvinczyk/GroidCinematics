@@ -11,6 +11,7 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -186,6 +187,7 @@ public final class ObliteratorDirector {
 
     private static void startFreed(ServerLevel level, EnderDragon d) {
         d.getPersistentData().putBoolean(DONE, true);
+        com.groid.cinematics.compat.legendary.obliterator.hunt.HuntState.open(level.getServer());   // the jailer is dead: the Hunt is on, in every world
         ObliteratorBeats.Freed b = new ObliteratorBeats.Freed();
         Vec3 at = d.position();
         float yaw = yawTo(at, level.getNearestPlayer(d, 160), d.getYRot());
@@ -194,6 +196,13 @@ public final class ObliteratorDirector {
             if (d.isRemoved() || !d.isAlive() && d.dragonDeathTime <= 0) {
                 if (t < b.release) s.stop();
                 return;
+            }
+            // "Marked. You will be found.": everyone who saw it is marked enough for the hound it sends off at the end
+            if (t == b.mark) for (ServerPlayer p : level.players()) {
+                if (p.isSpectator() || p.isCreative() || (!s.watching(p) && p.distanceToSqr(at) > 300 * 300)) continue;
+                com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.set(p, Math.max(com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.get(p),
+                        com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.HUNTED));
+                com.groid.cinematics.compat.legendary.obliterator.hunt.Pursuers.arm(p, (b.end - t) / 20 + 40);
             }
             if (t >= b.release) return;
             // its death is held where it has got to (the clock would carry it up, and on to its end)
@@ -234,6 +243,9 @@ public final class ObliteratorDirector {
 
     private static void startDeath(ServerLevel level, TheObliteratorEntity m) {
         markDone(m, "death");
+        // the Obliterator is dead: its eyes close and its hounds go home, in every world, for good
+        com.groid.cinematics.compat.legendary.obliterator.hunt.HuntState.end(level.getServer());
+        com.groid.cinematics.compat.legendary.obliterator.hunt.Pursuers.endAll(level.getServer());
         ObliteratorBeats.Death b = new ObliteratorBeats.Death();
         ActiveScene scene = SceneManager.start(level, ObliteratorBeats.DEATH, m.position(), m.getYRot(), b.end, (s, t) -> {
             if (m.isRemoved()) return;

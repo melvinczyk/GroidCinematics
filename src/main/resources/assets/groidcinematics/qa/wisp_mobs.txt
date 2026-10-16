@@ -1,6 +1,27 @@
 # Wisp mob-awareness lines. Format: =group, ~ entity-id fragments, n: neutral, s: sarcastic, k: warm.
 # Specific groups come before general ones.
 
+=hunt_eye
+~ wandering_eye
+n: A Wandering Eye. The Obliterator looks through those. Break its line or break it.
+n: If it keeps you in sight it marks you. Smash it and the Mark goes down.
+s: Oh good, it is watching us. Wave.
+k: Get out of its sight, please. Or let us take it down together.
+
+=sky_lance
+~ sky_lance
+n: A Sky Lance. When it charges, it shows you the line. Step off it.
+n: It does not move. It does not have to. Keep cover between you.
+s: A tower that shoots you. Stand very still and admire it.
+k: Watch the green line and move. I will watch it too.
+
+=seeker_drone
+~ seeker_drone
+n: A Seeker. Its scan marks you, and the hound finds you faster. Kill it.
+n: It is small and it is quick. Killing it takes the Mark down.
+s: A tiny eye that tells on you. Charming.
+k: Swat it, please. I do not like it looking at you.
+
 
 =mutant_wither_skeleton
 ~ mutant_wither_skeleton
@@ -544,7 +565,7 @@ k: Take care. These are tougher than they look.
 
 =annihilation_pursuer
 ~ annihilation_pursuer, the_obliterator
-n: An Annihilation Pursuer. It hunts. It is relentless. Avoid it if you can.
+n: An Annihilation Pursuer, the Obliterator's hound. It follows you through every world. Get your Mark down or kill it.
 n: Boss-grade. Do not try it without gear and a plan.
 s: A chaser that will not stop. You will love it.
 k: Please keep running. And keep me posted.

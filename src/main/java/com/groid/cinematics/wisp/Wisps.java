@@ -87,7 +87,8 @@ public final class Wisps {
         GRAVETIME(true, true, 120, true), WARDEN(true, true, 60, true), GHAST(true, true, 45, true),
         PALE(true, true, 20, true), PALENEAR(true, true, 120, true), PALEHEAT(true, true, 600, false),
         EYE(true, true, 150, true), EYESEEN(true, true, 60, true), KING(true, true, 300, false), HERALD(true, true, 60, false), HERALDREAD(true, true, 30, false), HERALDBROKE(true, true, 30, false), HERALDDONE(true, true, 60, false),
-        HUNT_WATCHER(true, true, 90, true), HUNT_SCANNED(true, true, 30, true), HUNT_PURSUER(true, true, 60, true), HUNT_CROSSING(true, true, 60, true), HUNT_LANCE(true, true, 90, true), HUNT_DRONE(true, true, 90, true);
+        HUNT_WATCHER(true, true, 90, true), HUNT_SCANNED(true, true, 30, true), HUNT_PURSUER(true, true, 60, true), HUNT_CROSSING(true, true, 60, true), HUNT_LANCE(true, true, 90, true), HUNT_DRONE(true, true, 90, true),
+        HUNT_ALPHA(true, true, 60, true), HUNT_GONE(true, true, 30, false), HUNT_FELLED(true, true, 30, false), HUNT_EASED(false, false, 20, false);
 
         final boolean critical, summons, urgent;
         final int cool;
@@ -193,7 +194,7 @@ public final class Wisps {
                     "That Eye is looking at you from the %s. Hide!"};
             case HUNT_SCANNED -> new String[]{
                     "It marked you. They are coming for you now.",
-                    "Scanned. Something will hunt you. Find a Null Eye.",
+                    "Scanned. Too many and something hunts you. Smash the Eyes to wear it down.",
                     "The Eye saw. Be ready, a Pursuer is on its way."};
             case HUNT_PURSUER -> new String[]{
                     "A Pursuer! Out of a rift, close by. It won't stop.",
@@ -207,9 +208,23 @@ public final class Wisps {
                     "A Sky Lance! Keep out of its line when it charges.",
                     "That pylon is aiming at you. Watch the green line, then move.",
                     "Lance %s... it fires after the line shows. Sidestep!"};
+            case HUNT_ALPHA -> new String[]{
+                    "That one is bigger. The Alpha. It won't stop for anything.",
+                    "The Alpha is coming. Kill Eyes, get the Mark down, or fight it on your ground.",
+                    "Its biggest hound. Don't let it bite you, it takes you apart."};
+            case HUNT_GONE -> new String[]{
+                    "It lost your scent. It's gone, for now.",
+                    "The hound went back. Keep the Mark down."};
+            case HUNT_FELLED -> new String[]{
+                    "You killed it! Another will come while you're marked. Get the Mark down.",
+                    "It's down. That buys you a little time."};
+            case HUNT_EASED -> new String[]{
+                    "One less Eye on you.",
+                    "That's the Mark down a little.",
+                    "Good, it sees you less now."};
             case HUNT_DRONE -> new String[]{
                     "A Seeker is tagging you. Smash it or they find you faster.",
-                    "Little Eye circling you! Kill it, it calls the Pursuers.",
+                    "Little Eye circling you! Kill it before its scan marks you.",
                     "A Seeker drone. Take it down."};
             case HOUNDS -> new String[]{
                     "Hounds! They have your scent. Put your back to a wall.",

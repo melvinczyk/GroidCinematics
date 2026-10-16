@@ -80,7 +80,7 @@ public final class AutoShot {
             world = "hound_test";
             flat = true;
         }
-        if (MODE.equals("hunt")) {
+        if (MODE.startsWith("hunt")) {
             world = "hunt_test";
             flat = true;
         }
@@ -332,8 +332,10 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("hunt")) {
-            LoreShots.huntPlan();
+        if (MODE.startsWith("hunt")) {
+            if (MODE.equals("hunt")) LoreShots.huntPlan();
+            else if (MODE.equals("huntalpha")) LoreShots.huntAlphaPlan();
+            else LoreShots.huntPackPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
