@@ -35,10 +35,10 @@ final class TremorStep {
         boolean left = (step & 1) == 0;
         var leg = left ? m.legSolver.backLeft : m.legSolver.backRight;
         float yaw = m.yBodyRot * Mth.DEG_TO_RAD;
-        double f = leg.forward * k * m.getScale(), side = leg.side * k * m.getScale() * (left ? 1 : -1);
+        double f = leg.forward * k * m.getScale(), side = leg.side * k * m.getScale();
         Vec3 foot = m.position().add(-Mth.sin(yaw) * f + Mth.cos(yaw) * side, 0, Mth.cos(yaw) * f + Mth.sin(yaw) * side);
         double radius = 0.55 * k;
-        com.groid.cinematics.GroidCinematics.LOG.debug("[tremor-step] {} foot at {} {} walk={}", left ? "left" : "right", Mth.floor(foot.x), Mth.floor(foot.z), m.walkAnimation.position());
+        com.groid.cinematics.GroidCinematics.LOG.debug("[tremor-step] t={} {} foot at {} {} body {} {} yaw={} legside={} fwd={}", System.currentTimeMillis(), left ? "left" : "right", Mth.floor(foot.x), Mth.floor(foot.z), Mth.floor(m.getX()), Mth.floor(m.getZ()), m.yBodyRot, leg.side, leg.forward);
         float dmg = ultra ? 60F : 45F;
         level.playSound(null, foot.x, foot.y, foot.z, TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 4F, 0.8F + level.random.nextFloat() * 0.2F);
         level.sendParticles(ParticleTypes.POOF, foot.x, foot.y + 0.3, foot.z, 10, radius * 0.5, 0.1, radius * 0.5, 0.05);

@@ -1,5 +1,5 @@
 440	
-531	 
+561	 
 5	  
 1	    
 1	          
@@ -304,10 +304,10 @@
 1	 messages told apart (to the Wisp, or only about it / not about it)
 1	 messages understood in context
 1	 min ago
-8	 minecraft:air
+9	 minecraft:air
 3	 minecraft:ancient_debris
 2	 minecraft:basalt
-1	 minecraft:bedrock
+2	 minecraft:bedrock
 1	 minecraft:blackstone
 2	 minecraft:dark_prismarine
 1	 minecraft:end_rod
@@ -318,7 +318,7 @@
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
 1	 minecraft:sea_lantern
-3	 minecraft:stone
+5	 minecraft:stone
 1	 minecraft:stone hollow
 1	 minecraft:stone_bricks
 1	 minecraft:water
@@ -506,7 +506,7 @@
 5	%.2f
 1	%.4f
 1	%.5f
-3	%02d
+5	%02d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
 1	%d kill%s. That's a lot of quiet dead.
@@ -828,20 +828,21 @@
 1	...are we?
 1	.0
 1	.1
-16	.5
-51	.5 
+19	.5
+56	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
 1	.5 180 -5
 1	.5 180 0
 4	.5 180 10
-1	.5 180 12
+2	.5 180 12
 1	.5 180 22
 1	.5 180 4
 8	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
+1	.5 90 -2
 4	.5 facing 
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
@@ -1729,6 +1730,8 @@
 1	GroidTzPulse
 1	GroidTzPulseCd
 1	GroidTzUltra
+4	GroidTzWalkTo
+2	GroidTzWalkToZ
 1	GroidUnit
 1	GroidWatcher
 2	GroidWisp
@@ -3898,7 +3901,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-45	[autoshot] done
+47	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -3932,6 +3935,8 @@
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
 1	[autoshot] tremor fight filmed
 1	[autoshot] tremor filmed
+1	[autoshot] tremor moves filmed
+1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
 1	[autoshot] true azazel filmed
 1	[autoshot] {}
@@ -4054,7 +4059,7 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
-1	[tremor-step] {} foot at {} {} walk={}
+1	[tremor-step] t={} {} foot at {} {} body {} {} yaw={} legside={} fwd={}
 1	[weapons] could not draw {} ourselves
 1	[weapons] no model for {} ({})
 1	[wisp ears] 
@@ -4176,7 +4181,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-21	_
+22	_
 1	_1_front.png
 1	_2_back.png
 1	_3_side.png
@@ -5930,10 +5935,10 @@
 8	effect give @s minecraft:night_vision 100000 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-20	effect give @s minecraft:regeneration 100000 4 true
+21	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-41	effect give @s minecraft:resistance 100000 4 true
+42	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6078,6 +6083,7 @@
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 3	execute at 
+1	execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~12 0 0
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -6087,7 +6093,7 @@
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
-16	execute in minecraft:overworld run tp @s 
+18	execute in minecraft:overworld run tp @s 
 6	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 2	execute in minecraft:overworld run tp @s 0 -60 0 0 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
@@ -6268,7 +6274,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-25	fill 
+29	fill 
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	filled_map
 2	final
@@ -6409,12 +6415,12 @@
 1	gale
 2	gallop
 1	game
-38	gamemode creative
+40	gamemode creative
 9	gamemode spectator
-50	gamemode survival
+51	gamemode survival
 2	gamerule announceAdvancements false
-54	gamerule doDaylightCycle false
-61	gamerule doMobSpawning false
+56	gamerule doDaylightCycle false
+63	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
 11	gamerule sendCommandFeedback false
@@ -6750,9 +6756,12 @@
 2	groid boss scylla seek
 1	groid boss tremor death
 1	groid boss tremor hp 30
-1	groid boss tremor hp 60
+2	groid boss tremor hp 60
 3	groid boss tremor move 
+1	groid boss tremor move grab
+1	groid boss tremor move rush
 1	groid boss tremor ultra
+1	groid boss tremor walkto 
 1	groid helvar banner
 1	groid helvar brand
 1	groid helvar candle done
@@ -7803,7 +7812,7 @@
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-27	kill @e[type=!minecraft:player]
+29	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 5	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
@@ -10342,7 +10351,7 @@
 1	sum
 2	summon
 2	summon alexscaves:luxtructosaurus 
-3	summon alexscaves:tremorzilla 
+5	summon alexscaves:tremorzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
 1	summon cataclysm:netherite_monstrosity 
@@ -10365,6 +10374,7 @@
 1	summon item 
 2	summon legendary_monsters:posessed_paladin 
 3	summon legendary_monsters:the_obliterator 
+1	summon minecraft:armor_stand 
 1	summon minecraft:creeper 12 -60 12 {NoAI:1b}
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
@@ -10771,7 +10781,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-20	time set noon
+22	time set noon
 4	timer
 2	timers
 1	times
@@ -10841,7 +10851,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-37	tp @s 
+39	tp @s 
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
@@ -10936,9 +10946,12 @@
 3	tremor_fall
 1	tremor_flat
 4	tremor_ultra
-5	tremor_wake
+7	tremor_wake
 1	tremorfight
 1	tremorfight_
+3	tremormoves
+1	tremorside
+1	tremorside_
 1	tremorwalk
 1	tremorwalk_
 7	tremorzilla
@@ -11158,6 +11171,7 @@
 2	wake_tide
 2	wake_tides
 1	walk
+1	walkto
 5	waltz
 1	wand
 1	wandering_eye
@@ -11917,7 +11931,7 @@
 1	wusp
 1	wut
 1	wyd
-6	x
+8	x
 4	x 
 2	x64
 3	x86_64
@@ -12076,7 +12090,7 @@
 1	yungin
 1	yup
 1	yus
-3	z
+5	z
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

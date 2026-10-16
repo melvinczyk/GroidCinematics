@@ -43,6 +43,13 @@ public final class TremorCommands {
                     if (m == null) return 0;
                     return TremorAttacks.force(m, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")) ? 1 : 0;
                 })))
+                .then(Commands.literal("walkto").then(Commands.argument("x", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg()).then(Commands.argument("z", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg()).executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    if (m == null) return 0;
+                    m.getPersistentData().putDouble("GroidTzWalkTo", com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "x"));
+                    m.getPersistentData().putDouble("GroidTzWalkToZ", com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "z"));
+                    return 1;
+                }))))
                 .then(Commands.literal("hp").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;

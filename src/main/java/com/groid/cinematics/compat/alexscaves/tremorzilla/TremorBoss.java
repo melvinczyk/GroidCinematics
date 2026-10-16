@@ -287,6 +287,15 @@ public final class TremorBoss {
             if (near != null && !near.isCreative() && !near.isSpectator()) m.setTarget(near);
         }
         if (m.level() instanceof ServerLevel sl3) TremorStep.tick(sl3, m, ultra);
+        // dev: {@code /groid boss tremor walkto}, a straight walk to a point, ignoring everything else
+        CompoundTag devTag = m.getPersistentData();
+        if (devTag.contains("GroidTzWalkTo")) {
+            double[] at = {devTag.getDouble("GroidTzWalkTo"), devTag.getDouble("GroidTzWalkToZ")};
+            m.setTarget(null);
+            m.getNavigation().moveTo(at[0], m.getY(), at[1], 1.4);
+            if (m.distanceToSqr(at[0], m.getY(), at[1]) < 100) devTag.remove("GroidTzWalkTo");
+            return;
+        }
         boolean busy = m.level() instanceof ServerLevel sl2 && TremorAttacks.tick(sl2, m, target, phase(m));
         if (busy) return;
         if (target != null && target.isAlive() && m.isInWaterOrBubble() && !m.isVehicle()) {
