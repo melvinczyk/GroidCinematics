@@ -63,7 +63,6 @@ public class SoulRider extends RiderBoss {
     private double orbitAng, orbitR;
     private int roars;
     private Vec3 lane = Vec3.ZERO, laneFrom = Vec3.ZERO;
-    private float aimYaw;
     private final java.util.Set<Integer> trampled = new java.util.HashSet<>();
 
     public SoulRider(EntityType<? extends Monster> type, Level level) {

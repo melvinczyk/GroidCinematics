@@ -18,6 +18,7 @@ final class Golden {
     static final Path DIR = Path.of("src/test/resources/golden");
 
     static void check(String name, String actual) throws IOException {
+        actual = actual.replace("\r\n", "\n");                         // println is CRLF on Windows; snapshots are LF everywhere
         Path file = DIR.resolve(name + ".txt");
         if (Boolean.getBoolean("golden.update") || !Files.exists(file)) {
             Files.createDirectories(DIR);
@@ -25,7 +26,7 @@ final class Golden {
             if (!Boolean.getBoolean("golden.update")) fail("wrote new snapshot " + file + "; run again");
             return;
         }
-        assertEquals(Files.readString(file, StandardCharsets.UTF_8), actual, "output differs from snapshot " + file);
+        assertEquals(Files.readString(file, StandardCharsets.UTF_8).replace("\r\n", "\n"), actual, "output differs from snapshot " + file);
     }
 
     /** Runs a class's {@code main} and returns what it printed. */

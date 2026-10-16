@@ -67,8 +67,8 @@ public final class AzazelTrueShots {
         });
         AutoShot.wait(120);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine azazel true purge");
-            AutoShot.cmd(p, "groidcine azazel true quiet on");
+            AutoShot.cmd(p, "groid boss azazel true purge");
+            AutoShot.cmd(p, "groid boss azazel true quiet on");
             AutoShot.cmd(p, "place template netherman:maze_lpart2 " + X + " " + Y + " " + Z);
             return true;
         });
@@ -88,7 +88,7 @@ public final class AzazelTrueShots {
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
             AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
             AutoShot.cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
-            AutoShot.cmd(p, "groidcine azazel true quiet off");
+            AutoShot.cmd(p, "groid boss azazel true quiet off");
             return true;
         });
         AutoShot.wait(20);
@@ -113,7 +113,7 @@ public final class AzazelTrueShots {
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine azazel true wake");
+            AutoShot.cmd(p, "groid boss azazel true wake");
             return true;
         });
         AutoShot.wait(20);
@@ -154,7 +154,7 @@ public final class AzazelTrueShots {
             AutoShot.shots(AzazelTrueBeats.PHASE[ph - 1], 4, 12, b.a + 20, b.b + 20, b.rise + 6, b.blow - 4, b.blow + 6, b.release - 6);
             AutoShot.step((mc, p) -> {
                 stand(p, 24);
-                AutoShot.cmd(p, "groidcine azazel true hurt " + (phase == 1 ? 66 : 26));
+                AutoShot.cmd(p, "groid boss azazel true hurt " + (phase == 1 ? 66 : 26));
                 return true;
             });
             AutoShot.wait(40);
@@ -175,7 +175,7 @@ public final class AzazelTrueShots {
         AutoShot.shots(AzazelTrueBeats.DEATH, 4, 30, b.d1 + 30, b.d2 + 40, b.d3 + 20, b.d3 + 60, b.d4 + 30, b.fall + 8, b.fall + 40, b.fall + 80, b.title + 20, b.release - 6);
         AutoShot.step((mc, p) -> {
             stand(p, 24);
-            AutoShot.cmd(p, "groidcine azazel true kill");
+            AutoShot.cmd(p, "groid boss azazel true kill");
             return true;
         });
         AutoShot.wait(30);
@@ -183,7 +183,7 @@ public final class AzazelTrueShots {
         AutoShot.wait(260);
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] after the death: {} True Azazel(s) left", AzazelTrueDirector.near(p, 200).size());
-            AutoShot.cmd(p, "groidcine azazel ledger get");
+            AutoShot.cmd(p, "groid boss azazel ledger get");
             AutoShot.grab(mc, "az_true_after_death.png");
             return true;
         });

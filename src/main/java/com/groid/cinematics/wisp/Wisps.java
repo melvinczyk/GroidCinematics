@@ -1231,9 +1231,8 @@ public final class Wisps {
             c.getSource().sendSuccess(() -> Component.literal("Junk list cleared."), false);
             return 1;
         })));
-        e.getDispatcher().register(root);
         // where your own Wisp hovers (yours alone: everyone sees it there, and nobody else's setting moves it)
-        LiteralArgumentBuilder<CommandSourceStack> spot = Commands.literal("wispspot").executes(c -> spotShow(c.getSource()));
+        var spot = Commands.literal("spot").executes(c -> spotShow(c.getSource()));
         spot.then(Commands.literal("left").executes(c -> spotSet(c.getSource(), 0, Math.max(0.5, Math.abs(WispSpot.of(c.getSource().getPlayerOrException())[0])))));
         spot.then(Commands.literal("right").executes(c -> spotSet(c.getSource(), 0, -Math.max(0.5, Math.abs(WispSpot.of(c.getSource().getPlayerOrException())[0])))));
         spot.then(Commands.literal("side").then(Commands.argument("blocks", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-6, 6)).executes(c -> spotSet(c.getSource(), 0, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "blocks")))));
@@ -1244,7 +1243,8 @@ public final class Wisps {
             WispSpot.reset(p);
             return spotShow(c.getSource());
         }));
-        e.getDispatcher().register(spot);
+        root.then(spot);
+        e.getDispatcher().register(root);
     }
 
     /** {@code /wisp trace [lines]}: what the Wisp last heard and said, so a bad answer can be read in chat (dev/operator). */
@@ -1259,7 +1259,7 @@ public final class Wisps {
         return lines.size();
     }
 
-    /** Test ({@code /groidlore wispgivetest}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */
+    /** Test ({@code /groid wisp give}): the Wisp carries what is in hand off and back, and hands it over as if from a friend (a delivery, with one player). */
     public static boolean testGive(ServerPlayer p) {
         Wisp w = attend(p);
         if (w == null || p.getMainHandItem().isEmpty()) return false;
@@ -1299,7 +1299,7 @@ public final class Wisps {
         double[] s = WispSpot.of(p);
         Wisp w = p.level() instanceof ServerLevel l ? existing(l, p) : null;
         if (w != null) w.setSpot(s);
-        src.sendSuccess(() -> Component.literal(String.format(java.util.Locale.ROOT, "Your Wisp hovers %.1f to your %s, %.1f ahead, %.1f %s your eyes (only yours). /wispspot left|right|side|ahead|height <blocks>|reset",
+        src.sendSuccess(() -> Component.literal(String.format(java.util.Locale.ROOT, "Your Wisp hovers %.1f to your %s, %.1f ahead, %.1f %s your eyes (only yours). /wisp spot left|right|side|ahead|height <blocks>|reset",
                 Math.abs(s[0]), s[0] >= 0 ? "left" : "right", s[1], Math.abs(s[2]), s[2] >= 0 ? "above" : "below")), false);
         return 1;
     }

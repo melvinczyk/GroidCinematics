@@ -15,7 +15,7 @@ import net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEnti
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The War Tableau's client half ({@code /groidcine helvar tableau}): his throne hall, in the dark. Helvar sits (his own seated
+ * The War Tableau's client half ({@code /groid boss helvar tableau}): his throne hall, in the dark. Helvar sits (his own seated
  * pose, head up, visor lit) on the throne the scene draws; cold light behind him, soul-light drifting over the field, a heavy fog the
  * colour of the dark. No camera: the player's own is kept, so a panorama (a cube of stills turned on the spot) can be taken from it.
  */

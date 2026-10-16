@@ -222,17 +222,6 @@ public final class HelvarAnims {
             return this;
         }
 
-        /** Mixes {@code clip} in by {@code k}, on these bones only (a posture for the upper body over a walk). */
-        public Frame mixBones(String clip, float time, float k, String... names) {
-            if (k <= 0) return this;
-            Frame o = of(clip, time);
-            for (String n : names) {
-                float[] a = bone(n), b = o.bones.getOrDefault(n, rest(n));
-                for (int i = 0; i < 9; i++) a[i] = Mth.lerp(k, a[i], b[i]);
-            }
-            return this;
-        }
-
         public static final String[] UPPER = {"chest", "head", "arm_L", "arm_R", "left_hand", "right_hand", "sword", "cape", "cape_001", "cape_002"};
 
         /** Adds an authored pose (offsets from rest) on top, by {@code k}: a gesture. */

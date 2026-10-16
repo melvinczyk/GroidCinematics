@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.Comparator;
 
-/** {@code /groidcine immortal wake|stage|death}: the nearest Immortal (within 64 blocks) woken, pushed to stage two, or killed, for testing. */
+/** {@code /groid boss immortal wake|stage|death}: the nearest Immortal (within 64 blocks) woken, pushed to stage two, or killed, for testing. */
 public final class ImmortalCommands {
     private ImmortalCommands() {}
 

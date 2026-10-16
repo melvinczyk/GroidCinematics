@@ -58,6 +58,23 @@ public final class HadeanDirector {
         });
     }
 
+    /**
+     * Any Enforcer's death turns Regard on, scene or no scene. {@link #startDeath} only runs when his death scene can play (a player within 64,
+     * caught in his first death ticks), so a kill outside that left the Eye, the Heralds and the dawn ledger off for good.
+     */
+    @SubscribeEvent
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        if (event.getEntity() instanceof HadeanEnforcerEntity e && e.level() instanceof ServerLevel level) com.groid.cinematics.helvar.eye.Regard.set(level.getServer(), true);
+    }
+
+    /** A player who has ever killed an Enforcer (the game's own kill statistic) turns Regard on: worlds where he fell before Regard existed, or unseen. */
+    @SubscribeEvent
+    public static void onLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) || p.getServer() == null) return;
+        var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation("hadean_breathe", "hadean_enforcer"));
+        if (type != null && p.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED.get(type)) > 0) com.groid.cinematics.helvar.eye.Regard.set(p.getServer(), true);
+    }
+
     private static boolean inScene(HadeanEnforcerEntity e) {
         for (ActiveScene s : SceneManager.active()) if (s.subjectId() == e.getId() && s.level == e.level()) return true;
         return false;

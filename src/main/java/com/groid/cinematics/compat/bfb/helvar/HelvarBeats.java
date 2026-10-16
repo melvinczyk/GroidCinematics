@@ -10,7 +10,7 @@ public final class HelvarBeats {
     public static final String BANK = "helvar";
     public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", FINAL = "helvar_final", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", TABLEAU = "helvar_tableau";
 
-    /** The War Tableau (a still life for panoramas, {@code /groidcine helvar tableau}): how long it holds before it clears itself (ticks). */
+    /** The War Tableau (a still life for panoramas, {@code /groid boss helvar tableau}): how long it holds before it clears itself (ticks). */
     public static final int TABLEAU_HOLD = 20 * 60 * 20;
 
     private HelvarBeats() {}
@@ -79,7 +79,7 @@ public final class HelvarBeats {
     }
 
     /**
-     * The Villain: the pack's opening, played on its own ({@code /groidcine helvar villain}); no fight, no hall, no bar.
+     * The Villain: the pack's opening, played on its own ({@code /groid boss helvar villain}); no fight, no hall, no bar.
      * <pre>
      *  dark    black; far off, a lone shape on a throne, only his visor lit; nothing else in the world; the camera creeping in
      *  warn    "Mortal. Do not stand in the way of the gods... and what they are owed."
@@ -110,7 +110,7 @@ public final class HelvarBeats {
     }
 
     /**
-     * The Watcher: the opening for a pack whose Hadean Enforcer is dead ({@code /groidcine helvar watcher}); the Villain's stage, but
+     * The Watcher: the opening for a pack whose Hadean Enforcer is dead ({@code /groid boss helvar watcher}); the Villain's stage, but
      * he knows. Round his throne, the candles of his Sanctum; one, the Enforcer's, is cold.
      * <pre>
      *  kill    the Hadean Enforcer, chained in blue fire under his candle, struck down by the player's blow: the chains snap, the candle

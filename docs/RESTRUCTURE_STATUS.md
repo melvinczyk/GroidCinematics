@@ -1,44 +1,62 @@
-# Restructure status (branch `claude/restructure`, 2026-10-16)
+# Restructure status (2026-10-16)
 
-Goal: audit the codebase (468 files, ~92k lines), remove dead code, and regroup the packages by domain so new sessions can find things. **The modid stays `groidcinematics`.** Renaming it would delete items and entities from existing worlds (see the end of this doc).
+Goal: make the codebase (~450 classes, ~92k lines) easy for agents and new work to read: remove dead code, group packages by domain,
+cut operator command sprawl, and keep behaviour identical. **The modid stays `groidcinematics`.** Renaming it would delete items and entities from existing worlds (see the end of this doc).
 
 ## Done
-1. **Dead-code pass 1** (commit 7153f01)
-   - Removed `cataclysm/scylla/client/ScyllaRig` (never referenced) and `bfb/helvar/client/HelvarPoses` (superseded by `HelvarAnims`).
-   - Removed 14 tracked sync-conflict copies (`X 2.*`). Each one was identical to or older than its original.
-2. **Refactor safety net** (`./gradlew test`, JUnit 5)
-   - `src/test/.../WispGoldenTest`: snapshots of every `tools/wisp_*_cases.txt` runner. It also feeds every case sentence (~3000) through `WispTalk.parse`, `WispHearing.pick` and 9 readers (Calc, QA, JunkAsk, ScanAsk, Undo, Affect, Memory, View, Give).
-   - `src/test/.../LiteralsTest`: pins every string literal in `src/main/java`. That covers registry IDs, NBT/SavedData keys, commands, resource paths, lang keys and dialogue. Literals naming our own packages are skipped. The test also checks that every `com.groid.cinematics.*` class name written in a string still exists.
-   - Snapshots live in `src/test/resources/golden/`. Re-record them with `./gradlew test -Pgolden.update` **only after a deliberate behaviour change**.
-   - Fixed a bug the tests found: `WispQA.best` broke score ties by `HashMap` order over a record holding a `String[]` (identity hash), so the same question could get a different answer pool on each run. It now uses `LinkedHashMap`, which makes ties deterministic.
-   - Not covered: scenes, rendering, entities and boss fights, which need a running Minecraft. Check those with `./gradlew runClient -Pautoshot=<scene>`.
 
-## Package moves: DONE (tools/repackage.py, one commit)
-453 classes moved; compileJava and compileTestJava pass. The final layout:
+### Pass 1 (branch `claude/restructure`, merged in 0.66.0)
+1. **Class-level dead code.** Removed `ScyllaRig`, `HelvarPoses` and 14 tracked sync-conflict copies (`X 2.*`).
+2. **Refactor safety net** (`./gradlew test`, JUnit 5).
+   - `WispGoldenTest`: snapshots of every `tools/wisp_*_cases.txt` runner, plus every case sentence (~3000) through `WispTalk.parse`, `WispHearing.pick` and 9 readers.
+   - `LiteralsTest`: pins every string literal in `src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
+   - Snapshots live in `src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
+   - Not covered: scenes, rendering, entities and boss fights. Check those with `./gradlew runClient -Pautoshot=<scene>`.
+3. **Package moves** (one commit, 453 classes):
 
 ```
 com.groid.cinematics
 ├─ GroidCinematics, CineConfig   (@Mod entry and config, kept at the root)
-├─ core/     net/, command/
+├─ core/     net/, command/ (CineCommand: the /groid root)
 ├─ cinema/   scene/, perform/, client/ (CineScript, Shot, CineCamera, CineFx, CineHud, CineSound, ClientScenes, SceneCtx, BlurFx, CullingCompat, CineClientEvents), fx/, dev/ (autoshot)
-├─ wisp/     the Wisp (was lore/helvar/wisp) + wisp/client (renderer, clicks, photo)
-├─ voice/    unchanged
-├─ helvar/   Helvar's world (was lore/helvar: army, clone, eye) + host/ (GeckoLib mobs, was geckolib/host) + client/ (his Fx and renderers)
+├─ wisp/     the Wisp + wisp/client (renderer, clicks, photo); WispTestCommands (/groid wisp)
+├─ voice/    voice chat hearing
+├─ helvar/   Helvar's world (army, clone, eye) + host/ (GeckoLib mobs) + client/ (his Fx and renderers); HelvarTestCommands (/groid helvar, /groid world)
 ├─ gear/     armor/, weapon/
-├─ lore/     LoreCommand, LoreData, LoreEvents + client/ (tooltips, quotes)
+├─ lore/     LoreData, LoreEvents + client/ (tooltips, quotes)
 └─ compat/   one package per optional mod. compat/bfb/helvar is Helvar's BFB boss fight; it stays under compat because it needs Block Factory's Bosses.
 ```
 
-Optional-mod gating is unchanged (`ModList.isLoaded` in `GroidCinematics`). Registry IDs and the modid are untouched.
+### Pass 2 (branch `claude/restructure-2`, 0.67.0)
+1. **Commands: four roots down to two** (`docs/COMMANDS.md`). `/groidcine`, `/groidlore` and `/wispspot` are gone. Operators use `/groid scene|boss|wisp|helvar|world`;
+   players keep `/wisp` (with `spot` folded in). `lore/LoreCommand` (a 390-line flat list of ~45 subcommands) was split into `wisp/WispTestCommands` and
+   `helvar/HelvarTestCommands`. The seven rider variants became `rider soul|pale [near|far]|knight|omen`. All dev shot scripts and docs were updated.
+2. **Tests green and deterministic.** `Golden.check` normalises CRLF (Windows `println`), which had failed 8 of 12 tests on Windows. `WispQA.synthesize` iterated a
+   `HashMap<Pool, ...>` whose keys hash their arrays by identity, so ties for a subject's owner pool changed every JVM run; it is a `LinkedHashMap` now (file order).
+   The suite passed twice in a row afterwards.
+3. **Method-level dead code** (found by name-reference scan, then read by hand): `HelvarAnims.Frame.mixBones`, `HelvarDeathScript.faceAt`, `CataFx.ignisExplode`,
+   `IgnisFx.drawVeins/drawVortex/overShoulder` and its colour constants, `IgnisIntroScript.veinDir`, `ScyllaFx.rainCloud`, `PaladinFx.ledgerLine/strikeOut`,
+   `PaladinPoseModel.lookUp/boneAt`, `Powers.ownSource`, `HostDirector.tierName`, `HelvarFxDraw.rifts/gusts`, `WispBattleTalk.looksLike`, unused private fields
+   (`Camps.PATROL_EVERY`, `Bearers.MAX_KEPT`, `SoulRider.aimYaw`) and unused imports.
+4. **The superseded Echo body**: `helvar_echo.geo.json`, `helvar_echo(_emissive).png`, `tools/gen_helvar_echo.py` and their constants. Since dc58c7d the Echo wears his own skin.
+5. Stale package names in docs/comments fixed (`lore/helvar/...`, `geckolib.host`). `tools/repackage.py` removed (one-off, in git history).
+6. `libs/` synced with the pack's mods (citadel 2.6.3, summonerscrolls groid151, bettercombat 1.9.0, cloth-config 11.1.136, Jaden's groid7).
+   bettercombat and cloth-config had been missing from `libs/`, so the build could not resolve on this machine.
 
-## Open issues for the next agent
-- **Tests not green after the move.** `./gradlew test` was not run after the move. Before the move, everything passed except `WispGoldenTest.readers` for **WispQA**: its output still changes between JVM runs even with the RNG seeded and the `LinkedHashMap` fix. There is more hash-order or identity-hash nondeterminism in `wisp/WispQA` (look for other `HashMap`/`HashSet` iteration over records holding arrays, and for any other `Random`). Fix it, then re-record with `-Pgolden.update`, then run the full suite twice.
-- A few short package names in comments and docs are stale (`geckolib.host` in `helvar/army/Units.java` and `docs/world_mechanics.md`).
-- Optional: delete `tools/repackage.py` once nobody needs it for reference.
+7. **Scripts and docs.** `tools/bb_pose_hadean.py` folded into `tools/bb_pose.py` (`... hadean`), `tools/contact.py` dropped for `tools/sheet.py`,
+   `tools/rp.sh` and tracked `logs/*.gz` removed (`logs/` ignored). `docs/HANDOFF_2026-10-14.md` and `lore/WORLD_TOUCHES.md` (a duplicate of
+   `world_mechanics.md`'s quick map) removed; the unbuilt Wisp mob-lore proposal moved to `docs/proposals/`. `CLAUDE.md` cut to rules + pointers.
+8. Autoshot hides the GUI (F1) from its first tick; `-Pautoshotgui` keeps it. Plans that show the HUD for a shot still can.
 
-## Still to do after the moves
-- Method-level dead code (unused methods and fields) still needs a pass per package. Only class-level dead code has been checked so far.
-- Update `CLAUDE.md` architecture paths and `docs/*.md` to the new packages.
+Asset generators and Blockbench viewers in `tools/` that nothing references (`gen_fx.py`, `gen_wisp_motes.py`, `gen_paladin_blade.py`; `bb_hound.py`, `bb_roaring.py`,
+`bb_weapons.py`; `voice_live.sh`) were kept: the generators are how shipped assets were made, the viewers are how a model is reviewed.
+
+## Still to do
+- **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
+  those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
+- **Large files** worth splitting next, by size: `wisp/Wisps.java` (~1.3k lines; its commands could move to `wisp/WispCommands`), `wisp/Wisp.java` (~1.8k), `cinema/dev/LoreShots.java` (~1.5k).
+- **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail". A shared helper in `core/command` would cut that.
+- Check the renamed commands in game (`-Pautoshot=eye`, `-Pautoshot=host`, the boss autoshots).
 
 ## Why the modid is not renamed
-Renaming `groidcinematics` to `groidlore` would make Forge delete every saved item, entity and effect from this mod, orphan SavedData, and break pack scripts and quests. If the name has to change, change only `displayName` in `mods.toml`, or do a full `MissingMappingsEvent` migration with world backups.
+Renaming `groidcinematics` would make Forge delete every saved item, entity and effect from this mod, orphan SavedData, and break pack scripts and quests. If the name has to change, change only `displayName` in `mods.toml`, or do a full `MissingMappingsEvent` migration with world backups.

@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The names the Wisp knows players by ("call me Nick", {@code /groidlore wispname <player> <name>}), kept in the world's own saved data and not only on the player. A name
+ * The names the Wisp knows players by ("call me Nick", {@code /groid wisp name <player> <name>}), kept in the world's own saved data and not only on the player. A name
  * kept on the player alone is lost whenever the player's data is (a reset, a copied or replaced world, a player file that did not come back), and it was; this file sits
  * with the world and is put back onto the player when they log in. Players are told apart by UUID.
  */

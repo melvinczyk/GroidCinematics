@@ -54,7 +54,7 @@ how much hp do i have  ->  pk2_boss_health (0.62)  e.g. Tier 4 and 5 bosses also
 am i ok  ->  feat_biome_pos (0.59)  e.g. Ask me. I know your biome and position.
 check my health bro  ->  feat_status_me (0.67)  e.g. Just ask. I'm watching anyway.
 where am i  ->  feat_biome_pos (1.00)  e.g. Coordinates and biome, yes. I'll read them out.
-wisp wat biome is this  ->  more_hate_biome (0.84)  e.g. Every biome is somebody's favourite. Just not yours. Fair.
+wisp wat biome is this  ->  biomes_overview (0.84)  e.g. Plains and forests are friendly starters. Mountains have iron and views. Jungles have pandas.
 im lost wisp  ->  broad_tired_bored (1.00)  e.g. Try a boss. Try a structure. Try sorting your chests. Any of them is better than staring at me.
 whats my y level  ->  pk2_lvl_stats (0.47)  e.g. Per level the config adds health 0.085, armor 0.07, attack damage 0.025 and projectile damage 0.035. Speed and flying speed gain only 0.001.
 bro where tf am i  ->  feat_biome_pos (1.00)  e.g. I can tell you where you are, if you ask.
@@ -472,7 +472,7 @@ wisp what are my coordinates  ->  feat_biome_pos (1.00)  e.g. Lost again? It's r
 wisp whats my position  ->  coordinates (0.59)  e.g. Compasses point to your world spawn. Lodestones can point them elsewhere.
 wisp what are my coords  ->  feat_biome_pos (0.44)  e.g. Coordinates and biome, yes. I'll read them out.
 wisp which biome am i in  ->  feat_biome_pos (0.83)  e.g. Ask me. I know your biome and position.
-wisp what biome is this  ->  more_hate_biome (0.84)  e.g. Find the edge and keep going. Something greener is always out there.
+wisp what biome is this  ->  biomes_overview (0.84)  e.g. Deserts have temples and wells, taigas have wolves, and swamps have witches.
 wisp where are we  ->  self_friends (0.67)  e.g. Plenty. They're all invisible. Very exclusive.
 wisp is anything dangerous nearby  ->  feat_is_safe (0.69)  e.g. Say 'is it safe' and I'll look.
 wisp any threats nearby  ->  feat_is_safe (0.67)  e.g. Ask and I'll check for threats near you. I only know what's near.
@@ -1556,16 +1556,16 @@ can you which biome am i in please  ->  feat_biome_pos (0.73)  e.g. Coordinates 
 can you which biome am i in wisp  ->  feat_biome_pos (0.73)  e.g. Lost again? It's right there on your screen.
 could you whats my location bro  ->  talk_time_travel (0.62)  e.g. I'd go back and stop you from digging straight down that one time.
 could you where am i right now bro  ->  talk_time_travel (0.62)  e.g. The future. I want to see if lanterns get even nicer.
-hey wisp can you what biome is this pls  ->  more_hate_biome (0.62)  e.g. Every biome is somebody's favourite. Just not yours. Fair.
+hey wisp can you what biome is this pls  ->  biomes_overview (0.62)  e.g. Plains and forests are friendly starters. Mountains have iron and views. Jungles have pandas.
 hey wisp what are my coordinates thanks  ->  battle_thanks_qa (0.62)  e.g. Not in battle. I'd rather you kept your eyes on them -- a thank-you there just costs us both a second. Save it for when it's quiet; I'll still be there.
-ok wisp what biome is this when you can  ->  more_hate_biome (0.62)  e.g. Not your favourite? We can walk. Biomes end. Eventually.
+ok wisp what biome is this when you can  ->  biomes_overview (0.62)  e.g. Deserts have temples and wells, taigas have wolves, and swamps have witches.
 ok wisp where am i right now when you can  ->  feat_biome_pos (0.45)  e.g. Ask me. I know your biome and position.
 ok wisp where are we  ->  self_sad (0.62)  e.g. A little, now and then. I'm all right.
 please whats my location thanks  ->  battle_thanks_qa (0.63)  e.g. In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
 pls whats my position  ->  coordinates (0.59)  e.g. Press F3 to show coordinates. Write them down. Or use maps and compasses.
 what are my coordinates  ->  feat_biome_pos (1.00)  e.g. Coordinates and biome, yes. I'll read them out.
 what are my coords  ->  feat_biome_pos (0.44)  e.g. I can tell you where you are, if you ask.
-what biome is this  ->  more_hate_biome (0.84)  e.g. It's not that bad. Okay, it's a bit bad. Let's go.
+what biome is this  ->  biomes_overview (0.84)  e.g. Plains and forests are friendly starters. Mountains have iron and views. Jungles have pandas.
 what dimension am i in  ->  more_fav_dimension (0.62)  e.g. The Overworld, at night. When the stars are out and you're safe inside.
 whats my location  ->  feat_biome_pos (1.00)  e.g. Lost again? It's right there on your screen.
 whats my position  ->  coordinates (0.59)  e.g. Compasses point to your world spawn. Lodestones can point them elsewhere.
@@ -1575,7 +1575,7 @@ where am i right now  ->  feat_biome_pos (0.68)  e.g. Coordinates and biome, yes
 where are we  ->  self_friends (0.67)  e.g. Not many. I'd like to say you count, if that's all right.
 which biome am i in  ->  feat_biome_pos (0.83)  e.g. I can tell you where you are, if you ask.
 wisp can you where am i please  ->  feat_biome_pos (0.80)  e.g. Coordinates and biome, yes. I'll read them out.
-wisp can you which biome am i in when you can  ->  more_hate_biome (0.62)  e.g. Not your favourite? We can walk. Biomes end. Eventually.
+wisp can you which biome am i in when you can  ->  biomes_overview (0.62)  e.g. Deserts have temples and wells, taigas have wolves, and swamps have witches.
 wisp could you what are my coordinates pls  ->  talk_time_travel (0.65)  e.g. A time machine in here would just be a very fast daylight sensor. Very boring.
 wisp could you what are my coords wisp  ->  talk_time_travel (0.79)  e.g. I wouldn't change much. Everything led to me meeting you, more or less.
 wisp go what are my coords bro  ->  feat_biome_pos (0.37)  e.g. I can tell you where you are, if you ask.
@@ -1619,7 +1619,7 @@ wisp what kind of thing are you now  ->  pack_apoth_gem_types (0.60)  e.g. Which
 wisp would you introduce yourself now  ->  self_name_you (0.62)  e.g. Wisp. Little light. Whatever fits. I'm not picky.
 wisp would you what should i call you when you can  ->  self_name (0.67)  e.g. No official name. Wisp is what I've got. It fits.
 bosses i have beaten  ->  pack_boss_levels (0.51)  e.g. Each boss has a set level and set stats. They do not scale with how far you travel.
-can you bosses i have beaten when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+can you bosses i have beaten when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 can you how many bosses are behind me for me  ->  battle_count (0.62)  e.g. The call says how many are on you -- those actually hunting you, not everything nearby. For the rest, ask what's around.
 can you how many bosses do i have left pls  ->  more_friend_left (0.62)  e.g. Fine. I'm still here. I'm always here. I can't exactly leave.
 can you list my boss kills  ->  pack_trophy_script_pot (0.62)  e.g. Everyone who qualifies gets the reward and a trophy. Chat may tell the server.
@@ -1634,7 +1634,7 @@ how many bosses did i beat  ->  speedrun_tips (0.62)  e.g. Get iron and a bucket
 how many bosses do i have left  ->  more_friend_left (0.62)  e.g. Quiet now. I like quiet. And I like loud. I like you. That's the main thing.
 how many bosses do i have left wisp  ->  more_friend_left (0.62)  e.g. Gone already? Well. More room for us.
 how many bosses have i killed so far  ->  more_killed_cow (0.62)  e.g. I always look away. I'm squeamish. For a light.
-how many bosses have i killed so far when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+how many bosses have i killed so far when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 how many bosses have i slain  ->  battle_count (0.62)  e.g. In battle mode I count the hostiles actually targeting you and put the number in the call. Ask 'what's around me' if you want the wider picture.
 how many have i beaten  ->  battle_count (0.62)  e.g. The call says how many are on you -- those actually hunting you, not everything nearby. For the rest, ask what's around.
 list my boss kills  ->  pack_trophy_script_pot (0.62)  e.g. Teamwork, or leaching. Either way, credit.
@@ -1662,7 +1662,7 @@ wisp my friend how many bosses have i slain please  ->  battle_count (0.62)  e.g
 wisp please how many bosses did i beat thanks  ->  battle_thanks_qa (0.62)  e.g. I don't expect thanks while we're fighting. Say it and I'll take it kindly, then tell you to watch the flank. It's not rudeness -- it's the job.
 wisp please my boss count thanks  ->  talk_counting (0.62)  e.g. One, two... how many do you want? I'll go as far as you need.
 wisp quick my boss count wisp  ->  talk_counting (0.62)  e.g. Count to a hundred? I'll count the times you've died. Faster.
-wisp quick what bosses have i taken down when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. 1 in 300. I am rooting for you anyway.
+wisp quick what bosses have i taken down when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Low, but not zero. Hope springs eternal.
 come find me  ->  feat_come_back (0.60)  e.g. Say please. I'll consider it.
 come hang with me  ->  feat_come_back (0.62)  e.g. Say 'wisp, come back'. I'll be there shortly.
 come help me  ->  feat_come_back (0.62)  e.g. Call me by name and ask me back. That's all it takes.
@@ -1692,12 +1692,12 @@ pls come to me ok  ->  feat_come_back (0.65)  e.g. Type 'wisp, come back', unles
 pls float over here buddy  ->  pk2_majrusz_creepers (0.62)  e.g. Creepers are 26 percent wider in blast radius and set fires 75 percent of the time. A charged spawn chance is 12.5 percent.
 swing by  ->  bees_honey (0.24)  e.g. Place a campfire under a hive and use a bottle for honey. Smoke keeps the bees calm.
 where did you go  ->  feat_why_left (1.00)  e.g. You told me to, or you ignored me long enough. Either way, here I am.
-wisp buddy meet me here when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. 1 in 300. I am rooting for you anyway.
+wisp buddy meet me here when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Low, but not zero. Hope springs eternal.
 wisp can you come help me buddy  ->  feat_come_back (0.64)  e.g. Say please. I'll consider it.
 wisp come here buddy  ->  feat_come_back (0.62)  e.g. Say 'wisp, come back'. I'll be there shortly.
-wisp could you come hang with me when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+wisp could you come hang with me when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 wisp could you float over here if you can  ->  talk_time_travel (0.62)  e.g. A time machine in here would just be a very fast daylight sensor. Very boring.
-wisp get over here now when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Base relics from the Relics mod roll at 1 in 300 per matching chest, down from 1 in 40.
+wisp get over here now when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 wisp my friend come over wisp  ->  feat_come_back (0.62)  e.g. Type 'wisp, come back', unless you said never to come, which also works to undo.
 wisp my friend head over here please  ->  pack_trophy_wear (0.62)  e.g. Yes, you can wear a dragon on your head. Congratulations.
 wisp quick come hang with me buddy  ->  feat_come_back (0.62)  e.g. Say 'wisp, come back'. I'll be there shortly.
@@ -1747,7 +1747,7 @@ ok wisp fetch me a shield please  ->  shield_blocking (0.62)  e.g. A shield need
 ok wisp fetch me some bread thanks  ->  battle_thanks_qa (0.62)  e.g. In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
 ok wisp get me a torch ok  ->  battle_swap_alias (0.63)  e.g. 'wisp food' is the first food in your pack; 'wisp enderpearl' a pearl; 'wisp sword', 'wisp pickaxe', 'wisp torch', 'wisp block', 'wisp bow', 'wisp shield', 'wisp potion'. Any other thing, name it and I'll look.
 ok wisp get me a torch please  ->  battle_swap_alias (0.72)  e.g. The shortcuts are food, enderpearl, water, sword, pickaxe, axe, shovel, bow, shield, torch, potion, arrow, block, bucket, totem, gapple. Everything else, say it plainly.
-ok wisp go get me some iron when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. 1 in 300. I am rooting for you anyway.
+ok wisp go get me some iron when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Low, but not zero. Hope springs eternal.
 please bring me a bucket for me  ->  feat_fetch_amount (0.62)  e.g. Small loads, I'm afraid. Bing.
 pls bring me gold pls  ->  gold_and_badlands (0.62)  e.g. Badlands. Red-striped and full of gold. Fancy. Gaudy. Fun.
 pls bring me my armor pls  ->  feat_fetch_amount (0.62)  e.g. Not much. I'm a small light. I'll make a few trips if I can.
@@ -1959,7 +1959,7 @@ hey wisp can you lead me home wisp  ->  more_homesick (0.62)  e.g. I don't remem
 hey wisp whereabouts is my home  ->  feat_where_is (0.38)  e.g. I can point toward your bed, grave, home, villages and structures.
 hey wisp whereabouts is my home buddy  ->  feat_where_is (0.38)  e.g. Ask and I'll tell. It's what I'm for.
 how do i get back home  ->  more_homesick (0.62)  e.g. Home's a good thing to miss. It means you have one. That's worth a lot.
-how do i get back home when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+how do i get back home when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 how do i get back to base  ->  rate_base (0.62)  e.g. It's solid. It has walls and a roof. That puts it ahead of most things I've seen.
 lead me home  ->  more_homesick (0.62)  e.g. You'll be back soon. Until then, I can be a little bit of home in here.
 ok wisp guide me home please  ->  pack_fieldguide (0.62)  e.g. A bestiary book. It fills in as you encounter new things.
@@ -2093,7 +2093,7 @@ wisp quick are there any mobs my dude  ->  are_you_listening (0.37)  e.g. I'm he
 anyone else on the server  ->  whos_online (0.74)  e.g. I'm a small light with a short view. Try the player list. Mine says: you, and {near}.
 are others online  ->  whos_online (0.71)  e.g. I can only see who's near me right now. That's you, and maybe {near}.
 can you are others online if you can  ->  whos_online (0.62)  e.g. That's what the Tab key is for. I'm not a switchboard.
-can you who is on when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+can you who is on when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 could you which players are online if you can  ->  whos_online (0.62)  e.g. I'm a small light with a short view. Try the player list. Mine says: you, and {near}.
 could you who is logged in if you can  ->  talk_time_travel (0.62)  e.g. I wouldn't change much. Everything led to me meeting you, more or less.
 could you who is on the server now pls  ->  pack_fg_announce (0.62)  e.g. A script posts to chat when anyone logs a new entry. It is meant to be encouraging.
@@ -2135,7 +2135,7 @@ wisp my friend who is on if you can  ->  more_friend_wants_wisp (0.57)  e.g. I c
 wisp please anyone else on the server for me  ->  whos_online (0.64)  e.g. I'm a small light with a short view. Try the player list. Mine says: you, and {near}.
 wisp quick who else is playing buddy  ->  whos_online (0.67)  e.g. I can only see who's near me right now. That's you, and maybe {near}.
 can you hint at my next boss ok  ->  feat_lore_hints_what (0.62)  e.g. Small lore hints once per player. Boss kills, new dimensions, places with a past.
-could you give me a hint on the next boss when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+could you give me a hint on the next boss when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 could you hint me on the next fight wisp  ->  feat_lore_hints_what (0.62)  e.g. Context. You'd be lost otherwise.
 could you whats my next fight pls  ->  talk_time_travel (0.62)  e.g. A time machine in here would just be a very fast daylight sensor. Very boring.
 give me a hint on the next boss  ->  feat_lore_hints_what (0.62)  e.g. At milestones, like a first boss or a new dimension, or a place with a story, I may drop a small hint. Once per player.
@@ -2144,8 +2144,8 @@ hint at my next boss  ->  feat_lore_hints_what (0.62)  e.g. Context. You'd be lo
 hint me on the next fight  ->  feat_lore_hints_what (0.62)  e.g. Small lore hints once per player. Boss kills, new dimensions, places with a past.
 oh wisp what boss comes after this one ok  ->  feat_come_back (0.62)  e.g. Call me by name and ask me back. That's all it takes.
 oh wisp what should i kill next my dude  ->  whats_next (0.62)  e.g. Depends. Gather up, build something, or look for the next boss. Pick one.
-ok wisp hint at my next boss when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Base relics from the Relics mod roll at 1 in 300 per matching chest, down from 1 in 40.
-ok wisp hint me on the next fight when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+ok wisp hint at my next boss when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
+ok wisp hint me on the next fight when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 ok wisp show me my next boss  ->  whats_next (0.62)  e.g. Maybe check your supplies, then head out to explore. I'll come along.
 ok wisp whats next for me to fight for me  ->  whats_next (0.62)  e.g. Depends. Gather up, build something, or look for the next boss. Pick one.
 please what boss is next for me for me  ->  whats_next (0.62)  e.g. Maybe check your supplies, then head out to explore. I'll come along.
@@ -2168,7 +2168,7 @@ which boss should i do next  ->  broad_tired_bored (0.72)  e.g. You have a whole
 who should i fight next  ->  broad_tired_bored (0.65)  e.g. Bored? Ask me who's next, or go explore. There's more world than anyone has seen.
 who should i fight next please  ->  broad_tired_bored (0.65)  e.g. Take a break, or go find something new. Ask 'who's next' for an idea.
 wisp buddy tell me about the next boss for me  ->  whats_next (0.71)  e.g. Maybe check your supplies, then head out to explore. I'll come along.
-wisp buddy what is the next boss when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+wisp buddy what is the next boss when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 wisp buddy whats my next fight wisp  ->  whats_next (0.67)  e.g. Depends. Gather up, build something, or look for the next boss. Pick one.
 wisp can you give me a hint on the next boss ok  ->  feat_lore_hints_what (0.62)  e.g. At milestones, like a first boss or a new dimension, or a place with a story, I may drop a small hint. Once per player.
 wisp can you which boss is next please  ->  broad_boss_where (0.60)  e.g. I can't point you at a boss. I can tell you how far you've come and give you a small hint about what's ahead. Ask me 'who's next'.
@@ -2318,7 +2318,7 @@ get this stuff stored  ->  more_stole_stuff (0.62)  e.g. Stolen? That's rude. I'
 hey wisp can you put my materials away buddy  ->  more_friend_moved (0.62)  e.g. Moving away doesn't end a friendship. It just changes how you knock on the door.
 hey wisp can you stash everything i dont need thanks  ->  battle_thanks_qa (0.62)  e.g. In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
 hey wisp can you take all of this and store it my dude  ->  feat_steal (0.62)  e.g. Only when you say 'put my stuff away', and only to your own chests.
-hey wisp drop my stuff off in the chests when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. 1 in 300. I am rooting for you anyway.
+hey wisp drop my stuff off in the chests when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Low, but not zero. Hope springs eternal.
 hey wisp quick put my materials away  ->  more_friend_moved (0.62)  e.g. That's hard. Distance is rough. But friends can still play together from far away. Like here.
 move my inventory to the chests  ->  pack_inventory_sorter (0.62)  e.g. Inventory Sorter lets you sort a chest or your inventory with a button or by middle-clicking. Sorting is by item type.
 oh wisp stash my supplies if you can  ->  feat_stash_what (0.62)  e.g. I take clutter from your pack to your own chests that already have the same kind of item.
@@ -2355,9 +2355,9 @@ wisp buddy pack my stuff into chests for me  ->  what_is_pack (0.62)  e.g. The G
 wisp can you put away my materials please  ->  more_friend_moved (0.62)  e.g. I'm sorry. Missing someone means they mattered. That part's good, even if it hurts.
 wisp could you move my inventory to the chests ok  ->  pack_inventory_sorter (0.62)  e.g. Middle click. It is not hard. Ask me if you are lazy.
 wisp could you move my inventory to the chests wisp  ->  pack_inventory_sorter (0.62)  e.g. Look for the sort button near the slots, or middle-click empty space. I can also sort for you if you ask.
-wisp could you please store my items when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+wisp could you please store my items when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 wisp could you put my things in storage buddy  ->  talk_time_travel (0.62)  e.g. The past. To find out where I came from. Then come straight back.
-wisp could you store what i dont need when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+wisp could you store what i dont need when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 wisp dump all my loot ok  ->  ask_loot (0.62)  e.g. Dig, explore, and fight things. That's the whole loot system. I'd start with caves.
 wisp get this stuff stored  ->  more_stole_stuff (0.62)  e.g. Check the other chests first. Things wander. Sometimes into the wrong chest.
 wisp my friend stash everything i dont need wisp  ->  feat_stash_what (0.62)  e.g. I tidy up after you. It's a hobby, apparently.
@@ -2372,7 +2372,7 @@ wisp quick put my blocks away thanks  ->  battle_thanks_qa (0.62)  e.g. In a fig
 wisp store all my loot buddy  ->  ask_loot (0.62)  e.g. Dungeons, and ruined places, and chests that look too easy. Ask me to mark spots as you go.
 yo wisp clear my pockets into storage if you can  ->  more_change_shape (0.62)  e.g. Turn into what? A sword? Sorry. Still just a light.
 yo wisp clear my pockets into storage please  ->  more_change_shape (0.62)  e.g. Just this. Round and glowing. It's a classic look.
-yo wisp put away my materials when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Base relics from the Relics mod roll at 1 in 300 per matching chest, down from 1 in 40.
+yo wisp put away my materials when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 yo wisp store what i dont need if you can  ->  battle_swap_fail (0.50)  e.g. If you're not carrying it, I say so. What's in a chest is not in your hand. Ask me to look in your chests if you think it's nearby.
 yo wisp stow my things please  ->  talk_how_going (0.30)  e.g. I've been good. Quiet without you. Glad you're back.
 can you dont go anywhere if you can  ->  feat_dont_understand (0.23)  e.g. I'm a small light. I only know some things. Try different words.
@@ -2411,11 +2411,11 @@ wisp can you stay behind wisp  ->  feat_dont_follow (0.66)  e.g. I'll wander off
 wisp my friend hover here pls  ->  pk2_majrusz_creepers (0.62)  e.g. They can split into creeperlings, 2 on normal, 4 on expert, 6 on master. On expert they also explode behind walls and chain-react.
 wisp my friend stay in place wisp  ->  feat_make_stay (0.62)  e.g. Set me to chatty. I stay longer and visit more. /wisp chatty, or just ask.
 wisp my friend stay put for a moment buddy  ->  feat_make_stay (0.62)  e.g. Say 'wisp, chatty' or use /wisp chatty. I linger more that way.
-wisp please stay behind when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+wisp please stay behind when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 wisp please wait there ok  ->  broad_random_chatter (0.53)  e.g. I see it, I think. Or I see something. What am I looking at?
 wisp stay and wait my dude  ->  feat_make_stay (0.62)  e.g. Set me to chatty. I stay longer and visit more. /wisp chatty, or just ask.
 wisp wait a sec here ok  ->  pk2_majrusz_creepers (0.62)  e.g. Creepers take only 20 percent damage from other explosions on expert, so do not count on blasting them.
-wisp wait right here when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+wisp wait right here when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 yo wisp hold position pls  ->  broad_random_chatter (0.53)  e.g. I'm here. I'm always here. Tell me.
 cancel  ->  null (0.00)
 could you freeze please  ->  talk_time_travel (0.62)  e.g. The future. I want to see if lanterns get even nicer.
@@ -2576,7 +2576,7 @@ hey wisp can you undo that please wisp  ->  feat_stash_undo (0.62)  e.g. Say 'un
 hey wisp return my items please  ->  broad_slur_noise (0.49)  e.g. I'm a light, I'm not great with that kind of word. If you need something, ask me plainly and I'll do it.
 oh wisp return my items thanks  ->  battle_thanks_qa (0.62)  e.g. In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
 oh wisp undo the stash if you can  ->  feat_stash_undo (0.78)  e.g. Ask me to undo. After five minutes I can't.
-ok wisp revert what you did when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Base relics from the Relics mod roll at 1 in 300 per matching chest, down from 1 in 40.
+ok wisp revert what you did when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 please undo the last sort please  ->  pack_inventory_sorter (0.62)  e.g. Middle click. It is not hard. Ask me if you are lazy.
 pls undo my last request pls  ->  feat_stash_undo (0.62)  e.g. Say 'undo'. I'll bring it back, within five minutes.
 pls undo my last request wisp  ->  feat_stash_undo (0.62)  e.g. Within five minutes, 'undo' reverses it.
@@ -2606,7 +2606,7 @@ wisp put it all back where it was pls  ->  feat_come_back (0.62)  e.g. Call me b
 wisp quick go back to how it was wisp  ->  feat_come_back (0.62)  e.g. Type 'wisp, come back', unless you said never to come, which also works to undo.
 wisp quick restore my inventory my dude  ->  pack_inventory_sorter (0.62)  e.g. Inventory Sorter lets you sort a chest or your inventory with a button or by middle-clicking. Sorting is by item type.
 wisp restore my inventory for me  ->  pack_inventory_sorter (0.62)  e.g. Look for the sort button near the slots, or middle-click empty space. I can also sort for you if you ask.
-yo wisp give back my items when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Marrelics and More Relics roll at 1 in 500 per matching chest, down from 1 in 40.
+yo wisp give back my items when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. The base chance for an affix roll is about 5 percent, and chest loot rules push it higher in better places. Gems are 5 percent with a boss bonus.
 yo wisp take it back my dude  ->  feat_steal (0.62)  e.g. Only when you say 'put my stuff away', and only to your own chests.
 can you is it a clear day buddy  ->  more_hide_seek (0.29)  e.g. Hide and seek with a glowing light? I'll be found in two seconds. You hide.
 check the weather  ->  self_tell_time (0.84)  e.g. I can tell the time, the weather, and the biome. Ask, and I'll look.
@@ -2617,7 +2617,7 @@ hey wisp can you check the weather ok  ->  self_tell_time (0.75)  e.g. I can tel
 hey wisp can you is the sky clear please  ->  broad_slur_noise (0.26)  e.g. I'll take that as a hello. What do you need?
 hey wisp can you weather report for me  ->  feat_time_weather2 (0.63)  e.g. I know the day and sky. Not the future, though.
 hey wisp is it raining right now  ->  whats_weather (0.60)  e.g. Look out the window. Oh wait, there's no window. Look up, then.
-hey wisp quick is a thunderstorm coming when you get a chance  ->  relic_q_chest_odds_base (0.62)  e.g. Per roll means per matching loot table. A big dungeon has several chests but each one is a separate 1 in 300.
+hey wisp quick is a thunderstorm coming when you get a chance  ->  pack_apoth_random_affix (0.62)  e.g. Plain mob drops are rare. Chests and bosses are where it is at, with nether chests the most generous.
 hey wisp quick is it a clear day  ->  broad_slur_noise (0.23)  e.g. I'm a light, I'm not great with that kind of word. If you need something, ask me plainly and I'll do it.
 how is the weather outside  ->  weather (0.67)  e.g. Rain lasts about 10 to 20 minutes; thunder can last up to ten minutes. Sleeping through the night clears it.
 is a thunderstorm coming  ->  talk_water_wet (0.26)  e.g. A straw has one hole. A very long one. I'm sure. I'm not sure.

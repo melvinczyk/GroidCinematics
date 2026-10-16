@@ -221,7 +221,7 @@ public final class HelvarDirector {
 
     // ------------------------------------------------------------------ the Ledger of the Kept
 
-    /** Starts the intro now (dev: {@code /groidcine helvar intro}); he is put in his waiting phase first. */
+    /** Starts the intro now (dev: {@code /groid boss helvar intro}); he is put in his waiting phase first. */
     public static void begin(ServerLevel level, UnderworldKnightEntity h) {
         if (inScene(h)) return;
         h.setBossPhase(-1);
@@ -255,7 +255,7 @@ public final class HelvarDirector {
             boolean done = h.getBossPhase() == 0;
             release(h, false);
             if (!done) {
-                // stopped early (the server going down, a /groidcine stop): he waits again
+                // stopped early (the server going down, a /groid scene stop): he waits again
                 h.setBossPhase(-1);
                 park(h, "idle", 0);
             } else {

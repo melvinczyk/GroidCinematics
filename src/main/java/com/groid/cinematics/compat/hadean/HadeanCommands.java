@@ -9,7 +9,7 @@ import vzling.hadean.breathe.entity.mob.boss.HadeanEnforcerEntity;
 
 import java.util.Comparator;
 
-/** {@code /groidcine hadean wake|death|quiet on|off}: the Last Oath on the nearest Enforcer, its end by a killing blow, the director silenced (dev). */
+/** {@code /groid boss hadean wake|death|quiet on|off}: the Last Oath on the nearest Enforcer, its end by a killing blow, the director silenced (dev). */
 public final class HadeanCommands {
     private HadeanCommands() {}
 

@@ -38,7 +38,7 @@ public final class HarbingerShots {
         AutoShot.shots("harbinger_boot", 4, 40, b.start + 14, b.start + 34, b.insert + 2, b.insert + 30, b.log + 40, b.scan + 6, b.scan + 20, b.lock + 6, b.lock + 30,
                 b.annihilate + 6, b.annihilate + 22, b.glitch + 6, b.glitch + 30, b.glitch + 55, b.surge + 20, b.power + 2, b.power + 20, b.power + 34, b.title + 14, b.end - 6);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine harbinger boot");
+            AutoShot.cmd(p, "groid boss harbinger boot");
             return true;
         });
         AutoShot.waitScene("harbinger_boot");

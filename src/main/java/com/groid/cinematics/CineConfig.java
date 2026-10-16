@@ -184,7 +184,7 @@ public final class CineConfig {
         CLAIM_FIRST_DAY = b.comment("World days that pass before camps start to be found out in the world.").defineInRange("helvarClaimFirstDay", 2, 0, 1000);
         b.pop();
         b.push("postEnforcer");
-        REGARD_REQUIRED = b.comment("The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groidlore regard on|off). Off: they run whether or not the Enforcer has fallen.")
+        REGARD_REQUIRED = b.comment("The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid world regard on|off). Off: they run whether or not the Enforcer has fallen.")
                 .define("regardRequired", true);
         EYE_ENABLED = b.comment("The Eye: now and then on a night in the Overworld Helvar's closed eye opens over the whole sky and looks for every player who is not under cover.").define("eye", true);
         EYE_CHANCE = b.comment("The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).").defineInRange("eyeChance", 0.25, 0.0, 1.0);

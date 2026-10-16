@@ -14,7 +14,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groidcine remnant wake|death|pyramid}: the nearest Remnant (within 128 blocks) woken as if the necklace had been given,
+ * {@code /groid boss remnant wake|death|pyramid}: the nearest Remnant (within 128 blocks) woken as if the necklace had been given,
  * or killed; {@code pyramid} (dev) builds the Cursed Pyramid where you stand, finds its sleeping Remnant and puts you before it.
  */
 public final class RemnantCommands {

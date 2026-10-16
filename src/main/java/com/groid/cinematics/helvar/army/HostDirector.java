@@ -7,7 +7,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
@@ -190,10 +189,6 @@ public final class HostDirector {
         };
         base = (int) Math.round(base * CineConfig.ARMY_SIZE.get() * CineConfig.ARMY_TONE.get());
         return base + extra * (base / 10);
-    }
-
-    public static String tierName(int tier) {
-        return switch (Math.max(1, Math.min(4, tier))) { case 1 -> "small"; case 2 -> "medium"; case 3 -> "large"; default -> "epic"; };
     }
 
     /** What a host of this tier marches with (front to back): the specials of its tier, and the rest filled out in Legionaries, Soul Zombies and Archers. */

@@ -172,16 +172,8 @@ public final class HelvarFxDraw {
         return IMPULSE;
     }
 
-    public static ResourceLocation[] rifts() {
-        return RIFTS;
-    }
-
     public static ResourceLocation[] flames() {
         return FLAMES;
-    }
-
-    public static ResourceLocation[] gusts() {
-        return GUST;
     }
 
         private static Vec3 chest(Entity e, float partial) {

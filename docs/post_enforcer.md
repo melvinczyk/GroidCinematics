@@ -18,7 +18,7 @@ speaking. The two eyes should look and sound different so players can tell who i
 ## The state: Regard
 
 `Regard` is a world flag, set when a Hadean Enforcer dies (`LivingDeathEvent` in the `hadean` compat package), saved like `Fetching.Data`
-(`groid_helvar_regard`), with a dev toggle `/groidlore regard on|off|status`. Every mechanic below reads it. Per-player **heat** (already exists, capped at 400)
+(`groid_helvar_regard`), with a dev toggle `/groid world regard on|off|status`. Every mechanic below reads it. Per-player **heat** (already exists, capped at 400)
 decides how hard *that player* is read; Regard decides how much of the world is reading at all. Peaceful difficulty is never affected.
 
 ## Mechanics
@@ -71,7 +71,7 @@ Each line: **what it is**, canon hook, what it builds on. ✔ = reuses an existi
 
 ## What would be built first
 
-A thin vertical slice that proves the idea without new art: **Regard flag + `/groidlore regard`**, the **Eye Opens** (1) with **read-under-open-sky** (2),
+A thin vertical slice that proves the idea without new art: **Regard flag + `/groid world regard`**, the **Eye Opens** (1) with **read-under-open-sky** (2),
 **Candle lean** (3), **Quickened host** (7), **Fetching widened** (8) and **The Wisp notices** (20). Everything else lands in later releases once the flag and the Eye exist.
 
 Open question for the pack owner: should the Eye ever be a one-time scripted moment (a scene when the Enforcer dies) before it becomes a recurring sign? The bible
@@ -79,11 +79,11 @@ favours "felt, not heard", so the first appearance would be the only time it is 
 
 ## What was built (0.53.0)
 
-Code: `lore/helvar/eye/*` (server), `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx`, `LoreQuotes`. Config section `postEnforcer`; every number below is also a live command.
-`/groidlore` (ops): `regard on|off|status`, `eye start|end|status|config|enabled <bool>|chance <0-1>|seconds|heat|cover|banners|hounds <n>|regardrequired <bool>`,
-`dawn`, `dream`, `king` (anyone in the Nether) / `kingtest`, `herald`, `edict`. Tests: `-Pautoshot=eye` (`eye_*.png`).
+Code: `helvar/eye/*` (server), `helvar/client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx`, `lore/client/LoreQuotes`. Config section `postEnforcer`; every number below is also a live command.
+`/groid world` (ops): `regard on|off|status`, `eye start|end|status|config|enabled <bool>|chance <0-1>|seconds|heat|cover|banners|hounds <n>|regardrequired <bool>`,
+`dawn`, `king` (anyone in the Nether) / `king preview`. `/groid helvar dream|herald|edict`. Tests: `-Pautoshot=eye` (`eye_*.png`).
 
-* **Regard.** Set when the Hadean Enforcer's death scene starts (`HadeanDirector#startDeath`), saved, told to clients (the quotes change). `regardRequired` (default on): off, every mechanic
+* **Regard.** Set by any Hadean Enforcer's death (`HadeanDirector#onDeath`; it used to be only when his death scene could start, so a far or odd kill left every mechanic below off forever), and on login for a player whose kill statistics include an Enforcer (`#onLogin`, for worlds where he fell before 0.53.0). Saved, told to clients (the quotes change). `regardRequired` (default on): off, every mechanic
   below runs without it.
 * **The Eye (1, 2, 9).** Rolls once a night after dusk, `eyeChance` (0.25); open for `eyeSeconds` (240) or until dawn; silent. *Changed from the proposal*: it is not a moon-sized sigil. Client
   (`EyeFx`): the sky goes dark, dark blue, fog closes to ~46 blocks, the world dims, a constant tremor and rumbles, and over the whole sky (drawn after the sky, camera-relative, so it
@@ -104,3 +104,5 @@ Code: `lore/helvar/eye/*` (server), `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `
 * **The King stirs (19).** In the Nether, about every `kingStirMinutes` (25), 50 s of violent shaking, thick ash, a slow red pulse; the Wisp (`KING`) says it is only a sign (Ignis is not awake).
 * **Quotes (24).** `lore/quotes_regard.json`, used on the death/loading screens while Regard is on. **The wording is new (mostly drawn from existing Edicts and the Enforcer's last word): pack owner to review.**
 * Not built: 3, 4, 5, 7, 8, 10, 12-18, 20, 23, 25 (the Wisp's `EYE` lines cover the core of 20).
+
+**Nightly rolls (0.67.0).** The Eye, the Fetching and the Herald each roll once a night, early in it (from 13500). A roll is now only spent once someone can be its target (a player in the Overworld; for the Herald, one under open sky with a village within 140 blocks, looked for every 10 s). Before, nobody there at the first check lost the night. They still never roll on a night everyone sleeps through at dusk.

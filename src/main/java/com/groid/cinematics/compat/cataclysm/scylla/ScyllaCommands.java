@@ -21,7 +21,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groidcine scylla wake|tide|deep|death}: the nearest Scylla (within 64 blocks) woken, put to a phase change, or killed, for testing.
+ * {@code /groid boss scylla wake|tide|deep|death}: the nearest Scylla (within 64 blocks) woken, put to a phase change, or killed, for testing.
  * Dev: {@code acropolis} builds the Acropolis where you stand (her own structure, flooded) and puts you before the sleeping anchor;
  * {@code poke} wakes her the way a player does (a right click on the anchor); {@code respawner} sets a lit Boss Respawner (the block
  * Cataclysm leaves where she fell) a few blocks ahead, which spawns her awake.

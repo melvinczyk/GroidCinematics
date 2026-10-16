@@ -106,7 +106,7 @@ passes into the player: the tiers past Ancient and the new gems. What is left of
 `./gradlew runClient -Pautoshot=<mode>`, always in the superflat dev world (`azazel_flat`, remade each run) and always in his real arena:
 `netherman:mansion_boss` placed in the Nether, the rite built in the middle of its great hall (the upper cathedral, structure x 10, z 24,
 floor at structure y 29, about 30 x 48 blocks and 19 high; not the narrow nave east of it) and its last block placed by a player, the
-mod's own trigger. Every earlier Chariot is purged first (`/groidcine azazel purge`).
+mod's own trigger. Every earlier Chariot is purged first (`/groid boss azazel purge`).
 `azazel` (all of it, below), `azazeldescent`, `azazelphase`, `azazelfall`, `azazeldeath`, `azazelledger`, `azazelscout`.
 Frames land in `run/screenshots/cine_azazel_*`; `python tools/sheet.py "cine_azazel_fall_*" out.png 3 640` makes a contact sheet.
 
@@ -145,8 +145,8 @@ hand round it, every gem is a piece of him: be one of his hands. In death: the w
 the player either; under the maze the roots remember.
 
 Testing: `./gradlew runClient -Pautoshot=azaztrue` (also `azaztruebow`, `azaztruewake`, `azaztruephase`, `azaztruedeath`): the Maze's
-throne room (`netherman:maze_lpart2`) placed in the superflat dev world, the mask used by command (`/groidcine azazel true wake`), the offer
-answered as a click. Dev commands: `/groidcine azazel true spawn|wake|hurt <percent>|kill|purge|quiet on|off`.
+throne room (`netherman:maze_lpart2`) placed in the superflat dev world, the mask used by command (`/groid boss azazel true wake`), the offer
+answered as a click. Dev commands: `/groid boss azazel true spawn|wake|hurt <percent>|kill|purge|quiet on|off`.
 
 ## The Hadean Enforcer (Hadean Breathe 0.25.5 on vzling 0.98.7)
 
@@ -163,8 +163,8 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 - **His blast:** the mod's death blast (power 8, mob griefing) in a hall of a thousand chests stalled the server; `HadeanDirector.onExplosion`
   keeps the same blast with `ExplosionInteraction.NONE`.
 - **Body:** `HadeanCineRenderer`/`HadeanPoseModel` (a `Performance.Sink`) clear his own animation and lay the scene's. His SPAWN clip keeps
-  the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose_hadean.py`
-  from `tools/bb_hadean.py`, Blockbench MCP on :3000); the rise and the arms-out stance are the clip. Dev: `/groidcine hadean look` scrubs his clips.
+  the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose.py ... hadean`
+  from `tools/bb_hadean.py`, Blockbench MCP on :3000); the rise and the arms-out stance are the clip. Dev: `/groid boss hadean look` scrubs his clips.
 - **The nine nights:** his *echo* (a red spectre of him in his own model, posed through `HadeanStage.echo`) fights the clerk's dead (wither
   skeletons drawn as pale light) in `HadeanEchoFight`: slash, short kick, sweeps, double sweep, uppercut, guard, leap and slam, all his own clips
   (`HadeanEnforcerEntityAnimation`/`2`) cross-faded, every blow timed to a body that is there to take it (`Foe` arrive/die ticks, three styles of
@@ -214,7 +214,7 @@ Details: `docs/PALADIN_CINEMA.md`. Lore: the bible's ✎ fills of 2026-10-12 (Or
 
 Testing: `./gradlew runClient -Pautoshot=paladin` (also `paladinwake`, `paladinshort`, `paladinphase`, `paladindeath`): the crypt built
 by fill commands in the `paladin_crypt` superflat (delete `run/saves/paladin_crypt` to reset), the sleeper a command summon with
-`{is_Sleep:1b}`, the phase and the death by `/groidcine paladin …`. Dev commands: `/groidcine paladin wake|short|phase|death|quiet on|off`.
+`{is_Sleep:1b}`, the phase and the death by `/groid boss paladin …`. Dev commands: `/groid boss paladin wake|short|phase|death|quiet on|off`.
 
 ## The Luxtructosaurus (Alex's Caves `alexscaves`)
 
@@ -230,5 +230,5 @@ so it never speaks: title card is always LUXTRUCTOSAURUS (big) with an epithet (
 The body is the mod's own (Citadel animations: SUMMON 120, ROAR 60, EPIC_DEATH 120). `LuxDirector` holds it at the first frame (no AI, unhurt,
 unseen for the wake) and lets go at `release`; at the end of the summon the server starts its ROAR. The scene's catalyst, fissures, lava
 fountains, shock rings, soul light and ash are ours (`LuxScript`); the red sky and fog are the mod's own eruption status while it lives.
-Dev: `/groidcine lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
+Dev: `/groid boss lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
 Build jars `alexscaves-2.0.2` and `citadel-2.6.0-1.20.1` go in `libs/` (gitignored).

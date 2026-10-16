@@ -10,3 +10,5 @@ libs
 tools/.cache/
 tools/__pycache__/
 __pycache__/
+
+logs/

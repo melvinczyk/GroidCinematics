@@ -17,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.Direction;
 
-/** {@code /groidcine obliterator state <n>|clear}: dev. */
+/** {@code /groid boss obliterator state <n>|clear}: dev. */
 public final class ObliteratorCommands {
     private ObliteratorCommands() {}
 

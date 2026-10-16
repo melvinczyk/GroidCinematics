@@ -41,7 +41,7 @@ public final class TremorShots {
         TremorBeats.Ultra u = new TremorBeats.Ultra();
         AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 36, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine tremor ultra");
+            AutoShot.cmd(p, "groid boss tremor ultra");
             return true;
         });
         AutoShot.waitScene("tremor_ultra");
@@ -49,7 +49,7 @@ public final class TremorShots {
         TremorBeats.Death d = new TremorBeats.Death();
         AutoShot.shots("tremor_fall", 14, d.roar + 14, d.beam + 10, d.beam + 36, d.core + 40, d.melt - 6, d.melt + 6, d.melt + 40, d.end - 10);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine tremor death");
+            AutoShot.cmd(p, "groid boss tremor death");
             return true;
         });
         AutoShot.waitScene("tremor_fall");

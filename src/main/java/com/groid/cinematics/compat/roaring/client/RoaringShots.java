@@ -69,7 +69,7 @@ public final class RoaringShots {
     private static void anims() {
         arriveInDarkWorld();
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groidcine roaring quiet on");
+            AutoShot.cmd(p, "groid boss roaring quiet on");
             AutoShot.cmd(p, "execute in roaring:dark_world run summon roaring:roaring_knight " + X + ".5 " + Y + " " + Z + ".5 {NoAI:1b,Invulnerable:1b}");
             AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 10) + ".5 180 4");
             return true;
@@ -79,7 +79,7 @@ public final class RoaringShots {
             final String name = (String) a[0];
             final int len = (Integer) a[1], step = (Integer) a[2];
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groidcine roaring anim " + name);
+                AutoShot.cmd(p, "groid boss roaring anim " + name);
                 return true;
             });
             for (int k = 0; k * step <= len; k++) {

@@ -92,9 +92,10 @@ public final class Fetching {
         if (!CineConfig.FETCHING_ENABLED.get() || CineConfig.FETCHING_CHANCE.get() <= 0) return;
         long t = tod(level), day = level.getDayTime() / 24000L;
         if (t < ROLL_AT || t > DAWN - 2000 || d.rolledDay == day) return;                 // once a night, early in it
+        if (level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;  // not spent until someone is there to hunt
         d.rolledDay = day;
         d.setDirty();
-        if (level.getGameTime() - d.startedAt < 24000L * CineConfig.FETCHING_COOLDOWN_DAYS.get() || level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;
+        if (level.getGameTime() - d.startedAt < 24000L * CineConfig.FETCHING_COOLDOWN_DAYS.get()) return;
         if (level.random.nextDouble() < CineConfig.FETCHING_CHANCE.get()) start(server);
     }
 

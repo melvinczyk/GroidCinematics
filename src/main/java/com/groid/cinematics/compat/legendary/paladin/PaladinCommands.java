@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity;
 
-/** {@code /groidcine paladin wake|short|phase|death|quiet on|off}: his scenes on the nearest Paladin (dev). */
+/** {@code /groid boss paladin wake|short|phase|death|quiet on|off}: his scenes on the nearest Paladin (dev). */
 public final class PaladinCommands {
     private PaladinCommands() {}
 

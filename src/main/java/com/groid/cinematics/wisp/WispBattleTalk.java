@@ -170,10 +170,4 @@ final class WispBattleTalk {
         return mark ? Quick.MARK : null;
     }
 
-    /** Does this look like a request to stand down or end it, with slips ("stnad down", "disabel", "of")? Used beside the exact lists. */
-    static boolean looksLike(String w, List<String> words) {
-        if (w.length() < 4) return false;
-        for (String t : words) if (near(w, t)) return true;
-        return false;
-    }
 }

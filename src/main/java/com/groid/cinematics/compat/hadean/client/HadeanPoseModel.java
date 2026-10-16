@@ -48,7 +48,7 @@ public final class HadeanPoseModel extends HadeanEnforcerEntityModel<HadeanEnfor
     }
 
     /**
-     * The knight's kneel, {@code w} of the way (designed in Blockbench, tools/bb_pose_hadean.py): one knee down, one up, the body bowed, the
+     * The knight's kneel, {@code w} of the way (designed in Blockbench, tools/bb_pose.py ... hadean): one knee down, one up, the body bowed, the
      * head down. His own spawn clip keeps the upper body scaled away until its last seconds, so the kneel is ours.
      */
     public void kneel(float w) {

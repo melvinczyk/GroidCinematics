@@ -3,7 +3,6 @@ package com.groid.cinematics.compat.cataclysm.scylla.client;
 import com.github.L_Ender.cataclysm.client.particle.Options.RainFogParticleOptions;
 import com.github.L_Ender.cataclysm.entity.effect.Abyss_Mark_Entity;
 import com.github.L_Ender.cataclysm.entity.effect.Bolt_strike_Entity;
-import com.github.L_Ender.cataclysm.init.ModParticle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleOptions;
@@ -95,10 +94,6 @@ final class ScyllaFx {
     /** Cataclysm's drifting rain-fog (the haze of a storm over water), {@code size} its scale. */
     static void fog(Vec3 at, float size) {
         particle(new RainFogParticleOptions(size), at, Vec3.ZERO);
-    }
-
-    static void rainCloud(Vec3 at) {
-        particle(ModParticle.RAIN_CLOUD.get(), at, Vec3.ZERO);
     }
 
     /** A burst of spray at {@code p} (n droplets). */

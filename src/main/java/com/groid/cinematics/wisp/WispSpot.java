@@ -4,7 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Where a player's Wisp hovers, as that player wants it ({@code /wispspot}). Kept on the player (so it is theirs on every machine and survives a
+ * Where a player's Wisp hovers, as that player wants it ({@code /wisp spot}). Kept on the player (so it is theirs on every machine and survives a
  * restart) and carried by their Wisp, so everyone sees each Wisp where its own player put it, and nobody else's setting moves it.
  */
 public final class WispSpot {

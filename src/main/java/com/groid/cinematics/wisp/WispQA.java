@@ -56,7 +56,7 @@ public final class WispQA {
      * for the ONE pool that is about it (an overview such as who_is_azazel rather than beat_azazel), so "what is the deal with X" lands on the answer to "who is X".
      */
     private static void synthesize() {
-        Map<Pool, List<Ask>> by = new HashMap<>();
+        Map<Pool, List<Ask>> by = new java.util.LinkedHashMap<>();      // file order: a Pool hashes its arrays by identity, so a HashMap broke score ties differently each run
         Map<String, Integer> df = new HashMap<>();
         for (Ask a : ASKS) {
             by.computeIfAbsent(a.pool, k -> new ArrayList<>()).add(a);

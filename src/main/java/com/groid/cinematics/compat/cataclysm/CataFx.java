@@ -5,7 +5,6 @@ import com.github.L_Ender.cataclysm.client.particle.Options.RingParticleOptions;
 import com.github.L_Ender.cataclysm.client.particle.Options.RoarParticleOptions;
 import com.github.L_Ender.cataclysm.entity.effect.Flame_Strike_Entity;
 import com.github.L_Ender.cataclysm.entity.projectile.Flame_Jet_Entity;
-import com.github.L_Ender.cataclysm.init.ModEntities;
 import com.github.L_Ender.cataclysm.init.ModParticle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -125,11 +124,6 @@ public final class CataFx {
     public static void shockwave(Vec3 p) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level != null) level.addParticle(ModParticle.SHOCK_WAVE.get(), true, p.x, p.y, p.z, 0, 0, 0);
-    }
-
-    public static void ignisExplode(Vec3 p) {
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level != null) level.addParticle(ModParticle.IGNIS_EXPLODE.get(), true, p.x, p.y, p.z, 0, 0, 0);
     }
 
     /** A particle of Cataclysm's by registry name, with a velocity. */

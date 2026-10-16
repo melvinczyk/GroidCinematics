@@ -106,11 +106,6 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         return c.anchor.add(0, 3.2, 0);
     }
 
-    /** Azazel's face, high over the place his student died. */
-    private Vec3 faceAt(SceneCtx c) {
-        return c.anchor.add(0, 9.5, 0).add(c.front.scale(-2));
-    }
-
     /** Where Azazel himself hangs over the place (his feet), and his mask. */
     private Vec3 azazelAt(SceneCtx c, float time) {
         double come = 1 - smooth(ramp(time, b.azazel, b.azazel + 50));
