@@ -225,6 +225,14 @@ final class WispProgress {
         return p.getPersistentData().getList(FELLED, Tag.TAG_STRING);
     }
 
+    /** Apex bosses (tier 4 on the pack's roster) this player has not yet felled; 0 when they have them all (or the pack lists none). */
+    static int apexLeft(ServerPlayer p) {
+        sync(p);
+        int n = 0;
+        for (Entry e : roster().values()) if (e.tier == 4 && !beaten(p, e.id)) n++;
+        return n;
+    }
+
     /** Has this player felled the boss with this group id ("ignis", "helvar"...)? */
     static boolean felled(ServerPlayer p, String id) {
         return has(p, id);
