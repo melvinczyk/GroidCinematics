@@ -163,7 +163,7 @@ Branch `claude/hadaen-enforcer-cutscenes-11a718`, package `com.groid.cinematics.
 - **His blast:** the mod's death blast (power 8, mob griefing) in a hall of a thousand chests stalled the server; `HadeanDirector.onExplosion`
   keeps the same blast with `ExplosionInteraction.NONE`.
 - **Body:** `HadeanCineRenderer`/`HadeanPoseModel` (a `Performance.Sink`) clear his own animation and lay the scene's. His SPAWN clip keeps
-  the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose_hadean.py`
+  the upper body scaled away until its last seconds, so the kneel is our own (`HadeanPoseModel.kneel`, designed with `tools/bb_pose.py ... hadean`
   from `tools/bb_hadean.py`, Blockbench MCP on :3000); the rise and the arms-out stance are the clip. Dev: `/groid boss hadean look` scrubs his clips.
 - **The nine nights:** his *echo* (a red spectre of him in his own model, posed through `HadeanStage.echo`) fights the clerk's dead (wither
   skeletons drawn as pale light) in `HadeanEchoFight`: slash, short kick, sweeps, double sweep, uppercut, guard, leap and slam, all his own clips

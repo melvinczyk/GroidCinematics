@@ -6598,6 +6598,7 @@
 1	groid_wisp
 1	groid_wisp_owned
 5	groidcine.autoshot
+1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.noghost
 1	groidcine.wisptrace
@@ -6677,7 +6678,7 @@
 1	had a fight
 14	hadean
 1	hadean enforcer
-12	hadean_breathe
+13	hadean_breathe
 1	hadean_breathe:armored_beast
 1	hadean_breathe:ember
 1	hadean_breathe:ember#0
@@ -6687,7 +6688,7 @@
 3	hadean_breathe:hadean_enforcer
 2	hadean_breathe:hadean_smasher
 1	hadean_death
-4	hadean_enforcer
+5	hadean_enforcer
 1	hadean_flat
 2	hadean_look
 1	hadean_wake

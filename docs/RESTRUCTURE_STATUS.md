@@ -43,6 +43,14 @@ com.groid.cinematics
 6. `libs/` synced with the pack's mods (citadel 2.6.3, summonerscrolls groid151, bettercombat 1.9.0, cloth-config 11.1.136, Jaden's groid7).
    bettercombat and cloth-config had been missing from `libs/`, so the build could not resolve on this machine.
 
+7. **Scripts and docs.** `tools/bb_pose_hadean.py` folded into `tools/bb_pose.py` (`... hadean`), `tools/contact.py` dropped for `tools/sheet.py`,
+   `tools/rp.sh` and tracked `logs/*.gz` removed (`logs/` ignored). `docs/HANDOFF_2026-10-14.md` and `lore/WORLD_TOUCHES.md` (a duplicate of
+   `world_mechanics.md`'s quick map) removed; the unbuilt Wisp mob-lore proposal moved to `docs/proposals/`. `CLAUDE.md` cut to rules + pointers.
+8. Autoshot hides the GUI (F1) from its first tick; `-Pautoshotgui` keeps it. Plans that show the HUD for a shot still can.
+
+Asset generators and Blockbench viewers in `tools/` that nothing references (`gen_fx.py`, `gen_wisp_motes.py`, `gen_paladin_blade.py`; `bb_hound.py`, `bb_roaring.py`,
+`bb_weapons.py`; `voice_live.sh`) were kept: the generators are how shipped assets were made, the viewers are how a model is reviewed.
+
 ## Still to do
 - **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
   those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).

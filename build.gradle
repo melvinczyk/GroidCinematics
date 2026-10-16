@@ -32,6 +32,7 @@ minecraft {
                 if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
                 if (project.hasProperty('noghost')) property 'groidcine.noghost', 'true'
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
+                if (project.hasProperty('autoshotgui')) property 'groidcine.autoshotgui', 'true'      // frames keep the HUD (default: F1, hidden)
                 args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
             }
             // ./gradlew runClient -Pwisptrace : write every Wisp exchange to the log and run/logs/wisp_trace.log (also shown by /wisp trace)

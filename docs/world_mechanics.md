@@ -2,9 +2,9 @@
 
 Everything below was built on branch `claude/lore-tooltips` (Oct 2026), after every mythic and most apex bosses already had cutscenes. It puts the
 story into the world itself: item text, screens, speech, mobs, an army, and land that can be captured. **Canon is `lore/GROID_LORE_BIBLE.md`**;
-this file is how the *code* works. A shorter table lives in `lore/WORLD_TOUCHES.md`. Read `CLAUDE.md` first for the project rules.
+this file is how the *code* works. Read `CLAUDE.md` first for the project rules.
 
-Package roots: server/common `com.groid.cinematics.lore.*`, client `com.groid.cinematics.cinema.client.*`. Nothing here needs a boss mod to load;
+Package roots: `com.groid.cinematics.helvar.*` (Helvar's world: army, clone, eye, host; client fx in `helvar/client`), `wisp.*`, `lore.*` (tooltips, quotes, events; client in `lore/client`). Nothing here needs a boss mod to load;
 other mods' content is found **by registry name** (see "Compat rules").
 
 ---
@@ -13,26 +13,26 @@ other mods' content is found **by registry name** (see "Compat rules").
 
 | System | Where | Data |
 |---|---|---|
-| Item lore tooltips (trophies, scrolls, relics, vanilla...) | `client/LoreTooltips` | `assets/groidcinematics/lore/tooltips.json` |
-| Apotheosis gem lore (shown on ~45% of gems) | `client/LoreTooltips#gem` | `lore/gems.json` |
+| Item lore tooltips (trophies, scrolls, relics, vanilla...) | `lore/client/LoreTooltips` | `assets/groidcinematics/lore/tooltips.json` |
+| Apotheosis gem lore (shown on ~45% of gems) | `lore/client/LoreTooltips#gem` | `lore/gems.json` |
 | Apotheosis affix names, story-flavoured | lang override | `assets/apotheosis/lang/en_us.json` |
-| Death / loading-screen quotes | `client/LoreQuotes` | `lore/quotes.json` |
+| Death / loading-screen quotes | `lore/client/LoreQuotes` | `lore/quotes.json` |
 | Majrusz stage messages as omens | lang override | `assets/majruszsdifficulty/lang/en_us.json` |
 | Eye of Ender whispers, trophy right-click inscription | `lore/LoreEvents` | tooltips.json (Deed-Mark lines) |
 | Helvar speaks at Sanctum candles | `helvar/SanctumWatcher`, `HelvarVoice` | `c_*` lines in `tools/gen_voice.py` |
-| Helvar's face / short phrase before a line | `client/HelvarClient` | face cut from his own texture |
-| Banner-bearers (undead with Helvar's banner) | `helvar/Bearers`, `client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
-| Ledger animation when any of his fall (one ledger per battlefield) | `client/KeptFx` (reuses `bfb/helvar/client/HelvarFx#ledger`) | |
-| Rogue summon ("Envoy of Helvar") | `helvar/RogueSummon`, `client/KeptFx` | |
-| Helvar's host (army), camps | `helvar/army/*`, `client/ClerkFx`, `HelvarScale` | |
-| The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `helvar/host/*`, `mutantmonsters/host/*`, `legendary/host/*` | `tools/host_mobs/` builds their models/textures |
-| The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `helvar/clone/Ledger`, `SoulClone`, `client/SoulCloneRenderer` | `/groid helvar clone ...` |
-| Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `client/SoulFxRenderer`, `helvar/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
-| The Wisp (friendly helper: warns, marks, shows heat) | `wisp/*`, `client/WispRenderer` | section 7h |
-| The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `helvar/eye/*`, `client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
-| Test command / test films | `lore/LoreCommand`, `client/dev/LoreShots` | `-Pautoshot=lore` / `host` |
+| Helvar's face / short phrase before a line | `helvar/client/HelvarClient` | face cut from his own texture |
+| Banner-bearers (undead with Helvar's banner) | `helvar/Bearers`, `helvar/client/HelvarBannerRender` | `textures/entity/helvar_flag*.png` |
+| Ledger animation when any of his fall (one ledger per battlefield) | `helvar/client/KeptFx` (reuses `compat/bfb/helvar/client/HelvarFx#ledger`) | |
+| Rogue summon ("Envoy of Helvar") | `helvar/RogueSummon`, `helvar/client/KeptFx` | |
+| Helvar's host (army), camps | `helvar/army/*`, `helvar/client/ClerkFx`, `HelvarScale` | |
+| The host's bodies (reused mobs + his gear), War Banners | `army/HostEntities`, `helvar/host/*`, `compat/mutantmonsters/host/*`, `compat/legendary/host/*` | `tools/host_mobs/` builds their models/textures |
+| The Entered (a player killed by soul-drinking becomes a clone that hunts them and is read into his battles) | `helvar/clone/Ledger`, `SoulClone`, `helvar/client/SoulCloneRenderer` | `/groid helvar clone ...` |
+| Soul effects as sprites (streams, danger zones, soul fire), tentacle grabs, aggro, damage cap | `army/SoulFx`, `helvar/client/SoulFxRenderer`, `helvar/host/SoulTentacle`, `army/Aggro`, `army/SoulBlows` | art from Block Factory's Bosses / vanilla (section 7c) |
+| The Wisp (friendly helper: warns, marks, shows heat) | `wisp/*`, `wisp/client/WispRenderer` | section 7h |
+| The Eye, Regard, Ledger at dawn, Heralds, the King stirring (post-Enforcer) | `helvar/eye/*`, `helvar/client/EyeFx`, `LedgerDawnFx`, `DreamFx`, `KingStirFx` | `docs/post_enforcer.md` ("What was built") |
+| Test commands / test films | `helvar/HelvarTestCommands` (`/groid helvar`, `/groid world`), `cinema/dev/LoreShots` | `-Pautoshot=lore` / `host` |
 
-Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`, `LoreCommand`,
+Registered in `GroidCinematics` constructor (`EVENT_BUS.register(...)`): `LoreEvents`, `SanctumWatcher`, `Bearers`, `RogueSummon`,
 `HostDirector`, `Abilities`. Client classes use `@Mod.EventBusSubscriber(value = Dist.CLIENT)` except `LoreTooltips`/`LoreQuotes`, which the constructor
 registers inside a `DistExecutor`.
 
@@ -312,7 +312,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   remain. Say nothing the player can already see.
 * **Drums** are the user's recording (`sounds/host/drums_full.ogg`, `boom1..5.ogg`, cut from the supplied mp3; events `host.drums`,
   `host.boom`). `HostSfx` plays them (by value, nothing registered): the march carries (`drumsFrom`), the Drummer's beats and war-beat use `boom`.
-* **No particles for workings.** `SoulFx` is a small invisible entity drawn by `client/SoulFxRenderer` with sprites: a **stream** (souls
+* **No particles for workings.** `SoulFx` is a small invisible entity drawn by `helvar/client/SoulFxRenderer` with sprites: a **stream** (souls
   flowing victim to caster: Block Factory's Bosses' `particle/knight/souls_*` faces and `spin_soul_*` swooping souls on a thread), a
   **decal** (BFB's `danger_zone` frame, closing in until it lands) and **flame** (vanilla `soul_fire_0` strips standing up). Without BFB the
   vanilla soul sprites stand in. `Telegraphs.fire`, the volley marks, the Drummer's pulse and the Beast's ring use them now.
@@ -408,7 +408,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
   `AttributeMap#save`, so modded attributes come along; item-granted modifiers return by themselves when the clone wears the gear; `helvar_brand`
   is stripped), the arrows they carried and up to five foods/potions with effects. Config: `soulClones`, `soulCloneStrength` (x health and damage),
   `soulCloneFirstMinutes` (5), `soulCloneHuntMinutes` (15).
-* **`SoulClone`** (`HostEntities.SOUL_CLONE`, renderer `client/SoulCloneRenderer`): a player-shaped mob wearing the player's real skin (tab list, else
+* **`SoulClone`** (`HostEntities.SOUL_CLONE`, renderer `helvar/client/SoulCloneRenderer`): a player-shaped mob wearing the player's real skin (tab list, else
   fetched by name), wide or slim body, armour layer, held items, and a faint pale-blue soul layer so it is never taken for the real player. Its attribute
   supplier is the Player's plus every registered attribute, so the snapshot loads whole. **Moveset:** swings the held weapon at the player's attack speed and
   `ENTITY_REACH`, sprints (1.3x), hops into **critical** hits (x1.5 on a falling swing), **raises a shield** (65% of frontal blows, 20-tick cooldown), draws a
@@ -466,7 +466,7 @@ a few mobs a player cuts through, grabs were only particles, the two mutants loo
 
 * **Heat.** A Soul Rider now needs **90** heat (`riderMinHeat`, was 20: about 80-90 kills; a Standard-Bearer is 12). Heat **cools** `heatCoolPerMinute` (1) a minute
   (`SoulRiders#cool`). Existing configs keep their old `riderMinHeat`: edit or delete it.
-* **The Wisp** (`wisp/Wisp`, `Wisps`, `client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
+* **The Wisp** (`wisp/Wisp`, `Wisps`, `wisp/client/WispRenderer`; entity `groidcinematics:wisp`, **not his**: `Abilities#helvars` excludes it): a small blue light the
   ledger never wrote down, on the player's side. Canon-by-inference (confirm): it is a soul that was never *entered*. Body = the shape of Jaden's Wisp, recoloured blue.
   It hovers ahead-left of its player, speaks in a **speech bubble** over its head (synced `SAY`; never in chat), is invulnerable and nobody's target.
   **Summoning** (client particles + `size()`): a soul-ring opens on the ground, two helixes of blue flame wind in, it pops out at tick 34 (overshoot, chime). Leaving shrinks it with a puff.
@@ -594,7 +594,7 @@ client draws it), and permanent attribute modifiers (health `paleRiderHealthMult
 ./gradlew runClient -Pautoshot=lore    # face, bearer + escort, ledger, Sanctum candle, rogue rise (flat world lore_test) -> run/screenshots/lore_*.png
 ./gradlew runClient -Pautoshot=host    # host marching, every unit rising and fighting, one ledger taking three souls, a camp's banners and Standard (flat world host_test) -> host_*.png
 ```
-`client/dev/LoreShots` is the script (steps via `AutoShot.step/wait/cmd/grab`). `-Pautoshot=hostfx` shoots one unit at a time (binder, mutant, charred, revenant, mknight, ossuary), nine frames each, to look at grasps, draws and zones (`fx_<unit>_a..i.png`).
+`cinema/dev/LoreShots` is the script (steps via `AutoShot.step/wait/cmd/grab`). `-Pautoshot=hostfx` shoots one unit at a time (binder, mutant, charred, revenant, mknight, ossuary), nine frames each, to look at grasps, draws and zones (`fx_<unit>_a..i.png`).
 Delete `run/saves/lore_test` or `host_test` before a run
 (leftover mobs persist and will kill the player mid-run). Summoner Scrolls and Jaden's Nether Expansion are `runtimeOnly` in `build.gradle` (jars in
 `libs/`, gitignored) so the dev client can show their summons and the candle; **adding another pack jar needs a `libs/` copy + a `gradle.properties`

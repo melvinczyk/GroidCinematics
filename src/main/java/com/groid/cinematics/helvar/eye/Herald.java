@@ -99,16 +99,24 @@ public final class Herald {
         Data d = data(server);
         if (t >= ROLL_AT && t <= 22000 && Regard.gate(server) && level.getDifficulty() != Difficulty.PEACEFUL) march(level, d);
         for (var en : level.getAllEntities()) if (en instanceof Mob m && m.isAlive() && herald(m)) walk(level, m, now);
-        if (t < ROLL_AT || t > ROLL_END || d.rolledDay == level.getDayTime() / 24000L || CineConfig.HERALD_CHANCE.get() <= 0 || !Regard.gate(server)) return;
+        if (t < ROLL_AT || t > ROLL_END || d.rolledDay == level.getDayTime() / 24000L || CineConfig.HERALD_CHANCE.get() <= 0 || !Regard.gate(server)
+                || level.getDifficulty() == Difficulty.PEACEFUL || server.getTickCount() % 200 != 11) return;            // looked for every 10 s through the window
+        // the night's roll is spent only once someone is out near a village: before, a night with nobody outdoors by one at the first check was lost
+        List<ServerPlayer> ps = new ArrayList<>();
+        List<BlockPos> villages = new ArrayList<>();
+        for (ServerPlayer p : level.players()) {
+            if (!p.isAlive() || p.isSpectator() || p.gameMode.getGameModeForPlayer() == GameType.CREATIVE || !level.canSeeSky(p.blockPosition())) continue;
+            BlockPos village = HostDirector.village(level, p.blockPosition(), 140);
+            if (village == null) continue;
+            ps.add(p);
+            villages.add(village);
+        }
+        if (ps.isEmpty()) return;
         d.rolledDay = level.getDayTime() / 24000L;
         d.setDirty();
-        if (level.getDifficulty() == Difficulty.PEACEFUL || level.random.nextDouble() >= CineConfig.HERALD_CHANCE.get()) return;
-        List<ServerPlayer> ps = new ArrayList<>();
-        for (ServerPlayer p : level.players()) if (p.isAlive() && !p.isSpectator() && p.gameMode.getGameModeForPlayer() != GameType.CREATIVE && level.canSeeSky(p.blockPosition())) ps.add(p);
-        if (ps.isEmpty()) return;
-        ServerPlayer p = ps.get(level.random.nextInt(ps.size()));
-        BlockPos village = HostDirector.village(level, p.blockPosition(), 140);
-        if (village != null) send(level, village, p);
+        if (level.random.nextDouble() >= CineConfig.HERALD_CHANCE.get()) return;
+        int i = level.random.nextInt(ps.size());
+        send(level, villages.get(i), ps.get(i));
     }
 
     /** Every village entered whose night has come is marched on: a host musters at dusk. */

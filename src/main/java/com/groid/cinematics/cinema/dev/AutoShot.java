@@ -38,6 +38,8 @@ import java.util.Set;
 public final class AutoShot {
     private static final String MODE = System.getProperty("groidcine.autoshot", "");
     private static final boolean ENABLED = !MODE.isEmpty() && !MODE.equals("false");
+    /** Keep the HUD in frames (F1 off), for shots that are about subtitles or other overlays. */
+    private static final boolean SHOW_GUI = Boolean.getBoolean("groidcine.autoshotgui");
     /** The test world (a boss mod may ask for its own, and for it flat). */
     public static String world = "cine_shots";
     public static boolean flat;
@@ -135,7 +137,10 @@ public final class AutoShot {
         if (tick % 100 == 0) GroidCinematics.LOG.info("[autoshot] at {} in {}", mc.player.position(), mc.level.dimension().location());
         if (mc.getSingleplayerServer() == null) return;
         tick++;
-        if (tick == 1) plan();
+        if (tick == 1) {
+            if (!SHOW_GUI) mc.options.hideGui = true;           // F1 from the start: frames without hotbar and chat (-Pautoshotgui keeps them; a plan may still show it per shot)
+            plan();
+        }
         shoot(mc);
         if (tick < waitUntil || STEPS.isEmpty()) return;
         ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());

@@ -140,9 +140,9 @@ public final class Eye {
             if (!CineConfig.EYE_ENABLED.get() || CineConfig.EYE_CHANCE.get() <= 0 || !Regard.gate(server)) return;
             long t = tod(level), day = level.getDayTime() / 24000L;
             if (t < ROLL_AT || t > ROLL_END || d.rolledDay == day) return;                 // once a night, early in it
+            if (level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;   // not spent until someone is there to see it
             d.rolledDay = day;
             d.setDirty();
-            if (level.getDifficulty() == Difficulty.PEACEFUL || prey(level).isEmpty()) return;
             if (level.random.nextDouble() < CineConfig.EYE_CHANCE.get()) start(server);
             return;
         }
