@@ -10,7 +10,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid boss tremor spawn|wake|ultra|death}: one risen near you as a natural spawn would; the nearest boss
+ * {@code /groid boss tremor spawn|wake|ultra|death|move <tail|stomp|rush|grab|beam>|hp <percent>}: one risen near you as a natural spawn would; the nearest boss
  * Tremorzilla (within 160 blocks) made to rise again, pushed into Ultra, or killed, for testing.
  */
 public final class TremorCommands {
@@ -38,6 +38,17 @@ public final class TremorCommands {
                     TremorBoss.startUltra(ctx.getSource().getLevel(), m);
                     return 1;
                 }))
+                .then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    if (m == null) return 0;
+                    return TremorAttacks.force(m, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")) ? 1 : 0;
+                })))
+                .then(Commands.literal("hp").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    if (m == null) return 0;
+                    m.setHealth(m.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
+                    return 1;
+                })))
                 .then(Commands.literal("death").executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;

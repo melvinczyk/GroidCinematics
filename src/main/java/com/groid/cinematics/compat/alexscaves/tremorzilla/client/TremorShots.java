@@ -56,4 +56,67 @@ public final class TremorShots {
         AutoShot.wait(40);
         GroidCinematics.LOG.info("[autoshot] tremor filmed");
     }
+
+    /** Dev: AutoShot's {@code tremorfight} mode: it rises, then each phase and each move, a frame every 20 ticks. */
+    public static void fightPlan() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + Y + " " + (Z - 48) + " " + (X + 48) + " " + Y + " " + (Z + 48) + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + (Y + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (Y + 40) + " " + (Z + 48) + " minecraft:air");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 45) + ".5 180 5");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene("tremor_wake");
+        AutoShot.wait(40);
+        int[] n = {0};
+        String[] phase1 = {"tail", "stomp", "rush"};
+        for (String mv : phase1) frames(n, "groid boss tremor move " + mv, 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid boss tremor hp 60");
+            return true;
+        });
+        AutoShot.wait(80);
+        for (String mv : new String[]{"grab", "beam", "stomp"}) frames(n, "groid boss tremor move " + mv, 8);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid boss tremor hp 30");
+            return true;
+        });
+        AutoShot.waitScene("tremor_ultra");
+        AutoShot.wait(40);
+        for (String mv : new String[]{"rush", "grab", "beam"}) frames(n, "groid boss tremor move " + mv, 8);
+        GroidCinematics.LOG.info("[autoshot] tremor fight filmed");
+    }
+
+    private static void frames(int[] n, String cmd, int count) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, cmd);
+            return true;
+        });
+        for (int i = 0; i < count; i++) {
+            final String name = "tremorfight_" + String.format("%02d", n[0]++);
+            AutoShot.wait(20);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
+        AutoShot.wait(60);
+    }
 }

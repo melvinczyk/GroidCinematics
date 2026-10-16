@@ -54,6 +54,19 @@ public final class TremorAttacks {
         if (event.getEntity() instanceof TremorzillaEntity m && TremorBoss.isBoss(m) && staggered(m)) event.setAmount(event.getAmount() * 1.5F);
     }
 
+    /** Dev: start the named move now ({@code /groid boss tremor move}). False if the name is unknown. */
+    static boolean force(TremorzillaEntity m, String name) {
+        try {
+            State s = STATES.computeIfAbsent(m, k -> new State());
+            s.move = Move.valueOf(name.toUpperCase(java.util.Locale.ROOT));
+            s.t = 0;
+            s.staggerUntil = 0;
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     /** Runs a move or picks one. True while it is busy with one (the caller leaves its own steering alone). */
     static boolean tick(ServerLevel level, TremorzillaEntity m, @Nullable LivingEntity target, int phase) {
         State s = STATES.computeIfAbsent(m, k -> new State());

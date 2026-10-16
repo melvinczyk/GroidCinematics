@@ -596,6 +596,15 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("tremorfight")) {
+            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.fightPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("luxfight")) {
             com.groid.cinematics.compat.alexscaves.lux.client.LuxShots.fightPlan();
             step((mc, p) -> {
