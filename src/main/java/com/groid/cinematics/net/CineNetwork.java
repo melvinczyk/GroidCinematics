@@ -122,6 +122,7 @@ public final class CineNetwork {
             b.writeByte(m.move());
             b.writeVarInt(m.ticks());
         }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(28, SealBoxes.class, (m, b) -> b.writeVarIntArray(m.boxes()), b -> new SealBoxes(b.readVarIntArray()), SealBoxes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -378,6 +379,14 @@ public final class CineNetwork {
     }
 
     /** A boss weapon's move ({@code weapon} its item id and form, "id#form") is ready again in {@code ticks} (the holder's HUD). */
+    /** The boxes (minX, minY, minZ, maxX, maxY, maxZ each) of Azazel's mansion that this player may not enter: the client draws the border around them. Empty clears it. */
+    public record SealBoxes(int[] boxes) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.client.SealVeil.set(boxes)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
     public record WeaponCd(String weapon, int move, int ticks) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.weapon.client.WeaponHud.cooldown(weapon, move, ticks)));
