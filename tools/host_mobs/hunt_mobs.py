@@ -116,31 +116,24 @@ def lance_anims():
 # ---------------------------------------------------------------------------------------------------------------- Seeker Drone
 
 def seeker_drone():
+    """The Wandering Eye as the mod draws it (its eye cube, its shell and its wire ring, at full size; the entity scales it down), made a Seeker by a cream
+    brow plate over the lid, a lantern on a short antenna and a cream chin plate. Nothing else: the Eye is already right."""
     m = atlas.Model('seeker_drone', 128)
     m.painter = 'paint_hunt'
     m.bone('drone', None, [0, 0, 0])
-    m.bone('body', 'drone', [0, 9, 0])
-    block(m, 'body', 0, 5, 0, 8, 8, 4, 'eye_eye')                          # the Wandering Eye's own cube, at 80%
-    block(m, 'body', 0, 5.5, 1.6, 7, 7, 4, 'guard_cloth')                  # the dark under-cloth behind it
-    for sx in (1, -1):                                                    # cream cheek plates cup the eye
-        block(m, 'body', sx * 4.6, 5.2, 0, 1.6, 7.6, 6.4, 'guard_cloth')
-    block(m, 'body', 0, 12.6, -0.4, 8, 1.4, 6, 'guard_cloth')
-    block(m, 'body', 0, 3.6, -0.4, 8, 1.4, 6, 'guard_cloth')
-    m.bone('ring1', 'body', [0, 9, 0])
-    block(m, 'ring1', 0, 8, 0, 16, 3, 16, 'eye_ring')                      # its wire rings
-    m.bone('ring2', 'body', [0, 9, 0])
-    block(m, 'ring2', 0, 0.4, 0, 8, 3, 8, 'eye_shell')
-    m.bone('brow', 'body', [0, 14, 2])
-    block(m, 'brow', 0, 14, 0.3, 10, 2, 7, 'drifter_head')                 # a cream brow plate from the Drifter's head
-    for side, sx in (('l', 1), ('r', -1)):
-        n = 'fin_' + side
-        m.bone(n, 'body', [sx * 5.4, 8, 0.5])
-        m.cube(n, [sx * 5.4 - (0 if sx > 0 else 5.5), 7.4, -1.5], [5.5, 1.5, 4], 'drifter_cannon', 0.0, [0, -sx * 22, -sx * 8], [sx * 5.4, 8, 0.5])
-    m.bone('ant', 'body', [0, 14, 2])
-    block(m, 'ant', 0, 16, 2.4, 1, 4, 1, 'drifter_cannon')
-    block(m, 'ant', 0, 20, 2.4, 2, 2, 2, 'lantern')
-    m.bone('jet', 'body', [0, 9, 2])
-    block(m, 'jet', 0, 7.5, 3.6, 3, 3, 2.6, 'drifter_core')
+    m.bone('body', 'drone', [0, 10, 0])
+    block(m, 'body', 0, 5, 0, 10, 10, 5, 'eye_eye')
+    m.bone('ring1', 'body', [0, 10, 0])
+    block(m, 'ring1', 0, 8.5, 0, 20, 3, 20, 'eye_ring')
+    m.bone('ring2', 'body', [0, 10, 0])
+    block(m, 'ring2', 0, 1.5, 0, 10, 3, 10, 'eye_shell')
+    m.bone('brow', 'body', [0, 15, 2])
+    block(m, 'brow', 0, 15, 0, 12, 2, 8, 'drifter_head')
+    m.bone('chin', 'body', [0, 5, 2])
+    block(m, 'chin', 0, 3.4, 0, 8, 1.6, 6, 'drifter_head')
+    m.bone('ant', 'body', [0, 17, 1])
+    block(m, 'ant', 0, 17, 1.4, 1.2, 4, 1.2, 'drifter_cannon')
+    block(m, 'ant', 0, 21, 1.4, 2.4, 2.4, 2.4, 'lantern')
     return m
 
 
@@ -150,113 +143,34 @@ def drone_anims():
         'drone': {'position': _cyc(2.0, 8, lambda p: [0, _r(0.8 * math.sin(p * T)), 0])},
         'ring1': {'rotation': _cyc(2.0, 8, lambda p: [0, _r(p * 360), 0])},
         'ring2': {'rotation': _cyc(2.0, 8, lambda p: [0, _r(-p * 360), 0])},
-        'fin_l': {'rotation': _cyc(2.0, 8, lambda p: [0, 0, _r(-10 * math.sin(p * T * 2))])},
-        'fin_r': {'rotation': _cyc(2.0, 8, lambda p: [0, 0, _r(10 * math.sin(p * T * 2))])},
-        'ant': {'rotation': _cyc(2.0, 8, lambda p: [_r(8 * math.sin(p * T)), 0, _r(5 * math.sin(p * T + 1))])},
-        'jet': {'scale': _cyc(2.0, 8, lambda p: [1, 1, _r(1 + 0.3 * math.sin(p * T * 4))])}}}
+        'ant': {'rotation': _cyc(2.0, 8, lambda p: [_r(7 * math.sin(p * T)), 0, _r(5 * math.sin(p * T + 1))])}}}
     move = {'loop': True, 'animation_length': 0.8, 'bones': {
-        'body': {'rotation': _cyc(0.8, 8, lambda p: [18, 0, _r(4 * math.sin(p * T))])},
+        'body': {'rotation': _cyc(0.8, 8, lambda p: [14, 0, _r(4 * math.sin(p * T))])},
         'ring1': {'rotation': _cyc(0.8, 8, lambda p: [0, _r(p * 720), 0])},
         'ring2': {'rotation': _cyc(0.8, 8, lambda p: [0, _r(-p * 720), 0])},
-        'fin_l': {'rotation': _cyc(0.8, 8, lambda p: [0, 0, _r(-18 * math.sin(p * T * 2))])},
-        'fin_r': {'rotation': _cyc(0.8, 8, lambda p: [0, 0, _r(18 * math.sin(p * T * 2))])},
-        'jet': {'scale': _kf([(0, [1, 1, 1.8]), (0.8, [1, 1, 1.8])])}}}
+        'ant': {'rotation': _cyc(0.8, 8, lambda p: [_r(-14 + 5 * math.sin(p * T)), 0, 0])}}}
     scan = {'animation_length': 3.0, 'bones': {
         'ring1': {'rotation': _kf([(0, [0, 0, 0]), (3.0, [0, 1440, 0])]),
-                  'scale': _kf([(0, [1, 1, 1]), (0.5, [1.25, 1, 1.25]), (2.6, [1.25, 1, 1.25]), (3.0, [1, 1, 1])])},
+                  'scale': _kf([(0, [1, 1, 1]), (0.5, [1.2, 1, 1.2]), (2.6, [1.2, 1, 1.2]), (3.0, [1, 1, 1])])},
         'ring2': {'rotation': _kf([(0, [0, 0, 0]), (3.0, [0, -1440, 0])]),
                   'scale': _kf([(0, [1, 1, 1]), (0.5, [1.5, 1, 1.5]), (2.6, [1.5, 1, 1.5]), (3.0, [1, 1, 1])])},
-        'brow': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [-40, 0, 0]), (2.6, [-40, 0, 0]), (3.0, [0, 0, 0])])},
-        'body': {'scale': _kf([(0, [1, 1, 1]), (2.6, [1.15, 1.15, 1.15]), (3.0, [1, 1, 1])])},
-        'ant': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [-25, 0, 0]), (2.6, [-25, 0, 0]), (3.0, [0, 0, 0])])}}}
+        'brow': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [-35, 0, 0]), (2.6, [-35, 0, 0]), (3.0, [0, 0, 0])])},
+        'chin': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [25, 0, 0]), (2.6, [25, 0, 0]), (3.0, [0, 0, 0])])},
+        'body': {'scale': _kf([(0, [1, 1, 1]), (2.6, [1.12, 1.12, 1.12]), (3.0, [1, 1, 1])])}}}
     death = {'animation_length': 1.0, 'bones': {
-        'drone': {'position': _kf([(0, [0, 0, 0]), (1.0, [0, -8, 0])]), 'rotation': _kf([(0, [0, 0, 0]), (1.0, [60, 0, 90])])},
+        'drone': {'position': _kf([(0, [0, 0, 0]), (1.0, [0, -9, 0])]), 'rotation': _kf([(0, [0, 0, 0]), (1.0, [60, 0, 90])])},
         'ring1': {'scale': _kf([(0, [1, 1, 1]), (0.8, [0.01, 0.01, 0.01])])},
         'ring2': {'scale': _kf([(0, [1, 1, 1]), (0.8, [0.01, 0.01, 0.01])])},
-        'brow': {'rotation': _kf([(0, [0, 0, 0]), (0.4, [-60, 0, 0])])},
-        'fin_l': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [0, 0, -50])])},
-        'fin_r': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [0, 0, 50])])}}}
+        'brow': {'rotation': _kf([(0, [0, 0, 0]), (0.4, [-55, 0, 0])])}}}
     return {'animation.seeker_drone.idle': idle, 'animation.seeker_drone.move': move, 'animation.seeker_drone.scan': scan,
             'animation.seeker_drone.death': death}
-
-
-# ---------------------------------------------------------------------------------------------------------------- Rift Lurker
-
-def rift_lurker():
-    """A low crawler that climbs out of the rift a Pursuer opens: a cream-plated carapace over a black belly, four fluted legs, a maw of cream blades
-    and one Wandering Eye in front, a wire ring for a tail."""
-    m = atlas.Model('rift_lurker', 128)
-    m.painter = 'paint_hunt'
-    m.bone('lurker', None, [0, 0, 0])
-    m.bone('body', 'lurker', [0, 9, 0])
-    block(m, 'body', 0, 6, 0, 14, 5, 22, 'guard_cloth')                    # the belly
-    block(m, 'body', 0, 10, 1, 16, 4, 22, 'drifter_head')                  # the carapace
-    block(m, 'body', 0, 14, 2, 12, 2, 16, 'drifter_head')
-    for z in (-2, 3, 8):                                                  # ribs of the Drifter's cannon along the back
-        block(m, 'body', 0, 16, z, 5, 2, 2.4, 'drifter_cannon')
-    m.bone('head', 'body', [0, 10, -10])
-    block(m, 'head', 0, 6, -14, 10, 8, 8, 'drifter_head')
-    block(m, 'head', 0, 7, -18.4, 6, 6, 1.6, 'eye_eye')                    # the Wandering Eye's face, a single eye
-    m.bone('jaw', 'head', [0, 6, -12])
-    block(m, 'jaw', -2.6, 3, -17, 1.8, 3, 5, 'drifter_cannon')
-    block(m, 'jaw', 2.6, 3, -17, 1.8, 3, 5, 'drifter_cannon')
-    block(m, 'jaw', 0, 3.4, -18, 3, 2, 3, 'drifter_core')
-    for name, x, z in (('leg_fl', 8, -7), ('leg_fr', -8, -7), ('leg_bl', 8, 7), ('leg_br', -8, 7)):
-        sx = 1 if x > 0 else -1
-        m.bone(name, 'body', [x, 9, z])
-        block(m, name, x + sx * 1.5, 5, z, 3, 5, 3, 'drifter_cannon')       # the upper leg, splayed out
-        m.bone(name + '2', name, [x + sx * 3, 5, z])
-        block(m, name + '2', x + sx * 3, 0, z, 3, 5, 3, 'drifter_cannon')   # the lower leg
-        block(m, name + '2', x + sx * 3, 0, z - 0.8, 4, 1.4, 4.6, 'drifter_head')   # the cream foot
-    m.bone('tail', 'body', [0, 11, 11])
-    block(m, 'tail', 0, 10, 15, 3, 3, 8, 'drifter_cannon')
-    m.bone('tail_ring', 'tail', [0, 11, 19])
-    block(m, 'tail_ring', 0, 9.5, 19, 10, 2, 10, 'drifter_ring')
-    return m
-
-
-def lurker_anims():
-    T = math.tau
-    legs = ('fl', 'fr', 'bl', 'br')
-    phase = {'fl': 0.0, 'br': 0.0, 'fr': 0.5, 'bl': 0.5}
-
-    def gait(L, n, swing):
-        out = {}
-        for k in legs:
-            out['leg_' + k] = {'rotation': _cyc(L, n, lambda p, k=k: [_r(swing * math.sin((p + phase[k]) * T)), 0, 0])}
-            out['leg_' + k + '2'] = {'rotation': _cyc(L, n, lambda p, k=k: [_r(max(0, swing * 0.9 * math.cos((p + phase[k]) * T))), 0, 0])}
-        return out
-    idle = {'loop': True, 'animation_length': 3.0, 'bones': {
-        'body': {'position': _cyc(3.0, 8, lambda p: [0, _r(0.3 * math.sin(p * T)), 0])},
-        'head': {'rotation': _cyc(3.0, 8, lambda p: [_r(3 * math.sin(p * T)), _r(8 * math.sin(p * T + 1)), 0])},
-        'jaw': {'rotation': _cyc(3.0, 8, lambda p: [_r(5 + 3 * math.sin(p * T * 2)), 0, 0])},
-        'tail': {'rotation': _cyc(3.0, 8, lambda p: [0, _r(14 * math.sin(p * T)), 0])},
-        'tail_ring': {'rotation': _cyc(3.0, 8, lambda p: [0, _r(p * 360), 0])}}}
-    walk = {'loop': True, 'animation_length': 0.9, 'bones': {
-        'body': {'position': _cyc(0.9, 8, lambda p: [0, _r(-0.4 * abs(math.sin(p * T * 2))), 0]), 'rotation': _cyc(0.9, 8, lambda p: [0, 0, _r(2 * math.sin(p * T))])},
-        'head': {'rotation': _cyc(0.9, 8, lambda p: [_r(-4 + 2 * math.sin(p * T * 2)), _r(5 * math.sin(p * T)), 0])},
-        'tail': {'rotation': _cyc(0.9, 8, lambda p: [0, _r(18 * math.sin(p * T + 1)), 0])},
-        'tail_ring': {'rotation': _cyc(0.9, 8, lambda p: [0, _r(p * 720), 0])},
-        **gait(0.9, 12, 32)}}
-    attack = {'animation_length': 0.7, 'bones': {
-        'body': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [-14, 0, 0]), (0.4, [10, 0, 0]), (0.7, [0, 0, 0])]),
-                 'position': _kf([(0, [0, 0, 0]), (0.25, [0, -1.5, 3]), (0.4, [0, 0, -5]), (0.7, [0, 0, 0])])},
-        'jaw': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [30, 0, 0]), (0.4, [-8, 0, 0]), (0.7, [0, 0, 0])])},
-        'head': {'rotation': _kf([(0, [0, 0, 0]), (0.25, [-12, 0, 0]), (0.4, [14, 0, 0]), (0.7, [0, 0, 0])])}}}
-    death = {'animation_length': 1.2, 'bones': {
-        'body': {'position': _kf([(0, [0, 0, 0]), (1.2, [0, -6, 0])]), 'rotation': _kf([(0, [0, 0, 0]), (0.5, [0, 0, 25]), (1.2, [0, 0, 80])])},
-        'jaw': {'rotation': _kf([(0, [0, 0, 0]), (0.5, [34, 0, 0])])},
-        'tail_ring': {'scale': _kf([(0, [1, 1, 1]), (1.0, [0.01, 0.01, 0.01])])},
-        **{'leg_' + k: {'rotation': _kf([(0, [0, 0, 0]), (1.2, [(-40 if k[0] == 'f' else 40), 0, 0])])} for k in legs}}}
-    return {'animation.rift_lurker.idle': idle, 'animation.rift_lurker.walk': walk, 'animation.rift_lurker.attack': attack,
-            'animation.rift_lurker.death': death}
 
 
 def main():
     geo_dir, tex_dir = os.path.join(ROOT, 'geo/entity/hunt'), os.path.join(ROOT, 'textures/entity/hunt')
     adir = os.path.join(ROOT, 'animations/entity/hunt')
     os.makedirs(adir, exist_ok=True)
-    for model, anims in ((sky_lance(), lance_anims()), (seeker_drone(), drone_anims()), (rift_lurker(), lurker_anims())):
+    for model, anims in ((sky_lance(), lance_anims()), (seeker_drone(), drone_anims())):
         tex, _ = model.write(None, geo_dir, tex_dir)
         with open(os.path.join(adir, model.ident + '.animation.json'), 'w') as f:
             json.dump({'format_version': '1.8.0', 'animations': anims}, f, indent=1)

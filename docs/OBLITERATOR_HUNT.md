@@ -73,7 +73,6 @@ brightest lime. The first attempt flat-coloured everything and was wrong.
 source cube (`paint_hunt.py`: Drifter head, cannon, muzzle and ring; the Eye's face, shell and ring; the Guard's cloth; the Lantern), scaled nearest-neighbour: no flat or generated colour.
 - **Sky Lance**: built like a Drifter cannon: cream stepped base, fluted column, cream collars, two turning wire rings, a cream head block with the Eye's iris, four fluted prongs with lantern tips and a
   lantern core; four cored shards circle the foot. Idle, charge, fire, spawn, death.
-- **Seeker Drone**: the Wandering Eye's own cube and wire rings at 80%, a cream brow plate (it lifts when scanning), fluted fins, an antenna ending in a lantern, a dark-cored thruster. Idle, move, scan, death.
-- **Rift Lurker**: a low crawler that climbs out of a Pursuer's rift: cream-plated carapace over the Guard's black belly, Drifter-cannon ribs and legs with cream feet, a maw of fluted blades around a single Wandering Eye, a wire ring for a tail. Idle, walk, attack, death.
-Every cream texel is eased 22% toward the mod's teal so nothing washes out. The drone's housing is the Guard's dark cloth so the lit iris reads.
+- **Seeker Drone**: the Wandering Eye exactly as the mod draws it (eye cube, shell, wire ring), made a Seeker by a cream brow plate over the lid (it lifts when scanning), a chin plate and a lantern on a short antenna. Idle, move, scan, death.
+Every cream texel is eased 22% toward the mod's teal so nothing washes out.
 Preview: `MOB=sky_lance|seeker_drone|rift_lurker python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`. **Models only: no entity classes, renderers or behaviour yet.**
