@@ -40,6 +40,12 @@ public final class WispFights {
 
     private WispFights() {}
 
+    /** Helvar rises into his second (1) or third (2) life. */
+    public static void helvarLife(ServerPlayer p, int life) {
+        if (life == 1) Wisps.remark(p, 1.0, 5, "He's up again. Watch the banners.", "He cheated death. Again.");
+        else Wisps.remark(p, 1.0, 5, "His soul, in his own steel. Careful.", "The Echo. His last life.");
+    }
+
     private static boolean isBoss(LivingEntity e) {
         return WispBosses.bossLike(e);
     }
@@ -74,7 +80,11 @@ public final class WispFights {
             Fight f = touch(p, src);
             f.taken += e.getAmount();
             f.minFrac = Math.min(f.minFrac, Math.max(0, (p.getHealth() - e.getAmount()) / p.getMaxHealth()));
-        } else if (e.getSource().getEntity() instanceof ServerPlayer p && foe(victim)) touch(p, victim);
+            if (isBoss(src)) WispBossTalk.hit(p, src);
+        } else if (e.getSource().getEntity() instanceof ServerPlayer p && foe(victim)) {
+            touch(p, victim);
+            if (isBoss(victim)) WispBossTalk.hit(p, victim);
+        }
     }
 
     /** Are they in a fight right now (hit or hit back within the last eight seconds)? */
@@ -93,6 +103,11 @@ public final class WispFights {
         WispRecall.event(p, "boss", name);
         WispPlaces.boss(p, name, dead.blockPosition());                                     // where it happened, to remember when they pass by
         WispNews.add(p, "boss", name);
+        if (WispBossTalk.death(p, dead)) {
+            if (f != null) FIGHTS.remove(p.getUUID());
+            WispCare.bossKill(p, name, f == null ? -1 : (now - f.start) / 20, f != null && f.taken < 1);
+            return true;
+        }
         if (f == null || now - f.last > END) {
             Wisps.remark(p, 0.9, 20, name + " is down. I blinked and missed it.", name + ", gone. Well done.");
             WispCare.bossKill(p, name, -1, false);

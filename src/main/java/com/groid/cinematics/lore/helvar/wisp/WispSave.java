@@ -89,7 +89,9 @@ public final class WispSave {
         p.containerMenu.broadcastChanges();
         p.awardStat(Stats.ITEM_USED.get(Items.TOTEM_OF_UNDYING));
         CriteriaTriggers.USED_TOTEM.trigger(p, spent);
-        level.broadcastEntityEvent(p, (byte) 35);                             // the pop itself: the petals and the sound, on every client
+        level.broadcastEntityEvent(p, (byte) 35);                             // the pop itself: the petals, the sound and the totem on screen, on every client
+        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.4, 0.8, 0.4, 0.5);   // in case the client event is lost: the same petals, sent from here
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.TOTEM_USE, net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
         CompoundTag d = p.getPersistentData();
         d.putBoolean(OWED, true);
         d.putLong(AT, level.getGameTime());

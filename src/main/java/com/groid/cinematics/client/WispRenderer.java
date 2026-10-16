@@ -81,6 +81,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
     @Override
     public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
+        if (ClientScenes.running()) return;
         Vec3 d = w.orbitShift(partial);
         if (d == null) {
             super.render(w, yaw, partial, ps, buffers, light);
@@ -126,7 +127,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     private static void bubbles(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
+        if (mc.level == null || ClientScenes.running()) return;
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         Vec3 cam = e.getCamera().getPosition();
         boolean any = false;

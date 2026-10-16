@@ -30,6 +30,7 @@ public final class AlexCavesCompat {
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(LuxDirector.class);
         com.groid.cinematics.armor.power.Powers.register("lux", new com.groid.cinematics.alexscaves.lux.LuxPower());
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.alexscaves.lux.LuxFight.class);
         CineCommand.branch(LuxCommands::register);
         MinecraftForge.EVENT_BUS.register(TremorBoss.class);
         MinecraftForge.EVENT_BUS.register(TremorSpawner.class);

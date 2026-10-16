@@ -32,6 +32,16 @@ public final class LuxDirector {
 
     private LuxDirector() {}
 
+    /** The Luxtructosauruses loaded, for {@link LuxFight}. */
+    static java.util.List<LuxtructosaurusEntity> tracked() {
+        return new ArrayList<>(TRACKED);
+    }
+
+    /** True while one of our scenes holds it (no attacks then). */
+    static boolean busy(LuxtructosaurusEntity m) {
+        return m.getPersistentData().contains(HELD) || inScene(m);
+    }
+
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof LuxtructosaurusEntity m) || !(event.getLevel() instanceof ServerLevel)) return;
@@ -50,7 +60,7 @@ public final class LuxDirector {
                 continue;
             }
             Animation a = m.getAnimation();
-            if (m.getPersistentData().contains(HELD) || inScene(m) || m.getAnimationTick() > 3) continue;
+            if (m.getPersistentData().contains(HELD) || m.getPersistentData().getBoolean(LuxFight.MOVE) || inScene(m) || m.getAnimationTick() > 3) continue;
             if (a == LuxtructosaurusEntity.ANIMATION_SUMMON && m.isAlive()) startWake(level, m);
             else if (a == LuxtructosaurusEntity.ANIMATION_ROAR && m.isAlive()) startRage(level, m);
             else if (a == LuxtructosaurusEntity.ANIMATION_EPIC_DEATH) startDeath(level, m);
