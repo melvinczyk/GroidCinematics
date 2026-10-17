@@ -1929,8 +1929,8 @@ final class LoreShots {
         cmd("tp @s 0.5 -60 0.5 0 5", "groid altar start");
         AutoShot.wait(760);
         shot("age2_altar_wide.png", "tp @s 26.5 -50 18.5 facing 8.5 -56 0.5", 20);
-        shot("age2_altar_statue.png", "tp @s 14.5 -54 5.5 facing 8.5 -52 0.5", 20);
-        shot("age2_altar_column.png", "tp @s 22.5 -57 6.5 facing 18.5 -56 4.5", 20);
+        shot("age2_altar_statue.png", "tp @s 8.5 -51 14.5 facing 8.5 -51.5 0.5", 20);
+        shot("age2_altar_column.png", "tp @s 26.5 -55 10.5 facing 18.5 -56 4.5", 20);
         cmd("groid pilgrim");
         AutoShot.wait(100);
         shot("age2_pilgrim.png", "tp @s 0.5 -50 -30.5 facing 8.5 -58 0.5", 20);
@@ -1949,9 +1949,29 @@ final class LoreShots {
         cmd("groid caravan status", "groid caravan end", "kill @e[type=!player]");
         AutoShot.wait(20);
         // the sky wheel
-        cmd("execute in minecraft:the_nether run tp @s 0.5 132 0.5 -90 -20", "groid azazel wheel 4");
-        AutoShot.wait(80);
-        shot("age2_wheel.png", "groid azazel wheel 4", 20);
+        cmd("execute in minecraft:the_nether run tp @s 0.5 132 0.5 -90 -12");
+        AutoShot.wait(400);
+        shot("age2_wheel.png", "groid azazel wheel 4", 40);
+    }
+
+    /** Autoshot {@code paimonwheel}: only the sky wheel, in the Nether, after the terrain has loaded. */
+    static void wheelPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamemode creative", "time set midnight", "tp @s 0.5 -55 0.5 -90 -12");   // the Overworld test world (its Nether stalls the server)
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {                                         // straight to the server: the wheel 200 east, 4 left
+            var server = mc.getSingleplayerServer();
+            if (server != null) server.execute(() -> {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp != null) com.groid.cinematics.compat.azazel.SkyWheel.force(sp, new com.groid.cinematics.compat.azazel.SkyWheel.Show(true, (int) sp.getX() + 200, (int) sp.getZ(), 4, true));
+            });
+            return true;
+        });
+        AutoShot.wait(40);
+        shot("age2_wheel.png", null, 10);
+        cmd("tp @s 0.5 -55 0.5 -90 -30");
+        AutoShot.wait(20);
+        shot("age2_wheel_low.png", null, 10);
     }
 
     /** Autoshot {@code paimonscenes}: his three scenes (door, rebirth, ash), four frames each, then his newest workings (Starfall Chain; Crown Breaker on a pillar). */

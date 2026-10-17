@@ -31,19 +31,28 @@ public final class SkyWheel {
     private static final ResourceLocation MANSION = new ResourceLocation("netherman", "mansion_nether");
     private static final Map<UUID, BlockPos> FOUND = new HashMap<>();
     private static final Map<UUID, Long> LOOKED = new HashMap<>();
+    /** Dev ({@code /groid azazel wheel <n>}): a wheel shown to this player wherever they are in the Nether, in place of the Mansion's. */
+    private static final Map<UUID, Show> FORCED = new HashMap<>();
+
+    public static void force(ServerPlayer p, Show s) {
+        FORCED.put(p.getUUID(), s);
+        CineNetwork.send(p, s);
+    }
 
     private SkyWheel() {}
 
-    public record Show(boolean on, int x, int z, int left) {
+    /** {@code anywhere}: dev only, shown in any dimension (the real wheel is the Nether's). */
+    public record Show(boolean on, int x, int z, int left, boolean anywhere) {
         public void encode(FriendlyByteBuf b) {
             b.writeBoolean(on);
             b.writeInt(x);
             b.writeInt(z);
             b.writeVarInt(left);
+            b.writeBoolean(anywhere);
         }
 
         public static Show decode(FriendlyByteBuf b) {
-            return new Show(b.readBoolean(), b.readInt(), b.readInt(), b.readVarInt());
+            return new Show(b.readBoolean(), b.readInt(), b.readInt(), b.readVarInt(), b.readBoolean());
         }
 
         public void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -56,8 +65,13 @@ public final class SkyWheel {
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 100 != 0) return;
         boolean on = CineConfig.SKY_WHEEL.get() && p.level().dimension() == Level.NETHER && !AzazelLedger.has(p.getServer(), AzazelLedger.CHARIOT_DEAD);
+        Show forced = FORCED.get(p.getUUID());
+        if (forced != null) {
+            CineNetwork.send(p, forced);
+            return;
+        }
         BlockPos at = on ? mansion(p) : null;
-        CineNetwork.send(p, at == null ? new Show(false, 0, 0, 0) : new Show(true, at.getX(), at.getZ(), ApexGate.apexLeft(p)));
+        CineNetwork.send(p, at == null ? new Show(false, 0, 0, 0, false) : new Show(true, at.getX(), at.getZ(), ApexGate.apexLeft(p), false));
     }
 
     private static BlockPos mansion(ServerPlayer p) {

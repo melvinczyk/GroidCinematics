@@ -229,8 +229,8 @@ final class Shrine {
     private static void braziers(ServerLevel ow, Calling.Site s) {
         for (int sx = -1; sx <= 1; sx += 2)
             for (int sz = -1; sz <= 1; sz += 2) {
-                place(ow, s, at(s, 3 * sx, 2, 3 * sz), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-                Calling.put(ow, s, at(s, 3 * sx, 3, 3 * sz), Blocks.CAMPFIRE.defaultBlockState());
+                Calling.put(ow, s, at(s, 3 * sx, 2, 3 * sz), Blocks.NETHERRACK.defaultBlockState());       // an eternal flame: no campfire smoke
+                Calling.put(ow, s, at(s, 3 * sx, 3, 3 * sz), Blocks.FIRE.defaultBlockState());
             }
         ow.playSound(null, s.pos, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 2F, 0.6F);
     }

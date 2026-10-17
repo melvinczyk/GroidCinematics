@@ -55,8 +55,8 @@ public final class AzazelCommands {
                 .then(Commands.literal("wheel")                   // the sky wheel, shown to you 200 blocks east with this count (dev; the real one follows the Mansion)
                         .then(Commands.argument("left", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 99)).executes(ctx -> {
                             var p = ctx.getSource().getPlayerOrException();
-                            com.groid.cinematics.core.net.CineNetwork.send(p, new SkyWheel.Show(true, (int) p.getX() + 200, (int) p.getZ(),
-                                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "left")));
+                            SkyWheel.force(p, new SkyWheel.Show(true, (int) p.getX() + 200, (int) p.getZ(),
+                                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "left"), true));
                             return 1;
                         })))
                 .then(Commands.literal("seal")                    // the mansion's border, world-wide

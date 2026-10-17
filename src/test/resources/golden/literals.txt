@@ -235,7 +235,7 @@
 1	 frames: keyboard, click or breath)
 1	 free slot
 1	 free. A chest of yours is close (
-1	 from 
+2	 from 
 1	 full.
 1	 gift, 
 1	 goes into 
@@ -453,7 +453,7 @@
 1	 ticks, cover 
 1	 timers already. Say 'cancel my timers' first, or wait for one to go off.
 1	 timers.
-2	 to 
+3	 to 
 1	 to a stack)
 1	 to get 
 1	 to go 
@@ -462,6 +462,7 @@
 1	 up.
 2	 uses left.
 1	 voice
+1	 walking
 1	 water above 
 1	 wet
 1	 where it is. Try a cookie.
@@ -720,7 +721,7 @@
 7	+
 1	+-*/^
 7	,
-65	, 
+66	, 
 2	, about 
 1	, above you
 5	, and 
@@ -781,7 +782,7 @@
 1	--thanks
 1	--threads
 1	--why
-132	.
+133	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -880,7 +881,7 @@
 1	.part
 4	.passive
 1	.pdb
-63	.png
+64	.png
 1	.rise
 2	.sub
 1	.switch
@@ -973,10 +974,11 @@
 1	130
 1	13_here
 1	13_warden
-2	140
+3	140
 1	14_slime
 1	150
 1	155
+1	170
 1	190
 2	1st
 6	2
@@ -1023,6 +1025,8 @@
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
 1	70
+1	80
+1	95
 10	:
 16	: 
 1	: 3D field attachment must be 0
@@ -1078,6 +1082,7 @@
 1	A Nether lord, far from home. And angry about it.
 1	A Pale Rider's health as a multiple of a Soul Rider's.
 1	A Pale Rider's melee damage as a multiple of a Soul Rider's.
+1	A Pilgrim sets out.
 1	A Pursuer opens a rift.
 1	A Pursuer! Out of a rift, close by. It won't stop.
 1	A Seeker Drone arrives.
@@ -1100,6 +1105,8 @@
 1	A camp is a planted Standard with War Banners round it. The ground goes wrong under it.
 1	A camp! Banners first, then the Standard. Don't fight on his ground.
 1	A captain went wrong after the sea got into her head. She ended up somewhere cold.
+1	A caravan's portal opens (caravans are off or Cult of Azazel is missing: its bodies may not come).
+1	A caravan's portal opens.
 1	A challenger with a sword
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
 1	A eject: player at 
@@ -1300,6 +1307,7 @@
 1	Bing! That's my laugh. Bing.
 1	Black Star Cascade
 1	Black Sun Collapse
+1	Black Sun Eclipse
 1	Black. Dramatic and hard to see. Great for hiding, bad for being a light.
 1	Black. I'm a very small shadow now.
 1	BlackSunCollapseHandler
@@ -1353,12 +1361,15 @@
 1	Cancelled. No more timers.
 3	Captain Cornelia's crew, eleven
 1	Captain Cornelia. The Leviathan's influence took her. She sailed her crew to take the Acropolis from Scylla, and failed.
+1	Caravans ended: 
+1	Caravans: once Helvar is gone, the cult moves its people and prisoners through a portal near a player at dawn (needs Cult of Azazel). Kill the Preacher to break one.
 1	Careful what's behind that wall. Or don't. I'm just a light.
 1	Careful. 
 1	Careful. I'm the one holding the light.
 1	Careful: 
 1	Carter
 1	Catch anything? Besides my attention.
+1	Cathedral of Blades
 3	Cause
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
@@ -1692,6 +1703,7 @@
 1	GroidCallingSite
 28	GroidCamp
 2	GroidCaptive
+1	GroidCaravan
 1	GroidCineChoosing
 1	GroidCineDead
 9	GroidCineDone
@@ -1756,6 +1768,7 @@
 4	GroidNoEscort
 1	GroidPale
 2	GroidPhase
+1	GroidPilgrim
 3	GroidPlinth
 1	GroidPowerOf
 1	GroidPursuer
@@ -2544,6 +2557,7 @@
 1	Lit up.
 1	Little Eye circling you! Kill it before its scan marks you.
 1	Loads. Don't count them.
+1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
 1	Look at a mob and ask again.
 1	Look at all these creatures. None of them want to kill you. Refreshing.
@@ -2713,6 +2727,7 @@
 1	No Netherite Monstrosity within 64 blocks.
 1	No Obliterator within 96 blocks.
 1	No Paimon within 64.
+1	No Pilgrim (Cult of Azazel missing, or no ground).
 1	No Roaring Knight within 64 blocks.
 1	No Scylla in the Acropolis built at 
 2	No Scylla near 
@@ -2723,6 +2738,7 @@
 1	No absorption near him. It all goes. Fight with what you've got.
 1	No altar is gathering.
 1	No altar is in its rite yet.
+1	No altar stands.
 1	No altar there: 
 1	No armour at all. Bold. Or forgetful.
 1	No army on the march. No camps either. Enjoy it.
@@ -2914,6 +2930,7 @@
 1	On my way out. You know where to find me.
 1	On my way. Like with like. Don't move too fast, I'm carrying things.
 1	On waking after an Eye night a short wordless dream of the ledger (the player's name half written). At most one a night.
+1	Once Helvar is gone, the cult's bells toll at dawn across the Overworld, louder near its altars and caravans.
 1	Once was enough. Now be nice for a while.
 2	One job at a time. Ask me again when I'm done.
 3	One job at a time. I'm still on the last one.
@@ -3092,6 +3109,7 @@
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 1	Royal Cleave
+1	Royal Execution
 1	RoyalCleaveChainHandler
 1	Rude. Noted.
 1	Rude. Quiet it is.
@@ -3246,6 +3264,7 @@
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
 1	Statistically? No.
+3	StatueScale
 1	Stay clear of its arms.
 1	Stay safe, okay? I like our little walks.
 1	Stay still.
@@ -3422,6 +3441,7 @@
 3	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
 1	The Chariot falls. The True Azazel is still down in the Maze.
+1	The Chariot's red wheel turns in the Nether sky over the Mansion until the Chariot falls; its hub shows how many Apex bosses still stand.
 1	The Clerk keeps his ledger. Its soul thread writes you in: break line of sight and it snaps.
 1	The Clerk! Break its line of sight or it writes you in.
 1	The Corpse Warlock. Helvar's apprentice at the Bloody Altar. He folds Azazel's cultic knowledge into Helvar's reanimation.
@@ -3542,7 +3562,9 @@
 1	The best. Don't tell the others.
 1	The brand breaks.
 1	The captain's last voyage is over.
+1	The chance, each dawn after Helvar is gone, that a caravan comes (one at a time).
 1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
+1	The chance, each minute, that a Pilgrim sets out near a player while an altar stands within 400 blocks.
 1	The chance, each night, a Herald is sent to a village near a player (0 turns it off).
 1	The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).
 1	The chance, each night, that the Fetching comes (0 turns it off).
@@ -3637,6 +3659,7 @@
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is the bit where you find out what I do when I'm stumped: this.
 1	This server's processor (
+1	Thousand Edicts
 1	Three entries and you're sentenced. Kill it and your name is struck out.
 1	Throne's Grasp
 1	Through! Portals make me fizz.
@@ -4131,6 +4154,9 @@
 1	[cine] Serpent Caller woken at {}: the Duel of Duality
 1	[cine] Sodium Extras: {} filmed types exempt from its distance culling
 1	[cine] a Calling at full strength: the True Paimon is reborn; the Mansion's door is shut
+1	[cine] a caravan is broken at {}
+1	[cine] a caravan is gone
+1	[cine] a caravan opens its portal at {} for {}
 1	[cine] azazel actor failed to draw
 1	[cine] azazel descent at {}
 1	[cine] azazel killed outright at {}: into the Mind Broken
@@ -4341,11 +4367,11 @@
 1	^where is 
 1	^you gave me 
 22	_
-2	_1.png
+3	_1.png
 1	_1_front.png
-2	_2.png
+3	_2.png
 1	_2_back.png
-2	_3.png
+3	_3.png
 1	_3_side.png
 1	_4.png
 1	_4_legs_only.png
@@ -4491,7 +4517,18 @@
 1	after totem
 1	afternoon
 9	again
-5	age
+7	age
+3	age2_
+1	age2_altar_column.png
+1	age2_altar_statue.png
+1	age2_altar_wide.png
+1	age2_caravan_broken.png
+1	age2_caravan_close.png
+1	age2_caravan_march.png
+1	age2_caravan_portal.png
+1	age2_pilgrim.png
+2	age2_wheel.png
+1	age2_wheel_low.png
 1	aggro
 3	ah
 3	ahead
@@ -4542,6 +4579,7 @@
 6	also
 5	alt
 1	altar
+1	altar_statue
 2	alternatives
 3	always
 1	always being there
@@ -5043,6 +5081,7 @@
 8	black
 1	black_star_cascade
 3	black_sun_collapse
+2	black_sun_eclipse
 1	blackstone
 3	blade
 1	blade_draw
@@ -5346,6 +5385,9 @@
 2	captain
 2	captain_cornelia
 1	caramel
+1	caravan
+1	caravanChance
+1	caravans
 1	care about you so much
 1	carnager
 1	carol
@@ -5404,6 +5446,7 @@
 1	catch me
 1	catch ya
 1	catch you later
+2	cathedral_of_blades
 1	catmull
 3	cattle
 10	cav
@@ -5816,6 +5859,7 @@
 1	data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}
 3	dawg
 3	dawn
+1	dawnBells
 1	dawnLedger
 2	day
 1	day count
@@ -6138,7 +6182,7 @@
 6	effect clear @s
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
-7	effect give @s minecraft:fire_resistance 100000 0 true
+8	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
@@ -6150,10 +6194,10 @@
 8	effect give @s minecraft:night_vision 100000 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-22	effect give @s minecraft:regeneration 100000 4 true
+23	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-45	effect give @s minecraft:resistance 100000 4 true
+46	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6189,7 +6233,7 @@
 1	enchant enchanting enchanted
 1	enchanting_table
 1	enchantment
-16	end
+17	end
 1	end guardian
 3	end_fire
 3	end_gate
@@ -6323,6 +6367,7 @@
 1	execute in minecraft:the_nether run setblock 
 1	execute in minecraft:the_nether run summon cataclysm:ignis 
 6	execute in minecraft:the_nether run tp @s 
+1	execute in minecraft:the_nether run tp @s 0.5 132 0.5 -90 -12
 1	execute in minecraft:the_nether run tp @s 0.5 40 0.5 0 0
 1	execute in minecraft:the_nether run tp @s 0.5 42 0.5 %.1f 0
 1	execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15
@@ -6500,6 +6545,8 @@
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 2	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
+1	fill -30 -61 -30 30 -61 30 minecraft:grass_block
+1	fill -30 -61 -30 30 -61 30 minecraft:polished_blackstone
 1	fill 0 -60 -13 0 -55 -13 minecraft:stone
 1	filled_map
 2	final
@@ -6637,7 +6684,14 @@
 2	funeral_constellation
 2	funny
 1	fury
+2	fx
 2	fx_
+1	fx_beam
+1	fx_glow
+1	fx_obsidian
+1	fx_sigil
+2	fy
+2	fz
 2	g
 1	g2g
 1	g_fist
@@ -6651,15 +6705,15 @@
 1	gale
 2	gallop
 1	game
-44	gamemode creative
+47	gamemode creative
 9	gamemode spectator
-53	gamemode survival
+54	gamemode survival
 2	gamerule announceAdvancements false
-58	gamerule doDaylightCycle false
-65	gamerule doMobSpawning false
+59	gamerule doDaylightCycle false
+66	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
-13	gamerule sendCommandFeedback false
+15	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -6906,12 +6960,12 @@
 1	grief
 1	grieving
 5	groid
-2	groid age on
+3	groid age on
 2	groid altar call
-1	groid altar end
+2	groid altar end
 1	groid altar grow 40
 4	groid altar seal
-2	groid altar start
+3	groid altar start
 3	groid altar status
 1	groid azazel aggro
 1	groid azazel auto off
@@ -6929,6 +6983,10 @@
 1	groid azazel true quiet off
 1	groid azazel true quiet on
 1	groid azazel true wake
+1	groid azazel wheel 4
+1	groid caravan end
+1	groid caravan start
+1	groid caravan status
 1	groid dawn
 1	groid eye banners 0
 1	groid eye banners 5
@@ -7026,17 +7084,18 @@
 2	groid obliterator station
 1	groid obliterator wake
 1	groid paimon ash
-2	groid paimon move 
+3	groid paimon move 
 1	groid paimon move crown_breaker
 1	groid paimon move starfall_chain
-1	groid paimon phase 2
+2	groid paimon phase 2
 1	groid paimon scene 
 2	groid paimon status
-2	groid paimon true
+3	groid paimon true
 1	groid paladin death
 1	groid paladin phase
 2	groid paladin quiet off
 2	groid paladin quiet on
+1	groid pilgrim
 2	groid regard on
 1	groid remnant pyramid
 1	groid remnant wake
@@ -7083,6 +7142,7 @@
 2	groid_banner
 2	groid_beast
 1	groid_calling
+1	groid_caravans
 1	groid_cav
 2	groid_clerk
 1	groid_hand_hardness
@@ -7123,6 +7183,7 @@
 1	groidcine_veil
 30	groidcinematics
 5	groidcinematics:
+1	groidcinematics:altar_statue
 1	groidcinematics:azazel_fx
 10	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
@@ -7235,6 +7296,7 @@
 2	hand me
 1	hand/
 1	hand/hierophant
+1	hand/statue
 1	handHardness
 2	hang
 1	hang around
@@ -7765,14 +7827,14 @@
 2	iam
 1	ice_cream
 1	icecream
-6	id
+8	id
 1	idc
 1	idems
 1	identify that
 1	identify this item
 3	idiot
 1	idk
-26	idle
+28	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -8072,7 +8134,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 29	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-13	kill @e[type=!player]
+16	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -8101,6 +8163,7 @@
 1	kill @e[type=minecraft:wither]
 4	kill @e[type=minecraft:zombie]
 1	kill @e[type=netherman:azazel_human]
+1	kill @e[type=netherman:believer_villager]
 1	kill count
 1	kill:
 4	killer
@@ -8174,7 +8237,7 @@
 1	laser_launch
 4	last
 1	last death
-2	lastRollDay
+4	lastRollDay
 2	later
 1	laters
 1	latter
@@ -8211,7 +8274,7 @@
 4	ledger
 1	ledgerDreams
 1	leeching
-7	left
+9	left
 5	leftArm
 2	left_
 25	left_arm
@@ -8577,7 +8640,7 @@
 1	mansion_cave
 1	mansion_cor
 1	mansion_entercity
-2	mansion_nether
+3	mansion_nether
 1	mansion_seal_off
 3	mansionseal
 2	mansionsealdebug
@@ -8638,6 +8701,7 @@
 1	medkit
 1	melon_seeds
 1	mem_
+2	members
 1	memory
 9	mend
 2	mending
@@ -9112,7 +9176,7 @@
 3	netherite_
 1	netherite_ingot
 3	netherite_monstrosity
-18	netherman
+21	netherman
 1	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -9122,7 +9186,8 @@
 4	netherman:azazel_phase
 5	netherman:azazel_pray
 2	netherman:azazel_voice
-2	netherman:believer
+6	netherman:believer
+1	netherman:believer_villager
 1	netherman:bell_beast
 2	netherman:bell_beast_laugh
 1	netherman:blackstone_column
@@ -9135,11 +9200,14 @@
 1	netherman:eye_block
 1	netherman:flash
 15	netherman:giant_bell
+1	netherman:gilded_golem
 1	netherman:grand_door
+2	netherman:guardian
 5	netherman:guardian_walk
 2	netherman:idle_pray
 5	netherman:laugh
 1	netherman:mosaic_church
+1	netherman:piglin_prisoner
 2	netherman:prison
 3	netherman:riftsound
 5	netherman:roar
@@ -9148,6 +9216,7 @@
 3	netherman:statue_hurt
 2	netherman:stomp
 1	netherman:summon1
+2	netherman:villager_prisoner
 1	netherman:wheel_attack
 5	netherman:whisper
 3	netherman:wing
@@ -9203,6 +9272,7 @@
 1	no auto heal
 1	no auto healing
 1	no cap
+1	no caravan
 2	no command understood
 1	no fight (phase 
 1	no friends
@@ -9490,9 +9560,11 @@
 1	paimon_true_back.png
 1	paimon_true_front.png
 1	paimon_true_side.png
+1	paimonage
 1	paimonbody
 1	paimonscenes
 1	paimonvfx
+1	paimonwheel
 2	paint
 2	pair
 4	pal
@@ -9581,7 +9653,7 @@
 1	phantom_cast
 2	phantom_procession
 3	pharaoh
-10	phase
+12	phase
 5	phase2
 1	phase2_awaken
 2	phase_take
@@ -9625,8 +9697,11 @@
 1	pieces
 2	piercing
 1	pig axe
-1	piglin
+2	piglin
 1	piglins
+1	pilgrim
+1	pilgrimChance
+1	pilgrims
 1	pillager
 3	pillager_outpost
 4	pillars
@@ -9724,6 +9799,7 @@
 1	power_test
 1	pp
 4	pre
+3	preacher
 1	precision
 1	prefix
 1	preview
@@ -9734,6 +9810,7 @@
 1	printTimestamps
 1	prism_summon
 1	prison
+2	prisoners
 1	pro
 2	progress
 1	projectile_protection
@@ -10087,6 +10164,7 @@
 1	routine_stop
 1	routine_yes_stash
 2	royal_cleave_chain
+2	royal_execution
 1	royal_finisher
 1	royal_slash_a
 1	royal_slash_b
@@ -10361,6 +10439,7 @@
 1	skeleton_summoner_scroll
 1	skeletosaurus
 1	skor
+1	skyWheel
 2	sky_lance
 7	slam
 1	slam_charge
@@ -10486,6 +10565,7 @@
 12	spawn
 1	spawn's
 1	spawn_idle
+2	spawned
 1	spawns
 2	spct
 3	spear
@@ -10531,7 +10611,7 @@
 1	stap
 1	star
 1	starfall_chain
-9	start
+10	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -10552,7 +10632,8 @@
 2	state
 1	station
 1	stats
-18	status
+2	statues
+19	status
 5	stay
 1	stay a while
 1	stay close
@@ -10898,6 +10979,9 @@
 1	textures/entity/effect/immortal_magic_circle/power.png
 1	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
+1	textures/entity/hand/vfx/
+1	textures/entity/hand/vfx/fx_beam.png
+1	textures/entity/hand/vfx/fx_glow.png
 1	textures/entity/helvar_eyes_skeleton.png
 1	textures/entity/helvar_eyes_zombie.png
 1	textures/entity/helvar_flag.png
@@ -11079,6 +11163,7 @@
 1	those drops
 1	though
 1	thoughts on {k}
+2	thousand_edicts
 4	threat
 5	three
 2	throne
@@ -11113,8 +11198,8 @@
 8	time
 2	time set 13000
 3	time set 6000
-33	time set midnight
-24	time set noon
+34	time set midnight
+25	time set noon
 4	timer
 2	timers
 1	times
@@ -11188,11 +11273,17 @@
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
+1	tp @s -6.5 -54 12.5 facing 0.5 -59 10.5
+1	tp @s 0.5 -50 -30.5 facing 8.5 -58 0.5
 1	tp @s 0.5 -52 -6.5 0 30
+1	tp @s 0.5 -52 -6.5 facing 0.5 -59 10.5
 1	tp @s 0.5 -54 -12.5 0 20
 1	tp @s 0.5 -55 -12 facing entity 
+1	tp @s 0.5 -55 0.5 -90 -12
+1	tp @s 0.5 -55 0.5 -90 -30
 1	tp @s 0.5 -55 0.5 -90 0
 1	tp @s 0.5 -55 17 facing entity 
+1	tp @s 0.5 -56 4.5 facing entity @e[type=netherman:believer_villager,limit=1] eyes
 1	tp @s 0.5 -56.0 -3.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
 1	tp @s 0.5 -56.5 21.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -56.5 24.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
@@ -11206,6 +11297,8 @@
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 2	tp @s 0.5 -60 -12.5 0 10
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
+1	tp @s 0.5 -60 -14.5 0 10
+1	tp @s 0.5 -60 -14.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -60 0.5 -60 -70
 6	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
@@ -11214,7 +11307,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-33	tp @s 0.5 -60 0.5 0 5
+36	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -11248,7 +11341,9 @@
 1	tp @s 22.5 40 30.5 90 5
 1	tp @s 24.5 -50 -12.5 facing 0.5 -58 0.5
 2	tp @s 24.5 -53 0.5 facing 8.5 -57 0.5
+1	tp @s 26.5 -50 18.5 facing 8.5 -56 0.5
 2	tp @s 26.5 -50 18.5 facing 8.5 -58 0.5
+1	tp @s 26.5 -55 10.5 facing 18.5 -56 4.5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 30.5 -48 14.5 facing 8.5 -59 0.5
 1	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
@@ -11264,6 +11359,7 @@
 1	tp @s 7.5 -57 14.5 facing entity 
 1	tp @s 7.5 -58 3 facing entity 
 1	tp @s 8.5 -36 14.5 facing 8.5 -60 0.5
+1	tp @s 8.5 -51 14.5 facing 8.5 -51.5 0.5
 1	tp @s 8.5 -56.5 15.5 facing 8.5 -57 -6.5
 1	tp @s 8.5 -57 9.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s ^ ^ ^
@@ -11274,6 +11370,7 @@
 1	trade
 1	trader
 1	trails
+2	trains
 1	transfer
 1	translate
 3	trash
@@ -11352,13 +11449,15 @@
 2	twirl
 1	twisted_warden
 5	two
-4	ty
+2	tx
+6	ty
 1	ty bro
 1	ty fam
 3	tyrannical
 3	tysm
 1	tysm bro
 1	tyvm
+2	tz
 5	u
 1	uBasalt
 1	uCamera
@@ -11776,6 +11875,7 @@
 1	whatup
 1	whayts up
 1	wheat_seeds
+1	wheel
 1	wheesp
 9	when
 1	when did i die
