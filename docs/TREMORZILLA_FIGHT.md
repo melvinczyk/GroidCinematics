@@ -1,0 +1,39 @@
+# The Tremorzilla fight
+
+Code: `compat/alexscaves/tremorzilla` (`TremorBoss` phases and scenes, `TremorAttacks` moves, `TremorSpawner`, `client/TremorBossRenderer`).
+Needs Alex's Caves only; nothing depends on the angrytremorzilla addon (it was read for ideas and skins, then dropped).
+
+## Spawn and size
+
+Natural spawn: Overworld, around a survival player at least `tremorzilla_spawn_distance` (5000) blocks from spawn, only where it would
+rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 5.0
+(`tremorzilla_scale`).
+
+## Phases (health)
+
+| Phase | From | Look | Changes |
+|---|---|---|---|
+| 1 | full | Alex's Caves green | |
+| 2 | under 66% | charred grey (`tremorzilla_ash`) | roar, atomic pulse and a chain of blasts, +20% speed, unlocks grab and beam sweep |
+| 3 Ultra | under 33% | red-veined (`tremorzilla_ember`, spent skin `_ember_empty` while the spines are drawn in), red beam | the Ultra scene, +35% speed, +50% damage, spines kept charged, shorter rests |
+| Stagger | a rush into a wall, a grab broken by damage | frozen skin (`tremorzilla_frozen`) | frozen for 50 to 60 ticks, takes 1.5x damage |
+
+The look rides a scoreboard team (`groid_tz_ash`, `groid_tz_ultra`, `groid_tz_stagger`): teams sync to every client. Death: held
+standing, the Kaiju Falls scene, then a chain of 14 blasts with the meltdown. It stays killable: Immortality is refused and nothing
+here makes it invulnerable outside scenes.
+
+## Moves (`TremorAttacks`)
+
+Relentless: with no target it picks the nearest player within 120 blocks; a move is chosen the moment the last one's short rest ends
+(24 to 45 ticks, 12 to 26 in Ultra). Each big move is telegraphed.
+
+- **Tail sweep / stomp** (close): Alex's Caves' tail and stomp animations, then a ring that hurts and throws. A stomp hits only what is on the ground (jump it).
+- **Charging rush** (mid range, on land): roaring wind-up, then a straight run that hurts and throws everything and tears blocks. Into a wall it staggers.
+- **Grab** (phase 2+, close): the bite animation snatches a player into its jaws; the spines charge for 40 ticks; point-blank blast (100 damage, the real beam fires on them). Hurt it for 4% of its max health in that time and it lets go and staggers.
+- **Beam sweep** (phase 2+, far): 40 ticks of charge and roar, then Alex's Caves' own beam, which sweeps around the target.
+- **Atomic pulse** (existing): radiation ring, stronger in Ultra, with the sky barrage.
+
+## Skins
+
+`ash`, `ember`, `ember_empty`, `ember_glow`, `frozen` are from the angrytremorzilla addon by **ghari** (MCreator); the beam and the
+ash glow are our recolours of the earlier violet set. Credit them wherever the pack lists credits.

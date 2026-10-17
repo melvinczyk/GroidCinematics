@@ -31,16 +31,30 @@ import org.joml.Matrix4f;
  * Caves' own, recoloured). Anything not a boss draws exactly as Alex's Caves draws it.
  */
 public class TremorBossRenderer extends TremorzillaRenderer {
-    private static final ResourceLocation ULTRA = tex("tremorzilla_ultra");
-    private static final ResourceLocation ULTRA_GLOW = tex("tremorzilla_ultra_glow");
-    private static final ResourceLocation ULTRA_GLOW_POWERED = tex("tremorzilla_ultra_glow_powered");
-    private static final ResourceLocation ULTRA_BEAM_INNER = tex("tremorzilla_ultra_beam_inner");
-    private static final ResourceLocation ULTRA_BEAM_OUTER = tex("tremorzilla_ultra_beam_outer");
-    private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ultra_beam_end_0"), tex("tremorzilla_ultra_beam_end_1"), tex("tremorzilla_ultra_beam_end_2")};
+    private static final ResourceLocation ASH = tex("tremorzilla_ash"), EMBER_EMPTY = tex("tremorzilla_ember_empty"), FROZEN = tex("tremorzilla_frozen");
+    private static final ResourceLocation ASH_GLOW = tex("tremorzilla_ash_glow"), ASH_GLOW_POWERED = tex("tremorzilla_ash_glow_powered");
+    private static final ResourceLocation ULTRA = tex("tremorzilla_ember");
+    private static final ResourceLocation ULTRA_GLOW = tex("tremorzilla_ember_glow");
+    private static final ResourceLocation ULTRA_GLOW_POWERED = tex("tremorzilla_ember_glow_powered");
+    private static final ResourceLocation ULTRA_BEAM_INNER = tex("tremorzilla_ember_beam_inner");
+    private static final ResourceLocation ULTRA_BEAM_OUTER = tex("tremorzilla_ember_beam_outer");
+    private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ember_beam_end_0"), tex("tremorzilla_ember_beam_end_1"), tex("tremorzilla_ember_beam_end_2")};
     private static final TremorzillaBeamModel BEAM_END = new TremorzillaBeamModel();
+
+    /**
+     * Alex's Caves' walk cycle runs by distance walked (about eight blocks a cycle), tuned for its own size. Drawn
+     * {@link TremorBoss#scale()} times larger, a cycle must take that much further to look like steps instead of a scurry.
+     */
+    private static final class BossModel extends TremorzillaModel {
+        @Override
+        public void setupAnim(TremorzillaEntity m, float swing, float amount, float age, float yaw, float pitch) {
+            super.setupAnim(m, TremorBoss.isBoss(m) ? swing / TremorBoss.scale() : swing, amount, age, yaw, pitch);
+        }
+    }
 
     public TremorBossRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
+        this.model = new BossModel();
         // Alex's Caves' glow layer, kept for every other Tremorzilla; ours draws violet over the Ultra one
         for (int i = 0; i < layers.size(); i++) {
             RenderLayer<TremorzillaEntity, TremorzillaModel> glow = layers.get(i);
@@ -56,7 +70,14 @@ public class TremorBossRenderer extends TremorzillaRenderer {
 
     @Override
     public ResourceLocation getTextureLocation(TremorzillaEntity m) {
-        return TremorBoss.ultraLook(m) ? ULTRA : super.getTextureLocation(m);
+        if (!TremorBoss.isBoss(m)) return super.getTextureLocation(m);
+        return switch (TremorBoss.look(m)) {
+            case 1 -> ASH;
+            // the spines drawn in after the beam: the spent skin
+            case 2 -> m.getClientSpikeDownAmount(1F) > 0.6F ? EMBER_EMPTY : ULTRA;
+            case 3 -> FROZEN;
+            default -> super.getTextureLocation(m);
+        };
     }
 
     @Override
@@ -193,20 +214,21 @@ public class TremorBossRenderer extends TremorzillaRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, TremorzillaEntity m, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
-            if (!TremorBoss.ultraLook(m)) {
+            int look = TremorBoss.look(m);
+            if (look == 0 || look == 3 && !TremorBoss.isUltra(m) && TremorBoss.phase(m) < 2) {
                 green.render(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch);
                 return;
             }
             float alpha = Mth.sin(age * 0.2F) * 0.15F + 0.6F;
             float spikes = m.getClientSpikeDownAmount(partial);
             int overlay = LivingEntityRenderer.getOverlayCoords(m, 0F);
-            VertexConsumer normal = buffers.getBuffer(ACRenderTypes.getEyesAlphaEnabled(m.isPowered() ? ULTRA_GLOW_POWERED : ULTRA_GLOW));
+            VertexConsumer normal = buffers.getBuffer(ACRenderTypes.getEyesAlphaEnabled(look == 2 || look == 3 && TremorBoss.isUltra(m) ? (m.isPowered() ? ULTRA_GLOW_POWERED : ULTRA_GLOW) : (m.isPowered() ? ASH_GLOW_POWERED : ASH_GLOW)));
             getParentModel().renderToBuffer(pose, normal, light, overlay, 1F, 1F, 1F, alpha);
             if (spikes > 0) {
                 VertexConsumer spike = normal;
                 if (AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get()) {
                     PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-                    spike = buffers.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_GLOW_POWERED, true));
+                    spike = buffers.getBuffer(ACRenderTypes.getTremorzillaBeam(look == 1 ? ASH_GLOW_POWERED : ULTRA_GLOW_POWERED, true));
                 }
                 getParentModel().showSpikesBasedOnProgress(spikes, 0F);
                 getParentModel().renderToBuffer(pose, spike, light, overlay, 1F, 1F, 1F, 1F);
