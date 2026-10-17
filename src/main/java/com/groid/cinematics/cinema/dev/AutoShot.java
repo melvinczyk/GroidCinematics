@@ -329,6 +329,7 @@ public final class AutoShot {
         }
         if (MODE.startsWith("paimon")) {
             if (MODE.equals("paimonscenes")) LoreShots.paimonScenesPlan();
+            else if (MODE.equals("paimoncaravan")) LoreShots.caravanPlan();
             else if (MODE.equals("paimonage")) LoreShots.ageTwoPlan();
             else if (MODE.equals("paimonwheel")) LoreShots.wheelPlan();
             else LoreShots.paimonPlan(MODE.equals("paimonbody"));
