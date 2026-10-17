@@ -193,8 +193,13 @@ public final class TremorScript implements CineScript {
             return new Shot(pt(0.95 * h - 0.25 * h * k, 0.3 * h, 0.9), head.add(0, 0.05 * h, 0), 84 - 14 * (float) k, (float) (-5 * (1 - k)), ro == 0).asFree();
         }
         // pulling out wide on the new shape, ash coming down
-        double k = ramp(t, a.roar + 36, a.end);
-        return new Shot(orbit(25 - 70 * k, 1.2 * h + 0.5 * h * k, 0.3 * h + 0.2 * h * k), base.add(0, 0.55 * h, 0), 60, t == a.roar + 36).asFree();
+        if (t < a.beam) {
+            double k = ramp(t, a.roar + 36, a.beam);
+            return new Shot(orbit(25 - 40 * k, 1.2 * h + 0.3 * h * k, 0.3 * h + 0.1 * h * k), base.add(0, 0.55 * h, 0), 60, t == a.roar + 36).asFree();
+        }
+        if (t < a.beamEnd) return beamShots(t, a.beam, a.beamEnd);
+        double k = ramp(t, a.beamEnd, a.end);
+        return new Shot(orbit(-15 - 30 * k, 1.5 * h + 0.2 * h * k, 0.4 * h + 0.15 * h * k), base.add(0, 0.55 * h, 0), 60, t == a.beamEnd).asFree();
     }
 
     /** Ash coming down and rising off it, smoke, and the odd ember: the look of something cooling. */
@@ -269,6 +274,7 @@ public final class TremorScript implements CineScript {
             cinders(rnd, 6, 1.4 * height, height, false);
         }
         if (t > a.turn && t % 3 == 0) cinders(rnd, 3, 1.6 * height, 1.2 * height, false);
+        beamCues(t, a.beam, a.beamEnd, rnd, false);
     }
 
     private Shot ultraShot(int t) {
@@ -367,21 +373,18 @@ public final class TremorScript implements CineScript {
     /** The breath thrown up into the sky: start, its hum while it lasts, and the clouds catching. */
     private void beamCues(int t, int beam, int beamEnd, RandomSource rnd, boolean sputter) {
         if (t == beam) {
-            CineSound.at(snd("beam_start"), head, 14F, sputter ? 0.6F : 0.8F);
             CineFx.flash(fxHot(), 0.6F, 0.05F);
             CineFx.shake(base, 200, 1.4F, 60);
             CineFx.blur(6F);
             burst(rnd, head, 90, 1.2, fx());
         }
         if (t > beam && t < beamEnd) {
-            if ((t - beam) % 16 == 1) CineSound.at(snd("beam_loop"), head, 12F, sputter ? 0.6F : 0.85F);
             if (t % 2 == 0) CineFx.shake(base, 200, 0.35F, 6);
             Vec3 top = head.add(0, height * 3.2, 0);
             if (t % 3 == 0) burst(rnd, top, 6, 2.5, fx());
             if (sputter && t % 9 == 0) CineSound.flat("minecraft:block.fire.extinguish", 0.6F, 0.5F);
         }
         if (t == beam + 12) CineSound.flat("minecraft:entity.lightning_bolt.thunder", 0.9F, 0.5F);
-        if (t == beamEnd) CineSound.at(snd("beam_end"), head, 12F, 0.8F);
     }
 
     @Override
@@ -537,7 +540,6 @@ public final class TremorScript implements CineScript {
                 for (int s : STRIKES) bolt(pose, buffers, cam, time - s, s);
                 shock(pose, buffers, cam, time - w.reveal, 3.0F, RAD);
                 shock(pose, buffers, cam, time - w.roar, 2.4F, HOT);
-                skyBeam(pose, buffers, cam, time, w.beam, w.beamEnd, false);
             }
             case ULTRA -> {
                 float k = ramp(time, u.charge, u.turn) * (1F - 0.4F * ramp(time, u.roar + 40, u.end));
@@ -548,10 +550,8 @@ public final class TremorScript implements CineScript {
                 if (time >= u.turn) flare(pose, buffers, cam, GLOW, base.add(0, height * 0.5, 0), (float) height * 2.5F, 0F, argb(0.8F * turn, LILAC));
                 shock(pose, buffers, cam, time - u.turn, 3.6F, VIOLET);
                 shock(pose, buffers, cam, time - u.roar, 2.6F, LILAC);
-                skyBeam(pose, buffers, cam, time, u.beam, u.beamEnd, false);
             }
             case DEATH -> {
-                skyBeam(pose, buffers, cam, time, d.beam, d.beamEnd, true);
                 float k = ramp(time, d.core, d.melt);
                 float pulse = 0.7F + 0.3F * Mth.sin(time * (0.3F + 1.4F * k));
                 float alive = 1F - ramp(time, d.melt, d.melt + 4);
@@ -569,37 +569,6 @@ public final class TremorScript implements CineScript {
         VertexConsumer vc = buffers.getBuffer(CineRenderTypes.additive(tex));
         Draw.billboard(vc, pose, cam, at, rad, spin, col);
         buffers.endBatch(CineRenderTypes.additive(tex));
-    }
-
-    /**
-     * Its atomic breath straight up into the storm: a white core in a coloured sheath out of the mouth, a bloom where it
-     * leaves the jaw, and the clouds burning in a spreading ring where it hits them. {@code sputter}: the dying one, flickering.
-     */
-    private void skyBeam(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time, int beam, int beamEnd, boolean sputter) {
-        float on = ramp(time, beam, beam + 6) * (1F - ramp(time, beamEnd - 10, beamEnd));
-        if (on <= 0.01F) return;
-        if (sputter) on *= (Mth.sin(time * 1.7F) > -0.2F ? 1F : 0.15F) * (0.6F + 0.4F * Mth.sin(time * 0.9F));
-        float wob = 1F + 0.08F * Mth.sin(time * 2.1F);
-        double r = width * 0.11 * wob * (sputter ? 0.7 : 1);
-        Vec3 top = head.add(0, height * 3.6, 0);
-        int col = fx();
-        VertexConsumer vc = buffers.getBuffer(CineRenderTypes.glow());
-        column(vc, pose, cam, head, top, r * 4.0, argb(0.25F * on, col), argb(0.05F * on, col));
-        column(vc, pose, cam, head, top, r * 2.0, argb(0.7F * on, col), argb(0.35F * on, col));
-        column(vc, pose, cam, head, top, r * 0.8, argb(0.95F * on, CORE), argb(0.8F * on, CORE));
-        // the clouds catching: rings spreading out from where it hits them
-        for (int i = 0; i < 3; i++) {
-            float age = ((time - beam) + i * 14) % 42;
-            double rr = r * 4 + age * width * 0.12;
-            float a = (1F - age / 42F) * on;
-            Draw.ring(vc, pose, cam, top, rr * 0.85, rr, 40, argb(0F, col), argb(0.6F * a, col));
-            Draw.ring(vc, pose, cam, top, rr, rr * 1.15, 40, argb(0.6F * a, fxHot()), argb(0F, col));
-        }
-        buffers.endBatch(CineRenderTypes.glow());
-        float pulse = 0.85F + 0.15F * Mth.sin(time * 1.3F);
-        flare(pose, buffers, cam, GLOW, head, (float) (width * 0.9), 0F, argb(0.7F * on * pulse, col));
-        flare(pose, buffers, cam, FLARE, head, (float) (width * 0.45), time * 0.08F, argb(0.9F * on, CORE));
-        flare(pose, buffers, cam, GLOW, top, (float) (height * 1.6), 0F, argb(0.55F * on, col));
     }
 
     /** A shaft of light from {@code a} to {@code b}: three crossed quads round its line, so it reads from any side. */

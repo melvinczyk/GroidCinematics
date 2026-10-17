@@ -2,14 +2,25 @@ package com.groid.cinematics.compat.alexscaves.tremorzilla;
 
 import com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity;
 import com.github.alexthe666.citadel.animation.Animation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.jetbrains.annotations.Nullable;
@@ -26,7 +37,15 @@ import java.util.WeakHashMap;
  * again as much.
  */
 public final class TremorAttacks {
-    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM}
+    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ATOMIC, BARRAGE}
+
+    /** The hide: this much of a blow gets through anywhere but a lit spine or the belly core. */
+    private static final float ARMOR = 0.2F, ARMOR_OPEN = 0.5F;
+    /** Damage to lit spines that breaks an atomic charge, as a share of its max health. */
+    private static final float INTERRUPT = 0.03F;
+    private static final int DISCHARGE = 45;
+
+    private record Wave(Vec3 c, long start, double max, float dmg) {}
 
     private static final class State {
         Move move;
@@ -38,6 +57,13 @@ public final class TremorAttacks {
         float hpAtGrab;
         long staggerUntil;
         boolean sawBeam;
+        boolean tailSide;
+        float weak;
+        final List<Wave> waves = new ArrayList<>();
+
+        State() {
+            cd[Move.ATOMIC.ordinal()] = 240;
+        }
     }
 
     private static final Map<TremorzillaEntity, State> STATES = new WeakHashMap<>();
@@ -49,9 +75,110 @@ public final class TremorAttacks {
         return s != null && s.staggerUntil > m.level().getGameTime();
     }
 
+    /** 0 hide only, 1 the lit part of the spines, 2 spines and belly core all open (discharge, stagger). */
+    private static int exposure(TremorzillaEntity m, State s) {
+        if (s == null) return 0;
+        if (s.staggerUntil > m.level().getGameTime()) return 2;
+        if (s.move == Move.ATOMIC) return s.t > atomicWindow(m) ? 2 : 1;
+        if (s.move == Move.GRAB && s.t >= 8) return 1;
+        return 0;
+    }
+
+    private static float lit(TremorzillaEntity m, State s) {
+        if (exposure(m, s) == 2) return 1F;
+        return Mth.clamp(m.getCharge() / 1000F, 0F, 1F);
+    }
+
+    private static int atomicWindow(TremorzillaEntity m) {
+        int ph = TremorBoss.phase(m);
+        return ph >= 3 ? 80 : ph == 2 ? 90 : 100;
+    }
+
+    private static Vec3 fwd(TremorzillaEntity m) {
+        float y = m.yBodyRot * Mth.DEG_TO_RAD;
+        return new Vec3(-Mth.sin(y), 0, Mth.cos(y));
+    }
+
+    /** The dorsal spines as points, tail (0) to neck (1). */
+    private static Vec3 spine(TremorzillaEntity m, double k) {
+        double w = m.getBbWidth(), h = m.getBbHeight();
+        double f = Mth.lerp(k, -0.45, 0.2) * w, u = Mth.lerp(k, 0.12, 0.8) * h + 0.1 * h * Math.sin(k * Math.PI);
+        return m.position().add(fwd(m).scale(f)).add(0, u, 0);
+    }
+
+    private static Vec3 core(TremorzillaEntity m) {
+        return m.position().add(fwd(m).scale(0.3 * m.getBbWidth())).add(0, 0.4 * m.getBbHeight(), 0);
+    }
+
+    /** Where a blow landed: the projectile itself, or the first point of its box a melee attacker's aim crosses. */
+    private static Vec3 impact(TremorzillaEntity m, DamageSource src) {
+        Entity direct = src.getDirectEntity();
+        if (direct == null) return null;
+        if (direct != src.getEntity() || !(direct instanceof LivingEntity att)) return direct.position();
+        Vec3 eye = att.getEyePosition(), to = eye.add(att.getLookAngle().scale(40));
+        AABB box = m.getBoundingBox();
+        Optional<Vec3> hit = box.clip(eye, to);
+        return hit.orElse(new Vec3(Mth.clamp(eye.x, box.minX, box.maxX), Mth.clamp(eye.y, box.minY, box.maxY), Mth.clamp(eye.z, box.minZ, box.maxZ)));
+    }
+
+    private static boolean weakSpot(TremorzillaEntity m, State s, DamageSource src) {
+        int ex = exposure(m, s);
+        if (ex == 0) return false;
+        Vec3 at = impact(m, src);
+        if (at == null) return false;
+        double r = 1 + 0.14 * m.getBbHeight();
+        if (ex == 2 && at.distanceTo(core(m)) <= r + 0.06 * m.getBbHeight()) return true;
+        float lit = lit(m, s);
+        for (int i = 0; i <= 12; i++) {
+            double k = i / 12.0;
+            if (k <= lit + 1e-6 && at.distanceTo(spine(m, k)) <= r) return true;
+        }
+        return false;
+    }
+
+    /**
+     * The armored hide: a blow lands at a fifth of its force anywhere but a glowing spine (or, open, the belly core).
+     * Lit spines hit during an atomic charge add up toward breaking it.
+     */
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
-        if (event.getEntity() instanceof TremorzillaEntity m && TremorBoss.isBoss(m) && staggered(m)) event.setAmount(event.getAmount() * 1.5F);
+        if (!(event.getEntity() instanceof TremorzillaEntity m) || !TremorBoss.isBoss(m) || TremorBoss.inScene(m)) return;
+        DamageSource src = event.getSource();
+        if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || src.getEntity() instanceof TremorzillaEntity) return;
+        State s = STATES.get(m);
+        boolean open = staggered(m);
+        boolean weak = weakSpot(m, s, src);
+        float amount = event.getAmount();
+        if (weak) {
+            if (open) amount *= 1.5F;
+            if (s != null && s.move == Move.ATOMIC && s.t <= atomicWindow(m)) s.weak += amount;
+            if (m.level() instanceof ServerLevel level) {
+                Vec3 at = impact(m, src);
+                if (at != null && level.getGameTime() % 2 == 0) {
+                    level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 8, 0.4, 0.4, 0.4, 0.3);
+                    level.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.5F, 1.4F);
+                }
+            }
+        } else {
+            amount *= exposure(m, s) == 2 ? ARMOR_OPEN : ARMOR;
+            if (m.level() instanceof ServerLevel level && level.getGameTime() % 3 == 0) {
+                Vec3 at = impact(m, src);
+                if (at != null) {
+                    level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 2, 0.2, 0.2, 0.2, 0.05);
+                    level.playSound(null, BlockPos.containing(at), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.35F, 1.9F);
+                }
+            }
+        }
+        event.setAmount(amount);
+    }
+
+    /** The look's light, for the telegraphs: green, ash-white, ember red. */
+    private static Vector3f tint(TremorzillaEntity m) {
+        return switch (TremorBoss.phase(m)) {
+            case 2 -> new Vector3f(0.92F, 0.9F, 0.82F);
+            case 3 -> new Vector3f(1F, 0.2F, 0.08F);
+            default -> new Vector3f(0.3F, 1F, 0.15F);
+        };
     }
 
     /** Dev: start the named move now ({@code /groid tremor move}). False if the name is unknown. */
@@ -73,6 +200,7 @@ public final class TremorAttacks {
         for (int i = 0; i < s.cd.length; i++) if (s.cd[i] > 0) s.cd[i]--;
         if (s.gcd > 0) s.gcd--;
         long now = level.getGameTime();
+        waves(level, m, s, now);
         if (s.staggerUntil > 0) {
             if (now < s.staggerUntil) {
                 m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
@@ -91,10 +219,12 @@ public final class TremorAttacks {
         double d = m.distanceTo(target), reach = m.getBbWidth() * 0.5;
         RandomSourceHolder r = new RandomSourceHolder(level);
         Move pick = null;
-        if (phase >= 2 && d < reach + 8 && s.cd[Move.GRAB.ordinal()] <= 0 && r.chance(0.45)) pick = Move.GRAB;
+        if (d < 110 && s.cd[Move.ATOMIC.ordinal()] <= 0 && r.chance(0.6)) pick = Move.ATOMIC;
+        else if (phase >= 2 && d < reach + 8 && s.cd[Move.GRAB.ordinal()] <= 0 && r.chance(0.45)) pick = Move.GRAB;
         else if (d < reach + 6) pick = r.chance(0.5) && s.cd[Move.TAIL.ordinal()] <= 0 ? Move.TAIL : s.cd[Move.STOMP.ordinal()] <= 0 ? Move.STOMP : null;
         else if (d < 70 && !m.isInWaterOrBubble() && s.cd[Move.RUSH.ordinal()] <= 0 && r.chance(0.5)) pick = Move.RUSH;
         else if (phase >= 2 && d > reach + 16 && d < 90 && s.cd[Move.BEAM.ordinal()] <= 0 && r.chance(0.35)) pick = Move.BEAM;
+        else if (phase >= 2 && d > reach + 8 && d < 90 && s.cd[Move.BARRAGE.ordinal()] <= 0 && r.chance(0.4)) pick = Move.BARRAGE;
         if (pick == null) return false;
         s.move = pick;
         s.t = 0;
@@ -133,12 +263,17 @@ public final class TremorAttacks {
             case TAIL -> {
                 if (!gone) face(m, target.position(), 25F);
                 m.setDeltaMovement(m.getDeltaMovement().multiply(0.2, 1, 0.2));
-                if (t == 0) anim(m, level.random.nextBoolean() ? TremorzillaEntity.ANIMATION_RIGHT_TAIL : TremorzillaEntity.ANIMATION_LEFT_TAIL);
-                if (t == 11) {
+                if (t == 0) {
+                    s.tailSide = level.random.nextBoolean();
+                    anim(m, s.tailSide ? TremorzillaEntity.ANIMATION_RIGHT_TAIL : TremorzillaEntity.ANIMATION_LEFT_TAIL);
+                }
+                if (t == 11 || (phase >= 2 && t == 29)) {
                     ring(level, m, reach + 7, 18F * k, 2.2, 0.55, false);
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 8F, 1.1F);
                 }
-                if (t >= 22) end(level, s, ultra, 50);
+                // phase two on: the whip comes back the other way
+                if (phase >= 2 && t == 18) anim(m, s.tailSide ? TremorzillaEntity.ANIMATION_LEFT_TAIL : TremorzillaEntity.ANIMATION_RIGHT_TAIL);
+                if (t >= (phase >= 2 ? 40 : 22)) end(level, s, ultra, 50);
             }
             case STOMP -> {
                 if (!gone) face(m, target.position(), 25F);
@@ -148,6 +283,8 @@ public final class TremorAttacks {
                     ring(level, m, reach + 12, 20F * k, 1.0, 1.0, true);
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 10F, 0.7F);
                     level.sendParticles(ParticleTypes.EXPLOSION, m.getX(), m.getY() + 0.5, m.getZ(), 10, reach * 0.6, 0.3, reach * 0.6, 0);
+                    // phase two on: shock waves roll out across the ground behind it (jump them)
+                    if (phase >= 2) for (int i = 1; i <= (ultra ? 3 : 2); i++) s.waves.add(new Wave(m.position(), now(level) + i * 12L, 70, 14F * k));
                 }
                 if (t >= 20) end(level, s, ultra, 70);
             }
@@ -184,6 +321,21 @@ public final class TremorAttacks {
                     end(level, s, ultra, 140);
                 } else if (t >= 44) end(level, s, ultra, 110);
             }
+            case ATOMIC -> atomic(level, m, s, target, phase, ultra, t, gone);
+            case BARRAGE -> {
+                if (!gone) face(m, target.position(), 10F);
+                m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
+                int bolts = ultra ? 12 : 8;
+                if (t == 0) {
+                    anim(m, TremorzillaEntity.ANIMATION_ROAR_1);
+                    level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 10F, 1.1F);
+                }
+                if (t >= 20 && t % 6 == 2 && (t - 20) / 6 < bolts && !gone) {
+                    Vec3 lead = target.position().add(target.getDeltaMovement().scale(22)).add((level.random.nextDouble() - 0.5) * 8, 0, (level.random.nextDouble() - 0.5) * 8);
+                    TremorBoss.strike(level, lead, now(level) + 24, m);
+                }
+                if (t >= 20 + bolts * 6 + 10) end(level, s, ultra, 360);
+            }
             case GRAB -> grab(level, m, s, target, ultra, t, gone);
             case BEAM -> {
                 if (!gone) face(m, target.position(), 12F);
@@ -209,6 +361,143 @@ public final class TremorAttacks {
                 }
             }
         }
+    }
+
+
+    private static long now(ServerLevel level) {
+        return level.getGameTime();
+    }
+
+    /** Stomp shock waves: a ring running out across the ground that hurts and throws whatever is standing in its band. */
+    private static void waves(ServerLevel level, TremorzillaEntity m, State s, long now) {
+        for (var it = s.waves.iterator(); it.hasNext(); ) {
+            Wave w = it.next();
+            if (now < w.start) continue;
+            double r = 4 + (now - w.start) * 1.6;
+            if (r > w.max) {
+                it.remove();
+                continue;
+            }
+            for (int i = 0; i < 36; i++) {
+                double a = Math.PI * 2 * i / 36;
+                level.sendParticles(ParticleTypes.POOF, w.c.x + Math.cos(a) * r, w.c.y + 0.3, w.c.z + Math.sin(a) * r, 0, 0, 0.25, 0, 1);
+            }
+            if (now % 2 == 0) level.playSound(null, BlockPos.containing(w.c), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 1.4F);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(w.c, w.c).inflate(r + 3, 6, r + 3), e -> !(e instanceof TremorzillaEntity) && e.isAlive() && e.onGround())) {
+                double d = Math.sqrt(e.distanceToSqr(w.c.x, e.getY(), w.c.z));
+                if (Math.abs(d - r) > 2.2) continue;
+                e.hurt(m.damageSources().mobAttack(m), w.dmg);
+                Vec3 out = e.position().subtract(w.c).multiply(1, 0, 1).normalize();
+                e.push(out.x * 1.2, 0.7, out.z * 1.2);
+                e.hurtMarked = true;
+            }
+        }
+    }
+
+    /**
+     * The atomic charge: it plants itself and roars, the spines light tail to head over the window. Lit spines taken for
+     * 3% of its health break the charge (it staggers). Left alone it lets go: a radiation blast that cover blocks absorb,
+     * then it stands open for a moment, spent.
+     */
+    private static void atomic(ServerLevel level, TremorzillaEntity m, State s, @Nullable LivingEntity target, int phase, boolean ultra, int t, boolean gone) {
+        int win = atomicWindow(m);
+        m.setDeltaMovement(m.getDeltaMovement().multiply(0.05, 1, 0.05));
+        if (t <= win && !gone) face(m, target.position(), 6F);
+        if (t == 0) {
+            anim(m, TremorzillaEntity.ANIMATION_ROAR_1);
+            s.weak = 0;
+            level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 12F, ultra ? 0.7F : 0.85F);
+        }
+        if (t <= win) {
+            float k = t / (float) win;
+            m.setCharge(Math.round(1000F * k));
+            if (t % 2 == 0) {
+                DustParticleOptions dust = new DustParticleOptions(tint(m), 2.5F);
+                for (int i = 0; i <= 12; i++) {
+                    double p = i / 12.0;
+                    if (p > k) break;
+                    Vec3 v = spine(m, p);
+                    level.sendParticles(dust, v.x, v.y, v.z, 2, 0.6, 0.6, 0.6, 0);
+                }
+            }
+            if (t == win - 14) level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_complete"), SoundSource.HOSTILE, 12F, 0.8F);
+            if (t % 20 == 10) level.playSound(null, m.blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 6F, 0.5F + 1.2F * k);
+            if (s.weak >= m.getMaxHealth() * INTERRUPT) {
+                // broken: the charge goes out of it
+                m.setCharge(0);
+                Vec3 c = core(m);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 2, 2, 2, 2, 0);
+                level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 10F, 0.7F);
+                level.playSound(null, m.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 10F, 0.6F);
+                anim(m, TremorzillaEntity.ANIMATION_ROAR_2);
+                stagger(level, m, s, 70);
+                end(level, s, ultra, 520);
+                s.cd[Move.ATOMIC.ordinal()] += 120;
+            }
+            return;
+        }
+        if (t == win + 1) {
+            m.setCharge(1000);
+            anim(m, TremorzillaEntity.ANIMATION_ROAR_2);
+            blast(level, m, ultra);
+        }
+        m.setCharge(Math.max(0, 1000 - 25 * (t - win - 1)));
+        if (t >= win + DISCHARGE) {
+            m.setCharge(0);
+            end(level, s, ultra, ultra ? 380 : phase >= 2 ? 480 : 600);
+        }
+    }
+
+    /** The release: a radiation blast out of the core. Solid blocks between it and a target soak it up (and the first one is scorched away). */
+    private static void blast(ServerLevel level, TremorzillaEntity m, boolean ultra) {
+        Vec3 c = core(m);
+        double range = 110;
+        level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 16F, 0.5F);
+        level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 16F, 0.4F);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 6, m.getBbWidth() * 0.3, 2, m.getBbWidth() * 0.3, 0);
+        DustParticleOptions dust = new DustParticleOptions(tint(m), 6F);
+        for (int ring = 1; ring <= 10; ring++) {
+            double r = ring * 7.0;
+            for (int i = 0; i < 60; i++) {
+                double a = Math.PI * 2 * i / 60;
+                level.sendParticles(dust, m.getX() + Math.cos(a) * r, m.getY() + 1, m.getZ() + Math.sin(a) * r, 1, 0.3, 0.8, 0.3, 0);
+            }
+        }
+        net.minecraft.world.effect.MobEffect irradiated = net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getValue(new net.minecraft.resources.ResourceLocation("alexscaves", "irradiated"));
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(range), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
+            double d = e.getEyePosition().distanceTo(c);
+            if (d > range) continue;
+            float open = 1F - Math.min(1F, soak(level, m, c, e.getEyePosition()) / 12F);
+            if (open <= 0.02F) continue;
+            float falloff = (float) (1 - 0.5 * d / range);
+            e.hurt(m.damageSources().mobAttack(m), (ultra ? 150F : 110F) * falloff * open);
+            Vec3 out = e.position().subtract(m.position()).multiply(1, 0, 1).normalize();
+            e.push(out.x * 2.5 * open, 0.9 * open, out.z * 2.5 * open);
+            e.hurtMarked = true;
+            if (irradiated != null && open > 0.5F) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(irradiated, 400, 1));
+        }
+    }
+
+    /** What the blocks between {@code from} and {@code to} absorb: each costs by how hard it is to blow up; the first is blasted away. */
+    private static float soak(ServerLevel level, TremorzillaEntity m, Vec3 from, Vec3 to) {
+        Vec3 d = to.subtract(from);
+        int steps = (int) Math.ceil(d.length());
+        float cost = 0F;
+        BlockPos first = null;
+        BlockPos last = null;
+        for (int i = 1; i < steps; i++) {
+            BlockPos p = BlockPos.containing(from.add(d.scale(i / (double) steps)));
+            if (p.equals(last) || new AABB(p).intersects(m.getBoundingBox())) continue;
+            last = p;
+            BlockState st = level.getBlockState(p);
+            if (st.isAir() || !st.isSolidRender(level, p)) continue;
+            float res = st.getBlock().getExplosionResistance();
+            cost += 0.5F + Math.min(res, 15F) * 0.4F;
+            if (first == null && res < 20F) first = p;
+            if (cost >= 12F) break;
+        }
+        if (first != null && cost > 0 && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level, m)) level.destroyBlock(first, false);
+        return cost;
     }
 
     /** The grab: it snatches a player in its jaws, its spines charge, and it blasts them point-blank, unless it is hurt enough to let go. */

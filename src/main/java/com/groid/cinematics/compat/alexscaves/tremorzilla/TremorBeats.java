@@ -17,7 +17,7 @@ public final class TremorBeats {
      * straight up into the storm and the clouds burn.
      */
     public static final class Wake {
-        public final int storm = 0, strike = 48, reveal = 112, roar = 124, charge = 172, beam = 196, beamEnd = 262, title = 214, end = 320;
+        public final int storm = 0, strike = 48, reveal = 112, roar = 124, charge = 172, beam = 236, beamEnd = 300, title = 214, end = 360;
     }
 
     /**
@@ -25,7 +25,7 @@ public final class TremorBeats {
      * green skin cracks and the charred grey comes up through it; the spines let go and it roars, seen from the ground.
      */
     public static final class Ash {
-        public final int charge = 12, crack = 56, turn = 132, roar = 138, end = 226;
+        public final int charge = 12, crack = 56, turn = 132, roar = 138, beam = 228, beamEnd = 292, end = 336;
     }
 
     /**
@@ -33,7 +33,7 @@ public final class TremorBeats {
      * a white flash and it is black and violet; the second roar, and a violet breath into the sky.
      */
     public static final class Ultra {
-        public final int charge = 10, flicker = 70, turn = 118, roar = 128, beam = 182, beamEnd = 246, title = 196, end = 300;
+        public final int charge = 10, flicker = 70, turn = 118, roar = 128, beam = 232, beamEnd = 296, title = 196, end = 350;
     }
 
     /**
@@ -41,6 +41,6 @@ public final class TremorBeats {
      * runs away until it is lit through, and the meltdown takes it whole.
      */
     public static final class Death {
-        public final int stagger = 0, roar = 30, beam = 60, beamEnd = 110, core = 110, melt = 190, title = 204, end = 300;
+        public final int stagger = 0, roar = 24, beam = 124, beamEnd = 176, core = 176, melt = 256, title = 270, end = 366;
     }
 }

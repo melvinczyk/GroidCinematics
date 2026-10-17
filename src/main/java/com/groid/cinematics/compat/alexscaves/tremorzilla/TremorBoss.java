@@ -67,7 +67,7 @@ public final class TremorBoss {
     /** The charred grey look (phase two), and the frozen one (staggered). */
     public static final String ASH_TEAM = "groid_tz_ash", STAGGER_TEAM = "groid_tz_stagger";
     private static final String PHASE = "GroidTzPhase";
-    private static final String BOSS = "GroidTzBoss", ULTRA = "GroidTzUltra", HELD = "GroidCineHeld", PULSE_CD = "GroidTzPulseCd", PULSE = "GroidTzPulse";
+    private static final String BOSS = "GroidTzBoss", ULTRA = "GroidTzUltra", HELD = "GroidCineHeld";
     private static final UUID ULTRA_SPEED = UUID.fromString("6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11");
     private static final UUID ASH_SPEED = UUID.fromString("a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33");
     private static final UUID ULTRA_DAMAGE = UUID.fromString("0b9d4e33-52aa-4f6e-8c07-91e2d4f6b822");
@@ -206,6 +206,7 @@ public final class TremorBoss {
         float yaw = faceYaw(level, m);
         ActiveScene scene = SceneManager.start(level, TremorBeats.DEATH, m.position(), yaw, b.end, (s, t) -> {
             if (t < b.melt) freeze(m, yaw + (t < b.roar ? 6F * Mth.sin(t * 0.35F) * (1F - t / (float) b.roar) : 0F));
+            sky(level, m, t, b.beam - 24, b.beamEnd);
             if (t == b.roar) {
                 m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
                 m.setAnimationTick(0);
@@ -215,7 +216,7 @@ public final class TremorBoss {
                 meltFx(level, m.position(), m.getBbWidth());
                 TremorAttacks.chain(level, m, 14, 3);
             }
-        }, null);
+        }, () -> skyDone(level));
         scene.setSubject(m);
     }
 
@@ -315,47 +316,9 @@ public final class TremorBoss {
         }
         boolean moving = m.getDeltaMovement().horizontalDistanceSqr() > 4e-4;
         if ((moving || target != null) && m.tickCount % (ultra ? 3 : 5) == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.25F);
-        if (ultra && target != null && m.tickCount % 200 == 0 && !m.isFiring()) m.setCharge(1000);
-        pulse(m, target, ultra);
     }
 
-    // ------------------------------------------------------------------ the Atomic Pulse
-
-    /**
-     * Its own attack: it rears and roars as its spines charge (two seconds of warning: rising light, the charge sound), then
-     * the core lets go in a ring. Everything near is thrown and burned, the ground around it blown out. Ultra: more often,
-     * harder, and a barrage of its breath comes back down out of the sky on whoever it is fighting.
-     */
-    private static void pulse(TremorzillaEntity m, @Nullable LivingEntity target, boolean ultra) {
-        if (!(m.level() instanceof ServerLevel level)) return;
-        CompoundTag tag = m.getPersistentData();
-        int wind = tag.getInt(PULSE);
-        if (wind > 0) {
-            tag.putInt(PULSE, --wind);
-            float k = 1F - wind / 40F;
-            m.setDeltaMovement(m.getDeltaMovement().multiply(0.2, 1, 0.2));
-            m.setCharge(Math.max(m.getCharge(), Math.round(1000F * k)));
-            double r = m.getBbWidth() * (1.4 - 0.8 * k);
-            for (int i = 0; i < 6; i++) {
-                double a = level.random.nextDouble() * Math.PI * 2;
-                level.sendParticles(ultra ? ParticleTypes.DRAGON_BREATH : ParticleTypes.GLOW, m.getX() + Math.cos(a) * r, m.getY() + level.random.nextDouble() * m.getBbHeight() * 0.3,
-                        m.getZ() + Math.sin(a) * r, 0, -Math.cos(a) * 0.4, 0.25, -Math.sin(a) * 0.4, 1);
-            }
-            if (wind == 0) release(level, m, ultra, target);
-            return;
-        }
-        if (target == null || !target.isAlive() || m.distanceToSqr(target) > Mth.square(40 + m.getBbWidth() * 2)) return;
-        int cd = tag.contains(PULSE_CD) ? tag.getInt(PULSE_CD) : 200;
-        if (--cd > 0) {
-            tag.putInt(PULSE_CD, cd);
-            return;
-        }
-        tag.putInt(PULSE_CD, ultra ? 340 + level.random.nextInt(80) : 560 + level.random.nextInt(120));
-        tag.putInt(PULSE, 40);
-        m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
-        m.setAnimationTick(0);
-        level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 8F, ultra ? 0.7F : 0.9F);
-    }
+    // ------------------------------------------------------------------ the release
 
     static void release(ServerLevel level, TremorzillaEntity m, boolean ultra, @Nullable LivingEntity target) {
         double reach = 10 + m.getBbWidth() * 1.2;
@@ -430,6 +393,80 @@ public final class TremorBoss {
         level.sendParticles(ParticleTypes.GLOW, c.x, c.y + 2, c.z, 200, width * 0.6, 4, width * 0.6, 0.6);
     }
 
+    // ------------------------------------------------------------------ the breath in the scenes
+
+    /** The mob-griefing rule as it was before a scene's breath turned it off (null: not overridden). */
+    private static Boolean griefWas;
+
+    /**
+     * The real thing, aimed at the sky: Alex's Caves' own roar-and-beam sequence, its end pulled straight up. It harms nothing
+     * (no block breaking, no hurt; see {@link #onAttack}). Call every scene tick; {@code from}: ask for the beam, {@code to}: end it.
+     */
+    static void sky(ServerLevel level, TremorzillaEntity m, int t, int from, int to) {
+        if (t == from) {
+            if (griefWas == null) {
+                var rule = level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+                griefWas = rule.get();
+                rule.set(false, level.getServer());
+            }
+            m.setCharge(1000);
+            m.wantsToUseBeamFromServer = true;
+        }
+        if (t > from && t < to && !m.isFiring()) {
+            // it has no target, and Alex's Caves drops the request after 100 such ticks: keep asking
+            m.wantsToUseBeamFromServer = true;
+            setInt(m, "timeWithoutTarget", 0);
+        }
+        if (t > from && t < to && m.isFiring()) {
+            m.beamServerTarget = m.getBeamShootFrom(1F).add(0, 400, 0);
+            m.setMaxBeamBreakLength(0F);
+            m.setCharge(1000);
+            // it ends when the scene says, not when Alex's Caves' timer runs out
+            setInt(m, "beamTime", 1);
+        }
+        if (t == to) {
+            m.wantsToUseBeamFromServer = false;
+            if (m.isFiring()) {
+                m.setFiring(false);
+                m.beamServerTarget = null;
+                m.setBeamEndPosition(null);
+            }
+            m.setCharge(0);
+            skyDone(level);
+        }
+    }
+
+    private static final Map<String, java.lang.reflect.Field> FIELDS = new java.util.HashMap<>();
+
+    private static void setInt(TremorzillaEntity m, String name, int v) {
+        try {
+            java.lang.reflect.Field f = FIELDS.get(name);
+            if (f == null) {
+                f = TremorzillaEntity.class.getDeclaredField(name);
+                f.setAccessible(true);
+                FIELDS.put(name, f);
+            }
+            f.setInt(m, v);
+        } catch (ReflectiveOperationException e) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("Tremorzilla field {} not found", name);
+        }
+    }
+
+    /** Puts the mob-griefing rule back (the breath is over, or its scene was cut short). */
+    static void skyDone(ServerLevel level) {
+        if (griefWas == null) return;
+        level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING).set(griefWas, level.getServer());
+        griefWas = null;
+    }
+
+    /** A breath in a scene hurts no one. */
+    @SubscribeEvent
+    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+        if (event.getSource().getEntity() instanceof TremorzillaEntity m && isBoss(m) && m.isFiring() && (m.getPersistentData().contains(HELD) || inScene(m))
+                && !event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION))
+            event.setCanceled(true);
+    }
+
     static SoundEvent sound(String id) {
         SoundEvent e = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("alexscaves", id));
         return e != null ? e : SoundEvents.GENERIC_EXPLODE;
@@ -495,13 +532,10 @@ public final class TremorBoss {
                 m.setAnimationTick(0);
             }
             if (t >= b.roar + TremorBeats.ROAR) freeze(m, yaw);
-            if (t >= b.charge && t <= b.beam) m.setCharge(Math.round(1000F * (t - b.charge) / (b.beam - b.charge)));
-            if (t == b.beam) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
-                m.setAnimationTick(0);
-            }
-            if (t == b.beamEnd) m.setCharge(0);
+            if (t >= b.charge && t < b.beam - 24) m.setCharge(Math.round(1000F * (t - b.charge) / (b.beam - 24 - b.charge)));
+            sky(level, m, t, b.beam - 24, b.beamEnd);
         }, () -> {
+            skyDone(level);
             m.setInvisible(false);
             release(m);
         });
@@ -511,7 +545,6 @@ public final class TremorBoss {
     static void startUltra(ServerLevel level, TremorzillaEntity m) {
         m.getPersistentData().putBoolean(ULTRA, true);
         m.getPersistentData().putInt(PHASE, 3);
-        m.getPersistentData().remove(PULSE);
         if (!CineConfig.on(CineConfig.TREMORZILLA)) {
             empower(m);
             return;
@@ -533,11 +566,9 @@ public final class TremorBoss {
                 m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
                 m.setAnimationTick(0);
             }
-            if (t == b.beam) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
-                m.setAnimationTick(0);
-            }
+            sky(level, m, t, b.beam - 24, b.beamEnd);
         }, () -> {
+            skyDone(level);
             release(m);
             empower(m);
         });
@@ -575,7 +606,9 @@ public final class TremorBoss {
                 m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
                 m.setAnimationTick(0);
             }
+            sky(level, m, t, b.beam - 24, b.beamEnd);
         }, () -> {
+            skyDone(level);
             release(m);
             empowerAsh(m);
             release(level, m, false, m.getTarget());
@@ -597,7 +630,7 @@ public final class TremorBoss {
         AttributeInstance dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
         if (dmg != null && dmg.getModifier(ULTRA_DAMAGE) == null)
             dmg.addPermanentModifier(new AttributeModifier(ULTRA_DAMAGE, "Groid Tremorzilla Ultra", 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL));
-        m.setCharge(1000);
+        m.setCharge(0);
         applyLook(m);
     }
 

@@ -40,6 +40,11 @@ public class TremorBossRenderer extends TremorzillaRenderer {
     private static final ResourceLocation ULTRA_BEAM_INNER = tex("tremorzilla_ember_beam_inner");
     private static final ResourceLocation ULTRA_BEAM_OUTER = tex("tremorzilla_ember_beam_outer");
     private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ember_beam_end_0"), tex("tremorzilla_ember_beam_end_1"), tex("tremorzilla_ember_beam_end_2")};
+    private static final ResourceLocation ASH_BEAM_INNER = tex("tremorzilla_ash_beam_inner");
+    private static final ResourceLocation ASH_BEAM_OUTER = tex("tremorzilla_ash_beam_outer");
+    private static final ResourceLocation[] ASH_BEAM_END = {tex("tremorzilla_ash_beam_end_0"), tex("tremorzilla_ash_beam_end_1"), tex("tremorzilla_ash_beam_end_2")};
+    /** The look whose beam is being drawn (1 ash-white, 2 ember red). */
+    private int beamLook = 2;
     private static final TremorzillaBeamModel BEAM_END = new TremorzillaBeamModel();
 
     /**
@@ -99,7 +104,9 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             m.hurtTime = 0;
         }
         float k = TremorBoss.scale();
-        boolean violet = TremorBoss.ultraLook(m);
+        int look = TremorBoss.look(m);
+        boolean violet = look == 1 || look == 2;
+        beamLook = look;
         Vec3 at = m.getPosition(partial);
         Vec3 end = m.clientBeamEndPosition, prevEnd = m.prevClientBeamEndPosition;
         if (violet) {
@@ -127,7 +134,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
         shadowRadius = 4F * m.getScale() * k;
     }
 
-    /** Alex's Caves' beam, the same shape and motion, in violet. */
+    /** Alex's Caves' beam, the same shape and motion, in the phase's colour (ash-white, ember red). */
     private void violetBeam(TremorzillaEntity m, float partial, PoseStack pose, MultiBufferSource source) {
         float progress = m.getBeamProgress(partial);
         Vec3 endVec = m.getClientBeamEndPosition(partial);
@@ -161,16 +168,16 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             vertices = 4;
             if (glow && glowPass) {
                 PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, true));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? ASH_BEAM_INNER : ULTRA_BEAM_INNER, true));
                 endAlpha = 0.5F;
             } else {
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, false));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? ASH_BEAM_INNER : ULTRA_BEAM_INNER, false));
             }
             speed = 0.5F;
         } else {
             vertices = 8;
             if (glow) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_OUTER, glow));
+            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? ASH_BEAM_OUTER : ULTRA_BEAM_OUTER, glow));
             width += 0.25F;
             speed = 1F;
             endAlpha = 0F;
@@ -194,7 +201,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             f6 = f9;
         }
         if (inner) {
-            ResourceLocation endTex = ULTRA_BEAM_END[m.tickCount / 2 % 3];
+            ResourceLocation endTex = (beamLook == 1 ? ASH_BEAM_END : ULTRA_BEAM_END)[m.tickCount / 2 % 3];
             boolean g = glow && glowPass;
             if (g) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
             VertexConsumer ec = source.getBuffer(ACRenderTypes.getTremorzillaBeam(endTex, g));

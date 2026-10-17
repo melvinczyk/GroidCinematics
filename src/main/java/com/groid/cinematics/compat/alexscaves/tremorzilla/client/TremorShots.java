@@ -31,7 +31,7 @@ public final class TremorShots {
         });
         AutoShot.wait(30);
         TremorBeats.Wake w = new TremorBeats.Wake();
-        AutoShot.shots("tremor_wake", 30, 66, w.reveal + 4, w.roar + 14, w.roar + 40, w.charge + 14, w.beam + 12, w.beam + 40, w.title + 30, w.end - 6);
+        AutoShot.shots("tremor_wake", 30, 66, w.reveal + 4, w.roar + 14, w.roar + 40, w.charge + 14, w.beam + 14, w.beam + 40, w.title + 30, w.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
             return true;
@@ -39,7 +39,7 @@ public final class TremorShots {
         AutoShot.waitScene("tremor_wake");
         AutoShot.wait(60);
         TremorBeats.Ash a = new TremorBeats.Ash();
-        AutoShot.shots("tremor_ash", 20, a.charge + 20, a.crack + 4, a.crack + 28, a.turn - 40, a.turn - 22, a.turn - 8, a.turn + 4, a.roar + 6, a.roar + 30, a.end - 40, a.end - 6);
+        AutoShot.shots("tremor_ash", 20, a.charge + 20, a.crack + 4, a.crack + 28, a.turn - 40, a.turn - 22, a.turn - 8, a.turn + 4, a.roar + 6, a.roar + 30, a.beam + 14, a.beam + 40, a.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor hp 60");
             return true;
@@ -48,7 +48,7 @@ public final class TremorShots {
         AutoShot.waitScene("tremor_ash");
         AutoShot.wait(60);
         TremorBeats.Ultra u = new TremorBeats.Ultra();
-        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 30, u.turn - 18, u.turn - 6, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
+        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 30, u.turn - 18, u.turn - 6, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 14, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor ultra");
             return true;
@@ -117,6 +117,77 @@ public final class TremorShots {
         AutoShot.wait(40);
         for (String mv : new String[]{"rush", "grab", "beam"}) frames(n, "groid tremor move " + mv, 8);
         GroidCinematics.LOG.info("[autoshot] tremor fight filmed");
+    }
+
+
+    /**
+     * Dev: AutoShot's {@code tremoratomic} mode: the charge cycle. A creative player (it targets no one) hits the armor, then
+     * the lit tail spines of a charge to break it, then a survival player behind a stone wall takes the blast.
+     */
+    public static void atomicPlan() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 60) + " " + Y + " " + (Z - 60) + " " + (X + 60) + " " + Y + " " + (Z + 60) + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + (X - 60) + " " + (Y + 1) + " " + (Z - 60) + " " + (X + 60) + " " + (Y + 40) + " " + (Z + 60) + " minecraft:air");
+            AutoShot.cmd(p, "tp @s " + (X + 45) + ".5 " + (Y + 1) + " " + Z + ".5 90 8");
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene("tremor_wake");
+        AutoShot.wait(40);
+        int[] n = {0};
+        // the armor: a hard hit anywhere
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ~ ~ ~ facing entity @s eyes");
+            AutoShot.cmd(p, "tp @s " + (X + 12) + ".5 " + (Y + 1) + " " + Z + ".5");
+            AutoShot.cmd(p, "damage @e[type=alexscaves:tremorzilla,limit=1] 100 minecraft:player_attack by @s");
+            return true;
+        });
+        AutoShot.wait(20);
+        // a charge: frames while it lights, then hit the tail spines
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp @s " + (X + 45) + ".5 " + (Y + 1) + " " + Z + ".5 90 8");
+            AutoShot.cmd(p, "groid tremor move atomic");
+            return true;
+        });
+        shotRun("tremoratomic", n, 12, 5);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ^ ^3 ^-10 facing entity @s eyes");
+            return true;
+        });
+        AutoShot.wait(4);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "damage @e[type=alexscaves:tremorzilla,limit=1] 30 minecraft:player_attack by @s");
+            return true;
+        });
+        AutoShot.wait(4);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "damage @e[type=alexscaves:tremorzilla,limit=1] 30 minecraft:player_attack by @s");
+            return true;
+        });
+        shotRun("tremoratomic", n, 8, 6);
+        AutoShot.wait(100);
+        // the blast: a survival player behind a wall
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "fill " + (X + 30) + " " + (Y + 1) + " " + (Z - 6) + " " + (X + 33) + " " + (Y + 12) + " " + (Z + 6) + " minecraft:stone");
+            AutoShot.cmd(p, "tp @s " + (X + 40) + ".5 " + (Y + 1) + " " + Z + ".5 90 8");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "groid tremor move atomic");
+            return true;
+        });
+        shotRun("tremoratomic", n, 14, 12);
+        AutoShot.wait(60);
+        GroidCinematics.LOG.info("[autoshot] tremor atomic filmed");
     }
 
     private static void frames(int[] n, String cmd, int count) {
