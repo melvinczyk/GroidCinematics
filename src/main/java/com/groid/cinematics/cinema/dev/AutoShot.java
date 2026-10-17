@@ -611,15 +611,6 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("tremormoves")) {
-            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.movesPlan();
-            step((mc, p) -> {
-                GroidCinematics.LOG.info("[autoshot] done");
-                mc.stop();
-                return true;
-            });
-            return;
-        }
         if (MODE.equals("tremorside")) {
             com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.sidePlan();
             step((mc, p) -> {
@@ -631,15 +622,6 @@ public final class AutoShot {
         }
         if (MODE.equals("tremorwalk")) {
             com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.walkPlan();
-            step((mc, p) -> {
-                GroidCinematics.LOG.info("[autoshot] done");
-                mc.stop();
-                return true;
-            });
-            return;
-        }
-        if (MODE.equals("tremorfight")) {
-            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.fightPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

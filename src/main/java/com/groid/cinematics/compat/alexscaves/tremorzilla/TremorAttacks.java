@@ -20,13 +20,13 @@ import java.util.WeakHashMap;
 
 /**
  * The boss Tremorzilla's moves, all ours (nothing here needs the angrytremorzilla addon): a tail sweep, a stomp, a charging
- * rush, a grab it blasts point-blank, and a beam sweep (Alex's Caves' own beam, started on a long telegraph). It is relentless:
+ * rush, a grab it blasts point-blank, a roar that staggers everything in front of it, and its atomic breath (Alex's Caves' own beam, started on a long telegraph). It is relentless:
  * one move is picked as soon as the last one's short rest is over, by distance and phase. Every big move shows first (a roar,
  * light gathering). A rush that hits a wall, and a grab broken by damage, leave it staggered: frozen-skinned, taking half
  * again as much.
  */
 public final class TremorAttacks {
-    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM}
+    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ROAR}
 
     private static final class State {
         Move move;
@@ -61,6 +61,10 @@ public final class TremorAttacks {
             s.move = Move.valueOf(name.toUpperCase(java.util.Locale.ROOT));
             s.t = 0;
             s.staggerUntil = 0;
+            // nothing to fight (a spectating dev): the nearest living thing that is not a player looking on
+            if (m.getTarget() == null || !m.getTarget().isAlive())
+                m.level().getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(80), e -> !(e instanceof TremorzillaEntity) && e.isAlive() && !e.isSpectator())
+                        .stream().min(java.util.Comparator.comparingDouble(m::distanceToSqr)).ifPresent(m::setTarget);
             return true;
         } catch (IllegalArgumentException e) {
             return false;
@@ -94,7 +98,8 @@ public final class TremorAttacks {
         if (phase >= 2 && d < reach + 8 && s.cd[Move.GRAB.ordinal()] <= 0 && r.chance(0.45)) pick = Move.GRAB;
         else if (d < reach + 6) pick = r.chance(0.5) && s.cd[Move.TAIL.ordinal()] <= 0 ? Move.TAIL : s.cd[Move.STOMP.ordinal()] <= 0 ? Move.STOMP : null;
         else if (d < 70 && !m.isInWaterOrBubble() && s.cd[Move.RUSH.ordinal()] <= 0 && r.chance(0.5)) pick = Move.RUSH;
-        else if (phase >= 2 && d > reach + 16 && d < 90 && s.cd[Move.BEAM.ordinal()] <= 0 && r.chance(0.35)) pick = Move.BEAM;
+        else if (d > reach + 16 && d < 90 && s.cd[Move.BEAM.ordinal()] <= 0 && r.chance(phase >= 2 ? 0.35 : 0.2)) pick = Move.BEAM;
+        else if (d < reach + 40 && s.cd[Move.ROAR.ordinal()] <= 0 && r.chance(0.25)) pick = Move.ROAR;
         if (pick == null) return false;
         s.move = pick;
         s.t = 0;
@@ -204,10 +209,11 @@ public final class TremorAttacks {
                     if ((s.sawBeam && !m.isFiring()) || t > 280) {
                         m.wantsToUseBeamFromServer = false;
                         s.sawBeam = false;
-                        end(level, s, ultra, 300);
+                        end(level, s, ultra, phase >= 2 ? 300 : 480);
                     }
                 }
             }
+            case ROAR -> roar(level, m, s, target, ultra, t, gone);
         }
     }
 
@@ -277,6 +283,48 @@ public final class TremorAttacks {
             stagger(level, m, s, 50);
             end(level, s, ultra, 300);
         }
+    }
+
+    /**
+     * The roar: it rears and lets go at whatever is in front of it. Everything near is blown back off its feet; anyone in
+     * the cone it faces is slowed and their sight darkened a moment. Nothing hurt: it is the warning of what comes next.
+     */
+    private static void roar(ServerLevel level, TremorzillaEntity m, State s, @Nullable LivingEntity target, boolean ultra, int t, boolean gone) {
+        if (!gone) face(m, target.position(), 20F);
+        m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
+        if (t == 0) anim(m, TremorzillaEntity.ANIMATION_ROAR_2);
+        if (t == 14) {
+            level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_roar"), SoundSource.HOSTILE, 16F, ultra ? 0.7F : 0.85F);
+            Vec3 look = Vec3.directionFromRotation(0, m.getYRot());
+            Vec3 c = m.position();
+            double reach = m.getBbWidth() * 0.5 + 40;
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(reach), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
+                Vec3 to = e.position().subtract(c).multiply(1, 0, 1);
+                double d = to.length();
+                if (d > reach) continue;
+                Vec3 dir = d < 1e-3 ? look : to.scale(1 / d);
+                boolean infront = dir.dot(look) > 0.5;
+                double f = 1 - d / reach;
+                if (infront || d < m.getBbWidth()) {
+                    e.push(dir.x * 2.2 * f, 0.5 * f, dir.z * 2.2 * f);
+                    e.hurtMarked = true;
+                }
+                if (infront) {
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, ultra ? 2 : 1));
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 50, 0));
+                }
+            }
+            for (int i = 0; i < 30; i++) {
+                double a = Math.toRadians(m.getYRot() + 90 + (i - 15) * 4);
+                Vec3 head = m.getBeamShootFrom(1F);
+                level.sendParticles(ParticleTypes.CLOUD, head.x, head.y, head.z, 0, Math.cos(a) * 2.5, -0.05, Math.sin(a) * 2.5, 1);
+            }
+        }
+        if (t > 14 && t < 44 && t % 3 == 0) {
+            Vec3 head = m.getBeamShootFrom(1F);
+            level.sendParticles(ParticleTypes.POOF, head.x, head.y, head.z, 4, 1, 1, 1, 0.2);
+        }
+        if (t >= 56) end(level, s, ultra, 320);
     }
 
     private static void stagger(ServerLevel level, TremorzillaEntity m, State s, int ticks) {
