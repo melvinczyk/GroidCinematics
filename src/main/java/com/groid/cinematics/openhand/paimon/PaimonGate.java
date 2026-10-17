@@ -81,6 +81,24 @@ public final class PaimonGate {
         if (p != null) PaimonScenes.door(level, p);
     }
 
+    /**
+     * A Divine Chariot is coming into the world (the Blackstone Socle's rite, an egg, a command) while the True Paimon stands: he answers instead, risen where
+     * it would have been with his Door (unless one of him is already within 96), and the Chariot is not let in. True if so (the caller cancels its joining).
+     */
+    public static boolean summonedInstead(net.minecraft.world.entity.Entity chariot) {
+        if (!exists() || !(chariot.level() instanceof ServerLevel level) || open(level.getServer())) return false;
+        Vec3 at = chariot.position();
+        if (level.getEntitiesOfClass(PaimonEntity.class, new AABB(BlockPos.containing(at)).inflate(96), PaimonEntity::isTruePaimon).isEmpty()) {
+            // after this join is cancelled: an entity cannot be added from inside another's joining
+            level.getServer().execute(() -> {
+                PaimonEntity p = raise(level, at, true);
+                if (p != null) PaimonScenes.door(level, p);
+            });
+        }
+        GroidCinematics.LOG.info("[cine] a Chariot was called while Paimon stands: he answers instead");
+        return true;
+    }
+
     /** Raises a Paimon (True or an Echo) out of ash at a point, in the world, and returns it. */
     public static PaimonEntity raise(ServerLevel level, Vec3 at, boolean isTrue) {
         if (!exists()) return null;

@@ -11,6 +11,15 @@
 > **New workings (ours, on his framework and visuals):** *Severing Steps* (at 9+ blocks: three blinks to your side, each a drawn cleave; Royal Cleave's look) and
 > *Throne's Grasp* (second phase, 7-20 blocks: everyone within 20 dragged in, then a ring bursts; Kneel's look). Heavenbreaker Rush is also used at 10+ blocks.
 
+**Voiced, and the Socle (2026-10-17, the owner):** his three scenes now speak (`PaimonBeats`, lines in `tools/gen_voice.py` `paimon`, voice cloned
+from Morgott, Elden Ring, the owner's pick). The Door (~60 s): ash falls and gathers, he rises out of it; *"Every blade thou hast broken..."*, *"...from its ash, he made
+me."*, *"I am Paimon. First of his hand. The last door to his mind."*, *"His altars call my shape..."*, *"Thou hast felled the Apex..."*, *"I will take it back from
+thee. Grain... by grain."*, *"None pass. Not while I stand."* The Ash: *"Ash... falls..."*, *"But ash is what he made me from."*, *"When an altar sings at its full
+strength... I will stand again."*, *"Go, then. His mind awaits thee... and it is hungry."* The Rebirth (an Echo): *"Thou hast called... and I answer."*, *"Only a
+shadow of me. It will be enough."* **A Chariot called while he stands** (the Socle's rite, an egg, `/groid azazel descend`) is not let into the world: the True Paimon
+rises where it would have been, with his Door (`PaimonGate.summonedInstead`, from `AzazelDirector.onJoin`). Once he is ash the same call brings the Chariot and its
+Descent. Film: autoshot `paimongate`.
+
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 
 ## What the owner decided (2026-10-16)

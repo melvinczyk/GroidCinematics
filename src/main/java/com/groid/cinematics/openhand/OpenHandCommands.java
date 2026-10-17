@@ -81,7 +81,7 @@ public final class OpenHandCommands {
                     case "door" -> com.groid.cinematics.openhand.paimon.PaimonScenes.door(p.serverLevel(), m);
                     case "rebirth" -> com.groid.cinematics.openhand.paimon.PaimonScenes.rebirth(p.serverLevel(), m);
                     default -> {
-                        m.held = com.groid.cinematics.openhand.paimon.PaimonScenes.ASH_LENGTH;
+                        m.held = com.groid.cinematics.openhand.paimon.PaimonScenes.ashLength();
                         m.heldAt = m.position();
                         com.groid.cinematics.openhand.paimon.PaimonScenes.ash(p.serverLevel(), m);
                     }

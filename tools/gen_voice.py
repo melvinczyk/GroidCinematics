@@ -340,6 +340,24 @@ LINES = {
         'f_rest': 'Find them, warrior. Give them the rest you gave me.',
         'f_name': 'I remember its name now... I remember.',
     },
+    # Paimon (lore bible 6.3; the pack owner, 2026-10-17): the first of Azazel's hand, made of the ash of gem dust, the world's power that
+    # Azazel pressed into stone and that every broken piece of gear gives back. He holds the Mansion's door; the altars raise only Echoes of him.
+    # Archaic, grave, slow; "thee" (his voice: Morgott, Elden Ring, the user's pick). d_ the Door, a_ his Ash (death), r_ an Echo's Rebirth.
+    'paimon': {
+        'd_dust': 'Every blade thou hast broken. Every gem thou hast cut loose. It all went back to him... as dust.',
+        'd_ash': 'He gathered the dust of the world. He burned it. And from its ash... he made me.',
+        'd_name': 'I am Paimon. First of his hand. The last door to his mind.',
+        'd_echo': 'His altars call my shape into the world above. Shadows. Echoes. Thou hast not met me.',
+        'd_apex': 'Thou hast felled the Apex. Thou art strong... and thou art heavy with his power.',
+        'd_take': 'I will take it back from thee. Grain... by grain.',
+        'd_none': 'None pass. Not while I stand.',
+        'a_fall': 'Ash... falls...',
+        'a_made': 'But ash is what he made me from.',
+        'a_sing': 'When an altar sings at its full strength... I will stand again.',
+        'a_go': 'Go, then. His mind awaits thee... and it is hungry.',
+        'r_call': 'Thou hast called... and I answer.',
+        'r_shadow': 'Only a shadow of me. It will be enough.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
@@ -377,6 +395,9 @@ VOICES = {
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified,
     # a little lower, a little chest. Single voice, no doubles choir, short dry room: he is a man, not a ghost.
     'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # clone: Morgott (Elden Ring), the user's pick (2026-10-17): lowered, chest, a dry hall and a quiet double an octave down; ash, not a man
+    'paimon': dict(engine='clone', one_container=True, takes=3, lufs=-10.0, tail=0.03, ceiling=0.72, pitch=-2.5, sub=0.22, drive=1.5, room=(2.6, 0.2), air=0.0,
+                   doubles=((-12, 0.14, 0.023),)),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
@@ -397,7 +418,16 @@ AZAZEL = ('You are Azazel, an ancient god-like being who taught mortals to chain
           'aristocratic voice, unhurried and utterly superior, amused contempt, every word savoured. ')
 PALADIN = ("You are Orion, the Possessed Paladin, a good knight whose soul is trapped inside his own armour by a curse: an old, "
            "tired warrior's voice, deep in the chest, worn and breathy, with great weight and dignity beneath the strain. ")
+PAIMON = ('You are Paimon, the gatekeeper of a dark god, a giant made of burnt ash: an old, very deep, grave and rasping voice, archaic speech, '
+          'slow and certain, never shouting, a long pause between sentences; quietly terrifying. ')
 DIRECTION = {
+    'pa_tell': PAIMON + 'Telling a mortal a hard truth, slowly and coldly, almost a whisper, each phrase placed like a stone.',
+    'pa_name': PAIMON + 'Naming yourself: low, proud, absolute, every word weighed.',
+    'pa_scorn': PAIMON + 'Cold contempt for something lesser: quiet, slow, dismissive.',
+    'pa_menace': PAIMON + 'A threat said very softly and very slowly, hungry, a growl at the bottom of the voice.',
+    'pa_verdict': PAIMON + 'A final verdict: short, low, heavy, absolute.',
+    'pa_fall': PAIMON + 'Dying, crumbling into ash: a broken, breathless whisper, then a faint dark certainty.',
+    'pa_warn': PAIMON + 'A last warning to the one who beat you: quiet, slow, with a terrible calm.',
     'az_cmd': AZAZEL + 'A single word of command to a kneeling crowd: quiet, absolute, final, not raised at all.',
     'az_mock': AZAZEL + 'Mildly amused, mocking, a little curious: a slow, sly observation.',
     'az_boast': AZAZEL + 'Proud and slow, savouring every word, a god remembering what he gave away.',
@@ -473,6 +503,10 @@ DIRECTION = {
     'god': 'An ancient, many-voiced god speaking from very far below: slow, deep, and absolute. ',
 }
 MOOD = {
+    'paimon': {
+        'd_dust': 'pa_tell', 'd_ash': 'pa_tell', 'd_name': 'pa_name', 'd_echo': 'pa_scorn', 'd_apex': 'pa_tell', 'd_take': 'pa_menace', 'd_none': 'pa_verdict',
+        'a_fall': 'pa_fall', 'a_made': 'pa_fall', 'a_sing': 'pa_warn', 'a_go': 'pa_warn', 'r_call': 'pa_name', 'r_shadow': 'pa_menace',
+    },
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
         'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock', 'h_craft': 'az_mock', 'h_you': 'az_mock', 'h_come': 'az_menace',
@@ -658,7 +692,7 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
+PICKED = {('helvar', 'orion'): 11, ('paimon', 'd_take'): 2, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
           # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
           ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
           ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
