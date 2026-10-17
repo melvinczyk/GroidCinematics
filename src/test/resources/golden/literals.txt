@@ -781,7 +781,7 @@
 1	--thanks
 1	--threads
 1	--why
-131	.
+132	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -882,7 +882,7 @@
 1	.pdb
 63	.png
 1	.rise
-1	.sub
+2	.sub
 1	.switch
 1	.txt
 1	.walk
@@ -1410,6 +1410,7 @@
 1	CrimsonHorizonMaximumHandler
 1	Crops are great. They never talk back.
 1	Crossing worlds won't lose it. It's following.
+1	Crown Breaker
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
@@ -2983,12 +2984,12 @@
 1	Paimon entity type is not registered yet
 1	Paimon is ash (flag paimon_ash).
 1	Paimon is not registered (GeckoLib is needed) or switched off.
-1	Paimon is not registered.
+2	Paimon is not registered.
 1	Paimon is reborn (flag cleared, unless the Chariot has fallen).
 1	Paimon shaders will reload on the next world frame.
 1	Paimon spawn egg is not registered yet
 1	Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/PAIMON.md).
-2	Paimon: 
+3	Paimon: 
 2	PaimonCoopScale
 3	PaimonDecisionOwner
 2	PaimonDecisionStart
@@ -3241,6 +3242,7 @@
 1	Speed incoming.
 1	Stage 
 1	Standard-Bearer of Helvar
+1	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
 1	Statistically? No.
@@ -4339,12 +4341,13 @@
 1	^where is 
 1	^you gave me 
 22	_
-1	_1.png
+2	_1.png
 1	_1_front.png
-1	_2.png
+2	_2.png
 1	_2_back.png
-1	_3.png
+2	_3.png
 1	_3_side.png
+1	_4.png
 1	_4_legs_only.png
 1	_5_walk.png
 1	_6_hand.png
@@ -4716,7 +4719,7 @@
 1	artifact_material
 1	as
 3	asap
-1	ash
+3	ash
 1	ash (the Mansion's door is open)
 4	ashlord
 2	ask
@@ -5529,6 +5532,9 @@
 1	cine.groidcinematics.obliterator.p3b
 1	cine.groidcinematics.obliterator.title
 1	cine.groidcinematics.obliterator.unknown
+1	cine.groidcinematics.paimon.ash
+1	cine.groidcinematics.paimon.door
+1	cine.groidcinematics.paimon.rebirth
 1	cine.groidcinematics.paladin.curse
 1	cine.groidcinematics.paladin.death
 2	cine.groidcinematics.paladin.epithet
@@ -5736,6 +5742,7 @@
 1	critter
 1	crop_king
 2	crossbow
+1	crown_breaker
 1	crownwheel_pursuit
 1	cruel
 1	crying
@@ -6032,6 +6039,7 @@
 1	dont talk
 1	dont vanish
 1	donut
+3	door
 2	door_answer
 4	door_doom
 2	door_dragon
@@ -6130,7 +6138,7 @@
 6	effect clear @s
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
-6	effect give @s minecraft:fire_resistance 100000 0 true
+7	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
@@ -6145,7 +6153,7 @@
 22	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-44	effect give @s minecraft:resistance 100000 4 true
+45	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6490,8 +6498,9 @@
 4	figure8
 29	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
-1	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
+2	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
+1	fill 0 -60 -13 0 -55 -13 minecraft:stone
 1	filled_map
 2	final
 2	final_sentence
@@ -6642,15 +6651,15 @@
 1	gale
 2	gallop
 1	game
-42	gamemode creative
+44	gamemode creative
 9	gamemode spectator
-52	gamemode survival
+53	gamemode survival
 2	gamerule announceAdvancements false
-57	gamerule doDaylightCycle false
-64	gamerule doMobSpawning false
+58	gamerule doDaylightCycle false
+65	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
-12	gamerule sendCommandFeedback false
+13	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -7018,8 +7027,12 @@
 1	groid obliterator wake
 1	groid paimon ash
 2	groid paimon move 
+1	groid paimon move crown_breaker
+1	groid paimon move starfall_chain
+1	groid paimon phase 2
+1	groid paimon scene 
 2	groid paimon status
-1	groid paimon true
+2	groid paimon true
 1	groid paladin death
 1	groid paladin phase
 2	groid paladin quiet off
@@ -7122,6 +7135,10 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 1	groidcinematics:paimon
+2	groidcinematics:paimon.rebirth
+1	groidcinematics:paimon.soul
+1	groidcinematics:paimon.summon
+1	groidcinematics:paimon.verdict
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
 1	groidcinematics:scroll_binder
@@ -8055,7 +8072,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 29	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-9	kill @e[type=!player]
+13	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -8670,10 +8687,10 @@
 1	minecraft:block.basalt.break
 22	minecraft:block.beacon.activate
 12	minecraft:block.beacon.ambient
-28	minecraft:block.beacon.deactivate
+29	minecraft:block.beacon.deactivate
 21	minecraft:block.beacon.power_select
 43	minecraft:block.bell.resonate
-4	minecraft:block.bell.use
+5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
@@ -8693,6 +8710,7 @@
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
+1	minecraft:block.iron_door.open
 1	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
 1	minecraft:block.lava.pop
@@ -9449,8 +9467,9 @@
 6	paimon
 3	paimon.
 1	paimonStrength
-1	paimon_ash
+2	paimon_ash
 1	paimon_breakable
+1	paimon_door
 1	paimon_echo_altar.png
 1	paimon_echo_called.png
 1	paimon_echo_close.png
@@ -9458,12 +9477,21 @@
 1	paimon_fight_0_risen.png
 1	paimon_last_garden
 3	paimon_m_
+1	paimon_m_crown_breaker_1.png
+1	paimon_m_crown_breaker_2.png
+1	paimon_m_crown_breaker_3.png
+1	paimon_m_starfall_chain_1.png
+1	paimon_m_starfall_chain_2.png
+1	paimon_m_starfall_chain_3.png
 1	paimon_monochrome_edict
+1	paimon_rebirth
+4	paimon_scene_
 1	paimon_test
 1	paimon_true_back.png
 1	paimon_true_front.png
 1	paimon_true_side.png
 1	paimonbody
+1	paimonscenes
 1	paimonvfx
 2	paint
 2	pair
@@ -9810,7 +9838,7 @@
 2	realm_warden
 2	reap
 4	rear
-1	rebirth
+5	rebirth
 1	reborn
 2	rebuild
 1	rec_boss_first
@@ -10132,7 +10160,7 @@
 1	scan_miniboss
 2	scared
 1	scares me
-1	scene
+2	scene
 1	scenes
 1	school has been rough lately
 2	scoop
@@ -10502,6 +10530,7 @@
 1	standing (he holds the Mansion's door)
 1	stap
 1	star
+1	starfall_chain
 9	start
 1	start 
 1	start collecting
@@ -11085,7 +11114,7 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-23	time set noon
+24	time set noon
 4	timer
 2	timers
 1	times
@@ -11160,6 +11189,7 @@
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
 1	tp @s 0.5 -52 -6.5 0 30
+1	tp @s 0.5 -54 -12.5 0 20
 1	tp @s 0.5 -55 -12 facing entity 
 1	tp @s 0.5 -55 0.5 -90 0
 1	tp @s 0.5 -55 17 facing entity 
@@ -11174,7 +11204,7 @@
 1	tp @s 0.5 -58.4 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
-1	tp @s 0.5 -60 -12.5 0 10
+2	tp @s 0.5 -60 -12.5 0 10
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -60 0.5 -60 -70
 6	tp @s 0.5 -60 0.5 -90 0
@@ -11184,7 +11214,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-31	tp @s 0.5 -60 0.5 0 5
+33	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30

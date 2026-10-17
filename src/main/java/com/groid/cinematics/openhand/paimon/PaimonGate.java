@@ -78,7 +78,7 @@ public final class PaimonGate {
         Vec3 d = player.position().subtract(Vec3.atBottomCenterOf(door)).multiply(1, 0, 1);
         Vec3 at = d.lengthSqr() < 1 ? player.position() : Vec3.atBottomCenterOf(door).add(d.normalize().scale(Math.min(5, d.length() * 0.5)));
         PaimonEntity p = raise(level, new Vec3(at.x, player.getY(), at.z), true);
-        if (p != null) p.lookAt(player, 180, 180);
+        if (p != null) PaimonScenes.door(level, p);
     }
 
     /** Raises a Paimon (True or an Echo) out of ash at a point, in the world, and returns it. */
@@ -97,7 +97,10 @@ public final class PaimonGate {
     /** What the Calling raises when its rite completes at full strength: an Echo of Paimon in the Hierophant's place, and the True Paimon is reborn. */
     public static PaimonEntity echo(ServerLevel level, Vec3 at) {
         PaimonEntity p = raise(level, at, false);
-        if (p != null) reborn(level.getServer());
+        if (p != null) {
+            reborn(level.getServer());
+            PaimonScenes.rebirth(level, p);
+        }
         return p;
     }
 }

@@ -173,6 +173,10 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       return 1;
    }
 
+   /** GROID: held by a scene of ours (PaimonScenes): ticks left, and where. Nothing of his fight runs while held. */
+   public int held;
+   public net.minecraft.world.phys.Vec3 heldAt;
+
    public boolean isTruePaimon() {
       return this.entityData.get(TRUE_PAIMON);
    }
@@ -711,8 +715,10 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             }
 
             super.die(source);
-            if (this.dead && this.isTruePaimon() && this.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            if (this.dead && this.isTruePaimon() && !source.is(DamageTypes.GENERIC_KILL) && !source.is(DamageTypes.FELL_OUT_OF_WORLD)   // GROID: /kill or the void does not break him
+                  && this.level() instanceof net.minecraft.server.level.ServerLevel sl) {
                com.groid.cinematics.openhand.paimon.PaimonGate.ashed(sl.getServer(), this);   // GROID: the door opens
+               com.groid.cinematics.openhand.paimon.PaimonScenes.ash(sl, this);
             }
 
          }

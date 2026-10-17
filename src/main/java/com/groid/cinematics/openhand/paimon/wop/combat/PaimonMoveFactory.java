@@ -68,6 +68,12 @@ public final class PaimonMoveFactory {
             case THRONE_GRASP:
                var10000 = new ThroneGraspHandler(boss);
                break;
+            case STARFALL_CHAIN:
+               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.StarfallChainHandler(boss);
+               break;
+            case CROWN_BREAKER:
+               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.CrownBreakerHandler(boss);
+               break;
             default:
                throw new IncompatibleClassChangeError();
          }

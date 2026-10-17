@@ -1900,6 +1900,42 @@ final class LoreShots {
         AutoShot.wait(40);
     }
 
+    /** Autoshot {@code paimonscenes}: his three scenes (door, rebirth, ash), four frames each, then his newest workings (Starfall Chain; Crown Breaker on a pillar). */
+    static void paimonScenesPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]",
+                "fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone");
+        AutoShot.wait(40);
+        int[][] lengths = {{com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR_LENGTH}, {com.groid.cinematics.openhand.paimon.PaimonScenes.REBIRTH_LENGTH},
+                {com.groid.cinematics.openhand.paimon.PaimonScenes.ASH_LENGTH}};
+        String[] scenes = {"door", "rebirth", "ash"};
+        for (int i = 0; i < scenes.length; i++) {
+            int len = lengths[i][0];
+            cmd("kill @e[type=!player]", "tp @s 0.5 -60 0.5 0 5", "groid paimon scene " + scenes[i]);
+            shot("paimon_scene_" + scenes[i] + "_1.png", null, len / 8);
+            shot("paimon_scene_" + scenes[i] + "_2.png", null, len / 4);
+            shot("paimon_scene_" + scenes[i] + "_3.png", null, len / 4);
+            shot("paimon_scene_" + scenes[i] + "_4.png", null, len / 4);
+            AutoShot.wait(len / 8 + 20);
+        }
+        // the new workings: against you in survival (unhurt), Starfall from the ground, Crown Breaker on a pillar
+        cmd("kill @e[type=!player]", "gamemode survival", "effect give @s minecraft:fire_resistance 100000 0 true", "tp @s 0.5 -60 -12.5 0 10", "groid paimon true");
+        AutoShot.wait(140);
+        cmd("groid paimon phase 2", "groid paimon move starfall_chain");
+        shot("paimon_m_starfall_chain_1.png", null, 20);
+        shot("paimon_m_starfall_chain_2.png", null, 25);
+        shot("paimon_m_starfall_chain_3.png", null, 25);
+        AutoShot.wait(60);
+        cmd("fill 0 -60 -13 0 -55 -13 minecraft:stone", "tp @s 0.5 -54 -12.5 0 20", "groid paimon move crown_breaker");
+        shot("paimon_m_crown_breaker_1.png", null, 10);
+        shot("paimon_m_crown_breaker_2.png", null, 10);
+        shot("paimon_m_crown_breaker_3.png", null, 12);
+        AutoShot.wait(40);
+        cmd("gamemode creative", "kill @e[type=!player]");
+        AutoShot.wait(20);
+    }
+
     /** Each row: the working, the tick of the first frame (its wind-up drawn), the tick of the second (it lands), and the wait after. Camera off to the side. */
     private static void film(String[][] plan, String prefix) {
         for (String[] w : plan) {

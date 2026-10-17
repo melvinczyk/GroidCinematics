@@ -9,7 +9,15 @@ public final class RealmController {
     private RealmController() {}
     public static boolean locked(PaimonEntity boss) { return false; }
     public static boolean preventPrematureDeath(PaimonEntity boss, DamageSource source) { return false; }
-    public static boolean tick(PaimonEntity boss) { return false; }
+    /** GROID: the hook his tick asks before any of his fight runs; here it holds him for our scenes (PaimonScenes). */
+    public static boolean tick(PaimonEntity boss) {
+        if (boss.held <= 0) return false;
+        boss.held--;
+        if (boss.heldAt != null) boss.setPos(boss.heldAt);
+        boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        boss.getNavigation().stop();
+        return true;
+    }
     public static ServerPlayer combatTarget(PaimonEntity boss) { return null; }
     public static boolean completeDeath(PaimonEntity boss, DamageSource source) { return false; }
 }
