@@ -115,4 +115,28 @@ public final class FairkeeperDirector {
             if (p != null && !p.isCreative() && !p.isSpectator()) m.setTarget(p);
         }
     }
+
+    /** Every loaded Serpent Caller back to its idle, un-woken state: both serpents and the pillars gone, ready for the Idol again. */
+    public static int resetAll() {
+        int n = 0;
+        for (FairkeeperSerpentCallerEntity c : new ArrayList<>(TRACKED)) if (reset(c)) n++;
+        return n;
+    }
+
+    private static boolean reset(FairkeeperSerpentCallerEntity c) {
+        if (c.isRemoved() || !(c.level() instanceof ServerLevel)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(c);
+        net.minecraft.world.entity.Entity boros = c.getBoros(), ouros = c.getOuros();
+        if (boros != null) boros.discard();
+        if (ouros != null) ouros.discard();
+        c.setBorosId(null);
+        c.setOurosId(null);
+        c.removePillars();
+        c.stopAllBossMusic();
+        c.setActivated(false);
+        c.transitionTo(FairkeeperSerpentCallerEntity.FairkeeperSerpentCallerAnimationState.IDLE);
+        WAS.put(c, false);
+        GroidCinematics.LOG.info("[cine] serpent caller reset at {}", c.blockPosition().toShortString());
+        return true;
+    }
 }

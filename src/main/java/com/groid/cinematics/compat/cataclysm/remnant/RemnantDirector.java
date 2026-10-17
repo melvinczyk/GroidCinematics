@@ -78,6 +78,7 @@ public final class RemnantDirector {
                 continue;
             }
             boolean on = r.getNecklace();
+            if (!on) com.groid.cinematics.core.command.BossReset.noteOrigin(r);
             boolean was = WAS.getOrDefault(r, on);
             WAS.put(r, on);
             // woken by something that is not the necklace (a command, NBT): the short version
@@ -171,5 +172,30 @@ public final class RemnantDirector {
             Player p = level.getNearestPlayer(r, 40);
             if (p != null && !p.isCreative() && !p.isSpectator()) r.setTarget(p);
         }
+    }
+
+    /** Every loaded Remnant back asleep (its attack state 1, no necklace) where it first lay. */
+    public static int resetAll() {
+        int n = 0;
+        for (Ancient_Remnant_Entity r : new ArrayList<>(TRACKED)) if (reset(r)) n++;
+        return n;
+    }
+
+    private static boolean reset(Ancient_Remnant_Entity r) {
+        if (r.isRemoved() || !r.isAlive() || !(r.level() instanceof ServerLevel)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(r);
+        release(r);
+        r.getPersistentData().remove(HELD);
+        r.setNoAi(false);
+        r.setInvulnerable(false);
+        r.setTarget(null);
+        r.removeAllEffects();
+        r.setHealth(r.getMaxHealth());
+        r.setNecklace(false);
+        r.setAttackState(1);
+        WAS.put(r, false);
+        com.groid.cinematics.core.command.BossReset.home(r);
+        GroidCinematics.LOG.info("[cine] remnant reset at {}", r.blockPosition());
+        return true;
     }
 }

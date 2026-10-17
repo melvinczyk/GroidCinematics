@@ -20,6 +20,7 @@ public final class BfbCompat {
         com.groid.cinematics.gear.weapon.Weapons.register(new net.minecraft.resources.ResourceLocation("block_factorys_bosses", "knight_sword"),
                 new com.groid.cinematics.compat.bfb.helvar.HelvarSwordArt());
         CineCommand.branch(HelvarCommands::register);
+        com.groid.cinematics.core.command.BossReset.register("helvar", HelvarDirector::resetAll);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> BfbClient.init(modBus));
     }
 }

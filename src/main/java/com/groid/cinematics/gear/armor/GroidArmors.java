@@ -37,16 +37,16 @@ public final class GroidArmors {
 
     public static final List<ArmorSet> SETS = List.of(
             new ArmorSet("harbinger", "cataclysm", new ResourceLocation("cataclysm", "the_harbinger"), WITHERITE, 48, APEX, 4.0F, 0.15F, 0.35F, true, true),
-            new ArmorSet("roaring", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, false),
-            new ArmorSet("paladin", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, 4.5F, 0.25F, 0.25F, true, false),
-            new ArmorSet("helvar", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "underworld_knight"), NETHERITE, 55, APEX, 5.0F, 0.2F, 0.2F, true, false),
+            new ArmorSet("roaring", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, true),
+            new ArmorSet("paladin", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, 4.5F, 0.25F, 0.25F, true, true),
+            new ArmorSet("helvar", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "underworld_knight"), NETHERITE, 55, APEX, 5.0F, 0.2F, 0.2F, true, true),
             // the Fairkeepers: each serpent's own head, worn as a helm
-            new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
-            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, false, true),
-            new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, false),
-            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, false),
+            new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, true, true),
+            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, true, true),
+            new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, true),
+            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, true),
             // the Bone King's skull and plate (tools/gen_lux_armor.py)
-            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, 5.0F, 0.3F, 0.25F, true, false));
+            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, 5.0F, 0.3F, 0.25F, true, true));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

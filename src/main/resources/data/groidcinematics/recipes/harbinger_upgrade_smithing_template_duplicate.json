@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DTD",
+    "DSD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "groidcinematics:harbinger_upgrade_smithing_template"
+    },
+    "S": {
+      "item": "cataclysm:witherite_ingot"
+    }
+  },
+  "result": {
+    "item": "groidcinematics:harbinger_upgrade_smithing_template",
+    "count": 2
+  }
+}

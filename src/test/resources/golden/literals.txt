@@ -67,6 +67,7 @@
 1	 (nearest 
 1	 (needs one more yes)
 1	 (no fight)
+1	 (none loaded)
 1	 (none yet: voice chat is not sending the server anything)
 1	 (normally 
 1	 (not required: the post-Enforcer mechanics run anyway)
@@ -115,6 +116,7 @@
 2	 MB)...
 1	 Orion (his second phase), and Released (his death).
 1	 Paimon set to phase 
+1	 Possessed Paladin(s) to dormant
 1	 Ready in 
 1	 Ready now.
 1	 Say 'start picking up again' and I will sooner.
@@ -184,6 +186,7 @@
 1	 blocks. I only use ones you placed yourself.
 1	 blocks. The nearest is 
 1	 blocks. Whatever's out there, it isn't here yet.
+1	 boss(es) to dormant
 1	 bytes
 2	 called 
 1	 cataclysm:altar_of_abyss
@@ -539,6 +542,7 @@
 1	'.
 1	'. I have: 
 1	'. There are: 
+1	'; known: 
 1	'? Say yes and I'll do it.
 1	'Collect the drops' sweeps up after a kill. I do that on my own too; 'stop picking up drops' pauses it.
 1	'Come back' calls me. 'Stay' keeps me close, 'leave' sends me off until something's wrong.
@@ -725,7 +729,7 @@
 7	+
 1	+-*/^
 7	,
-65	, 
+66	, 
 2	, about 
 1	, above you
 5	, and 
@@ -1029,7 +1033,7 @@
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
 1	70
-10	:
+11	:
 16	: 
 1	: 3D field attachment must be 0
 1	: \\"
@@ -1425,6 +1429,7 @@
 4	D
 1	D door use: 
 1	D door: none found in this piece
+1	DATA_STAGE
 1	DON'T YOU DARE, 
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 1	Dark forest. Mushrooms bigger than your house. Watch the mansions.
@@ -1703,6 +1708,7 @@
 1	GroidCineDead
 9	GroidCineDone
 18	GroidCineHeld
+1	GroidCineOrigin
 1	GroidCinePhase
 1	GroidCinePhase1
 1	GroidCinePhase2
@@ -4119,6 +4125,7 @@
 1	[cine] Helvar fight {}: {} | {}
 1	[cine] Helvar intro clip {}s:{}
 1	[cine] Helvar is dead to the world: the Closed Door
+1	[cine] Helvar reset at {}
 1	[cine] Helvar rises as the Echo
 1	[cine] Helvar wakes for {}
 1	[cine] Helvar {} at {}: waiting{}
@@ -4156,13 +4163,17 @@
 1	[cine] hadean gate holds at {}
 1	[cine] hadean last oath at {}
 1	[cine] harbinger boot refused: alive={} held={}
+1	[cine] harbinger reset at {}
 1	[cine] harbinger size {} x {}
+1	[cine] immortal reset at {}
+1	[cine] immortal reset: {}
 1	[cine] knight failed to draw
 1	[cine] ledger: {}
 1	[cine] line {}.{} at scene tick {}
 1	[cine] no Azazel clips in {}
 1	[cine] no animations at {}
 1	[cine] no blur for the cutscene: {}
+1	[cine] no boss '
 1	[cine] no script for scene '{}'
 1	[cine] no voice bank {}
 1	[cine] paladin cursed oath at {}
@@ -4172,9 +4183,13 @@
 1	[cine] paladin orion at {}
 1	[cine] paladin phase by command refused: {}
 1	[cine] paladin released at {}
+1	[cine] paladin reset at {}
+1	[cine] paladin reset: {}
 1	[cine] paladin stinger at {}
+1	[cine] remnant reset at {}
 1	[cine] remnant scene: size {} x {} yaw {} subject {}
 1	[cine] remnant wake refused: alive={} held={}
+2	[cine] reset 
 1	[cine] roaring actor failed to draw
 1	[cine] roaring renderer: knight {} held={} at {}
 1	[cine] roaring t{} actor {} cam {} dist {}
@@ -4184,6 +4199,7 @@
 1	[cine] scene '{}' failed at tick {}; ending it
 1	[cine] scene {} '{}' at {} for {} ticks
 1	[cine] scene {} '{}' over at tick {}
+1	[cine] serpent caller reset at {}
 1	[cine] tableau: Helvar at {}, {} units
 1	[cine] tableau: ground dressed in {} ms
 1	[cine] the Calling at {} ends ({})
@@ -5119,7 +5135,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-37	boss
+39	boss
 1	boss progress
 1	boss stands
 1	boss:
@@ -5844,7 +5860,7 @@
 2	days
 1	dbg_
 1	deactivate
-6	dead
+7	dead
 1	dead_bush
 1	deal
 1	dear
@@ -5915,7 +5931,7 @@
 1	difficulty hard
 1	difficulty normal
 1	diliver
-2	dim
+4	dim
 1	dim:aether
 1	dim:end
 1	dim:nether
@@ -6442,7 +6458,7 @@
 2	fairkeeper_boros
 2	fairkeeper_ouros
 1	fairkeeper_serpent_caller
-5	fairkeepers
+6	fairkeepers
 1	fairkeepers_wake
 2	fake
 3	fake_dead
@@ -7261,7 +7277,7 @@
 1	hang around
 1	happy
 1	happy (?:youre|you are) here
-20	harbinger
+21	harbinger
 3	harbinger_barrage
 3	harbinger_boot
 1	harbinger_boot_short
@@ -7362,7 +7378,7 @@
 2	helped
 1	helpin
 2	helping
-43	helvar
+44	helvar
 1	helvar.
 1	helvar:
 1	helvar:p_gate
@@ -7635,9 +7651,9 @@
 1	hows {k}
 6	hp
 1	hp 
-2	hpGate25
-2	hpGate50
-2	hpGate75
+3	hpGate25
+3	hpGate50
+3	hpGate75
 3	hr
 1	hrs
 1	hru
@@ -7793,7 +7809,7 @@
 1	identify this item
 3	idiot
 1	idk
-26	idle
+27	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -7845,7 +7861,7 @@
 1	imho
 1	imitate
 1	imma
-8	immortal
+9	immortal
 3	immortal_death
 1	immortal_rank_
 3	immortal_stage
@@ -8559,7 +8575,7 @@
 2	mai
 3	mail
 6	main
-2	main_controller
+3	main_controller
 1	majruszsdifficulty:cerberus
 2	mak
 8	make
@@ -9522,7 +9538,7 @@
 2	paint
 2	pair
 4	pal
-14	paladin
+15	paladin
 1	paladin_arena
 1	paladin_arena.png
 1	paladin_backflip
@@ -9939,7 +9955,7 @@
 3	remind
 1	remind me
 1	reminder
-9	remnant
+10	remnant
 1	remnant_flat
 1	remnant_scout_
 1	remnant_wake
@@ -9955,7 +9971,7 @@
 1	repair
 1	require
 1	requires
-2	reset
+4	reset
 4	respawn
 2	respawner
 1	respect
@@ -11199,7 +11215,7 @@
 1	toss me
 1	tosss
 2	total
-1	totalDamageTaken
+2	totalDamageTaken
 1	totally
 6	totem
 1	totem totems
@@ -11440,7 +11456,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-17	unchecked
+18	unchecked
 1	uncommon
 1	uncommon_material
 1	under a minute
@@ -12343,7 +12359,7 @@
 1	wusp
 1	wut
 1	wyd
-10	x
+12	x
 4	x 
 2	x64
 3	x86_64
@@ -12352,10 +12368,11 @@
 2	x_rise
 1	xd
 1	xes
-5	y
+7	y
 4	ya
 1	yapping
 1	yass
+2	yaw
 1	yay
 1	ye
 2	yea
@@ -12502,7 +12519,7 @@
 1	yungin
 1	yup
 1	yus
-7	z
+9	z
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

@@ -49,6 +49,7 @@ public final class ImmortalDirector {
                 TRACKED.remove(m);
                 continue;
             }
+            if (!m.isActive()) com.groid.cinematics.core.command.BossReset.noteOrigin(m);
             Animation a = m.getAnimation();
             if (m.getPersistentData().contains(HELD) || inScene(m) || m.getAnimationTick() > 3) continue;
             if (a == EntityImmortalBoss.SPAWN_ANIMATION) startWake(level, m);
@@ -133,5 +134,39 @@ public final class ImmortalDirector {
         m.setNoAi(was.getBoolean("NoAI"));
         m.setInvulnerable(was.getBoolean("Invulnerable"));
         tag.remove(HELD);
+    }
+
+    /** Every loaded Immortal back asleep, stage one, where it first stood. */
+    public static int resetAll() {
+        int n = 0;
+        for (EntityImmortalBoss m : new ArrayList<>(TRACKED)) if (reset(m)) n++;
+        return n;
+    }
+
+    private static boolean reset(EntityImmortalBoss m) {
+        if (m.isRemoved() || !m.isAlive() || !(m.level() instanceof ServerLevel)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(m);
+        release(m);
+        m.getPersistentData().remove(HELD);
+        m.setNoAi(false);
+        m.setInvulnerable(false);
+        m.setTarget(null);
+        m.removeAllEffects();
+        try {
+            var f = EntityImmortalBoss.class.getDeclaredField("DATA_STAGE");
+            f.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            var acc = (net.minecraft.network.syncher.EntityDataAccessor<Byte>) f.get(null);
+            m.getEntityData().set(acc, (byte) 0);
+        } catch (ReflectiveOperationException ex) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("[cine] immortal reset: {}", ex.toString());
+        }
+        m.setAnimation(com.eeeab.animate.server.animation.AnimatedEntity.NO_ANIMATION);
+        m.setAnimationTick(0);
+        m.setHealth(m.getMaxHealth());
+        m.setActive(false);
+        com.groid.cinematics.core.command.BossReset.home(m);
+        com.groid.cinematics.GroidCinematics.LOG.info("[cine] immortal reset at {}", m.blockPosition());
+        return true;
     }
 }

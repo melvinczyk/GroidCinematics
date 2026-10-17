@@ -39,6 +39,7 @@ public final class LegendaryCompat {
         if (System.getProperty("groidcine.debug") != null) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ObliteratorCommands.class);
         CineCommand.branch(ObliteratorCommands::register);
         CineCommand.branch(com.groid.cinematics.compat.legendary.paladin.PaladinCommands::register);
+        com.groid.cinematics.core.command.BossReset.register("paladin", com.groid.cinematics.compat.legendary.paladin.PaladinDirector::resetAll);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
 

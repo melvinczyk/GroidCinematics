@@ -75,6 +75,7 @@ public final class HarbingerDirector {
                 continue;
             }
             boolean act = h.getIsAct();
+            if (!act) com.groid.cinematics.core.command.BossReset.noteOrigin(h);
             boolean was = WAS.getOrDefault(h, act);
             WAS.put(h, act);
             // woken by something that is not the star (a command, NBT): its power-up, filmed
@@ -162,5 +163,31 @@ public final class HarbingerDirector {
             Player p = level.getNearestPlayer(h, 40);
             if (p != null && !p.isCreative() && !p.isSpectator()) h.setTarget(p);
         }
+    }
+
+    /** Every loaded Harbinger back to sleep ({@code isAct} false) where it first stood. */
+    public static int resetAll() {
+        int n = 0;
+        for (The_Harbinger_Entity h : new ArrayList<>(TRACKED)) if (reset(h)) n++;
+        return n;
+    }
+
+    private static boolean reset(The_Harbinger_Entity h) {
+        if (h.isRemoved() || !h.isAlive() || !(h.level() instanceof ServerLevel)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(h);
+        release(h);
+        h.getPersistentData().remove(HELD);
+        h.setNoAi(false);
+        h.setInvulnerable(false);
+        h.setTarget(null);
+        h.removeAllEffects();
+        h.setIsLaserMode(false);
+        h.setIsCharge(false);
+        h.setIsAct(false);
+        h.setHealth(h.getMaxHealth());
+        WAS.put(h, false);
+        com.groid.cinematics.core.command.BossReset.home(h);
+        com.groid.cinematics.GroidCinematics.LOG.info("[cine] harbinger reset at {}", h.blockPosition());
+        return true;
     }
 }
