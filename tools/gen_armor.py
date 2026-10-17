@@ -1178,19 +1178,26 @@ def paladin():
         if grow:
             for c in b.get('cubes', []):
                 c['inflate'] = round(c.get('inflate', 0) + grow, 4)
-    # undersides: the boss's boot and vambrace cubes have no floor, so the skin showed under the feet and at the end of each hand
-    under = plate(SILVER, speck=0)
-    flat = ('north', 'south', 'east', 'west', 'up')
-    for boot, x0 in (('LeftBoot', -0.14), ('RightBoot', -4.34)):
-        m.box(boot, x0, 0.0, -2.3, 4.48, 0.02, 4.6, under, inflate=0.325, den=2, hide=flat)
-    for arm, x0 in (('LeftArm', 3.7), ('RightArm', -8.3)):
-        m.box(arm, x0, 11.9, -2.3, 4.6, 0.02, 4.6, under, inflate=0.27, den=2, hide=flat)
     # liners: the boss's plates are cut-out textures, so where a pixel is empty the skin (and its second layer) showed through, most of all
-    # under the feet, round the ends of the hands and between the thighs; a dark under-suit just outside the second layer fills them
-    liner = plate(Pal((44, 46, 52), (60, 62, 70), (32, 34, 40), (22, 23, 27)), speck=0)
-    for bone, x0, y0, h in (('LeftBoot', 0.0, 0.0, 5.4), ('RightBoot', -4.0, 0.0, 5.4), ('LeftLeg', 0.0, 2.9, 9.5), ('RightLeg', -4.0, 2.9, 9.5),
-                            ('LeftArm', 4.0, 11.9, 5.6), ('RightArm', -8.0, 11.9, 5.6)):
-        m.box(bone, x0, y0, -2.0, 4.0, h, 4.0, liner, inflate=0.27, den=2)
+    # under the feet, round the ends of the hands and between the thighs. Just outside the second layer, his own under-suit fills them:
+    # the pixels of his leg and arm base cubes, lifted straight from his texture (nothing painted)
+    def own(u, v, size, mirror):
+        fs = pb.faces({'uv': [u, v], 'size': size, 'mirror': mirror})
+
+        def mat(face):
+            img = fs[face.name][0].resize((face.w, face.h), Image.NEAREST)
+            px = [q for q in img.getdata() if q[3] > 200]
+            fill = tuple(sum(q[i] for q in px) // len(px) for i in range(3)) + (255,) if px else (40, 40, 44, 255)
+            for y in range(face.h):
+                for x in range(face.w):
+                    q = img.getpixel((x, y))
+                    face.img.putpixel((x, y), q if q[3] > 200 else fill)
+        return mat
+
+    leg_l, leg_r, arm_l, arm_r = own(58, 55, [4, 5, 4], True), own(58, 55, [4, 5, 4], False), own(56, 35, [4, 7, 4], True), own(56, 35, [4, 7, 4], False)
+    for bone, x0, y0, h, mat in (('LeftBoot', 0.0, 0.0, 5.4, leg_l), ('RightBoot', -4.0, 0.0, 5.4, leg_r), ('LeftLeg', 0.0, 2.9, 9.5, leg_l),
+                                 ('RightLeg', -4.0, 2.9, 9.5, leg_r), ('LeftArm', 4.0, 11.9, 5.6, arm_l), ('RightArm', -8.0, 11.9, 5.6, arm_r)):
+        m.box(bone, x0, y0, -2.0, 4.0, h, 4.0, mat, inflate=0.27, den=4)
     glow = m.write('paladin')
 
     # his motion: each wing beats about its shoulder and the strips down its length follow in a travelling wave, so it flows
