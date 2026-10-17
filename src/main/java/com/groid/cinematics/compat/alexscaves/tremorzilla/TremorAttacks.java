@@ -450,14 +450,24 @@ public final class TremorAttacks {
 
     /** The release: a radiation blast out of the core. Solid blocks between it and a target soak it up (and the first one is scorched away). */
     private static void blast(ServerLevel level, TremorzillaEntity m, boolean ultra) {
+        blast(level, m, ultra, 110, 1F);
+    }
+
+    /** Its death: the same blast, far bigger, then the ground blown out around it. Cover blocks still soak it. */
+    static void meltdownBlast(ServerLevel level, TremorzillaEntity m) {
+        blast(level, m, true, 200, 2F);
+        TremorBoss.release(level, m, true, null);
+        chain(level, m, 24, 2);
+    }
+
+    private static void blast(ServerLevel level, TremorzillaEntity m, boolean ultra, double range, float dmgMul) {
         Vec3 c = core(m);
-        double range = 110;
         level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 16F, 0.5F);
         level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 16F, 0.4F);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 6, m.getBbWidth() * 0.3, 2, m.getBbWidth() * 0.3, 0);
         DustParticleOptions dust = new DustParticleOptions(tint(m), 6F);
         for (int ring = 1; ring <= 10; ring++) {
-            double r = ring * 7.0;
+            double r = ring * range / 10;
             for (int i = 0; i < 60; i++) {
                 double a = Math.PI * 2 * i / 60;
                 level.sendParticles(dust, m.getX() + Math.cos(a) * r, m.getY() + 1, m.getZ() + Math.sin(a) * r, 1, 0.3, 0.8, 0.3, 0);
@@ -470,7 +480,7 @@ public final class TremorAttacks {
             float open = 1F - Math.min(1F, soak(level, m, c, e.getEyePosition()) / 12F);
             if (open <= 0.02F) continue;
             float falloff = (float) (1 - 0.5 * d / range);
-            e.hurt(m.damageSources().mobAttack(m), (ultra ? 150F : 110F) * falloff * open);
+            e.hurt(m.damageSources().mobAttack(m), (ultra ? 150F : 110F) * dmgMul * falloff * open);
             Vec3 out = e.position().subtract(m.position()).multiply(1, 0, 1).normalize();
             e.push(out.x * 2.5 * open, 0.9 * open, out.z * 2.5 * open);
             e.hurtMarked = true;

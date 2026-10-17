@@ -22,8 +22,10 @@ The look rides a scoreboard team (`groid_tz_ash`, `groid_tz_ultra`, `groid_tz_st
 standing, the Kaiju Falls scene, then a chain of 14 blasts with the meltdown. It stays killable: Immortality is refused and nothing
 here makes it invulnerable outside scenes.
 
-**Nuke:** when the Kaiju Falls scene ends, Alex's Caves' `NuclearBombEntity` is lit where it died (its own 300-tick fuse is the 15 s to run, its sirens sound
-by themselves; players within 256 blocks get a warning). With the Tremorzilla scenes off it is lit at the moment of death.
+**Meltdown (no death scene):** it is held standing, not falling, for 300 ticks (15 s) after it dies: the spines charge to white-hot, the real beam
+fires straight up for the last 150 ticks, sirens and a countdown on the action bar (everyone within 300 blocks). Then `TremorAttacks.meltdownBlast`:
+the atomic blast at 200 blocks and double damage (cover blocks still soak it), the ground blown out, a chain of 24 blasts. The Kaiju Falls scene
+(`tremor_fall`) is no longer played on death.
 
 ## The hide and the weak spots (`TremorAttacks.onHurt`)
 

@@ -183,57 +183,53 @@ public final class TremorBoss {
             return;
         }
         Long until = CORPSES.get(m);
-        if (until != null) {
-            // it does not fall over: held standing (no death tilt, no red) until the meltdown takes it whole
-            if (m.isDeadOrDying() && m.level().getGameTime() < until) {
+        if (until != null && m.level() instanceof ServerLevel level) {
+            long left = until - level.getGameTime();
+            if (m.isDeadOrDying() && left > 0) {
+                // no death scene: it does not fall, it stands there going critical (glow, beam, countdown) until the blast
                 m.deathTime = 0;
                 m.hurtTime = 0;
                 m.setDeltaMovement(Vec3.ZERO);
+                meltdown(level, m, MELTDOWN - (int) left);
             } else {
                 CORPSES.remove(m);
-                if (m.isDeadOrDying()) m.deathTime = 19;
+                skyDone(level);
+                if (m.isDeadOrDying()) {
+                    if (left <= 0) TremorAttacks.meltdownBlast(level, m);
+                    m.deathTime = 19;
+                }
             }
         }
     }
+
+    /** Ticks from its death to the blast: fifteen seconds to run. */
+    static final int MELTDOWN = 300;
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof TremorzillaEntity m) || !(m.level() instanceof ServerLevel level) || !isBoss(m)) return;
         dropBar(m);
-        Vec3 grave = m.position();
-        if (!CineConfig.on(CineConfig.TREMORZILLA)) {
-            nuke(level, grave);
-            return;
-        }
-        if (inScene(m)) return;
-        TremorBeats.Death b = new TremorBeats.Death();
-        CORPSES.put(m, level.getGameTime() + b.melt);
-        float yaw = faceYaw(level, m);
-        ActiveScene scene = SceneManager.start(level, TremorBeats.DEATH, m.position(), yaw, b.end, (s, t) -> {
-            if (t < b.melt) freeze(m, yaw + (t < b.roar ? 6F * Mth.sin(t * 0.35F) * (1F - t / (float) b.roar) : 0F));
-            sky(level, m, t, b.beam - 24, b.beamEnd);
-            if (t == b.roar) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
-                m.setAnimationTick(0);
-            }
-            if (t >= b.core && t < b.melt) m.setCharge(1000);
-            if (t == b.melt) {
-                meltFx(level, m.position(), m.getBbWidth());
-                TremorAttacks.chain(level, m, 14, 3);
-            }
-        }, () -> {
-            skyDone(level);
-            // the scene is over: now they run
-            nuke(level, grave);
-        });
-        scene.setSubject(m);
+        if (!CineConfig.on(CineConfig.TREMORZILLA) || CORPSES.containsKey(m)) return;
+        CORPSES.put(m, level.getGameTime() + MELTDOWN);
     }
 
-    /** Alex's Caves' own nuclear bomb lit where it fell: its fuse is its 300 ticks, fifteen seconds (the sirens go off by themselves). */
-    private static void nuke(ServerLevel level, Vec3 at) {
-        level.addFreshEntity(new com.github.alexmodguy.alexscaves.server.entity.item.NuclearBombEntity(level, at.x, at.y + 1, at.z));
-        for (ServerPlayer p : level.players())
-            if (p.distanceToSqr(at) < 256 * 256) p.displayClientMessage(Component.translatable("cine.groidcinematics.tremor.nuke").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true);
+    /** Every tick of the countdown: the spines charge to white-hot, then the real beam goes straight up, then the blast. */
+    private static void meltdown(ServerLevel level, TremorzillaEntity m, int t) {
+        if (t == 0) {
+            m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
+            m.setAnimationTick(0);
+            level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_complete"), SoundSource.HOSTILE, 16F, 0.6F);
+        }
+        if (t < 150) m.setCharge(Math.round(1000F * t / 150F));
+        sky(level, m, t, 150, MELTDOWN - 1);
+        if (t % 20 == 0) {
+            int secs = (MELTDOWN - t) / 20;
+            level.playSound(null, m.blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 12F, 0.5F + 1.5F * t / MELTDOWN);
+            for (ServerPlayer p : level.players())
+                if (p.distanceToSqr(m) < 300 * 300)
+                    p.displayClientMessage(Component.translatable("cine.groidcinematics.tremor.nuke", secs).withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true);
+        }
+        if (t % 3 == 0) level.sendParticles(ParticleTypes.GLOW, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 6, m.getBbWidth() * 0.4, m.getBbHeight() * 0.4, m.getBbWidth() * 0.4, 0.2);
     }
 
     @SubscribeEvent
@@ -256,7 +252,7 @@ public final class TremorBoss {
                 continue;
             }
             bar(level, m);
-            if (m.getPersistentData().contains(HELD) || inScene(m)) continue;
+            if (m.getPersistentData().contains(HELD) || inScene(m) || CORPSES.containsKey(m)) continue;
             if (m.tickCount % 10 == 0) applyLook(m);
             ultimate(m);
             float hp = m.getHealth() / m.getMaxHealth();

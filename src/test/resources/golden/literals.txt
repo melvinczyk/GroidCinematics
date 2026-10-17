@@ -11286,7 +11286,7 @@
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
 3	tremorzilla_beam_start
-1	tremorzilla_charge_complete
+2	tremorzilla_charge_complete
 5	tremorzilla_charge_normal
 1	tremorzilla_ember
 1	tremorzilla_ember_beam_end_0
