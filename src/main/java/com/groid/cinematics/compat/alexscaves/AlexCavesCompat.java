@@ -58,7 +58,6 @@ public final class AlexCavesCompat {
             CullingCompat.protect(new ResourceLocation("alexscaves", "luxtructosaurus"));
             ClientScenes.register(TremorBeats.WAKE, () -> new TremorScript(TremorBeats.Kind.WAKE));
             ClientScenes.register(TremorBeats.ULTRA, () -> new TremorScript(TremorBeats.Kind.ULTRA));
-            ClientScenes.register(TremorBeats.DEATH, () -> new TremorScript(TremorBeats.Kind.DEATH));
             CullingCompat.protect(new ResourceLocation("alexscaves", "tremorzilla"));
             // after Alex's Caves' own (it registers in its client setup; we load after it)
             EntityRenderers.register(ACEntityRegistry.TREMORZILLA.get(), TremorBossRenderer::new);
