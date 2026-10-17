@@ -65,11 +65,10 @@ public class Occultore extends OccultMob {
             return;
         }
         if (blinkTo != null) {                                              // landing: the smoke has stood a moment
-            level.sendParticles(HandFx.DEEP, blinkTo.x, blinkTo.y + 1, blinkTo.z, 6, 0.4, 0.8, 0.4, 0.01);
+            HandFx.ring(level, blinkTo, 0.9, 0, HandFx.DEEP);                 // where it will stand
             if (tickCount >= blinkAt) {
-                level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1, getZ(), 14, 0.3, 0.8, 0.3, 0.02);
                 teleportTo(blinkTo.x, blinkTo.y, blinkTo.z);
-                level.sendParticles(HandFx.CRIMSON, getX(), getY() + 1, getZ(), 24, 0.4, 0.9, 0.4, 0.05);
+                HandFx.column(level, position(), 0.7, 3);
                 sound(SoundEvents.ENDERMAN_TELEPORT, 0.9F, 0.55F);
                 blinkTo = null;
                 nextBlink = tickCount + BLINK_EVERY + random.nextInt(60);
@@ -121,7 +120,7 @@ public class Occultore extends OccultMob {
         Vec3 land = to;
         if (!level.noCollision(this, getBoundingBox().move(land.subtract(position())))) land = lungeFrom.add(to.subtract(lungeFrom).scale(0.5));
         teleportTo(land.x, getY(), land.z);
-        level.sendParticles(HandFx.CRIMSON, getX(), getY() + 1, getZ(), 18, 0.4, 0.8, 0.4, 0.04);
+        HandFx.column(level, position(), 0.7, 3);
     }
 
     /** Is {@code p} within {@code width} of the ground line from {@code a} to {@code b}? */

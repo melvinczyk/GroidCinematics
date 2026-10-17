@@ -36,6 +36,8 @@ public final class HandMobs {
     public static RegistryObject<EntityType<GildedOccultore>> GILDED;
     public static RegistryObject<EntityType<Believer>> BELIEVER;
     public static RegistryObject<EntityType<BellRinger>> BELL_RINGER;
+    /** The altar's statues of Azazel (scenery; calling/AltarStatue). */
+    public static RegistryObject<EntityType<com.groid.cinematics.openhand.calling.AltarStatue>> STATUE;
 
     private HandMobs() {}
 
@@ -48,6 +50,8 @@ public final class HandMobs {
     }
 
     public static void init(IEventBus modBus) {
+        STATUE = HostEntities.ENTITIES.register("altar_statue", () -> EntityType.Builder.<com.groid.cinematics.openhand.calling.AltarStatue>of(
+                com.groid.cinematics.openhand.calling.AltarStatue::new, MobCategory.MISC).sized(1.2F, 3.2F).fireImmune().clientTrackingRange(10).build("groidcinematics:altar_statue"));
         OCCULTORE = reg("occultore", Occultore::new, 1.0F, 3.0F, Occultore::attributes, 1.15F, 0.8F);
         SEEPING = reg("seeping", Seeping::new, 1.1F, 3.5F, Seeping::attributes, 1.1F, 0.9F);
         WEAVER = reg("weaver", Weaver::new, 2.6F, 3.7F, Weaver::attributes, 1.1F, 1.5F);

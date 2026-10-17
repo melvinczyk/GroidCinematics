@@ -1900,6 +1900,60 @@ final class LoreShots {
         AutoShot.wait(40);
     }
 
+    /**
+     * Autoshot {@code paimonage}: the True Paimon's own workings (Eclipse, Cathedral, Execution, Edicts), an altar with its statues and no eye, a caravan on the
+     * march and broken, a Pilgrim, and the sky wheel in the Nether.
+     */
+    static void ageTwoPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]", "groid age on",
+                "fill -30 -61 -30 30 -61 30 minecraft:polished_blackstone");
+        AutoShot.wait(40);
+        cmd("gamemode survival", "effect give @s minecraft:fire_resistance 100000 0 true", "effect give @s minecraft:regeneration 100000 4 true",
+                "tp @s 0.5 -60 -14.5 0 10", "groid paimon true");
+        AutoShot.wait(140);
+        cmd("groid paimon phase 2");
+        String[][] moves = {{"black_sun_eclipse", "170"}, {"cathedral_of_blades", "140"}, {"royal_execution", "80"}, {"thousand_edicts", "95"}};
+        for (String[] m : moves) {
+            int len = Integer.parseInt(m[1]);
+            cmd("tp @s 0.5 -60 -14.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", "groid paimon move " + m[0]);
+            shot("age2_" + m[0] + "_1.png", null, len / 5);
+            shot("age2_" + m[0] + "_2.png", null, len / 3);
+            shot("age2_" + m[0] + "_3.png", null, len / 3);
+            AutoShot.wait(30);
+        }
+        cmd("gamemode creative", "kill @e[type=!player]", "fill -30 -61 -30 30 -61 30 minecraft:grass_block");
+        AutoShot.wait(20);
+        // the altar: statues, no eye
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid altar start");
+        AutoShot.wait(760);
+        shot("age2_altar_wide.png", "tp @s 26.5 -50 18.5 facing 8.5 -56 0.5", 20);
+        shot("age2_altar_statue.png", "tp @s 14.5 -54 5.5 facing 8.5 -52 0.5", 20);
+        shot("age2_altar_column.png", "tp @s 22.5 -57 6.5 facing 18.5 -56 4.5", 20);
+        cmd("groid pilgrim");
+        AutoShot.wait(100);
+        shot("age2_pilgrim.png", "tp @s 0.5 -50 -30.5 facing 8.5 -58 0.5", 20);
+        cmd("groid altar end");
+        AutoShot.wait(60);
+        // a caravan
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid caravan start");
+        AutoShot.wait(140);
+        shot("age2_caravan_portal.png", "tp @s 0.5 -52 -6.5 facing 0.5 -59 10.5", 10);
+        AutoShot.wait(200);
+        shot("age2_caravan_march.png", "tp @s -6.5 -54 12.5 facing 0.5 -59 10.5", 10);
+        shot("age2_caravan_close.png", "tp @s 0.5 -56 4.5 facing entity @e[type=netherman:believer_villager,limit=1] eyes", 10);
+        cmd("kill @e[type=netherman:believer_villager]");
+        AutoShot.wait(30);
+        shot("age2_caravan_broken.png", null, 10);
+        cmd("groid caravan status", "groid caravan end", "kill @e[type=!player]");
+        AutoShot.wait(20);
+        // the sky wheel
+        cmd("execute in minecraft:the_nether run tp @s 0.5 132 0.5 -90 -20", "groid azazel wheel 4");
+        AutoShot.wait(80);
+        shot("age2_wheel.png", "groid azazel wheel 4", 20);
+    }
+
     /** Autoshot {@code paimonscenes}: his three scenes (door, rebirth, ash), four frames each, then his newest workings (Starfall Chain; Crown Breaker on a pillar). */
     static void paimonScenesPlan() {
         AutoShot.wait(100);

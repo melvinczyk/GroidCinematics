@@ -123,6 +123,10 @@ public final class CineNetwork {
             b.writeVarInt(m.ticks());
         }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(28, SealBoxes.class, (m, b) -> b.writeVarIntArray(m.boxes()), b -> new SealBoxes(b.readVarIntArray()), SealBoxes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(29, com.groid.cinematics.openhand.HandCast.class, com.groid.cinematics.openhand.HandCast::encode,
+                com.groid.cinematics.openhand.HandCast::decode, com.groid.cinematics.openhand.HandCast::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(30, com.groid.cinematics.compat.azazel.SkyWheel.Show.class, com.groid.cinematics.compat.azazel.SkyWheel.Show::encode,
+                com.groid.cinematics.compat.azazel.SkyWheel.Show::decode, com.groid.cinematics.compat.azazel.SkyWheel.Show::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());

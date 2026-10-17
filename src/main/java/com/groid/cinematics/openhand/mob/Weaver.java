@@ -86,7 +86,7 @@ public final class Weaver extends OccultMob {
             if (tickCount >= weaveLands) {
                 for (Vec3 c : rings) {
                     HandFx.column(level, c, RING * 0.7, 2.2);
-                    level.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + 0.4, c.z, 20, RING * 0.4, 0.3, RING * 0.4, 0.04);
+                    HandFx.column(level, c, RING * 0.5, 2);
                     for (Player p : playersNear(c, RING)) {
                         p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7));
                         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6));            // rooted for three seconds, near enough
