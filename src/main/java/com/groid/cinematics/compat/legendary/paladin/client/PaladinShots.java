@@ -24,7 +24,9 @@ public final class PaladinShots {
      * apostles, the sleeping Paladin where the structure puts him), its corner here. He sleeps at template (23.5, 4, 28.5), so at
      * ({@link #CX}, {@link #Y}, {@link #CZ}); the room is an oval about 40 across and 24 deep round him, its ceiling 17 over the floor.
      */
-    static final int OX = 6000, OY = 60, OZ = 6000;
+    /** A mode ending in {@code real} runs in a normal generated world, the room set down inside the stone (as a player meets it), not in open air over a superflat. */
+    static final boolean REAL = AutoShot.mode().endsWith("real");
+    static final int OX = 6000, OY = REAL ? 12 : 60, OZ = 6000;
     static final double CX = OX + 23.5, CZ = OZ + 28.5;
     static final int Y = OY + 4;
 
@@ -36,6 +38,7 @@ public final class PaladinShots {
 
     public static void plan() {
         String mode = AutoShot.mode();
+        if (REAL) mode = mode.substring(0, mode.length() - 4);
         arrive();
         switch (mode) {
             case "paladinwake" -> wake();
@@ -77,18 +80,18 @@ public final class PaladinShots {
             AutoShot.cmd(p, "tp @s " + CX + " " + (Y + 30) + " " + CZ + " 0 90");
             return true;
         });
-        AutoShot.wait(30);
+        AutoShot.wait(REAL ? 400 : 30);
         AutoShot.step((mc, p) -> {
             cmd(p, "forceload add " + (OX - 8) + " " + (OZ - 8) + " " + (OX + 56) + " " + (OZ + 66));
             cmd(p, "kill @e[type=!player,distance=..120]");
             return true;
         });
-        AutoShot.wait(40);
+        AutoShot.wait(REAL ? 300 : 40);
         AutoShot.step((mc, p) -> {
             cmd(p, "place template legendary_monsters:collapsed_kingdom_arena " + OX + " " + OY + " " + OZ);
             return true;
         });
-        AutoShot.wait(60);
+        AutoShot.wait(REAL ? 200 : 60);
         AutoShot.step((mc, p) -> {
             // inside, on the short axis before him (the tightest way into his room), facing him
             AutoShot.cmd(p, "tp @s " + CX + " " + Y + " " + (CZ - 8) + " 0 10");

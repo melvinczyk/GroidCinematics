@@ -51,6 +51,7 @@ public final class ClientScenes {
         if (ctx != null) finish();
         ctx = new SceneCtx(m);
         script = make.get();
+        hideNightVision();
         GroidCinematics.LOG.info("[cine] watching '{}' from tick {}", m.key(), ctx.t());
     }
 
@@ -60,6 +61,25 @@ public final class ClientScenes {
 
     public static void subject(int id, int entity) {
         if (ctx != null && ctx.id == id) ctx.subjectId = entity;
+    }
+
+    /** The local player's night vision, set aside while a scene plays: it lifts the whole lightmap and washes the graded scenes out. */
+    @Nullable private static net.minecraft.world.effect.MobEffectInstance nightVision;
+
+    private static void hideNightVision() {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return;
+        var fx = p.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+        if (fx == null) return;
+        if (nightVision == null) nightVision = new net.minecraft.world.effect.MobEffectInstance(fx);
+        p.removeEffectNoUpdate(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+    }
+
+    private static void restoreNightVision() {
+        var fx = nightVision;
+        nightVision = null;
+        var p = Minecraft.getInstance().player;
+        if (fx != null && p != null && !p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION)) p.forceAddEffect(fx, null);
     }
 
     private static void finish() {
@@ -72,6 +92,7 @@ public final class ClientScenes {
         }
         ctx = null;
         script = null;
+        restoreNightVision();
     }
 
     /** Client tick: the script's cues for every scene tick since the last (caught up after lag, at most two seconds' worth). */
@@ -82,6 +103,8 @@ public final class ClientScenes {
             finish();
             return;
         }
+        ctx.advance();
+        hideNightVision();
         int now = ctx.t();
         if (now > ctx.duration + OVERRUN) {
             finish();

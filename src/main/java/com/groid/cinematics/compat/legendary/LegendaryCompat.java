@@ -49,8 +49,10 @@ public final class LegendaryCompat {
         if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("paladin")) {
             com.groid.cinematics.cinema.dev.AutoShot.otherPlan = com.groid.cinematics.compat.legendary.paladin.client.PaladinShots::plan;
             // a fresh superflat each run (delete run/saves/paladin_arena first): his real boss room placed in it
-            com.groid.cinematics.cinema.dev.AutoShot.world = "paladin_arena";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
+            // a mode ending in "real": a normal generated world instead (delete run/saves/paladin_real first), the room set down in its stone
+            boolean real = com.groid.cinematics.cinema.dev.AutoShot.mode().endsWith("real");
+            com.groid.cinematics.cinema.dev.AutoShot.world = real ? "paladin_real" : "paladin_arena";
+            com.groid.cinematics.cinema.dev.AutoShot.flat = !real;
         }
         // the Soul Great Sword in its two states (the mod's own model; the Omen's red and lit), at the mod's own size in a player's hands
         com.groid.cinematics.gear.weapon.client.WeaponModels.json(new ResourceLocation("legendary_monsters", "soul_great_sword"),
