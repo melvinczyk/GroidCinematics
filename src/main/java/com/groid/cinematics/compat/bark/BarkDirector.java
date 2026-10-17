@@ -36,7 +36,8 @@ public final class BarkDirector {
             "Scylla_Entity", new Boss("scylla", 3, 4, 3, 2),
             "Maledictus_Entity", new Boss("maledictus", 3, 4, 3, 2),
             "AzazelEntity", new Boss("azazel", 3, 4, 3, 2),
-            "TheObliteratorEntity", new Boss("obliterator", 3, 4, 3, 2));
+            "TheObliteratorEntity", new Boss("obliterator", 3, 4, 3, 2),
+            "PaimonEntity", new Boss("paimon", 2, 2, 2, 2));
 
     private static final int HEARD = 48, COOLDOWN = 160, IDLE_MIN = 500, IDLE_RANGE = 500;
     private static final String LAST = "GroidBarkLast", LOW = "GroidBarkLow";

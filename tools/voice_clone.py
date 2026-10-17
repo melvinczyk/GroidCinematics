@@ -147,6 +147,12 @@ FILE_SOURCES = {
     'hadean': ('~/Desktop/enforcer.mp3', [
         (0.0, 7.44, "If it isn't Nerijus, the Bloody Finger. The end is nigh for you."),
         (19.22, 26.68, 'That alone deserves commendation. I am Yura, hunter of Bloody Fingers, Tarnished.')]),
+    # Paimon, Azazel's closed hand: Morgott, the Omen King (Elden Ring), the user's pick (2026-10-17). Three clean stretches of speech, cut in the gaps Whisper
+    # (Modal) found between his lines: 8.5-13.3, 14.0-22.3, 23.0-35.3 s.
+    'paimon': ('~/Downloads/Elden Ring - Morgott the Omen King - All Voice Lines.mp3', [
+        (8.45, 13.3, 'The hands of the Fel Omen shall brook thee no quarter.'),
+        (14.0, 22.3, 'I see thee, little Tarnished, smoldering with that wretched flame of ambition.'),
+        (23.0, 35.3, 'Tremble now with fear, for the hands of the Fel Omen will soon be upon thee, to put out thy little flame.')]),
     # the Possessed Paladin (Legendary Monsters): Brother Corhyn (Elden Ring), the user's pick (2026-10-13). The three cuts were
     # chosen mechanically from ffmpeg silencedetect gaps (n=-35dB): each begins and ends in the silence between Corhyn's lines,
     # so no word is clipped. Listen to them and hand-tune the bounds (and the transcripts) if a cut is not clean enough.

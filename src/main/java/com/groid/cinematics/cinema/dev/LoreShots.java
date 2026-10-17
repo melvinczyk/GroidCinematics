@@ -1981,9 +1981,9 @@ final class LoreShots {
                 "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]",
                 "fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone");
         AutoShot.wait(40);
-        int[][] lengths = {{com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR_LENGTH}, {com.groid.cinematics.openhand.paimon.PaimonScenes.REBIRTH_LENGTH},
-                {com.groid.cinematics.openhand.paimon.PaimonScenes.ASH_LENGTH}};
-        String[] scenes = {"door", "rebirth", "ash"};
+        String[] scenes = {"summon", "door", "rebirth", "ash"};
+        int[][] lengths = new int[scenes.length][];
+        for (int i = 0; i < scenes.length; i++) lengths[i] = new int[]{com.groid.cinematics.openhand.paimon.PaimonScenes.length("paimon_" + scenes[i])};
         for (int i = 0; i < scenes.length; i++) {
             int len = lengths[i][0];
             cmd("kill @e[type=!player]", "tp @s 0.5 -60 0.5 0 5", "groid paimon scene " + scenes[i]);

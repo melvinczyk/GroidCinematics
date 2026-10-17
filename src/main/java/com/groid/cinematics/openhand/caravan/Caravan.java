@@ -5,6 +5,7 @@ import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.helvar.RogueSummon;
 import com.groid.cinematics.openhand.HandCast;
 import com.groid.cinematics.openhand.HandFx;
+import com.groid.cinematics.openhand.HandMobs;
 import com.groid.cinematics.openhand.OpenHand;
 import com.groid.cinematics.openhand.mob.OccultMob;
 import net.minecraft.core.BlockPos;
@@ -17,6 +18,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -48,12 +54,30 @@ import java.util.UUID;
  */
 public final class Caravan {
     public static final String TAG = "GroidCaravan";
+    private static final String SLOT = "GroidCaravanSlot";
     private static final String NAME = "groid_caravans";
-    private static final String PREACHER = "netherman:believer_villager";
-    private static final String[] WALKERS = {"netherman:believer", "netherman:believer", "netherman:believer"};
-    private static final String[] ESCORTS = {"netherman:gilded_golem", "netherman:guardian", "netherman:guardian"};
-    private static final String[] PRISONERS = {"netherman:villager_prisoner", "netherman:villager_prisoner", "netherman:piglin_prisoner"};
-    private static final int ARRIVE = 4 * 20, MAX_TICKS = 12 * 60 * 20;
+    private static final int MAX_TICKS = 12 * 60 * 20;
+    /** Blocks the cart rolls each tick (2.2 a second: a procession's pace). */
+    private static final double SPEED = 0.11;
+
+    enum Role { PREACHER, PULLER, WALKER, PRISONER, ESCORT }
+
+    /** One place in the procession: ahead of the cart's centre (negative: behind it) and to its right. */
+    private record Slot(String type, Role role, double ahead, double side) {}
+
+    /** Who comes out of the portal, in order. The cart goes first, the Preacher on it; the golems are yoked before it, the prisoners chained behind. */
+    private static final List<Slot> ROSTER = List.of(
+            new Slot("netherman:believer_villager", Role.PREACHER, 0, 0),
+            new Slot("netherman:gilded_golem", Role.PULLER, 5.6, -1.3), new Slot("netherman:gilded_golem", Role.PULLER, 5.6, 1.3),
+            new Slot("netherman:guardian", Role.ESCORT, 1.5, -3.8), new Slot("netherman:guardian", Role.ESCORT, 1.5, 3.8),
+            new Slot("netherman:believer", Role.WALKER, -2.5, -2.7), new Slot("netherman:believer", Role.WALKER, -2.5, 2.7),
+            new Slot("netherman:believer", Role.WALKER, -5.5, -2.7), new Slot("netherman:believer", Role.WALKER, -5.5, 2.7),
+            new Slot("netherman:villager_prisoner", Role.PRISONER, -7, -0.9), new Slot("netherman:villager_prisoner", Role.PRISONER, -7, 0.9),
+            new Slot("netherman:piglin_prisoner", Role.PRISONER, -9, -0.9), new Slot("netherman:villager_prisoner", Role.PRISONER, -9, 0.9),
+            new Slot("groidcinematics:seeping", Role.ESCORT, -10.5, 4.2),
+            new Slot("groidcinematics:occultore", Role.ESCORT, -12, -1.5), new Slot("groidcinematics:occultore", Role.ESCORT, -12, 1.5),
+            new Slot("groidcinematics:weaver", Role.ESCORT, -15, 0),
+            new Slot("groidcinematics:gilded_occultore", Role.ESCORT, -18, 0));
 
     private Caravan() {}
 
@@ -63,8 +87,10 @@ public final class Caravan {
         UUID id = UUID.randomUUID();
         Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
         Phase phase = Phase.ARRIVING;
-        int age, spawned;
-        UUID preacher;
+        int age, spawned, brokeAt;
+        UUID preacher, chariot;
+        double along;
+        int stall;
         final List<UUID> members = new ArrayList<>(), prisoners = new ArrayList<>();
 
         CompoundTag save() {
@@ -75,7 +101,10 @@ public final class Caravan {
             t.putInt("phase", phase.ordinal());
             t.putInt("age", age);
             t.putInt("spawned", spawned);
+            t.putInt("brokeAt", brokeAt);
             if (preacher != null) t.putUUID("preacher", preacher);
+            if (chariot != null) t.putUUID("chariot", chariot);
+            t.putDouble("along", along);
             t.put("members", uuids(members));
             t.put("prisoners", uuids(prisoners));
             return t;
@@ -89,7 +118,10 @@ public final class Caravan {
             c.phase = Phase.values()[Math.min(Phase.values().length - 1, t.getInt("phase"))];
             c.age = t.getInt("age");
             c.spawned = t.getInt("spawned");
+            c.brokeAt = t.getInt("brokeAt");
             if (t.hasUUID("preacher")) c.preacher = t.getUUID("preacher");
+            if (t.hasUUID("chariot")) c.chariot = t.getUUID("chariot");
+            c.along = t.getDouble("along");
             for (Tag u : t.getList("members", Tag.TAG_INT_ARRAY)) c.members.add(NbtUtils.loadUUID(u));
             for (Tag u : t.getList("prisoners", Tag.TAG_INT_ARRAY)) c.prisoners.add(NbtUtils.loadUUID(u));
             return c;
@@ -170,6 +202,7 @@ public final class Caravan {
             Vec3 from = ground(ow, p.position().add(Math.cos(a) * r, 0, Math.sin(a) * r).add(side));
             Vec3 to = ground(ow, p.position().subtract(Math.cos(a) * r, 0, Math.sin(a) * r).add(side));
             if (from == null || to == null || !RogueSummon.wild(ow, p, BlockPos.containing(from)) || !RogueSummon.wild(ow, p, BlockPos.containing(to))) continue;
+            if (!roadOk(ow, from, to)) continue;
             start(ow, from, to);
             return true;
         }
@@ -201,83 +234,249 @@ public final class Caravan {
 
     // ------------------------------------------------------------------ a caravan's tick
 
+    private static Vec3 dir(Train c) {
+        return c.to.subtract(c.from).multiply(1, 0, 1).normalize();
+    }
+
+    private static double length(Train c) {
+        return c.to.subtract(c.from).multiply(1, 0, 1).length();
+    }
+
     private static void step(ServerLevel ow, Train c) {
         c.age++;
         if (c.age > MAX_TICKS) {
             leave(ow, c);
             return;
         }
-        if (c.phase == Phase.ARRIVING || c.phase == Phase.MARCHING) {
-            if (c.age % 20 == 0) {
-                portal(ow, c.from);
-                portal(ow, c.to);
-            }
+        if ((c.phase == Phase.ARRIVING || c.phase == Phase.MARCHING) && c.age % 20 == 0) {
+            portal(ow, c.from);
+            portal(ow, c.to);
         }
         switch (c.phase) {
             case ARRIVING -> {
-                // out of the portal one by one: the Preacher first, prisoners in the middle, escorts last
-                int every = ARRIVE / 10;
-                if (c.age % every == 0) {
+                CaravanChariot cart = chariot(ow, c);
+                if (c.chariot == null) cart = launch(ow, c);
+                if (cart == null) {
+                    if (c.age > 40) leave(ow, c);
+                    return;
+                }
+                roll(ow, c, cart, true);
+                // out of the portal one by one behind the cart, the Preacher first on it
+                if (c.age % 8 == 0) {
                     int i = c.spawned++;
-                    if (i == 0) c.preacher = member(ow, c, PREACHER, true);
-                    else if (i <= WALKERS.length) member(ow, c, WALKERS[i - 1], false);
-                    else if (i <= WALKERS.length + PRISONERS.length) {
-                        UUID u = member(ow, c, PRISONERS[i - 1 - WALKERS.length], false);
-                        if (u != null) c.prisoners.add(u);
-                    } else if (i <= WALKERS.length + PRISONERS.length + ESCORTS.length) member(ow, c, ESCORTS[i - 1 - WALKERS.length - PRISONERS.length], false);
+                    if (i < ROSTER.size()) spawnMember(ow, c, cart, i);
                     else c.phase = Phase.MARCHING;
                 }
+                if (c.spawned > 0) follow(ow, c, cart);
             }
             case MARCHING -> march(ow, c);
             case BROKEN -> {
-                if (c.age % 200 == 0 && alive(ow, c).isEmpty()) c.phase = Phase.GONE;
+                CaravanChariot cart = chariot(ow, c);
+                if (cart != null) {
+                    cart.setMoving(false);
+                    if (c.age % 40 == 0) HandFx.bell(ow, cart.blockPosition(), 2F, 0.4F);
+                }
+                if (c.age % 200 == 0 && (alive(ow, c).isEmpty() || c.age > c.brokeAt + 3 * 60 * 20)) {
+                    if (cart != null) {
+                        HandCast.sendNear(ow, HandCast.IMPACT, cart.position(), cart.position(), 3.0, 24);
+                        cart.discard();
+                    }
+                    c.phase = Phase.GONE;
+                }
             }
             default -> {}
         }
     }
 
-    private static UUID member(ServerLevel ow, Train c, String id, boolean leader) {
-        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
+    private static CaravanChariot chariot(ServerLevel ow, Train c) {
+        return c.chariot != null && ow.getEntity(c.chariot) instanceof CaravanChariot k && k.isAlive() ? k : null;
+    }
+
+    /** The cart comes through the portal first and starts to roll along the road. */
+    private static CaravanChariot launch(ServerLevel ow, Train c) {
+        if (HandMobs.CHARIOT == null) return null;
+        CaravanChariot cart = HandMobs.CHARIOT.get().create(ow);
+        if (cart == null) return null;
+        c.along = 3;
+        place(ow, c, cart);
+        cart.getPersistentData().putUUID(TAG, c.id);
+        cart.getPersistentData().putBoolean(OccultMob.TAG, true);
+        ow.addFreshEntity(cart);
+        c.chariot = cart.getUUID();
+        return cart;
+    }
+
+    /** Sets the cart where {@code c.along} puts it on the road: heading along it, its feet on the ground (eased, so a step in the ground is a ramp). */
+    private static void place(ServerLevel ow, Train c, CaravanChariot cart) {
+        Vec3 d = dir(c), at = c.from.add(d.scale(c.along));
+        double gy = groundY(ow, at.x, at.z);
+        double y = cart.tickCount == 0 ? gy : cart.getY() + Mth.clamp(gy - cart.getY(), -0.25, 0.25);
+        float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+        cart.moveTo(at.x, y, at.z, yaw, 0);
+        cart.setYBodyRot(yaw);
+        cart.setYHeadRot(yaw);
+    }
+
+    /** One tick of the cart's roll. It waits (up to three seconds) for the people who have fallen far behind, then fetches them. */
+    private static void roll(ServerLevel ow, Train c, CaravanChariot cart, boolean arriving) {
+        Vec3 d = dir(c);
+        Vec3 next = c.from.add(d.scale(c.along + 2));
+        boolean loaded = ow.hasChunk(((int) Math.floor(next.x)) >> 4, ((int) Math.floor(next.z)) >> 4);
+        boolean lagging = !arriving && lagging(ow, c, cart);
+        if (lagging) c.stall++;
+        else c.stall = 0;
+        boolean go = loaded && (!lagging || c.stall > 60);
+        if (go) c.along += SPEED;
+        cart.setMoving(go);
+        place(ow, c, cart);
+        // the cart's own trail: a sigil that follows it, a gold ring under its wheels
+        if (go && c.age % 30 == 0) HandCast.sendNear(ow, HandCast.SIGIL, cart.position().add(0, 0.05, 0), cart.position(), 3.2, 36);
+        if (c.age % 60 == 0) HandFx.bell(ow, cart.blockPosition(), 2.2F, 0.55F);
+    }
+
+    private static boolean lagging(ServerLevel ow, Train c, CaravanChariot cart) {
+        for (UUID u : c.members) {
+            if (!(ow.getEntity(u) instanceof Mob m) || !m.isAlive() || m.getTarget() != null) continue;
+            Slot s = slotOf(m);
+            if (s != null && s.role() != Role.PREACHER && m.position().distanceToSqr(slotPos(c, cart, s)) > 9 * 9) return true;
+        }
+        return false;
+    }
+
+    private static Slot slotOf(Mob m) {
+        int i = m.getPersistentData().getInt(SLOT);
+        return i >= 0 && i < ROSTER.size() ? ROSTER.get(i) : null;
+    }
+
+    /** Where a slot is now: relative to the cart's centre, along its heading. */
+    private static Vec3 slotPos(Train c, CaravanChariot cart, Slot s) {
+        Vec3 d = dir(c), right = new Vec3(-d.z, 0, d.x);
+        Vec3 p = cart.position().add(d.scale(s.ahead())).add(right.scale(s.side()));
+        return p;
+    }
+
+    private static void spawnMember(ServerLevel ow, Train c, CaravanChariot cart, int i) {
+        Slot s = ROSTER.get(i);
+        UUID u = member(ow, c, cart, s, i);
+        if (u == null) return;
+        if (s.role() == Role.PREACHER) c.preacher = u;
+        if (s.role() == Role.PRISONER) c.prisoners.add(u);
+    }
+
+    private static UUID member(ServerLevel ow, Train c, CaravanChariot cart, Slot slot, int index) {
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(slot.type()));
         if (type == null) return null;
         Entity e = type.create(ow);
         if (!(e instanceof Mob m)) return null;
-        Vec3 at = c.from.add((ow.random.nextDouble() - 0.5) * 2, 0, (ow.random.nextDouble() - 0.5) * 2);
-        m.moveTo(at.x, at.y, at.z, ow.random.nextFloat() * 360, 0);
+        Vec3 at = slot.role() == Role.PREACHER ? cart.position() : c.from.add((ow.random.nextDouble() - 0.5) * 2, 0, (ow.random.nextDouble() - 0.5) * 2);
+        m.moveTo(at.x, at.y, at.z, cart.getYRot(), 0);
         m.finalizeSpawn(ow, ow.getCurrentDifficultyAt(BlockPos.containing(at)), MobSpawnType.EVENT, null, null);
         m.setPersistenceRequired();
         m.getPersistentData().putUUID(TAG, c.id);
+        m.getPersistentData().putInt(SLOT, index);
         m.getPersistentData().putBoolean(OccultMob.TAG, true);
+        calm(m, slot.role());
         ow.addFreshEntity(m);
+        if (slot.role() == Role.PREACHER) m.startRiding(cart, true);
+        if (slot.role() == Role.PRISONER) m.setLeashedTo(cart, true);           // chained to the cart's tail
         c.members.add(m.getUUID());
-        HandCast.sendNear(ow, HandCast.SIGIL, at, at, 1.2, 14);
+        HandCast.sendNear(ow, HandCast.SIGIL, c.from, c.from, 1.4, 14);
         return m.getUUID();
     }
 
-    /** The march: everyone walks toward the far portal in a loose file behind the Preacher; the bell tolls; whoever reaches the portal is gone through it. */
-    private static void march(ServerLevel ow, Train c) {
-        Vec3 dir = c.to.subtract(c.from).multiply(1, 0, 1).normalize();
-        Mob preacher = c.preacher == null ? null : ow.getEntity(c.preacher) instanceof Mob m ? m : null;
-        if (preacher == null || !preacher.isAlive()) {
-            if (preacher == null && c.age % 40 == 0) leave(ow, c);              // unloaded or lost: the road is over
-            return;
+    /**
+     * What made them glitch and break the line was their own AI: strolling, fleeing, going home and looking about fought the march for their legs.
+     * The congregation, the prisoners and the pullers lose every goal that moves them (the caravan walks them); a fighter loses only the idle ones.
+     */
+    private static void calm(Mob m, Role role) {
+        List<Goal> drop = new ArrayList<>();
+        for (WrappedGoal w : m.goalSelector.getAvailableGoals()) {
+            Goal g = w.getGoal();
+            if (!w.getFlags().contains(Goal.Flag.MOVE) || g instanceof FloatGoal) continue;
+            boolean fighter = role == Role.ESCORT || role == Role.PULLER;
+            String n = g.getClass().getSimpleName();
+            boolean idle = n.contains("Stroll") || n.contains("Wander") || n.contains("Panic") || n.contains("Village") || n.contains("Restriction") || n.contains("Avoid")
+                    || n.contains("Follow") || n.contains("Flower") || n.contains("Look");
+            if (!fighter || idle) drop.add(g);
         }
-        if (c.age % 60 == 0) HandFx.bell(ow, preacher.blockPosition(), 2.2F, 0.55F);
-        if (c.age % 20 != 0) return;
-        Vec3 lead = preacher.position();
+        for (Goal g : drop) m.goalSelector.removeGoal(g);
+        if (role == Role.PREACHER) m.setNoAi(false);
+    }
+
+    /** Everyone still alive walks to its place about the cart (a fresh path at most twice a second each), and is fetched if it falls far behind. */
+    private static void follow(ServerLevel ow, Train c, CaravanChariot cart) {
         int i = 0;
         for (UUID u : new ArrayList<>(c.members)) {
+            i++;
             if (!(ow.getEntity(u) instanceof Mob m) || !m.isAlive()) continue;
-            if (m.position().distanceToSqr(c.to) < 4.5 * 4.5) {               // through the far portal
+            Slot s = slotOf(m);
+            if (s == null || s.role() == Role.PREACHER) continue;
+            if (m.getTarget() != null && s.role() != Role.PRISONER) continue;          // a fighter that has found someone fights
+            Vec3 want = slotPos(c, cart, s);
+            double dist = m.position().distanceTo(want);
+            if (dist > 14 || (dist > 7 && m.getNavigation().isDone() && (c.age + i) % 40 == 0)) {       // left behind or stuck: the Caravans mod's rule, brought to the cart
                 HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.2, 14);
-                m.discard();
+                if (teleportNear(m, BlockPos.containing(want))) HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.2, 14);
                 continue;
             }
-            if (m.getTarget() != null && !c.prisoners.contains(u)) continue;    // an escort that has found someone to fight fights
-            Vec3 want = m == preacher ? c.to : lead.subtract(dir.scale(2.5 + 2.0 * (i % 4))).add(dir.yRot((float) Math.PI / 2).scale(((i % 3) - 1) * 1.6));
-            m.getNavigation().moveTo(want.x, want.y, want.z, 1.0);
-            i++;
+            if ((c.age + i) % 10 != 0) continue;
+            if (dist < 0.9) {
+                m.getNavigation().stop();
+                continue;
+            }
+            m.getNavigation().moveTo(want.x, want.y, want.z, Mth.clamp(0.45 + 0.22 * dist, 0.45, 1.7));
+        }
+    }
+
+    /**
+     * The movement rule of the Caravans mod (dev.obscuria.caravans, Hooks.teleportTo): a follower out of reach is put within three blocks of where it should be,
+     * on walkable ground with room to stand, trying ten random cells; its path is cleared.
+     */
+    private static boolean teleportNear(Mob m, BlockPos around) {
+        for (int i = 0; i < 10; i++) {
+            int x = around.getX() + m.getRandom().nextIntBetweenInclusive(-3, 3), z = around.getZ() + m.getRandom().nextIntBetweenInclusive(-3, 3);
+            if (Math.abs(x - m.getX()) < 2 && Math.abs(z - m.getZ()) < 2) continue;
+            if (!(m.level() instanceof ServerLevel sl) || !sl.hasChunk(x >> 4, z >> 4)) continue;
+            BlockPos top = sl.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            if (!sl.getFluidState(top.below()).isEmpty() || !sl.getBlockState(top.below()).isSolid()) continue;
+            if (!sl.noCollision(m, m.getBoundingBox().move(top.getX() + 0.5 - m.getX(), top.getY() - m.getY(), top.getZ() + 0.5 - m.getZ()))) continue;
+            m.moveTo(top.getX() + 0.5, top.getY(), top.getZ() + 0.5, m.getYRot(), m.getXRot());
+            m.getNavigation().stop();
+            return true;
+        }
+        return false;
+    }
+
+    /** The march: the cart rolls, everyone keeps its place about it; whoever is at the far portal is gone through it. */
+    private static void march(ServerLevel ow, Train c) {
+        CaravanChariot cart = chariot(ow, c);
+        Mob preacher = c.preacher == null ? null : ow.getEntity(c.preacher) instanceof Mob m ? m : null;
+        if (cart == null || preacher == null || !preacher.isAlive()) {
+            if (c.age % 40 == 0 && (cart == null || preacher == null)) leave(ow, c);              // unloaded or lost: the road is over
+            return;
+        }
+        if (c.along >= length(c) - 1) {                                                        // the cart is through
+            HandCast.sendNear(ow, HandCast.PILLAR, c.to, c.to, 2.0, 30);
+            ow.playSound(null, BlockPos.containing(c.to), SoundEvents.PORTAL_TRAVEL, SoundSource.HOSTILE, 0.8F, 1.4F);
+            leave(ow, c);
+            return;
+        }
+        roll(ow, c, cart, false);
+        follow(ow, c, cart);
+        for (UUID u : new ArrayList<>(c.members)) {                                            // those who run ahead of the end go through
+            if (ow.getEntity(u) instanceof Mob m && m.isAlive() && m.position().distanceToSqr(c.to) < 4.5 * 4.5 && m.getTarget() == null) {
+                HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.2, 14);
+                if (m.isLeashed()) m.dropLeash(true, false);
+                m.discard();
+            }
         }
         if (alive(ow, c).isEmpty()) c.phase = Phase.GONE;
+    }
+
+    private static double groundY(ServerLevel ow, double x, double z) {
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+        if (!ow.hasChunk(bx >> 4, bz >> 4)) return 0;
+        return ow.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz)).getY();
     }
 
     private static List<Mob> alive(ServerLevel ow, Train c) {
@@ -287,8 +486,32 @@ public final class Caravan {
     }
 
     private static void leave(ServerLevel ow, Train c) {
-        for (Mob m : alive(ow, c)) m.discard();
+        for (Mob m : alive(ow, c)) {
+            if (m.isLeashed()) m.dropLeash(true, false);
+            m.discard();
+        }
+        CaravanChariot cart = chariot(ow, c);
+        if (cart != null) cart.discard();
         c.phase = Phase.GONE;
+    }
+
+    /** A road is fit if it is open ground all the way: no water, no trees, no cliffs. */
+    private static boolean roadOk(ServerLevel ow, Vec3 from, Vec3 to) {
+        Vec3 d = to.subtract(from).multiply(1, 0, 1);
+        double len = d.length();
+        Vec3 u = d.normalize();
+        double last = from.y;
+        for (double s = 0; s <= len; s += 3) {
+            Vec3 p = from.add(u.scale(s));
+            int bx = (int) Math.floor(p.x), bz = (int) Math.floor(p.z);
+            if (!ow.hasChunk(bx >> 4, bz >> 4)) return false;
+            BlockPos top = ow.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(bx, 0, bz));
+            var below = ow.getBlockState(top.below());
+            if (!ow.getFluidState(top.below()).isEmpty() || below.is(BlockTags.LOGS) || below.is(BlockTags.LEAVES) || Math.abs(top.getY() - last) > 2.5) return false;
+            if (!ow.getBlockState(top).getCollisionShape(ow, top).isEmpty()) return false;
+            last = top.getY();
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ the Preacher falls: the caravan is broken
@@ -301,9 +524,16 @@ public final class Caravan {
         for (Train c : d.trains) {
             if (!c.id.equals(id) || !e.getEntity().getUUID().equals(c.preacher) || c.phase == Phase.BROKEN) continue;
             c.phase = Phase.BROKEN;
+            c.brokeAt = c.age;
             d.setDirty();
             HandFx.bell(sl, e.getEntity().blockPosition(), 4F, 0.35F);
             for (UUID u : c.prisoners) free(sl, u);
+            ServerPlayer near = null;
+            for (ServerPlayer p : sl.players()) if (!p.isCreative() && !p.isSpectator() && p.distanceToSqr(e.getEntity()) < 48 * 48 && (near == null || p.distanceToSqr(e.getEntity()) < near.distanceToSqr(e.getEntity()))) near = p;
+            for (Mob m : alive(sl, c)) {                                                           // the escorts turn on whoever broke it
+                Slot s = slotOf(m);
+                if (near != null && s != null && (s.role() == Role.ESCORT || s.role() == Role.PULLER)) m.setTarget(near);
+            }
             for (ServerPlayer p : sl.players()) if (p.distanceToSqr(e.getEntity()) < 64 * 64) p.giveExperiencePoints(400);
             GroidCinematics.LOG.info("[cine] a caravan is broken at {}", e.getEntity().blockPosition());
         }
@@ -320,6 +550,7 @@ public final class Caravan {
         ow.addFreshEntity(freed);
         HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.0, 12);
         ow.playSound(null, m.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
+        if (m.isLeashed()) m.dropLeash(true, false);
         m.discard();
     }
 

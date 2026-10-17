@@ -1,6 +1,6 @@
 446	
 561	 
-5	  
+6	  
 1	    
 1	          
 1	   (got 
@@ -1256,6 +1256,7 @@
 6	At
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	Attribute location
+1	Avoid
 1	Aw. Stop it. I'll go all bright.
 1	Aw. That's sweet. But a 
 1	Ayo! What are we doing?
@@ -1617,6 +1618,8 @@
 1	Flawless. 
 1	Float vertex does not fill stride
 1	Floating. Thinking. Mostly floating.
+1	Flower
+1	Follow
 1	Follow me.
 1	Follow me. I'll take you there.
 1	Food: 
@@ -1704,6 +1707,7 @@
 28	GroidCamp
 2	GroidCaptive
 1	GroidCaravan
+1	GroidCaravanSlot
 1	GroidCineChoosing
 1	GroidCineDead
 9	GroidCineDone
@@ -2558,6 +2562,7 @@
 1	Little Eye circling you! Kill it before its scan marks you.
 1	Loads. Don't count them.
 1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
+1	Look
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
 1	Look at a mob and ask again.
 1	Look at all these creatures. None of them want to kill you. Refreshing.
@@ -3013,6 +3018,7 @@
 2	PaimonDialogue
 2	PaimonDialogueAge
 2	PaimonDialogueDuration
+1	PaimonEntity
 2	PaimonHome
 2	PaimonParticipants
 2	PaimonState
@@ -3020,6 +3026,7 @@
 1	Pale Rider, felled. Whatever he sends next, it'll have heard about that.
 1	Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
+1	Panic
 1	Patched. Mostly.
 1	Phantom Procession
 1	Pick items in the other tabs.
@@ -3087,6 +3094,7 @@
 1	Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.
 1	Reserved/duplicate resource: 
 1	Rest in pieces.
+1	Restriction
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
 1	Right click: previous mod
@@ -3288,6 +3296,7 @@
 1	Stream mesh capacity/layout
 1	Strike it while it reads and the scroll tears. Watch its grasp: a danger zone under your feet.
 1	Strike the copy down and you're free: Regeneration and Resistance, and a little XP for whoever did it.
+1	Stroll
 1	Stuck? Ask me about a village, or your bed. I'm good with directions. Sort of.
 1	Sulking. For now.
 1	Summoner scrolls Helvar's host never drops (Soul Rider's knight, rogue souls, scroll-binders...): the scroll's name without \\"_summoner_scroll\\", e.g. \\"mutant_shulker\\".
@@ -3732,6 +3741,7 @@
 1	Vertex attribute
 1	Vertex must be exactly 
 1	Vertex stride
+1	Village
 1	Villagers hum at me. I hum back. Quietly.
 1	Villagers. 
 1	Voice chat: sound that is not a voice (keystrokes, clicks, bumps on the desk) is thrown away before speech-to-text, which would otherwise turn it into words. Off: everything goes through.
@@ -3751,6 +3761,7 @@
 1	WHEREAMI/HOME
 1	WHO/CHAT
 1	WISP!!!
+1	Wander
 1	Wander somewhere you haven't been. I'll come.
 1	Want me to 
 1	Want your things back? Say 'take me to my grave' and I'll lead the way.
@@ -4207,9 +4218,11 @@
 1	[cine] tableau: ground dressed in {} ms
 1	[cine] the Calling at {} ends ({})
 1	[cine] the Calling is complete at {} (strength {}): {} stands
+1	[cine] the Chariot was called at {}: Paimon answers in its place
 1	[cine] the True Paimon is ash; the Mansion's door is open
 1	[cine] the cult plants an altar at {}
 1	[cine] the mod's own answer to the offer failed
+1	[cine] the wagon's texture could not be made: {}
 1	[cine] true azazel actor failed to draw
 1	[cine] true azazel dies at {}
 1	[cine] true azazel killed outright at {}: into the Hand Opens
@@ -4455,6 +4468,9 @@
 1	aNormal
 2	aPosition
 1	aUv
+1	a_door
+1	a_fall
+1	a_return
 3	aarch64
 2	abandoned
 2	abcdefghijklmnopqrstuvwxyz
@@ -4564,6 +4580,7 @@
 1	all alone
 1	all_bosses
 1	allium
+2	along
 1	alpha
 1	alpha bite
 1	alpha life
@@ -4651,6 +4668,8 @@
 1	animations/armor/
 1	animations/azazel_cine.json
 1	animations/azazel_human_cine.json
+1	animations/entity/hand/chariot.animation.json
+1	animations/entity/royal_wagon.animation.json
 1	animations/helvar_cine.json
 1	animations/paimon.animation.json
 1	animations/weapon/empty.animation.json
@@ -5095,6 +5114,9 @@
 1	blessed
 5	blink
 3	block
+1	block/blackstone_axon.png
+1	block/blackstone_column.png
+1	block/crimson_honey_block_side.png
 29	block_factorys_bosses
 1	block_factorys_bosses:entity.knight.combo
 1	block_factorys_bosses:entity.knight.footstep
@@ -5217,6 +5239,7 @@
 1	broad_violent_request
 2	brodie
 1	broke up
+2	brokeAt
 2	broken
 1	broken portal
 2	broo
@@ -5387,6 +5410,7 @@
 1	caramel
 1	caravan
 1	caravanChance
+1	caravan_chariot
 1	caravans
 1	care about you so much
 1	carnager
@@ -5470,6 +5494,7 @@
 3	chargeLeft
 2	charge_complete
 2	charge_normal
+3	chariot
 1	chariot_dead
 1	chariot_dead = 
 19	charred
@@ -5813,6 +5838,11 @@
 1	cya
 5	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
+1	d_ash
+1	d_gems
+1	d_hand
+1	d_keep
+1	d_kneel
 1	da
 1	dagger
 3	dagger2
@@ -6148,8 +6178,12 @@
 1	dye
 1	dyin
 3	dying
+1	dynamic/caravan_wagon
 2	dz
 1	e:
+1	e_fall
+1	e_rise
+1	e_true
 3	each
 4	earth
 2	easing
@@ -6282,12 +6316,16 @@
 2	entity.groidcinematics.hierophant
 3	entity.groidcinematics.paimon
 4	entity.groidcinematics.paimon.phase_two
-4	entity.groidcinematics.paimon.true
+1	entity.groidcinematics.paimon.sub
+2	entity.groidcinematics.paimon.true
+1	entity.groidcinematics.paimon.true.sub
 1	entity.knight.death
 1	entity.knight.fake_death
 1	entity.knight.intro
 1	entity.knight.resurrection
 1	entity.minecraft.
+1	entity/azazel_gold.png
+1	entity/gilded_golem.png
 1	entityWhitelist
 1	entityculling
 1	entrance
@@ -6745,6 +6783,8 @@
 1	generic_0
 1	genius
 1	geo/armor/
+1	geo/entity/hand/chariot.geo.json
+1	geo/entity/royal_wagon.geo.json
 1	geo/paimon.geo.json
 1	geo/weapon/helvar_sword.geo.json
 13	get
@@ -7185,9 +7225,11 @@
 5	groidcinematics:
 1	groidcinematics:altar_statue
 1	groidcinematics:azazel_fx
+1	groidcinematics:caravan_chariot
 10	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
 1	groidcinematics:dirge_drummer
+1	groidcinematics:gilded_occultore
 1	groidcinematics:hierophant
 5	groidcinematics:kept_archer
 1	groidcinematics:kept_cavalier
@@ -7195,14 +7237,16 @@
 3	groidcinematics:mutant_soul_knight
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
+2	groidcinematics:occultore
 1	groidcinematics:paimon
-2	groidcinematics:paimon.rebirth
+3	groidcinematics:paimon.rebirth
 1	groidcinematics:paimon.soul
-1	groidcinematics:paimon.summon
+2	groidcinematics:paimon.summon
 1	groidcinematics:paimon.verdict
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
 1	groidcinematics:scroll_binder
+1	groidcinematics:seeping
 2	groidcinematics:shaders/entropy/
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
@@ -7215,6 +7259,7 @@
 1	groidcinematics:treacherous_candle
 1	groidcinematics:voice.azazel.blip
 1	groidcinematics:war_banner
+1	groidcinematics:weaver
 1	groidcinematics:wisp
 1	groidcinematics_azazel
 1	groidcinematics_brain
@@ -7834,7 +7879,7 @@
 1	identify this item
 3	idiot
 1	idk
-28	idle
+29	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -8861,7 +8906,7 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 3	minecraft:entity.warden.emerge
-49	minecraft:entity.warden.heartbeat
+50	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
@@ -8870,7 +8915,7 @@
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
 1	minecraft:entity.wither.shoot
-11	minecraft:entity.wither.spawn
+12	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.death
 4	minecraft:entity.wither_skeleton.hurt
 2	minecraft:entity.zombie.attack_iron_door
@@ -9006,7 +9051,8 @@
 1	motion
 1	mountain
 4	mouth
-5	move
+6	move
+1	move.forwards
 2	mowed
 1	mrak
 1	mraks
@@ -9176,7 +9222,7 @@
 3	netherite_
 1	netherite_ingot
 3	netherite_monstrosity
-21	netherman
+22	netherman
 1	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -9186,7 +9232,7 @@
 4	netherman:azazel_phase
 5	netherman:azazel_pray
 2	netherman:azazel_voice
-6	netherman:believer
+7	netherman:believer
 1	netherman:believer_villager
 1	netherman:bell_beast
 2	netherman:bell_beast_laugh
@@ -9200,7 +9246,7 @@
 1	netherman:eye_block
 1	netherman:flash
 15	netherman:giant_bell
-1	netherman:gilded_golem
+2	netherman:gilded_golem
 1	netherman:grand_door
 2	netherman:guardian
 5	netherman:guardian_walk
@@ -9216,7 +9262,7 @@
 3	netherman:statue_hurt
 2	netherman:stomp
 1	netherman:summon1
-2	netherman:villager_prisoner
+3	netherman:villager_prisoner
 1	netherman:wheel_attack
 5	netherman:whisper
 3	netherman:wing
@@ -9526,6 +9572,8 @@
 3	p2
 3	p3
 2	p_gate
+1	p_three
+1	p_two
 3	pack
 1	pack space
 1	pack_alpha_
@@ -9534,9 +9582,10 @@
 1	pack_leave_
 3	paddle
 1	pages
-6	paimon
+8	paimon
 3	paimon.
 1	paimonStrength
+1	paimon_
 2	paimon_ash
 1	paimon_breakable
 1	paimon_door
@@ -9556,6 +9605,7 @@
 1	paimon_monochrome_edict
 1	paimon_rebirth
 4	paimon_scene_
+1	paimon_summon
 1	paimon_test
 1	paimon_true_back.png
 1	paimon_true_front.png
@@ -10146,6 +10196,7 @@
 1	rockets
 1	rofl
 2	rogue
+1	roll
 6	rolledDay
 17	root
 2	root2
@@ -10192,6 +10243,8 @@
 2	s are
 1	s)
 2	s:
+1	s_call
+1	s_hand
 1	saber
 1	sabre
 1	sack
@@ -10752,7 +10805,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-3	summon
+6	summon
 2	summon alexscaves:luxtructosaurus 
 5	summon alexscaves:tremorzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
@@ -10969,6 +11022,7 @@
 1	terrible
 1	test piece 
 11	text
+1	textures/
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
@@ -10979,6 +11033,7 @@
 1	textures/entity/effect/immortal_magic_circle/power.png
 1	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
+1	textures/entity/hand/chariot.png
 1	textures/entity/hand/vfx/
 1	textures/entity/hand/vfx/fx_beam.png
 1	textures/entity/hand/vfx/fx_glow.png
@@ -10995,6 +11050,7 @@
 1	textures/entity/knight_boss_emissive.png
 1	textures/entity/knight_boss_phase2.png
 1	textures/entity/paimon.png
+1	textures/entity/royal_wagon/black.png
 1	textures/entity/soul_flame_strike_sigil.png
 1	textures/entity/tremorzilla/
 1	textures/entity/wisp
@@ -11417,6 +11473,7 @@
 1	tricks
 2	trident
 1	tropical_fish
+4	trotting_wagons
 1	trouble
 8	true
 1	trunk

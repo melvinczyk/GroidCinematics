@@ -71,17 +71,18 @@ public final class OpenHandCommands {
         root.then(move);
         // his scenes, played before you (the door and the rebirth raise him for them)
         var scene = Commands.literal("scene");
-        for (String k : new String[]{"door", "rebirth", "ash"})
+        for (String k : new String[]{"summon", "door", "rebirth", "ash"})
             scene.then(Commands.literal(k).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 var at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(9));
                 var m = com.groid.cinematics.openhand.paimon.PaimonGate.raise(p.serverLevel(), at, !k.equals("rebirth"));
                 if (m == null) return say(c.getSource(), "Paimon is not registered.");
                 switch (k) {
+                    case "summon" -> com.groid.cinematics.openhand.paimon.PaimonScenes.summon(p.serverLevel(), m);
                     case "door" -> com.groid.cinematics.openhand.paimon.PaimonScenes.door(p.serverLevel(), m);
                     case "rebirth" -> com.groid.cinematics.openhand.paimon.PaimonScenes.rebirth(p.serverLevel(), m);
                     default -> {
-                        m.held = com.groid.cinematics.openhand.paimon.PaimonScenes.ASH_LENGTH;
+                        m.held = com.groid.cinematics.openhand.paimon.PaimonBeats.ashLength();
                         m.heldAt = m.position();
                         com.groid.cinematics.openhand.paimon.PaimonScenes.ash(p.serverLevel(), m);
                     }

@@ -11,6 +11,14 @@
 > **New workings (ours, on his framework and visuals):** *Severing Steps* (at 9+ blocks: three blinks to your side, each a drawn cleave; Royal Cleave's look) and
 > *Throne's Grasp* (second phase, 7-20 blocks: everyone within 20 dragged in, then a ring bursts; Kneel's look). Heavenbreaker Rush is also used at 10+ blocks.
 
+> **2026-10-17, branch `claude/open-hand-3`: voice, scenes, the summon swap, the spirit form.** Canon (the owner): he is **Azazel's closed hand**, made of the ash of the gems
+> Apotheosis rejected. **Voice:** Morgott (Elden Ring), cloned on Modal (`tools/gen_voice.py paimon`, reference cuts in `voice_clone.FILE_SOURCES['paimon']`); lines `s_` (summon),
+> `d_` (door), `p_` (phases), `a_` (ash), `e_` (the Echo, made hollow) and barks `b_` (`BarkDirector`, bank `paimon`). **Name:** dark grey bold, subtext *Azazel's Closed Hand*
+> (`PaimonEntity.bossName`). **Summon swap:** calling the Chariot (any way it joins the world: `AzazelDirector.handAnswers`) while he stands cancels it and raises the True Paimon on the
+> spot with the voiced *Summon* scene; once he is ash the next call brings the Chariot. **Scenes** (`PaimonScenes`, laid out by `PaimonBeats` from the recorded lengths): summon, door,
+> rebirth (Echo), ash, all voiced, title card in grey. **Echo = spirit:** his power lent from the Mansion; a thread of light runs up from it, it says so (`e_rise`, `e_true`, `e_fall`).
+> Not filmed in game yet (`-Pautoshot=paimonscenes` now includes `summon`).
+
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 
 ## What the owner decided (2026-10-16)

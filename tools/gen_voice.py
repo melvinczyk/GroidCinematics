@@ -340,6 +340,26 @@ LINES = {
         'f_rest': 'Find them, warrior. Give them the rest you gave me.',
         'f_name': 'I remember its name now... I remember.',
     },
+    # Paimon, Azazel's closed hand (docs/PAIMON.md): the ash of the gems Azazel rejected, given a hand to hold. Cloned from Morgott (Elden Ring). s_ the Teacher's
+    # rite answered by his hand instead of himself, d_ the door, p_ his phases, a_ his ash, e_ the Echo an altar lends (a spirit, not him).
+    'paimon': {
+        's_call': "You spoke the Teacher's rite. He does not answer such calls himself.",
+        's_hand': 'He sends his hand.',
+        'd_ash': 'I was ash once. The cinders of the gems he cast aside.',
+        'd_gems': "Stones too flawed to hold a god's power. Swept into a heap, and forgotten.",
+        'd_hand': 'He gathered them up, and gave them a hand to hold. I am that hand. His closed hand.',
+        'd_keep': 'What he holds, I keep. And what lies beyond this door, I guard with a life that was never mine.',
+        'd_kneel': 'Kneel, and be spared the ash. Or stand... and join it.',
+        'p_two': 'Do you think a closed hand can only crush? Behold what it keeps.',
+        'p_three': 'I have fallen before. Ash is all I have ever been... and ash rises.',
+        'a_fall': 'Ash... again.',
+        'a_door': 'The door is open. He will not forgive it.',
+        'a_return': 'The altars will feed me. I will be raised.',
+        'e_rise': 'Not I. Only what he lends. A breath of his closed hand.',
+        'e_true': 'The true one waits beside him, in the Mansion. Come, and be refused there.',
+        'e_ash': 'Break me. I am only ash, and ash returns.',
+        'e_fall': 'Return me to the ash. It changes nothing.',
+    },
 }
 
 # How each boss sounds. say: the macOS voice and its rate (words a minute); pitch: semitones down;
@@ -377,6 +397,10 @@ VOICES = {
     # clone: Yura (Elden Ring) as the reference, kept in tools/.cache/voice/hadean/ref (not committed): dry, dignified,
     # a little lower, a little chest. Single voice, no doubles choir, short dry room: he is a man, not a ghost.
     'hadean': dict(engine='clone', one_container=True, takes=3, lufs=-9.5, tail=0.03, ceiling=0.7, pitch=-2.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
+    # clone (Morgott): a deep, grave, weary king's voice already; a little lower and a little hall, no distortion. The Echo's lines (e_) are the same voice made
+    # hollow: a spirit lent, thinner and further off, doubled a fifth under it
+    'paimon': dict(engine='clone', one_container=True, takes=3, lufs=-10.5, tail=0.03, ceiling=0.75, pitch=-1.0, sub=0.14, drive=1.2, room=(2.6, 0.2), air=0.0),
+    'paimon:e_': dict(pitch=-1.0, sub=0.1, drive=1.1, room=(3.4, 0.34), lufs=-12.0, ceiling=0.7, tail=0.04, doubles=((-7, 0.28, 0.021), (-12, 0.16, 0.043))),
     'obliterator': dict(engine='machine', lufs=-10.5, tail=0.03, ceiling=0.8, pitch=-3.0, main=0.95, buzz=0.6, flat=0.25, sub=0.28, comb=0.45, drive=1.6, echo=0.16, room=(3.0, 0.2)),
 }
 
@@ -397,7 +421,15 @@ AZAZEL = ('You are Azazel, an ancient god-like being who taught mortals to chain
           'aristocratic voice, unhurried and utterly superior, amused contempt, every word savoured. ')
 PALADIN = ("You are Orion, the Possessed Paladin, a good knight whose soul is trapped inside his own armour by a curse: an old, "
            "tired warrior's voice, deep in the chest, worn and breathy, with great weight and dignity beneath the strain. ")
+PAIMON = ("You are Paimon, Azazel's closed hand, a towering lieutenant made of the ash of rejected gems: a deep, grave, weary yet terrible voice of ancient "
+          "authority, formal and archaic, every word slow, weighted and final. ")
 DIRECTION = {
+    'pm_cmd': PAIMON + 'A cold command, quiet and absolute, not raised at all.',
+    'pm_tell': PAIMON + 'Slowly recounting your own origin: bitter, grave and unhurried, a long memory spoken to a stranger, pauses between the sentences.',
+    'pm_wrath': PAIMON + 'Rising fury, a king of ash roaring a vow: loud, hard and resonant.',
+    'pm_fall': PAIMON + 'Dying and unsurprised: weary, resigned, low, the voice thinning to a breath.',
+    'pm_spirit': PAIMON + 'A distant, hollow echo of yourself, lent to a far place: slow, calm and cold, as if said through a wall of stone.',
+    'pm_bark': PAIMON + 'A short, cold remark in the middle of a fight: low, controlled, contemptuous, never shouting.',
     'az_cmd': AZAZEL + 'A single word of command to a kneeling crowd: quiet, absolute, final, not raised at all.',
     'az_mock': AZAZEL + 'Mildly amused, mocking, a little curious: a slow, sly observation.',
     'az_boast': AZAZEL + 'Proud and slow, savouring every word, a god remembering what he gave away.',
@@ -520,6 +552,13 @@ MOOD = {
     },
     # the Possessed Paladin: the curse reading its ledger (p_read), the man forcing a plea out (p_plea), the man taking his
     # name back (p_take), the ghost freed (p_free), the ghost's one warning (p_firm)
+    'paimon': {
+        's_call': 'pm_tell', 's_hand': 'pm_cmd',
+        'd_ash': 'pm_tell', 'd_gems': 'pm_tell', 'd_hand': 'pm_tell', 'd_keep': 'pm_cmd', 'd_kneel': 'pm_cmd',
+        'p_two': 'pm_wrath', 'p_three': 'pm_wrath',
+        'a_fall': 'pm_fall', 'a_door': 'pm_fall', 'a_return': 'pm_fall',
+        'e_rise': 'pm_spirit', 'e_true': 'pm_spirit', 'e_ash': 'pm_spirit', 'e_fall': 'pm_spirit',
+    },
     'paladin': {
         'c_slain': 'p_read', 'c_soul': 'p_read', 'c_shadow': 'p_read', 'c_entered': 'p_read',
         'o_gate': 'p_tell', 'o_kingdom': 'p_tell', 'o_warden': 'p_tell', 'o_helvar': 'p_tell', 'o_souls': 'p_tell',
@@ -533,6 +572,16 @@ MOOD = {
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
 # fights; b_kill: a player falls; b_low: he is near the end. Short, plain, in each boss's own way of speaking.
 BARKS = {
+    'paimon': {
+        'b_hurt1': ('A wound. Ash does not bleed.', 'pm_bark'),
+        'b_hurt2': ('Strike again. I was made of what was thrown away.', 'pm_bark'),
+        'b_idle1': ('Come closer. The hand is closing.', 'pm_bark'),
+        'b_idle2': ('Kneel before the hand.', 'pm_cmd'),
+        'b_kill1': ('Ash.', 'pm_cmd'),
+        'b_kill2': ('One more for the ash.', 'pm_bark'),
+        'b_low1': ('No... not yet!', 'pm_wrath'),
+        'b_low2': ('I will rise again!', 'pm_wrath'),
+    },
     'ignis': {
         'b_hurt1': ('Merely a scratch upon a king.', 'regal'),
         'b_hurt2': ('Fire does not bleed. It spreads.', 'menace'),
@@ -1195,6 +1244,7 @@ def clone_modal(boss, lines, meta, meta_path):
 
 
 LEAKS_BY = {
+    'paimon': ('the hands of the fel omen', 'i see thee', 'tremble now with fear'),
     'azazel': ('oh yes tarnished are we', 'come to the lands between', 'of course you have', 'no shame in it', 'you are maidenless',
                'feel free to go off and die'),
     'leviathan': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),
