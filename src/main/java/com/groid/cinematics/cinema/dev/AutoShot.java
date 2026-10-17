@@ -806,7 +806,7 @@ public final class AutoShot {
                 since[0] = Integer.MAX_VALUE;
                 return false;
             }
-            return since[0] == Integer.MAX_VALUE || tick - since[0] > 200;
+            return since[0] == Integer.MAX_VALUE || tick - since[0] > 1500;
         });
     }
 

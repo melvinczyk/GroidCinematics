@@ -32,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
 public final class TremorScript implements CineScript {
     private static final ResourceLocation GLOW = GroidCinematics.id("textures/fx/glow.png");
     private static final ResourceLocation FLARE = GroidCinematics.id("textures/fx/flare.png");
-    private static final int RAD = 0x5CFF3A, HOT = 0xC8FF8A, CORE = 0xF2FFE8, BOLT = 0xD8FFC0, VIOLET = 0xFF4A1E, LILAC = 0xFFC49A, CINDER = 0xD8A060, CINDER_HOT = 0xFFE0A8;
+    private static final int RAD = 0x5CFF3A, HOT = 0xC8FF8A, CORE = 0xF2FFE8, BOLT = 0xD8FFC0, VIOLET = 0xF2F2FF, LILAC = 0xFFFFFF, CINDER = 0x9A4CFF, CINDER_HOT = 0xE2C4FF;
     private static final int TITLE = 0x7CFF4A, TITLE_EDGE = 0x1E8A12;
     private static final int[] STRIKES = {48, 64, 78, 90, 100, 106, 112};
     private static final int[] ASH_STRIKES = {84, 100, 114, 128};
@@ -208,7 +208,7 @@ public final class TremorScript implements CineScript {
             Vec3 at = base.add((rnd.nextDouble() - 0.5) * spread, rnd.nextDouble() * up, (rnd.nextDouble() - 0.5) * spread);
             Vec3 v = new Vec3((rnd.nextDouble() - 0.5) * 0.05, rising ? 0.05 + rnd.nextDouble() * 0.1 : -0.06 - rnd.nextDouble() * 0.08, (rnd.nextDouble() - 0.5) * 0.05);
             boolean smoke = rnd.nextInt(3) != 0;
-            Ember.drift(at, v, smoke ? "minecraft:big_smoke_" + rnd.nextInt(12) : "minecraft:flame", 50 + rnd.nextInt(40), smoke ? 0.8F + rnd.nextFloat() * 1.2F : 0.3F, smoke ? 0x5A524A : CINDER, smoke ? 0.55F : 0.9F);
+            Ember.drift(at, v, smoke ? "minecraft:big_smoke_" + rnd.nextInt(12) : "minecraft:flame", 50 + rnd.nextInt(40), smoke ? 0.8F + rnd.nextFloat() * 1.2F : 0.3F, smoke ? 0x3A2A55 : CINDER, smoke ? 0.55F : 0.9F);
         }
     }
 
@@ -217,14 +217,14 @@ public final class TremorScript implements CineScript {
         for (int i = 0; i < n; i++) {
             double ang = rnd.nextDouble() * Math.PI * 2, s = (0.4 + 0.6 * rnd.nextDouble()) * speed;
             Vec3 v = new Vec3(Math.cos(ang) * s, 0.15 + rnd.nextDouble() * 0.5 - 0.35 * rnd.nextDouble(), Math.sin(ang) * s);
-            Ember.drift(at, v, "minecraft:generic_" + rnd.nextInt(8), 26 + rnd.nextInt(22), 0.45F + rnd.nextFloat() * 0.6F, rnd.nextBoolean() ? 0x3C3732 : 0x6E655B, 1F);
+            Ember.drift(at, v, "minecraft:generic_" + rnd.nextInt(8), 26 + rnd.nextInt(22), 0.45F + rnd.nextFloat() * 0.6F, rnd.nextBoolean() ? 0x2C2040 : 0x5A4580, 1F);
         }
     }
 
     private void ashCues(int t, RandomSource rnd) {
         float charge = ramp(t, a.charge, a.turn);
         float crack = ramp(t, a.crack, a.turn);
-        CineFx.tint(0x3A3A32, 0.08F + 0.16F * charge);
+        CineFx.tint(0x2A1048, 0.08F + 0.16F * charge);
         if (t == 0) {
             CineSound.flat("minecraft:ambient.basalt_deltas.mood", 0.8F, 0.5F);
             CineSound.flat("minecraft:entity.warden.heartbeat", 1F, 0.5F);
@@ -366,7 +366,7 @@ public final class TremorScript implements CineScript {
 
     private void title(String key, int in, int hold, int out) {
         CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.tremor." + key), Component.translatable("cine.groidcinematics.tremor." + key + ".sub"),
-                kind == TremorBeats.Kind.WAKE ? TITLE : 0xFF7A3A, kind == TremorBeats.Kind.WAKE ? TITLE_EDGE : 0x7A1E08, in, hold, out, 2.6F));
+                kind == TremorBeats.Kind.WAKE ? TITLE : kind == TremorBeats.Kind.ASH ? 0xB57AFF : 0xFFFFFF, kind == TremorBeats.Kind.WAKE ? TITLE_EDGE : kind == TremorBeats.Kind.ASH ? 0x3A1E6A : 0x707078, in, hold, out, 2.6F));
         CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.3F);
     }
 
@@ -447,7 +447,7 @@ public final class TremorScript implements CineScript {
 
     private void ultraCues(int t, RandomSource rnd) {
         float charge = ramp(t, u.charge, u.turn);
-        CineFx.tint(violet ? 0x7A1E08 : 0x2A6A10, 0.1F + 0.12F * charge);
+        CineFx.tint(violet ? 0x6A6A74 : 0x2A6A10, 0.1F + 0.12F * charge);
         if (t < u.turn && t % 14 == 4) {
             CineSound.flat("minecraft:entity.warden.heartbeat", 0.6F + 0.5F * charge, 0.5F + 0.4F * charge);
             CineFx.shake(base, 140, 0.08F + 0.35F * charge, 8);
@@ -486,7 +486,7 @@ public final class TremorScript implements CineScript {
 
     private void deathCues(int t, RandomSource rnd) {
         float melt = ramp(t, d.core, d.melt);
-        CineFx.tint(violet ? 0x7A1E08 : 0x2A6A10, 0.08F + 0.18F * melt * (1F - ramp(t, d.melt + 30, d.end)));
+        CineFx.tint(violet ? 0x6A6A74 : 0x2A6A10, 0.08F + 0.18F * melt * (1F - ramp(t, d.melt + 30, d.end)));
         if (t == 0) {
             CineSound.at(snd("death"), base, 16F, 0.75F);
             CineFx.shake(base, 160, 0.7F, 30);
@@ -659,7 +659,7 @@ public final class TremorScript implements CineScript {
             case DEATH -> 0.25F + 0.2F * ramp(time, d.core, d.melt) * (1F - ramp(time, d.melt + 30, d.end));
         };
         if (kind == TremorBeats.Kind.ASH) return new Fog(k, 220, 0.2F, 0.17F, 0.13F);
-        return violet ? new Fog(k, 220, 0.26F, 0.07F, 0.04F) : new Fog(k, 220, 0.12F, 0.23F, 0.08F);
+        return violet ? new Fog(k, 220, 0.68F, 0.68F, 0.72F) : new Fog(k, 220, 0.12F, 0.23F, 0.08F);
     }
 
     /** The skin crossfade for this frame: green to charred grey, charred grey to red-veined, red-veined to frozen at the end. */

@@ -57,10 +57,9 @@ public final class TremorShots {
         });
         AutoShot.waitScene("tremor_ultra");
         AutoShot.wait(40);
-        TremorBeats.Death d = new TremorBeats.Death();
-        AutoShot.shots("tremor_fall", 14, d.roar + 14, d.beam + 10, d.beam + 36, d.core + 40, d.melt - 6, d.melt + 6, d.melt + 40, d.end - 10);
+        // no death scene: it stands there going critical for 300 ticks, then the blast
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 45) + ".5 180 5");
+            AutoShot.cmd(p, "execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~90 180 -12");
             return true;
         });
         AutoShot.wait(10);
@@ -68,9 +67,17 @@ public final class TremorShots {
             AutoShot.cmd(p, "groid tremor death");
             return true;
         });
-        AutoShot.wait(15);
-        AutoShot.waitScene("tremor_fall");
-        AutoShot.wait(40);
+        int[] melt = {30, 100, 160, 230, 280, 296, 304, 316, 340, 380};
+        int at = 0;
+        for (int i = 0; i < melt.length; i++) {
+            AutoShot.wait(melt[i] - at);
+            at = melt[i];
+            String name = String.format("cine_tremor_melt_%02d_t%03d.png", i, melt[i]);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
         GroidCinematics.LOG.info("[autoshot] tremor filmed");
     }
 

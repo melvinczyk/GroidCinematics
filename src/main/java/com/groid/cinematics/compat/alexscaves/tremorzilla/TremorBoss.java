@@ -100,7 +100,7 @@ public final class TremorBoss {
         }
     }
 
-    /** Both sides: 0 green, 1 charred grey (phase two), 2 red-veined (Ultra, or flickering into it), 3 frozen (staggered). */
+    /** Both sides: 0 green, 1 dark violet (phase two), 2 ash-white (phase three), 3 frozen (only the old death drain). */
     public static int look(Entity e) {
         if (e.getTeam() == null) return 0;
         String n = e.getTeam().getName();
@@ -129,9 +129,9 @@ public final class TremorBoss {
         board.addPlayerToTeam(m.getStringUUID(), team);
     }
 
-    /** The look its state calls for: frozen while staggered, else by phase. */
+    /** The look its form calls for: green, dark violet (phase 2), ash-white (phase 3). A stagger does not change the skin. */
     static void applyLook(TremorzillaEntity m) {
-        setTeam(m, TremorAttacks.staggered(m) ? STAGGER_TEAM : isUltra(m) ? ULTRA_TEAM : phase(m) >= 2 ? ASH_TEAM : null);
+        setTeam(m, isUltra(m) ? ULTRA_TEAM : phase(m) >= 2 ? ASH_TEAM : null);
     }
 
     /** The Ultra transformation scene flickers between the two looks. */
@@ -496,7 +496,10 @@ public final class TremorBoss {
             return b;
         });
         if (isUltra(m)) {
-            bar.setName(Component.translatable("cine.groidcinematics.tremor.bar.ultra").withStyle(ChatFormatting.GREEN));
+            bar.setName(Component.translatable("cine.groidcinematics.tremor.bar.ultra").withStyle(ChatFormatting.WHITE));
+            bar.setColor(BossEvent.BossBarColor.WHITE);
+        } else if (phase(m) == 2) {
+            bar.setName(Component.translatable("cine.groidcinematics.tremor.bar").withStyle(ChatFormatting.LIGHT_PURPLE));
             bar.setColor(BossEvent.BossBarColor.PURPLE);
         }
         bar.setProgress(Mth.clamp(m.getHealth() / m.getMaxHealth(), 0F, 1F));

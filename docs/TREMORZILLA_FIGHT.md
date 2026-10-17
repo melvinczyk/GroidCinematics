@@ -9,23 +9,21 @@ Natural spawn: Overworld, around a survival player at least `tremorzilla_spawn_d
 rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 5.0
 (`tremorzilla_scale`).
 
-## Phases (health)
+## Forms (health)
 
-| Phase | From | Look | Changes |
+Three forms, each with its own skin, glow, beam and light:
+
+| Form | From | Look | Changes |
 |---|---|---|---|
 | 1 | full | Alex's Caves green | |
-| 2 | under 66% | charred grey (`tremorzilla_ash`) | roar, atomic pulse and a chain of blasts, +20% speed, unlocks grab and beam sweep |
-| 3 Ultra | under 33% | red-veined (`tremorzilla_ember`, spent skin `_ember_empty` while the spines are drawn in), red beam | the Ultra scene, +35% speed, +50% damage, shorter rests, faster charges |
-| Stagger | a rush into a wall, a grab broken by damage | frozen skin (`tremorzilla_frozen`) | frozen for 50 to 60 ticks, takes 1.5x damage |
+| 2 | under 66% | **dark, violet** (`tremorzilla_violet*`, spent skin `_violet_empty` while the spines are drawn in), violet beam | roar, atomic pulse and a chain of blasts, +20% speed, unlocks grab and beam sweep |
+| 3 | under 33% | **ash-white** (`tremorzilla_white*`, glow and beam `tremorzilla_ash_*`), white beam | the final scene, +35% speed, +50% damage, shorter rests, faster charges |
 
-The look rides a scoreboard team (`groid_tz_ash`, `groid_tz_ultra`, `groid_tz_stagger`): teams sync to every client. Death: held
-standing, the Kaiju Falls scene, then a chain of 14 blasts with the meltdown. It stays killable: Immortality is refused and nothing
-here makes it invulnerable outside scenes.
-
-**Meltdown (no death scene):** it is held standing, not falling, for 300 ticks (15 s) after it dies: the spines charge to white-hot, the real beam
-fires straight up for the last 150 ticks, sirens and a countdown on the action bar (everyone within 300 blocks). Then `TremorAttacks.meltdownBlast`:
-the atomic blast at 200 blocks and double damage (cover blocks still soak it), the ground blown out, a chain of 24 blasts. The Kaiju Falls scene
-(`tremor_fall`) is no longer played on death.
+Stagger no longer changes the skin (the frozen skin looked like the white form): it keeps its form's look and shows cloud puffs. The look
+rides a scoreboard team (`groid_tz_ash` = form 2, `groid_tz_ultra` = form 3; the names are older than the colours). The boss bar is green,
+violet, white. Skins: violet is the addon's red-veined skin and our beam/glow recoloured (hue shift, `tools/gen_tremor_skins.py`), white is the
+addon's desaturated skin brightened. Death: see Meltdown below. It stays killable: Immortality is refused and nothing here makes it
+invulnerable outside scenes.
 
 ## The hide and the weak spots (`TremorAttacks.onHurt`)
 
@@ -39,6 +37,13 @@ they are open:
 
 Discharge (after an atomic blast) and stagger: spines and core take full damage (x1.5 in stagger), the rest of the hide 50%.
 Everything else (voids, `/kill`) bypasses. Immortality is still refused; nothing makes it invincible outside scenes.
+
+## Meltdown (no death scene)
+
+When it dies it is held standing, not falling, for 300 ticks (15 s): the spines charge to white-hot, the real beam fires straight up for
+the last 150 ticks, sirens and a countdown on the action bar (everyone within 300 blocks). Then `TremorAttacks.meltdownBlast`: the atomic
+blast at 200 blocks and double damage (cover blocks still soak it), the ground blown out, a chain of 24 blasts. The `tremor_fall` scene is
+no longer played on death. Chunk unload during the countdown loses the blast.
 
 ## Moves (`TremorAttacks`)
 
@@ -66,8 +71,10 @@ Dev: `/groid tremor move <tail|stomp|rush|grab|beam|atomic|barrage>`.
 
 ## Skins
 
-`ash`, `ember`, `ember_empty`, `ember_glow`, `frozen` are from the angrytremorzilla addon by **ghari** (MCreator); the beam and the
-ash glow are our recolours of the earlier violet set. Credit them wherever the pack lists credits.
+`violet*` (hue-shifted from the addon's `tremorzilla4`, red-veined, and our red beam/glow), `white*` (the addon's `desaturatedtz` and
+`tremorzillaemptysuit`, brightened), `ash_glow`/`ash_beam_*` (white, ours) and `frozen` are from the angrytremorzilla addon by **ghari**
+(MCreator) or recoloured from it. Credit them wherever the pack lists credits. `ember*` and `ash.png` are the old red/grey set, kept only as
+the source `tools/gen_tremor_skins.py` turns violet.
 
 ## Scenes (`TremorScript`, `TremorBeats`)
 

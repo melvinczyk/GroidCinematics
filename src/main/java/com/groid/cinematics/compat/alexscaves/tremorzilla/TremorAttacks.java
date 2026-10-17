@@ -172,11 +172,11 @@ public final class TremorAttacks {
         event.setAmount(amount);
     }
 
-    /** The look's light, for the telegraphs: green, ash-white, ember red. */
+    /** The form's light, for the telegraphs: green, violet, ash-white. */
     private static Vector3f tint(TremorzillaEntity m) {
         return switch (TremorBoss.phase(m)) {
-            case 2 -> new Vector3f(0.92F, 0.9F, 0.82F);
-            case 3 -> new Vector3f(1F, 0.2F, 0.08F);
+            case 2 -> new Vector3f(0.62F, 0.2F, 1F);
+            case 3 -> new Vector3f(0.97F, 0.97F, 1F);
             default -> new Vector3f(0.3F, 1F, 0.15F);
         };
     }
