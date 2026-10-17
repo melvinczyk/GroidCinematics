@@ -25,8 +25,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
-    public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON, CARAVANS, DAWN_BELLS, PILGRIMS, SKY_WHEEL;
-    public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE, CARAVAN_CHANCE, PILGRIM_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON;
+    public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE;
     public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
     public static final ForgeConfigSpec.IntValue PALE_MIN_HEAT, PALE_COOLDOWN;
@@ -219,14 +219,6 @@ public final class CineConfig {
                 .define("paimon", true);
         PAIMON_STRENGTH = b.comment("How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).")
                 .defineInRange("paimonStrength", 10, 0, 11);
-        CARAVANS = b.comment("Caravans: once Helvar is gone, the cult moves its people and prisoners through a portal near a player at dawn (needs Cult of Azazel). Kill the Preacher to break one.")
-                .define("caravans", true);
-        CARAVAN_CHANCE = b.comment("The chance, each dawn after Helvar is gone, that a caravan comes (one at a time).").defineInRange("caravanChance", 0.3, 0.0, 1.0);
-        DAWN_BELLS = b.comment("Once Helvar is gone, the cult's bells toll at dawn across the Overworld, louder near its altars and caravans.").define("dawnBells", true);
-        PILGRIMS = b.comment("Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).")
-                .define("pilgrims", true);
-        PILGRIM_CHANCE = b.comment("The chance, each minute, that a Pilgrim sets out near a player while an altar stands within 400 blocks.").defineInRange("pilgrimChance", 0.04, 0.0, 1.0);
-        SKY_WHEEL = b.comment("The Chariot's red wheel turns in the Nether sky over the Mansion until the Chariot falls; its hub shows how many Apex bosses still stand.").define("skyWheel", true);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

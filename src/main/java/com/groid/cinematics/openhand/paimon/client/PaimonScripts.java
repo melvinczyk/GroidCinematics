@@ -19,12 +19,11 @@ import org.jetbrains.annotations.Nullable;
  * his rise and his awakening), and a title card at the end. Shots are laid out from the scene's front (toward whoever came).
  */
 public final class PaimonScripts {
-    private static final int RED = 0xFF4A3A, DEEP = 0x5A0008, GOLD = 0xFFC860, GREY = 0x8A8A8A, ASH = 0x2A2A2E;
+    private static final int RED = 0xFF4A3A, DEEP = 0x5A0008, GOLD = 0xFFC860;
 
     private PaimonScripts() {}
 
     public static void register() {
-        ClientScenes.register(PaimonScenes.SUMMON, Summon::new);
         ClientScenes.register(PaimonScenes.DOOR, Door::new);
         ClientScenes.register(PaimonScenes.ASH, Ash::new);
         ClientScenes.register(PaimonScenes.REBIRTH, Rebirth::new);
@@ -41,7 +40,7 @@ public final class PaimonScripts {
     }
 
     private static void title(String key, int c1, int c2) {
-        CineHud.title(new CineHud.Title(Component.translatable(key), Component.translatable(key + ".sub"), c1, c2, 20, 80, 30, 4.6F));
+        CineHud.title(new CineHud.Title(Component.translatable(key), Component.translatable(key + ".sub"), c1, c2, 16, 60, 26, 4.2F));
     }
 
     private static final Component NAME = Component.translatable("entity.groidcinematics.paimon.true");
@@ -204,7 +203,7 @@ public final class PaimonScripts {
         }
     }
 
-    /** An altar answers: the pillar opens and a spirit lent from the Mansion rises on the dais, and says it is not him. */
+    /** An altar answers: the pillar is open and an Echo of him rises on the dais. */
     static final class Rebirth implements CineScript {
         final PaimonBeats.Rebirth b = new PaimonBeats.Rebirth();
 

@@ -20,17 +20,7 @@ public enum MoveId {
    SEVERING_STEPS(0, 50, 150, "severing_steps", "Severing Steps", false),
    THRONE_GRASP(1, 44, 240, "throne_grasp", "Throne's Grasp", false),
    STARFALL_CHAIN(1, 82, 260, "starfall_chain", "Starfall Chain", false),
-   CROWN_BREAKER(0, 28, 90, "crown_breaker", "Crown Breaker", false),
-   // GROID: the True Paimon's own (the Mansion's), never an Echo's
-   BLACK_SUN_ECLIPSE(1, 166, 2000, "black_sun_eclipse", "Black Sun Eclipse", true),
-   CATHEDRAL_OF_BLADES(1, 140, 2000, "cathedral_of_blades", "Cathedral of Blades", true),
-   ROYAL_EXECUTION(1, 76, 420, "royal_execution", "Royal Execution", false),
-   THOUSAND_EDICTS(1, 92, 320, "thousand_edicts", "Thousand Edicts", false);
-
-   /** GROID: the workings only the True Paimon has. */
-   public boolean trueOnly() {
-      return this == BLACK_SUN_ECLIPSE || this == CATHEDRAL_OF_BLADES || this == ROYAL_EXECUTION || this == THOUSAND_EDICTS;
-   }
+   CROWN_BREAKER(0, 28, 90, "crown_breaker", "Crown Breaker", false);
 
    public final int phase;
    public final int duration;

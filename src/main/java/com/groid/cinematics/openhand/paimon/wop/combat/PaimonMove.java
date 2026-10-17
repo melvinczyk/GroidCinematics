@@ -183,11 +183,6 @@ public abstract class PaimonMove {
       return this.boss.effects().add(look, cue, start, end, radius, ticks, this.seed ^ salt * 73244475);
    }
 
-   /** GROID: an effect with another working's look and an exact seed (some of his looks key a variant off the seed: the black sun's 9100/9200/9300). */
-   protected int fxSeed(MoveId look, int cue, Vec3 start, Vec3 end, float radius, int ticks, int seed) {
-      return this.boss.effects().add(look, cue, start, end, radius, ticks, seed);
-   }
-
    protected void impact(Vec3 at, float radius, boolean heavy) {
       WopAudio.impact(this.boss, at);
       this.fx(2, at, at, radius, 14);

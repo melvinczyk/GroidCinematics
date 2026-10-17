@@ -86,27 +86,6 @@ public final class AzazelDirector {
         wait(a);
     }
 
-    /**
-     * The Teacher is called with his own rite, but while Paimon stands (he has not been broken, and the Chariot has not fallen) it is his hand that answers: the
-     * Chariot never comes into the world, and Paimon rises in its place, on the spot, with his own scene. Once he is ash the next call brings the Chariot.
-     */
-    private static boolean handAnswers(ServerLevel level, AzazelEntity a, EntityJoinLevelEvent event) {
-        var server = level.getServer();
-        if (!com.groid.cinematics.openhand.paimon.PaimonGate.exists() || AzazelLedger.has(server, com.groid.cinematics.openhand.paimon.PaimonGate.ASH)
-                || AzazelLedger.has(server, AzazelLedger.CHARIOT_DEAD)) return false;
-        Vec3 at = a.position();
-        event.setCanceled(true);
-        server.execute(() -> {
-            var near = level.getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(96),
-                    com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity::isTruePaimon);
-            if (!near.isEmpty()) return;                                              // he is already there: the rite is simply refused
-            var p = com.groid.cinematics.openhand.paimon.PaimonGate.raise(level, at, true);
-            if (p != null) com.groid.cinematics.openhand.paimon.PaimonScenes.summon(level, p);
-        });
-        GroidCinematics.LOG.info("[cine] the Chariot was called at {}: Paimon answers in its place", a.blockPosition());
-        return true;
-    }
-
     /** Puts the Chariot away until someone watches. */
     private static void wait(AzazelEntity a) {
         CompoundTag tag = a.getPersistentData();

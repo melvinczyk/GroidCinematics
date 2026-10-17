@@ -73,8 +73,6 @@ public final class CineCommand {
         root.then(com.groid.cinematics.openhand.OpenHandCommands.age());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.altar());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.paimon());
-        root.then(com.groid.cinematics.openhand.OpenHandCommands.caravan());
-        root.then(com.groid.cinematics.openhand.OpenHandCommands.pilgrim());
         event.getDispatcher().register(root);
     }
 }

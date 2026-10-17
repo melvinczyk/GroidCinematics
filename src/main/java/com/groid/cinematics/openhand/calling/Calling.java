@@ -3,7 +3,6 @@ package com.groid.cinematics.openhand.calling;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.helvar.RogueSummon;
-import com.groid.cinematics.openhand.HandCast;
 import com.groid.cinematics.openhand.HandFx;
 import com.groid.cinematics.openhand.HandMobs;
 import com.groid.cinematics.openhand.OpenHand;
@@ -116,8 +115,6 @@ public final class Calling {
         /** Prayer not yet turned into rite seconds (not saved: under a second's worth). */
         double prayer;
         final List<BlockPos> seals = new ArrayList<>();
-        /** The altar's statues of Azazel (AltarStatue), removed with it. */
-        final List<UUID> statues = new ArrayList<>();
         final List<Boolean> up = new ArrayList<>();
         final List<Long> rebuildAt = new ArrayList<>();
         final Set<Long> touched = new HashSet<>();
@@ -134,9 +131,6 @@ public final class Calling {
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putUUID("id", id);
-            net.minecraft.nbt.ListTag st = new net.minecraft.nbt.ListTag();
-            for (UUID u : statues) st.add(net.minecraft.nbt.NbtUtils.createUUID(u));
-            t.put("statues", st);
             t.putLong("pos", pos.asLong());
             t.putInt("phase", phase.ordinal());
             t.putLong("born", born);
@@ -186,7 +180,6 @@ public final class Calling {
         static Site load(CompoundTag t) {
             Site s = new Site();
             s.id = t.getUUID("id");
-            for (net.minecraft.nbt.Tag u : t.getList("statues", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) s.statues.add(net.minecraft.nbt.NbtUtils.loadUUID(u));
             s.pos = BlockPos.of(t.getLong("pos"));
             s.phase = Phase.values()[Math.min(Phase.values().length - 1, t.getInt("phase"))];
             s.born = t.getLong("born");
@@ -277,13 +270,6 @@ public final class Calling {
     }
 
     /** The altar's centre and ground radius for this Hierophant, or null. */
-    /** Every standing altar's centre (for the cult's pilgrims and its dawn bells). */
-    public static List<BlockPos> altars(MinecraftServer server) {
-        List<BlockPos> out = new ArrayList<>();
-        for (Site s : data(server.overworld()).sites) if (s.phase != Phase.ENDED) out.add(s.pos);
-        return out;
-    }
-
     public static Vec3 centre(Entity boss) {
         Site s = siteOfBoss(boss);
         return s == null ? null : Vec3.atBottomCenterOf(s.pos);
@@ -540,10 +526,10 @@ public final class Calling {
         // it is bound to the altar's ground: it is brought back, in smoke, when it strays past the edge
         Vec3 c = Vec3.atBottomCenterOf(s.pos);
         if (boss.position().subtract(c).multiply(1, 0, 1).length() > s.radius + 3) {
-            HandCast.sendNear(ow, HandCast.SIGIL, boss.position(), boss.position(), 1.6, 12);
+            ow.sendParticles(HandFx.DEEP, boss.getX(), boss.getY() + 1, boss.getZ(), 30, 0.6, 1.2, 0.6, 0.02);
             Vec3 top = Shrine.top(s);
             boss.teleportTo(top.x, top.y, top.z);
-            HandCast.sendNear(ow, HandCast.PILLAR, boss.position(), boss.position(), 1.4, 18);
+            ow.sendParticles(HandFx.CRIMSON, boss.getX(), boss.getY() + 1, boss.getZ(), 30, 0.6, 1.2, 0.6, 0.05);
         }
         // the seals: all down opens it for a while, then they are raised again one by one
         if (s.sealsUp() == 0 && s.openUntil == 0) {
@@ -775,12 +761,11 @@ public final class Calling {
     private static void end(ServerLevel ow, Site s, boolean won) {
         s.phase = Phase.ENDED;
         for (Mob m : guards(ow, s)) {
-            HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.2, 14);
+            ow.sendParticles(HandFx.CRIMSON, m.getX(), m.getY() + 1, m.getZ(), 20, 0.4, 1.0, 0.4, 0.04);
             m.discard();
         }
         LivingEntity boss = boss(ow, s);
         if (boss != null && boss.isAlive() && !won) boss.discard();
-        Shrine.removeStatues(ow, s);
         HandFx.bell(ow, s.pos, 5F, won ? 0.7F : 0.4F);
         int xp = won ? 1500 : 250;
         for (ServerPlayer p : ow.players()) if (p.distanceToSqr(s.pos.getX(), p.getY(), s.pos.getZ()) < 70 * 70) p.giveExperiencePoints(xp);
@@ -860,6 +845,8 @@ public final class Calling {
             if (p.distanceToSqr(s.pos.getX(), p.getY(), s.pos.getZ()) > (r + 24) * (r + 24)) continue;
             if (p.distanceToSqr(s.pos.getX(), p.getY(), s.pos.getZ()) < (r + 6) * (r + 6)) {
                 ow.sendParticles(p, ParticleTypes.ASH, false, p.getX(), p.getY() + 3, p.getZ(), 16, 9, 4, 9, 0.02);
+                ow.sendParticles(p, ParticleTypes.CRIMSON_SPORE, false, p.getX(), p.getY() + 1, p.getZ(), 10, 8, 3, 8, 0.02);
+                ow.sendParticles(p, ParticleTypes.LAVA, false, p.getX(), p.getY() + 0.5, p.getZ(), 1, 6, 1, 6, 0);
                 if (ow.random.nextInt(8) == 0) ow.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_CRIMSON_FOREST_MOOD.get(), SoundSource.AMBIENT, 1.2F, 0.7F);
             }
         }
@@ -867,6 +854,7 @@ public final class Calling {
         for (int i = 0; i < s.seals.size(); i++) if (s.up.get(i)) {
             Vec3 top = Vec3.atCenterOf(s.seals.get(i).above(4));
             HandFx.line(ow, top, c, HandFx.GOLD);
+            ow.sendParticles(HandFx.CRIMSON, top.x, top.y, top.z, 4, 0.15, 0.3, 0.15, 0.02);
         }
     }
 

@@ -71,18 +71,6 @@ public final class PaimonMoveFactory {
             case STARFALL_CHAIN:
                var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.StarfallChainHandler(boss);
                break;
-            case BLACK_SUN_ECLIPSE:
-               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.BlackSunEclipseHandler(boss);
-               break;
-            case CATHEDRAL_OF_BLADES:
-               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.CathedralOfBladesHandler(boss);
-               break;
-            case ROYAL_EXECUTION:
-               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.RoyalExecutionHandler(boss);
-               break;
-            case THOUSAND_EDICTS:
-               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.ThousandEdictsHandler(boss);
-               break;
             case CROWN_BREAKER:
                var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.CrownBreakerHandler(boss);
                break;

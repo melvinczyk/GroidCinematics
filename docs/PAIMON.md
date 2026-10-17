@@ -95,15 +95,6 @@ Film: `./gradlew runClient -Pautoshot=paimon` (or `paimonbody`), frames in `run/
 - **Crown Breaker** (any phase): whoever is 3.5+ blocks above him within 22 is met level, a blade is drawn over them, and they are struck back down.
 - Film: `./gradlew runClient -Pautoshot=paimonscenes`.
 
-## The True Paimon's own (2026-10-17, `claude/open-hand-2`)
-Only the Mansion's Paimon has these (`MoveId.trueOnly()`; `start()` refuses them to an Echo), all in his second phase:
-- **Black Sun Eclipse** (ultimate, once, at 55% life): his black sun rises over the arena and swells, dragging everyone in; four obsidian blades stand
-  around it. On the collapse, only those with a blade between them and the sun's foot are spared (70% of max health otherwise).
-- **Cathedral of Blades** (ultimate, once, at 40%): four rings of falling blades (22, 17, 12, 7 blocks) close in, each marked first with one gap that moves.
-- **Royal Execution** (hard, cooldown 420, 1 in 4 at 5-26 blocks): one player is chained and dragged in; if the others deal him a twentieth of his life
-  first, the chain breaks and he staggers; otherwise the finisher (55% of the bound player's max health).
-- **Thousand Edicts** (hard, cooldown 320, 1 in 4): five waves of spears slam down in rows across the arena, each row with one open lane that moves.
-
 ## Not built / open
 - **His original effects.** The look the owner wants is his mod's shader pipeline (`PaimonEntropyRenderer`, `attack.frag`, Cosmic Entropy's `ShaderProgram`/`RenderTarget`/`GlState`).
   Both mods are MIT, but copying their decompiled code into this repo was blocked by the session's safety check and needs the owner's explicit go-ahead.
