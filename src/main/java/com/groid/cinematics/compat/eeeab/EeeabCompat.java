@@ -23,6 +23,7 @@ public final class EeeabCompat {
         com.groid.cinematics.gear.armor.power.Powers.register("nameless", new NamelessPower());
         com.groid.cinematics.gear.armor.power.Powers.register("realm", new RealmPower());
         CineCommand.branch(ImmortalCommands::register);
+        com.groid.cinematics.core.command.BossReset.register("immortal", ImmortalDirector::resetAll);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
 

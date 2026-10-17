@@ -224,6 +224,7 @@ public final class PaladinDirector {
                 TRACKED.remove(e);
                 continue;
             }
+            if (e.isSleep() && !e.getIsAwakened()) com.groid.cinematics.core.command.BossReset.noteOrigin(e);
             if (quiet || inScene(e)) continue;
             if (e.isDeadOrDying()) {
                 if (e.deathTime <= 3 && !e.getPersistentData().getBoolean(DONE_DEATH)) startDeath(level, e);
@@ -244,6 +245,50 @@ public final class PaladinDirector {
                 wakeShort(e);
             }
         }
+    }
+
+    /**
+     * Puts every loaded Paladin back to his dormant state: scene stopped, scene marks cleared, full health, asleep, first phase,
+     * back at his spawn, so the Cursed Oath plays again for the next player. Returns how many were reset.
+     */
+    public static int resetAll() {
+        int n = 0;
+        for (PossessedPaladinEntity e : new ArrayList<>(TRACKED)) if (reset(e)) n++;
+        return n;
+    }
+
+    public static boolean reset(PossessedPaladinEntity e) {
+        if (e.isRemoved() || !e.isAlive() || !(e.level() instanceof ServerLevel)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(e);
+        release(e);
+        CompoundTag tag = e.getPersistentData();
+        tag.remove(HELD);
+        tag.remove(DONE_WAKE);
+        tag.remove(DONE_PHASE);
+        tag.remove(DONE_DEATH);
+        try {
+            var f = net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedBoss.class.getDeclaredField("totalDamageTaken");
+            f.setAccessible(true);
+            f.setFloat(e, 0F);
+        } catch (ReflectiveOperationException ex) {
+            GroidCinematics.LOG.warn("[cine] paladin reset: {}", ex.toString());
+        }
+        e.setPhase(0);
+        e.setAwakened(false);
+        e.setSleep(true);
+        e.setTarget(null);
+        e.setNoAi(false);
+        e.setInvulnerable(false);
+        e.setHealth(e.getMaxHealth());
+        e.removeAllEffects();
+        if (!com.groid.cinematics.core.command.BossReset.home(e)) {
+            net.minecraft.core.BlockPos home = e.getSpawnBlockPos();
+            if (home != null && home.distSqr(e.blockPosition()) < 512 * 512) e.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+        }
+        e.setDeltaMovement(Vec3.ZERO);
+        thaw();
+        GroidCinematics.LOG.info("[cine] paladin reset at {}", e.blockPosition());
+        return true;
     }
 
     private static float yawTo(Vec3 from, Player to, float fallback) {

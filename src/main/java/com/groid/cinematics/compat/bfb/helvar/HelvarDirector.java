@@ -143,6 +143,7 @@ public final class HelvarDirector {
             String state = h.getState().name();
             if (phase == -1) {
                 if (level.getGameTime() % 40 == 0) HelvarThrones.get(level).note(h);
+                com.groid.cinematics.core.command.BossReset.noteOrigin(h);
                 if (state.equals("intro") || challenger(level, h) != null) startIntro(level, h, challenger(level, h));
             } else if (phase == 1 && state.equals("fake_dead") && h.getTimer() <= 4) {
                 startFall(level, h);
@@ -425,5 +426,50 @@ public final class HelvarDirector {
             h.setBossPhase(-1);
             park(h, "idle", 0);
         }
+    }
+
+    /** Every loaded Helvar back in his hall: waiting (phase -1) on his dais, whole, his gates and Echo undone, the Ledger ready to play again. */
+    public static int resetAll() {
+        int n = 0;
+        for (UnderworldKnightEntity h : new ArrayList<>(TRACKED)) if (reset(h)) n++;
+        return n;
+    }
+
+    private static boolean reset(UnderworldKnightEntity h) {
+        if (h.isRemoved() || !(h.level() instanceof ServerLevel level) || h.getPersistentData().getBoolean(HelvarVillain.TAG)) return false;
+        com.groid.cinematics.core.command.BossReset.stopScenes(h);
+        HelvarFight.end(level, h);
+        CompoundTag tag = h.getPersistentData();
+        h.setNoAi(false);
+        h.setInvulnerable(false);
+        h.getEntityData().set(UnderworldKnightEntity.DATA_CINEMATIC, false);
+        tag.remove(HELD);
+        tag.remove(HelvarFight.ECHO);
+        var sb = level.getScoreboard();
+        var team = sb.getPlayersTeam(h.getStringUUID());
+        if (team != null) sb.removePlayerFromTeam(h.getStringUUID(), team);
+        h.stopTriggeredAnimation("main_controller", "dead");
+        setFlag(h, "hpGate75", false);
+        setFlag(h, "hpGate50", false);
+        setFlag(h, "hpGate25", false);
+        h.getEntityData().set(UnderworldKnightEntity.DATA_TRANSFORMED, false);
+        h.getEntityData().set(AbstractBossEntity.DATA_BATTLE_TIME, 0);
+        h.setImmuneStacks(h.getEntityData().get(UnderworldKnightEntity.DATA_IMMUNE_MAX));
+        h.setTarget(null);
+        h.removeAllEffects();
+        h.setHealth(h.getMaxHealth());
+        h.setBossPhase(-1);
+        park(h, "idle", 0);
+        HelvarThrones.Throne t = HelvarThrones.get(level).nearest(h.position(), 200);
+        if (t != null) {
+            Vec3 at = Vec3.atBottomCenterOf(t.pos());
+            h.moveTo(at.x, at.y, at.z, t.facing().toYRot(), 0);
+            h.setDeltaMovement(Vec3.ZERO);
+            face(h, t.facing().toYRot());
+        } else {
+            com.groid.cinematics.core.command.BossReset.home(h);
+        }
+        GroidCinematics.LOG.info("[cine] Helvar reset at {}", h.blockPosition().toShortString());
+        return true;
     }
 }

@@ -37,6 +37,7 @@ public final class PowerKeys {
     private static float fuel = FUEL;
     private static int airborne, groundTicks;
     private static boolean jetting;
+    private static final boolean[] held = new boolean[KEYS.length];
 
     private PowerKeys() {}
 
@@ -58,9 +59,24 @@ public final class PowerKeys {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) return;
         boolean scene = ClientScenes.running();
-        for (int slot = 0; slot < KEYS.length; slot++)
-            while (KEYS[slot].consumeClick()) if (!scene && PowerHud.ready(slot)) CineNetwork.CHANNEL.sendToServer(new CineNetwork.PowerKey(slot));
+        for (int slot = 0; slot < KEYS.length; slot++) {
+            // the click count is shared with every other mod's binding on the same key; the raw key state is not, so either one fires the move (once a tick)
+            boolean pressed = false;
+            while (KEYS[slot].consumeClick()) pressed = true;
+            boolean down = mc.screen == null && raw(mc, KEYS[slot]);
+            if (down && !held[slot]) pressed = true;
+            held[slot] = down;
+            if (pressed && !scene && PowerHud.ready(slot)) CineNetwork.CHANNEL.sendToServer(new CineNetwork.PowerKey(slot));
+        }
         thrusters(mc, p, scene);
+    }
+
+    private static boolean raw(Minecraft mc, KeyMapping k) {
+        if (k.isUnbound()) return false;
+        long window = mc.getWindow().getWindow();
+        InputConstants.Key key = k.getKey();
+        return key.getType() == InputConstants.Type.MOUSE ? GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS
+                : key.getType() == InputConstants.Type.KEYSYM && InputConstants.isKeyDown(window, key.getValue());
     }
 
     private static void thrusters(Minecraft mc, LocalPlayer p, boolean scene) {

@@ -31,6 +31,10 @@ import java.util.function.Consumer;
 public final class CineCommand {
     private static final List<Consumer<LiteralArgumentBuilder<CommandSourceStack>>> BOSSES = new ArrayList<>();
 
+    static {
+        BOSSES.add(BossReset::command);
+    }
+
     private CineCommand() {}
 
     /** A boss mod's compat adds its branch directly under {@code /groid}. */

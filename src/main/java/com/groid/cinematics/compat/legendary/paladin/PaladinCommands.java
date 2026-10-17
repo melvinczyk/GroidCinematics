@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.miauczel.legendary_monsters.entity.AnimatedMonster.IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity;
 
-/** {@code /groid paladin wake|short|phase|death|quiet on|off}: his scenes on the nearest Paladin (dev). */
+/** {@code /groid paladin wake|short|phase|death|reset|quiet on|off}: his scenes on the nearest Paladin (dev). */
 public final class PaladinCommands {
     private PaladinCommands() {}
 
@@ -46,6 +46,11 @@ public final class PaladinCommands {
                         e.die(dmg);
                     }
                     return 1;
+                }))
+                .then(Commands.literal("reset").executes(ctx -> {
+                    int n = PaladinDirector.resetAll();
+                    ctx.getSource().sendSuccess(() -> Component.literal("[cine] reset " + n + " Possessed Paladin(s) to dormant"), true);
+                    return n;
                 }))
                 .then(Commands.literal("quiet").then(Commands.literal("on").executes(ctx -> {
                     PaladinDirector.quiet = true;

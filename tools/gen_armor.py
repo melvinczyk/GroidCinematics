@@ -1172,6 +1172,12 @@ def paladin():
         tp(pb, [th], leg, (2.9 * sx, 11.2, -0.15), (2.1 * sx, 9.9, 0), (1.15, 1.0, 1.0), 'thigh' + leg, cubes={th: [0]})
         tp(pb, [kn], leg, (3.0 * sx, 7.3, -0.8), (2.1 * sx, 5.8, -0.2), (1.1, 1.15, 1.2), 'knee' + leg, cubes={kn: [0]})
         tp(pb, [low], boot, (2.9 * sx, 0.0, -0.5), (2.1 * sx, 0.0, 0.0), (1.12, 1.08, 1.15), 'boot' + boot, cubes={low: [0, 1]})
+    # the skin's second layer (hat 0.5, jacket/sleeves/pants 0.25) must not poke through: grow the body-hugging cubes past it
+    for b in m.extra:
+        grow = 0.3 if b['name'].startswith('pbhelm_Head') else 0.25 if b['name'].startswith(('pbtorso_', 'pbupper', 'pbfore', 'pbthigh')) else 0
+        if grow:
+            for c in b.get('cubes', []):
+                c['inflate'] = round(c.get('inflate', 0) + grow, 4)
     glow = m.write('paladin')
 
     # his motion: each wing beats about its shoulder and the strips down its length follow in a travelling wave, so it flows
