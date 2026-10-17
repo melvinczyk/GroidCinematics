@@ -1974,6 +1974,18 @@ final class LoreShots {
         shot("age2_wheel_low.png", null, 10);
     }
 
+    /** Autoshot {@code paimoncaravan}: a caravan crosses a flat court in front of you; frames as it arrives, rolls past and is gone through the far portal. */
+    static void caravanPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]",
+                "fill -45 -61 -45 45 -61 45 minecraft:grass_block", "fill -45 -60 -45 45 -50 45 minecraft:air");
+        AutoShot.wait(60);
+        cmd("groid caravan start");
+        for (int i = 1; i <= 8; i++) shot("caravan_" + i + ".png", null, 130);
+        cmd("groid caravan end");
+    }
+
     /** Autoshot {@code paimonscenes}: his three scenes (door, rebirth, ash), four frames each, then his newest workings (Starfall Chain; Crown Breaker on a pillar). */
     static void paimonScenesPlan() {
         AutoShot.wait(100);

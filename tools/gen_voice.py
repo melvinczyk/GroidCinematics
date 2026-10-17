@@ -554,6 +554,13 @@ MOOD = {
     },
     # the Possessed Paladin: the curse reading its ledger (p_read), the man forcing a plea out (p_plea), the man taking his
     # name back (p_take), the ghost freed (p_free), the ghost's one warning (p_firm)
+    'paimon': {
+        's_call': 'pm_tell', 's_hand': 'pm_cmd',
+        'd_ash': 'pm_tell', 'd_gems': 'pm_tell', 'd_hand': 'pm_tell', 'd_keep': 'pm_cmd', 'd_kneel': 'pm_cmd',
+        'p_two': 'pm_wrath', 'p_three': 'pm_wrath',
+        'a_fall': 'pm_fall', 'a_door': 'pm_fall', 'a_return': 'pm_fall',
+        'e_rise': 'pm_spirit', 'e_true': 'pm_spirit', 'e_ash': 'pm_spirit', 'e_fall': 'pm_spirit',
+    },
     'paladin': {
         'c_slain': 'p_read', 'c_soul': 'p_read', 'c_shadow': 'p_read', 'c_entered': 'p_read',
         'o_gate': 'p_tell', 'o_kingdom': 'p_tell', 'o_warden': 'p_tell', 'o_helvar': 'p_tell', 'o_souls': 'p_tell',
@@ -567,6 +574,16 @@ MOOD = {
 # In-fight barks (BarkDirector): said during the fight itself, never in a cutscene. b_hurt: a blow lands on him; b_idle: now and then while he
 # fights; b_kill: a player falls; b_low: he is near the end. Short, plain, in each boss's own way of speaking.
 BARKS = {
+    'paimon': {
+        'b_hurt1': ('A wound. Ash does not bleed.', 'pm_bark'),
+        'b_hurt2': ('Strike again. I was made of what was thrown away.', 'pm_bark'),
+        'b_idle1': ('Come closer. The hand is closing.', 'pm_bark'),
+        'b_idle2': ('Kneel before the hand.', 'pm_cmd'),
+        'b_kill1': ('Ash.', 'pm_cmd'),
+        'b_kill2': ('One more for the ash.', 'pm_bark'),
+        'b_low1': ('No... not yet!', 'pm_wrath'),
+        'b_low2': ('I will rise again!', 'pm_wrath'),
+    },
     'ignis': {
         'b_hurt1': ('Merely a scratch upon a king.', 'regal'),
         'b_hurt2': ('Fire does not bleed. It spreads.', 'menace'),
@@ -1229,6 +1246,7 @@ def clone_modal(boss, lines, meta, meta_path):
 
 
 LEAKS_BY = {
+    'paimon': ('the hands of the fel omen', 'i see thee', 'tremble now with fear'),
     'azazel': ('oh yes tarnished are we', 'come to the lands between', 'of course you have', 'no shame in it', 'you are maidenless',
                'feel free to go off and die'),
     'leviathan': ('i dreamt for so long', 'my flesh was dull gold', 'corpse after corpse', 'as i awaited his return', 'heed my words', 'i am melania', 'and i have never known defeat'),

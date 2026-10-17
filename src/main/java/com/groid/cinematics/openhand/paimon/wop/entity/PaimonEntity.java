@@ -177,6 +177,13 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    public int held;
    public net.minecraft.world.phys.Vec3 heldAt;
 
+   /** His bar: his name in dark grey, and what he is to Azazel after it (an Echo is only what an altar lends). */
+   public Component bossName() {
+      boolean t = this.isTruePaimon();
+      return Component.translatable(t ? "entity.groidcinematics.paimon.true" : "entity.groidcinematics.paimon").withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.BOLD)
+            .append(Component.literal("  ").append(Component.translatable(t ? "entity.groidcinematics.paimon.true.sub" : "entity.groidcinematics.paimon.sub")).withStyle(net.minecraft.ChatFormatting.GRAY));
+   }
+
    public boolean isTruePaimon() {
       return this.entityData.get(TRUE_PAIMON);
    }
@@ -184,7 +191,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    /** GROID: makes this the True Paimon; call before it is added to the world. */
    public void makeTrue() {
       this.entityData.set(TRUE_PAIMON, true);
-      this.bossBar.setName(Component.translatable("entity.groidcinematics.paimon.true"));
+      this.bossBar.setName(this.bossName());
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(TRUE_HEALTH);
       this.setHealth(this.getMaxHealth());
    }
@@ -368,6 +375,12 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       }
 
       super.tick();
+      if (!this.level().isClientSide && !this.isRemoved() && !this.isTruePaimon() && this.tickCount % 40 == 0 && this.isAlive()) {
+         // GROID: an Echo is a spirit, lent: a thread of his power runs from it up into the sky, where the Mansion is (geometry, never particles)
+         net.minecraft.world.phys.Vec3 at = this.position();
+         com.groid.cinematics.openhand.HandCast.send(this, com.groid.cinematics.openhand.HandCast.PILLAR, at, at, 0.8, 70);
+         com.groid.cinematics.openhand.HandCast.send(this, com.groid.cinematics.openhand.HandCast.SIGIL, at.add(0, 0.05, 0), at, 2.6, 50);
+      }
       if (!this.level().isClientSide && !this.isRemoved()) {
          if (RealmController.tick(this)) {
             this.bossBar.setVisible(this.state().fighting());
@@ -598,6 +611,10 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    }
 
    private void changeState(EncounterState state) {
+      if (!this.level().isClientSide && this.isTruePaimon() && state != this.state()) {                  // GROID: his word as he turns (the rise is the scene's)
+         if (state == EncounterState.PHASE_TWO) com.groid.cinematics.compat.bark.BarkDirector.cue(this, "p_two");
+         else if (state == EncounterState.REVIVING) com.groid.cinematics.compat.bark.BarkDirector.cue(this, "p_three");
+      }
       this.entityData.set(STATE, state.ordinal());
       this.stateTicks = 0;
       if (!this.level().isClientSide) {
@@ -708,6 +725,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             AzazelCompat.play(this.server(), this.position(), "azazel_damage1", SoundEvents.WITHER_HURT, 0.92F, 0.56F);
          } else {
             if (!this.level().isClientSide) {
+               if (!this.isTruePaimon()) com.groid.cinematics.compat.bark.BarkDirector.cue(this, "e_fall");       // GROID: an Echo goes back to the ash, and says so
                this.clearCombat();
                this.arena.end();
                this.bossBar.removeAllPlayers();
@@ -1011,7 +1029,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400.0D);
       this.setHealth(this.getMaxHealth());
       this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
-      this.bossBar.setName(Component.translatable(this.isTruePaimon() ? "entity.groidcinematics.paimon.true" : "entity.groidcinematics.paimon"));
+      this.bossBar.setName(this.bossName());
       this.bossBar.setColor(BossBarColor.YELLOW);
       this.arena.debug(-1);
       if (this.home != null && this.level().hasChunkAt(BlockPos.containing(this.home)) && this.level().noCollision(this, this.getBoundingBox().move(this.home.subtract(this.position())))) {
@@ -1266,7 +1284,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.setHealth(this.getMaxHealth());
             this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.33D);
             this.bossBar.setColor(BossBarColor.YELLOW);
-            this.bossBar.setName(Component.translatable(this.isTruePaimon() ? "entity.groidcinematics.paimon.true" : "entity.groidcinematics.paimon"));
+            this.bossBar.setName(this.bossName());
             this.director.grace(10);
          }
 
@@ -1345,7 +1363,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    public void readAdditionalSaveData(CompoundTag tag) {
       super.readAdditionalSaveData(tag);
       this.entityData.set(TRUE_PAIMON, tag.getBoolean("TruePaimon"));
-      if (this.isTruePaimon()) this.bossBar.setName(Component.translatable("entity.groidcinematics.paimon.true"));
+      if (this.isTruePaimon()) this.bossBar.setName(this.bossName());
       this.entityData.set(STATE, EncounterState.decode(tag.getInt("PaimonState")).ordinal());
       this.stateTicks = Math.max(0, tag.getInt("PaimonStateTicks"));
       this.encounterScale = Math.max(1.0D, Math.min(2.05D, tag.getDouble("PaimonCoopScale")));
