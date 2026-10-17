@@ -139,6 +139,11 @@ def references(boss):
 
 # voices cloned from a recording on disk (not from a mod's jar): boss -> (path, [(start s, end s, transcript)])
 FILE_SOURCES = {
+    # Paimon: Morgott, the Omen King (Elden Ring), the user's pick (2026-10-17); cut at the silences, the first line (misheard) left out
+    'paimon': ('~/Downloads/Elden Ring - Morgott the Omen King - All Voice Lines.mp3', [
+        (8.4, 13.4, 'The hands of the Fell Omen shall brook thee no quarter.'),
+        (14.0, 22.3, 'I see thee, little Tarnished, smouldering with that wretched flame of ambition.'),
+        (22.9, 35.4, 'Tremble now with fear, for the hands of the Fell Omen will soon be upon thee, to put out thy little flame.')]),
     # Azazel: White Mask Varre's lines (Elden Ring), the user's pick (2026-10-08); the repeated line at 14.7 s left out
     'azazel': ('~/Downloads/White Mask Varré Voice Lines Elden Ring.mp3', [
         (0.0, 11.3, 'Oh, yes, tarnished are we. Come to the lands between for the Elden Ring, hmm? Of course you have. No shame in it.'),

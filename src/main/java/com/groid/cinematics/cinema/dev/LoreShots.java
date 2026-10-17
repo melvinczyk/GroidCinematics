@@ -1907,8 +1907,8 @@ final class LoreShots {
                 "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]",
                 "fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone");
         AutoShot.wait(40);
-        int[][] lengths = {{com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR_LENGTH}, {com.groid.cinematics.openhand.paimon.PaimonScenes.REBIRTH_LENGTH},
-                {com.groid.cinematics.openhand.paimon.PaimonScenes.ASH_LENGTH}};
+        int[][] lengths = {{com.groid.cinematics.openhand.paimon.PaimonScenes.doorLength()}, {com.groid.cinematics.openhand.paimon.PaimonScenes.rebirthLength()},
+                {com.groid.cinematics.openhand.paimon.PaimonScenes.ashLength()}};
         String[] scenes = {"door", "rebirth", "ash"};
         for (int i = 0; i < scenes.length; i++) {
             int len = lengths[i][0];
@@ -1933,6 +1933,31 @@ final class LoreShots {
         shot("paimon_m_crown_breaker_3.png", null, 12);
         AutoShot.wait(40);
         cmd("gamemode creative", "kill @e[type=!player]");
+        AutoShot.wait(20);
+    }
+
+    /**
+     * Autoshot {@code paimongate}: the Chariot called while Paimon stands raises him instead, with his Door (ten frames through it); with him ash, the same
+     * call brings the Chariot and its Descent.
+     */
+    static void paimonGatePlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]",
+                "fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone", "groid azazel ledger clear paimon_ash", "groid azazel ledger clear chariot_dead");
+        AutoShot.wait(40);
+        int len = com.groid.cinematics.openhand.paimon.PaimonScenes.doorLength();
+        cmd("groid azazel descend");
+        for (int i = 1; i <= 10; i++) shot("paimon_gate_door_" + (i < 10 ? "0" : "") + i + ".png", null, i == 1 ? 30 : len / 10);
+        AutoShot.wait(60);
+        cmd("groid paimon status");
+        AutoShot.wait(20);
+        shot("paimon_gate_after.png", "tp @s 0.5 -58 0.5 facing 0.5 -58 14.5", 10);
+        cmd("kill @e[type=!player]", "groid azazel ledger set paimon_ash", "tp @s 0.5 -60 0.5 0 5");
+        AutoShot.wait(40);
+        cmd("groid azazel descend");
+        for (int i = 1; i <= 6; i++) shot("paimon_gate_chariot_" + i + ".png", null, i == 1 ? 40 : 160);
+        cmd("kill @e[type=!player]", "groid azazel ledger clear paimon_ash");
         AutoShot.wait(20);
     }
 

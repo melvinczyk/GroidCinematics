@@ -75,7 +75,13 @@ public final class AzazelDirector {
             }
             return;
         }
-        if (!enabled() || !a.isAlive() || tag.contains(WAITING) || tag.contains(HELD)) return;
+        if (!a.isAlive() || tag.contains(WAITING) || tag.contains(HELD)) return;
+        // Paimon stands: the rite raises him instead (his Door), and the Chariot only comes once he is ash (docs/PAIMON.md)
+        if (com.groid.cinematics.openhand.paimon.PaimonGate.summonedInstead(a)) {
+            event.setCanceled(true);
+            return;
+        }
+        if (!enabled()) return;
         // however it came (the rite, an egg, a command, a re-form), it waits for its scene, unseen, from its first moment
         wait(a);
     }

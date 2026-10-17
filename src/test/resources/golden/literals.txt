@@ -1,4 +1,4 @@
-446	
+447	
 529	 
 5	  
 1	    
@@ -886,7 +886,7 @@
 1	.part
 4	.passive
 1	.pdb
-64	.png
+66	.png
 1	.rise
 2	.sub
 1	.switch
@@ -925,7 +925,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-7	0
+8	0
 1	0+$
 1	0.44
 1	0.56
@@ -4137,6 +4137,7 @@
 1	[cine] Serpent Caller woken at {}: the Duel of Duality
 1	[cine] Sodium Extras: {} filmed types exempt from its distance culling
 1	[cine] a Calling at full strength: the True Paimon is reborn; the Mansion's door is shut
+1	[cine] a Chariot was called while Paimon stands: he answers instead
 1	[cine] azazel actor failed to draw
 1	[cine] azazel descent at {}
 1	[cine] azazel killed outright at {}: into the Mind Broken
@@ -4435,6 +4436,10 @@
 1	aNormal
 2	aPosition
 1	aUv
+2	a_fall
+2	a_go
+2	a_made
+2	a_sing
 3	aarch64
 2	abandoned
 2	abcdefghijklmnopqrstuvwxyz
@@ -5779,6 +5784,13 @@
 1	cya
 5	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
+2	d_apex
+2	d_ash
+2	d_dust
+2	d_echo
+2	d_name
+2	d_none
+2	d_take
 1	da
 1	dagger
 3	dagger2
@@ -6162,7 +6174,7 @@
 21	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-43	effect give @s minecraft:resistance 100000 4 true
+44	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6245,9 +6257,9 @@
 1	entity.
 1	entity.groidcinematics.
 2	entity.groidcinematics.hierophant
-3	entity.groidcinematics.paimon
+4	entity.groidcinematics.paimon
 4	entity.groidcinematics.paimon.phase_two
-4	entity.groidcinematics.paimon.true
+5	entity.groidcinematics.paimon.true
 1	entity.knight.death
 1	entity.knight.fake_death
 1	entity.knight.intro
@@ -6506,7 +6518,7 @@
 4	figure8
 24	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
-2	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
+3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	fill 0 -60 -13 0 -55 -13 minecraft:stone
 1	filled_map
@@ -6659,16 +6671,16 @@
 1	gale
 2	gallop
 1	game
-42	gamemode creative
+43	gamemode creative
 11	gamemode spectator
 52	gamemode survival
 2	gamerule announceAdvancements false
-56	gamerule doDaylightCycle false
-63	gamerule doMobSpawning false
+57	gamerule doDaylightCycle false
+64	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
-14	gamerule sendCommandFeedback false
+15	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -6924,10 +6936,12 @@
 3	groid altar status
 1	groid azazel aggro
 1	groid azazel auto off
-1	groid azazel descend
-2	groid azazel ledger clear chariot_dead
+3	groid azazel descend
+3	groid azazel ledger clear chariot_dead
+2	groid azazel ledger clear paimon_ash
 2	groid azazel ledger get
 1	groid azazel ledger set chariot_dead
+1	groid azazel ledger set paimon_ash
 1	groid azazel move 
 2	groid azazel purge
 1	groid azazel quiet off
@@ -7040,7 +7054,7 @@
 1	groid paimon move starfall_chain
 1	groid paimon phase 2
 1	groid paimon scene 
-2	groid paimon status
+3	groid paimon status
 2	groid paimon true
 1	groid paladin death
 1	groid paladin phase
@@ -7141,8 +7155,9 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 1	groidcinematics:paimon
+1	groidcinematics:paimon.halo
 2	groidcinematics:paimon.rebirth
-1	groidcinematics:paimon.soul
+2	groidcinematics:paimon.soul
 1	groidcinematics:paimon.summon
 1	groidcinematics:paimon.verdict
 1	groidcinematics:pale_soul_rider
@@ -8078,7 +8093,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 27	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-13	kill @e[type=!player]
+16	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -9471,7 +9486,7 @@
 1	pack_leave_
 3	paddle
 1	pages
-6	paimon
+7	paimon
 3	paimon.
 1	paimonStrength
 2	paimon_ash
@@ -9482,6 +9497,9 @@
 1	paimon_echo_close.png
 1	paimon_echo_front.png
 1	paimon_fight_0_risen.png
+1	paimon_gate_after.png
+1	paimon_gate_chariot_
+1	paimon_gate_door_
 1	paimon_last_garden
 3	paimon_m_
 1	paimon_m_crown_breaker_1.png
@@ -9498,6 +9516,7 @@
 1	paimon_true_front.png
 1	paimon_true_side.png
 1	paimonbody
+1	paimongate
 1	paimonscenes
 1	paimonvfx
 2	paint
@@ -9786,6 +9805,8 @@
 4	quit
 1	quite
 1	r
+2	r_call
+2	r_shadow
 1	rabbit_hide
 1	race
 1	radiance
@@ -11121,7 +11142,7 @@
 8	time
 2	time set 13000
 3	time set 6000
-33	time set midnight
+34	time set midnight
 22	time set noon
 4	timer
 2	timers
@@ -11208,6 +11229,7 @@
 1	tp @s 0.5 -57 4.5 facing entity 
 1	tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 2	tp @s 0.5 -58 -2 0 8
+1	tp @s 0.5 -58 0.5 facing 0.5 -58 14.5
 1	tp @s 0.5 -58 24 180 8
 1	tp @s 0.5 -58.4 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -11222,7 +11244,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-33	tp @s 0.5 -60 0.5 0 5
+35	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 4	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
