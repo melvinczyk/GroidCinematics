@@ -4,9 +4,17 @@ import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorBeats;
 import com.groid.cinematics.cinema.dev.AutoShot;
 
-/** Dev: AutoShot's {@code tremor} mode. A stone floor at 2000 3 2000, one Tremorzilla summoned on it: it rises, goes Ultra, falls. */
+/**
+ * Dev: AutoShot's Tremorzilla modes. {@code tremor}: the whole fight, on the ground. It is summoned on a stone floor at
+ * 2000 -61 2000 and rises (filmed as a viewer), then the camera goes spectator and every move is played straight off
+ * {@code /groid tremor move} at a stand-in (an iron golem it cannot hurt), framed from a spot that follows it; the turn to
+ * ash, the Ultra scene (a viewer again), the Ultra moves, and the death and its blast from far out.
+ */
 public final class TremorShots {
     private static final int X = 2000, Y = 3, Z = 2000;
+    /** The flat world's floor (1.20 superflat stands at -60). */
+    private static final int G = -61;
+    private static final String TZ = "@e[type=alexscaves:tremorzilla,limit=1]";
 
     private TremorShots() {}
 
@@ -16,108 +24,114 @@ public final class TremorShots {
             AutoShot.cmd(p, "gamemode creative");
             AutoShot.cmd(p, "time set noon");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
-            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            AutoShot.cmd(p, "gamerule mobGriefing false");
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (G + 1) + " " + Z);
             return true;
         });
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + Y + " " + (Z - 48) + " " + (X + 48) + " " + Y + " " + (Z + 48) + " minecraft:stone");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + (Y + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (Y + 40) + " " + (Z + 48) + " minecraft:air");
-            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 45) + ".5 180 5");
-            AutoShot.cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
-            return true;
-        });
-        AutoShot.wait(30);
-        TremorBeats.Wake w = new TremorBeats.Wake();
-        AutoShot.shots("tremor_wake", 30, 66, w.reveal + 4, w.roar + 14, w.roar + 40, w.charge + 14, w.beam + 12, w.beam + 40, w.title + 30, w.end - 6);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
-            return true;
-        });
-        AutoShot.waitScene("tremor_wake");
-        AutoShot.wait(60);
-        TremorBeats.Ultra u = new TremorBeats.Ultra();
-        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 36, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid tremor ultra");
-            return true;
-        });
-        AutoShot.waitScene("tremor_ultra");
-        AutoShot.wait(40);
-        TremorBeats.Death d = new TremorBeats.Death();
-        AutoShot.shots("tremor_fall", 14, d.roar + 14, d.beam + 10, d.beam + 36, d.core + 40, d.melt - 6, d.melt + 6, d.melt + 40, d.end - 10);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid tremor death");
-            return true;
-        });
-        AutoShot.waitScene("tremor_fall");
-        AutoShot.wait(40);
-        GroidCinematics.LOG.info("[autoshot] tremor filmed");
-    }
-
-    /** Dev: AutoShot's {@code tremorfight} mode: it rises, then each phase and each move, a frame every 20 ticks. */
-    public static void fightPlan() {
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule doMobSpawning false");
-            AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "time set noon");
-            AutoShot.cmd(p, "gamerule doDaylightCycle false");
-            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
-            return true;
-        });
-        AutoShot.wait(100);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + Y + " " + (Z - 48) + " " + (X + 48) + " " + Y + " " + (Z + 48) + " minecraft:stone");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + (Y + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (Y + 40) + " " + (Z + 48) + " minecraft:air");
-            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 45) + ".5 180 5");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + G + " " + (Z - 48) + " " + (X + 48) + " " + G + " " + (Z + 48) + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + (G + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (G + 40) + " " + (Z + 48) + " minecraft:air");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (G + 1) + " " + (Z + 50) + ".5 180 5");
             AutoShot.cmd(p, "gamemode survival");
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
             AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
             return true;
         });
         AutoShot.wait(30);
+        TremorBeats.Wake w = new TremorBeats.Wake();
+        AutoShot.shots("tremor_wake", 20, w.fissure + 30, w.breach + 10, w.breach + 34, w.breach + 60, w.risen - 6, w.risen + 4, w.roar + 16,
+                w.roar + 46, w.charge + 16, w.beam + 10, w.blast + 4, w.blast + 30, w.beamEnd + 10, w.end - 10);
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + Z + ".5");
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
             return true;
         });
         AutoShot.waitScene("tremor_wake");
-        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "summon minecraft:iron_golem " + X + ".5 " + (G + 1) + " " + (Z + 30) + ".5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}");
+            return true;
+        });
+        AutoShot.wait(20);
         int[] n = {0};
-        String[] phase1 = {"tail", "stomp", "rush"};
-        for (String mv : phase1) frames(n, "groid tremor move " + mv, 6);
+        // phase one: side-on and wide, then front three-quarter for the breath
+        move(n, "tail", "~52 ~20 ~18", 6, 7);
+        move(n, "stomp", "~-49 ~15 ~24", 6, 7);
+        move(n, "roar", "~14 ~30 ~63", 6, 11);
+        move(n, "rush", "~66 ~25 ~0", 6, 10);
+        move(n, "beam", "~-63 ~35 ~42", 10, 18);
+        // the turn to ash, in the world
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor hp 60");
             return true;
         });
-        AutoShot.wait(80);
-        for (String mv : new String[]{"grab", "beam", "stomp"}) frames(n, "groid tremor move " + mv, 8);
+        film(n, "~45 ~25 ~50", 6, 18);
+        AutoShot.wait(40);
+        move(n, "grab", "~38 ~30 ~31", 6, 12);
+        move(n, "beam", "~63 ~30 ~-28", 10, 18);
+        // Ultra: a viewer for the scene
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~ ~ ~50 180 5");
+            return true;
+        });
+        AutoShot.wait(10);
+        TremorBeats.Ultra u = new TremorBeats.Ultra();
+        AutoShot.shots("tremor_ultra", 20, u.veins + 8, u.veins + 26, u.veins + 44, u.core + 20, u.pulse - 6, u.pulse + 4, u.pulse + 14,
+                u.pulse + 26, u.roar + 12, u.beam - 10, u.beam + 10, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor hp 30");
             return true;
         });
         AutoShot.waitScene("tremor_ultra");
-        AutoShot.wait(40);
-        for (String mv : new String[]{"rush", "grab", "beam"}) frames(n, "groid tremor move " + mv, 8);
-        GroidCinematics.LOG.info("[autoshot] tremor fight filmed");
-    }
-
-    private static void frames(int[] n, String cmd, int count) {
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, cmd);
+            AutoShot.cmd(p, "gamemode spectator");
             return true;
         });
+        AutoShot.wait(30);
+        move(n, "rush", "~-66 ~25 ~7", 6, 10);
+        move(n, "roar", "~7 ~25 ~59", 6, 11);
+        move(n, "grab", "~-38 ~30 ~31", 6, 12);
+        move(n, "stomp", "~49 ~12 ~-21", 6, 7);
+        // death: from far out, for the blast
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~80 ~35 ~80 facing ~ ~25 ~");
+            AutoShot.cmd(p, "groid tremor death");
+            return true;
+        });
+        for (int i = 0; i < 34; i++) grabAfter(n, 8);
+        GroidCinematics.LOG.info("[autoshot] tremor filmed");
+    }
+
+    /** One move, played now, framed from {@code at} (relative to it, aimed at its middle), a frame every {@code gap} ticks. */
+    private static void move(int[] n, String move, String at, int gap, int count) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid tremor move " + move);
+            return true;
+        });
+        film(n, at, gap, count);
+        AutoShot.wait(40);
+    }
+
+    private static void film(int[] n, String at, int gap, int count) {
         for (int i = 0; i < count; i++) {
-            final String name = "tremorfight_" + String.format("%02d", n[0]++);
-            AutoShot.wait(20);
             AutoShot.step((mc, p) -> {
-                AutoShot.grab(mc, name);
+                AutoShot.cmd(p, "execute at " + TZ + " run tp @s " + at + " facing ~ ~22 ~");
                 return true;
             });
+            grabAfter(n, gap);
         }
-        AutoShot.wait(60);
+    }
+
+    private static void grabAfter(int[] n, int gap) {
+        final String name = "tremor_" + String.format("%03d", n[0]++) + ".png";
+        AutoShot.wait(gap);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, name);
+            return true;
+        });
     }
 
     /** Dev: AutoShot's {@code tremorwalk} mode: it walks at a player standing 60 blocks off, a frame every 10 ticks, for its steps. */
@@ -192,55 +206,4 @@ public final class TremorShots {
         GroidCinematics.LOG.info("[autoshot] tremor side filmed");
     }
 
-    /** Dev: AutoShot's {@code tremormoves} mode: a rush into a wall (the stagger), then a grab and its blast, a frame every 5 ticks. */
-    public static void movesPlan() {
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule doMobSpawning false");
-            AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "time set noon");
-            AutoShot.cmd(p, "gamerule doDaylightCycle false");
-            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
-            return true;
-        });
-        AutoShot.wait(100);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + Y + " " + (Z - 48) + " " + (X + 48) + " " + Y + " " + (Z + 48) + " minecraft:stone");
-            AutoShot.cmd(p, "fill " + (X - 30) + " " + (Y + 1) + " " + (Z + 14) + " " + (X + 30) + " " + (Y + 40) + " " + (Z + 16) + " minecraft:bedrock");
-            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 41) + " " + (Z + 15) + ".5 180 12");
-            AutoShot.cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
-            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
-            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + (Z - 30) + ".5");
-            return true;
-        });
-        AutoShot.waitScene("tremor_wake");
-        int[] n = {0};
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid tremor hp 60");
-            AutoShot.cmd(p, "groid tremor move rush");
-            return true;
-        });
-        shotRun("tremormoves", n, 5, 22);
-        AutoShot.wait(60);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "fill " + (X - 30) + " " + (Y + 1) + " " + (Z + 14) + " " + (X + 30) + " " + (Y + 40) + " " + (Z + 16) + " minecraft:air");
-            AutoShot.cmd(p, "execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~12 0 0");
-            AutoShot.cmd(p, "groid tremor move grab");
-            return true;
-        });
-        shotRun("tremormoves", n, 5, 24);
-        GroidCinematics.LOG.info("[autoshot] tremor moves filmed");
-    }
-
-    private static void shotRun(String key, int[] n, int gap, int count) {
-        for (int i = 0; i < count; i++) {
-            final String name = key + "_" + String.format("%02d", n[0]++);
-            AutoShot.wait(gap);
-            AutoShot.step((mc, p) -> {
-                AutoShot.grab(mc, name);
-                return true;
-            });
-        }
-    }
 }

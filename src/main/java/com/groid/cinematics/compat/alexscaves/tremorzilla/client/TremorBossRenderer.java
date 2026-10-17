@@ -104,6 +104,15 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             if (prevEnd != null) m.prevClientBeamEndPosition = at.add(prevEnd.subtract(at).scale(1F / k));
         }
         pose.pushPose();
+        // It Rises: climbing up out of the ground, sunk by what is left to climb, shaking as it comes
+        var scene = com.groid.cinematics.cinema.client.ClientScenes.ctx();
+        if (scene != null && com.groid.cinematics.cinema.client.ClientScenes.script() instanceof TremorScript ts && scene.subject() == m) {
+            float time = scene.time(partial), rise = ts.rise(time);
+            if (rise < 1F) {
+                float sink = (1F - rise) * m.getBbHeight() * 1.05F;
+                pose.translate(0.25F * Mth.sin(time * 1.7F) * (1F - rise), -sink, 0.25F * Mth.cos(time * 1.3F) * (1F - rise));
+            }
+        }
         pose.scale(k, k, k);
         try {
             super.render(m, yaw, partial, pose, source, light);
