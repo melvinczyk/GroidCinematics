@@ -41,6 +41,7 @@ public final class TremorShots {
         TremorBeats.Ash a = new TremorBeats.Ash();
         AutoShot.shots("tremor_ash", 20, a.charge + 20, a.crack + 4, a.crack + 28, a.turn - 40, a.turn - 22, a.turn - 8, a.turn + 4, a.roar + 6, a.roar + 30, a.beam + 14, a.beam + 40, a.end - 6);
         AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~45 180 5");
             AutoShot.cmd(p, "groid tremor hp 60");
             return true;
         });
@@ -50,6 +51,7 @@ public final class TremorShots {
         TremorBeats.Ultra u = new TremorBeats.Ultra();
         AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 30, u.turn - 18, u.turn - 6, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 14, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~45 180 5");
             AutoShot.cmd(p, "groid tremor ultra");
             return true;
         });

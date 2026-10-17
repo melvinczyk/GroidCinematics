@@ -412,6 +412,9 @@ public final class TremorBoss {
             m.setCharge(1000);
             m.wantsToUseBeamFromServer = true;
         }
+        // Alex's Caves only starts the beam once its spines are down (0.95), a crawl on its own: bring them down fast
+        if (t >= from && t < to && !m.isFiring() && m.getSpikesDownAmount() < 0.96F)
+            m.setSpikesDownAmount(Math.min(0.96F, m.getSpikesDownAmount() + 0.12F));
         if (t > from && t < to && !m.isFiring()) {
             // it has no target, and Alex's Caves drops the request after 100 such ticks: keep asking
             m.wantsToUseBeamFromServer = true;
