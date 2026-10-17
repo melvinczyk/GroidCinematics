@@ -1,5 +1,5 @@
 446	
-562	 
+584	 
 5	  
 1	    
 1	          
@@ -307,7 +307,7 @@
 1	 messages told apart (to the Wisp, or only about it / not about it)
 1	 messages understood in context
 1	 min ago
-9	 minecraft:air
+10	 minecraft:air
 3	 minecraft:ancient_debris
 2	 minecraft:basalt
 2	 minecraft:bedrock
@@ -321,7 +321,7 @@
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
 1	 minecraft:sea_lantern
-5	 minecraft:stone
+7	 minecraft:stone
 1	 minecraft:stone hollow
 1	 minecraft:stone_bricks
 1	 minecraft:water
@@ -839,8 +839,8 @@
 1	...are we?
 1	.0
 1	.1
-19	.5
-57	.5 
+21	.5
+62	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -854,6 +854,7 @@
 5	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
+3	.5 90 8
 4	.5 facing 
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
@@ -1796,8 +1797,6 @@
 1	GroidTitheAt
 1	GroidTzBoss
 1	GroidTzPhase
-1	GroidTzPulse
-1	GroidTzPulseCd
 1	GroidTzUltra
 4	GroidTzWalkTo
 2	GroidTzWalkToZ
@@ -3667,6 +3666,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
+1	Tremorzilla field {} not found
 1	Tricks
 2	TruePaimon
 1	Try it with a 'please' and we'll see.
@@ -4056,7 +4056,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-48	[autoshot] done
+49	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -4088,6 +4088,7 @@
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
+1	[autoshot] tremor atomic filmed
 1	[autoshot] tremor fight filmed
 1	[autoshot] tremor filmed
 1	[autoshot] tremor moves filmed
@@ -4504,7 +4505,7 @@
 1	alert
 1	alerting
 1	alerts
-10	alexscaves
+11	alexscaves
 1	alexscaves:luxtructosaurus_
 2	alexscaves:luxtructosaurus_attack_stomp
 2	alexscaves:luxtructosaurus_breath
@@ -4966,10 +4967,8 @@
 2	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
+1	beamTime
 1	beam_charge
-1	beam_end
-1	beam_loop
-1	beam_start
 7	bearer
 15	beast
 1	beasts
@@ -5768,6 +5767,8 @@
 3	dagger2
 1	damage
 1	damage 
+1	damage @e[type=alexscaves:tremorzilla,limit=1] 100 minecraft:player_attack by @s
+2	damage @e[type=alexscaves:tremorzilla,limit=1] 30 minecraft:player_attack by @s
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 2	damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 3	damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s
@@ -6145,7 +6146,7 @@
 22	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-44	effect give @s minecraft:resistance 100000 4 true
+45	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6290,10 +6291,13 @@
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
+1	execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ^ ^3 ^-10 facing entity @s eyes
+1	execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ~ ~ ~ facing entity @s eyes
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 3	execute at 
 1	execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~12 0 0
+2	execute at @e[type=alexscaves:tremorzilla,limit=1] run tp @s ~ ~ ~45 180 5
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -6303,7 +6307,7 @@
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
-18	execute in minecraft:overworld run tp @s 
+19	execute in minecraft:overworld run tp @s 
 6	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 2	execute in minecraft:overworld run tp @s 0 -60 0 0 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
@@ -6488,7 +6492,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-29	fill 
+32	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 1	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
@@ -6642,12 +6646,12 @@
 1	gale
 2	gallop
 1	game
-42	gamemode creative
+43	gamemode creative
 9	gamemode spectator
-52	gamemode survival
+53	gamemode survival
 2	gamerule announceAdvancements false
-57	gamerule doDaylightCycle false
-64	gamerule doMobSpawning false
+58	gamerule doDaylightCycle false
+65	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 6	gamerule screenShake false
 12	gamerule sendCommandFeedback false
@@ -7038,6 +7042,7 @@
 1	groid tremor hp 30
 3	groid tremor hp 60
 3	groid tremor move 
+2	groid tremor move atomic
 1	groid tremor move grab
 1	groid tremor move rush
 1	groid tremor ultra
@@ -7879,6 +7884,7 @@
 1	iron_ingot
 1	irony
 1	iron|diamonds?|gold|coal|emeralds?|redstone|lapis|copper|netherite|ancient debris|obsidian|torch(?:es)?|arrows?|food|bread|steak|apples?|golden apples?|ender pearls?|pearls?|string|bones?|glowstone|quartz|potions?|scrap|ingots?|wheat|carrots?|potatoes|cobblestone|planks|logs?|gunpowder|blaze rods?|books?|tnt|rockets?
+1	irradiated
 1	irritating
 18	is
 1	is it going to rain
@@ -8053,7 +8059,7 @@
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-29	kill @e[type=!minecraft:player]
+30	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 9	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
@@ -10644,7 +10650,7 @@
 1	sum
 3	summon
 2	summon alexscaves:luxtructosaurus 
-5	summon alexscaves:tremorzilla 
+6	summon alexscaves:tremorzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
 1	summon cataclysm:netherite_monstrosity 
@@ -11085,7 +11091,8 @@
 2	time set 13000
 3	time set 6000
 33	time set midnight
-23	time set noon
+24	time set noon
+1	timeWithoutTarget
 4	timer
 2	timers
 1	times
@@ -11155,7 +11162,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-40	tp @s 
+44	tp @s 
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
@@ -11259,7 +11266,8 @@
 3	tremor_fall
 1	tremor_flat
 4	tremor_ultra
-7	tremor_wake
+8	tremor_wake
+4	tremoratomic
 1	tremorfight
 1	tremorfight_
 3	tremormoves
@@ -11269,10 +11277,16 @@
 1	tremorwalk_
 7	tremorzilla
 1	tremorzilla_ash
+1	tremorzilla_ash_beam_end_0
+1	tremorzilla_ash_beam_end_1
+1	tremorzilla_ash_beam_end_2
+1	tremorzilla_ash_beam_inner
+1	tremorzilla_ash_beam_outer
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
-2	tremorzilla_beam_start
-4	tremorzilla_charge_normal
+3	tremorzilla_beam_start
+1	tremorzilla_charge_complete
+5	tremorzilla_charge_normal
 1	tremorzilla_ember
 1	tremorzilla_ember_beam_end_0
 1	tremorzilla_ember_beam_end_1
