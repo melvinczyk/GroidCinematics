@@ -140,6 +140,30 @@ public final class PaimonCombatDirector {
                      }
                   }
 
+                  // GROID: the True Paimon's own, in his second phase: two ultimates once each as he weakens, two hard workings in his rotation
+                  if (this.boss.isTruePaimon() && this.boss.secondPhase()) {
+                     float life = this.boss.getHealth() / Math.max(1.0F, this.boss.getMaxHealth());
+                     if (life <= 0.55F && !this.usedUltimates.contains(MoveId.BLACK_SUN_ECLIPSE)) {
+                        this.start(MoveId.BLACK_SUN_ECLIPSE);
+                        return;
+                     }
+
+                     if (life <= 0.4F && !this.usedUltimates.contains(MoveId.CATHEDRAL_OF_BLADES)) {
+                        this.start(MoveId.CATHEDRAL_OF_BLADES);
+                        return;
+                     }
+
+                     if (distance >= 5.0D && distance <= 26.0D && this.cooldowns.getOrDefault(MoveId.ROYAL_EXECUTION, 0) <= 0 && this.boss.getRandom().nextInt(4) == 0) {
+                        this.start(MoveId.ROYAL_EXECUTION);
+                        return;
+                     }
+
+                     if (this.cooldowns.getOrDefault(MoveId.THOUSAND_EDICTS, 0) <= 0 && this.boss.getRandom().nextInt(4) == 0) {
+                        this.start(MoveId.THOUSAND_EDICTS);
+                        return;
+                     }
+                  }
+
                   // GROID: whoever climbs out of reach is struck down
                   if (target.getY() - this.boss.getY() > 3.5D && distance <= 22.0D && this.cooldowns.getOrDefault(MoveId.CROWN_BREAKER, 0) <= 0) {
                      this.start(MoveId.CROWN_BREAKER);
@@ -405,6 +429,14 @@ public final class PaimonCombatDirector {
          case STARFALL_CHAIN:
             var10000 = PaimonCombatDirector.Role.AERIAL;
             break;
+         case ROYAL_EXECUTION:
+            var10000 = PaimonCombatDirector.Role.MELEE;
+            break;
+         case BLACK_SUN_ECLIPSE:
+         case CATHEDRAL_OF_BLADES:
+         case THOUSAND_EDICTS:
+            var10000 = PaimonCombatDirector.Role.ARTILLERY;
+            break;
          default:
             throw new IncompatibleClassChangeError();
       }
@@ -611,7 +643,7 @@ public final class PaimonCombatDirector {
 
       if (id.phase > 0 && !this.boss.secondPhase()) {
          this.waitTicks = this.fast(10);
-      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP && id != MoveId.STARFALL_CHAIN && id != MoveId.CROWN_BREAKER) {
+      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP && id != MoveId.STARFALL_CHAIN && id != MoveId.CROWN_BREAKER && !id.trueOnly() || id.trueOnly() && !this.boss.isTruePaimon()) {
          this.waitTicks = this.fast(10);
       } else {
          if (this.current != null) {

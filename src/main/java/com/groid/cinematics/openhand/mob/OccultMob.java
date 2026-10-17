@@ -177,7 +177,7 @@ public abstract class OccultMob extends Monster implements GeoEntity {
 
     /** The small flames every cult body sheds (Paimon sheds none: his look is his own). */
     protected boolean ambientFlames() {
-        return true;
+        return false;                                                     // no ambient particles on the cult's bodies (their look is their own)
     }
 
     @Override
@@ -261,10 +261,7 @@ public abstract class OccultMob extends Monster implements GeoEntity {
 
     @Override
     protected void tickDeath() {
-        ++deathTime;
-        if (level().isClientSide() && deathTime > 2) {
-            for (int i = 0; i < 2; i++) level().addParticle(HandFx.DEEP, getRandomX(0.8), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.8), 0, 0.04, 0);
-        }
+        ++deathTime;                                                      // its own death clip plays out; no particles
         if (deathTime >= deathTicks && !level().isClientSide() && !isRemoved()) {
             level().broadcastEntityEvent(this, (byte) 60);
             remove(RemovalReason.KILLED);

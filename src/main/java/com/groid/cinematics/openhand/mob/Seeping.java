@@ -106,7 +106,7 @@ public final class Seeping extends OccultMob {
 
     private void burst(ServerLevel level, Vec3 at) {
         HandFx.column(level, at, SPIT_RADIUS * 0.7, 2.5);
-        level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y + 0.6, at.z, 40, SPIT_RADIUS * 0.5, 0.6, SPIT_RADIUS * 0.5, 0.05);
+        HandFx.column(level, at, SPIT_RADIUS * 0.6, 2);
         sound(SoundEvents.SLIME_SQUISH, 1.3F, 0.5F);
         for (Player p : playersNear(at, SPIT_RADIUS)) {
             p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4));
@@ -118,9 +118,9 @@ public final class Seeping extends OccultMob {
     /** Sinking: down into ink where it stands (the pool where it will rise shows the while), then up out of the pool. */
     private void sink(ServerLevel level) {
         getNavigation().stop();
-        level.sendParticles(ParticleTypes.SQUID_INK, getX(), getY() + 0.3, getZ(), 6, 0.5, 0.2, 0.5, 0.02);
+        HandFx.ring(level, position(), 1.0, 0, HandFx.DEEP);
         HandFx.ring(level, sinkTo.add(0, 0.1, 0), 1.2, 14, HandFx.DEEP);
-        level.sendParticles(ParticleTypes.SQUID_INK, sinkTo.x, sinkTo.y + 0.2, sinkTo.z, 4, 0.5, 0.1, 0.5, 0.01);
+        HandFx.ring(level, sinkTo, 1.0, 0, HandFx.DEEP);
         if (tickCount < sinkAt) return;
         teleportTo(sinkTo.x, sinkTo.y, sinkTo.z);
         sinkTo = null;

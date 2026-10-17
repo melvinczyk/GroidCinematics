@@ -107,6 +107,34 @@ public final class OpenHandCommands {
         return root;
     }
 
+    /** {@code /groid caravan start|status|end}: a caravan along a road past you (start: from 25 blocks one side of you to 25 the other). */
+    public static LiteralArgumentBuilder<CommandSourceStack> caravan() {
+        var root = Commands.literal("caravan");
+        root.then(Commands.literal("start").executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            var side = p.getLookAngle().multiply(1, 0, 1).normalize().yRot((float) Math.PI / 2).scale(25);
+            var ahead = p.getLookAngle().multiply(1, 0, 1).normalize().scale(10);
+            com.groid.cinematics.openhand.caravan.Caravan.start(p.serverLevel(), p.position().add(ahead).add(side), p.position().add(ahead).subtract(side));
+            return say(c.getSource(), com.groid.cinematics.openhand.caravan.Caravan.enabled() ? "A caravan's portal opens." : "A caravan's portal opens (caravans are off or Cult of Azazel is missing: its bodies may not come).");
+        }));
+        root.then(Commands.literal("status").executes(c -> {
+            for (String l : com.groid.cinematics.openhand.caravan.Caravan.status(c.getSource().getServer())) say(c.getSource(), l);
+            return 1;
+        }));
+        root.then(Commands.literal("end").executes(c -> say(c.getSource(), "Caravans ended: " + com.groid.cinematics.openhand.caravan.Caravan.clear(c.getSource().getServer()) + ".")));
+        return root;
+    }
+
+    /** {@code /groid pilgrim}: a Pilgrim sets out near you for the nearest altar. */
+    public static LiteralArgumentBuilder<CommandSourceStack> pilgrim() {
+        return Commands.literal("pilgrim").executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            var altars = Calling.altars(c.getSource().getServer());
+            if (altars.isEmpty()) return say(c.getSource(), "No altar stands.");
+            return say(c.getSource(), AgeSigns.spawnPilgrim(p.serverLevel(), p.position(), altars.get(0)) ? "A Pilgrim sets out." : "No Pilgrim (Cult of Azazel missing, or no ground).");
+        });
+    }
+
     public static LiteralArgumentBuilder<CommandSourceStack> altar() {
         var root = Commands.literal("altar");
         root.then(Commands.literal("status").executes(c -> {

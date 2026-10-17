@@ -14,6 +14,8 @@ IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+The altar's statues (entity/hand/statue.*) are the Cult of Azazel's own statue of Azazel, copied unchanged by tools/gen_statue_assets.py.
+
 The Hierophant's body (assets/groidcinematics/{geo,animations,textures}/entity/hand/hierophant.*) is the Manipulator of the mod "Cult of Azazel" with that mod's Azazel wings set on its
 back, and the cult's guards' skins (occultore/seeping/weaver.png and their glow masks) are Occult's textures recoloured from Cult of Azazel textures: both built by tools/gen_hand_assets.py
 from the Cult of Azazel's own files, which are released under the MIT License (its mods.toml: license="MIT"). Same terms as above; Cult of Azazel's copyright notice applies to its parts.
