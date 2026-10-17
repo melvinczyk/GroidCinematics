@@ -527,11 +527,7 @@ public final class TremorBoss {
             freeze(m, yaw);
             // the spines charge to full (the mod's own glow, powered past 1000)
             if (t >= b.charge && t <= b.turn) m.setCharge(Math.round(1000F * (t - b.charge) / (b.turn - b.charge)));
-            // the transformation: green and violet fighting in it, faster and faster, then violet for good
-            if (t >= b.flicker && t < b.turn) {
-                int step = t < b.flicker + 24 ? 8 : t < b.flicker + 40 ? 4 : 2;
-                setUltraLook(m, ((t - b.flicker) / step) % 2 == 1);
-            }
+            // the transformation is the client's crossfade; the look itself changes for good at the turn
             if (t == b.turn) setUltraLook(m, true);
             if (t == b.roar) {
                 m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
@@ -548,17 +544,50 @@ public final class TremorBoss {
         scene.setSubject(m);
     }
 
-    /** Two thirds health: it roars, the pulse goes off with a chain of blasts behind it, and it is charred grey and faster. */
+    /**
+     * Two thirds health: the scene (a slow look, the skin cracking green to charred grey, the spines let go), then the pulse
+     * goes off with a chain of blasts behind it and it is faster.
+     */
     private static void startAsh(ServerLevel level, TremorzillaEntity m) {
-        m.getPersistentData().putInt(PHASE, 2);
-        applyLook(m);
+        TremorBeats.Ash b = new TremorBeats.Ash();
+        if (!CineConfig.on(CineConfig.TREMORZILLA)) {
+            m.getPersistentData().putInt(PHASE, 2);
+            applyLook(m);
+            empowerAsh(m);
+            return;
+        }
+        float yaw = faceYaw(level, m);
+        hold(m);
+        ActiveScene scene = SceneManager.start(level, TremorBeats.ASH, m.position(), yaw, b.end, (s, t) -> {
+            if (!m.isAlive()) {
+                s.stop();
+                return;
+            }
+            freeze(m, yaw);
+            // the spines charge to full while the skin starts to crack, then let go at the turn
+            if (t >= b.charge && t <= b.turn) m.setCharge(Math.round(1000F * (t - b.charge) / (b.turn - b.charge)));
+            if (t == b.turn) {
+                m.setCharge(0);
+                m.getPersistentData().putInt(PHASE, 2);
+                applyLook(m);
+            }
+            if (t == b.roar) {
+                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
+                m.setAnimationTick(0);
+            }
+        }, () -> {
+            release(m);
+            empowerAsh(m);
+            release(level, m, false, m.getTarget());
+            TremorAttacks.chain(level, m, 8, 5);
+        });
+        scene.setSubject(m);
+    }
+
+    private static void empowerAsh(TremorzillaEntity m) {
         AttributeInstance speed = m.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null && speed.getModifier(ASH_SPEED) == null)
             speed.addPermanentModifier(new AttributeModifier(ASH_SPEED, "Groid Tremorzilla Ash", 0.2, AttributeModifier.Operation.MULTIPLY_TOTAL));
-        m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
-        m.setAnimationTick(0);
-        release(level, m, false, m.getTarget());
-        TremorAttacks.chain(level, m, 8, 5);
     }
 
     private static void empower(TremorzillaEntity m) {

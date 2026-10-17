@@ -1,5 +1,5 @@
 446	
-561	 
+562	 
 5	  
 1	    
 1	          
@@ -840,7 +840,7 @@
 1	.0
 1	.1
 19	.5
-56	.5 
+57	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -850,7 +850,7 @@
 2	.5 180 12
 1	.5 180 22
 1	.5 180 4
-8	.5 180 5
+9	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
@@ -5422,8 +5422,8 @@
 7	charge
 2	chargeHit
 3	chargeLeft
-2	charge_complete
-2	charge_normal
+3	charge_complete
+3	charge_normal
 1	chariot_dead
 1	chariot_dead = 
 19	charred
@@ -7036,7 +7036,7 @@
 2	groid scylla seek
 1	groid tremor death
 1	groid tremor hp 30
-2	groid tremor hp 60
+3	groid tremor hp 60
 3	groid tremor move 
 1	groid tremor move grab
 1	groid tremor move rush
@@ -8645,7 +8645,7 @@
 3	minecraft:
 3	minecraft:air
 4	minecraft:ambient.basalt_deltas.loop
-6	minecraft:ambient.basalt_deltas.mood
+7	minecraft:ambient.basalt_deltas.mood
 5	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
@@ -8656,7 +8656,7 @@
 3	minecraft:anvil
 1	minecraft:arrow
 1	minecraft:ash
-18	minecraft:big_smoke_
+19	minecraft:big_smoke_
 3	minecraft:blaze_powder
 1	minecraft:blaze_rod
 2	minecraft:block.amethyst_block.break
@@ -8683,7 +8683,7 @@
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
 1	minecraft:block.chain.step
-3	minecraft:block.deepslate.break
+4	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
@@ -8742,7 +8742,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-48	minecraft:entity.generic.explode
+49	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 2	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -8755,8 +8755,8 @@
 2	minecraft:entity.iron_golem.repair
 5	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
-4	minecraft:entity.lightning_bolt.impact
-35	minecraft:entity.lightning_bolt.thunder
+5	minecraft:entity.lightning_bolt.impact
+36	minecraft:entity.lightning_bolt.thunder
 1	minecraft:entity.phantom.flap
 1	minecraft:entity.phantom.swoop
 2	minecraft:entity.player.attack.crit
@@ -8779,7 +8779,7 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 3	minecraft:entity.warden.emerge
-49	minecraft:entity.warden.heartbeat
+51	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
@@ -8795,8 +8795,8 @@
 3	minecraft:event.raid.horn
 2	minecraft:fire_charge
 1	minecraft:firework_rocket
-54	minecraft:flame
-33	minecraft:generic_
+55	minecraft:flame
+34	minecraft:generic_
 1	minecraft:generic_0
 2	minecraft:generic_2
 6	minecraft:glitter_4
@@ -9987,7 +9987,7 @@
 1	rk_anim_%s_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-11	roar
+12	roar
 1	roar_teleport
 19	roaring
 2	roaring:
@@ -10543,7 +10543,7 @@
 2	stock me up
 13	stomp
 2	stompAt
-1	stomp_attack
+2	stomp_attack
 2	stone
 1	stone_axe
 4	stone_crack
@@ -11155,7 +11155,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-39	tp @s 
+40	tp @s 
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -5 -59 -5 facing entity 
@@ -11255,6 +11255,7 @@
 1	treat_hint_soft
 1	treat_unprompted
 3	tremor
+3	tremor_ash
 3	tremor_fall
 1	tremor_flat
 4	tremor_ultra

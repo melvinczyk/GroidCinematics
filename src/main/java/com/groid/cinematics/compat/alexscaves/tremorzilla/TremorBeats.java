@@ -5,10 +5,10 @@ package com.groid.cinematics.compat.alexscaves.tremorzilla;
  * A kaiju: it never speaks. Its own roars (Alex's Caves', Citadel, 60 ticks each) are what it does.
  */
 public final class TremorBeats {
-    public static final String WAKE = "tremor_wake", ULTRA = "tremor_ultra", DEATH = "tremor_fall";
+    public static final String WAKE = "tremor_wake", ASH = "tremor_ash", ULTRA = "tremor_ultra", DEATH = "tremor_fall";
     public static final int ROAR = 60;
 
-    public enum Kind { WAKE, ULTRA, DEATH }
+    public enum Kind { WAKE, ASH, ULTRA, DEATH }
 
     private TremorBeats() {}
 
@@ -18,6 +18,14 @@ public final class TremorBeats {
      */
     public static final class Wake {
         public final int storm = 0, strike = 48, reveal = 112, roar = 124, charge = 172, beam = 196, beamEnd = 262, title = 214, end = 320;
+    }
+
+    /**
+     * Phase two, the transformation: a slow wide look at it standing, its spines charging, then close on the chest as the
+     * green skin cracks and the charred grey comes up through it; the spines let go and it roars, seen from the ground.
+     */
+    public static final class Ash {
+        public final int charge = 12, crack = 56, turn = 132, roar = 138, end = 226;
     }
 
     /**

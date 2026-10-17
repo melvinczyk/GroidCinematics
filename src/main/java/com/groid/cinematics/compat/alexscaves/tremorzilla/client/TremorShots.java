@@ -38,8 +38,17 @@ public final class TremorShots {
         });
         AutoShot.waitScene("tremor_wake");
         AutoShot.wait(60);
+        TremorBeats.Ash a = new TremorBeats.Ash();
+        AutoShot.shots("tremor_ash", 20, a.charge + 20, a.crack + 4, a.crack + 28, a.turn - 40, a.turn - 22, a.turn - 8, a.turn + 4, a.roar + 6, a.roar + 30, a.end - 40, a.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid tremor hp 60");
+            return true;
+        });
+        AutoShot.wait(15);
+        AutoShot.waitScene("tremor_ash");
+        AutoShot.wait(60);
         TremorBeats.Ultra u = new TremorBeats.Ultra();
-        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 36, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
+        AutoShot.shots("tremor_ultra", 40, u.flicker + 10, u.flicker + 30, u.turn - 18, u.turn - 6, u.turn + 4, u.turn + 9, u.roar + 12, u.beam + 10, u.beam + 40, u.end - 10);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor ultra");
             return true;
@@ -49,9 +58,15 @@ public final class TremorShots {
         TremorBeats.Death d = new TremorBeats.Death();
         AutoShot.shots("tremor_fall", 14, d.roar + 14, d.beam + 10, d.beam + 36, d.core + 40, d.melt - 6, d.melt + 6, d.melt + 40, d.end - 10);
         AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 45) + ".5 180 5");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor death");
             return true;
         });
+        AutoShot.wait(15);
         AutoShot.waitScene("tremor_fall");
         AutoShot.wait(40);
         GroidCinematics.LOG.info("[autoshot] tremor filmed");

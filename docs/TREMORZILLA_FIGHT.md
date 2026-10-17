@@ -37,3 +37,23 @@ Relentless: with no target it picks the nearest player within 120 blocks; a move
 
 `ash`, `ember`, `ember_empty`, `ember_glow`, `frozen` are from the angrytremorzilla addon by **ghari** (MCreator); the beam and the
 ash glow are our recolours of the earlier violet set. Credit them wherever the pack lists credits.
+
+## Scenes (`TremorScript`, `TremorBeats`)
+
+Each phase change is a scene that shows the transformation. Skins crossfade on the client (`TremorMorph`: the old skin, the new
+one drawn over it at the scene's progress, the glow dying and coming up with it); the look itself changes for good on the server
+at the turn.
+
+- **The Kaiju Rises** (`tremor_wake`): green storm, lightning into the spot, the reveal, the roar, breath thrown into the sky.
+- **Ash** (`tremor_ash`, under 66%): a slow wide look at it, the spines charging; round it low as the green skin cracks (rock
+  off the chest, smoke, lightning); right in on the chest as the grey comes up through it; white flash, hard cut to the ground
+  and a low hero angle up its length as the spines let go and it roars; ash coming down, pull out wide. Then the pulse and
+  its chain of blasts.
+- **Ultra** (`tremor_ultra`, under 33%): ash to red-veined, the crossfade stuttering as the old skin fights back, flash, roar,
+  breath into the sky, the title.
+- **The Kaiju Falls** (`tremor_fall`): it staggers, the last roar, the breath sputters, the red-veined skin drains to frozen as
+  the core runs away, then the meltdown.
+
+No music in any of them. Test: `./gradlew runClient -Pautoshot=tremor` (all four, frames in `run/screenshots/cine_tremor_*`),
+`-Pautoshot=tremormoves|tremorwalk|tremorside|tremorfight` for the moves and the gait. Dev commands:
+`/groid tremor spawn|wake|ultra|death|hp <percent>|move <tail|stomp|rush|grab|beam>|walkto <x> <z>`.
