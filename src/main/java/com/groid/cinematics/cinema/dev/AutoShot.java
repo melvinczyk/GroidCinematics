@@ -620,6 +620,15 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("tremoratomic")) {
+            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.atomicPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("tremorwalk")) {
             com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.walkPlan();
             step((mc, p) -> {
@@ -781,7 +790,7 @@ public final class AutoShot {
                 since[0] = Integer.MAX_VALUE;
                 return false;
             }
-            return since[0] == Integer.MAX_VALUE || tick - since[0] > 200;
+            return since[0] == Integer.MAX_VALUE || tick - since[0] > 1500;
         });
     }
 

@@ -42,6 +42,7 @@ public final class TremorScript implements CineScript {
 
     private final TremorBeats.Kind kind;
     private final TremorBeats.Wake w = new TremorBeats.Wake();
+    private final TremorBeats.Ash a = new TremorBeats.Ash();
     private final TremorBeats.Ultra u = new TremorBeats.Ultra();
     private Vec3 base = Vec3.ZERO;
     private Vec3 front = new Vec3(0, 0, 1);
@@ -184,6 +185,118 @@ public final class TremorScript implements CineScript {
         return new Shot(pt(1.6 * h + 0.5 * h * k, -1.4 * h, 0.25 * h), base.add(front.scale(1.5 * h)).add(0, 0.6 * h, 0), 70, t == w.beamEnd + 20).asFree();
     }
 
+    private Shot ashShot(int t) {
+        double h = height;
+        if (t < a.crack) {
+            // a slow wide look at it standing: high and far, easing in as the light starts to come up in the spines
+            double k = ramp(t, 0, a.crack);
+            return new Shot(pt(2.3 * h - 0.5 * h * k, -0.95 * h, 0.9 * h - 0.35 * h * k), base.add(0, 0.5 * h, 0), 56 + 6 * (float) k, t <= 0).asFree();
+        }
+        if (t < a.turn - 24) {
+            // round it low as the skin starts to crack, the stone-grey coming up through the green
+            double k = ramp(t, a.crack, a.turn - 24);
+            return new Shot(orbit(-55 + 105 * k, 1.05 * h - 0.2 * h * k, 0.35 * h + 0.1 * h * k).add(jitter(t, 0.1 + 0.4 * k)), base.add(0, 0.6 * h, 0), 64, t == a.crack).asFree();
+        }
+        if (t < a.turn) {
+            // right in on the chest, the crossfade filling the lens
+            double k = ramp(t, a.turn - 24, a.turn);
+            return new Shot(pt(0.62 * h - 0.2 * h * k, 0.12 * h, 0.58 * h).add(jitter(t, 0.3 + 0.9 * k)), base.add(0, 0.58 * h, 0), 58 - 8 * (float) k, (float) (-3 * k), false).asFree();
+        }
+        if (t < a.roar) {
+            // the flash, and a hard cut to the ground: it is a different thing standing there
+            return new Shot(pt(0.95 * h, 0.35 * h, 0.9), base.add(0, 0.85 * h, 0), 86, t == a.turn).asFree();
+        }
+        int ro = t - a.roar;
+        if (ro < 36) {
+            // the low hero angle: looking straight up the length of it as it roars, pushing in
+            double k = ramp(ro, 0, 36);
+            return new Shot(pt(0.95 * h - 0.25 * h * k, 0.3 * h, 0.9), head.add(0, 0.05 * h, 0), 84 - 14 * (float) k, (float) (-5 * (1 - k)), ro == 0).asFree();
+        }
+        // pulling out wide on the new shape, ash coming down
+        if (t < a.beam) {
+            double k = ramp(t, a.roar + 36, a.beam);
+            return new Shot(orbit(25 - 40 * k, 1.2 * h + 0.3 * h * k, 0.3 * h + 0.1 * h * k), base.add(0, 0.55 * h, 0), 60, t == a.roar + 36).asFree();
+        }
+        if (t < a.beamEnd) return beamShots(t, a.beam, a.beamEnd);
+        double k = ramp(t, a.beamEnd, a.end);
+        return new Shot(orbit(-15 - 30 * k, 1.5 * h + 0.2 * h * k, 0.4 * h + 0.15 * h * k), base.add(0, 0.55 * h, 0), 60, t == a.beamEnd).asFree();
+    }
+
+    /** Ash coming down and rising off it, smoke, and the odd ember: the look of something cooling. */
+    private void cinders(RandomSource rnd, int n, double spread, double up, boolean rising) {
+        for (int i = 0; i < n; i++) {
+            Vec3 at = base.add((rnd.nextDouble() - 0.5) * spread, rnd.nextDouble() * up, (rnd.nextDouble() - 0.5) * spread);
+            Vec3 v = new Vec3((rnd.nextDouble() - 0.5) * 0.05, rising ? 0.05 + rnd.nextDouble() * 0.1 : -0.06 - rnd.nextDouble() * 0.08, (rnd.nextDouble() - 0.5) * 0.05);
+            boolean smoke = rnd.nextInt(3) != 0;
+            Ember.drift(at, v, smoke ? "minecraft:big_smoke_" + rnd.nextInt(12) : "minecraft:flame", 50 + rnd.nextInt(40), smoke ? 0.8F + rnd.nextFloat() * 1.2F : 0.3F, smoke ? 0x3A2A55 : CINDER, smoke ? 0.55F : 0.9F);
+        }
+    }
+
+    /** Rock and scales torn off it: dark chunks thrown out and coming down. */
+    private void debris(RandomSource rnd, Vec3 at, int n, double speed) {
+        for (int i = 0; i < n; i++) {
+            double ang = rnd.nextDouble() * Math.PI * 2, s = (0.4 + 0.6 * rnd.nextDouble()) * speed;
+            Vec3 v = new Vec3(Math.cos(ang) * s, 0.15 + rnd.nextDouble() * 0.5 - 0.35 * rnd.nextDouble(), Math.sin(ang) * s);
+            Ember.drift(at, v, "minecraft:generic_" + rnd.nextInt(8), 26 + rnd.nextInt(22), 0.45F + rnd.nextFloat() * 0.6F, rnd.nextBoolean() ? 0x2C2040 : 0x5A4580, 1F);
+        }
+    }
+
+    private void ashCues(int t, RandomSource rnd) {
+        float charge = ramp(t, a.charge, a.turn);
+        float crack = ramp(t, a.crack, a.turn);
+        CineFx.tint(0x2A1048, 0.08F + 0.16F * charge);
+        if (t == 0) {
+            CineSound.flat("minecraft:ambient.basalt_deltas.mood", 0.8F, 0.5F);
+            CineSound.flat("minecraft:entity.warden.heartbeat", 1F, 0.5F);
+        }
+        if (t < a.turn && t % Math.max(8, 22 - (int) (14 * charge)) == 4) {
+            CineSound.flat("minecraft:entity.warden.heartbeat", 0.7F + 0.5F * charge, 0.5F + 0.4F * charge);
+            CineFx.shake(base, 140, 0.06F + 0.4F * charge, 8);
+        }
+        if (t == a.charge) CineSound.at(snd("charge_normal"), head, 12F, 0.7F);
+        if (t > a.charge && t < a.turn && t % 3 == 0) cinders(rnd, 2 + (int) (6 * charge), width * 1.2, height, true);
+        // the skin cracking: sparks of rock off the chest and smoke, harder as it goes
+        if (t >= a.crack && t < a.turn) {
+            if ((t - a.crack) % 7 == 0) {
+                CineSound.at("minecraft:block.deepslate.break", base.add(0, height * 0.55, 0), 20F, 0.5F + 0.4F * crack);
+                CineFx.shake(base, 160, 0.3F + 0.8F * crack, 10);
+                debris(rnd, base.add(0, height * (0.4 + 0.3 * rnd.nextDouble()), 0).add(front.scale(width * 0.3)), 14 + (int) (26 * crack), 0.8);
+                cinders(rnd, 6, width, height * 0.7, true);
+            }
+            if (t % 6 == 0) CineFx.flash(CINDER_HOT, 0.05F + 0.12F * crack, 0.2F);
+        }
+        for (int s : ASH_STRIKES) {
+            if (t != s) continue;
+            CineFx.flash(BOLT, 0.3F + 0.3F * crack, 0.08F);
+            CineFx.shake(base, 180, 0.7F, 14);
+            CineSound.flat("minecraft:entity.lightning_bolt.thunder", 1F, 0.5F + rnd.nextFloat() * 0.3F);
+            CineSound.at("minecraft:entity.lightning_bolt.impact", base, 8F, 0.6F);
+            debris(rnd, base.add(0, 2, 0), 30, 1.0);
+        }
+        if (t == a.turn - 8) CineSound.at(snd("charge_complete"), head, 14F, 0.6F);
+        if (t == a.turn) {
+            CineFx.flash(0xFFF2DC, 1F, 0.035F);
+            CineFx.shake(base, 240, 2.0F, 70);
+            CineFx.blur(9F);
+            CineSound.flat("minecraft:entity.generic.explode", 1F, 0.3F);
+            CineSound.at(snd("stomp_attack"), base, 16F, 0.5F);
+            // the spines let go: steam off the whole length of its back
+            for (int i = 0; i < 12; i++) cinders(rnd, 10, width * 0.8, height, true);
+            debris(rnd, base.add(0, height * 0.5, 0), 160, 1.5);
+            burst(rnd, base.add(0, height * 0.5, 0), 180, 1.8, CINDER);
+        }
+        if (t == a.roar) {
+            CineSound.at(snd("roar"), head, 16F, 0.7F);
+            CineFx.shake(base, 220, 1.5F, 60);
+        }
+        if (t > a.roar && t < a.roar + TremorBeats.ROAR && t % 2 == 0) {
+            CineFx.shake(base, 200, 0.35F, 6);
+            cinders(rnd, 6, 1.4 * height, height, false);
+        }
+        if (t > a.turn && t % 3 == 0) cinders(rnd, 3, 1.6 * height, 1.2 * height, false);
+        beamCues(t, a.beam, a.beamEnd, rnd, false);
+    }
+
     private Shot ultraShot(int t) {
         double h = height;
         if (t < u.veins) {
@@ -284,6 +397,7 @@ public final class TremorScript implements CineScript {
     public void tick(SceneCtx c, int t) {
         track(c);
         RandomSource rnd = c.random(t);
+        morph(t);
         CineFx.vignette(0.6F);
         if (t == 0) CineFx.fade(0F, 0.05F);
         if (kind == TremorBeats.Kind.WAKE) wakeCues(t, rnd);
@@ -616,6 +730,7 @@ public final class TremorScript implements CineScript {
 
     @Override
     public void end(SceneCtx c) {
+        if (subjectId >= 0) TremorMorph.clear(subjectId);
         CineFx.vignette(0);
     }
 }

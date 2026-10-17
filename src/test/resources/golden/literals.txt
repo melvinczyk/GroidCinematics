@@ -863,6 +863,7 @@
 5	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
+3	.5 90 8
 4	.5 facing 
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
@@ -1811,8 +1812,6 @@
 1	GroidTzAshT
 1	GroidTzBoss
 1	GroidTzPhase
-1	GroidTzPulse
-1	GroidTzPulseCd
 1	GroidTzUltra
 4	GroidTzWalkTo
 2	GroidTzWalkToZ
@@ -3683,6 +3682,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
+1	Tremorzilla field {} not found
 1	Tricks
 2	TruePaimon
 1	Try it with a 'please' and we'll see.
@@ -4999,6 +4999,7 @@
 2	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
+1	beamTime
 1	beam_charge
 2	beam_end
 2	beam_loop
@@ -5455,8 +5456,8 @@
 7	charge
 2	chargeHit
 3	chargeLeft
-2	charge_complete
-2	charge_normal
+3	charge_complete
+3	charge_normal
 1	chariot_dead
 1	chariot_dead = 
 19	charred
@@ -5590,8 +5591,9 @@
 1	cine.groidcinematics.scylla.tide
 1	cine.groidcinematics.scylla.title
 2	cine.groidcinematics.tremor.
-1	cine.groidcinematics.tremor.bar
+2	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
+1	cine.groidcinematics.tremor.nuke
 1	cine_%s_%02d_t%03d.png
 1	cine_anim_
 1	cine_arena.png
@@ -5605,6 +5607,7 @@
 1	cine_obl_s
 1	cine_shots
 1	cine_station_
+1	cine_tremor_melt_%02d_t%03d.png
 2	cinematic
 1	circle
 1	ck
@@ -5812,6 +5815,8 @@
 3	dagger2
 1	damage
 1	damage 
+1	damage @e[type=alexscaves:tremorzilla,limit=1] 100 minecraft:player_attack by @s
+2	damage @e[type=alexscaves:tremorzilla,limit=1] 30 minecraft:player_attack by @s
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 2	damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 3	damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s
@@ -6190,7 +6195,7 @@
 21	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-44	effect give @s minecraft:resistance 100000 4 true
+45	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6335,6 +6340,8 @@
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
+1	execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ^ ^3 ^-10 facing entity @s eyes
+1	execute as @e[type=alexscaves:tremorzilla,limit=1] at @s run tp @p ~ ~ ~ facing entity @s eyes
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 6	execute at 
@@ -6691,8 +6698,8 @@
 11	gamemode spectator
 52	gamemode survival
 2	gamerule announceAdvancements false
-57	gamerule doDaylightCycle false
-64	gamerule doMobSpawning false
+58	gamerule doDaylightCycle false
+65	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
@@ -7933,6 +7940,7 @@
 1	iron_ingot
 1	irony
 1	iron|diamonds?|gold|coal|emeralds?|redstone|lapis|copper|netherite|ancient debris|obsidian|torch(?:es)?|arrows?|food|bread|steak|apples?|golden apples?|ender pearls?|pearls?|string|bones?|glowstone|quartz|potions?|scrap|ingots?|wheat|carrots?|potatoes|cobblestone|planks|logs?|gunpowder|blaze rods?|books?|tnt|rockets?
+1	irradiated
 1	irritating
 18	is
 1	is it going to rain
@@ -8699,7 +8707,7 @@
 3	minecraft:
 3	minecraft:air
 4	minecraft:ambient.basalt_deltas.loop
-6	minecraft:ambient.basalt_deltas.mood
+7	minecraft:ambient.basalt_deltas.mood
 5	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
@@ -8710,7 +8718,7 @@
 3	minecraft:anvil
 1	minecraft:arrow
 1	minecraft:ash
-18	minecraft:big_smoke_
+19	minecraft:big_smoke_
 3	minecraft:blaze_powder
 1	minecraft:blaze_rod
 2	minecraft:block.amethyst_block.break
@@ -8850,8 +8858,8 @@
 3	minecraft:event.raid.horn
 2	minecraft:fire_charge
 1	minecraft:firework_rocket
-54	minecraft:flame
-33	minecraft:generic_
+55	minecraft:flame
+34	minecraft:generic_
 1	minecraft:generic_0
 2	minecraft:generic_2
 6	minecraft:glitter_4
@@ -11340,7 +11348,11 @@
 1	tremorwalk
 1	tremorwalk_
 7	tremorzilla
-1	tremorzilla_ash
+1	tremorzilla_ash_beam_end_0
+1	tremorzilla_ash_beam_end_1
+1	tremorzilla_ash_beam_end_2
+1	tremorzilla_ash_beam_inner
+1	tremorzilla_ash_beam_outer
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
 2	tremorzilla_beam_start
@@ -11361,6 +11373,17 @@
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
 4	tremorzilla_stomp_attack
+1	tremorzilla_violet
+1	tremorzilla_violet_beam_end_0
+1	tremorzilla_violet_beam_end_1
+1	tremorzilla_violet_beam_end_2
+1	tremorzilla_violet_beam_inner
+1	tremorzilla_violet_beam_outer
+1	tremorzilla_violet_empty
+1	tremorzilla_violet_glow
+1	tremorzilla_violet_glow_powered
+1	tremorzilla_white
+1	tremorzilla_white_empty
 1	trick
 1	tricks
 2	trident

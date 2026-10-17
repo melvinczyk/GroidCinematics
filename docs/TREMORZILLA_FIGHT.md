@@ -9,9 +9,11 @@ Natural spawn: Overworld, around a survival player at least `tremorzilla_spawn_d
 rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 5.0
 (`tremorzilla_scale`).
 
-## Phases (health)
+## Forms (health)
 
-| Phase | From | Look | Changes |
+Three forms, each with its own skin, glow, beam and light:
+
+| Form | From | Look | Changes |
 |---|---|---|---|
 | 1 | full | Alex's Caves green | |
 | 2 | under 66% | charred grey (`tremorzilla_ash`) | in the world, no cutscene: it reels, smoke and ash pour off it, the hide greys in flickers, it roars, then the atomic pulse and a chain of blasts; +20% speed, unlocks grab, breath more often |

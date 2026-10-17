@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -31,14 +32,18 @@ import org.joml.Matrix4f;
  * Caves' own, recoloured). Anything not a boss draws exactly as Alex's Caves draws it.
  */
 public class TremorBossRenderer extends TremorzillaRenderer {
-    private static final ResourceLocation ASH = tex("tremorzilla_ash"), EMBER_EMPTY = tex("tremorzilla_ember_empty"), FROZEN = tex("tremorzilla_frozen");
-    private static final ResourceLocation ASH_GLOW = tex("tremorzilla_ash_glow"), ASH_GLOW_POWERED = tex("tremorzilla_ash_glow_powered");
-    private static final ResourceLocation ULTRA = tex("tremorzilla_ember");
-    private static final ResourceLocation ULTRA_GLOW = tex("tremorzilla_ember_glow");
-    private static final ResourceLocation ULTRA_GLOW_POWERED = tex("tremorzilla_ember_glow_powered");
-    private static final ResourceLocation ULTRA_BEAM_INNER = tex("tremorzilla_ember_beam_inner");
-    private static final ResourceLocation ULTRA_BEAM_OUTER = tex("tremorzilla_ember_beam_outer");
-    private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ember_beam_end_0"), tex("tremorzilla_ember_beam_end_1"), tex("tremorzilla_ember_beam_end_2")};
+    private static final ResourceLocation FROZEN = tex("tremorzilla_frozen");
+    /** Form 2: dark, violet. Form 3: ash-white. */
+    private static final ResourceLocation VIOLET = tex("tremorzilla_violet"), VIOLET_EMPTY = tex("tremorzilla_violet_empty");
+    private static final ResourceLocation VIOLET_GLOW = tex("tremorzilla_violet_glow"), VIOLET_GLOW_POWERED = tex("tremorzilla_violet_glow_powered");
+    private static final ResourceLocation VIOLET_BEAM_INNER = tex("tremorzilla_violet_beam_inner"), VIOLET_BEAM_OUTER = tex("tremorzilla_violet_beam_outer");
+    private static final ResourceLocation[] VIOLET_BEAM_END = {tex("tremorzilla_violet_beam_end_0"), tex("tremorzilla_violet_beam_end_1"), tex("tremorzilla_violet_beam_end_2")};
+    private static final ResourceLocation WHITE = tex("tremorzilla_white"), WHITE_EMPTY = tex("tremorzilla_white_empty");
+    private static final ResourceLocation WHITE_GLOW = tex("tremorzilla_ash_glow"), WHITE_GLOW_POWERED = tex("tremorzilla_ash_glow_powered");
+    private static final ResourceLocation WHITE_BEAM_INNER = tex("tremorzilla_ash_beam_inner"), WHITE_BEAM_OUTER = tex("tremorzilla_ash_beam_outer");
+    private static final ResourceLocation[] WHITE_BEAM_END = {tex("tremorzilla_ash_beam_end_0"), tex("tremorzilla_ash_beam_end_1"), tex("tremorzilla_ash_beam_end_2")};
+    /** The look whose beam is being drawn (1 violet, 2 ash-white). */
+    private int beamLook = 1;
     private static final TremorzillaBeamModel BEAM_END = new TremorzillaBeamModel();
 
     /**
@@ -62,6 +67,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             layers.set(i, new UltraGlow(this, glow));
             break;
         }
+        addLayer(new MorphLayer(this));
     }
 
     private static ResourceLocation tex(String name) {
@@ -71,10 +77,15 @@ public class TremorBossRenderer extends TremorzillaRenderer {
     @Override
     public ResourceLocation getTextureLocation(TremorzillaEntity m) {
         if (!TremorBoss.isBoss(m)) return super.getTextureLocation(m);
-        return switch (TremorBoss.look(m)) {
-            case 1 -> ASH;
-            // the spines drawn in after the beam: the spent skin
-            case 2 -> m.getClientSpikeDownAmount(1F) > 0.6F ? EMBER_EMPTY : ULTRA;
+        TremorMorph.Morph mo = TremorMorph.get(m.getId());
+        return texOf(m, mo != null ? mo.from() : TremorBoss.look(m));
+    }
+
+    /** The skin of a look: 0 green (Alex's Caves'), 1 dark violet, 2 ash-white (1 and 2 each have a spent skin with the spines drawn in), 3 frozen. */
+    private ResourceLocation texOf(TremorzillaEntity m, int look) {
+        return switch (look) {
+            case 1 -> m.getClientSpikeDownAmount(1F) > 0.6F ? VIOLET_EMPTY : VIOLET;
+            case 2 -> m.getClientSpikeDownAmount(1F) > 0.6F ? WHITE_EMPTY : WHITE;
             case 3 -> FROZEN;
             default -> super.getTextureLocation(m);
         };
@@ -92,7 +103,9 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             m.hurtTime = 0;
         }
         float k = TremorBoss.scale();
-        boolean violet = TremorBoss.ultraLook(m);
+        int look = TremorBoss.look(m);
+        boolean violet = look == 1 || look == 2;
+        beamLook = look;
         Vec3 at = m.getPosition(partial);
         Vec3 end = m.clientBeamEndPosition, prevEnd = m.prevClientBeamEndPosition;
         if (violet) {
@@ -129,7 +142,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
         shadowRadius = 4F * m.getScale() * k;
     }
 
-    /** Alex's Caves' beam, the same shape and motion, in violet. */
+    /** Alex's Caves' beam, the same shape and motion, in the phase's colour (ash-white, ember red). */
     private void violetBeam(TremorzillaEntity m, float partial, PoseStack pose, MultiBufferSource source) {
         float progress = m.getBeamProgress(partial);
         Vec3 endVec = m.getClientBeamEndPosition(partial);
@@ -163,16 +176,16 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             vertices = 4;
             if (glow && glowPass) {
                 PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, true));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? VIOLET_BEAM_INNER : WHITE_BEAM_INNER, true));
                 endAlpha = 0.5F;
             } else {
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, false));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? VIOLET_BEAM_INNER : WHITE_BEAM_INNER, false));
             }
             speed = 0.5F;
         } else {
             vertices = 8;
             if (glow) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_OUTER, glow));
+            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(beamLook == 1 ? VIOLET_BEAM_OUTER : WHITE_BEAM_OUTER, glow));
             width += 0.25F;
             speed = 1F;
             endAlpha = 0F;
@@ -196,7 +209,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             f6 = f9;
         }
         if (inner) {
-            ResourceLocation endTex = ULTRA_BEAM_END[m.tickCount / 2 % 3];
+            ResourceLocation endTex = (beamLook == 1 ? VIOLET_BEAM_END : WHITE_BEAM_END)[m.tickCount / 2 % 3];
             boolean g = glow && glowPass;
             if (g) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
             VertexConsumer ec = source.getBuffer(ACRenderTypes.getTremorzillaBeam(endTex, g));
@@ -223,26 +236,56 @@ public class TremorBossRenderer extends TremorzillaRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, TremorzillaEntity m, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
-            int look = TremorBoss.look(m);
-            if (look == 0 || look == 3 && !TremorBoss.isUltra(m) && TremorBoss.phase(m) < 2) {
-                green.render(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch);
+            TremorMorph.Morph mo = TremorBoss.isBoss(m) ? TremorMorph.get(m.getId()) : null;
+            if (mo == null) {
+                glow(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch, TremorBoss.look(m), 1F);
                 return;
             }
-            float alpha = Mth.sin(age * 0.2F) * 0.15F + 0.6F;
+            // mid-crossfade: the old glow dies away as the new one comes up
+            float p = mo.progress();
+            if (p < 0.98F) glow(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch, mo.from(), 1F - p);
+            if (p > 0.02F) glow(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch, mo.to(), p);
+        }
+
+        private void glow(PoseStack pose, MultiBufferSource buffers, int light, TremorzillaEntity m, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch, int look, float mul) {
+            if (look == 0 || look == 3) {
+                if (mul > 0.5F || look == 3) green.render(pose, buffers, light, m, limbSwing, limbSwingAmount, partial, age, headYaw, headPitch);
+                return;
+            }
+            float alpha = (Mth.sin(age * 0.2F) * 0.15F + 0.6F) * mul;
             float spikes = m.getClientSpikeDownAmount(partial);
             int overlay = LivingEntityRenderer.getOverlayCoords(m, 0F);
-            VertexConsumer normal = buffers.getBuffer(ACRenderTypes.getEyesAlphaEnabled(look == 2 || look == 3 && TremorBoss.isUltra(m) ? (m.isPowered() ? ULTRA_GLOW_POWERED : ULTRA_GLOW) : (m.isPowered() ? ASH_GLOW_POWERED : ASH_GLOW)));
+            boolean violet = look == 1;
+            VertexConsumer normal = buffers.getBuffer(ACRenderTypes.getEyesAlphaEnabled(violet ? (m.isPowered() ? VIOLET_GLOW_POWERED : VIOLET_GLOW) : (m.isPowered() ? WHITE_GLOW_POWERED : WHITE_GLOW)));
             getParentModel().renderToBuffer(pose, normal, light, overlay, 1F, 1F, 1F, alpha);
             if (spikes > 0) {
                 VertexConsumer spike = normal;
                 if (AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get()) {
                     PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-                    spike = buffers.getBuffer(ACRenderTypes.getTremorzillaBeam(look == 1 ? ASH_GLOW_POWERED : ULTRA_GLOW_POWERED, true));
+                    spike = buffers.getBuffer(ACRenderTypes.getTremorzillaBeam(violet ? VIOLET_GLOW_POWERED : WHITE_GLOW_POWERED, true));
                 }
                 getParentModel().showSpikesBasedOnProgress(spikes, 0F);
-                getParentModel().renderToBuffer(pose, spike, light, overlay, 1F, 1F, 1F, 1F);
+                getParentModel().renderToBuffer(pose, spike, light, overlay, 1F, 1F, 1F, mul);
                 getParentModel().showAllSpikes();
             }
+        }
+    }
+
+    /** The skin crossfade: the look being turned into, drawn over the one it is leaving at the scene's progress. */
+    private static final class MorphLayer extends RenderLayer<TremorzillaEntity, TremorzillaModel> {
+        private final TremorBossRenderer parent;
+
+        MorphLayer(TremorBossRenderer parent) {
+            super(parent);
+            this.parent = parent;
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, TremorzillaEntity m, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
+            TremorMorph.Morph mo = TremorMorph.get(m.getId());
+            if (mo == null || mo.progress() <= 0.01F || !TremorBoss.isBoss(m)) return;
+            VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(parent.texOf(m, mo.to())));
+            getParentModel().renderToBuffer(pose, vc, light, LivingEntityRenderer.getOverlayCoords(m, 0F), 1F, 1F, 1F, mo.progress());
         }
     }
 }
