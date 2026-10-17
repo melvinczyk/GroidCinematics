@@ -78,6 +78,14 @@ The True Paimon at a third of his life:
 Config (`openHand`): `paimon`, `paimonStrength`. Dev: `/groid paimon status | true | echo | move <royal|rush|horizon|blink|comet|halo|kneel|phantoms|ash> | phase <1-3> | ash | reborn`.
 Film: `./gradlew runClient -Pautoshot=paimon` (or `paimonbody`), frames in `run/screenshots/paimon_*.png`.
 
+## Scenes and newer workings (2026-10-16, `claude/paimon-2`)
+- **Scenes** (`openhand/paimon/PaimonScenes`, client `client/PaimonScripts`; wordless, title cards only): **The Door** (170 t) when the True Paimon is first raised
+  before the Mansion; **Rebirth** (130 t) when a full-strength altar raises an Echo; **Ash** (150 t) at the True Paimon's final fall (not for `/kill` or the void).
+  He is held still during the Door and Rebirth through `PaimonEntity.held` (read by the realm stand-in's tick hook). Dev: `/groid paimon scene door|rebirth|ash`.
+- **Starfall Chain** (second phase, 6+ blocks, 1 in 3): he rises and three times a falling blade marks where you stand, then he comes down on it.
+- **Crown Breaker** (any phase): whoever is 3.5+ blocks above him within 22 is met level, a blade is drawn over them, and they are struck back down.
+- Film: `./gradlew runClient -Pautoshot=paimonscenes`.
+
 ## Not built / open
 - **His original effects.** The look the owner wants is his mod's shader pipeline (`PaimonEntropyRenderer`, `attack.frag`, Cosmic Entropy's `ShaderProgram`/`RenderTarget`/`GlState`).
   Both mods are MIT, but copying their decompiled code into this repo was blocked by the session's safety check and needs the owner's explicit go-ahead.

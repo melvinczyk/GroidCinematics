@@ -24,6 +24,7 @@ public final class WopBoot {
 
     private static final class Client {
         static void init(IEventBus modBus) {
+            com.groid.cinematics.openhand.paimon.client.PaimonScripts.register();
             modBus.register(com.groid.cinematics.openhand.paimon.wop.client.PaimonClientRegistration.class);
             modBus.register(com.groid.cinematics.openhand.paimon.wop.client.fx.entropy.PaimonEntropyDriver.Resources.class);
             for (Class<?> c : new Class<?>[]{com.groid.cinematics.openhand.paimon.wop.client.PaimonClientEvents.class,

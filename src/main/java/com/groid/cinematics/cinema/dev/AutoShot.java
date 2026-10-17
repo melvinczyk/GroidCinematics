@@ -328,7 +328,8 @@ public final class AutoShot {
             return;
         }
         if (MODE.startsWith("paimon")) {
-            LoreShots.paimonPlan(MODE.equals("paimonbody"));
+            if (MODE.equals("paimonscenes")) LoreShots.paimonScenesPlan();
+            else LoreShots.paimonPlan(MODE.equals("paimonbody"));
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

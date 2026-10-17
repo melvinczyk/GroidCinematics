@@ -18,7 +18,9 @@ public enum MoveId {
    FINAL_SENTENCE(1, 260, 1800, "fractured_heaven", "Fractured Heaven — Cathedral Rupture", true),
    // GROID: new workings of ours, on his framework and visuals
    SEVERING_STEPS(0, 50, 150, "severing_steps", "Severing Steps", false),
-   THRONE_GRASP(1, 44, 240, "throne_grasp", "Throne's Grasp", false);
+   THRONE_GRASP(1, 44, 240, "throne_grasp", "Throne's Grasp", false),
+   STARFALL_CHAIN(1, 82, 260, "starfall_chain", "Starfall Chain", false),
+   CROWN_BREAKER(0, 28, 90, "crown_breaker", "Crown Breaker", false);
 
    public final int phase;
    public final int duration;

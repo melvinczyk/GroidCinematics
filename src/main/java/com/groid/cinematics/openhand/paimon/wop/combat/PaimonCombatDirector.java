@@ -140,6 +140,17 @@ public final class PaimonCombatDirector {
                      }
                   }
 
+                  // GROID: whoever climbs out of reach is struck down
+                  if (target.getY() - this.boss.getY() > 3.5D && distance <= 22.0D && this.cooldowns.getOrDefault(MoveId.CROWN_BREAKER, 0) <= 0) {
+                     this.start(MoveId.CROWN_BREAKER);
+                     return;
+                  }
+
+                  if (this.boss.secondPhase() && distance >= 6.0D && this.cooldowns.getOrDefault(MoveId.STARFALL_CHAIN, 0) <= 0 && this.boss.getRandom().nextInt(3) == 0) {
+                     this.start(MoveId.STARFALL_CHAIN);
+                     return;
+                  }
+
                   // GROID: whoever keeps away is not let go: his new workings come first at range
                   if (distance >= 9.0D && this.cooldowns.getOrDefault(MoveId.SEVERING_STEPS, 0) <= 0) {
                      this.start(MoveId.SEVERING_STEPS);
@@ -388,7 +399,11 @@ public final class PaimonCombatDirector {
             break;
          case SEVERING_STEPS:                       // GROID: the new workings
          case THRONE_GRASP:
+         case CROWN_BREAKER:
             var10000 = PaimonCombatDirector.Role.MELEE;
+            break;
+         case STARFALL_CHAIN:
+            var10000 = PaimonCombatDirector.Role.AERIAL;
             break;
          default:
             throw new IncompatibleClassChangeError();
@@ -596,7 +611,7 @@ public final class PaimonCombatDirector {
 
       if (id.phase > 0 && !this.boss.secondPhase()) {
          this.waitTicks = this.fast(10);
-      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP) {
+      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP && id != MoveId.STARFALL_CHAIN && id != MoveId.CROWN_BREAKER) {
          this.waitTicks = this.fast(10);
       } else {
          if (this.current != null) {
