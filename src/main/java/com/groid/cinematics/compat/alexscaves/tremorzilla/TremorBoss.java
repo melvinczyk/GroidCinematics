@@ -200,7 +200,12 @@ public final class TremorBoss {
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof TremorzillaEntity m) || !(m.level() instanceof ServerLevel level) || !isBoss(m)) return;
         dropBar(m);
-        if (!CineConfig.on(CineConfig.TREMORZILLA) || inScene(m)) return;
+        Vec3 grave = m.position();
+        if (!CineConfig.on(CineConfig.TREMORZILLA)) {
+            nuke(level, grave);
+            return;
+        }
+        if (inScene(m)) return;
         TremorBeats.Death b = new TremorBeats.Death();
         CORPSES.put(m, level.getGameTime() + b.melt);
         float yaw = faceYaw(level, m);
@@ -216,8 +221,19 @@ public final class TremorBoss {
                 meltFx(level, m.position(), m.getBbWidth());
                 TremorAttacks.chain(level, m, 14, 3);
             }
-        }, () -> skyDone(level));
+        }, () -> {
+            skyDone(level);
+            // the scene is over: now they run
+            nuke(level, grave);
+        });
         scene.setSubject(m);
+    }
+
+    /** Alex's Caves' own nuclear bomb lit where it fell: its fuse is its 300 ticks, fifteen seconds (the sirens go off by themselves). */
+    private static void nuke(ServerLevel level, Vec3 at) {
+        level.addFreshEntity(new com.github.alexmodguy.alexscaves.server.entity.item.NuclearBombEntity(level, at.x, at.y + 1, at.z));
+        for (ServerPlayer p : level.players())
+            if (p.distanceToSqr(at) < 256 * 256) p.displayClientMessage(Component.translatable("cine.groidcinematics.tremor.nuke").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true);
     }
 
     @SubscribeEvent

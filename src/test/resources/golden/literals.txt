@@ -5555,6 +5555,7 @@
 2	cine.groidcinematics.tremor.
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
+1	cine.groidcinematics.tremor.nuke
 1	cine_%s_%02d_t%03d.png
 1	cine_anim_
 1	cine_arena.png
