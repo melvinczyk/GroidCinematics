@@ -22,8 +22,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The Tremorzilla's only natural spawn: the Overworld, around a survival player at least
  * {@link CineConfig#TREMORZILLA_SPAWN_DISTANCE} blocks from world spawn, a 1 in {@link CineConfig#TREMORZILLA_SPAWN_CHANCE}
- * chance a minute, never with another boss Tremorzilla within 512 blocks. It rises 80 to 120 blocks off, on the deep ocean floor
- * (natural spawns only; the command may use any floor), and {@link TremorBoss} crowns it (the Kaiju Rises).
+ * chance a minute, never with another boss Tremorzilla within 512 blocks. It rises 44 to 58 blocks off (inside a scene's range, so the player sees it come), on the deep ocean floor
+ * (natural spawns only; the command may use any floor), and {@link TremorBoss} crowns it: a natural spawn plays the sea scene.
  */
 public final class TremorSpawner {
     private static final ResourceLocation TYPE = new ResourceLocation("alexscaves", "tremorzilla");
@@ -57,7 +57,7 @@ public final class TremorSpawner {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(TYPE);
         if (type == null) return null;
         for (int tries = 0; tries < 12; tries++) {
-            double a = rnd.nextDouble() * Math.PI * 2, r = 80 + rnd.nextDouble() * 40;
+            double a = rnd.nextDouble() * Math.PI * 2, r = 44 + rnd.nextDouble() * 14;
             int x = (int) (p.getX() + Math.cos(a) * r), z = (int) (p.getZ() + Math.sin(a) * r);
             if (!level.hasChunkAt(new BlockPos(x, 0, z))) continue;
             if (deepOceanOnly && !level.getBiome(new BlockPos(x, level.getSeaLevel() - 20, z)).is(BiomeTags.IS_DEEP_OCEAN)) continue;
@@ -66,6 +66,7 @@ public final class TremorSpawner {
             Entity e = type.spawn(level, new BlockPos(x, y, z), MobSpawnType.EVENT);
             if (e instanceof TremorzillaEntity t) {
                 t.setAge(0);
+                if (deepOceanOnly) t.getPersistentData().putBoolean(TremorBoss.SEA, true);
                 return t;
             }
         }

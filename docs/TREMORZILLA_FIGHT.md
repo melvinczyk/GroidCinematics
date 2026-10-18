@@ -5,10 +5,11 @@ Needs Alex's Caves only; nothing depends on the angrytremorzilla addon (it was r
 
 ## Spawn and size
 
-Natural spawn: Overworld, around a survival player at least `tremorzilla_spawn_distance` (5000) blocks from spawn, only where it would
-rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 3.5
-(`tremorzilla_scale`; it was 5.0 until 0.86.0). It is the **Fledgling**: Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`).
-Its death blast ends in the `tremor_awaken` scene: black, two eyes open far off, Dagonzilla awake.
+Two ways in. **Natural:** Overworld, around a survival player at least `tremorzilla_spawn_distance` (5000) blocks from spawn, only where
+it would rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute; it is tagged `GroidTzSea` and plays the sea scene.
+**Egg:** Alex's Caves' own way, kept as it is (its egg hatches only in a nuke, into a baby); any wild adult (the hatchling grown, a
+spawn egg, `/summon`) is crowned and plays the land scene, or the sea scene if it stands in deep water. `/groid tremor spawn` ignores the
+biome. Scale 3.5 (`tremorzilla_scale`). It is the **Fledgling**: Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`).
 
 ## Phases (health)
 
@@ -23,17 +24,29 @@ The look rides a scoreboard team (`groid_tz_ash`, `groid_tz_ultra`, `groid_tz_st
 
 ## Scenes
 
-Only two cutscenes (`TremorBeats`, `client/TremorScript`):
+Rebuilt in 0.88.0 (`TremorBeats`, server `TremorBoss`, client `client/TremorScript`). Nothing is drawn into the world: everything seen is
+Alex's Caves' Tremorzilla doing it (walk, roars, spines, charge and its **real beam**, fired and aimed on cue by `TremorBeam`), plus one
+motion of ours, the death, posed on its own model (`client/TremorActing`, through the renderer's model).
 
-- **It Rises** (`tremor_wake`): the ground shakes, cracks open in green light, its spines break the surface and it climbs out of
-  the earth (the renderer sinks the model by what is left to climb), roars, lights its spines tail to head and throws its breath
-  level across the land; the horizon goes up in a mushroom cloud.
-- **Ultra** (`tremor_ultra`): bowed and steaming, red cracks through the grey, the light gathering in its chest, a nuclear pulse
-  dome, then red: the roar and a red breath into the sky.
+- **Land** (`tremor_wake`): footfalls shake the ground in the haze before it is seen; a foot comes down by the lens; it walks out of
+  its dust (from 26 blocks back), the camera low, tilting up the whole height of it; it stops, looks down (its growl), roars; the spines
+  light tail to head; its beam sweeps the land to its left, wide of whoever it faces.
+- **Sea** (`tremor_sea`): still water; its lit spines cut the surface and come at the camera; it stands up waist-deep, the sea pouring
+  off it, roars, charges, and its beam crosses the sea, the far water boiling. The water line is found above it, so it works in any
+  ocean (and in AutoShot's basin).
+- **Ultra** (`tremor_ultra`): the reel, smoke, the red through the grey in flickers while the spines charge red, the atomic pulse with
+  Alex's Caves' own mushroom cloud, the roar, the red beam into the sky.
+- **Death** (`tremor_death`): the killing blow is held off (1 health, invulnerable) so its real beam still works: it reels, roars at the
+  sky, the spines sputter, a last breath chokes in its jaw, its knees go and it falls onto its right side; the light runs out of it. Then
+  it dies for real (loot and kill credit from the blow).
+- **The Drowned Father** (`tremor_awaken`): the frame cleared to black (no world at all), and Ben's Titans' own Dagonzilla head in it:
+  its glow texture on the head alone, so only the eyes light; they crack, flicker, open (its own blink moves the lids), narrow on the
+  viewer; its roar. Sets `DagonAwake`. Without Ben's Titans two plain eyes stand in (`compat/benstitans/client/DagonEyes`).
+- **Meltdown**: 15 seconds after that scene (`TremorBeats.MELTDOWN`), the body lying as it fell: siren every 5 s, an action-bar count,
+  the spines flickering back on faster and faster, steam and light, popping blasts, then Alex's Caves' nuclear explosion at the size of
+  its own bomb (`nuclear_explosion_size_modifier`; no crater when `mobGriefing` is off).
 
-Death has no cutscene: held standing, it roars, the core runs away (light, steam, Alex's Caves' siren, popping blasts) and after
-130 ticks it goes up in Alex's Caves' own nuclear explosion (size 1; no crater when `mobGriefing` is off) and a chain of 14 blasts.
-It stays killable: Immortality is refused and nothing here makes it invulnerable outside scenes and the ash turn.
+The turn to ash at two thirds is still played in the fight, no cutscene.
 
 ## Moves (`TremorAttacks`)
 
@@ -60,7 +73,7 @@ ash glow are our recolours of the earlier violet set. Credit them wherever the p
 
 ## Autoshot
 
-`./gradlew runClient -Pautoshot=tremor`: summoned on the ground and filmed rising as a viewer, then the camera goes spectator and
-plays each move straight off `/groid tremor move <tail|stomp|rush|grab|beam|roar>` at an iron golem it cannot hurt, from spots
-that follow it; the ash turn, the Ultra scene, Ultra moves, the death blast. Frames `run/screenshots/tremor_*`.
+`./gradlew runClient -Pautoshot=tremor`: the land scene, Ultra, death, the eyes, the meltdown and the blast (frames
+`run/screenshots/cine_tremor_*` and `tremor_*`). `tremorsea`: the sea scene in a 160-block basin built on the flat world.
+`tremorawaken`: straight to the death. `tremormoves`: every move off `/groid tremor move` at an iron golem.
 `tremorwalk` and `tremorside` are kept for the footsteps.
