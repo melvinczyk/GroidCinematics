@@ -51,7 +51,7 @@ public final class ConfigScreen extends Screen {
     private EditBox capBox;
     private final List<String[]> capHits = new ArrayList<>();
     private int capMatches;
-    private static final int CAP_LIST_W = 320, CAP_LINE = 12, CAP_LINES = 8;
+    private static final int CAP_LIST_W = 340, CAP_LINE = 12, CAP_LINES = 8;
 
     /** One line of the list: a header (with a box that sets its whole group, for moves) or a setting. */
     private static final class Row {
@@ -196,7 +196,7 @@ public final class ConfigScreen extends Screen {
             rows.add(header("All armor moves", "moves.*armor."));
             rows.add(header("All weapon moves", "moves.*weapon."));
         }
-        if (filter.isEmpty() && tab.equals("Boss fights")) rows.add(capHeader("Add a boss to the damage caps", "search any mob...", "Add", null));
+        if (filter.isEmpty() && tab.equals("Boss fights")) rows.add(capHeader("Add a boss", "search any mob...", "Add", null));
         for (var e : entries) {
             if (!matches(e)) continue;
             String group = e.category();
@@ -310,7 +310,10 @@ public final class ConfigScreen extends Screen {
             boolean over = mx >= x && mx < x + CAP_LIST_W && my >= ly && my < ly + CAP_LINE;
             if (over) g.fill(x - 1, ly, x + CAP_LIST_W + 1, ly + CAP_LINE, 0x66FFFFFF);
             boolean done = hit[2].equals("1");
-            g.drawString(font, font.plainSubstrByWidth(hit[1] + "  " + hit[0] + (done ? "  (capped)" : ""), CAP_LIST_W - 4), x + 2, ly + 2, done ? 0x808080 : 0xE0E0E0);
+            String name = hit[1] + (done ? " (capped)" : "");
+            g.drawString(font, font.plainSubstrByWidth(name, CAP_LIST_W - 4), x + 2, ly + 2, done ? 0x808080 : 0xE0E0E0);
+            int nw = font.width(name) + 8;
+            if (nw < CAP_LIST_W - 40) g.drawString(font, font.plainSubstrByWidth(hit[0], CAP_LIST_W - 4 - nw), x + 2 + nw, ly + 2, 0x707070);
         }
         if (capMatches > capHits.size()) g.drawString(font, (capMatches - capHits.size()) + " more: type more of the name", x + 2, y + capHits.size() * CAP_LINE + 2, 0x909090);
         g.pose().popPose();
@@ -561,7 +564,7 @@ public final class ConfigScreen extends Screen {
             if (y >= viewTop - 1 && y + ROW <= viewBottom + 1) {
                 if (r.entry == null) {
                     g.fill(viewLeft - 2, y + 2, viewRight, y + h - 1, 0x55303050);
-                    g.drawString(font, r.label, viewLeft + 2, y + 7, 0xFFD166);
+                    g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? Math.max(20, r.main.getX() - viewLeft - 10) : viewRight - viewLeft - 8), viewLeft + 2, y + 7, 0xFFD166);
                 } else {
                     g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? r.main.getX() - viewLeft - 8 : viewRight - viewLeft - 8), viewLeft + 2, y + 7, r.entry.restart() ? 0xFFD166 : 0xE0E0E0);
                     if (!canEdit) g.drawString(font, values.getOrDefault(r.entry.path(), ""), viewRight - 120, y + 7, 0xA0A0A0);

@@ -1,12 +1,11 @@
 488	
 544	 
-12	  
+11	  
 1	    
 1	          
 1	   (got 
 3	   (wanted 
 1	  '
-1	  (capped)
 1	  (not addressed: it would ignore this without 'wisp')
 12	  ->  
 1	  ->  nevermind=
@@ -72,6 +71,7 @@
 1	 (an operator can run /wisp voice setup).
 1	 (base 
 1	 (bond 
+1	 (capped)
 1	 (in another world)
 1	 (last 
 1	 (nearest 
@@ -1253,7 +1253,7 @@
 1	Acropolis at 
 2	ActiveEffects
 1	Add
-1	Add a boss to the damage caps
+1	Add a boss
 1	Add it to the pile.
 1	Added 
 1	Affixes: 
