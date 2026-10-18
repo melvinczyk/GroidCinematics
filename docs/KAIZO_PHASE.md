@@ -36,3 +36,20 @@ Health is the Roaring Knight's (700), not the Kaizo Knight's 3000.
 - `client/`: `KaizoClient` (state, music, Nova), `KaizoLayers` (blue glow, rainbow trail, Rapid Cut doubles; the renderer is `RoaringCineRenderer`), `KaizoBossBar`.
 - Config `kaizo` (cinematics.toml) turns the phase off. Dev: `/groid roaring health <percent>`, `./gradlew runClient -Pautoshot=roaringkaizo`.
 - The assets are bielgg_spells' (textures under `assets/roaring/textures/entities` so the Roaring mod's renderers find them by name).
+
+## The armor (0.86.0)
+
+The Roaring Knight's armor looks and behaves as bielgg_spells' does, on our own items (`roaring_*`; ids unchanged, so worlds keep them), and the
+Kaizo Knight's set is added (`kaizo_*`). Code: `compat/roaring/armor` (`RoaringArmor` helpers, `RoaringArmorEvents`), `compat/roaring/armor/client`
+(renderer, glow/halo/afterimage layers, the levitating stance, the hidden player parts, the bar, the parry key).
+
+| | Roaring set | Kaizo set |
+|---|---|---|
+| Look | bielgg's model: articulated legs, glow and halo, a trail; the full set floats cross-legged (Player Animator stance) | same model, blue |
+| Unbreakable | yes | yes |
+| Dark damage (the Knight's) | -35 / -60 / -45 / -35% per piece | twice that |
+| Full set | Guard: a 30 s charge (bar on screen) turns the next blow into the dark: nullified, Shaded for 5 s | Parry: use key, 1 s, melee denied (knocked back), projectiles reflected; 4 s cooldown (bar) |
+| Our powers | Dark Step, Roaring, Knives, Shade (unchanged) | the same |
+| Obtained | as before | smithing: a Roaring piece + Living Shadow + the Kaizo template; the template drops when a Knight is killed after its change |
+
+Left out: Shadow Spell Power / Resist, Max Mana and the spell slot (Iron's Spellbooks).

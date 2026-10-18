@@ -39,6 +39,7 @@ public final class KaizoSync {
 
     public static void register() {
         CHANNEL.registerMessage(0, State.class, State::encode, State::decode, State::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(2, ParryRequest.class, (m, b) -> {}, b -> new ParryRequest(), ParryRequest::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(1, Visual.class, (m, b) -> b.writeByte(m.id()), b -> new Visual(b.readByte()), Visual::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
@@ -109,6 +110,17 @@ public final class KaizoSync {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             NetworkEvent.Context c = ctx.get();
             c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.compat.roaring.kaizo.client.KaizoClient.visual(id)));
+            c.setPacketHandled(true);
+        }
+    }
+
+    /** The Kaizo set's wearer pressed use: a parry (the server decides whether they may). */
+    public record ParryRequest() {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            NetworkEvent.Context c = ctx.get();
+            c.enqueueWork(() -> {
+                if (c.getSender() != null) com.groid.cinematics.compat.roaring.armor.RoaringArmorEvents.tryActivateKaizoParry(c.getSender());
+            });
             c.setPacketHandled(true);
         }
     }

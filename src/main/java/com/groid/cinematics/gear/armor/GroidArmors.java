@@ -40,6 +40,8 @@ public final class GroidArmors {
     public static final List<ArmorSet> SETS = List.of(
             new ArmorSet("harbinger", "cataclysm", new ResourceLocation("cataclysm", "the_harbinger"), WITHERITE, 48, APEX, TOUGHNESS, 0.15F, 0.35F, true, true),
             new ArmorSet("roaring", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, TOUGHNESS, 0.2F, 0.25F, true, true),
+            // the Roaring armor made over (smithing, with the template the Knight drops when it dies changed): the Kaizo Knight's
+            new ArmorSet("kaizo", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, TOUGHNESS, 0.2F, 0F, true, true),
             new ArmorSet("paladin", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0.25F, true, true),
             // the Paladin's armor as Orion wore it cursed (black and red) and as the Paladin of Justice (white and gold): the same model and stats
             // and power, his other two textures; reached by the transform recipe ({@link ArmorVariantRecipe}), never dropped
@@ -83,6 +85,12 @@ public final class GroidArmors {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.gear.armor.client.GroidArmorRenderer::renderArm);
             com.groid.cinematics.gear.armor.power.client.PowerClient.init(modBus);
         });
+    }
+
+    /** A set's smithing template (null for a set that has none, or whose mod is absent). */
+    public static Item template(String setId) {
+        for (Map.Entry<ArmorSet, RegistryObject<Item>> e : TEMPLATES.entrySet()) if (e.getKey().id().equals(setId)) return e.getValue().get();
+        return null;
     }
 
     /** Helvar's ledger (null without Block Factory's Bosses). */
