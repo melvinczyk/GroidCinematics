@@ -384,7 +384,7 @@ public final class CineNetwork {
                 if (p == null) return;
                 var r = com.groid.cinematics.core.config.ConfigSync.apply(p, path, value);
                 CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new ConfigResult(path, r.ok(), r.message(), r.value(), r.restart()));
-                if (r.ok() && path.startsWith("moves.*")) com.groid.cinematics.core.config.ConfigSync.open(p);   // many lines moved at once: the screen is sent fresh
+                if (r.ok() && (path.startsWith("moves.*") || path.equals("caps.add") || path.equals("caps.remove"))) com.groid.cinematics.core.config.ConfigSync.open(p);   // many lines moved at once: the screen is sent fresh
             });
             ctx.get().setPacketHandled(true);
         }
