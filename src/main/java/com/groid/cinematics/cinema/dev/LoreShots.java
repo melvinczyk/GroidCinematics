@@ -1816,6 +1816,27 @@ final class LoreShots {
             }
             return true;
         });
+        AutoShot.step((mc, p) -> {   // a move's flat 10 damage on a sturdy zombie, with the wearer hitting for 8, 80 and 800 a swing
+            var level = p.serverLevel();
+            var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            z.moveTo(p.getX(), p.getY(), p.getZ() + 6);
+            z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100000);
+            z.setHealth(100000F);
+            level.addFreshEntity(z);
+            var atk = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            double was = atk.getBaseValue();
+            for (double hit : new double[] {1, 8, 80, 800}) {
+                atk.setBaseValue(hit);
+                p.getPersistentData().remove("GroidPowerHit");
+                float before = z.getHealth();
+                com.groid.cinematics.gear.armor.power.Powers.hit(p, z, 10F, p.position(), 0, 0);
+                GroidCinematics.LOG.info("[autoshot] power scaling: wearer hits for {} -> a flat 10 move did {} (x{})", hit, before - z.getHealth(),
+                        com.groid.cinematics.gear.armor.power.Powers.scale(p));
+            }
+            atk.setBaseValue(was);
+            z.discard();
+            return true;
+        });
         // the Possessed Paladin falls (summoned awake, the director quiet): his template and, sometimes, a piece
         cmd("groid paladin quiet on", "summon legendary_monsters:posessed_paladin 0.5 -60 12.5 {ForgeData:{GroidCineWoken:1b}}");
         AutoShot.wait(60);

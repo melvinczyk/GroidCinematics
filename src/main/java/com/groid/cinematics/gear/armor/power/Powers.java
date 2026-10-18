@@ -1,5 +1,6 @@
 package com.groid.cinematics.gear.armor.power;
 
+import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.gear.armor.GroidArmorItem;
 import com.groid.cinematics.core.net.CineNetwork;
 import com.groid.cinematics.cinema.scene.SceneManager;
@@ -245,7 +246,14 @@ public final class Powers {
     /** A blow by the wearer's move: counts as theirs (kills, loot, aggro), through the last blow's grace, pushed away from {@code from}. */
     public static boolean hit(Player p, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
-        if (!v.hurt(p.damageSources().playerAttack(p), dmg)) return false;
+        boolean hurt;
+        MOVE_HIT = true;   // this blow is a move's, not the wearer's own swing: it must not be taken for how hard they hit
+        try {
+            hurt = v.hurt(p.damageSources().playerAttack(p), dmg * scale(p));
+        } finally {
+            MOVE_HIT = false;
+        }
+        if (!hurt) return false;
         Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
         away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
         if (push > 0 || lift > 0) {
@@ -253,6 +261,45 @@ public final class Powers {
             v.hurtMarked = true;
         }
         return true;
+    }
+
+    private static boolean MOVE_HIT;
+    private static final String HIT = "GroidPowerHit", HIT_AT = "GroidPowerHitAt";
+
+    /**
+     * How many times its written number a move hits for: how hard the wearer hits against the hit the numbers were written for
+     * ({@link CineConfig#POWER_REFERENCE}), never less than once. How hard they hit is the larger of their attack damage and their last blow in the
+     * past minute (which has every affix and critical in it).
+     */
+    public static float scale(Player p) {
+        if (!CineConfig.POWER_SCALING.get()) return 1F;
+        double hit = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        CompoundTag t = p.getPersistentData();
+        if (t.contains(HIT) && p.level().getGameTime() - t.getLong(HIT_AT) < 1200) hit = Math.max(hit, t.getFloat(HIT));
+        return (float) Math.min(Math.max(1.0, hit / CineConfig.POWER_REFERENCE.get()), CineConfig.POWER_MAX.get());
+    }
+
+    /** The wearer's own swing, last in line (every affix and critical already in it): remembered for {@link #scale}. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void swung(LivingHurtEvent e) {
+        if (MOVE_HIT || !(e.getSource().getEntity() instanceof ServerPlayer p) || !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                || e.getSource().getDirectEntity() != p || e.getAmount() <= 0F) return;
+        CompoundTag t = p.getPersistentData();
+        t.putFloat(HIT, e.getAmount());
+        t.putLong(HIT_AT, p.level().getGameTime());
+    }
+
+    /** The moves that are an entity's damage, not {@link #hit}'s (the Paladin's blades, the Harbinger's beams, the Nameless Guardian's blades) scale the same. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
+    public static void scaled(LivingHurtEvent e) {
+        if (MOVE_HIT || e.getEntity().level().isClientSide) return;
+        var src = e.getSource();
+        Entity direct = src.getDirectEntity();
+        Player w = null;
+        if (direct != null && direct != src.getEntity() && direct.getPersistentData().hasUUID(OWN)) w = e.getEntity().level().getPlayerByUUID(direct.getPersistentData().getUUID(OWN));
+        else if (src.getEntity() instanceof Player pl && direct != pl && !src.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && POWERS.containsKey(worn(pl))) w = pl;
+        if (w == null || !isFoe(w, e.getEntity())) return;
+        e.setAmount(e.getAmount() * scale(w));
     }
 
     /** What the wearer is aiming at within {@code range}: a foe under the crosshair (generously), else null. */

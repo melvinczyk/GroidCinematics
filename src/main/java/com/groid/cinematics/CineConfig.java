@@ -29,6 +29,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE;
     public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
+    public static final ForgeConfigSpec.BooleanValue POWER_SCALING;
+    public static final ForgeConfigSpec.DoubleValue POWER_REFERENCE, POWER_MAX;
     public static final ForgeConfigSpec.IntValue PALE_MIN_HEAT, PALE_COOLDOWN;
     public static final ForgeConfigSpec.DoubleValue PALE_HEALTH, PALE_DAMAGE, PALE_DRAIN;
     public static final ForgeConfigSpec.DoubleValue BANNER_HEALTH, BANNER_DAMAGE, DRUM_RANGE, RIDER_DEBT_HEARTS;
@@ -277,6 +279,13 @@ public final class CineConfig {
         HELVAR = b.comment("Helvar: the Ledger of the Kept (walking into his hall), Not Yet (his first life ends), Entered (his death).",
                         "Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.")
                 .define("helvar", true);
+        b.pop();
+        b.push("armor_powers");
+        POWER_SCALING = b.comment("The boss armors' moves hit for a flat number, written for a player who hits for about 'powerReference' a swing. On: each move's damage is multiplied by how hard the wearer really hits (the larger of their attack damage and their last blow in the past minute, after every affix and critical), so a move stays the same fraction of a normal hit at any strength. Off: the flat numbers.")
+                .define("powerScaling", true);
+        POWER_REFERENCE = b.comment("The hit, in damage, the moves' flat numbers are written for (a diamond sword with a little strength). A wearer who hits for this much or less gets the flat numbers; one who hits for ten times it gets ten times the move.")
+                .defineInRange("powerReference", 8.0, 1.0, 1000.0);
+        POWER_MAX = b.comment("The most a move's damage can be multiplied by.").defineInRange("powerMax", 10000.0, 1.0, 1.0E7);
         b.pop();
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")

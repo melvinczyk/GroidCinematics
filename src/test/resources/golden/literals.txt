@@ -1825,6 +1825,8 @@
 1	GroidPale
 2	GroidPhase
 3	GroidPlinth
+2	GroidPowerHit
+1	GroidPowerHitAt
 1	GroidPowerOf
 1	GroidPursuer
 1	GroidPursuerFor
@@ -3622,6 +3624,7 @@
 1	The ash is falling and the ground's shaking. Something pale is coming. I'd run, but it rides faster.
 1	The banner chance (helvarBannerChance) is this many times as likely in the Nether.
 1	The best. Don't tell the others.
+1	The boss armors' moves hit for a flat number, written for a player who hits for about 'powerReference' a swing. On: each move's damage is multiplied by how hard the wearer really hits (the larger of their attack damage and their last blow in the past minute, after every affix and critical), so a move stays the same fraction of a normal hit at any strength. Off: the flat numbers.
 1	The brand breaks.
 1	The captain's last voyage is over.
 1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
@@ -3651,6 +3654,7 @@
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
+1	The hit, in damage, the moves' flat numbers are written for (a diamond sword with a little strength). A wearer who hits for this much or less gets the flat numbers; one who hits for ten times it gets ten times the move.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
 1	The hound is dead. The master is not.
@@ -3663,6 +3667,7 @@
 1	The mask is cracking. He split himself to rule better, and it shows.
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
+1	The most a move's damage can be multiplied by.
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The post-Enforcer mechanics 
 1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
@@ -4166,6 +4171,7 @@
 1	[autoshot] paladin drop: {}
 1	[autoshot] paladin filmed
 1	[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}
+1	[autoshot] power scaling: wearer hits for {} -> a flat 10 move did {} (x{})
 1	[autoshot] remnant filmed
 1	[autoshot] roaring look filmed
 1	[autoshot] scylla filmed
@@ -4807,7 +4813,7 @@
 1	armor_crit
 1	armor_low
 1	armor_pierce
-2	armor_powers
+3	armor_powers
 1	armor_repair_pack
 1	armor_spare
 1	armor_test
@@ -9868,6 +9874,9 @@
 1	power.groidcinematics.helvar.too_few
 1	power.groidcinematics.line
 1	power.groidcinematics.worn
+1	powerMax
+1	powerReference
+1	powerScaling
 1	power_%s_%d_t%02d.png
 1	power_harbinger_jet_t
 1	power_helvar_harvest_t
