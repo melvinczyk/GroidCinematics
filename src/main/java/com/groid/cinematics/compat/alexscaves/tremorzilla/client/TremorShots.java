@@ -213,6 +213,34 @@ public final class TremorShots {
         AutoShot.wait(30);
     }
 
+    /**
+     * Dev: AutoShot's {@code tremoregg} mode: the player sets a Tremorzilla egg down on the floor in front of them (a real placement, so
+     * the summoning sees it), the egg cracks and bursts (frames {@code tremor_*}), and the boss's rise plays.
+     */
+    public static void eggPlan() {
+        setup();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "item replace entity @s weapon.mainhand with alexscaves:tremorzilla_egg");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (G + 1) + " " + (Z + 6) + ".5 180 40");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.core.BlockPos floor = new net.minecraft.core.BlockPos(X, G, Z + 3);
+            var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(floor).add(0, 0.5, 0), net.minecraft.core.Direction.UP, floor, false);
+            var r = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            GroidCinematics.LOG.info("[autoshot] egg set down: {}", r);
+            return true;
+        });
+        int[] n = {0};
+        for (int i = 0; i < 6; i++) grabAfter(n, 14);
+        TremorBeats.Wake w = new TremorBeats.Wake();
+        AutoShot.shots(TremorBeats.WAKE, every(10, w.end - 4, 24));
+        AutoShot.waitScene(TremorBeats.WAKE);
+        AutoShot.wait(20);
+        GroidCinematics.LOG.info("[autoshot] tremor egg filmed");
+    }
+
     /** Dev: AutoShot's {@code tremorawaken} mode: summoned, then killed at once: its death, the eyes, the meltdown and the blast. */
     public static void awakenPlan() {
         setup();

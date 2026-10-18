@@ -7,8 +7,10 @@ Needs Alex's Caves only; nothing depends on the angrytremorzilla addon (it was r
 
 Two ways in. **Natural:** Overworld, around a survival player at least `tremorzilla_spawn_distance` (5000) blocks from spawn, only where
 it would rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute; it is tagged `GroidTzSea` and plays the sea scene.
-**Egg:** Alex's Caves' own way, kept as it is (its egg hatches only in a nuke, into a baby); any wild adult (the hatchling grown, a
-spawn egg, `/summon`) is crowned and plays the land scene, or the sea scene if it stands in deep water. `/groid tremor spawn` ignores the
+**Egg** (`TremorEgg`): a Tremorzilla egg set down by a player summons the boss: it shakes and cracks for 4 seconds, the ground
+trembling, then bursts into a grown Tremorzilla facing whoever set it down, which plays the land scene (the sea scene in deep water).
+Alex's Caves' own hatching (only in a nuke, into a baby) is never reached. Any other wild adult (a spawn egg, `/summon`) is crowned
+the same way. `/groid tremor spawn` ignores the
 biome. Scale 3.5 (`tremorzilla_scale`). It is the **Fledgling**: Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`).
 
 ## Phases (health)
@@ -94,5 +96,6 @@ ash glow are our recolours of the earlier violet set. Credit them wherever the p
 `./gradlew runClient -Pautoshot=tremor`: the land scene, Ultra, death, the eyes, the meltdown and the blast (frames
 `run/screenshots/cine_tremor_*` and `tremor_*`). `tremorsea`: the sea scene in a 160-block basin built on the flat world.
 `tremorswim`: the sea scene, then it hunts the player across the basin from pillar to pillar (frames `tremor_*`, its speed in the log).
+`tremoregg`: the player sets an egg down, it hatches, the rise plays.
 `tremorawaken`: straight to the death. `tremormoves`: every move off `/groid tremor move` at an iron golem.
 `tremorwalk` and `tremorside` are kept for the footsteps.
