@@ -14,9 +14,14 @@ public final class PowerTips {
     private PowerTips() {}
 
     public static void append(String set, boolean headOnly, List<Component> tip) {
+        append(set, set, headOnly, tip);
+    }
+
+    /** {@code look} is the set's own name where it is another set's colours (Orion's, the Paladin of Justice's), which names its own moves. */
+    public static void append(String set, String look, boolean headOnly, List<Component> tip) {
         ArmorPower power = Powers.get(set);
         if (power == null) return;
-        String p = "power.groidcinematics." + set;
+        String p = "power.groidcinematics." + (net.minecraft.locale.Language.getInstance().has("power.groidcinematics." + look + ".1") ? look : set);
         tip.add(Component.translatable(headOnly ? "power.groidcinematics.worn" : "power.groidcinematics.full_set").withStyle(ChatFormatting.GOLD));
         for (int s = 0; s < Powers.SLOTS; s++)
             if (power.has(s))

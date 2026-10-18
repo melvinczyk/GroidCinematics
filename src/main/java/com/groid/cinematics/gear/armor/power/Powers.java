@@ -104,6 +104,9 @@ public final class Powers {
         public final Map<String, Object> data = new HashMap<>();
         String wornWas = "";
         String loop = "";
+        /** The move that began last, and the move whose delayed part is running now (so a blow later in a move is still that move's). */
+        public String move = "";
+        String running;
 
         @SuppressWarnings("unchecked")
         public <T> T get(String key) {
@@ -111,7 +114,7 @@ public final class Powers {
         }
     }
 
-    private record Task(long at, Runnable run) {}
+    private record Task(long at, Runnable run, String move) {}
 
     public static Use use(Player p) {
         return USES.computeIfAbsent(p.getUUID(), k -> new Use());
@@ -148,7 +151,12 @@ public final class Powers {
         Use u = use(p);
         long now = p.level().getGameTime();
         if (now < u.ready[slot]) return;
-        if (!power.use(p, slot, u)) return;
+        String before = u.move;
+        u.move = "armor." + look(p) + "." + MoveDamage.SLOTS[slot];
+        if (!power.use(p, slot, u)) {
+            u.move = before;
+            return;
+        }
         int cd = power.cooldown(slot);
         u.ready[slot] = now + cd;
         CineNetwork.send(p, new CineNetwork.PowerCd(slot, cd));
@@ -176,7 +184,7 @@ public final class Powers {
 
     /** {@code r} runs {@code delay} ticks from now, if the wearer is still alive then. */
     public static void at(ServerPlayer p, int delay, Runnable r) {
-        use(p).tasks.add(new Task(p.level().getGameTime() + Math.max(0, delay), r));
+        use(p).tasks.add(new Task(p.level().getGameTime() + Math.max(0, delay), r, activeMove(p)));
     }
 
     /** Plays {@code anim} (player_animation/*.json) on the wearer, for everyone who can see them. */
@@ -215,9 +223,41 @@ public final class Powers {
             if (o.distanceToSqr(at) < radius * radius * 4) CineNetwork.send(o, new CineNetwork.PowerShake(at, radius, magnitude, ticks));
     }
 
-    /** Marks something a move made (a projectile, a beam) as the wearer's: it never strikes them. */
+    /** The move the wearer is in the middle of (its delayed parts count too), by its key in {@link MoveDamage}. */
+    public static String activeMove(Player p) {
+        Use u = USES.get(p.getUUID());
+        return u == null ? "" : u.running != null ? u.running : u.move;
+    }
+
+    /** The look of the set worn: its own name (the Paladin's armor is also Orion's and the Paladin of Justice's), else its power's. */
+    public static String look(Player p) {
+        return p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GroidArmorItem head && worn(p).equals(head.set().power()) ? head.set().id() : worn(p);
+    }
+
+    public static java.util.Set<String> ids() {
+        return POWERS.keySet();
+    }
+
+    private static final String MOVE = "GroidPowerMove", WRITTEN = "GroidPowerWritten";
+
+    /** What a blow of {@code move} comes to for {@code p}: its share of their real hit if the config sets one, else {@code written} as it scales. */
+    public static float damage(Player p, String move, float written) {
+        float pct = MoveDamage.percent(move);
+        return pct >= 0 ? pct / 100F * realHit(p) : written * scale(p);
+    }
+
+    /** Marks something a move made (a projectile, a beam) as the wearer's: it never strikes them, and it is that move's. */
     public static <E extends Entity> E own(E e, Player p) {
         e.getPersistentData().putUUID(OWN, p.getUUID());
+        e.getPersistentData().putString(MOVE, activeMove(p));
+        // what the move wrote into the entity as its damage (Legendary Monsters' blades, shields and daggers all have one): a boss mod's entity
+        // deals that plus a share of the target's maximum health, which must not be what is scaled
+        try {
+            var m = e.getClass().getMethod("getDamage");
+            if (m.getReturnType() == float.class) e.getPersistentData().putFloat(WRITTEN, (Float) m.invoke(e));
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // an entity with no damage of its own to read: its blows are taken as they come
+        }
         return e;
     }
 
@@ -249,7 +289,7 @@ public final class Powers {
         boolean hurt;
         MOVE_HIT = true;   // this blow is a move's, not the wearer's own swing: it must not be taken for how hard they hit
         try {
-            hurt = v.hurt(p.damageSources().playerAttack(p), dmg * scale(p));
+            hurt = v.hurt(p.damageSources().playerAttack(p), damage(p, activeMove(p), dmg));
         } finally {
             MOVE_HIT = false;
         }
@@ -320,17 +360,36 @@ public final class Powers {
         p.getPersistentData().put(HITS, list);
     }
 
-    /** The moves that are an entity's damage, not {@link #hit}'s (the Paladin's blades, the Harbinger's beams, the Nameless Guardian's blades) scale the same. */
+    /** Legendary Monsters' own damage types (its ghosts: the blades, shields, pillars and daggers). */
+    private static boolean legendary(net.minecraft.world.damagesource.DamageSource src) {
+        return src.typeHolder().unwrapKey().map(k -> k.location().getNamespace().equals("legendary_monsters")).orElse(false);
+    }
+
+    /**
+     * The moves that are an entity's damage, not {@link #hit}'s (the Paladin's blades, the Harbinger's beams, the Nameless Guardian's blades) scale the
+     * same. Legendary Monsters' entities deal their written damage plus 3% of the target's maximum health on every touch (MathUtils.entityBasedHpDamage):
+     * that share is taken out, so what is scaled is the move's own number, and an entity that only exists to be seen (written damage 0: the shields,
+     * which the move swings for itself) strikes nothing.
+     */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
     public static void scaled(LivingHurtEvent e) {
         if (MOVE_HIT || e.getEntity().level().isClientSide) return;
         var src = e.getSource();
         Entity direct = src.getDirectEntity();
         Player w = null;
-        if (direct != null && direct != src.getEntity() && direct.getPersistentData().hasUUID(OWN)) w = e.getEntity().level().getPlayerByUUID(direct.getPersistentData().getUUID(OWN));
-        else if (src.getEntity() instanceof Player pl && direct != pl && !src.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && POWERS.containsKey(worn(pl))) w = pl;
+        if (direct != null && !(direct instanceof Player) && ownMove(direct)) w = e.getEntity().level().getPlayerByUUID(direct.getPersistentData().getUUID(OWN));
+        else if (src.getEntity() instanceof Player pl && !src.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && POWERS.containsKey(worn(pl))) w = pl;
         if (w == null || !isFoe(w, e.getEntity())) return;
-        e.setAmount(e.getAmount() * scale(w));
+        String move = direct != null && direct.getPersistentData().contains(MOVE) ? direct.getPersistentData().getString(MOVE) : activeMove(w);
+        float amount = e.getAmount();
+        boolean boss = legendary(src);
+        if (direct != null && direct.getPersistentData().contains(WRITTEN)) amount = direct.getPersistentData().getFloat(WRITTEN);
+        else if (boss) amount = Math.max(0F, amount - e.getEntity().getMaxHealth() * 0.03F);
+        if (boss && amount <= 0.05F) {
+            e.setCanceled(true);
+            return;
+        }
+        e.setAmount(damage(w, move, amount));
     }
 
     /** What the wearer is aiming at within {@code range}: a foe under the crosshair (generously), else null. */
@@ -393,7 +452,14 @@ public final class Powers {
             Task t = u.tasks.get(i);
             if (now >= t.at) {
                 u.tasks.remove(i);
-                if (p.isAlive()) t.run.run();
+                if (p.isAlive()) {
+                    u.running = t.move;
+                    try {
+                        t.run.run();
+                    } finally {
+                        u.running = null;
+                    }
+                }
             } else i++;
         }
         if (!p.isAlive()) u.tasks.clear();
@@ -439,6 +505,28 @@ public final class Powers {
                 && POWERS.containsKey(worn(w)) && (isAlly(w, v) || v instanceof Player && !isFoe(w, v))) {
             e.setCanceled(true);
             return;
+        }
+        // Legendary Monsters' moves (the blades, shields, pillars, daggers) strike for their written damage plus 3% of the target's maximum health and leave Soul
+        // Fracture on it (20% off its maximum health a stack): against a boss that is a share of its health, not damage. The wearer's moves do not: the mod's
+        // hit is cancelled before it lands (so it applies nothing) and the move's own written damage, scaled, is struck in its place.
+        if (legendary(e.getSource()) && !MOVE_HIT) {
+            Player w = e.getSource().getEntity() instanceof Player pl && (direct == pl || ownMove(direct)) ? pl
+                    : direct != null && ownMove(direct) ? v.level().getPlayerByUUID(direct.getPersistentData().getUUID(OWN)) : null;
+            if (w != null && POWERS.containsKey(worn(w)) && isFoe(w, v)) {
+                float amount = direct != null && direct.getPersistentData().contains(WRITTEN) ? direct.getPersistentData().getFloat(WRITTEN)
+                        : Math.max(0F, e.getAmount() - v.getMaxHealth() * 0.03F);
+                String move = direct != null && direct.getPersistentData().contains(MOVE) ? direct.getPersistentData().getString(MOVE) : activeMove(w);
+                e.setCanceled(true);
+                if (amount > 0.05F) {
+                    MOVE_HIT = true;
+                    try {
+                        v.hurt(w.damageSources().playerAttack(w), damage(w, move, amount));
+                    } finally {
+                        MOVE_HIT = false;
+                    }
+                }
+                return;
+            }
         }
         if (owner == null) return;
         Player p = v.level().getPlayerByUUID(owner);

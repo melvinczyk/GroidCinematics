@@ -679,5 +679,13 @@
   "item.groidcinematics.holy_leggings": "Paladin of Justice's Cuisses",
   "item.groidcinematics.holy_boots": "Paladin of Justice's Sabatons",
   "item.groidcinematics.orion_armor.tooltip": "The Fractured Omen's armor.",
-  "item.groidcinematics.holy_armor.tooltip": "Armor of the Paladin of Justice."
+  "item.groidcinematics.holy_armor.tooltip": "Armor of the Paladin of Justice.",
+  "power.groidcinematics.orion.1": "Phantom Daggers",
+  "power.groidcinematics.orion.2": "Fractured Omen",
+  "power.groidcinematics.orion.3": "Soul Bulwark",
+  "power.groidcinematics.orion.passive": " The trapped soul rallies when you fall low",
+  "power.groidcinematics.holy.1": "Soul Rend",
+  "power.groidcinematics.holy.2": "Fractured Omen",
+  "power.groidcinematics.holy.3": "Soul Bulwark",
+  "power.groidcinematics.holy.passive": " The trapped soul rallies when you fall low"
 }

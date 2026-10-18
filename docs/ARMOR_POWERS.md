@@ -78,6 +78,28 @@ As shares of a real hit today (written number / 8): Roaring 50-175%; Helvar 125-
 (ember moves 100-160%); Ouros about 90%; Boros about 45%; Lux 40-325%; Realm 100-225%; Paladin's blades 150%. The Harbinger's and Nameless
 Guardian's are their mods' own projectile damage, scaled the same way.
 
+### Per-move damage (`config/groidcinematics-moves.json`)
+
+Each move of the armors and the boss weapons has a line in `config/groidcinematics-moves.json` (written the first time, new moves added on later
+runs; `/groid moves reload` reads it again, `/groid moves list` shows what is set). `-1` leaves the move's written numbers (which already scale with the
+wearer's real hit); a number makes **every blow of that move** deal that percent of the wearer's real hit (80 is four fifths of one, 250 two and a half).
+Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux enforcer`) and
+`weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
+(set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
+
+Legendary Monsters' blades, shields, pillars and daggers add 3% of the target's maximum health to every touch and leave Soul Fracture (-20% maximum
+health a stack) on it. That is a share of a boss's health, not damage, so for the wearer it is cancelled at the attack event and the move's own written
+damage is struck in its place (`Powers.attacked`).
+
+### The Possessed Paladin's moves by look
+
+- **Possessed Paladin** (blue): Soul Rend (a line of blades and blades falling on the aimed foe), Fractured Omen (a backflip, rings of blades where it lands,
+  Resistance and Strength), Soul Bulwark (two rings of shields sweep out: every foe in reach is struck once, at 80% of a real hit, and thrown clear; Resistance III).
+- **Orion's** (black and red): the primary is the red Phantom Daggers volley (three, four and three daggers, thrown at the aimed foe, coming back to the hand)
+  instead of Rend; Omen's blades and Bulwark's shields are the mod's red ones.
+- **Paladin of Justice's** (white and gold): the Possessed Paladin's moves with gold light (end-rod and glow particles) and a bell where Rend lands, where
+  Omen lands and where Bulwark opens. The mod's blades stay blue; the gold is ours.
+
 ### Making a set
 
 Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux) is made at a smithing table from

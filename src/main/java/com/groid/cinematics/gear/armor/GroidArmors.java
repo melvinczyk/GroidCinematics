@@ -77,6 +77,8 @@ public final class GroidArmors {
         modBus.addListener(GroidArmors::tab);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(GroidArmors.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.armor.power.Powers.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.armor.power.MoveDamage.class);
+        com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.gear.armor.power.MoveDamage::command);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.gear.armor.client.GroidArmorRenderer::renderArm);
             com.groid.cinematics.gear.armor.power.client.PowerClient.init(modBus);

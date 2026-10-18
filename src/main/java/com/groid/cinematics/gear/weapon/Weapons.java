@@ -117,7 +117,12 @@ public final class Weapons {
         long now = p.level().getGameTime();
         Long ready = u.get(cd);
         if (ready != null && now < ready) return false;
-        if (!art.use(p, stack, form, move, u)) return false;
+        String before = u.move;
+        u.move = "weapon." + id(stack).getPath() + "." + form + "." + move;
+        if (!art.use(p, stack, form, move, u)) {
+            u.move = before;
+            return false;
+        }
         int ticks = art.cooldown(form, move);
         u.data.put(cd, now + ticks);
         CineNetwork.send(p, new CineNetwork.WeaponCd(key(stack), move, ticks));

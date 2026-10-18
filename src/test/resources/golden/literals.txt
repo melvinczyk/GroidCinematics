@@ -1,6 +1,6 @@
-455	
+458	
 540	 
-9	  
+10	  
 1	    
 1	          
 1	   (got 
@@ -112,6 +112,7 @@
 1	 400 minecraft:player_attack by @s
 1	 70 
 4	 <- '
+1	 = 
 1	 = {
 1	 Also 
 1	 And 
@@ -144,6 +145,7 @@
 1	 You won't get it at a table: books from loot or trades only.
 1	 [clear all]
 1	 [open menu]
+1	 [z%d lost %.0f, knocked %.1f]
 1	 \\"
 1	 \\\\| 
 3	 \\\\|\\\\| 
@@ -371,6 +373,7 @@
 1	 more things
 1	 more were left out as already meaning something else (see --clashes)
 1	 more.
+1	 move(s) set, the rest as written
 2	 named 
 1	 near you.
 1	 nearly full.
@@ -522,7 +525,7 @@
 1	$checked
 1	$whitelisted
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
-6	%
+7	%
 1	% more
 1	%)
 1	%,.2f
@@ -811,7 +814,7 @@
 1	--thanks
 1	--threads
 1	--why
-132	.
+139	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -868,7 +871,7 @@
 1	...Okay. You said it. That means something, coming from you.
 1	...are we?
 1	.0
-1	.1
+2	.1
 17	.5
 53	.5 
 1	.5 -60 20.5
@@ -911,7 +914,7 @@
 1	.part
 4	.passive
 1	.pdb
-67	.png
+68	.png
 1	.rise
 2	.sub
 1	.switch
@@ -1020,6 +1023,7 @@
 1	3%
 1	34
 1	3D field dimensions
+1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
 2	3rd
 4	4
 1	41
@@ -1096,7 +1100,7 @@
 1	> PATTERN .............. WITHER
 1	> STABILITY ............ @
 1	> UNIT ................. PROTOTYPE 01
-17	?
+18	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 4	@
@@ -1745,6 +1749,7 @@
 1	Green it is. Don't call me a slime.
 1	Green. Cosy. A bit creeper, but cosy.
 1	Groid Tremorzilla Ash
+2	Groid Tremorzilla Boss
 2	Groid Tremorzilla Ultra
 1	Groid ledger
 1	GroidAlpha
@@ -1825,8 +1830,10 @@
 1	GroidPale
 2	GroidPhase
 3	GroidPlinth
-3	GroidPowerHits
-1	GroidPowerOf
+4	GroidPowerHits
+2	GroidPowerMove
+2	GroidPowerOf
+1	GroidPowerWritten
 1	GroidPursuer
 1	GroidPursuerFor
 1	GroidPursuerLeaving
@@ -3084,6 +3091,7 @@
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
 1	Passengers
 1	Patched. Mostly.
+1	Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the 
 1	Phantom Procession
 1	Pick items in the other tabs.
 1	Pick items to declare junk from a menu
@@ -3593,7 +3601,7 @@
 1	The Titan of the sea is down.
 1	The Tithe: a telegraphed blow that also wears down the armour it hits (\\"every blade you break gives my power back as dust\\"). Off by default; it costs players gear.
 1	The Treacherous Candles of the Sanctums kept him down. Whoever lit them, they're out now.
-1	The Tremorzilla as an apex boss: every wild adult is the angrytremorzilla addon's Ultimate form, bigger, faster in water, with a normal and an
+1	The Tremorzilla as an apex boss: every wild adult is the boss form, bigger, faster in water, with a normal and an
 1	The True Azazel (his body, in the Maze): the Sleeper Wakes (his mask used on him), the choice (Bow or Refuse), two phases and the Hand Opens (his death).
 1	The True Azazel: his body and his mind together. This is the Teacher. The Underzealots worship him down here.
 1	The True Paimon
@@ -4145,7 +4153,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-48	[autoshot] done
+49	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -4165,6 +4173,8 @@
 1	[autoshot] lux filmed
 1	[autoshot] maledictus filmed
 1	[autoshot] monstrosity charter filmed
+1	[autoshot] moves {}/{} did:{}  it threw {}
+1	[autoshot] moves {}/{}: real hit {}, move file says {}%
 1	[autoshot] obliterator filmed
 1	[autoshot] obliterator freed filmed twice
 1	[autoshot] paladin drop: {}
@@ -4251,6 +4261,7 @@
 1	[cine] knight failed to draw
 1	[cine] ledger: {}
 1	[cine] line {}.{} at scene tick {}
+1	[cine] move damage read again: 
 1	[cine] no Azazel clips in {}
 1	[cine] no animations at {}
 1	[cine] no blur for the cutscene: {}
@@ -4295,6 +4306,8 @@
 1	[cine] true azazel phase {} at {}
 1	[cine] true azazel wakes at {}
 1	[cine] watching '{}' from tick {}
+1	[cine] {} could not be read ({}): moves keep their written numbers
+1	[cine] {} could not be written: {}
 1	[cine] {} unhit for {} min: reset at {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
@@ -4447,7 +4460,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-22	_
+23	_
 2	_1.png
 1	_1_found
 1	_1_front.png
@@ -4470,9 +4483,9 @@
 2	_b.png
 1	_behind
 1	_black
-2	_boots
+3	_boots
 2	_c
-3	_chestplate
+4	_chestplate
 1	_emissive.png
 1	_epic
 1	_fight.png
@@ -4483,11 +4496,12 @@
 1	_glow.png
 1	_green
 1	_happy
-2	_helmet
+3	_helmet
+1	_help
 1	_hold_fp.png
 1	_hold_front.png
 1	_hold_side.png
-2	_leggings
+3	_leggings
 1	_open.png
 1	_orange
 1	_out.png
@@ -4699,7 +4713,6 @@
 1	and ventory
 1	andesite
 1	angry
-3	angrytremorzilla
 2	anim
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
@@ -4810,6 +4823,10 @@
 1	armer
 5	armor
 1	armor armour netherite
+3	armor.
+1	armor.holy.third
+1	armor.orion.third
+1	armor.paladin.third
 1	armor_after
 1	armor_crit
 1	armor_low
@@ -4817,8 +4834,9 @@
 3	armor_powers
 1	armor_repair_pack
 1	armor_spare
-1	armor_test
+2	armor_test
 1	armor_variant
+2	armormoves
 2	armorpowers
 3	armour
 3	army
@@ -5895,6 +5913,7 @@
 1	cya
 5	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
+1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
 2	d_apex
 2	d_ash
 2	d_dust
@@ -6289,7 +6308,7 @@
 21	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-44	effect give @s minecraft:resistance 100000 4 true
+45	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6723,6 +6742,7 @@
 3	forty
 1	forty five
 5	four
+1	fourth
 2	fov
 3	fr
 1	fr fr
@@ -6790,10 +6810,10 @@
 1	game
 44	gamemode creative
 14	gamemode spectator
-54	gamemode survival
+55	gamemode survival
 2	gamerule announceAdvancements false
 58	gamerule doDaylightCycle false
-66	gamerule doMobSpawning false
+67	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
@@ -6856,6 +6876,7 @@
 1	get them
 1	get these
 1	get those
+1	getDamage
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
@@ -7262,6 +7283,7 @@
 1	groidcine_sky
 1	groidcine_veil
 31	groidcinematics
+1	groidcinematics-moves.json
 5	groidcinematics:
 1	groidcinematics:azazel_fx
 10	groidcinematics:charred_knight
@@ -7608,7 +7630,7 @@
 1	holding 
 1	hollow
 1	holm
-4	holy
+8	holy
 12	home
 3	homie
 1	hone
@@ -7971,7 +7993,6 @@
 1	immortal_rank_
 3	immortal_stage
 3	immortal_wake
-1	immortality
 1	imo
 4	impact
 1	impaling
@@ -8067,21 +8088,21 @@
 43	item
 1	item info
 1	item replace entity @s armor.chest with 
-1	item replace entity @s armor.chest with groidcinematics:
+2	item replace entity @s armor.chest with groidcinematics:
 1	item replace entity @s armor.chest with hadean_breathe:enforcer_chestplate
 2	item replace entity @s armor.chest with minecraft:air
 1	item replace entity @s armor.chest with minecraft:netherite_chestplate
 1	item replace entity @s armor.feet with 
-1	item replace entity @s armor.feet with groidcinematics:
+2	item replace entity @s armor.feet with groidcinematics:
 1	item replace entity @s armor.feet with hadean_breathe:enforcer_boots
 2	item replace entity @s armor.feet with minecraft:air
 1	item replace entity @s armor.feet with minecraft:netherite_boots
-2	item replace entity @s armor.head with groidcinematics:
+3	item replace entity @s armor.head with groidcinematics:
 1	item replace entity @s armor.head with hadean_breathe:enforcer_hood
 1	item replace entity @s armor.head with minecraft:air
 1	item replace entity @s armor.head with minecraft:netherite_helmet
 1	item replace entity @s armor.legs with 
-1	item replace entity @s armor.legs with groidcinematics:
+2	item replace entity @s armor.legs with groidcinematics:
 1	item replace entity @s armor.legs with hadean_breathe:enforcer_leggings
 1	item replace entity @s armor.legs with minecraft:air
 1	item replace entity @s armor.legs with minecraft:diamond_leggings
@@ -8212,6 +8233,7 @@
 1	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\\"Envoy of Helvar\\",distance=..60]
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
+1	kill @e[type=!minecraft:player,type=!minecraft:zombie]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 27	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
@@ -8242,7 +8264,7 @@
 5	kill @e[type=minecraft:item]
 1	kill @e[type=minecraft:skeleton]
 1	kill @e[type=minecraft:wither]
-4	kill @e[type=minecraft:zombie]
+5	kill @e[type=minecraft:zombie]
 1	kill @e[type=netherman:azazel_human]
 1	kill count
 1	kill:
@@ -8369,7 +8391,7 @@
 5	left_wing
 2	left_wing2
 3	legend
-21	legendary_monsters
+22	legendary_monsters
 14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
@@ -8467,7 +8489,7 @@
 1	linux-
 1	linux-x86-64
 1	lisp
-1	list
+2	list
 1	list bosses i beaten
 1	list my bosses
 1	list waypoints
@@ -8834,7 +8856,7 @@
 29	minecraft:block.beacon.deactivate
 21	minecraft:block.beacon.power_select
 43	minecraft:block.bell.resonate
-5	minecraft:block.bell.use
+6	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
@@ -9087,6 +9109,8 @@
 1	mountain
 4	mouth
 5	move
+1	moves
+1	moves_
 2	mowed
 1	mrak
 1	mraks
@@ -9569,7 +9593,7 @@
 2	organize
 1	organized
 1	origin
-7	orion
+11	orion
 5	os.arch
 6	os.name
 10	ossuary
@@ -9649,7 +9673,7 @@
 2	paint
 2	pair
 4	pal
-22	paladin
+25	paladin
 1	paladin_arena
 1	paladin_arena.png
 1	paladin_backflip
@@ -9869,7 +9893,7 @@
 2	pounce
 1	pours
 1	power
-1	power.groidcinematics.
+2	power.groidcinematics.
 1	power.groidcinematics.full_set
 1	power.groidcinematics.helvar.ledger_given
 1	power.groidcinematics.helvar.too_few
@@ -9889,6 +9913,7 @@
 1	prefix
 1	preview
 1	previous
+2	primary
 1	printProgress
 1	printRealtime
 1	printSpecial
@@ -10029,7 +10054,7 @@
 1	recovery
 5	red
 1	red_mushroom
-1	red_soul_flame
+2	red_soul_flame
 1	red_tulip
 2	refill
 1	refill my
@@ -10053,7 +10078,7 @@
 1	relic_found
 1	relics
 1	relight
-2	reload
+3	reload
 2	remains
 1	remark
 1	remarking
@@ -10630,7 +10655,7 @@
 1	soul_speed
 1	soul_strike
 1	soul_strike_red
-1	soul_sword_daggers
+2	soul_sword_daggers
 1	soul_sword_jump
 1	soul_sword_omen_slash
 1	soul_sword_smash
@@ -10920,7 +10945,6 @@
 1	sunrise
 1	sunset
 3	sup
-1	super_new
 2	supplies
 1	suppressBlank
 1	suppressNonSpeechTokens
@@ -11227,7 +11251,7 @@
 7	things
 1	things you told me
 6	think
-3	third
+5	third
 3	thirty
 24	this
 1	this 
@@ -11390,7 +11414,7 @@
 1	tp @s 0.5 -60 0.5 0 10
 35	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
-4	tp @s 0.5 -60 0.5 180 10
+5	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
 1	tp @s 0.5 -60 0.5 90 -55
 1	tp @s 0.5 -60 0.5 90 10
@@ -11488,7 +11512,7 @@
 1	tremorzilla_scale
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
-4	tremorzilla_stomp_attack
+5	tremorzilla_stomp_attack
 1	trick
 1	tricks
 2	trident
@@ -11574,8 +11598,8 @@
 1	ui.groidcinematics.kings_domain
 1	ui.groidcinematics.phase_two
 1	ui.groidcinematics.silence
+1	ultimate
 1	ultimate_cast
-1	ultimate_tremorzilla
 2	ultra
 1	ultra_slash_prepare
 6	um
@@ -11786,6 +11810,8 @@
 1	we made it
 1	we're
 3	weapon
+2	weapon.
+1	weapon.<item>.<form>.<move>. /groid moves reload applies changes.
 1	weapon.groidcinematics.
 1	weapon.groidcinematics.header
 3	weapon.groidcinematics.line
@@ -11797,6 +11823,7 @@
 1	weapon_helvar_turn_t
 2	weapons
 3	wear
+1	wearer's real hit (their last few blows, every buff in them), 250 two and a half times it. armor.<set>.<primary|ultimate|third|fourth>, 
 2	wearing
 1	weasel
 1	weasp

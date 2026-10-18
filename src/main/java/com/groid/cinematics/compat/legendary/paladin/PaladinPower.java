@@ -46,14 +46,48 @@ public final class PaladinPower extends ArmorPower {
     @Override
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
-        return slot == Powers.PRIMARY ? rend(level, p) : slot == Powers.ULTIMATE ? omen(level, p, u) : shields(level, p);
+        String look = Powers.look(p);
+        boolean red = look.equals("orion"), gold = look.equals("holy");
+        if (slot == Powers.PRIMARY) return red ? volley(level, p) : rend(level, p, gold);
+        return slot == Powers.ULTIMATE ? omen(level, p, u, gold) : shields(level, p, red, gold);
+    }
+
+    /** Orion's colours: the Omen's red blades, daggers and shields (his armor's look picks them, see {@link Powers#look}). */
+    static boolean red(ServerPlayer p) {
+        return Powers.look(p).equals("orion");
+    }
+
+    /** The Paladin of Justice's: the same moves in gold light (the mod's blades are blue; the light and the bell are ours). */
+    static boolean gold(ServerPlayer p) {
+        return Powers.look(p).equals("holy");
+    }
+
+    /** A burst of gold light at {@code at} with a bell, for the Paladin of Justice's moves. */
+    static void light(ServerLevel level, Vec3 at, int n, double spread) {
+        level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.6, at.z, n, spread, 0.6, spread, 0.04);
+        level.sendParticles(ParticleTypes.GLOW, at.x, at.y + 0.4, at.z, n / 2, spread, 0.5, spread, 0.02);
+        Powers.sound(level, at, "minecraft:block.bell.use", 1.1F, 1.5F);
     }
 
     /**
-     * Soul Bulwark: the curse's own soul shields rise round the wearer, two rings of them, and sweep outward, cutting whatever they pass
-     * through; while they stand the wearer is hard to hurt.
+     * Orion's primary, in place of Soul Rend: the Omen's red Phantom Daggers, three volleys (three, four and three daggers, thrown at what they
+     * look at, which come back to the hand).
      */
-    private static boolean shields(ServerLevel level, ServerPlayer p) {
+    private static boolean volley(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "soul_sword_daggers");
+        LivingEntity target = Powers.aimed(p, 32);
+        Powers.at(p, PaladinMoves.beat(12), () -> PaladinMoves.daggers(level, p, target, 3, 30, 8F * PaladinMoves.WEIGHT, true));
+        Powers.at(p, PaladinMoves.beat(30), () -> PaladinMoves.daggers(level, p, target, 4, 30, 8F * PaladinMoves.WEIGHT, true));
+        Powers.at(p, PaladinMoves.beat(32), () -> PaladinMoves.daggers(level, p, target, 3, 30, 8F * PaladinMoves.WEIGHT, true));
+        return true;
+    }
+
+    /**
+     * Soul Bulwark: the curse's own soul shields rise round the wearer, two rings of them, and sweep outward; while they stand the wearer is hard to
+     * hurt. The rings throw back everything they pass: each foe is struck once as the nearer ring reaches it and knocked clear (the blow is the
+     * move's, by default 80% of a real hit, see {@code groidcinematics-moves.json}). The shields themselves are for the eye.
+     */
+    private static boolean shields(ServerLevel level, ServerPlayer p, boolean red, boolean gold) {
         Powers.anim(p, "paladin_shield");
         Powers.sound(level, p.position(), "legendary_monsters:soul_shield_smash", 1.2F, 0.9F);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 4, 2));
@@ -68,16 +102,26 @@ public final class PaladinPower extends ArmorPower {
                     double out = i * Math.PI * 2 / n + ring * 0.2;
                     float yawRad = (float) (out - 1 + Math.PI / 2);
                     double r = 1.2 + ring * 0.8;
-                    level.addFreshEntity(Powers.own(new SoulShieldEntity(level, c.x + Math.cos(out) * r, c.y, c.z + Math.sin(out) * r, yawRad, ring * 6, p, BLADE,
-                            0, 0, 0, true, false), p));
+                    level.addFreshEntity(Powers.own(new SoulShieldEntity(level, c.x + Math.cos(out) * r, c.y, c.z + Math.sin(out) * r, yawRad, ring * 6, p, 0F,
+                            0, 0, 0, true, red), p));
                 }
             }
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.x, c.y + 1, c.z, 30, 1.2, 0.6, 1.2, 0.05);
+            level.sendParticles(red ? PaladinMoves.particle("red_soul_flame", ParticleTypes.SOUL_FIRE_FLAME) : ParticleTypes.SOUL_FIRE_FLAME, c.x, c.y + 1, c.z, 30, 1.2, 0.6, 1.2, 0.05);
+            if (gold) light(level, c, 24, 1.2);
+            java.util.Set<java.util.UUID> struck = new java.util.HashSet<>();
+            PaladinMoves.every(p, 0, 16, t -> {
+                double reach = 1.8 + t * 0.55;
+                for (LivingEntity v : Powers.foes(p, c, reach, 3)) {
+                    if (!struck.add(v.getUUID())) continue;
+                    Powers.hit(p, v, BLADE, c, 0.7, 0.35);
+                }
+                if (gold && t % 4 == 0) level.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 0.5, c.z, 14, reach * 0.5, 0.3, reach * 0.5, 0.02);
+            });
         });
         return true;
     }
 
-    private static boolean rend(ServerLevel level, ServerPlayer p) {
+    private static boolean rend(ServerLevel level, ServerPlayer p, boolean gold) {
         Powers.anim(p, "paladin_rend");
         Powers.sound(level, p.position(), "legendary_monsters:posessed_paladin_swing", 1F, 0.9F);
         LivingEntity aimed = Powers.aimed(p, 24);
@@ -88,16 +132,17 @@ public final class PaladinPower extends ArmorPower {
         Powers.at(p, 9, () -> {
             Powers.sound(level, p.position(), "legendary_monsters:soul_shield_smash", 1F, 1F);
             Powers.shake(level, p.position(), 6, 0.25F, 8);
+            if (gold) light(level, p.position().add(dir.scale(3)), 20, 1.0);
             for (int i = 0; i < 12; i++) {
                 Vec3 at = from.add(dir.scale(1.8 + i * 1.45));
-                blade(level, p, at.x, at.z, p.getY() - 3, p.getY() + 2, (yaw + 90) * Mth.DEG_TO_RAD, i, false);
+                blade(level, p, at.x, at.z, p.getY() - 3, p.getY() + 2, (yaw + 90) * Mth.DEG_TO_RAD, i, false, false);
             }
-            if (aimed != null && aimed.isAlive()) rain(level, p, aimed, 4, 2);
+            if (aimed != null && aimed.isAlive()) rain(level, p, aimed, 4, 2, false);
         });
         return true;
     }
 
-    private static boolean omen(ServerLevel level, ServerPlayer p, Powers.Use u) {
+    private static boolean omen(ServerLevel level, ServerPlayer p, Powers.Use u, boolean gold) {
         Powers.anim(p, "paladin_backflip");
         Powers.sound(level, p.position(), "legendary_monsters:possessed_paladin_roll", 1F, 1F);
         Vec3 back = Vec3.directionFromRotation(0, p.getYRot()).scale(-0.7);
@@ -124,6 +169,8 @@ public final class PaladinPower extends ArmorPower {
         Vec3 c = p.position();
         Powers.sound(level, c, "legendary_monsters:posessed_paladin_spin", 1.2F, 0.8F);
         Powers.shake(level, c, 8, 0.4F, 12);
+        boolean red = red(p);
+        if (gold(p)) light(level, c, 40, 2.5);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 6, 1));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 6, 0));
         for (int ring = 0; ring < 2; ring++) {
@@ -131,28 +178,28 @@ public final class PaladinPower extends ArmorPower {
             int n = 8 + ring * 6;
             for (int i = 0; i < n; i++) {
                 float a = (float) (i * Math.PI * 2 / n + ring * 0.2);
-                blade(level, p, c.x + Mth.cos(a) * r, c.z + Mth.sin(a) * r, c.y - 3, c.y + 2, a, ring * 6, false);
+                blade(level, p, c.x + Mth.cos(a) * r, c.z + Mth.sin(a) * r, c.y - 3, c.y + 2, a, ring * 6, false, red);
             }
         }
         int k = 0;
-        for (LivingEntity v : Powers.foes(p, c, 12, 6)) if (k++ < 6) rain(level, p, v, 2, 6 + k * 2);
+        for (LivingEntity v : Powers.foes(p, c, 12, 6)) if (k++ < 6) rain(level, p, v, 2, 6 + k * 2, red);
         level.sendParticles(ParticleTypes.SOUL, c.x, c.y + 0.2, c.z, 40, 2.5, 0.1, 2.5, 0.02);
     }
 
     /** {@code n} blades fall on and round {@code v}, starting {@code delay} ticks from now. */
-    static void rain(ServerLevel level, ServerPlayer p, LivingEntity v, int n, int delay) {
+    static void rain(ServerLevel level, ServerPlayer p, LivingEntity v, int n, int delay, boolean red) {
         for (int i = 0; i < n; i++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = i == 0 ? 0 : 0.8 + level.random.nextDouble() * 1.2;
-            blade(level, p, v.getX() + Math.cos(a) * r, v.getZ() + Math.sin(a) * r, v.getY() - 4, v.getY() + 2, (float) a, delay + i * 3, true);
+            blade(level, p, v.getX() + Math.cos(a) * r, v.getZ() + Math.sin(a) * r, v.getY() - 4, v.getY() + 2, (float) a, delay + i * 3, true, red);
         }
     }
 
     /** One of the curse's blades at (x, z), on the floor between {@code minY} and {@code maxY} (none if there is no floor there). */
-    static void blade(ServerLevel level, ServerPlayer p, double x, double z, double minY, double maxY, float rot, int delay, boolean falling) {
+    static void blade(ServerLevel level, ServerPlayer p, double x, double z, double minY, double maxY, float rot, int delay, boolean falling, boolean red) {
         Double y = floorY(level, x, z, minY, maxY);
         if (y == null) return;
-        if (falling) level.addFreshEntity(Powers.own(new FallingSoulBladeEntity(level, x, y, z, rot, delay, p, BLADE, false), p));
-        else level.addFreshEntity(Powers.own(new SoulBladeEntity(level, x, y, z, rot, delay, p, BLADE, false), p));
+        if (falling) level.addFreshEntity(Powers.own(new FallingSoulBladeEntity(level, x, y, z, rot, delay, p, BLADE, red), p));
+        else level.addFreshEntity(Powers.own(new SoulBladeEntity(level, x, y, z, rot, delay, p, BLADE, red), p));
     }
 
     /** The top of the first solid floor at (x, z) going down from {@code maxY} to {@code minY}, or null. */
