@@ -72,6 +72,6 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.groidcinematics." + set.id() + "_armor.tooltip").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-        com.groid.cinematics.gear.armor.power.PowerTips.append(set.power(), set.helmetOnly(), tip);
+        com.groid.cinematics.gear.armor.power.PowerTips.append(set.power(), set.id(), set.helmetOnly(), tip);
     }
 }

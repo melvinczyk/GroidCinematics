@@ -37,7 +37,12 @@ It stays killable: Immortality is refused and nothing here makes it invulnerable
 ## Moves (`TremorAttacks`)
 
 Relentless: with no target it picks the nearest player within 120 blocks; a move is chosen the moment the last one's short rest ends
-(24 to 45 ticks, 12 to 26 in Ultra). Each big move is telegraphed.
+(10 to 24 ticks, 4 to 12 in Ultra; melee moves chain 40% of the time, 60% in Ultra). Each big move is telegraphed. Moves are picked by
+weight among what is off cooldown, by distance from its body edge: under 12 blocks swipe/tail/stomp/grab/breath (a swipe is the fallback,
+so it never idles at its feet), 12 to 40 rush/breath/roar, beyond that breath/rush. Hitting it makes the attacker its target and the
+next move comes within a few ticks (reprisal, once per 2 s). It carries its own boss stats (+30% speed, knockback immune).
+
+- **Swipe** (close): a quick claw swipe at everything in front of it.
 
 - **Tail sweep / stomp** (close): Alex's Caves' tail and stomp animations, then a ring that hurts and throws. A stomp hits only what is on the ground (jump it).
 - **Charging rush** (mid range, on land): roaring wind-up, then a straight run that hurts and throws everything and tears blocks. Into a wall it staggers.

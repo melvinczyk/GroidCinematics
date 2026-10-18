@@ -238,7 +238,7 @@ public final class CineConfig {
         b.pop();
         b.push("alexscaves");
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);
-        TREMORZILLA = b.comment("The Tremorzilla as an apex boss: every wild adult is the angrytremorzilla addon's Ultimate form, bigger, faster in water, with a normal and an",
+        TREMORZILLA = b.comment("The Tremorzilla as an apex boss: every wild adult is the boss form, bigger, faster in water, with a normal and an",
                 "Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).").define("tremorzilla", true);
         TREMORZILLA_SCALE = b.comment("How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.").defineInRange("tremorzilla_scale", 5.0, 1.0, 8.0);
         TREMORZILLA_SPAWN_DISTANCE = b.comment("Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.").defineInRange("tremorzilla_spawn_distance", 5000, 0, 1000000);

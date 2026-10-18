@@ -26,7 +26,7 @@ import java.util.WeakHashMap;
  * again as much.
  */
 public final class TremorAttacks {
-    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ROAR}
+    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ROAR, SWIPE}
 
     private static final class State {
         Move move;
@@ -38,6 +38,7 @@ public final class TremorAttacks {
         float hpAtGrab;
         long staggerUntil;
         boolean sawBeam;
+        long reprisalAt;
     }
 
     private static final Map<TremorzillaEntity, State> STATES = new WeakHashMap<>();
@@ -51,7 +52,18 @@ public final class TremorAttacks {
 
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
-        if (event.getEntity() instanceof TremorzillaEntity m && TremorBoss.isBoss(m) && staggered(m)) event.setAmount(event.getAmount() * 1.5F);
+        if (!(event.getEntity() instanceof TremorzillaEntity m) || !TremorBoss.isBoss(m)) return;
+        if (staggered(m)) event.setAmount(event.getAmount() * 1.5F);
+        // hit it and it answers: whoever swings (at its feet too) becomes its target and the next move comes at once
+        if (event.getSource().getEntity() instanceof LivingEntity by && by.isAlive() && !(by instanceof TremorzillaEntity) && m.level() instanceof ServerLevel level) {
+            State s = STATES.computeIfAbsent(m, k -> new State());
+            long now = level.getGameTime();
+            if (now < s.reprisalAt) return;
+            s.reprisalAt = now + 40;
+            if (m.getTarget() == null || !m.getTarget().isAlive() || m.distanceToSqr(by) < m.distanceToSqr(m.getTarget())) m.setTarget(by);
+            s.gcd = Math.min(s.gcd, 3);
+            for (Move mv : new Move[]{Move.SWIPE, Move.TAIL, Move.STOMP}) s.cd[mv.ordinal()] = 0;
+        }
     }
 
     /** Dev: start the named move now ({@code /groid tremor move}). False if the name is unknown. */
@@ -92,14 +104,8 @@ public final class TremorAttacks {
             return s.move != null;
         }
         if (target == null || !target.isAlive() || s.gcd > 0 || m.isVehicle() || m.isTame()) return false;
-        double d = m.distanceTo(target), reach = m.getBbWidth() * 0.5;
-        RandomSourceHolder r = new RandomSourceHolder(level);
-        Move pick = null;
-        if (phase >= 2 && d < reach + 8 && s.cd[Move.GRAB.ordinal()] <= 0 && r.chance(0.45)) pick = Move.GRAB;
-        else if (d < reach + 6) pick = r.chance(0.5) && s.cd[Move.TAIL.ordinal()] <= 0 ? Move.TAIL : s.cd[Move.STOMP.ordinal()] <= 0 ? Move.STOMP : null;
-        else if (d < 70 && !m.isInWaterOrBubble() && s.cd[Move.RUSH.ordinal()] <= 0 && r.chance(0.5)) pick = Move.RUSH;
-        else if (d > reach + 16 && d < 90 && s.cd[Move.BEAM.ordinal()] <= 0 && r.chance(phase >= 2 ? 0.35 : 0.2)) pick = Move.BEAM;
-        else if (d < reach + 40 && s.cd[Move.ROAR.ordinal()] <= 0 && r.chance(0.25)) pick = Move.ROAR;
+        double reach = m.getBbWidth() * 0.5, edge = m.distanceTo(target) - reach;
+        Move pick = pick(level, s, edge, phase, m);
         if (pick == null) return false;
         s.move = pick;
         s.t = 0;
@@ -107,17 +113,44 @@ public final class TremorAttacks {
         return s.move != null;
     }
 
-    private record RandomSourceHolder(ServerLevel level) {
-        boolean chance(double p) {
-            return level.random.nextDouble() < p;
+    /**
+     * A real fight: at its feet it is always doing something (swipe, tail, stomp, grab, point-blank breath; a swipe is never on
+     * cooldown for long), at mid range it rushes or opens with the breath, far off it breathes or roars. Weighted, whatever is ready.
+     */
+    @Nullable
+    private static Move pick(ServerLevel level, State s, double edge, int phase, TremorzillaEntity m) {
+        java.util.List<Move> pool = new java.util.ArrayList<>();
+        java.util.function.BiConsumer<Move, Integer> add = (mv, w) -> {
+            if (s.cd[mv.ordinal()] <= 0) for (int i = 0; i < w; i++) pool.add(mv);
+        };
+        if (edge < 12) {
+            add.accept(Move.SWIPE, 3);
+            add.accept(Move.TAIL, 3);
+            add.accept(Move.STOMP, 3);
+            if (phase >= 2) add.accept(Move.GRAB, 3);
+            add.accept(Move.BEAM, phase >= 2 ? 2 : 1);
+            if (pool.isEmpty()) return Move.SWIPE;
+        } else if (edge < 40) {
+            if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 4);
+            add.accept(Move.BEAM, 3);
+            add.accept(Move.ROAR, 1);
+            if (edge < 22) add.accept(Move.STOMP, 1);
+        } else if (edge < 100) {
+            add.accept(Move.BEAM, 4);
+            if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 3);
+            add.accept(Move.ROAR, 1);
         }
+        return pool.isEmpty() ? null : pool.get(level.random.nextInt(pool.size()));
     }
 
     /** Ends the move: the shared rest, and its own cooldown. */
     private static void end(ServerLevel level, State s, boolean ultra, int moveCd) {
         if (s.move != null) s.cd[s.move.ordinal()] = moveCd;
+        Move was = s.move;
         s.move = null;
-        s.gcd = (ultra ? 12 : 24) + level.random.nextInt(ultra ? 14 : 22);
+        s.gcd = (ultra ? 4 : 10) + level.random.nextInt(ultra ? 8 : 14);
+        // melee moves chain into one another
+        if ((was == Move.TAIL || was == Move.STOMP || was == Move.SWIPE) && level.random.nextFloat() < (ultra ? 0.6F : 0.4F)) s.gcd = 1;
     }
 
     private static void face(TremorzillaEntity m, Vec3 at, float step) {
@@ -143,7 +176,7 @@ public final class TremorAttacks {
                     ring(level, m, reach + 7, 18F * k, 2.2, 0.55, false);
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 8F, 1.1F);
                 }
-                if (t >= 22) end(level, s, ultra, 50);
+                if (t >= 22) end(level, s, ultra, 36);
             }
             case STOMP -> {
                 if (!gone) face(m, target.position(), 25F);
@@ -154,7 +187,7 @@ public final class TremorAttacks {
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 10F, 0.7F);
                     level.sendParticles(ParticleTypes.EXPLOSION, m.getX(), m.getY() + 0.5, m.getZ(), 10, reach * 0.6, 0.3, reach * 0.6, 0);
                 }
-                if (t >= 20) end(level, s, ultra, 70);
+                if (t >= 20) end(level, s, ultra, 50);
             }
             case RUSH -> {
                 if (t < 14) {
@@ -209,9 +242,29 @@ public final class TremorAttacks {
                     if ((s.sawBeam && !m.isFiring()) || t > 280) {
                         m.wantsToUseBeamFromServer = false;
                         s.sawBeam = false;
-                        end(level, s, ultra, phase >= 2 ? 300 : 480);
+                        end(level, s, ultra, phase >= 2 ? 200 : 300);
                     }
                 }
+            }
+            case SWIPE -> {
+                if (!gone) face(m, target.position(), 35F);
+                m.setDeltaMovement(m.getDeltaMovement().multiply(0.2, 1, 0.2));
+                if (t == 0) anim(m, level.random.nextBoolean() ? TremorzillaEntity.ANIMATION_RIGHT_SCRATCH : TremorzillaEntity.ANIMATION_LEFT_SCRATCH);
+                if (t == 8) {
+                    Vec3 look = Vec3.directionFromRotation(0, m.getYRot());
+                    double rr = reach + 9;
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(rr), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
+                        Vec3 to = e.position().subtract(m.position()).multiply(1, 0, 1);
+                        double dd = to.length();
+                        if (dd > rr + e.getBbWidth() || (dd > 1e-3 && to.scale(1 / dd).dot(look) < 0.2)) continue;
+                        e.hurt(m.damageSources().mobAttack(m), 16F * k);
+                        Vec3 dir = dd < 1e-3 ? look : to.scale(1 / dd);
+                        e.push(dir.x * 1.8, 0.5, dir.z * 1.8);
+                        e.hurtMarked = true;
+                    }
+                    level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 7F, 1.4F);
+                }
+                if (t >= 16) end(level, s, ultra, 8);
             }
             case ROAR -> roar(level, m, s, target, ultra, t, gone);
         }

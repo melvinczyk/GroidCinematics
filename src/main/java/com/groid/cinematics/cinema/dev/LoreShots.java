@@ -1880,6 +1880,77 @@ final class LoreShots {
         shot("harmor_4_drops.png", null, 0);
     }
 
+    /**
+     * Autoshot {@code armormoves}: the Possessed Paladin's armor in each of its three looks casts its primary and third moves at a ring of sturdy zombies,
+     * the wearer having landed blows of 25: what each move did (damage, knockback), what it threw (red or blue), and what the move file says.
+     */
+    static void armorMovesPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule doMobSpawning false", "gamemode survival", "tp @s 0.5 -60 0.5 180 10", "effect give @s minecraft:resistance 100000 4 true");
+        AutoShot.wait(40);
+        for (String look : new String[] {"paladin", "orion", "holy"}) {
+            cmd("kill @e[type=minecraft:zombie]", "kill @e[type=!minecraft:player,type=!minecraft:zombie]",
+                    "item replace entity @s armor.head with groidcinematics:" + look + "_helmet", "item replace entity @s armor.chest with groidcinematics:" + look + "_chestplate",
+                    "item replace entity @s armor.legs with groidcinematics:" + look + "_leggings", "item replace entity @s armor.feet with groidcinematics:" + look + "_boots");
+            AutoShot.wait(20);
+            for (int slot : new int[] {2, 0}) {   // third (the shields), then primary
+                String name = slot == 2 ? "third" : "primary";
+                double[][] where = new double[4][3];
+                net.minecraft.world.entity.LivingEntity[] ring = new net.minecraft.world.entity.LivingEntity[4];
+                AutoShot.step((mc, p) -> {
+                    var level = p.serverLevel();
+                    com.groid.cinematics.gear.armor.power.Powers.cooldown(p, 0, 0);
+                    com.groid.cinematics.gear.armor.power.Powers.cooldown(p, 1, 0);
+                    com.groid.cinematics.gear.armor.power.Powers.cooldown(p, 2, 0);
+                    p.getPersistentData().remove("GroidPowerHits");
+                    var dummy = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                    dummy.moveTo(0.5, -60, 12.5);
+                    dummy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000000);
+                    dummy.setHealth(1000000F);
+                    level.addFreshEntity(dummy);
+                    for (int i = 0; i < 3; i++) {
+                        dummy.invulnerableTime = 0;
+                        dummy.hurt(p.damageSources().playerAttack(p), 25F);
+                    }
+                    dummy.discard();
+                    for (int i = 0; i < 4; i++) {   // one close, one a little further, two beyond, in front of the wearer
+                        var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                        double d = new double[] {2.5, 4.5, 7, 9}[i];
+                        z.moveTo(0.5 + (i % 2 == 0 ? 0.6 : -0.6), -60, 0.5 - d);
+                        z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);   // it can be thrown but does not walk
+                        z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000000);
+                        z.setHealth(1000000F);
+                        level.addFreshEntity(z);
+                        ring[i] = z;
+                        where[i] = new double[] {z.getX(), z.getY(), z.getZ()};
+                    }
+                    p.teleportTo(0.5, -60, 0.5);
+                    p.setYRot(0F);
+                    GroidCinematics.LOG.info("[autoshot] moves {}/{}: real hit {}, move file says {}%", look, name, com.groid.cinematics.gear.armor.power.Powers.realHit(p),
+                            com.groid.cinematics.gear.armor.power.MoveDamage.percent("armor." + look + "." + name));
+                    com.groid.cinematics.gear.armor.power.Powers.key(p, slot);
+                    return true;
+                });
+                AutoShot.wait(90);
+                AutoShot.step((mc, p) -> {
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i < 4; i++) {
+                        var z = ring[i];
+                        double moved = Math.hypot(z.getX() - where[i][0], z.getZ() - where[i][2]);
+                        sb.append(String.format(" [z%d lost %.0f, knocked %.1f]", i, 1000000F - z.getHealth(), moved));
+                    }
+                    var near = p.serverLevel().getEntities((net.minecraft.world.entity.Entity) null, p.getBoundingBox().inflate(40), e -> e.getPersistentData().contains("GroidPowerOf"));
+                    java.util.Map<String, Integer> seen = new java.util.TreeMap<>();
+                    for (var e : near) seen.merge(e.getType().builtInRegistryHolder().key().location().getPath() + (e.getPersistentData().contains("GroidPowerMove") ? "" : "?"), 1, Integer::sum);
+                    GroidCinematics.LOG.info("[autoshot] moves {}/{} did:{}  it threw {}", look, name, sb, seen);
+                    return true;
+                });
+                AutoShot.wait(40);
+                shot("moves_" + look + "_" + name + ".png", null, 0);
+            }
+        }
+    }
+
     private static void cmd(String... cmds) {
         AutoShot.step((mc, p) -> {
             for (String c : cmds) AutoShot.cmd(p, c);
