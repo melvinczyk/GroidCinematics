@@ -60,16 +60,23 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 up to three Soul Zombies (3 souls each) that fight for a minute. Sneak-use: read the pages. Holds 99 souls, oldest struck
 out first.
 
-### Damage scales with the wearer
+### Moves are a share of the wearer's real hit
 
-The moves' numbers are flat (roughly 4-26 a hit; Ouros 7, Boros 3.5, Paladin blades 12, the Harbinger's and Nameless Guardian's are their mods' own
-projectiles) and were written for a player who hits for about 8. So every move's damage is multiplied by `Powers.scale(wearer)`: the larger
-of the wearer's attack damage and their last real swing in the past minute (taken after every affix and critical, so a crit build counts), over
-`powerReference` (8), never under 1 and never over `powerMax` (10 000). A move is therefore always the same share of a normal hit. It applies to
-direct hits (`Powers.hit`) and to the moves that are entities (anything tagged `Powers.own`, or damage naming the wearer as its source). A move
-never counts as the wearer's own swing, so it cannot feed itself. Config: `armor_powers.powerScaling` (off: flat), `powerReference`, `powerMax`.
-Checked in game with a flat 10 move: x1 at 1 and 8 a swing, x10 at 80, x100 at 800 (`-Pautoshot=harbingerarmor` logs it). The percent-of-max-HP
-tick of the Enforcer's drain scales too.
+Every move's number is a share of how hard the wearer really hits, not a flat amount. The numbers written into the moves are the damage of a
+hit of `powerReference` (8): 8 is 100% of a real hit, 18 is 225%, 4 is 50%. `Powers.scale(wearer)` is the real hit over 8 (never under 0.1 or over
+`powerMax`, 10 000), applied to direct hits (`Powers.hit`) and to the moves that are entities (anything tagged `Powers.own`, or damage naming the
+wearer as its source: the Paladin's blades, the Harbinger's beams, the Nameless Guardian's blades).
+
+The **real hit** (`Powers.realHit`) is the final damage of the wearer's own blows: each swing, arrow or trident of theirs is recorded at the last
+point of the hurt event, so every buff, enchantment, affix and critical is in it. It is the middle of their last 8 blows in the past five minutes (one
+critical or one weak tap does not move it). A wearer who has struck nothing lately is taken at their attack damage plus the enchantments on what they hold.
+A move never counts as one of the wearer's blows, so it cannot feed itself. A wearer with a real hit of 26 does 26 with a move written 8 and 58 with
+one written 18 (checked in game: `ARMOR_SETS=paladin ./gradlew runClient -Pautoshot=harbingerarmor` logs it). Config: `armor_powers.powerScaling`
+(off: the written numbers flat), `powerReference`, `powerMax`. The Enforcer's percent-of-max-HP drain tick scales with the rest.
+
+As shares of a real hit today (written number / 8): Roaring 50-175%; Helvar 125-225% and a blast of 10 + 1.2 per soul; Enforcer 125-150%
+(ember moves 100-160%); Ouros about 90%; Boros about 45%; Lux 40-325%; Realm 100-225%; Paladin's blades 150%. The Harbinger's and Nameless
+Guardian's are their mods' own projectile damage, scaled the same way.
 
 ### Making a set
 
