@@ -11,6 +11,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 import org.jetbrains.annotations.Nullable;
@@ -37,6 +41,7 @@ import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -53,8 +58,9 @@ import java.util.WeakHashMap;
  * {@link CineConfig#TREMORZILLA_SCALE} times larger.
  * <p>
  * Three phases: green, ash at two thirds (played out in the fight, no cutscene), then <b>Ultra</b> at a third (faster, harder
- * hitting, its spines kept charged). Scenes: <b>It Rises</b> (made a boss: it climbs out of the ground) and <b>Ultra</b>.
- * Death is in the world: held standing, the core runs away, and it goes up in Alex's Caves' nuclear blast. A tamed Tremorzilla (the player's mount) is left alone.
+ * hitting, its spines kept charged). Scenes ({@link TremorBeats}): it rises (from the sea for a natural spawn, else on land), Ultra,
+ * and its death; then the Drowned Father's eyes, and 15 seconds later Alex's Caves' nuclear blast where it lay. A tamed Tremorzilla
+ * (the player's mount) is left alone.
  */
 public final class TremorBoss {
     public static final String NAME = "X9v3mQzT";
@@ -64,6 +70,10 @@ public final class TremorBoss {
     public static final String ASH_TEAM = "groid_tz_ash", STAGGER_TEAM = "groid_tz_stagger";
     private static final String PHASE = "GroidTzPhase";
     private static final String BOSS = "GroidTzBoss", ULTRA = "GroidTzUltra", HELD = "GroidCineHeld", PULSE_CD = "GroidTzPulseCd", PULSE = "GroidTzPulse", ASH_T = "GroidTzAshT";
+    /** Its death scene is playing; it has died for real; when its core goes (game time). */
+    private static final String DYING = "GroidTzDying", DIED = "GroidTzDied", NUKE_AT = "GroidTzNukeAt";
+    /** Risen from the sea (the natural spawn): the sea scene instead of the land one. */
+    public static final String SEA = "GroidTzSea";
     private static final UUID ULTRA_SPEED = UUID.fromString("6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11");
     private static final UUID ASH_SPEED = UUID.fromString("a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33");
     private static final UUID ULTRA_DAMAGE = UUID.fromString("0b9d4e33-52aa-4f6e-8c07-91e2d4f6b822");
@@ -73,9 +83,8 @@ public final class TremorBoss {
 
     private static final Set<TremorzillaEntity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<TremorzillaEntity, ServerBossEvent> BARS = new WeakHashMap<>();
-    /** A fallen boss, held standing (death animation not let finish) from this game time until it goes up. */
+    /** A fallen boss, lying as it fell (its death animation never let finish) until the game time its core goes ({@code Long.MAX_VALUE}: not yet set). */
     private static final Map<TremorzillaEntity, Long> CORPSES = new WeakHashMap<>();
-    private static final float NUKE_SIZE = 1.0F;
 
     private TremorBoss() {}
 
@@ -140,7 +149,10 @@ public final class TremorBoss {
     @SubscribeEvent
     public static void onSize(EntityEvent.Size event) {
         if (!isBoss(event.getEntity())) return;
-        event.setNewSize(event.getNewSize().scale(scale()), true);
+        // made by hand: Alex's Caves' swimming size is a fixed one, which scale() leaves as it is
+        var d = event.getNewSize();
+        float k = scale();
+        event.setNewSize(d.fixed ? net.minecraft.world.entity.EntityDimensions.fixed(d.width * k, d.height * k) : net.minecraft.world.entity.EntityDimensions.scalable(d.width * k, d.height * k), true);
     }
 
     // ------------------------------------------------------------------ server
@@ -163,81 +175,102 @@ public final class TremorBoss {
         if (m.level().isClientSide) {
             // the name arrives after the entity: size it once it is known for a boss
             if (isBoss(m) && m.tickCount % 20 == 1) m.refreshDimensions();
-            // the death tilt and red are the client's own: it stands until the server's meltdown removes it
+            // the death tilt and red are the client's own: it lies as it fell until the meltdown takes it
             if (isBoss(m) && m.isDeadOrDying()) {
                 m.deathTime = 0;
                 m.hurtTime = 0;
             }
             return;
         }
-        Long since = CORPSES.get(m);
-        if (since != null && m.level() instanceof ServerLevel level) {
+        // drawn and colliding at its boss size whatever Alex's Caves last sized it for (it shrinks it to swim)
+        if (isBoss(m) && m.tickCount % 10 == 5 && m.getBbHeight() < m.getType().getHeight() * 0.8F) m.refreshDimensions();
+        Long at = CORPSES.get(m);
+        if (at == null && m.isDeadOrDying() && m.getPersistentData().contains(NUKE_AT)) CORPSES.put(m, at = m.getPersistentData().getLong(NUKE_AT));
+        if (at != null && m.level() instanceof ServerLevel level) {
             if (!m.isDeadOrDying()) {
                 CORPSES.remove(m);
                 return;
             }
-            dying(level, m, (int) (level.getGameTime() - since));
+            corpse(level, m, at);
         }
-    }
-
-    @SubscribeEvent
-    public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof TremorzillaEntity m) || !(m.level() instanceof ServerLevel level) || !isBoss(m)) return;
-        dropBar(m);
-        if (!CineConfig.on(CineConfig.TREMORZILLA) || inScene(m)) return;
-        if (inScene(m)) return;
-        // it does not fall: held standing until the core goes (see dying)
-        CORPSES.put(m, level.getGameTime());
-        m.getPersistentData().remove(ASH_T);
     }
 
     /**
-     * Its death, in the world: it does not go over. Held standing, it roars at the sky one last time, the core runs away
-     * (charged past full, light pouring out of it, Alex's Caves' siren), then it goes up in a nuclear blast of its own.
+     * The killing blow is held off until its death has been seen: it stays on its feet (1 health, nothing hurts it) through the death
+     * scene, and dies for real when the scene ends (its loot and the kill as the blow left them).
      */
-    private static void dying(ServerLevel level, TremorzillaEntity m, int t) {
-        TremorBeats.Death b = new TremorBeats.Death();
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof TremorzillaEntity m) || !(m.level() instanceof ServerLevel level) || !isBoss(m)) return;
+        dropBar(m);
+        CompoundTag tag = m.getPersistentData();
+        if (tag.getBoolean(DIED)) return;
+        if (!CineConfig.on(CineConfig.TREMORZILLA)) {
+            tag.putBoolean(DIED, true);
+            meltdownAt(level, m, level.getGameTime() + TremorBeats.MELTDOWN);
+            return;
+        }
+        if (tag.getBoolean(DYING)) {
+            // already falling: nothing more to do but wait for the scene
+            event.setCanceled(true);
+            m.setHealth(1F);
+            return;
+        }
+        event.setCanceled(true);
+        m.setHealth(1F);
+        startDeath(level, m, event.getSource());
+    }
+
+    /** The body until the meltdown: lying as it fell, then (once the Drowned Father has been seen) the core running away for 15 seconds. */
+    private static void corpse(ServerLevel level, TremorzillaEntity m, long at) {
         m.deathTime = 0;
         m.hurtTime = 0;
         m.setDeltaMovement(Vec3.ZERO);
+        if (at == Long.MAX_VALUE) return;
+        int left = (int) (at - level.getGameTime());
         Vec3 c = m.position();
         float w = m.getBbWidth(), h = m.getBbHeight();
-        if (t == 0) {
-            level.playSound(null, m.blockPosition(), sound("tremorzilla_hurt"), SoundSource.HOSTILE, 12F, 0.5F);
-            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + h * 0.5, c.z, 2, w * 0.3, h * 0.2, w * 0.3, 0);
+        float k = 1F - Mth.clamp(left / (float) TremorBeats.MELTDOWN, 0F, 1F);
+        // the spines lighting again on their own, flickering faster as it goes
+        int flick = Math.max(2, 14 - Math.round(12 * k));
+        boolean on = (left / flick) % 2 == 0;
+        m.setCharge(on ? 1000 : 0);
+        m.setSpikesDownAmount(on ? 0.3F + 0.7F * k : 0.15F * k);
+        if (left % 100 == 0 && left > 0) level.playSound(null, m.blockPosition(), sound("nuclear_siren"), SoundSource.HOSTILE, 24F, 0.8F);
+        if (left % 20 == 0 && left > 0) {
+            Component warn = Component.translatable("cine.groidcinematics.tremor.meltdown", left / 20).withStyle(ChatFormatting.GREEN);
+            for (ServerPlayer p : level.players()) if (p.distanceToSqr(m) < 220 * 220) p.displayClientMessage(warn, true);
         }
-        if (t == b.roar) {
-            m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
-            m.setAnimationTick(0);
-            level.playSound(null, m.blockPosition(), sound("tremorzilla_roar"), SoundSource.HOSTILE, 16F, 0.5F);
+        // steam and light out of the body, more and more
+        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + h * 0.15, c.z, 1 + Math.round(4 * k), w * 0.8, h * 0.08, w * 0.8, 0.03);
+        level.sendParticles(ParticleTypes.GLOW, c.x, c.y + h * 0.15, c.z, 2 + Math.round(16 * k), w * 0.9, h * 0.1, w * 0.9, 0.05 + 0.3 * k);
+        if (left < 100 && left % Math.max(3, left / 8) == 0) {
+            level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 1, c.z, 3, w * 0.8, 0.5, w * 0.8, 0);
+            level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 6F, 0.5F + k * 0.5F);
         }
-        if (t >= b.roar) m.setCharge(1000);
-        if (t == b.siren) level.playSound(null, m.blockPosition(), sound("nuclear_siren"), SoundSource.HOSTILE, 16F, 0.8F);
-        float k = Mth.clamp(t / (float) b.blast, 0F, 1F);
-        // the core running away: light and steam out of it, more and more
-        int n = 2 + Math.round(18 * k);
-        level.sendParticles(ParticleTypes.GLOW, c.x, c.y + h * 0.5, c.z, n, w * 0.35, h * 0.35, w * 0.35, 0.05 + 0.3 * k);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + h * 0.6, c.z, 1 + n / 4, w * 0.3, h * 0.3, w * 0.3, 0.02);
-        if (t > b.siren && t % Math.max(3, 16 - t / 10) == 0) {
-            level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + h * level.random.nextDouble(), c.z, 3, w * 0.35, 0.5, w * 0.35, 0);
-            level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F + k * 0.5F);
-        }
-        if (t < b.blast) return;
+        if (left > 0) return;
         CORPSES.remove(m);
+        m.getPersistentData().remove(NUKE_AT);
         nuke(level, m, c);
-        TremorAttacks.chain(level, m, 14, 3);
-        awaken(level, c, m.getYRot());
         m.deathTime = 19;
         m.setInvisible(true);
     }
 
-    /** Its fall wakes the Drowned Father: a short scene of the dark and two eyes opening, then Dagonzilla is awake. */
-    private static void awaken(ServerLevel level, Vec3 at, float yaw) {
-        TremorBeats.Awaken a = new TremorBeats.Awaken();
-        SceneManager.start(level, TremorBeats.AWAKEN, at, yaw, a.end, null, () -> com.groid.cinematics.compat.benstitans.DagonAwake.set(level, true));
+    private static void meltdownAt(ServerLevel level, TremorzillaEntity m, long at) {
+        CORPSES.put(m, at);
+        m.getPersistentData().putLong(NUKE_AT, at);
     }
 
-    /** Alex's Caves' own nuclear explosion where it stood (its crater obeys mob griefing). */
+    /** Its fall wakes the Drowned Father: the dark, and Dagonzilla's eyes opening in it. Then the meltdown's 15 seconds start. */
+    private static void awaken(ServerLevel level, TremorzillaEntity m, Vec3 at, float yaw) {
+        TremorBeats.Awaken a = new TremorBeats.Awaken();
+        SceneManager.start(level, TremorBeats.AWAKEN, at, yaw, a.end, null, () -> {
+            com.groid.cinematics.compat.benstitans.DagonAwake.set(level, true);
+            if (!m.isRemoved()) meltdownAt(level, m, level.getGameTime() + TremorBeats.MELTDOWN);
+        });
+    }
+
+    /** Alex's Caves' own nuclear explosion where it lay, the size of its own bomb (its crater obeys mob griefing). */
     private static void nuke(ServerLevel level, TremorzillaEntity m, Vec3 c) {
         meltFx(level, c, m.getBbWidth());
         var boom = com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level);
@@ -246,7 +279,7 @@ public final class TremorBoss {
             return;
         }
         boom.setPos(c.x, c.y + 1, c.z);
-        boom.setSize(NUKE_SIZE);
+        boom.setSize(com.github.alexmodguy.alexscaves.AlexsCaves.COMMON_CONFIG.nukeExplosionSizeModifier.get().floatValue());
         boom.setNoGriefing(!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING));
         level.addFreshEntity(boom);
     }
@@ -313,7 +346,7 @@ public final class TremorBoss {
             kb.addPermanentModifier(new AttributeModifier(BASE_KB, "Groid Tremorzilla Boss", 1.0, AttributeModifier.Operation.ADDITION));
     }
 
-    /** Fast in water, at its target; tearing through what is in its way, more of it once it is Ultra. */
+    /** At its target, on its feet or swimming; tearing through what is in its way, more of it once it is Ultra. */
     private static void hunt(TremorzillaEntity m) {
         boolean ultra = isUltra(m);
         LivingEntity target = m.getTarget();
@@ -333,21 +366,15 @@ public final class TremorBoss {
             return;
         }
         boolean busy = m.level() instanceof ServerLevel sl2 && TremorAttacks.tick(sl2, m, target, phase(m));
-        if (busy) return;
-        if (target != null && target.isAlive() && m.isInWaterOrBubble() && !m.isVehicle()) {
-            Vec3 to = target.getEyePosition().subtract(m.position().add(0, m.getBbHeight() * 0.3, 0));
-            if (to.lengthSqr() > 16) {
-                Vec3 dir = to.normalize();
-                double push = ultra ? 0.11 : 0.075, cap = ultra ? 1.6 : 1.2;
-                Vec3 v = m.getDeltaMovement().add(dir.x * push, dir.y * push * 0.5, dir.z * push);
-                double h = v.horizontalDistance();
-                if (h > cap) v = new Vec3(v.x * cap / h, v.y, v.z * cap / h);
-                m.setDeltaMovement(v);
-                float yaw = (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90F;
-                m.setYRot(Mth.approachDegrees(m.getYRot(), yaw, 8F));
-                m.setYBodyRot(m.getYRot());
-                m.hasImpulse = true;
-            }
+        if (busy) {
+            if (m.level() instanceof ServerLevel sl5) TremorSwim.holding(sl5, m);
+            return;
+        }
+        // in deep water it swims, fast, under the surface (its own steering, not Alex's Caves' pathing)
+        if (m.level() instanceof ServerLevel sl4 && TremorSwim.tick(sl4, m, target, phase(m))) {
+            if (ultra && target != null && m.tickCount % 200 == 0 && !m.isFiring()) m.setCharge(1000);
+            pulse(m, target, ultra);
+            return;
         }
         boolean moving = m.getDeltaMovement().horizontalDistanceSqr() > 4e-4;
         if ((moving || target != null) && m.tickCount % (ultra ? 3 : 5) == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.25F);
@@ -513,47 +540,191 @@ public final class TremorBoss {
         return yaw;
     }
 
+    /** It is made the boss: risen from the sea if it came up out of deep water, else on land. */
     static void startWake(ServerLevel level, TremorzillaEntity m) {
         if (!CineConfig.on(CineConfig.TREMORZILLA)) return;
+        if (m.getPersistentData().getBoolean(SEA) || deepWater(level, m)) startSea(level, m);
+        else startLand(level, m);
+    }
+
+    private static boolean deepWater(ServerLevel level, TremorzillaEntity m) {
+        return level.getFluidState(m.blockPosition().above(6)).is(FluidTags.WATER);
+    }
+
+    /** The top of the water it is in (the sea's own level if it is not under water). */
+    private static double surface(ServerLevel level, TremorzillaEntity m) {
+        BlockPos.MutableBlockPos p = m.blockPosition().mutable();
+        int top = Integer.MIN_VALUE;
+        for (int i = 0; i < 128; i++, p.move(0, 1, 0)) {
+            if (level.getFluidState(p).is(FluidTags.WATER)) top = p.getY();
+            else if (top != Integer.MIN_VALUE) break;
+        }
+        return top != Integer.MIN_VALUE ? top + 0.9 : level.getSeaLevel();
+    }
+
+    private static Vec3 flat(float yaw) {
+        return Vec3.directionFromRotation(0, yaw);
+    }
+
+    /** The ground under {@code x z} (trees left out: it walks through them). */
+    private static double ground(ServerLevel level, double x, double z) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+    }
+
+    /** One tick of its walk in a scene: {@code speed} blocks along {@code dir}, kept on the ground, tearing through what is in its way. */
+    private static void walk(ServerLevel level, TremorzillaEntity m, Vec3 dir, double speed) {
+        double x = m.getX() + dir.x * speed, z = m.getZ() + dir.z * speed;
+        double y = m.getY() + (ground(level, x, z) - m.getY()) * 0.25;
+        m.setPos(x, y, z);
+        if (m.tickCount % 4 == 0) m.breakBlocksInBoundingBox(0.05F);
+    }
+
+    /** Its breath sweeping {@code from} to {@code to} degrees off its facing, {@code dist} blocks out, at height {@code y}; u 0..1. */
+    private static Vec3 sweep(Vec3 c, float yaw, float from, float to, double dist, double y, float u) {
+        Vec3 d = flat(yaw + Mth.lerp(u, from, to));
+        return new Vec3(c.x + d.x * dist, y, c.z + d.z * dist);
+    }
+
+    /**
+     * On land: it walks in from 26 blocks back, its footfalls first; it stops, looks, roars (its own roar), its spines light tail to head,
+     * and its real beam sweeps the land off to its left, well wide of whoever it faces.
+     */
+    private static void startLand(ServerLevel level, TremorzillaEntity m) {
         TremorBeats.Wake b = new TremorBeats.Wake();
         float yaw = faceYaw(level, m);
+        Vec3 dir = flat(yaw);
+        Vec3 home = m.position();
+        double back = 0.14 * b.stop;
+        Vec3 from = home.subtract(dir.scale(back));
         hold(m);
-        // under the ground until its spines break the surface (the client draws it climbing out: TremorBossRenderer)
-        m.setInvisible(true);
-        Vec3 c = m.position();
-        ActiveScene scene = SceneManager.start(level, TremorBeats.WAKE, c, yaw, b.end, (s, t) -> {
+        m.setPos(from.x, ground(level, from.x, from.z), from.z);
+        ActiveScene scene = SceneManager.start(level, TremorBeats.WAKE, home, yaw, b.end, (s, t) -> {
             if (!m.isAlive()) {
                 s.stop();
                 return;
             }
             freeze(m, yaw);
-            if (t == b.breach) m.setInvisible(false);
-            float w = m.getBbWidth();
-            // the earth giving way: dust and broken ground thrown up as it climbs
-            if (t >= b.fissure && t < b.risen && t % 2 == 0) {
-                int n = t < b.breach ? 4 : 14;
-                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 0.5, c.z, n / 2, w * 0.6, 0.3, w * 0.6, 0.03);
-                level.sendParticles(ParticleTypes.POOF, c.x, c.y + 0.5, c.z, n, w * 0.7, 0.2, w * 0.7, 0.15);
+            if (t < b.stop) walk(level, m, dir, 0.14);
+            if (t == b.look) anim(m, TremorzillaEntity.ANIMATION_SPEAK);
+            if (t == b.roar) roar(level, m, TremorzillaEntity.ANIMATION_ROAR_1, 0.9F);
+            charging(level, m, t, b.charge, b.prepare);
+            if (t == b.prepare) TremorBeam.prepare(m);
+            if (t >= b.beam && t < b.beamEnd) {
+                float u = Mth.clamp((t - b.beam) / (float) (b.beamEnd - b.beam), 0F, 1F);
+                Vec3 at = sweep(m.position(), yaw, -70F, -25F, 80, 0, u);
+                TremorBeam.aim(m, new Vec3(at.x, ground(level, at.x, at.z), at.z));
             }
-            if (t == b.breach) level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + 1, c.z, 4, w * 0.4, 0.5, w * 0.4, 0);
-            if (t == b.roar) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
-                m.setAnimationTick(0);
-            }
-            // the spines light tail to head (Alex's Caves draws the charge along its back)
-            if (t >= b.charge && t <= b.beam) m.setCharge(Math.round(1000F * (t - b.charge) / (b.beam - b.charge)));
-            if (t == b.beam) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_PREPARE_BREATH);
-                m.setAnimationTick(0);
-            }
-            if (t == b.beamEnd) m.setCharge(0);
+            if (t == b.beamEnd) TremorBeam.stop(m, true);
         }, () -> {
-            m.setInvisible(false);
+            TremorBeam.stop(m, true);
             release(m);
         });
         scene.setSubject(m);
     }
 
+    /** How deep its back rides under the surface while it swims in (only the spines out), and how deep it stands, in heights. */
+    private static final double SWIM_DEPTH = 0.36, STAND_DEPTH = 0.42;
+
+    /**
+     * From the deep ocean: still water; its lit spines break the surface 40 blocks out and cut in, spray off them; it stands up out of
+     * the sea, the water pouring off it, roars, charges, and its real beam crosses the sea to the horizon.
+     */
+    private static void startSea(ServerLevel level, TremorzillaEntity m) {
+        TremorBeats.Sea b = new TremorBeats.Sea();
+        float yaw = faceYaw(level, m);
+        Vec3 dir = flat(yaw);
+        // its standing size: Alex's Caves makes it smaller while it swims
+        double sea = surface(level, m), h = m.getType().getHeight() * scale(), w = m.getType().getWidth() * scale();
+        double swimY = sea - SWIM_DEPTH * h, standY = sea - STAND_DEPTH * h;
+        // until its spines break the surface it is not seen at all: down under its swimming height, on the bottom if it is shallower
+        double hiddenY = Math.max(swimY - 6 - 5 * scale(), level.getHeight(Heightmap.Types.OCEAN_FLOOR, Mth.floor(m.getX()), Mth.floor(m.getZ())));
+        Vec3 home = m.position();
+        Vec3 from = home.subtract(dir.scale(0.3 * (b.rise - b.cut) + 0.1 * (b.risen - b.rise)));
+        hold(m);
+        m.setNoGravity(true);
+        m.setTremorzillaSwimming(true);
+        m.setPos(from.x, hiddenY, from.z);
+        ActiveScene scene = SceneManager.start(level, TremorBeats.SEA, new Vec3(home.x, sea, home.z), yaw, b.end, (s, t) -> {
+            if (!m.isAlive()) {
+                s.stop();
+                return;
+            }
+            freeze(m, yaw);
+            // rising to the surface under where the spines break it
+            if (t >= b.spines && t < b.cut) m.setPos(m.getX(), Mth.lerp((t - b.spines) / (float) (b.cut - b.spines), hiddenY, swimY), m.getZ());
+            if (t >= b.cut && t < b.rise) m.setPos(m.getX() + dir.x * 0.3, swimY, m.getZ() + dir.z * 0.3);
+            if (t >= b.rise && t < b.risen) {
+                float u = (t - b.rise) / (float) (b.risen - b.rise);
+                double y = Mth.lerp(u * u * (3 - 2 * u), swimY, standY);
+                m.setPos(m.getX() + dir.x * 0.1, y, m.getZ() + dir.z * 0.1);
+            }
+            m.setTremorzillaSwimming(t < b.rise + 20);
+            // the spines lit as they cut the water, dark under it until then
+            if (t >= b.spines && t < b.rise) TremorBeam.charge(m, 0.55F + 0.1F * Mth.sin(t * 0.3F));
+            if (t >= b.rise && t < b.charge) TremorBeam.charge(m, Math.max(0F, 0.55F - (t - b.rise) / 120F));
+            Vec3 c = m.position();
+            // spray off the spines, and a wake behind
+            if (t >= b.spines && t < b.rise) {
+                for (double f = -0.7; f <= 0.7; f += 0.35) {
+                    Vec3 p = c.add(dir.scale(f * w * 1.3));
+                    level.sendParticles(ParticleTypes.SPLASH, p.x, sea + 0.2, p.z, 14, 0.6, 0.2, 0.6, 0.3);
+                    level.sendParticles(ParticleTypes.BUBBLE_POP, p.x, sea + 0.1, p.z, 6, 0.8, 0.05, 0.8, 0.05);
+                }
+                level.sendParticles(ParticleTypes.CLOUD, c.x, sea + 0.4, c.z, 4, w * 0.4, 0.2, w * 0.4, 0.02);
+            }
+            if (t == b.rise) level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 16F, 0.4F);
+            // the sea pouring off it as it stands
+            if (t >= b.rise && t < b.risen + 60) {
+                float k = t < b.risen ? 1F : 1F - (t - b.risen) / 60F;
+                int n = Math.round(30 * k);
+                level.sendParticles(ParticleTypes.FALLING_WATER, c.x, c.y + h * 0.75, c.z, n, w * 0.5, h * 0.2, w * 0.5, 0);
+                level.sendParticles(ParticleTypes.SPLASH, c.x, sea + 0.3, c.z, n, w * 0.7, 0.2, w * 0.7, 0.4);
+                if (t % 4 == 0) level.sendParticles(ParticleTypes.CLOUD, c.x, sea + 0.5, c.z, Math.round(6 * k), w * 0.6, 0.3, w * 0.6, 0.04);
+            }
+            if (t == b.roar) roar(level, m, TremorzillaEntity.ANIMATION_ROAR_1, 0.85F);
+            charging(level, m, t, b.charge, b.prepare);
+            if (t == b.prepare) TremorBeam.prepare(m);
+            if (t >= b.beam && t < b.beamEnd) {
+                float u = Mth.clamp((t - b.beam) / (float) (b.beamEnd - b.beam), 0F, 1F);
+                Vec3 at = sweep(c, yaw, -60F, -15F, 100, sea + 1.5, u);
+                TremorBeam.aim(m, at);
+                // where it crosses the far water: the sea boiling up
+                Vec3 far = sweep(c, yaw, -60F, -15F, 70 + 25 * level.random.nextDouble(), sea, u);
+                level.sendParticles(ParticleTypes.CLOUD, far.x, sea + 1, far.z, 10, 3, 1.5, 3, 0.15);
+                level.sendParticles(ParticleTypes.SPLASH, far.x, sea + 0.5, far.z, 30, 3, 0.5, 3, 0.6);
+            }
+            if (t == b.beamEnd) TremorBeam.stop(m, true);
+        }, () -> {
+            TremorBeam.stop(m, true);
+            m.setNoGravity(false);
+            release(m);
+        });
+        scene.setSubject(m);
+    }
+
+    /** The spines lighting tail to head over {@code from..to} (Alex's Caves' charge sounds as they go). */
+    private static void charging(ServerLevel level, TremorzillaEntity m, int t, int from, int to) {
+        if (t < from || t >= to) return;
+        float k = (t - from) / (float) (to - from);
+        TremorBeam.charge(m, 0.94F * k);
+        if ((t - from) % 12 == 0) level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 12F, 0.7F + 0.7F * k);
+        if (t == to - 8) level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_complete"), SoundSource.HOSTILE, 14F, 1F);
+    }
+
+    private static void anim(TremorzillaEntity m, com.github.alexthe666.citadel.animation.Animation a) {
+        m.setAnimation(a);
+        m.setAnimationTick(0);
+    }
+
+    private static void roar(ServerLevel level, TremorzillaEntity m, com.github.alexthe666.citadel.animation.Animation a, float pitch) {
+        anim(m, a);
+        level.playSound(null, m.blockPosition(), sound("tremorzilla_roar"), SoundSource.HOSTILE, 20F, pitch);
+    }
+
+    /**
+     * Ultra: it reels and smokes, the red comes through its hide in flickers as the spines charge, the core lets go (the atomic pulse,
+     * and Alex's Caves' own mushroom cloud over it); red now, it roars, and its real beam, red, goes up into the sky.
+     */
     static void startUltra(ServerLevel level, TremorzillaEntity m) {
         m.getPersistentData().putBoolean(ULTRA, true);
         m.getPersistentData().putInt(PHASE, 3);
@@ -566,6 +737,7 @@ public final class TremorBoss {
         TremorBeats.Ultra b = new TremorBeats.Ultra();
         float yaw = faceYaw(level, m);
         hold(m);
+        TremorBeam.stop(m, false);
         Vec3 c = m.position();
         ActiveScene scene = SceneManager.start(level, TremorBeats.ULTRA, c, yaw, b.end, (s, t) -> {
             if (!m.isAlive()) {
@@ -574,37 +746,122 @@ public final class TremorBoss {
             }
             freeze(m, yaw);
             float w = m.getBbWidth(), h = m.getBbHeight();
-            // hurt and bowed: steam pouring off it
-            if (t < b.pulse && t % 2 == 0)
-                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + h * 0.7, c.z, 3, w * 0.3, h * 0.2, w * 0.3, 0.04);
-            // the core taking hold: the spines charge, red cracking through the grey faster and faster, red for good at the pulse
+            if (t == b.reel) {
+                level.playSound(null, m.blockPosition(), sound("tremorzilla_hurt"), SoundSource.HOSTILE, 16F, 0.5F);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + h * 0.6, c.z, 2, w * 0.3, h * 0.2, w * 0.3, 0);
+            }
+            if (t < b.pulse && t % 2 == 0) {
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y + h * 0.6, c.z, 4, w * 0.35, h * 0.3, w * 0.35, 0.04);
+                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + h * 0.8, c.z, 1, w * 0.25, h * 0.15, w * 0.25, 0.03);
+            }
+            // the red coming through in flickers, faster as the core takes hold
             if (t >= b.veins && t < b.pulse) {
-                m.setCharge(Math.round(1000F * (t - b.veins) / (b.pulse - b.veins)));
-                int step = t < b.veins + 30 ? 10 : t < b.core ? 6 : t < b.core + 30 ? 3 : 2;
+                int step = t < b.veins + 30 ? 10 : t < b.charge + 40 ? 5 : 2;
                 setUltraLook(m, ((t - b.veins) / step) % 2 == 1);
             }
-            if (t == b.core) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_PREPARE_BREATH);
-                m.setAnimationTick(0);
-            }
+            charging(level, m, t, b.charge, b.pulse);
             if (t == b.pulse) {
                 setUltraLook(m, true);
-                m.setCharge(1000);
+                TremorBeam.charge(m, 1F);
+                release(level, m, true, null);
+                level.sendParticles(com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry.MUSHROOM_CLOUD.get(), c.x, c.y + h * 0.2, c.z, 0, 0.8, 0, 0, 1);
                 meltFx(level, c, w);
             }
-            if (t == b.roar) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
-                m.setAnimationTick(0);
-            }
-            if (t == b.beam) {
-                m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_2);
-                m.setAnimationTick(0);
-            }
+            if (t == b.roar) roar(level, m, TremorzillaEntity.ANIMATION_ROAR_2, 0.7F);
+            if (t == b.prepare) TremorBeam.prepare(m);
+            if (t >= b.beam && t < b.beamEnd) TremorBeam.aim(m, TremorBeam.mouth(m).add(flat(yaw).scale(14)).add(0, 100, 0));
+            if (t == b.beamEnd) TremorBeam.stop(m, false);
         }, () -> {
+            TremorBeam.stop(m, false);
             release(m);
             empower(m);
         });
         scene.setSubject(m);
+    }
+
+    /**
+     * Its death, seen: the blow, the roar at the sky, the spines sputtering, a last breath that chokes in its jaw (the real beam, cut
+     * short), the knees, the fall forwards flat on its belly (posed on its model: {@code client/TremorActing}), the light running out of it. At the end it dies for
+     * real ({@code source} the blow that killed it), and the Drowned Father wakes.
+     */
+    static void startDeath(ServerLevel level, TremorzillaEntity m, DamageSource source) {
+        for (ActiveScene s : SceneManager.active()) if (s.subjectId() == m.getId() && s.level == level) s.stop();
+        m.getPersistentData().remove(ASH_T);
+        m.getPersistentData().putBoolean(DYING, true);
+        TremorBeats.Death b = new TremorBeats.Death();
+        float yaw = m.getYRot();
+        hold(m);
+        TremorBeam.stop(m, false);
+        Vec3 c = m.position();
+        ActiveScene scene = SceneManager.start(level, TremorBeats.DEATH, c, yaw, b.end, (s, t) -> {
+            if (m.isRemoved()) {
+                s.stop();
+                return;
+            }
+            hold(m);
+            freeze(m, yaw);
+            if (m.getHealth() < 1F) m.setHealth(1F);
+            float w = m.getBbWidth(), h = m.getBbHeight();
+            if (t == b.blow) {
+                level.playSound(null, m.blockPosition(), sound("tremorzilla_hurt"), SoundSource.HOSTILE, 18F, 0.45F);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + h * 0.6, c.z, 3, w * 0.3, h * 0.2, w * 0.3, 0);
+            }
+            if (t == b.roar) roar(level, m, TremorzillaEntity.ANIMATION_ROAR_2, 0.55F);
+            // the spines sputtering: lit, out, lit, the charge failing
+            if (t >= b.sputter && t < b.prepare) {
+                boolean on = level.random.nextFloat() < 0.55F;
+                TremorBeam.charge(m, on ? 0.4F + 0.5F * level.random.nextFloat() : 0.05F);
+                if (t % 7 == 0) level.playSound(null, m.blockPosition(), sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 10F, 0.5F + 0.3F * level.random.nextFloat());
+            }
+            if (t == b.prepare) TremorBeam.prepare(m);
+            if (t >= b.beam && t < b.choke) TremorBeam.aim(m, TremorBeam.mouth(m).add(flat(yaw).scale(30)).add(0, 90, 0));
+            if (t == b.choke) {
+                TremorBeam.stop(m, false);
+                level.playSound(null, m.blockPosition(), sound("tremorzilla_hurt"), SoundSource.HOSTILE, 16F, 0.4F);
+            }
+            if (t > b.choke && t < b.knees) {
+                Vec3 mouth = TremorBeam.mouth(m);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, mouth.x, mouth.y, mouth.z, 4, 1.2, 0.8, 1.2, 0.05);
+                TremorBeam.charge(m, Math.max(0F, 0.9F - (t - b.choke) / 30F));
+            }
+            if (t == b.knees) level.playSound(null, m.blockPosition(), sound("tremorzilla_death"), SoundSource.HOSTILE, 20F, 0.6F);
+            if (t == b.ground) {
+                // flat on its belly: the ground going up the length of it, the chest and head out ahead of its feet, the tail behind
+                Vec3 fwd = flat(yaw);
+                for (double d = -0.9; d <= 0.85; d += 0.25) {
+                    Vec3 p = c.add(fwd.scale(h * d));
+                    double y = ground(level, p.x, p.z) + 0.5;
+                    level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, p.x, y, p.z, 1, w * 0.2, 0.2, w * 0.2, 0);
+                    level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.x, y, p.z, 10, w * 0.35, 0.4, w * 0.35, 0.06);
+                    level.sendParticles(ParticleTypes.POOF, p.x, y, p.z, 20, w * 0.4, 0.3, w * 0.4, 0.25);
+                }
+                level.playSound(null, m.blockPosition(), sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 24F, 0.4F);
+                level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 16F, 0.4F);
+            }
+            if (t >= b.ground && t < b.fade) TremorBeam.charge(m, 0.12F);
+            if (t >= b.fade) {
+                float k = Mth.clamp((t - b.fade) / 50F, 0F, 1F);
+                m.setSpikesDownAmount(0.12F * (1F - k));
+                m.setCharge(k < 1F && (t / 3) % 2 == 0 ? 1000 : 0);
+            }
+        }, () -> finishDeath(level, m, source, yaw));
+        scene.setSubject(m);
+    }
+
+    /** The death seen through: it dies for real (loot, the kill), lies where it fell, and the Drowned Father's scene plays. */
+    private static void finishDeath(ServerLevel level, TremorzillaEntity m, DamageSource source, float yaw) {
+        CompoundTag tag = m.getPersistentData();
+        tag.remove(DYING);
+        tag.putBoolean(DIED, true);
+        TremorBeam.stop(m, true);
+        if (m.isRemoved()) return;
+        Vec3 c = m.position();
+        release(m);
+        m.setInvulnerable(false);
+        m.setHealth(0F);
+        m.die(source);
+        CORPSES.put(m, Long.MAX_VALUE);
+        awaken(level, m, c, yaw);
     }
 
     /** Two thirds health: no cutscene, it happens in the fight (see {@link #ashing}). */

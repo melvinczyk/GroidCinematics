@@ -660,6 +660,19 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("tremorsea") || MODE.equals("tremorswim") || MODE.equals("tremormoves")) {
+            if (MODE.equals("tremorsea")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.seaPlan();
+            else if (MODE.equals("tremorswim")) {
+                com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.seaPlan();
+                com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.swimPlan();
+            } else com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.movesPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("tremorawaken")) {
             com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.awakenPlan();
             step((mc, p) -> {

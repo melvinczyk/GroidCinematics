@@ -48,7 +48,10 @@ public class TremorBossRenderer extends TremorzillaRenderer {
     private static final class BossModel extends TremorzillaModel {
         @Override
         public void setupAnim(TremorzillaEntity m, float swing, float amount, float age, float yaw, float pitch) {
-            super.setupAnim(m, TremorBoss.isBoss(m) ? swing / TremorBoss.scale() : swing, amount, age, yaw, pitch);
+            // swimming, the strokes are its own pace, not stretched like its steps: quick, the tail driving
+            float stretch = TremorBoss.isBoss(m) ? Mth.lerp(m.getSwimAmount(age - m.tickCount), TremorBoss.scale(), 1.3F) : 1F;
+            super.setupAnim(m, swing / stretch, amount, age, yaw, pitch);
+            TremorActing.pose(this, m, age - m.tickCount);
         }
     }
 
@@ -104,18 +107,22 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             if (prevEnd != null) m.prevClientBeamEndPosition = at.add(prevEnd.subtract(at).scale(1F / k));
         }
         pose.pushPose();
-        // It Rises: climbing up out of the ground, sunk by what is left to climb, shaking as it comes
-        var scene = com.groid.cinematics.cinema.client.ClientScenes.ctx();
-        if (scene != null && com.groid.cinematics.cinema.client.ClientScenes.script() instanceof TremorScript ts && scene.subject() == m) {
-            float time = scene.time(partial), rise = ts.rise(time);
-            if (rise < 1F) {
-                float sink = (1F - rise) * m.getBbHeight() * 1.05F;
-                pose.translate(0.25F * Mth.sin(time * 1.7F) * (1F - rise), -sink, 0.25F * Mth.cos(time * 1.3F) * (1F - rise));
-            }
+        // swimming, the whole of it pitched with its dive and climb, about its middle
+        float swim = m.getSwimAmount(partial);
+        if (swim > 0F && m.isAlive()) {
+            float dive = Mth.lerp(partial, m.xRotO, m.getXRot()) * swim * Mth.DEG_TO_RAD;
+            float b = Mth.rotLerp(partial, m.yBodyRotO, m.yBodyRot) * Mth.DEG_TO_RAD;
+            float mid = m.getBbHeight() * 0.5F;
+            pose.translate(0, mid, 0);
+            pose.mulPose(new org.joml.Quaternionf().rotateAxis(dive, Mth.cos(b), 0, Mth.sin(b)));
+            pose.translate(0, -mid, 0);
         }
         pose.scale(k, k, k);
         try {
             super.render(m, yaw, partial, pose, source, light);
+            // where its jaw really is this frame (the model as posed, its roars and breath included), for the scenes' cameras
+            float bodyYaw = Mth.rotLerp(partial, m.yBodyRotO, m.yBodyRot);
+            TremorActing.mouth(m, getModel().getMouthPosition(Vec3.ZERO).yRot((float) (Math.PI - bodyYaw * Mth.DEG_TO_RAD)).scale(k));
             if (violet && end != null) {
                 m.clientBeamEndPosition = at.add(end.subtract(at).scale(1F / k));
                 m.prevClientBeamEndPosition = prevEnd == null ? null : at.add(prevEnd.subtract(at).scale(1F / k));

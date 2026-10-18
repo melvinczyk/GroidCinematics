@@ -5,10 +5,9 @@ import com.groid.cinematics.compat.alexscaves.tremorzilla.TremorBeats;
 import com.groid.cinematics.cinema.dev.AutoShot;
 
 /**
- * Dev: AutoShot's Tremorzilla modes. {@code tremor}: the whole fight, on the ground. It is summoned on a stone floor at
- * 2000 -61 2000 and rises (filmed as a viewer), then the camera goes spectator and every move is played straight off
- * {@code /groid tremor move} at a stand-in (an iron golem it cannot hurt), framed from a spot that follows it; the turn to
- * ash, the Ultra scene (a viewer again), the Ultra moves, and the death and its blast from far out.
+ * Dev: AutoShot's Tremorzilla modes. {@code tremor}: its scenes on land, filmed as a viewer: it rises (walks in), the Ultra scene, its
+ * death, the Drowned Father's eyes, then the meltdown and the blast from far out. {@code tremorsea}: the sea scene, in a basin of water
+ * built on the flat world. {@code tremormoves}: every move played off {@code /groid tremor move} at a stand-in, from spots that follow it.
  */
 public final class TremorShots {
     private static final int X = 2000, Y = 3, Z = 2000;
@@ -18,17 +17,153 @@ public final class TremorShots {
 
     private TremorShots() {}
 
+    private static int[] every(int from, int to, int gap) {
+        int n = Math.max(1, (to - from) / gap + 1);
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = from + i * gap;
+        return a;
+    }
+
     public static void plan() {
         setup();
         AutoShot.wait(30);
         TremorBeats.Wake w = new TremorBeats.Wake();
-        AutoShot.shots("tremor_wake", 20, w.fissure + 30, w.breach + 10, w.breach + 34, w.breach + 60, w.risen - 6, w.risen + 4, w.roar + 16,
-                w.roar + 46, w.charge + 16, w.beam + 10, w.blast + 4, w.blast + 30, w.beamEnd + 10, w.end - 10);
+        AutoShot.shots(TremorBeats.WAKE, every(10, w.end - 4, 16));
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
             return true;
         });
-        AutoShot.waitScene("tremor_wake");
+        AutoShot.waitScene(TremorBeats.WAKE);
+        AutoShot.wait(20);
+        TremorBeats.Ultra u = new TremorBeats.Ultra();
+        AutoShot.shots(TremorBeats.ULTRA, every(4, u.end - 4, 12));
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~ ~ ~48 180 5");
+            AutoShot.cmd(p, "groid tremor hp 30");
+            return true;
+        });
+        AutoShot.waitScene(TremorBeats.ULTRA);
+        AutoShot.wait(20);
+        death();
+    }
+
+    /** It is killed where it stands: its death, the eyes, the meltdown and the blast. */
+    private static void death() {
+        TremorBeats.Death d = new TremorBeats.Death();
+        AutoShot.shots(TremorBeats.DEATH, every(2, d.end - 2, 12));
+        TremorBeats.Awaken a = new TremorBeats.Awaken();
+        AutoShot.shots(TremorBeats.AWAKEN, every(20, a.end - 4, 12));
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~ ~ ~48 180 5");
+            AutoShot.cmd(p, "groid tremor death");
+            return true;
+        });
+        AutoShot.waitScene(TremorBeats.DEATH);
+        AutoShot.waitScene(TremorBeats.AWAKEN);
+        // the meltdown, from far out (as a spectator, so the blast films and does not end the run)
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~110 ~45 ~110 facing ~ ~10 ~");
+            return true;
+        });
+        int[] n = {0};
+        for (int i = 0; i < 26; i++) grabAfter(n, 20);
+    }
+
+    /**
+     * {@code tremorsea}: a basin of water 160 across and 36 deep built on the flat floor, the player on a pillar at its edge, and one
+     * summoned on its bottom as if it had come up out of the deep ocean.
+     */
+    public static void seaPlan() {
+        setup();
+        int r = 80, top = G + 36;
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "tp @s " + X + " " + (top + 4) + " " + (Z + 70));
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            // walled, so the water stands instead of pouring out over the flat world (and an island of land on its west side)
+            int w0 = X - r - 1, w1 = X + r, z0 = Z - r - 1, z1 = Z + r, y1 = top + 2;
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z0 + " " + w1 + " " + y1 + " " + z0 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z1 + " " + w1 + " " + y1 + " " + z1 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z0 + " " + w0 + " " + y1 + " " + z1 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w1 + " " + (G + 1) + " " + z0 + " " + w1 + " " + y1 + " " + z1 + " minecraft:stone");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            for (int x = X - r; x < X + r; x += 16)
+                for (int y = G + 1; y <= top; y += 12)
+                    AutoShot.cmd(p, "fill " + x + " " + y + " " + (Z - r) + " " + (x + 15) + " " + Math.min(top, y + 11) + " " + (Z + r) + " minecraft:water");
+            AutoShot.cmd(p, "fill " + (X - 1) + " " + (G + 1) + " " + (Z + 49) + " " + (X + 1) + " " + (top + 1) + " " + (Z + 51) + " minecraft:stone");
+            for (int y = G + 1; y <= top + 1; y += 10)
+                AutoShot.cmd(p, "fill " + (X - r) + " " + y + " " + (Z - 16) + " " + (X - r + 24) + " " + Math.min(top + 1, y + 9) + " " + (Z + 16) + " minecraft:stone");
+            return true;
+        });
+        // the fills run one after another on the server: let them finish
+        AutoShot.wait(1800);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (top + 2) + " " + (Z + 50) + ".5 180 5");
+            AutoShot.cmd(p, "gamemode survival");
+            return true;
+        });
+        AutoShot.wait(30);
+        TremorBeats.Sea s = new TremorBeats.Sea();
+        AutoShot.shots(TremorBeats.SEA, every(10, s.end - 4, 14));
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5 {ForgeData:{GroidTzSea:1b}}");
+            return true;
+        });
+        AutoShot.waitScene(TremorBeats.SEA);
+        AutoShot.wait(40);
+        GroidCinematics.LOG.info("[autoshot] tremor sea filmed");
+    }
+
+    /**
+     * {@code tremorswim}, after the sea scene in the basin: it hunts the player, who is moved from pillar to pillar across the water so
+     * it must turn and chase; the camera stays with the player, turned on it. Its position, speed and swimming are logged each frame.
+     */
+    public static void swimPlan() {
+        int top = G + 36, r = 80;
+        // the server runs behind the client here (the basin, the size of it): let the scene finish there first
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:water_breathing 100000 0 true");
+            return true;
+        });
+        int[] n = {0};
+        // in the water off the east side (it hunts them through the water), then up on the island (land: it must climb out after them)
+        String[] pillars = {(X + 60) + ".5 " + (top - 3) + " " + (Z - 30) + ".5", (X - r + 12) + ".5 " + (top + 3) + " " + Z + ".5", X + ".5 " + (top + 2) + " " + (Z + 50) + ".5"};
+        for (String at : pillars) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s " + at);
+                return true;
+            });
+            for (int i = 0; i < 14; i++) {
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity " + TZ + " eyes");
+                    var tz = mc.level == null ? null : java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), false)
+                            .filter(e -> e instanceof com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity).findFirst().orElse(null);
+                    if (tz instanceof com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity t)
+                        GroidCinematics.LOG.info("[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}", n[0], Math.round(t.getX()), Math.round(t.getY()), Math.round(t.getZ()),
+                                String.format("%.2f", t.getDeltaMovement().length()), t.isTremorzillaSwimming(), String.format("%.2f", t.getSwimAmount(1F)), Math.round(t.getXRot()));
+                    return true;
+                });
+                grabAfter(n, 14);
+            }
+        }
+    }
+
+    /** {@code tremormoves}: its moves, each played now at an iron golem it cannot hurt, framed from spots that follow it. */
+    public static void movesPlan() {
+        setup();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene(TremorBeats.WAKE);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamemode spectator");
             AutoShot.cmd(p, "summon minecraft:iron_golem " + X + ".5 " + (G + 1) + " " + (Z + 30) + ".5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}");
@@ -36,13 +171,11 @@ public final class TremorShots {
         });
         AutoShot.wait(20);
         int[] n = {0};
-        // phase one: side-on and wide, then front three-quarter for the breath
         move(n, "tail", "~52 ~20 ~18", 6, 7);
         move(n, "stomp", "~-49 ~15 ~24", 6, 7);
         move(n, "roar", "~14 ~30 ~63", 6, 11);
         move(n, "rush", "~66 ~25 ~0", 6, 10);
         move(n, "beam", "~-63 ~35 ~42", 10, 18);
-        // the turn to ash, in the world
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor hp 60");
             return true;
@@ -51,38 +184,7 @@ public final class TremorShots {
         AutoShot.wait(40);
         move(n, "grab", "~38 ~30 ~31", 6, 12);
         move(n, "beam", "~63 ~30 ~-28", 10, 18);
-        // Ultra: a viewer for the scene
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~ ~ ~50 180 5");
-            return true;
-        });
-        AutoShot.wait(10);
-        TremorBeats.Ultra u = new TremorBeats.Ultra();
-        AutoShot.shots("tremor_ultra", 20, u.veins + 8, u.veins + 26, u.veins + 44, u.core + 20, u.pulse - 6, u.pulse + 4, u.pulse + 14,
-                u.pulse + 26, u.roar + 12, u.beam - 10, u.beam + 10, u.beam + 40, u.end - 10);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid tremor hp 30");
-            return true;
-        });
-        AutoShot.waitScene("tremor_ultra");
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamemode spectator");
-            return true;
-        });
-        AutoShot.wait(30);
-        move(n, "rush", "~-66 ~25 ~7", 6, 10);
-        move(n, "roar", "~7 ~25 ~59", 6, 11);
-        move(n, "grab", "~-38 ~30 ~31", 6, 12);
-        move(n, "stomp", "~49 ~12 ~-21", 6, 7);
-        // death: from far out, for the blast
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "execute at " + TZ + " run tp @s ~80 ~35 ~80 facing ~ ~25 ~");
-            AutoShot.cmd(p, "groid tremor death");
-            return true;
-        });
-        for (int i = 0; i < 34; i++) grabAfter(n, 8);
-        GroidCinematics.LOG.info("[autoshot] tremor filmed");
+        GroidCinematics.LOG.info("[autoshot] tremor moves filmed");
     }
 
     /** The stone floor at 2000 -61 2000, noon, and the player in survival 50 blocks south of its middle. */
@@ -111,22 +213,16 @@ public final class TremorShots {
         AutoShot.wait(30);
     }
 
-    /** Dev: AutoShot's {@code tremorawaken} mode: it is made to fall at once and the Drowned Father's scene is filmed. */
+    /** Dev: AutoShot's {@code tremorawaken} mode: summoned, then killed at once: its death, the eyes, the meltdown and the blast. */
     public static void awakenPlan() {
         setup();
-        TremorBeats.Awaken a = new TremorBeats.Awaken();
-        AutoShot.shots("tremor_awaken", 2, 30, a.lit + 10, a.eye1 + 6, a.eye1 + 20, a.eye2 + 8, a.eye2 + 24, a.stare, a.title + 20, a.end - 40, a.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
             return true;
         });
-        AutoShot.waitScene("tremor_wake");
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid tremor death");
-            return true;
-        });
-        AutoShot.wait(150);
-        AutoShot.waitScene("tremor_awaken");
+        AutoShot.waitScene(TremorBeats.WAKE);
+        AutoShot.wait(20);
+        death();
         GroidCinematics.LOG.info("[autoshot] tremor awaken filmed");
     }
 
@@ -211,7 +307,7 @@ public final class TremorShots {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + (Z - 30) + ".5");
             return true;
         });
-        AutoShot.waitScene("tremor_wake");
+        AutoShot.waitScene(TremorBeats.WAKE);
         for (int i = 0; i < 30; i++) {
             final String name = "tremorwalk_" + String.format("%02d", i);
             AutoShot.wait(8);
@@ -242,7 +338,7 @@ public final class TremorShots {
             AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (Y + 1) + " " + (Z - 40) + ".5");
             return true;
         });
-        AutoShot.waitScene("tremor_wake");
+        AutoShot.waitScene(TremorBeats.WAKE);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid tremor walkto " + X + " " + (Z + 40));
             return true;

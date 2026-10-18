@@ -57,7 +57,9 @@ public final class AlexCavesCompat {
             ClientScenes.register(LuxBeats.DEATH, () -> new LuxScript(LuxBeats.Kind.DEATH));
             CullingCompat.protect(new ResourceLocation("alexscaves", "luxtructosaurus"));
             ClientScenes.register(TremorBeats.WAKE, () -> new TremorScript(TremorBeats.Kind.WAKE));
+            ClientScenes.register(TremorBeats.SEA, () -> new TremorScript(TremorBeats.Kind.SEA));
             ClientScenes.register(TremorBeats.ULTRA, () -> new TremorScript(TremorBeats.Kind.ULTRA));
+            ClientScenes.register(TremorBeats.DEATH, () -> new TremorScript(TremorBeats.Kind.DEATH));
             ClientScenes.register(TremorBeats.AWAKEN, com.groid.cinematics.compat.alexscaves.tremorzilla.client.AwakenScript::new);
             CullingCompat.protect(new ResourceLocation("alexscaves", "tremorzilla"));
             // after Alex's Caves' own (it registers in its client setup; we load after it)

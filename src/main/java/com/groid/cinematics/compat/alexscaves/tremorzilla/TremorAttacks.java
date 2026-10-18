@@ -123,18 +123,23 @@ public final class TremorAttacks {
         java.util.function.BiConsumer<Move, Integer> add = (mv, w) -> {
             if (s.cd[mv.ordinal()] <= 0) for (int i = 0; i < w; i++) pool.add(mv);
         };
+        // swimming: no feet under it (no stomp, no rush; it surges instead, TremorSwim)
+        boolean swim = m.isTremorzillaSwimming();
         if (edge < 12) {
             add.accept(Move.SWIPE, 3);
-            add.accept(Move.TAIL, 3);
-            add.accept(Move.STOMP, 3);
+            if (!swim) add.accept(Move.TAIL, 3);
+            if (!swim) add.accept(Move.STOMP, 3);
             if (phase >= 2) add.accept(Move.GRAB, 3);
             add.accept(Move.BEAM, phase >= 2 ? 2 : 1);
             if (pool.isEmpty()) return Move.SWIPE;
+        } else if (swim) {
+            // in the water at range it closes in itself (swimming, surging); only now and then does it stop to breathe fire
+            if (edge < 100 && level.random.nextFloat() < 0.04F) add.accept(Move.BEAM, 1);
         } else if (edge < 40) {
             if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 4);
             add.accept(Move.BEAM, 3);
             add.accept(Move.ROAR, 1);
-            if (edge < 22) add.accept(Move.STOMP, 1);
+            if (edge < 22 && !swim) add.accept(Move.STOMP, 1);
         } else if (edge < 100) {
             add.accept(Move.BEAM, 4);
             if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 3);
@@ -230,7 +235,11 @@ public final class TremorAttacks {
                     anim(m, TremorzillaEntity.ANIMATION_ROAR_1);
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 10F, 0.8F);
                 }
-                if (t < 40) m.setCharge(Math.round(1000F * t / 40F));
+                if (t < 40) {
+                    m.setCharge(Math.round(1000F * t / 40F));
+                    // the spines light tail to head over the wind-up (left to itself Alex's Caves takes ten seconds over it)
+                    m.setSpikesDownAmount(Math.max(m.getSpikesDownAmount(), t / 40F));
+                }
                 if (t == 40) {
                     m.setCharge(1000);
                     m.wantsToUseBeamFromServer = true;
