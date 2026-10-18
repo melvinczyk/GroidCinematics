@@ -161,44 +161,64 @@ public final class CineHud {
         float scale = t.scale();
         // letter-spaced: each letter placed by hand, the gap a fifth of an em
         float gap = 2.2F;
+        // a name too long for the screen breaks at its spaces into lines, one over the other, then shrinks if a single word is still too wide
+        float maxW = w * 0.9F;
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        String cur = "";
+        for (String word : main.split(" ")) {
+            String next = cur.isEmpty() ? word : cur + " " + word;
+            if (!cur.isEmpty() && lineWidth(font, next, gap) * scale > maxW) {
+                lines.add(cur);
+                cur = word;
+            } else cur = next;
+        }
+        lines.add(cur);
         float width = 0;
-        for (int i = 0; i < main.length(); i++) width += font.width(String.valueOf(main.charAt(i))) + (i + 1 < main.length() ? gap : 0);
-        float cy = h * 0.40F;
+        for (String l : lines) width = Math.max(width, lineWidth(font, l, gap));
+        if (width * scale > maxW) scale = maxW / width;
+        float lh = 11F * scale;
+        float top = h * 0.40F - (lines.size() - 1) * lh / 2F;
+        float cy = top + (lines.size() - 1) * lh;
         // the name drifts a touch larger the whole time it is up
         float grow = 1F + 0.06F * (age / total);
         var pose = g.pose();
-        pose.pushPose();
-        pose.translate(w / 2F, cy, 0);
-        pose.scale(scale * grow, scale * grow, 1);
-        float x = -width / 2F;
         int n = main.length();
-        for (int i = 0; i < n; i++) {
-            String ch = String.valueOf(main.charAt(i));
-            float k = n <= 1 ? 0 : i / (float) (n - 1);
-            // each letter lights a little after the one before it, and flickers like a flame
-            float li = Mth.clamp((age - i * 2.5F) / 8F, 0, 1);
-            float flick = 0.85F + 0.15F * (float) Math.sin(age * 0.9 + i * 1.7);
-            int col = lerpColor(t.c1(), t.c2(), k);
-            int glowA = (int) (a * li * 70);
-            if (glowA >= 4) {
-                // a soft halo: the letter again, offset round itself, faint
-                for (float[] o : new float[][]{{0.6F, 0}, {-0.6F, 0}, {0, 0.6F}, {0, -0.6F}}) {
+        int gi = 0;
+        for (int ln = 0; ln < lines.size(); ln++) {
+            String line = lines.get(ln);
+            pose.pushPose();
+            pose.translate(w / 2F, top + ln * lh, 0);
+            pose.scale(scale * grow, scale * grow, 1);
+            float x = -lineWidth(font, line, gap) / 2F;
+            for (int i = 0; i < line.length(); i++, gi++) {
+                String ch = String.valueOf(line.charAt(i));
+                float k = n <= 1 ? 0 : gi / (float) (n - 1);
+                // each letter lights a little after the one before it, and flickers like a flame
+                float li = Mth.clamp((age - gi * 2.5F) / 8F, 0, 1);
+                float flick = 0.85F + 0.15F * (float) Math.sin(age * 0.9 + gi * 1.7);
+                int col = lerpColor(t.c1(), t.c2(), k);
+                int glowA = (int) (a * li * 70);
+                if (glowA >= 4) {
+                    // a soft halo: the letter again, offset round itself, faint
+                    for (float[] o : new float[][]{{0.6F, 0}, {-0.6F, 0}, {0, 0.6F}, {0, -0.6F}}) {
+                        pose.pushPose();
+                        pose.translate(o[0], o[1], 0);
+                        g.drawString(font, ch, (int) x, -4, (glowA << 24) | (t.c1() & 0xFFFFFF), false);
+                        pose.popPose();
+                    }
+                }
+                int alpha = (int) (a * li * 255 * flick);
+                if (alpha >= 4) {
                     pose.pushPose();
-                    pose.translate(o[0], o[1], 0);
-                    g.drawString(font, ch, (int) x, -4, (glowA << 24) | (t.c1() & 0xFFFFFF), false);
+                    pose.translate(x - (int) x, 0, 0);
+                    g.drawString(font, ch, (int) x, -4, (alpha << 24) | (col & 0xFFFFFF), true);
                     pose.popPose();
                 }
+                x += font.width(ch) + gap;
             }
-            int alpha = (int) (a * li * 255 * flick);
-            if (alpha >= 4) {
-                pose.pushPose();
-                pose.translate(x - (int) x, 0, 0);
-                g.drawString(font, ch, (int) x, -4, (alpha << 24) | (col & 0xFFFFFF), true);
-                pose.popPose();
-            }
-            x += font.width(ch) + gap;
+            pose.popPose();
+            gi++;   // the space the line broke at
         }
-        pose.popPose();
         // the rule, drawn out from the middle
         float rk = smooth(Mth.clamp((age - 4) / 22F, 0, 1));
         int half = (int) (width * scale * 0.62F * rk);
@@ -226,6 +246,12 @@ public final class CineHud {
             }
             pose.popPose();
         }
+    }
+
+    private static float lineWidth(Font font, String s, float gap) {
+        float w = 0;
+        for (int i = 0; i < s.length(); i++) w += font.width(String.valueOf(s.charAt(i))) + (i + 1 < s.length() ? gap : 0);
+        return w;
     }
 
     private static float smooth(float k) {

@@ -24,6 +24,8 @@ public final class SceneCtx {
     int subjectId;
     /** The scene's tick on this client when it was first seen (a scene joined late starts there). */
     int lastTick = Integer.MIN_VALUE;
+    /** The scene's tick now, counted in client ticks from when it was first seen. */
+    private int clock = Integer.MIN_VALUE;
 
     SceneCtx(CineNetwork.Start m) {
         id = m.id();
@@ -44,8 +46,20 @@ public final class SceneCtx {
 
     /** The scene's tick now (0 at its start). */
     public int t() {
-        var level = Minecraft.getInstance().level;
-        return level == null ? 0 : (int) (level.getGameTime() - start);
+        if (clock == Integer.MIN_VALUE) {
+            var level = Minecraft.getInstance().level;
+            if (level == null) return 0;
+            clock = (int) (level.getGameTime() - start);
+        }
+        return clock;
+    }
+
+    /**
+     * Client tick: the scene's clock moves on by one. It is not read off the world's game time, which the server resets every second:
+     * with the server behind, that rewound the scene a second at a time and replayed its cues and sounds over themselves.
+     */
+    void advance() {
+        if (clock != Integer.MIN_VALUE) clock++;
     }
 
     /** The scene's time now, in ticks, between ticks included. */

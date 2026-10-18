@@ -1784,20 +1784,49 @@ final class LoreShots {
                 shot("harmor_" + set + "_4_legs_only.png", "tp @s 0.5 -60 0.5 180 10", 30);
             }
         }
-        AutoShot.step((mc, p) -> {
+        AutoShot.step((mc, p) -> {   // every set's smithing recipes (its template + netherite armor + its ingot), and the Paladin's colour-change recipe
             var level = p.serverLevel();
             var rm = level.getRecipeManager();
-            String[] parts = {"helmet", "chestplate", "leggings", "boots"};
-            for (String part : parts) {
-                var in = new net.minecraft.world.SimpleContainer(
-                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("groidcinematics", "harbinger_upgrade_smithing_template"))),
-                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("minecraft", "netherite_" + part))),
-                        new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("cataclysm", "witherite_ingot"))));
-                var r = rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, in, level);
-                GroidCinematics.LOG.info("[autoshot] smithing {} -> {}", part, r.map(x -> x.assemble(in, level.registryAccess())).orElse(null));
+            var reg = net.minecraftforge.registries.ForgeRegistries.ITEMS;
+            boolean orb = reg.containsKey(new net.minecraft.resources.ResourceLocation("apotheosis", "mythic_material"));
+            if (!orb) GroidCinematics.LOG.info("[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here");
+            for (var set : orb ? com.groid.cinematics.gear.armor.GroidArmors.SETS : java.util.List.<com.groid.cinematics.gear.armor.ArmorSet>of()) {
+                var template = reg.getValue(new net.minecraft.resources.ResourceLocation("groidcinematics", set.id() + "_upgrade_smithing_template"));
+                if (!set.template() || template == null || template == net.minecraft.world.item.Items.AIR) continue;
+                for (String part : set.helmetOnly() ? new String[] {"helmet"} : new String[] {"helmet", "chestplate", "leggings", "boots"}) {
+                    var in = new net.minecraft.world.SimpleContainer(new net.minecraft.world.item.ItemStack(template),
+                            new net.minecraft.world.item.ItemStack(reg.getValue(new net.minecraft.resources.ResourceLocation("minecraft", "netherite_" + part))),
+                            new net.minecraft.world.item.ItemStack(reg.getValue(new net.minecraft.resources.ResourceLocation("apotheosis", "mythic_material"))));
+                    var r = rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, in, level);
+                    GroidCinematics.LOG.info("[autoshot] smithing {} {} -> {}", set.id(), part, r.map(x -> x.assemble(in, level.registryAccess())).orElse(null));
+                }
+            }
+            for (String from : new String[] {"paladin", "orion", "holy"}) {   // each look turns into the next, its enchantment and damage kept
+                var grid = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, -1) {
+                    @Override public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player pl, int i) { return net.minecraft.world.item.ItemStack.EMPTY; }
+                    @Override public boolean stillValid(net.minecraft.world.entity.player.Player pl) { return true; }
+                }, 3, 3);
+                var piece = new net.minecraft.world.item.ItemStack(reg.getValue(new net.minecraft.resources.ResourceLocation("groidcinematics", from + "_chestplate")));
+                piece.enchant(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION, 4);
+                piece.setDamageValue(17);
+                grid.setItem(4, piece);
+                var r = rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, level);
+                var out = r.map(x -> x.assemble(grid, level.registryAccess())).orElse(null);
+                GroidCinematics.LOG.info("[autoshot] variant {}_chestplate -> {} tag {}", from, out, out == null ? null : out.getTag());
             }
             return true;
         });
+        // the Possessed Paladin falls (summoned awake, the director quiet): his template and, sometimes, a piece
+        cmd("groid paladin quiet on", "summon legendary_monsters:posessed_paladin 0.5 -60 12.5 {ForgeData:{GroidCineWoken:1b}}");
+        AutoShot.wait(60);
+        cmd("damage @e[type=legendary_monsters:posessed_paladin,limit=1] 100000 minecraft:generic_kill");
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> {
+            for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(80)))
+                GroidCinematics.LOG.info("[autoshot] paladin drop: {}", e.getItem());
+            return true;
+        });
+        cmd("kill @e[type=item]");
         if (java.util.Arrays.asList(sets).contains("ouros")) {  // the Fairkeepers fall, ten of each: each drops only its own head
             for (int i = 0; i < 10; i++)
                 cmd("summon dungeonnowloading:fairkeeper_ouros " + (i * 10 - 45) + ".5 -60 20.5", "summon dungeonnowloading:fairkeeper_boros " + (i * 10 - 45) + ".5 -60 40.5");

@@ -172,7 +172,7 @@ public final class HarbingerDirector {
         return n;
     }
 
-    private static boolean reset(The_Harbinger_Entity h) {
+    public static boolean reset(The_Harbinger_Entity h) {
         if (h.isRemoved() || !h.isAlive() || !(h.level() instanceof ServerLevel)) return false;
         com.groid.cinematics.core.command.BossReset.stopScenes(h);
         release(h);

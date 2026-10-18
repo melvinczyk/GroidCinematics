@@ -435,7 +435,7 @@ public final class HelvarDirector {
         return n;
     }
 
-    private static boolean reset(UnderworldKnightEntity h) {
+    public static boolean reset(UnderworldKnightEntity h) {
         if (h.isRemoved() || !(h.level() instanceof ServerLevel level) || h.getPersistentData().getBoolean(HelvarVillain.TAG)) return false;
         com.groid.cinematics.core.command.BossReset.stopScenes(h);
         HelvarFight.end(level, h);

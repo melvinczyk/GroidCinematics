@@ -1,4 +1,18 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "eeeabsmobs"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
   "type": "minecraft:smithing_transform",
   "template": {
     "item": "groidcinematics:realm_upgrade_smithing_template"
@@ -7,7 +21,7 @@
     "item": "minecraft:netherite_leggings"
   },
   "addition": {
-    "item": "minecraft:netherite_ingot"
+    "item": "apotheosis:mythic_material"
   },
   "result": {
     "item": "groidcinematics:realm_leggings"

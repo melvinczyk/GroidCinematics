@@ -15,7 +15,7 @@ public final class DnlCompat {
         com.groid.cinematics.gear.armor.power.Powers.register("ouros", new FairkeeperPowers.Ouros());
         com.groid.cinematics.gear.armor.power.Powers.register("boros", new FairkeeperPowers.Boros());
         CineCommand.branch(FairkeeperCommands::register);
-        com.groid.cinematics.core.command.BossReset.register("fairkeepers", FairkeeperDirector::resetAll);
+        com.groid.cinematics.core.command.BossReset.register("fairkeepers", FairkeeperDirector::resetAll, dev.hexnowloading.dungeonnowloading.entity.boss.FairkeeperSerpentCallerEntity.class, FairkeeperDirector::reset);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DnlClient.init(modBus));
     }
 }

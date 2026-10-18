@@ -22,6 +22,9 @@ public final class CineSound {
     /** True while a scene is playing one of its own sounds: a scene that silences the world ({@link #hushWorld}) lets only these through. */
     private static boolean own;
 
+    /** A voice is a sound at volume 1, the most a sound can be, and the cloned voices are recorded quiet: every boss line is stacked this many deep. */
+    public static final int VOICE_COPIES = 3;
+
     private CineSound() {}
 
     public static boolean isOwn() { return own; }
@@ -52,7 +55,7 @@ public final class CineSound {
      * unused, kept for scripts), subtitled in the letterbox under {@code who}.
      */
     public static void line(String boss, String line, Vec3 p, Component who, int color) {
-        line(boss, line, p, who, color, 1);
+        line(boss, line, p, who, color, VOICE_COPIES);
     }
 
     /**
@@ -76,7 +79,7 @@ public final class CineSound {
         if (ClientScenes.running()) return;
         // a line not recorded yet is subtitled only; the quiet-cloned bosses stack like their scenes do
         if (VoiceBank.ticks(boss, line, -1) > 0) {
-            int copies = (boss.equals("obliterator") || boss.equals("hadean") || boss.equals("ignis")) ? 3 : 1;
+            int copies = VOICE_COPIES;
             for (int i = 0; i < copies; i++) Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
                     1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
         }

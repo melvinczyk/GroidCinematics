@@ -56,6 +56,11 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
+        if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
+            world = "reset_test";
+            flat = true;
+        }
+        if (MODE.equals("bossresetstruct")) world = "reset_real";   // the bosses that come in a structure: a normal world, the structures placed whole
         if (MODE.equals("armorpowers") || MODE.equals("weapons")) {     // the armor powers and boss weapons: a flat world of their own
             world = "power_test";
             flat = true;
@@ -256,6 +261,24 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.equals("bossresetstruct")) {
+            StructShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("bossreset")) {
+            ResetShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.startsWith("harbingerarmor")) {
             LoreShots.harbingerArmorPlan();
             step((mc, p) -> {

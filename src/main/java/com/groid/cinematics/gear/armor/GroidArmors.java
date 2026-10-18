@@ -33,20 +33,26 @@ import java.util.Map;
 public final class GroidArmors {
     private static final ResourceLocation WITHERITE = new ResourceLocation("cataclysm", "witherite_ingot");
     private static final ResourceLocation NETHERITE = new ResourceLocation("minecraft", "netherite_ingot");
-    private static final int[] APEX = {4, 9, 7, 4};
+    /** Every boss set's armor points (helmet, chestplate, leggings, boots) and toughness: the Hadean Enforcer's. */
+    private static final int[] APEX = {9, 18, 14, 10};
+    private static final float TOUGHNESS = 8.5F;
 
     public static final List<ArmorSet> SETS = List.of(
-            new ArmorSet("harbinger", "cataclysm", new ResourceLocation("cataclysm", "the_harbinger"), WITHERITE, 48, APEX, 4.0F, 0.15F, 0.35F, true, true),
-            new ArmorSet("roaring", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, true),
-            new ArmorSet("paladin", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, 4.5F, 0.25F, 0.25F, true, true),
-            new ArmorSet("helvar", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "underworld_knight"), NETHERITE, 55, APEX, 5.0F, 0.2F, 0.2F, true, true),
+            new ArmorSet("harbinger", "cataclysm", new ResourceLocation("cataclysm", "the_harbinger"), WITHERITE, 48, APEX, TOUGHNESS, 0.15F, 0.35F, true, true),
+            new ArmorSet("roaring", "roaring", new ResourceLocation("roaring", "roaring_knight"), NETHERITE, 50, APEX, TOUGHNESS, 0.2F, 0.25F, true, true),
+            new ArmorSet("paladin", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0.25F, true, true),
+            // the Paladin's armor as Orion wore it cursed (black and red) and as the Paladin of Justice (white and gold): the same model and stats
+            // and power, his other two textures; reached by the transform recipe ({@link ArmorVariantRecipe}), never dropped
+            new ArmorSet("orion", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0F, true, false),
+            new ArmorSet("holy", "legendary_monsters", new ResourceLocation("legendary_monsters", "posessed_paladin"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0F, true, false),
+            new ArmorSet("helvar", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "underworld_knight"), NETHERITE, 55, APEX, TOUGHNESS, 0.2F, 0.2F, true, true),
             // the Fairkeepers: each serpent's own head, worn as a helm
-            new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, true, true),
-            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, 3.5F, 0.1F, 0.3F, true, true, true),
-            new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, 4.0F, 0.2F, 0.25F, true, true),
-            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, 4.0F, 0.25F, 0.25F, true, true),
+            new ArmorSet("ouros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_ouros"), NETHERITE, 45, APEX, TOUGHNESS, 0.1F, 0.3F, true, true, true),
+            new ArmorSet("boros", "dungeonnowloading", new ResourceLocation("dungeonnowloading", "fairkeeper_boros"), NETHERITE, 45, APEX, TOUGHNESS, 0.1F, 0.3F, true, true, true),
+            new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, TOUGHNESS, 0.2F, 0.25F, true, true),
+            new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0.25F, true, true),
             // the Bone King's skull and plate (tools/gen_lux_armor.py)
-            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, 5.0F, 0.3F, 0.25F, true, true));
+            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();
@@ -90,7 +96,7 @@ public final class GroidArmors {
                 Component.translatable(key).withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + ".base_slot"),
                 Component.translatable(key + ".additions_slot"),
-                base, List.of(new ResourceLocation("item/empty_slot_ingot")));
+                base, List.of(new ResourceLocation("item/empty_slot_amethyst_shard")));
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent e) {
@@ -108,7 +114,7 @@ public final class GroidArmors {
         if (boss.level().isClientSide) return;
         ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(boss.getType());
         for (ArmorSet set : PIECES.keySet()) {
-            if (!set.boss().equals(type)) continue;
+            if (!set.boss().equals(type) || set.pieceChance() <= 0F) continue;
             if (TEMPLATES.containsKey(set)) drop(e, new ItemStack(TEMPLATES.get(set).get()));
             var rng = boss.getRandom();
             if (rng.nextFloat() < set.pieceChance() + PIECE_LOOTING * e.getLootingLevel()) {

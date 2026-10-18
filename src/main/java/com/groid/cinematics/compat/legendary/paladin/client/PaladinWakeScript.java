@@ -505,7 +505,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
             if (t == 30 || t == 52) at("minecraft:item.armor.equip_netherite", at, 0.9F, 0.55F);
             if (t == s.title) {
                 CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.title"),
-                        Component.translatable("cine.groidcinematics.paladin.epithet"), 0xF2D98C, 0x4E9E8F, 14, 46, 22, 3.6F));
+                        Component.translatable("cine.groidcinematics.paladin.epithet"), 0xB4BEC8, 0x4B8FD6, 14, 46, 22, 3.6F));
                 flat("minecraft:block.bell.resonate", 0.45F, 0.7F);
             }
             return;
@@ -729,7 +729,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
             for (int i = 0; i < 2; i++) soulEmbers(eye, at.add((rnd.nextDouble() - 0.5) * 9, 3, (rnd.nextDouble() - 0.5) * 9), rnd, HELVAR, 0.7F);
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.title"),
-                    Component.translatable("cine.groidcinematics.paladin.epithet"), 0xF2D98C, 0x4E9E8F, 16, 60, 30, 4.2F));
+                    Component.translatable("cine.groidcinematics.paladin.epithet"), 0xB4BEC8, 0x4B8FD6, 16, 60, 30, 4.2F));
             flat("minecraft:block.bell.resonate", 0.6F, 0.55F);
             flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.5F);
         }
@@ -802,7 +802,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
     /** The kingdom as it was. */
     private void renderMemory(SceneCtx c, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers, Vec3 cam,
                               float partial, float time, float mem, float cold) {
-        vision(ps, buffers, cam, at, mem, lerpRgb(0x16110A, 0x070C16, cold), lerpRgb(0x070504, 0x020407, cold), lerpRgb(0x231B12, 0x0E1420, cold));
+        vision(ps, buffers, cam, at, mem, lerpRgb(0x2E2314, 0x0E1626, cold), lerpRgb(0x120D09, 0x060A12, cold), lerpRgb(0x40301E, 0x1A2434, cold));
         hall(ps, buffers, cam, c.at(2, 0, 0), time, mem * (1.3F - 0.5F * cold), cold > 0.5F ? HELVAR : MEMORY);
         Draw.ring(buffers.getBuffer(CineRenderTypes.glow()), ps, cam, c.at(-3, 0, 0.05), 0.4, 10 * mem, 48, col(MEMORY, 0.08F * mem * (1F - cold)), col(DEEP, 0.04F * mem));
         for (int i = 0; i < 6; i++) {

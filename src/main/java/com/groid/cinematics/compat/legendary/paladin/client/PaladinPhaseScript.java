@@ -315,7 +315,7 @@ public final class PaladinPhaseScript implements CineScript, PaladinStage.Acting
             flat("minecraft:entity.warden.roar", 0.25F, 0.45F);
             // the name stands over him, the curse's now (the bar the mod renames reads the same)
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.phase"), Component.empty(),
-                    0xD8483A, 0x6FB7E0, 14, 52, 26, 2.9F));
+                    0x17171B, 0xC81E1E, 14, 52, 26, 2.9F));
         }
         if (t == b.cut) {
             flat(SWING, 0.9F, 0.9F);
