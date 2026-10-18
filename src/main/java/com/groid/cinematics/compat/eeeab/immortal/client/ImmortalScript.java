@@ -395,7 +395,7 @@ public final class ImmortalScript implements CineScript {
         if (t == w.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.immortal.wake"),
                     Component.translatable("cine.groidcinematics.immortal.wake.sub"), 0xE8F5FF, CYAN, 18, 60, 30, 3.8F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.45F);
+            CineSound.sting();
             CineSound.flat("minecraft:ui.toast.challenge_complete", 0.4F, 0.6F);
         }
     }
@@ -453,7 +453,7 @@ public final class ImmortalScript implements CineScript {
         if (t == d.end - 84) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.immortal.death"),
                     Component.translatable("cine.groidcinematics.immortal.death.sub"), 0xE8F5FF, CYAN, 18, 60, 30, 3.8F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.35F);
+            CineSound.sting();
         }
     }
 

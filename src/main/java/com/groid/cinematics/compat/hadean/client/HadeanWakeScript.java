@@ -488,7 +488,7 @@ public final class HadeanWakeScript implements CineScript, HadeanStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.hadean.title"), Component.translatable("cine.groidcinematics.hadean.epithet"),
                     0xFFE0A0, 0xE8321A, 18, 70, 28));
-            HadeanFx.flat("minecraft:block.bell.resonate", 0.4F, 0.4F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
             CineFx.shake(a, 40, 0.3F, 20);
         }
     }

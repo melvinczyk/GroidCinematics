@@ -438,7 +438,7 @@ public final class LuxScript implements CineScript {
         if (t == w.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.lux.wake"), Component.translatable("cine.groidcinematics.lux.wake.sub"),
                     0xFFE0A0, 0xFF5A1A, 20, 70, 36, 2.6F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.3F);
+            CineSound.sting();
         }
     }
 
@@ -472,7 +472,7 @@ public final class LuxScript implements CineScript {
         if (t == r.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.lux.rage"), Component.translatable("cine.groidcinematics.lux.rage.sub"),
                     0xFFD890, 0xFF3A00, 16, 54, 30, 2.6F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.6F, 0.28F);
+            CineSound.sting();
         }
     }
 
@@ -500,7 +500,7 @@ public final class LuxScript implements CineScript {
         if (t == d.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.lux.death"), Component.translatable("cine.groidcinematics.lux.death.sub"),
                     0xE8F5FF, 0x7FE8FF, 18, 64, 34, 2.6F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.6F, 0.3F);
+            CineSound.sting();
         }
     }
 

@@ -506,7 +506,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
             if (t == s.title) {
                 CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.title"),
                         Component.translatable("cine.groidcinematics.paladin.epithet"), 0xB4BEC8, 0x4B8FD6, 14, 46, 22, 3.6F));
-                flat("minecraft:block.bell.resonate", 0.45F, 0.7F);
+                com.groid.cinematics.cinema.client.CineSound.sting();
             }
             return;
         }
@@ -730,7 +730,7 @@ public final class PaladinWakeScript implements CineScript, PaladinStage.Acting 
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.title"),
                     Component.translatable("cine.groidcinematics.paladin.epithet"), 0xB4BEC8, 0x4B8FD6, 16, 60, 30, 4.2F));
-            flat("minecraft:block.bell.resonate", 0.6F, 0.55F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
             flat("minecraft:entity.lightning_bolt.thunder", 0.5F, 0.5F);
         }
         if (t == b.release - 4) {

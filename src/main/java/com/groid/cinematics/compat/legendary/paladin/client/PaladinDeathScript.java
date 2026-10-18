@@ -303,7 +303,7 @@ public final class PaladinDeathScript implements CineScript, PaladinStage.Acting
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.paladin.death"), Component.empty(),
                     0xFFF3C4, 0xC9A227, 16, 64, 30, 4.2F));
-            flat("minecraft:block.bell.resonate", 0.55F, 0.5F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
         }
         if (t == b.release - 34) CineFx.fade(1F, 0.035F);
     }

@@ -96,7 +96,7 @@ public final class ObliteratorPhaseScript implements CineScript {
             if (t == p2.title) {
                 CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.obliterator.p2"),
                         Component.translatable("cine.groidcinematics.obliterator.p2.sub"), 0xE6FFEA, 0x1F8A3C, 12, 44, 20));
-                ObliteratorFx.flat("minecraft:block.bell.resonate", 0.6F, 0.4F);
+                com.groid.cinematics.cinema.client.CineSound.sting();
             }
         } else {
             if (t == 0) {
@@ -116,7 +116,7 @@ public final class ObliteratorPhaseScript implements CineScript {
             }
             if (t == p3.title) {
                 CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.obliterator.p3"), Component.empty(), 0xE6FFEA, 0x1F8A3C, 12, 40, 24, 3.8F));
-                ObliteratorFx.flat("minecraft:block.bell.resonate", 0.6F, 0.3F);
+                com.groid.cinematics.cinema.client.CineSound.sting();
             }
         }
     }

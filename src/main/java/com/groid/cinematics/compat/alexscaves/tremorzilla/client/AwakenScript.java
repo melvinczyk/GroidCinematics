@@ -109,7 +109,7 @@ public final class AwakenScript implements CineScript {
         if (t == a.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.tremor.awaken"), Component.translatable("cine.groidcinematics.tremor.awaken.sub"),
                     TITLE, TITLE_EDGE, 30, 50, 30, 2.6F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.2F);
+            CineSound.sting();
         }
         if (t == a.end - 16) CineFx.fade(1F, 0.08F);
     }

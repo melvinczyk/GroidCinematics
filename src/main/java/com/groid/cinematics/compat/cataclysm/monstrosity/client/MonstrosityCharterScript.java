@@ -285,7 +285,7 @@ public final class MonstrosityCharterScript implements CineScript {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.monstrosity.charter"),
                     Component.translatable("cine.groidcinematics.monstrosity.charter.sub"), 0xF2D9A0, 0x9FD8FF, 18, 60, 30, 3.8F));
-            CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.45F);
+            CineSound.sting();
             CineSound.flat("minecraft:ui.toast.challenge_complete", 0.4F, 0.6F);
         }
     }

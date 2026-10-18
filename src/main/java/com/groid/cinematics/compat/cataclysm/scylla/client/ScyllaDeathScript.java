@@ -81,7 +81,7 @@ final class ScyllaDeathScript extends ScyllaScripts.Base {
         }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.scylla.death"), Component.empty(), 0xF4EFE6, 0x8AB8C8, 18, 60, 30, 3.8F));
-            CataFx.flat("minecraft:block.bell.resonate", 0.6F, 0.6F);
+            CineSound.sting();
         }
         if (t == gone - 4) {
             // her pearl: warm light on the water where she lay

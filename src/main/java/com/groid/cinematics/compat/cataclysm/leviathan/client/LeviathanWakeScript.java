@@ -200,7 +200,7 @@ public final class LeviathanWakeScript implements CineScript {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.leviathan.title"),
                     Component.translatable("cine.groidcinematics.leviathan.epithet"), 0xCFFFFF, 0x1488A0, 14, 58, 24));
-            LeviathanFx.flat("minecraft:block.bell.resonate", 0.8F, 0.4F);
+            CineSound.sting();
             LeviathanFx.flat("minecraft:entity.wither.spawn", 0.45F, 0.6F);
         }
     }

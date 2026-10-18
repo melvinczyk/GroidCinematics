@@ -44,6 +44,16 @@ public final class CineSound {
         play(new SimpleSoundInstance(ev, SoundSource.HOSTILE, volume, pitch, RANDOM, p.x, p.y, p.z));
     }
 
+    /**
+     * The sting under a boss's name as it comes up: a deep thunderclap and a low concussive boom under it, in your head. One sound for
+     * every boss title, so they are all the same weight.
+     */
+    public static void sting() {
+        flat("minecraft:item.trident.thunder", 0.9F, 0.6F);
+        flat("minecraft:entity.warden.sonic_boom", 0.55F, 0.5F);
+        flat("minecraft:entity.generic.explode", 0.35F, 0.45F);
+    }
+
     /** A sound everywhere at once, in your head (stings, heartbeats). */
     public static void flat(String id, float volume, float pitch) {
         play(new SimpleSoundInstance(new ResourceLocation(id), SoundSource.HOSTILE, volume, pitch,

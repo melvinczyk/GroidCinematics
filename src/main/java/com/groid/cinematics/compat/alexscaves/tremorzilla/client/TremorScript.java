@@ -326,7 +326,7 @@ public final class TremorScript implements CineScript {
     private void title(String key, int col, int edge, int in, int hold, int out) {
         CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.tremor." + key), Component.translatable("cine.groidcinematics.tremor." + key + ".sub"),
                 col, edge, in, hold, out, 2.6F));
-        CineSound.flat("minecraft:block.bell.resonate", 0.7F, 0.3F);
+        CineSound.sting();
     }
 
     /** A foot coming down (its walk, counted as the server counts it): the ground jumps under the camera. */

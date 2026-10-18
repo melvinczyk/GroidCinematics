@@ -92,7 +92,7 @@ public final class ObliteratorDeathScript implements CineScript {
         if (t == b.title) {
             CineFx.fade(0F, 0.03F);
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.obliterator.death"), Component.empty(), 0xE6FFEA, 0x1F8A3C, 16, 60, 30, 3.8F));
-            ObliteratorFx.flat("minecraft:block.bell.resonate", 0.6F, 0.3F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
         }
     }
 

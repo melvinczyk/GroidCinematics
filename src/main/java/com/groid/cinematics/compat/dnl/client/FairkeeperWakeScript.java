@@ -153,7 +153,7 @@ public final class FairkeeperWakeScript implements CineScript {
             CineFx.flash(RED, 0.3F, 0.08F);
             CineFx.shake(a, 100, 0.35F, 20);
             CineSound.flat("minecraft:entity.ender_dragon.growl", 0.8F, 0.5F);
-            CineSound.flat("minecraft:block.bell.resonate", 0.8F, 0.45F);
+            CineSound.sting();
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.fairkeepers.title"),
                     Component.translatable("cine.groidcinematics.fairkeepers.epithet"), STONE, 0xB04A2A, 14, 56, 24));
         }

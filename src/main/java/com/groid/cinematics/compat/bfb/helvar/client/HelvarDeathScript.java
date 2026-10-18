@@ -422,7 +422,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.title"),
                     Component.translatable(fin ? "cine.groidcinematics.helvar.death.sub" : "cine.groidcinematics.helvar.echo.sub"), 0xBFEFFF, 0x2A5A8A, 16, 50, 26));
-            CineSound.flat("minecraft:block.bell.use", 0.7F, 0.4F);
+            CineSound.sting();
         }
         if (t == b.release + 20) candles.restore();
     }

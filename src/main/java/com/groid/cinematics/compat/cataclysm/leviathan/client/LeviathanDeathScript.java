@@ -78,7 +78,7 @@ public final class LeviathanDeathScript implements CineScript {
         }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.leviathan.death"), Component.empty(), 0xCFFFFF, 0x1488A0, 18, 60, 30, 3.8F));
-            LeviathanFx.flat("minecraft:block.bell.resonate", 0.7F, 0.5F);
+            CineSound.sting();
         }
     }
 
