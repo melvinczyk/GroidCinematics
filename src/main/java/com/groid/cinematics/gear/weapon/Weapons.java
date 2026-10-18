@@ -160,14 +160,16 @@ public final class Weapons {
         }
     }
 
-    /** The Soul Great Sword hits for 19 (the hand's 1 and the blade's 18), in place of the mod's own damage. */
+    /** Boss weapons whose blow is set here: the Soul Great Sword hits for 19, Helvar's sword for 25 (the hand's 1 and the blade's rest). */
     @SubscribeEvent
     public static void attributes(net.minecraftforge.event.ItemAttributeModifierEvent e) {
-        if (e.getSlotType() != net.minecraft.world.entity.EquipmentSlot.MAINHAND || !id(e.getItemStack()).getPath().equals("soul_great_sword")
-                || !id(e.getItemStack()).getNamespace().equals("legendary_monsters")) return;
+        if (e.getSlotType() != net.minecraft.world.entity.EquipmentSlot.MAINHAND) return;
+        ResourceLocation id = id(e.getItemStack());
+        double hit = id == null ? 0 : id.toString().equals("legendary_monsters:soul_great_sword") ? 19 : id.toString().equals("block_factorys_bosses:knight_sword") ? 25 : 0;
+        if (hit == 0) return;
         e.removeAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
         e.addModifier(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                java.util.UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF"), "Weapon modifier", 18, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+                java.util.UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF"), "Weapon modifier", hit - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
     }
 
     /** A blow struck with a boss weapon in hand: the form's own edge. */
