@@ -121,7 +121,7 @@ public final class MaledictusDeathScript implements CineScript, MaledictusStage.
             }
             CataFx.flat("minecraft:block.glass.break", 0.9F, 0.5F);
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.maledictus.death"), Component.empty(), 0xE6F6FF, 0x4AA8FF, 18, 56, 30, 3.8F));
-            CataFx.flat("minecraft:block.bell.resonate", 0.6F, 0.5F);
+            CineSound.sting();
         }
         if (t == b.release) {
             // the frost takes him: snow and spirit rising

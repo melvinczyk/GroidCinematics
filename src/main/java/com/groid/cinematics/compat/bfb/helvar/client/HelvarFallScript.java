@@ -198,7 +198,7 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.fall"),
                     Component.translatable("cine.groidcinematics.helvar.fall.sub"), 0xFFFFFF, 0x1E8CFF, 12, 40, 18));
-            CineSound.flat("minecraft:block.bell.resonate", 0.8F, 0.6F);
+            CineSound.sting();
         }
         // risen: soul-fire streaming off him
         if (t > b.rise && t % 2 == 0 && c.subject() instanceof UnderworldKnightEntity h) {

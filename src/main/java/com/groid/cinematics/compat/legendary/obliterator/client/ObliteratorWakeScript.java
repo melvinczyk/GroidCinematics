@@ -401,7 +401,7 @@ public final class ObliteratorWakeScript implements CineScript, ObliteratorStage
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.obliterator.title"),
                     Component.translatable("cine.groidcinematics.obliterator.epithet"), 0xE6FFEA, 0x1F8A3C, 14, 56, 24));
-            ObliteratorFx.flat("minecraft:block.bell.resonate", 0.7F, 0.35F);
+            CineSound.sting();
         }
         // its own animations, played for the camera (client side only): it hangs and breathes, then roars
         if (e != null) {

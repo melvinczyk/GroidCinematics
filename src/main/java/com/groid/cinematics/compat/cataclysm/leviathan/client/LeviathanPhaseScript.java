@@ -88,7 +88,7 @@ public final class LeviathanPhaseScript implements CineScript {
         }
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.leviathan.phase2"), Component.empty(), 0xE0D0FF, ABYSS, 12, 46, 20, 3.4F));
-            LeviathanFx.flat("minecraft:block.bell.resonate", 0.7F, 0.4F);
+            CineSound.sting();
         }
     }
 

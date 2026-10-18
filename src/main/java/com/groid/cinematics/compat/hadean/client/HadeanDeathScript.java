@@ -246,7 +246,7 @@ public final class HadeanDeathScript implements CineScript, HadeanStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.hadean.death"), Component.translatable("cine.groidcinematics.hadean.reborn"),
                     0xFFE0A0, 0xE8321A, 16, 60, 30));
-            HadeanFx.flat("minecraft:block.bell.resonate", 0.35F, 0.3F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
         }
     }
 

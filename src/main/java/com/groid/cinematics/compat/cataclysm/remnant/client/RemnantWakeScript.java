@@ -709,7 +709,7 @@ public final class RemnantWakeScript implements CineScript {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.remnant.title"),
                     Component.translatable("cine.groidcinematics.remnant.sub"), 0xFFE9B8, 0xE0A040, 14, 58, 24, 3.6F));
-            flat("minecraft:block.bell.resonate", 0.7F, 0.4F);
+            CineSound.sting();
         }
         if (t < b.title) CineFx.tint(0xFFC060, 0.1F * (1F - (t - b.power) / (float) (b.title - b.power)));
     }

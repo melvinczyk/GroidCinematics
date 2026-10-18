@@ -114,7 +114,7 @@ final class ScyllaPhaseScript extends ScyllaScripts.Base {
             }
             if (t == title) {
                 CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.scylla.tide"), Component.empty(), 0xE6F8FF, 0x3AA8D0, 10, 36, 18, 3.4F));
-                CataFx.flat("minecraft:block.bell.resonate", 0.7F, 0.8F);
+                CineSound.sting();
             }
             return;
         }
@@ -152,7 +152,7 @@ final class ScyllaPhaseScript extends ScyllaScripts.Base {
         }
         if (t == title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.scylla.deep.title"), Component.empty(), 0xBFB8FF, 0x4A3AA8, 10, 36, 18, 3.4F));
-            CataFx.flat("minecraft:block.bell.resonate", 0.6F, 0.5F);
+            CineSound.sting();
         }
     }
 

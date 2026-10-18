@@ -9165,8 +9165,8 @@
 10	minecraft:block.beacon.ambient
 29	minecraft:block.beacon.deactivate
 20	minecraft:block.beacon.power_select
-44	minecraft:block.bell.resonate
-6	minecraft:block.bell.use
+11	minecraft:block.bell.resonate
+5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
@@ -9240,7 +9240,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-46	minecraft:entity.generic.explode
+47	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -9282,7 +9282,7 @@
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-14	minecraft:entity.warden.sonic_boom
+15	minecraft:entity.warden.sonic_boom
 10	minecraft:entity.warden.sonic_charge
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
@@ -9323,7 +9323,7 @@
 1	minecraft:item.trident.hit_ground
 1	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
-2	minecraft:item.trident.thunder
+3	minecraft:item.trident.thunder
 2	minecraft:large_smoke
 12	minecraft:lava
 1	minecraft:lightning_rod

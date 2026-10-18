@@ -356,7 +356,7 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
             CineFx.flash(0xDCEFFF, 0.35F, 0.12F);
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.maledictus.title"),
                     Component.translatable("cine.groidcinematics.maledictus.epithet"), 0xE6F6FF, 0x4AA8FF, 14, 58, 24, 3.4F));
-            CataFx.flat("minecraft:block.bell.resonate", 0.7F, 0.45F);
+            CineSound.sting();
             CataFx.flat("minecraft:entity.wither.spawn", 0.45F, 0.7F);
         }
     }

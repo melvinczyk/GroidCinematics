@@ -265,7 +265,7 @@ public final class IgnisIntroScript implements CineScript, IgnisStage.Acting {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.title"),
                     Component.translatable("cine.groidcinematics.ignis.epithet"), 0xFFE08A, 0xFF4A10, 14, 58, 24));
             CataFx.flat("minecraft:entity.wither.spawn", 0.55F, 0.75F);
-            CataFx.flat("minecraft:block.bell.resonate", 0.8F, 0.5F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
         }
         CineFx.vignette(t >= b.dark && t < b.ignite ? 0.6F : t < b.dark ? 0.4F : t < b.title ? 0.3F : 0);
         // something coming: a low rumble under everything that swells towards the ignition, a wind in the ash, a far heartbeat

@@ -143,7 +143,7 @@ public final class IgnisDeathScript implements CineScript, IgnisStage.Acting {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.ignis.death"),
                     Component.translatable("cine.groidcinematics.ignis.death.sub"), 0xFFE7A8, 0xC88A3A, 18, 60, 30, 3.8F));
-            CataFx.flat("minecraft:block.bell.resonate", 0.7F, 0.6F);
+            com.groid.cinematics.cinema.client.CineSound.sting();
             CataFx.flat("minecraft:ui.toast.challenge_complete", 0.5F, 0.7F);
         }
         if (t == gone - 4 && lay != null) {

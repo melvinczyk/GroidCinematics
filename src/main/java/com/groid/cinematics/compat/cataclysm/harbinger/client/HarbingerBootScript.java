@@ -398,7 +398,7 @@ public final class HarbingerBootScript implements CineScript {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.harbinger.title"),
                     Component.translatable("cine.groidcinematics.harbinger.sub"), 0xE8F4FF, 0x6FB8FF, 14, 58, 24, 3.6F));
-            flat("minecraft:block.bell.resonate", 0.7F, 0.45F);
+            CineSound.sting();
         }
     }
 

@@ -470,7 +470,7 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.title"),
                     Component.translatable("cine.groidcinematics.helvar.epithet"), 0xD8FCFF, 0x1E8CFF, 14, 62, 24));
             CineSound.flat("minecraft:entity.wither.spawn", 0.5F, 0.6F);
-            CineSound.flat("minecraft:block.bell.resonate", 0.8F, 0.45F);
+            CineSound.sting();
             CineFx.shake(c.anchor, 40, 0.5F, 24);
         }
         // the air of his hall

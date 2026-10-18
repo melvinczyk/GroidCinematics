@@ -143,7 +143,7 @@ final class ScyllaWakeScript extends ScyllaScripts.Base {
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.scylla.title"),
                     Component.translatable("cine.groidcinematics.scylla.epithet"), 0xE6F8FF, 0x3AA8D0, 14, 58, 24));
-            CataFx.flat("minecraft:block.bell.resonate", 0.8F, 0.7F);
+            CineSound.sting();
         }
     }
 
