@@ -378,5 +378,8 @@
   "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
   "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
   "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
-  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]},
+  "kaizo.parry": {"sounds": [{"name": "groidcinematics:kaizo/parry", "attenuation_distance": 48}]},
+  "kaizo.nova_swing": {"sounds": [{"name": "groidcinematics:kaizo/nova_swing"}]},
+  "kaizo.music.phase_two": {"category": "record", "sounds": [{"name": "groidcinematics:music/kaizo_phase_two", "stream": true}]}
 }

@@ -12,6 +12,16 @@ public final class RoaringCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(RoaringDirector.class);
+        // the second phase: the Kaizo Knight
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.KaizoController.class);
+        com.groid.cinematics.compat.roaring.kaizo.KaizoParticles.register(modBus);
+        modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(com.groid.cinematics.compat.roaring.kaizo.KaizoSync::register));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.client.KaizoClient.class);
+            MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.client.KaizoBossBar.class);
+            modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) -> e.registerSpriteSet(
+                    com.groid.cinematics.compat.roaring.kaizo.KaizoParticles.BLIZZARD.get(), com.groid.cinematics.compat.roaring.kaizo.client.BlizzardParticle.Provider::new));
+        });
         com.groid.cinematics.gear.armor.power.Powers.register("roaring", new RoaringPower());
         // the blade forged from what he leaves: his slashes
         net.minecraft.resources.ResourceLocation blade = new net.minecraft.resources.ResourceLocation("roaring", "roaring_blade_tool");

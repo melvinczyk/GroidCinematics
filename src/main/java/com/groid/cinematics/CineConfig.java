@@ -45,7 +45,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
     public static final ForgeConfigSpec.BooleanValue REMNANT;
-    public static final ForgeConfigSpec.BooleanValue ROARING;
+    public static final ForgeConfigSpec.BooleanValue ROARING, KAIZO;
     public static final ForgeConfigSpec.BooleanValue SCYLLA;
     public static final ForgeConfigSpec.BooleanValue MALEDICTUS;
     public static final ForgeConfigSpec.BooleanValue LEVIATHAN;
@@ -229,6 +229,7 @@ public final class CineConfig {
         HARBINGER = b.comment("The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).").define("harbinger", true);
         REMNANT = b.comment("The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).").define("remnant", true);
         ROARING = b.comment("The Roaring Knight: the Unsealing (the Dark World frees it from the Builders' blade: every fight, however the Knight comes into the world).").define("roaring", true);
+        KAIZO = b.comment("The Roaring Knight's second phase, the Kaizo Knight (at half health it changes, then fights faster and harder).").define("kaizo", true);
         SCYLLA = b.comment("Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).").define("scylla", true);
         MALEDICTUS = b.comment("Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.").define("maledictus", true);
         LEVIATHAN = b.comment("The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).").define("leviathan", true);

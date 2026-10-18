@@ -22,6 +22,8 @@ minecraft {
             // Cataclysm's and lionfish's mixins are SRG-named; remap them to the dev (official) names
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            // our own mixins (the Roaring Knight's second phase): src/main/resources/groidcinematics.mixins.json
+            args '-mixin.config=groidcinematics.mixins.json'
             mods { "${mod_id}" { source sourceSets.main } }
         }
         client {
@@ -149,6 +151,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
+                'MixinConfigs'          : 'groidcinematics.mixins.json',
         ])
     }
     finalizedBy 'reobfJar'
