@@ -322,7 +322,7 @@ public final class TremorAttacks {
             m.setTarget(victim);
             level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 10F, 1.0F);
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, mouth.x, mouth.y, mouth.z, 1, 0, 0, 0, 0);
-            victim.hurt(m.damageSources().mobAttack(m), 100F);
+            victim.hurt(com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes.causeTremorzillaBeamDamage(level.registryAccess(), m), 100F);
         }
         if (blast >= 52) {
             m.wantsToUseBeamFromServer = false;

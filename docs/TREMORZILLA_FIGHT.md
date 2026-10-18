@@ -47,7 +47,8 @@ next move comes within a few ticks (reprisal, once per 2 s). It carries its own 
 - **Tail sweep / stomp** (close): Alex's Caves' tail and stomp animations, then a ring that hurts and throws. A stomp hits only what is on the ground (jump it).
 - **Charging rush** (mid range, on land): roaring wind-up, then a straight run that hurts and throws everything and tears blocks. Into a wall it staggers.
 - **Grab** (phase 2+, close): the bite animation snatches a player into its jaws; the spines charge for 40 ticks; point-blank blast (100 damage, the real beam fires on them). Hurt it for 4% of its max health in that time and it lets go and staggers.
-- **Beam sweep** (far; rarer in phase 1): 40 ticks of charge and roar, then Alex's Caves' own beam, which sweeps around the target.
+- **Beam sweep** (any range; rarer in phase 1): 40 ticks of charge and roar, then Alex's Caves' own beam, which sweeps around the target.
+  It ignores armor: `alexscaves:tremorzilla_beam` is in `minecraft:bypasses_armor` (our data tag), and the grab's blast uses the same damage type.
 - **Roar** (any phase, within 40 blocks): rears and roars; everything near is blown back, anyone in front slowed and darkened. No damage.
 - **Atomic pulse** (existing): radiation ring, stronger in Ultra, with the sky barrage.
 
