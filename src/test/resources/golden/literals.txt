@@ -540,7 +540,7 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
-3	%.1f
+4	%.1f
 1	%.1f %.1f %.1f
 5	%.2f
 1	%.4f
@@ -928,7 +928,7 @@
 1	.part
 4	.passive
 1	.pdb
-69	.png
+70	.png
 1	.rise
 2	.sub
 1	.switch
@@ -4519,7 +4519,7 @@
 1	\\\\s*(?:[,;.!?]+\\\\s*(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|next)?\\\\s*|\\\\s+(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|plus|next)\\\\s+|\\\\s+and\\\\s+)
 29	\\\\s+
 1	\\\\s+$
-8	\\\\|
+9	\\\\|
 8	\\n
 2	\\n    
 1	\\nAllowed: 
@@ -4789,6 +4789,8 @@
 1	alerting
 1	alerts
 10	alexscaves
+1	alexscaves:extinction_spear|minecraft:fire_charge
+1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
 1	alexscaves:luxtructosaurus_
 2	alexscaves:luxtructosaurus_attack_stomp
@@ -4802,6 +4804,8 @@
 1	alexscaves:nuclear_explosion_rumble
 1	alexscaves:nuclear_siren
 1	alexscaves:primal_magma_fissure_close
+1	alexscaves:radiant_essence|minecraft:blaze_powder
+1	alexscaves:tectonic_shard|minecraft:magma_block
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
 1	alexscaves:tremorzilla_
@@ -5365,7 +5369,7 @@
 4	bit
 2	bitch
 2	bite
-8	black
+9	black
 1	black_star_cascade
 3	black_sun_collapse
 1	blackstone
@@ -5392,7 +5396,9 @@
 4	block_factorys_bosses:knight_sword
 1	block_factorys_bosses:knight_sword#0
 1	block_factorys_bosses:knight_sword#1
+1	block_factorys_bosses:knight_sword|minecraft:soul_campfire
 1	block_factorys_bosses:large_sword
+1	block_factorys_bosses:skull|minecraft:sculk_catalyst
 4	block_factorys_bosses:soul_knight_wither_skeleton
 2	block_factorys_bosses:soul_skeleton
 3	block_factorys_bosses:underworld_knight
@@ -5704,6 +5710,7 @@
 4	cataclysm:ignis_earthquake
 1	cataclysm:ignis_hurt
 1	cataclysm:ignis_shield_break
+1	cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod
 1	cataclysm:leviathan_defeat
 1	cataclysm:leviathan_hurt
 3	cataclysm:leviathan_idle
@@ -5729,6 +5736,7 @@
 1	cataclysm:the_harbinger
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
+1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
 1	catacomb
 2	catch
 1	catch me
@@ -6107,7 +6115,7 @@
 1	curing
 1	curios
 1	cursed_pharaoh
-7	cut
+10	cut
 1	cutie
 1	cuz
 1	cya
@@ -6457,6 +6465,8 @@
 1	dune
 1	dune_sentinel
 9	dungeonnowloading
+1	dungeonnowloading:chaotic_hexahedron|dungeonnowloading:spawner_fragment|minecraft:redstone
+1	dungeonnowloading:eye_of_the_storm|dungeonnowloading:skull_of_chaos|minecraft:ender_eye
 1	dungeonnowloading:fairkeeper_boros_arrow_shoot
 1	dungeonnowloading:fairkeeper_boros_arrow_warning
 1	dungeonnowloading:fairkeeper_boros_fire_attack
@@ -6466,6 +6476,8 @@
 1	dungeonnowloading:fairkeeper_ouros_cannon_shoot
 1	dungeonnowloading:fairkeeper_ouros_shoot_vertex_domain
 1	dungeonnowloading:fairkeeper_serpent_caller
+1	dungeonnowloading:fairkeeper_serpent_caller|minecraft:fire_charge
+1	dungeonnowloading:vertex_bow|minecraft:spectral_arrow
 1	dunk
 1	dunno
 2	dusk
@@ -6489,6 +6501,7 @@
 2	edict
 2	edicts
 8	eeeabsmobs
+1	eeeabsmobs:buster_gauntlet|minecraft:piston
 1	eeeabsmobs:entity.nameless_guardian.accumulating
 1	eeeabsmobs:entity.nameless_guardian.pre_pounce
 1	eeeabsmobs:entity.nameless_guardian.whoosh
@@ -6501,11 +6514,15 @@
 1	eeeabsmobs:entity.realm_warden.shake_ground
 1	eeeabsmobs:entity.realm_warden.shock
 1	eeeabsmobs:entity.realm_warden.whoosh
+1	eeeabsmobs:guardian_axe|minecraft:iron_axe
+1	eeeabsmobs:guardian_core|minecraft:lightning_rod
+1	eeeabsmobs:guardian_cube|minecraft:copper_block
 1	eeeabsmobs:immortal
 1	eeeabsmobs:immortal_archer
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
+1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
 6	effect clear @s
 2	effect clear @s minecraft:resistance
@@ -7537,7 +7554,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-45	groidcinematics
+46	groidcinematics
 1	groidcinematics-moves.json
 5	groidcinematics:
 1	groidcinematics:azazel_fx
@@ -7595,6 +7612,13 @@
 1	guardian_of_hell
 1	guarding
 1	guards
+1	gui:
+1	gui:crystal_barrage
+2	gui:knife_dance
+1	gui:prism_rain
+1	gui:rapid_cut
+1	gui:roaring
+1	gui:void_slash
 1	guide
 1	gum_worm
 1	gunpowder
@@ -8462,7 +8486,7 @@
 1	just now
 9	k
 2	k:
-10	kaizo
+11	kaizo
 1	kaizo.music
 1	kaizo.music.phase_two
 1	kaizo.nova_swing
@@ -8680,7 +8704,9 @@
 14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
+1	legendary_monsters:buckler_of_annihilation|minecraft:soul_torch
 1	legendary_monsters:dagger_throw
+1	legendary_monsters:eye_of_soul|minecraft:shield
 1	legendary_monsters:haunted_knight
 1	legendary_monsters:heavy_swing
 5	legendary_monsters:huge_energy_explosion
@@ -8700,6 +8726,7 @@
 3	legendary_monsters:soul_great_sword
 1	legendary_monsters:soul_great_sword#0
 1	legendary_monsters:soul_great_sword#1
+1	legendary_monsters:soul_great_sword|minecraft:soul_lantern
 6	legendary_monsters:soul_shield_smash
 1	legendary_monsters:the_obliterator
 6	legendary_monsters:the_obliterator_short_roar
@@ -9128,12 +9155,11 @@
 10	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.enter
 1	minecraft:ambient.underwater.loop.additions
-1	minecraft:amethyst_shard
-3	minecraft:anvil
+2	minecraft:anvil
 1	minecraft:arrow
 1	minecraft:ash
 18	minecraft:big_smoke_
-3	minecraft:blaze_powder
+2	minecraft:blaze_powder
 1	minecraft:blaze_rod
 2	minecraft:block.amethyst_block.break
 8	minecraft:block.amethyst_block.chime
@@ -9202,10 +9228,8 @@
 2	minecraft:block.stone.place
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
-1	minecraft:copper_block
-2	minecraft:echo_shard
-3	minecraft:end_rod
-1	minecraft:ender_eye
+1	minecraft:echo_shard
+2	minecraft:end_rod
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
 2	minecraft:entity.blaze.ambient
@@ -9272,8 +9296,6 @@
 4	minecraft:entity.wither_skeleton.hurt
 2	minecraft:entity.zombie.attack_iron_door
 3	minecraft:event.raid.horn
-2	minecraft:fire_charge
-1	minecraft:firework_rocket
 54	minecraft:flame
 33	minecraft:generic_
 1	minecraft:generic_0
@@ -9281,7 +9303,6 @@
 6	minecraft:glitter_4
 2	minecraft:glow
 6	minecraft:husk
-1	minecraft:iron_axe
 1	minecraft:iron_chain
 1	minecraft:iron_sword
 3	minecraft:item.armor.equip_chain
@@ -9306,24 +9327,16 @@
 2	minecraft:item.trident.thunder
 2	minecraft:large_smoke
 12	minecraft:lava
-1	minecraft:lightning_rod
-2	minecraft:magma_block
-2	minecraft:magma_cream
+1	minecraft:magma_block
+1	minecraft:magma_cream
 1	minecraft:nautilus
-2	minecraft:netherite_sword
+1	minecraft:netherite_sword
 21	minecraft:particle.soul_escape
-1	minecraft:piston
-1	minecraft:redstone
 1	minecraft:redstone_torch
-1	minecraft:sculk_catalyst
-1	minecraft:shield
 6	minecraft:skeleton
 12	minecraft:soul_
-1	minecraft:soul_campfire
 32	minecraft:soul_fire_flame
-2	minecraft:soul_lantern
-1	minecraft:soul_torch
-1	minecraft:spectral_arrow
+1	minecraft:soul_lantern
 3	minecraft:stray
 1	minecraft:trident
 3	minecraft:ui.toast.challenge_complete
@@ -10521,7 +10534,7 @@
 1	right_shoulder
 5	right_wing
 2	right_wing2
-5	ring
+6	ring
 1	ring_%d
 3	ringer
 2	ringerBack
@@ -10545,45 +10558,50 @@
 2	rn
 13	roar
 1	roar_teleport
-40	roaring
+39	roaring
 1	roaring.dark
-2	roaring:
+3	roaring:
 8	roaring:dark
+1	roaring:dark_crystal
+1	roaring:dark_prism
 1	roaring:entity.knight.charge
 1	roaring:entity.knight.charge_swing
 3	roaring:entity.knight.draw_power
-4	roaring:entity.knight.draw_strong_power
+5	roaring:entity.knight.draw_strong_power
 1	roaring:entity.knight.draw_sword
 1	roaring:entity.knight.prepare_cut
+1	roaring:entity.knight.prepare_slash
 3	roaring:entity.knight.roar
-8	roaring:entity.knight.slash
+9	roaring:entity.knight.slash
 1	roaring:entity.knight.stretch
 1	roaring:entity.knight.strong_beam
 2	roaring:entity.knight.strong_charge
-1	roaring:entity.knight.summon_blade
+2	roaring:entity.knight.summon_blade
 1	roaring:entity.knight.swing
 3	roaring:entity.knight.warp
 1	roaring:generic.dark_fountain.loop
-4	roaring:generic.dark_prism.explode
-3	roaring:item.roaring_blade.shoot
-1	roaring:item.roaring_blade.strong_shoot
+5	roaring:generic.dark_prism.explode
+1	roaring:item.black_knife.slash
+1	roaring:item.knife.charge
+4	roaring:item.roaring_blade.shoot
+2	roaring:item.roaring_blade.strong_shoot
 1	roaring:roaring_blade_tool
 1	roaring:roaring_blade_tool#0
 1	roaring:roaring_blade_tool{roaring_blade_charge_px:40}
 1	roaring:roaring_knight
 1	roaring:special_effect
-3	roaring_blade
+4	roaring_blade
 1	roaring_blade_charge_px
-2	roaring_blade_east
-2	roaring_blade_north
-2	roaring_blade_northeast
-2	roaring_blade_northwest
-1	roaring_blade_slash
-2	roaring_blade_southeast
-2	roaring_blade_southwest
+3	roaring_blade_east
+3	roaring_blade_north
+3	roaring_blade_northeast
+3	roaring_blade_northwest
+2	roaring_blade_slash
+3	roaring_blade_southeast
+3	roaring_blade_southwest
 1	roaring_blade_tool
 1	roaring_blade_ultra
-2	roaring_blade_west
+3	roaring_blade_west
 1	roaring_cine
 1	roaring_full
 8	roaring_knight
@@ -10595,9 +10613,9 @@
 1	roaring_knight_parry
 4	roaring_knight_power
 1	roaring_knight_stance
-3	roaring_roar
-1	roaring_step
-1	roaring_swarm
+4	roaring_roar
+2	roaring_step
+2	roaring_swarm
 1	roaring_unseal
 1	roaringanims
 1	roaringblade
@@ -10939,7 +10957,7 @@
 1	smell you later
 3	smite
 1	smithing_table
-7	smoke
+8	smoke
 1	smth
 1	snack
 2	snag
@@ -11512,6 +11530,7 @@
 2	textures/fx/white.png
 1	textures/gui/kaizo_knight_bar.png
 1	textures/gui/kaizo_knight_bossbar.png
+1	textures/gui/power/
 1	textures/gui/roaring_knight_bar.png
 1	textures/misc/forcefield.png
 2	textures/misc/white.png

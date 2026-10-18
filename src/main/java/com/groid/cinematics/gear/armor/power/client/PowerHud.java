@@ -21,18 +21,23 @@ import java.util.Map;
  * draining away; the Harbinger's fuel beside them, and the souls in Helvar's ledger.
  */
 public final class PowerHud {
-    /** Each set's two moves, marked with an item of the game's that looks the part. */
-    private static final Map<String, String[]> MARKS = Map.of(
-            "harbinger", new String[] {"minecraft:firework_rocket", "minecraft:end_rod"},
-            "roaring", new String[] {"minecraft:netherite_sword", "minecraft:echo_shard", "minecraft:amethyst_shard"},
-            "paladin", new String[] {"minecraft:soul_lantern", "minecraft:shield", "minecraft:soul_torch"},
-            "helvar", new String[] {"minecraft:soul_campfire", "minecraft:sculk_catalyst"},
-            "ouros", new String[] {"minecraft:ender_eye", "minecraft:redstone"},
-            "boros", new String[] {"minecraft:fire_charge", "minecraft:spectral_arrow"},
-            "nameless", new String[] {"minecraft:iron_axe", "minecraft:lightning_rod"},
-            "realm", new String[] {"minecraft:piston", "minecraft:anvil", "minecraft:copper_block"},
-            "lux", new String[] {"minecraft:blaze_powder", "minecraft:magma_block", "minecraft:fire_charge", "minecraft:magma_cream"},
-            "enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream"});
+    /**
+     * Each set's moves, marked with the look of the move in the boss mod's own art: "gui:name" is a picture of ours (textures/gui/power, taken from the
+     * mod the set is from), anything else an item id; "a|b" the first item the game has. Vanilla items are the last fallback.
+     */
+    private static final Map<String, String[]> MARKS = Map.ofEntries(
+            Map.entry("harbinger", new String[] {"cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket", "cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod"}),
+            Map.entry("roaring", new String[] {"gui:void_slash", "gui:roaring", "gui:knife_dance"}),
+            Map.entry("kaizo", new String[] {"gui:crystal_barrage", "gui:prism_rain", "gui:knife_dance", "gui:rapid_cut"}),
+            Map.entry("paladin", new String[] {"legendary_monsters:soul_great_sword|minecraft:soul_lantern", "legendary_monsters:eye_of_soul|minecraft:shield", "legendary_monsters:buckler_of_annihilation|minecraft:soul_torch"}),
+            Map.entry("helvar", new String[] {"block_factorys_bosses:knight_sword|minecraft:soul_campfire", "block_factorys_bosses:skull|minecraft:sculk_catalyst"}),
+            Map.entry("ouros", new String[] {"dungeonnowloading:eye_of_the_storm|dungeonnowloading:skull_of_chaos|minecraft:ender_eye", "dungeonnowloading:chaotic_hexahedron|dungeonnowloading:spawner_fragment|minecraft:redstone"}),
+            Map.entry("boros", new String[] {"dungeonnowloading:fairkeeper_serpent_caller|minecraft:fire_charge", "dungeonnowloading:vertex_bow|minecraft:spectral_arrow"}),
+            Map.entry("nameless", new String[] {"eeeabsmobs:guardian_axe|minecraft:iron_axe", "eeeabsmobs:guardian_core|minecraft:lightning_rod"}),
+            Map.entry("realm", new String[] {"eeeabsmobs:buster_gauntlet|minecraft:piston", "eeeabsmobs:skyfall_hammer|minecraft:anvil", "eeeabsmobs:guardian_cube|minecraft:copper_block"}),
+            Map.entry("lux", new String[] {"alexscaves:radiant_essence|minecraft:blaze_powder", "alexscaves:tectonic_shard|minecraft:magma_block", "alexscaves:extinction_spear|minecraft:fire_charge", "alexscaves:fissile_core|minecraft:magma_cream"}),
+            Map.entry("enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream"}));
+    private static final Map<String, ItemStack> ICONS = new java.util.HashMap<>();
     private static final long[] READY = new long[Powers.SLOTS];
     private static final int[] TOTAL = {1, 1, 1, 1};
 
@@ -60,39 +65,58 @@ public final class PowerHud {
         String set = Powers.worn(mc.player);
         String[] marks = MARKS.get(set);
         if (marks == null) return;
-        int x = w / 2 + 91 + 8, y = h - 22;
+        int size = 26, gap = 4, step = size + gap;
+        int x = w / 2 + 91 + 8, y = h - size - 2;
         if (!mc.player.getOffhandItem().isEmpty() && mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.LEFT) x += 29;
         long now = mc.level.getGameTime();
         for (int s = 0; s < marks.length; s++) {
-            int bx = x + s * 24;
-            g.fill(bx, y, bx + 22, y + 22, 0xB0101014);
-            g.renderOutline(bx, y, 22, 22, s == 1 ? 0xFFC9A44A : 0xFF8A8A9A);
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(marks[s]));
-            if (item != null) g.renderItem(new ItemStack(item), bx + 3, y + 3);
-            float left = (READY[s] - now - partial) / TOTAL[s];
-            if (left > 0) {
-                int fill = Mth.ceil(20 * Math.min(1, left));
-                g.fill(bx + 1, y + 1 + (20 - fill), bx + 21, y + 21, 0xA0000000);
-                String secs = String.valueOf((int) Math.ceil((READY[s] - now) / 20.0));
-                g.drawString(mc.font, secs, bx + 11 - mc.font.width(secs) / 2, y + 7, 0xFFFFFFFF, true);
-            }
-            Component key = PowerKeys.KEYS[s].getTranslatedKeyMessage();
-            String k = key.getString();
-            if (k.length() > 3) k = k.substring(0, 3);
+            int bx = x + s * step;
+            float left = Math.min(1, (READY[s] - now - partial) / TOTAL[s]);
+            boolean cooling = left > 0;
+            g.fill(bx, y, bx + size, y + size, 0xC0101014);
+            g.renderOutline(bx, y, size, size, cooling ? 0xFF55556A : s == 1 ? 0xFFE0B850 : 0xFFC8C8DA);
+            drawMark(g, mc, marks[s], bx + (size - 16) / 2, y + (size - 16) / 2);
+            // everything over the icon sits above it (an item is drawn well in front of the plane)
             g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.drawString(mc.font, k, bx + 2, y - 9, 0xFFD8D8D8, true);
+            g.pose().translate(0, 0, 300);
+            if (cooling) {
+                int fill = Mth.ceil((size - 2) * left);
+                g.fill(bx + 1, y + 1, bx + size - 1, y + 1 + fill, 0xB4000000);
+                double secs = Math.max(0, (READY[s] - now - partial) / 20.0);
+                String t = secs >= 10 ? String.valueOf((int) Math.ceil(secs)) : secs >= 1 ? String.valueOf((int) Math.ceil(secs)) : String.format(java.util.Locale.ROOT, "%.1f", secs);
+                g.drawString(mc.font, t, bx + size / 2 - mc.font.width(t) / 2, y + size / 2 - 4, 0xFFFFFFFF, true);
+            }
+            String k = PowerKeys.KEYS[s].getTranslatedKeyMessage().getString();
+            if (k.length() > 3) k = k.substring(0, 3);
+            int kw = mc.font.width(k);
+            g.fill(bx, y - 10, bx + kw + 4, y - 1, 0xC0101014);
+            g.drawString(mc.font, k, bx + 2, y - 9, cooling ? 0xFF9A9AAA : 0xFFFFFFFF, false);
             g.pose().popPose();
         }
-        int ex = x + marks.length * 24 + 2;
+        int ex = x + marks.length * step + 2;
         if (set.equals("harbinger")) {
             float f = PowerKeys.fuel();
-            g.fill(ex, y, ex + 4, y + 22, 0xB0101014);
-            int fill = Mth.ceil(20 * f);
-            g.fill(ex + 1, y + 21 - fill, ex + 3, y + 21, PowerKeys.jetting() ? 0xFFFFB347 : 0xFFE07B2C);
+            g.fill(ex, y, ex + 4, y + size, 0xB0101014);
+            int fill = Mth.ceil((size - 2) * f);
+            g.fill(ex + 1, y + size - 1 - fill, ex + 3, y + size - 1, PowerKeys.jetting() ? 0xFFFFB347 : 0xFFE07B2C);
         } else if (set.equals("helvar")) {
             int souls = SoulLedger.total(mc.player);
-            g.drawString(mc.font, "☠ " + souls, ex, y + 7, 0xFF7FE7FF, true);
+            g.drawString(mc.font, "☠ " + souls, ex, y + size / 2 - 4, 0xFF7FE7FF, true);
         }
+    }
+
+    private static void drawMark(GuiGraphics g, Minecraft mc, String mark, int x, int y) {
+        if (mark.startsWith("gui:")) {
+            g.blit(new ResourceLocation("groidcinematics", "textures/gui/power/" + mark.substring(4) + ".png"), x, y, 0, 0, 16, 16, 16, 16);
+            return;
+        }
+        ItemStack stack = ICONS.computeIfAbsent(mark, m -> {
+            for (String id : m.split("\\|")) {
+                Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+                if (item != null && item != net.minecraft.world.item.Items.AIR) return new ItemStack(item);
+            }
+            return ItemStack.EMPTY;
+        });
+        if (!stack.isEmpty()) g.renderItem(stack, x, y);
     }
 }
