@@ -225,11 +225,13 @@ final class WispProgress {
         return p.getPersistentData().getList(FELLED, Tag.TAG_STRING);
     }
 
+    private static final String PAIMON_ID = "groidcinematics:paimon";
+
     /** Apex bosses (tier 4 on the pack's roster) this player has not yet felled; 0 when they have them all (or the pack lists none). */
     static int apexLeft(ServerPlayer p) {
         sync(p);
         int n = 0;
-        for (Entry e : roster().values()) if (e.tier == 4 && !beaten(p, e.id)) n++;
+        for (Entry e : roster().values()) if (e.tier == 4 && !PAIMON_ID.equals(e.id) && !beaten(p, e.id)) n++;   // Paimon is an apex fought before the Mansion: PaimonGate holds that door, so he is not in the count that opens it
         return n;
     }
 
