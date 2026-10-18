@@ -37,8 +37,6 @@ import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -50,11 +48,9 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * The Tremorzilla as an apex boss. Every wild adult is made the angrytremorzilla addon's <b>Ultimate</b> Tremorzilla (the
- * addon keys that form off the name {@value #NAME}: its effects, its stats), however it came into the world (an egg grown up,
- * a spawn egg, the addon's Ultimate summon, a command, our own rare natural spawn), and is drawn and collides
- * {@link CineConfig#TREMORZILLA_SCALE} times larger. The addon's Immortality (which pins it at 1000 health) is refused, or
- * it could never die.
+ * The Tremorzilla as an apex boss. Every wild adult is made the boss (named {@value #NAME}), however it came into the world (an egg
+ * grown up, a spawn egg, a command, our own rare natural spawn), and is drawn and collides
+ * {@link CineConfig#TREMORZILLA_SCALE} times larger.
  * <p>
  * Three phases: green, ash at two thirds (played out in the fight, no cutscene), then <b>Ultra</b> at a third (faster, harder
  * hitting, its spines kept charged). Scenes: <b>It Rises</b> (made a boss: it climbs out of the ground) and <b>Ultra</b>.
@@ -72,9 +68,8 @@ public final class TremorBoss {
     private static final UUID ASH_SPEED = UUID.fromString("a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33");
     private static final UUID ULTRA_DAMAGE = UUID.fromString("0b9d4e33-52aa-4f6e-8c07-91e2d4f6b822");
     private static final float ULTIMATE_HEALTH = 1425F;
-    private static final ResourceLocation IMMORTALITY = new ResourceLocation("angrytremorzilla", "immortality");
-    private static final ResourceLocation[] ULTIMATE_EFFECTS = {
-            new ResourceLocation("angrytremorzilla", "ultimate_tremorzilla"), new ResourceLocation("angrytremorzilla", "super_new")};
+    private static final UUID BASE_SPEED = UUID.fromString("3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55");
+    private static final UUID BASE_KB = UUID.fromString("d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77");
 
     private static final Set<TremorzillaEntity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<TremorzillaEntity, ServerBossEvent> BARS = new WeakHashMap<>();
@@ -146,14 +141,6 @@ public final class TremorBoss {
     public static void onSize(EntityEvent.Size event) {
         if (!isBoss(event.getEntity())) return;
         event.setNewSize(event.getNewSize().scale(scale()), true);
-    }
-
-    // ------------------------------------------------------------------ the addon's effects
-
-    @SubscribeEvent
-    public static void onEffect(MobEffectEvent.Applicable event) {
-        if (isBoss(event.getEntity()) && IMMORTALITY.equals(ForgeRegistries.MOB_EFFECTS.getKey(event.getEffectInstance().getEffect())))
-            event.setResult(Event.Result.DENY);
     }
 
     // ------------------------------------------------------------------ server
@@ -308,15 +295,15 @@ public final class TremorBoss {
         if (!inScene(m)) startWake(level, m);
     }
 
-    /** The addon's Ultimate effects kept on it (its Immortality is refused in {@link #onEffect}). */
+    /** Its own boss stats (nothing from any addon): quicker on its feet, and nothing knocks it about. */
     private static void ultimate(TremorzillaEntity m) {
         if (m.tickCount % 100 != 0 && m.tickCount > 1) return;
-        for (ResourceLocation id : ULTIMATE_EFFECTS) {
-            MobEffect e = ForgeRegistries.MOB_EFFECTS.getValue(id);
-            if (e != null && !m.hasEffect(e)) m.addEffect(new MobEffectInstance(e, -1, 1, false, false));
-        }
-        MobEffect imm = ForgeRegistries.MOB_EFFECTS.getValue(IMMORTALITY);
-        if (imm != null) m.removeEffect(imm);
+        AttributeInstance speed = m.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null && speed.getModifier(BASE_SPEED) == null)
+            speed.addPermanentModifier(new AttributeModifier(BASE_SPEED, "Groid Tremorzilla Boss", 0.3, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        AttributeInstance kb = m.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (kb != null && kb.getModifier(BASE_KB) == null)
+            kb.addPermanentModifier(new AttributeModifier(BASE_KB, "Groid Tremorzilla Boss", 1.0, AttributeModifier.Operation.ADDITION));
     }
 
     /** Fast in water, at its target; tearing through what is in its way, more of it once it is Ultra. */
