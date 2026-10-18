@@ -70,6 +70,11 @@ public final class CineConfig {
     /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
     public static final ForgeConfigSpec.BooleanValue DEATH_TRACE;
 
+    /** The damage caps on the apex bosses (core/caps): the master switch and, per boss (by {@code CapBosses.Boss.key}), the most health one blow and one second may take. */
+    public static final ForgeConfigSpec.BooleanValue CAPS_ENABLED;
+    public static final java.util.Map<String, ForgeConfigSpec.DoubleValue> CAP_HIT = new java.util.LinkedHashMap<>();
+    public static final java.util.Map<String, ForgeConfigSpec.DoubleValue> CAP_PER_SECOND = new java.util.LinkedHashMap<>();
+
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("scenes");
@@ -295,6 +300,16 @@ public final class CineConfig {
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
                 .define("deathTrace", true);
+        b.pop();
+        b.push("damageCaps");
+        CAPS_ENABLED = b.comment("Damage caps on the apex bosses. On: a boss never loses more health than the two numbers below allow, however hard the hit. Off: every boss takes whatever it is dealt.")
+                .define("enabled", true);
+        for (com.groid.cinematics.core.caps.CapBosses.Boss boss : com.groid.cinematics.core.caps.CapBosses.ALL) {
+            CAP_HIT.put(boss.key(), b.comment(boss.label() + ": the most health ONE blow can take. This is what it really loses, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit.")
+                    .defineInRange(boss.key() + "_max_per_hit", boss.hit(), 0.0, 1.0e9));
+            CAP_PER_SECOND.put(boss.key(), b.comment(boss.label() + ": the most health it can lose in ANY one second (20 ticks), however many blows land. Once it is reached, further blows do nothing until the second has passed. 0 = no limit.")
+                    .defineInRange(boss.key() + "_max_per_second", boss.perSecond(), 0.0, 1.0e9));
+        }
         b.pop();
         SPEC = b.build();
     }

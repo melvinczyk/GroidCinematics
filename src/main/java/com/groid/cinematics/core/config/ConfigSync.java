@@ -34,7 +34,7 @@ public final class ConfigSync {
             {"Stages", "What decides when each stage of the story begins."},
             {"Wisp", "The Wisp companion: visits, voice and feelings."},
             {"Armor & weapons", "How hard each armor and weapon move hits."},
-            {"Boss fights", "The fights themselves: Azazel, the Open Hand, Tremorzilla."},
+            {"Boss fights", "The fights themselves: damage caps, Azazel, the Open Hand, Tremorzilla."},
             {"Safety & logs", "What its creatures may break, and the log."},
             {"Other", "Anything not placed above."}};
 
@@ -54,6 +54,7 @@ public final class ConfigSync {
         if (name.equals("helvarClaimFirstDay")) return new String[] {"Stages", "Helvar's claims"};
         if (name.equals("riderMinHeat") || name.equals("paleRiderMinHeat")) return new String[] {"Stages", "Heat thresholds"};
         if (name.equals("paimonStrength")) return new String[] {"Stages", "After Helvar"};
+        if (section.equals("damageCaps")) return new String[] {"Boss fights", "Damage caps"};
         if (name.equals("handHardness")) return new String[] {"Boss fights", "The Open Hand"};
         if (name.startsWith("azazel_")) return new String[] {"Boss fights", "Azazel"};
         if (name.equals("tremorzilla_scale")) return new String[] {"Boss fights", "Tremorzilla"};
@@ -80,7 +81,7 @@ public final class ConfigSync {
             "After the Enforcer", "After Helvar", "Heat thresholds", "Helvar's claims",
             "Visits and manner", "Voice and brain",
             "Damage scaling",
-            "Azazel", "The Open Hand", "Tremorzilla",
+            "Damage caps", "Azazel", "The Open Hand", "Tremorzilla",
             "Griefing", "Log");
 
     private static int groupRank(Entry e) {

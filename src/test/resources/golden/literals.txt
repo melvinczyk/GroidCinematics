@@ -1099,6 +1099,8 @@
 1	: scenes after reset = 
 1	: scenes before reset = 
 1	: summon 
+1	: the most health ONE blow can take. This is what it really loses, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit.
+1	: the most health it can lose in ANY one second (20 ticks), however many blows land. Once it is reached, further blows do nothing until the second has passed. 0 = no limit.
 1	: unknown material program 
 1	: unknown material sampler 
 1	: unknown resource 
@@ -1301,6 +1303,7 @@
 1	And the hounds are out. Stay in.
 1	And... out. Still shiny?
 1	And?
+1	Annihilation Pursuer
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
 1	Another wisp! We don't get out much.
@@ -1346,7 +1349,7 @@
 1	Ayo! What are we up to?
 1	Ayo.
 1	Ayo. I'm here.
-3	Azazel
+4	Azazel
 1	Azazel taught the world to condense its power. That's apotheosis, and it overpowered the gods. Keep your guard up.
 1	Azazel's mansion seal is 
 1	Azazel's mansion seal is OFF: anyone may enter by the doors. The walls still cannot be dug, built into or blasted.
@@ -1409,11 +1412,12 @@
 1	Bored? Ask me for a joke. I have jokes. Allegedly funny ones.
 1	Bored? Wanna hear a fun fact? I'm mostly glow.
 1	Boring sounds nice right now.
+1	Boros
 1	Boros helm
 1	Borrowing my eyes? Here.
 2	Boss cutscenes
 1	Boss cutscenes and the voices in the fights.
-4	Boss fights
+5	Boss fights
 1	Boss: 
 1	Bosses
 1	Bosses are out of my league. I won't mark that one.
@@ -1523,6 +1527,8 @@
 1	DATA_STAGE
 1	DON'T YOU DARE, 
 1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
+2	Damage caps
+1	Damage caps on the apex bosses. On: a boss never loses more health than the two numbers below allow, however hard the hit. Off: every boss takes whatever it is dealt.
 2	Damage scaling
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 1	Dark forest. Mushrooms bigger than your house. Watch the mansions.
@@ -2073,7 +2079,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-12	HEAD
+13	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2549,6 +2555,7 @@
 1	In there: 
 1	Incoming. Marked.
 1	Index outside vertex buffer
+1	Infernal Dragon
 1	Initial data exceeds buffer
 1	Integer depth external
 1	Interesting tone. Try another.
@@ -2717,6 +2724,7 @@
 1	Lots of animals around. Peaceful. I don't trust peaceful, but I'll allow it.
 1	Lovely. Says thanks. Every time.
 2	LowHp
+1	Luxtructosaurus
 1	Luxtructosaurus armor
 1	MALEDICTUS
 2	MARKED
@@ -2821,6 +2829,7 @@
 3	NOTHING
 6	Name
 1	Name it: 'put my iron away'.
+1	Nameless Guardian
 1	Nameless Guardian armor
 2	Names
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
@@ -3128,6 +3137,7 @@
 1	Ouch. But true.
 1	Ouch. That sounded personal.
 1	Ouch. Your stuff is %s. I kept an eye on it.
+1	Ouros
 1	Ouros helm
 1	Ours is a good arrangement.
 1	Out I come. Sorry about the draft.
@@ -3240,6 +3250,7 @@
 1	Ready in 
 1	Ready now.
 1	Really? {you} is lovely to me. Sorry.
+1	Realm Warden
 1	Realm Warden armor
 1	Reanimation. Watch for what he raises.
 1	Red it is. Very dramatic. I approve.
@@ -3319,6 +3330,7 @@
 1	Same. We should start a club.
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
+1	Sandworm (Sirok)
 1	Save it. I'm still admiring the other one.
 2	Saved
 1	Say 
@@ -3764,7 +3776,7 @@
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
 1	The farthest a Watcher sees a player, in blocks.
-1	The fights themselves: Azazel, the Open Hand, Tremorzilla.
+1	The fights themselves: damage caps, Azazel, the Open Hand, Tremorzilla.
 1	The first Ward is at rest.
 1	The first ward of the Overworld went mad, and a Builder's blade holds it in a dark world.
 1	The fraction of a player's maximum health one drink of a Soul Rider (or its dismounted knight) takes, every half second of its channel (about 6 drinks; each also adds a heart of soul debt). 0.03 = 3%.
@@ -3881,7 +3893,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
-2	Tremorzilla
+3	Tremorzilla
 2	Tremorzilla's spawns
 1	Tricks
 2	TruePaimon
@@ -3889,6 +3901,7 @@
 1	Try not to die. It's a lot of paperwork, and I'd miss you.
 1	Turning red. Not from embarrassment.
 1	Twice. It's a hobby.
+1	Twisted Warden
 1	Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.
 1	Two voices fight in him: the curse, cold, and Orion, pushing back. Listen for the man.
 1	Typical. Mine says 'huh' too.
@@ -3907,6 +3920,7 @@
 1	Understood. Quiet unless spoken to.
 1	Understood. Say my name if you change your mind.
 1	Understood. You handle your own health %s. I'm still here if you yell.
+1	Underworld Knight
 1	UnderworldKnightEntity
 1	Unexpected Roaring Knight stance: 
 1	Unknown world material 
@@ -3936,6 +3950,7 @@
 1	Voice hearing: 
 1	Voice setup did not finish.
 1	Voice: 
+1	Void Worm
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
 1	WALKED IN AGAIN     
@@ -4342,6 +4357,7 @@
 1	[autoshot] {} tip: {}
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
+1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per second)
 1	[cfgtest] {}
 2	[cine] 
 1	[cine] '{}' end failed
@@ -4651,6 +4667,8 @@
 1	_hold_front.png
 1	_hold_side.png
 3	_leggings
+1	_max_per_hit
+1	_max_per_second
 1	_open.png
 1	_orange
 1	_out.png
@@ -4790,6 +4808,7 @@
 1	alerts
 10	alexscaves
 1	alexscaves:large_nuclear_explosion
+1	alexscaves:luxtructosaurus
 1	alexscaves:luxtructosaurus_
 2	alexscaves:luxtructosaurus_attack_stomp
 2	alexscaves:luxtructosaurus_breath
@@ -4804,7 +4823,9 @@
 1	alexscaves:primal_magma_fissure_close
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
+1	alexscaves:tremorzilla
 1	alexscaves:tremorzilla_
+1	alexsmobs:void_worm
 5	alive
 1	alive 
 17	all
@@ -4908,7 +4929,7 @@
 1	animations/weapon/empty.animation.json
 2	annihilate
 1	annihilation pursuer
-5	annihilation_pursuer
+6	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -5114,7 +5135,7 @@
 1	az_true_scout_0.png
 1	az_true_scout_1.png
 1	azaz
-29	azazel
+30	azazel
 1	azazel.
 1	azazel_
 1	azazel_cine
@@ -5389,13 +5410,15 @@
 1	block_factorys_bosses:entity.knight.jumpspin_1
 1	block_factorys_bosses:entity.knight.jumpspin_3
 1	block_factorys_bosses:entity.knight.thrust
+1	block_factorys_bosses:infernal_dragon
 4	block_factorys_bosses:knight_sword
 1	block_factorys_bosses:knight_sword#0
 1	block_factorys_bosses:knight_sword#1
 1	block_factorys_bosses:large_sword
+1	block_factorys_bosses:sandworm
 4	block_factorys_bosses:soul_knight_wither_skeleton
 2	block_factorys_bosses:soul_skeleton
-3	block_factorys_bosses:underworld_knight
+4	block_factorys_bosses:underworld_knight
 1	blocking
 9	blocks
 1	blocks drop themselves, not what's in them.
@@ -5425,7 +5448,7 @@
 3	bored
 1	bored boring
 2	born
-7	boros
+8	boros
 1	boros_
 3	boros_breath
 2	boros_volley
@@ -6145,6 +6168,7 @@
 1	damage @s 5 minecraft:fall
 1	damage @s 6 minecraft:mob_attack by @e[type=minecraft:skeleton,limit=1,sort=nearest]
 1	damage @s 7 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]
+2	damageCaps
 1	damn
 1	danc
 6	dance
@@ -6457,11 +6481,13 @@
 1	dune
 1	dune_sentinel
 9	dungeonnowloading
+1	dungeonnowloading:fairkeeper_boros
 1	dungeonnowloading:fairkeeper_boros_arrow_shoot
 1	dungeonnowloading:fairkeeper_boros_arrow_warning
 1	dungeonnowloading:fairkeeper_boros_fire_attack
 2	dungeonnowloading:fairkeeper_mouth_close
 2	dungeonnowloading:fairkeeper_mouth_open
+1	dungeonnowloading:fairkeeper_ouros
 1	dungeonnowloading:fairkeeper_ouros_cannon_break
 1	dungeonnowloading:fairkeeper_ouros_cannon_shoot
 1	dungeonnowloading:fairkeeper_ouros_shoot_vertex_domain
@@ -6506,6 +6532,8 @@
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
+1	eeeabsmobs:nameless_guardian
+1	eeeabsmobs:realm_warden
 1	eel
 6	effect clear @s
 2	effect clear @s minecraft:resistance
@@ -6554,7 +6582,7 @@
 4	enable
 1	enable healing
 1	enable pickup
-3	enabled
+4	enabled
 1	enabled.
 1	enble
 1	enchant
@@ -8273,7 +8301,7 @@
 2	index-
 1	indigo
 3	indirectMagic
-1	infernal_dragon
+2	infernal_dragon
 1	infernal_overlord
 4	inferno
 4	infinity
@@ -8678,7 +8706,7 @@
 3	legend
 22	legendary_monsters
 14	legendary_monsters:annihilation_laser_charge
-3	legendary_monsters:annihilation_pursuer
+4	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:dagger_throw
 1	legendary_monsters:haunted_knight
@@ -8976,10 +9004,11 @@
 4	lux_wake
 1	luxfight
 1	luxfight_
-8	luxtructosaurus
+9	luxtructosaurus
 1	luxtructosaurus_ash
 3	m
 1	m_109128_
+1	m_21153_
 1	maark
 6	mac
 1	macaron
@@ -9536,7 +9565,7 @@
 1	named
 5	nameless
 1	nameless_cleave
-2	nameless_guardian
+3	nameless_guardian
 2	nameless_laser
 1	nap time
 1	nauseous
@@ -9593,7 +9622,7 @@
 1	netherite_ingot
 3	netherite_monstrosity
 18	netherman
-1	netherman:azazel
+2	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
 2	netherman:azazel_damage2
@@ -9920,7 +9949,7 @@
 2	our friendship
 1	our history
 1	our story
-8	ouros
+9	ouros
 1	ouros_
 2	ouros_cast
 2	ouros_storm
@@ -10355,7 +10384,7 @@
 1	realm_emp
 2	realm_slam
 3	realm_smash
-2	realm_warden
+3	realm_warden
 2	reap
 4	rear
 5	rebirth
@@ -10669,7 +10698,7 @@
 1	sanctumEnvoyCooldownMinutes
 1	sanctums
 1	sand
-2	sandworm
+3	sandworm
 1	savage_druid
 3	save
 1	save here
@@ -10785,6 +10814,7 @@
 1	set timer
 1	set waypoint
 1	setCaster
+1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
 2	setOwner
@@ -11895,7 +11925,7 @@
 1	tremorside_
 1	tremorwalk
 1	tremorwalk_
-8	tremorzilla
+9	tremorzilla
 1	tremorzilla_ash
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
@@ -11952,7 +11982,7 @@
 2	twilight
 2	twin
 2	twirl
-1	twisted_warden
+2	twisted_warden
 5	two
 4	ty
 1	ty bro
@@ -12024,7 +12054,7 @@
 1	understood
 2	underwater
 1	underworld_arena_door
-2	underworld_knight
+3	underworld_knight
 1	underzealot
 1	undid
 4	undo
@@ -12110,7 +12140,7 @@
 1	void worm
 1	void_guardian
 1	void_hunter
-3	void_worm
+4	void_worm
 5	volley
 1	vosk
 1	vwisp
@@ -12943,6 +12973,7 @@
 1	yass
 2	yaw
 1	yay
+1	ydtwo:twisted_warden
 1	ye
 2	yea
 6	yeah

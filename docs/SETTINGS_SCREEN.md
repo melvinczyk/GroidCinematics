@@ -18,7 +18,7 @@ Settings are placed by what they do, not by mod or boss (`ConfigSync.group`, the
 | Stages | the thresholds and switches that decide when each stage of the story begins |
 | Wisp | visits and manner, voice and brain |
 | Armor & weapons | damage scaling, then every move of every armor and weapon (see below) |
-| Boss fights | Azazel's hardness, the Open Hand's bodies, Tremorzilla's size |
+| Boss fights | the apex bosses' damage caps (`docs/DAMAGE_CAPS.md`), Azazel's hardness, the Open Hand's bodies, Tremorzilla's size |
 | Safety & logs | mob griefing, the death trace |
 
 A setting a new section adds that `group` does not name lands in **Other** until it is placed.
