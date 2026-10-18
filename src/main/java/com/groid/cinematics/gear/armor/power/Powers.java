@@ -264,29 +264,60 @@ public final class Powers {
     }
 
     private static boolean MOVE_HIT;
-    private static final String HIT = "GroidPowerHit", HIT_AT = "GroidPowerHitAt";
+    private static final String HITS = "GroidPowerHits";
+    private static final int HITS_KEPT = 8, HITS_FOR = 20 * 60 * 5;
 
     /**
-     * How many times its written number a move hits for: how hard the wearer hits against the hit the numbers were written for
-     * ({@link CineConfig#POWER_REFERENCE}), never less than once. How hard they hit is the larger of their attack damage and their last blow in the
-     * past minute (which has every affix and critical in it).
+     * The wearer's real hit: what their blows actually come to, after every buff, enchantment, affix and critical, since that is what a blow is when it lands
+     * (it is read last in line, see {@link #swung}). The middle one of their last few blows in the past five minutes, so one critical or one feeble tap does
+     * not move it. A wearer who has struck nothing lately is taken at their attack damage and the enchantments on what they hold.
+     */
+    public static float realHit(Player p) {
+        long now = p.level().getGameTime();
+        List<Float> seen = new java.util.ArrayList<>();
+        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag h = list.getCompound(i);
+            if (now - h.getLong("t") < HITS_FOR) seen.add(h.getFloat("a"));
+        }
+        if (!seen.isEmpty()) {
+            java.util.Collections.sort(seen);
+            return seen.get(seen.size() / 2);
+        }
+        var held = p.getMainHandItem();
+        return (float) (p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                + net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(held, net.minecraft.world.entity.MobType.UNDEFINED));
+    }
+
+    /**
+     * What a move's written number is, as a share of the wearer's real hit: the numbers in the moves are the damage of a hit of
+     * {@link CineConfig#POWER_REFERENCE} (8), so 8 is 100% of a real hit, 18 is 225%, 4 is 50%. A wearer whose real hit is 25 does 25 for an 8,
+     * 56 for an 18. Never under a tenth or over {@link CineConfig#POWER_MAX}.
      */
     public static float scale(Player p) {
         if (!CineConfig.POWER_SCALING.get()) return 1F;
-        double hit = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        CompoundTag t = p.getPersistentData();
-        if (t.contains(HIT) && p.level().getGameTime() - t.getLong(HIT_AT) < 1200) hit = Math.max(hit, t.getFloat(HIT));
-        return (float) Math.min(Math.max(1.0, hit / CineConfig.POWER_REFERENCE.get()), CineConfig.POWER_MAX.get());
+        return (float) Math.min(Math.max(0.1, realHit(p) / CineConfig.POWER_REFERENCE.get()), CineConfig.POWER_MAX.get());
     }
 
-    /** The wearer's own swing, last in line (every affix and critical already in it): remembered for {@link #scale}. */
+    private static boolean ownMove(Entity direct) {
+        return direct != null && direct.getPersistentData().hasUUID(OWN);
+    }
+
+    /** The wearer's own blows (a swing, an arrow or trident of theirs), last in line so every multiplier is in them: remembered for {@link #realHit}. */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void swung(LivingHurtEvent e) {
-        if (MOVE_HIT || !(e.getSource().getEntity() instanceof ServerPlayer p) || !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
-                || e.getSource().getDirectEntity() != p || e.getAmount() <= 0F) return;
-        CompoundTag t = p.getPersistentData();
-        t.putFloat(HIT, e.getAmount());
-        t.putLong(HIT_AT, p.level().getGameTime());
+        if (MOVE_HIT || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0F || e.getEntity() == p) return;
+        Entity direct = e.getSource().getDirectEntity();
+        boolean swing = e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && direct == p;
+        boolean shot = direct instanceof net.minecraft.world.entity.projectile.Projectile && direct != p && !ownMove(direct);
+        if (!swing && !shot) return;
+        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        CompoundTag h = new CompoundTag();
+        h.putFloat("a", e.getAmount());
+        h.putLong("t", p.level().getGameTime());
+        list.add(h);
+        while (list.size() > HITS_KEPT) list.remove(0);
+        p.getPersistentData().put(HITS, list);
     }
 
     /** The moves that are an entity's damage, not {@link #hit}'s (the Paladin's blades, the Harbinger's beams, the Nameless Guardian's blades) scale the same. */

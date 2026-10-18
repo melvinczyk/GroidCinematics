@@ -1825,8 +1825,7 @@
 1	GroidPale
 2	GroidPhase
 3	GroidPlinth
-2	GroidPowerHit
-1	GroidPowerHitAt
+3	GroidPowerHits
 1	GroidPowerOf
 1	GroidPursuer
 1	GroidPursuerFor
@@ -3624,7 +3623,7 @@
 1	The ash is falling and the ground's shaking. Something pale is coming. I'd run, but it rides faster.
 1	The banner chance (helvarBannerChance) is this many times as likely in the Nether.
 1	The best. Don't tell the others.
-1	The boss armors' moves hit for a flat number, written for a player who hits for about 'powerReference' a swing. On: each move's damage is multiplied by how hard the wearer really hits (the larger of their attack damage and their last blow in the past minute, after every affix and critical), so a move stays the same fraction of a normal hit at any strength. Off: the flat numbers.
+1	The boss armors' moves deal a share of the wearer's real hit, after every buff, enchantment, affix and critical (the middle of their last few blows in the past five minutes): a move written as 8 is 100% of a real hit, 18 is 225%. A wearer whose real hit is 25 does 25 and 56. Off: the moves deal their written numbers flat.
 1	The brand breaks.
 1	The captain's last voyage is over.
 1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
@@ -3634,6 +3633,7 @@
 1	The curse is broken, or near enough.
 1	The curse is gone. Only the man is left. Orion, the last faithful knight.
 1	The curse is slipping. I think Orion is nearly free.
+1	The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.
 1	The dragon. Done. I'd say 'that's the end' but I'll be tactful.
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
@@ -3654,7 +3654,6 @@
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
-1	The hit, in damage, the moves' flat numbers are written for (a diamond sword with a little strength). A wearer who hits for this much or less gets the flat numbers; one who hits for ten times it gets ten times the move.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
 1	The hound is dead. The master is not.
@@ -4171,7 +4170,9 @@
 1	[autoshot] paladin drop: {}
 1	[autoshot] paladin filmed
 1	[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}
-1	[autoshot] power scaling: wearer hits for {} -> a flat 10 move did {} (x{})
+1	[autoshot] power scaling: a move written {} ({}% of a real hit) did {}
+1	[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)
+1	[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}
 1	[autoshot] remnant filmed
 1	[autoshot] roaring look filmed
 1	[autoshot] scylla filmed
@@ -4508,7 +4509,7 @@
 1	_ward2.png
 1	_white
 1	_yellow
-17	a
+19	a
 9	a 
 1	a Pursuer
 1	a Zombie
@@ -10958,7 +10959,7 @@
 1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
-1	t
+3	t
 2	t_bow1
 2	t_bow2
 2	t_bow3

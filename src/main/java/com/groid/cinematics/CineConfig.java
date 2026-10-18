@@ -281,9 +281,9 @@ public final class CineConfig {
                 .define("helvar", true);
         b.pop();
         b.push("armor_powers");
-        POWER_SCALING = b.comment("The boss armors' moves hit for a flat number, written for a player who hits for about 'powerReference' a swing. On: each move's damage is multiplied by how hard the wearer really hits (the larger of their attack damage and their last blow in the past minute, after every affix and critical), so a move stays the same fraction of a normal hit at any strength. Off: the flat numbers.")
+        POWER_SCALING = b.comment("The boss armors' moves deal a share of the wearer's real hit, after every buff, enchantment, affix and critical (the middle of their last few blows in the past five minutes): a move written as 8 is 100% of a real hit, 18 is 225%. A wearer whose real hit is 25 does 25 and 56. Off: the moves deal their written numbers flat.")
                 .define("powerScaling", true);
-        POWER_REFERENCE = b.comment("The hit, in damage, the moves' flat numbers are written for (a diamond sword with a little strength). A wearer who hits for this much or less gets the flat numbers; one who hits for ten times it gets ten times the move.")
+        POWER_REFERENCE = b.comment("The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.")
                 .defineInRange("powerReference", 8.0, 1.0, 1000.0);
         POWER_MAX = b.comment("The most a move's damage can be multiplied by.").defineInRange("powerMax", 10000.0, 1.0, 1.0E7);
         b.pop();

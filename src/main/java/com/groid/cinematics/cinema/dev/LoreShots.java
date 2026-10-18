@@ -1816,7 +1816,7 @@ final class LoreShots {
             }
             return true;
         });
-        AutoShot.step((mc, p) -> {   // a move's flat 10 damage on a sturdy zombie, with the wearer hitting for 8, 80 and 800 a swing
+        AutoShot.step((mc, p) -> {   // moves as a share of the wearer's real hit: blows of 25 recorded, then a move written 8 (100%) and one written 18 (225%)
             var level = p.serverLevel();
             var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
             z.moveTo(p.getX(), p.getY(), p.getZ() + 6);
@@ -1825,15 +1825,21 @@ final class LoreShots {
             level.addFreshEntity(z);
             var atk = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
             double was = atk.getBaseValue();
-            for (double hit : new double[] {1, 8, 80, 800}) {
-                atk.setBaseValue(hit);
-                p.getPersistentData().remove("GroidPowerHit");
+            p.getPersistentData().remove("GroidPowerHits");
+            GroidCinematics.LOG.info("[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}", atk.getValue(), com.groid.cinematics.gear.armor.power.Powers.realHit(p));
+            for (float blow : new float[] {25F, 25F, 26F, 90F}) {   // three ordinary blows and a critical: the middle one counts
+                z.invulnerableTime = 0;
+                z.hurt(p.damageSources().playerAttack(p), blow);
+            }
+            GroidCinematics.LOG.info("[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)", com.groid.cinematics.gear.armor.power.Powers.realHit(p),
+                    com.groid.cinematics.gear.armor.power.Powers.scale(p));
+            for (float written : new float[] {8F, 18F, 4F}) {
                 float before = z.getHealth();
-                com.groid.cinematics.gear.armor.power.Powers.hit(p, z, 10F, p.position(), 0, 0);
-                GroidCinematics.LOG.info("[autoshot] power scaling: wearer hits for {} -> a flat 10 move did {} (x{})", hit, before - z.getHealth(),
-                        com.groid.cinematics.gear.armor.power.Powers.scale(p));
+                com.groid.cinematics.gear.armor.power.Powers.hit(p, z, written, p.position(), 0, 0);
+                GroidCinematics.LOG.info("[autoshot] power scaling: a move written {} ({}% of a real hit) did {}", written, Math.round(written / 8F * 100), before - z.getHealth());
             }
             atk.setBaseValue(was);
+            p.getPersistentData().remove("GroidPowerHits");
             z.discard();
             return true;
         });
