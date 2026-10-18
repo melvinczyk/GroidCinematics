@@ -5,9 +5,12 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.gear.weapon.Weapons;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,7 +30,7 @@ import java.util.Map;
  * share of the wearer's real hit ({@link Powers#realHit}) that <i>every blow of that move</i> deals (80: four fifths of a real hit), or -1 to leave the
  * move's own written numbers (which already scale with the wearer, see {@link Powers#scale}). A move is {@code armor.<set>.<slot>} (slots primary,
  * ultimate, third, fourth; Orion's and the Paladin of Justice's sets are {@code orion} and {@code holy}) or
- * {@code weapon.<item>.<form>.<move>}. The file is written the first time, and any move new to it is added; {@code /groid moves reload} reads it again.
+ * {@code weapon.<item>.<form>.<move>}. The file is written the first time, and any move new to it is added; {@code /groid moves reload} reads it again, and {@code /groid moves set <move> <percent>} changes one while the game runs.
  */
 public final class MoveDamage {
     public static final String[] SLOTS = {"primary", "ultimate", "third", "fourth"};
@@ -35,6 +38,8 @@ public final class MoveDamage {
     /** What a move is set to the first time its line is written (everything else is left as written, -1). */
     private static final Map<String, Float> DEFAULTS = Map.of("armor.paladin.third", 80F, "armor.orion.third", 80F, "armor.holy.third", 80F);
     private static final Map<String, Float> SET = new HashMap<>();
+    /** Every move and its value as last read or set, -1 for the ones left as written (the order the file lists them). */
+    private static final Map<String, Float> ALL = new LinkedHashMap<>();
 
     private MoveDamage() {}
 
@@ -76,16 +81,27 @@ public final class MoveDamage {
                 changed = true;
             }
         }
+        ALL.clear();
+        ALL.putAll(now);
+        rebuild();
+        if (!changed) return;
+        save();
+    }
+
+    private static void rebuild() {
         SET.clear();
-        now.forEach((k, v) -> {
+        ALL.forEach((k, v) -> {
             if (v >= 0) SET.put(k, v);
         });
-        if (!changed) return;
+    }
+
+    private static void save() {
         JsonObject out = new JsonObject();
         out.addProperty("_help", "Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the "
                 + "wearer's real hit (their last few blows, every buff in them), 250 two and a half times it. armor.<set>.<primary|ultimate|third|fourth>, "
                 + "weapon.<item>.<form>.<move>. /groid moves reload applies changes.");
-        now.forEach(out::addProperty);
+        ALL.forEach(out::addProperty);
+        Path file = file();
         try {
             Files.writeString(file, GSON.toJson(out));
         } catch (IOException e) {
@@ -103,16 +119,64 @@ public final class MoveDamage {
         return move == null || move.isEmpty() ? -1F : SET.getOrDefault(move, -1F);
     }
 
+    private static String show(float v) {
+        return v < 0 ? "as written" : (v == Math.rint(v) ? String.valueOf((int) v) : String.valueOf(v)) + "% of a real hit";
+    }
+
+    /** Sets {@code move} to {@code percent} (-1: as written) now and in the file. False when there is no such move. */
+    public static boolean set(String move, float percent) {
+        if (!ALL.containsKey(move)) return false;
+        ALL.put(move, percent < 0 ? -1F : percent);
+        rebuild();
+        save();
+        return true;
+    }
+
+    /**
+     * {@code /groid moves}: change what a move does while the game runs. {@code set <move> <percent>} (the moves complete as you type; every blow of that move
+     * then deals that percent of the wearer's real hit), {@code clear <move>} (back to its written numbers), {@code list [filter]}, {@code reload} (the file again).
+     * Changes are saved to {@code groidcinematics-moves.json} at once.
+     */
     public static void command(LiteralArgumentBuilder<CommandSourceStack> root) {
+        var move = Commands.argument("move", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(ALL.keySet(), b));
         root.then(Commands.literal("moves")
                 .then(Commands.literal("reload").executes(ctx -> {
                     load();
                     ctx.getSource().sendSuccess(() -> Component.literal("[cine] move damage read again: " + SET.size() + " move(s) set, the rest as written"), true);
                     return SET.size();
                 }))
-                .then(Commands.literal("list").executes(ctx -> {
-                    SET.forEach((k, v) -> ctx.getSource().sendSuccess(() -> Component.literal("  " + k + " = " + v + "%"), false));
-                    return SET.size();
-                })));
+                .then(Commands.literal("set").then(move.then(Commands.argument("percent", FloatArgumentType.floatArg(-1F, 1000000F)).executes(ctx -> {
+                    String m = StringArgumentType.getString(ctx, "move");
+                    float v = FloatArgumentType.getFloat(ctx, "percent");
+                    if (!set(m, v)) {
+                        ctx.getSource().sendFailure(Component.literal("[cine] no move '" + m + "' (try /groid moves list)"));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("[cine] " + m + ": " + show(v)), true);
+                    return 1;
+                }))))
+                .then(Commands.literal("clear").then(Commands.argument("move", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(ALL.keySet(), b)).executes(ctx -> {
+                    String m = StringArgumentType.getString(ctx, "move");
+                    if (!set(m, -1F)) {
+                        ctx.getSource().sendFailure(Component.literal("[cine] no move '" + m + "' (try /groid moves list)"));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("[cine] " + m + ": as written"), true);
+                    return 1;
+                })))
+                .then(Commands.literal("list").executes(ctx -> list(ctx.getSource(), ""))
+                        .then(Commands.argument("filter", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("armor", "weapon", "armor.paladin", "armor.orion", "armor.holy"), b))
+                                .executes(ctx -> list(ctx.getSource(), StringArgumentType.getString(ctx, "filter"))))));
+    }
+
+    private static int list(CommandSourceStack src, String filter) {
+        int n = 0;
+        for (var e : ALL.entrySet()) {
+            if (!e.getKey().startsWith(filter)) continue;
+            n++;
+            String line = "  " + e.getKey() + "  " + show(e.getValue());
+            src.sendSuccess(() -> Component.literal(line), false);
+        }
+        return n;
     }
 }
