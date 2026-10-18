@@ -60,6 +60,17 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 up to three Soul Zombies (3 souls each) that fight for a minute. Sneak-use: read the pages. Holds 99 souls, oldest struck
 out first.
 
+### Damage scales with the wearer
+
+The moves' numbers are flat (roughly 4-26 a hit; Ouros 7, Boros 3.5, Paladin blades 12, the Harbinger's and Nameless Guardian's are their mods' own
+projectiles) and were written for a player who hits for about 8. So every move's damage is multiplied by `Powers.scale(wearer)`: the larger
+of the wearer's attack damage and their last real swing in the past minute (taken after every affix and critical, so a crit build counts), over
+`powerReference` (8), never under 1 and never over `powerMax` (10 000). A move is therefore always the same share of a normal hit. It applies to
+direct hits (`Powers.hit`) and to the moves that are entities (anything tagged `Powers.own`, or damage naming the wearer as its source). A move
+never counts as the wearer's own swing, so it cannot feed itself. Config: `armor_powers.powerScaling` (off: flat), `powerReference`, `powerMax`.
+Checked in game with a flat 10 move: x1 at 1 and 8 a swing, x10 at 80, x100 at 800 (`-Pautoshot=harbingerarmor` logs it). The percent-of-max-HP
+tick of the Enforcer's drain scales too.
+
 ### Making a set
 
 Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux) is made at a smithing table from
