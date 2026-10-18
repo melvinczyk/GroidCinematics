@@ -6,7 +6,7 @@ package com.groid.cinematics.compat.alexscaves.tremorzilla;
  * Two cutscenes (it rises, it goes Ultra); the turn to ash and the death play out in the world, the fight's camera kept.
  */
 public final class TremorBeats {
-    public static final String WAKE = "tremor_wake", ULTRA = "tremor_ultra";
+    public static final String WAKE = "tremor_wake", ULTRA = "tremor_ultra", AWAKEN = "tremor_awaken";
     public static final int ROAR = 60;
 
     public enum Kind { WAKE, ULTRA }
@@ -30,6 +30,14 @@ public final class TremorBeats {
      */
     public static final class Ultra {
         public final int bow = 0, veins = 36, core = 104, pulse = 160, roar = 196, beam = 250, beamEnd = 304, title = 214, end = 336;
+    }
+
+    /**
+     * The Drowned Father wakes (after the Fledgling's blast): black, then two eyes open in the dark, far off and high, and
+     * hold on the player. Plays at the place it fell; sets {@code DagonAwake}.
+     */
+    public static final class Awaken {
+        public final int dark = 0, lit = 50, eye1 = 84, eye2 = 104, stare = 150, title = 160, end = 260;
     }
 
     /** The turn to ash (two thirds health), in the world: it reels, smoke pours off it, the hide greys in flickers, it roars, the pulse goes off. */

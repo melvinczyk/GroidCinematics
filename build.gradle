@@ -87,6 +87,8 @@ dependencies {
     // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
     runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
     runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")
+    // Ben's Titans (Dagonzilla): dev client only, found by registry name
+    runtimeOnly fg.deobf("local:benstitans:${benstitans_version}")
     // Summoner Scrolls (the bearer's five spectral summons): dev client only, found by registry name
     runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says

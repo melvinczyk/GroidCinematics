@@ -46,7 +46,7 @@ public final class AlexCavesCompat {
             com.groid.cinematics.cinema.dev.AutoShot.flat = true;
             com.groid.cinematics.cinema.dev.AutoShot.deepFlat = true;
         }
-        if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("tremor")) {
+        if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("tremor") || com.groid.cinematics.cinema.dev.AutoShot.mode().equals("dagon")) {
             com.groid.cinematics.cinema.dev.AutoShot.world = "tremor_flat";
             com.groid.cinematics.cinema.dev.AutoShot.flat = true;
         }
@@ -58,6 +58,7 @@ public final class AlexCavesCompat {
             CullingCompat.protect(new ResourceLocation("alexscaves", "luxtructosaurus"));
             ClientScenes.register(TremorBeats.WAKE, () -> new TremorScript(TremorBeats.Kind.WAKE));
             ClientScenes.register(TremorBeats.ULTRA, () -> new TremorScript(TremorBeats.Kind.ULTRA));
+            ClientScenes.register(TremorBeats.AWAKEN, com.groid.cinematics.compat.alexscaves.tremorzilla.client.AwakenScript::new);
             CullingCompat.protect(new ResourceLocation("alexscaves", "tremorzilla"));
             // after Alex's Caves' own (it registers in its client setup; we load after it)
             EntityRenderers.register(ACEntityRegistry.TREMORZILLA.get(), TremorBossRenderer::new);

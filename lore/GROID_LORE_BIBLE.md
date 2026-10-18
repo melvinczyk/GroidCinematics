@@ -333,11 +333,12 @@ husks, only shells of what they were. Their own mod's text tells their stories �
 | **Ignis** [S] | The Nether's true ruler, scarred by Papon, sealed by Helvar. |
 | **Azazel** (Chariot + True) [E] | The Teacher. Mind in the Nether, body in the Overworld Maze. |
 | **The Obliterator** [E] | Tyrant of the End's sea of nothing. |
+| **Dagonzilla** (+ Evolved) [S] | ✎ The Drowned Father (2026-10-18): the Titan under the Abyss, elder of Tremorzilla's kind. Wakes when a Tremorzilla falls (its eyes open in the dark); rises from the deep ocean. Ben's Titans. |
 
 ### 8.2 TIER 4 — APEX
 | Boss | Role |
 |---|---|
-| **Luxtructosaurus, Tremorzilla, Sirok, Nerakyss, the Void Worm** | Titans. |
+| **Luxtructosaurus, Tremorzilla, Sirok, Nerakyss, the Void Worm** | Titans. ✎ Tremorzilla is a **fledgling** of the Drowned Father's brood (smaller than it was; see Dagonzilla in 8.1). |
 | **The Ender Dragon** | Titan of the End, the Obliterator's jailer. |
 | **The Wither** | The great power the Builders tried to copy. |
 | **Fairkeepers Boros & Ouros** | Stone golems in the jungle, mimicking the World Serpents to scare searchers away. |
@@ -1141,7 +1142,7 @@ Each slice: build, test locally against the real instance, pack release, then se
 - **Essence:** forces of nature with a body. Not good or evil. They were here first.
 - **Never speak.** Their scenes are reveals: scale, sound, weather changing.
 - **People's names for them** (for documents): the Dry One (Remnant), the Thing Below (Leviathan), the Old Worm (Sirok),
-  the Bone King (Luxtructosaurus), the Burning Lizard (Tremorzilla), the Edge-Eater (Void Worm), the Keeper of the Last
+  the Bone King (Luxtructosaurus), the Burning Lizard (Tremorzilla, ✎ a fledgling), the Drowned Father (✎ Dagonzilla), the Edge-Eater (Void Worm), the Keeper of the Last
   Island (Dragon).
 
 ---

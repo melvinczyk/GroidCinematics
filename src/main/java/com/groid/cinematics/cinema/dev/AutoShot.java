@@ -660,6 +660,24 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("tremorawaken")) {
+            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.awakenPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("dagon")) {
+            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.dagonPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("tremorside")) {
             com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.sidePlan();
             step((mc, p) -> {
