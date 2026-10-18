@@ -21,7 +21,8 @@ import java.util.Map;
 
 /**
  * The motion of ours on Alex's Caves' Tremorzilla model, laid on top of its own animation (which keeps playing underneath: the
- * roars, the breath, the walk): its death (the blow, the roar at the sky, the knees going, the fall and the body lying still) and
+ * roars, the breath, the walk): its death (the blow, the roar at the sky, the knees going, the fall forwards flat on its belly, the
+ * body lying still) and
  * the Ultra reel. A dead boss lies as it fell until the meltdown takes it. Bones are the model's own private fields, found once by
  * name; one that is missing is skipped.
  */
@@ -33,7 +34,22 @@ public final class TremorActing {
     /** The pose of the body as it lies (the end of the death). */
     private static final Performance LYING = lying();
 
+    /** The filmed boss's jaw from its feet, as last drawn ({@link #mouth(TremorzillaEntity, net.minecraft.world.phys.Vec3)}). */
+    private static int mouthOf = -1;
+    private static net.minecraft.world.phys.Vec3 mouth;
+
     private TremorActing() {}
+
+    static void mouth(TremorzillaEntity m, net.minecraft.world.phys.Vec3 offset) {
+        mouthOf = m.getId();
+        mouth = offset;
+    }
+
+    /** Its jaw from its feet as last drawn, or null if it has not been drawn. */
+    @Nullable
+    static net.minecraft.world.phys.Vec3 mouth(TremorzillaEntity m) {
+        return mouthOf == m.getId() ? mouth : null;
+    }
 
     static void bind(TremorzillaModel model) {
         if (!BONES.isEmpty()) return;
@@ -71,25 +87,6 @@ public final class TremorActing {
         }
         if (p == null) return;
         p.apply(time, SINK);
-    }
-
-    /** How far it has gone over onto its side, 0 standing to 1 down (the renderer turns the whole body by it). */
-    public static float fall(TremorzillaEntity m, float partial) {
-        if (!TremorBoss.isBoss(m)) return 0F;
-        TremorScript s = filming(m);
-        if (s != null && s.kind() == TremorBeats.Kind.DEATH) return fallAt(ClientScenes.ctx().time(partial));
-        return m.isDeadOrDying() ? 1F : 0F;
-    }
-
-    /** The fall: slow to start, then gravity, a small bounce where it lands. */
-    public static float fallAt(float time) {
-        if (time < D.fall) return 0F;
-        if (time < D.ground) {
-            float u = (time - D.fall) / (D.ground - D.fall);
-            return u * u * u;
-        }
-        float b = time - D.ground;
-        return 1F - 0.04F * Mth.sin(Math.min(b, 12F) / 12F * Mth.PI);
     }
 
     private static final Performance.Sink SINK = new Performance.Sink() {
@@ -139,17 +136,31 @@ public final class TremorActing {
                 .rot("rightArm", 24, 0, 6).rot("leftArm", 24, 0, -6).rot("tail1", -4, 0, 0);
     }
 
-    /** The knees going: the body sinks and pitches, one leg folding first. */
-    private static Pose knees() {
-        return spent().plus(Pose.of().pos("torso", 0, 14, 0).rot("rightLeg", -38, 0, 6).rot("leftLeg", -26, 0, -4)
-                .rot("torso", 6, 0, 0).rot("tail1", -8, 0, 0));
+    /** The knees going: it sags, pitching forward, the right leg giving first. */
+    private static Pose buckle() {
+        return Pose.of().rot("torso", 14, 0, 4).pos("torso", 0, 3, 0).rot("rightLeg", -16, 0, 4).rot("leftLeg", -12, 0, -3).rot("tail1", -10, 0, 0)
+                .rot("chest", 10, 0, 0).rot("neck", 10, 0, 0).rot("head", 16, 0, 0).rot("jaw", 14, 0, 0).rot("rightArm", 24, 0, 6).rot("leftArm", 24, 0, -6);
     }
 
-    /** Down: limp on its side, the neck and tail laid along the ground, the jaw slack. */
+    /** Going over forwards, halfway: the feet still planted, the tail lifting, the arms thrown out ahead to break the fall, the head up. */
+    private static Pose topple() {
+        return Pose.of().rot("torso", 48, 0, 3).rot("rightLeg", -48, 0, -6).rot("leftLeg", -46, 0, 8).rot("tail1", -38, 0, 0).rot("tail2", -6, 0, 0)
+                .rot("chest", -6, 0, 0).rot("neck", -14, 0, 0).rot("head", -28, 0, 0).rot("jaw", 26, 0, 0).rot("rightArm", -70, 0, 30).rot("leftArm", -70, 0, -30);
+    }
+
+    /**
+     * Down: flat on its belly, its whole length on the ground (designed in Blockbench, tools/bb_tremor.py: every part rests within a
+     * block of the ground), the legs trailing, the tail laid out in a lazy curve, the arms flung out to the sides, the head on its cheek.
+     */
     private static Pose down() {
-        return Pose.of().pos("torso", 0, 14, 0).rot("torso", 4, 0, 0).rot("chest", 6, 0, 0).rot("neck", 4, 0, 20).rot("head", 8, 0, 14)
-                .rot("jaw", 24, 0, 0).rot("rightArm", 40, 0, 30).rot("leftArm", 10, 0, -40).rot("rightLeg", -30, 0, 10).rot("leftLeg", -50, 0, -10)
-                .rot("tail1", -6, 0, -8).rot("tail2", 0, 0, -10).rot("tail3", 0, 0, -8);
+        return Pose.of().rot("torso", 84, 0, 0).pos("torso", 0, 18, 0).rot("tail1", -102, 0, 0).rot("tail2", 16, -15, 0).rot("tail3", 0, 22, 0).rot("tail4", 0, 20, 0)
+                .rot("chest", -12, 0, 0).rot("neck", 4, -15, 0).rot("head", -50, -20, 30).rot("jaw", 16, 0, 0)
+                .rot("rightArm", -20, 0, 75).rot("leftArm", 10, 0, -65).rot("rightLeg", -2, 0, -20).rot("leftLeg", -2, 0, 24);
+    }
+
+    /** The rebound off the ground: the chest and head jolted up, the tail slapping. */
+    private static Pose bounce() {
+        return down().plus(Pose.of().pos("torso", 0, -3, 0).rot("torso", -5, 0, 0).rot("neck", -6, 0, 0).rot("head", -10, 0, 0).rot("tail1", 8, 0, 0).rot("tail2", -6, 0, 0));
     }
 
     private static Performance death() {
@@ -165,11 +176,23 @@ public final class TremorActing {
                 .hold(D.prepare, D.choke, Ease.INOUT, rest())
                 .at(D.choke + 14, Ease.OUT, spent())
                 .at(D.knees, Ease.INOUT, spent())
-                .at(D.fall, Ease.IN, knees())
+                .at(D.knees + 14, Ease.IN, buckle())
+                .hold(D.knees + 14, D.fall, Ease.INOUT, buckle())
+                // over it goes: slow to start, then gravity
+                .at(D.fall + 12, Ease.IN, topple())
                 .at(D.ground, Ease.IN, down())
-                .hold(D.ground, D.end + 400, Ease.SNAP, down());
+                .at(D.ground + 5, Ease.OUT, bounce())
+                .at(D.ground + 12, Ease.IN, down())
+                .hold(D.ground + 12, D.end + 400, Ease.SNAP, down());
         // shuddering as the core sputters, and the last breaths once it is down
         p.procedural((t, sink) -> {
+            // its legs trembling under it before they go
+            if (t > D.knees + 14 && t < D.fall) {
+                float k = Mth.sin(t * 3.1F) * 1.6F;
+                sink.rot("rightLeg", k, 0, 0);
+                sink.rot("leftLeg", -k, 0, 0);
+                sink.rot("torso", 0, 0, k * 0.5F);
+            }
             if (t > D.sputter && t < D.prepare) {
                 float k = Mth.sin(t * 2.3F) * 2.2F;
                 sink.rot("torso", 0, 0, k);

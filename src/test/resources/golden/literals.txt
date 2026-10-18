@@ -1,5 +1,5 @@
 481	
-544	 
+587	 
 11	  
 1	    
 1	          
@@ -234,7 +234,7 @@
 1	 elite 
 1	 entities
 1	 eye 
-15	 eyes
+16	 eyes
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
 1	 facing ~ ~22 ~
@@ -345,10 +345,10 @@
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
 1	 minecraft:sea_lantern
-3	 minecraft:stone
+9	 minecraft:stone
 1	 minecraft:stone hollow
 1	 minecraft:stone_bricks
-1	 minecraft:water
+2	 minecraft:water
 1	 mini boss 
 1	 miniboss 
 1	 minibosses left on the pack's list: 
@@ -439,8 +439,8 @@
 2	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
-1	 run tp @s ~ ~ ~50 180 5
-1	 run tp @s ~80 ~35 ~80 facing ~ ~25 ~
+2	 run tp @s ~ ~ ~48 180 5
+1	 run tp @s ~110 ~45 ~110 facing ~ ~10 ~
 1	 rungs of the lost ladder right (it never goes quiet; 
 1	 s ago)
 1	 s ago.
@@ -542,7 +542,7 @@
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
 3	%.1f
 1	%.1f %.1f %.1f
-5	%.2f
+7	%.2f
 1	%.4f
 1	%.5f
 4	%02d
@@ -886,8 +886,8 @@
 1	...are we?
 1	.0
 2	.1
-20	.5
-57	.5 
+24	.5
+63	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -897,11 +897,12 @@
 1	.5 180 12
 1	.5 180 22
 2	.5 180 4
-7	.5 180 5
+8	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
 4	.5 facing 
+1	.5 {ForgeData:{GroidTzSea:1b}}
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
 1	.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}
@@ -1931,9 +1932,13 @@
 1	GroidTitheAt
 1	GroidTzAshT
 1	GroidTzBoss
+1	GroidTzDied
+1	GroidTzDying
+1	GroidTzNukeAt
 1	GroidTzPhase
 1	GroidTzPulse
 1	GroidTzPulseCd
+1	GroidTzSea
 1	GroidTzUltra
 4	GroidTzWalkTo
 2	GroidTzWalkToZ
@@ -4288,7 +4293,7 @@
 1	[autoshot] creating world {}
 1	[autoshot] dagon filmed
 1	[autoshot] deleted old world {}
-52	[autoshot] done
+53	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -4323,12 +4328,14 @@
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
+1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
 1	[autoshot] tremor awaken filmed
-1	[autoshot] tremor filmed
+1	[autoshot] tremor moves filmed
+1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
 1	[autoshot] true azazel filmed
@@ -4346,6 +4353,8 @@
 2	[cine] 
 1	[cine] '{}' end failed
 1	[cine] '{}' failed at tick {}; leaving it
+1	[cine] Dagonzilla's eyes alone could not be cut from its glow: {}
+1	[cine] Dagonzilla's eyes cannot be drawn: {}
 1	[cine] Enforcer part {} out of reach: {}
 1	[cine] Entity Culling: filmed bosses whitelisted
 1	[cine] Helvar animations: {}
@@ -4370,6 +4379,8 @@
 1	[cine] Scylla part {} out of reach: {}
 1	[cine] Serpent Caller woken at {}: the Duel of Duality
 1	[cine] Sodium Extras: {} filmed types exempt from its distance culling
+1	[cine] Tremorzilla bone {} out of reach: {}
+1	[cine] Tremorzilla's {} out of reach: {}
 1	[cine] a Calling at full strength: the True Paimon is reborn; the Mansion's door is shut
 1	[cine] a Chariot was called while Paimon stands: he answers instead
 1	[cine] azazel actor failed to draw
@@ -4797,9 +4808,7 @@
 1	alexscaves:luxtructosaurus_roar
 1	alexscaves:luxtructosaurus_stomp
 2	alexscaves:luxtructosaurus_summon
-1	alexscaves:nuclear_explosion
 1	alexscaves:nuclear_explosion_ringing
-1	alexscaves:nuclear_explosion_rumble
 1	alexscaves:nuclear_siren
 1	alexscaves:primal_magma_fissure_close
 2	alexscaves:tephra_hit
@@ -5286,10 +5295,8 @@
 3	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
+1	beamTime
 1	beam_charge
-2	beam_end
-2	beam_loop
-2	beam_start
 7	bearer
 15	beast
 1	beasts
@@ -5316,7 +5323,9 @@
 5	believer
 4	bell_ringer
 1	below
-3	benstitans
+7	benstitans
+1	benstitans:dagonzilla_idle
+1	benstitans:dagonzilla_roar
 1	berries
 1	berry
 1	berry bushes
@@ -5760,8 +5769,6 @@
 7	charge
 2	chargeHit
 3	chargeLeft
-2	charge_complete
-2	charge_normal
 1	chariot_dead
 1	chariot_dead = 
 19	charred
@@ -5789,7 +5796,7 @@
 1	ches
 1	chesed
 2	chess
-26	chest
+35	chest
 3	chestplate
 4	chests
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
@@ -5901,6 +5908,7 @@
 1	cine.groidcinematics.tremor.awaken.sub
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
+1	cine.groidcinematics.tremor.meltdown
 1	cine_%s_%02d_t%03d.png
 1	cine_anim_
 1	cine_arena.png
@@ -6126,7 +6134,8 @@
 3	dagger2
 3	dagon
 1	dagon_
-1	dagonzilla
+1	dagon_eyes_only
+2	dagonzilla
 1	dagonzilla_scale
 1	dagonzilla_spawn_chance
 1	dagonzilla_spawn_distance
@@ -6192,7 +6201,7 @@
 1	dead_bush
 1	deal
 1	dear
-45	death
+46	death
 1	death count
 1	death.sub
 3	deathTrace
@@ -6528,7 +6537,7 @@
 46	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
-1	effect give @s minecraft:water_breathing 100000 0 true
+2	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
 1	efficiency
 1	egg
@@ -6682,7 +6691,8 @@
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
-7	execute at 
+1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
+8	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -6877,7 +6887,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-24	fill 
+31	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
@@ -7038,7 +7048,7 @@
 1	gale
 2	gallop
 1	game
-44	gamemode creative
+45	gamemode creative
 15	gamemode spectator
 56	gamemode survival
 2	gamerule announceAdvancements false
@@ -7254,7 +7264,7 @@
 1	gotta go
 1	gotta run
 1	gould
-15	grab
+14	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -7446,7 +7456,7 @@
 1	groid scylla find
 1	groid scylla lab
 2	groid scylla seek
-2	groid tremor death
+1	groid tremor death
 1	groid tremor hp 30
 1	groid tremor hp 60
 1	groid tremor move 
@@ -7697,7 +7707,7 @@
 1	he
 1	he'll
 1	he's court
-77	head
+85	head
 3	head_pieces
 1	heading out
 1	heads
@@ -8084,7 +8094,7 @@
 1	hunted
 2	hurry
 1	hurry up
-6	hurt
+5	hurt
 1	hurt dying low health
 1	hurtin
 1	hurting
@@ -8428,6 +8438,7 @@
 1	its too dark
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 2	jackass
+6	jaw
 1	jelly
 1	jest
 1	jetpack_thrust
@@ -8660,9 +8671,10 @@
 2	ledgerDreams
 1	leeching
 7	left
-5	leftArm
+11	leftArm
 1	leftBootHip
 1	leftBootKnee
+4	leftLeg
 2	left_
 28	left_arm
 2	left_arm2
@@ -9075,6 +9087,7 @@
 3	mate
 1	math
 2	maul
+1	maxBeamTime
 1	may be dropped
 1	mayday
 2	mc
@@ -9121,13 +9134,13 @@
 3	minecraft:air
 4	minecraft:ambient.basalt_deltas.loop
 6	minecraft:ambient.basalt_deltas.mood
-5	minecraft:ambient.cave
+6	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
 10	minecraft:ambient.soul_sand_valley.mood
-1	minecraft:ambient.underwater.enter
 1	minecraft:ambient.underwater.loop.additions
+1	minecraft:ambient.underwater.loop.additions.ultra_rare
 1	minecraft:amethyst_shard
 3	minecraft:anvil
 1	minecraft:arrow
@@ -9143,11 +9156,11 @@
 17	minecraft:block.anvil.land
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
-2	minecraft:block.basalt.break
+1	minecraft:block.basalt.break
 22	minecraft:block.beacon.activate
 10	minecraft:block.beacon.ambient
 29	minecraft:block.beacon.deactivate
-21	minecraft:block.beacon.power_select
+20	minecraft:block.beacon.power_select
 44	minecraft:block.bell.resonate
 6	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
@@ -9159,14 +9172,14 @@
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
 1	minecraft:block.chain.step
-4	minecraft:block.deepslate.break
+3	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
 21	minecraft:block.fire.extinguish
 14	minecraft:block.glass.break
-2	minecraft:block.gravel.break
+1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
 1	minecraft:block.iron_door.open
@@ -9187,7 +9200,7 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 2	minecraft:block.respawn_anchor.ambient
-20	minecraft:block.respawn_anchor.charge
+21	minecraft:block.respawn_anchor.charge
 6	minecraft:block.respawn_anchor.deplete
 4	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
@@ -9198,8 +9211,9 @@
 1	minecraft:block.smithing_table.use
 2	minecraft:block.soul_sand.break
 1	minecraft:block.soul_sand.step
-6	minecraft:block.stone.break
+5	minecraft:block.stone.break
 2	minecraft:block.stone.place
+1	minecraft:block.water.ambient
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
 1	minecraft:copper_block
@@ -9211,6 +9225,7 @@
 2	minecraft:entity.blaze.ambient
 1	minecraft:entity.blaze.burn
 12	minecraft:entity.blaze.shoot
+1	minecraft:entity.elder_guardian.ambient
 13	minecraft:entity.elder_guardian.curse
 1	minecraft:entity.elder_guardian.death
 1	minecraft:entity.ender_dragon.death
@@ -9221,9 +9236,9 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-49	minecraft:entity.generic.explode
+46	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
-2	minecraft:entity.generic.splash
+4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
 1	minecraft:entity.guardian.attack
 2	minecraft:entity.husk.ambient
@@ -9243,6 +9258,7 @@
 2	minecraft:entity.player.attack.strong
 4	minecraft:entity.player.attack.sweep
 2	minecraft:entity.player.levelup
+1	minecraft:entity.player.swim
 1	minecraft:entity.ravager.death
 11	minecraft:entity.ravager.roar
 1	minecraft:entity.ravager.step
@@ -9257,12 +9273,12 @@
 1	minecraft:entity.villager.hurt
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
-3	minecraft:entity.warden.emerge
-49	minecraft:entity.warden.heartbeat
+4	minecraft:entity.warden.emerge
+51	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-15	minecraft:entity.warden.sonic_boom
+14	minecraft:entity.warden.sonic_boom
 10	minecraft:entity.warden.sonic_charge
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
@@ -9275,7 +9291,7 @@
 2	minecraft:fire_charge
 1	minecraft:firework_rocket
 54	minecraft:flame
-33	minecraft:generic_
+31	minecraft:generic_
 1	minecraft:generic_0
 2	minecraft:generic_2
 6	minecraft:glitter_4
@@ -9551,7 +9567,7 @@
 3	nearest
 1	nearly
 1	nearly all
-2	neck
+9	neck
 9	need
 1	need (?:some )?sleep
 1	need Regard.
@@ -10506,9 +10522,10 @@
 9	right
 2	right by you
 1	right here.
-9	rightArm
+15	rightArm
 1	rightBootHip
 1	rightBootKnee
+4	rightLeg
 2	right_
 31	right_arm
 3	right_arm2
@@ -10543,7 +10560,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-13	roar
+9	roar
 1	roar_teleport
 40	roaring
 1	roaring.dark
@@ -10644,7 +10661,7 @@
 1	runic_power
 1	runic_tablet
 1	running out of air
-10	rush
+9	rush
 1	rush_charge
 2	rx
 2	ry
@@ -11143,7 +11160,7 @@
 1	stick around
 2	still
 2	stock me up
-13	stomp
+11	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -11249,7 +11266,7 @@
 3	summon
 1	summon 
 2	summon alexscaves:luxtructosaurus 
-4	summon alexscaves:tremorzilla 
+6	summon alexscaves:tremorzilla 
 1	summon benstitans:dagonzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
@@ -11402,6 +11419,10 @@
 1	tag that
 1	tagging
 6	tail
+6	tail1
+3	tail2
+1	tail3
+1	tail4
 8	take
 1	take a bow
 1	take a break
@@ -11471,6 +11492,8 @@
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
+1	textures/entities/dagonzilla.png
+1	textures/entities/dagonzilla_glow.png
 1	textures/entities/kaizo_knight_emissive.png
 1	textures/entities/roaring_knight_power_glow.png
 1	textures/entity/azazel_emissive.png
@@ -11505,8 +11528,8 @@
 1	textures/fx/azazel/
 1	textures/fx/crack.png
 4	textures/fx/fire_column.png
-7	textures/fx/flare.png
-16	textures/fx/glow.png
+6	textures/fx/flare.png
+15	textures/fx/glow.png
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
@@ -11706,6 +11729,7 @@
 3	time set 6000
 35	time set midnight
 22	time set noon
+1	timeWithoutTarget
 4	timer
 2	timers
 1	times
@@ -11760,6 +11784,7 @@
 2	torches
 1	torchflower
 1	torque
+13	torso
 3	torso2
 4	toss
 1	toss me
@@ -11779,7 +11804,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-44	tp @s 
+47	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -11886,21 +11911,29 @@
 1	treat_unprompted
 3	tremor
 1	tremor_
-3	tremor_awaken
+1	tremor_awaken
+1	tremor_death
 1	tremor_flat
-3	tremor_ultra
-6	tremor_wake
+1	tremor_sea
+1	tremor_ultra
+1	tremor_wake
 1	tremorawaken
+1	tremormoves
+2	tremorsea
 1	tremorside
 1	tremorside_
+2	tremorswim
 1	tremorwalk
 1	tremorwalk_
 8	tremorzilla
 1	tremorzilla_ash
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
-2	tremorzilla_beam_start
-5	tremorzilla_charge_normal
+1	tremorzilla_beam_end
+3	tremorzilla_beam_start
+1	tremorzilla_charge_complete
+7	tremorzilla_charge_normal
+1	tremorzilla_death
 1	tremorzilla_ember
 1	tremorzilla_ember_beam_end_0
 1	tremorzilla_ember_beam_end_1
@@ -11911,13 +11944,13 @@
 1	tremorzilla_ember_glow
 1	tremorzilla_ember_glow_powered
 1	tremorzilla_frozen
-2	tremorzilla_hurt
-3	tremorzilla_roar
+4	tremorzilla_hurt
+4	tremorzilla_roar
 2	tremorzilla_scale
 1	tremorzilla_spawn
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
-5	tremorzilla_stomp_attack
+6	tremorzilla_stomp_attack
 1	trick
 1	tricks
 2	trident
@@ -12133,7 +12166,7 @@
 1	wait point
 1	waitin
 1	waiting
-13	wake
+14	wake
 1	wake me
 1	wake up
 3	wake_broke
@@ -13183,10 +13216,8 @@
 1	}
 2	~
 1	~-100 ~20 ~-100
-1	~-38 ~30 ~31
 1	~-49 ~15 ~24
 1	~-63 ~35 ~42
-1	~-66 ~25 ~7
 1	~0 ~12 ~60
 1	~0 ~120 ~10
 1	~0 ~30 ~140
@@ -13194,11 +13225,9 @@
 1	~140 ~40 ~0
 1	~38 ~30 ~31
 1	~45 ~25 ~50
-1	~49 ~12 ~-21
 1	~52 ~20 ~18
 1	~63 ~30 ~-28
 1	~66 ~25 ~0
-1	~7 ~25 ~59
 1	§4The walls hold. Go in by the door.
 1	§4The way is sealed. 
 2	«

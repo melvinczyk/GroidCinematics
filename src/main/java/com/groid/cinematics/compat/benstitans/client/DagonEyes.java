@@ -25,11 +25,19 @@ import java.util.List;
 
 /**
  * Dagonzilla's own head and eyes, for the Drowned Father's waking: Ben's Titans' model (its own blink moving the lids) drawn in the
- * dark, near black, and over it its own glow texture on the head alone, so only the eyes light. Only loaded with Ben's Titans.
+ * dark, near black, and over it its own glow texture cut down to the eyes alone, so only the eyes light. Only loaded with Ben's Titans.
  */
 public final class DagonEyes {
     private static final ResourceLocation SKIN = new ResourceLocation("benstitans", "textures/entities/dagonzilla.png");
     private static final ResourceLocation GLOW = new ResourceLocation("benstitans", "textures/entities/dagonzilla_glow.png");
+    /**
+     * The eyes in its glow texture: two marks across the top of the head's front face (box at 108,601, 28x16x23; the front face from
+     * 131,624). Everything else that glows on the head (the nostrils on the snout's front, the roof of the mouth) is left out.
+     */
+    private static final int EYES_U0 = 131, EYES_V0 = 624, EYES_U1 = 159, EYES_V1 = 640;
+    private static final ResourceLocation EYES_ONLY = GroidCinematics.id("dagon_eyes_only");
+    private static boolean eyesMade;
+
     /** The middle between the eyes on the snout's front face, in the head's own model pixels. */
     private static final Vector3f EYES = new Vector3f(0F, -6F, -45F);
 
@@ -60,6 +68,25 @@ public final class DagonEyes {
             GroidCinematics.LOG.warn("[cine] Dagonzilla's eyes cannot be drawn: {}", e.toString());
             broken = true;
             return false;
+        }
+    }
+
+    /** Its glow texture with only the eyes left in it, made once from Ben's Titans' own; its own glow if that cannot be done. */
+    private static ResourceLocation eyesTexture() {
+        if (eyesMade) return EYES_ONLY;
+        eyesMade = true;
+        var mc = Minecraft.getInstance();
+        try (var in = mc.getResourceManager().open(GLOW)) {
+            com.mojang.blaze3d.platform.NativeImage img = com.mojang.blaze3d.platform.NativeImage.read(in);
+            for (int y = 0; y < img.getHeight(); y++)
+                for (int x = 0; x < img.getWidth(); x++)
+                    if (x < EYES_U0 || x >= EYES_U1 || y < EYES_V0 || y >= EYES_V1) img.setPixelRGBA(x, y, 0);
+            mc.getTextureManager().register(EYES_ONLY, new net.minecraft.client.renderer.texture.DynamicTexture(img));
+            return EYES_ONLY;
+        } catch (Throwable e) {
+            GroidCinematics.LOG.warn("[cine] Dagonzilla's eyes alone could not be cut from its glow: {}", e.toString());
+            eyesMade = false;
+            return GLOW;
         }
     }
 
@@ -128,8 +155,8 @@ public final class DagonEyes {
             buffers.endBatch(skin);
         }
         if (glow > 0.003F) {
-            // the head alone, its jaw shut away: its own glow there is the eyes
-            RenderType eyes = RenderType.eyes(GLOW);
+            // the head alone, its jaw shut away, lit with its glow cut down to the eyes
+            RenderType eyes = RenderType.eyes(eyesTexture());
             boolean jawShown = jaw == null || jaw.showModel;
             if (jaw != null) jaw.showModel = false;
             pose.pushPose();

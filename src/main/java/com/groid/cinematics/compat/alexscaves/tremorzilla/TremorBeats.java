@@ -46,12 +46,12 @@ public final class TremorBeats {
 
     /**
      * Death: the last blow; it reels and roars at the sky; the spines sputter and try a last breath that dies in its jaw; its knees
-     * go, it falls, and the light runs out of its spines from the tail to the head. Then the Drowned Father wakes ({@link Awaken}),
+     * go, it falls forwards flat on its belly, and the light runs out of its spines from the tail to the head. Then the Drowned Father wakes ({@link Awaken}),
      * and {@link #MELTDOWN} ticks later its core goes up in Alex's Caves' nuclear blast.
      */
     public static final class Death {
         public final int blow = 0, roar = 14, sputter = 76, prepare = 104, beam = prepare + PREPARE, choke = beam + 24, knees = 150, fall = 172,
-                ground = 202, still = 230, fade = 236, end = 300;
+                ground = 196, still = 226, fade = 232, end = 300;
     }
 
     /** After {@link Awaken}: 15 seconds of siren while the core runs away, then the blast. */

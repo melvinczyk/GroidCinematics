@@ -47,9 +47,9 @@ public final class AwakenScript implements CineScript {
         return c.anchor.add(0, 90, 0);
     }
 
-    /** How far in front of the camera the eyes are: it creeps closer as it stares. */
+    /** How far in front of the camera the eyes are: close, creeping closer as it stares, and a lurch in as it roars. */
     private float dist(float time) {
-        return 3.0F - 0.9F * ramp(time, a.eye2, a.end - 10);
+        return 1.3F - 0.45F * ramp(time, a.eye2, a.narrow) - 0.25F * ramp(time, a.narrow, a.narrow + 12);
     }
 
     /** The lids: shut, a crack (the first light), open, then narrowing on the viewer. */
@@ -59,18 +59,11 @@ public final class AwakenScript implements CineScript {
         return crack + wide - 0.45F * ramp(time, a.narrow, a.narrow + 20);
     }
 
-    /** The glow: a flicker as they first crack, steady once open, flaring as they narrow. */
+    /** The glow: fading up out of nothing as they crack and open, then steady, breathing a little. */
     private float glow(float time) {
         if (time < a.eye1) return 0F;
-        float g;
-        if (time < a.eye2) {
-            float u = time - a.eye1;
-            // two flickers, then a dim hold
-            g = u < 4 ? 0.6F : u < 9 ? 0.05F : u < 13 ? 0.7F : u < 18 ? 0.1F : 0.35F + 0.05F * Mth.sin(time * 0.4F);
-        } else {
-            g = 0.35F + 0.65F * ramp(time, a.eye2, a.open);
-        }
-        float beat = 0.9F + 0.1F * Mth.sin(time * 0.21F);
+        float g = 0.45F * ramp(time, a.eye1, a.eye2) + 0.55F * ramp(time, a.eye2, a.open);
+        float beat = 0.92F + 0.08F * Mth.sin(time * 0.21F);
         return Mth.clamp(g * beat * (1F - ramp(time, a.end - 14, a.end - 2)), 0F, 1F);
     }
 
@@ -106,10 +99,11 @@ public final class AwakenScript implements CineScript {
         if (t == a.eye2) {
             CineFx.shake(c.anchor, 400, 0.6F, 24);
             CineSound.flat("minecraft:entity.elder_guardian.curse", 1.0F, 0.3F);
-            if (titans) CineSound.flat("benstitans:dagonzilla_idle_0", 1F, 0.5F);
+            if (titans) CineSound.flat("benstitans:dagonzilla_idle", 1F, 0.7F);
         }
         if (t == a.narrow && titans) {
-            CineSound.flat("benstitans:dagonzilla_roar", 1F, 0.45F);
+            // its own roar, Ben's Titans'
+            CineSound.flat("benstitans:dagonzilla_roar", 1F, 0.85F);
             CineFx.shake(c.anchor, 400, 1.0F, 50);
         }
         if (t == a.title) {

@@ -54,6 +54,7 @@ public final class TremorScript implements CineScript {
         front = c.front;
         side = c.right;
         if (c.subject() instanceof TremorzillaEntity e && !e.isRemoved()) {
+            ent = e;
             base = e.getPosition(partial);
             // its standing size (it is smaller while it swims)
             height = e.getType().getHeight() * TremorBoss.scale();
@@ -74,8 +75,20 @@ public final class TremorScript implements CineScript {
         return base.add(front.scale(Math.cos(a) * dist)).add(side.scale(Math.sin(a) * dist)).add(0, up, 0);
     }
 
+    private @Nullable TremorzillaEntity ent;
+
+    /** Its head: the jaw where the renderer last drew it (its roars and breath included), else where it is at rest. */
     private Vec3 head() {
-        return pt(width * 0.35, 0, height * 0.86);
+        Vec3 jaw = ent == null ? null : TremorActing.mouth(ent);
+        return jaw != null ? base.add(jaw) : pt(width * 0.35, 0, height * 0.86);
+    }
+
+    /** The classic low shot up at it roaring: three-quarters in front, from chest height, the head against the sky. */
+    private Shot roarShot(int t, int t0, float time, double sideways) {
+        double h = height, k = ramp(time, t0, t0 + 30);
+        Vec3 hd = head();
+        Vec3 eye = pt(0.95 * h - 0.1 * h * k, sideways * h, 0.3 * h);
+        return new Shot(eye, hd.add(0, -0.06 * h, 0), 58 - 6 * (float) k, (float) (-4 * (1 - k)), t == t0).asFree();
     }
 
     private Vec3 chest() {
@@ -132,17 +145,12 @@ public final class TremorScript implements CineScript {
             return new Shot(eye.add(hand(time, 0.08)), base.add(0, h * (0.3 + 0.55 * k), 0), 84, t == w.walk).asFree();
         }
         if (t < w.roar) {
-            // it stops and looks down: its face, close, from under it
+            // it stops and looks down at what is in front of it: its face, three-quarters, a little below its eye, pushing in
             double k = ramp(time, w.stop, w.roar);
             Vec3 hd = head();
-            return new Shot(hd.add(front.scale(0.55 * h - 0.08 * h * k)).add(side.scale(0.2 * h)).add(0, -0.04 * h, 0), hd, 42, t == w.stop).asFree();
+            return new Shot(hd.add(front.scale(1.0 * h - 0.15 * h * k)).add(side.scale(0.4 * h)).add(0, -0.2 * h, 0), hd.add(front.scale(-0.05 * h)).add(0, -0.08 * h, 0), 50, t == w.stop).asFree();
         }
-        if (t < w.roar + 26) {
-            // the roar: under its jaw, the head thrown up
-            double k = ramp(time, w.roar, w.roar + 26);
-            Vec3 hd = head();
-            return new Shot(hd.add(front.scale(0.36 * h)).add(side.scale(-0.12 * h)).add(0, -0.5 * h, 0), hd.add(0, 0.04 * h * k, 0), 78 - 10 * (float) k, (float) (-5 * (1 - k)), t == w.roar).asFree();
-        }
+        if (t < w.roar + 30) return roarShot(t, w.roar, time, -0.35);
         if (t < w.charge) {
             // the roar rolling out: side-on, low, the whole of it against the sky
             double k = ramp(time, w.roar + 26, w.charge);
@@ -196,10 +204,10 @@ public final class TremorScript implements CineScript {
             double k = ramp(time, s.rise, s.risen);
             return new Shot(eye.add(0, bob, 0), base.add(0, h * (0.25 + 0.6 * k), 0), 74, (float) (2 * Math.sin(time * 0.05)), t == s.rise).asFree();
         }
-        if (t < s.roar + 26) {
-            double k = ramp(time, s.roar, s.roar + 26);
-            Vec3 hd = head();
-            return new Shot(hd.add(front.scale(0.38 * h)).add(side.scale(0.14 * h)).add(0, -0.48 * h, 0), hd.add(0, 0.04 * h * k, 0), 76 - 10 * (float) k, (float) (-5 * (1 - k)), t == s.roar).asFree();
+        if (t < s.roar + 30) {
+            Shot r = roarShot(t, s.roar, time, 0.35);
+            // from the water: never below the swell
+            return new Shot(new Vec3(r.eye().x, Math.max(r.eye().y, sea + 1.4 + bob), r.eye().z), r.lookAt(), r.fov(), r.roll(), r.cut()).asFree();
         }
         if (t < s.charge) {
             // waist deep in the sea, the roar going out over it: wide from the water
@@ -253,23 +261,21 @@ public final class TremorScript implements CineScript {
             double k = ramp(time, u.pulse, u.roar);
             return new Shot(pt(2.2 * h + 0.5 * h * k, 0.7 * h, 0.35 * h), base.add(0, 0.45 * h, 0), 74, (float) (6 * (1 - k)), t == u.pulse).asFree();
         }
-        if (t < u.roar + 26) {
-            double k = ramp(time, u.roar, u.roar + 26);
-            Vec3 hd = head();
-            return new Shot(hd.add(front.scale(0.38 * h)).add(side.scale(0.1 * h)).add(0, -0.46 * h, 0), hd.add(0, 0.04 * h * k, 0), 76 - 12 * (float) k, (float) (-6 * (1 - k)), t == u.roar).asFree();
-        }
+        if (t < u.roar + 30) return roarShot(t, u.roar, time, 0.3);
         if (t < u.prepare) {
             // side-on, the whole red length of it
             double k = ramp(time, u.roar + 26, u.prepare);
             return new Shot(pt(0.1 * h, 1.3 * h + 0.2 * h * k, 0.3 * h), base.add(0, 0.5 * h, 0), 64, t == u.roar + 26).asFree();
         }
         if (t < u.beam + 20) {
-            // from beside its shoulder, up the red breath into the sky
+            // the head drawn back and up, the breath gathering: three-quarters in front, from below its chest
             double k = ramp(time, u.prepare, u.beam + 20);
-            return new Shot(pt(-0.35 * h, 0.55 * h, 0.4 * h), head().add(0, h * (0.3 + 2.0 * k), 0), 72, t == u.prepare).asFree();
+            Vec3 hd = head();
+            return new Shot(pt(0.8 * h, 0.55 * h, 0.35 * h), hd.add(0, 0.3 * h * k, 0), 62, t == u.prepare).asFree();
         }
+        // low and wide, all of it: the red breath standing up out of it into the sky
         double k = ramp(time, u.beam + 20, u.end);
-        return new Shot(off(-25 + 45 * k, 1.9 * h + 0.3 * h * k, 0.25 * h), base.add(0, h * (0.9 + 0.4 * (1 - k)), 0), 72, t == u.beam + 20).asFree();
+        return new Shot(off(-35 + 25 * k, 1.9 * h + 0.25 * h * k, 0.12 * h), base.add(0, h * 0.95, 0), 76, t == u.beam + 20).asFree();
     }
 
     private Shot deathShot(int t, float time) {
@@ -288,9 +294,8 @@ public final class TremorScript implements CineScript {
             return new Shot(off(-150, 0.6 * h, 0.75 * h).add(hand(time, 0.12)), base.add(front.scale(-wd * 0.3)).add(0, 0.7 * h, 0), 52, t == d.sputter).asFree();
         }
         if (t < d.choke + 6) {
-            // a last breath, straight up, and it dies in its jaw: side-on, looking up it
-            double k = ramp(time, d.prepare, d.choke);
-            return new Shot(pt(0.2 * h, 1.05 * h, 0.55 * h), head().add(0, h * (0.1 + 1.1 * k), 0), 70, t == d.prepare).asFree();
+            // a last breath, straight up, and it dies in its jaw: low and wide, side-on, the whole of it and the beam above it
+            return new Shot(pt(0.3 * h, 1.7 * h, 0.15 * h), base.add(0, h * 0.95, 0), 76, t == d.prepare).asFree();
         }
         if (t < d.knees) {
             // smoke out of its jaw, its head hanging
@@ -301,14 +306,15 @@ public final class TremorScript implements CineScript {
             return new Shot(pt(0.6 * h, -0.35 * h, 1.2), base.add(0, 0.22 * h, 0), 74, t == d.knees).asFree();
         }
         if (t < d.still) {
-            // the fall, whole: from the ground in front and to its left, as it goes over onto its right side towards the far side of frame
-            Vec3 eye = pin(d.fall, pt(1.05 * h, -0.4 * h, 2.0));
-            return new Shot(eye, base.add(side.scale(0.45 * h)).add(0, 0.2 * h, 0), 70, t == d.fall).asFree();
+            // the fall, whole: side-on and low, it comes down across the frame towards the lens's left, flat on its face
+            Vec3 eye = pin(d.fall, pt(0.45 * h, -1.45 * h, 2.5));
+            double k = ramp(time, d.fall, d.ground);
+            return new Shot(eye, base.add(front.scale(0.45 * h * k)).add(0, h * (0.5 - 0.38 * k), 0), 72, t == d.fall).asFree();
         }
-        // lying still: up and away, slow, the light going out of it
+        // lying still: from in front of its face, low, then rising up and away, slow, the light going out of it
         double k = ramp(time, d.still, d.end);
-        Vec3 mid = base.add(side.scale(0.55 * h));
-        return new Shot(mid.add(front.scale(0.9 * h + 0.4 * h * k)).add(side.scale(-0.4 * h)).add(0, 0.25 * h + 0.9 * h * k, 0), mid.add(0, 0.05 * h, 0), 62, t == d.still).asFree();
+        Vec3 mid = base.add(front.scale(0.4 * h));
+        return new Shot(mid.add(front.scale(0.85 * h + 0.35 * h * k)).add(side.scale(0.35 * h)).add(0, 0.08 * h + 0.9 * h * k, 0), mid.add(0, 0.05 * h, 0), 62, t == d.still).asFree();
     }
 
     // ------------------------------------------------------------------ cues

@@ -84,14 +84,26 @@ public final class TremorShots {
         });
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
+            // walled, so the water stands instead of pouring out over the flat world (and an island of land on its west side)
+            int w0 = X - r - 1, w1 = X + r, z0 = Z - r - 1, z1 = Z + r, y1 = top + 2;
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z0 + " " + w1 + " " + y1 + " " + z0 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z1 + " " + w1 + " " + y1 + " " + z1 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w0 + " " + (G + 1) + " " + z0 + " " + w0 + " " + y1 + " " + z1 + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + w1 + " " + (G + 1) + " " + z0 + " " + w1 + " " + y1 + " " + z1 + " minecraft:stone");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
             for (int x = X - r; x < X + r; x += 16)
                 for (int y = G + 1; y <= top; y += 12)
                     AutoShot.cmd(p, "fill " + x + " " + y + " " + (Z - r) + " " + (x + 15) + " " + Math.min(top, y + 11) + " " + (Z + r) + " minecraft:water");
             AutoShot.cmd(p, "fill " + (X - 1) + " " + (G + 1) + " " + (Z + 49) + " " + (X + 1) + " " + (top + 1) + " " + (Z + 51) + " minecraft:stone");
+            for (int y = G + 1; y <= top + 1; y += 10)
+                AutoShot.cmd(p, "fill " + (X - r) + " " + y + " " + (Z - 16) + " " + (X - r + 24) + " " + Math.min(top + 1, y + 9) + " " + (Z + 16) + " minecraft:stone");
             return true;
         });
         // the fills run one after another on the server: let them finish
-        AutoShot.wait(900);
+        AutoShot.wait(1800);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "tp @s " + X + ".5 " + (top + 2) + " " + (Z + 50) + ".5 180 5");
             AutoShot.cmd(p, "gamemode survival");
@@ -107,6 +119,41 @@ public final class TremorShots {
         AutoShot.waitScene(TremorBeats.SEA);
         AutoShot.wait(40);
         GroidCinematics.LOG.info("[autoshot] tremor sea filmed");
+    }
+
+    /**
+     * {@code tremorswim}, after the sea scene in the basin: it hunts the player, who is moved from pillar to pillar across the water so
+     * it must turn and chase; the camera stays with the player, turned on it. Its position, speed and swimming are logged each frame.
+     */
+    public static void swimPlan() {
+        int top = G + 36, r = 80;
+        // the server runs behind the client here (the basin, the size of it): let the scene finish there first
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:water_breathing 100000 0 true");
+            return true;
+        });
+        int[] n = {0};
+        // in the water off the east side (it hunts them through the water), then up on the island (land: it must climb out after them)
+        String[] pillars = {(X + 60) + ".5 " + (top - 3) + " " + (Z - 30) + ".5", (X - r + 12) + ".5 " + (top + 3) + " " + Z + ".5", X + ".5 " + (top + 2) + " " + (Z + 50) + ".5"};
+        for (String at : pillars) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s " + at);
+                return true;
+            });
+            for (int i = 0; i < 14; i++) {
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity " + TZ + " eyes");
+                    var tz = mc.level == null ? null : java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), false)
+                            .filter(e -> e instanceof com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity).findFirst().orElse(null);
+                    if (tz instanceof com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity t)
+                        GroidCinematics.LOG.info("[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}", n[0], Math.round(t.getX()), Math.round(t.getY()), Math.round(t.getZ()),
+                                String.format("%.2f", t.getDeltaMovement().length()), t.isTremorzillaSwimming(), String.format("%.2f", t.getSwimAmount(1F)), Math.round(t.getXRot()));
+                    return true;
+                });
+                grabAfter(n, 14);
+            }
+        }
     }
 
     /** {@code tremormoves}: its moves, each played now at an iron golem it cannot hurt, framed from spots that follow it. */

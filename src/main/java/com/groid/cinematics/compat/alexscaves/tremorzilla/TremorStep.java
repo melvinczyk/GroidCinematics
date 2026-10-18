@@ -30,7 +30,7 @@ final class TremorStep {
         float phase = m.walkAnimation.position() / k * GAIT;
         int step = Mth.floor(phase / Mth.PI);
         Integer last = LAST.put(m, step);
-        if (last == null || last == step || m.walkAnimation.speed() < 0.35F || !m.onGround() && !m.isInWaterOrBubble()) return;
+        if (last == null || last == step || m.walkAnimation.speed() < 0.35F || m.isTremorzillaSwimming() || !m.onGround() && !m.isInWaterOrBubble()) return;
         // even steps the one foot, odd the other
         boolean left = (step & 1) == 0;
         var leg = left ? m.legSolver.backLeft : m.legSolver.backRight;
