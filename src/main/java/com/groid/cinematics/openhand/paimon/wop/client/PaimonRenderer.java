@@ -1,6 +1,7 @@
 // Ported 1:1 from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT, see NOTICE-paimon.txt); decompiled and remapped to official names. Changes are marked GROID.
 package com.groid.cinematics.openhand.paimon.wop.client;
 
+import com.groid.cinematics.openhand.paimon.client.PaimonLook;
 import com.groid.cinematics.openhand.paimon.wop.client.fx.PaimonGhostModelClient;
 import com.groid.cinematics.openhand.paimon.wop.client.ui.PaimonDialogueClient;
 import com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity;
@@ -10,6 +11,7 @@ import java.util.List;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
@@ -21,7 +23,9 @@ public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
 
    public void render(PaimonEntity boss, float yaw, float partial, PoseStack poses, MultiBufferSource buffers, int light) {
       if (!boss.fireball()) {
+         light = PaimonLook.light(boss, light);   // GROID: lit in our scenes
          super.render(boss, yaw, partial, poses, buffers, light);
+         this.renderAshShapes(boss, yaw, partial, poses, buffers, light);   // GROID
       }
 
       if (!PaimonGhostModelClient.renderingGhost()) {
@@ -57,6 +61,31 @@ public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          }
 
+      }
+   }
+
+   /** GROID: the colour our scenes want him in (PaimonLook): soot and unseen as the ash gathers, coming apart as he dies. */
+   @Override
+   public Color getRenderColor(PaimonEntity boss, float partial, int light) {
+      float[] c = PaimonLook.color(boss, partial);
+      return c == null ? super.getRenderColor(boss, partial, light) : Color.ofRGBA(c[0], c[1], c[2], c[3]);
+   }
+
+   /** GROID: shapes of him in the ash, drawn about him in his own pose (PaimonLook). */
+   private void renderAshShapes(PaimonEntity boss, float yaw, float partial, PoseStack poses, MultiBufferSource buffers, int light) {
+      for (PaimonLook.Shape s : PaimonLook.shapes(boss, partial)) {
+         if (s.a() <= 0.01F) continue;
+         poses.pushPose();
+         try {
+            poses.translate(s.offset().x, s.offset().y, s.offset().z);
+            poses.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-s.yaw()));
+            poses.scale(s.scale(), s.scale(), s.scale());
+            PaimonLook.drawing(s);
+            super.render(boss, yaw, partial, poses, buffers, light);
+         } finally {
+            PaimonLook.drawing(null);
+            poses.popPose();
+         }
       }
    }
 

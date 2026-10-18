@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds Paimon's art from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT; NOTICE-paimon.txt): his model and texture as they are, and his animations rebuilt.
 
+  python tools/gen_paimon_assets.py ours   # only our clips (ash_form, hover), into the ported animation file
   python tools/gen_paimon_assets.py        # writes assets/groidcinematics/{geo,animations,textures}/entity/hand/paimon*
   PAIMON_JAR=/path/wrathofpaimon-*.jar python tools/gen_paimon_assets.py
 
@@ -29,8 +30,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "src/main/resources/assets/groidcinematics")
-JAR = os.environ.get("PAIMON_JAR") or (glob.glob(os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar"))
-                                       + glob.glob(os.path.expanduser("~/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar")))[0]
+JAR = os.environ.get("PAIMON_JAR") or next(iter(glob.glob(os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar"))
+                                       + glob.glob(os.path.expanduser("~/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar"))), None)
 SRC = "assets/wrathofpaimon/"
 FPS = 20
 BONES = ["bone", "Body", "Head", "wing1", "wing2", "halo", "RightArm", "LeftArm", "RightLeg", "LeftLeg"]
@@ -328,9 +329,139 @@ def ported():
         print("  " + rel)
 
 
+# ------------------------------------------------------------------ our clips on his own rig (the ported one: Head, arms and legs hang from the root, the torso
+# turns about the neck at y 24, so a lean of the torso carries the hips with it and the legs are moved to follow). Axes, checked in Blockbench (tools/bb_hand.py):
+# Body +x leans forward; Head +x looks down; legs +x swing forward; wing1 +y swings it forward and out (past ~90 it wraps), -y folds it back; wing2 the mirror.
+
+def lerp3(a, b, k):
+    return [a[j] + (b[j] - a[j]) * k for j in range(3)]
+
+
+def pose_at(keys, t):
+    """keys: [(t, pose, ease)]; a pose is {bone: {channel: [x,y,z]}}; the channel's value at t."""
+    out = {}
+    for bone in set(b for _, p, _ in keys for b in p):
+        for ch in set(c for _, p, _ in keys for c in p.get(bone, {})):
+            rest = [1.0, 1.0, 1.0] if ch == "scale" else [0.0, 0.0, 0.0]
+            pts = [(k, p.get(bone, {}).get(ch, rest), e) for k, p, e in keys]
+            if t <= pts[0][0]: v = pts[0][1]
+            elif t >= pts[-1][0]: v = pts[-1][1]
+            else:
+                for (t0, a, _), (t1, b, e) in zip(pts, pts[1:]):
+                    if t0 <= t <= t1:
+                        v = lerp3(a, b, ease(e, (t - t0) / max(1e-6, t1 - t0)))
+                        break
+            out.setdefault(bone, {})[ch] = list(v)
+    return out
+
+
+def Q(**kw):
+    """A pose on his rig: Body=[x,y,z] rotations, Body_p positions, halo_s scale."""
+    out = {}
+    for k, v in kw.items():
+        bone, ch = (k[:-2], {"_p": "position", "_s": "scale"}[k[-2:]]) if k[-2:] in ("_p", "_s") else (k, "rotation")
+        out.setdefault(bone, {})[ch] = [float(c) for c in v]
+    return out
+
+
+def attach(f):
+    """The legs follow the hips when the torso leans (it turns about the neck, 12 above the hips); the halo and cape ride with it."""
+    lean = math.radians(f.get("Body", {}).get("rotation", [0, 0, 0])[0])
+    dy, dz = 12 * (1 - math.cos(lean)), 12 * math.sin(lean)
+    body = f.get("Body", {}).get("position", [0, 0, 0])
+    for leg in ("RightLeg", "LeftLeg"):
+        p = f.setdefault(leg, {}).setdefault("position", [0.0, 0.0, 0.0])
+        f[leg]["position"] = [p[0] + body[0], p[1] + body[1] + dy, p[2] + body[2] + dz]
+        f[leg].setdefault("rotation", [0.0, 0.0, 0.0])
+    for b in ("Head", "RightArm", "LeftArm"):
+        p = f.setdefault(b, {}).setdefault("position", [0.0, 0.0, 0.0])
+        f[b]["position"] = [p[0] + body[0], p[1] + body[1], p[2] + body[2]]
+    return f
+
+
+def sampled(length, at, loop=False):
+    """A clip from a function of time: at(t) -> {bone: {channel: [x,y,z]}}, sampled at FPS."""
+    n = int(round(length * FPS)) + 1
+    bones = {}
+    for i in range(n):
+        t = i / FPS
+        for bone, chans in attach(at(t)).items():
+            for ch, v in chans.items():
+                bones.setdefault(bone, {}).setdefault(ch, {})[f"{t:.4g}"] = [round(c, 3) for c in v]
+    a = {"animation_length": round((n - 1) / FPS, 4), "bones": bones}
+    if loop: a["loop"] = True
+    return a
+
+
+# hovering on his wings: the pose the forming ends in and the hover loops about
+HOV = dict(Body=[10, 0, 0], Head=[-6, 0, 0], RightArm=[-14, 0, 20], LeftArm=[-14, 0, -20], RightLeg=[-12, 0, 4], LeftLeg=[-6, 0, -4],
+           wing1=[0, 20, 12], wing2=[0, -20, -12], CAPE=[-14, 0, 0])
+
+
+def hover_at(t, period=2.0):
+    ph = 2 * math.pi * t / period
+    down = math.sin(ph)
+    stroke = down if down > 0 else down * 0.6                                  # a hard downstroke, a softer recovery
+    p = Q(**HOV)
+    p["wing1"]["rotation"] = [-6 * stroke, 20 + 34 * stroke, 12 + 16 * stroke]
+    p["wing2"]["rotation"] = [-6 * stroke, -20 - 34 * stroke, -12 - 16 * stroke]
+    p["CAPE"]["rotation"] = [-14 - 9 * math.sin(ph - 1.2), 0, 2 * math.sin(ph * 0.5)]
+    p["Body"]["rotation"] = [10 + 2.5 * math.sin(ph - 0.6), 0, 0]
+    p["Head"]["rotation"] = [-6 - 2.5 * math.sin(ph - 0.6), 3 * math.sin(ph * 0.5), 0]
+    p["RightLeg"]["rotation"] = [-12 + 6 * math.sin(ph - 1.6), 0, 4]
+    p["LeftLeg"]["rotation"] = [-6 + 6 * math.sin(ph - 1.9), 0, -4]
+    p["RightArm"]["rotation"] = [-14 + 4 * math.sin(ph - 1.0), 0, 20 + 5 * stroke]
+    p["LeftArm"]["rotation"] = [-14 + 4 * math.sin(ph - 1.0), 0, -20 - 5 * stroke]
+    p["bone"] = {"position": [0, 1.4 * math.sin(ph - 1.4), 0]}                 # each downstroke lifts him
+    p["halo"] = {"rotation": [0, 0, 360 * t / period / 2], "position": [0, 0.5 * math.sin(ph * 0.5), 0]}
+    return p
+
+
+# curled in the ash, wrapped in his wings, head down, the halo not yet lit
+CURL = Q(Body=[34, 0, 0], Head=[48, 0, 0], RightArm=[-72, -34, 0], LeftArm=[-72, 34, 0], RightLeg=[58, 0, 6], LeftLeg=[50, 0, -6],
+         wing1=[10, 128, -6], wing2=[10, -128, 6], CAPE=[24, 0, 0], halo_s=[0.15, 0.15, 0.15])
+# halfway: the head lifts first, the wings loosen, the arms part
+WAKE = Q(Body=[22, 0, 0], Head=[8, 0, 0], RightArm=[-55, -10, 18], LeftArm=[-55, 10, -18], RightLeg=[34, 0, 6], LeftLeg=[26, 0, -6],
+         wing1=[6, 95, 0], wing2=[6, -95, 0], CAPE=[10, 0, 0], halo_s=[0.5, 0.5, 0.5])
+# the bloom: arched back, arms and wings flung wide, roaring up
+OPEN = Q(Body=[-22, 0, 0], Head=[-36, 0, 0], RightArm=[-28, 0, 78], LeftArm=[-28, 0, -78], RightLeg=[-14, 0, 9], LeftLeg=[-8, 0, -9],
+         wing1=[-12, 34, -30], wing2=[-12, -34, 30], CAPE=[-55, 0, 0], halo_s=[1.3, 1.3, 1.3])
+
+
+def ash_form_at(t):
+    """5 s: curled in the ash and trembling (0-2.2), the head lifts and he loosens (2.2-3.4), the bloom (3.4-3.75), settling into the hover (to 5)."""
+    keys = [(0, CURL, "smooth"), (2.2, CURL, "smooth"), (3.4, WAKE, "in"), (3.75, OPEN, "out"), (4.35, OPEN, "smooth"), (5.0, Q(**HOV), "smooth")]
+    p = pose_at(keys, t)
+    shiver = max(0.0, 1 - abs(t - 2.6) / 1.4) * 3.2                             # the shape shudders as it holds together
+    for b, w in (("Body", 1.0), ("Head", 1.4), ("RightArm", 1.8), ("LeftArm", 1.8), ("wing1", 2.2), ("wing2", 2.2)):
+        r = p[b]["rotation"]
+        p[b]["rotation"] = [r[0] + shiver * w * math.sin(t * 71 + w * 3), r[1] + shiver * w * 0.6 * math.sin(t * 53 + w), r[2]]
+    if t > 4.35:                                                                # the wings take up their beat as he settles
+        k = ease("smooth", (t - 4.35) / 0.65)
+        hv = hover_at(t - 4.35)
+        for b in ("wing1", "wing2", "CAPE"):
+            p[b]["rotation"] = lerp3(p[b]["rotation"], hv[b]["rotation"], k)
+    p["bone"] = {"position": [0, 1.2 * math.sin(t * 1.3) if t < 3.4 else 0, 0]}
+    p.setdefault("halo", {})["rotation"] = [0, 0, 200 * t / 5]
+    return p
+
+
+def ours():
+    """Our clips added to his: ash_form (his summoning, played and held) and hover (looped)."""
+    path = os.path.join(OUT, "animations/paimon.animation.json")
+    d = json.load(open(path))
+    d["animations"]["ash_form"] = sampled(5.0, ash_form_at)
+    d["animations"]["hover"] = sampled(2.0, hover_at, loop=True)
+    with open(path, "w") as f:
+        json.dump(d, f, indent=2)
+    print("  ash_form, hover")
+
+
 def main():
-    sounds()
-    ported()
+    if "ours" not in os.sys.argv:
+        sounds()
+        ported()
+    ours()
 
 
 if __name__ == "__main__":

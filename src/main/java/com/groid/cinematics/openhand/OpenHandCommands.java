@@ -96,6 +96,19 @@ public final class OpenHandCommands {
             all.forEach(m -> m.debugPhase(n));
             return say(c.getSource(), all.size() + " Paimon set to phase " + n + ".");
         })));
+        // the last blow, as a player's: the True Paimon in his second phase goes to his Ash scene, and a Chariot he stood for comes after it
+        root.then(Commands.literal("fell").executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64),
+                    com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity::isTruePaimon);
+            if (all.isEmpty()) return say(c.getSource(), "No True Paimon within 64.");
+            var m = all.get(0);
+            m.held = 0;
+            m.debugPhase(2);
+            m.setHealth(1F);
+            m.die(p.damageSources().playerAttack(p));
+            return say(c.getSource(), "Paimon is felled.");
+        }));
         root.then(Commands.literal("ash").executes(c -> {
             AzazelLedger.set(c.getSource().getServer(), com.groid.cinematics.openhand.paimon.PaimonGate.ASH);
             return say(c.getSource(), "Paimon is ash (flag paimon_ash).");

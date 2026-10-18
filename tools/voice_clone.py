@@ -139,11 +139,11 @@ def references(boss):
 
 # voices cloned from a recording on disk (not from a mod's jar): boss -> (path, [(start s, end s, transcript)])
 FILE_SOURCES = {
-    # Paimon: Morgott, the Omen King (Elden Ring), the user's pick (2026-10-17); cut at the silences, the first line (misheard) left out
-    'paimon': ('~/Downloads/Elden Ring - Morgott the Omen King - All Voice Lines.mp3', [
-        (8.4, 13.4, 'The hands of the Fell Omen shall brook thee no quarter.'),
-        (14.0, 22.3, 'I see thee, little Tarnished, smouldering with that wretched flame of ambition.'),
-        (22.9, 35.4, 'Tremble now with fear, for the hands of the Fell Omen will soon be upon thee, to put out thy little flame.')]),
+    # Paimon: Dung Eater (Elden Ring), the user's pick (2026-10-18; was Morgott): cut at the silences (ffmpeg silencedetect -35 dB)
+    'paimon': ('~/Downloads/Elden Ring - Dung Eater - All Voice Lines.mp3', [
+        (0.0, 11.0, 'Have you ever felt the curse? With your whole being, the pox upon life itself, feared and despised by all.'),
+        (16.2, 25.6, 'Apparently not. You are but a lamb, a stranger to defilement, ignorant of your own ignorance.'),
+        (26.1, 30.76, "You no longer interest me. I've been long without peace.")]),
     # Azazel: White Mask Varre's lines (Elden Ring), the user's pick (2026-10-08); the repeated line at 14.7 s left out
     'azazel': ('~/Downloads/White Mask Varré Voice Lines Elden Ring.mp3', [
         (0.0, 11.3, 'Oh, yes, tarnished are we. Come to the lands between for the Elden Ring, hmm? Of course you have. No shame in it.'),

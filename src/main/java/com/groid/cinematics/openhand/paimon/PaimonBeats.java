@@ -4,7 +4,7 @@ import com.groid.cinematics.cinema.scene.VoiceBank;
 
 /**
  * Paimon's scenes in ticks: the same numbers on the server (which holds him) and every client (which films him), laid out from his recorded lines
- * ({@code voice/paimon.json}, {@code tools/gen_voice.py paimon}). Lore: the bible, 6.3 (the pack owner, 2026-10-17): he is the ash of gem dust, the world's
+ * ({@code voice/paimon.json}, {@code tools/gen_voice.py paimon}; his voice cloned from Dung Eater, Elden Ring, the owner's pick). Lore: the bible, 6.3 (the pack owner, 2026-10-17): he is the ash of gem dust, the world's
  * power that Azazel pressed into stone and that every broken piece of gear gives back; the first of Azazel's hand, the last door to his mind.
  */
 public final class PaimonBeats {
@@ -17,54 +17,63 @@ public final class PaimonBeats {
     }
 
     /**
-     * <b>The Door</b> (about 60 s). Before the Mansion's doors.
+     * <b>The Summoning</b> (about 60 s). The rite that calls the Chariot (or the Mansion's door) is answered by him. His body
+     * plays {@code ash_form} from {@code curl} (5 s: curled in ash, the bloom at 3.4-3.75 s), then {@code hover}; he is held three blocks up and set down at the end.
      * <pre>
-     *  ash      wide on the doors; ash comes down like snow and gathers on the ground
-     *  rise     he rises out of it, a shape of ash, his eyes last
-     *  dust     "Every blade thou hast broken..." low, a slow push, the ash still drawing in
-     *  ash      "He gathered the dust of the world..." up at him from his feet
-     *  name     "I am Paimon." his face, a red flash
-     *  echo     "His altars call my shape..." side on, the halo
-     *  apex     "Thou hast felled the Apex..." over his shoulder, at whoever came
-     *  take     "I will take it back..." pushed in on his eyes
-     *  none     "None pass." wide, the doors behind him; the awakening; the title
+     *  dark     the light goes out of the room; ash comes down thick and starts to turn
+     *  call     "Thou speakest his name into the dark..." unseen, from everywhere; the ash a storm
+     *  swirl    the storm draws into a column over the rite, shapes of him in it
+     *  form     it collapses into him: curled in the air, black as soot, wrapped in his wings
+     *  bloom    he throws himself open: wings, arms, the halo lit; the ash blown off the walls
+     *  dust     "Every blade thou hast broken..." low, slow, a push up at him
+     *  ash      "He burned that dust..."
+     *  name     "I am Paimon..." his face, a red flash
+     *  heavy    "Thou art heavy with his power..." over his shoulder, at whoever came
+     *  take     "I will take it back..." in on his eyes
+     *  none     "Kneel. Or be scattered." his roar; the title; he comes down to fight
      * </pre>
      */
     public static final class Door {
-        public final int rise = 50, dust = 96, ash, name, echo, apex, take, none, wake, title, end;
+        public final int dark = 0, call = 34, swirl, curl, form, bloom, hover, dust, ash, name, heavy, take, none, roar, title, land, end;
 
         public Door() {
-            ash = dust + len("d_dust", 120) + 14;
-            name = ash + len("d_ash", 100) + 18;
-            echo = name + len("d_name", 80) + 16;
-            apex = echo + len("d_echo", 100) + 14;
-            take = apex + len("d_apex", 90) + 10;
-            none = take + len("d_take", 70) + 22;
-            wake = none + 6;
-            title = none + len("d_none", 50) + 6;
-            end = title + 76;
+            swirl = call + len("s_call", 100) + 4;
+            form = swirl + 56;
+            curl = form - 30;                                                // ash_form starts (curled), seen only in the ash's shapes until form
+            bloom = curl + 69;                                               // 3.45 s into ash_form
+            hover = curl + 100;
+            dust = hover + 6;
+            ash = dust + len("s_dust", 150) + 10;
+            name = ash + len("s_ash", 100) + 14;
+            heavy = name + len("s_name", 90) + 12;
+            take = heavy + len("s_heavy", 90) + 10;
+            none = take + len("s_take", 100) + 16;
+            roar = none + len("s_none", 40) - 6;
+            title = roar + 8;
+            land = title + 30;
+            end = title + 70;
         }
     }
 
     /**
-     * <b>Ash</b> (about 30 s). His last fall, where he fell; he is gone before it ends.
+     * <b>Ash</b> (about 25 s). His last fall, where he fell; it runs straight into the Chariot's Descent.
      * <pre>
-     *  fall     "Ash... falls..." close, as he goes down
-     *  made     "But ash is what he made me from." a slow orbit out
-     *  sing     "When an altar sings..." high, the ash blowing off him
-     *  go       "Go, then..." the doors behind him are heard to open; the title
+     *  stagger  struck through, he reels; the light starts to go
+     *  fall     "Not... to thee..." down, close; he begins to come apart
+     *  ash      "Strike, then. Ash does not die..." the ash pouring up off him
+     *  door     "But the door is open now..." the ash pulled away to where the Chariot will come
+     *  come     "He comes." he is gone; the ash goes up; the dark falls for the Descent
      * </pre>
      */
     public static final class Ash {
-        public final int fall = 24, made, sing, go, open, title, end;
+        public final int stagger = 0, fall = 22, ash, door, come, gone, end;
 
         public Ash() {
-            made = fall + len("a_fall", 50) + 12;
-            sing = made + len("a_made", 50) + 16;
-            go = sing + len("a_sing", 70) + 16;
-            open = go + len("a_go", 70) + 4;
-            title = open + 12;
-            end = title + 80;
+            ash = fall + len("a_fall", 50) + 10;
+            door = ash + len("a_ash", 80) + 12;
+            come = door + len("a_door", 80) + 14;
+            gone = come + 14;
+            end = come + len("a_come", 30) + 40;
         }
     }
 
