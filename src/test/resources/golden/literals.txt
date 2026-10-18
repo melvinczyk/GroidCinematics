@@ -1,4 +1,4 @@
-479	
+480	
 542	 
 11	  
 1	    
@@ -1869,6 +1869,9 @@
 1	GroidHuntVeil
 2	GroidJunkSeen
 1	GroidKaizo
+5	GroidKaizoArmorParryEnd
+3	GroidKaizoReflectedAt
+4	GroidKaizoReflectedBy
 1	GroidKept
 3	GroidKeptArrow
 7	GroidKeptBy
@@ -3264,6 +3267,9 @@
 1	Rise and shine. I'm already shining.
 3	RoarAt
 1	Roaring Knight armor
+1	RoaringKnightGuardCharge
+5	RoaringKnightGuardEffectEnd
+1	RoaringKnightWasFullSet
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 1	Royal Cleave
@@ -3894,6 +3900,7 @@
 1	Understood. Say my name if you change your mind.
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	UnderworldKnightEntity
+1	Unexpected Roaring Knight stance: 
 1	Unknown world material 
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
@@ -4974,6 +4981,13 @@
 2	armor.orion.third
 1	armor.paladin
 2	armor.paladin.third
+2	armorBodyInner
+1	armorHead
+1	armorLeftLowerArm
+1	armorLeftLowerLeg
+1	armorRightLowerArm
+1	armorRightLowerLeg
+2	armorVisor
 1	armor_after
 1	armor_crit
 1	armor_low
@@ -5343,7 +5357,7 @@
 1	black_star_cascade
 3	black_sun_collapse
 1	blackstone
-4	blade
+5	blade
 1	blade_draw
 5	blades
 2	blast
@@ -5658,6 +5672,7 @@
 4	cast
 1	cast_heavy
 1	cast_light
+2	caster
 1	cat
 17	cataclysm
 2	cataclysm:abyss_blast_only_charge
@@ -6115,12 +6130,13 @@
 1	dang
 4	danger
 1	daripher.autoleveling.event.MobsLevelingEvents
-2	dark
+4	dark
 2	dark in here
 1	dark_crystal
 1	dark_forest
 1	dark_oak_sapling
 1	dark_shaman
+1	darkprism
 1	darwin
 7	dashTargetX
 7	dashTargetY
@@ -6194,10 +6210,10 @@
 1	desert
 2	despawn
 1	detectLanguage
-7	detonationDelay
-3	detonationHitEntity
-7	detonationPending
-3	detonationTarget
+8	detonationDelay
+4	detonationHitEntity
+8	detonationPending
+4	detonationTarget
 2	detox
 1	dev.tr7zw.entityculling.EntityCullingModBase
 1	diagnose me
@@ -6582,6 +6598,7 @@
 1	entity.knight.reverse_charge
 1	entity.knight.roar
 1	entity.knight.stretch
+1	entity.knight.summon_blade
 1	entity.knight.summoning_loop
 1	entity.minecraft.
 1	entityWhitelist
@@ -6874,7 +6891,7 @@
 2	flags
 1	flame
 1	flare
-4	flightTime
+5	flightTime
 1	flight_takeoff
 1	flint
 5	flip
@@ -7023,7 +7040,7 @@
 1	gaurd
 4	gear
 1	geburah
-10	geckolib
+11	geckolib
 3	gem
 1	gems
 4	generic.
@@ -7445,7 +7462,7 @@
 4	groidKaizoPhaseTwoSpeed
 3	groidKaizoPrismBlast
 8	groidKaizoProcessed
-18	groidKaizoProjectile
+19	groidKaizoProjectile
 6	groidKaizoRapidSecondWaves
 3	groidKaizoShardDelay
 2	groidKaizoShardInitialized
@@ -7496,7 +7513,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-32	groidcinematics
+45	groidcinematics
 1	groidcinematics-moves.json
 5	groidcinematics:
 1	groidcinematics:azazel_fx
@@ -7629,7 +7646,7 @@
 6	harmor_
 1	harmor_4_drops.png
 6	has
-3	hasLaunched
+4	hasLaunched
 1	hasnt
 1	haste
 1	hat
@@ -8366,6 +8383,8 @@
 1	item.groidcinematics.helvar_ledger.souls
 1	item.groidcinematics.helvar_ledger.tooltip
 1	item.groidcinematics.helvar_ledger.use
+1	item.pie.heal
+1	item.roaring_blade.strong_shoot
 2	item.simplyswords.
 1	item.simplyswords.greater_runic_power
 3	item.simplyswords.uniquesworditem.runefused_power.
@@ -8419,7 +8438,7 @@
 1	just now
 9	k
 2	k:
-2	kaizo
+10	kaizo
 1	kaizo.music
 1	kaizo.music.phase_two
 1	kaizo.nova_swing
@@ -8618,6 +8637,8 @@
 1	leeching
 7	left
 5	leftArm
+1	leftBootHip
+1	leftBootKnee
 2	left_
 28	left_arm
 2	left_arm2
@@ -9892,8 +9913,8 @@
 2	overworld
 2	own
 2	owned
-2	owner
-30	ownerUUID
+4	owner
+31	ownerUUID
 1	oxeye_daisy
 2	oy
 3	p2
@@ -10119,7 +10140,7 @@
 1	play time
 13	player
 1	player.
-1	playeranimator
+2	playeranimator
 2	players
 1	playtime
 21	please
@@ -10212,7 +10233,7 @@
 1	pull
 1	pull out
 3	pullTimer
-2	pullingBack
+3	pullingBack
 1	pumpkin_pie
 1	pumpkin_seeds
 1	punch
@@ -10461,6 +10482,8 @@
 2	right by you
 1	right here.
 9	rightArm
+1	rightBootHip
+1	rightBootKnee
 2	right_
 31	right_arm
 3	right_arm2
@@ -10497,7 +10520,8 @@
 2	rn
 13	roar
 1	roar_teleport
-29	roaring
+40	roaring
+1	roaring.dark
 2	roaring:
 8	roaring:dark
 1	roaring:entity.knight.charge
@@ -10537,13 +10561,21 @@
 2	roaring_blade_west
 1	roaring_cine
 1	roaring_full
-7	roaring_knight
+8	roaring_knight
+1	roaring_knight_both_hands_action
+1	roaring_knight_crouch
+1	roaring_knight_idle
+1	roaring_knight_main_hand_action
+1	roaring_knight_off_hand_action
+1	roaring_knight_parry
 4	roaring_knight_power
+1	roaring_knight_stance
 3	roaring_roar
 1	roaring_step
 1	roaring_swarm
 1	roaring_unseal
 1	roaringanims
+1	roaringblade
 1	roaringegg
 1	roaringkaizo
 1	roaringlook
@@ -10727,11 +10759,17 @@
 1	set an alarm
 1	set timer
 1	set waypoint
+1	setCaster
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
-1	setOwner
+2	setOwner
+1	setOwnerEntity
+1	setShooter
 1	setSleep
+1	setTargetEntity
 1	setTexture
+1	setThrower
+1	setUser
 13	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
@@ -10761,6 +10799,7 @@
 2	severing_steps
 1	shaddup
 9	shade
+1	shaded
 1	shaders/post/blur.json
 1	shaders/post/paimon_last_garden.json
 1	shaders/post/paimon_monochrome_edict.json
@@ -10785,7 +10824,8 @@
 1	shoes
 1	shoo
 2	shoot
-8	shootDelay
+9	shootDelay
+2	shooter
 1	shop
 2	short
 1	shoryuken
@@ -11051,7 +11091,7 @@
 1	starting...
 5	starve
 2	starving
-1	starwaveInward
+2	starwaveInward
 7	stash
 1	stasha
 2	stashed
@@ -11134,7 +11174,7 @@
 1	stop what youre doing
 1	stop what youre doing right now
 1	stopp
-6	stoppedLocking
+7	stoppedLocking
 6	storage
 1	storages
 3	store
@@ -11364,7 +11404,7 @@
 2	tard
 1	tarded
 3	target
-8	targetUUID
+9	targetUUID
 1	tart
 1	tata
 1	tbh
@@ -11444,10 +11484,16 @@
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
+1	textures/gui/kaizo_knight_bar.png
 1	textures/gui/kaizo_knight_bossbar.png
+1	textures/gui/roaring_knight_bar.png
 1	textures/misc/forcefield.png
 2	textures/misc/white.png
 2	textures/models/armor/
+1	textures/models/armor/kaizo.png
+1	textures/models/armor/kaizo_glow.png
+1	textures/models/armor/roaring.png
+1	textures/models/armor/roaring_glow.png
 1	textures/paimon_vfx/basalt_surface.png
 1	textures/paimon_vfx/flow_engraving.png
 1	textures/particle/
@@ -11606,6 +11652,7 @@
 2	thrones
 1	through
 2	throw
+2	thrower
 1	throwflame
 1	throwing the trident in water or rain launches you with it.
 1	thru
@@ -11673,6 +11720,10 @@
 2	took
 3	took2
 1	tool
+1	tooltip.groidcinematics.kaizo_knight.full_set
+1	tooltip.groidcinematics.roaring_knight.dark_resist
+1	tooltip.groidcinematics.roaring_knight.full_set
+1	tooltip.groidcinematics.roaring_knight.unbreakable
 1	tooltips.json
 1	toos
 4	top
@@ -12035,9 +12086,9 @@
 5	volley
 1	vosk
 1	vwisp
-6	vx
-6	vy
-6	vz
+7	vx
+7	vy
+7	vz
 3	w
 1	w wisp
 2	w:

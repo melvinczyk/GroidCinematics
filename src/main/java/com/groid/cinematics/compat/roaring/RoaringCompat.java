@@ -16,6 +16,19 @@ public final class RoaringCompat {
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.KaizoController.class);
         com.groid.cinematics.compat.roaring.kaizo.KaizoParticles.register(modBus);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(com.groid.cinematics.compat.roaring.kaizo.KaizoSync::register));
+        // the armor (it is made only with GeckoLib, as every boss set is)
+        if (net.minecraftforge.fml.ModList.get().isLoaded("geckolib")) {
+            MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.armor.RoaringArmorEvents.class);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+                MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.armor.client.RoaringArmorHud.class);
+                MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.armor.client.KaizoParryInput.class);
+                if (net.minecraftforge.fml.ModList.get().isLoaded("playeranimator")) {
+                    MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.armor.client.RoaringArmorPlayerParts.class);
+                    MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.armor.client.RoaringStance.class);
+                    com.groid.cinematics.compat.roaring.armor.client.RoaringStance.registerAnimationLayer();
+                }
+            });
+        }
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.client.KaizoClient.class);
             MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.client.KaizoBossBar.class);

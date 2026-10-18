@@ -35,6 +35,18 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
 
     public ArmorSet set() { return set; }
 
+    /** The Roaring Knight's armor, and the Kaizo Knight's, cannot be worn out. */
+    private boolean unbreakable() { return set.id().equals("roaring") || set.id().equals("kaizo"); }
+
+    @Override
+    public boolean isDamageable(ItemStack stack) { return !unbreakable() && super.isDamageable(stack); }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) { return !unbreakable() && super.isBarVisible(stack); }
+
+    @Override
+    public void setDamage(ItemStack stack, int damage) { super.setDamage(stack, unbreakable() ? 0 : damage); }
+
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
@@ -42,7 +54,7 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
 
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
-                if (renderer == null) renderer = new GroidArmorRenderer(set);
+                if (renderer == null) renderer = set.id().equals("roaring") || set.id().equals("kaizo") ? new com.groid.cinematics.compat.roaring.armor.client.RoaringArmorRenderer(set) : new GroidArmorRenderer(set);
                 renderer.prepForRender(entity, stack, slot, original);
                 return renderer;
             }
@@ -73,5 +85,12 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.groidcinematics." + set.id() + "_armor.tooltip").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         com.groid.cinematics.gear.armor.power.PowerTips.append(set.power(), set.id(), set.helmetOnly(), tip);
+        if (unbreakable()) {
+            boolean kaizo = set.id().equals("kaizo");
+            tip.add(Component.translatable("tooltip.groidcinematics.roaring_knight.unbreakable").withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.groidcinematics.roaring_knight.dark_resist",
+                    com.groid.cinematics.compat.roaring.armor.RoaringArmor.darkReductionPercent(getType(), kaizo)).withStyle(ChatFormatting.DARK_PURPLE));
+            tip.add(Component.translatable(kaizo ? "tooltip.groidcinematics.kaizo_knight.full_set" : "tooltip.groidcinematics.roaring_knight.full_set").withStyle(ChatFormatting.GRAY));
+        }
     }
 }

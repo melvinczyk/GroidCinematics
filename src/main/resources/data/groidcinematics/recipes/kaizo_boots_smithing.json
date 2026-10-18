@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "roaring"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "groidcinematics:kaizo_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "groidcinematics:roaring_boots"
+  },
+  "addition": {
+    "item": "roaring:living_shadow"
+  },
+  "result": {
+    "item": "groidcinematics:kaizo_boots"
+  }
+}

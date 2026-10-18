@@ -316,6 +316,14 @@ public final class KaizoController {
         return "animation.roaring_knight.idle";
     }
 
+    /** A Knight killed after its change leaves the Kaizo Knight's template (the armor's upgrade) with its other drops. */
+    @SubscribeEvent
+    public static void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent event) {
+        if (!(event.getEntity() instanceof RoaringKnightEntity k) || k.level().isClientSide || !KaizoPhase.isPhaseTwo(k)) return;
+        net.minecraft.world.item.Item template = com.groid.cinematics.gear.armor.GroidArmors.template("kaizo");
+        if (template != null) event.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(k.level(), k.getX(), k.getY() + 0.5, k.getZ(), new ItemStack(template)));
+    }
+
     @SubscribeEvent
     public static void onStartTracking(net.minecraftforge.event.entity.player.PlayerEvent.StartTracking event) {
         if (event.getTarget() instanceof RoaringKnightEntity k && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) KaizoSync.startTracking(k, p);
