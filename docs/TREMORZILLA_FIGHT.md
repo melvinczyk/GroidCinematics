@@ -6,8 +6,9 @@ Needs Alex's Caves only; nothing depends on the angrytremorzilla addon (it was r
 ## Spawn and size
 
 Natural spawn: Overworld, around a survival player at least `tremorzilla_spawn_distance` (5000) blocks from spawn, only where it would
-rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 5.0
-(`tremorzilla_scale`).
+rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minute. `/groid tremor spawn` ignores the biome. Scale 3.5
+(`tremorzilla_scale`; it was 5.0 until 0.86.0). It is the **Fledgling**: Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`).
+Its death blast ends in the `tremor_awaken` scene: black, two eyes open far off, Dagonzilla awake.
 
 ## Phases (health)
 

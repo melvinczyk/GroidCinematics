@@ -1,5 +1,5 @@
-479	
-542	 
+480	
+544	 
 11	  
 1	    
 1	          
@@ -238,6 +238,7 @@
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
 1	 facing ~ ~22 ~
+1	 facing ~ ~30 ~
 1	 falls. Good fight.
 2	 feet
 1	 felled
@@ -435,7 +436,7 @@
 1	 rests 
 1	 right now, so that's without any item.
 2	 rises.
-1	 run tp @s 
+2	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
 1	 run tp @s ~ ~ ~50 180 5
@@ -544,7 +545,7 @@
 5	%.2f
 1	%.4f
 1	%.5f
-3	%02d
+4	%02d
 1	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
@@ -885,8 +886,8 @@
 1	...are we?
 1	.0
 2	.1
-18	.5
-55	.5 
+20	.5
+57	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -927,7 +928,7 @@
 1	.part
 4	.passive
 1	.pdb
-68	.png
+69	.png
 1	.rise
 2	.sub
 1	.switch
@@ -1129,6 +1130,7 @@
 2	@Z
 1	@e[name=\\"Envoy of Helvar\\",limit=1]
 1	@e[type=alexscaves:tremorzilla,limit=1]
+1	@e[type=benstitans:dagonzilla,limit=1]
 1	@e[type=cataclysm:ancient_remnant,limit=1]
 1	@e[type=cataclysm:scylla,limit=1]
 1	@e[type=dungeonnowloading:fairkeeper_serpent_caller,limit=1]
@@ -1520,6 +1522,7 @@
 1	D door: none found in this piece
 1	DATA_STAGE
 1	DON'T YOU DARE, 
+1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
 2	Damage scaling
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 1	Dark forest. Mushrooms bigger than your house. Watch the mansions.
@@ -1618,6 +1621,7 @@
 1	ERROR
 11	EVENT
 1	Each favour rests: 
+1	Each minute, each eligible player has a 1 in this chance of Dagonzilla rising near them once it is awake (0 turns natural spawns off).
 1	Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).
 1	Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).
 1	Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.
@@ -1827,6 +1831,7 @@
 1	GroidCineWoken
 1	GroidClone
 1	GroidCloneHunter
+1	GroidDagonBoss
 1	GroidDrainSum
 1	GroidDrainWin
 1	GroidDrink
@@ -2295,6 +2300,7 @@
 1	How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).
 1	How hard each armor and weapon move hits.
 1	How long a Soul Rider's hound hunts before it gives up.
+1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it. Bigger than the boss Tremorzilla.
 1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.
 1	How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).
 1	How was that?
@@ -2851,6 +2857,7 @@
 1	No Ancient Remnant within 128 blocks.
 1	No Cursed Tombstone in the prison built at 
 1	No Cursed Tombstone within 40 blocks.
+1	No Dagonzilla within 400 blocks.
 1	No Divine Chariot within 96 blocks.
 1	No Hadean Enforcer within 64 blocks.
 1	No Harbinger within 64 blocks.
@@ -2894,6 +2901,7 @@
 1	No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.
 1	No moves there
 1	No one is in the Nether to feel it (go there, or use /groid king preview).
+1	No place for Dagonzilla found (is Ben's Titans installed?).
 1	No place for a Tremorzilla found.
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
@@ -4271,8 +4279,9 @@
 1	[autoshot] chat: {}
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
+1	[autoshot] dagon filmed
 1	[autoshot] deleted old world {}
-50	[autoshot] done
+52	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -4311,6 +4320,7 @@
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
+1	[autoshot] tremor awaken filmed
 1	[autoshot] tremor filmed
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
@@ -5052,6 +5062,7 @@
 1	autopsy_repeat
 1	autopsy_share
 1	avaritia
+3	awake
 3	awaken
 1	awakening_four
 1	awakening_one
@@ -5291,6 +5302,7 @@
 5	believer
 4	bell_ringer
 1	below
+3	benstitans
 1	berries
 1	berry
 1	berry bushes
@@ -5782,6 +5794,8 @@
 2	cine.groidcinematics.azazel.
 1	cine.groidcinematics.azazel.title
 1	cine.groidcinematics.azazel.true_
+1	cine.groidcinematics.dagon.bar
+1	cine.groidcinematics.dagon.bar.evolved
 1	cine.groidcinematics.fairkeepers.epithet
 1	cine.groidcinematics.fairkeepers.title
 1	cine.groidcinematics.hadean.death
@@ -5868,6 +5882,8 @@
 1	cine.groidcinematics.scylla.tide
 1	cine.groidcinematics.scylla.title
 2	cine.groidcinematics.tremor.
+1	cine.groidcinematics.tremor.awaken
+1	cine.groidcinematics.tremor.awaken.sub
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
 1	cine_%s_%02d_t%03d.png
@@ -6093,6 +6109,13 @@
 1	da
 1	dagger
 3	dagger2
+3	dagon
+1	dagon_
+1	dagonzilla
+1	dagonzilla_scale
+1	dagonzilla_spawn_chance
+1	dagonzilla_spawn_distance
+1	dagonzillaevolved
 1	damage
 1	damage 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
@@ -6642,7 +6665,7 @@
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
-6	execute at 
+7	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -6999,7 +7022,7 @@
 2	gallop
 1	game
 44	gamemode creative
-14	gamemode spectator
+15	gamemode spectator
 56	gamemode survival
 2	gamerule announceAdvancements false
 58	gamerule doDaylightCycle false
@@ -7406,7 +7429,7 @@
 1	groid scylla find
 1	groid scylla lab
 2	groid scylla seek
-1	groid tremor death
+2	groid tremor death
 1	groid tremor hp 30
 1	groid tremor hp 60
 1	groid tremor move 
@@ -7459,6 +7482,7 @@
 1	groid_calling
 1	groid_cav
 2	groid_clerk
+1	groid_dagon_awake
 1	groid_hand_hardness
 1	groid_helvar_camps
 1	groid_helvar_claims
@@ -7995,7 +8019,7 @@
 1	hows it going
 1	hows my health
 1	hows {k}
-6	hp
+7	hp
 1	hp 
 1	hp %.0f/%.0f target %s resistance %s
 3	hpGate25
@@ -8456,7 +8480,7 @@
 2	key.groidcinematics.power_ultimate
 1	key.swapOffhand
 1	key.use
-2	kill
+3	kill
 2	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
 3	kill @e[type=
@@ -9081,6 +9105,7 @@
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
 10	minecraft:ambient.soul_sand_valley.mood
+1	minecraft:ambient.underwater.enter
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:amethyst_shard
 3	minecraft:anvil
@@ -9102,7 +9127,7 @@
 10	minecraft:block.beacon.ambient
 29	minecraft:block.beacon.deactivate
 21	minecraft:block.beacon.power_select
-43	minecraft:block.bell.resonate
+44	minecraft:block.bell.resonate
 6	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
@@ -9165,7 +9190,7 @@
 2	minecraft:entity.blaze.ambient
 1	minecraft:entity.blaze.burn
 12	minecraft:entity.blaze.shoot
-12	minecraft:entity.elder_guardian.curse
+13	minecraft:entity.elder_guardian.curse
 1	minecraft:entity.elder_guardian.death
 1	minecraft:entity.ender_dragon.death
 8	minecraft:entity.ender_dragon.flap
@@ -9212,11 +9237,11 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 3	minecraft:entity.warden.emerge
-48	minecraft:entity.warden.heartbeat
+49	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-14	minecraft:entity.warden.sonic_boom
+15	minecraft:entity.warden.sonic_boom
 10	minecraft:entity.warden.sonic_charge
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
@@ -9793,7 +9818,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-33	on
+35	on
 1	on again
 1	on do
 2	on fire
@@ -10017,7 +10042,7 @@
 6	pendingDay
 1	peony
 1	people
-8	percent
+10	percent
 1	perform
 1	peril
 2	permanently
@@ -10979,7 +11004,7 @@
 1	span
 1	spare
 1	spared
-12	spawn
+13	spawn
 1	spawn's
 1	spawn_idle
 1	spawns
@@ -11184,7 +11209,8 @@
 3	summon
 1	summon 
 2	summon alexscaves:luxtructosaurus 
-3	summon alexscaves:tremorzilla 
+4	summon alexscaves:tremorzilla 
+1	summon benstitans:dagonzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
 1	summon cataclysm:netherite_monstrosity 
@@ -11809,9 +11835,11 @@
 1	treat_unprompted
 3	tremor
 1	tremor_
+3	tremor_awaken
 1	tremor_flat
 3	tremor_ultra
-5	tremor_wake
+6	tremor_wake
+1	tremorawaken
 1	tremorside
 1	tremorside_
 1	tremorwalk
@@ -13103,11 +13131,16 @@
 1	|what(?:s| is) (?:the )?threat(?: level)?)$
 1	}
 2	~
+1	~-100 ~20 ~-100
 1	~-38 ~30 ~31
 1	~-49 ~15 ~24
 1	~-63 ~35 ~42
 1	~-66 ~25 ~7
+1	~0 ~12 ~60
+1	~0 ~120 ~10
+1	~0 ~30 ~140
 1	~14 ~30 ~63
+1	~140 ~40 ~0
 1	~38 ~30 ~31
 1	~45 ~25 ~50
 1	~49 ~12 ~-21

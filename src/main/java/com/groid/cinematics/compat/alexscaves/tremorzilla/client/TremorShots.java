@@ -19,27 +19,7 @@ public final class TremorShots {
     private TremorShots() {}
 
     public static void plan() {
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule doMobSpawning false");
-            AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "time set noon");
-            AutoShot.cmd(p, "gamerule doDaylightCycle false");
-            AutoShot.cmd(p, "gamerule mobGriefing false");
-            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
-            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (G + 1) + " " + Z);
-            return true;
-        });
-        AutoShot.wait(100);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + G + " " + (Z - 48) + " " + (X + 48) + " " + G + " " + (Z + 48) + " minecraft:stone");
-            AutoShot.cmd(p, "fill " + (X - 48) + " " + (G + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (G + 40) + " " + (Z + 48) + " minecraft:air");
-            AutoShot.cmd(p, "tp @s " + X + ".5 " + (G + 1) + " " + (Z + 50) + ".5 180 5");
-            AutoShot.cmd(p, "gamemode survival");
-            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
-            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
-            return true;
-        });
+        setup();
         AutoShot.wait(30);
         TremorBeats.Wake w = new TremorBeats.Wake();
         AutoShot.shots("tremor_wake", 20, w.fissure + 30, w.breach + 10, w.breach + 34, w.breach + 60, w.risen - 6, w.risen + 4, w.roar + 16,
@@ -103,6 +83,78 @@ public final class TremorShots {
         });
         for (int i = 0; i < 34; i++) grabAfter(n, 8);
         GroidCinematics.LOG.info("[autoshot] tremor filmed");
+    }
+
+    /** The stone floor at 2000 -61 2000, noon, and the player in survival 50 blocks south of its middle. */
+    private static void setup() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "gamerule mobGriefing false");
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (G + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(260);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + G + " " + (Z - 48) + " " + (X + 48) + " " + G + " " + (Z + 48) + " minecraft:stone");
+            AutoShot.cmd(p, "fill " + (X - 48) + " " + (G + 1) + " " + (Z - 48) + " " + (X + 48) + " " + (G + 40) + " " + (Z + 48) + " minecraft:air");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (G + 1) + " " + (Z + 50) + ".5 180 5");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            return true;
+        });
+        AutoShot.wait(30);
+    }
+
+    /** Dev: AutoShot's {@code tremorawaken} mode: it is made to fall at once and the Drowned Father's scene is filmed. */
+    public static void awakenPlan() {
+        setup();
+        TremorBeats.Awaken a = new TremorBeats.Awaken();
+        AutoShot.shots("tremor_awaken", 2, 30, a.lit + 10, a.eye1 + 6, a.eye1 + 20, a.eye2 + 8, a.eye2 + 24, a.stare, a.title + 20, a.end - 40, a.end - 6);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene("tremor_wake");
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid tremor death");
+            return true;
+        });
+        AutoShot.wait(150);
+        AutoShot.waitScene("tremor_awaken");
+        GroidCinematics.LOG.info("[autoshot] tremor awaken filmed");
+    }
+
+    /** Dev: AutoShot's {@code dagon} mode: Dagonzilla (Ben's Titans) summoned on the floor and filmed from four sides, as a spectator. */
+    public static void dagonPlan() {
+        setup();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon benstitans:dagonzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
+            AutoShot.cmd(p, "gamemode spectator");
+            return true;
+        });
+        AutoShot.wait(60);
+        int[] n = {0};
+        String dz = "@e[type=benstitans:dagonzilla,limit=1]";
+        String[] at = {"~0 ~30 ~140", "~140 ~40 ~0", "~-100 ~20 ~-100", "~0 ~120 ~10", "~0 ~12 ~60"};
+        for (String where : at) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "execute at " + dz + " run tp @s " + where + " facing ~ ~30 ~");
+                return true;
+            });
+            AutoShot.wait(30);
+            final String name = "dagon_" + String.format("%02d", n[0]++) + ".png";
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
+        GroidCinematics.LOG.info("[autoshot] dagon filmed");
     }
 
     /** One move, played now, framed from {@code at} (relative to it, aimed at its middle), a frame every {@code gap} ticks. */

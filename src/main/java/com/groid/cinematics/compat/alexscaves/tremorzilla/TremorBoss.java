@@ -226,8 +226,15 @@ public final class TremorBoss {
         CORPSES.remove(m);
         nuke(level, m, c);
         TremorAttacks.chain(level, m, 14, 3);
+        awaken(level, c, m.getYRot());
         m.deathTime = 19;
         m.setInvisible(true);
+    }
+
+    /** Its fall wakes the Drowned Father: a short scene of the dark and two eyes opening, then Dagonzilla is awake. */
+    private static void awaken(ServerLevel level, Vec3 at, float yaw) {
+        TremorBeats.Awaken a = new TremorBeats.Awaken();
+        SceneManager.start(level, TremorBeats.AWAKEN, at, yaw, a.end, null, () -> com.groid.cinematics.compat.benstitans.DagonAwake.set(level, true));
     }
 
     /** Alex's Caves' own nuclear explosion where it stood (its crater obeys mob griefing). */
