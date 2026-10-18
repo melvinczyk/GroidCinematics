@@ -1,4 +1,18 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "block_factorys_bosses"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
   "type": "minecraft:smithing_transform",
   "template": {
     "item": "groidcinematics:helvar_upgrade_smithing_template"
@@ -7,7 +21,7 @@
     "item": "minecraft:netherite_helmet"
   },
   "addition": {
-    "item": "minecraft:netherite_ingot"
+    "item": "apotheosis:mythic_material"
   },
   "result": {
     "item": "groidcinematics:helvar_helmet"

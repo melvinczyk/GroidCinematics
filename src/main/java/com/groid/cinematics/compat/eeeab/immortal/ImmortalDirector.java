@@ -143,7 +143,7 @@ public final class ImmortalDirector {
         return n;
     }
 
-    private static boolean reset(EntityImmortalBoss m) {
+    public static boolean reset(EntityImmortalBoss m) {
         if (m.isRemoved() || !m.isAlive() || !(m.level() instanceof ServerLevel)) return false;
         com.groid.cinematics.core.command.BossReset.stopScenes(m);
         release(m);

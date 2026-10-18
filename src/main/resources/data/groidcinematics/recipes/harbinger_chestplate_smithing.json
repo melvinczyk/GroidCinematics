@@ -1,4 +1,18 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
   "type": "minecraft:smithing_transform",
   "template": {
     "item": "groidcinematics:harbinger_upgrade_smithing_template"
@@ -7,7 +21,7 @@
     "item": "minecraft:netherite_chestplate"
   },
   "addition": {
-    "item": "cataclysm:witherite_ingot"
+    "item": "apotheosis:mythic_material"
   },
   "result": {
     "item": "groidcinematics:harbinger_chestplate"

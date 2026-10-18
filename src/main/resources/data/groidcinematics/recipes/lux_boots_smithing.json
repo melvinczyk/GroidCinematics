@@ -1,4 +1,18 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
   "type": "minecraft:smithing_transform",
   "template": {
     "item": "groidcinematics:lux_upgrade_smithing_template"
@@ -7,7 +21,7 @@
     "item": "minecraft:netherite_boots"
   },
   "addition": {
-    "item": "minecraft:netherite_ingot"
+    "item": "apotheosis:mythic_material"
   },
   "result": {
     "item": "groidcinematics:lux_boots"

@@ -60,6 +60,26 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 up to three Soul Zombies (3 souls each) that fight for a minute. Sneak-use: read the pages. Holds 99 souls, oldest struck
 out first.
 
+### Making a set
+
+Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux) is made at a smithing table from
+three things: a **piece of netherite armor** of the slot wanted, the boss's **upgrade smithing template** (it always drops when the
+boss falls), and an Apotheosis **Godforged Pearl** (`apotheosis:mythic_material`, already in the game; not dropped by our bosses).
+The Fairkeepers' Ouros and Boros are a helmet only. A template is copied at a crafting table: the template and a **nether star**
+in the middle column with seven **netherite ingots** round them (top row middle the template, centre the star), giving two.
+Recipes are `data/groidcinematics/recipes/<set>_<piece>_smithing.json` and `<set>_upgrade_smithing_template_duplicate.json`, each
+gated on its boss mod, GeckoLib and Apotheosis being loaded. Not exercised in the dev client (Apotheosis is not in it).
+
+### The Possessed Paladin's three looks
+
+The set also exists as **Orion's** (`orion_*`, black and red, red wings) and the **Paladin of Justice's** (`holy_*`, white and gold,
+white wings): the same model, stats and power (`ArmorSet.power()` maps both to `paladin`), each wearing one of his own textures
+from Legendary Monsters (`new_posessed_paladin_p2.png`, `paladin_of_justice.png` and the matching wing layers and emissive
+mask). Nothing is painted: `python3 tools/gen_armor.py orion holy` cuts them with the same code as `paladin`.
+They are never dropped. One piece alone in the crafting grid turns into the same piece of the next look (Possessed Paladin,
+Orion's, Paladin of Justice's, round again), keeping enchantments and damage (`gear/armor/ArmorVariantRecipe`,
+`data/groidcinematics/recipes/paladin_variant.json`). A different power per look is left for later.
+
 ## Testing
 
 ```bash
@@ -69,3 +89,6 @@ out first.
 Films every set's two moves from the side against still zombies (`run/screenshots/power_*.png`), plus the thrusters, the
 harvest and a raise. `ARMOR_SETS=harbinger,helvar` limits the sets, `POWER_SLOTS=3` the moves, and `POWER_CAM=close` films
 from beside the wearer to judge the animations.
+
+`ARMOR_SETS=paladin,orion,holy ./gradlew runClient -Pautoshot=harbingerarmor` wears each set and logs every set's smithing recipes,
+the colour-change recipe on an enchanted piece, and what the Possessed Paladin drops.

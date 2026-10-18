@@ -126,10 +126,10 @@ public final class Powers {
             return e.getKey();
         }
         if (!(p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GroidArmorItem head)) return "";
-        if (head.set().helmetOnly()) return head.set().id();
+        if (head.set().helmetOnly()) return head.set().power();
         for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
             if (!(p.getItemBySlot(slot).getItem() instanceof GroidArmorItem a) || a.set() != head.set()) return "";
-        return head.set().id();
+        return head.set().power();
     }
 
     @Nullable

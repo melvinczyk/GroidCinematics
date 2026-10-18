@@ -132,6 +132,34 @@ def serpent(red_horns):
     return out
 
 
+# Orion and the Holy Paladin wear the Paladin's icons in their own colours: the ramp and the accents are sampled from each one's own
+# texture in the mod (the same drawing, nothing painted)
+LM_TEX = 'assets/legendary_monsters/textures/entity/posessed_paladin/'
+VARIANT_TEX = {'orion': 'new_posessed_paladin_p2.png', 'holy': 'paladin_of_justice.png'}
+
+
+def texture_pal(name):
+    z = zipfile.ZipFile(jar('legendarymonsters-*.jar'))
+    tex = Image.open(io.BytesIO(z.read(LM_TEX + name))).convert('RGBA')
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    px = sorted((c[:3] for c in tex.getdata() if c[3] > 200 and lum(c) > 18), key=lum)
+    at = lambda q, src=px: src[min(len(src) - 1, int(len(src) * q))]
+    vivid = sorted((c for c in px if colorsys.rgb_to_hsv(*(v / 255 for v in c))[1] > 0.35 and max(c) > 100), key=lum)
+    if len(vivid) < 20:
+        vivid = px
+    pal = {'o': tuple(int(v * 0.55) for v in at(0.02)), 'K': at(0.03)}
+    for d, q in zip('123456', (0.08, 0.25, 0.45, 0.65, 0.82, 0.97)):
+        pal[d] = at(q)
+    for ch, q in (('c', 0.15), ('q', 0.35), ('x', 0.65), ('X', 0.92)):
+        pal[ch] = at(q, vivid)
+    return pal
+
+
+for _v, _t in VARIANT_TEX.items():
+    PAL[_v] = texture_pal(_t)
+    for _pc in PIECES:
+        H[(_v, _pc)] = H[('paladin', _pc)]
+
 ICONS = {**{k: (lambda k=k: hand(*k)) for k in H},
          ('ouros', 'helmet'): lambda: serpent(True), ('boros', 'helmet'): lambda: serpent(False)}
 

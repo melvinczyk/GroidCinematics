@@ -123,7 +123,7 @@ public final class FairkeeperDirector {
         return n;
     }
 
-    private static boolean reset(FairkeeperSerpentCallerEntity c) {
+    public static boolean reset(FairkeeperSerpentCallerEntity c) {
         if (c.isRemoved() || !(c.level() instanceof ServerLevel)) return false;
         com.groid.cinematics.core.command.BossReset.stopScenes(c);
         net.minecraft.world.entity.Entity boros = c.getBoros(), ouros = c.getOuros();

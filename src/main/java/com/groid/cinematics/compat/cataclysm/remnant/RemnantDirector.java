@@ -181,7 +181,7 @@ public final class RemnantDirector {
         return n;
     }
 
-    private static boolean reset(Ancient_Remnant_Entity r) {
+    public static boolean reset(Ancient_Remnant_Entity r) {
         if (r.isRemoved() || !r.isAlive() || !(r.level() instanceof ServerLevel)) return false;
         com.groid.cinematics.core.command.BossReset.stopScenes(r);
         release(r);

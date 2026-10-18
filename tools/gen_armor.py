@@ -1026,8 +1026,17 @@ PLUM = Pal((74, 40, 64), (104, 64, 92), (54, 28, 41), (35, 16, 18))
 CYAN = (63, 227, 237)
 
 
-def paladin_boss():
+# his three bodies and their wings, all on the one model: (texture, wing layer, emissive mask (None: his cyan picked out of the texture))
+PALADIN_LOOKS = {
+    'paladin': ('new_posessed_paladin.png', 'layer/possessed_paladin_wings_layer.png', None),
+    'orion': ('new_posessed_paladin_p2.png', 'layer/possessed_paladin_wings_red_layer.png', 'posessed_paladin_glow_p2.png'),
+    'holy': ('paladin_of_justice.png', 'layer/possessed_paladin_wings_justice.png', 'posessed_paladin_glow.png'),
+}
+
+
+def paladin_boss(look='paladin'):
     """The Possessed Paladin's model (converted from the mod's Java model class on first use) with his texture, and the wing layer."""
+    tex, wing, mask = PALADIN_LOOKS[look]
     geo = os.path.join(ROOT, 'tools', '.cache', 'paladin', 'paladin.geo.json')
     if not os.path.exists(geo):
         import subprocess
@@ -1035,9 +1044,12 @@ def paladin_boss():
         jar = sorted(f for f in os.listdir(LIBS) if f.startswith('legendarymonsters') and f.endswith('.jar'))[-1]
         subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'java_model_geo.py'), os.path.join(LIBS, jar),
                         'net.miauczel.legendary_monsters.entity.client.Model.NewPossessedPaladinModel', geo], check=True)
-    pb = Boss('pb', 'legendarymonsters', geo, LM + 'new_posessed_paladin.png')
-    pw = Boss('pw', 'legendarymonsters', geo, LM + 'layer/possessed_paladin_wings_layer.png')
+    pb = Boss('pb', 'legendarymonsters', geo, LM + tex, LM + mask if mask else None)
+    pw = Boss('pw', 'legendarymonsters', geo, LM + wing)
     # his cyan (runes, cloth highlights) glows; the whole wing layer does
+    if mask:
+        pw.glow = pw.tex.copy()
+        return pb, pw
     g = pb.tex.copy()
     px = g.load()
     for y in range(g.size[1]):
@@ -1105,12 +1117,12 @@ def wing_chain(m, pw, side, sx, root, edge):
         parent = name
 
 
-def paladin():
+def paladin(look='paladin'):
     """Orion's armor: a scaled-down Possessed Paladin. Every cube is the boss's own (his turned great helm and single cyan crest, black
     inner head, silver cuirass over his torso and hip plates, shoulder cops, vambraces and elbow rings, cuisses, knee plates, greaves,
     the cyan cloak in two halves and his spectral wings), kept upright, with every face his own texture pixels: nothing is painted
     here. The cape and wings carry his own idle/flap motion (see tools/paladin_anims.py)."""
-    pb, pw = paladin_boss()
+    pb, pw = paladin_boss(look)
     m = Model(den=4)
 
     def tp(boss, roots, target, src, dst, scale, tag, keep=(), **kw):
@@ -1198,7 +1210,7 @@ def paladin():
     for bone, x0, y0, h, mat in (('LeftBoot', 0.0, 0.0, 5.4, leg_l), ('RightBoot', -4.0, 0.0, 5.4, leg_r), ('LeftLeg', 0.0, 2.9, 9.5, leg_l),
                                  ('RightLeg', -4.0, 2.9, 9.5, leg_r), ('LeftArm', 4.0, 11.9, 5.6, arm_l), ('RightArm', -8.0, 11.9, 5.6, arm_r)):
         m.box(bone, x0, y0, -2.0, 4.0, h, 4.0, mat, inflate=0.27, den=4)
-    glow = m.write('paladin')
+    glow = m.write(look)
 
     # his motion: each wing beats about its shoulder and the strips down its length follow in a travelling wave, so it flows
     import math
@@ -1215,15 +1227,15 @@ def paladin():
         for i in range(1, 7):
             bones[f'ws{side}{i}'] = trk([(period * k / n, (0, sx * (1.2 + 0.5 * i) * math.sin(ph(k, 0.15 + 0.2 * i)), 0)) for k in range(n + 1)])
     json.dump({'format_version': '1.8.0', 'animations': {'idle': {'loop': True, 'animation_length': period, 'bones': bones}}},
-              open(os.path.join(RES, 'animations/armor/paladin.animation.json'), 'w'), indent=1)
+              open(os.path.join(RES, f'animations/armor/{look}.animation.json'), 'w'), indent=1)
     pal = {'S': SILVER.base, 'H': SILVER.hi, 'D': SILVER.lo, 'K': (30, 28, 34), 'P': (60, 60, 66), 'C': CYAN, 'T': (52, 153, 158)}
-    icon('paladin', 'helmet', ['.......TT.......', '......TCT.......', '..SSSSSSSS......', '..SHHHHHHS......', '..SHSSSSHD......', '..SKKKCKKD......',
+    icon(look, 'helmet', ['.......TT.......', '......TCT.......', '..SSSSSSSS......', '..SHHHHHHS......', '..SHSSSSHD......', '..SKKKCKKD......',
                                '..SKKKCKKD......', '..SSKKCKSD......', '..SDSSSSDD......', '...DDDDDD.......'], pal, (28, 30, 36))
-    icon('paladin', 'chestplate', ['SSS.TTTT.SSS', 'SHHSSSSSSHHS', 'SHSSSKKSSSHS', '.SSSSKCKSSS.', '.SSDSSSSDSS.', '.DSSPKKPSSD.',
+    icon(look, 'chestplate', ['SSS.TTTT.SSS', 'SHHSSSSSSHHS', 'SHSSSKKSSSHS', '.SSSSKCKSSS.', '.SSDSSSSDSS.', '.DSSPKKPSSD.',
                                    '..SSPPPPSS..', '..SSSTTSSS..', '..SSDDDDSS..'], pal, (28, 30, 36))
-    icon('paladin', 'leggings', ['SSSSSSSSSSSS', 'SHHSSPPSSHHS', 'SHSSSPPSSSHS', 'SSDS....SDSS', 'SSHS....SHSS', 'DDDD....DDDD',
+    icon(look, 'leggings', ['SSSSSSSSSSSS', 'SHHSSPPSSHHS', 'SHSSSPPSSSHS', 'SSDS....SDSS', 'SSHS....SHSS', 'DDDD....DDDD',
                                  'SSSS....SSSS', 'SDDS....SDDS'], pal, (28, 30, 36))
-    icon('paladin', 'boots', ['PPPP....PPPP', 'SHHS....SHHS', 'SHSS....SSHS', 'SSDSS..SSDSS', 'DDDDD..DDDDD'], pal, (28, 30, 36))
+    icon(look, 'boots', ['PPPP....PPPP', 'SHHS....SHHS', 'SHSS....SSHS', 'SSDSS..SSDSS', 'DDDDD..DDDDD'], pal, (28, 30, 36))
     return glow
 
 
@@ -1451,7 +1463,7 @@ def realm():
     return glow
 
 
-SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'ouros': ouros, 'boros': boros, 'nameless': nameless, 'realm': realm}
+SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'orion': lambda: paladin('orion'), 'holy': lambda: paladin('holy'), 'ouros': ouros, 'boros': boros, 'nameless': nameless, 'realm': realm}
 
 if __name__ == '__main__':
     want = sys.argv[1:] or ['all']

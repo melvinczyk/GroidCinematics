@@ -26,8 +26,10 @@ public final class CataclysmCompat {
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.compat.cataclysm.maledictus.MaledictusCommands::register);
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.compat.cataclysm.monstrosity.MonstrosityCommands::register);
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.compat.cataclysm.harbinger.HarbingerCommands::register);
-        com.groid.cinematics.core.command.BossReset.register("harbinger", com.groid.cinematics.compat.cataclysm.harbinger.HarbingerDirector::resetAll);
-        com.groid.cinematics.core.command.BossReset.register("remnant", com.groid.cinematics.compat.cataclysm.remnant.RemnantDirector::resetAll);
+        com.groid.cinematics.core.command.BossReset.register("harbinger", com.groid.cinematics.compat.cataclysm.harbinger.HarbingerDirector::resetAll,
+                com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.The_Harbinger_Entity.class, com.groid.cinematics.compat.cataclysm.harbinger.HarbingerDirector::reset);
+        com.groid.cinematics.core.command.BossReset.register("remnant", com.groid.cinematics.compat.cataclysm.remnant.RemnantDirector::resetAll,
+                com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.IABossMonsters.Ancient_Remnant.Ancient_Remnant_Entity.class, com.groid.cinematics.compat.cataclysm.remnant.RemnantDirector::reset);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CataclysmClient.init(modBus));
     }
 }
