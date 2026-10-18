@@ -1,5 +1,5 @@
 481	
-587	 
+588	 
 11	  
 1	    
 1	          
@@ -887,7 +887,7 @@
 1	.0
 2	.1
 24	.5
-63	.5 
+64	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -897,6 +897,7 @@
 1	.5 180 12
 1	.5 180 22
 2	.5 180 4
+1	.5 180 40
 8	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
@@ -4295,6 +4296,7 @@
 1	[autoshot] deleted old world {}
 53	[autoshot] done
 1	[autoshot] drop: {}
+1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
 1	[autoshot] form after turn: {}
@@ -4334,6 +4336,7 @@
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
 1	[autoshot] tremor awaken filmed
+1	[autoshot] tremor egg filmed
 1	[autoshot] tremor moves filmed
 1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
@@ -4799,7 +4802,7 @@
 1	alert
 1	alerting
 1	alerts
-10	alexscaves
+11	alexscaves
 1	alexscaves:large_nuclear_explosion
 1	alexscaves:luxtructosaurus_
 2	alexscaves:luxtructosaurus_attack_stomp
@@ -8406,6 +8409,7 @@
 1	item replace entity @s inventory.9 with minecraft:bread 2
 2	item replace entity @s inventory.9 with minecraft:cobblestone 12
 1	item replace entity @s weapon.mainhand with 
+1	item replace entity @s weapon.mainhand with alexscaves:tremorzilla_egg
 3	item replace entity @s weapon.mainhand with minecraft:cookie 3
 1	item replace entity @s weapon.mainhand with minecraft:diamond 3
 2	item replace entity @s weapon.mainhand with minecraft:netherite_sword
@@ -11804,7 +11808,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-47	tp @s 
+48	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -11918,6 +11922,7 @@
 1	tremor_ultra
 1	tremor_wake
 1	tremorawaken
+2	tremoregg
 1	tremormoves
 2	tremorsea
 1	tremorside
@@ -11934,6 +11939,7 @@
 1	tremorzilla_charge_complete
 7	tremorzilla_charge_normal
 1	tremorzilla_death
+1	tremorzilla_egg
 1	tremorzilla_ember
 1	tremorzilla_ember_beam_end_0
 1	tremorzilla_ember_beam_end_1
@@ -11945,7 +11951,7 @@
 1	tremorzilla_ember_glow_powered
 1	tremorzilla_frozen
 4	tremorzilla_hurt
-4	tremorzilla_roar
+5	tremorzilla_roar
 2	tremorzilla_scale
 1	tremorzilla_spawn
 1	tremorzilla_spawn_chance

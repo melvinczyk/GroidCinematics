@@ -673,8 +673,9 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("tremorawaken")) {
-            com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.awakenPlan();
+        if (MODE.equals("tremorawaken") || MODE.equals("tremoregg")) {
+            if (MODE.equals("tremoregg")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.eggPlan();
+            else com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.awakenPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
