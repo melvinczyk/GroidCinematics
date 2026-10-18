@@ -11,7 +11,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.Comparator;
 
 /**
- * {@code /groid roaring unseal|death|anim <name>|quiet on|off}: the Unsealing at the player's feet (the mod's own intro
+ * {@code /groid roaring unseal|death|health <percent>|anim <name>|quiet on|off}: the Unsealing at the player's feet (the mod's own intro
  * entity, as the Dark World makes it), the nearest Knight killed, its animation set (dev), the director silenced (dev).
  */
 public final class RoaringCommands {
@@ -35,6 +35,12 @@ public final class RoaringCommands {
                     if (k == null) return 0;
                     String n = StringArgumentType.getString(ctx, "name");
                     k.setAnimation(n.startsWith("animation.") ? n : "animation.roaring_knight." + n);
+                    return 1;
+                })))
+                .then(Commands.literal("health").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
+                    var k = nearest(ctx.getSource());
+                    if (k == null) return 0;
+                    k.setHealth(k.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
                     return 1;
                 })))
                 .then(Commands.literal("quiet")

@@ -21,6 +21,8 @@ public final class RoaringShots {
             look();
         } else if (mode.equals("roaringanims")) {
             anims();
+        } else if (mode.equals("roaringkaizo")) {
+            kaizo();
         } else if (mode.equals("roaringegg")) {
             egg();
         } else {
@@ -91,6 +93,45 @@ public final class RoaringShots {
                 });
             }
             AutoShot.wait(20);
+        }
+    }
+
+    /** The second phase: a Knight let loose on the player in the Dark World, taken to 51% and then 49% of its health; frames through the change and the fight after. */
+    private static void kaizo() {
+        arriveInDarkWorld();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid roaring quiet on");
+            AutoShot.cmd(p, "gamemode survival");   // the Knight fights only a player it can hurt
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "execute in roaring:dark_world run summon roaring:roaring_knight " + X + ".5 " + Y + " " + Z + ".5");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 12) + ".5 180 4");
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid roaring health 49");
+            return true;
+        });
+        for (int k = 0; k < 16; k++) {
+            final int n = k;
+            AutoShot.wait(24);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, String.format("rk_kaizo_%02d.png", n));
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid roaring health 30");
+            return true;
+        });
+        for (int k = 0; k < 40; k++) {
+            final int n = k;
+            AutoShot.wait(16);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes");
+                AutoShot.grab(mc, String.format("rk_kaizo_ultra_%02d.png", n));
+                return true;
+            });
         }
     }
 

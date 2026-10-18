@@ -1,5 +1,5 @@
 479	
-540	 
+542	 
 11	  
 1	    
 1	          
@@ -885,8 +885,8 @@
 1	...are we?
 1	.0
 2	.1
-17	.5
-53	.5 
+18	.5
+55	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -895,7 +895,7 @@
 4	.5 180 10
 1	.5 180 12
 1	.5 180 22
-1	.5 180 4
+2	.5 180 4
 7	.5 180 5
 5	.5 180 8
 1	.5 32 24.5 270 0
@@ -1008,7 +1008,7 @@
 1	09_blaze_drops
 1	09_nether
 1	0b9d4e33-52aa-4f6e-8c07-91e2d4f6b822
-6	1
+7	1
 2	1.6.1
 1	1.7.1
 1	10
@@ -1385,6 +1385,7 @@
 2	BestLife
 1	Better now that someone's talking to me.
 1	Better? That'll fade in a minute.
+1	BielGGInfinitySpell
 1	Big, loud, and lethal. I'll hover at the back, glowing in encouragement.
 1	Binder. Paper cuts are very effective on those.
 1	Bing! That's my laugh. Bing.
@@ -1814,7 +1815,7 @@
 1	GroidCineChoosing
 1	GroidCineDead
 9	GroidCineDone
-18	GroidCineHeld
+19	GroidCineHeld
 1	GroidCineOrigin
 1	GroidCinePhase
 1	GroidCinePhase1
@@ -1867,6 +1868,7 @@
 1	GroidHuntStep
 1	GroidHuntVeil
 2	GroidJunkSeen
+1	GroidKaizo
 1	GroidKept
 3	GroidKeptArrow
 7	GroidKeptBy
@@ -2063,6 +2065,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
+12	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2507,6 +2510,7 @@
 1	III
 1	IN CHAINS
 1	INSTRUCTION: HOLD
+1	INVOKE
 1	IV
 1	IX
 5	Id
@@ -2683,6 +2687,7 @@
 1	Listen: 'What it takes, it keeps. What it loses, I will write again.' That's an Edict. Cut the Herald down, now!
 1	Lit up.
 1	Little Eye circling you! Kill it before its scan marks you.
+1	Lnet/mcreator/roaring/procedures/RoaringKnightAttackManagerProcedure;startStarWavePrep(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)V
 1	Loads. Don't count them.
 2	Log
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
@@ -3125,6 +3130,7 @@
 1	Overrun/duplicate attribute
 2	Overworld
 1	Ow. Back. Don't ask what happened.
+2	OwnerUUID
 11	PASS
 1	PATTERN MATCH ... WITHER 0%
 4	PET
@@ -3687,6 +3693,7 @@
 1	The Rider falls.
 1	The Rider falls. ...I'm not sure I'm allowed to cheer. I'm cheering.
 1	The Rider? Keep moving. Never stand still, and don't run in a straight line.
+1	The Roaring Knight's second phase, the Kaizo Knight (at half health it changes, then fights faster and harder).
 1	The Roaring Knight. The Overworld's first Ward, gone mad, sealed in the Dark World by a Builder blade.
 1	The Roaring Knight: the Unsealing (the Dark World frees it from the Builders' blade: every fight, however the Knight comes into the world).
 1	The Standard-Bearer decides a host. Kill him on the march and it breaks, soul by soul.
@@ -3947,6 +3954,8 @@
 1	We're in the bit where I still help, just not happily.
 1	We're okay now. I haven't forgotten how you talked to me, though.
 1	We're past that.
+2	Weapom
+2	Weapom2
 1	Weapon modifier
 1	Weapon: 
 1	Welcome back. I'll pretend that was on purpose.
@@ -4370,6 +4379,10 @@
 1	[cine] harbinger size {} x {}
 1	[cine] immortal reset at {}
 1	[cine] immortal reset: {}
+1	[cine] kaizo: low health, target={} ultraUsed=false
+1	[cine] kaizo: the Roaring Knight changes at {}
+1	[cine] kaizo: the Ultra Penumbra begins
+1	[cine] kaizo: the Ultra Penumbra ends ({})
 1	[cine] knight failed to draw
 1	[cine] ledger: {}
 1	[cine] line {}.{} at scene tick {}
@@ -4681,6 +4694,7 @@
 2	abcdefghijklmnopqrstuvwxyz
 1	abilities
 1	abort
+1	aborted
 1	abound
 10	about
 1	about 
@@ -4750,6 +4764,9 @@
 4	aight
 1	aint
 1	air
+2	airCutActive
+1	airCutNextIsFirstAnim
+2	airCutTimer
 1	alarm
 1	alert
 1	alerting
@@ -4773,7 +4790,7 @@
 1	alexscaves:tremorzilla_
 5	alive
 1	alive 
-14	all
+17	all
 1	all alone
 1	all_bosses
 1	allium
@@ -4850,11 +4867,18 @@
 1	animation.intro_animation_pose
 1	animation.introduction_attack
 2	animation.roaring_knight.
-1	animation.roaring_knight.point
-1	animation.roaring_knight.slash
-1	animation.roaring_knight.spawn
-1	animation.roaring_knight.swing
+1	animation.roaring_knight.finale
+2	animation.roaring_knight.idle
+2	animation.roaring_knight.point
+1	animation.roaring_knight.prism_summon
+2	animation.roaring_knight.slash
+1	animation.roaring_knight.slash_prepare
+3	animation.roaring_knight.spawn
+1	animation.roaring_knight.summon
+3	animation.roaring_knight.swing
+2	animation.roaring_knight.swing2
 1	animation.roaring_knight.teleport
+2	animation.roaring_knight.ultra_slash_prepare
 1	animation.thurst
 3	animation.walk
 3	animation_length
@@ -4993,9 +5017,10 @@
 14	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	atm
-29	attack
+30	attack
 1	attack.frag
 1	attack.vert
+1	attackTick
 1	attack_stomp
 4	attention
 1	attention_mask
@@ -5026,6 +5051,7 @@
 1	autopsy_other
 1	autopsy_repeat
 1	autopsy_share
+1	avaritia
 3	awaken
 1	awakening_four
 1	awakening_one
@@ -5232,7 +5258,7 @@
 1	be silent
 1	beacon
 1	bead
-2	beam
+3	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
 1	beam_charge
@@ -5288,9 +5314,16 @@
 1	better fishing loot.
 1	better_minoshroomtaur
 1	between us
+1	between_quick_slash_north_to_north_west
+1	between_quick_slash_northwest_to_west
+1	between_quick_slash_southwest_to_south
+1	between_quick_slash_west_to_southwest
 1	beyond
 1	bhl_Head_lower_jaw
 1	bid
+4	bielggBladePreviousX
+3	bielggBladePreviousY
+3	bielggBladePreviousZ
 1	big bad
 1	big boss
 1	big hug
@@ -5310,7 +5343,7 @@
 1	black_star_cascade
 3	black_sun_collapse
 1	blackstone
-3	blade
+4	blade
 1	blade_draw
 5	blades
 2	blast
@@ -5347,7 +5380,7 @@
 2	blud
 3	blue
 1	blue_orchid
-74	body
+77	body
 2	boi
 2	boii
 1	bond_
@@ -5488,6 +5521,7 @@
 1	builtin/missing
 1	bulb
 1	bulldrogioth
+1	bullet
 1	bulwark
 1	bus
 1	buses
@@ -5937,7 +5971,7 @@
 1	companionship
 1	company
 1	compass
-4	completed
+5	completed
 1	composite.frag
 1	comrades
 1	condense
@@ -6023,6 +6057,8 @@
 1	cruel
 1	crying
 2	crystal
+3	crystalBarrageActive
+3	crystal_timer
 1	cube_back_down_left
 1	cube_back_down_right
 1	cube_back_top_left
@@ -6079,12 +6115,16 @@
 1	dang
 4	danger
 1	daripher.autoleveling.event.MobsLevelingEvents
-1	dark
+2	dark
 2	dark in here
+1	dark_crystal
 1	dark_forest
 1	dark_oak_sapling
 1	dark_shaman
 1	darwin
+7	dashTargetX
+7	dashTargetY
+7	dashTargetZ
 1	dat
 3	data get block -4 -60 0 Items
 1	data get block 3 -60 0 Items
@@ -6154,6 +6194,10 @@
 1	desert
 2	despawn
 1	detectLanguage
+7	detonationDelay
+3	detonationHitEntity
+7	detonationPending
+3	detonationTarget
 2	detox
 1	dev.tr7zw.entityculling.EntityCullingModBase
 1	diagnose me
@@ -6207,7 +6251,7 @@
 1	dir_skeleton
 1	dir_spawner
 1	dir_trade
-2	direction
+4	direction
 3	dirge_drummer
 1	dirt
 1	dis
@@ -6363,6 +6407,7 @@
 17	drummer
 1	dud
 5	dude
+2	due
 2	dum
 4	dumb
 1	dumb ghost
@@ -6441,7 +6486,7 @@
 21	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-45	effect give @s minecraft:resistance 100000 4 true
+46	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:water_breathing 100000 0 true
@@ -6464,7 +6509,7 @@
 2	emerald
 1	emerge
 2	emergency
-5	empty
+7	empty
 1	en
 1	enabel
 4	enable
@@ -6524,13 +6569,20 @@
 1	entity.
 1	entity.groidcinematics.
 2	entity.groidcinematics.hierophant
+2	entity.groidcinematics.kaizo_knight
 4	entity.groidcinematics.paimon
 4	entity.groidcinematics.paimon.phase_two
 5	entity.groidcinematics.paimon.true
 1	entity.knight.death
+1	entity.knight.draw_strong_power
+1	entity.knight.draw_sword
 1	entity.knight.fake_death
 1	entity.knight.intro
 1	entity.knight.resurrection
+1	entity.knight.reverse_charge
+1	entity.knight.roar
+1	entity.knight.stretch
+1	entity.knight.summoning_loop
 1	entity.minecraft.
 1	entityWhitelist
 1	entityculling
@@ -6584,6 +6636,7 @@
 1	examine this
 1	examine this item
 1	excuse
+11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
@@ -6616,7 +6669,7 @@
 1	execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15
 1	execute in roaring:dark_world run damage @e[type=roaring:roaring_knight,limit=1] 99999 minecraft:player_attack by @p
 1	execute in roaring:dark_world run kill @e[type=!minecraft:player]
-2	execute in roaring:dark_world run summon roaring:roaring_knight 
+3	execute in roaring:dark_world run summon roaring:roaring_knight 
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
 2	exit
@@ -6821,6 +6874,7 @@
 2	flags
 1	flame
 1	flare
+4	flightTime
 1	flight_takeoff
 1	flint
 5	flip
@@ -6946,7 +7000,7 @@
 1	game
 44	gamemode creative
 14	gamemode spectator
-55	gamemode survival
+56	gamemode survival
 2	gamerule announceAdvancements false
 58	gamerule doDaylightCycle false
 67	gamerule doMobSpawning false
@@ -7344,7 +7398,9 @@
 1	groid remnant wake
 2	groid reset 
 1	groid roaring anim 
-1	groid roaring quiet on
+1	groid roaring health 30
+1	groid roaring health 49
+2	groid roaring quiet on
 2	groid scene stop
 1	groid scylla acropolis
 1	groid scylla find
@@ -7380,6 +7436,24 @@
 1	groid-wisp-whisper-setup
 1	groid-wisp-whisper-warm
 2	groid.whisper.threads
+2	groidKaizoAnimation
+3	groidKaizoAnimationAttack
+8	groidKaizoExtra
+3	groidKaizoHit_
+1	groidKaizoLastCombatTarget
+2	groidKaizoLastParrySoundTick
+4	groidKaizoPhaseTwoSpeed
+3	groidKaizoPrismBlast
+8	groidKaizoProcessed
+18	groidKaizoProjectile
+6	groidKaizoRapidSecondWaves
+3	groidKaizoShardDelay
+2	groidKaizoShardInitialized
+2	groidKaizoShardRedirected
+2	groidKaizoShardSequence
+2	groidKaizoShardX
+2	groidKaizoShardY
+2	groidKaizoShardZ
 2	groid_banner
 2	groid_beast
 1	groid_calling
@@ -7422,7 +7496,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-31	groidcinematics
+32	groidcinematics
 1	groidcinematics-moves.json
 5	groidcinematics:
 1	groidcinematics:azazel_fx
@@ -7555,6 +7629,7 @@
 6	harmor_
 1	harmor_4_drops.png
 6	has
+3	hasLaunched
 1	hasnt
 1	haste
 1	hat
@@ -7599,7 +7674,7 @@
 1	healing you when you're hurt
 1	heall
 1	heals
-9	health
+10	health
 1	health potion
 1	healthy
 1	heard \\"
@@ -7774,6 +7849,10 @@
 9	holy
 12	home
 3	homie
+2	homingDelay
+2	homingPrismActive
+3	homingTick
+2	homing_timer
 1	hone
 1	honestly
 1	honey
@@ -8156,7 +8235,8 @@
 1	infernal_dragon
 1	infernal_overlord
 4	inferno
-2	infinity
+4	infinity
+1	infinity_spell
 1	info on {k}
 2	inform
 1	ingot
@@ -8214,6 +8294,8 @@
 1	is {k} dangerous
 1	is {k} evil
 1	is {k} strong
+8	isBusy
+4	isSlashing
 3	isnt
 22	it
 1	it all
@@ -8337,6 +8419,18 @@
 1	just now
 9	k
 2	k:
+2	kaizo
+1	kaizo.music
+1	kaizo.music.phase_two
+1	kaizo.nova_swing
+1	kaizo.parry
+1	kaizo_blizzard
+1	kaizo_dark_crystal
+1	kaizo_dark_prism
+1	kaizo_knight
+1	kaizo_knight_beam
+1	kaizo_roaring_knife
+1	kaizo_slash
 1	katana
 6	keep
 1	keep collecting
@@ -8425,6 +8519,8 @@
 2	kingdom
 3	kk
 6	kneel
+2	knifeDanceActive
+2	knifeDanceTimer
 6	knight
 1	knight/flame_%02d
 1	knight/gust_%02d
@@ -8523,14 +8619,15 @@
 7	left
 5	leftArm
 2	left_
-25	left_arm
+28	left_arm
+2	left_arm2
 13	left_arm_joint
 2	left_big_guantlet
 1	left_forearm
 15	left_front_arm
 9	left_front_leg
 7	left_hand
-11	left_leg
+12	left_leg
 5	left_wing
 2	left_wing2
 3	legend
@@ -8604,14 +8701,16 @@
 1	libvosk.so
 3	lich
 1	lich_trespasser
-5	life
+10	life
 1	life %d phase %d state %s hp %.0f/%.0f last %s next %d candles %d bound %d adds %d pending %d banners %d souls %d open %s ward %.2f
 1	life is good right now
 1	life is hard
 1	life sucks
+2	lifeTime
 2	life_steal
 1	lifesaver
 1	lifesteal
+5	lifetime
 4	light
 1	light me up
 1	light the way
@@ -8646,6 +8745,11 @@
 5	locate
 1	location
 1	lock
+5	lockOffsetX
+5	lockOffsetZ
+2	lockX
+2	lockY
+2	lockZ
 1	locker
 1	log
 1	log this spot
@@ -9050,6 +9154,8 @@
 1	minecraft:block.soul_sand.step
 6	minecraft:block.stone.break
 2	minecraft:block.stone.place
+1	minecraft:boss_event_progress
+1	minecraft:boss_overlay
 1	minecraft:copper_block
 2	minecraft:echo_shard
 3	minecraft:end_rod
@@ -9412,6 +9518,17 @@
 1	neighbours
 1	neither
 1	neither here nor there
+1	net.mcreator.roaring.client.boss.RoaringKnightBossBar
+1	net.mcreator.roaring.procedures.BulletOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.DarkCrystalOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.DarkPrismOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.DirectionalQuickSlashOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.DirectionalSlashOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.RoaringBladeOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.RoaringKnightAttackManagerProcedure
+1	net.mcreator.roaring.procedures.RoaringKnightMusicHandlerProcedure
+1	net.mcreator.roaring.procedures.RoaringKnightOnEntityTickUpdateProcedure
+1	net.mcreator.roaring.procedures.StarCrystalOnEntityTickUpdateProcedure
 1	net.sweenus.simplyswords.util.HelperMethods
 1	net.sweenus.simplyswords.util.RunicMethods
 15	nether
@@ -9562,12 +9679,14 @@
 4	north
 5	north-east
 4	north-west
-1	north_to_south_quick_slash
+1	north_to_north_west
+2	north_to_south_quick_slash
 1	north_to_south_slash
-1	northeast_to_southwest_quickslash
+2	northeast_to_southwest_quickslash
 1	northeast_to_southwest_slash
-1	northwest_to_southeast_quick_slash
+2	northwest_to_southeast_quick_slash
 1	northwest_to_southeast_slash
+1	northwest_to_west
 4	not
 1	not (?:a )?good day
 1	not for it: '%s' (%s %.1f, convo %s)
@@ -9774,6 +9893,7 @@
 2	own
 2	owned
 2	owner
+30	ownerUUID
 1	oxeye_daisy
 2	oy
 3	p2
@@ -9867,6 +9987,7 @@
 2	papons
 1	paradox
 2	park
+1	parryTicks
 1	party
 2	pas
 5	pass
@@ -9896,7 +10017,7 @@
 6	pendingDay
 1	peony
 1	people
-6	percent
+8	percent
 1	perform
 1	peril
 2	permanently
@@ -9909,7 +10030,7 @@
 1	phantom_cast
 2	phantom_procession
 3	pharaoh
-10	phase
+11	phase
 5	phase2
 1	phase2_awaken
 2	phase_take
@@ -10064,6 +10185,7 @@
 4	pre
 1	precision
 1	prefix
+4	preparingStarWave
 1	preview
 1	previous
 2	primary
@@ -10071,6 +10193,9 @@
 1	printRealtime
 1	printSpecial
 1	printTimestamps
+1	prism
+3	prismRainActive
+3	prismRainTimer
 1	prism_summon
 1	prison
 1	pro
@@ -10086,6 +10211,8 @@
 1	pufferfish
 1	pull
 1	pull out
+3	pullTimer
+2	pullingBack
 1	pumpkin_pie
 1	pumpkin_seeds
 1	punch
@@ -10107,9 +10234,12 @@
 1	q
 2	queen
 1	quetzalcoatl
+1	queued
 7	quick
 1	quick_charge
+3	quick_slash
 5	quickly
+3	quickslash
 9	quiet
 1	quiet down
 1	quip
@@ -10142,6 +10272,9 @@
 1	randomly
 3	range
 1	rapier
+2	rappidCutActive
+1	rappidCutFieldActive
+2	rappidCutTimer
 1	rare
 1	rare_material
 1	rarely
@@ -10258,7 +10391,7 @@
 1	remnant_wake
 1	remnant_wake_short
 2	remnantscout
-3	remove
+4	remove
 1	remove poison
 1	remove spot
 1	remove that spot
@@ -10329,13 +10462,14 @@
 1	right here.
 9	rightArm
 2	right_
-27	right_arm
+31	right_arm
+3	right_arm2
 7	right_arm_joint
 1	right_fist
 16	right_front_arm
 10	right_front_leg
 6	right_hand
-13	right_leg
+14	right_leg
 1	right_shoulder
 5	right_wing
 2	right_wing2
@@ -10357,12 +10491,15 @@
 1	rk_again_after.png
 1	rk_again_wait.png
 1	rk_anim_%s_%02d.png
+1	rk_kaizo_%02d.png
+1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
 13	roar
 1	roar_teleport
-21	roaring
+29	roaring
 2	roaring:
+8	roaring:dark
 1	roaring:entity.knight.charge
 1	roaring:entity.knight.charge_swing
 3	roaring:entity.knight.draw_power
@@ -10370,7 +10507,7 @@
 1	roaring:entity.knight.draw_sword
 1	roaring:entity.knight.prepare_cut
 3	roaring:entity.knight.roar
-5	roaring:entity.knight.slash
+8	roaring:entity.knight.slash
 1	roaring:entity.knight.stretch
 1	roaring:entity.knight.strong_beam
 2	roaring:entity.knight.strong_charge
@@ -10378,35 +10515,37 @@
 1	roaring:entity.knight.swing
 3	roaring:entity.knight.warp
 1	roaring:generic.dark_fountain.loop
-1	roaring:generic.dark_prism.explode
+4	roaring:generic.dark_prism.explode
 3	roaring:item.roaring_blade.shoot
 1	roaring:item.roaring_blade.strong_shoot
 1	roaring:roaring_blade_tool
 1	roaring:roaring_blade_tool#0
 1	roaring:roaring_blade_tool{roaring_blade_charge_px:40}
 1	roaring:roaring_knight
-1	roaring_blade
+1	roaring:special_effect
+3	roaring_blade
 1	roaring_blade_charge_px
-1	roaring_blade_east
-1	roaring_blade_north
-1	roaring_blade_northeast
-1	roaring_blade_northwest
+2	roaring_blade_east
+2	roaring_blade_north
+2	roaring_blade_northeast
+2	roaring_blade_northwest
 1	roaring_blade_slash
-1	roaring_blade_southeast
-1	roaring_blade_southwest
+2	roaring_blade_southeast
+2	roaring_blade_southwest
 1	roaring_blade_tool
 1	roaring_blade_ultra
-1	roaring_blade_west
+2	roaring_blade_west
 1	roaring_cine
 1	roaring_full
-6	roaring_knight
-1	roaring_knight_power
+7	roaring_knight
+4	roaring_knight_power
 3	roaring_roar
 1	roaring_step
 1	roaring_swarm
 1	roaring_unseal
 1	roaringanims
 1	roaringegg
+1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
 4	rocket
@@ -10590,7 +10729,9 @@
 1	set waypoint
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
+1	setOwner
 1	setSleep
+1	setTexture
 13	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
@@ -10644,6 +10785,7 @@
 1	shoes
 1	shoo
 2	shoot
+8	shootDelay
 1	shop
 2	short
 1	shoryuken
@@ -10712,8 +10854,10 @@
 2	sky_lance
 7	slam
 1	slam_charge
-6	slash
+7	slash
+5	slashTimer
 1	slash_prepare
+3	slash_timer
 4	slay
 8	sleep
 1	sleep tired bed night
@@ -10826,9 +10970,11 @@
 6	souls
 1	soulsword
 1	sound like
+4	soundPlayed
 4	south
 4	south-east
 4	south-west
+1	southwest_to_south
 1	spade
 1	span
 1	spare
@@ -10841,6 +10987,8 @@
 3	spear
 1	spear_cast
 5	speed
+1	speedTenths
+8	spellLevel
 1	spider
 1	spider_eye
 8	spin
@@ -10880,7 +11028,16 @@
 1	standing (he holds the Mansion's door)
 1	stap
 1	star
+2	star40Done
+1	star5Done
+1	star70Done
+4	starWaveActive
+1	starWaveFieldActive
+4	starWavePrepTimer
+3	starWaveTimer
+1	star_crystal
 1	starfall_chain
+2	starshardBurstDone
 9	start
 1	start 
 1	start collecting
@@ -10894,6 +11051,7 @@
 1	starting...
 5	starve
 2	starving
+1	starwaveInward
 7	stash
 1	stasha
 2	stashed
@@ -10976,6 +11134,7 @@
 1	stop what youre doing
 1	stop what youre doing right now
 1	stopp
+6	stoppedLocking
 6	storage
 1	storages
 3	store
@@ -11142,6 +11301,7 @@
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
 3	t
+1	tTicks
 2	t_bow1
 2	t_bow2
 2	t_bow3
@@ -11204,6 +11364,7 @@
 2	tard
 1	tarded
 3	target
+8	targetUUID
 1	tart
 1	tata
 1	tbh
@@ -11244,6 +11405,8 @@
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
+1	textures/entities/kaizo_knight_emissive.png
+1	textures/entities/roaring_knight_power_glow.png
 1	textures/entity/azazel_emissive.png
 1	textures/entity/azazel_human_emissive.png
 1	textures/entity/creeper/creeper_armor.png
@@ -11281,6 +11444,7 @@
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
+1	textures/gui/kaizo_knight_bossbar.png
 1	textures/misc/forcefield.png
 2	textures/misc/white.png
 2	textures/models/armor/
@@ -11538,7 +11702,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-43	tp @s 
+44	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -11627,11 +11791,13 @@
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
+1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
 1	trace
 1	trade
 1	trader
 1	trails
 1	transfer
+1	transforming
 1	translate
 3	trash
 1	trawler
@@ -11761,6 +11927,9 @@
 1	ultimate
 1	ultimate_cast
 2	ultra
+1	ultraActive
+1	ultraTicks
+1	ultraUsed
 1	ultra_slash_prepare
 6	um
 2	umm
@@ -11771,6 +11940,7 @@
 20	unchecked
 1	uncommon
 1	uncommon_material
+2	undefined
 1	under a minute
 1	understood
 2	underwater
@@ -11794,6 +11964,7 @@
 9	up
 3	upAt
 1	up_p
+1	update
 2	upgrade
 1	upgrade_smithing_template
 1	upper_body
@@ -11864,6 +12035,9 @@
 5	volley
 1	vosk
 1	vwisp
+6	vx
+6	vy
+6	vz
 3	w
 1	w wisp
 2	w:
@@ -12003,8 +12177,9 @@
 1	wesp
 1	wesper
 5	west
-1	west_to_east_quick_slash
+2	west_to_east_quick_slash
 1	west_to_east_slash
+1	west_to_southwest
 2	wet
 1	wether
 1	wh
