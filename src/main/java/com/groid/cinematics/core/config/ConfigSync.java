@@ -1,0 +1,231 @@
+package com.groid.cinematics.core.config;
+
+import com.electronwill.nightconfig.core.UnmodifiableConfig;
+import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.core.net.CineNetwork;
+import com.groid.cinematics.gear.armor.power.MoveDamage;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The server's settings as an operator sees them in {@code /groid config}: every value of {@link CineConfig} (with its section, comment, default and range)
+ * and every move's damage ({@link MoveDamage}), sent to the screen, and changed one at a time as the screen asks. A change is written to the config file
+ * at once and read by the game the next time it asks (no setting is held anywhere, see {@code CineConfig}), unless it is on {@link #RESTART}.
+ */
+public final class ConfigSync {
+    public static final int BOOL = 0, INT = 1, DOUBLE = 2, STRING = 3, LIST = 4, MOVE = 5;
+    /** Settings whose change only takes hold after the world is reloaded or the game restarted (none yet: all are read where they are used). */
+    private static final java.util.Set<String> RESTART = java.util.Set.of();
+    /** The section a move is listed under. */
+    public static final String MOVES = "Move damage";
+
+    /** One setting, in the form the screen draws it. {@code path} is the setting's path (or {@code moves.<key>}); numbers and lists travel as text. */
+    public record Entry(String path, String category, String name, int type, String value, String def, String comment, String min, String max, boolean restart) {}
+
+    /** The tabs, in the order they are shown, with what each is for. */
+    public static final String[][] TABS = {
+            {"Cinematics", "Boss cutscenes and the voices in the fights."},
+            {"World events", "What the world does on its own: nights, hosts, camps."},
+            {"Stages", "What decides when each stage of the story begins."},
+            {"Wisp", "The Wisp companion: visits, voice and feelings."},
+            {"Armor & weapons", "How hard each armor and weapon move hits."},
+            {"Boss fights", "The fights themselves: Azazel, the Open Hand, Tremorzilla."},
+            {"Safety & logs", "What its creatures may break, and the log."},
+            {"Other", "Anything not placed above."}};
+
+    private static final java.util.Set<String> CUTSCENES = java.util.Set.of("ignis", "monstrosity", "harbinger", "remnant", "roaring", "scylla", "maledictus", "leviathan",
+            "immortal", "luxtructosaurus", "tremorzilla", "obliterator", "paladin", "azazel", "azazel_true", "fairkeepers", "hadean", "helvar", "paimon");
+
+    /** Where a setting is listed: its tab and the group inside it. Placed by what it does, not by which mod or boss it came from. */
+    static String[] group(String section, String name) {
+        if (CUTSCENES.contains(name) && !section.equals("helvar")) return new String[] {"Cinematics", "Boss cutscenes"};
+        if (section.equals("scenes") && (name.equals("enabled") || name.equals("range") || name.equals("barks"))) return new String[] {"Cinematics", "All cutscenes"};
+        if (name.equals("helvarFace") || name.equals("helvarWatches")) return new String[] {"Cinematics", "Helvar's voice"};
+        if (name.startsWith("wisp")) {
+            boolean voice = name.equals("wispVoice") || name.equals("wispVoiceNoiseGate") || name.equals("wispBrain") || name.equals("wispLogUnknown");
+            return new String[] {"Wisp", voice ? "Voice and brain" : "Visits and manner"};
+        }
+        if (name.equals("regardRequired")) return new String[] {"Stages", "After the Enforcer"};
+        if (name.equals("helvarClaimFirstDay")) return new String[] {"Stages", "Helvar's claims"};
+        if (name.equals("riderMinHeat") || name.equals("paleRiderMinHeat")) return new String[] {"Stages", "Heat thresholds"};
+        if (name.equals("paimonStrength")) return new String[] {"Stages", "After Helvar"};
+        if (name.equals("handHardness")) return new String[] {"Boss fights", "The Open Hand"};
+        if (name.startsWith("azazel_")) return new String[] {"Boss fights", "Azazel"};
+        if (name.equals("tremorzilla_scale")) return new String[] {"Boss fights", "Tremorzilla"};
+        if (name.equals("modMobGriefing") || name.equals("deathTrace")) return new String[] {"Safety & logs", name.equals("deathTrace") ? "Log" : "Griefing"};
+        if (section.equals("armor_powers")) return new String[] {"Armor & weapons", "Damage scaling"};
+        if (name.startsWith("fetching") || name.startsWith("eye") || name.equals("heralds") || name.equals("heraldChance") || name.startsWith("kingStir") || name.equals("kingStirs")
+                || name.equals("dawnLedger") || name.equals("ledgerDreams")) return new String[] {"World events", "Helvar's nights"};
+        if (name.startsWith("envoy") || name.startsWith("sanctumEnvoy")) return new String[] {"World events", "Envoys"};
+        if (name.startsWith("soulClone")) return new String[] {"World events", "Soul clones"};
+        if (name.startsWith("camp") || name.startsWith("helvarCamp") || name.equals("helvarClaimOneIn")) return new String[] {"World events", "Camps"};
+        if (name.equals("calling") || name.startsWith("calling") || name.equals("riteSeconds")) return new String[] {"World events", "The Calling"};
+        if (name.startsWith("hunt")) return new String[] {"World events", "The Hunt"};
+        if (name.startsWith("tremorzilla_spawn")) return new String[] {"World events", "Tremorzilla's spawns"};
+        if (name.startsWith("rider") || name.startsWith("heat") || name.startsWith("pale") || name.equals("helvarRiderChance")) return new String[] {"World events", "Soul riders and heat"};
+        if (name.equals("scrollBlacklist")) return new String[] {"World events", "Helvar's host and banners"};
+        if (name.startsWith("host") || name.startsWith("army") || name.startsWith("banner") || name.startsWith("drum") || name.startsWith("soulDrain")
+                || name.equals("helvarBannerChance") || name.equals("helvarRogueChance") || name.equals("helvarHostChance")) return new String[] {"World events", "Helvar's host and banners"};
+        return new String[] {"Other", section.isEmpty() ? "General" : section};
+    }
+
+    /** The groups inside each tab, in the order they are shown (any other follows, in the file's order). */
+    private static final List<String> GROUPS = List.of("All cutscenes", "Boss cutscenes", "Helvar's voice",
+            "Helvar's nights", "Helvar's host and banners", "Soul riders and heat", "Envoys", "Camps", "Soul clones", "The Calling", "The Hunt", "Tremorzilla's spawns",
+            "After the Enforcer", "After Helvar", "Heat thresholds", "Helvar's claims",
+            "Visits and manner", "Voice and brain",
+            "Damage scaling",
+            "Azazel", "The Open Hand", "Tremorzilla",
+            "Griefing", "Log");
+
+    private static int groupRank(Entry e) {
+        int i = GROUPS.indexOf(e.category().substring(e.category().indexOf(" > ") + 3));
+        return i < 0 ? GROUPS.size() : i;
+    }
+
+    private static final String[] SLOT_NAMES = {"Primary move", "Ultimate move", "Third move", "Fourth move"};
+    private static final java.util.Map<String, String> ARMOR_NAMES = java.util.Map.ofEntries(java.util.Map.entry("paladin", "Possessed Paladin armor (blue)"),
+            java.util.Map.entry("orion", "Orion's armor (red)"), java.util.Map.entry("holy", "Paladin of Justice's armor (gold)"), java.util.Map.entry("harbinger", "Harbinger armor"),
+            java.util.Map.entry("roaring", "Roaring Knight armor"), java.util.Map.entry("helvar", "Helvar armor"), java.util.Map.entry("ouros", "Ouros helm"), java.util.Map.entry("boros", "Boros helm"),
+            java.util.Map.entry("nameless", "Nameless Guardian armor"), java.util.Map.entry("realm", "Realm Warden armor"), java.util.Map.entry("lux", "Luxtructosaurus armor"),
+            java.util.Map.entry("enforcer", "Hadean Enforcer armor"));
+
+    private ConfigSync() {}
+
+    private static String text(Object o) {
+        if (o instanceof List<?> l) {
+            StringBuilder sb = new StringBuilder();
+            for (Object x : l) sb.append(sb.length() == 0 ? "" : ", ").append(x);
+            return sb.toString();
+        }
+        if (o instanceof Double || o instanceof Float) return new java.math.BigDecimal(String.valueOf(o)).stripTrailingZeros().toPlainString().replaceAll("^(-?\\d+)$", "$1.0");
+        return String.valueOf(o);
+    }
+
+    private static int typeOf(Object def) {
+        if (def instanceof Boolean) return BOOL;
+        if (def instanceof Integer || def instanceof Long) return INT;
+        if (def instanceof Double || def instanceof Float) return DOUBLE;
+        if (def instanceof List) return LIST;
+        return STRING;
+    }
+
+    /** Every setting of {@link CineConfig}, in the order the file lists them. */
+    public static List<Entry> settings() {
+        List<Entry> out = new ArrayList<>();
+        walk(CineConfig.SPEC.getSpec(), CineConfig.SPEC.getValues(), new ArrayList<>(), out);
+        return out;
+    }
+
+    private static void walk(UnmodifiableConfig spec, UnmodifiableConfig values, List<String> path, List<Entry> out) {
+        for (var e : spec.valueMap().entrySet()) {
+            List<String> p = new ArrayList<>(path);
+            p.add(e.getKey());
+            if (e.getValue() instanceof UnmodifiableConfig sub) {
+                walk(sub, values, p, out);
+                continue;
+            }
+            if (!(e.getValue() instanceof ForgeConfigSpec.ValueSpec vs) || !(values.get(p) instanceof ForgeConfigSpec.ConfigValue<?> cv)) continue;
+            Object def = vs.getDefault();
+            String min = "", max = "";
+            if (vs.getRange() != null) {
+                min = String.valueOf(vs.getRange().getMin());
+                max = String.valueOf(vs.getRange().getMax());
+            }
+            String key = String.join(".", p);
+            String comment = vs.getComment() == null ? "" : vs.getComment();
+            String[] g = group(path.isEmpty() ? "" : path.get(0), e.getKey());
+            out.add(new Entry(key, g[0] + " > " + g[1], e.getKey(), typeOf(def), text(cv.get()), text(def),
+                    comment.length() > 900 ? comment.substring(0, 897) + "..." : comment, min, max, vs.needsWorldRestart() || RESTART.contains(key)));
+        }
+    }
+
+    /** Every move of the armors and weapons and what it is set to (-1: as its own numbers), listed by the armor or weapon it belongs to. */
+    public static List<Entry> moves() {
+        List<Entry> out = new ArrayList<>();
+        for (var m : MoveDamage.all().entrySet()) {
+            String key = m.getKey();
+            String[] part = key.split("\\.");
+            String group, name;
+            if (part[0].equals("armor")) {
+                group = ARMOR_NAMES.getOrDefault(part[1], part[1]);
+                int slot = java.util.Arrays.asList(MoveDamage.SLOTS).indexOf(part[2]);
+                name = slot >= 0 ? SLOT_NAMES[slot] : part[2];
+            } else {
+                group = "Weapon: " + part[1].replace('_', ' ');
+                name = "Form " + (Integer.parseInt(part[2]) + 1) + ", move " + (Integer.parseInt(part[3]) + 1);
+            }
+            out.add(new Entry("moves." + key, "Armor & weapons > " + group, name, MOVE, String.valueOf(m.getValue()), String.valueOf(MoveDamage.defaultOf(key)),
+                    "Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.", "-1", "1000000", false));
+        }
+        return out;
+    }
+
+    /** Opens the settings screen for {@code p} (an operator). */
+    public static void open(ServerPlayer p) {
+        List<Entry> all = new ArrayList<>(settings());
+        all.addAll(moves());
+        List<String> order = new ArrayList<>();
+        for (String[] t : TABS) order.add(t[0]);
+        all.sort(java.util.Comparator.<Entry>comparingInt(e -> order.indexOf(e.category().substring(0, e.category().indexOf(" > ")))).thenComparingInt(ConfigSync::groupRank));   // stable: the rest keep the file's order
+        CineNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new CineNetwork.ConfigData(all, p.hasPermissions(2)));
+    }
+
+    /** What came of a change: whether it was made, a line for the screen, the value now, and whether it needs a restart to take hold. */
+    public record Result(boolean ok, String message, String value, boolean restart) {}
+
+    /**
+     * Sets {@code path} to {@code value} (text), if {@code p} is an operator. {@code moves.<key>} is a move (or {@code moves.*<prefix>}: every move
+     * whose key starts with the prefix, {@code moves.*} all of them).
+     */
+    public static Result apply(ServerPlayer p, String path, String value) {
+        if (!p.hasPermissions(2)) return new Result(false, "Operators only", value, false);
+        try {
+            if (path.startsWith("moves.")) return applyMove(path.substring(6), value);
+            List<String> parts = List.of(path.split("\\."));
+            if (!(CineConfig.SPEC.getSpec().get(parts) instanceof ForgeConfigSpec.ValueSpec vs) || !(CineConfig.SPEC.getValues().get(parts) instanceof ForgeConfigSpec.ConfigValue<?> cv))
+                return new Result(false, "No such setting", value, false);
+            Object parsed = parse(typeOf(vs.getDefault()), value.trim());
+            if (!vs.test(parsed)) return new Result(false, "Not allowed here" + (vs.getRange() != null ? " (" + vs.getRange().getMin() + " to " + vs.getRange().getMax() + ")" : ""), text(cv.get()), false);
+            @SuppressWarnings("unchecked") ForgeConfigSpec.ConfigValue<Object> set = (ForgeConfigSpec.ConfigValue<Object>) cv;
+            set.set(parsed);
+            set.save();
+            GroidCinematics.LOG.info("[cine] {} set {} = {}", p.getGameProfile().getName(), path, text(parsed));
+            return new Result(true, "Saved", text(parsed), vs.needsWorldRestart() || RESTART.contains(path));
+        } catch (RuntimeException e) {
+            return new Result(false, "Could not read '" + value + "'", value, false);
+        }
+    }
+
+    private static Result applyMove(String key, String value) {
+        float v = Float.parseFloat(value.trim());
+        if (key.startsWith("*")) {
+            int n = MoveDamage.setAll(key.substring(1), v);
+            return new Result(n > 0, n > 0 ? n + " move(s) set" : "No moves there", value, false);
+        }
+        if (!MoveDamage.set(key, v)) return new Result(false, "No such move", value, false);
+        return new Result(true, "Saved", String.valueOf(v < 0 ? -1F : v), false);
+    }
+
+    private static Object parse(int type, String s) {
+        return switch (type) {
+            case BOOL -> {
+                if (!s.equalsIgnoreCase("true") && !s.equalsIgnoreCase("false")) throw new IllegalArgumentException(s);
+                yield Boolean.parseBoolean(s);
+            }
+            case INT -> Integer.parseInt(s);
+            case DOUBLE -> Double.parseDouble(s);
+            case LIST -> {
+                List<String> l = new ArrayList<>();
+                for (String x : s.split(",")) if (!x.trim().isEmpty()) l.add(x.trim());
+                yield l;
+            }
+            default -> s;
+        };
+    }
+}

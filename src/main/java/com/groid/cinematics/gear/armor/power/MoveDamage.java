@@ -123,6 +123,31 @@ public final class MoveDamage {
         return v < 0 ? "as written" : (v == Math.rint(v) ? String.valueOf((int) v) : String.valueOf(v)) + "% of a real hit";
     }
 
+    /** Every move and what it is set to now, in the file's order (-1: as written). */
+    public static Map<String, Float> all() {
+        return java.util.Collections.unmodifiableMap(ALL);
+    }
+
+    /** What a move is set to when its line is first written. */
+    public static float defaultOf(String move) {
+        return DEFAULTS.getOrDefault(move, -1F);
+    }
+
+    /** Sets every move whose key starts with {@code prefix} (empty: all) to {@code percent}; how many there were. */
+    public static int setAll(String prefix, float percent) {
+        int n = 0;
+        for (String k : new ArrayList<>(ALL.keySet())) {
+            if (!k.startsWith(prefix)) continue;
+            ALL.put(k, percent < 0 ? -1F : percent);
+            n++;
+        }
+        if (n > 0) {
+            rebuild();
+            save();
+        }
+        return n;
+    }
+
     /** Sets {@code move} to {@code percent} (-1: as written) now and in the file. False when there is no such move. */
     public static boolean set(String move, float percent) {
         if (!ALL.containsKey(move)) return false;
