@@ -11,7 +11,7 @@
 > **New workings (ours, on his framework and visuals):** *Severing Steps* (at 9+ blocks: three blinks to your side, each a drawn cleave; Royal Cleave's look) and
 > *Throne's Grasp* (second phase, 7-20 blocks: everyone within 20 dragged in, then a ring bursts; Kneel's look). Heavenbreaker Rush is also used at 10+ blocks.
 
-**Voiced, and the Socle (2026-10-17, the owner):** his three scenes now speak (`PaimonBeats`, lines in `tools/gen_voice.py` `paimon`, voice cloned
+**Voiced, and the Socle (2026-10-17, the owner; the Door, the Ash and the voice superseded 2026-10-18, below):** his three scenes now speak (`PaimonBeats`, lines in `tools/gen_voice.py` `paimon`, voice cloned
 from Morgott, Elden Ring, the owner's pick). The Door (~60 s): ash falls and gathers, he rises out of it; *"Every blade thou hast broken..."*, *"...from its ash, he made
 me."*, *"I am Paimon. First of his hand. The last door to his mind."*, *"His altars call my shape..."*, *"Thou hast felled the Apex..."*, *"I will take it back from
 thee. Grain... by grain."*, *"None pass. Not while I stand."* The Ash: *"Ash... falls..."*, *"But ash is what he made me from."*, *"When an altar sings at its full
@@ -19,6 +19,22 @@ strength... I will stand again."*, *"Go, then. His mind awaits thee... and it is
 shadow of me. It will be enough."* **A Chariot called while he stands** (the Socle's rite, an egg, `/groid azazel descend`) is not let into the world: the True Paimon
 rises where it would have been, with his Door (`PaimonGate.summonedInstead`, from `AzazelDirector.onJoin`). Once he is ash the same call brings the Chariot and its
 Descent. Film: autoshot `paimongate`.
+
+**The Summoning and the Ash, redone (2026-10-18, the owner; `claude/paimon-summon`):** his scenes were not cinematic enough. Now:
+- **The Summoning** (`PaimonScenes.door`, ~60 s; still the rite's answer and the Mansion's door): the room goes dark (fog closes to 13 blocks, near black), ash falls
+  and turns into a storm, *"Thou speakest his name into the dark... and the dark answers."* (unseen); the storm draws into a column with seven soot shapes of him spiralling
+  in, and closes on him three blocks up, curled and wrapped in his wings, black as soot (`client/PaimonLook`: his renderer's colour and the shapes); he throws himself open
+  (wings, arms, the halo lit, the ash blown out) and hovers on his wings while he speaks: *"Every blade thou hast broken..."*, *"He burned that dust..."*, *"I am Paimon..."*,
+  *"Thou art heavy with his power. I can smell it on thee."*, *"I will take it back. Grain... by grain... from thy bones."*, *"Kneel. Or be scattered."*; his roar, the
+  title, he is set down to fight.
+- **New clips** (ours, `tools/gen_paimon_assets.py ours`, keyed on his ported rig, checked in Blockbench): `ash_form` (5 s: curled, the bloom at 3.4-3.75 s, into the hover)
+  and `hover` (a 2 s wingbeat loop). Slots 28 and 29 (`PaimonEntity.ANIM_ASH_FORM`, `ANIM_HOVER`).
+- **The Ash** (`PaimonScenes.ash`, ~25 s) **replaces his own death cutscene** for the True Paimon (`PaimonEntity.groidAsh`): he reels, goes down (*"Not... to thee..."*),
+  the heat goes out of him and he comes apart into ash (*"Strike, then. Ash does not die. Ash only waits."*, *"But the door is open now... and he has heard thee knock."*,
+  *"He comes."*), the dark comes down, and **the Chariot he stood in place of comes at once** where it was called (`PaimonGate.chariotComes`, from the type and point saved
+  on him as `GroidChariotCalled`), straight into its Descent. One rite: Paimon, then Azazel.
+- **His voice is now Dung Eater** (Elden Ring, the owner's pick; `tools/voice_clone.py`), every line retaken (the Echo's two too). The Door's and old Ash's lines are gone.
+- Dev: `/groid paimon fell` (the last blow, as yours). Film: autoshot `paimongate` (the rite, the Summoning, felled, the Ash, the Descent).
 
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 

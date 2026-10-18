@@ -1,4 +1,4 @@
-481	
+482	
 588	 
 11	  
 1	    
@@ -930,7 +930,7 @@
 1	.part
 4	.passive
 1	.pdb
-69	.png
+70	.png
 1	.rise
 2	.sub
 1	.switch
@@ -971,7 +971,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-8	0
+9	0
 1	0+$
 1	0.44
 1	0.56
@@ -1817,6 +1817,7 @@
 1	GroidCallingSite
 28	GroidCamp
 2	GroidCaptive
+1	GroidChariotCalled
 3	GroidCineActive
 1	GroidCineChoosing
 1	GroidCineDead
@@ -2886,6 +2887,7 @@
 1	No Scylla within 64 blocks.
 1	No Teleport Machine near.
 1	No True Azazel within 96 blocks.
+1	No True Paimon within 64.
 1	No Whisper model called '
 1	No absorption near him. It all goes. Fight with what you've got.
 1	No altar is gathering.
@@ -3164,6 +3166,7 @@
 1	Paimon Entropy: casts=
 1	Paimon entity type is not registered yet
 1	Paimon is ash (flag paimon_ash).
+1	Paimon is felled.
 1	Paimon is not registered (GeckoLib is needed) or switched off.
 2	Paimon is not registered.
 1	Paimon is reborn (flag cleared, unless the Chariot has fallen).
@@ -4378,6 +4381,7 @@
 1	[cine] Ignis summoned into the Rekindling
 1	[cine] Maledictus part {} out of reach: {}
 1	[cine] Obliterator part {} out of reach: {}
+1	[cine] Paimon is ash: the Chariot he stood for comes at {}
 1	[cine] Paladin part {} out of reach: {}
 1	[cine] Scylla part {} out of reach: {}
 1	[cine] Serpent Caller woken at {}: the Duel of Duality
@@ -4716,10 +4720,10 @@
 1	aNormal
 2	aPosition
 1	aUv
+2	a_ash
+2	a_come
+2	a_door
 2	a_fall
-2	a_go
-2	a_made
-2	a_sing
 3	aarch64
 2	abandoned
 2	abcdefghijklmnopqrstuvwxyz
@@ -5045,6 +5049,7 @@
 3	asap
 3	ash
 1	ash (the Mansion's door is open)
+1	ash_form
 4	ashlord
 2	ask
 1	ask for
@@ -5879,7 +5884,6 @@
 1	cine.groidcinematics.obliterator.p3b
 1	cine.groidcinematics.obliterator.title
 1	cine.groidcinematics.obliterator.unknown
-1	cine.groidcinematics.paimon.ash
 1	cine.groidcinematics.paimon.door
 1	cine.groidcinematics.paimon.rebirth
 1	cine.groidcinematics.paladin.curse
@@ -6125,13 +6129,6 @@
 5	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
-2	d_apex
-2	d_ash
-2	d_dust
-2	d_echo
-2	d_name
-2	d_none
-2	d_take
 1	da
 1	dagger
 3	dagger2
@@ -6862,7 +6859,7 @@
 1	feeling
 7	feelings
 1	feet
-2	fell
+3	fell
 2	fella
 1	fellas
 1	fellow
@@ -6892,6 +6889,7 @@
 4	figure8
 31	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
+1	fill -24 -60 26 24 -50 26 minecraft:blackstone_bricks
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	fill 0 -60 -13 0 -55 -13 minecraft:stone
@@ -7053,7 +7051,7 @@
 1	game
 45	gamemode creative
 15	gamemode spectator
-56	gamemode survival
+57	gamemode survival
 2	gamerule announceAdvancements false
 58	gamerule doDaylightCycle false
 67	gamerule doMobSpawning false
@@ -7318,12 +7316,11 @@
 3	groid altar status
 1	groid azazel aggro
 1	groid azazel auto off
-3	groid azazel descend
+2	groid azazel descend
 3	groid azazel ledger clear chariot_dead
 2	groid azazel ledger clear paimon_ash
 2	groid azazel ledger get
 1	groid azazel ledger set chariot_dead
-1	groid azazel ledger set paimon_ash
 1	groid azazel move 
 2	groid azazel purge
 1	groid azazel quiet off
@@ -7435,6 +7432,7 @@
 2	groid obliterator station
 1	groid obliterator wake
 1	groid paimon ash
+1	groid paimon fell
 2	groid paimon move 
 1	groid paimon move crown_breaker
 1	groid paimon move starfall_chain
@@ -7565,9 +7563,10 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 1	groidcinematics:paimon
-1	groidcinematics:paimon.halo
+2	groidcinematics:paimon.halo
 2	groidcinematics:paimon.rebirth
 2	groidcinematics:paimon.soul
+1	groidcinematics:paimon.storm
 1	groidcinematics:paimon.summon
 1	groidcinematics:paimon.verdict
 1	groidcinematics:pale_soul_rider
@@ -7968,6 +7967,7 @@
 2	houndwalk
 4	hour
 2	hours
+1	hover
 14	how
 2	how about you
 1	how am i
@@ -8531,7 +8531,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 27	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-16	kill @e[type=!player]
+15	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -9136,13 +9136,14 @@
 27	minecraft
 3	minecraft:
 3	minecraft:air
+1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 6	minecraft:ambient.basalt_deltas.mood
 6	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
-10	minecraft:ambient.soul_sand_valley.mood
+11	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 1	minecraft:amethyst_shard
@@ -9163,7 +9164,7 @@
 1	minecraft:block.basalt.break
 22	minecraft:block.beacon.activate
 10	minecraft:block.beacon.ambient
-29	minecraft:block.beacon.deactivate
+30	minecraft:block.beacon.deactivate
 20	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
@@ -9181,7 +9182,7 @@
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
-21	minecraft:block.fire.extinguish
+22	minecraft:block.fire.extinguish
 14	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
@@ -9240,7 +9241,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-47	minecraft:entity.generic.explode
+49	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -9277,17 +9278,17 @@
 1	minecraft:entity.villager.hurt
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
-4	minecraft:entity.warden.emerge
+5	minecraft:entity.warden.emerge
 51	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-15	minecraft:entity.warden.sonic_boom
+16	minecraft:entity.warden.sonic_boom
 10	minecraft:entity.warden.sonic_charge
 6	minecraft:entity.wither.ambient
 2	minecraft:entity.wither.death
 1	minecraft:entity.wither.shoot
-10	minecraft:entity.wither.spawn
+11	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.death
 4	minecraft:entity.wither_skeleton.hurt
 2	minecraft:entity.zombie.attack_iron_door
@@ -9312,7 +9313,7 @@
 5	minecraft:item.book.page_turn
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
-2	minecraft:item.elytra.flying
+4	minecraft:item.elytra.flying
 7	minecraft:item.firecharge.use
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
@@ -9984,7 +9985,7 @@
 1	paimon_echo_close.png
 1	paimon_echo_front.png
 1	paimon_fight_0_risen.png
-1	paimon_gate_after.png
+1	paimon_gate_ash_
 1	paimon_gate_chariot_
 1	paimon_gate_door_
 1	paimon_last_garden
@@ -10675,6 +10676,13 @@
 2	s are
 1	s)
 2	s:
+2	s_ash
+2	s_call
+2	s_dust
+2	s_heavy
+2	s_name
+2	s_none
+2	s_take
 1	saber
 1	sabre
 1	sack
@@ -11825,7 +11833,6 @@
 1	tp @s 0.5 -57 4.5 facing entity 
 1	tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 2	tp @s 0.5 -58 -2 0 8
-1	tp @s 0.5 -58 0.5 facing 0.5 -58 14.5
 1	tp @s 0.5 -58 24 180 8
 1	tp @s 0.5 -58.4 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -11833,6 +11840,7 @@
 1	tp @s 0.5 -59 0.5 0 0
 2	tp @s 0.5 -60 -12.5 0 10
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
+1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 0.5 -60 -70
 6	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
@@ -11841,7 +11849,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 2	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-35	tp @s 0.5 -60 0.5 0 5
+34	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 5	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -11996,6 +12004,7 @@
 4	ty
 1	ty bro
 1	ty fam
+2	type
 3	tyrannical
 3	tysm
 1	tysm bro
@@ -12967,7 +12976,7 @@
 1	wusp
 1	wut
 1	wyd
-12	x
+14	x
 4	x 
 2	x64
 3	x86_64
@@ -12976,7 +12985,7 @@
 2	x_rise
 1	xd
 1	xes
-7	y
+9	y
 4	ya
 1	yapping
 1	yass
@@ -13127,7 +13136,7 @@
 1	yungin
 1	yup
 1	yus
-9	z
+11	z
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

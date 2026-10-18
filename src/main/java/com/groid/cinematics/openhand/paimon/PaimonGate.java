@@ -46,9 +46,13 @@ public final class PaimonGate {
         return !exists() || AzazelLedger.has(server, ASH) || AzazelLedger.has(server, AzazelLedger.CHARIOT_DEAD);
     }
 
-    /** The True Paimon is broken: ash, and the door opens. */
+    /** On a Paimon raised in a Chariot's place: what was called and where (its entity type, x, y, z), so it can come once he is ash. */
+    static final String CALLED = "GroidChariotCalled";
+
+    /** The True Paimon is broken: ash, and the door opens. If he stood in a Chariot's place, the Chariot comes now, with its Descent. */
     public static void ashed(MinecraftServer server, PaimonEntity p) {
         AzazelLedger.set(server, ASH);
+        if (p.level() instanceof ServerLevel level) chariotComes(level, p);
         for (ServerPlayer pl : server.getPlayerList().getPlayers())
             if (pl.level() == p.level() && pl.distanceToSqr(p) < 96 * 96)
                 pl.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.ash").withStyle(net.minecraft.ChatFormatting.GOLD), true);
@@ -90,13 +94,36 @@ public final class PaimonGate {
         Vec3 at = chariot.position();
         if (level.getEntitiesOfClass(PaimonEntity.class, new AABB(BlockPos.containing(at)).inflate(96), PaimonEntity::isTruePaimon).isEmpty()) {
             // after this join is cancelled: an entity cannot be added from inside another's joining
+            String type = net.minecraft.world.entity.EntityType.getKey(chariot.getType()).toString();
             level.getServer().execute(() -> {
                 PaimonEntity p = raise(level, at, true);
-                if (p != null) PaimonScenes.door(level, p);
+                if (p == null) return;
+                net.minecraft.nbt.CompoundTag called = new net.minecraft.nbt.CompoundTag();
+                called.putString("type", type);
+                called.putDouble("x", at.x);
+                called.putDouble("y", at.y);
+                called.putDouble("z", at.z);
+                p.getPersistentData().put(CALLED, called);
+                PaimonScenes.door(level, p);
             });
         }
         GroidCinematics.LOG.info("[cine] a Chariot was called while Paimon stands: he answers instead");
         return true;
+    }
+
+    /** The Chariot he stood in place of is let into the world where it was called (its Descent catches it there, {@code AzazelDirector.onJoin}). */
+    private static void chariotComes(ServerLevel level, PaimonEntity p) {
+        if (!p.getPersistentData().contains(CALLED)) return;
+        net.minecraft.nbt.CompoundTag called = p.getPersistentData().getCompound(CALLED);
+        p.getPersistentData().remove(CALLED);
+        var type = net.minecraft.world.entity.EntityType.byString(called.getString("type")).orElse(null);
+        net.minecraft.world.entity.Entity chariot = type == null ? null : type.create(level);
+        if (chariot == null) return;
+        chariot.moveTo(called.getDouble("x"), called.getDouble("y"), called.getDouble("z"), p.getYRot(), 0);
+        if (chariot instanceof net.minecraft.world.entity.Mob m)
+            m.finalizeSpawn(level, level.getCurrentDifficultyAt(chariot.blockPosition()), MobSpawnType.EVENT, null, null);
+        level.addFreshEntity(chariot);
+        GroidCinematics.LOG.info("[cine] Paimon is ash: the Chariot he stood for comes at {}", chariot.blockPosition());
     }
 
     /** Raises a Paimon (True or an Echo) out of ash at a point, in the world, and returns it. */

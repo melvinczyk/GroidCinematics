@@ -110,7 +110,9 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    public static final double TRUE_HEALTH = 1500.0D, ECHO_HEALTH = 700.0D;
    private static final EntityDataAccessor<Boolean> DEATH_CUTSCENE = SynchedEntityData.defineId(PaimonEntity.class, EntityDataSerializers.BOOLEAN);
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
-   private static final RawAnimation[] ANIMATIONS = new RawAnimation[]{RawAnimation.begin().thenLoop("idle"), RawAnimation.begin().thenPlay("throwflame"), RawAnimation.begin().thenPlay("lunge"), RawAnimation.begin().thenPlayAndHold("fakedeath"), RawAnimation.begin().thenPlay("rise"), RawAnimation.begin().thenPlayAndHold("cast"), RawAnimation.begin().thenLoop("guard"), RawAnimation.begin().thenPlay("stagger"), RawAnimation.begin().thenLoop("fallen"), RawAnimation.begin().thenPlay("royal_slash_a"), RawAnimation.begin().thenPlay("royal_slash_b"), RawAnimation.begin().thenPlay("royal_finisher"), RawAnimation.begin().thenPlayAndHold("rush_charge"), RawAnimation.begin().thenLoop("rush"), RawAnimation.begin().thenPlay("flight_takeoff"), RawAnimation.begin().thenPlayAndHold("aerial_charge"), RawAnimation.begin().thenLoop("dive"), RawAnimation.begin().thenPlay("cast_light"), RawAnimation.begin().thenPlayAndHold("cast_heavy"), RawAnimation.begin().thenPlay("horizon_slash"), RawAnimation.begin().thenPlayAndHold("halo_cast"), RawAnimation.begin().thenPlayAndHold("spear_cast"), RawAnimation.begin().thenPlay("slam"), RawAnimation.begin().thenPlayAndHold("phantom_cast"), RawAnimation.begin().thenPlayAndHold("ultimate_cast"), RawAnimation.begin().thenPlay("recovery"), RawAnimation.begin().thenPlayAndHold("phase2_awaken"), RawAnimation.begin().thenPlay("fallen_snap")};
+   private static final RawAnimation[] ANIMATIONS = new RawAnimation[]{RawAnimation.begin().thenLoop("idle"), RawAnimation.begin().thenPlay("throwflame"), RawAnimation.begin().thenPlay("lunge"), RawAnimation.begin().thenPlayAndHold("fakedeath"), RawAnimation.begin().thenPlay("rise"), RawAnimation.begin().thenPlayAndHold("cast"), RawAnimation.begin().thenLoop("guard"), RawAnimation.begin().thenPlay("stagger"), RawAnimation.begin().thenLoop("fallen"), RawAnimation.begin().thenPlay("royal_slash_a"), RawAnimation.begin().thenPlay("royal_slash_b"), RawAnimation.begin().thenPlay("royal_finisher"), RawAnimation.begin().thenPlayAndHold("rush_charge"), RawAnimation.begin().thenLoop("rush"), RawAnimation.begin().thenPlay("flight_takeoff"), RawAnimation.begin().thenPlayAndHold("aerial_charge"), RawAnimation.begin().thenLoop("dive"), RawAnimation.begin().thenPlay("cast_light"), RawAnimation.begin().thenPlayAndHold("cast_heavy"), RawAnimation.begin().thenPlay("horizon_slash"), RawAnimation.begin().thenPlayAndHold("halo_cast"), RawAnimation.begin().thenPlayAndHold("spear_cast"), RawAnimation.begin().thenPlay("slam"), RawAnimation.begin().thenPlayAndHold("phantom_cast"), RawAnimation.begin().thenPlayAndHold("ultimate_cast"), RawAnimation.begin().thenPlay("recovery"), RawAnimation.begin().thenPlayAndHold("phase2_awaken"), RawAnimation.begin().thenPlay("fallen_snap"), RawAnimation.begin().thenPlayAndHold("ash_form"), RawAnimation.begin().thenLoop("hover")};   // GROID: ash_form, hover (ours, tools/gen_paimon_assets.py)
+   /** GROID: the slots of our clips in {@link #animate}: formed out of ash in the air (the Summoning), and hovering on his wings. */
+   public static final int ANIM_ASH_FORM = 28, ANIM_HOVER = 29;
    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.groidcinematics.paimon"), BossBarColor.RED, BossBarOverlay.PROGRESS);
    private final PaimonEffects effects = new PaimonEffects(this);
@@ -176,6 +178,8 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
    /** GROID: held by a scene of ours (PaimonScenes): ticks left, and where. Nothing of his fight runs while held. */
    public int held;
    public net.minecraft.world.phys.Vec3 heldAt;
+   /** GROID: his last death is our Ash scene (PaimonScenes.ash), not his own cutscene: his body is kept until it ends, then he is ash and the Chariot comes. */
+   private boolean groidAsh;
 
    public boolean isTruePaimon() {
       return this.entityData.get(TRUE_PAIMON);
@@ -706,6 +710,10 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
             this.bossBar.removeAllPlayers();
             this.animate(7);
             AzazelCompat.play(this.server(), this.position(), "azazel_damage1", SoundEvents.WITHER_HURT, 0.92F, 0.56F);
+            if (this.isTruePaimon() && this.level() instanceof net.minecraft.server.level.ServerLevel sl) {   // GROID: our Ash scene in place of his own
+               this.groidAsh = true;
+               com.groid.cinematics.openhand.paimon.PaimonScenes.ash(sl, this);
+            }
          } else {
             if (!this.level().isClientSide) {
                this.clearCombat();
@@ -918,6 +926,11 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
       this.setDeltaMovement(Vec3.ZERO);
       this.setTarget((LivingEntity)null);
       this.bossBar.removeAllPlayers();
+      if (this.groidAsh) {   // GROID: our Ash scene plays it (PaimonScenes.ash); at its end he dies, straight to the finish below
+         if (this.deathCutsceneTicks < com.groid.cinematics.openhand.paimon.PaimonScenes.ashLength()) return;
+         this.deathCutsceneTicks = 258;
+      }
+
       if (this.deathCutsceneTicks == 2) {
          this.say("death_one", 70);
       }
@@ -977,7 +990,7 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
          this.pendingDeathSource = null;
          this.deathCutsceneTicks = 0;
          this.entityData.set(DEATH_CUTSCENE, false);
-         this.setInvisible(false);
+         this.setInvisible(this.groidAsh);   // GROID: our Ash scene has already taken his body
          this.setNoAi(false);
          this.setNoGravity(false);
          this.arena.end();
@@ -985,6 +998,8 @@ public final class PaimonEntity extends PathfinderMob implements GeoEntity {
          super.die(finalSource);
          if (this.dead) {
             SpyQuest.onFinalDeath(this, finalSource);
+            if (this.groidAsh && this.level() instanceof net.minecraft.server.level.ServerLevel sl)
+               com.groid.cinematics.openhand.paimon.PaimonGate.ashed(sl.getServer(), this);   // GROID: the door opens, and the Chariot comes
          }
       }
 
