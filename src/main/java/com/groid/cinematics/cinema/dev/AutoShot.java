@@ -56,6 +56,10 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
+        if (MODE.equals("configgui")) {      // the operator's settings screen: the armor test world
+            world = "armor_test";
+            flat = true;
+        }
         if (MODE.equals("armormoves")) {     // the Paladin's armor looks casting their moves: the armor test world
             world = "armor_test";
             flat = true;
@@ -265,6 +269,15 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
+        if (MODE.equals("configgui")) {
+            ConfigShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("armormoves")) {
             LoreShots.armorMovesPlan();
             step((mc, p) -> {

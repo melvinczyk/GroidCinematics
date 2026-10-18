@@ -1,6 +1,6 @@
-458	
+479	
 540	 
-10	  
+11	  
 1	    
 1	          
 1	   (got 
@@ -30,7 +30,7 @@
 1	 #
 1	 %s scale %s at %s;
 2	 '
-16	 (
+18	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (?:(.+?) )?(?:is how many|in|into|to|as) stacks$
@@ -86,7 +86,7 @@
 1	 (the Calling is not enabled: it will not call a Hierophant without Illage and Spillage).
 2	 * 
 1	 + 
-1	 - 
+2	 - 
 1	 -58.6 
 1	 -59 -16.5 0 0
 1	 -59 -70.5 0 0
@@ -99,7 +99,7 @@
 1	 -> success=
 2	 .
 1	 /
-4	 / 
+5	 / 
 4	 0 
 1	 0 10
 5	 0 90
@@ -112,8 +112,8 @@
 1	 400 minecraft:player_attack by @s
 1	 70 
 4	 <- '
-1	 = 
 1	 = {
+6	 > 
 1	 Also 
 1	 And 
 1	 Anything left will have gone.
@@ -373,6 +373,7 @@
 1	 more things
 1	 more were left out as already meaning something else (see --clashes)
 1	 more.
+1	 move(s) set
 1	 move(s) set, the rest as written
 2	 named 
 1	 near you.
@@ -482,10 +483,11 @@
 1	 ticks, cover 
 1	 timers already. Say 'cancel my timers' first, or wait for one to go off.
 1	 timers.
-2	 to 
+5	 to 
 1	 to a stack)
 1	 to get 
 1	 to go 
+1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 topic, 
 1	 units, throne at 
 1	 up.
@@ -522,11 +524,13 @@
 10	$
 1	$1
 1	$1$1
+1	$1.0
 1	$checked
 1	$whitelisted
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
 7	%
 1	% more
+1	% of a real hit
 1	%)
 1	%,.2f
 1	%,d
@@ -551,11 +555,13 @@
 1	%s
 1	%s: %d sentences. phrasebook alone %d; model alone %d. Together: %d acted on rightly, %d acted on wrongly, %d asked about (%d of them rightly), %d left unknown%n%n
 1	&
-28	'
+30	'
 1	' 
 1	' (its mod is missing).
+2	' (try /groid moves list)
 1	' -> 
 1	' any time.
+1	' is not allowed for 
 1	' means 
 2	' parsed as 
 1	' shrinks to one word '
@@ -716,8 +722,9 @@
 1	(?i)[,\\\\s]+(for me|pls|please|plz|thanks|thx|ty)[.!?\\\\s]*$
 1	(?is).*\\\\b(then|after that|afterwards|also|plus|next)\\\\b.*|\\\\s*[.;!?]+\\\\s*
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
+1	(empty)
 1	(words differ)
-20	)
+22	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -742,7 +749,7 @@
 1	)|(?<equip>(?:
 1	)|(?<mob>
 1	)|(?<thing>
-2	*
+3	*
 1	*bobs happily* ...I didn't do that. Nobody saw that.
 1	*dims a little*
 1	*does it, dimly*
@@ -751,8 +758,9 @@
 1	*turns away*
 7	+
 1	+-*/^
-7	,
-66	, 
+8	,
+67	, 
+1	, Paladin third (untouched) 
 2	, about 
 1	, above you
 5	, and 
@@ -770,6 +778,7 @@
 1	, if I'm counting right.
 1	, last 
 1	, loaded 
+1	, move 
 1	, no apex kills; /gamemode creative to compare
 1	, one of 
 1	, or 
@@ -781,12 +790,14 @@
 1	, right near you
 1	, right near you. Look about.
 1	, rite 
+1	, scaling 
 1	, seals up 
 1	, state 
 1	, surfaces=
 1	, the Hunt is on
 1	, the Hunt is over
 1	, the gate is shut
+1	, third 
 1	, though.
 1	, though. I like shiny things, flowers and cookies.
 1	, total 
@@ -814,7 +825,9 @@
 1	--thanks
 1	--threads
 1	--why
-139	.
+4	-1
+1	-1.0
+140	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -861,7 +874,7 @@
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
 2	..
-5	...
+6	...
 1	...Fine. Sorry would help, by the way.
 1	...Fine. Thank you. Don't do it again.
 1	...I'm here. For now.
@@ -946,6 +959,7 @@
 1	/assets/groidcinematics/wisp_lines_world.txt
 1	/assets/groidcinematics/wisp_whispers.txt
 1	/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)
+1	/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset...
 1	/groid reset 
 1	/lore/
 1	/voice/
@@ -997,7 +1011,9 @@
 6	1
 2	1.6.1
 1	1.7.1
+1	10
 1	100
+2	1000000
 1	10_far
 1	11
 2	110
@@ -1010,7 +1026,7 @@
 1	13_warden
 2	140
 1	14_slime
-1	150
+2	150
 1	155
 1	190
 2	1st
@@ -1030,6 +1046,7 @@
 1	44
 1	5
 1	50
+1	5000
 1	54
 1	540
 1	575
@@ -1059,8 +1076,9 @@
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
 1	70
+1	8.0
 11	:
-17	: 
+18	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1068,6 +1086,7 @@
 1	: \\"
 1	: after the idle reset 
 1	: as summoned          
+1	: as written
 1	: disturbed            
 1	: found 
 2	: history sampler not allocated 
@@ -1224,6 +1243,8 @@
 1	Add it to the pile.
 1	Affixes: 
 1	Afflicted: 
+2	After Helvar
+2	After the Enforcer
 1	After what you said? Cute.
 1	Again. Of course.
 1	Again? You're running out of new ones.
@@ -1234,8 +1255,11 @@
 1	Air. Some more air. You wanted more than air?
 1	Alive enough to be annoying. That's the dream.
 1	Alive? Debatable. Present? Absolutely.
+1	All armor moves
+2	All cutscenes
 1	All gone. You're welcome.
 1	All quiet. Suspiciously quiet.
+1	All weapon moves
 1	Almost done with this one. Then yours.
 1	Almost done. Be gentle with him, if you can.
 10	Almost.
@@ -1282,10 +1306,13 @@
 1	Any time.
 1	Anything for a fellow unwritten.
 1	Anything in particular? 'Is there a creeper near me?'
+1	Anything not placed above.
 1	Anything that dies near a camp feeds it: the Standard heals, the banners harden, the garrison grows.
 1	Anytime. Seriously. Any time.
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
+4	Armor & weapons
+1	Armor & weapons > 
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ask 'what enchants are on this' about what's in your hand, or 'what's my armor' for a stat.
@@ -1304,6 +1331,7 @@
 1	Ask me like you mean it.
 1	Ask me nicely first.
 1	Ask me what is.
+1	Asked the server to read the moves file again
 6	At
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	Attribute location
@@ -1316,7 +1344,7 @@
 1	Ayo! What are we up to?
 1	Ayo.
 1	Ayo. I'm here.
-1	Azazel
+3	Azazel
 1	Azazel taught the world to condense its power. That's apotheosis, and it overpowered the gods. Keep your guard up.
 1	Azazel's mansion seal is 
 1	Azazel's mansion seal is OFF: anyone may enter by the doors. The walls still cannot be dug, built into or blasted.
@@ -1378,7 +1406,11 @@
 1	Bored? Ask me for a joke. I have jokes. Allegedly funny ones.
 1	Bored? Wanna hear a fun fact? I'm mostly glow.
 1	Boring sounds nice right now.
+1	Boros helm
 1	Borrowing my eyes? Here.
+2	Boss cutscenes
+1	Boss cutscenes and the voices in the fights.
+4	Boss fights
 1	Boss: 
 1	Bosses
 1	Bosses are out of my league. I won't mark that one.
@@ -1411,6 +1443,7 @@
 1	COMET
 1	CURE
 1	Calm things: 
+2	Camps
 1	Can't complain. I'm a light; the bar is low.
 1	Cancelled all 
 1	Cancelled. No more timers.
@@ -1427,6 +1460,7 @@
 1	Chatting again, then. Idle talk is back.
 1	Chest
 1	Chests and your stuff
+5	Cinematics
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
@@ -1462,6 +1496,7 @@
 1	Could not download the Linux whisper-jni.jar: {}
 1	Could not load gem lore
 1	Could not load lore quotes 
+1	Could not read '
 1	Couldn't find any 
 1	Crafting (shapeless): 
 1	Crafting table (shaped): 
@@ -1483,6 +1518,7 @@
 1	D door: none found in this piece
 1	DATA_STAGE
 1	DON'T YOU DARE, 
+2	Damage scaling
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 1	Dark forest. Mushrooms bigger than your house. Watch the mansions.
 1	Dark out. Hold on for %s.
@@ -1539,6 +1575,7 @@
 1	Don't tell them I did that.
 1	Don't thank me. I'd only be annoyed if you did.
 1	Don't.
+1	Done
 1	Done like leaving? Or done like sulking?
 1	Done. 
 1	Done. '/wisp brain' says when it is ready.
@@ -1597,10 +1634,13 @@
 1	Enchanted: 
 1	Enchants: 
 1	Enough. I'm gone. You know where the 'sorry' is.
+1	Enter or clicking away applies a change at once; the server saves it
 3	Envoy of Helvar
 1	Envoy of Helvar - warded: cut down its echoes
+2	Envoys
 1	Ever been clicked? Right in the middle?
 1	Every item
+1	Every move at once
 1	Every undead in the world answers to him. He steals souls and seals them into scrolls. Don't let him have yours.
 1	Every undead thing is a wound in the cycle, and the ledger is how he counts them.
 1	Everyone else is scenery. You're the whole view.
@@ -1686,6 +1726,8 @@
 1	Forget which? I have: 
 1	Forgotten. Mostly.
 1	Forgotten: 
+1	Form 
+1	Fourth move
 1	Fractured Heaven — Cathedral Rupture
 1	Framebuffer texture feedback forbidden; use separate targets or image access: 
 1	Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.
@@ -1706,9 +1748,11 @@
 4	GRIEF
 1	Gapples? Fine, but not near him. He takes the gold right back.
 1	Gear up. I'll help from behind, being useless.
+1	General
 1	Ghast! Cover! Now!
 1	Ghosts get a bad rap. We're mostly just misunderstood. And see-through.
 1	Gills deployed. Don't thank me, just surface.
+1	Give a percent (or -1 for as written)
 1	Give me a moment. Looking far makes me flicker.
 1	Give me some room.
 1	Giving to friends
@@ -1748,10 +1792,13 @@
 1	Greatest strength a camp can grow to (1-4: more banners and garrison with each).
 1	Green it is. Don't call me a slime.
 1	Green. Cosy. A bit creeper, but cosy.
+2	Griefing
+1	Groid Cinematics settings
 1	Groid Tremorzilla Ash
 2	Groid Tremorzilla Boss
 2	Groid Tremorzilla Ultra
 1	Groid ledger
+1	Groid settings
 1	GroidAlpha
 1	GroidBanner
 1	GroidBarkLast
@@ -2031,6 +2078,7 @@
 1	HUNT_
 1	Ha. I'd laugh too, but it comes out as 'bing'.
 1	Ha. Wait, are we laughing at me or with me?
+1	Hadean Enforcer armor
 1	Half of him, and he's still a god. Stay moving.
 1	Half. Don't let it close the distance.
 1	Half. It guards the gate.
@@ -2051,6 +2099,7 @@
 1	Hand
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
+1	Harbinger armor
 1	He also reads names in battle. Your soul first, in a big host any name in the book.
 1	He arrives asking to be let in, like Cortés to the Papons. Don't let him.
 1	He cheated death. Again.
@@ -2100,6 +2149,7 @@
 1	Heat a player needs before a Soul Rider can be sent (heat is capped at 400).
 1	Heat a player needs for the rider sent for them to be a Pale Rider (heat is capped at 400; sending one spends it).
 1	Heat killing a Standard-Bearer gives.
+2	Heat thresholds
 1	HeavenbreakerRushHandler
 1	Hee. That tickled. ...I'm made of light. How did that tickle?
 1	Heh. I thought that was funny, too.
@@ -2124,6 +2174,7 @@
 1	Hello. We're not okay, you know that.
 1	Hello. What are we doing?
 1	Helvar
+1	Helvar armor
 2	Helvar could not be made.
 1	Helvar couldn't break him, so he kept him: chained in blue fire under a Treacherous Candle, to guard a door no one would open.
 1	Helvar fight 
@@ -2139,6 +2190,10 @@
 1	Helvar's Regard is ON.
 1	Helvar's Standard
 1	Helvar's attention: 
+2	Helvar's claims
+3	Helvar's host and banners
+2	Helvar's nights
+2	Helvar's voice
 1	Helvar, Azazel, the Obliterator, Ignis, the Leviathan, Scylla, Maledictus, the Harbinger, Nehemoth, Quetzalcoatl, Kukulkan, Tremorzilla, 
 1	Helvar, gone. The Kept can rest. Finally.
 1	Helvar. A knight of the Builders' age who asked Azazel for corruption, because he wanted the power. There's no redemption in him. Don't hope for one.
@@ -2234,6 +2289,7 @@
 1	How do you stop a zombie from smelling? Cut off its nose. Don't. They get cranky.
 1	How does a ghost start a letter? 'Boo-ar...' I'll stop.
 1	How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).
+1	How hard each armor and weapon move hits.
 1	How long a Soul Rider's hound hunts before it gives up.
 1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.
 1	How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).
@@ -2627,6 +2683,7 @@
 1	Lit up.
 1	Little Eye circling you! Kill it before its scan marks you.
 1	Loads. Don't count them.
+2	Log
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
 1	Look at a mob and ask again.
 1	Look at all these creatures. None of them want to kill you. Refreshing.
@@ -2645,6 +2702,7 @@
 1	Lots of animals around. Peaceful. I don't trust peaceful, but I'll allow it.
 1	Lovely. Says thanks. Every time.
 2	LowHp
+1	Luxtructosaurus armor
 1	MALEDICTUS
 2	MARKED
 1	MAXIMUM
@@ -2730,6 +2788,7 @@
 1	Mostly harmless: 
 1	Motion
 2	Mountains. Good view, and very little cover.
+1	Move damage
 1	Moved '
 1	Much better. Thank you.
 1	Mushroom island. No hostiles, and I do not trust it.
@@ -2742,10 +2801,12 @@
 1	NO
 2	NONE
 2	NOT
+1	NOT OPEN
 2	NOT YET ENTERED
 3	NOTHING
 6	Name
 1	Name it: 'put my iron away'.
+1	Nameless Guardian armor
 2	Names
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
 1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
@@ -2825,6 +2886,7 @@
 1	No idea. I'd rather ask than pretend. Say it again for me?
 1	No modded minibosses within 
 1	No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.
+1	No moves there
 1	No one is in the Nether to feel it (go there, or use /groid king preview).
 1	No place for a Tremorzilla found.
 1	No problem! Just doing my glow.
@@ -2837,7 +2899,9 @@
 1	No room. At all. I'd carry something, but I'm a light.
 1	No seal stands.
 1	No sleep. I just dim a little. Don't tell anyone.
+1	No such move
 1	No such move, or no one in range of him.
+1	No such setting
 1	No such structure
 1	No suitable ground within 120 blocks of any player.
 1	No sun in here. Time is a rumour.
@@ -2867,6 +2931,8 @@
 1	Not a single death. You must be good, or careful, or both.
 1	Not a single one. No 
 1	Not a soul. Well. Me.
+1	Not allowed here
+1	Not changed: 
 1	Not entered (use 'enter'), or no wild ground near.
 1	Not even in this dimension.
 1	Not feeling it right now.
@@ -2916,9 +2982,9 @@
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
-1	OFF
+2	OFF
 1	OFF (
-2	ON
+3	ON
 1	ONE MORE, 
 1	ONNX Runtime has no library for this server (
 1	Obsidian is a friend. Lava is not.
@@ -3011,6 +3077,7 @@
 1	One. Don't look now.
 1	Only 
 1	Only because you called. Don't push it.
+1	Only operators can change settings
 1	Only the Overworld and the Nether line up. Not here.
 1	Only when {you} talks to me.
 1	OnnxTensor
@@ -3021,6 +3088,7 @@
 1	Ooh. I felt that. And I'm a light.
 1	Ooh. Proper tools. Please don't hit your thumb. Mine are imaginary.
 1	OpenGL core supports one polygon mode for FRONT_AND_BACK
+1	Operators only
 1	Opinions
 1	Optional\\\\[([^\\\\]\\\\s]+:[^\\\\]\\\\s]+)\\\\]
 1	Or 'what does mending do', 'what is slime used for', 'how much health does the warden have', 'how do I get netherite'.
@@ -3029,11 +3097,13 @@
 1	Orange it is. Don't confuse me with a campfire.
 1	Orange. Very autumn. Very lava.
 1	Order
+1	Orion's armor (red)
 2	Orion, the Possessed Paladin
 1	OrtEnvironment
 1	OrtSession
 1	OrtSession$Result
 1	OrtSession$SessionOptions
+2	Other
 1	Other mobs that warm a player toward a Soul Rider: \\"entity id=heat\\". Not his host, but his all the same.
 1	Otherwise: 
 1	Ouch. Ask me where your things are. I'll point.
@@ -3041,6 +3111,7 @@
 1	Ouch. But true.
 1	Ouch. That sounded personal.
 1	Ouch. Your stuff is %s. I kept an eye on it.
+1	Ouros helm
 1	Ours is a good arrangement.
 1	Out I come. Sorry about the draft.
 1	Out I pop.
@@ -3086,12 +3157,14 @@
 2	PaimonParticipants
 2	PaimonState
 2	PaimonStateTicks
+1	Paladin of Justice's armor (gold)
 1	Pale Rider, felled. Whatever he sends next, it'll have heard about that.
 1	Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
 1	Passengers
 1	Patched. Mostly.
 1	Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the 
+1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
 1	Phantom Procession
 1	Pick items in the other tabs.
 1	Pick items to declare junk from a menu
@@ -3112,12 +3185,14 @@
 1	PortalCooldown
 2	Pos
 1	Position
+1	Possessed Paladin armor (blue)
 1	Post-Helvar age OFF: Helvar reigns again (flag cleared).
 1	Post-Helvar age ON: Helvar is dead to the world (flag helvar_entered).
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
 1	Previous page
+1	Primary move
 1	Primitive index
 1	Prototype or not, it hits hard.
 1	Purple it is. Royalty, but small.
@@ -3147,11 +3222,13 @@
 1	Ready in 
 1	Ready now.
 1	Really? {you} is lovely to me. Sorry.
+1	Realm Warden armor
 1	Reanimation. Watch for what he raises.
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
 1	Regard 
 1	Reliable is underrated.
+1	Reload file
 1	Remembered: 
 1	Remembering you
 1	Remnant at 
@@ -3179,6 +3256,7 @@
 1	RightWingEdge
 1	Rise and shine. I'm already shining.
 3	RoarAt
+1	Roaring Knight armor
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 1	Royal Cleave
@@ -3211,6 +3289,7 @@
 1	SUBJECT ........ HUMAN ?
 1	SUBJECT .......... 
 1	SWIFT
+2	Safety & logs
 2	Said
 1	Said some things. I remember them all.
 1	Said that many times, it starts to sound like a spell.
@@ -3220,6 +3299,7 @@
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
 1	Save it. I'm still admiring the other one.
+2	Saved
 1	Say 
 1	Say 'wisp' if you need me.
 1	Say 'wisp, help' for the short tour.
@@ -3245,6 +3325,9 @@
 1	Scylla. The ocean's neutral guardian. She sealed the Leviathan, and her soul belongs to Helvar for it.
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
+1	Search
+1	Search every setting...
+1	Search results from every section
 1	Seconds a Watcher must keep a player in sight to mark them.
 1	Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).
 1	Seconds a bearer's raised summon lasts.
@@ -3264,6 +3347,8 @@
 1	Seeing the world
 1	SeraphicCometHandler
 1	Serpent Caller woken.
+1	Set all
+1	Sets every move 
 1	Setting up Whisper: downloading about 
 1	Setting up the Wisp's brain: downloading about 130 MB from Maven Central and Hugging Face (MIT), keeping about 50 MB. It runs in the background.
 1	Setting up voice hearing: downloading about 
@@ -3303,6 +3388,7 @@
 1	Solid blocks overhead needed to hide
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
+1	Some changes take hold after a restart
 1	Some nights, rarely, there's the Fetching: the world goes dark and hounds are loosed until dawn, or until enough are slain.
 1	Someone built a clumsy copy of something greater, and it didn't turn out well.
 1	Someone took the desert and bends bones to his will. He worships something much bigger.
@@ -3327,11 +3413,14 @@
 1	Soul Rider
 1	Soul Rider, Unhorsed
 1	Soul Rider: hit it from the side. The front is armour and spite.
+2	Soul clones
+2	Soul riders and heat
 1	Souls
 1	SourceBlock
 1	Special delivery.
 1	Speed incoming.
 1	Stage 
+5	Stages
 1	Standard-Bearer of Helvar
 1	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
@@ -3509,6 +3598,7 @@
 1	The Builders built it to last.
 1	The Builders left machines and golems behind. Some of them are still on duty.
 1	The Builders' mistake is dead.
+2	The Calling
 1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid altar).
 3	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
@@ -3549,6 +3639,7 @@
 1	The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).
 1	The Harbinger. A mechanical Wither: the Builders' unstable prototype.
 1	The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).
+2	The Hunt
 1	The Hunt Alpha
 1	The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.
 1	The Immortal falls. For a while.
@@ -3574,6 +3665,7 @@
 1	The Obliterator is dead (as far as the Hunt knows): it is over.
 1	The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.
 1	The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.
+2	The Open Hand
 1	The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.
 1	The Overworld has a ward too, and it doesn't stay dead.
 1	The PALE Rider is hunting you, 
@@ -3610,6 +3702,7 @@
 1	The Warden... is down?! I'm going to need a moment.
 1	The Warlock won't be raising anyone else.
 1	The Wisp can hear voice chat (
+1	The Wisp companion: visits, voice and feelings.
 1	The Wisp could not make sense of '{}'
 1	The Wisp knows 
 1	The Wisp understands what players say on Simple Voice Chat. The audio is turned into text on the server, by a small local model (config/groidcinematics_vosk/), and thrown away; nothing is stored or sent anywhere. Needs the model set up (tools/setup_vosk.py); players can opt out with /wisp voice off.
@@ -3649,6 +3742,7 @@
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
 1	The farthest a Watcher sees a player, in blocks.
+1	The fights themselves: Azazel, the Open Hand, Tremorzilla.
 1	The first Ward is at rest.
 1	The first ward of the Overworld went mad, and a Builder's blade holds it in a dark world.
 1	The fraction of a player's maximum health one drink of a Soul Rider (or its dismounted knight) takes, every half second of its channel (about 6 drinks; each also adds a heart of soul debt). 0.03 = 3%.
@@ -3685,6 +3779,7 @@
 1	The rite is three seconds from done.
 3	The river village, six more
 1	The second. I'm not heartless. I'm just light.
+1	The settings screen is for a player
 1	The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner.
 1	The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.
 1	The spawner is silent.
@@ -3727,6 +3822,7 @@
 1	They stand at the back of a host, with the Clerk. Archers are in front of them.
 1	They tried to copy the Wither and made this.
 1	They're glowing now. You're welcome.
+1	Third move
 1	This is %1$s: a %2$s. You're at y %3$d, looking %4$s.
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is the bit where you find out what I do when I'm stumped: this.
@@ -3763,6 +3859,8 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
+2	Tremorzilla
+2	Tremorzilla's spawns
 1	Tricks
 2	TruePaimon
 1	Try it with a 'please' and we'll see.
@@ -3775,6 +3873,7 @@
 4	U
 1	UNKNOWN
 1	UNMEASURED
+1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
 1	Understandable. Humans, honestly.
 1	Understood. Call me by name if you change your mind.
@@ -3805,6 +3904,8 @@
 1	Vertex stride
 1	Villagers hum at me. I hum back. Quietly.
 1	Villagers. 
+2	Visits and manner
+2	Voice and brain
 1	Voice chat: sound that is not a voice (keystrokes, clicks, bumps on the desk) is thrown away before speech-to-text, which would otherwise turn it into words. Off: everything goes through.
 1	Voice debug off.
 1	Voice debug on: everything the Wisp hears you say aloud is shown here, with what it made of it. 
@@ -3845,6 +3946,7 @@
 1	We're in the bit where I still help, just not happily.
 1	We're okay now. I haven't forgotten how you talked to me, though.
 1	We're past that.
+1	Weapon: 
 1	Welcome back. I'll pretend that was on purpose.
 1	Welcome back. Your things are %s. I'd hurry.
 1	Well done! I'm proud. I think.
@@ -3852,6 +3954,7 @@
 1	What I know
 1	What a Pale Rider tears from a player's maximum health as a multiple of a Soul Rider's (its lances, rings, blows and drink).
 1	What an envoy of Helvar can be (one picked at random, installed mods only): entity ids.
+1	What decides when each stage of the story begins.
 1	What did they do?
 1	What do I want? A quiet world, and to stay out of his ledger. Also snacks. I can't eat. Still.
 1	What do you call a creeper in a library? A quiet explosion.
@@ -3862,6 +3965,8 @@
 1	What it loses, I will write again.
 1	What it takes, it keeps.
 2	What it took of you returns.
+1	What its creatures may break, and the log.
+1	What the world does on its own: nights, hosts, camps.
 1	What you carry
 1	What your Wisp can do (say 'wisp, ...' or just talk while it's listening):
 1	What's a ghost's favourite fruit? Boo-berries.
@@ -3908,6 +4013,7 @@
 1	Why don't zombies go to school? They're already brain-dead. ...Too far? Too far.
 1	Why, do you want to ask them yourself? They have a mouth.
 1	Wide water. I don't swim, I hover. Differently.
+2	Wisp
 1	Wisp, come here. Wisp, follow me. Sort my inventory. Put my stuff away. Bring me iron ingots. Where is my grave? What's around here? Wisp, stop.
 1	Wisp. It's on the tin. Well, I'm the tin.
 1	Wisp. Just Wisp. It's all the name I need. Also all I was given.
@@ -3924,6 +4030,7 @@
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
+12	World events
 1	Wow indeed. What did I miss?
 1	Wow. Okay.
 1	Wow. That was uncalled for.
@@ -3967,6 +4074,7 @@
 1	You called! Hi!
 1	You called. I came. That's all.
 1	You called. I'm here.
+1	You can look but not change: operators only
 1	You can say that to the dark, then.
 1	You can't feel shade.
 1	You can't sprint hungry. You can't do much hungry. Eat.
@@ -4153,7 +4261,7 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] deleted old world {}
-49	[autoshot] done
+50	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] fairkeeper drop: {} at z {}
 1	[autoshot] fight {} +{}: health {}
@@ -4206,6 +4314,8 @@
 1	[autoshot] {} tip: {}
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
+1	[cfgtest] {}
+2	[cine] 
 1	[cine] '{}' end failed
 1	[cine] '{}' failed at tick {}; leaving it
 1	[cine] Enforcer part {} out of reach: {}
@@ -4266,6 +4376,7 @@
 1	[cine] no animations at {}
 1	[cine] no blur for the cutscene: {}
 1	[cine] no boss '
+2	[cine] no move '
 1	[cine] no script for scene '{}'
 1	[cine] no voice bank {}
 1	[cine] paladin cursed oath at {}
@@ -4308,6 +4419,7 @@
 1	[cine] watching '{}' from tick {}
 1	[cine] {} could not be read ({}): moves keep their written numbers
 1	[cine] {} could not be written: {}
+1	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
@@ -4352,6 +4464,7 @@
 6	\\"
 1	\\" 
 1	\\"; the player must be online)
+2	\\\\.
 1	\\\\.$
 1	\\\\R
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
@@ -4377,9 +4490,12 @@
 8	\\\\|
 8	\\n
 2	\\n    
+1	\\nAllowed: 
 1	\\nClick to take it off the list
 1	\\nMicrophone is live (loudest so far: 
 1	\\nThe microphone is giving only silence (loudest sound so far: 
+1	\\n\\nDefault: 
+1	\\n\\nTakes hold after a restart.
 1	\\n}
 3	\\r
 1	\\r  level 
@@ -4390,6 +4506,7 @@
 1	] run data merge entity @s {NoAI:1b}
 4	^
 1	^ (?:(?:what is|whats|what does|how much is|how much does|calculate|compute|work out|solve|do the math|math|quick math|can you do|can you calculate|what do you get for|what do i get for|what would) )+
+1	^(-?\\\\d+)$
 1	^(.+?) (?:is not|isnt|arent|are not|aint) (?:junk|trash|garbage)(?: anymore| any more)?$
 1	^(.+?) (?:is|are|counts as|count as) (?:just )?(?:junk|trash|garbage|rubbish|useless|worthless)$
 1	^(.+?[.!?])(?:\\\\s|$)
@@ -4821,25 +4938,31 @@
 1	arm_left
 1	arm_right1
 1	armer
-5	armor
+7	armor
 1	armor armour netherite
 3	armor.
+1	armor.holy
 1	armor.holy.third
-1	armor.orion.third
-1	armor.paladin.third
+1	armor.orion
+1	armor.orion.primary
+2	armor.orion.third
+1	armor.paladin
+2	armor.paladin.third
 1	armor_after
 1	armor_crit
 1	armor_low
 1	armor_pierce
-3	armor_powers
+4	armor_powers
+3	armor_powers.powerReference
+2	armor_powers.powerScaling
 1	armor_repair_pack
 1	armor_spare
-2	armor_test
+3	armor_test
 1	armor_variant
 2	armormoves
 2	armorpowers
 3	armour
-3	army
+4	army
 1	armyHardness
 1	armyHeavyScale
 1	armyScale
@@ -4856,6 +4979,7 @@
 1	artifact
 1	artifact_material
 1	as
+1	as written
 3	asap
 3	ash
 1	ash (the Mansion's door is open)
@@ -4937,8 +5061,9 @@
 1	az_true_scout_0.png
 1	az_true_scout_1.png
 1	azaz
-28	azazel
+29	azazel
 1	azazel.
+1	azazel_
 1	azazel_cine
 2	azazel_damage1
 1	azazel_dead
@@ -4954,7 +5079,7 @@
 1	azazel_phase2
 2	azazel_pray
 1	azazel_tithe
-1	azazel_true
+2	azazel_true
 1	azazel_true_bow
 1	azazel_true_cine
 1	azazel_true_death
@@ -5022,7 +5147,7 @@
 1	ban_trash_fall
 1	bandage
 1	bane_of_arthropods
-10	banner
+11	banner
 1	bannerDamageBonus
 1	bannerEscort
 1	bannerEscortSeconds
@@ -5035,7 +5160,7 @@
 1	bar.groidcinematics.calling.open
 1	bar.groidcinematics.calling.ward
 5	bare
-1	barks
+2	barks
 6	barrel
 1	barrel roll
 2	barrels
@@ -5239,7 +5364,7 @@
 3	bored
 1	bored boring
 2	born
-6	boros
+7	boros
 1	boros_
 3	boros_breath
 2	boros_volley
@@ -5405,7 +5530,7 @@
 1	callback_
 1	called
 2	calledAt
-3	calling
+5	calling
 1	callingChance
 1	callingGrowSeconds
 1	callingGuards
@@ -5437,7 +5562,7 @@
 1	calm down
 2	cam
 2	camera
-8	camp
+9	camp
 1	campGarrisonScale
 1	campGrowDays
 1	campHeavyMax
@@ -5551,6 +5676,11 @@
 10	cav
 1	cease
 1	cerberus
+1	cfg_1_first.png
+1	cfg_2_armor_powers.png
+1	cfg_3_moves.png
+1	cfg_4_moves_scrolled.png
+1	cfg_5_legendary.png
 1	chainmail_boots
 1	chainmail_chestplate
 1	chainmail_helmet
@@ -5724,7 +5854,7 @@
 1	clay_ball
 1	clean
 1	cleanse
-7	clear
+8	clear
 18	clear @s
 2	clear @s minecraft:diamond 0
 1	clear off
@@ -5811,7 +5941,8 @@
 1	condense
 1	conduit
 2	confidence
-1	config
+2	config
+2	configgui
 1	congratulate
 1	congratulating
 2	construct
@@ -5969,7 +6100,7 @@
 1	data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}
 3	dawg
 3	dawn
-1	dawnLedger
+2	dawnLedger
 2	day
 1	day count
 1	daylight
@@ -5983,7 +6114,7 @@
 45	death
 1	death count
 1	death.sub
-1	deathTrace
+3	deathTrace
 1	death_one
 3	death_quiet
 1	death_sub
@@ -6225,7 +6356,7 @@
 5	drown
 1	drowned_summoner_scroll
 4	drowning
-1	drum
+2	drum
 1	drumRange
 17	drummer
 1	dud
@@ -6337,7 +6468,7 @@
 4	enable
 1	enable healing
 1	enable pickup
-2	enabled
+3	enabled
 1	enabled.
 1	enble
 1	enchant
@@ -6370,7 +6501,7 @@
 1	enemie
 2	enemies
 2	enemy
-8	enforcer
+9	enforcer
 1	enforcer_boots
 1	enforcer_chestplate
 1	enforcer_hood
@@ -6404,7 +6535,7 @@
 1	entrance
 2	entries
 2	env
-9	envoy
+10	envoy
 1	envoyArmorBonus
 1	envoyBodies
 1	envoyCooldownNetherMinutes
@@ -6437,6 +6568,7 @@
 2	ever
 1	everlasting
 9	every
+1	every Orion move to 150 -> primary 
 1	everybody
 1	everyone
 1	everyone hates me
@@ -6498,7 +6630,7 @@
 1	extra
 1	extras
 3	ey
-8	eye
+9	eye
 1	eye ron
 1	eye tems
 1	eyeBannerSeconds
@@ -6576,7 +6708,7 @@
 2	fairkeeper_boros
 2	fairkeeper_ouros
 1	fairkeeper_serpent_caller
-7	fairkeepers
+8	fairkeepers
 1	fairkeepers_wake
 2	fake
 3	fake_dead
@@ -6591,7 +6723,7 @@
 2	falling
 1	fallingStalactite
 1	fallow
-1	false
+4	false
 2	fam
 1	family
 1	fancy_smoke_%d
@@ -6632,7 +6764,7 @@
 10	fetch
 1	fetch me
 1	fetch that
-5	fetching
+6	fetching
 1	fetchingChance
 1	fetchingCooldownDays
 1	fetchingHounds
@@ -6656,6 +6788,7 @@
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	fill 0 -60 -13 0 -55 -13 minecraft:stone
 1	filled_map
+2	filter
 2	final
 2	final_sentence
 1	finale
@@ -6704,6 +6837,7 @@
 1	food's
 2	fool
 2	foot
+3	foot says: 
 10	for
 1	for 
 1	for a while
@@ -7091,6 +7225,7 @@
 1	groid azazel true quiet off
 1	groid azazel true quiet on
 1	groid azazel true wake
+1	groid config
 1	groid dawn
 1	groid eye banners 0
 1	groid eye banners 5
@@ -7176,6 +7311,9 @@
 1	groid maledictus relight
 1	groid maledictus respawner
 1	groid monstrosity wake
+1	groid moves list armor.orion
+1	groid moves reload
+1	groid moves set armor.orion.third 200
 2	groid obliterator clear
 1	groid obliterator crystal
 2	groid obliterator death
@@ -7358,7 +7496,7 @@
 1	habits
 2	had
 1	had a fight
-13	hadean
+14	hadean
 1	hadean enforcer
 13	hadean_breathe
 1	hadean_breathe:armored_beast
@@ -7398,12 +7536,12 @@
 2	hand me
 1	hand/
 1	hand/hierophant
-1	handHardness
+2	handHardness
 2	hang
 1	hang around
 1	happy
 1	happy (?:youre|you are) here
-22	harbinger
+24	harbinger
 3	harbinger_barrage
 3	harbinger_boot
 1	harbinger_boot_short
@@ -7467,7 +7605,7 @@
 1	heart
 1	heart_of_the_sea
 2	hearts
-5	heat
+6	heat
 1	heatCoolPerMinute
 1	heatKindred
 1	heatPerKill
@@ -7503,21 +7641,22 @@
 2	helped
 1	helpin
 2	helping
-46	helvar
+49	helvar
 1	helvar.
 1	helvar:
 1	helvar:p_gate
 3	helvarAir
-1	helvarBannerChance
+2	helvarBannerChance
+1	helvarCamp
 1	helvarCampClaims
-1	helvarClaimFirstDay
-1	helvarClaimOneIn
-1	helvarFace
-1	helvarHostChance
+2	helvarClaimFirstDay
+2	helvarClaimOneIn
+2	helvarFace
+2	helvarHostChance
 3	helvarLeap
-1	helvarRiderChance
-1	helvarRogueChance
-1	helvarWatches
+2	helvarRiderChance
+2	helvarRogueChance
+2	helvarWatches
 2	helvar_banner
 1	helvar_brand
 1	helvar_death
@@ -7566,8 +7705,8 @@
 1	hep
 6	her
 2	herald
-1	heraldChance
-1	heralds
+2	heraldChance
+2	heralds
 10	here
 2	hermano
 11	hey
@@ -7630,7 +7769,7 @@
 1	holding 
 1	hollow
 1	holm
-8	holy
+9	holy
 12	home
 3	homie
 1	hone
@@ -7643,7 +7782,7 @@
 1	horizon_slash
 10	horn
 1	horseman
-13	host
+14	host
 1	host.boom
 1	host.cav.death
 1	host.cav.hurt
@@ -7805,7 +7944,7 @@
 3	hunger
 2	hungry
 1	hungry starving food eat
-6	hunt
+7	hunt
 1	hunt/
 1	huntScanSeconds
 1	huntSight
@@ -7945,7 +8084,7 @@
 2	ies
 1	if
 1	ight
-20	ignis
+21	ignis
 3	ignis_berserk
 3	ignis_death
 3	ignis_intro
@@ -7988,7 +8127,7 @@
 1	imho
 1	imitate
 1	imma
-10	immortal
+11	immortal
 3	immortal_death
 1	immortal_rank_
 3	immortal_stage
@@ -8002,6 +8141,7 @@
 8	in
 1	in the 
 1	in the water
+1	in this group
 1	in vent ory
 1	in ventory
 3	inFire
@@ -8277,8 +8417,9 @@
 1	kind_tame
 2	kinda
 1	king
+1	kingStir
 1	kingStirMinutes
-1	kingStirs
+2	kingStirs
 2	kingdom
 3	kk
 6	kneel
@@ -8375,7 +8516,7 @@
 3	leave wisp
 1	leavee
 4	ledger
-1	ledgerDreams
+2	ledgerDreams
 1	leeching
 7	left
 5	leftArm
@@ -8447,7 +8588,7 @@
 1	lets go+
 1	lets gooo
 1	letter
-11	leviathan
+12	leviathan
 1	leviathan_death
 1	leviathan_phase2
 1	leviathan_wake
@@ -8677,14 +8818,14 @@
 1	lute
 2	luv u
 1	luv you
-6	lux
+7	lux
 3	lux_fall
 1	lux_flat
 3	lux_rage
 4	lux_wake
 1	luxfight
 1	luxfight_
-7	luxtructosaurus
+8	luxtructosaurus
 1	luxtructosaurus_ash
 3	m
 1	m_109128_
@@ -8723,7 +8864,7 @@
 3	mal_helvar
 3	mal_notyou
 3	mal_rise
-19	maledictus
+20	maledictus
 1	maledictus_dead
 1	maledictus_death
 1	maledictus_flat
@@ -9065,7 +9206,7 @@
 2	mock
 1	mock that
 2	mod
-1	modMobGriefing
+2	modMobGriefing
 1	modd
 2	mode
 4	model
@@ -9081,7 +9222,7 @@
 5	monster
 1	monster drops
 1	monsters
-11	monstrosity
+12	monstrosity
 3	monstrosity_charter
 1	monument
 3	mood
@@ -9108,8 +9249,14 @@
 1	motion
 1	mountain
 4	mouth
-5	move
+9	move
 1	moves
+2	moves.
+6	moves.*
+1	moves.*armor.
+2	moves.*armor.orion.
+1	moves.*weapon.
+2	moves.reload
 1	moves_
 2	mowed
 1	mrak
@@ -9233,7 +9380,7 @@
 5	nah
 32	name
 1	named
-4	nameless
+5	nameless
 1	nameless_cleave
 2	nameless_guardian
 2	nameless_laser
@@ -9476,7 +9623,7 @@
 2	obl_hound_
 1	obl_seer_
 1	obl_walker_
-31	obliterator
+32	obliterator
 1	obliterator_death
 1	obliterator_end
 1	obliterator_freed
@@ -9580,6 +9727,7 @@
 1	op_why_offence
 1	op_why_time
 6	open
+1	open, sections 
 1	openHand
 2	openUntil
 1	opinion
@@ -9593,7 +9741,7 @@
 2	organize
 1	organized
 1	origin
-11	orion
+12	orion
 5	os.arch
 6	os.name
 10	ossuary
@@ -9605,7 +9753,7 @@
 2	our friendship
 1	our history
 1	our story
-7	ouros
+8	ouros
 1	ouros_
 2	ouros_cast
 2	ouros_storm
@@ -9637,9 +9785,9 @@
 1	pack_leave_
 3	paddle
 1	pages
-7	paimon
+8	paimon
 3	paimon.
-1	paimonStrength
+2	paimonStrength
 2	paimon_ash
 1	paimon_breakable
 1	paimon_door
@@ -9673,7 +9821,7 @@
 2	paint
 2	pair
 4	pal
-25	paladin
+27	paladin
 1	paladin_arena
 1	paladin_arena.png
 1	paladin_backflip
@@ -9693,14 +9841,14 @@
 1	paladinphase
 1	paladinshort
 1	paladinwake
-1	pale
+2	pale
 1	pale ash
 1	paleRider
 1	paleRiderCooldownMinutes
 1	paleRiderDamageMultiplier
 1	paleRiderDrainMultiplier
 1	paleRiderHealthMultiplier
-1	paleRiderMinHeat
+2	paleRiderMinHeat
 1	paleRiderOmen
 2	pale_
 1	pale_0_before.png
@@ -9746,7 +9894,7 @@
 6	pendingDay
 1	peony
 1	people
-4	percent
+6	percent
 1	perform
 1	peril
 2	permanently
@@ -9901,7 +10049,10 @@
 1	power.groidcinematics.worn
 1	powerMax
 1	powerReference
+1	powerReference 10 -> server holds 
+1	powerReference 5000 (allowed 1 to 1000) -> server holds 
 1	powerScaling
+1	powerScaling false -> server holds 
 1	power_%s_%d_t%02d.png
 1	power_harbinger_jet_t
 1	power_helvar_harvest_t
@@ -9987,7 +10138,7 @@
 1	rancor_storm
 1	random
 1	randomly
-2	range
+3	range
 1	rapier
 1	rare
 1	rare_material
@@ -10018,7 +10169,7 @@
 1	ready: survival at 
 4	real
 4	really
-4	realm
+5	realm
 1	realm_charge
 1	realm_emp
 2	realm_slam
@@ -10065,7 +10216,7 @@
 1	refuse_hurt
 1	refuse_sub
 3	regard
-1	regardRequired
+2	regardRequired
 1	regardrequired
 4	regen
 1	regenerate
@@ -10099,7 +10250,7 @@
 3	remind
 1	remind me
 1	reminder
-11	remnant
+12	remnant
 1	remnant_flat
 1	remnant_scout_
 1	remnant_wake
@@ -10116,6 +10267,7 @@
 1	require
 1	requires
 4	reset
+1	reset -> reference 
 1	reset_real
 1	reset_test
 4	respawn
@@ -10153,7 +10305,7 @@
 1	reviving
 1	rich
 1	ride or die
-14	rider
+15	rider
 1	rider coming
 1	rider horse horseman knight
 1	riderCooldownMinutes
@@ -10163,7 +10315,7 @@
 1	riderHoundSeconds
 1	riderHounds
 1	riderMaxDebt
-1	riderMinHeat
+2	riderMinHeat
 1	rider_
 1	rider_rage
 1	rider_test
@@ -10197,7 +10349,7 @@
 1	risen
 1	risp
 4	rite
-1	riteSeconds
+2	riteSeconds
 1	rivals
 1	rk_after.png
 1	rk_again_after.png
@@ -10207,7 +10359,7 @@
 2	rn
 13	roar
 1	roar_teleport
-19	roaring
+21	roaring
 2	roaring:
 1	roaring:entity.knight.charge
 1	roaring:entity.knight.charge_swing
@@ -10314,6 +10466,7 @@
 1	salute
 1	samurai
 4	sanctum
+1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -10351,7 +10504,7 @@
 2	scared
 1	scares me
 2	scene
-1	scenes
+2	scenes
 1	school has been rough lately
 2	scoop
 1	scoop up
@@ -10366,15 +10519,16 @@
 1	scram
 2	scrap
 1	scratch
+1	screen 
 1	screen.groidcinematics.ledger
 1	screen.groidcinematics.ledger.count
 1	screen.groidcinematics.ledger.empty
 1	screen.groidcinematics.ledger.title
 1	screw you
-1	scrollBlacklist
+2	scrollBlacklist
 2	scroll_binder
 1	scum
-17	scylla
+18	scylla
 1	scylla_death
 1	scylla_deep
 1	scylla_flat
@@ -10426,7 +10580,7 @@
 1	server
 2	server_scripts
 1	servus_colossus
-3	set
+4	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -10630,10 +10784,12 @@
 3	soul
 1	soul drawn
 1	soul rider
+1	soulClone
 1	soulCloneFirstMinutes
 1	soulCloneHuntMinutes
 1	soulCloneStrength
 1	soulClones
+1	soulDrain
 1	soulDrainCapPerSecond
 1	soulSwordLeap
 1	soul_
@@ -11243,6 +11399,7 @@
 7	then
 1	then 
 10	there
+1	there is
 1	there is nothing fun to do
 10	these
 1	these drops
@@ -11491,7 +11648,7 @@
 1	tremorside_
 1	tremorwalk
 1	tremorwalk_
-7	tremorzilla
+8	tremorzilla
 1	tremorzilla_ash
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
@@ -11509,7 +11666,8 @@
 1	tremorzilla_frozen
 2	tremorzilla_hurt
 3	tremorzilla_roar
-1	tremorzilla_scale
+2	tremorzilla_scale
+1	tremorzilla_spawn
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
 5	tremorzilla_stomp_attack
@@ -11518,7 +11676,7 @@
 2	trident
 1	tropical_fish
 1	trouble
-8	true
+11	true
 1	trunk
 1	trust
 1	trust|respect|partners|a team|reckless|careful|brave
@@ -11608,7 +11766,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-19	unchecked
+20	unchecked
 1	uncommon
 1	uncommon_material
 1	under a minute
@@ -11809,7 +11967,7 @@
 1	we had to put my dog down
 1	we made it
 1	we're
-3	weapon
+4	weapon
 2	weapon.
 1	weapon.<item>.<form>.<move>. /groid moves reload applies changes.
 1	weapon.groidcinematics.
@@ -12104,7 +12262,7 @@
 1	wisf
 3	wish
 2	wisk
-41	wisp
+42	wisp
 1	wisp I like you purple
 1	wisp I love you and you mean a lot to me
 1	wisp am i annoying
@@ -12228,14 +12386,14 @@
 1	wisp, come back
 1	wisp.k
 1	wisp.pow
-1	wispBrain
-1	wispLogUnknown
+2	wispBrain
+2	wispLogUnknown
 1	wispRevenge
 1	wispSenses
 1	wispStaySeconds
 1	wispVisitMinutes
-1	wispVoice
-1	wispVoiceNoiseGate
+2	wispVoice
+2	wispVoiceNoiseGate
 1	wispWarmth
 1	wisp_greet1.png
 1	wisp_greet3.png
@@ -12797,6 +12955,7 @@
 10	’
 2	“
 2	”
+1	↺
 1	⇧
 1	▮
 1	▯

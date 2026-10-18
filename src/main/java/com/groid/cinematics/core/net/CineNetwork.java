@@ -123,6 +123,40 @@ public final class CineNetwork {
             b.writeVarInt(m.ticks());
         }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(28, SealBoxes.class, (m, b) -> b.writeVarIntArray(m.boxes()), b -> new SealBoxes(b.readVarIntArray()), SealBoxes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(29, ConfigData.class, (m, b) -> {
+            b.writeBoolean(m.canEdit());
+            b.writeVarInt(m.entries().size());
+            for (var e : m.entries()) {
+                b.writeUtf(e.path());
+                b.writeUtf(e.category());
+                b.writeUtf(e.name());
+                b.writeByte(e.type());
+                b.writeUtf(e.value());
+                b.writeUtf(e.def());
+                b.writeUtf(e.comment());
+                b.writeUtf(e.min());
+                b.writeUtf(e.max());
+                b.writeBoolean(e.restart());
+            }
+        }, b -> {
+            boolean edit = b.readBoolean();
+            int n = b.readVarInt();
+            java.util.List<com.groid.cinematics.core.config.ConfigSync.Entry> list = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++)
+                list.add(new com.groid.cinematics.core.config.ConfigSync.Entry(b.readUtf(), b.readUtf(), b.readUtf(), b.readByte(), b.readUtf(), b.readUtf(), b.readUtf(32767), b.readUtf(), b.readUtf(), b.readBoolean()));
+            return new ConfigData(list, edit);
+        }, ConfigData::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(30, ConfigSet.class, (m, b) -> {
+            b.writeUtf(m.path());
+            b.writeUtf(m.value());
+        }, b -> new ConfigSet(b.readUtf(), b.readUtf()), ConfigSet::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(31, ConfigResult.class, (m, b) -> {
+            b.writeUtf(m.path());
+            b.writeBoolean(m.ok());
+            b.writeUtf(m.message());
+            b.writeUtf(m.value());
+            b.writeBoolean(m.restart());
+        }, b -> new ConfigResult(b.readUtf(), b.readBoolean(), b.readUtf(), b.readUtf(), b.readBoolean()), ConfigResult::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -330,6 +364,36 @@ public final class CineNetwork {
             ctx.get().enqueueWork(() -> {
                 if (sender != null) com.groid.cinematics.gear.armor.power.Powers.jet(sender, on);
             });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The server's settings and move damage, for the operator's settings screen ({@code /groid config}). */
+    public record ConfigData(java.util.List<com.groid.cinematics.core.config.ConfigSync.Entry> entries, boolean canEdit) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.core.config.client.ConfigClient.data(entries, canEdit)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The settings screen changes one setting (or, for {@code moves.*prefix}, every move under a prefix). */
+    public record ConfigSet(String path, String value) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                ServerPlayer p = ctx.get().getSender();
+                if (p == null) return;
+                var r = com.groid.cinematics.core.config.ConfigSync.apply(p, path, value);
+                CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new ConfigResult(path, r.ok(), r.message(), r.value(), r.restart()));
+                if (r.ok() && path.startsWith("moves.*")) com.groid.cinematics.core.config.ConfigSync.open(p);   // many lines moved at once: the screen is sent fresh
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** What came of a {@link ConfigSet}. */
+    public record ConfigResult(String path, boolean ok, String message, String value, boolean restart) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.core.config.client.ConfigClient.result(this)));
             ctx.get().setPacketHandled(true);
         }
     }

@@ -9,10 +9,13 @@ Two roots. Everything an operator uses lives under `/groid`; the only player com
 
 ## `/groid` (operators)
 
-Typing `/groid` alone prints the groups; tab completion shows the rest.
+Typing `/groid` (or `/groid config`) as a player opens the settings screen (`docs/SETTINGS_SCREEN.md`); from the console it prints the groups. Tab completion shows the rest.
 
 | Group | What it does | Code |
 |---|---|---|
+| *(none)* / `config` | the operator's settings screen: every setting and every move's damage, changed while the game runs | `core/config/ConfigSync` (server), `core/config/client/ConfigScreen` |
+| `moves set <move> <percent>` / `clear <move>` / `list [prefix]` / `reload` | move damage by command (tab completes the moves), saved to `config/groidcinematics-moves.json` | `gear/armor/power/MoveDamage` |
+| `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded; whether idle bosses do it themselves after 10 minutes | `core/command/BossReset` |
 | `scene stop` / `scene list` | stop / list every running scene | `CineCommand` |
 | `<boss> ...` | each boss's scenes and fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
 | `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |

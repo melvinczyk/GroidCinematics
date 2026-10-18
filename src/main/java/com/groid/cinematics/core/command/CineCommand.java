@@ -48,6 +48,23 @@ public final class CineCommand {
             ctx.getSource().sendSuccess(() -> Component.literal("/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)"), false);
             return 1;
         });
+        // the settings screen: /groid, /groid config
+        root.executes(ctx -> {
+            if (ctx.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+                com.groid.cinematics.core.config.ConfigSync.open(p);
+                return 1;
+            }
+            ctx.getSource().sendSuccess(() -> Component.literal("/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset..."), false);
+            return 1;
+        });
+        root.then(Commands.literal("config").executes(ctx -> {
+            if (!(ctx.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) {
+                ctx.getSource().sendFailure(Component.literal("The settings screen is for a player"));
+                return 0;
+            }
+            com.groid.cinematics.core.config.ConfigSync.open(p);
+            return 1;
+        }));
         var scene = Commands.literal("scene");
         scene.then(Commands.literal("stop").executes(ctx -> {
             int n = 0;

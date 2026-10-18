@@ -1888,6 +1888,7 @@ final class LoreShots {
         AutoShot.wait(100);
         cmd("gamerule doMobSpawning false", "gamemode survival", "tp @s 0.5 -60 0.5 180 10", "effect give @s minecraft:resistance 100000 4 true");
         AutoShot.wait(40);
+        cmd("groid moves set armor.orion.third 200", "groid moves list armor.orion");   // changed in game: Orion's shields at 200% (the others stay at 80)
         for (String look : new String[] {"paladin", "orion", "holy"}) {
             cmd("kill @e[type=minecraft:zombie]", "kill @e[type=!minecraft:player,type=!minecraft:zombie]",
                     "item replace entity @s armor.head with groidcinematics:" + look + "_helmet", "item replace entity @s armor.chest with groidcinematics:" + look + "_chestplate",
