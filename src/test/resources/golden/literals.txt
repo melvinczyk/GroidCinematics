@@ -1435,6 +1435,7 @@
 3	C
 1	C creative dig: destroyBlock=
 1	CARRIES .......... 
+1	CB3F55D3-645C-4F38-A497-9C13A33DB5CF
 1	CHATS
 1	CHATTY/STAY
 1	CLEAVE
@@ -3946,6 +3947,7 @@
 1	We're in the bit where I still help, just not happily.
 1	We're okay now. I haven't forgotten how you talked to me, though.
 1	We're past that.
+1	Weapon modifier
 1	Weapon: 
 1	Welcome back. I'll pretend that was on purpose.
 1	Welcome back. Your things are %s. I'd hurry.
@@ -8532,7 +8534,7 @@
 5	left_wing
 2	left_wing2
 3	legend
-22	legendary_monsters
+23	legendary_monsters
 14	legendary_monsters:annihilation_laser_charge
 3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
@@ -10801,7 +10803,7 @@
 2	soul_explosion
 2	soul_explosion_red
 1	soul_fx
-2	soul_great_sword
+3	soul_great_sword
 2	soul_hound
 1	soul_lantern
 7	soul_rider
