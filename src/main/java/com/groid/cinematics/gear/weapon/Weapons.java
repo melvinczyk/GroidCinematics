@@ -160,6 +160,16 @@ public final class Weapons {
         }
     }
 
+    /** The Soul Great Sword hits for 19 (the hand's 1 and the blade's 18), in place of the mod's own damage. */
+    @SubscribeEvent
+    public static void attributes(net.minecraftforge.event.ItemAttributeModifierEvent e) {
+        if (e.getSlotType() != net.minecraft.world.entity.EquipmentSlot.MAINHAND || !id(e.getItemStack()).getPath().equals("soul_great_sword")
+                || !id(e.getItemStack()).getNamespace().equals("legendary_monsters")) return;
+        e.removeAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        e.addModifier(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                java.util.UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF"), "Weapon modifier", 18, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+    }
+
     /** A blow struck with a boss weapon in hand: the form's own edge. */
     @SubscribeEvent
     public static void hurt(LivingHurtEvent e) {
