@@ -85,6 +85,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.openhand.HandMobs.init(bus);
         if (ModList.get().isLoaded("illageandspillage")) com.groid.cinematics.compat.illage.IllageCompat.init(bus);
         com.groid.cinematics.gear.armor.ArmorVariantRecipe.init(bus);
+        com.groid.cinematics.gear.armor.ApexSwapRecipe.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.gear.armor.GroidArmors.init(bus);
         if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.compat.mutantmonsters.MutantCompat.init(bus);
         if (ModList.get().isLoaded("mutantmore") && ModList.get().isLoaded("geckolib")) com.groid.cinematics.compat.mutantmore.MutantMoreCompat.init(bus);

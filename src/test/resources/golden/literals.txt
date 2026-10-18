@@ -4609,7 +4609,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-23	_
+24	_
 2	_1.png
 1	_1_found
 1	_1_front.png
@@ -4667,7 +4667,7 @@
 1	_sword
 1	_trophy
 1	_upgrade
-2	_upgrade_smithing_template
+4	_upgrade_smithing_template
 1	_ward.png
 1	_ward2.png
 1	_white
@@ -4937,9 +4937,10 @@
 1	anything hunting me
 1	anything in your hand
 1	apex
+1	apex_swap
 1	apolog
 1	apologies
-8	apotheosis
+9	apotheosis
 1	appear
 1	apple
 1	apply
@@ -5431,7 +5432,7 @@
 3	bored
 1	bored boring
 2	born
-7	boros
+8	boros
 1	boros_
 3	boros_breath
 2	boros_volley
@@ -6604,10 +6605,11 @@
 1	enemie
 2	enemies
 2	enemy
-9	enforcer
+13	enforcer
+2	enforcer_
 1	enforcer_boots
 1	enforcer_chestplate
-1	enforcer_hood
+2	enforcer_hood
 1	enforcer_leggings
 1	enforcer_skulls
 1	enforcer_slam
@@ -6930,6 +6932,7 @@
 8	flag
 2	flags
 1	flame
+1	flamed_upgrade_smithing_template
 1	flare
 5	flightTime
 1	flight_takeoff
@@ -7080,7 +7083,7 @@
 1	gaurd
 4	gear
 1	geburah
-11	geckolib
+12	geckolib
 3	gem
 1	gems
 4	generic.
@@ -7639,7 +7642,7 @@
 1	had a fight
 14	hadean
 1	hadean enforcer
-13	hadean_breathe
+16	hadean_breathe
 1	hadean_breathe:armored_beast
 1	hadean_breathe:ember
 1	hadean_breathe:ember#0
@@ -7783,7 +7786,7 @@
 2	helped
 1	helpin
 2	helping
-49	helvar
+50	helvar
 1	helvar.
 1	helvar:
 1	helvar:p_gate
@@ -7911,7 +7914,7 @@
 1	holding 
 1	hollow
 1	holm
-9	holy
+10	holy
 12	home
 3	homie
 2	homingDelay
@@ -8996,7 +8999,7 @@
 1	lute
 2	luv u
 1	luv you
-7	lux
+8	lux
 3	lux_fall
 1	lux_flat
 3	lux_rage
@@ -9537,7 +9540,7 @@
 2	mybro
 4	myself
 3	mythic
-3	mythic_material
+4	mythic_material
 8	n
 2	n:
 1	nThreads
@@ -9547,7 +9550,7 @@
 5	nah
 32	name
 1	named
-5	nameless
+6	nameless
 1	nameless_cleave
 2	nameless_guardian
 2	nameless_laser
@@ -9921,7 +9924,7 @@
 2	organize
 1	organized
 1	origin
-12	orion
+13	orion
 5	os.arch
 6	os.name
 10	ossuary
@@ -9933,7 +9936,7 @@
 2	our friendship
 1	our history
 1	our story
-8	ouros
+9	ouros
 1	ouros_
 2	ouros_cast
 2	ouros_storm
@@ -10002,7 +10005,7 @@
 2	paint
 2	pair
 4	pal
-27	paladin
+28	paladin
 1	paladin_arena
 1	paladin_arena.png
 1	paladin_backflip
@@ -10363,7 +10366,7 @@
 1	ready: survival at 
 4	real
 4	really
-5	realm
+6	realm
 1	realm_charge
 1	realm_emp
 2	realm_slam
