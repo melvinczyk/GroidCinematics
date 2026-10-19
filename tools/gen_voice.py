@@ -147,6 +147,14 @@ LINES = {
         'w_wisps': 'Even my defective wisps went to your side.',
         'w_allow': 'I allowed it to happen.',
         'w_see': 'I see everything. Still.',
+        # The Paladin's End (the opening once the Possessed Paladin is dead): from his throne, his memory of the paladin who held his castle
+        # against him, killed and sealed in his own armour; then he knows, and you are next
+        'w_castle': 'Your castle is mine, paladin. And so are you.',
+        'w_armour': 'Now wear your armour. Forever.',
+        'w_killed': 'You killed the paladin.',
+        'w_page': 'His page in my ledger is empty now.',
+        'w_name': 'I will write your name on it.',
+        'w_next': 'You are next.',
         # the Possessed Paladin's memory: his verdict on the warden who stood against him
         'p_gate': 'Keep your gate, warden. Forever.',
     },
@@ -576,6 +584,7 @@ MOOD = {
         'x_rise': 'menace', 'x_kingdom': 'h_rage', 'x_ledger': 'h_break',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
+        'w_castle': 'h_villain', 'w_armour': 'h_villain', 'w_killed': 'h_villain', 'w_page': 'h_villain', 'w_name': 'h_villain', 'w_next': 'h_villain',
     },
     # the Possessed Paladin: the curse reading its ledger (p_read), the man forcing a plea out (p_plea), the man taking his
     # name back (p_take), the ghost freed (p_free), the ghost's one warning (p_firm)
@@ -707,6 +716,9 @@ for _boss, _lines in BARKS.items():
 # what the TTS reads, where the subtitle's spelling would be misread
 SPOKEN = {
     'helvar': {
+        # the clone stopped dead inside the last sound of these (2026-10-18, the user: cut off): a held pause after lets the word ring out
+        'w_killed': 'You killed the paladin...',
+        'w_next': 'You are next...',
         'souls': 'Oh souls... become my flames once more.',
         'rest': 'And be entered, with the rest.',
         'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
@@ -721,6 +733,8 @@ PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 1
           # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
           ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
           ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
+          # the Paladin's End, 2026-10-18: takes that die away, not stopped dead in their last word (the user: cut off)
+          ('helvar', 'w_killed'): 6, ('helvar', 'w_next'): 6, ('helvar', 'w_castle'): 2,
           ('helvar', 'b_hurt1'): 6, ('helvar', 'b_hurt2'): 5, ('helvar', 'b_hurt3'): 3, ('helvar', 'b_idle1'): 2, ('helvar', 'b_idle2'): 4,
           ('helvar', 'b_idle3'): 2, ('helvar', 'b_idle4'): 0, ('helvar', 'b_kill1'): 1, ('helvar', 'b_kill2'): 5, ('helvar', 'b_kill3'): 0,
           ('helvar', 'b_low1'): 2, ('helvar', 'b_low2'): 0}

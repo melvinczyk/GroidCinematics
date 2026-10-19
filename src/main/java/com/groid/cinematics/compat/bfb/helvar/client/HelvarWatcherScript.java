@@ -298,7 +298,7 @@ public final class HelvarWatcherScript implements CineScript, HelvarStage.Acting
     private static final float THRONE_SCALE = 1.6F;
 
     /** A ribbon between two points that always faces the camera (vertical and slanted lines too: {@link Draw#strip} lies flat). */
-    private static void line(VertexConsumer vc, PoseStack pose, Vec3 cam, Vec3 p0, Vec3 p1, double w, int core, int edge) {
+    static void line(VertexConsumer vc, PoseStack pose, Vec3 cam, Vec3 p0, Vec3 p1, double w, int core, int edge) {
         Vec3 d = p1.subtract(p0);
         Vec3 side = d.cross(p0.add(p1).scale(0.5).subtract(cam));
         if (side.lengthSqr() < 1e-8) return;
@@ -308,7 +308,7 @@ public final class HelvarWatcherScript implements CineScript, HelvarStage.Acting
     }
 
     /** Nothing but him: a black floor at his feet and a black box round the whole stage. */
-    private static void blackout(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a) {
+    static void blackout(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 a) {
         var vc = buffers.getBuffer(net.minecraft.client.renderer.RenderType.debugQuads());
         int k = 0xFF000000;
         double r = 150, y0 = a.y + 0.02, y1 = a.y + r;
