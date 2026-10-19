@@ -36,6 +36,7 @@ public final class RoaringCompat {
                     com.groid.cinematics.compat.roaring.kaizo.KaizoParticles.BLIZZARD.get(), com.groid.cinematics.compat.roaring.kaizo.client.BlizzardParticle.Provider::new));
         });
         com.groid.cinematics.gear.armor.power.Powers.register("roaring", new RoaringPower());
+        com.groid.cinematics.gear.armor.power.Powers.register("kaizo", new KaizoPower());
         // the blade forged from what he leaves: his slashes
         net.minecraft.resources.ResourceLocation blade = new net.minecraft.resources.ResourceLocation("roaring", "roaring_blade_tool");
         com.groid.cinematics.gear.weapon.Weapons.register(blade, new RoaringBladeArt());
