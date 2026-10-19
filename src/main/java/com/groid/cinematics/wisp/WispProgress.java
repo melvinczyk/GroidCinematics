@@ -174,8 +174,14 @@ final class WispProgress {
         return false;
     }
 
+    static boolean beatenBy(ServerPlayer p, String id) {
+        return beaten(p, id);
+    }
+
     private static void markBeaten(ServerPlayer p, String id) {
         if (beaten(p, id)) return;
+        Entry en = roster().get(id);
+        if (en != null && en.tier == 4) WorldApex.record(p.getServer(), id);
         ListTag l = p.getPersistentData().getList(BEATEN, Tag.TAG_STRING);
         l.add(StringTag.valueOf(id));
         p.getPersistentData().put(BEATEN, l);
@@ -227,7 +233,7 @@ final class WispProgress {
         return p.getPersistentData().getList(FELLED, Tag.TAG_STRING);
     }
 
-    private static final String PAIMON_ID = "groidcinematics:paimon";
+    static final String PAIMON_ID = "groidcinematics:paimon";
 
     /** Apex bosses (tier 4 on the pack's roster) this player has not yet felled; 0 when they have them all (or the pack lists none). */
     static int apexLeft(ServerPlayer p) {

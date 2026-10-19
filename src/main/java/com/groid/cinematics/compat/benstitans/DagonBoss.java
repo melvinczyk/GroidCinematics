@@ -35,7 +35,7 @@ import java.util.WeakHashMap;
 public final class DagonBoss {
     public static final ResourceLocation DAGON = new ResourceLocation("benstitans", "dagonzilla");
     public static final ResourceLocation EVOLVED = new ResourceLocation("benstitans", "dagonzillaevolved");
-    private static final float HEALTH = 6000F;
+    private static final float HEALTH = 6000F, PHASE_TWO = 0.5F;
     private static final String BOSS = "GroidDagonBoss";
     private static final Set<LivingEntity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<LivingEntity, ServerBossEvent> BARS = new WeakHashMap<>();
@@ -95,7 +95,27 @@ public final class DagonBoss {
                 continue;
             }
             bar(level, m);
+            if (!isEvolved(m) && m instanceof net.minecraft.world.entity.Mob mob && m.getHealth() <= m.getMaxHealth() * PHASE_TWO) evolve(level, mob);
         }
+    }
+
+    /** Phase two: at half health Dagonzilla gives way to Evolved Dagonzilla where it stands, at the same fraction of the new body's health. */
+    private static void evolve(ServerLevel level, net.minecraft.world.entity.Mob old) {
+        net.minecraft.world.entity.EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(EVOLVED);
+        if (type == null || !(type.create(level) instanceof net.minecraft.world.entity.Mob next)) return;
+        TRACKED.remove(old);
+        next.getPersistentData().putBoolean(BOSS, true);                    // so onJoin leaves its health alone
+        next.moveTo(old.getX(), old.getY(), old.getZ(), old.getYRot(), old.getXRot());
+        AttributeInstance hp = next.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null && hp.getBaseValue() < HEALTH) hp.setBaseValue(HEALTH);
+        next.setHealth(next.getMaxHealth() * PHASE_TWO);
+        next.setPersistenceRequired();
+        next.setTarget(old.getTarget());
+        level.addFreshEntity(next);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, old.getX(), old.getY() + old.getBbHeight() * 0.5, old.getZ(), 3, old.getBbWidth() * 0.3, old.getBbHeight() * 0.2, old.getBbWidth() * 0.3, 0);
+        level.playSound(null, old.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 12F, 0.5F);
+        dropBar(old);
+        old.discard();
     }
 
     private static void bar(ServerLevel level, LivingEntity m) {

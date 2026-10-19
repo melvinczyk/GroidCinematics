@@ -9,4 +9,9 @@ public final class ApexGate {
     public static int apexLeft(ServerPlayer p) {
         return WispProgress.apexLeft(p);
     }
+
+    /** Apex bosses nobody on the world has felled yet (anyone's kills count): the lock every Mythic waits on. */
+    public static int worldApexLeft(net.minecraft.server.MinecraftServer server) {
+        return WorldApex.left(server);
+    }
 }

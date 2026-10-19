@@ -19,9 +19,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Dagonzilla's natural rising: only once a Tremorzilla has fallen and woken it ({@link DagonAwake}), Overworld, around a
- * survival player far from spawn, off in the deep ocean. Never a second within 1024 blocks. (The bible's "every Apex fallen" lock
- * waits for the world ledger; until then the Fledgling's death is the key.)
+ * Dagonzilla's natural rising: only once a Tremorzilla has fallen and woken it ({@link DagonAwake}) AND every Apex boss has fallen on the world ({@link com.groid.cinematics.wisp.ApexGate#worldApexLeft}), Overworld, around a
+ * survival player far from spawn, off in the deep ocean. Never a second within 1024 blocks.
  */
 public final class DagonSpawner {
     private DagonSpawner() {}
@@ -31,7 +30,7 @@ public final class DagonSpawner {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
         if (level.getGameTime() % 1200 != 900) return;
         int chance = CineConfig.DAGONZILLA_SPAWN_CHANCE.get();
-        if (chance <= 0 || !DagonAwake.isAwake(level) || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) return;
+        if (chance <= 0 || !DagonAwake.isAwake(level) || com.groid.cinematics.wisp.ApexGate.worldApexLeft(level.getServer()) > 0 || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) return;
         double min = CineConfig.DAGONZILLA_SPAWN_DISTANCE.get();
         BlockPos spawn = level.getSharedSpawnPos();
         for (ServerPlayer p : level.players()) {
