@@ -101,7 +101,9 @@ final class WispProgress {
     static synchronized java.util.Map<String, Entry> roster() {
         if (roster != null) return roster;
         roster = new java.util.LinkedHashMap<>();
-        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("server_scripts").resolve("boss_rewards.js");
+        java.nio.file.Path dir = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("server_scripts");
+        java.nio.file.Path f = dir.resolve("a_boss_roster.js");                                           // the roster's own file; older packs kept the tables in boss_rewards.js
+        if (!java.nio.file.Files.exists(f)) f = dir.resolve("boss_rewards.js");
         try {
             String js = java.nio.file.Files.readString(f, java.nio.charset.StandardCharsets.UTF_8);
             var pat = java.util.regex.Pattern.compile("'([^']+)'\\s*:\\s*(\\d+)");                        // 'mod:entity': tier,
@@ -225,11 +227,13 @@ final class WispProgress {
         return p.getPersistentData().getList(FELLED, Tag.TAG_STRING);
     }
 
+    private static final String PAIMON_ID = "groidcinematics:paimon";
+
     /** Apex bosses (tier 4 on the pack's roster) this player has not yet felled; 0 when they have them all (or the pack lists none). */
     static int apexLeft(ServerPlayer p) {
         sync(p);
         int n = 0;
-        for (Entry e : roster().values()) if (e.tier == 4 && !beaten(p, e.id)) n++;
+        for (Entry e : roster().values()) if (e.tier == 4 && !PAIMON_ID.equals(e.id) && !beaten(p, e.id)) n++;   // Paimon is an apex fought before the Mansion: PaimonGate holds that door, so he is not in the count that opens it
         return n;
     }
 
