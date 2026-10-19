@@ -9,15 +9,24 @@ import software.bernie.geckolib.model.GeoModel;
 
 public final class PaimonModel extends GeoModel<PaimonEntity> {
    private static final ResourceLocation MODEL = PaimonContent.id("geo/paimon.geo.json");
-   private static final ResourceLocation TEXTURE = PaimonContent.id("textures/entity/paimon.png");
    private static final ResourceLocation ANIMATIONS = PaimonContent.id("animations/paimon.animation.json");
+
+   private final ResourceLocation texture;
+
+   public PaimonModel() {
+      this("paimon");
+   }
+
+   public PaimonModel(String texture) {
+      this.texture = PaimonContent.id("textures/entity/" + texture + ".png");
+   }
 
    public ResourceLocation getModelResource(PaimonEntity entity) {
       return MODEL;
    }
 
    public ResourceLocation getTextureResource(PaimonEntity entity) {
-      return TEXTURE;
+      return this.texture;
    }
 
    public ResourceLocation getAnimationResource(PaimonEntity entity) {

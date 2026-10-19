@@ -1989,9 +1989,9 @@ final class LoreShots {
         shot("paimon_true_front.png", "tp @s 0.5 -56.5 3.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
         shot("paimon_true_side.png", "tp @s 8.5 -57 9.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
         shot("paimon_true_back.png", "tp @s 0.5 -56.5 21.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
-        cmd("kill @e[type=!player]", "summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}");
+        cmd("kill @e[type=!player]", "summon groidcinematics:paimon_echo 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}");
         AutoShot.wait(60);
-        shot("paimon_echo_front.png", "tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 10);
+        shot("paimon_echo_front.png", "tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon_echo,limit=1] eyes", 10);
         cmd("kill @e[type=!player]");
         if (bodyOnly) return;
         // the fight: the True Paimon against you (survival, unhurt by resistance), each of his twelve workings in turn, three frames of each
@@ -2021,7 +2021,7 @@ final class LoreShots {
         cmd("groid altar call");
         AutoShot.wait(140);
         shot("paimon_echo_called.png", "tp @s 24.5 -53 0.5 facing 8.5 -57 0.5", 40);
-        shot("paimon_echo_close.png", "tp @s 16.5 -56 4.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes", 40);
+        shot("paimon_echo_close.png", "tp @s 16.5 -56 4.5 facing entity @e[type=groidcinematics:paimon_echo,limit=1] eyes", 40);
         cmd("groid paimon status", "groid altar status");
         AutoShot.wait(20);
         cmd("groid altar end");

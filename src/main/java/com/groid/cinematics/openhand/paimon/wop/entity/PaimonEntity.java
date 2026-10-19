@@ -69,7 +69,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class PaimonEntity extends PathfinderMob implements GeoEntity {
+public class PaimonEntity extends PathfinderMob implements GeoEntity {
    public static final int IDLE = 0;
    public static final int SWIPE = 1;
    public static final int LUNGE = 2;

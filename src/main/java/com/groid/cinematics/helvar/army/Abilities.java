@@ -147,8 +147,8 @@ public final class Abilities {
         }
         if (!(dead instanceof Mob m) || !helvars(m) || m instanceof HostEntities.Ephemeral) return;
         CompoundTag t = m.getPersistentData();
-        // his ledger takes the soul back (bearers and rogues write their own: Bearers, RogueSummon)
-        if (!t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);
+        // his ledger takes the soul back, and only of the undead (Paimon, the Hand and anything living is never entered) (bearers and rogues write their own: Bearers, RogueSummon)
+        if (m.getMobType() == net.minecraft.world.entity.MobType.UNDEAD && !t.getBoolean(Bearers.TAG) && !t.getBoolean(com.groid.cinematics.helvar.RogueSummon.TAG)) Bearers.ledger(level, m, CineNetwork.LedgerWrite.KEPT);
         if (e.getSource().getEntity() instanceof ServerPlayer hunter && !(m instanceof HostEntities.Ephemeral)) SoulRiders.heat(hunter, "standard".equals(t.getString(Units.KIND)) ? CineConfig.HEAT_STANDARD.get() : CineConfig.HEAT_KILL.get());
         if ("standard".equals(t.getString(Units.KIND))) {
             ServerPlayer by = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
