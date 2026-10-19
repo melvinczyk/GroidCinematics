@@ -48,6 +48,8 @@ public final class CapRules {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final long CHECK_NANOS = 3_000_000_000L;
     private static volatile Map<ResourceLocation, Rule> rules = Map.of();
+    /** Ids of {@link CapBosses} already offered to this file: one added to the list later is put in once, and stays removed if removed. */
+    private static final java.util.Set<String> seeded = new java.util.LinkedHashSet<>();
     private static boolean loadedOnce;
     private static long lastCheck, lastModified = -1;
 
@@ -92,8 +94,11 @@ public final class CapRules {
         Map<ResourceLocation, Rule> now = new LinkedHashMap<>();
         try {
             if (!Files.exists(file)) {
-                for (CapBosses.Boss b : CapBosses.ALL)
+                seeded.clear();
+                for (CapBosses.Boss b : CapBosses.ALL) {
                     now.put(new ResourceLocation(b.id()), new Rule(b.label(), true, b.hit(), true, 20, b.perSecond()));
+                    seeded.add(b.id());
+                }
                 rules = Collections.unmodifiableMap(now);
                 save();
                 return;
@@ -111,8 +116,19 @@ public final class CapRules {
                         o.has("window_ticks") ? Math.max(1, o.get("window_ticks").getAsInt()) : NEW.windowTicks(),
                         o.has("max_per_window") ? Math.max(0, o.get("max_per_window").getAsDouble()) : NEW.maxPerWindow()));
             }
+            seeded.clear();
+            if (root != null && root.has("seeded")) root.getAsJsonArray("seeded").forEach(x -> seeded.add(x.getAsString()));
+            else for (CapBosses.Boss b : CapBosses.ALL) if (!b.id().equals("groidcinematics:paimon")) seeded.add(b.id());   // a file from before the list was tracked
+            boolean added = false;
+            for (CapBosses.Boss b : CapBosses.ALL) {
+                if (!seeded.add(b.id())) continue;
+                added = true;
+                ResourceLocation id = new ResourceLocation(b.id());
+                if (!now.containsKey(id)) now.put(id, new Rule(b.label(), true, b.hit(), true, 20, b.perSecond()));
+            }
             rules = Collections.unmodifiableMap(now);
-            lastModified = Files.getLastModifiedTime(file).toMillis();
+            if (added) save();
+            else lastModified = Files.getLastModifiedTime(file).toMillis();
         } catch (IOException | RuntimeException e) {
             GroidCinematics.LOG.warn("[caps] {} could not be read ({}): the caps in force stay as they were", file.getFileName(), e.toString());
         }
@@ -135,6 +151,9 @@ public final class CapRules {
             bosses.add(id.toString(), o);
         });
         root.add("bosses", bosses);
+        com.google.gson.JsonArray seen = new com.google.gson.JsonArray();
+        seeded.forEach(seen::add);
+        root.add("seeded", seen);
         try {
             Files.writeString(file(), GSON.toJson(root));
             lastModified = Files.getLastModifiedTime(file()).toMillis();

@@ -24,7 +24,8 @@ public final class CapBosses {
             new Boss("block_factorys_bosses:sandworm", "sandworm", "Sandworm (Sirok)", 890, 890),
             new Boss("eeeabsmobs:realm_warden", "realm_warden", "Realm Warden", 1040, 1040),
             new Boss("eeeabsmobs:nameless_guardian", "nameless_guardian", "Nameless Guardian", 880, 880),
-            new Boss("ydtwo:twisted_warden", "twisted_warden", "Twisted Warden", 805, 805));
+            new Boss("ydtwo:twisted_warden", "twisted_warden", "Twisted Warden", 805, 805),
+            new Boss("groidcinematics:paimon", "paimon", "Paimon", 700, 700));   // the True Paimon only: his Echo is its own entity (paimon_echo) and is not capped
 
     private CapBosses() {}
 }

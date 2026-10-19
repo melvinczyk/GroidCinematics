@@ -3196,6 +3196,7 @@
 9	PRAISE
 4	PROUD
 1	Page 
+1	Paimon
 1	Paimon - Hard Spar
 1	Paimon - Spar
 1	Paimon Entropy rendering failed. /paimonvfx reload retries; /paimonvfx status shows details.
@@ -7658,7 +7659,7 @@
 3	groidcinematics:mutant_soul_knight
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
-2	groidcinematics:paimon
+4	groidcinematics:paimon
 1	groidcinematics:paimon.beam
 1	groidcinematics:paimon.beam_charge
 1	groidcinematics:paimon.blade_draw
@@ -10084,7 +10085,7 @@
 1	pack_leave_
 3	paddle
 1	pages
-9	paimon
+10	paimon
 3	paimon.
 2	paimonStrength
 2	paimon_ash
@@ -10911,6 +10912,7 @@
 1	see you
 1	see you later
 1	see you soon
+3	seeded
 1	seek
 2	seeker_drone
 1	seems
