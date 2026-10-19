@@ -44,3 +44,10 @@ Titans are forces of nature, never speak, were here first (bible III.2.8). So Da
 - `compat/benstitans`: `DagonBoss` (size event, 6000 health, boss bar), `client/DagonRender` (draw scale), `DagonSpawner` (only once awake; deep ocean, 200 to 260 blocks off, 1 in 600 a minute), `/groid dagon spawn|awake|hp|kill`. Config `dagonzilla_scale` (6.0), `dagonzilla_spawn_distance`, `dagonzilla_spawn_chance`.
 - Not done: the "every Apex dead" lock (no world ledger in code yet; the Fledgling's death is the key); Evolved Dagonzilla as a scripted phase two (Ben's Titans' own unlock decides it); Dagonzilla cutscenes and drops.
 - Not tested in game. The tail parts (`DagonzillaPartEntity`) are placed by Ben's Titans at unscaled offsets, so at 6x their hitboxes may sit too close to the body.
+
+## Phase two and the lock (0.91.2)
+
+- The "every Apex dead" lock is built: `wisp/WorldApex` (saved data `groid_world_apex`) records every tier-4 roster boss anyone fells (Paimon excluded, as in `WispProgress.apexLeft`); online players' own records are folded in on read. `ApexGate.worldApexLeft(server)` is the count left.
+- `DagonSpawner` now needs `DagonAwake` (a Tremorzilla has fallen) AND `worldApexLeft == 0`.
+- Phase two: at 50% health `DagonBoss.evolve` swaps Dagonzilla for Evolved Dagonzilla in place (same target, Evolved at 50% of its own 6000), with a blast and roar. Spawn egg, `/summon`, Titan Summoner and its disc are left as Ben's Titans has them (testing sources, not gated).
+- Not tested in game.
