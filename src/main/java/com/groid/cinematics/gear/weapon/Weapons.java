@@ -129,6 +129,13 @@ public final class Weapons {
         return true;
     }
 
+    /** A weapon whose item's own use is not kept ({@link WeaponArt#itemUse}): it is never begun (the Soul Great Sword's parry). */
+    @SubscribeEvent
+    public static void useStart(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Start e) {
+        WeaponArt art = art(e.getItem());
+        if (art != null && !art.itemUse()) e.setCanceled(true);
+    }
+
     /** Swap hands with a weapon of forms in the main hand: it turns to its next form instead. */
     @SubscribeEvent
     public static void swap(LivingSwapItemsEvent.Hands e) {
@@ -188,6 +195,8 @@ public final class Weapons {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || !p.isAlive()) return;
         ItemStack stack = p.getMainHandItem();
         WeaponArt art = art(stack);
-        if (art != null) art.held(p, stack, form(stack), Powers.use(p));
+        if (art == null) return;
+        if (!art.itemUse() && p.isUsingItem() && p.getUseItem() == stack) p.stopUsingItem();
+        art.held(p, stack, form(stack), Powers.use(p));
     }
 }

@@ -58,9 +58,9 @@ public final class LegendaryCompat {
         // the Soul Great Sword in its two states (the mod's own model; the Omen's red and lit), at the mod's own size in a player's hands
         com.groid.cinematics.gear.weapon.client.WeaponModels.json(new ResourceLocation("legendary_monsters", "soul_great_sword"),
                 com.groid.cinematics.GroidCinematics.id("item/weapon/soul_great_sword"), com.groid.cinematics.GroidCinematics.id("item/weapon/soul_great_sword_omen"));
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#0", "minecraft:soul_lantern", "minecraft:anvil");
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#1", "minecraft:redstone_torch", "minecraft:arrow");
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:knights_sword#0", "minecraft:iron_sword", "minecraft:iron_chain");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#0", "legendary_monsters:purified_soul|minecraft:soul_lantern", "legendary_monsters:eye_of_soul|minecraft:anvil");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:soul_great_sword#1", "legendary_monsters:corrupted_soul|minecraft:redstone_torch", "legendary_monsters:ancient_spike|minecraft:arrow");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:knights_sword#0", "legendary_monsters:knights_sword_blade_half|minecraft:iron_sword", "legendary_monsters:soul_candle|minecraft:iron_chain");
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.paladin.client.PaladinClientEvents.class);
         if (net.minecraftforge.fml.ModList.get().isLoaded("geckolib")) com.groid.cinematics.compat.legendary.obliterator.hunt.client.HuntRenderer.register(modBus);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {

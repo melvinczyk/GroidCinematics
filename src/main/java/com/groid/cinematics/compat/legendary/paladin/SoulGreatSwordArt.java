@@ -13,7 +13,8 @@ import static com.groid.cinematics.compat.legendary.paladin.PaladinMoves.WEIGHT;
 import static com.groid.cinematics.compat.legendary.paladin.PaladinMoves.beat;
 
 /**
- * <b>The Soul Great Sword</b>, the Possessed Paladin's own (the item's own parry and phantom daggers give way to his moves), in the two
+ * <b>The Soul Great Sword</b>, the Possessed Paladin's own (the item's own parry and phantom daggers give way to his moves, and it is never
+ * raised to parry), in the two
  * states he fights in: swap hands (F) turns it from one to the other. Each move is one of his, with his own clip on the holder
  * (retargeted, a quarter quicker) and his own beats at that pace (his tick in a comment, ours from {@link PaladinMoves#beat}).
  * <ul>
@@ -23,7 +24,6 @@ import static com.groid.cinematics.compat.legendary.paladin.PaladinMoves.beat;
  * <li>Fractured Omen (red, his second phase, the blade burning with red souls): <b>Double Slash Slam</b> (his double_slash_end): two
  * dashing cuts, then the overhead slam down a line of soul pillars. <b>Phantom Daggers</b> (sneak; his throw_double): three volleys of red
  * daggers, which come back to the hand.</li>
- * <li>Always: its blows cut deeper; in the Omen they drink what they cut.</li>
  * </ul>
  */
 public final class SoulGreatSwordArt extends WeaponArt {
@@ -58,14 +58,8 @@ public final class SoulGreatSwordArt extends WeaponArt {
     }
 
     @Override
-    public float strike(ServerPlayer p, ItemStack weapon, int form, LivingEntity v, float amount) {
-        if (form == OMEN) {
-            p.heal(amount * 0.1F);
-            Vec3 at = v.getBoundingBox().getCenter();
-            p.serverLevel().sendParticles(PaladinMoves.particle("ghostly_soul_red", ParticleTypes.SOUL_FIRE_FLAME), at.x, at.y, at.z, 4, 0.3, 0.4, 0.3, 0.02);
-            return amount * 1.5F;
-        }
-        return amount * 1.25F;
+    public boolean itemUse() {
+        return false;
     }
 
     @Override

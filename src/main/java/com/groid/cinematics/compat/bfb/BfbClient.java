@@ -49,8 +49,8 @@ final class BfbClient {
                         new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + ".png"), new ResourceLocation("block_factorys_bosses", tex + "_phase2.png")},
                         new ResourceLocation[] {new ResourceLocation("block_factorys_bosses", tex + "_emissive.png"),
                                 new ResourceLocation("block_factorys_bosses", tex + "_phase2_emissive.png")}));
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#0", "minecraft:blaze_powder", "minecraft:anvil");
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#1", "minecraft:echo_shard", "minecraft:trident");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#0", "block_factorys_bosses:large_sword|minecraft:blaze_powder", "block_factorys_bosses:anchor|minecraft:anvil");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("block_factorys_bosses:knight_sword#1", "block_factorys_bosses:dagger|minecraft:echo_shard", "block_factorys_bosses:kraken_trident_item|minecraft:trident");
     }
 
     static void init(IEventBus modBus) {
