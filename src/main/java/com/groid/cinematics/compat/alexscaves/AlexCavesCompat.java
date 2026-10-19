@@ -34,6 +34,7 @@ public final class AlexCavesCompat {
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxFight.class);
         CineCommand.branch(LuxCommands::register);
         MinecraftForge.EVENT_BUS.register(TremorBoss.class);
+        TremorBoss.registerTitan();
         MinecraftForge.EVENT_BUS.register(TremorAttacks.class);
         MinecraftForge.EVENT_BUS.register(TremorSpawner.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.tremorzilla.TremorEgg.class);

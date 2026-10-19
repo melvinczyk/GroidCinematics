@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.alexscaves.tremorzilla.client;
 
 import com.groid.cinematics.cinema.client.CineFx;
-import com.groid.cinematics.cinema.client.CineHud;
 import com.groid.cinematics.cinema.client.CineScript;
 import com.groid.cinematics.cinema.client.CineSound;
 import com.groid.cinematics.cinema.client.SceneCtx;
@@ -14,7 +13,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
@@ -28,7 +26,7 @@ import org.lwjgl.opengl.GL11;
  * before it is drawn in. Without Ben's Titans two plain eyes stand in.
  */
 public final class AwakenScript implements CineScript {
-    private static final int EYE = 0x3AE8FF, EYE_HOT = 0xE8FFFF, TITLE = 0x7FEFFF, TITLE_EDGE = 0x0A3A5A;
+    private static final int EYE = 0x3AE8FF, EYE_HOT = 0xE8FFFF;
     private final TremorBeats.Awaken a = new TremorBeats.Awaken();
     private final boolean titans = ModList.get().isLoaded("benstitans");
     @Nullable private net.minecraft.client.CloudStatus cloudsWere;
@@ -87,30 +85,27 @@ public final class AwakenScript implements CineScript {
                 clouds.set(net.minecraft.client.CloudStatus.OFF);
             }
             CineFx.fade(1F, 1F);
-            CineSound.flat("minecraft:ambient.cave", 1F, 0.5F);
+            CineSound.flat("alexscaves:nuclear_explosion_rumble", 0.7F, 0.5F);
         }
         if (t == 4) CineFx.fade(0F, 0.08F);
         if (t == a.rumble) {
-            CineSound.flat("minecraft:entity.warden.emerge", 0.6F, 0.4F);
+            CineSound.flat(titans ? "benstitans:dagonzilla_stomp" : "alexscaves:tremorzilla_stomp", 1F, 0.45F);
             CineFx.shake(c.anchor, 400, 0.25F, 40);
         }
-        if (t >= a.rumble && t % 30 == 10) CineSound.flat("minecraft:entity.warden.heartbeat", 0.9F, 0.35F);
-        if (t == a.eye1) CineSound.flat("minecraft:block.respawn_anchor.charge", 0.6F, 0.4F);
+        // its footfalls, far under the sea floor
+        if (t >= a.rumble && t % 30 == 10) CineSound.flat(titans ? "benstitans:dagonzilla_stomp" : "alexscaves:tremorzilla_stomp", 0.8F, 0.35F);
+        if (t == a.eye1) CineSound.flat(titans ? "benstitans:dagonzilla_charge_normal" : "alexscaves:tremorzilla_charge_normal", 0.7F, 0.5F);
         if (t == a.eye2) {
             CineFx.shake(c.anchor, 400, 0.6F, 24);
-            CineSound.flat("minecraft:entity.elder_guardian.curse", 1.0F, 0.3F);
-            if (titans) CineSound.flat("benstitans:dagonzilla_idle", 1F, 0.7F);
+            CineSound.flat(titans ? "benstitans:dagonzilla_charge_almost_complete" : "alexscaves:tremorzilla_charge_complete", 0.8F, 0.5F);
+            CineSound.flat(titans ? "benstitans:dagonzilla_idle" : "alexscaves:tremorzilla_idle", 1F, titans ? 0.7F : 0.45F);
         }
-        if (t == a.narrow && titans) {
-            // its own roar, Ben's Titans'
-            CineSound.flat("benstitans:dagonzilla_roar", 1F, 0.85F);
+        if (t == a.narrow) {
+            // its own roar, Ben's Titans' (without it, a Tremorzilla's, deeper)
+            CineSound.flat(titans ? "benstitans:dagonzilla_roar" : "alexscaves:tremorzilla_roar", 1F, titans ? 0.85F : 0.5F);
             CineFx.shake(c.anchor, 400, 1.0F, 50);
         }
-        if (t == a.title) {
-            CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.tremor.awaken"), Component.translatable("cine.groidcinematics.tremor.awaken.sub"),
-                    TITLE, TITLE_EDGE, 30, 50, 30, 2.6F));
-            CineSound.sting();
-        }
+        // no name over it: what woke is kept a secret
         if (t == a.end - 16) CineFx.fade(1F, 0.08F);
     }
 

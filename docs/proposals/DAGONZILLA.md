@@ -51,3 +51,12 @@ Titans are forces of nature, never speak, were here first (bible III.2.8). So Da
 - `DagonSpawner` now needs `DagonAwake` (a Tremorzilla has fallen) AND `worldApexLeft == 0`.
 - Phase two: at 50% health `DagonBoss.evolve` swaps Dagonzilla for Evolved Dagonzilla in place (same target, Evolved at 50% of its own 6000), with a blast and roar. Spawn egg, `/summon`, Titan Summoner and its disc are left as Ben's Titans has them (testing sources, not gated).
 - Not tested in game.
+
+## Size, hitboxes, the titan fight (0.92.0)
+
+- `dagonzilla_size` 3.5 (was `dagonzilla_scale` 6.0; renamed so old configs take the new size).
+- Its tail parts (sized already by `DagonBoss.onSize`, they share its type) are placed at its size by `compat/titanmixin/Dagonzilla(Evolved)PartsMixin`.
+- Its walk cycle is stretched by its size (`Dagonzilla(Evolved)ModelMixin`, through `client/DagonRender.stretch`), so its steps match the ground it covers.
+- The titan rules (`core/titan/Titans`, see `docs/TREMORZILLA_FIGHT.md`): leg hitboxes and footfalls (55, 70 Evolved), the armored hide
+  with the spines its soft place (more while it charges or fires), 24 strain to break a leg. Its own Ben's Titans attacks are unchanged.
+- The eyes scene (`tremor_awaken`) has no title, and its sounds are Ben's Titans' own (Dagonzilla's footfalls, charge, idle, roar).

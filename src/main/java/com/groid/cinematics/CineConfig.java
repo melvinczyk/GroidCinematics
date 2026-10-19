@@ -245,8 +245,8 @@ public final class CineConfig {
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);
         TREMORZILLA = b.comment("The Tremorzilla as an apex boss: every wild adult is the boss form, bigger, faster in water, with a normal and an",
                 "Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).").define("tremorzilla", true);
-        TREMORZILLA_SCALE = b.comment("How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.").defineInRange("tremorzilla_scale", 3.5, 1.0, 8.0);
-        DAGONZILLA_SCALE = b.comment("How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it. Bigger than the boss Tremorzilla.").defineInRange("dagonzilla_scale", 6.0, 1.0, 12.0);
+        TREMORZILLA_SCALE = b.comment("How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own (its legs, tail and stride with it).").defineInRange("tremorzilla_size", 2.0, 1.0, 8.0);
+        DAGONZILLA_SCALE = b.comment("How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it (its legs, tail and stride with it). Bigger than the boss Tremorzilla.").defineInRange("dagonzilla_size", 3.5, 1.0, 12.0);
         DAGONZILLA_SPAWN_DISTANCE = b.comment("Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.").defineInRange("dagonzilla_spawn_distance", 5000, 0, 1000000);
         DAGONZILLA_SPAWN_CHANCE = b.comment("Each minute, each eligible player has a 1 in this chance of Dagonzilla rising near them once it is awake (0 turns natural spawns off).").defineInRange("dagonzilla_spawn_chance", 600, 0, 1000000);
         TREMORZILLA_SPAWN_DISTANCE = b.comment("Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.").defineInRange("tremorzilla_spawn_distance", 5000, 0, 1000000);
