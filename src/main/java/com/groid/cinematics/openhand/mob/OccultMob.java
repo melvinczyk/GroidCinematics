@@ -96,7 +96,7 @@ public abstract class OccultMob extends Monster implements GeoEntity {
      * caps and heat do not apply, and they are not his kept. Anything of this mod's that is not Helvar's must pass here first ({@code Abilities#helvars}).
      */
     public static boolean isHand(Entity e) {
-        return e instanceof OccultMob || e.getPersistentData().getBoolean(TAG) || HIEROPHANT.equals(e.getType().getDescriptionId());
+        return e instanceof OccultMob || e instanceof com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity || e.getPersistentData().getBoolean(TAG) || HIEROPHANT.equals(e.getType().getDescriptionId());
     }
 
     public static AttributeSupplier.Builder stats(double hp, double armor, double damage, double speed) {

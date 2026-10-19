@@ -9,13 +9,15 @@ Repo `github.com/melvinczyk/GroidCinematics`, branch `master`, version `gradle.p
 - **Branch for every change.** Start: `git fetch origin && git switch -c claude/<task> origin/master`. When finished: `./gradlew build`, bump
   `mod_version` (never reuse a released one), merge into `master` (`git switch master && git pull --ff-only && git merge --no-ff claude/<task>`), build again, `git push`,
   then tag `git tag -a v<ver> -m "Groid Cinematics <ver>" && git push origin v<ver>`.
+- Avoid making new worktrees, prefer making a new branch.
+- At the end of every main fix, always merge back into master, always do this but if there are conflicts then notify the user.
 - **Ask with options.** When a choice is the user's, ask it up front with AskUserQuestion, batching every open question into one call with concrete
   options. Fewer round trips, fewer messages.
 - **Models, textures, animations, cinematics: check Blockbench first.** Before that kind of work, check that the Blockbench MCP plugin is up on
   port 3000 (`Test-NetConnection localhost -Port 3000`, or `tools/bb_mcp.py`). If it is not, ask the user to open it.
 - Never push to or change the Groid server unattended. Copying the jar into the pack instance is a pack change: ask first.
 - Boss mods are optional: their code lives only in `compat/<mod>`, gated by `ModList.isLoaded`; the base mod must load without them.
-- Do not invent lore. Canon is `lore/GROID_LORE_BIBLE.md` (read it when a task touches story or dialogue) and the mods' own dialogue.
+- Do not invent lore unless asked but if you are asked you must reference the lore bible. Canon is `lore/GROID_LORE_BIBLE.md` (read it when a task touches story or dialogue) and the mods' own dialogue.
 - Small, targeted changes; follow the existing pattern next to the code you touch. Do not rewrite working code without a reason.
 - No music during scenes. Generated voice/timing data is regenerated with `tools/gen_voice.py`, never hand-edited (Modal: one container, L4, few takes).
 - Do not kill arbitrary Java processes; find the dev client's PID first. Delete sync-conflict copies (`X 2.java`) before building.

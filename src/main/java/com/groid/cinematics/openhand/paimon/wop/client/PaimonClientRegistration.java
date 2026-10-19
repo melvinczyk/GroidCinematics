@@ -16,5 +16,6 @@ public final class PaimonClientRegistration {
    @SubscribeEvent
    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
       event.registerEntityRenderer(PaimonContent.paimon(), PaimonRenderer::new);
+      event.registerEntityRenderer(PaimonContent.paimonEcho(), (c) -> new PaimonRenderer(c, new PaimonModel("paimon_echo")));
    }
 }

@@ -16,7 +16,11 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
    public PaimonRenderer(EntityRendererProvider.Context context) {
-      super(context, new PaimonModel());
+      this(context, new PaimonModel());
+   }
+
+   public PaimonRenderer(EntityRendererProvider.Context context, PaimonModel model) {
+      super(context, model);
       this.withScale(1.75F);
       this.shadowRadius = 0.65F;
    }

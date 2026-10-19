@@ -129,7 +129,7 @@ public final class PaimonGate {
     /** Raises a Paimon (True or an Echo) out of ash at a point, in the world, and returns it. */
     public static PaimonEntity raise(ServerLevel level, Vec3 at, boolean isTrue) {
         if (!exists()) return null;
-        PaimonEntity p = PaimonContent.paimon().create(level);
+        PaimonEntity p = (isTrue ? PaimonContent.paimon() : PaimonContent.paimonEcho()).create(level);
         if (p == null) return null;
         p.moveTo(at.x, at.y, at.z, level.random.nextFloat() * 360, 0);
         p.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(at)), MobSpawnType.EVENT, null, null);
