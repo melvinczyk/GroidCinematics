@@ -8840,6 +8840,7 @@
 2	left_wing2
 3	legend
 22	legendary_monsters
+1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
@@ -8865,7 +8866,6 @@
 1	legendary_monsters:powerful_sword_impact2
 1	legendary_monsters:purified_soul|minecraft:soul_lantern
 1	legendary_monsters:resurrected_knight
-1	legendary_monsters:sharp_sai|minecraft:arrow
 1	legendary_monsters:soul_candle|minecraft:iron_chain
 2	legendary_monsters:soul_fly
 3	legendary_monsters:soul_great_sword
