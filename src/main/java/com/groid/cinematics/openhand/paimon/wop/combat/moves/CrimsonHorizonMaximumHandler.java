@@ -252,7 +252,7 @@ public final class CrimsonHorizonMaximumHandler extends PaimonMove {
                }
             }
 
-            if (inside && player.hurt(this.boss.damageSources().mobAttack(this.boss), 9.0F)) {
+            if (inside && PaimonHitboxes.hurt(this.boss, player, 9.0F)) {
                this.satelliteNextHit.put(player.getUUID(), this.tick + 10);
             }
          }
@@ -269,7 +269,7 @@ public final class CrimsonHorizonMaximumHandler extends PaimonMove {
          if (this.tick >= next) {
             Vec3 center = player.position().add(0.0D, (double)player.getBbHeight() * 0.5D, 0.0D);
             double allowed = 4.25D + (double)player.getBbWidth() * 0.55D;
-            if (distanceToSegmentSqr(center, this.finalOrigin, this.finalPoint) <= allowed * allowed && player.hurt(this.boss.damageSources().mobAttack(this.boss), 18.0F)) {
+            if (distanceToSegmentSqr(center, this.finalOrigin, this.finalPoint) <= allowed * allowed && PaimonHitboxes.hurt(this.boss, player, 18.0F)) {
                this.finalNextHit.put(player.getUUID(), this.tick + 10);
             }
          }
@@ -285,7 +285,7 @@ public final class CrimsonHorizonMaximumHandler extends PaimonMove {
       for(Player player : this.boss.level().getEntitiesOfClass(Player.class, bounds, this::validTarget)) {
          Vec3 playerCenter = player.position().add(0.0D, (double)player.getBbHeight() * 0.45D, 0.0D);
          double allowed = 12.5D + (double)player.getBbWidth() * 0.45D;
-         if (!(playerCenter.distanceToSqr(center) > allowed * allowed) && player.hurt(this.boss.damageSources().mobAttack(this.boss), 34.0F)) {
+         if (!(playerCenter.distanceToSqr(center) > allowed * allowed) && PaimonHitboxes.hurt(this.boss, player, 34.0F)) {
             Vec3 away = player.position().subtract(this.finalPoint);
             Vec3 flat = new Vec3(away.x, 0.0D, away.z);
             if (flat.lengthSqr() < 1.0E-8D) {

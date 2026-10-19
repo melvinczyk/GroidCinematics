@@ -288,7 +288,7 @@ public abstract class PaimonMove {
          Vec3 flat = new Vec3(player.getX() - center.x, 0.0D, player.getZ() - center.z);
          if (!(flat.lengthSqr() > radius * radius) && !player.isShiftKeyDown()) {
             float damage = Math.max(minimumDamage, player.getMaxHealth() * fractionOfMaxHealth);
-            player.hurt(this.boss.damageSources().mobAttack(this.boss), damage);
+            PaimonHitboxes.hurt(this.boss, player, damage);
          }
       }
 

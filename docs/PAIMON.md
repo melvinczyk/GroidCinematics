@@ -10,6 +10,8 @@
 > walk speed x1.65; he teleports to anyone past 14 blocks (was 26), every 2 s (was 6). The effects need the world camera, taken at `AFTER_SKY` (his mod used a mixin).
 > **New workings (ours, on his framework and visuals):** *Severing Steps* (at 9+ blocks: three blinks to your side, each a drawn cleave; Royal Cleave's look) and
 > *Throne's Grasp* (second phase, 7-20 blocks: everyone within 20 dragged in, then a ring bursts; Kneel's look). Heavenbreaker Rush is also used at 10+ blocks.
+> **Magic (2026-10-18):** his workings deal `groidcinematics:paimon_magic` (magic death message, `witch_resistant_to`), armor and toughness counting half
+> (`PaimonHitboxes.hurt`); only his weapon swings, Royal Cleave, Severing Steps and Crown Breaker, stay physical. Same numbers for True and Echo.
 
 **Voiced, and the Socle (2026-10-17, the owner; the Door, the Ash and the voice superseded 2026-10-18, below):** his three scenes now speak (`PaimonBeats`, lines in `tools/gen_voice.py` `paimon`, voice cloned
 from Morgott, Elden Ring, the owner's pick). The Door (~60 s): ash falls and gathers, he rises out of it; *"Every blade thou hast broken..."*, *"...from its ash, he made

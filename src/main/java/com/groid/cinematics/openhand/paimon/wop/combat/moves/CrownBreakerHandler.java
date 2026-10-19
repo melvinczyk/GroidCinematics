@@ -52,7 +52,7 @@ public final class CrownBreakerHandler extends PaimonMove {
         if (this.tick == RISE + WARN) {                                     // struck down
             this.clearHit();
             this.swipeSound();
-            this.burst(this.over.add(0, 0.8D, 0), RANGE, DAMAGE);
+            PaimonHitboxes.burst(this.boss, this.over.add(0, 0.8D, 0), RANGE, DAMAGE, this.hit, false);   // a swing: physical
             for (Player p : this.boss.level().getEntitiesOfClass(Player.class, this.boss.getBoundingBox().inflate(RANGE + 2, 4, RANGE + 2), PaimonHitboxes::enemy))
                 if (this.hit.contains(p.getUUID())) {
                     p.setDeltaMovement(p.getDeltaMovement().x * 0.2D, -3.0D, p.getDeltaMovement().z * 0.2D);

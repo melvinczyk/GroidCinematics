@@ -1,6 +1,8 @@
 // Ported 1:1 from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT, see NOTICE-paimon.txt); decompiled and remapped to official names. Changes are marked GROID.
 package com.groid.cinematics.openhand.paimon.wop.combat.moves;
 
+import com.groid.cinematics.openhand.paimon.wop.combat.PaimonHitboxes;
+
 import com.groid.cinematics.openhand.paimon.wop.finish.WopAudio;
 import com.groid.cinematics.openhand.paimon.wop.combat.MoveId;
 import com.groid.cinematics.openhand.paimon.wop.combat.PaimonBlockBreaking;
@@ -249,7 +251,7 @@ public final class HeavenbreakerRushHandler extends PaimonMove {
             double dx = entity.getX() - center.x;
             double dz = entity.getZ() - center.z;
             if (!(dx * dx + dz * dz > radius * radius)) {
-               entity.hurt(this.boss.damageSources().mobAttack(this.boss), damage);
+               PaimonHitboxes.hurt(this.boss, entity, damage);
             }
          }
       }
@@ -270,7 +272,7 @@ public final class HeavenbreakerRushHandler extends PaimonMove {
             double dx = entity.getX() - wave.center.x;
             double dz = entity.getZ() - wave.center.z;
             double distanceSq = dx * dx + dz * dz;
-            if (!(distanceSq < innerSq) && !(distanceSq > outerSq) && entity.hurt(this.boss.damageSources().mobAttack(this.boss), 6.0F)) {
+            if (!(distanceSq < innerSq) && !(distanceSq > outerSq) && PaimonHitboxes.hurt(this.boss, entity, 6.0F)) {
                wave.hit.add(entity.getUUID());
             }
          }

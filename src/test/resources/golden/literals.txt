@@ -7644,7 +7644,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-46	groidcinematics
+47	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 5	groidcinematics:
@@ -10108,6 +10108,7 @@
 1	paimon_m_starfall_chain_1.png
 1	paimon_m_starfall_chain_2.png
 1	paimon_m_starfall_chain_3.png
+1	paimon_magic
 1	paimon_monochrome_edict
 1	paimon_rebirth
 4	paimon_scene_

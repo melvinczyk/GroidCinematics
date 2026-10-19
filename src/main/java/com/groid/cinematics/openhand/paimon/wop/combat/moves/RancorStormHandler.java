@@ -234,7 +234,7 @@ public final class RancorStormHandler {
 
          for(LivingEntity entity : boss.level().getEntitiesOfClass(LivingEntity.class, box, PaimonHitboxes::enemy)) {
             Vec3 sample = entity.position().add(0.0D, (double)entity.getBbHeight() * 0.45D, 0.0D);
-            if (!(sample.distanceToSqr(center) > radiusSq) && entity.hurt(boss.damageSources().mobAttack(boss), skull.damage)) {
+            if (!(sample.distanceToSqr(center) > radiusSq) && PaimonHitboxes.hurt(boss, entity, skull.damage)) {
                Vec3 push = entity.position().subtract(center);
                Vec3 flat = new Vec3(push.x, 0.0D, push.z);
                if (flat.lengthSqr() < 1.0E-8D) {
