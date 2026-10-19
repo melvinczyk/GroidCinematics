@@ -38,7 +38,7 @@ public final class KnightSwordArt extends WeaponArt {
     @Override
     public float strike(ServerPlayer p, ItemStack weapon, int form, LivingEntity v, float amount) {
         if (p.getAttackStrengthScale(0.5F) > 0.9F) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2, false, false));
-        return amount * 1.25F;
+        return amount;
     }
 
     /** double_slash: cuts at his 20 and 36, the sweep and the dash three ticks before each. */

@@ -30,7 +30,7 @@ public final class HadeanCompat {
     private static void client(IEventBus modBus) {
         // Ember at his scale in a player's hands
         com.groid.cinematics.gear.weapon.client.WeaponModels.json(new ResourceLocation("hadean_breathe", "ember"), com.groid.cinematics.GroidCinematics.id("item/weapon/ember"));
-        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("hadean_breathe:ember#0", "minecraft:blaze_rod", "minecraft:magma_block");
+        com.groid.cinematics.gear.weapon.client.WeaponHud.marks("hadean_breathe:ember#0", "hadean_breathe:hadean_echo|minecraft:blaze_rod", "hadean_breathe:flame_explode_trap|minecraft:magma_block");
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.hadean.client.HadeanClientEvents.class);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.compat.hadean.client.EnforcerTornado::render);
         if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("hadean")) {

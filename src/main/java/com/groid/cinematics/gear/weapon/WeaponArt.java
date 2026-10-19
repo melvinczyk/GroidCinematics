@@ -31,6 +31,11 @@ public abstract class WeaponArt {
         return amount;
     }
 
+    /** Whether the item's own held use (a block, a parry, a charge) may still begin; false: it never does. */
+    public boolean itemUse() {
+        return true;
+    }
+
     /** Every tick it is held in the main hand. */
     public void held(ServerPlayer p, ItemStack weapon, int form, Powers.Use u) {}
 }

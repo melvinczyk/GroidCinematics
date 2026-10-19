@@ -87,6 +87,14 @@ Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roa
 `weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
 (set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
 
+**Boss weapons** (`gear/weapon/`) use the same system: a weapon move's percent is of **that weapon's real hit** (`Powers.weaponHit`: the middle of the
+holder's last few swings with it, every buff in them; none lately, its attack damage and enchantments in hand). A Soul Great Sword (19) under a +50% buff
+swings for about 28.5, so its Soul Spin at 125% strikes for about 35.6 a blow. Defaults (written once into a file, `_defaulted` lists them; a value set by
+hand is never replaced): single great blows 125-175%, many-blow moves less each (Soul Great Sword 125/100, Omen 125/40 the daggers; Knight's Sword
+125/150; Helvar's sword steel 150/125, souls 75/175; Ember 100/150; Roaring Blade 75/150). The weapons' swings deal what the weapon does (the Soul Great
+Sword's and Knight's Sword's old x1.25/x1.5 edge is gone), the Soul Great Sword never parries (`WeaponArt#itemUse`) and its Omen no longer heals.
+The weapon HUD (left of the hotbar) draws the armor's own slots (`PowerHud#slot`), marked with the boss mods' own items.
+
 Legendary Monsters' blades, shields, pillars and daggers add 3% of the target's maximum health to every touch and leave Soul Fracture (-20% maximum
 health a stack) on it. That is a share of a boss's health, not damage, so for the wearer it is cancelled at the attack event and the move's own written
 damage is struck in its place (`Powers.attacked`).

@@ -25,7 +25,8 @@ A setting a new section adds that `group` does not name lands in **Other** until
 
 ## Move damage
 
-Under *Armor & weapons* each move has a percent: what share of the wearer's real hit every blow of that move deals (-1: the move's own written numbers).
+Under *Armor & weapons* each move has a percent: what share of the wearer's real hit every blow of that move deals (a weapon's move: of that weapon's own
+real hit; -1: the move's own written numbers). Weapon moves are listed by name (Soul Spin (right-click), ...).
 The header of each group (an armor set, a weapon) sets all of its moves at once; the three at the top set every armor and weapon move, every armor move, every
 weapon move. It is the same data as `config/groidcinematics-moves.json` and `/groid moves` (`docs/ARMOR_POWERS.md`).
 

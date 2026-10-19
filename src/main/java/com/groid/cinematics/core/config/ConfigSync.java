@@ -95,6 +95,15 @@ public final class ConfigSync {
             java.util.Map.entry("roaring", "Roaring Knight armor"), java.util.Map.entry("helvar", "Helvar armor"), java.util.Map.entry("ouros", "Ouros helm"), java.util.Map.entry("boros", "Boros helm"),
             java.util.Map.entry("nameless", "Nameless Guardian armor"), java.util.Map.entry("realm", "Realm Warden armor"), java.util.Map.entry("lux", "Luxtructosaurus armor"),
             java.util.Map.entry("enforcer", "Hadean Enforcer armor"));
+    /** Each boss weapon's name, and its moves by form: right-click, then sneak + right-click. */
+    private static final java.util.Map<String, String> WEAPON_NAMES = java.util.Map.of("soul_great_sword", "Soul Great Sword", "knights_sword", "Knight's Sword",
+            "knight_sword", "Helvar's sword", "ember", "Ember", "roaring_blade_tool", "Roaring Blade");
+    private static final java.util.Map<String, String[]> WEAPON_MOVES = java.util.Map.of(
+            "soul_great_sword", new String[] {"Soul Spin", "Soul Leap", "Omen: Double Slash", "Omen: Thrown Daggers"},
+            "knights_sword", new String[] {"Double Slash", "Flip Smash"},
+            "knight_sword", new String[] {"Steel: Rending Fissure", "Steel: Leaping Ruin", "Souls: Soul Blades", "Souls: Spectral Lance"},
+            "ember", new String[] {"Hadean Sweep", "Ember Rupture"},
+            "roaring_blade_tool", new String[] {"Dark Slash", "Final Cut"});
 
     private ConfigSync() {}
 
@@ -152,17 +161,23 @@ public final class ConfigSync {
         for (var m : MoveDamage.all().entrySet()) {
             String key = m.getKey();
             String[] part = key.split("\\.");
-            String group, name;
+            String group, name, comment;
             if (part[0].equals("armor")) {
                 group = ARMOR_NAMES.getOrDefault(part[1], part[1]);
                 int slot = java.util.Arrays.asList(MoveDamage.SLOTS).indexOf(part[2]);
                 name = slot >= 0 ? SLOT_NAMES[slot] : part[2];
+                comment = "Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.";
             } else {
-                group = "Weapon: " + part[1].replace('_', ' ');
-                name = "Form " + (Integer.parseInt(part[2]) + 1) + ", move " + (Integer.parseInt(part[3]) + 1);
+                group = "Weapon: " + WEAPON_NAMES.getOrDefault(part[1], part[1].replace('_', ' '));
+                int form = Integer.parseInt(part[2]), move = Integer.parseInt(part[3]);
+                String[] moves = WEAPON_MOVES.get(part[1]);
+                String how = move == 0 ? "right-click" : "sneak + right-click";
+                name = moves != null && form * 2 + move < moves.length ? moves[form * 2 + move] + " (" + how + ")" : "Form " + (form + 1) + ", " + how;
+                comment = "Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: "
+                        + "125 = a quarter more than a swing. -1 leaves the move's own written numbers.";
             }
             out.add(new Entry("moves." + key, "Armor & weapons > " + group, name, MOVE, String.valueOf(m.getValue()), String.valueOf(MoveDamage.defaultOf(key)),
-                    "Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.", "-1", "1000000", false));
+                    comment, "-1", "1000000", false));
         }
         return out;
     }

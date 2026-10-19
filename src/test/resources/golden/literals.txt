@@ -30,7 +30,7 @@
 1	 #
 1	 %s scale %s at %s;
 2	 '
-20	 (
+21	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -733,7 +733,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-24	)
+25	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -768,7 +768,7 @@
 7	+
 1	+-*/^
 8	,
-67	, 
+68	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -787,7 +787,6 @@
 1	, if I'm counting right.
 1	, last 
 1	, loaded 
-1	, move 
 1	, no apex kills; /gamemode creative to compare
 1	, one of 
 1	, or 
@@ -1032,6 +1031,7 @@
 1	11_advice
 1	11_mending
 1	12000
+1	125 = a quarter more than a swing. -1 leaves the move's own written numbers.
 1	128
 1	12_base
 1	130
@@ -1451,7 +1451,7 @@
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 1	Busy day for the undead. I mean, short.
 1	Busy. 
-1	Button 
+2	Button 
 1	By the way, you told me to stop 
 2	Bye for now.
 3	C
@@ -1548,6 +1548,7 @@
 1	Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.
 2	Damage scaling
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
+1	Dark Slash
 1	Dark forest. Mushrooms bigger than your house. Watch the mansions.
 1	Dark out. Hold on for %s.
 1	Dark. Spawn-friendly dark. Light it up?
@@ -1615,6 +1616,7 @@
 1	Done. White. Pure. Suspiciously pure.
 1	Done. Yellow. Cheerful. Slightly alarming.
 1	Done: I won't make anything glow. 'Highlight again' undoes it.
+1	Double Slash
 1	Down you go. Gently.
 2	Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.
 1	Downloaded. Loading it and learning the phrasebook (a minute or two, once)...
@@ -1657,6 +1659,8 @@
 1	EffectBlock
 1	Eight blocks there for every one in the Nether.
 1	Elder guardian. Gone. My glow stopped shaking. A little.
+1	Ember
+1	Ember Rupture
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
 1	Enchanted gear? Fancy. Mind the anvil.
@@ -1718,6 +1722,7 @@
 1	Fetching.
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
 1	Fills in the command; press enter to clear the whole list
+1	Final Cut
 1	FinalSentenceHandler
 1	Find someone else to glow at.
 1	Find the one with the banner and the horn. Everyone else is just furniture.
@@ -1741,6 +1746,7 @@
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
 1	Flawless. 
+1	Flip Smash
 1	Float vertex does not fill stride
 1	Floating. Thinking. Mostly floating.
 1	Follow me.
@@ -2119,6 +2125,7 @@
 1	Ha. I'd laugh too, but it comes out as 'bing'.
 1	Ha. Wait, are we laughing at me or with me?
 1	Hadean Enforcer armor
+1	Hadean Sweep
 1	Half of him, and he's still a god. Stay moving.
 1	Half. Don't let it close the distance.
 1	Half. It guards the gate.
@@ -2233,6 +2240,7 @@
 2	Helvar's claims
 3	Helvar's host and banners
 2	Helvar's nights
+1	Helvar's sword
 2	Helvar's voice
 1	Helvar, Azazel, the Obliterator, Ignis, the Leviathan, Scylla, Maledictus, the Harbinger, Nehemoth, Quetzalcoatl, Kukulkan, Tremorzilla, 
 1	Helvar, gone. The Kept can rest. Finally.
@@ -2685,6 +2693,7 @@
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
+1	Knight's Sword
 1	Knock knock. ...Nobody ever opens a door for a wisp. I just go through.
 1	LANCE
 1	LANTERN
@@ -2749,7 +2758,7 @@
 2	LowHp
 1	Luxtructosaurus
 1	Luxtructosaurus armor
-1	M
+2	M
 1	MALEDICTUS
 2	MARKED
 1	MAXIMUM
@@ -3114,6 +3123,8 @@
 1	Okay. That's a line. You crossed it.
 1	Okay. That's a start. I'll get there.
 1	Old enough to remember when villagers had no doors. I'm joking. I think.
+1	Omen: Double Slash
+1	Omen: Thrown Daggers
 1	On it.
 1	On it. 
 1	On it. Everything that has a place in your chests goes there.
@@ -3229,6 +3240,7 @@
 1	Passengers
 1	Patched. Mostly.
 1	Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the 
+1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
 1	Phantom Procession
 1	Pick items in the other tabs.
@@ -3274,6 +3286,7 @@
 1	R
 1	RANCOR
 1	RETURNED
+1	RMB
 1	RUSH
 1	Radius
 1	Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.
@@ -3304,6 +3317,7 @@
 1	Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.
 1	Reserved/duplicate resource: 
 1	Rest in pieces.
+1	Right Button
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
 1	Right click: previous mod
@@ -3323,6 +3337,7 @@
 1	RightWingEdge
 1	Rise and shine. I'm already shining.
 3	RoarAt
+1	Roaring Blade
 1	Roaring Knight armor
 1	RoaringKnightGuardCharge
 5	RoaringKnightGuardEffectEnd
@@ -3479,14 +3494,19 @@
 1	Somewhere there's a creeper practising its hiss. Be ready.
 1	Sorry. Want me to say something comforting? ...Whoops.
 1	Sorting and putting away
+1	Soul Great Sword
 1	Soul Hounds run you down and pounce: put your back to a wall. Their bite is cold.
 1	Soul Hounds that must be slain to end a Fetching before the dawn.
+1	Soul Leap
 1	Soul Rider
 1	Soul Rider, Unhorsed
 1	Soul Rider: hit it from the side. The front is armour and spite.
+1	Soul Spin
 2	Soul clones
 2	Soul riders and heat
 1	Souls
+1	Souls: Soul Blades
+1	Souls: Spectral Lance
 1	SourceBlock
 1	Special delivery.
 1	Speed incoming.
@@ -3501,6 +3521,8 @@
 1	Stay safe, okay? I like our little walks.
 1	Stay still.
 3	Stay unwritten.
+1	Steel: Leaping Ruin
+1	Steel: Rending Fissure
 1	Still ahead of you, among the 
 1	Still annoyed. Still here. Figure that out.
 1	Still at it. Mind your health, not just theirs.
@@ -4569,7 +4591,7 @@
 6	\\"
 1	\\" 
 1	\\"; the player must be online)
-2	\\\\.
+3	\\\\.
 1	\\\\.$
 1	\\\\R
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
@@ -4708,6 +4730,7 @@
 3	_boots
 2	_c
 4	_chestplate
+4	_defaulted
 1	_emissive.png
 1	_epic
 1	_fight.png
@@ -4745,7 +4768,7 @@
 1	_ward2.png
 1	_white
 1	_yellow
-19	a
+20	a
 9	a 
 1	a Pursuer
 1	a Zombie
@@ -5063,7 +5086,8 @@
 1	armer
 7	armor
 1	armor armour netherite
-3	armor.
+4	armor.
+1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
 1	armor.holy
 1	armor.holy.third
 1	armor.orion
@@ -5466,6 +5490,8 @@
 5	blink
 3	block
 29	block_factorys_bosses
+1	block_factorys_bosses:anchor|minecraft:anvil
+1	block_factorys_bosses:dagger|minecraft:echo_shard
 1	block_factorys_bosses:entity.knight.combo
 1	block_factorys_bosses:entity.knight.footstep
 1	block_factorys_bosses:entity.knight.heavy_attack
@@ -5478,7 +5504,9 @@
 1	block_factorys_bosses:knight_sword#0
 1	block_factorys_bosses:knight_sword#1
 1	block_factorys_bosses:knight_sword|minecraft:soul_campfire
+1	block_factorys_bosses:kraken_trident_item|minecraft:trident
 1	block_factorys_bosses:large_sword
+1	block_factorys_bosses:large_sword|minecraft:blaze_powder
 1	block_factorys_bosses:sandworm
 1	block_factorys_bosses:skull|minecraft:sculk_catalyst
 4	block_factorys_bosses:soul_knight_wither_skeleton
@@ -6643,7 +6671,7 @@
 1	ello
 2	elytra
 4	em
-3	ember
+5	ember
 1	ember_rupture
 1	ember_sweep
 2	emerald
@@ -7227,7 +7255,7 @@
 1	ghast ghasts blaze blazes piglin piglins
 1	ghost
 1	ghostie
-2	ghostly_soul_red
+1	ghostly_soul_red
 1	giant
 1	gie
 1	giev
@@ -7716,11 +7744,12 @@
 1	guards
 1	gui:
 1	gui:crystal_barrage
+1	gui:dark_fan
 2	gui:knife_dance
 1	gui:prism_rain
 1	gui:rapid_cut
 1	gui:roaring
-1	gui:void_slash
+2	gui:void_slash
 1	guide
 1	gum_worm
 1	gunpowder
@@ -7745,9 +7774,11 @@
 1	hadean_breathe:armored_beast
 1	hadean_breathe:ember
 1	hadean_breathe:ember#0
+1	hadean_breathe:flame_explode_trap|minecraft:magma_block
 2	hadean_breathe:flame_guardian
 2	hadean_breathe:flamed_husk
 1	hadean_breathe:hadean_blaster
+1	hadean_breathe:hadean_echo|minecraft:blaze_rod
 3	hadean_breathe:hadean_enforcer
 2	hadean_breathe:hadean_smasher
 1	hadean_death
@@ -8710,9 +8741,9 @@
 1	knight_helmet
 1	knight_leggings
 1	knight_phantom
-2	knight_sword
+4	knight_sword
 1	knightfight_
-1	knights_sword
+3	knights_sword
 2	knock
 1	knock it off
 2	knockback
@@ -8813,13 +8844,16 @@
 4	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:buckler_of_annihilation|minecraft:soul_torch
+1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw
+1	legendary_monsters:eye_of_soul|minecraft:anvil
 1	legendary_monsters:eye_of_soul|minecraft:shield
 1	legendary_monsters:haunted_knight
 1	legendary_monsters:heavy_swing
 5	legendary_monsters:huge_energy_explosion
 1	legendary_monsters:knights_sword
 1	legendary_monsters:knights_sword#0
+1	legendary_monsters:knights_sword_blade_half|minecraft:iron_sword
 3	legendary_monsters:ominous_windup
 3	legendary_monsters:posessed_paladin
 1	legendary_monsters:posessed_paladin_attack
@@ -8829,7 +8863,10 @@
 4	legendary_monsters:posessed_paladin_swing
 4	legendary_monsters:possessed_paladin_roll
 1	legendary_monsters:powerful_sword_impact2
+1	legendary_monsters:purified_soul|minecraft:soul_lantern
 1	legendary_monsters:resurrected_knight
+1	legendary_monsters:sharp_sai|minecraft:arrow
+1	legendary_monsters:soul_candle|minecraft:iron_chain
 2	legendary_monsters:soul_fly
 3	legendary_monsters:soul_great_sword
 1	legendary_monsters:soul_great_sword#0
@@ -9268,12 +9305,9 @@
 11	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
-2	minecraft:anvil
-1	minecraft:arrow
 1	minecraft:ash
 18	minecraft:big_smoke_
-2	minecraft:blaze_powder
-1	minecraft:blaze_rod
+1	minecraft:blaze_powder
 4	minecraft:block.amethyst_block.break
 10	minecraft:block.amethyst_block.chime
 4	minecraft:block.amethyst_block.resonate
@@ -9341,7 +9375,6 @@
 1	minecraft:block.water.ambient
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
-1	minecraft:echo_shard
 2	minecraft:end_rod
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
@@ -9420,8 +9453,6 @@
 6	minecraft:glitter_4
 2	minecraft:glow
 6	minecraft:husk
-1	minecraft:iron_chain
-1	minecraft:iron_sword
 3	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
 2	minecraft:item.armor.equip_iron
@@ -9444,23 +9475,17 @@
 3	minecraft:item.trident.thunder
 2	minecraft:large_smoke
 12	minecraft:lava
-1	minecraft:magma_block
 1	minecraft:magma_cream
 1	minecraft:nautilus
-1	minecraft:netherite_sword
 21	minecraft:particle.soul_escape
-1	minecraft:redstone_torch
 6	minecraft:skeleton
 12	minecraft:soul_
 32	minecraft:soul_fire_flame
-1	minecraft:soul_lantern
 1	minecraft:spark_
 3	minecraft:stray
-1	minecraft:trident
 3	minecraft:ui.toast.challenge_complete
 1	minecraft:villager
 1	minecraft:weather.rain
-1	minecraft:wither_rose
 6	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
 1	minecraft:wither_skeleton_skull
@@ -10639,6 +10664,7 @@
 9	right
 2	right by you
 1	right here.
+1	right-click
 15	rightArm
 1	rightBootHip
 1	rightBootKnee
@@ -10720,7 +10746,7 @@
 2	roaring_blade_slash
 3	roaring_blade_southeast
 3	roaring_blade_southwest
-1	roaring_blade_tool
+3	roaring_blade_tool
 1	roaring_blade_ultra
 3	roaring_blade_west
 1	roaring_cine
@@ -11098,6 +11124,7 @@
 1	snap a picture
 2	snatch
 1	snd
+1	sneak + right-click
 1	sned
 1	snet
 1	snow
@@ -11162,7 +11189,7 @@
 2	soul_explosion
 2	soul_explosion_red
 1	soul_fx
-2	soul_great_sword
+4	soul_great_sword
 2	soul_hound
 1	soul_lantern
 7	soul_rider
@@ -11516,7 +11543,7 @@
 1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
-3	t
+4	t
 1	tTicks
 2	t_bow1
 2	t_bow2
@@ -12292,7 +12319,7 @@
 7	vx
 7	vy
 7	vz
-3	w
+5	w
 1	w wisp
 2	w:
 3	w_allow
@@ -12398,12 +12425,25 @@
 1	we made it
 1	we're
 4	weapon
-2	weapon.
-1	weapon.<item>.<form>.<move>. /groid moves reload applies changes.
+3	weapon.
+1	weapon.ember.0.0
+1	weapon.ember.0.1
 1	weapon.groidcinematics.
 1	weapon.groidcinematics.header
 3	weapon.groidcinematics.line
 1	weapon.groidcinematics.sneak
+1	weapon.knight_sword.0.0
+1	weapon.knight_sword.0.1
+1	weapon.knight_sword.1.0
+1	weapon.knight_sword.1.1
+1	weapon.knights_sword.0.0
+1	weapon.knights_sword.0.1
+1	weapon.roaring_blade_tool.0.0
+1	weapon.roaring_blade_tool.0.1
+1	weapon.soul_great_sword.0.0
+1	weapon.soul_great_sword.0.1
+1	weapon.soul_great_sword.1.0
+1	weapon.soul_great_sword.1.1
 3	weapon:
 2	weapon:form
 3	weapon_
@@ -12411,7 +12451,7 @@
 1	weapon_helvar_turn_t
 2	weapons
 3	wear
-1	wearer's real hit (their last few blows, every buff in them), 250 two and a half times it. armor.<set>.<primary|ultimate|third|fourth>, 
+1	wearer's real hit (their last few blows, every buff in them), 250 two and a half times it; a weapon's move is a share of that weapon's own real hit. 
 2	wearing
 1	weasel
 1	weasp

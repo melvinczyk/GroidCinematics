@@ -240,10 +240,14 @@ public final class Powers {
 
     private static final String MOVE = "GroidPowerMove", WRITTEN = "GroidPowerWritten";
 
-    /** What a blow of {@code move} comes to for {@code p}: its share of their real hit if the config sets one, else {@code written} as it scales. */
+    /**
+     * What a blow of {@code move} comes to for {@code p}: its share of their real hit if the config sets one (a boss weapon's move: of that weapon's real
+     * hit, {@link #weaponHit}), else {@code written} as it scales.
+     */
     public static float damage(Player p, String move, float written) {
         float pct = MoveDamage.percent(move);
-        return pct >= 0 ? pct / 100F * realHit(p) : written * scale(p);
+        if (pct < 0) return written * scale(p);
+        return pct / 100F * (move.startsWith("weapon.") ? weaponHit(p, move.split("\\.")[1]) : realHit(p));
     }
 
     /** Marks something a move made (a projectile, a beam) as the wearer's: it never strikes them, and it is that move's. */
@@ -330,6 +334,29 @@ public final class Powers {
     }
 
     /**
+     * The real hit of a boss weapon ({@code item} its id's path): the middle one of the wearer's last few swings with it in the past five minutes, every buff
+     * in them, as {@link #realHit} is for every blow. None lately: their attack damage and the enchantments with it in hand, or their real hit if it is not.
+     */
+    public static float weaponHit(Player p, String item) {
+        long now = p.level().getGameTime();
+        List<Float> seen = new java.util.ArrayList<>();
+        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag h = list.getCompound(i);
+            if (now - h.getLong("t") < HITS_FOR && h.getString("w").equals(item)) seen.add(h.getFloat("a"));
+        }
+        if (!seen.isEmpty()) {
+            java.util.Collections.sort(seen);
+            return seen.get(seen.size() / 2);
+        }
+        var held = p.getMainHandItem();
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem());
+        if (id == null || !id.getPath().equals(item)) return realHit(p);
+        return (float) (p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                + net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(held, net.minecraft.world.entity.MobType.UNDEFINED));
+    }
+
+    /**
      * What a move's written number is, as a share of the wearer's real hit: the numbers in the moves are the damage of a hit of
      * {@link CineConfig#POWER_REFERENCE} (8), so 8 is 100% of a real hit, 18 is 225%, 4 is 50%. A wearer whose real hit is 25 does 25 for an 8,
      * 56 for an 18. Never under a tenth or over {@link CineConfig#POWER_MAX}.
@@ -355,6 +382,8 @@ public final class Powers {
         CompoundTag h = new CompoundTag();
         h.putFloat("a", e.getAmount());
         h.putLong("t", p.level().getGameTime());
+        // a swing with a boss weapon is also that weapon's real hit (weaponHit)
+        if (swing && com.groid.cinematics.gear.weapon.Weapons.art(p.getMainHandItem()) != null) h.putString("w", com.groid.cinematics.gear.weapon.Weapons.id(p.getMainHandItem()).getPath());
         list.add(h);
         while (list.size() > HITS_KEPT) list.remove(0);
         p.getPersistentData().put(HITS, list);

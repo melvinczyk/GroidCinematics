@@ -42,7 +42,7 @@ public final class RoaringCompat {
         com.groid.cinematics.gear.weapon.Weapons.register(blade, new RoaringBladeArt());
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             com.groid.cinematics.gear.weapon.client.WeaponModels.json(blade, com.groid.cinematics.GroidCinematics.id("item/weapon/roaring_blade"));
-            com.groid.cinematics.gear.weapon.client.WeaponHud.marks("roaring:roaring_blade_tool#0", "minecraft:netherite_sword", "minecraft:wither_rose");
+            com.groid.cinematics.gear.weapon.client.WeaponHud.marks("roaring:roaring_blade_tool#0", "gui:dark_fan", "gui:void_slash");
         });
         com.groid.cinematics.core.command.CineCommand.branch(RoaringCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.client.RoaringClientEvents.class));

@@ -35,8 +35,20 @@ import java.util.Map;
 public final class MoveDamage {
     public static final String[] SLOTS = {"primary", "ultimate", "third", "fourth"};
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    /** What a move is set to the first time its line is written (everything else is left as written, -1). */
-    private static final Map<String, Float> DEFAULTS = Map.of("armor.paladin.third", 80F, "armor.orion.third", 80F, "armor.holy.third", 80F);
+    /**
+     * What a move is set to the first time its line is written (everything else is left as written, -1). The boss weapons' moves are a share of the
+     * weapon's own real hit ({@link Powers#weaponHit}): a single great blow more than a swing, a move of many blows (thrown daggers, blades) less each.
+     */
+    private static final Map<String, Float> DEFAULTS = Map.ofEntries(Map.entry("armor.paladin.third", 80F), Map.entry("armor.orion.third", 80F), Map.entry("armor.holy.third", 80F),
+            Map.entry("weapon.soul_great_sword.0.0", 125F), Map.entry("weapon.soul_great_sword.0.1", 100F),
+            Map.entry("weapon.soul_great_sword.1.0", 125F), Map.entry("weapon.soul_great_sword.1.1", 40F),
+            Map.entry("weapon.knights_sword.0.0", 125F), Map.entry("weapon.knights_sword.0.1", 150F),
+            Map.entry("weapon.knight_sword.0.0", 150F), Map.entry("weapon.knight_sword.0.1", 125F),
+            Map.entry("weapon.knight_sword.1.0", 75F), Map.entry("weapon.knight_sword.1.1", 175F),
+            Map.entry("weapon.ember.0.0", 100F), Map.entry("weapon.ember.0.1", 150F),
+            Map.entry("weapon.roaring_blade_tool.0.0", 75F), Map.entry("weapon.roaring_blade_tool.0.1", 150F));
+    /** Moves whose default has been put in the file once ({@code _defaulted}): a default added later reaches an old file once, and a change to it is kept. */
+    private static final java.util.Set<String> DEFAULTED = new java.util.HashSet<>();
     private static final Map<String, Float> SET = new HashMap<>();
     /** Every move and its value as last read or set, -1 for the ones left as written (the order the file lists them). */
     private static final Map<String, Float> ALL = new LinkedHashMap<>();
@@ -74,12 +86,21 @@ public final class MoveDamage {
         }
         if (have == null) have = new JsonObject();
         boolean changed = !Files.exists(file);
+        DEFAULTED.clear();
+        if (have.has("_defaulted") && have.get("_defaulted").isJsonArray()) have.getAsJsonArray("_defaulted").forEach(j -> DEFAULTED.add(j.getAsString()));
+        else if (Files.exists(file))
+            // a file from before the weapons had defaults: the armor's were written with it
+            for (String k : DEFAULTS.keySet()) if (k.startsWith("armor.")) DEFAULTED.add(k);
         for (String key : keys()) {
-            if (have.has(key) && have.get(key).isJsonPrimitive() && have.get(key).getAsJsonPrimitive().isNumber()) now.put(key, have.get(key).getAsFloat());
-            else {
-                now.put(key, DEFAULTS.getOrDefault(key, -1F));
+            boolean number = have.has(key) && have.get(key).isJsonPrimitive() && have.get(key).getAsJsonPrimitive().isNumber();
+            float v = number ? have.get(key).getAsFloat() : -1F;
+            if (DEFAULTS.containsKey(key) && DEFAULTED.add(key)) {
+                // its default is new to this file: it replaces "as written", never a value set by hand
+                if (v < 0) v = DEFAULTS.get(key);
                 changed = true;
             }
+            if (!number) changed = true;
+            now.put(key, v);
         }
         ALL.clear();
         ALL.putAll(now);
@@ -98,9 +119,12 @@ public final class MoveDamage {
     private static void save() {
         JsonObject out = new JsonObject();
         out.addProperty("_help", "Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the "
-                + "wearer's real hit (their last few blows, every buff in them), 250 two and a half times it. armor.<set>.<primary|ultimate|third|fourth>, "
-                + "weapon.<item>.<form>.<move>. /groid moves reload applies changes.");
+                + "wearer's real hit (their last few blows, every buff in them), 250 two and a half times it; a weapon's move is a share of that weapon's own real hit. "
+                + "armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.");
         ALL.forEach(out::addProperty);
+        com.google.gson.JsonArray done = new com.google.gson.JsonArray();
+        DEFAULTED.stream().sorted().forEach(done::add);
+        out.add("_defaulted", done);
         Path file = file();
         try {
             Files.writeString(file, GSON.toJson(out));
