@@ -24,7 +24,7 @@ public final class PowerTips {
         String p = "power.groidcinematics." + (net.minecraft.locale.Language.getInstance().has("power.groidcinematics." + look + ".1") ? look : set);
         tip.add(Component.translatable(headOnly ? "power.groidcinematics.worn" : "power.groidcinematics.full_set").withStyle(ChatFormatting.GOLD));
         for (int s = 0; s < Powers.SLOTS; s++)
-            if (power.has(s))
+            if (power.has(s) && net.minecraft.locale.Language.getInstance().has(p + "." + (s + 1)))
                 tip.add(Component.translatable("power.groidcinematics.line", Component.keybind(KEYS[s]), Component.translatable(p + "." + (s + 1))).withStyle(ChatFormatting.GRAY));
         if (net.minecraft.locale.Language.getInstance().has(p + ".passive")) tip.add(Component.translatable(p + ".passive").withStyle(ChatFormatting.DARK_AQUA));
     }
