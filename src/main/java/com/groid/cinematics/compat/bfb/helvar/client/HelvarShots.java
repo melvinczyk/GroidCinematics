@@ -41,6 +41,10 @@ public final class HelvarShots {
             watcher();
             return;
         }
+        if (mode.equals("helvarpaladin")) {
+            paladinEnd();
+            return;
+        }
         if (mode.equals("helvarvillain")) {
             villain();
             return;
@@ -243,6 +247,28 @@ public final class HelvarShots {
             return true;
         });
         AutoShot.waitScene(HelvarBeats.WATCHER);
+        AutoShot.wait(40);
+    }
+
+    /** The Paladin's End: the Watcher's stage, shot at each beat. */
+    private static void paladinEnd() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s 0 -60 0 0 0");
+            return true;
+        });
+        AutoShot.wait(100);
+        HelvarBeats.Paladin b = new HelvarBeats.Paladin();
+        AutoShot.shots(HelvarBeats.PALADIN, new int[]{4, 30, 55, b.castle + 30, b.armour + 20, b.seal + 2, b.seal + 12, b.turn + 10, b.turn + 30, b.drop + 4, b.drop + 20,
+                b.back + 20, b.killed - 10, b.killed + 20, b.page + 20, b.name + 20, b.name + 45, b.next + 2, b.next + 25, b.fade - 4, b.fade + 20});
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid helvar paladin");
+            return true;
+        });
+        AutoShot.waitScene(HelvarBeats.PALADIN);
         AutoShot.wait(40);
     }
 

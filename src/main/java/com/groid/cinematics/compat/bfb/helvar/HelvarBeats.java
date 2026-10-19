@@ -8,7 +8,7 @@ import com.groid.cinematics.cinema.scene.VoiceBank;
  */
 public final class HelvarBeats {
     public static final String BANK = "helvar";
-    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", FINAL = "helvar_final", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", TABLEAU = "helvar_tableau";
+    public static final String INTRO = "helvar_intro", FALL = "helvar_fall", DEATH = "helvar_death", FINAL = "helvar_final", VILLAIN = "helvar_villain", WATCHER = "helvar_watcher", PALADIN = "helvar_paladin", TABLEAU = "helvar_tableau";
 
     /** The War Tableau (a still life for panoramas, {@code /groid helvar tableau}): how long it holds before it clears itself (ticks). */
     public static final int TABLEAU_HOLD = 20 * 60 * 20;
@@ -138,6 +138,42 @@ public final class HelvarBeats {
             eye = see - 10;
             fade = see + len("w_see", 56) + 18;
             end = fade + 16;
+        }
+    }
+
+    /**
+     * The Paladin's End: the opening for a pack whose Possessed Paladin is dead ({@code /groid helvar paladin}); the Watcher's stage.
+     * First his memory, played out from his throne: the paladin who held his castle against him, killed and sealed in his own armour.
+     * Then he knows.
+     * <pre>
+     *  grab    seated, he holds the paladin up by the throat in his true armour (paladin_of_justice); the paladin kicks and claws
+     *  castle  "Your castle is mine, paladin."
+     *  armour  "Now wear your armour. Forever."
+     *  seal    his seal stamps on the paladin's breastplate: he convulses and goes slack
+     *  turn    the man goes out of the armour: the possessed armour hangs in his place
+     *  drop    the hand opens; the armour falls to its knees before the throne
+     *  back    the memory goes out; the camera draws back across the dark; his head bowed
+     *  killed  his visor lights: "You killed the paladin."
+     *  page    "His page in my ledger is empty now."
+     *  name    driven in to the visor: "I will write your name on it."
+     *  next    his head turns on you: "You are next."  then black, once the line is out
+     * </pre>
+     */
+    public static final class Paladin {
+        public final int open = 0, castle = 64, armour, seal, turn, drop, back, killed, page, name, next, fade, end;
+
+        public Paladin() {
+            armour = castle + len("w_castle", 50) + 24;
+            seal = armour + len("w_armour", 60) + 6;
+            turn = seal + 22;
+            drop = turn + 44;
+            back = drop + 36;
+            killed = back + 60;
+            page = killed + len("w_killed", 40) + 16;
+            name = page + len("w_page", 60) + 14;
+            next = name + len("w_name", 56) + 28;
+            fade = next + len("w_next", 30) + 30;
+            end = fade + 40;
         }
     }
 

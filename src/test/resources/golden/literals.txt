@@ -5089,7 +5089,7 @@
 2	arm1
 1	arm2
 2	arm64
-2	arm_L
+3	arm_L
 1	arm_R
 1	arm_left
 1	arm_right1
@@ -5535,7 +5535,7 @@
 2	blud
 3	blue
 1	blue_orchid
-77	body
+78	body
 2	boi
 2	boii
 1	bond_
@@ -5922,7 +5922,7 @@
 1	ches
 1	chesed
 2	chess
-35	chest
+36	chest
 3	chestplate
 4	chests
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
@@ -6843,7 +6843,7 @@
 1	execute in minecraft:overworld run time add 24000
 16	execute in minecraft:overworld run tp @s 
 6	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
-2	execute in minecraft:overworld run tp @s 0 -60 0 0 0
+3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
 2	execute in minecraft:the_end run tp @s 3000 100 3000
 2	execute in minecraft:the_nether run 
@@ -7180,11 +7180,11 @@
 2	g
 1	g2g
 1	g_fist
-3	g_harvest
+4	g_harvest
 1	g_lookup
-5	g_present
-4	g_read
-4	g_toward
+6	g_present
+5	g_read
+5	g_toward
 1	gained.1
 1	gained.2
 1	gale
@@ -7192,10 +7192,10 @@
 1	game
 45	gamemode creative
 16	gamemode spectator
-57	gamemode survival
+58	gamemode survival
 2	gamerule announceAdvancements false
-58	gamerule doDaylightCycle false
-67	gamerule doMobSpawning false
+59	gamerule doDaylightCycle false
+68	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
@@ -7523,6 +7523,7 @@
 1	groid helvar host unit standard
 2	groid helvar hound
 1	groid helvar knight
+1	groid helvar paladin
 1	groid helvar palerider near
 2	groid helvar rogue
 2	groid helvar soulrider near
@@ -7874,7 +7875,7 @@
 1	he
 1	he'll
 1	he's court
-85	head
+87	head
 3	head_pieces
 1	heading out
 1	heads
@@ -7970,6 +7971,7 @@
 2	helvar_ledger
 2	helvar_nova
 1	helvar_pace
+1	helvar_paladin
 1	helvar_rage
 1	helvar_soul
 1	helvar_soul_debt
@@ -7990,6 +7992,7 @@
 1	helvarfight
 1	helvarfinal
 1	helvarintro
+1	helvarpaladin
 1	helvarscout
 2	helvartableau
 1	helvarvideo
@@ -8475,7 +8478,7 @@
 1	interrupting
 2	into
 18	intro
-6	intro_animation
+7	intro_animation
 2	intro_ashes
 3	intro_burn
 2	intro_dark
@@ -8842,10 +8845,10 @@
 2	ledgerDreams
 1	leeching
 6	left
-11	leftArm
+12	leftArm
 1	leftBootHip
 1	leftBootKnee
-4	leftLeg
+5	leftLeg
 2	left_
 28	left_arm
 2	left_arm2
@@ -8854,12 +8857,12 @@
 1	left_forearm
 15	left_front_arm
 9	left_front_leg
-7	left_hand
+8	left_hand
 12	left_leg
 5	left_wing
 2	left_wing2
 3	legend
-22	legendary_monsters
+23	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
@@ -9147,8 +9150,10 @@
 1	lower
 1	lower_part
 2	lower_shield
-3	lowerarm
-4	lowerarm2
+4	lowerarm
+5	lowerarm2
+1	lowerleg
+1	lowerlegright
 1	lowkey
 1	loyalty
 2	luck
@@ -9319,12 +9324,12 @@
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
-7	minecraft:ambient.basalt_deltas.mood
-5	minecraft:ambient.cave
+8	minecraft:ambient.basalt_deltas.mood
+6	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
-11	minecraft:ambient.soul_sand_valley.mood
+12	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 1	minecraft:ash
@@ -9335,13 +9340,13 @@
 4	minecraft:block.amethyst_block.resonate
 6	minecraft:block.amethyst_cluster.break
 2	minecraft:block.anvil.destroy
-17	minecraft:block.anvil.land
+18	minecraft:block.anvil.land
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-24	minecraft:block.beacon.activate
+25	minecraft:block.beacon.activate
 10	minecraft:block.beacon.ambient
-29	minecraft:block.beacon.deactivate
+31	minecraft:block.beacon.deactivate
 22	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
@@ -9349,7 +9354,7 @@
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
 7	minecraft:block.candle.extinguish
-14	minecraft:block.chain.break
+15	minecraft:block.chain.break
 1	minecraft:block.chain.fall
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
@@ -9381,14 +9386,15 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 2	minecraft:block.respawn_anchor.ambient
-21	minecraft:block.respawn_anchor.charge
-6	minecraft:block.respawn_anchor.deplete
+22	minecraft:block.respawn_anchor.charge
+7	minecraft:block.respawn_anchor.deplete
 4	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
 2	minecraft:block.sand.break
 2	minecraft:block.sand.step
 1	minecraft:block.sculk.charge
 1	minecraft:block.sculk_sensor.clicking
+1	minecraft:block.sculk_shrieker.shriek
 1	minecraft:block.smithing_table.use
 2	minecraft:block.soul_sand.break
 1	minecraft:block.soul_sand.step
@@ -9405,7 +9411,7 @@
 12	minecraft:entity.blaze.shoot
 1	minecraft:entity.dragon_fireball.explode
 1	minecraft:entity.elder_guardian.ambient
-13	minecraft:entity.elder_guardian.curse
+15	minecraft:entity.elder_guardian.curse
 1	minecraft:entity.elder_guardian.death
 1	minecraft:entity.ender_dragon.death
 8	minecraft:entity.ender_dragon.flap
@@ -9414,7 +9420,7 @@
 1	minecraft:entity.evoker.cast_spell
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
-2	minecraft:entity.generic.big_fall
+3	minecraft:entity.generic.big_fall
 54	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
@@ -9426,7 +9432,7 @@
 5	minecraft:entity.iron_golem.death
 2	minecraft:entity.iron_golem.hurt
 2	minecraft:entity.iron_golem.repair
-5	minecraft:entity.iron_golem.step
+6	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
 2	minecraft:entity.lightning_bolt.impact
 36	minecraft:entity.lightning_bolt.thunder
@@ -9436,6 +9442,7 @@
 1	minecraft:entity.player.attack.knockback
 2	minecraft:entity.player.attack.strong
 4	minecraft:entity.player.attack.sweep
+1	minecraft:entity.player.hurt_drown
 2	minecraft:entity.player.levelup
 1	minecraft:entity.player.swim
 1	minecraft:entity.ravager.death
@@ -9453,14 +9460,15 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 4	minecraft:entity.warden.emerge
-52	minecraft:entity.warden.heartbeat
-2	minecraft:entity.warden.listening_angry
+53	minecraft:entity.warden.heartbeat
+3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
 17	minecraft:entity.warden.sonic_boom
-11	minecraft:entity.warden.sonic_charge
+12	minecraft:entity.warden.sonic_charge
 7	minecraft:entity.wither.ambient
 3	minecraft:entity.wither.death
+1	minecraft:entity.wither.hurt
 1	minecraft:entity.wither.shoot
 11	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.death
@@ -9477,10 +9485,10 @@
 6	minecraft:husk
 3	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
-2	minecraft:item.armor.equip_iron
-16	minecraft:item.armor.equip_netherite
+3	minecraft:item.armor.equip_iron
+17	minecraft:item.armor.equip_netherite
 1	minecraft:item.axe.scrape
-5	minecraft:item.book.page_turn
+6	minecraft:item.book.page_turn
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
 3	minecraft:item.elytra.flying
@@ -9499,10 +9507,10 @@
 12	minecraft:lava
 1	minecraft:magma_cream
 1	minecraft:nautilus
-21	minecraft:particle.soul_escape
+22	minecraft:particle.soul_escape
 6	minecraft:skeleton
 12	minecraft:soul_
-32	minecraft:soul_fire_flame
+34	minecraft:soul_fire_flame
 1	minecraft:spark_
 3	minecraft:stray
 3	minecraft:ui.toast.challenge_complete
@@ -10171,7 +10179,7 @@
 2	paint
 2	pair
 4	pal
-28	paladin
+30	paladin
 1	paladin_arena
 1	paladin_arena.png
 1	paladin_backflip
@@ -10691,10 +10699,10 @@
 2	right by you
 1	right here.
 1	right-click
-15	rightArm
+16	rightArm
 1	rightBootHip
 1	rightBootKnee
-4	rightLeg
+5	rightLeg
 2	right_
 31	right_arm
 3	right_arm2
@@ -11917,7 +11925,7 @@
 8	time
 2	time set 13000
 3	time set 6000
-35	time set midnight
+36	time set midnight
 22	time set noon
 1	timeWithoutTarget
 4	timer
@@ -12356,9 +12364,15 @@
 1	w wisp
 2	w:
 3	w_allow
+3	w_armour
+4	w_castle
 3	w_cold
 3	w_dead
 3	w_gate
+3	w_killed
+3	w_name
+3	w_next
+3	w_page
 3	w_see
 3	w_wisps
 1	wadjet
@@ -12413,6 +12427,8 @@
 1	ward_rise
 1	warded
 7	warden
+1	warden_armour
+1	warden_man
 1	ware
 5	warlock
 3	warlord

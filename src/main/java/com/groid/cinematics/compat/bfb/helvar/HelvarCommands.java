@@ -84,6 +84,8 @@ public final class HelvarCommands {
         h.then(Commands.literal("villain").executes(ctx -> HelvarVillain.play(ctx.getSource())));
         // the opening once the Hadean Enforcer is dead: the same stage, and he knows
         h.then(Commands.literal("watcher").executes(ctx -> HelvarVillain.play(ctx.getSource(), HelvarBeats.WATCHER, new HelvarBeats.Watcher().end, "watcher")));
+        // the opening once the Possessed Paladin is dead: his memory of the sealing, then he knows
+        h.then(Commands.literal("paladin").executes(ctx -> HelvarVillain.play(ctx.getSource(), HelvarBeats.PALADIN, new HelvarBeats.Paladin().end, "paladin")));
         // the War Tableau: his whole host at war round a throne, built where the player looks, for panoramas
         h.then(Commands.literal("tableau").executes(ctx -> HelvarTableau.play(ctx.getSource()))
                 .then(Commands.literal("clear").executes(ctx -> HelvarTableau.clear(ctx.getSource()))));
