@@ -48,7 +48,7 @@ public final class PaimonArenaController {
                   player.push(inward.x, 0.018D, inward.z);
                   player.hurtMarked = true;
                   if (this.boss.tickCount % 20 == 0 && distance > radius + 2.5D) {
-                     player.hurt(this.boss.damageSources().mobAttack(this.boss), stage >= 4 ? 4.0F : 2.0F);
+                     PaimonHitboxes.hurt(this.boss, player, stage >= 4 ? 4.0F : 2.0F);
                      AzazelCompat.boundary(this.boss.server(), player.position().add(0.0D, 0.8D, 0.0D), stage >= 4);
                   }
                }

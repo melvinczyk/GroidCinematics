@@ -9,6 +9,13 @@ import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.CombatRules;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -49,7 +56,22 @@ public final class PaimonHitboxes {
       return boss.level().clip(new ClipContext(from, to, Block.COLLIDER, Fluid.NONE, boss)).getType() == Type.MISS;
    }
 
+   /** GROID: his workings are magic (armor counts half), only his weapon swings (Royal Cleave, Severing Steps, Crown Breaker) are physical. */
+   public static final ResourceKey<DamageType> MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics", "paimon_magic"));
+
+   /** GROID: a magic hit; the type bypasses armor, so armor and toughness are applied here at half strength. */
+   public static boolean hurt(PaimonEntity boss, LivingEntity target, float damage) {
+      DamageSource source = new DamageSource(boss.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(MAGIC), boss, boss);
+      float armor = target.getArmorValue() * 0.5F;
+      float toughness = (float)target.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * 0.5F;
+      return target.hurt(source, CombatRules.getDamageAfterAbsorb(damage, armor, toughness));
+   }
+
    public static void strike(PaimonEntity boss, AABB bounds, Predicate<Player> shape, float damage, Set<UUID> hit, boolean flame) {
+      strike(boss, bounds, shape, damage, hit, flame, true);
+   }
+
+   public static void strike(PaimonEntity boss, AABB bounds, Predicate<Player> shape, float damage, Set<UUID> hit, boolean flame, boolean magic) {
       if (!boss.level().isClientSide && boss.state().fighting()) {
          for(Player p : boss.level().getEntitiesOfClass(Player.class, bounds, (e) -> enemy(e))) {
             if (!boss.state().fighting()) {
@@ -58,7 +80,7 @@ public final class PaimonHitboxes {
 
             if (!hit.contains(p.getUUID()) && shape.test(p)) {
                hit.add(p.getUUID());
-               if (p.hurt(boss.damageSources().mobAttack(boss), damage)) {
+               if (magic ? hurt(boss, p, damage) : p.hurt(boss.damageSources().mobAttack(boss), damage)) {
                   if (flame) {
                      p.setSecondsOnFire(2);
                   }
@@ -82,6 +104,10 @@ public final class PaimonHitboxes {
    }
 
    public static void burst(PaimonEntity boss, Vec3 center, double radius, float damage, Set<UUID> hit) {
+      burst(boss, center, radius, damage, hit, true);
+   }
+
+   public static void burst(PaimonEntity boss, Vec3 center, double radius, float damage, Set<UUID> hit, boolean magic) {
       PaimonBlockBreaking.burst(boss, center, radius);
       strike(boss, (new AABB(center, center)).inflate(radius + 1.0D), (p) -> {
          AABB b = p.getBoundingBox();
@@ -89,7 +115,7 @@ public final class PaimonHitboxes {
          double y = CombatMath.clamp(center.y, b.minY, b.maxY);
          double z = CombatMath.clamp(center.z, b.minZ, b.maxZ);
          return center.distanceToSqr(x, y, z) <= radius * radius && visible(boss, center, p.getBoundingBox().getCenter());
-      }, damage, hit, true);
+      }, damage, hit, true, magic);
    }
 
    public static void arc(PaimonEntity boss, Vec3 center, Vec3 direction, double radius, double halfAngle, float damage, Set<UUID> hit) {
@@ -99,7 +125,7 @@ public final class PaimonHitboxes {
          Vec3 delta = p.position().subtract(center);
          double reach = radius + (double)(p.getBbWidth() / 2.0F);
          return delta.horizontalDistanceSqr() <= reach * reach && p.getY() < center.y + 2.4D && p.getBoundingBox().maxY > center.y + 0.35D && flat(delta).dot(d) >= Math.cos(halfAngle) && visible(boss, center.add(0.0D, 1.4D, 0.0D), p.getBoundingBox().getCenter());
-      }, damage, hit, true);
+      }, damage, hit, true, false);
    }
 
    public static Vec3 ground(PaimonEntity boss, Vec3 wanted) {

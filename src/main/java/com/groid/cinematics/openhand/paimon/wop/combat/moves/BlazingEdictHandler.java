@@ -201,7 +201,7 @@ public final class BlazingEdictHandler extends PaimonMove {
             Vec3 flatB = new Vec3(activeB.x, 0.0D, activeB.z);
             double effectiveWidth = wall.width + Math.max(0.26D, (double)entity.getBbWidth() * 0.48D);
             Vec3 closest = closestPoint(flatPoint, flatA, flatB);
-            if (!(flatPoint.distanceToSqr(closest) > effectiveWidth * effectiveWidth) && entity.hurt(boss.damageSources().mobAttack(boss), wall.damage)) {
+            if (!(flatPoint.distanceToSqr(closest) > effectiveWidth * effectiveWidth) && PaimonHitboxes.hurt(boss, entity, wall.damage)) {
                Vec3 push = flatPoint.subtract(closest);
                if (push.lengthSqr() < 1.0E-8D) {
                   Vec3 wallDir = flatB.subtract(flatA);

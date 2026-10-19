@@ -1,6 +1,8 @@
 // Ported 1:1 from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT, see NOTICE-paimon.txt); decompiled and remapped to official names. Changes are marked GROID.
 package com.groid.cinematics.openhand.paimon.wop.combat.moves;
 
+import com.groid.cinematics.openhand.paimon.wop.combat.PaimonHitboxes;
+
 import com.groid.cinematics.openhand.paimon.wop.finish.WopAudio;
 import com.groid.cinematics.openhand.paimon.wop.combat.MoveId;
 import com.groid.cinematics.openhand.paimon.wop.combat.PaimonMove;
@@ -63,7 +65,7 @@ public final class KneelHandler extends PaimonMove {
       for(ServerPlayer player : this.boss.level().getEntitiesOfClass(ServerPlayer.class, this.boss.getBoundingBox().inflate(28.0D), (playerx) -> playerx.isAlive() && !playerx.isSpectator() && !playerx.isCreative() && playerx.distanceToSqr(this.center) <= 784.0D)) {
          if (!player.isShiftKeyDown()) {
             player.invulnerableTime = 0;
-            player.hurt(this.boss.damageSources().mobAttack(this.boss), Float.MAX_VALUE);
+            PaimonHitboxes.hurt(this.boss, player, Float.MAX_VALUE);
          }
       }
 
