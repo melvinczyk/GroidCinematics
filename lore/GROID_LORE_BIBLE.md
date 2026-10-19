@@ -228,6 +228,12 @@ nothing of that mod's story is canon here. Mechanics: `docs/PAIMON.md`.
 and every piece of gear broken down; Azazel gathered it, burned it, and made his first guard from the ash. So the altars can raise him: a Calling at full strength
 incarnates a lesser shape of the same ash (an Echo), while the real one stays at the Mansion. A Chariot called while he stands is answered by him instead. He speaks
 archaic ("thee", "thou"), grave and slow; his lines are in `tools/gen_voice.py` (`paimon`), his scenes in `openhand/paimon/PaimonBeats`.
+**His charge** ✎ (the pack owner, 2026-10-18): he is Azazel's **guardian**, not the last foe, so he never tells anyone to kneel; his one purpose is to keep the player
+from reaching Azazel. The dust he is made of is the same gem dust the player pours into their gear to upgrade it. When he is broken he does not go quietly: he bursts
+into that dust, all through the hall. Azazel, when he comes, knows what the player has done to reach him: scattered Paimon, killed Helvar (the knight), killed the
+ancient Titans (the Apex bosses), and come to kill him. Dying, his mind tells the player what they have unleashed: the tiers past Ancient and the new gems loose in
+the world, stronger beasts that feed on it, his mind (the memories of every beast slain, to be fought again) now theirs, and the Mythic ones, awake because they
+felt his mind die.
 
 ### 6.4 Ignis and the Sanctums
 **Ignis** was the true ruler of the Nether. His war with Papon was a **clash of titans**: two beings of extraordinary

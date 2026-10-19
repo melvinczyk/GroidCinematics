@@ -240,12 +240,14 @@ LINES = {
     # from tools/.cache/voice/azazel/ref (voice_clone.FILE_SOURCES). Silky, mocking, superior; short lines, one thought each.
     'azazel': {
         # the Descent
+        # (2026-10-18, the owner: by now he knows you scattered Paimon, killed Helvar and every Apex Titan, and came to kill him)
         'kneel': 'Kneel.',
         'not_kneel': 'They kneel. You stand.',
-        'builders': 'The Builders knelt. I gave them the power to chain gods.',
+        'guardian': 'Paimon. My guardian. I made him of my own power... and you scattered him like ash.',
+        'builders': 'The Titans of this world. I gave the Builders the power to chain them... and you have killed them all.',
         'knight': 'The knight knelt. I gave him the Nether.',
-        'knight2': 'He still thinks it is his.',
-        'work': 'And you... you wear my work.',
+        'knight2': 'And you cut his strings.',
+        'work': 'And now you come for me... wearing my work.',
         'give': 'Kneel. Or give it back.',
         # in Helvar's Entered scene: the teacher's answer to his dying student (spectral, see VOICES 'azazel:h_')
         'h_rise': 'Rise.',
@@ -270,6 +272,12 @@ LINES = {
         'took2': 'The sun. The moon. The blood of Titans. I pressed them into stone.',
         'dust': 'Every blade you break gives my power back as dust.',
         'mine': 'That is mine!',
+        # what is loose now (2026-10-18, the owner): the tiers past Ancient, the new gems, stronger beasts, the memories, the Mythic ones waking
+        'unleash': 'You fool... You have no idea what you have unleashed upon this world.',
+        'u_tiers': 'All I knew is loose now. Power past the Ancient... and it will not stay in your hands alone.',
+        'u_gems': 'New stones. New hungers. The beasts of your world will drink of it... and grow.',
+        'u_mem': 'And my mind is yours now. Every beast you ever slew lives on in it, a memory. Go in... and kill them again.',
+        'u_myth': 'And the Mythic ones... they felt my mind die. They are awake. And they are looking at you.',
         'keep': 'Keep it, then. My body will come for it.',
         # the True Azazel (his body, the Maze): the Sleeper Wakes. The ten lines the Cult of Azazel mod gives him are kept (t_l1..t_l10); between
         # them, what he is: the mind that was only a farce, the hands he has been using, the root he means to close his hand round
@@ -345,16 +353,20 @@ LINES = {
     # Archaic, grave, slow; "thee" (his voice: Dung Eater, Elden Ring, the user's pick, 2026-10-18; was Morgott). s_ his Summoning (the rite answered), a_ his Ash (death, into the Chariot's
     # Descent), r_ an Echo's Rebirth.
     'paimon': {
+        # the Summoning, redone (2026-10-18, the owner): the guardian, not the last; made of the gem dust the player feeds their gear; there to
+        # keep them from Azazel. He shows what that dust does in his hands (a working), and never says "kneel"
         's_call': 'Thou speakest his name into the dark... and the dark answers.',
-        's_dust': 'Every blade thou hast broken. Every gem thou hast cut loose. All of it... went back to him. As dust.',
-        's_ash': 'He burned that dust. And from its ash... he made me.',
-        's_name': 'I am Paimon. First of his hand. The last door to his mind.',
-        's_heavy': 'Thou art heavy with his power. I can smell it on thee.',
+        's_dust': 'The dust thou pourest into thy gear. The dust that makes thee strong.',
+        's_ash': 'It was his, long before it was thine. He gathered it... he burned it... and he made me.',
+        's_name': 'I am Paimon. His guardian. The wall between thee and him.',
+        's_power': 'Thou thinkest that power thine? Then see what it does... in the hands it was made for!',
+        's_never': 'Thou hast come for him. Thou wilt never reach him.',
         's_take': 'I will take it back. Grain... by grain... from thy bones.',
-        's_none': 'Kneel. Or be scattered.',
-        'a_fall': 'Not... to thee...',
-        'a_ash': 'Strike, then. Ash does not die. Ash only waits.',
-        'a_door': 'But the door is open now... and he has heard thee knock.',
+        's_none': 'None pass. Not while one grain of me remains!',
+        # the Ash, redone: he does not go quietly; he comes apart and bursts into dust
+        'a_fall': 'No... NO! Not to a thief!',
+        'a_crack': 'The dust... it will not hold! I am coming... apart!',
+        'a_door': 'Master! Forgive me! The door... the door is open!',
         'a_come': 'He comes.',
         'r_call': 'Thou hast called... and I answer.',
         'r_shadow': 'Only a shadow of me. It will be enough.',
@@ -381,7 +393,8 @@ VOICES = {
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line. filler: his clone begins every take with an
     # "ehhh" before a pause (the user, 2026-10-14), so the burst before the pause is always cut, see clone_boss.
-    'azazel': dict(engine='clone', raw=True, lufs=-12.0, ceiling=0.9, tail=0.04, takes=4, one_container=True, filler=True),
+    # lufs -14.5: between the Oct-14 lines (about -17, built without pyloudnorm: peak 0.7) and -12, which was too loud (the user, 2026-10-18)
+    'azazel': dict(engine='clone', raw=True, lufs=-14.5, ceiling=0.9, tail=0.04, takes=4, one_container=True, filler=True),
     # his word to Helvar as he dies (h_*): the same cloned voice, made spectral: a ghost of it, doubled at ghostly intervals, in a long cold void
     'azazel:h_': dict(spectral=True, lufs=-11.0, ceiling=0.9, tail=0.05),
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
@@ -421,6 +434,8 @@ PALADIN = ("You are Orion, the Possessed Paladin, a good knight whose soul is tr
            "tired warrior's voice, deep in the chest, worn and breathy, with great weight and dignity beneath the strain. ")
 PAIMON = ('You are Paimon, the gatekeeper of a dark god, a giant made of burnt ash: an old, very deep, grave and rasping voice, archaic speech, '
           'slow and certain, never shouting, a long pause between sentences; quietly terrifying. ')
+PAIMON_RAW = ('You are Paimon, the guardian of a dark god, a giant made of burnt gem dust: an old, very deep, rasping voice, archaic speech, '
+              'huge and violent, the voice of a monster. ')
 DIRECTION = {
     'pa_dark': PAIMON + 'Unseen, out of total darkness, before you have a body: a slow, hoarse whisper that seems to come from everywhere, cold and hungry.',
     'pa_tell': PAIMON + 'Telling a mortal a hard truth, slowly and coldly, almost a whisper, each phrase placed like a stone.',
@@ -430,6 +445,11 @@ DIRECTION = {
     'pa_verdict': PAIMON + 'A final verdict: short, low, heavy, absolute.',
     'pa_fall': PAIMON + 'Dying, crumbling into ash: a broken, breathless whisper, then a faint dark certainty.',
     'pa_warn': PAIMON + 'A last warning to the one who beat you: quiet, slow, with a terrible calm.',
+    'pa_power': PAIMON_RAW + 'Rising from a low growl into a savage, exultant roar: showing off terrible power, contemptuous and proud.',
+    'pa_roar': PAIMON_RAW + 'A war cry: loud, furious, absolute, the last word roared.',
+    'pa_rage': PAIMON_RAW + 'Mortally struck, on his knees, refusing it: a roar of anguish and disbelief, the first "No" choked, the second screamed, then spitting fury and hatred, the voice breaking.',
+    'pa_agony': PAIMON_RAW + 'Coming apart in agony: gasping, desperate, the words breaking up, the last word a scream.',
+    'pa_despair': PAIMON_RAW + 'A desperate, anguished cry to his master: shouting, pleading, ashamed, breaking apart.',
     'az_cmd': AZAZEL + 'A single word of command to a kneeling crowd: quiet, absolute, final, not raised at all.',
     'az_mock': AZAZEL + 'Mildly amused, mocking, a little curious: a slow, sly observation.',
     'az_boast': AZAZEL + 'Proud and slow, savouring every word, a god remembering what he gave away.',
@@ -444,6 +464,8 @@ DIRECTION = {
     'az_regal': AZAZEL + 'A king granting an audience: slow, grand, silky, every word weighed, patronising and absolutely sure.',
     'az_scream': AZAZEL + 'A furious, desperate cry, cut off.',
     'az_last': AZAZEL + 'Fading away, a last whisper, still smug, a promise.',
+    'az_final': AZAZEL + 'A last cold command, low and slow; each sentence falls and ends flat and heavy on its last word, a full stop, never rising, never a question.',
+    'az_curse': AZAZEL + 'Dying, with a bitter, broken laugh in the voice: a curse, slow and savouring the doom he leaves behind.',
     'p_read': PALADIN + 'Reading an entry aloud from a ledger: cold, flat, clerical, unhurried, almost bored, to yourself.',
     'p_plea': PALADIN + 'Tortured, forcing the words out against the curse: a broken plea, quiet, shaking, breath between the words, not shouted.',
     'p_claim': PALADIN + 'Something cold and ancient wearing a man and taking his name for its own: slow, low, triumphant and cruel, every word savoured.',
@@ -506,13 +528,14 @@ DIRECTION = {
 }
 MOOD = {
     'paimon': {
-        's_call': 'pa_dark', 's_dust': 'pa_tell', 's_ash': 'pa_tell', 's_name': 'pa_name', 's_heavy': 'pa_scorn', 's_take': 'pa_menace', 's_none': 'pa_verdict',
-        'a_fall': 'pa_fall', 'a_ash': 'pa_fall', 'a_door': 'pa_warn', 'a_come': 'pa_verdict', 'r_call': 'pa_name', 'r_shadow': 'pa_menace',
+        's_call': 'pa_dark', 's_dust': 'pa_tell', 's_ash': 'pa_tell', 's_name': 'pa_name', 's_power': 'pa_power', 's_never': 'pa_menace', 's_take': 'pa_menace',
+        's_none': 'pa_roar', 'a_fall': 'pa_rage', 'a_crack': 'pa_agony', 'a_door': 'pa_despair', 'a_come': 'pa_verdict', 'r_call': 'pa_name', 'r_shadow': 'pa_menace',
     },
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
-        'work': 'az_mock', 'give': 'az_menace', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock', 'h_craft': 'az_mock', 'h_you': 'az_mock', 'h_come': 'az_menace',
+        'work': 'az_mock', 'give': 'az_final', 'h_rise': 'az_cmd', 'h_fool': 'az_sneer', 'h_gate': 'az_mock', 'h_craft': 'az_mock', 'h_you': 'az_mock', 'h_come': 'az_menace',
         'phase1_a': 'az_hurt', 'phase1_b': 'az_menace', 'phase2_a': 'az_dread', 'phase2_b': 'az_dread',
+        'guardian': 'az_hurt', 'unleash': 'az_curse', 'u_tiers': 'az_curse', 'u_gems': 'az_dread', 'u_mem': 'az_dread', 'u_myth': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
         't_whole': 'az_awake', 't_l1': 'az_regal', 't_l2': 'az_regal', 't_farce': 'az_sneer', 't_l3': 'az_menace', 't_l4': 'az_menace',
@@ -694,7 +717,7 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('paimon', 's_take'): 0, ('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
+PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
           # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
           ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
           ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
@@ -907,6 +930,10 @@ def speakable_clone(text):
     return text.lstrip('.').strip()
 
 
+# moods directed to be shouted or cried out: their exclaimed takes are the right ones (Paimon's death came out flat when they were marked down, 2026-10-18)
+LOUD = ('pa_power', 'pa_roar', 'pa_rage', 'pa_agony', 'pa_despair', 'az_scream')
+
+
 def pick_take(boss, line, info):
     """Said right to the end (the transcript has to finish on the line's last word: a take whose ending was cut off is
     never picked), then not cut off mid-sound, then said right (Whisper, to a fifth of the words), then his voice
@@ -935,7 +962,9 @@ def pick_take(boss, line, info):
         slow = max(0.0, pace - 0.95) + max(0.0, 0.32 - pace)
         conf = 0.6 * t.get('conf', 0) + 0.4 * t.get('minconf', 0)
         score = 4.0 * (t.get('sim') or 0) + 1.2 * conf - 2.0 * slow
-        if '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath', 'm_roar', 'm_wrath', 's_rise', 's_fear'):
+        if MOOD[boss][line] in LOUD:
+            score += 0.35 if '!' in t['heard'] else 0.0     # a line directed to be shouted: the take that was shouted
+        elif '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath', 'm_roar', 'm_wrath', 's_rise', 's_fear'):
             score -= 0.35          # he never raises his voice: a take Whisper heard exclaimed is a shout
         cands.append((bool(clipped(y)) or bool(leak), round(min(err, 0.6) * 5) / 5, -score, t['k']))
     if not cands:
@@ -1331,6 +1360,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
             out, speech_len = treat_true(y)
         elif v.get('spectral'):
             out, speech_len = treat_spectral(y, v)
+        elif v.get('raw') and v.get('peak'):
+            out, speech_len = (y / (np.max(np.abs(y)) + 1e-9) * v['peak']).astype(np.float32), len(y)
         elif v.get('raw'):
             out, speech_len = loud(y, CLONE_SR, v.get('lufs', -12.0), v.get('ceiling', 0.94)), len(y)
         else:

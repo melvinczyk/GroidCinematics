@@ -32,16 +32,18 @@ import static com.groid.cinematics.compat.azazel.client.AzazelStage.*;
  * is a client-only copy of it, acted with our clips ({@link AzazelAnims}) and put wherever the scene's clock says.
  * <p>
  * His congregation kneels down the aisle. The rite lights, the roof opens, and something wrapped in six wings comes down the light and
- * bursts open over them. He tells you to kneel; you do not. He tells you who did: the Builders, to whom he gave the power to chain the
- * Titans (their gems chained to his wheel), and the knight, to whom he gave the Nether (Helvar, a ghost of blue soul-fire, on gold
- * strings). And you wear his work: the gems in your gear are torn out of you to him. Kneel, or give it back.
+ * bursts open over them. He tells you to kneel; you do not. He knows what you have done to come here (the owner, 2026-10-18): scattered
+ * Paimon, his guardian, made of his own power (the ash of him coming down the light); killed the Titans the Builders chained with his gift
+ * (their gems chained to his wheel); cut the strings of the knight he gave the Nether (Helvar, a ghost of blue soul-fire, on gold strings
+ * that snap). And now you come for him, wearing his work: the gems in your gear are torn out of you to him. Kneel, or give it back.
  */
 public final class AzazelDescentScript implements CineScript {
     private static final AzazelBeats.Descent B = new AzazelBeats.Descent();
     private static final float SCALE = 1.15F;
     private static final AzazelTalk.Line[] LINES = {
             AzazelTalk.voiced("kneel", B.kneel, 30, B.notKneel - 4),
-            AzazelTalk.voiced("not_kneel", B.notKneel, 30, B.builders - 4),
+            AzazelTalk.voiced("not_kneel", B.notKneel, 30, B.guardian - 4),
+            AzazelTalk.voiced("guardian", B.guardian, 30, B.builders - 4),
             AzazelTalk.voiced("builders", B.builders, 30, B.knight - 4),
             AzazelTalk.voiced("knight", B.knight, 12, B.knight2 - 2),
             AzazelTalk.voiced("knight2", B.knight2, 30, B.work - 4),
@@ -50,7 +52,7 @@ public final class AzazelDescentScript implements CineScript {
     /** What he does, clip by clip: when it starts, which clip, and how long the crossfade from the last one takes. */
     private static final Act[] ACTS = {
             new Act(0, "cocoon", 0), new Act(B.unfurl, "unfurl", 3), new Act(B.unfurl + 46, "loom", 10), new Act(B.kneel - 6, "tower", 14),
-            new Act(B.notKneel, "mantle", 22), new Act(B.builders + 4, "loom", 24), new Act(B.work, "mantle", 20), new Act(B.showcase, "loom", 24), new Act(B.blow - 12, "rage", 5),
+            new Act(B.notKneel, "mantle", 22), new Act(B.guardian, "loom", 24), new Act(B.work, "mantle", 20), new Act(B.showcase, "loom", 24), new Act(B.blow - 12, "rage", 5),
             new Act(B.blow + 24, "loom", 12), new Act(B.title + 10, "tower", 30)};
 
     private double floorY;
@@ -99,7 +101,7 @@ public final class AzazelDescentScript implements CineScript {
     private AzazelAnims.Frame frame(float T) {
         AzazelAnims.Frame f = perform(ACTS, T);
         // "...you do not kneel": the mask tilts, slowly, as a bird's head does at something it does not understand
-        float tilt = (float) (smooth(prog(T, B.notKneel + 4, B.notKneel + 40)) * (1 - smooth(prog(T, B.builders, B.builders + 30))));
+        float tilt = (float) (smooth(prog(T, B.notKneel + 4, B.notKneel + 40)) * (1 - smooth(prog(T, B.guardian, B.guardian + 30))));
         f.turn("mask", 0, 0, 24 * tilt);
         // the knight: he looks down at his puppet
         float down = (float) (smooth(prog(T, B.knight, B.knight + 20)) * (1 - smooth(prog(T, B.work - 10, B.work + 10))));
@@ -165,12 +167,17 @@ public final class AzazelDescentScript implements CineScript {
             Vec3 eye = P(c, -3.0 - 1.0 * k, 2.6, face.y - c.anchor.y + 3.2 + 0.6 * k);
             return new Shot(eye, you.add(c.front.scale(-4)).add(0, 0.5, 0), 58 - 4 * (float) k, (float) (-2 + k), t == reverse).asFree();
         }
-        if (t < B.builders) {
+        if (t < B.guardian) {
             // he leans down over you: in on the mask, from below, closer as it tilts
             // ...and a stare that bends the room: pulling back while closing in on the mask (the dolly zoom)
-            double k = smooth(prog(T, B.notKneel, B.builders));
+            double k = smooth(prog(T, B.notKneel, B.guardian));
             double dist = 10 + 6 * k;
             return new Shot(P(c, dist, 0.4, face.y - c.anchor.y - 1.0), face, (float) (2 * Math.toDegrees(Math.atan(4.2 / dist))), (float) (-1.5 * k), t == B.notKneel);
+        }
+        if (t < B.builders) {
+            // Paimon: low in the aisle looking up the light, the ash of his guardian coming down it over the bowed heads
+            double k = smooth(prog(T, B.guardian, B.builders));
+            return new Shot(P(c, 11.5 - 2.0 * k, -2.2, 0.7), face.add(0, 3.5 - 3.3 * k, 0), 70 - 6 * (float) k, (float) (1.2 * k), t == B.guardian);
         }
         if (t < B.knight) {
             // the Titans' gems round him, chained: wide and low, arcing across the aisle
@@ -297,6 +304,21 @@ public final class AzazelDescentScript implements CineScript {
             CineFx.shake(floor, 40, 0.12F, 14);
         }
         if (t == B.notKneel + 8) CineSound.at("netherman:breath_azazel", face, 3F, 0.45F);
+        // ---- Paimon: the ash of him, and the gem dust he was, coming down the light
+        if (t >= B.guardian - 6 && t < B.builders + 10) {
+            for (int i = 0; i < 7; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2, r = rnd.nextDouble() * 6;
+                boolean dust = rnd.nextInt(3) == 0;
+                Ember.drift(floor.add(Math.cos(a) * r, 9 + rnd.nextDouble() * 10, Math.sin(a) * r), new Vec3((rnd.nextDouble() - 0.5) * 0.03, -0.16 - rnd.nextDouble() * 0.1, (rnd.nextDouble() - 0.5) * 0.03),
+                        dust ? "minecraft:glitter_" + rnd.nextInt(8) : "minecraft:generic_2", 70, dust ? 0.12F : 0.18F, dust ? 0xC9A0FF : 0x4A4040, 0.8F);
+            }
+        }
+        if (t == B.guardian) {
+            CineSound.flat("minecraft:block.fire.extinguish", 1F, 0.45F);
+            CineSound.at("groidcinematics:paimon.soul", face, 2F, 0.5F);
+            CineFx.tint(0x4A4040, 0.18F);
+        }
+        if (t == B.builders - 6) CineFx.tint(ASH, 0.3F);
         // ---- the Builders: the Titans' gems, chained one by one
         for (int i = 0; i < CHAINED.length; i++) if (t == chainAt(i)) CineSound.at("netherman:prison" + (1 + i % 4), face, 2.2F, 0.7F + 0.04F * i);
         if (t == B.builders + AzazelBeats.len("builders") - 8) {
@@ -306,7 +328,12 @@ public final class AzazelDescentScript implements CineScript {
         }
         // ---- the knight on his strings; and a laugh, after
         if (t == B.knight + 4) CineSound.at("netherman:damned", P(c, 4.2, 0, 1.5), 1.6F, 0.6F);
-        if (t == B.knight2 + AzazelBeats.len("knight2") + 4) CineSound.at("netherman:laugh", face, 3F, 0.5F);
+        if (t == cutAt()) {
+            CineSound.flat("minecraft:block.chain.break", 1.6F, 0.6F);
+            CineSound.flat("minecraft:block.chain.break", 1.2F, 0.45F);
+            CineSound.at("netherman:damned", knightAt(c), 1.6F, 0.4F);
+        }
+        if (t == B.knight2 + AzazelBeats.len("knight2") + 10) CineSound.at("netherman:laugh", face, 3F, 0.5F);
         // ---- your gems torn out of you
         if (t == B.work + 6) CineSound.at("netherman:whisper", face, 3F, 0.6F);
         if (t >= B.work + 6 && t <= B.work + 80 && t % 5 == 0) CineSound.flat("minecraft:block.amethyst_block.break", 0.55F, 0.6F + 0.04F * ((t - B.work) / 5));
@@ -521,9 +548,10 @@ public final class AzazelDescentScript implements CineScript {
         float a = (float) (smooth(prog(T, B.knight - 4, B.knight + 16)) * (1 - smooth(prog(T, B.work - 6, B.work + 16))));
         if (a <= 0.01F) return;
         Vec3 at = knightAt(c);
-        // a tug, as he says the knight thinks it is his
-        float tug = (float) (smooth(prog(T, B.knight2 + 2, B.knight2 + 14)) * (1 - 0.5 * smooth(prog(T, B.knight2 + 14, B.work))));
-        Vec3 lift = new Vec3(0, 0.25 * tug, 0);
+        // a tug on the strings; then they are cut, and he slumps
+        float cut = (float) smooth(prog(T, cutAt(), cutAt() + 6));
+        float tug = (float) (smooth(prog(T, B.knight2 + 2, B.knight2 + 14)) * (1 - cut));
+        Vec3 lift = new Vec3(0, 0.25 * tug - 0.45 * smooth(prog(T, cutAt(), cutAt() + 14)), 0);
         if (knight != null) {
             // his rig carries props only some of his animations show (spare swords, a skeleton puppet): hidden for this draw alone
             var props = props(knight, true);
@@ -543,10 +571,15 @@ public final class AzazelDescentScript implements CineScript {
             float grow = (float) smooth(prog(T, B.knight + 6 + i * 8, B.knight + 26 + i * 8));
             if (grow <= 0) continue;
             Vec3 from = face.add(c.right.scale((i - 1) * 1.6)).add(0, 1.2, 0);
-            Vec3 to = from.lerp(ends[i], grow);
-            int col = Draw.argb(0.9F * a, 1F, 0.84F, 0.42F);
+            Vec3 to = from.lerp(ends[i], grow * (1 - 0.85 * cut));          // cut: what is left springs back up to the hand
+            int col = Draw.argb(0.9F * a * (1 - 0.6F * cut), 1F, 0.84F, 0.42F);
             Draw.strip(g, ps, cam, from, to, 0.035, col, Draw.argb(0.2F * a, 1F, 0.7F, 0.3F));
         }
+    }
+
+    /** "And you cut his strings": when they snap (late in the line, on "strings"). */
+    private static int cutAt() {
+        return B.knight2 + (int) (AzazelBeats.len("knight2") * 0.75F);
     }
 
     /** Helvar as he is (his own renderer, textures and all: his rig's effect planes are see-through only in their textures). */

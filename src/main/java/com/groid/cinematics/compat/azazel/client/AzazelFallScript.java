@@ -42,8 +42,11 @@ import static com.groid.cinematics.compat.azazel.client.AzazelStage.*;
  * hold at the root of the world and only tend (the roots light up under the floor), so he took it, the sun and the moon and the blood of
  * the Titans, and pressed it into stone (the gems: Apotheosis's elements, the Titans' own); and every blade you break gives that power
  * back to him as dust (gear cracking into its rarity materials). Then his mind breaks, and everything it knew pours into you: the
- * rarities past Ancient (Apotheotic Additions' Artifact, Heirloom, Esoteric) and the gems he kept back. What is left of him, an ember,
- * sinks through the floor towards the body that sleeps in the Overworld: it will come for what you took.
+ * rarities past Ancient (Apotheotic Additions' Artifact, Heirloom, Esoteric) and the gems he kept back. And he laughs (the owner,
+ * 2026-10-18): you have no idea what you have unleashed. The new power will not stay in your hands; the beasts of the world will grow on
+ * it; his mind is in yours, and every beast you slew is a memory in it to be fought again; and the Mythic ones felt his mind die and are
+ * awake (their eyes opening in the black). What is left of him, an ember, sinks through the floor towards the body that sleeps in the
+ * Overworld: it will come for what you took.
  */
 public final class AzazelFallScript implements CineScript {
     private static final AzazelBeats.Fall B = new AzazelBeats.Fall();
@@ -58,6 +61,11 @@ public final class AzazelFallScript implements CineScript {
             AzazelTalk.voiced("dust", B.dust, 30, B.shatter - 2),
             // cut off as his mind breaks
             AzazelTalk.voiced("mine", B.shatter + 4, 10, B.absorb),
+            AzazelTalk.voiced("unleash", B.unleash, 20, B.ladder + 10),
+            AzazelTalk.voiced("u_tiers", B.tiers, 20, B.gems + 10),
+            AzazelTalk.voiced("u_gems", B.ugems, 20, B.mem + 10),
+            AzazelTalk.voiced("u_mem", B.mem + 16, 20, B.myth - 2),
+            AzazelTalk.voiced("u_myth", B.myth, 30, B.ember - 4),
             AzazelTalk.voiced("keep", B.whisper, 30, B.title - 4)};
     private static final AzazelDescentScript.Act[] ACTS = {
             new AzazelDescentScript.Act(0, "break", 0), new AzazelDescentScript.Act(122, "hang", 16)};
@@ -142,11 +150,16 @@ public final class AzazelFallScript implements CineScript {
             double k = smooth(prog(T, B.dust, B.shatter));
             return new Shot(P(c, 8.6 - 1.2 * k, -0.6, 1.0 + 0.3 * k), face.add(0, -1.0, 0), 62 - 6 * (float) k, 0, t == B.dust);
         }
-        if (t < B.ladder) {
+        if (t < B.unleash) {
             // yours: everything he knew coming at you
             double k = smooth(prog(T, B.shatter, B.absorb));
             Vec3 eye = you(c).add(0, 1.62, 0);
-            return new Shot(eye.add(c.front.scale(-1.2 * k)), face, 66 - 10 * (float) k, (float) (Math.sin(T * 0.9) * 1.6 * prog(T, B.absorb - 10, B.ladder)), t == B.shatter);
+            return new Shot(eye.add(c.front.scale(-1.2 * k)), face, 66 - 10 * (float) k, (float) (Math.sin(T * 0.9) * 1.6 * prog(T, B.absorb - 10, B.unleash)), t == B.shatter);
+        }
+        if (t < B.ladder) {
+            // the broken face in the wheel, empty now, laughing at you: slowly in on it
+            double k = smooth(prog(T, B.unleash, B.ladder));
+            return new Shot(P(c, 7.5 - 2.5 * k, -0.8 + 0.6 * k, up - 0.6 + 0.3 * k), face, 44 - 10 * (float) k, (float) (-2 * k), t == B.unleash);
         }
         if (t < B.ember) {
             // black: held somewhere unseen while the frame shows what is now yours
@@ -237,7 +250,20 @@ public final class AzazelFallScript implements CineScript {
             CineSound.flat("minecraft:block.beacon.power_select", 1.4F, 0.5F);
         }
         if (t >= B.absorb - 6 && t < B.ladder && t % 4 == 0) CineSound.flat("minecraft:block.amethyst_block.chime", 0.8F, 0.6F + 0.02F * (t - B.absorb));
+        if (t == B.unleash - 4) CineSound.at("netherman:breath_azazel", face, 2.5F, 0.4F);
+        if (t == B.unleash + AzazelBeats.len("unleash") + 2) CineSound.at("netherman:laugh", face, 3F, 0.4F);
         if (t == B.ladder - 24) CineFx.flash(PALE, 1F, 0.015F);
+        // the beasts of the world, their eyes in the black; then they go pale (memories); then the Mythic ones wake
+        for (int i = 0; i < BEASTS; i++) if (t == beastAt(i)) CineSound.flat("minecraft:entity.warden.heartbeat", 0.25F, 0.6F + 0.03F * i);
+        if (t == B.mem + 30) CineSound.flat("minecraft:block.respawn_anchor.charge", 0.9F, 0.5F);
+        if (t == B.mem + 40) CineSound.flat("minecraft:block.beacon.power_select", 0.9F, 0.5F);
+        for (int i = 0; i < MYTHIC.length; i++) {
+            if (t == mythAt(i)) {
+                CineSound.flat("minecraft:entity.warden.heartbeat", 1F, 0.45F + 0.03F * i);
+                CineSound.flat(i % 2 == 0 ? "minecraft:entity.elder_guardian.curse" : "minecraft:entity.ender_dragon.growl", 0.35F, 0.5F + 0.04F * i);
+            }
+        }
+        if (t == B.myth + 4) CineSound.flat("minecraft:ambient.basalt_deltas.mood", 1F, 0.5F);
         // ---- what is now yours, standing up out of the black
         for (int i = 0; i < TIERS.length; i++) if (t == tierAt(i)) CineSound.flat("minecraft:block.note_block.chime", 0.8F, 0.6F + 0.1F * i);
         if (t == B.beyond) {
@@ -251,7 +277,7 @@ public final class AzazelFallScript implements CineScript {
             }
         }
         if (t == B.gems) CineSound.flat("minecraft:block.amethyst_cluster.break", 1F, 0.6F);
-        if (t > B.gems && t < B.ember - 10 && t % 6 == 0) CineSound.flat("minecraft:block.amethyst_block.chime", 0.4F, 0.8F + 0.03F * ((t - B.gems) / 6));
+        if (t > B.gems && t < B.mem - 10 && t % 6 == 0) CineSound.flat("minecraft:block.amethyst_block.chime", 0.4F, 0.8F + 0.03F * ((t - B.gems) / 6));
         // ---- the ember
         if (t == B.ember) {
             CineFx.tint(BLOOD, 0.14F);
@@ -368,7 +394,7 @@ public final class AzazelFallScript implements CineScript {
         var gt = CineRenderTypes.additive(GLOW);
         VertexConsumer gv = buffers.getBuffer(gt);
         float talk = AzazelTalk.mouth(LINES, T);
-        float alive = 1F - (float) smooth(prog(T, B.absorb, B.absorb + 30));
+        float alive = Math.max(1F - (float) smooth(prog(T, B.absorb, B.absorb + 30)), 0.6F * (float) (smooth(prog(T, B.unleash - 10, B.unleash + 6)) * (1 - smooth(prog(T, B.ladder - 12, B.ladder)))));
         Draw.billboard(gv, ps, cam, face.add(c.front.scale(0.3)), 1.6F + 1.4F * talk, 0F, Draw.argb((0.25F + 0.45F * talk) * alive, 1F, 0.15F, 0.12F));
         float crack = (float) (smooth(prog(T, B.shatter + 10, B.absorb)) * (1 - smooth(prog(T, B.absorb + 10, B.absorb + 40))));
         if (crack > 0) {
@@ -508,7 +534,7 @@ public final class AzazelFallScript implements CineScript {
 
     /** His mind breaking: everything it held, as light and gems, streaming out of the wheel into you. */
     private void drawPour(SceneCtx c, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, float T) {
-        if (T < B.shatter + 20 || T >= B.ladder) return;
+        if (T < B.shatter + 20 || T >= B.unleash + 10) return;
         Vec3 face = face(c, T);
         Vec3 eye = you(c).add(0, 1.62, 0);
         float a = (float) smooth(prog(T, B.shatter + 20, B.absorb));
@@ -562,6 +588,7 @@ public final class AzazelFallScript implements CineScript {
         if (T >= B.ladder && T < B.ember) {
             drawLadder(g, w, h, T, black);
             drawNewGems(g, w, h, T, black);
+            drawEyes(g, w, h, T);
         }
     }
 
@@ -606,10 +633,10 @@ public final class AzazelFallScript implements CineScript {
         }
         // past Ancient
         float beyond = (float) smooth(prog(T, B.beyond + 4, B.beyond + 16)) * out;
-        centred(g, font, Component.translatable(K + "beyond").getString(), w / 2, (int) (h * 0.5F), 1.3F * s, rgba(GOLD, beyond));
+        centred(g, font, Component.translatable(K + "beyond").getString(), w / 2, (int) (h * 0.43F), 1.3F * s, rgba(GOLD, beyond));
         int big = (int) (60 * s);
         int bgap = (int) (big * 2.6F);
-        int y1 = (int) (h * 0.57F);
+        int y1 = (int) (h * 0.5F);           // clear of the subtitles below
         for (int i = 0; i < BEYOND.length; i++) {
             float a = (float) smooth(prog(T, beyondAt(i), beyondAt(i) + 10)) * out;
             if (a <= 0.01F) continue;
@@ -629,7 +656,7 @@ public final class AzazelFallScript implements CineScript {
 
     /** The gems he kept back, turning in a ring, and what has changed. */
     private void drawNewGems(GuiGraphics g, int w, int h, float T, float black) {
-        float a = (float) (smooth(prog(T, B.gems, B.gems + 16)) * (1 - smooth(prog(T, B.ember - 20, B.ember - 4))));
+        float a = (float) (smooth(prog(T, B.gems, B.gems + 16)) * (1 - smooth(prog(T, B.mem - 16, B.mem))));
         if (a <= 0.01F) return;
         Font font = Minecraft.getInstance().font;
         float s = Math.max(1F, Math.min(2.2F, w / 640F));
@@ -650,6 +677,74 @@ public final class AzazelFallScript implements CineScript {
         float lines = (float) smooth(prog(T, B.gems + 60, B.gems + 76)) * a;
         centred(g, font, Component.translatable(K + "gained.1").getString(), cx, cy - (int) (6 * s), s, rgba(GOLD, lines));
         centred(g, font, Component.translatable(K + "gained.2").getString(), cx, cy + (int) (8 * s), s, rgba(0xD8CCB4, lines));
+    }
+
+    private static final int BEASTS = 26;
+
+    private static int beastAt(int i) {
+        return B.ugems + 40 + i * 4;
+    }
+
+    /** The Mythic ones (the lore bible, 8.1), each its eyes' colour, waking one after another. */
+    private static final int[] MYTHIC = {0x3FE0C8, 0xE8C060, 0x6FB8FF, 0xC070FF, 0xFFF0C0, 0xFF7A20, 0xFF3030, 0xD01848, 0xA8E8FF, 0xFFA030, 0x9A50FF};
+
+    private static int mythAt(int i) {
+        return B.myth + 8 + i * 9;
+    }
+
+    /** An eye, open {@code open} (0..1): an almond of its colour about a dark slit, a dim glow round it. */
+    private static void eye(GuiGraphics g, int cx, int cy, int hw, int hh, float open, int rgb, float a) {
+        if (open <= 0.01F || a <= 0.01F) return;
+        int h = Math.max(1, (int) (hh * open));
+        for (int dy = -h * 2; dy <= h * 2; dy++) {                     // the glow, twice as tall
+            float q = dy / (float) (h * 2);
+            int half = (int) (hw * 1.5F * (1 - q * q));
+            g.fill(cx - half, cy + dy, cx + half, cy + dy + 1, rgba(rgb, 0.12F * a));
+        }
+        for (int dy = -h; dy <= h; dy++) {
+            float q = dy / (float) h;
+            int half = (int) (hw * (1 - q * q));
+            g.fill(cx - half, cy + dy, cx + half, cy + dy + 1, rgba(rgb, a * (0.75F + 0.25F * (1 - Math.abs(q)))));
+        }
+        int slit = Math.max(1, hw / 8);
+        g.fill(cx - slit, cy - h, cx + slit, cy + h + 1, rgba(0x050003, a));
+    }
+
+    /** "The beasts of your world": small red eyes opening across the black; they go pale (memories), and give way to the Mythic ones, huge. */
+    private void drawEyes(GuiGraphics g, int w, int h, float T) {
+        if (T < B.ugems + 36) return;
+        float s = Math.max(1F, Math.min(2.2F, w / 640F));
+        float leave = 1F - (float) smooth(prog(T, B.ember - 24, B.ember - 6));
+        float gemsOut = (float) smooth(prog(T, B.mem - 16, B.mem));
+        float pale = (float) smooth(prog(T, B.mem + 30, B.mem + 70));
+        float small = (1F - (float) smooth(prog(T, B.myth - 10, B.myth + 20)) * 0.75F) * leave;
+        RandomSource r = RandomSource.create(4711);
+        for (int i = 0; i < BEASTS; i++) {
+            int x = (int) (w * (0.06F + 0.88F * r.nextFloat())), y = (int) (h * (0.18F + 0.64F * r.nextFloat()));
+            float open = (float) smooth(prog(T, beastAt(i), beastAt(i) + 6));
+            float blink = (Mth.sin(T * 0.07F + i * 2.3F) > 0.97F) ? 0.15F : 1F;
+            // over the gem ring they are dim; they come up when it goes
+            float a = open * small * (0.35F + 0.65F * gemsOut);
+            int col = pale > 0 ? lerpRgb(0xD02020, 0xBFE6FF, pale) : 0xD02020;
+            int hw = (int) ((5 + r.nextInt(5)) * s), hh = (int) (hw * 0.4F), gap = (int) (hw * 2.6F);
+            eye(g, x - gap / 2, y, hw, hh, open * blink, col, a);
+            eye(g, x + gap / 2, y, hw, hh, open * blink, col, a);
+        }
+        for (int i = 0; i < MYTHIC.length; i++) {
+            float open = (float) smooth(prog(T, mythAt(i), mythAt(i) + 12));
+            if (open <= 0) continue;
+            double ang = Math.PI * 2 * i / MYTHIC.length - Math.PI / 2;
+            int x = (int) (w / 2F + Math.cos(ang) * w * 0.34F), y = (int) (h / 2F + Math.sin(ang) * h * 0.3F);
+            int hw = (int) (20 * s), hh = (int) (8 * s), gap = (int) (hw * 2.7F);
+            float breathe = 0.85F + 0.15F * Mth.sin(T * 0.1F + i);
+            eye(g, x - gap / 2, y, hw, hh, open, MYTHIC[i], open * leave * breathe);
+            eye(g, x + gap / 2, y, hw, hh, open, MYTHIC[i], open * leave * breathe);
+        }
+    }
+
+    private static int lerpRgb(int a, int b, float k) {
+        int r = (int) Mth.lerp(k, (a >> 16) & 255, (b >> 16) & 255), gg = (int) Mth.lerp(k, (a >> 8) & 255, (b >> 8) & 255), bb = (int) Mth.lerp(k, a & 255, b & 255);
+        return (r << 16) | (gg << 8) | bb;
     }
 
     @Override

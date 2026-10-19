@@ -49,6 +49,12 @@ public final class AzazelShots {
             death(1);
             return;
         }
+        if (mode.equals("azazelpaimon")) {
+            // the way a player meets them: Paimon stands, so the rite raises him; he is felled, his Ash runs into the Descent; then the Chariot's death
+            paimon();
+            death(1);
+            return;
+        }
         boolean all = mode.equals("azazel");
         rite();
         descent(1);
@@ -141,6 +147,8 @@ public final class AzazelShots {
             AutoShot.cmd(p, "gamerule screenShake false");
             AutoShot.cmd(p, "gamemode creative");
             AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + 24) + " " + (Y + 60) + " " + (Z + 24) + " 0 90");
+            // a template only places into loaded chunks: on a slow start the player's own may not be in yet
+            cmd(p, "forceload add " + (X - 16) + " " + (Z - 16) + " " + (X + 96) + " " + (Z + 96));
             return true;
         });
         AutoShot.wait(100);
@@ -250,6 +258,64 @@ public final class AzazelShots {
         });
     }
 
+    /**
+     * {@code azazelpaimon}: in the Lair, with Paimon standing (the flags cleared), the rite raises him with his Summoning; he is felled (as a player's last blow) and
+     * his Ash runs into the Chariot's Descent.
+     */
+    private static void paimon() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid azazel ledger clear paimon_ash");
+            AutoShot.cmd(p, "groid azazel ledger clear chariot_dead");
+            cmd(p, "kill @e[type=groidcinematics:paimon]");
+            return true;
+        });
+        rite();
+        var door = new com.groid.cinematics.openhand.paimon.PaimonBeats.Door();
+        int[] at = new int[24];
+        for (int i = 0; i < at.length; i++) at[i] = 20 + i * (door.end - 30) / at.length;
+        AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR, at);
+        var ash = new com.groid.cinematics.openhand.paimon.PaimonBeats.Ash();
+        AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH, 4, ash.fall + 10, ash.crack + 10, ash.crack + 40, ash.door + 10, ash.door + 40, ash.burst - 4,
+                ash.burst + 2, ash.burst + 10, ash.burst + 30, ash.burst + 60, ash.come + 10, ash.end - 4);
+        AzazelBeats.Descent b = new AzazelBeats.Descent();
+        AutoShot.shots(AzazelBeats.DESCENT, 60, b.unfurl + 40, b.kneel + 20, b.notKneel + 40, b.guardian + 10, b.guardian + 50, b.builders + 40, b.knight + 40,
+                b.knight2 + 20, b.knight2 + 60, b.work + 30, b.showcase + 20, b.blow + 4, b.title + 30);
+        AutoShot.step((mc, p) -> {
+            placeLast(p);
+            return true;
+        });
+        starts(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR);
+        AutoShot.waitScene(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR);
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
+            cmd(p, "groid paimon fell");
+            return true;
+        });
+        starts(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH);
+        AutoShot.waitScene(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH);
+        starts(AzazelBeats.DESCENT);
+        AutoShot.waitScene(AzazelBeats.DESCENT);
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            var list = com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80);
+            GroidCinematics.LOG.info("[autoshot] after paimon and the descent: {} chariot(s)", list.size());
+            AutoShot.grab(mc, "az_after_paimon_descent.png");
+            return true;
+        });
+    }
+
+    /** Waits until a scene has begun (a placed Lair can lag the server for a long while), at most a minute. */
+    private static void starts(String key) {
+        int[] since = {-1};
+        AutoShot.step((mc, p) -> {
+            if (since[0] < 0) since[0] = AutoShot.now();
+            boolean on = com.groid.cinematics.cinema.client.ClientScenes.running(key);
+            if (on || AutoShot.now() - since[0] > 1200) GroidCinematics.LOG.info("[autoshot] scene {} {}", key, on ? "began" : "never began");
+            return on || AutoShot.now() - since[0] > 1200;
+        });
+    }
+
     /** Hurt to half health and then to a quarter, as a fight would: the mod marks each, and each is a scene. */
     private static void phases() {
         for (int ph = 1; ph <= 2; ph++) {
@@ -290,13 +356,20 @@ public final class AzazelShots {
     private static void death(int n) {
         AzazelBeats.Fall b = new AzazelBeats.Fall();
         AutoShot.shots(AzazelBeats.FALL, 4, 20, 60, 100, b.no + 30, b.root + 60, b.root + 120, b.took + 70, b.took + 120, b.dust + 40, b.dust + 90, b.shatter + 26,
-                b.absorb + 20, b.ladder + 90, b.beyond + 90, b.gems + 50, b.gems + 140, b.ember + 50, b.whisper + 40, b.title + 30, b.release - 10);
+                b.absorb + 20, b.unleash + 20, b.unleash + 60, b.ladder + 90, b.tiers + 30, b.ugems + 40, b.mem + 40, b.mem + 90, b.myth + 40, b.myth + 100, b.ember + 50, b.whisper + 40, b.title + 30, b.release - 10);
         AutoShot.step((mc, p) -> {
             // a last blow: the mod's own health hook takes it from there (the data route is how the dragon's death is tested too)
             cmd(p, "data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}");
             return true;
         });
-        AutoShot.wait(10);
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
+            // and a blow, as a player's (at 1 health alone the death does not always come)
+            if (!com.groid.cinematics.cinema.client.ClientScenes.running(AzazelBeats.FALL))
+                cmd(p, "damage @e[type=netherman:azazel,limit=1] 20 minecraft:player_attack by @s");
+            return true;
+        });
+        starts(AzazelBeats.FALL);
         AutoShot.waitScene(AzazelBeats.FALL);
         AutoShot.wait(60);
         AutoShot.step((mc, p) -> {
