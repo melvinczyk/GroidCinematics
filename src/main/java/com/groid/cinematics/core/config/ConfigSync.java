@@ -57,7 +57,7 @@ public final class ConfigSync {
         if (section.equals("damageCaps")) return new String[] {"Boss fights", "Damage caps"};
         if (name.equals("handHardness")) return new String[] {"Boss fights", "The Open Hand"};
         if (name.startsWith("azazel_")) return new String[] {"Boss fights", "Azazel"};
-        if (name.equals("tremorzilla_scale")) return new String[] {"Boss fights", "Tremorzilla"};
+        if (name.equals("tremorzilla_size") || name.equals("dagonzilla_size")) return new String[] {"Boss fights", name.startsWith("tremor") ? "Tremorzilla" : "Dagonzilla"};
         if (name.equals("modMobGriefing") || name.equals("deathTrace")) return new String[] {"Safety & logs", name.equals("deathTrace") ? "Log" : "Griefing"};
         if (section.equals("armor_powers")) return new String[] {"Armor & weapons", "Damage scaling"};
         if (name.startsWith("fetching") || name.startsWith("eye") || name.equals("heralds") || name.equals("heraldChance") || name.startsWith("kingStir") || name.equals("kingStirs")

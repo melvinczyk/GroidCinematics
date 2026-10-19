@@ -11,7 +11,28 @@ it would rise on a **deep ocean** floor, 1 in `tremorzilla_spawn_chance` a minut
 trembling, then bursts into a grown Tremorzilla facing whoever set it down, which plays the land scene (the sea scene in deep water).
 Alex's Caves' own hatching (only in a nuke, into a baby) is never reached. Any other wild adult (a spawn egg, `/summon`) is crowned
 the same way. `/groid tremor spawn` ignores the
-biome. Scale 3.5 (`tremorzilla_scale`). It is the **Fledgling**: Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`).
+biome. Size 2.0 (`tremorzilla_size`; was 3.5 as `tremorzilla_scale`, renamed in 0.92.0 so old configs take the new size). In the lore it is
+Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`), but nothing on screen says so: its titles are "Tremorzilla / Nuclear Titan", Ultra
+"Unstable Tremorzilla / Nuclear Titan", its death "Titan Killed", and the eyes after it have no title at all (a secret).
+
+Its tail parts (Alex's Caves' `TremorzillaPartEntity`, five) are sized by its size event and placed at its size by
+`compat/titanmixin/TremorzillaPartsMixin` (Alex's Caves hangs them at its own scale, so they sat tiny and close in).
+
+## The titan fight (`core/titan/Titans`, shared with Dagonzilla)
+
+- **Legs**: two hitboxes of their own (drawn orange with F3+B), computed from Alex's Caves' own model and walk (hips 53 px up and 31 px
+  out, legs 28x34x64 px; the swing `cos(swing*0.25+1.5)*0.4` about the hip, the lift and pull as the model has them), the cycle stretched by
+  its size like the renderer's. Every footfall (and every stomp, quake slam) shakes the camera of anyone within 80 blocks, throws rubble
+  (the ground's own blocks) and dust, crushes what is under the foot (45, 60 in Ultra; stomps 40) and throws what is within three foot-widths (a third of it).
+- **Under it**: Alex's Caves' own attack goal is taken off the boss (it bit at random, at the air over whoever was under it); it closes in
+  itself, and with the target between its feet it only stomps them (the foot on their side), quakes or sweeps its tail. The grab needs them in front of its jaws.
+- **Hide**: standing, a blow to its legs or body does 5%, at most 0.25% of its health a hit; the **spines** on its back (upper half,
+  from the shoulders back) are the only place it is really hurt (at most 3% a hit; half again while it charges or fires, and all through Ultra).
+- **Toppling**: every leg blow strains that leg (heavy blows 2 or 3, a blast near its feet 3); at 18 the leg gives: it crashes to its
+  knees (the chest slamming down ahead of it, 30), for 8 seconds or until it has lost 15% of its health; blows land in full, twice on
+  the head (the front of it). It rises with a roar that throws everything off it (12), and its legs harden for 10 seconds. Strain heals
+  off slowly. A scene (ash, Ultra, death) stands it up first. `/groid tremor topple` (and `/groid dagon topple`) force it.
+- The grab is broken by 2.5% of its health (was 4%), since only the spines and a fall hurt it now.
 
 ## Phases (health)
 
@@ -69,6 +90,17 @@ left it wallowing at the top. Its swimming hitbox is scaled like the rest of it 
 - Swimming it does not stomp, tail sweep or rush; swipe, grab and roar still come, and the beam only now and then (it closes in instead).
 
 ## Moves (`TremorAttacks`)
+
+0.92.0: more aggressive (rests 5 to 12 ticks, 2 to 6 in Ultra; the beam back in 150/100/70 ticks by phase and weighted higher at every
+range; atomic pulse every 19 to 24 s, 11 to 14 in Ultra; it hunts players within 160) and three new moves:
+
+- **Quake** (close and mid range, on land): it rears and drives one foot down, then the other; each slam crushes what is close (26) and
+  sends a ring of broken ground running out 40 blocks, two a tick; whoever is on the ground as it passes is hurt (14) and launched. Jump it.
+- **Rake** (mid and far, on land): spines lit, head back, then its real beam comes down just ahead of its feet and is dragged out at
+  the target and 16 blocks past, the ground blowing up along the line.
+- **Volley** (phase 2 on): its beam into the sky, then 10 bolts (16 in Ultra) come down around the target, each marked first.
+
+Older notes:
 
 Relentless: with no target it picks the nearest player within 120 blocks; a move is chosen the moment the last one's short rest ends
 (10 to 24 ticks, 4 to 12 in Ultra; melee moves chain 40% of the time, 60% in Ultra). Each big move is telegraphed. Moves are picked by

@@ -31,6 +31,10 @@ public final class DagonCommands {
                     m.setHealth(m.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
                     return 1;
                 })))
+                .then(Commands.literal("topple").executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    return m != null && com.groid.cinematics.core.titan.Titans.forceTopple(m) ? 1 : 0;
+                }))
                 .then(Commands.literal("kill").executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;

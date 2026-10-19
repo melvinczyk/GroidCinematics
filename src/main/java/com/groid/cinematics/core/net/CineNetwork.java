@@ -157,6 +157,16 @@ public final class CineNetwork {
             b.writeUtf(m.value());
             b.writeBoolean(m.restart());
         }, b -> new ConfigResult(b.readUtf(), b.readBoolean(), b.readUtf(), b.readUtf(), b.readBoolean()), ConfigResult::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(32, TitanDown.class, (m, b) -> {
+            b.writeVarInt(m.entity());
+            b.writeVarInt(m.ticks());
+        }, b -> new TitanDown(b.readVarInt(), b.readVarInt()), TitanDown::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(33, TitanStomp.class, (m, b) -> {
+            b.writeDouble(m.x());
+            b.writeDouble(m.y());
+            b.writeDouble(m.z());
+            b.writeFloat(m.strength());
+        }, b -> new TitanStomp(b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat()), TitanStomp::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -308,6 +318,22 @@ public final class CineNetwork {
     public record FightMove(int entity, String clip, int ticks) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.compat.azazel.client.FightMoves.start(entity, clip, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A titan fell to its knees for {@code ticks} (0: it is up again). */
+    public record TitanDown(int entity, int ticks) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.core.titan.client.TitanClient.down(entity, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A titan's foot (or stomp) came down here: the ground shakes. */
+    public record TitanStomp(double x, double y, double z, float strength) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.cinema.client.CineFx.shake(new Vec3(x, y, z), 28F, strength, 10 + Math.round(strength * 10))));
             ctx.get().setPacketHandled(true);
         }
     }

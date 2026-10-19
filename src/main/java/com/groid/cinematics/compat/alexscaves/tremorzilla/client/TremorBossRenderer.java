@@ -117,6 +117,8 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             pose.mulPose(new org.joml.Quaternionf().rotateAxis(dive, Mth.cos(b), 0, Mth.sin(b)));
             pose.translate(0, -mid, 0);
         }
+        // fallen to its knees, a leg broken (Titans)
+        com.groid.cinematics.core.titan.client.TitanClient.pose(pose, m, partial);
         pose.scale(k, k, k);
         try {
             super.render(m, yaw, partial, pose, source, light);

@@ -101,8 +101,23 @@ public final class TremorBoss {
         try {
             return CineConfig.TREMORZILLA_SCALE.get().floatValue();
         } catch (IllegalStateException notLoaded) {
-            return 2.5F;
+            return 2F;
         }
+    }
+
+    /** Its titan rules ({@link com.groid.cinematics.core.titan.Titans}): leg hitboxes, its hide (the spines its one soft place), toppling; its footfalls. */
+    public static void registerTitan() {
+        com.groid.cinematics.core.titan.Titans.register(new com.groid.cinematics.core.titan.Titans.Profile(TremorBoss::isBoss, TremorBoss::scale, 0.31F, 18,
+                e -> e instanceof TremorzillaEntity m && isUltra(m) ? 60 : 45, new ResourceLocation("alexscaves", "tremorzilla_stomp_attack"),
+                new ResourceLocation("alexscaves", "tremorzilla_hurt"), new ResourceLocation("alexscaves", "tremorzilla_roar"),
+                e -> e instanceof TremorzillaEntity m && (m.isFiring() || m.getCharge() >= 500),
+                e -> e instanceof TremorzillaEntity m && !m.getPersistentData().contains(HELD) && !m.getPersistentData().contains(ASH_T) && !m.getPersistentData().getBoolean(DYING) && !inScene(m),
+                e -> {
+                    if (!(e instanceof TremorzillaEntity m)) return;
+                    TremorAttacks.interrupt(m);
+                    m.getPersistentData().remove(PULSE);
+                    TremorBeam.stop(m, false);
+                }));
     }
 
     /** Both sides: 0 green, 1 charred grey (phase two), 2 red-veined (Ultra, or flickering into it), 3 frozen (staggered). */
@@ -148,6 +163,11 @@ public final class TremorBoss {
 
     @SubscribeEvent
     public static void onSize(EntityEvent.Size event) {
+        // its tail parts, sized as the boss is (Alex's Caves sizes them by its own scale; placed by {@code TremorzillaPartsMixin})
+        if (event.getEntity() instanceof com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaPartEntity part && isBoss(part.getParent())) {
+            event.setNewSize(event.getNewSize().scale(scale()), true);
+            return;
+        }
         if (!isBoss(event.getEntity())) return;
         // made by hand: Alex's Caves' swimming size is a fixed one, which scale() leaves as it is
         var d = event.getNewSize();
@@ -174,7 +194,7 @@ public final class TremorBoss {
         if (!(event.getEntity() instanceof TremorzillaEntity m)) return;
         if (m.level().isClientSide) {
             // the name arrives after the entity: size it once it is known for a boss
-            if (isBoss(m) && m.tickCount % 20 == 1) m.refreshDimensions();
+            if (isBoss(m) && m.tickCount % 20 == 1) resize(m);
             // the death tilt and red are the client's own: it lies as it fell until the meltdown takes it
             if (isBoss(m) && m.isDeadOrDying()) {
                 m.deathTime = 0;
@@ -184,6 +204,7 @@ public final class TremorBoss {
         }
         // drawn and colliding at its boss size whatever Alex's Caves last sized it for (it shrinks it to swim)
         if (isBoss(m) && m.tickCount % 10 == 5 && m.getBbHeight() < m.getType().getHeight() * 0.8F) m.refreshDimensions();
+        if (isBoss(m) && m.tickCount % 20 == 1) resize(m);
         Long at = CORPSES.get(m);
         if (at == null && m.isDeadOrDying() && m.getPersistentData().contains(NUKE_AT)) CORPSES.put(m, at = m.getPersistentData().getLong(NUKE_AT));
         if (at != null && m.level() instanceof ServerLevel level) {
@@ -193,6 +214,12 @@ public final class TremorBoss {
             }
             corpse(level, m, at);
         }
+    }
+
+    /** Its body and its tail parts sized to the boss. */
+    private static void resize(TremorzillaEntity m) {
+        m.refreshDimensions();
+        for (var part : m.getParts()) part.refreshDimensions();
     }
 
     /**
@@ -304,6 +331,7 @@ public final class TremorBoss {
                 continue;
             }
             bar(level, m);
+            if (m.tickCount % 100 == 1) m.goalSelector.removeAllGoals(g -> g instanceof com.github.alexmodguy.alexscaves.server.entity.ai.TremorzillaAttackGoal);
             if (m.getPersistentData().contains(ASH_T)) {
                 ashing(level, m);
                 continue;
@@ -331,7 +359,7 @@ public final class TremorBoss {
         if (hp != null && hp.getBaseValue() < ULTIMATE_HEALTH) hp.setBaseValue(ULTIMATE_HEALTH);
         m.setHealth(m.getMaxHealth());
         ultimate(m);
-        m.refreshDimensions();
+        resize(m);
         if (!inScene(m)) startWake(level, m);
     }
 
@@ -351,11 +379,12 @@ public final class TremorBoss {
         boolean ultra = isUltra(m);
         LivingEntity target = m.getTarget();
         // relentless: with no target it picks the nearest player in range
+        // down on its knees (a leg broken): nothing but lying there until it rises (Titans)
+        if (com.groid.cinematics.core.titan.Titans.downed(m)) return;
         if ((target == null || !target.isAlive()) && m.level() instanceof ServerLevel sl && m.tickCount % 20 == 0) {
-            Player near = sl.getNearestPlayer(m, 120);
+            Player near = sl.getNearestPlayer(m, 160);
             if (near != null && !near.isCreative() && !near.isSpectator()) m.setTarget(near);
         }
-        if (m.level() instanceof ServerLevel sl3) TremorStep.tick(sl3, m, ultra);
         // dev: {@code /groid tremor walkto}, a straight walk to a point, ignoring everything else
         CompoundTag devTag = m.getPersistentData();
         if (devTag.contains("GroidTzWalkTo")) {
@@ -375,6 +404,12 @@ public final class TremorBoss {
             if (ultra && target != null && m.tickCount % 200 == 0 && !m.isFiring()) m.setCharge(1000);
             pulse(m, target, ultra);
             return;
+        }
+        // closing in (Alex's Caves' own attack goal is taken off it: it bit at random, the air over whoever was under it)
+        if (target != null && target.isAlive() && !TremorAttacks.under(m, target)) {
+            m.getLookControl().setLookAt(target, 10F, m.getMaxHeadXRot());
+            double edge = m.distanceTo(target) - m.getBbWidth() * 0.5;
+            if (edge > 4 && m.tickCount % 10 == 0) m.getNavigation().moveTo(target, 1.0);
         }
         boolean moving = m.getDeltaMovement().horizontalDistanceSqr() > 4e-4;
         if ((moving || target != null) && m.tickCount % (ultra ? 3 : 5) == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.25F);
@@ -413,7 +448,7 @@ public final class TremorBoss {
             tag.putInt(PULSE_CD, cd);
             return;
         }
-        tag.putInt(PULSE_CD, ultra ? 340 + level.random.nextInt(80) : 560 + level.random.nextInt(120));
+        tag.putInt(PULSE_CD, ultra ? 220 + level.random.nextInt(60) : 380 + level.random.nextInt(100));
         tag.putInt(PULSE, 40);
         m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
         m.setAnimationTick(0);
@@ -450,12 +485,17 @@ public final class TremorBoss {
 
     /** Ultra: its breath straight up, and eight bolts of it coming back down around the target, each marked a second before. */
     private static void barrage(ServerLevel level, TremorzillaEntity m, LivingEntity target) {
+        barrage(level, m, target, 8, 18);
+    }
+
+    /** {@code bolts} of its breath coming down within {@code spread} blocks of the target, each marked a second before. */
+    static void barrage(ServerLevel level, TremorzillaEntity m, LivingEntity target, int bolts, double spread) {
         Vec3 top = m.position().add(0, m.getBbHeight() * 0.9, 0);
         for (int y = 0; y < 60; y += 2)
             level.sendParticles(ParticleTypes.DRAGON_BREATH, top.x, top.y + y, top.z, 2, 0.3, 0.6, 0.3, 0.01);
         level.playSound(null, m.blockPosition(), sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 10F, 0.8F);
-        for (int i = 0; i < 8; i++) {
-            Vec3 at = target.position().add((level.random.nextDouble() - 0.5) * 18, 0, (level.random.nextDouble() - 0.5) * 18);
+        for (int i = 0; i < bolts; i++) {
+            Vec3 at = target.position().add((level.random.nextDouble() - 0.5) * spread, 0, (level.random.nextDouble() - 0.5) * spread);
             int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(at.x), Mth.floor(at.z));
             STRIKES.add(new Strike(level, new Vec3(at.x, y, at.z), level.getGameTime() + 20 + i * 5L, m));
         }
@@ -824,7 +864,12 @@ public final class TremorBoss {
                 level.sendParticles(ParticleTypes.LARGE_SMOKE, mouth.x, mouth.y, mouth.z, 4, 1.2, 0.8, 1.2, 0.05);
                 TremorBeam.charge(m, Math.max(0F, 0.9F - (t - b.choke) / 30F));
             }
-            if (t == b.knees) level.playSound(null, m.blockPosition(), sound("tremorzilla_death"), SoundSource.HOSTILE, 20F, 0.6F);
+            if (t == b.knees) {
+                level.playSound(null, m.blockPosition(), sound("tremorzilla_death"), SoundSource.HOSTILE, 20F, 0.6F);
+                // Ben's Titans' own titan death under it, when it is there
+                SoundEvent titan = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("benstitans", "titan_death"));
+                if (titan != null) level.playSound(null, m.blockPosition(), titan, SoundSource.HOSTILE, 20F, 0.5F);
+            }
             if (t == b.ground) {
                 // flat on its belly: the ground going up the length of it, the chest and head out ahead of its feet, the tail behind
                 Vec3 fwd = flat(yaw);
@@ -836,9 +881,11 @@ public final class TremorBoss {
                     level.sendParticles(ParticleTypes.POOF, p.x, y, p.z, 20, w * 0.4, 0.3, w * 0.4, 0.25);
                 }
                 level.playSound(null, m.blockPosition(), sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 24F, 0.4F);
-                level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 16F, 0.4F);
+                level.playSound(null, m.blockPosition(), sound("nuclear_explosion_rumble"), SoundSource.HOSTILE, 16F, 0.6F);
             }
             if (t >= b.ground && t < b.fade) TremorBeam.charge(m, 0.12F);
+            // its last breaths, slower and fainter
+            if (t > b.ground && (t - b.ground) % 34 == 20) level.playSound(null, m.blockPosition(), sound("tremorzilla_idle"), SoundSource.HOSTILE, Math.max(2F, 10F - (t - b.ground) / 10F), 0.4F);
             if (t >= b.fade) {
                 float k = Mth.clamp((t - b.fade) / 50F, 0F, 1F);
                 m.setSpikesDownAmount(0.12F * (1F - k));
@@ -956,6 +1003,8 @@ public final class TremorBoss {
     private static void hold(TremorzillaEntity m) {
         CompoundTag tag = m.getPersistentData();
         if (tag.contains(HELD)) return;
+        // a scene takes it: up off its knees first, so its own mind is what is put back afterwards
+        com.groid.cinematics.core.titan.Titans.standUp(m);
         CompoundTag was = new CompoundTag();
         was.putBoolean("NoAI", m.isNoAi());
         was.putBoolean("Invulnerable", m.isInvulnerable());

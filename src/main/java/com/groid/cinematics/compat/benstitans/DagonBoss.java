@@ -44,9 +44,16 @@ public final class DagonBoss {
 
     /** Both sides. */
     public static boolean isDagon(Entity e) {
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
-        return DAGON.equals(id) || EVOLVED.equals(id);
+        // asked of every living thing every tick (the titan rules): the types looked up once
+        if (dagonType == null) {
+            // (an unknown name would come back as the registry's default, a pig)
+            dagonType = ForgeRegistries.ENTITY_TYPES.containsKey(DAGON) ? ForgeRegistries.ENTITY_TYPES.getValue(DAGON) : net.minecraft.world.entity.EntityType.MARKER;
+            evolvedType = ForgeRegistries.ENTITY_TYPES.containsKey(EVOLVED) ? ForgeRegistries.ENTITY_TYPES.getValue(EVOLVED) : net.minecraft.world.entity.EntityType.MARKER;
+        }
+        return e.getType() == dagonType || e.getType() == evolvedType;
     }
+
+    private static net.minecraft.world.entity.EntityType<?> dagonType, evolvedType;
 
     public static boolean isEvolved(Entity e) {
         return EVOLVED.equals(ForgeRegistries.ENTITY_TYPES.getKey(e.getType()));
@@ -56,8 +63,32 @@ public final class DagonBoss {
         try {
             return CineConfig.DAGONZILLA_SCALE.get().floatValue();
         } catch (IllegalStateException e) {
-            return 6F;
+            return 3.5F;
         }
+    }
+
+    /** Its titan rules ({@link com.groid.cinematics.core.titan.Titans}): leg hitboxes, its hide, toppling; its footfalls. */
+    static void registerTitan() {
+        com.groid.cinematics.core.titan.Titans.register(new com.groid.cinematics.core.titan.Titans.Profile(DagonBoss::isDagonBody, () -> scale(), -0.37F, 24,
+                e -> isEvolved(e) ? 70 : 55, new ResourceLocation("benstitans", "dagonzilla_stomp"), new ResourceLocation("benstitans", "titan_hurt"),
+                new ResourceLocation("benstitans", "dagonzilla_roar"), DagonBoss::charging, e -> true, DagonBoss::cutBreath));
+    }
+
+    /** Dagonzilla itself, not one of its tail parts (they share its type). */
+    private static boolean isDagonBody(Entity e) {
+        return e instanceof LivingEntity && isDagon(e);
+    }
+
+    private static boolean charging(LivingEntity e) {
+        if (e instanceof net.mcreator.benstitans.DagonzillaEntity d) return d.isFiring() || d.getAnimation() == net.mcreator.benstitans.DagonzillaEntity.ANIMATION_PREPARE_BREATH;
+        if (e instanceof net.mcreator.benstitans.DagonzillaEvolvedEntity d) return d.isFiring() || d.getAnimation() == net.mcreator.benstitans.DagonzillaEvolvedEntity.ANIMATION_PREPARE_BREATH;
+        return false;
+    }
+
+    /** Its breath cut off as it falls. */
+    private static void cutBreath(LivingEntity e) {
+        if (e instanceof net.mcreator.benstitans.DagonzillaEntity d) d.setFiring(false);
+        if (e instanceof net.mcreator.benstitans.DagonzillaEvolvedEntity d) d.setFiring(false);
     }
 
     @SubscribeEvent

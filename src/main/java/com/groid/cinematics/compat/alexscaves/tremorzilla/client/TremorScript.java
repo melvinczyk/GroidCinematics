@@ -332,8 +332,7 @@ public final class TremorScript implements CineScript {
     /** A foot coming down (its walk, counted as the server counts it): the ground jumps under the camera. */
     private void steps(SceneCtx c) {
         if (!(c.subject() instanceof TremorzillaEntity e)) return;
-        float phase = e.walkAnimation.position() / TremorBoss.scale() * 0.6F;
-        int step = Mth.floor(phase / Mth.PI);
+        int step = com.groid.cinematics.core.titan.Titans.step(e, TremorBoss.scale(), 1F);
         if (lastStep != Integer.MIN_VALUE && step != lastStep && e.walkAnimation.speed() > 0.2F) {
             CineFx.shake(base, 220, 1.1F, 14);
             CineSound.at(snd("stomp_attack"), base, 14F, 0.55F + c.random(step).nextFloat() * 0.1F);
@@ -440,7 +439,6 @@ public final class TremorScript implements CineScript {
             CineFx.shake(base, 300, 2.6F, 70);
             CineFx.blur(6F);
         }
-        if (t > d.ground && t < d.end && (t - d.ground) % 30 == 15) CineSound.flat("minecraft:entity.warden.heartbeat", 0.8F, 0.35F);
         if (t == d.still + 6) title("death", TITLE, TITLE_EDGE, 20, 50, 20);
         // into the dark, for the Drowned Father
         if (t == d.end - 26) CineFx.fade(1F, 0.05F);

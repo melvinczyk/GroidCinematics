@@ -24,9 +24,14 @@ import java.util.WeakHashMap;
  * one move is picked as soon as the last one's short rest is over, by distance and phase. Every big move shows first (a roar,
  * light gathering). A rush that hits a wall, and a grab broken by damage, leave it staggered: frozen-skinned, taking half
  * again as much.
+ * <p>
+ * A titan, not a brawler: it breathes often, and three moves reach far past its feet: the <b>quake</b> (it rears and drives both
+ * feet down, rings of broken ground running out from it), the <b>rake</b> (its breath dragged across the ground at the target, the
+ * ground blowing up along it) and, from its second phase, the <b>volley</b> (breath into the sky, coming down in bolts around the
+ * target). Its legs are armored ({@code core.titan.Titans}): it is brought down by breaking one.
  */
 public final class TremorAttacks {
-    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ROAR, SWIPE}
+    private enum Move {TAIL, STOMP, RUSH, GRAB, BEAM, ROAR, SWIPE, QUAKE, RAKE, VOLLEY}
 
     private static final class State {
         Move move;
@@ -36,9 +41,14 @@ public final class TremorAttacks {
         Vec3 dir = Vec3.ZERO;
         @Nullable UUID victim;
         float hpAtGrab;
+        /** How far out the rake drags its breath. */
+        double far;
+        /** The foot a stomp comes down with (0 left, 1 right). */
+        int foot;
         long staggerUntil;
         boolean sawBeam;
         long reprisalAt;
+        final java.util.Set<Integer> struck = new java.util.HashSet<>();
     }
 
     private static final Map<TremorzillaEntity, State> STATES = new WeakHashMap<>();
@@ -64,6 +74,23 @@ public final class TremorAttacks {
             s.gcd = Math.min(s.gcd, 3);
             for (Move mv : new Move[]{Move.SWIPE, Move.TAIL, Move.STOMP}) s.cd[mv.ordinal()] = 0;
         }
+    }
+
+    /** It fell (a leg broken): whatever it was doing stops; anyone in its jaws is let go. */
+    public static void interrupt(TremorzillaEntity m) {
+        State s = STATES.get(m);
+        if (s == null || s.move == null) return;
+        if (s.victim != null && m.level() instanceof ServerLevel level && level.getEntity(s.victim) instanceof LivingEntity v) {
+            v.push(0, 0.5, 0);
+            v.hurtMarked = true;
+        }
+        s.victim = null;
+        s.sawBeam = false;
+        s.struck.clear();
+        m.wantsToUseBeamFromServer = false;
+        if (s.move != null) s.cd[s.move.ordinal()] = 60;
+        s.move = null;
+        s.gcd = 20;
     }
 
     /** Dev: start the named move now ({@code /groid tremor move}). False if the name is unknown. */
@@ -105,7 +132,7 @@ public final class TremorAttacks {
         }
         if (target == null || !target.isAlive() || s.gcd > 0 || m.isVehicle() || m.isTame()) return false;
         double reach = m.getBbWidth() * 0.5, edge = m.distanceTo(target) - reach;
-        Move pick = pick(level, s, edge, phase, m);
+        Move pick = under(m, target) ? underfoot(level, s, m) : pick(level, s, edge, phase, m);
         if (pick == null) return false;
         s.move = pick;
         s.t = 0;
@@ -125,27 +152,74 @@ public final class TremorAttacks {
         };
         // swimming: no feet under it (no stomp, no rush; it surges instead, TremorSwim)
         boolean swim = m.isTremorzillaSwimming();
+        boolean dry = !swim && !m.isInWaterOrBubble();
         if (edge < 12) {
             add.accept(Move.SWIPE, 3);
             if (!swim) add.accept(Move.TAIL, 3);
             if (!swim) add.accept(Move.STOMP, 3);
-            if (phase >= 2) add.accept(Move.GRAB, 3);
-            add.accept(Move.BEAM, phase >= 2 ? 2 : 1);
+            if (dry) add.accept(Move.QUAKE, 2);
+            if (phase >= 2 && infront(m, m.getTarget())) add.accept(Move.GRAB, 3);
+            add.accept(Move.BEAM, phase >= 2 ? 3 : 2);
             if (pool.isEmpty()) return Move.SWIPE;
         } else if (swim) {
-            // in the water at range it closes in itself (swimming, surging); only now and then does it stop to breathe fire
-            if (edge < 100 && level.random.nextFloat() < 0.04F) add.accept(Move.BEAM, 1);
+            // in the water at range it closes in itself (swimming, surging); now and then it stops to breathe fire
+            if (edge < 100 && level.random.nextFloat() < 0.08F) add.accept(Move.BEAM, 1);
         } else if (edge < 40) {
-            if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 4);
-            add.accept(Move.BEAM, 3);
+            if (dry) add.accept(Move.RUSH, 3);
+            add.accept(Move.BEAM, 4);
+            if (dry) add.accept(Move.RAKE, 3);
+            if (dry && edge < 30) add.accept(Move.QUAKE, 3);
+            if (phase >= 2) add.accept(Move.VOLLEY, 2);
             add.accept(Move.ROAR, 1);
             if (edge < 22 && !swim) add.accept(Move.STOMP, 1);
         } else if (edge < 100) {
-            add.accept(Move.BEAM, 4);
-            if (!m.isInWaterOrBubble()) add.accept(Move.RUSH, 3);
+            add.accept(Move.BEAM, 6);
+            if (dry) add.accept(Move.RAKE, 3);
+            if (phase >= 2) add.accept(Move.VOLLEY, 3);
+            if (dry) add.accept(Move.RUSH, 2);
             add.accept(Move.ROAR, 1);
         }
         return pool.isEmpty() ? null : pool.get(level.random.nextInt(pool.size()));
+    }
+
+    /** The target is in front of its jaws, where a bite can reach. */
+    private static boolean infront(TremorzillaEntity m, @Nullable LivingEntity target) {
+        if (target == null) return false;
+        Vec3 to = target.position().subtract(m.position()).multiply(1, 0, 1);
+        return to.length() > m.getBbWidth() * 0.6 && to.normalize().dot(Vec3.directionFromRotation(0, m.getYRot())) > 0.5;
+    }
+
+    /** The target is under it, between its feet: its jaws cannot reach down there (no biting the air over them). */
+    static boolean under(TremorzillaEntity m, LivingEntity target) {
+        double dx = target.getX() - m.getX(), dz = target.getZ() - m.getZ();
+        return dx * dx + dz * dz < Mth.square(m.getBbWidth() * 0.75) && target.getY() < m.getY() + m.getBbHeight() * 0.45;
+    }
+
+    /** Under it: it stamps them out (the foot on their side), sweeps its tail round, or shakes the ground. */
+    @Nullable
+    private static Move underfoot(ServerLevel level, State s, TremorzillaEntity m) {
+        if (m.isTremorzillaSwimming()) return null;
+        java.util.List<Move> pool = new java.util.ArrayList<>();
+        for (int i = 0; i < 4; i++) if (s.cd[Move.STOMP.ordinal()] <= 0) pool.add(Move.STOMP);
+        for (int i = 0; i < 3; i++) if (s.cd[Move.QUAKE.ordinal()] <= 0) pool.add(Move.QUAKE);
+        if (s.cd[Move.TAIL.ordinal()] <= 0) pool.add(Move.TAIL);
+        // nothing ready: a stomp all the same, it never just stands over them
+        return pool.isEmpty() ? Move.STOMP : pool.get(level.random.nextInt(pool.size()));
+    }
+
+    /** The foot on the target's side (0 left, 1 right). */
+    private static int footToward(TremorzillaEntity m, @Nullable LivingEntity target) {
+        if (target == null) return m.getRandom().nextInt(2);
+        Vec3 d = target.position().subtract(m.position());
+        float yaw = m.yBodyRot * Mth.DEG_TO_RAD;
+        return d.x * Mth.cos(yaw) + d.z * Mth.sin(yaw) >= 0 ? 0 : 1;
+    }
+
+    /** That foot coming down: shake, rubble, crush. */
+    private static void footDown(ServerLevel level, TremorzillaEntity m, int foot, float dmg, float shake) {
+        net.minecraft.world.phys.AABB box = com.groid.cinematics.core.titan.Titans.legs(m, TremorBoss.scale(), 1F)[foot];
+        com.groid.cinematics.core.titan.Titans.impact(level, m, new Vec3(box.getCenter().x, m.getY(), box.getCenter().z), box.getXsize() * 0.8, dmg, shake,
+                TremorBoss.sound("tremorzilla_stomp_attack"));
     }
 
     /** Ends the move: the shared rest, and its own cooldown. */
@@ -153,7 +227,7 @@ public final class TremorAttacks {
         if (s.move != null) s.cd[s.move.ordinal()] = moveCd;
         Move was = s.move;
         s.move = null;
-        s.gcd = (ultra ? 4 : 10) + level.random.nextInt(ultra ? 8 : 14);
+        s.gcd = (ultra ? 2 : 5) + level.random.nextInt(ultra ? 5 : 8);
         // melee moves chain into one another
         if ((was == Move.TAIL || was == Move.STOMP || was == Move.SWIPE) && level.random.nextFloat() < (ultra ? 0.6F : 0.4F)) s.gcd = 1;
     }
@@ -186,8 +260,12 @@ public final class TremorAttacks {
             case STOMP -> {
                 if (!gone) face(m, target.position(), 25F);
                 m.setDeltaMovement(m.getDeltaMovement().multiply(0.2, 1, 0.2));
-                if (t == 0) anim(m, level.random.nextBoolean() ? TremorzillaEntity.ANIMATION_RIGHT_STOMP : TremorzillaEntity.ANIMATION_LEFT_STOMP);
+                if (t == 0) {
+                    s.foot = footToward(m, target);
+                    anim(m, s.foot == 0 ? TremorzillaEntity.ANIMATION_LEFT_STOMP : TremorzillaEntity.ANIMATION_RIGHT_STOMP);
+                }
                 if (t == 9) {
+                    footDown(level, m, s.foot, 40F * k, 1.3F);
                     ring(level, m, reach + 12, 20F * k, 1.0, 1.0, true);
                     level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 10F, 0.7F);
                     level.sendParticles(ParticleTypes.EXPLOSION, m.getX(), m.getY() + 0.5, m.getZ(), 10, reach * 0.6, 0.3, reach * 0.6, 0);
@@ -251,7 +329,7 @@ public final class TremorAttacks {
                     if ((s.sawBeam && !m.isFiring()) || t > 280) {
                         m.wantsToUseBeamFromServer = false;
                         s.sawBeam = false;
-                        end(level, s, ultra, phase >= 2 ? 200 : 300);
+                        end(level, s, ultra, phase >= 3 ? 70 : phase >= 2 ? 100 : 150);
                     }
                 }
             }
@@ -276,6 +354,9 @@ public final class TremorAttacks {
                 if (t >= 16) end(level, s, ultra, 8);
             }
             case ROAR -> roar(level, m, s, target, ultra, t, gone);
+            case QUAKE -> quake(level, m, s, target, ultra, t, gone);
+            case RAKE -> rake(level, m, s, target, ultra, t, gone);
+            case VOLLEY -> volley(level, m, s, target, ultra, t, gone);
         }
     }
 
@@ -315,7 +396,7 @@ public final class TremorAttacks {
         if (blast < 40) m.setCharge(Math.round(1000F * blast / 40F));
         if (blast % 5 == 0) level.sendParticles(ParticleTypes.END_ROD, mouth.x, mouth.y, mouth.z, 6, 0.4, 0.4, 0.4, 0.05);
         // broken free: hurt enough since it grabbed
-        if (s.hpAtGrab - m.getHealth() >= m.getMaxHealth() * 0.04F) {
+        if (s.hpAtGrab - m.getHealth() >= m.getMaxHealth() * 0.025F) {
             Vec3 out = victim.position().subtract(m.position()).multiply(1, 0, 1).normalize();
             victim.push(out.x * 2, 0.6, out.z * 2);
             victim.hurtMarked = true;
@@ -387,6 +468,118 @@ public final class TremorAttacks {
             level.sendParticles(ParticleTypes.POOF, head.x, head.y, head.z, 4, 1, 1, 1, 0.2);
         }
         if (t >= 56) end(level, s, ultra, 320);
+    }
+
+    /**
+     * The quake: it rears and drives one foot down, then the other; each slam sends a ring of broken ground running out from it
+     * across 40 blocks. The ring hurts and throws what is standing on the ground as it passes (jump it); the slam itself crushes
+     * what is close.
+     */
+    private static void quake(ServerLevel level, TremorzillaEntity m, State s, @Nullable LivingEntity target, boolean ultra, int t, boolean gone) {
+        if (!gone && t < 20) face(m, target.position(), 20F);
+        m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
+        if (t == 0) {
+            anim(m, TremorzillaEntity.ANIMATION_ROAR_2);
+            level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_roar"), SoundSource.HOSTILE, 16F, 0.6F);
+        }
+        float k = ultra ? 1.4F : 1F;
+        double reach = m.getBbWidth() * 0.5;
+        int[] slams = {20, 44};
+        for (int i = 0; i < slams.length; i++) {
+            int at = slams[i];
+            if (t == at - 9) anim(m, i == 0 ? TremorzillaEntity.ANIMATION_RIGHT_STOMP : TremorzillaEntity.ANIMATION_LEFT_STOMP);
+            if (t == at) {
+                s.struck.clear();
+                footDown(level, m, i == 0 ? 1 : 0, 40F * k, 1.5F);
+                ring(level, m, reach + 6, 26F * k, 1.2, 1.1, true);
+                level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 14F, 0.5F);
+                level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 10F, 0.4F);
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, m.getX(), m.getY() + 0.5, m.getZ(), 2, reach * 0.4, 0.2, reach * 0.4, 0);
+            }
+            // the ring running out, two blocks a tick
+            if (t > at && t <= at + 20) wave(level, m, s, reach + 2.0 * (t - at), 14F * k);
+        }
+        if (t >= 70) end(level, s, ultra, 170);
+    }
+
+    /** One tick of a quake's ring at {@code r}: the ground thrown up along it, what stands on it (once a ring) hurt and launched. */
+    private static void wave(ServerLevel level, TremorzillaEntity m, State s, double r, float dmg) {
+        Vec3 c = m.position();
+        int n = (int) Math.min(64, 8 + r * 1.5);
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n;
+            double x = c.x + Math.cos(a) * r, z = c.z + Math.sin(a) * r;
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+            var ground = level.getBlockState(new net.minecraft.core.BlockPos(Mth.floor(x), y - 1, Mth.floor(z)));
+            if (!ground.isAir()) level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, ground), x, y + 0.2, z, 3, 0.4, 0.1, 0.4, 0.3);
+        }
+        if (Mth.floor(r) % 6 == 0) level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.3F);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(r + 2, 4, r + 2), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
+            double d = Math.sqrt(e.distanceToSqr(c.x, e.getY(), c.z));
+            if (d < r - 2.5 || d > r + 1 || !e.onGround() || !s.struck.add(e.getId())) continue;
+            e.hurt(m.damageSources().mobAttack(m), dmg);
+            Vec3 out = e.position().subtract(c).multiply(1, 0, 1).normalize();
+            e.push(out.x * 0.8, 1.0, out.z * 0.8);
+            e.hurtMarked = true;
+        }
+    }
+
+    /**
+     * The rake: its spines light, its head goes back, and its breath comes down on the ground in front of it and is dragged out
+     * at the target and past them, the ground blowing up along the line a moment after it passes.
+     */
+    private static void rake(ServerLevel level, TremorzillaEntity m, State s, @Nullable LivingEntity target, boolean ultra, int t, boolean gone) {
+        m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
+        int charge = ultra ? 20 : 30, fire = charge + TremorBeats.PREPARE, drag = 44;
+        if (t == 0) {
+            anim(m, TremorzillaEntity.ANIMATION_ROAR_1);
+            level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 10F, 0.9F);
+        }
+        if (t < charge) {
+            if (!gone) face(m, target.position(), 15F);
+            TremorBeam.charge(m, t / (float) charge);
+            // where it will fall: fixed now, from just ahead of its feet out past the target
+            if (t == charge - 1) {
+                Vec3 to = gone ? m.position().add(Vec3.directionFromRotation(0, m.getYRot()).scale(40)) : target.position();
+                Vec3 dir = to.subtract(m.position()).multiply(1, 0, 1).normalize();
+                s.dir = dir;
+                s.far = Math.sqrt(to.subtract(m.position()).horizontalDistanceSqr()) + 16;
+            }
+            return;
+        }
+        if (t == charge) TremorBeam.prepare(m);
+        if (t >= fire && t < fire + drag) {
+            float u = (t - fire) / (float) drag;
+            double reach = m.getBbWidth() * 0.5 + 3;
+            double d = Mth.lerp(u, reach, Math.max(reach + 10, s.far));
+            Vec3 p = m.position().add(s.dir.scale(d));
+            double y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(p.x), Mth.floor(p.z));
+            Vec3 ground = new Vec3(p.x, y, p.z);
+            TremorBeam.aim(m, ground);
+            level.sendParticles(ParticleTypes.CLOUD, ground.x, ground.y + 0.5, ground.z, 4, 1.2, 0.4, 1.2, 0.1);
+            if ((t - fire) % 4 == 0) TremorBoss.strike(level, ground, level.getGameTime() + 6, m);
+        }
+        if (t == fire + drag) TremorBeam.stop(m, !ultra);
+        if (t >= fire + drag + 6) end(level, s, ultra, ultra ? 120 : 180);
+    }
+
+    /** The volley (second phase on): its breath straight up into the sky, then bolts of it coming down around the target, each marked first. */
+    private static void volley(ServerLevel level, TremorzillaEntity m, State s, @Nullable LivingEntity target, boolean ultra, int t, boolean gone) {
+        m.setDeltaMovement(m.getDeltaMovement().multiply(0.1, 1, 0.1));
+        int charge = 24, fire = charge + TremorBeats.PREPARE;
+        if (t == 0) {
+            anim(m, TremorzillaEntity.ANIMATION_ROAR_2);
+            level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_charge_normal"), SoundSource.HOSTILE, 10F, 0.7F);
+        }
+        if (t < charge) {
+            if (!gone) face(m, target.position(), 15F);
+            TremorBeam.charge(m, t / (float) charge);
+        }
+        if (t == charge) TremorBeam.prepare(m);
+        if (t >= fire && t < fire + 24) TremorBeam.aim(m, TremorBeam.mouth(m).add(Vec3.directionFromRotation(0, m.getYRot()).scale(10)).add(0, 100, 0));
+        if (t == fire + 8 && !gone) TremorBoss.barrage(level, m, target, ultra ? 16 : 10, ultra ? 22 : 16);
+        if (t == fire + 24) TremorBeam.stop(m, !ultra);
+        if (t >= fire + 30) end(level, s, ultra, ultra ? 200 : 260);
     }
 
     private static void stagger(ServerLevel level, TremorzillaEntity m, State s, int ticks) {

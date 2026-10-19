@@ -1,5 +1,5 @@
 489	
-592	 
+594	 
 11	  
 1	    
 1	          
@@ -448,6 +448,7 @@
 2	 run tp @s ~
 2	 run tp @s ~ ~ ~48 180 5
 1	 run tp @s ~110 ~45 ~110 facing ~ ~10 ~
+1	 run tp @s ~70 ~20 ~10 facing ~ ~12 ~
 1	 rungs of the lost ladder right (it never goes quiet; 
 1	 s ago)
 1	 s ago.
@@ -895,7 +896,7 @@
 1	.0
 2	.1
 24	.5
-65	.5 
+67	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -910,11 +911,12 @@
 6	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
+1	.5 90 10
 4	.5 facing 
 1	.5 {ForgeData:{GroidTzSea:1b}}
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
-1	.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}
+2	.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}
 2	.5 {NoAI:1b,Invulnerable:1b,Rotation:[180f,0f]}
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
@@ -1542,6 +1544,7 @@
 1	D door: none found in this piece
 1	DATA_STAGE
 1	DON'T YOU DARE, 
+2	Dagonzilla
 1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
 2	Damage caps
 1	Damage caps > 
@@ -1952,6 +1955,7 @@
 8	GroidStandard
 2	GroidStrength
 1	GroidTableau
+1	GroidTitanNoAi
 1	GroidTitheAt
 1	GroidTzAshT
 1	GroidTzBoss
@@ -2101,7 +2105,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-13	HEAD
+15	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2332,8 +2336,8 @@
 1	How hard each armor and weapon move hits.
 1	How long a Soul Rider's hound hunts before it gives up.
 1	How long the invulnerability window is, in ticks (20 ticks = 1 second). 20 = the boss can lose at most Max per window in any one second.
-1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it. Bigger than the boss Tremorzilla.
-1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own.
+1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it (its legs, tail and stride with it). Bigger than the boss Tremorzilla.
+1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own (its legs, tail and stride with it).
 1	How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).
 1	How was that?
 1	How's {you} treating you?
@@ -3537,6 +3541,7 @@
 1	Swimming. I'll stay up here, being dry and smug.
 1	Sword out. I'll stay behind you. Glowing.
 12	T
+3	TAIL
 1	TALLIES
 1	TELL (a message: \\"
 5	THANKS
@@ -3936,7 +3941,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
-3	Tremorzilla
+4	Tremorzilla
 2	Tremorzilla's spawns
 1	Tricks
 2	TruePaimon
@@ -4555,7 +4560,6 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
-1	[tremor-step] t={} {} foot at {} {} body {} {} yaw={} legside={} fwd={}
 1	[weapons] could not draw {} ourselves
 1	[weapons] no model for {} ({})
 1	[wisp ears] 
@@ -4862,7 +4866,7 @@
 1	alert
 1	alerting
 1	alerts
-11	alexscaves
+15	alexscaves
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
@@ -4875,6 +4879,7 @@
 1	alexscaves:luxtructosaurus_stomp
 2	alexscaves:luxtructosaurus_summon
 1	alexscaves:nuclear_explosion_ringing
+1	alexscaves:nuclear_explosion_rumble
 1	alexscaves:nuclear_siren
 1	alexscaves:primal_magma_fissure_close
 1	alexscaves:radiant_essence|minecraft:blaze_powder
@@ -4883,6 +4888,11 @@
 4	alexscaves:tephra_whistle
 1	alexscaves:tremorzilla
 1	alexscaves:tremorzilla_
+1	alexscaves:tremorzilla_charge_complete
+1	alexscaves:tremorzilla_charge_normal
+1	alexscaves:tremorzilla_idle
+1	alexscaves:tremorzilla_roar
+2	alexscaves:tremorzilla_stomp
 1	alexsmobs:void_worm
 5	alive
 1	alive 
@@ -5398,9 +5408,12 @@
 5	believer
 4	bell_ringer
 1	below
-7	benstitans
+12	benstitans
+1	benstitans:dagonzilla_charge_almost_complete
+1	benstitans:dagonzilla_charge_normal
 1	benstitans:dagonzilla_idle
 1	benstitans:dagonzilla_roar
+2	benstitans:dagonzilla_stomp
 1	berries
 1	berry
 1	berry bushes
@@ -5987,9 +6000,9 @@
 1	cine.groidcinematics.scylla.name
 1	cine.groidcinematics.scylla.tide
 1	cine.groidcinematics.scylla.title
+1	cine.groidcinematics.titan.armored
+1	cine.groidcinematics.titan.down
 2	cine.groidcinematics.tremor.
-1	cine.groidcinematics.tremor.awaken
-1	cine.groidcinematics.tremor.awaken.sub
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
 1	cine.groidcinematics.tremor.meltdown
@@ -6211,11 +6224,15 @@
 3	dagger2
 3	dagon
 1	dagon_
+1	dagon_down.png
 1	dagon_eyes_only
+1	dagon_hitbox.png
 2	dagonzilla
-1	dagonzilla_scale
+1	dagonzilla_roar
+2	dagonzilla_size
 1	dagonzilla_spawn_chance
 1	dagonzilla_spawn_distance
+1	dagonzilla_stomp
 1	dagonzillaevolved
 1	damage
 1	damage 
@@ -6782,10 +6799,11 @@
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
+1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
-8	execute at 
+9	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -7145,7 +7163,7 @@
 2	gallop
 1	game
 45	gamemode creative
-15	gamemode spectator
+16	gamemode spectator
 57	gamemode survival
 2	gamerule announceAdvancements false
 58	gamerule doDaylightCycle false
@@ -7427,6 +7445,7 @@
 1	groid azazel true quiet on
 1	groid azazel true wake
 1	groid config
+1	groid dagon topple
 1	groid dawn
 1	groid eye banners 0
 1	groid eye banners 5
@@ -7556,6 +7575,7 @@
 1	groid tremor hp 30
 1	groid tremor hp 60
 1	groid tremor move 
+1	groid tremor topple
 1	groid tremor walkto 
 1	groid wisp banter
 1	groid wisp call host
@@ -8790,7 +8810,7 @@
 4	ledger
 2	ledgerDreams
 1	leeching
-7	left
+6	left
 11	leftArm
 1	leftBootHip
 1	leftBootKnee
@@ -9116,6 +9136,8 @@
 3	m
 1	m_109128_
 1	m_21153_
+1	m_6973_(Lnet/mcreator/benstitans/DagonzillaEntity;FFFFF)V
+1	m_6973_(Lnet/mcreator/benstitans/DagonzillaEvolvedEntity;FFFFF)V
 1	maark
 6	mac
 1	macaron
@@ -9261,7 +9283,7 @@
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 7	minecraft:ambient.basalt_deltas.mood
-6	minecraft:ambient.cave
+5	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
@@ -9325,7 +9347,7 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 2	minecraft:block.respawn_anchor.ambient
-22	minecraft:block.respawn_anchor.charge
+21	minecraft:block.respawn_anchor.charge
 6	minecraft:block.respawn_anchor.deplete
 4	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
@@ -9350,7 +9372,7 @@
 12	minecraft:entity.blaze.shoot
 1	minecraft:entity.dragon_fireball.explode
 1	minecraft:entity.elder_guardian.ambient
-14	minecraft:entity.elder_guardian.curse
+13	minecraft:entity.elder_guardian.curse
 1	minecraft:entity.elder_guardian.death
 1	minecraft:entity.ender_dragon.death
 8	minecraft:entity.ender_dragon.flap
@@ -9397,8 +9419,8 @@
 1	minecraft:entity.villager.hurt
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
-5	minecraft:entity.warden.emerge
-54	minecraft:entity.warden.heartbeat
+4	minecraft:entity.warden.emerge
+52	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
@@ -9900,6 +9922,7 @@
 10	nova
 12	now
 1	now reset themselves
+1	nuclear_explosion_rumble
 1	nuclear_siren
 1	null
 1	null_eye
@@ -10412,6 +10435,7 @@
 1	pvp_kill
 2	pyramid
 1	q
+1	quake
 2	queen
 1	quetzalcoatl
 1	queued
@@ -10445,6 +10469,7 @@
 1	rainbow
 1	raining
 2	raise_shield
+1	rake
 5	rally
 1	rambling
 1	rancor_storm
@@ -10637,7 +10662,7 @@
 2	riderfight
 1	riderfight_
 1	rift_%d
-9	right
+8	right
 2	right by you
 1	right here.
 15	rightArm
@@ -10970,6 +10995,8 @@
 1	setting
 1	settings
 2	setup
+1	setupAnim(Lnet/mcreator/benstitans/DagonzillaEntity;FFFFF)V
+1	setupAnim(Lnet/mcreator/benstitans/DagonzillaEvolvedEntity;FFFFF)V
 5	seven
 1	several
 2	severing_steps
@@ -11431,7 +11458,7 @@
 1	summon minecraft:creeper 12 -60 12 {NoAI:1b}
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
-1	summon minecraft:iron_golem 
+2	summon minecraft:iron_golem 
 1	summon minecraft:item 10 -59 0 {Item:{id:\\"minecraft:diamond\\",Count:3b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:arrow\\",Count:4b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:gold_nugget\\",Count:3b}}
@@ -11845,6 +11872,7 @@
 1	thunder
 4	thx
 1	tickCullWhitelists
+3	tickMultipart
 3	ticks
 3	tide
 2	tide_one
@@ -11871,6 +11899,8 @@
 1	tip_prepare
 1	tip_progress
 1	tired
+1	titan_death
+1	titan_hurt
 3	titans
 5	tithe
 6	title
@@ -11915,6 +11945,7 @@
 2	top me up
 2	top up
 1	top up my
+2	topple
 7	torch
 2	torches
 1	torchflower
@@ -11939,7 +11970,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-49	tp @s 
+50	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -12044,7 +12075,7 @@
 1	treat_hint_hard
 1	treat_hint_soft
 1	treat_unprompted
-3	tremor
+4	tremor
 1	tremor_
 1	tremor_awaken
 1	tremor_death
@@ -12068,7 +12099,7 @@
 1	tremorzilla_beam_end
 3	tremorzilla_beam_start
 1	tremorzilla_charge_complete
-7	tremorzilla_charge_normal
+9	tremorzilla_charge_normal
 1	tremorzilla_death
 1	tremorzilla_egg
 1	tremorzilla_ember
@@ -12081,13 +12112,14 @@
 1	tremorzilla_ember_glow
 1	tremorzilla_ember_glow_powered
 1	tremorzilla_frozen
-4	tremorzilla_hurt
-5	tremorzilla_roar
-2	tremorzilla_scale
+5	tremorzilla_hurt
+1	tremorzilla_idle
+7	tremorzilla_roar
+2	tremorzilla_size
 1	tremorzilla_spawn
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
-6	tremorzilla_stomp_attack
+8	tremorzilla_stomp_attack
 1	trick
 1	tricks
 2	trident
@@ -12287,7 +12319,7 @@
 1	void_guardian
 1	void_hunter
 4	void_worm
-5	volley
+6	volley
 1	vosk
 1	vwisp
 7	vx
@@ -13362,7 +13394,9 @@
 1	}
 2	~
 1	~-100 ~20 ~-100
+1	~-40 ~40 ~50
 1	~-49 ~15 ~24
+1	~-55 ~22 ~30
 1	~-63 ~35 ~42
 1	~0 ~12 ~60
 1	~0 ~120 ~10
@@ -13370,7 +13404,10 @@
 1	~14 ~30 ~63
 1	~140 ~40 ~0
 1	~38 ~30 ~31
+1	~40 ~12 ~30
 1	~45 ~25 ~50
+1	~48 ~14 ~6
+1	~50 ~30 ~-20
 1	~52 ~20 ~18
 1	~63 ~30 ~-28
 1	~66 ~25 ~0

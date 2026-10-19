@@ -171,6 +171,24 @@ public final class TremorShots {
         });
         AutoShot.wait(20);
         int[] n = {0};
+        // its hitboxes (the legs' own, the tail parts) with the game's (F3+B)
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            return true;
+        });
+        film(n, "~48 ~14 ~6", 4, 4);
+        move(n, "quake", "~-55 ~22 ~30", 6, 12);
+        move(n, "rake", "~50 ~30 ~-20", 8, 12);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid tremor topple");
+            return true;
+        });
+        film(n, "~40 ~12 ~30", 10, 8);
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(false);
+            return true;
+        });
+        AutoShot.wait(100);
         move(n, "tail", "~52 ~20 ~18", 6, 7);
         move(n, "stomp", "~-49 ~15 ~24", 6, 7);
         move(n, "roar", "~14 ~30 ~63", 6, 11);
@@ -183,6 +201,7 @@ public final class TremorShots {
         film(n, "~45 ~25 ~50", 6, 18);
         AutoShot.wait(40);
         move(n, "grab", "~38 ~30 ~31", 6, 12);
+        move(n, "volley", "~-40 ~40 ~50", 8, 10);
         move(n, "beam", "~63 ~30 ~-28", 10, 18);
         GroidCinematics.LOG.info("[autoshot] tremor moves filmed");
     }
@@ -265,6 +284,26 @@ public final class TremorShots {
         AutoShot.wait(60);
         int[] n = {0};
         String dz = "@e[type=benstitans:dagonzilla,limit=1]";
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at " + dz + " run tp @s ~70 ~20 ~10 facing ~ ~12 ~");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "dagon_hitbox.png");
+            AutoShot.cmd(p, "groid dagon topple");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "dagon_down.png");
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(false);
+            return true;
+        });
         String[] at = {"~0 ~30 ~140", "~140 ~40 ~0", "~-100 ~20 ~-100", "~0 ~120 ~10", "~0 ~12 ~60"};
         for (String where : at) {
             AutoShot.step((mc, p) -> {
@@ -336,6 +375,15 @@ public final class TremorShots {
             return true;
         });
         AutoShot.waitScene(TremorBeats.WAKE);
+        // side on, its hitboxes shown (the legs' own boxes should stay on its feet)
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "tp @s " + (X + 34) + ".5 " + (Y + 8) + " " + Z + ".5 90 10");
+            AutoShot.cmd(p, "summon minecraft:iron_golem " + X + ".5 " + (Y + 1) + " " + (Z + 44) + ".5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}");
+            AutoShot.cmd(p, "execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}");
+            return true;
+        });
         for (int i = 0; i < 30; i++) {
             final String name = "tremorwalk_" + String.format("%02d", i);
             AutoShot.wait(8);
