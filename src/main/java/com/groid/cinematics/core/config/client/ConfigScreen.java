@@ -8,6 +8,11 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -42,6 +47,11 @@ public final class ConfigScreen extends Screen {
     private final List<EditBox> boxes = new ArrayList<>();
     private final Map<EditBox, Boolean> focusWas = new HashMap<>();
     private int viewTop, viewBottom, viewLeft, viewRight;
+    /** The "Add a boss" box and the mobs its text finds (id, name, already capped). */
+    private EditBox capBox;
+    private final List<String[]> capHits = new ArrayList<>();
+    private int capMatches;
+    private static final int CAP_LIST_W = 340, CAP_LINE = 12, CAP_LINES = 8;
 
     /** One line of the list: a header (with a box that sets its whole group, for moves) or a setting. */
     private static final class Row {
@@ -72,7 +82,7 @@ public final class ConfigScreen extends Screen {
     }
 
     void result(CineNetwork.ConfigResult r) {
-        status = (r.ok() ? "" : "Not changed: ") + r.message() + (r.path().startsWith("moves.*") ? "" : " - " + pretty(r.path().substring(r.path().lastIndexOf('.') + 1)));
+        status = (r.ok() ? "" : "Not changed: ") + r.message() + (r.path().startsWith("moves.*") || r.path().equals("caps.add") || r.path().equals("caps.remove") ? "" : " - " + pretty(r.path().substring(r.path().lastIndexOf('.') + 1)));
         statusColor = r.ok() ? 0x7CFC7C : 0xFF6B6B;
         if (r.ok() && r.restart()) restart = true;
         if (!r.path().startsWith("moves.*")) {
@@ -177,6 +187,8 @@ public final class ConfigScreen extends Screen {
         rows.clear();
         boxes.clear();
         focusWas.clear();
+        capBox = null;
+        capHits.clear();
         String lastGroup = null;
         boolean moves = filter.isEmpty() && tab.equals("Armor & weapons");
         if (moves) {
@@ -184,6 +196,7 @@ public final class ConfigScreen extends Screen {
             rows.add(header("All armor moves", "moves.*armor."));
             rows.add(header("All weapon moves", "moves.*weapon."));
         }
+        if (filter.isEmpty() && tab.equals("Boss fights")) rows.add(capHeader("Add a boss", "search any mob...", "Add", null));
         for (var e : entries) {
             if (!matches(e)) continue;
             String group = e.category();
@@ -192,7 +205,10 @@ public final class ConfigScreen extends Screen {
                 String sub = group.contains(" > ") ? group.substring(group.indexOf(" > ") + 3) : group;
                 String title = filter.isEmpty() ? sub : first(group) + " / " + sub;
                 String bulk = e.type() == ConfigSync.MOVE ? "moves.*" + e.path().substring(6, e.path().lastIndexOf('.') + 1) : null;
-                rows.add(header(title, filter.isEmpty() ? bulk : null));
+                if (e.path().startsWith(ConfigSync.CAPS) && filter.isEmpty()) {
+                    String id = e.path().substring(ConfigSync.CAPS.length(), e.path().lastIndexOf('.'));
+                    rows.add(capHeader("Damage caps > " + mobName(id) + " (" + id + ")", null, "Remove", id));
+                } else rows.add(header(title, filter.isEmpty() ? bulk : null));
             }
             rows.add(setting(e));
         }
@@ -220,6 +236,122 @@ public final class ConfigScreen extends Screen {
             addRenderableWidget(box);
             addRenderableWidget(go);
             boxes.add(box);
+        }
+        return r;
+    }
+
+    /** A mob's name as this game shows it (the id if it is not registered). */
+    private static String mobName(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        EntityType<?> t = rl == null ? null : ForgeRegistries.ENTITY_TYPES.getValue(rl);
+        return t == null || rl == null || !ForgeRegistries.ENTITY_TYPES.containsKey(rl) ? id : t.getDescription().getString();
+    }
+
+    /** Looks every living mob in the pack up by part of its name or id: the best {@link #CAP_LINES} are listed under the box. */
+    @SuppressWarnings("unchecked")
+    private void capSearch(String text) {
+        capHits.clear();
+        capMatches = 0;
+        String q = text.trim().toLowerCase(Locale.ROOT);
+        if (q.isEmpty()) return;
+        java.util.Set<String> capped = new java.util.HashSet<>();
+        for (var e : entries) if (e.path().startsWith(ConfigSync.CAPS) && e.path().indexOf('.', ConfigSync.CAPS.length()) > 0)
+            capped.add(e.path().substring(ConfigSync.CAPS.length(), e.path().lastIndexOf('.')));
+        List<String[]> found = new ArrayList<>();
+        for (var en : ForgeRegistries.ENTITY_TYPES.getEntries()) {
+            EntityType<?> t = en.getValue();
+            if (!DefaultAttributes.hasSupplier((EntityType<? extends LivingEntity>) t)) continue;
+            String id = en.getKey().location().toString();
+            String name = t.getDescription().getString();
+            String idl = id.toLowerCase(Locale.ROOT), nl = name.toLowerCase(Locale.ROOT);
+            if (!idl.contains(q) && !nl.contains(q)) continue;
+            int rank = nl.startsWith(q) || idl.substring(idl.indexOf(':') + 1).startsWith(q) ? 0 : 1;
+            found.add(new String[] {id, name, capped.contains(id) ? "1" : "0", String.valueOf(rank)});
+        }
+        found.sort(java.util.Comparator.<String[]>comparingInt(a -> Integer.parseInt(a[3])).thenComparing(a -> a[1]).thenComparing(a -> a[0]));
+        capMatches = found.size();
+        for (int i = 0; i < Math.min(CAP_LINES, found.size()); i++) capHits.add(found.get(i));
+    }
+
+    private boolean capListShown() {
+        return capBox != null && capBox.visible && capBox.isFocused() && !capBox.getValue().trim().isEmpty();
+    }
+
+    private int capListX() {
+        return capBox.getX() + capBox.getWidth() + 48 - CAP_LIST_W;
+    }
+
+    private int capListY() {
+        return capBox.getY() + 19;
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        if (capListShown() && !capHits.isEmpty() && mx >= capListX() && mx < capListX() + CAP_LIST_W && my >= capListY() && my < capListY() + capHits.size() * CAP_LINE) {
+            String[] hit = capHits.get((int) ((my - capListY()) / CAP_LINE));
+            if (hit[2].equals("0")) capBox.setValue(hit[0]);
+            else warn(hit[1] + " is already capped; find it in the list below");
+            return true;
+        }
+        return super.mouseClicked(mx, my, button);
+    }
+
+    private void drawCapList(GuiGraphics g, int mx, int my) {
+        if (!capListShown()) return;
+        int x = capListX(), y = capListY();
+        int h = Math.max(1, capHits.size()) * CAP_LINE + (capMatches > capHits.size() ? CAP_LINE : 0) + 4;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        g.fill(x - 2, y - 2, x + CAP_LIST_W + 2, y + h, 0xF0101018);
+        if (capHits.isEmpty()) g.drawString(font, "No mob here matches", x + 2, y + 1, 0xFF6B6B);
+        for (int i = 0; i < capHits.size(); i++) {
+            String[] hit = capHits.get(i);
+            int ly = y + i * CAP_LINE;
+            boolean over = mx >= x && mx < x + CAP_LIST_W && my >= ly && my < ly + CAP_LINE;
+            if (over) g.fill(x - 1, ly, x + CAP_LIST_W + 1, ly + CAP_LINE, 0x66FFFFFF);
+            boolean done = hit[2].equals("1");
+            String name = hit[1] + (done ? " (capped)" : "");
+            g.drawString(font, font.plainSubstrByWidth(name, CAP_LIST_W - 4), x + 2, ly + 2, done ? 0x808080 : 0xE0E0E0);
+            int nw = font.width(name) + 8;
+            if (nw < CAP_LIST_W - 40) g.drawString(font, font.plainSubstrByWidth(hit[0], CAP_LIST_W - 4 - nw), x + 2 + nw, ly + 2, 0x707070);
+        }
+        if (capMatches > capHits.size()) g.drawString(font, (capMatches - capHits.size()) + " more: type more of the name", x + 2, y + capHits.size() * CAP_LINE + 2, 0x909090);
+        g.pose().popPose();
+    }
+
+    /**
+     * The damage caps' two controls: a box and "Add" (the entity id of a boss to cap, e.g. {@code mod:boss_name}), and on each capped boss's header
+     * a "Remove" (that boss's caps are deleted; its entry can be added again later).
+     */
+    private Row capHeader(String label, String hint, String button, String removeId) {
+        Row r = new Row();
+        r.label = label;
+        if (!canEdit) return r;
+        if (removeId == null) {
+            EditBox box = new EditBox(font, 0, 0, 130, 16, Component.literal(label));
+            box.setHint(Component.literal(hint));
+            box.setMaxLength(120);
+            capBox = box;
+            box.setResponder(v -> capSearch(v));
+            Button go = Button.builder(Component.literal(button), b -> {
+                String v = box.getValue().trim();
+                if (v.isEmpty()) warn("Type the boss's entity id first (like mod:boss_name; F3+H in game shows it)");
+                else send("caps.add", v);
+            }).bounds(0, 0, 44, 16).build();
+            r.main = box;
+            r.reset = go;
+            r.widgets.add(box);
+            r.widgets.add(go);
+            r.tip = "Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.";
+            addRenderableWidget(box);
+            addRenderableWidget(go);
+            boxes.add(box);
+        } else {
+            Button go = Button.builder(Component.literal(button), b -> send("caps.remove", removeId)).bounds(0, 0, 54, 16).build();
+            r.reset = go;
+            r.widgets.add(go);
+            r.tip = "Takes " + removeId + " out of the damage caps (it takes whatever it is dealt). Add it again with its id to bring it back.";
+            addRenderableWidget(go);
         }
         return r;
     }
@@ -359,6 +491,15 @@ public final class ConfigScreen extends Screen {
         return tabs();
     }
 
+    /** Dev: types into the damage caps' "Add a boss" box as if by hand (opens Boss fights first). */
+    public void devLookup(String text) {
+        open("Boss fights");
+        if (capBox == null) return;
+        setFocused(capBox);
+        capBox.setFocused(true);
+        capBox.setValue(text);
+    }
+
     /** Dev: open a section. */
     public void open(String section) {
         tab = section;
@@ -423,7 +564,7 @@ public final class ConfigScreen extends Screen {
             if (y >= viewTop - 1 && y + ROW <= viewBottom + 1) {
                 if (r.entry == null) {
                     g.fill(viewLeft - 2, y + 2, viewRight, y + h - 1, 0x55303050);
-                    g.drawString(font, r.label, viewLeft + 2, y + 7, 0xFFD166);
+                    g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? Math.max(20, r.main.getX() - viewLeft - 10) : viewRight - viewLeft - 8), viewLeft + 2, y + 7, 0xFFD166);
                 } else {
                     g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? r.main.getX() - viewLeft - 8 : viewRight - viewLeft - 8), viewLeft + 2, y + 7, r.entry.restart() ? 0xFFD166 : 0xE0E0E0);
                     if (!canEdit) g.drawString(font, values.getOrDefault(r.entry.path(), ""), viewRight - 120, y + 7, 0xA0A0A0);
@@ -433,6 +574,7 @@ public final class ConfigScreen extends Screen {
             y += h;
         }
         super.render(g, mx, my, pt);
+        drawCapList(g, mx, my);
         // the scroll bar
         int view = viewBottom - viewTop;
         if (contentHeight > view) {
@@ -446,7 +588,7 @@ public final class ConfigScreen extends Screen {
         if (!status.isEmpty()) g.drawString(font, font.plainSubstrByWidth(status, width - 190), PAD, height - 20, statusColor);
         else if (!canEdit) g.drawString(font, "You can look but not change: operators only", PAD, height - 20, 0xFF6B6B);
         else g.drawString(font, font.plainSubstrByWidth("Enter or clicking away applies a change at once; the server saves it", width - 190), PAD, height - 20, 0x808080);
-        if (hover != null && hover.tip != null && !(search.isFocused() && false)) g.renderTooltip(font, font.split(Component.literal(hover.tip), 260), mx, my);
+        if (hover != null && hover.tip != null && !capListShown()) g.renderTooltip(font, font.split(Component.literal(hover.tip), 260), mx, my);
     }
 
     @Override

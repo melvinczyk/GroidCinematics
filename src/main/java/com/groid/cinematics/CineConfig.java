@@ -70,6 +70,9 @@ public final class CineConfig {
     /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
     public static final ForgeConfigSpec.BooleanValue DEATH_TRACE;
 
+    /** The master switch of the damage caps (core/caps); which bosses and how much is {@code config/groidcinematics-damagecaps.json}, edited in the same screen. */
+    public static final ForgeConfigSpec.BooleanValue CAPS_ENABLED;
+
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("scenes");
@@ -295,6 +298,10 @@ public final class CineConfig {
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
                 .define("deathTrace", true);
+        b.pop();
+        b.push("damageCaps");
+        CAPS_ENABLED = b.comment("Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.")
+                .define("enabled", true);
         b.pop();
         SPEC = b.build();
     }

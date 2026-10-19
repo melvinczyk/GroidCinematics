@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.core.caps.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LivingEntityCapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -23,7 +23,7 @@ minecraft {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             // our own mixins (the Roaring Knight's second phase): src/main/resources/groidcinematics.mixins.json
-            args '-mixin.config=groidcinematics.mixins.json'
+            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json'
             mods { "${mod_id}" { source sourceSets.main } }
         }
         client {
@@ -155,7 +155,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
-                'MixinConfigs'          : 'groidcinematics.mixins.json',
+                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json',
         ])
     }
     finalizedBy 'reobfJar'

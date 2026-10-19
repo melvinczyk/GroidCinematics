@@ -34,7 +34,7 @@ public final class ConfigSync {
             {"Stages", "What decides when each stage of the story begins."},
             {"Wisp", "The Wisp companion: visits, voice and feelings."},
             {"Armor & weapons", "How hard each armor and weapon move hits."},
-            {"Boss fights", "The fights themselves: Azazel, the Open Hand, Tremorzilla."},
+            {"Boss fights", "The fights themselves: damage caps, Azazel, the Open Hand, Tremorzilla."},
             {"Safety & logs", "What its creatures may break, and the log."},
             {"Other", "Anything not placed above."}};
 
@@ -54,6 +54,7 @@ public final class ConfigSync {
         if (name.equals("helvarClaimFirstDay")) return new String[] {"Stages", "Helvar's claims"};
         if (name.equals("riderMinHeat") || name.equals("paleRiderMinHeat")) return new String[] {"Stages", "Heat thresholds"};
         if (name.equals("paimonStrength")) return new String[] {"Stages", "After Helvar"};
+        if (section.equals("damageCaps")) return new String[] {"Boss fights", "Damage caps"};
         if (name.equals("handHardness")) return new String[] {"Boss fights", "The Open Hand"};
         if (name.startsWith("azazel_")) return new String[] {"Boss fights", "Azazel"};
         if (name.equals("tremorzilla_scale")) return new String[] {"Boss fights", "Tremorzilla"};
@@ -80,7 +81,7 @@ public final class ConfigSync {
             "After the Enforcer", "After Helvar", "Heat thresholds", "Helvar's claims",
             "Visits and manner", "Voice and brain",
             "Damage scaling",
-            "Azazel", "The Open Hand", "Tremorzilla",
+            "Damage caps", "Azazel", "The Open Hand", "Tremorzilla",
             "Griefing", "Log");
 
     private static int groupRank(Entry e) {
@@ -166,10 +167,75 @@ public final class ConfigSync {
         return out;
     }
 
+    /** The prefix of the damage-cap paths: {@code caps.<entity id>.<field>}, {@code caps.add} (value: an entity id) and {@code caps.remove}. */
+    public static final String CAPS = "caps.";
+    private static final String[][] CAP_FIELDS = {
+            {"enabled", "This boss's caps are on. Off: it takes whatever it is dealt."},
+            {"max_per_hit", "The most health ONE blow can take, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit."},
+            {"invulnerability_window", "The invulnerability window: once the boss has lost Max per window health, further blows do nothing until the window has passed (a rolling window, so it works like a damage-per-time counter). Off: only the per-hit cap applies."},
+            {"window_ticks", "How long the invulnerability window is, in ticks (20 ticks = 1 second). 20 = the boss can lose at most Max per window in any one second."},
+            {"max_per_window", "The most health the boss can lose inside one window, however many blows land. 0 = no limit."}};
+
+    /** Every capped boss and its five settings, listed under Boss fights > Damage caps > the boss. */
+    public static List<Entry> caps() {
+        List<Entry> out = new ArrayList<>();
+        for (var e : com.groid.cinematics.core.caps.CapRules.all().entrySet()) {
+            var r = e.getValue();
+            String id = e.getKey().toString();
+            String cat = "Boss fights > Damage caps > " + (r.name().equals(id) ? id : r.name() + " (" + id + ")");
+            Object[] now = {r.enabled(), r.maxPerHit(), r.window(), r.windowTicks(), r.maxPerWindow()};
+            Object[] def = {true, com.groid.cinematics.core.caps.CapRules.NEW.maxPerHit(), true, 20, com.groid.cinematics.core.caps.CapRules.NEW.maxPerWindow()};
+            int[] type = {BOOL, DOUBLE, BOOL, INT, DOUBLE};
+            String[] min = {"", "0", "", "1", "0"}, max = {"", "1000000000", "", "12000", "1000000000"};
+            for (int i = 0; i < CAP_FIELDS.length; i++)
+                out.add(new Entry(CAPS + id + "." + CAP_FIELDS[i][0], cat, CAP_FIELDS[i][0], type[i], text(now[i]), text(def[i]), CAP_FIELDS[i][1], min[i], max[i], false));
+        }
+        return out;
+    }
+
+    private static Result applyCap(String rest, String value) {
+        if (rest.equals("add")) {
+            String why = com.groid.cinematics.core.caps.CapRules.add(value);
+            return new Result(why == null, why == null ? "Added " + value.trim() + " (1000 per hit, 1000 per second to start; change them below)" : why, value, false);
+        }
+        if (rest.equals("remove")) {
+            var id = net.minecraft.resources.ResourceLocation.tryParse(value.trim());
+            boolean ok = id != null && com.groid.cinematics.core.caps.CapRules.remove(id);
+            return new Result(ok, ok ? "Removed " + value.trim() + " from the caps" : "No such boss in the caps", value, false);
+        }
+        int dot = rest.lastIndexOf('.');
+        var id = dot < 0 ? null : net.minecraft.resources.ResourceLocation.tryParse(rest.substring(0, dot));
+        String field = dot < 0 ? "" : rest.substring(dot + 1);
+        String v = value.trim();
+        Object parsed;
+        switch (field) {
+            case "enabled", "invulnerability_window" -> {
+                if (!v.equalsIgnoreCase("true") && !v.equalsIgnoreCase("false")) return new Result(false, "Not on or off", v, false);
+                parsed = Boolean.parseBoolean(v);
+            }
+            case "window_ticks" -> {
+                int n = Integer.parseInt(v);
+                if (n < 1 || n > 12000) return new Result(false, "Not allowed here (1 to 12000)", v, false);
+                parsed = n;
+            }
+            case "max_per_hit", "max_per_window" -> {
+                double d = Double.parseDouble(v);
+                if (!(d >= 0) || d > 1.0e9) return new Result(false, "Not allowed here (0 to 1000000000)", v, false);
+                parsed = d;
+            }
+            default -> {
+                return new Result(false, "No such setting", v, false);
+            }
+        }
+        if (id == null || !com.groid.cinematics.core.caps.CapRules.set(id, field, parsed)) return new Result(false, "No such boss", v, false);
+        return new Result(true, "Saved", text(parsed), false);
+    }
+
     /** Opens the settings screen for {@code p} (an operator). */
     public static void open(ServerPlayer p) {
         List<Entry> all = new ArrayList<>(settings());
         all.addAll(moves());
+        all.addAll(caps());
         List<String> order = new ArrayList<>();
         for (String[] t : TABS) order.add(t[0]);
         all.sort(java.util.Comparator.<Entry>comparingInt(e -> order.indexOf(e.category().substring(0, e.category().indexOf(" > ")))).thenComparingInt(ConfigSync::groupRank));   // stable: the rest keep the file's order
@@ -187,6 +253,11 @@ public final class ConfigSync {
         if (!p.hasPermissions(2)) return new Result(false, "Operators only", value, false);
         try {
             if (path.startsWith("moves.")) return applyMove(path.substring(6), value);
+            if (path.startsWith(CAPS)) {
+                Result r = applyCap(path.substring(CAPS.length()), value);
+                if (r.ok()) GroidCinematics.LOG.info("[cine] {} set {} = {}", p.getGameProfile().getName(), path, value.trim());
+                return r;
+            }
             List<String> parts = List.of(path.split("\\."));
             if (!(CineConfig.SPEC.getSpec().get(parts) instanceof ForgeConfigSpec.ValueSpec vs) || !(CineConfig.SPEC.getValues().get(parts) instanceof ForgeConfigSpec.ConfigValue<?> cv))
                 return new Result(false, "No such setting", value, false);
