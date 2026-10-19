@@ -17,24 +17,31 @@ public final class PaimonBeats {
     }
 
     /**
-     * <b>The Summoning</b> (about 60 s). The rite that calls the Chariot (or the Mansion's door) is answered by him. His body
-     * plays {@code ash_form} from {@code curl} (5 s: curled in ash, the bloom at 3.4-3.75 s), then {@code hover}; he is held three blocks up and set down at the end.
+     * <b>The Summoning</b> (about 75 s). The rite that calls the Chariot (or the Mansion's door) is answered by him: Azazel's guardian, made of the gem dust the
+     * player feeds their gear, there to keep them from his master (the owner, 2026-10-18; he never says "kneel", he is not the last). His body plays
+     * {@code ash_form} from {@code curl} (5 s: curled in ash, the bloom at 3.4-3.75 s), then {@code hover}; he is held three blocks up and set down at the end.
      * <pre>
      *  dark     the light goes out of the room; ash comes down thick and starts to turn
      *  call     "Thou speakest his name into the dark..." unseen, from everywhere; the ash a storm
      *  swirl    the storm draws into a column over the rite, shapes of him in it
      *  form     it collapses into him: curled in the air, black as soot, wrapped in his wings
      *  bloom    he throws himself open: wings, arms, the halo lit; the ash blown off the walls
-     *  dust     "Every blade thou hast broken..." low, slow, a push up at him
-     *  ash      "He burned that dust..."
-     *  name     "I am Paimon..." his face, a red flash
-     *  heavy    "Thou art heavy with his power..." over his shoulder, at whoever came
+     *  dust     "The dust thou pourest into thy gear..." low, slow, a push up at him
+     *  ash      "It was his, long before it was thine..."
+     *  name     "I am Paimon. His guardian..." his face, a red flash
+     *  power    "Thou thinkest that power thine?..." his arm up: a halo opens behind him and five spears stand in it
+     *  show     the spears go, one after another, into the floor before you; each strikes a crater of light
+     *  beam     he points: a crimson beam from his hand to the floor between you
+     *  pillar   a pillar of fire stands up out of it and a ring of light goes through the hall
+     *  never    "Thou hast come for him. Thou wilt never reach him." in the smoke
      *  take     "I will take it back..." in on his eyes
-     *  none     "Kneel. Or be scattered." his roar; the title; he comes down to fight
+     *  none     "None pass. Not while one grain of me remains!" his roar; the title; he comes down to fight
      * </pre>
      */
     public static final class Door {
-        public final int dark = 0, call = 34, swirl, curl, form, bloom, hover, dust, ash, name, heavy, take, none, roar, title, land, end;
+        public final int dark = 0, call = 34, swirl, curl, form, bloom, hover, dust, ash, name, power, show, beam, pillar, never, take, none, roar, title, land, end;
+        /** The five spears: each launched {@code SPEAR_GAP} after the last, each in the floor {@code SPEAR_FLIGHT} later. */
+        public static final int SPEARS = 5, SPEAR_GAP = 7, SPEAR_FLIGHT = 9;
 
         public Door() {
             swirl = call + len("s_call", 100) + 4;
@@ -43,36 +50,52 @@ public final class PaimonBeats {
             bloom = curl + 69;                                               // 3.45 s into ash_form
             hover = curl + 100;
             dust = hover + 6;
-            ash = dust + len("s_dust", 150) + 10;
-            name = ash + len("s_ash", 100) + 14;
-            heavy = name + len("s_name", 90) + 12;
-            take = heavy + len("s_heavy", 90) + 10;
-            none = take + len("s_take", 100) + 16;
-            roar = none + len("s_none", 40) - 6;
+            ash = dust + len("s_dust", 110) + 8;
+            name = ash + len("s_ash", 120) + 12;
+            power = name + len("s_name", 90) + 10;
+            show = power + Math.max(len("s_power", 90) - 6, 40);
+            beam = show + SPEARS * SPEAR_GAP + SPEAR_FLIGHT + 12;
+            pillar = beam + 22;
+            never = pillar + 44;
+            take = never + len("s_never", 70) + 10;
+            none = take + len("s_take", 100) + 14;
+            roar = none + len("s_none", 50) - 8;
             title = roar + 8;
             land = title + 30;
             end = title + 70;
         }
+
+        public int launch(int i) {
+            return show + i * SPEAR_GAP;
+        }
+
+        public int strike(int i) {
+            return launch(i) + SPEAR_FLIGHT;
+        }
     }
 
     /**
-     * <b>Ash</b> (about 25 s). His last fall, where he fell; it runs straight into the Chariot's Descent.
+     * <b>Ash</b> (about 25 s). His last fall, where he fell; he does not go quietly: he rises, comes apart and bursts into the dust he was made of, and it runs
+     * straight into the Chariot's Descent.
      * <pre>
      *  stagger  struck through, he reels; the light starts to go
-     *  fall     "Not... to thee..." down, close; he begins to come apart
-     *  ash      "Strike, then. Ash does not die..." the ash pouring up off him
-     *  door     "But the door is open now..." the ash pulled away to where the Chariot will come
-     *  come     "He comes." he is gone; the ash goes up; the dark falls for the Descent
+     *  fall     "No... No! Not to thee!..." down on his knees, close, furious
+     *  crack    "The dust... it will not hold!..." he is pulled up off the floor, arms thrown wide, light cracking out of him
+     *  door     "Master! Forgive me!..." swelling, shaking, the light through every crack
+     *  burst    he bursts: a white flash, the dust of him thrown through the whole hall, a pillar and a ring of light
+     *  rain     the dust comes down everywhere, glittering
+     *  come     "He comes." faint, from the dust; the dark falls for the Descent
      * </pre>
      */
     public static final class Ash {
-        public final int stagger = 0, fall = 22, ash, door, come, gone, end;
+        public final int stagger = 0, fall = 20, crack, door, burst, come, gone, end;
 
         public Ash() {
-            ash = fall + len("a_fall", 50) + 10;
-            door = ash + len("a_ash", 80) + 12;
-            come = door + len("a_door", 80) + 14;
-            gone = come + 14;
+            crack = fall + len("a_fall", 60) + 4;
+            door = crack + len("a_crack", 70) + 6;
+            burst = door + len("a_door", 70) + 2;
+            gone = burst;
+            come = burst + 76;
             end = come + len("a_come", 30) + 40;
         }
     }

@@ -31,9 +31,10 @@ public final class AzazelBeats {
      *  unfurl    six wings burst open; the hall is hit by the light
      *  kneel     "Kneel."  (over your shoulder: him, enormous; the congregation goes to its knees, row by row)
      *  notKneel  "They kneel. You stand."  (from his side, then the room bending round the mask)
-     *  builders  "The Builders knelt. I gave them the power to chain gods."  (gems of the world's power, chained to his wheel)
-     *  knight    "The knight knelt. I gave him the Nether."  "He still thinks it is his."  (Helvar on gold strings; a laugh)
-     *  work      "And you... you wear my work."  (the gems in your gear torn out of you to him)
+     *  guardian  "Paimon. My guardian..."  (the ash of him comes down the light, glittering: you scattered him)
+     *  builders  "The Titans of this world... and you have killed them all."  (the Titans' gems, chained to his wheel)
+     *  knight    "The knight knelt. I gave him the Nether."  "And you cut his strings."  (Helvar on gold strings; they snap; a laugh)
+     *  work      "And now you come for me... wearing my work."  (the gems in your gear torn out of you to him)
      *  showcase  your gems circling him, slowly, the camera going round with them
      *  rage      "Kneel. Or give it back."  (the wings come down; the hall is struck)
      *  title     AZAZEL, the Divine Chariot
@@ -42,7 +43,8 @@ public final class AzazelBeats {
     public static final class Descent {
         public final int dark = 0, rite = 110, column = 190, descend = 300, unfurl = 384, kneel = 446;
         public final int notKneel = kneel + Math.max(62, len("kneel") + 40);
-        public final int builders = notKneel + len("not_kneel") + 44;
+        public final int guardian = notKneel + len("not_kneel") + 40;
+        public final int builders = guardian + len("guardian") + 30;
         public final int knight = builders + len("builders") + 34;
         public final int knight2 = knight + len("knight") + 14;
         public final int work = knight2 + len("knight2") + 40;
@@ -64,8 +66,12 @@ public final class AzazelBeats {
      *  dust      "Every blade you break gives my power back as dust."  (gear cracks into its materials)
      *  shatter   "That is mine!" and his mind breaks: everything it held pours into you
      *  absorb    (the moment it is yours: the ledger is written)
+     *  unleash   the broken face again, laughing: "You fool... You have no idea what you have unleashed upon this world."
      *  ladder    black; the rarities stand up, Common to Ancient; then three more past them
-     *  gems      the new gems, in a ring, long enough to see each
+     *  tiers     "All I knew is loose now. Power past the Ancient..."
+     *  gems      the new gems, in a ring: "New stones. New hungers. The beasts of your world will drink of it... and grow."
+     *  mem       the black: eyes of the beasts you slew open in it and go pale: "And my mind is yours now... Go in... and kill them again."
+     *  myth      the Mythic ones' eyes open, one after another, huge: "And the Mythic ones... they felt my mind die..."
      *  ember     the hall again; what is left of him, an ember, sinks through the floor: "Keep it, then. My body will come for it."
      *  title     THE MIND BROKEN
      * </pre>
@@ -80,8 +86,11 @@ public final class AzazelBeats {
         public final int dust = took2 + len("took2") + 30;
         public final int shatter = dust + Math.max(len("dust") + 40, 116);
         public final int absorb = shatter + Math.max(len("mine") + 14, 40);
-        public final int ladder = absorb + 64, beyond = ladder + 120, gems = beyond + 150;
-        public final int ember = gems + 190, whisper = ember + 30;
+        public final int unleash = absorb + 40;
+        public final int ladder = unleash + len("unleash") + 24, beyond = ladder + 120, tiers = beyond + 100;
+        public final int gems = Math.max(beyond + 150, tiers + len("u_tiers") + 14), ugems = gems + 34;
+        public final int mem = Math.max(gems + 190, ugems + len("u_gems") + 20), myth = mem + 16 + len("u_mem") + 20;
+        public final int ember = myth + len("u_myth") + 60, whisper = ember + 30;
         public final int title = whisper + len("keep") + 34, release = title + 84, end = release + 12;
     }
 

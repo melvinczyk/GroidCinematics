@@ -36,6 +36,15 @@ Descent. Film: autoshot `paimongate`.
 - **His voice is now Dung Eater** (Elden Ring, the owner's pick; `tools/voice_clone.py`), every line retaken (the Echo's two too). The Door's and old Ash's lines are gone.
 - Dev: `/groid paimon fell` (the last blow, as yours). Film: autoshot `paimongate` (the rite, the Summoning, felled, the Ash, the Descent).
 
+**The guardian, redone again (2026-10-18, the owner; `claude/paimon-azazel-scenes`):** he is Azazel's guardian, not the last foe (never "kneel"), made of the gem
+dust players pour into their gear, there to keep them from Azazel. The Summoning now shows his power: after *"I am Paimon. His guardian..."* a halo opens behind him,
+five spears stand in it and are thrown into the floor before you, a crimson beam from his hand raises a pillar of fire and a ring through the hall (`PaimonScenes.Show`,
+his own effects, nothing struck); then *"Thou hast come for him. Thou wilt never reach him."* and *"None pass. Not while one grain of me remains!"*. The Ash: he
+falls in a fury (*"Not to a thief!"*), is pulled off the floor cracking with light (*"The dust... it will not hold!"*), cries to his master and bursts into gem dust
+through the whole hall; it rains down; *"He comes."*. His live effects are cleared as it starts. Lines in the louder `pa_power/roar/rage/agony/despair` moods.
+Azazel's Descent now knows what you did (Paimon, Helvar, the Titans) and his Mind Broken ends on what is unleashed (the tiers, the gems, the memories, the Mythic
+ones waking). Film all of it in the real Lair: autoshot `azazelpaimon` (the rite with Paimon standing, the Summoning, felled, the Ash, the Descent, the Mind Broken).
+
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 
 ## What the owner decided (2026-10-16)

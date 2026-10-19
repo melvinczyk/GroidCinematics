@@ -128,6 +128,37 @@ public final class PaimonScripts {
         }
     }
 
+    /** The colours of gem dust (what he is made of): violet, rose, ice blue, white. */
+    static final int[] DUST = {0xB57CFF, 0xFF8FD8, 0x8FD8FF, 0xE8DCFF, 0xC9A0FF};
+
+    /** Gem dust thrown out from a point: glittering motes in its colours, flung {@code speed} a tick in every direction (flatter than up). */
+    static void gemBurst(Vec3 at, int n, double speed, double flat) {
+        var level = level();
+        if (level == null) return;
+        var r = level.random;
+        for (int i = 0; i < n; i++) {
+            Vec3 d = new Vec3(r.nextGaussian(), r.nextGaussian() * flat, r.nextGaussian()).normalize().scale(speed * (0.3 + r.nextDouble() * 0.9));
+            String sprite = i % 3 == 0 ? "minecraft:glitter_" + r.nextInt(8) : i % 3 == 1 ? "minecraft:spark_" + (r.nextInt(8)) : "minecraft:generic_" + r.nextInt(4);
+            com.groid.cinematics.cinema.fx.Ember.drift(at.add(r.nextGaussian() * 0.4, r.nextGaussian() * 0.6, r.nextGaussian() * 0.4), d, sprite,
+                    30 + r.nextInt(50), 0.12F + r.nextFloat() * 0.22F, DUST[r.nextInt(DUST.length)], 0.95F);
+        }
+    }
+
+    /** Gem dust coming down over the hall: motes falling from {@code high} up to the floor, {@code spread} about the anchor. */
+    static void gemRain(SceneCtx c, int n, double high, double spread) {
+        var level = level();
+        if (level == null) return;
+        var r = level.random;
+        for (int i = 0; i < n; i++) {
+            double x = (r.nextDouble() - 0.5) * spread, z = (r.nextDouble() - 0.5) * spread;
+            Vec3 p = c.anchor.add(x, high * (0.5 + r.nextDouble() * 0.5), z);
+            Vec3 down = c.anchor.add(x + (r.nextDouble() - 0.5) * 2, 0.1, z + (r.nextDouble() - 0.5) * 2);
+            com.groid.cinematics.cinema.fx.Ember.converge(p, down, r.nextBoolean() ? "minecraft:glitter_" + r.nextInt(8) : "minecraft:generic_" + r.nextInt(3),
+                    50 + r.nextInt(50), 0.08F + r.nextFloat() * 0.12F, DUST[r.nextInt(DUST.length)], 0.85F);
+            if (r.nextInt(3) == 0) level.addParticle(ParticleTypes.WHITE_ASH, p.x, p.y, p.z, 0, 0, 0);
+        }
+    }
+
     static float[] mix(float[] a, float[] b, float k, float alpha) {
         return new float[]{Mth.lerp(k, a[0], b[0]), Mth.lerp(k, a[1], b[1]), Mth.lerp(k, a[2], b[2]), alpha};
     }
@@ -171,13 +202,29 @@ public final class PaimonScripts {
                 float k = ramp(t, b.ash, b.name);
                 return new Shot(round(c, Mth.lerp(k, 75, 45), 7.5, MID + 0.5), at(c, 0, 0, MID + 0.8), 50, t == b.ash);
             }
-            if (t < b.heavy) {                                             // his face
-                float k = ramp(t, b.name, b.heavy);
+            if (t < b.power) {                                             // his face
+                float k = ramp(t, b.name, b.power);
                 return new Shot(at(c, Mth.lerp(k, 4.4, 3.7), 0.3, FACE - 0.1), at(c, 0, 0, FACE), 38, t == b.name);
             }
-            if (t < b.take) {                                              // over his shoulder, down at whoever came
-                float k = ramp(t, b.heavy, b.take);
-                return new Shot(at(c, -4.6, 2.8, Mth.lerp(k, FACE + 1.4, FACE + 1.0)), at(c, 12, 0, 1.6), 54, t == b.heavy);
+            if (t < b.show) {                                              // low and wide: his hand up, the halo opening behind him, the spears in it
+                float k = ramp(t, b.power, b.show);
+                return new Shot(at(c, Mth.lerp(k, 9.5, 12.5), -3.5, Mth.lerp(k, 1.2, 0.8)), at(c, 0, 0, Mth.lerp(k, FACE, FACE + 2.2)), Mth.lerp(k, 58, 72), t == b.power);
+            }
+            if (t < b.beam - 10) {                                         // the spears come down: from beside you, the floor before you and him over it
+                float k = ramp(t, b.show, b.beam - 10);
+                return new Shot(at(c, Mth.lerp(k, 13.5, 12.5), 5.5, 2.2), at(c, 3.5, 0, Mth.lerp(k, 4.5, 3)), 72, t == b.show);
+            }
+            if (t < b.pillar) {                                            // from the side: the beam from his hand to the floor
+                float k = ramp(t, b.beam - 10, b.pillar);
+                return new Shot(round(c, Mth.lerp(k, 80, 70), 13, 2.2), at(c, 3, 0, Mth.lerp(k, MID + 1, 2.5)), 64, t == b.beam - 10);
+            }
+            if (t < b.never) {                                             // the pillar: thrown back by it, the whole hall lit
+                float k = ramp(t, b.pillar, b.pillar + 16);
+                return new Shot(at(c, Mth.lerp(k, 12, 17), -2.5, Mth.lerp(k, 1.0, 1.6)), at(c, 4, 0, Mth.lerp(k, 4, 7)), Mth.lerp(k, 66, 80), t == b.pillar);
+            }
+            if (t < b.take) {                                              // over his shoulder, down at whoever came, in the smoke
+                float k = ramp(t, b.never, b.take);
+                return new Shot(at(c, -4.6, 2.8, Mth.lerp(k, FACE + 1.4, FACE + 1.0)), at(c, 12, 0, 1.6), 54, t == b.never);
             }
             if (t < b.none) {                                              // in on his eyes
                 float k = ramp(t, b.take, b.none);
@@ -243,6 +290,7 @@ public final class PaimonScripts {
             } else if (t < b.none) {
                 ashSnow(c, 1);
                 if (t % 2 == 0) shed(a.add(0, UP, 0), 3.6, 1, 0.05);
+                if (t >= b.pillar && t < b.take) gemRain(c, 6, 14, 26);       // what the pillar threw up, coming down
             }
             // the sound and the light
             if (t == 0) {
@@ -279,7 +327,12 @@ public final class PaimonScripts {
                 CineFx.flash(RED, 0.3F, 0.04F);
                 CineSound.at("groidcinematics:paimon.halo", a, 2F, 0.6F);
             }
-            if (t == b.heavy) line("s_heavy", NAME);
+            if (t == b.power) {
+                line("s_power", NAME);
+                CineSound.at("groidcinematics:paimon.cast", a, 2.5F, 0.6F);
+            }
+            show(c, t);
+            if (t == b.never) line("s_never", NAME);
             if (t == b.take) {
                 line("s_take", NAME);
                 CineSound.at("groidcinematics:paimon.soul", a, 1.5F, 0.5F);
@@ -302,6 +355,46 @@ public final class PaimonScripts {
             }
         }
 
+        /** His working (the server draws his effects, {@code PaimonScenes.Show}): the sound and the weight of it. */
+        void show(SceneCtx c, int t) {
+            Vec3 a = c.anchor, mark = at(c, 5.5, 0, 0.1);
+            if (t == b.power + 6) {
+                CineSound.at("groidcinematics:paimon.halo", a, 3F, 0.5F);
+                CineSound.at("minecraft:block.beacon.activate", a, 2.5F, 0.5F);
+                CineFx.flash(GOLD, 0.25F, 0.05F);
+            }
+            for (int i = 0; i < PaimonBeats.Door.SPEARS; i++) {
+                if (t == b.power + 14 + i * 4) CineSound.at("groidcinematics:paimon.blade_draw", a.add(0, FACE, 0), 2F, 0.7F + 0.06F * i);
+                if (t == b.launch(i)) CineSound.at("groidcinematics:paimon.spear", a.add(0, FACE, 0), 2.5F, 0.85F + 0.05F * i);
+                if (t == b.strike(i)) {
+                    Vec3 hit = at(c, 5.5 - Math.abs(i - 2) * 0.8, (i - 2) * 2.8, 0.2);
+                    CineSound.at("groidcinematics:paimon.impact", hit, 3F, 0.8F + 0.05F * i);
+                    CineSound.at("minecraft:entity.generic.explode", hit, 2F, 0.7F + 0.08F * i);
+                    CineFx.shake(hit, 40, 0.45F, 10);
+                    CineFx.flash(RED, 0.18F, 0.06F);
+                    gemBurst(hit, 70, 0.55, 0.9);
+                    burst(hit, 30, 0.5);
+                }
+            }
+            if (t == b.beam - 10) CineSound.at("groidcinematics:paimon.beam_charge", a.add(0, FACE, 0), 3F, 0.7F);
+            if (t == b.beam) {
+                CineSound.at("groidcinematics:paimon.beam", mark, 3F, 0.7F);
+                CineFx.shake(mark, 40, 0.3F, 22);
+            }
+            if (t > b.beam && t < b.pillar && t % 3 == 0) gemBurst(mark, 10, 0.25, 0.4);
+            if (t == b.pillar) {
+                CineSound.at("groidcinematics:paimon.edict", mark, 4F, 0.6F);
+                CineSound.at("minecraft:entity.warden.sonic_boom", mark, 3F, 0.5F);
+                CineSound.at("minecraft:entity.lightning_bolt.thunder", mark, 3F, 0.6F);
+                CineSound.at("minecraft:entity.generic.explode", mark, 4F, 0.45F);
+                CineFx.flash(0xFFE0B0, 0.75F, 0.03F);
+                CineFx.shake(mark, 64, 1.4F, 34);
+                gemBurst(mark, 420, 1.1, 0.7);
+                burst(mark, 160, 1.3);
+            }
+            if (t > b.pillar && t < b.pillar + 40 && t % 2 == 0) gemBurst(mark.add(0, 2 + (t - b.pillar) * 0.3, 0), 14, 0.35, 1.5);
+        }
+
         @Override
         public @Nullable Fog fog(SceneCtx c, float partial) {
             float tt = c.time(partial);
@@ -318,12 +411,21 @@ public final class PaimonScripts {
     }
 
     /**
-     * His last fall, into the Chariot's Descent: he reels and goes down, the heat goes out of him, and he comes apart: the ash pours up off him, the shapes of
-     * him go with it, and the dark comes down; the Descent begins out of it.
+     * His last fall, into the Chariot's Descent: he reels and goes down in a fury; the dust he is made of will not hold him: he is pulled up off the floor,
+     * arms wide, the light of gem dust cracking out of him and swelling while he cries to his master; and he bursts, the dust of him thrown through the whole
+     * hall in a white flash, a pillar and a ring of light. It comes down over everything, glittering; out of it, faint, "He comes."; the dark falls.
      */
     static final class Ash implements CineScript {
         final PaimonBeats.Ash b = new PaimonBeats.Ash();
         PaimonLook.Look look;
+        static final float[] GLOW = {0.86F, 0.62F, 1F};
+
+        /** Where his body is: lifted between {@code crack} and the burst (the server lifts him, {@link PaimonScenes#LIFT}). */
+        double lift(float t) {
+            if (t < b.crack) return 0;
+            float k = Math.min(1F, (t - b.crack) / (float) (b.door - b.crack + 20));
+            return PaimonScenes.LIFT * k * (2 - k);
+        }
 
         @Override
         public @Nullable Shot shot(SceneCtx c) {
@@ -332,44 +434,57 @@ public final class PaimonScripts {
                 float k = ramp(t, 0, b.fall);
                 return new Shot(at(c, Mth.lerp(k, 6.5, 6.0), 1.8, 1.3), at(c, 0, 0, 2.4), 48, t == 0);
             }
-            if (t < b.ash) {                                               // down with him
-                float k = ramp(t, b.fall, b.ash);
-                return new Shot(at(c, Mth.lerp(k, 4.8, 4.2), -1.2, 0.9), at(c, 0, 0, Mth.lerp(k, 1.8, 1.0)), 44, t == b.fall);
+            if (t < b.crack) {                                             // down with him, close on his fury
+                float k = ramp(t, b.fall, b.crack);
+                return new Shot(at(c, Mth.lerp(k, 4.8, 3.9), -1.2, 1.0), at(c, 0, 0, Mth.lerp(k, 1.9, 1.5)), Mth.lerp(k, 46, 40), t == b.fall);
             }
-            if (t < b.door) {                                              // round him as the ash pours up
-                float k = (t - b.ash) / (float) (b.door - b.ash);
-                return new Shot(round(c, Mth.lerp(k, -20, 40), 6, Mth.lerp(k, 1.4, 3)), at(c, 0, 0, Mth.lerp(k, 1.2, 3)), 52, t == b.ash);
+            if (t < b.door) {                                              // low, looking up as the dust pulls him off the floor
+                float k = ramp(t, b.crack, b.door);
+                return new Shot(round(c, Mth.lerp(k, -30, 10), Mth.lerp(k, 7, 8), 0.5), at(c, 0, 0, 2 + lift(t) + 0.8), Mth.lerp(k, 56, 60), t == b.crack);
             }
-            if (t < b.come) {                                              // pulled back and up with it
-                float k = ramp(t, b.door, b.come);
-                return new Shot(at(c, Mth.lerp(k, 10, 14), 2, Mth.lerp(k, 4, 9)), at(c, 0, 0, Mth.lerp(k, 3, 8)), 60, t == b.door);
+            if (t < b.burst) {                                             // in on him, swelling, shaking, the light through every crack
+                float k = ramp(t, b.door, b.burst);
+                return new Shot(at(c, Mth.lerp(k, 7.5, 5.5), 0.8, 2.6 + lift(t)), at(c, 0, 0, 3 + lift(t)), Mth.lerp(k, 50, 42), t == b.door);
             }
-            float k = ramp(t, b.come, b.end);                              // up into the dark where it went
-            return new Shot(at(c, 8, 2, 1.5), at(c, 0, 0, Mth.lerp(k, 10, 18)), 70, t == b.come);
+            if (t < b.burst + 30) {                                        // the burst: thrown far back with it
+                float k = ramp(t, b.burst, b.burst + 14);
+                return new Shot(at(c, Mth.lerp(k, 7, 19), 3, Mth.lerp(k, 3, 5.5)), at(c, 0, 0, 4), Mth.lerp(k, 60, 82), t == b.burst);
+            }
+            if (t < b.come) {                                              // high over the hall, the dust coming down on all of it
+                float k = ramp(t, b.burst + 30, b.come);
+                return new Shot(round(c, Mth.lerp(k, 20, 50), 14, Mth.lerp(k, 9, 11)), at(c, 0, 0, Mth.lerp(k, 2, 1)), 74, t == b.burst + 30);
+            }
+            float k = ramp(t, b.come, b.end);                              // up into the dark where he was
+            return new Shot(at(c, 8, 2, 1.5), at(c, 0, 0, Mth.lerp(k, 6, 16)), 70, t == b.come);
         }
 
         @Override
         public void tick(SceneCtx c, int t) {
-            Vec3 a = c.anchor;
+            Vec3 a = c.anchor, mid = a.add(0, 2.2 + lift(t), 0);
             if (look == null && c.subject() != null) {                    // as soon as his body is here (it can come a tick after the scene)
                 look = new PaimonLook.Look() {
                     @Override
                     public float[] body(float partial) {
                         float tt = c.time(partial);
                         if (tt < b.fall) return null;
-                        float cool = ramp(tt, b.fall, b.door);
-                        return mix(new float[]{1, 1, 1}, SOOT, cool, 1 - 0.45F * ramp(tt, b.ash, b.come) - 0.55F * ramp(tt, b.come, b.gone));
+                        // the heat goes out of him; then the light of the dust comes up through him, flickering, until he is all light
+                        float cool = ramp(tt, b.fall, b.crack);
+                        float lit = ramp(tt, b.crack, b.burst);
+                        float flick = lit * (0.75F + 0.25F * Mth.sin(tt * (0.6F + lit * 1.4F)));
+                        float[] col = mix(mix(new float[]{1, 1, 1}, SOOT, cool * 0.7F, 1), GLOW, flick, 1);
+                        return col;
                     }
 
                     @Override
                     public List<PaimonLook.Shape> shapes(float partial) {
                         float tt = c.time(partial);
-                        if (tt < b.ash || tt > b.gone) return List.of();
+                        if (tt < b.crack || tt >= b.burst) return List.of();
                         List<PaimonLook.Shape> out = new ArrayList<>();
-                        for (int i = 0; i < 3; i++) {                      // shapes of him rising off him and coming apart
-                            float k = ((tt - b.ash) / 40F + i / 3F) % 1F;
-                            out.add(new PaimonLook.Shape(new Vec3(Math.sin(i * 2.1) * k * 1.5, k * 5, Math.cos(i * 2.1) * k * 1.5), 0, 1 + k * 0.3F,
-                                    SOOT[0], SOOT[1], SOOT[2], 0.35F * (1 - k) * (1 - ramp(tt, b.come, b.gone))));
+                        float swell = ramp(tt, b.crack, b.burst);
+                        for (int i = 0; i < 3; i++) {                      // the light swelling out of him: copies of him, larger, pulsing
+                            float pulse = 0.5F + 0.5F * Mth.sin(tt * 0.9F + i * 2.1F);
+                            out.add(new PaimonLook.Shape(Vec3.ZERO, 0, 1.02F + (0.06F + 0.1F * i) * swell * (0.7F + 0.3F * pulse),
+                                    GLOW[0], GLOW[1], GLOW[2], (0.32F - 0.08F * i) * swell * (0.6F + 0.4F * pulse)));
                         }
                         return out;
                     }
@@ -379,29 +494,71 @@ public final class PaimonScripts {
             CineFx.vignette(0.55F);
             if (t == 0) {
                 CineSound.at("groidcinematics:paimon.soul", a, 3F, 0.55F);
+                CineSound.at("groidcinematics:paimon.mob_hurt", a, 3F, 0.5F);
                 CineFx.shake(a, 40, 0.8F, 30);
                 CineFx.flash(RED, 0.4F, 0.03F);
             }
-            if (t >= b.fall && t < b.gone) shed(a, t < b.ash ? 1.2 : 2.4, t < b.ash ? 2 : t < b.door ? 7 : 12, t < b.door ? 0.06 : 0.12);
-            if (t >= b.door && t < b.come) storm(c, 10, 1, 4, 6, 0.3, -0.02);
+            // he falls in a fury
             if (t == b.fall) {
                 line("a_fall", NAME);
-                CineSound.at("minecraft:block.beacon.deactivate", a, 2F, 0.6F);
+                CineSound.at("minecraft:entity.ravager.roar", a, 2.5F, 0.5F);
+                CineSound.at("minecraft:entity.generic.explode", a, 1.5F, 0.6F);
+                CineFx.shake(a, 40, 0.6F, 14);
+                burst(a.add(0, 0.3, 0), 50, 0.5);
             }
-            if (t == b.ash) {
-                line("a_ash", NAME);
-                CineSound.at("minecraft:block.fire.extinguish", a, 2F, 0.5F);
+            if (t >= b.fall && t < b.crack) shed(a, 1.4, 2, 0.05);
+            // the dust will not hold him: cracking with light, pulled up off the floor
+            if (t == b.crack) {
+                line("a_crack", NAME);
+                CineSound.at("minecraft:block.amethyst_block.break", mid, 3F, 0.5F);
+                CineSound.at("minecraft:block.glass.break", mid, 2.5F, 0.5F);
+                CineSound.at("minecraft:block.beacon.power_select", mid, 2.5F, 0.5F);
+                CineFx.flash(0xC9A0FF, 0.35F, 0.05F);
+            }
+            if (t >= b.crack && t < b.burst) {
+                float k = ramp(t, b.crack, b.burst);
+                if (t % 3 == 0) CineSound.at("minecraft:block.amethyst_block.break", mid, 1.5F, 0.6F + 0.8F * k);
+                if (t % 7 == 0) CineSound.at("minecraft:block.amethyst_cluster.break", mid, 1.5F, 0.5F + 0.5F * k);
+                if ((t - b.crack) % 10 == 0) CineFx.shake(a, 40, 0.15F + 0.9F * k, 12);
+                gemBurst(mid, 3 + (int) (14 * k), 0.08 + 0.2 * k, 1.2);            // dust leaking out of the cracks
+                storm(c, (int) (8 * k), 1, 5, 2.2 + lift(t), 0.25, 0.06);         // and the room's ash pulled in to him
             }
             if (t == b.door) {
                 line("a_door", NAME);
-                CineSound.at("minecraft:block.iron_door.open", a, 2F, 0.45F);
-                CineSound.at("minecraft:item.elytra.flying", a, 2.5F, 0.6F);
+                CineSound.at("minecraft:block.beacon.activate", mid, 3F, 0.6F);
+                CineSound.at("minecraft:entity.warden.sonic_charge", mid, 3F, 0.5F);
+                CineSound.at("groidcinematics:paimon.storm", mid, 3F, 0.6F);
             }
+            if (t == b.burst - 12) CineSound.at("minecraft:entity.wither.ambient", mid, 3F, 0.4F);
+            if (t == b.burst - 6) CineFx.tint(0xFFFFFF, 0.25F);
+            // he bursts
+            if (t == b.burst) {
+                CineSound.at("minecraft:entity.generic.explode", mid, 5F, 0.4F);
+                CineSound.at("minecraft:entity.dragon_fireball.explode", mid, 5F, 0.5F);
+                CineSound.at("minecraft:entity.warden.sonic_boom", mid, 4F, 0.45F);
+                CineSound.at("minecraft:entity.lightning_bolt.thunder", mid, 4F, 0.5F);
+                CineSound.at("minecraft:entity.wither.death", mid, 3F, 0.6F);
+                CineSound.at("groidcinematics:paimon.mob_death", mid, 4F, 0.5F);
+                CineSound.at("minecraft:block.amethyst_cluster.break", mid, 4F, 0.4F);
+                CineFx.flash(0xFFFFFF, 0.9F, 0.06F);
+                CineFx.tint(0xB57CFF, 0.12F);
+                CineFx.shake(a, 64, 2F, 50);
+                gemBurst(mid, 1400, 1.6, 0.6);
+                gemBurst(mid, 400, 0.6, 1.0);
+                burst(mid, 300, 1.6);
+            }
+            if (t > b.burst && t < b.burst + 16) gemBurst(mid, 80, 1.0 + 0.04 * (t - b.burst), 0.5);
+            if (t == b.burst + 8) CineSound.at("minecraft:entity.generic.explode", a, 3F, 0.6F);
+            if (t == b.burst + 22) {
+                CineSound.at("minecraft:block.amethyst_block.chime", a, 3F, 0.5F);
+                CineFx.tint(0, 0);
+            }
+            // the dust coming down over everything
+            if (t > b.burst + 6 && t < b.end) gemRain(c, t < b.come ? 30 : 12, 18, 40);
+            if (t > b.burst + 20 && t < b.come && t % 5 == 0) CineSound.at("minecraft:block.amethyst_block.chime", a.add(0, 6, 0), 1.2F, 0.5F + 0.1F * ((t / 5) % 6));
             if (t == b.come) {
                 line("a_come", NAME);
-                CineSound.at("minecraft:entity.warden.sonic_boom", a, 2F, 0.4F);
-                CineFx.shake(a, 48, 1.0F, 24);
-                burst(a.add(0, 2, 0), 200, 1.2);
+                CineSound.at("minecraft:entity.warden.heartbeat", a, 2F, 0.4F);
             }
             if (t == b.come + 16) CineFx.fade(1, 0.04F);                  // the dark comes down: the Descent begins out of it
         }
@@ -409,12 +566,14 @@ public final class PaimonScripts {
         @Override
         public @Nullable Fog fog(SceneCtx c, float partial) {
             float tt = c.time(partial);
-            return new Fog(ramp(tt, 0, 30), Mth.lerp(ramp(tt, b.fall, b.come), 40, 16), 0.04F, 0.03F, 0.03F);
+            float far = tt < b.burst ? Mth.lerp(ramp(tt, b.fall, b.burst), 40, 22) : Mth.lerp(ramp(tt, b.burst, b.burst + 20), 60, 34);
+            return new Fog(ramp(tt, 0, 30), far, 0.06F, 0.04F, 0.08F);
         }
 
         @Override
         public void end(SceneCtx c) {
             CineFx.vignette(0);
+            CineFx.tint(0, 0);
             CineFx.fade(0, 0.03F);
             if (look != null) PaimonLook.clear(look);
         }

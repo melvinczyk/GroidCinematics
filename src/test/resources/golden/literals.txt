@@ -1,5 +1,5 @@
 482	
-588	 
+592	 
 11	  
 1	    
 1	          
@@ -887,7 +887,7 @@
 1	.0
 2	.1
 24	.5
-64	.5 
+65	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -899,7 +899,7 @@
 2	.5 180 4
 1	.5 180 40
 8	.5 180 5
-5	.5 180 8
+6	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
 4	.5 facing 
@@ -4285,6 +4285,7 @@
 1	[autoshot] after death {}: {} chariot(s) left; ledger flag cmd follows
 1	[autoshot] after descent {}: NO chariot
 1	[autoshot] after descent {}: chariot {} state {} invisible {} aggro {} pos {}
+1	[autoshot] after paimon and the descent: {} chariot(s)
 1	[autoshot] after phase {}: state {} invisible {} health {}
 1	[autoshot] after phase {}: state {} phase {} aggro {} invisible {}
 1	[autoshot] after the answer {}: state {} invisible {} health {}
@@ -4330,6 +4331,7 @@
 1	[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}
 1	[autoshot] remnant filmed
 1	[autoshot] roaring look filmed
+1	[autoshot] scene {} {}
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
@@ -4720,8 +4722,8 @@
 1	aNormal
 2	aPosition
 1	aUv
-2	a_ash
 2	a_come
+2	a_crack
 2	a_door
 2	a_fall
 3	aarch64
@@ -5117,6 +5119,7 @@
 1	ayyy
 1	az_after_death_
 1	az_after_descent_
+1	az_after_paimon_descent.png
 1	az_after_phase_
 1	az_bel_
 2	az_descent_
@@ -5162,6 +5165,7 @@
 2	azazelfall
 1	azazelfight
 1	azazelledger
+1	azazelpaimon
 1	azazelphase
 1	azazelscout
 2	azaztrue
@@ -5321,6 +5325,7 @@
 1	beeten
 1	beetroot_seeds
 1	before
+1	began
 1	begone
 1	beheaded_knight
 2	behind
@@ -6146,6 +6151,7 @@
 1	damage @e[type=legendary_monsters:posessed_paladin,limit=1] 100000 minecraft:generic_kill
 2	damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 3	damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s
+1	damage @e[type=netherman:azazel,limit=1] 20 minecraft:player_attack by @s
 1	damage @s 1000 minecraft:indirect_magic by @e[type=!minecraft:player,distance=..25,limit=1,sort=nearest]
 1	damage @s 11 minecraft:generic
 1	damage @s 15 minecraft:generic
@@ -6955,7 +6961,7 @@
 1	for helping
 1	for me
 2	for now
-10	forceload add 
+11	forceload add 
 1	forceload add %d %d %d %d
 2	forceload add 2850 2850 3150 3150
 1	forceload remove all
@@ -7317,8 +7323,8 @@
 1	groid azazel aggro
 1	groid azazel auto off
 2	groid azazel descend
-3	groid azazel ledger clear chariot_dead
-2	groid azazel ledger clear paimon_ash
+4	groid azazel ledger clear chariot_dead
+3	groid azazel ledger clear paimon_ash
 2	groid azazel ledger get
 1	groid azazel ledger set chariot_dead
 1	groid azazel move 
@@ -7432,7 +7438,7 @@
 2	groid obliterator station
 1	groid obliterator wake
 1	groid paimon ash
-1	groid paimon fell
+2	groid paimon fell
 2	groid paimon move 
 1	groid paimon move crown_breaker
 1	groid paimon move starfall_chain
@@ -7563,10 +7569,19 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 1	groidcinematics:paimon
-2	groidcinematics:paimon.halo
+1	groidcinematics:paimon.beam
+1	groidcinematics:paimon.beam_charge
+1	groidcinematics:paimon.blade_draw
+1	groidcinematics:paimon.cast
+1	groidcinematics:paimon.edict
+3	groidcinematics:paimon.halo
+1	groidcinematics:paimon.impact
+1	groidcinematics:paimon.mob_death
+1	groidcinematics:paimon.mob_hurt
 2	groidcinematics:paimon.rebirth
-2	groidcinematics:paimon.soul
-1	groidcinematics:paimon.storm
+3	groidcinematics:paimon.soul
+1	groidcinematics:paimon.spear
+2	groidcinematics:paimon.storm
 1	groidcinematics:paimon.summon
 1	groidcinematics:paimon.verdict
 1	groidcinematics:pale_soul_rider
@@ -7603,7 +7618,7 @@
 1	gtg
 11	guard
 2	guarded
-3	guardian
+5	guardian
 1	guardian_of_hell
 1	guarding
 1	guards
@@ -8539,6 +8554,7 @@
 1	kill @e[type=groidcinematics:hierophant]
 1	kill @e[type=groidcinematics:kept_archer]
 1	kill @e[type=groidcinematics:kept_legionary]
+1	kill @e[type=groidcinematics:paimon]
 1	kill @e[type=groidcinematics:scroll_binder]
 2	kill @e[type=groidcinematics:seeker_drone]
 2	kill @e[type=groidcinematics:sky_lance]
@@ -8585,7 +8601,7 @@
 1	knight/impulse_%d
 1	knight/souls_%d
 1	knight/spin_soul_%02d
-3	knight2
+4	knight2
 1	knight_boots
 1	knight_boss
 1	knight_chestplate
@@ -9138,7 +9154,7 @@
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
-6	minecraft:ambient.basalt_deltas.mood
+7	minecraft:ambient.basalt_deltas.mood
 6	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
 1	minecraft:ambient.nether_wastes.mood
@@ -9153,26 +9169,26 @@
 18	minecraft:big_smoke_
 3	minecraft:blaze_powder
 1	minecraft:blaze_rod
-2	minecraft:block.amethyst_block.break
-8	minecraft:block.amethyst_block.chime
+4	minecraft:block.amethyst_block.break
+10	minecraft:block.amethyst_block.chime
 4	minecraft:block.amethyst_block.resonate
-4	minecraft:block.amethyst_cluster.break
+6	minecraft:block.amethyst_cluster.break
 2	minecraft:block.anvil.destroy
 17	minecraft:block.anvil.land
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-22	minecraft:block.beacon.activate
+24	minecraft:block.beacon.activate
 10	minecraft:block.beacon.ambient
-30	minecraft:block.beacon.deactivate
-20	minecraft:block.beacon.power_select
+29	minecraft:block.beacon.deactivate
+22	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
 7	minecraft:block.candle.extinguish
-12	minecraft:block.chain.break
+14	minecraft:block.chain.break
 1	minecraft:block.chain.fall
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
@@ -9183,11 +9199,10 @@
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
 22	minecraft:block.fire.extinguish
-14	minecraft:block.glass.break
+15	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
-1	minecraft:block.iron_door.open
 1	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
 1	minecraft:block.lava.pop
@@ -9205,7 +9220,7 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 2	minecraft:block.respawn_anchor.ambient
-21	minecraft:block.respawn_anchor.charge
+22	minecraft:block.respawn_anchor.charge
 6	minecraft:block.respawn_anchor.deplete
 4	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
@@ -9230,18 +9245,19 @@
 2	minecraft:entity.blaze.ambient
 1	minecraft:entity.blaze.burn
 12	minecraft:entity.blaze.shoot
+1	minecraft:entity.dragon_fireball.explode
 1	minecraft:entity.elder_guardian.ambient
-13	minecraft:entity.elder_guardian.curse
+14	minecraft:entity.elder_guardian.curse
 1	minecraft:entity.elder_guardian.death
 1	minecraft:entity.ender_dragon.death
 8	minecraft:entity.ender_dragon.flap
-12	minecraft:entity.ender_dragon.growl
+13	minecraft:entity.ender_dragon.growl
 1	minecraft:entity.enderman.teleport
 1	minecraft:entity.evoker.cast_spell
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-49	minecraft:entity.generic.explode
+54	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -9255,7 +9271,7 @@
 5	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
 2	minecraft:entity.lightning_bolt.impact
-34	minecraft:entity.lightning_bolt.thunder
+36	minecraft:entity.lightning_bolt.thunder
 1	minecraft:entity.phantom.flap
 1	minecraft:entity.phantom.swoop
 2	minecraft:entity.player.attack.crit
@@ -9265,7 +9281,7 @@
 2	minecraft:entity.player.levelup
 1	minecraft:entity.player.swim
 1	minecraft:entity.ravager.death
-11	minecraft:entity.ravager.roar
+12	minecraft:entity.ravager.roar
 1	minecraft:entity.ravager.step
 4	minecraft:entity.skeleton.ambient
 2	minecraft:entity.skeleton.death
@@ -9279,14 +9295,14 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 5	minecraft:entity.warden.emerge
-51	minecraft:entity.warden.heartbeat
+54	minecraft:entity.warden.heartbeat
 2	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 6	minecraft:entity.warden.roar
-16	minecraft:entity.warden.sonic_boom
-10	minecraft:entity.warden.sonic_charge
-6	minecraft:entity.wither.ambient
-2	minecraft:entity.wither.death
+17	minecraft:entity.warden.sonic_boom
+11	minecraft:entity.warden.sonic_charge
+7	minecraft:entity.wither.ambient
+3	minecraft:entity.wither.death
 1	minecraft:entity.wither.shoot
 11	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.death
@@ -9296,9 +9312,10 @@
 2	minecraft:fire_charge
 1	minecraft:firework_rocket
 54	minecraft:flame
-31	minecraft:generic_
+33	minecraft:generic_
 1	minecraft:generic_0
-2	minecraft:generic_2
+3	minecraft:generic_2
+3	minecraft:glitter_
 6	minecraft:glitter_4
 2	minecraft:glow
 6	minecraft:husk
@@ -9313,7 +9330,7 @@
 5	minecraft:item.book.page_turn
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
-4	minecraft:item.elytra.flying
+3	minecraft:item.elytra.flying
 7	minecraft:item.firecharge.use
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
@@ -9344,6 +9361,7 @@
 32	minecraft:soul_fire_flame
 2	minecraft:soul_lantern
 1	minecraft:soul_torch
+1	minecraft:spark_
 1	minecraft:spectral_arrow
 3	minecraft:stray
 1	minecraft:trident
@@ -9627,11 +9645,11 @@
 1	netherman:bell_beast
 2	netherman:bell_beast_laugh
 1	netherman:blackstone_column
-10	netherman:breath_azazel
+11	netherman:breath_azazel
 3	netherman:church_ambient
 1	netherman:crimson_honey_block
 1	netherman:crimson_web
-1	netherman:damned
+2	netherman:damned
 1	netherman:entrance
 1	netherman:eye_block
 1	netherman:flash
@@ -9639,7 +9657,7 @@
 1	netherman:grand_door
 5	netherman:guardian_walk
 2	netherman:idle_pray
-5	netherman:laugh
+6	netherman:laugh
 1	netherman:mosaic_church
 2	netherman:prison
 3	netherman:riftsound
@@ -9657,6 +9675,7 @@
 1	nevamind
 6	never
 1	never again
+1	never began
 1	never come back
 1	never leave me
 1	never mind
@@ -10679,9 +10698,10 @@
 2	s_ash
 2	s_call
 2	s_dust
-2	s_heavy
 2	s_name
+2	s_never
 2	s_none
+2	s_power
 2	s_take
 1	saber
 1	sabre
@@ -11816,7 +11836,7 @@
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-48	tp @s 
+49	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -12042,6 +12062,10 @@
 2	uVP
 1	uVeil
 1	uW
+2	u_gems
+2	u_mem
+2	u_myth
+2	u_tiers
 2	ugly
 4	uh
 1	uh huh
@@ -12082,6 +12106,7 @@
 1	unglow
 1	uninstall
 1	unit
+3	unleash
 2	unmark
 1	unpin
 2	unsave
