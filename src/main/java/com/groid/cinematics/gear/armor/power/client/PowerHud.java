@@ -87,6 +87,7 @@ public final class PowerHud {
                 g.drawString(mc.font, t, bx + size / 2 - mc.font.width(t) / 2, y + size / 2 - 4, 0xFFFFFFFF, true);
             }
             String k = PowerKeys.KEYS[s].getTranslatedKeyMessage().getString();
+            if (k.startsWith("Button ")) k = "M" + k.substring(7);
             if (k.length() > 3) k = k.substring(0, 3);
             int kw = mc.font.width(k);
             g.fill(bx, y - 10, bx + kw + 4, y - 1, 0xC0101014);

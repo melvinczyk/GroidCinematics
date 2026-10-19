@@ -1433,6 +1433,7 @@
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 1	Busy day for the undead. I mean, short.
 1	Busy. 
+1	Button 
 1	By the way, you told me to stop 
 2	Bye for now.
 3	C
@@ -2718,6 +2719,7 @@
 1	Lovely. Says thanks. Every time.
 2	LowHp
 1	Luxtructosaurus armor
+1	M
 1	MALEDICTUS
 2	MARKED
 1	MAXIMUM
@@ -8489,7 +8491,7 @@
 1	just now
 9	k
 2	k:
-11	kaizo
+12	kaizo
 1	kaizo.music
 1	kaizo.music.phase_two
 1	kaizo.nova_swing
@@ -8999,7 +9001,7 @@
 1	lute
 2	luv u
 1	luv you
-8	lux
+9	lux
 3	lux_fall
 1	lux_flat
 3	lux_rage
