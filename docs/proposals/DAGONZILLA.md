@@ -60,3 +60,32 @@ Titans are forces of nature, never speak, were here first (bible III.2.8). So Da
 - The titan rules (`core/titan/Titans`, see `docs/TREMORZILLA_FIGHT.md`): leg hitboxes and footfalls (55, 70 Evolved), the armored hide
   with the spines its soft place (more while it charges or fires), 24 strain to break a leg. Its own Ben's Titans attacks are unchanged.
 - The eyes scene (`tremor_awaken`) has no title, and its sounds are Ben's Titans' own (Dagonzilla's footfalls, charge, idle, roar).
+
+## The harder fight (0.92.4)
+
+`compat/benstitans/DagonAttacks`, on top of Ben's Titans' own AI (its beam, pulse, trample and blows are left as they are, made quicker):
+
+- **Armor**: while it fires, Ben's Titans' beam (a plain mob attack) is struck again as `groidcinematics:titan_beam`, in
+  `minecraft:bypasses_armor`; every pillar uses it too. Protection enchantments still count. Death message: "unmade by the light of".
+- **Its own breath**: the charge fills twice as fast (four times Evolved), Evolved's wind-up runs ~30% quicker, its pulse comes back
+  in half the time, and the beam is held on its target more tightly (8% a tick more, 20% Evolved). It hunts players within 200.
+- **Evolved's stats**: +25% speed, +50% attack damage.
+- **Rake** (both forms): its real beam driven into the ground ahead of it and dragged out at the target and 20 past (44 ticks, 30
+  Evolved); Evolved, three rows of pillars burst along the line behind it.
+- **Eruption** (Evolved): its beam straight down into the ground before it, held 56 ticks; eleven rings of pillars race out from where
+  it went in (a ring every 2 ticks, 5 to 37 blocks), then a pillar under everyone within 90 every 3 ticks, aimed where they are
+  going, with clusters around them. Each pillar is its own beam, drawn by Ben's Titans' renderer (`renderBeam`, its textures
+  and end model, the same five passes as from its jaw; `client/DagonBolts` through `core/titan/client/TitanBolts`), 30 high and
+  1.8 wide, rising in 3 ticks; it is marked 6 to 10 ticks before by a stub of the same beam on the ground, its flare growing. Its
+  base gets Ben's Titans' own impact. 22 damage, thrown up. No particles of ours.
+- **Hunt** (Evolved): a roar, then a line of pillars runs out from its feet after each player within 100, ringing them when it arrives.
+- **Phase two** (`DagonAttacks.awaken`): the sky goes dark for everyone within 160, the ground shakes, slowed and thrown back within
+  60, its roar over the pulse's fire, and three rings of pillars burst outward from it.
+- Our moves (one every 1.5 to 3 s Evolved, 4.5 to 7.5 s first form) come only when it is not already in one of its own.
+  `/groid dagon move rake|erupt|hunt`. Autoshot `dagonhard`.
+- **Its jaw** (`titanmixin/DagonzillaMouthMixin`, `DagonzillaModelMouthMixin`): Ben's Titans placed the beam's start at its own size
+  (7.5 up, 2.5 ahead on the server; the model's mouth on the client, drawn after our scaling was undone), so the beam came out
+  about its legs. Both are scaled by `dagonzilla_size`.
+- **Its tail** (`titanmixin/DagonzillaTailMixin`): the drawn tail is bent from a joint 4 blocks under the body's middle, unscaled,
+  so it plunged into the ground behind its legs while the hitboxes lay out behind it. The joint is scaled; the drawn tail lies along
+  its hitboxes. Checked side on and from behind with F3+B in a superflat world (autoshot `dagonhard`, world `titan_flat`).

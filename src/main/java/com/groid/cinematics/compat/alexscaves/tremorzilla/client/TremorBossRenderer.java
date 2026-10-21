@@ -39,6 +39,10 @@ public class TremorBossRenderer extends TremorzillaRenderer {
     private static final ResourceLocation ULTRA_BEAM_INNER = tex("tremorzilla_ember_beam_inner");
     private static final ResourceLocation ULTRA_BEAM_OUTER = tex("tremorzilla_ember_beam_outer");
     private static final ResourceLocation[] ULTRA_BEAM_END = {tex("tremorzilla_ember_beam_end_0"), tex("tremorzilla_ember_beam_end_1"), tex("tremorzilla_ember_beam_end_2")};
+    /** Its breath's textures (inner, outer, three end frames): violet in Ultra, Alex's Caves' own green otherwise. */
+    private static final ResourceLocation[] ULTRA_BEAM = {ULTRA_BEAM_INNER, ULTRA_BEAM_OUTER, ULTRA_BEAM_END[0], ULTRA_BEAM_END[1], ULTRA_BEAM_END[2]};
+    private static final ResourceLocation[] GREEN_BEAM = {ac("tremorzilla_beam_inner"), ac("tremorzilla_beam_outer"), ac("tremorzilla_beam_end_0"),
+            ac("tremorzilla_beam_end_1"), ac("tremorzilla_beam_end_2")};
     private static final TremorzillaBeamModel BEAM_END = new TremorzillaBeamModel();
 
     /**
@@ -69,6 +73,23 @@ public class TremorBossRenderer extends TremorzillaRenderer {
 
     private static ResourceLocation tex(String name) {
         return GroidCinematics.id("textures/entity/tremorzilla/" + name + ".png");
+    }
+
+    @SuppressWarnings("removal")
+    private static ResourceLocation ac(String name) {
+        return new ResourceLocation("alexscaves", "textures/entity/tremorzilla/" + name + ".png");
+    }
+
+    /**
+     * Its breath as a bolt from the sky ({@code core.titan.client.TitanBolts}): Alex's Caves' beam, the same passes and end model as
+     * from its jaw, in its colours of the moment, along +Z from the pose's origin.
+     */
+    public static void bolt(net.minecraft.world.entity.Entity by, PoseStack pose, MultiBufferSource source, float partial, float width, float length) {
+        if (!(by instanceof TremorzillaEntity m)) return;
+        ResourceLocation[] tex = TremorBoss.ultraLook(m) ? ULTRA_BEAM : GREEN_BEAM;
+        beam(m, pose, source, partial, width, length, true, false, tex);
+        if (AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get()) beam(m, pose, source, partial, width, length, true, true, tex);
+        beam(m, pose, source, partial, width, length, false, false, tex);
     }
 
     @Override
@@ -156,13 +177,14 @@ public class TremorBossRenderer extends TremorzillaRenderer {
         pose.mulPose(Axis.YP.rotationDegrees((Mth.HALF_PI - yRot) * Mth.RAD_TO_DEG));
         pose.mulPose(Axis.XP.rotationDegrees((-Mth.HALF_PI + xRot) * Mth.RAD_TO_DEG));
         pose.mulPose(Axis.ZP.rotationDegrees(45F));
-        beam(m, pose, source, partial, width, length, true, false);
-        if (AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get()) beam(m, pose, source, partial, width, length, true, true);
-        beam(m, pose, source, partial, width, length, false, false);
+        beam(m, pose, source, partial, width, length, true, false, ULTRA_BEAM);
+        if (AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get()) beam(m, pose, source, partial, width, length, true, true, ULTRA_BEAM);
+        beam(m, pose, source, partial, width, length, false, false, ULTRA_BEAM);
         pose.popPose();
     }
 
-    private void beam(TremorzillaEntity m, PoseStack pose, MultiBufferSource source, float partial, float width, float length, boolean inner, boolean glowPass) {
+    private static void beam(TremorzillaEntity m, PoseStack pose, MultiBufferSource source, float partial, float width, float length, boolean inner, boolean glowPass,
+                             ResourceLocation[] tex) {
         pose.pushPose();
         float startAlpha = 1F, endAlpha = 1F, speed;
         int vertices;
@@ -172,16 +194,16 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             vertices = 4;
             if (glow && glowPass) {
                 PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, true));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(tex[0], true));
                 endAlpha = 0.5F;
             } else {
-                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_INNER, false));
+                vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(tex[0], false));
             }
             speed = 0.5F;
         } else {
             vertices = 8;
             if (glow) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
-            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(ULTRA_BEAM_OUTER, glow));
+            vc = source.getBuffer(ACRenderTypes.getTremorzillaBeam(tex[1], glow));
             width += 0.25F;
             speed = 1F;
             endAlpha = 0F;
@@ -205,7 +227,7 @@ public class TremorBossRenderer extends TremorzillaRenderer {
             f6 = f9;
         }
         if (inner) {
-            ResourceLocation endTex = ULTRA_BEAM_END[m.tickCount / 2 % 3];
+            ResourceLocation endTex = tex[2 + m.tickCount / 2 % 3];
             boolean g = glow && glowPass;
             if (g) PostEffectRegistry.renderEffectForNextTick(ClientProxy.IRRADIATED_SHADER);
             VertexConsumer ec = source.getBuffer(ACRenderTypes.getTremorzillaBeam(endTex, g));

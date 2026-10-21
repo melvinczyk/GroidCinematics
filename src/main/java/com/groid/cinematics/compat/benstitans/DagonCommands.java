@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 
-/** {@code /groid dagon spawn|awake <on|off>|hp <percent>|kill}: one risen near you (any floor), the sleeper's flag, and the nearest one hurt or killed, for testing. */
+/** {@code /groid dagon spawn|awake <on|off>|hp <percent>|move <rake|erupt|hunt>|topple|kill}: one risen near you (any floor), the sleeper's flag, and the nearest one hurt or killed, for testing. */
 public final class DagonCommands {
     private DagonCommands() {}
 
@@ -30,6 +30,10 @@ public final class DagonCommands {
                     if (m == null) return 0;
                     m.setHealth(m.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
                     return 1;
+                })))
+                .then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    return m != null && DagonAttacks.force(m, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")) ? 1 : 0;
                 })))
                 .then(Commands.literal("topple").executes(ctx -> {
                     var m = nearest(ctx.getSource());
