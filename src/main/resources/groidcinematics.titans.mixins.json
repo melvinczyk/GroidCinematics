@@ -7,10 +7,13 @@
   "mixins": [
     "TremorzillaPartsMixin",
     "DagonzillaPartsMixin",
-    "DagonzillaEvolvedPartsMixin"
+    "DagonzillaEvolvedPartsMixin",
+    "DagonzillaMouthMixin",
+    "DagonzillaTailMixin"
   ],
   "client": [
     "DagonzillaModelMixin",
-    "DagonzillaEvolvedModelMixin"
+    "DagonzillaEvolvedModelMixin",
+    "DagonzillaModelMouthMixin"
   ]
 }

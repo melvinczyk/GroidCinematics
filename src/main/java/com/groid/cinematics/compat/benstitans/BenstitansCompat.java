@@ -11,9 +11,13 @@ public final class BenstitansCompat {
 
     public static void init() {
         MinecraftForge.EVENT_BUS.register(DagonBoss.class);
+        MinecraftForge.EVENT_BUS.register(DagonAttacks.class);
         DagonBoss.registerTitan();
         MinecraftForge.EVENT_BUS.register(DagonSpawner.class);
         CineCommand.branch(DagonCommands::register);
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.benstitans.client.DagonRender.class));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.benstitans.client.DagonRender.class);
+            com.groid.cinematics.compat.benstitans.client.DagonBolts.register();
+        });
     }
 }

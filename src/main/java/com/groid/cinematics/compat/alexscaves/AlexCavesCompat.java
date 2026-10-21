@@ -53,6 +53,8 @@ public final class AlexCavesCompat {
             com.groid.cinematics.cinema.dev.AutoShot.flat = true;
         }
         MinecraftForge.EVENT_BUS.register(TremorRender.class);
+        com.groid.cinematics.core.titan.client.TitanBolts.look(com.groid.cinematics.core.titan.client.TitanBolts.TREMOR,
+                com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorBossRenderer::bolt);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(LuxBeats.WAKE, () -> new LuxScript(LuxBeats.Kind.WAKE));
             ClientScenes.register(LuxBeats.RAGE, () -> new LuxScript(LuxBeats.Kind.RAGE));

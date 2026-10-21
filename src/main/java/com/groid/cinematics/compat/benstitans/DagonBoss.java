@@ -37,7 +37,7 @@ public final class DagonBoss {
     public static final ResourceLocation EVOLVED = new ResourceLocation("benstitans", "dagonzillaevolved");
     private static final float HEALTH = 6000F, PHASE_TWO = 0.5F;
     private static final String BOSS = "GroidDagonBoss";
-    private static final Set<LivingEntity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
+    static final Set<LivingEntity> TRACKED = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<LivingEntity, ServerBossEvent> BARS = new WeakHashMap<>();
 
     private DagonBoss() {}
@@ -147,6 +147,7 @@ public final class DagonBoss {
         level.playSound(null, old.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 12F, 0.5F);
         dropBar(old);
         old.discard();
+        DagonAttacks.awaken(level, next);
     }
 
     private static void bar(ServerLevel level, LivingEntity m) {

@@ -167,6 +167,18 @@ public final class CineNetwork {
             b.writeDouble(m.z());
             b.writeFloat(m.strength());
         }, b -> new TitanStomp(b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat()), TitanStomp::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
+            b.writeVarInt(m.kind());
+            b.writeVarInt(m.by());
+            b.writeDouble(m.x());
+            b.writeDouble(m.y());
+            b.writeDouble(m.z());
+            b.writeVarInt(m.delay());
+            b.writeFloat(m.width());
+            b.writeFloat(m.height());
+            b.writeBoolean(m.down());
+        }, b -> new TitanBolt(b.readVarInt(), b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readVarInt(), b.readFloat(), b.readFloat(), b.readBoolean()),
+                TitanBolt::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -335,6 +347,21 @@ public final class CineNetwork {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.cinema.client.CineFx.shake(new Vec3(x, y, z), 28F, strength, 10 + Math.round(strength * 10))));
             ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A titan's breath as a bolt up out of the ground or down out of the sky at a spot, drawn with its own beam ({@code core.titan.client.TitanBolts}). */
+    public record TitanBolt(int kind, int by, double x, double y, double z, int delay, float width, float height, boolean down) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    com.groid.cinematics.core.titan.client.TitanBolts.add(kind, by, x, y, z, delay, width, height, down)));
+            ctx.get().setPacketHandled(true);
+        }
+
+        /** To everyone within 256 blocks of it. */
+        public static void send(net.minecraft.server.level.ServerLevel level, TitanBolt bolt) {
+            for (net.minecraft.server.level.ServerPlayer p : level.players())
+                if (p.distanceToSqr(bolt.x, bolt.y, bolt.z) < 256 * 256) CineNetwork.send(p, bolt);
         }
     }
 

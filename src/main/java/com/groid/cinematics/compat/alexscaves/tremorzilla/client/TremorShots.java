@@ -206,6 +206,109 @@ public final class TremorShots {
         GroidCinematics.LOG.info("[autoshot] tremor moves filmed");
     }
 
+    /**
+     * Dev: AutoShot's {@code tremorhard} mode: the harder fight's breath. A target that will not stand still (a horse, running), the
+     * snap and the tracked beam on it in the green, then two thirds health (the ash), and the cross and the snap again.
+     */
+    public static void hardPlan() {
+        setup();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:tremorzilla " + X + ".5 " + (G + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene(TremorBeats.WAKE);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "summon minecraft:iron_golem " + X + ".5 " + (G + 1) + " " + (Z + 34) + ".5 {Invulnerable:1b,PersistenceRequired:1b}");
+            return true;
+        });
+        AutoShot.wait(20);
+        int[] n = {0};
+        move(n, "snap", "~-50 ~30 ~45", 6, 10);
+        move(n, "beam", "~55 ~30 ~40", 8, 14);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid tremor hp 60");
+            return true;
+        });
+        film(n, "~45 ~25 ~50", 15, 8);
+        move(n, "cross", "~0 ~45 ~70", 5, 14);
+        move(n, "snap", "~-50 ~30 ~45", 5, 10);
+        GroidCinematics.LOG.info("[autoshot] tremor hard filmed");
+    }
+
+    /**
+     * Dev: AutoShot's {@code dagonhard} mode: Dagonzilla's moves of ours. The rake in its first form, half health (it evolves where it
+     * stands: the dark, the rings), then the eruption, the hunt and the Evolved rake, at an iron golem 60 blocks off.
+     */
+    public static void dagonHardPlan() {
+        setup();
+        String dz = "@e[type=#groidcinematics:dagonzillas,limit=1]";
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon benstitans:dagonzilla " + X + ".5 " + (G + 1) + " " + Z + ".5 {Rotation:[0f,0f]}");
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "summon minecraft:iron_golem " + X + ".5 " + (G + 1) + " " + (Z + 60) + ".5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}");
+            return true;
+        });
+        AutoShot.wait(60);
+        int[] n = {0};
+        // its drawn body, then its hitboxes on it (F3+B): side on, then from behind for the tail
+        dagonFilm(n, dz, "~70 ~20 ~-10", 4, 1, "~ ~20 ~-10");
+        dagonFilm(n, dz, "~45 ~50 ~-80", 4, 1, "~ ~15 ~-20");
+        hitboxes(true);
+        dagonFilm(n, dz, "~70 ~20 ~-10", 4, 1, "~ ~20 ~-10");
+        dagonFilm(n, dz, "~45 ~50 ~-80", 4, 1, "~ ~15 ~-20");
+        // the beam from its jaw, side on
+        dagonMove(n, dz, "rake", "~110 ~40 ~25", 6, 10, "~ ~35 ~25");
+        hitboxes(false);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid dagon hp 49");
+            return true;
+        });
+        dagonFilm(n, dz, "~120 ~80 ~150", 6, 12, "~ ~20 ~30");
+        AutoShot.wait(60);
+        hitboxes(true);
+        dagonFilm(n, dz, "~100 ~30 ~0", 10, 2, "~ ~30 ~");
+        dagonFilm(n, dz, "~45 ~60 ~-90", 10, 2, "~ ~20 ~-20");
+        hitboxes(false);
+        dagonMove(n, dz, "erupt", "~-75 ~35 ~55", 5, 20, "~ ~5 ~25");
+        dagonMove(n, dz, "hunt", "~75 ~40 ~55", 6, 16, "~ ~5 ~30");
+        dagonMove(n, dz, "rake", "~110 ~40 ~25", 6, 12, "~ ~35 ~25");
+        GroidCinematics.LOG.info("[autoshot] dagon hard filmed");
+    }
+
+    private static void hitboxes(boolean on) {
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(on);
+            mc.gui.getChat().clearMessages(false);
+            return true;
+        });
+    }
+
+    private static void dagonMove(int[] n, String dz, String move, String at, int gap, int count, String look) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid dagon move " + move);
+            return true;
+        });
+        dagonFilm(n, dz, at, gap, count, look);
+        AutoShot.wait(40);
+    }
+
+    /** Frames from {@code at} (relative to it), looking at {@code look} (relative to it too). */
+    private static void dagonFilm(int[] n, String dz, String at, int gap, int count, String look) {
+        for (int i = 0; i < count; i++) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "execute at " + dz + " run tp @s " + at + " facing " + look);
+                return true;
+            });
+            final String name = "dagon_" + String.format("%03d", n[0]++) + ".png";
+            AutoShot.wait(gap);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
+    }
+
     /** The stone floor at 2000 -61 2000, noon, and the player in survival 50 blocks south of its middle. */
     private static void setup() {
         AutoShot.step((mc, p) -> {

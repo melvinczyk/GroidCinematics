@@ -105,6 +105,8 @@
   "cine.groidcinematics.azazel.work": "And now you come for me... wearing my work.",
   "cine.groidcinematics.dagon.bar": "Dagonzilla — The Drowned Father",
   "cine.groidcinematics.dagon.bar.evolved": "Dagonzilla Evolved — The Drowned Father",
+  "death.attack.groidcinematics.titan_beam": "%1$s was unmade by the light of %2$s",
+  "death.attack.groidcinematics.titan_beam.player": "%1$s was unmade by a titan's light while fleeing %2$s",
   "cine.groidcinematics.hadean.death": "THE GATE HELD",
   "cine.groidcinematics.hadean.end_fire": "Reborn... in fire.",
   "cine.groidcinematics.hadean.end_gate": "Tell my king... the gate held.",

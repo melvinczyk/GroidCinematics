@@ -64,6 +64,10 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
+        if (MODE.equals("tremorhard") || MODE.equals("dagonhard")) {     // the titans' harder fights: a superflat world of their own
+            world = "titan_flat";
+            flat = true;
+        }
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -676,6 +680,16 @@ public final class AutoShot {
         if (MODE.equals("tremorawaken") || MODE.equals("tremoregg")) {
             if (MODE.equals("tremoregg")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.eggPlan();
             else com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.awakenPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("tremorhard") || MODE.equals("dagonhard")) {
+            if (MODE.equals("tremorhard")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.hardPlan();
+            else com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.dagonHardPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

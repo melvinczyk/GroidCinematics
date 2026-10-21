@@ -1,5 +1,5 @@
 489	
-594	 
+598	 
 11	  
 1	    
 1	          
@@ -237,6 +237,7 @@
 1	 entities
 1	 eye 
 16	 eyes
+1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
 1	 facing ~ ~22 ~
@@ -443,7 +444,7 @@
 1	 rests 
 1	 right now, so that's without any item.
 2	 rises.
-2	 run tp @s 
+3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
 2	 run tp @s ~ ~ ~48 180 5
@@ -554,7 +555,7 @@
 1	%.4f
 1	%.5f
 4	%02d
-1	%03d
+2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
 1	%d kill%s. That's a lot of quiet dead.
@@ -894,8 +895,8 @@
 1	...are we?
 1	.0
 2	.1
-24	.5
-67	.5 
+25	.5
+71	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
@@ -913,13 +914,14 @@
 1	.5 90 10
 4	.5 facing 
 1	.5 {ForgeData:{GroidTzSea:1b}}
+1	.5 {Invulnerable:1b,PersistenceRequired:1b}
 1	.5 {Item:{id:\\"hadean_breathe:hadean_echo\\",Count:1b},NoGravity:1b,PickupDelay:32767s,Motion:[0.0,0.0,0.0]}
 1	.5 {NoAI:1b,Invulnerable:1b,NoGravity:1b,Rotation:[180f,0f]}
-2	.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}
+3	.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}
 2	.5 {NoAI:1b,Invulnerable:1b,Rotation:[180f,0f]}
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
-1	.5 {Rotation:[0f,0f]}
+2	.5 {Rotation:[0f,0f]}
 1	.additions_slot
 1	.animation.json
 1	.applies_to
@@ -939,7 +941,7 @@
 1	.part
 4	.passive
 1	.pdb
-72	.png
+74	.png
 1	.rise
 2	.sub
 1	.switch
@@ -1071,6 +1073,7 @@
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e10
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a01
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a02
+1	5b0e8d21-6c4f-4a39-9e17-2d8c3f6a1b40
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103
@@ -1143,6 +1146,7 @@
 2	@X
 2	@Z
 1	@e[name=\\"Envoy of Helvar\\",limit=1]
+1	@e[type=#groidcinematics:dagonzillas,limit=1]
 1	@e[type=alexscaves:tremorzilla,limit=1]
 1	@e[type=benstitans:dagonzilla,limit=1]
 1	@e[type=cataclysm:ancient_remnant,limit=1]
@@ -1832,6 +1836,7 @@
 1	Green. Cosy. A bit creeper, but cosy.
 2	Griefing
 1	Groid Cinematics settings
+2	Groid Dagonzilla Evolved
 1	Groid Tremorzilla Ash
 2	Groid Tremorzilla Boss
 2	Groid Tremorzilla Ultra
@@ -2111,7 +2116,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-15	HEAD
+16	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -3289,6 +3294,7 @@
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
 1	R
 1	RANCOR
+1	RETURN
 1	RETURNED
 1	RMB
 1	RUSH
@@ -4374,8 +4380,9 @@
 1	[autoshot] could not delete old world {}: {}
 1	[autoshot] creating world {}
 1	[autoshot] dagon filmed
+1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-53	[autoshot] done
+54	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4419,6 +4426,7 @@
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
 1	[autoshot] tremor awaken filmed
 1	[autoshot] tremor egg filmed
+1	[autoshot] tremor hard filmed
 1	[autoshot] tremor moves filmed
 1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
@@ -4441,6 +4449,8 @@
 2	[cine] 
 1	[cine] '{}' end failed
 1	[cine] '{}' failed at tick {}; leaving it
+1	[cine] Ben's Titans' beam renderer failed: {}
+1	[cine] Ben's Titans' beam renderer out of reach on {}: Dagonzilla's pillars will not be drawn
 1	[cine] Dagonzilla's eyes alone could not be cut from its glow: {}
 1	[cine] Dagonzilla's eyes cannot be drawn: {}
 1	[cine] Enforcer part {} out of reach: {}
@@ -4729,6 +4739,7 @@
 1	_axe
 2	_b
 2	_b.png
+1	_beam_
 1	_behind
 1	_black
 3	_boots
@@ -4889,7 +4900,7 @@
 1	alert
 1	alerting
 1	alerts
-15	alexscaves
+16	alexscaves
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
@@ -5400,7 +5411,7 @@
 1	be silent
 1	beacon
 1	bead
-3	beam
+4	beam
 1	beamSearchBeamSize
 1	beamSearchPatience
 1	beamTime
@@ -5432,7 +5443,7 @@
 5	believer
 4	bell_ringer
 1	below
-12	benstitans
+14	benstitans
 1	benstitans:dagonzilla_charge_almost_complete
 1	benstitans:dagonzilla_charge_normal
 1	benstitans:dagonzilla_idle
@@ -5716,6 +5727,7 @@
 2	cake
 1	calcite
 1	calculate
+1	calculateAnimationAngle
 1	caldera.frag
 3	call
 1	callback_
@@ -6050,6 +6062,7 @@
 2	cinematic
 1	circle
 1	ck
+2	clash_detonation
 1	clawdian
 1	clay_ball
 1	clean
@@ -6215,6 +6228,7 @@
 2	crit_damage
 1	critter
 1	crop_king
+1	cross
 2	crossbow
 1	crown_breaker
 1	crownwheel_pursuit
@@ -6251,17 +6265,19 @@
 1	dagger
 3	dagger2
 3	dagon
-1	dagon_
+2	dagon_
 1	dagon_down.png
 1	dagon_eyes_only
 1	dagon_hitbox.png
-2	dagonzilla
+2	dagonhard
+3	dagonzilla
+1	dagonzilla_charge_complete
 1	dagonzilla_roar
 2	dagonzilla_size
 1	dagonzilla_spawn_chance
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
-1	dagonzillaevolved
+2	dagonzillaevolved
 1	damage
 1	damage 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
@@ -6615,6 +6631,7 @@
 1	dyin
 3	dying
 2	dz
+1	e83c1f50-2a9d-4b76-8d04-71f6c5b2a9e3
 1	e:
 3	each
 4	earth
@@ -6709,6 +6726,9 @@
 1	enchantment
 16	end
 1	end guardian
+1	end_0.png
+1	end_1.png
+1	end_2.png
 3	end_fire
 3	end_gate
 2	end_ledger
@@ -6798,6 +6818,7 @@
 2	erase
 1	erase waypoint
 2	erm
+1	erupt
 1	es
 2	escort
 1	escourt
@@ -6818,6 +6839,8 @@
 1	everything is going wrong for me
 1	everything you brought
 1	evoker
+2	evolved_charge_complete
+2	evolved_roar
 1	exactly
 6	exalt
 1	examine this
@@ -6831,7 +6854,7 @@
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
-9	execute at 
+10	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -7191,7 +7214,7 @@
 2	gallop
 1	game
 45	gamemode creative
-16	gamemode spectator
+18	gamemode spectator
 58	gamemode survival
 2	gamerule announceAdvancements false
 59	gamerule doDaylightCycle false
@@ -7258,10 +7281,12 @@
 1	get them
 1	get these
 1	get those
+1	getBeamShootFrom
 1	getDamage
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
+1	getMouthPosition
 1	getStyle
 1	getValue
 1	gets
@@ -7473,6 +7498,8 @@
 1	groid azazel true quiet on
 1	groid azazel true wake
 1	groid config
+1	groid dagon hp 49
+1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
 1	groid eye banners 0
@@ -7602,7 +7629,7 @@
 2	groid scylla seek
 1	groid tremor death
 1	groid tremor hp 30
-1	groid tremor hp 60
+2	groid tremor hp 60
 1	groid tremor move 
 1	groid tremor topple
 1	groid tremor walkto 
@@ -7693,7 +7720,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-47	groidcinematics
+48	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 5	groidcinematics:
@@ -8247,7 +8274,7 @@
 3	hunger
 2	hungry
 1	hungry starving food eat
-7	hunt
+8	hunt
 1	hunt/
 1	huntScanSeconds
 1	huntSight
@@ -8467,6 +8494,7 @@
 1	init
 1	initialPrompt
 1	ink_sac
+1	inner.png
 1	input_ids
 1	inspect this
 1	inspect this item
@@ -9589,7 +9617,7 @@
 1	motion
 1	mountain
 4	mouth
-9	move
+10	move
 1	moves
 2	moves.
 6	moves.*
@@ -9718,7 +9746,7 @@
 2	naga
 1	nagging
 5	nah
-35	name
+37	name
 1	named
 6	nameless
 1	nameless_cleave
@@ -10116,6 +10144,7 @@
 1	out of air
 1	out of me
 3	outOfWorld
+1	outer.png
 1	outfit
 2	outline
 1	outlining
@@ -10502,7 +10531,7 @@
 1	rainbow
 1	raining
 2	raise_shield
-1	rake
+3	rake
 5	rally
 1	rambling
 1	rancor_storm
@@ -10629,11 +10658,13 @@
 1	remnant_wake
 1	remnant_wake_short
 2	remnantscout
+2	removal
 5	remove
 1	remove poison
 1	remove spot
 1	remove that spot
 1	remove waypoint
+1	renderBeam
 1	renderProperties
 1	rending
 1	repair
@@ -11155,7 +11186,7 @@
 1	smth
 1	snack
 2	snag
-3	snap
+5	snap
 1	snap a photo
 1	snap a picture
 2	snatch
@@ -11462,8 +11493,8 @@
 3	summon
 1	summon 
 2	summon alexscaves:luxtructosaurus 
-6	summon alexscaves:tremorzilla 
-1	summon benstitans:dagonzilla 
+7	summon alexscaves:tremorzilla 
+2	summon benstitans:dagonzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
 1	summon cataclysm:netherite_monstrosity 
@@ -11493,7 +11524,7 @@
 1	summon minecraft:creeper 12 -60 12 {NoAI:1b}
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
-2	summon minecraft:iron_golem 
+4	summon minecraft:iron_golem 
 1	summon minecraft:item 10 -59 0 {Item:{id:\\"minecraft:diamond\\",Count:3b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:arrow\\",Count:4b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:gold_nugget\\",Count:3b}}
@@ -11688,6 +11719,7 @@
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
+1	textures/entities/
 1	textures/entities/dagonzilla.png
 1	textures/entities/dagonzilla_glow.png
 1	textures/entities/kaizo_knight_emissive.png
@@ -11713,7 +11745,7 @@
 1	textures/entity/knight_boss_emissive.png
 1	textures/entity/knight_boss_phase2.png
 1	textures/entity/soul_flame_strike_sigil.png
-1	textures/entity/tremorzilla/
+2	textures/entity/tremorzilla/
 1	textures/entity/wisp
 1	textures/entity/wisp.png
 1	textures/entity/wisp_glow.png
@@ -11859,6 +11891,7 @@
 10	there
 1	there is
 1	there is nothing fun to do
+1	thermonuclear_pulse_fire
 10	these
 1	these drops
 1	they
@@ -11934,7 +11967,9 @@
 1	tip_prepare
 1	tip_progress
 1	tired
+1	titan_beam
 1	titan_death
+1	titan_flat
 1	titan_hurt
 3	titans
 5	tithe
@@ -12120,6 +12155,7 @@
 1	tremor_wake
 1	tremorawaken
 2	tremoregg
+3	tremorhard
 1	tremormoves
 2	tremorsea
 1	tremorside
@@ -12132,9 +12168,14 @@
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
 1	tremorzilla_beam_end
+1	tremorzilla_beam_end_0
+1	tremorzilla_beam_end_1
+1	tremorzilla_beam_end_2
+1	tremorzilla_beam_inner
+1	tremorzilla_beam_outer
 3	tremorzilla_beam_start
 1	tremorzilla_charge_complete
-9	tremorzilla_charge_normal
+10	tremorzilla_charge_normal
 1	tremorzilla_death
 1	tremorzilla_egg
 1	tremorzilla_ember
@@ -13449,24 +13490,43 @@
 1	|what(?:s| is) (?:the )?threat(?: level)?)$
 1	}
 2	~
+2	~ ~15 ~-20
+2	~ ~20 ~-10
+1	~ ~20 ~-20
+1	~ ~20 ~30
+1	~ ~30 ~
+2	~ ~35 ~25
+1	~ ~5 ~25
+1	~ ~5 ~30
 1	~-100 ~20 ~-100
 1	~-40 ~40 ~50
 1	~-49 ~15 ~24
+2	~-50 ~30 ~45
 1	~-55 ~22 ~30
 1	~-63 ~35 ~42
+1	~-75 ~35 ~55
 1	~0 ~12 ~60
 1	~0 ~120 ~10
 1	~0 ~30 ~140
+1	~0 ~45 ~70
+1	~100 ~30 ~0
+2	~110 ~40 ~25
+1	~120 ~80 ~150
 1	~14 ~30 ~63
 1	~140 ~40 ~0
 1	~38 ~30 ~31
 1	~40 ~12 ~30
-1	~45 ~25 ~50
+2	~45 ~25 ~50
+2	~45 ~50 ~-80
+1	~45 ~60 ~-90
 1	~48 ~14 ~6
 1	~50 ~30 ~-20
 1	~52 ~20 ~18
+1	~55 ~30 ~40
 1	~63 ~30 ~-28
 1	~66 ~25 ~0
+2	~70 ~20 ~-10
+1	~75 ~40 ~55
 1	§4The walls hold. Go in by the door.
 1	§4The way is sealed. 
 2	«

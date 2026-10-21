@@ -386,7 +386,7 @@ public final class TremorBoss {
         // down on its knees (a leg broken): nothing but lying there until it rises (Titans)
         if (com.groid.cinematics.core.titan.Titans.downed(m)) return;
         if ((target == null || !target.isAlive()) && m.level() instanceof ServerLevel sl && m.tickCount % 20 == 0) {
-            Player near = sl.getNearestPlayer(m, 160);
+            Player near = sl.getNearestPlayer(m, 220);
             if (near != null && !near.isCreative() && !near.isSpectator()) m.setTarget(near);
         }
         // dev: {@code /groid tremor walkto}, a straight walk to a point, ignoring everything else
@@ -413,7 +413,8 @@ public final class TremorBoss {
         if (target != null && target.isAlive() && !TremorAttacks.under(m, target)) {
             m.getLookControl().setLookAt(target, 10F, m.getMaxHeadXRot());
             double edge = m.distanceTo(target) - m.getBbWidth() * 0.5;
-            if (edge > 4 && m.tickCount % 10 == 0) m.getNavigation().moveTo(target, 1.0);
+            // it runs them down: the path kept fresh, faster each phase
+            if (edge > 4 && m.tickCount % 5 == 0) m.getNavigation().moveTo(target, ultra ? 1.6 : phase(m) >= 2 ? 1.45 : 1.25);
         }
         boolean moving = m.getDeltaMovement().horizontalDistanceSqr() > 4e-4;
         if ((moving || target != null) && m.tickCount % (ultra ? 3 : 5) == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.25F);
@@ -452,7 +453,7 @@ public final class TremorBoss {
             tag.putInt(PULSE_CD, cd);
             return;
         }
-        tag.putInt(PULSE_CD, ultra ? 220 + level.random.nextInt(60) : 380 + level.random.nextInt(100));
+        tag.putInt(PULSE_CD, ultra ? 180 + level.random.nextInt(60) : phase(m) >= 2 ? 260 + level.random.nextInt(60) : 340 + level.random.nextInt(80));
         tag.putInt(PULSE, 40);
         m.setAnimation(TremorzillaEntity.ANIMATION_ROAR_1);
         m.setAnimationTick(0);
@@ -485,6 +486,7 @@ public final class TremorBoss {
             level.explode(m, c.x + Math.cos(a) * reach * 0.55, c.y, c.z + Math.sin(a) * reach * 0.55, ultra ? 4.5F : 3.5F, Level.ExplosionInteraction.MOB);
         }
         if (ultra && target != null) barrage(level, m, target);
+        else if (phase(m) >= 2 && target != null) barrage(level, m, target, 6, 16);
     }
 
     /** Ultra: its breath straight up, and eight bolts of it coming back down around the target, each marked a second before. */
@@ -494,21 +496,27 @@ public final class TremorBoss {
 
     /** {@code bolts} of its breath coming down within {@code spread} blocks of the target, each marked a second before. */
     static void barrage(ServerLevel level, TremorzillaEntity m, LivingEntity target, int bolts, double spread) {
-        Vec3 top = m.position().add(0, m.getBbHeight() * 0.9, 0);
-        for (int y = 0; y < 60; y += 2)
-            level.sendParticles(ParticleTypes.DRAGON_BREATH, top.x, top.y + y, top.z, 2, 0.3, 0.6, 0.3, 0.01);
+        // its breath straight up out of its back, drawn as its beam
+        bolt(level, m, m.position().add(0, m.getBbHeight() * 0.9, 0), 0, false);
         level.playSound(null, m.blockPosition(), sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 10F, 0.8F);
         for (int i = 0; i < bolts; i++) {
             Vec3 at = target.position().add((level.random.nextDouble() - 0.5) * spread, 0, (level.random.nextDouble() - 0.5) * spread);
-            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(at.x), Mth.floor(at.z));
-            STRIKES.add(new Strike(level, new Vec3(at.x, y, at.z), level.getGameTime() + 20 + i * 5L, m));
+            strike(level, at, level.getGameTime() + 20 + i * 5L, m);
         }
     }
 
-    /** A blast at {@code at}, marked until game time {@code when}. */
+    /** A bolt of its breath coming down at {@code at}, marked (a stub of its beam on the ground) until game time {@code when}. */
     static void strike(ServerLevel level, Vec3 at, long when, TremorzillaEntity by) {
         int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(at.x), Mth.floor(at.z));
-        STRIKES.add(new Strike(level, new Vec3(at.x, y, at.z), when, by));
+        Vec3 ground = new Vec3(at.x, y, at.z);
+        STRIKES.add(new Strike(level, ground, when, by));
+        bolt(level, by, ground, (int) Math.max(0, when - level.getGameTime()), true);
+    }
+
+    /** Its beam as a bolt (Alex's Caves' own, drawn by {@code client.TremorBossRenderer.bolt}): down out of the sky onto {@code at}, or up from it. */
+    private static void bolt(ServerLevel level, TremorzillaEntity by, Vec3 at, int delay, boolean down) {
+        com.groid.cinematics.core.net.CineNetwork.TitanBolt.send(level, new com.groid.cinematics.core.net.CineNetwork.TitanBolt(
+                com.groid.cinematics.core.titan.client.TitanBolts.TREMOR, by.getId(), at.x, at.y, at.z, delay, 1.5F, 60F, down));
     }
 
     private record Strike(ServerLevel level, Vec3 at, long when, TremorzillaEntity by) {}
@@ -521,14 +529,13 @@ public final class TremorBoss {
         for (Iterator<Strike> it = STRIKES.iterator(); it.hasNext(); ) {
             Strike s = it.next();
             long now = s.level.getGameTime();
-            if (now < s.when) {
-                // the mark: a violet column where it will land
-                if (now % 2 == 0) s.level.sendParticles(ParticleTypes.DRAGON_BREATH, s.at.x, s.at.y + 0.5, s.at.z, 6, 0.6, 3, 0.6, 0.01);
-                continue;
-            }
+            // marked meanwhile by a stub of its beam on the ground (the client, from the bolt sent with it)
+            if (now < s.when) continue;
             it.remove();
-            for (int y = 0; y < 40; y += 2) s.level.sendParticles(ParticleTypes.END_ROD, s.at.x, s.at.y + y, s.at.z, 2, 0.2, 0.5, 0.2, 0.02);
-            s.level.explode(s.by.isRemoved() ? null : s.by, s.at.x, s.at.y, s.at.z, 3.5F, true, Level.ExplosionInteraction.MOB);
+            // its breath, not a plain blast: the beam's own damage, which armor does not stop (bypasses_armor)
+            Entity by = s.by.isRemoved() ? null : s.by;
+            s.level.explode(by, by == null ? null : com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes.causeTremorzillaBeamDamage(s.level.registryAccess(), s.by),
+                    null, s.at.x, s.at.y, s.at.z, 3.5F, true, Level.ExplosionInteraction.MOB);
         }
     }
 
@@ -979,7 +986,7 @@ public final class TremorBoss {
         release(m);
         AttributeInstance speed = m.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null && speed.getModifier(ASH_SPEED) == null)
-            speed.addPermanentModifier(new AttributeModifier(ASH_SPEED, "Groid Tremorzilla Ash", 0.2, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            speed.addPermanentModifier(new AttributeModifier(ASH_SPEED, "Groid Tremorzilla Ash", 0.35, AttributeModifier.Operation.MULTIPLY_TOTAL));
         applyLook(m);
     }
 

@@ -91,6 +91,25 @@ left it wallowing at the top. Its swimming hitbox is scaled like the rest of it 
 
 ## Moves (`TremorAttacks`)
 
+0.92.4: deadlier, and its breath hunts.
+
+- **Its breath is aimed by us** (`TremorAttacks.breath`, through `TremorBeam`), not left to Alex's Caves' own sweep: it opens 10 blocks
+  short of the target and runs after where they are going (their measured pace, 8 ticks ahead), closing 10% / 16% / 24% of the gap a
+  tick by phase, the body turning with it. Charge 40 / 26 / 18 ticks, burn 70 / 90 / 110, back in 90 / 55 / 35.
+- **Snap** (new, any range, swimming too): the same breath on a short charge (14 / 10 / 8) and burn (24 / 30 / 36), tracking harder; back in 70 / 45 / 30.
+- **Cross** (new, phase 2 on, on land): the beam comes down 26 blocks to one side of the target and is dragged across through them
+  (the line kept on them as they run) and out the other side; the ground behind it blows up 8 ticks later. Back in 160 (110 Ultra).
+- It reaches for targets up to 170 blocks out (beam and snap; volley from phase 2) instead of waiting to close in, hunts players
+  within 220, and its path is refreshed every 5 ticks at 1.25 / 1.45 / 1.6 speed.
+- Blows hit 1x / 1.3x / 1.6x by phase (was 1x until Ultra's 1.4x). Rests 5 to 12 / 2 to 7 / 1 to 4 ticks; melee chains 40% / 60% / 75%.
+- **Phase 2 (ash)**: +35% speed (was 20%), the atomic pulse every 13 to 16 s (green 17 to 21, Ultra 9 to 12) with six bolts of
+  breath after it (Ultra eight), and the cross unlocked.
+- Every bolt and strike from the sky (volley, rake, cross, the pulse's barrage) is a blast of its breath's own damage
+  (`alexscaves:tremorzilla_beam`, armor does not stop it), no longer a plain explosion. Each is drawn as its beam coming down out
+  of the sky (Alex's Caves' beam, textures and end model, green or Ultra violet, through `TremorBossRenderer.bolt` and
+  `core/titan/client/TitanBolts`), marked first by a stub of the same beam on the ground; the pulse's barrage sends one up out
+  of its back. The old particle columns are gone.
+
 0.92.0: more aggressive (rests 5 to 12 ticks, 2 to 6 in Ultra; the beam back in 150/100/70 ticks by phase and weighted higher at every
 range; atomic pulse every 19 to 24 s, 11 to 14 in Ultra; it hunts players within 160) and three new moves:
 
@@ -129,5 +148,5 @@ ash glow are our recolours of the earlier violet set. Credit them wherever the p
 `run/screenshots/cine_tremor_*` and `tremor_*`). `tremorsea`: the sea scene in a 160-block basin built on the flat world.
 `tremorswim`: the sea scene, then it hunts the player across the basin from pillar to pillar (frames `tremor_*`, its speed in the log).
 `tremoregg`: the player sets an egg down, it hatches, the rise plays.
-`tremorawaken`: straight to the death. `tremormoves`: every move off `/groid tremor move` at an iron golem.
+`tremorawaken`: straight to the death. `tremormoves`: every move off `/groid tremor move` at an iron golem. `tremorhard`: snap, beam, the ash, cross at a golem walking about.
 `tremorwalk` and `tremorside` are kept for the footsteps.
