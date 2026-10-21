@@ -943,7 +943,7 @@
 1	.part
 4	.passive
 1	.pdb
-76	.png
+77	.png
 1	.rise
 2	.sub
 1	.switch
@@ -3995,6 +3995,8 @@
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
 5	Tremorzilla
+1	Tremorzilla armor (charred)
+1	Tremorzilla armor (green)
 2	Tremorzilla's spawns
 1	Tricks
 2	TruePaimon
@@ -4942,9 +4944,10 @@
 1	alert
 1	alerting
 1	alerts
-16	alexscaves
+21	alexscaves
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
+1	alexscaves:heavy_bone|minecraft:bone
 1	alexscaves:large_nuclear_explosion
 1	alexscaves:luxtructosaurus
 1	alexscaves:luxtructosaurus_
@@ -4959,16 +4962,23 @@
 1	alexscaves:nuclear_siren
 1	alexscaves:primal_magma_fissure_close
 1	alexscaves:radiant_essence|minecraft:blaze_powder
+1	alexscaves:raygun|alexscaves:uranium|minecraft:end_rod
 1	alexscaves:tectonic_shard|minecraft:magma_block
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
 1	alexscaves:tremorzilla
 1	alexscaves:tremorzilla_
+1	alexscaves:tremorzilla_beam_end
+1	alexscaves:tremorzilla_beam_loop
+1	alexscaves:tremorzilla_beam_start
 1	alexscaves:tremorzilla_charge_complete
-1	alexscaves:tremorzilla_charge_normal
+2	alexscaves:tremorzilla_charge_normal
+1	alexscaves:tremorzilla_egg|minecraft:turtle_egg
 1	alexscaves:tremorzilla_idle
-1	alexscaves:tremorzilla_roar
-2	alexscaves:tremorzilla_stomp
+2	alexscaves:tremorzilla_roar
+3	alexscaves:tremorzilla_stomp
+1	alexscaves:tremorzilla_stomp_attack
+1	alexscaves:tremorzilla_tail_attack
 1	alexsmobs:void_worm
 5	alive
 1	alive 
@@ -5164,10 +5174,12 @@
 2	armor.paladin.third
 2	armorBodyInner
 1	armorHead
+1	armorJaw
 1	armorLeftLowerArm
 1	armorLeftLowerLeg
 1	armorRightLowerArm
 1	armorRightLowerLeg
+2	armorTail
 2	armorVisor
 1	armor_after
 1	armor_crit
@@ -5458,8 +5470,10 @@
 1	beacon
 1	bead
 4	beam
+4	beamEnd
 1	beamSearchBeamSize
 1	beamSearchPatience
+3	beamStart
 1	beamTime
 1	beam_charge
 7	bearer
@@ -11852,7 +11866,7 @@
 1	textures/entity/knight_boss_phase2.png
 1	textures/entity/royal_wagon/black.png
 1	textures/entity/soul_flame_strike_sigil.png
-2	textures/entity/tremorzilla/
+3	textures/entity/tremorzilla/
 1	textures/entity/wisp
 1	textures/entity/wisp.png
 1	textures/entity/wisp_glow.png
@@ -12262,12 +12276,17 @@
 1	treat_hint_hard
 1	treat_hint_soft
 1	treat_unprompted
-4	tremor
+14	tremor
 1	tremor_
+6	tremor_ash
 1	tremor_awaken
+4	tremor_beam
+3	tremor_charge
 1	tremor_death
 1	tremor_flat
 1	tremor_sea
+2	tremor_stomp
+3	tremor_swipe
 1	tremor_ultra
 1	tremor_wake
 1	tremorawaken
@@ -12280,16 +12299,16 @@
 2	tremorswim
 1	tremorwalk
 1	tremorwalk_
-9	tremorzilla
+11	tremorzilla
 1	tremorzilla_ash
 1	tremorzilla_ash_glow
 1	tremorzilla_ash_glow_powered
 1	tremorzilla_beam_end
-1	tremorzilla_beam_end_0
-1	tremorzilla_beam_end_1
-1	tremorzilla_beam_end_2
-1	tremorzilla_beam_inner
-1	tremorzilla_beam_outer
+2	tremorzilla_beam_end_0
+2	tremorzilla_beam_end_1
+2	tremorzilla_beam_end_2
+2	tremorzilla_beam_inner
+2	tremorzilla_beam_outer
 3	tremorzilla_beam_start
 1	tremorzilla_charge_complete
 10	tremorzilla_charge_normal
@@ -12360,6 +12379,10 @@
 1	tysm bro
 1	tyvm
 2	tz
+1	tzt_Tail_tail1
+1	tzt_Tail_tail2
+1	tzt_Tail_tail3
+1	tzt_Tail_tail4
 5	u
 1	uBasalt
 1	uCamera

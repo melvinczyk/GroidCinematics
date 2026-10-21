@@ -29,7 +29,7 @@ final class PowerShots {
         });
         AutoShot.wait(40);
         String env = System.getenv("ARMOR_SETS");
-        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "ouros", "boros", "enforcer"};
+        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "tremor", "ouros", "boros", "enforcer"};
         for (String set : sets) {
             boolean head = set.equals("ouros") || set.equals("boros");
             if (set.equals("enforcer")) cmd("item replace entity @s armor.head with hadean_breathe:enforcer_hood",

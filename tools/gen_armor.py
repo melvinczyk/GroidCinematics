@@ -459,8 +459,10 @@ class Boss:
         self.children = {}
         for b in self.bones:
             self.children.setdefault(b.get('parent'), []).append(b['name'])
-        self.tex = Image.open(io.BytesIO(z.read(tex))).convert('RGBA')
-        self.glow = Image.open(io.BytesIO(z.read(glow))).convert('RGBA') if glow else Image.new('RGBA', self.tex.size)
+        # a texture of ours (an absolute path: the Tremorzilla's charred skin) or one out of the jar
+        read = lambda t: Image.open(t if os.path.isabs(t) else io.BytesIO(z.read(t))).convert('RGBA')
+        self.tex = read(tex)
+        self.glow = read(glow) if glow else Image.new('RGBA', self.tex.size)
         if self.glow.size != self.tex.size:
             self.glow = self.glow.resize(self.tex.size, Image.NEAREST)
         self.k = self.tex.size[0] / g['description']['texture_width']
@@ -573,10 +575,10 @@ class Model:
         self.extra = []  # transplanted boss bones (children of the armor bones)
         self.subs = {}  # extra bones of our own, by name: (armor bone it hangs from, pivot), e.g. a cape the renderer swings
 
-    def sub(self, name, parent, pivot):
+    def sub(self, name, parent, pivot, rot=None):
         """A bone of our own under an armor bone; box/graft into it by name."""
         self.cubes[name] = []
-        self.subs[name] = (parent, pivot)
+        self.subs[name] = (parent, pivot, rot)
 
     def box(self, bone, x, y, z, w, h, d, mat, inflate=0.0, rot=None, pivot=None, den=None, hide=()):
         den = den or self.den
@@ -801,6 +803,8 @@ class Model:
             skin = plate(Pal((150, 120, 100), (180, 150, 130), (110, 90, 80), (80, 60, 50)), speck=0)
             # and the skin's second layer (hat +0.5, jacket/sleeves/pants +0.25) a shade lighter: armor has to clear it too
             outer = plate(Pal((185, 160, 135), (205, 185, 160), (150, 125, 105), (110, 90, 75)), speck=0)
+            if os.environ['ARMOR_STEVE'] == 'loud':  # the second layer in magenta, so anything it pokes through stands out
+                outer = plate(Pal((230, 0, 200), (255, 60, 230), (170, 0, 150), (120, 0, 100)), speck=0)
             for bone, box in (('Head', (-4, 24, -4, 8, 8, 8)), ('Body', (-4, 12, -2, 8, 12, 4)), ('RightArm', (-8, 12, -2, 4, 12, 4)),
                               ('LeftArm', (4, 12, -2, 4, 12, 4)), ('RightLeg', (-4, 0, -2, 4, 12, 4)), ('LeftLeg', (0, 0, -2, 4, 12, 4))):
                 self.box(bone, *box, skin, den=1)
@@ -813,8 +817,10 @@ class Model:
             if not any(bb['name'] == parent for bb in bones):
                 bones.append({'name': parent, 'pivot': list(BONES[parent[5:]] if parent[5:] in BONES else pivot)})
             bones.append({'name': 'armor' + b, 'parent': parent, 'pivot': list(pivot), 'cubes': self.cubes[b]})
-        for sname, (parent, pivot) in self.subs.items():
+        for sname, (parent, pivot, rot) in self.subs.items():
             bones.append({'name': sname, 'parent': 'armor' + parent, 'pivot': list(pivot), 'cubes': self.cubes[sname]})
+            if rot:
+                bones[-1]['rotation'] = list(rot)
         bones += self.extra
         geo = {'format_version': '1.12.0', 'minecraft:geometry': [{
             'description': {'identifier': 'geometry.groidcinematics.' + name, 'texture_width': size, 'texture_height': size,
@@ -1463,7 +1469,192 @@ def realm():
     return glow
 
 
-SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'orion': lambda: paladin('orion'), 'holy': lambda: paladin('holy'), 'ouros': ouros, 'boros': boros, 'nameless': nameless, 'realm': realm}
+# ================================================================ Alex's Caves (Tremorzilla)
+def tremorzilla(look='tremor'):
+    """Alex's Caves' Tremorzilla: its Citadel model (rebuilt from the jar by bb_tremor.parse, converted the way java_model_geo converts a
+    vanilla one) with its own skin and glow; the charred look is our phase-2 skin of it (textures/entity/tremorzilla/tremorzilla_ash)."""
+    geo = os.path.join(ROOT, 'tools', '.cache', 'tremor', 'tremorzilla.geo.json')
+    if not os.path.exists(geo):
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import bb_tremor
+        import java_model_geo
+        parts = [{'name': n, 'parent': None if par == 'partdefinition' else par, 'pose': piv + rot,
+                  'cubes': [{'box': c['box'], 'grow': c['inflate'], 'uv': c['uv'], 'mirror': c['mirror']} for c in cs]}
+                 for n, par, piv, rot, cs in bb_tremor.parse()]
+        os.makedirs(os.path.dirname(geo), exist_ok=True)
+        json.dump(java_model_geo.geo(parts, (512, 512), 'geometry.tremorzilla'), open(geo, 'w'), indent=1)
+    if look == 'tremor_ash':
+        ours = os.path.join(RES, 'textures', 'entity', 'tremorzilla', 'tremorzilla_ash')
+        return Boss('tz', 'alexscaves', geo, ours + '.png', ours + '_glow.png')
+    t = 'assets/alexscaves/textures/entity/tremorzilla/tremorzilla'
+    return Boss('tz', 'alexscaves', geo, t + '.png', t + '_glow.png')
+
+
+def even(m, boss, names, target, s, at, cubes=None, cut=None, depth=None, mirror=False, flat=True, hide=(), retex=None):
+    """Boss cubes baked to model space and set on the player at one even scale `s` (nothing stretched): the selection's centre-x,
+    bottom and front land on `at`. `cut` = (lo, hi) keeps that height band (fractions from the bottom) and `depth` only the front
+    `depth` units of each cube; both cut the faces to match, as a saw would, never squeeze them. `mirror` flips across x; `hide`
+    names faces to leave off (a nape ring open at the front, where the face is); `retex` as in Boss.world."""
+    parts = boss.world(names, cubes, flat, retex)
+    lo = [min(p[0][k] for p in parts) for k in range(3)]
+    hi = [max(p[0][k] + p[1][k] for p in parts) for k in range(3)]
+    if cut:
+        h = hi[1] - lo[1]
+        lo[1], hi[1] = lo[1] + h * cut[0], lo[1] + h * cut[1]
+    zmax = lo[2] + depth / s if depth else hi[2]
+    cx = (lo[0] + hi[0]) / 2
+    for o, sz, infl, faces in parts:
+        y0, y1, z0, z1 = o[1], o[1] + sz[1], o[2], o[2] + sz[2]
+        c0, c1 = max(y0, lo[1]), min(y1, hi[1])
+        d1 = min(z1, zmax)
+        if c1 - c0 < 1e-4 or d1 - z0 < 1e-4:
+            continue
+        new = {}
+        for fname, (img, glow) in faces.items():
+            if fname in hide:
+                continue  # a sawn top or bottom keeps the part's own top or bottom face as its cap
+            W, H = img.size
+            box = [0, 0, W, H]
+            if fname in ('north', 'south', 'east', 'west') and sz[1] > 0:  # rows: top is +y
+                box[1], box[3] = int(round((y1 - c1) / sz[1] * H)), int(round((y1 - c0) / sz[1] * H))
+            if fname in ('east', 'west', 'up', 'down') and sz[2] > 0 and d1 < z1 - 1e-4:  # the depth cut
+                if fname == 'east':  # seen from +x the front (-z) is on the right
+                    box[0] = int(round((z1 - d1) / sz[2] * W))
+                elif fname == 'west':
+                    box[2] = int(round((d1 - z0) / sz[2] * W))
+                elif fname == 'up':  # seen from above the front is at the top
+                    box[3] = int(round((d1 - z0) / sz[2] * H))
+                else:
+                    box[1] = int(round((z1 - d1) / sz[2] * H))
+            box[2], box[3] = max(box[0] + 1, box[2]), max(box[1] + 1, box[3])
+            img, glow = img.crop(box), glow.crop(box)
+            if mirror:
+                fname = {'east': 'west', 'west': 'east'}.get(fname, fname)
+                img, glow = img.transpose(Image.FLIP_LEFT_RIGHT), glow.transpose(Image.FLIP_LEFT_RIGHT)
+            new[fname] = (img, glow)
+        ox = [at[0] + (o[0] - cx) * s, at[1] + (c0 - lo[1]) * s, at[2] + (z0 - lo[2]) * s]
+        size = [sz[0] * s, (c1 - c0) * s, (d1 - z0) * s]
+        if mirror:
+            ox[0] = 2 * at[0] - (ox[0] + size[0])
+        cube = {'origin': [round(v, 4) for v in ox], 'size': [round(v, 4) for v in size], 'uv': {}}
+        if infl:
+            cube['inflate'] = round(infl * s, 4)
+        for fname, (img, glow) in new.items():
+            face = Face(fname, img.size[0], img.size[1], m.rng)
+            face.img, face.glow = img, glow
+            entry = {'uv': [0, 0], 'uv_size': [img.size[0], img.size[1]]}
+            cube['uv'][fname] = entry
+            m.faces.append((entry, face))
+        if cube['uv']:
+            m.cubes[target].append(cube)
+
+
+def seal(faces=FACES):
+    """retex: the named faces' see-through pixels filled from the cube's own most solid face, tiled (the boss leaves the faces it
+    never shows empty: the back of its head where the neck joins, the soles and backs of its claws)."""
+    def r(f):
+        best = max(f.values(), key=lambda fg: sum(1 for p in fg[0].getdata() if p[3]))
+        src = best[0]
+        out = dict(f)
+        for name in faces:
+            if name not in f:
+                continue
+            img, glow = f[name]
+            img = img.copy()
+            for y in range(img.size[1]):
+                for x in range(img.size[0]):
+                    if img.getpixel((x, y))[3] < 255:
+                        sp = src.getpixel((x % src.size[0], y % src.size[1]))
+                        if sp[3]:
+                            img.putpixel((x, y), sp[:3] + (255,))
+            out[name] = (img, glow)
+        return out
+    return r
+
+
+def both(f):
+    """retex for a boss's flat spine plate: it paints one side only (the other is empty, and culled in game, so the plate vanished from
+    behind); the painted side on both, mirrored on the back so the root stays at the same edge."""
+    side = max(('east', 'west'), key=lambda n: f[n][0].getbbox() is not None if n in f else False)
+    img, glow = f[side]
+    flip = (img.transpose(Image.FLIP_LEFT_RIGHT), glow.transpose(Image.FLIP_LEFT_RIGHT))
+    return {**f, side: (img, glow), ('west' if side == 'east' else 'east'): flip}
+
+
+def spine(m, boss, bone, target, s, base, rot, name, cube=0, root='front'):
+    """One of the boss's spine plates (a flat cube whose art grows from its glowing root to the tips) stood up at one even scale with
+    the root edge sunk into the body: its middle at `base`, the plate turned by `rot` about it (x lifts the tips, y swings them out to
+    the side, z leans the plate). The back's and neck's plates are rooted on their front edge (the art grows backwards), the tail's on
+    their bottom edge (it grows up). Painted on both sides (`both`)."""
+    c = [b for b in boss.bones if b['name'] == bone][0]['cubes'][cube]
+    h, d = c['size'][1] * s, c['size'][2] * s
+    at = (base[0], base[1] - h / 2, base[2]) if root == 'front' else (base[0], base[1], base[2] - d / 2)
+    m.sub('armorPlate' + name, target, base, rot=rot)
+    even(m, boss, [bone], 'armorPlate' + name, s, at, cubes={bone: [cube]}, retex={(bone, cube): both})
+
+
+def tremor(look='tremor'):
+    """The Tremorzilla on the player, built from its own parts standing off the body, every face its own skin (and glow), each part at
+    one even scale; faces it leaves empty (where its neck joins its head, the soles of its claws) closed with its own skin. The helm
+    is its head with the jaw hung open on its own hinge, the wearer's face right behind the teeth, its neck spines rising behind as
+    a crest; the jaw opens wide when the beam fires (GroidArmorRenderer, bone `armorJaw`). The chest is its chest plate and belly,
+    its dorsal spines rooted down the spine and rising over the shoulders, a spine plate on each shoulder. The arms are its scaled
+    neck skin, its clawed hand and thumbs turned down over the fist, the claws hanging. The legs are its hide; the boots its great feet, toe claws in front. Its whole tail hangs from the leggings (bone `armorTail`, under the
+    body so it follows the hips; the renderer shows it with the leggings and swings it), curving down to the ground."""
+    tz = tremorzilla(look)
+    m = Model()
+    hs = 0.36
+    sides = ('east', 'west')
+    # ---- helm: the head over the brow, the upper teeth over the eyes, the face right behind them
+    m.transplant(tz, ['head'], 'Head', (0, 156.2346, -23.9184), (0, 29.3, 6.69), hs, skip=('jaw',), tag='h',
+                 retex={('head', 0): seal(('down', 'south', 'east', 'west')), ('head', 1): seal(sides), ('head', 5): seal(('east', 'west', 'south', 'down'))})
+    # the jaw on its own hinge, hung open: its hinge block round the cheeks, the teeth (their side walls closed) and the mouth's floor
+    m.sub('armorJaw', 'Head', (0, 31.0, 5.95), rot=(25, 0, 0))
+    even(m, tz, ['jaw'], 'armorJaw', hs, (0, 27.2, -7.0), cubes={'jaw': [1, 2]}, cut=(0.3, 1.0), retex={('jaw', 1): seal(sides)})
+    even(m, tz, ['jaw'], 'armorJaw', hs, (0, 24.18, 1.62), cubes={'jaw': [0]})
+    # under the skull behind the jaw: a ring of its neck round the head, open at the face
+    even(m, tz, ['neck'], 'Head', hs, (0, 23.4, -4.4), cut=(0.0, 0.33), depth=10.9, hide=('north',))
+    spine(m, tz, 'neckSpikes', 'Head', 0.15, (0, 29.6, 6.3), (25, 0, 0), 'Crest')
+    for sx, k in ((-1, 1), (1, 2)):
+        spine(m, tz, 'neckSpikes', 'Head', 0.11, (1.3 * sx, 28.4, 6.2), (20, 0, -14 * sx), 'Crest' + str(k), cube=k)
+    # ---- chest: its chest plate (the reactor glowing in it) over its belly
+    even(m, tz, ['cube_r6'], 'Body', 0.215, (0, 15.0, -3.0), cut=(0.2, 0.9), depth=5.8)
+    even(m, tz, ['torso'], 'Body', 0.165, (0, 11.0, -2.65), cut=(0.0, 0.5), depth=5.3)
+    # the dorsal spines down the spine, their glowing roots sunk into the back, the tips rising: the great middle row and a splayed row
+    # either side, smaller towards the waist
+    spine(m, tz, 'chestSpike1', 'Body', 0.19, (0, 19.6, 2.3), (35, 0, 0), 'Back1')
+    spine(m, tz, 'torsoSpike1', 'Body', 0.13, (0, 13.6, 2.2), (30, 0, 0), 'Back2')
+    for sx, side, low in ((-1, 'chestSpike2', 'torsoSpike2'), (1, 'chestSpike3', 'torsoSpike3')):
+        spine(m, tz, side, 'Body', 0.15, (1.6 * sx, 18.6, 2.2), (30, 0, -22 * sx), 'BackSide' + side)
+        spine(m, tz, low, 'Body', 0.1, (1.4 * sx, 13.2, 2.1), (28, 0, -22 * sx), 'BackLow' + low)
+    for bone, sx in (('RightArm', -1), ('LeftArm', 1)):
+        # its scaled neck skin (with its glowing seams) as the sleeve, its clawed hand turned down over the fist, claws hanging
+        even(m, tz, ['neck'], bone, 0.2, (6.2 * sx, 11.4, -2.6), depth=5.2, mirror=sx < 0, retex={('neck', 0): seal()})
+        # the shoulder: a slice of its tail's root over the top of the sleeve, a spine plate rising from it, leaning out
+        even(m, tz, ['tail1'], bone, 0.2, (6.3 * sx, 21.4, -3.1), cut=(0.45, 1.0), depth=6.2, retex={('tail1', 0): seal()})
+        spine(m, tz, 'tail1Spike1', bone, 0.1, (6.6 * sx, 24.6, 0.0), (0, 55 * sx, -16 * sx), 'Shoulder' + bone, root='bottom')
+        arm, thumb = ('rightArm', 'rightThumb') if sx > 0 else ('leftArm', 'leftThumb')
+        hand = 'armorHand' + bone
+        m.sub(hand, bone, (6.2 * sx, 13.2, 0), rot=(90, 0, 0))
+        even(m, tz, [arm, thumb], hand, 0.25, (6.2 * sx, 11.7, -2.8), cubes={arm: [0, 1]}, depth=4.0,
+             retex={(arm, 0): seal(), (arm, 1): seal(('down', 'south', 'up')), (thumb, 0): seal(), (thumb, 1): seal(('down', 'south', 'up', 'east', 'west'))})
+    # ---- legs: its hide; boots: its great feet, the toe claws ahead of them
+    for bone, boot, sx in (('RightLeg', 'RightBoot', -1), ('LeftLeg', 'LeftBoot', 1)):
+        even(m, tz, ['rightLeg'], bone, 0.165, (2 * sx, 3.2, -2.8), cubes={'rightLeg': [2]}, cut=(0.22, 1.0), mirror=sx < 0, retex={('rightLeg', 2): seal()})
+        even(m, tz, ['rightLeg'], boot, 0.185, (2.55 * sx, -0.35, -3.9), cubes={'rightLeg': [2]}, cut=(0.0, 0.32), mirror=sx < 0, retex={('rightLeg', 2): seal()})
+        even(m, tz, ['rightLeg'], boot, 0.185, (2.55 * sx, -0.35, -5.4), cubes={'rightLeg': [0, 1]}, mirror=sx < 0,
+             retex={('rightLeg', 0): seal(), ('rightLeg', 1): seal(('south', 'down', 'up'))})
+    # ---- the tail, its whole length with its spine plates, from the small of the back, each segment bending down to the ground
+    m.sub('armorTail', 'Body', (0, 12.0, 2.2))
+    m.transplant(tz, ['tail1'], 'Tail', (0, 42.0, 10.0), (0, 13.0, 1.6), 0.14, tag='t',
+                 retex={('tail1', 0): seal(('north',)), **{(b, 0): both for b in ('tail1Spikes', 'tail1Spike1', 'tail1Spike2', 'tail2Spikes', 'tail3Spikes')}})
+    for b in m.extra:
+        bend = {'tzt_Tail_tail1': 6, 'tzt_Tail_tail2': -12, 'tzt_Tail_tail3': -14, 'tzt_Tail_tail4': -10}.get(b['name'])
+        if bend:
+            b['rotation'] = [bend, 0, 0]
+    return m.write(look)
+
+SETS = {'roaring': roaring, 'helvar': helvar, 'paladin': paladin, 'orion': lambda: paladin('orion'), 'holy': lambda: paladin('holy'), 'ouros': ouros, 'boros': boros, 'nameless': nameless, 'realm': realm, 'tremor': tremor, 'tremor_ash': lambda: tremor('tremor_ash')}
 
 if __name__ == '__main__':
     want = sys.argv[1:] or ['all']
