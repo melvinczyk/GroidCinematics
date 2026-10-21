@@ -22,53 +22,32 @@ public final class HandFx {
 
     private HandFx() {}
 
-    /** A ring on the ground (a warning: something lands here), {@code points} dust motes round {@code r}. */
+    // Every working of the cult is drawn as geometry (client/HandVfx, one HandCast packet per shape), never particles. The ParticleOptions arguments are kept
+    // so callers did not change; they choose nothing now.
+
+    /** A ring on the ground (a warning: something lands here): an engraved sigil of radius {@code r}. */
     public static void ring(ServerLevel level, Vec3 c, double r, int points, ParticleOptions p) {
-        for (int i = 0; i < points; i++) {
-            double a = Math.PI * 2 * i / points;
-            level.sendParticles(p, c.x + Math.cos(a) * r, c.y + 0.12, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
-        }
+        HandCast.sendNear(level, HandCast.SIGIL, c, c, r, 10);
     }
 
-    /** A disc of dust inside a ring (the whole area a blow will cover). */
+    /** The whole area a blow will cover: a sigil filling it. */
     public static void fill(ServerLevel level, Vec3 c, double r, int count, ParticleOptions p) {
-        for (int i = 0; i < count; i++) {
-            double a = level.random.nextDouble() * Math.PI * 2, d = Math.sqrt(level.random.nextDouble()) * r;
-            level.sendParticles(p, c.x + Math.cos(a) * d, c.y + 0.1, c.z + Math.sin(a) * d, 1, 0, 0.02, 0, 0);
-        }
+        HandCast.sendNear(level, HandCast.SIGIL, c, c, r, 10);
     }
 
-    /** A thin line of dust (a cast's aim). */
+    /** A line on the ground (a cast's aim, a lunge's path). */
     public static void line(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions p) {
-        Vec3 d = to.subtract(from);
-        int n = Math.max(2, (int) (d.length() * 2));
-        for (int i = 0; i <= n; i++) {
-            Vec3 at = from.add(d.scale(i / (double) n));
-            level.sendParticles(p, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-        }
+        HandCast.sendNear(level, p == CRIMSON || p == DEEP ? HandCast.BEAM : HandCast.LINE, from, to, p == CRIMSON || p == DEEP ? 0.6 : 1.2, p == CRIMSON || p == DEEP ? 8 : 10);
     }
 
-    /** A fan on the ground (a sweep's reach): its two edges and its arc, from {@code c} along {@code dir} out to {@code r}, {@code half} radians either side. */
+    /** A sweep's reach on the ground, from {@code c} along {@code dir} out to {@code r}. */
     public static void fan(ServerLevel level, Vec3 c, Vec3 dir, double r, double half, ParticleOptions p) {
-        double yaw = Math.atan2(dir.z, dir.x);
-        for (double a : new double[]{yaw - half, yaw + half}) line(level, c, c.add(Math.cos(a) * r, 0, Math.sin(a) * r), p);
-        int n = Math.max(6, (int) (r * half * 3));
-        for (int i = 0; i <= n; i++) {
-            double a = yaw - half + 2 * half * i / n;
-            for (double k : new double[]{0.55, 1.0}) level.sendParticles(p, c.x + Math.cos(a) * r * k, c.y, c.z + Math.sin(a) * r * k, 1, 0, 0, 0, 0);
-        }
+        HandCast.sendNear(level, HandCast.HORIZON, c, c.add(dir), r, 10);
     }
 
-    /** Fire standing up out of the ground (the strike itself): red flame with embers in a tall column. */
+    /** The strike itself standing up out of the ground: a column of crimson light. */
     public static void column(ServerLevel level, Vec3 c, double r, double height) {
-        for (int i = 0; i < 26; i++) {
-            double a = level.random.nextDouble() * Math.PI * 2, d = Math.sqrt(level.random.nextDouble()) * r;
-            double y = level.random.nextDouble() * height;
-            level.sendParticles(ParticleTypes.FLAME, c.x + Math.cos(a) * d, c.y + y, c.z + Math.sin(a) * d, 1, 0.05, 0.1, 0.05, 0.04);
-            if (i % 2 == 0) level.sendParticles(CRIMSON, c.x + Math.cos(a) * d, c.y + y, c.z + Math.sin(a) * d, 1, 0.1, 0.2, 0.1, 0);
-            if (i % 4 == 0) level.sendParticles(ParticleTypes.LAVA, c.x + Math.cos(a) * d, c.y + y * 0.4, c.z + Math.sin(a) * d, 1, 0, 0, 0, 0);
-        }
-        level.sendParticles(GOLD, c.x, c.y + 0.4, c.z, 8, r * 0.5, 0.3, r * 0.5, 0);
+        HandCast.sendNear(level, HandCast.PILLAR, c, c, Math.max(0.6, r), 22);
     }
 
     public static void sound(ServerLevel level, BlockPos at, SoundEvent s, float vol, float pitch) {

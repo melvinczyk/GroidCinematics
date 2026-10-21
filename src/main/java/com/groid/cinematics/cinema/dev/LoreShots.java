@@ -2028,6 +2028,82 @@ final class LoreShots {
         AutoShot.wait(40);
     }
 
+    /**
+     * Autoshot {@code ageopen}: the age's signs once Helvar is gone (restored from Open Hand 2 and 3): an altar with its statues, a
+     * Pilgrim walking to it, a caravan on the march and broken, the dawn bells (logged), and the Chariot's wheel in the sky.
+     */
+    static void ageOpenPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]", "groid age on",
+                "fill -40 -61 -40 40 -61 40 minecraft:grass_block");
+        AutoShot.wait(40);
+        // the altar: statues
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid altar start");
+        AutoShot.wait(760);
+        shot("age_altar_wide.png", "tp @s 26.5 -50 18.5 facing 8.5 -56 0.5", 20);
+        shot("age_altar_statue.png", "tp @s 8.5 -51 14.5 facing 8.5 -51.5 0.5", 20);
+        cmd("groid pilgrim");
+        AutoShot.wait(100);
+        shot("age_pilgrim.png", "tp @s 0.5 -50 -30.5 facing 8.5 -58 0.5", 20);
+        // the dawn bells, while the altar stands (loud near it)
+        cmd("time set 23990", "gamerule doDaylightCycle true");
+        AutoShot.wait(200);
+        cmd("gamerule doDaylightCycle false", "time set noon", "groid altar end");
+        AutoShot.wait(60);
+        // a caravan
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid caravan start");
+        AutoShot.wait(140);
+        shot("age_caravan_portal.png", "tp @s 0.5 -52 -6.5 facing 0.5 -59 10.5", 10);
+        AutoShot.wait(200);
+        shot("age_caravan_march.png", "tp @s -6.5 -54 12.5 facing 0.5 -59 10.5", 10);
+        shot("age_caravan_close.png", "tp @s 0.5 -56 4.5 facing entity @e[type=netherman:believer_villager,limit=1] eyes", 10);
+        cmd("kill @e[type=netherman:believer_villager]");
+        AutoShot.wait(30);
+        shot("age_caravan_broken.png", null, 10);
+        cmd("groid caravan status", "groid caravan end", "kill @e[type=!player]");
+        AutoShot.wait(20);
+        // the sky wheel, 200 east, four Apex left (straight to the server, as the dev wheel)
+        cmd("time set midnight", "tp @s 0.5 -55 0.5 -90 -12");
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            var server = mc.getSingleplayerServer();
+            if (server != null) server.execute(() -> {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp != null) com.groid.cinematics.compat.azazel.SkyWheel.force(sp, new com.groid.cinematics.compat.azazel.SkyWheel.Show(true, (int) sp.getX() + 200, (int) sp.getZ(), 4, true));
+            });
+            return true;
+        });
+        AutoShot.wait(40);
+        shot("age_wheel.png", null, 10);
+    }
+
+    /**
+     * Autoshot {@code caravanwalk}: a caravan's march judged for smoothness. A fixed camera beside the road, a frame every 3 ticks for six seconds once everyone
+     * is out of the portal ({@code age_walk_*}), and each second how far the walkers are from their places ({@code /groid caravan status}, in the log).
+     */
+    static void caravanWalkPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!player]", "groid age on",
+                "fill -40 -61 -40 40 -61 40 minecraft:grass_block");
+        AutoShot.wait(40);
+        // the road runs east to west along z=10, from x=25 to x=-25
+        cmd("tp @s 0.5 -60 0.5 0 5", "groid caravan start", "gamemode spectator");
+        for (int i = 0; i < 8; i++) {
+            AutoShot.wait(20);
+            cmd("groid caravan status");
+        }
+        cmd("tp @s 0.5 -55 -8.5 facing 0.5 -59 10.5");
+        for (int i = 0; i < 40; i++) {
+            final String name = "age_walk_" + String.format("%02d", i) + ".png";
+            shot(name, null, 3);
+            if (i % 7 == 6) cmd("groid caravan status");
+        }
+        cmd("groid caravan end", "kill @e[type=!player]");
+        AutoShot.wait(20);
+    }
+
     /** Autoshot {@code paimonscenes}: his three scenes (door, rebirth, ash), four frames each, then his newest workings (Starfall Chain; Crown Breaker on a pillar). */
     static void paimonScenesPlan() {
         AutoShot.wait(100);

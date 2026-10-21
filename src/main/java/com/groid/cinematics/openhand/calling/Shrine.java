@@ -103,7 +103,6 @@ final class Shrine {
                 if (f != null) level(ow, s, dx, dz, f);
                 else fringe(ow, s, dx, dz, d);
             }
-        ow.sendParticles(HandFx.GOLD, s.pos.getX() + 0.5, y0(s) + 1.3, s.pos.getZ() + 0.5, 8, to * 0.6, 0.3, to * 0.6, 0);
     }
 
     /** The paving at a cell of the court; null in the fringe (it is not levelled there). */
@@ -188,7 +187,8 @@ final class Shrine {
     private static void pillar(ServerLevel ow, Calling.Site s) {
         Calling.put(ow, s, at(s, 0, 4, 0), Blocks.GILDED_BLACKSTONE.defaultBlockState());
         Calling.put(ow, s, at(s, 0, 5, 0), Blocks.GOLD_BLOCK.defaultBlockState());
-        Calling.put(ow, s, at(s, 0, 6, 0), Palette.eye());
+        Calling.put(ow, s, at(s, 0, 6, 0), Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState());
+        statue(ow, s, Vec3.atBottomCenterOf(at(s, 0, 7, 0)), 1.7F);          // Azazel himself over the dais, where the threads meet
         HandFx.column(ow, top(s), 1.2, 5);
         HandFx.bell(ow, at(s, 0, 5, 0), 3F, 0.6F);
     }
@@ -196,13 +196,41 @@ final class Shrine {
     /** Opens the pillar (the rite is complete): the Hierophant comes out where it stood. */
     static void openPillar(ServerLevel ow, Calling.Site s) {
         for (int h = 4; h <= 6; h++) Calling.put(ow, s, at(s, 0, h, 0), Blocks.AIR.defaultBlockState());
+        // the great statue goes with the pillar (the small ones on the columns stay until the altar is gone)
+        for (var it = s.statues.iterator(); it.hasNext(); ) {
+            var e = ow.getEntity(it.next());
+            if (e instanceof AltarStatue st && st.scale() > 1F) {
+                HandFx.column(ow, st.position(), 1.4, 6);
+                st.discard();
+                it.remove();
+            }
+        }
+    }
+
+    /** A statue of Azazel standing at {@code at}, recorded with the altar. Without its GeckoLib body (no GeckoLib) nothing stands there. */
+    static void statue(ServerLevel ow, Calling.Site s, Vec3 at, float scale) {
+        if (com.groid.cinematics.openhand.HandMobs.STATUE == null) return;
+        AltarStatue st = com.groid.cinematics.openhand.HandMobs.STATUE.get().create(ow);
+        if (st == null) return;
+        st.moveTo(at.x, at.y, at.z, (float) Math.toDegrees(Math.atan2(-(at.x - (s.pos.getX() + 0.5)), at.z - (s.pos.getZ() + 0.5))) + 180F, 0);
+        st.setScale(scale);
+        ow.addFreshEntity(st);
+        s.statues.add(st.getUUID());
+    }
+
+    static void removeStatues(ServerLevel ow, Calling.Site s) {
+        for (var u : s.statues) {
+            var e = ow.getEntity(u);
+            if (e != null) e.discard();
+        }
+        s.statues.clear();
     }
 
     private static void braziers(ServerLevel ow, Calling.Site s) {
         for (int sx = -1; sx <= 1; sx += 2)
             for (int sz = -1; sz <= 1; sz += 2) {
-                place(ow, s, at(s, 3 * sx, 2, 3 * sz), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-                Calling.put(ow, s, at(s, 3 * sx, 3, 3 * sz), Blocks.CAMPFIRE.defaultBlockState());
+                Calling.put(ow, s, at(s, 3 * sx, 2, 3 * sz), Blocks.NETHERRACK.defaultBlockState());       // an eternal flame: no campfire smoke
+                Calling.put(ow, s, at(s, 3 * sx, 3, 3 * sz), Blocks.FIRE.defaultBlockState());
             }
         ow.playSound(null, s.pos, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 2F, 0.6F);
     }
@@ -263,7 +291,7 @@ final class Shrine {
             Calling.put(ow, s, p, Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState());
             Calling.put(ow, s, p.above(), Palette.column());
             Calling.put(ow, s, p.above(2), Palette.column());
-            Calling.put(ow, s, p.above(3), Palette.eye());
+            statue(ow, s, Vec3.atBottomCenterOf(p.above(3)), 0.55F);    // a small Azazel on each column, facing out
             HandFx.column(ow, Vec3.atBottomCenterOf(p), 0.6, 4);
         }
         HandFx.bell(ow, s.pos, 3F, 0.5F);
