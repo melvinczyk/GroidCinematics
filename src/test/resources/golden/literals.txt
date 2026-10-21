@@ -3963,7 +3963,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
-4	Tremorzilla
+5	Tremorzilla
 2	Tremorzilla's spawns
 1	Tricks
 2	TruePaimon
