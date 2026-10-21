@@ -63,7 +63,9 @@ import java.util.WeakHashMap;
  * (the player's mount) is left alone.
  */
 public final class TremorBoss {
-    public static final String NAME = "X9v3mQzT";
+    public static final String NAME = "Tremorzilla";
+    /** The marker name it once carried, which leaked into death messages: a boss still wearing it is renamed, not crowned again. */
+    private static final String OLD_NAME = "X9v3mQzT";
     /** The Ultra look (black and violet) rides a scoreboard team: teams sync to every client. */
     public static final String ULTRA_TEAM = "groid_tz_ultra";
     /** The charred grey look (phase two), and the frozen one (staggered). */
@@ -90,7 +92,8 @@ public final class TremorBoss {
 
     /** Both sides: the name is synced, so the client knows a boss by it too. */
     public static boolean isBoss(Entity e) {
-        return e instanceof TremorzillaEntity t && !t.isBaby() && !t.isTame() && t.hasCustomName() && NAME.equals(t.getCustomName().getString());
+        return e instanceof TremorzillaEntity t && !t.isBaby() && !t.isTame() && t.hasCustomName()
+            && (NAME.equals(t.getCustomName().getString()) || OLD_NAME.equals(t.getCustomName().getString()));
     }
 
     public static boolean isUltra(TremorzillaEntity m) {
@@ -330,6 +333,7 @@ public final class TremorBoss {
                 crown(level, m);
                 continue;
             }
+            if (OLD_NAME.equals(m.getCustomName().getString())) m.setCustomName(Component.literal(NAME));
             bar(level, m);
             if (m.tickCount % 100 == 1) m.goalSelector.removeAllGoals(g -> g instanceof com.github.alexmodguy.alexscaves.server.entity.ai.TremorzillaAttackGoal);
             if (m.getPersistentData().contains(ASH_T)) {
