@@ -144,12 +144,40 @@ Azazel's body**.
   the Bell-Ringer's **toll** (the yoke lifts both hammers and brings them down on the bell). `tools/bb_hand.py` renders any of these bodies in Blockbench for review.
 - Illage and Spillage (All Rights Reserved) is never copied: only subclassed.
 
+## 6b. Built in `claude/open-hand-2` and `-3` (2026-10-17); lost in merge `aa83649`, restored 0.92.5 (2026-10-21)
+
+- **No particles.** Every telegraph of the cult (`HandFx.ring/fill/line/fan/column`) is geometry now: `HandCast` (packet 35), drawn by `client/HandVfx`
+  (engraved sigils, warning lines, crimson beams, fans, columns of light; batched, culled, at most 96 live; a shape redrawn in place refreshes instead of
+  stacking). The altar's own effects, the Occultore's blink and lunge, the Seeping's and Weaver's ink are geometry too. The cult's bodies have no ambient
+  flames or death dust (their clips are their look). Kept: block debris when a body rises out of the ground, falling ash inside an altar's ground (weather).
+- **The altar's statues.** The eye blocks are gone. Azazel's statue (the Cult of Azazel's own, `calling/AltarStatue`, scenery: no AI, cannot be hurt or
+  pushed; `tools/gen_statue_assets.py`) stands over the dais, 1.7x, and goes when the pillar opens; small ones (0.55x) face out from the eight columns. They
+  are recorded with the altar and removed with it (a statue in an unloaded chunk when the altar ends stays until someone removes it).
+- **Caravans** (`caravan/Caravan`, saved `groid_caravans`, Cult of Azazel only): at dawn after Helvar is gone (`caravanChance` 0.3, one at a time) a portal
+  (a sigil and a column of light) opens 60-80 blocks from a player; a Preacher, three Believers, three prisoners (two villagers, a piglin) and three escorts
+  (a Gilded Golem, two Gehinnom Guards) step out and walk along a road past the player to a second portal, the bell tolling. **Kill
+  the Preacher** and it is broken: escorts fight, prisoners become plain villagers and piglins, 400 XP. Left alone, it leaves through the far portal (or
+  after 12 minutes). Dev: `/groid caravan start|status|end` (status gives how far the walkers are from their places).
+  - **The march (0.92.5)** is one body: the cart (our own model; Trotting Wagons' Royal Wagon if that mod is installed) rolls at 2.2 blocks a second and
+    never waits; everyone not fighting walks its place about it in step, on its own legs and clips (each tick its velocity is the cart's pace plus a tenth
+    of the way to its place, at most a brisk walk, a jog when coming out of the portal or back from a fight; it faces where it walks and steps up what is in
+    its way). No paths, no stopping and starting, no blinking back to the line (only one 32 blocks off is put back). Measured: within 0.03 blocks of their
+    places on the march. The prisoners walk 4 to 6 blocks behind the cart's middle, inside the chain's slack (a leash pulls past 6 and snaps past 10). The
+    wheels roll forward (`tools/gen_chariot_assets.py`: +360 on X). Film: `-Pautoshot=caravanwalk` (`age_walk_*`, a frame every 3 ticks).
+- **Dawn bells** (`AgeSigns`): three slow tolls at each dawn for every Overworld player, loud within 160 blocks of an altar or a Preacher.
+- **Lone Pilgrims** (`AgeSigns`, Cult of Azazel only): a Believer now and then (`pilgrimChance` 0.04 a minute, two at most) sets out 30-40 blocks from a
+  player for the nearest altar within 400 blocks, and is gone into it on arrival. Dev: `/groid pilgrim`.
+- **The wheel in the Nether sky** (`compat/azazel/SkyWheel`, packet 36, client `SkyWheelRenderer`): a red wheel with twelve spokes turns in the sky toward
+  the nearest Mansion (searched within 800 blocks, at most once a minute a player), its gilded hub showing that player's Apex count; gone once the Chariot
+  falls. Dev: `/groid azazel wheel <n>`.
+- Config (`openHand`): `caravans`, `caravanChance`, `dawnBells`, `pilgrims`, `pilgrimChance`, `skyWheel`. Film: `./gradlew runClient -Pautoshot=ageopen` (altar and statues, a Pilgrim, a caravan marching and broken, the dawn bells logged, the sky wheel).
+
 ## 7. Not built
 
 - Every Helvar shutdown in section 2 beyond the ledger rule, and the freed ledger payoff.
 - The Wisp's past tense, new age lines, and the thank-you scene.
 - The server-wide Apex ledger, the Mansion changes and the telling (section 3).
-- The Nether wheel and numeral, bells, caravans and portals, recoloured candles, lone Pilgrims, Underzealot unrest, the cult waking its existing places (Believer Houses, Head Altars, Pipes).
+- Recoloured candles, Underzealot unrest, the cult waking its existing places (Believer Houses, Head Altars, Pipes).
 - The Hierophant's tier in the pack data: add it to `boss_rewards.js` as **tier 3, never 4** (a tier-4 entry joins the Mansion gate). Drops for it. The two other new bosses
   (the Called Thing, the Lord of Gehinnom) and Gilded elites.
 - A client sky/fog dome over an altar (the Camps' `CampSky` is the model); a proper hand for the Open Hand strike (a drawn gilded hand, not a flame column).

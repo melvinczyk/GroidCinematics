@@ -31,6 +31,8 @@ public final class HandRenderer<T extends OccultMob> extends GeoEntityRenderer<T
     @SuppressWarnings("unchecked")
     public static void register(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(HandMobs.STATUE.get(), AltarStatueRenderer::new);
+            e.registerEntityRenderer(HandMobs.CHARIOT.get(), ChariotRenderer::new);
             for (HandMobs.Kind k : HandMobs.KINDS)
                 e.registerEntityRenderer((EntityType<OccultMob>) k.type().get(), ctx -> new HandRenderer<>(ctx, k.name(), k.scale(), k.shadow()));
         });

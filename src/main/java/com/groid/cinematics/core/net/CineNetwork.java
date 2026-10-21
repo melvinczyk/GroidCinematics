@@ -167,6 +167,10 @@ public final class CineNetwork {
             b.writeDouble(m.z());
             b.writeFloat(m.strength());
         }, b -> new TitanStomp(b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat()), TitanStomp::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(35, com.groid.cinematics.openhand.HandCast.class, com.groid.cinematics.openhand.HandCast::encode,
+                com.groid.cinematics.openhand.HandCast::decode, com.groid.cinematics.openhand.HandCast::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(36, com.groid.cinematics.compat.azazel.SkyWheel.Show.class, com.groid.cinematics.compat.azazel.SkyWheel.Show::encode,
+                com.groid.cinematics.compat.azazel.SkyWheel.Show::decode, com.groid.cinematics.compat.azazel.SkyWheel.Show::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());
