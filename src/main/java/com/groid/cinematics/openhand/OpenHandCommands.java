@@ -14,7 +14,7 @@ import net.minecraft.world.entity.MobSpawnType;
 
 /**
  * Operator tests for the Age of the Open Hand, under {@code /groid}: {@code age} (the stage, and an on/off switch for the post-Helvar age) and {@code altar} (the altar and
- * its Hierophant: plant, skip ahead, break a seal, grow, end).
+ * what it calls: plant, skip ahead, choose the rung, break a seal, grow, end).
  */
 public final class OpenHandCommands {
     private OpenHandCommands() {}
@@ -129,7 +129,7 @@ public final class OpenHandCommands {
         root.then(Commands.literal("start").executes(c -> {
             var p = c.getSource().getPlayerOrException();
             Calling.plantHere(c.getSource().getServer().overworld(), p.blockPosition().offset(8, 0, 0));
-            return say(c.getSource(), "An altar is planted beside you. The Gathering begins" + (Calling.enabled() ? "." : " (the Calling is not enabled: it will not call a Hierophant without Illage and Spillage)."));
+            return say(c.getSource(), "An altar is planted beside you. The Gathering begins" + (Calling.enabled() ? "." : " (the Calling is not enabled: it is switched off, or GeckoLib is missing)."));
         }));
         root.then(Commands.literal("plant").executes(c -> {
             var at = Calling.plantNearPlayer(c.getSource().getServer().overworld());
@@ -140,12 +140,33 @@ public final class OpenHandCommands {
             if (Calling.toRite(c.getSource().getServer())) say(c.getSource(), "The Gathering is finished; run again in a second.");
             return Calling.riteAlmost(c.getSource().getServer()) ? say(c.getSource(), "The rite is three seconds from done.") : say(c.getSource(), "No altar is in its rite yet.");
         }));
+        var rung = Commands.literal("rung");
+        for (Calling.Rung r : Calling.Rung.values())
+            rung.then(Commands.literal(r.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> {
+                int n = Calling.force(c.getSource().getServer(), r);
+                return say(c.getSource(), n == 0 ? "No altar is gathering or in its rite." : "The rite will call " + r.label + " whatever its strength.");
+            }));
+        root.then(rung);
+        root.then(Commands.literal("move").then(Commands.argument("working", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .suggests((c, b) -> {
+                    for (String n : new String[]{"flaying", "rake", "rush", "steps", "through", "hook", "spin", "horizon", "snatch", "phantoms", "pounce", "unbinding",
+                            "brand", "fall", "muster", "backhand", "charge", "splitter", "stomp", "crown", "kneel", "grasp", "starfall", "chains", "opens"}) b.suggest(n);
+                    return b.buildFuture();
+                })
+                .executes(c -> {
+                    String w = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "working");
+                    var src = c.getSource();
+                    var near = src.getLevel().getEntitiesOfClass(com.groid.cinematics.openhand.mob.LadderBoss.class, new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(64));
+                    if (near.isEmpty()) return say(src, "Nothing of the altar's ladder within 64.");
+                    var b = near.get(0);
+                    return say(src, b.force(w) ? b.getName().getString() + " will use " + w + " next." : "Its workings: " + String.join(", ", b.workingNames()) + ".");
+                })));
         root.then(Commands.literal("seal").executes(c -> Calling.breakSeal(c.getSource().getServer()) ? say(c.getSource(), "A seal is broken.") : say(c.getSource(), "No seal stands.")));
         root.then(Commands.literal("grow").then(Commands.argument("radius", DoubleArgumentType.doubleArg(12, 120)).executes(c ->
-                Calling.growTo(c.getSource().getServer(), DoubleArgumentType.getDouble(c, "radius")) ? say(c.getSource(), "The altar's ground is wider.") : say(c.getSource(), "No Hierophant stands."))));
+                Calling.growTo(c.getSource().getServer(), DoubleArgumentType.getDouble(c, "radius")) ? say(c.getSource(), "The altar's ground is wider.") : say(c.getSource(), "Nothing the altar called stands."))));
         root.then(Commands.literal("end").executes(c -> say(c.getSource(), "Altars ended: " + Calling.clear(c.getSource().getServer()) + ".")));
         var mob = Commands.literal("mob");
-        for (String k : new String[]{"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer"})
+        for (String k : new String[]{"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer", "called_thing", "lord_of_gehinnom"})
             mob.then(Commands.literal(k).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 EntityType<? extends OccultMob> t = HandMobs.byName(k);

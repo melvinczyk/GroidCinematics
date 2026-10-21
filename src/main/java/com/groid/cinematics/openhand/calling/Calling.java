@@ -56,7 +56,8 @@ import java.util.UUID;
 import java.util.function.BiFunction;
 
 /**
- * <b>The Calling.</b> Once Helvar is gone (docs/AGE_OF_THE_OPEN_HAND.md) the cult plants an altar in the wild at dawn and performs a rite that calls the Hierophant.
+ * <b>The Calling.</b> Once Helvar is gone (docs/AGE_OF_THE_OPEN_HAND.md) the cult plants an altar in the wild at dawn and performs a rite that calls the Hierophant,
+ * or something worse the stronger the rite is when it completes (the altar's ladder, {@link Rung}).
  * Nothing about it is hurried and nothing is free:
  * <ol>
  * <li><b>Gathering</b> (~35 s). The {@link Shrine} is raised piece by piece in Azazel's materials ({@link Palette}): the court levelled and paved outward from the
@@ -66,7 +67,7 @@ import java.util.function.BiFunction;
  * <li><b>The rite</b> ({@code riteSeconds}). A crimson bar fills while the Bell-Ringer tolls; each Believer's prayer quickens it. Break a seal (a few blows on its eye)
  *     and the rite is set back a fifth and the cult answers; break all four, or fell the Bell-Ringer (the Believers' prayer wards it), and the Calling is broken. Well
  *     along, a Gilded Occultore climbs out. Left alone, it completes.</li>
- * <li><b>Called.</b> The Hierophant steps out of the altar. The longer it stands the wider the altar's ground reaches ({@code callingRadius} over
+ * <li><b>Called.</b> The Hierophant (or what the rite's strength calls instead) steps out of the altar. The longer it stands the wider the altar's ground reaches ({@code callingRadius} over
  *     {@code callingGrowSeconds}): the land is turned into Azazel's, the cult's guards climb out of the frontier, and the Hierophant cannot be hurt while a seal stands
  *     (it takes {@link #WARD} of every blow). Break them all and it is open for {@link #OPEN_TICKS} ticks; then the seals are raised again, one by one, and the fight
  *     goes on. The Believers' prayer mends it while they live; the Bell-Ringer steps down and tolls for the cult, and rises again a minute after it falls. Its fall
@@ -76,6 +77,25 @@ import java.util.function.BiFunction;
  */
 public final class Calling {
     public enum Phase { GATHER, RITE, CALLED, ENDED }
+
+    /**
+     * The altar's ladder (docs/AGE_OF_THE_OPEN_HAND.md 9.2): what a completed rite calls by its strength (one point a standing seal, one a praying Believer), and what
+     * the altar gives everyone near when it falls. Breaking seals and killing the congregation is how players choose the fight they want.
+     */
+    public enum Rung {
+        HIEROPHANT("the Hierophant", 1500), CALLED_THING("the Called Thing", 2200), LORD("the Lord of Gehinnom", 3000), ECHO("an Echo of Paimon", 4000);
+
+        public final String label;
+        public final int xp;
+
+        Rung(String label, int xp) {
+            this.label = label;
+            this.xp = xp;
+        }
+    }
+
+    /** {@link #summon} kind: the Cult of Azazel's own Gehinnom Guard (nothing without that mod). */
+    public static final String GEHINNOM_GUARD = "gehinnom_guard";
 
     public static final String BOSS_TAG = "GroidCallingBoss";
     public static final String GUARD_TAG = "GroidCallingSite";
@@ -95,7 +115,7 @@ public final class Calling {
     private static final ResourceLocation CULT_GUARD = new ResourceLocation("netherman", "guardian");
     private static final String NAME = "groid_calling";
 
-    /** Set by the compat that provides the Hierophant (illage): spawns it at the point, in the world, and returns it. Null: the rite never starts. */
+    /** Set by the compat that provides the Hierophant (illage): spawns it at the point, in the world, and returns it. Null: the lowest rung calls the Called Thing. */
     public static BiFunction<ServerLevel, Vec3, LivingEntity> bossFactory;
 
     private Calling() {}
@@ -110,6 +130,10 @@ public final class Calling {
         int rite, built, tithe;
         double radius = 10;
         UUID boss, ringer;
+        /** What the rite called (saved: the altar pays by it). */
+        Rung rung = Rung.HIEROPHANT;
+        /** Dev: what the rite calls whatever its strength (not saved). */
+        Rung forced;
         long ringerBack;
         boolean wild = true, gilded;
         int frontiers;
@@ -147,6 +171,7 @@ public final class Calling {
             t.putDouble("radius", radius);
             if (boss != null) t.putUUID("boss", boss);
             if (ringer != null) t.putUUID("ringer", ringer);
+            t.putInt("rung", rung.ordinal());
             t.putLong("ringerBack", ringerBack);
             t.putBoolean("gilded", gilded);
             t.putInt("frontiers", frontiers);
@@ -197,6 +222,7 @@ public final class Calling {
             s.radius = t.getDouble("radius");
             if (t.hasUUID("boss")) s.boss = t.getUUID("boss");
             if (t.hasUUID("ringer")) s.ringer = t.getUUID("ringer");
+            s.rung = Rung.values()[Math.min(Rung.values().length - 1, t.getInt("rung"))];
             s.ringerBack = t.getLong("ringerBack");
             s.gilded = t.getBoolean("gilded");
             s.frontiers = t.getInt("frontiers");
@@ -295,7 +321,7 @@ public final class Calling {
     }
 
     public static boolean enabled() {
-        return CineConfig.HAND_CALLING.get() && bossFactory != null && HandMobs.OCCULTORE != null;
+        return CineConfig.HAND_CALLING.get() && HandMobs.OCCULTORE != null;
     }
 
     // ------------------------------------------------------------------ starting
@@ -477,18 +503,13 @@ public final class Calling {
         if (s.rite >= total) call(ow, s);
     }
 
-    /** The rite is complete: the Hierophant steps out of the altar. */
+    /** The rite is complete: what its strength calls steps out of the altar. */
     private static void call(ServerLevel ow, Site s) {
-        if (bossFactory == null) {
-            end(ow, s, false);
-            return;
-        }
         Shrine.openPillar(ow, s);
         Vec3 at = Shrine.top(s);
-        // an altar at full strength (no seal broken, the whole congregation praying) raises an Echo of Paimon instead, and feeds the True Paimon's ash
         int strength = s.sealsUp() + believers(ow, s).size();
-        boolean paimon = com.groid.cinematics.openhand.paimon.PaimonGate.exists() && strength >= CineConfig.PAIMON_STRENGTH.get();
-        LivingEntity boss = paimon ? com.groid.cinematics.openhand.paimon.PaimonGate.echo(ow, at) : bossFactory.apply(ow, at);
+        s.rung = s.forced != null ? s.forced : rung(strength);
+        LivingEntity boss = raise(ow, s, at);
         if (boss == null) {
             end(ow, s, false);
             return;
@@ -504,7 +525,46 @@ public final class Calling {
         BellRinger r = ringer(ow, s, false);
         if (r != null) r.anchor(null);                                                   // it steps down from its plinth and fights
         ow.playSound(null, s.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.5F);
-        GroidCinematics.LOG.info("[cine] the Calling is complete at {} (strength {}): {} stands", s.pos, strength, paimon ? "an Echo of Paimon" : "the Hierophant");
+        GroidCinematics.LOG.info("[cine] the Calling is complete at {} (strength {}): {} stands", s.pos, strength, s.rung.label);
+    }
+
+    /** The rung a rite of this strength calls: an Echo of Paimon at full strength (no seal broken, the whole congregation praying; it feeds the True Paimon's ash). */
+    static Rung rung(int strength) {
+        if (com.groid.cinematics.openhand.paimon.PaimonGate.exists() && strength >= CineConfig.PAIMON_STRENGTH.get()) return Rung.ECHO;
+        if (strength >= CineConfig.LADDER_LORD.get()) return Rung.LORD;
+        if (strength >= CineConfig.LADDER_CALLED.get()) return Rung.CALLED_THING;
+        return Rung.HIEROPHANT;
+    }
+
+    /** Raises the site's rung on the dais top; a rung that cannot come (its mod missing) is stepped down to one that can, and the site's rung says which came. */
+    private static LivingEntity raise(ServerLevel ow, Site s, Vec3 at) {
+        if (s.rung == Rung.ECHO) {
+            LivingEntity echo = com.groid.cinematics.openhand.paimon.PaimonGate.echo(ow, at);
+            if (echo != null) return echo;
+            s.rung = Rung.LORD;
+        }
+        if (s.rung == Rung.HIEROPHANT) {
+            if (bossFactory != null) return bossFactory.apply(ow, at);
+            s.rung = Rung.CALLED_THING;
+        }
+        EntityType<? extends OccultMob> type = HandMobs.byName(s.rung == Rung.LORD ? "lord_of_gehinnom" : "called_thing");
+        OccultMob m = type == null ? null : type.create(ow);
+        if (m == null) return null;
+        m.moveTo(at.x, at.y, at.z, ow.random.nextFloat() * 360F, 0);
+        m.finalizeSpawn(ow, ow.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.EVENT, null, null);
+        m.setPersistenceRequired();
+        ow.addFreshEntity(m);
+        return m;
+    }
+
+    /** Dev: every altar's rite calls this rung when it completes, whatever its strength. */
+    public static int force(MinecraftServer server, Rung rung) {
+        int n = 0;
+        for (Site s : data(server.overworld()).sites) if (s.phase == Phase.GATHER || s.phase == Phase.RITE) {
+            s.forced = rung;
+            n++;
+        }
+        return n;
     }
 
     // ------------------------------------------------------------------ called: the ground widens, the cult climbs out, the seals hold
@@ -649,26 +709,30 @@ public final class Calling {
 
     /** The Cult of Azazel's own Gehinnom Guard (when that mod is installed) climbs out as an escort: tagged as the cult's, hardened, set on players. */
     private static void cultGuard(ServerLevel ow, Site s, double r) {
-        var reg = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES;
-        EntityType<?> type = reg.containsKey(CULT_GUARD) ? reg.getValue(CULT_GUARD) : null;
-        if (type == null) return;
         for (int tries = 0; tries < 8; tries++) {
             double a = ow.random.nextDouble() * Math.PI * 2;
             int x = s.pos.getX() + (int) Math.round(Math.cos(a) * r), z = s.pos.getZ() + (int) Math.round(Math.sin(a) * r);
             if (!ow.hasChunk(x >> 4, z >> 4)) continue;
             BlockPos g = ow.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
             if (Math.abs(g.getY() - s.pos.getY()) > 6) continue;
-            if (!(type.create(ow) instanceof Mob m)) return;
-            m.moveTo(g.getX() + 0.5, g.getY(), g.getZ() + 0.5, ow.random.nextFloat() * 360F, 0);
-            m.getPersistentData().putUUID(GUARD_TAG, s.id);
-            m.getPersistentData().putBoolean(OccultMob.TAG, true);
-            m.finalizeSpawn(ow, ow.getCurrentDifficultyAt(g), MobSpawnType.EVENT, null, null);
-            m.setPersistenceRequired();
-            OccultMob.harden(m);
-            ow.addFreshEntity(m);
-            HandFx.column(ow, m.position(), 1.4, 5);
+            cultGuardAt(ow, s, g);
             return;
         }
+    }
+
+    /** One Gehinnom Guard climbs out at {@code g} (nothing without the Cult of Azazel). */
+    private static void cultGuardAt(ServerLevel ow, Site s, BlockPos g) {
+        var reg = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES;
+        EntityType<?> type = reg.containsKey(CULT_GUARD) ? reg.getValue(CULT_GUARD) : null;
+        if (type == null || !(type.create(ow) instanceof Mob m)) return;
+        m.moveTo(g.getX() + 0.5, g.getY(), g.getZ() + 0.5, ow.random.nextFloat() * 360F, 0);
+        m.getPersistentData().putUUID(GUARD_TAG, s.id);
+        m.getPersistentData().putBoolean(OccultMob.TAG, true);
+        m.finalizeSpawn(ow, ow.getCurrentDifficultyAt(g), MobSpawnType.EVENT, null, null);
+        m.setPersistenceRequired();
+        OccultMob.harden(m);
+        ow.addFreshEntity(m);
+        HandFx.column(ow, m.position(), 1.4, 5);
     }
 
     /** The Cult's escorts are set on the nearest player (their own AI may wait to be provoked). */
@@ -756,6 +820,11 @@ public final class Calling {
     }
 
     private static void spawnAt(ServerLevel ow, Site s, String kind, BlockPos near, double r) {
+        if (GEHINNOM_GUARD.equals(kind)) {
+            double a = ow.random.nextDouble() * Math.PI * 2;
+            cultGuardAt(ow, s, ow.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, near.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r))));
+            return;
+        }
         EntityType<? extends OccultMob> type = HandMobs.byName(kind);
         if (type == null) return;
         OccultMob m = type.create(ow);
@@ -771,7 +840,7 @@ public final class Calling {
 
     // ------------------------------------------------------------------ ending: the altar is unmade and the land given back
 
-    /** {@code won}: the Hierophant fell (the Calling is undone and the guards fall with it); otherwise the rite was broken (the cult withdraws). */
+    /** {@code won}: what it called fell (the Calling is undone and the guards fall with it); otherwise the rite was broken (the cult withdraws). */
     private static void end(ServerLevel ow, Site s, boolean won) {
         s.phase = Phase.ENDED;
         for (Mob m : guards(ow, s)) {
@@ -782,9 +851,9 @@ public final class Calling {
         if (boss != null && boss.isAlive() && !won) boss.discard();
         Shrine.removeStatues(ow, s);
         HandFx.bell(ow, s.pos, 5F, won ? 0.7F : 0.4F);
-        int xp = won ? 1500 : 250;
+        int xp = won ? s.rung.xp : 250;
         for (ServerPlayer p : ow.players()) if (p.distanceToSqr(s.pos.getX(), p.getY(), s.pos.getZ()) < 70 * 70) p.giveExperiencePoints(xp);
-        GroidCinematics.LOG.info("[cine] the Calling at {} ends ({})", s.pos, won ? "the Hierophant fell" : "the rite was broken");
+        GroidCinematics.LOG.info("[cine] the Calling at {} ends ({})", s.pos, won ? s.rung.label + " fell" : "the rite was broken");
     }
 
     /** Gives the land back, last block first, a few hundred a second, only where it is loaded. True when all of it is back. */

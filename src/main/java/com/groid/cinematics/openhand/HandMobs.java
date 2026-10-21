@@ -3,7 +3,9 @@ package com.groid.cinematics.openhand;
 import com.groid.cinematics.helvar.army.HostEntities;
 import com.groid.cinematics.openhand.mob.BellRinger;
 import com.groid.cinematics.openhand.mob.Believer;
+import com.groid.cinematics.openhand.mob.CalledThing;
 import com.groid.cinematics.openhand.mob.GildedOccultore;
+import com.groid.cinematics.openhand.mob.LordOfGehinnom;
 import com.groid.cinematics.openhand.mob.Occultore;
 import com.groid.cinematics.openhand.mob.OccultMob;
 import com.groid.cinematics.openhand.mob.Seeping;
@@ -24,7 +26,8 @@ import java.util.function.Supplier;
 
 /**
  * The Open Hand's own bodies (GeckoLib; only registered with GeckoLib installed): the Occultore, the Seeping and the Weaver, ported from the MIT-licensed mod
- * "Occult", the Gilded Occultore (the Occultore in gold), and the Believer and the Bell-Ringer, the Cult of Azazel's own Believer and Bellemoth (MIT; NOTICE-occult.txt). Models, textures and animations are under assets/groidcinematics/{geo,textures,animations}/entity/hand/&lt;name&gt;.
+ * "Occult", the Gilded Occultore (the Occultore in gold), the Believer and the Bell-Ringer, the Cult of Azazel's own Believer and Bellemoth (MIT; NOTICE-occult.txt), and
+ * the altar's ladder: the Called Thing and the Lord of Gehinnom (tools/gen_ladder_bodies.py). Models, textures and animations are under assets/groidcinematics/{geo,textures,animations}/entity/hand/&lt;name&gt;.
  */
 public final class HandMobs {
     public record Kind(String name, RegistryObject<? extends EntityType<? extends Monster>> type, Supplier<AttributeSupplier.Builder> attrs, float scale, float shadow) {}
@@ -36,6 +39,8 @@ public final class HandMobs {
     public static RegistryObject<EntityType<GildedOccultore>> GILDED;
     public static RegistryObject<EntityType<Believer>> BELIEVER;
     public static RegistryObject<EntityType<BellRinger>> BELL_RINGER;
+    public static RegistryObject<EntityType<CalledThing>> CALLED_THING;
+    public static RegistryObject<EntityType<LordOfGehinnom>> LORD;
     /** The altar's statues of Azazel (scenery; calling/AltarStatue). */
     public static RegistryObject<EntityType<com.groid.cinematics.openhand.calling.AltarStatue>> STATUE;
     /** The caravan's cart (caravan/CaravanChariot). */
@@ -63,6 +68,8 @@ public final class HandMobs {
         GILDED = reg("gilded_occultore", GildedOccultore::new, 1.2F, 3.6F, GildedOccultore::attributes, 1.4F, 1.0F);
         BELIEVER = reg("believer", Believer::new, 0.6F, 1.9F, Believer::attributes, 1.0F, 0.5F);
         BELL_RINGER = reg("bell_ringer", BellRinger::new, 2.2F, 4.4F, BellRinger::attributes, 0.85F, 1.6F);
+        CALLED_THING = reg("called_thing", CalledThing::new, 1.4F, 4.0F, CalledThing::attributes, 1.3F, 1.3F);
+        LORD = reg("lord_of_gehinnom", LordOfGehinnom::new, 2.0F, 4.9F, LordOfGehinnom::attributes, 1.5F, 1.8F);
         com.groid.cinematics.openhand.paimon.wop.WopBoot.init(modBus);              // Paimon (ported, openhand/paimon/wop; docs/PAIMON.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());

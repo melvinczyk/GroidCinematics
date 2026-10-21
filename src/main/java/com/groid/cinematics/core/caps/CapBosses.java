@@ -25,7 +25,10 @@ public final class CapBosses {
             new Boss("eeeabsmobs:realm_warden", "realm_warden", "Realm Warden", 1040, 1040),
             new Boss("eeeabsmobs:nameless_guardian", "nameless_guardian", "Nameless Guardian", 880, 880),
             new Boss("ydtwo:twisted_warden", "twisted_warden", "Twisted Warden", 805, 805),
-            new Boss("groidcinematics:paimon", "paimon", "Paimon", 700, 700));   // the True Paimon only: his Echo is its own entity (paimon_echo) and is not capped
+            new Boss("groidcinematics:paimon", "paimon", "Paimon", 700, 700),   // the True Paimon only: his Echo is its own entity (paimon_echo) and is not capped
+            // the altar's ladder (minibosses: a small share of their health a blow, so player scale decides nothing)
+            new Boss("groidcinematics:called_thing", "called_thing", "The Called Thing", 70, 140),
+            new Boss("groidcinematics:lord_of_gehinnom", "lord_of_gehinnom", "The Lord of Gehinnom", 80, 160));
 
     private CapBosses() {}
 }

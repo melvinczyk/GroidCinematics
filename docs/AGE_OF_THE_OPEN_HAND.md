@@ -227,20 +227,45 @@ Today a caravan dies in two seconds. It becomes a short puzzle under pressure:
 - **The reward** scales with prisoners freed alive (none: 400 XP; all four: 1,500 XP and the wagon's offering, a cult relic or a gem).
 - The portal itself could be **Metus Oblita's Shroud of Intrusion Portal** (its own model) instead of our sigil and column: to check how it behaves first.
 
-### 9.2 The altar's ladder
+### 9.2 The altar's ladder (built, 0.93.0)
 
-The rite's strength (one point a standing seal, one a praying Believer; ten at most, `PAIMON_STRENGTH`) chooses what comes. Breaking seals and killing the
-congregation is how players choose the fight they want; drops climb with it.
+The rite's strength when it completes (one point a standing seal, one a praying Believer; ten at most) chooses what comes (`Calling.Rung`, saved on the site).
+Breaking seals and killing the congregation is how players choose the fight they want; the altar's experience climbs with it.
 
-| Strength | Called | Body (candidates; renders to approve) |
-|---|---|---|
-| 0-3 | **The Hierophant** (built) | Illage and Spillage's Spiritcaller in the Manipulator's body with Azazel's wings |
-| 4-6 | **The Called Thing** (new) | what the rite drags through when it is half finished: Metus Oblita's **Incarnation** or **Servus Colossus**, or the Cult's **Totemus**; gilded and chained |
-| 7-9 | **The Lord of Gehinnom** (new) | the Gehinnom Guard's master: the **Gehinnom Guard** in **Azazel's own armour** (`azazel_armor`), or Metus Oblita's **Gorespawn Knight** gilded |
-| 10 | **An Echo of Paimon** (built) | the True Paimon's Echo, and it feeds his ash |
+| Strength | Called | Body | Altar pays |
+|---|---|---|---|
+| 0-3 | **The Hierophant** | Illage and Spillage's Spiritcaller in the Manipulator's body with Azazel's wings (without Illage: the Called Thing) | 1,500 XP |
+| 4-6 (`ladderCalledThing`) | **The Called Thing** | Metus Oblita's **Flayer** in dark crimson and gold, Azazel's armour wings, the Gehinnom Guard's ring as a halo | 2,200 XP |
+| 7-9 (`ladderLord`) | **The Lord of Gehinnom** | RealmRPG's **Demon Lord** blackened, crimson and gold, its own wings stripped, the same wings and halo | 3,000 XP |
+| 10 (`paimonStrength`) | **An Echo of Paimon** | the True Paimon's Echo, and it feeds his ash (without Paimon: the Lord) | 4,000 XP |
 
-Each new one keeps the altar's rules (warded while a seal stands, open for 14 s when all four break, tethered to the altar's ground, guards from the
-frontier). Moves are to design with the bodies once chosen.
+Bodies are built by `tools/gen_ladder_bodies.py` from the pack's jars (the owner has permission for the Metus Oblita and RealmRPG art; the mod is private);
+the Flayer and Demon Lord were picked from about a dozen composites (Incarnation, Servus Colossus, Curatrix, Gorespawn Knight, warlock, demon variants).
+Our clips on their rigs (Blockbench-checked): the Called Thing's rise, lunge, rake, leap, howl, burrow; the Lord's rise, death, cast, slam, sweep, charge,
+roar, leap, grab, stomp.
+
+Both are `openhand/mob/LadderBoss`: the altar's ward and ground as the Hierophant, capped in `CapBosses` (Called Thing 70 a blow / 140 a second on 3,200
+health; the Lord 80 / 160 on 4,400; both x `handHardness`), their workings strike with `groidcinematics:cult_working` (in `minecraft:bypasses_armor`), their own
+bar, no experience of their own (the altar pays). They fight Paimon's way at a miniboss's scale and faster: one working at a time, chosen among those ready
+(each with its own cooldown), a breath of under a second and a half between; every working shown on the ground first (gold where it will land, crimson as
+it lands). At half life each **awakens** (untouchable while it does): 30% quicker, wind-ups a quarter shorter, breaths halved, cooldowns 30% shorter, and
+workings of its own only then. The owner asked (2026-10-21) for many moves, Paimon-like but not his, very fast and hard to beat.
+
+- **The Called Thing** (quick, long-armed; Paimon's cleaves, rush, blinks and horizon at its size): bash; **the Flaying** (three re-aimed cuts, the third
+  throws); **the Rake** (two crossed fans in under a second); **the Red Rush** (a gold line through you, it runs it, twice / three times awake);
+  **Severing Steps** (gone and at your side with a fan, three / four times); **Dragged Through** (it sinks and comes up in the ring where you are going);
+  **the Hook** (hauls in whoever keeps away); **the Spin** (two turns, drawn in between); **the Horizon Cut** (a half-circle at the ground: jump it);
+  **the Snatch** (whoever hangs over it is struck back down). Awake (**the Unbinding**): **Phantom Rakes** (four lines of ash cross where you stand, its cuts
+  run them one after another) and **the Pounce** (a ring follows you, stops, it comes up through it; twice).
+- **The Lord of Gehinnom** (heavy and still quick; Paimon's halo barrage, comet, kneel, grasp and starfall at his size): a blow that throws; **the Brand**
+  (rings open where you are going one after another, each a column that holds); **the Fall** (he leaps, a ring follows you and stops, he lands in it);
+  **the Muster** (a Gehinnom Guard and soldiers); **the Backhand** (a wide fan, thrown far); **the Charge** (a line, he tramples it, twice / three times);
+  **the Splitter** (three lines of fire walk out to you); **the Stomp**; **Crown Breaker** (anti-air). Awake (**Gehinnom Opens**): **Kneel** (a ring closes
+  about him: crouch and you are only slowed, stand and you are struck down; "Kneel." on the action bar), **the Grasp** (dragged in, then a ring bursts:
+  run out), **Starfall** (three columns fall where you stand, he comes down with the third), **Chains of Gehinnom**.
+
+Dev: `/groid altar rung hierophant|called_thing|lord|echo` (the next rite calls it whatever its strength), `/groid altar mob called_thing|lord_of_gehinnom`,
+`/groid altar move <working>` (the nearest one uses it next; `unbinding` / `opens` awaken it), autoshot `ladder` (every working, three frames each).
 
 ### 9.3 The Heir in the Sanctums
 
@@ -277,7 +302,7 @@ running, and relighting a candle draws waves (6.4).
 
 1. The players' scale (9.0) applied to what exists: caps and armour-ignoring damage on the cult's bodies, the Preacher and the Hierophant.
 2. The caravan fight (9.1).
-3. The altar ladder (9.2), after bodies are approved.
+3. The altar ladder (9.2): built.
 4. The freed ledger (9.4).
 5. The Heir (9.3).
 6. Whatever the owner picks from 9.5.

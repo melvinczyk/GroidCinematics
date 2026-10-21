@@ -27,7 +27,7 @@ public final class CineConfig {
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
     public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON, CARAVANS, DAWN_BELLS, PILGRIMS, SKY_WHEEL;
     public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE, CARAVAN_CHANCE, PILGRIM_CHANCE;
-    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH;
+    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH, LADDER_CALLED, LADDER_LORD;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
     public static final ForgeConfigSpec.BooleanValue POWER_SCALING;
     public static final ForgeConfigSpec.DoubleValue POWER_REFERENCE, POWER_MAX;
@@ -233,6 +233,9 @@ public final class CineConfig {
                 .define("paimon", true);
         PAIMON_STRENGTH = b.comment("How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).")
                 .defineInRange("paimonStrength", 10, 0, 11);
+        LADDER_CALLED = b.comment("The altar's ladder: how strong a Calling must be when its rite completes to call the Called Thing instead of the Hierophant (docs/AGE_OF_THE_OPEN_HAND.md 9.2).")
+                .defineInRange("ladderCalledThing", 4, 0, 11);
+        LADDER_LORD = b.comment("How strong a Calling must be to call the Lord of Gehinnom (below paimonStrength).").defineInRange("ladderLord", 7, 0, 11);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")
