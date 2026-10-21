@@ -174,7 +174,9 @@ Azazel's body**.
 
 ## 7. Not built
 
-- Every Helvar shutdown in section 2 beyond the ledger rule, and the freed ledger payoff.
+- The rest of the Helvar shutdowns: built and gated on `OpenHand.helvarGone` are the hosts (camps fall, land healed), the Fetching, the Eye, Heralds, rogue
+  summons, Soul Riders, Claims, the clones' hunt and `SanctumWatcher`. **Not gated yet:** `Bearers` (still 0.04, wants about 0.025), `Brand` (brands are not
+  lifted), `Dawn`, `Elite`, `Tithe`. The freed-ledger payoff (strike-outs, clones sinking) is not built: clones only stop hunting. See section 9.
 - The Wisp's past tense, new age lines, and the thank-you scene.
 - The server-wide Apex ledger, the Mansion changes and the telling (section 3).
 - Recoloured candles, Underzealot unrest, the cult waking its existing places (Believer Houses, Head Altars, Pipes).
@@ -193,3 +195,114 @@ Azazel's body**.
 5. Scroll supply once the host, envoys and camps end (decided: fine, scrolls predate them).
 6. Continuity: the Descent says *"He still thinks it is his"* of a dead Helvar; Ignis's last line in game (*"Visit the potato…"*) differs from the bible; Maledictus calls the player
    "god-killer"; which Serpent is which; the Wither's origin; the Realm Warden, Nameless Guardian and Twisted Warden have no story.
+
+## 9. Next: the Age made a fight (Proposal, 2026-10-21; needs the owner's yes)
+
+Chosen by the owner so far: the caravan as a real fight (hostages, a warded Preacher, an alarm), the altar's ladder of bosses, the Heir in the Sanctums, the
+freed-ledger payoff, and more of the cult's pressure. Bodies may come from the Cult of Azazel and **Metus Oblita** (both in the pack); new mobs follow the
+pack rule: an existing mob plus gear, soft textures sampled from its own, renders approved before anything is built.
+
+### 9.0 The players this is for
+
+Players deal about **100,000 damage a blow, wear about 2,000 armour and move very fast**. Health alone cannot make anything last, so every body in this
+section is built the way the Apex bosses are:
+- **Per-blow and per-second caps** (`core/caps/DamageCaps`, `CapBosses`): no blow takes more than a set share of its health (Preacher 2%, minibosses
+  0.5-1%), and no second more than a set amount, so 100k and 1k feel the same and the fight is decided by what you do, not your gear.
+- **Damage that ignores armour**: the cult's workings strike with a damage type in `minecraft:bypasses_armor` (as `groidcinematics:titan_beam` does), so
+  2,000 armour does not make players untouchable. Protection enchantments still count.
+- **Answers to speed**: roots and slows that hold (the Weaver's weave, the Bell-Ringer's toll), pulls, and telegraphed areas wide enough that outrunning
+  them is a choice, not a given.
+- Numbers below are starting points to tune in game, as everything here has been.
+
+### 9.1 The caravan as a fight
+
+Today a caravan dies in two seconds. It becomes a short puzzle under pressure:
+- **Hostages.** While a prisoner is chained, every blow that lands on the Preacher has one executed in front of you (a column of gold, a scream, the chain
+  dropping empty). Each prisoner's chain runs to a **chain post** on the wagon's tail; strike a post (it takes a few blows, capped like a body) to free that
+  prisoner, who runs for the nearest village. Killing everything still ends it, but frees nobody.
+- **The warded Preacher.** Each walking Believer takes 15% off every blow on the Preacher (never below 25% getting through), as at the altar. The quiet way in
+  is the congregation first.
+- **The alarm.** The first blow on any member rings the bell: the far portal opens wide and sends a wave (Occultores, a Seeping, then a Gilded Occultore)
+  every 20 seconds until the Preacher falls. Long fights get worse.
+- **The reward** scales with prisoners freed alive (none: 400 XP; all four: 1,500 XP and the wagon's offering, a cult relic or a gem).
+- The portal itself could be **Metus Oblita's Shroud of Intrusion Portal** (its own model) instead of our sigil and column: to check how it behaves first.
+
+### 9.2 The altar's ladder (built, 0.93.0)
+
+The rite's strength when it completes (one point a standing seal, one a praying Believer; ten at most) chooses what comes (`Calling.Rung`, saved on the site).
+Breaking seals and killing the congregation is how players choose the fight they want; the altar's experience climbs with it.
+
+| Strength | Called | Body | Altar pays |
+|---|---|---|---|
+| 0-3 | **The Hierophant** | Illage and Spillage's Spiritcaller in the Manipulator's body with Azazel's wings (without Illage: the Called Thing) | 1,500 XP |
+| 4-6 (`ladderCalledThing`) | **The Called Thing** | Metus Oblita's **Flayer** in dark crimson and gold, Azazel's armour wings, the Gehinnom Guard's ring as a halo | 2,200 XP |
+| 7-9 (`ladderLord`) | **The Lord of Gehinnom** | RealmRPG's **Demon Lord** blackened, crimson and gold, its own wings stripped, the same wings and halo | 3,000 XP |
+| 10 (`paimonStrength`) | **An Echo of Paimon** | the True Paimon's Echo, and it feeds his ash (without Paimon: the Lord) | 4,000 XP |
+
+Bodies are built by `tools/gen_ladder_bodies.py` from the pack's jars (the owner has permission for the Metus Oblita and RealmRPG art; the mod is private);
+the Flayer and Demon Lord were picked from about a dozen composites (Incarnation, Servus Colossus, Curatrix, Gorespawn Knight, warlock, demon variants).
+Our clips on their rigs (Blockbench-checked): the Called Thing's rise, lunge, rake, leap, howl, burrow; the Lord's rise, death, cast, slam, sweep, charge,
+roar, leap, grab, stomp.
+
+Both are `openhand/mob/LadderBoss`: the altar's ward and ground as the Hierophant, capped in `CapBosses` (Called Thing 70 a blow / 140 a second on 3,200
+health; the Lord 80 / 160 on 4,400; both x `handHardness`), their workings strike with `groidcinematics:cult_working` (in `minecraft:bypasses_armor`), their own
+bar, no experience of their own (the altar pays). They fight Paimon's way at a miniboss's scale and faster: one working at a time, chosen among those ready
+(each with its own cooldown), a breath of under a second and a half between; every working shown on the ground first (gold where it will land, crimson as
+it lands). At half life each **awakens** (untouchable while it does): 30% quicker, wind-ups a quarter shorter, breaths halved, cooldowns 30% shorter, and
+workings of its own only then. The owner asked (2026-10-21) for many moves, Paimon-like but not his, very fast and hard to beat.
+
+- **The Called Thing** (quick, long-armed; Paimon's cleaves, rush, blinks and horizon at its size): bash; **the Flaying** (three re-aimed cuts, the third
+  throws); **the Rake** (two crossed fans in under a second); **the Red Rush** (a gold line through you, it runs it, twice / three times awake);
+  **Severing Steps** (gone and at your side with a fan, three / four times); **Dragged Through** (it sinks and comes up in the ring where you are going);
+  **the Hook** (hauls in whoever keeps away); **the Spin** (two turns, drawn in between); **the Horizon Cut** (a half-circle at the ground: jump it);
+  **the Snatch** (whoever hangs over it is struck back down). Awake (**the Unbinding**): **Phantom Rakes** (four lines of ash cross where you stand, its cuts
+  run them one after another) and **the Pounce** (a ring follows you, stops, it comes up through it; twice).
+- **The Lord of Gehinnom** (heavy and still quick; Paimon's halo barrage, comet, kneel, grasp and starfall at his size): a blow that throws; **the Brand**
+  (rings open where you are going one after another, each a column that holds); **the Fall** (he leaps, a ring follows you and stops, he lands in it);
+  **the Muster** (a Gehinnom Guard and soldiers); **the Backhand** (a wide fan, thrown far); **the Charge** (a line, he tramples it, twice / three times);
+  **the Splitter** (three lines of fire walk out to you); **the Stomp**; **Crown Breaker** (anti-air). Awake (**Gehinnom Opens**): **Kneel** (a ring closes
+  about him: crouch and you are only slowed, stand and you are struck down; "Kneel." on the action bar), **the Grasp** (dragged in, then a ring bursts:
+  run out), **Starfall** (three columns fall where you stand, he comes down with the third), **Chains of Gehinnom**.
+
+Dev: `/groid altar rung hierophant|called_thing|lord|echo` (the next rite calls it whatever its strength), `/groid altar mob called_thing|lord_of_gehinnom`,
+`/groid altar move <working>` (the nearest one uses it next; `unbinding` / `opens` awaken it), autoshot `ladder` (every working, three frames each).
+
+### 9.3 The Heir in the Sanctums
+
+Canon: the Corpse Warlock is Helvar's apprentice, blending his craft with Azazel's (bible 6.2, III.6.4); the Sanctums are Helvar's candle factories, still
+running, and relighting a candle draws waves (6.4).
+- After Helvar, the Heir claims his Sanctums one at a time: their candles turn **crimson with a gold core** (Azazel's fire, kept apart from Ignis's red;
+  section 8 Q2).
+- A claimed Sanctum's waves are **mixed**: Helvar's undead and the cult's bodies together, under the Heir's banner.
+- At the third candle relit, **the Heir** himself comes (the Corpse Warlock's body, crowned in the cult's gold). Felled, that Sanctum's candles go **cold for
+  good** (canon: candles go cold when Ignis dies; this is the same image, earned per Sanctum).
+- Built on `SanctumWatcher` (gated off after Helvar today) and the candle waves already in the pack.
+
+### 9.4 The freed ledger (decided in section 2, not built)
+
+- At the first dawn after the Entered, every player sees their page of the ledger **struck through** (the dawn-ledger effect, `LedgerDawnFx`, played once
+  as a strike-out).
+- **Brands lift** (`Brand#died` for every holder), **walking clones sink** as souls and drop nothing, **bearers rarer** (`helvarBannerChance` 0.025), and
+  `Dawn`, `Elite` and `Tithe` gated off.
+- **The release**: at old camp sites, kneeling Kept rise and let their souls go at dawn (the Entered's dawn vision, bible II.5.1, played in the world),
+  drawn as geometry, not particles.
+
+### 9.5 More of the cult (new ideas to pick from)
+
+- **Tithe Collectors.** *"Every gem you carry is a piece of me."* A Gilded procession seeks out a player carrying many gems and demands a tithe; pay and
+  they leave (and the Wisp notices), refuse and they fight. Temptation, not pursuit.
+- **The Gilding** (stage 2, after the Chariot). For one in-game day after the Chariot falls, and on some dawns after, the sun is gilded: the cult is
+  strongest, Callings come more often, and gems drop more. The age's peak, made visible.
+- **Relic hunts.** The cult's seekers dig at Builder ruins for the Harbinger's tablets (bible III.6.1, "We will come back for it"); reach the ruin first, or
+  take the tablet from them.
+- **Metus Oblita's rites.** Its ritual markers and pedestals as the cult's smaller shrines in the wild; a Demontouched as the cult's convert; the Curatrix
+  tending them. Bodies and blocks are its own.
+
+### 9.6 Order proposed
+
+1. The players' scale (9.0) applied to what exists: caps and armour-ignoring damage on the cult's bodies, the Preacher and the Hierophant.
+2. The caravan fight (9.1).
+3. The altar ladder (9.2): built.
+4. The freed ledger (9.4).
+5. The Heir (9.3).
+6. Whatever the owner picks from 9.5.

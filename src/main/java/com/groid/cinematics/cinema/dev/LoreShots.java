@@ -2175,6 +2175,69 @@ final class LoreShots {
         }
     }
 
+    /**
+     * Autoshot {@code ladder}: the altar's ladder (docs/AGE_OF_THE_OPEN_HAND.md 9.2). The Called Thing and the Lord of Gehinnom close up; then each called by a whole rite
+     * (its rung forced) and fought in survival, resistance keeping the camera standing: its rise, its workings, the ward, the altar broken open, its death and the
+     * altar unmade. Frames in run/screenshots/ladder_*.png.
+     */
+    static void ladderPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "tp @s 0.5 -60 0.5 0 5", "groid age on", "kill @e[type=!player]",
+                "fill -30 -61 -30 30 -61 30 minecraft:grass_block");
+        AutoShot.wait(40);
+        String[] kinds = {"called_thing", "lord_of_gehinnom"};
+        for (String k : kinds) {
+            String at = "@e[type=groidcinematics:" + k + ",limit=1]";
+            cmd("kill @e[type=!player]", "summon groidcinematics:" + k + " 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}");
+            AutoShot.wait(60);
+            shot("ladder_" + k + "_front.png", "tp @s 0.5 -57.5 0.5 facing entity " + at + " eyes", 10);
+            shot("ladder_" + k + "_side.png", "tp @s 8.5 -57.5 4.5 facing entity " + at + " eyes", 10);
+            shot("ladder_" + k + "_back.png", "tp @s -3.5 -57 18.5 facing entity " + at + " eyes", 10);
+        }
+        for (String k : kinds) {
+            String at = "@e[type=groidcinematics:" + k + ",limit=1]";
+            cmd("kill @e[type=!player]", "gamemode creative", "tp @s 0.5 -60 0.5 0 5", "groid altar start");
+            AutoShot.wait(20);
+            cmd("groid altar rung " + (k.equals("lord_of_gehinnom") ? "lord" : k));
+            AutoShot.wait(740);                                          // the whole Gathering, so the seals and the congregation stand
+            cmd("groid altar call");
+            AutoShot.wait(62);
+            shot("ladder_" + k + "_1_rise.png", "tp @s 22.5 -55 0.5 facing 8.5 -57 0.5", 6);
+            shot("ladder_" + k + "_2_risen.png", null, 40);
+            // the fight: the escorts cleared so the frame is its own; the camera stands in water (fire never covers the frame) and turns to it each frame;
+            // every working forced in turn (its awakening before the workings it only has then), three frames of each
+            cmd("kill @e[type=groidcinematics:occultore]", "kill @e[type=groidcinematics:seeping]", "kill @e[type=groidcinematics:weaver]",
+                    "kill @e[type=groidcinematics:gilded_occultore]", "kill @e[type=netherman:guardian]", "setblock 21 -59 6 minecraft:water",
+                    "gamemode survival", "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true",
+                    "effect give @s minecraft:fire_resistance 100000 0 true");
+            String[] moves = k.equals("called_thing")
+                    ? new String[]{"flaying", "rake", "rush", "steps", "through", "hook", "spin", "horizon", "unbinding", "phantoms", "pounce"}
+                    : new String[]{"brand", "fall", "backhand", "charge", "splitter", "stomp", "muster", "opens", "kneel", "grasp", "starfall", "chains"};
+            for (String m : moves) {
+                String face = "tp @s 21.5 -59 6.5 facing entity " + at + " feet";
+                cmd(face, "groid altar move " + m);
+                shot("ladder_" + k + "_3_" + m + "_1.png", face, 8);
+                shot("ladder_" + k + "_3_" + m + "_2.png", face, 10);
+                shot("ladder_" + k + "_3_" + m + "_3.png", face, 12);
+                AutoShot.wait(50);
+            }
+            cmd("gamemode creative", "groid altar seal");
+            AutoShot.wait(20);
+            shot("ladder_" + k + "_4_ward.png", "tp @s 18.5 -56 4.5 facing entity " + at + " eyes", 10);
+            cmd("groid altar seal", "groid altar seal", "groid altar seal");
+            AutoShot.wait(60);
+            shot("ladder_" + k + "_5_open.png", "tp @s 24.5 -54 0.5 facing entity " + at + " eyes", 10);
+            cmd("groid altar status", "kill " + at);
+            shot("ladder_" + k + "_6_death_a.png", null, 12);
+            shot("ladder_" + k + "_6_death_b.png", null, 18);
+            AutoShot.wait(260);
+            shot("ladder_" + k + "_7_unmade.png", "tp @s 30.5 -50 0.5 facing 8.5 -58 0.5", 20);
+            cmd("groid altar end");
+            AutoShot.wait(40);
+        }
+    }
+
     static void callingPlan(boolean mobsOnly) {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
