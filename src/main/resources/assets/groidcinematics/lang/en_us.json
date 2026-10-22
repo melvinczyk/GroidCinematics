@@ -105,6 +105,8 @@
   "cine.groidcinematics.azazel.work": "And now you come for me... wearing my work.",
   "cine.groidcinematics.dagon.bar": "Dagonzilla — The Drowned Father",
   "cine.groidcinematics.dagon.bar.evolved": "Dagonzilla Evolved — The Drowned Father",
+  "death.attack.groidcinematics.dragon_void": "%1$s was burned out of the world by %2$s",
+  "death.attack.groidcinematics.dragon_void.player": "%1$s was burned out of the world by %2$s while fighting %3$s",
   "death.attack.groidcinematics.titan_beam": "%1$s was unmade by the light of %2$s",
   "death.attack.groidcinematics.titan_beam.player": "%1$s was unmade by a titan's light while fleeing %2$s",
   "death.attack.groidcinematics.cult_working": "%1$s was taken by the workings of %2$s",

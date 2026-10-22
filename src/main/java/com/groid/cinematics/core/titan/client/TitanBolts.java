@@ -24,7 +24,7 @@ import java.util.Map;
  * its end model flaring as it grows. The server sends them ({@code CineNetwork.TitanBolt}) and does the damage itself.
  */
 public final class TitanBolts {
-    public static final int DAGON = 0, TREMOR = 1;
+    public static final int DAGON = 0, TREMOR = 1, DRAGON = 2;
     /** How long a bolt burns once it fires; it reaches full length in {@link #RISE} ticks and thins out over the last {@link #FADE}. */
     private static final float LIFE = 12, RISE = 3, FADE = 5;
 

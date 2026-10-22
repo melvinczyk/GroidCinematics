@@ -1,4 +1,4 @@
-490	
+497	
 598	 
 11	  
 1	    
@@ -215,6 +215,7 @@
 1	 chests or shulker boxes
 1	 coming|(?:any|got any) (?:armies|hosts|camps) (?:near|nearby|around)(?: me| here)?)$
 1	 count 
+1	 crystals 
 1	 cue phrases, 
 1	 damage a hit.
 1	 day
@@ -240,6 +241,7 @@
 1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
+1	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	 facing ~ ~22 ~
 1	 facing ~ ~30 ~
 1	 falls. Good fight.
@@ -268,10 +270,12 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
+1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
 1	 haven t 
 1	 havent 
+1	 health 
 1	 health (
 1	 health, nothing on you. What's up?
 2	 heart
@@ -337,6 +341,7 @@
 1	 messages split right
 1	 messages told apart (to the Wisp, or only about it / not about it)
 1	 messages understood in context
+1	 middle 
 1	 min ago
 7	 minecraft:air
 3	 minecraft:ancient_debris
@@ -382,6 +387,7 @@
 1	 more were left out as already meaning something else (see --clashes)
 1	 more.
 1	 more: type more of the name
+1	 move 
 1	 move(s) set
 1	 move(s) set, the rest as written
 2	 named 
@@ -420,7 +426,7 @@
 1	 other kinds
 1	 out of the damage caps (it takes whatever it is dealt). Add it again with its id to bring it back.
 1	 out there.
-1	 phase 
+2	 phase 
 1	 phrases do not parse to their own intent; 
 1	 phrases)
 1	 phrases...
@@ -828,7 +834,7 @@
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,| and | or |&
-12	-
+16	-
 1	- the closed eye
 1	--address
 3	--cases
@@ -948,7 +954,7 @@
 1	.part
 4	.passive
 1	.pdb
-77	.png
+80	.png
 1	.primary
 1	.rise
 2	.sub
@@ -959,9 +965,10 @@
 1	.walk
 1	.wav
 1	.zip
-16	/
+17	/
 1	//
 2	/assets/
+1	/assets/groidcinematics/animations/dragon_extra.json
 3	/assets/groidcinematics/qa/
 1	/assets/groidcinematics/qa/wisp_dims.txt
 1	/assets/groidcinematics/qa/wisp_impressions.json
@@ -1066,6 +1073,7 @@
 2	2nd
 1	3%
 1	34
+1	34 78 22
 1	3D field dimensions
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
 2	3rd
@@ -1414,6 +1422,7 @@
 1	Back under a sky. I missed it. Mostly the light.
 1	Back. That was the void's idea, not mine.
 1	Back. What did I miss?
+30	Backupperleg
 1	Bad lore tooltip file in {}
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
@@ -1443,6 +1452,8 @@
 1	Blend attachment 0..7
 1	Blend color
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
+32	Body
+52	Body2
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
 1	Boots on the road, %s of here. A lot of them. Wear something thick.
@@ -1693,12 +1704,14 @@
 1	Enchanted gear? Fancy. Mind the anvil.
 1	Enchanted: 
 1	Enchants: 
+1	Ender Dragon
 1	Enough. I'm gone. You know where the 'sorry' is.
 1	Enter or clicking away applies a change at once; the server saves it
 3	Envoy of Helvar
 1	Envoy of Helvar - warded: cut down its echoes
 2	Envoys
 1	Ever been clicked? Right in the middle?
+1	Every dragon move's damage is multiplied by this.
 1	Every item
 1	Every move at once
 1	Every undead in the world answers to him. He steals souls and seals them into scrolls. Don't let him have yours.
@@ -1782,6 +1795,8 @@
 1	Follow me. I'll take you there.
 1	Food: 
 1	Food? I'd eat, if I had a mouth. Or a stomach. Or a plate.
+19	Foot
+19	Foot2
 1	For a moment the ground holds its breath.
 1	For me? ...I don't see anything. Hold it, or toss it to me.
 1	For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.
@@ -1795,6 +1810,7 @@
 1	Fractured Heaven — Cathedral Rupture
 1	Framebuffer texture feedback forbidden; use separate targets or image access: 
 1	Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.
+30	Frontupperleg
 1	Full bar
 1	Fun fact: I'm mostly glow.
 1	Funny how the quiet ones are always the loudest when they blow up.
@@ -1894,6 +1910,9 @@
 1	GroidClone
 1	GroidCloneHunter
 1	GroidDagonBoss
+1	GroidDragonAwake
+1	GroidDragonMiddle
+1	GroidDragonPhase
 1	GroidDrainSum
 1	GroidDrainWin
 1	GroidDrink
@@ -1981,6 +2000,7 @@
 1	GroidSanctumFails
 1	GroidSanctumWins
 1	GroidScent
+1	GroidScripted
 1	GroidSeen
 1	GroidSlotBack
 1	GroidSlotOff
@@ -2141,7 +2161,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-16	HEAD
+18	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2177,7 +2197,8 @@
 1	Half. Wards are patient.
 1	Half. Watch for his bone servants.
 1	Halted. Nothing in progress.
-1	Hand
+22	Hand
+21	Hand2
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
 1	Harbinger armor
@@ -2214,7 +2235,7 @@
 2	He's wavering.
 1	He's wavering. The Teacher is being taught something, for once.
 1	He's weakening. Maybe he gets to rest at last.
-1	Head
+20	Head
 1	Heads up. I've marked it.
 2	HealF
 2	Health
@@ -2376,6 +2397,7 @@
 1	How long the invulnerability window is, in ticks (20 ticks = 1 second). 20 = the boss can lose at most Max per window in any one second.
 1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it (its legs, tail and stride with it). Bigger than the boss Tremorzilla.
 1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own (its legs, tail and stride with it).
+1	How near a player must come to the sleeping dragon to wake it, in blocks.
 1	How strong a Calling must be to call the Lord of Gehinnom (below paimonStrength).
 1	How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).
 1	How was that?
@@ -2706,6 +2728,7 @@
 1	JUNK/
 1	JUNK: click to keep picking it up
 1	Jaden's Nether Expansion is not installed.
+18	Jaw
 1	Jump. I've got you.
 1	Jungle. Loud for a place so full of leaves.
 1	Junk
@@ -2797,6 +2820,10 @@
 1	Lots of animals around. Peaceful. I don't trust peaceful, but I'll allow it.
 1	Lovely. Says thanks. Every time.
 2	LowHp
+19	Lowerbackleg
+19	Lowerfrontleg
+21	Lowerleg
+21	Lowerleg2
 1	Luxtructosaurus
 1	Luxtructosaurus armor
 2	M
@@ -2918,6 +2945,9 @@
 1	Nearly through. Remember: the body is still asleep in the Maze.
 1	Nearly. Finish it before it re-forms around you.
 1	Nearly. Then there's what it was locking.
+25	Neck
+25	Neck2
+27	Neck3
 2	Nether
 1	Nether crowd. Keep moving. Never stand still in the Nether.
 1	Netherite, eventually. Someone's been lucky.
@@ -3334,7 +3364,7 @@
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
 2	R
 1	RANCOR
-1	RETURN
+2	RETURN
 1	RETURNED
 1	RMB
 1	RUSH
@@ -3615,7 +3645,7 @@
 1	Swimming. I'll stay up here, being dry and smug.
 1	Sword out. I'll stay behind you. Glowing.
 12	T
-3	TAIL
+4	TAIL
 1	TALLIES
 1	TELL (a message: \\"
 5	THANKS
@@ -3640,6 +3670,9 @@
 1	TOPICS
 1	Ta-da.
 2	Tableau: 
+21	Tail
+21	Tail2
+21	Tail3
 1	Take the banners first, and fight off its ground.
 1	Takes 
 1	Talk to the wall. It has better manners.
@@ -3770,6 +3803,7 @@
 1	The End's titan is a jailer. Ask yourself what it's guarding.
 1	The End. 
 1	The End. I don't think I'm allowed past here. Good luck.
+1	The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),
 1	The Ender Dragon. A Titan, and the Obliterator's jailer. Kill it and something starts looking for you.
 1	The Ender Guardian. The Builders' Great Ward of the End.
 1	The Eye is 
@@ -3893,6 +3927,7 @@
 1	The curse is gone. Only the man is left. Orion, the last faithful knight.
 1	The curse is slipping. I think Orion is nearly free.
 1	The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.
+1	The dragon's health.
 1	The dragon. Done. I'd say 'that's the end' but I'll be tactful.
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
@@ -4060,6 +4095,8 @@
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
 1	Up to level 
+30	Upperleg
+30	Upperleg2
 1	Ur-Ghast down.
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Usual junk
@@ -4189,6 +4226,12 @@
 1	Why don't zombies go to school? They're already brain-dead. ...Too far? Too far.
 1	Why, do you want to ask them yourself? They have a mouth.
 1	Wide water. I don't swim, I hover. Differently.
+29	Wing
+19	Wing2
+19	Wing3
+29	Wing4
+19	Wing5
+19	Wing6
 2	Wisp
 1	Wisp, come here. Wisp, follow me. Sort my inventory. Put my stuff away. Bring me iron ingots. Where is my grave? What's around here? Wisp, stop.
 1	Wisp. It's on the tin. Well, I'm the tin.
@@ -4627,6 +4670,12 @@
 2	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
+1	[dragon] 
+1	[dragon] adopted {} ({}, phase {}), home {}
+1	[dragon] could not add the dragon's phase; the vanilla fight stays
+1	[dragon] could not read {}
+1	[dragon] move {} failed; dropping it
+1	[dragon] no dragon of ours in this dimension
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -4781,7 +4830,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-24	_
+26	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -4972,6 +5021,7 @@
 1	ahoy
 1	ai.onnxruntime.
 2	ai/onnxruntime/native/
+2	aiStep
 5	aid
 4	aight
 1	aint
@@ -5114,8 +5164,8 @@
 2	animation.roaring_knight.ultra_slash_prepare
 1	animation.thurst
 3	animation.walk
-3	animation_length
-2	animations
+4	animation_length
+3	animations
 1	animations/armor/
 1	animations/azazel_cine.json
 1	animations/azazel_human_cine.json
@@ -5578,6 +5628,7 @@
 1	beetroot_seeds
 1	before
 1	began
+1	begin
 1	begone
 1	beheaded_knight
 2	behind
@@ -5616,6 +5667,7 @@
 1	better
 1	better fishing loot.
 1	better_minoshroomtaur
+1	betterendisland
 1	between us
 1	between_quick_slash_north_to_north_west
 1	between_quick_slash_northwest_to_west
@@ -5641,7 +5693,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-2	bite
+13	bite
 9	black
 1	black_star_cascade
 3	black_sun_collapse
@@ -5698,7 +5750,7 @@
 2	blud
 3	blue
 1	blue_orchid
-78	body
+79	body
 2	boi
 2	boii
 1	bond_
@@ -5706,7 +5758,7 @@
 1	bond_friendly
 3	bone
 1	bone_meal
-3	bones
+4	bones
 1	boogie
 2	bookmark
 1	bookmark this
@@ -5775,6 +5827,7 @@
 4	breakdance
 10	breath
 4	breathEnd
+5	breath_mid
 8	breathe
 1	breathing
 2	bredda
@@ -6043,6 +6096,7 @@
 1	catch ya
 1	catch you later
 1	catmull
+1	catmullrom
 3	cattle
 10	cav
 1	cease
@@ -6240,6 +6294,7 @@
 1	cleaver
 17	clerk
 1	clever wisp
+1	clip
 2	clips
 10	clone
 1	clone_1_seal.png
@@ -6266,6 +6321,7 @@
 2	cocoon
 2	cod
 1	cold down
+2	collapsed
 6	collect
 1	collect again
 1	collect drop again
@@ -6392,6 +6448,7 @@
 1	crop_king
 1	cross
 2	crossbow
+4	crouch_takeoff
 2	crown
 1	crown_breaker
 1	crownwheel_pursuit
@@ -6407,6 +6464,14 @@
 1	cube_front_down_right
 1	cube_front_top_left
 1	cube_front_top_right
+1	cube_r1
+1	cube_r2
+1	cube_r3
+1	cube_r4
+1	cube_r5
+1	cube_r6
+1	cube_r7
+1	cube_r8
 2	cuddle
 1	cult_working
 1	cum
@@ -6420,6 +6485,7 @@
 1	cursed_pharaoh
 10	cut
 1	cutie
+4	cutscene
 1	cuz
 1	cya
 5	cyan
@@ -6624,7 +6690,8 @@
 2	display
 1	dissable
 1	distance
-5	dive
+12	dive
+4	dive_bomb
 1	dk
 3	dm
 2	dnt
@@ -6736,12 +6803,26 @@
 1	down bad for you
 4	dozen
 1	drab
-14	dragon
+17	dragon
+1	dragon 
+1	dragon_asleep.png
 5	dragon_bone
 3	dragon_breath
+1	dragon_clip_
+1	dragon_damage
+1	dragon_end
+1	dragon_fight_
 4	dragon_fly
+1	dragon_health
+1	dragon_move_
 3	dragon_swipe
+1	dragon_void
 4	dragon_volley
+1	dragon_wake_range
+1	dragon_waking
+1	dragonclips
+1	dragonmoves
+1	dragonwake
 3	draw
 2	drawer
 1	draws
@@ -6900,6 +6981,7 @@
 1	end_0.png
 1	end_1.png
 1	end_2.png
+1	end_dragon
 3	end_fire
 3	end_gate
 2	end_ledger
@@ -6909,7 +6991,7 @@
 1	ender guardian
 4	ender pearl
 1	ender pearls
-7	ender_dragon
+8	ender_dragon
 1	ender_golem
 8	ender_guardian
 1	ender_pearl
@@ -7003,6 +7085,7 @@
 1	erase waypoint
 2	erm
 1	erupt
+4	eruption
 1	es
 2	escort
 1	escourt
@@ -7040,6 +7123,7 @@
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 10	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
+2	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
@@ -7053,6 +7137,7 @@
 3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
 2	execute in minecraft:the_end run tp @s 3000 100 3000
+1	execute in minecraft:the_end run tp @s 70 90 0
 2	execute in minecraft:the_nether run 
 1	execute in minecraft:the_nether run groid helvar tableau
 1	execute in minecraft:the_nether run place template cataclysm:burning_arena
@@ -7129,6 +7214,7 @@
 2	eyo
 1	f
 1	f_110009_
+1	f_31075_
 1	f_9737_
 1	f_banner
 1	f_candles
@@ -7245,6 +7331,7 @@
 1	filled_map
 2	filter
 2	final
+4	final_dive
 2	final_sentence
 1	finale
 1	finally (?:got|beat|killed|did|made|found|finished)
@@ -7256,6 +7343,7 @@
 1	fire_aspect
 1	fire_cast
 1	fire_charge
+5	fire_fly
 1	fire_protection
 4	fireball
 2	firefly
@@ -7278,12 +7366,13 @@
 3	flaying
 5	flightTime
 1	flight_takeoff
+2	flinch
 1	flint
 5	flip
 1	floor
 1	flower
 1	flowers
-5	fly
+12	fly
 2	flyIntoWall
 1	focus
 3	follow
@@ -7407,13 +7496,13 @@
 1	gale
 2	gallop
 1	game
-50	gamemode creative
-19	gamemode spectator
+52	gamemode creative
+20	gamemode spectator
 59	gamemode survival
 2	gamerule announceAdvancements false
-63	gamerule doDaylightCycle false
+64	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-71	gamerule doMobSpawning false
+72	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
@@ -7481,6 +7570,7 @@
 1	get those
 1	getBeamShootFrom
 1	getDamage
+1	getDimensions
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
@@ -7576,6 +7666,7 @@
 2	go rest
 1	go sit
 1	go to hell
+4	go_dive
 2	goal
 2	goat
 1	goated
@@ -7656,6 +7747,7 @@
 4	grave_construct
 1	gravel
 1	graves
+4	gravity_well
 1	gray
 3	great
 1	great job
@@ -7705,6 +7797,11 @@
 1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
+1	groid dragon begin
+1	groid dragon clip 
+1	groid dragon move 
+1	groid dragon sleep
+1	groid dragon state
 1	groid eye banners 0
 1	groid eye banners 5
 1	groid eye banners 8
@@ -7926,7 +8023,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-49	groidcinematics
+51	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
@@ -7994,14 +8091,19 @@
 1	groidcinematics_wisp_names
 1	groidcinematics_wisp_unknown.log
 1	groove
-3	ground
+4	ground
+10	ground_breath
+2	ground_fire
+7	ground_idle
 1	grow
+3	growl
 1	grub
 1	gtfo
 1	gtg
 11	guard
 2	guarded
 5	guardian
+3	guardian_dive
 1	guardian_of_hell
 1	guarding
 1	guards
@@ -8118,7 +8220,7 @@
 1	he
 1	he'll
 1	he's court
-87	head
+88	head
 3	head_pieces
 1	heading out
 1	heads
@@ -8136,7 +8238,7 @@
 1	healing you when you're hurt
 1	heall
 1	heals
-10	health
+11	health
 1	health potion
 1	healthy
 1	heard \\"
@@ -8974,6 +9076,7 @@
 1	kill @e[type=legendary_monsters:annihilation_pursuer,name=!\\"The Hunt Alpha\\"]
 1	kill @e[type=legendary_monsters:posessed_paladin]
 1	kill @e[type=minecraft:creeper]
+1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
 1	kill @e[type=minecraft:skeleton]
 1	kill @e[type=minecraft:wither]
@@ -9050,7 +9153,7 @@
 1	lag laggy
 2	lame
 5	lance
-1	land
+5	land
 1	landed
 1	language
 14	lantern
@@ -9063,6 +9166,7 @@
 4	last
 1	last death
 4	lastRollDay
+3	latch
 2	later
 1	laters
 1	latter
@@ -9073,7 +9177,7 @@
 2	lean
 2	lean_in
 2	lean_out
-8	leap
+12	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -9164,7 +9268,7 @@
 1	lel
 2	lemme
 3	lend
-2	lerp_mode
+4	lerp_mode
 1	less damage and knockback from explosions.
 1	less damage from almost everything.
 1	less damage from arrows and other projectiles.
@@ -9259,11 +9363,13 @@
 1	look at what i made
 1	look me over
 1	look what i (?:built|made|did)
+2	look_around
+5	look_down
 1	lookin
 1	looking
 1	looks
 9	loom
-4	loop
+6	loop
 1	loop the loop
 8	loot
 2	loot give @s loot groid:gated
@@ -9434,9 +9540,13 @@
 1	luxtructosaurus_ash
 3	m
 1	m_109128_
+1	m_142043_
 1	m_21153_
+1	m_31402_
+1	m_6972_
 1	m_6973_(Lnet/mcreator/benstitans/DagonzillaEntity;FFFFF)V
 1	m_6973_(Lnet/mcreator/benstitans/DagonzillaEvolvedEntity;FFFFF)V
+2	m_8107_
 1	maark
 6	mac
 1	macaron
@@ -9452,7 +9562,7 @@
 2	mah
 2	mai
 3	mail
-6	main
+7	main
 3	main_controller
 1	majruszsdifficulty:cerberus
 2	mak
@@ -9572,12 +9682,13 @@
 3	middle1
 3	middle2
 3	middle3
+4	middle_breath
 1	mide
 1	might
 3	min
 1	mind
 5	mine
-27	minecraft
+28	minecraft
 3	minecraft:
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -9664,6 +9775,7 @@
 1	minecraft:boss_overlay
 1	minecraft:echo_shard
 2	minecraft:end_rod
+1	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
 2	minecraft:entity.blaze.ambient
@@ -9851,7 +9963,7 @@
 1	motion
 1	mountain
 4	mouth
-12	move
+13	move
 1	move.forwards
 1	moves
 2	moves.
@@ -9974,14 +10086,14 @@
 4	myself
 3	mythic
 4	mythic_material
-8	n
+10	n
 2	n:
 1	nThreads
 1	nag
 2	naga
 1	nagging
 5	nah
-37	name
+42	name
 1	named
 6	nameless
 1	nameless_cleave
@@ -10000,7 +10112,7 @@
 3	nearest
 1	nearly
 1	nearly all
-9	neck
+10	neck
 9	need
 1	need (?:some )?sleep
 1	need Regard.
@@ -10156,6 +10268,7 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
+1	no such move
 1	no testable sealed piece -> FAIL
 1	no thank you
 1	no thanks
@@ -10304,6 +10417,8 @@
 1	on my way
 1	on your own
 3	onFire
+1	onFlap
+1	on_foot
 10	one
 1	one arrow in your pack lasts forever.
 1	ong
@@ -10538,7 +10653,7 @@
 2	phantom_procession
 3	phantoms
 3	pharaoh
-13	phase
+14	phase
 5	phase2
 1	phase2_awaken
 2	phase_take
@@ -10589,6 +10704,7 @@
 1	pilgrims
 1	pillager
 3	pillager_outpost
+4	pillar_latch
 4	pillars
 1	pin
 1	pin this
@@ -10664,9 +10780,9 @@
 3	pose
 1	posessed
 5	posessed_paladin
-2	position
+4	position
 1	possessed_paladin
-5	post
+7	post
 1	postEnforcer
 1	postHitNether
 1	postHitRunic
@@ -10695,7 +10811,7 @@
 1	power_helvar_raise_t
 1	power_test
 1	pp
-4	pre
+5	pre
 3	preacher
 1	precision
 1	prefix
@@ -11018,8 +11134,9 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-14	roar
+30	roar
 1	roar_teleport
+4	roar_volley
 39	roaring
 1	roaring.dark
 3	roaring:
@@ -11098,7 +11215,7 @@
 1	roots
 1	rose_bush
 2	roster
-2	rotation
+4	rotation
 1	rotten_flesh
 1	round
 1	round up
@@ -11332,7 +11449,9 @@
 1	shaders/post/paimon_monochrome_edict.json
 2	shaders/program/
 3	shake_ground
+2	shake_off
 1	shalker
+2	share
 1	sharpness
 1	shawty
 1	she
@@ -11381,6 +11500,7 @@
 1	shulk her
 3	shulker
 1	shulker_mimic
+4	shulker_volley
 1	shush
 1	shut
 1	shut it
@@ -11419,7 +11539,7 @@
 1	skeletosaurus
 1	skor
 1	skyWheel
-2	sky_lance
+6	sky_lance
 14	slam
 1	slam_charge
 7	slash
@@ -11427,15 +11547,17 @@
 1	slash_prepare
 3	slash_timer
 4	slay
-8	sleep
+9	sleep
 1	sleep tired bed night
 1	sleep well
+3	slide
 2	slider
 3	slim
 2	slipstream
 1	slow
 1	slow danc
 1	slow fall
+8	smack
 6	small
 9	smash
 2	smashAt
@@ -11446,14 +11568,15 @@
 1	smth
 1	snack
 2	snag
-5	snap
+6	snap
 1	snap a photo
 1	snap a picture
-4	snatch
+8	snatch
 1	snd
 1	sneak + right-click
 1	sned
 1	snet
+2	sniff
 1	snow
 2	snow_queen
 1	snowball
@@ -11556,7 +11679,7 @@
 2	spct
 3	spear
 1	spear_cast
-5	speed
+7	speed
 1	speedTenths
 8	spellLevel
 1	spider
@@ -11575,6 +11698,8 @@
 7	spot
 1	spot 
 1	spotlight
+1	spreadplayers 16 0 0 1 false @s
+1	spreadplayers 24 0 0 1 false @s
 1	sprint
 1	spruce_sapling
 1	spun
@@ -11587,7 +11712,7 @@
 2	stacks
 1	staff
 1	stage
-9	stagger
+12	stagger
 1	stahp
 1	stalagmite
 1	stalagmites
@@ -11629,7 +11754,7 @@
 2	stashed
 1	stass
 1	stat
-2	state
+3	state
 1	station
 1	stats
 2	statues
@@ -11652,7 +11777,7 @@
 1	stick around
 2	still
 2	stock me up
-16	stomp
+23	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -11724,6 +11849,7 @@
 1	story/enter_the_nether
 2	stove
 1	stow
+4	strafe
 1	stray_summoner_scroll
 5	streak
 3	strength
@@ -11910,11 +12036,13 @@
 2	tag
 1	tag that
 1	tagging
-6	tail
+13	tail
 6	tail1
 3	tail2
 1	tail3
 1	tail4
+4	tail_spin
+1	tail_whip
 8	take
 1	take a bow
 1	take a break
@@ -11929,6 +12057,7 @@
 1	take me
 1	take note of this
 1	take out
+4	takeoff
 2	talk
 1	talk later
 1	talk less
@@ -11993,9 +12122,14 @@
 1	textures/entity/
 1	textures/entity/azazel_emissive.png
 1	textures/entity/azazel_human_emissive.png
+1	textures/entity/beacon_beam.png
 1	textures/entity/creeper/creeper_armor.png
 1	textures/entity/danger_zone.png
 1	textures/entity/effect/immortal_magic_circle/power.png
+1	textures/entity/end_dragon/awake.png
+1	textures/entity/end_dragon/body.png
+1	textures/entity/end_dragon/eyes.png
+1	textures/entity/enderdragon/dragon_exploding.png
 1	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
 1	textures/entity/hand/chariot.png
@@ -12160,6 +12294,7 @@
 1	them up
 7	then
 1	then 
+1	then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.
 10	there
 1	there is
 1	there is nothing fun to do
@@ -12310,10 +12445,11 @@
 1	touch
 1	toughness
 5	tower
+2	tower_attack
 1	town
 2	tp 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-50	tp @s 
+51	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -12400,6 +12536,7 @@
 1	tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
+1	tp @s 45 75 0
 1	tp @s 52.5 -35 0.5 facing 8.5 -58 0.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 6.5 -60 5.5 90 6
@@ -12518,6 +12655,8 @@
 1	turn on autopickup
 1	turn on healing
 1	turn on pickup
+2	turn_left
+2	turn_right
 1	turning
 2	turquoise
 3	twelve
@@ -12605,7 +12744,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-21	unchecked
+22	unchecked
 1	uncommon
 1	uncommon_material
 2	undefined
@@ -12698,8 +12837,10 @@
 2	voicechat
 2	void
 1	void worm
+4	void_beam
 1	void_guardian
 1	void_hunter
+4	void_meteors
 4	void_worm
 6	volley
 4	vomitEnd
@@ -12730,7 +12871,7 @@
 1	wait point
 1	waitin
 1	waiting
-14	wake
+15	wake
 1	wake me
 1	wake up
 3	wake_broke
@@ -12759,7 +12900,9 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
-2	walk
+5	walk
+3	walk_new
+3	walk_up
 1	walkto
 5	waltz
 1	wand
@@ -13113,10 +13256,13 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	wine
+1	wing
+4	wing_gust
 1	wing_left2
 1	wing_left3
 1	wing_right2
 1	wing_right3
+2	wing_stretch
 1	wings
 1	wins
 4	wip

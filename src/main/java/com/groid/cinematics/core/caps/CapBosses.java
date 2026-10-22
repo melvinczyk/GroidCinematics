@@ -13,6 +13,7 @@ public final class CapBosses {
 
     public static final List<Boss> ALL = List.of(
             new Boss("netherman:azazel", "azazel", "Azazel", 870, 870),
+            new Boss("minecraft:ender_dragon", "ender_dragon", "Ender Dragon", 220, 320),
             new Boss("alexscaves:luxtructosaurus", "luxtructosaurus", "Luxtructosaurus", 705, 705),
             new Boss("alexscaves:tremorzilla", "tremorzilla", "Tremorzilla", 580, 580),
             new Boss("dungeonnowloading:fairkeeper_boros", "boros", "Boros", 990, 990),
