@@ -250,6 +250,14 @@ public final class Powers {
         return pct / 100F * (move.startsWith("weapon.") ? weaponHit(p, move.split("\\.")[1]) : realHit(p));
     }
 
+    /** {@link #damage}, and the blow may critical as a swing does: a falling wearer's, and whatever a mod's critical (Apotheosis) makes of it (CriticalHitEvent). */
+    public static float damage(Player p, LivingEntity v, String move, float written) {
+        float amount = damage(p, move, written);
+        boolean falling = p.fallDistance > 0F && !p.onGround() && !p.onClimbable() && !p.isInWater() && !p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS) && !p.isPassenger();
+        var crit = net.minecraftforge.common.ForgeHooks.getCriticalHit(p, v, falling, 1.5F);
+        return crit == null ? amount : amount * crit.getDamageModifier();
+    }
+
     /** Marks something a move made (a projectile, a beam) as the wearer's: it never strikes them, and it is that move's. */
     public static <E extends Entity> E own(E e, Player p) {
         e.getPersistentData().putUUID(OWN, p.getUUID());
@@ -293,7 +301,7 @@ public final class Powers {
         boolean hurt;
         MOVE_HIT = true;   // this blow is a move's, not the wearer's own swing: it must not be taken for how hard they hit
         try {
-            hurt = v.hurt(p.damageSources().playerAttack(p), damage(p, activeMove(p), dmg));
+            hurt = v.hurt(p.damageSources().playerAttack(p), damage(p, v, activeMove(p), dmg));
         } finally {
             MOVE_HIT = false;
         }
@@ -369,7 +377,7 @@ public final class Powers {
             e.setCanceled(true);
             return;
         }
-        e.setAmount(damage(w, move, amount));
+        e.setAmount(damage(w, e.getEntity(), move, amount));
     }
 
     /** What the wearer is aiming at within {@code range}: a foe under the crosshair (generously), else null. */
@@ -500,7 +508,7 @@ public final class Powers {
                 if (amount > 0.05F) {
                     MOVE_HIT = true;
                     try {
-                        v.hurt(w.damageSources().playerAttack(w), damage(w, move, amount));
+                        v.hurt(w.damageSources().playerAttack(w), damage(w, v, move, amount));
                     } finally {
                         MOVE_HIT = false;
                     }

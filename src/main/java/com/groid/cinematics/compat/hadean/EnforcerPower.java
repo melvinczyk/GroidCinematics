@@ -34,7 +34,7 @@ public final class EnforcerPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return true;
+        return slot != Powers.FOURTH;
     }
 
     @Override
