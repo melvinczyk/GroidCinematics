@@ -170,8 +170,8 @@ public final class Powers {
         u.jet = on && power != null && power.jetpack() && !p.onGround();
         if (u.jet == was) return;
         u.jetTicks = 0;
-        if (u.jet) loop(p, "harbinger_hover");
-        else if (u.loop.equals("harbinger_hover")) stopLoop(p);
+        if (u.jet) loop(p, power.jetLoop());
+        else if (power != null && u.loop.equals(power.jetLoop())) stopLoop(p);
     }
 
     /** Lets a move change its own cooldown (one that ended early, one that refunds). */

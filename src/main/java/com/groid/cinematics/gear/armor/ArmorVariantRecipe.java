@@ -26,7 +26,7 @@ import java.util.List;
  */
 public final class ArmorVariantRecipe extends CustomRecipe {
     /** Each set's looks, in the order the recipe turns them. */
-    private static final List<List<String>> LOOKS = List.of(List.of("paladin", "orion", "holy"), List.of("tremor", "tremor_ash"));
+    private static final List<List<String>> LOOKS = List.of(List.of("paladin", "orion", "holy"), List.of("tremor", "tremor_ash"), List.of("dragon", "dragon_bone"));
 
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, GroidCinematics.MOD_ID);
     public static final RegistryObject<RecipeSerializer<ArmorVariantRecipe>> SERIALIZER =

@@ -28,7 +28,8 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 /**
  * A set's GeckoLib armor, with its glow layer, its {@code cape} bone (if any) swinging as the vanilla cape does, and its sleeve
  * drawn over the player's own arm in first person (vanilla draws no armor there). A set's {@code armorTail} (the Tremorzilla's) hangs
- * from the body but belongs to the leggings: it is drawn with them, not the chestplate, and sways, swinging hard in the tail swipe.
+ * from the body but belongs to the leggings: it is drawn with them, not the chestplate, and sways, swinging hard in the tail swipe (the Infernal Dragon's too). The Sandworm's mouth petals part and the
+ * dragon's wings fold, spread and beat with what the wearer is doing.
  */
 public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
     private HumanoidArm armOnly;  // while drawing the first-person arm: that arm's bone is the only one shown
@@ -68,9 +69,11 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
         model.getBone("ohl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         model.getBone("bhl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         // the Tremorzilla's jaw hangs open; it drops wide while its beam charges and pours out of the mouth
-        float drop = move.equals("tremor_charge") || move.equals("tremor_beam") ? 24F : 0F;
+        float drop = move.equals("tremor_charge") || move.equals("tremor_beam") ? 24F : move.equals("dragon_breath") || move.equals("dragon_volley") ? 30F : 0F;
         model.getBone("armorJaw").ifPresent(bone -> bone.setRotX(bone.getInitialSnapshot().getRotX() + Math.copySign(Mth.DEG_TO_RAD * drop, bone.getInitialSnapshot().getRotX())));
         if (model.getBone("armorTail").isPresent()) tail(model, wearer, move, partialTick);
+        if (model.getBone("armorPetalNE").isPresent()) petals(model, wearer, move, partialTick);
+        if (model.getBone("armorWingL").isPresent()) wings(model, wearer, move, partialTick);
         float swing = capeSwing(getCurrentEntity(), partialTick);
         model.getBone("cape").ifPresent(cape -> cape.setRotX(-Mth.DEG_TO_RAD * swing));
         // a cape hung in two halves (the Paladin's): the lower half trails the upper, always out behind it, with a slow ripple
@@ -98,16 +101,65 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
         float age = wearer == null ? 0 : wearer.tickCount + partialTick;
         float walk = wearer instanceof net.minecraft.world.entity.LivingEntity l ? Math.min(1F, l.walkAnimation.speed(partialTick)) : 0F;
         float lash = 0F;
-        if (move.equals("tremor_swipe") && wearer != null) {
+        if ((move.equals("tremor_swipe") || move.equals("dragon_swipe")) && wearer != null) {
             // the body turns first (tremor_swipe); the tail trails it, then whips past
             float t = Mth.clamp(Moving.ticks(wearer, partialTick) / 20F, 0F, 1F);
             lash = Mth.sin(t * Mth.PI) * 38F;
         }
-        String[] seg = {"tzt_Tail_tail1", "tzt_Tail_tail2", "tzt_Tail_tail3", "tzt_Tail_tail4"};
+        // the Tremorzilla's segments are its own bones; the dragon's are ours (armorTail1, 2, ...)
+        String[] seg = model.getBone("tzt_Tail_tail1").isPresent() ? new String[] {"tzt_Tail_tail1", "tzt_Tail_tail2", "tzt_Tail_tail3", "tzt_Tail_tail4"}
+                : new String[] {"armorTail1", "armorTail2", "armorTail3", "armorTail4"};
         for (int i = 0; i < seg.length; i++) {
             int k = i;
             float sway = Mth.sin(age * (0.07F + walk * 0.25F) - k * 0.7F) * (4F + 3F * k) * (1F + walk * 1.5F) + lash * (0.6F + 0.2F * k);
             model.getBone(seg[i]).ifPresent(b -> b.setRotY(b.getInitialSnapshot().getRotY() + Mth.DEG_TO_RAD * sway));
+        }
+    }
+
+    /**
+     * The Sandworm's four mouth petals (armorPetalNE/NW/SE/SW: N up, E the wearer's left) part from the cross they close in: wide as it spits and bites,
+     * gaping as it bursts up out of the ground, a slow breath of an opening otherwise.
+     */
+    private static void petals(BakedGeoModel model, Entity wearer, String move, float partialTick) {
+        float age = wearer == null ? 0 : wearer.tickCount + partialTick;
+        float open = 2F + 2F * Mth.sin(age * 0.08F);
+        if (wearer != null && move.startsWith("sandworm_")) {
+            float t = Moving.ticks(wearer, partialTick);
+            open = switch (move) {
+                case "sandworm_spit" -> 30F * Mth.clamp(t / 4F, 0F, 1F);
+                case "sandworm_bite" -> t < 5 ? 40F * t / 5F : Math.max(0F, 40F - (t - 5) * 12F);  // flung wide, then snapped shut
+                case "sandworm_emerge" -> 45F * Mth.clamp(1F - (t - 6F) / 14F, 0F, 1F);
+                default -> open;
+            };
+        }
+        for (String dir : new String[] {"NE", "NW", "SE", "SW"}) {
+            float ny = dir.charAt(0) == 'N' ? 1F : -1F, ex = dir.charAt(1) == 'E' ? 1F : -1F;
+            float a = Mth.DEG_TO_RAD * open;
+            // each petal swings out about the edge it hangs from: up-and-out for the top ones, down-and-out for the lower
+            model.getBone("armorPetal" + dir).ifPresent(b -> {
+                b.setRotX(b.getInitialSnapshot().getRotX() + a * ny * 0.7F);
+                b.setRotY(b.getInitialSnapshot().getRotY() - a * ex * 0.7F);
+            });
+        }
+    }
+
+    /**
+     * The Infernal Dragon's wings (armorWingL/R): folded back along the body on the ground (as modelled), spread out in the air, beating while the wearer
+     * flies on them (dragon_fly) and flared wide for the fireball volley.
+     */
+    private static void wings(BakedGeoModel model, Entity wearer, String move, float partialTick) {
+        float age = wearer == null ? 0 : wearer.tickCount + partialTick;
+        boolean air = wearer != null && !wearer.onGround();
+        float spread = move.equals("dragon_fly") || move.equals("dragon_volley") ? 1F : air ? 0.8F : 0F;
+        float beat = move.equals("dragon_fly") ? Mth.sin(age * 0.6F) * 30F : air ? Mth.sin(age * 0.12F) * 6F : Mth.sin(age * 0.06F) * 2F;
+        for (String side : new String[] {"L", "R"}) {
+            float sx = side.equals("L") ? 1F : -1F;
+            model.getBone("armorWing" + side).ifPresent(b -> {
+                var r = b.getInitialSnapshot();
+                // unfolding undoes the modelled fold (it swings the wing out from behind the back); the beat lifts and drops it
+                b.setRotY(r.getRotY() * (1F - spread));
+                b.setRotZ(r.getRotZ() * (1F - spread) + Mth.DEG_TO_RAD * beat * sx);
+            });
         }
     }
 

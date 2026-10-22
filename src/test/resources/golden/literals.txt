@@ -2618,6 +2618,8 @@
 1	Incoming. Marked.
 1	Index outside vertex buffer
 1	Infernal Dragon
+1	Infernal Dragon armor
+1	Infernal Dragon armor (burnt)
 1	Initial data exceeds buffer
 1	Integer depth external
 1	Interesting tone. Try another.
@@ -2727,6 +2729,7 @@
 1	KneelHandler
 1	Knight's Sword
 1	Knock knock. ...Nobody ever opens a door for a wisp. I just go through.
+2	L
 1	LANCE
 1	LANTERN
 1	LAUGH/JOKE
@@ -2888,12 +2891,14 @@
 1	My voice doesn't go that low. I did my best.
 10	N
 12	NAME
+1	NE
 1	NO
 2	NONE
 2	NOT
 1	NOT OPEN
 2	NOT YET ENTERED
 3	NOTHING
+1	NW
 6	Name
 1	Name it: 'put my iron away'.
 1	Nameless Guardian
@@ -3323,7 +3328,7 @@
 1	Putting the 
 1	Quiet night. I don't trust it.
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
-1	R
+2	R
 1	RANCOR
 1	RETURN
 1	RETURNED
@@ -3399,6 +3404,7 @@
 1	SAME as found
 1	SCANNING  
 3	SCARED
+1	SE
 1	SEALED
 1	SENTENCE
 1	SHALL NOT
@@ -3415,6 +3421,7 @@
 1	STRUCTURES
 1	SUBJECT ........ HUMAN ?
 1	SUBJECT .......... 
+1	SW
 1	SWIFT
 2	Safety & logs
 2	Said
@@ -3426,6 +3433,7 @@
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
 1	Sandworm (Sirok)
+1	Sandworm helm
 1	Save it. I'm still admiring the other one.
 3	Saved
 1	Say 
@@ -5203,10 +5211,18 @@
 1	armorJaw
 1	armorLeftLowerArm
 1	armorLeftLowerLeg
+1	armorPetal
+1	armorPetalNE
 1	armorRightLowerArm
 1	armorRightLowerLeg
 2	armorTail
+1	armorTail1
+1	armorTail2
+1	armorTail3
+1	armorTail4
 2	armorVisor
+1	armorWing
+1	armorWingL
 1	armor_after
 1	armor_crit
 1	armor_low
@@ -5594,6 +5610,7 @@
 2	blast
 1	blast_protection
 1	blazing_edict
+1	blazing_fire_ball
 2	bless
 1	bless up
 1	bless you
@@ -5603,9 +5620,11 @@
 1	block/blackstone_axon.png
 1	block/blackstone_column.png
 1	block/crimson_honey_block_side.png
-29	block_factorys_bosses
+35	block_factorys_bosses
+2	block_factorys_bosses:
 1	block_factorys_bosses:anchor|minecraft:anvil
 1	block_factorys_bosses:dagger|minecraft:echo_shard
+1	block_factorys_bosses:dragon_bone|minecraft:bone
 1	block_factorys_bosses:entity.knight.combo
 1	block_factorys_bosses:entity.knight.footstep
 1	block_factorys_bosses:entity.knight.heavy_attack
@@ -5622,6 +5641,7 @@
 1	block_factorys_bosses:large_sword
 1	block_factorys_bosses:large_sword|minecraft:blaze_powder
 1	block_factorys_bosses:sandworm
+1	block_factorys_bosses:sandworm_gauntlet|minecraft:spider_eye
 1	block_factorys_bosses:skull|minecraft:sculk_catalyst
 4	block_factorys_bosses:soul_knight_wither_skeleton
 2	block_factorys_bosses:soul_skeleton
@@ -5712,6 +5732,7 @@
 1	breakdanc
 4	breakdance
 10	breath
+4	breathEnd
 8	breathe
 1	breathing
 2	bredda
@@ -5780,7 +5801,7 @@
 1	bulldrogioth
 1	bullet
 1	bulwark
-4	burrow
+10	burrow
 1	bus
 1	buses
 1	bust a move
@@ -6673,7 +6694,12 @@
 1	down bad for you
 4	dozen
 1	drab
-4	dragon
+14	dragon
+5	dragon_bone
+3	dragon_breath
+4	dragon_fly
+3	dragon_swipe
+4	dragon_volley
 3	draw
 2	drawer
 1	draws
@@ -6876,6 +6902,11 @@
 1	entertain me
 1	entity
 1	entity.
+1	entity.dragon.fireballs
+2	entity.dragon.firelayer
+1	entity.dragon.roar
+1	entity.dragon.tailswipe
+1	entity.dragon.wing
 1	entity.groidcinematics.
 2	entity.groidcinematics.hierophant
 2	entity.groidcinematics.kaizo_knight
@@ -6894,6 +6925,12 @@
 1	entity.knight.summon_blade
 1	entity.knight.summoning_loop
 1	entity.minecraft.
+1	entity.sandworm.ambient
+1	entity.sandworm.bite
+1	entity.sandworm.dive
+1	entity.sandworm.emerge
+1	entity.sandworm.impact
+1	entity.sandworm.poison_spit
 1	entity/azazel_gold.png
 1	entity/gilded_golem.png
 1	entityWhitelist
@@ -8004,7 +8041,7 @@
 3	harbinger_barrage
 3	harbinger_boot
 1	harbinger_boot_short
-4	harbinger_hover
+3	harbinger_hover
 3	harbinger_laser
 2	harbingerarmor
 1	harbringer
@@ -8619,7 +8656,7 @@
 2	index-
 1	indigo
 3	indirectMagic
-2	infernal_dragon
+4	infernal_dragon
 1	infernal_overlord
 4	inferno
 4	infinity
@@ -9513,7 +9550,7 @@
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 1	minecraft:ash
 18	minecraft:big_smoke_
-1	minecraft:blaze_powder
+2	minecraft:blaze_powder
 4	minecraft:block.amethyst_block.break
 10	minecraft:block.amethyst_block.chime
 4	minecraft:block.amethyst_block.resonate
@@ -9580,6 +9617,7 @@
 5	minecraft:block.stone.break
 2	minecraft:block.stone.place
 1	minecraft:block.water.ambient
+1	minecraft:bone
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
 1	minecraft:echo_shard
@@ -9601,7 +9639,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 3	minecraft:entity.generic.big_fall
-54	minecraft:entity.generic.explode
+55	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -9655,6 +9693,7 @@
 4	minecraft:entity.wither_skeleton.hurt
 2	minecraft:entity.zombie.attack_iron_door
 3	minecraft:event.raid.horn
+1	minecraft:fire_charge
 54	minecraft:flame
 33	minecraft:generic_
 1	minecraft:generic_0
@@ -9688,6 +9727,7 @@
 1	minecraft:magma_cream
 1	minecraft:nautilus
 22	minecraft:particle.soul_escape
+1	minecraft:sand
 6	minecraft:skeleton
 12	minecraft:soul_
 34	minecraft:soul_fire_flame
@@ -10563,6 +10603,8 @@
 1	pointed_dripstone
 1	pointer
 2	poison
+1	poison_area
+1	poison_spit_pr
 1	poisoned
 1	poisonous_potato
 3	poke
@@ -11075,7 +11117,13 @@
 1	sanctumEnvoyCooldownMinutes
 1	sanctums
 1	sand
-3	sandworm
+1	sand_column
+11	sandworm
+1	sandworm_
+3	sandworm_bite
+2	sandworm_dive
+3	sandworm_emerge
+3	sandworm_spit
 1	savage_druid
 3	save
 1	save here
@@ -12451,7 +12499,7 @@
 1	tysm bro
 1	tyvm
 2	tz
-1	tzt_Tail_tail1
+2	tzt_Tail_tail1
 1	tzt_Tail_tail2
 1	tzt_Tail_tail3
 1	tzt_Tail_tail4
