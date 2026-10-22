@@ -63,7 +63,7 @@ public final class MoveDamage {
     private static List<String> keys() {
         List<String> keys = new ArrayList<>();
         for (String set : Powers.ids()) {
-            List<String> looks = set.equals("paladin") ? List.of("paladin", "orion", "holy") : List.of(set);
+            List<String> looks = set.equals("paladin") ? List.of("paladin", "orion", "holy") : set.equals("tremor") ? List.of("tremor", "tremor_ash") : List.of(set);
             var power = Powers.get(set);
             for (String look : looks)
                 for (int s = 0; s < Powers.SLOTS; s++) if (power != null && power.has(s)) keys.add("armor." + look + "." + SLOTS[s]);

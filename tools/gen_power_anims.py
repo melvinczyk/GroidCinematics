@@ -480,6 +480,45 @@ a.pose(1.4, right_arm=(-22, 0, 10), left_arm=(-22, 0, -10), torso=(36, 0, 0), bo
 a.rest(1.8)
 A['ember_rupture'] = a
 
+# ---------------------------------------------------------------- the Tremorzilla
+# Tail Swipe: wound up to the right, then a full turn on the heel that brings the tail round; it lands at tick 8 (0.40 s).
+a = Anim(1.0)
+a.pose(0, body=(0, 0, 0), torso=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+a.pose(0.2, ease='easeInQuad', body=(0, 50, 0), torso=(10, 0, 0), right_arm=(-30, 0, 40), left_arm=(-30, 0, -40), body_pos=(0, -1, 0),
+       right_leg=(-14, 0, 6), left_leg=(14, 0, -6))
+a.pose(0.55, ease='easeOutQuad', body=(0, -310, 0), torso=(16, 0, 0), right_arm=(-50, 0, 70), left_arm=(-50, 0, -70), body_pos=(0, -1.5, 0))
+a.pose(0.75, body=(0, -360, 0), torso=(8, 0, 0), right_arm=(-20, 0, 30), left_arm=(-20, 0, -30), body_pos=(0, -0.5, 0))
+a.pose(1.0, body=(0, -360, 0), torso=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0), body_pos=(0, 0, 0))
+A['tremor_swipe'] = a
+
+# Atomic Beam, the charge: the chest drawn up and back as the spines light (20 ticks, 1.0 s), the head kept near the aim; held until the beam pours.
+a = Anim(1.0)
+a.loop = 'hold'
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+a.pose(0.8, torso=(-12, 0, 0), head=(4, 0, 0), right_arm=(20, 0, 34), left_arm=(20, 0, -34), right_leg=(-10, 0, 6), left_leg=(12, 0, -6),
+       body_pos=(0, -0.5, 0))
+a.pose(1.0, torso=(-13, 0, 0), head=(4, 0, 0), right_arm=(22, 0, 36), left_arm=(22, 0, -36))
+A['tremor_charge'] = a
+
+# Atomic Beam, firing: thrown forward into it, arms flung back, braced and shaking, the head held on the aim against the lean so the beam leaves
+# the mouth where the wearer looks (loops for its 4 s).
+a = Anim(0.4, loop=True)
+for t, j in ((0, 0), (0.1, 1), (0.2, -1), (0.3, 0.5), (0.4, 0)):
+    a.pose(t, ease='linear', torso=(18 + j, 0, 0), head=(-18 + j * 0.5, 0, 0), right_arm=(34, 0, 30 + j), left_arm=(34, 0, -30 - j),
+           right_leg=(-20, 0, 6), left_leg=(18, 0, -6), body_pos=(0, -1.2, 0))
+A['tremor_beam'] = a
+
+# Quake Stomp: the right foot raised high, arms out for the weight of it, then brought down at tick 10 (0.50 s), the body dropping into it.
+a = Anim(1.3)
+a.pose(0, torso=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0), head=(0, 0, 0))
+a.pose(0.4, ease='easeOutQuad', torso=(-12, 0, -6), head=(-10, 0, 0), right_arm=(-40, 0, 60), left_arm=(-40, 0, -60), right_leg=(-85, 0, 8),
+       left_leg=(6, 0, -4), body_pos=(0, 1, 0))
+a.pose(0.5, ease='easeOutQuad', torso=(26, 0, 0), head=(14, 0, 0), right_arm=(-10, 0, 40), left_arm=(-10, 0, -40), right_leg=(-30, 0, 6),
+       left_leg=(30, 0, -6), body_pos=(0, -3.5, 0))
+a.pose(0.9, torso=(24, 0, 0), right_arm=(-12, 0, 38), left_arm=(-12, 0, -38), body_pos=(0, -3.2, 0))
+a.rest(1.3)
+A['tremor_stomp'] = a
+
 # ---------------------------------------------------------------- the Paladin's blades: his own clips, retargeted (paladin_retarget.py)
 # name: ([(his clip class, field, from s, to s)], speed over his pace, seconds the last frame is held). The server's beats for each move are
 # his own ticks divided by the speed (see SoulGreatSwordArt, KnightSwordArt). Each clip runs as long as his goal for it does.

@@ -18,14 +18,17 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderArmEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import com.groid.cinematics.gear.armor.power.Moving;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 /**
  * A set's GeckoLib armor, with its glow layer, its {@code cape} bone (if any) swinging as the vanilla cape does, and its sleeve
- * drawn over the player's own arm in first person (vanilla draws no armor there).
+ * drawn over the player's own arm in first person (vanilla draws no armor there). A set's {@code armorTail} (the Tremorzilla's) hangs
+ * from the body but belongs to the leggings: it is drawn with them, not the chestplate, and sways, swinging hard in the tail swipe.
  */
 public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
     private HumanoidArm armOnly;  // while drawing the first-person arm: that arm's bone is the only one shown
@@ -60,10 +63,14 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
         }
         // a Fairkeeper's jaw drops while its serpent's working pours out of it
         Entity wearer = getCurrentEntity();
-        String move = wearer == null ? "" : com.groid.cinematics.gear.armor.power.Moving.of(wearer);
+        String move = wearer == null ? "" : Moving.of(wearer);
         float jaw = move.startsWith("ouros_") || move.startsWith("boros_") ? 28F : 0F;
         model.getBone("ohl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         model.getBone("bhl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
+        // the Tremorzilla's jaw hangs open; it drops wide while its beam charges and pours out of the mouth
+        float drop = move.equals("tremor_charge") || move.equals("tremor_beam") ? 24F : 0F;
+        model.getBone("armorJaw").ifPresent(bone -> bone.setRotX(bone.getInitialSnapshot().getRotX() + Math.copySign(Mth.DEG_TO_RAD * drop, bone.getInitialSnapshot().getRotX())));
+        if (model.getBone("armorTail").isPresent()) tail(model, wearer, move, partialTick);
         float swing = capeSwing(getCurrentEntity(), partialTick);
         model.getBone("cape").ifPresent(cape -> cape.setRotX(-Mth.DEG_TO_RAD * swing));
         // a cape hung in two halves (the Paladin's): the lower half trails the upper, always out behind it, with a slow ripple
@@ -71,6 +78,37 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
             float age = getCurrentEntity() == null ? 0 : getCurrentEntity().tickCount + partialTick;
             lower.setRotX(-Mth.DEG_TO_RAD * (swing * 0.6F + 3.0F + 3.0F * Mth.sin(age * 0.07F) + 2.0F * Mth.sin(age * 0.16F + 1.0F)));
         });
+    }
+
+    @Override
+    protected void applyBoneVisibilityBySlot(EquipmentSlot slot) {
+        super.applyBoneVisibilityBySlot(slot);
+        GeoBone body = getBodyBone();
+        if (body == null) return;
+        GeoBone tail = body.getChildBones().stream().filter(b -> b.getName().equals("armorTail")).findFirst().orElse(null);
+        if (tail == null) return;
+        // the leggings draw only the tail out of the body; the chestplate everything in it but the tail
+        boolean legs = slot == EquipmentSlot.LEGS;
+        if (legs) body.setChildrenHidden(false);
+        for (GeoBone child : body.getChildBones()) child.setHidden(legs != (child == tail));
+    }
+
+    /** The tail's segments sway side to side, more towards the tip and more at a run; in the tail swipe they lash round after the body. */
+    private static void tail(BakedGeoModel model, Entity wearer, String move, float partialTick) {
+        float age = wearer == null ? 0 : wearer.tickCount + partialTick;
+        float walk = wearer instanceof net.minecraft.world.entity.LivingEntity l ? Math.min(1F, l.walkAnimation.speed(partialTick)) : 0F;
+        float lash = 0F;
+        if (move.equals("tremor_swipe") && wearer != null) {
+            // the body turns first (tremor_swipe); the tail trails it, then whips past
+            float t = Mth.clamp(Moving.ticks(wearer, partialTick) / 20F, 0F, 1F);
+            lash = Mth.sin(t * Mth.PI) * 38F;
+        }
+        String[] seg = {"tzt_Tail_tail1", "tzt_Tail_tail2", "tzt_Tail_tail3", "tzt_Tail_tail4"};
+        for (int i = 0; i < seg.length; i++) {
+            int k = i;
+            float sway = Mth.sin(age * (0.07F + walk * 0.25F) - k * 0.7F) * (4F + 3F * k) * (1F + walk * 1.5F) + lash * (0.6F + 0.2F * k);
+            model.getBone(seg[i]).ifPresent(b -> b.setRotY(b.getInitialSnapshot().getRotY() + Mth.DEG_TO_RAD * sway));
+        }
     }
 
     /** First person: the player's arm as vanilla draws it, then this set's chestplate sleeve over it. On the Forge bus. */

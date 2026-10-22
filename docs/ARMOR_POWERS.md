@@ -54,6 +54,7 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 | Nameless Guardian | Guardian Blades: two waves of EEEAB ground blades | Guardian Laser: EEEAB's beam from the eyes, 5 s | | |
 | Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | |
 | Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks); 4th (mouse 5): Primordial Meteor, one great stone on the aimed point | Fire and lava do not hurt |
+| Tremorzilla (green, or charred) | Tail Swipe: a turn on the heel, the tail whipped round, everything within 5 blocks struck and thrown | Atomic Beam: the spines charge (1 s), the jaw drops open and its beam pours from the mouth for 4 s where the wearer looks; burns and irradiates; slowed while it fires | Quake Stomp: a foot raised and brought down, rings of quaking ground out to 9 blocks throw up what stands on it | Radiation (Irradiated, its damage) cannot harm them |
 | Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
 
 **Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
@@ -83,7 +84,7 @@ Guardian's are their mods' own projectile damage, scaled the same way.
 Each move of the armors and the boss weapons has a line in `config/groidcinematics-moves.json` (written the first time, new moves added on later
 runs; `/groid moves reload` reads it again, `/groid moves list` shows what is set). `-1` leaves the move's written numbers (which already scale with the
 wearer's real hit); a number makes **every blow of that move** deal that percent of the wearer's real hit (80 is four fifths of one, 250 two and a half).
-Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux enforcer`) and
+Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash enforcer`) and
 `weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
 (set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
 
@@ -117,6 +118,20 @@ The Fairkeepers' Ouros and Boros are a helmet only. A template is copied at a cr
 in the middle column with seven **netherite ingots** round them (top row middle the template, centre the star), giving two.
 Recipes are `data/groidcinematics/recipes/<set>_<piece>_smithing.json` and `<set>_upgrade_smithing_template_duplicate.json`, each
 gated on its boss mod, GeckoLib and Apotheosis being loaded. Not exercised in the dev client (Apotheosis is not in it).
+
+### The Tremorzilla's armor
+
+Built by `python tools/gen_armor.py tremor tremor_ash` from Alex's Caves' own Tremorzilla (its Citadel model rebuilt by `bb_tremor.parse`), every
+part at one even scale and every face its own skin and glow; faces the mob never shows (where its neck joins the head, the soles of its claws)
+are closed with its own skin, tiled (`seal`). The helm is its head with the jaw hung open on its own hinge (bone `armorJaw`; it drops wide while
+the beam charges and fires), the face right behind the teeth; the chest its chest plate with the reactor and its dorsal spines seated into the
+back (`seated`); the sleeves its scaled neck skin with tail-root pauldrons, its clawed hand turned down over the fist; the boots its feet and
+toe claws. Its whole tail (bone `armorTail`, under the body) belongs to the leggings: `GroidArmorRenderer` draws it with them, not the
+chestplate, and sways it (harder at a run, lashing in the Tail Swipe). The beam is drawn by `compat/alexscaves/tremorzilla/client/TremorArmorBeam`
+with Alex's Caves' own beam render type, textures and end model. The **charred** look (`tremor_*_ash`) is our phase-2 skin of it
+(`textures/entity/tremorzilla/tremorzilla_ash`), the same stats and power, reached by the colour-change recipe (one piece alone in the grid), never
+dropped. Item icons are renders of each piece (`tools/bb_icons.py`). Drafts are checked with `ARMOR_STEVE=loud`: the preview player's second
+skin layer in magenta, so any gap shows.
 
 ### The Possessed Paladin's three looks
 

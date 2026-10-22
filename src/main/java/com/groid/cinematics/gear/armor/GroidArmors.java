@@ -54,7 +54,11 @@ public final class GroidArmors {
             new ArmorSet("nameless", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "nameless_guardian"), NETHERITE, 50, APEX, TOUGHNESS, 0.2F, 0.25F, true, true),
             new ArmorSet("realm", "eeeabsmobs", new ResourceLocation("eeeabsmobs", "realm_warden"), NETHERITE, 52, APEX, TOUGHNESS, 0.25F, 0.25F, true, true),
             // the Bone King's skull and plate (tools/gen_lux_armor.py)
-            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true));
+            new ArmorSet("lux", "alexscaves", new ResourceLocation("alexscaves", "luxtructosaurus"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
+            // the Tremorzilla's own head, hide, spines and tail (tools/gen_armor.py tremor), and the same charred grey as it is in its second
+            // phase (tremor_ash): the same stats and power, reached by the transform recipe, never dropped
+            new ArmorSet("tremor", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
+            new ArmorSet("tremor_ash", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

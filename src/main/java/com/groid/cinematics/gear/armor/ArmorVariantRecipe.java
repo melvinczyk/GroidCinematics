@@ -21,12 +21,12 @@ import java.util.List;
 
 /**
  * The Possessed Paladin's armor changes its colours: one piece alone in the crafting grid becomes the same piece of the next look
- * (Possessed Paladin, then Orion's, then the Paladin of Justice's, then round again). Enchantments, damage and the rest of the piece's
- * data go with it.
+ * (Possessed Paladin, then Orion's, then the Paladin of Justice's, then round again); the Tremorzilla's turns charred and back.
+ * Enchantments, damage and the rest of the piece's data go with it.
  */
 public final class ArmorVariantRecipe extends CustomRecipe {
-    /** The looks, in the order the recipe turns them. */
-    private static final List<String> LOOKS = List.of("paladin", "orion", "holy");
+    /** Each set's looks, in the order the recipe turns them. */
+    private static final List<List<String>> LOOKS = List.of(List.of("paladin", "orion", "holy"), List.of("tremor", "tremor_ash"));
 
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, GroidCinematics.MOD_ID);
     public static final RegistryObject<RecipeSerializer<ArmorVariantRecipe>> SERIALIZER =
@@ -50,10 +50,11 @@ public final class ArmorVariantRecipe extends CustomRecipe {
             only = s;
         }
         if (!(only.getItem() instanceof GroidArmorItem armor)) return ItemStack.EMPTY;
-        int at = LOOKS.indexOf(armor.set().id());
-        if (at < 0) return ItemStack.EMPTY;
+        List<String> looks = LOOKS.stream().filter(l -> l.contains(armor.set().id())).findFirst().orElse(null);
+        if (looks == null) return ItemStack.EMPTY;
+        int at = looks.indexOf(armor.set().id());
         ArmorItem.Type type = armor.getType();
-        var item = ForgeRegistries.ITEMS.getValue(GroidCinematics.id(LOOKS.get((at + 1) % LOOKS.size()) + "_" + type.getName()));
+        var item = ForgeRegistries.ITEMS.getValue(GroidCinematics.id(looks.get((at + 1) % looks.size()) + "_" + type.getName()));
         if (item == null || item == net.minecraft.world.item.Items.AIR) return ItemStack.EMPTY;
         ItemStack out = new ItemStack(item);
         if (only.hasTag()) out.setTag(only.getTag().copy());
