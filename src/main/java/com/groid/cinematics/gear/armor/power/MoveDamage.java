@@ -36,10 +36,14 @@ public final class MoveDamage {
     public static final String[] SLOTS = {"primary", "ultimate", "third", "fourth"};
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     /**
-     * What a move is set to the first time its line is written (everything else is left as written, -1). The boss weapons' moves are a share of the
-     * weapon's own real hit ({@link Powers#weaponHit}): a single great blow more than a swing, a move of many blows (thrown daggers, blades) less each.
+     * What a move is set to the first time its line is written (everything else is left as written, -1): the share of a real hit <i>each blow</i> deals, set so
+     * that one cast on one target comes to about {@link #TOTALS} by cooldown, an ultimate a quarter more, divided over the blows it lands (a beam's 20 ticks,
+     * three orbs, one great stomp). A quick move (cooldown under 5 s) is under a real hit, a normal one a little over, a long one several.
+     * Weapon moves are a share of the weapon's own real hit ({@link Powers#weaponHit}).
      */
-    private static final Map<String, Float> DEFAULTS = Map.ofEntries(Map.entry("armor.paladin.third", 80F), Map.entry("armor.orion.third", 80F), Map.entry("armor.holy.third", 80F),
+    private static final Map<String, Float> DEFAULTS = new HashMap<>();
+    /** Defaults of an earlier version of this table: a value still equal to one is replaced when {@link #VERSION} moves on, one set by hand is kept. */
+    private static final Map<String, Float> OLD = Map.ofEntries(Map.entry("armor.paladin.third", 80F), Map.entry("armor.orion.third", 80F), Map.entry("armor.holy.third", 80F),
             Map.entry("weapon.soul_great_sword.0.0", 125F), Map.entry("weapon.soul_great_sword.0.1", 100F),
             Map.entry("weapon.soul_great_sword.1.0", 125F), Map.entry("weapon.soul_great_sword.1.1", 40F),
             Map.entry("weapon.knights_sword.0.0", 125F), Map.entry("weapon.knights_sword.0.1", 150F),
@@ -47,6 +51,46 @@ public final class MoveDamage {
             Map.entry("weapon.knight_sword.1.0", 75F), Map.entry("weapon.knight_sword.1.1", 175F),
             Map.entry("weapon.ember.0.0", 100F), Map.entry("weapon.ember.0.1", 150F),
             Map.entry("weapon.roaring_blade_tool.0.0", 75F), Map.entry("weapon.roaring_blade_tool.0.1", 150F));
+    /** Bump when {@link #DEFAULTS} changes: a file from before gets the new numbers for every move still at -1 or its old default. */
+    private static final int VERSION = 2;
+    /** Per move: percent of a real hit per blow. */
+    private static void d(String key, float percent) {
+        DEFAULTS.put(key, percent);
+    }
+
+    static {
+        // tremor: tail swipe, atomic beam (20 ticks of it), quake stomp
+        for (String t : new String[]{"tremor", "tremor_ash"}) {
+            d("armor." + t + ".primary", 130F); d("armor." + t + ".ultimate", 22F); d("armor." + t + ".third", 300F);
+        }
+        d("armor.helvar.ultimate", 550F);
+        d("armor.ouros.primary", 45F); d("armor.ouros.ultimate", 32F);
+        d("armor.sandworm.primary", 15F); d("armor.sandworm.ultimate", 375F); d("armor.sandworm.third", 200F);
+        d("armor.twisted.primary", 130F); d("armor.twisted.ultimate", 400F); d("armor.twisted.third", 25F);
+        d("armor.roaring.primary", 120F); d("armor.roaring.ultimate", 90F); d("armor.roaring.third", 30F);
+        d("armor.kaizo.primary", 8F); d("armor.kaizo.ultimate", 64F); d("armor.kaizo.third", 25F); d("armor.kaizo.fourth", 65F);
+        d("armor.dragon.primary", 25F); d("armor.dragon.ultimate", 125F); d("armor.dragon.third", 120F);
+        d("armor.lux.primary", 11F); d("armor.lux.ultimate", 450F); d("armor.lux.third", 165F); d("armor.lux.fourth", 180F);
+        d("armor.boros.primary", 20F); d("armor.boros.ultimate", 95F);
+        d("armor.enforcer.primary", 26F); d("armor.enforcer.ultimate", 22F); d("armor.enforcer.third", 60F);
+        d("armor.realm.primary", 130F); d("armor.realm.ultimate", 450F); d("armor.realm.third", 100F);
+        d("armor.nameless.primary", 40F); d("armor.nameless.ultimate", 45F);
+        d("armor.harbinger.primary", 33F); d("armor.harbinger.ultimate", 22F);
+        d("armor.paladin.primary", 26F); d("armor.holy.primary", 26F); d("armor.orion.primary", 22F);
+        for (String l : new String[]{"paladin", "orion", "holy"}) {
+            d("armor." + l + ".ultimate", 150F); d("armor." + l + ".third", 250F);
+        }
+        d("weapon.soul_great_sword.0.0", 45F); d("weapon.soul_great_sword.0.1", 65F);
+        d("weapon.soul_great_sword.1.0", 35F); d("weapon.soul_great_sword.1.1", 33F);
+        d("weapon.knights_sword.0.0", 60F); d("weapon.knights_sword.0.1", 65F);
+        d("weapon.knight_sword.0.0", 130F); d("weapon.knight_sword.0.1", 200F);
+        d("weapon.knight_sword.1.0", 40F); d("weapon.knight_sword.1.1", 200F);
+        d("weapon.ember.0.0", 40F); d("weapon.ember.0.1", 150F);
+        d("weapon.roaring_blade_tool.0.0", 30F); d("weapon.roaring_blade_tool.0.1", 100F);
+    }
+
+    /** What one cast on one target comes to, in percent of a real hit, by cooldown in seconds (the table the defaults above were made from). */
+    private static final String TOTALS = "90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)";
     /** Moves whose default has been put in the file once ({@code _defaulted}): a default added later reaches an old file once, and a change to it is kept. */
     private static final java.util.Set<String> DEFAULTED = new java.util.HashSet<>();
     private static final Map<String, Float> SET = new HashMap<>();
@@ -85,18 +129,24 @@ public final class MoveDamage {
             return;
         }
         if (have == null) have = new JsonObject();
-        boolean changed = !Files.exists(file);
+        boolean changed = !Files.exists(file) || !have.has("_defaults_v") || have.get("_defaults_v").getAsInt() < VERSION;
         DEFAULTED.clear();
         if (have.has("_defaulted") && have.get("_defaulted").isJsonArray()) have.getAsJsonArray("_defaulted").forEach(j -> DEFAULTED.add(j.getAsString()));
         else if (Files.exists(file))
             // a file from before the weapons had defaults: the armor's were written with it
             for (String k : DEFAULTS.keySet()) if (k.startsWith("armor.")) DEFAULTED.add(k);
+        boolean older = !have.has("_defaults_v") || have.get("_defaults_v").getAsInt() < VERSION;
         for (String key : keys()) {
             boolean number = have.has(key) && have.get(key).isJsonPrimitive() && have.get(key).getAsJsonPrimitive().isNumber();
             float v = number ? have.get(key).getAsFloat() : -1F;
             if (DEFAULTS.containsKey(key) && DEFAULTED.add(key)) {
                 // its default is new to this file: it replaces "as written", never a value set by hand
                 if (v < 0) v = DEFAULTS.get(key);
+                changed = true;
+            }
+            // a table of defaults from before: the numbers still at -1 or at what it set take the new ones, a hand-set number stays
+            if (older && DEFAULTS.containsKey(key) && (v < 0 || v == OLD.getOrDefault(key, -2F)) && v != DEFAULTS.get(key)) {
+                v = DEFAULTS.get(key);
                 changed = true;
             }
             if (!number) changed = true;
@@ -125,6 +175,7 @@ public final class MoveDamage {
         com.google.gson.JsonArray done = new com.google.gson.JsonArray();
         DEFAULTED.stream().sorted().forEach(done::add);
         out.add("_defaulted", done);
+        out.addProperty("_defaults_v", VERSION);
         Path file = file();
         try {
             Files.writeString(file, GSON.toJson(out));
