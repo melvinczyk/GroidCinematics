@@ -81,7 +81,7 @@ public final class PowerKeys {
 
     private static void thrusters(Minecraft mc, LocalPlayer p, boolean scene) {
         String set = Powers.worn(p);
-        boolean has = set.equals("harbinger");
+        boolean has = set.equals("harbinger") || set.equals("dragon");  // the Harbinger's thrusters; the Infernal Dragon's wings
         if (p.onGround() || p.isInWater() || p.getAbilities().flying || p.isPassenger()) {
             airborne = 0;
             if (++groundTicks > 10) fuel = Math.min(FUEL, fuel + 2F);

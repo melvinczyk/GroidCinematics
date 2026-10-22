@@ -36,4 +36,9 @@ public abstract class ArmorPower {
     public boolean jetpack() {
         return false;
     }
+
+    /** The wearer's animation while the {@link #jetpack} is lit (the Harbinger's hover; the Infernal Dragon's wingbeats). */
+    public String jetLoop() {
+        return "harbinger_hover";
+    }
 }

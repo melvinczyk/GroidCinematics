@@ -29,9 +29,9 @@ final class PowerShots {
         });
         AutoShot.wait(40);
         String env = System.getenv("ARMOR_SETS");
-        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "tremor", "twisted", "ouros", "boros", "enforcer"};
+        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "tremor", "twisted", "sandworm", "dragon", "ouros", "boros", "enforcer"};
         for (String set : sets) {
-            boolean head = set.equals("ouros") || set.equals("boros");
+            boolean head = set.equals("ouros") || set.equals("boros") || set.equals("sandworm");
             if (set.equals("enforcer")) cmd("item replace entity @s armor.head with hadean_breathe:enforcer_hood",
                     "item replace entity @s armor.chest with hadean_breathe:enforcer_chestplate", "item replace entity @s armor.legs with hadean_breathe:enforcer_leggings",
                     "item replace entity @s armor.feet with hadean_breathe:enforcer_boots", "item replace entity @s weapon.mainhand with minecraft:netherite_sword");

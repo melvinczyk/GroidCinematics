@@ -36,6 +36,8 @@ public final class PowerHud {
             Map.entry("nameless", new String[] {"eeeabsmobs:guardian_axe|minecraft:iron_axe", "eeeabsmobs:guardian_core|minecraft:lightning_rod"}),
             Map.entry("realm", new String[] {"eeeabsmobs:buster_gauntlet|minecraft:piston", "eeeabsmobs:skyfall_hammer|minecraft:anvil", "eeeabsmobs:guardian_cube|minecraft:copper_block"}),
             Map.entry("lux", new String[] {"alexscaves:radiant_essence|minecraft:blaze_powder", "alexscaves:tectonic_shard|minecraft:magma_block", "alexscaves:extinction_spear|minecraft:fire_charge", "alexscaves:fissile_core|minecraft:magma_cream"}),
+            Map.entry("sandworm", new String[] {"block_factorys_bosses:sandworm_gauntlet|minecraft:spider_eye", "minecraft:sand", "minecraft:bone"}),
+            Map.entry("dragon", new String[] {"minecraft:blaze_powder", "minecraft:fire_charge", "block_factorys_bosses:dragon_bone|minecraft:bone"}),
             Map.entry("twisted", new String[] {"minecraft:echo_shard", "ydtwo:twisted_shrieker|minecraft:sculk_shrieker", "ydtwo:soul_vomit|minecraft:soul_lantern"}),
             Map.entry("tremor", new String[] {"alexscaves:heavy_bone|minecraft:bone", "alexscaves:raygun|alexscaves:uranium|minecraft:end_rod", "alexscaves:tremorzilla_egg|minecraft:turtle_egg"}),
             Map.entry("enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream"}));
@@ -80,7 +82,7 @@ public final class PowerHud {
             slot(g, mc, marks[s], x + s * step, y, READY[s], TOTAL[s], now, partial, k, s == 1 ? 0xFFE0B850 : 0xFFC8C8DA);
         }
         int ex = x + marks.length * step + 2;
-        if (set.equals("harbinger")) {
+        if (set.equals("harbinger") || set.equals("dragon")) {
             float f = PowerKeys.fuel();
             g.fill(ex, y, ex + 4, y + size, 0xB0101014);
             int fill = Mth.ceil((size - 2) * f);

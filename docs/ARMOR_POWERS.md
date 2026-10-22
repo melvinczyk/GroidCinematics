@@ -56,6 +56,8 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 | Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks); 4th (mouse 5): Primordial Meteor, one great stone on the aimed point | Fire and lava do not hurt |
 | Tremorzilla (green, or charred) | Tail Swipe: a turn on the heel, the tail whipped round, everything within 5 blocks struck and thrown | Atomic Beam: the spines charge (1 s), the jaw drops open and its beam pours from the mouth for 4 s where the wearer looks; burns and irradiates; slowed while it fires | Quake Stomp: a foot raised and brought down, rings of quaking ground out to 9 blocks throw up what stands on it | Radiation (Irradiated, its damage) cannot harm them |
 | Twisted Warden | Sonic Boom: drawn back, then loosed down the line of sight (24 blocks, stops at a wall); the mod's own sonic charge drawn on the client; everything along it struck and thrown back | Roar: reared up, three waves roll out to 12 blocks, each striking what it reaches and leaving it in Darkness, slowed and weakened | Soul Vomit: the maw on the chest pours souls and soul fire for 3 s in a cone where the wearer looks (9 blocks); burns; places no soul vomit | Darkness cannot blind them |
+| Sandworm (head) | Poison Spit: three globs of its poison arc where the wearer looks, each leaving a pool that poisons (its spit and pool drawn as client actors: the pool poisons anything) | Burrow Charge: dives, runs under the ground to the aimed foe (out of reach while under), bursts up in its sand column, throwing everything near | Devour: a lunge, the mouth snapped shut on what is ahead; the bite heals | Poison cannot harm them |
+| Infernal Dragon (red, or burnt to the bone) | Fire Breath: the jaw drops, 3 s cone of fire where the wearer looks; places no fire | Fireball Volley: wings flared, three of its fireballs at the aimed foe (drawn: its own explodes and lights the ground) | Tail Swipe: the Tremorzilla's turn, the tail brought round, everything within 5 blocks thrown | Wings: hold jump in the air to fly (the Harbinger's thruster fuel); fire cannot burn them |
 | Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
 
 **Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
@@ -85,7 +87,7 @@ Guardian's are their mods' own projectile damage, scaled the same way.
 Each move of the armors and the boss weapons has a line in `config/groidcinematics-moves.json` (written the first time, new moves added on later
 runs; `/groid moves reload` reads it again, `/groid moves list` shows what is set). `-1` leaves the move's written numbers (which already scale with the
 wearer's real hit); a number makes **every blow of that move** deal that percent of the wearer's real hit (80 is four fifths of one, 250 two and a half).
-Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash twisted enforcer`) and
+Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash twisted sandworm dragon dragon_bone enforcer`) and
 `weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
 (set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
 
@@ -112,10 +114,10 @@ damage is struck in its place (`Powers.attacked`).
 
 ### Making a set
 
-Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux, Tremorzilla, Twisted Warden) is made at a smithing table from
+Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux, Tremorzilla, Twisted Warden, Sandworm, Infernal Dragon) is made at a smithing table from
 three things: a **piece of netherite armor** of the slot wanted, the boss's **upgrade smithing template** (it always drops when the
 boss falls), and an Apotheosis **Godforged Pearl** (`apotheosis:mythic_material`, already in the game; not dropped by our bosses).
-The Fairkeepers' Ouros and Boros are a helmet only. A template is copied at a crafting table: the template and a **nether star**
+The Fairkeepers' Ouros and Boros and the Sandworm are a helmet only. A template is copied at a crafting table: the template and a **nether star**
 in the middle column with seven **netherite ingots** round them (top row middle the template, centre the star), giving two.
 Recipes are `data/groidcinematics/recipes/<set>_<piece>_smithing.json` and `<set>_upgrade_smithing_template_duplicate.json`, each
 gated on its boss mod, GeckoLib and Apotheosis being loaded. Not exercised in the dev client (Apotheosis is not in it).
@@ -145,6 +147,24 @@ and fangs at the waist, the soul vortex all the way round between them. The arms
 from each shoulder; the legs and boots its legs with the bone toes. Checked with `ARMOR_STEVE=loud` from every side, above and below. The moves use no
 class of the mod (its visuals all hang on its own entity): the sonic charge is its projectile drawn as a client actor, the rest vanilla warden
 sounds and particles and the mod's own soul sounds. The template drops from every Twisted Warden; `ydtwo` is in the dev client (`runtimeOnly`).
+
+### The Sandworm's head and the Infernal Dragon's armor
+
+Built by `python tools/gen_bfb_armor.py sandworm dragon dragon_bone` from Block Factory's Bosses' own Sirok and Ashlord. Both rigs pose their parts
+through turned ancestors, so each cube's rest transform is read from Blockbench itself (MCP on :3000, cached in `tools/.cache/bfb`) and the cube
+set down as one cube with its own turn (`Baked.put`), or, square at rest, handed to `gen_armor.even` (`Flat`) for its saw cuts. Faces the boss
+leaves see-through over the skin (scale gaps, the burnt body's holes) are closed from the nearest solid pixel of the same face (`fill`), only on the
+parts worn right over the skin; the crest's cut-out spikes and the wing membranes are left as they are. Checked with `ARMOR_STEVE=loud` from eight
+sides, top and bottom.
+
+**Sandworm** (a helm only, like the Fairkeepers'): its first segment round the head, its head plate before the face, its four toothed mouth petals
+closed in a cross over it, each on its own hinge (`armorPetalNE/NW/SE/SW`): the renderer parts them as it spits, flings them wide and snaps them shut in
+the bite, and gapes them as it bursts out of the ground. **Infernal Dragon**: its skull over the head, the jaw on its own hinge (`armorJaw`, dropping open
+for the breath and volley); its chest sawn to the front, its wings from the shoulder blades (`armorWingL/R`: folded back as modelled on the ground,
+spread in the air, beating while it flies, flared for the volley); its forelegs whole on the arms, the claws over the fist; its hind thighs and feet;
+its tail in segments (`armorTail1..`) swaying with the leggings as the Tremorzilla's does. The **burnt** look (`dragon_bone_*`) is the same rig's
+second body (its bones ending in 2, the right half of the same texture): same stats and power, reached by the colour-change recipe, never dropped.
+To fix later: the dragon's helm reads too large (the skull block has to be scaled up to cover the skin's hat layer).
 
 ### The Possessed Paladin's three looks
 

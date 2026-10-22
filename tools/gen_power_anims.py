@@ -583,6 +583,70 @@ for _name, _spec in RETARGET.items():
     A[_name] = retargeted(_spec)
 
 
+# ---------------------------------------------------------------- Sirok, the Sandworm (its head worn as a helm)
+# Poison Spit: the head reared back, then thrust out three times as the globs fly, at ticks 8, 12 and 16 (0.40, 0.60, 0.80 s).
+a = Anim(1.3)
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0))
+a.pose(0.3, ease='easeInQuad', torso=(-10, 0, 0), head=(-26, 0, 0), right_arm=(10, 0, 20), left_arm=(10, 0, -20), body_pos=(0, -0.5, 0))
+for t in (0.4, 0.6, 0.8):
+    a.pose(t, ease='easeOutQuad', torso=(14, 0, 0), head=(16, 0, 0), right_arm=(24, 0, 24), left_arm=(24, 0, -24), body_pos=(0, -1, 0))
+    a.pose(t + 0.1, torso=(4, 0, 0), head=(-6, 0, 0), right_arm=(16, 0, 22), left_arm=(16, 0, -22))
+a.rest(1.3)
+A['sandworm_spit'] = a
+
+# Burrow Charge, under: dived into the ground head first, arms ahead of it, the whole wearer sunk out of sight while it runs (loops).
+a = Anim(0.4, loop=True)
+for t, j in ((0, 0), (0.2, 1.5), (0.4, 0)):
+    a.pose(t, ease='linear', body=(70, 0, 0), right_arm=(-170, 0, 8), left_arm=(-170, 0, -8), right_leg=(8, 0, 0), left_leg=(8, 0, 0),
+           body_pos=(0, -34 + j, 0))
+A['sandworm_dive'] = a
+
+# Burrow Charge, out: bursting up out of the ground at tick 6 (0.30 s), arms flung up with the column of sand, then down onto the feet.
+a = Anim(1.3)
+a.pose(0, body=(70, 0, 0), right_arm=(-170, 0, 8), left_arm=(-170, 0, -8), body_pos=(0, -34, 0))
+a.pose(0.3, ease='easeOutQuad', body=(-10, 0, 0), torso=(-14, 0, 0), head=(-20, 0, 0), right_arm=(-160, 0, 30), left_arm=(-160, 0, -30),
+       right_leg=(-10, 0, 4), left_leg=(10, 0, -4), body_pos=(0, 5, 0))
+a.pose(0.7, ease='easeInQuad', body=(0, 0, 0), torso=(10, 0, 0), head=(6, 0, 0), right_arm=(-20, 0, 30), left_arm=(-20, 0, -30), body_pos=(0, -1.5, 0))
+a.rest(1.3)
+A['sandworm_emerge'] = a
+
+# Devour: a lunge, the head driven forward into the bite at tick 5 (0.25 s), arms swept back out of the way.
+a = Anim(0.8)
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+a.pose(0.1, ease='easeInQuad', torso=(-8, 0, 0), head=(-20, 0, 0), right_arm=(20, 0, 20), left_arm=(20, 0, -20))
+a.pose(0.25, ease='easeOutQuad', torso=(30, 0, 0), head=(10, 0, 0), right_arm=(50, 0, 26), left_arm=(50, 0, -26), right_leg=(-24, 0, 4),
+       left_leg=(20, 0, -4), body_pos=(0, -1.5, 0))
+a.rest(0.8)
+A['sandworm_bite'] = a
+
+# ---------------------------------------------------------------- Ashlord, the Infernal Dragon
+# Fire Breath: leaned into it, the head held on the aim against the lean so the fire leaves the mouth where the wearer looks (loops for its 3 s).
+a = Anim(0.4, loop=True)
+for t, j in ((0, 0), (0.1, 1), (0.2, -1), (0.3, 0.5), (0.4, 0)):
+    a.pose(t, ease='linear', torso=(16 + j, 0, 0), head=(-16 + j * 0.5, 0, 0), right_arm=(30, 0, 34 + j), left_arm=(30, 0, -34 - j),
+           right_leg=(-18, 0, 6), left_leg=(16, 0, -6), body_pos=(0, -1, 0))
+A['dragon_breath'] = a
+
+# Fireball Volley: reared up with the wings flared, then the head snapped forward with each of the three fireballs, at ticks 10, 14 and 18.
+a = Anim(1.5)
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0))
+a.pose(0.4, ease='easeInQuad', torso=(-14, 0, 0), head=(-24, 0, 0), right_arm=(-30, 0, 60), left_arm=(-30, 0, -60), body_pos=(0, 0.5, 0))
+for t in (0.5, 0.7, 0.9):
+    a.pose(t, ease='easeOutQuad', torso=(12, 0, 0), head=(14, 0, 0), right_arm=(-10, 0, 55), left_arm=(-10, 0, -55), body_pos=(0, -0.8, 0))
+    a.pose(t + 0.1, torso=(2, 0, 0), head=(-8, 0, 0), right_arm=(-20, 0, 58), left_arm=(-20, 0, -58))
+a.rest(1.5)
+A['dragon_volley'] = a
+
+# Tail Swipe: the Tremorzilla's turn on the heel, its tail brought round; it lands at tick 8 (0.40 s).
+A['dragon_swipe'] = A['tremor_swipe']
+
+# Flight: laid forward along the wingbeats, arms back, legs trailing, rising and falling with each beat (loops while the wings carry them).
+a = Anim(0.5, loop=True)
+for t, j in ((0, 0), (0.25, 1.5), (0.5, 0)):
+    a.pose(t, ease='easeInOutSine', body=(38, 0, 0), head=(-34, 0, 0), right_arm=(24, 0, 18), left_arm=(24, 0, -18), right_leg=(12, 0, 3),
+           left_leg=(16, 0, -3), body_pos=(0, j, 0))
+A['dragon_fly'] = a
+
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}
     for name, anim in A.items():

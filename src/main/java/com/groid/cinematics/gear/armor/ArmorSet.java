@@ -38,8 +38,8 @@ public record ArmorSet(String id, String mod, ResourceLocation boss, ResourceLoc
     }
 
     /** The sets that are another set's looks: the Possessed Paladin's armor in Orion's and in the Paladin of Justice's colours, the Tremorzilla's
-     * charred. They share its power. */
-    private static final java.util.Map<String, String> LOOKS = java.util.Map.of("orion", "paladin", "holy", "paladin", "tremor_ash", "tremor");
+     * charred, the Infernal Dragon's burnt to the bone. They share its power. */
+    private static final java.util.Map<String, String> LOOKS = java.util.Map.of("orion", "paladin", "holy", "paladin", "tremor_ash", "tremor", "dragon_bone", "dragon");
 
     /** The set whose power this one has (itself, unless it is another set's look). */
     public String power() { return LOOKS.getOrDefault(id, id); }

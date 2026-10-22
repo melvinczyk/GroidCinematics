@@ -60,7 +60,13 @@ public final class GroidArmors {
             new ArmorSet("tremor", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
             new ArmorSet("tremor_ash", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false),
             // the Twisted Warden's jaws, maw, arms and legs (tools/gen_twisted_armor.py)
-            new ArmorSet("twisted", "ydtwo", new ResourceLocation("ydtwo", "twisted_warden"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true));
+            new ArmorSet("twisted", "ydtwo", new ResourceLocation("ydtwo", "twisted_warden"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
+            // Sirok the Sandworm's head, worn as a helm (tools/gen_bfb_armor.py sandworm)
+            new ArmorSet("sandworm", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "sandworm"), NETHERITE, 45, APEX, TOUGHNESS, 0.1F, 0.3F, false, true, true),
+            // Ashlord the Infernal Dragon's skull, wings, forelegs, hind legs and tail (tools/gen_bfb_armor.py dragon), and its second body,
+            // burnt to the bone (dragon_bone): the same stats and power, reached by the transform recipe, never dropped
+            new ArmorSet("dragon", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "infernal_dragon"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
+            new ArmorSet("dragon_bone", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "infernal_dragon"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();
