@@ -63,6 +63,10 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_HARD;
+    public static final ForgeConfigSpec.BooleanValue DRAGON;
+    public static final ForgeConfigSpec.DoubleValue DRAGON_HEALTH;
+    public static final ForgeConfigSpec.DoubleValue DRAGON_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue DRAGON_WAKE_RANGE;
     public static final ForgeConfigSpec.DoubleValue AZAZEL_WARD;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TITHE;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
@@ -285,6 +289,14 @@ public final class CineConfig {
         AZAZEL_TITHE = b.comment("The Tithe: a telegraphed blow that also wears down the armour it hits (\"every blade you break gives my power back as dust\"). Off by default; it costs players gear.")
                 .define("azazel_tithe", false);
         AZAZEL_WARD = b.comment("Damage the Chariot takes while any of his statues stand (1 = no ward).").defineInRange("azazel_ward", 0.5, 0.05, 1.0);
+        b.pop();
+        b.push("minecraft");
+        DRAGON = b.comment("The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),",
+                        "then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.")
+                .define("dragon", true);
+        DRAGON_HEALTH = b.comment("The dragon's health.").defineInRange("dragon_health", 4000.0, 200.0, 1.0E6);
+        DRAGON_DAMAGE = b.comment("Every dragon move's damage is multiplied by this.").defineInRange("dragon_damage", 1.0, 0.05, 50.0);
+        DRAGON_WAKE_RANGE = b.comment("How near a player must come to the sleeping dragon to wake it, in blocks.").defineInRange("dragon_wake_range", 20.0, 6.0, 80.0);
         b.pop();
         b.push("dungeonnowloading");
         FAIRKEEPERS = b.comment("The Fairkeepers, Boros and Ouros: the Duel of Duality (a Serpent Caller woken, by the Redstone Idol or any other way).")

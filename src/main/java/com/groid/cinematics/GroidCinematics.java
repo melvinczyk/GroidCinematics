@@ -72,6 +72,8 @@ public final class GroidCinematics {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.client.LoreQuotes.class);
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.lore.client.LoreTooltips::onTooltip);
         });
+        com.groid.cinematics.dragon.GroidDragon.init(bus);
+        if (ModList.get().isLoaded("betterendisland")) com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.compat.alexscaves.AlexCavesCompat.init(bus);
