@@ -1947,7 +1947,7 @@
 2	GroidPhase
 1	GroidPilgrim
 3	GroidPlinth
-4	GroidPowerHits
+3	GroidPowerHits
 2	GroidPowerMove
 2	GroidPowerOf
 1	GroidPowerWritten
@@ -4851,7 +4851,7 @@
 1	_ward2.png
 1	_white
 1	_yellow
-20	a
+17	a
 9	a 
 1	a Pursuer
 1	a Zombie
@@ -11833,7 +11833,7 @@
 1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
-4	t
+1	t
 1	tTicks
 2	t_bow1
 2	t_bow2
@@ -12666,7 +12666,7 @@
 7	vx
 7	vy
 7	vz
-5	w
+3	w
 1	w wisp
 2	w:
 3	w_allow

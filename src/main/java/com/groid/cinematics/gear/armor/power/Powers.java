@@ -308,52 +308,20 @@ public final class Powers {
     }
 
     private static boolean MOVE_HIT;
-    private static final String HITS = "GroidPowerHits";
-    private static final int HITS_KEPT = 8, HITS_FOR = 20 * 60 * 5;
 
     /**
-     * The wearer's real hit: what their blows actually come to, after every buff, enchantment, affix and critical, since that is what a blow is when it lands
-     * (it is read last in line, see {@link #swung}). The middle one of their last few blows in the past five minutes, so one critical or one feeble tap does
-     * not move it. A wearer who has struck nothing lately is taken at their attack damage and the enchantments on what they hold.
+     * The wearer's real hit: a swing with what they hold, as the game computes it before anything lands: their attack damage (Strength, curios, gear and
+     * Apotheosis attributes included) and the held item's enchantments. A move's blow is struck as the wearer's own attack, so every mod that amplifies a
+     * hit (affixes, curios, relics) amplifies it on landing, as it would a swing. Nothing is remembered between blows.
      */
     public static float realHit(Player p) {
-        long now = p.level().getGameTime();
-        List<Float> seen = new java.util.ArrayList<>();
-        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag h = list.getCompound(i);
-            if (now - h.getLong("t") < HITS_FOR) seen.add(h.getFloat("a"));
-        }
-        if (!seen.isEmpty()) {
-            java.util.Collections.sort(seen);
-            return seen.get(seen.size() / 2);
-        }
-        var held = p.getMainHandItem();
         return (float) (p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
-                + net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(held, net.minecraft.world.entity.MobType.UNDEFINED));
+                + net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(p.getMainHandItem(), net.minecraft.world.entity.MobType.UNDEFINED));
     }
 
-    /**
-     * The real hit of a boss weapon ({@code item} its id's path): the middle one of the wearer's last few swings with it in the past five minutes, every buff
-     * in them, as {@link #realHit} is for every blow. None lately: their attack damage and the enchantments with it in hand, or their real hit if it is not.
-     */
+    /** A boss weapon's real hit: what the wearer's swing with what they hold comes to (the weapon's own attack damage when it is in hand). */
     public static float weaponHit(Player p, String item) {
-        long now = p.level().getGameTime();
-        List<Float> seen = new java.util.ArrayList<>();
-        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag h = list.getCompound(i);
-            if (now - h.getLong("t") < HITS_FOR && h.getString("w").equals(item)) seen.add(h.getFloat("a"));
-        }
-        if (!seen.isEmpty()) {
-            java.util.Collections.sort(seen);
-            return seen.get(seen.size() / 2);
-        }
-        var held = p.getMainHandItem();
-        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem());
-        if (id == null || !id.getPath().equals(item)) return realHit(p);
-        return (float) (p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
-                + net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(held, net.minecraft.world.entity.MobType.UNDEFINED));
+        return realHit(p);
     }
 
     /**
@@ -368,25 +336,6 @@ public final class Powers {
 
     private static boolean ownMove(Entity direct) {
         return direct != null && direct.getPersistentData().hasUUID(OWN);
-    }
-
-    /** The wearer's own blows (a swing, an arrow or trident of theirs), last in line so every multiplier is in them: remembered for {@link #realHit}. */
-    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
-    public static void swung(LivingHurtEvent e) {
-        if (MOVE_HIT || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0F || e.getEntity() == p) return;
-        Entity direct = e.getSource().getDirectEntity();
-        boolean swing = e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && direct == p;
-        boolean shot = direct instanceof net.minecraft.world.entity.projectile.Projectile && direct != p && !ownMove(direct);
-        if (!swing && !shot) return;
-        var list = p.getPersistentData().getList(HITS, net.minecraft.nbt.Tag.TAG_COMPOUND);
-        CompoundTag h = new CompoundTag();
-        h.putFloat("a", e.getAmount());
-        h.putLong("t", p.level().getGameTime());
-        // a swing with a boss weapon is also that weapon's real hit (weaponHit)
-        if (swing && com.groid.cinematics.gear.weapon.Weapons.art(p.getMainHandItem()) != null) h.putString("w", com.groid.cinematics.gear.weapon.Weapons.id(p.getMainHandItem()).getPath());
-        list.add(h);
-        while (list.size() > HITS_KEPT) list.remove(0);
-        p.getPersistentData().put(HITS, list);
     }
 
     /** Legendary Monsters' own damage types (its ghosts: the blades, shields, pillars and daggers). */
@@ -407,7 +356,9 @@ public final class Powers {
         Entity direct = src.getDirectEntity();
         Player w = null;
         if (direct != null && !(direct instanceof Player) && ownMove(direct)) w = e.getEntity().level().getPlayerByUUID(direct.getPersistentData().getUUID(OWN));
-        else if (src.getEntity() instanceof Player pl && !src.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && POWERS.containsKey(worn(pl))) w = pl;
+        // the wearer's own arrows, tridents and thrown things are their real hit (swung), never a move's: scaled again, and remembered scaled, they would grow every shot
+        else if (src.getEntity() instanceof Player pl && !src.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && direct != pl
+                && !(direct instanceof net.minecraft.world.entity.projectile.Projectile) && POWERS.containsKey(worn(pl))) w = pl;
         if (w == null || !isFoe(w, e.getEntity())) return;
         String move = direct != null && direct.getPersistentData().contains(MOVE) ? direct.getPersistentData().getString(MOVE) : activeMove(w);
         float amount = e.getAmount();
