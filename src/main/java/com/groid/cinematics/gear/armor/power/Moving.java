@@ -14,10 +14,11 @@ public final class Moving {
 
     private static final Map<Integer, Move> MOVES = new HashMap<>();
     /** How long the moves that end by themselves last (ticks); a looping one lasts until it is stopped. */
-    private static final Map<String, Integer> LENGTH = Map.of("harbinger_barrage", 30, "ouros_cast", 20, "ouros_storm", 50, "boros_volley", 16,
-            "helvar_nova", 40, "realm_smash", 200, "tremor_swipe", 20, "tremor_charge", 24, "tremor_stomp", 26);
+    private static final Map<String, Integer> LENGTH = Map.ofEntries(Map.entry("harbinger_barrage", 30), Map.entry("ouros_cast", 20),
+            Map.entry("ouros_storm", 50), Map.entry("boros_volley", 16), Map.entry("helvar_nova", 40), Map.entry("realm_smash", 200), Map.entry("tremor_swipe", 20),
+            Map.entry("tremor_charge", 24), Map.entry("tremor_stomp", 26), Map.entry("twisted_sonic", 26), Map.entry("twisted_roar", 48));
     private static final java.util.Set<String> LOOPS = java.util.Set.of("harbinger_laser", "harbinger_hover", "boros_breath", "nameless_laser", "enforcer_spin",
-            "tremor_beam");
+            "tremor_beam", "twisted_vomit");
 
     private Moving() {}
 

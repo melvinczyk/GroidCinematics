@@ -55,6 +55,7 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 | Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | |
 | Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks); 4th (mouse 5): Primordial Meteor, one great stone on the aimed point | Fire and lava do not hurt |
 | Tremorzilla (green, or charred) | Tail Swipe: a turn on the heel, the tail whipped round, everything within 5 blocks struck and thrown | Atomic Beam: the spines charge (1 s), the jaw drops open and its beam pours from the mouth for 4 s where the wearer looks; burns and irradiates; slowed while it fires | Quake Stomp: a foot raised and brought down, rings of quaking ground out to 9 blocks throw up what stands on it | Radiation (Irradiated, its damage) cannot harm them |
+| Twisted Warden | Sonic Boom: drawn back, then loosed down the line of sight (24 blocks, stops at a wall); the mod's own sonic charge drawn on the client; everything along it struck and thrown back | Roar: reared up, three waves roll out to 12 blocks, each striking what it reaches and leaving it in Darkness, slowed and weakened | Soul Vomit: the maw on the chest pours souls and soul fire for 3 s in a cone where the wearer looks (9 blocks); burns; places no soul vomit | Darkness cannot blind them |
 | Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
 
 **Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
@@ -84,7 +85,7 @@ Guardian's are their mods' own projectile damage, scaled the same way.
 Each move of the armors and the boss weapons has a line in `config/groidcinematics-moves.json` (written the first time, new moves added on later
 runs; `/groid moves reload` reads it again, `/groid moves list` shows what is set). `-1` leaves the move's written numbers (which already scale with the
 wearer's real hit); a number makes **every blow of that move** deal that percent of the wearer's real hit (80 is four fifths of one, 250 two and a half).
-Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash enforcer`) and
+Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash twisted enforcer`) and
 `weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
 (set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
 
@@ -111,7 +112,7 @@ damage is struck in its place (`Powers.attacked`).
 
 ### Making a set
 
-Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux) is made at a smithing table from
+Every boss set (Harbinger, Roaring, Possessed Paladin, Helvar, Ouros, Boros, Nameless, Realm, Lux, Tremorzilla, Twisted Warden) is made at a smithing table from
 three things: a **piece of netherite armor** of the slot wanted, the boss's **upgrade smithing template** (it always drops when the
 boss falls), and an Apotheosis **Godforged Pearl** (`apotheosis:mythic_material`, already in the game; not dropped by our bosses).
 The Fairkeepers' Ouros and Boros are a helmet only. A template is copied at a crafting table: the template and a **nether star**
@@ -132,6 +133,18 @@ with Alex's Caves' own beam render type, textures and end model. The **charred**
 (`textures/entity/tremorzilla/tremorzilla_ash`), the same stats and power, reached by the colour-change recipe (one piece alone in the grid), never
 dropped. Item icons are renders of each piece (`tools/bb_icons.py`). Drafts are checked with `ARMOR_STEVE=loud`: the preview player's second
 skin layer in magenta, so any gap shows.
+
+### The Twisted Warden's armor
+
+Built by `python tools/gen_twisted_armor.py` from Yazz's Dungeons: The Sequel's own Twisted Warden (`ydtwo`; its Java `TwistedWardenModel`
+converted by `java_model_geo.py` into `tools/.cache/ydtwo`), every part at one even scale (`gen_armor.even`), every face its own texture and glow.
+The helm is its hide over the head with its jaws closed over the face: upper fangs over the brow, lower fangs over the chin, its soul vortex (the swirl
+it holds in its maw) glowing in the slit between them; a crown of its bone fingers leaning back, and its curled tendrils (the last frame of its attack
+tendril, flat planes) swept back from either side. The chest is its maw held open: the upper jaw with the ribcage and spine on the back, the lower jaw
+and fangs at the waist, the soul vortex all the way round between them. The arms are its arms sawn to the forearm and fist, its bone fingers splayed
+from each shoulder; the legs and boots its legs with the bone toes. Checked with `ARMOR_STEVE=loud` from every side, above and below. The moves use no
+class of the mod (its visuals all hang on its own entity): the sonic charge is its projectile drawn as a client actor, the rest vanilla warden
+sounds and particles and the mod's own soul sounds. The template drops from every Twisted Warden; `ydtwo` is in the dev client (`runtimeOnly`).
 
 ### The Possessed Paladin's three looks
 

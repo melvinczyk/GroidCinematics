@@ -58,7 +58,9 @@ public final class GroidArmors {
             // the Tremorzilla's own head, hide, spines and tail (tools/gen_armor.py tremor), and the same charred grey as it is in its second
             // phase (tremor_ash): the same stats and power, reached by the transform recipe, never dropped
             new ArmorSet("tremor", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
-            new ArmorSet("tremor_ash", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false));
+            new ArmorSet("tremor_ash", "alexscaves", new ResourceLocation("alexscaves", "tremorzilla"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false),
+            // the Twisted Warden's jaws, maw, arms and legs (tools/gen_twisted_armor.py)
+            new ArmorSet("twisted", "ydtwo", new ResourceLocation("ydtwo", "twisted_warden"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

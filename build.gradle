@@ -93,6 +93,8 @@ dependencies {
     runtimeOnly fg.deobf("local:benstitans:${benstitans_version}")
     // its model and glow, for the Drowned Father's eyes (compat/benstitans/client/DagonEyes; used only when Ben's Titans is installed)
     compileOnly fg.deobf("local:benstitans:${benstitans_version}")
+    // Yazz's Dungeons: The Sequel (the Twisted Warden, whose armor we make): dev client only, found by registry name
+    runtimeOnly fg.deobf("local:ydtwo:${ydtwo_version}")
     // Summoner Scrolls (the bearer's five spectral summons): dev client only, found by registry name
     runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says

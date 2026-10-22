@@ -519,6 +519,37 @@ a.pose(0.9, torso=(24, 0, 0), right_arm=(-12, 0, 38), left_arm=(-12, 0, -38), bo
 a.rest(1.3)
 A['tremor_stomp'] = a
 
+# ---------------------------------------------------------------- the Twisted Warden
+# Sonic Boom: drawn back, the chest swelling, the head thrown back; then thrown forward at tick 14 (0.70 s), arms flung back, the boom loosed.
+a = Anim(1.3)
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+a.pose(0.6, ease='easeInQuad', torso=(-16, 0, 0), head=(-24, 0, 0), right_arm=(-30, 0, 50), left_arm=(-30, 0, -50), right_leg=(-8, 0, 4),
+       left_leg=(10, 0, -4), body_pos=(0, -0.5, 0))
+a.pose(0.75, ease='easeOutQuad', torso=(22, 0, 0), head=(-12, 0, 0), right_arm=(40, 0, 24), left_arm=(40, 0, -24), right_leg=(-18, 0, 6),
+       left_leg=(18, 0, -6), body_pos=(0, -1.2, 0))
+a.pose(1.0, torso=(18, 0, 0), head=(-10, 0, 0), right_arm=(36, 0, 22), left_arm=(36, 0, -22), body_pos=(0, -1, 0))
+a.rest(1.3)
+A['twisted_sonic'] = a
+
+# Roar: hunched, then reared up with the arms flung wide and the maw thrust out, roaring from tick 12 (0.60 s) to tick 40, shaking with it.
+a = Anim(2.4)
+a.pose(0, torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+a.pose(0.45, ease='easeInQuad', torso=(24, 0, 0), head=(20, 0, 0), right_arm=(-20, 0, 20), left_arm=(-20, 0, -20), body_pos=(0, -1.5, 0),
+       right_leg=(-12, 0, 4), left_leg=(12, 0, -4))
+for i, t in enumerate((0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0)):
+    j = 1.5 if i % 2 else -1.5
+    a.pose(t, ease='linear' if i else 'easeOutQuad', torso=(-14 + j, 0, 0), head=(-26 + j, 0, 0), right_arm=(-60, 0, 95 + j), left_arm=(-60, 0, -95 - j),
+           right_leg=(-10, 0, 8), left_leg=(10, 0, -8), body_pos=(0, 0, 0))
+a.rest(2.4)
+A['twisted_roar'] = a
+
+# Soul Vomit: the maw on the chest turned on them: leaned forward, braced, arms held back out of its way (loops for its 3 s).
+a = Anim(0.4, loop=True)
+for t, j in ((0, 0), (0.1, 1), (0.2, -1), (0.3, 0.5), (0.4, 0)):
+    a.pose(t, ease='linear', torso=(24 + j, 0, 0), head=(-20 + j * 0.5, 0, 0), right_arm=(40, 0, 26 + j), left_arm=(40, 0, -26 - j),
+           right_leg=(-22, 0, 6), left_leg=(20, 0, -6), body_pos=(0, -1.4, 0))
+A['twisted_vomit'] = a
+
 # ---------------------------------------------------------------- the Paladin's blades: his own clips, retargeted (paladin_retarget.py)
 # name: ([(his clip class, field, from s, to s)], speed over his pace, seconds the last frame is held). The server's beats for each move are
 # his own ticks divided by the speed (see SoulGreatSwordArt, KnightSwordArt). Each clip runs as long as his goal for it does.
