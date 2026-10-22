@@ -101,80 +101,110 @@ Server-wide, once (the first kill), 20-30 s, filmed per player where they stand 
 4. Under the player's feet (camera down through the ground): roots lit green in the stone. One, then a web. *The roots remember.*
 5. The Wisp's thank-you scene plays here (age doc Q1: this is the stronger place for it; Helvar and Azazel both gone, it can finally breathe).
 
-### 2.3 Transformation 1 — The Loosing (gems in the world)
+### 2.3 The real problem: square one for gods
 
-- **Gem-fed beasts (lore? names).** Ordinary mobs now spawn carrying a loose gem: they glow its colour and carry one of Fallen's ready `entity_affixes`
-  matched to the gem (phase, undying, shadow_step, soul_drain, colossus...). Kill it, the gem drops. The rarer the affix, the further from spawn.
-- **Drinkers.** A few named, hunted beasts per region that have swallowed many gems and grown (bigger model, gilded cracks): the Frontier's Wandering
-  Colossus (POST_AZAZEL §4.6) is the top of this.
-- **"It will not let go of you either" — the cost (lore?).** Each Artifact+ item carries **Grip**. Too much Grip worn and the old cult's ghosts find you:
-  at dawn a **Grasping** (a hollow, faceless Believer) comes to take one item's gem back. Fight it off, or give a gem up willingly at a **Root shrine**
-  (§2.5) for a reward from the Grown. This is the age doc's "giving gems back" (Provenance / the Unbinding), finally with a reason.
+What the owner wants (2026-10-22): after Azazel the world should feel **new**, and exploring it should feel like day one again, for players who do 100k a
+blow, wear 2,000 armour, have 150 health, super speed, relics and artifacts. The three new tiers and 30+ gems (Apothic Additions, Fallen Gems & Affixes)
+land at the same moment.
 
-### 2.4 Transformation 2 — The cult without a head
+Square one is not low numbers. It is: **you don't know the map, your usual answers don't work, you need things you don't have, and dying costs something.**
+None of that needs a nerf. Each idea below attacks one of the four, and the strongest plan stacks several.
 
-Azazel's hands keep grasping (*"it never let go"*). The cult **splinters** rather than vanishing:
-
-- **The Gilded remnant**: Gilded Golems and Gehinnom Guards with no one to obey, sitting on the old altar sites, defending the gold. Loot pinatas with teeth.
-- **The Heir** (if still alive) becomes the remnant's leader, and its Sanctums the last cult strongholds: this pushes players to Ignis (*Ignis last*).
-- **The Bowed.** A player who chose **Bow** at the True Azazel and wore his wreath: after his death the wreath turns to ash and the quota stops. They are
-  given a short scene of their own (lore?): the hand that came down over them is gone. A one-time choice they made is remembered by the world.
-- **Freed villages**: converted villages wake without their faith; their villagers sell the cult's relics cheap. A small, human payoff.
-
-### 2.5 Transformation 3 — The roots remember (the Grown return)
-
-The bible says the Grown stay quiet (II.7.3). This is the moment they stop, very slightly. Everything here is **(lore?)**.
-
-- **Rootlight.** Deep caves and the Maze grow lit roots. Under them, **Root Shrines** (Grown-made, no words): kneel and offer a loose gem, a Grip-heavy item's
-  gem, or a cult relic; get seasonal blessings. The *opposite* of the Tithe: you give, the world gives back. Azazel took; the Grown tend.
-- **The seasons tighten.** Serene Seasons is the cycle: after Azazel, a season change becomes a small world event (the Serpents' turn), and some content
-  only exists in one season or between day and night (Day and Night are the Serpents).
-- **Fairkeepers and the Grown's guardians** become more watchful: the Grown are testing the player, the thief who now holds Azazel's power. This is the
-  bible's question, asked by the world: *keep the cycle, or take the seat?*
-- The thread ends at Papon's door (bible §10). Ignis first: his *"tell him the sky is still broken"* is the last message before Papon.
-
-### 2.6 Transformation 4 — The Mythic watch
-
-*"They are awake. And they are looking at you."*
-- Every Mythic boss gets a **sign** in the world, Obliterator-style (it already has a watch): the Immortal's runes in the sky near its hall, the Monstrosity's
-  eye opening in lava, the Ender Guardian's... Ward Awakening (II.5.6) is the start of this; each sign grows until that Mythic is fought.
-- They **hunt the Open-Handed** first (§1.4.2): the player who paid tithes is the one they look at.
-
-### 2.7 Transformation 5 — His mind, ours (Memories)
-
-Already designed in POST_AZAZEL §5. The tie-in: Remembrance Stones appear on the **sites of the old altars**: where the cult called power into the world,
-his memories surface. That puts Memories on the map the Closed Door already drew.
-
-### 2.8 How it unfolds (so the world changes over weeks, not in one frame)
-
-| Week-ish | Server state | What changes |
+| Day-one feeling | What took it away | How to give it back |
 |---|---|---|
-| Day 1 | Azazel dead | The moment (§2.2). Cult falls. Gold drains. Rootlight in the Maze. |
-| First days | 3a | Gem-fed beasts begin; Remembrance Stones at altar sites; Mythic signs start. |
-| After a Mythic falls | 3a | Each Mythic down: its sign goes out, a Root Shrine near its arena lights (the Grown acknowledge it). |
-| Ignis falls | 3b | Sanctum candles cold for good; the remnant cult has nowhere to stand; the seasons event begins. |
-| Papon | 3c | The Writ. The bible's ending. |
+| The map is unknown | everything is explored and waypointed | new land (§2.4) |
+| Your answers don't work | 100k dps one-shots everything | rules that ignore stats (§2.5) |
+| You need things you don't have | they have everything | a new, local economy (§2.6) |
+| Dying costs something | gear is safe, travel is instant | stakes in the new land only (§2.7) |
+
+### 2.4 New land (the map is unknown)
+
+*"Beneath the maze... the roots remember."* When his hand opens, what he held under it is let go. Three ways to make new land, from cheapest to biggest:
+
+1. **The world grows past its edge (lore?: the land he held, released).** Add a terrain mod (Tectonic / Terralith-class) at the update. Every chunk not yet
+   generated comes out in the new shape; old bases are untouched. A world border (or the existing 25k Frontier ring) expands at Azazel's death. Cost: one
+   mod and a border change. Weakness: same blocks, same mobs, only new shapes.
+2. **The Underroot (lore?): a new dimension under the world.** The roots the Grown tend, entered through the Maze floor where Azazel fell (the camera already
+   goes there in his death scene). Huge vertical caverns of lit roots, an underground sky, its own biomes, mobs and structures. Nothing there has a waypoint,
+   no one has been there, and it is where the new tiers and gems are *from* (he took the power at the root: it is still down there, loose).
+3. **Both, in sequence.** The Underroot first (week one), and its deeper layers or the surface border expansion opened as server milestones (the Pilgrim's
+   Road, POST_AZAZEL §4.9).
+
+Recommended: **the Underroot**. It is the one that is *Azazel's* story, it can have its own rules (§2.5) without touching the Overworld, and it is where a
+fresh map, fresh mobs and fresh loot all live together.
+
+### 2.5 Rules that ignore stats (your answers don't work)
+
+Inside the new land only. Every rule is fiction first, never a debuff screen.
+
+- **Gems go quiet.** *"Every gem you carry is a piece of me."* Down at the root, his power doesn't answer: socketed gems and affixes are dim until
+  **attuned** (§2.6). Base stats stay. This is the one honest nerf, and the fiction makes it the point: the player is back to their own hands.
+- **Darkness and air.** The deep is dark and its air is thin: no light but what you carry or build (Root lanterns), and a breath meter that armour cannot
+  help. Health 150 matters again; 2,000 armour does nothing to suffocation or a fall.
+- **Speed is a liability.** Root-mire, webs, collapsing roofs, crevasses with no bottom; elytra fail under a low ceiling. Fast players fall into things.
+  Sound draws the Hungers (below).
+- **No map you didn't make.** The minimap and waypoints don't work below (compasses spin in the roots). Players chart it with paper maps, cairns and
+  ropes, and share them. The pack's teleporters, homes and waystones don't reach it: you walk in, you walk out.
+- **Hungers (lore?: the loose power, gone feral).** The new land's mobs are not stronger, they are *different*: Hollows that take damage only on a weak point
+  (POST_AZAZEL §4.4), packs linked by kill order, things that feed on gem light and run from darkness, ambushers that only show in your own light. The
+  answer is knowledge and order, not damage. Fallen's `entity_affixes` dress them.
+- **Damage that counts.** Their blows ignore armour (`minecraft:bypasses_armor`, as the cult's workings already do), and every boss down there is capped per
+  blow (`DamageCaps`), so 100k and 1k hit the same.
+
+### 2.6 A new economy (you need things you don't have)
+
+- **Attunement.** Each gem or affix wakes in the Underroot only after it is attuned at a **Root Shrine** with things found down there (root amber, lit
+  sap, ash). Players start their gems over one at a time. Choosing *which* gem to wake first is the new build decision.
+- **The new tiers live there.** Artifact, Heirloom, Esoteric and Fabled gear and materials drop only in the new land (close the cheap faucets: POST_AZAZEL §7).
+  Old gear is not worse, it just can't reach the new rolls. The 30+ new gems are found as raw stones in the roots and cut at shrines.
+- **Base-building again.** A home in the dark needs light, air (a breathable bubble around a shrine) and a cleared perimeter. The first settlement of the
+  server down there is an event. Supplies from above are useful but limited (only what you carry in).
+- **New tools, not new numbers.** Rope, lanterns, air flasks, root picks, maps: crafted from local materials. The first hour down there is gathering, as on
+  day one.
+
+### 2.7 Stakes (dying costs something)
+
+- **Death in the Underroot keeps something.** Your body's gems stay where you fell, held by the roots (*"It will not let go of you either"*): go back and
+  take them. A corpse run, the oldest square-one feeling there is. Gear itself is never lost.
+- **Expeditions.** Air and light are finite; going deeper means planning a trip, not a sprint. Co-op makes it easier (one carries light, one maps).
+- **The deep gets worse.** Each layer down: darker, thinner air, stranger Hungers, better tiers. The descent is the new progression bar.
+
+### 2.8 The other threads, as they fit this
+
+- **The cult without a head**: the Gilded remnant guards gold at old altar sites in the Overworld; the Bowed see their wreath turn to ash. Small, above
+  ground, while the real game is below.
+- **Memories** (POST_AZAZEL §5): Remembrance Stones are found in the Underroot, so his mind is reached through the new land.
+- **The Mythic** (*"they are looking at you"*): signs above ground; their keys or weaknesses found below.
+- **The Grown**: the Underroot is theirs. They don't speak (bible II.7.3); the shrines and the cycle are how they answer. The deepest layer is the road to
+  Papon's Serpents.
+
+### 2.9 The moment, revised
+
+The world event of §2.2 ends on the Maze floor splitting under Azazel's body and the lit roots below. The first player through it, a server first, opens
+the Underroot for everyone.
 
 ---
 
 ## Part 3. Build order (proposal)
 
-1. **Server-wide Apex ledger** + the Chariot excluded + numeral reads it (blocks everything in Part 1).
-2. Movement thresholds (`OpenHand.movement()`) gating existing chances (pilgrims, caravans, callings) and the four world moments.
-3. Azazel's count lines + Wisp answers + (later) Pilgrim Notes.
-4. The Door (all altars ring at the last Apex).
-5. Tithe Collectors, Underzealot tunnels, converted villages (pick).
-6. Post-Azazel: the world moment (§2.2) and the cult falling world-wide.
-7. Gem-fed beasts (Fallen affixes; datapack-heavy, low risk).
-8. Rootlight + Root Shrines + Grip.
-9. Mythic signs. Then POST_AZAZEL's Memories / Frontier on their own plan.
+1. **Server-wide Apex ledger** (decided 2026-10-22) + the Chariot excluded + the numeral reads it.
+2. Movement thresholds gating existing chances; the four world moments; Azazel's milestone lines (decided: first, half, last); the Door.
+3. Tithe Collectors, Underzealot tunnels, converted villages (pick).
+4. The death moment (§2.2) with the Wisp's thank-you (decided: at Azazel's death).
+5. The new land: prototype one layer of the Underroot with darkness, air, no map, gems quiet, one Hunger, one shrine. Playtest with a full-power player before
+   anything else is built down there.
+6. Attunement and the new tiers' drops; then deeper layers, Memories and the Mythic signs.
+
+## Decided (2026-10-22)
+
+- Apex gate is **server-wide**: anyone's kill counts.
+- Azazel speaks typed lines at **milestones** only (first after Helvar, half, last).
+- The Wisp's thank-you scene plays at **Azazel's death**.
+- After Azazel the goal is **square one**: a new world to explore, and rules that make their power not the answer.
 
 ## Open questions
 
-1. Apex gate: server-wide (anyone's kill counts) or must every player personally fell every Apex?
-2. Azazel counting each Apex death in text: yes / no / Wisp only.
-3. Post-Azazel direction: lean into the Grown returning (roots, shrines, seasons) as the road to Papon, or keep the Grown silent?
-4. Grip (power costs the holder, gems can be given back): yes / no.
-5. Wisp thank-you scene: at Azazel's death (proposed) or end of the Entered.
-
-Answers go back into this file and, where canon, the bible.
+1. New land: the Underroot dimension, terrain past the border, or both?
+2. Gems quiet until attuned in the new land: acceptable, or must gear stay fully on?
+3. Disabling minimap and teleport in the new land: yes?
+4. "Another feature" in the update: which? (it may belong in the new land.)
