@@ -35,7 +35,7 @@ public final class PaladinPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return true;
+        return slot != Powers.FOURTH;
     }
 
     @Override
