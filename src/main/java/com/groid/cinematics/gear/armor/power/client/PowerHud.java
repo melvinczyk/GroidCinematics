@@ -36,6 +36,7 @@ public final class PowerHud {
             Map.entry("nameless", new String[] {"eeeabsmobs:guardian_axe|minecraft:iron_axe", "eeeabsmobs:guardian_core|minecraft:lightning_rod"}),
             Map.entry("realm", new String[] {"eeeabsmobs:buster_gauntlet|minecraft:piston", "eeeabsmobs:skyfall_hammer|minecraft:anvil", "eeeabsmobs:guardian_cube|minecraft:copper_block"}),
             Map.entry("lux", new String[] {"alexscaves:radiant_essence|minecraft:blaze_powder", "alexscaves:tectonic_shard|minecraft:magma_block", "alexscaves:extinction_spear|minecraft:fire_charge", "alexscaves:fissile_core|minecraft:magma_cream"}),
+            Map.entry("twisted", new String[] {"minecraft:echo_shard", "ydtwo:twisted_shrieker|minecraft:sculk_shrieker", "ydtwo:soul_vomit|minecraft:soul_lantern"}),
             Map.entry("tremor", new String[] {"alexscaves:heavy_bone|minecraft:bone", "alexscaves:raygun|alexscaves:uranium|minecraft:end_rod", "alexscaves:tremorzilla_egg|minecraft:turtle_egg"}),
             Map.entry("enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream"}));
     private static final Map<String, ItemStack> ICONS = new java.util.HashMap<>();

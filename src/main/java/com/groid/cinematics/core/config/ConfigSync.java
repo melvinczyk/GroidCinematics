@@ -95,6 +95,7 @@ public final class ConfigSync {
             java.util.Map.entry("roaring", "Roaring Knight armor"), java.util.Map.entry("helvar", "Helvar armor"), java.util.Map.entry("ouros", "Ouros helm"), java.util.Map.entry("boros", "Boros helm"),
             java.util.Map.entry("nameless", "Nameless Guardian armor"), java.util.Map.entry("realm", "Realm Warden armor"), java.util.Map.entry("lux", "Luxtructosaurus armor"),
             java.util.Map.entry("tremor", "Tremorzilla armor (green)"), java.util.Map.entry("tremor_ash", "Tremorzilla armor (charred)"),
+            java.util.Map.entry("twisted", "Twisted Warden armor"),
             java.util.Map.entry("enforcer", "Hadean Enforcer armor"));
     /** Each boss weapon's name, and its moves by form: right-click, then sneak + right-click. */
     private static final java.util.Map<String, String> WEAPON_NAMES = java.util.Map.of("soul_great_sword", "Soul Great Sword", "knights_sword", "Knight's Sword",

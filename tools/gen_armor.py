@@ -1507,7 +1507,7 @@ def even(m, boss, names, target, s, at, cubes=None, cut=None, depth=None, mirror
         y0, y1, z0, z1 = o[1], o[1] + sz[1], o[2], o[2] + sz[2]
         c0, c1 = max(y0, lo[1]), min(y1, hi[1])
         d1 = min(z1, zmax)
-        if c1 - c0 < 1e-4 or d1 - z0 < 1e-4:
+        if c1 - c0 < 1e-4 and sz[1] > 0 or d1 - z0 < 1e-4 and sz[2] > 0:  # a flat plane (the Twisted Warden's tendrils) is kept
             continue
         new = {}
         for fname, (img, glow) in faces.items():

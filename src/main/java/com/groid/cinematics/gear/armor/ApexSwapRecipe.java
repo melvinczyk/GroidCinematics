@@ -30,7 +30,7 @@ import java.util.Map;
  */
 public final class ApexSwapRecipe implements SmithingRecipe {
     /** The apex sets, whose pieces can be made over. */
-    private static final List<String> APEX = List.of("paladin", "orion", "holy", "helvar", "ouros", "boros", "nameless", "realm", "lux", "tremor", "tremor_ash", "enforcer");
+    private static final List<String> APEX = List.of("paladin", "orion", "holy", "helvar", "ouros", "boros", "nameless", "realm", "lux", "tremor", "tremor_ash", "twisted", "enforcer");
     /** The set each template turns a piece into: ours (by set), and the Hadean Enforcer's own. */
     private static final Map<ResourceLocation, String> TEMPLATES = Map.of(
             new ResourceLocation("hadean_breathe", "flamed_upgrade_smithing_template"), "enforcer");

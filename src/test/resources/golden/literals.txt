@@ -4021,6 +4021,7 @@
 1	Turning red. Not from embarrassment.
 1	Twice. It's a hobby.
 1	Twisted Warden
+1	Twisted Warden armor
 1	Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.
 1	Two voices fight in him: the curse, cold, and Orion, pushing back. Listen for the man.
 1	Type the boss's entity id first (like mod:boss_name; F3+H in game shows it)
@@ -9581,6 +9582,7 @@
 1	minecraft:block.water.ambient
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
+1	minecraft:echo_shard
 2	minecraft:end_rod
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
@@ -9641,9 +9643,9 @@
 53	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
-6	minecraft:entity.warden.roar
-17	minecraft:entity.warden.sonic_boom
-12	minecraft:entity.warden.sonic_charge
+7	minecraft:entity.warden.roar
+19	minecraft:entity.warden.sonic_boom
+13	minecraft:entity.warden.sonic_charge
 7	minecraft:entity.wither.ambient
 3	minecraft:entity.wither.death
 1	minecraft:entity.wither.hurt
@@ -12433,7 +12435,11 @@
 2	twilight
 2	twin
 2	twirl
-2	twisted_warden
+6	twisted
+2	twisted_roar
+2	twisted_sonic
+2	twisted_vomit
+3	twisted_warden
 5	two
 2	tx
 6	ty
@@ -12606,6 +12612,7 @@
 1	void_hunter
 4	void_worm
 6	volley
+4	vomitEnd
 1	vosk
 1	vwisp
 7	vx
@@ -13462,7 +13469,15 @@
 1	yass
 2	yaw
 1	yay
+3	ydtwo
+1	ydtwo:soul_vomit|minecraft:soul_lantern
+1	ydtwo:twisted_shrieker|minecraft:sculk_shrieker
 1	ydtwo:twisted_warden
+1	ydtwo:twisted_warden.mouth_open
+1	ydtwo:twisted_warden.soul_echoes
+1	ydtwo:twisted_warden.soul_whispers
+1	ydtwo:twisted_warden.soul_wind
+1	ydtwo:twisted_warden_sonic_projectile
 1	ye
 2	yea
 6	yeah
