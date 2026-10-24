@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
  * {@code op:<role>}, so the clients that film it can find it, and its part in the fight as a tag:
  * <ul>
  * <li>{@link #HERO}: takes no harm (the Paladin cutting through a host must not fall to it);</li>
- * <li>{@link #FOE}: falls to the first blow that lands, the way it falls (its own death, knocked back);</li>
+ * <li>{@link #FOE}: falls to the first staged blow that lands, the way it falls (its own death, knocked back); nothing else harms it;</li>
  * <li>{@link #PROP}: takes no harm and does nothing (a guard standing still, a stand-in the foes swing at).</li>
  * </ul>
  * A staged mob only ever targets other staged mobs (never a player watching), drops nothing and gives no experience. The boss directors leave
@@ -93,7 +93,17 @@ public final class Staged {
             event.setCanceled(true);
             return;
         }
-        if (FOE.equals(role)) event.setAmount(Math.max(event.getAmount(), v.getHealth() + v.getAbsorptionAmount() + 1));
+        // only a staged blow fells a foe: a fall, fire, lava or the sun never ends it before its part
+        var by = event.getSource().getEntity();
+        if (FOE.equals(role) && (by == null || !is(by))) event.setCanceled(true);
+    }
+
+    /** A staged blow on a foe is its death, after every cap the mods put on a blow (Helvar's host takes only a share of its life per hit). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFell(LivingHurtEvent event) {
+        LivingEntity v = event.getEntity();
+        if (!is(v) || !FOE.equals(role(v)) || event.isCanceled()) return;
+        event.setAmount(Math.max(event.getAmount(), v.getHealth() + v.getAbsorptionAmount() + 1));
     }
 
     /** A staged mob turns only on the staged: the players watching are never its target. */

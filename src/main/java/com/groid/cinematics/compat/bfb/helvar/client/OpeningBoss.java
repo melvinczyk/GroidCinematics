@@ -258,19 +258,22 @@ final class OpeningBoss extends OpeningReel {
                 float u = t * 0.5F;
                 for (int j = 0; j < 4; j++) {
                     Vec3 w = fourAt(u, j - 1.5);
-                    OpeningKit.player(OpeningKit.CAST[j], w, back, u, u * 0.5F, 0.9F, -1, null, 0, 0, 0, OpeningKit.light(w, 8), ps, buffers, cam);
+                    OpeningKit.walker(j, w, back, u, u * 0.5F, OpeningKit.light(w, 8), ps, buffers, cam);
                 }
             }
             case K_CLASH -> {
-                // the Groid who duels him stands where the stand-in is, two blocks before his ground, swinging (Better Combat)
-                String who = OpeningKit.CAST[paladin ? 3 : 0];
+                // the Groid who duels him stands where the stand-in is, two blocks before his ground, going through their own weapon's combo
+                // (Better Combat's), their shield up as each of his blows comes in; a second one circling to his flank, cutting in
+                int who = paladin ? 3 : 0, second = paladin ? 2 : 1;
                 Vec3 w = q.add(front.scale(2.4));
-                PlayerActor actor = PlayerActor.get(who);
-                float cycle = t % 14F;
-                if (actor != null) ActorSwing.set(actor, cycle < 7 ? "bettercombat:two_handed_slash_horizontal_right" : "bettercombat:two_handed_slash_horizontal_left", cycle % 7F + 2);
-                OpeningKit.player(who, w, back, s, 0, 0, -1, null, 0, -8, 0, OpeningKit.light(w, 9), ps, buffers, cam);
-                if (actor != null) ActorSwing.set(actor, null, 0);
-                sparks(ps, buffers, cam, q.add(front.scale(1.25)).add(0, paladin ? 2.0 : 1.4, 0), cycle % 7F - 3, paladin ? SOUL : EMBER);
+                float cycle = t % (OpeningKit.SWING * 2);
+                boolean guard = cycle >= OpeningKit.SWING * 1.6F;
+                OpeningKit.fighter(who, w, back, t, s, guard, OpeningKit.light(w, 9), ps, buffers, cam);
+                Vec3 w2 = OpeningKit.onGround(round(q, Mth.lerp(smooth(Math.min(1, t / 30F)), 80, 45), 2.6, 0));
+                OpeningKit.fighter(second, w2, yawTo(w2, q), t + 7, s, false, OpeningKit.light(w2, 9), ps, buffers, cam);
+                sparks(ps, buffers, cam, q.add(front.scale(1.25)).add(0, paladin ? 2.0 : 1.4, 0), OpeningKit.landed(who, t), paladin ? SOUL : EMBER);
+                sparks(ps, buffers, cam, q.add(0, paladin ? 1.9 : 1.3, 0).lerp(w2.add(0, 1.2, 0), 0.4), OpeningKit.landed(second, t + 7), OpeningKit.COLOR[second]);
+                if (guard) sparks(ps, buffers, cam, w.add(front.scale(-0.6)).add(0, 1.2, 0), cycle - OpeningKit.SWING * 1.6F - 2, 0xFFF1C0);
             }
             case K_END -> {
                 if (paladin) paladinEnd(t, q, ps, buffers, cam);
@@ -287,10 +290,7 @@ final class OpeningBoss extends OpeningReel {
         Pal.draw("end", q, c.yaw, death > 0 ? Pal.DEATH : Pal.PARRY, death > 0 ? death / 20F * 1.25F : 0.75F, 1, 0, u, OpeningKit.light(q, 9), ps, buffers, cam);
         for (int side = -1; side <= 1; side += 2) {
             Vec3 w = OpeningKit.onGround(round(q, 32 * side, 2.6, 0));
-            PlayerActor actor = PlayerActor.get(OpeningKit.CAST[side < 0 ? 1 : 2]);
-            if (actor != null) ActorSwing.set(actor, "bettercombat:two_handed_stab_right", Math.min(u, 12));
-            OpeningKit.player(OpeningKit.CAST[side < 0 ? 1 : 2], w, yawTo(w, q), u, 0, 0, -1, null, 0, -8, 0, OpeningKit.light(w, 9), ps, buffers, cam);
-            if (actor != null) ActorSwing.set(actor, null, 0);
+            finisher(side < 0 ? 1 : 2, w, yawTo(w, q), u, ps, buffers, cam);
         }
         float free = smooth(ramp(u, 5, 9));
         eyes(ps, buffers, cam, q.add(0, PAL_EYES, 0).add(front.scale(0.35)), 0.12, SOUL, 1 - free, 0.35F);
@@ -312,12 +312,22 @@ final class OpeningBoss extends OpeningReel {
         Enf.draw("end", q, c.yaw, death > 0 ? Enf.DEAD : Enf.GUARD, death / 20F, death > 0 ? 1 : 0, 0, u, OpeningKit.light(q, 11), ps, buffers, cam);
         for (int side = -1; side <= 1; side += 2) {
             Vec3 w = OpeningKit.onGround(round(q, 28 * side, 2.4, 0));
-            PlayerActor actor = PlayerActor.get(OpeningKit.CAST[side < 0 ? 0 : 3]);
-            if (actor != null) ActorSwing.set(actor, side < 0 ? "bettercombat:two_handed_slash_vertical_right" : "bettercombat:two_handed_slash_vertical_left", Math.min(u, 12));
-            OpeningKit.player(OpeningKit.CAST[side < 0 ? 0 : 3], w, yawTo(w, q), u, 0, 0, -1, null, 0, -6, 0, OpeningKit.light(w, 9), ps, buffers, cam);
-            if (actor != null) ActorSwing.set(actor, null, 0);
+            finisher(side < 0 ? 0 : 3, w, yawTo(w, q), u, ps, buffers, cam);
         }
         sparks(ps, buffers, cam, q.add(0, 1.4, 0), u - 3.2F, EMBER);
+    }
+
+    /** The killing blow: the last attack of their weapon's combo (the Lichblade's stab, the Tempest's long spin, the Shadowsting's lunge), held as it lands. */
+    private static void finisher(int who, Vec3 w, float yaw, float u, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
+        var moves = com.groid.cinematics.compat.bfb.helvar.HelvarOpeningMoves.plan(who).moves();
+        var m = moves[moves.length - 1];
+        PlayerActor actor = PlayerActor.get(OpeningKit.CAST[who]);
+        if (actor != null) ActorSwing.set(actor, m.anim(), Math.min(u * m.rate(), (m.hit() - m.at() + 1) * m.rate()));
+        try {
+            OpeningKit.player(OpeningKit.CAST[who], w, yaw, u, 0, 0, -1, null, 0, -8, 0, OpeningKit.light(w, 9), ps, buffers, cam);
+        } finally {
+            if (actor != null) ActorSwing.set(actor, null, 0);
+        }
     }
 
     private static float yawTo(Vec3 from, Vec3 to) {

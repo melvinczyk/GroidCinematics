@@ -18,11 +18,11 @@ import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.smooth;
 /**
  * Helvar's hall, dark (run it there: the stage is his own throne of bones, as for the throne part):
  * <pre>
- *  1257  a crane down onto him enthroned, his guard before him: the Enforcer he keeps and a mutant soul knight (real, standing), his host
+ *  1257  a crane down onto him enthroned, his guard before him: a charred knight and a mutant soul knight (real, standing), his host
  *        down the aisle
  *  1490  the break's third stab: his visor, thrown in at it, to white
  * </pre>
- * Between them black. Nothing of the hall shows past him: the dark closes in just behind his throne, a veil of black over all of it.
+ * Between them black. His own hall stands round him (the part runs only there), dark: lit by nothing but its own fires, the far end lost in black.
  */
 final class OpeningHall extends OpeningReel {
     private static final float TABLEAU = 1257, TABLEAU_END = 1293, BLAZE = HelvarOpening.BREAK3, BLAZE_END = 1508;
@@ -63,7 +63,7 @@ final class OpeningHall extends OpeningReel {
         }
         float k = smooth(Mth.clamp((s - TABLEAU) / (TABLEAU_END - TABLEAU), 0, 1));
         Vec3 eye = a.add(front.scale(Mth.lerp(k, 30, 20))).add(0, Mth.lerp(k, 16, 1.6), 0);
-        return shot(eye, a.add(0, Mth.lerp(k, 2, 5.5), 0), Mth.lerp(k, 56, 46));
+        return inside(eye, a.add(0, Mth.lerp(k, 2, 5.5), 0), Mth.lerp(k, 56, 46), 0);
     }
 
     @Override
@@ -82,7 +82,7 @@ final class OpeningHall extends OpeningReel {
             OpeningKit.wash(g, w, h, 0x000000, 1);
             return;
         }
-        OpeningKit.wash(g, w, h, 0x000000, 0.5F);
+        OpeningKit.wash(g, w, h, 0x000000, 0.62F);
         if (blaze(s)) {
             float t = s - BLAZE;
             if (t < 2.5F) OpeningKit.wash(g, w, h, 0xFFFFFF, 0.85F * (1 - t / 2.5F));
@@ -93,8 +93,8 @@ final class OpeningHall extends OpeningReel {
 
     @Override
     CineScript.Fog fog(float s) {
-        // the dark from just past the front of his guard to a few blocks behind his throne, wherever the camera is
+        // his hall in the dark: its walls and pillars round him, the far end of it lost in black
         float d = (float) shot(s).eye().distanceTo(a);
-        return new CineScript.Fog(1, d + 9, 0, 0, 0, Math.max(0.5F, d - 4));
+        return new CineScript.Fog(1, d + 34, 0, 0, 0, Math.max(0.5F, d + 4));
     }
 }

@@ -1,5 +1,5 @@
-501	
-620	 
+500	
+619	 
 11	  
 1	    
 1	          
@@ -106,7 +106,6 @@
 4	 0 
 1	 0 10
 1	 0 5
-1	 0 60 false @s
 7	 0 90
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	 10
@@ -116,7 +115,6 @@
 1	 200 
 1	 31 
 1	 400 minecraft:player_attack by @s
-1	 64 
 1	 70 
 1	 70 0
 4	 <- '
@@ -3447,6 +3445,7 @@
 1	Rude. Noted.
 1	Rude. Quiet it is.
 1	Rumour. It's all rumour. And glow.
+1	Run it in Helvar's hall (no Helvar within 128 blocks).
 1	Run. I'll push.
 1	Run. That's a suggestion. I'm a light, not a general.
 1	Running on empty, and your pack has nothing to eat. Find something soon.
@@ -4485,7 +4484,6 @@
 1	[autoshot] Helvar home {} facing {}
 1	[autoshot] NO True Azazel in the placed piece
 1	[autoshot] True Azazel found at {} yaw {} state {}
-1	[autoshot] a sanctum at {}
 1	[autoshot] after death {}: {} chariot(s) left; ledger flag cmd follows
 1	[autoshot] after descent {}: NO chariot
 1	[autoshot] after descent {}: chariot {} state {} invisible {} aggro {} pos {}
@@ -4652,6 +4650,7 @@
 1	[cine] no voice bank {}
 1	[cine] opening paladin: {}
 1	[cine] opening stage {} failed at {}
+1	[cine] opening {}: {} of {} foes on stage
 1	[cine] opening: the pile of bones at {} (the seat {})
 1	[cine] paladin cursed oath at {}
 1	[cine] paladin death by command: {}
@@ -5694,16 +5693,12 @@
 1	better
 1	better fishing loot.
 1	better_minoshroomtaur
-1	bettercombat:one_handed_slam
 1	bettercombat:one_handed_slash_horizontal_left
-1	bettercombat:pose_two_handed_sword
-1	bettercombat:two_handed_slam_heavy
-2	bettercombat:two_handed_slash_horizontal_left
-1	bettercombat:two_handed_slash_horizontal_right
-1	bettercombat:two_handed_slash_vertical_left
-1	bettercombat:two_handed_slash_vertical_right
+3	bettercombat:one_handed_stab
+1	bettercombat:two_handed_slash_horizontal_left
+2	bettercombat:two_handed_slash_horizontal_right
 1	bettercombat:two_handed_spin
-1	bettercombat:two_handed_stab_right
+1	bettercombat:two_handed_stab_left
 2	betterendisland
 1	between us
 1	between_quick_slash_north_to_north_west
@@ -6323,7 +6318,6 @@
 2	clash_detonation
 1	clawdian
 1	clay_ball
-1	claymore
 1	clean
 1	cleanse
 8	clear
@@ -6582,6 +6576,9 @@
 1	dark_forest
 1	dark_oak_sapling
 1	dark_shaman
+1	dark_sword_attack_01
+1	dark_sword_attack_02
+3	dark_sword_attack_03
 1	darkprism
 1	darwin
 7	dashTargetX
@@ -7004,6 +7001,12 @@
 1	either
 1	elaborate
 1	elder_guardian
+1	elemental_sword_sci-fi_attack_01
+2	elemental_sword_sci-fi_attack_02
+1	elemental_sword_sci-fi_attack_03
+2	elemental_sword_water_attack_01
+2	elemental_sword_water_attack_02
+2	elemental_sword_water_attack_03
 3	eleven
 2	elite
 1	elites
@@ -7185,7 +7188,6 @@
 1	execute in minecraft:overworld run forceload add %d %d %d %d
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
-1	execute in minecraft:overworld run spreadplayers 
 1	execute in minecraft:overworld run time add 24000
 18	execute in minecraft:overworld run tp @s 
 7	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
@@ -7204,8 +7206,6 @@
 1	execute in minecraft:the_nether run summon cataclysm:ignis 
 9	execute in minecraft:the_nether run tp @s 
 1	execute in minecraft:the_nether run tp @s %d.5 %d %d.5 %d 5
-1	execute in minecraft:the_nether run tp @s %d.5 %d %d.5 0 5
-1	execute in minecraft:the_nether run tp @s 0 70 0
 1	execute in minecraft:the_nether run tp @s 0.5 40 0.5 0 0
 1	execute in minecraft:the_nether run tp @s 0.5 42 0.5 %.1f 0
 1	execute in minecraft:the_nether run tp @s 0.5 70 0.5 0 15
@@ -7438,7 +7438,7 @@
 13	fly
 2	flyIntoWall
 1	focus
-4	foe
+7	foe
 3	follow
 1	follow me
 1	followin
@@ -7817,7 +7817,7 @@
 1	graves
 5	gravity_well
 1	gray
-4	great
+3	great
 1	great job
 1	great news
 1	great work
@@ -7920,7 +7920,6 @@
 2	groid helvar hound
 1	groid helvar knight
 3	groid helvar opening 
-1	groid helvar opening zero here
 1	groid helvar paladin
 1	groid helvar palerider near
 2	groid helvar rogue
@@ -8103,14 +8102,14 @@
 1	groidcinematics:azazel_fx
 1	groidcinematics:called_thing
 1	groidcinematics:caravan_chariot
-12	groidcinematics:charred_knight
+13	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
 3	groidcinematics:dirge_drummer
 1	groidcinematics:gilded_occultore
 1	groidcinematics:hierophant
 7	groidcinematics:kept_archer
 3	groidcinematics:kept_cavalier
-9	groidcinematics:kept_legionary
+10	groidcinematics:kept_legionary
 1	groidcinematics:lord_of_gehinnom
 5	groidcinematics:mutant_soul_knight
 3	groidcinematics:mutant_soul_skeleton
@@ -8144,7 +8143,7 @@
 1	groidcinematics:soul_hound
 2	groidcinematics:soul_rider
 1	groidcinematics:soul_rider_knight
-4	groidcinematics:soul_zombie
+5	groidcinematics:soul_zombie
 3	groidcinematics:standard_bearer
 1	groidcinematics:treacherous_candle
 1	groidcinematics:voice.azazel.blip
@@ -8172,7 +8171,7 @@
 1	gtfo
 1	gtg
 11	guard
-1	guard_enforcer
+1	guard_charred
 1	guard_knight
 2	guarded
 5	guardian
@@ -8208,7 +8207,7 @@
 1	had a fight
 14	hadean
 1	hadean enforcer
-19	hadean_breathe
+18	hadean_breathe
 1	hadean_breathe:armored_beast
 1	hadean_breathe:ember
 1	hadean_breathe:ember#0
@@ -9381,7 +9380,6 @@
 1	libvosk.so
 3	lich
 1	lich_trespasser
-1	lichblade
 10	life
 1	life %d phase %d state %s hp %.0f/%.0f last %s next %d candles %d bound %d adds %d pending %d banners %d souls %d open %s ward %.2f
 1	life is good right now
@@ -9898,7 +9896,7 @@
 1	minecraft:entity.phantom.swoop
 2	minecraft:entity.player.attack.crit
 1	minecraft:entity.player.attack.knockback
-2	minecraft:entity.player.attack.strong
+3	minecraft:entity.player.attack.strong
 4	minecraft:entity.player.attack.sweep
 1	minecraft:entity.player.hurt_drown
 2	minecraft:entity.player.levelup
@@ -9955,7 +9953,7 @@
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
 1	minecraft:item.goat_horn.sound.2
-5	minecraft:item.shield.block
+6	minecraft:item.shield.block
 2	minecraft:item.shield.break
 2	minecraft:item.trident.hit
 1	minecraft:item.trident.hit_ground
@@ -9975,11 +9973,11 @@
 38	minecraft:soul_fire_flame
 1	minecraft:spark_
 3	minecraft:stray
-6	minecraft:the_nether
+4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 1	minecraft:weather.rain
-8	minecraft:wither_skeleton
+9	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
 1	minecraft:wither_skeleton_skull
 7	minecraft:zombie
@@ -10235,7 +10233,7 @@
 1	nether_keeper
 1	nether_star
 1	nether_wart
-6	netherexp
+5	netherexp
 1	netherexp:banshee=2
 1	netherfused_gem
 4	netherite
@@ -10243,7 +10241,7 @@
 3	netherite_
 1	netherite_ingot
 3	netherite_monstrosity
-22	netherman
+23	netherman
 2	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -10826,7 +10824,6 @@
 1	place structure cataclysm:cursed_pyramid 
 1	place structure cataclysm:frosted_prison 
 1	place structure legendary_monsters:space_station 
-1	place structure netherexp:sanctum 
 1	place template dungeonnowloading:temple_of_duality/boss_room 
 1	place template hadean_breathe:enforcer_arena 
 2	place template legendary_monsters:collapsed_kingdom_arena 
@@ -11374,7 +11371,7 @@
 1	salt
 1	salute
 1	samurai
-5	sanctum
+4	sanctum
 1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
@@ -11626,6 +11623,14 @@
 1	silver
 1	silverfish
 2	simplyswords
+2	simplyswords:
+2	simplyswords:chakram_spin
+1	simplyswords:chakram_spin_long
+1	simplyswords:chakram_spin_long_grounded
+1	simplyswords:one_handed_chakram_throw_left
+1	simplyswords:one_handed_throw_chakram_right
+1	simplyswords:pose_chakram_idle
+1	simplyswords:pose_greatsword
 5	sing
 1	sing a song
 1	sing me a song
@@ -11792,7 +11797,7 @@
 8	spellLevel
 1	spider
 1	spider_eye
-11	spin
+12	spin
 1	spirit
 1	spiritcaller
 2	splendor
@@ -12210,7 +12215,6 @@
 1	telling
 1	temperature
 1	temperatureInc
-1	tempest
 1	temple_duality
 1	temple_of_duality
 5	ten
@@ -12553,7 +12557,7 @@
 1	totum
 1	touch
 1	toughness
-5	tower
+6	tower
 2	tower_attack
 1	town
 2	tp 

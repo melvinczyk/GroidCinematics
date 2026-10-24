@@ -3,24 +3,25 @@ package com.groid.cinematics.compat.bfb.helvar.client;
 import com.groid.cinematics.cinema.client.CineScript;
 import com.groid.cinematics.cinema.client.SceneCtx;
 import com.groid.cinematics.cinema.client.Shot;
-import com.groid.cinematics.cinema.fx.CineRenderTypes;
-import com.groid.cinematics.cinema.fx.Draw;
 import com.groid.cinematics.compat.bfb.helvar.HelvarOpening;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fml.ModList;
 
 import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.ramp;
 import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.smooth;
 
 /**
- * 1:15.40 - 1:18.40, the second verse coming in quiet: Azazel, in the Nether's dark (nothing of it shows). Two red eyes open; a smile, wide,
- * under them; nothing else of him. Then black.
+ * 1:15.40 - 1:18.40, the second verse coming in quiet: Azazel, in the Nether's dark (nothing of it shows). His own body, the Chariot (Cult
+ * of Azazel's model, his own clips): his golden mask comes up out of the black, lit from under in red, close; the jaw drops into its grin.
+ * Then black. Nothing without the mod (the dark only).
  */
 final class OpeningAzazel extends OpeningReel {
     private static final float START = 1508;
+    /** His mask's middle and his mouth, above his feet (the rig's 47 and 41 px). */
+    private static final double MASK = 47 / 16.0, MOUTH = 41 / 16.0;
 
     OpeningAzazel(SceneCtx c) {
         super(c);
@@ -36,44 +37,45 @@ final class OpeningAzazel extends OpeningReel {
         return HelvarOpening.Part.AZAZEL.to;
     }
 
+    private Vec3 feet() {
+        return OpeningKit.onGround(a).add(0, 0.4, 0);
+    }
+
     private Vec3 face() {
-        return OpeningKit.onGround(a).add(0, 2.2, 0);
+        return feet().add(0, (MASK + MOUTH) / 2, 0);
     }
 
     @Override
     Shot shot(float s) {
         float k = smooth((s - START) / 60F);
         Vec3 f = face();
-        return shot(f.add(front.scale(3.4 - 0.7 * k)), f, 34);
+        return shot(f.add(front.scale(6.2 - 1.6 * k)).add(0, -0.35 + 0.15 * k, 0), f, 38);
     }
 
     @Override
     void render(float s, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
         float t = s - START;
         OpeningKit.backdrop(OpeningKit.onGround(a), 60, 0x000000, 0x000000, ps, buffers, cam);
+        float up = smooth(ramp(t, 2, 18)), grin = smooth(ramp(t, 22, 46)), out = 1 - smooth(ramp(t, 52, 60));
         Vec3 f = face();
-        float open = smooth(ramp(t, 4, 14)), smile = smooth(ramp(t, 16, 40)), out = 1 - smooth(ramp(t, 52, 60));
-        HelvarFx.light(ps, buffers, cam, f.add(0, -0.15, 0), 2.6F, HelvarFx.argbA(0x400008, 0.5F * open * out), HelvarFx.GLOW, 0);
-        for (int side = -1; side <= 1; side += 2) {
-            Vec3 eye = f.add(right.scale(0.21 * side)).add(0, 0.05, 0);
-            HelvarFx.light(ps, buffers, cam, eye, 0.18F + 0.08F * open, HelvarFx.argbA(0xFF2436, 0.95F * open * out), HelvarFx.FLARE, 0);
-            HelvarFx.light(ps, buffers, cam, eye, 0.6F, HelvarFx.argbA(0xC0101C, 0.35F * open * out), HelvarFx.GLOW, 0);
-        }
+        // the red under him first, then him in it
+        HelvarFx.light(ps, buffers, cam, f.add(front.scale(0.9)).add(0, -1.1, 0), 3.2F, HelvarFx.argbA(0x6A000C, 0.55F * up * out), HelvarFx.GLOW, 0);
         buffers.endBatch();
-        if (smile <= 0.01F) return;
-        VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-        int n = 24;
-        double half = 0.34 * smile;
-        for (int j = 0; j < n; j++) {
-            double x0 = -half + 2 * half * j / n, x1 = -half + 2 * half * (j + 1) / n;
-            Vec3 p0 = f.add(right.scale(x0)).add(0, -0.34 + 2.2 * x0 * x0, 0).add(front.scale(0.02));
-            Vec3 p1 = f.add(right.scale(x1)).add(0, -0.34 + 2.2 * x1 * x1, 0).add(front.scale(0.02));
-            float mid = 1 - (float) Math.abs((x0 + x1) * 0.5 / Math.max(0.01, half));
-            Draw.strip(g, ps, cam, p0, p1, 0.025 + 0.05 * mid * smile, Draw.argb(out, 1F, 0.25F, 0.3F), Draw.argb(0.25F * out, 0.7F, 0F, 0.05F));
+        if (ModList.get().isLoaded("netherman")) Him.draw(feet(), c.yaw, t, up * out, grin, ps, buffers, cam);
+    }
+
+    /** The Chariot, through its own mod (loaded only with it). */
+    private static final class Him {
+        static void draw(Vec3 feet, float yaw, float t, float lit, float grin, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
+            var e = com.groid.cinematics.compat.azazel.client.AzazelStage.actor(0);
+            if (e == null) return;
+            // turned to you ("And you..."), the jaw dropping into the mask's grin
+            var frame = com.groid.cinematics.compat.azazel.client.AzazelAnims.Frame.of("tower", 0.6F + t / 40F).mouth(0.55F * grin);
+            // barely lit: the dark round him, the mask coming out of it
+            int block = Math.round(4 * lit);
+            com.groid.cinematics.compat.azazel.client.AzazelStage.drawActor(e, feet, yaw, 1F, frame, ps, buffers, cam,
+                    net.minecraft.client.Minecraft.getInstance().getFrameTime(), net.minecraft.client.renderer.LightTexture.pack(block, 0));
         }
-        buffers.endBatch(CineRenderTypes.glow());
-        HelvarFx.light(ps, buffers, cam, f.add(0, -0.3, 0).add(front.scale(0.03)), 0.9F * smile, HelvarFx.argbA(0xFF2436, 0.35F * smile * out), HelvarFx.GLOW, 0);
-        buffers.endBatch();
     }
 
     @Override
@@ -85,6 +87,6 @@ final class OpeningAzazel extends OpeningReel {
 
     @Override
     CineScript.Fog fog(float s) {
-        return new CineScript.Fog(1, 6, 0, 0, 0);
+        return new CineScript.Fog(1, 9, 0, 0, 0);
     }
 }

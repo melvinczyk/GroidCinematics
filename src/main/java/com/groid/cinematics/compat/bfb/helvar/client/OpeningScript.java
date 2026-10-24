@@ -112,6 +112,8 @@ public final class OpeningScript implements CineScript {
             CineFx.vignette(0.35F);
             OpeningKit.forget();
         }
+        // no advancement or recipe toasts on film
+        net.minecraft.client.Minecraft.getInstance().getToasts().clear();
         OpeningReel r = reel(c, s);
         if (r != null && s >= part.from) r.tick(s);
     }

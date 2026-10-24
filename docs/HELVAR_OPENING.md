@@ -5,8 +5,8 @@ Reign of Helvar, cut to Linkin Park's **"Faint"**. The song is laid on in the ed
 client-only actor (`cinema/fx/Actor`), so nothing is spawned, nothing fights, and the real world's mobs are hidden while it plays.
 
 Code: server `compat/bfb/helvar/HelvarOpening` (the parts, the command); client `compat/bfb/helvar/client/Opening*`
-(`OpeningScript` picks the reel for each moment; `OpeningThrone`, `OpeningHost`, `OpeningFour`, `OpeningTaken`; `OpeningKit` the beat grid
-and actors; `OpeningMelee` the foes). The Paladin and the Enforcer come in through `compat/legendary/paladin/client/PaladinOpening` and
+(`OpeningScript` picks the reel for each moment; `OpeningThrone`, `OpeningHost`, `OpeningFour`, `OpeningBoss`, `OpeningHall`, `OpeningAzazel`;
+`OpeningKit` the beat grid and actors). The four's fights are one table shared by server and client, `HelvarOpeningMoves`. The Paladin and the Enforcer come in through `compat/legendary/paladin/client/PaladinOpening` and
 `compat/hadean/client/HadeanOpening`, each loaded only with its mod.
 
 ## Recording
@@ -22,20 +22,22 @@ Record at 20 TPS (singleplayer or an idle server).
 | `throne` | 0:00.00 to 0:16.15 | Helvar's hall, anywhere in it (the stage finds his throne of bones; his real body and the pile are hidden, ours drawn) |
 | `nether` | 0:15.75 to 0:31.40 | the Nether, open real ground (his host marches across it; a soul rider charges past) |
 | `overworld` | 0:15.75 to 0:31.40 | the Overworld at night, open real ground. Same cut points as `nether`, mirrored: alternate them |
-| `zero` / `mex` / `blind` / `melvin` | each a quarter of 0:31.10 to 0:51.35 | all on the surface: zero at a Nether Expansion sanctum; mex on open Overworld ground; blind on the Nether's ground; melvin on an Overworld ridge |
+| `zero` / `mex` / `blind` / `melvin` | each a quarter of 0:31.10 to 0:51.35 | open, flat, dry ground: zero and blind in the Nether, mex and melvin in the Overworld (never water: the foes need ground) |
 | `paladin` | 0:51.35 to 1:12.25 | the bottom of the Collapsed Kingdom, standing where he sleeps (`here`, facing the way in). Clear the crypt's own Paladin first |
 | `enforcer` | 0:51.35 to 1:14.70 | the Enforcer's gate in the Nether (a nether wastes), on his altar (`here`) |
-| `hall` | 1:02.85 to 1:15.60 | Helvar's hall (his throne, his guard, his visor) |
+| `hall` | 1:02.85 to 1:15.60 | Helvar's hall (his throne, his guard, his visor); refuses to run anywhere else |
 | `azazel` | 1:15.40 to 1:18.40 | the Nether, anywhere (all of it dark) |
 
 ### Staged fights (real mobs)
 The fighting parts spawn real mobs (`HelvarOpeningStage`, rules in `cinema/scene/Staged`): the Paladin and the Enforcer fight Helvar's host
 with their own AI and animations, every foe aggroed on the boss and he on them; heroes take no harm, the host falls to the first blow; nothing
 drops; staged mobs never target a player; our boss directors ignore staged bosses. The world's other mobs are hidden while a part plays. The
-players are client actors in their skin and gear, swinging with Better Combat's own animations (Player Animator); the foes close on an unseen
-stand-in where the player stands and fall on the player's blows. Memories (Helvar's chain on the Paladin, the Enforcer under the candle) and
-the two deaths are the bosses' own bodies as actors (their clips, slowed); the real ones are hidden then. His guard in the hall is the
-Enforcer and a mutant soul knight (the Paladin was never his).
+players are client actors in their skin and gear, fighting with their weapon's own Better Combat attacks (Player Animator; the
+animations and swing sounds the weapon's `weapon_attributes` name); six foes charge an unseen stand-in that goes where the player goes and each
+falls to its own blow (`HelvarOpeningMoves`). Only a staged blow fells a foe (no fall, fire or damage cap ends one early). Memories (Helvar's chain on the Paladin, the Enforcer under the candle) and
+the two deaths are the bosses' own bodies as actors (their clips, slowed); the real ones are hidden then. His guard in the hall is a
+charred knight and a mutant soul knight, in his own hall, dark. Against the Paladin and the Enforcer the four use the same combos
+(`OpeningKit.fighter`); the killing blows are each weapon's last attack.
 
 ## The song map (fitted to the track: 135.0 BPM, a beat is 8.891 ticks)
 
@@ -53,7 +55,7 @@ Enforcer and a mutant soul knight (the Paladin was never his).
 | 1:08.50 | 1370 | stab | the Paladin's end (bullet time, his soul goes up gold) |
 | 1:12.05 | 1441 | stab | the Enforcer's end |
 | 1:14.50 | 1490 | stab | Helvar's visor blazes |
-| 1:15.40 | 1508 | verse 2, quiet | Azazel in the dark: red eyes open, a smile. Black at 1:18.40 |
+| 1:15.40 | 1508 | verse 2, quiet | Azazel in the dark: the Chariot's own golden mask, lit red from under, its jaw dropping into the grin. Black at 1:18.40 |
 
 Retiming: the grid is `OpeningKit.beat(n)` (beat 0 at the drums); the edges are `HelvarOpening` (DRUMS, VERSE, CHORUS, BREAK1..3, END).
 
@@ -61,14 +63,16 @@ Retiming: the grid is `OpeningKit.beat(n)` (beat 0 at the drums); the edges are 
 
 Skins are bundled (`textures/opening/<name>.png`, from Mojang 2026-10-24). Gear is each player's own as worn on the Groid server
 (playerdata pulled read-only 2026-10-24), full NBT in `assets/groidcinematics/opening/players.json`: armor, the weapon they carry, the offhand.
-An item whose mod is missing is left off (the weapon falls back to a netherite sword), so the dev client shows less than the pack does.
+An item whose mod is missing is left off (the weapon falls back to a netherite sword). The weapons are set by the user (2026-10-24), not
+read from playerdata. The dev client runs Simply Swords from a copy whose mixins are renamed for it (`tools/dev_remap_mixins.py`; the pack's
+jar is untouched).
 
-| player | colour | armor | weapon |
-|---|---|---|---|
-| Zerobarbecue117 | ember | Enforcer hood, chest, legs; Resisteel boots | Resisteel sword |
-| mysteriousmex21 | sculk teal | Sculk set (Epic Paladins) | Tempest |
-| blindhustler | paladin gold | Possessed Paladin set (ours) | Slumbering Lichblade |
-| melvin0czyk | soul blue | Orion set (ours) | Soul Great Sword |
+| player | colour | armor | weapon | how they fight |
+|---|---|---|---|---|
+| Zerobarbecue117 | ember | Enforcer hood, chest, legs; Resisteel boots | Tempest, frostbitten shield | the chakram thrown through the far two, two spins |
+| mysteriousmex21 | sculk teal | Sculk set (Epic Paladins) | Tempest, shield | a blow on the shield, the counter spin, a throw down their line, the long spin |
+| blindhustler | paladin gold | Possessed Paladin set (ours) | Awakened Lichblade | its whole combo walking through them: right, left, right, spin, stab |
+| melvin0czyk | soul blue | Orion set (ours) | Shadowsting, brimsteel shield | a cut, then shadow blinks to each foe, a stab at each |
 
 Cosmetic armor slots (Melvin's Symbol of Gluttony, Zero's sombrero) are not shown. Regenerate `players.json` from fresh playerdata if their gear changes.
 

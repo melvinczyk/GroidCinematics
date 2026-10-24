@@ -140,6 +140,12 @@ public final class AzazelStage {
     /** Draws the actor at {@code pos} turned to {@code yaw}, {@code scale} times his size, performing {@code frame}. */
     public static void drawActor(@Nullable AzazelEntity e, Vec3 pos, float yaw, float scale, AzazelAnims.Frame frame, PoseStack ps,
                           MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
+        drawActor(e, pos, yaw, scale, frame, ps, buffers, cam, partial, LightTexture.FULL_BRIGHT);
+    }
+
+    /** As above, lit {@code light} (packed) instead of full bright (his glowing parts glow whatever it is). */
+    public static void drawActor(@Nullable AzazelEntity e, Vec3 pos, float yaw, float scale, AzazelAnims.Frame frame, PoseStack ps,
+                          MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, int light) {
         if (e == null) return;
         e.setPos(pos.x, pos.y, pos.z);
         e.xo = e.xOld = pos.x;
@@ -156,7 +162,7 @@ public final class AzazelStage {
         AzazelCineModel.actor = e;
         AzazelCineModel.frame = frame;
         try {
-            Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).render(e, yaw, partial, ps, buffers, LightTexture.FULL_BRIGHT);
+            Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).render(e, yaw, partial, ps, buffers, light);
         } catch (Throwable ex) {
             GroidCinematics.LOG.error("[cine] azazel actor failed to draw", ex);
         } finally {
