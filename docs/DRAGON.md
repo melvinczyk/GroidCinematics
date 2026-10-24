@@ -22,8 +22,10 @@ to be removed from the pack once this ships.
   leave the model in its rest pose). `DragonAlive` adds the living layer: head and neck follow the nearest player, tail sway and swing
   into turns, banking, wingtips trailing, breathing, walk bob, jaw.
 - **bbv's Slide clip** moves the model 2,200 units (its teleport): `DragonAnimState.tame` clamps its Body2 position keys so the Leap only keeps the crouch and lunge.
-- **Our clips** (`dragon_extra.json`, written by `tools/gen_dragon_anims.py`, previewed with `tools/bb_dragon.py`): flinch, land,
-  crouch_takeoff, collapsed, shake_off, look_around, sniff, wing_stretch, growl. Blockbench rotation (x, y, z) = the game's (x, -y, -z).
+- **Our clips** (`dragon_extra.json`, written by `tools/gen_dragon_anims.py`, previewed with `tools/bb_dragon.py`): only wing_stretch is still ours. Ours
+  only nudged the neck and wings (barely different from standing), so the reactions are bbv's own clips under our names
+  (`DragonAnimState.alias`): flinch = Bite, land = Stomp, crouch_takeoff = Slide (tamed), collapsed = Groundfire (head to the ground),
+  shake_off = Tailwip (the body twist), look_around = turn_left, sniff = Lookdown, growl = Roar. Blockbench rotation (x, y, z) = the game's (x, -y, -z).
 - **Wing texture:** bbv's own texture is right in the game as it is. It only looks mirrored in Blockbench (the Java model becomes Bedrock geometry
   with x mirrored in `java_model_geo.py`), so do not "fix" the three membrane patches by what Blockbench shows: judge wings in game
   (`-Pautoshot=dragonwings`: lit close-ups from above and both sides). The flat cubes (membranes, fins) are drawn with culling, so each has
@@ -89,5 +91,5 @@ Its podium bell: in the air phase, knocks the dragon down (it collapses, lies op
 
 ## Testing
 
-`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual` (delete `run/saves/dragon_end`). Commands:
+`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual|dragonreact` (delete `run/saves/dragon_end`). Commands:
 `/groid dragon state|summon|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Autoshots looked over 2026-10-24 (clips, wake, moves, wings, the ritual); a fight played through by hand is still to do.

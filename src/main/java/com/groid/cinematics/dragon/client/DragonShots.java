@@ -52,6 +52,7 @@ public final class DragonShots {
         AutoShot.wait(40);
         switch (AutoShot.mode()) {
             case "dragonclips" -> clips();
+            case "dragonreact" -> react();
             case "dragonwake" -> wake();
             case "dragonmoves" -> moves();
             case "dragonwings" -> wings();
@@ -137,6 +138,26 @@ public final class DragonShots {
                     return true;
                 });
             }
+        }
+    }
+
+    /** The reaction clips (bbv's, under our names): six frames each. */
+    private static void react() {
+        look("20 86 12");
+        for (String c : new String[] {"flinch", "land", "crouch_takeoff", "collapsed", "shake_off", "look_around", "sniff", "growl"}) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid dragon clip " + c);
+                return true;
+            });
+            for (int i = 0; i < 6; i++) {
+                final int n = i;
+                AutoShot.wait(i == 0 ? 6 : 10);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "dragon_react_" + c + "_" + n + ".png");
+                    return true;
+                });
+            }
+            AutoShot.wait(70);
         }
     }
 
