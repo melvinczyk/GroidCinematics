@@ -164,7 +164,7 @@ for the breath and volley); its chest sawn to the front, its wings from the shou
 spread in the air, beating while it flies, flared for the volley); its forelegs whole on the arms, the claws over the fist; its hind thighs and feet;
 its tail in segments (`armorTail1..`) swaying with the leggings as the Tremorzilla's does. The **burnt** look (`dragon_bone_*`) is the same rig's
 second body (its bones ending in 2, the right half of the same texture): same stats and power, reached by the colour-change recipe, never dropped.
-To fix later: the dragon's helm reads too large (the skull block has to be scaled up to cover the skin's hat layer).
+The helm is the skull at 0.52 (just covers the skin's hat layer, checked with `ARMOR_STEVE=loud`), without the lower jaw's chin tusk, which poked out ahead of the snout. Flat cubes (the wing membranes) draw their up/down faces half a turn from `Boss.faces`, as the boss does (`Baked.put`).
 
 ### The Possessed Paladin's three looks
 

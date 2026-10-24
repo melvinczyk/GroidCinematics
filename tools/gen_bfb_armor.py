@@ -165,6 +165,9 @@ class Baked:
             if infl:
                 cube['inflate'] = round(infl * s, 4)
             for fname, (img, glow) in faces.items():
+                if fname in ('up', 'down'):
+                    # Boss.faces gives them as Bedrock's box UV does (turned half a turn); a per-face uv draws its image as it is
+                    img, glow = img.rotate(180), glow.rotate(180)
                 face = Face(fname, img.size[0], img.size[1], mdl.rng)
                 face.img, face.glow = img, glow
                 entry = {'uv': [0, 0], 'uv_size': [img.size[0], img.size[1]]}
@@ -222,6 +225,7 @@ DRAGON = {
 
 
 WING_FOLD = lambda sx: (0, -55 * sx, 28 * sx)  # swept back and up off the ground
+JAW_PICK = {'dragon': [0, 3], 'dragon_bone': [0, 1, 4]}  # the lower jaw and its tooth row, without the chin tusk that pokes out ahead of the snout
 JAW_SHUT = -27.4  # its jaw hangs 27 degrees open at rest: shut under the chin
 
 
@@ -246,16 +250,16 @@ def dragon(look='dragon'):
     else:
         bk.fill |= {(n['head'], i) for i in (0, 1, 2)}  # the skull's solid block and snout (its underside is see-through)
     # ---- helm
-    hs = 0.58
+    hs = float(os.environ.get('HS', 0.52))
     head = [n['head'], n['hair'].format('LEFT'), n['hair'].format('RIGHT')]
     lo, hi = bk.bounds([n['head']])
     block = bk.bounds([n['head']], {n['head']: [0]})[0]  # the skull's solid block: its front just before the face
-    src, at = (0, lo[1], lo[2]), (0, 23.4, -4.7 - (block[2] - lo[2]) * hs)
+    src, at = (0, lo[1], lo[2]), (0, float(os.environ.get('HY', 24.3)), -4.7 - (block[2] - lo[2]) * hs)
     bk.put(m, head, 'Head', hs, src, at)
     jlo, jhi = bk.bounds([n['jaw']])
     hinge = (0, at[1] + (jhi[1] - lo[1]) * hs, at[2] + (jhi[2] - lo[2]) * hs)
     m.sub('armorJaw', 'Head', tuple(round(v, 3) for v in hinge), rot=(JAW_SHUT, 0, 0))
-    bk.put(m, [n['jaw']], 'armorJaw', hs, src, at)
+    bk.put(m, [n['jaw']], 'armorJaw', hs, src, at, pick={n['jaw']: JAW_PICK[look]})
     if look == 'dragon_bone':
         # the burnt skull is shallow: the bony band under it runs on behind itself, closing the nape
         band = bk.bounds([n['head']], {n['head']: [1]})
