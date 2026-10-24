@@ -141,7 +141,7 @@ final class WispBattle {
         boolean bossFight = bossHunt || engaged && bossNear(level, p);         // it has turned on them, or they are already trading blows with it
         boolean crowd = hostiles(level, p) >= SWARM_MIN;                       // a real swarm packed round them
         boolean heavy = hunt.size() >= PACK || elite || engaged && crowd;
-        boolean trigger = (bossFight || heavy && (engaged || p.getHealth() < p.getMaxHealth() * 0.7F)) && !p.isCreative() && now >= d.getLong(HOLD);
+        boolean trigger = (bossFight || heavy && (engaged || p.getHealth() < p.getMaxHealth() * 0.7F)) && !p.isCreative() && now >= d.getLong(HOLD) && !Wisps.away(p, now) && Wisps.mood(p) == Wisps.Mood.FOND;
         // what keeps the war face on once it is on: the fight is live. Blows still traded, or hunters still after them (a boss that has not noticed them, a sleeping crowd
         // or a mob farm of hostiles that ignore them is not a fight), so it stands down soon after the odds thin out or they walk away
         boolean sustain = engaged || bossHunt || hunt.size() >= 2 || elite && !hunt.isEmpty();
@@ -163,17 +163,19 @@ final class WispBattle {
             if (fresh) engage(p, now);
             if (fresh && sustain) d.putBoolean(FOUGHT, true);                  // it went up on a live fight: the short tail applies, not the quiet-ready one
             if (d.getBoolean(AUTOPEND)) d.remove(AUTOPEND);                    // it is in it now: the question answers itself
+            if (w == null && (Wisps.away(p, now) || Wisps.mood(p) == Wisps.Mood.QUIET || Wisps.mood(p) == Wisps.Mood.OFF)) {   // sent away: it keeps to the aid, silently
+                if (!wasOn) stand(p, now, 0);
+                return;
+            }
             if (w == null) w = Wisps.summonQuick(level, p);                    // it comes out for this
             if (w == null) return;
             w.setBattle(true);
-            if (fresh) say(w, p, "battle_engage");
             duty(level, p, w, threat, now);
         } else if (wasOn) {
-            boolean fought = d.getBoolean(FOUGHT);
-            stand(p, now, 0);
+                        stand(p, now, 0);
             if (w != null) {
                 w.setBattle(false);
-                say(w, p, fought ? "battle_relax" : "battle_quiet");
+                if (!w.engaged() && !w.busy()) w.dismiss(null);                // it was out for the fight only: it goes with it
             }
         } else if (w != null && w.inBattle()) {
             w.setBattle(false);                                                // belt and braces after a relog
@@ -213,34 +215,11 @@ final class WispBattle {
         if (line != null) w.tell(line, false);
     }
 
-    /** While it is in battle: mark the nearest, call out now and then, spend aid, and nag about food. */
+    /** While it is in battle: mark the nearest and spend aid when they are hurting; it says nothing unprompted. */
     private static void duty(ServerLevel level, ServerPlayer p, Wisp w, LivingEntity threat, long now) {
-        CompoundTag d = p.getPersistentData();
         if (threat != null) WispBosses.markInBattle(p, threat, 20 * 8);                // bosses too: in battle it is the one to see
         double frac = p.getHealth() / p.getMaxHealth();
         if (frac < 0.6) WispGifts.autoAid(level, p, w);
-        if (p.getFoodData().getFoodLevel() <= 5 && now - d.getLong(ATE) > 20L * 45) {
-            d.putLong(ATE, now);
-            say(w, p, "battle_eat");
-        }
-        if (now - d.getLong(BANTER) > BANTER_EVERY) {                          // something that is not a threat call
-            d.putLong(BANTER, now);
-            String line = WispLines.say(p, frac < 0.5 ? "battle_hurt" : "battle_banter");
-            if (line != null) w.tell(line, false);
-        }
-        if (threat == null) return;
-        int count = 0;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(RANGE), m -> m.isAlive() && !m.isDeadOrDying() && m instanceof Enemy && m.getTarget() == p)) count++;
-        // say where it is when that changes (a new nearest one, or more or fewer after them), and only now and then when nothing has;
-        // a mob in its death throes is not the nearest anything, and the same one called out for a minute is not news
-        boolean changed = !threat.getUUID().toString().equals(d.getString(FOE)) || count != d.getInt(FOECOUNT);
-        if (now - d.getLong(CALLED) < (changed ? CALL_MIN : CALL_REMIND)) return;
-        d.putLong(CALLED, now);
-        d.putString(FOE, threat.getUUID().toString());
-        d.putInt(FOECOUNT, count);
-        String name = WispMind.nameOf(threat.getType());
-        String line = WispLines.say(p, "battle_threat", "mob", name, "count", String.valueOf(Math.max(1, count)), "side", side(p, threat));
-        if (line != null) w.tell(line, false);
     }
 
     /** Which way the threat lies, from where they are looking. */

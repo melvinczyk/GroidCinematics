@@ -58,6 +58,15 @@ public final class DragonAnimState {
             clip(n, c);
             LAYERS.add(n);
         });
+        // our own small reaction clips only nudged the neck and wings (barely different from standing): bbv's own clips stand in for them
+        alias("flinch", "bite");
+        alias("land", "stomp");
+        alias("crouch_takeoff", "slide");
+        alias("collapsed", "ground_fire");
+        alias("shake_off", "tail");
+        alias("look_around", "turn_left");
+        alias("sniff", "look_down");
+        alias("growl", "roar");
     }
 
     private DragonAnimState() {}
@@ -78,6 +87,13 @@ public final class DragonAnimState {
             }
         });
         return b.build();
+    }
+
+    /** {@code name} plays {@code target}'s clip (and layers or not as it does). */
+    private static void alias(String name, String target) {
+        CLIPS.put(name, CLIPS.get(target));
+        if (LAYERS.contains(target)) LAYERS.add(name);
+        else LAYERS.remove(name);
     }
 
     private static void clip(String name, AnimationDefinition def) {

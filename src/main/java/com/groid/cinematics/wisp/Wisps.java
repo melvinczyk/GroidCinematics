@@ -616,7 +616,7 @@ public final class Wisps {
             if (coda != null) w.tell(coda, false);
         }
         meet(w, p);
-        w.stay(stayTicks(mood));
+        if (!kind.urgent) w.stay(stayTicks(mood));                         // a danger call says its line and goes
         if (mark != null && mark.isAlive()) WispBosses.highlight(p, mark, 200);
         if (kind == Kind.SPARK) {
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1, true, true));
