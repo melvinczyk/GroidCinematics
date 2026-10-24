@@ -23,8 +23,10 @@ to be removed from the pack once this ships.
   into turns, banking, wingtips trailing, breathing, walk bob, jaw.
 - **Our clips** (`dragon_extra.json`, written by `tools/gen_dragon_anims.py`, previewed with `tools/bb_dragon.py`): flinch, land,
   crouch_takeoff, collapsed, shake_off, look_around, sniff, wing_stretch, growl. Blockbench rotation (x, y, z) = the game's (x, -y, -z).
-- **Wing texture:** bbv's three membrane patches were each mirrored left-right in its texture (the pieces did not join); flipped in
-  body/awake/eyes.png.
+- **Wing texture:** bbv's own texture is right in the game as it is. It only looks mirrored in Blockbench (the Java model becomes Bedrock geometry
+  with x mirrored in `java_model_geo.py`), so do not "fix" the three membrane patches by what Blockbench shows: judge wings in game
+  (`-Pautoshot=dragonwings`: lit close-ups from above and both sides). The flat cubes (membranes, fins) are drawn with culling, so each has
+  its empty face filled with the painted one's flipped copy (`tools/dragon_flat_faces.py`).
 
 ## The fight
 
@@ -60,5 +62,5 @@ Its podium bell: in the air phase, knocks the dragon down (it collapses, lies op
 
 ## Testing
 
-`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves` (delete `run/saves/dragon_end`). Commands:
+`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings` (delete `run/saves/dragon_end`). Commands:
 `/groid dragon state|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Not yet tested in game.

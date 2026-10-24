@@ -41,6 +41,7 @@ public final class DragonShots {
             case "dragonclips" -> clips();
             case "dragonwake" -> wake();
             case "dragonmoves" -> moves();
+            case "dragonwings" -> wings();
             default -> {}
         }
     }
@@ -69,6 +70,34 @@ public final class DragonShots {
                 AutoShot.wait(i == 0 ? 8 : 14);
                 AutoShot.step((mc, p) -> {
                     AutoShot.grab(mc, "dragon_clip_" + c + "_" + n + ".png");
+                    return true;
+                });
+            }
+        }
+    }
+
+    /** The wings close up, lit, from above and both sides, on the fly and wing_stretch stances. */
+    private static void wings() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision infinite 0 true");
+            return true;
+        });
+        String[] views = {"~ ~26 ~2", "~-28 ~8 ~", "~28 ~8 ~", "~ ~-4 ~-28"};
+        for (String c : new String[] {"fly", "wing_stretch", "ground_idle"}) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid dragon clip " + c);
+                return true;
+            });
+            AutoShot.wait(30);
+            for (int v = 0; v < views.length; v++) {
+                final int n = v;
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s " + views[n] + " facing entity @e[type=minecraft:ender_dragon,limit=1] eyes");
+                    return true;
+                });
+                AutoShot.wait(4);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "dragon_wing_" + c + "_" + n + ".png");
                     return true;
                 });
             }

@@ -241,7 +241,7 @@
 1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
-1	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
+2	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	 facing ~ ~22 ~
 1	 facing ~ ~30 ~
 1	 falls. Good fight.
@@ -954,7 +954,7 @@
 1	.part
 4	.passive
 1	.pdb
-80	.png
+81	.png
 1	.primary
 1	.rise
 2	.sub
@@ -4830,7 +4830,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-26	_
+27	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -6820,9 +6820,11 @@
 4	dragon_volley
 1	dragon_wake_range
 1	dragon_waking
+1	dragon_wing_
 1	dragonclips
 1	dragonmoves
 1	dragonwake
+1	dragonwings
 3	draw
 2	drawer
 1	draws
@@ -6935,6 +6937,7 @@
 2	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
 8	effect give @s minecraft:night_vision 100000 0 true
+1	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
 22	effect give @s minecraft:regeneration 100000 4 true
@@ -7123,6 +7126,7 @@
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 10	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
 2	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
@@ -7372,7 +7376,7 @@
 1	floor
 1	flower
 1	flowers
-12	fly
+13	fly
 2	flyIntoWall
 1	focus
 3	follow
@@ -7798,7 +7802,7 @@
 1	groid dagon topple
 1	groid dawn
 1	groid dragon begin
-1	groid dragon clip 
+2	groid dragon clip 
 1	groid dragon move 
 1	groid dragon sleep
 1	groid dragon state
@@ -8094,7 +8098,7 @@
 4	ground
 10	ground_breath
 2	ground_fire
-7	ground_idle
+8	ground_idle
 1	grow
 3	growl
 1	grub
@@ -13262,7 +13266,7 @@
 1	wing_left3
 1	wing_right2
 1	wing_right3
-2	wing_stretch
+3	wing_stretch
 1	wings
 1	wins
 4	wip
@@ -13953,15 +13957,18 @@
 1	|what(?:s| is) (?:the )?threat(?: level)?)$
 1	}
 2	~
+1	~ ~-4 ~-28
 2	~ ~15 ~-20
 2	~ ~20 ~-10
 1	~ ~20 ~-20
 1	~ ~20 ~30
+1	~ ~26 ~2
 1	~ ~30 ~
 2	~ ~35 ~25
 1	~ ~5 ~25
 1	~ ~5 ~30
 1	~-100 ~20 ~-100
+1	~-28 ~8 ~
 1	~-40 ~40 ~50
 1	~-49 ~15 ~24
 2	~-50 ~30 ~45
@@ -13977,6 +13984,7 @@
 1	~120 ~80 ~150
 1	~14 ~30 ~63
 1	~140 ~40 ~0
+1	~28 ~8 ~
 1	~38 ~30 ~31
 1	~40 ~12 ~30
 2	~45 ~25 ~50
