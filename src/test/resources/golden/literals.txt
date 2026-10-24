@@ -954,7 +954,7 @@
 1	.part
 4	.passive
 1	.pdb
-82	.png
+83	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1067,6 +1067,7 @@
 2	1st
 6	2
 1	20
+1	20 86 12
 4	200
 1	22
 1	2D image dimensions
@@ -4832,7 +4833,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-27	_
+28	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5695,7 +5696,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-14	bite
+15	bite
 9	black
 1	black_star_cascade
 3	black_sun_collapse
@@ -6323,7 +6324,7 @@
 2	cocoon
 2	cod
 1	cold down
-2	collapsed
+4	collapsed
 6	collect
 1	collect again
 1	collect drop again
@@ -6450,7 +6451,7 @@
 1	crop_king
 1	cross
 2	crossbow
-4	crouch_takeoff
+6	crouch_takeoff
 2	crown
 1	crown_breaker
 1	crownwheel_pursuit
@@ -6817,6 +6818,7 @@
 4	dragon_fly
 1	dragon_health
 1	dragon_move_
+1	dragon_react_
 1	dragon_ritual_
 3	dragon_swipe
 1	dragon_void
@@ -6826,6 +6828,7 @@
 1	dragon_wing_
 1	dragonclips
 1	dragonmoves
+1	dragonreact
 1	dragonritual
 1	dragonwake
 1	dragonwings
@@ -7375,7 +7378,7 @@
 3	flaying
 5	flightTime
 1	flight_takeoff
-2	flinch
+4	flinch
 1	flint
 5	flip
 1	floor
@@ -7808,7 +7811,7 @@
 1	groid dagon topple
 1	groid dawn
 1	groid dragon begin
-2	groid dragon clip 
+3	groid dragon clip 
 1	groid dragon move 
 1	groid dragon sleep
 2	groid dragon state
@@ -8104,10 +8107,10 @@
 1	groove
 4	ground
 12	ground_breath
-2	ground_fire
+3	ground_fire
 8	ground_idle
 1	grow
-3	growl
+5	growl
 1	grub
 1	gtfo
 1	gtg
@@ -9164,7 +9167,7 @@
 1	lag laggy
 2	lame
 5	lance
-5	land
+7	land
 1	landed
 1	language
 14	lantern
@@ -9374,8 +9377,8 @@
 1	look at what i made
 1	look me over
 1	look what i (?:built|made|did)
-2	look_around
-5	look_down
+4	look_around
+6	look_down
 1	lookin
 1	looking
 1	looks
@@ -11145,7 +11148,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-32	roar
+33	roar
 1	roar_teleport
 5	roar_volley
 39	roaring
@@ -11461,7 +11464,7 @@
 1	shaders/post/paimon_monochrome_edict.json
 2	shaders/program/
 3	shake_ground
-2	shake_off
+4	shake_off
 1	shalker
 2	share
 1	sharpness
@@ -11562,7 +11565,7 @@
 9	sleep
 1	sleep tired bed night
 1	sleep well
-3	slide
+4	slide
 2	slider
 3	slim
 2	slipstream
@@ -11588,7 +11591,7 @@
 1	sneak + right-click
 1	sned
 1	snet
-2	sniff
+4	sniff
 1	snow
 2	snow_queen
 1	snowball
@@ -11788,7 +11791,7 @@
 1	stick around
 2	still
 2	stock me up
-24	stomp
+25	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -12047,7 +12050,7 @@
 2	tag
 1	tag that
 1	tagging
-14	tail
+15	tail
 6	tail1
 3	tail2
 1	tail3
@@ -12670,7 +12673,7 @@
 1	turn on autopickup
 1	turn on healing
 1	turn on pickup
-2	turn_left
+3	turn_left
 2	turn_right
 1	turning
 2	turquoise
