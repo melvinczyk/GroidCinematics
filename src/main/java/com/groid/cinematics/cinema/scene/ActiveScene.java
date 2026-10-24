@@ -80,6 +80,6 @@ public final class ActiveScene {
     }
 
     CineNetwork.Start startMessage() {
-        return new CineNetwork.Start(id, key, subject, anchor, yaw, start, duration, seed);
+        return new CineNetwork.Start(id, key, subject, anchor, yaw, start, duration, seed, tick());
     }
 }

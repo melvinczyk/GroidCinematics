@@ -83,8 +83,32 @@ public final class CineCamera {
         roll = 0;
     }
 
+    /**
+     * Each frame, before the world is drawn: a script with a per-frame camera ({@link CineScript#frameShot}) puts it exactly there, old and new
+     * positions alike, so the entity interpolation adds nothing of its own.
+     */
+    static void frame(float partial) {
+        if (!active || camera == null) return;
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        if (c == null || s == null) return;
+        Shot shot = s.frameShot(c, partial);
+        if (shot == null) return;
+        pin(shot);
+    }
+
+    private static void pin(Shot shot) {
+        place(shot, true);
+        fov = shot.fov();
+        roll = shot.roll();
+    }
+
     private static void move(Shot shot) {
         if (camera == null) return;
+        if (shot.exact()) {
+            pin(shot);
+            return;
+        }
         // a cut is a cut whether or not its tick was seen: a shot far from the camera, or facing elsewhere, is jumped to
         boolean cut = shot.cut() || jumped(shot);
         if (cut) unblockPick = 0;

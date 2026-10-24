@@ -60,6 +60,7 @@ final class BfbClient {
             // a fresh superflat world each run (the gradle task deletes it), one arena placed clean in it
             AutoShot.world = "helvar_flat";
             AutoShot.flat = true;
+            if (AutoShot.mode().startsWith("helvaropening")) AutoShot.netherFlat = true;    // the host's Nether cuts: a flat soul sand valley
             if (AutoShot.mode().equals("helvartableau")) {              // staged in the Nether: a flat soul sand valley of its own
                 AutoShot.world = "helvar_tableau";
                 AutoShot.netherFlat = true;
@@ -77,7 +78,12 @@ final class BfbClient {
             ClientScenes.register(HelvarBeats.WATCHER, com.groid.cinematics.compat.bfb.helvar.client.HelvarWatcherScript::new);
             ClientScenes.register(HelvarBeats.PALADIN, com.groid.cinematics.compat.bfb.helvar.client.HelvarPaladinScript::new);
             ClientScenes.register(HelvarBeats.TABLEAU, com.groid.cinematics.compat.bfb.helvar.client.HelvarTableauScript::new);
+            for (var part : com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.values())
+                ClientScenes.register(part.key(), () -> new com.groid.cinematics.compat.bfb.helvar.client.OpeningScript(part));
             CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "underworld_knight"));
+            // the pile of bones he sits on: drawn in every scene of his, however wide the shot (it was culled out of his intro)
+            CullingCompat.protect(new ResourceLocation("block_factorys_bosses", "pile_of_bones"));
+            com.groid.cinematics.cinema.client.CineVisible.always(new ResourceLocation("block_factorys_bosses", "pile_of_bones"), k -> k.startsWith("helvar"));
         }));
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase != TickEvent.Phase.END) return;

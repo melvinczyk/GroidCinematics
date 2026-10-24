@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.cinema.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "HumanoidPoseMixin",
+    "HideMobsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

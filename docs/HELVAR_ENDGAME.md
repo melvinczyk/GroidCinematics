@@ -84,6 +84,12 @@ missing ghost actors are skipped.
   `/groid helvar fight echo` or `-Pautoshot=helvarecho` to look at it.
 - The fight's Soul Nova no longer says "Nothing that comes to me ever leaves" (his cutscene line).
 
+## Set dressing: the pile of bones
+He sits on Block Factory's `pile_of_bones` entity. It is small, so wide shots culled it (it was missing from his intro). Rule
+(2026-10-24): in every scene whose key starts `helvar` it is always drawn (`cinema/client/CineVisible`, registered in `BfbClient`, applied in
+`cinema/mixin/HideMobsMixin`) and protected from Entity Culling. A scene that hides the world's mobs (the opening) draws its own copy at the
+real pile's spot (`OpeningThrone.findPile`).
+
 ## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
 The user's direction (2026-10-14): too much at once and too much warning text. Now **one move of ours at a time** (a rest of 7 / 6 / 5 s
 after each where only Block Factory's own blows play), **no action-bar text** (the floor shows every attack before it lands; only his

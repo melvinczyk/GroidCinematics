@@ -53,71 +53,11 @@ public final class HelvarShots {
             tableau();
             return;
         }
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule doMobSpawning false");
-            AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " 110 " + Z);
-            return true;
-        });
-        AutoShot.wait(120);
-        // every Helvar (and anything else) gone, then one arena placed clean
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "time set midnight");
-            AutoShot.cmd(p, "gamerule doDaylightCycle false");
-            AutoShot.cmd(p, "kill @e[type=block_factorys_bosses:underworld_knight]");
-            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
-            // the whole structure's chunks must be loaded for /place (it reaches ~170 blocks from its start)
-            for (int dx : new int[]{-192, 0}) for (int dz : new int[]{-192, 0}) {
-                AutoShot.cmd(p, String.format("execute in minecraft:overworld run forceload add %d %d %d %d", X + dx, Z + dz, X + dx + 191, Z + dz + 191));
-            }
-            return true;
-        });
-        AutoShot.wait(300);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena " + X + " 31 " + Z);
-            return true;
-        });
-        AutoShot.wait(200);
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "execute in minecraft:overworld run forceload remove all");
-            ServerLevel nether = p.getServer().getLevel(NETHER);
-            p.getServer().execute(() -> {
-                List<UnderworldKnightEntity> found = nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300));
-                for (UnderworldKnightEntity h : found) {
-                    at = h.position();
-                    yaw = h.getYRot();
-                    GroidCinematics.LOG.info("[autoshot] Helvar at {} yaw {} phase {} state {} home {} facing {}", at, yaw, h.getBossPhase(),
-                            h.getState().name(), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME_FACING));
-                }
-                var door = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("block_factorys_bosses", "underworld_arena_door"));
-                BlockPos c = at == null ? new BlockPos(X, 40, Z) : BlockPos.containing(at);
-                for (BlockPos q : BlockPos.betweenClosed(c.offset(-80, -20, -80), c.offset(80, 40, 80))) {
-                    if (nether.getBlockState(q).is(door)) DOORS.add(q.immutable());
-                }
-                GroidCinematics.LOG.info("[autoshot] {} door blocks, first {} last {}", DOORS.size(), DOORS.isEmpty() ? "-" : DOORS.get(0), DOORS.isEmpty() ? "-" : DOORS.get(DOORS.size() - 1));
-            });
-            return true;
-        });
-        AutoShot.wait(20);
-        // back on his dais (a test fight may have left him anywhere), then found again
-        AutoShot.step((mc, p) -> {
-            if (at == null) return true;
-            AutoShot.cmd(p, String.format("execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait", at.x, at.y, at.z));
-            return true;
-        });
-        AutoShot.wait(10);
-        AutoShot.step((mc, p) -> {
-            ServerLevel nether = p.getServer().getLevel(NETHER);
-            p.getServer().execute(() -> {
-                for (UnderworldKnightEntity h : nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300))) {
-                    at = h.position();
-                    yaw = com.groid.cinematics.compat.bfb.helvar.HelvarDirector.frontYawOf(h);
-                    GroidCinematics.LOG.info("[autoshot] Helvar home {} facing {}", at, yaw);
-                }
-            });
-            return true;
-        });
-        AutoShot.wait(4);
+        if (mode.startsWith("helvaropening")) {
+            opening(mode.substring("helvaropening".length()));
+            return;
+        }
+        arena();
         if (mode.equals("helvarscout")) {
             scout();
             return;
@@ -206,6 +146,75 @@ public final class HelvarShots {
         }
     }
 
+    /** His arena placed clean in the test world and Helvar found waiting on his dais ({@link #at}, {@link #yaw}). */
+    private static void arena() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " 110 " + Z);
+            return true;
+        });
+        AutoShot.wait(120);
+        // every Helvar (and anything else) gone, then one arena placed clean
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "kill @e[type=block_factorys_bosses:underworld_knight]");
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            // the whole structure's chunks must be loaded for /place (it reaches ~170 blocks from its start)
+            for (int dx : new int[]{-192, 0}) for (int dz : new int[]{-192, 0}) {
+                AutoShot.cmd(p, String.format("execute in minecraft:overworld run forceload add %d %d %d %d", X + dx, Z + dz, X + dx + 191, Z + dz + 191));
+            }
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena " + X + " 31 " + Z);
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:overworld run forceload remove all");
+            ServerLevel nether = p.getServer().getLevel(NETHER);
+            p.getServer().execute(() -> {
+                List<UnderworldKnightEntity> found = nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300));
+                for (UnderworldKnightEntity h : found) {
+                    at = h.position();
+                    yaw = h.getYRot();
+                    GroidCinematics.LOG.info("[autoshot] Helvar at {} yaw {} phase {} state {} home {} facing {}", at, yaw, h.getBossPhase(),
+                            h.getState().name(), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME), h.getEntityData().get(UnderworldKnightEntity.DATA_HOME_FACING));
+                }
+                var door = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("block_factorys_bosses", "underworld_arena_door"));
+                BlockPos c = at == null ? new BlockPos(X, 40, Z) : BlockPos.containing(at);
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-80, -20, -80), c.offset(80, 40, 80))) {
+                    if (nether.getBlockState(q).is(door)) DOORS.add(q.immutable());
+                }
+                GroidCinematics.LOG.info("[autoshot] {} door blocks, first {} last {}", DOORS.size(), DOORS.isEmpty() ? "-" : DOORS.get(0), DOORS.isEmpty() ? "-" : DOORS.get(DOORS.size() - 1));
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        // back on his dais (a test fight may have left him anywhere), then found again
+        AutoShot.step((mc, p) -> {
+            if (at == null) return true;
+            AutoShot.cmd(p, String.format("execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait", at.x, at.y, at.z));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            ServerLevel nether = p.getServer().getLevel(NETHER);
+            p.getServer().execute(() -> {
+                for (UnderworldKnightEntity h : nether.getEntitiesOfClass(UnderworldKnightEntity.class, new AABB(X - 300, -64, Z - 300, X + 300, 320, Z + 300))) {
+                    at = h.position();
+                    yaw = com.groid.cinematics.compat.bfb.helvar.HelvarDirector.frontYawOf(h);
+                    GroidCinematics.LOG.info("[autoshot] Helvar home {} facing {}", at, yaw);
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(4);
+    }
+
     /** The opening: open flat ground, midnight, no arena; the viewer facing south. */
     private static void villain() {
         AutoShot.step((mc, p) -> {
@@ -226,6 +235,97 @@ public final class HelvarShots {
         });
         AutoShot.waitScene(HelvarBeats.VILLAIN);
         AutoShot.wait(40);
+    }
+
+    /**
+     * Reign of Helvar's opening, part by part ({@code helvaropening}: all of them; {@code helvaropening<part>}: one), on flat ground at
+     * midnight, the Nether part in the flat Nether; a still at the middle of each cut (song ticks, made the part's own).
+     */
+    private static void opening(String only) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set midnight");
+            AutoShot.cmd(p, "gamemode survival");
+            return true;
+        });
+        // the flat Nether is made on the first trip there and holds the server for minutes: make it now, before anything is filmed
+        if (only.isEmpty() || java.util.Arrays.asList(only.split("_")).contains("nether")) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s 0.5 33 0.5 0 0");
+                return true;
+            });
+            int[] warm = {-1};
+            AutoShot.step((mc, p) -> {
+                if (!p.level().dimension().location().toString().equals("minecraft:the_nether") || !p.onGround()) return false;
+                if (warm[0] < 0) warm[0] = AutoShot.now();
+                return AutoShot.now() - warm[0] > 200;
+            });
+        }
+        float b = com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.BEAT, g0 = com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.GRID0;
+        java.util.function.IntFunction<Integer> beat = n -> Math.round(g0 + n * b * 0.5F);
+        for (var part : com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.values()) {
+            if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.FULL) continue;
+            String name = part.name().toLowerCase(java.util.Locale.ROOT);
+            if (!only.isEmpty() && !java.util.Arrays.asList(only.split("_")).contains(name)) continue;
+            List<Integer> song = new ArrayList<>();
+            switch (part) {
+                case THRONE -> song.addAll(List.of(20, 70, 110, 160, 207, 222, 260, 296, 306, 312));
+                case NETHER, OVERWORLD -> { for (int h : new int[]{2, 6, 10, 14, 17, 19, 22, 28, 34, 38, 41, 43, 46, 52, 58, 62, 65, 67}) song.add(beat.apply(h)); }
+                case PLAYERS -> {
+                    for (int slot = 0; slot < 4; slot += 3) for (int u : new int[]{9, 22, 31, 40, 52, 62, 77, 92}) song.add(Math.round(622 + slot * 101.25F + u));
+                }
+                default -> {
+                    for (int h : new int[]{162, 170, 178, 186, 194, 202, 216, 232, 240, 248, 256, 264, 274, 290, 302, 310, 318, 330}) song.add(beat.apply(h));
+                    song.addAll(List.of(1385, 1405, 1430, 1450, 1470, 1500, 1520, 1540, 1555));
+                }
+            }
+            int[] ticks = song.stream().mapToInt(x -> x - part.from).filter(x -> x >= 0 && x < part.length()).toArray();
+            AutoShot.shots(part.key(), ticks);
+            if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.THRONE) {
+                // in his own hall: the arena placed, him waiting on his dais, the operator well down the aisle looking at him
+                arena();
+                AutoShot.step((mc, p) -> {
+                    if (at == null) return true;
+                    Vec3 stand = at.add(front().scale(30));
+                    AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+                    return true;
+                });
+                AutoShot.wait(80);
+                // the real Helvar waiting on his dais, from where the operator stands: what the scene's own must match
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "cine_helvar_opening_real.png");
+                    return true;
+                });
+                AutoShot.wait(5);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "groid helvar opening throne");
+                    return true;
+                });
+                AutoShot.waitScene(part.key());
+                AutoShot.wait(30);
+                continue;
+            }
+            String dim = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.NETHER ? "minecraft:the_nether" : "minecraft:overworld";
+            String y = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.NETHER ? "40" : "-60";
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "execute in " + dim + " run tp @s 0.5 " + y + " 0.5 0 0");
+                return true;
+            });
+            // the first trip to a dimension can hold the server for a minute while it is made: on only once the server has them there, landed
+            int[] seen = {-1};
+            AutoShot.step((mc, p) -> {
+                if (!p.level().dimension().location().toString().equals(dim) || !p.onGround()) return false;
+                if (seen[0] < 0) seen[0] = AutoShot.now();
+                return AutoShot.now() - seen[0] > 140;
+            });
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid helvar opening " + name + " here");
+                return true;
+            });
+            AutoShot.waitScene(part.key());
+            AutoShot.wait(30);
+        }
     }
 
     /** The Watcher: the Villain's stage, shot at each beat. */

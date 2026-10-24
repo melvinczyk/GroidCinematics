@@ -140,13 +140,16 @@ def clone(refs: dict, lines: list, takes: int = 4, max_new_tokens: int = None) -
                 r = stt.transcribe(f.name, language=line.get('stt', 'en'), word_timestamps=True)
                 heard = r['text'].strip()
                 probs = [w['probability'] for s in r['segments'] for w in s.get('words', [])]
+                # each word's start and end (s): where a padded line's own last word ends, so the pad can be cut off
+                spans = [[w['word'].strip(), round(float(w['start']), 3), round(float(w['end']), 3)] for s in r['segments'] for w in s.get('words', [])]
             conf = float(sum(probs) / len(probs)) if probs else 0.0
             minconf = float(min(probs)) if probs else 0.0
             sim = None
             if embs[line['ref']] is not None:
                 e = embedding(model.create_voice_clone_prompt(ref_audio=(wav, sr), x_vector_only_mode=True))
                 sim = float(torch.nn.functional.cosine_similarity(e, embs[line['ref']], dim=0))
-            out[line['id']].append({'wav': _wav_bytes(wav, sr), 'heard': heard, 'seconds': len(wav) / sr, 'sim': sim, 'conf': conf, 'minconf': minconf})
+            out[line['id']].append({'wav': _wav_bytes(wav, sr), 'heard': heard, 'seconds': len(wav) / sr, 'sim': sim, 'conf': conf, 'minconf': minconf,
+                                    'words': spans})
             print(line['id'], k, round(len(wav) / sr, 2), sim and round(sim, 3), round(conf, 2), '|', heard, flush=True)
     cache.commit()
     return out
@@ -234,6 +237,8 @@ def design(lines: list, takes: int = 4) -> dict:
                 r = stt.transcribe(f.name, language=line.get('stt', 'en'), word_timestamps=True)
                 heard = r['text'].strip()
                 probs = [w['probability'] for s in r['segments'] for w in s.get('words', [])]
+                # each word's start and end (s): where a padded line's own last word ends, so the pad can be cut off
+                spans = [[w['word'].strip(), round(float(w['start']), 3), round(float(w['end']), 3)] for s in r['segments'] for w in s.get('words', [])]
             conf = float(sum(probs) / len(probs)) if probs else 0.0
             minconf = float(min(probs)) if probs else 0.0
             out[line['id']].append({'wav': _wav_bytes(wav, sr), 'heard': heard, 'seconds': len(wav) / sr, 'conf': conf, 'minconf': minconf})

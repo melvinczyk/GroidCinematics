@@ -61,7 +61,8 @@ public final class CineClientEvents {
     /** Scenes that stand alone in the dark: the world's own sounds (ambience, weather, mobs, footsteps) are gone, only the scene's play. */
     private static boolean hushed() {
         return ClientScenes.running(com.groid.cinematics.compat.bfb.helvar.HelvarBeats.VILLAIN) || ClientScenes.running(com.groid.cinematics.compat.bfb.helvar.HelvarBeats.WATCHER)
-                || ClientScenes.running(com.groid.cinematics.compat.bfb.helvar.HelvarBeats.PALADIN);
+                || ClientScenes.running(com.groid.cinematics.compat.bfb.helvar.HelvarBeats.PALADIN)
+                || (ClientScenes.ctx() != null && ClientScenes.ctx().key.startsWith(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.KEY));
     }
 
     private static void hushWorld(Minecraft mc) {
@@ -108,6 +109,23 @@ public final class CineClientEvents {
         }
     }
 
+    /** Before each frame: a per-frame camera path is placed for exactly this frame. */
+    @SubscribeEvent
+    public static void onRenderTick(TickEvent.RenderTickEvent event) {
+        if (event.phase == TickEvent.Phase.START && !Minecraft.getInstance().isPaused()) CineCamera.frame(event.renderTickTime);
+    }
+
+    /** A scene that keeps the stage to its own actors: the world's mobs and other players are not drawn (the actors are, see {@link com.groid.cinematics.cinema.fx.Actor}). */
+    @SubscribeEvent
+    public static void onRenderLiving(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
+        if (com.groid.cinematics.cinema.fx.Actor.drawing()) return;
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        if (c == null || s == null || !s.hideMobs(c)) return;
+        if (event.getEntity() == Minecraft.getInstance().player && s.showSelf(c)) return;
+        event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
         if (CineCamera.isActive()) event.setRoll(event.getRoll() + CineCamera.roll());
@@ -125,7 +143,8 @@ public final class CineClientEvents {
         if (fog == null || fog.k() <= 0) return;
         float k = Mth.clamp(fog.k(), 0, 1);
         float e = k * k * (3 - 2 * k);
-        event.setNearPlaneDistance(Mth.lerp(e, event.getNearPlaneDistance(), Math.min(event.getNearPlaneDistance(), fog.far() * 0.1F)));
+        float near = fog.near() >= 0 ? Math.min(fog.near(), fog.far() - 0.5F) : Math.min(event.getNearPlaneDistance(), fog.far() * 0.1F);
+        event.setNearPlaneDistance(Mth.lerp(e, event.getNearPlaneDistance(), near));
         event.setFarPlaneDistance(Mth.lerp(e, event.getFarPlaneDistance(), fog.far()));
         event.setCanceled(true);
     }

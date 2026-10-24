@@ -23,7 +23,7 @@ minecraft {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             // our own mixins (the Roaring Knight's second phase): src/main/resources/groidcinematics.mixins.json
-            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json', '-mixin.config=groidcinematics.titans.mixins.json', '-mixin.config=groidcinematics.dragon.mixins.json'
+            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json', '-mixin.config=groidcinematics.titans.mixins.json', '-mixin.config=groidcinematics.dragon.mixins.json', '-mixin.config=groidcinematics.cine.mixins.json'
             mods { "${mod_id}" { source sourceSets.main } }
         }
         client {
@@ -157,7 +157,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
-                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json,groidcinematics.titans.mixins.json,groidcinematics.dragon.mixins.json',
+                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json,groidcinematics.titans.mixins.json,groidcinematics.dragon.mixins.json,groidcinematics.cine.mixins.json',
         ])
     }
     finalizedBy 'reobfJar'

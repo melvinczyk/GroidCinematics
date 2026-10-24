@@ -84,6 +84,16 @@ public final class CineSound {
                 VoiceBank.ticks(boss, line, 60) + 14);
     }
 
+    /** A boss's line with no subtitle (a clean plate for an edit): heard in your head, {@code copies} stacked. */
+    public static void voice(String boss, String line, int copies) {
+        for (int i = 0; i < Math.max(1, copies); i++) {
+            play(new SimpleSoundInstance(GroidCinematics.id("voice." + boss + "." + line), SoundSource.VOICE,
+                    1.0F, 1.0F, RANDOM, false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
+        }
+        var c = ClientScenes.ctx();
+        GroidCinematics.LOG.info("[cine] voice {}.{} at scene tick {}", boss, line, c == null ? -1 : c.t());
+    }
+
     /** A boss's line in the fight (BarkDirector): heard in your head like a scene's, subtitled small above the hotbar. Silent in a scene. */
     public static void bark(String boss, String line) {
         if (ClientScenes.running()) return;
