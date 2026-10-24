@@ -296,6 +296,11 @@ public final class HelvarShots {
                     int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN ? -900 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MEX ? 1500 : 900;
                     boolean host = part != com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN;
                     AutoShot.step((mc, p) -> {
+                        AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + cx + " 200 " + cx);
+                        return true;
+                    });
+                    arrive("minecraft:overworld");
+                    AutoShot.step((mc, p) -> {
                         if (!host) {
                             // melvin: a ridge, high open ground (spreadplayers puts him on the top block)
                             AutoShot.cmd(p, "execute in minecraft:overworld run spreadplayers " + cx + " " + cx + " 0 60 false @s");
@@ -323,10 +328,22 @@ public final class HelvarShots {
                     AutoShot.step((mc, p) -> {
                         ServerLevel nether = p.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
                         p.getServer().execute(() -> {
-                            var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation("netherexp", "sanctum_compass_located"));
-                            BlockPos s0 = nether.findNearestMapStructure(tag, new BlockPos(0, 64, 0), 60, false);
+                            // the nearest sanctum the generator would put down (soul sand valleys), else one placed in a soul sand valley
+                            BlockPos s0 = null;
+                            var reg = nether.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                            var holder = reg.getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation("netherexp", "sanctum")));
+                            if (holder.isPresent()) {
+                                var hit = nether.getChunkSource().getGenerator().findNearestMapStructure(nether, net.minecraft.core.HolderSet.direct(holder.get()), new BlockPos(0, 64, 0), 80, false);
+                                if (hit != null) s0 = hit.getFirst();
+                            }
+                            if (s0 == null) {
+                                BlockPos valley = flat(nether, new BlockPos(-600, 64, 300), b -> b.is(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), 31, 110);
+                                p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withLevel(nether),
+                                        "place structure netherexp:sanctum " + valley.getX() + " 64 " + valley.getZ());
+                                s0 = valley;
+                            }
                             GroidCinematics.LOG.info("[autoshot] a sanctum at {}", s0);
-                            BlockPos at = flat(nether, s0 == null ? new BlockPos(600, 64, 0) : s0, b -> true, 31, 110);
+                            BlockPos at = flat(nether, s0, b -> true, 34, 90);
                             AutoShot.cmd(p, String.format("execute in minecraft:the_nether run tp @s %d.5 %d %d.5 0 5", at.getX(), at.getY(), at.getZ()));
                         });
                         return true;

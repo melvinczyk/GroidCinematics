@@ -116,8 +116,8 @@ final class OpeningFour extends OpeningReel {
             return inside(round(p, Mth.lerp(k, 120, -60), 4.8, 1.6), p.add(0, 1.1, 0), 58, -6);
         }
         if (u < S2 + 6) {
-            // the finishing slash, from in front and low
-            return inside(p.add(front.scale(3.8)).add(right.scale(-1.2)).add(0, 0.5, 0), p.add(0, 1.3, 0), 62, 0);
+            // the finishing slash, from in front and over the foes' heads
+            return inside(p.add(front.scale(4.2)).add(right.scale(-1.6)).add(0, 2.4, 0), p.add(0, 1.2, 0), 58, 0);
         }
         if (u < HERO) {
             float k = (u - (S2 + 8)) / (HERO - S2 - 8);

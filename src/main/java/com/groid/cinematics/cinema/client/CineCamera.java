@@ -180,8 +180,10 @@ public final class CineCamera {
         Vec3 rel = s.eye().subtract(s.lookAt());
         if (rel.lengthSqr() < 1e-4) return s;
         int i = 0;
-        for (double scale : new double[]{1.0, 0.8, 0.6}) {
-            for (double lift : new double[]{0, 3}) {
+        // round it a twelfth of a turn at a time, then higher, then nearer: in a cluttered hall (a gate of pillars and blades) the high
+        // and near views are often the only clear ones
+        for (double scale : new double[]{1.0, 0.8, 0.6, 0.45}) {
+            for (double lift : new double[]{0, 3, 6}) {
                 for (int k = 0; k < 12; k++, i++) {
                     if (i < unblockPick) continue;
                     double a = Math.toRadians(30 * ((k + 1) / 2) * (k % 2 == 0 ? -1 : 1));

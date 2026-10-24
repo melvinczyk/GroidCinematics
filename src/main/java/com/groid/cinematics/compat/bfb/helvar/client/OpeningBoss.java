@@ -58,7 +58,7 @@ final class OpeningBoss extends OpeningReel {
             add(segs, CALM, K_CHAIN, 1204, K_FIGHT, 1222, K_CURSED, 1240, K_FIGHT, 1257, K_FIGHT, 1275, K_FIGHT, 1293, K_FIGHT, HelvarOpening.P_DUEL, K_RAISE,
                     1319, K_CLASH, HelvarOpening.BREAK1, K_END, HelvarOpening.BREAK2, K_BLACK);
         } else {
-            add(segs, CALM, K_FIGHT, 1204, K_CANDLE, 1222, K_FIGHT, 1240, K_EYES, 1257, K_FIGHT, 1275, K_FIGHT, 1293, K_FOUR, 1310, K_FIGHT, HelvarOpening.E_DUEL, K_RAISE,
+            add(segs, CALM, K_FIGHT, 1204, K_CANDLE, 1222, K_FIGHT, 1240, K_FIGHT, 1257, K_FIGHT, 1275, K_FIGHT, 1293, K_FOUR, 1310, K_FIGHT, HelvarOpening.E_DUEL, K_RAISE,
                     1328, K_CLASH, HelvarOpening.BREAK1, K_CLASH, 1405, K_CLASH, HelvarOpening.BREAK2, K_END, HelvarOpening.BREAK3, K_BLACK);
         }
         edges = new float[segs.size()];
