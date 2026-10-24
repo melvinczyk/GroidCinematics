@@ -21,12 +21,39 @@ to be removed from the pack once this ships.
   fire pose, turns) and all of ours are layered over the stance loop (bbv's Groundidle/Walk/Fly carry the body), never alone (alone they
   leave the model in its rest pose). `DragonAlive` adds the living layer: head and neck follow the nearest player, tail sway and swing
   into turns, banking, wingtips trailing, breathing, walk bob, jaw.
+- **bbv's Slide clip** moves the model 2,200 units (its teleport): `DragonAnimState.tame` clamps its Body2 position keys so the Leap only keeps the crouch and lunge.
 - **Our clips** (`dragon_extra.json`, written by `tools/gen_dragon_anims.py`, previewed with `tools/bb_dragon.py`): flinch, land,
   crouch_takeoff, collapsed, shake_off, look_around, sniff, wing_stretch, growl. Blockbench rotation (x, y, z) = the game's (x, -y, -z).
 - **Wing texture:** bbv's own texture is right in the game as it is. It only looks mirrored in Blockbench (the Java model becomes Bedrock geometry
   with x mirrored in `java_model_geo.py`), so do not "fix" the three membrane patches by what Blockbench shows: judge wings in game
   (`-Pautoshot=dragonwings`: lit close-ups from above and both sides). The flat cubes (membranes, fins) are drawn with culling, so each has
   its empty face filled with the painted one's flipped copy (`tools/dragon_flat_faces.py`).
+
+## The pack's own effects (no beams, bolts or models of ours)
+
+- **Beams are Evolved Dagonzilla's own** (`compat/benstitans/client/DagonBolts.drawLoaned`): its renderer draws the breath beam, the
+  crystals' bolts and every pillar, with its textures and end model. A Dagonzilla that never joins the world stands in for the entity the
+  renderer wants (it only reads the entity's age). `client/DragonBeamDraw` (the old beacon beam) is the fallback when Ben's Titans is missing.
+- **Cataclysm's Void Rune** (`DragonPack.rune`, the Ender Guardian's ground spike with its model and rising sound) rides in the Eruption
+  rings, the Void Meteors' impacts and the Rune Wall; its **Void Vortex** is the Gravity Well's look; its screen shake gathers the Void Nova.
+- Not used, and why: Dagonzilla's pulse entity breaks every block under 15 blast resistance (End stone and the podium) and the pack has
+  no way to turn that off for one entity; the Death Laser and Abyss Blast only follow their own bosses, so they would need to be steered by hand.
+
+## Better End Island (the pack's End)
+
+The pack's End is YUNG's Better End Island 2.0.6 (`libs/betterendisland-*.jar`, `libs/yungsapi-*.jar`, dev client only): no dragon exists until
+its ritual runs (a player within 25 blocks of the tower: crystals round the podium, pillars rise, the dragon is called after ~30 s). The
+dragon is the vanilla one, spawned by the ritual, so it is ours from `EntityJoinLevelEvent`: a dragon that was not loaded from disk and
+that Better End Island's ritual called wakes at once (the Waking is its waking). Its podium tower is the dragon's home (the heightmap at the
+centre), its bell still staggers the dragon (`EndIslandCompat`), its crystals' own heights are read from the crystal entities (and the
+pillars are looked for again while the ritual still raises them), and its `dragon_immune` blocks (the tower, the bell) are the vanilla
+dragon's to keep, since we never break blocks. `/groid dragon summon` starts the ritual for testing; `/betterendisland reset` is the mod's.
+
+## Pace and chains
+
+Rests are short (air 20 to 90 ticks after the middle breath, ground 35 ticks in the final phase, 10 in the last stand) and blows chain
+(`DragonMoves.follow`): a quarter of the time in the opening, 30 to 45% in the air, 60% in the final phase, 85% in the last stand
+(Smack into Bite, Strafe into Sky Lance, Meteors into Gravity Well into Void Nova, Eruption into Void Nova...).
 
 ## The fight
 
@@ -37,9 +64,9 @@ to be removed from the pack once this ships.
 3. **In the air** (bbv phase 1): circuit past the pillars; Strafe Run, Dive Bomb (then blows on foot), Sky Lance, Snatch, Shulker Volley,
    Guardian Dive (someone at a sigil), Pillar Latch (a dead crystal regrowing). It regenerates and cannot go below half health until its
    crystals are down. With half the crystals down, **the Middle Breath** (hover over the portal, 15 fireballs, breath over the island:
-   only cover saves you); after it, Void Meteors and Gravity Well join, and the taller pillars' sigils answer.
+   only cover saves you); after it, Void Meteors (three waves, each marked 40 ticks ahead, a pillar and a rune where it lands), Gravity Well (with a Void Vortex) and Void Nova join, and the taller pillars' sigils answer.
 4. **On the ground for good** when no crystal stands (the Final Dive): Smack, Stomp, Tail Whip, Bite, Leap (a real leap), Roar Volley,
-   Ground Breath, Void Beam, Eruption, Tail Spin, Wing Gust; the Void Beam or Shulker Volley at anyone keeping their distance.
+   Ground Breath, Void Beam, Eruption, Tail Spin, Wing Gust, **Rune Wall** (three lanes of void runes racing out) and **Void Nova** (it gathers the void, then rings of pillars race out from under it, each with one gap to run through; also in the air after the middle breath); the Void Beam or Shulker Volley at anyone keeping their distance.
    **Last Stand** below 15%: a void aura, quicker beams, hardly a rest.
 
 ## The void light (`DragonVoid`, after Evolved Dagonzilla's beam)
@@ -62,5 +89,5 @@ Its podium bell: in the air phase, knocks the dragon down (it collapses, lies op
 
 ## Testing
 
-`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings` (delete `run/saves/dragon_end`). Commands:
-`/groid dragon state|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Not yet tested in game.
+`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual` (delete `run/saves/dragon_end`). Commands:
+`/groid dragon state|summon|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Autoshots looked over 2026-10-24 (clips, wake, moves, wings, the ritual); a fight played through by hand is still to do.

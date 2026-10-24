@@ -25,7 +25,7 @@ import java.util.List;
  */
 final class DragonVoid {
     static final ResourceKey<DamageType> VOID = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics", "dragon_void"));
-    static final float PILLAR_HEIGHT = 30F, PILLAR_WIDTH = 1.8F;
+    static final float PILLAR_HEIGHT = 34F, PILLAR_WIDTH = 2.6F;
 
     private record Pillar(Vec3 at, long when, float dmg) {}
 
@@ -80,12 +80,12 @@ final class DragonVoid {
 
     void tick() {
         if (on) {
-            if (b.age % 4 == 0) burnLine(b.head(), aim, width * 0.5 + 1.2, 9);
+            if (b.age % 4 == 0) burnLine(b.head(), aim, width * 0.5 + 1.4, 14);
             if (b.age % 3 == 0) {
                 b.particles(ParticleTypes.EXPLOSION, aim.add(0, 0.5, 0), 1, 0.6, 0);
                 if (b.age % 9 == 0) b.sound(aim, SoundEvents.GENERIC_EXPLODE, 2F, 1.6F);
             }
-            if (b.age % 10 == 0) DragonMoves.cloud(b, aim, 2.2F, 60);
+            if (b.age % 30 == 0) DragonMoves.cloud(b, aim, 1.8F, 40);
         }
         if (pillars.isEmpty()) return;
         long now = b.level.getGameTime();
@@ -98,7 +98,7 @@ final class DragonVoid {
             b.particles(ParticleTypes.END_ROD, c.add(0, 1, 0), 10, 0.8, 0.3);
             b.particles(ParticleTypes.EXPLOSION, c.add(0, 0.5, 0), 1, 0.3, 0);
             if (sounds++ < 3) b.sound(c, SoundEvents.GENERIC_EXPLODE, 3F, 1.4F + b.level.random.nextFloat() * 0.3F);
-            for (Player v : b.near(c, 3.2)) {
+            for (Player v : b.near(c, 4.2)) {
                 if (v.getY() > c.y + PILLAR_HEIGHT || v.getY() < c.y - 2) continue;
                 if (v.hurt(source(), (float) (p.dmg * CineConfig.DRAGON_DAMAGE.get()))) {
                     v.setDeltaMovement(v.getDeltaMovement().add(0, 1.1, 0));

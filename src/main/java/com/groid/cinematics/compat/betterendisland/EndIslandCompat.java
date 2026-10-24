@@ -1,6 +1,8 @@
 package com.groid.cinematics.compat.betterendisland;
 
 import com.groid.cinematics.dragon.DragonBrain;
+import com.yungnickyoung.minecraft.betterendisland.world.IDragonFight;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -14,13 +16,24 @@ import org.joml.Vector3f;
 
 /**
  * YUNG's Better End Island: its exit portal carries a bell. Rung in the fight, it brings the dragon down out of the air
- * ({@link DragonBrain#bellStruck}); rung while it sleeps, it wakes it. The dragon's own fight needs nothing else from the mod: its pillars
+ * ({@link DragonBrain#bellStruck}); rung while it sleeps, it wakes it. Its summoning ritual calls a new dragon: its waking ({@code DragonBrain.adopt}). The dragon's own fight needs nothing else from the mod: its pillars
  * (of every height, caged or broken) are read through the game's spike list, which Better End Island fills.
  */
 public final class EndIslandCompat {
     private static final Vector3f TOLL = new Vector3f(0.95F, 0.85F, 0.55F);
 
     private EndIslandCompat() {}
+
+    public static boolean loaded() {
+        return ModList.get().isLoaded("betterendisland");
+    }
+
+    /** Starts the mod's own summoning ritual (the crystals around the podium, the pillars rising, the dragon called): for testing. */
+    public static boolean summon(ServerLevel level) {
+        if (!(level.getDragonFight() instanceof IDragonFight f)) return false;
+        f.betterendisland$initialRespawn();
+        return true;
+    }
 
     public static void init() {
         MinecraftForge.EVENT_BUS.addListener(EndIslandCompat::onUse);

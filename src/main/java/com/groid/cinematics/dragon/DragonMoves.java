@@ -81,7 +81,8 @@ final class DragonMoves {
         add(pool, 2, new Snatch(b, p));
         add(pool, 1, new ShulkerVolley(b));
         if (b.middleDone) add(pool, 3, new VoidMeteors(b));
-        if (b.middleDone) add(pool, 1, new GravityWell(b));
+        if (b.middleDone) add(pool, 2, new GravityWell(b));
+        if (b.middleDone) add(pool, 3, new VoidNova(b, false));
         return pool.get(b.level.random.nextInt(pool.size()));
     }
 
@@ -98,11 +99,47 @@ final class DragonMoves {
             if (r < 0.38F) return new VoidBeam(b, p);
             if (r < 0.46F) return new Eruption(b);
             if (r < 0.54F) return new TailSpin(b);
+            if (r < 0.66F) return new RuneWall(b, p);
+            if (r < 0.76F) return new VoidNova(b, true);
         }
         if (r > 0.9F) return new WingGust(b);
         if (b.near(b.pos(), 10).size() >= 2 || r < 0.35F) return new Stomp(b);
         if (Math.abs(front) < 0.55) return new Smack(b, p);
         return r < 0.7F ? new Smack(b, p) : new Bite(b, p);
+    }
+
+    /**
+     * The blow that follows the one just done, with no rest between: they chain, more and more as the fight goes on (a quarter of the time
+     * in the opening, most of the time in its last stand). Null: it rests.
+     */
+    @Nullable
+    static Move follow(DragonBrain b, Move was) {
+        float chance = b.lastStand() ? 0.85F : b.phase == DragonBrain.FINAL ? 0.6F : b.phase == DragonBrain.AIR ? (b.middleDone ? 0.45F : 0.3F) : 0.25F;
+        if (b.level.random.nextFloat() >= chance) return null;
+        Player p = b.target();
+        if (p == null) return null;
+        boolean last = b.phase == DragonBrain.FINAL, mid = b.middleDone, front = Math.abs(p.position().subtract(b.pos()).multiply(1, 0, 1).normalize().dot(b.forward())) > 0.5;
+        float r = b.level.random.nextFloat();
+        return switch (was.name) {
+            case "smack" -> front && r < 0.6F ? new Bite(b, p) : new Stomp(b);
+            case "stomp" -> r < 0.5F ? new Smack(b, p) : new TailWhip(b);
+            case "tail" -> new Smack(b, p);
+            case "bite" -> new Stomp(b);
+            case "leap" -> last ? new Eruption(b) : new Smack(b, p);
+            case "roar_volley" -> last ? new VoidBeam(b, p) : new Smack(b, p);
+            case "ground_breath" -> last ? new RuneWall(b, p) : new Stomp(b);
+            case "void_beam" -> last ? (r < 0.5F ? new Eruption(b) : new RuneWall(b, p)) : null;
+            case "eruption" -> last ? new VoidNova(b, true) : null;
+            case "rune_wall" -> r < 0.5F ? new Leap(b, p) : new Smack(b, p);
+            case "strafe" -> r < 0.5F ? new SkyLance(b, p) : new Snatch(b, p);
+            case "sky_lance" -> mid && r < 0.5F ? new VoidMeteors(b) : new StrafeRun(b, p);
+            case "snatch" -> mid ? new VoidMeteors(b) : new DiveBomb(b, p);
+            case "void_meteors" -> mid && r < 0.5F ? new GravityWell(b) : new StrafeRun(b, p);
+            case "gravity_well" -> new VoidNova(b, false);
+            case "shulker_volley" -> new DiveBomb(b, p);
+            case "void_nova" -> b.grounded() ? new Stomp(b) : new StrafeRun(b, p);
+            default -> null;
+        };
     }
 
     private static void add(List<Move> pool, int weight, Move m) {
@@ -137,13 +174,15 @@ final class DragonMoves {
             case "tail_spin" -> new TailSpin(b);
             case "snatch" -> new Snatch(b, p);
             case "shulker_volley" -> new ShulkerVolley(b);
+            case "void_nova" -> new VoidNova(b, b.grounded());
+            case "rune_wall" -> new RuneWall(b, p);
             default -> null;
         };
     }
 
     static final String[] NAMES = {"takeoff", "strafe", "dive_bomb", "guardian_dive", "void_meteors", "gravity_well", "stagger", "middle_breath",
             "final_dive", "pillar_latch", "smack", "stomp", "tail", "leap", "roar_volley", "ground_breath", "bite", "void_beam", "eruption", "sky_lance", "wing_gust", "tail_spin", "snatch",
-            "shulker_volley"};
+            "shulker_volley", "void_nova", "rune_wall"};
 
     // ================================================================================================================ helpers
 
@@ -709,7 +748,9 @@ final class DragonMoves {
 
     /** After the middle breath: hovering, it roars, and columns of light mark the players; then void falls down them. */
     static final class VoidMeteors extends Move {
-        private final List<Vec3> marks = new ArrayList<>();
+        private record Mark(Vec3 at, int fire) {}
+
+        private final List<Mark> marks = new ArrayList<>();
         private Vec3 at;
 
         VoidMeteors(DragonBrain b) {
@@ -727,34 +768,35 @@ final class DragonMoves {
         boolean step(int t) {
             Player near = b.nearest();
             b.hover(at, near != null ? near.position() : b.home);
-            if (t == 20) {
+            // three waves: one on each player, the rest round them; each lands 40 ticks after it is marked
+            if (t == 20 || t == 56 || t == 92) {
+                int extra = b.lastStand() || b.phase == DragonBrain.FINAL ? 4 : 3;
                 for (Player p : b.fighters()) {
-                    for (int i = 0; i < 3; i++) {
-                        Vec3 off = i == 0 ? Vec3.ZERO : new Vec3(b.level.random.nextGaussian() * 5, 0, b.level.random.nextGaussian() * 5);
+                    for (int i = 0; i <= extra; i++) {
+                        Vec3 off = i == 0 ? p.getDeltaMovement().multiply(10, 0, 10) : new Vec3(b.level.random.nextGaussian() * 7, 0, b.level.random.nextGaussian() * 7);
                         Vec3 m = p.position().add(off);
-                        if (b.overGround(m)) marks.add(groundUnder(b, m));
+                        if (b.overGround(m)) marks.add(new Mark(groundUnder(b, m), t + 40));
                     }
                 }
+                b.sound(SoundEvents.ENDER_DRAGON_GROWL, 6F, 0.8F);
             }
-            if (t > 20 && t < 62) {
-                float k = (t - 20) / 42F;
-                for (Vec3 m : marks) {
-                    b.ring(m, 3.2, 1 - k, DragonBrain.PALE, 1.6F);
-                    if (t % 3 == 0) b.particles(ParticleTypes.END_ROD, m.add(0, 2 + k * 10, 0), 2, 0.2, 0.02);
+            for (var it = marks.iterator(); it.hasNext(); ) {
+                Mark m = it.next();
+                float k = 1 - (m.fire - t) / 40F;
+                b.ring(m.at, 4.2, Mth.clamp(k, 0, 1), DragonBrain.PALE, 1.6F);
+                if (t % 3 == 0) b.particles(ParticleTypes.END_ROD, m.at.add(0, 2 + k * 10, 0), 2, 0.2, 0.02);
+                if (t >= m.fire) {
+                    it.remove();
+                    b.light.pillar(m.at, 1, 34);
+                    DragonPack.rune(b, m.at, 2, 26);
+                    b.particles(ParticleTypes.EXPLOSION, m.at.add(0, 1, 0), 4, 1.2, 0);
+                    b.particles(ParticleTypes.DRAGON_BREATH, m.at.add(0, 0.5, 0), 40, 1.8, 0.05);
+                    b.sound(m.at, SoundEvents.GENERIC_EXPLODE, 3F, 1.1F);
+                    for (Player q : b.near(m.at, 4.5)) b.hit(q, 34, q.position().subtract(m.at).normalize().scale(0.9).add(0, 0.7, 0));
+                    b.shake(m.at, 0.5F);
                 }
-                if (t % 10 == 0 && !marks.isEmpty()) b.sound(marks.get(0), SoundEvents.BEACON_AMBIENT, 2F, 1.5F);
             }
-            if (t == 62) {
-                for (Vec3 m : marks) {
-                    for (int y = 0; y < 30; y += 2) b.particles(ParticleTypes.END_ROD, m.add(0, y, 0), 2, 0.15, 0);
-                    b.particles(ParticleTypes.EXPLOSION, m.add(0, 1, 0), 3, 1, 0);
-                    b.particles(ParticleTypes.DRAGON_BREATH, m.add(0, 0.5, 0), 30, 1.5, 0.05);
-                    b.sound(m, SoundEvents.GENERIC_EXPLODE, 2.5F, 1.2F);
-                    for (Player q : b.near(m, 3.5)) b.hit(q, 24, q.position().subtract(m).normalize().scale(0.8).add(0, 0.6, 0));
-                }
-                if (!marks.isEmpty()) b.shake(marks.get(0), 0.6F);
-            }
-            return t >= 80;
+            return t >= 150 && marks.isEmpty();
         }
 
         @Override
@@ -788,6 +830,7 @@ final class DragonMoves {
                 b.anim("breath_mid", 1);
                 b.sound(SoundEvents.PORTAL_TRIGGER, 4F, 0.5F);
             }
+            if (t == 62) DragonPack.vortex(b, groundUnder(b, b.pos()), 70);
             if (t > 60 && t < 130) {
                 Vec3 c = b.pos();
                 for (Player p : b.near(c, 48)) {
@@ -1122,8 +1165,8 @@ final class DragonMoves {
                 double near = 14;
                 double along = Mth.lerp(u / (double) drag, near, Math.max(near + 12, far));
                 Vec3 at = groundUnder(b, b.pos().add(dir.scale(along)));
-                b.light.beam(at, 3.2F);
-                if (u % 2 == 0) b.light.pillar(at, 8, 18);
+                b.light.beam(at, 4.2F);
+                if (u % 2 == 0) b.light.pillar(at, 8, 28);
                 return false;
             }
             b.light.beamOff();
@@ -1174,13 +1217,16 @@ final class DragonMoves {
                 for (int i = 0; i < n; i++) {
                     double a = off + Math.PI * 2 * i / n;
                     Vec3 at = c.add(Math.cos(a) * r, 0, Math.sin(a) * r);
-                    if (b.overGround(at)) b.light.pillar(groundUnder(b, at), 6, 22);
+                    if (b.overGround(at)) {
+                        b.light.pillar(groundUnder(b, at), 6, 30);
+                        if (i % 2 == 0) DragonPack.rune(b, groundUnder(b, at.add(Math.cos(a + 0.2) * 1.5, 0, Math.sin(a + 0.2) * 1.5)), 8, 24);
+                    }
                 }
             }
             if (u >= 20 && u < hold && u % 4 == 0) {
                 for (Player v : b.fighters()) {
                     Vec3 at = v.position().add(v.getDeltaMovement().multiply(8, 0, 8));
-                    if (b.overGround(at)) b.light.pillar(groundUnder(b, at), 10, 22);
+                    if (b.overGround(at)) b.light.pillar(groundUnder(b, at), 10, 30);
                 }
             }
             if (u == hold) b.light.beamOff();
@@ -1235,8 +1281,8 @@ final class DragonMoves {
             double speed = b.lastStand() ? 0.3 : 0.24;
             if (step.length() > speed) step = step.normalize().scale(speed);
             at = groundUnder(b, at.add(step));
-            b.light.beam(at, 3F);
-            if (t % 6 == 0) b.light.pillar(at, 4, 16);
+            b.light.beam(at, 3.8F);
+            if (t % 4 == 0) b.light.pillar(at, 4, 24);
             if (t > 150) {
                 b.light.beamOff();
                 return true;
@@ -1414,6 +1460,121 @@ final class DragonMoves {
         @Override
         void end() {
             b.start(new WingGust(b));
+        }
+    }
+
+    // ================================================================================================================= bigger blows
+
+    /**
+     * The void nova: it gathers the void over its own body, then rings of pillars race out from under it to the island's edge, each with
+     * one gap, towards the nearest player, that is wide enough to run through.
+     */
+    static final class VoidNova extends Move {
+        private static final double[] RADII = {6, 11, 16, 21, 27, 33};
+        private final boolean ground;
+        private Vec3 c;
+        private Vec3 spot;
+        private double gap;
+
+        VoidNova(DragonBrain b, boolean ground) {
+            super(b, "void_nova");
+            this.ground = ground;
+        }
+
+        @Override
+        void begin() {
+            b.anim("roar", 0.8F);
+            b.sound(SoundEvents.ENDER_DRAGON_GROWL, 14F, 0.45F);
+            spot = b.pos().add(0, 4, 0);
+        }
+
+        @Override
+        boolean step(int t) {
+            if (ground) b.stand();
+            else b.hover(spot, b.home);
+            if (c == null) c = groundUnder(b, b.pos());
+            int charge = b.lastStand() ? 34 : 48;
+            if (t < charge) {
+                float k = t / (float) charge;
+                b.particles(ParticleTypes.REVERSE_PORTAL, b.head(), 16, 3.5, 0.3);
+                for (double r : RADII) if (t % 6 == 0) b.ring(c, r, k, DragonBrain.VOID, 2F);
+                if (t % 8 == 0) b.sound(SoundEvents.BEACON_AMBIENT, 5F, 0.5F + k * 0.8F);
+                if (t == 4) DragonPack.shake(b, c, 60, 0.6F, charge);
+                return false;
+            }
+            if (t == charge) {
+                Player p = b.nearest();
+                gap = p == null ? 0 : Math.atan2(p.getZ() - c.z, p.getX() - c.x);
+                b.anim("ground_breath", 1.2F);
+                b.sound(SoundEvents.ENDER_DRAGON_GROWL, 16F, 0.4F);
+                b.sound(c, SoundEvents.GENERIC_EXPLODE, 12F, 0.5F);
+                b.shake(c, 2F);
+            }
+            int u = t - charge;
+            if (u % 6 == 0 && u / 6 < RADII.length) {
+                double r = RADII[u / 6];
+                int n = (int) Math.ceil(Math.PI * 2 * r / 5.2);
+                double half = 3.2 / r;
+                for (int i = 0; i < n; i++) {
+                    double a = Math.PI * 2 * i / n;
+                    if (Math.abs(Mth.wrapDegrees((float) Math.toDegrees(a - gap))) < Math.toDegrees(half)) continue;
+                    Vec3 at = c.add(Math.cos(a) * r, 0, Math.sin(a) * r);
+                    if (b.overGround(at)) b.light.pillar(groundUnder(b, at), 5, 34);
+                }
+            }
+            return u >= RADII.length * 6 + 14;
+        }
+
+        @Override
+        boolean quietRoarOk() {
+            return false;
+        }
+    }
+
+    /** On the ground: a fan of void runes races out in front of it, three lanes wide, and rises in turn. */
+    static final class RuneWall extends Move {
+        private final Player p;
+        private Vec3 dir;
+
+        RuneWall(DragonBrain b, Player p) {
+            super(b, "rune_wall");
+            this.p = p;
+        }
+
+        @Override
+        void begin() {
+            b.anim("roar", 1.1F);
+            b.sound(SoundEvents.ENDER_DRAGON_GROWL, 10F, 0.7F);
+        }
+
+        @Override
+        boolean step(int t) {
+            b.stand();
+            int charge = b.lastStand() ? 14 : 22;
+            if (t < charge) {
+                b.face(p.position(), 5F);
+                b.particles(ParticleTypes.REVERSE_PORTAL, b.pos().add(0, 1, 0), 10, 3, 0.2);
+                return false;
+            }
+            if (t == charge) dir = p.position().subtract(b.pos()).multiply(1, 0, 1).normalize();
+            int u = t - charge;
+            if (u % 2 == 0 && u / 2 < 22) {
+                int k = u / 2;
+                double along = 4 + k * 2.4;
+                for (int lane = -1; lane <= 1; lane++) {
+                    double a = lane * 0.2;
+                    Vec3 d = new Vec3(dir.x * Math.cos(a) - dir.z * Math.sin(a), 0, dir.x * Math.sin(a) + dir.z * Math.cos(a));
+                    Vec3 at = b.pos().add(d.scale(along));
+                    if (b.overGround(at)) DragonPack.rune(b, groundUnder(b, at), 12, 30);
+                }
+                if (k % 4 == 0) b.sound(b.pos().add(dir.scale(along)), SoundEvents.BEACON_POWER_SELECT, 3F, 1.2F);
+            }
+            return u >= 56;
+        }
+
+        @Override
+        boolean quietRoarOk() {
+            return false;
         }
     }
 }
