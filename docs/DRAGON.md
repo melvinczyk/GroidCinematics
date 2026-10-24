@@ -91,5 +91,5 @@ Its podium bell: in the air phase, knocks the dragon down (it collapses, lies op
 
 ## Testing
 
-`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual` (delete `run/saves/dragon_end`). Commands:
+`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual|dragonreact` (delete `run/saves/dragon_end`). Commands:
 `/groid dragon state|summon|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Autoshots looked over 2026-10-24 (clips, wake, moves, wings, the ritual); a fight played through by hand is still to do.
