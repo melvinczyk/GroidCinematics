@@ -419,7 +419,8 @@ public final class Wisp extends PathfinderMob {
         if (p == null) return null;
         if (alarmed()) {                                                                      // right in front of their eyes
             Vec3 eye = p.getEyePosition(partial), look = p.getViewVector(partial);
-            Vec3 goal = alarmedFar() ? eye.add(look.scale(4.8)).add(0, -0.25, 0) : eye.add(look.scale(1.5)).add(0, -0.45, 0);
+            Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize().scale(-1);                  // up in the corner of the view, never over the crosshair
+            Vec3 goal = alarmedFar() ? eye.add(look.scale(4.8)).add(right.scale(2.4)).add(0, 1.4, 0) : eye.add(look.scale(2.6)).add(right.scale(1.5)).add(0, 0.95, 0);
             return goal.subtract(Mth.lerp(partial, xo, getX()), Mth.lerp(partial, yo, getY()), Mth.lerp(partial, zo, getZ()));
         }
         Vec3 goal = spotAt(p.getPosition(partial), Mth.rotLerp(partial, p.yRotO, p.getYRot()), p.getEyeHeight(), bobAt(tickCount + partial), Mth.lerp(partial, sprintO, sprint), entityData.get(SPOT_S), entityData.get(SPOT_A), entityData.get(SPOT_H));
@@ -599,7 +600,7 @@ public final class Wisp extends PathfinderMob {
         entityData.set(ALARM, true);
         alarmUntil = tickCount + duration(text) + 6;
         reply(java.util.List.of(text));
-        lifeUntil = Math.max(lifeUntil, tickCount + 20 * 20);
+        lifeUntil = Math.max(lifeUntil, tickCount + duration(text) + 40);
     }
 
     /** As {@link #alarm}, but out at a distance where the whole bubble can be read, and trembling with fear. */

@@ -131,6 +131,8 @@ final class WispBrain {
         Wisp w = Wisps.existing(level, p);
         boolean came = false;
         if (w == null) {
+            Wisps.Mood mood = Wisps.mood(p);
+            if (mood == Wisps.Mood.QUIET || Wisps.away(p, now)) return;        // sent away: the help is done silently, it does not come out for it
             w = Wisps.summonQuick(level, p);
             came = true;
         }
@@ -140,7 +142,7 @@ final class WispBrain {
             wisp.tell(line, true);
             return;
         }
-        if (came) wisp.dive(4, 1.1, () -> wisp.dismiss(line));                 // in, and out again: back to resting
+        if (came || !wisp.engaged()) wisp.dive(4, 1.1, () -> wisp.dismiss(line));      // in, and out again: clear and gone
         else wisp.dive(4, 1.1, () -> wisp.tell(line, true));
     }
 

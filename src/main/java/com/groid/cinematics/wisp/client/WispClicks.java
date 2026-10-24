@@ -29,7 +29,7 @@ public final class WispClicks {
         Wisp hit = null;
         double best = limit;
         for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible()) continue;
+            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible() || w.alarmed()) continue;
             Vec3 d = w.orbitShift(1F);
             var box = w.getBoundingBox().inflate(0.15);
             if (d != null) box = box.move(d);
