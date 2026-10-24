@@ -25,7 +25,7 @@ public abstract class HideMobsMixin {
         var c = ClientScenes.ctx();
         var s = ClientScenes.script();
         if (c == null || s == null) return;
-        if (entity instanceof LivingEntity && s.hideMobs(c)) {
+        if (entity instanceof LivingEntity && s.hides(c, entity)) {
             if (entity == Minecraft.getInstance().player && s.showSelf(c)) return;
             cir.setReturnValue(false);
             return;

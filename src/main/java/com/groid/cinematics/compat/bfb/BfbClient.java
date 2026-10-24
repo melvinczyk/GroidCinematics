@@ -60,7 +60,10 @@ final class BfbClient {
             // a fresh superflat world each run (the gradle task deletes it), one arena placed clean in it
             AutoShot.world = "helvar_flat";
             AutoShot.flat = true;
-            if (AutoShot.mode().startsWith("helvaropening")) AutoShot.netherFlat = true;    // the host's Nether cuts: a flat soul sand valley
+            if (AutoShot.mode().startsWith("helvaropening")) {            // the opening: a normal generated world, each part where it belongs
+                AutoShot.world = "opening_real";
+                AutoShot.flat = false;
+            }
             if (AutoShot.mode().equals("helvartableau")) {              // staged in the Nether: a flat soul sand valley of its own
                 AutoShot.world = "helvar_tableau";
                 AutoShot.netherFlat = true;

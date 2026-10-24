@@ -121,7 +121,7 @@ public final class CineClientEvents {
         if (com.groid.cinematics.cinema.fx.Actor.drawing()) return;
         SceneCtx c = ClientScenes.ctx();
         CineScript s = ClientScenes.script();
-        if (c == null || s == null || !s.hideMobs(c)) return;
+        if (c == null || s == null || !s.hides(c, event.getEntity())) return;
         if (event.getEntity() == Minecraft.getInstance().player && s.showSelf(c)) return;
         event.setCanceled(true);
     }

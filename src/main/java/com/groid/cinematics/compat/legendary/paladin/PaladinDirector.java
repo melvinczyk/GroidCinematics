@@ -65,6 +65,8 @@ public final class PaladinDirector {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof PossessedPaladinEntity e) || !(event.getLevel() instanceof ServerLevel level)) return;
+        // one cast in a scene of ours (the opening's fights): not his story, never woken, fought or mourned by us
+        if (com.groid.cinematics.cinema.scene.Staged.is(e)) return;
         TRACKED.add(e);
         if (event.loadedFromDisk()) {
             // a scene that never ended (server stopped, chunk unloaded): let him go
@@ -298,6 +300,13 @@ public final class PaladinDirector {
     }
 
     /** Held: no AI, unhurt, his position kept, turned to {@code yaw}. */
+    /** A staged Paladin (a scene's cast) awake and fighting at once, not asleep in his crypt. */
+    public static void stageReady(net.minecraft.world.entity.Entity entity) {
+        if (!(entity instanceof PossessedPaladinEntity e)) return;
+        e.setSleep(false);
+        e.setAwakened(true);
+    }
+
     private static void hold(PossessedPaladinEntity e, float yaw) {
         CompoundTag tag = e.getPersistentData();
         if (!tag.contains(HELD)) {

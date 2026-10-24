@@ -67,4 +67,14 @@ abstract class OpeningReel {
     static Shot shot(Vec3 eye, Vec3 look, float fov) {
         return shot(eye, look, fov, 0);
     }
+
+    /** An exact shot kept off the walls (indoors: a crypt, a gate, his hall). */
+    static Shot inside(Vec3 eye, Vec3 look, float fov, float roll) {
+        return new Shot(eye, look, fov, roll, false, false, true);
+    }
+
+    /** Whether a living thing of the world is hidden while this reel plays (the world's mobs are; the cast is, when this reel says so). */
+    boolean hides(float s, net.minecraft.world.entity.Entity e) {
+        return !OpeningKit.onStage(e);
+    }
 }

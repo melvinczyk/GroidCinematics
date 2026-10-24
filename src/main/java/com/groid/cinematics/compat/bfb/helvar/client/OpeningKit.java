@@ -39,8 +39,8 @@ import java.util.Map;
  */
 final class OpeningKit {
     /** One beat of "Faint" (135.0 BPM, fitted to the track), in ticks; the grid is counted from the drums coming in. */
-    static final float BEAT = 8.891F;
-    static final float GRID0 = 315F;
+    static final float BEAT = com.groid.cinematics.compat.bfb.helvar.HelvarOpening.BEAT;
+    static final float GRID0 = com.groid.cinematics.compat.bfb.helvar.HelvarOpening.DRUMS;
 
     private OpeningKit() {}
 
@@ -110,6 +110,77 @@ final class OpeningKit {
 
     static void forget() {
         GROUND.clear();
+        PILES.clear();
+        CAST_SEEN.clear();
+    }
+
+    // ------------------------------------------------------------------ the staged cast (real mobs, HelvarOpeningStage)
+
+    private static final Map<String, Entity> CAST_SEEN = new HashMap<>();
+    private static long castFrame = -1;
+
+    /** The real mob cast as {@code name} ({@code op:<name>}), alive, or null. Looked up once a frame. */
+    @Nullable
+    static Entity cast(String name) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null) return null;
+        long now = mc.level.getGameTime() * 1000 + (long) (mc.getFrameTime() * 999);
+        if (now != castFrame) {
+            castFrame = now;
+            CAST_SEEN.clear();
+            for (Entity e : mc.level.entitiesForRendering()) {
+                var n = e.getCustomName();
+                if (n == null || !e.isAlive()) continue;
+                String s = n.getString();
+                if (s.startsWith("op:")) CAST_SEEN.put(s.substring(3), e);
+            }
+        }
+        return CAST_SEEN.get(name);
+    }
+
+    /** Every alive cast member whose name starts with {@code prefix}. */
+    static java.util.List<Entity> castAll(String prefix) {
+        cast("");
+        java.util.List<Entity> out = new java.util.ArrayList<>();
+        for (var en : CAST_SEEN.entrySet()) if (en.getKey().startsWith(prefix)) out.add(en.getValue());
+        return out;
+    }
+
+    /** Where a cast member is between ticks. */
+    static Vec3 where(Entity e, float partial) {
+        return e.getPosition(partial);
+    }
+
+    /** True if {@code e} is one of the staged cast and meant to be seen (the stand-ins are not). */
+    static boolean onStage(Entity e) {
+        var n = e.getCustomName();
+        if (n == null) return false;
+        String s = n.getString();
+        return s.startsWith("op:") && !s.equals("op:hidden");
+    }
+
+    /** The pile of bones he sits on in his hall (the world's own is hidden with the rest): its place there, found once by {@code key}. */
+    private static final Map<String, Vec3[]> PILES = new HashMap<>();
+
+    static void pile(String key, Vec3 seat, float yaw, float time, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
+        Vec3[] found = PILES.get(key);
+        if (found == null) {
+            found = new Vec3[]{onGround(seat), new Vec3(yaw, 0, 0)};
+            var level = Minecraft.getInstance().level;
+            var t = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation("block_factorys_bosses", "pile_of_bones"));
+            double best = 24 * 24;
+            if (level != null) for (Entity e : level.entitiesForRendering()) {
+                if (e.getType() != t) continue;
+                double d = e.position().distanceToSqr(seat);
+                if (d < best) {
+                    best = d;
+                    found = new Vec3[]{e.position(), new Vec3(e.getYRot(), 0, 0)};
+                }
+            }
+            PILES.put(key, found);
+        }
+        Entity pile = Ghost.actor("block_factorys_bosses:pile_of_bones", "op_pile_" + key);
+        if (pile != null) Actor.draw(pile, found[0], (float) found[1].x, 1F, time, Actor.light(found[0].add(0, 1, 0)), 0F, ps, buffers, cam, null);
     }
 
     // ------------------------------------------------------------------ his host

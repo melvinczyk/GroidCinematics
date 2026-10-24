@@ -17,40 +17,83 @@ import java.util.Locale;
 /**
  * Reign of Helvar's opening titles (docs/HELVAR_OPENING.md): an anime-style opening cut to Linkin Park's "Faint" (136 BPM), the song laid
  * on in the edit, never played here. Purely cinematic: every body in it is a client-only actor, nothing is spawned, nothing fights.
- * {@code /groid helvar opening <part> [here]} films one part where it is run, each part's clock starting at its own place in the song so
- * its recording drops straight into the edit at that time:
+ * {@code /groid helvar opening <part> [here]} films one part where it belongs, each part's clock laid on its own stretch of the song so its
+ * recording drops straight into the edit at that time. The parts that fight (real mobs, staged: {@link HelvarOpeningStage}) open on
+ * {@link #PREROLL} ticks of black while their cast takes its places; the picture starts on the part's first song tick.
  * <pre>
- *  throne     0:00.00 - 0:15.75  Helvar on his dais in the dark, his three lines, the spiral into his visor on the drums
- *  nether     0:15.75 - 0:31.10  his host in the Nether, a cut on every beat or two   (run it in the Nether)
- *  overworld  0:15.75 - 0:31.10  his host in the Overworld, the same cut points        (run it in the Overworld, at night)
- *  players    0:31.10 - 0:51.35  the four of them: their gear on a flat colour, then each against his host, in slow motion
- *  bosses     0:51.35 - 1:18.40  the Possessed Paladin and the Hadean Enforcer, how Helvar took them, the four come for them; Azazel
- *  full       0:00.00 - 1:18.40  all of it in one place, for timing (the Nether and Overworld cuts alternate on their shared beats)
+ *  throne     0:00.00 - 0:16.15  Helvar's hall (on his throne of bones)    his three lines, the spiral into his visor
+ *  nether     0:15.75 - 0:31.40  the Nether, real ground                     his host on the march, a soul rider charging
+ *  overworld  0:15.75 - 0:31.40  the Overworld, real ground, night           his host on the march (the same cut points: alternate them)
+ *  zero mex blind melvin         each player's five seconds of the verse     their gear on their colour, then a real fight
+ *       zero: a nether wastes; mex: a deep cave; blind: the Collapsed Kingdom; melvin: an overworld ridge
+ *  paladin    0:51.35 - 1:12.25  the Collapsed Kingdom, at the bottom         he cuts through Helvar's host; taken; the four; his end
+ *  enforcer   0:51.35 - 1:14.70  the Nether: the Enforcer's gate (wastes)    the same for the Enforcer; the four come
+ *  hall       1:02.85 - 1:15.60  Helvar's hall, dark                         his throne and his guard; his visor blazes
+ *  azazel     1:15.40 - 1:18.40  the Nether, anywhere (all dark)             Azazel smiling
  * </pre>
- * The stage is centred on the block the operator looks at, its front turned back to them ({@code here}: at their feet, its front the way they look).
+ * Where a part's stretch of the song belongs to another place it shows black. The stage is centred on the block the operator looks at, its
+ * front turned back to them ({@code here}: at their feet, its front the way they look).
  */
 public final class HelvarOpening {
     public static final String KEY = "helvar_opening_";
     /** Song times of the parts' edges (ticks at 20 a second, from the start of the song). */
     public static final int DRUMS = 315, VERSE = 622, CHORUS = 1027, BREAK1 = 1370, BREAK2 = 1441, BREAK3 = 1490, END = 1568;
 
+    /** One beat of "Faint" (135.0 BPM, fitted to the track), in ticks; beat 0 is the drums (0:15.75), 34.5 the verse, 80 the chorus. */
+    public static final float BEAT = 8.891F;
+
+    public static float beat(float n) {
+        return DRUMS + n * BEAT;
+    }
+
+    /** A player's introduction, ticks into their slot: the fight starts, their two blows land, the hero shot. */
+    public static final int INTRO_FIGHT = 36, INTRO_STRIKE1 = 49, INTRO_STRIKE2 = 61, INTRO_HERO = 80;
+    /** The Paladin's and the Enforcer's last stand (song): the stand-in for the player they fight is there from ... to ... */
+    public static final int P_DUEL = 1310, E_DUEL = 1319;
+
+    /** Black ticks before a staged part's picture, while its cast spawns and settles. */
+    public static final int PREROLL = 100;
+    /** Where each player's introduction starts (song ticks): four equal slots of the verse. */
+    public static int slot(int i) {
+        return Math.round(VERSE + i * (CHORUS - VERSE) / 4F);
+    }
+
     public enum Part {
-        THRONE(0, DRUMS + 8), NETHER(DRUMS, VERSE + 6), OVERWORLD(DRUMS, VERSE + 6), PLAYERS(VERSE, CHORUS + 6), BOSSES(CHORUS, END), FULL(0, END);
+        THRONE(0, DRUMS + 8, false), NETHER(DRUMS, VERSE + 6, true), OVERWORLD(DRUMS, VERSE + 6, true),
+        ZERO(slot(0), slot(1) + 4, true), MEX(slot(1), slot(2) + 4, true), BLIND(slot(2), slot(3) + 4, true), MELVIN(slot(3), CHORUS + 4, true),
+        PALADIN(CHORUS, 1445, true), ENFORCER(CHORUS, 1494, true), HALL(1257, 1512, true), AZAZEL(1508, END, false);
 
-        /** Its first and last song tick. */
+        /** Its first and last song tick; whether real mobs are staged for it (and so a pre-roll). */
         public final int from, to;
+        public final boolean staged;
 
-        Part(int from, int to) {
+        Part(int from, int to, boolean staged) {
             this.from = from;
             this.to = to;
+            this.staged = staged;
         }
 
         public String key() {
             return KEY + name().toLowerCase(Locale.ROOT);
         }
 
+        /** Black ticks before its picture. */
+        public int preroll() {
+            return staged ? PREROLL : 0;
+        }
+
         public int length() {
-            return to - from;
+            return to - from + preroll();
+        }
+
+        /** The song tick at scene tick {@code t}. */
+        public float song(float t) {
+            return from - preroll() + t;
+        }
+
+        /** The player of an introduction (0..3), or -1. */
+        public int player() {
+            return this == ZERO ? 0 : this == MEX ? 1 : this == BLIND ? 2 : this == MELVIN ? 3 : -1;
         }
     }
 
@@ -87,7 +130,7 @@ public final class HelvarOpening {
             }
             yaw = look + 180F;
         }
-        if (part == Part.THRONE || part == Part.FULL) {
+        if (part == Part.THRONE || part == Part.HALL) {
             // in his hall: the stage is his own throne of bones, facing his door
             var near = level.getEntitiesOfClass(net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEntity.class,
                     new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(128));
@@ -100,7 +143,8 @@ public final class HelvarOpening {
                 at = h.position().subtract(f.scale(SEAT_FRONT + BODY_BACK)).add(r.scale(BODY_RIGHT)).add(0, BODY_UP - SEAT_UP, 0);
             }
         }
-        SceneManager.start(level, part.key(), at, yaw, part.length(), null, null);
+        HelvarOpeningStage stage = part.staged ? new HelvarOpeningStage(level, part, at, yaw) : null;
+        SceneManager.start(level, part.key(), at, yaw, part.length(), stage == null ? null : (sc, t) -> stage.tick(t), stage == null ? null : stage::end);
         GroidCinematics.LOG.info("[cine] Helvar opening {}: at {} facing {} (song {} to {})", part, at, yaw, part.from, part.to);
         src.sendSuccess(() -> Component.literal("Opening: " + part.name().toLowerCase(Locale.ROOT) + " (song " + time(part.from) + " to " + time(part.to) + ")"), true);
         return 1;

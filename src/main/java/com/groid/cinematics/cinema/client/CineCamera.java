@@ -94,6 +94,8 @@ public final class CineCamera {
         if (c == null || s == null) return;
         Shot shot = s.frameShot(c, partial);
         if (shot == null) return;
+        // an exact shot that is not free (indoors: a crypt, a gate) is still kept off the walls
+        if (!shot.free()) shot = unblock(Minecraft.getInstance(), shot);
         pin(shot);
     }
 
@@ -106,7 +108,7 @@ public final class CineCamera {
     private static void move(Shot shot) {
         if (camera == null) return;
         if (shot.exact()) {
-            pin(shot);
+            pin(shot.free() ? shot : unblock(Minecraft.getInstance(), shot));
             return;
         }
         // a cut is a cut whether or not its tick was seen: a shot far from the camera, or facing elsewhere, is jumped to

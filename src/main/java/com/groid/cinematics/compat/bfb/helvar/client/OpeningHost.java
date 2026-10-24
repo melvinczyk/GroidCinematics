@@ -25,17 +25,17 @@ import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.ramp;
 import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.smooth;
 
 /**
- * 0:15.75 - 0:31.10, the riff: his host on the march, a cut on every beat or two. The host is a column of his units (legionaries, archers,
- * bearers, drummers, cavaliers on the flanks, charred knights, a few mutant knights; wither skeletons and soul knights in the Nether, soul
- * zombies in the Overworld) marching down the stage toward its front, each one's feet on the ground where it is. The Nether and Overworld
- * cuts fall on the same beats, mirrored, so the edit can take either, or alternate them.
+ * 0:15.75 - 0:31.10, the riff: his host on the march, a cut on every beat or two. The host is real (HelvarOpeningStage): a column of his units
+ * (legionaries, archers, bearers, drummers, cavaliers on the flanks, charred knights, a mutant knight; wither skeletons and soul knights in
+ * the Nether, soul zombies in the Overworld) formed up behind the stage and marching across it on the drums over the real ground, a soul
+ * rider charging past on its flank. The Nether and Overworld cuts fall on the same beats, mirrored, so the edit can take either, or alternate.
  * <pre>
  *  b0  the spiral dive out of the sky into the ranks      b16 archers draw, and loose on b17
  *  b2  along their marching feet, tilting up              b18 straight down, the formation turning like a clock
  *  b4  a drummer beating the march                        b20 a cavalier's face (dutch)   b21 a legionary's (the other way)
  *  b6  the flyover, high and fast                         b22 on the ground as they march over the camera
  *  b8  a charred knight turns his head to you             b24 the crane: up from the ranks to the whole host
- *  b9  a standard bearer from the ground                  b28 a whip pan across the column
+ *  b9  the soul rider charging past, low                 b28 a whip pan across the column
  *  b10 round a mutant knight                              b30 in on the lead legionary
  *  b12 the vertigo down the aisle (a bar)                 b32 they halt and stamp: b32, b33, b34; the verse at 0:31.10
  * </pre>
@@ -51,36 +51,10 @@ final class OpeningHost extends OpeningReel {
     private static final float[] STAMPS = {beat(32), beat(33), beat(34)};
 
     private final int variant;
-    private final List<Unit> units = new ArrayList<>();
-
-    /** One of the host: its kind, its place in the column at the start (forward, right), its own step and seed. */
-    private record Unit(String type, double f0, double r0, float phase, int seed) {}
 
     OpeningHost(SceneCtx c, int variant) {
         super(c);
         this.variant = variant;
-        RandomSource rnd = RandomSource.create(0x5EC0DEL + variant);
-        int row = 0;
-        for (double f = 6; f > -78; f -= 2.8, row++) {
-            for (int lane = -5; lane <= 5; lane++) {
-                double r = lane * 2.6 + (row % 2 == 1 ? 0.65 : 0) + (rnd.nextDouble() - 0.5) * 0.4;
-                String type;
-                boolean flank = Math.abs(lane) == 5;
-                if (flank) type = row % 3 == 0 ? OpeningKit.CAVALIER : OpeningKit.LEGIONARY;
-                else if (row % 7 == 3 && Math.abs(lane) == 3) type = OpeningKit.DRUMMER;
-                else if (row % 6 == 1 && lane == 0) type = OpeningKit.STANDARD;
-                else if (row % 9 == 5 && Math.abs(lane) == 1) type = OpeningKit.MUTANT;
-                else if (row >= 10 && row <= 12) type = OpeningKit.ARCHER;
-                else {
-                    float p = rnd.nextFloat();
-                    if (p < 0.55F) type = OpeningKit.LEGIONARY;
-                    else if (p < 0.72F) type = OpeningKit.CHARRED;
-                    else if (p < 0.86F) type = variant == OVERWORLD ? OpeningKit.ZOMBIE : OpeningKit.WITHER;
-                    else type = variant == OVERWORLD ? OpeningKit.ZOMBIE : OpeningKit.SOUL_KNIGHT;
-                }
-                units.add(new Unit(type, f + (rnd.nextDouble() - 0.5) * 0.5, r, rnd.nextFloat() * 4, rnd.nextInt(1 << 20)));
-            }
-        }
     }
 
     @Override
@@ -104,38 +78,36 @@ final class OpeningHost extends OpeningReel {
         return mirror(s) < 0;
     }
 
-    /** How far the column has marched by song time {@code s}. */
-    private static double marched(float s) {
-        return PACE * (Math.min(s, HALT) - START);
+    private static final float PARTIAL = 0;
+
+    /** Where cast member {@code name} is now, or where the column's middle is if it is gone. */
+    private Vec3 pos(String name) {
+        var e = OpeningKit.cast(name);
+        return e != null ? e.getPosition(net.minecraft.client.Minecraft.getInstance().getFrameTime()) : center();
     }
 
-    private Vec3 pos(Unit u, float s) {
-        Vec3 p = at(u.f0 + marched(s), u.r0, 0);
-        return OpeningKit.onGround(p);
-    }
-
-    /** The first unit of {@code type} nearest the column's place ({@code f0}, {@code r0}). */
-    private Unit pick(String type, double f0, double r0) {
-        Unit best = units.get(0);
-        double bd = Double.MAX_VALUE;
-        for (Unit u : units) {
-            if (!u.type.equals(type)) continue;
-            double d = (u.f0 - f0) * (u.f0 - f0) + (u.r0 - r0) * (u.r0 - r0);
-            if (d < bd) {
-                bd = d;
-                best = u;
-            }
+    /** The column's middle: the mean of its ranks, on the ground. */
+    private Vec3 center() {
+        var all = OpeningKit.castAll("host");
+        if (all.isEmpty()) return OpeningKit.onGround(at(-26, 0, 0));
+        double x = 0, y = 0, z = 0;
+        float pt = net.minecraft.client.Minecraft.getInstance().getFrameTime();
+        for (var e : all) {
+            Vec3 p = e.getPosition(pt);
+            x += p.x;
+            y += p.y;
+            z += p.z;
         }
-        return best;
+        int n = all.size();
+        return new Vec3(x / n, y / n, z / n);
     }
 
     private Vec3 center(float s) {
-        return OpeningKit.onGround(at(-30 + marched(s), 0, 0));
+        return center();
     }
 
-    /** The front rank's middle. */
     private Vec3 lead(float s) {
-        return pos(pick(OpeningKit.LEGIONARY, 6, 0), s);
+        return pos("lead");
     }
 
     @Override
@@ -159,16 +131,14 @@ final class OpeningHost extends OpeningReel {
             }
             case 1 -> {
                 // along their feet, the camera keeping pace beside a rank, tilting up as it goes
-                Unit u = pick(OpeningKit.LEGIONARY, -14, 2.6 * m);
-                Vec3 p = pos(u, s);
+                Vec3 p = pos("host10");
                 Vec3 eye = p.add(right.scale(-m * 1.4)).add(front.scale(-3 + 4 * k)).add(0, 0.45, 0);
                 Vec3 look = p.add(right.scale(m * 3)).add(front.scale(-1 + 4 * k)).add(0, Mth.lerp(smooth(ramp(k, 0.45F, 1)), 0.5, 2.6), 0);
                 return shot(eye, look, 50);
             }
             case 2 -> {
                 // a drummer beating the march, close
-                Unit u = pick(OpeningKit.DRUMMER, -14, 7.8 * m);
-                Vec3 p = pos(u, s);
+                Vec3 p = pos("drummer");
                 return shot(p.add(front.scale(3.0 - 0.6 * k)).add(right.scale(m * 1.4)).add(0, 1.9, 0), p.add(0, 1.9, 0), 42, -m * 4);
             }
             case 3 -> {
@@ -179,35 +149,30 @@ final class OpeningHost extends OpeningReel {
             }
             case 4 -> {
                 // a charred knight turning his head to the camera
-                Unit u = pick(OpeningKit.CHARRED, -6, -4 * m);
-                Vec3 p = pos(u, s).add(0, 2.0, 0);
+                Vec3 p = pos("charred").add(0, 2.0, 0);
                 return shot(p.add(front.scale(1.7)).add(right.scale(m * 0.5)).add(0, 0.05, 0), p, 30, m * 12);
             }
             case 5 -> {
-                // a standard bearer from the ground, the banner over him
-                Unit u = pick(OpeningKit.STANDARD, -6, 0);
-                Vec3 p = pos(u, s);
-                return shot(p.add(front.scale(2.6)).add(right.scale(-m * 0.8)).add(0, 0.3, 0), p.add(0, 3.6, 0), 58, -m * 9);
+                // the soul rider charging past the column, low, the camera swinging with it
+                Vec3 p = pos("rider");
+                return shot(p.add(front.scale(5.5 - 9 * k)).add(right.scale(-m * 6.5)).add(0, 0.8, 0), p.add(0, 2.4, 0), 62, -m * 6);
             }
             case 6 -> {
                 // round a mutant knight, half a turn
-                Unit u = pick(OpeningKit.MUTANT, -20, 2.6 * m);
-                Vec3 p = pos(u, s);
+                Vec3 p = pos("mutant");
                 double deg = m * Mth.lerp(smooth(k), -100, 80);
                 return shot(round(p, deg, 6.2, 2.3), p.add(0, 2.4, 0), 50);
             }
             case 7 -> {
                 // the vertigo: down the aisle, the lens opening as the camera closes, the bearer at the far end held the same size
-                Unit u = pick(OpeningKit.STANDARD, -50, 0);
-                Vec3 p = pos(u, s);
+                Vec3 p = pos("bearer");
                 float fov = Mth.lerp(in(k), 16, 84);
                 double d = 6.6 / Math.tan(Math.toRadians(fov * 0.5));
-                return shot(p.add(front.scale(d)).add(right.scale(1.3 - u.r0)).add(0, 2.0, 0), p.add(0, 2.4, 0), fov);
+                return shot(p.add(front.scale(d)).add(right.scale(1.2)).add(0, 2.0, 0), p.add(0, 2.4, 0), fov);
             }
             case 8 -> {
                 // the archers from the side: they draw, and loose
-                Unit u = pick(OpeningKit.ARCHER, -24, 0);
-                Vec3 p = pos(u, s);
+                Vec3 p = pos("archer");
                 return shot(p.add(right.scale(-m * 13)).add(front.scale(2 - k)).add(0, 1.4, 0), p.add(right.scale(-m * 2)).add(0, 2.2 + 1.4 * k, 0), 46);
             }
             case 9 -> {
@@ -216,18 +181,16 @@ final class OpeningHost extends OpeningReel {
                 return shot(ctr.add(off).add(0, 32 - 4 * k, 0), ctr, 50 - 6 * k, m * 70 * k);
             }
             case 10 -> {
-                Unit u = pick(OpeningKit.CAVALIER, -10, 13 * m);
-                Vec3 p = pos(u, s).add(0, 2.5, 0);
+                Vec3 p = pos("cavalier").add(0, 2.5, 0);
                 return shot(p.add(front.scale(2.4 - 0.5 * k)).add(right.scale(-m * 0.7)).add(0, 0.1, 0), p, 34, 16 * m);
             }
             case 11 -> {
-                Unit u = pick(OpeningKit.LEGIONARY, -3, -2.6 * m);
-                Vec3 p = pos(u, s).add(0, 2.05, 0);
+                Vec3 p = pos("host3").add(0, 2.05, 0);
                 return shot(p.add(front.scale(1.9 - 0.4 * k)).add(right.scale(m * 0.4)), p, 32, -16 * m);
             }
             case 12 -> {
                 // on the ground, in an aisle: they march over and past the camera
-                Vec3 eye = OpeningKit.onGround(at(-2 + marched(beat(22)), 1.3 * m, 0)).add(0, 0.15, 0);
+                Vec3 eye = OpeningKit.onGround(lead(s).add(front.scale(5)).add(right.scale(1.2 * m))).add(0, 0.15, 0);
                 return shot(eye, eye.add(front.scale(-6)).add(0, 3.2, 0), 84, m * 4);
             }
             case 13 -> {
@@ -268,68 +231,23 @@ final class OpeningHost extends OpeningReel {
 
     @Override
     void render(float s, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
-        Shot sh = shot(s);
-        Vec3 look = sh.lookAt().subtract(sh.eye()).normalize();
-        float stamp = 0;
-        for (float st : STAMPS) {
-            float u = s - st;
-            if (u > -3 && u < 6) stamp = Math.max(stamp, u < 0 ? (u + 3) / 3F : 1 - u / 6F);
-        }
-        int drawn = 0;
-        for (Unit u : units) {
-            Vec3 p = pos(u, s);
-            Vec3 to = p.subtract(cam);
-            double d = to.length();
-            if (d > 46 || (d > 5 && to.scale(1 / d).dot(look) < 0.35)) continue;
-            if (drawn++ > 170) break;
-            float time = s + u.phase;
-            boolean marching = s < HALT;
-            float walked = (float) (PACE * (Math.min(s, HALT) - START) * 2.2) + u.phase;
-            float stride = marching ? 0.75F : 0F;
-            // the stamp: each one rises and comes down on the beat
-            double hop = stamp > 0 ? 0.18 * Math.sin(Math.PI * Math.min(1F, stamp)) : 0;
-            float swing = !marching && stamp > 0.2F ? 1F - stamp : -1F;
-            OpeningKit.unit(u.type, "host" + variant + "_" + u.seed, p.add(0, hop, 0), c.yaw, time, walked, stride, swing, 0, ps, buffers, cam);
-        }
-        // arrows: soul-lit streaks up out of the archers' rank on b17
-        float age = s - beat(17);
-        if (age > 0 && age < 18) {
-            VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-            for (Unit u : units) {
-                if (!u.type.equals(OpeningKit.ARCHER)) continue;
-                Vec3 p = pos(u, s).add(0, 2.0, 0);
-                Vec3 v = front.scale(0.9).add(0, 0.85, 0);
-                Vec3 head = p.add(v.scale(age * 1.6));
-                Vec3 tail = p.add(v.scale(Math.max(0, age - 3) * 1.6));
-                Draw.strip(g, ps, cam, tail, head, 0.07, Draw.argb(0.9F, 0.6F, 0.95F, 1F), Draw.argb(0, 0.2F, 0.6F, 1F));
-            }
-            buffers.endBatch(CineRenderTypes.glow());
-        }
-        // the stamps: a ring of dust and soul-light out from the front rank
+        // the halt: a ring of dust and soul-light out from the front rank on each stamp
         for (float st : STAMPS) {
             float u = s - st;
             if (u < 0 || u > 16) continue;
             VertexConsumer g = buffers.getBuffer(CineRenderTypes.glow());
-            Vec3 o = center(s).add(0, 0.12, 0);
-            double r = 3 + u * 2.6;
-            Draw.ring(g, ps, cam, o.add(front.scale(26)), r, r + 1.6, 64, Draw.argb(0.4F * (1 - u / 16F), 0.5F, 0.85F, 1F), Draw.argb(0, 0.3F, 0.6F, 1F));
+            Vec3 o = OpeningKit.onGround(lead(s)).add(0, 0.12, 0);
+            double r = 2 + u * 2.2;
+            Draw.ring(g, ps, cam, o, r, r + 1.4, 64, Draw.argb(0.35F * (1 - u / 16F), 0.5F, 0.85F, 1F), Draw.argb(0, 0.3F, 0.6F, 1F));
             buffers.endBatch(CineRenderTypes.glow());
         }
-        // the soul-fire of the host: torches on the bearers' poles, a glow over the column
-        for (Unit u : units) {
-            if (!u.type.equals(OpeningKit.STANDARD)) continue;
-            Vec3 p = pos(u, s);
-            if (p.distanceToSqr(cam) > 50 * 50) continue;
-            HelvarFx.light(ps, buffers, cam, p.add(0, 4.4, 0), 1.8F, HelvarFx.argbA(0x7FE8FF, 0.55F), HelvarFx.GLOW, 0);
-        }
-        buffers.endBatch();
     }
 
     @Override
     void tick(int s) {
         RandomSource rnd = c.random(s);
         // the air of the march: soul-light and ash drifting over the column
-        Vec3 ctr = center(s);
+        Vec3 ctr = center();
         for (int i = 0; i < 2; i++) {
             Vec3 p = ctr.add(front.scale((rnd.nextDouble() - 0.5) * 70)).add(right.scale((rnd.nextDouble() - 0.5) * 36)).add(0, rnd.nextDouble() * 9, 0);
             boolean over = overworld(s);
@@ -361,7 +279,8 @@ final class OpeningHost extends OpeningReel {
 
     @Override
     CineScript.Fog fog(float s) {
-        if (overworld(s)) return new CineScript.Fog(1, 70, 0.012F, 0.016F, 0.03F);
-        return new CineScript.Fog(1, 62, 0.07F, 0.018F, 0.015F);
+        // the world's own air, a little closer in
+        if (overworld(s)) return new CineScript.Fog(0.6F, 90, 0.012F, 0.016F, 0.03F);
+        return null;
     }
 }

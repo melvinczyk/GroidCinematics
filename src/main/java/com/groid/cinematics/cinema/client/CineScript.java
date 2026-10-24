@@ -29,6 +29,11 @@ public interface CineScript {
         return false;
     }
 
+    /** Whether this living thing of the world is hidden now ({@link #hideMobs} for all of them, unless a scene keeps some: its staged cast). */
+    default boolean hides(SceneCtx c, net.minecraft.world.entity.Entity e) {
+        return hideMobs(c);
+    }
+
     /** Once per scene tick, in order (ticks missed to lag are caught up): cues for sounds, particles, flashes, shakes. */
     default void tick(SceneCtx c, int t) {}
 

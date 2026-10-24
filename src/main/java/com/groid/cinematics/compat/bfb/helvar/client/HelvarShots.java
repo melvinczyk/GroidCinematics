@@ -238,94 +238,295 @@ public final class HelvarShots {
     }
 
     /**
-     * Reign of Helvar's opening, part by part ({@code helvaropening}: all of them; {@code helvaropening<part>}: one), on flat ground at
-     * midnight, the Nether part in the flat Nether; a still at the middle of each cut (song ticks, made the part's own).
+     * Reign of Helvar's opening, part by part ({@code helvaropening}: all; {@code helvaropening<part>_<part>}: some), in a normal generated
+     * world: each part where it belongs (his arena placed, the Collapsed Kingdom set in the stone, the Enforcer's gate in the real Nether, the
+     * Nether's and the Overworld's own ground, a deep cave found by its biome). A still at the middle of each cut.
      */
     private static void opening(String only) {
+        java.util.List<String> want = only.isEmpty() ? java.util.List.of() : java.util.Arrays.asList(only.split("_"));
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "time set midnight");
             AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            AutoShot.cmd(p, "effect give @s minecraft:water_breathing 100000 0 true");
             return true;
         });
-        // the flat Nether is made on the first trip there and holds the server for minutes: make it now, before anything is filmed
-        if (only.isEmpty() || java.util.Arrays.asList(only.split("_")).contains("nether")) {
-            AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s 0.5 33 0.5 0 0");
-                return true;
-            });
-            int[] warm = {-1};
-            AutoShot.step((mc, p) -> {
-                if (!p.level().dimension().location().toString().equals("minecraft:the_nether") || !p.onGround()) return false;
-                if (warm[0] < 0) warm[0] = AutoShot.now();
-                return AutoShot.now() - warm[0] > 200;
-            });
-        }
-        float b = com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.BEAT, g0 = com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.GRID0;
-        java.util.function.IntFunction<Integer> beat = n -> Math.round(g0 + n * b * 0.5F);
+        boolean arenaPlaced = false;
         for (var part : com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.values()) {
-            if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.FULL) continue;
             String name = part.name().toLowerCase(java.util.Locale.ROOT);
-            if (!only.isEmpty() && !java.util.Arrays.asList(only.split("_")).contains(name)) continue;
-            List<Integer> song = new ArrayList<>();
+            if (!want.isEmpty() && !want.contains(name)) continue;
+            AutoShot.shots(part.key(), openingShots(part));
             switch (part) {
-                case THRONE -> song.addAll(List.of(20, 70, 110, 160, 207, 222, 260, 296, 306, 312));
-                case NETHER, OVERWORLD -> { for (int h : new int[]{2, 6, 10, 14, 17, 19, 22, 28, 34, 38, 41, 43, 46, 52, 58, 62, 65, 67}) song.add(beat.apply(h)); }
-                case PLAYERS -> {
-                    for (int slot = 0; slot < 4; slot += 3) for (int u : new int[]{9, 22, 31, 40, 52, 62, 77, 92}) song.add(Math.round(622 + slot * 101.25F + u));
+                case THRONE, HALL -> {
+                    if (!arenaPlaced) arena();
+                    arenaPlaced = true;
+                    AutoShot.step((mc, p) -> {
+                        if (at == null) return true;
+                        Vec3 stand = at.add(front().scale(30));
+                        AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
+                        return true;
+                    });
+                    settle("minecraft:overworld", 60);
+                    run("groid helvar opening " + name);
                 }
-                default -> {
-                    for (int h : new int[]{162, 170, 178, 186, 194, 202, 216, 232, 240, 248, 256, 264, 274, 290, 302, 310, 318, 330}) song.add(beat.apply(h));
-                    song.addAll(List.of(1385, 1405, 1430, 1450, 1470, 1500, 1520, 1540, 1555));
+                case NETHER, ZERO, AZAZEL -> {
+                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.ZERO ? 400 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.AZAZEL ? -300 : 0;
+                    // into the Nether, then onto a wide, flat stretch of its own ground (a soul sand valley or the wastes), found by the server
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + cx + " 70 0");
+                        return true;
+                    });
+                    arrive("minecraft:the_nether");
+                    AutoShot.step((mc, p) -> {
+                        ServerLevel nether = p.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+                        p.getServer().execute(() -> {
+                            BlockPos at = flat(nether, new BlockPos(cx, 64, 0), b -> b.is(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY) || b.is(net.minecraft.world.level.biome.Biomes.NETHER_WASTES), 31, 110);
+                            AutoShot.cmd(p, String.format("execute in minecraft:the_nether run tp @s %d.5 %d %d.5 %d 5", at.getX(), at.getY(), at.getZ(), 0));
+                        });
+                        return true;
+                    });
+                    settle("minecraft:the_nether", 120);
+                    run("groid helvar opening " + name + " here");
+                }
+                case OVERWORLD, MELVIN -> {
+                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN ? -900 : 900;
+                    boolean host = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.OVERWORLD;
+                    AutoShot.step((mc, p) -> {
+                        if (!host) {
+                            // melvin: a ridge, high open ground
+                            AutoShot.cmd(p, "execute in minecraft:overworld run spreadplayers " + cx + " " + cx + " 0 60 false @s");
+                            return true;
+                        }
+                        // the host: a wide open stretch of real ground (plains, savanna, meadow)
+                        ServerLevel ow = p.getServer().overworld();
+                        p.getServer().execute(() -> {
+                            BlockPos at = flat(ow, new BlockPos(cx, 70, cx), b -> b.is(net.minecraft.world.level.biome.Biomes.PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.SAVANNA)
+                                    || b.is(net.minecraft.world.level.biome.Biomes.MEADOW) || b.is(net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS), 50, 200);
+                            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5", at.getX(), at.getY(), at.getZ()));
+                        });
+                        return true;
+                    });
+                    settle("minecraft:overworld", 160);
+                    run("groid helvar opening " + name + " here");
+                }
+                case MEX -> {
+                    // a deep cave: the nearest deep dark (else any cave biome) under the spawn, on its floor
+                    AutoShot.step((mc, p) -> {
+                        ServerLevel ow = p.getServer().overworld();
+                        p.getServer().execute(() -> {
+                            var found = ow.findClosestBiome3d(b -> b.is(net.minecraft.world.level.biome.Biomes.DEEP_DARK) || b.is(net.minecraft.world.level.biome.Biomes.DRIPSTONE_CAVES)
+                                    || b.is(net.minecraft.world.level.biome.Biomes.LUSH_CAVES), new BlockPos(0, -20, 0), 2400, 32, 8);
+                            BlockPos c = found == null ? new BlockPos(0, -30, 0) : found.getFirst();
+                            GroidCinematics.LOG.info("[autoshot] a cave at {} ({})", c, found == null ? "none found" : found.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?"));
+                            ow.getChunk(c);
+                            BlockPos stand = c;
+                            outer:
+                            for (int r = 0; r < 24; r++) for (int dy = 8; dy > -16; dy--) for (int dx = -r; dx <= r; dx += Math.max(1, 2 * r)) for (int dz = -r; dz <= r; dz++) {
+                                BlockPos q = c.offset(dx, dy, dz);
+                                if (ow.getBlockState(q.below()).isSolidRender(ow, q.below()) && ow.getBlockState(q).isAir() && ow.getBlockState(q.above()).isAir()
+                                        && ow.getBlockState(q.above(2)).isAir()) {
+                                    stand = q;
+                                    break outer;
+                                }
+                            }
+                            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5", stand.getX(), stand.getY(), stand.getZ()));
+                        });
+                        return true;
+                    });
+                    settle("minecraft:overworld", 200);
+                    run("groid helvar opening " + name + " here");
+                }
+                case BLIND, PALADIN -> {
+                    crypt();
+                    if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.BLIND) {
+                        AutoShot.step((mc, p) -> {
+                            AutoShot.cmd(p, "tp @s " + CRYPT_X + " " + CRYPT_Y + " " + (CRYPT_Z - 9) + " 0 5");
+                            return true;
+                        });
+                        settle("minecraft:overworld", 40);
+                        run("groid helvar opening blind here");
+                    } else {
+                        AutoShot.step((mc, p) -> {
+                            AutoShot.cmd(p, "tp @s " + CRYPT_X + " " + CRYPT_Y + " " + (CRYPT_Z - 12) + " 0 5");
+                            return true;
+                        });
+                        settle("minecraft:overworld", 40);
+                        run("execute positioned " + CRYPT_X + " " + CRYPT_Y + " " + CRYPT_Z + " rotated 180 0 run groid helvar opening paladin here");
+                    }
+                }
+                case ENFORCER -> {
+                    gate();
+                    run("execute in minecraft:the_nether positioned " + (GATE_X + 0.5) + " " + (GATE_Y + 1) + " " + (GATE_Z + 0.5) + " rotated 0 0 run groid helvar opening enforcer here");
                 }
             }
-            int[] ticks = song.stream().mapToInt(x -> x - part.from).filter(x -> x >= 0 && x < part.length()).toArray();
-            AutoShot.shots(part.key(), ticks);
-            if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.THRONE) {
-                // in his own hall: the arena placed, him waiting on his dais, the operator well down the aisle looking at him
-                arena();
-                AutoShot.step((mc, p) -> {
-                    if (at == null) return true;
-                    Vec3 stand = at.add(front().scale(30));
-                    AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, at.y, stand.z, at.x, at.y + 4, at.z));
-                    return true;
-                });
-                AutoShot.wait(80);
-                // the real Helvar waiting on his dais, from where the operator stands: what the scene's own must match
-                AutoShot.step((mc, p) -> {
-                    AutoShot.grab(mc, "cine_helvar_opening_real.png");
-                    return true;
-                });
-                AutoShot.wait(5);
-                AutoShot.step((mc, p) -> {
-                    AutoShot.cmd(p, "groid helvar opening throne");
-                    return true;
-                });
-                AutoShot.waitScene(part.key());
-                AutoShot.wait(30);
-                continue;
-            }
-            String dim = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.NETHER ? "minecraft:the_nether" : "minecraft:overworld";
-            String y = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.NETHER ? "40" : "-60";
-            AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "execute in " + dim + " run tp @s 0.5 " + y + " 0.5 0 0");
-                return true;
-            });
-            // the first trip to a dimension can hold the server for a minute while it is made: on only once the server has them there, landed
-            int[] seen = {-1};
-            AutoShot.step((mc, p) -> {
-                if (!p.level().dimension().location().toString().equals(dim) || !p.onGround()) return false;
-                if (seen[0] < 0) seen[0] = AutoShot.now();
-                return AutoShot.now() - seen[0] > 140;
-            });
-            AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "groid helvar opening " + name + " here");
-                return true;
-            });
-            AutoShot.waitScene(part.key());
-            AutoShot.wait(30);
+            // until the scene has been and gone on the server (its own clock, not ours)
+            AutoShot.step((mc, p) -> com.groid.cinematics.cinema.scene.SceneManager.active().stream().anyMatch(sc -> sc.key.equals(part.key())));
+            AutoShot.step((mc, p) -> com.groid.cinematics.cinema.scene.SceneManager.active().stream().noneMatch(sc -> sc.key.equals(part.key())));
+            serverWait(30);
         }
+    }
+
+    /** Song ticks at the middle of each cut of a part, made its own scene ticks (after its pre-roll). */
+    private static int[] openingShots(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part part) {
+        java.util.List<Float> song = new java.util.ArrayList<>();
+        java.util.function.Function<Float, Float> beat = com.groid.cinematics.compat.bfb.helvar.HelvarOpening::beat;
+        switch (part) {
+            case THRONE -> { for (int x : new int[]{20, 70, 110, 160, 207, 222, 260, 296, 306, 312}) song.add((float) x); }
+            case NETHER, OVERWORLD -> { for (float h : new float[]{1, 3, 5, 7, 8.5F, 9.5F, 11, 14, 17, 19, 20.5F, 21.5F, 23, 26, 29, 31, 32.5F, 33.5F}) song.add(beat.apply(h)); }
+            case ZERO, MEX, BLIND, MELVIN -> { for (int u : new int[]{9, 22, 31, 40, 47, 50, 56, 62, 70, 90}) song.add((float) part.from + u); }
+            case PALADIN -> {
+                for (int n = 0; n < 18; n += 2) song.add(beat.apply(81F + n));
+                for (int x : new int[]{1195, 1231, 1314, 1337, 1380, 1400, 1430}) song.add((float) x);
+            }
+            case ENFORCER -> {
+                for (int n = 0; n < 18; n += 2) song.add(beat.apply(81F + n));
+                for (int x : new int[]{1213, 1248, 1300, 1323, 1358, 1450, 1470}) song.add((float) x);
+            }
+            case HALL -> { for (int x : new int[]{1265, 1280, 1495, 1505}) song.add((float) x); }
+            case AZAZEL -> { for (int x : new int[]{1520, 1540, 1555}) song.add((float) x); }
+        }
+        return song.stream().mapToInt(x -> Math.round(x - part.from + part.preroll())).filter(x -> x >= 0 && x < part.length()).toArray();
+    }
+
+    /** Waits until the server has the player in {@code dim}, on the ground, then {@code ticks} more of the SERVER's ticks (a first trip to a
+     * dimension can freeze the server for a minute; client ticks run on and a plan counting them races ahead of it). */
+    private static void settle(String dim, int ticks) {
+        int[] seen = {-1};
+        AutoShot.step((mc, p) -> {
+            if (!p.level().dimension().location().toString().equals(dim) || !p.onGround()) return false;
+            int now = p.getServer().getTickCount();
+            if (seen[0] < 0) seen[0] = now;
+            return now - seen[0] > ticks;
+        });
+    }
+
+    /**
+     * A wide, flat, open stretch of ground near {@code from} in a biome {@code biome} passes, between heights {@code lo} and {@code hi}: the
+     * standing spot whose 24 x 24 neighbourhood (sampled every 4 blocks) stays within two blocks of its height, with no lava and room
+     * overhead. The best found within 600 blocks; {@code from} if none.
+     */
+    private static BlockPos flat(ServerLevel level, BlockPos from, java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biome, int lo, int hi) {
+        var found = level.findClosestBiome3d(biome, from, 1200, 32, 16);
+        BlockPos c = found == null ? from : found.getFirst();
+        BlockPos best = null;
+        int bestScore = Integer.MAX_VALUE;
+        for (int r = 0; r <= 160 && bestScore > 4; r += 16) {
+            for (int dx = -r; dx <= r; dx += 16) for (int dz = -r; dz <= r; dz += 16) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                BlockPos col = c.offset(dx, 0, dz);
+                Integer y = floor(level, col.getX(), col.getZ(), lo, hi);
+                if (y == null) continue;
+                int score = 0;
+                for (int ox = -12; ox <= 12 && score < 999; ox += 4) for (int oz = -12; oz <= 12; oz += 4) {
+                    Integer h = floor(level, col.getX() + ox, col.getZ() + oz, y - 4, y + 4);
+                    score += h == null ? 999 : Math.abs(h - y);
+                }
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = new BlockPos(col.getX(), y, col.getZ());
+                }
+            }
+        }
+        GroidCinematics.LOG.info("[autoshot] flat ground at {} (unevenness {})", best, bestScore);
+        return best == null ? c : best;
+    }
+
+    /** The highest standing floor (solid, not lava, two free over it) in this column between {@code lo} and {@code hi}, or null. */
+    @org.jetbrains.annotations.Nullable
+    private static Integer floor(ServerLevel level, int x, int z, int lo, int hi) {
+        level.getChunk(x >> 4, z >> 4);
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int y = hi; y > lo; y--) {
+            q.set(x, y - 1, z);
+            var below = level.getBlockState(q);
+            if (below.getCollisionShape(level, q).isEmpty() || !below.getFluidState().isEmpty()) continue;
+            q.set(x, y, z);
+            if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty() || !level.getBlockState(q).getFluidState().isEmpty()) continue;
+            q.set(x, y + 1, z);
+            if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()) continue;
+            q.set(x, y + 2, z);
+            if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()) continue;
+            return y;
+        }
+        return null;
+    }
+
+    /** Waits until the server has the player in {@code dim} (falling or not), then 100 server ticks. */
+    private static void arrive(String dim) {
+        int[] seen = {-1};
+        AutoShot.step((mc, p) -> {
+            if (!p.level().dimension().location().toString().equals(dim)) return false;
+            int now = p.getServer().getTickCount();
+            if (seen[0] < 0) seen[0] = now;
+            return now - seen[0] > 100;
+        });
+    }
+
+    /** {@code ticks} of the server's own ticks. */
+    private static void serverWait(int ticks) {
+        int[] seen = {-1};
+        AutoShot.step((mc, p) -> {
+            int now = p.getServer().getTickCount();
+            if (seen[0] < 0) seen[0] = now;
+            return now - seen[0] > ticks;
+        });
+    }
+
+    private static void run(String command) {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, command);
+            return true;
+        });
+    }
+
+    /** The Collapsed Kingdom's arena set in the stone (as a player meets it), its sleeping Paladin and guards cleared; once. */
+    static final int CRYPT_OX = 6000, CRYPT_OY = 12, CRYPT_OZ = 6000;
+    static final double CRYPT_X = CRYPT_OX + 23.5, CRYPT_Z = CRYPT_OZ + 28.5;
+    static final int CRYPT_Y = CRYPT_OY + 4;
+    private static boolean cryptPlaced;
+
+    private static void crypt() {
+        if (cryptPlaced) return;
+        cryptPlaced = true;
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + CRYPT_X + " " + (CRYPT_Y + 60) + " " + CRYPT_Z + " 0 90");
+            return true;
+        });
+        serverWait(300);
+        run("forceload add " + (CRYPT_OX - 8) + " " + (CRYPT_OZ - 8) + " " + (CRYPT_OX + 56) + " " + (CRYPT_OZ + 66));
+        serverWait(200);
+        // the director silenced first: the crypt's own sleeping Paladin must not wake into his scene while we clear him
+        run("groid paladin quiet on");
+        run("place template legendary_monsters:collapsed_kingdom_arena " + CRYPT_OX + " " + CRYPT_OY + " " + CRYPT_OZ);
+        serverWait(160);
+        run("kill @e[type=!minecraft:player,distance=..120]");
+        serverWait(20);
+    }
+
+    /** The Enforcer's gate (Hadean Breathe's enforcer_arena) set in the real Nether, its own mobs cleared. */
+    static final int GATE_OX = 4000, GATE_OY = 40, GATE_OZ = 4000, GATE_X = GATE_OX + 57, GATE_Y = GATE_OY + 31, GATE_Z = GATE_OZ + 56;
+
+    private static void gate() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + GATE_X + " " + (GATE_Y + 20) + " " + GATE_Z + " 0 90");
+            return true;
+        });
+        settle("minecraft:the_nether", 100);
+        run("forceload add " + GATE_OX + " " + GATE_OZ + " " + (GATE_OX + 115) + " " + (GATE_OZ + 113));
+        serverWait(120);
+        run("groid hadean quiet on");
+        run("execute in minecraft:the_nether run place template hadean_breathe:enforcer_arena " + GATE_OX + " " + GATE_OY + " " + GATE_OZ);
+        serverWait(200);
+        run("kill @e[type=!minecraft:player]");
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + GATE_X + ".5 " + (GATE_Y + 1) + " " + (GATE_Z + 11) + ".5 180 10");
+            return true;
+        });
+        settle("minecraft:the_nether", 60);
     }
 
     /** The Watcher: the Villain's stage, shot at each beat. */

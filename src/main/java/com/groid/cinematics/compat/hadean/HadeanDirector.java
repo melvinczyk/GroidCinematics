@@ -44,6 +44,8 @@ public final class HadeanDirector {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getEntity() instanceof HadeanEnforcerEntity e) || !(event.getLevel() instanceof ServerLevel level)) return;
+        // one cast in a scene of ours (the opening's fights): not his story, never woken, fought or mourned by us
+        if (com.groid.cinematics.cinema.scene.Staged.is(e)) return;
         TRACKED.add(e);
         if (event.loadedFromDisk()) {
             // a scene that never ended (server stopped, chunk unloaded): let him go
@@ -179,6 +181,14 @@ public final class HadeanDirector {
     }
 
     /** Held: no AI, unhurt, the spawn sequence marked done (our scene is the spawn), turned to {@code yaw}. */
+    /** A staged Enforcer (a scene's cast) ready to fight at once: his own spawn sequence (rising from the altar) skipped. */
+    public static void stageReady(net.minecraft.world.entity.Entity entity) {
+        if (!(entity instanceof HadeanEnforcerEntity e)) return;
+        e.setSpawnProcess(false);
+        e.setSpawned(true);
+        e.setSpawnTick(0);
+    }
+
     private static void hold(HadeanEnforcerEntity e, float yaw) {
         CompoundTag tag = e.getPersistentData();
         if (!tag.contains(HELD)) {

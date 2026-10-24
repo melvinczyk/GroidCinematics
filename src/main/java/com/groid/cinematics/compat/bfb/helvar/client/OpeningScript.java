@@ -36,21 +36,23 @@ public final class OpeningScript implements CineScript {
             case THRONE -> reels.add(new OpeningThrone(c));
             case NETHER -> reels.add(new OpeningHost(c, OpeningHost.NETHER));
             case OVERWORLD -> reels.add(new OpeningHost(c, OpeningHost.OVERWORLD));
-            case PLAYERS -> reels.add(new OpeningFour(c));
-            case BOSSES -> reels.add(new OpeningTaken(c));
-            case FULL -> {
-                reels.add(new OpeningThrone(c));
-                reels.add(new OpeningHost(c, OpeningHost.BOTH));
-                reels.add(new OpeningFour(c));
-                reels.add(new OpeningTaken(c));
-            }
+            case ZERO, MEX, BLIND, MELVIN -> reels.add(new OpeningFour(c, part));
+            case PALADIN -> reels.add(new OpeningBoss(c, true));
+            case ENFORCER -> reels.add(new OpeningBoss(c, false));
+            case HALL -> reels.add(new OpeningHall(c));
+            case AZAZEL -> reels.add(new OpeningAzazel(c));
         }
         return reels;
     }
 
-    /** Song time now (ticks). */
+    /** Song time now (ticks): the part's own stretch, after its pre-roll. */
     private float song(SceneCtx c, float partial) {
-        return part.from + c.time(partial);
+        return part.song(c.time(partial));
+    }
+
+    /** Still in the black pre-roll (the cast taking its places). */
+    private boolean preroll(SceneCtx c, float partial) {
+        return song(c, partial) < part.from;
     }
 
     @Nullable
@@ -78,14 +80,21 @@ public final class OpeningScript implements CineScript {
     }
 
     @Override
+    public boolean hides(SceneCtx c, net.minecraft.world.entity.Entity e) {
+        float s = song(c, net.minecraft.client.Minecraft.getInstance().getFrameTime());
+        OpeningReel r = reel(c, s);
+        return r == null || r.hides(s, e);
+    }
+
+    @Override
     public void tick(SceneCtx c, int t) {
-        int s = part.from + t;
+        int s = Math.round(part.song(t));
         if (t == 0) {
             CineFx.vignette(0.35F);
             OpeningKit.forget();
         }
         OpeningReel r = reel(c, s);
-        if (r != null) r.tick(s);
+        if (r != null && s >= part.from) r.tick(s);
     }
 
     @Override
@@ -98,6 +107,10 @@ public final class OpeningScript implements CineScript {
     @Override
     public void hud(SceneCtx c, GuiGraphics g, int w, int h, float partial) {
         float s = song(c, partial);
+        if (preroll(c, partial)) {
+            OpeningKit.wash(g, w, h, 0x000000, 1);
+            return;
+        }
         OpeningReel r = reel(c, s);
         if (r != null) r.hud(s, g, w, h);
     }

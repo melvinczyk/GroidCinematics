@@ -12,19 +12,30 @@ and actors; `OpeningMelee` the foes). The Paladin and the Enforcer come in throu
 ## Recording
 
 `/groid helvar opening <part> [here]` (operators). The stage centres on the block you look at, its front turned back toward you; with `here`
-it centres on your feet and faces the way you look. Each part's clock starts at its own time in the song, so its recording drops into the
-edit at that time. Record at 20 TPS (singleplayer or an idle server): the scene clock is game ticks.
+it centres on your feet and faces the way you look. Each part's clock is laid on its own stretch of the song, so its recording drops into
+the edit at that time. Parts with real mobs (staged, see below) open on 5 s of black while their cast spawns; the picture starts on the
+part's first song tick. Where a part's stretch belongs to another place it shows black: lay the parts over each other in the edit.
+Record at 20 TPS (singleplayer or an idle server).
 
 | part | song | where to run it |
 |---|---|---|
-| `throne` | 0:00.00 to 0:15.75 | Helvar's hall (the drawn throne sits where you look; his real body is hidden) |
-| `nether` | 0:15.75 to 0:31.10 | the Nether, open ground (a soul sand valley or basalt flats read best) |
-| `overworld` | 0:15.75 to 0:31.10 | the Overworld at night, open ground. Same cut points as `nether`, mirrored, so the edit can alternate them |
-| `players` | 0:31.10 to 0:51.35 | flat open ground (the cards draw their own colour field) |
-| `bosses` | 0:51.35 to 1:18.40 | the Nether (the fights) |
-| `full` | 0:00.00 to 1:18.40 | anywhere: everything in one take, for timing |
+| `throne` | 0:00.00 to 0:16.15 | Helvar's hall, anywhere in it (the stage finds his throne of bones; his real body and the pile are hidden, ours drawn) |
+| `nether` | 0:15.75 to 0:31.40 | the Nether, open real ground (his host marches across it; a soul rider charges past) |
+| `overworld` | 0:15.75 to 0:31.40 | the Overworld at night, open real ground. Same cut points as `nether`, mirrored: alternate them |
+| `zero` / `mex` / `blind` / `melvin` | each a quarter of 0:31.10 to 0:51.35 | zero: a nether wastes; mex: a deep cave; blind: the Collapsed Kingdom; melvin: an overworld ridge |
+| `paladin` | 0:51.35 to 1:12.25 | the bottom of the Collapsed Kingdom, standing where he sleeps (`here`, facing the way in). Clear the crypt's own Paladin first |
+| `enforcer` | 0:51.35 to 1:14.70 | the Enforcer's gate in the Nether (a nether wastes), on his altar (`here`) |
+| `hall` | 1:02.85 to 1:15.60 | Helvar's hall (his throne, his guard, his visor) |
+| `azazel` | 1:15.40 to 1:18.40 | the Nether, anywhere (all of it dark) |
 
-No text is drawn (clean plates): titles go on in the edit. Only Helvar's three lines are heard (`voice.helvar.g_*`, no subtitle).
+### Staged fights (real mobs)
+The fighting parts spawn real mobs (`HelvarOpeningStage`, rules in `cinema/scene/Staged`): the Paladin and the Enforcer fight Helvar's host
+with their own AI and animations, every foe aggroed on the boss and he on them; heroes take no harm, the host falls to the first blow; nothing
+drops; staged mobs never target a player; our boss directors ignore staged bosses. The world's other mobs are hidden while a part plays. The
+players are client actors in their skin and gear, swinging with Better Combat's own animations (Player Animator); the foes close on an unseen
+stand-in where the player stands and fall on the player's blows. Memories (Helvar's chain on the Paladin, the Enforcer under the candle) and
+the two deaths are the bosses' own bodies as actors (their clips, slowed); the real ones are hidden then. His guard in the hall is the
+Enforcer and a mutant soul knight (the Paladin was never his).
 
 ## The song map (fitted to the track: 135.0 BPM, a beat is 8.891 ticks)
 
@@ -76,6 +87,6 @@ Cosmetic armor slots (Melvin's Symbol of Gluttony, Zero's sombrero) are not show
 Not taken from ReForgedPlay: recording, replay files, the editor GUI, rendering to video.
 
 ## Status
-- [x] All five parts and `full`, autoshot `-Pautoshot=helvaropening` (or `helvaropening<part>`)
+- [x] Autoshot in a normal generated world: `-Pautoshot=helvaropening` (or `helvaropening<part>_<part>`)
 - [x] Helvar's three lines voiced (Modal, 2026-10-24: `g_done` take 3, `g_near` take 3, `g_god` take 4, each checked to end on silence)
 - [ ] The user to record in the pack and cut it to the song
