@@ -18,21 +18,22 @@ import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.ramp;
 import static com.groid.cinematics.compat.bfb.helvar.client.OpeningKit.smooth;
 
 /**
- * One player's five seconds of the verse, filmed where they belong (zero: a nether wastes; mex: a deep cave; blind: the Collapsed Kingdom;
- * melvin: an overworld ridge), in the manner of an anime's cast introductions:
+ * One player's five seconds of the verse, filmed on the surface where they belong (zero: a sanctum of Jaden's Nether Expansion; mex: open
+ * Overworld ground; blind: the Nether's ground; melvin: an Overworld ridge), in the manner of an anime's cast introductions:
  * <pre>
  *   0  their gear on a flat field of their colour: the camera climbs them from their boots to their helm as they turn
  *  18  the blade, held up before the face           27  the face, close
- *  36  the fight: they run in on four of his host (real, HelvarOpeningStage, closing on them and swinging); two blows (Better Combat's own
- *      swings), each felling two of them, the camera going round them
+ *  36  the fight, against four of his host (real, HelvarOpeningStage, closing in and swinging): they sprint in and leap, coming down in a
+ *      slam that throws two of them into the air (49); a spinning cut through the other two; the finishing slash fells them (61). Each move
+ *      is Better Combat's own animation
  *  80  the hero shot: low, slow, the last of the dead going down round them; the frame washes their colour and holds for the cut
  * </pre>
  */
 final class OpeningFour extends OpeningReel {
     private static final float CARD = 18, BLADE = 27, FACE = HelvarOpening.INTRO_FIGHT, HERO = HelvarOpening.INTRO_HERO;
     private static final float S1 = HelvarOpening.INTRO_STRIKE1, S2 = HelvarOpening.INTRO_STRIKE2;
-    /** The run ends at the spot here; each swing is started this many ticks before its blow lands. */
-    private static final float RUN = 44, LEAD = 6;
+    /** The sprint ends and the leap starts (it lands on the first blow); the spin; the finishing slash is started this many ticks before it lands. */
+    private static final float RUN = 44, SPIN = 50, LEAD = 5;
     private final HelvarOpening.Part part;
     private final int who;
 
@@ -60,10 +61,15 @@ final class OpeningFour extends OpeningReel {
         return OpeningKit.onGround(a);
     }
 
-    /** Where they are at slot tick {@code u}: running in from behind to the spot. */
+    /** Where they are at slot tick {@code u}: sprinting in from behind, then the leap, coming down on the spot. */
     private Vec3 runner(float u) {
-        float k = Mth.clamp((RUN - u) / 9F, 0, 1);
-        return OpeningKit.onGround(spot().subtract(front.scale(7.5 * k)));
+        if (u < RUN) {
+            float k = Mth.clamp((RUN - u) / 8F, 0, 1);
+            return OpeningKit.onGround(spot().subtract(front.scale(2.5 + 6.5 * k)));
+        }
+        float k = Mth.clamp((u - RUN) / (S1 - RUN), 0, 1);
+        Vec3 g = OpeningKit.onGround(spot().subtract(front.scale(2.5 * (1 - k))));
+        return g.add(0, 2.2 * Math.sin(Math.PI * k), 0);
     }
 
     /** Their weapon decides the swing: a great blade two-handed, anything else one-handed. */
@@ -94,16 +100,24 @@ final class OpeningFour extends OpeningReel {
             float k = smooth((u - BLADE) / (FACE - BLADE));
             return shot(head.add(front.scale(1.35 - 0.45 * k)).add(right.scale(0.18)).add(0, 0.02, 0), head.add(0, -0.02, 0), 30, 2);
         }
-        if (u < S1 - 3) {
-            // the chase: low behind them as they run in at the four
+        if (u < RUN) {
+            // the sprint: low behind them, keeping pace
             Vec3 r = runner(u);
-            return inside(r.add(front.scale(-4.8)).add(right.scale(1.6)).add(0, 1.7, 0), r.add(front.scale(4)).add(0, 1.2, 0), 60, -3);
+            return inside(r.add(front.scale(-4.4)).add(right.scale(1.6)).add(0, 1.4, 0), r.add(front.scale(5)).add(0, 1.0, 0), 64, -3);
         }
-        if (u < S2 + 8) {
-            // round them through both blows, outside the ring of the dead
-            float k = smooth((u - (S1 - 3)) / (S2 + 11 - S1));
-            double deg = Mth.lerp(k, -140, 60);
-            return inside(round(p, deg, 6.0, 2.0 + 0.6 * Math.sin(Math.PI * k)), p.add(front.scale(0.6)).add(0, 1.1, 0), 52, (float) (7 * Math.sin(Math.PI * k)));
+        if (u < SPIN) {
+            // the leap and the slam, from low at the side: up over the frame and down among them
+            Vec3 r = runner(u);
+            return inside(p.add(right.scale(6.2)).add(front.scale(-1.0)).add(0, 0.5, 0), r.add(0, 1.2, 0), 66, 4);
+        }
+        if (u < S2 - 2) {
+            // the spin: round them the other way, close
+            float k = smooth((u - SPIN) / (S2 - 2 - SPIN));
+            return inside(round(p, Mth.lerp(k, 120, -60), 4.8, 1.6), p.add(0, 1.1, 0), 58, -6);
+        }
+        if (u < S2 + 6) {
+            // the finishing slash, from in front and low
+            return inside(p.add(front.scale(3.8)).add(right.scale(-1.2)).add(0, 0.5, 0), p.add(0, 1.3, 0), 62, 0);
         }
         if (u < HERO) {
             float k = (u - (S2 + 8)) / (HERO - S2 - 8);
@@ -132,12 +146,15 @@ final class OpeningFour extends OpeningReel {
             return;
         }
         boolean two = twoHanded();
-        // their swings: Better Combat's own, each held from LEAD ticks before its blow
+        // their moves: Better Combat's own animations, each held from its start
         String anim = null;
         float into = 0;
-        if (u >= S1 - LEAD && u < S2 - LEAD) {
-            anim = two ? "bettercombat:two_handed_slash_horizontal_right" : "bettercombat:one_handed_slash_horizontal_right";
-            into = u - (S1 - LEAD);
+        if (u >= RUN && u < SPIN) {
+            anim = two ? "bettercombat:two_handed_slam_heavy" : "bettercombat:one_handed_slam";
+            into = (u - RUN) * 0.9F;
+        } else if (u >= SPIN && u < S2 - LEAD) {
+            anim = "bettercombat:two_handed_spin";
+            into = u - SPIN;
         } else if (u >= S2 - LEAD && u < HERO) {
             anim = two ? "bettercombat:two_handed_slash_horizontal_left" : "bettercombat:one_handed_slash_horizontal_left";
             into = u - (S2 - LEAD);
@@ -148,7 +165,16 @@ final class OpeningFour extends OpeningReel {
         if (actor != null) ActorSwing.set(actor, anim, into);
         boolean running = u < RUN;
         Vec3 r = runner(u);
-        OpeningKit.player(name, r, c.yaw, s, s * 0.62F, running ? 1.5F : 0, -1, null, 0, 4, 0, OpeningKit.light(r, 9), ps, buffers, cam);
+        OpeningKit.player(name, r, c.yaw, s, s * 0.7F, running ? 1.7F : 0, -1, null, 0, 4, 0, OpeningKit.light(r, 9), ps, buffers, cam);
+        // the slam's ring along the ground
+        float ring = u - S1;
+        if (ring >= 0 && ring < 12) {
+            var g = buffers.getBuffer(com.groid.cinematics.cinema.fx.CineRenderTypes.glow());
+            double rad = 0.6 + ring * 0.6;
+            com.groid.cinematics.cinema.fx.Draw.ring(g, ps, cam, p.add(0, 0.08, 0), rad, rad + 0.8, 48,
+                    com.groid.cinematics.cinema.fx.Draw.argb(0.6F * (1 - ring / 12F), ((col >> 16) & 255) / 255F, ((col >> 8) & 255) / 255F, (col & 255) / 255F), 0);
+            buffers.endBatch(com.groid.cinematics.cinema.fx.CineRenderTypes.glow());
+        }
         if (actor != null) ActorSwing.set(actor, null, 0);
         // the light of each blow where it lands
         for (float hit : new float[]{S1, S2}) {

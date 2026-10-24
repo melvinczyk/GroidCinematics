@@ -46,6 +46,8 @@ public final class HadeanDirector {
         if (!(event.getEntity() instanceof HadeanEnforcerEntity e) || !(event.getLevel() instanceof ServerLevel level)) return;
         // one cast in a scene of ours (the opening's fights): not his story, never woken, fought or mourned by us
         if (com.groid.cinematics.cinema.scene.Staged.is(e)) return;
+        // and none of his scenes while the opening is being filmed (a crypt's own sleeping Paladin must not wake into his intro)
+        if (com.groid.cinematics.cinema.scene.SceneManager.anyActive("helvar_opening_")) return;
         TRACKED.add(e);
         if (event.loadedFromDisk()) {
             // a scene that never ended (server stopped, chunk unloaded): let him go

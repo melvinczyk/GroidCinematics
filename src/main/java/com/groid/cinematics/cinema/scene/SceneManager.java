@@ -43,6 +43,12 @@ public final class SceneManager {
         return SCENES;
     }
 
+    /** A scene whose key starts with {@code prefix} is playing (the opening keeps the boss directors out of its way). */
+    public static boolean anyActive(String prefix) {
+        for (ActiveScene s : SCENES) if (!s.stopped && s.key.startsWith(prefix)) return true;
+        return false;
+    }
+
     @Nullable
     public static ActiveScene find(String key, Vec3 near, double within) {
         for (ActiveScene s : SCENES) {

@@ -54,11 +54,12 @@ final class OpeningBoss extends OpeningReel {
         // the fight: a cut on every second beat of the chorus
         for (int n = 0; n < 18; n += 2) segs.add(new float[]{n == 0 ? FIGHT : beat(80 + n), K_FIGHT});
         if (paladin) {
-            add(segs, CALM, K_CHAIN, 1204, K_BLACK, 1222, K_CURSED, 1240, K_BLACK, HelvarOpening.P_DUEL, K_RAISE, 1319, K_BLACK, 1328, K_CLASH, 1346, K_BLACK,
-                    HelvarOpening.BREAK1, K_END, HelvarOpening.BREAK2, K_BLACK);
+            // where the other's footage goes in the edit, his fight goes on (more of it to choose from): never black before his end
+            add(segs, CALM, K_CHAIN, 1204, K_FIGHT, 1222, K_CURSED, 1240, K_FIGHT, 1257, K_FIGHT, 1275, K_FIGHT, 1293, K_FIGHT, HelvarOpening.P_DUEL, K_RAISE,
+                    1319, K_CLASH, HelvarOpening.BREAK1, K_END, HelvarOpening.BREAK2, K_BLACK);
         } else {
-            add(segs, CALM, K_BLACK, 1204, K_CANDLE, 1222, K_BLACK, 1240, K_EYES, 1257, K_BLACK, 1293, K_FOUR, 1310, K_BLACK, HelvarOpening.E_DUEL, K_RAISE,
-                    1328, K_BLACK, 1346, K_CLASH, HelvarOpening.BREAK1, K_BLACK, HelvarOpening.BREAK2, K_END, HelvarOpening.BREAK3, K_BLACK);
+            add(segs, CALM, K_FIGHT, 1204, K_CANDLE, 1222, K_FIGHT, 1240, K_EYES, 1257, K_FIGHT, 1275, K_FIGHT, 1293, K_FOUR, 1310, K_FIGHT, HelvarOpening.E_DUEL, K_RAISE,
+                    1328, K_CLASH, HelvarOpening.BREAK1, K_CLASH, 1405, K_CLASH, HelvarOpening.BREAK2, K_END, HelvarOpening.BREAK3, K_BLACK);
         }
         edges = new float[segs.size()];
         kinds = new int[segs.size()];
@@ -126,8 +127,9 @@ final class OpeningBoss extends OpeningReel {
     boolean hides(float s, Entity e) {
         if (!OpeningKit.onStage(e)) return true;
         int k = kind(s);
-        // in his memories and at his end he is an actor: the real one is out of the picture
-        return e == him() && (k == K_CHAIN || k == K_CURSED || k == K_CANDLE || k == K_END || k == K_BLACK || k == K_FOUR);
+        // in his memories the fight is out of the picture (him and his foes); at his end he is an actor
+        if (k == K_CHAIN || k == K_CURSED || k == K_CANDLE || k == K_FOUR) return true;
+        return e == him() && (k == K_END || k == K_BLACK);
     }
 
     // ------------------------------------------------------------------ the camera
@@ -228,6 +230,13 @@ final class OpeningBoss extends OpeningReel {
                 OpeningKit.helvar("boss_stand", h, back, f, s, OpeningKit.light(h, 6), ps, buffers, cam);
                 Vec3 hand = h.add(front.scale(-1.6)).add(right.scale(-1.2)).add(0, 4.4, 0);
                 HelvarFx.chain(ps, buffers, cam, hand, q.add(0, 1.6, 0), HelvarFx.argbA(SOUL, 0.9F * ramp(t, 2, 6)), s);
+                // the binding: soul chains out of the floor round him, drawn tight one after another
+                for (int j = 0; j < 4; j++) {
+                    float on = ramp(t, 3 + 2 * j, 6 + 2 * j);
+                    if (on <= 0) continue;
+                    Vec3 post = OpeningKit.onGround(round(q, 45 + 90 * j, 3.4, 0));
+                    Fx.chain(ps, buffers, cam, post.add(0, 0.1, 0), q.add(0, 1.4, 0), 0.8F * on, 0.9F * on, SOUL, s, j);
+                }
                 buffers.endBatch();
             }
             case K_CURSED -> {
@@ -243,13 +252,6 @@ final class OpeningBoss extends OpeningReel {
                     Vec3 post = OpeningKit.onGround(round(q, 45 + 90 * j, 3.2, 0));
                     Fx.chain(ps, buffers, cam, post.add(0, 0.1, 0), q.add(0, 1.3, 0), 0.8F, 0.9F, SOUL, s, j);
                 }
-                buffers.endBatch();
-            }
-            case K_EYES -> {
-                Vec3 p = pos(), f = facing(), r = new Vec3(-f.z, 0, f.x);
-                float lit = smooth(ramp(t, 3, 9));
-                Vec3 eyes = p.add(0, ENF_EYES, 0).add(f.scale(0.27));
-                for (int side = -1; side <= 1; side += 2) Fx.flame(ps, buffers, cam, eyes.add(r.scale(0.11 * side)), 0.08F + 0.05F * lit, EMBER, lit, s, 60 + side);
                 buffers.endBatch();
             }
             case K_FOUR -> {
@@ -316,10 +318,6 @@ final class OpeningBoss extends OpeningReel {
             if (actor != null) ActorSwing.set(actor, null, 0);
         }
         sparks(ps, buffers, cam, q.add(0, 1.4, 0), u - 3.2F, EMBER);
-        float fire = 1 - smooth(ramp(u, 4, 12));
-        Vec3 eyes = q.add(0, ENF_EYES, 0).add(front.scale(0.27));
-        for (int side = -1; side <= 1; side += 2) Fx.flame(ps, buffers, cam, eyes.add(right.scale(0.11 * side)), 0.1F, EMBER, fire, t, 70 + side);
-        buffers.endBatch();
     }
 
     private static float yawTo(Vec3 from, Vec3 to) {

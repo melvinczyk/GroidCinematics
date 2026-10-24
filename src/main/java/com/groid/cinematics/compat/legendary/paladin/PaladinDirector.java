@@ -67,6 +67,8 @@ public final class PaladinDirector {
         if (!(event.getEntity() instanceof PossessedPaladinEntity e) || !(event.getLevel() instanceof ServerLevel level)) return;
         // one cast in a scene of ours (the opening's fights): not his story, never woken, fought or mourned by us
         if (com.groid.cinematics.cinema.scene.Staged.is(e)) return;
+        // and none of his scenes while the opening is being filmed (a crypt's own sleeping Paladin must not wake into his intro)
+        if (com.groid.cinematics.cinema.scene.SceneManager.anyActive("helvar_opening_")) return;
         TRACKED.add(e);
         if (event.loadedFromDisk()) {
             // a scene that never ended (server stopped, chunk unloaded): let him go
@@ -227,7 +229,7 @@ public final class PaladinDirector {
                 continue;
             }
             if (e.isSleep() && !e.getIsAwakened()) com.groid.cinematics.core.command.BossReset.noteOrigin(e);
-            if (quiet || inScene(e)) continue;
+            if (quiet || inScene(e) || com.groid.cinematics.cinema.scene.Staged.is(e) || com.groid.cinematics.cinema.scene.SceneManager.anyActive("helvar_opening_")) continue;
             if (e.isDeadOrDying()) {
                 if (e.deathTime <= 3 && !e.getPersistentData().getBoolean(DONE_DEATH)) startDeath(level, e);
                 continue;
@@ -300,6 +302,13 @@ public final class PaladinDirector {
     }
 
     /** Held: no AI, unhurt, his position kept, turned to {@code yaw}. */
+    /** Dev: a staged Paladin's state, for the log. */
+    public static String stageState(net.minecraft.world.entity.Entity entity) {
+        if (!(entity instanceof PossessedPaladinEntity e)) return "?";
+        return "sleep " + e.isSleep() + " awake " + e.getIsAwakened() + " noai " + e.isNoAi() + " target " + (e.getTarget() == null ? "none" : e.getTarget().getName().getString())
+                + " at " + e.blockPosition().toShortString();
+    }
+
     /** A staged Paladin (a scene's cast) awake and fighting at once, not asleep in his crypt. */
     public static void stageReady(net.minecraft.world.entity.Entity entity) {
         if (!(entity instanceof PossessedPaladinEntity e)) return;

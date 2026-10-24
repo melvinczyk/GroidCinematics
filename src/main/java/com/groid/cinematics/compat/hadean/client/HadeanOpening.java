@@ -48,6 +48,12 @@ public final class HadeanOpening {
                                PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
         Entity g = Ghost.actor("hadean_breathe:hadean_enforcer", "opening_" + key);
         if (g == null) return false;
+        // a client-made Enforcer has never risen from his altar: the renderer draws nothing of him until he has
+        if (g instanceof vzling.hadean.breathe.entity.mob.boss.HadeanEnforcerEntity he) {
+            he.setSpawnProcess(false);
+            he.setSpawned(true);
+            he.setSpawnTick(0);
+        }
         HadeanStage.echo(g, m -> {
             float guard = 1F - Math.min(1F, kneel);
             if (move != Move.GUARD && w < 1F) m.clip(HadeanEnforcerEntityAnimation.SWORD_BLOCK, 0.7F, guard * (1F - w));

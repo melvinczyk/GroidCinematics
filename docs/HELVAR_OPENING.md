@@ -22,7 +22,7 @@ Record at 20 TPS (singleplayer or an idle server).
 | `throne` | 0:00.00 to 0:16.15 | Helvar's hall, anywhere in it (the stage finds his throne of bones; his real body and the pile are hidden, ours drawn) |
 | `nether` | 0:15.75 to 0:31.40 | the Nether, open real ground (his host marches across it; a soul rider charges past) |
 | `overworld` | 0:15.75 to 0:31.40 | the Overworld at night, open real ground. Same cut points as `nether`, mirrored: alternate them |
-| `zero` / `mex` / `blind` / `melvin` | each a quarter of 0:31.10 to 0:51.35 | zero: a nether wastes; mex: a deep cave; blind: the Collapsed Kingdom; melvin: an overworld ridge |
+| `zero` / `mex` / `blind` / `melvin` | each a quarter of 0:31.10 to 0:51.35 | all on the surface: zero at a Nether Expansion sanctum; mex on open Overworld ground; blind on the Nether's ground; melvin on an Overworld ridge |
 | `paladin` | 0:51.35 to 1:12.25 | the bottom of the Collapsed Kingdom, standing where he sleeps (`here`, facing the way in). Clear the crypt's own Paladin first |
 | `enforcer` | 0:51.35 to 1:14.70 | the Enforcer's gate in the Nether (a nether wastes), on his altar (`here`) |
 | `hall` | 1:02.85 to 1:15.60 | Helvar's hall (his throne, his guard, his visor) |

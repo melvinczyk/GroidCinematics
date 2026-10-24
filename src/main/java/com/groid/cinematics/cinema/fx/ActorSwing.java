@@ -6,7 +6,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A player actor's weapon work: a Player Animator animation (Better Combat's own swings, {@code bettercombat:two_handed_slash_horizontal_right}
- * and the rest) held at an exact tick, so a scene's clock drives it. Nothing without Player Animator.
+ * and the rest) held at an exact tick, so a scene's clock drives it. Better Combat keeps its swings in {@code attack_animations/}, which Player
+ * Animator's registry never loads, so those are read here with its own parser. Nothing without Player Animator.
  */
 public final class ActorSwing {
     private ActorSwing() {}
@@ -35,12 +36,36 @@ public final class ActorSwing {
                 layer.setAnimation(null);
                 return;
             }
-            var data = dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry.getAnimation(new net.minecraft.resources.ResourceLocation(anim));
+            var data = animation(anim);
             if (data == null) {
                 layer.setAnimation(null);
                 return;
             }
             layer.setAnimation(new dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer(data, Math.max(0, (int) Math.floor(ticks))));
+        }
+
+        private static final java.util.Map<String, java.util.Optional<dev.kosmx.playerAnim.core.data.KeyframeAnimation>> LOADED = new java.util.HashMap<>();
+
+        /** The animation {@code ns:name}: Player Animator's registry, else {@code assets/ns/attack_animations/name.json} (Better Combat's). */
+        @Nullable
+        private static dev.kosmx.playerAnim.core.data.KeyframeAnimation animation(String anim) {
+            var id = new net.minecraft.resources.ResourceLocation(anim);
+            var reg = dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry.getAnimation(id);
+            if (reg != null) return reg;
+            return LOADED.computeIfAbsent(anim, k -> {
+                var file = new net.minecraft.resources.ResourceLocation(id.getNamespace(), "attack_animations/" + id.getPath() + ".json");
+                try {
+                    var res = net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(file);
+                    if (res.isEmpty()) return java.util.Optional.empty();
+                    try (var in = res.get().open()) {
+                        var list = dev.kosmx.playerAnim.core.data.gson.AnimationSerializing.deserializeAnimation(in);
+                        return list.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(list.get(0));
+                    }
+                } catch (Exception e) {
+                    com.groid.cinematics.GroidCinematics.LOG.warn("[cine] could not read the animation {}: {}", file, e.toString());
+                    return java.util.Optional.empty();
+                }
+            }).orElse(null);
         }
     }
 }

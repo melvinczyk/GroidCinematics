@@ -112,6 +112,15 @@ final class OpeningHost extends OpeningReel {
 
     @Override
     Shot shot(float s) {
+        return keep(raw(s));
+    }
+
+    /** Off the walls and the ground (the real Nether and Overworld are not flat). */
+    private static Shot keep(Shot sh) {
+        return new Shot(sh.eye(), sh.lookAt(), sh.fov(), sh.roll(), false, false, true);
+    }
+
+    private Shot raw(float s) {
         int m = mirror(s);
         Vec3 up = new Vec3(0, 1, 0);
         int i = OpeningKit.cut(s, EDGES);
@@ -150,7 +159,7 @@ final class OpeningHost extends OpeningReel {
             case 4 -> {
                 // a charred knight turning his head to the camera
                 Vec3 p = pos("charred").add(0, 2.0, 0);
-                return shot(p.add(front.scale(1.7)).add(right.scale(m * 0.5)).add(0, 0.05, 0), p, 30, m * 12);
+                return inside(p.add(front.scale(2.6)).add(right.scale(m * 0.7)).add(0, 0.1, 0), p, 32, m * 12);
             }
             case 5 -> {
                 // the soul rider charging past the column, low, the camera swinging with it
@@ -182,11 +191,11 @@ final class OpeningHost extends OpeningReel {
             }
             case 10 -> {
                 Vec3 p = pos("cavalier").add(0, 2.5, 0);
-                return shot(p.add(front.scale(2.4 - 0.5 * k)).add(right.scale(-m * 0.7)).add(0, 0.1, 0), p, 34, 16 * m);
+                return inside(p.add(front.scale(3.4 - 0.5 * k)).add(right.scale(-m * 0.9)).add(0, 0.2, 0), p, 36, 16 * m);
             }
             case 11 -> {
                 Vec3 p = pos("host3").add(0, 2.05, 0);
-                return shot(p.add(front.scale(1.9 - 0.4 * k)).add(right.scale(m * 0.4)), p, 32, -16 * m);
+                return inside(p.add(front.scale(2.7 - 0.4 * k)).add(right.scale(m * 0.5)).add(0, 0.1, 0), p, 34, -16 * m);
             }
             case 12 -> {
                 // on the ground, in an aisle: they march over and past the camera

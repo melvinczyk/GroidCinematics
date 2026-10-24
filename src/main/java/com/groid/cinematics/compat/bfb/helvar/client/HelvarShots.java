@@ -273,8 +273,8 @@ public final class HelvarShots {
                     settle("minecraft:overworld", 60);
                     run("groid helvar opening " + name);
                 }
-                case NETHER, ZERO, AZAZEL -> {
-                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.ZERO ? 400 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.AZAZEL ? -300 : 0;
+                case NETHER, BLIND, AZAZEL -> {
+                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.BLIND ? 400 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.AZAZEL ? -300 : 0;
                     // into the Nether, then onto a wide, flat stretch of its own ground (a soul sand valley or the wastes), found by the server
                     AutoShot.step((mc, p) -> {
                         AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + cx + " 70 0");
@@ -292,16 +292,16 @@ public final class HelvarShots {
                     settle("minecraft:the_nether", 120);
                     run("groid helvar opening " + name + " here");
                 }
-                case OVERWORLD, MELVIN -> {
-                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN ? -900 : 900;
-                    boolean host = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.OVERWORLD;
+                case OVERWORLD, MEX, MELVIN -> {
+                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN ? -900 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MEX ? 1500 : 900;
+                    boolean host = part != com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN;
                     AutoShot.step((mc, p) -> {
                         if (!host) {
-                            // melvin: a ridge, high open ground
+                            // melvin: a ridge, high open ground (spreadplayers puts him on the top block)
                             AutoShot.cmd(p, "execute in minecraft:overworld run spreadplayers " + cx + " " + cx + " 0 60 false @s");
                             return true;
                         }
-                        // the host: a wide open stretch of real ground (plains, savanna, meadow)
+                        // the host, and mex: a wide open stretch of real ground (plains, savanna, meadow)
                         ServerLevel ow = p.getServer().overworld();
                         p.getServer().execute(() -> {
                             BlockPos at = flat(ow, new BlockPos(cx, 70, cx), b -> b.is(net.minecraft.world.level.biome.Biomes.PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.SAVANNA)
@@ -313,50 +313,35 @@ public final class HelvarShots {
                     settle("minecraft:overworld", 160);
                     run("groid helvar opening " + name + " here");
                 }
-                case MEX -> {
-                    // a deep cave: the nearest deep dark (else any cave biome) under the spawn, on its floor
+                case ZERO -> {
+                    // a sanctum of Jaden's Nether Expansion, on its own ground in the Nether
                     AutoShot.step((mc, p) -> {
-                        ServerLevel ow = p.getServer().overworld();
+                        AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s 0 70 0");
+                        return true;
+                    });
+                    arrive("minecraft:the_nether");
+                    AutoShot.step((mc, p) -> {
+                        ServerLevel nether = p.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
                         p.getServer().execute(() -> {
-                            var found = ow.findClosestBiome3d(b -> b.is(net.minecraft.world.level.biome.Biomes.DEEP_DARK) || b.is(net.minecraft.world.level.biome.Biomes.DRIPSTONE_CAVES)
-                                    || b.is(net.minecraft.world.level.biome.Biomes.LUSH_CAVES), new BlockPos(0, -20, 0), 2400, 32, 8);
-                            BlockPos c = found == null ? new BlockPos(0, -30, 0) : found.getFirst();
-                            GroidCinematics.LOG.info("[autoshot] a cave at {} ({})", c, found == null ? "none found" : found.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?"));
-                            ow.getChunk(c);
-                            BlockPos stand = c;
-                            outer:
-                            for (int r = 0; r < 24; r++) for (int dy = 8; dy > -16; dy--) for (int dx = -r; dx <= r; dx += Math.max(1, 2 * r)) for (int dz = -r; dz <= r; dz++) {
-                                BlockPos q = c.offset(dx, dy, dz);
-                                if (ow.getBlockState(q.below()).isSolidRender(ow, q.below()) && ow.getBlockState(q).isAir() && ow.getBlockState(q.above()).isAir()
-                                        && ow.getBlockState(q.above(2)).isAir()) {
-                                    stand = q;
-                                    break outer;
-                                }
-                            }
-                            AutoShot.cmd(p, String.format("execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5", stand.getX(), stand.getY(), stand.getZ()));
+                            var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation("netherexp", "sanctum_compass_located"));
+                            BlockPos s0 = nether.findNearestMapStructure(tag, new BlockPos(0, 64, 0), 60, false);
+                            GroidCinematics.LOG.info("[autoshot] a sanctum at {}", s0);
+                            BlockPos at = flat(nether, s0 == null ? new BlockPos(600, 64, 0) : s0, b -> true, 31, 110);
+                            AutoShot.cmd(p, String.format("execute in minecraft:the_nether run tp @s %d.5 %d %d.5 0 5", at.getX(), at.getY(), at.getZ()));
                         });
                         return true;
                     });
-                    settle("minecraft:overworld", 200);
-                    run("groid helvar opening " + name + " here");
+                    settle("minecraft:the_nether", 160);
+                    run("groid helvar opening zero here");
                 }
-                case BLIND, PALADIN -> {
+                case PALADIN -> {
                     crypt();
-                    if (part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.BLIND) {
-                        AutoShot.step((mc, p) -> {
-                            AutoShot.cmd(p, "tp @s " + CRYPT_X + " " + CRYPT_Y + " " + (CRYPT_Z - 9) + " 0 5");
-                            return true;
-                        });
-                        settle("minecraft:overworld", 40);
-                        run("groid helvar opening blind here");
-                    } else {
-                        AutoShot.step((mc, p) -> {
-                            AutoShot.cmd(p, "tp @s " + CRYPT_X + " " + CRYPT_Y + " " + (CRYPT_Z - 12) + " 0 5");
-                            return true;
-                        });
-                        settle("minecraft:overworld", 40);
-                        run("execute positioned " + CRYPT_X + " " + CRYPT_Y + " " + CRYPT_Z + " rotated 180 0 run groid helvar opening paladin here");
-                    }
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.cmd(p, "tp @s " + CRYPT_X + " " + CRYPT_Y + " " + (CRYPT_Z - 12) + " 0 5");
+                        return true;
+                    });
+                    settle("minecraft:overworld", 40);
+                    run("execute positioned " + CRYPT_X + " " + CRYPT_Y + " " + CRYPT_Z + " rotated 180 0 run groid helvar opening paladin here");
                 }
                 case ENFORCER -> {
                     gate();

@@ -107,12 +107,19 @@ final class HelvarOpeningStage {
 
     void tick(int t) {
         float s = part.song(t);
+        // no outlines: the host's own systems mark some of their kind glowing (elites, bearers); not on film
+        if (t % 10 == 0) for (Mob m : cast) {
+            if (m.isCurrentlyGlowing()) {
+                m.setGlowingTag(false);
+                m.removeEffect(net.minecraft.world.effect.MobEffects.GLOWING);
+            }
+        }
         try {
             switch (part) {
                 case NETHER, OVERWORLD -> host(t, s);
                 case ZERO, MEX, BLIND, MELVIN -> intro(t, s);
-                case PALADIN -> boss(t, s, PALADIN, "paladin", new int[]{1027, 1072, 1116, 1158}, HelvarOpening.P_DUEL, 1365, 1186);
-                case ENFORCER -> boss(t, s, ENFORCER, "enforcer", new int[]{1027, 1062, 1100, 1135}, HelvarOpening.E_DUEL, 1436, 1186);
+                case PALADIN -> boss(t, s, PALADIN, "paladin", new int[]{1027, 1068, 1110, 1150, 1192, 1234, 1276}, HelvarOpening.P_DUEL, 1365);
+                case ENFORCER -> boss(t, s, ENFORCER, "enforcer", new int[]{1027, 1062, 1100, 1140, 1182, 1226, 1270}, HelvarOpening.E_DUEL, 1436);
                 case HALL -> hall(t);
                 default -> {
                 }
@@ -231,17 +238,18 @@ final class HelvarOpeningStage {
             }
         }
         // the player's blows: the left pair falls to the first, the right pair to the second
-        if (Math.abs(u - HelvarOpening.INTRO_STRIKE1) < 0.5F) strike(p, new int[]{0, 1}, in);
-        if (Math.abs(u - HelvarOpening.INTRO_STRIKE2) < 0.5F) strike(p, new int[]{2, 3}, in);
+        // the leap's landing throws the first pair up; the slash fells the second
+        if (Math.abs(u - HelvarOpening.INTRO_STRIKE1) < 0.5F) strike(p, new int[]{0, 1}, in, 0.85);
+        if (Math.abs(u - HelvarOpening.INTRO_STRIKE2) < 0.5F) strike(p, new int[]{2, 3}, in, 0.45);
     }
 
-    private void strike(Vec3 from, int[] who, @Nullable LivingEntity by) {
+    private void strike(Vec3 from, int[] who, @Nullable LivingEntity by, double up) {
         for (int i : who) {
             Mob m = get("foe" + i);
             if (m == null) continue;
             Vec3 away = m.position().subtract(from).multiply(1, 0, 1).normalize();
             m.hurt(by != null ? level.damageSources().mobAttack(by) : level.damageSources().generic(), 1000);
-            m.setDeltaMovement(away.x * 0.9, 0.45, away.z * 0.9);
+            m.setDeltaMovement(away.x * 0.9, up, away.z * 0.9);
             m.hurtMarked = true;
         }
     }
@@ -250,10 +258,10 @@ final class HelvarOpeningStage {
 
     /**
      * The boss at the anchor, aggroed on his host's waves (song ticks {@code waves}, the first already on him when the picture starts); from
-     * {@code duel} a stand-in two blocks in front of him (the player who comes for him) is his target, until {@code gone} (his end is an actor's).
-     * From {@code calm} until the duel, no more waves: he stands.
+     * {@code duel} a stand-in two blocks in front of him (the player who comes for him) is his target, the host that is left gone, until
+     * {@code gone} (his end is an actor's). The fight never stops before the duel: the camera always has him.
      */
-    private void boss(int t, float s, String type, String name, int[] waves, int duel, int gone, int calm) {
+    private void boss(int t, float s, String type, String name, int[] waves, int duel, int gone) {
         if (t == 2) {
             Mob b = spawn(type, name, Staged.HERO, a, yaw);
             if (b != null) {
@@ -294,16 +302,13 @@ final class HelvarOpeningStage {
                 nearest = m;
             }
         }
+        if ((int) s == duel) for (Mob m : new ArrayList<>(cast)) if (Staged.FOE.equals(Staged.role(m)) && m.isAlive()) m.discard();
         if (duelling && in != null) {
             if (b.getTarget() != in) b.setTarget(in);
-        } else if (s < calm && nearest != null) {
+        } else if (s < duel && nearest != null) {
             if (b.getTarget() != nearest) b.setTarget(nearest);
-        } else if (s >= calm && !duelling) {
-            b.setTarget(null);
-            b.getNavigation().stop();
-            // the host that is left goes down where it stands: the calm is his
-            if ((int) s == calm) for (Mob m : new ArrayList<>(cast)) if (Staged.FOE.equals(Staged.role(m)) && m.isAlive()) m.discard();
         }
+        if (t % 40 == 0 && ModList.get().isLoaded("legendary_monsters") && PALADIN.equals(type)) GroidCinematics.LOG.info("[cine] opening paladin: {}", PaladinReady.state(b));
         // he stays on his ground
         if (b.position().distanceToSqr(a) > 9 * 9 && t % 20 == 0) b.getNavigation().moveTo(a.x, a.y, a.z, 1.0);
     }
@@ -329,6 +334,10 @@ final class HelvarOpeningStage {
     private static final class PaladinReady {
         static void ready(Mob m) {
             com.groid.cinematics.compat.legendary.paladin.PaladinDirector.stageReady(m);
+        }
+
+        static String state(Mob m) {
+            return com.groid.cinematics.compat.legendary.paladin.PaladinDirector.stageState(m);
         }
     }
 

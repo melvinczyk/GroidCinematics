@@ -71,7 +71,26 @@ public final class OpeningScript implements CineScript {
     public @Nullable Shot frameShot(SceneCtx c, float partial) {
         float s = song(c, partial);
         OpeningReel r = reel(c, s);
-        return r == null ? null : r.shot(s);
+        return r == null ? null : keepIn(r.shot(s));
+    }
+
+    /** How far the camera may stray from the operator's own body: past it the chunks are not loaded, or are beyond the render distance. */
+    private static final double REACH = 40;
+
+    /**
+     * Every shot kept where the world is: within {@link #REACH} of the operator (who stands where the part was run, holding the chunks),
+     * and in the Nether under its bedrock roof and over its floor (never out in the void above it). The look stays on its subject.
+     */
+    private static Shot keepIn(Shot sh) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return sh;
+        Vec3 me = mc.player.position().add(0, 1.6, 0);
+        Vec3 eye = sh.eye();
+        Vec3 d = eye.subtract(me);
+        if (d.length() > REACH) eye = me.add(d.normalize().scale(REACH));
+        if (mc.level.dimensionType().hasCeiling()) eye = new Vec3(eye.x, net.minecraft.util.Mth.clamp(eye.y, mc.level.getMinBuildHeight() + 6, 118), eye.z);
+        if (eye == sh.eye()) return sh;
+        return new Shot(eye, sh.lookAt(), sh.fov(), sh.roll(), sh.cut(), sh.free(), sh.exact());
     }
 
     @Override

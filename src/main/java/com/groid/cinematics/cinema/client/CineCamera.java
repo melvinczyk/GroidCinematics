@@ -202,14 +202,22 @@ public final class CineCamera {
         return new Shot(in, s.lookAt(), s.fov(), s.roll(), s.cut(), false);
     }
 
-    /** Clear from the target to the eye, and half a block past it (the near plane must not dip into a wall). */
+    /**
+     * Clear from the target to the eye, and half a block past it (the near plane must not dip into a wall); and from a block over and under
+     * the target too, so a sword, a pillar or a ledge across part of the subject counts as in the way.
+     */
     private static boolean clearWithMargin(Minecraft mc, Vec3 from, Vec3 eye) {
         Vec3 past = eye.add(eye.subtract(from).normalize().scale(0.5));
-        return firstHit(mc, from, past) == past;
+        if (firstHit(mc, from, past) != past) return false;
+        for (double dy : new double[]{0.9, -0.8}) {
+            Vec3 f = from.add(0, dy, 0);
+            if (firstHit(mc, f, eye) != eye) return false;
+        }
+        return true;
     }
 
     private static Vec3 firstHit(Minecraft mc, Vec3 from, Vec3 to) {
-        var hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null));
+        var hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, null));
         return hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
     }
 }

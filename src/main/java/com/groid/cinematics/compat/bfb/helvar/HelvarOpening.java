@@ -25,7 +25,7 @@ import java.util.Locale;
  *  nether     0:15.75 - 0:31.40  the Nether, real ground                     his host on the march, a soul rider charging
  *  overworld  0:15.75 - 0:31.40  the Overworld, real ground, night           his host on the march (the same cut points: alternate them)
  *  zero mex blind melvin         each player's five seconds of the verse     their gear on their colour, then a real fight
- *       zero: a nether wastes; mex: a deep cave; blind: the Collapsed Kingdom; melvin: an overworld ridge
+ *       on the surface: zero at a sanctum (Jaden's Nether Expansion); mex on open Overworld ground; blind on the Nether's ground; melvin on a ridge
  *  paladin    0:51.35 - 1:12.25  the Collapsed Kingdom, at the bottom         he cuts through Helvar's host; taken; the four; his end
  *  enforcer   0:51.35 - 1:14.70  the Nether: the Enforcer's gate (wastes)    the same for the Enforcer; the four come
  *  hall       1:02.85 - 1:15.60  Helvar's hall, dark                         his throne and his guard; his visor blazes
