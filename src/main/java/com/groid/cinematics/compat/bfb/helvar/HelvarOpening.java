@@ -25,7 +25,7 @@ import java.util.Locale;
  *  nether     0:15.75 - 0:31.40  the Nether, real ground                     his host on the march, a soul rider charging
  *  overworld  0:15.75 - 0:31.40  the Overworld, real ground, night           his host on the march (the same cut points: alternate them)
  *  zero mex blind melvin         each player's five seconds of the verse     their gear on their colour, then a real fight
- *       on the surface: zero at a sanctum (Jaden's Nether Expansion); mex on open Overworld ground; blind on the Nether's ground; melvin on a ridge
+ *       on open dry ground: zero and blind in the Nether, mex and melvin in the Overworld
  *  paladin    0:51.35 - 1:12.25  the Collapsed Kingdom, at the bottom         he cuts through Helvar's host; taken; the four; his end
  *  enforcer   0:51.35 - 1:14.70  the Nether: the Enforcer's gate (wastes)    the same for the Enforcer; the four come
  *  hall       1:02.85 - 1:15.60  Helvar's hall, dark                         his throne and his guard; his visor blazes
@@ -46,8 +46,8 @@ public final class HelvarOpening {
         return DRUMS + n * BEAT;
     }
 
-    /** A player's introduction, ticks into their slot: the fight starts, their two blows land, the hero shot. */
-    public static final int INTRO_FIGHT = 36, INTRO_STRIKE1 = 49, INTRO_STRIKE2 = 61, INTRO_HERO = 80;
+    /** A player's introduction, ticks into their slot: the fight starts (its blows: {@link HelvarOpeningMoves}), the hero shot. */
+    public static final int INTRO_FIGHT = 36, INTRO_HERO = 84;
     /** The Paladin's and the Enforcer's last stand (song): the stand-in for the player they fight is there from ... to ... */
     public static final int P_DUEL = 1310, E_DUEL = 1319;
 
@@ -136,7 +136,12 @@ public final class HelvarOpening {
                     new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(128));
             net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEntity h = null;
             for (var k : near) if (h == null || k.distanceToSqr(src.getPosition()) < h.distanceToSqr(src.getPosition())) h = k;
-            if (h != null) {
+            if (h == null) {
+                // never in the open: these parts are filmed in his own hall, its walls round him
+                src.sendFailure(Component.literal("Run it in Helvar's hall (no Helvar within 128 blocks)."));
+                return 0;
+            }
+            {
                 // Block Factory's seated pose draws his body this far behind his feet, on the bones of his dais: the stage's seat is there
                 yaw = HelvarDirector.frontYawOf(h);
                 Vec3 f = Vec3.directionFromRotation(0, yaw), r = new Vec3(-f.z, 0, f.x);

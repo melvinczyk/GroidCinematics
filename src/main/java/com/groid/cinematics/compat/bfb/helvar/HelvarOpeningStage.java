@@ -22,11 +22,11 @@ import java.util.Map;
  * <ul>
  * <li><b>nether / overworld</b>: a column of his host formed up behind the stage, marching across it on the drums; a soul rider charging past;
  * on the last bar they halt and raise their shields.</li>
- * <li><b>a player's introduction</b>: four of his host closing on an unseen stand-in where the player (a client actor) stands, swinging at it;
- * the player's two blows fell them.</li>
+ * <li><b>a player's introduction</b>: six of his host ({@link HelvarOpeningMoves}) closing on an unseen stand-in that goes where the player
+ * (a client actor) goes, swinging at it; each of the player's blows fells its own.</li>
  * <li><b>paladin / enforcer</b>: the boss in his own place, his host coming at him in waves, every one of them aggroed onto him and he onto them:
  * his own moves, theirs; later a stand-in where a player duels him.</li>
- * <li><b>hall</b>: his guard standing: the Enforcer and a mutant soul knight (the Paladin was never his), his host down the aisle.</li>
+ * <li><b>hall</b>: his guard standing: a charred knight and a mutant soul knight, his host down the aisle.</li>
  * </ul>
  */
 final class HelvarOpeningStage {
@@ -213,34 +213,43 @@ final class HelvarOpeningStage {
 
     private void intro(int t, float s) {
         float u = s - part.from;
-        Vec3 p = a;
+        var plan = HelvarOpeningMoves.plan(Math.max(0, part.player()));
+        double[] at = HelvarOpeningMoves.place(plan, u);
+        Vec3 p = HelvarOpeningMoves.at(a, front, at[0], at[1]);
         if (t == 2) {
             Mob in = spawn(STAND_IN, "hidden", Staged.PROP, p, yaw + 180);
             if (in != null) in.setInvisible(true);
-            String[][] mixes = {{LEGIONARY, CHARRED, ZOMBIE, LEGIONARY}, {ZOMBIE, LEGIONARY, CHARRED, SOUL_KNIGHT}, {CHARRED, SOUL_KNIGHT, LEGIONARY, CHARRED},
-                    {LEGIONARY, ZOMBIE, CHARRED, LEGIONARY}};
-            String[] mix = mixes[Math.max(0, part.player())];
-            double[] deg = {-55, -20, 20, 55};
-            for (int i = 0; i < 4; i++) {
-                double th = Math.toRadians(deg[i]);
-                Vec3 q = p.add(front.scale(Math.cos(th) * 7.5)).add(right.scale(Math.sin(th) * 7.5));
-                Mob m = spawn(mix[i], "foe" + i, Staged.FOE, q, yawTo(q, p));
-                if (m != null) m.setNoAi(true);
+            var foes = plan.foes();
+            for (int i = 0; i < foes.length; i++) {
+                Vec3 q = HelvarOpeningMoves.at(a, front, foes[i].ahead(), foes[i].side());
+                Mob m = spawn(foes[i].type(), "foe" + i, Staged.FOE, q, yawTo(q, p));
+                // no ground there (water, a drop): on the stage's own level, so the player always has their foes
+                if (m == null) m = Staged.spawn(level, foes[i].type(), "foe" + i, Staged.FOE, new Vec3(q.x, a.y, q.z), yawTo(q, p));
+                if (m == null) continue;
+                if (!cast.contains(m)) {
+                    cast.add(m);
+                    named.put("foe" + i, m);
+                }
+                m.setNoAi(true);
             }
+            GroidCinematics.LOG.info("[cine] opening {}: {} of {} foes on stage", part, cast.size() - 1, foes.length);
         }
         Mob in = get("hidden");
-        if (u >= HelvarOpening.INTRO_FIGHT - 12 && in != null) {
-            for (int i = 0; i < 4; i++) {
+        // the stand-in goes where the player goes (the foes swing at the player, not at an empty spot)
+        if (in != null) {
+            Vec3 g = ground(p);
+            in.teleportTo(p.x, g != null ? g.y : in.getY(), p.z);
+        }
+        if (u >= HelvarOpeningMoves.RELEASE && in != null) {
+            for (int i = 0; i < plan.foes().length; i++) {
                 Mob m = get("foe" + i);
                 if (m == null) continue;
                 if (m.isNoAi()) m.setNoAi(false);
                 if (m.getTarget() != in) m.setTarget(in);
             }
         }
-        // the player's blows: the left pair falls to the first, the right pair to the second
-        // the leap's landing throws the first pair up; the slash fells the second
-        if (Math.abs(u - HelvarOpening.INTRO_STRIKE1) < 0.5F) strike(p, new int[]{0, 1}, in, 0.85);
-        if (Math.abs(u - HelvarOpening.INTRO_STRIKE2) < 0.5F) strike(p, new int[]{2, 3}, in, 0.45);
+        // each blow fells its foes as it lands
+        for (var mv : plan.moves()) if (Math.abs(u - mv.hit()) < 0.5F) strike(p, mv.foes(), in, mv.lift());
     }
 
     private void strike(Vec3 from, int[] who, @Nullable LivingEntity by, double up) {
@@ -248,7 +257,13 @@ final class HelvarOpeningStage {
             Mob m = get("foe" + i);
             if (m == null) continue;
             Vec3 away = m.position().subtract(from).multiply(1, 0, 1).normalize();
-            m.hurt(by != null ? level.damageSources().mobAttack(by) : level.damageSources().generic(), 1000);
+            var src = by != null ? level.damageSources().mobAttack(by) : level.damageSources().generic();
+            m.hurt(src, 1000);
+            // a blow taken on a shield, or turned by its own armour: it falls all the same, as the choreography has it
+            if (m.isAlive()) {
+                m.setHealth(0);
+                m.die(src);
+            }
             m.setDeltaMovement(away.x * 0.9, up, away.z * 0.9);
             m.hurtMarked = true;
         }
@@ -317,10 +332,9 @@ final class HelvarOpeningStage {
 
     private void hall(int t) {
         if (t != 2) return;
-        // his guard before the throne: the Enforcer (he kept him) and a mutant soul knight (the Paladin was never his)
+        // his guard before the throne: a charred knight and a mutant soul knight
         Vec3 seat = a;
-        Mob e = spawn(ENFORCER, "guard_enforcer", Staged.PROP, seat.add(front.scale(7)).add(right.scale(6.5)), yaw);
-        if (e != null && ModList.get().isLoaded("hadean_breathe")) EnforcerReady.ready(e);
+        spawn(CHARRED, "guard_charred", Staged.PROP, seat.add(front.scale(7)).add(right.scale(6.5)), yaw);
         spawn(MUTANT, "guard_knight", Staged.PROP, seat.add(front.scale(7)).subtract(right.scale(6.5)), yaw);
         for (int row = 0; row < 6; row++) {
             for (int side = -1; side <= 1; side += 2) {

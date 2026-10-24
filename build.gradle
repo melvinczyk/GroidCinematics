@@ -112,6 +112,18 @@ dependencies {
     // Better Combat (and the Cloth Config it needs), dev client only: the boss weapons' weapon_attributes and swings tested with it
     runtimeOnly fg.deobf("local:bettercombat-forge:${bettercombat_version}")
     runtimeOnly fg.deobf("local:cloth-config:${clothconfig_version}")
+    // the opening's player actors swing their weapon's own Better Combat attacks (cinema/fx/ActorSwing; used only when it is installed)
+    compileOnly fg.deobf("local:bettercombat-forge:${bettercombat_version}")
+    // the four's weapons in the opening, dev client only, found by registry name: Simply Swords (and what it needs), Blazegear's shield
+    runtimeOnly fg.deobf("local:simplyswords-forge-neoforge:${simplyswords_version}")
+    runtimeOnly fg.deobf("local:architectury:${architectury_version}")
+    runtimeOnly fg.deobf("local:fzzy_config:${fzzy_version}")
+    runtimeOnly fg.deobf("local:SimplyTooltips-forge:${simplytooltips_version}")
+    runtimeOnly "local:kotlinforforge:${kff_version}"
+    runtimeOnly fg.deobf("local:blazegear:${blazegear_version}")
+    // their armor: mex's Sculk set (Epic Paladins), Zero's Resisteel boots (Skarrier Mobs); dev client only
+    runtimeOnly fg.deobf("local:epicpaladins:${epicpaladins_version}")
+    runtimeOnly fg.deobf("local:skarrier_mobs:${skarrier_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {

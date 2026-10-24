@@ -3,6 +3,7 @@ package com.groid.cinematics.compat.bfb.helvar.client;
 import com.groid.cinematics.cinema.client.SceneCtx;
 import com.groid.cinematics.cinema.fx.Actor;
 import com.groid.cinematics.cinema.fx.ActorPose;
+import com.groid.cinematics.cinema.fx.ActorSwing;
 import com.groid.cinematics.cinema.fx.Draw;
 import com.groid.cinematics.cinema.fx.Ghost;
 import com.groid.cinematics.cinema.fx.PlayerActor;
@@ -296,6 +297,53 @@ final class OpeningKit {
             });
         } finally {
             ActorPose.clear();
+        }
+    }
+
+    /** Ticks a fighter gives each attack of their combo ({@link #fighter}). */
+    static final float SWING = 15;
+
+    /**
+     * One of the four ({@code who}: 0..3) fighting with their own weapon's attacks in turn, as Better Combat plays them
+     * ({@link com.groid.cinematics.compat.bfb.helvar.HelvarOpeningMoves}): {@code t} ticks into the fight, a new attack every {@link #SWING}.
+     * {@code block}: their shield up instead.
+     */
+    static void fighter(int who, Vec3 at, float yaw, float t, float time, boolean block, int light, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
+        var moves = com.groid.cinematics.compat.bfb.helvar.HelvarOpeningMoves.plan(who).moves();
+        int n = (int) Math.floor(t / SWING);
+        var m = moves[Math.floorMod(n, moves.length)];
+        PlayerActor p = PlayerActor.get(CAST[who]);
+        if (p != null) {
+            ActorSwing.set(p, block ? null : m.anim(), (t - n * SWING) * m.rate());
+            p.block(block);
+        }
+        try {
+            player(CAST[who], at, yaw, time, 0, 0, -1, null, 0, -6, 0, light, ps, buffers, cam);
+        } finally {
+            if (p != null) {
+                ActorSwing.set(p, null, 0);
+                p.block(false);
+            }
+        }
+    }
+
+    /** Ticks since the blade of {@link #fighter}'s current attack landed ({@code t} as given it; negative before). */
+    static float landed(int who, float t) {
+        var moves = com.groid.cinematics.compat.bfb.helvar.HelvarOpeningMoves.plan(who).moves();
+        int n = (int) Math.floor(t / SWING);
+        var m = moves[Math.floorMod(n, moves.length)];
+        return (t - n * SWING) - (m.hit() - m.at());
+    }
+
+    /** One of the four walking at {@code at}, their weapon in its own held pose (Better Combat's; none for a plain blade). */
+    static void walker(int who, Vec3 at, float yaw, float time, float walked, int light, PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam) {
+        String pose = com.groid.cinematics.compat.bfb.helvar.HelvarOpeningMoves.plan(who).pose();
+        PlayerActor p = PlayerActor.get(CAST[who]);
+        if (p != null) ActorSwing.set(p, pose, time);
+        try {
+            player(CAST[who], at, yaw, time, walked, 0.9F, -1, null, 0, 0, 0, light, ps, buffers, cam);
+        } finally {
+            if (p != null) ActorSwing.set(p, null, 0);
         }
     }
 

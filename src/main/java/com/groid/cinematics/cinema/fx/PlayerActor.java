@@ -122,6 +122,14 @@ public final class PlayerActor extends RemotePlayer {
         }
     }
 
+    /** Their offhand shield raised (the vanilla block pose) or lowered, until set again. */
+    public void block(boolean on) {
+        setLivingEntityFlag(1, on);
+        setLivingEntityFlag(2, on);
+        useItem = on ? getOffhandItem() : ItemStack.EMPTY;
+        useItemRemaining = on ? 72000 : 0;
+    }
+
     @Override
     public ResourceLocation getSkinTextureLocation() {
         return skin;

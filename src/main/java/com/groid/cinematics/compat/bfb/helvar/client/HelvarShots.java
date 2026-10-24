@@ -273,8 +273,9 @@ public final class HelvarShots {
                     settle("minecraft:overworld", 60);
                     run("groid helvar opening " + name);
                 }
-                case NETHER, BLIND, AZAZEL -> {
-                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.BLIND ? 400 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.AZAZEL ? -300 : 0;
+                case NETHER, ZERO, BLIND, AZAZEL -> {
+                    int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.BLIND ? 400 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.ZERO ? -700
+                            : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.AZAZEL ? -300 : 0;
                     // into the Nether, then onto a wide, flat stretch of its own ground (a soul sand valley or the wastes), found by the server
                     AutoShot.step((mc, p) -> {
                         AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + cx + " 70 0");
@@ -294,19 +295,13 @@ public final class HelvarShots {
                 }
                 case OVERWORLD, MEX, MELVIN -> {
                     int cx = part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN ? -900 : part == com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MEX ? 1500 : 900;
-                    boolean host = part != com.groid.cinematics.compat.bfb.helvar.HelvarOpening.Part.MELVIN;
                     AutoShot.step((mc, p) -> {
                         AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + cx + " 200 " + cx);
                         return true;
                     });
                     arrive("minecraft:overworld");
                     AutoShot.step((mc, p) -> {
-                        if (!host) {
-                            // melvin: a ridge, high open ground (spreadplayers puts him on the top block)
-                            AutoShot.cmd(p, "execute in minecraft:overworld run spreadplayers " + cx + " " + cx + " 0 60 false @s");
-                            return true;
-                        }
-                        // the host, and mex: a wide open stretch of real ground (plains, savanna, meadow)
+                        // a wide open stretch of real dry ground (plains, savanna, meadow), never water
                         ServerLevel ow = p.getServer().overworld();
                         p.getServer().execute(() -> {
                             BlockPos at = flat(ow, new BlockPos(cx, 70, cx), b -> b.is(net.minecraft.world.level.biome.Biomes.PLAINS) || b.is(net.minecraft.world.level.biome.Biomes.SAVANNA)
@@ -317,39 +312,6 @@ public final class HelvarShots {
                     });
                     settle("minecraft:overworld", 160);
                     run("groid helvar opening " + name + " here");
-                }
-                case ZERO -> {
-                    // a sanctum of Jaden's Nether Expansion, on its own ground in the Nether
-                    AutoShot.step((mc, p) -> {
-                        AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s 0 70 0");
-                        return true;
-                    });
-                    arrive("minecraft:the_nether");
-                    AutoShot.step((mc, p) -> {
-                        ServerLevel nether = p.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
-                        p.getServer().execute(() -> {
-                            // the nearest sanctum the generator would put down (soul sand valleys), else one placed in a soul sand valley
-                            BlockPos s0 = null;
-                            var reg = nether.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
-                            var holder = reg.getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation("netherexp", "sanctum")));
-                            if (holder.isPresent()) {
-                                var hit = nether.getChunkSource().getGenerator().findNearestMapStructure(nether, net.minecraft.core.HolderSet.direct(holder.get()), new BlockPos(0, 64, 0), 80, false);
-                                if (hit != null) s0 = hit.getFirst();
-                            }
-                            if (s0 == null) {
-                                BlockPos valley = flat(nether, new BlockPos(-600, 64, 300), b -> b.is(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), 31, 110);
-                                p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withLevel(nether),
-                                        "place structure netherexp:sanctum " + valley.getX() + " 64 " + valley.getZ());
-                                s0 = valley;
-                            }
-                            GroidCinematics.LOG.info("[autoshot] a sanctum at {}", s0);
-                            BlockPos at = flat(nether, s0, b -> true, 34, 90);
-                            AutoShot.cmd(p, String.format("execute in minecraft:the_nether run tp @s %d.5 %d %d.5 0 5", at.getX(), at.getY(), at.getZ()));
-                        });
-                        return true;
-                    });
-                    settle("minecraft:the_nether", 160);
-                    run("groid helvar opening zero here");
                 }
                 case PALADIN -> {
                     crypt();
@@ -379,7 +341,7 @@ public final class HelvarShots {
         switch (part) {
             case THRONE -> { for (int x : new int[]{20, 70, 110, 160, 207, 222, 260, 296, 306, 312}) song.add((float) x); }
             case NETHER, OVERWORLD -> { for (float h : new float[]{1, 3, 5, 7, 8.5F, 9.5F, 11, 14, 17, 19, 20.5F, 21.5F, 23, 26, 29, 31, 32.5F, 33.5F}) song.add(beat.apply(h)); }
-            case ZERO, MEX, BLIND, MELVIN -> { for (int u : new int[]{9, 22, 31, 40, 47, 50, 56, 62, 70, 90}) song.add((float) part.from + u); }
+            case ZERO, MEX, BLIND, MELVIN -> { for (int u : new int[]{9, 22, 31, 38, 44, 47, 52, 58, 64, 70, 75, 80, 92}) song.add((float) part.from + u); }
             case PALADIN -> {
                 for (int n = 0; n < 18; n += 2) song.add(beat.apply(81F + n));
                 for (int x : new int[]{1195, 1231, 1314, 1337, 1380, 1400, 1430}) song.add((float) x);
