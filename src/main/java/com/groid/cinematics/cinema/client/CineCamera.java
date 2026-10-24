@@ -83,8 +83,34 @@ public final class CineCamera {
         roll = 0;
     }
 
+    /**
+     * Each frame, before the world is drawn: a script with a per-frame camera ({@link CineScript#frameShot}) puts it exactly there, old and new
+     * positions alike, so the entity interpolation adds nothing of its own.
+     */
+    static void frame(float partial) {
+        if (!active || camera == null) return;
+        SceneCtx c = ClientScenes.ctx();
+        CineScript s = ClientScenes.script();
+        if (c == null || s == null) return;
+        Shot shot = s.frameShot(c, partial);
+        if (shot == null) return;
+        // an exact shot that is not free (indoors: a crypt, a gate) is still kept off the walls
+        if (!shot.free()) shot = unblock(Minecraft.getInstance(), shot);
+        pin(shot);
+    }
+
+    private static void pin(Shot shot) {
+        place(shot, true);
+        fov = shot.fov();
+        roll = shot.roll();
+    }
+
     private static void move(Shot shot) {
         if (camera == null) return;
+        if (shot.exact()) {
+            pin(shot.free() ? shot : unblock(Minecraft.getInstance(), shot));
+            return;
+        }
         // a cut is a cut whether or not its tick was seen: a shot far from the camera, or facing elsewhere, is jumped to
         boolean cut = shot.cut() || jumped(shot);
         if (cut) unblockPick = 0;
@@ -154,8 +180,10 @@ public final class CineCamera {
         Vec3 rel = s.eye().subtract(s.lookAt());
         if (rel.lengthSqr() < 1e-4) return s;
         int i = 0;
-        for (double scale : new double[]{1.0, 0.8, 0.6}) {
-            for (double lift : new double[]{0, 3}) {
+        // round it a twelfth of a turn at a time, then higher, then nearer: in a cluttered hall (a gate of pillars and blades) the high
+        // and near views are often the only clear ones
+        for (double scale : new double[]{1.0, 0.8, 0.6, 0.45}) {
+            for (double lift : new double[]{0, 3, 6}) {
                 for (int k = 0; k < 12; k++, i++) {
                     if (i < unblockPick) continue;
                     double a = Math.toRadians(30 * ((k + 1) / 2) * (k % 2 == 0 ? -1 : 1));
@@ -176,14 +204,22 @@ public final class CineCamera {
         return new Shot(in, s.lookAt(), s.fov(), s.roll(), s.cut(), false);
     }
 
-    /** Clear from the target to the eye, and half a block past it (the near plane must not dip into a wall). */
+    /**
+     * Clear from the target to the eye, and half a block past it (the near plane must not dip into a wall); and from a block over and under
+     * the target too, so a sword, a pillar or a ledge across part of the subject counts as in the way.
+     */
     private static boolean clearWithMargin(Minecraft mc, Vec3 from, Vec3 eye) {
         Vec3 past = eye.add(eye.subtract(from).normalize().scale(0.5));
-        return firstHit(mc, from, past) == past;
+        if (firstHit(mc, from, past) != past) return false;
+        for (double dy : new double[]{0.9, -0.8}) {
+            Vec3 f = from.add(0, dy, 0);
+            if (firstHit(mc, f, eye) != eye) return false;
+        }
+        return true;
     }
 
     private static Vec3 firstHit(Minecraft mc, Vec3 from, Vec3 to) {
-        var hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null));
+        var hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, null));
         return hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
     }
 }

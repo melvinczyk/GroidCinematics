@@ -23,6 +23,9 @@ public final class HelvarAura {
     public static void render(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        // the opening hides the world's Helvar and stages its own: none of his fight's aura on the hidden one
+        var sc = com.groid.cinematics.cinema.client.ClientScenes.ctx();
+        if (sc != null && sc.key.startsWith(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.KEY)) return;
         float time = mc.level.getGameTime() + partial;
         for (Entity en : mc.level.entitiesForRendering()) {
             if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || h.distanceToSqr(cam) > 96 * 96) continue;
@@ -63,6 +66,8 @@ public final class HelvarAura {
     public static void tick() {
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || mc.player == null) return;
+        var sc = com.groid.cinematics.cinema.client.ClientScenes.ctx();
+        if (sc != null && sc.key.startsWith(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.KEY)) return;
         for (Entity en : mc.level.entitiesForRendering()) {
             if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || h.distanceToSqr(mc.player) > 64 * 64) continue;
             if (h.getBossPhase() == -1) continue;

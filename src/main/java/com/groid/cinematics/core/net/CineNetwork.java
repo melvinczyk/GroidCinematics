@@ -21,7 +21,7 @@ import java.util.function.Supplier;
  * does), {@link Stop} ends it early or on time.
  */
 public final class CineNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(GroidCinematics.id("main"),
             () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -202,8 +202,10 @@ public final class CineNetwork {
      * @param anchor  the fixed point the scene is staged round (the altar, where he fell)
      * @param yaw     the scene's front, degrees: the way the shots are laid out (towards whoever summoned him)
      * @param start   level game time of the scene's tick 0
+     * @param elapsed the scene's tick on the server as this is sent: where a viewer's clock starts (a client's own level time is not to be
+     *                trusted for it: just after a change of dimension it is minutes out, and the scene was over before it began)
      */
-    public record Start(int id, String key, int subject, Vec3 anchor, float yaw, long start, int duration, long seed) {
+    public record Start(int id, String key, int subject, Vec3 anchor, float yaw, long start, int duration, long seed, int elapsed) {
         void encode(FriendlyByteBuf b) {
             b.writeVarInt(id);
             b.writeUtf(key);
@@ -215,11 +217,12 @@ public final class CineNetwork {
             b.writeLong(start);
             b.writeVarInt(duration);
             b.writeLong(seed);
+            b.writeVarInt(Math.max(0, elapsed));
         }
 
         static Start decode(FriendlyByteBuf b) {
             return new Start(b.readVarInt(), b.readUtf(), b.readVarInt(), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()),
-                    b.readFloat(), b.readLong(), b.readVarInt(), b.readLong());
+                    b.readFloat(), b.readLong(), b.readVarInt(), b.readLong(), b.readVarInt());
         }
 
         void handle(Supplier<NetworkEvent.Context> ctx) {

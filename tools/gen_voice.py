@@ -157,6 +157,10 @@ LINES = {
         'w_next': 'You are next.',
         # the Possessed Paladin's memory: his verdict on the warden who stood against him
         'p_gate': 'Keep your gate, warden. Forever.',
+        # Reign of Helvar's opening titles (docs/HELVAR_OPENING.md): on his dais in the dark, the song's quiet intro; the last line is the spiral
+        'g_done': 'I see what you have done.',
+        'g_near': 'The time is near.',
+        'g_god': 'Are you ready... to fight a god?',
     },
     # The Leviathan (a Titan: it does not speak, the Deep whispers for it, as in Scylla's wake: many cold voices out of the dark water). Short:
     # the user wants little dialogue. The clerk's death breaks his half of Scylla's seal; the Titan comes to take the sea back.
@@ -398,6 +402,7 @@ VOICES = {
     # the Villain opening's lines (v_*): the cloned voice raw, as the clone made it, only trimmed and brought to level (the user, 2026-10-09: no distortion)
     'helvar:v_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     'helvar:w_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
+    'helvar:g_': dict(raw=True, lufs=-12.0, ceiling=0.9, tail=0.04),
     # clone (Varre), raw: the take as the clone made it, only trimmed and brought to level (the user: no mixing on his voice).
     # Cost first on Modal: one container for every line, four takes a line. filler: his clone begins every take with an
     # "ehhh" before a pause (the user, 2026-10-14), so the burst before the pause is always cut, see clone_boss.
@@ -511,6 +516,8 @@ DIRECTION = {
     'h_villain': HELVAR + 'A god of the dead addressing a mortal he is about to claim: extremely low and slow, a chest-deep voice, '
                           'a short, hard statement, every word dropped like a stone, then a long silence. Cold, certain, '
                           'quietly terrifying. Never rushed, never run together, never shouted.',
+    'h_god': HELVAR + 'A god of the dead daring a mortal, low and slow, a long pause after "ready", then the last words rising '
+                      'in cold, absolute power: certain, crushing, resonant, never a shout.',
     'h_dry': HELVAR + 'Dry, unimpressed, almost bored: a short remark said to himself, with a faint trace of respect.',
     'read': HELVAR + 'Here you are reading names aloud from a ledger, to yourself: a low murmur, unhurried, almost bored, '
                      'like a clerk reading entries.',
@@ -585,6 +592,7 @@ MOOD = {
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
         'w_castle': 'h_villain', 'w_armour': 'h_villain', 'w_killed': 'h_villain', 'w_page': 'h_villain', 'w_name': 'h_villain', 'w_next': 'h_villain',
+        'g_done': 'h_villain', 'g_near': 'h_villain', 'g_god': 'h_god',
     },
     # the Possessed Paladin: the curse reading its ledger (p_read), the man forcing a plea out (p_plea), the man taking his
     # name back (p_take), the ghost freed (p_free), the ghost's one warning (p_firm)
@@ -738,6 +746,59 @@ PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 1
           ('helvar', 'b_hurt1'): 6, ('helvar', 'b_hurt2'): 5, ('helvar', 'b_hurt3'): 3, ('helvar', 'b_idle1'): 2, ('helvar', 'b_idle2'): 4,
           ('helvar', 'b_idle3'): 2, ('helvar', 'b_idle4'): 0, ('helvar', 'b_kill1'): 1, ('helvar', 'b_kill2'): 5, ('helvar', 'b_kill3'): 0,
           ('helvar', 'b_low1'): 2, ('helvar', 'b_low2'): 0}
+
+
+# The clone stops dead inside the last sound of a line, whatever it is told (2026-10-24: every take of the opening's lines, and the older
+# lines as well, end on a hard edge, the final syllable chopped). A padded line is spoken with PAD after it, so the model's stop falls in
+# the pad; Whisper's word times say where the line's own last word ends, and the take is cut in the quiet before the pad (cut_pad).
+# Every new line goes in here.
+PAD = ' Hmm.'
+PADDED = {'helvar': {'g_done', 'g_near', 'g_god'}}
+
+
+def padded(boss, line):
+    return line in PADDED.get(boss, ())
+
+
+def unpad_heard(boss, line, heard):
+    """What Whisper heard of a padded take, without the pad (the line's own words only, for the checks that read the transcript)."""
+    if not padded(boss, line) or not heard:
+        return heard
+    n = len(norm_words(LINES[boss][line]))
+    words = heard.split()
+    return ' '.join(words[:n]) if len(norm_words(heard)) > n else heard
+
+
+def cut_pad(y, sr, words, n):
+    """A padded take cut after its line: in the quiet between the end of the line's last word (Whisper's n-th word) and the pad. Whisper
+    often leaves the pad's "Hmm" unwritten, so the quiet is found by level: the first 60 ms after the last word's end that is 40 dB under
+    the take's peak, with sound after it (the pad). It must last 150 ms: a word-final stop (the d of "god") is silent for less before its
+    release, and cutting there takes the release off. Cut 100 ms into it, faded. None if there is no such quiet (it stopped in the line)."""
+    if not words or len(words) < n:
+        return None
+    end = words[n - 1][2]
+    limit = words[n][1] + 0.05 if len(words) > n else len(y) / sr
+    pk = float(np.abs(y).max()) + 1e-9
+    frame = int(0.01 * sr)
+    rms = np.sqrt(np.convolve(y * y, np.ones(frame) / frame, mode='same') + 1e-12)
+    quiet = rms < pk * 0.01                 # each sample's 10 ms level is 40 dB under the peak
+    need = int(0.15 * sr)
+    i = max(0, int((end - 0.05) * sr))
+    stop = int(min(limit, len(y) / sr) * sr)
+    run = 0
+    while i < stop:
+        run = run + 1 if quiet[i] else 0
+        if run >= need:
+            start = i - need + 1
+            rest = y[i + 1:]
+            if len(rest) < int(0.05 * sr) or float(np.abs(rest).max()) < pk * 0.05:
+                return None             # nothing after the quiet: the take ended in the line itself
+            out = y[:start + int(0.1 * sr)].copy()
+            f = min(len(out), int(0.03 * sr))
+            out[-f:] *= np.linspace(1, 0, f) ** 2
+            return out
+        i += 1
+    return None
 
 
 def speakable(text):
@@ -901,10 +962,23 @@ def wer(ref, hyp):
     return d[len(h)] / max(1, len(r))
 
 
+def take_clipped(boss, line, t):
+    """A cached take that ends loud (cut off in its last word); a missing file counts as clipped."""
+    import voice_clone
+    path = voice_clone.take_path(boss, line, t['k'])
+    if not os.path.exists(path):
+        return True
+    y, _ = soundfile.read(path, dtype='float32')
+    if padded(boss, line):
+        return cut_pad(y, CLONE_SR, t.get('words'), len(norm_words(LINES[boss][line]))) is None
+    return len(y) == 0 or bool(clipped(y))
+
+
 def clipped(y):
     """The model stopped mid-sound: the take ends loud, not on silence."""
     peak = np.abs(y).max() + 1e-9
-    return np.sqrt(np.mean(y[-int(0.05 * CLONE_SR):] ** 2)) / peak > 0.03
+    # -38 dB in the last 50 ms (was -30: takes chopped inside their decay passed it, 2026-10-24)
+    return np.sqrt(np.mean(y[-int(0.05 * CLONE_SR):] ** 2)) / peak > 0.0125
 
 
 def lev(a, b):
@@ -929,14 +1003,17 @@ def complete_take(boss, line, t):
     cut off never gets there, however well it said the rest. (A word carried in the mod's own quotes, 'Now i fight
     as..', is compared without them.)"""
     want = [w.strip("'") for w in norm_words(LINES[boss][line]) if w.strip("'")]
-    got = [w.strip("'") for w in norm_words(t.get('heard') or '') if w.strip("'")]
+    got = [w.strip("'") for w in norm_words(unpad_heard(boss, line, t.get('heard') or '')) if w.strip("'")]
+    if padded(boss, line):
+        # the pad must follow the line in the take, or there is nothing to cut at
+        return bool(want and got) and same_word(want[-1], got[-1]) and len(t.get('words') or []) >= len(want)
     return bool(want and got) and same_word(want[-1], got[-1])
 
 
 def signature(boss, line):
     """What a line's takes were made from: if any of it changes, the line is taken again."""
     text = SPOKEN.get(boss, {}).get(line, LINES[boss][line])
-    return {'text': speakable_clone(text), 'instruct': DIRECTION[MOOD[boss][line]]}
+    return {'text': speakable_clone(text) + (PAD if padded(boss, line) else ''), 'instruct': DIRECTION[MOOD[boss][line]]}
 
 
 def speakable_clone(text):
@@ -966,11 +1043,12 @@ def pick_take(boss, line, info):
         if len(y) < CLONE_SR * 0.3 or np.abs(y).max() < 1e-3:
             continue
         if not complete_take(boss, line, t):
-            continue            # it never reaches the last word: a truncated line, however well the rest went
-        err = 0.0 if (line in CHORUS and boss != 'hadean') or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(t['heard']) else wer(text, t['heard'])
+            continue
+        heard = unpad_heard(boss, line, t['heard'])            # it never reaches the last word: a truncated line, however well the rest went
+        err = 0.0 if (line in CHORUS and boss != 'hadean') or len(norm_words(text)) <= 1 and norm_words(text)[0] in norm_words(heard) else wer(text, heard)
         pace = t['seconds'] / words
         # the clone sometimes begins by repeating its reference recording (Ignis: "I see you...")
-        hn = ' '.join(norm_words(t['heard']))
+        hn = ' '.join(norm_words(heard))
         leak = any(hn.startswith(' '.join(norm_words(l))) for l in LEAKS_BY.get(boss, ()) if l != 'you') and not any(' '.join(norm_words(text)).startswith(' '.join(norm_words(l))) for l in LEAKS_BY.get(boss, ()) if l != 'you')
         # slow is right for him (0.45-0.75 s a word); a take that drags past a second a word has lost the line
         slow = max(0.0, pace - 0.95) + max(0.0, 0.32 - pace)
@@ -980,7 +1058,7 @@ def pick_take(boss, line, info):
             score += 0.35 if '!' in t['heard'] else 0.0     # a line directed to be shouted: the take that was shouted
         elif '!' in t['heard'] and MOOD[boss][line] not in ('power', 'roar', 'wrath', 'm_roar', 'm_wrath', 's_rise', 's_fear'):
             score -= 0.35          # he never raises his voice: a take Whisper heard exclaimed is a shout
-        cands.append((bool(clipped(y)) or bool(leak), round(min(err, 0.6) * 5) / 5, -score, t['k']))
+        cands.append(((take_clipped(boss, line, t) if padded(boss, line) else bool(clipped(y))) or bool(leak), round(min(err, 0.6) * 5) / 5, -score, t['k']))
     if not cands:
         return None
     return min(cands)[-1]
@@ -1268,7 +1346,7 @@ def clone_modal(boss, lines, meta, meta_path):
                         f.write(t['wav'])
                     meta[line]['takes'] = [x for x in meta[line]['takes'] if x['k'] != k] + [
                         {'k': k, 'heard': t['heard'], 'seconds': round(t['seconds'], 2), 'sim': t.get('sim'), 'conf': t.get('conf', 1.0),
-                         'minconf': t.get('minconf', 1.0)}]
+                         'minconf': t.get('minconf', 1.0), 'words': t.get('words')}]
                 print('%-14s %d takes: %s' % (line, len(takes), ' | '.join(t['heard'] for t in takes[:3])), flush=True)
                 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1)
 
@@ -1336,9 +1414,10 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         take_more(todo + extra)
     if not build_only:
         # a line none of whose takes reaches its last word is taken again at once (fresh seeds), rather than built cut off
-        retry = [l for l in lines if meta.get(l, {}).get('takes') and not any(complete_take(boss, l, t) for t in meta[l]['takes'])]
+        # nor one whose every take that does reach it stops dead inside its last sound (clipped): the clone's commonest fault
+        retry = [l for l in lines if meta.get(l, {}).get('takes') and not any(complete_take(boss, l, t) and not take_clipped(boss, l, t) for t in meta[l]['takes'])]
         if retry:
-            print('%s: no take reaches the end of %s: taking them again' % (boss, ', '.join(retry)))
+            print('%s: no take says %s to the end without cutting it off: taking them again' % (boss, ', '.join(retry)))
             take_more(retry)
     for line in lines:
         # a line family can have its own treatment: VOICES['<boss>:<prefix>'] over the boss's
@@ -1366,6 +1445,13 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         want, got = norm_words(speakable_clone(LINES[boss][line])), norm_words(heard)
         if v.get('filler') or not (want and got and same_word(want[0], got[0])):
             y = cut_lead_burst(y, CLONE_SR)
+        if padded(boss, line):
+            t0 = next(t for t in info['takes'] if t['k'] == k)
+            cut = cut_pad(y, CLONE_SR, t0.get('words'), len(norm_words(LINES[boss][line])))
+            if cut is None:
+                print('%-6s %-14s take %d: no pad to cut at' % (boss, line, k))
+                continue
+            y = cut
         y = ring_out(y, CLONE_SR)               # said to the end, then let to die away, not cut off (the user, 2026-10-09): every
                                                 # line now, it was once only some of Helvar's, and any line could end hard
         y = trim(y, CLONE_SR)

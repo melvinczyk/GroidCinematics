@@ -15,6 +15,25 @@ public interface CineScript {
     @Nullable
     Shot shot(SceneCtx c);
 
+    /**
+     * The camera at this exact frame ({@code partial} between ticks), or null to use {@link #shot}. A script that answers places the camera every
+     * frame from its own path (as ReplayMod's camera paths do), so a fast spiral or whip is as smooth as the frame rate, never stepped at 20 a second.
+     */
+    @Nullable
+    default Shot frameShot(SceneCtx c, float partial) {
+        return null;
+    }
+
+    /** The world's own mobs (and other players) are not drawn while this is true: the scene's client-only actors are the only bodies on the stage. */
+    default boolean hideMobs(SceneCtx c) {
+        return false;
+    }
+
+    /** Whether this living thing of the world is hidden now ({@link #hideMobs} for all of them, unless a scene keeps some: its staged cast). */
+    default boolean hides(SceneCtx c, net.minecraft.world.entity.Entity e) {
+        return hideMobs(c);
+    }
+
     /** Once per scene tick, in order (ticks missed to lag are caught up): cues for sounds, particles, flashes, shakes. */
     default void tick(SceneCtx c, int t) {}
 
@@ -39,7 +58,12 @@ public interface CineScript {
     default void end(SceneCtx c) {}
 
     /**
-     * {@code k}: 0 the world's own fog, 1 fully this one: closing in to {@code far} blocks, in colour r g b.
+     * {@code k}: 0 the world's own fog, 1 fully this one: closing in to {@code far} blocks, in colour r g b; {@code near} where it begins
+     * (below 0: a tenth of {@code far}), so a subject can stand clear just in front of a wall of dark.
      */
-    record Fog(float k, float far, float r, float g, float b) {}
+    record Fog(float k, float far, float r, float g, float b, float near) {
+        public Fog(float k, float far, float r, float g, float b) {
+            this(k, far, r, g, b, -1);
+        }
+    }
 }

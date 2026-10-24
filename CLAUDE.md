@@ -20,6 +20,11 @@ Repo `github.com/melvinczyk/GroidCinematics`, branch `master`, version `gradle.p
 - Do not invent lore unless asked but if you are asked you must reference the lore bible. Canon is `lore/GROID_LORE_BIBLE.md` (read it when a task touches story or dialogue) and the mods' own dialogue.
 - Small, targeted changes; follow the existing pattern next to the code you touch. Do not rewrite working code without a reason.
 - No music during scenes. Generated voice/timing data is regenerated with `tools/gen_voice.py`, never hand-edited (Modal: one container, L4, few takes).
+- **Cloned voices cut off the last word.** The clone (Qwen3-TTS) stops generating inside the final syllable of almost every take: the
+  spectrogram ends on a hard vertical edge. A trailing "..." does not fix it and an end-of-file level check is fooled by zero padding.
+  Fix: put every new line in `PADDED` in `tools/gen_voice.py`. It is spoken with " Hmm." after it, and `cut_pad` cuts in the first 150 ms of
+  silence after Whisper's end of the line's last word (so a final plosive's release survives). Verify by eye with a spectrogram of the
+  built `.ogg`: the last word must decay into silence.
 - Do not kill arbitrary Java processes; find the dev client's PID first. Delete sync-conflict copies (`X 2.java`) before building.
 
 ## Layout
@@ -29,7 +34,7 @@ Repo `github.com/melvinczyk/GroidCinematics`, branch `master`, version `gradle.p
 `compat/<mod>`. Commands: operators `/groid scene|boss|wisp|helvar|world`, players `/wisp`; never add a root (`docs/COMMANDS.md`).
 
 Docs: `docs/RESTRUCTURE_STATUS.md` (layout, what is left to clean), `docs/boss.md` + `docs/*_CINEMA.md` (bosses), `docs/world_mechanics.md`,
-`docs/post_enforcer.md`, `docs/HELVAR_ENDGAME.md` (Helvar's world), `docs/wisp_*.md` (the Wisp), `docs/ARMOR_POWERS.md`, `docs/proposals/` (not built).
+`docs/post_enforcer.md`, `docs/HELVAR_ENDGAME.md` (Helvar's world), `docs/HELVAR_OPENING.md` (Reign of Helvar's opening titles), `docs/wisp_*.md` (the Wisp), `docs/ARMOR_POWERS.md`, `docs/proposals/` (not built).
 Record decisions there, not here.
 
 ## Build and test

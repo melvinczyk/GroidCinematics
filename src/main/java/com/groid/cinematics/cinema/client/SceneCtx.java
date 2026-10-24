@@ -38,6 +38,8 @@ public final class SceneCtx {
         duration = m.duration();
         seed = m.seed();
         subjectId = m.subject();
+        // where the server says the scene is now: the clock runs on from there in client ticks
+        clock = m.elapsed();
     }
 
     public Minecraft mc() {
@@ -47,6 +49,7 @@ public final class SceneCtx {
     /** The scene's tick now (0 at its start). */
     public int t() {
         if (clock == Integer.MIN_VALUE) {
+            // (only for a context made without the server's tick)
             var level = Minecraft.getInstance().level;
             if (level == null) return 0;
             clock = (int) (level.getGameTime() - start);

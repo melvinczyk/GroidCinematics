@@ -89,6 +89,14 @@ public final class HelvarCommands {
         // the War Tableau: his whole host at war round a throne, built where the player looks, for panoramas
         h.then(Commands.literal("tableau").executes(ctx -> HelvarTableau.play(ctx.getSource()))
                 .then(Commands.literal("clear").executes(ctx -> HelvarTableau.clear(ctx.getSource()))));
+        // Reign of Helvar's opening titles, one part at a time where it is run (docs/HELVAR_OPENING.md)
+        var opening = Commands.literal("opening");
+        for (HelvarOpening.Part part : HelvarOpening.Part.values()) {
+            String w = part.name().toLowerCase(java.util.Locale.ROOT);
+            opening.then(Commands.literal(w).executes(ctx -> HelvarOpening.play(ctx.getSource(), part, false))
+                    .then(Commands.literal("here").executes(ctx -> HelvarOpening.play(ctx.getSource(), part, true))));
+        }
+        h.then(opening);
         root.then(h);
     }
 }
