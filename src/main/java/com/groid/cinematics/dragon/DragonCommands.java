@@ -1,5 +1,6 @@
 package com.groid.cinematics.dragon;
 
+import com.groid.cinematics.compat.betterendisland.EndIslandCompat;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -23,6 +24,12 @@ final class DragonCommands {
         var d = Commands.literal("dragon");
         d.then(Commands.literal("state").executes(ctx -> run(ctx, b -> say(ctx, "dragon " + b.stage + " phase " + b.phase + " middle " + b.middleDone + " move " + (b.move == null ? "-" : b.move.name)
                 + " grounded " + b.grounded + " health " + Math.round(b.dragon.getHealth()) + "/" + Math.round(b.dragon.getMaxHealth()) + " crystals " + b.crystals.alive()))));
+        d.then(Commands.literal("summon").executes(ctx -> {
+            var level = ctx.getSource().getServer().getLevel(net.minecraft.world.level.Level.END);
+            boolean ok = level != null && EndIslandCompat.loaded() && EndIslandCompat.summon(level);
+            ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(ok ? "the ritual begins" : "Better End Island is not loaded"), false);
+            return ok ? 1 : 0;
+        }));
         d.then(Commands.literal("wake").executes(ctx -> run(ctx, b -> b.wake(ctx.getSource().getPlayer()))));
         d.then(Commands.literal("begin").executes(ctx -> run(ctx, b -> {
             b.stage = DragonBrain.Stage.WAKING;

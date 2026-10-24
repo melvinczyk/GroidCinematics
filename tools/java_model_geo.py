@@ -19,6 +19,14 @@ import subprocess
 import sys
 
 
+MOJ = {('MeshDefinition', 'getRoot', False): 'm_171576_', ('PartDefinition', 'getChild', False): 'm_171597_',
+       ('CubeDeformation', 'extend', False): 'm_171469_', ('CubeListBuilder', 'create', False): 'm_171558_',
+       ('CubeListBuilder', 'texOffs', False): 'm_171514_', ('CubeListBuilder', 'mirror', True): 'm_171555_',
+       ('CubeListBuilder', 'mirror', False): 'm_171480_', ('CubeListBuilder', 'addBox', False): 'm_171488_',
+       ('PartPose', 'offset', False): 'm_171419_', ('PartPose', 'offsetAndRotation', False): 'm_171423_',
+       ('PartDefinition', 'addOrReplaceChild', False): 'm_171599_', ('LayerDefinition', 'create', False): 'm_171565_'}
+
+
 def javap():
     for p in sorted(glob.glob(r'C:\Program Files\*\jdk-17*\bin\javap.exe')) + ['javap']:
         if p == 'javap' or os.path.exists(p):
@@ -74,6 +82,7 @@ def run(code):
         elif op.startswith('invoke'):
             sig = comment.split(' ', 1)[1]
             name, args = sig.split(':', 1)[0], sig.split('(', 1)[1].split(')', 1)[0]
+            name = MOJ.get((name.rsplit('.', 1)[0].rsplit('/', 1)[-1], name.rsplit('.', 1)[-1], args == 'Z'), None) and name.rsplit('.', 1)[0] + '.' + MOJ[(name.rsplit('.', 1)[0].rsplit('/', 1)[-1], name.rsplit('.', 1)[-1], args == 'Z')] or name  # a dev (Mojang-named) build
             if name.endswith('MeshDefinition."<init>"'):
                 stack.pop(); stack.pop()
                 stack.append({'part': None})

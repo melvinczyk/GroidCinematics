@@ -64,6 +64,7 @@ final class DragonCrystals {
     private final DragonBrain b;
     private final List<Pillar> pillars = new ArrayList<>();
     private boolean scanned;
+    private int scans;
 
     DragonCrystals(DragonBrain b) {
         this.b = b;
@@ -82,8 +83,9 @@ final class DragonCrystals {
             double gy = b.groundY(foot.x, foot.z);
             Vec3 sigil = new Vec3(foot.x, Double.isNaN(gy) ? b.home.y : gy, foot.z);
             int tier = byHeight.indexOf(s) < spikes.size() / 2 ? 1 : 2;
-            Pillar p = new Pillar(i, top, sigil, tier);
             EndCrystal c = crystalAt(top);
+            // the crystal's own place (Better End Island floats it at its own height over each pillar)
+            Pillar p = new Pillar(i, c != null ? c.position() : top, sigil, tier);
             if (c != null) p.crystal = c.getUUID();
             else p.diedAt = b.level.getGameTime() - REGROW / 2;
             pillars.add(p);
@@ -147,6 +149,12 @@ final class DragonCrystals {
         if (!scanned) {
             if (b.level.getGameTime() % 20 != 0) return;
             scan();
+            // the pillars are not all up yet (a ritual still raising them): look again
+            if (alive() < pillars.size() / 2 && ++scans < 15) {
+                scanned = false;
+                pillars.clear();
+                return;
+            }
         }
         long now = b.level.getGameTime();
         for (Pillar p : pillars) {

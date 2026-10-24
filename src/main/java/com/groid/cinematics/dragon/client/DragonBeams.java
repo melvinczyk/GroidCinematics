@@ -108,6 +108,7 @@ public final class DragonBeams {
             pose.translate(from.x - cam.x, from.y - cam.y, from.z - cam.z);
             pose.mulPose(Axis.YP.rotation((float) Math.atan2(d.x, d.z)));
             pose.mulPose(Axis.XP.rotation((float) -Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))));
+            pose.mulPose(Axis.ZP.rotationDegrees(45F));
             DragonBeamDraw.draw(pose, source, b.width * (0.4F + 0.6F * open), len, mc.level.getGameTime() + partial, open);
             pose.popPose();
         }

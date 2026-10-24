@@ -241,7 +241,7 @@
 1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
-1	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
+2	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	 facing ~ ~22 ~
 1	 facing ~ ~30 ~
 1	 falls. Good fight.
@@ -954,7 +954,7 @@
 1	.part
 4	.passive
 1	.pdb
-80	.png
+82	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1434,6 +1434,7 @@
 1	Beds are brilliant. I never get one.
 1	Best light-to-human ratio in the whole pack, this.
 2	BestLife
+1	Better End Island is not loaded
 1	Better now that someone's talking to me.
 1	Better? That'll fade in a minute.
 1	BielGGInfinitySpell
@@ -1453,7 +1454,7 @@
 1	Blend color
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
 32	Body
-52	Body2
+53	Body2
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
 1	Boots on the road, %s of here. A lot of them. Wear something thick.
@@ -4672,6 +4673,7 @@
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[dragon] 
 1	[dragon] adopted {} ({}, phase {}), home {}
+1	[dragon] called by Better End Island's ritual: waking it
 1	[dragon] could not add the dragon's phase; the vanilla fight stays
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
@@ -4830,7 +4832,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-26	_
+27	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5639,7 +5641,7 @@
 5	believer
 4	bell_ringer
 1	below
-14	benstitans
+15	benstitans
 1	benstitans:dagonzilla_charge_almost_complete
 1	benstitans:dagonzilla_charge_normal
 1	benstitans:dagonzilla_idle
@@ -5667,7 +5669,7 @@
 1	better
 1	better fishing loot.
 1	better_minoshroomtaur
-1	betterendisland
+2	betterendisland
 1	between us
 1	between_quick_slash_north_to_north_west
 1	between_quick_slash_northwest_to_west
@@ -5693,7 +5695,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-13	bite
+14	bite
 9	black
 1	black_star_cascade
 3	black_sun_collapse
@@ -6045,7 +6047,7 @@
 1	cast_light
 2	caster
 1	cat
-17	cataclysm
+18	cataclysm
 2	cataclysm:abyss_blast_only_charge
 2	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
@@ -6815,14 +6817,18 @@
 4	dragon_fly
 1	dragon_health
 1	dragon_move_
+1	dragon_ritual_
 3	dragon_swipe
 1	dragon_void
 4	dragon_volley
 1	dragon_wake_range
 1	dragon_waking
+1	dragon_wing_
 1	dragonclips
 1	dragonmoves
+1	dragonritual
 1	dragonwake
+1	dragonwings
 3	draw
 2	drawer
 1	draws
@@ -6935,12 +6941,14 @@
 2	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
 8	effect give @s minecraft:night_vision 100000 0 true
+4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
 22	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
 50	effect give @s minecraft:resistance 100000 4 true
+1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
 2	effect give @s minecraft:water_breathing 100000 0 true
@@ -7085,7 +7093,7 @@
 1	erase waypoint
 2	erm
 1	erupt
-4	eruption
+5	eruption
 1	es
 2	escort
 1	escourt
@@ -7123,7 +7131,8 @@
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 10	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
-2	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
+1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
@@ -7372,7 +7381,7 @@
 1	floor
 1	flower
 1	flowers
-12	fly
+13	fly
 2	flyIntoWall
 1	focus
 3	follow
@@ -7504,9 +7513,10 @@
 1	gamerule doDaylightCycle true
 72	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
+1	gamerule logAdminCommands false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
-18	gamerule sendCommandFeedback false
+19	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -7747,7 +7757,7 @@
 4	grave_construct
 1	gravel
 1	graves
-4	gravity_well
+5	gravity_well
 1	gray
 3	great
 1	great job
@@ -7798,10 +7808,11 @@
 1	groid dagon topple
 1	groid dawn
 1	groid dragon begin
-1	groid dragon clip 
+2	groid dragon clip 
 1	groid dragon move 
 1	groid dragon sleep
-1	groid dragon state
+2	groid dragon state
+2	groid dragon summon
 1	groid eye banners 0
 1	groid eye banners 5
 1	groid eye banners 8
@@ -8092,9 +8103,9 @@
 1	groidcinematics_wisp_unknown.log
 1	groove
 4	ground
-10	ground_breath
+12	ground_breath
 2	ground_fire
-7	ground_idle
+8	ground_idle
 1	grow
 3	growl
 1	grub
@@ -9177,7 +9188,7 @@
 2	lean
 2	lean_in
 2	lean_out
-12	leap
+13	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -11134,9 +11145,9 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-30	roar
+32	roar
 1	roar_teleport
-4	roar_volley
+5	roar_volley
 39	roaring
 1	roaring.dark
 3	roaring:
@@ -11237,6 +11248,7 @@
 1	rumour_
 4	run
 1	run along
+5	rune_wall
 1	runefused_gem
 3	rung
 3	runic
@@ -11500,7 +11512,7 @@
 1	shulk her
 3	shulker
 1	shulker_mimic
-4	shulker_volley
+5	shulker_volley
 1	shush
 1	shut
 1	shut it
@@ -11539,7 +11551,7 @@
 1	skeletosaurus
 1	skor
 1	skyWheel
-6	sky_lance
+7	sky_lance
 14	slam
 1	slam_charge
 7	slash
@@ -11557,7 +11569,7 @@
 1	slow
 1	slow danc
 1	slow fall
-8	smack
+9	smack
 6	small
 9	smash
 2	smashAt
@@ -11571,7 +11583,7 @@
 6	snap
 1	snap a photo
 1	snap a picture
-8	snatch
+9	snatch
 1	snd
 1	sneak + right-click
 1	sned
@@ -11699,7 +11711,6 @@
 1	spot 
 1	spotlight
 1	spreadplayers 16 0 0 1 false @s
-1	spreadplayers 24 0 0 1 false @s
 1	sprint
 1	spruce_sapling
 1	spun
@@ -11777,7 +11788,7 @@
 1	stick around
 2	still
 2	stock me up
-23	stomp
+24	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -11849,7 +11860,7 @@
 1	story/enter_the_nether
 2	stove
 1	stow
-4	strafe
+5	strafe
 1	stray_summoner_scroll
 5	streak
 3	strength
@@ -11881,7 +11892,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-3	summon
+4	summon
 1	summon 
 2	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -12036,7 +12047,7 @@
 2	tag
 1	tag that
 1	tagging
-13	tail
+14	tail
 6	tail1
 3	tail2
 1	tail3
@@ -12267,6 +12278,7 @@
 1	the old one
 1	the reason i (?:keep playing|play|log on)
 1	the rite was broken
+1	the ritual begins
 1	the stuff you brought
 1	the village
 2	the village at 
@@ -12531,9 +12543,12 @@
 1	tp @s 26.5 -50 18.5 facing 8.5 -56 0.5
 2	tp @s 26.5 -50 18.5 facing 8.5 -58 0.5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
+2	tp @s 30 78 12 facing 0 64 0
+1	tp @s 30 78 12 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	tp @s 30.5 -48 14.5 facing 8.5 -59 0.5
 2	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
 1	tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5
+1	tp @s 34 82 24 facing 0 70 0
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
 1	tp @s 45 75 0
@@ -12837,10 +12852,11 @@
 2	voicechat
 2	void
 1	void worm
-4	void_beam
+5	void_beam
 1	void_guardian
 1	void_hunter
-4	void_meteors
+5	void_meteors
+5	void_nova
 4	void_worm
 6	volley
 4	vomitEnd
@@ -13262,7 +13278,7 @@
 1	wing_left3
 1	wing_right2
 1	wing_right3
-2	wing_stretch
+3	wing_stretch
 1	wings
 1	wins
 4	wip
@@ -13953,15 +13969,18 @@
 1	|what(?:s| is) (?:the )?threat(?: level)?)$
 1	}
 2	~
+1	~ ~-4 ~-28
 2	~ ~15 ~-20
 2	~ ~20 ~-10
 1	~ ~20 ~-20
 1	~ ~20 ~30
+1	~ ~26 ~2
 1	~ ~30 ~
 2	~ ~35 ~25
 1	~ ~5 ~25
 1	~ ~5 ~30
 1	~-100 ~20 ~-100
+1	~-28 ~8 ~
 1	~-40 ~40 ~50
 1	~-49 ~15 ~24
 2	~-50 ~30 ~45
@@ -13977,6 +13996,7 @@
 1	~120 ~80 ~150
 1	~14 ~30 ~63
 1	~140 ~40 ~0
+1	~28 ~8 ~
 1	~38 ~30 ~31
 1	~40 ~12 ~30
 2	~45 ~25 ~50

@@ -5,7 +5,9 @@ import com.groid.cinematics.dragon.client.model.DragonClipsLook;
 import com.groid.cinematics.dragon.client.model.DragonClipsWalk;
 import com.groid.cinematics.dragon.client.model.DragonModel;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -41,7 +43,8 @@ public final class DragonAnimState {
         clip("smack", DragonClips.Smack);
         clip("tower_attack", DragonClips.Towerattack);
         clip("roar", DragonClips.Roar);
-        clip("slide", DragonClips.Slide);
+        // bbv's slide carries the model 2,200 units away (its teleport): the leap moves the body itself, so the clip keeps only the crouch and lunge
+        clip("slide", tame(DragonClips.Slide, "Body2", 30F));
         clip("tail", DragonClips.Tailwip);
         clip("bite", DragonClips.Bite);
         clip("ground_breath", DragonClips.Groundbreath);
@@ -58,6 +61,24 @@ public final class DragonAnimState {
     }
 
     private DragonAnimState() {}
+
+    /** {@code def} with the position keys of {@code bone} held within {@code max} of its rest. */
+    private static AnimationDefinition tame(AnimationDefinition def, String bone, float max) {
+        AnimationDefinition.Builder b = AnimationDefinition.Builder.withLength(def.lengthInSeconds());
+        if (def.looping()) b.looping();
+        def.boneAnimations().forEach((name, channels) -> {
+            for (AnimationChannel c : channels) {
+                Keyframe[] keys = c.keyframes();
+                if (name.equals(bone) && c.target() == AnimationChannel.Targets.POSITION) {
+                    keys = java.util.Arrays.stream(keys).map(k -> new Keyframe(k.timestamp(), new org.joml.Vector3f(
+                            net.minecraft.util.Mth.clamp(k.target().x(), -max, max), net.minecraft.util.Mth.clamp(k.target().y(), -max, max),
+                            net.minecraft.util.Mth.clamp(k.target().z(), -max, max)), k.interpolation())).toArray(Keyframe[]::new);
+                }
+                b.addAnimation(name, new AnimationChannel(c.target(), keys));
+            }
+        });
+        return b.build();
+    }
 
     private static void clip(String name, AnimationDefinition def) {
         CLIPS.put(name, def);

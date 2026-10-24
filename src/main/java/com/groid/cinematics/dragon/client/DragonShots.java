@@ -11,7 +11,7 @@ import net.minecraft.client.CameraType;
  */
 public final class DragonShots {
     static final String[] CLIPS = {"ground_idle", "fly", "fire_fly", "go_dive", "dive", "latch", "breath_mid", "ground_fire", "stomp", "walk", "walk_up", "smack", "tower_attack", "roar", "slide", "tail", "bite", "ground_breath", "cutscene", "look_down", "walk_new", "flinch", "land", "crouch_takeoff", "collapsed", "shake_off", "look_around", "sniff", "wing_stretch", "growl"};
-    static final String[] MOVES = {"smack", "stomp", "tail", "bite", "leap", "roar_volley", "ground_breath", "void_beam", "eruption", "tail_spin", "wing_gust", "takeoff", "strafe", "dive_bomb", "sky_lance", "snatch", "shulker_volley", "void_meteors", "gravity_well", "pillar_latch", "middle_breath", "final_dive"};
+    static final String[] MOVES = {"smack", "stomp", "tail", "bite", "leap", "roar_volley", "ground_breath", "void_beam", "eruption", "tail_spin", "wing_gust", "takeoff", "strafe", "dive_bomb", "sky_lance", "snatch", "shulker_volley", "void_meteors", "gravity_well", "pillar_latch", "middle_breath", "final_dive", "void_nova", "rune_wall"};
 
     private DragonShots() {}
 
@@ -25,11 +25,24 @@ public final class DragonShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "gamerule logAdminCommands false");
             AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision infinite 0 true");
             AutoShot.cmd(p, "execute in minecraft:the_end run tp @s 70 90 0");
             return true;
         });
         AutoShot.wait(300);
+        if (AutoShot.mode().equals("dragonritual")) {
+            ritual();
+            return;
+        }
+        // Better End Island: there is no dragon until its ritual has run
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid dragon summon");
+            return true;
+        });
+        AutoShot.wait(700);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=minecraft:enderman]");
             AutoShot.cmd(p, "groid dragon sleep");
@@ -41,6 +54,7 @@ public final class DragonShots {
             case "dragonclips" -> clips();
             case "dragonwake" -> wake();
             case "dragonmoves" -> moves();
+            case "dragonwings" -> wings();
             default -> {}
         }
     }
@@ -69,6 +83,57 @@ public final class DragonShots {
                 AutoShot.wait(i == 0 ? 8 : 14);
                 AutoShot.step((mc, p) -> {
                     AutoShot.grab(mc, "dragon_clip_" + c + "_" + n + ".png");
+                    return true;
+                });
+            }
+        }
+    }
+
+    /** Better End Island's summoning ritual, then the dragon's waking out of it, from the island's edge. */
+    private static void ritual() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision infinite 0 true");
+            AutoShot.cmd(p, "groid dragon summon");
+            return true;
+        });
+        for (int i = 0; i < 24; i++) {
+            final int n = i;
+            AutoShot.wait(40);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s 34 82 24 facing 0 70 0");
+                AutoShot.cmd(p, "groid dragon state");
+                return true;
+            });
+            AutoShot.wait(3);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "dragon_ritual_" + n + ".png");
+                return true;
+            });
+        }
+    }
+
+    /** The wings close up, lit, from above and both sides, on the fly and wing_stretch stances. */
+    private static void wings() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision infinite 0 true");
+            return true;
+        });
+        String[] views = {"~ ~26 ~2", "~-28 ~8 ~", "~28 ~8 ~", "~ ~-4 ~-28"};
+        for (String c : new String[] {"fly", "wing_stretch", "ground_idle"}) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid dragon clip " + c);
+                return true;
+            });
+            AutoShot.wait(30);
+            for (int v = 0; v < views.length; v++) {
+                final int n = v;
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s " + views[n] + " facing entity @e[type=minecraft:ender_dragon,limit=1] eyes");
+                    return true;
+                });
+                AutoShot.wait(4);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "dragon_wing_" + c + "_" + n + ".png");
                     return true;
                 });
             }
@@ -112,14 +177,17 @@ public final class DragonShots {
     private static void moves() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamemode creative");
-            AutoShot.cmd(p, "spreadplayers 24 0 0 1 false @s");
+            AutoShot.cmd(p, "effect give @s minecraft:slow_falling infinite 0 true");
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision infinite 0 true");
+            AutoShot.cmd(p, "tp @s 30 78 12 facing 0 64 0");
             AutoShot.cmd(p, "groid dragon begin");
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
             return true;
         });
         AutoShot.wait(80);
         for (String m : MOVES) {
             AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s 30 78 12 facing 0 64 0");
                 AutoShot.cmd(p, "groid dragon move " + m);
                 return true;
             });
@@ -127,7 +195,7 @@ public final class DragonShots {
                 final int n = i;
                 AutoShot.wait(24);
                 AutoShot.step((mc, p) -> {
-                    AutoShot.cmd(p, "execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes");
+                    AutoShot.cmd(p, "tp @s 30 78 12 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes");
                     return true;
                 });
                 AutoShot.wait(2);

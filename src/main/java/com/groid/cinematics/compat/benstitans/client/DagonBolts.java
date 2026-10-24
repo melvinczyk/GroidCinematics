@@ -5,6 +5,7 @@ import com.groid.cinematics.core.titan.client.TitanBolts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mcreator.benstitans.DagonzillaEntity;
 import net.mcreator.benstitans.DagonzillaEvolvedEntity;
+import net.mcreator.benstitans.DagonzillaEvolvedRegistry;
 import net.mcreator.benstitans.DagonzillaEvolvedRenderer;
 import net.mcreator.benstitans.DagonzillaRenderer;
 import net.minecraft.client.Minecraft;
@@ -43,6 +44,20 @@ public final class DagonBolts {
     @SuppressWarnings("removal")
     private static ResourceLocation rl(String path) {
         return new ResourceLocation("benstitans", path);
+    }
+
+    private static DagonzillaEvolvedEntity loan;
+
+    /**
+     * Evolved Dagonzilla's own beam, drawn for something that is not it (the Ender Dragon's breath, its crystals' bolts): its renderer only reads
+     * the entity's age, so a Dagonzilla that never joins the world stands in. Along +Z of the pose, as {@link TitanBolts} places it.
+     */
+    public static void drawLoaned(PoseStack pose, MultiBufferSource source, float time, float width, float length) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) return;
+        if (loan == null || loan.level() != level) loan = new DagonzillaEvolvedEntity(DagonzillaEvolvedRegistry.DAGONZILLAEVOLVED, level);
+        loan.tickCount = (int) time;
+        draw(loan, pose, source, time - (int) time, width, length);
     }
 
     private static void draw(Entity by, PoseStack pose, MultiBufferSource source, float partial, float width, float length) {

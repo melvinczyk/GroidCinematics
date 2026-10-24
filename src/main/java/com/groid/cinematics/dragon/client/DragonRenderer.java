@@ -59,9 +59,9 @@ public final class DragonRenderer extends EntityRenderer<EnderDragon> {
             model.renderToBuffer(pose, buffers.getBuffer(RenderType.dragonExplosionAlpha(EXPLODING)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, k);
             model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityDecal(BODY)), light, overlay, 1, 1, 1, 1);
         } else {
-            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(BODY)), light, overlay, 1, 1, 1, 1);
+            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutout(BODY)), light, overlay, 1, 1, 1, 1);
             if (d.getHealth() < d.getMaxHealth() / 2.0F)
-                model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(WOUNDED)), light, overlay, 1, 1, 1, 1);
+                model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutout(WOUNDED)), light, overlay, 1, 1, 1, 1);
         }
         if (DragonAnimState.eyes(d)) model.renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(EYES)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
         pose.popPose();

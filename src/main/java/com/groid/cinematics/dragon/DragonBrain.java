@@ -2,6 +2,7 @@ package com.groid.cinematics.dragon;
 
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.compat.betterendisland.EndIslandCompat;
 import com.groid.cinematics.core.net.CineNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -114,7 +115,7 @@ public final class DragonBrain {
     }
 
     /** The dragon entered the End: it is ours from now on. */
-    static void adopt(EnderDragon d, ServerLevel level) {
+    static void adopt(EnderDragon d, ServerLevel level, boolean fresh) {
         if (BRAINS.containsKey(d) || d.isDeadOrDying()) return;
         DragonBrain b = new DragonBrain(d, level);
         BRAINS.put(d, b);
@@ -128,6 +129,11 @@ public final class DragonBrain {
         d.setMaxUpStep(2.5F);
         if (b.stage == Stage.ASLEEP) b.settle();
         else b.grounded = b.phase != AIR;
+        // Better End Island's ritual is the dragon's waking (a dragon that was not there before is one the ritual called): no sleeping on the tower
+        if (b.stage == Stage.ASLEEP && fresh && EndIslandCompat.loaded()) {
+            GroidCinematics.LOG.info("[dragon] called by Better End Island's ritual: waking it");
+            b.wake(null);
+        }
         d.getPhaseManager().setPhase(DragonPhase.PHASE);
         GroidCinematics.LOG.info("[dragon] adopted {} ({}, phase {}), home {}", d.getId(), b.stage, b.phase, b.home);
     }
@@ -260,7 +266,11 @@ public final class DragonBrain {
                 DragonMoves.Move was = move;
                 move = null;
                 was.end();
-                if (move == null) rest = restTicks();
+                if (move == null) {
+                    DragonMoves.Move next = DragonMoves.follow(this, was);
+                    if (next != null) start(next);
+                    else rest = restTicks();
+                }
             }
             return;
         }
@@ -349,12 +359,12 @@ public final class DragonBrain {
 
     int restTicks() {
         if (phase == AIR) {
-            int base = middleDone ? 60 + level.random.nextInt(140) : 100 + level.random.nextInt(260);
+            int base = middleDone ? 20 + level.random.nextInt(70) : 40 + level.random.nextInt(110);
             return enraged() ? base / 2 : base;
         }
         // bbv's ground cooldown is 80 ticks; it shortens as it weakens
         float hp = dragon.getHealth() / dragon.getMaxHealth();
-        int base = lastStand() ? 25 : phase == FINAL && hp < 0.25F ? 45 : phase == FINAL ? 60 : 80;
+        int base = lastStand() ? 10 : phase == FINAL && hp < 0.25F ? 25 : phase == FINAL ? 35 : 50;
         return enraged() ? base * 2 / 3 : base;
     }
 

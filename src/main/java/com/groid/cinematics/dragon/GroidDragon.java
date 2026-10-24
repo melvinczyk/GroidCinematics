@@ -34,10 +34,12 @@ public final class GroidDragon {
     }
 
     private static void onJoin(EntityJoinLevelEvent e) {
-        if (e.getEntity() instanceof EnderDragon d && e.getLevel() instanceof ServerLevel level && level.dimension() == Level.END && DragonBrain.enabled())
+        if (e.getEntity() instanceof EnderDragon d && e.getLevel() instanceof ServerLevel level && level.dimension() == Level.END && DragonBrain.enabled()) {
+            boolean fresh = !e.loadedFromDisk();
             level.getServer().execute(() -> {
-                if (d.isAlive() && d.level() == level) DragonBrain.adopt(d, level);
+                if (d.isAlive() && d.level() == level) DragonBrain.adopt(d, level, fresh);
             });
+        }
     }
 
     private static void onLeave(EntityLeaveLevelEvent e) {

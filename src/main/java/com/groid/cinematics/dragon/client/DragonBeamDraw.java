@@ -7,11 +7,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraftforge.fml.ModList;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * The dragon's void beam, drawn along +Z from the pose's origin: a hot white-violet core and a wide violet glow round it, both made of the
+ * The dragon's void beam: Evolved Dagonzilla's own beam when Ben's Titans is there, else (below) drawn along +Z from the pose's origin: a hot white-violet core and a wide violet glow round it, both made of the
  * beacon's scrolling beam texture, so it reads as light pouring out (the breath beam, its pillars and the crystals' bolts).
  */
 public final class DragonBeamDraw {
@@ -21,6 +22,11 @@ public final class DragonBeamDraw {
 
     public static void draw(PoseStack pose, MultiBufferSource buffers, float width, float length, float time, float alpha) {
         if (length <= 0.05F || width <= 0.01F) return;
+        if (ModList.get().isLoaded("benstitans")) {
+            // the pack's own beam: Evolved Dagonzilla's, with its textures and end model
+            com.groid.cinematics.compat.benstitans.client.DagonBolts.drawLoaned(pose, buffers, time, width, length);
+            return;
+        }
         float scroll = -time * 0.12F;
         // the glow: wide, faint, translucent
         prism(pose, buffers.getBuffer(RenderType.beaconBeam(BEAM, true)), width, length, scroll * 0.6F, 150, 60, 255, (int) (110 * alpha));

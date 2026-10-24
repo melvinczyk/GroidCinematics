@@ -93,6 +93,10 @@ dependencies {
     runtimeOnly fg.deobf("local:benstitans:${benstitans_version}")
     // its model and glow, for the Drowned Father's eyes (compat/benstitans/client/DagonEyes; used only when Ben's Titans is installed)
     compileOnly fg.deobf("local:benstitans:${benstitans_version}")
+    // YUNG's Better End Island (the pack's End: its summoning ritual, pillars and podium; compat/betterendisland) and the library it needs
+    implementation fg.deobf("local:betterendisland:${betterendisland_version}")
+    runtimeOnly fg.deobf("local:yungsapi:${yungsapi_version}")
+    compileOnly fg.deobf("local:yungsapi:${yungsapi_version}")
     // Yazz's Dungeons: The Sequel (the Twisted Warden, whose armor we make): dev client only, found by registry name
     runtimeOnly fg.deobf("local:ydtwo:${ydtwo_version}")
     // Summoner Scrolls (the bearer's five spectral summons): dev client only, found by registry name
