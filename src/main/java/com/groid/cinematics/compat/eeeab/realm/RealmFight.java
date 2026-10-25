@@ -194,6 +194,13 @@ public final class RealmFight {
         return "eeeabsmobs:entity.realm_warden." + id;
     }
 
+    /** Machine sounds from the pack (EEEAB's relicrons and guardians, the Harbinger's, the Engineer's beeper); a missing mod is silent. */
+    private static final String LOCK = "eeeabsmobs:infrared_ray.target_lock", WHINE = "eeeabsmobs:entity.nameless_guardian.accumulating",
+            PULSE = "eeeabsmobs:entity.relic_observer.electric_pulse", SCOPE = "eeeabsmobs:entity.relic_annihilator.active_scope",
+            MISSILE = "eeeabsmobs:entity.relic_annihilator.launch", WINDUP = "eeeabsmobs:entity.relic_earthshaker.pre_attack",
+            BEEP = "illageandspillage:entity.engineer.beeper.beep", EMP = "cataclysm:emp_activated", MODE = "cataclysm:harbinger_mode_change",
+            SPOOL = "cataclysm:harbinger_charge_prepare", DASH = "cataclysm:harbinger_charge";
+
     private static void play(EntityRealmWarden m, Animation a) {
         m.playAnimation(a);
     }
@@ -275,6 +282,7 @@ public final class RealmFight {
         face(m, ps.get(0).position());
         play(m, EntityRealmWarden.GROUND_POUND_ANIMATION);
         sound(level, m.position(), snd("short_hum"), 2F, 0.8F);
+        sound(level, m.position(), WINDUP, 2F, 0.9F);
         List<ServerPlayer> aim = new ArrayList<>(ps);
         aim.sort(Comparator.comparingDouble(m::distanceToSqr));
         float[] fan = mad ? new float[]{-20, 0, 20} : new float[]{0};
@@ -308,6 +316,8 @@ public final class RealmFight {
         double r = mad ? 11 : 9;
         EntityTelegraph.spawn(level, c.add(0, 0.1, 0), CHARGE, BLUE, (float) r);
         sound(level, c, snd("hum"), 3F, 0.7F);
+        sound(level, c, MODE, 3F, 0.9F);
+        at(s, now + 6, () -> sound(level, c, WHINE, 4F, 0.9F));
         for (long t = now; t < now + CHARGE; t += 2) {
             long tt = t;
             at(s, t, () -> {
@@ -329,6 +339,7 @@ public final class RealmFight {
     private static void discharge(ServerLevel level, EntityRealmWarden m, Vec3 c, double r, float turn, boolean mad) {
         sound(level, c, snd("shock"), 4F, 0.9F);
         sound(level, c, snd("blast"), 3F, 0.8F);
+        sound(level, c, EMP, 4F, 0.9F);
         EntityCameraShake.cameraShake(level, c, 30F, 0.25F, 0, 18);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y + 1, c.z, 120, r * 0.4, 1, r * 0.4, 0.6);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + 0.5, c.z, 1, 0, 0, 0, 0);
@@ -365,6 +376,7 @@ public final class RealmFight {
         for (int i = 0; i < n; i++) {
             ServerPlayer p = pool.remove(level.random.nextInt(pool.size()));
             p.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARK + 10, 0, false, false));
+            sound(level, p.position(), LOCK, 2F, 1F);
             for (long t = now; t < now + MARK; t += 3) {
                 long tt = t;
                 at(s, t, () -> {
@@ -372,7 +384,7 @@ public final class RealmFight {
                     float k = (tt - now) / (float) MARK;
                     ring(level, p.position(), 4.5 - 3.9 * k, ParticleTypes.ELECTRIC_SPARK);
                     level.sendParticles(ParticleInit.GUARDIAN_SPARK.get(), p.getX(), p.getY() + 1, p.getZ(), 1 + (int) (3 * k), 0.4, 0.6, 0.4, 0.02);
-                    if ((tt - now) % 18 == 0) sound(level, p.position(), snd("short_hum"), 1.6F, 0.9F + 0.8F * k);
+                    if ((tt - now) % 18 == 0 && tt > now) sound(level, p.position(), BEEP, 1.4F, 0.9F + 0.6F * k);
                 });
             }
             at(s, now + MARK, () -> {
@@ -382,6 +394,7 @@ public final class RealmFight {
                 bolt(level, from, to);
                 sound(level, to, snd("shock"), 3F, 1.2F);
                 sound(level, to, "minecraft:entity.lightning_bolt.impact", 1.5F, 1.4F);
+                sound(level, to, PULSE, 2.5F, 1.1F);
                 strike(m, p, 0.8F, true);
                 // and on to whoever stands near the bearer
                 for (LivingEntity v : foes(level, m, p.position(), 6, 3)) {
@@ -403,6 +416,8 @@ public final class RealmFight {
         int took = WIND + RUSH + 12;
         pin(m, s, now, took);
         sound(level, m.position(), snd("short_hum"), 2F, 0.9F);
+        sound(level, m.position(), SPOOL, 3F, 0.9F);
+        at(s, now + WIND / 2, () -> sound(level, m.position(), LOCK, 3F, 0.9F));
         Vec3[] dir = {flat(p.position().subtract(m.position()))};
         double speed = mad ? 1.6 : 1.35;
         double len = speed * RUSH;
@@ -427,6 +442,7 @@ public final class RealmFight {
         at(s, now + WIND, () -> {
             sound(level, m.position(), snd("launch"), 2.5F, 1F);
             sound(level, m.position(), snd("whoosh"), 2F, 0.7F);
+            sound(level, m.position(), DASH, 3F, 1F);
         });
         for (long t = now + WIND; t < now + WIND + RUSH; t++) {
             at(s, t, () -> {
@@ -460,6 +476,8 @@ public final class RealmFight {
         pin(m, s, now, 36);
         face(m, ps.get(0).position());
         sound(level, m.position(), snd("hum"), 3F, 0.9F);
+        sound(level, m.position(), SCOPE, 3F, 1F);
+        for (ServerPlayer p : ps) sound(level, p.position(), LOCK, 1.5F, 1.1F);
         List<Vec3> marks = new ArrayList<>();
         int each = mad ? 6 : 4;
         for (ServerPlayer p : ps.subList(0, Math.min(4, ps.size()))) {
@@ -485,7 +503,7 @@ public final class RealmFight {
                 missile.shoot(up.x, up.y, up.z, 0.5F, 6F);
                 level.addFreshEntity(missile);
                 booster(level, m, 3);
-                sound(level, from, snd("launch"), 1.5F, 0.9F + level.random.nextFloat() * 0.3F);
+                sound(level, from, side == 0 ? snd("launch") : MISSILE, 1.5F, 0.9F + level.random.nextFloat() * 0.3F);
             });
         }
         return 36 + marks.size() * 2;

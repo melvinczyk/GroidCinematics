@@ -1156,8 +1156,16 @@
 1	: unknown resource 
 1	: want 16 kHz mono 16-bit
 1	:entity.immortal.
+1	:entity.nameless_guardian.accumulating
+1	:entity.nameless_guardian.creak
 1	:entity.realm_warden.
+1	:entity.relic_annihilator.active
+1	:entity.relic_annihilator.launch
 1	:entity.relic_earthshaker.electromagnetic
+1	:entity.relic_observer.attack
+1	:entity.relic_observer.electric_pulse
+1	:entity.relicron.active
+1	:infrared_ray.target_lock
 7	; 
 1	; it wasn't addressed: start with 'wisp'
 1	; the door is open to those past the Apex rule.
@@ -5093,6 +5101,7 @@
 1	alexscaves:luxtructosaurus_roar
 1	alexscaves:luxtructosaurus_stomp
 2	alexscaves:luxtructosaurus_summon
+1	alexscaves:mine_guardian_scan
 1	alexscaves:nuclear_explosion_ringing
 1	alexscaves:nuclear_explosion_rumble
 1	alexscaves:nuclear_siren
@@ -6100,13 +6109,15 @@
 2	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
 1	cataclysm:death_laser
+1	cataclysm:emp_activated
 5	cataclysm:flame_burst
-2	cataclysm:harbinger_charge_prepare
+1	cataclysm:harbinger_charge
+3	cataclysm:harbinger_charge_prepare
 1	cataclysm:harbinger_deathlaser_prepare
-1	cataclysm:harbinger_idle
-1	cataclysm:harbinger_mode_change
+2	cataclysm:harbinger_idle
+3	cataclysm:harbinger_mode_change
 2	cataclysm:harbinger_prepare
-1	cataclysm:harbinger_stun
+2	cataclysm:harbinger_stun
 1	cataclysm:ignis
 1	cataclysm:ignis_ambient
 1	cataclysm:ignis_death
@@ -6963,7 +6974,7 @@
 2	edicts
 10	eeeabsmobs
 1	eeeabsmobs:buster_gauntlet|minecraft:piston
-1	eeeabsmobs:entity.nameless_guardian.accumulating
+2	eeeabsmobs:entity.nameless_guardian.accumulating
 1	eeeabsmobs:entity.nameless_guardian.pre_pounce
 1	eeeabsmobs:entity.nameless_guardian.whoosh
 1	eeeabsmobs:entity.realm_warden.
@@ -6976,6 +6987,10 @@
 1	eeeabsmobs:entity.realm_warden.shake_ground
 1	eeeabsmobs:entity.realm_warden.shock
 1	eeeabsmobs:entity.realm_warden.whoosh
+1	eeeabsmobs:entity.relic_annihilator.active_scope
+1	eeeabsmobs:entity.relic_annihilator.launch
+1	eeeabsmobs:entity.relic_earthshaker.pre_attack
+1	eeeabsmobs:entity.relic_observer.electric_pulse
 1	eeeabsmobs:guardian_axe|minecraft:iron_axe
 1	eeeabsmobs:guardian_core|minecraft:lightning_rod
 1	eeeabsmobs:guardian_cube|minecraft:copper_block
@@ -6984,6 +6999,7 @@
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
+1	eeeabsmobs:infrared_ray.target_lock
 1	eeeabsmobs:nameless_guardian
 1	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
@@ -8843,6 +8859,7 @@
 1	ill pick it up myself
 1	ill pick up
 1	illageandspillage
+1	illageandspillage:entity.engineer.beeper.beep
 1	illuminate
 2	ily
 1	ily bro
@@ -9859,7 +9876,6 @@
 2	minecraft:block.pointed_dripstone.drip_water
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
-1	minecraft:block.redstone_torch.burnout
 2	minecraft:block.respawn_anchor.ambient
 22	minecraft:block.respawn_anchor.charge
 7	minecraft:block.respawn_anchor.deplete
@@ -11604,7 +11620,7 @@
 2	shooter
 1	shop
 2	short
-6	short_hum
+5	short_hum
 1	shoryuken
 2	shot
 5	should

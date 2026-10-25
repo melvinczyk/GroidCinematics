@@ -263,4 +263,11 @@ own (`GroidRealmPin` holds the old NoAI; released on load) and can be hit.
 | Booster Rush | turns on the farthest player (≤28), booster roars, lane drawn (tracks for the first half), charges 16 ticks, throws what it hits, stomp | faster, longer |
 | Missile Rain | red telegraphs round each player (4), the Annihilator's missiles fired off its back onto them | 6 per player |
 
+**Sound:** its own sounds plus machine sounds from the pack's other mods (silent if a mod is missing): EEEAB's `infrared_ray.target_lock`
+(lock-on beeps: the eyes, Conduction Mark, the rush lane, Missile Rain), `relicron.active` / `relic_annihilator.active` (boot), `nameless_guardian.accumulating`
+(power-up whine: booster, Overcharge) and `.creak` (servos as it rises), `relic_observer.electric_pulse` / `.attack` (conduits, arcs, the bolt),
+`relic_annihilator.active_scope` / `.launch` (missiles), `relic_earthshaker.pre_attack`; Cataclysm's Harbinger `harbinger_stun` (the first spark),
+`harbinger_idle` (dormant hum), `harbinger_mode_change`, `emp_activated` (Overcharge's discharge), `harbinger_charge_prepare` / `harbinger_charge` (Booster Rush);
+Alex's Caves `mine_guardian_scan` (the eyes scanning); Illage & Spillage's Engineer `beeper.beep` (Conduction Mark's countdown).
+
 Dev: `/groid realm wake|phase|move <lance|overcharge|mark|rush|rain>`, `./gradlew runClient -Pautoshot=realm` (its own superflat world, floor at 0 -61 0).
