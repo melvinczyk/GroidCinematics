@@ -232,3 +232,35 @@ unseen for the wake) and lets go at `release`; at the end of the summon the serv
 fountains, shock rings, soul light and ash are ours (`LuxScript`); the red sky and fog are the mod's own eruption status while it lives.
 Dev: `/groid lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
 Build jars `alexscaves-2.0.2` and `citadel-2.6.0-1.20.1` go in `libs/` (gitignored).
+
+## The Realm Warden (EEEAB's Mobs `eeeabsmobs:realm_warden`)
+
+Package `com.groid.cinematics.compat.eeeab.realm`, config `eeeabsmobs.realm_warden` (scene) and `eeeabsmobs.realm_warden_fight` (moves).
+Lore: a Builder guardian gone wrong (the bible's ✎ row); it never speaks, only its own machine voice.
+
+| Scene | Key | When |
+|---|---|---|
+| The Warden Wakes | `realm_wake` | a dormant Warden's ACTIVATE (someone within its 12 blocks), or a Warden that joined the world awake (egg, command, re-formed) when a player first comes within 40 |
+
+- **Hold:** NoAI + unhurt + inactive, turned to the nearest player, animation cleared (`RealmDirector`); at `release` the server plays the mod's
+  ACTIVATE (90 ticks: voice at 20, left fist 45, right 54, both 70) and lets it go at the end. The client puts it in ACTIVATE frame 0 from
+  `eyes` so the mod's glow fades in on the knelt pose (`DEACTIVATE_HOLD`).
+- **Look:** dead in the dark, sparks stutter over it, the Builders' conduits light in the floor and crawl in, arcs leap to its plating, the
+  booster coughs three times and catches, the eyes light, it rises; title THE REALM WARDEN / A Builder guardian, gone wrong.
+
+### The fight (`RealmFight`)
+
+One move of ours at a time between its own (when it is on the floor, between animations, not leaping), 120-180 ticks apart (70-110 in its
+second phase). All the mod's own entities: `EntitySurge`, `EntityElectromagnetic`, `EntityAnnihilatorMissile` (SPARKFERNO), `EntityTelegraph`,
+the electrified effect. Our hits are `mobAttack(Warden)` × its live attack damage (×0.8-1.1). While it charges or rushes it has no AI of its
+own (`GroidRealmPin` holds the old NoAI; released on load) and can be hit.
+
+| Move | What | Second phase |
+|---|---|---|
+| Surge Lance | ground pound; a crackling line to each of up to 3 players, then its surges race down it | a fan of 3 lines each |
+| Overcharge | blue telegraph ring (r 9), 44-tick charge, double fist slam: 16 shockwaves + everyone on the floor inside struck | r 11, a second discharge 16 ticks later, two rings of surges |
+| Conduction Mark | a player marked (glow, closing spark ring); 70 ticks later a bolt from it to them, chaining to anyone within 6 | two marked |
+| Booster Rush | turns on the farthest player (≤28), booster roars, lane drawn (tracks for the first half), charges 16 ticks, throws what it hits, stomp | faster, longer |
+| Missile Rain | red telegraphs round each player (4), the Annihilator's missiles fired off its back onto them | 6 per player |
+
+Dev: `/groid realm wake|phase|move <lance|overcharge|mark|rush|rain>`, `./gradlew runClient -Pautoshot=realm` (its own superflat world, floor at 0 -61 0).

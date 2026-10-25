@@ -22,7 +22,7 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 | `helvar ...` | Helvar's voice and bodies: `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `soulrider [near\|far]`, `palerider [near]`, `knight`, `omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
 | `regard`, `eye`, `fetching`, `dawn`, `king` | world events (no `world` prefix): `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
 
-Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `obliterator`, `paladin`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
+Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `obliterator`, `paladin`, `realm`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
 
 ## `/wisp` (players)
 

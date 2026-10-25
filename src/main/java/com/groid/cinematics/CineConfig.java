@@ -51,6 +51,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue LEVIATHAN;
     public static final ForgeConfigSpec.BooleanValue HELVAR;
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
+    public static final ForgeConfigSpec.BooleanValue REALM_WARDEN, REALM_WARDEN_FIGHT;
     public static final ForgeConfigSpec.BooleanValue LUXTRUCTOSAURUS;
     public static final ForgeConfigSpec.BooleanValue TREMORZILLA;
     public static final ForgeConfigSpec.DoubleValue TREMORZILLA_SCALE, DAGONZILLA_SCALE;
@@ -255,6 +256,8 @@ public final class CineConfig {
         b.pop();
         b.push("eeeabsmobs");
         IMMORTAL = b.comment("The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).").define("immortal", true);
+        REALM_WARDEN = b.comment("The Realm Warden: the Warden Wakes (a dormant one woken in its ruin, or one that comes into the world awake, when a player first comes near).").define("realm_warden", true);
+        REALM_WARDEN_FIGHT = b.comment("The Realm Warden's new moves between its own: Surge Lance, Overcharge, Conduction Mark, Booster Rush, Missile Rain (stronger in its second phase).").define("realm_warden_fight", true);
         b.pop();
         b.push("alexscaves");
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);
