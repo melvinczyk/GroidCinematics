@@ -167,6 +167,12 @@ public final class RealmScript implements CineScript {
         return ART + ":entity.realm_warden." + id;
     }
 
+    /** Machine sounds from the pack: EEEAB's other relicrons and guardians first, then the Harbinger's (Cataclysm) and a few others. */
+    private static final String LOCK = ART + ":infrared_ray.target_lock", BOOT = ART + ":entity.relicron.active", WAKE = ART + ":entity.relic_annihilator.active",
+            WHINE = ART + ":entity.nameless_guardian.accumulating", SERVO = ART + ":entity.nameless_guardian.creak", PULSE = ART + ":entity.relic_observer.electric_pulse",
+            ZAP = ART + ":entity.relic_observer.attack", SCAN = "alexscaves:mine_guardian_scan", STUTTER = "cataclysm:harbinger_stun", IDLE = "cataclysm:harbinger_idle",
+            MODE = "cataclysm:harbinger_mode_change";
+
     private void sparks(RandomSource rnd, Vec3 at, int n, double speed, int rgb) {
         for (int i = 0; i < n; i++) {
             double a = rnd.nextDouble() * Math.PI * 2, v = speed * (0.3 + rnd.nextDouble());
@@ -195,13 +201,14 @@ public final class RealmScript implements CineScript {
     private void cues(int t, RandomSource rnd) {
         // ---- dead: a low hum under the floor, dust
         if (t < w.release && t % 40 == 10) CineSound.at(snd("hum"), base, 2F + 3F * ramp(t, 0, w.eyes), 0.45F + 0.3F * ramp(t, 0, w.eyes));
+        if (t < w.eyes && t % 40 == 30) CineSound.at(IDLE, base, 1.5F + 2F * ramp(t, 0, w.eyes), 0.5F + 0.25F * ramp(t, 0, w.eyes));
         if (t < w.release && t % 3 == 0)
             Ember.drift(base.add((rnd.nextFloat() - 0.5) * 12, rnd.nextFloat() * 5, (rnd.nextFloat() - 0.5) * 12), new Vec3(0, -0.012, 0), "minecraft:generic_" + rnd.nextInt(8), 60, 0.2F, 0x7A7870, 0.45F);
         // ---- sparks run over the frame, stuttering
         if (t == w.spark || t == w.spark + 13 || t == w.spark + 22 || t == w.spark + 30) {
             Vec3 at = onFrame(rnd);
             CineSound.at(snd("short_hum"), at, 2F, 0.55F + rnd.nextFloat() * 0.2F);
-            CineSound.at("minecraft:block.redstone_torch.burnout", at, 1.2F, 1.4F);
+            CineSound.at(t == w.spark ? STUTTER : ZAP, at, t == w.spark ? 2F : 1.4F, 1.1F + rnd.nextFloat() * 0.2F);
             CineFx.flash(CYAN, 0.08F, 0.12F);
             sparks(rnd, at, 18, 0.12, CYAN);
         }
@@ -209,6 +216,7 @@ public final class RealmScript implements CineScript {
         if (t == w.lines) {
             CineSound.flat("minecraft:block.beacon.activate", 0.8F, 0.6F);
             CineSound.at(ART + ":entity.relic_earthshaker.electromagnetic", base, 4F, 0.6F);
+            CineSound.at(PULSE, base, 3F, 0.7F);
             CineFx.shake(base, 40, 0.15F, 12);
         }
         if (t > w.lines && t < w.arcs && t % 9 == 0) CineSound.at("minecraft:block.beacon.ambient", base, 3F, 1.4F + rnd.nextFloat() * 0.3F);
@@ -218,11 +226,13 @@ public final class RealmScript implements CineScript {
             float k = ramp(t, w.arcs, w.eyes);
             CineSound.at("minecraft:entity.lightning_bolt.impact", at, 0.6F + 0.8F * k, 1.5F + rnd.nextFloat() * 0.5F);
             if (t % 15 == 0) CineSound.at(snd("short_hum"), at, 2F, 0.8F + 0.5F * k);
+            if (t % 20 == 2) CineSound.at(PULSE, at, 2F, 0.9F + 0.4F * k);
             sparks(rnd, at, 6 + (int) (10 * k), 0.15, PALE);
             CineFx.shake(base, 30, 0.05F + 0.12F * k, 4);
         }
         // ---- the booster: three coughs of smoke, then it catches
         int ign = w.booster + 22;
+        if (t == w.booster) CineSound.at(WHINE, booster(), 4F, 0.8F);
         if (t == w.booster || t == w.booster + 8 || t == w.booster + 15) {
             CineSound.at(snd("airflow"), booster(), 2F, 0.5F);
             CineSound.at("minecraft:block.fire.extinguish", booster(), 1F, 0.6F);
@@ -231,6 +241,7 @@ public final class RealmScript implements CineScript {
         }
         if (t == ign) {
             CineSound.at(snd("launch"), booster(), 4F, 0.8F);
+            CineSound.at(ART + ":entity.relic_annihilator.launch", booster(), 3F, 0.7F);
             CineSound.flat("minecraft:item.firecharge.use", 0.8F, 0.6F);
             CineFx.shake(base, 40, 0.35F, 14);
             CineFx.flash(FLAME, 0.15F, 0.1F);
@@ -246,18 +257,24 @@ public final class RealmScript implements CineScript {
         // ---- the eyes light
         if (t == w.eyes) {
             CineSound.at(snd("hum"), eye(t), 6F, 1F);
-            CineSound.flat("minecraft:block.beacon.power_select", 0.9F, 0.7F);
+            CineSound.flat("minecraft:block.beacon.power_select", 0.6F, 0.7F);
+            CineSound.at(BOOT, eye(t), 5F, 0.9F);
+            CineSound.at(SCAN, eye(t), 3F, 1F);
             CineFx.flash(CYAN, 0.25F, 0.08F);
         }
         if (t > w.eyes && t < w.release && t % 6 == 0) CineFx.shake(base, 30, 0.05F + 0.2F * ramp(t, w.eyes, w.release), 5);
+        if (t == w.release - 8) CineSound.at(LOCK, eye(t), 4F, 1F);
         // ---- it rises (its own activation under these)
         if (t == w.release) {
             CineFx.shake(base, 60, 0.6F, 30);
             CineFx.flash(PALE, 0.35F, 0.06F);
-            CineSound.flat("minecraft:entity.iron_golem.repair", 1F, 0.4F);
+            CineSound.flat("minecraft:entity.iron_golem.repair", 0.7F, 0.4F);
+            CineSound.at(WAKE, base, 5F, 0.8F);
+            CineSound.at(MODE, base, 4F, 0.8F);
             rubble(rnd, base, 50, 0.4);
         }
         if (t == w.voice) CineSound.at(snd("voice1"), eye(t), 8F, 1F);
+        if (t == w.release + 8 || t == w.release + 32 || t == w.fistR + 8) CineSound.at(SERVO, base.add(0, 2, 0), 3F, 0.6F + rnd.nextFloat() * 0.15F);
         if (t == w.fistL || t == w.fistR) {
             Vec3 fist = fist(t == w.fistR);
             CineFx.shake(base, 70, 0.8F, 18);
