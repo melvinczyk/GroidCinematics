@@ -1,5 +1,5 @@
 500	
-619	 
+635	 
 11	  
 1	    
 1	          
@@ -349,7 +349,7 @@
 1	 messages understood in context
 1	 middle 
 1	 min ago
-7	 minecraft:air
+8	 minecraft:air
 3	 minecraft:ancient_debris
 2	 minecraft:basalt
 1	 minecraft:bedrock
@@ -359,6 +359,7 @@
 4	 minecraft:gold_block
 1	 minecraft:gray_concrete
 1	 minecraft:polished_blackstone
+1	 minecraft:polished_deepslate
 2	 minecraft:prismarine_bricks
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
@@ -919,18 +920,20 @@
 1	.0
 2	.1
 25	.5
-72	.5 
+76	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
+1	.5 0 0
 1	.5 0 5
 1	.5 180 -5
 1	.5 180 0
 5	.5 180 10
 1	.5 180 12
+1	.5 180 20
 1	.5 180 22
 2	.5 180 4
 1	.5 180 40
-8	.5 180 5
+9	.5 180 5
 6	.5 180 8
 1	.5 32 24.5 270 0
 1	.5 90 -2
@@ -945,6 +948,7 @@
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
 2	.5 {Rotation:[0f,0f]}
+1	.5 {isAlwaysActive:0b,isActive:0b}
 1	.additions_slot
 1	.animation.json
 1	.applies_to
@@ -964,7 +968,7 @@
 1	.part
 4	.passive
 1	.pdb
-83	.png
+84	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1152,6 +1156,8 @@
 1	: unknown resource 
 1	: want 16 kHz mono 16-bit
 1	:entity.immortal.
+1	:entity.realm_warden.
+1	:entity.relic_earthshaker.electromagnetic
 7	; 
 1	; it wasn't addressed: start with 'wisp'
 1	; the door is open to those past the Apex rule.
@@ -1570,6 +1576,7 @@
 1	Could not load gem lore
 1	Could not load lore quotes 
 1	Could not read '
+1	Could not set the phase: 
 1	Couldn't find any 
 1	Crafting (shapeless): 
 1	Crafting table (shaped): 
@@ -1589,6 +1596,7 @@
 4	D
 1	D door use: 
 1	D door: none found in this piece
+1	DATA_SEC_PHASE
 1	DATA_STAGE
 1	DON'T YOU DARE, 
 2	Dagonzilla
@@ -1909,7 +1917,7 @@
 1	GroidCineChoosing
 1	GroidCineDead
 9	GroidCineDone
-19	GroidCineHeld
+20	GroidCineHeld
 1	GroidCineOrigin
 1	GroidCinePhase
 1	GroidCinePhase1
@@ -1990,6 +1998,8 @@
 1	GroidPursuerFor
 1	GroidPursuerLeaving
 1	GroidQuarry
+1	GroidRealmPending
+1	GroidRealmPin
 1	GroidReturned
 2	GroidRider
 1	GroidRiderActive
@@ -2668,7 +2678,7 @@
 1	Invalid shader include: 
 1	Inventory's nearly full. Time for a chest?
 10	Invisible
-40	Invulnerable
+42	Invulnerable
 1	Is 
 1	Is it just me, or are the cows judging us?
 1	Is it just me, or is it spooky out here?
@@ -3003,6 +3013,7 @@
 1	No Obliterator within 96 blocks.
 1	No Paimon within 64.
 1	No Pilgrim (Cult of Azazel missing, or no ground).
+1	No Realm Warden within 64 blocks.
 1	No Roaring Knight within 64 blocks.
 1	No Scylla in the Acropolis built at 
 2	No Scylla near 
@@ -3068,7 +3079,7 @@
 1	No. Not after how you've talked to me. Say sorry and we'll see.
 1	No. Not for you. Not right now.
 1	No. {you} says thank you to me.
-34	NoAI
+36	NoAI
 4	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
@@ -3885,6 +3896,8 @@
 1	The Possessed Paladin. A Builder warrior, doomed to wander by Helvar's curse. He was Orion, warden of the Collapsed Kingdom.
 1	The Possessed Paladin: the Cursed Oath (the sleeper approached, or one joining the world awake gets the short stinger),
 1	The Pursuer is down. That only tells the Obliterator it needs to try again.
+1	The Realm Warden's new moves between its own: Surge Lance, Overcharge, Conduction Mark, Booster Rush, Missile Rain (stronger in its second phase).
+1	The Realm Warden: the Warden Wakes (a dormant one woken in its ruin, or one that comes into the world awake, when a player first comes near).
 1	The Rekindling at 
 1	The Remnant is down. The Pharaoh has lost his god.
 1	The Rider falls.
@@ -4501,7 +4514,7 @@
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-56	[autoshot] done
+57	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4533,6 +4546,7 @@
 1	[autoshot] power scaling: a move written {} ({}% of a real hit) did {}
 1	[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)
 1	[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}
+1	[autoshot] realm filmed
 1	[autoshot] remnant filmed
 1	[autoshot] roaring look filmed
 1	[autoshot] scene {} {}
@@ -4860,7 +4874,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-30	_
+31	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5060,6 +5074,7 @@
 2	airCutActive
 1	airCutNextIsFirstAnim
 2	airCutTimer
+3	airflow
 1	aisle
 1	alarm
 1	alert
@@ -5391,7 +5406,7 @@
 14	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	atm
-34	attack
+35	attack
 1	attack.frag
 1	attack.vert
 1	attackTick
@@ -5733,7 +5748,7 @@
 5	blade
 1	blade_draw
 5	blades
-2	blast
+4	blast
 1	blast_protection
 1	blazing_edict
 1	blazing_fire_ball
@@ -6276,6 +6291,8 @@
 1	cine.groidcinematics.paladin.name
 1	cine.groidcinematics.paladin.phase
 2	cine.groidcinematics.paladin.title
+1	cine.groidcinematics.realm.wake
+1	cine.groidcinematics.realm.wake.sub
 1	cine.groidcinematics.remnant.inscription.
 1	cine.groidcinematics.remnant.inscription.head
 1	cine.groidcinematics.remnant.memory.
@@ -6944,11 +6961,12 @@
 1	ecto
 2	edict
 2	edicts
-8	eeeabsmobs
+10	eeeabsmobs
 1	eeeabsmobs:buster_gauntlet|minecraft:piston
 1	eeeabsmobs:entity.nameless_guardian.accumulating
 1	eeeabsmobs:entity.nameless_guardian.pre_pounce
 1	eeeabsmobs:entity.nameless_guardian.whoosh
+1	eeeabsmobs:entity.realm_warden.
 1	eeeabsmobs:entity.realm_warden.airflow
 1	eeeabsmobs:entity.realm_warden.attack
 2	eeeabsmobs:entity.realm_warden.blast
@@ -6986,10 +7004,10 @@
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-23	effect give @s minecraft:regeneration 100000 4 true
+24	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-51	effect give @s minecraft:resistance 100000 4 true
+52	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
@@ -7189,7 +7207,7 @@
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
-18	execute in minecraft:overworld run tp @s 
+19	execute in minecraft:overworld run tp @s 
 7	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5
 3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
@@ -7383,7 +7401,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-31	fill 
+33	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 1	fill -24 -60 26 24 -50 26 minecraft:blackstone_bricks
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
@@ -7563,13 +7581,13 @@
 1	gale
 2	gallop
 1	game
-52	gamemode creative
+53	gamemode creative
 20	gamemode spectator
-60	gamemode survival
+61	gamemode survival
 2	gamerule announceAdvancements false
-65	gamerule doDaylightCycle false
+66	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-73	gamerule doMobSpawning false
+74	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 1	gamerule mobGriefing false
@@ -7985,6 +8003,8 @@
 2	groid paladin quiet off
 4	groid paladin quiet on
 1	groid pilgrim
+1	groid realm move 
+1	groid realm wake
 2	groid regard on
 1	groid remnant pyramid
 1	groid remnant wake
@@ -8667,7 +8687,7 @@
 1	hugs
 2	huh
 1	hullo
-1	hum
+6	hum
 3	hunger
 2	hungry
 1	hungry starving food eat
@@ -9124,7 +9144,7 @@
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!minecraft:zombie]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-28	kill @e[type=!minecraft:player]
+29	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 22	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
@@ -9232,7 +9252,7 @@
 1	lag
 1	lag laggy
 2	lame
-5	lance
+6	lance
 7	land
 1	landed
 1	language
@@ -9250,6 +9270,7 @@
 2	later
 1	laters
 1	latter
+3	launch
 11	lava
 1	lava_eater
 1	lavender
@@ -9696,7 +9717,7 @@
 1	mar
 2	marc
 3	march
-9	mark
+10	mark
 1	mark her
 1	mark here
 1	mark him
@@ -9797,10 +9818,10 @@
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-25	minecraft:block.beacon.activate
-10	minecraft:block.beacon.ambient
+26	minecraft:block.beacon.activate
+11	minecraft:block.beacon.ambient
 31	minecraft:block.beacon.deactivate
-22	minecraft:block.beacon.power_select
+23	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
@@ -9817,7 +9838,7 @@
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
-22	minecraft:block.fire.extinguish
+23	minecraft:block.fire.extinguish
 15	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
@@ -9838,6 +9859,7 @@
 2	minecraft:block.pointed_dripstone.drip_water
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
+1	minecraft:block.redstone_torch.burnout
 2	minecraft:block.respawn_anchor.ambient
 22	minecraft:block.respawn_anchor.charge
 7	minecraft:block.respawn_anchor.deplete
@@ -9877,7 +9899,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 3	minecraft:entity.generic.big_fall
-55	minecraft:entity.generic.explode
+56	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -9887,10 +9909,10 @@
 5	minecraft:entity.iron_golem.damage
 5	minecraft:entity.iron_golem.death
 2	minecraft:entity.iron_golem.hurt
-2	minecraft:entity.iron_golem.repair
+3	minecraft:entity.iron_golem.repair
 6	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
-2	minecraft:entity.lightning_bolt.impact
+4	minecraft:entity.lightning_bolt.impact
 36	minecraft:entity.lightning_bolt.thunder
 1	minecraft:entity.phantom.flap
 1	minecraft:entity.phantom.swoop
@@ -9933,7 +9955,7 @@
 3	minecraft:event.raid.horn
 1	minecraft:fire_charge
 55	minecraft:flame
-33	minecraft:generic_
+37	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
 3	minecraft:glitter_
@@ -9949,7 +9971,7 @@
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
 3	minecraft:item.elytra.flying
-7	minecraft:item.firecharge.use
+8	minecraft:item.firecharge.use
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
 1	minecraft:item.goat_horn.sound.2
@@ -10050,7 +10072,7 @@
 1	motion
 1	mountain
 4	mouth
-13	move
+14	move
 1	move.forwards
 1	moves
 2	moves.
@@ -10606,6 +10628,7 @@
 1	outpost
 4	over
 1	over here
+1	overcharge
 1	overgrown_colossus
 2	overworld
 2	own
@@ -10751,7 +10774,7 @@
 2	phantom_procession
 3	phantoms
 3	pharaoh
-14	phase
+15	phase
 5	phase2
 1	phase2_awaken
 2	phase_take
@@ -10993,7 +11016,7 @@
 1	ragno
 1	raid raiders pillager pillagers
 1	raiders
-4	rain
+5	rain
 1	rainbow
 1	raining
 3	raise_shield
@@ -11037,12 +11060,16 @@
 1	ready: survival at 
 4	real
 4	really
-6	realm
+9	realm
 1	realm_charge
 1	realm_emp
+1	realm_flat
+1	realm_move_
 2	realm_slam
 3	realm_smash
-3	realm_warden
+3	realm_wake
+5	realm_warden
+1	realm_warden_fight
 2	reap
 4	rear
 5	rebirth
@@ -11344,7 +11371,7 @@
 1	runic_power
 1	runic_tablet
 1	running out of air
-12	rush
+13	rush
 1	rush_charge
 2	rx
 2	ry
@@ -11550,7 +11577,7 @@
 1	shaders/post/paimon_last_garden.json
 1	shaders/post/paimon_monochrome_edict.json
 2	shaders/program/
-3	shake_ground
+5	shake_ground
 4	shake_off
 1	shalker
 2	share
@@ -11568,6 +11595,7 @@
 1	shine
 1	shit
 1	shitty
+3	shock
 2	shockwave
 1	shoes
 1	shoo
@@ -11576,6 +11604,7 @@
 2	shooter
 1	shop
 2	short
+6	short_hum
 1	shoryuken
 2	shot
 5	should
@@ -12008,6 +12037,7 @@
 1	summon dungeonnowloading:fairkeeper_boros 
 1	summon dungeonnowloading:fairkeeper_ouros 
 1	summon eeeabsmobs:immortal 
+1	summon eeeabsmobs:realm_warden 
 2	summon groidcinematics:
 1	summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}
@@ -12292,11 +12322,11 @@
 1	textures/paimon_vfx/basalt_surface.png
 1	textures/paimon_vfx/flow_engraving.png
 1	textures/particle/
-1	textures/particle/big_ring.png
-1	textures/particle/crit_ring_1.png
-1	textures/particle/cross_flash.png
-1	textures/particle/glow.png
-1	textures/particle/guardian_spark_1.png
+2	textures/particle/big_ring.png
+2	textures/particle/crit_ring_1.png
+2	textures/particle/cross_flash.png
+2	textures/particle/glow.png
+2	textures/particle/guardian_spark_1.png
 1	textures/particle/knight/souls_
 1	textures/particle/knight/spin_soul_%02d.png
 1	textures/particle/soul_
@@ -12479,7 +12509,7 @@
 2	time set 13000
 1	time set 23990
 3	time set 6000
-38	time set midnight
+39	time set midnight
 26	time set noon
 1	timeWithoutTarget
 4	timer
@@ -12561,8 +12591,9 @@
 2	tower_attack
 1	town
 2	tp 
+1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-52	tp @s 
+54	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -12860,7 +12891,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-22	unchecked
+23	unchecked
 1	uncommon
 1	uncommon_material
 2	undefined
@@ -12950,6 +12981,7 @@
 1	voice
 1	voice activation
 3	voice.
+1	voice1
 2	voicechat
 2	void
 1	void worm
@@ -12988,7 +13020,7 @@
 1	wait point
 1	waitin
 1	waiting
-15	wake
+16	wake
 1	wake me
 1	wake up
 3	wake_broke
@@ -13346,6 +13378,7 @@
 1	who_is_ignis
 1	whoa
 1	whom
+1	whoosh
 2	whos
 1	whos left
 1	whos next

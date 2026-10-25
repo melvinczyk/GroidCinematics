@@ -68,6 +68,10 @@ public final class AutoShot {
             world = "titan_flat";
             flat = true;
         }
+        if (MODE.equals("realm")) {          // the Realm Warden's waking and moves: a superflat world of its own
+            world = "realm_flat";
+            flat = true;
+        }
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -754,6 +758,15 @@ public final class AutoShot {
         }
         if (MODE.equals("lux")) {
             com.groid.cinematics.compat.alexscaves.lux.client.LuxShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("realm")) {
+            com.groid.cinematics.compat.eeeab.realm.client.RealmShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
