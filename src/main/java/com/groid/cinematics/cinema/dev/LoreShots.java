@@ -2141,6 +2141,47 @@ final class LoreShots {
     }
 
     /**
+     * Autoshot {@code paimonrise}: the True Paimon's first fall into his Apotheosis (sixteen frames through it), then his second shape against you in survival
+     * (unhurt): standing, and his three new workings (Shardfall, the Thousand-Facet Cut, Apotheosis Nova).
+     */
+    static void paimonRisePlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "effect give @s minecraft:fire_resistance 100000 0 true",
+                "tp @s 0.5 -60 -10.5 0 5", "kill @e[type=!player]", "fill -30 -61 -30 30 -61 30 minecraft:polished_blackstone");
+        AutoShot.wait(40);
+        cmd("groid paimon true");
+        AutoShot.wait(160);
+        cmd("gamemode survival", "groid paimon rise");                   // he fights only those who can be struck
+        int len = com.groid.cinematics.openhand.paimon.PaimonScenes.apotheosisLength() + 54;
+        for (int i = 1; i <= 20; i++) shot("paimon_rise_" + (i < 10 ? "0" : "") + i + ".png", null, len / 21);
+        AutoShot.wait(len / 21 + 30);
+        cmd("tp @s 0.5 -60 -14.5 0 5", "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:fire_resistance 100000 0 true");
+        AutoShot.step((mc, p) -> {                                       // from behind you: him and his workings in front
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        shot("paimon_gem_stand.png", null, 30);
+        String[] moves = {"shardfall", "facet_cut", "apotheosis_nova"};
+        int[] wait = {14, 16, 30};
+        for (int m = 0; m < moves.length; m++) {
+            cmd("tp @s 0.5 -60 -14.5 0 5", "groid paimon move " + moves[m]);
+            for (int i = 1; i <= 3; i++) shot("paimon_m_" + moves[m] + "_" + i + ".png", null, wait[m]);
+            AutoShot.wait(50);
+        }
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            return true;
+        });
+        cmd("groid paimon fell");                                        // his death in his second shape: the Ash, in gem dust
+        int ash = com.groid.cinematics.openhand.paimon.PaimonScenes.ashLength();
+        for (int i = 1; i <= 8; i++) shot("paimon_rise_ash_" + i + ".png", null, ash / 9);
+        AutoShot.wait(ash / 9 + 20);
+        cmd("gamemode creative", "kill @e[type=!player]");
+        AutoShot.wait(20);
+    }
+
+    /**
      * Autoshot {@code paimongate}: the Chariot called while Paimon stands raises him instead, with his Summoning (twenty frames through it); he is felled, his
      * Ash runs into the Chariot's Descent (ten frames through his Ash, six through the Descent).
      */

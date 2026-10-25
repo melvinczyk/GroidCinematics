@@ -47,6 +47,32 @@ through the whole hall; it rains down; *"He comes."*. His live effects are clear
 Azazel's Descent now knows what you did (Paimon, Helvar, the Titans) and his Mind Broken ends on what is unleashed (the tiers, the gems, the memories, the Mythic
 ones waking). Film all of it in the real Lair: autoshot `azazelpaimon` (the rite with Paimon standing, the Summoning, felled, the Ash, the Descent, the Mind Broken).
 
+**The Apotheosis and his second shape (2026-10-25, the owner; `claude/paimon-phase2`):** a harder second phase for the True Paimon only (an Echo still dies in
+phase one); his numbers (life, damage) are unchanged, the owner's pick: harder through speed and workings.
+- **The Apotheosis** (`PaimonScenes.apotheosis`, client `PaimonScripts.Apotheosis`, beats `PaimonBeats.Apotheosis`, ~41 s; every line given its silence, the owner's note) **replaces his own revival ceremony**:
+  struck down in phase one he kneels (*"Thou hast broken the shape he gave me..."*), rises as the hall's gem dust streams into him (*"Then I will take another. Come
+  back to me... every grain."*) and off whoever fought him (*"Even the dust in thy gear remembers whose it was."*), curls in it (`ash_form`), throws himself open in
+  his second shape, and his last words in three takes with long silences between (`p_apo1..3`): *"Now see me... as he made me."* wide, *"I have
+  reached..."* from below, heartbeats, then *"Apotheosis."* on his face (the owner's wording). His clips: `kneel_broken`, `dust_rise`, `apo_reveal` (slots 30-32); title **PAIMON, Gem Dust Incarnate**; boss
+  bar "Paimon, Gem Dust Incarnate". Lines `p_*` in `tools/gen_voice.py` (padded). He is held (REVIVING, unhurt) until it ends, then `PaimonEntity.apotheosisDone`.
+- **His second shape** (`PaimonEntity.gemForm()`: True and phase two): his own texture laid on gem dust's real colours (Apotheosis's `items/gem_dust.png`:
+  indigo, periwinkle, blush; the owner's reference), its sparkle on every edge (`tools/gen_paimon_assets.py gem` -> `paimon_gem.png`, `paimon_gem_glowmask.png`,
+  drawn lit), drawn x1.14, a pulsing periwinkle shell, gem dust shed as he moves; never still: `gem_idle` and `gem_fly` (fast wingbeats, spinning halo) in
+  place of his idle and walk. New clips are keyed in `gen_paimon_assets.py ours` and each pose checked in Blockbench (`tools/bb_hand.py`; wing1 +z ~100 hangs it down).
+- **The dust takes him and makes him** (the owner, 2026-10-25): after *"...whose it was."* his body comes apart (shells of him thrown off), a vortex of gem
+  dust turns where he was, then it converges and forms him already in his second shape, curled, before the bloom; the gathering is scored with layered
+  glass, wind and resonance (amethyst, riptide, elytra, respawn anchor, conduit). Three seconds after the scene he only watches (`PaimonCombatDirector.hold`).
+- **His second shape's workings are gem dust, not red**: every effect he casts in it is flagged (move + 64) and `shaders/entropy/attack.frag` lays its colour on
+  gem dust's ramp; his lights, the blink cubes, the sky's lines (`PaimonLook.gemRgb`) and the arena's air (indigo) follow. His Ash is played in his gem skin,
+  its dust and flashes in gem dust's colours.
+- **Music** (the owner, 2026-10-25, an exception to "no music": his fight only, never his scenes): "Twin Princes", its first half under his first phase, its
+  climax (93.3-180.3 s) under his second shape (`client/PaimonMusic`, `tools/make_paimon_music.py`, events `music.paimon.one|two`).
+- **Faster**: tempo 1.8 (was 1.6), pauses and cooldowns x0.45 (was x0.5), walk 0.46, teleport every 1.2 s, and 25% of his workings chain straight into the next (eased from 1.95, x0.38, 40%: too aggressive, the owner).
+- **New workings** (second shape only, on his framework and visuals): *Shardfall* (shards fall where each player is going, 8 each, up to 4 players; keep turning),
+  *Thousand-Facet Cut* (Severing Steps x5, quicker; every cut leaves a line on the floor that bursts 0.6 s later; first at 8+ blocks), *Apotheosis Nova* (ultimate, once
+  under 45%: he rises under a growing sun, drags everyone in, then four shock rings run along the floor: **jump each ring**; he lands in a burst).
+- Dev: `/groid paimon rise` (his first fall, as yours), `/groid paimon move shardfall|facet_cut|apotheosis_nova`. Film: autoshot `paimonrise`.
+
 Branch `claude/paimon`. Canon: `lore/GROID_LORE_BIBLE.md` §6.3 (Paimon). The age around him: `docs/AGE_OF_THE_OPEN_HAND.md`.
 
 ## What the owner decided (2026-10-16)

@@ -100,6 +100,45 @@ public final class PaimonBeats {
         }
     }
 
+    /**
+     * <b>The Apotheosis</b> (about 41 s; the owner, 2026-10-25, and again: "not dramatic enough... 0 breaks between them"). The True Paimon's first fall,
+     * into his second shape: struck down, he pulls the gem dust of the hall (and of the player's gear) back into himself, is lifted, curls in it
+     * ({@code ash_form}) and throws himself open as the dust incarnate; his face. Every line is given its silence, the last words most of all.
+     * <pre>
+     *  kneel    on his knees where he fell ({@code kneel_broken}), breathing, a shudder: two seconds of nothing
+     *  broken   "Thou hast broken the shape he gave me..." close, low; then a silence, his head comes up
+     *  take     "Then I will take another..." he rises ({@code dust_rise}); the dust of the hall streams in, he is lifted
+     *  gear     "Even the dust in thy gear..." it comes off whoever fought him too, cracks of light in him
+     *  dissolve his body comes apart into the dust (the owner, 2026-10-25): shells of him thrown off, gone
+     *  swirl    nothing of him: a vortex of gem dust turning where he was, roaring, closing in
+     *  curl     the dust comes together and forms him, already in his second shape, curled in the air, wrapped in his wings
+     *  bloom    he throws himself open: a white flash; his second shape, gem dust incarnate, larger ({@code apo_reveal})
+     *  apo1     "Now see me... as he made me." still, wide, in the air
+     *  apo2     "I have reached..." closer, from below; a long silence
+     *  apo3     "Apotheosis." in on his face; his roar
+     *  title    PAIMON, Gem Dust Incarnate; he is set down to fight
+     * </pre>
+     */
+    public static final class Apotheosis {
+        public final int kneel = 0, broken = 40, take, gear, dissolve, swirl, curl, bloom, hover, apo1, apo2, apo3, title, land, end;
+
+        public Apotheosis() {
+            take = broken + len("p_broken", 64) + 30;
+            gear = take + len("p_take", 108) + 36;
+            dissolve = gear + len("p_gear", 67) + 6;
+            swirl = dissolve + 30;
+            curl = swirl + 56;
+            bloom = curl + 69;                                               // 3.45 s into ash_form
+            hover = curl + 100;
+            apo1 = hover + 30;
+            apo2 = apo1 + len("p_apo1", 59) + 28;
+            apo3 = apo2 + len("p_apo2", 31) + 34;
+            title = apo3 + len("p_apo3", 31) + 10;
+            land = title + 30;
+            end = title + 74;
+        }
+    }
+
     /** <b>Rebirth</b> (about 18 s): a full-strength altar's pillar opens and an Echo of him rises. "Thou hast called..." "Only a shadow of me..." */
     public static final class Rebirth {
         public final int call = 56, shadow, title, end;

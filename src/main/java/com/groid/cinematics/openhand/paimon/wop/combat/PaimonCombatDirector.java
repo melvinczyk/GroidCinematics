@@ -39,6 +39,8 @@ public final class PaimonCombatDirector {
    private double lastDistance = Double.NaN;
    private int retreatTicks;
    private int approachTicks;
+   /** GROID: combat steps he only watches for (after his Apotheosis: the player gets their footing before he comes). */
+   private int holdSteps;
 
    public PaimonCombatDirector(PaimonEntity boss) {
       this.boss = boss;
@@ -94,6 +96,9 @@ public final class PaimonCombatDirector {
             this.finishLink(finished);
          }
 
+      } else if (this.holdSteps > 0) {
+         --this.holdSteps;                     // GROID: he waits, facing you
+         this.boss.getNavigation().stop();
       } else {
          LivingEntity target = this.boss.getTarget();
          if (target == null) {
@@ -134,6 +139,12 @@ public final class PaimonCombatDirector {
                         return;
                      }
 
+                     // GROID: his second shape's ultimate, between Kneel and the Final Sentence
+                     if (this.boss.gemForm() && hp <= 0.45F && !this.usedUltimates.contains(MoveId.APOTHEOSIS_NOVA) && this.cooldowns.getOrDefault(MoveId.APOTHEOSIS_NOVA, 0) <= 0) {
+                        this.start(MoveId.APOTHEOSIS_NOVA);
+                        return;
+                     }
+
                      if (hp <= 0.67F && !this.usedUltimates.contains(MoveId.KNEEL) && this.cooldowns.getOrDefault(MoveId.KNEEL, 0) <= 0) {
                         this.start(MoveId.KNEEL);
                         return;
@@ -151,7 +162,12 @@ public final class PaimonCombatDirector {
                      return;
                   }
 
-                  // GROID: whoever keeps away is not let go: his new workings come first at range
+                  // GROID: whoever keeps away is not let go: his new workings come first at range (in his second shape, the Thousand-Facet Cut)
+                  if (this.boss.gemForm() && distance >= 8.0D && this.cooldowns.getOrDefault(MoveId.FACET_CUT, 0) <= 0) {
+                     this.start(MoveId.FACET_CUT);
+                     return;
+                  }
+
                   if (distance >= 9.0D && this.cooldowns.getOrDefault(MoveId.SEVERING_STEPS, 0) <= 0) {
                      this.start(MoveId.SEVERING_STEPS);
                      return;
@@ -205,7 +221,7 @@ public final class PaimonCombatDirector {
 
       this.boss.setInvisible(true);
       this.teleportVanishTicks = 8;
-      this.teleportCooldown = 40;              // GROID: was 120: nobody outruns him
+      this.teleportCooldown = this.boss.gemForm() ? 24 : 40;   // GROID: was 120: nobody outruns him
       this.waitTicks = 11;
    }
 
@@ -322,7 +338,8 @@ public final class PaimonCombatDirector {
    }
 
    private boolean selectable(MoveId id) {
-      return id == MoveId.ROYAL_CLEAVE_CHAIN || id == MoveId.SERAPHIC_COMET || id == MoveId.CRIMSON_HORIZON || id == MoveId.HEAVENFALL_ARSENAL || id == MoveId.IMPERIAL_HALO_BARRAGE || id == MoveId.BLACK_SUN_COLLAPSE;
+      return id == MoveId.ROYAL_CLEAVE_CHAIN || id == MoveId.SERAPHIC_COMET || id == MoveId.CRIMSON_HORIZON || id == MoveId.HEAVENFALL_ARSENAL || id == MoveId.IMPERIAL_HALO_BARRAGE || id == MoveId.BLACK_SUN_COLLAPSE
+            || (id == MoveId.SHARDFALL || id == MoveId.FACET_CUT) && this.boss.gemForm();   // GROID: his second shape's, in the pool
    }
 
    private boolean isHardRecent(MoveId id) {
@@ -404,6 +421,13 @@ public final class PaimonCombatDirector {
             break;
          case STARFALL_CHAIN:
             var10000 = PaimonCombatDirector.Role.AERIAL;
+            break;
+         case SHARDFALL:
+            var10000 = PaimonCombatDirector.Role.ARTILLERY;
+            break;
+         case FACET_CUT:
+         case APOTHEOSIS_NOVA:
+            var10000 = PaimonCombatDirector.Role.MELEE;
             break;
          default:
             throw new IncompatibleClassChangeError();
@@ -595,10 +619,14 @@ public final class PaimonCombatDirector {
             }
 
             if (finished == MoveId.ROYAL_CLEAVE_CHAIN) {
-               this.teleportCooldown = Math.max(this.teleportCooldown, 40);
+               this.teleportCooldown = Math.max(this.teleportCooldown, this.boss.gemForm() ? 20 : 40);
                this.waitTicks = this.fast(this.boss.secondPhase() ? 16 : 20);
             } else {
                this.waitTicks = this.fast(this.boss.secondPhase() ? 24 + this.boss.getRandom().nextInt(15) : 31 + this.boss.getRandom().nextInt(18));
+            }
+
+            if (this.boss.gemForm() && this.boss.getRandom().nextFloat() < 0.25F) {
+               this.waitTicks = 2;                  // GROID: his second shape chains one working straight into the next
             }
          }
       }
@@ -611,7 +639,7 @@ public final class PaimonCombatDirector {
 
       if (id.phase > 0 && !this.boss.secondPhase()) {
          this.waitTicks = this.fast(10);
-      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP && id != MoveId.STARFALL_CHAIN && id != MoveId.CROWN_BREAKER) {
+      } else if (!id.ultimate && !this.selectable(id) && id != MoveId.HEAVENBREAKER_RUSH && id != MoveId.THRONEBREAKER && id != MoveId.SEVERING_STEPS && id != MoveId.THRONE_GRASP && id != MoveId.STARFALL_CHAIN && id != MoveId.CROWN_BREAKER && id != MoveId.SHARDFALL && id != MoveId.FACET_CUT) {
          this.waitTicks = this.fast(10);
       } else {
          if (this.current != null) {
@@ -658,9 +686,15 @@ public final class PaimonCombatDirector {
       this.waitTicks = this.fast(16);
    }
 
-   /** GROID: Paimon is faster than in his own mod: the pauses between workings and their cooldowns are shortened (each working itself plays at its own pace, so its clip and effects stay together). */
+   /** GROID: Paimon is faster than in his own mod: the pauses between workings and their cooldowns are shortened (each working itself plays at its own pace, so its clip and effects stay together); his second shape most of all. */
    private int fast(int ticks) {
-      return Math.max(2, Math.round(ticks * (this.boss.isTruePaimon() ? 0.5F : 0.65F)));
+      return Math.max(2, Math.round(ticks * (this.boss.gemForm() ? 0.45F : this.boss.isTruePaimon() ? 0.5F : 0.65F)));
+   }
+
+   /** GROID: he does nothing for this many combat steps (not shortened by his tempo's pauses). */
+   public void hold(int steps) {
+      this.holdSteps = Math.max(this.holdSteps, steps);
+      this.teleportCooldown = Math.max(this.teleportCooldown, steps);
    }
 
    public void grace(int ticks) {
@@ -718,6 +752,7 @@ public final class PaimonCombatDirector {
       this.lastDistance = Double.NaN;
       this.retreatTicks = 0;
       this.approachTicks = 0;
+      this.holdSteps = 0;
    }
 
    private static enum Role {

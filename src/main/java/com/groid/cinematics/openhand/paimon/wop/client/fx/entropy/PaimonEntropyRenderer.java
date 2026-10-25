@@ -275,7 +275,7 @@ public final class PaimonEntropyRenderer {
                if (cast.cue() == 2 || cast.cue() == 3 || cast.cue() == 4) {
                   Vec3 point = cast.cue() == 3 ? cast.from().add(cast.to()).scale(0.5D) : cast.from();
                   float power = cast.alpha() * (cast.cue() == 2 ? 1.0F - smooth(cast.progress()) : 0.45F);
-                  Vec3 color = new Vec3(1.0D, 0.025D, 0.035D);
+                  Vec3 color = gem(cast) ? GEM_LIGHT : new Vec3(1.0D, 0.025D, 0.035D);   // GROID
                   lights.add(new PaimonEntropyRenderer.Light(point.add(0.0D, 0.4D, 0.0D), (float)Math.max(4.0D, Math.min(35.0D, (double)cast.radius() * 3.2D)), color.scale((double)power)));
                }
             }
@@ -297,6 +297,18 @@ public final class PaimonEntropyRenderer {
       return unit(new Vec3(v.x, 0.0D, v.z), new Vec3(0.0D, 0.0D, 1.0D));
    }
 
+   /** GROID: added to an effect's move when it is his second shape's: attack.frag draws it in the colours of gem dust (the owner, 2026-10-25). */
+   private static final int GEM_FLAG = 64;
+   /** GROID: gem dust's light, for his second shape's lights (its periwinkle; red for the rest). */
+   private static final Vec3 GEM_LIGHT = new Vec3(0.42D, 0.40D, 1.0D);
+
+   /** GROID: whether this effect is cast by Paimon in his second shape (or a scene showing him take it). */
+   private static boolean gem(PaimonFxCast c) {
+      net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
+      net.minecraft.world.entity.Entity e = level == null ? null : level.getEntity(c.packet().bossId());
+      return e instanceof com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity p && com.groid.cinematics.openhand.paimon.client.PaimonLook.gem(p, 0F);
+   }
+
    private static float smooth(double p) {
       float t = (float)Mth.clamp(p, 0.0D, 1.0D);
       return t * t * (3.0F - 2.0F * t);
@@ -307,7 +319,7 @@ public final class PaimonEntropyRenderer {
          float bound = (float)(u.length() + v.length());
          if (frame.visible(p.x, p.y, p.z, bound, 350.0D)) {
             float detail = camera.distanceToSqr(p) < 14400.0D ? 1.0F : 0.5F;
-            raw(kind, p, u, v, c.packet().move(), c.cue(), (float)c.age(), (float)c.progress(), c.alpha() * alpha, (float)((c.seed() & '\uffff') + salt), detail);
+            raw(kind, p, u, v, c.packet().move() + (gem(c) ? GEM_FLAG : 0), c.cue(), (float)c.age(), (float)c.progress(), c.alpha() * alpha, (float)((c.seed() & '\uffff') + salt), detail);   // GROID: his second shape's, in gem dust
          }
       }
    }

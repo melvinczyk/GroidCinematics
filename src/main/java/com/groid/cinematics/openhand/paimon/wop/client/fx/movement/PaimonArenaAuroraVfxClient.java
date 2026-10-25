@@ -77,6 +77,7 @@ public final class PaimonArenaAuroraVfxClient {
 
    public static void render(RenderLevelStageEvent event) {
       if (event.getStage() == Stage.AFTER_PARTICLES && !ARENAS.isEmpty()) {
+         gem = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemNear();   // GROID
          Minecraft mc = Minecraft.getInstance();
          if (mc.level != null && mc.player != null) {
             Vec3 camera = event.getCamera().getPosition();
@@ -173,7 +174,11 @@ public final class PaimonArenaAuroraVfxClient {
 
    }
 
+   /** GROID: this frame, whether his second shape is near (the sky's lines are then gem dust). */
+   private static boolean gem;
+
    private static void vertex(BufferBuilder b, Matrix4f m, Vec3 camera, Vec3 p, int rgb, float alpha) {
+      if (gem) rgb = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemRgb(rgb);   // GROID
       int a = Math.max(0, Math.min(255, (int)(alpha * 255.0F)));
       b.vertex(m, (float)(p.x - camera.x), (float)(p.y - camera.y), (float)(p.z - camera.z)).color(rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255, a).endVertex();
    }

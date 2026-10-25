@@ -63,9 +63,10 @@ public final class PaimonArenaClient {
       if (arena != null) {
          boolean domain = arena.packet.stage() == 5;
          float strength = strength(arena.packet, event.getCamera().getPosition()) * (domain ? 0.42F : (arena.packet.stage() >= 3 ? 0.34F : 0.22F));
-         float red = domain ? 0.25F : (arena.packet.stage() >= 3 ? 0.3F : 0.22F);
-         float green = domain ? 0.024F : (arena.packet.stage() >= 3 ? 0.018F : 0.025F);
-         float blue = domain ? 0.12F : (arena.packet.stage() >= 3 ? 0.075F : 0.035F);
+         // GROID: from his second phase (only the True Paimon's, his second shape) the air is gem dust's indigo, not red
+         float red = domain ? 0.13F : (arena.packet.stage() >= 3 ? 0.1F : 0.22F);
+         float green = domain ? 0.11F : (arena.packet.stage() >= 3 ? 0.09F : 0.025F);
+         float blue = domain ? 0.4F : (arena.packet.stage() >= 3 ? 0.34F : 0.035F);
          event.setRed(event.getRed() * (1.0F - strength) + red * strength);
          event.setGreen(event.getGreen() * (1.0F - strength) + green * strength);
          event.setBlue(event.getBlue() * (1.0F - strength) + blue * strength);
