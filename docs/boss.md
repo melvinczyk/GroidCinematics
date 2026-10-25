@@ -236,38 +236,48 @@ Build jars `alexscaves-2.0.2` and `citadel-2.6.0-1.20.1` go in `libs/` (gitignor
 ## The Realm Warden (EEEAB's Mobs `eeeabsmobs:realm_warden`)
 
 Package `com.groid.cinematics.compat.eeeab.realm`, config `eeeabsmobs.realm_warden` (scene) and `eeeabsmobs.realm_warden_fight` (moves).
-Lore: a Builder guardian gone wrong (the bible's ✎ row); it never speaks, only its own machine voice.
+Lore: a Builder guardian gone wrong (the bible's ✎ row; the Wisp: "they still guard, they just don't know what"). It never speaks.
 
 | Scene | Key | When |
 |---|---|---|
-| The Warden Wakes | `realm_wake` | a dormant Warden's ACTIVATE (someone within its 12 blocks), or a Warden that joined the world awake (egg, command, re-formed) when a player first comes within 40 |
+| The Forgotten Construct | `realm_wake` | a dormant Warden's ACTIVATE (someone within its 12 blocks), or a Warden that joined the world awake (egg, command, re-formed) when a player first comes within 40 |
 
 - **Hold:** NoAI + unhurt + inactive, turned to the nearest player, animation cleared (`RealmDirector`); at `release` the server plays the mod's
-  ACTIVATE (90 ticks: voice at 20, left fist 45, right 54, both 70) and lets it go at the end. The client puts it in ACTIVATE frame 0 from
-  `eyes` so the mod's glow fades in on the knelt pose (`DEACTIVATE_HOLD`).
-- **Look:** dead in the dark, sparks stutter over it, the Builders' conduits light in the floor and crawl in, arcs leap to its plating, the
-  booster coughs three times and catches, the eyes light, it rises; title THE REALM WARDEN / A Builder guardian, gone wrong.
+  ACTIVATE (90 ticks: voice at 20, left fist 45, right 54, both 70) and lets it go at the end.
+- **Look (~28 s):** a dark factory hall, one dead work-light sputtering over it; the floodlights clank on down the aisle in pairs (drawn cones and
+  floor pools); its console types what it was left with (RW-01, REALM WARDEN, DORMANT → WAKING, POWER %, INSTRUCTION: GUARD, GUARD ... ?);
+  the conduits crawl in, arcs leap to it, the booster coughs and catches; then the Harbinger's way: inside its head, a scan sweeps you
+  (SUBJECT ORGANIC, BUILDER MARK NONE, CLEARANCE NONE, IN RECORDS NO), MATCH: NONE, INTRUDER / ENGAGE; it rises in its own activation and
+  the floodlights blow out with its fists. Title REALM WARDEN / Forgotten Construct. No eyes are drawn (the model's own glow only).
 
-### The fight (`RealmFight`)
+### The fight (`RealmFight`, drawn by `RealmFx` → `client/RealmFxClient`)
 
-One move of ours at a time between its own (when it is on the floor, between animations, not leaping), 120-180 ticks apart (70-110 in its
-second phase). All the mod's own entities: `EntitySurge`, `EntityElectromagnetic`, `EntityAnnihilatorMissile` (SPARKFERNO), `EntityTelegraph`,
-the electrified effect. Our hits are `mobAttack(Warden)` × its live attack damage (×0.8-1.1). While it charges or rushes it has no AI of its
-own (`GroidRealmPin` holds the old NoAI; released on load) and can be hit.
+Combos of ours between its own blows, when it is on the floor, between animations, not leaping: two moves (three in its second phase), 3-6
+ticks apart, then 55-90 ticks rest (30-55). Hits are `mobAttack(Warden)` × its live attack damage; the mod's electrified stacks. While a move
+runs it has no AI of its own (`GroidRealmPin`, released on load) and can be hit.
+
+**No particles.** Every effect is a server→client `RealmFx` message (`CineNetwork` id 39) drawn with textures: EEEAB's `guardian_laser.png`
+(the beam sheet, the Cloud Golem's format), `surge_N` (lightning columns), `volt_explosion_N`, `big_ring` / `thump_ring`, `cross_flash`,
+`glow`; Cataclysm's `lightning_storm_N`, `lightning_explosion_N`, `lightning_zap_N` and Legendary Monsters' `eclipse_bolt_N` when present
+(EEEAB's otherwise). Bolts are jagged camera-facing ribbons, re-struck every two ticks, branching. Kinds: BOLT, BEAM, RING, BURST, LANE, DISC,
+CHARGE, ARCS, LOCK, THRUST, STRIKE. Effects near the camera fade so nothing lands over your eyes. Its own entities still used: the
+Earthshaker's pulsed grenade, the Annihilator's missiles.
 
 | Move | What | Second phase |
 |---|---|---|
-| Surge Lance | ground pound; a crackling line to each of up to 3 players, then its surges race down it | a fan of 3 lines each |
-| Overcharge | blue telegraph ring (r 9), 44-tick charge, double fist slam: 16 shockwaves + everyone on the floor inside struck | r 11, a second discharge 16 ticks later, two rings of surges |
-| Conduction Mark | a player marked (glow, closing spark ring); 70 ticks later a bolt from it to them, chaining to anyone within 6 | two marked |
-| Booster Rush | turns on the farthest player (≤28), booster roars, lane drawn (tracks for the first half), charges 16 ticks, throws what it hits, stomp | faster, longer |
-| Missile Rain | red telegraphs round each player (4), the Annihilator's missiles fired off its back onto them | 6 per player |
+| Booster Dash | lock + lane, 9-tick spool, 10-tick dash at 1.9 b/t, stomp | 2.3 b/t, often twice in a row |
+| Arc Beam | 16-tick charge at its chest, then a 26-tick beam (laser sheet + two bolts) sweeping 64° across you | there and back |
+| Chain Lightning | up to 3 locked, bolts from both arms, each jumping to 2 more within 7 | a second volley |
+| EMP Bomb | pulsed grenades lobbed onto 2 spots; disc closes, three beeps, EMP: struck, electrified, Slowness III, Mining Fatigue, shields down | 4 bombs |
+| Overcharge | 22-tick charge (arcs all over it), double fist slam, ring racing to 12 (jump it), lightning columns | 15, two rings of columns |
+| Tesla Lines | ground pound; a lane at each of up to 3, then columns striking down it | a fan of 3 per player |
+| Missile Rain | locks and closing discs round each player, the Annihilator's missiles onto them | 6 per player |
 
-**Sound:** its own sounds plus machine sounds from the pack's other mods (silent if a mod is missing): EEEAB's `infrared_ray.target_lock`
-(lock-on beeps: the eyes, Conduction Mark, the rush lane, Missile Rain), `relicron.active` / `relic_annihilator.active` (boot), `nameless_guardian.accumulating`
-(power-up whine: booster, Overcharge) and `.creak` (servos as it rises), `relic_observer.electric_pulse` / `.attack` (conduits, arcs, the bolt),
-`relic_annihilator.active_scope` / `.launch` (missiles), `relic_earthshaker.pre_attack`; Cataclysm's Harbinger `harbinger_stun` (the first spark),
-`harbinger_idle` (dormant hum), `harbinger_mode_change`, `emp_activated` (Overcharge's discharge), `harbinger_charge_prepare` / `harbinger_charge` (Booster Rush);
-Alex's Caves `mine_guardian_scan` (the eyes scanning); Illage & Spillage's Engineer `beeper.beep` (Conduction Mark's countdown).
+**Sound:** no Wither-like Harbinger sounds. Cataclysm's Prowler/Watcher `robot_hurt`, `prowler_idle`, `prowler_saw_spin_attack`, Harbinger
+`harbinger_deathlaser_prepare`, `death_laser`, `harbinger_laser`, `emp_activated`, `rocket_launch`; EEEAB's `infrared_ray.target_lock`,
+`relicron.active`, `relic_annihilator.active` / `.launch` / `.active_scope`, `nameless_guardian.accumulating` / `.creak`, `relic_observer.attack` /
+`.electric_pulse`, `relic_earthshaker.launch_grenade`, `guardian_laser.shoot`; Alex's Caves `mine_guardian_scan`; Illage & Spillage's Engineer
+`beeper.beep`. A missing mod is silent.
 
-Dev: `/groid realm wake|phase|move <lance|overcharge|mark|rush|rain>`, `./gradlew runClient -Pautoshot=realm` (its own superflat world, floor at 0 -61 0).
+Dev: `/groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain>`, `./gradlew runClient -Pautoshot=realm` (`-Pautoshotgui` for
+the console and scan HUD; its own superflat world, floor at 0 -61 0; the moves filmed over the player's shoulder).

@@ -4,7 +4,7 @@ import com.eeeab.eeeabsmobs.sever.entity.mob.relicron.EntityRealmWarden;
 
 /**
  * The Realm Warden's scene in ticks, the same numbers on the server (which holds it) and every client (which films it). A Builder
- * guardian gone wrong: it never speaks, only its own machine voice.
+ * guardian gone wrong: it never speaks, only its machine sounds and its console.
  */
 public final class RealmBeats {
     public static final String WAKE = "realm_wake";
@@ -16,12 +16,15 @@ public final class RealmBeats {
     }
 
     /**
-     * The Warden Wakes: a dead machine in the dark, dust on it. A spark runs over its frame, then another; the Builders' conduits
-     * light in the floor and crawl into it, arcs leaping from the ground to its plating; the booster on its back coughs smoke and
-     * catches; the eyes light. Then it rises in its own activation (the mod's: the voice, the left fist, the right, both), and the title.
+     * The Forgotten Construct: a machine left knelt in the dark of a factory nobody has worked in for ages; one dead work-light over
+     * it. The hall's floodlights clank on down the aisle, one after another. Its console wakes and reads out what it was left with
+     * (a guard with nothing to tell it what it guards). The conduits in the floor light and crawl into it, arcs leap to its plating,
+     * the booster on its back coughs and catches. Then inside its head: a scan sweeps you, reads you, finds you nowhere in its
+     * records, and locks on: INTRUDER. It rises in its own activation (its voice, the left fist, the right, both), the floodlights
+     * blowing out over it, and the title.
      */
     public static final class Wake {
-        public final int spark = 36, lines = 76, arcs = 112, booster = 150, eyes = 196, release = 228;
+        public final int lamps = 54, console = 128, lines = 150, arcs = 206, booster = 246, scan = 296, lock = 344, intruder = 356, release = 392;
         public final int voice, fistL, fistR, fists, title, end;
 
         public Wake() {
@@ -30,7 +33,7 @@ public final class RealmBeats {
             fistR = release + 54;
             fists = release + 70;
             title = fists + 8;
-            end = release + activateTicks() + 56;
+            end = release + activateTicks() + 62;
         }
     }
 }

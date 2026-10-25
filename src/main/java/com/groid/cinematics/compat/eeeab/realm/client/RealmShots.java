@@ -40,8 +40,8 @@ public final class RealmShots {
         });
         AutoShot.wait(40);
         RealmBeats.Wake b = new RealmBeats.Wake();
-        AutoShot.shots("realm_wake", 4, 10, b.spark + 2, b.spark + 24, b.lines + 20, b.arcs - 6, b.arcs + 14, b.booster - 4, b.booster + 9, b.booster + 24,
-                b.booster + 40, b.eyes + 4, b.eyes + 24, b.release + 4, b.release + 30, b.fistL + 1, b.fistR + 2, b.fists + 2, b.fists + 12, b.title + 20, b.end - 6);
+        AutoShot.shots("realm_wake", 4, 10, 40, b.lamps + 6, b.lamps + 30, b.lamps + 60, b.console + 10, b.console + 50, b.arcs + 14, b.booster + 10, b.booster + 30,
+                b.scan + 10, b.scan + 34, b.lock + 6, b.intruder + 10, b.release + 4, b.release + 30, b.fistL + 1, b.fists + 2, b.fists + 12, b.title + 20, b.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid realm wake");
             return true;
@@ -49,13 +49,19 @@ public final class RealmShots {
         AutoShot.waitScene("realm_wake");
         AutoShot.wait(60);
         // each move once: it put back in the middle, the player 14 blocks off watching, frames at that move's beats
-        String[] moves = {"lance", "overcharge", "mark", "rush", "rain"};
-        int[][] at = {{10, 22, 30}, {20, 45, 52}, {20, 60, 72}, {14, 32, 44}, {12, 30, 48}};
+        AutoShot.step((mc, p) -> {
+            mc.options.hideGui = true;
+            // over the player's shoulder: the moves come at them, and the frame should show both
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        String[] moves = {"dash", "beam", "volley", "emp", "nova", "tesla", "rain"};
+        int[][] at = {{5, 12, 22}, {10, 24, 36}, {8, 14, 20}, {12, 30, 48}, {12, 23, 28}, {12, 20, 26}, {10, 28, 46}};
         for (int i = 0; i < moves.length; i++) {
             String mv = moves[i];
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "tp @e[type=eeeabsmobs:realm_warden] " + X + ".5 " + (Y + 1) + " " + Z + ".5 0 0");
-                AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 14) + ".5 180 20");
+                AutoShot.cmd(p, "tp @s " + (X + 8) + ".5 " + (Y + 1) + " " + (Z + 12) + ".5 146 18");
                 return true;
             });
             AutoShot.wait(2);

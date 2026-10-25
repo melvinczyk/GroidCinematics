@@ -11,8 +11,8 @@ import java.util.Comparator;
 import java.util.Locale;
 
 /**
- * {@code /groid realm wake|phase|move <lance|overcharge|mark|rush|rain>}: the nearest Realm Warden (within 64 blocks) woken (the
- * scene), pushed into its second phase, or made to do one of our moves now, for testing.
+ * {@code /groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain>}: the nearest Realm Warden (within 64 blocks) woken
+ * (the scene), pushed into its second phase, or made to run a combo or one of our moves now, for testing.
  */
 public final class RealmCommands {
     private RealmCommands() {}
@@ -47,6 +47,12 @@ public final class RealmCommands {
                         ctx.getSource().sendFailure(Component.literal("Could not set the phase: " + ex));
                         return 0;
                     }
+                    return 1;
+                }))
+                .then(Commands.literal("combo").executes(ctx -> {
+                    var m = nearest(ctx.getSource());
+                    if (m == null) return 0;
+                    RealmFight.combo(ctx.getSource().getLevel(), m, ctx.getSource().getLevel().getGameTime());
                     return 1;
                 }))
                 .then(move));
