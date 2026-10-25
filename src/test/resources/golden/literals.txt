@@ -1,4 +1,4 @@
-500	
+501	
 619	 
 11	  
 1	    
@@ -964,7 +964,7 @@
 1	.part
 4	.passive
 1	.pdb
-83	.png
+86	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1009,7 +1009,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-13	0
+14	0
 1	0+$
 1	0.44
 1	0.56
@@ -1370,6 +1370,7 @@
 1	Anytime. Seriously. Any time.
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
+1	Apotheosis Nova
 4	Armor & weapons
 1	Armor & weapons > 
 1	Armour doesn't stop what he does. He takes health, not hits.
@@ -3009,7 +3010,7 @@
 1	No Scylla within 64 blocks.
 1	No Teleport Machine near.
 1	No True Azazel within 96 blocks.
-1	No True Paimon within 64.
+2	No True Paimon within 64.
 1	No Whisper model called '
 1	No absorption near him. It all goes. Fight with what you've got.
 1	No altar is gathering or in its rite.
@@ -3307,6 +3308,7 @@
 1	Paimon Entropy: casts=
 1	Paimon echo entity type is not registered yet
 1	Paimon entity type is not registered yet
+1	Paimon falls, and rises.
 1	Paimon is ash (flag paimon_ash).
 1	Paimon is felled.
 1	Paimon is not registered (GeckoLib is needed) or switched off.
@@ -3546,6 +3548,7 @@
 1	Severing Steps
 1	Shader define
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
+1	Shardfall
 1	She's done.
 1	She's fading.
 1	She's not our enemy. She's owed something.
@@ -4042,6 +4045,7 @@
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is the bit where you find out what I do when I'm stumped: this.
 1	This server's processor (
+1	Thousand-Facet Cut
 1	Three entries and you're sentenced. Kill it and your name is struck out.
 1	Throne's Grasp
 1	Through! Portals make me fizz.
@@ -4716,6 +4720,7 @@
 1	[obl] crystal used on {}: {}
 1	[obl] station placed at {}, machine {}
 1	[obl] t={} state={} ticks={} death={} hp={}
+1	[paimon] music {}
 1	[powers] grasp {} -> {}
 1	[powers] no player animation {}
 1	[resettest] {}
@@ -4860,7 +4865,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-30	_
+31	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5234,9 +5239,11 @@
 1	anything in your hand
 1	apex
 1	apex_swap
+1	apo_reveal
 1	apolog
 1	apologies
 9	apotheosis
+2	apotheosis_nova
 1	appear
 1	apple
 1	apply
@@ -5479,7 +5486,7 @@
 1	azazel_hard
 1	azazel_human
 1	azazel_knight
-6	azazel_phase
+7	azazel_phase
 1	azazel_phase1
 1	azazel_phase2
 2	azazel_pray
@@ -6267,6 +6274,7 @@
 1	cine.groidcinematics.obliterator.p3b
 1	cine.groidcinematics.obliterator.title
 1	cine.groidcinematics.obliterator.unknown
+1	cine.groidcinematics.paimon.apotheosis
 1	cine.groidcinematics.paimon.door
 1	cine.groidcinematics.paimon.rebirth
 1	cine.groidcinematics.paladin.curse
@@ -6924,6 +6932,7 @@
 1	dunno
 2	dusk
 2	dust
+1	dust_rise
 2	dx
 2	dy
 1	dye
@@ -6973,7 +6982,7 @@
 6	effect clear @s
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
-9	effect give @s minecraft:fire_resistance 100000 0 true
+11	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
@@ -6986,10 +6995,10 @@
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-23	effect give @s minecraft:regeneration 100000 4 true
+24	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-51	effect give @s minecraft:resistance 100000 4 true
+53	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
@@ -7293,6 +7302,7 @@
 3	f_summon
 3	f_thanks
 1	face
+2	facet_cut
 2	facing
 10	fact
 2	fact2
@@ -7389,6 +7399,7 @@
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	fill -30 -61 -30 30 -61 30 minecraft:grass_block
+1	fill -30 -61 -30 30 -61 30 minecraft:polished_blackstone
 2	fill -40 -61 -40 40 -61 40 minecraft:grass_block
 1	fill 0 -60 -13 0 -55 -13 minecraft:stone
 1	filled_map
@@ -7563,18 +7574,18 @@
 1	gale
 2	gallop
 1	game
-52	gamemode creative
+54	gamemode creative
 20	gamemode spectator
-60	gamemode survival
+61	gamemode survival
 2	gamerule announceAdvancements false
-65	gamerule doDaylightCycle false
+66	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-73	gamerule doMobSpawning false
+74	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 1	gamerule mobGriefing false
 6	gamerule screenShake false
-19	gamerule sendCommandFeedback false
+20	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -7593,6 +7604,8 @@
 12	geckolib
 1	gehinnom_guard
 3	gem
+1	gem_fly
+1	gem_idle
 1	gems
 4	generic.
 3	generic.armor
@@ -7972,14 +7985,15 @@
 2	groid obliterator station
 1	groid obliterator wake
 1	groid paimon ash
-2	groid paimon fell
-2	groid paimon move 
+3	groid paimon fell
+3	groid paimon move 
 1	groid paimon move crown_breaker
 1	groid paimon move starfall_chain
 1	groid paimon phase 2
+1	groid paimon rise
 1	groid paimon scene 
 3	groid paimon status
-2	groid paimon true
+3	groid paimon true
 1	groid paladin death
 1	groid paladin phase
 2	groid paladin quiet off
@@ -8121,16 +8135,16 @@
 1	groidcinematics:paimon.blade_draw
 1	groidcinematics:paimon.cast
 1	groidcinematics:paimon.edict
-3	groidcinematics:paimon.halo
+5	groidcinematics:paimon.halo
 1	groidcinematics:paimon.impact
 1	groidcinematics:paimon.mob_death
 1	groidcinematics:paimon.mob_hurt
-2	groidcinematics:paimon.rebirth
-3	groidcinematics:paimon.soul
+3	groidcinematics:paimon.rebirth
+4	groidcinematics:paimon.soul
 1	groidcinematics:paimon.spear
-2	groidcinematics:paimon.storm
+4	groidcinematics:paimon.storm
 1	groidcinematics:paimon.summon
-1	groidcinematics:paimon.verdict
+2	groidcinematics:paimon.verdict
 1	groidcinematics:paimon_echo
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
@@ -8860,7 +8874,7 @@
 3	immortal_stage
 3	immortal_wake
 1	imo
-4	impact
+5	impact
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
@@ -9126,7 +9140,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 28	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-22	kill @e[type=!player]
+24	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -9180,6 +9194,7 @@
 2	kingdom
 3	kk
 9	kneel
+1	kneel_broken
 2	knifeDanceActive
 2	knifeDanceTimer
 6	knight
@@ -9788,18 +9803,20 @@
 1	minecraft:ash
 18	minecraft:big_smoke_
 2	minecraft:blaze_powder
-4	minecraft:block.amethyst_block.break
-10	minecraft:block.amethyst_block.chime
-4	minecraft:block.amethyst_block.resonate
-6	minecraft:block.amethyst_cluster.break
+6	minecraft:block.amethyst_block.break
+12	minecraft:block.amethyst_block.chime
+5	minecraft:block.amethyst_block.resonate
+9	minecraft:block.amethyst_cluster.break
+1	minecraft:block.amethyst_cluster.place
+1	minecraft:block.amethyst_cluster.step
 2	minecraft:block.anvil.destroy
 18	minecraft:block.anvil.land
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-25	minecraft:block.beacon.activate
+26	minecraft:block.beacon.activate
 10	minecraft:block.beacon.ambient
-31	minecraft:block.beacon.deactivate
+32	minecraft:block.beacon.deactivate
 22	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
@@ -9812,13 +9829,14 @@
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
 1	minecraft:block.chain.step
+1	minecraft:block.conduit.activate
 3	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
 22	minecraft:block.fire.extinguish
-15	minecraft:block.glass.break
+16	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
@@ -9839,11 +9857,12 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 2	minecraft:block.respawn_anchor.ambient
-22	minecraft:block.respawn_anchor.charge
+23	minecraft:block.respawn_anchor.charge
 7	minecraft:block.respawn_anchor.deplete
-4	minecraft:block.respawn_anchor.set_spawn
+5	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
-2	minecraft:block.sand.break
+3	minecraft:block.sand.break
+1	minecraft:block.sand.fall
 2	minecraft:block.sand.step
 1	minecraft:block.sculk.charge
 1	minecraft:block.sculk_sensor.clicking
@@ -9862,6 +9881,7 @@
 1	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
+1	minecraft:entity.allay.death
 2	minecraft:entity.blaze.ambient
 1	minecraft:entity.blaze.burn
 12	minecraft:entity.blaze.shoot
@@ -9874,15 +9894,17 @@
 13	minecraft:entity.ender_dragon.growl
 1	minecraft:entity.enderman.teleport
 1	minecraft:entity.evoker.cast_spell
+1	minecraft:entity.evoker.prepare_summon
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 3	minecraft:entity.generic.big_fall
-55	minecraft:entity.generic.explode
+57	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
 1	minecraft:entity.guardian.attack
 2	minecraft:entity.husk.ambient
+1	minecraft:entity.illusioner.mirror_move
 2	minecraft:entity.iron_golem.attack
 5	minecraft:entity.iron_golem.damage
 5	minecraft:entity.iron_golem.death
@@ -9916,17 +9938,17 @@
 1	minecraft:entity.villager.no
 2	minecraft:entity.warden.dig
 4	minecraft:entity.warden.emerge
-53	minecraft:entity.warden.heartbeat
+54	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 7	minecraft:entity.warden.roar
-19	minecraft:entity.warden.sonic_boom
-13	minecraft:entity.warden.sonic_charge
+20	minecraft:entity.warden.sonic_boom
+15	minecraft:entity.warden.sonic_charge
 7	minecraft:entity.wither.ambient
 3	minecraft:entity.wither.death
 1	minecraft:entity.wither.hurt
 1	minecraft:entity.wither.shoot
-11	minecraft:entity.wither.spawn
+12	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.death
 4	minecraft:entity.wither_skeleton.hurt
 2	minecraft:entity.zombie.attack_iron_door
@@ -9936,7 +9958,7 @@
 33	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
-3	minecraft:glitter_
+5	minecraft:glitter_
 6	minecraft:glitter_4
 2	minecraft:glow
 6	minecraft:husk
@@ -9948,7 +9970,7 @@
 6	minecraft:item.book.page_turn
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
-3	minecraft:item.elytra.flying
+5	minecraft:item.elytra.flying
 7	minecraft:item.firecharge.use
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
@@ -9957,7 +9979,9 @@
 2	minecraft:item.shield.break
 2	minecraft:item.trident.hit
 1	minecraft:item.trident.hit_ground
-1	minecraft:item.trident.riptide_3
+1	minecraft:item.trident.riptide_1
+1	minecraft:item.trident.riptide_2
+2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 3	minecraft:item.trident.thunder
 2	minecraft:large_smoke
@@ -9971,7 +9995,7 @@
 6	minecraft:skeleton
 13	minecraft:soul_
 38	minecraft:soul_fire_flame
-1	minecraft:spark_
+3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
@@ -10078,6 +10102,8 @@
 1	music.helvar
 1	music.helvar.calm
 1	music.helvar.war
+1	music.paimon.one
+1	music.paimon.two
 1	music_disc_cat
 8	muster
 12	mutant
@@ -10507,7 +10533,7 @@
 3	onFire
 1	onFlap
 1	on_foot
-10	one
+11	one
 1	one arrow in your pack lasts forever.
 1	ong
 1	online
@@ -10616,7 +10642,13 @@
 2	oy
 3	p2
 3	p3
+2	p_apo1
+2	p_apo2
+2	p_apo3
+2	p_broken
 2	p_gate
+2	p_gear
+2	p_take
 3	pack
 1	pack space
 1	pack_alpha_
@@ -10628,6 +10660,7 @@
 10	paimon
 3	paimon.
 2	paimonStrength
+1	paimon_apotheosis
 2	paimon_ash
 1	paimon_breakable
 1	paimon_door
@@ -10640,8 +10673,9 @@
 1	paimon_gate_ash_
 1	paimon_gate_chariot_
 1	paimon_gate_door_
+1	paimon_gem_stand.png
 1	paimon_last_garden
-3	paimon_m_
+4	paimon_m_
 1	paimon_m_crown_breaker_1.png
 1	paimon_m_crown_breaker_2.png
 1	paimon_m_crown_breaker_3.png
@@ -10651,6 +10685,8 @@
 1	paimon_magic
 1	paimon_monochrome_edict
 1	paimon_rebirth
+1	paimon_rise_
+1	paimon_rise_ash_
 4	paimon_scene_
 1	paimon_test
 1	paimon_true_back.png
@@ -10658,6 +10694,7 @@
 1	paimon_true_side.png
 1	paimonbody
 1	paimongate
+1	paimonrise
 1	paimonscenes
 1	paimonvfx
 2	paint
@@ -11219,7 +11256,7 @@
 1	rip oof ugh f
 3	riposte
 1	riptide
-7	rise
+8	rise
 2	riseAt
 1	risen
 1	risp
@@ -11553,6 +11590,7 @@
 3	shake_ground
 4	shake_off
 1	shalker
+2	shardfall
 2	share
 1	sharpness
 1	shawty
@@ -11790,7 +11828,7 @@
 2	spawned
 1	spawns
 2	spct
-3	spear
+4	spear
 1	spear_cast
 7	speed
 1	speedTenths
@@ -11889,7 +11927,7 @@
 1	stick around
 2	still
 2	stock me up
-25	stomp
+26	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -12260,6 +12298,7 @@
 1	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
 1	textures/entity/knight_boss_phase2.png
+1	textures/entity/paimon_gem.png
 1	textures/entity/royal_wagon/black.png
 1	textures/entity/soul_flame_strike_sigil.png
 3	textures/entity/tremorzilla/
@@ -12479,7 +12518,7 @@
 2	time set 13000
 1	time set 23990
 3	time set 6000
-38	time set midnight
+39	time set midnight
 26	time set noon
 1	timeWithoutTarget
 4	timer
@@ -12592,8 +12631,10 @@
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -59 0.5 0 0
+1	tp @s 0.5 -60 -10.5 0 5
 2	tp @s 0.5 -60 -12.5 0 10
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
+2	tp @s 0.5 -60 -14.5 0 5
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 0.5 -60 -70
 6	tp @s 0.5 -60 0.5 -90 0
@@ -12785,7 +12826,7 @@
 2	twisted_sonic
 2	twisted_vomit
 3	twisted_warden
-5	two
+6	two
 2	tx
 6	ty
 1	ty bro
@@ -12860,7 +12901,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-22	unchecked
+23	unchecked
 1	uncommon
 1	uncommon_material
 2	undefined

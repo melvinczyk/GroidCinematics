@@ -364,6 +364,7 @@ public final class PaimonTeleportCubeVfxClient {
    }
 
    private static void vertex(BufferBuilder b, Matrix4f m, Vec3 cam, Vec3 p, int color, float alpha) {
+      if (gem) color = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemRgb(color);   // GROID
       b.vertex(m, (float)(p.x - cam.x), (float)(p.y - cam.y), (float)(p.z - cam.z)).color(color >> 16 & 255, color >> 8 & 255, color & 255, (int)(Mth.clamp(alpha, 0.0F, 1.0F) * 255.0F)).endVertex();
    }
 
@@ -400,11 +401,16 @@ public final class PaimonTeleportCubeVfxClient {
       EXTERNAL.clear();
    }
 
+   /** GROID: this frame, whether his second shape is near (his blinks are then drawn in gem dust). */
+   private static boolean gem;
+
    public static void render(RenderLevelStageEvent event) {
+      gem = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemNear();
       renderCasts(event, CASTS);
    }
 
    public static void renderExternal(RenderLevelStageEvent event) {
+      gem = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemNear();
       EXTERNAL.removeIf((cast) -> cast.age(Util.getMillis()) > 18.0F);
       renderCasts(event, EXTERNAL);
    }

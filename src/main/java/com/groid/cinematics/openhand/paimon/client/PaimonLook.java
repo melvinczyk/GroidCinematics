@@ -22,6 +22,11 @@ public final class PaimonLook {
         default List<Shape> shapes(float partial) {
             return List.of();
         }
+
+        /** Whether he is drawn in his second shape (the gem dust incarnate) before the fight has him in it (his Apotheosis). */
+        default boolean gem(float partial) {
+            return false;
+        }
     }
 
     private static int subject = -1;
@@ -62,6 +67,40 @@ public final class PaimonLook {
     public static List<Shape> shapes(PaimonEntity boss, float partial) {
         Look l = of(boss);
         return l == null ? List.of() : l.shapes(partial);
+    }
+
+    /** Whether to draw him in his second shape: in it (the fight's), or a scene shows him taking it. */
+    public static boolean gem(PaimonEntity boss, float partial) {
+        if (boss.gemForm()) return true;
+        Look l = of(boss);
+        return l != null && l.gem(partial);
+    }
+
+    /** Whether Paimon's second shape is in sight (within 128): his movement and arena effects are then drawn in gem dust. Once per frame. */
+    public static boolean gemNear() {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) return false;
+        for (var e : mc.level.entitiesForRendering())
+            if (e instanceof PaimonEntity p && p.gemForm() && p.distanceToSqr(mc.player) < 128 * 128) return true;
+        return false;
+    }
+
+    private static final int[] RAMP = {0x1B1978, 0x5856AF, 0x8982C2, 0xD4A6A4, 0xFFE4EC};
+
+    /** A colour laid on gem dust's ramp (indigo, periwinkle, blush, pale pink) by its lightness: his second shape's colours for any of his effects. */
+    public static int gemRgb(int rgb) {
+        float l = (0.3F * (rgb >> 16 & 255) + 0.59F * (rgb >> 8 & 255) + 0.11F * (rgb & 255)) / 255F;
+        float k = Math.min(0.999F, Math.max(0F, l * 1.15F)) * (RAMP.length - 1);
+        int i = (int) k;
+        float f = k - i;
+        int a = RAMP[i], b = RAMP[i + 1], out = 0;
+        for (int s = 16; s >= 0; s -= 8) out |= Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * f) << s;
+        return out;
+    }
+
+    /** Whether a shape (or a scene's colour) is being drawn now, not his own body. */
+    public static boolean drawingShape() {
+        return drawing != null;
     }
 
     public static void drawing(@Nullable Shape s) {

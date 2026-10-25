@@ -42,6 +42,7 @@ public final class PaimonClientEvents {
          ensureWorld();
          PaimonClientClock.now();
          PaimonArenaClient.tick();
+         com.groid.cinematics.openhand.paimon.client.PaimonMusic.tick();   // GROID: his fight music
       }
    }
 

@@ -23,13 +23,38 @@ public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
       super(context, model);
       this.withScale(1.75F);
       this.shadowRadius = 0.65F;
+      this.addRenderLayer(new GemGlow(this));   // GROID: his second shape's cracks of light
+   }
+
+   /** GROID: in his second shape, he is drawn larger. */
+   public static final float GEM_SCALE = 1.14F;
+
+   /** GROID: the cracks of gem light in his second shape ({@code paimon_gem_glowmask.png}), drawn lit; only on his own body in it. */
+   private static final class GemGlow extends software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<PaimonEntity> {
+      GemGlow(PaimonRenderer renderer) {
+         super(renderer);
+      }
+
+      @Override
+      public void render(PoseStack poses, PaimonEntity boss, software.bernie.geckolib.cache.object.BakedGeoModel model, net.minecraft.client.renderer.RenderType type, MultiBufferSource buffers, com.mojang.blaze3d.vertex.VertexConsumer buffer, float partial, int light, int overlay) {
+         if (PaimonGhostModelClient.renderingGhost() || PaimonLook.drawingShape() || !PaimonLook.gem(boss, partial)) return;
+         float[] look = PaimonLook.color(boss, partial);
+         if (look != null && look[3] < 0.6F) return;                    // dissolved (a scene): his light goes with him
+         super.render(poses, boss, model, type, buffers, buffer, partial, light, overlay);
+      }
    }
 
    public void render(PaimonEntity boss, float yaw, float partial, PoseStack poses, MultiBufferSource buffers, int light) {
       if (!boss.fireball()) {
          light = PaimonLook.light(boss, light);   // GROID: lit in our scenes
+         boolean gem = PaimonLook.gem(boss, partial);
+         if (gem) {                                // GROID: his second shape: larger
+            poses.pushPose();
+            poses.scale(GEM_SCALE, GEM_SCALE, GEM_SCALE);
+         }
          super.render(boss, yaw, partial, poses, buffers, light);
          this.renderAshShapes(boss, yaw, partial, poses, buffers, light);   // GROID
+         if (gem) poses.popPose();
       }
 
       if (!PaimonGhostModelClient.renderingGhost()) {
@@ -77,7 +102,12 @@ public final class PaimonRenderer extends GeoEntityRenderer<PaimonEntity> {
 
    /** GROID: shapes of him in the ash, drawn about him in his own pose (PaimonLook). */
    private void renderAshShapes(PaimonEntity boss, float yaw, float partial, PoseStack poses, MultiBufferSource buffers, int light) {
-      for (PaimonLook.Shape s : PaimonLook.shapes(boss, partial)) {
+      List<PaimonLook.Shape> shapes = PaimonLook.shapes(boss, partial);
+      if (shapes.isEmpty() && boss.gemForm() && !boss.deathCutscene()) {   // his second shape in the fight: a shell of gem light about him, pulsing
+         float t = boss.tickCount + partial, pulse = 0.5F + 0.5F * net.minecraft.util.Mth.sin(t * 0.18F);
+         shapes = List.of(new PaimonLook.Shape(net.minecraft.world.phys.Vec3.ZERO, 0, 1.035F + 0.02F * pulse, 0.54F, 0.51F, 0.95F, 0.16F + 0.1F * pulse));   // gem dust's periwinkle
+      }
+      for (PaimonLook.Shape s : shapes) {
          if (s.a() <= 0.01F) continue;
          poses.pushPose();
          try {
