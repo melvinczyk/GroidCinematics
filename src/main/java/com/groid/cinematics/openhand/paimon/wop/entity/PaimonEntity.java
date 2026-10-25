@@ -110,9 +110,12 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
    public static final double TRUE_HEALTH = 1500.0D, ECHO_HEALTH = 700.0D;
    private static final EntityDataAccessor<Boolean> DEATH_CUTSCENE = SynchedEntityData.defineId(PaimonEntity.class, EntityDataSerializers.BOOLEAN);
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
-   private static final RawAnimation[] ANIMATIONS = new RawAnimation[]{RawAnimation.begin().thenLoop("idle"), RawAnimation.begin().thenPlay("throwflame"), RawAnimation.begin().thenPlay("lunge"), RawAnimation.begin().thenPlayAndHold("fakedeath"), RawAnimation.begin().thenPlay("rise"), RawAnimation.begin().thenPlayAndHold("cast"), RawAnimation.begin().thenLoop("guard"), RawAnimation.begin().thenPlay("stagger"), RawAnimation.begin().thenLoop("fallen"), RawAnimation.begin().thenPlay("royal_slash_a"), RawAnimation.begin().thenPlay("royal_slash_b"), RawAnimation.begin().thenPlay("royal_finisher"), RawAnimation.begin().thenPlayAndHold("rush_charge"), RawAnimation.begin().thenLoop("rush"), RawAnimation.begin().thenPlay("flight_takeoff"), RawAnimation.begin().thenPlayAndHold("aerial_charge"), RawAnimation.begin().thenLoop("dive"), RawAnimation.begin().thenPlay("cast_light"), RawAnimation.begin().thenPlayAndHold("cast_heavy"), RawAnimation.begin().thenPlay("horizon_slash"), RawAnimation.begin().thenPlayAndHold("halo_cast"), RawAnimation.begin().thenPlayAndHold("spear_cast"), RawAnimation.begin().thenPlay("slam"), RawAnimation.begin().thenPlayAndHold("phantom_cast"), RawAnimation.begin().thenPlayAndHold("ultimate_cast"), RawAnimation.begin().thenPlay("recovery"), RawAnimation.begin().thenPlayAndHold("phase2_awaken"), RawAnimation.begin().thenPlay("fallen_snap"), RawAnimation.begin().thenPlayAndHold("ash_form"), RawAnimation.begin().thenLoop("hover")};   // GROID: ash_form, hover (ours, tools/gen_paimon_assets.py)
-   /** GROID: the slots of our clips in {@link #animate}: formed out of ash in the air (the Summoning), and hovering on his wings. */
-   public static final int ANIM_ASH_FORM = 28, ANIM_HOVER = 29;
+   private static final RawAnimation[] ANIMATIONS = new RawAnimation[]{RawAnimation.begin().thenLoop("idle"), RawAnimation.begin().thenPlay("throwflame"), RawAnimation.begin().thenPlay("lunge"), RawAnimation.begin().thenPlayAndHold("fakedeath"), RawAnimation.begin().thenPlay("rise"), RawAnimation.begin().thenPlayAndHold("cast"), RawAnimation.begin().thenLoop("guard"), RawAnimation.begin().thenPlay("stagger"), RawAnimation.begin().thenLoop("fallen"), RawAnimation.begin().thenPlay("royal_slash_a"), RawAnimation.begin().thenPlay("royal_slash_b"), RawAnimation.begin().thenPlay("royal_finisher"), RawAnimation.begin().thenPlayAndHold("rush_charge"), RawAnimation.begin().thenLoop("rush"), RawAnimation.begin().thenPlay("flight_takeoff"), RawAnimation.begin().thenPlayAndHold("aerial_charge"), RawAnimation.begin().thenLoop("dive"), RawAnimation.begin().thenPlay("cast_light"), RawAnimation.begin().thenPlayAndHold("cast_heavy"), RawAnimation.begin().thenPlay("horizon_slash"), RawAnimation.begin().thenPlayAndHold("halo_cast"), RawAnimation.begin().thenPlayAndHold("spear_cast"), RawAnimation.begin().thenPlay("slam"), RawAnimation.begin().thenPlayAndHold("phantom_cast"), RawAnimation.begin().thenPlayAndHold("ultimate_cast"), RawAnimation.begin().thenPlay("recovery"), RawAnimation.begin().thenPlayAndHold("phase2_awaken"), RawAnimation.begin().thenPlay("fallen_snap"), RawAnimation.begin().thenPlayAndHold("ash_form"), RawAnimation.begin().thenLoop("hover"),
+         RawAnimation.begin().thenLoop("kneel_broken"), RawAnimation.begin().thenLoop("dust_rise"), RawAnimation.begin().thenLoop("apo_reveal")};   // GROID: ours (tools/gen_paimon_assets.py, checked in Blockbench)
+   /** GROID: the slots of our clips in {@link #animate}: formed out of ash in the air (the Summoning), hovering on his wings; his Apotheosis's: broken on his knees, rising into the dust, his second shape revealed. */
+   public static final int ANIM_ASH_FORM = 28, ANIM_HOVER = 29, ANIM_KNEEL_BROKEN = 30, ANIM_DUST_RISE = 31, ANIM_APO_REVEAL = 32;
+   /** GROID: his second shape at rest and on the move in the fight: never still. */
+   private static final RawAnimation GEM_IDLE_ANIM = RawAnimation.begin().thenLoop("gem_idle"), GEM_FLY_ANIM = RawAnimation.begin().thenLoop("gem_fly");
    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.groidcinematics.paimon"), BossBarColor.RED, BossBarOverlay.PROGRESS);
    private final PaimonEffects effects = new PaimonEffects(this);
@@ -161,8 +164,16 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
    public static final float TRUE_TEMPO = 1.6F, ECHO_TEMPO = 1.35F;
    private double tempoCarry;
 
+   /** GROID: his second shape's tempo (the True Paimon, gem dust incarnate; at most 2, two combat steps a tick). */
+   public static final float GEM_TEMPO = 1.8F;
+
    public float tempo() {
-      return this.isTruePaimon() ? TRUE_TEMPO : ECHO_TEMPO;
+      return this.gemForm() ? GEM_TEMPO : this.isTruePaimon() ? TRUE_TEMPO : ECHO_TEMPO;
+   }
+
+   /** GROID: the True Paimon's second shape (the gem dust incarnate, after his Apotheosis): drawn in it, and faster, with more workings. */
+   public boolean gemForm() {
+      return this.isTruePaimon() && this.secondPhase();
    }
 
    /** GROID: how many combat steps this tick takes (1 or 2), so the clock averages {@link #tempo()}. */
@@ -372,6 +383,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
       }
 
       super.tick();
+      if (this.level().isClientSide && this.gemForm() && !this.deathCutscene() && !this.isInvisible()) this.shedGemDust();   // GROID
       if (!this.level().isClientSide && !this.isRemoved()) {
          if (RealmController.tick(this)) {
             this.bossBar.setVisible(this.state().fighting());
@@ -421,6 +433,9 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
                      if (this.stateTicks >= 54) {                         // GROID: no mercy, no choice: the ending is refused and he stands again
                         this.assignDecisionOwner();
                         this.changeState(EncounterState.REVIVING);
+                        if (this.isTruePaimon() && this.level() instanceof net.minecraft.server.level.ServerLevel sl) {   // GROID: his Apotheosis (our scene) in place of his own revival
+                           com.groid.cinematics.openhand.paimon.PaimonScenes.apotheosis(sl, this);
+                        }
                      }
                      break;
                   case MERCY:
@@ -842,7 +857,30 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
       }
    }
 
+   /** GROID: the colours of gem dust (Apotheosis's: indigo, periwinkle, blush), as {@code PaimonScripts.DUST}. */
+   private static final org.joml.Vector3f[] GEM_DUST = {new org.joml.Vector3f(0.14F, 0.16F, 0.64F), new org.joml.Vector3f(0.54F, 0.51F, 0.76F), new org.joml.Vector3f(0.83F, 0.65F, 0.64F), new org.joml.Vector3f(1.0F, 0.89F, 0.93F)};
+
+   /** GROID: his second shape sheds gem dust as he moves: motes off his body and wings, drifting up, and a spark now and then. */
+   private void shedGemDust() {
+      var r = this.getRandom();
+      double h = 3.45D * 1.14D;
+      for (int i = 0; i < 3; ++i) {
+         double x = this.getX() + (r.nextDouble() - 0.5D) * 2.4D, y = this.getY() + 0.4D + r.nextDouble() * h, z = this.getZ() + (r.nextDouble() - 0.5D) * 2.4D;
+         this.level().addParticle(new net.minecraft.core.particles.DustParticleOptions(GEM_DUST[r.nextInt(GEM_DUST.length)], 0.9F + r.nextFloat() * 0.7F), x, y, z, 0.0D, 0.02D, 0.0D);
+      }
+      if (r.nextInt(3) == 0) {
+         this.level().addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, this.getX() + (r.nextDouble() - 0.5D) * 1.6D, this.getY() + 1.0D + r.nextDouble() * h * 0.8D, this.getZ() + (r.nextDouble() - 0.5D) * 1.6D, 0.0D, 0.03D, 0.0D);
+      }
+   }
+
+   /** GROID: our Apotheosis scene has ended (or could not play): he stands in his second shape. */
+   public void apotheosisDone() {
+      if (this.state() == EncounterState.REVIVING) this.stateTicks = 600;
+      this.revivalTick();
+   }
+
    private void revivalTick() {
+      if (this.isTruePaimon() && this.stateTicks < 600) this.stateTicks = 600;   // GROID: the True Paimon's rise is our scene (PaimonScenes.apotheosis), not his ceremony
       this.getNavigation().stop();
       this.setDeltaMovement(Vec3.ZERO);
       this.setNoAi(true);
@@ -905,7 +943,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
       if (this.stateTicks >= 600) {
          this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.tierHealth() * 1.25D * this.encounterScale);
          this.setHealth(this.getMaxHealth());
-         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.38D);
+         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.isTruePaimon() ? 0.46D : 0.38D);   // GROID: his second shape is faster
          this.setNoAi(false);
          this.setInvisible(false);
          this.changeState(EncounterState.PHASE_TWO);
@@ -915,6 +953,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
          Player player = this.nearest(40.0D);
          this.setTarget(player);
          this.director.phaseTwoOpener();
+         if (this.isTruePaimon()) this.director.hold(Math.round(60 * GEM_TEMPO));   // GROID: three seconds out of his Apotheosis before he comes
          this.updateBossViewers();
       }
 
@@ -1325,6 +1364,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
 
          int animation = this.entityData.get(ANIMATION);
          event.getController().setAnimationSpeed(animation != 0 && this.state().fighting() ? this.tempo() : 1.0D);   // GROID: his clips keep pace with the tempo
+         if (animation == 0 && this.gemForm() && !this.deathCutscene()) return event.setAndContinue(event.isMoving() ? GEM_FLY_ANIM : GEM_IDLE_ANIM);   // GROID
          return animation == 0 && event.isMoving() && !this.state().fallen() && !this.friendly() ? event.setAndContinue(WALK_ANIM) : event.setAndContinue(ANIMATIONS[Math.max(0, Math.min(ANIMATIONS.length - 1, animation))]);
       })});
    }

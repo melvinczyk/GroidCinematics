@@ -86,8 +86,51 @@ public final class SceneManager {
                     s.stopped = true;
                 }
             }
-            if (s.stopped || t >= s.duration()) end(s);
+            if (!s.stopped) checkSkip(s);
+            if (s.skip && !s.stopped) fastForward(s, t + 1);
+            if (s.stopped || s.skip || t >= s.duration()) end(s);
             else if (t % 5 == 0) admit(s);
+        }
+    }
+
+    /** A viewer starts or stops holding the skip key. */
+    public static void vote(ServerPlayer p, int id, boolean on) {
+        for (ActiveScene s : SCENES) {
+            if (s.id != id || s.stopped || !s.watching(p)) continue;
+            if (on) s.skipVotes.add(p.getUUID());
+            else s.skipVotes.remove(p.getUUID());
+            return;
+        }
+    }
+
+    /** Everyone still here holding the key skips; the count is told to the viewers when it changes. */
+    private static void checkSkip(ActiveScene s) {
+        int ready = 0, total = 0;
+        for (ServerPlayer p : s.level.players()) {
+            if (!s.viewers.contains(p.getUUID())) continue;
+            total++;
+            if (s.skipVotes.contains(p.getUUID())) ready++;
+        }
+        if (total > 0 && ready == total) {
+            s.skip = true;
+            return;
+        }
+        if (ready == s.lastReady && total == s.lastTotal) return;
+        s.lastReady = ready;
+        s.lastTotal = total;
+        for (ServerPlayer p : s.level.players()) {
+            if (s.viewers.contains(p.getUUID())) CineNetwork.send(p, new CineNetwork.SkipVotes(s.id, ready, total));
+        }
+    }
+
+    /** The rest of the director's cues run at once (a boss is spawned, held, released as it would have been), then the scene ends as if it had run out. */
+    private static void fastForward(ActiveScene s, int from) {
+        GroidCinematics.LOG.info("[cine] scene {} '{}' skipped at tick {}", s.id, s.key, from - 1);
+        if (s.ticker == null) return;
+        try {
+            for (int u = from; u <= s.duration() && !s.stopped; u++) s.ticker.tick(s, u);
+        } catch (Throwable e) {
+            GroidCinematics.LOG.error("[cine] scene '{}' failed skipping; ending it", s.key, e);
         }
     }
 

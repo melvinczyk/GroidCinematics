@@ -2,12 +2,16 @@
 """Builds Paimon's art from "Cult of Azazel: Wrath of Paimon" by wal_bos (MIT; NOTICE-paimon.txt): his model and texture as they are, and his animations rebuilt.
 
   python tools/gen_paimon_assets.py ours   # only our clips (ash_form, hover), into the ported animation file
+  python tools/gen_paimon_assets.py gem    # only his second shape's texture (paimon_gem*.png), from his own
   python tools/gen_paimon_assets.py        # writes assets/groidcinematics/{geo,animations,textures}/entity/hand/paimon*
   PAIMON_JAR=/path/wrathofpaimon-*.jar python tools/gen_paimon_assets.py
 
 What it makes
   * paimon.geo.json / paimon.png: his own (11 bones: Head, Body, CAPE, wing1, wing2, halo, arms, legs).
   * paimon_glowmask.png: the warm, bright pixels of his texture (eyes, the runes on his chest, the halo, the gold edge of his wings), lit by GeckoLib's glow layer.
+  * paimon_gem.png / paimon_gem_glowmask.png: his second shape, the gem dust incarnate (the owner, 2026-10-25): his own texture's pixels, the stone laid on
+    gem dust's own colours (Apotheosis's items/gem_dust.png: indigo, periwinkle, blush), every edge and highlight of it the dust's pale pink sparkle.
+    The glowmask is the cracks, the runes and the halo (drawn lit, GeckoLib's eyes render type).
   * paimon.animation.json: every clip we use, named animation.paimon.<clip>. His own clips are resampled at 20 fps and
       - sped up (TEMPO: the mod's are slow; ours strike sooner and recover faster),
       - pushed further (attacks' big rotations x PUSH),
@@ -446,18 +450,193 @@ def ash_form_at(t):
     return p
 
 
+# ---- his Apotheosis and his second shape (the owner, 2026-10-25: "he isn't very animated"), each pose checked in Blockbench (tools/bb_hand.py)
+
+def wob(t, f, ph=0.0):
+    return math.sin(2 * math.pi * f * t + ph)
+
+
+# on his knees where he fell: slumped, head down, arms hanging, wings fallen open on the floor, the halo tipped and dim
+KNEEL = Q(bone_p=[0, -10, 0], Body=[26, 0, 0], Head=[34, 0, 0], RightArm=[-8, 0, 10], LeftArm=[-14, 0, -8], RightLeg=[-84, 0, 6], LeftLeg=[-84, 0, -6],
+          wing1=[12, -14, 84], wing2=[12, 14, -84], CAPE=[30, 0, 0], halo_p=[0, -2, 2], halo=[22, 0, 14], halo_s=[0.85, 0.85, 0.85])
+
+
+def kneel_broken_at(t):
+    """3 s loop: on his knees, breathing hard and ragged, a shudder through him now and then, the head jerking up and sinking back."""
+    p = Q(**{k + ("" if ch == "rotation" else "_p" if ch == "position" else "_s"): v for k, chans in KNEEL.items() for ch, v in chans.items()})
+    breath = wob(t, 2 / 3)
+    shudder = max(0.0, wob(t, 1 / 3, 0.4)) ** 6                                # one hard shudder each loop
+    tr = shudder * wob(t, 9)
+    p["Body"]["rotation"] = [26 + 4 * breath + 4 * tr, 2 * tr, 1.5 * tr]
+    p["Head"]["rotation"] = [34 - 6 * breath - 16 * shudder, 5 * tr, 0]
+    p["RightArm"]["rotation"] = [-8 - 3 * breath + 6 * tr, 0, 10 + 2 * breath]
+    p["LeftArm"]["rotation"] = [-14 - 3 * breath - 5 * tr, 0, -8 - 2 * breath]
+    p["wing1"]["rotation"] = [12 + 3 * tr, -14 + 4 * breath, 84 - 8 * tr]    # fallen: wing1 +z ~100 hangs it straight down (checked in Blockbench)
+    p["wing2"]["rotation"] = [12 + 3 * tr, 14 - 4 * breath, -84 + 8 * tr]
+    p["bone"]["position"] = [0, -10 + 0.4 * breath, 0]
+    p["halo"]["rotation"] = [22 + 3 * tr, 0, 14 + 20 * t / 3]
+    return p
+
+
+# gathering the dust: risen off his knees, back arched, head thrown back, arms out and palms up, wings opening as it comes in
+RISE = Q(Body=[-14, 0, 0], Head=[-40, 0, 0], RightArm=[-30, 0, 64], LeftArm=[-30, 0, -64], RightLeg=[8, 0, 6], LeftLeg=[2, 0, -6],
+         wing1=[-6, 40, -10], wing2=[-6, -40, 10], CAPE=[-26, 0, 0], halo_s=[1.1, 1.1, 1.1])
+
+
+def dust_rise_at(t):
+    """3 s loop: hanging in the dust with his arms out, jolted as it enters him (two hard jolts a loop), the wings drawing open and shut, the halo turning faster."""
+    p = Q(**{k + ("" if ch == "rotation" else "_p" if ch == "position" else "_s"): v for k, chans in RISE.items() for ch, v in chans.items()})
+    jolt = max(0.0, wob(t, 2 / 3, 1.0)) ** 8
+    sway = wob(t, 1 / 3)
+    p["Body"]["rotation"] = [-14 - 8 * jolt + 2 * sway, 4 * sway, 3 * wob(t, 1 / 3, 1)]
+    p["Head"]["rotation"] = [-40 - 10 * jolt, 6 * sway, 0]
+    p["RightArm"]["rotation"] = [-30 - 14 * jolt + 4 * sway, 6 * wob(t, 2 / 3), 64 + 10 * jolt]
+    p["LeftArm"]["rotation"] = [-30 - 14 * jolt + 4 * sway, -6 * wob(t, 2 / 3), -64 - 10 * jolt]
+    p["RightLeg"]["rotation"] = [8 + 5 * wob(t, 1 / 3, 2), 0, 6]
+    p["LeftLeg"]["rotation"] = [2 + 5 * wob(t, 1 / 3, 2.6), 0, -6]
+    open_ = 0.5 + 0.5 * wob(t, 1 / 3, -1.5)
+    p["wing1"]["rotation"] = [-6, 40 - 24 * open_, -10 - 22 * open_ - 8 * jolt]
+    p["wing2"]["rotation"] = [-6, -40 + 24 * open_, 10 + 22 * open_ + 8 * jolt]
+    p["CAPE"]["rotation"] = [-26 - 10 * open_, 0, 4 * sway]
+    p["bone"] = {"position": [0, 0.8 * sway, 0]}
+    p["halo"] = {"rotation": [0, 0, 360 * t / 3 * 2], "scale": [1.1 + 0.08 * jolt] * 3}
+    return p
+
+
+# the reveal: upright and still, arms spread low and wide, wings thrown fully open, chin level, looking at you
+REVEAL = Q(Body=[-4, 0, 0], Head=[2, 0, 0], RightArm=[-12, 0, 52], LeftArm=[-12, 0, -52], RightLeg=[-6, 0, 5], LeftLeg=[0, 0, -5],
+           wing1=[-14, 30, -34], wing2=[-14, -30, 34], CAPE=[-16, 0, 0], halo_s=[1.35, 1.35, 1.35])
+
+
+def apo_reveal_at(t):
+    """4 s loop: his second shape, held in the air: slow, heavy wingbeats (one each 2 s), the arms opening a little on each, the head still, the halo
+    turning slowly behind it."""
+    p = Q(**{k + ("" if ch == "rotation" else "_p" if ch == "position" else "_s"): v for k, chans in REVEAL.items() for ch, v in chans.items()})
+    beat = wob(t, 0.5)
+    stroke = beat if beat > 0 else beat * 0.5
+    p["wing1"]["rotation"] = [-14 - 6 * stroke, 30 + 22 * stroke, -34 + 18 * stroke]
+    p["wing2"]["rotation"] = [-14 - 6 * stroke, -30 - 22 * stroke, 34 - 18 * stroke]
+    p["RightArm"]["rotation"] = [-12 + 3 * stroke, 0, 52 + 6 * stroke]
+    p["LeftArm"]["rotation"] = [-12 + 3 * stroke, 0, -52 - 6 * stroke]
+    p["Body"]["rotation"] = [-4 + 2 * wob(t, 0.5, -0.8), 0, 0]
+    p["Head"]["rotation"] = [2 - 2 * wob(t, 0.5, -0.8), 0, 0]
+    p["CAPE"]["rotation"] = [-16 - 8 * wob(t, 0.5, -1.4), 0, 2 * wob(t, 0.25)]
+    p["bone"] = {"position": [0, 1.6 * wob(t, 0.5, -1.2), 0]}
+    p["halo"] = {"rotation": [0, 0, 90 * t], "scale": [1.35] * 3}
+    return p
+
+
+def gem_idle_at(t):
+    """1.2 s loop: his second shape at rest in the fight is never at rest: quick hard wingbeats, coiled forward, arms ready, the halo spinning."""
+    ph = 2 * math.pi * t / 1.2
+    down = math.sin(ph)
+    stroke = down if down > 0 else down * 0.55
+    p = Q(Body=[16, 0, 0], Head=[-12, 0, 0], RightArm=[-30, 0, 26], LeftArm=[-30, 0, -26], RightLeg=[-18, 0, 5], LeftLeg=[-8, 0, -5],
+          wing1=[0, 24, 6], wing2=[0, -24, -6], CAPE=[-20, 0, 0])
+    p["wing1"]["rotation"] = [-8 * stroke, 24 + 40 * stroke, 6 + 22 * stroke]
+    p["wing2"]["rotation"] = [-8 * stroke, -24 - 40 * stroke, -6 - 22 * stroke]
+    p["Body"]["rotation"] = [16 + 3 * math.sin(ph - 0.6), 4 * math.sin(ph / 2), 0]
+    p["Head"]["rotation"] = [-12 - 3 * math.sin(ph - 0.6), -4 * math.sin(ph / 2), 0]
+    p["RightArm"]["rotation"] = [-30 + 6 * math.sin(ph - 1.0), 0, 26 + 6 * stroke]
+    p["LeftArm"]["rotation"] = [-30 + 6 * math.sin(ph - 1.0), 0, -26 - 6 * stroke]
+    p["RightLeg"]["rotation"] = [-18 + 8 * math.sin(ph - 1.6), 0, 5]
+    p["LeftLeg"]["rotation"] = [-8 + 8 * math.sin(ph - 1.9), 0, -5]
+    p["CAPE"]["rotation"] = [-20 - 12 * math.sin(ph - 1.2), 0, 3 * math.sin(ph / 2)]
+    p["bone"] = {"position": [0, 1.8 * math.sin(ph - 1.4), 0]}
+    p["halo"] = {"rotation": [0, 0, 300 * t / 1.2], "scale": [1.2] * 3}
+    return p
+
+
+def gem_fly_at(t):
+    """0.8 s loop: driving after you, low and leaning hard, wings beating fast and swept back, arms trailing, the cape streaming."""
+    ph = 2 * math.pi * t / 0.8
+    down = math.sin(ph)
+    stroke = down if down > 0 else down * 0.6
+    p = Q(Body=[42, 0, 0], Head=[-34, 0, 0], RightArm=[30, 0, 18], LeftArm=[30, 0, -18], RightLeg=[-40, 0, 4], LeftLeg=[-32, 0, -4],
+          wing1=[0, -6, 10], wing2=[0, 6, -10], CAPE=[-48, 0, 0])
+    p["wing1"]["rotation"] = [-10 * stroke, -6 + 34 * stroke, 10 + 18 * stroke]
+    p["wing2"]["rotation"] = [-10 * stroke, 6 - 34 * stroke, -10 - 18 * stroke]
+    p["Body"]["rotation"] = [42 + 3 * math.sin(ph - 0.6), 0, 5 * math.sin(ph / 2)]
+    p["RightArm"]["rotation"] = [30 + 6 * math.sin(ph - 1.0), 0, 18]
+    p["LeftArm"]["rotation"] = [30 + 6 * math.sin(ph - 1.0), 0, -18]
+    p["RightLeg"]["rotation"] = [-40 + 6 * math.sin(ph - 1.6), 0, 4]
+    p["LeftLeg"]["rotation"] = [-32 + 6 * math.sin(ph - 1.9), 0, -4]
+    p["CAPE"]["rotation"] = [-48 - 10 * math.sin(ph * 2), 0, 4 * math.sin(ph)]
+    p["bone"] = {"position": [0, 1.0 * math.sin(ph - 1.4), 0]}
+    p["halo"] = {"rotation": [0, 0, 360 * t / 0.8], "scale": [1.2] * 3}
+    return p
+
+
 def ours():
-    """Our clips added to his: ash_form (his summoning, played and held) and hover (looped)."""
+    """Our clips added to his: ash_form (his summoning, played and held), hover (looped); his Apotheosis's kneel_broken, dust_rise, apo_reveal; his
+    second shape's gem_idle and gem_fly (all looped)."""
     path = os.path.join(OUT, "animations/paimon.animation.json")
     d = json.load(open(path))
     d["animations"]["ash_form"] = sampled(5.0, ash_form_at)
     d["animations"]["hover"] = sampled(2.0, hover_at, loop=True)
+    d["animations"]["kneel_broken"] = sampled(3.0, kneel_broken_at, loop=True)
+    d["animations"]["dust_rise"] = sampled(3.0, dust_rise_at, loop=True)
+    d["animations"]["apo_reveal"] = sampled(4.0, apo_reveal_at, loop=True)
+    d["animations"]["gem_idle"] = sampled(1.2, gem_idle_at, loop=True)
+    d["animations"]["gem_fly"] = sampled(0.8, gem_fly_at, loop=True)
     with open(path, "w") as f:
         json.dump(d, f, indent=2)
-    print("  ash_form, hover")
+    print("  ash_form, hover, kneel_broken, dust_rise, apo_reveal, gem_idle, gem_fly")
+
+
+# gem dust as Apotheosis draws it (its items/gem_dust.png, the owner's reference, 2026-10-25): deep indigo in the shade, periwinkle, then blush pink in the light
+GEM = [(18, 16, 90), (27, 25, 120), (36, 41, 163), (88, 86, 175), (137, 130, 194), (186, 162, 193), (212, 166, 164), (231, 198, 197), (255, 228, 236)]
+
+
+def gem_at(k):
+    """The dust's colour at lightness k (0 shade .. 1 light), along Apotheosis's ramp."""
+    k = max(0.0, min(1.0, k)) * (len(GEM) - 1)
+    i = min(len(GEM) - 2, int(k))
+    return lerp3(GEM[i], GEM[i + 1], k - i)
+
+
+def gem():
+    """His second shape from his own texture, in the colours of gem dust: each pixel's lightness kept and laid on the dust's ramp (indigo, periwinkle,
+    blush), shifted a little per 8-pixel facet so neighbouring faces differ; the pixels brighter than their neighbours (his texture's edges and
+    highlights) and his warm ones (eyes, runes, halo, the wings' gold) become the dust's pale pink sparkle, and only those glow."""
+    tex = Image.open(os.path.join(OUT, "textures/entity/paimon.png")).convert("RGBA")
+    w, h = tex.size
+    px = tex.load()
+    warm = glow(tex).load()
+    out, gm = Image.new("RGBA", tex.size, (0, 0, 0, 0)), Image.new("RGBA", tex.size, (0, 0, 0, 0))
+    op, gp = out.load(), gm.load()
+    lum = [[0.0] * w for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            lum[y][x] = (0.3 * r + 0.59 * g + 0.11 * b) / 255 if a >= 10 else -1
+    body = sorted(v for row in lum for v in row if v >= 0)
+    lo, hi = body[len(body) // 20], body[len(body) * 19 // 20]          # his own range, stretched over the dust's (his stone is dark)
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a < 10: continue
+            L = lum[y][x]
+            S = max(0.0, min(1.0, (L - lo) / max(1e-3, hi - lo))) ** 0.8
+            near = [lum[yy][xx] for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= xx < w and 0 <= yy < h and lum[yy][xx] >= 0]
+            edge = bool(near) and L - sum(near) / len(near) > 0.06
+            facet = math.sin((x // 8) * 1.7 + (y // 8) * 0.9) * 0.07
+            if warm[x, y][3] or edge or L > 0.62:                          # a sparkle: the dust's light end
+                c = gem_at(0.86 + 0.14 * (1 if warm[x, y][3] else L))
+                op[x, y] = tuple(int(v) for v in c) + (a,)
+                gp[x, y] = tuple(int(v) for v in c) + (255,)
+            else:                                                       # the dust's body: his lightness on its ramp, mostly indigo and periwinkle
+                op[x, y] = tuple(int(v) for v in gem_at(0.08 + 0.8 * S + facet)) + (a,)
+    d = os.path.join(OUT, "textures/entity")
+    out.save(os.path.join(d, "paimon_gem.png"))
+    gm.save(os.path.join(d, "paimon_gem_glowmask.png"))
+    print("  paimon_gem.png, paimon_gem_glowmask.png")
 
 
 def main():
+    if "gem" in os.sys.argv:
+        gem()
+        return
     if "ours" not in os.sys.argv:
         sounds()
         ported()

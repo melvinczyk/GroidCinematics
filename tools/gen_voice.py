@@ -382,6 +382,14 @@ LINES = {
         'a_come': 'He comes.',
         'r_call': 'Thou hast called... and I answer.',
         'r_shadow': 'Only a shadow of me. It will be enough.',
+        # the Apotheosis (2026-10-25, the owner): struck down in his first phase, he pulls the hall's gem dust back into himself and rises in his
+        # second shape, the dust incarnate; the last words on his face, three takes so each can be given its silence (the owner: no breaks killed it)
+        'p_broken': 'Thou hast broken the shape he gave me...',
+        'p_take': 'Then I will take another. Come back to me... every grain.',
+        'p_gear': 'Even the dust in thy gear remembers whose it was.',
+        'p_apo1': 'Now see me... as he made me.',
+        'p_apo2': 'I have reached...',
+        'p_apo3': 'Apotheosis.',
     },
 }
 
@@ -545,6 +553,7 @@ MOOD = {
     'paimon': {
         's_call': 'pa_dark', 's_dust': 'pa_tell', 's_ash': 'pa_tell', 's_name': 'pa_name', 's_power': 'pa_power', 's_never': 'pa_menace', 's_take': 'pa_menace',
         's_none': 'pa_roar', 'a_fall': 'pa_rage', 'a_crack': 'pa_agony', 'a_door': 'pa_despair', 'a_come': 'pa_verdict', 'r_call': 'pa_name', 'r_shadow': 'pa_menace',
+        'p_broken': 'pa_tell', 'p_take': 'pa_menace', 'p_gear': 'pa_tell', 'p_apo1': 'pa_name', 'p_apo2': 'pa_menace', 'p_apo3': 'pa_roar',
     },
     'azazel': {
         'kneel': 'az_cmd', 'not_kneel': 'az_mock', 'builders': 'az_boast', 'knight': 'az_boast', 'knight2': 'az_sneer',
@@ -753,7 +762,7 @@ PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 1
 # the pad; Whisper's word times say where the line's own last word ends, and the take is cut in the quiet before the pad (cut_pad).
 # Every new line goes in here.
 PAD = ' Hmm.'
-PADDED = {'helvar': {'g_done', 'g_near', 'g_god'}}
+PADDED = {'helvar': {'g_done', 'g_near', 'g_god'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
 
 
 def padded(boss, line):

@@ -28,6 +28,10 @@ public final class ActiveScene {
     private int duration;
     private int subject = -1;
     final Set<UUID> viewers = new HashSet<>();
+    /** Viewers holding the skip key right now; when every viewer is, the scene is fast-forwarded to its end. */
+    final Set<UUID> skipVotes = new HashSet<>();
+    boolean skip;
+    int lastReady = -1, lastTotal = -1;
     public boolean stopped;
     @Nullable final Ticker ticker;
     @Nullable final Runnable onEnd;

@@ -2,7 +2,7 @@
 #include "ink.glsl"
 #include "palette.glsl"
 in vec2 vUv;in vec3 vWorld,vLocal,vNormal,vLocalNormal;
-flat in vec4 vParams,vExtra;flat in float vSeed;flat in int vKind,vMove;
+flat in vec4 vParams,vExtra;flat in float vSeed;flat in int vKind,vMove,vGem;
 uniform sampler2D uDepth,uFlow;
 uniform mat4 uInvVP;uniform vec2 uResolution;uniform int uSolidPass;
 out vec4 fragColor;
@@ -103,6 +103,12 @@ void main(){
   vec2 screen=gl_FragCoord.xy/uResolution;vec4 point=uInvVP*vec4(screen*2.-1.,sceneDepth*2.-1.,1.);
   soft=clamp((length(point.xyz/point.w)-length(vWorld))/.18,0.,1.);
  }
+ color=max(color,vec3(0.));
+ // GROID: his second shape's workings in the colours of gem dust (Apotheosis's: indigo, periwinkle, blush, pale pink), the brightness kept
+ if(vGem==1){float L=dot(color,vec3(.3,.59,.11));
+  vec3 g=mix(vec3(.11,.10,.47),vec3(.35,.34,.69),smoothstep(0.,.35,L));g=mix(g,vec3(.54,.51,.76),smoothstep(.35,.8,L));
+  g=mix(g,vec3(.83,.65,.64),smoothstep(.8,1.6,L));g=mix(g,vec3(1.,.89,.93),smoothstep(1.6,3.,L));
+  color=g*(L/max(.001,dot(g,vec3(.3,.59,.11))));}
  alpha=clamp(alpha*opacity*soft,0.,1.);color=max(color,vec3(0.));
  if(alpha<.001&&dot(color,color)<.00001)discard;
  fragColor=vec4(color*alpha,alpha);

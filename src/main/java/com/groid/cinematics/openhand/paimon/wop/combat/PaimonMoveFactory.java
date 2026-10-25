@@ -74,6 +74,15 @@ public final class PaimonMoveFactory {
             case CROWN_BREAKER:
                var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.CrownBreakerHandler(boss);
                break;
+            case SHARDFALL:
+               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.ShardfallHandler(boss);
+               break;
+            case FACET_CUT:
+               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.FacetCutHandler(boss);
+               break;
+            case APOTHEOSIS_NOVA:
+               var10000 = new com.groid.cinematics.openhand.paimon.wop.combat.moves.ApotheosisNovaHandler(boss);
+               break;
             default:
                throw new IncompatibleClassChangeError();
          }

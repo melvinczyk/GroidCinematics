@@ -20,7 +20,11 @@ public enum MoveId {
    SEVERING_STEPS(0, 50, 150, "severing_steps", "Severing Steps", false),
    THRONE_GRASP(1, 44, 240, "throne_grasp", "Throne's Grasp", false),
    STARFALL_CHAIN(1, 82, 260, "starfall_chain", "Starfall Chain", false),
-   CROWN_BREAKER(0, 28, 90, "crown_breaker", "Crown Breaker", false);
+   CROWN_BREAKER(0, 28, 90, "crown_breaker", "Crown Breaker", false),
+   // GROID: his second shape's (the True Paimon, gem dust incarnate)
+   SHARDFALL(1, 60, 230, "shardfall", "Shardfall", false),
+   FACET_CUT(1, 71, 170, "facet_cut", "Thousand-Facet Cut", false),
+   APOTHEOSIS_NOVA(1, 116, 1800, "apotheosis_nova", "Apotheosis Nova", true);
 
    public final int phase;
    public final int duration;

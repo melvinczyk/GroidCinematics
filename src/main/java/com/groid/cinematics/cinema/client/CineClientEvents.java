@@ -27,6 +27,7 @@ public final class CineClientEvents {
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
+            SceneSkip.tick();
             freeze();
             return;
         }

@@ -20,11 +20,12 @@ import net.minecraft.world.phys.Vec3;
  * </ul>
  */
 public final class PaimonScenes {
-    public static final String DOOR = "paimon_door", ASH = "paimon_ash", REBIRTH = "paimon_rebirth";
+    public static final String DOOR = "paimon_door", ASH = "paimon_ash", REBIRTH = "paimon_rebirth", APOTHEOSIS = "paimon_apotheosis";
 
     public static int doorLength() { return new PaimonBeats.Door().end; }
     public static int ashLength() { return new PaimonBeats.Ash().end; }
     public static int rebirthLength() { return new PaimonBeats.Rebirth().end; }
+    public static int apotheosisLength() { return new PaimonBeats.Apotheosis().end; }
 
     private PaimonScenes() {}
 
@@ -180,6 +181,58 @@ public final class PaimonScenes {
         Vec3 hand() {
             return body().add(0, 3.3, 0).add(front.scale(1.6)).add(side.scale(-1.1));
         }
+    }
+
+    /**
+     * The Apotheosis: the True Paimon's first fall, into his second shape (the fight holds him in REVIVING until it ends, then {@code apotheosisDone} stands him
+     * up in it). Held where he fell, lifted as the dust comes in, curled and thrown open in the air ({@code ash_form}, the client draws the dust and his new
+     * shape), a pillar and a ring of his own effects on the bloom (nothing struck), set down at the end.
+     */
+    public static void apotheosis(ServerLevel level, PaimonEntity p) {
+        PaimonBeats.Apotheosis b = new PaimonBeats.Apotheosis();
+        Vec3 at = p.position();
+        float yaw = yawToward(level, at, p.getYRot());
+        p.held = b.end + 2;
+        p.heldAt = at;
+        face(p, yaw);
+        p.effects().clear();
+        p.hazards().clear();
+        ActiveScene s = SceneManager.start(level, APOTHEOSIS, at, yaw, b.end, (scene, t) -> {
+            if (!p.isAlive()) {
+                scene.stop();
+                return;
+            }
+            face(p, yaw);
+            if (t == 0) p.animate(PaimonEntity.ANIM_KNEEL_BROKEN);         // on his knees
+            if (t == b.take) p.animate(PaimonEntity.ANIM_DUST_RISE);       // he rises into the dust
+            if (t == b.curl) p.animate(PaimonEntity.ANIM_ASH_FORM);        // curled in the dust; the bloom 3.45 s in
+            if (t == b.hover) p.animate(PaimonEntity.ANIM_APO_REVEAL);     // his second shape, held in the air
+            if (t == b.apo3) p.animate(26);                                // the awakening, on his last word
+            if (t == b.title) p.animate(PaimonEntity.ANIM_APO_REVEAL);
+            double up;                                                     // lifted with the dust, held aloft, set down
+            if (t < b.take) up = 0;
+            else if (t < b.curl) up = ALOFT * ramp(t, b.take, b.curl);
+            else if (t < b.land) up = ALOFT;
+            else up = ALOFT * (1 - ramp(t, b.land, b.end - 6));
+            p.heldAt = at.add(0, up, 0);
+            if (t == b.bloom) {
+                Vec3 mid = at.add(0, ALOFT + 1.6, 0);
+                p.effects().add(MoveId.IMPERIAL_HALO_BARRAGE, 4, mid.add(0, 2.4, 0), mid.add(0, 2.4, 1), 5.5F, b.land - b.bloom, 860);
+            }
+            p.fallDistance = 0;
+            p.effects().tick();                                            // held, his own tick does not run them
+        }, () -> {
+            p.held = 0;
+            p.fallDistance = 0;
+            p.effects().clear();
+            p.apotheosisDone();
+        });
+        s.setSubject(p);
+    }
+
+    private static float ramp(int t, int a, int z) {
+        float k = Math.max(0F, Math.min(1F, (t - a) / (float) (z - a)));
+        return k * k * (3 - 2 * k);
     }
 
     public static void rebirth(ServerLevel level, PaimonEntity p) {

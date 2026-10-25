@@ -76,6 +76,8 @@ public final class PaimonCeremonyClient {
                   int mode = boss.deathCutscene() ? 2 : (boss.state() == EncounterState.REVIVING ? 1 : 0);
                   // GROID: the True Paimon's death is our Ash scene: his own death ceremony (the red orb) is not drawn over it
                   if (mode == 2 && com.groid.cinematics.cinema.client.ClientScenes.running(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH)) mode = 0;
+                  // GROID: and his rise is our Apotheosis scene: his own revival ceremony is not drawn over it
+                  if (mode == 1 && boss.isTruePaimon()) mode = 0;
                   boolean fighting = boss.isAlive() && boss.state().fighting() && !boss.deathCutscene();
                   if (mode == 0 && !fighting) {
                      afterglow.cancel(boss.getUUID());

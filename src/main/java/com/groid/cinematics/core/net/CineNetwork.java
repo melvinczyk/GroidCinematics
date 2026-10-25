@@ -175,7 +175,16 @@ public final class CineNetwork {
                 com.groid.cinematics.dragon.DragonNet.Anim::decode, com.groid.cinematics.dragon.DragonNet.Anim::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(38, com.groid.cinematics.dragon.DragonNet.Beam.class, com.groid.cinematics.dragon.DragonNet.Beam::encode,
                 com.groid.cinematics.dragon.DragonNet.Beam::decode, com.groid.cinematics.dragon.DragonNet.Beam::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(39, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg.class, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::encode,
+        CHANNEL.registerMessage(39, SkipHold.class, (m, b) -> {
+            b.writeVarInt(m.id());
+            b.writeBoolean(m.on());
+        }, b -> new SkipHold(b.readVarInt(), b.readBoolean()), SkipHold::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(40, SkipVotes.class, (m, b) -> {
+            b.writeVarInt(m.id());
+            b.writeVarInt(m.ready());
+            b.writeVarInt(m.total());
+        }, b -> new SkipVotes(b.readVarInt(), b.readVarInt(), b.readVarInt()), SkipVotes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(41, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg.class, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::encode,
                 com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::decode, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
@@ -236,6 +245,25 @@ public final class CineNetwork {
     public record Stop(int id) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.cinema.client.ClientScenes.stop(id)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the skip key is held (the ring is full) or let go. */
+    public record SkipHold(int id, boolean on) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null) com.groid.cinematics.cinema.scene.SceneManager.vote(sender, id, on);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Server to viewers: how many of them are holding the skip key. */
+    public record SkipVotes(int id, int ready, int total) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.cinema.client.SceneSkip.votes(id, ready, total)));
             ctx.get().setPacketHandled(true);
         }
     }

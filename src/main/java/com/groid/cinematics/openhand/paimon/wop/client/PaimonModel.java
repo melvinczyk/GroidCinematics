@@ -12,6 +12,8 @@ public final class PaimonModel extends GeoModel<PaimonEntity> {
    private static final ResourceLocation ANIMATIONS = PaimonContent.id("animations/paimon.animation.json");
 
    private final ResourceLocation texture;
+   /** GROID: his second shape (the gem dust incarnate, tools/gen_paimon_assets.py gem), for the True Paimon's. */
+   private static final ResourceLocation GEM = PaimonContent.id("textures/entity/paimon_gem.png");
 
    public PaimonModel() {
       this("paimon");
@@ -26,7 +28,7 @@ public final class PaimonModel extends GeoModel<PaimonEntity> {
    }
 
    public ResourceLocation getTextureResource(PaimonEntity entity) {
-      return this.texture;
+      return com.groid.cinematics.openhand.paimon.client.PaimonLook.gem(entity, net.minecraft.client.Minecraft.getInstance().getPartialTick()) ? GEM : this.texture;   // GROID
    }
 
    public ResourceLocation getAnimationResource(PaimonEntity entity) {
