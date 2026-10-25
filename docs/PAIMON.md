@@ -67,7 +67,7 @@ phase one); his numbers (life, damage) are unchanged, the owner's pick: harder t
   its dust and flashes in gem dust's colours.
 - **Music** (the owner, 2026-10-25, an exception to "no music": his fight only, never his scenes): "Twin Princes", its first half under his first phase, its
   climax (93.3-180.3 s) under his second shape (`client/PaimonMusic`, `tools/make_paimon_music.py`, events `music.paimon.one|two`).
-- **Faster**: tempo 1.95 (was 1.6), pauses and cooldowns x0.38 (was x0.5), walk 0.46, teleport every 1.2 s, and 40% of his workings chain straight into the next.
+- **Faster**: tempo 1.8 (was 1.6), pauses and cooldowns x0.45 (was x0.5), walk 0.46, teleport every 1.2 s, and 25% of his workings chain straight into the next (eased from 1.95, x0.38, 40%: too aggressive, the owner).
 - **New workings** (second shape only, on his framework and visuals): *Shardfall* (shards fall where each player is going, 8 each, up to 4 players; keep turning),
   *Thousand-Facet Cut* (Severing Steps x5, quicker; every cut leaves a line on the floor that bursts 0.6 s later; first at 8+ blocks), *Apotheosis Nova* (ultimate, once
   under 45%: he rises under a growing sun, drags everyone in, then four shock rings run along the floor: **jump each ring**; he lands in a burst).

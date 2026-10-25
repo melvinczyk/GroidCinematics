@@ -165,7 +165,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
    private double tempoCarry;
 
    /** GROID: his second shape's tempo (the True Paimon, gem dust incarnate; at most 2, two combat steps a tick). */
-   public static final float GEM_TEMPO = 1.95F;
+   public static final float GEM_TEMPO = 1.8F;
 
    public float tempo() {
       return this.gemForm() ? GEM_TEMPO : this.isTruePaimon() ? TRUE_TEMPO : ECHO_TEMPO;

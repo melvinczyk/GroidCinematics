@@ -625,7 +625,7 @@ public final class PaimonCombatDirector {
                this.waitTicks = this.fast(this.boss.secondPhase() ? 24 + this.boss.getRandom().nextInt(15) : 31 + this.boss.getRandom().nextInt(18));
             }
 
-            if (this.boss.gemForm() && this.boss.getRandom().nextFloat() < 0.4F) {
+            if (this.boss.gemForm() && this.boss.getRandom().nextFloat() < 0.25F) {
                this.waitTicks = 2;                  // GROID: his second shape chains one working straight into the next
             }
          }
@@ -688,7 +688,7 @@ public final class PaimonCombatDirector {
 
    /** GROID: Paimon is faster than in his own mod: the pauses between workings and their cooldowns are shortened (each working itself plays at its own pace, so its clip and effects stay together); his second shape most of all. */
    private int fast(int ticks) {
-      return Math.max(2, Math.round(ticks * (this.boss.gemForm() ? 0.38F : this.boss.isTruePaimon() ? 0.5F : 0.65F)));
+      return Math.max(2, Math.round(ticks * (this.boss.gemForm() ? 0.45F : this.boss.isTruePaimon() ? 0.5F : 0.65F)));
    }
 
    /** GROID: he does nothing for this many combat steps (not shortened by his tempo's pauses). */
