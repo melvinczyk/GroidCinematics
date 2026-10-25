@@ -515,6 +515,8 @@
 1	 to a stack)
 1	 to get 
 1	 to go 
+1	 to skip
+1	 to skip  
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 topic, 
 1	 units, throne at 
@@ -979,7 +981,7 @@
 1	.walk
 1	.wav
 1	.zip
-17	/
+18	/
 1	//
 2	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
@@ -2396,6 +2398,7 @@
 1	Hm. Maybe. Try being nice for a bit.
 1	Hm? I didn't catch that. Try 'wisp, help'.
 1	Hmph.
+2	Hold 
 1	Hold on! Regeneration, coming right up.
 1	Hold on, I'm still on the last one.
 1	Hold on, hold on. Do you need me? Say 'wisp, heal me'. Or just stay alive, I'll notice.
@@ -4699,8 +4702,10 @@
 1	[cine] roaring unsealing at {}
 1	[cine] scene '{}' end hook failed
 1	[cine] scene '{}' failed at tick {}; ending it
+1	[cine] scene '{}' failed skipping; ending it
 1	[cine] scene {} '{}' at {} for {} ticks
 1	[cine] scene {} '{}' over at tick {}
+1	[cine] scene {} '{}' skipped at tick {}
 1	[cine] serpent caller reset at {}
 1	[cine] tableau: Helvar at {}, {} units
 1	[cine] tableau: ground dressed in {} ms

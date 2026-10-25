@@ -102,6 +102,7 @@ public final class CineHud {
                 y += 11;
             }
         }
+        SceneSkip.render(g, w, h, bar);
         float f = CineFx.fade(pt);
         if (f > 0) g.fill(0, 0, w, h, ((int) (Math.min(1F, f) * 255) << 24));
     }
