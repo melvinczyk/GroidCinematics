@@ -10,7 +10,6 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue BARKS;
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
     public static final ForgeConfigSpec.BooleanValue SOLO_HUD;
-    public static final ForgeConfigSpec.DoubleValue SOLO_SHARE;
     public static final ForgeConfigSpec.ConfigValue<String> SOLO_FILE;
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
     public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
@@ -334,8 +333,6 @@ public final class CineConfig {
         b.pop();
         b.push("solo");
         SOLO_HUD = b.comment("Near a boss someone has soloed, show \"Soloed by\" with their faces and names top left.").define("soloHud", true);
-        SOLO_SHARE = b.comment("A player soloed a boss when they landed the kill and dealt at least this share of the fight's damage. (boss_rewards.js has its own SOLO_SHARE for the Sigil; keep them equal.)")
-                .defineInRange("soloShare", 0.95, 0.5, 1.0);
         SOLO_FILE = b.comment("The pack's fight log, relative to the game directory. boss_kills.json beside it gives the soloists' uuids.")
                 .define("soloFile", "kubejs/exported/boss_fights.json");
         b.pop();

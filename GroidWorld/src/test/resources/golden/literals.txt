@@ -1,4 +1,6 @@
 503	
+1	\n                        {"melvin0czyk":{"uuid":"0c4f1d0e-0000-4000-8000-000000000001"},"Zerobarbecue117":{"uuid":"0c4f1d0e-0000-4000-8000-000000000002"}}
+1	\n                        {"minecraft:husk":[\n                          {"finisher":"melvin0czyk","participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"finisher":"Zerobarbecue117","participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n                          {"finisher":"mysteriousmex21","participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],\n                         "minecraft:zombie":[\n                          {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 631	 
 9	  
 1	    
@@ -1307,7 +1309,6 @@
 1	A noble Builder warrior was dragged back up by a curse that wasn't his.
 1	A pillager outpost
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
-1	A player soloed a boss when they landed the kill and dealt at least this share of the fight's damage. (boss_rewards.js has its own SOLO_SHARE for the Sigil; keep them equal.)
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A priest of the old roads
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
@@ -4606,7 +4607,7 @@
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-59	[autoshot] done
+60	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4662,6 +4663,7 @@
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
+1	[autoshot] solo files: {}
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the altar spot {} {} {} is {}
@@ -5935,7 +5937,8 @@
 1	boss:
 1	bossEvent
 2	bossName
-2	boss_kills.json
+1	boss_fights.json
+3	boss_kills.json
 2	boss_rewards.js
 1	boss_stand
 1	boss_time
@@ -7392,7 +7395,7 @@
 5	explosion
 3	explosion.player
 1	explosions
-1	exported
+2	exported
 1	extra
 1	extras
 3	ey
@@ -7738,18 +7741,18 @@
 1	gale
 2	gallop
 1	game
-57	gamemode creative
+58	gamemode creative
 20	gamemode spectator
 64	gamemode survival
 2	gamerule announceAdvancements false
-69	gamerule doDaylightCycle false
+70	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-77	gamerule doMobSpawning false
+78	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-20	gamerule sendCommandFeedback false
+21	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -9311,7 +9314,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 31	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-24	kill @e[type=!player]
+25	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -9335,7 +9338,7 @@
 1	kill @e[type=groidcinematics:weaver]
 1	kill @e[type=groidcinematics:wisp]
 1	kill @e[type=hadean_breathe:hadean_enforcer]
-4	kill @e[type=husk]
+5	kill @e[type=husk]
 3	kill @e[type=item]
 1	kill @e[type=legendary_monsters:annihilation_pursuer,name=!\\"The Hunt Alpha\\"]
 1	kill @e[type=legendary_monsters:posessed_paladin]
@@ -9348,6 +9351,7 @@
 1	kill @e[type=netherman:azazel_human]
 1	kill @e[type=netherman:believer_villager]
 1	kill @e[type=netherman:guardian]
+1	kill @e[type=zombie]
 1	kill count
 1	kill:
 4	killer
@@ -9404,7 +9408,7 @@
 1	kombat
 1	kraken
 1	ks
-3	kubejs
+4	kubejs
 1	kubejs/exported/boss_fights.json
 1	kukulkan
 1	l
@@ -11969,11 +11973,13 @@
 2	soared
 4	solar
 1	soldier
-1	solo
+3	solo
 1	soloFile
 1	soloHud
-1	soloShare
 1	solo_board
+1	solo_far_none.png
+1	solo_husk_near.png
+1	solo_zombie_none.png
 10	some
 2	somebody
 5	someone
@@ -12293,6 +12299,7 @@
 2	summon husk 
 2	summon husk -2.5 -60 3.5 
 2	summon husk 2.5 -60 4.5 
+2	summon husk 6 -60 0.5 
 1	summon item 
 2	summon legendary_monsters:posessed_paladin 
 1	summon legendary_monsters:posessed_paladin 0.5 -60 12.5 {ForgeData:{GroidCineWoken:1b}}
@@ -12334,6 +12341,7 @@
 2	summon netherman:azazel 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
+1	summon zombie 6 -60 0.5 
 7	summonerscrolls
 1	summonerscrolls:husk_summon
 1	summonerscrolls:skeleton_summon
@@ -12802,7 +12810,7 @@
 8	time
 2	time set 13000
 1	time set 23990
-3	time set 6000
+4	time set 6000
 41	time set midnight
 27	time set noon
 1	timeWithoutTarget
@@ -12924,7 +12932,7 @@
 2	tp @s 0.5 -60 -14.5 0 5
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 0.5 -60 -70
-6	tp @s 0.5 -60 0.5 -90 0
+8	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
@@ -12960,6 +12968,7 @@
 1	tp @s 17.5 -56 6.5 facing 8.5 -55 0.5
 1	tp @s 18.5 -56 0.5 facing 8.5 -58 0.5
 1	tp @s 18.5 -56 4.5 facing entity 
+1	tp @s 200 -60 0.5
 1	tp @s 21.5 -59 6.5 facing entity 
 1	tp @s 22.5 -55 -12.5 facing entity @e[type=groidcinematics:gilded_occultore,limit=1] eyes
 1	tp @s 22.5 -55 0.5 facing 8.5 -57 0.5
@@ -13449,7 +13458,7 @@
 1	weasel
 1	weasp
 4	weather
-3	weather clear
+4	weather clear
 1	weather rain
 6	weaver
 1	weeps
@@ -14328,6 +14337,7 @@
 1	{
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:200f,Attributes:[{Name:\\"generic.max_health\\",Base:200}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:300f,Attributes:[{Name:\\"generic.max_health\\",Base:300}]}
+1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
 1	{biome}
 2	{color}
 1	{count}
