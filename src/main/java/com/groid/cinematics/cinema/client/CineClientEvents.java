@@ -25,6 +25,16 @@ public final class CineClientEvents {
     private CineClientEvents() {}
 
     @SubscribeEvent
+    public static void onKey(net.minecraftforge.client.event.InputEvent.Key e) {
+        if (e.getAction() == 1) SceneSkip.poke();
+    }
+
+    @SubscribeEvent
+    public static void onMouse(net.minecraftforge.client.event.InputEvent.MouseButton.Post e) {
+        if (e.getAction() == 1) SceneSkip.poke();
+    }
+
+    @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
             SceneSkip.tick();

@@ -32,6 +32,7 @@ public final class ActiveScene {
     final Set<UUID> skipVotes = new HashSet<>();
     boolean skip;
     int lastReady = -1, lastTotal = -1;
+    int lastVoteHash;
     public boolean stopped;
     @Nullable final Ticker ticker;
     @Nullable final Runnable onEnd;

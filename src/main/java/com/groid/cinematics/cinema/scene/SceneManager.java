@@ -93,6 +93,18 @@ public final class SceneManager {
         }
     }
 
+    /** The drop key is the skip key during a scene: a viewer drops nothing (backstop for a drop that slips past the client). */
+    @SubscribeEvent
+    public static void noDrops(net.minecraftforge.event.entity.item.ItemTossEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p)) return;
+        for (ActiveScene s : SCENES) {
+            if (!s.stopped && s.watching(p)) {
+                e.setCanceled(true);
+                return;
+            }
+        }
+    }
+
     /** A viewer starts or stops holding the skip key. */
     public static void vote(ServerPlayer p, int id, boolean on) {
         for (ActiveScene s : SCENES) {
@@ -106,20 +118,26 @@ public final class SceneManager {
     /** Everyone still here holding the key skips; the count is told to the viewers when it changes. */
     private static void checkSkip(ActiveScene s) {
         int ready = 0, total = 0;
+        List<java.util.UUID> voters = new ArrayList<>();
         for (ServerPlayer p : s.level.players()) {
             if (!s.viewers.contains(p.getUUID())) continue;
             total++;
-            if (s.skipVotes.contains(p.getUUID())) ready++;
+            if (s.skipVotes.contains(p.getUUID())) {
+                ready++;
+                voters.add(p.getUUID());
+            }
         }
         if (total > 0 && ready == total) {
             s.skip = true;
             return;
         }
-        if (ready == s.lastReady && total == s.lastTotal) return;
+        int hash = voters.hashCode();
+        if (ready == s.lastReady && total == s.lastTotal && hash == s.lastVoteHash) return;
         s.lastReady = ready;
         s.lastTotal = total;
+        s.lastVoteHash = hash;
         for (ServerPlayer p : s.level.players()) {
-            if (s.viewers.contains(p.getUUID())) CineNetwork.send(p, new CineNetwork.SkipVotes(s.id, ready, total));
+            if (s.viewers.contains(p.getUUID())) CineNetwork.send(p, new CineNetwork.SkipVotes(s.id, voters, total));
         }
     }
 

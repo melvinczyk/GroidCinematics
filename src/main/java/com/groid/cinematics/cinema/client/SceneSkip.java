@@ -4,7 +4,11 @@ import com.groid.cinematics.core.net.CineNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.util.Mth;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
  * Hold the drop key to skip a scene. While a scene runs the key does nothing else (its presses are eaten before the game sees them,
@@ -14,8 +18,11 @@ import net.minecraft.util.Mth;
 public final class SceneSkip {
     private static final int HOLD = 30;
     private static final int RING = 11;
+    /** Ticks the prompt stays up after a button press. */
+    private static final int SHOW = 80;
 
-    private static int sceneId = -1, held, ready, total;
+    private static int sceneId = -1, held, total, shown;
+    private static List<UUID> voters = List.of();
     private static boolean voted, holding;
 
     private SceneSkip() {}
@@ -27,16 +34,19 @@ public final class SceneSkip {
         if (c == null || mc.player == null) {
             sceneId = -1;
             held = 0;
-            ready = total = 0;
+            total = shown = 0;
+            voters = List.of();
             voted = holding = false;
             return;
         }
         if (c.id != sceneId) {
             sceneId = c.id;
             held = 0;
-            ready = total = 0;
+            total = shown = 0;
+            voters = List.of();
             voted = false;
         }
+        if (shown > 0) shown--;
         var key = mc.options.keyDrop;
         while (key.consumeClick()) { /* eaten: the key skips here, it never drops */ }
         holding = mc.screen == null && key.isDown();
@@ -48,9 +58,14 @@ public final class SceneSkip {
         }
     }
 
-    public static void votes(int id, int r, int t) {
+    /** A button was pressed: the prompt shows for a while. */
+    static void poke() {
+        if (ClientScenes.running()) shown = SHOW;
+    }
+
+    public static void votes(int id, List<UUID> v, int t) {
         if (id == sceneId) {
-            ready = r;
+            voters = v;
             total = t;
         }
     }
@@ -58,9 +73,12 @@ public final class SceneSkip {
     static void render(GuiGraphics g, int w, int h, int bar) {
         Minecraft mc = Minecraft.getInstance();
         if (!ClientScenes.running() || mc.player == null) return;
+        UUID me = mc.player.getUUID();
+        boolean others = voters.stream().anyMatch(u -> !u.equals(me));
+        if (shown <= 0 && held <= 0 && voters.isEmpty()) return;
         float fill = held / (float) HOLD;
         int cx = 16 + RING + 2, cy = h - Math.max(bar, 0) - 16 - RING - 2;
-        float a = holding || held > 0 ? 1F : 0.55F;
+        float a = holding || held > 0 || others ? 1F : Math.min(1F, shown / 20F) * 0.55F;
         int face = RING * 2 - 6;
         g.fill(cx - RING, cy - RING, cx + RING, cy + RING, 0);
         PlayerFaceRenderer.draw(g, mc.player.getSkinTextureLocation(), cx - face / 2, cy - face / 2, face);
@@ -73,7 +91,17 @@ public final class SceneSkip {
             g.fill(x - 1, y - 1, x + 1, y + 1, col);
         }
         String key = mc.options.keyDrop.getTranslatedKeyMessage().getString();
-        String label = total > 1 ? "Hold " + key + " to skip  " + ready + "/" + total : "Hold " + key + " to skip";
-        g.drawString(mc.font, label, cx + RING + 6, cy - 4, ((int) (Mth.clamp(a, 0, 1) * 255) << 24) | 0xE8E4DC, true);
+        String label = total > 1 ? "Hold " + key + " to skip  " + voters.size() + "/" + total : "Hold " + key + " to skip";
+        int tx = cx + RING + 6;
+        g.drawString(mc.font, label, tx, cy - 4, ((int) (Mth.clamp(a, 0, 1) * 255) << 24) | 0xE8E4DC, true);
+        int fx = tx + mc.font.width(label) + 6, small = 12;
+        var conn = mc.getConnection();
+        for (UUID u : voters) {
+            if (u.equals(me) || conn == null) continue;
+            PlayerInfo info = conn.getPlayerInfo(u);
+            if (info == null) continue;
+            PlayerFaceRenderer.draw(g, info.getSkinLocation(), fx, cy - small / 2, small);
+            fx += small + 3;
+        }
     }
 }
