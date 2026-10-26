@@ -14,7 +14,7 @@ import random
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "src/main/resources/assets/groidcinematics")
+OUT = os.path.join(ROOT, "GroidWorld/src/main/resources/assets/groidcinematics")
 
 # swatch (col,row) and base colour
 MAT = {

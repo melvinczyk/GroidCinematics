@@ -19,7 +19,7 @@ import bb_mcp
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'tools', '.cache', 'azazel')
 JAR = os.path.join(ROOT, 'libs', 'cultofazazelforge-1.1.4.12.jar')
-OURS = os.environ.get('ANIMS', os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/azazel_cine.json'))
+OURS = os.environ.get('ANIMS', os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/azazel_cine.json'))
 GEO = os.environ.get('GEO', 'azazel')  # azazel or azazel_lowhp
 TEX = os.environ.get('TEX', 'azazel')  # azazel, azazel_damaged, azazel_gold, azazel_pray
 ANIMJAR = os.environ.get('ANIMJAR', 'azazel.animation.json')  # the True Azazel: GEO=azazel_human TEX=azazel_human ANIMJAR=azazel_human.animation.json

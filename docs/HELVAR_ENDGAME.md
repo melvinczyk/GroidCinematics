@@ -86,8 +86,8 @@ missing ghost actors are skipped.
 
 ## Set dressing: the pile of bones
 He sits on Block Factory's `pile_of_bones` entity. It is small, so wide shots culled it (it was missing from his intro). Rule
-(2026-10-24): in every scene whose key starts `helvar` it is always drawn (`cinema/client/CineVisible`, registered in `BfbClient`, applied in
-`cinema/mixin/HideMobsMixin`) and protected from Entity Culling. A scene that hides the world's mobs (the opening) draws its own copy at the
+(2026-10-24): in every scene whose key starts `helvar` it is always drawn (`engine:client/CineVisible`, registered in `BfbClient`, applied in
+`engine:mixin/HideMobsMixin`) and protected from Entity Culling. A scene that hides the world's mobs (the opening) draws its own copy at the
 real pile's spot (`OpeningThrone.findPile`).
 
 ## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)

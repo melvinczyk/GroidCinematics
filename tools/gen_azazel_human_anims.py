@@ -16,7 +16,7 @@ import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.environ.get('OUT', os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/azazel_human_cine.json'))
+OUT = os.environ.get('OUT', os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/azazel_human_cine.json'))
 STEP = 0.1
 
 

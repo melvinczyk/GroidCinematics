@@ -24,7 +24,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "src/main/resources/assets/groidcinematics")
+OUT = os.path.join(ROOT, "GroidWorld/src/main/resources/assets/groidcinematics")
 MODS = os.environ.get("PACK_MODS") or os.path.expanduser("~/curseforge/minecraft/Instances/Groid Pack OG/mods")
 CULT = sorted(glob.glob(os.path.join(ROOT, "libs/cultofazazelforge-*.jar")))[-1]
 

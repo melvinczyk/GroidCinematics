@@ -18,9 +18,9 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-ENTITY = ROOT / "src/main/resources/assets/groidcinematics/textures/entity"
-OUT_TEX = ROOT / "src/main/resources/assets/groidcinematics/textures/particle"
-OUT_JSON = ROOT / "src/main/resources/assets/groidcinematics/particles"
+ENTITY = ROOT / "GroidWorld/src/main/resources/assets/groidcinematics/textures/entity"
+OUT_TEX = ROOT / "GroidWorld/src/main/resources/assets/groidcinematics/textures/particle"
+OUT_JSON = ROOT / "GroidWorld/src/main/resources/assets/groidcinematics/particles"
 
 # name, entity-texture suffix (as WispColor), particle name suffix
 COLOURS = [

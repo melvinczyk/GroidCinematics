@@ -10,7 +10,7 @@ import os
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "src/main/resources/assets/groidcinematics")
+OUT = os.path.join(ROOT, "GroidWorld/src/main/resources/assets/groidcinematics")
 CULT = sorted(glob.glob(os.path.join(ROOT, "libs/cultofazazelforge-*.jar")))[-1]
 COPY = {"geo/statue_entity.geo.json": "geo/entity/hand/statue.geo.json",
         "animations/statue_entity.animation.json": "animations/entity/hand/statue.animation.json",

@@ -14,7 +14,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/helvar_cine.json')
+OUT = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/helvar_cine.json')
 
 # poses: bone -> rotation (deg), bone + '@' -> position offset (px)
 P = {

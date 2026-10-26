@@ -73,7 +73,7 @@ Any hit on the body wakes you (safe, partial rewards). Death in a memory never c
 **Why it solves the power problem:** inside a memory, the *memory* decides your body: a fixed kit, a capped hit, a normalized speed. A mix of both modes: some memories give a loadout,
 some use your gear with caps. Speed is normalized too, because a player who moves this fast cannot be asked to dodge anything.
 
-**Tech sketch:** a datapack dimension per memory (or a scene region), the engine in `cinema/scene`, inventory swapped to a kit and restored from persistent data.
+**Tech sketch:** a datapack dimension per memory (or a scene region), the engine in `engine:scene`, inventory swapped to a kit and restored from persistent data.
 Hard rules: restore on login, on death and on a server crash; never trust a swap to complete once. This is the highest-risk piece, so build it first.
 
 ### 5.1 Memory ideas (all reuse existing bosses and systems)

@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 import bb_mcp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+RES = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 TMP = os.path.join(os.environ.get('TEMP', '/tmp'), 'bb_armor').replace(chr(92), '/')
 os.makedirs(TMP, exist_ok=True)
 bb_mcp.SID_FILE = os.path.join(TMP, 'sid')

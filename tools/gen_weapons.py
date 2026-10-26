@@ -3,7 +3,7 @@
 
   python tools/gen_weapons.py helvar|roaring|all
 
-Writes (under src/main/resources/assets/groidcinematics/):
+Writes (under GroidWorld/src/main/resources/assets/groidcinematics/):
   helvar   geo/weapon/helvar_sword.geo.json + animations/weapon/empty.animation.json: the sword bones of Helvar's own model
            (Block Factory's Bosses' knight_boss.geo.json), cubes untouched, moved so the grip sits at the origin and the blade
            runs up +Y. Drawn with his own textures (normal / phase 2 for the soul form) straight from the mod: nothing copied.

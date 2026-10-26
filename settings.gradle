@@ -10,3 +10,6 @@ plugins {
 }
 
 rootProject.name = 'GroidCinematics'
+
+// the scene engine (modid cinematicengine) and the Groid World mod built on it (modid groidcinematics: never renamed, worlds keep its items)
+include 'CinematicEngine', 'GroidWorld'

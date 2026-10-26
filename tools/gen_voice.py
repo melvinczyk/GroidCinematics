@@ -39,7 +39,7 @@ from scipy import signal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+ASSETS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 SR = 44100
 
 LINES = {

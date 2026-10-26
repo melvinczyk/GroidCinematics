@@ -15,7 +15,7 @@ import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/azazel_cine.json')
+OUT = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/azazel_cine.json')
 STEP = 0.1
 
 # the three wings a side: root, middle, tip; the left side, then the right that mirrors it

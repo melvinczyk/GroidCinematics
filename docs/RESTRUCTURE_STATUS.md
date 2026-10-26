@@ -9,8 +9,8 @@ cut operator command sprawl, and keep behaviour identical. **The modid stays `gr
 1. **Class-level dead code.** Removed `ScyllaRig`, `HelvarPoses` and 14 tracked sync-conflict copies (`X 2.*`).
 2. **Refactor safety net** (`./gradlew test`, JUnit 5).
    - `WispGoldenTest`: snapshots of every `tools/wisp_*_cases.txt` runner, plus every case sentence (~3000) through `WispTalk.parse`, `WispHearing.pick` and 9 readers.
-   - `LiteralsTest`: pins every string literal in `src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
-   - Snapshots live in `src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
+   - `LiteralsTest`: pins every string literal in `GroidWorld/src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
+   - Snapshots live in `GroidWorld/src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
    - Not covered: scenes, rendering, entities and boss fights. Check those with `./gradlew runClient -Pautoshot=<scene>`.
 3. **Package moves** (one commit, 453 classes):
 

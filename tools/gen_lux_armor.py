@@ -20,7 +20,7 @@ import zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+RES = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 INSTANCES = os.path.expanduser('~/Documents/curseforge/minecraft/Instances')
 
 # the Luxtructosaurus's palette (sampled from alexscaves' luxtructosaurus.png)

@@ -18,7 +18,7 @@ import zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/textures/entity/realm')
+OUT = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/textures/entity/realm')
 SRC = 'assets/eeeabsmobs/textures/entity/'
 
 

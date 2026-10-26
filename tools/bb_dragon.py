@@ -24,12 +24,12 @@ import bb_mcp
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'tools', '.cache', 'dragon')
 JAR = os.environ.get('BBV_JAR', r'C:\Users\Nick\curseforge\minecraft\Instances\Groid Pack OG\mods\bbv-2.03-forge-1.20.1.jar')
-TEX = os.environ.get('DRAGON_TEX', os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/textures/entity/end_dragon/body.png'))
-CLIPS = [os.path.join(ROOT, 'src/main/java/com/groid/cinematics/dragon/client/model', f) for f in
+TEX = os.environ.get('DRAGON_TEX', os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/textures/entity/end_dragon/body.png'))
+CLIPS = [os.path.join(ROOT, 'GroidWorld/src/main/java/com/groid/cinematics/dragon/client/model', f) for f in
          ('DragonClips.java', 'DragonClipsWalk.java', 'DragonClipsLook.java')]
 RS = [float(v) for v in os.environ.get('ROTSIGN', '1,-1,-1').split(',')]
 PS = [float(v) for v in os.environ.get('POSSIGN', '-1,1,1').split(',')]
-OURS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/dragon_extra.json')
+OURS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/dragon_extra.json')
 
 KEY = re.compile(r'new Keyframe\(([-\d.E]+)F, KeyframeAnimations\.(degreeVec|posVec|scaleVec)\(([-\d.E]+)F, ([-\d.E]+)F, ([-\d.E]+)F\), Interpolations\.(\w+)\)')
 CHAN = re.compile(r'addAnimation\("(\w+)", new AnimationChannel\(Targets\.(\w+), new Keyframe\[\]\{(.*?)\}\)\)')

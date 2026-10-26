@@ -24,7 +24,7 @@ BFB = 'assets/block_factorys_bosses/'
 GEO = BFB + 'geo/entity/knight_boss.geo.json'
 TEX = BFB + 'textures/entity/knight_boss.png'
 ANIM = BFB + 'anim_bosses_rise/entity/knight_boss.animation.json'
-OURS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/helvar_cine.json').replace('\\', '/')
+OURS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/helvar_cine.json').replace('\\', '/')
 
 
 def extract():

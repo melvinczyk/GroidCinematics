@@ -7,7 +7,7 @@ from libs/alexscaves-*.jar with ForgeFlower and rebuilt the way bb_obliterator.p
   python3 tools/bb_tremor.py <poses.json> <out.png>
 
 poses.json: {"pose name": {"bone": {"rot": [x, y, z], "pos": [x, y, z]}, ...}, ...} in the numbers our Performance poses take
-(cinema/perform Pose on the model's bones, client/TremorActing): degrees added to the bone's rotation, model units added to its
+(engine:perform Pose on the model's bones, client/TremorActing): degrees added to the bone's rotation, model units added to its
 rotation point (+y down). A pose may carry "_body": {"rot": [pitch, 0, roll], "pos": [x, y, z]}: the whole model turned about
 its feet, as the renderer turns it. Cameras: VIEW ("x,y,z;..." model units), MID = target height.
 """
