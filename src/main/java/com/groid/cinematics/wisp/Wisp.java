@@ -246,6 +246,16 @@ public final class Wisp extends PathfinderMob {
         return engaged;
     }
 
+    private boolean held;                         // its player asked it to stay: battle mode does not send it off
+
+    public boolean held() {
+        return held;
+    }
+
+    public void hold() {
+        held = true;
+    }
+
     public void markEngaged() {
         engaged = true;
     }
@@ -513,6 +523,7 @@ public final class Wisp extends PathfinderMob {
         halt();
         lifeUntil = 0;
         bye = true;
+        held = false;
         if (line == null || line.isEmpty()) {
             byeIn = 0;
             return;
@@ -1649,7 +1660,7 @@ public final class Wisp extends PathfinderMob {
             String g = Wisps.goodbye(this, p);
             if (g == null) startLeaving();
             else speak(g);
-        } else if (tickCount >= nextChat && !brief) {
+        } else if (tickCount >= nextChat && !brief && chatty > 0) {
             nextChat = tickCount + 20 * 90;
             if (p instanceof net.minecraft.server.level.ServerPlayer sp && WispBrain.paused(sp, WispBrain.CHATTER, sp.serverLevel().getGameTime())) return;
             if (chatty > 0) chatty--;

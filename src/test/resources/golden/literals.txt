@@ -1398,7 +1398,6 @@
 1	Annihilation Pursuer
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
-1	Another wisp! We don't get out much.
 1	Any second now. Find open ground and keep moving.
 1	Any time.
 1	Anything for a fellow unwritten.
@@ -2646,7 +2645,6 @@
 1	I'm not going to answer that.
 1	I'm not highlighting right now. Say 'start highlighting again' if you want it.
 1	I'm not ignoring you. I'm just... not. It's different.
-1	I'm not saying I'm brighter than that other wisp. I'm thinking it, loudly.
 1	I'm not saying I'm your guardian light. I'm saying I'm a light, and I'm near you.
 1	I'm not scared. I'm... aware of things.
 1	I'm not speaking to you. I'm just floating.
@@ -3776,7 +3774,6 @@
 1	That one is bigger. The Alpha. It won't stop for anything.
 1	That one landed. From you, it always does.
 1	That one's far too strong for me to light up. I'd rather not poke it.
-1	That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.
 1	That pylon is aiming at you. Watch the green line, then move.
 1	That scene is already playing (/groid scene stop).
 1	That shaking? The King stirring in his sleep, not waking. The gate held, and someone told him. Stay calm. Watch your footing.
@@ -4311,7 +4308,6 @@
 1	Wisp. It's on the tin. Well, I'm the tin.
 1	Wisp. Just Wisp. It's all the name I need. Also all I was given.
 2	Wisp: 
-1	Wisps in pairs. Helvar's ledger hates this one trick.
 1	With 
 1	With me glowing nearby. So, yes.
 1	Wither! Out, out, OUT.
