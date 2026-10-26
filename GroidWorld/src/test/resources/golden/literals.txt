@@ -9952,7 +9952,7 @@
 2	minecraft:blaze_powder
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
-10	minecraft:block.amethyst_block.resonate
+11	minecraft:block.amethyst_block.resonate
 9	minecraft:block.amethyst_cluster.break
 1	minecraft:block.amethyst_cluster.place
 1	minecraft:block.amethyst_cluster.step
@@ -9997,11 +9997,11 @@
 1	minecraft:block.netherrack.break
 2	minecraft:block.note_block.basedrum
 1	minecraft:block.note_block.bass
-2	minecraft:block.note_block.bell
+3	minecraft:block.note_block.bell
 5	minecraft:block.note_block.bit
-2	minecraft:block.note_block.chime
+6	minecraft:block.note_block.chime
 1	minecraft:block.note_block.didgeridoo
-1	minecraft:block.note_block.hat
+2	minecraft:block.note_block.hat
 1	minecraft:block.piston.contract
 5	minecraft:block.piston.extend
 4	minecraft:block.pointed_dripstone.drip_water
@@ -10033,9 +10033,9 @@
 1	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_with_item
-2	minecraft:entity.allay.ambient_without_item
+3	minecraft:entity.allay.ambient_without_item
 2	minecraft:entity.allay.death
-1	minecraft:entity.allay.item_given
+2	minecraft:entity.allay.item_given
 1	minecraft:entity.allay.item_thrown
 2	minecraft:entity.blaze.ambient
 3	minecraft:entity.blaze.burn
@@ -10077,7 +10077,7 @@
 3	minecraft:entity.player.attack.strong
 4	minecraft:entity.player.attack.sweep
 1	minecraft:entity.player.hurt_drown
-2	minecraft:entity.player.levelup
+3	minecraft:entity.player.levelup
 1	minecraft:entity.player.swim
 1	minecraft:entity.ravager.death
 12	minecraft:entity.ravager.roar
@@ -10095,7 +10095,7 @@
 1	minecraft:entity.villager.no
 4	minecraft:entity.warden.dig
 5	minecraft:entity.warden.emerge
-59	minecraft:entity.warden.heartbeat
+60	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
 9	minecraft:entity.warden.roar

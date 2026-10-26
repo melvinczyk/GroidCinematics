@@ -135,8 +135,9 @@ public final class HelvarShots {
         }
         if (all || mode.equals("helvarfarewell")) {
             int[] at = com.groid.cinematics.wisp.WispFarewell.AT;
-            AutoShot.shots(com.groid.cinematics.wisp.WispFarewell.KEY, new int[]{10, at[0] + 20, at[1] + 30, at[2] + 30, at[3] + 20, com.groid.cinematics.wisp.WispFarewell.LEAVE + 30,
-                    com.groid.cinematics.wisp.WispFarewell.GONE + 40, at[4] + 10, at[4] + 50, at[5] + 60});
+            int lk = com.groid.cinematics.wisp.WispFarewell.LOOK, gone = com.groid.cinematics.wisp.WispFarewell.GONE, dance = com.groid.cinematics.wisp.WispFarewell.DANCE;
+            AutoShot.shots(com.groid.cinematics.wisp.WispFarewell.KEY, new int[]{10, at[0] + 20, at[2] + 30, at[3] + 20, lk + 25, gone + 60, at[4] + 10, at[4] + 40,
+                    dance + 20, dance + 45, dance + 70, dance + 100, at[5] + 60});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groid helvar farewell");
                 return true;

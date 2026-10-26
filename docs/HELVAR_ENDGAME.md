@@ -200,3 +200,8 @@ is a pillar of soul fire out of his circle as high as the hall. Entered's vision
 sand and soil, fossil ribs, basalt, soul fires, a cold blue sky), the march shorter. Azazel's `h_you` keeps its "And you..." (the filler
 cut took it: `KEEP_LEAD`). After Entered, each player there gets the Wisp's farewell (`wisp/WispFarewell`, `/groid helvar farewell`): it
 thanks them, says goodbye and goes up into the dark, and comes back: it was never leaving.
+
+**0.102.1.** The Wisp was never drawn in its farewell (its renderer hides it under every scene; now not under its own). The farewell made
+dramatic: a sad face for the goodbye, it stops halfway up and looks back, a long silence alone; it pops back with its happy face, hearts,
+and dances round you to a note-block tune (`WispFarewell.TUNE`). Entered's valley: lit soul sand, two fossils (spine and arching ribs),
+the soul sand valley's teal haze, the land fixed where the army falls (it slid along with the march), the soldiers solid.

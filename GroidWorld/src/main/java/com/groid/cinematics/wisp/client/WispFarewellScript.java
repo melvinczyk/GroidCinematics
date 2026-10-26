@@ -60,9 +60,10 @@ public final class WispFarewellScript implements CineScript {
             return new Shot(eye, w, 46 - 4 * k, 0, Math.abs(t - THANK) < 0.5F);
         }
         if (t < GONE) {
-            // from beside you, up after it as it goes
+            // from beside you, up after it as it goes; closing in on it as it stops and looks back
+            float look2 = smooth((t - LOOK) / 30F) * (1 - smooth((t - ONWARD) / 20F));
             Vec3 eye = me.add(right.scale(1.4)).subtract(fwd.scale(0.8)).add(0, -0.3, 0);
-            return new Shot(eye, w, 62, 0, Math.abs(t - LEAVE) < 0.5F);
+            return new Shot(eye, w, 62 - 30 * look2, 0, Math.abs(t - LEAVE) < 0.5F);
         }
         if (t < BACK) {
             // you, alone, small in the dark hall, slowly closer
@@ -71,11 +72,17 @@ public final class WispFarewellScript implements CineScript {
             Vec3 eye = me.add(f.scale(5.5 - 1.5 * k)).add(new Vec3(-f.z, 0, f.x).scale(1.5)).add(0, 0.4, 0);
             return new Shot(eye, me.add(0, -0.3, 0), 50, 0, Math.abs(t - GONE) < 0.5F);
         }
-        // it is back: the two of you
-        float k = smooth((t - BACK) / 40F);
-        Vec3 mid = me.lerp(w, 0.5);
-        Vec3 eye = mid.add(right.scale(3.2 - 0.6 * k)).add(fwd.scale(-0.3)).add(0, 0.25, 0);
-        return new Shot(eye, mid, 52 - 4 * k, 0, Math.abs(t - BACK) < 0.5F);
+        if (t >= DANCE && t < WORK) {
+            // the dance: in front of you, wide enough to see it go all the way round
+            float k = smooth((t - DANCE) / 30F);
+            Vec3 f = c.front;
+            Vec3 eye = me.add(f.scale(4.6 - 0.6 * k)).add(new Vec3(-f.z, 0, f.x).scale(0.8)).add(0, 0.35, 0);
+            return new Shot(eye, me.add(0, -0.15, 0), 62, 0, Math.abs(t - DANCE) < 0.5F);
+        }
+        // it is back: over your other shoulder and a little above, so your head never covers it, easing in
+        float k = smooth((t - (t >= WORK ? WORK : BACK)) / 40F);
+        Vec3 eye = me.subtract(fwd.scale(1.5 - 0.4 * k)).add(right.scale(-0.9)).add(0, 0.55, 0);
+        return new Shot(eye, w, 50 - 8 * k, 0, Math.abs(t - BACK) < 0.5F || Math.abs(t - WORK) < 0.5F);
     }
 
     /** Just the two of you: nothing else in the world is drawn. */
@@ -101,7 +108,7 @@ public final class WispFarewellScript implements CineScript {
             CineSound.at("minecraft:entity.allay.ambient_without_item", w, 0.8F, 1.5F + rnd.nextFloat() * 0.3F);
         }
         // its light, drifting off it while it is here
-        if ((t < GONE - 4 || t >= BACK) && t % 3 == 0)
+        if ((t < GONE - 4 || t >= BACK) && t % (t >= DANCE && t < WORK ? 1 : 3) == 0)
             Ember.drift(w.add((rnd.nextFloat() - 0.5) * 0.4, (rnd.nextFloat() - 0.5) * 0.4, (rnd.nextFloat() - 0.5) * 0.4), new Vec3(0, 0.02, 0), "minecraft:glow", 30, 0.06F, GLOW, 0.9F);
         if (t == FREE + 20) CineSound.flat("minecraft:block.amethyst_block.resonate", 0.5F, 0.8F);
         if (t == BYE + 20) CineSound.at("minecraft:entity.allay.item_thrown", w, 0.7F, 0.8F);
@@ -125,6 +132,24 @@ public final class WispFarewellScript implements CineScript {
                 Ember.drift(w, new Vec3((rnd.nextFloat() - 0.5) * 0.25, (rnd.nextFloat() - 0.5) * 0.25, (rnd.nextFloat() - 0.5) * 0.25), "minecraft:glow", 30, 0.08F, GLOW, 1F);
         }
         if (t == REALLY + 30) CineSound.at("minecraft:entity.allay.ambient_with_item", w, 0.8F, 1.7F);
+        // the goodbye: low and slow; it looks back once; a last falling chime from far up
+        if (t == BYE + 4) CineSound.flat("minecraft:block.amethyst_block.resonate", 0.6F, 0.5F);
+        if (t == LOOK + 8) CineSound.at("minecraft:entity.allay.ambient_without_item", w, 0.6F, 0.9F);
+        if (t == ONWARD) CineSound.at("minecraft:block.note_block.chime", w, 0.6F, 0.7F);
+        if (t == ONWARD + 12) CineSound.at("minecraft:block.note_block.chime", w, 0.5F, 0.6F);
+        if (t == ONWARD + 24) CineSound.at("minecraft:block.note_block.chime", w, 0.4F, 0.5F);
+        if (t > GONE && t < BACK && t % 50 == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.25F, 0.6F);
+        // the dance, to its own little tune
+        int d = t - DANCE;
+        if (d >= 0 && t < WORK && d % NOTE == 0) {
+            int n = TUNE[(d / NOTE) % TUNE.length];
+            float pitch = (float) Math.pow(2.0, (n - 6) / 12.0);
+            CineSound.at("minecraft:block.note_block.chime", w, 0.8F, pitch);
+            if ((d / NOTE) % 2 == 0) CineSound.at("minecraft:block.note_block.bell", w, 0.4F, pitch * 0.5F);
+            if ((d / NOTE) % 4 == 0) CineSound.flat("minecraft:block.note_block.hat", 0.35F, 1.0F);
+        }
+        if (d == NOTE * 8) CineSound.at("minecraft:entity.allay.item_given", w, 0.8F, 1.8F);
+        if (t == WORK - 4) CineSound.at("minecraft:entity.player.levelup", w, 0.5F, 1.6F);
         if (t == WORK + 60) CineSound.flat("minecraft:block.amethyst_block.resonate", 0.4F, 1.2F);
         if (t == END - 20) CineFx.vignette(0F);
     }

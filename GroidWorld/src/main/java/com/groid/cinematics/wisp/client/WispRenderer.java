@@ -83,7 +83,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
     /** The body only: its words are drawn after the particles ({@link #bubbles}), so nothing is ever drawn over them. */
     @Override
     public void render(Wisp w, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
-        if (ClientScenes.running()) return;
+        // hidden under other scenes; its own farewell is about it
+        if (ClientScenes.running() && !ClientScenes.running(com.groid.cinematics.wisp.WispFarewell.KEY)) return;
         Vec3 d = w.orbitShift(partial);
         if (d == null) {
             super.render(w, yaw, partial, ps, buffers, light);

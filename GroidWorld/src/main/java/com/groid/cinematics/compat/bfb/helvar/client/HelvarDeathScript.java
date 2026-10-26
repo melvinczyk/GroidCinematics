@@ -222,9 +222,10 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
 
     /** The Nether: its own land (netherrack, soul sand, lava, basalt, cliffs and lavafalls, a fortress bridge) under a burning red sky. */
     private void nether(SceneCtx c, PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time, float vis) {
-        Vec3 mid = armyMid(c, time);
+        // laid round where the army falls, fixed: laid round the moving army, the fossils and pillars slid along with it
+        Vec3 mid = armyMid(c, deathT());
         Vec3 floor = new Vec3(mid.x, c.anchor.y, mid.z);
-        veil(pose, buffers, cam, floor, vis, 0x14343E, 0x04121A, 0);
+        veil(pose, buffers, cam, floor, vis, 0x2E7478, 0x0E3236, 0);      // the soul sand valley's own teal haze
         if (vis >= 0.5F) NetherVision.draw(pose, buffers, cam, floor, c.front, c.right, time, vis);
     }
 
@@ -683,7 +684,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         // ---- the vision
         if (t == b.vision - 10) CineFx.flash(0x000000, 1.0F, 0.06F);
         if (t == b.vision) {
-            CineFx.tint(0x2080FF, 0.07F);
+            CineFx.tint(0x30B0C0, 0.04F);
             CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 0.8F, 0.8F);
             int from = b.vision, to = b.back;
             netherBed = CineSound.ramp("minecraft:ambient.soul_sand_valley.loop", null, x -> 0.8F * ramp(x, from, from + 20) * (1 - ramp(x, to - 20, to)), x -> 0.9F);
@@ -694,7 +695,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             Vec3 m = armyMid(c, t);
             for (int k = 0; k < 2; k++)
                 Ember.drift(m.add((rnd.nextFloat() - 0.5) * 36, rnd.nextFloat() * 8, (rnd.nextFloat() - 0.5) * 36), new Vec3(0.03, 0.02, 0.01), rnd.nextInt(3) == 0 ? "minecraft:soul" : "minecraft:white_ash", 50, 0.2F, 0x9FD8FF, 0.8F);
-            Vec3 fp = NetherVision.fire(new Vec3(m.x, a.y, m.z), c.right, t);
+            Vec3 fm = armyMid(c, deathT());
+            Vec3 fp = NetherVision.fire(new Vec3(fm.x, a.y, fm.z), c.right, t);
             if (fp != null) Ember.drift(fp.add((rnd.nextFloat() - 0.5) * 0.8, 0, (rnd.nextFloat() - 0.5) * 0.8), new Vec3(0, 0.05, 0), "minecraft:soul_fire_flame", 20, 0.3F, 0xFFFFFF, 1);
             // the tramp of the march
             if (t < deathT() && (t - b.vision) % 14 == 0) CineSound.at("minecraft:entity.iron_golem.step", m, 1.3F, 0.5F);
@@ -1053,7 +1055,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
                 final int fi = fall;
                 Vec3 at = fallenAt(c, i, time);
                 boolean walking = time < fall;
-                if (gone > 0.01F) Ghost.draw(e, at, armyYaw(c), 1F, HelvarFx.argbA(flare > 0 ? 0xFFFFFF : 0xBFEFFF, Math.min(1F, (0.85F + flare) * vis * in * gone)),
+                if (gone > 0.01F) Ghost.draw(e, at, armyYaw(c), 1F, HelvarFx.argbA(0xFFFFFF, Math.min(1F, (1F + flare) * vis * in * gone)),
                         pose, buffers, cam, partial,
                         en -> {
                             en.tickCount = walking ? (int) time + fi * 3 : fi + fi * 3;
