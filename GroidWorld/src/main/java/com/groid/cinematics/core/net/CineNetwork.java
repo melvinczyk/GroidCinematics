@@ -171,6 +171,24 @@ public final class CineNetwork {
                 com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::decode, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(42, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg.class, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::encode,
                 com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::decode, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(43, SoloList.class, (m, b) -> {
+            b.writeUtf(m.boss());
+            b.writeVarInt(m.names().size());
+            for (int i = 0; i < m.names().size(); i++) {
+                b.writeUtf(m.names().get(i));
+                b.writeUUID(m.ids().get(i));
+            }
+        }, b -> {
+            String boss = b.readUtf();
+            int n = b.readVarInt();
+            java.util.List<String> names = new java.util.ArrayList<>();
+            java.util.List<java.util.UUID> ids = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                names.add(b.readUtf());
+                ids.add(b.readUUID());
+            }
+            return new SoloList(boss, names, ids);
+        }, SoloList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());
@@ -466,6 +484,14 @@ public final class CineNetwork {
     public record WeaponCd(String weapon, int move, int ticks) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.gear.weapon.client.WeaponHud.cooldown(weapon, move, ticks)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The players who have soloed the boss the receiver stands near (empty: none near), for the top-left list. */
+    public record SoloList(String boss, java.util.List<String> names, java.util.List<java.util.UUID> ids) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.SoloHud.set(boss, names, ids)));
             ctx.get().setPacketHandled(true);
         }
     }

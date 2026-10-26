@@ -1,4 +1,4 @@
-500	
+503	
 631	 
 9	  
 1	    
@@ -386,7 +386,7 @@
 2	 mode
 1	 model (
 1	 model loaded).
-9	 more
+10	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -788,7 +788,7 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-7	+
+8	+
 1	+-*/^
 8	,
 70	, 
@@ -1307,6 +1307,7 @@
 1	A noble Builder warrior was dragged back up by a curse that wasn't his.
 1	A pillager outpost
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
+1	A player soloed a boss when they landed the kill and dealt at least this share of the fight's damage. (boss_rewards.js has its own SOLO_SHARE for the Sigil; keep them equal.)
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A priest of the old roads
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
@@ -3040,6 +3041,7 @@
 2	Names
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
 1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
+1	Near a boss someone has soloed, show \\"Soloed by\\" with their faces and names top left.
 1	Nearest 
 1	Nearest war camp: 
 1	Nearly done.
@@ -3664,6 +3666,7 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
+1	Soloed by
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -4078,6 +4081,7 @@
 1	The most health ONE blow can take, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit.
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The opening is already playing (/groid scene stop).
+1	The pack's fight log, relative to the game directory. boss_kills.json beside it gives the soloists' uuids.
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The post-Enforcer mechanics 
 1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
@@ -5931,7 +5935,7 @@
 1	boss:
 1	bossEvent
 2	bossName
-1	boss_kills.json
+2	boss_kills.json
 2	boss_rewards.js
 1	boss_stand
 1	boss_time
@@ -7569,6 +7573,7 @@
 14	find
 1	find 
 1	fine
+3	finisher
 8	fire
 1	fire king
 1	fire_aspect
@@ -9400,6 +9405,7 @@
 1	kraken
 1	ks
 3	kubejs
+1	kubejs/exported/boss_fights.json
 1	kukulkan
 1	l
 1	l8r
@@ -10947,6 +10953,7 @@
 1	paradox
 2	park
 1	parryTicks
+2	participants
 1	party
 2	pas
 5	pass
@@ -11808,7 +11815,7 @@
 4	shake_off
 1	shalker
 2	shardfall
-2	share
+3	share
 1	sharpness
 1	shawty
 1	she
@@ -11962,6 +11969,11 @@
 2	soared
 4	solar
 1	soldier
+1	solo
+1	soloFile
+1	soloHud
+1	soloShare
+1	solo_board
 10	some
 2	somebody
 5	someone
@@ -13235,7 +13247,7 @@
 1	using
 1	usless
 1	usually
-2	uuid
+4	uuid
 2	uuids
 2	v
 3	v_claim1
