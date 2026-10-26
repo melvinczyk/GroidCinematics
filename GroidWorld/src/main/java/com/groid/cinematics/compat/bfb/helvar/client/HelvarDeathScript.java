@@ -160,7 +160,12 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     private static void veil(PoseStack ps, MultiBufferSource.BufferSource buffers, Vec3 cam, Vec3 floor, float k, int top, int bottom, int ground) {
         buffers.endBatch();
         org.joml.Matrix4f m = ps.last().pose();
-        VertexConsumer v = buffers.getBuffer(CineRenderTypes.veil());
+        // mostly gone: the depth cleared FIRST and the veil drawn as a solid, depth-writing shell, so nothing of the world stays in front of
+        // it (drawn untested over a world still in the depth buffer, every wall nearer than the shell showed through the vision)
+        boolean solid = k >= 0.5F;
+        if (solid) com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+        net.minecraft.client.renderer.RenderType shell = solid ? CineRenderTypes.floor() : CineRenderTypes.veil();
+        VertexConsumer v = buffers.getBuffer(shell);
         float r = 60F;
         int ct = argb(k, top), cb = argb(k, bottom);
         float[][] faces = {
@@ -174,9 +179,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
                 v.vertex(m, f[i * 3], y, f[i * 3 + 2]).color((cc >> 16) & 255, (cc >> 8) & 255, cc & 255, (cc >>> 24) & 255).endVertex();
             }
         }
-        buffers.endBatch(CineRenderTypes.veil());
-        if (k < 0.5F) return;
-        com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+        buffers.endBatch(shell);
+        if (!solid) return;
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.floor());
         float y = (float) (floor.y - cam.y) + 0.01F, x0 = (float) (floor.x - cam.x), z0 = (float) (floor.z - cam.z), s = 70F;
         int cg = argb(k, ground);
@@ -259,7 +263,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             float lurch = smooth(ramp(t, b.face, b.face + 5));
             float drift = (t - b.face) / (float) Math.max(1, b.title - b.face);
             float roll = (float) ((1 - ramp(t, b.face, b.face + 14)) * 6 * Math.sin(t * 2.3));
-            double d = 5.5 - 4.0 * lurch - 0.25 * drift;
+            // as close as it goes without the lens inside his helmet (1.5 blocks off was in it)
+            double d = 5.5 - 2.7 * lurch - 0.2 * drift;
             return new Shot(e.add(c.front.scale(d)).add(c.right.scale(0.15)).add(0, -0.1, 0), e, 44 - 16 * lurch, roll, t == b.face);
         }
         // the title: pulled back and low, the storm round him
@@ -345,7 +350,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         Vec3 me = viewer(c).add(0, 1.62, 0);
         float k = smooth((t - b.you) / (float) Math.max(1, b.gone - b.you));
         Vec3 back = me.subtract(face);
-        double dist = Math.max(7.0, back.length() * (0.9 - 0.3 * k));
+        // from your side of him, but never so far that he is small: he fills the frame, closing in
+        double dist = Math.max(6.0, Math.min(13.0, back.length()) * (0.9 - 0.35 * k));
         Vec3 eye = face.add(back.normalize().scale(dist));
         return new Shot(eye, face, 50 - 14 * k, 0, t == b.you);
     }

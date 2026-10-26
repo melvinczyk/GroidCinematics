@@ -251,7 +251,12 @@ final class PaladinFx {
         if (k <= 0.01F) return;
         buffers.endBatch();
         org.joml.Matrix4f m = ps.last().pose();
-        VertexConsumer v = buffers.getBuffer(CineRenderTypes.veil());
+        // mostly gone: the depth cleared FIRST and the veil drawn as a solid, depth-writing shell, so nothing of the world stays in front of
+        // it (drawn untested over a world still in the depth buffer, every wall nearer than the shell showed through the vision)
+        boolean solid = k >= 0.5F;
+        if (solid) com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, net.minecraft.client.Minecraft.ON_OSX);
+        net.minecraft.client.renderer.RenderType shell = solid ? CineRenderTypes.floor() : CineRenderTypes.veil();
+        VertexConsumer v = buffers.getBuffer(shell);
         float r = 60F;
         int ct = col(top, k), cb = col(bottom, k);
         float[][] faces = {
@@ -265,9 +270,8 @@ final class PaladinFx {
                 v.vertex(m, f[i * 3], y, f[i * 3 + 2]).color((cc >> 16) & 255, (cc >> 8) & 255, cc & 255, (cc >>> 24) & 255).endVertex();
             }
         }
-        buffers.endBatch(CineRenderTypes.veil());
-        if (k < 0.5F) return;
-        com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, net.minecraft.client.Minecraft.ON_OSX);
+        buffers.endBatch(shell);
+        if (!solid) return;
         VertexConsumer g = buffers.getBuffer(CineRenderTypes.floor());
         float y = (float) (floor.y - cam.y) + 0.01F, x0 = (float) (floor.x - cam.x), z0 = (float) (floor.z - cam.z), s = 70F;
         int cg = col(ground, k);

@@ -136,7 +136,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvarfinal")) {
             HelvarBeats.Death b = new HelvarBeats.Death(true);
             AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 235, b.vision2 + 280,
-                    b.back + 20, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
+                    b.back + 20, b.omen + 70, b.eyes + 30, b.hush + 8, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groid helvar final");
                 return true;

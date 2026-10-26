@@ -51,7 +51,8 @@ def load_file(path):
 
 def open_helvar():
     extract()
-    if not os.environ.get('BB_KEEP'):
+    # open projects are left alone (closing them can lose unsaved work); BB_CLOSE=1 closes them first
+    if os.environ.get('BB_CLOSE'):
         ev('ModelProject.all.slice().forEach(p => { try { p.close(true); } catch (e) {} }); true')
     print(bb_mcp.tool('create_project', {'name': 'helvar', 'format': 'geckolib_model'}).splitlines()[0])
     bb_mcp.tool('from_geo_json', {'geojson': os.path.join(CACHE, GEO).replace('\\', '/')})

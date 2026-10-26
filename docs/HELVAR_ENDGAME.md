@@ -142,3 +142,24 @@ health in the log).
 - [x] Entered built (commit 2ead4c2: rage + ledger, crack-through, 260-soul radial burst, dawn vision with villagers walking home + Charred/Kept falling with souls rising, Azazel's red face high above with `h_fool`/`h_gate`; BFB death let through on release; skips without `netherman`/Legendary Monsters/GeckoLib)
 - [ ] Autoshots reviewed: helvarfall, helvardeath, helvarfinal
 - [ ] `./gradlew build`, committed. Not merged or released until the user has seen it
+
+## Pass 3 (2026-10-26, the owner's notes)
+- **Timing, every scene:** after the engine split the voice banks were not found (the engine read them through its own module) and every line
+  fell back to a default length: lines overlapped, subtitles did not match. Fixed in `VoiceBank` (reads the owning mod's jar).
+- **Every Helvar line is padded** (`gen_voice.PAD_ALL`): spoken with " Hmm." after it and cut in the quiet before the pad, so no line stops
+  inside its last word. All his lines re-taken; check endings by spectrogram.
+- **He never stands upright** (he cannot: his stance is the low crouch, a hand to the floor). Not Yet no longer blends him into the upright
+  `souls`/`risen` poses: he stays down while the souls pour in, then `helvar.getup` (keyed in `gen_helvar_anims.py` from his own
+  `fake_death_cinematic` end and `idle1` start; reviewed in Blockbench) takes him off his hand into his crouch, and he holds `idle1`.
+  Not Yet gained a swell (drone, harder shaking, tilting camera) and a held breath (everything cut but his heart) before he rises.
+- **The Echo** wears Summoner Scrolls' `underworld_knight_summon` (+ its `_glow` as the emissive; his phase-2 skin without that mod), with
+  spirit particles, from the burst of his rise on. A held breath before the burst. New moves: **Phantom Blades** (ghost swords drop on
+  marks: a line through you or a ring closing on you) and **Spirit Rings** (his hand to the floor, three widening rings: jump them).
+- **The Ledger** now has "There you are. I have been expecting you." / "Every candle you lit in my Sanctums... I felt it." / "Every one of my
+  dead you cut down came home to me... and told me your name." (your name is written into the ledger as he says it).
+- **Entered:** the dying army is spaced out and fades as its souls leave (the vanilla death roll piled them on their sides); the vision's
+  backdrop clears the depth and draws a solid shell first (it was depth-tested by the hall's walls, which showed through). Before Azazel,
+  a long dread: the floor glows red and pulses, shaking and heartbeats grow, a drone swells, two red eyes open high in the dark, a breath of
+  silence, then he comes; his lines have room to ring out.
+- **Azazel's voice in Helvar's scenes (`h_*`):** spectral, heavy echo and a 5 s reverb, but nothing before the words (the old reversed-echo
+  swell delayed his delivery by seconds).
