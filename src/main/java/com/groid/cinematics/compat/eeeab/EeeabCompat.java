@@ -14,7 +14,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** EEEAB's Mobs (only loaded with it installed). So far: the Immortal, the Builders' Great Ward of the Overworld; the Realm Warden (its waking and its fight). */
+/** EEEAB's Mobs (only loaded with it installed). So far: the Immortal, the Builders' Great Ward of the Overworld; the Realm Warden (its waking and its fight); the Nameless Guardian (its waking, madness, death and fight). */
 public final class EeeabCompat {
     private EeeabCompat() {}
 
@@ -22,10 +22,13 @@ public final class EeeabCompat {
         MinecraftForge.EVENT_BUS.register(ImmortalDirector.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.realm.RealmDirector.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.realm.RealmFight.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.nameless.NamelessDirector.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.nameless.NamelessFight.class);
         com.groid.cinematics.gear.armor.power.Powers.register("nameless", new NamelessPower());
         com.groid.cinematics.gear.armor.power.Powers.register("realm", new RealmPower());
         CineCommand.branch(ImmortalCommands::register);
         CineCommand.branch(com.groid.cinematics.compat.eeeab.realm.RealmCommands::register);
+        CineCommand.branch(com.groid.cinematics.compat.eeeab.nameless.NamelessCommands::register);
         overloadRed();
         com.groid.cinematics.core.command.BossReset.register("immortal", ImmortalDirector::resetAll, com.eeeab.eeeabsmobs.sever.entity.mob.immortal.EntityImmortalBoss.class, ImmortalDirector::reset);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
@@ -57,6 +60,10 @@ public final class EeeabCompat {
             ClientScenes.register(com.groid.cinematics.compat.eeeab.realm.RealmBeats.OVERLOAD, com.groid.cinematics.compat.eeeab.realm.client.RealmOverloadScript::new);
             ClientScenes.register(com.groid.cinematics.compat.eeeab.realm.RealmBeats.DEATH, com.groid.cinematics.compat.eeeab.realm.client.RealmDeathScript::new);
             CullingCompat.protect(new ResourceLocation("eeeabsmobs", "realm_warden"));
+            ClientScenes.register(com.groid.cinematics.compat.eeeab.nameless.NamelessBeats.WAKE, com.groid.cinematics.compat.eeeab.nameless.client.NamelessScript::new);
+            ClientScenes.register(com.groid.cinematics.compat.eeeab.nameless.NamelessBeats.MADNESS, com.groid.cinematics.compat.eeeab.nameless.client.NamelessMadnessScript::new);
+            ClientScenes.register(com.groid.cinematics.compat.eeeab.nameless.NamelessBeats.DEATH, com.groid.cinematics.compat.eeeab.nameless.client.NamelessDeathScript::new);
+            CullingCompat.protect(new ResourceLocation("eeeabsmobs", "nameless_guardian"));
         }));
     }
 }

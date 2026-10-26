@@ -103,13 +103,13 @@
 2	 .
 1	 /
 5	 / 
-1	 0
+2	 0
 4	 0 
 1	 0 10
 1	 0 5
 7	 0 90
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
-1	 10
+2	 10
 1	 110 
 1	 12
 1	 180 10
@@ -117,7 +117,7 @@
 1	 200 
 1	 31 
 1	 400 minecraft:player_attack by @s
-1	 5
+2	 5
 1	 70 
 1	 70 0
 4	 <- '
@@ -574,10 +574,10 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
-5	%.1f
+6	%.1f
 1	%.1f %.1f %.1f
 7	%.2f
-1	%.2f %.2f %.2f %.1f
+2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
 5	%02d
@@ -970,7 +970,7 @@
 1	.part
 4	.passive
 1	.pdb
-89	.png
+90	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1082,6 +1082,7 @@
 1	155
 1	190
 1	1dash
+1	1fan
 2	1st
 7	2
 1	20
@@ -1092,18 +1093,21 @@
 1	2D image dimensions
 1	2beam
 2	2nd
+1	2rupture
 1	3%
 1	34
 1	34 78 22
 1	36
 1	3D field dimensions
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
+1	3lunge
 1	3rain
 2	3rd
 1	3volley
 4	4
 1	41
 1	44
+1	4leap
 1	4supernova
 1	5
 2	50
@@ -1134,20 +1138,29 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
 1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
 1	5stars
+1	5sweep
 3	60
 1	64
 1	67
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a03
+1	6edges
 1	6eruption
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
 1	70
 1	7beam_red
+1	7storm
 1	8.0
+1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d61
+1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d62
+1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d63
+1	8sky
 1	8tesla_red
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
+1	9fan_mad
 1	9nova_red
+1	9sweep_mad
 11	:
 18	: 
 1	: 3D field attachment must be 0
@@ -1183,6 +1196,10 @@
 3	:entity.relic_observer.attack
 2	:entity.relic_observer.electric_pulse
 2	:entity.relicron.active
+1	:guardian_spark_1
+1	:guardian_spark_2
+1	:guardian_spark_3
+1	:guardian_spark_4
 2	:infrared_ray.target_lock
 7	; 
 1	; it wasn't addressed: start with 'wisp'
@@ -1931,7 +1948,9 @@
 1	Groid Tremorzilla Ash
 2	Groid Tremorzilla Boss
 2	Groid Tremorzilla Ultra
+1	Groid hunt
 1	Groid ledger
+2	Groid madness
 2	Groid overload
 1	Groid settings
 1	GroidAlpha
@@ -1951,7 +1970,7 @@
 1	GroidCineChoosing
 1	GroidCineDead
 9	GroidCineDone
-20	GroidCineHeld
+21	GroidCineHeld
 1	GroidCineOrigin
 1	GroidCinePhase
 1	GroidCinePhase1
@@ -2018,6 +2037,10 @@
 2	GroidKeptUntil
 1	GroidLedgerDream
 1	GroidLuxMove
+1	GroidNamelessFloat
+1	GroidNamelessMad
+1	GroidNamelessPin
+1	GroidNamelessWoken
 2	GroidNextRaise
 4	GroidNoEscort
 1	GroidPale
@@ -2716,7 +2739,7 @@
 1	Invalid shader include: 
 1	Inventory's nearly full. Time for a chest?
 10	Invisible
-42	Invulnerable
+44	Invulnerable
 1	Is 
 1	Is it just me, or are the cows judging us?
 1	Is it just me, or is it spooky out here?
@@ -3047,6 +3070,7 @@
 1	No Leviathan within 96 blocks.
 1	No Luxtructosaurus within 96 blocks.
 2	No Maledictus within 64 blocks.
+1	No Nameless Guardian within 64 blocks.
 1	No Netherite Monstrosity within 64 blocks.
 1	No Obliterator within 96 blocks.
 1	No Paimon within 64.
@@ -3117,7 +3141,7 @@
 1	No. Not after how you've talked to me. Say sorry and we'll see.
 1	No. Not for you. Not right now.
 1	No. {you} says thank you to me.
-36	NoAI
+38	NoAI
 4	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
@@ -3906,6 +3930,8 @@
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Monstrosity is down. Whatever it held is stirring.
+1	The Nameless Guardian made harder: quicker on its feet, its own skills back sooner, and combos of new moves with its own weapons between its own: Blade Fan, Rupture, Hunting Lunge, Sky Breaker, Searing Sweep; mad (its powered state) a quarter harder, and Thousand Edges, Eye of the Storm and Falling Sky.
+1	The Nameless Guardian's scenes: its waking (a dormant one, when a player first comes into its chamber), its first madness (its core overloads, then its own roar) and its death (the blast, and what is left of it in the ash).
 1	The Nether has a gatekeeper that grows back.
 1	The Nether has a true ruler. He's scarred and sealed, and someone has the key.
 1	The Nether's ward is somebody's lock now. Look at what it keeps shut.
@@ -4554,7 +4580,7 @@
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-57	[autoshot] done
+58	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4578,6 +4604,18 @@
 1	[autoshot] monstrosity charter filmed
 1	[autoshot] moves {}/{} did:{}  it threw {}
 1	[autoshot] moves {}/{}: real hit {}, move file says {}%
+1	[autoshot] nameless after madness: powered {}
+1	[autoshot] nameless after waking: active {}, target {}, noAI {}
+1	[autoshot] nameless filmed
+1	[autoshot] nameless gate: in its chamber {}, on the surface over it {}
+1	[autoshot] nameless step threw
+1	[autoshot] nameless: Guardian at {} (active {}, open {} blocks); player at {}
+1	[autoshot] nameless: Guardian killed (alive now: {})
+1	[autoshot] nameless: chamber placed {}
+1	[autoshot] nameless: health set to {}
+1	[autoshot] nameless: no {} (is the Nameless Guardian Returns jar in run/mods?)
+1	[autoshot] nameless: the chamber did not generate
+1	[autoshot] nameless: the chamber made no Nameless Guardian
 1	[autoshot] obliterator filmed
 1	[autoshot] obliterator freed filmed twice
 1	[autoshot] paladin drop: {}
@@ -4925,7 +4963,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-33	_
+34	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -6333,6 +6371,12 @@
 1	cine.groidcinematics.maledictus.title
 1	cine.groidcinematics.monstrosity.charter
 1	cine.groidcinematics.monstrosity.charter.sub
+1	cine.groidcinematics.nameless.death
+1	cine.groidcinematics.nameless.death.sub
+1	cine.groidcinematics.nameless.madness
+1	cine.groidcinematics.nameless.madness.sub
+1	cine.groidcinematics.nameless.wake
+1	cine.groidcinematics.nameless.wake.sub
 1	cine.groidcinematics.obliterator.death
 1	cine.groidcinematics.obliterator.epithet
 1	cine.groidcinematics.obliterator.name
@@ -6460,7 +6504,7 @@
 1	combat ready
 1	combatant
 1	combet
-1	combo
+2	combo
 2	combo_attack
 6	come
 1	come around more
@@ -7032,9 +7076,11 @@
 1	echo:
 1	ecsort
 1	ecto
+1	edges
 2	edict
 2	edicts
-15	eeeabsmobs
+19	eeeabsmobs
+4	eeeabsmobs:
 1	eeeabsmobs:buster_gauntlet|minecraft:piston
 2	eeeabsmobs:entity.nameless_guardian.accumulating
 1	eeeabsmobs:entity.nameless_guardian.pre_pounce
@@ -7072,7 +7118,7 @@
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
-11	effect give @s minecraft:fire_resistance 100000 0 true
+12	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
@@ -7085,11 +7131,11 @@
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
-25	effect give @s minecraft:regeneration 100000 4 true
+26	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
-54	effect give @s minecraft:resistance 100000 4 true
-1	effect give @s minecraft:saturation 100000 4 true
+55	effect give @s minecraft:resistance 100000 4 true
+2	effect give @s minecraft:saturation 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
@@ -7205,6 +7251,15 @@
 1	entity.knight.summon_blade
 1	entity.knight.summoning_loop
 1	entity.minecraft.
+3	entity.nameless_guardian.accumulating
+3	entity.nameless_guardian.accumulating_end
+4	entity.nameless_guardian.creak
+1	entity.nameless_guardian.hurt
+1	entity.nameless_guardian.idle
+2	entity.nameless_guardian.pre_pounce
+2	entity.nameless_guardian.step
+2	entity.nameless_guardian.whoosh
+1	entity.relicron.active
 1	entity.sandworm.ambient
 1	entity.sandworm.bite
 1	entity.sandworm.dive
@@ -7293,7 +7348,7 @@
 7	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5
 3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
-1	execute in minecraft:overworld run tp @s 0 120 0
+2	execute in minecraft:overworld run tp @s 0 120 0
 1	execute in minecraft:the_end run tp @s 0 70 30 180 0
 2	execute in minecraft:the_end run tp @s 3000 100 3000
 1	execute in minecraft:the_end run tp @s 70 90 0
@@ -7431,6 +7486,7 @@
 5	false
 2	fam
 1	family
+2	fan
 1	fancy_smoke_%d
 5	far
 1	farewell
@@ -7568,6 +7624,7 @@
 13	forceload add 
 1	forceload add %d %d %d %d
 1	forceload add -128 -128 127 127
+1	forceload add -64 -64 63 63
 2	forceload add 2850 2850 3150 3150
 1	forceload remove all
 1	fore_arm1
@@ -7670,16 +7727,16 @@
 1	gale
 2	gallop
 1	game
-55	gamemode creative
+56	gamemode creative
 20	gamemode spectator
-62	gamemode survival
+63	gamemode survival
 2	gamerule announceAdvancements false
-67	gamerule doDaylightCycle false
+68	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-75	gamerule doMobSpawning false
+76	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
-1	gamerule mobGriefing false
+2	gamerule mobGriefing false
 6	gamerule screenShake false
 20	gamerule sendCommandFeedback false
 2	gang
@@ -7765,6 +7822,7 @@
 1	ghostie
 1	ghostly_soul_red
 1	giant
+4	giant_axe_hit
 1	gie
 1	giev
 1	gifft
@@ -8069,6 +8127,8 @@
 1	groid moves list armor.orion
 1	groid moves reload
 1	groid moves set armor.orion.third 200
+1	groid nameless madness
+1	groid nameless move 
 2	groid obliterator clear
 1	groid obliterator crystal
 2	groid obliterator death
@@ -9001,6 +9061,7 @@
 1	infinity_spell
 1	info on {k}
 2	inform
+2	infrared_ray.target_lock
 1	ingot
 2	ingredients
 1	ingredients for
@@ -9240,7 +9301,7 @@
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!minecraft:zombie]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-29	kill @e[type=!minecraft:player]
+30	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 24	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
@@ -9358,7 +9419,7 @@
 1	lap
 1	large
 1	lark
-8	laser
+9	laser
 4	laserEnd
 1	laser_launch
 4	last
@@ -9376,7 +9437,7 @@
 2	lean
 2	lean_in
 2	lean_out
-13	leap
+14	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -9728,7 +9789,7 @@
 1	lucky to have you
 1	lumen
 4	lunar
-4	lunge
+5	lunge
 1	lure
 1	lute
 2	luv u
@@ -9760,6 +9821,7 @@
 2	mach
 1	mad respect
 2	made
+1	madness
 1	magenta
 1	mageslayer
 8	magic
@@ -9911,11 +9973,11 @@
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 1	minecraft:ash
-18	minecraft:big_smoke_
+19	minecraft:big_smoke_
 2	minecraft:blaze_powder
 6	minecraft:block.amethyst_block.break
-12	minecraft:block.amethyst_block.chime
-5	minecraft:block.amethyst_block.resonate
+13	minecraft:block.amethyst_block.chime
+7	minecraft:block.amethyst_block.resonate
 9	minecraft:block.amethyst_cluster.break
 1	minecraft:block.amethyst_cluster.place
 1	minecraft:block.amethyst_cluster.step
@@ -9924,10 +9986,10 @@
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-28	minecraft:block.beacon.activate
-12	minecraft:block.beacon.ambient
-34	minecraft:block.beacon.deactivate
-23	minecraft:block.beacon.power_select
+29	minecraft:block.beacon.activate
+13	minecraft:block.beacon.ambient
+37	minecraft:block.beacon.deactivate
+25	minecraft:block.beacon.power_select
 11	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
@@ -9938,21 +10000,21 @@
 2	minecraft:block.chain.fall
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
-2	minecraft:block.chain.step
+3	minecraft:block.chain.step
 2	minecraft:block.conduit.activate
 4	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
 7	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
-24	minecraft:block.fire.extinguish
-16	minecraft:block.glass.break
+25	minecraft:block.fire.extinguish
+17	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
-1	minecraft:block.lava.ambient
+2	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
-1	minecraft:block.lava.pop
+2	minecraft:block.lava.pop
 1	minecraft:block.netherite_block.break
 7	minecraft:block.netherite_block.step
 2	minecraft:block.note_block.basedrum
@@ -9964,13 +10026,13 @@
 1	minecraft:block.note_block.hat
 1	minecraft:block.piston.contract
 5	minecraft:block.piston.extend
-3	minecraft:block.pointed_dripstone.drip_water
+4	minecraft:block.pointed_dripstone.drip_water
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 3	minecraft:block.respawn_anchor.ambient
-25	minecraft:block.respawn_anchor.charge
+26	minecraft:block.respawn_anchor.charge
 8	minecraft:block.respawn_anchor.deplete
-6	minecraft:block.respawn_anchor.set_spawn
+7	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
 3	minecraft:block.sand.break
 1	minecraft:block.sand.fall
@@ -10009,7 +10071,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 3	minecraft:entity.generic.big_fall
-62	minecraft:entity.generic.explode
+67	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 1	minecraft:entity.ghast.scream
@@ -10066,7 +10128,7 @@
 3	minecraft:event.raid.horn
 1	minecraft:fire_charge
 55	minecraft:flame
-39	minecraft:generic_
+40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
 5	minecraft:glitter_
@@ -10185,7 +10247,7 @@
 1	motion
 1	mountain
 4	mouth
-14	move
+15	move
 1	move.forwards
 1	moves
 2	moves.
@@ -10320,10 +10382,17 @@
 5	nah
 43	name
 1	named
-6	nameless
+9	nameless
+1	nameless_chamber
 1	nameless_cleave
-3	nameless_guardian
+1	nameless_death
+5	nameless_guardian
+2	nameless_guardian_chamber
+1	nameless_guardian_fight
 2	nameless_laser
+1	nameless_madness
+1	nameless_move_
+1	nameless_wake
 1	nap time
 1	nauseous
 1	naw
@@ -11505,6 +11574,7 @@
 1	runic_power
 1	runic_tablet
 1	running out of air
+1	rupture
 12	rush
 1	rush_charge
 2	rx
@@ -11815,6 +11885,7 @@
 1	skeletosaurus
 1	skin
 1	skor
+1	sky
 1	skyWheel
 7	sky_lance
 14	slam
@@ -12119,7 +12190,7 @@
 2	stored
 1	stories
 1	storing
-3	storm
+4	storm
 1	storm thunder lightning
 1	storm_of_the_throne
 8	story
@@ -12254,7 +12325,7 @@
 2	swap_held
 2	swap_none
 1	swap_ok
-9	sweep
+11	sweep
 1	sweep up
 1	sweeping
 2	sweet
@@ -12470,12 +12541,12 @@
 1	textures/paimon_vfx/basalt_surface.png
 1	textures/paimon_vfx/flow_engraving.png
 1	textures/particle/
-4	textures/particle/big_ring.png
-2	textures/particle/crit_ring_1.png
-4	textures/particle/cross_flash.png
+5	textures/particle/big_ring.png
+3	textures/particle/crit_ring_1.png
+5	textures/particle/cross_flash.png
 1	textures/particle/eclipse_bolt_
 1	textures/particle/em_pulse.png
-4	textures/particle/glow.png
+5	textures/particle/glow.png
 2	textures/particle/guardian_spark_1.png
 1	textures/particle/guardian_spark_2.png
 1	textures/particle/guardian_spark_3.png
@@ -12490,7 +12561,8 @@
 1	textures/particle/lightning_explosion_
 2	textures/particle/lightning_storm_
 1	textures/particle/lightning_zap_
-2	textures/particle/radial_opacity_ring.png
+1	textures/particle/orb.png
+3	textures/particle/radial_opacity_ring.png
 1	textures/particle/soul_
 1	textures/particle/soul_explosion_red_
 1	textures/particle/soul_pillar_explosion_
@@ -12498,7 +12570,7 @@
 1	textures/particle/soul_sigil.png
 1	textures/particle/star.png
 1	textures/particle/surge_
-2	textures/particle/thump_ring.png
+3	textures/particle/thump_ring.png
 1	textures/particle/volt_explosion_
 1	tf
 1	tha
@@ -12679,7 +12751,7 @@
 2	time set 13000
 1	time set 23990
 3	time set 6000
-40	time set midnight
+41	time set midnight
 26	time set noon
 1	timeWithoutTarget
 4	timer
@@ -12761,9 +12833,10 @@
 2	tower_attack
 1	town
 2	tp 
+1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-54	tp @s 
+56	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -13195,7 +13268,7 @@
 1	wait point
 1	waitin
 1	waiting
-16	wake
+17	wake
 1	wake me
 1	wake up
 3	wake_broke

@@ -69,6 +69,7 @@ public final class AutoShot {
             flat = true;
         }
         if (MODE.equals("realm")) world = "realm_ruins";   // the Realm Warden in its own arena: a normal world, its Coreforge Ruins placed whole
+        if (MODE.equals("nameless")) world = "nameless_chamber";   // the Nameless Guardian in its own chamber (the pack's Nameless Guardian Returns datapack, run/mods): a normal world, the chamber placed whole
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -765,6 +766,15 @@ public final class AutoShot {
         }
         if (MODE.equals("realm")) {
             com.groid.cinematics.compat.eeeab.realm.client.RealmShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("nameless")) {
+            com.groid.cinematics.compat.eeeab.nameless.client.NamelessShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();
