@@ -81,6 +81,10 @@ public final class HelvarCommands {
         for (String m : new String[]{"start", "second", "echo", "half", "open", "souls", "kept", "candles", "candlefall", "pillars", "banners", "muster", "legion", "clerk", "grab", "grasp", "sink", "phantom", "rings", "nova", "shockwave", "fissure", "blades", "lance", "status"})
             fight.then(Commands.literal(m).executes(ctx -> fight(ctx.getSource(), m)));
         h.then(fight);
+        h.then(Commands.literal("farewell").executes(ctx -> {
+            com.groid.cinematics.wisp.WispFarewell.start(ctx.getSource().getPlayerOrException());
+            return 1;
+        }));
         h.then(Commands.literal("villain").executes(ctx -> HelvarVillain.play(ctx.getSource())));
         // the opening once the Hadean Enforcer is dead: the same stage, and he knows
         h.then(Commands.literal("watcher").executes(ctx -> HelvarVillain.play(ctx.getSource(), HelvarBeats.WATCHER, new HelvarBeats.Watcher().end, "watcher")));

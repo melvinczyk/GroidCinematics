@@ -263,8 +263,15 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         if (t == IMPACT) {
             CineSound.flat("minecraft:entity.generic.big_fall", 1.4F, 0.5F);
             CineSound.flat("minecraft:block.anvil.land", 0.7F, 0.4F);
+            CineSound.flat("minecraft:item.armor.equip_netherite", 1.2F, 0.5F);
+            CineSound.flat("minecraft:block.chain.fall", 1.0F, 0.5F);
             CineFx.shake(a, 30, 0.9F, 16);
         }
+        // his sword clatters down after him; the last of his breath goes out of the armour
+        if (t == IMPACT + 9) CineSound.flat("minecraft:item.trident.hit_ground", 1.2F, 0.5F);
+        if (t == IMPACT + 18) CineSound.flat("minecraft:block.chain.break", 0.8F, 0.6F);
+        if (t == IMPACT + 34) CineSound.flat("minecraft:entity.wither_skeleton.death", 0.5F, 0.4F);
+        if (t > IMPACT && t < b.silence && (t - IMPACT) % 26 == 13) CineSound.flat("minecraft:particle.soul_escape", 0.7F, 0.4F);
         // the silence: the hall all but black, his heart the only thing in it
         if (t >= b.silence && t < b.notyet) {
             CineFx.fade(0.7F, 0.04F);
@@ -367,6 +374,12 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
         }
         // he gets up: armour grinding, his weight on the floor
         if (t == b.rise + 14) CineSound.at("minecraft:entity.iron_golem.repair", eyes(c), 1.6F, 0.4F);
+        if (t > b.rise && t < b.stand && (t - b.rise) % 9 == 4) {
+            // bone and plate grinding back together all the way up
+            CineSound.at(rnd.nextBoolean() ? "minecraft:block.bone_block.place" : "minecraft:item.armor.equip_chain", eyes(c), 1.2F, 0.4F + rnd.nextFloat() * 0.2F);
+            if (rnd.nextInt(3) == 0) CineSound.at("minecraft:block.soul_soil.break", a, 1.0F, 0.5F);
+        }
+        if (t == b.rise + 40) CineSound.flat("minecraft:entity.warden.emerge", 0.8F, 0.6F);
         if (t == b.rise + 30) {
             CineSound.at("minecraft:block.netherite_block.place", a, 2F, 0.4F);
             CineSound.at("minecraft:entity.ravager.step", a, 1.6F, 0.5F);
@@ -382,12 +395,16 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             CineSound.line(HelvarBeats.BANK, "nothing", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
             CineSound.flat("ydtwo:twisted_warden.soul_whispers", 0.6F, 0.6F);
             CineSound.flat("minecraft:block.respawn_anchor.ambient", 0.8F, 0.4F);
+            CineSound.flat("minecraft:block.beacon.power_select", 0.6F, 0.5F);
             CineFx.shake(a, 12, 0.3F, 14);
         }
+        if (t == b.stand + 30) CineSound.at("minecraft:entity.blaze.burn", eyes(c), 1.2F, 0.4F);
         if (t == b.title) {
             CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.fall"),
                     Component.translatable("cine.groidcinematics.helvar.fall.sub"), 0xFFFFFF, 0x1E8CFF, 12, 40, 18));
             CineSound.sting();
+            CineSound.flat("minecraft:entity.lightning_bolt.thunder", 0.6F, 0.6F);
+            CineSound.flat("netherman:giant_bell", 0.6F, 0.6F);
         }
         // the column of soul fire over him, then his return: real particles (Block Factory's souls, Nether Expansion's embers)
         float col = ramp(t, b.souls - 10, b.souls + 20) * (1 - ramp(t, b.release - 16, b.release + 4)) + ramp(t, b.rise - 6, b.rise) * (1 - ramp(t, b.rise + 4, b.rise + 40));

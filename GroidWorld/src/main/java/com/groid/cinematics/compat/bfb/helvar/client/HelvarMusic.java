@@ -54,7 +54,8 @@ public final class HelvarMusic {
         for (Entity en : mc.level.entitiesForRendering()) {
             if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || !h.isAlive() || h.distanceToSqr(mc.player) > RANGE_SQ) continue;
             int phase = h.getBossPhase();
-            if (phase == 2) return WAR;
+            // his second life is 2, its enraged half 3 (the music used to drop out there); the Echo is revived at 2
+            if (phase >= 2) return WAR;
             if (phase == 0) want = CALM;
         }
         return want;

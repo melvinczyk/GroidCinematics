@@ -44,25 +44,29 @@ public final class HelvarBeats {
         public final int open = 0, hold, farmer, pull, entered, orion, champion, scylla, there, candles, name, you, iam, azazel, gift, ignis, warden, kingdom,
                 walkin, another, throwT, land, entered2, throne, levelled, rest, title, end;
 
+        /** Ticks of silence added between his opening lines: a bank's length stops where the voice drops, but its tail runs on
+         *  10-25 ticks more, so the bare gaps ran his sentences together (the user, 2026-10-26). */
+        static final int BREATH = 22;
+
         public Intro() {
             hold = 70;
-            farmer = hold + len("hold", 24) + 16;
+            farmer = hold + len("hold", 24) + 16 + BREATH;
             pull = farmer + len("farmer", 110) + 4;
             entered = pull + 34;
-            orion = entered + len("entered", 20) + 26;
+            orion = entered + len("entered", 20) + 26 + BREATH;
             // the player killed Orion and the Hadean Enforcer: their names go out of the book as he says so
-            champion = orion + len("x_freed", 100) + 14;
+            champion = orion + len("x_freed", 100) + 14 + BREATH;
             // (the Champion's and Scylla's lines cut, 2026-10-26: the intro ran long and repeated itself; their names stay on the page)
             scylla = champion;
             // he looks up from the page: he knew you were coming, and how (his candles, his dead)
-            there = scylla + 20;
-            candles = there + len("i_there", 70) + 16;
-            name = candles + len("i_candles", 110) + 12;
-            you = name + len("i_name", 150) + 18;
-            iam = you + len("you", 70) + 18;
-            azazel = iam + len("iam", 130) + 16;
-            gift = azazel + len("azazel", 140) + 14;
-            ignis = gift + len("gift", 110) + 18;
+            there = scylla + 20 + BREATH;
+            candles = there + len("i_there", 70) + 16 + BREATH;
+            name = candles + len("i_candles", 110) + 12 + BREATH;
+            you = name + len("i_name", 150) + 18 + BREATH;
+            iam = you + len("you", 70) + 18 + BREATH;
+            azazel = iam + len("iam", 130) + 16 + BREATH;
+            gift = azazel + len("azazel", 140) + 14 + BREATH;
+            ignis = gift + len("gift", 110) + 18 + BREATH;
             warden = ignis + len("ignis", 150) + 14;
             kingdom = warden + len("warden", 100) + 16;
             walkin = kingdom + len("kingdom", 80) + 20;
@@ -229,7 +233,7 @@ public final class HelvarBeats {
         public final boolean fin;
         public final int fall = 0;
         // the Echo rises
-        public final int felt, teacher, sink, dark, rise, shake, erupt, ball, burst, face, speak;
+        public final int felt, teacher, sink, dark, rise, still, eyes2, shake, pillars, erupt, ball, burst, face, speak;
         // Entered
         public final int rage, ledger, crack, vision, vision2, back, omen, eyes, hush, azazel, fool, gate, craft, you, come, gone;
         public final int title, release, end;
@@ -245,9 +249,15 @@ public final class HelvarBeats {
                 teacher = felt + len("felt", 50) + 22;
                 sink = teacher + len("master", 66) + 12;
                 dark = sink + 50;
-                rise = dark + 44;                                   // a long black: nothing at all, then the voice
-                shake = rise + VoiceBank.ticks("azazel", "h_rise", 40) + 8;
-                erupt = shake + 50;
+                rise = dark + 60;                                   // a long black: nothing at all, then the voice
+                // he is dead, as far as you know (the user, 2026-10-26): a dead silence after the voice; then, in the black where he went down,
+                // his eyes open; the castle shakes, harder and harder; pillars of souls burst up all through the hall, souls exploding; then the
+                // souls stream into the ball over his circle, and it goes up in a huge explosion and a pillar of soul fire, and he stands in it
+                still = rise + VoiceBank.ticks("azazel", "h_rise", 40) + 50;
+                eyes2 = still;
+                shake = eyes2 + 56;
+                pillars = shake + 50;
+                erupt = pillars + 70;
                 ball = erupt + 24;
                 burst = ball + 80;
                 face = burst + 54;                                  // the lurch into his face
@@ -263,7 +273,7 @@ public final class HelvarBeats {
                 burst = crack + 40;
                 vision = burst + 34;
                 vision2 = vision;                                   // no walk home: straight to the fallen
-                back = vision2 + 300;
+                back = vision2 + 240;                               // a small valley, a short march (the user, 2026-10-26)
                 // something huge is coming (the user, 2026-10-26: "it needs some delay"): the floor glows red and shakes harder, a drone
                 // swells under slow heartbeats, two red eyes open high in the dark; then a breath of nothing at all; then he comes
                 omen = back + 20;
@@ -281,7 +291,7 @@ public final class HelvarBeats {
                 title = gone + 90;
                 release = title + 40;
                 end = release + 30;
-                felt = teacher = sink = dark = rise = shake = erupt = ball = face = speak = 0;
+                felt = teacher = sink = dark = rise = still = eyes2 = shake = pillars = erupt = ball = face = speak = 0;
             }
         }
     }
