@@ -4,6 +4,8 @@ import com.groid.cinematics.CineConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
+import com.electronwill.nightconfig.core.CommentedConfig;
+import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.event.entity.EntityMobGriefingEvent;
 import net.minecraftforge.event.entity.living.LivingDestroyBlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
@@ -20,7 +22,19 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class NoGrief {
     private static final String[] TAGS = {Units.HOST, Units.KIND, "GroidCamp", "GroidStandard", SoulBlows.TAG, "GroidEnvoy", "GroidRider", "GroidClone"};
 
+    private static ForgeConfigSpec.ConfigValue<Boolean> off;
+
     private NoGrief() {}
+
+    /** A config value that reads false, for a modded mob that asks its own config whether it may break blocks (it bypasses every event above). */
+    public static synchronized ForgeConfigSpec.ConfigValue<Boolean> off() {
+        if (off == null) {
+            var b = new ForgeConfigSpec.Builder();
+            off = b.define("off", false);
+            b.build().acceptConfig(CommentedConfig.inMemory());
+        }
+        return off;
+    }
 
     public static boolean ours(Entity e) {
         if (e == null) return false;

@@ -3001,6 +3001,7 @@
 1	Moved '
 1	Much better. Thank you.
 1	Mushroom island. No hostiles, and I do not trust it.
+1	Mutant Soul Zombie: could not lock its slam to the ground
 1	My 
 1	My favourite person! ...Don't tell the other people.
 1	My habits
@@ -5125,6 +5126,7 @@
 1	aether
 1	aether2
 1	aether_king
+1	affectsTerrain
 1	affirmative
 7	affix_data
 2	affixes
@@ -10674,7 +10676,7 @@
 2	ocean_monument
 14	of
 1	ofd
-25	off
+26	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -11716,6 +11718,7 @@
 1	seems
 2	seen
 7	seeping
+1	seismicWaveList
 1	select
 2	selfie
 1	sen
