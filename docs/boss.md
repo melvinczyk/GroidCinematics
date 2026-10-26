@@ -400,3 +400,27 @@ moves use the mad set when it is powered), `./gradlew runClient -Pautoshot=namel
 eeeabsmobs:nameless_guardian_chamber 0 0 0`, the Guardian its spawner summons; the player put in the most open line from it; the gate
 checked (in the chamber / on the surface over it), the waking started by the player coming in, five moves, its health set under 60% for
 the madness (its own roar starts it), the mad moves, its death.
+
+## The Twisted Warden (Yazz's Dungeons: The Sequel `ydtwo:twisted_warden`)
+
+Package `com.groid.cinematics.compat.ydtwo.twisted`, config `ydtwo.twisted_warden` (intro) and `ydtwo.twisted_warden_fight` (moves). Lore: a Builder
+guardian gone wrong (the bible's ✎ row); it never speaks, no story is invented. Commands: `/groid twisted wake|combo|move <pounce|rampage|shriek|quake|lash|barrage|pull>`.
+Dev: `./gradlew runClient -Pautoshot=twisted` (the titans' flat world; frames `cine_twisted_wake_*` and `twisted_move_*`).
+
+**Intro, Out of the Dark** (`twisted_wake`, `TwistedBeats`, `TwistedDirector`, client `TwistedScript`, ~17 s): the mod calls its private `beginIntroFrom` every
+tick while it is dormant; `mixin.TwistedIntroMixin` hands that to the director, which holds it (invisible, NoAI, unhurt) until a player is within 30 blocks
+and in sight, then plays the scene: tremors, rings of azure light and souls rising out of the ground, the burst, and at the release its own intro runs under
+the scene (the director calls `beginIntroFrom` with `GroidTwistedWoken` set), then the title TWISTED WARDEN / Out of the Dark. Only a player ever wakes it.
+
+**Fight** (`TwistedFight`): it only hunts players (`LivingChangeTargetEvent` refuses anything else, the nearest player within 96 blocks is always its target),
++30% speed (+25% more and +30% attack below half health, "enraged"), follow range +64, its own cooldowns capped low through reflection. Its own blows reach
+further: swipes strike out to 15 blocks and 70° (was 9, 16°), the spin strikes and pulls out to 15 (was 7), the sonic boom gets two flanking beams (±24°), the roar
+strikes everything within 20 (a shock and darkness). Between its skills it runs combos (two or three moves; four enraged) of seven moves of ours: Pounce (leap,
+shock ring 13-16), Rampage (steering charge, double swipe), Soul Shriek (cone, twice, blinds), Seismic Quake (three waves; jump them), Tendril Lash (columns of
+souls erupt down a line at each player; fans enraged), Sonic Barrage (salvos of beams at three players, led), Soul Pull (drags everything in, crush, then its own swipe).
+Hits are `mobAttack` × its live attack damage.
+
+**Look:** no particles, no ground warning lines. Effects are `TwistedFx` (network id 42) drawn by `client/TwistedFxClient` from other mods' art (Block Factory's
+souls, shockwaves and rings; Legendary Monsters' ghostly and ground souls; EEEAB's soul fire strips; the game's sonic boom) in the Warden's own azure palette
+(`0x1890F0`, `0x9CDCFF`, `0x0060C0`, sampled from its glow texture). **Body:** clips for our moves (`tools/twisted_anims.json`, designed in Blockbench with
+`tools/bb_twisted.py`, Java by `tools/gen_twisted_anims.py` into `client/TwistedClips`), added over its own pose by `mixin.TwistedModelMixin` (its model is final).

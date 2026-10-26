@@ -68,6 +68,10 @@ public final class AutoShot {
             world = "titan_flat";
             flat = true;
         }
+        if (MODE.equals("twisted")) {     // the Twisted Warden: its intro and moves on the titans' flat world
+            world = "titan_flat";
+            flat = true;
+        }
         if (MODE.equals("realm")) world = "realm_ruins";   // the Realm Warden in its own arena: a normal world, its Coreforge Ruins placed whole
         if (MODE.equals("nameless")) world = "nameless_chamber";   // the Nameless Guardian in its own chamber (the pack's Nameless Guardian Returns datapack, run/mods): a normal world, the chamber placed whole
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
@@ -757,6 +761,15 @@ public final class AutoShot {
         }
         if (MODE.equals("lux")) {
             com.groid.cinematics.compat.alexscaves.lux.client.LuxShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("twisted")) {
+            com.groid.cinematics.compat.ydtwo.twisted.client.TwistedShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

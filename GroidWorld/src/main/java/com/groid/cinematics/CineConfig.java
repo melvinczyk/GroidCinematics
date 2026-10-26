@@ -53,6 +53,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue IMMORTAL;
     public static final ForgeConfigSpec.BooleanValue REALM_WARDEN, REALM_WARDEN_FIGHT;
     public static final ForgeConfigSpec.BooleanValue NAMELESS_GUARDIAN, NAMELESS_GUARDIAN_FIGHT;
+    public static final ForgeConfigSpec.BooleanValue TWISTED_WARDEN, TWISTED_WARDEN_FIGHT;
     public static final ForgeConfigSpec.BooleanValue LUXTRUCTOSAURUS;
     public static final ForgeConfigSpec.BooleanValue TREMORZILLA;
     public static final ForgeConfigSpec.DoubleValue TREMORZILLA_SCALE, DAGONZILLA_SCALE;
@@ -261,6 +262,10 @@ public final class CineConfig {
         REALM_WARDEN_FIGHT = b.comment("The Realm Warden's combos of new moves between its own: Booster Dash, Arc Beam, Chain Lightning, EMP Bomb, Overcharge, Tesla Lines, Missile Rain; overloaded (its second phase) all red, harder, and Supernova, Collapsing Stars and Red Eruption.").define("realm_warden_fight", true);
         NAMELESS_GUARDIAN = b.comment("The Nameless Guardian's scenes: its waking (a dormant one, when a player first comes into its chamber), its first madness (its core overloads, then its own roar) and its death (the blast, and what is left of it in the ash).").define("nameless_guardian", true);
         NAMELESS_GUARDIAN_FIGHT = b.comment("The Nameless Guardian made harder: quicker on its feet, its own skills back sooner, and combos of new moves with its own weapons between its own: Blade Fan, Rupture, Hunting Lunge, Sky Breaker, Searing Sweep; mad (its powered state) a quarter harder, and Thousand Edges, Eye of the Storm and Falling Sky.").define("nameless_guardian_fight", true);
+        b.pop();
+        b.push("ydtwo");
+        TWISTED_WARDEN = b.comment("The Twisted Warden's intro: the Shrieker's Answer (a dormant one is held until someone comes within its range, the ground gives, it climbs out).").define("twisted_warden", true);
+        TWISTED_WARDEN_FIGHT = b.comment("The Twisted Warden made hostile and aggressive: it only hunts players, its own skills come back sooner and reach further (wider swipes, a wider spin, flanking sonic booms, a roar that strikes), and combos of new moves between them: Pounce, Rampage, Soul Shriek, Seismic Quake, Tendril Lash, Sonic Barrage, Soul Pull; below half health it is faster and harder.").define("twisted_warden_fight", true);
         b.pop();
         b.push("alexscaves");
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);

@@ -169,6 +169,8 @@ public final class CineNetwork {
                 com.groid.cinematics.dragon.DragonNet.Beam::decode, com.groid.cinematics.dragon.DragonNet.Beam::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(41, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg.class, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::encode,
                 com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::decode, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(42, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg.class, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::encode,
+                com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::decode, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());
