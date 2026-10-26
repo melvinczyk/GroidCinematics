@@ -111,7 +111,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvarfall")) {
             HelvarBeats.Fall b = new HelvarBeats.Fall();
             AutoShot.shots(HelvarBeats.FALL, video ? every(b.end) : new int[]{10, 28, b.silence + 20, b.silence + 70, b.notyet + 2, b.notyet + 16, b.pull + 20, b.pull + 45, b.souls + 10,
-                    b.souls + 50, b.rise + 2, b.rise + 8, b.rise + 20, b.stand + 20, b.title + 20, b.end - 6, b.end + 14});
+                    b.souls + 50, b.release + 10, b.release + 60, b.spew + 3, b.spew + 14, b.spew + 32, b.swell + 15, b.swell + 45, b.breath - 6, b.rise + 2, b.rise + 30, b.rise + 50, b.rise + 8, b.rise + 20, b.stand + 20, b.title + 20, b.end - 6, b.end + 14});
             AutoShot.step((mc, p) -> {
                 if (at == null) return true;
                 Vec3 stand = at.add(front().scale(12));
@@ -135,7 +135,7 @@ public final class HelvarShots {
         }
         if (all || mode.equals("helvarfinal")) {
             HelvarBeats.Death b = new HelvarBeats.Death(true);
-            AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 235, b.vision2 + 280,
+            AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 83, b.vision2 + 86, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 235, b.vision2 + 280,
                     b.back + 20, b.omen + 70, b.eyes + 30, b.hush + 8, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groid helvar final");

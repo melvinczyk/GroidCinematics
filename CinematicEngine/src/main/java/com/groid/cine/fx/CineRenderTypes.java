@@ -35,6 +35,12 @@ public final class CineRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                     .createCompositeState(false)));
 
+    /** Textured, opaque, depth-writing: solid ground and stone drawn into a veiled frame (a vision's own land), what stands on it stands on it. */
+    private static final Function<ResourceLocation, RenderType> SOLID = Util.memoize(tex -> create("groidcine_solid",
+            DefaultVertexFormat.POSITION_COLOR_TEX, VertexFormat.Mode.QUADS, 4096, false, false,
+            CompositeState.builder().setShaderState(POSITION_COLOR_TEX_SHADER).setTextureState(new TextureStateShard(tex, false, false))
+                    .setWriteMaskState(COLOR_DEPTH_WRITE).setCullState(NO_CULL).createCompositeState(false)));
+
     /** A veil over the whole frame, blended normally and never depth-tested: the world put out of sight (a memory's own space). */
     private static final RenderType VEIL = create("groidcine_veil", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, false,
             CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL)
@@ -84,5 +90,10 @@ public final class CineRenderTypes extends RenderType {
     /** Textured and blended normally, not added: an item's icon as it is (vertex colour tints it, alpha fades it). */
     public static RenderType plain(ResourceLocation texture) {
         return PLAIN.apply(texture);
+    }
+
+    /** Textured, opaque and depth-writing (a vision's ground and rock); the texture repeats past uv 1. */
+    public static RenderType solid(ResourceLocation texture) {
+        return SOLID.apply(texture);
     }
 }

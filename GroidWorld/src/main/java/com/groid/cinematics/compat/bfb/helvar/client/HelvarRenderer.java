@@ -61,19 +61,7 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         super.render(e, yaw, partial, pose, buffers, light);
         pose.popPose();
         if ((echo(e) || HelvarStage.summonedForm(e)) && sink <= 0) spirits(e);
-        // his soul's aura: his own shape again, a little larger, in a slow swirl of soul-light
-        if (HelvarModel.soul(e)) {
-            pose.pushPose();
-            pose.translate(0, -sink, 0);
-            pose.scale(1.03F, 1F, 1.03F);                    // never taller: the helmet and the shell must stay one head
-            aura = true;
-            try {
-                super.render(e, yaw, partial, pose, buffers, light);
-            } finally {
-                aura = false;
-            }
-            pose.popPose();
-        }
+        // (no aura pass: a blue swirl over every part of his model, the user, 2026-10-26: "get rid of the blue overlay")
     }
 
     /** The tick each Echo last shed spirits on (the renderer runs every frame; they are shed once a tick). */

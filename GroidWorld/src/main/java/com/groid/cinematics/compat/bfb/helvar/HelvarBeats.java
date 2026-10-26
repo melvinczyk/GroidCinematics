@@ -27,7 +27,7 @@ public final class HelvarBeats {
      *  open     the dark hall; up the aisle to his throne, high in the apse; his candles catching
      *  harvest  a captive soul writhing in his hand, his ledger open beside him. "Hold still." "A farmer of the river
      *           village. My army took his village three nights ago." The soul torn into the page: "Entered."
-     *  count    turning its pages: "Orion, the Paladin. Mine." "The Champion of the Lich Prison. Mine." "Scylla of the sea..."
+     *  count    turning its pages: "Orion, the Paladin. The Hadean Enforcer. ...They are not in my ledger anymore." "The Champion of the Lich Prison. Mine." "Scylla of the sea..."
      *  you      he looks down the hall and knows you. "So. You are the one who carries my scrolls... the one my army was sent to find."
      *  tell     who he is; his teacher Azazel (red eyes open above the hall); his gift (his fist); Ignis in chains and the
      *           warden of his cage (visions in the hall below him); his kingdom (his dead stand up along the aisle)
@@ -50,10 +50,12 @@ public final class HelvarBeats {
             pull = farmer + len("farmer", 110) + 4;
             entered = pull + 34;
             orion = entered + len("entered", 20) + 26;
-            champion = orion + len("orion", 50) + 12;
-            scylla = champion + len("champion", 56) + 12;
+            // the player killed Orion and the Hadean Enforcer: their names go out of the book as he says so
+            champion = orion + len("x_freed", 100) + 14;
+            // (the Champion's and Scylla's lines cut, 2026-10-26: the intro ran long and repeated itself; their names stay on the page)
+            scylla = champion;
             // he looks up from the page: he knew you were coming, and how (his candles, his dead)
-            there = scylla + len("scylla", 120) + 24;
+            there = scylla + 20;
             candles = there + len("i_there", 70) + 16;
             name = candles + len("i_candles", 110) + 12;
             you = name + len("i_name", 150) + 18;
@@ -187,18 +189,21 @@ public final class HelvarBeats {
      * rises, transformed, in a column of soul fire; "I told you. Nothing that comes to me ever leaves." His second life.
      */
     public static final class Fall {
-        public final int fall = 0, silence = 120, notyet, pull, souls, swell, breath, rise, stand, title, end;
+        public final int fall = 0, silence = 120, notyet, pull, souls, release, spew, swell, breath, rise, stand, title, end;
 
         public Fall() {
             notyet = silence + 30;
             pull = notyet + len("notyet", 24) + 16;
             souls = pull + 40;
-            // the souls keep coming after his line, the hall shaking harder and harder (the user, 2026-10-26: not dramatic enough); then
-            // a held breath, everything cut but his heart; then he rises
-            swell = souls + len("souls", 76) + 6;
-            breath = swell + 56;
+            // his ledger, let go (the user, 2026-10-26): it rises over him and opens, "Every soul I have ever taken... come back to me.";
+            // every soul in it spews out, hundreds, and they wind round him tighter and tighter, the hall shaking harder (swell);
+            // then a held breath, everything cut but his heart; then he rises, changed
+            release = souls + len("souls", 76) + 8;
+            spew = release + len("x_release", 60) + 2;
+            swell = spew + 50;
+            breath = swell + 70;
             rise = breath + 16;
-            stand = rise + 50;                                  // helvar.getup: 2.4 s off the floor into his crouch
+            stand = rise + 66;                                  // helvar.getup: 3.2 s off the floor into his crouch
             title = stand + len("nothing", 70) + 12;
             end = title + 70;
         }
@@ -272,7 +277,8 @@ public final class HelvarBeats {
                 you = craft + VoiceBank.ticks("azazel", "h_craft", 110) + 50;   // he turns to you
                 come = you + VoiceBank.ticks("azazel", "h_you", 60) + 36;
                 gone = come + VoiceBank.ticks("azazel", "h_come", 80) + 60;
-                title = gone + 10;
+                // he goes in a burst of golden dust (the user, 2026-10-26: "he just disappears"); it hangs in the hall and settles before the title
+                title = gone + 90;
                 release = title + 40;
                 end = release + 30;
                 felt = teacher = sink = dark = rise = shake = erupt = ball = face = speak = 0;

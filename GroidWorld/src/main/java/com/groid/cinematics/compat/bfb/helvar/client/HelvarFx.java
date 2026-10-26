@@ -73,7 +73,25 @@ public final class HelvarFx {
     // ------------------------------------------------------------------ the ledger
 
     /** One line of the ledger: who, what became of them, when it is written (scene tick), how it is written. */
-    public record Entry(String name, String status, int at, int color, boolean scratched, boolean main) {}
+    public record Entry(String name, String status, int at, int color, boolean scratched, boolean main, int struck) {
+        public Entry(String name, String status, int at, int color, boolean scratched, boolean main) {
+            this(name, status, at, color, scratched, main, -1);
+        }
+    }
+
+    /** A full page of his kept, every one struck out from {@code from} to {@code to} (scene ticks), top to bottom: Not Yet's ledger let go. */
+    static List<Entry> released(int from, int to) {
+        String[] names = {"A farmer of the river village", "Captain Cornelia's crew, eleven", "The Champion of the Lich Prison", "Scylla, Guardian of the Sea",
+                "A wanderer, name unknown", "The river village, six more", "A knight of the Builders", "A mason of the stone cities", "A shepherd, and his son",
+                "A miner, lost below", "A sailor, washed ashore", "Three hunters, together", "A smith, at his anvil", "A priest of the old roads",
+                "A child, unnamed", "A guard of the gate, nine nights", "A traveller, by the lava sea", "Two brothers", "A merchant, and her mules",
+                "A soldier of his own army", "A soldier of his own army", "A woman of the burned village", "A knight, kneeling", "A beggar, of no city",
+                "An archer, at the wall", "The village at the river's mouth", "A Builder's scribe", "Another one"};
+        List<Entry> e = new ArrayList<>();
+        for (int i = 0; i < names.length; i++)
+            e.add(new Entry(names[i], i % 3 == 0 ? "KEPT" : "MINE", -400, i < 4 ? INK : 0x8FD8E8, false, i < 4, from + (to - from) * i / names.length));
+        return e;
+    }
 
     /**
      * The page: names a player knows from the world (bosses they have fought or will, villages his Undead Army burned), the
@@ -85,10 +103,12 @@ public final class HelvarFx {
         int faint = 0x5FA9B8;
         e.add(new Entry("Captain Cornelia's crew, eleven", "KEPT", beats[0] - 40, faint, false, false));
         e.add(new Entry("Ignis, King of the Nether", "IN CHAINS", beats[0] - 34, 0xFF9A50, false, false));
-        e.add(new Entry("The Hadean Enforcer", "SEALED", beats[0] - 28, faint, false, false));
         e.add(new Entry("MALEDICTUS", "", beats[0] - 22, BLOOD, true, false));
         e.add(new Entry("A farmer of the river village", "ENTERED", beats[0], INK, false, true));
-        e.add(new Entry("Orion, the Possessed Paladin", "MINE", beats[1], INK, false, true));
+        // the player killed both: their lines burn in struck through, crawling, as he says they are not in his ledger anymore
+        int gone = beats[1] + com.groid.cine.scene.VoiceBank.ticks("helvar", "x_freed", 220) * 11 / 20;
+        e.add(new Entry("Orion, the Possessed Paladin", "", gone, BLOOD, true, true));
+        e.add(new Entry("The Hadean Enforcer", "", gone + 6, BLOOD, true, true));
         e.add(new Entry("The Champion of the Lich Prison", "MINE", beats[2], INK, false, true));
         e.add(new Entry("Scylla, Guardian of the Sea", "HER SOUL, OWED", beats[3], INK, false, true));
         e.add(new Entry("The river village, six more", "KEPT", beats[3] + 70, faint, false, false));
@@ -147,6 +167,13 @@ public final class HelvarFx {
             }
             Style st = Style.EMPTY;
             if (e.scratched) st = st.withObfuscated(age > 4).withStrikethrough(true);
+            // struck out: a line of fire through it, the name burning red, then going dark
+            if (e.struck >= 0 && time >= e.struck) {
+                float burn = ramp(time - e.struck, 0, 6);
+                st = st.withStrikethrough(true);
+                col = lerp(lerp(col, 0xFFFFFF, 1 - burn), BLOOD, burn * 0.8F);
+                a *= 1 - 0.55F * ramp(time - e.struck, 8, 30);
+            }
             Component name = Component.literal(e.name.substring(0, shown)).withStyle(st);
             float scale = e.main ? 1.0F : 0.82F;
             pose.pushPose();

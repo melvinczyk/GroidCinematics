@@ -102,9 +102,11 @@ LINES = {
     'helvar': {
         # The Ledger (the intro). On his throne, a captive soul in his hand, his ledger open: counting his dead
         'hold': 'Hold still.',
-        'farmer': 'A farmer of the river village. My army took his village three nights ago.',
+        'farmer': 'A farmer of the river village. Taken three nights ago.',
         'entered': 'Entered.',
         'orion': 'Orion, the Paladin. Mine.',
+        # the player has killed both (the user, 2026-10-26): his prisoners, chained for the wars they fought against him; gone from his book
+        'x_freed': 'The Enforcer and the Paladin... are gone from my ledger.',
         'champion': 'The Champion of the Lich Prison. Mine.',
         'scylla': 'Scylla of the sea. She sold me her soul to keep the Leviathan asleep. Mine.',
         # a challenger's corpse walks in: the thrown sword
@@ -115,8 +117,8 @@ LINES = {
         'i_candles': 'Every candle you lit in my Sanctums... I felt it.',
         'i_name': 'Every one of my dead you cut down came home to me... and told me your name.',
         # down from the throne, walking at you
-        'you': 'So. You are the one who carries my scrolls... the one my army was sent to find. You are not in my ledger. Yet.',
-        'iam': 'I am Helvar. I was a knight of the Builders, the great cities that ruled this world long before you.',
+        'you': 'You carry my scrolls. My army was sent to find you.',
+        'iam': 'I am Helvar, a knight of the Builders, the cities that ruled this world before you.',
         'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
         'gift': 'To me, he gave a greater gift. I can hold a soul inside its body... and never let it leave.',
         'ignis': 'With it, I took the Nether. Its king, Ignis, crawled home broken from his war on your world... and I put him in chains.',
@@ -130,6 +132,8 @@ LINES = {
         # Not Yet (his first life ends)
         'notyet': 'Not yet.',
         'souls': 'O souls... become my flames once more.',
+        # the ledger opened: every soul in it let out, into him
+        'x_release': 'Every soul I have ever taken... come back to me.',
         'nothing': 'I told you. Nothing that comes to me ever leaves.',
         # Entered (his death)
         'felt': 'So. This is what they felt.',
@@ -423,7 +427,8 @@ VOICES = {
     'azazel': dict(engine='clone', raw=True, lufs=-14.5, ceiling=0.9, tail=0.04, takes=4, one_container=True, filler=True),
     # his words in Helvar's scenes (h_*): a spectral being, heavy echo and a long reverb (the user, 2026-10-26), but nothing BEFORE the words:
     # the old reversed-echo swell made him start seconds late (swell=False); the echoes and the hall ring on after each line instead
-    'azazel:h_': dict(spectral=True, swell=False, lufs=-11.0, ceiling=0.9, tail=0.05, room=(5.0, 0.5), echoes=((0.32, 0.42), (0.64, 0.26), (0.96, 0.14), (1.28, 0.07))),
+    # (2026-10-26 again: "too much echo and reverb, too loud": a short room and one faint echo, quieter)
+    'azazel:h_': dict(spectral=True, swell=False, lufs=-15.0, ceiling=0.8, tail=0.05, room=(1.4, 0.22), echoes=((0.28, 0.12),)),
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
     # c_ the CURSE speaking through him, strongly deepened and distorted; f_ the freed ghost at death, the clone untouched
     'paladin': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
@@ -603,6 +608,7 @@ MOOD = {
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace', 'p_gate': 'menace',
         'felt': 'weak', 'master': 'weak',
+        'x_freed': 'h_villain', 'x_release': 'power',
         'x_rise': 'menace', 'x_kingdom': 'h_rage', 'x_ledger': 'h_break',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
@@ -1331,6 +1337,10 @@ def trim(y, sr, floor_db=-50, lead=0.04, tail=0.4):
     return out
 
 
+# lines a one-container call takes at once (about 40 s a take on an L4: 20 lines of 3 takes is ~40 min, inside the hour's timeout)
+ONE_CHUNK = 20
+
+
 def clone_modal(boss, lines, meta, meta_path):
     """Takes on Modal (tools/voice_modal.py, Papon's app): ONE container for every line (the models load once; cost comes before speed),
     TAKES takes each, Whisper and the speaker match done there. Default; GROIDCINE_LOCAL=1 uses this machine's GPU instead."""
@@ -1356,7 +1366,12 @@ def clone_modal(boss, lines, meta, meta_path):
     print('cloning %d lines x %d takes on Modal (%s), %d containers' % (len(batch), takes, voice_modal.GPU, 1 if one else len(batch)), flush=True)
     with modal.enable_output(), voice_modal.app.run():
         # one container for every line loads the models once (cheapest); one a line is fastest
-        results = [voice_modal.clone.remote(refs, batch, takes)] if one else voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [takes] * len(batch))
+        # (one container, chunked: a call is cut off at the function's timeout, an hour, and returns nothing until it ends; 93 lines in one call
+        # ran out at 2026-10-26 and lost every take, so a chunk of lines a call, each saved as it comes back)
+        chunks = [batch[i:i + ONE_CHUNK] for i in range(0, len(batch), ONE_CHUNK)]
+        n = takes                                   # (the loop below rebinds `takes`; the lazy calls must not see it)
+        results = (voice_modal.clone.remote(refs, ch, n) for ch in chunks) if one \
+            else voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [takes] * len(batch))
         for result in results:
             for line, takes in result.items():
                 seed0 = next(b['seed0'] for b in batch if b['id'] == line)

@@ -102,13 +102,23 @@ def smooth(k):
 # own stance is the low crouch with a hand to the floor). From where fake_death_cinematic leaves him, face down, to the first frame of
 # his idle1: his chest lifts first, the left arm plants and pushes, the hips come up under him, and he settles into his crouch. Keyed from
 # his own two poses, so it starts and ends exactly on them.
-GETUP_FROM, GETUP_FROM_T, GETUP_TO, GETUP_TO_T, GETUP_LEN = 'fake_death_cinematic', 8.4, 'animation.idle1', 0.0, 2.4
-# by part: how far along the blend each is at each key (the chest and arms lead, the hips and legs follow)
-GETUP_KEYS = [0.0, 0.5, 1.0, 1.5, 1.9, 2.4]
-LEAD = {'chest': 0.25, 'head': 0.2, 'arm_L': 0.3, 'IK_arm_L': 0.3}
-LAG = {'arm_R': -0.3, 'sword': -0.3, 'IK_Sword': -0.3, 'hips': -0.15, 'body': -0.15, 'leg_L': -0.2, 'leg_R': -0.2, 'IK_leg_L': -0.2, 'IK_leg_R': -0.2, 'leg_L2': -0.2, 'leg_R2': -0.2}
+GETUP_FROM, GETUP_FROM_T, GETUP_TO, GETUP_TO_T, GETUP_LEN = 'fake_death_cinematic', 8.4, 'animation.idle1', 0.0, 3.2
+# keyed every 0.1 s (GeckoLib is linear between keys: the old six keys showed as kinks, the user 2026-10-26: "needs smoother")
+GETUP_KEYS = [round(i * 0.1, 2) for i in range(int(GETUP_LEN * 10) + 1)]
+# by part, the stretch of the get-up (0..1) each moves in: the head and chest lift and the left arm plants first, the hips come up under him
+# after, the legs and the sword arm last
+WINDOW = {'head': (0.0, 0.55), 'chest': (0.02, 0.6), 'arm_L': (0.0, 0.5), 'IK_arm_L': (0.0, 0.5),
+          'hips': (0.3, 0.85), 'body': (0.3, 0.85), 'leg_L': (0.38, 0.92), 'leg_R': (0.42, 0.95), 'IK_leg_L': (0.38, 0.92), 'IK_leg_R': (0.42, 0.95),
+          'leg_L2': (0.38, 0.92), 'leg_R2': (0.42, 0.95), 'arm_R': (0.45, 1.0), 'sword': (0.45, 1.0), 'IK_Sword': (0.45, 1.0)}
 # the effort on top, peaking as he pushes: head down, chest bowed over the planted hand, the left arm braced
 EFFORT = {'head': (14, 0, 0), 'chest': (10, 0, -6), 'arm_L': (-12, 0, 8)}
+# the weight landing as he settles into his crouch: a small dip past the pose and back (degrees)
+SETTLE = {'chest': (5, 0, 0), 'head': (-4, 0, 0)}
+
+
+def smoother(k):
+    k = max(0.0, min(1.0, k))
+    return k * k * k * (k * (k * 6 - 15) + 10)
 
 
 def getup():
@@ -116,16 +126,18 @@ def getup():
     bones = {}
     for bone in sorted((set(a) | set(b)) - NOT_BODY):
         rot, pos = {}, {}
+        w0, w1 = WINDOW.get(bone, (0.1, 0.9))
         for t in GETUP_KEYS:
             u = t / GETUP_LEN
-            k = smooth(u + (LEAD.get(bone, 0) + LAG.get(bone, 0)) * math.sin(math.pi * u))
-            effort = math.sin(math.pi * min(1.0, u * 1.25)) ** 2
+            k = smoother((u - w0) / (w1 - w0))
+            effort = math.sin(math.pi * min(1.0, u * 1.3)) ** 2
+            settle = math.sin(math.pi * max(0.0, min(1.0, (u - 0.72) / 0.28)))
             r0, r1 = sample(GETUP_FROM, bone, 'rotation', GETUP_FROM_T), sample(GETUP_TO, bone, 'rotation', GETUP_TO_T)
             p0, p1 = sample(GETUP_FROM, bone, 'position', GETUP_FROM_T), sample(GETUP_TO, bone, 'position', GETUP_TO_T)
-            e = EFFORT.get(bone, (0, 0, 0))
+            e, d = EFFORT.get(bone, (0, 0, 0)), SETTLE.get(bone, (0, 0, 0))
             key = ('%.2f' % t).rstrip('0').rstrip('.') if t else '0.0'
             # Block Factory's own form ({"vector": ...}): Blockbench reads it the same way
-            rot[key] = {'vector': vec([x + (y - x) * k + effort * z for x, y, z in zip(r0, r1, e)])}
+            rot[key] = {'vector': vec([x + (y - x) * k + effort * z + settle * q for x, y, z, q in zip(r0, r1, e, d)])}
             pos[key] = {'vector': vec([x + (y - x) * k for x, y in zip(p0, p1)])}
         bones[bone] = {'rotation': rot, 'position': pos}
     for bone in BONES_HIDDEN:

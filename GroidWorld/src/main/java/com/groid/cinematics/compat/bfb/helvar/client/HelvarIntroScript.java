@@ -354,10 +354,15 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             CineFx.flash(0x9FF4FF, 0.15F, 0.05F);
         }
         line(c, t, b.entered, "entered");
-        if (t == b.orion - 10 || t == b.champion - 8 || t == b.scylla - 8) CineSound.at("minecraft:item.book.page_turn", ledgerMid(c), 2F, 0.55F);
-        line(c, t, b.orion, "orion");
-        line(c, t, b.champion, "champion");
-        line(c, t, b.scylla, "scylla");
+        if (t == b.orion - 10 || t == b.champion - 8) CineSound.at("minecraft:item.book.page_turn", ledgerMid(c), 2F, 0.55F);
+        line(c, t, b.orion, "x_freed");
+        // "They are not in my ledger anymore.": the two names burn out of the page
+        int gone = b.orion + com.groid.cine.scene.VoiceBank.ticks("helvar", "x_freed", 220) * 11 / 20;
+        if (t == gone) {
+            CineSound.at("minecraft:block.fire.extinguish", ledgerMid(c), 1.6F, 0.6F);
+            CineSound.at("minecraft:entity.vex.death", ledgerMid(c), 1.2F, 0.5F);
+            CineFx.flash(0xFF3A2A, 0.12F, 0.06F);
+        }
         if (t == b.there - 4) CineSound.flat("minecraft:block.beacon.activate", 0.7F, 0.5F);
         line(c, t, b.there, "i_there");
         line(c, t, b.candles, "i_candles");

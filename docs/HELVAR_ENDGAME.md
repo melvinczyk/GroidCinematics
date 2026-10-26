@@ -163,3 +163,30 @@ health in the log).
   silence, then he comes; his lines have room to ring out.
 - **Azazel's voice in Helvar's scenes (`h_*`):** spectral, heavy echo and a 5 s reverb, but nothing before the words (the old reversed-echo
   swell delayed his delivery by seconds).
+
+## Pass 4 (2026-10-26, the owner's notes)
+- **Voices:** a Modal run had re-taken all 22 of Helvar's committed lines; they were put back (no committed take had a cut-off end). Only the
+  two new lines were taken: `x_freed` (the Ledger, after the owner killed Orion and the Hadean Enforcer: "The Enforcer and the Paladin... are gone
+  from my ledger.", their names burn into the page struck through) and `x_release` (Not Yet). Both padded, endings checked by spectrogram.
+- **Not Yet:** centred on his body where it falls (his collapse carries his chest ~4.4 blocks forward of his anchor; his `hips` bone is not
+  tracked, so the chest is used): the impact ring, the seal, the column and every shot follow it, and come back to his anchor as he gets up.
+  New beats `release` / `spew` / `swell`: his ledger rises over him and opens, "Every soul I have ever taken... come back to me.", it bursts and
+  180 souls pour out over the hall and wind back round him into his chest. The souls are **Yazz's Dungeons' spirits** (`ydtwo:textures/misc/soul.png`
+  head, its cyan palette, a wriggling ribbon tail, as its Twisted Warden's escaping souls; `client/Spirits`), with its soul sounds.
+  `helvar.getup` re-keyed: 3.2 s, a key every 0.1 s, staged per part (head/chest/left arm first, hips, legs, sword arm last), smootherstep, a settle.
+- **Entered, the army:** the Nether is real land now (`client/NetherVision`: the game's block textures as solid ground through the
+  `cineengine` `solid` render type: netherrack, soul sand, nylium, magma, lava pools, basalt and blackstone spires with glowstone, a ring of
+  netherrack cliffs with lavafalls, a nether-brick fortress bridge); each soldier lets three Yazz spirits go when struck; marching, dying and
+  Nether sounds under it.
+- **Entered, Azazel:** one take of each line (not three stacked), Nether Mansion's own sounds (rift, breath, whisper bed, giant bell, pray,
+  flash; no dragon growl), his light dimmed so he stays in shadow; he goes in a **burst of golden dust** (Jaden's Nether Expansion's
+  `gold_glimmer`, Cataclysm's `blast_dust`) that hangs and falls through the hall with chimes before the title.
+- **Second round of notes (same day):** the march goes over a soul sand road with no lava within 14 blocks of it; GeckoLib bodies (the Kept)
+  only walk with a velocity, so each marching ghost is given the march's; legs step once a tick (they ran when stepped every frame), the
+  march is slower (0.16 blocks a tick). Azazel's entrance is a quake (flash, long shake, explosions, rock breaking, fire and ash out of the
+  floor, Nether Mansion's phase/rift/bell); every sound of his is in your head (positional ones at his mask faded as the camera cut away),
+  and the hush no longer stops every sound. His `h_*` voice re-treated from the cached takes: a 1.4 s room and one faint echo, -15 LUFS.
+  The Echo's aura pass (a blue energy swirl over every part) is gone; he keeps the all-blue summon skin through Entered. Not Yet: he heaves
+  up off the floor and reaches for the ledger (no jitter); the camera goes in on the page, a full page of names struck through one by one,
+  each letting a soul out. Drawn tubes/cones/pillars replaced by real particles (`client/ModFx`: Nether Expansion's soul embers and clouds,
+  red smoke). His death burst is 90 blue spirits, no fire. Every spirit is soul-blue.

@@ -23,14 +23,15 @@ final class AzazelActor {
     private AzazelActor() {}
 
     static void draw(SceneCtx c, Vec3 at, float yaw, float scale, float since, HelvarBeats.Death b, PoseStack pose,
-                     MultiBufferSource.BufferSource buffers, Vec3 cam, float partial) {
+                     MultiBufferSource.BufferSource buffers, Vec3 cam, float partial, int light) {
         var e = AzazelStage.actor(0);
         if (e == null) return;
         int a = b.azazel;
         Act[] acts = {new Act(0, "cocoon", 0), new Act(18, "unfurl", 3), new Act(b.fool - a - 6, "loom", 12), new Act(b.gate - a, "mantle", 18),
                 new Act(b.craft - a + 10, "loom", 20), new Act(b.you - a - 10, "tower", 16), new Act(b.come - a + 30, "rage", 6),
                 new Act(b.gone - a - 24, "tower", 10)};
-        AzazelStage.drawActor(e, at, yaw, scale, perform(acts, since), pose, buffers, cam, partial);
+        // lit low (his own glowing parts still glow): a shape in the dark, not a lit statue (the user, 2026-10-26: "not mysterious enough")
+        AzazelStage.drawActor(e, at, yaw, scale, perform(acts, since), pose, buffers, cam, partial, net.minecraft.client.renderer.LightTexture.pack(light, 0));
     }
 
     private static AzazelAnims.Frame perform(Act[] acts, float t) {
