@@ -9,6 +9,7 @@ import com.groid.cinematics.cinema.client.SceneCtx;
 import com.groid.cinematics.cinema.client.Shot;
 import com.groid.cinematics.cinema.fx.CineRenderTypes;
 import com.groid.cinematics.cinema.fx.Draw;
+import com.groid.cinematics.cinema.fx.Ember;
 import com.groid.cinematics.compat.eeeab.realm.RealmBeats;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -27,7 +28,10 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The Realm Warden: <b>the Forgotten Construct</b>. See {@link RealmBeats}. A Builder guardian gone wrong, knelt in the dark of a
  * factory nobody has worked in for ages. Nothing is said: its machine sounds and its console. The light is the hall's floodlights,
- * drawn; the electricity is {@link RealmFxClient}'s (the mods' own lightning art); its body and its waking are its own.
+ * drawn; the electricity is {@link RealmFxClient}'s (the mods' own lightning art); its body and its waking are its own. The power
+ * that wakes it comes up out of the ground ({@link RealmArt}): Cataclysm's soul strike sigil turning under it and Legendary
+ * Monsters' rune ring round it, Travel Optics' coral bolts erupting at the conduits' ends, Block Factory's soul shockwave domes,
+ * Alex's Caves' beam as a column of power pouring up into it, motes rising off the floor.
  */
 public final class RealmScript implements CineScript {
     private static final String ART = "eeeabsmobs";
@@ -119,7 +123,7 @@ public final class RealmScript implements CineScript {
         if (t < w.arcs) {
             // straight down on the conduits crawling in, the console over the picture
             double k = ramp(t, w.console, w.arcs);
-            return new Shot(base.add(side.scale(2.5)).add(front.scale(1.5)).add(0, 20 - 5 * k, 0), base.add(front.scale(0.6)), 66, (float) (k * 24), t == w.console, true);
+            return new Shot(base.add(side.scale(2.5)).add(front.scale(1.5)).add(0, 13 - 3 * k, 0), base.add(front.scale(0.6)), 66, (float) (k * 24), t == w.console, true);
         }
         if (t < w.booster) {
             // on the floor among the arcs, swinging round it
@@ -200,6 +204,26 @@ public final class RealmScript implements CineScript {
         CineFx.vignette(0.55F);
         if (t == 0) CineFx.fade(0F, 0.04F);
         cues(t, rnd);
+        motes(t, rnd);
+    }
+
+    /** How hard the power is coming up out of the ground: up from the conduits to the scan, and again as it rises. */
+    private float power(float time) {
+        float wake = ramp(time, w.lines, w.arcs) * (1F - ramp(time, w.scan - 8, w.scan));
+        float rise = ramp(time, w.release, w.release + 10) * (1F - ramp(time, w.fists + 12, w.fists + 50));
+        return Math.max(wake, rise);
+    }
+
+    /** Motes of power rising off the floor round it, thicker as it comes. */
+    private void motes(int t, RandomSource rnd) {
+        float k = power(t);
+        if (k <= 0.02F) return;
+        for (int i = 0; i < 1 + (int) (5 * k); i++) {
+            double a = rnd.nextDouble() * Math.PI * 2, d = 1.5 + rnd.nextDouble() * 8;
+            Vec3 at = base.add(Math.cos(a) * d, 0.1, Math.sin(a) * d);
+            Ember.drift(at, new Vec3((base.x - at.x) * 0.006, 0.05 + rnd.nextFloat() * 0.09, (base.z - at.z) * 0.006), "minecraft:generic_" + rnd.nextInt(4),
+                    30 + rnd.nextInt(20), 0.12F + rnd.nextFloat() * 0.1F, rnd.nextBoolean() ? CYAN : PALE, 0.9F);
+        }
     }
 
     private static String snd(String id) {
@@ -229,6 +253,19 @@ public final class RealmScript implements CineScript {
             CineSound.flat("minecraft:block.note_block.bit", 0.5F, 0.6F);
         }
         if (t > w.console && t < w.console + 70 && t % 9 == 0) CineSound.flat("minecraft:block.note_block.hat", 0.25F, 1.6F);
+        for (int i = 0; i < 10; i++) {
+            if (t == geyserAt(i)) {
+                Vec3 at = ends()[i];
+                CineSound.at(PULSE, at, 2.5F, 0.7F + rnd.nextFloat() * 0.3F);
+                CineSound.at("minecraft:block.respawn_anchor.charge", at, 1.6F, 0.7F + rnd.nextFloat() * 0.2F);
+                CineFx.shake(base, 30, 0.08F, 5);
+            }
+        }
+        if (t > w.lines + 40 && t < w.scan - 8 && t % 20 == 0) CineSound.at("minecraft:block.beacon.ambient", base, 3F, 0.6F + 0.4F * ramp(t, w.lines, w.scan));
+        if (t == w.arcs) {
+            CineSound.at("minecraft:block.beacon.power_select", base, 3F, 0.5F);
+            CineSound.at("minecraft:block.respawn_anchor.set_spawn", base, 3F, 0.6F);
+        }
         if (t == w.lines) {
             CineSound.at(PULSE, base, 4F, 0.7F);
             CineSound.at(ART + ":entity.relic_earthshaker.electromagnetic", base, 4F, 0.6F);
@@ -317,6 +354,7 @@ public final class RealmScript implements CineScript {
         track(c);
         float time = c.time(partial);
         lamps(pose, buffers, cam, time, c.seed);
+        ground(pose, buffers, cam, time);
         conduits(pose, buffers, cam, time);
         arcs(pose, buffers, cam, time);
         flame(pose, buffers, cam, time);
@@ -405,6 +443,62 @@ public final class RealmScript implements CineScript {
         }
     }
 
+    /** The conduits' outer ends (where the power erupts): the same draws as {@link #conduits}. */
+    private Vec3[] ends() {
+        RandomSource r = RandomSource.create(7171);
+        Vec3[] out = new Vec3[10];
+        for (int i = 0; i < 10; i++) {
+            double a0 = Math.PI * 2 * i / 10 + r.nextDouble() * 0.25;
+            out[i] = base.add(Math.cos(a0) * R, 0, Math.sin(a0) * R);
+            for (int k = 0; k < 3; k++) r.nextDouble();
+        }
+        return out;
+    }
+
+    /** When the power erupts at conduit {@code i}'s end: round the ring, one after another. */
+    private int geyserAt(int i) {
+        return w.lines + 6 + ((i * 7) % 10) * 4;
+    }
+
+    /**
+     * The power out of the ground: the soul strike sigil turning under it, the rune ring round it, the coral bolts erupting at the
+     * conduits' ends and pumping, a column of power pouring up into it, domes of light where it bursts out; dark for the scan, then
+     * all of it again, harder, as it rises.
+     */
+    private void ground(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time) {
+        float k = power(time);
+        float rise = ramp(time, w.release, w.release + 10) * (1F - ramp(time, w.fists + 12, w.fists + 50));
+        if (k <= 0.01F) return;
+        Vec3 floor = base.add(0, 0.05, 0);
+        float beat = 0.8F + 0.2F * Mth.sin(time * (0.25F + 0.35F * k));
+        RealmArt.sigil(pose, buffers, cam, floor, 5.2 + 1.2 * rise, time * 0.012, 0.9F * k * beat, false);
+        RealmArt.decal(pose, buffers, cam, RealmArt.E_GLOW, floor.add(0, 0.01, 0), 6.5, 0, argb(0.25F * k, CYAN));
+        RealmArt.decal(pose, buffers, cam, RealmArt.have(RealmArt.RUNES, RealmArt.E_RING), floor.add(0, 0.02, 0), R + 0.8, -time * 0.006,
+                argb(0.75F * ramp(time, w.lines + 10, w.lines + 40) * k, 0xFFFFFF));
+        Vec3[] ends = ends();
+        for (int i = 0; i < ends.length; i++) {
+            float since = time - geyserAt(i);
+            if (since < 0 && rise <= 0) continue;
+            float up = since < 0 ? 0F : Math.min(1F, since / 4F);
+            double h = (2.4 + 1.2 * Mth.sin(time * 0.21F + i)) * Math.max(up, rise) * (1 + 0.6 * rise);
+            RealmArt.geyser(pose, buffers, cam, ends[i], h, k, time, i * 31L, false);
+            if (since >= 0 && since < 12) RealmArt.dome(pose, buffers, cam, ends[i], 1.0 + since * 0.18, argb(0.5F * (1F - since / 12F), PALE));
+        }
+        // the column of power pouring up into it, from the arcs on
+        float col = Math.max(ramp(time, w.arcs, w.booster) * (1F - ramp(time, w.scan - 8, w.scan)), rise);
+        if (col > 0.01F) {
+            ResourceLocation tex = RealmArt.have(RealmArt.BEAM_PALE, RealmArt.E_GLOW);
+            double h = (4.5 + 2.5 * rise) * Math.min(1F, col * 1.4F);
+            RealmArt.column(pose, buffers, cam, tex, floor, h, 2.1 + 0.6 * rise, 1.2, argb(0.32F * col, CYAN), argb(0F, CYAN), -time * 0.06F);
+            RealmArt.column(pose, buffers, cam, tex, floor, h * 0.8, 1.3, 0.7, argb(0.25F * col, PALE), argb(0F, PALE), -time * 0.1F);
+        }
+        // domes of light bursting out from under it as the power first comes, and as it rises
+        for (float at : new float[]{w.lines, w.arcs, w.release}) {
+            float since = time - at;
+            if (since >= 0 && since < 20) RealmArt.dome(pose, buffers, cam, floor, 2 + since * (at == w.release ? 0.45 : 0.25), argb(0.5F * (1F - since / 20F), PALE));
+        }
+    }
+
     /** The Builders' conduits in the floor: lit one by one, crawling in to it, pulses riding them; dark again once it stands. */
     private void conduits(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time) {
         float k = ramp(time, w.lines, w.lines + 24) * (1F - ramp(time, w.release + 20, w.release + 60));
@@ -425,13 +519,15 @@ public final class RealmScript implements CineScript {
             float reveal = ramp(time, w.lines + i * 2F, w.lines + i * 2F + 28);
             for (int s = 0; s < 6; s++) {
                 if (s / 6F > reveal) break;
-                int dim = argb(0.28F * k, CYAN);
-                Draw.strip(g, pose, cam, pts[s], pts[s + 1], 0.09, dim, dim);
+                int dim = argb(0.45F * k, CYAN), halo = argb(0.18F * k, CYAN);
+                Draw.strip(g, pose, cam, pts[s], pts[s + 1], 0.14, dim, dim);
+                Draw.strip(g, pose, cam, pts[s], pts[s + 1], 0.6, halo, argb(0F, CYAN));
                 float u = (time * speed + i * 0.13F) % 1F;
                 float near = 1F - Math.min(1F, Math.abs(u - s / 6F) * 7F);
                 if (near > 0) {
                     int hot = argb(0.95F * k * near, PALE);
-                    Draw.strip(g, pose, cam, pts[s], pts[s + 1], 0.22, hot, hot);
+                    Draw.strip(g, pose, cam, pts[s], pts[s + 1], 0.36, hot, hot);
+                    Draw.strip(g, pose, cam, pts[s], pts[s + 1], 1.0, argb(0.35F * k * near, CYAN), argb(0F, CYAN));
                 }
             }
         }

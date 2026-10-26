@@ -39,6 +39,14 @@ public final class RealmFx {
     public static final int THRUST = 9;
     /** A lightning column coming down at a (the Warden's surge art), size tall. */
     public static final int STRIKE = 10;
+    /** A star gathering at a (on the entity at b's offset: forward, up, right), radius size at the end of its life. Overloaded only. */
+    public static final int STAR = 11;
+    /** The star bursting at a: a flash, a dome, rings racing out to radius size. */
+    public static final int SUPERNOVA = 12;
+    /** Power out of the floor at a: it cracks red for b.x ticks, then erupts size tall for the rest of its life. */
+    public static final int GEYSER = 13;
+    /** Or'd into any kind: drawn in the overload's red, not the waking's blue. */
+    public static final int RED = 64;
 
     private RealmFx() {}
 

@@ -11,8 +11,9 @@ import java.util.Comparator;
 import java.util.Locale;
 
 /**
- * {@code /groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain>}: the nearest Realm Warden (within 64 blocks) woken
- * (the scene), pushed into its second phase, or made to run a combo or one of our moves now, for testing.
+ * {@code /groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain|supernova|stars|eruption>}: the nearest Realm Warden
+ * (within 64 blocks) woken (the scene), pushed into its second phase (the Overload plays), or made to run a combo or one of our moves
+ * now, for testing. Its death scene plays when it dies ({@code /kill} it).
  */
 public final class RealmCommands {
     private RealmCommands() {}
@@ -38,11 +39,10 @@ public final class RealmCommands {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;
                     try {
-                        var f = EntityRealmWarden.class.getDeclaredField("DATA_SEC_PHASE");
+                        // the mod's own: its second-phase attack bonus with it
+                        var f = EntityRealmWarden.class.getDeclaredMethod("setSecondPhase", boolean.class);
                         f.setAccessible(true);
-                        @SuppressWarnings("unchecked")
-                        var acc = (net.minecraft.network.syncher.EntityDataAccessor<Boolean>) f.get(null);
-                        m.getEntityData().set(acc, true);
+                        f.invoke(m, true);
                     } catch (ReflectiveOperationException ex) {
                         ctx.getSource().sendFailure(Component.literal("Could not set the phase: " + ex));
                         return 0;

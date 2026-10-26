@@ -7,7 +7,7 @@ import com.eeeab.eeeabsmobs.sever.entity.mob.relicron.EntityRealmWarden;
  * guardian gone wrong: it never speaks, only its machine sounds and its console.
  */
 public final class RealmBeats {
-    public static final String WAKE = "realm_wake";
+    public static final String WAKE = "realm_wake", OVERLOAD = "realm_overload", DEATH = "realm_death";
 
     private RealmBeats() {}
 
@@ -35,5 +35,35 @@ public final class RealmBeats {
             title = fists + 8;
             end = release + activateTicks() + 62;
         }
+    }
+
+    /**
+     * Overload (its second phase): the blow that breaks it. It reels, shorting out, electricity all over it; it folds to its knees
+     * and goes dark, still crackling. Then the floor cracks red under it, red power wells up out of the ground in geysers and a
+     * column through it; its eyes come on red, and it slowly gets up again in its own activation, red where it was blue, and
+     * overloads: the fists come down and the red power bursts out of it. Title.
+     */
+    public static final class Overload {
+        public final int kneel = 10, down = 30, dark = 62, cracks = 80, geysers = 104, column = 128, eyes = 150, rise = 166;
+        public final int voice, fistL, fistR, fists, burst, title, end;
+
+        public Overload() {
+            voice = rise + 20;
+            fistL = rise + 45;
+            fistR = rise + 54;
+            fists = rise + 70;
+            burst = fists + 4;
+            title = fists + 14;
+            end = rise + activateTicks() + 64;
+        }
+    }
+
+    /**
+     * Its death: the killing blow; it shorts out red, staggering in its own death; the core builds and blows; its body bursts apart
+     * into every part it was built from, thrown and scattered over the floor, arcing to each other; one by one they go dark, the
+     * eyes last. The machine is dead.
+     */
+    public static final class Death {
+        public final int core = 34, split = 56, settle = 96, fade = 110, eyes = 170, end = 220;
     }
 }

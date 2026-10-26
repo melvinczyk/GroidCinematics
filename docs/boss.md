@@ -241,6 +241,8 @@ Lore: a Builder guardian gone wrong (the bible's ✎ row; the Wisp: "they still 
 | Scene | Key | When |
 |---|---|---|
 | The Forgotten Construct | `realm_wake` | a dormant Warden's ACTIVATE (someone within its 12 blocks), or a Warden that joined the world awake (egg, command, re-formed) when a player first comes within 40 |
+| Overload | `realm_overload` | the mod puts it in its second phase (half health); once per Warden (`GroidRealmOverloaded`) |
+| Its death | `realm_death` | `LivingDeathEvent` (over its own 80-tick death animation; no hold) |
 
 - **Hold:** NoAI + unhurt + inactive, turned to the nearest player, animation cleared (`RealmDirector`); at `release` the server plays the mod's
   ACTIVATE (90 ticks: voice at 20, left fist 45, right 54, both 70) and lets it go at the end.
@@ -249,6 +251,26 @@ Lore: a Builder guardian gone wrong (the bible's ✎ row; the Wisp: "they still 
   the conduits crawl in, arcs leap to it, the booster coughs and catches; then the Harbinger's way: inside its head, a scan sweeps you
   (SUBJECT ORGANIC, BUILDER MARK NONE, CLEARANCE NONE, IN RECORDS NO), MATCH: NONE, INTRUDER / ENGAGE; it rises in its own activation and
   the floodlights blow out with its fists. Title REALM WARDEN / Forgotten Construct. No eyes are drawn (the model's own glow only).
+- **Power out of the ground** (`client/RealmArt`, other mods' art): Cataclysm's `soul_flame_strike_sigil` turning under it, Legendary Monsters'
+  `soul_sigil` as the rune ring at the conduits' ends, Travel Optics' `blue_coral_bolt` geysers erupting at each conduit end (copied into ours as
+  `textures/entity/realm/coral_bolt_*.png` by `tools/gen_realm_fx.py`: that mod is not on the dev classpath), Block Factory's `soul_shockwave`
+  domes where it bursts out, Alex's Caves' `tremorzilla_retro_beam_inner` as a column pouring up into it, motes rising off the floor; all again,
+  harder, as it rises. A missing mod falls back to EEEAB's rings and glows.
+- **Overload** (~16 s, `client/RealmOverloadScript`): the blow; it shorts out (blue arcs all over it, its glow stuttering), folds to its knees
+  (its ACTIVATE run backwards, client side), goes dark and smokes. The floor cracks red (EEEAB's `crimson_crack` strips, Hadean Breathe's
+  `large_crack_1`), Cataclysm's `flame_strike_sigil` burns red under it, red coral bolts erupt in a ring (Legendary Monsters' `soul_pillar_explosion`
+  as they burst), Alex's Caves' `tremorzilla_tectonic_beam` rises through it; its eyes come on red; it gets up in its own ACTIVATE (voice2);
+  the fists come down and it bursts (`soul_explosion_red`, Cataclysm's `em_pulse`, a red dome, a wide ring of geysers, the tectonic column 30
+  high); players within 12 are thrown back. Title REALM WARDEN / Overloaded. At the end: +40% attack damage and +15% speed (permanent
+  modifiers, on top of the mod's own +20%).
+- **Red:** from its second phase its glow and booster flame are drawn from its own textures turned red (`textures/entity/realm/realm_warden_glow_red.png`,
+  `_exhaust_red.png`, `tools/gen_realm_fx.py`): `client/RealmLook` wraps its two `LayerGlow`s (`EntityRenderersEvent.AddLayers`), and a scene of
+  ours (`RealmLook.Driver`) can flicker, darken or brighten either. The mod's own second-phase effect colour (`EntityRealmWarden.COLORS[1]`, cyan)
+  is set red in place at load (`EeeabCompat.overloadRed`).
+- **Death** (~11 s, `client/RealmDeathScript` + `client/RealmWreck`): it staggers in its death shorting out red; the core in its chest builds
+  white-hot; it blows, and its own model is drawn piece by piece (head, booster, axe, pauldrons, arms, forearms, gloves, waist, torso, hips,
+  thighs, shins, feet), each thrown from the core, tumbling, bouncing and skidding over the floor, arcs jumping between the lit ones; each
+  goes dark at its own time, the head's eyes last; smoke; fade. Title REALM WARDEN / Powered down.
 
 ### The fight (`RealmFight`, drawn by `RealmFx` → `client/RealmFxClient`)
 
@@ -256,7 +278,7 @@ Combos of ours between its own blows, when it is on the floor, between animation
 ticks apart, then 55-90 ticks rest (30-55). Hits are `mobAttack(Warden)` × its live attack damage; the mod's electrified stacks. While a move
 runs it has no AI of its own (`GroidRealmPin`, released on load) and can be hit.
 
-**No particles.** Every effect is a server→client `RealmFx` message (`CineNetwork` id 39) drawn with textures: EEEAB's `guardian_laser.png`
+**No particles.** Every effect is a server→client `RealmFx` message (`CineNetwork` id 41) drawn with textures: EEEAB's `guardian_laser.png`
 (the beam sheet, the Cloud Golem's format), `surge_N` (lightning columns), `volt_explosion_N`, `big_ring` / `thump_ring`, `cross_flash`,
 `glow`; Cataclysm's `lightning_storm_N`, `lightning_explosion_N`, `lightning_zap_N` and Legendary Monsters' `eclipse_bolt_N` when present
 (EEEAB's otherwise). Bolts are jagged camera-facing ribbons, re-struck every two ticks, branching. Kinds: BOLT, BEAM, RING, BURST, LANE, DISC,
@@ -272,6 +294,13 @@ Earthshaker's pulsed grenade, the Annihilator's missiles.
 | Overcharge | 22-tick charge (arcs all over it), double fist slam, ring racing to 12 (jump it), lightning columns | 15, two rings of columns |
 | Tesla Lines | ground pound; a lane at each of up to 3, then columns striking down it | a fan of 3 per player |
 | Missile Rain | locks and closing discs round each player, the Annihilator's missiles onto them | 6 per player |
+| Supernova | overloaded only: rises on its booster, a red star gathers over it 56 ticks (disc r 15), bursts: ×1.7→0.9 by distance, thrown and burning; behind cover ×0.45; then three rings of geysers | — |
+| Collapsing Stars | overloaded only: 3 small stars over each of up to 4 players (aimed ahead of them), each bursts where it lands 34 ticks later (r 3.5) | — |
+| Red Eruption | overloaded only: double fist slam; lines of geysers cracking out toward each player and 30° either side, then one under where they stood | — |
+
+**Overloaded** (`RealmFx.RED` or'd into the kind): every effect red (bolts, rings, the beam as Alex's Caves' tectonic beam, bursts as Legendary
+Monsters' red soul explosion, strikes as red geysers), hits ×1.2 on top of its raised attack, and the three moves above in its combos.
+New kinds: STAR, SUPERNOVA, GEYSER (Hadean Breathe's crack for its warning, then the coral bolt).
 
 **Sound:** no Wither-like Harbinger sounds. Cataclysm's Prowler/Watcher `robot_hurt`, `prowler_idle`, `prowler_saw_spin_attack`, Harbinger
 `harbinger_deathlaser_prepare`, `death_laser`, `harbinger_laser`, `emp_activated`, `rocket_launch`; EEEAB's `infrared_ray.target_lock`,
@@ -279,5 +308,8 @@ Earthshaker's pulsed grenade, the Annihilator's missiles.
 `.electric_pulse`, `relic_earthshaker.launch_grenade`, `guardian_laser.shoot`; Alex's Caves `mine_guardian_scan`; Illage & Spillage's Engineer
 `beeper.beep`. A missing mod is silent.
 
-Dev: `/groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain>`, `./gradlew runClient -Pautoshot=realm` (`-Pautoshotgui` for
-the console and scan HUD; its own superflat world, floor at 0 -61 0; the moves filmed over the player's shoulder).
+Dev: `/groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain|supernova|stars|eruption>` (`phase` calls the mod's own
+`setSecondPhase`, so the Overload plays; `/kill` it for its death), `./gradlew runClient -Pautoshot=realm` (`-Pautoshotgui` for the console
+and scan HUD). **Always in its own arena, never superflat:** world `realm_ruins` (normal), `forceload` round 0 0, `place structure
+eeeabsmobs:coreforge_ruins 0 0 0` (underground at y -20; the Warden comes from piece 2's `domain_warder_spawn` marker), the player put in
+the most open line from it; waking, three moves, Overload, the overloaded moves, its death. Move frames get night vision (the ruin is dark).

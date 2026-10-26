@@ -26,17 +26,36 @@ public final class EeeabCompat {
         com.groid.cinematics.gear.armor.power.Powers.register("realm", new RealmPower());
         CineCommand.branch(ImmortalCommands::register);
         CineCommand.branch(com.groid.cinematics.compat.eeeab.realm.RealmCommands::register);
+        overloadRed();
         com.groid.cinematics.core.command.BossReset.register("immortal", ImmortalDirector::resetAll, com.eeeab.eeeabsmobs.sever.entity.mob.immortal.EntityImmortalBoss.class, ImmortalDirector::reset);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> client(modBus));
     }
 
+    /**
+     * The Realm Warden's own second-phase colour (its swipes, trails, landing flashes, every effect of the mod's that asks its phase)
+     * is cyan; ours is the overload's red. The mod keeps its two phase colours in one table: the second is turned red in place.
+     */
+    private static void overloadRed() {
+        try {
+            var f = com.eeeab.eeeabsmobs.sever.entity.mob.relicron.EntityRealmWarden.class.getDeclaredField("COLORS");
+            f.setAccessible(true);
+            org.joml.Vector4f[] colors = (org.joml.Vector4f[]) f.get(null);
+            if (colors.length > 1) colors[1].set(1F, 0.2F, 0.12F, 1F);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("[realm] could not turn its second phase red: {}", ex.toString());
+        }
+    }
+
     private static void client(IEventBus modBus) {
+        com.groid.cinematics.compat.eeeab.realm.client.RealmLook.install(modBus);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(ImmortalBeats.WAKE, () -> new ImmortalScript(ImmortalBeats.Kind.WAKE));
             ClientScenes.register(ImmortalBeats.STAGE, () -> new ImmortalScript(ImmortalBeats.Kind.STAGE));
             ClientScenes.register(ImmortalBeats.DEATH, () -> new ImmortalScript(ImmortalBeats.Kind.DEATH));
             CullingCompat.protect(new ResourceLocation("eeeabsmobs", "immortal"));
             ClientScenes.register(com.groid.cinematics.compat.eeeab.realm.RealmBeats.WAKE, com.groid.cinematics.compat.eeeab.realm.client.RealmScript::new);
+            ClientScenes.register(com.groid.cinematics.compat.eeeab.realm.RealmBeats.OVERLOAD, com.groid.cinematics.compat.eeeab.realm.client.RealmOverloadScript::new);
+            ClientScenes.register(com.groid.cinematics.compat.eeeab.realm.RealmBeats.DEATH, com.groid.cinematics.compat.eeeab.realm.client.RealmDeathScript::new);
             CullingCompat.protect(new ResourceLocation("eeeabsmobs", "realm_warden"));
         }));
     }
