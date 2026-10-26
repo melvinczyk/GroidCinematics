@@ -1,4 +1,4 @@
-498	
+500	
 617	 
 9	  
 1	    
@@ -963,7 +963,7 @@
 1	.part
 4	.passive
 1	.pdb
-90	.png
+91	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1245,6 +1245,7 @@
 1	A Builder spawner has been cursed by the Teacher.
 1	A Builder spirit is sealed away. It remembers only one person, and that person sealed it.
 1	A Builder warrior serves a curse that isn't his.
+1	A Builder's scribe
 1	A Herald is walking into the village! It'll read an Edict at the bell. Kill it before it finishes, or the host marches on them tomorrow night.
 1	A Nether fortress
 1	A Nether lord, far from home. And angry about it.
@@ -1267,6 +1268,7 @@
 1	A Watcher drifts in.
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
+1	A beggar, of no city
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
 1	A brand burns into you. Break its guard before it bursts.
@@ -1276,33 +1278,45 @@
 1	A caravan's portal opens (caravans are off or Cult of Azazel is missing: its bodies may not come).
 1	A caravan's portal opens.
 1	A challenger with a sword
+1	A child, unnamed
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
 1	A eject: player at 
-4	A farmer of the river village
+5	A farmer of the river village
 1	A friend! I'm not jealous. A little jealous.
 1	A friendly Wisp (a little buddy on the player's side) appears beside a player when something of Helvar's stirs near them (a host, a Soul Rider, an envoy, their clone...), warns them in a speech bubble, marks his key units, and shows their heat when clicked. Players can also turn theirs off with /wisp off.
 1	A ghast has seen you! Get behind something!
 1	A good friend is one who lights your way. A great one lights the zombies up too.
+1	A guard of the gate, nine nights
 1	A guardian of the ocean is neutral to you for now. Her soul isn't hers, though.
 1	A handful.
+1	A knight of the Builders
+1	A knight, kneeling
 1	A little cold, if I'm honest. You know why.
 1	A little. It fades. Slowly.
+1	A mason of the stone cities
+1	A merchant, and her mules
+1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
 1	A mount! I'd join you but I have nothing to sit with.
 1	A noble Builder warrior was dragged back up by a curse that wasn't his.
 1	A pillager outpost
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
+1	A priest of the old roads
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
 1	A rift is opening here. It followed you through.
 1	A ruined portal
+1	A sailor, washed ashore
 1	A seal is broken.
 1	A sealed singleton. Once gone, it stays gone.
 1	A sealed singleton. Once gone, it's gone.
 1	A secret? Alright: I'm afraid of the dark. Don't tell anyone. I AM the light. It's awkward.
 1	A shame. I'd love the shade.
+1	A shepherd, and his son
 1	A silence-keeper from the Builders' age lives in the old cities.
 1	A smith of Varn
+1	A smith, at his anvil
+2	A soldier of his own army
 2	A soul he never wrote down, I think. I'd like to keep it that way.
 1	A spark, no more. A few of his, that's all.
 1	A teacher has his mind in one place and his body in another. Find both.
@@ -1311,16 +1325,18 @@
 1	A titan sleeps or walks somewhere you haven't been yet. They're not all in the same place.
 1	A tool turned on its makers.
 1	A totem? Smart. Pop it, and run.
+1	A traveller, by the lava sea
 1	A tyrant's hound is loose somewhere in the End.
 1	A village
 1	A village. Watch the trades, they drive a hard bargain for people with no arms.
 1	A villager walks into a bar. 'Hrmm.' The bartender says, 'Hrmm.' That's the whole joke. It's sort of a villager thing.
-2	A wanderer, name unknown
+3	A wanderer, name unknown
 1	A weapon in hand. Very reassuring. For me.
 1	A well! Run OUT, don't fight it!
 1	A whole herd. Dinner, or friends? Your call.
 1	A wisp. A small light, and not in his ledger.
 1	A wisp. The glowy one. The one that's with you.
+1	A woman of the burned village
 1	A woodland mansion
 1	ACTIVE
 1	AFTER /groid reset  
@@ -1392,6 +1408,7 @@
 1	An altar is planted beside you. The Gathering begins
 1	An ancient city
 1	An apprentice is learning to raise the dead at an altar in the Nether.
+1	An archer, at the wall
 1	An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).
 1	An envoy! Cut its echoes down and its ward breaks.
 1	An envoy's health as a multiple of its body's (2 = double).
@@ -1408,6 +1425,7 @@
 1	Annihilation Pursuer
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
+1	Another one
 1	Any second now. Find open ground and keep moving.
 1	Any time.
 1	Anything for a fellow unwritten.
@@ -1567,7 +1585,7 @@
 1	Cancelled all 
 1	Cancelled. No more timers.
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
-3	Captain Cornelia's crew, eleven
+4	Captain Cornelia's crew, eleven
 1	Captain Cornelia. The Leviathan's influence took her. She sailed her crew to take the Acropolis from Scylla, and failed.
 1	Caravans ended: 
 1	Caravans: once Helvar is gone, the cult moves its people and prisoners through a portal near a player at dawn (needs Cult of Azazel). Kill the Preacher to break one.
@@ -2813,7 +2831,7 @@
 1	Just the one: 
 1	Just us. I know, riveting.
 6	K
-10	KEPT
+11	KEPT
 1	KIND ............. WALKER
 1	KING
 1	KNEEL
@@ -3518,7 +3536,6 @@
 1	SCANNING  
 3	SCARED
 1	SE
-1	SEALED
 1	SENTENCE
 1	SHALL NOT
 1	SILENCE/NEVER
@@ -3570,7 +3587,7 @@
 1	Scylla
 2	Scylla at 
 1	Scylla is down.
-1	Scylla, Guardian of the Sea
+2	Scylla, Guardian of the Sea
 1	Scylla. The ocean's neutral guardian. She sealed the Leviathan, and her soul belongs to Helvar for it.
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
@@ -3863,7 +3880,7 @@
 1	The Called Thing
 2	The Calling
 1	The Calling: once Helvar is gone, the cult plants an altar in the wild and performs a rite that calls the Hierophant (/groid altar).
-3	The Champion of the Lich Prison
+4	The Champion of the Lich Prison
 1	The Chaos Spawner. Once an ordinary Builder spawner for gathering resources. Azazel cursed it so their resources would crumble.
 1	The Chariot falls. The True Azazel is still down in the Maze.
 1	The Chariot's red wheel turns in the Nether sky over the Mansion until the Chariot falls; its hub shows how many Apex bosses still stand.
@@ -4057,7 +4074,7 @@
 1	The rider's near. Eyes up!
 1	The rite is three seconds from done.
 1	The rite will call 
-3	The river village, six more
+4	The river village, six more
 1	The second. I'm not heartless. I'm just light.
 1	The settings screen is for a player
 1	The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner.
@@ -4065,6 +4082,7 @@
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
+1	The village at the river's mouth
 1	The villain is dead. All those souls he kept: they're free of him now.
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
 1	The word's 'sorry'. I'll wait. I'm good at waiting.
@@ -4110,6 +4128,7 @@
 1	This server's processor (
 1	Thousand-Facet Cut
 1	Three entries and you're sentenced. Kill it and your name is struck out.
+1	Three hunters, together
 1	Throne's Grasp
 1	Through! Portals make me fizz.
 1	Thunder for %s yet. I'd stay low.
@@ -4153,6 +4172,7 @@
 1	Twice. It's a hobby.
 1	Twisted Warden
 1	Twisted Warden armor
+1	Two brothers
 1	Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.
 1	Two voices fight in him: the curse, cold, and Orion, pushing back. Listen for the man.
 1	Type the boss's entity id first (like mod:boss_name; F3+H in game shows it)
@@ -5248,7 +5268,7 @@
 1	animation.hierophant.idle
 1	animation.hierophant.walk
 1	animation.hierophant.wings
-13	animation.idle1
+15	animation.idle1
 1	animation.idle2
 1	animation.intro_animation_pose
 1	animation.introduction_attack
@@ -5351,7 +5371,7 @@
 1	arm2
 2	arm64
 3	arm_L
-1	arm_R
+2	arm_R
 1	arm_left
 1	arm_right1
 1	armer
@@ -5539,7 +5559,7 @@
 1	az_true_scout_0.png
 1	az_true_scout_1.png
 1	azaz
-30	azazel
+26	azazel
 1	azazel.
 1	azazel_
 1	azazel_cine
@@ -5647,6 +5667,8 @@
 1	barrow
 1	bartle
 1	basalt
+1	basalt_side
+1	basalt_top
 9	base
 1	base 
 1	based
@@ -5802,7 +5824,7 @@
 9	black
 1	black_star_cascade
 3	black_sun_collapse
-1	blackstone
+2	blackstone
 5	blade
 1	blade_draw
 5	blades
@@ -6157,6 +6179,7 @@
 2	cataclysm:abyss_blast_only_charge
 2	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
+1	cataclysm:blast_dust_
 2	cataclysm:death_laser
 4	cataclysm:emp_activated
 5	cataclysm:flame_burst
@@ -6227,7 +6250,7 @@
 1	chainmail_leggings
 5	chains
 2	champ
-4	champion
+2	champion
 2	chance
 4	change
 1	change back
@@ -6565,6 +6588,7 @@
 2	crimson_horizon_maximum
 1	crimson_horizon_maximun
 1	crimson_maximum
+1	crimson_nylium
 1	crimsonhorizon_maximum
 1	crimsonhorizonmaximum
 1	crimsonhorizonmaximun
@@ -7673,9 +7697,9 @@
 2	g_fist
 1	g_god
 5	g_harvest
-2	g_lookup
+3	g_lookup
 1	g_near
-6	g_present
+5	g_present
 6	g_read
 7	g_toward
 1	gained.1
@@ -7826,7 +7850,7 @@
 2	glow_ink_sac
 2	glowing
 1	glowstick
-1	glowstone
+2	glowstone
 1	glowstone_dust
 1	gn goodnight
 13	go
@@ -8414,7 +8438,7 @@
 1	he
 1	he'll
 1	he's court
-98	head
+99	head
 3	head_pieces
 1	heading out
 1	heads
@@ -8476,8 +8500,9 @@
 2	helped
 1	helpin
 2	helping
-51	helvar
+54	helvar
 1	helvar.
+2	helvar.getup
 1	helvar:
 1	helvar:p_gate
 3	helvarAir
@@ -8914,6 +8939,9 @@
 1	i'd
 1	i'm saying 
 1	i:
+2	i_candles
+3	i_name
+2	i_there
 2	iam
 1	ice_cream
 1	icecream
@@ -9378,6 +9406,8 @@
 3	launch
 11	lava
 1	lava_eater
+1	lava_flow
+1	lava_still
 1	lavender
 3	lead
 2	lean
@@ -9768,6 +9798,7 @@
 1	mageslayer
 8	magic
 1	magispeller
+1	magma
 1	magma_block
 2	mah
 2	mai
@@ -9900,7 +9931,7 @@
 3	min
 1	mind
 5	mine
-27	minecraft
+28	minecraft
 3	minecraft:
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -9908,17 +9939,19 @@
 8	minecraft:ambient.basalt_deltas.mood
 6	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
+1	minecraft:ambient.nether_wastes.loop
 1	minecraft:ambient.nether_wastes.mood
 1	minecraft:ambient.soul_sand_valley.additions
+1	minecraft:ambient.soul_sand_valley.loop
 12	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
-1	minecraft:ash
+3	minecraft:ash
 19	minecraft:big_smoke_
 2	minecraft:blaze_powder
-6	minecraft:block.amethyst_block.break
-13	minecraft:block.amethyst_block.chime
-7	minecraft:block.amethyst_block.resonate
+7	minecraft:block.amethyst_block.break
+14	minecraft:block.amethyst_block.chime
+8	minecraft:block.amethyst_block.resonate
 9	minecraft:block.amethyst_cluster.break
 1	minecraft:block.amethyst_cluster.place
 1	minecraft:block.amethyst_cluster.step
@@ -9926,17 +9959,17 @@
 19	minecraft:block.anvil.land
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
-1	minecraft:block.basalt.break
+3	minecraft:block.basalt.break
 29	minecraft:block.beacon.activate
-13	minecraft:block.beacon.ambient
+14	minecraft:block.beacon.ambient
 37	minecraft:block.beacon.deactivate
 25	minecraft:block.beacon.power_select
-11	minecraft:block.bell.resonate
+10	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
 1	minecraft:block.candle.ambient
-7	minecraft:block.candle.extinguish
+8	minecraft:block.candle.extinguish
 15	minecraft:block.chain.break
 2	minecraft:block.chain.fall
 5	minecraft:block.chain.hit
@@ -9945,7 +9978,7 @@
 2	minecraft:block.conduit.activate
 4	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
-7	minecraft:block.enchantment_table.use
+8	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
 25	minecraft:block.fire.extinguish
@@ -9953,11 +9986,13 @@
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
-2	minecraft:block.lava.ambient
+3	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
-2	minecraft:block.lava.pop
+3	minecraft:block.lava.pop
 1	minecraft:block.netherite_block.break
+1	minecraft:block.netherite_block.place
 7	minecraft:block.netherite_block.step
+1	minecraft:block.netherrack.break
 2	minecraft:block.note_block.basedrum
 1	minecraft:block.note_block.bass
 2	minecraft:block.note_block.bell
@@ -9972,7 +10007,7 @@
 3	minecraft:block.portal.trigger
 3	minecraft:block.respawn_anchor.ambient
 26	minecraft:block.respawn_anchor.charge
-8	minecraft:block.respawn_anchor.deplete
+10	minecraft:block.respawn_anchor.deplete
 7	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
 3	minecraft:block.sand.break
@@ -9995,10 +10030,10 @@
 1	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_without_item
-1	minecraft:entity.allay.death
+2	minecraft:entity.allay.death
 2	minecraft:entity.blaze.ambient
 1	minecraft:entity.blaze.burn
-14	minecraft:entity.blaze.shoot
+13	minecraft:entity.blaze.shoot
 1	minecraft:entity.dragon_fireball.explode
 1	minecraft:entity.elder_guardian.ambient
 15	minecraft:entity.elder_guardian.curse
@@ -10011,25 +10046,26 @@
 1	minecraft:entity.evoker.prepare_summon
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
-3	minecraft:entity.generic.big_fall
-66	minecraft:entity.generic.explode
+2	minecraft:entity.generic.big_fall
+69	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
-1	minecraft:entity.ghast.scream
+1	minecraft:entity.ghast.ambient
+2	minecraft:entity.ghast.scream
 1	minecraft:entity.guardian.attack
 2	minecraft:entity.husk.ambient
-1	minecraft:entity.illusioner.mirror_move
+2	minecraft:entity.illusioner.mirror_move
 2	minecraft:entity.iron_golem.attack
 5	minecraft:entity.iron_golem.damage
 6	minecraft:entity.iron_golem.death
 2	minecraft:entity.iron_golem.hurt
-2	minecraft:entity.iron_golem.repair
-6	minecraft:entity.iron_golem.step
+3	minecraft:entity.iron_golem.repair
+7	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
 2	minecraft:entity.lightning_bolt.impact
-36	minecraft:entity.lightning_bolt.thunder
+38	minecraft:entity.lightning_bolt.thunder
 1	minecraft:entity.phantom.flap
-1	minecraft:entity.phantom.swoop
+2	minecraft:entity.phantom.swoop
 2	minecraft:entity.player.attack.crit
 1	minecraft:entity.player.attack.knockback
 3	minecraft:entity.player.attack.strong
@@ -10039,53 +10075,57 @@
 1	minecraft:entity.player.swim
 1	minecraft:entity.ravager.death
 12	minecraft:entity.ravager.roar
-1	minecraft:entity.ravager.step
+2	minecraft:entity.ravager.step
 4	minecraft:entity.skeleton.ambient
-2	minecraft:entity.skeleton.death
+3	minecraft:entity.skeleton.death
 2	minecraft:entity.skeleton.step
-7	minecraft:entity.vex.ambient
-2	minecraft:entity.vex.charge
+8	minecraft:entity.vex.ambient
+3	minecraft:entity.vex.charge
+2	minecraft:entity.vex.death
 1	minecraft:entity.vex.hurt
 1	minecraft:entity.villager.ambient
 1	minecraft:entity.villager.death
 1	minecraft:entity.villager.hurt
 1	minecraft:entity.villager.no
-3	minecraft:entity.warden.dig
+4	minecraft:entity.warden.dig
 4	minecraft:entity.warden.emerge
-54	minecraft:entity.warden.heartbeat
+58	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
-7	minecraft:entity.warden.roar
-22	minecraft:entity.warden.sonic_boom
+8	minecraft:entity.warden.roar
+24	minecraft:entity.warden.sonic_boom
 19	minecraft:entity.warden.sonic_charge
-7	minecraft:entity.wither.ambient
+8	minecraft:entity.wither.ambient
 3	minecraft:entity.wither.death
 1	minecraft:entity.wither.hurt
 1	minecraft:entity.wither.shoot
-12	minecraft:entity.wither.spawn
-1	minecraft:entity.wither_skeleton.death
+14	minecraft:entity.wither.spawn
+1	minecraft:entity.wither_skeleton.ambient
+2	minecraft:entity.wither_skeleton.death
 4	minecraft:entity.wither_skeleton.hurt
+1	minecraft:entity.zombie.ambient
 2	minecraft:entity.zombie.attack_iron_door
-3	minecraft:event.raid.horn
+1	minecraft:entity.zombie.death
+4	minecraft:event.raid.horn
 1	minecraft:fire_charge
-55	minecraft:flame
+57	minecraft:flame
 40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
 5	minecraft:glitter_
 6	minecraft:glitter_4
-2	minecraft:glow
+4	minecraft:glow
 6	minecraft:husk
-3	minecraft:item.armor.equip_chain
+4	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
 3	minecraft:item.armor.equip_iron
-17	minecraft:item.armor.equip_netherite
+19	minecraft:item.armor.equip_netherite
 1	minecraft:item.axe.scrape
-6	minecraft:item.book.page_turn
+8	minecraft:item.book.page_turn
 1	minecraft:item.book.put
 1	minecraft:item.brush.brushing.generic
 5	minecraft:item.elytra.flying
-7	minecraft:item.firecharge.use
+8	minecraft:item.firecharge.use
 2	minecraft:item.flintandsteel.use
 2	minecraft:item.goat_horn.sound.0
 1	minecraft:item.goat_horn.sound.2
@@ -10098,16 +10138,17 @@
 2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
-2	minecraft:large_smoke
-12	minecraft:lava
+3	minecraft:large_smoke
+14	minecraft:lava
 1	minecraft:magma_cream
 1	minecraft:nautilus
 4	minecraft:overworld
-22	minecraft:particle.soul_escape
+25	minecraft:particle.soul_escape
 1	minecraft:sand
 6	minecraft:skeleton
-13	minecraft:soul_
-38	minecraft:soul_fire_flame
+4	minecraft:soul
+11	minecraft:soul_
+41	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
@@ -10376,11 +10417,15 @@
 1	nether fortress
 1	nether's
 1	nether/summon_wither
+1	nether_bricks
 1	nether_keeper
 1	nether_star
 1	nether_wart
 5	netherexp
 1	netherexp:banshee=2
+2	netherexp:gold_glimmer
+1	netherexp:red_smoke
+2	netherexp:small_soul_fire_flame
 1	netherfused_gem
 4	netherite
 1	netherite monstrosity
@@ -10393,24 +10438,26 @@
 1	netherman:azazel_damage1
 2	netherman:azazel_damage2
 1	netherman:azazel_human
-2	netherman:azazel_idle4
+1	netherman:azazel_idle1
+1	netherman:azazel_idle2
+1	netherman:azazel_idle4
 4	netherman:azazel_phase
-5	netherman:azazel_pray
-2	netherman:azazel_voice
+6	netherman:azazel_pray
+1	netherman:azazel_voice
 7	netherman:believer
 1	netherman:believer_villager
 1	netherman:bell_beast
 2	netherman:bell_beast_laugh
 1	netherman:blackstone_column
-11	netherman:breath_azazel
+13	netherman:breath_azazel
 3	netherman:church_ambient
 1	netherman:crimson_honey_block
 1	netherman:crimson_web
 2	netherman:damned
 1	netherman:entrance
 1	netherman:eye_block
-1	netherman:flash
-15	netherman:giant_bell
+2	netherman:flash
+17	netherman:giant_bell
 2	netherman:gilded_golem
 1	netherman:grand_door
 2	netherman:guardian
@@ -10420,7 +10467,7 @@
 1	netherman:mosaic_church
 1	netherman:piglin_prisoner
 2	netherman:prison
-3	netherman:riftsound
+4	netherman:riftsound
 5	netherman:roar
 7	netherman:shock
 6	netherman:spinning_wheel
@@ -10429,9 +10476,9 @@
 1	netherman:summon1
 3	netherman:villager_prisoner
 1	netherman:wheel_attack
-5	netherman:whisper
+7	netherman:whisper
 3	netherman:wing
-1	netherrack
+2	netherrack
 1	nethr
 1	nevamind
 6	never
@@ -10725,7 +10772,7 @@
 2	organize
 1	organized
 1	origin
-14	orion
+12	orion
 5	os.arch
 6	os.name
 10	ossuary
@@ -10903,7 +10950,7 @@
 1	petal
 1	petals
 2	ph
-1	phantom
+5	phantom
 1	phantom_cast
 2	phantom_procession
 3	phantoms
@@ -11384,12 +11431,12 @@
 1	ring_%d
 3	ringer
 2	ringerBack
+4	rings
 1	rip oof ugh f
 3	riposte
 1	riptide
 8	rise
 2	riseAt
-1	risen
 1	risp
 4	rite
 2	riteSeconds
@@ -11609,7 +11656,7 @@
 2	scrollBlacklist
 2	scroll_binder
 1	scum
-18	scylla
+16	scylla
 1	scylla_death
 1	scylla_deep
 1	scylla_flat
@@ -11928,7 +11975,7 @@
 1	soul_lantern
 7	soul_rider
 5	soul_rider_knight
-1	soul_sand
+2	soul_sand
 1	soul_soil
 1	soul_speed
 1	soul_strike
@@ -11943,7 +11990,7 @@
 3	soul_zombie
 4	soulfire
 1	soulrider
-6	souls
+5	souls
 1	soulsword
 1	sound like
 4	soundPlayed
@@ -12231,7 +12278,7 @@
 1	summon mutantmonsters:mutant_skeleton -12 -60 -6 {NoAI:1b}
 2	summon netherman:azazel 
 1	summon roaring:dark_fountain 
-3	summonerscrolls
+7	summonerscrolls
 1	summonerscrolls:husk_summon
 1	summonerscrolls:skeleton_summon
 1	summonerscrolls:stray_summon
@@ -12397,6 +12444,7 @@
 1	test piece 
 11	text
 1	textures/
+1	textures/block/
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
@@ -12424,6 +12472,8 @@
 1	textures/entity/hand/vfx/
 1	textures/entity/hand/vfx/fx_beam.png
 1	textures/entity/hand/vfx/fx_glow.png
+1	textures/entity/helvar/echo_summon.png
+1	textures/entity/helvar/echo_summon_emissive.png
 1	textures/entity/helvar_eyes_skeleton.png
 1	textures/entity/helvar_eyes_zombie.png
 1	textures/entity/helvar_flag.png
@@ -12443,6 +12493,8 @@
 2	textures/entity/realm/realm_warden_glow_red.png
 1	textures/entity/royal_wagon/black.png
 2	textures/entity/soul_flame_strike_sigil.png
+1	textures/entity/summon/underworld_knight_summon.png
+1	textures/entity/summon/underworld_knight_summon_glow.png
 3	textures/entity/tremorzilla/
 1	textures/entity/tremorzilla/tremorzilla_retro_beam_inner.png
 1	textures/entity/tremorzilla/tremorzilla_tectonic_beam_inner.png
@@ -12467,6 +12519,7 @@
 1	textures/gui/power/
 1	textures/gui/roaring_knight_bar.png
 1	textures/misc/forcefield.png
+1	textures/misc/soul.png
 2	textures/misc/white.png
 2	textures/models/armor/
 1	textures/models/armor/kaizo.png
@@ -14025,8 +14078,10 @@
 4	x 
 2	x64
 3	x86_64
+4	x_freed
 2	x_kingdom
 2	x_ledger
+2	x_release
 2	x_rise
 1	xd
 1	xes
@@ -14036,14 +14091,14 @@
 1	yass
 2	yaw
 1	yay
-3	ydtwo
+4	ydtwo
 1	ydtwo:soul_vomit|minecraft:soul_lantern
 1	ydtwo:twisted_shrieker|minecraft:sculk_shrieker
 1	ydtwo:twisted_warden
-1	ydtwo:twisted_warden.mouth_open
-1	ydtwo:twisted_warden.soul_echoes
-1	ydtwo:twisted_warden.soul_whispers
-1	ydtwo:twisted_warden.soul_wind
+2	ydtwo:twisted_warden.mouth_open
+3	ydtwo:twisted_warden.soul_echoes
+4	ydtwo:twisted_warden.soul_whispers
+4	ydtwo:twisted_warden.soul_wind
 1	ydtwo:twisted_warden_sonic_projectile
 1	ye
 2	yea
