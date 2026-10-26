@@ -645,5 +645,5 @@ version + a `runtimeOnly fg.deobf("local:...")` line**.
 
 Soloing a boss = landing the kill and dealing >= 95% of the fight's damage (`participants[name].share` and `finisher` in `kubejs/exported/boss_fights.json`).
 - Reward (`kubejs/server_scripts/boss_rewards.js`, `SOLO_SHARE`): a named Soloist Sigil (`kubejs:solo_sigil`, `startup_scripts/solo_sigil.js`, NBT `SoloBoss`) and a server-wide line. Needs a full restart (startup script).
-- HUD (`solo/SoloBoard` + `solo/client/SoloHud`): within 48 blocks of a soloed boss, the faces and names of its soloists show top left as "Soloed by".
+- HUD (`solo/SoloBoard` + `solo/client/SoloHud`): within 48 blocks of a soloed boss, the faces and names of its soloists show top left as "Soloed by". Beside each, "Best time": that player's fastest solo of the boss as mm:ss:ms (0.104.2; `durationMs` in the fight log, falling back to `durationSeconds` for older fights, "--:--:---" when untimed). boss_rewards.js writes `durationMs` since 0.104.2.
 - Config `solo`: `soloHud`, `soloFile`; the 95% is fixed (`SoloBoard.SHARE`, `SOLO_SHARE` in the script); `soloFile` is the fight log path, relative to the game dir.

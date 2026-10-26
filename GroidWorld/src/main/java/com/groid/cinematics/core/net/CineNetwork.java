@@ -177,17 +177,20 @@ public final class CineNetwork {
             for (int i = 0; i < m.names().size(); i++) {
                 b.writeUtf(m.names().get(i));
                 b.writeUUID(m.ids().get(i));
+                b.writeLong(m.times().get(i));
             }
         }, b -> {
             String boss = b.readUtf();
             int n = b.readVarInt();
             java.util.List<String> names = new java.util.ArrayList<>();
             java.util.List<java.util.UUID> ids = new java.util.ArrayList<>();
+            java.util.List<Long> times = new java.util.ArrayList<>();
             for (int i = 0; i < n; i++) {
                 names.add(b.readUtf());
                 ids.add(b.readUUID());
+                times.add(b.readLong());
             }
-            return new SoloList(boss, names, ids);
+            return new SoloList(boss, names, ids, times);
         }, SoloList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
@@ -488,10 +491,10 @@ public final class CineNetwork {
         }
     }
 
-    /** The players who have soloed the boss the receiver stands near (empty: none near), for the top-left list. */
-    public record SoloList(String boss, java.util.List<String> names, java.util.List<java.util.UUID> ids) {
+    /** The players who have soloed the boss the receiver stands near (empty: none near), with each one's best solo time in ms (-1: untimed), for the top-left list. */
+    public record SoloList(String boss, java.util.List<String> names, java.util.List<java.util.UUID> ids, java.util.List<Long> times) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.SoloHud.set(boss, names, ids)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.SoloHud.set(boss, names, ids, times)));
             ctx.get().setPacketHandled(true);
         }
     }

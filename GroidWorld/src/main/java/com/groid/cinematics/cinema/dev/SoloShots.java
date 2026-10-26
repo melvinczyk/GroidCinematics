@@ -4,7 +4,7 @@ import com.groid.cinematics.GroidCinematics;
 
 /**
  * Dev: {@code ./gradlew runClient -Pautoshot=solo}: a flat test world; a fight log in run/kubejs/exported says melvin0czyk and Zerobarbecue117
- * soloed the husk (plus a 94% fight that must NOT count). Beside a husk the "Soloed by" list shows top left; beside a zombie (nobody soloed it) nothing.
+ * soloed the husk (best times 01:23:412 and 09:09:800; plus a 94% fight that must NOT count). Beside a husk the "Soloed by" list shows top left; beside a zombie (nobody soloed it) nothing.
  * Frames: run/screenshots/solo_*.png.
  */
 final class SoloShots {
@@ -18,9 +18,9 @@ final class SoloShots {
                 java.nio.file.Files.createDirectories(dir);
                 java.nio.file.Files.writeString(dir.resolve("boss_fights.json"), """
                         {"minecraft:husk":[
-                          {"finisher":"melvin0czyk","participants":{"melvin0czyk":{"damage":100,"share":1.0}}},
-                          {"finisher":"Zerobarbecue117","participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},
-                          {"finisher":"mysteriousmex21","participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],
+                          {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},
+                          {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},
+                          {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],
                          "minecraft:zombie":[
                           {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}""");
                 java.nio.file.Files.writeString(dir.resolve("boss_kills.json"), """

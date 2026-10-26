@@ -35,6 +35,8 @@ public final class SoloBoard {
     /** Fixed: a solo is 95% of the fight's damage (boss_rewards.js SOLO_SHARE is the same). */
     public static final double SHARE = 0.95;
     private static final Map<String, List<String>> SOLOS = new HashMap<>();
+    /** Per boss, each soloist's fastest solo in ms (durationMs, or durationSeconds from older entries); absent when no solo was timed. */
+    private static final Map<String, Map<String, Long>> BEST = new HashMap<>();
     private static final Map<String, UUID> UUIDS = new HashMap<>();
     private static final Map<UUID, String> SENT = new HashMap<>();
     private static long stamp = -1;
@@ -53,20 +55,28 @@ public final class SoloBoard {
         if (t == stamp) return;
         stamp = t;
         SOLOS.clear();
+        BEST.clear();
         UUIDS.clear();
         try {
             JsonObject all = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
             for (var boss : all.entrySet()) {
                 if (!boss.getValue().isJsonArray()) continue;
                 Set<String> names = new LinkedHashSet<>();
+                Map<String, Long> best = new HashMap<>();
                 for (var fight : boss.getValue().getAsJsonArray()) {
                     JsonObject o = fight.getAsJsonObject();
                     if (!o.has("finisher") || o.get("finisher").isJsonNull() || !o.has("participants")) continue;
                     String fin = o.get("finisher").getAsString();
                     JsonObject p = o.getAsJsonObject("participants");
-                    if (p.has(fin) && p.getAsJsonObject(fin).get("share").getAsDouble() >= SHARE) names.add(fin);
+                    if (!p.has(fin) || p.getAsJsonObject(fin).get("share").getAsDouble() < SHARE) continue;
+                    names.add(fin);
+                    long ms = ms(o);
+                    if (ms >= 0) best.merge(fin, ms, Math::min);
                 }
-                if (!names.isEmpty()) SOLOS.put(boss.getKey(), new ArrayList<>(names));
+                if (!names.isEmpty()) {
+                    SOLOS.put(boss.getKey(), new ArrayList<>(names));
+                    BEST.put(boss.getKey(), best);
+                }
             }
         } catch (Exception ignored) {}                                                                   // no fight log yet: nobody has soloed anything
         try {
@@ -75,6 +85,13 @@ public final class SoloBoard {
                 if (e.getValue().isJsonObject() && e.getValue().getAsJsonObject().has("uuid"))
                     try { UUIDS.put(e.getKey(), UUID.fromString(e.getValue().getAsJsonObject().get("uuid").getAsString())); } catch (Exception ignored) {}
         } catch (Exception ignored) {}
+    }
+
+    /** A fight's length in ms, or -1 when it was not timed. */
+    private static long ms(JsonObject o) {
+        if (o.has("durationMs") && !o.get("durationMs").isJsonNull()) return o.get("durationMs").getAsLong();
+        if (o.has("durationSeconds") && !o.get("durationSeconds").isJsonNull()) return Math.round(o.get("durationSeconds").getAsDouble() * 1000);
+        return -1;
     }
 
     @SubscribeEvent
@@ -88,8 +105,13 @@ public final class SoloBoard {
             SENT.put(p.getUUID(), boss);
             List<String> names = boss.isEmpty() ? List.of() : SOLOS.get(boss);
             List<UUID> ids = new ArrayList<>();
-            for (String n : names) ids.add(uuid(e.getServer(), n));
-            CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids));
+            List<Long> times = new ArrayList<>();
+            Map<String, Long> best = BEST.getOrDefault(boss, Map.of());
+            for (String n : names) {
+                ids.add(uuid(e.getServer(), n));
+                times.add(best.getOrDefault(n, -1L));
+            }
+            CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times));
         }
     }
 

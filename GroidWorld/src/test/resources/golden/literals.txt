@@ -1,6 +1,6 @@
 503	
 1	\n                        {"melvin0czyk":{"uuid":"0c4f1d0e-0000-4000-8000-000000000001"},"Zerobarbecue117":{"uuid":"0c4f1d0e-0000-4000-8000-000000000002"}}
-1	\n                        {"minecraft:husk":[\n                          {"finisher":"melvin0czyk","participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"finisher":"Zerobarbecue117","participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n                          {"finisher":"mysteriousmex21","participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],\n                         "minecraft:zombie":[\n                          {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
+1	\n                        {"minecraft:husk":[\n                          {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n                          {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],\n                         "minecraft:zombie":[\n                          {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 631	 
 9	  
 1	    
@@ -577,6 +577,7 @@
 1	%.4f
 1	%.5f
 5	%02d
+1	%02d:%02d:%03d
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
@@ -848,6 +849,7 @@
 1	,| and | or |&
 16	-
 1	- the closed eye
+1	--:--:---
 1	--address
 3	--cases
 1	--check
@@ -1518,6 +1520,7 @@
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
 1	Best light-to-human ratio in the whole pack, this.
+1	Best time
 2	BestLife
 1	Better End Island is not loaded
 1	Better now that someone's talking to me.
@@ -3667,7 +3670,7 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
-1	Soloed by
+2	Soloed by
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -7073,6 +7076,8 @@
 1	dungeonnowloading:vertex_bow|minecraft:spectral_arrow
 1	dunk
 1	dunno
+3	durationMs
+3	durationSeconds
 2	dusk
 2	dust
 1	dust_rise
