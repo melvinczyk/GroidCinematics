@@ -461,6 +461,11 @@ public final class Wisp extends PathfinderMob {
         return bubble + partial;
     }
 
+    /** Shows this face (1 happy, -1 sad) while a scene holds it; its own feelings set it again once it is let go. */
+    public void showFace(int f) {
+        entityData.set(FACE, f);
+    }
+
     /** Its face: 1 fond, -1 cold, 0 neither (see {@link #FACE}). */
     public int face() {
         return entityData.get(FACE);
