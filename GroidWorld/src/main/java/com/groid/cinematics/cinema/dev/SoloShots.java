@@ -5,7 +5,7 @@ import net.minecraft.world.entity.monster.Husk;
 
 /**
  * Dev: {@code ./gradlew runClient -Pautoshot=solo}: a flat test world; a fight log in run/kubejs/exported says melvin0czyk (01:23:412),
- * Steve_Q (02:00:500), Zerobarbecue117 (09:09:800) and Alex_K (untimed) soloed the husk (plus a 94% fight that must NOT count).
+ * blindhustler (02:00:500), Zerobarbecue117 (09:09:800) and Alex_K (untimed, no real account: default skin) soloed the husk; the others' uuids are real, so their own skins load (plus a 94% fight that must NOT count).
  * An unhit husk shows nothing; once hit (groid_last_hit stamped as boss_rewards.js does) the list slides in ranked gold, silver, bronze,
  * white, and is gone 8 s later; killing it brings it back. Then the player's own solo, then a two-player fight, are appended to the log:
  * "SOLOED" punches in 5 s later, then the time and damage share panel. Frames: run/screenshots/solo_*.png.
@@ -22,7 +22,7 @@ final class SoloShots {
               {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},
               {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},
               {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},
-              {"finisher":"Steve_Q","durationMs":120500,"participants":{"Steve_Q":{"damage":100,"share":1.0}}}%s],
+              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],
              "minecraft:zombie":[
               {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}""";
 
@@ -32,8 +32,8 @@ final class SoloShots {
         AutoShot.step((mc, p) -> {
             try {
                 java.nio.file.Files.writeString(dir(mc).resolve("boss_kills.json"), """
-                        {"melvin0czyk":{"uuid":"0c4f1d0e-0000-4000-8000-000000000001"},"Zerobarbecue117":{"uuid":"0c4f1d0e-0000-4000-8000-000000000002"},
-                         "Steve_Q":{"uuid":"0c4f1d0e-0000-4000-8000-000000000003"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}""");
+                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},
+                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}""");
             } catch (Exception e) {
                 GroidCinematics.LOG.warn("[autoshot] solo files: {}", e.toString());
             }
