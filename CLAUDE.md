@@ -1,13 +1,17 @@
-# Groid Cinematics
+# Groid World + Cinematic Engine
 
-The Groid Pack's lore mod: boss cutscenes, the Wisp, Helvar's world, boss gear. Forge 1.20.1 (47.4.10), Java 17, modid `groidcinematics`
-(never rename it: worlds would lose every item and entity), package `com.groid.cinematics`.
-Repo `github.com/melvinczyk/GroidCinematics`, branch `master`, version `gradle.properties:mod_version`.
+Two Forge 1.20.1 (47.4.10) mods, Java 17, one repo (`github.com/melvinczyk/GroidCinematics`, branch `master`):
+- **Groid World** (`GroidWorld/`): the Groid Pack's lore mod: boss cutscenes, the Wisp, Helvar's world, boss gear, world mechanics. Modid
+  `groidcinematics` (never rename it: worlds would lose every item and entity), package `com.groid.cinematics`, version `gradle.properties:mod_version`,
+  jar `groidworld-<ver>.jar`. Needs the engine.
+- **Cinematic Engine** (`CinematicEngine/`): the reusable scene engine. Modid `cinematicengine`, package `com.groid.cine`, version
+  `gradle.properties:engine_version` (Groid World needs `engine_version_range`). Knows nothing of Groid: mods register scripts, voice namespaces,
+  hushed keys, casts. Guide: `docs/CINEMATIC_ENGINE.md`.
 
 ## Rules
 
 - **Branch for every change.** Start: `git fetch origin && git switch -c claude/<task> origin/master`. When finished: `./gradlew build`, bump
-  `mod_version` (never reuse a released one), merge into `master` (`git switch master && git pull --ff-only && git merge --no-ff claude/<task>`), build again, `git push`,
+  `mod_version` (never reuse a released one; bump `engine_version` too when the engine changed, and widen `engine_version_range` on a major), merge into `master` (`git switch master && git pull --ff-only && git merge --no-ff claude/<task>`), build again, `git push`,
   then tag `git tag -a v<ver> -m "Groid Cinematics <ver>" && git push origin v<ver>`.
 - Avoid making new worktrees, prefer making a new branch.
 - At the end of every main fix, always merge back into master, always do this but if there are conflicts then notify the user.
@@ -29,19 +33,23 @@ Repo `github.com/melvinczyk/GroidCinematics`, branch `master`, version `gradle.p
 
 ## Layout
 
-`src/main/java/com/groid/cinematics/`: `cinema/` scene engine (server `scene/SceneManager`, client `client/ClientScenes` + `CineScript`:
-`shot()` camera, `tick()` events, `render()` world fx, `hud()`/`fog()`), `wisp/`, `voice/`, `helvar/`, `gear/`, `lore/`, `core/` (net, commands),
+`CinematicEngine/src/main/java/com/groid/cine/`: `scene/` (server: `SceneManager`, `SceneSpec` audiences, `Ferry`, `VoiceBank`, `Staged`),
+`client/` (`ClientScenes` + `CineScript`: `shot()` camera, `tick()` events, `render()` world fx, `hud()`/`fog()`; `Storyboard`, `Cam`, `CamPath`,
+`CineCamera`, `CineSound`, `CineHud`, `CineFx`, `CineDebug`), `perform/`, `fx/`, `net/CineNet`, `command/SceneCommands`.
+`GroidWorld/src/main/java/com/groid/cinematics/`: `cinema/dev/` (autoshot), `wisp/`, `voice/`, `helvar/`, `gear/`, `lore/`, `core/` (net, commands),
 `compat/<mod>`. Commands: operators `/groid scene|boss|wisp|helvar|world`, players `/wisp`; never add a root (`docs/COMMANDS.md`).
 
-Docs: `docs/RESTRUCTURE_STATUS.md` (layout, what is left to clean), `docs/boss.md` + `docs/*_CINEMA.md` (bosses), `docs/world_mechanics.md`,
+Docs: `docs/CINEMATIC_ENGINE.md` (the engine: writing, viewing and debugging scenes), `docs/RESTRUCTURE_STATUS.md` (layout, what is left to clean), `docs/boss.md` + `docs/*_CINEMA.md` (bosses), `docs/world_mechanics.md`,
 `docs/post_enforcer.md`, `docs/HELVAR_ENDGAME.md` (Helvar's world), `docs/HELVAR_OPENING.md` (Reign of Helvar's opening titles), `docs/wisp_*.md` (the Wisp), `docs/ARMOR_POWERS.md`, `docs/proposals/` (not built).
 Record decisions there, not here.
 
 ## Build and test
 
 - `libs/` holds the pack's mod jars (gitignored, versions in `gradle.properties`); copy updated ones from the pack instance's `mods/`.
-- `./gradlew build`; `./gradlew test` (golden snapshots; `./gradlew test "-Pgolden.update"` re-records after a deliberate change).
-- In game: `./gradlew runClient -Pautoshot=<mode>` (modes: grep `MODE.equals` in `cinema/dev/AutoShot`). Frames go to `run/screenshots/`.
+- `./gradlew build` (both jars: `CinematicEngine/build/libs`, `GroidWorld/build/libs`); `./gradlew test` (golden snapshots;
+  `./gradlew test "-Pgolden.update"` re-records after a deliberate change). The pack needs both jars in `mods/`.
+- In game: `./gradlew runClient -Pautoshot=<mode>` (Groid World with the engine; modes: grep `MODE.equals` in `cinema/dev/AutoShot`). Frames go to
+  `run/screenshots/`. The log names every bad camera frame: `grep "\[cine\] clip" run/logs/latest.log`. `./gradlew runEngineClient`: the engine alone.
   Autoshot hides the GUI (F1) for clean frames; `-Pautoshotgui` keeps it. Look at the frames before calling it done
   (`python tools/sheet.py <glob> out.png`, `python tools/make_preview.py <scene> out.mp4`).
 - Worktrees: `git worktree add ../GroidCinematics-<task> -b claude/<task>`; `libs/` may be a symlink there, never commit it.

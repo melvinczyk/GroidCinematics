@@ -916,7 +916,8 @@ public final class AutoShot {
                 since[0] = Integer.MAX_VALUE;
                 return false;
             }
-            return since[0] == Integer.MAX_VALUE || tick - since[0] > 200;
+            // a dev server still building the world can be many seconds behind the client: give a scene that long to begin
+            return since[0] == Integer.MAX_VALUE || tick - since[0] > 900;
         });
     }
 

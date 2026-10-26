@@ -17,15 +17,18 @@ minecraft {
 
     runs {
         configureEach {
-            // the engine alone, no Groid World: its own run folder (./gradlew :CinematicEngine:runClient)
+            // the engine alone, no Groid World, in its own run folder: ./gradlew runEngineClient (named apart, so ./gradlew runClient is Groid World's)
             workingDirectory project.file('run')
             property 'forge.logging.markers', ''
             property 'forge.logging.console.level', 'info'
             args '-mixin.config=cinematicengine.mixins.json'
             mods { "${engine_mod_id}" { source sourceSets.main } }
         }
-        client {}
-        server { args '--nogui' }
+        client { taskName 'runEngineClient' }
+        server {
+            taskName 'runEngineServer'
+            args '--nogui'
+        }
     }
 }
 

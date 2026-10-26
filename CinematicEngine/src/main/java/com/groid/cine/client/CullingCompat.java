@@ -30,6 +30,11 @@ public final class CullingCompat {
         TYPES.add(type);
     }
 
+    private static boolean subject(Entity e) {
+        SceneCtx c = ClientScenes.ctx();
+        return c != null && c.subjectId == e.getId();
+    }
+
     private static boolean ours(EntityType<?> t) {
         var key = ForgeRegistries.ENTITY_TYPES.getKey(t);
         return key != null && TYPES.contains(key);
@@ -37,7 +42,7 @@ public final class CullingCompat {
 
     @SuppressWarnings("unchecked")
     static void tick() {
-        if (TYPES.isEmpty() || ++ticks % 100 != 1) return;
+        if (++ticks % 100 != 1) return;
         if (!extrasDone) distanceWhitelist();
         if (broken || !ModList.get().isLoaded("entityculling")) return;
         try {
@@ -45,7 +50,8 @@ public final class CullingCompat {
             Object inst = base.getField("instance").get(null);
             if (inst == null) return;
             if (!done) {
-                Function<Entity, Boolean> filmed = e -> ours(e.getType());
+                // the registered types, and whatever a running scene is about (its subject), registered or not
+                Function<Entity, Boolean> filmed = e -> ours(e.getType()) || subject(e);
                 base.getMethod("addDynamicEntityWhitelist", Function.class).invoke(inst, filmed);
                 done = true;
                 CinematicEngine.LOG.info("[cine] Entity Culling: filmed bosses whitelisted");
