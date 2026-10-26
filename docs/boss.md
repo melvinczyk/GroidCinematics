@@ -334,3 +334,69 @@ Dev: `/groid realm wake|phase|combo|move <dash|beam|volley|emp|nova|tesla|rain|s
 and scan HUD). **Always in its own arena, never superflat:** world `realm_ruins` (normal), `forceload` round 0 0, `place structure
 eeeabsmobs:coreforge_ruins 0 0 0` (underground at y -20; the Warden comes from piece 2's `domain_warder_spawn` marker), the player put in
 the most open line from it; waking, three moves, Overload, the overloaded moves, its death. Move frames get night vision (the ruin is dark).
+
+## The Nameless Guardian (EEEAB's Mobs `eeeabsmobs:nameless_guardian`)
+
+Package `com.groid.cinematics.compat.eeeab.nameless`, config `eeeabsmobs.nameless_guardian` (scenes) and `eeeabsmobs.nameless_guardian_fight`
+(moves, its speed and its cooldowns). Lore: a Builder guardian gone wrong (the bible's ✎ row, the Wisp's "they still guard, they just don't
+know what"; the waking's subtitle "Keeper of Nothing" is that line). It never speaks.
+
+**Its home:** EEEAB 0.98.1 places it nowhere. The pack's datapack mod "EEEAB's Mobs - Nameless Guardian Returns" 1.0.1 (TheExiIedFeIIow,
+`lowcodefml`) adds `eeeabsmobs:nameless_guardian_chamber`: one 43×24×43 jigsaw piece at y -20 (hot, cold, dry or rare overworld biomes,
+spacing 108), boundary-stone brick over lava with ochre froglights; a NoAI pig tagged `namelessguardianspawnerentity` in the middle is turned
+into the Guardian by the pack's `eeeabsmobs:tickper5secs` function (a `/summon`, so its rest position is set and it stands dormant).
+
+| Scene | Key | When |
+|---|---|---|
+| Its waking | `nameless_wake` | a dormant Guardian when a player first comes into its chamber (or the mod's own ACTIVATE first, someone within 5); once per Guardian (`GroidNamelessWoken`): its later wakings, after it goes back to sleep at its post, are its own |
+| Its madness | `nameless_madness` | its first ROAR (the mod's madness at 60% health); once per Guardian (`GroidNamelessMad`); its later madnesses are its own |
+| Its death | `nameless_death` | `LivingDeathEvent`, over its own 51-tick death (the core building, the blast at 50); no hold |
+
+- **Arena gate:** the chamber's own piece (`getStructureWithPieceAt`, the same start, within 10 up or down); never someone on the surface
+  over it. A Guardian with no chamber (egg, scroll, command) wakes for someone within 16 who can see it. Creative and spectators never count.
+- **Hold:** NoAI + unhurt + inactive, turned to the nearest player (`NamelessDirector`). At the waking's release it is set active and its own
+  ACTIVATE (56 ticks) plays; at the end it is let go with the nearest player as its target (without one it would go straight back to sleep).
+  The madness holds it through the overload, then plays its own ROAR (80 ticks; the mod makes it powered when that ends, as always).
+- **Waking (~16 s, `client/NamelessScript`):** its chamber, dust coming down through the lamp light; its core stutters (a flare at the mod's
+  core part, 2.6 up, 0.8 ahead) with creaks; its rune ring lights in the floor (EEEAB's `big_ring`, `crit_ring_1`, `radial_opacity_ring`,
+  `glow`); the light climbs into it (a column, its guardian sparks spiralling up); its eyes open; it wakes in its own activation, the axe
+  comes down (shock rings), title NAMELESS GUARDIAN / Keeper of Nothing.
+- **Madness (~8 s, `client/NamelessMadnessScript`):** light breaking out through its seams (rays), its core white-hot, sparks spraying,
+  the frame shaking; its own roar (its own shove throws everyone back at 32) with our rings and a column over it. Title NAMELESS GUARDIAN / Madness.
+- **Death (~9.5 s, `client/NamelessDeathScript`):** the core building white; the blast (its own, ours over it: flash, rings, column);
+  smoke rolling off the ash where it stood, its own drops (axe and core) in it, its last sparks, its rune ring flickering out.
+  Title NAMELESS GUARDIAN / Laid to rest. The art is all EEEAB's (its rings, glows, flashes, `orb`, `guardian_spark_N`) in its glow's blue.
+
+### The fight (`NamelessFight`)
+
+Combos of ours between its own blows, when it is on the floor, between animations, not in its weak spell (`noConflictingTasks`: that
+is the players' turn) and has a target: two moves (three mad), 5 ticks apart (2 mad), then 50-85 ticks rest (30-55). While a move runs it
+has no AI of its own (`GroidNamelessPin`, released on load) and can be hit; it plays the mod's own animations for each move and ends them
+before its own goals could take them up.
+
+**Its own weapons, no particles of ours:** the mod's own `EntityGuardianBlade` (its own model and damage), `EntityGuardianLaser` (its own
+beam, aimed by turning its head: the laser follows the head; its own 20-tick charge and damage), `ShockWaveUtils.doAdvShockWave` (the floor
+breaking up into EEEAB's falling blocks), `EntityCameraShake`. Telegraphs are `RealmFx` lanes, locks, discs and rings (EEEAB's art, blue).
+Hits of ours are `guardianHurtTarget` (its live attack damage × the move's share + its share of the target's health, the mod's way), ×1.15
+mad; no life drain.
+
+| Move | What | Mad |
+|---|---|---|
+| Blade Fan | its SHAKEGROUND slam (24); lanes, then a fan of 5 blades | 7, hits at 16, a second fan between them |
+| Rupture | its heaviest slam (SHAKEGROUND 3, 26); the floor breaks up in lines racing out to each of up to 3 | 3 lines per player (±26°), at 18 |
+| Hunting Lunge | lock + lane, its own pounce (crouch 13, spring, 9 ticks at 1.7 b/t, landing) | 2.1 b/t, crouch 8 |
+| Sky Breaker | its LEAP crouch, an arc onto the furthest (disc where it lands), SMASH_DOWN: a ring of falling blocks, 8 blades all round | 12 blades |
+| Searing Sweep | its laser (LASER pose), swept 76° across where you stood | there and back |
+| Thousand Edges | mad only: its SMASHATTACK; three rings of blades (8, 12, 16), each turned against the last | — |
+| Eye of the Storm | mad only: the laser down on the floor where you stand, turned all the way round, starting behind you (ring + disc warning). Jump it | — |
+| Falling Sky | mad only: three quick leaps, onto each of you in turn | — |
+
+**Faster:** +15% movement speed always (`Groid hunt`); its own pounce, smash, leap, laser and shake-ground cooldowns run 1.5× as fast
+(2× mad). **Mad** (its powered state, each time): +25% attack damage and +10% speed (transient, gone when the madness ends).
+
+Dev: `/groid nameless wake|madness|combo|move <fan|rupture|lunge|leap|sweep|edges|storm|sky>` (`madness` plays the scene and its roar; the
+moves use the mad set when it is powered), `./gradlew runClient -Pautoshot=nameless`. **Always in its own chamber, never superflat:** world
+`nameless_chamber` (normal), the datapack jar copied into `run/mods` (gitignored), `forceload` round 0 0, `place structure
+eeeabsmobs:nameless_guardian_chamber 0 0 0`, the Guardian its spawner summons; the player put in the most open line from it; the gate
+checked (in the chamber / on the surface over it), the waking started by the player coming in, five moves, its health set under 60% for
+the madness (its own roar starts it), the mad moves, its death.
