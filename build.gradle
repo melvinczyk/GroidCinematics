@@ -23,7 +23,7 @@ minecraft {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             // our own mixins (the Roaring Knight's second phase): src/main/resources/groidcinematics.mixins.json
-            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json', '-mixin.config=groidcinematics.titans.mixins.json', '-mixin.config=groidcinematics.dragon.mixins.json', '-mixin.config=groidcinematics.cine.mixins.json'
+            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json', '-mixin.config=groidcinematics.titans.mixins.json', '-mixin.config=groidcinematics.dragon.mixins.json', '-mixin.config=groidcinematics.cine.mixins.json', '-mixin.config=groidcinematics.ydtwo.mixins.json'
             mods { "${mod_id}" { source sourceSets.main } }
         }
         client {
@@ -99,6 +99,8 @@ dependencies {
     compileOnly fg.deobf("local:yungsapi:${yungsapi_version}")
     // Yazz's Dungeons: The Sequel (the Twisted Warden, whose armor we make): dev client only, found by registry name
     runtimeOnly fg.deobf("local:ydtwo:${ydtwo_version}")
+    // its Twisted Warden's entity and model, for the intro and the fight (compat/ydtwo/twisted; used only when it is installed)
+    compileOnly fg.deobf("local:ydtwo:${ydtwo_version}")
     // Summoner Scrolls (the bearer's five spectral summons): dev client only, found by registry name
     runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
     // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
@@ -173,7 +175,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
-                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json,groidcinematics.titans.mixins.json,groidcinematics.dragon.mixins.json,groidcinematics.cine.mixins.json',
+                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json,groidcinematics.titans.mixins.json,groidcinematics.dragon.mixins.json,groidcinematics.cine.mixins.json,groidcinematics.ydtwo.mixins.json',
         ])
     }
     finalizedBy 'reobfJar'
