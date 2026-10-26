@@ -179,6 +179,7 @@ public final class CineNetwork {
                 b.writeUUID(m.ids().get(i));
                 b.writeLong(m.times().get(i));
             }
+            b.writeVarInt(m.hold());
         }, b -> {
             String boss = b.readUtf();
             int n = b.readVarInt();
@@ -190,8 +191,15 @@ public final class CineNetwork {
                 ids.add(b.readUUID());
                 times.add(b.readLong());
             }
-            return new SoloList(boss, names, ids, times);
+            return new SoloList(boss, names, ids, times, b.readVarInt());
         }, SoloList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(44, FightResult.class, (m, b) -> {
+            b.writeUtf(m.boss());
+            b.writeLong(m.ms());
+            b.writeFloat(m.share());
+            b.writeVarInt(m.fighters());
+            b.writeBoolean(m.solo());
+        }, b -> new FightResult(b.readUtf(), b.readLong(), b.readFloat(), b.readVarInt(), b.readBoolean()), FightResult::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());
@@ -491,10 +499,18 @@ public final class CineNetwork {
         }
     }
 
-    /** The players who have soloed the boss the receiver stands near (empty: none near), with each one's best solo time in ms (-1: untimed), for the top-left list. */
-    public record SoloList(String boss, java.util.List<String> names, java.util.List<java.util.UUID> ids, java.util.List<Long> times) {
+    /** The players who have soloed the boss the receiver is fighting, fastest first, with each one's best solo time in ms (-1: untimed); shown top left for {@code hold} seconds. */
+    public record SoloList(String boss, java.util.List<String> names, java.util.List<java.util.UUID> ids, java.util.List<Long> times, int hold) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.SoloHud.set(boss, names, ids, times)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.SoloHud.set(boss, names, ids, times, hold)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The receiver's part in a boss fight just logged: its time in ms (-1: untimed), their damage share, how many fought, and whether they soloed it. */
+    public record FightResult(String boss, long ms, float share, int fighters, boolean solo) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.FightResultHud.show(this)));
             ctx.get().setPacketHandled(true);
         }
     }

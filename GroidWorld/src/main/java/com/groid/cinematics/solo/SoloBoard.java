@@ -2,11 +2,12 @@ package com.groid.cinematics.solo;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.groid.cine.scene.SceneManager;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.core.net.CineNetwork;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
@@ -17,8 +18,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -27,19 +30,34 @@ import java.util.UUID;
 
 /**
  * Who has soloed which boss: the finisher of a fight who also dealt at least 95% of its damage, read from the pack's fight log
- * (kubejs/exported/boss_fights.json by default, {@code soloFile} in the config; boss_kills.json beside it gives each name's uuid). A player
- * within range of such a boss is sent the list, which the client draws top left ({@code SoloHud}). boss_rewards.js awards the Soloist's Sigil by the same rule.
+ * (kubejs/exported/boss_fights.json by default, {@code soloFile} in the config; boss_kills.json beside it gives each name's uuid).
+ * A player near such a boss while it is being fought (boss_rewards.js stamps {@code groid_last_hit} on it) is sent the list, fastest solo
+ * first, when the fight starts and again when it ends or they leave; the client slides it in top left for a few seconds ({@code SoloHud}).
+ * A fight newly logged tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
+ * ({@code FightResultHud}). boss_rewards.js awards the Soloist's Sigil by the same rule.
  */
 public final class SoloBoard {
     private static final int RANGE = 48;
     /** Fixed: a solo is 95% of the fight's damage (boss_rewards.js SOLO_SHARE is the same). */
     public static final double SHARE = 0.95;
+    /** A boss not hit for this long is no longer being fought. */
+    private static final long QUIET_MS = 30_000;
+    /** Seconds the list holds on screen at a fight's start and at its end. */
+    private static final int HOLD_START = 8, HOLD_END = 6;
+    /** Ticks after a fight is logged before its result shows, and after the last cutscene ends. */
+    private static final int RESULT_DELAY = 100, AFTER_SCENE = 40;
     private static final Map<String, List<String>> SOLOS = new HashMap<>();
     /** Per boss, each soloist's fastest solo in ms (durationMs, or durationSeconds from older entries); absent when no solo was timed. */
     private static final Map<String, Map<String, Long>> BEST = new HashMap<>();
     private static final Map<String, UUID> UUIDS = new HashMap<>();
-    private static final Map<UUID, String> SENT = new HashMap<>();
+    private static final Map<UUID, String> FIGHT = new HashMap<>();
+    /** Fights already seen in the log; the first read only fills it, so a restart never replays old results. */
+    private static final Set<String> SEEN = new HashSet<>();
+    private static final List<Pending> PENDING = new ArrayList<>();
+    private static boolean primed;
     private static long stamp = -1;
+
+    private record Pending(String name, CineNetwork.FightResult msg, long[] ready) {}
 
     private SoloBoard() {}
 
@@ -48,7 +66,7 @@ public final class SoloBoard {
     }
 
     /** Reread when the file changed (the pack rewrites it on every boss death). */
-    private static synchronized void load() {
+    private static synchronized void load(long tick) {
         Path f = file();
         long t;
         try { t = Files.getLastModifiedTime(f).toMillis() ^ Files.size(f); } catch (Exception e) { t = -2; }
@@ -63,8 +81,12 @@ public final class SoloBoard {
                 if (!boss.getValue().isJsonArray()) continue;
                 Set<String> names = new LinkedHashSet<>();
                 Map<String, Long> best = new HashMap<>();
+                int i = 0;
                 for (var fight : boss.getValue().getAsJsonArray()) {
                     JsonObject o = fight.getAsJsonObject();
+                    String key = boss.getKey() + "|" + (o.has("time") ? o.get("time").getAsString() : "#" + i);
+                    i++;
+                    if (SEEN.add(key) && primed) queue(boss.getKey(), o, tick);
                     if (!o.has("finisher") || o.get("finisher").isJsonNull() || !o.has("participants")) continue;
                     String fin = o.get("finisher").getAsString();
                     JsonObject p = o.getAsJsonObject("participants");
@@ -74,17 +96,35 @@ public final class SoloBoard {
                     if (ms >= 0) best.merge(fin, ms, Math::min);
                 }
                 if (!names.isEmpty()) {
-                    SOLOS.put(boss.getKey(), new ArrayList<>(names));
+                    List<String> ranked = new ArrayList<>(names);
+                    ranked.sort(Comparator.comparingLong(n -> best.getOrDefault(n, Long.MAX_VALUE)));    // fastest first, untimed last
+                    SOLOS.put(boss.getKey(), ranked);
                     BEST.put(boss.getKey(), best);
                 }
             }
-        } catch (Exception ignored) {}                                                                   // no fight log yet: nobody has soloed anything
+        } catch (Exception ex) {
+            stamp = -3;                                                                                  // missing or half written: read again next time
+        }
+        primed = true;
         try {
             JsonObject kills = JsonParser.parseString(Files.readString(f.resolveSibling("boss_kills.json"), StandardCharsets.UTF_8)).getAsJsonObject();
             for (var e : kills.entrySet())
                 if (e.getValue().isJsonObject() && e.getValue().getAsJsonObject().has("uuid"))
                     try { UUIDS.put(e.getKey(), UUID.fromString(e.getValue().getAsJsonObject().get("uuid").getAsString())); } catch (Exception ignored) {}
         } catch (Exception ignored) {}
+    }
+
+    /** A newly logged fight: each fighter's result, held until the delay and their cutscenes are over. */
+    private static void queue(String boss, JsonObject o, long tick) {
+        if (!o.has("participants")) return;
+        JsonObject p = o.getAsJsonObject("participants");
+        String fin = o.has("finisher") && !o.get("finisher").isJsonNull() ? o.get("finisher").getAsString() : "";
+        int fighters = p.size();
+        for (var e : p.entrySet()) {
+            float share = (float) e.getValue().getAsJsonObject().get("share").getAsDouble();
+            boolean solo = e.getKey().equals(fin) && share >= SHARE;
+            PENDING.add(new Pending(e.getKey(), new CineNetwork.FightResult(boss, ms(o), share, fighters, solo), new long[]{tick + RESULT_DELAY}));
+        }
     }
 
     /** A fight's length in ms, or -1 when it was not timed. */
@@ -96,43 +136,71 @@ public final class SoloBoard {
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 0) return;
+        if (e.phase != TickEvent.Phase.END) return;
+        MinecraftServer s = e.getServer();
+        long now = s.getTickCount();
+        if (now % 5 == 0) results(s, now);
+        if (now % 20 != 0) return;
+        load(now);
         if (!CineConfig.SOLO_HUD.get()) return;
-        load();
-        for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
-            String boss = SOLOS.isEmpty() ? "" : nearest(p);
-            if (boss.equals(SENT.getOrDefault(p.getUUID(), ""))) continue;
-            SENT.put(p.getUUID(), boss);
-            List<String> names = boss.isEmpty() ? List.of() : SOLOS.get(boss);
-            List<UUID> ids = new ArrayList<>();
-            List<Long> times = new ArrayList<>();
-            Map<String, Long> best = BEST.getOrDefault(boss, Map.of());
-            for (String n : names) {
-                ids.add(uuid(e.getServer(), n));
-                times.add(best.getOrDefault(n, -1L));
-            }
-            CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times));
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            String boss = SOLOS.isEmpty() ? "" : fought(p);
+            String was = FIGHT.getOrDefault(p.getUUID(), "");
+            if (boss.equals(was)) continue;
+            FIGHT.put(p.getUUID(), boss);
+            if (boss.isEmpty()) send(s, p, was, HOLD_END);                                                 // the fight ended, or they left it
+            else send(s, p, boss, HOLD_START);
         }
+    }
+
+    private static void results(MinecraftServer s, long now) {
+        for (Iterator<Pending> it = PENDING.iterator(); it.hasNext(); ) {
+            Pending r = it.next();
+            ServerPlayer p = s.getPlayerList().getPlayerByName(r.name());
+            if (p == null || !CineConfig.FIGHT_RESULTS.get()) { it.remove(); continue; }
+            if (SceneManager.watching(p)) r.ready()[0] = Math.max(r.ready()[0], now + AFTER_SCENE);
+            else if (now >= r.ready()[0]) {
+                CineNetwork.send(p, r.msg());
+                it.remove();
+            }
+        }
+    }
+
+    private static void send(MinecraftServer s, ServerPlayer p, String boss, int hold) {
+        List<String> names = SOLOS.getOrDefault(boss, List.of());
+        if (names.isEmpty()) return;
+        List<UUID> ids = new ArrayList<>();
+        List<Long> times = new ArrayList<>();
+        Map<String, Long> best = BEST.getOrDefault(boss, Map.of());
+        for (String n : names) {
+            ids.add(uuid(s, n));
+            times.add(best.getOrDefault(n, -1L));
+        }
+        CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times, hold));
     }
 
     @SubscribeEvent
     public static void leave(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
-        SENT.remove(e.getEntity().getUUID());
+        FIGHT.remove(e.getEntity().getUUID());
     }
 
-    /** The registry id of a boss within range that someone has soloed, or "". */
-    private static String nearest(ServerPlayer p) {
+    /** The registry id of the nearest soloed boss within range that is being fought (hit in the last 30 s, still alive), or "". */
+    private static String fought(ServerPlayer p) {
         String best = "";
         double d = Double.MAX_VALUE;
+        long now = System.currentTimeMillis();
         for (LivingEntity m : p.level().getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(RANGE), x -> x != p && !(x instanceof ServerPlayer))) {
             String id = BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString();
+            if (!SOLOS.containsKey(id) || m.isDeadOrDying()) continue;
+            double hit = m.getPersistentData().getDouble("groid_last_hit");
+            if (hit <= 0 || now - hit > QUIET_MS) continue;
             double dd = m.distanceToSqr(p);
-            if (dd < d && SOLOS.containsKey(id)) { d = dd; best = id; }
+            if (dd < d) { d = dd; best = id; }
         }
         return best;
     }
 
-    private static UUID uuid(net.minecraft.server.MinecraftServer s, String name) {
+    private static UUID uuid(MinecraftServer s, String name) {
         UUID u = UUIDS.get(name);
         if (u != null) return u;
         ServerPlayer on = s.getPlayerList().getPlayerByName(name);
