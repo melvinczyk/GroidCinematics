@@ -175,7 +175,7 @@ final class WispBattle {
                         stand(p, now, 0);
             if (w != null) {
                 w.setBattle(false);
-                if (!w.engaged() && !w.busy()) w.dismiss(null);                // it was out for the fight only: it goes with it
+                if (!w.held() && !w.busy()) w.dismiss(null);                   // the fight is over: it goes, unless they asked it to stay
             }
         } else if (w != null && w.inBattle()) {
             w.setBattle(false);                                                // belt and braces after a relog

@@ -373,9 +373,9 @@ public final class Wisps {
         java.util.List<String> o = new java.util.ArrayList<>();
         int hostile = 0, animals = 0, villagers = 0;
         String pet = null, friend = null;
-        boolean otherWisp = false, golem = false;
+        boolean golem = false;
         for (var e : l.getEntities(p, p.getBoundingBox().inflate(20), e -> e.isAlive())) {
-            if (e instanceof Wisp w2) otherWisp |= !p.getUUID().equals(w2.owner());
+            if (e instanceof Wisp) continue;
             else if (e instanceof ServerPlayer op) friend = op.getGameProfile().getName();
             else if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() && p.getUUID().equals(t.getOwnerUUID())) pet = t.hasCustomName() ? t.getCustomName().getString() : t.getType().getDescription().getString().toLowerCase(java.util.Locale.ROOT);
             else if (e instanceof net.minecraft.world.entity.npc.AbstractVillager) villagers++;
@@ -390,8 +390,6 @@ public final class Wisps {
         }
         if (friend != null) o.add(pick(r, "Oh, " + friend + "'s here. Say hi. I'll glow politely.", friend + " is close. Two of you, one of me. I like these odds.", "Is " + friend + " following us, or are we following " + friend + "?",
                 "Hi, " + friend + ". I'm the good-looking light."));
-        if (otherWisp) o.add(pick(r, "Another wisp! We don't get out much.", "That other wisp keeps looking at me. ...I mean, it's a ball of light. It's looking at everything.", "Wisps in pairs. Helvar's ledger hates this one trick.",
-                "I'm not saying I'm brighter than that other wisp. I'm thinking it, loudly."));
         if (pet != null) o.add(pick(r, "Your " + pet + " is here. Best one in the world, don't tell it I said so.", "Hello, " + pet + ". I'd pat you, but, you know. No hands.", "Your " + pet + " keeps an eye on you. Good. Two eyes, plus my glow."));
         if (villagers >= 3) o.add(pick(r, "Villagers. " + villagers + " of them. All humming at once.", "A village. Watch the trades, they drive a hard bargain for people with no arms.", "So many villagers. If one says 'hrm' at me again I'll flicker."));
         if (golem) o.add("An iron golem. I respect anyone that holds flowers and punches zombies into orbit.");
@@ -593,6 +591,7 @@ public final class Wisps {
         long now = level.getGameTime();
         Mood mood = mood(p);
         if (mood == Mood.OFF || (mood == Mood.QUIET && !kind.urgent) || now < data.getLong(CD + kind.name())) return false;
+        if (!kind.urgent && away(p, now)) return false;                     // sent away: only real danger brings it
         if (!kind.critical && now < data.getLong(GAP)) return false;
         boolean away = away(p, now);
         Wisp w = existing(level, p);
@@ -601,7 +600,7 @@ public final class Wisps {
             w = create(level, p, mood == Mood.QUIET, kind.urgent);
             if (w == null) return false;
         }
-        back(p);                                                            // it had to come: it is no longer keeping away
+        if (!kind.urgent) back(p);                                          // a danger call says its line and goes: they still wanted it away
         data.putLong(CD + kind.name(), now + 20L * kind.cool);
         data.putLong(GAP, now + GAP_TICKS);
         String[] pool = pool(kind);
@@ -739,8 +738,7 @@ public final class Wisps {
         int tc = e.getServer().getTickCount();
         boolean slow = tc % 20 == 7;                                              // the reflexes and returns run four times a second; the rest once
         if (slow) {
-            for (ServerLevel l : e.getServer().getAllLevels()) if (!l.players().isEmpty()) WispBanter.tick(l, l.players());
-            WispGifts.tick(e.getServer());
+                        WispGifts.tick(e.getServer());
             for (ServerLevel l : e.getServer().getAllLevels()) WispSort.tick(l);
             for (ServerPlayer tp : e.getServer().getPlayerList().getPlayers()) if (tp.isAlive() && tp.level() instanceof ServerLevel tl) WispHelp.timers(tl, tp);
         }
@@ -813,6 +811,7 @@ public final class Wisps {
             d.putLong(NEXT, now + 20L * 60 * 4);                                   // the first, a few minutes into their play
             return;
         }
+        if (mood != Mood.FOND) return;                                             // only a player who likes it gets visits
         if (now < d.getLong(NEXT) || existing(level, p) != null || away(p, now) || busy(level, p) || WispFeelings.regard(p, now) <= -50) return;      // hurt or worse: no friendly visits
         double every = mins * 60.0 * 20.0 * (mood == Mood.FOND ? 0.5 : 1.0);
         d.putLong(NEXT, now + (long) (every * (0.8 + level.random.nextDouble() * 0.7)));

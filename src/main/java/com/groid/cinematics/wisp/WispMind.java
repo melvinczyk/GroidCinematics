@@ -564,7 +564,7 @@ public final class WispMind {
             String line;
             switch (in) {
                 case GOODBYE -> {
-                    Wisps.setAway(p, now + 20L * 60 * 10);
+                    Wisps.setAway(p, now + 20L * 60 * 60);
                     line = BYE[level.random.nextInt(BYE.length)];
                 }
                 case NEVER -> {
@@ -1028,6 +1028,7 @@ public final class WispMind {
                 return L(any(r, THX));
             case STAY:
                 w.stay(20 * 180);
+                w.hold();
                 Wisps.back(p);
                 return L(any(r, new String[]{"Alright. I'll hang about for a few minutes.", "Sure. I'll stick around.", "Okay. Not going anywhere. Literally. I hover."}));
             case CHATTY:
