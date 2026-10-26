@@ -26,12 +26,14 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Who has soloed which boss: the finisher of a fight who also dealt at least {@code soloShare} of its damage, read from the pack's fight log
+ * Who has soloed which boss: the finisher of a fight who also dealt at least 95% of its damage, read from the pack's fight log
  * (kubejs/exported/boss_fights.json by default, {@code soloFile} in the config; boss_kills.json beside it gives each name's uuid). A player
  * within range of such a boss is sent the list, which the client draws top left ({@code SoloHud}). boss_rewards.js awards the Soloist's Sigil by the same rule.
  */
 public final class SoloBoard {
     private static final int RANGE = 48;
+    /** Fixed: a solo is 95% of the fight's damage (boss_rewards.js SOLO_SHARE is the same). */
+    public static final double SHARE = 0.95;
     private static final Map<String, List<String>> SOLOS = new HashMap<>();
     private static final Map<String, UUID> UUIDS = new HashMap<>();
     private static final Map<UUID, String> SENT = new HashMap<>();
@@ -52,7 +54,6 @@ public final class SoloBoard {
         stamp = t;
         SOLOS.clear();
         UUIDS.clear();
-        double need = CineConfig.SOLO_SHARE.get();
         try {
             JsonObject all = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
             for (var boss : all.entrySet()) {
@@ -63,7 +64,7 @@ public final class SoloBoard {
                     if (!o.has("finisher") || o.get("finisher").isJsonNull() || !o.has("participants")) continue;
                     String fin = o.get("finisher").getAsString();
                     JsonObject p = o.getAsJsonObject("participants");
-                    if (p.has(fin) && p.getAsJsonObject(fin).get("share").getAsDouble() >= need) names.add(fin);
+                    if (p.has(fin) && p.getAsJsonObject(fin).get("share").getAsDouble() >= SHARE) names.add(fin);
                 }
                 if (!names.isEmpty()) SOLOS.put(boss.getKey(), new ArrayList<>(names));
             }
