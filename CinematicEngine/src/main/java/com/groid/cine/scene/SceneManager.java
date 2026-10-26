@@ -168,6 +168,12 @@ public final class SceneManager {
                 }
             }
             if (s.stepLeft > 0 && --s.stepLeft == 0) clock(s);
+            // every second, the server's tick: a client that ran ahead of a lagging server slows down to it
+            else if (t % 20 == 0 && !s.paused) {
+                for (ServerPlayer p : s.level.players()) {
+                    if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Clock(s.id, t, false, true));
+                }
+            }
             if (!s.stopped) checkSkip(s);
             if (s.skip && !s.stopped) fastForward(s, t + 1);
             if (s.stopped || s.skip || t >= s.duration()) end(s);
@@ -217,7 +223,7 @@ public final class SceneManager {
         if (!s.paused) pause(s, true);
         s.stepLeft = Math.max(1, ticks);
         for (ServerPlayer p : s.level.players()) {
-            if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Clock(s.id, s.tick(), false));
+            if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Clock(s.id, s.tick(), false, false));
         }
     }
 
@@ -245,7 +251,7 @@ public final class SceneManager {
     private static void clock(ActiveScene s) {
         boolean held = s.paused && s.stepLeft <= 0;
         for (ServerPlayer p : s.level.players()) {
-            if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Clock(s.id, s.tick(), held));
+            if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Clock(s.id, s.tick(), held, false));
         }
     }
 

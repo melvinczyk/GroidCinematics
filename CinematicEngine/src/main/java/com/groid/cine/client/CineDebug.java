@@ -41,7 +41,7 @@ public final class CineDebug {
     @Nullable private static Shot shot;
     private static String view = "";
     /** The shot (by its cut) a clip was already reported for. */
-    private static int reportedInside = -1, reportedHidden = -1, cutCount;
+    private static int reportedInside = -1, reportedHidden = -1, reportedBody = -1, cutCount;
 
     private CineDebug() {}
 
@@ -69,7 +69,7 @@ public final class CineDebug {
         NOTES.clear();
         TRAIL.clear();
         shot = null;
-        reportedInside = reportedHidden = -1;
+        reportedInside = reportedHidden = reportedBody = -1;
         cutCount = 0;
     }
 
@@ -97,8 +97,14 @@ public final class CineDebug {
             Vec3 to = s.eye().add(d.scale(1 - 0.5 / d.length()));
             hidden = mc.level.clip(new ClipContext(s.eye(), to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null)).getType() != HitResult.Type.MISS;
         }
-        view = inside ? "INSIDE A BLOCK" : hidden ? "subject hidden" : "clear";
+        var subject = c == null ? null : c.subject();
+        boolean inBody = subject != null && (subject.getBoundingBox().contains(s.eye()) || CineCamera.insideParts(subject, s.eye()));
+        view = inside ? "INSIDE A BLOCK" : inBody ? "inside the subject" : hidden ? "subject hidden" : "clear";
         if (c == null) return;
+        if (inBody && reportedBody != cutCount) {
+            reportedBody = cutCount;
+            CinematicEngine.LOG.info("[cine] clip: '{}' tick {}{}: camera inside the subject's body at {}", c.key, c.t(), shotLabel(c), fmt(s.eye()));
+        }
         if (inside && reportedInside != cutCount) {
             reportedInside = cutCount;
             CinematicEngine.LOG.warn("[cine] clip: '{}' tick {}{}: camera inside a block at {}", c.key, c.t(), shotLabel(c), fmt(s.eye()));
@@ -130,7 +136,7 @@ public final class CineDebug {
         if (c == null || s == null) {
             rows.add("no scene  (" + ClientScenes.keys().size() + " scripts registered)");
         } else {
-            rows.add("'" + c.key + "' #" + c.id + "   t " + c.t() + " / " + c.duration + (c.paused() ? "   HELD" : "") + (director() ? "   director's view" : ""));
+            rows.add("'" + c.key + "' #" + c.id + "   t " + c.t() + " / " + c.duration + (c.paused() ? "   HELD" : c.slowed() ? "   slowed (server behind)" : "") + (director() ? "   director's view" : ""));
             String n = s.shotName(c);
             if (n != null) rows.add("shot " + n);
             if (shot != null) {
@@ -145,7 +151,7 @@ public final class CineDebug {
         for (String r : rows) width = Math.max(width, mc.font.width(r));
         g.fill(2, 2, 8 + width, 6 + rows.size() * 10, 0x90000000);
         for (String r : rows) {
-            int col = r.contains("INSIDE") ? 0xFF6060 : r.contains("hidden") ? 0xFFC040 : 0xE8E4DC;
+            int col = r.contains("INSIDE") ? 0xFF6060 : r.contains("hidden") || r.contains("inside the") ? 0xFFC040 : 0xE8E4DC;
             g.drawString(mc.font, r, 5, y, col, false);
             y += 10;
         }

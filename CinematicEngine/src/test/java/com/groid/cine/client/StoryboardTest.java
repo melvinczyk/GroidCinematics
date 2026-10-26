@@ -80,6 +80,23 @@ class StoryboardTest {
     }
 
     @Test
+    void aClientAheadOfALaggingServerSlowsSmoothly() {
+        SceneCtx c = ctx(100, false);
+        c.sync(95);
+        assertFalse(c.slowed(), "a few ticks ahead is left alone");
+        c.sync(80);
+        assertTrue(c.slowed());
+        c.advance();
+        c.advance();
+        assertEquals(101, c.t(), "half speed: two client ticks are one scene tick");
+        assertEquals(101.25F, c.time(0.5F), 1e-6, "and the frame between moves at half speed too, never back");
+        c.sync(101);
+        assertFalse(c.slowed());
+        c.sync(130);
+        assertEquals(101, c.t(), "behind: never jumped (the cues between would fire at once)");
+    }
+
+    @Test
     void camMoves() {
         Shot o = Cam.orbit(Vec3.ZERO, 10, 2, 0, 90, 0, 60);
         assertEquals(10, o.eye().z, 1e-6, "yaw 0 is south");

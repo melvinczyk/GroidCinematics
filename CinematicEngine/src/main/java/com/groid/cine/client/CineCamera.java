@@ -56,7 +56,7 @@ public final class CineCamera {
         if (c != null && s != null && mc.level != null && mc.player != null && mc.player.isAlive()) {
             shot = s.shot(c);
             if (shot != null && !shot.free()) shot = unblock(mc, shot);
-            if (shot != null) shot = clearOf(mc, shot);
+            if (shot != null) shot = clearOf(mc, outOfSubject(shot));
         }
         if (shot != null && CineDebug.director()) {
             // drawn where it would be, not looked through
@@ -107,7 +107,7 @@ public final class CineCamera {
         if (shot == null) return;
         // an exact shot that is not free (indoors: a crypt, a gate) is still kept off the walls
         if (!shot.free()) shot = unblock(Minecraft.getInstance(), shot);
-        pin(clearOf(Minecraft.getInstance(), shot));
+        pin(clearOf(Minecraft.getInstance(), outOfSubject(shot)));
     }
 
     private static void pin(Shot shot) {
@@ -255,6 +255,28 @@ public final class CineCamera {
             if (roomy(mc, p)) return moved(s, p);
         }
         return s;
+    }
+
+    /**
+     * A boss made of parts (a long body: the Leviathan, a serpent) has its parts' boxes close round the body: an eye inside one sees the inside of
+     * the model. It is drawn back along its aim, half a block at a time, until it is out of every part.
+     */
+    static Shot outOfSubject(Shot s) {
+        SceneCtx c = ClientScenes.ctx();
+        Entity e = c == null ? null : c.subject();
+        if (e == null || !e.isMultipartEntity() || e.getParts() == null) return s;
+        Vec3 back = s.eye().subtract(s.lookAt());
+        if (back.lengthSqr() < 1e-6) return s;
+        back = back.normalize().scale(0.5);
+        Vec3 eye = s.eye();
+        for (int i = 0; i < 64 && insideParts(e, eye); i++) eye = eye.add(back);
+        return eye == s.eye() ? s : moved(s, eye);
+    }
+
+    static boolean insideParts(Entity e, Vec3 eye) {
+        if (!e.isMultipartEntity() || e.getParts() == null) return false;
+        for (var part : e.getParts()) if (part.getBoundingBox().inflate(0.3).contains(eye)) return true;
+        return false;
     }
 
     private static boolean roomy(Minecraft mc, Vec3 eye) {

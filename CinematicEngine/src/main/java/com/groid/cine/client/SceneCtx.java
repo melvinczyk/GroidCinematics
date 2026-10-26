@@ -24,8 +24,10 @@ public final class SceneCtx {
     int subjectId;
     /** The scene's tick on this client when it was first seen (a scene joined late starts there). */
     int lastTick = Integer.MIN_VALUE;
-    /** The scene's tick now, counted in client ticks from when it was first seen. */
-    private int clock = Integer.MIN_VALUE;
+    /** The scene's time now, counted in client ticks from when it was first seen (fractional while it runs slow to let the server catch up). */
+    private double clock;
+    /** How far the clock moves each client tick: 1, or less while this client is ahead of a lagging server ({@link #sync}). */
+    private double rate = 1;
     /** The clock is held (an operator paused the scene): no ticks pass, no cues run, the frame stands still. */
     boolean paused;
 
@@ -51,13 +53,7 @@ public final class SceneCtx {
 
     /** The scene's tick now (0 at its start). */
     public int t() {
-        if (clock == Integer.MIN_VALUE) {
-            // (only for a context made without the server's tick)
-            var level = Minecraft.getInstance().level;
-            if (level == null) return 0;
-            clock = (int) (level.getGameTime() - start);
-        }
-        return clock;
+        return (int) Math.floor(clock);
     }
 
     /**
@@ -65,13 +61,32 @@ public final class SceneCtx {
      * with the server behind, that rewound the scene a second at a time and replayed its cues and sounds over themselves.
      */
     void advance() {
-        if (clock != Integer.MIN_VALUE && !paused) clock++;
+        if (!paused) clock += rate;
     }
 
     /** The server moved the clock (a seek, a step, a pause). */
     void set(int tick, boolean held) {
         clock = tick;
+        rate = 1;
         paused = held;
+    }
+
+    /**
+     * The server's tick for the scene, sent every second: a client half a second or more ahead of a badly lagging server runs at half speed until
+     * it is level again (smoothly, never rewound: its cues are not played twice), so the scene on screen keeps pace with what the server does in
+     * it (the boss released, the next scene begun). A client behind is never jumped forward: that would fire the cues between at once, lines
+     * over lines.
+     */
+    void sync(int serverTick) {
+        if (paused) return;
+        double drift = clock - serverTick;
+        if (drift > 10) rate = 0.5;
+        else if (drift <= 0.5) rate = 1;
+    }
+
+    /** True while the clock runs slow to let the server catch up. */
+    public boolean slowed() {
+        return rate < 1;
     }
 
     public boolean paused() {
@@ -80,7 +95,7 @@ public final class SceneCtx {
 
     /** The scene's time now, in ticks, between ticks included. */
     public float time(float partial) {
-        return paused ? t() : t() + partial;
+        return paused ? (float) clock : (float) (clock + partial * rate);
     }
 
     @Nullable

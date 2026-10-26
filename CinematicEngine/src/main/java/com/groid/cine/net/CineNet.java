@@ -58,7 +58,8 @@ public final class CineNet {
             b.writeVarInt(m.id());
             b.writeVarInt(m.tick());
             b.writeBoolean(m.paused());
-        }, b -> new Clock(b.readVarInt(), b.readVarInt(), b.readBoolean()), Clock::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+            b.writeBoolean(m.sync());
+        }, b -> new Clock(b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean()), Clock::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(6, Debug.class, (m, b) -> b.writeVarInt(m.mode()), b -> new Debug(b.readVarInt()), Debug::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
@@ -136,10 +137,13 @@ public final class CineNet {
         }
     }
 
-    /** The scene's clock is now {@code tick}, held there while {@code paused} (an operator's pause, step or seek). */
-    public record Clock(int id, int tick, boolean paused) {
+    /**
+     * The scene's clock is now {@code tick}, held there while {@code paused} (an operator's pause, step or seek); or, with {@code sync}, the
+     * server's tick sent every second so a client that ran ahead of a lagging server slows down to it.
+     */
+    public record Clock(int id, int tick, boolean paused, boolean sync) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cine.client.ClientScenes.clock(id, tick, paused)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cine.client.ClientScenes.clock(id, tick, paused, sync)));
             ctx.get().setPacketHandled(true);
         }
     }

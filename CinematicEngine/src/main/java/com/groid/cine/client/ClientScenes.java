@@ -86,8 +86,12 @@ public final class ClientScenes {
     }
 
     /** The server moved or held the scene's clock: cues run on from the new tick (a seek forward catches up at most two seconds of them). */
-    public static void clock(int id, int tick, boolean paused) {
+    public static void clock(int id, int tick, boolean paused, boolean sync) {
         if (ctx == null || ctx.id != id) return;
+        if (sync) {
+            ctx.sync(tick);
+            return;
+        }
         if (tick < ctx.t()) ctx.lastTick = tick - 1;
         ctx.set(tick, paused);
         CineDebug.note((paused ? "held at " : "running from ") + tick);

@@ -3,10 +3,14 @@ package com.groid.cine.scene;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.groid.cine.CinematicEngine;
+import net.minecraftforge.fml.ModList;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,7 +58,7 @@ public final class VoiceBank {
             String name = name(b);
             for (String ns : where) {
                 String path = "/assets/" + ns + "/voice/" + name + ".json";
-                try (InputStream in = VoiceBank.class.getResourceAsStream(path)) {
+                try (InputStream in = open(ns, name)) {
                     if (in == null) continue;
                     Map<String, Line> lines = new HashMap<>();
                     JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -70,6 +74,20 @@ public final class VoiceBank {
             CinematicEngine.LOG.warn("[cine] no voice bank '{}' in {}", b, where);
             return new Bank(where.isEmpty() ? CinematicEngine.MOD_ID : where.get(0), new HashMap<>());
         });
+    }
+
+    /**
+     * The bank's file, read from the jar of the mod that owns the namespace: the engine's own class loader cannot see into another mod's jar
+     * (each mod is its own module), and a bank not found here sets every line in every scene to its fallback length.
+     */
+    @Nullable
+    private static InputStream open(String ns, String name) throws java.io.IOException {
+        var info = ModList.get() == null ? null : ModList.get().getModFileById(ns);
+        if (info != null) {
+            Path p = info.getFile().findResource("assets", ns, "voice", name + ".json");
+            if (Files.exists(p)) return Files.newInputStream(p);
+        }
+        return VoiceBank.class.getResourceAsStream("/assets/" + ns + "/voice/" + name + ".json");
     }
 
     /** The line's length in ticks, or {@code fallback} when it has not been recorded. */

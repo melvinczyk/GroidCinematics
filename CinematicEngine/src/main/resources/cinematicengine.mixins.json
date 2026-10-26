@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "HumanoidPoseMixin",
-    "HideMobsMixin"
+    "HideMobsMixin",
+    "HideToastsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
