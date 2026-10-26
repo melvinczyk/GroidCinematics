@@ -51,6 +51,7 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.clone.Ledger.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.army.Tithe.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.army.Fetching.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.solo.SoloBoard.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.wisp.Wisps.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.wisp.WispReactions.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.wisp.WispFights.class);
@@ -103,6 +104,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("geckolib") && com.groid.cinematics.gear.weapon.Weapons.any()) {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.weapon.Weapons.class);
             net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.gear.weapon.client.WeaponClient.init(bus));
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.solo.client.SoloHud::register));
         }
     }
 

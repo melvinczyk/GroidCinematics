@@ -9,6 +9,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue RANGE;
     public static final ForgeConfigSpec.BooleanValue BARKS;
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
+    public static final ForgeConfigSpec.BooleanValue SOLO_HUD;
+    public static final ForgeConfigSpec.DoubleValue SOLO_SHARE;
+    public static final ForgeConfigSpec.ConfigValue<String> SOLO_FILE;
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
     public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
     public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
@@ -328,6 +331,13 @@ public final class CineConfig {
         POWER_REFERENCE = b.comment("The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.")
                 .defineInRange("powerReference", 8.0, 1.0, 1000.0);
         POWER_MAX = b.comment("The most a move's damage can be multiplied by.").defineInRange("powerMax", 10000.0, 1.0, 1.0E7);
+        b.pop();
+        b.push("solo");
+        SOLO_HUD = b.comment("Near a boss someone has soloed, show \"Soloed by\" with their faces and names top left.").define("soloHud", true);
+        SOLO_SHARE = b.comment("A player soloed a boss when they landed the kill and dealt at least this share of the fight's damage. (boss_rewards.js has its own SOLO_SHARE for the Sigil; keep them equal.)")
+                .defineInRange("soloShare", 0.95, 0.5, 1.0);
+        SOLO_FILE = b.comment("The pack's fight log, relative to the game directory. boss_kills.json beside it gives the soloists' uuids.")
+                .define("soloFile", "kubejs/exported/boss_fights.json");
         b.pop();
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
