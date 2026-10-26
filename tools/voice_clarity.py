@@ -19,7 +19,7 @@ import modal
 import voice_modal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+ASSETS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 
 
 def words(t):

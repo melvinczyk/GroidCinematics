@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="All Rights Reserved"
+
+[[mods]]
+modId="${engine_mod_id}"
+version="${engine_version}"
+displayName="${engine_mod_name}"
+authors="${mod_authors}"
+description='''
+${engine_description}
+'''
+
+[[dependencies.${engine_mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${engine_mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Player Animator: a player actor swings its weapon's own animations (fx/ActorSwing); without it actors swing the vanilla arm.
+[[dependencies.${engine_mod_id}]]
+    modId="playeranimator"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="NONE"
+    side="CLIENT"

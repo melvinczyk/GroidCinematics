@@ -17,7 +17,7 @@ import bb_helvar as h
 import bb_mcp
 
 ROOT = h.ROOT
-RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics').replace('\\', '/')
+RES = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics').replace('\\', '/')
 MOB = os.environ.get('MOB', 'sky_lance')
 GEO = RES + '/geo/entity/hunt/%s.geo.json' % MOB
 TEX = RES + '/textures/entity/hunt/%s.png' % MOB

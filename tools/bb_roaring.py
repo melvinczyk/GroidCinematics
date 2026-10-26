@@ -24,7 +24,7 @@ BFB = 'assets/roaring/'
 GEO = BFB + 'geo/roaring_knight.geo.json'
 TEX = BFB + 'textures/entities/roaring_knight.png'
 ANIM = BFB + 'animations/roaring_knight.animation.json'
-OURS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/roaring_cine.json').replace('\\', '/')
+OURS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/roaring_cine.json').replace('\\', '/')
 
 
 def extract():

@@ -3,7 +3,7 @@ Simply Swords), renamed to the official names the dev client runs on, so it load
 
     python tools/dev_remap_mixins.py libs/simplyswords-forge-neoforge-1.70.2-1.20.1.jar libs/simplyswords-forge-neoforge-1.70.2-1.20.1-dev.jar
 
-Needs build/createSrgToMcp/output.srg (any ./gradlew build makes it). Every SRG member name in every class's constant pool is replaced.
+Needs GroidWorld/build/createSrgToMcp/output.srg (any ./gradlew build makes it). Every SRG member name in every class's constant pool is replaced.
 """
 import re
 import struct
@@ -46,7 +46,7 @@ def remap_class(data, names):
     return bytes(out)
 
 
-def main(src, dst, srg="build/createSrgToMcp/output.srg"):
+def main(src, dst, srg="GroidWorld/build/createSrgToMcp/output.srg"):
     names = mapping(srg)
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():

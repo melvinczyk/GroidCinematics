@@ -9,8 +9,8 @@ cut operator command sprawl, and keep behaviour identical. **The modid stays `gr
 1. **Class-level dead code.** Removed `ScyllaRig`, `HelvarPoses` and 14 tracked sync-conflict copies (`X 2.*`).
 2. **Refactor safety net** (`./gradlew test`, JUnit 5).
    - `WispGoldenTest`: snapshots of every `tools/wisp_*_cases.txt` runner, plus every case sentence (~3000) through `WispTalk.parse`, `WispHearing.pick` and 9 readers.
-   - `LiteralsTest`: pins every string literal in `src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
-   - Snapshots live in `src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
+   - `LiteralsTest`: pins every string literal in `GroidWorld/src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
+   - Snapshots live in `GroidWorld/src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
    - Not covered: scenes, rendering, entities and boss fights. Check those with `./gradlew runClient -Pautoshot=<scene>`.
 3. **Package moves** (one commit, 453 classes):
 
@@ -51,11 +51,19 @@ com.groid.cinematics
 Asset generators and Blockbench viewers in `tools/` that nothing references (`gen_fx.py`, `gen_wisp_motes.py`, `gen_paladin_blade.py`; `bb_hound.py`, `bb_roaring.py`,
 `bb_weapons.py`; `voice_live.sh`) were kept: the generators are how shipped assets were made, the viewers are how a model is reviewed.
 
+### Pass 3: two mods (branch `claude/engine-split`, 2026-10-26)
+The repo builds two mods. `CinematicEngine/` (modid `cinematicengine`, package `com.groid.cine`): what was `cinema/scene|client|perform|fx|mixin`,
+made mod-agnostic (its own channel `CineNet`, config, mixins; voice banks, hushed scenes and player casts registered by the mod that owns
+them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groidcinematics`, package `com.groid.cinematics`, jar
+`groidworld-<ver>.jar`): everything else, depending on the engine. `cinema/dev` (autoshot) stayed in Groid World. Gradle: one root,
+`settings.gradle` includes both, shared setup in `gradle/forge-common.gradle`, `run/` and `libs/` at the root.
+
 ## Still to do
 - **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
   those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
 - **Large files** worth splitting next, by size: `wisp/Wisps.java` (~1.3k lines; its commands could move to `wisp/WispCommands`), `wisp/Wisp.java` (~1.8k), `cinema/dev/LoreShots.java` (~1.5k).
 - **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail". A shared helper in `core/command` would cut that.
+- Port long `if (t < ...)` scene scripts to `Storyboard` when they are next touched (not before: they work).
 - Check the renamed commands in game (`-Pautoshot=eye`, `-Pautoshot=host`, the boss autoshots).
 
 ## Why the modid is not renamed

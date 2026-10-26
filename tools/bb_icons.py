@@ -16,7 +16,7 @@ import bb_armor
 import bb_mcp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+RES = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 # the armor bones each piece shows (GeoArmorRenderer's slots), and the camera that suits it
 PIECES = {'helmet': (['armorHead'], (30, 32, -60), 29),
           'chestplate': (['armorBody', 'armorRightArm', 'armorLeftArm'], (10, 22, -60), 18),

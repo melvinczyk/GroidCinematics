@@ -13,8 +13,8 @@ import sys
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL = os.path.join(ROOT, 'src/main/java/com/groid/cinematics/dragon/client/model/DragonModel.java')
-TEXDIR = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/textures/entity/end_dragon')
+MODEL = os.path.join(ROOT, 'GroidWorld/src/main/java/com/groid/cinematics/dragon/client/model/DragonModel.java')
+TEXDIR = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/textures/entity/end_dragon')
 CUBE = re.compile(r'texOffs\((\d+), (\d+)\)\.addBox\((-?[\d.]+)F, (-?[\d.]+)F, (-?[\d.]+)F, ([\d.]+)F, ([\d.]+)F, ([\d.]+)F')
 
 

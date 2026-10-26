@@ -3,7 +3,7 @@
 
   python tools/gen_armor.py roaring|paladin|helvar|ouros|boros|nameless|realm|all
 
-Writes (under src/main/resources/assets/groidcinematics/):
+Writes (under GroidWorld/src/main/resources/assets/groidcinematics/):
   geo/armor/<set>.geo.json, animations/armor/<set>.animation.json, textures/models/armor/<set>[_glow].png,
   textures/item/<set>_<piece>.png, models/item/<set>_<piece>.json
 

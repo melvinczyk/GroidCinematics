@@ -5,7 +5,7 @@ Usage: python tools/gen_templates.py [minecraft client jar] [eeeabsmobs jar] [bi
 import sys, os, zipfile, io, glob
 from PIL import Image
 
-OUT = 'src/main/resources/assets/groidcinematics/textures/item/%s_upgrade_smithing_template.png'
+OUT = 'GroidWorld/src/main/resources/assets/groidcinematics/textures/item/%s_upgrade_smithing_template.png'
 
 # vanilla's plaque: its five body shades (dark to light) and three arrow shades
 BODY = [(52, 14, 14), (81, 21, 21), (101, 40, 40), (114, 50, 50), (133, 66, 66)]

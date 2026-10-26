@@ -4,14 +4,14 @@ definitions, so its model plays them the way it plays its own.
 
   python3 tools/gen_realm_anims.py
 
-Writes src/main/java/com/groid/cinematics/compat/eeeab/realm/client/RealmClips.java (do not hand-edit).
+Writes GroidWorld/src/main/java/com/groid/cinematics/compat/eeeab/realm/client/RealmClips.java (do not hand-edit).
 """
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tools', 'realm_anims.json')
-OUT = os.path.join(ROOT, 'src/main/java/com/groid/cinematics/compat/eeeab/realm/client/RealmClips.java')
+OUT = os.path.join(ROOT, 'GroidWorld/src/main/java/com/groid/cinematics/compat/eeeab/realm/client/RealmClips.java')
 
 
 def f(v):

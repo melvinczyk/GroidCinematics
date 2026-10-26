@@ -2,7 +2,7 @@
 
 An anime-style opening (Evangelion, JoJo: a cut on every beat, cast introductions, freeze-frame washes, speed lines) for the final phase of
 Reign of Helvar, cut to Linkin Park's **"Faint"**. The song is laid on in the edit and never plays in game. Purely cinematic: every body is a
-client-only actor (`cinema/fx/Actor`), so nothing is spawned, nothing fights, and the real world's mobs are hidden while it plays.
+client-only actor (`engine:fx/Actor`), so nothing is spawned, nothing fights, and the real world's mobs are hidden while it plays.
 
 Code: server `compat/bfb/helvar/HelvarOpening` (the parts, the command); client `compat/bfb/helvar/client/Opening*`
 (`OpeningScript` picks the reel for each moment; `OpeningThrone`, `OpeningHost`, `OpeningFour`, `OpeningBoss`, `OpeningHall`, `OpeningAzazel`;
@@ -29,7 +29,7 @@ Record at 20 TPS (singleplayer or an idle server).
 | `azazel` | 1:15.40 to 1:18.40 | the Nether, anywhere (all of it dark) |
 
 ### Staged fights (real mobs)
-The fighting parts spawn real mobs (`HelvarOpeningStage`, rules in `cinema/scene/Staged`): the Paladin and the Enforcer fight Helvar's host
+The fighting parts spawn real mobs (`HelvarOpeningStage`, rules in `engine:scene/Staged`): the Paladin and the Enforcer fight Helvar's host
 with their own AI and animations, every foe aggroed on the boss and he on them; heroes take no harm, the host falls to the first blow; nothing
 drops; staged mobs never target a player; our boss directors ignore staged bosses. The world's other mobs are hidden while a part plays. The
 players are client actors in their skin and gear, fighting with their weapon's own Better Combat attacks (Player Animator; the
@@ -80,10 +80,10 @@ Cosmetic armor slots (Melvin's Symbol of Gluttony, Zero's sombrero) are not show
 
 - `CineScript.frameShot(c, partial)`: the camera placed every frame from the script's own path (ReplayMod evaluates its path per frame),
   so spirals and whips are as smooth as the frame rate. `Shot.exact` / `asExact()`: never eased after.
-- `cinema/client/CamPath`: keyframed camera moves, the eye and look-at on centripetal Catmull-Rom splines (ReplayMod's
+- `engine:client/CamPath`: keyframed camera moves, the eye and look-at on centripetal Catmull-Rom splines (ReplayMod's
   CatmullRomSplineInterpolator; centripetal so tight corners never loop), fov and roll on a clamped cubic, a per-key ease of time.
-- `cinema/perform/Warp`: slow motion, ReplayMod's time keyframes: speed keys integrated into the actors' clock.
-- `cinema/fx/Actor`, `PlayerActor`, `ActorPose` (+ `HumanoidPoseMixin`, `groidcinematics.cine.mixins.json`): solid client-only actors posed
+- `engine:perform/Warp`: slow motion, ReplayMod's time keyframes: speed keys integrated into the actors' clock.
+- `engine:fx/Actor`, `PlayerActor`, `ActorPose` (+ `HumanoidPoseMixin`, `cinematicengine.mixins.json`): solid client-only actors posed
   from the scene clock, real players in their own skin and gear, held arm and leg poses for humanoids.
 - `CineScript.hideMobs`: the world's mobs and other players are not drawn while it is true.
 - `CineSound.voice`: a line with no subtitle.

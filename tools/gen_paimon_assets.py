@@ -33,7 +33,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "src/main/resources/assets/groidcinematics")
+OUT = os.path.join(ROOT, "GroidWorld/src/main/resources/assets/groidcinematics")
 JAR = os.environ.get("PAIMON_JAR") or next(iter(glob.glob(os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar"))
                                        + glob.glob(os.path.expanduser("~/curseforge/minecraft/Instances/Groid Pack OG/mods/wrathofpaimon-*.jar"))), None)
 SRC = "assets/wrathofpaimon/"

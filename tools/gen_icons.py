@@ -14,7 +14,7 @@ import zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+RES = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 PACK = os.path.expanduser('~/Documents/curseforge/minecraft/Instances/Groid Pack/mods')
 PIECES = ('helmet', 'chestplate', 'leggings', 'boots')
 

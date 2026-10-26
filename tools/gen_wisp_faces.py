@@ -9,7 +9,7 @@ Run: python3 tools/gen_wisp_faces.py
 from pathlib import Path
 from PIL import Image
 
-TEX = Path(__file__).resolve().parent.parent / "src/main/resources/assets/groidcinematics/textures/entity"
+TEX = Path(__file__).resolve().parent.parent / "GroidWorld/src/main/resources/assets/groidcinematics/textures/entity"
 FX, FY = 8, 8                                   # front face origin
 EYES = [(2, 4), (1, 5), (2, 5), (5, 4), (5, 5), (6, 5)]          # face-local eye pixels as drawn now (white, glowing)
 HAPPY_EYES = [(0, 5), (1, 4), (2, 5), (5, 5), (6, 4), (7, 5)]    # ^ ^

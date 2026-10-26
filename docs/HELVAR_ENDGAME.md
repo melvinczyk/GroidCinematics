@@ -86,8 +86,8 @@ missing ghost actors are skipped.
 
 ## Set dressing: the pile of bones
 He sits on Block Factory's `pile_of_bones` entity. It is small, so wide shots culled it (it was missing from his intro). Rule
-(2026-10-24): in every scene whose key starts `helvar` it is always drawn (`cinema/client/CineVisible`, registered in `BfbClient`, applied in
-`cinema/mixin/HideMobsMixin`) and protected from Entity Culling. A scene that hides the world's mobs (the opening) draws its own copy at the
+(2026-10-24): in every scene whose key starts `helvar` it is always drawn (`engine:client/CineVisible`, registered in `BfbClient`, applied in
+`engine:mixin/HideMobsMixin`) and protected from Entity Culling. A scene that hides the world's mobs (the opening) draws its own copy at the
 real pile's spot (`OpeningThrone.findPile`).
 
 ## The fight (`HelvarFight` + `HelvarAttacks`, reworked 2026-10-14, branch `claude/helvar-voice-fight`)
@@ -142,3 +142,51 @@ health in the log).
 - [x] Entered built (commit 2ead4c2: rage + ledger, crack-through, 260-soul radial burst, dawn vision with villagers walking home + Charred/Kept falling with souls rising, Azazel's red face high above with `h_fool`/`h_gate`; BFB death let through on release; skips without `netherman`/Legendary Monsters/GeckoLib)
 - [ ] Autoshots reviewed: helvarfall, helvardeath, helvarfinal
 - [ ] `./gradlew build`, committed. Not merged or released until the user has seen it
+
+## Pass 3 (2026-10-26, the owner's notes)
+- **Timing, every scene:** after the engine split the voice banks were not found (the engine read them through its own module) and every line
+  fell back to a default length: lines overlapped, subtitles did not match. Fixed in `VoiceBank` (reads the owning mod's jar).
+- **Every Helvar line is padded** (`gen_voice.PAD_ALL`): spoken with " Hmm." after it and cut in the quiet before the pad, so no line stops
+  inside its last word. All his lines re-taken; check endings by spectrogram.
+- **He never stands upright** (he cannot: his stance is the low crouch, a hand to the floor). Not Yet no longer blends him into the upright
+  `souls`/`risen` poses: he stays down while the souls pour in, then `helvar.getup` (keyed in `gen_helvar_anims.py` from his own
+  `fake_death_cinematic` end and `idle1` start; reviewed in Blockbench) takes him off his hand into his crouch, and he holds `idle1`.
+  Not Yet gained a swell (drone, harder shaking, tilting camera) and a held breath (everything cut but his heart) before he rises.
+- **The Echo** wears Summoner Scrolls' `underworld_knight_summon` (+ its `_glow` as the emissive; his phase-2 skin without that mod), with
+  spirit particles, from the burst of his rise on. A held breath before the burst. New moves: **Phantom Blades** (ghost swords drop on
+  marks: a line through you or a ring closing on you) and **Spirit Rings** (his hand to the floor, three widening rings: jump them).
+- **The Ledger** now has "There you are. I have been expecting you." / "Every candle you lit in my Sanctums... I felt it." / "Every one of my
+  dead you cut down came home to me... and told me your name." (your name is written into the ledger as he says it).
+- **Entered:** the dying army is spaced out and fades as its souls leave (the vanilla death roll piled them on their sides); the vision's
+  backdrop clears the depth and draws a solid shell first (it was depth-tested by the hall's walls, which showed through). Before Azazel,
+  a long dread: the floor glows red and pulses, shaking and heartbeats grow, a drone swells, two red eyes open high in the dark, a breath of
+  silence, then he comes; his lines have room to ring out.
+- **Azazel's voice in Helvar's scenes (`h_*`):** spectral, heavy echo and a 5 s reverb, but nothing before the words (the old reversed-echo
+  swell delayed his delivery by seconds).
+
+## Pass 4 (2026-10-26, the owner's notes)
+- **Voices:** a Modal run had re-taken all 22 of Helvar's committed lines; they were put back (no committed take had a cut-off end). Only the
+  two new lines were taken: `x_freed` (the Ledger, after the owner killed Orion and the Hadean Enforcer: "The Enforcer and the Paladin... are gone
+  from my ledger.", their names burn into the page struck through) and `x_release` (Not Yet). Both padded, endings checked by spectrogram.
+- **Not Yet:** centred on his body where it falls (his collapse carries his chest ~4.4 blocks forward of his anchor; his `hips` bone is not
+  tracked, so the chest is used): the impact ring, the seal, the column and every shot follow it, and come back to his anchor as he gets up.
+  New beats `release` / `spew` / `swell`: his ledger rises over him and opens, "Every soul I have ever taken... come back to me.", it bursts and
+  180 souls pour out over the hall and wind back round him into his chest. The souls are **Yazz's Dungeons' spirits** (`ydtwo:textures/misc/soul.png`
+  head, its cyan palette, a wriggling ribbon tail, as its Twisted Warden's escaping souls; `client/Spirits`), with its soul sounds.
+  `helvar.getup` re-keyed: 3.2 s, a key every 0.1 s, staged per part (head/chest/left arm first, hips, legs, sword arm last), smootherstep, a settle.
+- **Entered, the army:** the Nether is real land now (`client/NetherVision`: the game's block textures as solid ground through the
+  `cineengine` `solid` render type: netherrack, soul sand, nylium, magma, lava pools, basalt and blackstone spires with glowstone, a ring of
+  netherrack cliffs with lavafalls, a nether-brick fortress bridge); each soldier lets three Yazz spirits go when struck; marching, dying and
+  Nether sounds under it.
+- **Entered, Azazel:** one take of each line (not three stacked), Nether Mansion's own sounds (rift, breath, whisper bed, giant bell, pray,
+  flash; no dragon growl), his light dimmed so he stays in shadow; he goes in a **burst of golden dust** (Jaden's Nether Expansion's
+  `gold_glimmer`, Cataclysm's `blast_dust`) that hangs and falls through the hall with chimes before the title.
+- **Second round of notes (same day):** the march goes over a soul sand road with no lava within 14 blocks of it; GeckoLib bodies (the Kept)
+  only walk with a velocity, so each marching ghost is given the march's; legs step once a tick (they ran when stepped every frame), the
+  march is slower (0.16 blocks a tick). Azazel's entrance is a quake (flash, long shake, explosions, rock breaking, fire and ash out of the
+  floor, Nether Mansion's phase/rift/bell); every sound of his is in your head (positional ones at his mask faded as the camera cut away),
+  and the hush no longer stops every sound. His `h_*` voice re-treated from the cached takes: a 1.4 s room and one faint echo, -15 LUFS.
+  The Echo's aura pass (a blue energy swirl over every part) is gone; he keeps the all-blue summon skin through Entered. Not Yet: he heaves
+  up off the floor and reaches for the ledger (no jitter); the camera goes in on the page, a full page of names struck through one by one,
+  each letting a soul out. Drawn tubes/cones/pillars replaced by real particles (`client/ModFx`: Nether Expansion's soul embers and clouds,
+  red smoke). His death burst is 90 blue spirits, no fire. Every spirit is soul-blue.

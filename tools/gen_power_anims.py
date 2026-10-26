@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The armor powers' player animations, for Player Animator (armor/power/client/PowerAnims):
-writes src/main/resources/assets/groidcinematics/player_animation/powers.json.
+writes GroidWorld/src/main/resources/assets/groidcinematics/player_animation/powers.json.
 
   python tools/gen_power_anims.py
 
@@ -16,7 +16,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/player_animation/powers.json')
+OUT = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/player_animation/powers.json')
 
 BONES = ['body', 'torso', 'head', 'right_arm', 'left_arm', 'right_leg', 'left_leg']
 EASE = 'easeInOutSine'

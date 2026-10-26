@@ -1,0 +1,78 @@
+// Cinematic Engine: the reusable scene engine (modid cinematicengine, package com.groid.cine). Depends on Forge alone; any mod films with it.
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle'
+}
+
+version = engine_version
+group = engine_group_id
+base { archivesName = engine_mod_id }
+
+apply from: rootProject.file('gradle/forge-common.gradle')
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            // the engine alone, no Groid World, in its own run folder: ./gradlew runEngineClient (named apart, so ./gradlew runClient is Groid World's)
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', ''
+            property 'forge.logging.console.level', 'info'
+            args '-mixin.config=cinematicengine.mixins.json'
+            mods { "${engine_mod_id}" { source sourceSets.main } }
+        }
+        client { taskName 'runEngineClient' }
+        server {
+            taskName 'runEngineServer'
+            args '--nogui'
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // a player actor's weapon swings (fx/ActorSwing; used only when Player Animator is installed)
+    compileOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            engine_mod_id          : engine_mod_id,
+            engine_mod_name        : engine_mod_name,
+            engine_version         : engine_version,
+            mod_authors            : mod_authors,
+            engine_description     : engine_description,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : engine_mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_authors,
+                'MixinConfigs'          : 'cinematicengine.mixins.json',
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}

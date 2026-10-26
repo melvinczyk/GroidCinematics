@@ -16,7 +16,10 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 | *(none)* / `config` | the operator's settings screen: every setting and every move's damage, changed while the game runs | `core/config/ConfigSync` (server), `core/config/client/ConfigScreen` |
 | `moves set <move> <percent>` / `clear <move>` / `list [prefix]` / `reload` | move damage by command (tab completes the moves), saved to `config/groidcinematics-moves.json` | `gear/armor/power/MoveDamage` |
 | `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded; whether idle bosses do it themselves after 10 minutes | `core/command/BossReset` |
-| `scene stop` / `scene list` | stop / list every running scene | `CineCommand` |
+| `scene list` / `scene stop [id]` | list / stop running scenes (all, or one) | engine `command/SceneCommands`, mounted by `CineCommand` |
+| `scene pause\|resume [id]`, `scene step [ticks] [id]`, `scene seek <tick> [id]` | hold a scene's clock, run it on a few ticks, jump it ahead (never back) | `SceneCommands` |
+| `scene view <id> [players]` | watch a running scene from anywhere (ferried to it and home after) | `SceneCommands` |
+| `scene debug [overlay\|director\|off]` | the scene overlay; the director's view (walk the set, the camera drawn with its path) | `SceneCommands`, `CineDebug` |
 | `<boss> ...` | each boss's scenes and fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
 | `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |
 | `helvar ...` | Helvar's voice and bodies: `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `soulrider [near\|far]`, `palerider [near]`, `knight`, `omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |

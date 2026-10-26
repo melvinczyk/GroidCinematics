@@ -20,7 +20,7 @@ import soundfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, 'run', 'screenshots')
 LOG = os.path.join(ROOT, 'run', 'logs', 'latest.log')
-VOICE = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/sounds/voice')
+VOICE = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/sounds/voice')
 SR = 44100
 
 

@@ -39,7 +39,7 @@ from scipy import signal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+ASSETS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics')
 SR = 44100
 
 LINES = {
@@ -102,16 +102,23 @@ LINES = {
     'helvar': {
         # The Ledger (the intro). On his throne, a captive soul in his hand, his ledger open: counting his dead
         'hold': 'Hold still.',
-        'farmer': 'A farmer of the river village. My army took his village three nights ago.',
+        'farmer': 'A farmer of the river village. Taken three nights ago.',
         'entered': 'Entered.',
         'orion': 'Orion, the Paladin. Mine.',
+        # the player has killed both (the user, 2026-10-26): his prisoners, chained for the wars they fought against him; gone from his book
+        'x_freed': 'The Enforcer and the Paladin... are gone from my ledger.',
         'champion': 'The Champion of the Lich Prison. Mine.',
         'scylla': 'Scylla of the sea. She sold me her soul to keep the Leviathan asleep. Mine.',
         # a challenger's corpse walks in: the thrown sword
         'another': 'Another one.',
+        # he looks down the hall at you: he knew you were coming (the user, 2026-10-26: "he was expecting us... he's been watching us");
+        # how he watches is canon: the Sanctums' candles are his, and every undead's soul goes to him (lore bible 6.2, II.6.3)
+        'i_there': 'There you are. I have been expecting you.',
+        'i_candles': 'Every candle you lit in my Sanctums... I felt it.',
+        'i_name': 'Every one of my dead you cut down came home to me... and told me your name.',
         # down from the throne, walking at you
-        'you': 'So. You are the one who carries my scrolls... the one my army was sent to find. You are not in my ledger. Yet.',
-        'iam': 'I am Helvar. I was a knight of the Builders, the great cities that ruled this world long before you.',
+        'you': 'You carry my scrolls. My army was sent to find you.',
+        'iam': 'I am Helvar, a knight of the Builders, the cities that ruled this world before you.',
         'azazel': 'Our teacher was Azazel. He showed the cities how to tear the power out of the world, and hold it in stone.',
         'gift': 'To me, he gave a greater gift. I can hold a soul inside its body... and never let it leave.',
         'ignis': 'With it, I took the Nether. Its king, Ignis, crawled home broken from his war on your world... and I put him in chains.',
@@ -125,6 +132,8 @@ LINES = {
         # Not Yet (his first life ends)
         'notyet': 'Not yet.',
         'souls': 'O souls... become my flames once more.',
+        # the ledger opened: every soul in it let out, into him
+        'x_release': 'Every soul I have ever taken... come back to me.',
         'nothing': 'I told you. Nothing that comes to me ever leaves.',
         # Entered (his death)
         'felt': 'So. This is what they felt.',
@@ -416,8 +425,10 @@ VOICES = {
     # "ehhh" before a pause (the user, 2026-10-14), so the burst before the pause is always cut, see clone_boss.
     # lufs -14.5: between the Oct-14 lines (about -17, built without pyloudnorm: peak 0.7) and -12, which was too loud (the user, 2026-10-18)
     'azazel': dict(engine='clone', raw=True, lufs=-14.5, ceiling=0.9, tail=0.04, takes=4, one_container=True, filler=True),
-    # his word to Helvar as he dies (h_*): the same cloned voice, made spectral: a ghost of it, doubled at ghostly intervals, in a long cold void
-    'azazel:h_': dict(spectral=True, lufs=-11.0, ceiling=0.9, tail=0.05),
+    # his words in Helvar's scenes (h_*): a spectral being, heavy echo and a long reverb (the user, 2026-10-26), but nothing BEFORE the words:
+    # the old reversed-echo swell made him start seconds late (swell=False); the echoes and the hall ring on after each line instead
+    # (2026-10-26 again: "too much echo and reverb, too loud": a short room and one faint echo, quieter)
+    'azazel:h_': dict(spectral=True, swell=False, lufs=-15.0, ceiling=0.8, tail=0.05, room=(1.4, 0.22), echoes=((0.28, 0.12),)),
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
     # c_ the CURSE speaking through him, strongly deepened and distorted; f_ the freed ghost at death, the clone untouched
     'paladin': dict(engine='clone', one_container=True, takes=3, pitch=-1.0, sub=0.12, drive=1.3, room=(2.2, 0.16), air=0.0),
@@ -593,10 +604,11 @@ MOOD = {
     },
     'helvar': {
         'hold': 'menace', 'farmer': 'read', 'entered': 'menace', 'orion': 'read', 'champion': 'read', 'scylla': 'read',
-        'another': 'menace', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
+        'another': 'menace', 'i_there': 'menace', 'i_candles': 'grave', 'i_name': 'grave', 'you': 'menace', 'iam': 'grave', 'azazel': 'memory', 'gift': 'grave', 'ignis': 'memory',
         'warden': 'grave', 'kingdom': 'grave', 'ward_rise': 'power', 'throne': 'menace', 'rest': 'menace',
         'notyet': 'weak', 'souls': 'power', 'nothing': 'menace', 'p_gate': 'menace',
         'felt': 'weak', 'master': 'weak',
+        'x_freed': 'h_villain', 'x_release': 'power',
         'x_rise': 'menace', 'x_kingdom': 'h_rage', 'x_ledger': 'h_break',
         'v_warn1': 'h_villain', 'v_warn2': 'h_villain', 'v_warn3': 'h_villain', 'v_claim1': 'h_villain', 'v_claim2': 'h_villain',
         'w_dead': 'h_villain', 'w_gate': 'h_villain', 'w_cold': 'h_villain', 'w_wisps': 'h_dry', 'w_allow': 'h_dry', 'w_see': 'h_villain',
@@ -746,15 +758,8 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 # takes per line: few (each is Modal GPU time); GROIDCINE_TAKES=n for a line that will not come right (or --more)
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
-PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 11, ('maledictus', 'b_kill1'): 0, ('helvar', 'w_dead'): 8, ('helvar', 'w_allow'): 8,
-          # helvar, 2026-10-14: the takes large-v3 Whisper hears said to the end of the last word, not stopped inside it
-          ('helvar', 'hold'): 5, ('helvar', 'x_rise'): 1, ('helvar', 'felt'): 0, ('helvar', 'souls'): 3, ('helvar', 'ward_rise'): 0,
-          ('helvar', 'master'): 0, ('helvar', 'w_see'): 7, ('helvar', 'v_warn1'): 12,
-          # the Paladin's End, 2026-10-18: takes that die away, not stopped dead in their last word (the user: cut off)
-          ('helvar', 'w_killed'): 6, ('helvar', 'w_next'): 6, ('helvar', 'w_castle'): 2,
-          ('helvar', 'b_hurt1'): 6, ('helvar', 'b_hurt2'): 5, ('helvar', 'b_hurt3'): 3, ('helvar', 'b_idle1'): 2, ('helvar', 'b_idle2'): 4,
-          ('helvar', 'b_idle3'): 2, ('helvar', 'b_idle4'): 0, ('helvar', 'b_kill1'): 1, ('helvar', 'b_kill2'): 5, ('helvar', 'b_kill3'): 0,
-          ('helvar', 'b_low1'): 2, ('helvar', 'b_low2'): 0}
+# (Helvar's old pins went with his re-take, 2026-10-26: every line of his padded, see PAD_ALL)
+PICKED = {('azazel', 'give'): 0, ('helvar', 'i_there'): 1, ('paimon', 's_take'): 0, ('maledictus', 'b_kill1'): 0}
 
 
 # The clone stops dead inside the last sound of a line, whatever it is told (2026-10-24: every take of the opening's lines, and the older
@@ -762,11 +767,15 @@ PICKED = {('azazel', 'give'): 0, ('paimon', 's_take'): 0, ('helvar', 'orion'): 1
 # the pad; Whisper's word times say where the line's own last word ends, and the take is cut in the quiet before the pad (cut_pad).
 # Every new line goes in here.
 PAD = ' Hmm.'
-PADDED = {'helvar': {'g_done', 'g_near', 'g_god'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
+PADDED = {'helvar': {'g_done', 'g_near', 'g_god', 'i_there', 'i_candles', 'i_name'}, 'azazel': {'h_fool', 'h_gate'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
+
+
+# every line of these is padded (the user, 2026-10-26: "make very sure that all of Helvar's lines do NOT cut off at the end")
+PAD_ALL = {'helvar'}
 
 
 def padded(boss, line):
-    return line in PADDED.get(boss, ())
+    return boss in PAD_ALL or line in PADDED.get(boss, ())
 
 
 def unpad_heard(boss, line, heard):
@@ -1148,18 +1157,26 @@ def treat_spectral(y, v):
     b, a = signal.butter(2, 8000 / (sr / 2), 'low')
     voice = signal.lfilter(b, a, voice)
     voice = voice / (np.max(np.abs(voice)) + 1e-9)
-    ir = impulse(3.2, seed=23) if sr == SR else impulse_sr(3.2, sr)
-    pre = signal.fftconvolve(voice[::-1], ir)[:len(voice) + len(ir)][::-1]
-    pre = pre / (np.max(np.abs(pre)) + 1e-9)
-    voice = np.concatenate([pre[:len(pre) - len(voice)] * 0.25, voice + 0.2 * pre[len(pre) - len(voice):]])
-    seconds, wet = 3.5, 0.32
+    if v.get('swell', True):
+        ir = impulse(3.2, seed=23) if sr == SR else impulse_sr(3.2, sr)
+        pre = signal.fftconvolve(voice[::-1], ir)[:len(voice) + len(ir)][::-1]
+        pre = pre / (np.max(np.abs(pre)) + 1e-9)
+        voice = np.concatenate([pre[:len(pre) - len(voice)] * 0.25, voice + 0.2 * pre[len(pre) - len(voice):]])
+    seconds, wet = v.get('room', (3.5, 0.32))
+    speech = len(voice)
     dry = np.concatenate([voice, np.zeros(int(seconds * sr))])
+    # echoes: the words thrown back after themselves, each fainter and darker, as from a great empty place
+    for d, g in v.get('echoes', ()):
+        k = int(d * sr)
+        b2, a2 = signal.butter(2, 3500 / (sr / 2), 'low')
+        e = signal.lfilter(b2, a2, voice) * g
+        dry[k:k + len(e)] += e[:max(0, len(dry) - k)]
     ir = impulse(seconds) if sr == SR else impulse_sr(seconds, sr)
     rev = signal.fftconvolve(dry, ir)[:len(dry)]
     rev = rev / (np.max(np.abs(rev)) + 1e-9) * np.max(np.abs(dry))
     out = (1 - wet) * dry + wet * rev
     out = loud(out, sr, v.get('lufs', -11.0), v.get('ceiling', 0.9))
-    return out, len(voice)
+    return out, speech
 
 
 def treat_true(y):
@@ -1320,6 +1337,10 @@ def trim(y, sr, floor_db=-50, lead=0.04, tail=0.4):
     return out
 
 
+# lines a one-container call takes at once (about 40 s a take on an L4: 20 lines of 3 takes is ~40 min, inside the hour's timeout)
+ONE_CHUNK = 20
+
+
 def clone_modal(boss, lines, meta, meta_path):
     """Takes on Modal (tools/voice_modal.py, Papon's app): ONE container for every line (the models load once; cost comes before speed),
     TAKES takes each, Whisper and the speaker match done there. Default; GROIDCINE_LOCAL=1 uses this machine's GPU instead."""
@@ -1345,7 +1366,12 @@ def clone_modal(boss, lines, meta, meta_path):
     print('cloning %d lines x %d takes on Modal (%s), %d containers' % (len(batch), takes, voice_modal.GPU, 1 if one else len(batch)), flush=True)
     with modal.enable_output(), voice_modal.app.run():
         # one container for every line loads the models once (cheapest); one a line is fastest
-        results = [voice_modal.clone.remote(refs, batch, takes)] if one else voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [takes] * len(batch))
+        # (one container, chunked: a call is cut off at the function's timeout, an hour, and returns nothing until it ends; 93 lines in one call
+        # ran out at 2026-10-26 and lost every take, so a chunk of lines a call, each saved as it comes back)
+        chunks = [batch[i:i + ONE_CHUNK] for i in range(0, len(batch), ONE_CHUNK)]
+        n = takes                                   # (the loop below rebinds `takes`; the lazy calls must not see it)
+        results = (voice_modal.clone.remote(refs, ch, n) for ch in chunks) if one \
+            else voice_modal.clone.map([refs] * len(batch), [[b] for b in batch], [takes] * len(batch))
         for result in results:
             for line, takes in result.items():
                 seed0 = next(b['seed0'] for b in batch if b['id'] == line)

@@ -4,7 +4,7 @@ red, as his second phase burns them, and the faces lit full bright.
 
   python tools/gen_paladin_blade.py
 
-Writes (under src/main/resources/assets/groidcinematics/):
+Writes (under GroidWorld/src/main/resources/assets/groidcinematics/):
   textures/item/weapon/soul_great_sword_omen.png(.mcmeta)   the mod's own animated texture, blues turned to reds
   models/item/weapon/soul_great_sword_omen.json             the mod's own 3D model on it, every face emissive
   models/item/weapon/soul_great_sword.json                  the steel-and-blue form: the mod's own model, as it is

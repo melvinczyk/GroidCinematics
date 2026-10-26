@@ -24,7 +24,7 @@ BFB = 'assets/block_factorys_bosses/'
 GEO = BFB + 'geo/entity/knight_boss.geo.json'
 TEX = BFB + 'textures/entity/knight_boss.png'
 ANIM = BFB + 'anim_bosses_rise/entity/knight_boss.animation.json'
-OURS = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics/animations/helvar_cine.json').replace('\\', '/')
+OURS = os.path.join(ROOT, 'GroidWorld/src/main/resources/assets/groidcinematics/animations/helvar_cine.json').replace('\\', '/')
 
 
 def extract():
@@ -51,7 +51,8 @@ def load_file(path):
 
 def open_helvar():
     extract()
-    if not os.environ.get('BB_KEEP'):
+    # open projects are left alone (closing them can lose unsaved work); BB_CLOSE=1 closes them first
+    if os.environ.get('BB_CLOSE'):
         ev('ModelProject.all.slice().forEach(p => { try { p.close(true); } catch (e) {} }); true')
     print(bb_mcp.tool('create_project', {'name': 'helvar', 'format': 'geckolib_model'}).splitlines()[0])
     bb_mcp.tool('from_geo_json', {'geojson': os.path.join(CACHE, GEO).replace('\\', '/')})
@@ -83,8 +84,12 @@ def shot(vid, pos, target):
 
 
 def pose(name, t):
-    ev('Animation.all.forEach(a => { a.playing = false; }); var a = Animation.all.find(a => a.name == %s); '
-       'if (!a) throw "no animation " + %s; a.select(); Timeline.setTime(%f); Animator.preview(); true'
+    # in Animate mode: in Edit mode the frame is drawn in its rest pose again before the screenshot (only t=0 of some clips came out)
+    ev('if (Modes.selected.id != "animate") Modes.options.animate.select(); '
+       'Animation.all.forEach(a => { a.playing = false; }); var a = Animation.all.find(a => a.name == %s); '
+       'if (!a) throw "no animation " + %s; var o = Animation.all.find(x => x != a); if (o) o.select(); '
+       # (a clip selected again is drawn in its rest pose: another one first)
+       'a.select(); Timeline.setTime(%f); Animator.preview(); true'
        % (json.dumps(name), json.dumps(name), t))
 
 

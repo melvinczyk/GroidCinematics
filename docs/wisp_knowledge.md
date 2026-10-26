@@ -1,6 +1,6 @@
 # What the Wisp knows (data files)
 
-All under `src/main/resources/assets/groidcinematics/qa/`, parsed by `WispQA` (Q&A pools) and `WispKnow` (worn/held items, nearby mobs, dimensions). Edit text, not code.
+All under `GroidWorld/src/main/resources/assets/groidcinematics/qa/`, parsed by `WispQA` (Q&A pools) and `WispKnow` (worn/held items, nearby mobs, dimensions). Edit text, not code.
 
 - `wisp_qa_*.txt`: `=pool`, `?` question, `n:`/`s:`/`k:` answers (neutral / annoyed / adores). Matching is by rare shared words; every pool's subject words also get ~50 generic "tell me about X / what's the deal with X" forms at load, only for the pool named for the subject (e.g. who_is_azazel), so files do not spell those out. ~2,900 questions in ~600 pools, ~190 KB, about 65 KB gzipped, plus what the jar compresses.
 - `wisp_items.txt`: `=group`, `@ wear|hold|any`, `~ id fragment`, `n:/s:/k:`. Spoken once per group per player per game hour and a half, through `remarkAs(quips)`.

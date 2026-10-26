@@ -1,0 +1,192 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''
+${mod_description}
+'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The scene engine every cutscene runs on (a separate jar, cinematicengine-<version>.jar).
+[[dependencies.${mod_id}]]
+    modId="${engine_mod_id}"
+    mandatory=true
+    versionRange="${engine_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+# Each boss mod is optional: its scenes load only when it is installed (com.groid.cinematics.<mod>.*).
+# AFTER: our Ignis renderer must be registered after Cataclysm's, so it replaces it.
+[[dependencies.${mod_id}]]
+    modId="cataclysm"
+    mandatory=false
+    versionRange="[3.31,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Immortal (EEEAB's Mobs).
+[[dependencies.${mod_id}]]
+    modId="eeeabsmobs"
+    mandatory=false
+    versionRange="[1.20.1-0.98,)"
+
+
+# The Luxtructosaurus (Alex's Caves).
+[[dependencies.${mod_id}]]
+    modId="alexscaves"
+    mandatory=false
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Dagonzilla, the Mythic Titan (Ben's Titans).
+[[dependencies.${mod_id}]]
+    modId="benstitans"
+    mandatory=false
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Divine Chariot's scenes (Cult of Azazel).
+[[dependencies.${mod_id}]]
+    modId="netherman"
+    mandatory=false
+    versionRange="[1.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Roaring Knight's scene.
+[[dependencies.${mod_id}]]
+    modId="roaring"
+    mandatory=false
+    versionRange="[0.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Helvar's scenes (AFTER: our Helvar renderer replaces Block Factory's).
+[[dependencies.${mod_id}]]
+    modId="block_factorys_bosses"
+    mandatory=false
+    versionRange="[2.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Fairkeepers, Boros and Ouros (Dungeon Now Loading).
+[[dependencies.${mod_id}]]
+    modId="dungeonnowloading"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Helvar's host: his castle's soldiers drawn with GeckoLib, and the Mutant Soul Zombie (Mutant Monsters).
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=false
+    versionRange="[4,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mutantmonsters"
+    mandatory=false
+    versionRange="[8,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mutantmore"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Simply Swords: its runic powers on the boss weapons.
+[[dependencies.${mod_id}]]
+    modId="simplyswords"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Hierophant: Illage and Spillage's Spiritcaller, wearing the Cult's body (compat/illage).
+[[dependencies.${mod_id}]]
+    modId="illageandspillage"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Obliterator (Legendary Monsters).
+[[dependencies.${mod_id}]]
+    modId="legendary_monsters"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Hadean Enforcer's scenes (Hadean Breathe, on the vzling library).
+[[dependencies.${mod_id}]]
+    modId="hadean_breathe"
+    mandatory=false
+    versionRange="[0.25,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Treacherous Candle in the Hadean Enforcer's Last Oath (Jaden's Nether Expansion): drawn as the real block when it is installed.
+[[dependencies.${mod_id}]]
+    modId="netherexp"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+# Majrusz's Difficulty: our lang overrides (stage omens) must win over its own.
+[[dependencies.${mod_id}]]
+    modId="majruszsdifficulty"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Apotheosis: our affix-name lang overrides must win over its own.
+[[dependencies.${mod_id}]]
+    modId="apotheosis"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Player Animator: how the armor powers move the wearer (without it the powers still work, unanimated).
+[[dependencies.${mod_id}]]
+    modId="playeranimator"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Simple Voice Chat: the Wisp hears what players say on voice chat (server side), when it is installed and a speech model is set up.
+[[dependencies.${mod_id}]]
+    modId="voicechat"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="SERVER"
