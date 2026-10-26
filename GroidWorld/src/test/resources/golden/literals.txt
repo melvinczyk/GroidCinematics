@@ -1,12 +1,13 @@
-503	
-1	\n                        {"melvin0czyk":{"uuid":"0c4f1d0e-0000-4000-8000-000000000001"},"Zerobarbecue117":{"uuid":"0c4f1d0e-0000-4000-8000-000000000002"}}
-1	\n                        {"minecraft:husk":[\n                          {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n                          {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}}],\n                         "minecraft:zombie":[\n                          {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
+506	
+1	\n                        {"melvin0czyk":{"uuid":"0c4f1d0e-0000-4000-8000-000000000001"},"Zerobarbecue117":{"uuid":"0c4f1d0e-0000-4000-8000-000000000002"},\n                         "Steve_Q":{"uuid":"0c4f1d0e-0000-4000-8000-000000000003"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
+1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"Steve_Q","durationMs":120500,"participants":{"Steve_Q":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 631	 
-9	  
+10	  
 1	    
 1	          
 1	   (got 
 3	   (wanted 
+1	   Damage 
 1	  '
 1	  (not addressed: it would ignore this without 'wisp')
 12	  ->  
@@ -230,6 +231,7 @@
 1	 day ago
 2	 days ago
 1	 dealt with. I'd cheer, if cheering counted.
+2	 defeated
 1	 defeated 
 1	 deliveries named the right one
 1	 depth 
@@ -548,7 +550,7 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-17	#
+18	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 3	#GIB#
@@ -572,6 +574,7 @@
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
 6	%.1f
 1	%.1f %.1f %.1f
+1	%.1f%%
 7	%.2f
 2	%.2f %.2f %.2f %.1f
 1	%.4f
@@ -842,6 +845,7 @@
 1	, worldFrames=
 1	, your 
 1	,:!;
+3	,\\n{\\"time\\":\\"
 2	,limit=1]
 2	,limit=1] eyes
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
@@ -968,7 +972,7 @@
 1	.part
 4	.passive
 1	.pdb
-93	.png
+94	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1016,6 +1020,7 @@
 1	0+$
 1	0.44
 1	0.56
+1	00:00:000
 1	01_name
 1	01_purple
 1	01_think_me
@@ -1376,6 +1381,7 @@
 1	Affixes: 
 1	Afflicted: 
 2	After Helvar
+1	After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \\"Soloed\\" for a solo.
 2	After the Enforcer
 1	After what you said? Cute.
 1	Again. Of course.
@@ -1676,6 +1682,7 @@
 2	Damage caps
 1	Damage caps > 
 1	Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.
+1	Damage dealt
 2	Damage scaling
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 1	Dark Slash
@@ -1852,6 +1859,7 @@
 1	Fetching
 1	Fetching 
 1	Fetching.
+1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
 1	Fills in the command; press enter to clear the whole list
 1	Final Cut
@@ -3559,6 +3567,7 @@
 1	SLAIN ............ ENDER DRAGON
 1	SLAM
 1	SLASH
+1	SOLOED
 1	SOURCE ........... ???
 1	SPEAR
 1	STABILITY
@@ -4160,6 +4169,7 @@
 1	Ticks per heat while seen
 1	Tidying you out. Books with books, ores with ores.
 1	Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
+1	Time 
 1	Time to 
 1	Time's up!
 1	Timer
@@ -4666,7 +4676,7 @@
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
-1	[autoshot] solo files: {}
+2	[autoshot] solo files: {}
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the altar spot {} {} {} is {}
@@ -4860,6 +4870,9 @@
 1	[wisp] {}
 6	\\"
 1	\\" 
+2	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
+2	\\":{\\"damage\\":100,\\"share\\":1.0}}}
+1	\\":{\\"damage\\":43.2,\\"share\\":0.432},\\"melvin0czyk\\":{\\"damage\\":56.8,\\"share\\":0.568}}}
 1	\\"; the player must be online)
 3	\\\\.
 1	\\\\.$
@@ -5080,6 +5093,7 @@
 1	aNormal
 2	aPosition
 1	aUv
+2	a\\",\\"finisher\\":\\"
 1	a_boss_roster.js
 2	a_come
 2	a_crack
@@ -5627,6 +5641,7 @@
 1	azure_bluet
 2	b
 1	b:
+1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":184007,\\"participants\\":{\\"
 1	b_hurt
 1	b_idle
 1	b_kill
@@ -7555,6 +7570,8 @@
 2	fifty
 8	fight
 1	fight me
+1	fightResults
+1	fight_result
 1	fighter
 1	fighters
 1	fighting
@@ -7581,7 +7598,7 @@
 14	find
 1	find 
 1	fine
-3	finisher
+6	finisher
 8	fire
 1	fire king
 1	fire_aspect
@@ -8260,6 +8277,7 @@
 1	groid_helvar_souls
 2	groid_kept
 1	groid_ladder_awake
+2	groid_last_hit
 1	groid_ledger
 1	groid_pursuer
 1	groid_rider
@@ -9356,7 +9374,6 @@
 1	kill @e[type=netherman:azazel_human]
 1	kill @e[type=netherman:believer_villager]
 1	kill @e[type=netherman:guardian]
-1	kill @e[type=zombie]
 1	kill count
 1	kill:
 4	killer
@@ -10962,7 +10979,7 @@
 1	paradox
 2	park
 1	parryTicks
-2	participants
+4	participants
 1	party
 2	pas
 5	pass
@@ -11824,7 +11841,7 @@
 4	shake_off
 1	shalker
 2	shardfall
-3	share
+4	share
 1	sharpness
 1	shawty
 1	she
@@ -11982,9 +11999,13 @@
 1	soloFile
 1	soloHud
 1	solo_board
-1	solo_far_none.png
-1	solo_husk_near.png
-1	solo_zombie_none.png
+1	solo_fight_end.png
+1	solo_fight_hidden.png
+1	solo_fight_start
+1	solo_idle_none.png
+1	solo_result_group.png
+1	solo_result_none_yet.png
+1	solo_result_soloed.png
 10	some
 2	somebody
 5	someone
@@ -12304,7 +12325,7 @@
 2	summon husk 
 2	summon husk -2.5 -60 3.5 
 2	summon husk 2.5 -60 4.5 
-2	summon husk 6 -60 0.5 
+1	summon husk 6 -60 0.5 
 1	summon item 
 2	summon legendary_monsters:posessed_paladin 
 1	summon legendary_monsters:posessed_paladin 0.5 -60 12.5 {ForgeData:{GroidCineWoken:1b}}
@@ -12346,7 +12367,6 @@
 2	summon netherman:azazel 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
-1	summon zombie 6 -60 0.5 
 7	summonerscrolls
 1	summonerscrolls:husk_summon
 1	summonerscrolls:skeleton_summon
@@ -12812,7 +12832,7 @@
 1	tier_fed_up
 1	tier_hurt
 1	tilt_
-8	time
+10	time
 2	time set 13000
 1	time set 23990
 4	time set 6000
@@ -12937,7 +12957,7 @@
 2	tp @s 0.5 -60 -14.5 0 5
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 0.5 -60 -70
-8	tp @s 0.5 -60 0.5 -90 0
+7	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
@@ -12973,7 +12993,6 @@
 1	tp @s 17.5 -56 6.5 facing 8.5 -55 0.5
 1	tp @s 18.5 -56 0.5 facing 8.5 -58 0.5
 1	tp @s 18.5 -56 4.5 facing entity 
-1	tp @s 200 -60 0.5
 1	tp @s 21.5 -59 6.5 facing entity 
 1	tp @s 22.5 -55 -12.5 facing entity @e[type=groidcinematics:gilded_occultore,limit=1] eyes
 1	tp @s 22.5 -55 0.5 facing 8.5 -57 0.5
@@ -14393,7 +14412,7 @@
 1	{you} would have done it twice.
 1	{you} would never. {you} says thank you.
 1	{zone}
-25	|
+26	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?

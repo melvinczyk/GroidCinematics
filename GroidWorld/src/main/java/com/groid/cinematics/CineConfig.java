@@ -11,6 +11,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
     public static final ForgeConfigSpec.BooleanValue SOLO_HUD;
     public static final ForgeConfigSpec.ConfigValue<String> SOLO_FILE;
+    public static final ForgeConfigSpec.BooleanValue FIGHT_RESULTS;
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
     public static final ForgeConfigSpec.DoubleValue ROGUE_CHANCE;
     public static final ForgeConfigSpec.DoubleValue HOST_CHANCE;
@@ -335,6 +336,8 @@ public final class CineConfig {
         SOLO_HUD = b.comment("Near a boss someone has soloed, show \"Soloed by\" with their faces and names top left.").define("soloHud", true);
         SOLO_FILE = b.comment("The pack's fight log, relative to the game directory. boss_kills.json beside it gives the soloists' uuids.")
                 .define("soloFile", "kubejs/exported/boss_fights.json");
+        FIGHT_RESULTS = b.comment("After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \"Soloed\" for a solo.")
+                .define("fightResults", true);
         b.pop();
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
