@@ -256,8 +256,8 @@ public final class CineConfig {
         b.pop();
         b.push("eeeabsmobs");
         IMMORTAL = b.comment("The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).").define("immortal", true);
-        REALM_WARDEN = b.comment("The Realm Warden: the Warden Wakes (a dormant one woken in its ruin, or one that comes into the world awake, when a player first comes near).").define("realm_warden", true);
-        REALM_WARDEN_FIGHT = b.comment("The Realm Warden's new moves between its own: Surge Lance, Overcharge, Conduction Mark, Booster Rush, Missile Rain (stronger in its second phase).").define("realm_warden_fight", true);
+        REALM_WARDEN = b.comment("The Realm Warden's scenes: its waking (a dormant one woken in its ruin, or one that comes into the world awake, when a player first comes near), Overload (its second phase: it breaks down and gets back up red) and its death (its body bursts apart and goes dark).").define("realm_warden", true);
+        REALM_WARDEN_FIGHT = b.comment("The Realm Warden's combos of new moves between its own: Booster Dash, Arc Beam, Chain Lightning, EMP Bomb, Overcharge, Tesla Lines, Missile Rain; overloaded (its second phase) all red, harder, and Supernova, Collapsing Stars and Red Eruption.").define("realm_warden_fight", true);
         b.pop();
         b.push("alexscaves");
         LUXTRUCTOSAURUS = b.comment("The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).").define("luxtructosaurus", true);

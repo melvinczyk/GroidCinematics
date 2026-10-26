@@ -184,6 +184,8 @@ public final class CineNetwork {
             b.writeVarInt(m.ready());
             b.writeVarInt(m.total());
         }, b -> new SkipVotes(b.readVarInt(), b.readVarInt(), b.readVarInt()), SkipVotes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(41, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg.class, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::encode,
+                com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::decode, com.groid.cinematics.compat.eeeab.realm.RealmFx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());

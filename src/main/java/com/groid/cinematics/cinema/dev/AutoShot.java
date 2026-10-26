@@ -68,10 +68,7 @@ public final class AutoShot {
             world = "titan_flat";
             flat = true;
         }
-        if (MODE.equals("realm")) {          // the Realm Warden's waking and moves: a superflat world of its own
-            world = "realm_flat";
-            flat = true;
-        }
+        if (MODE.equals("realm")) world = "realm_ruins";   // the Realm Warden in its own arena: a normal world, its Coreforge Ruins placed whole
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
