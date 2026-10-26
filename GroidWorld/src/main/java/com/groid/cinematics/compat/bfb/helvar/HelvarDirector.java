@@ -356,6 +356,8 @@ public final class HelvarDirector {
                 h.getPersistentData().remove(HELD);
             }
         }, () -> {
+            // he is Entered: each player there has a moment with their wisp
+            if (fin) com.groid.cinematics.wisp.WispFarewell.startNear(level, at, 64);
             if (h.isRemoved()) return;
             release(h, false);
             Player p = level.getNearestPlayer(h, 48);

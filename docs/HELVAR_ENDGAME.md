@@ -190,3 +190,13 @@ health in the log).
   up off the floor and reaches for the ledger (no jitter); the camera goes in on the page, a full page of names struck through one by one,
   each letting a soul out. Drawn tubes/cones/pillars replaced by real particles (`client/ModFx`: Nether Expansion's soul embers and clouds,
   red smoke). His death burst is 90 blue spirits, no fire. Every spirit is soul-blue.
+
+**2026-10-26 (second pass).** Intro: 22 ticks of breath (`Intro.BREATH`) between his opening lines through Ignis (a bank's length stops
+where the voice drops; the tails ran the sentences together). Titles: Not Yet is HELVAR / The Unburied; the Echo is ECHO OF HELVAR /
+Final Memory. Music: his enraged phase (3) plays the war half (it fell silent). The Echo rises: "Rise" is one take from far under the floor;
+then a dead silence; his eyes open in the black (drawn in the hud, the shot looks straight at them); the castle shakes harder and harder
+(rock, chains, dust from above, the bell); 14 pillars of souls burst up through the hall, souls exploding between them; the ball; the burst
+is a pillar of soul fire out of his circle as high as the hall. Entered's vision is a small soul sand valley (`client/NetherVision`: soul
+sand and soil, fossil ribs, basalt, soul fires, a cold blue sky), the march shorter. Azazel's `h_you` keeps its "And you..." (the filler
+cut took it: `KEEP_LEAD`). After Entered, each player there gets the Wisp's farewell (`wisp/WispFarewell`, `/groid helvar farewell`): it
+thanks them, says goodbye and goes up into the dark, and comes back: it was never leaving.

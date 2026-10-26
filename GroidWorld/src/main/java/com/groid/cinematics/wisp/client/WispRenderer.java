@@ -410,6 +410,7 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
 
     public static void register(IEventBus modBus) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WispRenderer::bubbles);
+        com.groid.cine.client.ClientScenes.register(com.groid.cinematics.wisp.WispFarewell.KEY, WispFarewellScript::new);
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> e.registerLayerDefinition(LAYER, Model::layer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(HostEntities.WISP.get(), WispRenderer::new));
     }

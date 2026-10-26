@@ -392,6 +392,14 @@ public final class Wisp extends PathfinderMob {
         diveSpeed = speed;
     }
 
+    /** Where a scene holds it (WispFarewell), or null: it keeps there, does nothing of its own, and does not leave. */
+    @org.jetbrains.annotations.Nullable private Vec3 heldAt;
+
+    public void hold(@org.jetbrains.annotations.Nullable Vec3 at) {
+        heldAt = at;
+        if (at != null) stay(20 * 30);
+    }
+
     public boolean leaving() {
         return entityData.get(LEAVING) > 0;
     }
@@ -562,6 +570,12 @@ public final class Wisp extends PathfinderMob {
             return;
         }
         if (p == null) return;
+        if (heldAt != null) {
+            setDeltaMovement(Vec3.ZERO);
+            setPos(heldAt.x, heldAt.y, heldAt.z);
+            lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.getEyePosition());
+            return;
+        }
         if (tickCount % 40 == 0 && p instanceof net.minecraft.server.level.ServerPlayer sp) entityData.set(FACE, faceFor(sp));
         if (entityData.get(BATTLE) && tickCount % 3 == 0) aura(sl);
         if (task == Task.NONE || !taskStep(sl, p)) follow(sl, p);

@@ -125,7 +125,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvardeath")) {
             HelvarBeats.Death b = new HelvarBeats.Death();
             AutoShot.shots(HelvarBeats.DEATH, video ? every(b.end) : new int[]{10, b.felt + 10, b.teacher + 20, b.sink + 20, b.sink + 45, b.dark + 20, b.rise + 6, b.rise + 20,
-                    b.shake + 25, b.erupt + 12, b.ball + 30, b.ball + 70, b.burst + 2, b.burst + 16, b.burst + 34, b.face + 2, b.face + 8, b.speak + 30, b.title + 10, b.title + 40});
+                    b.still + 10, b.still + 40, b.shake + 25, b.shake + 45, b.pillars + 20, b.pillars + 55, b.erupt + 12, b.ball + 30, b.ball + 70, b.burst + 2, b.burst + 16, b.burst + 34, b.face + 2, b.face + 8, b.speak + 30, b.title + 10, b.title + 40});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groid helvar death");
                 return true;
@@ -133,9 +133,20 @@ public final class HelvarShots {
             AutoShot.waitScene(HelvarBeats.DEATH);
             AutoShot.wait(40);
         }
+        if (all || mode.equals("helvarfarewell")) {
+            int[] at = com.groid.cinematics.wisp.WispFarewell.AT;
+            AutoShot.shots(com.groid.cinematics.wisp.WispFarewell.KEY, new int[]{10, at[0] + 20, at[1] + 30, at[2] + 30, at[3] + 20, com.groid.cinematics.wisp.WispFarewell.LEAVE + 30,
+                    com.groid.cinematics.wisp.WispFarewell.GONE + 40, at[4] + 10, at[4] + 50, at[5] + 60});
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid helvar farewell");
+                return true;
+            });
+            AutoShot.waitScene(com.groid.cinematics.wisp.WispFarewell.KEY);
+            AutoShot.wait(40);
+        }
         if (all || mode.equals("helvarfinal")) {
             HelvarBeats.Death b = new HelvarBeats.Death(true);
-            AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 83, b.vision2 + 86, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 235, b.vision2 + 280,
+            AutoShot.shots(HelvarBeats.FINAL, video ? every(b.end) : new int[]{10, b.rage + 10, b.ledger + 30, b.crack + 20, b.burst + 2, b.burst + 14, b.vision2 + 20, b.vision2 + 80, b.vision2 + 83, b.vision2 + 86, b.vision2 + 118, b.vision2 + 130, b.vision2 + 142, b.vision2 + 165, b.vision2 + 195, b.vision2 + 230,
                     b.back + 20, b.omen + 70, b.eyes + 30, b.hush + 8, b.azazel + 12, b.azazel + 40, b.fool + 10, b.gate + 30, b.craft + 40, b.you + 20, b.come + 40, b.gone - 10, b.title + 10});
             AutoShot.step((mc, p) -> {
                 AutoShot.cmd(p, "groid helvar final");

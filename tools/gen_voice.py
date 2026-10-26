@@ -759,7 +759,7 @@ CHORUS = {'whisper_fall', 'wake_clerk', 'wake_seal', 'wake_tides', 'wake_sea', '
 TAKES = int(os.environ.get('GROIDCINE_TAKES', '2'))
 # takes chosen by ear over the automatic pick: (boss, line) -> take index
 # (Helvar's old pins went with his re-take, 2026-10-26: every line of his padded, see PAD_ALL)
-PICKED = {('azazel', 'give'): 0, ('helvar', 'i_there'): 1, ('paimon', 's_take'): 0, ('maledictus', 'b_kill1'): 0}
+PICKED = {('azazel', 'give'): 0, ('azazel', 'h_you'): 1, ('helvar', 'x_rise'): 5, ('helvar', 'i_there'): 1, ('paimon', 's_take'): 0, ('maledictus', 'b_kill1'): 0}
 
 
 # The clone stops dead inside the last sound of a line, whatever it is told (2026-10-24: every take of the opening's lines, and the older
@@ -767,11 +767,13 @@ PICKED = {('azazel', 'give'): 0, ('helvar', 'i_there'): 1, ('paimon', 's_take'):
 # the pad; Whisper's word times say where the line's own last word ends, and the take is cut in the quiet before the pad (cut_pad).
 # Every new line goes in here.
 PAD = ' Hmm.'
-PADDED = {'helvar': {'g_done', 'g_near', 'g_god', 'i_there', 'i_candles', 'i_name'}, 'azazel': {'h_fool', 'h_gate'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
+PADDED = {'helvar': {'g_done', 'g_near', 'g_god', 'i_there', 'i_candles', 'i_name'}, 'azazel': {'h_fool', 'h_gate', 'h_you'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
 
 
 # every line of these is padded (the user, 2026-10-26: "make very sure that all of Helvar's lines do NOT cut off at the end")
 PAD_ALL = {'helvar'}
+# lines whose short opening burst is the line's own words, never the clone's filler
+KEEP_LEAD = {('azazel', 'h_you')}
 
 
 def padded(boss, line):
@@ -1478,7 +1480,8 @@ def clone_boss(boss, only_line, redo, more, build_only, bank, out_dir):
         # clone always opens with the same breath cuts it either way: azazel's "ehhh" is folded into the first word's span by
         # Whisper, so his transcript always reads clean and this check alone never fired (the user, 2026-10-14).
         want, got = norm_words(speakable_clone(LINES[boss][line])), norm_words(heard)
-        if v.get('filler') or not (want and got and same_word(want[0], got[0])):
+        # (h_you opens on its own short words and a pause, "And you... you opened my door": the filler cut took "And you" off, the user 2026-10-26)
+        if v.get('filler') and (boss, line) not in KEEP_LEAD or not (want and got and same_word(want[0], got[0])):
             y = cut_lead_burst(y, CLONE_SR)
         if padded(boss, line):
             t0 = next(t for t in info['takes'] if t['k'] == k)

@@ -82,7 +82,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     /** The tick each marching body last stepped its legs on. */
     private static final java.util.Map<Entity, Integer> STEPPED = new java.util.WeakHashMap<>();
     /** The Nether army's march: blocks a tick, and where its front rank starts (blocks behind the stage's centre). */
-    private static final float MARCH = 0.16F, START = -30F;
+    private static final float MARCH = 0.12F, START = -16F;
 
     private final HelvarBeats.Death b;
     private final boolean fin;
@@ -117,6 +117,24 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         return c.anchor.add(0, 3.2, 0);
     }
 
+    /** Where his eyes open in the black (he is under the floor, gone): about his head's height over his place. */
+    private Vec3 echoEyes(SceneCtx c) {
+        return c.anchor.add(0, 2.9, 0);
+    }
+
+    private static final int PILLARS = 14;
+
+    /** The pillars of souls that burst up through the hall, in two rings round his circle, and when each goes up. */
+    private Vec3 pillar(SceneCtx c, int i) {
+        double an = i * 2.39996 + 0.5;
+        double r = 8 + (i % 2) * 7 + (i % 3);
+        return c.anchor.add(Math.cos(an) * r, 0.05, Math.sin(an) * r);
+    }
+
+    private int pillarT(int i) {
+        return b.pillars + i * 4;
+    }
+
     /** Where Azazel himself hangs over the place (his feet), and his mask. */
     private Vec3 azazelAt(SceneCtx c, float time) {
         double come = 1 - smooth(ramp(time, b.azazel, b.azazel + 50));
@@ -137,7 +155,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
 
     /** When the army is struck down, all of it, in one wave from the front rank back. */
     private int deathT() {
-        return b.vision + 125;
+        return b.vision + 100;
     }
 
     /** Body {@code i} (rank {@code i / 4}, file {@code i % 4}) in the Nether column: marching on until the wave takes it. */
@@ -206,8 +224,33 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     private void nether(SceneCtx c, PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time, float vis) {
         Vec3 mid = armyMid(c, time);
         Vec3 floor = new Vec3(mid.x, c.anchor.y, mid.z);
-        veil(pose, buffers, cam, floor, vis, 0x6A1A0A, 0x2A0806, 0);
+        veil(pose, buffers, cam, floor, vis, 0x14343E, 0x04121A, 0);
         if (vis >= 0.5F) NetherVision.draw(pose, buffers, cam, floor, c.front, c.right, time, vis);
+    }
+
+    /** His eyes in the black, where he went down (the shot looks straight at them, so they are the middle of the screen). */
+    @Override
+    public void hud(SceneCtx c, net.minecraft.client.gui.GuiGraphics g, int w, int h, float partial) {
+        if (fin) return;
+        float time = c.time(partial);
+        float dark = ramp(time, b.still - 6, b.still) * (1 - ramp(time, b.shake, b.shake + 30));
+        if (dark <= 0) return;
+        g.fill(0, 0, w, h, argb(dark, 0x000000));
+        float open = smooth(ramp(time, b.still + 8, b.still + 22)) * (1 - ramp(time, b.shake + 10, b.shake + 30));
+        if (open <= 0) return;
+        float grow = ramp(time, b.still, b.shake);
+        float pulse = 0.85F + 0.15F * Mth.sin(time * 0.5F);
+        int cx = w / 2, cy = h / 2;
+        int gap = (int) (h * (0.07F + 0.03F * grow)), ew = (int) (h * (0.045F + 0.02F * grow));
+        for (int s2 = -1; s2 <= 1; s2 += 2) {
+            int ex = cx + s2 * gap;
+            // a slit of white-blue fire, its bloom round it
+            for (int i = 6; i >= 0; i--) {
+                float a = open * pulse * (i == 0 ? 1F : 0.07F);
+                int bw = ew + i * ew / 6, bh = Math.max(1, (int) (ew * 0.22F * open)) + i * ew / 12;
+                g.fill(ex - bw, cy - bh, ex + bw, cy + bh, argb(a, i == 0 ? 0xE8FCFF : 0x38A8FF));
+            }
+        }
     }
 
     // ================================================================ camera (never under the floor: every eye is 1.6+ up)
@@ -242,10 +285,28 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             // nothing: black, the camera on the place he went down
             return new Shot(c.at(9, 2.5, 7), a.add(0, 0.2, 0), 58, 0, t == b.dark);
         }
+        if (t < b.still) {
+            // the voice from below: high and wide over the cracks, barely moving
+            float k = smooth((t - b.rise) / (float) (b.still - b.rise));
+            return new Shot(c.at(11 + k, -3, 7.5 - k), a.add(0, 0.2 + 0.3 * k, 0), 62, 0, t == b.rise);
+        }
+        if (t < b.shake) {
+            // his eyes, open in the black where he went down: low, creeping in on them
+            float k = smooth((t - b.still) / (float) (b.shake - b.still));
+            return new Shot(c.at(7.5 - 2.5 * k, 0.4, 1.9), echoEyes(c), 50 - 12 * k, 0, t == b.still);
+        }
+        if (t < b.pillars) {
+            // the castle shakes: high in the hall, looking down, the lens shaking harder and harder
+            float k = smooth((t - b.shake) / (float) (b.pillars - b.shake));
+            Shot sh = new Shot(c.at(15 + 2 * k, -6, 9), a.add(0, 1, 0), 68, 0, t == b.shake);
+            return com.groid.cine.client.Cam.handheld(sh, 0.1F + 0.5F * k, t);
+        }
         if (t < b.erupt) {
-            // the voice from below, the floor shaking: high and wide over the cracks
-            float k = smooth((t - b.rise) / (float) (b.erupt - b.rise));
-            return new Shot(c.at(11 + 2 * k, -3, 7.5 - 2 * k), a.add(0, 0.2 + 1.5 * k, 0), 62, 0, t == b.rise);
+            // pillars of souls up all round: low and wide, sweeping round the circle
+            float k = smooth((t - b.pillars) / (float) (b.erupt - b.pillars));
+            Vec3 dir = c.front.yRot((float) Math.toRadians(-35 + 70 * k));
+            Shot sh = new Shot(a.add(dir.scale(17)).add(0, 1.8, 0), a.add(0, 4 + 2 * k, 0), 72, 0, t == b.pillars);
+            return com.groid.cine.client.Cam.handheld(sh, 0.5F, t);
         }
         if (t < b.burst) {
             // the souls up out of the floor and into the ball: wide, the camera lifting with them
@@ -303,7 +364,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             if (t < b.vision + 55) {
                 float k = smooth((t - b.vision) / 55F);
                 // beside their way, never in it (the column marched through the lens)
-                return new Shot(c.anchor.add(c.front.scale(START + 26)).add(c.right.scale(16 - 3 * k)).add(0, 1.4, 0), mid.add(0, 0.5 + 0.2 * k, 0), 62, 0, t == b.vision).asFree();
+                return new Shot(c.anchor.add(c.front.scale(START + 18)).add(c.right.scale(11 - 2 * k)).add(0, 1.4, 0), mid.add(0, 0.5 + 0.2 * k, 0), 62, 0, t == b.vision).asFree();
             }
             if (t < d - 6) {
                 float k = smooth((t - b.vision - 55) / (float) (d - 6 - b.vision - 55));
@@ -444,7 +505,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         if (fin) tickFinal(c, t, a, rnd);
         else tickEcho(c, t, a, rnd);
         if (t == b.title) {
-            CineHud.title(new CineHud.Title(Component.translatable("cine.groidcinematics.helvar.title"),
+            CineHud.title(new CineHud.Title(Component.translatable(fin ? "cine.groidcinematics.helvar.title" : "cine.groidcinematics.helvar.echo"),
                     Component.translatable(fin ? "cine.groidcinematics.helvar.death.sub" : "cine.groidcinematics.helvar.echo.sub"), 0xBFEFFF, 0x2A5A8A, 16, 50, 26));
             CineSound.sting();
         }
@@ -469,8 +530,11 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         }
         // everything goes dark: all of it
         if (t >= b.dark && t < b.rise - 6) CineFx.fade(1F, 0.06F);
-        if (t >= b.rise - 6 && t < b.erupt) CineFx.fade(0.55F, 0.05F);
-        if (t >= b.erupt && t < b.burst) CineFx.fade(0.25F, 0.05F);
+        if (t >= b.rise - 6 && t < b.still) CineFx.fade(0.75F, 0.05F);
+        // the black where only his eyes are is the hud's own (drawn over them would hide them): see hud
+        if (t >= b.still && t < b.shake) CineFx.fade(0F, 0.2F);
+        if (t >= b.shake && t < b.pillars) CineFx.fade(0.45F, 0.03F);
+        if (t >= b.pillars && t < b.burst) CineFx.fade(0.15F, 0.05F);
         // a held breath before the burst: everything cut, the ball's light the only thing left, one heartbeat
         if (t == b.burst - 16) {
             Minecraft.getInstance().getSoundManager().stop();
@@ -478,20 +542,65 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         }
         if (t == b.burst - 10) CineSound.flat("minecraft:entity.warden.heartbeat", 1.6F, 0.4F);
         if (t == b.burst - 1) CineFx.fade(0F, 1F);
-        if (t == b.rise - 6) CineSound.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.35F);
         if (t == b.rise) {
-            CineSound.line("azazel", "h_rise", a.add(0, -2, 0), AZAZEL, 0xFF4A3A);
-            CineFx.tint(0x400000, 0.18F);
+            // one take, low, from far under the floor: a whisper of a command, not a shout (the user, 2026-10-26: too loud)
+            CineSound.line("azazel", "h_rise", a.add(0, -6, 0), AZAZEL, 0xFF4A3A, 1);
+            CineFx.tint(0x400000, 0.12F);
         }
-        // the ground answers: a rumble building to the eruption
+        // ---- his eyes in the dark
+        if (t == b.still) {
+            CineSound.flat("minecraft:entity.warden.heartbeat", 1.2F, 0.35F);
+            CineSound.flat("minecraft:block.respawn_anchor.charge", 0.5F, 0.35F);
+        }
+        if (t == b.still + 18) CineSound.flat("ydtwo:twisted_warden.soul_whispers", 0.8F, 0.7F);
+        if (t == b.still + 30) CineSound.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.33F);
+        if (t == b.shake - 8) CineSound.flat("minecraft:entity.warden.roar", 0.5F, 0.4F);
+        // ---- the castle shakes, harder and harder: rock breaking, dust and stone falling out of the dark
         if (t >= b.shake && t < b.burst) {
             float k = ramp(t, b.shake, b.erupt);
-            if ((t - b.shake) % 10 == 0) CineFx.shake(a, 40, 0.25F + 0.9F * k, 12);
-            if ((t - b.shake) % 16 == 0) CineSound.flat("minecraft:entity.warden.dig", 0.6F + 0.4F * k, 0.5F);
-            if (t < b.erupt && rnd.nextInt(3) == 0)
-                Ember.drift(a.add((rnd.nextFloat() - 0.5) * 9, 0.1, (rnd.nextFloat() - 0.5) * 9), new Vec3(0, 0.05, 0), "minecraft:big_smoke_" + rnd.nextInt(12), 26, 0.3F, 0x6A5050, 0.5F);
+            if ((t - b.shake) % 8 == 0) CineFx.shake(a, 60, 0.4F + 1.4F * k, 10);
+            if ((t - b.shake) % 12 == 0) CineSound.flat("minecraft:entity.warden.dig", 0.7F + 0.3F * k, 0.45F);
+            if ((t - b.shake) % 7 == 3) CineSound.flat(rnd.nextBoolean() ? "minecraft:block.deepslate.break" : "minecraft:block.stone.break", 0.5F + 0.5F * k, 0.4F + rnd.nextFloat() * 0.2F);
+            if ((t - b.shake) % 30 == 15) CineSound.flat("minecraft:entity.generic.explode", 0.35F + 0.4F * k, 0.4F);
+            if ((t - b.shake) % 20 == 0) CineSound.flat("minecraft:block.chain.break", 0.6F, 0.5F + rnd.nextFloat() * 0.2F);
+            for (int i = 0; i < 2 + (int) (10 * k); i++)
+                Ember.drift(a.add((rnd.nextFloat() - 0.5) * 34, 10 + rnd.nextFloat() * 8, (rnd.nextFloat() - 0.5) * 34), new Vec3(0, -0.3 - rnd.nextFloat() * 0.2, 0),
+                        rnd.nextInt(3) == 0 ? "minecraft:big_smoke_" + rnd.nextInt(12) : "minecraft:ash", 50, 0.15F + rnd.nextFloat() * 0.25F, 0x7A6A60, 0.9F);
+            if (rnd.nextInt(2) == 0)
+                Ember.drift(a.add((rnd.nextFloat() - 0.5) * 14, 0.1, (rnd.nextFloat() - 0.5) * 14), new Vec3(0, 0.05, 0), "minecraft:big_smoke_" + rnd.nextInt(12), 26, 0.3F, 0x6A5050, 0.5F);
         }
-        if (t == b.shake) CineFx.tint(0x400000, 0.08F);
+        if (t == b.shake) {
+            CineFx.tint(0x102040, 0.1F);
+            CineSound.at("netherman:giant_bell", a.add(0, 14, 0), 2F, 0.45F);
+            int from = b.shake, to = b.burst;
+            omenDrone = CineSound.ramp("minecraft:ambient.soul_sand_valley.loop", null, x -> 1.0F * ramp(x, from, to - 20) * (1 - ramp(x, to - 2, to)), x -> 0.5F + 0.3F * ramp(x, from, to));
+        }
+        if (t == b.burst - 17 && omenDrone != null) omenDrone.end();
+        // ---- pillars of souls burst up all through the hall, souls exploding
+        for (int i = 0; i < PILLARS; i++) {
+            int pt = pillarT(i);
+            if (t == pt) {
+                Vec3 pp = pillar(c, i);
+                CineSound.at("minecraft:entity.lightning_bolt.thunder", pp, 1.0F, 1.4F + rnd.nextFloat() * 0.3F);
+                CineSound.at("minecraft:block.respawn_anchor.charge", pp, 1.5F, 0.6F);
+                CineSound.at("minecraft:particle.soul_escape", pp, 2F, 0.5F);
+                if (i % 2 == 0) CineSound.at("minecraft:entity.generic.explode", pp, 1.0F, 0.6F);
+                CineFx.shake(pp, 40, 0.6F, 8);
+                ModFx.soulRing(pp, 0.5, 30, rnd);
+            }
+            if (t >= pt && t < b.burst) ModFx.soulColumn(pillar(c, i), 0.9, 14, 3, rnd);
+            if (t >= pt && t < b.burst && (t - pt) % 24 == 12) CineSound.at("minecraft:entity.blaze.burn", pillar(c, i), 0.8F, 0.4F);
+        }
+        // souls bursting in the air between them
+        if (t >= b.pillars && t < b.burst && (t - b.pillars) % 9 == 0) {
+            Vec3 pp = a.add((rnd.nextFloat() - 0.5) * 26, 2 + rnd.nextFloat() * 6, (rnd.nextFloat() - 0.5) * 26);
+            for (int i = 0; i < 24; i++) {
+                Vec3 v = new Vec3(rnd.nextFloat() - 0.5, rnd.nextFloat() - 0.5, rnd.nextFloat() - 0.5).normalize().scale(0.2 + rnd.nextFloat() * 0.2);
+                Ember.drift(pp, v, i % 2 == 0 ? "minecraft:soul_fire_flame" : "minecraft:soul_" + rnd.nextInt(11), 24, 0.3F, 0xFFFFFF, 1);
+            }
+            CineSound.at("minecraft:entity.vex.death", pp, 1.2F, 0.5F + rnd.nextFloat() * 0.3F);
+            CineSound.at("minecraft:entity.firework_rocket.blast", pp, 0.8F, 0.5F);
+        }
         if (t == b.erupt) {
             CineFx.tint(0x1060FF, 0.12F);
             CineSound.flat("minecraft:particle.soul_escape", 1.6F, 0.4F);
@@ -500,6 +609,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         // the souls come up out of the floor and gather into the ball
         if (t >= b.erupt && t < b.burst) for (int i = 0; i < GEYSERS; i++) if (t >= b.erupt + i * 4) ModFx.soulJet(geyser(c, i), 3, rnd);
         if (t == b.burst) ModFx.soulRing(a, 1.1, 80, rnd);
+        // the pillar out of his circle, as high as the hall, burning down slowly
+        if (t >= b.burst && t < b.burst + 50) ModFx.soulColumn(a, 2.4, 30, (int) (40 * (1 - ramp(t, b.burst, b.burst + 50))) + 4, rnd);
         if (t >= b.erupt && t < b.burst) {
             float k = ramp(t, b.erupt, b.burst);
             Vec3 ball = ballAt(c);
@@ -517,6 +628,10 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:entity.warden.sonic_boom", 0.6F, 0.5F);
             CineSound.flat("minecraft:block.respawn_anchor.set_spawn", 1.2F, 0.5F);
             CineSound.flat("minecraft:entity.lightning_bolt.impact", 1.2F, 0.6F);
+            CineSound.flat("minecraft:entity.wither.spawn", 0.7F, 0.6F);
+            CineSound.flat("minecraft:block.beacon.activate", 1.2F, 0.5F);
+            CineSound.flat("ydtwo:twisted_warden.soul_echoes", 1.2F, 0.8F);
+            CineSound.flat("ydtwo:twisted_warden.soul_wind", 1.0F, 0.8F);
             // every candle in the hall at once, blue
             candles.restore();
         }
@@ -568,26 +683,27 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         // ---- the vision
         if (t == b.vision - 10) CineFx.flash(0x000000, 1.0F, 0.06F);
         if (t == b.vision) {
-            CineFx.tint(0xFF3010, 0.06F);
-            CineSound.flat("minecraft:ambient.nether_wastes.mood", 0.7F, 0.8F);
+            CineFx.tint(0x2080FF, 0.07F);
+            CineSound.flat("minecraft:ambient.soul_sand_valley.mood", 0.8F, 0.8F);
             int from = b.vision, to = b.back;
-            netherBed = CineSound.ramp("minecraft:ambient.nether_wastes.loop", null, x -> 0.8F * ramp(x, from, from + 20) * (1 - ramp(x, to - 20, to)), x -> 0.9F);
+            netherBed = CineSound.ramp("minecraft:ambient.soul_sand_valley.loop", null, x -> 0.8F * ramp(x, from, from + 20) * (1 - ramp(x, to - 20, to)), x -> 0.9F);
         }
         if (t > b.vision && t < b.back) {
             CineFx.vignette(0.3F);
-            // the Nether's ash and sparks on the wind
+            // the valley's drifting souls and ash, and its soul fires
             Vec3 m = armyMid(c, t);
             for (int k = 0; k < 2; k++)
-                Ember.drift(m.add((rnd.nextFloat() - 0.5) * 50, rnd.nextFloat() * 9, (rnd.nextFloat() - 0.5) * 50), new Vec3(0.03, 0.03, 0.01), rnd.nextInt(3) == 0 ? "minecraft:flame" : "minecraft:ash", 50, 0.2F, 0xFF8040, 0.8F);
+                Ember.drift(m.add((rnd.nextFloat() - 0.5) * 36, rnd.nextFloat() * 8, (rnd.nextFloat() - 0.5) * 36), new Vec3(0.03, 0.02, 0.01), rnd.nextInt(3) == 0 ? "minecraft:soul" : "minecraft:white_ash", 50, 0.2F, 0x9FD8FF, 0.8F);
+            Vec3 fp = NetherVision.fire(new Vec3(m.x, a.y, m.z), c.right, t);
+            if (fp != null) Ember.drift(fp.add((rnd.nextFloat() - 0.5) * 0.8, 0, (rnd.nextFloat() - 0.5) * 0.8), new Vec3(0, 0.05, 0), "minecraft:soul_fire_flame", 20, 0.3F, 0xFFFFFF, 1);
             // the tramp of the march
             if (t < deathT() && (t - b.vision) % 14 == 0) CineSound.at("minecraft:entity.iron_golem.step", m, 1.3F, 0.5F);
             if (t < deathT() && (t - b.vision) % 40 == 0) CineSound.at("minecraft:block.soul_sand.step", m, 1.0F, 0.6F);
             // armour on the march, their dead voices, the Nether's own sounds round them
             if (t < deathT() && (t - b.vision) % 9 == 3) CineSound.at("minecraft:item.armor.equip_chain", m.add((rnd.nextFloat() - 0.5) * 8, 0, (rnd.nextFloat() - 0.5) * 8), 0.9F, 0.6F + rnd.nextFloat() * 0.3F);
             if (t < deathT() && (t - b.vision) % 33 == 10) CineSound.at(rnd.nextBoolean() ? "minecraft:entity.wither_skeleton.ambient" : "minecraft:entity.zombie.ambient", m, 1.3F, 0.6F);
-            if ((t - b.vision) % 50 == 25) CineSound.at("minecraft:block.lava.pop", m.add((rnd.nextFloat() - 0.5) * 20, 0, (rnd.nextFloat() - 0.5) * 20), 1.5F, 0.8F);
-            if ((t - b.vision) % 70 == 0) CineSound.flat("minecraft:entity.ghast.ambient", 0.35F, 0.6F);
-            if ((t - b.vision) % 37 == 12) CineSound.flat("minecraft:block.lava.ambient", 0.6F, 0.7F);
+            if ((t - b.vision) % 50 == 25) CineSound.at("minecraft:block.fire.ambient", m.add((rnd.nextFloat() - 0.5) * 16, 0, (rnd.nextFloat() - 0.5) * 16), 1.5F, 0.6F);
+            if ((t - b.vision) % 70 == 0) CineSound.flat("minecraft:ambient.soul_sand_valley.additions", 0.6F, 0.8F);
             if (t == b.vision + 4) CineSound.flat("minecraft:event.raid.horn", 0.5F, 0.6F);
         }
         if (t == deathT()) {
@@ -778,6 +894,35 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
                 float open = ramp(time, b.rise - 8 + i * 2, b.rise + 2 + i * 2) * eyesK;
                 Vec3 p = top.add(c.right.scale((r.nextFloat() - 0.5) * 16)).add(0, (r.nextFloat() - 0.5) * 6, 0).add(c.front.scale((r.nextFloat() - 0.5) * 4));
                 HelvarFx.light(pose, buffers, cam, p, 0.8F + r.nextFloat() * 0.9F, HelvarFx.argbA(0xFF5030, open), HelvarFx.FLARE, 0);
+            }
+            buffers.endBatch();
+        }
+        // the pillars of souls through the hall: columns of cold light, flaring as each bursts up, guttering to the burst
+        for (int i = 0; i < PILLARS; i++) {
+            float age = time - pillarT(i);
+            if (age < 0 || time > b.burst + 6) continue;
+            float k = Math.min(1, age / 4F) * (1 - ramp(time, b.burst, b.burst + 6));
+            float flare = 1 + 1.5F * Math.max(0, 1 - age / 10F);
+            Vec3 base = pillar(c, i);
+            float h = 22 * smooth(Math.min(1, age / 6F));
+            for (int s2 = 0; s2 < 12; s2++) {
+                float y = h * s2 / 11F;
+                float flick = 0.8F + 0.2F * Mth.sin(time * 0.9F + s2 + i);
+                HelvarFx.light(pose, buffers, cam, base.add(0, y, 0), (1.4F - 0.5F * s2 / 11F) * flare, HelvarFx.argbA(SOUL, 0.35F * k * flick), HelvarFx.GLOW, 0);
+            }
+            HelvarFx.light(pose, buffers, cam, base.add(0, 0.3, 0), 3F * flare, HelvarFx.argbA(0xBFF8FF, 0.5F * k), HelvarFx.FLARE, time * 0.02F);
+            if (age < 14) HelvarFxDraw.burstSprite(buffers, pose, cam, HelvarFxDraw.rings(), base.add(0, 0.3, 0), 2.2F, age, 14, 0xBFF8FF);
+        }
+        buffers.endBatch();
+        // the great pillar out of his circle at the burst, as high as the hall, burning down
+        float gp = time - b.burst;
+        if (gp > 0 && gp < 70) {
+            float k = (1 - ramp(gp, 40, 70)) * Math.min(1, gp / 2F);
+            float w = 1 + 2F * (1 - ramp(gp, 0, 20));
+            for (int s2 = 0; s2 < 22; s2++) {
+                float y = 40F * s2 / 21F * smooth(Math.min(1, gp / 5F));
+                HelvarFx.light(pose, buffers, cam, a.add(0, y, 0), 3.6F * w, HelvarFx.argbA(SOUL, 0.5F * k), HelvarFx.GLOW, 0);
+                HelvarFx.light(pose, buffers, cam, a.add(0, y, 0), 1.6F * w, HelvarFx.argbA(0xFFFFFF, 0.6F * k), HelvarFx.GLOW, 0);
             }
             buffers.endBatch();
         }

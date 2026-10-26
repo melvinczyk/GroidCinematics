@@ -5824,7 +5824,7 @@
 9	black
 1	black_star_cascade
 3	black_sun_collapse
-2	blackstone
+1	blackstone
 5	blade
 1	blade_draw
 5	blades
@@ -5886,6 +5886,8 @@
 1	bond_adores
 1	bond_friendly
 3	bone
+1	bone_block_side
+1	bone_block_top
 1	bone_meal
 4	bones
 1	boogie
@@ -6035,7 +6037,7 @@
 3	by
 1	by itself
 1	by yourself
-2	bye
+3	bye
 2	bye bye
 1	byebye
 1	c
@@ -6320,6 +6322,7 @@
 1	cine.groidcinematics.harbinger.sub
 1	cine.groidcinematics.harbinger.title
 1	cine.groidcinematics.helvar.death.sub
+1	cine.groidcinematics.helvar.echo
 1	cine.groidcinematics.helvar.echo.sub
 1	cine.groidcinematics.helvar.epithet
 1	cine.groidcinematics.helvar.fall
@@ -6412,6 +6415,8 @@
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
 1	cine.groidcinematics.tremor.meltdown
+1	cine.groidcinematics.wisp.farewell.
+1	cine.groidcinematics.wisp.farewell.name
 1	cine_%s_%02d_t%03d.png
 1	cine_anim_
 1	cine_arena.png
@@ -6588,7 +6593,6 @@
 2	crimson_horizon_maximum
 1	crimson_horizon_maximun
 1	crimson_maximum
-1	crimson_nylium
 1	crimsonhorizon_maximum
 1	crimsonhorizonmaximum
 1	crimsonhorizonmaximun
@@ -6790,7 +6794,7 @@
 2	diamond_ore
 5	diamonds
 1	diamonds's
-8	did
+9	did
 1	did i beat
 1	did i defeat
 1	did i kill
@@ -7469,7 +7473,7 @@
 2	fan
 1	fancy_smoke_%d
 5	far
-1	farewell
+2	farewell
 1	farm farming crops wheat
 2	farmer
 3	fast
@@ -7645,7 +7649,7 @@
 1	freakager
 1	freaking
 1	freaking out
-2	free
+3	free
 1	free slots
 3	free_dead
 3	free_mark
@@ -7850,7 +7854,7 @@
 2	glow_ink_sac
 2	glowing
 1	glowstick
-2	glowstone
+1	glowstone
 1	glowstone_dust
 1	gn goodnight
 13	go
@@ -8047,6 +8051,7 @@
 1	groid helvar dream
 1	groid helvar face
 1	groid helvar fall
+1	groid helvar farewell
 1	groid helvar fight 
 1	groid helvar fight echo
 1	groid helvar fight start
@@ -8554,6 +8559,7 @@
 1	helvardeath
 1	helvarecho
 1	helvarfall
+1	helvarfarewell
 1	helvarfight
 1	helvarfinal
 1	helvarintro
@@ -9406,8 +9412,6 @@
 3	launch
 11	lava
 1	lava_eater
-1	lava_flow
-1	lava_still
 1	lavender
 3	lead
 2	lean
@@ -9798,7 +9802,6 @@
 1	mageslayer
 8	magic
 1	magispeller
-1	magma
 1	magma_block
 2	mah
 2	mai
@@ -9937,21 +9940,19 @@
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 8	minecraft:ambient.basalt_deltas.mood
-6	minecraft:ambient.cave
+7	minecraft:ambient.cave
 1	minecraft:ambient.crimson_forest.mood
-1	minecraft:ambient.nether_wastes.loop
-1	minecraft:ambient.nether_wastes.mood
-1	minecraft:ambient.soul_sand_valley.additions
-1	minecraft:ambient.soul_sand_valley.loop
-12	minecraft:ambient.soul_sand_valley.mood
+2	minecraft:ambient.soul_sand_valley.additions
+3	minecraft:ambient.soul_sand_valley.loop
+13	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 3	minecraft:ash
-19	minecraft:big_smoke_
+20	minecraft:big_smoke_
 2	minecraft:blaze_powder
 7	minecraft:block.amethyst_block.break
-14	minecraft:block.amethyst_block.chime
-8	minecraft:block.amethyst_block.resonate
+17	minecraft:block.amethyst_block.chime
+10	minecraft:block.amethyst_block.resonate
 9	minecraft:block.amethyst_cluster.break
 1	minecraft:block.amethyst_cluster.place
 1	minecraft:block.amethyst_cluster.step
@@ -9960,35 +9961,36 @@
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 3	minecraft:block.basalt.break
-29	minecraft:block.beacon.activate
+30	minecraft:block.beacon.activate
 14	minecraft:block.beacon.ambient
-37	minecraft:block.beacon.deactivate
-25	minecraft:block.beacon.power_select
+38	minecraft:block.beacon.deactivate
+26	minecraft:block.beacon.power_select
 10	minecraft:block.bell.resonate
 5	minecraft:block.bell.use
 1	minecraft:block.big_dripleaf.tilt_down
 1	minecraft:block.bone_block.break
+1	minecraft:block.bone_block.place
 1	minecraft:block.candle.ambient
 8	minecraft:block.candle.extinguish
-15	minecraft:block.chain.break
-2	minecraft:block.chain.fall
+17	minecraft:block.chain.break
+3	minecraft:block.chain.fall
 5	minecraft:block.chain.hit
 9	minecraft:block.chain.place
 3	minecraft:block.chain.step
 2	minecraft:block.conduit.activate
-4	minecraft:block.deepslate.break
+5	minecraft:block.deepslate.break
 1	minecraft:block.deepslate.step
 8	minecraft:block.enchantment_table.use
 4	minecraft:block.end_portal.spawn
-7	minecraft:block.fire.ambient
+8	minecraft:block.fire.ambient
 25	minecraft:block.fire.extinguish
 17	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
-3	minecraft:block.lava.ambient
+2	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
-3	minecraft:block.lava.pop
+2	minecraft:block.lava.pop
 1	minecraft:block.netherite_block.break
 1	minecraft:block.netherite_block.place
 7	minecraft:block.netherite_block.step
@@ -10006,7 +10008,7 @@
 1	minecraft:block.portal.travel
 3	minecraft:block.portal.trigger
 3	minecraft:block.respawn_anchor.ambient
-26	minecraft:block.respawn_anchor.charge
+28	minecraft:block.respawn_anchor.charge
 10	minecraft:block.respawn_anchor.deplete
 7	minecraft:block.respawn_anchor.set_spawn
 1	minecraft:block.roots.break
@@ -10019,7 +10021,8 @@
 1	minecraft:block.smithing_table.use
 2	minecraft:block.soul_sand.break
 1	minecraft:block.soul_sand.step
-5	minecraft:block.stone.break
+1	minecraft:block.soul_soil.break
+6	minecraft:block.stone.break
 2	minecraft:block.stone.place
 1	minecraft:block.water.ambient
 1	minecraft:bone
@@ -10029,10 +10032,13 @@
 2	minecraft:end_rod
 1	minecraft:ender_dragon
 1	minecraft:enderman
-1	minecraft:entity.allay.ambient_without_item
+1	minecraft:entity.allay.ambient_with_item
+2	minecraft:entity.allay.ambient_without_item
 2	minecraft:entity.allay.death
+1	minecraft:entity.allay.item_given
+1	minecraft:entity.allay.item_thrown
 2	minecraft:entity.blaze.ambient
-1	minecraft:entity.blaze.burn
+3	minecraft:entity.blaze.burn
 13	minecraft:entity.blaze.shoot
 1	minecraft:entity.dragon_fireball.explode
 1	minecraft:entity.elder_guardian.ambient
@@ -10044,13 +10050,13 @@
 1	minecraft:entity.enderman.teleport
 1	minecraft:entity.evoker.cast_spell
 1	minecraft:entity.evoker.prepare_summon
+1	minecraft:entity.firework_rocket.blast
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-69	minecraft:entity.generic.explode
+71	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
-1	minecraft:entity.ghast.ambient
 2	minecraft:entity.ghast.scream
 1	minecraft:entity.guardian.attack
 2	minecraft:entity.husk.ambient
@@ -10063,7 +10069,7 @@
 7	minecraft:entity.iron_golem.step
 1	minecraft:entity.item.break
 2	minecraft:entity.lightning_bolt.impact
-38	minecraft:entity.lightning_bolt.thunder
+40	minecraft:entity.lightning_bolt.thunder
 1	minecraft:entity.phantom.flap
 2	minecraft:entity.phantom.swoop
 2	minecraft:entity.player.attack.crit
@@ -10081,45 +10087,45 @@
 2	minecraft:entity.skeleton.step
 8	minecraft:entity.vex.ambient
 3	minecraft:entity.vex.charge
-2	minecraft:entity.vex.death
+3	minecraft:entity.vex.death
 1	minecraft:entity.vex.hurt
 1	minecraft:entity.villager.ambient
 1	minecraft:entity.villager.death
 1	minecraft:entity.villager.hurt
 1	minecraft:entity.villager.no
 4	minecraft:entity.warden.dig
-4	minecraft:entity.warden.emerge
-58	minecraft:entity.warden.heartbeat
+5	minecraft:entity.warden.emerge
+59	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
-8	minecraft:entity.warden.roar
+9	minecraft:entity.warden.roar
 24	minecraft:entity.warden.sonic_boom
 19	minecraft:entity.warden.sonic_charge
 8	minecraft:entity.wither.ambient
 3	minecraft:entity.wither.death
 1	minecraft:entity.wither.hurt
 1	minecraft:entity.wither.shoot
-14	minecraft:entity.wither.spawn
+15	minecraft:entity.wither.spawn
 1	minecraft:entity.wither_skeleton.ambient
-2	minecraft:entity.wither_skeleton.death
+3	minecraft:entity.wither_skeleton.death
 4	minecraft:entity.wither_skeleton.hurt
 1	minecraft:entity.zombie.ambient
 2	minecraft:entity.zombie.attack_iron_door
 1	minecraft:entity.zombie.death
 4	minecraft:event.raid.horn
 1	minecraft:fire_charge
-57	minecraft:flame
+56	minecraft:flame
 40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
 5	minecraft:glitter_
 6	minecraft:glitter_4
-4	minecraft:glow
+7	minecraft:glow
 6	minecraft:husk
-4	minecraft:item.armor.equip_chain
+5	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
 3	minecraft:item.armor.equip_iron
-19	minecraft:item.armor.equip_netherite
+20	minecraft:item.armor.equip_netherite
 1	minecraft:item.axe.scrape
 8	minecraft:item.book.page_turn
 1	minecraft:item.book.put
@@ -10132,7 +10138,7 @@
 6	minecraft:item.shield.block
 2	minecraft:item.shield.break
 2	minecraft:item.trident.hit
-1	minecraft:item.trident.hit_ground
+2	minecraft:item.trident.hit_ground
 1	minecraft:item.trident.riptide_1
 1	minecraft:item.trident.riptide_2
 2	minecraft:item.trident.riptide_3
@@ -10143,18 +10149,19 @@
 1	minecraft:magma_cream
 1	minecraft:nautilus
 4	minecraft:overworld
-25	minecraft:particle.soul_escape
+27	minecraft:particle.soul_escape
 1	minecraft:sand
 6	minecraft:skeleton
-4	minecraft:soul
-11	minecraft:soul_
-41	minecraft:soul_fire_flame
+5	minecraft:soul
+12	minecraft:soul_
+43	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 1	minecraft:weather.rain
+1	minecraft:white_ash
 9	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
 1	minecraft:wither_skeleton_skull
@@ -10417,7 +10424,6 @@
 1	nether fortress
 1	nether's
 1	nether/summon_wither
-1	nether_bricks
 1	nether_keeper
 1	nether_star
 1	nether_wart
@@ -10457,7 +10463,7 @@
 1	netherman:entrance
 1	netherman:eye_block
 2	netherman:flash
-17	netherman:giant_bell
+19	netherman:giant_bell
 2	netherman:gilded_golem
 1	netherman:grand_door
 2	netherman:guardian
@@ -10478,7 +10484,7 @@
 1	netherman:wheel_attack
 7	netherman:whisper
 3	netherman:wing
-2	netherrack
+1	netherrack
 1	nethr
 1	nevamind
 6	never
@@ -11240,7 +11246,7 @@
 1	ready for battle
 1	ready: survival at 
 4	real
-4	really
+5	really
 9	realm
 1	realm_charge
 3	realm_death
@@ -11976,7 +11982,7 @@
 7	soul_rider
 5	soul_rider_knight
 2	soul_sand
-1	soul_soil
+2	soul_soil
 1	soul_speed
 1	soul_strike
 1	soul_strike_red
@@ -12563,7 +12569,7 @@
 1	tf
 1	tha
 2	than
-2	thank
+3	thank
 1	thank u
 3	thank you
 1	thank you bro
@@ -13796,6 +13802,7 @@
 2	wispVoice
 2	wispVoiceNoiseGate
 1	wispWarmth
+1	wisp_farewell
 1	wisp_greet1.png
 1	wisp_greet3.png
 1	wisp_heat.png
@@ -14040,7 +14047,7 @@
 1	woohoo
 1	wop_audio_
 2	word
-3	work
+4	work
 1	work was awful today
 2	working
 3	world
@@ -14096,9 +14103,9 @@
 1	ydtwo:twisted_shrieker|minecraft:sculk_shrieker
 1	ydtwo:twisted_warden
 2	ydtwo:twisted_warden.mouth_open
-3	ydtwo:twisted_warden.soul_echoes
-4	ydtwo:twisted_warden.soul_whispers
-4	ydtwo:twisted_warden.soul_wind
+4	ydtwo:twisted_warden.soul_echoes
+5	ydtwo:twisted_warden.soul_whispers
+5	ydtwo:twisted_warden.soul_wind
 1	ydtwo:twisted_warden_sonic_projectile
 1	ye
 2	yea
