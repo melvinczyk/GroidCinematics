@@ -178,15 +178,32 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             Vec3 m = ledgerMid(c);
             return new Shot(m.add(c.front.scale(3.4)).add(0, 2.2, 0), m.add(0, 0.2, 0), 46, 0, t == b.orion);
         }
-        if (t < b.you) {
-            float k = smooth((t - b.scylla) / (float) (b.you - b.scylla));
+        if (t < b.there) {
+            float k = smooth((t - b.scylla) / (float) (b.there - b.scylla));
             return new Shot(he.add(c.front.scale(7 + k)).add(c.right.scale(3.5)).add(0, 3.2, 0), he.add(0, -0.8, 0), 46, 0, t == b.scylla);
         }
+        if (t < b.candles) {
+            // he looks up from the page, down the hall at you: his visor, close. "There you are. I have been expecting you."
+            Vec3 e = eyes(c);
+            float k = (t - b.there) / (float) (b.candles - b.there);
+            return new Shot(e.add(c.front.scale(4.2 - 0.6 * k)).add(0, -0.4, 0), e, 38, 0, t == b.there);
+        }
+        if (t < b.name) {
+            // "Every candle you lit in my Sanctums... I felt it.": low in the hall, the soul candles down both sides, him at the end of them
+            float k = smooth((t - b.candles) / (float) (b.name - b.candles));
+            return new Shot(c.at(13 - 2.5 * k, -3.2, 1.7), he.add(0, -0.6, 0), 60 - 6 * k, 0, t == b.candles);
+        }
+        if (t < b.you) {
+            // "...and told me your name.": back on the page, where your name is about to be written
+            Vec3 m = ledgerMid(c);
+            float k = smooth((t - b.name) / (float) (b.you - b.name));
+            return new Shot(m.add(c.front.scale(3.6 - 0.6 * k)).add(c.right.scale(0.8)).add(0, 2.2, 0), m.add(0, 0.2, 0), 44, 0, t == b.name);
+        }
         if (t < b.iam) {
-            // he looks down the hall at you: his visor, close
+            // and to you, closer still, from the side
             Vec3 e = eyes(c);
             float k = (t - b.you) / (float) (b.iam - b.you);
-            return new Shot(e.add(c.front.scale(4.2 - 0.6 * k)).add(0, -0.4, 0), e, 38, 0, t == b.you);
+            return new Shot(e.add(c.front.scale(3.6 - 0.5 * k)).add(c.right.scale(1.3)).add(0, -0.5, 0), e, 36, 0, t == b.you);
         }
         if (t < b.azazel) {
             // the whole of him on his throne, from the hall below
@@ -237,12 +254,14 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
         if (time < b.walkin) {
             // on his throne: the soul held up in his hand; the ledger read; then telling it, his hands and head with the words
             float harvest = ramp(time, b.hold - 30, b.hold - 6) * (1 - ramp(time, b.entered, b.entered + 20));
-            float read = ramp(time, b.entered + 6, b.entered + 26) * (1 - ramp(time, b.you - 20, b.you));
+            float read = ramp(time, b.entered + 6, b.entered + 26) * (1 - ramp(time, b.there - 20, b.there))
+                    + ramp(time, b.name, b.name + 16) * (1 - ramp(time, b.you - 10, b.you + 6));
             f.add("g_harvest", 0, harvest).add("g_read", 0, read);
             float fight = harvest * (1 - ramp(time, b.pull, b.pull + 20));
             f.turn("arm_L", fight * 4 * Mth.sin(time * 1.3F), 0, fight * 3 * Mth.sin(time * 1.7F));
             f.turn("head", read * 5 * Mth.sin((time - b.entered) * 0.06F), 0, read * 4 * Mth.sin(time * 0.03F));
-            f.add("g_toward", 0, ramp(time, b.you - 6, b.you + 8) * (1 - ramp(time, b.iam + 20, b.iam + 40)));
+            f.add("g_toward", 0, ramp(time, b.there - 6, b.there + 8) * (1 - ramp(time, b.name - 6, b.name + 10))
+                    + ramp(time, b.you - 6, b.you + 8) * (1 - ramp(time, b.iam + 20, b.iam + 40)));
             f.add("g_present", 0, ramp(time, b.iam + 30, b.iam + 46) * (1 - ramp(time, b.azazel, b.azazel + 14))
                     + ramp(time, b.kingdom, b.kingdom + 16) * (1 - ramp(time, b.walkin - 16, b.walkin)));
             f.add("g_lookup", 0, ramp(time, b.azazel + 20, b.azazel + 40) * (1 - ramp(time, b.gift - 10, b.gift + 6)));
@@ -283,7 +302,7 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
             started = true;
             candles.find(c);
             candles.snuff();
-            entries = HelvarFx.entries(new int[]{b.entered, b.orion, b.champion, b.scylla, b.entered2 + 6, b.you}, "You");
+            entries = HelvarFx.entries(new int[]{b.entered, b.orion, b.champion, b.scylla, b.entered2 + 6, b.name + com.groid.cine.scene.VoiceBank.ticks("helvar", "i_name", 150) - 30}, "You");
             int writ = b.entered2 + 22;
             slainEntries = List.of(new HelvarFx.Entry("The river village, six more", "KEPT", writ - 60, 0x5FA9B8, false, false),
                     new HelvarFx.Entry("A farmer of the river village", "ENTERED", writ - 50, HelvarFx.INK, false, true),
@@ -339,7 +358,16 @@ public final class HelvarIntroScript implements CineScript, HelvarStage.Acting {
         line(c, t, b.orion, "orion");
         line(c, t, b.champion, "champion");
         line(c, t, b.scylla, "scylla");
-        if (t == b.you - 4) CineSound.flat("minecraft:block.beacon.activate", 0.7F, 0.5F);
+        if (t == b.there - 4) CineSound.flat("minecraft:block.beacon.activate", 0.7F, 0.5F);
+        line(c, t, b.there, "i_there");
+        line(c, t, b.candles, "i_candles");
+        // as he names the candles, every soul candle in the hall dips and flares
+        if (t == b.candles + 30) {
+            CineSound.flat("minecraft:block.candle.extinguish", 1.0F, 0.5F);
+            CineFx.flash(0x9FF4FF, 0.12F, 0.04F);
+        }
+        if (t == b.name - 6) CineSound.at("minecraft:item.book.page_turn", ledgerMid(c), 2F, 0.5F);
+        line(c, t, b.name, "i_name");
         line(c, t, b.you, "you");
         line(c, t, b.iam, "iam");
         line(c, t, b.azazel, "azazel");

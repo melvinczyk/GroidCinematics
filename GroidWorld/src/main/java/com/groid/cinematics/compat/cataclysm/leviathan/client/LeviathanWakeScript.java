@@ -109,7 +109,9 @@ public final class LeviathanWakeScript implements CineScript {
             fov = 52 + 10 * (float) k;
         }
         Vec3 eye = a.add(f.yRot((float) ang).scale(r)).add(0, h, 0);
-        return new Shot(eye, look, (float) fov, 0, false).asFree();
+        Shot shot = new Shot(eye, look, (float) fov, 0, false);
+        // drawing back over the sea for his name, the arena's pillars can come between: that last move is kept clear of them
+        return t >= b.title ? shot : shot.asFree();
     }
 
     // ------------------------------------------------------------------ cues

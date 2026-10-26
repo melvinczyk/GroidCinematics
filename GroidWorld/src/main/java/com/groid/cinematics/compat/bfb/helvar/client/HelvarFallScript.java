@@ -48,6 +48,8 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
     private static final int IMPACT = 26, PILLARS = 8;
     private final HelvarFx.Candles candles = new HelvarFx.Candles();
     private boolean started;
+    /** The drone under the swell. */
+    @org.jetbrains.annotations.Nullable private CineSound.Ramp swellDrone;
 
     private Vec3 eyes(SceneCtx c) {
         return c.subject() instanceof UnderworldKnightEntity h ? HelvarStage.eyes(h) : c.anchor.add(0, 3.5, 0);
@@ -80,12 +82,19 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             float k = smooth((t - b.notyet + 6) / (float) (b.pull - b.notyet + 6));
             return new Shot(e.add(c.front.scale(4.2 - 0.8 * k)).add(c.right.scale(0.6)).add(0, 0.9 - 0.3 * k, 0), e, 34 - 4 * k, 0, t == b.notyet - 6);
         }
-        if (t < b.rise) {
-            // circling him low as the souls come in, rising with him
-            float k = (t - b.pull) / (float) (b.rise - b.pull);
+        if (t < b.breath) {
+            // circling him low as the souls come in, closing; as they swell past bearing, the camera shakes and tilts with the hall
+            float k = (t - b.pull) / (float) (b.breath - b.pull);
             double ang = Math.toRadians(-40 + 110 * k);
             Vec3 dir = c.front.yRot((float) ang);
-            return new Shot(a.add(dir.scale(10 - 2 * k)).add(0, 1.4 + 2.5 * k, 0), a.add(0, 2.8 + 2.4 * smooth(k), 0), 64, 0, t == b.pull);
+            float swell = ramp(t, b.swell, b.breath);
+            Shot s = new Shot(a.add(dir.scale(10 - 3 * k)).add(0, 1.4 + 1.5 * k, 0), chest(c), 64 - 8 * swell, 6 * swell, t == b.pull);
+            return com.groid.cine.client.Cam.handheld(s, 0.05F + 0.35F * swell, t);
+        }
+        if (t < b.rise) {
+            // the held breath: his visor, as close as it goes, still
+            Vec3 e = eyes(c);
+            return new Shot(e.add(c.front.scale(3.0)).add(c.right.scale(0.4)).add(0, -0.2, 0), e, 30, 0, t == b.breath);
         }
         if (t < b.stand) {
             // low under him as he stands, the whole height of him over the camera
@@ -103,14 +112,18 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
 
     @Override
     public HelvarAnims.Frame frame(SceneCtx c, UnderworldKnightEntity e, float time) {
-        // his own collapse; lifted by the souls into their pose; standing, risen; back to his own stance at the end
+        // his own collapse, face down; the souls pour into him where he lies (he shudders, his head lifts to them); then he gets up off his
+        // hand into his own crouch (helvar.getup: he never stands upright, he cannot), and holds it, breathing, until the fight takes him
         float len = HelvarAnims.length("fake_death_cinematic");
         HelvarAnims.Frame f = HelvarAnims.Frame.of("fake_death_cinematic", Math.min(len, time / 20F));
-        f.mix("souls", 0, ramp(time, b.pull + 6, b.souls + 16));
-        f.mix("risen", 0, ramp(time, b.rise + 6, b.stand));
-        float tremble = (1 - ramp(time, b.rise, b.rise + 10)) * ramp(time, b.souls, b.souls + 10);
-        f.turn("chest", tremble * 2 * Mth.sin(time * 2.1F), 0, tremble * 1.5F * Mth.sin(time * 1.7F));
-        f.add("g_present", 0, ramp(time, b.stand, b.stand + 14) * (1 - ramp(time, b.title, b.title + 20)));
+        float up = HelvarAnims.length("helvar.getup");
+        if (time >= b.rise) f.mix("helvar.getup", Math.min(up, (time - b.rise) / 20F), 1F);
+        float idle = HelvarAnims.length("animation.idle1");
+        float settled = time - b.rise - up * 20;
+        if (settled > 0 && idle > 0) f.mix("animation.idle1", (settled / 20F) % idle, ramp(settled, 0, 6));
+        float shudder = (1 - ramp(time, b.rise, b.rise + 6)) * ramp(time, b.souls - 10, b.souls + 10);
+        f.turn("chest", shudder * 4 * Mth.sin(time * 2.1F), 0, shudder * 3 * Mth.sin(time * 1.7F));
+        f.add("g_lookup", 0, 0.8F * ramp(time, b.pull, b.souls) * (1 - ramp(time, b.rise - 4, b.rise + 8)));
         f.breathe(time, 1.2F);
         f.weight = 1 - ramp(time, b.title + 30, b.end);
         return f;
@@ -163,8 +176,8 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             CineSound.flat("minecraft:particle.soul_escape", 1.5F, 0.4F);
             CineSound.flat("minecraft:block.portal.trigger", 0.5F, 0.5F);
         }
-        if (t >= b.pull && t < b.rise) {
-            float k = (t - b.pull) / (float) (b.rise - b.pull);
+        if (t >= b.pull && t < b.breath) {
+            float k = (t - b.pull) / (float) (b.breath - b.pull);
             int count = 8 + (int) (26 * k);
             // the heart of him, quickening as they come
             int beat = Math.max(6, 22 - (int) (16 * k));
@@ -178,6 +191,30 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             CineSound.line(HelvarBeats.BANK, "souls", eyes(c), HelvarIntroScript.NAME, HelvarIntroScript.NAME_COLOR);
             CineSound.flat("minecraft:block.respawn_anchor.charge", 1.0F, 0.5F);
         }
+        // the swell: the souls past bearing, a drone climbing under them, the hall shaking harder each time
+        if (t == b.swell) {
+            int from = b.swell, to = b.breath;
+            swellDrone = CineSound.ramp("minecraft:block.beacon.ambient", null, x -> 0.4F + 0.6F * ramp(x, from, to), x -> 0.5F + 0.9F * ramp(x, from, to));
+            CineSound.flat("minecraft:entity.wither.ambient", 0.8F, 0.4F);
+        }
+        if (t > b.swell && t < b.breath) {
+            float k = ramp(t, b.swell, b.breath);
+            if ((t - b.swell) % 10 == 0) {
+                CineFx.shake(a, 30, 0.3F + 1.0F * k, 12);
+                CineSound.flat("minecraft:entity.vex.charge", 0.6F + 0.4F * k, 0.5F + 0.5F * k);
+            }
+            if ((t - b.swell) % 18 == 9) CineFx.flash(0x5FB8FF, 0.12F + 0.2F * k, 0.08F);
+            CineFx.vignette(0.6F + 0.4F * k);
+        }
+        // the held breath: everything stops but his heart
+        if (t == b.breath) {
+            if (swellDrone != null) swellDrone.end();
+            Minecraft.getInstance().getSoundManager().stop();
+            CineFx.tint(0x1060FF, 0);
+            CineFx.fade(0.8F, 0.3F);
+        }
+        if (t == b.breath + 4) CineSound.flat("minecraft:entity.warden.heartbeat", 1.6F, 0.4F);
+        if (t == b.rise - 2) CineFx.fade(0F, 0.5F);
         if (t == b.rise) {
             CineFx.flash(0xD8FCFF, 0.8F, 0.1F);
             CineFx.shake(a, 40, 1.6F, 40);
@@ -230,7 +267,7 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
             HelvarFxDraw.flat(buffers, HelvarFxDraw.at(HelvarFxDraw.rings(), fallAge / 18F), pose, cam, a.add(0, 0.08, 0), 2 + 5 * HelvarFxDraw.ease(fallAge / 18F), 0, HelvarFxDraw.col(0xA8C8E0, Math.max(0, 1 - fallAge / 18F)));
         }
         // the souls of the hall, in streams off its candles and its dead, into him
-        float stream = ramp(time, b.pull, b.pull + 20) * (1 - ramp(time, b.rise - 4, b.rise));
+        float stream = ramp(time, b.pull, b.pull + 20) * (1 - ramp(time, b.breath - 4, b.breath));
         if (stream > 0) {
             int n = candles.flames.size();
             Vec3 into = chest(c);
@@ -241,12 +278,12 @@ public final class HelvarFallScript implements CineScript, HelvarStage.Acting {
                 HelvarFxDraw.soulStream(buffers, pose, cam, from, into, time, 6, on, i);
             }
             // and the souls thrashing round him as they go in
-            HelvarFxDraw.orbitFaces(buffers, pose, cam, into, 2.6 - 0.8 * ramp(time, b.pull, b.rise), time, 10, 0.5, 0.12, stream, 3);
+            HelvarFxDraw.orbitFaces(buffers, pose, cam, into, 2.6 - 0.8 * ramp(time, b.pull, b.breath), time, 10, 0.5, 0.12, stream, 3);
             HelvarFxDraw.orbitFaces(buffers, pose, cam, into.add(0, 0.8, 0), 2.0, time, 8, -0.9, -0.16, stream * 0.8F, 7);
             buffers.endBatch();
         }
         // soul lightning off him as they fill him
-        float arcs = ramp(time, b.souls, b.souls + 20) * (1 - ramp(time, b.rise, b.rise + 6));
+        float arcs = ramp(time, b.souls, b.souls + 20) * (1 - ramp(time, b.breath, b.breath + 3));
         if (arcs > 0) {
             Vec3 from = chest(c);
             for (int i = 0; i < 5; i++) {

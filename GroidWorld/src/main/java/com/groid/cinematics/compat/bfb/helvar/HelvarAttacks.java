@@ -170,6 +170,78 @@ public final class HelvarAttacks {
         }
     }
 
+    /**
+     * The Echo's Phantom Blades: ghosts of his sword hang high over marks of soul fire, then drop: a line of them from him through one of you and
+     * past, or a ring closing round one of you with the last blade on the spot they stood. Step off the marks.
+     */
+    static int phantomBlades(ServerLevel level, UnderworldKnightEntity h, List<ServerPlayer> ps, float dmg) {
+        long now = level.getGameTime();
+        List<ServerPlayer> targets = new ArrayList<>(ps);
+        targets.removeIf(Player::isCreative);
+        if (targets.isEmpty()) return 0;
+        ServerPlayer t = targets.get(level.random.nextInt(targets.size()));
+        List<Vec3> spots = new ArrayList<>();
+        List<Integer> lands = new ArrayList<>();
+        if (level.random.nextBoolean()) {
+            Vec3 dir = t.position().subtract(h.position()).multiply(1, 0, 1);
+            dir = dir.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, h.getYRot()) : dir.normalize();
+            for (int k = 0; k < 12; k++) {
+                spots.add(h.position().add(dir.scale(3 + k * 2)));
+                lands.add(26 + k * 2);
+            }
+        } else {
+            for (int k = 0; k < 8; k++) {
+                double a = k * Math.PI / 4;
+                spots.add(t.position().add(Math.cos(a) * 3.5, 0, Math.sin(a) * 3.5));
+                lands.add(30);
+            }
+            spots.add(t.position());
+            lands.add(42);
+        }
+        level.playSound(null, h.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.HOSTILE, 2.5F, 0.4F);
+        level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 3F, 0.6F);
+        Vec3 down = new Vec3(0, -1, 0);
+        int last = 0;
+        for (int i = 0; i < spots.size(); i++) {
+            Vec3 at = ground(level, h, spots.get(i));
+            if (at == null) continue;
+            int land = lands.get(i);
+            last = Math.max(last, land);
+            Vec3 top = at.add(0, 9, 0);
+            // the mark on the floor, and the blade hanging point-down over it until it drops (9 blocks: 7 ticks of fall)
+            SoulFx.spawn(level, SoulFx.SEAL, at, land, 1.3F, 0, 0);
+            SoulFx fx = SoulFx.blade(level, top, down.scale(1.4), land + 12);
+            fx.setParam(land - 7);
+            at(h, now + land - 7, () -> {
+                level.playSound(null, BlockPos.containing(top), SoundEvents.TRIDENT_THROW, SoundSource.HOSTILE, 0.9F, 0.5F);
+                fly(level, h, fx, top, down, dmg, 0);
+            });
+        }
+        return last > 0 ? 24 : 0;
+    }
+
+    /**
+     * The Echo's Spirit Rings: his hand slammed to the floor (a seal of soul fire round him, a beat to see it), then three rings of spirit fire
+     * roll out of him one after another, each wider than the last. Each burns only what stands on the floor: jump them, or dash through.
+     */
+    static int spiritRings(ServerLevel level, UnderworldKnightEntity h, float dmg) {
+        long now = level.getGameTime();
+        int wind = 26, gap = 16;
+        Vec3 g = ground(level, h, h.position());
+        Vec3 c = g == null ? h.position() : g;
+        SoulFx.spawn(level, SoulFx.SEAL, c, wind + 4, 3.2F, 0, 0);
+        level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3F, 0.7F);
+        level.playSound(null, h.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 3F, 0.5F);
+        for (int i = 0; i < 3; i++) {
+            int reach = 14 + i * 5;
+            at(h, now + wind + i * gap, () -> {
+                level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.6F, 0.6F);
+                shockwave(level, h, c, dmg * 0.8F, reach);
+            });
+        }
+        return wind + 2 * gap + 12;
+    }
+
     /** One soul blade in flight: 1.4 blocks a tick, until it strikes something or a wall, or has gone 40 blocks. */
     private static void fly(ServerLevel level, UnderworldKnightEntity h, SoulFx fx, Vec3 at, Vec3 dir, float dmg, int step) {
         Vec3 next = at.add(dir.scale(1.4));

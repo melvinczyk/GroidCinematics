@@ -40,13 +40,18 @@ public final class MaledictusDeathScript implements CineScript, MaledictusStage.
         m.perform(perf, time);
     }
 
+    /** The way he faced when the scene first saw him. */
+    @Nullable private Vec3 facing;
+
     @Override
     public @Nullable Shot shot(SceneCtx c) {
         int t = c.t();
         Maledictus_Entity m = c.subject() instanceof Maledictus_Entity e && !e.isRemoved() ? e : null;
         if (m != null) lay = m.position();
+        // his own front, as he stood when it began: framed from the scene's front, a death that faced elsewhere was shot through his wings
+        if (m != null && facing == null) facing = Vec3.directionFromRotation(0, m.yBodyRot);
         Vec3 a = lay != null ? lay : c.anchor;
-        Vec3 f = c.front, side = new Vec3(-f.z, 0, f.x);
+        Vec3 f = facing != null ? facing : c.front, side = new Vec3(-f.z, 0, f.x);
         int pause = b.end1 + 24;
         // the blow: low and close from his side, swinging round to the front as he reels
         if (t < 24) {

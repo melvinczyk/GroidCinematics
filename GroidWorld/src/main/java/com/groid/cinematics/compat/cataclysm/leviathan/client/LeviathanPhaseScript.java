@@ -33,6 +33,14 @@ public final class LeviathanPhaseScript implements CineScript {
         return e == null ? c.front : Vec3.directionFromRotation(0, e.getYRot());
     }
 
+    /** The camera's orbit runs from 35 to -40 degrees off its front ({@link #shot}): whether {@code dir} is within 25 degrees of that arc. */
+    private static boolean onOrbit(Vec3 dir, Vec3 front) {
+        for (int ang = -40; ang <= 35; ang += 5) {
+            if (dir.dot(front.yRot((float) Math.toRadians(ang))) > Math.cos(Math.toRadians(25))) return true;
+        }
+        return false;
+    }
+
     @Override
     public @Nullable Shot shot(SceneCtx c) {
         int t = c.t();
@@ -63,10 +71,12 @@ public final class LeviathanPhaseScript implements CineScript {
         }
         if (t % 40 == 8) LeviathanFx.flat("minecraft:entity.warden.heartbeat", 1.1F, 0.45F);
         if (t == b.doors) {
-            // doors tearing open all round it, one after another
+            // doors tearing open all round it, one after another; none on the side the camera orbits through (one would fill the frame)
             for (int i = 0; i < 6; i++) {
                 double a = Math.PI * 2 * i / 6;
-                LeviathanFx.portal(base.add(Math.cos(a) * 24, 3 + (i % 2) * 6, Math.sin(a) * 24), (float) Math.toDegrees(a) + 90, 260);
+                Vec3 dir = new Vec3(Math.cos(a), 0, Math.sin(a));
+                if (onOrbit(dir, f)) continue;
+                LeviathanFx.portal(base.add(dir.scale(24)).add(0, 3 + (i % 2) * 6, 0), (float) Math.toDegrees(a) + 90, 260);
             }
             LeviathanFx.flat("cataclysm:portal_abyss_blast", 1.4F, 0.5F);
             CineFx.shake(base, 80, 0.9F, 30);

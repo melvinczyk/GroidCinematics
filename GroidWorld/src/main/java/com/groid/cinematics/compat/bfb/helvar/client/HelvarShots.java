@@ -87,7 +87,7 @@ public final class HelvarShots {
         if (all || mode.equals("helvarintro")) {
             HelvarBeats.Intro b = new HelvarBeats.Intro();
             AutoShot.shots(HelvarBeats.INTRO, video ? every(b.end) : new int[]{6, 40, b.hold + 10, b.farmer + 40, b.pull + 20, b.entered + 10,
-                    b.orion + 20, b.scylla + 40, b.you + 20, b.iam + 40, b.azazel + 60, b.gift + 40, b.ignis + 60, b.warden + 50, b.kingdom + 30,
+                    b.orion + 20, b.scylla + 40, b.there + 20, b.candles + 40, b.name + 60, b.name + 130, b.you + 20, b.iam + 40, b.azazel + 60, b.gift + 40, b.ignis + 60, b.warden + 50, b.kingdom + 30,
                     b.walkin + 60, b.walkin + 150, b.throwT - 4, b.throwT + 4, b.entered2 + 4, b.entered2 + 14, b.entered2 + 24, b.entered2 + 36, b.land - 6, b.land + 20, b.walkin + 260, b.walkin + 300,
                     b.throne + 10, b.levelled - 2, b.levelled + 6, b.title + 30, b.title + 80});
             // walk in: he wakes at 24 blocks
@@ -666,6 +666,8 @@ public final class HelvarShots {
         move("grab", 10, 30, 52);
         move("grasp", 12, 26);
         move("sink", 10, 25, 34);
+        move("phantom", 10, 26, 34, 46);
+        move("rings", 14, 30, 46, 62);
         move("souls", 5);
         move("nova", 20, 50, 66, 74);
         move("blades", 6, 14);

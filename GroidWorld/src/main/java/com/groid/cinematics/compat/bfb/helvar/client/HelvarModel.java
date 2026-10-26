@@ -57,8 +57,39 @@ public final class HelvarModel extends CustomEntityGeoModel<UnderworldKnightEnti
         return HelvarRenderer.echo(knight) || HelvarStage.soulForm(knight);
     }
 
+    /**
+     * The Echo wears Summoner Scrolls' own echo of him ({@code underworld_knight_summon}, laid out on the same 320 sheet as his body): drawn
+     * under our id, so Block Factory's glow layer, which looks for {@code <texture>_emissive}, finds the summon's {@code _glow} beside it.
+     */
+    private static final ResourceLocation ECHO_TEXTURE = com.groid.cinematics.GroidCinematics.id("textures/entity/helvar/echo_summon.png"),
+            ECHO_GLOW = com.groid.cinematics.GroidCinematics.id("textures/entity/helvar/echo_summon_emissive.png");
+    private static boolean echoBound;
+
+    @org.jetbrains.annotations.Nullable
+    private static ResourceLocation echoTexture() {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("summonerscrolls")) return null;
+        if (!echoBound) {
+            var tm = Minecraft.getInstance().getTextureManager();
+            tm.register(ECHO_TEXTURE, new net.minecraft.client.renderer.texture.SimpleTexture(
+                    new ResourceLocation("summonerscrolls", "textures/entity/summon/underworld_knight_summon.png")));
+            tm.register(ECHO_GLOW, new net.minecraft.client.renderer.texture.SimpleTexture(
+                    new ResourceLocation("summonerscrolls", "textures/entity/summon/underworld_knight_summon_glow.png")));
+            echoBound = true;
+        }
+        return ECHO_TEXTURE;
+    }
+
+    /** He is drawn in the summon skin now (the Echo, with Summoner Scrolls installed). */
+    static boolean echoSkin(UnderworldKnightEntity knight) {
+        return (HelvarRenderer.echo(knight) || HelvarStage.summonedForm(knight)) && net.minecraftforge.fml.ModList.get().isLoaded("summonerscrolls");
+    }
+
     @Override
     public ResourceLocation getTextureResource(UnderworldKnightEntity knight) {
+        if (HelvarRenderer.echo(knight) || HelvarStage.summonedForm(knight)) {
+            ResourceLocation summon = echoTexture();
+            if (summon != null) return summon;
+        }
         if (soul(knight)) return PHASE_2_TEXTURE;
         return knight.isTransformed() ? PHASE_2_TEXTURE : super.getTextureResource(knight);
     }

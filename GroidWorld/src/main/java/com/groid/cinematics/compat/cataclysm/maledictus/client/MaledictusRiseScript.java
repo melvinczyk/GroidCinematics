@@ -178,7 +178,8 @@ public final class MaledictusRiseScript implements CineScript, MaledictusStage.A
         if (t < b.witness + 34) {
             double k = smooth((t - (b.land + 14)) / (double) (b.witness + 34 - b.land - 14));
             Vec3 eye = him.add(f.scale(Mth.lerp(k, 5.2, 4.2))).add(r.scale(Mth.lerp(k, -1.8, -1.0))).add(0, Mth.lerp(k, 0.4, 0.9), 0);
-            return new Shot(eye, head.add(0, Mth.lerp(k, 0.1, 0.6), 0), (float) Mth.lerp(k, 70, 58), (float) (3 * Math.sin((t - b.come) * 0.07)), t == b.land + 14).asFree();
+            // (kept off the walls: close and low by the Frosted Prison's ice, a wall came between)
+            return new Shot(eye, head.add(0, Mth.lerp(k, 0.1, 0.6), 0), (float) Mth.lerp(k, 70, 58), (float) (3 * Math.sin((t - b.come) * 0.07)), t == b.land + 14);
         }
         if (t < b.title) {
             double k = smooth((t - (b.witness + 34)) / (double) (b.title - b.witness - 34));

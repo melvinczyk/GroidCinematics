@@ -41,7 +41,7 @@ public final class HelvarBeats {
     public static final class Intro {
         /** Block Factory's intro (seconds): the throw, the skeleton cut down, the leap, the landing, the blade level, its end. */
         public static final float THROW = 10.375F, KILL = 10.5F, LEAP = 10.67F, LAND = 11.7F, LEVELLED = 17.0F, END = 18.8F;
-        public final int open = 0, hold, farmer, pull, entered, orion, champion, scylla, you, iam, azazel, gift, ignis, warden, kingdom,
+        public final int open = 0, hold, farmer, pull, entered, orion, champion, scylla, there, candles, name, you, iam, azazel, gift, ignis, warden, kingdom,
                 walkin, another, throwT, land, entered2, throne, levelled, rest, title, end;
 
         public Intro() {
@@ -52,7 +52,11 @@ public final class HelvarBeats {
             orion = entered + len("entered", 20) + 26;
             champion = orion + len("orion", 50) + 12;
             scylla = champion + len("champion", 56) + 12;
-            you = scylla + len("scylla", 120) + 24;
+            // he looks up from the page: he knew you were coming, and how (his candles, his dead)
+            there = scylla + len("scylla", 120) + 24;
+            candles = there + len("i_there", 70) + 16;
+            name = candles + len("i_candles", 110) + 12;
+            you = name + len("i_name", 150) + 18;
             iam = you + len("you", 70) + 18;
             azazel = iam + len("iam", 130) + 16;
             gift = azazel + len("azazel", 140) + 14;
@@ -183,14 +187,18 @@ public final class HelvarBeats {
      * rises, transformed, in a column of soul fire; "I told you. Nothing that comes to me ever leaves." His second life.
      */
     public static final class Fall {
-        public final int fall = 0, silence = 120, notyet, pull, souls, rise, stand, title, end;
+        public final int fall = 0, silence = 120, notyet, pull, souls, swell, breath, rise, stand, title, end;
 
         public Fall() {
             notyet = silence + 30;
             pull = notyet + len("notyet", 24) + 16;
             souls = pull + 40;
-            rise = souls + len("souls", 76) + 10;
-            stand = rise + 40;
+            // the souls keep coming after his line, the hall shaking harder and harder (the user, 2026-10-26: not dramatic enough); then
+            // a held breath, everything cut but his heart; then he rises
+            swell = souls + len("souls", 76) + 6;
+            breath = swell + 56;
+            rise = breath + 16;
+            stand = rise + 50;                                  // helvar.getup: 2.4 s off the floor into his crouch
             title = stand + len("nothing", 70) + 12;
             end = title + 70;
         }
@@ -218,7 +226,7 @@ public final class HelvarBeats {
         // the Echo rises
         public final int felt, teacher, sink, dark, rise, shake, erupt, ball, burst, face, speak;
         // Entered
-        public final int rage, ledger, crack, vision, vision2, back, azazel, fool, gate, craft, you, come, gone;
+        public final int rage, ledger, crack, vision, vision2, back, omen, eyes, hush, azazel, fool, gate, craft, you, come, gone;
         public final int title, release, end;
 
         public Death() {
@@ -242,7 +250,7 @@ public final class HelvarBeats {
                 title = speak + len("x_rise", 80) + 14;
                 release = title + 50;
                 end = release + 20;
-                rage = ledger = crack = vision = vision2 = back = azazel = fool = gate = craft = you = come = gone = end;
+                rage = ledger = crack = vision = vision2 = back = omen = eyes = hush = azazel = fool = gate = craft = you = come = gone = end;
             } else {
                 rage = 40;
                 ledger = rage + len("x_kingdom", 60) + 18;
@@ -251,13 +259,19 @@ public final class HelvarBeats {
                 vision = burst + 34;
                 vision2 = vision;                                   // no walk home: straight to the fallen
                 back = vision2 + 300;
-                azazel = back + 30;                                 // he comes: a cocoon of red light over the place, unfurling
-                fool = azazel + 60;
-                gate = fool + VoiceBank.ticks("azazel", "h_fool", 30) + 14;
-                craft = gate + VoiceBank.ticks("azazel", "h_gate", 70) + 16;
-                you = craft + VoiceBank.ticks("azazel", "h_craft", 110) + 26;   // he turns to you
-                come = you + VoiceBank.ticks("azazel", "h_you", 60) + 14;
-                gone = come + VoiceBank.ticks("azazel", "h_come", 80) + 34;
+                // something huge is coming (the user, 2026-10-26: "it needs some delay"): the floor glows red and shakes harder, a drone
+                // swells under slow heartbeats, two red eyes open high in the dark; then a breath of nothing at all; then he comes
+                omen = back + 20;
+                eyes = omen + 110;
+                hush = omen + 150;
+                azazel = hush + 20;                                 // he comes: a cocoon of red light over the place, unfurling
+                fool = azazel + 100;
+                // his voice rings on after each line (echoes, a great empty place): room for it before the next
+                gate = fool + VoiceBank.ticks("azazel", "h_fool", 30) + 40;
+                craft = gate + VoiceBank.ticks("azazel", "h_gate", 70) + 40;
+                you = craft + VoiceBank.ticks("azazel", "h_craft", 110) + 50;   // he turns to you
+                come = you + VoiceBank.ticks("azazel", "h_you", 60) + 36;
+                gone = come + VoiceBank.ticks("azazel", "h_come", 80) + 60;
                 title = gone + 10;
                 release = title + 40;
                 end = release + 30;

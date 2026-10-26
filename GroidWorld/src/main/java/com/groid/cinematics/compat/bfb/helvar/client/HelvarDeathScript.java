@@ -70,6 +70,8 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             "groidcinematics:charred_knight", "groidcinematics:charred_knight", "groidcinematics:charred_knight", "groidcinematics:charred_knight",
             "groidcinematics:kept_archer", "groidcinematics:kept_archer", "groidcinematics:kept_archer", "groidcinematics:kept_archer",
             "groidcinematics:charred_knight", "groidcinematics:kept_legionary", "groidcinematics:kept_legionary", "groidcinematics:charred_knight"};
+    /** The drone under the wait before Azazel comes. */
+    @Nullable private CineSound.Ramp omenDrone;
     /** The Nether army's march: blocks a tick, and where its front rank starts (blocks behind the stage's centre). */
     private static final float MARCH = 0.28F, START = -36F;
 
@@ -132,12 +134,13 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
     /** Body {@code i} (rank {@code i / 4}, file {@code i % 4}) in the Nether column: marching on until the wave takes it. */
     private Vec3 fallenAt(SceneCtx c, int i, float time) {
         float adv = MARCH * Math.max(0F, Math.min(time, deathT() + (i / 4) * 3) - b.vision);
-        return c.anchor.add(c.front.scale(START - (i / 4) * 2.6 + adv)).add(c.right.scale((i % 4 - 1.5) * 2.4));
+        // ranks and files wide enough that no two bodies ever overlap (the Charred Knights are broad)
+        return c.anchor.add(c.front.scale(START - (i / 4) * 3.8 + adv)).add(c.right.scale((i % 4 - 1.5) * 3.6));
     }
 
     private Vec3 armyMid(SceneCtx c, float time) {
         float adv = MARCH * Math.max(0F, Math.min(time, deathT() + 4) - b.vision);
-        return c.anchor.add(c.front.scale(START - 3.9 + adv)).add(0, 1.1, 0);
+        return c.anchor.add(c.front.scale(START - 5.7 + adv)).add(0, 1.1, 0);
     }
 
     private float armyYaw(SceneCtx c) {
@@ -279,7 +282,10 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         }
         if (t < b.crack) {
             float k = smooth((t - b.ledger) / (float) (b.crack - b.ledger));
-            return new Shot(c.at(6 + k, 2.2, 2.2), chest(c), 44, 0, t == b.ledger);
+            // from his side and above (his head down, he leans out over the floor toward the front): from in front, the lens was inside his armour
+            Vec3 base = c.subject() != null ? c.subject().position() : a;
+            Vec3 eye = base.add(c.right.scale(9 + k)).add(c.front.scale(3)).add(0, 4.5, 0);
+            return new Shot(eye, chest(c), 44, 0, t == b.ledger);
         }
         if (t < b.vision) {
             float k = smooth((t - b.crack) / (float) (b.vision - b.crack));
@@ -309,9 +315,14 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             float k = smooth(ramp(t, d + 80, b.back));
             return new Shot(mid.add(c.front.scale(8)).add(0, 1.4, 0), mid.add(0, 1 + 16 * k, 0), 66 + 6 * k, 0, t == d + 80).asFree();
         }
+        if (t < b.omen) return new Shot(c.at(12, 2, 2.2), a.add(0, 1.5, 0), 60, 0, t == b.back);
         if (t < b.azazel) {
-            float k = smooth((t - b.back) / (float) (b.azazel - b.back));
-            return new Shot(c.at(12 - k, 2, 2.2), a.add(0, 1.5, 0), 60, 0, t == b.back);
+            // something is coming: low over the floor, creeping in on the place he died, the shaking growing; at the end the lens tilts up
+            // into the dark over it, where the eyes are
+            float k = smooth((t - b.omen) / (float) (b.azazel - b.omen));
+            float up = smooth(ramp(t, b.eyes - 20, b.eyes + 30));
+            Shot s = new Shot(c.at(13 - 4 * k, 1.4, 1.7), a.add(0, 0.4 + 7.5 * up, 0), 62 - 8 * up, 0, t == b.omen);
+            return com.groid.cine.client.Cam.handheld(s, 0.06F + 0.3F * ramp(t, b.omen, b.hush), t);
         }
         Vec3 face = azazelFace(c);
         if (t < b.fool) {
@@ -387,6 +398,12 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         return fin || time >= b.burst - 1;
     }
 
+    /** He stands in the burst as the summoned Echo (his summon skin, spirits round him), and stays so to the end of the scene. */
+    @Override
+    public boolean summoned(SceneCtx c, float time) {
+        return !fin && time >= b.burst - 1;
+    }
+
     @Override
     public float glow(SceneCtx c, float time) {
         return fin ? ramp(time, b.crack, b.burst) : 0;
@@ -447,6 +464,12 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         if (t >= b.dark && t < b.rise - 6) CineFx.fade(1F, 0.06F);
         if (t >= b.rise - 6 && t < b.erupt) CineFx.fade(0.55F, 0.05F);
         if (t >= b.erupt && t < b.burst) CineFx.fade(0.25F, 0.05F);
+        // a held breath before the burst: everything cut, the ball's light the only thing left, one heartbeat
+        if (t == b.burst - 16) {
+            Minecraft.getInstance().getSoundManager().stop();
+            CineFx.fade(0.85F, 0.25F);
+        }
+        if (t == b.burst - 10) CineSound.flat("minecraft:entity.warden.heartbeat", 1.6F, 0.4F);
         if (t == b.burst - 1) CineFx.fade(0F, 1F);
         if (t == b.rise - 6) CineSound.flat("minecraft:entity.warden.heartbeat", 1.4F, 0.35F);
         if (t == b.rise) {
@@ -559,7 +582,7 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
         // every soul goes up at once
         for (int i = 0; i < FALLEN.length; i++) {
             int fall = fallT(i);
-            if (t == fall + 6) CineSound.at("minecraft:entity.generic.big_fall", fallenAt(c, i, t), 0.7F, 0.6F);
+            if (t == fall + 6) CineSound.at("minecraft:entity.vex.death", fallenAt(c, i, t), 0.5F, 0.5F);
             if (t >= fall + 20 && t < fall + 100 && t % 3 == 0) {
                 Vec3 p = fallenAt(c, i, t).add((rnd.nextFloat() - 0.5) * 0.6, 0.6 + rnd.nextFloat(), (rnd.nextFloat() - 0.5) * 0.6);
                 Ember.drift(p, new Vec3(0, 0.18 + rnd.nextFloat() * 0.08, 0), "minecraft:soul_" + rnd.nextInt(11), 50, 0.4F, 0xFFFFFF, 1);
@@ -570,6 +593,38 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             CineFx.flash(0x000000, 1.0F, 0.05F);
             CineFx.tint(0, 0);
         }
+        // ---- something is coming
+        if (t == b.omen) {
+            int from = b.omen, to = b.hush;
+            omenDrone = CineSound.ramp("minecraft:ambient.soul_sand_valley.loop", null, x -> 0.9F * ramp(x, from, to - 30) * (1 - ramp(x, to - 4, to)),
+                    x -> 0.5F + 0.2F * ramp(x, from, to));
+            CineFx.tint(0x200000, 0.08F);
+        }
+        if (t > b.omen && t < b.hush) {
+            float k = ramp(t, b.omen, b.hush);
+            // the heart slows as the dread grows; the ground answers with a rumble, closer each time
+            int beat = (int) Mth.lerp(k, 26, 40);
+            if ((t - b.omen) % beat == 0) CineSound.flat("minecraft:entity.warden.heartbeat", 0.8F + 0.6F * k, 0.6F - 0.1F * k);
+            if ((t - b.omen) % 45 == 20) {
+                CineSound.flat("minecraft:entity.ender_dragon.growl", 0.25F + 0.5F * k, 0.35F);
+                CineSound.at("minecraft:block.basalt.break", a, 3F, 0.4F);
+                CineFx.shake(a, 40, 0.25F + 0.8F * k, 26);
+            }
+            if (t % 4 == 0) Ember.drift(a.add((rnd.nextFloat() - 0.5) * 10, 0.1, (rnd.nextFloat() - 0.5) * 10), new Vec3(0, 0.05 + 0.1 * k, 0),
+                    "minecraft:ash", 40, 0.25F, 0xFF5030, 0.9F);
+            CineFx.vignette(0.4F + 0.4F * k);
+        }
+        if (t == b.eyes) {
+            CineSound.flat("minecraft:entity.elder_guardian.curse", 0.7F, 0.35F);
+            CineSound.flat("minecraft:block.respawn_anchor.deplete", 0.9F, 0.4F);
+        }
+        if (t == b.hush) {
+            // a breath of nothing at all
+            if (omenDrone != null) omenDrone.end();
+            Minecraft.getInstance().getSoundManager().stop();
+            CineFx.fade(0.6F, 0.08F);
+        }
+        if (t == b.azazel) CineFx.fade(0, 0.2F);
         // ---- his teacher, himself
         if (t == b.azazel) {
             CineSound.flat("minecraft:block.beacon.deactivate", 0.8F, 0.35F);
@@ -753,17 +808,20 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
                 if (e == null) continue;
                 int fall = fallT(i);
                 float in = ramp(time, b.vision, b.vision + 8);
-                float gone = 1 - ramp(time, fall + 56, fall + 96);
+                // struck, it stops where it stands, flares white, and fades as its soul leaves it: no toppling (the vanilla death roll laid
+                // them on their sides in a heap, glitched)
+                float gone = 1 - ramp(time, fall + 6, fall + 40);
+                float flare = ramp(time, fall, fall + 3) * (1 - ramp(time, fall + 3, fall + 16));
                 final int fi = fall;
                 Vec3 at = fallenAt(c, i, time);
                 boolean walking = time < fall;
-                Ghost.draw(e, at, armyYaw(c), 1F, HelvarFx.argbA(0xBFEFFF, 0.85F * vis * in * gone), pose, buffers, cam, partial,
+                if (gone > 0.01F) Ghost.draw(e, at, armyYaw(c), 1F, HelvarFx.argbA(flare > 0 ? 0xFFFFFF : 0xBFEFFF, Math.min(1F, (0.85F + flare) * vis * in * gone)),
+                        pose, buffers, cam, partial,
                         en -> {
-                            en.tickCount = (int) time + fi * 3;
+                            en.tickCount = walking ? (int) time + fi * 3 : fi + fi * 3;
                             if (en instanceof LivingEntity l) {
-                                boolean dead = time >= fi;
-                                l.setHealth(dead ? 0F : l.getMaxHealth());
-                                l.deathTime = dead ? Math.min(34, (int) (time - fi)) : 0;
+                                l.setHealth(l.getMaxHealth());
+                                l.deathTime = 0;
                                 if (walking) l.walkAnimation.update(0.6F, 0.5F);
                                 else l.walkAnimation.update(0F, 1F);
                             }
@@ -777,6 +835,23 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
                     var g = buffers.getBuffer(CineRenderTypes.glow());
                     Draw.strip(g, pose, cam, base.add(0, 14 * up - 3, 0), base.add(0, 14 * up, 0), 0.25, Draw.argb(0.8F * soul * vis, 0.7F, 0.95F, 1F), Draw.argb(0, 0.3F, 0.7F, 1F));
                     buffers.endBatch(CineRenderTypes.glow());
+                }
+            }
+            buffers.endBatch();
+        }
+        // ---- something coming: red light welling up through the floor where he died, pulsing, wider each beat; then two red eyes high in the dark
+        float dread = ramp(time, b.omen, b.omen + 60) * (1 - ramp(time, b.azazel + 10, b.azazel + 40));
+        if (dread > 0.01F) {
+            float k = ramp(time, b.omen, b.hush);
+            float pulse = 0.65F + 0.35F * Mth.sin(time * (0.12F + 0.1F * k));
+            HelvarFx.light(pose, buffers, cam, a.add(0, 0.08, 0), 3F + 9F * k, HelvarFx.argbA(0xFF1A08, 0.5F * dread * pulse), HelvarFx.GLOW, 0);
+            float eyes = ramp(time, b.eyes, b.eyes + 24) * (1 - ramp(time, b.azazel + 30, b.azazel + 50));
+            if (eyes > 0.01F) {
+                Vec3 over = a.add(c.front.scale(-1.5)).add(0, 8.2, 0);
+                for (int side = -1; side <= 1; side += 2) {
+                    Vec3 eye = over.add(c.right.scale(0.55 * side));
+                    HelvarFx.light(pose, buffers, cam, eye, 0.5F, HelvarFx.argbA(0xFF2A18, eyes), HelvarFx.FLARE, time * 0.01F);
+                    HelvarFx.light(pose, buffers, cam, eye, 1.8F, HelvarFx.argbA(0xFF1008, 0.35F * eyes), HelvarFx.GLOW, 0);
                 }
             }
             buffers.endBatch();
@@ -829,6 +904,9 @@ public final class HelvarDeathScript implements CineScript, HelvarStage.Acting {
             // the Nether, once the army is in view; else the dark of the hall
             float nv = ramp(time, b.vision - 4, b.vision + 2) * (1 - ramp(time, b.back - 2, b.back));
             if (nv > 0.5F) return new Fog(1F, 50, 0.22F, 0.05F, 0.03F);
+            // the wait: the dark closes in, reddening
+            float dread = ramp(time, b.omen, b.hush) * (1 - ramp(time, b.azazel + 20, b.azazel + 60));
+            if (dread > 0.01F) return new Fog(1F, Mth.lerp(dread, 24, 13), Mth.lerp(dread, 0.02F, 0.09F), 0.01F, 0.01F);
             float k = ramp(time, 10, b.rage) * (1 - ramp(time, b.title + 20, b.end));
             return new Fog(k, 24, 0.02F, 0.01F, 0.02F);
         }

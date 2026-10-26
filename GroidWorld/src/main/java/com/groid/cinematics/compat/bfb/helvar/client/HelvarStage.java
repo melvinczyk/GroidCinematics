@@ -34,6 +34,11 @@ public final class HelvarStage {
             return false;
         }
 
+        /** Drawn as the summoned Echo (Summoner Scrolls' echo of him, spirits round him): the moment he stands again in the Echo's rise. */
+        default boolean summoned(SceneCtx c, float time) {
+            return false;
+        }
+
         /** Soul-light over him, 0..1 (his armour lit from inside). */
         default float glow(SceneCtx c, float time) {
             return 0;
@@ -45,6 +50,13 @@ public final class HelvarStage {
         SceneCtx c = com.groid.cine.client.ClientScenes.ctx();
         if (c == null || c.subject() != e || !(com.groid.cine.client.ClientScenes.script() instanceof Acting a)) return false;
         return a.spirit(c, c.time(net.minecraft.client.Minecraft.getInstance().getFrameTime()));
+    }
+
+    /** Drawn as the summoned Echo right now, in a scene of his (the Echo's rise, from the burst on). */
+    static boolean summonedForm(UnderworldKnightEntity e) {
+        SceneCtx c = com.groid.cine.client.ClientScenes.ctx();
+        if (c == null || c.subject() != e || !(com.groid.cine.client.ClientScenes.script() instanceof Acting a)) return false;
+        return a.summoned(c, c.time(net.minecraft.client.Minecraft.getInstance().getFrameTime()));
     }
 
     /** A client-only copy of him being drawn right now (another boss's memory of him): the body it is posed in. Set around the draw call. */

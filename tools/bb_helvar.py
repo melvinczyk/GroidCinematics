@@ -83,8 +83,12 @@ def shot(vid, pos, target):
 
 
 def pose(name, t):
-    ev('Animation.all.forEach(a => { a.playing = false; }); var a = Animation.all.find(a => a.name == %s); '
-       'if (!a) throw "no animation " + %s; a.select(); Timeline.setTime(%f); Animator.preview(); true'
+    # in Animate mode: in Edit mode the frame is drawn in its rest pose again before the screenshot (only t=0 of some clips came out)
+    ev('if (Modes.selected.id != "animate") Modes.options.animate.select(); '
+       'Animation.all.forEach(a => { a.playing = false; }); var a = Animation.all.find(a => a.name == %s); '
+       'if (!a) throw "no animation " + %s; var o = Animation.all.find(x => x != a); if (o) o.select(); '
+       # (a clip selected again is drawn in its rest pose: another one first)
+       'a.select(); Timeline.setTime(%f); Animator.preview(); true'
        % (json.dumps(name), json.dumps(name), t))
 
 

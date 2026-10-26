@@ -50,7 +50,8 @@ import java.util.WeakHashMap;
  * <li><b>The Echo</b> (after "Rise"). <i>Soul theft</i>: "Hold still." (he draws on every soul that can see him: break his sight, or strike
  *     him hard enough and he falls, open), <i>Grasp of the Kept</i>, and he <i>sinks</i> and stands up behind one of you. Every soul he
  *     steals circles him and wards him; under half his life he spends them all on a <i>Soul Nova</i>. His combo looses soul blades, his
- *     thrust a lance.</li>
+ *     thrust a lance. <i>Phantom Blades</i> drop on marks of soul fire (a line through you, or a ring closing on you), and his hand on the
+ *     floor rolls out three <i>Spirit Rings</i> (jump them).</li>
  * </ul>
  * In any life: what dies in his hall feeds him (the Tithe), and a player who falls there stands back up as one of his Kept.
  * All of his are undead of the host ({@link Units}); they carry {@code GroidCamp} = his id, so the host's own rules apply to them.
@@ -175,6 +176,8 @@ public final class HelvarFight {
             case "grasp" -> HelvarAttacks.grasp(level, h, ps);
             case "sink" -> startSink(level, h, f, ps, now);
             case "haunt" -> startHaunt(level, h, f, ps, now);
+            case "phantom" -> HelvarAttacks.phantomBlades(level, h, ps, dmg);
+            case "rings" -> HelvarAttacks.spiritRings(level, h, dmg);
             case "nova" -> {
                 int t = HelvarAttacks.nova(level, h, dmg, f.souls);
                 releaseSouls(level, h, f, false);
@@ -211,6 +214,8 @@ public final class HelvarFight {
                 can.add("sink");
                 can.add("haunt");
                 can.add("haunt");
+                can.add("phantom");
+                can.add("rings");
             }
         }
         can.remove(f.lastMove);

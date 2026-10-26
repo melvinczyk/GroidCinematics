@@ -60,6 +60,7 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         pose.translate(0, -sink, 0);
         super.render(e, yaw, partial, pose, buffers, light);
         pose.popPose();
+        if ((echo(e) || HelvarStage.summonedForm(e)) && sink <= 0) spirits(e);
         // his soul's aura: his own shape again, a little larger, in a slow swirl of soul-light
         if (HelvarModel.soul(e)) {
             pose.pushPose();
@@ -75,6 +76,34 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         }
     }
 
+    /** The tick each Echo last shed spirits on (the renderer runs every frame; they are shed once a tick). */
+    private static final java.util.Map<UnderworldKnightEntity, Integer> SHED = new java.util.WeakHashMap<>();
+
+    /**
+     * The Echo is a summoned spirit: souls drift up off him, soul fire licks round his feet and hands, and now and then a wisp circles him.
+     * Client-side only, once a tick, never while the game is paused.
+     */
+    private static void spirits(UnderworldKnightEntity e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.isPaused() || mc.level == null || SHED.getOrDefault(e, -1) == e.tickCount) return;
+        SHED.put(e, e.tickCount);
+        var r = e.getRandom();
+        double w = e.getBbWidth() * 0.6, hgt = e.getBbHeight();
+        for (int i = 0; i < 3; i++) {
+            double x = e.getX() + (r.nextDouble() - 0.5) * 2 * w, z = e.getZ() + (r.nextDouble() - 0.5) * 2 * w, y = e.getY() + r.nextDouble() * hgt;
+            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL, x, y, z, 0, 0.03 + r.nextDouble() * 0.04, 0);
+        }
+        if (e.tickCount % 2 == 0) {
+            double a = r.nextDouble() * Math.PI * 2;
+            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, e.getX() + Math.cos(a) * w, e.getY() + 0.1, e.getZ() + Math.sin(a) * w,
+                    0, 0.02, 0);
+        }
+        // a wisp on a slow circle round him
+        double a = e.tickCount * 0.15;
+        mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SCULK_SOUL, e.getX() + Math.cos(a) * (w + 1.2), e.getY() + hgt * 0.55 + Math.sin(a * 0.7) * 0.6,
+                e.getZ() + Math.sin(a) * (w + 1.2), 0, 0.01, 0);
+    }
+
     /** The second, aura pass of the Echo is being drawn. */
     private static boolean aura;
     private static final ResourceLocation SWIRL = new ResourceLocation("textures/entity/creeper/creeper_armor.png");
@@ -86,6 +115,8 @@ public final class HelvarRenderer extends UnderworldKnightRenderer {
         SceneCtx c = ClientScenes.ctx();
         boolean spirit = act != null && c != null ? act.spirit(c, c.time(partial)) : echo(e);
         if (aura) return Color.ofRGBA(0.18F, 0.5F, 0.95F, 0.32F);
+        // the Echo in Summoner Scrolls' summon skin: its own colours, a little see-through
+        if (spirit && HelvarModel.echoSkin(e)) return Color.ofRGBA(1F, 1F, 1F, Math.min(0.9F, al * 1.4F));
         if (spirit) return Color.ofRGBA(0.8F, 0.93F, 1F, Math.min(0.85F, al * 1.4F));   // his soul: his own bones under his helmet, see-through, lit blue
         return al >= 1 ? Color.WHITE : Color.ofRGBA(1F, 1F, 1F, al);
     }

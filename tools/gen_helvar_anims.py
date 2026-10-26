@@ -11,6 +11,7 @@ does the same). Only the bones a pose names are keyed; the rest stay as his own 
   python tools/bb_helvar.py sheet out.png helvar.<anim>:<t> ...   (preview in Blockbench)
 """
 import json
+import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,88 @@ POSITIONED = ['root', 'hips', 'leg_L', 'leg_R', 'arm_L', 'arm_R', 'sword', 'head
 BONES_HIDDEN = ['sword2', 'dagger2', 'root_skeleton', 'root_skeleton2', 'sword7', 'head_pieces']
 
 
+# ---------------------------------------------------------------------------------------------------- his own clips, sampled
+JAR = os.path.join(ROOT, 'libs', 'block_factorys_bosses-2.1.2.jar')
+BFB_ANIM = 'assets/block_factorys_bosses/anim_bosses_rise/entity/knight_boss.animation.json'
+# props and helpers no pose of ours moves (hidden or not his body)
+NOT_BODY = {'camera', 'eyes', 'particle3', 'sword2', 'sword3', 'dagger', 'dagger2', 'dagger3', 'sword7', 'head_pieces', 'root_skeleton', 'root_skeleton2'}
+_BFB = None
+
+
+def bfb(name):
+    global _BFB
+    if _BFB is None:
+        import zipfile
+        with zipfile.ZipFile(JAR) as z:
+            _BFB = json.loads(z.read(BFB_ANIM))['animations']
+    return _BFB[name]
+
+
+def _key(v):
+    if isinstance(v, dict):
+        v = v.get('vector', v.get('post', v.get('pre')))
+        if isinstance(v, dict):
+            v = v.get('vector')
+    return [float(x) for x in v]
+
+
+def sample(clip, bone, chan, t):
+    """Bone {@code bone}'s {@code chan} (rotation/position) in Block Factory's {@code clip} at {@code t} s, linear between keys (rest: 0)."""
+    tr = bfb(clip)['bones'].get(bone, {}).get(chan)
+    if tr is None:
+        return [0.0, 0.0, 0.0]
+    if not isinstance(tr, dict) or 'vector' in tr:
+        return _key(tr)
+    keys = sorted((float(k), _key(v)) for k, v in tr.items())
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t <= t1:
+            k = (t - t0) / max(1e-6, t1 - t0)
+            return [a + (b - a) * k for a, b in zip(v0, v1)]
+    return keys[-1][1]
+
+
+def smooth(k):
+    k = max(0.0, min(1.0, k))
+    return k * k * (3 - 2 * k)
+
+
+# His getting up (the user, 2026-10-26: Not Yet "awkwardly morphs into him standing up"; and he never stands on two legs, he cannot: his
+# own stance is the low crouch with a hand to the floor). From where fake_death_cinematic leaves him, face down, to the first frame of
+# his idle1: his chest lifts first, the left arm plants and pushes, the hips come up under him, and he settles into his crouch. Keyed from
+# his own two poses, so it starts and ends exactly on them.
+GETUP_FROM, GETUP_FROM_T, GETUP_TO, GETUP_TO_T, GETUP_LEN = 'fake_death_cinematic', 8.4, 'animation.idle1', 0.0, 2.4
+# by part: how far along the blend each is at each key (the chest and arms lead, the hips and legs follow)
+GETUP_KEYS = [0.0, 0.5, 1.0, 1.5, 1.9, 2.4]
+LEAD = {'chest': 0.25, 'head': 0.2, 'arm_L': 0.3, 'IK_arm_L': 0.3}
+LAG = {'arm_R': -0.3, 'sword': -0.3, 'IK_Sword': -0.3, 'hips': -0.15, 'body': -0.15, 'leg_L': -0.2, 'leg_R': -0.2, 'IK_leg_L': -0.2, 'IK_leg_R': -0.2, 'leg_L2': -0.2, 'leg_R2': -0.2}
+# the effort on top, peaking as he pushes: head down, chest bowed over the planted hand, the left arm braced
+EFFORT = {'head': (14, 0, 0), 'chest': (10, 0, -6), 'arm_L': (-12, 0, 8)}
+
+
+def getup():
+    a, b = bfb(GETUP_FROM)['bones'], bfb(GETUP_TO)['bones']
+    bones = {}
+    for bone in sorted((set(a) | set(b)) - NOT_BODY):
+        rot, pos = {}, {}
+        for t in GETUP_KEYS:
+            u = t / GETUP_LEN
+            k = smooth(u + (LEAD.get(bone, 0) + LAG.get(bone, 0)) * math.sin(math.pi * u))
+            effort = math.sin(math.pi * min(1.0, u * 1.25)) ** 2
+            r0, r1 = sample(GETUP_FROM, bone, 'rotation', GETUP_FROM_T), sample(GETUP_TO, bone, 'rotation', GETUP_TO_T)
+            p0, p1 = sample(GETUP_FROM, bone, 'position', GETUP_FROM_T), sample(GETUP_TO, bone, 'position', GETUP_TO_T)
+            e = EFFORT.get(bone, (0, 0, 0))
+            key = ('%.2f' % t).rstrip('0').rstrip('.') if t else '0.0'
+            # Block Factory's own form ({"vector": ...}): Blockbench reads it the same way
+            rot[key] = {'vector': vec([x + (y - x) * k + effort * z for x, y, z in zip(r0, r1, e)])}
+            pos[key] = {'vector': vec([x + (y - x) * k for x, y in zip(p0, p1)])}
+        bones[bone] = {'rotation': rot, 'position': pos}
+    for bone in BONES_HIDDEN:
+        bones[bone] = {'scale': [0, 0, 0]}
+    return {'loop': False, 'animation_length': GETUP_LEN, 'bones': bones}
+
+
 def vec(v):
     return [round(float(x), 3) for x in v]
 
@@ -66,6 +149,7 @@ def build():
         for bone in BONES_HIDDEN:
             bones[bone] = {'scale': [0, 0, 0]}
         anims['helvar.' + name] = {'loop': True, 'animation_length': 0.05, 'bones': bones}
+    anims['helvar.getup'] = getup()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'format_version': '1.8.0', 'animations': anims}, f, separators=(',', ':'))
