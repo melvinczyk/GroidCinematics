@@ -5,12 +5,17 @@ import com.eeeab.eeeabsmobs.sever.entity.mob.relicron.EntityRealmWarden;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.cinema.scene.ActiveScene;
 import com.groid.cinematics.cinema.scene.SceneManager;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -27,7 +32,7 @@ import java.util.WeakHashMap;
 /**
  * The Realm Warden's scene, on the server. A dormant Warden (its ruin's) wakes when someone comes within its range, in its ACTIVATE
  * animation: that start is <b>the Warden Wakes</b>. One that comes into the world already awake (egg, command, a re-formed one) plays
- * the same scene when a player first comes near. Through the first part it is held dormant (no AI, unhurt, inactive, turned to whoever
+ * the same scene when a player first comes into its arena (the ruins' own pieces: never for someone over it or past its walls). Through the first part it is held dormant (no AI, unhurt, inactive, turned to whoever
  * woke it); at the release its own activation plays, and it is let go when the scene ends.
  * <p>
  * When the mod puts it in its second phase, <b>Overload</b>: held again, it breaks down and gets back up red, and from then on hits
@@ -36,6 +41,9 @@ import java.util.WeakHashMap;
 public final class RealmDirector {
     private static final String HELD = "GroidCineHeld";
     private static final String PENDING = "GroidRealmPending";
+    /** Woken by someone outside its arena (above it, beyond its walls): held dormant (the old NoAI kept here) until someone comes in. */
+    private static final String DORMANT = "GroidRealmDormant";
+    private static final ResourceKey<Structure> RUINS = ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("eeeabsmobs", "coreforge_ruins"));
     /** Its second phase seen (the Overload played, or skipped): never again for this one. */
     private static final String OVERLOADED = "GroidRealmOverloaded";
     private static final UUID RED_ATTACK = UUID.fromString("5b0e7c1a-3f7d-4e62-9a8b-2d4c6e8f0a17");
@@ -60,6 +68,7 @@ public final class RealmDirector {
         TRACKED.add(m);
         // a scene that never ended (server stopped, chunk unloaded): let it go
         if (event.loadedFromDisk() && held(m)) release(m);
+        if (event.loadedFromDisk()) undormant(m);
         if (!event.loadedFromDisk() && m.isAlwaysActive()) m.getPersistentData().putBoolean(PENDING, true);
     }
 
@@ -81,14 +90,55 @@ public final class RealmDirector {
                 continue;
             }
             if (!on) continue;
-            if (m.getAnimation() == EntityRealmWarden.ACTIVATE_ANIMATION && m.getAnimationTick() <= 3) {
+            boolean arena = arenaPlayer(level, m);
+            if (m.getPersistentData().contains(DORMANT)) {
+                if (arena) {
+                    undormant(m);
+                    wake(level, m);
+                }
+            } else if (m.getAnimation() == EntityRealmWarden.ACTIVATE_ANIMATION && m.getAnimationTick() <= 3) {
                 m.getPersistentData().remove(PENDING);
-                wake(level, m);
-            } else if (m.getPersistentData().contains(PENDING) && level.getNearestPlayer(m.getX(), m.getY(), m.getZ(), NEAR, p -> !p.isSpectator()) != null) {
+                if (arena) wake(level, m);
+                else dormant(m);
+            } else if (m.getPersistentData().contains(PENDING) && arena) {
                 m.getPersistentData().remove(PENDING);
                 wake(level, m);
             }
         }
+    }
+
+    /**
+     * Someone in its arena: inside the Coreforge Ruins it stands in (the structure's own pieces, within 10 blocks up or down), so
+     * the waking never starts for someone walking over its ruin or past its walls. A Warden outside its ruins (an egg, a command)
+     * needs someone within 24 blocks who can see it.
+     */
+    public static boolean arenaPlayer(ServerLevel level, EntityRealmWarden m) {
+        StructureStart home = level.structureManager().getStructureWithPieceAt(m.blockPosition(), RUINS);
+        for (Player p : level.players()) {
+            if (p.isSpectator() || !p.isAlive() || Math.abs(p.getY() - m.getY()) > 10 || p.distanceToSqr(m) > NEAR * NEAR) continue;
+            if (home.isValid()) {
+                StructureStart there = level.structureManager().getStructureWithPieceAt(p.blockPosition(), RUINS);
+                if (there.isValid() && there.getChunkPos().equals(home.getChunkPos())) return true;
+            } else if (p.distanceToSqr(m) <= 24 * 24 && m.hasLineOfSight(p)) return true;
+        }
+        return false;
+    }
+
+    /** Its activation called off: dark, still, no AI of its own until someone is in its arena. */
+    private static void dormant(EntityRealmWarden m) {
+        CompoundTag tag = m.getPersistentData();
+        if (!tag.contains(DORMANT)) tag.putBoolean(DORMANT, m.isNoAi());
+        m.setNoAi(true);
+        m.playAnimation(AnimatedEntity.NO_ANIMATION);
+        m.setActive(false);
+        m.setTarget(null);
+    }
+
+    private static void undormant(EntityRealmWarden m) {
+        CompoundTag tag = m.getPersistentData();
+        if (!tag.contains(DORMANT)) return;
+        m.setNoAi(tag.getBoolean(DORMANT));
+        tag.remove(DORMANT);
     }
 
     private static boolean inScene(EntityRealmWarden m) {

@@ -107,7 +107,7 @@ public final class RealmDeathScript implements CineScript, RealmLook.Driver {
             Vec3 dir = front.scale(Math.cos(ang)).add(side.scale(Math.sin(ang)));
             return new Shot(base.add(dir.scale(12 - 2 * k)).add(0, 2.2 - 0.8 * k, 0), base.add(0, 0.6, 0), 58, t == w.settle);
         }
-        // the head, last to go out
+        // the head, the last of it to go dark
         Vec3 h = head(t - w.split);
         double k = ramp(t, w.eyes - 10, w.end);
         return new Shot(h.add(front.scale(3.2 - 0.8 * k)).add(side.scale(1.2)).add(0, 0.8 - 0.3 * k, 0), h, 44 - 6 * (float) k, t == w.eyes - 10);
@@ -241,7 +241,6 @@ public final class RealmDeathScript implements CineScript, RealmLook.Driver {
             float since = time - w.split;
             wreck.render(pose, buffers, cam, since, 1F);
             arcsBetween(pose, buffers, cam, since, c.seed);
-            headEyes(pose, buffers, cam, since);
         }
         blast(pose, buffers, cam, time, c.seed);
         RealmFxClient.palette(false);
@@ -309,16 +308,6 @@ public final class RealmDeathScript implements CineScript, RealmLook.Driver {
             if (a.distanceTo(b) > 7) continue;
             RealmFxClient.bolt(pose, buffers, cam, a, b, 0.07F, r.nextLong(), 0.8F, false);
         }
-    }
-
-    /** The head's eyes: two red points, flickering out last. */
-    private void headEyes(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float since) {
-        float out = w.eyes - w.split + 14;
-        if (since > out + 12) return;
-        Vec3 h = head(since);
-        float k = 1F - ramp(since, out, out + 12);
-        if (since > out - 20 && ((int) (since * 1.3F)) % 4 == 0) k *= 0.2F;
-        flare(pose, buffers, cam, E_GLOW, h.add(0, 0.2, 0), 0.5F * k, 0F, argb(0.9F * k, RED));
     }
 
     @Override

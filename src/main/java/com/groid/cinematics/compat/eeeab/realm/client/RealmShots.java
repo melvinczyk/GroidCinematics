@@ -64,9 +64,9 @@ public final class RealmShots {
         });
     }
 
-    /** One of its moves, frames at those ticks, over the player's shoulder. */
+    /** One of its moves, frames at those ticks, through the player's eyes (its body in full view). */
     private static void move(String name, String mv, int... frames) {
-        reset(true);
+        reset(false);
         AutoShot.wait(4);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid realm move " + mv);
@@ -155,10 +155,21 @@ public final class RealmShots {
             return true;
         });
         AutoShot.wait(60);
+        // the arena gate: in its hall it counts; straight above its ruin (on the surface) it does not
+        srv(p -> {
+            EntityRealmWarden m = warden(p);
+            if (m == null) return;
+            boolean in = com.groid.cinematics.compat.eeeab.realm.RealmDirector.arenaPlayer(p.serverLevel(), m);
+            p.teleportTo(P[0], p.serverLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) P[0], (int) P[2]), P[2]);
+            boolean over = com.groid.cinematics.compat.eeeab.realm.RealmDirector.arenaPlayer(p.serverLevel(), m);
+            p.teleportTo(P[0], P[1], P[2]);
+            GroidCinematics.LOG.info("[autoshot] realm gate: in its hall {}, on the surface over it {}", in, over);
+        });
+        AutoShot.wait(10);
         // ---- its waking
         RealmBeats.Wake b = new RealmBeats.Wake();
-        AutoShot.shots("realm_wake", 4, 40, b.lamps + 30, b.console + 50, b.lines + 10, b.lines + 30, b.lines + 50, b.arcs + 14, b.booster + 10, b.booster + 40,
-                b.scan + 34, b.release + 4, b.release + 20, b.release + 40, b.fistL + 1, b.fists + 2, b.fists + 12, b.title + 20, b.end - 6);
+        AutoShot.shots("realm_wake", 4, 30, b.console + 16, b.lines + 10, b.lines + 30, b.lines + 50, b.arcs + 14, b.booster + 10, b.booster + 40,
+                b.peak + 12, b.release + 4, b.release + 20, b.release + 40, b.fistL + 1, b.fists + 2, b.fists + 12, b.title + 20, b.end - 6);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid realm wake");
             return true;
@@ -172,8 +183,9 @@ public final class RealmShots {
             return true;
         });
         move("1dash", "dash", 5, 12, 22);
-        move("2beam", "beam", 10, 24, 36);
-        move("3nova", "nova", 12, 23, 28);
+        move("2beam", "beam", 8, 20, 34);
+        move("3volley", "volley", 8, 14, 20);
+        move("3rain", "rain", 8, 20);
         // ---- its Overload
         RealmBeats.Overload o = new RealmBeats.Overload();
         AutoShot.shots("realm_overload", 4, o.kneel + 6, o.down + 4, o.dark - 10, o.dark + 10, o.cracks + 16, o.geysers + 6, o.geysers + 22, o.column + 10,
@@ -191,12 +203,12 @@ public final class RealmShots {
             AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
             return true;
         });
-        move("4supernova", "supernova", 20, 50, 58, 66);
-        move("5stars", "stars", 14, 40, 52);
-        move("6eruption", "eruption", 10, 20, 32, 44);
-        move("7beam_red", "beam", 10, 24, 36);
-        move("8tesla_red", "tesla", 12, 20, 26);
-        move("9dash_red", "dash", 5, 12, 22);
+        move("4supernova", "supernova", 8, 30, 55, 58, 66);
+        move("5stars", "stars", 8, 14, 30, 40);
+        move("6eruption", "eruption", 8, 12, 16, 28);
+        move("7beam_red", "beam", 6, 16, 40);
+        move("8tesla_red", "tesla", 8, 14, 20);
+        move("9nova_red", "nova", 8, 14, 20);
         // ---- its death
         RealmBeats.Death d = new RealmBeats.Death();
         AutoShot.shots("realm_death", 6, d.core - 10, d.core + 12, d.split - 2, d.split + 3, d.split + 12, d.split + 30, d.settle + 10, d.fade + 30,

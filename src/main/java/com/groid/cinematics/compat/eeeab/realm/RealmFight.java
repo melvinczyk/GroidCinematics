@@ -9,13 +9,18 @@ import com.eeeab.eeeabsmobs.sever.entity.mob.relicron.EntityRealmWarden;
 import com.eeeab.eeeabsmobs.sever.init.EffectInit;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.gear.armor.power.Powers;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.CombatRules;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -84,6 +89,9 @@ public final class RealmFight {
     private static final Map<EntityRealmWarden, State> STATES = new WeakHashMap<>();
 
     public enum Move { DASH, BEAM, VOLLEY, EMP, NOVA, TESLA, RAIN, SUPERNOVA, STARS, ERUPTION }
+
+    /** Our clips on its body ({@code client.RealmClips}, same order): made in Blockbench for these moves. */
+    private enum Clip { BEAM, BEAM_LONG, SUPERNOVA, STARS, ERUPTION, VOLLEY, DASH, RAIN }
 
     private static final Move[][] COMBOS = {
             {Move.TESLA, Move.DASH}, {Move.BEAM}, {Move.VOLLEY, Move.DASH}, {Move.EMP, Move.VOLLEY}, {Move.NOVA}, {Move.DASH, Move.TESLA}, {Move.RAIN, Move.BEAM}};
@@ -188,11 +196,11 @@ public final class RealmFight {
     private static int duration(Move mv, boolean mad) {
         return switch (mv) {
             case DASH -> DASH_WIND + DASH_RUN + 10;
-            case BEAM -> BEAM_CHARGE + (mad ? BEAM_RUN * 2 : BEAM_RUN);
-            case VOLLEY -> mad ? 34 : 22;
+            case BEAM -> beamCharge(mad) + (mad ? BEAM_RUN * 2 : BEAM_RUN);
+            case VOLLEY -> mad ? 28 : 22;
             case EMP -> 26;
-            case NOVA -> NOVA_CHARGE + 14;
-            case TESLA -> 34;
+            case NOVA -> novaCharge(mad) + 14;
+            case TESLA -> mad ? 26 : 34;
             case RAIN -> 30;
             case SUPERNOVA -> SUPER_CHARGE + 30;
             case STARS -> STAR_FALL + 20;
@@ -239,10 +247,22 @@ public final class RealmFight {
         return m.isSecondPhase() ? RealmFx.RED : 0;
     }
 
-    /** Its own blow, {@code mult} of its live attack damage (a fifth more overloaded); {@code shock} leaves (or deepens) the mod's electrified. */
+    /** Electricity goes through a quarter of the armor: it is worn at three quarters against it. */
+    private static final float SHOCK_ARMOR = 0.75F;
+    private static final ResourceKey<DamageType> SHOCK = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics", "realm_shock"));
+
+    /**
+     * Its own blow, {@code mult} of its live attack damage (a fifth more overloaded); {@code shock} is electricity: it leaves (or
+     * deepens) the mod's electrified and goes through a quarter of the armor ({@code groidcinematics:realm_shock}, which vanilla's
+     * armor skips: the armor is applied here at three quarters, toughness too; protection enchantments and Resistance still count).
+     * A body blow (the dash) is its plain melee.
+     */
     private static boolean strike(EntityRealmWarden m, LivingEntity v, float mult, boolean shock) {
         float dmg = (float) m.getAttributeValue(Attributes.ATTACK_DAMAGE) * mult * (m.isSecondPhase() ? 1.2F : 1F);
-        if (!v.hurt(m.damageSources().mobAttack(m), dmg)) return false;
+        if (shock) dmg = CombatRules.getDamageAfterAbsorb(dmg, v.getArmorValue() * SHOCK_ARMOR, (float) v.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * SHOCK_ARMOR);
+        DamageSource src = shock ? new DamageSource(m.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SHOCK), m)
+                : m.damageSources().mobAttack(m);
+        if (!v.hurt(src, dmg)) return false;
         if (shock) {
             MobEffectInstance had = v.getEffect(EffectInit.ELECTRIFIED_EFFECT.get());
             int amp = had == null ? 0 : Math.min(had.getAmplifier() + 1, 4);
@@ -269,6 +289,11 @@ public final class RealmFight {
 
     private static void play(EntityRealmWarden m, Animation a) {
         m.playAnimation(a);
+    }
+
+    /** One of our clips on it, {@code skip} ticks in (a faster telegraph starts it further along). */
+    private static void clip(ServerLevel level, EntityRealmWarden m, Clip c, int skip) {
+        RealmFx.send(level, RealmFx.ANIM, m, m.position(), new Vec3(skip, 0, 0), 1, c.ordinal());
     }
 
     /** No AI of its own for {@code ticks}: it does our move, not its own (it can still be hurt). */
@@ -338,6 +363,7 @@ public final class RealmFight {
         double speed = mad ? 2.3 : 1.9;
         Vec3[] dir = {flat(p.position().subtract(m.position()))};
         face(m, p.position());
+        clip(level, m, Clip.DASH, 0);
         RealmFx.on(level, red(m) | RealmFx.LOCK, p, DASH_WIND + 2, 1);
         RealmFx.on(level, red(m) | RealmFx.THRUST, m, DASH_WIND, 0.4F);
         RealmFx.send(level, red(m) | RealmFx.LANE, m.position(), m.position().add(dir[0].scale(speed * DASH_RUN + 2)), DASH_WIND + 2, 3.2F);
@@ -360,7 +386,7 @@ public final class RealmFight {
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(1.2).move(d.scale(0.8)),
                         v -> v != m && v.isAlive() && !m.isAlliedTo(v))) {
                     if (!hit.add(v.getUUID())) continue;
-                    if (strike(m, v, 1.0F, true)) knock(v, m.position().subtract(d), 2.0, 0.6);
+                    if (strike(m, v, 1.0F, false)) knock(v, m.position().subtract(d), 2.0, 0.6);
                     sound(level, v.position(), snd("attack"), 2F, 1F);
                     sound(level, v.position(), CLANK, 1.5F, 0.7F);
                     RealmFx.send(level, red(m) | RealmFx.BURST, v.position().add(0, 1, 0), v.position(), 10, 3F);
@@ -383,14 +409,22 @@ public final class RealmFight {
 
     private static final int BEAM_CHARGE = 16, BEAM_RUN = 26;
 
+    /** Overloaded, it charges faster. */
+    private static int beamCharge(boolean mad) {
+        return mad ? 10 : BEAM_CHARGE;
+    }
+
     private static void beam(ServerLevel level, EntityRealmWarden m, State s, List<ServerPlayer> ps, long now, boolean mad) {
         ServerPlayer p = nearest(m, ps, 1).get(0);
         int run = mad ? BEAM_RUN * 2 : BEAM_RUN;
-        pin(m, s, now, BEAM_CHARGE + run + 2);
+        int charge = beamCharge(mad);
+        pin(m, s, now, charge + run + 2);
         face(m, p.position());
-        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, chest(m), new Vec3(1.2, m.getBbHeight() * 0.62, 0), BEAM_CHARGE + 2, 1.6F);
-        RealmFx.on(level, red(m) | RealmFx.LOCK, p, BEAM_CHARGE, 1);
-        RealmFx.on(level, red(m) | RealmFx.ARCS, m, BEAM_CHARGE, 1F);
+        // the charge at its chest, both hands drawn in; it fires thrusting them out, braced
+        clip(level, m, mad ? Clip.BEAM_LONG : Clip.BEAM, 0);
+        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, chest(m), new Vec3(1.2, m.getBbHeight() * 0.62, 0), charge + 2, 1.6F);
+        RealmFx.on(level, red(m) | RealmFx.LOCK, p, charge, 1);
+        RealmFx.on(level, red(m) | RealmFx.ARCS, m, charge, 1F);
         sound(level, m.position(), BEAM_PREP, 3F, 0.9F);
         sound(level, p.position(), LOCK, 2F, 0.9F);
         // the sweep: from one side of you across to the other (and back in its second phase)
@@ -398,7 +432,7 @@ public final class RealmFight {
         float yaw0 = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG);
         double pitch = Math.atan2(to.y, Math.sqrt(to.x * to.x + to.z * to.z));
         float side = level.random.nextBoolean() ? 1F : -1F;
-        at(s, now + BEAM_CHARGE, () -> {
+        at(s, now + charge, () -> {
             sound(level, m.position(), BEAM_FIRE, 3.5F, 1F);
             sound(level, m.position(), LASER, 2.5F, 1F);
             shake(level, m.position(), 20F, 0.15F, run);
@@ -406,7 +440,7 @@ public final class RealmFight {
         Set<UUID> recently = new HashSet<>();
         for (int i = 0; i < run; i++) {
             int tt = i;
-            at(s, now + BEAM_CHARGE + i, () -> {
+            at(s, now + charge + i, () -> {
                 float k = tt / (float) BEAM_RUN;
                 float sweep = k <= 1 ? (k * 2 - 1) : (1 - (k - 1)) * 2 - 1;
                 float yaw = yaw0 + side * 32F * sweep;
@@ -439,16 +473,18 @@ public final class RealmFight {
     // ------------------------------------------------------------------ chain lightning
 
     private static void volley(ServerLevel level, EntityRealmWarden m, State s, List<ServerPlayer> ps, long now, boolean mad) {
-        pin(m, s, now, 14);
+        int charge = mad ? 9 : 13;
+        pin(m, s, now, charge + 1);
         List<LivingEntity> aim = new ArrayList<>(nearest(m, ps, 3));
         face(m, aim.get(0).position());
-        for (LivingEntity v : aim) RealmFx.on(level, red(m) | RealmFx.LOCK, v, 13, 1);
-        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, onBody(m, 1.0, 2.6, 1.3), new Vec3(1.0, 2.6, 1.3), 13, 1.1F);
-        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, onBody(m, 1.0, 2.6, -1.3), new Vec3(1.0, 2.6, -1.3), 13, 1.1F);
+        clip(level, m, Clip.VOLLEY, 13 - charge);
+        for (LivingEntity v : aim) RealmFx.on(level, red(m) | RealmFx.LOCK, v, charge, 1);
+        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, onBody(m, 1.0, 2.6, 1.3), new Vec3(1.0, 2.6, 1.3), charge, 1.1F);
+        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, onBody(m, 1.0, 2.6, -1.3), new Vec3(1.0, 2.6, -1.3), charge, 1.1F);
         sound(level, m.position(), WHINE, 2.5F, 1.4F);
         for (LivingEntity v : aim) sound(level, v.position(), LOCK, 1.5F, 1.1F);
-        at(s, now + 13, () -> zap(level, m, aim));
-        if (mad) at(s, now + 25, () -> zap(level, m, new ArrayList<>(nearest(m, players(level, m), 3))));
+        at(s, now + charge, () -> zap(level, m, aim));
+        if (mad) at(s, now + charge + 10, () -> zap(level, m, new ArrayList<>(nearest(m, players(level, m), 3))));
     }
 
     private static void zap(ServerLevel level, EntityRealmWarden m, List<LivingEntity> aim) {
@@ -489,10 +525,11 @@ public final class RealmFight {
             Vec3 spot = spots.get(i);
             long launch = now + 4 + i * 3L;
             at(s, launch, () -> lob(level, m, spot));
-            RealmFx.send(level, red(m) | RealmFx.DISC, spot, spot, (int) (launch - now) + BOMB_FLIGHT + BOMB_FUSE, 6F);
+            RealmFx.send(level, red(m) | RealmFx.DISC, spot, spot, (int) (launch - now) + BOMB_FLIGHT + (mad ? 12 : BOMB_FUSE), 6F);
             long land = launch + BOMB_FLIGHT;
-            for (int b = 0; b < 3; b++) at(s, land + b * 7L, () -> sound(level, spot, BEEP, 2F, 1.2F));
-            at(s, land + BOMB_FUSE, () -> detonate(level, m, spot));
+            int fuse = mad ? 12 : BOMB_FUSE;
+            for (int b = 0; b < 3; b++) at(s, land + b * (fuse / 3L), () -> sound(level, spot, BEEP, 2F, 1.2F + (mad ? 0.3F : 0F)));
+            at(s, land + fuse, () -> detonate(level, m, spot));
         }
     }
 
@@ -534,17 +571,22 @@ public final class RealmFight {
 
     private static final int NOVA_CHARGE = 22;
 
+    private static int novaCharge(boolean mad) {
+        return mad ? 14 : NOVA_CHARGE;
+    }
+
     private static void nova(ServerLevel level, EntityRealmWarden m, State s, long now, boolean mad) {
-        pin(m, s, now, NOVA_CHARGE + 14);
+        int charge = novaCharge(mad);
+        pin(m, s, now, charge + 14);
         Vec3 c = m.position();
         double r = mad ? 15 : 12;
-        RealmFx.send(level, red(m) | RealmFx.DISC, c, c, NOVA_CHARGE, (float) r);
-        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, chest(m), new Vec3(0.6, m.getBbHeight() * 0.6, 0), NOVA_CHARGE, 2.2F);
-        RealmFx.on(level, red(m) | RealmFx.ARCS, m, NOVA_CHARGE + 6, 1.8F);
+        RealmFx.send(level, red(m) | RealmFx.DISC, c, c, charge, (float) r);
+        RealmFx.send(level, red(m) | RealmFx.CHARGE, m, chest(m), new Vec3(0.6, m.getBbHeight() * 0.6, 0), charge, 2.2F);
+        RealmFx.on(level, red(m) | RealmFx.ARCS, m, charge + 6, 1.8F);
         sound(level, c, WHINE, 4F, 0.9F);
         sound(level, c, BEAM_PREP, 3F, 0.7F);
-        at(s, now + NOVA_CHARGE - 12, () -> play(m, EntityRealmWarden.DOUBLE_FIST_SLAM_ANIMATION));
-        at(s, now + NOVA_CHARGE, () -> {
+        at(s, now + charge - 12, () -> play(m, EntityRealmWarden.DOUBLE_FIST_SLAM_ANIMATION));
+        at(s, now + charge, () -> {
             sound(level, c, EMP, 4F, 0.8F);
             sound(level, c, snd("shock"), 4F, 0.9F);
             sound(level, c, snd("blast"), 3F, 0.8F);
@@ -566,7 +608,7 @@ public final class RealmFight {
         Set<UUID> hit = new HashSet<>();
         for (int i = 0; i <= 14; i++) {
             double rad = 1 + (r - 1) * i / 14.0;
-            at(s, now + NOVA_CHARGE + i, () -> {
+            at(s, now + charge + i, () -> {
                 for (LivingEntity v : foes(level, m, c, rad + 1.5, 3)) {
                     double d = v.position().subtract(c).horizontalDistance();
                     if (Math.abs(d - rad) > 1.5 || v.getY() - c.y > 0.9 || !hit.add(v.getUUID())) continue;
@@ -584,18 +626,19 @@ public final class RealmFight {
         play(m, EntityRealmWarden.GROUND_POUND_ANIMATION);
         sound(level, m.position(), snd("short_hum"), 2F, 0.8F);
         float[] fan = mad ? new float[]{-22, 0, 22} : new float[]{0};
+        int warn = mad ? 9 : 17;
         for (ServerPlayer p : nearest(m, ps, 3)) {
             Vec3 dir0 = flat(p.position().subtract(m.position()));
             double len = Math.min(24, Math.sqrt(m.distanceToSqr(p)) + 6);
             for (float off : fan) {
                 Vec3 dir = dir0.yRot(off * Mth.DEG_TO_RAD);
                 Vec3 o = m.position().add(dir.scale(2));
-                RealmFx.send(level, red(m) | RealmFx.LANE, o, o.add(dir.scale(len)), 17, 2.4F);
+                RealmFx.send(level, red(m) | RealmFx.LANE, o, o.add(dir.scale(len)), warn, 2.4F);
                 Set<UUID> hit = new HashSet<>();
                 for (int i = 0; i < len; i += 2) {
                     Vec3 at = Powers.floor(level, o.add(dir.scale(i)));
                     int step = i;
-                    at(s, now + 17 + i / 2, () -> {
+                    at(s, now + warn + i / 2, () -> {
                         RealmFx.send(level, red(m) | RealmFx.STRIKE, at, at, 9, 4F);
                         if (step % 6 == 0) sound(level, at, BOLT, 1.6F, 0.9F + level.random.nextFloat() * 0.3F);
                         for (LivingEntity v : foes(level, m, at, 1.6, 2.5))
@@ -604,7 +647,7 @@ public final class RealmFight {
                 }
             }
         }
-        at(s, now + 17, () -> sound(level, m.position(), snd("shock"), 3F, 1F));
+        at(s, now + warn, () -> sound(level, m.position(), snd("shock"), 3F, 1F));
     }
 
     // ------------------------------------------------------------------ missile rain
@@ -612,6 +655,7 @@ public final class RealmFight {
     private static void rain(ServerLevel level, EntityRealmWarden m, State s, List<ServerPlayer> ps, long now, boolean mad) {
         pin(m, s, now, 24);
         face(m, ps.get(0).position());
+        clip(level, m, Clip.RAIN, 0);
         sound(level, m.position(), "eeeabsmobs:entity.relic_annihilator.active_scope", 3F, 1F);
         List<Vec3> marks = new ArrayList<>();
         int each = mad ? 6 : 4;
@@ -637,12 +681,30 @@ public final class RealmFight {
                 EntityAnnihilatorMissile missile = new EntityAnnihilatorMissile(level, m, EntityAnnihilatorMissile.ElementType.SPARKFERNO);
                 missile.setTargetPos(null, mark);
                 missile.setPos(from.x, from.y, from.z);
-                missile.shoot(up.x, up.y, up.z, 0.5F, 6F);
+                missile.shoot(up.x, up.y, up.z, 1.2F, 6F);
+                quick(missile, 4 + side * 2);
                 level.addFreshEntity(missile);
                 sound(level, from, side == 0 ? ROCKET : MISSILE, 1.5F, 0.9F + level.random.nextFloat() * 0.3F);
             });
         }
         RealmFx.on(level, red(m) | RealmFx.THRUST, m, 24, 0.3F);
+    }
+
+    /**
+     * The Annihilator's missile, quicker: it turns onto its mark after {@code delay} ticks (its own: 10-18) and is at its full speed
+     * the moment it does (its own: a 15-tick ramp).
+     */
+    private static void quick(EntityAnnihilatorMissile missile, int delay) {
+        try {
+            var f = EntityAnnihilatorMissile.class.getDeclaredField("trackingDelayTime");
+            f.setAccessible(true);
+            f.setInt(missile, delay);
+            var a = EntityAnnihilatorMissile.class.getDeclaredField("accelerationStartTick");
+            a.setAccessible(true);
+            a.setInt(missile, -100);
+        } catch (ReflectiveOperationException ignored) {
+            // the mod changed: its own pace
+        }
     }
 
     // ------------------------------------------------------------------ supernova (overloaded)
@@ -655,6 +717,8 @@ public final class RealmFight {
         Vec3 c = m.position();
         m.setNoGravity(true);
         m.getPersistentData().putBoolean(FLOAT, true);
+        // arms up to the star as it rises, then both fists down as it bursts
+        clip(level, m, Clip.SUPERNOVA, 0);
         Vec3 star = c.add(0, m.getBbHeight() + 3.2, 0);
         RealmFx.send(level, RealmFx.RED | RealmFx.STAR, star, star, SUPER_CHARGE, 2.6F);
         RealmFx.send(level, RealmFx.RED | RealmFx.DISC, c, c, SUPER_CHARGE, (float) SUPER_R);
@@ -675,7 +739,6 @@ public final class RealmFight {
                 if (tt == SUPER_CHARGE - 14) sound(level, star, "minecraft:entity.warden.sonic_charge", 5F, 1.2F);
             });
         }
-        at(s, now + SUPER_CHARGE - 12, () -> play(m, EntityRealmWarden.DOUBLE_FIST_SLAM_ANIMATION));
         at(s, now + SUPER_CHARGE, () -> {
             m.setNoGravity(false);
             m.getPersistentData().remove(FLOAT);
@@ -724,12 +787,13 @@ public final class RealmFight {
 
     // ------------------------------------------------------------------ collapsing stars (overloaded)
 
-    private static final int STAR_FALL = 34;
+    private static final int STAR_FALL = 22;
 
     private static void stars(ServerLevel level, EntityRealmWarden m, State s, List<ServerPlayer> ps, long now) {
         pin(m, s, now, 20);
         face(m, ps.get(0).position());
-        play(m, EntityRealmWarden.GROUND_POUND_ANIMATION);
+        // it flings both arms up and calls them down
+        clip(level, m, Clip.STARS, 0);
         RealmFx.send(level, RealmFx.RED | RealmFx.CHARGE, m, chest(m), new Vec3(1.2, m.getBbHeight() * 0.62, 0), 16, 1.4F);
         sound(level, m.position(), WHINE, 3F, 1.2F);
         sound(level, m.position(), "eeeabsmobs:entity.relic_annihilator.active_scope", 3F, 0.8F);
@@ -739,14 +803,14 @@ public final class RealmFight {
             for (int k = 0; k < 3; k++, i++) {
                 Vec3 lead = p.position().add(p.getDeltaMovement().scale(8));
                 Vec3 spot = Powers.floor(level, k == 0 ? lead : lead.add((level.random.nextDouble() - 0.5) * 8, 0, (level.random.nextDouble() - 0.5) * 8));
-                long born = now + 6 + i * 4L;
+                long born = now + 10 + i * 3L;
                 Vec3 sky = spot.add(0, 7, 0);
                 at(s, born, () -> {
                     RealmFx.send(level, RealmFx.RED | RealmFx.STAR, sky, sky, STAR_FALL, 0.9F);
                     RealmFx.send(level, RealmFx.RED | RealmFx.DISC, spot, spot, STAR_FALL, 3.5F);
                     sound(level, sky, "minecraft:block.beacon.activate", 1.5F, 1.6F);
                 });
-                at(s, born + STAR_FALL - 6, () -> RealmFx.send(level, RealmFx.RED | RealmFx.BOLT, sky, spot, 7, 0.3F));
+                at(s, born + STAR_FALL - 4, () -> RealmFx.send(level, RealmFx.RED | RealmFx.BOLT, sky, spot, 6, 0.3F));
                 at(s, born + STAR_FALL, () -> {
                     RealmFx.send(level, RealmFx.RED | RealmFx.SUPERNOVA, spot, spot, 16, 4F);
                     sound(level, spot, "minecraft:entity.generic.explode", 2.5F, 1.1F);
@@ -767,7 +831,8 @@ public final class RealmFight {
     private static void eruption(ServerLevel level, EntityRealmWarden m, State s, List<ServerPlayer> ps, long now) {
         pin(m, s, now, 32);
         face(m, ps.get(0).position());
-        play(m, EntityRealmWarden.DOUBLE_FIST_SLAM_ANIMATION);
+        // both arms up overhead, then down into the floor
+        clip(level, m, Clip.ERUPTION, 0);
         RealmFx.on(level, RealmFx.RED | RealmFx.ARCS, m, 14, 1.4F);
         sound(level, m.position(), snd("hum"), 3F, 0.6F);
         sound(level, m.position(), WHINE, 3F, 0.8F);
@@ -786,12 +851,12 @@ public final class RealmFight {
                 dirs.add(d);
                 dirs.add(d.yRot(0.55F));
                 dirs.add(d.yRot(-0.55F));
-                geyser(level, m, s, Powers.floor(level, p.position()), 28, 6F, 1.1F);
+                geyser(level, m, s, Powers.floor(level, p.position()), 18, 6F, 1.1F);
             }
             for (Vec3 d : dirs) {
                 for (int i = 2; i < 22; i += 2) {
                     Vec3 at = Powers.floor(level, c.add(d.scale(i)));
-                    geyser(level, m, s, at, 6 + i, 3.2F + i * 0.06F, 0.8F);
+                    geyser(level, m, s, at, 4 + i * 2 / 3, 3.2F + i * 0.06F, 0.8F);
                 }
             }
         });

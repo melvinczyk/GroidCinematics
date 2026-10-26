@@ -145,7 +145,7 @@ public final class RealmOverloadScript implements CineScript, RealmLook.Driver {
             return new Shot(pt(5.5 - 1 * k, 2.5, 0.4), base.add(0, 3.5 + 3 * k, 0), 64, t == w.column);
         }
         if (t < w.rise) {
-            // the face: its eyes come on red
+            // its face as the red comes on in its seams
             double k = ramp(t, w.eyes, w.rise);
             Vec3 h = head(time);
             return new Shot(h.add(front.scale(4.2 - 1.6 * k)).add(0, -0.2, 0), h, 40 - 10 * (float) k, t == w.eyes);
@@ -281,12 +281,12 @@ public final class RealmOverloadScript implements CineScript, RealmLook.Driver {
             CineFx.flash(RED, 0.2F, 0.06F);
         }
         if (t > w.column && t < w.rise && t % 10 == 0) CineSound.at("minecraft:block.beacon.ambient", base, 4F, 0.5F + 0.4F * ramp(t, w.column, w.rise));
-        // ---- its eyes light red
+        // ---- it boots again, red
         if (t == w.eyes) {
             CineSound.at(BOOT, head(t), 5F, 0.6F);
             CineSound.at(LOCK, head(t), 4F, 0.6F);
             CineSound.at("minecraft:entity.warden.sonic_charge", head(t), 3F, 0.5F);
-            CineFx.flash(RED, 0.3F, 0.08F);
+            CineFx.flash(RED, 0.15F, 0.08F);
         }
         // ---- it gets back up (its own activation under these)
         if (t == w.rise) {
@@ -355,7 +355,6 @@ public final class RealmOverloadScript implements CineScript, RealmLook.Driver {
         cracks(pose, buffers, cam, time);
         geysers(pose, buffers, cam, time);
         risingColumn(pose, buffers, cam, time);
-        eyes(pose, buffers, cam, time);
         burst(pose, buffers, cam, time, c.seed);
         RealmFxClient.palette(false);
     }
@@ -448,17 +447,6 @@ public final class RealmOverloadScript implements CineScript, RealmLook.Driver {
         column(pose, buffers, cam, outT, floor, h, r * 1.35, r * 1.1, argb(0.3F * k, 0xFF3020), argb(0F, 0xFF3020), -time * 0.05F);
         column(pose, buffers, cam, in, floor, h, r, r * 0.8, argb(0.5F * k, 0xFF4A30), argb(0.05F * k, 0xFF4A30), -time * 0.09F);
         flare(pose, buffers, cam, E_GLOW, floor.add(0, 0.6, 0), (float) r * 2.4F, 0F, argb(0.6F * k, RED));
-    }
-
-    /** Its eyes coming on red: a star across them on the instant, then two red points. */
-    private void eyes(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, float time) {
-        float k = ramp(time, w.eyes, w.eyes + 6) * (1F - ramp(time, w.rise + 30, w.rise + 50));
-        if (k <= 0.01F) return;
-        Vec3 e = head(time).add(front.scale(0.5));
-        float flick = 0.85F + 0.15F * Mth.sin(time * 1.3F);
-        for (int s = -1; s <= 1; s += 2) flare(pose, buffers, cam, E_GLOW, e.add(side.scale(0.2 * s)), 0.2F * k * flick, 0F, argb(0.95F * k, RED));
-        float star = 1F - ramp(time, w.eyes, w.eyes + 16);
-        flare(pose, buffers, cam, have(BFB_STAR, E_STAR), e, 1.6F * star * k, time * 0.02F, argb(0.9F * star, ROSE));
     }
 
     /** The overload bursting out of it: the red soul explosion, the soul shockwave dome, EM pulses racing out, red lightning outward. */

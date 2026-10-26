@@ -51,6 +51,9 @@ public final class RealmLook {
         LivingEntityRenderer r = event.getRenderer(EntityInit.REALM_WARDEN.get());
         if (r == null) return;
         try {
+            // its model, playing our moves' clips over its own (RealmPose)
+            ObfuscationReflectionHelper.setPrivateValue(LivingEntityRenderer.class, r,
+                    new RealmPose.Model(event.getEntityModels().bakeLayer(com.eeeab.eeeabsmobs.client.model.util.ModModelLayer.REALM_WARDEN)), "f_115290_");
             List<RenderLayer> layers = ObfuscationReflectionHelper.getPrivateValue(LivingEntityRenderer.class, r, "f_115291_");
             int glows = 0;
             for (int i = 0; i < layers.size(); i++) {

@@ -563,7 +563,7 @@
 1	$checked
 1	$whitelisted
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
-9	%
+8	%
 1	% more
 1	% of a real hit
 1	%)
@@ -1098,8 +1098,9 @@
 1	36
 1	3D field dimensions
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
-1	3nova
+1	3rain
 2	3rd
+1	3volley
 4	4
 1	41
 1	44
@@ -1146,7 +1147,7 @@
 1	8.0
 1	8tesla_red
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
-1	9dash_red
+1	9nova_red
 11	:
 18	: 
 1	: 3D field attachment must be 0
@@ -1205,7 +1206,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-20	?
+19	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	@
@@ -1460,7 +1461,6 @@
 1	BOSS GONE
 1	BOSSES
 1	BREATHE
-1	BUILDER MARK .... NONE
 1	Back again. What do you need?
 1	Back in the chests it goes.
 1	Back it goes.
@@ -1546,7 +1546,6 @@
 1	CB3F55D3-645C-4F38-A497-9C13A33DB5CF
 1	CHATS
 1	CHATTY/STAY
-1	CLEARANCE ....... NONE
 1	CLEAVE
 5	COLD
 1	COLORS
@@ -1735,7 +1734,6 @@
 1	Dusk in %s.
 1	Dusk. The good light's going.
 1	EMPTY  
-1	ENGAGE
 7	ENTERED
 1	ERROR
 11	EVENT
@@ -2035,6 +2033,7 @@
 1	GroidPursuerFor
 1	GroidPursuerLeaving
 1	GroidQuarry
+1	GroidRealmDormant
 1	GroidRealmFloat
 1	GroidRealmOverloaded
 1	GroidRealmPending
@@ -2676,10 +2675,8 @@
 1	II
 1	III
 1	IN CHAINS
-1	IN RECORDS ...... NO
 1	INSTRUCTION
 1	INSTRUCTION: HOLD
-2	INTRUDER
 1	INVOKE
 1	IV
 1	IX
@@ -2896,7 +2893,6 @@
 2	M
 1	MALEDICTUS
 2	MARKED
-1	MATCH: NONE
 1	MAXIMUM
 1	MEND
 6	MINE
@@ -2991,8 +2987,8 @@
 10	N
 12	NAME
 1	NE
-2	NO
-3	NONE
+1	NO
+2	NONE
 2	NOT
 1	NOT OPEN
 2	NOT YET ENTERED
@@ -3508,7 +3504,7 @@
 7	S
 9	SAD
 1	SAME as found
-2	SCANNING  
+1	SCANNING  
 3	SCARED
 1	SE
 1	SEALED
@@ -3522,12 +3518,10 @@
 1	SPEAR
 1	STABILITY
 1	STATS/ALERT
-1	STATUS .......... 
 1	STOP/PAUSE
 1	STORM
 1	STRUCTURES
 1	SUBJECT ........ HUMAN ?
-1	SUBJECT ......... ORGANIC
 1	SUBJECT .......... 
 1	SW
 1	SWIFT
@@ -4597,6 +4591,7 @@
 1	[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)
 1	[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}
 1	[autoshot] realm filmed
+1	[autoshot] realm gate: in its hall {}, on the surface over it {}
 1	[autoshot] realm step threw
 1	[autoshot] realm: Warden at {} (open {} blocks); player at {}
 1	[autoshot] realm: Warden killed (alive now: {})
@@ -5065,6 +5060,7 @@
 1	absorption gapple gapples golden
 1	abt
 1	acacia_sapling
+1	accelerationStartTick
 4	accumulating
 4	accumulating_end
 2	acropolis
@@ -5197,7 +5193,7 @@
 1	alr
 3	alright
 6	also
-6	alt
+5	alt
 1	altar
 1	altar_statue
 2	alternatives
@@ -5517,7 +5513,7 @@
 1	awful_ghast
 1	ax
 6	axe
-1	axe_back
+3	axe_back
 1	axes
 1	ay my bro
 1	aye
@@ -6519,6 +6515,7 @@
 1	copy
 1	coral_golem
 1	coralssus
+1	coreforge_ruins
 4	cornelia
 1	cornflower
 1	corpse
@@ -6673,7 +6670,7 @@
 3	dark_sword_attack_03
 1	darkprism
 1	darwin
-2	dash
+1	dash
 7	dashTargetX
 7	dashTargetY
 7	dashTargetZ
@@ -7041,7 +7038,7 @@
 1	ecto
 2	edict
 2	edicts
-14	eeeabsmobs
+15	eeeabsmobs
 1	eeeabsmobs:buster_gauntlet|minecraft:piston
 2	eeeabsmobs:entity.nameless_guardian.accumulating
 1	eeeabsmobs:entity.nameless_guardian.pre_pounce
@@ -7385,6 +7382,7 @@
 1	f
 1	f_104213_
 1	f_110009_
+1	f_115290_
 1	f_115291_
 1	f_31075_
 1	f_9737_
@@ -8212,7 +8210,7 @@
 1	groidcine_plain
 1	groidcine_sky
 1	groidcine_veil
-56	groidcinematics
+57	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
@@ -8412,7 +8410,7 @@
 1	he
 1	he'll
 1	he's court
-92	head
+99	head
 3	head_pieces
 1	heading out
 1	heads
@@ -9409,14 +9407,14 @@
 2	ledgerDreams
 1	leeching
 8	left
-13	leftArm
+21	leftArm
 1	leftArmUnder
 1	leftBootHip
 1	leftBootKnee
 1	leftFoot
-1	leftGlove
-6	leftLeg
-1	leftLegUnder
+9	leftGlove
+13	leftLeg
+8	leftLegUnder
 1	leftPauldron
 2	left_
 28	left_arm
@@ -9903,7 +9901,7 @@
 3	min
 1	mind
 5	mine
-29	minecraft
+28	minecraft
 3	minecraft:
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -9930,7 +9928,7 @@
 1	minecraft:block.anvil.place
 1	minecraft:block.anvil.use
 1	minecraft:block.basalt.break
-29	minecraft:block.beacon.activate
+28	minecraft:block.beacon.activate
 12	minecraft:block.beacon.ambient
 34	minecraft:block.beacon.deactivate
 23	minecraft:block.beacon.power_select
@@ -9952,21 +9950,19 @@
 4	minecraft:block.end_portal.spawn
 7	minecraft:block.fire.ambient
 24	minecraft:block.fire.extinguish
-17	minecraft:block.glass.break
+16	minecraft:block.glass.break
 1	minecraft:block.gravel.break
 1	minecraft:block.grindstone.use
 1	minecraft:block.iron_door.close
-1	minecraft:block.iron_trapdoor.close
 1	minecraft:block.lava.ambient
 1	minecraft:block.lava.extinguish
 1	minecraft:block.lava.pop
-1	minecraft:block.lever.click
 1	minecraft:block.netherite_block.break
 7	minecraft:block.netherite_block.step
 2	minecraft:block.note_block.basedrum
 1	minecraft:block.note_block.bass
 2	minecraft:block.note_block.bell
-7	minecraft:block.note_block.bit
+5	minecraft:block.note_block.bit
 2	minecraft:block.note_block.chime
 1	minecraft:block.note_block.didgeridoo
 1	minecraft:block.note_block.hat
@@ -11150,7 +11146,7 @@
 1	ragno
 1	raid raiders pillager pillagers
 1	raiders
-4	rain
+5	rain
 1	rainbow
 1	raining
 3	raise_shield
@@ -11201,6 +11197,7 @@
 1	realm_move_
 3	realm_overload
 1	realm_ruins
+1	realm_shock
 2	realm_slam
 3	realm_smash
 3	realm_wake
@@ -11359,14 +11356,14 @@
 2	right by you
 1	right here.
 1	right-click
-17	rightArm
+25	rightArm
 1	rightArmUnder
 1	rightBootHip
 1	rightBootKnee
 1	rightFoot
-1	rightGlove
-6	rightLeg
-1	rightLegUnder
+9	rightGlove
+13	rightLeg
+8	rightLegUnder
 1	rightPauldron
 2	right_
 31	right_arm
@@ -11476,7 +11473,7 @@
 2	rogue
 1	roll
 6	rolledDay
-17	root
+25	root
 2	root2
 4	root_skeleton
 3	root_skeleton2
@@ -12882,6 +12879,7 @@
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
 1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
 1	trace
+1	trackingDelayTime
 1	trade
 1	trader
 1	trails
@@ -13101,7 +13099,7 @@
 1	update
 2	upgrade
 1	upgrade_smithing_template
-2	upper
+10	upper
 1	upper_body
 1	upper_part
 18	upperbody
@@ -13172,7 +13170,7 @@
 5	void_meteors
 5	void_nova
 4	void_worm
-6	volley
+7	volley
 4	vomitEnd
 1	vosk
 1	vwisp

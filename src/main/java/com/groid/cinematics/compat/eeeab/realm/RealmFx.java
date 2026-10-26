@@ -45,6 +45,8 @@ public final class RealmFx {
     public static final int SUPERNOVA = 12;
     /** Power out of the floor at a: it cracks red for b.x ticks, then erupts size tall for the rest of its life. */
     public static final int GEYSER = 13;
+    /** One of our clips on the entity (size: its id, {@code RealmFight.Clip}; b.x: ticks to skip into it). */
+    public static final int ANIM = 14;
     /** Or'd into any kind: drawn in the overload's red, not the waking's blue. */
     public static final int RED = 64;
 

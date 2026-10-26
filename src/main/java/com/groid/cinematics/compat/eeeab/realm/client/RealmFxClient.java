@@ -87,6 +87,10 @@ public final class RealmFxClient {
             registered = true;
             MinecraftForge.EVENT_BUS.register(RealmFxClient.class);
         }
+        if ((m.kind() & ~RealmFx.RED) == RealmFx.ANIM) {
+            RealmPose.play(m.entity(), (int) m.size(), (int) m.bx());
+            return;
+        }
         // a beam re-sent each tick replaces the last one of the same caster
         if ((m.kind() & ~RealmFx.RED) == RealmFx.BEAM) ALL.removeIf(f -> (f.kind & ~RealmFx.RED) == RealmFx.BEAM && f.entity == m.entity() && m.entity() >= 0);
         ALL.add(new Fx(m.kind(), m.entity(), new Vec3(m.ax(), m.ay(), m.az()), new Vec3(m.bx(), m.by(), m.bz()), level.getGameTime(), Math.max(1, m.life()), m.size(),
