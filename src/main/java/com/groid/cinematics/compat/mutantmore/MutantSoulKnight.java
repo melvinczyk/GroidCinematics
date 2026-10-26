@@ -51,6 +51,17 @@ public class MutantSoulKnight extends MutantWitherSkeleton {
         SoulBlows.mark(this);
     }
 
+    /** Mutant More's own walk and hurt griefing (blocks broken round it as it moves and when it is struck) ignores the mobGriefing game rule and our events. */
+    @Override
+    public net.minecraftforge.common.ForgeConfigSpec.ConfigValue<Boolean> walkGriefingConfig() {
+        return com.groid.cinematics.CineConfig.MOB_GRIEFING.get() ? super.walkGriefingConfig() : com.groid.cinematics.helvar.army.NoGrief.off();
+    }
+
+    @Override
+    public net.minecraftforge.common.ForgeConfigSpec.ConfigValue<Boolean> hurtGriefingConfig() {
+        return com.groid.cinematics.CineConfig.MOB_GRIEFING.get() ? super.hurtGriefingConfig() : com.groid.cinematics.helvar.army.NoGrief.off();
+    }
+
     /** Its wither breath (a blinding black gas) is the mod's, not his: he has the draw of souls instead. */
     @Override
     protected void registerGoals() {

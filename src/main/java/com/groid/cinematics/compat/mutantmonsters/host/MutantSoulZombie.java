@@ -49,6 +49,29 @@ public class MutantSoulZombie extends MutantZombie {
     public MutantSoulZombie(EntityType<? extends MutantZombie> type, Level level) {
         super(type, level);
         xpReward = 60;
+        if (!com.groid.cinematics.CineConfig.MOB_GRIEFING.get()) noTerrain();
+    }
+
+    /** Its slam's seismic waves tear up the ground whenever the mobGriefing game rule is on; ours must not, so every wave is made harmless to terrain. */
+    private void noTerrain() {
+        try {
+            var list = MutantZombie.class.getDeclaredField("seismicWaveList");
+            list.setAccessible(true);
+            var affects = fuzs.mutantmonsters.core.SeismicWave.class.getDeclaredField("affectsTerrain");
+            affects.setAccessible(true);
+            list.set(this, new ArrayList<fuzs.mutantmonsters.core.SeismicWave>() {
+                @Override
+                public boolean add(fuzs.mutantmonsters.core.SeismicWave w) {
+                    try {
+                        affects.setBoolean(w, false);
+                    } catch (IllegalAccessException ignored) {
+                    }
+                    return super.add(w);
+                }
+            });
+        } catch (ReflectiveOperationException e) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("Mutant Soul Zombie: could not lock its slam to the ground", e);
+        }
     }
 
     public static AttributeSupplier.Builder attributes() {
