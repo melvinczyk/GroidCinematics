@@ -5,9 +5,10 @@ docs/TROPHIES.md walks through adding one. Commands:
   add <boss id> "<Name>" <tier> --geo <file.geo.json | jar!path> --tex <png | jar!path>   a new trophy from the boss's own model and texture,
   add <boss id> "<Name>" <tier> --java|--citadel <jar> <class> --tex <png in jar>[+<glow png>]   built in Blockbench (MCP on :3000) in its
         [--part <bone>] [--sound <id>] [--pitch <p>] [--particles "<a>|<b>"]   rest pose, exported as OBJ; --part keeps one bone and
-                                   its children (the head, for most)
+        [--hide <bone>,..] [--rot <bone>:<x|y|z>:<deg>;..]   its children (the head, for most); --hide drops bones (Helvar's helmet),
+                                   --rot sets a bone's rotation (a jaw modelled open, closed); --tex a+b lays b (glow, eyes) over a
   body <id> --geo|--java|--citadel ... --tex ... [--part <bone>]   the solo trophy as another body of the boss's rig (its last
-                                   phase as other bones, as Ashlord's burnt ones): <id>_solo.obj
+                                   phase as other bones, as Ashlord's skull): <id>_solo.obj
   solos <file>                     the same for each line of a file: tools/trophy_solos.txt (its header: from=, pin=)
   solo <id> <tex> [<tex>...]       the solo trophy's look: the boss's second or final phase. Each <tex> (namespace:path under
                                    textures/, e.g. cataclysm:entity/ignis/ignis_soul_idle_0) is laid over the texture the trophy was
@@ -437,30 +438,38 @@ def build(opt, tid, part):
                 os.makedirs(os.path.dirname(geo), exist_ok=True)
                 open(geo, 'wb').write(z.read(inner))
         print(bb().tool('from_geo_json', {'geojson': os.path.abspath(geo)}).splitlines()[0])
-        tex = opt['tex']
-        if '!' in tex:
-            jar, inner = tex.split('!', 1)
-            with zipfile.ZipFile(jar) as z:
-                tex = z.read(inner)
-        else:
-            tex = open(os.path.abspath(tex), 'rb').read()
+        texs = []
+        for t in opt['tex'].split('+'):                               # each <png> or <jar>!<path in jar>
+            if '!' in t:
+                jar, inner = t.split('!', 1)
+                with zipfile.ZipFile(jar) as z:
+                    texs.append(z.read(inner))
+            else:
+                texs.append(open(os.path.abspath(t), 'rb').read())
     else:
         kind = 'citadel' if 'citadel' in opt else 'java'
         jar, cls = opt[kind]
         fresh(tid, 'modded_entity')
         (load_citadel if kind == 'citadel' else load_java)(jar, cls, tid)
-        with zipfile.ZipFile(jar) as z:                               # a+b: b (a glow, eyes) laid over a
-            from PIL import Image
-            layers = [Image.open(io.BytesIO(z.read(t))).convert('RGBA') for t in opt['tex'].split('+')]
-        for l in layers[1:]:
-            layers[0].alpha_composite(l.resize(layers[0].size, Image.NEAREST))
-        out = io.BytesIO()
-        layers[0].save(out, 'PNG')
-        tex = out.getvalue()
+        with zipfile.ZipFile(jar) as z:
+            texs = [z.read(t) for t in opt['tex'].split('+')]
+    from PIL import Image                                             # a+b: b (a glow, eyes) laid over a
+    layers = [Image.open(io.BytesIO(t)).convert('RGBA') for t in texs]
+    for l in layers[1:]:
+        layers[0].alpha_composite(l.resize(layers[0].size, Image.NEAREST))
+    out = io.BytesIO()
+    layers[0].save(out, 'PNG')
+    tex = out.getvalue()
     if part:                                                          # just this bone and what hangs off it
         print('kept', ev('var keep = Group.all.find(g => g.name.toLowerCase() === %s); '
                          'Cube.all.concat(Mesh.all).forEach(c => { var p = c.parent, ok = false; while (p && p !== "root") { if (p === keep) { ok = true; break; } p = p.parent; } '
                          'if (!ok) c.remove(); }); Canvas.updateAll(); Cube.all.length + Mesh.all.length' % json.dumps(part.lower())))
+    for bone in filter(None, opt.get('hide', '').split(',')):        # bones the phase does not show (Helvar's helmet in his second)
+        print('hid', bone, ev('var h = Group.all.find(g => g.name === %s), n = 0; Cube.all.concat(Mesh.all).forEach(c => { var p = c.parent; '
+                              'while (p && p !== "root") { if (p === h) { c.remove(); n++; break; } p = p.parent; } }); n' % json.dumps(bone)))
+    for r in filter(None, opt.get('rot', '').split(';')):            # bone:axis:degrees, its rest rotation replaced (a jaw closed)
+        bone, axis, deg = r.split(':')
+        ev('var b = Group.all.find(g => g.name === %s); b.rotation[%d] = %s; Canvas.updateAll(); true' % (json.dumps(bone), 'xyz'.index(axis), float(deg)))
     return tex
 
 
@@ -475,8 +484,9 @@ def add(args):
     tid = slug(boss)
     tex = build(opt, tid, opt.get('part'))
     obj, box = fit(ev('Codecs.obj.compile()'), tid)
-    if os.path.exists(os.path.join(MODELS, tid + '_solo.obj')):
-        os.remove(os.path.join(MODELS, tid + '_solo.obj'))
+    for f in (tid + '_solo.obj', tid + '_solo.json', tid + '_solo.mtl'):    # a new model: its solo look has to be cut again
+        if os.path.exists(os.path.join(MODELS, f)):
+            os.remove(os.path.join(MODELS, f))
     write(os.path.join(MODELS, tid + '.obj'), obj)
     write(os.path.join(MODELS, tid + '.mtl'), 'newmtl m0\nmap_Kd groidcinematics:block/trophy/%s\n' % tid)
     os.makedirs(TEXTURES, exist_ok=True)
@@ -494,7 +504,7 @@ def add(args):
 
 
 def body(args):
-    """A solo trophy that is another body of the boss's rig (its last phase as other bones, as Ashlord's burnt ones): <id>_solo.obj,
+    """A solo trophy that is another body of the boss's rig (its last phase as other bones, as Ashlord's skull): <id>_solo.obj,
     with the rig's full texture as <id>_solo.png. Same options as add (--geo/--java/--citadel, --tex, --part)."""
     tid, opt, i = args[0], {}, 1
     while i < len(args):
