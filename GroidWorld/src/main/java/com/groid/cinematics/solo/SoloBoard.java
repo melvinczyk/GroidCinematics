@@ -50,6 +50,9 @@ public final class SoloBoard {
     /** Per boss, each soloist's fastest solo in ms (durationMs, or durationSeconds from older entries); absent when no solo was timed. */
     private static final Map<String, Map<String, Long>> BEST = new HashMap<>();
     private static final Map<String, UUID> UUIDS = new HashMap<>();
+    /** Per boss, each fighter's fastest fight (solo or not) in ms, and their kills (boss_kills.json): a trophy's stats. */
+    private static final Map<String, Map<String, Long>> FASTEST = new HashMap<>();
+    private static final Map<String, Map<String, Integer>> KILLS = new HashMap<>();
     private static final Map<UUID, String> FIGHT = new HashMap<>();
     /** Fights already seen in the log; the first read only fills it, so a restart never replays old results. */
     private static final Set<String> SEEN = new HashSet<>();
@@ -75,6 +78,8 @@ public final class SoloBoard {
         SOLOS.clear();
         BEST.clear();
         UUIDS.clear();
+        FASTEST.clear();
+        KILLS.clear();
         try {
             JsonObject all = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
             for (var boss : all.entrySet()) {
@@ -87,6 +92,9 @@ public final class SoloBoard {
                     String key = boss.getKey() + "|" + (o.has("time") ? o.get("time").getAsString() : "#" + i);
                     i++;
                     if (SEEN.add(key) && primed) queue(boss.getKey(), o, tick);
+                    long took = ms(o);
+                    if (took >= 0 && o.has("participants"))
+                        for (String n : o.getAsJsonObject("participants").keySet()) FASTEST.computeIfAbsent(boss.getKey(), k -> new HashMap<>()).merge(n, took, Math::min);
                     if (!o.has("finisher") || o.get("finisher").isJsonNull() || !o.has("participants")) continue;
                     String fin = o.get("finisher").getAsString();
                     JsonObject p = o.getAsJsonObject("participants");
@@ -108,9 +116,17 @@ public final class SoloBoard {
         primed = true;
         try {
             JsonObject kills = JsonParser.parseString(Files.readString(f.resolveSibling("boss_kills.json"), StandardCharsets.UTF_8)).getAsJsonObject();
-            for (var e : kills.entrySet())
-                if (e.getValue().isJsonObject() && e.getValue().getAsJsonObject().has("uuid"))
-                    try { UUIDS.put(e.getKey(), UUID.fromString(e.getValue().getAsJsonObject().get("uuid").getAsString())); } catch (Exception ignored) {}
+            for (var e : kills.entrySet()) {
+                if (!e.getValue().isJsonObject()) continue;
+                JsonObject who = e.getValue().getAsJsonObject();
+                if (who.has("uuid"))
+                    try { UUIDS.put(e.getKey(), UUID.fromString(who.get("uuid").getAsString())); } catch (Exception ignored) {}
+                for (String group : new String[]{"bosses", "minibosses"})
+                    if (who.has(group) && who.get(group).isJsonObject())
+                        for (var b : who.getAsJsonObject(group).entrySet())
+                            if (b.getValue().isJsonObject() && b.getValue().getAsJsonObject().has("kills"))
+                                KILLS.computeIfAbsent(b.getKey(), k -> new HashMap<>()).put(e.getKey(), b.getValue().getAsJsonObject().get("kills").getAsInt());
+            }
         } catch (Exception ignored) {}
     }
 
@@ -125,6 +141,29 @@ public final class SoloBoard {
             boolean solo = e.getKey().equals(fin) && share >= SHARE;
             PENDING.add(new Pending(e.getKey(), new CineNetwork.FightResult(boss, ms(o), share, fighters, solo), new long[]{tick + RESULT_DELAY}));
         }
+    }
+
+    /** One player's record against a boss: kills, fastest fight and fastest solo in ms (-1: none). */
+    public record Stat(String name, UUID id, int kills, long best, long solo) {}
+
+    /** Everyone who has fought {@code boss}: soloists first (fastest solo first), then by fastest fight, then by kills. */
+    public static List<Stat> stats(MinecraftServer s, String boss) {
+        load(s.getTickCount());
+        Set<String> names = new LinkedHashSet<>(KILLS.getOrDefault(boss, Map.of()).keySet());
+        names.addAll(FASTEST.getOrDefault(boss, Map.of()).keySet());
+        List<Stat> out = new ArrayList<>();
+        for (String n : names)
+            out.add(new Stat(n, uuid(s, n), KILLS.getOrDefault(boss, Map.of()).getOrDefault(n, 0), FASTEST.getOrDefault(boss, Map.of()).getOrDefault(n, -1L),
+                    BEST.getOrDefault(boss, Map.of()).getOrDefault(n, SOLOS.getOrDefault(boss, List.of()).contains(n) ? Long.MAX_VALUE : -1L)));
+        out.sort(Comparator.comparingLong((Stat t) -> t.solo() < 0 ? Long.MAX_VALUE : Math.min(t.solo(), Long.MAX_VALUE - 1))
+                .thenComparingLong(t -> t.best() < 0 ? Long.MAX_VALUE : t.best()).thenComparingInt(t -> -t.kills()));
+        return out;
+    }
+
+    /** mm:ss:ms (ms as three digits), or "--:--:---" for a fight logged without a clock. */
+    public static String time(long ms) {
+        if (ms < 0 || ms == Long.MAX_VALUE) return "--:--:---";
+        return String.format("%02d:%02d:%03d", ms / 60000, ms / 1000 % 60, ms % 1000);
     }
 
     /** A fight's length in ms, or -1 when it was not timed. */

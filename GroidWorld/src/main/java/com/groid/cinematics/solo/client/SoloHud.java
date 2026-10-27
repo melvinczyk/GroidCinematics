@@ -59,18 +59,21 @@ public final class SoloHud {
     public static void register(RegisterGuiOverlaysEvent e) {
         e.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "solo_board", (gui, g, partial, w, h) -> draw(g, partial));
         e.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "fight_result", (gui, g, partial, w, h) -> FightResultHud.draw(g, partial, w, h));
+        e.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "trophy_stats", (gui, g, partial, w, h) -> com.groid.cinematics.trophy.client.TrophyStatsHud.draw(g, partial, w, h));
         MinecraftForge.EVENT_BUS.addListener(SoloHud::tick);
     }
 
     private static void tick(TickEvent.ClientTickEvent e) {
         Minecraft mc = Minecraft.getInstance();
-        if (e.phase != TickEvent.Phase.END || mc.isPaused() || ClientScenes.running()) return;
+        if (e.phase != TickEvent.Phase.END || mc.isPaused()) return;
+        com.groid.cinematics.trophy.client.TrophyStatsHud.tick();
+        if (ClientScenes.running()) return;
         if (age >= 0 && ++age > IN + hold + OUT + STAGGER * ROWS) age = -1;
         FightResultHud.tick();
     }
 
     /** The player's own skin: from the tab list when online, else fetched once by uuid (Mojang's session server); the default until then. */
-    private static ResourceLocation skin(UUID id, String name) {
+    public static ResourceLocation skin(UUID id, String name) {
         Minecraft mc = Minecraft.getInstance();
         PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(id);
         if (info != null) return info.getSkinLocation();
@@ -93,7 +96,7 @@ public final class SoloHud {
         return backOut(in) * (1 - out * out);
     }
 
-    static float backOut(float x) {
+    public static float backOut(float x) {
         float c = 1.70158f;
         return 1 + (c + 1) * (float) Math.pow(x - 1, 3) + c * (float) Math.pow(x - 1, 2);
     }
@@ -165,7 +168,7 @@ public final class SoloHud {
     }
 
     /** A box of {@code rgb} at {@code alpha} on the left, fading out to the right. */
-    private static void fade(GuiGraphics g, int x0, int y0, int x1, int y1, int rgb, int alpha) {
+    public static void fade(GuiGraphics g, int x0, int y0, int x1, int y1, int rgb, int alpha) {
         for (int x = x0; x < x1; x += 2) {
             int a = (int) (alpha * Math.pow(1 - (x - x0) / (float) (x1 - x0), 1.4));
             if (a > 2) g.fill(x, y0, Math.min(x + 2, x1), y1, Math.min(a, 255) << 24 | rgb & 0xFFFFFF);
@@ -243,9 +246,7 @@ public final class SoloHud {
         return r << 16 | gr << 8 | bl;
     }
 
-    /** mm:ss:ms (ms as three digits), or "--:--:---" for a fight logged without a clock. */
     static String time(long ms) {
-        if (ms < 0) return "--:--:---";
-        return String.format("%02d:%02d:%03d", ms / 60000, ms / 1000 % 60, ms % 1000);
+        return com.groid.cinematics.solo.SoloBoard.time(ms);
     }
 }

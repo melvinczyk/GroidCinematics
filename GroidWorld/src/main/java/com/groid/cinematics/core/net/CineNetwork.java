@@ -200,6 +200,24 @@ public final class CineNetwork {
             b.writeVarInt(m.fighters());
             b.writeBoolean(m.solo());
         }, b -> new FightResult(b.readUtf(), b.readLong(), b.readFloat(), b.readVarInt(), b.readBoolean()), FightResult::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(45, BossStats.class, (m, b) -> {
+            b.writeUtf(m.boss());
+            b.writeVarInt(m.total());
+            b.writeVarInt(m.rows().size());
+            for (var r : m.rows()) {
+                b.writeUtf(r.name());
+                b.writeUUID(r.id());
+                b.writeVarInt(r.kills());
+                b.writeLong(r.best());
+                b.writeLong(r.solo());
+            }
+        }, b -> {
+            String boss = b.readUtf();
+            int total = b.readVarInt(), n = b.readVarInt();
+            java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) rows.add(new com.groid.cinematics.solo.SoloBoard.Stat(b.readUtf(), b.readUUID(), b.readVarInt(), b.readLong(), b.readLong()));
+            return new BossStats(boss, total, rows);
+        }, BossStats::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(34, TitanBolt.class, (m, b) -> {
             b.writeVarInt(m.kind());
             b.writeVarInt(m.by());
@@ -511,6 +529,14 @@ public final class CineNetwork {
     public record FightResult(String boss, long ms, float share, int fighters, boolean solo) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.FightResultHud.show(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A trophy's stats: every player's record against its boss (the first rows of {@code total}), shown for a few seconds. */
+    public record BossStats(String boss, int total, java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.trophy.client.TrophyStatsHud.show(this)));
             ctx.get().setPacketHandled(true);
         }
     }
