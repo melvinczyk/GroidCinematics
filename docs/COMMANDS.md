@@ -39,6 +39,7 @@ The Wisp's own dialogue (`qa/wisp_qa_features.txt`) names `/wisp status`, `/wisp
 `/view <player>` puts your camera on another player (retarget by running it again); `/view stop` brings you home. Your body is parked as an unseen, unharmed spectator and
 put back exactly where it was (same place, game mode and flight; kept in saved data, so a crash or logout still restores it). Key `V` (Controls, Groid Cinematics) cycles
 point of view / behind / in front; in the point of view the viewed player's hotbar, offhand, held item, health, food, armor and effects are drawn. Ends when the viewed player dies or leaves.
+Alone: operators run `/groid view dummy` (an armed zombie with effects is made ahead of you and viewed); `./gradlew runClient -Pautoshot=battleview -Pautoshotgui` films all three angles and checks `/view stop` brings the body home (`grep "\[viewtest\]" run/logs/latest.log`).
 Code: `view/BattleView` (server), `view/client/ViewClient`, messages `ViewState` and `ViewHud` in `CineNetwork`.
 
 ## Adding a command

@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -22,7 +21,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
@@ -46,6 +44,7 @@ public final class ViewClient {
     private static List<ItemStack> hotbar = List.of();
     private static ItemStack offhand = ItemStack.EMPTY;
     private static int selected, food, armor;
+    private static List<MobEffectInstance> effects = List.of();
     private static float health, maxHealth;
 
     private ViewClient() {}
@@ -69,10 +68,14 @@ public final class ViewClient {
         active = on;
         target = entity;
         name = who;
-        if (!on) hotbar = List.of();
+        if (!on) {
+            hotbar = List.of();
+            effects = List.of();
+        }
     }
 
-    public static void hud(List<ItemStack> items, ItemStack off, int sel, float hp, float max, int foodLevel, int armorValue) {
+    public static void hud(List<ItemStack> items, ItemStack off, int sel, float hp, float max, int foodLevel, int armorValue, List<MobEffectInstance> fx) {
+        effects = fx;
         hotbar = items;
         offhand = off;
         selected = sel;
@@ -90,11 +93,18 @@ public final class ViewClient {
             active = false;
             return;
         }
-        while (ANGLE.consumeClick()) {
-            if (!active) continue;
-            angle = (angle + 1) % ANGLES.length;
-            mc.options.setCameraType(ANGLES[angle]);
-        }
+        while (ANGLE.consumeClick()) nextAngle();
+    }
+
+    public static int effectCount() {
+        return effects.size();
+    }
+
+    /** The next angle: point of view, behind, in front. */
+    public static void nextAngle() {
+        if (!active) return;
+        angle = (angle + 1) % ANGLES.length;
+        Minecraft.getInstance().options.setCameraType(ANGLES[angle]);
     }
 
     @SubscribeEvent
@@ -123,17 +133,16 @@ public final class ViewClient {
             g.renderItem(offhand, x - 26, y + 3);
         }
         ItemStack held = hotbar.get(Math.min(8, Math.max(0, selected)));
-        if (!held.isEmpty()) g.drawCenteredString(mc.font, held.getHoverName(), w / 2, y - 18, 0xFFFFFF);
-        g.drawString(mc.font, String.format("Health %.0f/%.0f", health, maxHealth), x, y - 30, 0xFF5555);
-        g.drawString(mc.font, "Food " + food + "  Armor " + armor, x + 100, y - 30, 0xDDAA55);
+        if (!held.isEmpty()) g.drawCenteredString(mc.font, held.getHoverName(), w / 2, y - 30, 0xFFFFFF);
+        g.drawString(mc.font, String.format("Health %.0f/%.0f", health, maxHealth), x, y - 12, 0xFF5555);
+        String stats = (food >= 0 ? "Food " + food + "  " : "") + "Armor " + armor;
+        g.drawString(mc.font, stats, x + 182 - mc.font.width(stats), y - 12, 0xDDAA55);
         effects(mc, g, w);
     }
 
     private static void effects(Minecraft mc, GuiGraphics g, int w) {
-        if (mc.level == null || !(mc.level.getEntity(target) instanceof LivingEntity le)) return;
-        Collection<MobEffectInstance> fx = le.getActiveEffects();
         int y = 20;
-        for (MobEffectInstance m : fx) {
+        for (MobEffectInstance m : effects) {
             g.blit(w - 24, y, 0, 18, 18, mc.getMobEffectTextures().get(m.getEffect()));
             String t = (m.getAmplifier() > 0 ? "Lv" + (m.getAmplifier() + 1) + " " : "") + (m.isInfiniteDuration() ? "∞" : StringUtil.formatTickDuration(m.getDuration()));
             g.drawString(mc.font, t, w - 28 - mc.font.width(t), y + 5, 0xFFFFFF);

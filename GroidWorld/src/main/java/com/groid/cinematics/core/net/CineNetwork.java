@@ -207,10 +207,26 @@ public final class CineNetwork {
             b.writeFloat(m.maxHealth());
             b.writeVarInt(m.food());
             b.writeVarInt(m.armor());
+            b.writeVarInt(m.effects().size());
+            for (var e : m.effects()) {
+                b.writeResourceLocation(net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getKey(e.getEffect()));
+                b.writeVarInt(e.getAmplifier());
+                b.writeVarInt(e.getDuration());
+            }
         }, b -> {
             java.util.List<ItemStack> items = new java.util.ArrayList<>();
             for (int i = 0; i < 9; i++) items.add(b.readItem());
-            return new ViewHud(items, b.readItem(), b.readVarInt(), b.readFloat(), b.readFloat(), b.readVarInt(), b.readVarInt());
+            ItemStack off = b.readItem();
+            int sel = b.readVarInt();
+            float hp = b.readFloat(), max = b.readFloat();
+            int food = b.readVarInt(), armor = b.readVarInt(), n = b.readVarInt();
+            java.util.List<net.minecraft.world.effect.MobEffectInstance> fx = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                var e = net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getValue(b.readResourceLocation());
+                int amp = b.readVarInt(), dur = b.readVarInt();
+                if (e != null) fx.add(new net.minecraft.world.effect.MobEffectInstance(e, dur, amp));
+            }
+            return new ViewHud(items, off, sel, hp, max, food, armor, fx);
         }, ViewHud::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(44, FightResult.class, (m, b) -> {
             b.writeUtf(m.boss());
@@ -579,10 +595,11 @@ public final class CineNetwork {
         }
     }
 
-    /** The viewed player's hotbar (nine slots), offhand, selected slot, health, food and armor, which other clients never have. */
-    public record ViewHud(java.util.List<ItemStack> hotbar, ItemStack offhand, int selected, float health, float maxHealth, int food, int armor) {
+    /** The viewed player's hotbar (nine slots), offhand, selected slot, health, food, armor and effects, which other clients never have. */
+    public record ViewHud(java.util.List<ItemStack> hotbar, ItemStack offhand, int selected, float health, float maxHealth, int food, int armor,
+                         java.util.List<net.minecraft.world.effect.MobEffectInstance> effects) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.hud(hotbar, offhand, selected, health, maxHealth, food, armor)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.hud(hotbar, offhand, selected, health, maxHealth, food, armor, effects)));
             ctx.get().setPacketHandled(true);
         }
     }
