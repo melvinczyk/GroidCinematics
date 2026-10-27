@@ -335,6 +335,10 @@ function giveTrophy(player, bossId, solo) {"""),
         ("""// trophy item model's display.head (assets/kubejs/models/item/*_trophy.json).""",
          """// trophy item model's display.head (Groid World's assets/groidcinematics/models/item/*_trophy.json)."""),
     ])
+    edit(os.path.join(kj, 'SCRIPTS.md'), [
+        ("| `boss_trophies.js` | 66 placeable trophy blocks, one per boss (Twilight Forest excluded — it ships its own) |",
+         "| ~~`boss_trophies.js`~~ | moved into Groid World 0.105.0 (trophy/Trophies, tools/gen_trophies.py); the old files are in `.trophies_moved/` |"),
+    ])
     moved = os.path.join(kj, '.trophies_moved')
     rows = table()
     for rel in ['startup_scripts/boss_trophies.js', 'server_scripts/trophy_effects.js']:
