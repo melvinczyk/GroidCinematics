@@ -48,9 +48,9 @@ final class TrophyShots {
         // the solo looks: plain at x 100, solo at x 102, one pair every 4 blocks
         List<String> pairs = new ArrayList<>();
         for (int k = 0; k < solos.size(); k++) {
-            int z = -k * 4;
-            pairs.add("setblock 100 -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south]");
-            pairs.add("setblock 102 -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south,solo=true]" + MARK);
+            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;                                              // two columns, all in loaded chunks
+            pairs.add("setblock " + x + " -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south]");
+            pairs.add("setblock " + (x + 2) + " -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south,solo=true]" + MARK);
         }
         pairs.add("setblock 100 -60 10 twilightforest:naga_trophy");
         pairs.add("setblock 102 -60 10 twilightforest:naga_trophy" + MARK);
@@ -66,8 +66,8 @@ final class TrophyShots {
         AutoShot.wait(10);
         grab("trophies_all.png");
         for (int k = 0; k < solos.size(); k++) {
-            int z = -k * 4;
-            cmd("tp @s 101 -59.3 " + (z + 2.6) + " 180 22");
+            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;
+            cmd("tp @s " + (x + 1) + " -59.3 " + (z + 2.6) + " 180 22");
             AutoShot.wait(k == 0 ? 60 : 25);
             grab("trophies_solo_" + solos.get(k) + ".png");
         }

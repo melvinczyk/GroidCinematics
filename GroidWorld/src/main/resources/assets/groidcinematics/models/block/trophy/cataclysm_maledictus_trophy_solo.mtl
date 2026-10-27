@@ -1,0 +1,5 @@
+newmtl m0
+map_Kd groidcinematics:block/trophy/cataclysm_maledictus_trophy_solo
+
+newmtl m1
+map_Kd groidcinematics:block/trophy/cataclysm_maledictus_trophy_1
