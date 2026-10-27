@@ -14,7 +14,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -57,6 +64,30 @@ public final class BattleView {
                         EntityArgument.getPlayer(c, "player")))));
     }
 
+    /** {@code /groid view dummy}: for testing alone, an armed zombie with effects is made ahead of the operator and viewed. */
+    public static void devCommand(com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root) {
+        root.then(Commands.literal("view").then(Commands.literal("dummy").executes(c -> {
+            CommandSourceStack s = c.getSource();
+            if (!(s.getEntity() instanceof ServerPlayer p)) {
+                s.sendFailure(Component.literal("The dummy is for a player"));
+                return 0;
+            }
+            Zombie z = EntityType.ZOMBIE.create(p.serverLevel());
+            Vec3 at = p.position().add(p.getLookAngle().multiply(6, 0, 6));
+            z.moveTo(at.x, p.getY(), at.z, p.getYRot() + 180, 0);
+            z.setCustomName(Component.literal("View Dummy"));
+            z.setPersistenceRequired();
+            z.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+            z.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+            z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+            z.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            z.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1));
+            z.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 0));
+            p.serverLevel().addFreshEntity(z);
+            return start(s, z);
+        })));
+    }
+
     private static int stop(CommandSourceStack s) {
         if (!(s.getEntity() instanceof ServerPlayer p) || !viewing(p)) {
             s.sendFailure(Component.literal("You are not viewing anyone"));
@@ -66,7 +97,7 @@ public final class BattleView {
         return 1;
     }
 
-    private static int start(CommandSourceStack s, ServerPlayer target) {
+    private static int start(CommandSourceStack s, LivingEntity target) {
         if (!(s.getEntity() instanceof ServerPlayer p)) {
             s.sendFailure(Component.literal("Viewing is for a player"));
             return 0;
@@ -75,12 +106,12 @@ public final class BattleView {
             s.sendFailure(Component.literal("You cannot view yourself"));
             return 0;
         }
-        if (viewing(target)) {
-            s.sendFailure(Component.literal(target.getGameProfile().getName() + " is watching someone else"));
+        if (target instanceof ServerPlayer tp && viewing(tp)) {
+            s.sendFailure(Component.literal(name(target) + " is watching someone else"));
             return 0;
         }
         if (!target.isAlive() || target.isSpectator()) {
-            s.sendFailure(Component.literal(target.getGameProfile().getName() + " cannot be viewed right now"));
+            s.sendFailure(Component.literal(name(target) + " cannot be viewed right now"));
             return 0;
         }
         if (!viewing(p)) {
@@ -92,9 +123,9 @@ public final class BattleView {
         }
         VIEWING.put(p.getUUID(), target.getUUID());
         look(p, target);
-        CineNetwork.send(p, new CineNetwork.ViewState(true, target.getId(), target.getGameProfile().getName()));
+        CineNetwork.send(p, new CineNetwork.ViewState(true, target.getId(), name(target)));
         hud(p, target);
-        s.sendSuccess(() -> Component.literal("Viewing " + target.getGameProfile().getName() + ". Your body is safe. /view stop to return"), false);
+        s.sendSuccess(() -> Component.literal("Viewing " + name(target) + ". Your body is safe. /view stop to return"), false);
         return 1;
     }
 
@@ -114,7 +145,19 @@ public final class BattleView {
         p.setGameMode(GameType.SPECTATOR);
     }
 
-    private static void look(ServerPlayer p, ServerPlayer target) {
+    private static String name(LivingEntity e) {
+        return e.getName().getString();
+    }
+
+    /** The viewed player or, for the dev dummy, mob. */
+    private static LivingEntity resolve(net.minecraft.server.MinecraftServer server, UUID id) {
+        ServerPlayer pl = server.getPlayerList().getPlayer(id);
+        if (pl != null) return pl;
+        for (ServerLevel l : server.getAllLevels()) if (l.getEntity(id) instanceof LivingEntity le) return le;
+        return null;
+    }
+
+    private static void look(ServerPlayer p, LivingEntity target) {
         if (p.level() != target.level()) p.teleportTo((ServerLevel) target.level(), target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
         if (p.getCamera() != target) p.setCamera(target);
     }
@@ -150,11 +193,18 @@ public final class BattleView {
         p.fallDistance = 0;
     }
 
-    private static void hud(ServerPlayer p, ServerPlayer target) {
+    private static void hud(ServerPlayer p, LivingEntity target) {
         List<ItemStack> hotbar = new ArrayList<>(9);
-        for (int i = 0; i < 9; i++) hotbar.add(target.getInventory().getItem(i).copy());
-        CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, target.getOffhandItem().copy(), target.getInventory().selected,
-                target.getHealth(), target.getMaxHealth(), target.getFoodData().getFoodLevel(), target.getArmorValue()));
+        if (target instanceof ServerPlayer tp) {
+            for (int i = 0; i < 9; i++) hotbar.add(tp.getInventory().getItem(i).copy());
+            CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, tp.getOffhandItem().copy(), tp.getInventory().selected,
+                    tp.getHealth(), tp.getMaxHealth(), tp.getFoodData().getFoodLevel(), tp.getArmorValue(), new ArrayList<>(tp.getActiveEffects())));
+            return;
+        }
+        // a mob (the dev dummy): its main hand is the one slot, and it has no food
+        hotbar.add(target.getMainHandItem().copy());
+        for (int i = 1; i < 9; i++) hotbar.add(ItemStack.EMPTY);
+        CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, target.getOffhandItem().copy(), 0, target.getHealth(), target.getMaxHealth(), -1, target.getArmorValue(), new ArrayList<>(target.getActiveEffects())));
     }
 
     @SubscribeEvent
@@ -168,7 +218,7 @@ public final class BattleView {
                 VIEWING.remove(en.getKey());
                 continue;
             }
-            ServerPlayer target = server.getPlayerList().getPlayer(en.getValue());
+            LivingEntity target = resolve(server, en.getValue());
             if (target == null || !target.isAlive()) {
                 end(p, target == null ? "The viewed player left" : "The viewed player fell");
                 continue;

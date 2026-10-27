@@ -1,0 +1,57 @@
+package com.groid.cinematics.cinema.dev;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.view.BattleView;
+import com.groid.cinematics.view.client.ViewClient;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Dev test for battle view ({@code -Pautoshot=battleview -Pautoshotgui}): {@code /groid view dummy} makes an armed zombie and views it; the three angles
+ * are filmed, then {@code /view stop} must bring the body back where it was. The log names every check ({@code grep "\[viewtest\]"}).
+ */
+final class ViewShots {
+    private static Vec3 home;
+
+    private ViewShots() {}
+
+    private static void log(String s) {
+        GroidCinematics.LOG.info("[viewtest] {}", s);
+    }
+
+    static void plan() {
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            home = p.position();
+            AutoShot.cmd(p, "groid view dummy");
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            log("viewing " + BattleView.viewing(p) + ", spectator " + p.isSpectator() + ", camera is " + (mc.getCameraEntity() == mc.player ? "SELF" : "the dummy"));
+            log("effects shown: " + ViewClient.effectCount());
+            AutoShot.grab(mc, "view_1_pov.png");
+            ViewClient.nextAngle();
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "view_2_behind.png");
+            ViewClient.nextAngle();
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "view_3_front.png");
+            AutoShot.cmd(p, "view stop");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            log("after stop: viewing " + BattleView.viewing(p) + ", spectator " + p.isSpectator() + ", " + p.gameMode.getGameModeForPlayer()
+                    + ", moved " + String.format("%.2f", p.position().distanceTo(home)) + " blocks from where it started, camera is "
+                    + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY"));
+            AutoShot.grab(mc, "view_4_home.png");
+            return true;
+        });
+    }
+}

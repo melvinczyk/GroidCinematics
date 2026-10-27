@@ -1,10 +1,10 @@
-511	
+512	
 1	\n                        {"groidcinematics:paimon":[\n                          {"time":"a","finisher":"melvin0czyk","durationMs":312400,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"time":"b","finisher":"Zerobarbecue117","durationMs":401220,"participants":{"Zerobarbecue117":{"damage":60,"share":0.6},"blindhustler":{"damage":40,"share":0.4}}},\n                          {"time":"c","finisher":"blindhustler","durationMs":288005,"participants":{"blindhustler":{"damage":70,"share":0.7},"mysteriousmex21":{"damage":30,"share":0.3}}}]}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059","bosses":{"groidcinematics:paimon":{"kills":1}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "mysteriousmex21":{"uuid":"1c7c89c8-3d83-456a-a3fe-6933ab1d2cd0","bosses":{"groidcinematics:paimon":{"kills":1}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 632	 
-10	  
+11	  
 1	    
 1	          
 1	   (got 
@@ -18,7 +18,6 @@
 1	  -> SAME SPOT
 1	  <- '
 1	  ARMY
-1	  Armor 
 5	  BAD  
 2	  GOT 
 1	  [
@@ -209,6 +208,7 @@
 1	 blocks away. 'Put my stuff away' and I'll carry it over.
 1	 blocks away: say 'put my stuff away' and I'll top them up.
 1	 blocks changed
+1	 blocks from where it started, camera is 
 1	 blocks off
 3	 blocks off.
 1	 blocks). 'Put my stuff away' and I'll see to it.
@@ -586,7 +586,7 @@
 6	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
-7	%.2f
+8	%.2f
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
@@ -808,7 +808,7 @@
 9	+
 1	+-*/^
 8	,
-70	, 
+71	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -817,6 +817,7 @@
 1	, and more besides
 1	, below you
 1	, block entity 
+1	, camera is 
 2	, chance 
 1	, enchanted
 1	, error=
@@ -827,6 +828,7 @@
 1	, if I'm counting right.
 1	, last 
 1	, loaded 
+1	, moved 
 1	, no apex kills; /gamemode creative to compare
 1	, off their places %.2f on average, %.2f at most
 1	, one of 
@@ -841,6 +843,7 @@
 1	, rite 
 1	, scaling 
 1	, seals up 
+2	, spectator 
 1	, state 
 1	, surfaces=
 1	, the Hunt is on
@@ -1465,6 +1468,7 @@
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
 1	Apotheosis Nova
+1	Armor 
 4	Armor & weapons
 1	Armor & weapons > 
 1	Armour doesn't stop what he does. He takes health, not hits.
@@ -3585,6 +3589,7 @@
 1	SCANNING  
 3	SCARED
 1	SE
+1	SELF
 1	SENTENCE
 1	SHALL NOT
 1	SILENCE/NEVER
@@ -3596,6 +3601,7 @@
 1	SPEAR
 1	STABILITY
 1	STATS/ALERT
+1	STILL THE DUMMY
 1	STOP/PAUSE
 1	STORM
 1	STRUCTURES
@@ -4087,6 +4093,7 @@
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
 1	The drums will be beaten at dusk and the column will walk until it finds a village.\\n\\nWhat it takes, it keeps. What it loses, I will write again.\\n\\n- the closed eye
+1	The dummy is for a player
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
 1	The farthest a Watcher sees a player, in blocks.
@@ -4274,6 +4281,7 @@
 1	Vertex attribute
 1	Vertex must be exactly 
 1	Vertex stride
+1	View Dummy
 2	Viewing 
 1	Viewing is for a player
 1	Village
@@ -4654,7 +4662,7 @@
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-61	[autoshot] done
+62	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4898,6 +4906,7 @@
 1	[trophy] groid_trophies.json unreadable: {}
 1	[twisted] could not begin its intro: {}
 1	[twisted] could not reach its cooldowns (its skills keep their own pace): {}
+1	[viewtest] {}
 1	[weapons] could not draw {} ourselves
 1	[weapons] no model for {} ({})
 1	[wisp ears] 
@@ -5199,6 +5208,7 @@
 1	after bare food
 1	after lethal blow
 1	after pearl
+1	after stop: viewing 
 1	after sword
 1	after sword->scythe
 1	after totem
@@ -5799,6 +5809,7 @@
 2	battled
 1	battlefield
 1	battles
+2	battleview
 1	battling
 1	bc
 4	be
@@ -7114,6 +7125,7 @@
 1	dumb thing
 1	dumb wisp
 2	dumbass
+1	dummy
 1	dune
 1	dune_sentinel
 9	dungeonnowloading
@@ -7222,6 +7234,7 @@
 1	effect give @s minecraft:speed 25 0 true
 3	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
+1	effects shown: 
 1	efficiency
 1	egg
 5	eight
@@ -8259,6 +8272,7 @@
 1	groid tremor topple
 1	groid tremor walkto 
 1	groid twisted move 
+1	groid view dummy
 1	groid wisp banter
 1	groid wisp call host
 1	groid wisp call muster
@@ -11826,6 +11840,7 @@
 7	seeping
 1	seismicWaveList
 1	select
+1	self
 2	selfie
 1	sen
 5	send
@@ -12787,6 +12802,7 @@
 1	the day I knew you were my favourite
 1	the diamond one
 1	the drops
+1	the dummy
 2	the end
 1	the feat it
 1	the feeted
@@ -13378,7 +13394,14 @@
 1	velocity
 1	verdict
 2	very
-2	view
+3	view
+1	view stop
+1	view_1_pov.png
+1	view_2_behind.png
+1	view_3_front.png
+1	view_4_home.png
+1	view_test
+1	viewing 
 1	vigor
 7	village
 2	villager
