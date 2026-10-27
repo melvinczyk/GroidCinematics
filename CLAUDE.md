@@ -39,7 +39,7 @@ Two Forge 1.20.1 (47.4.10) mods, Java 17, one repo (`github.com/melvinczyk/Groid
 `GroidWorld/src/main/java/com/groid/cinematics/`: `cinema/dev/` (autoshot), `wisp/`, `voice/`, `helvar/`, `gear/`, `lore/`, `core/` (net, commands),
 `compat/<mod>`. Commands: operators `/groid scene|boss|wisp|helvar|world`, players `/wisp`; never add a root (`docs/COMMANDS.md`).
 
-Docs: `docs/CINEMATIC_ENGINE.md` (the engine: writing, viewing and debugging scenes), `docs/RESTRUCTURE_STATUS.md` (layout, what is left to clean), `docs/boss.md` + `docs/*_CINEMA.md` (bosses), `docs/world_mechanics.md`,
+Docs: `docs/CINEMATIC_ENGINE.md` (the engine: writing, viewing and debugging scenes), `docs/RESTRUCTURE_STATUS.md` (layout, what is left to clean), `docs/boss.md` + `docs/*_CINEMA.md` (bosses), `docs/world_mechanics.md`, `docs/TROPHIES.md` (boss trophies: adding one),
 `docs/post_enforcer.md`, `docs/HELVAR_ENDGAME.md` (Helvar's world), `docs/HELVAR_OPENING.md` (Reign of Helvar's opening titles), `docs/wisp_*.md` (the Wisp), `docs/ARMOR_POWERS.md`, `docs/proposals/` (not built).
 Record decisions there, not here.
 

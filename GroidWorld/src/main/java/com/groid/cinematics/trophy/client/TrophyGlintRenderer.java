@@ -17,7 +17,7 @@ import net.minecraftforge.client.model.data.ModelData;
 public class TrophyGlintRenderer implements BlockEntityRenderer<TrophyBlockEntity> {
     @Override
     public void render(TrophyBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (!be.solo()) return;
+        if (com.groid.cinematics.trophy.Solo.of(be) == null) return;
         var state = be.getBlockState();
         var blocks = Minecraft.getInstance().getBlockRenderer();
         var model = blocks.getBlockModel(state);

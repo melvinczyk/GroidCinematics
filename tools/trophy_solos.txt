@@ -1,0 +1,28 @@
+# The solo trophies' looks: each boss's second or final phase (python3 tools/gen_trophies.py solos tools/trophy_solos.txt).
+# "<id> [from=<tex>] <tex> [<tex>...]": layers go over the texture the trophy was cut from (found by matching its faces, or named with
+# from= when that guess is wrong), in order: the phase texture, then any glow or eyes it wears in that phase. A plain face (all one
+# colour) matches many places; pin=x,y:sx,sy puts the packed face at x,y back at sx,sy (the Hadean Enforcer's face, for his eyes). Several phases are this
+# mod's own (Tremorzilla's ash, the Kaizo Knight, the Realmwarden's red, the Ender Dragon's wounds): their textures are ours.
+cataclysm_ignis_trophy cataclysm:entity/ignis/ignis_soul_idle_0
+cataclysm_the_leviathan_trophy cataclysm:entity/leviathan/the_burning_leviathan
+cataclysm_netherite_monstrosity_trophy cataclysm:entity/monstrosity/netherite_monstrosity_layer cataclysm:entity/monstrosity/netherite_monstrosity_layer2
+cataclysm_ancient_remnant_trophy cataclysm:entity/ancient_remnant/ancient_remnant_layer
+legendary_monsters_the_obliterator_trophy legendary_monsters:entity/the_warped_one/the_warped_one_phase_3
+alexscaves_luxtructosaurus_trophy alexscaves:entity/luxtructosaurus_enraged alexscaves:entity/luxtructosaurus_enraged_glow
+alexscaves_tremorzilla_trophy from=alexscaves:entity/tremorzilla/tremorzilla groidcinematics:entity/tremorzilla/tremorzilla_ash groidcinematics:entity/tremorzilla/tremorzilla_ash_glow
+hadean_breathe_hadean_enforcer_trophy pin=24,0:8,8 hadean_breathe:entity/hadean_enforcer_dying
+legendary_monsters_cloud_golem_trophy legendary_monsters:entity/cloud_golem/cloud_golem_angry2 legendary_monsters:entity/cloud_golem/glow/cloud_golem_angry_glow3
+groidcinematics_paimon_trophy groidcinematics:entity/paimon_gem
+roaring_roaring_knight_trophy from=roaring:entities/roaring_knight roaring:entities/kaizo_knight roaring:entities/kaizo_knight_emissive
+eeeabsmobs_realm_warden_trophy from=eeeabsmobs:entity/realm_warden groidcinematics:entity/realm/realm_warden_glow_red
+illageandspillage_freakager_trophy illageandspillage:entity/freakager/angry illageandspillage:entity/freakager/angry_eye
+illageandspillage_ragno_trophy illageandspillage:entity/freakager/ragno/insane
+legendary_monsters_shulker_mimic_trophy from=legendary_monsters:entity/shulker_mimic/shulker_mimic legendary_monsters:entity/shulker_mimic/crack/crack_2
+legendary_monsters_ancient_guardian_trophy from=legendary_monsters:entity/ancient_guardian/ancient_guardian legendary_monsters:entity/ancient_guardian/ancient_guardian_crack
+minecraft_ender_dragon_trophy from=minecraft:entity/enderdragon/dragon groidcinematics:entity/end_dragon/awake
+dungeonnowloading_chaos_spawner_trophy dungeonnowloading:entity/chaos_spawner/chaos_spawner_eyes
+# Other bodies of the same rig (gen_trophies.py body), not texture layers:
+# block_factorys_bosses_infernal_dragon_trophy  (body: python3 tools/gen_trophies.py body block_factorys_bosses_infernal_dragon_trophy --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/dragon_phase1.geo.json --tex <bfb jar>!assets/block_factorys_bosses/textures/entity/dragon_phase1.png --part neck2)
+# block_factorys_bosses_underworld_knight_trophy  (body: python3 tools/gen_trophies.py body block_factorys_bosses_underworld_knight_trophy --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/knight_boss.geo.json --tex <bfb jar>!assets/block_factorys_bosses/textures/entity/knight_boss_phase2.png --part head2)
+# legendary_monsters_posessed_paladin_trophy  (body: his Orion phase's head; python3 tools/gen_trophies.py body legendary_monsters_posessed_paladin_trophy --java <legendarymonsters jar> net/miauczel/legendary_monsters/entity/client/Model/NewPossessedPaladinModel --tex assets/legendary_monsters/textures/entity/posessed_paladin/new_posessed_paladin_p2.png --part head)
+# benstitans_dagonzillaevolved_trophy  (the trophy is Dagonzilla's blue head, add --citadel DagonzillaModel --tex dagonzilla.png+dagonzilla_glow.png --part head; solo: body --citadel DagonzillaEvolvedModel --tex dagonzilla_evolved.png+dagonzilla_evolved_glow.png --part head, the purple evolved head)

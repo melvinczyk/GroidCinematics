@@ -5,7 +5,7 @@ Already built: the Soloist's Sigil (kubejs `solo_sigil`, no use yet), the chat l
 
 ## Chosen
 
-- **Gilded solo trophy.** (Built in 0.105.0 with trophies moved into Groid World; see docs/world_mechanics.md "Boss trophies".) A solo turns the normal boss trophy into a solo version: an enchant-style shiny glint plus a few gold particles
+- **Gilded solo trophy.** (Built: 0.105.0, and since 0.107.0 in the boss's last phase; docs/TROPHIES.md.) A solo turns the normal boss trophy into a solo version: an enchant-style shiny glint plus a few gold particles
   (sparse: players will own many). Soloist's name and solo time in the tooltip.
 - **Boss stats on trophy use.** (Built in 0.105.0.) Using any trophy (solo or not) opens a small HUD for a few seconds with that boss's stats for every
   player: kills, best time, who soloed it (same data as the fight log). Example: right click a Wither trophy, see everyone's Wither stats.
