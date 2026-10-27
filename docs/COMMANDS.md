@@ -1,11 +1,12 @@
 # Commands
 
-Two roots. Everything an operator uses lives under `/groid`; the only player command is `/wisp`.
+Three roots. Everything an operator uses lives under `/groid`; the player commands are `/wisp` and `/view`.
 
 | Root | Who | Where in code |
 |---|---|---|
 | `/groid` | operators (permission 2) | `core/command/CineCommand` builds the root |
 | `/wisp` | every player (some branches op-only) | `wisp/Wisps#commands` |
+| `/view` | every player | `view/BattleView#commands` |
 
 ## `/groid` (operators)
 
@@ -32,6 +33,13 @@ Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `lev
 `listen [on|off]`, `voice [on|off|status|debug]`, `junk [menu|remove <item>|clear]`, `spot [left|right|side|ahead|height <blocks>|reset]`.
 Operator-only branches: bare `/wisp` (call it), `on|off|quiet|chatty`, `status`, `ask <text>`, `trace [lines]`, `resync`, `brain [setup]`, `voice setup ...`.
 The Wisp's own dialogue (`qa/wisp_qa_features.txt`) names `/wisp status`, `/wisp quiet` and others, so rename those only together with its lines.
+
+## `/view` (players): battle view
+
+`/view <player>` puts your camera on another player (retarget by running it again); `/view stop` brings you home. Your body is parked as an unseen, unharmed spectator and
+put back exactly where it was (same place, game mode and flight; kept in saved data, so a crash or logout still restores it). Key `V` (Controls, Groid Cinematics) cycles
+point of view / behind / in front; in the point of view the viewed player's hotbar, offhand, held item, health, food, armor and effects are drawn. Ends when the viewed player dies or leaves.
+Code: `view/BattleView` (server), `view/client/ViewClient`, messages `ViewState` and `ViewHud` in `CineNetwork`.
 
 ## Adding a command
 

@@ -816,6 +816,7 @@
   "key.groidcinematics.power_primary": "Armor Power: First Move",
   "key.groidcinematics.power_third": "Armor Power: Third Move",
   "key.groidcinematics.power_ultimate": "Armor Power: Second Move",
+  "key.groidcinematics.view_angle": "Battle View: Change Angle",
   "msg.groidcinematics.paimon.ash": "Paimon is ash. The door stands open.",
   "msg.groidcinematics.paimon.door": "Paimon holds the door.",
   "msg.groidcinematics.paimon.reborn": "An altar answered. Paimon stands again at the door.",

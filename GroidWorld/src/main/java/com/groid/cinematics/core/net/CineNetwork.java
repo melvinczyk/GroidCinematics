@@ -3,6 +3,7 @@ package com.groid.cinematics.core.net;
 import com.groid.cinematics.GroidCinematics;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -193,6 +194,24 @@ public final class CineNetwork {
             }
             return new SoloList(boss, names, ids, times, b.readVarInt());
         }, SoloList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(46, ViewState.class, (m, b) -> {
+            b.writeBoolean(m.on());
+            b.writeVarInt(m.entity());
+            b.writeUtf(m.name());
+        }, b -> new ViewState(b.readBoolean(), b.readVarInt(), b.readUtf()), ViewState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(47, ViewHud.class, (m, b) -> {
+            for (ItemStack i : m.hotbar()) b.writeItem(i);
+            b.writeItem(m.offhand());
+            b.writeVarInt(m.selected());
+            b.writeFloat(m.health());
+            b.writeFloat(m.maxHealth());
+            b.writeVarInt(m.food());
+            b.writeVarInt(m.armor());
+        }, b -> {
+            java.util.List<ItemStack> items = new java.util.ArrayList<>();
+            for (int i = 0; i < 9; i++) items.add(b.readItem());
+            return new ViewHud(items, b.readItem(), b.readVarInt(), b.readFloat(), b.readFloat(), b.readVarInt(), b.readVarInt());
+        }, ViewHud::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(44, FightResult.class, (m, b) -> {
             b.writeUtf(m.boss());
             b.writeLong(m.ms());
@@ -548,6 +567,22 @@ public final class CineNetwork {
             ctx.get().enqueueWork(() -> {
                 if (sender != null) com.groid.cinematics.compat.azazel.AzazelTrueDirector.choose(sender, entity, action);
             });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Battle view begins or ends for this viewer: the entity they are looking through and its name. */
+    public record ViewState(boolean on, int entity, String name) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.state(on, entity, name)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The viewed player's hotbar (nine slots), offhand, selected slot, health, food and armor, which other clients never have. */
+    public record ViewHud(java.util.List<ItemStack> hotbar, ItemStack offhand, int selected, float health, float maxHealth, int food, int armor) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.hud(hotbar, offhand, selected, health, maxHealth, food, armor)));
             ctx.get().setPacketHandled(true);
         }
     }
