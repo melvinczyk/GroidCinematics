@@ -53,5 +53,44 @@ final class ViewShots {
             AutoShot.grab(mc, "view_4_home.png");
             return true;
         });
+        // the viewed one dies: the view ends and the viewer is themselves again
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid view dummy");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=zombie,name=\"View Dummy\"]");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            log("dummy killed: viewing " + BattleView.viewing(p) + ", spectator " + p.isSpectator() + ", " + p.gameMode.getGameModeForPlayer()
+                    + ", camera is " + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY"));
+            return true;
+        });
+        // the viewer dies mid-view: they respawn as themselves, not as a spectator
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid view dummy");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @s");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            log("viewer killed: " + (mc.player.isDeadOrDying() ? "dead, respawning" : "ALIVE?"));
+            if (mc.player.isDeadOrDying()) mc.player.respawn();
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            var sp = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            log("after respawn: viewing " + BattleView.viewing(sp) + ", spectator " + sp.isSpectator() + ", " + sp.gameMode.getGameModeForPlayer()
+                    + ", camera is " + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY"));
+            return true;
+        });
     }
 }
