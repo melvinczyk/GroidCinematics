@@ -641,27 +641,9 @@ version + a `runtimeOnly fg.deobf("local:...")` line**.
 
 * **Wisp help is spoken (0.42.3).** "Wisp, help" no longer writes to chat: `WispGuide#talk` returns the Wisp's own bubble lines, a four-line tour, or one or two parts of it for "help fetching / favours / places / chests / bosses / timers / habits / tricks". Add a part by adding a `Section` (title, keywords, short lines).
 
-## Boss trophies (0.105.0)
+## Boss trophies (0.106.0)
 
-One placeable statue per boss, registered by Groid World (`trophy/Trophies`, ids `groidcinematics:<mod>_<entity>_trophy`) from
-`groid_trophies.json`; `tools/gen_trophies.py` writes that table and every model (Forge OBJ), texture and loot table. Until 0.105.0 they
-were KubeJS blocks (`kubejs:<id>`, startup_scripts/boss_trophies.js, built by trophy_tools/export_blocks.py from the website's model
-exports): `gen_trophies.py migrate` moved those 66 over unchanged, and `Trophies.remap` turns every `kubejs:<id>` a world holds into ours.
-New ones come from the boss's own model in Blockbench (`gen_trophies.py add ... --geo | --java | --citadel [--part <bone>]`): Paimon
-(geo, the True Paimon's texture), Evolved Dagonzilla (Citadel) and a rebuilt Tremorzilla (Citadel) are their heads only (`--part head`);
-rows built that way carry `built` and a later `migrate` leaves them alone.
-- Given by boss_rewards.js on every kill. A soloist's trophy instead carries `BlockEntityTag{Soloist, SoloMs}` and is gilded: a gold
-  sheen over every face and a gold glint sweeping across it (`TrophyGold`; textures/misc/trophy_gold_glint.png, drawn by gen_trophies),
-  placed (`TrophyGlintRenderer`) and as an item (`TrophyItemRenderer`: every trophy item model is builtin/entity so the mod draws it),
-  plus gold motes rising off a placed one. The tooltip names the soloist and time; the block entity keeps both and the loot table copies
-  them back on break.
-- The HUDs name a boss by its trophy ("Paimon", where his entity's own name is his Echo's: `Trophies.bossName`).
-- Right-click a placed trophy (sneak places against it): the boss's sound and two particles (what trophy_effects.js did), and top right
-  for 8 s every player's record against that boss (`TrophyStats` / `TrophyStatsHud`: kills from boss_kills.json, fastest fight and solo
-  time from boss_fights.json; soloists first). Right-click air still wears it (kubejs trophy_heads.js).
-- The pack's side (`gen_trophies.py pack <pack dir>`) must ship with the jar: boss_rewards.js gives the new ids, trophy_heads.js knows
-  them, and boss_trophies.js, trophy_effects.js and the kubejs trophy assets move to kubejs/.trophies_moved/.
-- Dev: `./gradlew runClient -Pautoshot=trophies`.
+Given, drawn and clicked by Groid World; a soloist's shows the boss's last phase, gilded. All of it: docs/TROPHIES.md.
 
 ## Solo bosses (0.104.0)
 

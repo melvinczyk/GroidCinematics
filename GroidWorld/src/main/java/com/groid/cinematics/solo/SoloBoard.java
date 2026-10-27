@@ -34,7 +34,8 @@ import java.util.UUID;
  * A player near such a boss while it is being fought (boss_rewards.js stamps {@code groid_last_hit} on it) is sent the list, fastest solo
  * first, when the fight starts and again when it ends or they leave; the client slides it in top left for a few seconds ({@code SoloHud}).
  * A fight newly logged tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
- * ({@code FightResultHud}). boss_rewards.js awards the Soloist's Sigil by the same rule.
+ * ({@code FightResultHud}), and gives each fighter the boss's trophy ({@code trophy/TrophyRewards}). boss_rewards.js awards the Soloist's
+ * Sigil by the same rule.
  */
 public final class SoloBoard {
     private static final int RANGE = 48;
@@ -69,7 +70,8 @@ public final class SoloBoard {
     }
 
     /** Reread when the file changed (the pack rewrites it on every boss death). */
-    private static synchronized void load(long tick) {
+    private static synchronized void load(MinecraftServer server) {
+        long tick = server.getTickCount();
         Path f = file();
         long t;
         try { t = Files.getLastModifiedTime(f).toMillis() ^ Files.size(f); } catch (Exception e) { t = -2; }
@@ -91,7 +93,10 @@ public final class SoloBoard {
                     JsonObject o = fight.getAsJsonObject();
                     String key = boss.getKey() + "|" + (o.has("time") ? o.get("time").getAsString() : "#" + i);
                     i++;
-                    if (SEEN.add(key) && primed) queue(boss.getKey(), o, tick);
+                    if (SEEN.add(key) && primed) {
+                        queue(boss.getKey(), o, tick);
+                        com.groid.cinematics.trophy.TrophyRewards.award(server, boss.getKey(), o);
+                    }
                     long took = ms(o);
                     if (took >= 0 && o.has("participants"))
                         for (String n : o.getAsJsonObject("participants").keySet()) FASTEST.computeIfAbsent(boss.getKey(), k -> new HashMap<>()).merge(n, took, Math::min);
@@ -148,7 +153,7 @@ public final class SoloBoard {
 
     /** Everyone who has fought {@code boss}: soloists first (fastest solo first), then by fastest fight, then by kills. */
     public static List<Stat> stats(MinecraftServer s, String boss) {
-        load(s.getTickCount());
+        load(s);
         Set<String> names = new LinkedHashSet<>(KILLS.getOrDefault(boss, Map.of()).keySet());
         names.addAll(FASTEST.getOrDefault(boss, Map.of()).keySet());
         List<Stat> out = new ArrayList<>();
@@ -167,7 +172,7 @@ public final class SoloBoard {
     }
 
     /** A fight's length in ms, or -1 when it was not timed. */
-    private static long ms(JsonObject o) {
+    public static long ms(JsonObject o) {
         if (o.has("durationMs") && !o.get("durationMs").isJsonNull()) return o.get("durationMs").getAsLong();
         if (o.has("durationSeconds") && !o.get("durationSeconds").isJsonNull()) return Math.round(o.get("durationSeconds").getAsDouble() * 1000);
         return -1;
@@ -180,7 +185,7 @@ public final class SoloBoard {
         long now = s.getTickCount();
         if (now % 5 == 0) results(s, now);
         if (now % 20 != 0) return;
-        load(now);
+        load(s);
         if (!CineConfig.SOLO_HUD.get()) return;
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             String boss = SOLOS.isEmpty() ? "" : fought(p);

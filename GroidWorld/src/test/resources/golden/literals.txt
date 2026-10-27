@@ -1,6 +1,5 @@
-508	
-1	\n                        {"groidcinematics:paimon":[\n                          {"time":"a","finisher":"melvin0czyk","durationMs":312400,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"time":"b","finisher":"Zerobarbecue117","durationMs":401220,"participants":{"Zerobarbecue117":{"damage":60,"share":0.6},"blindhustler":{"damage":40,"share":0.4}}},\n                          {"time":"c","finisher":"blindhustler","durationMs":288005,"participants":{"blindhustler":{"damage":70,"share":0.7},"mysteriousmex21":{"damage":30,"share":0.3}}}]}
-1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059","bosses":{"groidcinematics:paimon":{"kills":1}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "mysteriousmex21":{"uuid":"1c7c89c8-3d83-456a-a3fe-6933ab1d2cd0","bosses":{"groidcinematics:paimon":{"kills":1}}}}
+511	
+1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 631	 
@@ -117,6 +116,7 @@
 1	 110 
 1	 12
 1	 180 10
+1	 180 22
 1	 180 5
 1	 200 
 1	 31 
@@ -283,7 +283,7 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
-1	 groidcinematics:
+3	 groidcinematics:
 1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
@@ -851,6 +851,7 @@
 1	, worldFrames=
 1	, your 
 1	,:!;
+1	,\\"groidcinematics:paimon\\":[{\\"time\\":\\"
 3	,\\n{\\"time\\":\\"
 2	,limit=1]
 2	,limit=1] eyes
@@ -978,7 +979,7 @@
 1	.part
 4	.passive
 1	.pdb
-94	.png
+95	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1554,6 +1555,7 @@
 1	Blend
 1	Blend attachment 0..7
 1	Blend color
+1	BlockEntityTag
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
 32	Body
 53	Body2
@@ -1909,7 +1911,7 @@
 1	For me? ...I don't see anything. Hold it, or toss it to me.
 1	For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.
 2	Forced
-2	ForgeData
+5	ForgeData
 1	Forget which? I have: 
 1	Forgotten. Mostly.
 1	Forgotten: 
@@ -2284,7 +2286,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-19	HEAD
+25	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -3691,9 +3693,9 @@
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
 1	Solo
-5	SoloMs
+3	SoloMs
 2	Soloed by
-4	Soloist
+3	Soloist
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -4641,6 +4643,7 @@
 1	[autoshot] fight {} +{}: health {}
 1	[autoshot] flat ground at {} (unevenness {})
 1	[autoshot] form after turn: {}
+1	[autoshot] given {} {}
 1	[autoshot] hadean filmed
 1	[autoshot] harbinger boot filmed
 1	[autoshot] immortal filmed
@@ -4690,9 +4693,9 @@
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
-1	[autoshot] solo drop {} {}
+1	[autoshot] solo drop {}
 2	[autoshot] solo files: {}
-1	[autoshot] solo kept {}
+1	[autoshot] solo kept {} {}
 1	[autoshot] solo trophy dropped nothing
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
@@ -4842,7 +4845,8 @@
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
-1	[facing=south]
+1	[facing=south,solo=true]
+2	[facing=south]
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -4890,10 +4894,13 @@
 1	[wisp] {}
 6	\\"
 1	\\" 
-2	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
+3	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
 2	\\":{\\"damage\\":100,\\"share\\":1.0}}}
+1	\\":{\\"damage\\":100,\\"share\\":1.0}}}],
+1	\\":{\\"damage\\":40,\\"share\\":0.4},\\"melvin0czyk\\":{\\"damage\\":60,\\"share\\":0.6}}}]
 1	\\":{\\"damage\\":43.2,\\"share\\":0.432},\\"melvin0czyk\\":{\\"damage\\":56.8,\\"share\\":0.568}}}
 1	\\"; the player must be online)
+1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 3	\\\\.
 1	\\\\.$
 1	\\\\R
@@ -5073,6 +5080,7 @@
 1	_rise.png
 1	_sad
 2	_side.png
+1	_solo.png
 2	_summoner_scroll
 1	_sword
 1	_trophy
@@ -5113,7 +5121,7 @@
 1	aNormal
 2	aPosition
 1	aUv
-2	a\\",\\"finisher\\":\\"
+3	a\\",\\"finisher\\":\\"
 1	a_boss_roster.js
 2	a_come
 2	a_crack
@@ -5539,6 +5547,7 @@
 4	ashlord
 2	ask
 1	ask for
+1	assets/groidcinematics/textures/block/trophy/
 2	asshole
 1	assume
 14	at
@@ -5662,6 +5671,7 @@
 2	b
 1	b:
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":184007,\\"participants\\":{\\"
+1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":95000,\\"participants\\":{\\"
 1	b_hurt
 1	b_idle
 1	b_kill
@@ -6004,7 +6014,7 @@
 12	bow
 1	bow_sub
 1	bows
-4	box
+5	box
 1	boyo
 1	bozo
 2	brah
@@ -6294,7 +6304,6 @@
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
-1	cataclysm_ignis_trophy
 1	catacomb
 2	catch
 1	catch me
@@ -7620,7 +7629,7 @@
 14	find
 1	find 
 1	fine
-6	finisher
+9	finisher
 8	fire
 1	fire king
 1	fire_aspect
@@ -7867,6 +7876,8 @@
 1	getInputNames
 1	getMouthPosition
 1	getStyle
+1	getUpdatePacket
+1	getUpdateTag
 1	getValue
 1	gets
 1	gettin
@@ -7892,7 +7903,6 @@
 1	gimmie
 1	giv
 14	give
-1	give @s groidcinematics:cataclysm_ignis_trophy{BlockEntityTag:
 1	give @s minecraft:bread 3
 1	give @s minecraft:golden_apple 3
 1	give @s minecraft:rotten_flesh 12
@@ -8382,7 +8392,7 @@
 1	groidcinematics_ears
 1	groidcinematics_hunt
 1	groidcinematics_seal_veil_
-1	groidcinematics_trophy_gild
+1	groidcinematics_trophies_owed
 1	groidcinematics_trophy_gold_glint
 2	groidcinematics_vosk
 2	groidcinematics_whisper
@@ -9194,7 +9204,7 @@
 1	it says 
 1	it up
 1	it won't come off until you die.
-43	item
+45	item
 1	item info
 1	item replace entity @s armor.chest with 
 2	item replace entity @s armor.chest with groidcinematics:
@@ -9456,7 +9466,7 @@
 1	kombat
 1	kraken
 1	ks
-7	kubejs
+5	kubejs
 1	kubejs/exported/boss_fights.json
 1	kukulkan
 1	l
@@ -9865,9 +9875,13 @@
 9	luxtructosaurus
 1	luxtructosaurus_ash
 3	m
+1	m_108829_
 1	m_142043_
 1	m_21153_
 1	m_31402_
+1	m_58483_
+1	m_5995_
+1	m_6227_
 1	m_6972_
 1	m_6973_(Lcom/yd2/entity/boss/TwistedWardenEntity;FFFFF)V
 1	m_6973_(Lnet/mcreator/benstitans/DagonzillaEntity;FFFFF)V
@@ -9993,7 +10007,7 @@
 5	medium
 1	medkit
 1	melon_seeds
-1	melvin0czyk
+2	melvin0czyk
 1	mem_
 2	members
 1	memory
@@ -10455,7 +10469,7 @@
 2	naga
 1	nagging
 5	nah
-41	name
+43	name
 1	named
 9	nameless
 1	nameless_chamber
@@ -10623,7 +10637,6 @@
 1	no altar
 1	no auto heal
 1	no auto healing
-1	no block entity
 1	no cap
 1	no caravan
 2	no command understood
@@ -11006,8 +11019,8 @@
 1	paradox
 2	park
 1	parryTicks
-6	participants
-1	particles
+8	participants
+2	particles
 1	party
 2	pas
 5	pass
@@ -11116,7 +11129,7 @@
 1	pink_tulip
 1	pipe down
 1	piss off
-1	pitch
+2	pitch
 1	pitcher_plant
 2	pix
 1	pk
@@ -11439,7 +11452,9 @@
 1	remove spot
 1	remove that spot
 1	remove waypoint
+1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
+1	renderByItem
 1	renderProperties
 1	rending
 1	repair
@@ -11840,11 +11855,14 @@
 1	setblock 0 -57 0 minecraft:glass
 1	setblock 0 -57 0 minecraft:stone
 1	setblock 0 -60 -13 minecraft:water
-1	setblock 100 -60 0 groidcinematics:groidcinematics_paimon_trophy[facing=south]
-1	setblock 102 -60 0 groidcinematics:benstitans_dagonzillaevolved_trophy[facing=south]
-1	setblock 104 -60 0 groidcinematics:cataclysm_ignis_trophy[facing=south]
-1	setblock 106 -60 0 air destroy
-1	setblock 106 -60 0 groidcinematics:cataclysm_ignis_trophy[facing=south]
+1	setblock 100 -60 
+1	setblock 100 -60 10 twilightforest:naga_trophy
+1	setblock 100 -60 3 groidcinematics:groidcinematics_paimon_trophy[facing=south]
+1	setblock 102 -60 
+1	setblock 102 -60 0 air destroy
+1	setblock 102 -60 10 twilightforest:naga_trophy
+1	setblock 104 -60 10 twilightforest:lich_trophy
+1	setblock 106 -60 10 twilightforest:lich_trophy
 1	setblock 21 -59 6 minecraft:water
 1	setblock 3 -60 0 minecraft:air
 1	setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\\"minecraft:dirt\\",Count:7b},{Slot:5b,id:\\"minecraft:apple\\",Count:2b},{Slot:9b,id:\\"minecraft:dirt\\",Count:9b},{Slot:14b,id:\\"minecraft:stone_sword\\",Count:1b}]}
@@ -11875,7 +11893,7 @@
 4	shake_off
 1	shalker
 2	shardfall
-4	share
+5	share
 1	sharpness
 1	shawty
 1	she
@@ -12029,7 +12047,7 @@
 2	soared
 4	solar
 1	soldier
-3	solo
+4	solo
 1	soloFile
 1	soloHud
 1	solo_board
@@ -12111,7 +12129,7 @@
 1	soulrider
 5	souls
 1	soulsword
-1	sound
+2	sound
 1	sound like
 4	soundPlayed
 4	south
@@ -12853,6 +12871,7 @@
 1	thrust_attack
 1	thunder
 4	thx
+1	tick
 3	tickMultipart
 2	ticks
 3	tide
@@ -13019,11 +13038,10 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
-1	tp @s 101 -59.4 3 180 20
-1	tp @s 103 -59.5 3.2 180 20
-1	tp @s 104 -59 6 180 10
-1	tp @s 105 -59.2 1.6 180 30
-1	tp @s 106 -59 12 180 10
+1	tp @s 101 -59.3 
+1	tp @s 101 -59.4 6 180 20
+1	tp @s 102 -59 22 180 10
+1	tp @s 103 -59.3 13.2 180 22
 1	tp @s 11 -53 8 180 35
 1	tp @s 11 -57.5 8 facing entity 
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
@@ -13153,12 +13171,11 @@
 2	trophies
 1	trophies_all.png
 1	trophies_inventory.png
-1	trophies_item.png
-1	trophies_new.png
-1	trophies_solo.png
-1	trophies_solo2.png
+1	trophies_solo_
 1	trophies_stats.png
+1	trophies_twilight.png
 1	trophy
+1	trophy_solo
 1	trophy_stats
 1	tropical_fish
 4	trotting_wagons
@@ -13192,6 +13209,7 @@
 3	twelve
 3	twenty
 2	twilight
+1	twilightforest
 2	twin
 2	twirl
 9	twisted
@@ -13322,7 +13340,7 @@
 6	urghast
 2	urself
 8	us
-3	use
+4	use
 1	used
 3	useless
 1	useless wisp
@@ -14411,10 +14429,11 @@
 3	zone
 4	zoom
 1	{
+1	{ForgeData:{Soloist:\\"melvin0czyk\\",SoloMs:83412L}}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:200f,Attributes:[{Name:\\"generic.max_health\\",Base:200}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:300f,Attributes:[{Name:\\"generic.max_health\\",Base:300}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
-1	{Soloist:\\"melvin0czyk\\",SoloMs:83412L}
+1	{\\"minecraft:husk\\":[]
 1	{biome}
 2	{color}
 1	{count}

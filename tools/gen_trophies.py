@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
 """Boss trophies: placeable statues of each boss, registered by Groid World (trophy/Trophies) from groid_trophies.json.
+docs/TROPHIES.md walks through adding one. Commands:
 
-  python3 tools/gen_trophies.py migrate <pack dir>      one time: the kubejs trophies (startup_scripts/boss_trophies.js, assets/kubejs,
-                                                       server_scripts/trophy_effects.js) moved into the mod, same ids in our namespace
-  python3 tools/gen_trophies.py pack <pack dir>         the pack's side of the move, applied once WITH the jar that has the trophies
-                                                       (a world opened between the two loses every trophy it holds): boss_rewards.js
-                                                       gives groidcinematics:<id> (a soloist's with their name and time),
-                                                       trophy_heads.js knows the new ids, and boss_trophies.js, trophy_effects.js and
-                                                       assets/kubejs trophy files go to kubejs/.trophies_moved/ (the mod does all three now)
-  python3 tools/gen_trophies.py add <boss id> "<Name>" <tier> --geo <file.geo.json> --tex <png> [--part <bone>] [--sound <id>
-                                                       --pitch <p>] [--particles <a>|<b>]
-  python3 tools/gen_trophies.py add <boss id> "<Name>" <tier> --java|--citadel <jar> <model class> --tex <png in jar> ...
-                                                       a new trophy from the boss's own model and texture, built in Blockbench
-                                                       (MCP plugin on :3000) and exported as OBJ, in its rest pose; --part keeps one
-                                                       bone and its children (the head, as for Paimon, Tremorzilla, Evolved Dagonzilla)
+  add <boss id> "<Name>" <tier> --geo <file.geo.json | jar!path> --tex <png | jar!path>   a new trophy from the boss's own model and texture,
+  add <boss id> "<Name>" <tier> --java|--citadel <jar> <class> --tex <png in jar>[+<glow png>]   built in Blockbench (MCP on :3000) in its
+        [--part <bone>] [--sound <id>] [--pitch <p>] [--particles "<a>|<b>"]   rest pose, exported as OBJ; --part keeps one bone and
+                                   its children (the head, for most)
+  body <id> --geo|--java|--citadel ... --tex ... [--part <bone>]   the solo trophy as another body of the boss's rig (its last
+                                   phase as other bones, as Ashlord's burnt ones): <id>_solo.obj
+  solos <file>                     the same for each line of a file: tools/trophy_solos.txt (its header: from=, pin=)
+  solo <id> <tex> [<tex>...]       the solo trophy's look: the boss's second or final phase. Each <tex> (namespace:path under
+                                   textures/, e.g. cataclysm:entity/ignis/ignis_soul_idle_0) is laid over the texture the trophy was
+                                   cut from (found by matching its faces), then cut out the same way: <id>_solo.png
+  external <item id> <boss id> <tier>   another mod's trophy (Twilight Forest's): given and gilded by us, drawn by its own mod
+  refresh                          every generated file again from the table (after editing it by hand: sound, particles, tier, head)
+  pack <pack dir>                  one time, with the jar that has the trophies: the pack stops making and giving trophies
 
-A statue fits a block: its wider side spans 16 px (at most 24 px tall), centered, feet on the floor, facing north as the models are
-built (the block turns it to face whoever places it). Outputs, all under GroidWorld/src/main/resources:
-  groid_trophies.json                                  id, boss, tier, collision box, right-click sound and particles
-  assets/groidcinematics/{blockstates,models/item}/<id>.json, models/block/trophy/<id>.{obj,mtl,json}, textures/block/trophy/<id>.png
-  data/groidcinematics/loot_tables/blocks/<id>.json    drops itself, keeping a solo trophy's soloist and time
-  lang en_us block.groidcinematics.<id>
-Never hand-edit the outputs.
+The table (GroidWorld/src/main/resources/groid_trophies.json) is the one place a trophy is described: id, boss, tier, collision box,
+right-click sound and particles, solo layers, worn-on-head display. Everything else is generated from it and the model files
+(assets/groidcinematics/models/block/trophy/<id>.obj, textures/block/trophy/<id>.png): blockstates (facing, solo), block models
+(<id>, <id>_solo), item models (an inventory icon fitted to the statue), loot tables, lang, and the gold
+glint (textures/misc/trophy_gold_glint.png). Never hand-edit those.
+A statue fits a block: its wider side spans 16 px (at most 24 px tall), centered, feet on the floor, facing north as models are built
+(the block turns it to face whoever places it).
 """
+import glob
+import io
 import json
+import math
 import os
 import re
 import shutil
@@ -35,17 +39,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'GroidWorld/src/main/resources')
 ASSETS = os.path.join(RES, 'assets/groidcinematics')
+MODELS = os.path.join(ASSETS, 'models/block/trophy')
+TEXTURES = os.path.join(ASSETS, 'textures/block/trophy')
 TABLE = os.path.join(RES, 'groid_trophies.json')
 LANG = os.path.join(ASSETS, 'lang/en_us.json')
-DISPLAY = {"gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
-           "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+PACK = os.environ.get('GROID_PACK', os.path.expanduser('~/Documents/curseforge/minecraft/Instances/Groid Pack OG'))
+HEAD = {"rotation": [0, 0, 0], "translation": [0, 2.67, 0], "scale": [1.333, 1.333, 1.333]}
+DISPLAY = {"ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
            "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
-           "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
-           "head": {"rotation": [0, 0, 0], "translation": [0, 2.67, 0], "scale": [1.333, 1.333, 1.333]}}
+           "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}}
+GUI_ROT = [30, 225, 0]
+GUI_FILL = 15 / 16                      # of the slot the icon's longest side takes
 
+
+# ---- the table ----
 
 def slug(boss):
     return re.sub(r'[^a-z0-9]', '_', boss) + '_trophy'
@@ -61,12 +71,15 @@ def save_table(rows):
         f.write('[\n' + ',\n'.join('  ' + json.dumps(r) for r in rows) + '\n]\n')
 
 
-def lang(entries):
-    d = json.load(open(LANG))
-    d.update(entries)
-    with open(LANG, 'w') as f:
-        json.dump(dict(sorted(d.items())), f, indent=2, ensure_ascii=False)
-        f.write('\n')
+def put(row):
+    save_table([r for r in table() if r['id'] != row['id']] + [row])
+
+
+def row_of(tid):
+    for r in table():
+        if r['id'] == tid:
+            return r
+    raise SystemExit('no trophy ' + tid)
 
 
 def write(path, text):
@@ -75,82 +88,246 @@ def write(path, text):
         f.write(text)
 
 
-def block_files(tid, display, obj_text, tex_src):
-    """Everything one trophy needs besides its row; obj_text already in block space, material m0."""
-    model = 'groidcinematics:block/trophy/' + tid
-    write(os.path.join(ASSETS, 'models/block/trophy', tid + '.obj'), obj_text)
-    write(os.path.join(ASSETS, 'models/block/trophy', tid + '.mtl'), 'newmtl m0\nmap_Kd groidcinematics:block/trophy/%s\n' % tid)
-    write(os.path.join(ASSETS, 'models/block/trophy', tid + '.json'), json.dumps(
-        {"loader": "forge:obj", "model": "groidcinematics:models/block/trophy/%s.obj" % tid, "flip_v": True, "automatic_culling": False,
-         "shade_quads": True, "render_type": "minecraft:cutout", "textures": {"particle": "groidcinematics:block/trophy/" + tid}}))
-    write(os.path.join(ASSETS, 'blockstates', tid + '.json'), json.dumps({"variants": {
-        "facing=north": {"model": model}, "facing=east": {"model": model, "y": 90},
-        "facing=south": {"model": model, "y": 180}, "facing=west": {"model": model, "y": 270}}}))
-    write(os.path.join(ASSETS, 'models/item', tid + '.json'), json.dumps(      # drawn by TrophyItemRenderer: a solo one glints gold
+# ---- generated files ----
+
+def obj_bounds(tid):
+    """The statue's own extent in block units (models may overhang their collision box)."""
+    vs = [[float(x) for x in l.split()[1:4]] for l in open(os.path.join(MODELS, tid + '.obj')) if l.startswith('v ')]
+    return [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]
+
+
+def gui_display(tid):
+    """An inventory icon that fills its slot: the statue's corners turned as the GUI turns it, scaled to fit, recentred."""
+    lo, hi = obj_bounds(tid)
+    rx, ry = math.radians(GUI_ROT[0]), math.radians(GUI_ROT[1])
+    pts = []
+    for x in (lo[0], hi[0]):
+        for y in (lo[1], hi[1]):
+            for z in (lo[2], hi[2]):
+                x0, y0, z0 = x - 0.5, y - 0.5, z - 0.5                   # the item is drawn about the block's centre
+                x1, z1 = x0 * math.cos(ry) + z0 * math.sin(ry), -x0 * math.sin(ry) + z0 * math.cos(ry)
+                y2 = y0 * math.cos(rx) - z1 * math.sin(rx)
+                pts.append((x1, y2))
+    w = max(p[0] for p in pts) - min(p[0] for p in pts)
+    h = max(p[1] for p in pts) - min(p[1] for p in pts)
+    s = round(GUI_FILL / max(w, h), 3)
+    cx = (max(p[0] for p in pts) + min(p[0] for p in pts)) / 2
+    cy = (max(p[1] for p in pts) + min(p[1] for p in pts)) / 2
+    return {"rotation": GUI_ROT, "translation": [round(-cx * s * 16, 2), round(-cy * s * 16, 2), 0], "scale": [s, s, s]}
+
+
+def materials(tid):
+    return re.findall(r'^newmtl (\S+)\s+map_Kd \S+', open(os.path.join(MODELS, tid + '.mtl')).read(), re.M)
+
+
+def mtl(tid, solo):
+    """m0 is the trophy's own texture; any further material keeps its <id>_<n>.png. The solo one swaps m0 for <id>_solo."""
+    out = []
+    for m in materials(tid):
+        tex = (tid + ('_solo' if solo else '')) if m == 'm0' else '%s_%s' % (tid, m[1:])
+        out.append('newmtl %s\nmap_Kd groidcinematics:block/trophy/%s\n' % (m, tex))
+    return '\n'.join(out)
+
+
+def refresh_one(r):
+    tid = r['id']
+    has_solo = os.path.exists(os.path.join(TEXTURES, tid + '_solo.png'))
+    base = {"loader": "forge:obj", "model": "groidcinematics:models/block/trophy/%s.obj" % tid, "flip_v": True, "automatic_culling": False,
+            "shade_quads": True, "render_type": "minecraft:cutout", "textures": {"particle": "groidcinematics:block/trophy/" + tid}}
+    write(os.path.join(MODELS, tid + '.mtl'), mtl(tid, False))
+    write(os.path.join(MODELS, tid + '.json'), json.dumps(base))
+    if has_solo:
+        write(os.path.join(MODELS, tid + '_solo.mtl'), mtl(tid, True))
+        own = os.path.exists(os.path.join(MODELS, tid + '_solo.obj'))       # its last phase is another body (Ashlord's bones)
+        write(os.path.join(MODELS, tid + '_solo.json'), json.dumps(dict(base, mtl_override="groidcinematics:models/block/trophy/%s_solo.mtl" % tid,
+                                                                         model="groidcinematics:models/block/trophy/%s.obj" % (tid + ('_solo' if own else '')),
+                                                                         textures={"particle": "groidcinematics:block/trophy/%s_solo" % tid})))
+    variants = {}
+    for solo in ('false', 'true'):
+        model = 'groidcinematics:block/trophy/' + tid + ('_solo' if solo == 'true' and has_solo else '')
+        for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+            variants['facing=%s,solo=%s' % (facing, solo)] = dict({"model": model}, **({"y": y} if y else {}))
+    write(os.path.join(ASSETS, 'blockstates', tid + '.json'), json.dumps({"variants": variants}))
+    display = dict(DISPLAY, gui=gui_display(tid), head=r.get('head', HEAD))
+    write(os.path.join(ASSETS, 'models/item', tid + '.json'), json.dumps(      # drawn by TrophyItemRenderer: a solo one is gilded
         {"parent": "builtin/entity", "gui_light": "side", "textures": {"particle": "groidcinematics:block/trophy/" + tid}, "display": display}))
-    tex = os.path.join(ASSETS, 'textures/block/trophy', tid + '.png')
-    os.makedirs(os.path.dirname(tex), exist_ok=True)
-    if isinstance(tex_src, bytes):
-        open(tex, 'wb').write(tex_src)
-    else:
-        shutil.copyfile(tex_src, tex)
     write(os.path.join(RES, 'data/groidcinematics/loot_tables/blocks', tid + '.json'), json.dumps({
         "type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}],
-                                              "entries": [{"type": "minecraft:item", "name": "groidcinematics:" + tid, "functions": [
-                                                  {"function": "minecraft:copy_nbt", "source": "block_entity", "ops": [
-                                                      {"source": "Soloist", "target": "BlockEntityTag.Soloist", "op": "replace"},
-                                                      {"source": "SoloMs", "target": "BlockEntityTag.SoloMs", "op": "replace"}]}]}]}],
+                                              "entries": [{"type": "minecraft:item", "name": "groidcinematics:" + tid}]}],   # a solo mark: TrophySoloLoot
         "random_sequence": "groidcinematics:blocks/" + tid}))
 
 
 def gold_glint():
-    """The solo trophies' glint (textures/misc/trophy_gold_glint.png): soft diagonal gold bands on black (the glint adds, black is none)."""
+    """The solo trophies' glint: the enchantment glint's own pattern (misc/enchanted_glint_entity, from the game's jar), brighter, in gold."""
     from PIL import Image
-    import math
-    n = 128
-    im = Image.new('RGB', (n, n))
-    px = im.load()
-    for y in range(n):
-        for x in range(n):
-            t = (x + y) / n * 2 * math.pi * 2
-            k = max(0.0, math.sin(t)) ** 3 * 0.85 + max(0.0, math.sin(t * 3 + 1.3)) ** 6 * 0.35
-            k = min(1.0, k)
-            px[x, y] = (int(255 * k), int(185 * k), int(55 * k))
+    glint = asset('minecraft:misc/enchanted_glint_entity').convert('RGB')
+    im = Image.new('RGB', glint.size)
+    src, px = glint.load(), im.load()
+    for y in range(glint.size[1]):
+        for x in range(glint.size[0]):
+            k = min(1.0, (max(src[x, y]) / 255) ** 0.7 * 1.6)        # brighter than the enchantment's: it must read on dark statues
+            px[x, y] = (int(255 * k), int(195 * k), int(75 * k))
     out = os.path.join(ASSETS, 'textures/misc/trophy_gold_glint.png')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out)
 
 
-def migrate(pack):
-    kj = os.path.join(pack, 'kubejs')
-    js = open(os.path.join(kj, 'startup_scripts/boss_trophies.js')).read()
-    fx = open(os.path.join(kj, 'server_scripts/trophy_effects.js')).read()
-    effects = {m.group(1): (m.group(2), float(m.group(3)), [m.group(4), m.group(5)]) for m in re.finditer(
-        r"(\w+_trophy):\s*\{ s: '([^']+)', pitch: ([\d.]+), p: \['([^']+)', '([^']+)'\] \}", fx)}
-    names = json.load(open(os.path.join(kj, 'assets/kubejs/lang/en_us.json')))
-    rows, entries = [], {}
-    rebuilt = {r['id'] for r in table() if 'built' in r}              # rebuilt here with add: never overwritten by the kubejs copy
-    for m in re.finditer(r"'(\w+_trophy)': \{ tier: (\d), boss: '([^']+)', box: \[([^\]]+)\] \}", js):
-        tid, tier, boss, box = m.group(1), int(m.group(2)), m.group(3), [float(v) for v in m.group(4).split(',')]
-        if tid in rebuilt:
+def refresh():
+    rows = table()
+    names = json.load(open(LANG))
+    for r in rows:
+        if 'item' not in r:                                             # another mod's trophy: its own files
+            refresh_one(r)
+            if 'block.groidcinematics.' + r['id'] not in names and 'name' in r:
+                names['block.groidcinematics.' + r['id']] = r['name'] + ' Trophy'
+    with open(LANG, 'w') as f:
+        json.dump(dict(sorted(names.items())), f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    gold_glint()
+    print('refreshed', len(rows))
+
+
+# ---- solo looks: a boss's later phase, cut out the way its trophy texture was ----
+
+_JARS = {}
+
+
+def jars(ns):
+    """The pack's mod jars that hold assets/<ns>/ (indexed once per run)."""
+    if not _JARS:
+        for j in glob.glob(os.path.join(PACK, 'mods', '*.jar')):
+            try:
+                with zipfile.ZipFile(j) as z:
+                    for n in {n.split('/')[1] for n in z.namelist() if n.startswith('assets/') and n.count('/') > 1}:
+                        _JARS.setdefault(n, []).append(j)
+            except zipfile.BadZipFile:
+                pass
+    return _JARS.get(ns, [])
+
+
+def asset(spec):
+    """PIL image of namespace:path (under textures/, no .png): our own resources, else the pack's mod jars."""
+    from PIL import Image
+    ns, path = spec.split(':', 1)
+    rel = 'assets/%s/textures/%s.png' % (ns, path)
+    own = os.path.join(RES, rel)
+    if os.path.exists(own):
+        return Image.open(own).convert('RGBA')
+    for j in jars(ns) + glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/*/client-extra.jar')):
+        with zipfile.ZipFile(j) as z:
+            if rel in z.namelist():
+                return Image.open(io.BytesIO(z.read(rel))).convert('RGBA')
+    raise SystemExit('texture not found: ' + spec)
+
+
+def face_rects(tid, w, h):
+    """Each OBJ face's rectangle on the m0 texture, in pixels."""
+    vt, rects, mat = [], [], 'm0'
+    for l in open(os.path.join(MODELS, tid + '.obj')):
+        p = l.split()
+        if not p:
             continue
-        a = os.path.join(kj, 'assets/kubejs')
-        obj = open(os.path.join(a, 'models/block', tid + '.obj')).read()
-        obj = obj.replace('kubejs:models/block/%s.mtl' % tid, 'groidcinematics:models/block/trophy/%s.mtl' % tid)
-        obj = obj.replace('# generated by trophy_tools/export_blocks.py', '# generated by trophy_tools/export_blocks.py; moved by tools/gen_trophies.py')
-        display = json.load(open(os.path.join(a, 'models/item', tid + '.json')))['display']
-        block_files(tid, display, obj, os.path.join(a, 'textures/item', tid + '.png'))
-        mtl = open(os.path.join(a, 'models/block', tid + '.mtl')).read()                  # some carry a second material (tid_1.png)
-        write(os.path.join(ASSETS, 'models/block/trophy', tid + '.mtl'), mtl.replace('kubejs:item/', 'groidcinematics:block/trophy/'))
-        for extra in re.findall(r'kubejs:item/(%s_\d+)' % tid, mtl):
-            shutil.copyfile(os.path.join(a, 'textures/item', extra + '.png'), os.path.join(ASSETS, 'textures/block/trophy', extra + '.png'))
-        s, pitch, parts = effects.get(tid, ('', 1.0, ['minecraft:poof', 'minecraft:crit']))
-        rows.append({'id': tid, 'boss': boss, 'tier': tier, 'box': box, 'sound': s, 'pitch': pitch, 'particles': parts})
-        entries['block.groidcinematics.' + tid] = names['block.kubejs.' + tid]
-    have = {r['id'] for r in rows}
-    save_table([r for r in table() if r['id'] not in have] + rows)
-    lang(entries)
-    print('migrated', len(rows))
+        if p[0] == 'vt':
+            vt.append((float(p[1]), float(p[2])))
+        elif p[0] == 'usemtl':
+            mat = p[1]
+        elif p[0] == 'f' and mat == 'm0':
+            uv = [vt[int(q.split('/')[1]) - 1] for q in p[1:]]
+            xs, ys = [u * w for u, v in uv], [(1 - v) * h for u, v in uv]
+            r = (round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys)))
+            if r[2] > r[0] and r[3] > r[1] and r not in rects:
+                rects.append(r)
+    return rects
+
+
+def solo(tid, layers):
+    src_spec = next((l[5:] for l in layers if l.startswith('from=')), None)
+    pins = {}                                                           # pin=x,y:sx,sy: the packed face at x,y is the source's at sx,sy
+    for l in layers:
+        if l.startswith('pin='):
+            a_, b_ = l[4:].split(':')
+            pins[tuple(int(v) for v in a_.split(','))] = tuple(int(v) for v in b_.split(','))
+    opts = [l for l in layers if '=' in l]
+    layers = [l for l in layers if '=' not in l]
+    import numpy as np
+    from PIL import Image
+    packed = np.array(Image.open(os.path.join(TEXTURES, tid + '.png')).convert('RGBA'))
+    H, W = packed.shape[:2]
+    rects = face_rects(tid, W, H)
+    top = asset(layers[0])
+    ns = layers[0].split(':')[0]
+    folder = 'assets/%s/textures/%s/' % (ns, os.path.dirname(layers[0].split(':', 1)[1]))
+
+    def places(src, r):
+        x0, y0, x1, y1 = r
+        patch = packed[y0:y1, x0:x1]
+        if patch.shape[0] > src.shape[0] or patch.shape[1] > src.shape[1]:
+            return []
+        win = np.lib.stride_tricks.sliding_window_view(src, patch.shape)[:, :, 0]
+        return list(zip(*np.nonzero(np.all(win == patch, axis=(2, 3, 4)))))
+
+    # the texture the trophy was cut from: same size as the first layer, in the same folder, matching the most faces
+    import difflib
+    best, best_hits = None, -1
+    near = os.path.basename(layers[0].split(':', 1)[1])
+    pool = [(src_spec, asset(src_spec))] if src_spec else sorted(candidates(ns, folder, top.size), key=lambda c: -difflib.SequenceMatcher(None, os.path.basename(c[0]), near).ratio())
+    for path, im in pool:
+        src = np.array(im)
+        hits = sum(1 for r in rects if places(src, r))
+        if hits > best_hits:
+            best, best_hits = (path, src), hits
+        if hits == len(rects):                                          # every face found: this is it
+            break
+    if best is None or best_hits < len(rects) * 0.5:                    # a few faces may come from another texture: they stay as they are
+        raise SystemExit('%s: no texture in %s matches its faces (%d/%d)' % (tid, folder, best_hits, len(rects)))
+    look = Image.fromarray(best[1])
+    solid = (best[1][:, :, 3] > 0).sum()
+    for spec in layers:
+        layer = asset(spec).resize(look.size, Image.NEAREST)                       # a layer may be drawn at another resolution
+        if (np.array(layer)[:, :, 3] > 0).sum() >= solid * 0.5:
+            look = layer                                                # a whole phase texture: it replaces (its clear pixels hide parts, as armor shed)
+        else:
+            look.alpha_composite(layer)                                 # a glow or eyes: over it
+    look = np.array(look)
+    out, last = packed.copy(), (0, 0)
+    for r in rects:
+        if (r[0], r[1]) in pins:
+            x, y = pins[(r[0], r[1])]
+        else:
+            found = places(best[1], r)
+            if not found:
+                continue
+            y, x = min(found, key=lambda p: abs(p[0] - last[0]) + abs(p[1] - last[1]))     # a uniform face matches many places: the nearest (or pin= it)
+        last = (y, x)
+        x0, y0, x1, y1 = r
+        out[y0:y1, x0:x1] = look[y:y + (y1 - y0), x:x + (x1 - x0)]
+    Image.fromarray(out).save(os.path.join(TEXTURES, tid + '_solo.png'))
+    r = row_of(tid)
+    r['solo'] = opts + layers
+    put(r)
+    refresh_one(r)
+    print(tid, 'cut from', best[0], '%d/%d faces' % (best_hits, len(rects)))
+
+
+def candidates(ns, folder, size):
+    from PIL import Image
+    seen = set()
+    own = os.path.join(RES, folder)
+    if os.path.isdir(own):
+        for f in sorted(os.listdir(own)):
+            if f.endswith('.png'):
+                im = Image.open(os.path.join(own, f)).convert('RGBA')
+                if im.size == size:
+                    seen.add(folder + f)
+                    yield folder + f, im
+    for j in jars(ns):
+        with zipfile.ZipFile(j) as z:
+            for n in z.namelist():
+                if n.startswith(folder) and n.endswith('.png') and n not in seen:
+                    im = Image.open(io.BytesIO(z.read(n))).convert('RGBA')
+                    if im.size == size:
+                        seen.add(n)
+                        yield n, im
 
 
 # ---- new trophies from a boss's own model, through Blockbench ----
@@ -172,19 +349,8 @@ def fresh(name, fmt):
     bb().tool('create_project', {'name': name, 'format': fmt})
 
 
-def load_java(jar, cls, tid):
-    """A vanilla LayerDefinition model (createBodyLayer), rebuilt as bb_obliterator.py does."""
-    import bb_obliterator as bo
-    src = decompiled(jar, cls, tid)
-    for k, v in bo.NAMES.items():
-        src = src.replace(k, v)
-    bo.model_source = lambda: src
-    print('cubes', bo.load_model())
-
-
 def decompiled(jar, cls, tid):
     """ForgeFlower's source of one class of a jar, cached under tools/.cache/trophy/<id>."""
-    import glob
     import subprocess
     cache = os.path.join(ROOT, 'tools/.cache/trophy', tid)
     dec = os.path.join(cache, 'dec')
@@ -196,6 +362,16 @@ def decompiled(jar, cls, tid):
         os.makedirs(dec, exist_ok=True)
         subprocess.run(['java', '-jar', ff[0], '-dgs=1', os.path.join(cache, 'classes', cls + '.class'), dec], check=True, capture_output=True)
     return open(out).read()
+
+
+def load_java(jar, cls, tid):
+    """A vanilla LayerDefinition model (createBodyLayer), rebuilt as bb_obliterator.py does."""
+    import bb_obliterator as bo
+    src = decompiled(jar, cls, tid)
+    for k, v in bo.NAMES.items():
+        src = src.replace(k, v)
+    bo.model_source = lambda: src
+    print('cubes', bo.load_model())
 
 
 def load_citadel(jar, cls, tid):
@@ -215,11 +391,6 @@ def load_citadel(jar, cls, tid):
                 p[3][ord(axis) - ord('X')] = float(v)
     bo.parse_model = lambda: (parts, (int(tw.group(1)) if tw else 64, int(th.group(1)) if th else 64))
     print('cubes', bo.load_model())
-
-
-def export_obj():
-    """The open project as OBJ text in block units (1 = 16 px), one material."""
-    return ev('Codecs.obj.compile()')
 
 
 def fit(obj_text, tid):
@@ -242,7 +413,7 @@ def fit(obj_text, tid):
     cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
     out = ['# generated by tools/gen_trophies.py', 'mtllib groidcinematics:models/block/trophy/%s.mtl' % tid, 'o layer0', 'usemtl m0']
     n = 0
-    for f in faces:                                     # each face its own vertices, as the existing trophies are written
+    for f in faces:                                     # each face its own vertices, as the older trophies are written
         for vi, ti in f:
             v = vs[vi - 1]
             out.append('v %.5f %.5f %.5f' % (0.5 + (v[0] - cx) * s, (v[1] - lo[1]) * s, 0.5 + (v[2] - cz) * s))
@@ -254,122 +425,162 @@ def fit(obj_text, tid):
     return '\n'.join(out) + '\n', box
 
 
+def build(opt, tid, part):
+    """The boss's model open in Blockbench, cut down to one bone and its children when {@code part} is given; returns its texture."""
+    if 'geo' in opt:
+        fresh(tid, 'bedrock')
+        geo = opt['geo']
+        if '!' in geo:                                                # <jar>!<path in jar>
+            jar, inner = geo.split('!', 1)
+            with zipfile.ZipFile(jar) as z:
+                geo = os.path.join(ROOT, 'tools/.cache/trophy', tid, os.path.basename(inner))
+                os.makedirs(os.path.dirname(geo), exist_ok=True)
+                open(geo, 'wb').write(z.read(inner))
+        print(bb().tool('from_geo_json', {'geojson': os.path.abspath(geo)}).splitlines()[0])
+        tex = opt['tex']
+        if '!' in tex:
+            jar, inner = tex.split('!', 1)
+            with zipfile.ZipFile(jar) as z:
+                tex = z.read(inner)
+        else:
+            tex = open(os.path.abspath(tex), 'rb').read()
+    else:
+        kind = 'citadel' if 'citadel' in opt else 'java'
+        jar, cls = opt[kind]
+        fresh(tid, 'modded_entity')
+        (load_citadel if kind == 'citadel' else load_java)(jar, cls, tid)
+        with zipfile.ZipFile(jar) as z:                               # a+b: b (a glow, eyes) laid over a
+            from PIL import Image
+            layers = [Image.open(io.BytesIO(z.read(t))).convert('RGBA') for t in opt['tex'].split('+')]
+        for l in layers[1:]:
+            layers[0].alpha_composite(l.resize(layers[0].size, Image.NEAREST))
+        out = io.BytesIO()
+        layers[0].save(out, 'PNG')
+        tex = out.getvalue()
+    if part:                                                          # just this bone and what hangs off it
+        print('kept', ev('var keep = Group.all.find(g => g.name.toLowerCase() === %s); '
+                         'Cube.all.concat(Mesh.all).forEach(c => { var p = c.parent, ok = false; while (p && p !== "root") { if (p === keep) { ok = true; break; } p = p.parent; } '
+                         'if (!ok) c.remove(); }); Canvas.updateAll(); Cube.all.length + Mesh.all.length' % json.dumps(part.lower())))
+    return tex
+
+
 def add(args):
     boss, name, tier = args[0], args[1], int(args[2])
-    opt = {}
-    i = 3
+    opt, i = {}, 3
     while i < len(args):
         k = args[i].lstrip('-')
         n = 2 if k in ('java', 'citadel') else 1
         opt[k] = args[i + 1:i + 1 + n] if n > 1 else args[i + 1]
         i += 1 + n
     tid = slug(boss)
-    if 'geo' in opt:
-        fresh(tid, 'bedrock')
-        print(bb().tool('from_geo_json', {'geojson': os.path.abspath(opt['geo'])}).splitlines()[0])
-        tex = os.path.abspath(opt['tex'])
-    else:
-        kind = 'citadel' if 'citadel' in opt else 'java'
-        jar, cls = opt[kind]
-        fresh(tid, 'modded_entity')
-        (load_citadel if kind == 'citadel' else load_java)(jar, cls, tid)
-        with zipfile.ZipFile(jar) as z:
-            tex = z.read(opt['tex'])
-    if 'part' in opt:                                                # just this bone and what hangs off it (a head, for most)
-        print('kept', ev('var keep = Group.all.find(g => g.name.toLowerCase() === %s); '
-                         'Cube.all.slice().forEach(c => { var p = c.parent, ok = false; while (p && p !== "root") { if (p === keep) { ok = true; break; } p = p.parent; } '
-                         'if (!ok) c.remove(); }); Canvas.updateAll(); Cube.all.length' % json.dumps(opt['part'].lower())))
-    obj, box = fit(export_obj(), tid)
-    block_files(tid, DISPLAY, obj, tex)
-    row = {'id': tid, 'boss': boss, 'tier': tier, 'box': box, 'built': ' '.join(a for a in args[3:] if not os.path.isabs(a)), 'sound': opt.get('sound', ''), 'pitch': float(opt.get('pitch', 1.0)),
-           'particles': opt.get('particles', 'minecraft:poof|minecraft:crit').split('|')}
-    save_table([r for r in table() if r['id'] != tid] + [row])
-    lang({'block.groidcinematics.' + tid: name + ' Trophy'})
+    tex = build(opt, tid, opt.get('part'))
+    obj, box = fit(ev('Codecs.obj.compile()'), tid)
+    if os.path.exists(os.path.join(MODELS, tid + '_solo.obj')):
+        os.remove(os.path.join(MODELS, tid + '_solo.obj'))
+    write(os.path.join(MODELS, tid + '.obj'), obj)
+    write(os.path.join(MODELS, tid + '.mtl'), 'newmtl m0\nmap_Kd groidcinematics:block/trophy/%s\n' % tid)
+    os.makedirs(TEXTURES, exist_ok=True)
+    open(os.path.join(TEXTURES, tid + '.png'), 'wb').write(tex)
+    old = next((r for r in table() if r['id'] == tid), {})
+    row = dict(old, id=tid, boss=boss, tier=tier, name=name, box=box, built=' '.join(a for a in args[3:] if not os.path.isabs(a)),
+               sound=opt.get('sound', old.get('sound', '')), pitch=float(opt.get('pitch', old.get('pitch', 1.0))),
+               particles=opt['particles'].split('|') if 'particles' in opt else old.get('particles', ['minecraft:poof', 'minecraft:crit']))
+    row.pop('solo', None)                                            # a new model: its solo look has to be cut again
+    if os.path.exists(os.path.join(TEXTURES, tid + '_solo.png')):
+        os.remove(os.path.join(TEXTURES, tid + '_solo.png'))
+    put(row)
+    refresh()
     print(tid, box)
 
 
-def edit(path, pairs):
-    s = open(path).read()
-    for a, b in pairs:
-        if b in s and a not in s:
-            continue                                            # already applied
-        assert s.count(a) == 1, (path, a[:80])
-        s = s.replace(a, b)
-    open(path, 'w').write(s)
+def body(args):
+    """A solo trophy that is another body of the boss's rig (its last phase as other bones, as Ashlord's burnt ones): <id>_solo.obj,
+    with the rig's full texture as <id>_solo.png. Same options as add (--geo/--java/--citadel, --tex, --part)."""
+    tid, opt, i = args[0], {}, 1
+    while i < len(args):
+        k = args[i].lstrip('-')
+        n = 2 if k in ('java', 'citadel') else 1
+        opt[k] = args[i + 1:i + 1 + n] if n > 1 else args[i + 1]
+        i += 1 + n
+    tex = build(opt, tid, opt.get('part'))
+    write(os.path.join(MODELS, tid + '_solo.obj'), fit(ev('Codecs.obj.compile()'), tid)[0])
+    open(os.path.join(TEXTURES, tid + '_solo.png'), 'wb').write(tex)
+    r = row_of(tid)
+    r['solo'] = ['body=' + opt.get('part', '')]
+    put(r)
+    refresh_one(r)
+    print(tid, 'solo body', opt.get('part'))
 
+
+def external(item, boss, tier):
+    tid = item.split(':')[1] if item.split(':')[1].startswith(item.split(':')[0]) else item.replace(':', '_')
+    put({'id': tid, 'item': item, 'boss': boss, 'tier': int(tier)})
+    print(tid)
+
+
+# ---- the pack's side, once ----
 
 def pack(pack_dir):
+    """The pack stops making trophies (startup_scripts/boss_trophies.js and its assets, server_scripts/trophy_effects.js) and stops
+    giving them (boss_rewards.js); Groid World does all of it. Worlds lose the old kubejs:*_trophy items, which is expected."""
     kj = os.path.join(pack_dir, 'kubejs')
-    edit(os.path.join(kj, 'server_scripts/boss_rewards.js'), [
-        ("""// Item id for a boss's trophy, matching the slug export_blocks.py writes:
-// '<mod>_<entity>_trophy' in the kubejs namespace.
-function trophyItemId(bossId) {
-  return 'kubejs:' + bossId.replace(/[^a-z0-9]/g, '_') + '_trophy'
-}""", """// Item id for a boss's trophy: '<mod>_<entity>_trophy', registered by Groid World
-// (trophy/Trophies; tools/gen_trophies.py) since 0.105.0, KubeJS's before that.
-function trophyItemId(bossId) {
-  return 'groidcinematics:' + bossId.replace(/[^a-z0-9]/g, '_') + '_trophy'
-}"""),
-        ("""function giveTrophy(player, bossId) {""", """// solo: {name, ms} for a soloist's trophy, which keeps both (BlockEntityTag) and glints.
-function giveTrophy(player, bossId, solo) {"""),
-        ("""    var stack = Item.of(id)
-""", """    var stack = solo
-      ? Item.of(id, '{BlockEntityTag:{Soloist:"' + solo.name + '"' + (solo.ms != null ? ',SoloMs:' + solo.ms + 'L' : '') + '}}')
-      : Item.of(id)
-"""),
-        ("""          'startup_scripts/boss_trophies.js loaded? (warned once)')""", """          'Groid World 0.105.0+ installed? (warned once)')"""),
-        ("""    giveTrophy(player, bossId)
-    if (isFinisher && share >= SOLO_SHARE) soloists.push(player)""", """    // a soloist's trophy is given below, once the fight's time is known
-    if (isFinisher && share >= SOLO_SHARE) soloists.push(player)
-    else giveTrophy(player, bossId)"""),
-        ("""  soloists.forEach(function (sp) {
-    try {
-      sp.give(Item.of('kubejs:solo_sigil'""", """  soloists.forEach(function (sp) {
-    giveTrophy(sp, bossId, { name: sp.profile.name, ms: durationMs })
-    try {
-      sp.give(Item.of('kubejs:solo_sigil'"""),
-    ])
-    edit(os.path.join(kj, 'server_scripts/trophy_heads.js'), [
-        ("""  return id.indexOf('kubejs:') === 0 && id.slice(-7) === '_trophy'""",
-         """  return (id.indexOf('groidcinematics:') === 0 || id.indexOf('kubejs:') === 0) && id.slice(-7) === '_trophy'"""),
-        ("""// trophy item model's display.head (assets/kubejs/models/item/*_trophy.json).""",
-         """// trophy item model's display.head (Groid World's assets/groidcinematics/models/item/*_trophy.json)."""),
-    ])
-    edit(os.path.join(kj, 'SCRIPTS.md'), [
-        ("| `boss_trophies.js` | 66 placeable trophy blocks, one per boss (Twilight Forest excluded — it ships its own) |",
-         "| ~~`boss_trophies.js`~~ | moved into Groid World 0.105.0 (trophy/Trophies, tools/gen_trophies.py); the old files are in `.trophies_moved/` |"),
-    ])
-    moved = os.path.join(kj, '.trophies_moved')
-    rows = table()
+    br = os.path.join(kj, 'server_scripts/boss_rewards.js')
+    s = open(br).read()
+    i = s.find("// Item id for a boss's trophy")
+    if i >= 0:
+        j = s.index('\n}\n', s.index('function giveTrophy(')) + 3
+        s = s[:i] + "// Trophies are Groid World's since 0.106.0: it gives them from the fight log (trophy/TrophyRewards).\n" + s[j:]
+        s = s.replace('    giveTrophy(player, bossId)\n', '')
+        assert 'giveTrophy' not in s and 'trophyItemId' not in s, 'boss_rewards.js still names giveTrophy'
+        open(br, 'w').write(s)
+    th = os.path.join(kj, 'server_scripts/trophy_heads.js')
+    if os.path.exists(th):
+        s = open(th).read().replace("  return id.indexOf('kubejs:') === 0 && id.slice(-7) === '_trophy'",
+                                    "  return id.indexOf('groidcinematics:') === 0 && id.slice(-7) === '_trophy'")
+        s = s.replace("(assets/kubejs/models/item/*_trophy.json)", "(Groid World's assets/groidcinematics/models/item/*_trophy.json)")
+        open(th, 'w').write(s)
+    sm = os.path.join(kj, 'SCRIPTS.md')
+    if os.path.exists(sm):
+        open(sm, 'w').write(open(sm).read().replace(
+            "| `boss_trophies.js` | 66 placeable trophy blocks, one per boss (Twilight Forest excluded — it ships its own) |",
+            "| ~~`boss_trophies.js`~~ | removed: trophies are Groid World's (docs/TROPHIES.md in GroidCinematics) |"))
+    gone = []
     for rel in ['startup_scripts/boss_trophies.js', 'server_scripts/trophy_effects.js']:
         if os.path.exists(os.path.join(kj, rel)):
-            os.makedirs(os.path.join(moved, os.path.dirname(rel)), exist_ok=True)
-            shutil.move(os.path.join(kj, rel), os.path.join(moved, rel))
+            os.remove(os.path.join(kj, rel))
+            gone.append(rel)
     a = os.path.join(kj, 'assets/kubejs')
     for d in ['models/block', 'models/item', 'blockstates', 'textures/item']:
         for f in sorted(os.listdir(os.path.join(a, d))) if os.path.isdir(os.path.join(a, d)) else []:
-            if any(f.startswith(r['id']) for r in rows):
-                os.makedirs(os.path.join(moved, 'assets/kubejs', d), exist_ok=True)
-                shutil.move(os.path.join(a, d, f), os.path.join(moved, 'assets/kubejs', d, f))
+            if re.match(r'.*_trophy(_\d+)?\.(json|obj|mtl|png)$', f):
+                os.remove(os.path.join(a, d, f))
+                gone.append(d + '/' + f)
     lang_file = os.path.join(a, 'lang/en_us.json')
     if os.path.exists(lang_file):
         d = json.load(open(lang_file))
         keep = {k: v for k, v in d.items() if not (k.startswith('block.kubejs.') and k.endswith('_trophy'))}
-        if len(keep) != len(d):
-            os.makedirs(os.path.join(moved, 'assets/kubejs/lang'), exist_ok=True)
-            shutil.copyfile(lang_file, os.path.join(moved, 'assets/kubejs/lang/en_us.json'))
-            with open(lang_file, 'w') as f:
-                json.dump(keep, f, indent=1, ensure_ascii=False)
-    print('pack switched; old files in', moved)
+        with open(lang_file, 'w') as f:
+            json.dump(keep, f, indent=1, ensure_ascii=False)
+    print('pack: boss_rewards.js gives no trophies; removed %d files' % len(gone))
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'migrate':
-        migrate(sys.argv[2])
-        gold_glint()
-    elif sys.argv[1] == 'pack':
-        pack(sys.argv[2])
-    elif sys.argv[1] == 'add':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'add':
         add(sys.argv[2:])
+    elif cmd == 'solo':
+        solo(sys.argv[2], sys.argv[3:])
+    elif cmd == 'solos':                                              # a file of "<id> <tex> [<tex>...]" lines
+        for line in open(sys.argv[2]):
+            if line.split() and not line.startswith('#'):
+                solo(line.split()[0], line.split()[1:])
+    elif cmd == 'body':
+        body(sys.argv[2:])
+    elif cmd == 'external':
+        external(*sys.argv[2:5])
+    elif cmd == 'refresh':
+        refresh()
+    elif cmd == 'pack':
+        pack(sys.argv[2])
     else:
         raise SystemExit(__doc__)

@@ -15,9 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -28,6 +26,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -37,8 +36,12 @@ import org.joml.Vector3f;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats; a solo one sheds gold motes. */
+/**
+ * A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats. A solo one ({@code solo=true}, set from the
+ * item's {@link Solo}) shows the boss's last phase (its _solo model), is gilded ({@code client/TrophyGold}) and sheds gold motes.
+ */
 public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final BooleanProperty SOLO = BooleanProperty.create("solo");
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1F, 0.78F, 0.2F), 0.8F);
     private static final DustParticleOptions GOLD_BIG = new DustParticleOptions(new Vector3f(1F, 0.9F, 0.45F), 1.3F);
     private final Trophies.Row row;
@@ -52,21 +55,18 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
         shapes.put(Direction.SOUTH, box(16 - b[3], b[1], 16 - b[5], 16 - b[0], b[4], 16 - b[2]));
         shapes.put(Direction.EAST, box(16 - b[5], b[1], b[0], 16 - b[2], b[4], b[3]));
         shapes.put(Direction.WEST, box(b[2], b[1], 16 - b[3], b[5], b[4], 16 - b[0]));
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    public Trophies.Row row() {
-        return row;
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SOLO, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING);
+        b.add(FACING, SOLO);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());           // looks at whoever placed it
+        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite())             // looks at whoever placed it
+                .setValue(SOLO, Solo.of(ctx.getItemInHand()) != null);
     }
 
     @Override
@@ -77,12 +77,6 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TrophyBlockEntity(pos, state);
-    }
-
-    /** The solo name and time came in with the item (BlockEntityTag); the clients need them for the glint. */
-    @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
-        if (!level.isClientSide) level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
     }
 
     @Override
@@ -113,17 +107,19 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
         }
     }
 
-    /** A solo trophy sheds gold: motes drifting up off it and the odd glinting spark (sampled like a torch's flame). */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rand) {
-        if (!(level.getBlockEntity(pos) instanceof TrophyBlockEntity be) || !be.solo()) return;
-        float[] b = row.box();
+        if (state.getValue(SOLO)) gold(level, pos, rand, row.box());
+    }
+
+    /** A solo trophy's gold: motes drifting up off it, the odd glinting spark, a bright one over its crown. Also Twilight Forest's. */
+    public static void gold(Level level, BlockPos pos, RandomSource rand, float[] b) {
         for (int i = 0; i < 3; i++) {
             double x = pos.getX() + (b[0] + rand.nextDouble() * (b[3] - b[0])) / 16, y = pos.getY() + rand.nextDouble() * b[4] / 16;
             double z = pos.getZ() + (b[2] + rand.nextDouble() * (b[5] - b[2])) / 16;
             level.addParticle(i == 0 && rand.nextInt(2) == 0 ? ParticleTypes.WAX_ON : GOLD, x, y, z, 0, 0.015 + rand.nextDouble() * 0.02, 0);
         }
-        if (rand.nextInt(2) == 0)                                                                         // and a bright one over its crown
+        if (rand.nextInt(2) == 0)
             level.addParticle(GOLD_BIG, pos.getX() + 0.5 + (rand.nextDouble() - 0.5) * 0.8, pos.getY() + b[4] / 16 + 0.05, pos.getZ() + 0.5 + (rand.nextDouble() - 0.5) * 0.8, 0, 0.01, 0);
     }
 }
