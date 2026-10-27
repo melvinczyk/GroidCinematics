@@ -104,8 +104,9 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("geckolib") && com.groid.cinematics.gear.weapon.Weapons.any()) {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.weapon.Weapons.class);
             net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.gear.weapon.client.WeaponClient.init(bus));
-            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.solo.client.SoloHud::register));
         }
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.solo.client.SoloHud::register));
+        com.groid.cinematics.trophy.Trophies.init(bus);
     }
 
     private void setup(FMLCommonSetupEvent event) {

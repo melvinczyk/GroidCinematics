@@ -5,9 +5,9 @@ Already built: the Soloist's Sigil (kubejs `solo_sigil`, no use yet), the chat l
 
 ## Chosen
 
-- **Gilded solo trophy.** A solo turns the normal boss trophy into a solo version: an enchant-style shiny glint plus a few gold particles
+- **Gilded solo trophy.** (Built in 0.105.0 with trophies moved into Groid World; see docs/world_mechanics.md "Boss trophies".) A solo turns the normal boss trophy into a solo version: an enchant-style shiny glint plus a few gold particles
   (sparse: players will own many). Soloist's name and solo time in the tooltip.
-- **Boss stats on trophy use.** Using any trophy (solo or not) opens a small HUD for a few seconds with that boss's stats for every
+- **Boss stats on trophy use.** (Built in 0.105.0.) Using any trophy (solo or not) opens a small HUD for a few seconds with that boss's stats for every
   player: kills, best time, who soloed it (same data as the fight log). Example: right click a Wither trophy, see everyone's Wither stats.
 - **Auras (curio).** Each apex-and-above boss drops its own Aura item, only to its soloist. A new Curios slot "aura" holds one; it gives a
   boss-themed particle trail/aura. Cosmetic only.
@@ -23,6 +23,6 @@ Chat/tab titles, record crown, Hall of Soloists statues and solo advancements (n
 
 ## Open questions before building
 
-- Which bosses count as "apex and above" (the tier names in boss_rewards.js `BOSSES`/tiers).
+- Apex and above = tier 4 and 5 in kubejs server_scripts/a_boss_roster.js. Auras: start from the particles each boss's own attacks use.
 - What the Aura looks like per boss, and whether the mask needs the boss's own model (it must come from the boss's own geo and textures).
 - Whether the Soloist's Sigil stays, or the gilded trophy replaces it.

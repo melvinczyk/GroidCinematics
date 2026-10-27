@@ -100,7 +100,6 @@ public final class FightResultHud {
     }
 
     private static String name(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl == null ? id : BuiltInRegistries.ENTITY_TYPE.getOptional(rl).map(e -> e.getDescription().getString()).orElse(id);
+        return com.groid.cinematics.trophy.Trophies.bossName(id);
     }
 }

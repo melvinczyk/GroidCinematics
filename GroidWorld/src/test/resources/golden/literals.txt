@@ -1,4 +1,6 @@
-506	
+508	
+1	\n                        {"groidcinematics:paimon":[\n                          {"time":"a","finisher":"melvin0czyk","durationMs":312400,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n                          {"time":"b","finisher":"Zerobarbecue117","durationMs":401220,"participants":{"Zerobarbecue117":{"damage":60,"share":0.6},"blindhustler":{"damage":40,"share":0.4}}},\n                          {"time":"c","finisher":"blindhustler","durationMs":288005,"participants":{"blindhustler":{"damage":70,"share":0.7},"mysteriousmex21":{"damage":30,"share":0.3}}}]}
+1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059","bosses":{"groidcinematics:paimon":{"kills":1}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "mysteriousmex21":{"uuid":"1c7c89c8-3d83-456a-a3fe-6933ab1d2cd0","bosses":{"groidcinematics:paimon":{"kills":1}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 631	 
@@ -95,7 +97,7 @@
 1	 -58.6 
 1	 -59 -16.5 0 0
 1	 -59 -70.5 0 0
-3	 -60 
+4	 -60 
 1	 -60 0.5
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
@@ -151,6 +153,7 @@
 1	 The rest wouldn't fit: make room and say 'undo' again.
 1	 There are 
 1	 They vanish in about 
+1	 Trophy
 1	 True Azazel(s).
 1	 Wisp exchanges
 1	 You won't get it at a table: books from loot or trades only.
@@ -280,6 +283,7 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
+1	 groidcinematics:
 1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
@@ -390,7 +394,7 @@
 2	 mode
 1	 model (
 1	 model loaded).
-10	 more
+11	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -445,7 +449,9 @@
 1	 pieces
 1	 place, 
 1	 places in my head. Say 'forget <name>' first.
+2	 player
 1	 player(s) seen.
+2	 players
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
 1	 positioned over world_surface run tp @s ~ ~ ~
@@ -794,7 +800,7 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-8	+
+9	+
 1	+-*/^
 8	,
 70	, 
@@ -851,7 +857,7 @@
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,| and | or |&
-16	-
+18	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -868,7 +874,7 @@
 1	--why
 4	-1
 1	-1.0
-136	.
+137	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1010,6 +1016,7 @@
 1	/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)
 1	/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset...
 1	/groid reset 
+1	/groid_trophies.json
 1	/lore/
 1	/wisp ask '%s' as %s slot='%s' (%.1f)
 1	/wisp junk clear
@@ -1020,7 +1027,7 @@
 1	0+$
 1	0.44
 1	0.56
-1	00:00:000
+3	00:00:000
 1	01_name
 1	01_purple
 1	01_think_me
@@ -1525,6 +1532,7 @@
 1	Be nicer to yours. It helps.
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
+1	Best
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
@@ -2866,6 +2874,7 @@
 1	Kill him and the host falters.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
+2	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3179,6 +3188,7 @@
 4	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
+1	Nobody has fought it yet.
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3454,6 +3464,7 @@
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
+2	Player
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
 1	Poetic.
@@ -3679,7 +3690,10 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
+1	Solo
+5	SoloMs
 2	Soloed by
+4	Soloist
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -4620,7 +4634,7 @@
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
 1	[autoshot] deleted old world {}
-60	[autoshot] done
+61	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4676,7 +4690,10 @@
 1	[autoshot] scylla filmed
 1	[autoshot] smithing recipes need Apotheosis's Godforged Pearl, which is not in this client: not checked here
 1	[autoshot] smithing {} {} -> {}
+1	[autoshot] solo drop {} {}
 2	[autoshot] solo files: {}
+1	[autoshot] solo kept {}
+1	[autoshot] solo trophy dropped nothing
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the altar spot {} {} {} is {}
@@ -4689,6 +4706,7 @@
 1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
+1	[autoshot] trophy files: {}
 1	[autoshot] true azazel filmed
 1	[autoshot] twisted filmed
 1	[autoshot] variant {}_chestplate -> {} tag {}
@@ -4824,6 +4842,7 @@
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
+1	[facing=south]
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -4856,6 +4875,7 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
+1	[trophy] groid_trophies.json unreadable: {}
 1	[twisted] could not begin its intro: {}
 1	[twisted] could not reach its cooldowns (its skills keep their own pace): {}
 1	[weapons] could not draw {} ourselves
@@ -5883,6 +5903,7 @@
 1	blindhustler
 5	blink
 3	block
+1	block.
 1	block/blackstone_axon.png
 1	block/blackstone_column.png
 1	block/crimson_honey_block_side.png
@@ -5949,19 +5970,19 @@
 3	boros_breath
 2	boros_volley
 1	bos
-39	boss
+40	boss
 1	boss progress
 1	boss stands
 1	boss:
 1	bossEvent
 2	bossName
-1	boss_fights.json
-3	boss_kills.json
+2	boss_fights.json
+4	boss_kills.json
 2	boss_rewards.js
 1	boss_stand
 1	boss_time
 1	boss_weapon
-19	bosses
+20	bosses
 1	bosses beaten
 1	bosses defeated
 1	bosses i have beaten
@@ -5983,7 +6004,7 @@
 12	bow
 1	bow_sub
 1	bows
-3	box
+4	box
 1	boyo
 1	bozo
 2	brah
@@ -6273,6 +6294,7 @@
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
+1	cataclysm_ignis_trophy
 1	catacomb
 2	catch
 1	catch me
@@ -7415,7 +7437,7 @@
 5	explosion
 3	explosion.player
 1	explosions
-2	exported
+3	exported
 1	extra
 1	extras
 3	ey
@@ -7763,18 +7785,18 @@
 1	gale
 2	gallop
 1	game
-58	gamemode creative
+59	gamemode creative
 20	gamemode spectator
 64	gamemode survival
 2	gamerule announceAdvancements false
-70	gamerule doDaylightCycle false
+71	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-78	gamerule doMobSpawning false
+79	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-21	gamerule sendCommandFeedback false
+22	gamerule sendCommandFeedback false
 2	gang
 1	gaple
 2	gapple
@@ -7870,6 +7892,7 @@
 1	gimmie
 1	giv
 14	give
+1	give @s groidcinematics:cataclysm_ignis_trophy{BlockEntityTag:
 1	give @s minecraft:bread 3
 1	give @s minecraft:golden_apple 3
 1	give @s minecraft:rotten_flesh 12
@@ -8297,7 +8320,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-57	groidcinematics
+58	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
@@ -8359,6 +8382,8 @@
 1	groidcinematics_ears
 1	groidcinematics_hunt
 1	groidcinematics_seal_veil_
+1	groidcinematics_trophy_gild
+1	groidcinematics_trophy_gold_glint
 2	groidcinematics_vosk
 2	groidcinematics_whisper
 1	groidcinematics_wisp_learned.txt
@@ -9005,7 +9030,7 @@
 2	iam
 1	ice_cream
 1	icecream
-8	id
+9	id
 1	idc
 1	idems
 1	identify that
@@ -9077,6 +9102,7 @@
 1	impersonate
 2	impression
 8	in
+1	in 
 1	in the 
 1	in the water
 1	in this group
@@ -9337,7 +9363,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 31	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-25	kill @e[type=!player]
+26	kill @e[type=!player]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -9377,7 +9403,7 @@
 1	kill count
 1	kill:
 4	killer
-7	kills
+9	kills
 1	kind
 1	kind_
 1	kind_cure
@@ -9430,7 +9456,7 @@
 1	kombat
 1	kraken
 1	ks
-4	kubejs
+7	kubejs
 1	kubejs/exported/boss_fights.json
 1	kukulkan
 1	l
@@ -10233,7 +10259,7 @@
 1	mini-boss
 2	mini-bosses
 3	miniboss
-9	minibosses
+10	minibosses
 1	minoshroom
 1	mins
 2	minute
@@ -10597,6 +10623,7 @@
 1	no altar
 1	no auto heal
 1	no auto healing
+1	no block entity
 1	no cap
 1	no caravan
 2	no command understood
@@ -10891,7 +10918,7 @@
 1	pack_leave_
 3	paddle
 1	pages
-10	paimon
+11	paimon
 3	paimon.
 2	paimonStrength
 1	paimon_apotheosis
@@ -10979,7 +11006,8 @@
 1	paradox
 2	park
 1	parryTicks
-4	participants
+6	participants
+1	particles
 1	party
 2	pas
 5	pass
@@ -11088,6 +11116,7 @@
 1	pink_tulip
 1	pipe down
 1	piss off
+1	pitch
 1	pitcher_plant
 2	pix
 1	pk
@@ -11800,7 +11829,7 @@
 1	setTexture
 1	setThrower
 1	setUser
-13	setblock 
+14	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
 1	setblock 0 -55 0 minecraft:stone
@@ -11811,6 +11840,11 @@
 1	setblock 0 -57 0 minecraft:glass
 1	setblock 0 -57 0 minecraft:stone
 1	setblock 0 -60 -13 minecraft:water
+1	setblock 100 -60 0 groidcinematics:groidcinematics_paimon_trophy[facing=south]
+1	setblock 102 -60 0 groidcinematics:benstitans_dagonzillaevolved_trophy[facing=south]
+1	setblock 104 -60 0 groidcinematics:cataclysm_ignis_trophy[facing=south]
+1	setblock 106 -60 0 air destroy
+1	setblock 106 -60 0 groidcinematics:cataclysm_ignis_trophy[facing=south]
 1	setblock 21 -59 6 minecraft:water
 1	setblock 3 -60 0 minecraft:air
 1	setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\\"minecraft:dirt\\",Count:7b},{Slot:5b,id:\\"minecraft:apple\\",Count:2b},{Slot:9b,id:\\"minecraft:dirt\\",Count:9b},{Slot:14b,id:\\"minecraft:stone_sword\\",Count:1b}]}
@@ -12077,6 +12111,7 @@
 1	soulrider
 5	souls
 1	soulsword
+1	sound
 1	sound like
 4	soundPlayed
 4	south
@@ -12610,6 +12645,7 @@
 1	textures/gui/roaring_knight_bar.png
 1	textures/misc/forcefield.png
 1	textures/misc/soul.png
+1	textures/misc/trophy_gold_glint.png
 2	textures/misc/white.png
 2	textures/models/armor/
 1	textures/models/armor/kaizo.png
@@ -12826,7 +12862,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-4	tier
+5	tier
 2	tier.
 1	tier_cool
 1	tier_fed_up
@@ -12835,7 +12871,7 @@
 10	time
 2	time set 13000
 1	time set 23990
-4	time set 6000
+5	time set 6000
 41	time set midnight
 27	time set noon
 1	timeWithoutTarget
@@ -12983,6 +13019,12 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
+1	tp @s 101 -59.4 3 180 20
+1	tp @s 103 -59.5 3.2 180 20
+1	tp @s 104 -59 6 180 10
+1	tp @s 105 -59.2 1.6 180 30
+1	tp @s 106 -59 12 180 10
+1	tp @s 11 -53 8 180 35
 1	tp @s 11 -57.5 8 facing entity 
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
 1	tp @s 14 -58 12 90 8
@@ -13108,6 +13150,16 @@
 1	trick
 1	tricks
 2	trident
+2	trophies
+1	trophies_all.png
+1	trophies_inventory.png
+1	trophies_item.png
+1	trophies_new.png
+1	trophies_solo.png
+1	trophies_solo2.png
+1	trophies_stats.png
+1	trophy
+1	trophy_stats
 1	tropical_fish
 4	trotting_wagons
 1	trouble
@@ -13482,7 +13534,7 @@
 1	weasel
 1	weasp
 4	weather
-4	weather clear
+5	weather clear
 1	weather rain
 6	weaver
 1	weeps
@@ -14362,6 +14414,7 @@
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:200f,Attributes:[{Name:\\"generic.max_health\\",Base:200}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:300f,Attributes:[{Name:\\"generic.max_health\\",Base:300}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
+1	{Soloist:\\"melvin0czyk\\",SoloMs:83412L}
 1	{biome}
 2	{color}
 1	{count}
@@ -14443,7 +14496,7 @@
 1	|^what (?:am i not|are you not|do you not|dont you|wont you) (?:collecting|picking up|letting me pick up|grabbing)$|^what do you (?:throw out|drop|toss|count as junk)$
 1	|pep
 1	|what(?:s| is) (?:the )?threat(?: level)?)$
-1	}
+2	}
 2	~
 1	~ ~-4 ~-28
 2	~ ~15 ~-20
@@ -14509,5 +14562,7 @@
 1	▯
 1	◉ 
 1	○ 
+1	★ 
+1	★ Soloed by 
 1	☠ 
 1	﻿
