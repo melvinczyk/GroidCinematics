@@ -1,8 +1,8 @@
-517	
+518	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-632	 
+634	 
 11	  
 1	    
 1	          
@@ -116,6 +116,7 @@
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 2	 10
 1	 110 
+1	 111 15
 1	 12
 1	 180 10
 1	 180 22
@@ -287,7 +288,7 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
-3	 groidcinematics:
+1	 groidcinematics:
 1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
@@ -865,6 +866,7 @@
 2	,limit=1] eyes
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
+1	,solo=true]
 1	,| and | or |&
 18	-
 1	- the closed eye
@@ -4874,8 +4876,8 @@
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
-1	[facing=south,solo=true]
-2	[facing=south]
+1	[facing=south
+1	[facing=south]
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -4894,6 +4896,7 @@
 1	[realm] could not turn its second phase red: {}
 1	[realm] could not wrap the Realm Warden's glow layers: {}
 1	[resettest] {}
+1	[rotation=8
 1	[says] 
 1	[sealtest] shot at x={} player={} 
 1	[sealtest] {}
@@ -4970,7 +4973,7 @@
 11	\\t
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
-5	]
+7	]
 1	] angle, /view stop
 1	] run data merge entity @s {NoAI:1b}
 4	^
@@ -5112,7 +5115,6 @@
 1	_rise.png
 1	_sad
 2	_side.png
-1	_solo.png
 2	_summoner_scroll
 1	_sword
 1	_trophy
@@ -5581,7 +5583,6 @@
 4	ashlord
 2	ask
 1	ask for
-1	assets/groidcinematics/textures/block/trophy/
 2	asshole
 1	assume
 14	at
@@ -7733,6 +7734,7 @@
 1	forceload add -128 -128 127 127
 1	forceload add -64 -64 63 63
 2	forceload add 2850 2850 3150 3150
+1	forceload add 96 
 1	forceload remove all
 1	fore_arm1
 2	forearm
@@ -8375,7 +8377,7 @@
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
-5	groidcinematics:
+8	groidcinematics:
 1	groidcinematics:altar_statue
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
@@ -11902,13 +11904,9 @@
 1	setblock 0 -57 0 minecraft:stone
 1	setblock 0 -60 -13 minecraft:water
 1	setblock 100 -60 
-1	setblock 100 -60 10 twilightforest:naga_trophy
 1	setblock 100 -60 3 groidcinematics:groidcinematics_paimon_trophy[facing=south]
 1	setblock 102 -60 
 1	setblock 102 -60 0 air destroy
-1	setblock 102 -60 10 twilightforest:naga_trophy
-1	setblock 104 -60 10 twilightforest:lich_trophy
-1	setblock 106 -60 10 twilightforest:lich_trophy
 1	setblock 21 -59 6 minecraft:water
 1	setblock 3 -60 0 minecraft:air
 1	setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\\"minecraft:dirt\\",Count:7b},{Slot:5b,id:\\"minecraft:apple\\",Count:2b},{Slot:9b,id:\\"minecraft:dirt\\",Count:9b},{Slot:14b,id:\\"minecraft:stone_sword\\",Count:1b}]}
@@ -13089,7 +13087,6 @@
 1	tp @s 101 -59.3 
 1	tp @s 101 -59.4 6 180 20
 1	tp @s 102 -59 22 180 10
-1	tp @s 103 -59.3 13.2 180 22
 1	tp @s 11 -53 8 180 35
 1	tp @s 11 -57.5 8 facing entity 
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
@@ -13221,7 +13218,6 @@
 1	trophies_inventory.png
 1	trophies_solo_
 1	trophies_stats.png
-1	trophies_twilight.png
 1	trophy
 1	trophy_solo
 1	trophy_stats
