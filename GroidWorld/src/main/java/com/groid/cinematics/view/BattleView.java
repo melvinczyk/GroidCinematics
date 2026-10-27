@@ -26,6 +26,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -218,14 +219,59 @@ public final class BattleView {
                 VIEWING.remove(en.getKey());
                 continue;
             }
-            LivingEntity target = resolve(server, en.getValue());
-            if (target == null || !target.isAlive()) {
-                end(p, target == null ? "The viewed player left" : "The viewed player fell");
-                continue;
+            try {
+                LivingEntity target = resolve(server, en.getValue());
+                if (!p.isAlive() || p.hasDisconnected()) {
+                    abort(p);
+                } else if (target == null || !target.isAlive()) {
+                    end(p, target == null ? "The viewed player left" : "The viewed player fell");
+                } else {
+                    // sneaking is vanilla's way out of a spectated player; /view stop is ours
+                    look(p, target);
+                    if (server.getTickCount() % HUD_EVERY == 0) hud(p, target);
+                }
+            } catch (RuntimeException ex) {
+                GroidCinematics.LOG.warn("[view] ending {}'s view after an error", p.getGameProfile().getName(), ex);
+                abort(p);
             }
-            // sneaking is vanilla's way out of a spectated player; /view stop is ours
-            look(p, target);
-            if (server.getTickCount() % HUD_EVERY == 0) hud(p, target);
+        }
+    }
+
+    /**
+     * Gets {@code p} out of a view without moving them (they are dead, or something has gone wrong): the camera back on themselves, their game mode
+     * back, the saved way home dropped. A dead player respawns at their spawn point, so there is nowhere to put them back.
+     */
+    private static void abort(ServerPlayer p) {
+        boolean was = VIEWING.remove(p.getUUID()) != null;
+        p.setCamera(p);
+        if (p.getPersistentData().contains(TICKET)) {
+            GameType mode = GameType.byId(p.getPersistentData().getCompound(TICKET).getInt("mode"));
+            p.getPersistentData().remove(TICKET);
+            p.setGameMode(mode);
+        }
+        if (was) CineNetwork.send(p, new CineNetwork.ViewState(false, -1, ""));
+    }
+
+    /** The viewer dies (the void, {@code /kill}): the view ends where they are and they respawn as themselves. The viewed one dies: everyone watching is sent home. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && VIEWING.containsKey(p.getUUID())) abort(p);
+        var server = e.getEntity().getServer();
+        if (server == null) return;
+        UUID dead = e.getEntity().getUUID();
+        for (var en : new ArrayList<>(VIEWING.entrySet())) {
+            if (!en.getValue().equals(dead)) continue;
+            ServerPlayer v = server.getPlayerList().getPlayer(en.getKey());
+            if (v != null) end(v, "The viewed player fell");
+        }
+    }
+
+    /** A respawn with a way home still saved (a death that got past {@link #onDeath}): they come back as themselves. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.getPersistentData().contains(TICKET)) {
+            abort(p);
+            CineNetwork.send(p, new CineNetwork.ViewState(false, -1, ""));
         }
     }
 
