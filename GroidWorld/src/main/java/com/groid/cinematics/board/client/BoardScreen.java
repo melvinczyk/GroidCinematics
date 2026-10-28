@@ -62,7 +62,7 @@ public class BoardScreen extends Screen {
             g.renderItem(st, cx + 3, cy + 3);
             if (over) {
                 hover = st;
-                hoverName = i < 0 ? "Top kills" : Trophies.bossName(bs.get(i).boss());
+                hoverName = i < 0 ? "Medal table" : Trophies.bossName(bs.get(i).boss());
             }
         }
         g.disableScissor();
@@ -79,8 +79,8 @@ public class BoardScreen extends Screen {
     }
 
     private void overall(GuiGraphics g, int rx, int rw, float clock) {
-        g.drawString(font, "Top kills", rx, y0 + 7, 0xFFD24A, true);
-        g.drawString(font, "Bosses held at the fastest solo", rx, y0 + TOP, 0x887766, true);
+        g.drawString(font, "Medal table", rx, y0 + 7, 0xFFD24A, true);
+        g.drawString(font, "Gold: fastest solo. Silver: second. Bronze: third.", rx, y0 + TOP, 0x887766, true);
         var rows = BoardClient.data().overall();
         if (rows.isEmpty()) g.drawString(font, "Nobody has soloed a boss yet.", rx, y0 + TOP + 14, 0x888888, true);
         for (int i = 0; i < rows.size(); i++) {
@@ -89,7 +89,7 @@ public class BoardScreen extends Screen {
             if (y + ROW_H > y0 + h) break;
             SoloHud.rankRow(g, font, i, y, rw, ROW_H, clock, SoloHud.skin(r.id(), r.name()));
             SoloHud.rankText(g, font, r.name(), rx + 22, y + 3, i, clock + i * 9, true, 0xDDDDDD);
-            String n = r.kills() + (r.kills() == 1 ? " record" : " records");
+            String n = r.kills() + " G  " + r.best() + " S  " + r.solo() + " B";
             SoloHud.rankText(g, font, n, rx + rw - 6 - font.width(n), y + 3, i, clock, i == 0, 0xBBBBBB);
             SoloHud.rankSparkles(g, i, y, rw, ROW_H, clock);
         }
