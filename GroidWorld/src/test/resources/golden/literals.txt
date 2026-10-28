@@ -1,4 +1,4 @@
-518	
+517	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -35,6 +35,7 @@
 2	 '
 21	 (
 1	 ( $1 / 100 ) * 
+1	 (-
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
 1	 (?:(.+?) )?(?:is how many|in|into|to|as) stacks$
@@ -502,6 +503,7 @@
 1	 seconds sprinting.
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
+1	 set a new personal best against 
 1	 size 
 1	 slain 
 1	 slot
@@ -777,7 +779,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-26	)
+27	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1206,7 +1208,7 @@
 1	9nova_red
 1	9sweep_mad
 11	:
-18	: 
+19	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1895,6 +1897,7 @@
 1	Fancy. {me} wears whatever's on the floor.
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Fast. Fast fast fast.
+1	Fastest fights
 1	Favourite? Cyan. Obviously. And the sound a zombie makes when it can't reach you.
 1	Favours
 1	Favours: 'glow', 'light the way', 'heal me', 'cure me', 'slow fall', 'water breathing', 'speed'. They rest between uses.
@@ -3087,6 +3090,7 @@
 10	N
 12	NAME
 1	NE
+2	NEW PERSONAL BEST  -
 1	NO
 3	NONE
 2	NOT
@@ -3177,6 +3181,7 @@
 1	No body for '
 1	No boss Tremorzilla within 160 blocks.
 1	No bosses within 
+1	No clears yet
 1	No entity '
 1	No floor for a Pursuer.
 1	No floor for a Sky Lance (or GeckoLib is missing).
@@ -3735,7 +3740,7 @@
 1	Solid blocks overhead needed to hide
 1	Solo
 3	SoloMs
-2	Soloed by
+1	Soloed by
 3	Soloist
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
@@ -8420,7 +8425,7 @@
 1	groid_helvar_souls
 2	groid_kept
 1	groid_ladder_awake
-2	groid_last_hit
+1	groid_last_hit
 1	groid_ledger
 1	groid_portrait
 1	groid_pursuer

@@ -26,6 +26,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.groid.cinematics.trophy.Trophies;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import java.util.UUID;
 
 /**
@@ -99,7 +102,7 @@ public final class SoloBoard {
                     String key = boss.getKey() + "|" + (o.has("time") ? o.get("time").getAsString() : "#" + i);
                     i++;
                     if (SEEN.add(key) && primed) {
-                        queue(boss.getKey(), o, tick);
+                        queue(server, boss.getKey(), o, tick, FASTEST.getOrDefault(boss.getKey(), Map.of()));
                         com.groid.cinematics.trophy.TrophyRewards.award(server, boss.getKey(), o);
                     }
                     long took = ms(o);
@@ -145,7 +148,7 @@ public final class SoloBoard {
     }
 
     /** A newly logged fight: each fighter's result, held until the delay and their cutscenes are over. */
-    private static void queue(String boss, JsonObject o, long tick) {
+    private static void queue(MinecraftServer server, String boss, JsonObject o, long tick, Map<String, Long> before) {
         if (!o.has("participants")) return;
         JsonObject p = o.getAsJsonObject("participants");
         String fin = o.has("finisher") && !o.get("finisher").isJsonNull() ? o.get("finisher").getAsString() : "";
@@ -153,7 +156,12 @@ public final class SoloBoard {
         for (var e : p.entrySet()) {
             float share = (float) e.getValue().getAsJsonObject().get("share").getAsDouble();
             boolean solo = e.getKey().equals(fin) && share >= SHARE;
-            PENDING.add(new Pending(e.getKey(), new CineNetwork.FightResult(boss, ms(o), share, fighters, solo), new long[]{tick + RESULT_DELAY}));
+            long took = ms(o), prior = before.getOrDefault(e.getKey(), -1L);
+            long saved = took >= 0 && prior > took ? prior - took : -1;                                  // a better time than their last best
+            if (saved > 0)
+                server.getPlayerList().broadcastSystemMessage(Component.literal(e.getKey() + " set a new personal best against " + Trophies.bossName(boss) + ": "
+                        + time(took) + " (-" + time(saved) + ")").withStyle(ChatFormatting.GOLD), false);
+            PENDING.add(new Pending(e.getKey(), new CineNetwork.FightResult(boss, took, share, fighters, solo, saved), new long[]{tick + RESULT_DELAY}));
         }
     }
 
@@ -202,7 +210,7 @@ public final class SoloBoard {
         }
         if (!CineConfig.SOLO_HUD.get()) return;
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-            String boss = SOLOS.isEmpty() ? "" : fought(p);
+            String boss = fought(p);
             String was = FIGHT.getOrDefault(p.getUUID(), "");
             if (boss.equals(was)) continue;
             FIGHT.put(p.getUUID(), boss);
@@ -226,15 +234,19 @@ public final class SoloBoard {
 
     private static void send(MinecraftServer s, ServerPlayer p, String boss, int hold) {
         List<String> names = SOLOS.getOrDefault(boss, List.of());
-        if (names.isEmpty()) return;
+        boolean solo = !names.isEmpty();
+        Map<String, Long> best = solo ? BEST.getOrDefault(boss, Map.of()) : FASTEST.getOrDefault(boss, Map.of());
+        if (!solo) {                                                                                     // nobody has soloed it: the fastest fights
+            names = new ArrayList<>(best.keySet());
+            names.sort(Comparator.comparingLong(best::get));
+        }
         List<UUID> ids = new ArrayList<>();
         List<Long> times = new ArrayList<>();
-        Map<String, Long> best = BEST.getOrDefault(boss, Map.of());
         for (String n : names) {
             ids.add(uuid(s, n));
             times.add(best.getOrDefault(n, -1L));
         }
-        CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times, hold));
+        CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times, hold, solo));
     }
 
     /** Each player's top kills, by uuid (shown over their name, {@code solo/client/TopKillsTag}). */
@@ -254,16 +266,13 @@ public final class SoloBoard {
         FIGHT.remove(e.getEntity().getUUID());
     }
 
-    /** The registry id of the nearest soloed boss within range that is being fought (hit in the last 30 s, still alive), or "". */
+    /** The registry id of the nearest boss within range that is alive (summoned or hit, no fight needed yet), or "". */
     private static String fought(ServerPlayer p) {
         String best = "";
         double d = Double.MAX_VALUE;
-        long now = System.currentTimeMillis();
         for (LivingEntity m : p.level().getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(RANGE), x -> x != p && !(x instanceof ServerPlayer))) {
             String id = BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString();
-            if (!SOLOS.containsKey(id) || m.isDeadOrDying()) continue;
-            double hit = m.getPersistentData().getDouble("groid_last_hit");
-            if (hit <= 0 || now - hit > QUIET_MS) continue;
+            if (m.isDeadOrDying() || !(SOLOS.containsKey(id) || Trophies.of(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType())) != null)) continue;
             double dd = m.distanceToSqr(p);
             if (dd < d) { d = dd; best = id; }
         }
