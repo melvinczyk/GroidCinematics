@@ -53,7 +53,7 @@ public final class TrophyGold extends RenderType {
         List<BakedQuad> quads = quads(model, state);
         Matrix4f m = pose.last().pose();
         VertexConsumer glint = buffers.getBuffer(GLINT);
-        for (int pass = 0; pass < 2; pass++) for (BakedQuad q : quads) {                              // twice: the glint adds, so it doubles
+        for (int pass = 0; pass < 3; pass++) for (BakedQuad q : quads) {                              // three times: the glint adds, so it builds
             int[] v = q.getVertices();
             int stride = v.length / 4;
             for (int i = 0; i < 4; i++) {

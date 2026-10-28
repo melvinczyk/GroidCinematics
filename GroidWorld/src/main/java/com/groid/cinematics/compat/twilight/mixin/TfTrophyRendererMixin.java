@@ -27,7 +27,8 @@ public abstract class TfTrophyRendererMixin {
             TrophyTileEntityRenderer self = (TrophyTileEntityRenderer) (Object) this;
             self.render(be, partial, pose, buffers, light, overlay);
             self.render(be, partial, pose, TrophyGold.glintOnly(buffers), light, overlay);
-            self.render(be, partial, pose, TrophyGold.glintOnly(buffers), light, overlay);      // twice, as ours
+            self.render(be, partial, pose, TrophyGold.glintOnly(buffers), light, overlay);      // three times, as ours
+            self.render(be, partial, pose, TrophyGold.glintOnly(buffers), light, overlay);
         } finally {
             groid$gilding = false;
         }

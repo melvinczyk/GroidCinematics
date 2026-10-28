@@ -166,7 +166,7 @@ def gold_glint():
     src, px = glint.load(), im.load()
     for y in range(glint.size[1]):
         for x in range(glint.size[0]):
-            k = min(1.0, (max(src[x, y]) / 255) ** 0.7 * 1.6)        # brighter than the enchantment's: it must read on dark statues
+            k = min(1.0, (max(src[x, y]) / 255) ** 0.6 * 1.9)        # brighter than the enchantment's: it must read on dark statues
             px[x, y] = (int(255 * k), int(195 * k), int(75 * k))
     out = os.path.join(ASSETS, 'textures/misc/trophy_gold_glint.png')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -248,6 +248,7 @@ def solo(tid, layers):
         if l.startswith('pin='):
             a_, b_ = l[4:].split(':')
             pins[tuple(int(v) for v in a_.split(','))] = tuple(int(v) for v in b_.split(','))
+    clears = [tuple(int(v) for v in l[6:].split(',')) for l in layers if l.startswith('clear=')]   # source pixels made clear: a part shed
     opts = [l for l in layers if '=' in l]
     layers = [l for l in layers if '=' not in l]
     import numpy as np
@@ -255,9 +256,10 @@ def solo(tid, layers):
     packed = np.array(Image.open(os.path.join(TEXTURES, tid + '.png')).convert('RGBA'))
     H, W = packed.shape[:2]
     rects = face_rects(tid, W, H)
-    top = asset(layers[0])
-    ns = layers[0].split(':')[0]
-    folder = 'assets/%s/textures/%s/' % (ns, os.path.dirname(layers[0].split(':', 1)[1]))
+    first = layers[0].split('@')[0]
+    top = asset(first)
+    ns = first.split(':')[0]
+    folder = 'assets/%s/textures/%s/' % (ns, os.path.dirname(first.split(':', 1)[1]))
 
     def places(src, r):
         x0, y0, x1, y1 = r
@@ -270,7 +272,7 @@ def solo(tid, layers):
     # the texture the trophy was cut from: same size as the first layer, in the same folder, matching the most faces
     import difflib
     best, best_hits = None, -1
-    near = os.path.basename(layers[0].split(':', 1)[1])
+    near = os.path.basename(first.split(':', 1)[1])
     pool = [(src_spec, asset(src_spec))] if src_spec else sorted(candidates(ns, folder, top.size), key=lambda c: -difflib.SequenceMatcher(None, os.path.basename(c[0]), near).ratio())
     for path, im in pool:
         src = np.array(im)
@@ -284,12 +286,19 @@ def solo(tid, layers):
     look = Image.fromarray(best[1])
     solid = (best[1][:, :, 3] > 0).sum()
     for spec in layers:
-        layer = asset(spec).resize(look.size, Image.NEAREST)                       # a layer may be drawn at another resolution
-        if (np.array(layer)[:, :, 3] > 0).sum() >= solid * 0.5:
+        name, _, alpha = spec.partition('@')                            # tex@0.6: always laid over, at that strength (a ghost, an armor glow)
+        layer = asset(name).resize(look.size, Image.NEAREST)                       # a layer may be drawn at another resolution
+        if alpha:
+            a = np.array(layer)
+            a[:, :, 3] = (a[:, :, 3] * float(alpha)).astype(np.uint8)
+            look.alpha_composite(Image.fromarray(a))
+        elif (np.array(layer)[:, :, 3] > 0).sum() >= solid * 0.5:
             look = layer                                                # a whole phase texture: it replaces (its clear pixels hide parts, as armor shed)
         else:
             look.alpha_composite(layer)                                 # a glow or eyes: over it
     look = np.array(look)
+    for x0, y0, x1, y1 in clears:
+        look[y0:y1, x0:x1, 3] = 0
     out, last = packed.copy(), (0, 0)
     for r in rects:
         if (r[0], r[1]) in pins:
@@ -424,6 +433,26 @@ def fit(obj_text, tid):
         n += len(f)
     box = [round(8 - w * s / 2, 2), 0.0, round(8 - d * s / 2, 2), round(8 + w * s / 2, 2), round(h * s, 2), round(8 + d * s / 2, 2)]
     return '\n'.join(out) + '\n', box
+
+
+def stack(paths):
+    """PNG bytes of these textures laid over one another (a skin, then its glow): each <jar>!<path>, a bare assets/ path (the jar
+    before it), or a file."""
+    from PIL import Image
+    ims, jar = [], None
+    for p in paths:
+        if '!' in p:
+            jar, p = p.split('!', 1)
+        if p.startswith('assets/'):
+            with zipfile.ZipFile(jar) as z:
+                ims.append(Image.open(io.BytesIO(z.read(p))).convert('RGBA'))
+        else:
+            ims.append(Image.open(os.path.abspath(p)).convert('RGBA'))
+    for im in ims[1:]:
+        ims[0].alpha_composite(im.resize(ims[0].size, Image.NEAREST))
+    out = io.BytesIO()
+    ims[0].save(out, 'PNG')
+    return out.getvalue()
 
 
 def build(opt, tid, part):

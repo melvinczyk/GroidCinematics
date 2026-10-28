@@ -4,15 +4,12 @@ import com.mojang.brigadier.StringReader;
 import net.minecraft.commands.arguments.ParticleArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -31,19 +28,16 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.joml.Vector3f;
 
 import java.util.EnumMap;
 import java.util.Map;
 
 /**
  * A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats. A solo one ({@code solo=true}, set from the
- * item's {@link Solo}) shows the boss's last phase (its _solo model), is gilded ({@code client/TrophyGold}) and sheds gold motes.
+ * item's {@link Solo}) shows the boss's last phase (its _solo model), glints gold ({@code client/TrophyGold}) and sheds gold ({@code client/TrophyFx}).
  */
 public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final BooleanProperty SOLO = BooleanProperty.create("solo");
-    private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1F, 0.78F, 0.2F), 0.8F);
-    private static final DustParticleOptions GOLD_BIG = new DustParticleOptions(new Vector3f(1F, 0.9F, 0.45F), 1.3F);
     private final Trophies.Row row;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
@@ -107,19 +101,10 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
         }
     }
 
+    /** A solo trophy sheds gold on the client, every tick ({@code client/TrophyFx}). */
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rand) {
-        if (state.getValue(SOLO)) gold(level, pos, rand, row.box());
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide && state.getValue(SOLO) ? (l, pos, st, be) -> com.groid.cinematics.trophy.client.TrophyFx.gold(l, pos, row.box()) : null;
     }
 
-    /** A solo trophy's gold: motes drifting up off it, the odd glinting spark, a bright one over its crown. Also Twilight Forest's. */
-    public static void gold(Level level, BlockPos pos, RandomSource rand, float[] b) {
-        for (int i = 0; i < 3; i++) {
-            double x = pos.getX() + (b[0] + rand.nextDouble() * (b[3] - b[0])) / 16, y = pos.getY() + rand.nextDouble() * b[4] / 16;
-            double z = pos.getZ() + (b[2] + rand.nextDouble() * (b[5] - b[2])) / 16;
-            level.addParticle(i == 0 && rand.nextInt(2) == 0 ? ParticleTypes.WAX_ON : GOLD, x, y, z, 0, 0.015 + rand.nextDouble() * 0.02, 0);
-        }
-        if (rand.nextInt(2) == 0)
-            level.addParticle(GOLD_BIG, pos.getX() + 0.5 + (rand.nextDouble() - 0.5) * 0.8, pos.getY() + b[4] / 16 + 0.05, pos.getZ() + 0.5 + (rand.nextDouble() - 0.5) * 0.8, 0, 0.01, 0);
-    }
 }

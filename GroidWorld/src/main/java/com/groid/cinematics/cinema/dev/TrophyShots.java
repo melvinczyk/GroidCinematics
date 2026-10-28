@@ -47,12 +47,12 @@ final class TrophyShots {
         cmd(setup.toArray(new String[0]));
         for (var r : Trophies.ROWS.values()) if (r.item() != null) solos.add(r.item() + "[rotation=8");     // Twilight Forest's: no +180, as skulls have
         // the solo looks: plain at x 100, solo at x 102, one pair every 4 blocks
-        List<String> pairs = new ArrayList<>(List.of("forceload add 96 " + (-solos.size() * 4 - 4) + " 111 15"));   // far from the player: not loaded
+        List<String> pairs = new ArrayList<>(List.of("forceload add 96 -76 " + (104 + solos.size() / 18 * 10) + " 15"));   // far from the player: not loaded
         for (int k = 0; k < solos.size(); k++) {
-            int z = -k * 4;
+            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;                                              // two columns
             String b = solos.get(k);
-            pairs.add("setblock 100 -60 " + z + " " + b + "]");
-            pairs.add("setblock 102 -60 " + z + " " + b + (b.startsWith("groidcinematics:") ? ",solo=true]" : "]") + MARK);
+            pairs.add("setblock " + x + " -60 " + z + " " + b + "]");
+            pairs.add("setblock " + (x + 2) + " -60 " + z + " " + b + (b.startsWith("groidcinematics:") ? ",solo=true]" : "]") + MARK);
         }
         cmd(pairs.toArray(new String[0]));
         cmd("tp @s 11 -53 8 180 35");
@@ -64,8 +64,8 @@ final class TrophyShots {
         AutoShot.wait(10);
         grab("trophies_all.png");
         for (int k = 0; k < solos.size(); k++) {
-            int z = -k * 4;
-            cmd("tp @s 101 -59.3 " + (z + 2.6) + " 180 22");
+            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;
+            cmd("tp @s " + (x + 1) + " -59.3 " + (z + 2.6) + " 180 22");
             AutoShot.wait(k == 0 ? 60 : 25);
             grab("trophies_solo_" + solos.get(k).substring(0, solos.get(k).indexOf('[')).replace("groidcinematics:", "").replace(':', '_') + ".png");
         }

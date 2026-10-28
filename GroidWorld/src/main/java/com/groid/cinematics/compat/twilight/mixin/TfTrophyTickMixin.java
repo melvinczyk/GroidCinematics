@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.twilight.mixin;
 
 import com.groid.cinematics.trophy.Solo;
-import com.groid.cinematics.trophy.TrophyBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +19,6 @@ public abstract class TfTrophyTickMixin {
 
     @Inject(method = "tick", at = @At("HEAD"), require = 0)
     private static void groid$gold(Level level, BlockPos pos, BlockState state, TrophyBlockEntity be, CallbackInfo ci) {
-        if (level.isClientSide && level.random.nextInt(16) == 0 && Solo.of(be) != null) TrophyBlock.gold(level, pos, level.random, GROID$BOX);
+        if (level.isClientSide && Solo.of(be) != null) com.groid.cinematics.trophy.client.TrophyFx.gold(level, pos, GROID$BOX);
     }
 }
