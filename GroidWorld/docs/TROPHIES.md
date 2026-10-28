@@ -22,7 +22,7 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 | The block, its solo state, gold motes | `trophy/TrophyBlock`, `TrophyBlockEntity` |
 | The solo mark | `trophy/Solo`: `ForgeData{Soloist, SoloMs}` on the block entity, `BlockEntityTag.ForgeData` on the item |
 | Keeping the mark on break | `trophy/TrophySoloLoot` (global loot modifier) |
-| Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item) |
+| Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item) |; the glint is laid by the model's own texture coordinates (as Twilight Forest's entity glint), gold motes and Jaden's `netherexp:gold_glimmer` stars from `TrophyFx`
 | Stats panel (ranked: gold, silver, bronze rows as the boss fight's "Soloed by") | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` (draws with `solo/client/SoloHud.rankRow`) |
 | Top kills over a player's name (bosses they hold the fastest timed solo of) | `solo/SoloBoard` (`TOP`), `solo/client/TopKillsTag` |
 | Twilight Forest's own trophies | rows with `item`; `compat/twilight/mixin` (gold, stats, sync, particles) |

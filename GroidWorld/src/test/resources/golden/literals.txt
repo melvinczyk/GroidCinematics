@@ -8323,6 +8323,7 @@
 2	going
 1	going to die
 4	gold
+1	gold_glimmer
 1	golden
 3	golden apple
 3	golden_apple
@@ -10919,7 +10920,7 @@
 1	nether_keeper
 1	nether_star
 1	nether_wart
-5	netherexp
+6	netherexp
 1	netherexp:banshee=2
 2	netherexp:gold_glimmer
 1	netherexp:red_smoke
