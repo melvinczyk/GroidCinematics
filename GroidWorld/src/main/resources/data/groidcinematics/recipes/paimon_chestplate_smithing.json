@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "groidcinematics:paimon_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:netherite_chestplate"
+  },
+  "addition": {
+    "item": "apotheosis:mythic_material"
+  },
+  "result": {
+    "item": "groidcinematics:paimon_chestplate"
+  }
+}

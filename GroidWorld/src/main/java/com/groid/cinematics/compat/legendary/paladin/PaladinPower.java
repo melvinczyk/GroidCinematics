@@ -27,6 +27,8 @@ import org.jetbrains.annotations.Nullable;
  * every foe near, and the curse hardens them a while.</li>
  * <li><b>Soul Bulwark</b> (third key): two rings of the curse's soul shields rise round the wearer and sweep outward through everything
  * near; while they stand the wearer is hard to hurt.</li>
+ * <li><b>Soul Impale</b> (fourth key): his stab and grab: a dash at the aimed foe, the blade driven through it, the foe hoisted on it over
+ * the head and slammed down into the ground, soul pillars bursting up round where it lands. In every look's colours.</li>
  * <li>Always: when the wearer falls low, the soul trapped in the armor rallies (once a minute).</li>
  * </ul>
  */
@@ -35,12 +37,12 @@ public final class PaladinPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return slot != Powers.FOURTH;
+        return true;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 480 : 400;
+        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 480 : slot == Powers.THIRD ? 400 : 300;
     }
 
     @Override
@@ -49,7 +51,66 @@ public final class PaladinPower extends ArmorPower {
         String look = Powers.look(p);
         boolean red = look.equals("orion"), gold = look.equals("holy");
         if (slot == Powers.PRIMARY) return red ? volley(level, p) : rend(level, p, gold);
+        if (slot == Powers.FOURTH) return impale(level, p, red, gold);
         return slot == Powers.ULTIMATE ? omen(level, p, u, gold) : shields(level, p, red, gold);
+    }
+
+    /**
+     * Soul Impale: a dash at the aimed foe (tick 4), the thrust at tick 8; what the blade went through is hoisted over the wearer's head (to tick 16)
+     * and slammed down in front of them at tick 22, soul pillars bursting up round it. A boss too heavy to lift (a hundred hearts or more) is only struck.
+     */
+    private static boolean impale(ServerLevel level, ServerPlayer p, boolean red, boolean gold) {
+        LivingEntity aim = Powers.aimed(p, 10);
+        if (aim == null) return false;
+        Powers.anim(p, "paladin_impale");
+        Powers.sound(level, p.position(), "legendary_monsters:possessed_paladin_roll", 1F, 1.1F);
+        Powers.at(p, 4, () -> {
+            if (!aim.isAlive()) return;
+            Vec3 to = aim.position().subtract(p.position()).multiply(1, 0, 1);
+            if (to.lengthSqr() < 1e-4) return;
+            p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, aim.getEyePosition());
+            Vec3 d = to.normalize().scale(Math.min(1.6, 0.3 + to.length() * 0.22));
+            p.setDeltaMovement(d.x, 0.05, d.z);
+            p.hurtMarked = true;
+        });
+        Powers.at(p, 8, () -> {
+            if (!aim.isAlive() || aim.distanceTo(p) > 4.5) return;
+            Vec3 b = aim.getBoundingBox().getCenter();
+            level.sendParticles(PaladinMoves.particle(red ? "soul_strike_red" : "soul_strike", ParticleTypes.SOUL_FIRE_FLAME), b.x, b.y, b.z, 1, 0, 0, 0, 0);
+            Powers.sound(level, b, "legendary_monsters:posessed_paladin_swing", 1.2F, 0.7F);
+            if (!Powers.hit(p, aim, 12F, p.position(), 0, 0)) return;
+            if (aim.getMaxHealth() >= 200) return;
+            // hoisted on the blade: carried over the head until the slam
+            for (int t = 1; t <= 13; t++) {
+                int tt = t;
+                Powers.at(p, t, () -> {
+                    if (!aim.isAlive()) return;
+                    float k = Math.min(1F, tt / 8F);
+                    Vec3 front = p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(1.6 * (1 - k) + 0.4 * k));
+                    aim.teleportTo(front.x, p.getY() + 0.6 + 2.2 * k, front.z);
+                    aim.setDeltaMovement(Vec3.ZERO);
+                    aim.fallDistance = 0;
+                });
+            }
+        });
+        Powers.at(p, 22, () -> {
+            Vec3 f = Vec3.directionFromRotation(0, p.getYRot());
+            Vec3 c = p.position().add(f.scale(2.2));
+            if (aim.isAlive() && aim.distanceTo(p) < 5) {
+                aim.teleportTo(c.x, p.getY() + 0.2, c.z);
+                Powers.hit(p, aim, 22F, p.position(), 0.3, 0.2);
+            }
+            Powers.sound(level, c, "legendary_monsters:powerful_sword_impact2", 1.3F, 0.9F);
+            Powers.shake(level, c, 12, 0.5F, 10);
+            PaladinMoves.ring(level, c, 2.4, red);
+            for (int i = 0; i < 6; i++) {
+                double a = i * Math.PI / 3;
+                PaladinMoves.pillar(level, p, c.add(Math.cos(a) * 2.4, 0, Math.sin(a) * 2.4), i, red);
+            }
+            for (LivingEntity v : Powers.foes(p, c, 3, 2.5)) if (v != aim) Powers.hit(p, v, 12F, c, 0.8, 0.5);
+            if (gold) light(level, c, 24, 1.2);
+        });
+        return true;
     }
 
     /** Orion's colours: the Omen's red blades, daggers and shields (his armor's look picks them, see {@link Powers#look}). */

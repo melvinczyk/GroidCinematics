@@ -2,7 +2,7 @@
 
 A full boss armor set (or a Fairkeeper's head, or Hadean Breathe's own Enforcer set) gives its wearer that boss's own moves.
 Four keys, all rebindable under *Groid Cinematics* in Controls: **X** (first move), **Y** (second move) and **mouse side
-button 4** (third move, on the sets that have one) and **mouse side button 5** (fourth move, the Bone King's). Every letter is bound in the pack; X and Y only collide with other armors'
+button 4** (third move, on the sets that have one) and **mouse side button 5** (fourth move). Every letter is bound in the pack; X and Y only collide with other armors'
 ability keys (Cataclysm, Arkane), which cannot be worn at the same time.
 
 ## Layout
@@ -43,22 +43,28 @@ only touched from `PowerAnims` when `playeranimator` is loaded.
 
 ## The sets
 
-| Set | First move (X) | Second move (Y) | Third move (mouse 4) | Always |
-|---|---|---|---|---|
-| Harbinger | Wither Missiles: 6 Cataclysm homing missiles (needs a target) | Death Laser: Cataclysm's beam from the chest, 5 s, steerable, hovers in air | | Thrusters: hold jump in the air (fuel bar) |
-| Roaring Knight | Dark Step: blink 10 blocks, his slash falls on the line | Roaring: draw, roar, three of his slashes on every foe, final throw | Knives of the Dark World: 8 of his blades hang then strike, star-shard volley | Shade: a heavy hit is dodged by blinking behind the attacker (15 s) |
-| Possessed Paladin | Soul Rend: a line of erupting soul blades + blades falling on the target | Fractured Omen: backflip, rings of blades on landing, rain on foes | Soul Bulwark: two rings of soul shields sweep outward; Resistance III | Rally below 30% HP (60 s) |
-| Helvar | Grasp of the Kept: his soul tentacle grips and drains the target | Soul Nova: spends up to 20 ledger souls for a heavier blast | | Harvest: nearby deaths are written into the Ledger of the Kept |
-| Ouros (head) | Vertex Orbs (drawn; DNL's own orbs crater the ground) | Vertex Storm: orbs at every foe near | | |
-| Boros (head) | Serpent's Breath: 2 s flame cone | Arrow Hail: marked vertex arrows rain on every foe near | | |
-| Nameless Guardian | Guardian Blades: two waves of EEEAB ground blades | Guardian Laser: EEEAB's beam from the eyes, 5 s | | |
-| Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | |
-| Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks); 4th (mouse 5): Primordial Meteor, one great stone on the aimed point | Fire and lava do not hurt |
-| Tremorzilla (green, or charred) | Tail Swipe: a turn on the heel, the tail whipped round, everything within 5 blocks struck and thrown | Atomic Beam: the spines charge (1 s), the jaw drops open and its beam pours from the mouth for 4 s where the wearer looks; burns and irradiates; slowed while it fires | Quake Stomp: a foot raised and brought down, rings of quaking ground out to 9 blocks throw up what stands on it | Radiation (Irradiated, its damage) cannot harm them |
-| Twisted Warden | Sonic Boom: drawn back, then loosed down the line of sight (24 blocks, stops at a wall); the mod's own sonic charge drawn on the client; everything along it struck and thrown back | Roar: reared up, three waves roll out to 12 blocks, each striking what it reaches and leaving it in Darkness, slowed and weakened | Soul Vomit: the maw on the chest pours souls and soul fire for 3 s in a cone where the wearer looks (9 blocks); burns; places no soul vomit | Darkness cannot blind them |
-| Sandworm (head) | Poison Spit: three globs of its poison arc where the wearer looks, each leaving a pool that poisons (its spit and pool drawn as client actors: the pool poisons anything) | Burrow Charge: dives, runs under the ground to the aimed foe (out of reach while under), bursts up in its sand column, throwing everything near | Devour: a lunge, the mouth snapped shut on what is ahead; the bite heals | Poison cannot harm them |
-| Infernal Dragon (red, or burnt to the bone) | Fire Breath: the jaw drops, 3 s cone of fire where the wearer looks; places no fire | Fireball Volley: wings flared, three of its fireballs at the aimed foe (drawn: its own explodes and lights the ground) | Tail Swipe: the Tremorzilla's turn, the tail brought round, everything within 5 blocks thrown | Wings: hold jump in the air to fly (the Harbinger's thruster fuel); fire cannot burn them |
-| Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | |
+Every full set has three or four moves, each one of its boss's own attacks (mapped 2026-10-28: the boss mods' attack animations and goals, and
+our fights' added moves, e.g. the Twisted Warden's Soul Pull). The head-only sets (Ouros, Boros, Sandworm) were left as they were.
+
+| Set | First move (X) | Second move (Y) | Third move (mouse 4) | Fourth move (mouse 5) | Always |
+|---|---|---|---|---|---|
+| Harbinger | Wither Missiles: 6 Cataclysm homing missiles (needs a target) | Death Laser: Cataclysm's beam from the chest, 5 s, steerable, hovers in air | Overdrive Charge: hunched on the jets, hurled 16 blocks along the look, everything in the way struck once and flung aside | | Thrusters: hold jump in the air (fuel bar) |
+| Roaring Knight | Dark Step: blink 10 blocks, his slash falls on the line | Roaring: draw, roar, three of his slashes on every foe, final throw | Knives of the Dark World: 8 of his blades hang then strike, star-shard volley | Final Cut: his ultra slash, the dark drawn into the raised blade, two great cuts 20 blocks down the look (the Roaring Blade's clip) | Shade: a heavy hit is dodged by blinking behind the attacker (15 s) |
+| Possessed Paladin | Soul Rend: a line of erupting soul blades + blades falling on the target | Fractured Omen: backflip, rings of blades on landing, rain on foes | Soul Bulwark: two rings of soul shields sweep outward; Resistance III | Soul Impale: a dash and a thrust at the aimed foe, hoisted on the blade and slammed down, soul pillars round it (a boss of 100 hearts or more is only struck) | Rally below 30% HP (60 s) |
+| Helvar | Grasp of the Kept: his soul tentacle grips and drains the target | Soul Nova: spends up to 20 ledger souls for a heavier blast | Soul Pillars: his seal under up to six foes, three times, a pillar of soul fire from each | Sink: down into the floor, up behind the aimed foe, a soul shockwave | Harvest: nearby deaths are written into the Ledger of the Kept |
+| Ouros (head) | Vertex Orbs (drawn; DNL's own orbs crater the ground) | Vertex Storm: orbs at every foe near | | | |
+| Boros (head) | Serpent's Breath: 2 s flame cone | Arrow Hail: marked vertex arrows rain on every foe near |  | | |
+| Nameless Guardian | Guardian Blades: two waves of EEEAB ground blades | Guardian Laser: EEEAB's beam from the eyes, 5 s | Guardian Pounce: launched at the aimed foe, both fists down where it lands, its blades all round | Earthshaker: three stamps, rings of quaking ground to 5, 7, 9 blocks | |
+| Realm Warden | Booster Charge: 12-block ram | Realm Breaker: boosted leap, slam, rings of rupturing ground | EMP Overload: electromagnetic shockwaves, rings of surges, electrified | Gauntlet Sweep: its heavy swing, half a circle ahead, everything within 7 hurled away | |
+| Bone King (Luxtructosaurus) | Primordial Breath: its flame spew, 2.5 s cone, burns | Titan Stomp: leap, slam, rings of erupting magma | Wrath of the Mountain: roar, tephra rains on every foe near (drawn: AC's own tephra breaks blocks) | Primordial Meteor: one great stone on the aimed point | Fire and lava do not hurt |
+| Tremorzilla (green, or charred) | Tail Swipe: a turn on the heel, the tail whipped round, everything within 5 blocks struck and thrown | Atomic Beam: the spines charge (1 s), the jaw drops open and its beam pours from the mouth for 4 s where the wearer looks; burns and irradiates; slowed while it fires | Quake Stomp: a foot raised and brought down, rings of quaking ground out to 9 blocks throw up what stands on it | Atomic Bite: a lunge, the jaws snapped shut on what is ahead and chewing: heavy, irradiates, the chew mends a fifth of what it took | Radiation (Irradiated, its damage) cannot harm them |
+| Twisted Warden | Sonic Boom: drawn back, then loosed down the line of sight (24 blocks, stops at a wall); the mod's own sonic charge drawn on the client; everything along it struck and thrown back | Roar: reared up, three waves roll out to 12 blocks, each striking what it reaches and leaving it in Darkness, slowed and weakened | Soul Vomit: the maw on the chest pours souls and soul fire for 3 s in a cone where the wearer looks (9 blocks); burns; places no soul vomit | Soul Pull: arms flung out, every foe within 14 dragged in to the maw for a second, then the crush: struck, thrown, left in the dark (its fight's move, drawn with TwistedFx) | Darkness cannot blind them |
+| Sandworm (head) | Poison Spit: three globs of its poison arc where the wearer looks, each leaving a pool that poisons (its spit and pool drawn as client actors: the pool poisons anything) | Burrow Charge: dives, runs under the ground to the aimed foe (out of reach while under), bursts up in its sand column, throwing everything near | Devour: a lunge, the mouth snapped shut on what is ahead; the bite heals |  | Poison cannot harm them |
+| Infernal Dragon (red, or burnt to the bone) | Fire Breath: the jaw drops, 3 s cone of fire where the wearer looks; places no fire | Fireball Volley: wings flared, three of its fireballs at the aimed foe (drawn: its own explodes and lights the ground) | Tail Swipe: the Tremorzilla's turn, the tail brought round, everything within 5 blocks thrown | Inferno Dive: the wings beat it up, then it dives on the aimed foe, a burst of fire and three rings of flame where it lands | Wings: hold jump in the air to fly (the Harbinger's thruster fuel); fire cannot burn them |
+| Enforcer (Hadean Breathe's set) | Flamesoul Skulls: 3 volleys of his skulls | Flame Tornado: his spin with his tornado model, 4 s | Hellfire Uppercut: launch, slam, rings of his flame bursts | Fist Barrage: a step in, ten blows of his burning fists into what is ahead, the last thrown upward with his flame burst | |
+
+| Paimon (his shape) | Royal Cleave: a blink to the aimed foe's side, his great cleave round everything ahead | Crimson Cross: his crimson beam from the hand, 3 s, steerable; its foot scores a trail that erupts when it ends | Black Star Cascade: black stars on each foe near, one every quarter second, bursting | Storm of the Throne: his halo and five spears behind the wearer, loosed one by one, each hunting a foe | |
+| Paimon (gem dust) | Thousand-Facet Cut: three steps, three cleaves, each throwing a crimson line that erupts | Shardfall: his halo raised, shards of gem dust on every foe near where each is going, eight times | Starfall Chain: seven stars falling down the line of sight in turn | Apotheosis Nova: a sun of gem dust grows over the wearer (2 s, braced), rings rolling out, then bursts on all within 12 | |
 
 **Ledger of the Kept** (`groidcinematics:helvar_ledger`): appears the first time the Helvar set harvests a soul. Use: raise
 up to three Soul Zombies (3 souls each) that fight for a minute. Sneak-use: read the pages. Holds 99 souls, oldest struck
@@ -87,7 +93,7 @@ Guardian's are their mods' own projectile damage, scaled the same way.
 Each move of the armors and the boss weapons has a line in `config/groidcinematics-moves.json` (written the first time, new moves added on later
 runs; `/groid moves reload` reads it again, `/groid moves list` shows what is set). `-1` leaves the move's written numbers (which already scale with the
 wearer's real hit); a number makes **every blow of that move** deal that percent of the wearer's real hit (80 is four fifths of one, 250 two and a half).
-Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash twisted sandworm dragon dragon_bone enforcer`) and
+Keys: `armor.<set>.<primary|ultimate|third|fourth>` (the sets are `harbinger roaring paladin orion holy helvar ouros boros nameless realm lux tremor tremor_ash twisted sandworm dragon dragon_bone enforcer paimon paimon_gem`) and
 `weapon.<item>.<form>.<move>`. Set by default: the three Paladin looks' shield move (`third`) at 80. A move is known to its blows by `Powers.activeMove`
 (set when it begins, carried through `Powers.at` and stamped on what it spawns with `Powers.own`).
 
@@ -122,6 +128,14 @@ in the middle column with seven **netherite ingots** round them (top row middle 
 Recipes are `data/groidcinematics/recipes/<set>_<piece>_smithing.json` and `<set>_upgrade_smithing_template_duplicate.json`, each
 gated on its boss mod, GeckoLib and Apotheosis being loaded. Not exercised in the dev client (Apotheosis is not in it).
 
+### The Tremorzilla's radiation (2026-10-28)
+
+The beam's Irradiated was given at amplifier 0, and Alex's Caves' Irradiated does nothing at 0 (it only ticks from amplifier 1, about one point
+every ten seconds), so the beam's radiation hurt nothing, and it lasted 6 s. Now what the beam or the bite touches **burns for 20 s**: once a
+second it is struck for a quarter of the wearer's real hit (`Powers.linger`: the wearer's, never taken for one of their swings, no knockback),
+about five real hits over the 20 s; another touch starts it over. Irradiated (amplifier 1) is shown on it for as long. The beam itself strikes
+for 40% a blow (was 22%; `MoveDamage` version 3 moves a file still at the old 22 to 40, a hand-set value stays), 20 blows over its 4 s.
+
 ### The Tremorzilla's armor
 
 Built by `python tools/gen_armor.py tremor tremor_ash` from Alex's Caves' own Tremorzilla (its Citadel model rebuilt by `bb_tremor.parse`), every
@@ -147,6 +161,21 @@ and fangs at the waist, the soul vortex all the way round between them. The arms
 from each shoulder; the legs and boots its legs with the bone toes. Checked with `ARMOR_STEVE=loud` from every side, above and below. The moves use no
 class of the mod (its visuals all hang on its own entity): the sonic charge is its projectile drawn as a client actor, the rest vanilla warden
 sounds and particles and the mod's own soul sounds. The template drops from every Twisted Warden; `ydtwo` is in the dev client (`runtimeOnly`).
+
+### Paimon's armor (2026-10-28)
+
+Built by `python tools/gen_paimon_armor.py` from Paimon's own model and textures (`geo/paimon.geo.json`, `textures/entity/paimon[_gem].png`,
+viewed in Blockbench). His rig is already a player's size, so nothing is reshaped: the helm is **his hood alone** (the owner: the wearer's own
+face shows in its opening) with his halo hung behind the head; the chest his robe over the jacket layer, his cape and his two wings (bones
+`armorWingL/R`, beaten by the renderer as the dragon's are) at 0.8; the arms his sleeves over his arms fitted to the sleeve layer; the legs his
+legs and the robe's hem, the boots the lower legs. The undersides of his hands and soles, which he never shows, are sealed with his own pixels
+(`seal`). Checked with `ARMOR_STEVE=loud` from the front, both quarters, the back and from below: no magenta anywhere but the hood's opening.
+
+**Two shapes**: `paimon` (his own texture, no glow) and `paimon_gem` (the gem dust incarnate's texture, its cracks, runes and halo lit by
+`paimon_gem_glowmask`). Same stats, one power (`PaimonPower`), but **each shape has its own four moves** (`Powers.look`), all his own workings
+drawn with his own effect casts (`PaimonFxS2C` sent under the wearer's id: the client draws them without a Paimon) and his own sounds. The colour-change
+recipe turns one into the other (one piece alone in the grid). The template drops from the True Paimon (`groidcinematics:paimon`, on his
+final death); the smithing is the other sets', gated only on GeckoLib and Apotheosis. In the apex swap list.
 
 ### The Sandworm's head and the Infernal Dragon's armor
 
@@ -182,8 +211,9 @@ Orion's, Paladin of Justice's, round again), keeping enchantments and damage (`g
 ./gradlew runClient -Pautoshot=armorpowers
 ```
 
-Films every set's two moves from the side against still zombies (`run/screenshots/power_*.png`), plus the thrusters, the
-harvest and a raise. `ARMOR_SETS=harbinger,helvar` limits the sets, `POWER_SLOTS=3` the moves, and `POWER_CAM=close` films
+Films every set's moves from the side against still zombies (`run/screenshots/power_*.png`), plus the thrusters, the
+harvest and a raise. The log gives what each move took off the row (`[autoshot] <set> move <n> took:`, each husk has 200; `d`: left in Darkness).
+`ARMOR_SETS=harbinger,helvar` limits the sets, `POWER_SLOTS=3` the moves, and `POWER_CAM=close` films
 from beside the wearer to judge the animations.
 
 `ARMOR_SETS=paladin,orion,holy ./gradlew runClient -Pautoshot=harbingerarmor` wears each set and logs every set's smithing recipes,

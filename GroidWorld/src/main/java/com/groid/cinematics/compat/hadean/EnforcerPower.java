@@ -27,6 +27,8 @@ import vzling.lib.particle.SpinTrailParticleOptions;
  * over, set alight and left reeling, and every blow mends the wearer; they move quicker while it turns.</li>
  * <li><b>Hellfire Uppercut</b> (third key): thrown up on a rising fist, and down again into the ground: rings of his flame bursts break out
  * round where they land.</li>
+ * <li><b>Fist Barrage</b> (fourth key): his barrage: a step in, ten blows of his burning fists into whatever is ahead, and the last thrown upward
+ * with one of his flame bursts.</li>
  * </ul>
  */
 public final class EnforcerPower extends ArmorPower {
@@ -34,18 +36,19 @@ public final class EnforcerPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return slot != Powers.FOURTH;
+        return true;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 500 : 300;
+        return slot == Powers.PRIMARY ? 160 : slot == Powers.ULTIMATE ? 500 : slot == Powers.THIRD ? 300 : 260;
     }
 
     @Override
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
         if (slot == Powers.PRIMARY) return skulls(level, p);
+        if (slot == Powers.FOURTH) return barrage(level, p);
         if (slot == Powers.ULTIMATE) {
             Powers.loop(p, "enforcer_spin");
             level.playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.2F, 0.6F);
@@ -55,6 +58,42 @@ public final class EnforcerPower extends ArmorPower {
             return true;
         }
         return uppercut(level, p, u);
+    }
+
+    /**
+     * Fist Barrage: his barrage. A step in behind the guard, then his fists driven into whatever is ahead every two ticks (ticks 7 to 25 of
+     * enforcer_barrage), each blow leaving his flame on it, and the last thrown upward at tick 30 with one of his flame bursts.
+     */
+    private static boolean barrage(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "enforcer_barrage");
+        level.playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0F, 0.8F);
+        Powers.at(p, 4, () -> {
+            Vec3 f = Vec3.directionFromRotation(0, p.getYRot());
+            p.setDeltaMovement(f.x * 0.7, 0.05, f.z * 0.7);
+            p.hurtMarked = true;
+        });
+        for (int k = 0; k < 10; k++) {
+            int n = k;
+            Powers.at(p, 7 + k * 2, () -> {
+                Vec3 f = Vec3.directionFromRotation(0, p.getYRot());
+                Vec3 fist = p.position().add(f.scale(1.4)).add(0, 1.2, 0);
+                level.sendParticles(ParticleTypes.FLAME, fist.x, fist.y, fist.z, 4, 0.2, 0.2, 0.2, 0.04);
+                level.sendParticles(ParticleTypes.CRIT, fist.x, fist.y, fist.z, 3, 0.2, 0.2, 0.2, 0.2);
+                level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.7F, 0.8F + n * 0.04F);
+                for (LivingEntity v : Powers.foes(p, fist, 2.4, 2))
+                    if (Powers.hit(p, v, 3F, p.position(), 0.05, 0.02)) v.setSecondsOnFire(2);
+            });
+        }
+        Powers.at(p, 30, () -> {
+            Vec3 f = Vec3.directionFromRotation(0, p.getYRot());
+            Vec3 c = p.position().add(f.scale(1.6));
+            FlameExplodeEntity burst = new FlameExplodeEntity(level, p, 8);
+            burst.setPos(c.x, c.y, c.z);
+            level.addFreshEntity(Powers.own(burst, p));
+            level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.0F, 0.9F);
+            for (LivingEntity v : Powers.foes(p, c, 2.6, 2.5)) Powers.hit(p, v, 12F, p.position(), 0.4, 1.2);
+        });
+        return true;
     }
 
     private static boolean skulls(ServerLevel level, ServerPlayer p) {

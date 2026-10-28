@@ -24,14 +24,24 @@ import java.util.List;
  * the wearer, as they mend him).</li>
  * <li><b>Death Laser</b>: his death laser, out of the chest, swept where the wearer looks for five seconds after its charge; in the air the
  * wearer hangs on the jets while it burns.</li>
+ * <li><b>Overdrive Charge</b> (third key): his charge: hunched on the jets, then hurled along the look for {@value #CHARGE_TICKS} ticks, everything
+ * in the way struck once and flung aside, a burst of the jets where it ends.</li>
  * </ul>
  */
 public final class HarbingerPower extends ArmorPower {
     private static final int MISSILES = 6, LASER_TICKS = 100;
+    /** The charge: when the jets fire (tick 5 of harbinger_charge), how long it runs and how fast. */
+    private static final int CHARGE_FROM = 5, CHARGE_TICKS = 10;
+    private static final double CHARGE_SPEED = 1.6;
+
+    @Override
+    public boolean has(int slot) {
+        return slot == Powers.PRIMARY || slot == Powers.ULTIMATE || slot == Powers.THIRD;
+    }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 200 : 600;
+        return slot == Powers.PRIMARY ? 200 : slot == Powers.ULTIMATE ? 600 : 240;
     }
 
     @Override
@@ -43,6 +53,7 @@ public final class HarbingerPower extends ArmorPower {
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
         if (slot == Powers.PRIMARY) return missiles(level, p);
+        if (slot == Powers.THIRD) return charge(level, p, u);
         if (u.get("laser") instanceof Death_Laser_Beam_Entity old && old.isAlive()) return false;
         Powers.loop(p, "harbinger_laser");
         Powers.sound(level, p.position(), "cataclysm:harbinger_deathlaser_prepare", 1.2F, 1.1F);
@@ -89,6 +100,42 @@ public final class HarbingerPower extends ArmorPower {
                 Powers.sound(level, at, "cataclysm:rocket_launch", 0.7F, 0.9F + n * 0.05F);
             });
         }
+        return true;
+    }
+
+    /** Overdrive Charge: the jets light, then the wearer is hurled along the look; each thing in the way is struck once. */
+    private static boolean charge(ServerLevel level, ServerPlayer p, Powers.Use u) {
+        Powers.anim(p, "harbinger_charge");
+        Powers.sound(level, p.position(), "cataclysm:harbinger_charge_prepare", 1.2F, 1.1F);
+        Vec3 dir0 = p.getLookAngle();
+        Vec3 dir = new Vec3(dir0.x, Mth.clamp(dir0.y, -0.25, 0.35), dir0.z).normalize();
+        java.util.Set<java.util.UUID> struck = new java.util.HashSet<>();
+        u.noFallUntil = level.getGameTime() + CHARGE_FROM + CHARGE_TICKS + 30;
+        Powers.at(p, CHARGE_FROM, () -> Powers.sound(level, p.position(), "cataclysm:harbinger_charge", 1.4F, 1.1F));
+        for (int i = 0; i < CHARGE_TICKS; i++) {
+            Powers.at(p, CHARGE_FROM + i, () -> {
+                p.setDeltaMovement(dir.scale(CHARGE_SPEED));
+                p.hurtMarked = true;
+                p.fallDistance = 0;
+                Powers.noKick(p);
+                Vec3 back = p.position().add(dir.scale(-0.6)).add(0, 0.9, 0);
+                level.sendParticles(ParticleTypes.FLAME, back.x, back.y, back.z, 6, 0.15, 0.15, 0.15, 0.02);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, back.x, back.y, back.z, 2, 0.2, 0.2, 0.2, 0.01);
+                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(1.6), v -> Powers.isFoe(p, v))) {
+                    if (!struck.add(v.getUUID())) continue;
+                    Vec3 side = v.position().subtract(p.position()).multiply(1, 0, 1);
+                    Powers.hit(p, v, 16F, p.position().subtract(side.scale(0.5)).subtract(dir), 1.4, 0.5);
+                    Powers.sound(level, v.position(), "cataclysm:harbinger_stun", 0.6F, 1.4F);
+                }
+            });
+        }
+        Powers.at(p, CHARGE_FROM + CHARGE_TICKS, () -> {
+            p.setDeltaMovement(p.getDeltaMovement().scale(0.2));
+            p.hurtMarked = true;
+            Vec3 c = p.position();
+            level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 1, c.z, 2, 0.4, 0.3, 0.4, 0);
+            Powers.shake(level, c, 8, 0.4F, 8);
+        });
         return true;
     }
 

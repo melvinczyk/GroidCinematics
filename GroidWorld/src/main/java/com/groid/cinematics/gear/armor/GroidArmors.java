@@ -66,7 +66,11 @@ public final class GroidArmors {
             // Ashlord the Infernal Dragon's skull, wings, forelegs, hind legs and tail (tools/gen_bfb_armor.py dragon), and its second body,
             // burnt to the bone (dragon_bone): the same stats and power, reached by the transform recipe, never dropped
             new ArmorSet("dragon", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "infernal_dragon"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0.25F, true, true),
-            new ArmorSet("dragon_bone", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "infernal_dragon"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false));
+            new ArmorSet("dragon_bone", "block_factorys_bosses", new ResourceLocation("block_factorys_bosses", "infernal_dragon"), NETHERITE, 55, APEX, TOUGHNESS, 0.3F, 0F, true, false),
+            // Paimon's own hood, halo, robe, cape, wings, sleeves and legs (tools/gen_paimon_armor.py; he is ours, so it needs no other mod), and the same
+            // in his second shape, the gem dust incarnate (paimon_gem, lit): its own moves, reached by the transform recipe, never dropped
+            new ArmorSet("paimon", GroidCinematics.MOD_ID, GroidCinematics.id("paimon"), NETHERITE, 55, APEX, TOUGHNESS, 0.25F, 0.25F, false, true),
+            new ArmorSet("paimon_gem", GroidCinematics.MOD_ID, GroidCinematics.id("paimon"), NETHERITE, 55, APEX, TOUGHNESS, 0.25F, 0F, true, false));
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<ArmorSet, List<RegistryObject<Item>>> PIECES = new LinkedHashMap<>();

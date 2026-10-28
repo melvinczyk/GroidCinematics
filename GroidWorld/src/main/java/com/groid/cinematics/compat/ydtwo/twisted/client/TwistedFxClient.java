@@ -27,7 +27,7 @@ import java.util.Map;
 /**
  * Draws {@link TwistedFx}: the Twisted Warden's fight, all of it textures and drawn light, no particles. Other mods' art first: Block
  * Factory's soul sprites, shockwaves and rings; Legendary Monsters' ground and ghostly souls; EEEAB's soul fire strips; Hadean Breathe's
- * floor cracks; the game's own sonic boom for its beams. Whatever is not installed falls back to the next, down to the sonic boom.
+ * floor cracks; the warden's own sonic boom blast for its beams. Whatever is not installed falls back to the next, down to the sonic boom.
  */
 public final class TwistedFxClient {
     private static final String BFB = "block_factorys_bosses", LEG = "legendary_monsters", EE = "eeeabsmobs", HAD = "hadean_breathe";
@@ -80,7 +80,7 @@ public final class TwistedFxClient {
             TwistedPose.play(m.entity(), (int) m.size(), (int) m.bx());
             return;
         }
-        if (m.kind() == TwistedFx.BEAM) ALL.removeIf(f -> f.kind == TwistedFx.BEAM && f.entity == m.entity() && m.entity() >= 0 && f.a.distanceToSqr(m.ax(), m.ay(), m.az()) < 0.25);
+        if (m.kind() == TwistedFx.BEAM) ALL.removeIf(f -> f.kind == TwistedFx.BEAM && f.entity == m.entity() && m.entity() >= 0 && f.a.distanceToSqr(m.ax(), m.ay(), m.az()) < 0.25 && f.b.distanceToSqr(m.bx(), m.by(), m.bz()) < 0.25);
         ALL.add(new Fx(m.kind(), m.entity(), new Vec3(m.ax(), m.ay(), m.az()), new Vec3(m.bx(), m.by(), m.bz()), level.getGameTime(), Math.max(1, m.life()), m.size(), level.random.nextLong()));
     }
 
@@ -220,24 +220,9 @@ public final class TwistedFxClient {
         flare(pose, buf, cam, frame(GHOST, k), f.a.add(0, f.size * 0.2F * k, 0), f.size * 0.5F, 0F, argb(0.8F * (1F - k), PALE));
     }
 
-    /** The game's sonic boom stretched down it, glow round it, a sprite where it leaves and where it lands. */
+    /** The Twisted Warden's own sonic boom blast ({@link TwistedBoomFx}) down the line, {@code size} (the width it strikes) over 2.5 times its own. */
     private static void beam(PoseStack pose, MultiBufferSource.BufferSource buf, Vec3 cam, Fx f, float age, float k) {
-        float fade = 1F - k * k;
-        ResourceLocation tex = frame(BOOM, Math.min(1F, age / Math.max(1, f.life)));
-        VertexConsumer g = buf.getBuffer(CineRenderTypes.glow());
-        ribbon(g, pose, cam, f.a, f.b, f.size * 0.9, argb(0.5F * fade, TEAL), argb(0F, DEEP));
-        ribbon(g, pose, cam, f.a, f.b, f.size * 0.35, argb(0.9F * fade, PALE), argb(0.3F * fade, TEAL));
-        buf.endBatch(CineRenderTypes.glow());
-        VertexConsumer vc = buf.getBuffer(CineRenderTypes.additive(tex));
-        float len = (float) f.a.distanceTo(f.b);
-        int segs = Math.max(1, (int) (len / (f.size * 1.6)));
-        for (int i = 0; i < segs; i++) {
-            Vec3 s0 = f.a.lerp(f.b, i / (double) segs), s1 = f.a.lerp(f.b, (i + 1) / (double) segs);
-            texRibbon(vc, pose, cam, s0, s1, f.size * 1.5, argb(fade, 0xFFFFFF), 0, 0, 1, 1);
-        }
-        buf.endBatch(CineRenderTypes.additive(tex));
-        flare(pose, buf, cam, tex, f.b, f.size * 1.6F, age, argb(fade, PALE));
-        flare(pose, buf, cam, have(GLOW, tex), f.a, f.size * 1.4F, 0F, argb(0.6F * fade, TEAL));
+        TwistedBoomFx.draw(pose, buf, cam, f.a, f.b, age, f.size / 2.5F, f.seed);
     }
 
     /** A column of souls out of the floor: EEEAB's soul fire strip standing up, a ring at its foot, a sprite at its head. */

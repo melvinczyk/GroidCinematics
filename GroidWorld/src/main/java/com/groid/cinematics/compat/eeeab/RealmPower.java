@@ -28,6 +28,7 @@ import java.util.UUID;
  * <li><b>EMP Overload</b> (third key): a charge, then a discharge: the guardians' electromagnetic shockwaves roll out on every side, the
  * Warden's surges spring up in rings, and what is near is left electrified.</li>
  * <li>They take no fall from their own leaps.</li>
+ * <li><b>Gauntlet Sweep</b> (fourth key): its heavy swing: the gauntlet hauled back and swung round through everything ahead, hurling it away.</li>
  * </ul>
  */
 public final class RealmPower extends ArmorPower {
@@ -35,12 +36,12 @@ public final class RealmPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return slot != Powers.FOURTH;
+        return true;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 140 : slot == Powers.ULTIMATE ? 500 : 400;
+        return slot == Powers.PRIMARY ? 140 : slot == Powers.ULTIMATE ? 500 : slot == Powers.THIRD ? 400 : 200;
     }
 
     /**
@@ -87,10 +88,39 @@ public final class RealmPower extends ArmorPower {
         return true;
     }
 
+    /**
+     * Gauntlet Sweep: its heavy swing. The gauntlet drawn back (to tick 12 of realm_sweep), then swung round through the half circle ahead at tick 14:
+     * everything within seven blocks there is struck and hurled away.
+     */
+    private static boolean sweep(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "realm_sweep");
+        Powers.sound(level, p.position(), "eeeabsmobs:entity.realm_warden.hum", 1.2F, 0.8F);
+        Powers.at(p, 14, () -> {
+            Vec3 c = p.position(), face = Vec3.directionFromRotation(0, p.getYRot());
+            Powers.sound(level, c, "eeeabsmobs:entity.realm_warden.whoosh", 1.6F, 0.7F);
+            Powers.sound(level, c, "eeeabsmobs:entity.realm_warden.attack", 1.4F, 0.8F);
+            Powers.shake(level, c, 10, 0.45F, 8);
+            for (int i = -6; i <= 6; i++) {
+                Vec3 d = Vec3.directionFromRotation(0, p.getYRot() + i * 15);
+                for (double r = 2; r <= 7; r += 2.5) {
+                    Vec3 at = c.add(d.scale(r)).add(0, 1, 0);
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+                }
+            }
+            for (LivingEntity v : Powers.foes(p, c, 7, 3)) {
+                Vec3 to = v.position().subtract(c).multiply(1, 0, 1);
+                if (to.lengthSqr() > 1 && to.normalize().dot(face) < -0.05) continue;
+                Powers.hit(p, v, 16F, c, 2.6, 0.7);
+            }
+        });
+        return true;
+    }
+
     @Override
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
         if (slot == Powers.THIRD) return emp(level, p);
+        if (slot == Powers.FOURTH) return sweep(level, p);
         if (slot == Powers.PRIMARY) {
             Powers.anim(p, "realm_charge");
             Powers.sound(level, p.position(), "eeeabsmobs:entity.realm_warden.launch", 1F, 1.1F);

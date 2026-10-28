@@ -33,6 +33,8 @@ import java.util.UUID;
  * black slashes falls on every foe near, and the last cut throws them up.</li>
  * <li><b>Knives of the Dark World</b> (third key): eight of his blades hang round the wearer, then fall on their marks one by one, and
  * his star shards pour out behind them.</li>
+ * <li><b>Final Cut</b> (fourth key): his ultra slash: the blade raised behind the head as the dark is drawn in, then two great cuts fall
+ * along the look, twenty blocks long, each of his slashes laid down the line and every foe on it cut.</li>
  * <li>Always: <b>Shade</b>. A heavy blow is turned aside into the dark: the wearer steps out of it behind whoever struck (once every
  * fifteen seconds).</li>
  * </ul>
@@ -47,18 +49,18 @@ public final class RoaringPower extends ArmorPower {
 
     @Override
     public boolean has(int slot) {
-        return slot != Powers.FOURTH;
+        return true;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 120 : slot == Powers.ULTIMATE ? 500 : 360;
+        return slot == Powers.PRIMARY ? 120 : slot == Powers.ULTIMATE ? 500 : slot == Powers.THIRD ? 360 : 440;
     }
 
     @Override
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
-        return slot == Powers.PRIMARY ? step(level, p, u) : slot == Powers.ULTIMATE ? roar(level, p, u) : swarm(level, p);
+        return slot == Powers.PRIMARY ? step(level, p, u) : slot == Powers.ULTIMATE ? roar(level, p, u) : slot == Powers.THIRD ? swarm(level, p) : finalCut(level, p);
     }
 
     /**
@@ -131,6 +133,54 @@ public final class RoaringPower extends ArmorPower {
             });
         }
         Powers.at(p, 30, () -> Powers.sound(level, p.position(), "roaring:item.roaring_blade.strong_shoot", 1F, 1F));
+        return true;
+    }
+
+    /** Final Cut's two great cuts fall at these ticks (2.4 s and 2.7 s of roaring_blade_ultra); how long they run and how wide. */
+    private static final int[] FINAL = {48, 54};
+    private static final double FINAL_REACH = 20, FINAL_WIDTH = 2.2;
+
+    /** Final Cut: the dark drawn into the raised blade, then two great cuts along the look, his slashes laid all the way down them. */
+    private static boolean finalCut(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "roaring_blade_ultra");
+        Powers.sound(level, p.position(), "roaring:entity.knight.draw_strong_power", 1.2F, 0.9F);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, FINAL[1] + 4, 3, false, false));
+        for (int t = 0; t < 40; t += 3) {
+            int tt = t;
+            Powers.at(p, t, () -> {
+                double a = tt * 0.5;
+                for (int k = 0; k < 5; k++) {
+                    double ang = a + k * Math.PI * 2 / 5, r = 4 - tt * 0.08;
+                    level.sendParticles(fx("smoke"), p.getX() + Math.cos(ang) * r, p.getY() + 1 + k * 0.25, p.getZ() + Math.sin(ang) * r, 1, 0, 0, 0, 0);
+                }
+            });
+        }
+        Powers.at(p, 30, () -> level.sendParticles(fx("eye"), p.getX(), p.getEyeY(), p.getZ(), 1, 0, 0, 0, 0));
+        for (int k = 0; k < FINAL.length; k++) {
+            int n = k;
+            Powers.at(p, FINAL[k], () -> {
+                Vec3 from = p.position().add(0, 1.0, 0);
+                Vec3 look = p.getLookAngle();
+                Vec3 dir = new Vec3(look.x, Math.max(-0.25, Math.min(0.25, look.y)), look.z).normalize();
+                Vec3 to = from.add(dir.scale(FINAL_REACH));
+                Powers.sound(level, from, "roaring:entity.knight.slash", 1.6F, 0.8F + n * 0.15F);
+                Powers.sound(level, from, "roaring:item.roaring_blade.strong_shoot", 1.2F, 0.9F);
+                Powers.shake(level, from, 14, 0.6F, 10);
+                String along = slash(p.getYRot() + (n == 0 ? 45 : -45), false);
+                for (double d = 2; d <= FINAL_REACH; d += 3) {
+                    Vec3 at = from.add(dir.scale(d));
+                    Powers.actor(level, along, at, at, 0, 0, 0, 16, 1.4F);
+                    level.sendParticles(fx(n == 0 ? "black" : "red"), at.x, at.y, at.z, 1, 0.2, 0.2, 0.2, 0);
+                }
+                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(FINAL_WIDTH), v -> Powers.isFoe(p, v))) {
+                    Vec3 c = v.getBoundingBox().getCenter();
+                    double along2 = Math.max(0, Math.min(FINAL_REACH, c.subtract(from).dot(dir)));
+                    if (c.distanceTo(from.add(dir.scale(along2))) > FINAL_WIDTH + v.getBbWidth() / 2) continue;
+                    level.sendParticles(fx("cut"), c.x, c.y, c.z, 10, 0.3, 0.4, 0.3, 0.25);
+                    Powers.hit(p, v, 26F, from, n == 1 ? 1.4 : 0.2, n == 1 ? 0.6 : 0.1);
+                }
+            });
+        }
         return true;
     }
 
