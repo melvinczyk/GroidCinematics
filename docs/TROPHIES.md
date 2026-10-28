@@ -3,7 +3,9 @@
 Every boss gives each player who fought it a trophy: a small statue of the boss (or its head), placeable, wearable (kubejs
 `trophy_heads.js`). The one who soloed it (the kill and >= 95% of the damage, as `solo/SoloBoard`) gets a solo trophy: the boss in
 its second or final phase, under a gold enchantment glint, shedding gold motes, naming them and their time. Right-click a placed trophy: the
-boss's sound and particles, and every player's record against it (kills, fastest fight, solo time).
+boss's sound and particles, and every player's record against it (kills, fastest fight, solo time), ranked: the first row gold
+and glinting, then silver, bronze, the rest plain. A player who holds the fastest solo of any bosses shows "★ N Top Kills" over their name
+(bosses nobody soloed count for no one).
 
 Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewards.js` writes `kubejs/exported/boss_fights.json`).
 
@@ -21,7 +23,8 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 | The solo mark | `trophy/Solo`: `ForgeData{Soloist, SoloMs}` on the block entity, `BlockEntityTag.ForgeData` on the item |
 | Keeping the mark on break | `trophy/TrophySoloLoot` (global loot modifier) |
 | Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item) |
-| Stats panel | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` |
+| Stats panel (ranked: gold, silver, bronze rows as the boss fight's "Soloed by") | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` (draws with `solo/client/SoloHud.rankRow`) |
+| Top kills over a player's name (bosses they hold the fastest timed solo of) | `solo/SoloBoard` (`TOP`), `solo/client/TopKillsTag` |
 | Twilight Forest's own trophies | rows with `item`; `compat/twilight/mixin` (gold, stats, sync, particles) |
 
 ## A row

@@ -274,6 +274,10 @@ public final class CineNetwork {
             b.writeBoolean(m.down());
         }, b -> new TitanBolt(b.readVarInt(), b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readVarInt(), b.readFloat(), b.readFloat(), b.readBoolean()),
                 TitanBolt::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(48, TopKills.class, (m, b) -> b.writeMap(m.counts(), FriendlyByteBuf::writeUUID, FriendlyByteBuf::writeVarInt),
+                b -> new TopKills(b.readMap(FriendlyByteBuf::readUUID, FriendlyByteBuf::readVarInt)), TopKills::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(49, Watchers.class, (m, b) -> b.writeVarInt(m.count()), b -> new Watchers(b.readVarInt()), Watchers::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -581,6 +585,22 @@ public final class CineNetwork {
     public record BossStats(String boss, int total, java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.trophy.client.TrophyStatsHud.show(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** How many players are viewing this one now (battle view): the eye in the corner. */
+    public record Watchers(int count) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.WatchedEye.set(count)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Each player's top kills (the bosses they hold the fastest solo of), by uuid: shown over their name. */
+    public record TopKills(java.util.Map<java.util.UUID, Integer> counts) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.TopKillsTag.set(counts)));
             ctx.get().setPacketHandled(true);
         }
     }

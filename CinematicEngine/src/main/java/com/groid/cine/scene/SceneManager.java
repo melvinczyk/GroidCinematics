@@ -16,9 +16,11 @@ import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.DoubleSupplier;
+import java.util.function.Function;
 
 /**
  * The server's scenes. Starting one sends it to everyone in its audience ({@link SceneSpec.Audience}); players who come into it later are sent
@@ -34,7 +36,29 @@ public final class SceneManager {
     /** The NEARBY audience's reach when a scene names none: the engine's setting, unless a mod supplies its own. */
     private static DoubleSupplier defaultRange = EngineConfig.RANGE::get;
 
+    /** A mod's followers of a player: those who watch every scene that player watches (none unless a mod names them). */
+    private static Function<ServerPlayer, Collection<ServerPlayer>> followers = p -> List.of();
+
     private SceneManager() {}
+
+    /**
+     * Players who see what another sees (Groid World's battle view: those looking through {@code p}'s eyes): they watch every scene {@code p}
+     * watches, joining it mid-way, from wherever they are (never ferried), and vote on its skip as any viewer does. A mod that ends such a
+     * following calls {@link #drop}.
+     */
+    public static void followers(Function<ServerPlayer, Collection<ServerPlayer>> f) {
+        followers = f;
+    }
+
+    /** {@code p} stops watching their scene now (a follower who has stopped following): it is put away on their screen, and they go home if ferried. */
+    public static void drop(ServerPlayer p) {
+        for (ActiveScene s : SCENES) {
+            if (!s.viewers.remove(p.getUUID())) continue;
+            s.skipVotes.remove(p.getUUID());
+            CineNet.send(p, new CineNet.Stop(s.id));
+            if (s.ferried.remove(p.getUUID())) Ferry.home(p);
+        }
+    }
 
     /** A mod's own setting for how near a scene's viewers must be (Groid World keeps its {@code scenes.range}). */
     public static void defaultRange(DoubleSupplier range) {
@@ -137,8 +161,10 @@ public final class SceneManager {
     private static void admit(ActiveScene s, boolean ferry) {
         MinecraftServer server = s.level.getServer();
         for (ServerPlayer p : new ArrayList<>(server.getPlayerList().getPlayers())) {
-            if (s.viewers.contains(p.getUUID()) || Ferry.away(p) || p.isSpectator() || !wanted(p, s)) continue;
+            // spectators watch too, as anyone else does; they are never ferried
+            if (s.viewers.contains(p.getUUID()) || Ferry.away(p) || !wanted(p, s)) continue;
             if (far(p, s)) {
+                if (p.isSpectator()) continue;
                 // out of reach: watched only by a ferrying scene, only once the levels have ticked, and never out of another scene
                 if (!s.spec.ferry || !EngineConfig.FERRY.get() || !ferry || watched(p) != null) continue;
                 if (!Ferry.send(p, s)) continue;
@@ -146,6 +172,16 @@ public final class SceneManager {
             }
             s.viewers.add(p.getUUID());
             CineNet.send(p, s.startMessage());
+        }
+        // and those following a viewer, from where it is
+        for (UUID id : new ArrayList<>(s.viewers)) {
+            ServerPlayer v = server.getPlayerList().getPlayer(id);
+            if (v == null) continue;
+            for (ServerPlayer f : followers.apply(v)) {
+                if (s.viewers.contains(f.getUUID()) || watched(f) != null) continue;
+                s.viewers.add(f.getUUID());
+                CineNet.send(f, s.startMessage());
+            }
         }
     }
 

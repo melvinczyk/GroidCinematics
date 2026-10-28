@@ -8,14 +8,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** A trophy's stats, top left for a few seconds: each player's face, name, kills, fastest fight and solo time; soloists first, in gold. */
+/**
+ * A trophy's stats, top left for a few seconds: the players ranked (soloists first, fastest solo first, then by fastest fight), each with their
+ * face, name, kills, fastest fight and solo time. Styled as the boss fight's "Soloed by" list ({@code SoloHud}): the rows slide in one after
+ * another, the first is gold (rippling, glinting, sparkling), the second silver, the third bronze, the rest plain.
+ */
 public final class TrophyStatsHud {
-    private static final int IN = 8, HOLD = 160, OUT = 10, ROW_H = 12;
+    private static final int IN = 10, HOLD = 160, OUT = 10, STAGGER = 3, ROW_H = 14;
     private static CineNetwork.BossStats cur;
     private static int age = -1;
 
@@ -24,50 +26,83 @@ public final class TrophyStatsHud {
     public static void show(CineNetwork.BossStats s) {
         cur = s;
         age = 0;
+        for (var r : s.rows()) SoloHud.skin(r.id(), r.name());                                          // start the fetches while it slides in
+    }
+
+    /** Whether the panel is up (for the dev test). */
+    public static boolean showing() {
+        return age >= 0 && cur != null;
     }
 
     public static void tick() {
-        if (age >= 0 && ++age > IN + HOLD + OUT) age = -1;
+        if (age >= 0 && cur != null && ++age > IN + HOLD + OUT + STAGGER * (cur.rows().size() + 2)) age = -1;
+    }
+
+    /** 0 hidden, 1 fully in, for a row that starts {@code delay} ticks late. */
+    private static float slide(float t, int delay) {
+        float in = Mth.clamp((t - delay) / IN, 0, 1);
+        float out = Mth.clamp((t - delay - IN - HOLD) / OUT, 0, 1);
+        return SoloHud.backOut(in) * (1 - out * out);
     }
 
     public static void draw(GuiGraphics g, float partial, int w, int h) {
         Minecraft mc = Minecraft.getInstance();
         if (age < 0 || cur == null || mc.player == null || mc.options.hideGui || ClientScenes.running()) return;
         float t = age + partial;
-        float in = SoloHud.backOut(Mth.clamp(t / IN, 0, 1)), out = Mth.clamp((t - IN - HOLD) / OUT, 0, 1);
+        float clock = mc.player.tickCount + partial;
         Font font = mc.font;
         String boss = name(cur.boss());
+        var rows = cur.rows();
+        int nameX = 6 + 8 + 14;
         int nameW = font.width("Player");
-        for (var r : cur.rows()) nameW = Math.max(nameW, font.width(r.name()) + 10);
-        int cKills = 6 + 12 + nameW + 8, cBest = cKills + font.width("Kills") + 10, cSolo = cBest + font.width("00:00:000") + 10;
-        int width = Math.max(cSolo + font.width("00:00:000") + 8, font.width(Component.literal(boss).withStyle(ChatFormatting.BOLD)) + 16);
-        int rows = cur.rows().size() + (cur.total() > cur.rows().size() ? 1 : 0);
-        int height = 30 + Math.max(rows, 1) * ROW_H + 4;
-        int x0 = 4 - width + (int) (width * in * (1 - out * out));
-        g.pose().pushPose();
-        g.pose().translate(x0, 4, 0);
-        g.fill(0, 0, width, height, 0xB0101014);
-        g.fill(0, 0, width, 1, 0xFFFFC93A);
-        g.drawString(font, Component.literal(boss).withStyle(ChatFormatting.BOLD), 6, 5, 0xFFD24A, true);
-        g.drawString(font, cur.total() + (cur.total() == 1 ? " player" : " players"), width - 6 - font.width(cur.total() + (cur.total() == 1 ? " player" : " players")), 5, 0x888888, true);
-        int hy = 18;
-        g.drawString(font, "Player", 6 + 12, hy, 0xAAAAAA, false);
-        g.drawString(font, "Kills", cKills, hy, 0xAAAAAA, false);
-        g.drawString(font, "Best", cBest, hy, 0xAAAAAA, false);
-        g.drawString(font, "Solo", cSolo, hy, 0xAAAAAA, false);
+        for (var r : rows) nameW = Math.max(nameW, bold(font, r.name()));
+        int time = bold(font, "00:00:000");
+        int cKills = nameX + nameW + 10, cBest = cKills + Math.max(font.width("Kills"), bold(font, "000")) + 10, cSolo = cBest + time + 10;
+        int width = Math.max(cSolo + time + 8, bold(font, boss) + 16);
+        boolean more = cur.total() > rows.size();
+        int bottom = 30 + Math.max(rows.size(), 1) * ROW_H + (more ? 12 : 0) + 2;
+        row(g, t, 0, width, () -> {
+            SoloHud.fade(g, 2, 2, width + 20, bottom, 0x000000, 150);                                  // dark underlay: the colors hold on any sky
+            SoloHud.rankText(g, font, boss, 6, 6, 0, clock, true, 0xFFD24A);
+            g.drawString(font, "Player", nameX, 19, 0xFFD24A, true);
+            g.drawString(font, "Kills", cKills, 19, 0xFFD24A, true);
+            g.drawString(font, "Best", cBest, 19, 0xFFD24A, true);
+            g.drawString(font, "Solo", cSolo, 19, 0xFFD24A, true);
+            if (rows.isEmpty()) g.drawString(font, "Nobody has fought it yet.", 6, 31, 0x888888, true);
+        });
         int y = 30;
-        if (cur.rows().isEmpty()) g.drawString(font, "Nobody has fought it yet.", 6, y, 0x888888, true);
-        for (var r : cur.rows()) {
-            boolean solo = r.solo() >= 0;
-            if (solo) SoloHud.fade(g, 1, y - 1, width, y + ROW_H - 1, 0xFFC21E, 70);
-            net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, SoloHud.skin(r.id(), r.name()), 6, y, 9);
-            g.drawString(font, (solo ? "★ " : "") + r.name(), 6 + 12, y + 1, solo ? 0xFFD24A : 0xFFFFFF, true);
-            g.drawString(font, String.valueOf(r.kills()), cKills, y + 1, 0xDDDDDD, true);
-            g.drawString(font, r.best() < 0 ? "-" : SoloBoard.time(r.best()), cBest, y + 1, 0xDDDDDD, true);
-            g.drawString(font, solo ? SoloBoard.time(r.solo()) : "-", cSolo, y + 1, solo ? 0xFFC93A : 0x777777, true);
+        for (int i = 0; i < rows.size(); i++) {
+            var r = rows.get(i);
+            int yy = y, k = i;
+            row(g, t, (i + 1) * STAGGER, width, () -> {
+                boolean solo = r.solo() >= 0;
+                SoloHud.rankRow(g, font, k, yy, width, ROW_H, clock, SoloHud.skin(r.id(), r.name()));
+                SoloHud.rankText(g, font, r.name(), nameX, yy + 3, k, clock + k * 9, true, 0xDDDDDD);
+                SoloHud.rankText(g, font, String.valueOf(r.kills()), cKills, yy + 3, k, clock, false, 0xBBBBBB);
+                SoloHud.rankText(g, font, r.best() < 0 ? "-" : SoloBoard.time(r.best()), cBest, yy + 3, k, clock, false, 0xBBBBBB);
+                if (solo) SoloHud.rankText(g, font, SoloBoard.time(r.solo()), cSolo, yy + 3, k, clock, k == 0, 0xFFC93A);
+                else g.drawString(font, "-", cSolo, yy + 3, 0x777777, true);
+                SoloHud.rankSparkles(g, k, yy, width, ROW_H, clock);
+            });
             y += ROW_H;
         }
-        if (cur.total() > cur.rows().size()) g.drawString(font, "+" + (cur.total() - cur.rows().size()) + " more", 6, y + 1, 0x888888, true);
+        if (more) {
+            int yy = y + 2;
+            row(g, t, (rows.size() + 1) * STAGGER, width, () -> g.drawString(font, "+" + (cur.total() - rows.size()) + " more", nameX, yy, 0xAAAAAA, true));
+        }
+    }
+
+    private static int bold(Font font, String s) {
+        return font.width(Component.literal(s).withStyle(ChatFormatting.BOLD));
+    }
+
+    /** Draws one row slid in from the left edge by its progress. */
+    private static void row(GuiGraphics g, float t, int delay, int width, Runnable body) {
+        float s = slide(t, delay);
+        if (s <= 0.001f) return;
+        g.pose().pushPose();
+        g.pose().translate((s - 1) * (width + 4), 0, 0);
+        body.run();
         g.pose().popPose();
     }
 

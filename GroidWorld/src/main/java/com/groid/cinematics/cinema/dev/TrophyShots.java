@@ -24,16 +24,41 @@ import java.util.List;
  * boss's last phase when it has one), Twilight Forest's too (placed as a player facing them would: rotation 8).
  * A solo trophy broken and its drop placed again must keep its soloist (logged "[autoshot] solo kept"). Two fights are then logged as
  * the pack logs them: a solo of Paimon and a shared Naga; the player must be given a solo Paimon trophy and a plain Naga trophy
- * (logged "[autoshot] given"). trophies_stats.png: Paimon's trophy right-clicked. trophies_inventory.png: the icons.
+ * (logged "[autoshot] given"). trophies_stats.png: Paimon's trophy right-clicked, five players ranked (gold, silver, bronze, plain).
+ * trophies_topkills.png: a stand-in rival with Paimon's fastest solo, "★ 1 Top Kill" over their name (logged "[autoshot] top kills"). trophies_inventory.png: the icons.
  */
 final class TrophyShots {
     private TrophyShots() {}
+
+    /** Paimon's other fights, for the ranked stats: Zeroeight's fastest solo (gold, a top kill), blindhustler's solo, two shared fights. */
+    private static final String RIVALS = "{\"time\":\"r1\",\"finisher\":\"Zeroeight\",\"durationMs\":70250,\"participants\":{\"Zeroeight\":{\"damage\":99,\"share\":0.99}}},"
+            + "{\"time\":\"r2\",\"finisher\":\"blindhustler\",\"durationMs\":81904,\"participants\":{\"blindhustler\":{\"damage\":100,\"share\":1.0}}},"
+            + "{\"time\":\"r3\",\"finisher\":\"KaizoMain\",\"durationMs\":99010,\"participants\":{\"KaizoMain\":{\"damage\":70,\"share\":0.7},\"melvin0czyk\":{\"damage\":30,\"share\":0.3}}},"
+            + "{\"time\":\"r4\",\"finisher\":\"mexdude\",\"durationMs\":121400,\"participants\":{\"mexdude\":{\"damage\":50,\"share\":0.5},\"Zeroeight\":{\"damage\":50,\"share\":0.5}}}";
+    /** The stand-in rival shown with their top kills over their name. */
+    private static net.minecraftforge.common.util.FakePlayer rival;
 
     private static final String MARK = "{ForgeData:{Soloist:\"melvin0czyk\",SoloMs:83412L}}";
 
     static void plan() {
         AutoShot.wait(100);
         files("");
+        all();
+        stats();
+    }
+
+    /** {@code -Pautoshot=trophystats}: the fight log, the gifts, the ranked stats panel and the top kills only (no trophy rows). */
+    static void statsOnly() {
+        AutoShot.wait(100);
+        files("");
+        cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 6000", "weather clear", "gamemode creative",
+                "gamerule sendCommandFeedback false", "kill @e[type=!player]");
+        AutoShot.wait(20);
+        stats();
+    }
+
+    /** Every trophy placed and filmed, plain and solo; a solo trophy broken and placed again. */
+    private static void all() {
         List<String> setup = new ArrayList<>(List.of("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set 6000", "weather clear",
                 "gamemode creative", "gamerule sendCommandFeedback false", "kill @e[type=!player]"));
         int i = 0;
@@ -92,11 +117,15 @@ final class TrophyShots {
             return true;
         });
         AutoShot.wait(10);
+    }
+
+    private static void stats() {
         // the pack logs two fights: the player soloed Paimon; the player and melvin0czyk shared the Naga
         AutoShot.step((mc, p) -> {
             String me = p.getGameProfile().getName();
             long t = System.currentTimeMillis();
-            write(mc, ",\"groidcinematics:paimon\":[{\"time\":\"" + t + "a\",\"finisher\":\"" + me + "\",\"durationMs\":75123,\"participants\":{\"" + me + "\":{\"damage\":100,\"share\":1.0}}}],"
+            write(mc, ",\"groidcinematics:paimon\":[{\"time\":\"" + t + "a\",\"finisher\":\"" + me + "\",\"durationMs\":75123,\"participants\":{\"" + me + "\":{\"damage\":100,\"share\":1.0}}},"
+                    + RIVALS + "],"
                     + "\"twilightforest:naga\":[{\"time\":\"" + t + "b\",\"finisher\":\"melvin0czyk\",\"durationMs\":95000,\"participants\":{\"" + me + "\":{\"damage\":40,\"share\":0.4},\"melvin0czyk\":{\"damage\":60,\"share\":0.6}}}]");
             return true;
         });
@@ -114,8 +143,34 @@ final class TrophyShots {
             p.getServer().execute(() -> TrophyStats.send(p, new ResourceLocation("groidcinematics", "paimon")));
             return true;
         });
+        until(() -> com.groid.cinematics.trophy.client.TrophyStatsHud.showing());                      // a dev server can be seconds behind
         AutoShot.wait(30);
         grab("trophies_stats.png");
+        // Zeroeight holds Paimon's fastest solo: one top kill, in gold over their name
+        AutoShot.step((mc, p) -> {
+            var lvl = p.serverLevel();
+            var prof = new com.mojang.authlib.GameProfile(java.util.UUID.fromString("5e0e1c2a-0000-4000-8000-000000000008"), "Zeroeight");
+            rival = new net.minecraftforge.common.util.FakePlayer(lvl, prof);
+            rival.moveTo(p.getX(), p.getY(), p.getZ() - 3.5, 0, 0);
+            rival.setYHeadRot(0);
+            lvl.getServer().getPlayerList().broadcastAll(net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(List.of(rival)));
+            lvl.addNewPlayer(rival);
+            return true;
+        });
+        until(() -> rival != null && com.groid.cinematics.solo.client.TopKillsTag.count(rival.getUUID()) > 0);
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] top kills: Zeroeight {}, {} {}", com.groid.cinematics.solo.client.TopKillsTag.count(rival.getUUID()),
+                    p.getGameProfile().getName(), com.groid.cinematics.solo.client.TopKillsTag.count(p.getUUID()));
+            AutoShot.grab(mc, "trophies_topkills.png");
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            p.serverLevel().removePlayerImmediately(rival, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            p.getServer().getPlayerList().broadcastAll(new net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket(List.of(rival.getUUID())));
+            rival = null;
+            return true;
+        });
         AutoShot.step((mc, p) -> {
             p.getServer().execute(() -> {
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);                                   // the player's own inventory
@@ -158,11 +213,18 @@ final class TrophyShots {
                 java.nio.file.Files.writeString(dir.resolve("boss_fights.json"), "{\"minecraft:husk\":[]" + extra + "}");
                 java.nio.file.Files.writeString(dir.resolve("boss_kills.json"), """
                         {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},
-                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}}}""");
+                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},
+                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}""");
             } catch (Exception e) {
                 GroidCinematics.LOG.warn("[autoshot] trophy files: {}", e.toString());
             }
         }
+    }
+
+    /** Holds the plan until {@code done} (or 30 s). */
+    private static void until(java.util.function.BooleanSupplier done) {
+        int[] left = {600};
+        AutoShot.step((mc, p) -> done.getAsBoolean() || --left[0] <= 0);
     }
 
     private static void grab(String name) {

@@ -1,10 +1,12 @@
 package com.groid.cinematics.view;
 
 import com.groid.cine.scene.Ferry;
+import com.groid.cine.scene.SceneManager;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.core.net.CineNetwork;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -48,7 +50,8 @@ import java.util.UUID;
  * data from the moment they leave (as {@link Ferry} does for scenes), so a crash or disconnect still brings them back. The client picks the
  * angle (point of view, behind, in front) and draws the viewed player's own HUD and, in the point of view, their arms and held items
  * ({@code view/client/ViewClient}, {@code ViewOverlay}, {@code ViewHands}); what other clients never have (hotbar, food, experience, attack charge,
- * effects) is sent here every {@link #HUD_EVERY} ticks.
+ * effects) is sent here every {@link #HUD_EVERY} ticks. The viewed player's cutscenes are the viewers' too ({@link #watchers}, the engine's followers);
+ * "X is watching you" and "X left" tell the viewed player.
  */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
 public final class BattleView {
@@ -56,6 +59,10 @@ public final class BattleView {
     /** viewer -> viewed */
     private static final Map<UUID, UUID> VIEWING = new HashMap<>();
     private static final int HUD_EVERY = 2;
+    /** Blocks the viewer's body may trail the viewed one before it is moved to them. */
+    private static final double FOLLOW = 8;
+    /** Where each viewer's client was last told their body is. */
+    private static final Map<UUID, Vec3> TOLD = new HashMap<>();
     private static final GameProfile DUMMY = new GameProfile(UUID.nameUUIDFromBytes("groidcinematics:viewdummy".getBytes()), "ViewDummy");
     /** The dev dummy player ({@code /groid view dummy}), while one stands. */
     private static FakePlayer dummy;
@@ -64,6 +71,14 @@ public final class BattleView {
 
     public static boolean viewing(ServerPlayer p) {
         return VIEWING.containsKey(p.getUUID());
+    }
+
+    /** The player being put back home now (their trip back is no travel of theirs). */
+    private static UUID homing;
+
+    /** Whether nothing {@code p} passes counts for their advancements: while they view, and on their way back ({@code view/mixin/ViewAdvancementsMixin}). */
+    public static boolean quiet(ServerPlayer p) {
+        return VIEWING.containsKey(p.getUUID()) || p.getUUID().equals(homing);
     }
 
     @SubscribeEvent
@@ -205,7 +220,12 @@ public final class BattleView {
             }
             leave(p);
         }
-        VIEWING.put(p.getUUID(), target.getUUID());
+        UUID before = VIEWING.put(p.getUUID(), target.getUUID());
+        if (before != null && !before.equals(target.getUUID())) {
+            tell(p, before, false);
+            SceneManager.drop(p);                                                                   // the old one's cutscene is not the new one's
+        }
+        if (!target.getUUID().equals(before)) tell(p, target.getUUID(), true);
         look(p, target);
         CineNetwork.send(p, new CineNetwork.ViewState(true, target.getId(), name(target)));
         hud(p, target);
@@ -229,6 +249,41 @@ public final class BattleView {
         p.setGameMode(GameType.SPECTATOR);
     }
 
+    /** Removes {@code p}'s view, telling the one they watched; whether there was one. */
+    private static boolean release(ServerPlayer p) {
+        UUID was = VIEWING.remove(p.getUUID());
+        TOLD.remove(p.getUUID());
+        if (was != null) {
+            tell(p, was, false);
+            SceneManager.drop(p);                                                                   // a cutscene seen through their eyes ends with the view
+        }
+        return was != null;
+    }
+
+    /** Everyone viewing {@code target}: they see its cutscenes with it ({@code SceneManager.followers}). */
+    public static List<ServerPlayer> watchers(ServerPlayer target) {
+        if (VIEWING.isEmpty()) return List.of();
+        var server = target.getServer();
+        List<ServerPlayer> out = new ArrayList<>();
+        if (server != null) for (var en : VIEWING.entrySet()) {
+            if (!en.getValue().equals(target.getUUID())) continue;
+            ServerPlayer v = server.getPlayerList().getPlayer(en.getKey());
+            if (v != null) out.add(v);
+        }
+        return out;
+    }
+
+    /** Tells the player {@code watched} that {@code viewer} has started ({@code on}) or stopped watching them. */
+    private static void tell(ServerPlayer viewer, UUID watched, boolean on) {
+        var server = viewer.getServer();
+        ServerPlayer w = server == null ? null : server.getPlayerList().getPlayer(watched);
+        if (w == null || w == viewer || w.hasDisconnected()) return;
+        String who = viewer.getGameProfile().getName();
+        w.sendSystemMessage(on ? Component.literal(who + " is watching you").withStyle(ChatFormatting.YELLOW)
+                : Component.literal(who + " left").withStyle(ChatFormatting.GRAY));
+        CineNetwork.send(w, new CineNetwork.Watchers(watchers(w).size()));
+    }
+
     private static String name(LivingEntity e) {
         return e.getName().getString();
     }
@@ -242,13 +297,20 @@ public final class BattleView {
     }
 
     private static void look(ServerPlayer p, LivingEntity target) {
-        if (p.level() != target.level()) p.teleportTo((ServerLevel) target.level(), target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
+        // the game moves a spectator's body to its camera on the server only; their client keeps it where it was, and only the chunk the camera is
+        // in is drawn there. Carried along (a few blocks behind at most), their client loads the world round the one they view.
+        // (the server puts the body at its camera every tick itself, so it is measured from where their client was last told it is)
+        Vec3 told = TOLD.get(p.getUUID());
+        if (p.level() != target.level() || told == null || told.distanceToSqr(target.position()) > FOLLOW * FOLLOW) {
+            p.teleportTo((ServerLevel) target.level(), target.getX(), target.getY(), target.getZ(), p.getYRot(), p.getXRot());
+            TOLD.put(p.getUUID(), target.position());
+        }
         if (p.getCamera() != target) p.setCamera(target);
     }
 
     /** Ends the view and puts {@code p} back where they were. */
     public static void end(ServerPlayer p, String why) {
-        boolean was = VIEWING.remove(p.getUUID()) != null;
+        boolean was = release(p);
         if (p.getPersistentData().contains(TICKET)) {
             p.setCamera(p);
             home(p);
@@ -267,7 +329,12 @@ public final class BattleView {
         if (server == null) return;
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(t.getString("dim"))));
         if (level == null) level = server.overworld();
-        p.teleportTo(level, t.getDouble("x"), t.getDouble("y"), t.getDouble("z"), t.getFloat("yaw"), t.getFloat("pitch"));
+        homing = p.getUUID();
+        try {
+            p.teleportTo(level, t.getDouble("x"), t.getDouble("y"), t.getDouble("z"), t.getFloat("yaw"), t.getFloat("pitch"));
+        } finally {
+            homing = null;
+        }
         GameType mode = GameType.byId(t.getInt("mode"));
         p.setGameMode(mode);
         if (mode.isCreative() || t.getBoolean("flying")) {
@@ -305,6 +372,7 @@ public final class BattleView {
             ServerPlayer p = server.getPlayerList().getPlayer(en.getKey());
             if (p == null) {
                 VIEWING.remove(en.getKey());
+                TOLD.remove(en.getKey());
                 continue;
             }
             try {
@@ -330,7 +398,7 @@ public final class BattleView {
      * back, the saved way home dropped. A dead player respawns at their spawn point, so there is nowhere to put them back.
      */
     private static void abort(ServerPlayer p) {
-        boolean was = VIEWING.remove(p.getUUID()) != null;
+        boolean was = release(p);
         p.setCamera(p);
         if (p.getPersistentData().contains(TICKET)) {
             GameType mode = GameType.byId(p.getPersistentData().getCompound(TICKET).getInt("mode"));
@@ -374,7 +442,7 @@ public final class BattleView {
             ServerPlayer v = server.getPlayerList().getPlayer(en.getKey());
             if (v != null) end(v, "The viewed player left");
         }
-        if (VIEWING.remove(p.getUUID()) != null || p.getPersistentData().contains(TICKET)) {
+        if (release(p) || p.getPersistentData().contains(TICKET)) {
             p.setCamera(p);
             home(p);
         }

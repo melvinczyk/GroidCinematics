@@ -65,6 +65,12 @@ SceneSpec.of(nether, "ignis_death", altar, yaw, 400).ticker(beats::tick).onEnd(r
 Config `config/cinematicengine-common.toml`: `range`, `ferry`, `ferryBeyond`. Groid World keeps its own `scenes.range`
 (`SceneManager.defaultRange`).
 
+Spectators watch scenes like anyone else in the audience (and vote on the skip), but are never ferried. A mod can name *followers*:
+`SceneManager.followers(player -> list)` gives, for a viewer, the players who see what they see; they join every scene that viewer
+watches, mid-way if need be, from wherever they are, and count toward its skip like any viewer. `SceneManager.drop(player)` takes one out
+of their scene at once (a following that ended). The scene camera hands the view back to whatever it was on before (Groid World's battle
+view: the viewed player), unless the server has moved it since. Groid World's battle view (`/view`) uses this.
+
 ## The camera and walls
 
 Non-free shots whose subject is walled off are turned round it, craned, then drawn in (`CineCamera.unblock`). New: every shot, free and exact

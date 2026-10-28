@@ -39,6 +39,22 @@ final class ViewShots {
         AutoShot.wait(3);
         AutoShot.step((mc, p) -> {
             AutoShot.grab(mc, "view_1b_swing.png");
+            // a Better Combat swing, as its packet plays it on the viewer's client: Player Animator's body in place of the vanilla hands
+            log("better combat swing played " + BcSwing.play(ViewClient.viewed()));
+            return true;
+        });
+        for (int f = 0; f < 4; f++) {
+            int k = f;
+            AutoShot.wait(3);
+            AutoShot.step((mc, p) -> {
+                var v = ViewClient.viewed();
+                log("swing frame " + k + ": hands drawn by Player Animator " + (v != null && com.groid.cinematics.view.client.ViewHands.animatorDraws(v))
+                        + (v == null ? "" : String.format(", body %.0f head %.0f yaw %.0f", v.yBodyRot, v.yHeadRot, v.getYRot())));
+                AutoShot.grab(mc, "view_1c_bettercombat_" + k + ".png");
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {
             ViewClient.nextAngle();
             return true;
         });
@@ -63,6 +79,55 @@ final class ViewShots {
             AutoShot.grab(mc, "view_4_home.png");
             return true;
         });
+        // the reference: the same Better Combat swing on the viewer's own body, as the viewed one sees it themselves
+        AutoShot.step((mc, p) -> {
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            log("reference swing played " + BcSwing.play(mc.player));
+            return true;
+        });
+        for (int f = 0; f < 4; f++) {
+            int k = f;
+            AutoShot.wait(3);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "view_1d_reference_" + k + ".png");
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {
+            p.getInventory().clearContent();
+            return true;
+        });
+        // a far view: the dummy 400 blocks off, the world round it must be drawn (not one chunk); nothing counts for the viewer's advancements
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid view dummy");
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp ViewDummy ~400 ~ ~");
+            return true;
+        });
+        AutoShot.wait(160);
+        AutoShot.step((mc, p) -> {
+            log("far view: viewing " + BattleView.viewing(p) + ", chunks drawn " + mc.levelRenderer.countRenderedChunks() + ", client body at "
+                    + String.format("%.0f %.0f", mc.player.getX(), mc.player.getZ()) + ", server body at " + String.format("%.0f %.0f", p.getX(), p.getZ()));
+            AutoShot.grab(mc, "view_6_far.png");
+            ViewClient.nextAngle();
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "view_6b_far_behind.png");
+            AutoShot.cmd(p, "view stop");
+            return true;
+        });
+        AutoShot.wait(40);
         // a mob's view: its one hand, no food or experience
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid view dummy mob");
@@ -108,5 +173,23 @@ final class ViewShots {
                     + ", camera is " + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY"));
             return true;
         });
+    }
+
+    /** Better Combat (compile only; class-loaded only when installed). */
+    private static final class BcSwing {
+        static boolean play(net.minecraft.world.entity.LivingEntity t) {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("bettercombat") || t == null) return false;
+            return Impl.play(t);
+        }
+
+        private static final class Impl {
+            static boolean play(net.minecraft.world.entity.LivingEntity t) {
+                if (!(t instanceof net.bettercombat.client.animation.PlayerAttackAnimatable a)) return false;
+                // the dummy never ticks, so no head turn reaches this client: its head is put where it looks, as a real player's is
+                t.yHeadRot = t.yHeadRotO = t.getYRot();
+                a.playAttackAnimation("bettercombat:one_handed_slash_horizontal_right", net.bettercombat.logic.AnimatedHand.MAIN_HAND, 14f, 0.5f);
+                return true;
+            }
+        }
     }
 }
