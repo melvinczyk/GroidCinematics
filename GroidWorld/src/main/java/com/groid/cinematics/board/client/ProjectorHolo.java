@@ -103,14 +103,13 @@ public final class ProjectorHolo {
         if (ch == null) {
             shimmer(g, "CHAMPION", X, 14, 0xC9B8FF, 0xFFFFFF, clock, 1);
             fit(g, "Unclaimed", X, 28, R - X, 2.5f, 0x8F86B8, false, clock);
-            text(g, "Solo a boss faster than anyone to take the crown.", X, 56, 0xC9B8FF, 1);
             ticker(g, now);
             flash(g, now);
             return;
         }
         // name and score, apart
         long since = crowned(ch);
-        shimmer(g, since > 0 ? "♛ CHAMPION · " + days(now, since) : "♛ CHAMPION", X, 9, 0xFFC21E, 0xFFF3C0, clock, 1);
+        shimmer(g, since > 0 ? "♛ CHAMPION   " + days(now, since) : "♛ CHAMPION", X, 9, 0xFFC21E, 0xFFF3C0, clock, 1);
         String sc = String.valueOf(ch.score());
         float sk = Math.min(2.5f, 40f / font.width(sc));
         int bw = 52, bx = R - bw;
@@ -189,37 +188,28 @@ public final class ProjectorHolo {
         fill(g, 8, TICK_Y - 3, W - 8, TICK_Y - 2, 0x3A2F78, 1);
         List<BoardFeed.Event> feed = BoardClient.data().feed();
         if (feed.isEmpty()) {
-            text(g, "No records yet. Solo a boss to set the first.", 10, TICK_Y + 2, 0x8F86B8, 1);
+            text(g, "No records yet", 10, TICK_Y + 2, 0x8F86B8, 1);
             return;
         }
-        StringBuilder sb = new StringBuilder();
-        List<int[]> spans = new java.util.ArrayList<>();                                               // {start, end, colour} of each tag
+        List<String> parts = new java.util.ArrayList<>();                                              // each entry in its colour: a record gold,
+        List<Integer> cols = new java.util.ArrayList<>();                                              // first blood red, a new champion bright gold
         for (int i = 0; i < Math.min(8, feed.size()); i++) {
             var e = feed.get(i);
-            String tag = switch (e.kind()) { case BoardFeed.FIRST -> "FIRST BLOOD"; case BoardFeed.CHAMPION -> "♛ NEW CHAMPION"; default -> "NEW RECORD"; };
-            int col = e.kind() == BoardFeed.FIRST ? 0xFF6E8A : 0xFFC21E;
-            spans.add(new int[]{sb.length(), sb.length() + tag.length(), col});
-            sb.append(tag).append("  ").append(e.who());
-            if (e.kind() == BoardFeed.RECORD) sb.append(" · ").append(name(e.boss())).append(" · ").append(clock(e.ms())).append(e.from().isEmpty() ? "" : " (took it from " + e.from() + ")");
-            else if (e.kind() == BoardFeed.FIRST) sb.append(" · ").append(name(e.boss()));
-            else if (!e.from().isEmpty()) sb.append(" took the crown from ").append(e.from());
-            sb.append("      ");
+            parts.add(switch (e.kind()) {
+                case BoardFeed.FIRST -> e.who() + "  " + name(e.boss());
+                case BoardFeed.CHAMPION -> "♛ " + e.who();
+                default -> e.who() + "  " + name(e.boss()) + "  " + clock(e.ms());
+            });
+            cols.add(e.kind() == BoardFeed.FIRST ? 0xFF3B4E : e.kind() == BoardFeed.CHAMPION ? 0xFFF3A0 : 0xFFC21E);
         }
-        String line = sb.toString();
-        int lw = font.width(line), span = W - 16;
+        String gap = "        ";
+        int lw = 0, span = W - 16;
+        for (String p : parts) lw += font.width(p + gap);
         float x = 8 + span - (now / 28f) % (lw + span);
-        int at = 0;
-        for (int[] sp : spans) {                                                                        // plain text, then the coloured tag, in turn
-            if (sp[0] > at) {
-                text(g, line.substring(at, sp[0]), x, TICK_Y + 2, 0xC9B8FF, 1);
-                x += font.width(line.substring(at, sp[0]));
-            }
-            String tag = line.substring(sp[0], sp[1]);
-            text(g, tag, x, TICK_Y + 2, sp[2], 1);
-            x += font.width(tag);
-            at = sp[1];
+        for (int i = 0; i < parts.size(); i++) {
+            text(g, parts.get(i), x, TICK_Y + 2, cols.get(i), 1);
+            x += font.width(parts.get(i) + gap);
         }
-        text(g, line.substring(at), x, TICK_Y + 2, 0xC9B8FF, 1);
         fill(g, 0, TICK_Y - 1, 8, TICK_Y + 12, 0x0B0918, 1);                                          // the ticker's ends, cut clean
         fill(g, W - 8, TICK_Y - 1, W, TICK_Y + 12, 0x0B0918, 1);
         fill(g, 3, TICK_Y - 1, 4, TICK_Y + 12, FRAME, 1);

@@ -87,17 +87,17 @@ under it. A column of light rises from its top and throws an opaque space-themed
 GUI's own fills and font into a texture once a frame while a projector is in view, drawn from 128 blocks). Sneak and right-click the block
 (anything in hand) to step its size: 5×3, 7×4, 9×5 (the default) or 12×7 blocks, kept on the block and seen by everyone. The page: the
 champion's name and score apart (the name shrinks to fit), records, solos, kills and first blood in a box each, the three chasing them with
-how far behind each is, and a ticker of the newest records, first kills and crowns (`BoardFeed`). The champion (rank 1, once they hold a
-record) stands in the screen's left column, scaled to the screen, in the gear they last wore (`BoardGear`, taken from everyone online every
-5 s and at logout; someone not seen since is read once from their player file), drawn by the game's player renderer; their head turns toward
-whoever comes close.
+how far behind each is, and a ticker of the newest entries (`BoardFeed`: a record in gold, first blood red, a new champion bright gold). The champion (rank 1, once they hold a
+record) stands still in the screen's left column, scaled to the screen, in the gear they last wore (`BoardGear`, taken from everyone online
+every 5 s and at logout; someone not seen since is read once from their player file), drawn by the game's player renderer.
 
-Right-click the block or the screen to open it (`ProjectorScreen`), four tabs. Standings: everyone in fixed columns (score, records, solos,
-first kills, kills; re-ranked by the tier filter), your row pinned at the foot, your rivals (just above and below you, with the gap) and the
-records closest to your reach (soloed but not fastest, smallest gap first, then killed bosses nobody has soloed). Bosses: every boss of the
+Right-click the block or the screen to open it (`ProjectorScreen`), four tabs and as few words as it can. Standings: everyone in fixed
+columns (score, records, solos, first kills, kills; re-ranked by the tier filter), your row pinned at the foot. Bosses: every boss of the
 filter in wide 4×2 tiles drawn as itself (`BossModels`: a client-only copy of the mob, never added to the level); one nobody has killed is a
-silhouette named ??? everywhere, its tooltip and page too. Records: the feed. You: your own page. A boss opens to its record, first blood,
-kills, abandoned fights, fastest kill and everyone who has soloed it; a player to their statue, numbers, badges and the records they hold.
+silhouette named ??? everywhere, its tooltip and page too. Records: the feed (first blood red, a new champion shining gold; dates as "Sep 30,
+2026"). You: your own page. A boss's or a player's page fills the panel alone: a boss, its record, first blood, kills, abandoned fights,
+fastest kill and everyone who has soloed it; a player, their statue, numbers, badges and the records they hold. Toasts carry no more words
+than they need and are as wide as them.
 The space theme (`SpaceFx`) is ported from Immersive Screens (MIT; its sprites and licence are in `textures/gui/space/`), so the pack does
 not need that mod. A boss whose mod cannot be made or drawn outside the world is logged once and shown as a question mark.
 

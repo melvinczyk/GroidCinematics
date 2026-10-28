@@ -12,14 +12,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /**
- * The projector's screen size (sneak and right-click to step it; saved and sent to everyone). The champion's head turn is kept here, client
- * side, so it eases.
+ * The projector's screen size (sneak and right-click to step it; saved and sent to everyone).
  */
 public class BulletinEntity extends BlockEntity {
     /** The screen's width in blocks at each size; its height is 5/9 of that ({@code ProjectorHolo}'s 9:5 page). */
     public static final float[] WIDTH = {5, 7, 9, 12};
     public static final int DEFAULT = 2;
-    public float headYaw, headPitch;
     private int size = DEFAULT;
 
     public BulletinEntity(BlockPos pos, BlockState state) {

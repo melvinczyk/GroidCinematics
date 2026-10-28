@@ -63,8 +63,8 @@ final class ProjectorShots {
         AutoShot.step((mc, p) -> {
             mc.options.hideGui = false;
             BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.FLASH, "", "", ""));
-            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.PACE, "RECORD PACE", "Wither at 50% · 0:12 ahead of Zerobarbecue117", "minecraft:wither"));
-            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.FELL, "YOUR RECORD FELL", "Pebblez took The Warden · -16", "minecraft:warden"));
+            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.PACE, "RECORD PACE", "Wither 50%   0:12 ahead", "minecraft:wither"));
+            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.FELL, "YOUR RECORD FELL", "Pebblez took The Warden   -16", "minecraft:warden"));
             return true;
         });
         AutoShot.wait(6);
