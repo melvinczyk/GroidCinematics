@@ -191,6 +191,12 @@ public final class BossReset {
         return true;
     }
 
+    /** A boss of a registered kind put back as it first loaded (its own reset, stats, full health); false when it is not one, or its reset refused. */
+    public static boolean resetKnown(Entity e) {
+        Kind k = kindOf(e);
+        return k != null && resetOne(k, e);
+    }
+
     /** Its state as it first loaded put back (where it stood and which way it faced, sleep, pose, the mod's own flags), but not its stats or effects. */
     private static void restore(Entity e) {
         CompoundTag tag = e.getPersistentData();

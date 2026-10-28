@@ -17,7 +17,7 @@ import java.util.Locale;
  * What the Wisp knows of how far a player has come. It keeps the bosses the player has felled (by group, on the player, so it survives a restart) and, asked "who's next" or
  * "what's left", it never names one: it lets slip one small thing it has heard, in its own voice, from the lore bible's own descriptions of that boss, or a plain word about
  * its rank where the bible says nothing. Asked how many minibosses or bosses the player has beaten, or which are left, it reads the pack's own live tables
- * (kubejs/server_scripts/boss_rewards.js and kubejs/exported/boss_kills.json, straight from the game directory, never bundled) and answers in counts; asked "list them" right
+ * (the groid boss tags and the boss ledger, boss.BossRoster and boss.BossLedger) and answers in counts; asked "list them" right
  * after, the whole list goes to their chat, one line per rank. The ranks are the pack's tiers (Lesser 1 ... Mythic 5; tier 0 is a miniboss).
  */
 final class WispProgress {
@@ -85,42 +85,25 @@ final class WispProgress {
     private WispProgress() {}
 
     // ------------------------------------------------------------------ the pack's own boss list and what each player has killed
-    // Both are the pack's own live files, read from the game directory (beside the mods folder) because the pack always writes them and may add bosses at any
-    // time, so they are never copied into resources: kubejs/server_scripts/boss_rewards.js holds the boss and miniboss tables (id, tier; the trailing comment is
-    // the display name), and kubejs/exported/boss_kills.json holds what each player has felled. The full registry ids a player has beaten are kept on them.
+    // The boss list is the pack's datapack tags (boss.BossRoster: groid:bosses_tier1..5, groid:minibosses), and what each player has felled is the boss
+    // ledger (boss.BossLedger). The full registry ids a player has beaten are kept on them.
 
     record Entry(String id, String name, int tier) {}
 
     private static final String BEATEN = "GroidWispBeaten", SYNCED = "GroidWispBeatenSync";
     private static java.util.Map<String, Entry> roster;
-    private static java.util.Map<String, List<String>> kills;
-    /** The pack's export was read at least once this session (even if this player is not in it): until then a player's one-time merge is left unspent. */
+    /** The ledger was read at least once this session (even if this player is not in it): until then a player's one-time merge is left unspent. */
     private static boolean exportSeen;
 
-    /** The pack's own boss and miniboss tables (kubejs/server_scripts/boss_rewards.js): {@code 'id': tier, // name}. Tier 0 is a miniboss. */
+    /** Every boss and miniboss in the pack's tags (a form that dies into the next one is not a boss of its own). Tier 0 is a miniboss. */
     static synchronized java.util.Map<String, Entry> roster() {
-        if (roster != null) return roster;
+        if (roster != null && !roster.isEmpty()) return roster;
         roster = new java.util.LinkedHashMap<>();
-        java.nio.file.Path dir = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("server_scripts");
-        java.nio.file.Path f = dir.resolve("a_boss_roster.js");                                           // the roster's own file; older packs kept the tables in boss_rewards.js
-        if (!java.nio.file.Files.exists(f)) f = dir.resolve("boss_rewards.js");
-        try {
-            String js = java.nio.file.Files.readString(f, java.nio.charset.StandardCharsets.UTF_8);
-            var pat = java.util.regex.Pattern.compile("'([^']+)'\\s*:\\s*(\\d+)");                        // 'mod:entity': tier,
-            for (String table : new String[]{"BOSSES", "MINIBOSSES"}) {
-                int at = js.indexOf("var " + table + " = {");
-                if (at < 0) continue;
-                int end = js.indexOf("\n}", at);
-                for (String ln : js.substring(at, end < 0 ? js.length() : end).split("\\R")) {
-                    var m = pat.matcher(ln);
-                    if (!m.find()) continue;
-                    String id = m.group(1), name = "";
-                    int c = ln.indexOf("//");
-                    if (c >= 0) name = ln.substring(c + 2).replaceFirst("^\\s*\\*?\\s*", "").trim();      // the display name is the trailing comment
-                    roster.put(id, new Entry(id, name.isEmpty() ? pretty(id) : name, Integer.parseInt(m.group(2))));
-                }
-            }
-        } catch (Exception ignored) {}                                                                   // no pack files yet: it knows of no bosses
+        for (String id : com.groid.cinematics.boss.BossRoster.ids()) {
+            var t = com.groid.cinematics.boss.BossRoster.type(id);
+            if (t != null && t.is(com.groid.cinematics.boss.BossRoster.PHASES)) continue;
+            roster.put(id, new Entry(id, com.groid.cinematics.boss.BossRoster.name(id), com.groid.cinematics.boss.BossRoster.tier(id)));
+        }
         return roster;
     }
 
@@ -146,26 +129,15 @@ final class WispProgress {
         return e != null && e.tier > 0;
     }
 
-    /**
-     * The pack's live export of what every player has felled (kubejs/exported/boss_kills.json, beside the mods folder): {name: {uuid, minibosses:{id:{...}}, bosses:{id:{...}}}}.
-     * Read from the game directory rather than bundled, because the pack always writes it and can add bosses and minibosses at any time, so it is the one unambiguous record.
-     */
-    private static synchronized java.util.Map<String, List<String>> kills() {
-        if (kills != null) return kills;
-        kills = new java.util.HashMap<>();
-        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("exported").resolve("boss_kills.json");
-        try (var in = java.nio.file.Files.newInputStream(f)) {
-            for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
-                var rec = e.getValue().getAsJsonObject();
-                List<String> ids = new ArrayList<>();
-                for (String section : new String[]{"minibosses", "bosses"})                                   // both count as felled; the roster's tier tells them apart
-                    if (rec.has(section) && rec.get(section).isJsonObject())
-                        for (var m : rec.getAsJsonObject(section).entrySet()) ids.add(m.getKey());
-                kills.put(rec.has("uuid") ? rec.get("uuid").getAsString() : e.getKey(), ids);
-            }
-            exportSeen = true;
-        } catch (Exception ignored) {}                                                                   // no export yet: they have felled nothing the pack knows of
-        return kills;
+    /** What every player has felled (killed or helped kill), by uuid, from the boss ledger. */
+    private static java.util.Map<String, List<String>> kills() {
+        java.util.Map<String, List<String>> out = new java.util.HashMap<>();
+        var sum = com.groid.cinematics.boss.BossFights.ledger().summary(com.groid.cinematics.boss.BossFights.CATALOGUE);
+        for (var b : sum.bosses().values())
+            for (var e : b.players.entrySet())
+                if (e.getValue().kills > 0 || e.getValue().assists > 0) out.computeIfAbsent(e.getKey().toString(), k -> new ArrayList<>()).add(b.id);
+        exportSeen = true;
+        return out;
     }
 
     private static boolean beaten(ServerPlayer p, String id) {

@@ -11,12 +11,12 @@ import java.util.List;
  * that is already spawned: AttributeSetter's base values for it (its own API, setter by setter) and Auto Leveling's bonus for the level it
  * already has. Both mods are optional and reached by reflection; absent, or changed in a way that breaks this, it does nothing and says so once.
  */
-final class BossStats {
+public final class BossStats {
     private static boolean warned;
 
     private BossStats() {}
 
-    static void reapply(LivingEntity e) {
+    public static void reapply(LivingEntity e) {
         try {
             Class<?> api = Class.forName("com.httpedro.attributesetter.AttributeSetterAPI");
             Method entries = api.getMethod("getEntriesFor", LivingEntity.class);

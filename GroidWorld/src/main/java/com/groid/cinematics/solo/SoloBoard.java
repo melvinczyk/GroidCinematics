@@ -1,9 +1,12 @@
 package com.groid.cinematics.solo;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.groid.cine.scene.SceneManager;
 import com.groid.cinematics.CineConfig;
+import com.groid.cinematics.boss.BossFights;
+import com.groid.cinematics.boss.BossLedger;
+import com.groid.cinematics.boss.BossRules;
+import com.groid.cinematics.boss.Fight;
 import com.groid.cinematics.core.net.CineNetwork;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
@@ -12,11 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.loading.FMLPaths;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -32,128 +31,79 @@ import net.minecraft.network.chat.Component;
 import java.util.UUID;
 
 /**
- * Who has soloed which boss: the finisher of a fight who also dealt at least 95% of its damage, read from the pack's fight log
- * (kubejs/exported/boss_fights.json by default, {@code soloFile} in the config; boss_kills.json beside it gives each name's uuid).
- * A player near such a boss while it is being fought (boss_rewards.js stamps {@code groid_last_hit} on it) is sent the list, fastest solo
- * first, when the fight starts and again when it ends or they leave; the client slides it in top left for a few seconds ({@code SoloHud}).
- * A new fastest solo is announced to everyone (and the player it was taken from). A fight newly logged tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
- * ({@code FightResultHud}), and gives each fighter the boss's trophy ({@code trophy/TrophyRewards}). boss_rewards.js awards the Soloist's
- * Sigil by the same rule.
+ * Who has soloed which boss, and everyone's record against each: read from the boss ledger ({@code boss.BossLedger}, kept by
+ * {@code boss.BossFights}). A solo is the finisher dealing at least 95% of the fight's damage ({@code boss.BossRules}).
+ * A player near a boss while it is being fought is sent the list, fastest solo first, when the fight starts and again when it ends or they
+ * leave; the client slides it in top left for a few seconds ({@code SoloHud}). A new fastest solo is announced to everyone (and the player it was
+ * taken from). A fight just ended tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
+ * ({@code FightResultHud}); its trophies are handed out by {@code trophy/TrophyRewards}.
  */
 public final class SoloBoard {
     private static final int RANGE = 48;
-    /** Fixed: a solo is 95% of the fight's damage (boss_rewards.js SOLO_SHARE is the same). */
-    public static final double SHARE = 0.95;
-    /** A boss not hit for this long is no longer being fought. */
-    private static final long QUIET_MS = 30_000;
+    /** A solo is 95% of the fight's damage. */
+    public static final double SHARE = BossRules.SOLO;
     /** Seconds the list holds on screen at a fight's start and at its end. */
     private static final int HOLD_START = 8, HOLD_END = 6;
-    /** Ticks after a fight is logged before its result shows, and after the last cutscene ends. */
+    /** Ticks after a fight ends before its result shows, and after the last cutscene ends. */
     private static final int RESULT_DELAY = 100, AFTER_SCENE = 40;
     private static final Map<String, List<String>> SOLOS = new HashMap<>();
-    /** Per boss, each soloist's fastest solo in ms (durationMs, or durationSeconds from older entries); absent when no solo was timed. */
+    /** Per boss, each soloist's fastest timed solo in ms; absent when no solo was timed. */
     private static final Map<String, Map<String, Long>> BEST = new HashMap<>();
     private static final Map<String, UUID> UUIDS = new HashMap<>();
-    /** Per boss, each fighter's fastest fight (solo or not) in ms, and their kills (boss_kills.json): a trophy's stats. */
+    /** Per boss, each fighter's fastest fight (solo or not) in ms, and their kills: a trophy's stats. */
     private static final Map<String, Map<String, Long>> FASTEST = new HashMap<>();
     private static final Map<String, Map<String, Integer>> KILLS = new HashMap<>();
     private static final Map<UUID, String> FIGHT = new HashMap<>();
-    /** Fights already seen in the log; the first read only fills it, so a restart never replays old results. */
-    private static final Set<String> SEEN = new HashSet<>();
     private static final List<Pending> PENDING = new ArrayList<>();
-    private static boolean primed;
     private static long stamp = -1;
+    private static BossLedger seen;
 
     private record Pending(String name, CineNetwork.FightResult msg, long[] ready) {}
 
     private SoloBoard() {}
 
-    private static Path file() {
-        return FMLPaths.GAMEDIR.get().resolve(CineConfig.SOLO_FILE.get());
-    }
-
-    /** Reread when the file changed (the pack rewrites it on every boss death). */
+    /** Rebuilt whenever the ledger changes. */
     private static synchronized void load(MinecraftServer server) {
-        long tick = server.getTickCount();
-        Path f = file();
-        long t;
-        try { t = Files.getLastModifiedTime(f).toMillis() ^ Files.size(f); } catch (Exception e) { t = -2; }
-        if (t == stamp) return;
-        stamp = t;
+        BossLedger l = BossFights.ledger();
+        if (l == seen && l.version() == stamp) return;
+        seen = l;
+        stamp = l.version();
         SOLOS.clear();
         BEST.clear();
         UUIDS.clear();
         FASTEST.clear();
         KILLS.clear();
-        try {
-            JsonObject all = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
-            for (var boss : all.entrySet()) {
-                if (!boss.getValue().isJsonArray()) continue;
-                Set<String> names = new LinkedHashSet<>();
-                Map<String, Long> best = new HashMap<>();
-                int i = 0;
-                for (var fight : boss.getValue().getAsJsonArray()) {
-                    JsonObject o = fight.getAsJsonObject();
-                    String key = boss.getKey() + "|" + (o.has("time") ? o.get("time").getAsString() : "#" + i);
-                    i++;
-                    if (SEEN.add(key) && primed) {
-                        queue(server, boss.getKey(), o, tick, FASTEST.getOrDefault(boss.getKey(), Map.of()), best);
-                        com.groid.cinematics.trophy.TrophyRewards.award(server, boss.getKey(), o);
-                    }
-                    long took = ms(o);
-                    if (took >= 0 && o.has("participants"))
-                        for (String n : o.getAsJsonObject("participants").keySet()) FASTEST.computeIfAbsent(boss.getKey(), k -> new HashMap<>()).merge(n, took, Math::min);
-                    if (!o.has("finisher") || o.get("finisher").isJsonNull() || !o.has("participants")) continue;
-                    String fin = o.get("finisher").getAsString();
-                    JsonObject p = o.getAsJsonObject("participants");
-                    if (!p.has(fin) || p.getAsJsonObject(fin).get("share").getAsDouble() < SHARE) continue;
-                    names.add(fin);
-                    long ms = ms(o);
-                    if (ms >= 0) best.merge(fin, ms, Math::min);
-                }
-                if (!names.isEmpty()) {
-                    List<String> ranked = new ArrayList<>(names);
-                    ranked.sort(Comparator.comparingLong(n -> best.getOrDefault(n, Long.MAX_VALUE)));    // fastest first, untimed last
-                    SOLOS.put(boss.getKey(), ranked);
-                    BEST.put(boss.getKey(), best);
-                }
+        for (BossLedger.BossSum b : l.summary(BossFights.CATALOGUE).bosses().values()) {
+            for (var e : b.players.entrySet()) {
+                String n = l.name(e.getKey());
+                BossLedger.Record r = e.getValue();
+                UUIDS.put(n, e.getKey());
+                KILLS.computeIfAbsent(b.id, k -> new HashMap<>()).put(n, r.kills);
+                if (r.best >= 0) FASTEST.computeIfAbsent(b.id, k -> new HashMap<>()).put(n, r.best);
+                if (r.solo >= 0 && r.solo != Long.MAX_VALUE) BEST.computeIfAbsent(b.id, k -> new HashMap<>()).put(n, r.solo);
             }
-        } catch (Exception ex) {
-            stamp = -3;                                                                                  // missing or half written: read again next time
+            List<String> solos = b.soloists().stream().map(l::name).toList();
+            if (!solos.isEmpty()) SOLOS.put(b.id, solos);
         }
-        primed = true;
-        try {
-            JsonObject kills = JsonParser.parseString(Files.readString(f.resolveSibling("boss_kills.json"), StandardCharsets.UTF_8)).getAsJsonObject();
-            for (var e : kills.entrySet()) {
-                if (!e.getValue().isJsonObject()) continue;
-                JsonObject who = e.getValue().getAsJsonObject();
-                if (who.has("uuid"))
-                    try { UUIDS.put(e.getKey(), UUID.fromString(who.get("uuid").getAsString())); } catch (Exception ignored) {}
-                for (String group : new String[]{"bosses", "minibosses"})
-                    if (who.has(group) && who.get(group).isJsonObject())
-                        for (var b : who.getAsJsonObject(group).entrySet())
-                            if (b.getValue().isJsonObject() && b.getValue().getAsJsonObject().has("kills"))
-                                KILLS.computeIfAbsent(b.getKey(), k -> new HashMap<>()).put(e.getKey(), b.getValue().getAsJsonObject().get("kills").getAsInt());
-            }
-        } catch (Exception ignored) {}
     }
 
-    /** A newly logged fight: each fighter's result, held until the delay and their cutscenes are over. */
-    private static void queue(MinecraftServer server, String boss, JsonObject o, long tick, Map<String, Long> before, Map<String, Long> soloBest) {
-        if (!o.has("participants")) return;
-        JsonObject p = o.getAsJsonObject("participants");
-        String fin = o.has("finisher") && !o.get("finisher").isJsonNull() ? o.get("finisher").getAsString() : "";
-        int fighters = p.size();
-        for (var e : p.entrySet()) {
-            float share = (float) e.getValue().getAsJsonObject().get("share").getAsDouble();
-            boolean solo = e.getKey().equals(fin) && share >= SHARE;
-            long took = ms(o), prior = before.getOrDefault(e.getKey(), -1L);
-            long saved = took >= 0 && prior > took ? prior - took : -1;                                  // a better time than their last best
-            if (solo && took >= 0 && record(server, boss, e.getKey(), took, soloBest)) saved = -1;                // a record is announced instead of a personal best
+    /** A fight just ended (before the ledger has it): each fighter's result, held until the delay and their cutscenes are over; a record or personal best announced. */
+    public static void newFight(MinecraftServer server, Fight f) {
+        load(server);
+        long tick = server.getTickCount();
+        Map<String, Long> before = FASTEST.getOrDefault(f.boss, Map.of()), soloBest = BEST.getOrDefault(f.boss, Map.of());
+        List<Fight.Hit> fighters = BossRules.fighters(f);
+        boolean soloed = BossRules.solo(f);
+        for (Fight.Hit h : fighters) {
+            float share = (float) BossRules.share(f, h);
+            boolean solo = soloed && h.name.equals(f.finisher);
+            long took = f.ms(), prior = before.getOrDefault(h.name, -1L);
+            long saved = took > 0 && prior > took ? prior - took : -1;                                    // a better time than their last best
+            if (solo && took > 0 && record(server, f.boss, h.name, took, soloBest)) saved = -1;              // a record is announced instead of a personal best
             if (saved > 0)
-                server.getPlayerList().broadcastSystemMessage(Component.literal(e.getKey() + " set a new personal best against " + Trophies.bossName(boss) + ": "
+                server.getPlayerList().broadcastSystemMessage(Component.literal(h.name + " set a new personal best against " + Trophies.bossName(f.boss) + ": "
                         + time(took) + " (-" + time(saved) + ")").withStyle(ChatFormatting.GOLD), false);
-            PENDING.add(new Pending(e.getKey(), new CineNetwork.FightResult(boss, took, share, fighters, solo, saved), new long[]{tick + RESULT_DELAY}));
+            PENDING.add(new Pending(h.name, new CineNetwork.FightResult(f.boss, took, share, fighters.size(), solo, saved), new long[]{tick + RESULT_DELAY}));
         }
     }
 
@@ -269,10 +219,10 @@ public final class SoloBoard {
         return best;
     }
 
-    /** Bumped each time the fight log is reread, so a listener knows when its copy is stale. */
+    /** Changes each time the ledger does (and with a new ledger after a restart), so a listener knows when its copy is stale. */
     public static synchronized long version(MinecraftServer s) {
         load(s);
-        return stamp;
+        return ((long) System.identityHashCode(seen) << 32) ^ stamp;
     }
 
     /**

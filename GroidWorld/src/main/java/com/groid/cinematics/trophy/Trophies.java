@@ -78,6 +78,7 @@ public final class Trophies {
         TrophySoloLoot.register(bus);
         bus.addListener(Trophies::tab);
         MinecraftForge.EVENT_BUS.register(TrophyRewards.class);
+        MinecraftForge.EVENT_BUS.register(TrophyHeads.class);
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.trophy.client.TrophyClient.init(bus));
     }
 
