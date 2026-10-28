@@ -43,16 +43,18 @@ public final class SoloHud {
     private static List<String> names = List.of();
     private static List<UUID> ids = List.of();
     private static List<Long> times = List.of();
+    private static boolean soloed = true;
     private static int hold, age = -1;
 
     private SoloHud() {}
 
-    public static void set(String boss, List<String> n, List<UUID> u, List<Long> t, int seconds) {
+    public static void set(String boss, List<String> n, List<UUID> u, List<Long> t, int seconds, boolean solo) {
+        soloed = solo;
         names = n;
         ids = u;
         times = t;
         hold = seconds * 20;
-        age = n.isEmpty() ? -1 : 0;
+        age = 0;
         for (int i = 0; i < n.size(); i++) skin(u.get(i), n.get(i));                                   // start the fetches while it slides in
     }
 
@@ -103,13 +105,14 @@ public final class SoloHud {
 
     private static void draw(GuiGraphics g, float partial) {
         Minecraft mc = Minecraft.getInstance();
-        if (age < 0 || names.isEmpty() || mc.player == null || mc.options.hideGui || ClientScenes.running() || !CineConfig.SOLO_HUD.get()) return;
+        if (age < 0 || mc.player == null || mc.options.hideGui || ClientScenes.running() || !CineConfig.SOLO_HUD.get()) return;
         float t = age + partial;
         float clock = mc.player.tickCount + partial;
         Font font = mc.font;
+        String title = names.isEmpty() ? "No clears yet" : soloed ? "Soloed by" : "Fastest fights";
         int shown = Math.min(names.size(), ROWS);
         int nameX = 6 + 8 + 14;
-        int col = nameX + font.width("Soloed by");
+        int col = nameX + font.width(title);
         for (int i = 0; i < shown; i++) col = Math.max(col, nameX + font.width(Component.literal(names.get(i)).withStyle(ChatFormatting.BOLD)));
         col += 12;
         int width = col + font.width(Component.literal("00:00:000").withStyle(ChatFormatting.BOLD)) + 8;
@@ -117,8 +120,8 @@ public final class SoloHud {
         int bottom = 18 + shown * ROW_H + (names.size() > ROWS ? 12 : 0) + 2;
         row(g, t, 0, width, () -> {
             fade(g, 2, 2, width + 20, bottom, 0x000000, 150);                                         // dark underlay: the colors hold on any sky
-            g.drawString(font, "Soloed by", nameX, 6, 0xFFD24A, true);
-            g.drawString(font, "Best time", c, 6, 0xFFD24A, true);
+            g.drawString(font, title, nameX, 6, 0xFFD24A, true);
+            if (!names.isEmpty()) g.drawString(font, "Best time", c, 6, 0xFFD24A, true);
         });
         int y = 18;
         for (int i = 0; i < shown; i++) {

@@ -74,17 +74,19 @@ public final class FightResultHud {
             centered(g, font, boss, cx, y + 20, 0xFFFFFF, a);
             String stats = "Time " + time + (share != null ? "   Damage " + share : "");
             centered(g, font, stats, cx, y + 32, 0xFFE7A0, a);
+            if (cur.saved() > 0) centered(g, font, "NEW PERSONAL BEST  -" + SoloHud.time(cur.saved()), cx, y + 44, 0x6BFF8A, a);
         } else {
             int y = h / 4;
             float rise = (1 - SoloHud.backOut(in)) * 8;
             g.pose().pushPose();
             g.pose().translate(0, rise, 0);
             int width = Math.max(font.width(boss + " defeated"), 120) + 20;
-            int rows = share != null ? 3 : 2;
+            int rows = (share != null ? 3 : 2) + (cur.saved() > 0 ? 1 : 0);
             g.fill(cx - width / 2, y - 5, cx + width / 2, y + rows * 12 + 3, (a * 100 / 255) << 24);
             centered(g, font, boss + " defeated", cx, y, 0xFFFFFF, a);
             pair(g, font, "Fight time", time, cx, y + 12, a);
             if (share != null) pair(g, font, "Damage dealt", share, cx, y + 24, a);
+            if (cur.saved() > 0) centered(g, font, "NEW PERSONAL BEST  -" + SoloHud.time(cur.saved()), cx, y + (share != null ? 36 : 24), 0x6BFF8A, a);
             g.pose().popPose();
         }
     }
