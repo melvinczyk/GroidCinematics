@@ -57,7 +57,7 @@ Edit a row by hand for sound, particles, tier, name or head, then `python3 tools
    - Its body changes (other bones in the same rig: Ashlord's skull, Helvar's blue skull, the Paladin's Orion head, Dagonzilla's
      evolved head): `python3 tools/gen_trophies.py body <id> --geo|--java|--citadel ... --tex ... --part <bone>`, noted in
      `trophy_solos.txt`. `--hide <bone>` drops bones the phase does not show (Helvar's helmet), `--rot <bone>:<axis>:<deg>` sets a
-     bone modelled open to its idle angle (Ashlord's jaw), `--tex a+b` lays a glow or eyes texture over the body's.
+     bone modelled open to its idle angle (Ashlord's jaw; in Blockbench's angles, which flip a geo rig's y and z), `--tex a+b` lays a glow or eyes texture over the body's.
    - Nothing changes (the Ender Dragon): no solo look; the solo trophy is the same statue, gilded.
 4. `./gradlew runClient -Pautoshot=trophies` and look at `run/screenshots/trophies_solo_<id>.png` (every trophy, plain and solo).
 
