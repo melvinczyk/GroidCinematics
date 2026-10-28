@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** A trophy's stats, top right for a few seconds: each player's face, name, kills, fastest fight and solo time; soloists first, in gold. */
+/** A trophy's stats, top left for a few seconds: each player's face, name, kills, fastest fight and solo time; soloists first, in gold. */
 public final class TrophyStatsHud {
     private static final int IN = 8, HOLD = 160, OUT = 10, ROW_H = 12;
     private static CineNetwork.BossStats cur;
@@ -43,7 +43,7 @@ public final class TrophyStatsHud {
         int width = Math.max(cSolo + font.width("00:00:000") + 8, font.width(Component.literal(boss).withStyle(ChatFormatting.BOLD)) + 16);
         int rows = cur.rows().size() + (cur.total() > cur.rows().size() ? 1 : 0);
         int height = 30 + Math.max(rows, 1) * ROW_H + 4;
-        int x0 = w - 4 - (int) (width * in * (1 - out * out));
+        int x0 = 4 - width + (int) (width * in * (1 - out * out));
         g.pose().pushPose();
         g.pose().translate(x0, 4, 0);
         g.fill(0, 0, width, height, 0xB0101014);
