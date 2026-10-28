@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.bfb.helvar;
 
 import com.groid.cinematics.CineConfig;
-import com.groid.cinematics.compat.bark.BarkDirector;
 import com.groid.cinematics.helvar.army.HostEntities;
 import com.groid.cinematics.helvar.army.SoulBlows;
 import com.groid.cinematics.helvar.army.SoulFx;
@@ -339,7 +338,6 @@ public final class HelvarFight {
         }
         level.playSound(null, h.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.5F);
         level.playSound(null, h.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 3F, 0.5F);
-        BarkDirector.cue(h, "f_candles");
         return 30;
     }
 
@@ -417,7 +415,6 @@ public final class HelvarFight {
         }
         if (made == 0) return 0;
         level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3F, 0.6F);
-        BarkDirector.cue(h, "c_rise1");                       // "Rise."
         return 36;
     }
 
@@ -448,7 +445,6 @@ public final class HelvarFight {
         }
         if (made == 0) return 0;
         level.playSound(null, h.blockPosition(), SoundEvents.RAID_HORN.get(), SoundSource.HOSTILE, 2F, 0.6F);
-        BarkDirector.cue(h, "c_rise1");
         return 30;
     }
 
@@ -471,7 +467,6 @@ public final class HelvarFight {
             level.addFreshEntity(m);
             f.adds.add(m.getUUID());
             SoulFx.spawn(level, SoulFx.RISE, m.position(), 16, 1, 0, 0);
-            if (p.ready != null) BarkDirector.cue(h, "f_kept");
         }
     }
 
@@ -496,7 +491,6 @@ public final class HelvarFight {
             f.nextBanner = level.getGameTime() + 20 * 20;
             return 0;
         }
-        BarkDirector.cue(h, "f_banner");
         return 24;
     }
 
@@ -551,7 +545,6 @@ public final class HelvarFight {
         for (ServerPlayer p : seen) SoulFx.stream(level, p, h, GRAB_WIND);
         SoulFx.follow(level, SoulFx.VORTEX, h, GRAB_WIND, 1, 0);
         level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3F, 0.6F);
-        BarkDirector.cue(h, "hold");                          // "Hold still."
         return GRAB_WIND;
     }
 

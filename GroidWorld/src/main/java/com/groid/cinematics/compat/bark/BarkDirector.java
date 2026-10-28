@@ -24,7 +24,7 @@ import java.util.WeakHashMap;
 
 /**
  * The bosses' voices in the fight itself (the cutscenes have theirs): a short line when a blow lands on one, now and then while it fights,
- * when a player falls to it, and as it nears its end. Bosses are known by class name, so none of their mods is needed to load this.
+ * when a player falls to it, and as it nears its end. Bosses are known by class name, so none of their mods is needed to load this. Helvar is not here: he is silent in his fight.
  * Lines are {@code voice.<bank>.b_<kind><n>} (tools/gen_voice.py BARKS); it never speaks over a scene, and never twice in a few seconds.
  */
 public final class BarkDirector {
@@ -32,7 +32,6 @@ public final class BarkDirector {
 
     private static final Map<String, Boss> BOSSES = Map.of(
             "Ignis_Entity", new Boss("ignis", 3, 4, 3, 2),
-            "UnderworldKnightEntity", new Boss("helvar", 3, 4, 3, 2),
             "Scylla_Entity", new Boss("scylla", 3, 4, 3, 2),
             "Maledictus_Entity", new Boss("maledictus", 3, 4, 3, 2),
             "AzazelEntity", new Boss("azazel", 3, 4, 3, 2),
