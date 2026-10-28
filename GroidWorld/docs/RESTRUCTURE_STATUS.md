@@ -1,0 +1,89 @@
+# Restructure status (2026-10-16)
+
+Goal: make the codebase (~450 classes, ~92k lines) easy for agents and new work to read: remove dead code, group packages by domain,
+cut operator command sprawl, and keep behaviour identical. **The modid stays `groidcinematics`.** Renaming it would delete items and entities from existing worlds (see the end of this doc).
+
+## Done
+
+### Pass 1 (branch `claude/restructure`, merged in 0.66.0)
+1. **Class-level dead code.** Removed `ScyllaRig`, `HelvarPoses` and 14 tracked sync-conflict copies (`X 2.*`).
+2. **Refactor safety net** (`./gradlew test`, JUnit 5).
+   - `WispGoldenTest`: snapshots of every `tools/wisp_*_cases.txt` runner, plus every case sentence (~3000) through `WispTalk.parse`, `WispHearing.pick` and 9 readers.
+   - `LiteralsTest`: pins every string literal in `GroidWorld/src/main/java` (registry IDs, NBT/SavedData keys, commands, resource paths, lang keys, dialogue), and checks every `com.groid.cinematics.*` class name written in a string still exists.
+   - Snapshots live in `GroidWorld/src/test/resources/golden/`. Re-record with `./gradlew test "-Pgolden.update"` (quote it in PowerShell) **only after a deliberate behaviour change**.
+   - Not covered: scenes, rendering, entities and boss fights. Check those with `./gradlew runClient -Pautoshot=<scene>`.
+3. **Package moves** (one commit, 453 classes):
+
+```
+com.groid.cinematics
+├─ GroidCinematics, CineConfig   (@Mod entry and config, kept at the root)
+├─ core/     net/, command/ (CineCommand: the /groid root)
+├─ cinema/   scene/, perform/, client/ (CineScript, Shot, CineCamera, CineFx, CineHud, CineSound, ClientScenes, SceneCtx, BlurFx, CullingCompat, CineClientEvents), fx/, dev/ (autoshot)
+├─ wisp/     the Wisp + wisp/client (renderer, clicks, photo); WispTestCommands (/groid wisp)
+├─ voice/    voice chat hearing
+├─ helvar/   Helvar's world (army, clone, eye) + host/ (GeckoLib mobs) + client/ (his Fx and renderers); HelvarTestCommands (/groid helvar, plus eye/fetching/regard/dawn/king)
+├─ gear/     armor/, weapon/
+├─ lore/     LoreData, LoreEvents + client/ (tooltips, quotes)
+└─ compat/   one package per optional mod. compat/bfb/helvar is Helvar's BFB boss fight; it stays under compat because it needs Block Factory's Bosses.
+```
+
+### Pass 2 (branch `claude/restructure-2`, 0.67.0)
+1. **Commands: four roots down to two** (`docs/COMMANDS.md`). `/groidcine`, `/groidlore` and `/wispspot` are gone. Operators use `/groid scene|boss|wisp|helvar|world`;
+   players keep `/wisp` (with `spot` folded in). `lore/LoreCommand` (a 390-line flat list of ~45 subcommands) was split into `wisp/WispTestCommands` and
+   `helvar/HelvarTestCommands`. The seven rider variants became `rider soul|pale [near|far]|knight|omen`. All dev shot scripts and docs were updated.
+2. **Tests green and deterministic.** `Golden.check` normalises CRLF (Windows `println`), which had failed 8 of 12 tests on Windows. `WispQA.synthesize` iterated a
+   `HashMap<Pool, ...>` whose keys hash their arrays by identity, so ties for a subject's owner pool changed every JVM run; it is a `LinkedHashMap` now (file order).
+   The suite passed twice in a row afterwards.
+3. **Method-level dead code** (found by name-reference scan, then read by hand): `HelvarAnims.Frame.mixBones`, `HelvarDeathScript.faceAt`, `CataFx.ignisExplode`,
+   `IgnisFx.drawVeins/drawVortex/overShoulder` and its colour constants, `IgnisIntroScript.veinDir`, `ScyllaFx.rainCloud`, `PaladinFx.ledgerLine/strikeOut`,
+   `PaladinPoseModel.lookUp/boneAt`, `Powers.ownSource`, `HostDirector.tierName`, `HelvarFxDraw.rifts/gusts`, `WispBattleTalk.looksLike`, unused private fields
+   (`Camps.PATROL_EVERY`, `Bearers.MAX_KEPT`, `SoulRider.aimYaw`) and unused imports.
+4. **The superseded Echo body**: `helvar_echo.geo.json`, `helvar_echo(_emissive).png`, `tools/gen_helvar_echo.py` and their constants. Since dc58c7d the Echo wears his own skin.
+5. Stale package names in docs/comments fixed (`lore/helvar/...`, `geckolib.host`). `tools/repackage.py` removed (one-off, in git history).
+6. `libs/` synced with the pack's mods (citadel 2.6.3, summonerscrolls groid151, bettercombat 1.9.0, cloth-config 11.1.136, Jaden's groid7).
+   bettercombat and cloth-config had been missing from `libs/`, so the build could not resolve on this machine.
+
+7. **Scripts and docs.** `tools/bb_pose_hadean.py` folded into `tools/bb_pose.py` (`... hadean`), `tools/contact.py` dropped for `tools/sheet.py`,
+   `tools/rp.sh` and tracked `logs/*.gz` removed (`logs/` ignored). `docs/HANDOFF_2026-10-14.md` and `lore/WORLD_TOUCHES.md` (a duplicate of
+   `world_mechanics.md`'s quick map) removed; the unbuilt Wisp mob-lore proposal moved to `docs/proposals/`. `CLAUDE.md` cut to rules + pointers.
+8. Autoshot hides the GUI (F1) from its first tick; `-Pautoshotgui` keeps it. Plans that show the HUD for a shot still can.
+
+Asset generators and Blockbench viewers in `tools/` that nothing references (`gen_fx.py`, `gen_wisp_motes.py`, `gen_paladin_blade.py`; `bb_hound.py`, `bb_roaring.py`,
+`bb_weapons.py`; `voice_live.sh`) were kept: the generators are how shipped assets were made, the viewers are how a model is reviewed.
+
+### Pass 3: two mods (branch `claude/engine-split`, 2026-10-26)
+The repo builds two mods. `CinematicEngine/` (modid `cinematicengine`, package `com.groid.cine`): what was `cinema/scene|client|perform|fx|mixin`,
+made mod-agnostic (its own channel `CineNet`, config, mixins; voice banks, hushed scenes and player casts registered by the mod that owns
+them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groidcinematics`, package `com.groid.cinematics`, jar
+`groidworld-<ver>.jar`): everything else, depending on the engine. `cinema/dev` (autoshot) stayed in Groid World. Gradle: one root,
+`settings.gradle` includes both, shared setup in `gradle/forge-common.gradle`, `run/` and `libs/` at the root (run/ moved in pass 4).
+
+### Pass 4: one folder per mod, a smaller jar (branch `claude/repo-cleanup`, 2026-10-28)
+1. **The root is the two mods and the Gradle build.** `docs/CINEMATIC_ENGINE.md` went to `CinematicEngine/docs/`; the other docs, `tools/`, `lore/`
+   and `panoramas/` went into `GroidWorld/`, and the dev `run/` to `GroidWorld/run/` (the engine already had `CinematicEngine/run/`). `libs/` stays at
+   the root: both builds read it. Paths in Groid World's docs and tools are now relative to `GroidWorld/` (run tools from there); tests run in
+   `GroidWorld/` too (`Golden.DIR`, `LiteralsTest.SRC`).
+2. **Tools' paths.** Each tool's `ROOT` is now the Groid World folder: `'GroidWorld/src/...'` became `'src/...'` and `libs` became `../libs`. Eleven
+   tools (`make_*_music.py`, `make_rider_sfx.py`, `gen_twisted_anims.py`, `bb_weapons.py`, `host_mobs/{build,build2,abomination,hound,hunt_alpha,reskins}.py`)
+   still wrote to the one-mod layout's `src/main/...` at the root (the stray empty root `src/` came from them); they are right again. `bb_hadean.py`
+   picks the newest hadean jar instead of a deleted 0.25.5.
+3. **Deleted.** Two orphaned copies of the old one-mod repo in `.claude/worktrees/` (1.7 GB, unregistered) and `../GroidCinematics-helvar-boss`
+   (0.64.0, its one extra doc already in `docs/proposals/`); the stale root `build/`; old jars; duplicate `libs/` versions. Dead classes: eleven empty
+   `wop/client/fx/moves/*VfxClient` stubs, `PaimonDisabledMove`, `PaimonTuning` (decompile leftovers nothing called). `tools/WispHearBench.java.txt`
+   (a one-off). Stale docs: worktree set-up notes in `HELVAR_ENDGAME.md`, `setup_vosk.py` in the voice config comment (it is `/wisp voice setup`).
+4. **Jar 37.3 MB to 31.6 MB.** What it was: music 12.1 MB (5 tracks, ffmpeg's built-in Vorbis at q5), voices 11.1 MB (332 takes, 32 minutes, q4),
+   classes 4.9 MB, textures 6.7 MB (Paimon's basalt 1.5 MB alone). Music is libvorbis q3 now (7.4 MB; `make_*_music.py` encode so),
+   the basalt 512 px (0.4 MB; `gen_paimon_assets.py` halves it). Voices stay as they are: re-encoding the q4 takes at q2 saved 2.9 MB but
+   sounded awful (a second lossy pass) and was reverted. Checked and not worth it: unreferenced assets (0.16 MB, nearly all looked up by name at runtime),
+   byte-identical duplicates (0.28 MB, solo trophies that share a texture on purpose), lossless PNG recompression (0.2 MB).
+
+## Still to do
+- **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
+  those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
+- **Large files** worth splitting next, by size: `wisp/Wisps.java` (~1.3k lines; its commands could move to `wisp/WispCommands`), `wisp/Wisp.java` (~1.8k), `cinema/dev/LoreShots.java` (~1.5k).
+- **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail". A shared helper in `core/command` would cut that.
+- Port long `if (t < ...)` scene scripts to `Storyboard` when they are next touched (not before: they work).
+- Check the renamed commands in game (`-Pautoshot=eye`, `-Pautoshot=host`, the boss autoshots).
+
+## Why the modid is not renamed
+Renaming `groidcinematics` would make Forge delete every saved item, entity and effect from this mod, orphan SavedData, and break pack scripts and quests. If the name has to change, change only `displayName` in `mods.toml`, or do a full `MissingMappingsEvent` migration with world backups.
