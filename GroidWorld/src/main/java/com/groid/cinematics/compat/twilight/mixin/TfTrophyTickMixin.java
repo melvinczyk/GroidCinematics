@@ -1,6 +1,5 @@
 package com.groid.cinematics.compat.twilight.mixin;
 
-import com.groid.cinematics.trophy.Solo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -11,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.block.entity.TrophyBlockEntity;
 
-/** A placed solo Twilight Forest trophy sheds gold as ours do (its ticker runs on the client too). */
+/** A placed gold Twilight Forest trophy sparks as ours do (its ticker runs on the client too). */
 @Mixin(value = TrophyBlockEntity.class, remap = false)
 public abstract class TfTrophyTickMixin {
     @Unique
@@ -19,6 +18,6 @@ public abstract class TfTrophyTickMixin {
 
     @Inject(method = "tick", at = @At("HEAD"), require = 0)
     private static void groid$gold(Level level, BlockPos pos, BlockState state, TrophyBlockEntity be, CallbackInfo ci) {
-        if (level.isClientSide && Solo.of(be) != null) com.groid.cinematics.trophy.client.TrophyFx.gold(level, pos, GROID$BOX);
+        if (level.isClientSide && com.groid.cinematics.trophy.client.TrophyTier.of(be) != null) com.groid.cinematics.trophy.client.TrophyFx.gold(level, pos, GROID$BOX);
     }
 }

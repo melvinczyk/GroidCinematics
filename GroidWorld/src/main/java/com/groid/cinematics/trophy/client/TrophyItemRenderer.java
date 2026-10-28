@@ -1,6 +1,5 @@
 package com.groid.cinematics.trophy.client;
 
-import com.groid.cinematics.trophy.Solo;
 import com.groid.cinematics.trophy.TrophyBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -13,7 +12,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.model.data.ModelData;
 
-/** A trophy as an item (hand, inventory, worn, framed): its statue; a solo one in its boss's last phase, gilded ({@link TrophyGold}). */
+/** A trophy as an item (hand, inventory, worn, framed): its statue; a gold one ({@link TrophyTier}) in its boss's last phase, gilded ({@link TrophyGold}). */
 public class TrophyItemRenderer extends BlockEntityWithoutLevelRenderer {
     public static final TrophyItemRenderer INSTANCE = new TrophyItemRenderer();
 
@@ -24,7 +23,7 @@ public class TrophyItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (!(stack.getItem() instanceof BlockItem item)) return;
-        boolean solo = Solo.of(stack) != null;
+        boolean solo = TrophyTier.of(stack) != null;
         var state = item.getBlock().defaultBlockState().setValue(TrophyBlock.SOLO, solo);
         var blocks = Minecraft.getInstance().getBlockRenderer();
         var model = blocks.getBlockModel(state);

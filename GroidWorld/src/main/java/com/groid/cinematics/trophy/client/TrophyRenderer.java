@@ -7,15 +7,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-/** A placed solo trophy ({@code solo=true}, which the chunk does not draw: {@link TrophyBlock#getRenderShape}): the statue under its gold ({@link TrophyGold}). */
-public class TrophyGlintRenderer implements BlockEntityRenderer<TrophyBlockEntity> {
+/**
+ * A placed trophy, which the chunk does not draw ({@link TrophyBlock#getRenderShape}): plain, or gold once its owner has soloed its
+ * boss ({@link TrophyTier}): the boss's last phase under its glint ({@link TrophyGold}).
+ */
+public class TrophyRenderer implements BlockEntityRenderer<TrophyBlockEntity> {
     @Override
     public void render(TrophyBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        var state = be.getBlockState();
-        if (!state.getValue(TrophyBlock.SOLO)) return;
+        boolean gold = TrophyTier.of(be) != null;
+        var state = be.getBlockState().setValue(TrophyBlock.SOLO, gold);
+        var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
         pose.pushPose();
         pose.translate(0, 1 / 256F, 0);                     // a hair up: faces lying on the floor z-fought the block under it
-        TrophyGold.draw(Minecraft.getInstance().getBlockRenderer().getBlockModel(state), state, pose, buffers, light, overlay);
+        if (gold) TrophyGold.draw(model, state, pose, buffers, light, overlay);
+        else TrophyGold.statue(model, state, pose, buffers, light, overlay);
         pose.popPose();
     }
 }

@@ -1,11 +1,12 @@
 # Boss trophies
 
 Every boss gives each player who fought it a trophy: a small statue of the boss (or its head), placeable, wearable (kubejs
-`trophy_heads.js`). The one who soloed it (the kill and >= 95% of the damage, as `solo/SoloBoard`) gets a solo trophy: the boss in
-its second or final phase, under a gold enchantment glint, glinting sparks on it (no dust), naming them and their time. Right-click a placed trophy: the
-boss's sound and particles, and every player's record against it (kills, fastest fight, solo time), ranked: the first row gold
-and glinting, then silver, bronze, the rest plain. A player who holds the fastest solo of any bosses shows "★ N Top Kills" over their name
-(bosses nobody soloed count for no one).
+`trophy_heads.js`), theirs (it names its owner). A trophy's look follows its owner's record, live: once they have soloed its boss (the
+kill and >= 95% of the damage, as `solo/SoloBoard`), every trophy of theirs for that boss turns gold wherever it is (bag, chest, frame,
+placed): the boss in its second or final phase, under a gold enchantment glint, glinting sparks on it (no dust), naming them and their
+fastest solo. Nobody is handed a new one. Right-click a placed trophy: the boss's sound and particles, and every player's record against
+it (kills, fastest fight, solo time), ranked: the first row gold and glinting, then silver, bronze, the rest plain. A player who holds the
+fastest solo of any bosses shows "★ N Top Kills" over their name (bosses nobody soloed count for no one).
 
 Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewards.js` writes `kubejs/exported/boss_fights.json`).
 
@@ -19,10 +20,12 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 | Models and textures | `assets/groidcinematics/models/block/trophy/<id>.obj`, `textures/block/trophy/<id>.png`, `<id>_solo.png` |
 | Registration, table loading | `trophy/Trophies` |
 | Giving them (from the fight log) | `trophy/TrophyRewards` (called by `solo/SoloBoard` for each fight it has not seen) |
-| The block, its solo state (drawn by its renderer alone), gold sparks | `trophy/TrophyBlock`, `TrophyBlockEntity`, `trophy/client/TrophyFx` |
-| The solo mark | `trophy/Solo`: `ForgeData{Soloist, SoloMs}` on the block entity, `BlockEntityTag.ForgeData` on the item |
-| Keeping the mark on break | `trophy/TrophySoloLoot` (global loot modifier) |
-| Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item): drawn as Twilight Forest's are (the statue in a shared-buffer entity type, then the glint by its texture coordinates); never the block sheets, which draw after the glint and leave it nothing to lie on |
+| The block (drawn by its renderer alone, never the chunk), gold sparks | `trophy/TrophyBlock`, `TrophyBlockEntity`, `trophy/client/TrophyRenderer`, `TrophyFx` |
+| The owner and solo marks | `trophy/Owner`: `ForgeData{Owner, OwnerId}`; `trophy/Solo`: `ForgeData{Soloist, SoloMs}` (the fight it was given for); on the block entity, and under `BlockEntityTag.ForgeData` on the item |
+| Gold or plain, live | `trophy/client/TrophyTier`: the owner's fastest solo of the boss from the projector's records (`board/client/BoardClient`, sent on every ledger change); no owner: the solo mark |
+| Trophies from before owners (0.122.0) | `TrophyRewards.stamp`, once per player at login: unowned trophies in their inventory and ender chest become theirs if the ledger has them fighting the boss (a solo-marked one its soloist's); placed ones stay unowned |
+| Keeping the marks on break | `trophy/TrophySoloLoot` (global loot modifier) |
+| Gold rendering | `trophy/client/TrophyGold`, `TrophyRenderer` (placed), `TrophyItemRenderer` (item): drawn as Twilight Forest's are (the statue in a shared-buffer entity type, then the glint laid flat on each face); never the block sheets, which draw after the glint and leave it nothing to lie on |
 | Stats panel (ranked: gold, silver, bronze rows as the boss fight's "Soloed by") | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` (draws with `solo/client/SoloHud.rankRow`) |
 | Top kills over a player's name (bosses they hold the fastest timed solo of) | `solo/SoloBoard` (`TOP`), `solo/client/TopKillsTag` |
 | Twilight Forest's own trophies | rows with `item`; `compat/twilight/mixin` (gold, stats, sync, particles) |

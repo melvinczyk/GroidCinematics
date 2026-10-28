@@ -76,10 +76,15 @@ public final class TrophyGold extends RenderType {
         return type -> src.getBuffer(GLINT);
     }
 
-    /** The statue, then its gold over it. Quads are asked for by the model's own layer (cutout): an OBJ model hands out none for any other. */
-    public static void draw(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    /** The statue alone (a placed plain trophy). Quads are asked for by the model's own layer (cutout): an OBJ model hands out none for any other. */
+    public static void statue(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(STATUE),
                 state, model, 1F, 1F, 1F, light, overlay, ModelData.EMPTY, RenderType.cutout());
+    }
+
+    /** The statue, then its gold over it. */
+    public static void draw(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        statue(model, state, pose, buffers, light, overlay);
         List<BakedQuad> quads = quads(model, state);
         Matrix4f m = pose.last().pose();
         VertexConsumer glint = buffers.getBuffer(STATUE_GLINT);

@@ -15,7 +15,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** A broken solo trophy drops still marked ({@link Solo}): ours and Twilight Forest's (whose loot tables copy nothing). data/groidcinematics/loot_modifiers/trophy_solo.json. */
+/** A broken trophy drops still marked ({@link Solo}, {@link Owner}): ours and Twilight Forest's (whose loot tables copy nothing). data/groidcinematics/loot_modifiers/trophy_solo.json. */
 public class TrophySoloLoot extends LootModifier {
     private static final DeferredRegister<Codec<? extends IGlobalLootModifier>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, GroidCinematics.MOD_ID);
     private static final Codec<TrophySoloLoot> CODEC = RecordCodecBuilder.create(i -> codecStart(i).apply(i, TrophySoloLoot::new));
@@ -36,8 +36,13 @@ public class TrophySoloLoot extends LootModifier {
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext ctx) {
         BlockEntity be = ctx.getParamOrNull(LootContextParams.BLOCK_ENTITY);
         Solo solo = Solo.of(be);
-        if (solo == null) return loot;
-        for (ItemStack st : loot) if (st.getItem() == be.getBlockState().getBlock().asItem() && Trophies.ofItem(st.getItem()) != null) solo.mark(st);
+        Owner owner = Owner.of(be);
+        if (solo == null && owner == null) return loot;
+        for (ItemStack st : loot)
+            if (st.getItem() == be.getBlockState().getBlock().asItem() && Trophies.ofItem(st.getItem()) != null) {
+                if (solo != null) solo.mark(st);
+                if (owner != null) owner.mark(st);
+            }
         return loot;
     }
 

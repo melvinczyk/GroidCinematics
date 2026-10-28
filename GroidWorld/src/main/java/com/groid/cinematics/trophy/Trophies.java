@@ -49,6 +49,12 @@ public final class Trophies {
             ItemStack st = new ItemStack(asItem());
             return solo == null || st.isEmpty() ? st : solo.mark(st);
         }
+
+        /** The trophy to give {@code owner}: theirs ({@link Owner}), and a soloist's carries their {@link Solo}. */
+        public ItemStack stack(@Nullable Solo solo, Owner owner) {
+            ItemStack st = stack(solo);
+            return st.isEmpty() ? st : owner.mark(st);
+        }
     }
 
     public static final Map<String, Row> ROWS = new LinkedHashMap<>();
