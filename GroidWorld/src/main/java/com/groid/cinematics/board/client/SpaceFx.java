@@ -139,6 +139,15 @@ public final class SpaceFx {
         return s + "..";
     }
 
+    /** {@code s} cut to {@code w} px as the ranked rows draw it: bold (a pixel wider a letter) for the top three. */
+    public static String cut(String s, int w, int rank) {
+        if (rank >= 3) return cut(s, w);
+        Font f = font();
+        if (f.width(s) + s.length() <= w) return s;
+        while (s.length() > 1 && f.width(s + "..") + s.length() + 2 > w) s = s.substring(0, s.length() - 1);
+        return s + "..";
+    }
+
     public static Font font() {
         return Minecraft.getInstance().font;
     }

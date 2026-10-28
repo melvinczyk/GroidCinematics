@@ -81,19 +81,34 @@ assists (winning fights where somebody else got the kill). Badges are for show a
 
 ## The champions projector (`board/`)
 
-The `bulletin_board` block, named the Champions Projector (the registry name stays so placed ones survive). A column of light rises from
-its lens and throws a space-themed screen above it (`ProjectorHolo`: drawn with the GUI's own fills and font into a texture once a frame
-while a projector is in view): the champion's name and score, records, solos, kills and first blood, and the three chasing them. The
-champion (rank 1, once they hold a record) stands in the screen's left third in the gear they last wore (`BoardGear`, taken from everyone
-online every 5 s and at logout), drawn by the game's player renderer; their head turns toward whoever comes close.
+The `bulletin_board` block, named the Champions Projector (the registry name stays so placed ones survive): the "star core", obsidian with
+stars inside and a glass eye on its front (`tools/make_projector_textures.py`). Crafted from four stone around a glass pane with a gold ingot
+under it. A column of light rises from its top and throws an opaque space-themed screen above it (`ProjectorHolo`: a 9:5 page drawn with the
+GUI's own fills and font into a texture once a frame while a projector is in view, drawn from 128 blocks). Sneak and right-click the block
+(anything in hand) to step its size: 5×3, 7×4, 9×5 (the default) or 12×7 blocks, kept on the block and seen by everyone. The page: the
+champion's name and score apart (the name shrinks to fit), records, solos, kills and first blood in a box each, the three chasing them with
+how far behind each is, and a ticker of the newest records, first kills and crowns (`BoardFeed`). The champion (rank 1, once they hold a
+record) stands in the screen's left column, scaled to the screen, in the gear they last wore (`BoardGear`, taken from everyone online every
+5 s and at logout; someone not seen since is read once from their player file), drawn by the game's player renderer; their head turns toward
+whoever comes close.
 
-Right-click the block or the screen to open it (`ProjectorScreen`): a tier filter (Lesser to Mythic, or all; minibosses are left out), the
-standings for the filter (the fight HUD's ranked rows, re-ranked by the records held in that tier), and every boss of the filter drawn as
-itself (`BossModels`: a client-only copy of the mob, never added to the level; a silhouette until someone kills it). A boss opens to its
-record, first blood, kills, abandoned fights, fastest kill and everyone who has soloed it; a player to their statue, numbers, badges and
-the records they hold. The space theme (`SpaceFx`) is ported from Immersive Screens (MIT; its sprites and licence are in
-`textures/gui/space/`), so the pack does not need that mod. A boss whose mod cannot be made or drawn outside the world is logged once and
-shown as a question mark.
+Right-click the block or the screen to open it (`ProjectorScreen`), four tabs. Standings: everyone in fixed columns (score, records, solos,
+first kills, kills; re-ranked by the tier filter), your row pinned at the foot, your rivals (just above and below you, with the gap) and the
+records closest to your reach (soloed but not fastest, smallest gap first, then killed bosses nobody has soloed). Bosses: every boss of the
+filter in wide 4×2 tiles drawn as itself (`BossModels`: a client-only copy of the mob, never added to the level); one nobody has killed is a
+silhouette named ??? everywhere, its tooltip and page too. Records: the feed. You: your own page. A boss opens to its record, first blood,
+kills, abandoned fights, fastest kill and everyone who has soloed it; a player to their statue, numbers, badges and the records they hold.
+The space theme (`SpaceFx`) is ported from Immersive Screens (MIT; its sprites and licence are in `textures/gui/space/`), so the pack does
+not need that mod. A boss whose mod cannot be made or drawn outside the world is logged once and shown as a question mark.
+
+## The race (`board/Rivalry`)
+
+After each kill: a new record gives its setter a gold title (`SoloBoard` says it in chat), flashes every projector gold, and gives whoever
+lost it a red toast (kept for them if offline, with a line at login); first blood is told to everyone; a fighter who passes someone in the
+top 10 is told to everyone (and #2 hears how far the crown is); a new champion is a title and thunder for everyone online. During a fight
+with one fighter, at a quarter, half and three quarters of the boss's health, a toast says how far ahead of or behind the record's pace they
+are (the record's time, taken as even). On login: your rank, score and the gap to the player above. Titles and toasts wait until the
+player's cutscenes are over. Test: `./gradlew runClient -Pautoshot=projector` (sample data on the client; `projector_*.png`).
 
 ## Commands (`/groid bosses`, operators)
 

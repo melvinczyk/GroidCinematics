@@ -46,6 +46,36 @@ public final class BoardGear extends SavedData {
         return gear.getOrDefault(id, List.of());
     }
 
+    /** {@code id}'s gear; for someone never seen since the board began, read once from their saved player file. */
+    public List<ItemStack> get(MinecraftServer s, UUID id) {
+        if (!gear.containsKey(id) && TRIED.add(id)) fromDisk(s, id);
+        return get(id);
+    }
+
+    private static final java.util.Set<UUID> TRIED = new java.util.HashSet<>();
+
+    private void fromDisk(MinecraftServer s, UUID id) {
+        java.io.File f = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.PLAYER_DATA_DIR).resolve(id + ".dat").toFile();
+        if (!f.isFile()) return;
+        try {
+            CompoundTag t = net.minecraft.nbt.NbtIo.readCompressed(f);
+            int held = t.getInt("SelectedItemSlot");
+            ItemStack[] by = new ItemStack[SLOTS.length];
+            java.util.Arrays.fill(by, ItemStack.EMPTY);
+            for (Tag x : t.getList("Inventory", Tag.TAG_COMPOUND)) {
+                CompoundTag it = (CompoundTag) x;
+                int slot = it.getByte("Slot") & 255;
+                int i = slot == 103 ? 0 : slot == 102 ? 1 : slot == 101 ? 2 : slot == 100 ? 3 : slot == held ? 4 : slot == 150 ? 5 : -1;
+                if (i >= 0) by[i] = ItemStack.of(it);
+            }
+            gear.put(id, new ArrayList<>(List.of(by)));
+            version++;
+            setDirty();
+        } catch (Exception ex) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("[projector] could not read {}'s gear from {}", id, f, ex);
+        }
+    }
+
     public int version() {
         return version;
     }

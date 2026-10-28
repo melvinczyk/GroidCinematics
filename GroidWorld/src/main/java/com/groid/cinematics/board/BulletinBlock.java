@@ -20,9 +20,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The champions projector, throwing its screen toward {@code FACING} ({@code BulletinRenderer}); right-click it to open it. */
+/**
+ * The champions projector (the star core: obsidian with stars inside, a glass eye on its front), throwing its screen toward {@code FACING}
+ * ({@code BulletinRenderer}); right-click it to open it, sneak and right-click to change the screen's size ({@code Boards#sneakUse}).
+ */
 public class BulletinBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 12, 16), Block.box(1, 12, 1, 15, 14, 15), Block.box(5, 14, 5, 11, 15, 11));
+    private static final VoxelShape SHAPE = Shapes.block();
 
     public BulletinBlock() {
         super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(st -> 7));

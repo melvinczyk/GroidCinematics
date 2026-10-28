@@ -311,6 +311,17 @@ public final class CineNetwork {
                     b.writeLong(r.solo());
                 }
             }
+            b.writeVarInt(m.feed().size());
+            for (var e : m.feed()) {
+                b.writeVarInt(e.kind());
+                b.writeUtf(e.who());
+                b.writeUUID(e.id());
+                b.writeUtf(e.boss());
+                b.writeLong(e.ms());
+                b.writeUtf(e.from());
+                b.writeLong(e.fromMs());
+                b.writeLong(e.at());
+            }
         }, b -> {
             java.util.List<Standing> standings = new java.util.ArrayList<>();
             for (int i = b.readVarInt(); i > 0; i--) {
@@ -335,8 +346,17 @@ public final class CineNetwork {
                 for (int j = b.readVarInt(); j > 0; j--) rows.add(new com.groid.cinematics.solo.SoloBoard.Stat(b.readUtf(), b.readUUID(), b.readVarInt(), b.readLong(), b.readLong()));
                 bosses.add(new BossBoard(boss, name, tier, kills, abandoned, fastest, recordAt, firstBy, firstAt, total, rows));
             }
-            return new BoardData(standings, bosses);
+            java.util.List<com.groid.cinematics.board.BoardFeed.Event> feed = new java.util.ArrayList<>();
+            for (int i = b.readVarInt(); i > 0; i--)
+                feed.add(new com.groid.cinematics.board.BoardFeed.Event(b.readVarInt(), b.readUtf(), b.readUUID(), b.readUtf(), b.readLong(), b.readUtf(), b.readLong(), b.readLong()));
+            return new BoardData(standings, bosses, feed);
         }, BoardData::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(51, BoardNote.class, (m, b) -> {
+            b.writeVarInt(m.kind());
+            b.writeUtf(m.title());
+            b.writeUtf(m.line());
+            b.writeUtf(m.boss());
+        }, b -> new BoardNote(b.readVarInt(), b.readUtf(), b.readUtf(), b.readUtf()), BoardNote::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -662,10 +682,20 @@ public final class CineNetwork {
     public record Standing(String name, UUID id, int rank, int score, int records, int kills, int solos, int firsts, int assists, int bosses,
                            int[] stars, java.util.List<net.minecraft.world.item.ItemStack> gear) {}
 
-    /** The projector: the standings (rank 1 is shown in its screen) and every boss of tiers 1 to 5. */
-    public record BoardData(java.util.List<Standing> standings, java.util.List<BossBoard> bosses) {
+    /** The projector: the standings (rank 1 is shown in its screen), every boss of tiers 1 to 5, and the newest records ({@code board.BoardFeed}). */
+    public record BoardData(java.util.List<Standing> standings, java.util.List<BossBoard> bosses, java.util.List<com.groid.cinematics.board.BoardFeed.Event> feed) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.set(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A rivalry toast ({@code board.Rivalry}): on record pace, behind it, a record lost; or {@code FLASH}, the projectors' screens flashing gold. */
+    public record BoardNote(int kind, String title, String line, String boss) {
+        public static final int PACE = 0, BEHIND = 1, FELL = 2, FLASH = 3;
+
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.note(this)));
             ctx.get().setPacketHandled(true);
         }
     }

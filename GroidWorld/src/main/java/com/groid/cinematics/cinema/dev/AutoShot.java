@@ -84,7 +84,7 @@ public final class AutoShot {
         }
         if (MODE.equals("bossresetstruct")) world = "reset_real";   // the bosses that come in a structure: a normal world, the structures placed whole
         if (MODE.equals("armorpowers") || MODE.equals("weapons") || MODE.equals("solo") || MODE.equals("trophies")
-                || MODE.equals("trophystats")) {     // the armor powers and boss weapons: a flat world of their own
+                || MODE.equals("trophystats") || MODE.equals("projector")) {     // the armor powers and boss weapons: a flat world of their own
             world = "power_test";
             flat = true;
         }
@@ -341,6 +341,15 @@ public final class AutoShot {
         if (MODE.equals("trophies") || MODE.equals("trophystats")) {
             if (MODE.equals("trophies")) TrophyShots.plan();
             else TrophyShots.statsOnly();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("projector")) {
+            ProjectorShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

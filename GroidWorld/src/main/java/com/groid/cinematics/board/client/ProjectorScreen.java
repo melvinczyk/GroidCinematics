@@ -23,28 +23,40 @@ import java.util.Map;
 import static com.groid.cinematics.board.client.SpaceFx.*;
 
 /**
- * The projector opened, in the space theme. Across the top a tier filter (Lesser to Mythic, or all); down the left the standings for that
- * filter (the fight HUD's gold, silver and bronze rows, gliding to their new places when the filter changes), its kills and solos, and either
- * the latest records (all tiers) or the tier's champion. On the right every boss of the filter, each drawn as itself and turning, a silhouette
- * until someone has killed it. Click a boss: it stands on a column of light beside its record, first blood, kills, abandoned fights, fastest
- * kill and everyone who has soloed it. Click a player: their statue, numbers, badges and the records they hold. Laid out on a 480 by 270 page,
- * shrunk to fit a smaller window.
+ * The projector opened, in the space theme, in four tabs. Standings: everyone in fixed columns (score, records, solos, first kills, kills), your
+ * own row pinned at the foot, and beside it your rivals (the players just above and below you) and the records closest to your reach.
+ * Bosses: every boss of the tier filter in wide tiles, each drawn as itself and turning, a silhouette named ??? until someone has killed it.
+ * Records: the newest records, first kills and crowns. You: your own page. Click a boss: it stands on a column of light beside its record,
+ * first blood, kills, abandoned fights, fastest kill and everyone who has soloed it. Click a player: their statue, numbers, badges and the
+ * records they hold. Laid out on a 480 by 270 page, shrunk to fit a smaller window.
  */
 public class ProjectorScreen extends Screen {
     private static final int GW = 480, GH = 270, PX = 16, PY = 12, PW = 448, PH = 246;
-    private static final int AX = PX + 134, AY = PY + 40, AW = 308, AH = 198, COLS = 5, ROWS = 3, TW = 60, TH = 64, PER = COLS * ROWS;
+    private static final int AX = PX + 134, AY = PY + 40, AW = 308, AH = 198;
+    /** The Bosses tab: wide tiles across the whole page, so the widest bosses fit. */
+    private static final int GX = PX + 6, GWID = PW - 12, COLS = 4, ROWS = 2, TW = (GWID - (COLS - 1) * 4) / COLS, TH = 94, PER = COLS * ROWS;
+    /** The standings table: its left edge and width, and the right edge of each number column. */
+    private static final int TX = PX + 6, TWID = 300, C_SCORE = TX + 186, C_REC = TX + 212, C_SOLO = TX + 238, C_FIRST = TX + 264, C_KILLS = TX + TWID - 4;
+    private static final String[] TABS = {"Standings", "Bosses", "Records", "You"};
     private static final String[] TIER = {"Mini", "Lesser", "Greater", "Elite", "Apex", "Mythic"}, ROMAN = {"", "I", "II", "III", "IV", "V"};
     private static final int[] COLOR = BossRules.COLOR, WEIGHT = BossRules.WEIGHT;
     private static final ResourceLocation FLAG = badge("flag"), CUCK = badge("cuck");
     private static final ResourceLocation[] STAR = {badge("star_mini"), badge("star_1"), badge("star_2"), badge("star_3"), badge("star_4"), badge("star_5")};
 
+    /** {@code GRID} is the open tab; the others are a boss's or a player's page over it. */
     private enum View { GRID, BOSS, PLAYER }
+
+    private enum Tab { STANDINGS, BOSSES, RECORDS, YOU }
+
+    private record Chance(CineNetwork.BossBoard boss, long record, long mine) {}
 
     private record Hit(float x0, float y0, float x1, float y1, Runnable act, boolean drag) {}
 
     private final List<Hit> hits = new ArrayList<>();
     private final Map<String, Float> rowY = new HashMap<>();
     private View view = View.GRID;
+    private Tab tab = Tab.STANDINGS;
+    private int scroll, scrollMax;
     private CineNetwork.BossBoard boss;
     private CineNetwork.Standing player;
     private int tier, page, listScroll, listMax;
@@ -112,6 +124,37 @@ public class ProjectorScreen extends Screen {
         return out;
     }
 
+    /** The viewer's own standing, or null when they have no fights yet. */
+    private static CineNetwork.Standing me() {
+        var p = net.minecraft.client.Minecraft.getInstance().player;
+        if (p == null) return null;
+        for (var s : BoardClient.data().standings()) if (s.id().equals(p.getUUID())) return s;
+        return null;
+    }
+
+    /** A boss's name, or ??? until someone has killed it. */
+    private static String shown(CineNetwork.BossBoard b) {
+        return b.kills() > 0 ? b.name() : "???";
+    }
+
+    /** The records nearest {@code me}'s reach: ones they have soloed but not fastest (smallest gap first), then killed bosses nobody has soloed. */
+    private static List<Chance> chances(java.util.UUID me) {
+        List<Chance> close = new ArrayList<>(), open = new ArrayList<>();
+        for (var b : bosses()) {
+            if (b.tier() < 1) continue;
+            SoloBoard.Stat h = holder(b);
+            if (h != null && h.id().equals(me)) continue;
+            long mine = -1;
+            for (var r : b.rows()) if (r.id().equals(me) && r.solo() > 0 && r.solo() != Long.MAX_VALUE) mine = r.solo();
+            if (h != null && mine > 0) close.add(new Chance(b, h.solo(), mine));
+            else if (h == null && b.kills() > 0) open.add(new Chance(b, -1, mine));
+        }
+        close.sort(Comparator.comparingDouble(c -> (c.mine() - c.record()) / (double) c.record()));
+        open.sort(Comparator.comparingInt((Chance c) -> -c.boss().tier()));
+        close.addAll(open);
+        return close;
+    }
+
     private static String date(long ms) {
         return ms <= 0 ? "" : Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate().toString();
     }
@@ -134,6 +177,24 @@ public class ProjectorScreen extends Screen {
 
     private boolean over(float x0, float y0, float x1, float y1) {
         return mx >= x0 && mx < x1 && my >= y0 && my < y1;
+    }
+
+    private void open(Tab t) {
+        if (tab == t && view == View.GRID) return;
+        tab = t;
+        view = View.GRID;
+        scroll = page = 0;
+        switched = Util.getMillis();
+        yaw = 30;
+        if (t == Tab.YOU) player = me();
+    }
+
+    /** Dev (autoshot): opens on {@code tab}, or on a boss's or a player's page over it. */
+    public ProjectorScreen dev(int tab, CineNetwork.BossBoard b, CineNetwork.Standing p) {
+        open(Tab.values()[tab]);
+        if (b != null) go(View.BOSS, b, null);
+        else if (p != null) go(View.PLAYER, null, p);
+        return this;
     }
 
     private void go(View v, CineNetwork.BossBoard b, CineNetwork.Standing p) {
@@ -175,13 +236,14 @@ public class ProjectorScreen extends Screen {
     @Override
     public boolean mouseScrolled(double x, double y, double delta) {
         int d = -(int) Math.signum(delta);
-        if (view == View.GRID) {
+        if (view == View.GRID && tab == Tab.BOSSES) {
             int pages = Math.max(1, (filtered().size() + PER - 1) / PER), np = Mth.clamp(page + d, 0, pages - 1);
             if (np != page) {
                 page = np;
                 switched = Util.getMillis();
             }
-        } else if (view == View.PLAYER) listScroll = Mth.clamp(listScroll + d, 0, listMax);
+        } else if (view == View.GRID && (tab == Tab.STANDINGS || tab == Tab.RECORDS)) scroll = Mth.clamp(scroll + d, 0, scrollMax);
+        else if (view == View.PLAYER || tab == Tab.YOU) listScroll = Mth.clamp(listScroll + d, 0, listMax);
         return true;
     }
 
@@ -225,12 +287,17 @@ public class ProjectorScreen extends Screen {
         stars(g, PX + 3, PY + 3, PW - 6, PH - 6, now, 160, 977, .7f, 0);
         sheen(g, PX, PY, PW, PH, SHEEN, (now / 6000f) % 1, .55f);
         header(g, now, clock);
-        left(g, now, clock);
         long va = now - switched;
-        switch (view) {
-            case GRID -> grid(g, now, va);
-            case BOSS -> bossView(g, now, clock, va);
-            case PLAYER -> playerView(g, now, clock, va);
+        if (view == View.GRID) switch (tab) {
+            case STANDINGS -> standingsTab(g, now, clock, va);
+            case BOSSES -> grid(g, now, va);
+            case RECORDS -> recordsTab(g, now, va);
+            case YOU -> youTab(g, now, clock, va);
+        }
+        else {
+            left(g, now, clock);
+            if (view == View.BOSS) bossView(g, now, clock, va);
+            else playerView(g, now, clock, va, true);
         }
         g.pose().popPose();
         constellation(g, PX + PW - 4, PY - 1, now);
@@ -249,6 +316,23 @@ public class ProjectorScreen extends Screen {
 
     private void header(GuiGraphics g, long now, float clock) {
         shimmer(g, "Hall of Champions", PX + 8, PY + 7, 0xC9B8FF, 0xFFFFFF, clock * 1.2f, 1);
+        float tabX = PX + PW - 8;                                                                       // the tabs, right to left
+        for (int i = TABS.length - 1; i >= 0; i--) {
+            Tab t = Tab.values()[i];
+            int w = font.width(TABS[i]) + 12;
+            tabX -= w;
+            boolean on = tab == t && view == View.GRID, sel = tab == t;
+            float bx = tabX;
+            boolean over = hit(bx, PY + 4, bx + w, PY + 17, () -> {
+                open(t);
+                burst(bx + w / 2f, PY + 10, VIOLET, 8);
+            });
+            fill(g, bx, PY + 4, bx + w, PY + 17, on ? 0xC9B8FF : over ? 0x24184E : 0x150F30, on ? 1 : .95f);
+            frame(g, bx, PY + 4, w, 13, 1, sel ? 0xC9B8FF : 0x3A2F78, 1);
+            textC(g, TABS[i], bx + w / 2f, PY + 7, on ? 0x0B0918 : over ? 0xFFFFFF : LILAC, 1);
+            tabX -= 3;
+        }
+        if (view == View.GRID && (tab == Tab.RECORDS || tab == Tab.YOU)) return;
         float x = AX;
         int y = PY + 22;
         for (int tr = 0; tr <= 5; tr++) {
@@ -260,7 +344,7 @@ public class ProjectorScreen extends Screen {
             boolean over = hit(x, y, x + w, y + 14, () -> {
                 if (tier == tt) return;
                 tier = tt;
-                page = 0;
+                page = scroll = 0;
                 if (view == View.BOSS) view = View.GRID;
                 switched = Util.getMillis();
                 burst(tx + w / 2f, y + 7, col, 10);
@@ -281,7 +365,182 @@ public class ProjectorScreen extends Screen {
         fill(g, bx, by, bx + bw, by + 1, 0x2A2350, 1);
         fill(g, bx, by, bx + fw, by + 1, tier == 0 ? VIOLET : COLOR[tier], 1);
         fill(g, bx + fw - 2, by - 1, bx + fw, by + 2, 0xFFFFFF, .9f);
-        textR(g, claimed + " / " + list.size(), PX + PW - 8, PY + 8, 0x9F94D8, 1);
+        if (view == View.GRID && tab == Tab.BOSSES) text(g, claimed + " / " + list.size() + " soloed", TX + 2, PY + 25, 0x9F94D8, 1);
+    }
+
+    // ------------------------------------------------------------------ the Standings tab
+
+    private void standingsTab(GuiGraphics g, long now, float clock, long va) {
+        int y = AY - 2;
+        text(g, tier == 0 ? "Standings" : TIER[tier] + " standings", TX + 2, PY + 25, tier == 0 ? 0x9F94D8 : COLOR[tier], 1);
+        int lab = 0x8F86B8;
+        text(g, "#", TX + 6, y, lab, 1);
+        text(g, "Player", TX + 28, y, lab, 1);
+        textR(g, "Score", C_SCORE, y, lab, 1);
+        textR(g, "Rec", C_REC, y, lab, 1);
+        textR(g, "Solo", C_SOLO, y, lab, 1);
+        textR(g, "1st", C_FIRST, y, lab, 1);
+        textR(g, "Kills", C_KILLS, y, lab, 1);
+        y += 11;
+        List<CineNetwork.Standing> st = standings();
+        CineNetwork.Standing me = me();
+        int mine = -1;
+        for (int i = 0; i < st.size(); i++) if (me != null && st.get(i).id().equals(me.id())) mine = i;
+        int vis = 11;
+        scrollMax = Math.max(0, st.size() - vis);
+        scroll = Math.min(scroll, scrollMax);
+        for (int i = 0; i < Math.min(vis, st.size() - scroll); i++) {
+            int idx = scroll + i;
+            float a = clamp01((va - i * 35) / 200f);
+            standingRow(g, now, clock, st.get(idx), idx, y + i * 15, idx == mine, a);
+        }
+        if (st.isEmpty()) text(g, "Nobody has fought a boss yet.", TX + 6, y + 4, 0x6A6090, 1);
+        if (mine >= 0 && (mine < scroll || mine >= scroll + vis)) {                                    // your row, pinned at the foot
+            int py = y + vis * 15 + 4;
+            fill(g, TX, py - 3, TX + TWID, py - 2, 0x2A2350, 1);
+            standingRow(g, now, clock, st.get(mine), mine, py, true, 1);
+        }
+        if (scrollMax > 0) {
+            int th = Math.max(8, Math.round(165f * vis / st.size())), ty = y + Math.round((165 - th) * scroll / (float) scrollMax);
+            fill(g, TX + TWID + 2, y, TX + TWID + 3, y + 165, 0x2A2350, 1);
+            fill(g, TX + TWID + 1, ty, TX + TWID + 4, ty + th, VIOLET, 1);
+        }
+        rivals(g, now, me, st, mine, TX + TWID + 10, AY - 2, PX + PW - 6 - (TX + TWID + 10));
+    }
+
+    /** One standings row: the fight HUD's rank row, then each number right-aligned in its own column. */
+    private void standingRow(GuiGraphics g, long now, float clock, CineNetwork.Standing p, int idx, int ry, boolean mine, float a) {
+        if (a <= 0) return;
+        boolean over = hit(TX, ry, TX + TWID, ry + 14, () -> go(View.PLAYER, null, p));
+        g.pose().pushPose();
+        g.pose().translate(TX - 2, 0, 0);
+        SoloHud.rankRow(g, font, idx, ry, TWID + 2, 14, clock, SoloHud.skin(p.id(), p.name()));
+        SoloHud.rankText(g, font, cut(p.name(), C_SCORE - TX - 34 - 28, idx), 28, ry + 3, idx, clock + idx * 9, true, mine ? 0x6FE0EE : 0xDDDDDD);
+        if (idx < 3) SoloHud.rankSparkles(g, idx, ry, TWID + 2, 14, clock);
+        g.pose().popPose();
+        int sc = idx == 0 ? 0xFFD24A : idx == 1 ? 0xC7D1DD : idx == 2 ? 0xD08A4A : 0xFFFFFF;
+        textR(g, String.valueOf(score(p, tier)), C_SCORE, ry + 3, sc, a);
+        textR(g, String.valueOf(held(p, tier).size()), C_REC, ry + 3, 0xFFD24A, a);
+        textR(g, String.valueOf(p.solos()), C_SOLO, ry + 3, 0xDDDDDD, a);
+        textR(g, String.valueOf(p.firsts()), C_FIRST, ry + 3, 0xFF8A8A, a);
+        textR(g, String.valueOf(p.kills()), C_KILLS, ry + 3, 0xDDDDDD, a);
+        if (mine) frame(g, TX, ry, TWID, 14, 1, 0x6FE0EE, .9f);
+        else if (over) brackets(g, TX + 1, ry + 1, TWID - 2, 12, LILAC, .7f);
+    }
+
+    /** The players just above and below you, and the records closest to your reach. */
+    private void rivals(GuiGraphics g, long now, CineNetwork.Standing me, List<CineNetwork.Standing> st, int mine, int x, int y, int w) {
+        fill(g, x, y - 2, x + w, PY + PH - 8, 0x120E26, .9f);
+        frame(g, x, y - 2, w, PY + PH - 6 - y, 1, 0x3A2F78, 1);
+        x += 4;
+        w -= 8;
+        text(g, "Your rivals", x, y + 2, 0x9F94D8, 1);
+        y += 14;
+        if (me == null || mine < 0) {
+            text(g, "Fight a boss to get", x, y, 0x6A6090, 1);
+            text(g, "on the board.", x, y + 10, 0x6A6090, 1);
+            return;
+        }
+        int myScore = score(me, tier);
+        for (int i = Math.max(0, mine - 1); i <= Math.min(st.size() - 1, mine + 1); i++) {
+            var p = st.get(i);
+            boolean self = i == mine;
+            int d = score(p, tier) - myScore;
+            String gap = self ? String.valueOf(myScore) : d > 0 ? "-" + d : "+" + (-d);
+            int gw = font.width(gap);
+            text(g, cut((i + 1) + "  " + (self ? "You" : p.name()), w - gw - 4), x, y, self ? 0x6FE0EE : 0xDDDDDD, 1);
+            textR(g, gap, x + w, y, self ? 0x6FE0EE : d > 0 ? 0xFF6E8A : 0x7EE08A, 1);
+            if (!self && hit(x - 2, y - 2, x + w + 2, y + 9, () -> go(View.PLAYER, null, p))) brackets(g, x - 2, y - 2, w + 4, 11, LILAC, .7f);
+            y += 12;
+        }
+        if (mine > 0) {
+            int toTop = score(st.get(0), tier) - myScore;
+            text(g, toTop + " from the crown", x, y, 0xFFD24A, 1);
+            y += 12;
+        }
+        y += 6;
+        text(g, "Closest records", x, y, 0x9F94D8, 1);
+        y += 12;
+        List<Chance> ch = chances(me.id());
+        if (ch.isEmpty()) text(g, "-", x, y, 0x6A6090, 1);
+        for (int i = 0; i < Math.min(6, ch.size()); i++) {
+            var c = ch.get(i);
+            var b = c.boss();
+            String pts = "+" + WEIGHT[b.tier()];
+            text(g, cut(b.name(), w - font.width(pts) - 4), x, y, COLOR[b.tier()], 1);
+            textR(g, pts, x + w, y, 0x7EE08A, 1);
+            String how = c.record() < 0 ? "nobody has soloed it" : "beat " + clock(c.record()) + " (you " + clock(c.mine()) + ")";
+            text(g, cut(how, w), x, y + 9, 0xAAAAAA, 1);
+            if (hit(x - 2, y - 2, x + w + 2, y + 18, () -> go(View.BOSS, b, null))) brackets(g, x - 2, y - 2, w + 4, 20, COLOR[b.tier()], .7f);
+            y += 21;
+        }
+    }
+
+    // ------------------------------------------------------------------ the Records tab
+
+    private void recordsTab(GuiGraphics g, long now, long va) {
+        int x = PX + 6, w = PW - 12, y = PY + 24;
+        text(g, "Newest records, first kills and crowns", x + 2, y, 0x9F94D8, 1);
+        y += 14;
+        List<com.groid.cinematics.board.BoardFeed.Event> feed = BoardClient.data().feed();
+        int vis = 13;
+        scrollMax = Math.max(0, feed.size() - vis);
+        scroll = Math.min(scroll, scrollMax);
+        if (feed.isEmpty()) text(g, "Nothing yet. Solo a boss to set the first record.", x + 4, y + 4, 0x6A6090, 1);
+        for (int i = 0; i < Math.min(vis, feed.size() - scroll); i++) {
+            var e = feed.get(scroll + i);
+            float a = clamp01((va - i * 35) / 200f);
+            if (a <= 0) continue;
+            int ry = y + i * 15;
+            CineNetwork.BossBoard b = null;
+            for (var bb : bosses()) if (bb.boss().equals(e.boss())) b = bb;
+            CineNetwork.BossBoard fb = b;
+            CineNetwork.Standing who = standing(e.who());
+            boolean over = hit(x, ry, x + w, ry + 14, () -> {
+                if (fb != null) go(View.BOSS, fb, null);
+                else if (who != null) go(View.PLAYER, null, who);
+            });
+            int kind = e.kind(), col = kind == com.groid.cinematics.board.BoardFeed.FIRST ? 0xFF6E8A : 0xFFC21E;
+            String tag = kind == com.groid.cinematics.board.BoardFeed.FIRST ? "First blood" : kind == com.groid.cinematics.board.BoardFeed.CHAMPION ? "New champion" : "Record";
+            fill(g, x, ry, x + w, ry + 14, over ? 0x24184E : 0x120E26, .85f * a);
+            fill(g, x, ry, x + 2, ry + 14, col, a);
+            text(g, tag, x + 5, ry + 3, col, a);
+            net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, SoloHud.skin(e.id(), e.who()), x + 74, ry + 3, 8);
+            text(g, cut(e.who(), 92), x + 86, ry + 3, 0xFFFFFF, a);
+            String what = kind == com.groid.cinematics.board.BoardFeed.CHAMPION ? (e.from().isEmpty() ? "the first champion" : "took the crown from " + e.from())
+                    : b == null ? e.boss() : b.name();
+            text(g, cut(what, 150), x + 182, ry + 3, b == null ? 0xC9B8FF : COLOR[Math.max(0, b.tier())], a);
+            if (kind == com.groid.cinematics.board.BoardFeed.RECORD) {
+                textR(g, clock(e.ms()), x + 368, ry + 3, 0xFFD24A, a);
+                if (!e.from().isEmpty()) text(g, cut("from " + e.from(), 60), x + 372, ry + 3, 0x9F94D8, a);
+            }
+            if (over) {
+                glow(g, x, ry, w, 14, col, .6f);
+                tip(date(e.at()), 0x9F94D8, e.kind() == com.groid.cinematics.board.BoardFeed.RECORD && e.fromMs() > 0 ? "was " + clock(e.fromMs()) : null, 0x9F94D8);
+            }
+        }
+        if (scrollMax > 0) {
+            int th = Math.max(8, Math.round(195f * vis / feed.size())), ty = y + Math.round((195 - th) * scroll / (float) scrollMax);
+            fill(g, x + w + 2, y, x + w + 3, y + 195, 0x2A2350, 1);
+            fill(g, x + w + 1, ty, x + w + 4, ty + th, VIOLET, 1);
+        }
+    }
+
+    // ------------------------------------------------------------------ the You tab
+
+    private void youTab(GuiGraphics g, long now, float clock, long va) {
+        CineNetwork.Standing me = me();
+        if (me == null) {
+            textC(g, "You have not fought a boss yet.", PX + PW / 2f, PY + 110, 0xC9B8FF, 1);
+            textC(g, "Kill one and you are on the board; solo one faster than anyone and the record is yours.", PX + PW / 2f, PY + 124, 0x8F86B8, 1);
+            return;
+        }
+        player = me;
+        List<CineNetwork.Standing> st = standings();
+        int mine = -1;
+        for (int i = 0; i < st.size(); i++) if (st.get(i).id().equals(me.id())) mine = i;
+        rivals(g, now, me, st, mine, PX + 6, AY - 14, 122);
+        playerView(g, now, clock, va, false);
     }
 
     private void left(GuiGraphics g, long now, float clock) {
@@ -300,8 +559,8 @@ public class ProjectorScreen extends Screen {
             g.pose().pushPose();
             g.pose().translate(x - 2 + slide, 0, 0);
             SoloHud.rankRow(g, font, i, iy, w + 2, 15, clock, SoloHud.skin(p.id(), p.name()));
-            SoloHud.rankText(g, font, cut(p.name(), w - 46), 28, iy + 4, i, clock + i * 9, true, 0xDDDDDD);
             String sc = String.valueOf(score(p, tier));
+            SoloHud.rankText(g, font, cut(p.name(), w - 28 - font.width(sc) - 6, i), 28, iy + 4, i, clock + i * 9, true, 0xDDDDDD);
             SoloHud.rankText(g, font, sc, w - 1 - font.width(sc) - (i < 3 ? 1 : 0), iy + 4, i, clock, false, 0xBBBBBB);
             if (i < 3) SoloHud.rankSparkles(g, i, iy, w + 2, 15, clock);
             g.pose().popPose();
@@ -369,7 +628,7 @@ public class ProjectorScreen extends Screen {
             int idx = page * PER + i;
             if (idx >= list.size()) break;
             var b = list.get(idx);
-            int cx = AX + i % COLS * (TW + 2), cy = AY + i / COLS * (TH + 3), col = COLOR[b.tier()];
+            int cx = GX + i % COLS * (TW + 4), cy = AY + i / COLS * (TH + 4), col = COLOR[b.tier()];
             float pop = easeOutBack(clamp01((va - i * 28) / 260f));
             if (pop <= .01f) continue;
             boolean over = hit(cx, cy, cx + TW, cy + TH, () -> {
@@ -389,22 +648,24 @@ public class ProjectorScreen extends Screen {
                 glow(g, cx, cy, TW, TH, col, .9f);
                 frame(g, cx, cy, TW, TH, 1, col, 1);
             }
-            if (!known) halo(g, cx + TW / 2f, cy + 26, 16, col, .45f);
+            if (!known) halo(g, cx + TW / 2f, cy + 34, 22, col, .45f);
             float spin = (now / (over ? 700f : 2600f) + i * .7f) * 57.3f % 360;
-            if (!BossModels.draw(g, b.boss(), cx + 3, cy + 2, TW - 6, 46, spin, !known)) textC(g, "?", cx + TW / 2f, cy + 20, col, 1);
-            if (!known) textC(g, "???", cx + TW / 2f, cy + 50, 0x5A5080, 1);
-            else if (h != null) {
-                face(g, h, cx + 4, cy + 50, 8);
-                textR(g, clock(h.solo()), cx + TW - 3, cy + 50, 0xFFD24A, 1);
-            } else textR(g, b.kills() + " kills", cx + TW - 3, cy + 50, 0x9F94D8, 1);
+            if (!BossModels.draw(g, b.boss(), cx + 3, cy + 3, TW - 6, 66, spin, !known)) textC(g, "?", cx + TW / 2f, cy + 30, col, 1);
+            textC(g, cut(shown(b), TW - 6), cx + TW / 2f, cy + 71, known ? col : 0x5A5080, 1);
+            if (h != null) {
+                face(g, h, cx + 4, cy + 82, 8);
+                text(g, cut(h.name(), TW - 46), cx + 14, cy + 82, 0xDDDDDD, 1);
+                textR(g, clock(h.solo()), cx + TW - 3, cy + 82, 0xFFD24A, 1);
+            } else textC(g, known ? b.kills() + " kills · no solo yet" : "never killed", cx + TW / 2f, cy + 82, 0x9F94D8, 1);
             if (over) {
-                tip(b.name(), col, TIER[b.tier()] + " " + ROMAN[b.tier()], 0x9F94D8);
+                if (known) tip(b.name(), col, TIER[b.tier()] + " " + ROMAN[b.tier()] + " · " + WEIGHT[b.tier()] + " pts", 0x9F94D8);
+                else tip("???", 0x5A5080, TIER[b.tier()] + " " + ROMAN[b.tier()] + " · nobody has killed it", 0x9F94D8);
                 star4(g, cx + TW - 2, cy + 2, now);
             }
             g.pose().popPose();
         }
         if (pages > 1) for (int i = 0; i < pages; i++) {                                                  // page dots; the wheel turns them
-            int dx = AX + AW / 2 - pages * 4 + i * 8, dy = AY + AH - 1, pi = i;
+            int dx = GX + GWID / 2 - pages * 4 + i * 8, dy = AY + AH - 1, pi = i;
             hit(dx - 2, dy - 3, dx + 5, dy + 4, () -> {
                 page = pi;
                 switched = Util.getMillis();
@@ -471,7 +732,7 @@ public class ProjectorScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(mid + 6, y0 + 2, 0);
         g.pose().scale(ns, ns, 1);
-        shimmer(g, cut(b.name(), 128), 0, 0, col, 0xFFFFFF, clock * 1.2f, clamp01(va / 150f));
+        shimmer(g, cut(shown(b), 128), 0, 0, col, 0xFFFFFF, clock * 1.2f, clamp01(va / 150f));
         g.pose().popPose();
         sprite(g, STAR[b.tier()], mid + 6, y0 + 17, 11, 10, 1);
         text(g, TIER[b.tier()] + " " + ROMAN[b.tier()], mid + 20, y0 + 18, col, 1);
@@ -541,14 +802,14 @@ public class ProjectorScreen extends Screen {
         }
     }
 
-    private void playerView(GuiGraphics g, long now, float clock, long va) {
+    private void playerView(GuiGraphics g, long now, float clock, long va, boolean backButton) {
         var p = player;
         List<CineNetwork.Standing> st = standings();
         int rank = 0;
         for (int i = 0; i < st.size(); i++) if (st.get(i).id().equals(p.id())) rank = i;
         int x0 = AX, y0 = AY, mid = x0 + 104;
         warp(g, x0 + 52, y0 + 90, va, 19);
-        back(g, now, x0, y0);
+        if (backButton) back(g, now, x0, y0);
         beam(g, x0 + 52, y0 + 190, y0 + 30, 80, now, rank == 0 ? 0xFFC93A : VIOLET, easeOutCubic(va / 450f));
         dragBox(x0 + 6, y0 + 20, 92, 160);
         float head = Mth.clamp((mx - (x0 + 52)) / 2.5f, -45, 45);                                   // the head follows the cursor
@@ -572,8 +833,8 @@ public class ProjectorScreen extends Screen {
         big(g, sc, mid + 200 - font.width(sc) * 2.5f, y0, 2.5f, 0xFFD24A, 1);
         // the numbers
         List<CineNetwork.BossBoard> held = new ArrayList<>(held(p, tier));
-        Object[][] vals = {{"Records", held.size(), 0xFFD24A}, {"Solos", p.solos(), 0xFFFFFF}, {"Kills", p.kills(), 0xFFFFFF}, {"Bosses", p.bosses(), ICE},
-                {"Firsts", p.firsts(), 0xFF8A8A}};
+        Object[][] vals = {{"Rec", held.size(), 0xFFD24A}, {"Solos", p.solos(), 0xFFFFFF}, {"Kills", p.kills(), 0xFFFFFF}, {"Bosses", p.bosses(), ICE},
+                {"1st", p.firsts(), 0xFF8A8A}};
         for (int i = 0; i < vals.length; i++)
             statBox(g, mid + 4 + i * 39, y0 + 28, 37, (String) vals[i][0], String.valueOf(vals[i][1]), (Integer) vals[i][2], now, 120 + i * 50);
         // badges: a star per tier, first blood, the cuck
