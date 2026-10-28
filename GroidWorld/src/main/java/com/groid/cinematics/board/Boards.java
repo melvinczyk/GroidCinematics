@@ -18,6 +18,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.DeferredRegister;
@@ -33,7 +34,7 @@ import java.util.List;
  * to every player when they join and each time the ledger or someone's gear changes.
  */
 public final class Boards {
-    private static final int MAX = 10, GEAR_TICKS = 100;
+    private static final int MAX = 64, GEAR_TICKS = 100;
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, GroidCinematics.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GroidCinematics.MOD_ID);
@@ -58,11 +59,13 @@ public final class Boards {
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 0) return;
+        if (e.phase != TickEvent.Phase.END) return;
+        if (e.getServer().getTickCount() % 5 == 0) Rivalry.tick(e.getServer());
+        if (e.getServer().getTickCount() % 20 != 0) return;
         MinecraftServer s = e.getServer();
         BoardGear gear = BoardGear.of(s);
         if (s.getTickCount() % GEAR_TICKS == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) gear.take(p);
-        long v = SoloBoard.version(s) * 31 + gear.version();
+        long v = (SoloBoard.version(s) * 31 + gear.version()) * 31 + BoardFeed.of(s).version();
         if (v == sent) return;
         sent = v;
         CineNetwork.BoardData data = build(s);
@@ -74,6 +77,19 @@ public final class Boards {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         BoardGear.of(p.server).take(p);
         CineNetwork.send(p, build(p.server));
+        Rivalry.login(p);
+    }
+
+    /** Sneak and right-click a projector (with anything in hand) to step its screen to the next size; everyone sees it. */
+    @SubscribeEvent
+    public static void sneakUse(PlayerInteractEvent.RightClickBlock e) {
+        if (!e.getEntity().isShiftKeyDown() || !(e.getLevel().getBlockEntity(e.getPos()) instanceof BulletinEntity be)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(e.getLevel().isClientSide));
+        if (e.getLevel().isClientSide || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        be.cycle();
+        e.getEntity().displayClientMessage(net.minecraft.network.chat.Component.literal("Screen: " + BulletinEntity.label(be.size()))
+                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
     }
 
     @SubscribeEvent
@@ -87,7 +103,7 @@ public final class Boards {
         for (BossLedger.PlayerSum p : BossFights.ledger().summary(BossFights.CATALOGUE).ranked()) {
             if (standings.size() == MAX) break;
             standings.add(new CineNetwork.Standing(p.name, p.id, p.rank, p.score, p.records, p.kills, p.solos, p.firsts, p.assists, p.bosses,
-                    p.stars.clone(), gear.get(p.id)));
+                    p.stars.clone(), gear.get(s, p.id)));
         }
         BossLedger l = BossFights.ledger();
         var sum = l.summary(BossFights.CATALOGUE).bosses();
@@ -109,6 +125,6 @@ public final class Boards {
                     b == null ? -1 : b.pioneerAt, all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
         }
         bosses.sort(java.util.Comparator.comparingInt((CineNetwork.BossBoard b) -> -b.tier()).thenComparing(CineNetwork.BossBoard::name));
-        return new CineNetwork.BoardData(standings, bosses);
+        return new CineNetwork.BoardData(standings, bosses, new ArrayList<>(BoardFeed.of(s).events()));
     }
 }

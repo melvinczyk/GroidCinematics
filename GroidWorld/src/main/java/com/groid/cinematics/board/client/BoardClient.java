@@ -25,7 +25,7 @@ import java.util.UUID;
 
 /** The projector's client side: the last data the server sent, the statues drawn from it, the thrown screen, and right-clicking that screen. */
 public final class BoardClient {
-    private static CineNetwork.BoardData data = new CineNetwork.BoardData(List.of(), List.of());
+    private static CineNetwork.BoardData data = new CineNetwork.BoardData(List.of(), List.of(), List.of());
     private static final Map<UUID, Statue> STATUES = new HashMap<>();
 
     private BoardClient() {}
@@ -66,6 +66,12 @@ public final class BoardClient {
         return t;
     }
 
+    /** A rivalry note: a toast, or the screens flashing gold. */
+    public static void note(CineNetwork.BoardNote n) {
+        if (n.kind() == CineNetwork.BoardNote.FLASH) ProjectorHolo.flash();
+        else Minecraft.getInstance().getToasts().addToast(new BoardToast(n));
+    }
+
     public static void open(CineNetwork.Standing selected) {
         Minecraft.getInstance().setScreen(new ProjectorScreen(selected));
     }
@@ -73,16 +79,16 @@ public final class BoardClient {
     /** The thrown screen (and the champion standing in it) answers a right-click like the projector does. */
     private static void use(InputEvent.InteractionKeyMappingTriggered e) {
         Minecraft mc = Minecraft.getInstance();
-        if (!e.isUseItem() || mc.player == null || mc.level == null || mc.screen != null) return;
-        Vec3 eye = mc.player.getEyePosition(), to = eye.add(mc.player.getViewVector(1).scale(6));
-        double reach = mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS ? mc.hitResult.getLocation().distanceTo(eye) : 6;
+        if (!e.isUseItem() || mc.player == null || mc.level == null || mc.screen != null || mc.player.isShiftKeyDown()) return;
+        Vec3 eye = mc.player.getEyePosition(), to = eye.add(mc.player.getViewVector(1).scale(8));
+        double reach = mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS ? mc.hitResult.getLocation().distanceTo(eye) : 8;
         BlockPos at = mc.player.blockPosition();
-        for (BlockPos p : BlockPos.betweenClosed(at.offset(-6, -5, -6), at.offset(6, 3, 6))) {
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-12, -9, -12), at.offset(12, 3, 12))) {
             if (!(mc.level.getBlockEntity(p) instanceof BulletinEntity be)) continue;
             Direction f = be.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
-            double half = BulletinRenderer.SW / 2, x = f.getAxis() == Direction.Axis.Z ? half : 0.15, z = f.getAxis() == Direction.Axis.X ? half : 0.15;
-            AABB box = new AABB(p.getX() + 0.5 - x, p.getY() + BulletinRenderer.SY - BulletinRenderer.SH / 2, p.getZ() + 0.5 - z,
-                    p.getX() + 0.5 + x, p.getY() + BulletinRenderer.SY + BulletinRenderer.SH / 2, p.getZ() + 0.5 + z);
+            double half = be.width() / 2, x = f.getAxis() == Direction.Axis.Z ? half : 0.15, z = f.getAxis() == Direction.Axis.X ? half : 0.15;
+            AABB box = new AABB(p.getX() + 0.5 - x, p.getY() + BulletinRenderer.FOOT, p.getZ() + 0.5 - z,
+                    p.getX() + 0.5 + x, p.getY() + BulletinRenderer.FOOT + be.height(), p.getZ() + 0.5 + z);
             var hit = box.clip(eye, to);
             if (hit.isEmpty() || hit.get().distanceTo(eye) > reach + 0.01) continue;
             open(null);

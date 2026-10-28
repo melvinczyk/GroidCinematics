@@ -127,6 +127,21 @@ public final class SoloBoard {
         return true;
     }
 
+    /** {@code boss}'s record (its fastest timed solo) in ms, or -1. */
+    public static synchronized long record(String boss) {
+        long best = -1;
+        for (long t : BEST.getOrDefault(boss, Map.of()).values()) if (best < 0 || t < best) best = t;
+        return best;
+    }
+
+    /** Who holds {@code boss}'s record, or null. */
+    public static synchronized String recordHolder(String boss) {
+        String who = null;
+        long best = Long.MAX_VALUE;
+        for (var e : BEST.getOrDefault(boss, Map.of()).entrySet()) if (e.getValue() < best) { best = e.getValue(); who = e.getKey(); }
+        return who;
+    }
+
     /** One player's record against a boss: kills, fastest fight and fastest solo in ms (-1: none). */
     public record Stat(String name, UUID id, int kills, long best, long solo) {}
 

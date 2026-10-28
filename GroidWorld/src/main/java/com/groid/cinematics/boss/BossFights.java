@@ -318,6 +318,7 @@ public final class BossFights {
         }
         ledger.add(f);
         save();
+        if (server != null) com.groid.cinematics.board.Rivalry.after(server, f, before);
         GroidCinematics.LOG.info("[bosses] {} killed in {} by {}", f.boss, SoloBoard.time(f.ms()),
                 String.join(", ", BossRules.credited(f).stream().map(h -> h.name).toList()));
     }
@@ -386,6 +387,7 @@ public final class BossFights {
                 abandon(boss, f, "Every fighter fell or left");
                 continue;
             }
+            com.groid.cinematics.board.Rivalry.pace(server, boss, f);
             if (f.dirty) {
                 boss.getPersistentData().put(TAG, f.save());
                 f.dirty = false;

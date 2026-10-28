@@ -28,14 +28,16 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * The champions projector in the world: a column of light rises from its lens and throws a screen above it ({@link ProjectorHolo}), the
- * champion's name and numbers on a space panel. The champion stands in the screen's left third, life-size but a little smaller, in the gear
- * they last wore, drawn by the game's own player renderer; their head turns slowly toward whoever comes close. From behind the screen is dark.
+ * The champions projector in the world: a column of light rises from its top and throws a screen above it ({@link ProjectorHolo}), as big as
+ * the projector is set to ({@link BulletinEntity#width}), opaque and drawn from far off. The champion stands as a statue in the screen's left
+ * column, scaled to the screen, in the gear they last wore, drawn by the game's own player renderer; their head turns slowly toward whoever
+ * comes close. From behind the screen is a dark pane.
  */
 public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
-    /** The screen, in blocks: its width, height and centre above the block's floor. */
-    public static final float SW = 3.2f, SH = SW * ProjectorHolo.H / ProjectorHolo.W, SY = 2.15f;
-    private static final float LENS = 0.93f, CHAMP_X = -1.02f, CHAMP_Y = 1.3f, CHAMP_SCALE = 0.72f, LOOK = 10, HEAD_YAW = 50, HEAD_PITCH = 25, EASE = 0.06f;
+    /** The screen's foot above the block's floor, in blocks. */
+    public static final float FOOT = 1.45f;
+    /** The champion's height as a share of the screen's. */
+    private static final float LENS = 1.0f, CHAMP_H = 0.66f, LOOK = 16, HEAD_YAW = 50, HEAD_PITCH = 25, EASE = 0.06f;
     private static boolean broken;
     private final PlayerModel<AbstractClientPlayer> wide, slim;
 
@@ -46,7 +48,7 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
 
     @Override
     public int getViewDistance() {
-        return 64;
+        return 128;
     }
 
     @Override
@@ -65,30 +67,32 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-f.toYRot()));                                            // +z is the front
-        beam(pose, buf, now);
+        float sw = be.width(), sh = be.height();
+        beam(pose, buf, now, sw);
         Vec3 rel = cam.subtract(pos.getX() + 0.5, 0, pos.getZ() + 0.5);
         boolean front = rel.x * f.getStepX() + rel.z * f.getStepZ() > 0;
-        screen(pose, buf, front);
+        screen(pose, buf, front, sw, sh);
         pose.popPose();
         CineNetwork.Standing champ = BoardClient.champion();
         if (champ == null) return;
-        look(be, f, pos, cam);
-        // the champion, standing in the screen's left third (the viewer's left)
-        org.joml.Vector3f at = new org.joml.Vector3f(CHAMP_X, 0, 0.12f).rotateY(-f.toYRot() * Mth.DEG_TO_RAD);
+        // the champion, standing in the screen's left column (the viewer's left) on its floor of light, as tall as most of the screen
+        float scale = CHAMP_H * sh / 1.9f, y = FOOT + sh * (1 - ProjectorHolo.FLOOR_V);
+        look(be, f, pos, cam, y + 1.62f * scale);
+        org.joml.Vector3f at = new org.joml.Vector3f(-sw / 2 + sw * ProjectorHolo.CHAMP_U, 0, 0.1f + 0.15f * scale).rotateY(-f.toYRot() * Mth.DEG_TO_RAD);
         pose.pushPose();
-        pose.translate(0.5 + at.x, CHAMP_Y, 0.5 + at.z);
-        pose.scale(CHAMP_SCALE, CHAMP_SCALE, CHAMP_SCALE);
+        pose.translate(0.5 + at.x, y, 0.5 + at.z);
+        pose.scale(scale, scale, scale);
         if (broken) plain(champ, f, be, pose, buf);
-        else statue(mc, champ, f, be, pos, partial, pose, buf);
+        else statue(mc, champ, f, be, pos, y, partial, pose, buf);
         pose.popPose();
     }
 
     /** Light widening up from the lens to the screen's foot, breathing, with motes rising in it. */
-    private static void beam(PoseStack pose, MultiBufferSource buf, long now) {
+    private static void beam(PoseStack pose, MultiBufferSource buf, long now, float sw) {
         Matrix4f m = pose.last().pose();
         VertexConsumer v = buf.getBuffer(RenderType.lightning());
-        float bottom = LENS, top = SY - SH / 2, a = 0.10f + 0.04f * Mth.sin(now / 300f);
-        float r0 = 0.12f, rx = SW * 0.45f, rz = 0.08f;
+        float bottom = LENS, top = FOOT, a = 0.10f + 0.04f * Mth.sin(now / 300f);
+        float r0 = 0.2f, rx = sw * 0.45f, rz = 0.08f;
         int ca = (int) (a * 255);
         quad(v, m, -r0, bottom, -r0 * .3f, r0, bottom, -r0 * .3f, rx, top, -rz, -rx, top, -rz, 138, 91, 255, ca, ca / 3);  // back
         quad(v, m, -r0, bottom, r0 * .3f, r0, bottom, r0 * .3f, rx, top, rz, -rx, top, rz, 138, 91, 255, ca, ca / 3);    // front
@@ -110,27 +114,30 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
         }
     }
 
-    /** The thrown screen, lit by itself; from behind, a dark pane. */
-    private static void screen(PoseStack pose, MultiBufferSource buf, boolean front) {
+    /** The thrown screen, opaque and lit by itself; from behind, a dark pane (one texel of the screen's border, darkened). */
+    private static void screen(PoseStack pose, MultiBufferSource buf, boolean front, float sw, float sh) {
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
-        float x0 = -SW / 2, x1 = SW / 2, y0 = SY - SH / 2, y1 = SY + SH / 2;
+        float x0 = -sw / 2, x1 = sw / 2, y0 = FOOT, y1 = FOOT + sh;
         int full = LightTexture.FULL_BRIGHT;
+        VertexConsumer v = buf.getBuffer(RenderType.entityCutout(ProjectorHolo.TEXTURE));
         if (front) {
-            VertexConsumer v = buf.getBuffer(RenderType.entityTranslucentEmissive(ProjectorHolo.TEXTURE));
-            v.vertex(m, x0, y0, 0).color(255, 255, 255, 235).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
-            v.vertex(m, x1, y0, 0).color(255, 255, 255, 235).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
-            v.vertex(m, x1, y1, 0).color(255, 255, 255, 235).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
-            v.vertex(m, x0, y1, 0).color(255, 255, 255, 235).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
+            v.vertex(m, x0, y0, 0).color(255, 255, 255, 255).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
+            v.vertex(m, x1, y0, 0).color(255, 255, 255, 255).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
+            v.vertex(m, x1, y1, 0).color(255, 255, 255, 255).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
+            v.vertex(m, x0, y1, 0).color(255, 255, 255, 255).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, 1).endVertex();
         } else {
-            VertexConsumer v = buf.getBuffer(RenderType.lightning());
-            quad(v, m, x0, y0, -0.01f, x1, y0, -0.01f, x1, y1, -0.01f, x0, y1, -0.01f, 40, 28, 90, 120, 120);
+            float u = 0.001f, w = 0.5f;
+            v.vertex(m, x0, y1, -0.01f).color(90, 80, 140, 255).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, -1).endVertex();
+            v.vertex(m, x1, y1, -0.01f).color(90, 80, 140, 255).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, -1).endVertex();
+            v.vertex(m, x1, y0, -0.01f).color(90, 80, 140, 255).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, -1).endVertex();
+            v.vertex(m, x0, y0, -0.01f).color(90, 80, 140, 255).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(full).normal(n, 0, 0, -1).endVertex();
         }
     }
 
     /** Eases the head toward the camera when it is close and in front, back to straight ahead when not. */
-    private static void look(BulletinEntity be, Direction f, BlockPos pos, Vec3 cam) {
-        double dx = cam.x - (pos.getX() + 0.5), dy = cam.y - (pos.getY() + CHAMP_Y + 1.62 * CHAMP_SCALE), dz = cam.z - (pos.getZ() + 0.5);
+    private static void look(BulletinEntity be, Direction f, BlockPos pos, Vec3 cam, float eye) {
+        double dx = cam.x - (pos.getX() + 0.5), dy = cam.y - (pos.getY() + eye), dz = cam.z - (pos.getZ() + 0.5);
         float yaw = 0, pitch = 0;
         if (dx * dx + dy * dy + dz * dz < LOOK * LOOK) {
             float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - f.toYRot());
@@ -144,10 +151,10 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
     }
 
     /** The champion as the game draws a player: skin, armor, held items. */
-    private void statue(Minecraft mc, CineNetwork.Standing champ, Direction f, BulletinEntity be, BlockPos pos, float partial, PoseStack pose, MultiBufferSource buf) {
+    private void statue(Minecraft mc, CineNetwork.Standing champ, Direction f, BulletinEntity be, BlockPos pos, float y, float partial, PoseStack pose, MultiBufferSource buf) {
         Statue t = BoardClient.statue(champ);
         float front = f.toYRot();
-        t.moveTo(pos.getX() + 0.5, pos.getY() + CHAMP_Y, pos.getZ() + 0.5, front, be.headPitch);
+        t.moveTo(pos.getX() + 0.5, pos.getY() + y, pos.getZ() + 0.5, front, be.headPitch);
         t.yBodyRot = t.yBodyRotO = front;
         t.yHeadRot = t.yHeadRotO = front + be.headYaw;
         t.tickCount = (int) mc.level.getGameTime();
