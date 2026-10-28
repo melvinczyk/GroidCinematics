@@ -37,6 +37,9 @@ public final class TwistedFx {
     /** A target lock on the entity: a ring turning under them, brackets closing. */
     public static final int LOCK = 11;
 
+    /** Its own sonic boom drawn this many times bigger (see {@code mixin.TwistedBoomMixin}), flanked by two more this many degrees either side. */
+    public static final float BOOM_SCALE = 2F, FLANK_DEGREES = 24F;
+
     private TwistedFx() {}
 
     public record Msg(int kind, int entity, double ax, double ay, double az, double bx, double by, double bz, int life, float size) {
