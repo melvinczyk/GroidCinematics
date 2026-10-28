@@ -1246,7 +1246,7 @@ public final class Wisps {
         root.then(Commands.literal("resync").requires(src -> src.hasPermission(2)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             WispProgress.resync(p);
-            c.getSource().sendSuccess(() -> Component.literal("[wisp] re-read the pack's boss_kills.json for " + p.getGameProfile().getName() + "."), false);
+            c.getSource().sendSuccess(() -> Component.literal("[wisp] re-read the boss ledger for " + p.getGameProfile().getName() + "."), false);
             return 1;
         }));
         root.then(Commands.literal("brain").requires(src -> src.hasPermission(2)).executes(c -> {

@@ -16,6 +16,7 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 |---|---|---|
 | *(none)* / `config` | the operator's settings screen: every setting and every move's damage, changed while the game runs | `core/config/ConfigSync` (server), `core/config/client/ConfigScreen` |
 | `moves set <move> <percent>` / `clear <move>` / `list [prefix]` / `reload` | move damage by command (tab completes the moves), saved to `config/groidcinematics-moves.json` | `gear/armor/power/MoveDamage` |
+| `bosses` / `bosses fights` / `bosses abandon [all]` / `bosses gate [unlock\|lock <boss>]` / `bosses fixstats [heal\|ratio\|dry\|effects [dry]\|auto [on\|off]\|watch]` / `bosses spawnall [gap] [noai]` / `bosses hp [radius]` | boss fight tools: the ledger, the fights going on, abandon one, the progression gates, re-apply the pack's stats (the old `/fixbossstats`), every boss in a grid (`/spawnbosses`), real health (`/bosshp`) | `boss/BossCommands`, `boss/BossFix`; docs/BOSS_FIGHTS.md |
 | `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded; whether idle bosses do it themselves after 10 minutes | `core/command/BossReset` |
 | `scene list` / `scene stop [id]` | list / stop running scenes (all, or one) | engine `command/SceneCommands`, mounted by `CineCommand` |
 | `scene pause\|resume [id]`, `scene step [ticks] [id]`, `scene seek <tick> [id]` | hold a scene's clock, run it on a few ticks, jump it ahead (never back) | `SceneCommands` |

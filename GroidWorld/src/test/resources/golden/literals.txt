@@ -1,8 +1,8 @@
-517	
+521	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-635	 
+649	 
 10	  
 1	    
 1	          
@@ -33,7 +33,7 @@
 1	  where:
 1	 %s scale %s at %s;
 2	 '
-21	 (
+23	 (
 1	 ( $1 / 100 ) * 
 3	 (-
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
@@ -71,16 +71,24 @@
 1	 (Voice hearing isn't set up on this server right now.)
 1	 (\\\\d+(?:\\\\.\\\\d+)?) ?(?:percent|%) of 
 1	 (a boss in an unloaded chunk counts the same, in world time)
+1	 (already)
 1	 (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)
 1	 (an operator can run /wisp voice setup).
-1	 (base 
+1	 (auto fixes the rest as they load)
+2	 (base 
 1	 (bond 
+1	 (bosses in unloaded chunks: /groid bosses fixstats auto on)
 1	 (capped)
+1	 (damage ratio kept)
+1	 (dry run)
+1	 (healed, not in a fight)
 1	 (in another world)
 1	 (last 
 1	 (nearest 
 1	 (needs one more yes)
+1	 (no AI)
 1	 (no fight)
+1	 (none in the groid_bosses data)
 1	 (none loaded)
 1	 (none yet: voice chat is not sending the server anything)
 1	 (normally 
@@ -102,7 +110,7 @@
 1	 -60 0.5
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
-7	 -> 
+8	 -> 
 1	 -> makes 
 1	 -> success=
 2	 .
@@ -129,8 +137,8 @@
 1	 70 
 1	 70 0
 4	 <- '
-1	 = {
 6	 > 
+1	 @ 
 1	 Also 
 1	 And 
 1	 Anything left will have gone.
@@ -189,7 +197,7 @@
 1	 age=
 1	 already
 1	 already. Keep the spare.
-20	 and 
+21	 and 
 1	 and I'll stop asking for a while.
 1	 and more
 1	 and others
@@ -205,6 +213,7 @@
 1	 awake 
 1	 away.
 1	 back out of the chests.
+1	 back to its gate
 1	 beat 
 1	 beaten 
 2	 below you
@@ -225,7 +234,10 @@
 1	 blocks. I only use ones you placed yourself.
 1	 blocks. The nearest is 
 1	 blocks. Whatever's out there, it isn't here yet.
+1	 boss(es) 
 1	 boss(es) to how they first loaded
+1	 boss(es) within 
+1	 boss(es), 
 1	 bosses=
 1	 broke their own 
 1	 bytes
@@ -233,6 +245,7 @@
 1	 cannot be viewed right now
 1	 cataclysm:altar_of_abyss
 1	 cataclysm:boss_respawner[lit=true]{EntityType:\\"cataclysm:maledictus\\"}
+1	 changed, 
 1	 chat, 
 1	 chest
 1	 chest or shulker box
@@ -246,6 +259,7 @@
 1	 day ago
 2	 days ago
 1	 dealt with. I'd cheer, if cheering counted.
+1	 deaths)
 2	 defeated
 1	 defeated 
 1	 deliveries named the right one
@@ -261,6 +275,7 @@
 1	 dying 
 1	 elite 
 1	 entities
+1	 entities set in the config)
 1	 eye 
 21	 eyes
 1	 facing 
@@ -275,15 +290,22 @@
 1	 felled
 1	 felled 
 1	 felled. 
+1	 fight(s)
+1	 fight(s) going on
+1	 fight(s) going on; 
+1	 fights in the ledger (
 1	 finally down. 
+1	 first
 1	 following us, or are we following 
 1	 for a bit.
 1	 for a while. Pace yourself.
 1	 for my 
 1	 for our 
 1	 for the 
+1	 for the first time
 1	 for you
 1	 for you.
+1	 forced open
 1	 frames)
 1	 frames: keyboard, click or breath)
 1	 free slot
@@ -291,6 +313,7 @@
 2	 from 
 1	 from the caps
 1	 full.
+1	 gate(s)
 1	 gift, 
 1	 goes into 
 1	 goes on 
@@ -312,10 +335,12 @@
 1	 hour ago
 2	 hours
 2	 hours ago
+1	 hp
 1	 hp %.0f/%.0f
 2	 hp .*
+1	 hp, 
 1	 hunger.
-5	 in 
+6	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
 1	 in hand
@@ -344,6 +369,7 @@
 1	 is not registered (GeckoLib is needed).
 1	 is on its last legs. It has legs?
 1	 is our 
+1	 is sealed: defeat 
 1	 is still out there.
 1	 is the 
 1	 is watching someone else
@@ -355,7 +381,7 @@
 1	 itself adds nothing to it.
 1	 itself gives 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
-1	 killed 
+2	 killed 
 1	 kills
 1	 left
 1	 left 
@@ -366,7 +392,9 @@
 1	 link: 
 1	 list 
 1	 list is left. All of it is down.
+1	 loaded boss(es); 
 1	 loud frames sound like a voice
+2	 lvl:
 1	 many 
 1	 messages split right
 1	 messages told apart (to the Wisp, or only about it / not about it)
@@ -397,7 +425,7 @@
 1	 minibosses yet. They sit one rank below the full bosses.
 1	 minibosses. All felled.
 4	 minute
-3	 minutes
+4	 minutes
 1	 minutes ago
 1	 minutes sprinting.
 1	 minutes unhit
@@ -409,7 +437,7 @@
 2	 mode
 1	 model (
 1	 model loaded).
-12	 more
+13	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -428,7 +456,7 @@
 1	 next.
 2	 noai 
 1	 not beat
-16	 of 
+17	 of 
 1	 of 36.
 1	 of his within 40 blocks.
 1	 of it.
@@ -510,12 +538,14 @@
 1	 seconds sprinting.
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
+1	 self-resetting boss(es)
 1	 set a new personal best against 
 1	 set the first solo record against 
 1	 size 
 1	 slain 
 1	 slot
 1	 solid=
+1	 soloed 
 1	 speak yet. Beat 
 1	 speaking 
 1	 sqrt $1 
@@ -542,10 +572,12 @@
 7	 to 
 1	 to a stack)
 1	 to get 
+1	 to go
 1	 to go 
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 took the 
 1	 topic, 
+1	 tracked; 
 1	 units, throne at 
 1	 up.
 2	 uses left.
@@ -557,6 +589,7 @@
 1	 where it is. Try a cookie.
 1	 which 
 1	 will use 
+1	 with effects to change
 2	 within 
 1	 won't last. Swap it, or mend it.
 2	 would not load
@@ -567,6 +600,7 @@
 1	 {Tags:[\\"groidcine_nointro\\"]}
 2	 | 
 4	 ~
+1	 • 
 7	!
 1	! ALMOST THERE!
 1	! FINISH IT!
@@ -575,9 +609,10 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-18	#
+17	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
+1	#%06X
 3	#GIB#
 1	#version 150
 1	#version 430\\n#define USE_SSBO 1
@@ -623,6 +658,7 @@
 1	' (its mod is missing).
 2	' (try /groid moves list)
 1	' -> 
+1	' : '
 1	' any time.
 1	' in this pack
 1	' is not allowed for 
@@ -630,7 +666,6 @@
 2	' parsed as 
 1	' shrinks to one word '
 1	' to here.
-1	'([^']+)'\\\\s*:\\\\s*(\\\\d+)
 1	'.
 1	'. I have: 
 1	'. There are: 
@@ -799,6 +834,7 @@
 1	)(?![a-z])
 1	))(?![\\\\p{L}\\\\p{N}_])
 1	))|(?<item>
+1	), and self-resetting bosses are watched
 3	).
 1	). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\\n
 1	). Run again with: --setup turbo
@@ -820,10 +856,10 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-10	+
+11	+
 1	+-*/^
-8	,
-73	, 
+9	,
+80	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -847,6 +883,8 @@
 1	, hunted by 
 1	, if I'm counting right.
 1	, last 
+1	, last hit 
+1	, level set
 1	, loaded 
 1	, moved 
 1	, no apex kills; /gamemode creative to compare
@@ -878,6 +916,7 @@
 1	, viewed on this client 
 1	, who looks real.
 1	, with 
+1	, world 
 1	, worldFrames=
 1	, your 
 1	,:!;
@@ -889,7 +928,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-21	-
+22	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -953,6 +992,7 @@
 1	.*\\\\.(dll|so|dylib)$
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
+1	.*lvl:[1-9].*
 2	..
 6	...
 1	...Fine. Sorry would help, by the way.
@@ -1019,13 +1059,13 @@
 2	.sub
 1	.switch
 2	.third
+1	.tmp
 1	.txt
 2	.ultimate
 1	.walk
 1	.wav
 1	.zip
-17	/
-1	//
+19	/
 1	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
 3	/assets/groidcinematics/qa/
@@ -1048,6 +1088,7 @@
 1	/assets/groidcinematics/wisp_lines_whisper.txt
 1	/assets/groidcinematics/wisp_lines_world.txt
 1	/assets/groidcinematics/wisp_whispers.txt
+1	/fights.json, stats.json)
 1	/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)
 1	/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset...
 1	/groid reset 
@@ -1215,8 +1256,8 @@
 1	9fan_mad
 1	9nova_red
 1	9sweep_mad
-11	:
-21	: 
+12	:
+24	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1257,6 +1298,8 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 7	; 
+1	; epoch 
+1	; fixing:
 1	; it wasn't addressed: start with 'wisp'
 1	; the door is open to those past the Apex rule.
 1	; the door is shut.
@@ -1332,6 +1375,8 @@
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
 1	A beggar, of no city
+1	A boss fight is abandoned when no player has hurt the boss for this many minutes: the boss heals to full and its fighters see Fight Abandoned.
+1	A boss fight is also abandoned when every fighter has been dead, offline or out of range for this many seconds.
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
 1	A brand burns into you. Break its guard before it bursts.
@@ -1418,6 +1463,7 @@
 2	AUTO
 1	AWAKE, scenes over  
 1	AYO WISP
+1	Abandoned by an operator
 3	About 
 1	About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).
 1	About this many minutes pass between stirrings of the King while a player is in the Nether.
@@ -1499,6 +1545,7 @@
 1	Anything not placed above.
 1	Anything that dies near a camp feeds it: the Standard heals, the banners harden, the garrison grows.
 1	Anytime. Seriously. Any time.
+1	Apex Boss
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
 1	Apotheosis Nova
@@ -1552,7 +1599,6 @@
 1	BLAZING
 2	BORED
 1	BOSS GONE
-1	BOSSES
 1	BREATHE
 1	Back again. What do you need?
 1	Back in the chests it goes.
@@ -1853,6 +1899,7 @@
 1	EffectBlock
 1	Eight blocks there for every one in the Nether.
 1	Elder guardian. Gone. My glow stopped shaking. A little.
+1	Elite Boss
 1	Ember
 1	Ember Rupture
 1	Empty mesh
@@ -1868,6 +1915,7 @@
 2	Envoys
 1	Ever been clicked? Right in the middle?
 1	Every dragon move's damage is multiplied by this.
+1	Every fighter fell or left
 1	Every item
 1	Every move at once
 1	Every undead in the world answers to him. He steals souls and seals them into scrolls. Don't let him have yours.
@@ -1917,6 +1965,7 @@
 1	Fetching
 1	Fetching 
 1	Fetching.
+1	Fight Abandoned
 1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
 1	Fills in the command; press enter to clear the whole list
@@ -2028,6 +2077,7 @@
 1	Gravity: still undefeated.
 1	Great minds. Or great lights.
 1	Great! I found a corner to hover in. Premium real estate.
+1	Greater Boss
 1	Greatest strength a camp can grow to (1-4: more banners and garrison with each).
 1	Green it is. Don't call me a slime.
 1	Green. Cosy. A bit creeper, but cosy.
@@ -2087,6 +2137,10 @@
 1	GroidEnvoy
 1	GroidEyeFor
 1	GroidEyeUntil
+1	GroidFight
+1	GroidFightDone
+1	GroidFixBase
+1	GroidFixEpoch
 1	GroidForm
 1	GroidGemKeeper
 1	GroidHand
@@ -2567,6 +2621,7 @@
 1	Hover.
 1	How do you stop a zombie from smelling? Cut off its nose. Don't. They get cranky.
 1	How does a ghost start a letter? 'Boo-ar...' I'll stop.
+1	How far from the boss (or in another dimension) a fighter counts as gone.
 1	How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).
 1	How hard each armor and weapon move hits.
 1	How long a Soul Rider's hound hunts before it gives up.
@@ -2960,6 +3015,7 @@
 1	LeftWing
 1	LeftWingEdge
 1	Legs
+1	Lesser Boss
 1	Let him live four minutes and he plants the standard: a camp.
 1	Let me look. Follow me.
 1	Let me see for you.
@@ -3010,7 +3066,6 @@
 1	MAXIMUM
 1	MEND
 6	MINE
-1	MINIBOSSES
 1	MISS
 3	MISSED
 1	Made it. I'm all tingly.
@@ -3053,6 +3108,7 @@
 1	Mine's looked like that since the Nether.
 1	Mine's the better 
 1	Minecraft? It's a good world. Lots of dark. Good for glowing in.
+1	Mini Boss
 1	Miniboss: 
 2	Minibosses
 1	Minimum blocks between camps.
@@ -3100,6 +3156,7 @@
 1	My favourite person! ...Don't tell the other people.
 1	My habits
 1	My voice doesn't go that low. I did my best.
+1	Mythic Boss
 10	N
 12	NAME
 1	NE
@@ -3247,6 +3304,7 @@
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
 2	Nobody has fought it yet.
+1	Nobody has hurt it for 
 1	Nobody has soloed a boss yet.
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
@@ -3317,11 +3375,14 @@
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
-2	OFF
+3	OFF
 1	OFF (
 3	ON
+1	ON: every boss is fixed as it loads (epoch 
 1	ONE MORE, 
 1	ONNX Runtime has no library for this server (
+1	OPEN
+1	OPEN (forced)
 1	Obsidian is a friend. Lava is not.
 1	Obviously. We're helpful.
 1	Of course it is.
@@ -4173,7 +4234,6 @@
 1	The most health ONE blow can take, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit.
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The opening is already playing (/groid scene stop).
-1	The pack's fight log, relative to the game directory. boss_kills.json beside it gives the soloists' uuids.
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The post-Enforcer mechanics 
 1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
@@ -4415,8 +4475,10 @@
 1	When it falls, the Pursuer comes.
 1	When the ash falls, get to open ground and pick your line. Never stand still.
 1	Where is what? Try 'where are my diamonds'.
+1	Where the boss ledger is kept, relative to the game directory: fights.json (every fight) and stats.json (kills, records, badges, ranks; what the website reads). The first start without it reads the old KubeJS files (kubejs/exported/boss_fights.json and boss_kills.json) once.
 1	Where's the fire? Is there fire? I can't smell.
 1	Which 
+1	Which fight times from the old KubeJS log count toward bests, records and medals: ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.
 1	Which item
 1	Which item? Say 'how do I craft an iron pickaxe'.
 1	Whisper
@@ -4656,6 +4718,7 @@
 1	Zerobarbecue117
 1	Zombies never say sorry. Have you noticed?
 2	Zone
+1	[
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
 1	[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n
 1	[%.1f s of audio] ignored: not speech (%s)%n%n
@@ -4806,6 +4869,32 @@
 1	[azazel] trial failed, ending it
 1	[azazel] trial of {} ends: {}
 1	[azazel] trial over
+7	[bosses] 
+1	[bosses] abandoned 
+1	[bosses] auto fix is 
+1	[bosses] auto fix: {} {} -> {} hp {}
+1	[bosses] could not read the KubeJS boss files in {}: {}
+1	[bosses] could not set an Auto Leveling level ({}); levels left alone
+1	[bosses] could not write the boss ledger to {}: {}
+1	[bosses] fixed 
+1	[bosses] gate on {} is part of a cycle: left open
+1	[bosses] migrated {} fights and {} players' kill counts from {}
+1	[bosses] no gate on 
+1	[bosses] no mob is in groid:minibosses or groid:bosses_tier1..5: is the Groid Tags datapack loaded? No boss fight will be tracked.
+1	[bosses] permanenteffects.txt: 
+1	[bosses] reset caught: {} {} -> {} hp{}
+1	[bosses] spawned 
+1	[bosses] watching 
+1	[bosses] {} boss names and {} gates from groid_bosses
+1	[bosses] {} bosses and minibosses from the groid tags
+1	[bosses] {} fight abandoned after {} ({}); healed to full
+1	[bosses] {} fights from {}
+1	[bosses] {} is not a valid groid_bosses file: {}
+1	[bosses] {} is still installed: it and this mod both count boss kills, so every kill is counted twice. Retire it (kubejs/_retired_scripts).
+1	[bosses] {} is unreadable ({}); trying the backup
+1	[bosses] {} killed in {} by {}
+1	[bosses] {} never came back after its phase ended: the fight is dropped
+1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -4975,7 +5064,7 @@
 1	[wisp voice] {} said: {}
 1	[wisp] learned '{}' as {}{}
 1	[wisp] overheard '{}'
-1	[wisp] re-read the pack's boss_kills.json for 
+1	[wisp] re-read the boss ledger for 
 1	[wisp] read '%s' as %s slot='%s' (%.1f)
 1	[wisp] tells '{}'
 1	[wisp] {}
@@ -4990,7 +5079,6 @@
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 3	\\\\.
 1	\\\\.$
-1	\\\\R
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
 1	\\\\b(?:in|for|after)\\\\s+(an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|forty five|sixty|\\\\d+(?:\\\\.\\\\d+)?)\\\\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|ingame days?|minecraft days?)\\\\b
 1	\\\\b(?:it|that|them|they|those|this|him|her)\\\\b
@@ -5011,7 +5099,7 @@
 1	\\\\s*(?:[,;.!?]+\\\\s*(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|next)?\\\\s*|\\\\s+(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|plus|next)\\\\s+|\\\\s+and\\\\s+)
 29	\\\\s+
 1	\\\\s+$
-9	\\\\|
+10	\\\\|
 8	\\n
 2	\\n    
 1	\\nAllowed: 
@@ -5020,13 +5108,13 @@
 1	\\nThe microphone is giving only silence (loudest sound so far: 
 1	\\n\\nDefault: 
 1	\\n\\nTakes hold after a restart.
-1	\\n}
 3	\\r
 1	\\r  level 
 11	\\t
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 7	]
+1	] 
 1	] angle, /view stop
 1	] run data merge entity @s {NoAI:1b}
 1	],
@@ -5096,7 +5184,6 @@
 1	^[a-z0-9_.-]*:
 1	^\\"|\\"$
 1	^\\\\s*-
-1	^\\\\s*\\\\*?\\\\s*
 1	^how many (.+?)(?: are| is)?(?: there)?
 1	^my 
 1	^remove 
@@ -5210,13 +5297,14 @@
 2	aPosition
 1	aUv
 3	a\\",\\"finisher\\":\\"
-1	a_boss_roster.js
 2	a_come
 2	a_crack
 2	a_door
 2	a_fall
 3	aarch64
-2	abandoned
+1	abandon
+1	abandonMinutes
+3	abandoned
 2	abcdefghijklmnopqrstuvwxyz
 1	abilities
 1	abort
@@ -5356,7 +5444,7 @@
 1	alexsmobs:void_worm
 5	alive
 1	alive 
-17	all
+18	all
 1	all alone
 1	all_bosses
 1	allium
@@ -5469,7 +5557,7 @@
 2	another
 1	antidote
 1	anvil
-8	any
+9	any
 1	any bosses left
 1	any danger
 1	any info on {k}
@@ -5495,7 +5583,7 @@
 1	appear
 1	apple
 1	apply
-1	applyAttributeBonuses
+2	applyAttributeBonuses
 1	appreciate (?:it|you|that|everything|all)
 1	appreciate it
 1	appreciate you
@@ -5642,8 +5730,9 @@
 2	ask
 1	ask for
 2	asshole
+2	assists
 1	assume
-14	at
+16	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	atm
 35	attack
@@ -5664,7 +5753,7 @@
 1	audioCtx
 1	aura_farm
 1	author
-3	auto
+6	auto
 1	auto heal
 1	auto healing
 1	auto pickup
@@ -5689,6 +5778,7 @@
 1	awakening_three
 1	awakening_two
 2	away
+1	awayBlocks
 1	awesome
 1	awful
 1	awful_ghast
@@ -5772,7 +5862,7 @@
 1	azaztruephase
 1	azaztruescout
 1	azure_bluet
-2	b
+4	b
 1	b:
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":184007,\\"participants\\":{\\"
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":95000,\\"participants\\":{\\"
@@ -5962,6 +6052,10 @@
 1	best thing (?:in|about)
 2	best wisp
 1	best wisp ever
+1	bestMs
+1	bestShare
+1	bestShareAt
+1	bestShareHp
 3	bestie
 4	bet
 1	better
@@ -6059,6 +6153,7 @@
 1	blood_tyrant
 1	bloom.frag
 1	blossom
+2	blows
 2	blud
 3	blue
 1	blue_orchid
@@ -6088,19 +6183,22 @@
 3	boros_breath
 2	boros_volley
 1	bos
-40	boss
+45	boss
 1	boss progress
 1	boss stands
 1	boss:
+1	bossDataDir
 1	bossEvent
 2	bossName
-2	boss_fights.json
-4	boss_kills.json
+3	boss_fights.json
+3	boss_kills.json
+1	boss_phases
 2	boss_rewards.js
 1	boss_stand
 1	boss_time
+1	boss_untracked
 1	boss_weapon
-20	bosses
+24	bosses
 1	bosses beaten
 1	bosses defeated
 1	bosses i have beaten
@@ -6110,6 +6208,11 @@
 1	bosses left
 1	bosses stand
 1	bosses's
+1	bosses_tier1
+1	bosses_tier2
+1	bosses_tier3
+1	bosses_tier4
+1	bosses_tier5
 1	bossman
 2	bossreset
 2	bossresetstruct
@@ -6219,7 +6322,7 @@
 1	bust a move
 2	but
 1	buzz off
-3	by
+4	by
 1	by itself
 1	by yourself
 3	bye
@@ -6441,6 +6544,7 @@
 2	chance
 4	change
 1	change back
+1	changed
 1	channeling
 1	chaos
 4	chaos_spawner
@@ -6671,7 +6775,7 @@
 1	collect the loot
 1	collectin
 2	collecting
-4	color
+5	color
 1	colossus
 3	colour
 1	column
@@ -6717,6 +6821,7 @@
 2	confidence
 2	config
 2	configgui
+1	configurablemobpotioneffects
 1	congratulate
 1	congratulating
 2	construct
@@ -6853,7 +6958,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-1	damage
+2	damage
 1	damage 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
@@ -6870,6 +6975,7 @@
 1	damage @s 5 minecraft:fall
 1	damage @s 6 minecraft:mob_attack by @e[type=minecraft:skeleton,limit=1,sort=nearest]
 1	damage @s 7 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]
+1	damage ratio kept
 2	damageCaps
 1	damn
 1	danc
@@ -6878,7 +6984,8 @@
 2	dandelion
 1	dang
 4	danger
-1	daripher.autoleveling.event.MobsLevelingEvents
+1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
+2	daripher.autoleveling.event.MobsLevelingEvents
 4	dark
 2	dark in here
 1	dark_crystal
@@ -6937,7 +7044,7 @@
 3	death_thanks
 1	death_three
 1	death_two
-6	deaths
+8	deaths
 1	debug
 1	deed_here_close
 1	deed_here_death
@@ -7048,6 +7155,7 @@
 4	dive_bomb
 1	dk
 3	dm
+2	dmg
 2	dnt
 12	do
 1	do a backflip
@@ -7204,6 +7312,7 @@
 2	drum
 1	drumRange
 19	drummer
+2	dry
 1	dud
 5	dude
 2	due
@@ -7236,8 +7345,8 @@
 1	dungeonnowloading:vertex_bow|minecraft:spectral_arrow
 1	dunk
 1	dunno
-3	durationMs
-3	durationSeconds
+6	durationMs
+6	durationSeconds
 2	dusk
 2	dust
 1	dust_rise
@@ -7325,6 +7434,7 @@
 1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
+1	effects
 1	effects shown: 
 1	efficiency
 1	egg
@@ -7455,6 +7565,7 @@
 1	entity/gilded_golem.png
 1	entrance
 2	entries
+5	env
 10	envoy
 1	envoyArmorBonus
 1	envoyBodies
@@ -7471,6 +7582,7 @@
 1	envoy_test
 2	epic
 1	epic_material
+2	epoch
 2	equip
 1	equipped
 2	er
@@ -7486,7 +7598,7 @@
 1	esoteric_material
 1	etch
 1	evasion
-1	even
+2	even
 2	ever
 1	everlasting
 9	every
@@ -7612,7 +7724,7 @@
 1	eyeacts_herald_
 3	eyes
 2	eyo
-1	f
+3	f
 1	f_104213_
 1	f_115290_
 2	f_115291_
@@ -7725,7 +7837,9 @@
 1	fighter
 1	fighters
 1	fighting
-1	fights
+5	fights
+3	fights.json
+2	fights.json.bak
 1	figure 8
 1	figure eight
 4	figure8
@@ -7748,7 +7862,8 @@
 14	find
 1	find 
 1	fine
-9	finisher
+1	finisher
+1	finisherWeapon
 8	fire
 1	fire king
 1	fire_aspect
@@ -7760,7 +7875,8 @@
 2	firefly
 7	firework
 3	fireworks
-2	first
+5	first
+1	firsts
 2	fish
 1	fish bite sooner.
 1	fishing fish
@@ -7769,6 +7885,7 @@
 1	fist bump
 1	fitch
 5	five
+1	fixstats
 8	flag
 2	flags
 1	flame
@@ -7780,7 +7897,7 @@
 4	flinch
 1	flint
 5	flip
-1	floor
+2	floor
 1	flower
 1	flowers
 13	fly
@@ -7832,6 +7949,7 @@
 1	forget this spot
 1	forgive me
 1	forgive_after
+2	format
 1	former
 1	forsaken
 5	fortress
@@ -7928,14 +8046,16 @@
 6	gamerule screenShake false
 23	gamerule sendCommandFeedback false
 2	gang
+3	gap
 1	gaple
 2	gapple
 3	garbage
 1	gard
 1	garrison
-3	gate
+4	gate
 1	gate_
 3	gated
+2	gates
 6	gather
 1	gatherin
 2	gathering
@@ -7996,12 +8116,16 @@
 1	get these
 1	get those
 1	getBeamShootFrom
+1	getCAStacks
 1	getDamage
 1	getDimensions
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
+1	getLevel
 1	getMouthPosition
+1	getSettingsForEntity
+1	getStackInSlot
 1	getStyle
 1	getUpdatePacket
 1	getUpdateTag
@@ -8117,6 +8241,7 @@
 1	golem
 2	golems2
 1	gone
+1	goneSeconds
 3	gonna
 8	good
 1	good boy
@@ -8193,7 +8318,7 @@
 1	grey
 1	grief
 1	grieving
-5	groid
+7	groid
 5	groid age on
 3	groid altar call
 3	groid altar end
@@ -8395,6 +8520,7 @@
 1	groid wisp regard 0
 1	groid wisp regard 70
 7	groid wisp reset
+1	groid-boss-ledger
 1	groid-wisp-brain-setup
 1	groid-wisp-ears
 1	groid-wisp-ears-sweep
@@ -8424,6 +8550,7 @@
 2	groidKaizoShardZ
 2	groid_banner
 2	groid_beast
+1	groid_bosses
 1	groid_calling
 1	groid_caravans
 1	groid_cav
@@ -8524,6 +8651,8 @@
 1	groidcinematics:weaver
 1	groidcinematics:wisp
 1	groidcinematics_azazel
+1	groidcinematics_boss_gates
+1	groidcinematics_bossfix
 1	groidcinematics_brain
 1	groidcinematics_ears
 1	groidcinematics_hunt
@@ -8674,12 +8803,13 @@
 1	heads
 1	headspin
 1	headsup
-8	heal
+12	heal
 1	heal me again
 1	heal me automatically
 1	heal me when i need it
 1	heal potion
-3	healed
+5	healed
+1	healed to full
 7	healing
 1	healing me
 1	healing potion
@@ -8688,6 +8818,7 @@
 1	heals
 11	health
 1	health potion
+1	health untouched
 1	healthy
 1	heard \\"
 1	heard nothing it could read (
@@ -8843,6 +8974,7 @@
 1	hints
 2	hips
 2	his
+2	hits
 1	hits knock things further back.
 1	hits set things on fire.
 2	hiya
@@ -9017,7 +9149,7 @@
 1	hows it going
 1	hows my health
 1	hows {k}
-7	hp
+10	hp
 1	hp 
 1	hp %.0f/%.0f target %s resistance %s
 3	hpGate25
@@ -9176,7 +9308,7 @@
 2	iam
 1	ice_cream
 1	icecream
-9	id
+11	id
 1	idc
 1	idems
 1	identify that
@@ -9457,7 +9589,7 @@
 2	junk_removed
 11	just
 1	just now
-9	k
+11	k
 2	k:
 12	kaizo
 1	kaizo.music
@@ -9559,7 +9691,7 @@
 1	kill count
 1	kill:
 4	killer
-9	kills
+12	kills
 1	kind
 1	kind_
 1	kind_cure
@@ -9613,12 +9745,12 @@
 1	kraken
 1	ks
 5	kubejs
-1	kubejs/exported/boss_fights.json
 1	kukulkan
 1	l
 1	l8r
 3	lab
 1	lab.json
+1	label
 2	lad
 2	ladder
 1	ladderCalledThing
@@ -9626,6 +9758,7 @@
 13	ladder_
 1	lag
 1	lag laggy
+1	lain.mods.cos.api.CosArmorAPI
 2	lame
 5	lance
 7	land
@@ -9640,7 +9773,7 @@
 4	laserEnd
 1	laser_launch
 1	lash
-4	last
+9	last
 1	last death
 4	lastRollDay
 3	latch
@@ -9702,6 +9835,8 @@
 13	left_leg
 5	left_wing
 2	left_wing2
+3	legacy
+1	legacyTimes
 3	legend
 31	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
@@ -9776,6 +9911,7 @@
 1	leviathananims
 1	leviathanlook
 1	lewd
+2	lg
 2	lib
 1	libvosk.dll
 1	libvosk.dylib
@@ -9825,7 +9961,7 @@
 1	loadLibrary
 5	locate
 1	location
-1	lock
+2	lock
 5	lockOffsetX
 5	lockOffsetZ
 2	lockX
@@ -10020,6 +10156,7 @@
 1	luxfight_
 9	luxtructosaurus
 1	luxtructosaurus_ash
+1	lvl:
 3	m
 1	m_108829_
 1	m_109120_
@@ -10132,7 +10269,10 @@
 3	mate
 1	math
 2	maul
+2	max
 1	maxBeamTime
+2	maxHealth
+1	maxLevel
 7	max_per_hit
 7	max_per_window
 1	may be dropped
@@ -10151,6 +10291,7 @@
 3	mean
 1	mean it
 2	meant
+1	medals
 2	medic
 5	medium
 1	medkit
@@ -10416,6 +10557,7 @@
 1	minecraft:wither_skeleton_skull
 7	minecraft:zombie
 3	minecraft:zombie_villager
+1	mini
 1	mini boss
 1	mini bosses
 1	mini-boss
@@ -10443,7 +10585,7 @@
 2	mod
 2	modMobGriefing
 1	modd
-5	mode
+7	mode
 4	model
 4	model.bin
 4	model.onnx
@@ -10498,6 +10640,7 @@
 1	mrak
 1	mraks
 1	mrk
+3	ms
 3	msg
 1	msg.groidcinematics.paimon.ash
 1	msg.groidcinematics.paimon.door
@@ -10617,7 +10760,7 @@
 2	naga
 1	nagging
 5	nah
-43	name
+48	name
 1	named
 9	nameless
 1	nameless_chamber
@@ -10630,6 +10773,7 @@
 1	nameless_madness
 1	nameless_move_
 1	nameless_wake
+2	names
 1	nap time
 1	nauseous
 1	naw
@@ -10780,7 +10924,7 @@
 5	nine
 1	nini
 15	no
-1	no 
+2	no 
 1	no Paladin within 64 of 
 1	no altar
 1	no auto heal
@@ -10814,6 +10958,7 @@
 1	noContext
 1	noSpeechThold
 1	noTimestamps
+2	noai
 1	nobody
 1	nobody (?:is|plays) (?:on|online|here)
 1	nobody asked for you
@@ -10916,7 +11061,7 @@
 2	ocean_monument
 14	of
 1	ofd
-26	off
+27	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -10945,7 +11090,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-35	on
+36	on
 1	on again
 1	on do
 2	on fire
@@ -10957,6 +11102,7 @@
 1	on_foot
 11	one
 1	one arrow in your pack lasts forever.
+1	one of 
 1	ong
 1	online
 1	only
@@ -11007,7 +11153,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-6	open
+8	open
 1	open, sections 
 1	openHand
 2	openUntil
@@ -11062,6 +11208,7 @@
 31	ownerUUID
 1	oxeye_daisy
 2	oy
+2	p
 3	p2
 3	p3
 2	p_apo1
@@ -11167,9 +11314,9 @@
 1	paradox
 2	park
 1	parryTicks
-8	participants
+2	participants
 2	particles
-1	party
+2	party
 2	pas
 5	pass
 1	pass me
@@ -11201,6 +11348,7 @@
 10	percent
 1	perform
 1	peril
+1	permanenteffects.txt
 2	permanently
 1	person
 10	pet
@@ -11276,6 +11424,7 @@
 1	pink
 1	pink_petals
 1	pink_tulip
+1	pioneer
 1	pipe down
 1	piss off
 4	pitch
@@ -11310,7 +11459,7 @@
 15	player
 1	player.
 3	playeranimator
-2	players
+6	players
 1	playtime
 21	please
 15	pls
@@ -11448,7 +11597,7 @@
 1	rabbit_hide
 1	race
 1	radiance
-4	radius
+6	radius
 5	rage
 1	rage quit
 1	ragequit
@@ -11468,6 +11617,7 @@
 1	random
 1	randomly
 3	range
+1	rank
 1	rapier
 2	rappidCutActive
 1	rappidCutFieldActive
@@ -11477,7 +11627,7 @@
 1	rarely
 5	rarity
 1	rather
-1	ratio
+2	ratio
 3	rattle
 1	ravager
 1	rave
@@ -11541,7 +11691,8 @@
 1	recipe for
 3	recipes
 3	recoil
-4	record
+5	record
+1	records
 1	recovery
 5	red
 1	red_mushroom
@@ -11611,7 +11762,7 @@
 1	rending
 1	repair
 1	require
-1	requires
+2	requires
 4	reset
 1	reset -> reference 
 1	reset_real
@@ -11815,6 +11966,7 @@
 1	ruined portal
 4	ruined_portal
 1	ruler_of_abyss
+1	rules
 1	rumour_
 4	run
 1	run along
@@ -11833,6 +11985,7 @@
 2	rz
 38	s
 1	s 
+1	s ago:
 2	s are
 1	s)
 2	s:
@@ -11874,6 +12027,7 @@
 1	save this location
 1	save this place
 1	save this spot
+1	saved
 1	saved me
 1	saved places
 1	saved spots
@@ -11902,6 +12056,7 @@
 1	school has been rough lately
 2	scoop
 1	scoop up
+1	score
 1	scoreboard players get chariot_dead groid_ledger
 1	scout_back
 1	scout_door
@@ -11919,6 +12074,7 @@
 1	screen.groidcinematics.ledger.empty
 1	screen.groidcinematics.ledger.title
 1	screw you
+1	scripted_death
 2	scrollBlacklist
 2	scroll_binder
 1	scum
@@ -11943,6 +12099,7 @@
 1	seal_test
 1	seal_veil
 1	seal_veil_b
+1	sealed, 
 2	seals
 1	search
 1	search any mob...
@@ -11988,11 +12145,13 @@
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
+1	setLevel
 2	setOwner
 1	setOwnerEntity
 1	setSecondPhase
 1	setShooter
 1	setSleep
+1	setStackInSlot
 1	setTargetEntity
 1	setTexture
 1	setThrower
@@ -12040,7 +12199,7 @@
 4	shake_off
 1	shalker
 2	shardfall
-5	share
+2	share
 1	sharpness
 1	shawty
 1	she
@@ -12120,6 +12279,7 @@
 1	simplyswords:one_handed_throw_chakram_right
 1	simplyswords:pose_chakram_idle
 1	simplyswords:pose_greatsword
+1	simplyswords:watcher_claymore
 5	sing
 1	sing a song
 1	sing me a song
@@ -12194,9 +12354,9 @@
 2	soared
 4	solar
 1	soldier
-4	solo
-1	soloFile
+5	solo
 1	soloHud
+1	soloMs
 1	solo_board
 1	solo_fight_end.png
 1	solo_fight_hidden.png
@@ -12205,6 +12365,7 @@
 1	solo_result_group.png
 1	solo_result_none_yet.png
 1	solo_result_soloed.png
+1	solos
 10	some
 2	somebody
 5	someone
@@ -12290,6 +12451,7 @@
 13	spawn
 1	spawn's
 1	spawn_idle
+1	spawnall
 2	spawned
 1	spawns
 2	spct
@@ -12351,9 +12513,9 @@
 1	star_crystal
 3	starfall
 1	starfall_chain
-1	stars
+2	stars
 2	starshardBurstDone
-10	start
+12	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -12364,6 +12526,7 @@
 1	started
 6	startedAt
 1	starting...
+1	startingLevel
 5	starve
 2	starving
 2	starwaveInward
@@ -12372,9 +12535,11 @@
 2	stashed
 1	stass
 1	stat
+1	stat_resetters
 3	state
 1	station
 1	stats
+1	stats.json
 2	statues
 19	status
 5	stay
@@ -12624,7 +12789,7 @@
 1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
-2	t
+4	t
 1	tTicks
 2	t_bow1
 2	t_bow2
@@ -13035,11 +13200,12 @@
 2	tidy
 1	tidy's
 1	tie dee
-5	tier
+6	tier
 2	tier.
 1	tier_cool
 1	tier_fed_up
 1	tier_hurt
+1	tiers
 1	tilt_
 10	time
 2	time set 13000
@@ -13114,6 +13280,7 @@
 1	toss me
 1	tosss
 2	total
+3	totalDamage
 2	totalDamageTaken
 1	totally
 6	totem
@@ -13471,8 +13638,10 @@
 1	uninstall
 1	unit
 3	unleash
+1	unlock
 2	unmark
 1	unpin
+1	unreadable: 
 2	unsave
 1	unseal
 1	until you say otherwise
@@ -13481,6 +13650,7 @@
 3	upAt
 1	up_p
 1	update
+1	updated
 2	upgrade
 1	upgrade_smithing_template
 10	upper
@@ -13507,7 +13677,7 @@
 1	using
 1	usless
 1	usually
-4	uuid
+3	uuid
 2	uuids
 2	v
 3	v_claim1
@@ -13520,7 +13690,6 @@
 1	vanilla
 1	vanish
 1	vanishing_curse
-1	var 
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	vector
 1	veil
@@ -13576,7 +13745,7 @@
 7	vx
 7	vy
 7	vz
-4	w
+7	w
 1	w wisp
 2	w:
 3	w_allow
@@ -13665,6 +13834,7 @@
 1	wassup
 1	waste of space
 1	wat
+1	watch
 1	watcha
 3	watcher
 1	watcher_enforcer
@@ -13728,6 +13898,7 @@
 6	weaver
 1	weeps
 1	weigh point
+1	weight
 1	welcome back
 2	well
 2	well done
@@ -14395,6 +14566,7 @@
 1	worst wisp
 2	worthless
 14	would
+1	would change
 1	wouldn't
 1	wouldnt
 1	wounded
@@ -14660,7 +14832,7 @@
 1	{you} would have done it twice.
 1	{you} would never. {you} says thank you.
 1	{zone}
-26	|
+25	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?
@@ -14757,7 +14929,7 @@
 1	▯
 1	◉ 
 1	○ 
-3	★ 
+4	★ 
 1	★ Soloed by 
 1	☠ 
 1	﻿

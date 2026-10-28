@@ -1,0 +1,89 @@
+# Boss fights: tracking, rewards, gates, the ledger
+
+Everything the pack's boss KubeJS scripts used to do now lives in Groid World (`com.groid.cinematics.boss`), since 0.114. The scripts
+(`a_boss_roster.js`, `boss_rewards.js`, `badge_broadcast.js`, `boss_gating.js`, `fix_boss_stats.js`, `spawn_bosses.js`, `boss_hp_probe.js`,
+`watcher_boss_guard.js`, `trophy_effects.js`, `trophy_heads.js`) are retired in the pack's `kubejs/_retired_scripts/`. Running
+`boss_rewards.js` beside the mod counts every kill twice; the mod logs an error at start if it finds it.
+
+## The roster is the datapack
+
+The **Groid Tags** datapack (`global_packs/required_data/Groid Tags.zip`) is the only list of bosses (`BossRoster`):
+
+| tag / file | meaning |
+|---|---|
+| `groid:bosses_tier1..5` | a boss and its tier (Lesser, Greater, Elite, Apex, Mythic) |
+| `groid:minibosses` | a miniboss (tier 0) |
+| `groid:boss_phases` | a form that dies into its next one; the fight carries on into it (the Grave Construct's first phase) |
+| `groid:scripted_death` | never fires a death; its statue state is watched instead (Skor) |
+| `groid:stat_resetters` | overwrites its own stats after loading; watched by `BossFix` when auto fix is on |
+| `groid:boss_untracked` | in a boss tag for the other mods' sake (Auto Leveling, Infernal Mobs), but no fight of theirs is kept |
+| `data/<ns>/groid_bosses/*.json` | `names` (how a boss is called; missing: the game's own name) and `gates` (below) |
+
+Adding a boss: add it to the right tier tag (and a name to `roster.json` if the game's own is wrong). `/reload` picks it up.
+
+## A fight
+
+A fight starts with the first health a player takes off a tracked boss and runs on the **wall clock** until the boss dies: a fighter who
+leaves to heal or rest is burning fight time. Health is counted where every loss ends (`LivingEntity.setHealth`, the damage caps' mixin
+calls `BossFights.health`), after armor and the caps, so the bosses whose mods skip Forge's damage events are counted too. A loss belongs to
+the player who hit the boss that tick or the one before (melee, arrows, pets, their fire), else to the world if something hurt it. The
+fight rides on the boss's own saved data, so it survives the chunk unloading and a restart.
+
+**Abandoned** (`BossFights.abandon`): no player has hurt the boss for `abandonMinutes` (5), or every fighter has been dead, offline or
+more than `awayBlocks` (96) away or in another dimension for `goneSeconds` (30). The fight is logged as abandoned (it counts for nobody),
+the boss is put back with full health and the pack's stats (`BossFix.restore`: AttributeSetter, Auto Leveling, the permanent potion
+effects, every effect the fight put on it gone, no target; a boss with its own reset uses `BossReset`), and every fighter online sees a red
+**Fight Abandoned** title. A boss that unloads mid-fight is checked when it loads again.
+
+## Who it counts for (`BossRules`)
+
+- A **fighter** took at least 5% of the boss's max health off it (the finisher always is one).
+- A fighter is **credited** with the kill when they dealt the most, or their share is at least half of an even split (25% of a pair, 10%
+  of five). Any other fighter **assisted**. These are the website's long-standing rules; the mod is now the only place they are worked out.
+- A **solo** is the finisher dealing at least 95% of the fight's damage (the world's included).
+- **First blood** is everyone credited with the earliest kill of a boss.
+
+A kill is announced (`[a, b] killed Boss`, in the tier's colour; "for the first time" when it is every fighter's first), a solo too, a
+new record or personal best by `SoloBoard`, and each fighter gets the boss's trophy (`TrophyRewards`).
+
+## Gates
+
+`gates` in `groid_bosses`: `{"<boss>": {"requires": [ids], "mode": "all" | "any"}}`. A gated boss cannot be hurt by players until the
+bosses it requires have been killed by anyone; the refused player is told what is left on the action bar. A boss in a cycle of gates is
+left open. Today: the Underworld Knight needs the Hadean Enforcer and the Possessed Paladin; Azazel every Apex boss; the True Azazel
+Azazel. The Watcher Claymore's execute is refused on every boss (`BossGates.execute`).
+
+## The ledger (`BossLedger`)
+
+`<server>/groid/fights.json` (every fight, compact) and `groid/stats.json` (what they add up to), written whole to a temporary file and
+moved into place, the last good `fights.json` kept as `fights.json.bak`. The website syncs both (`my_website/minecraft/sync.py`) and reads
+`stats.json` for every number on its cards instead of reckoning credit itself (`live.py`, `_ledger*`).
+
+- `fights.json`: `players` [[uuid, name]], `bosses` [id], `fights` [{`b` boss index, `t` start ms, `ms` length, `k` 1 killed / 0
+  abandoned, `hp` max health, `f` finisher index or -1, `w` weapon, `env` damage no player dealt, `heal` health regained, `lg` 1 for an old
+  KubeJS fight, `p` [[player, damage, blows, deaths, role 2 credited / 1 assisted / 0 below the floor]]}], `legacy` {player: {boss:
+  [kills, first ms, last ms]}} (the old kill counter's numbers for fights its log never held).
+- `stats.json`: `rules`, `tiers` (label, colour, badge weight), `bosses` {id: name, tier, kills, abandoned, first, last, pioneer, record,
+  players [{name, uuid, kills, assists, fights, bestMs, soloMs, bestShare, bestShareAt, bestShareHp, first, last}]}, `players` {uuid:
+  name, rank, score, kills, assists, bosses, firsts, solos, records, medals [gold, silver, bronze], stars {tier: distinct bosses}}.
+
+The first start without `fights.json` migrates `kubejs/exported/boss_fights.json` and `boss_kills.json` once. The old log missed health
+its events never saw (half its fights account for under half the boss's health, a fifth "lasted" under three seconds), so
+`legacyTimes` decides which of its times count toward bests, records and medals: `ALL`, `PLAUSIBLE` (default: at least half the health
+accounted for and three seconds or more) or `NONE`. Its kills, assists and first blood always count.
+
+**Badges** (the old chat board's, now on the bulletin board and the site): a star per distinct boss a player killed or helped kill,
+coloured by tier; first blood; assists. Score = sum of tier weight x stars (mini 1, then 4, 9, 16, 25, 36); rank by score, then first
+blood, then assists. The art is `assets/groidcinematics/textures/gui/badges/` (from the pack's resource pack, which no longer needs it).
+
+## Commands (`/groid bosses`, operators)
+
+`bosses` (what is tracked, the ledger), `fights` (the fights going on), `abandon [all]` (the nearest fight, or every one), `gate` /
+`gate unlock|lock <boss>`, `fixstats [heal|ratio|dry|effects [dry]|auto [on|off]|watch]` (`BossFix`, the old `/fixbossstats`),
+`spawnall [gap] [noai]` (the old `/spawnbosses`), `hp [radius]` (the old `/bosshp`).
+
+## Testing
+
+`./gradlew test` runs `BossLedgerTest` (the rules, the medals and badges, the file round trip, the migration). With
+`-Pgroid.export=<dir>` holding a real `boss_fights.json`, `boss_kills.json` and `Groid Tags.zip`, it also migrates them and prints the
+standings, and writes the result to the temp dir as `groid_fights_migrated.json` / `groid_stats_migrated.json`.

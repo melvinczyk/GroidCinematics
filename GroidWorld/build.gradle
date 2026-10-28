@@ -176,5 +176,7 @@ tasks.named('test', Test).configure {
     // the snapshots and the Wisp's case files are read from the repository root (tools/, GroidWorld/src/test/resources/golden)
     workingDir = rootProject.projectDir
     if (project.hasProperty('golden.update')) systemProperty 'golden.update', 'true'
+    // ./gradlew test -Pgroid.export=<dir>: BossLedgerTest also migrates a real KubeJS export (boss_fights.json, boss_kills.json) and prints what it makes of it
+    if (project.hasProperty('groid.export')) systemProperty 'groid.export', project.property('groid.export')
     testLogging { events 'failed'; exceptionFormat 'full' }
 }

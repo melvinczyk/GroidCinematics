@@ -24,23 +24,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Hands out trophies. Every fight newly logged by the pack (kubejs/exported/boss_fights.json, read by {@link SoloBoard}) gives each of
+ * Hands out trophies. Every boss fight that ends in a kill ({@code boss.BossFights}) gives each of
  * its fighters the boss's trophy; the soloist's is marked ({@link Solo}). A fighter who has logged out gets theirs when they next log in
  * (kept in the world's saved data). Twilight Forest's bosses drop their own trophy: that drop is removed, so ours is the only one.
  */
 public final class TrophyRewards {
     private TrophyRewards() {}
 
-    /** A fight just logged: {@code fight} is its boss_fights.json entry (participants, finisher, durationMs). */
-    public static void award(MinecraftServer s, String boss, JsonObject fight) {
-        Trophies.Row row = Trophies.of(ResourceLocation.tryParse(boss));
-        if (row == null || !fight.has("participants")) return;
-        JsonObject p = fight.getAsJsonObject("participants");
-        String fin = fight.has("finisher") && !fight.get("finisher").isJsonNull() ? fight.get("finisher").getAsString() : "";
-        for (var e : p.entrySet()) {
-            boolean solo = e.getKey().equals(fin) && e.getValue().getAsJsonObject().get("share").getAsDouble() >= SoloBoard.SHARE;
-            give(s, e.getKey(), row.stack(solo ? new Solo(e.getKey(), SoloBoard.ms(fight)) : null));
-        }
+    /** A fight just ended: each fighter gets the boss's trophy, the soloist's marked with their time. */
+    public static void award(MinecraftServer s, com.groid.cinematics.boss.Fight fight) {
+        Trophies.Row row = Trophies.of(ResourceLocation.tryParse(fight.boss));
+        if (row == null) return;
+        boolean soloed = com.groid.cinematics.boss.BossRules.solo(fight);
+        for (var h : com.groid.cinematics.boss.BossRules.fighters(fight))
+            give(s, h.name, row.stack(soloed && h.name.equals(fight.finisher) ? new Solo(h.name, fight.ms()) : null));
     }
 
     private static void give(MinecraftServer s, String name, ItemStack stack) {

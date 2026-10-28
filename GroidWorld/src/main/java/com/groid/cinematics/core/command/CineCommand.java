@@ -65,6 +65,7 @@ public final class CineCommand {
         }));
         // /groid scene list|stop|pause|resume|step|seek|view|debug: the engine's scene controls
         root.then(com.groid.cine.command.SceneCommands.scene());
+        root.then(com.groid.cinematics.boss.BossCommands.build());
         for (var b : BOSSES) b.accept(root);                                  // /groid <boss> ...
         root.then(WispTestCommands.build());
         root.then(HelvarTestCommands.helvar());
