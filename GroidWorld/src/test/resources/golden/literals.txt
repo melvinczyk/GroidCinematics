@@ -4445,7 +4445,6 @@
 1	Understood. Say my name if you change your mind.
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	Underworld Knight
-1	UnderworldKnightEntity
 1	Unexpected Roaring Knight stance: 
 1	Unknown world material 
 1	Up already? I was just getting to the good part of floating.
@@ -6435,7 +6434,6 @@
 3	c_orion
 1	c_respect
 1	c_rise
-2	c_rise1
 1	c_scorn
 3	c_shadow
 3	c_slain
@@ -7832,14 +7830,11 @@
 2	f_115291_
 1	f_31075_
 1	f_9737_
-1	f_banner
-1	f_candles
 7	f_cast
 1	f_charge
 3	f_free
 2	f_gather
 3	f_i
-1	f_kept
 3	f_knights
 3	f_name
 3	f_rest
@@ -8965,7 +8960,7 @@
 2	helped
 1	helpin
 2	helping
-54	helvar
+53	helvar
 1	helvar.
 2	helvar.getup
 1	helvar:
@@ -9091,7 +9086,7 @@
 3	hoe
 1	hoedown
 1	hola
-13	hold
+12	hold
 1	hold it
 1	hold on
 1	hold up
