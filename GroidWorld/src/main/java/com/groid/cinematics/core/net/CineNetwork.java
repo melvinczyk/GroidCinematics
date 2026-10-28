@@ -293,7 +293,14 @@ public final class CineNetwork {
             b.writeVarInt(m.bosses().size());
             for (var bb : m.bosses()) {
                 b.writeUtf(bb.boss());
+                b.writeUtf(bb.name());
                 b.writeVarInt(bb.tier() + 2);                                                          // a phase is -2
+                b.writeVarInt(bb.kills());
+                b.writeVarInt(bb.abandoned());
+                b.writeLong(bb.fastest());
+                b.writeLong(bb.recordAt());
+                b.writeCollection(bb.firstBy(), net.minecraft.network.FriendlyByteBuf::writeUtf);
+                b.writeLong(bb.firstAt());
                 b.writeVarInt(bb.total());
                 b.writeVarInt(bb.rows().size());
                 for (var r : bb.rows()) {
@@ -318,12 +325,15 @@ public final class CineNetwork {
             }
             java.util.List<BossBoard> bosses = new java.util.ArrayList<>();
             for (int i = b.readVarInt(); i > 0; i--) {
-                String boss = b.readUtf();
-                int tier = b.readVarInt() - 2;
+                String boss = b.readUtf(), name = b.readUtf();
+                int tier = b.readVarInt() - 2, kills = b.readVarInt(), abandoned = b.readVarInt();
+                long fastest = b.readLong(), recordAt = b.readLong();
+                java.util.List<String> firstBy = b.readList(net.minecraft.network.FriendlyByteBuf::readUtf);
+                long firstAt = b.readLong();
                 int total = b.readVarInt();
                 java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows = new java.util.ArrayList<>();
                 for (int j = b.readVarInt(); j > 0; j--) rows.add(new com.groid.cinematics.solo.SoloBoard.Stat(b.readUtf(), b.readUUID(), b.readVarInt(), b.readLong(), b.readLong()));
-                bosses.add(new BossBoard(boss, tier, total, rows));
+                bosses.add(new BossBoard(boss, name, tier, kills, abandoned, fastest, recordAt, firstBy, firstAt, total, rows));
             }
             return new BoardData(standings, bosses);
         }, BoardData::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
@@ -638,8 +648,12 @@ public final class CineNetwork {
         }
     }
 
-    /** One boss on the champion's plinth: its tier and ranked rows (the first of {@code total}). */
-    public record BossBoard(String boss, int tier, int total, java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows) {}
+    /**
+     * One boss on the projector: its name and tier, kills and abandoned fights, the fastest kill (ms, -1 none), when its record was set and who
+     * drew first blood when (epoch ms, -1 never), and its ranked rows, soloists first (the first {@code rows} of {@code total}).
+     */
+    public record BossBoard(String boss, String name, int tier, int kills, int abandoned, long fastest, long recordAt, java.util.List<String> firstBy,
+                            long firstAt, int total, java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows) {}
 
     /**
      * One player in the standings ({@code boss.BossLedger.PlayerSum}): their badges ({@code stars} by tier, first kills, assists) and what
@@ -648,7 +662,7 @@ public final class CineNetwork {
     public record Standing(String name, UUID id, int rank, int score, int records, int kills, int solos, int firsts, int assists, int bosses,
                            int[] stars, java.util.List<net.minecraft.world.item.ItemStack> gear) {}
 
-    /** The champion's plinth: the standings (rank 1 stands on it) and every trophy boss's ranked rows. */
+    /** The projector: the standings (rank 1 is shown in its screen) and every boss of tiers 1 to 5. */
     public record BoardData(java.util.List<Standing> standings, java.util.List<BossBoard> bosses) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.set(this)));

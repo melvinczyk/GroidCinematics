@@ -20,12 +20,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The champion's plinth, its front (the engraved name) toward {@code FACING}; the champion is drawn standing on it by {@code BulletinRenderer}. */
+/** The champions projector, throwing its screen toward {@code FACING} ({@code BulletinRenderer}); right-click it to open it. */
 public class BulletinBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 3, 16), Block.box(2, 3, 2, 14, 13, 14), Block.box(0, 13, 0, 16, 16, 16));
+    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 12, 16), Block.box(1, 12, 1, 15, 14, 15), Block.box(5, 14, 5, 11, 15, 11));
 
     public BulletinBlock() {
-        super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion());
+        super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(st -> 7));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
