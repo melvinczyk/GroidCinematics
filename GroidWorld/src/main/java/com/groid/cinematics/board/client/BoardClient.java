@@ -6,6 +6,8 @@ import com.groid.cinematics.core.net.CineNetwork;
 import com.groid.cinematics.solo.client.SoloHud;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -21,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** The plinth's client side: the last data the server sent, the statues drawn from it, and right-clicking the champion to open the standings. */
+/** The projector's client side: the last data the server sent, the statues drawn from it, the thrown screen, and right-clicking that screen. */
 public final class BoardClient {
     private static CineNetwork.BoardData data = new CineNetwork.BoardData(List.of(), List.of());
     private static final Map<UUID, Statue> STATUES = new HashMap<>();
@@ -34,6 +36,7 @@ public final class BoardClient {
             if (e.getEntity() instanceof Statue) e.setResult(Event.Result.DENY);
         });
         MinecraftForge.EVENT_BUS.addListener(BoardClient::use);
+        MinecraftForge.EVENT_BUS.addListener(ProjectorHolo::renderTick);
     }
 
     public static CineNetwork.BoardData data() {
@@ -63,23 +66,26 @@ public final class BoardClient {
         return t;
     }
 
-    public static void open(UUID selected) {
-        Minecraft.getInstance().setScreen(new BoardScreen(selected));
+    public static void open(CineNetwork.Standing selected) {
+        Minecraft.getInstance().setScreen(new ProjectorScreen(selected));
     }
 
-    /** The champion standing on a plinth answers a right-click like the plinth does. */
+    /** The thrown screen (and the champion standing in it) answers a right-click like the projector does. */
     private static void use(InputEvent.InteractionKeyMappingTriggered e) {
         Minecraft mc = Minecraft.getInstance();
-        CineNetwork.Standing champ = champion();
-        if (!e.isUseItem() || champ == null || mc.player == null || mc.level == null || mc.screen != null) return;
-        Vec3 eye = mc.player.getEyePosition(), to = eye.add(mc.player.getViewVector(1).scale(5));
-        double reach = mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS ? mc.hitResult.getLocation().distanceTo(eye) : 5;
+        if (!e.isUseItem() || mc.player == null || mc.level == null || mc.screen != null) return;
+        Vec3 eye = mc.player.getEyePosition(), to = eye.add(mc.player.getViewVector(1).scale(6));
+        double reach = mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS ? mc.hitResult.getLocation().distanceTo(eye) : 6;
         BlockPos at = mc.player.blockPosition();
-        for (BlockPos p : BlockPos.betweenClosed(at.offset(-5, -5, -5), at.offset(5, 5, 5))) {
-            if (!(mc.level.getBlockEntity(p) instanceof BulletinEntity)) continue;
-            var hit = new AABB(p.getX() + 0.2, p.getY() + 1, p.getZ() + 0.2, p.getX() + 0.8, p.getY() + 2.9, p.getZ() + 0.8).clip(eye, to);
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-6, -5, -6), at.offset(6, 3, 6))) {
+            if (!(mc.level.getBlockEntity(p) instanceof BulletinEntity be)) continue;
+            Direction f = be.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+            double half = BulletinRenderer.SW / 2, x = f.getAxis() == Direction.Axis.Z ? half : 0.15, z = f.getAxis() == Direction.Axis.X ? half : 0.15;
+            AABB box = new AABB(p.getX() + 0.5 - x, p.getY() + BulletinRenderer.SY - BulletinRenderer.SH / 2, p.getZ() + 0.5 - z,
+                    p.getX() + 0.5 + x, p.getY() + BulletinRenderer.SY + BulletinRenderer.SH / 2, p.getZ() + 0.5 + z);
+            var hit = box.clip(eye, to);
             if (hit.isEmpty() || hit.get().distanceTo(eye) > reach + 0.01) continue;
-            open(champ.id());
+            open(null);
             e.setSwingHand(false);
             e.setCanceled(true);
             return;

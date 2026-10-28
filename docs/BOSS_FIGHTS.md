@@ -76,17 +76,24 @@ accounted for and three seconds or more) or `NONE`. Its kills, assists and first
 4, 9, 16, 25, 36). Rank is by score, then records held, then kills. There are no medals.
 
 **Badges** (on the plinth's player card and the site; the art is `assets/groidcinematics/textures/gui/badges/`): a star per distinct boss
-a player killed or helped kill, coloured by tier; the flag for first blood; the hand, the **cuck** badge, for assists (winning fights
-where somebody else got the kill). Badges are for show and add nothing to the score.
+a player killed or helped kill, coloured by tier; the flag for first blood; the **cuck** badge (a sad little man at a table, one tear) for
+assists (winning fights where somebody else got the kill). Badges are for show and add nothing to the score.
 
-## The champion's plinth (`board/`)
+## The champions projector (`board/`)
 
-The `bulletin_board` block (named the Champion's Plinth; the registry name stays so placed ones survive). Rank 1, once they hold a record,
-stands on it life-size, drawn by the game's own player renderer in the armor and held items they last wore (`BoardGear`, taken from
-everyone online every 5 s and at logout, saved with the world). Their head turns slowly toward whoever comes within 10 blocks; their name
-and score are cut into the plinth's front ("Unclaimed" before anyone holds a record). Right-click the plinth or the champion: the
-standings (click a player for their statue, numbers and badges) and a Records tab (every boss's record holder; hover for the top five).
-If another mod's player layer cannot draw the statue, it falls back to the bare skinned body and logs why.
+The `bulletin_board` block, named the Champions Projector (the registry name stays so placed ones survive). A column of light rises from
+its lens and throws a space-themed screen above it (`ProjectorHolo`: drawn with the GUI's own fills and font into a texture once a frame
+while a projector is in view): the champion's name and score, records, solos, kills and first blood, and the three chasing them. The
+champion (rank 1, once they hold a record) stands in the screen's left third in the gear they last wore (`BoardGear`, taken from everyone
+online every 5 s and at logout), drawn by the game's player renderer; their head turns toward whoever comes close.
+
+Right-click the block or the screen to open it (`ProjectorScreen`): a tier filter (Lesser to Mythic, or all; minibosses are left out), the
+standings for the filter (the fight HUD's ranked rows, re-ranked by the records held in that tier), and every boss of the filter drawn as
+itself (`BossModels`: a client-only copy of the mob, never added to the level; a silhouette until someone kills it). A boss opens to its
+record, first blood, kills, abandoned fights, fastest kill and everyone who has soloed it; a player to their statue, numbers, badges and
+the records they hold. The space theme (`SpaceFx`) is ported from Immersive Screens (MIT; its sprites and licence are in
+`textures/gui/space/`), so the pack does not need that mod. A boss whose mod cannot be made or drawn outside the world is logged once and
+shown as a question mark.
 
 ## Commands (`/groid bosses`, operators)
 

@@ -28,9 +28,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The champion's plinth (registry name {@code bulletin_board}, kept so placed ones survive): a placeable plinth with the top of the
- * standings standing on it, life-size in the gear they last wore. Right-click it, or the champion, for the standings, each player's card and
- * every boss's record. The data is the boss ledger's, sent to every player when they join and each time the ledger or someone's gear changes.
+ * The champions projector (registry name {@code bulletin_board}, kept so placed ones survive): throws a screen with the champion standing in it,
+ * and opens to the standings, every boss of tiers 1 to 5 and each player's records (docs/BOSS_FIGHTS.md). The data is the boss ledger's, sent
+ * to every player when they join and each time the ledger or someone's gear changes.
  */
 public final class Boards {
     private static final int MAX = 10, GEAR_TICKS = 100;
@@ -89,12 +89,26 @@ public final class Boards {
             standings.add(new CineNetwork.Standing(p.name, p.id, p.rank, p.score, p.records, p.kills, p.solos, p.firsts, p.assists, p.bosses,
                     p.stars.clone(), gear.get(p.id)));
         }
+        BossLedger l = BossFights.ledger();
+        var sum = l.summary(BossFights.CATALOGUE).bosses();
         List<CineNetwork.BossBoard> bosses = new ArrayList<>();
-        for (Trophies.Row row : Trophies.ROWS.values()) {
-            String id = row.boss().toString();
+        for (String id : BossRoster.ids()) {                                                            // every boss of tiers 1 to 5, fought or not
+            int tier = BossRoster.tier(id);
+            if (tier < 1) continue;
             List<SoloBoard.Stat> all = SoloBoard.stats(s, id);
-            bosses.add(new CineNetwork.BossBoard(id, BossRoster.tier(id), all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
+            BossLedger.BossSum b = sum.get(id);
+            long fastest = -1, recordAt = -1;
+            List<String> firstBy = List.of();
+            if (b != null) {
+                for (BossLedger.Record r : b.players.values()) if (r.best > 0 && (fastest < 0 || r.best < fastest)) fastest = r.best;
+                List<java.util.UUID> soloists = b.soloists();
+                if (!soloists.isEmpty()) recordAt = b.players.get(soloists.get(0)).soloAt;
+                firstBy = b.pioneers.stream().map(l::name).toList();
+            }
+            bosses.add(new CineNetwork.BossBoard(id, BossRoster.name(id), tier, b == null ? 0 : b.kills, b == null ? 0 : b.abandoned, fastest, recordAt, firstBy,
+                    b == null ? -1 : b.pioneerAt, all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
         }
+        bosses.sort(java.util.Comparator.comparingInt((CineNetwork.BossBoard b) -> -b.tier()).thenComparing(CineNetwork.BossBoard::name));
         return new CineNetwork.BoardData(standings, bosses);
     }
 }

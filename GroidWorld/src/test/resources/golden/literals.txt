@@ -1,9 +1,9 @@
-526	
+524	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-649	 
-11	  
+651	 
+12	  
 1	    
 1	          
 1	   (got 
@@ -31,7 +31,6 @@
 1	  scenes: 
 1	  vs found: 
 1	  where:
-1	  ·  
 1	 %s scale %s at %s;
 2	 '
 23	 (
@@ -116,7 +115,7 @@
 1	 -> success=
 2	 .
 1	 /
-5	 / 
+7	 / 
 2	 0
 4	 0 
 1	 0 10
@@ -211,7 +210,7 @@
 1	 back out of the chests.
 1	 back to its gate
 1	 beat 
-1	 beaten
+2	 beaten
 1	 beaten 
 2	 below you
 1	 between you and this place.
@@ -231,12 +230,10 @@
 1	 blocks. I only use ones you placed yourself.
 1	 blocks. The nearest is 
 1	 blocks. Whatever's out there, it isn't here yet.
-1	 boss
 1	 boss(es) 
 1	 boss(es) to how they first loaded
 1	 boss(es) within 
 1	 boss(es), 
-1	 bosses
 1	 bosses=
 1	 broke their own 
 1	 bytes
@@ -289,11 +286,9 @@
 1	 felled
 1	 felled 
 1	 felled. 
-1	 fight
 1	 fight(s)
 1	 fight(s) going on
 1	 fight(s) going on; 
-1	 fights
 1	 fights in the ledger (
 1	 finally down. 
 1	 first
@@ -330,7 +325,6 @@
 1	 health, nothing on you. What's up?
 2	 heart
 1	 hearts)
-1	 helped, someone else got the kill
 2	 here
 1	 hounds slain, began at tick 
 2	 hour
@@ -384,7 +378,7 @@
 1	 itself gives 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
 2	 killed 
-1	 kills
+2	 kills
 1	 left
 1	 left 
 1	 left at the worst. I aged a decade.
@@ -457,7 +451,6 @@
 1	 never touched you. I'd clap.
 1	 next.
 2	 noai 
-1	 nobody had killed before
 1	 not beat
 17	 of 
 1	 of 36.
@@ -496,8 +489,6 @@
 1	 place, 
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
-2	 point
-2	 points
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
 1	 positioned over world_surface run tp @s ~ ~ ~
@@ -507,9 +498,11 @@
 1	 raw / 
 1	 recipe: 
 1	 recipes, like: 
+1	 record
 1	 record from 
 1	 record is gone. Take it back.
 1	 record: 
+1	 records
 1	 remain 
 1	 remaining 
 1	 removed
@@ -557,6 +550,7 @@
 3	 stack
 2	 stacks
 1	 stacks?(?: of (.+))? in (?:items|total)$
+1	 standings
 3	 state 
 1	 still out there
 2	 still there=
@@ -645,7 +639,7 @@
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
-5	%02d
+6	%02d
 1	%02d:%02d:%03d
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
@@ -864,7 +858,7 @@
 10	+
 1	+-*/^
 9	,
-80	, 
+81	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -933,7 +927,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-19	-
+24	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -951,7 +945,7 @@
 4	-1
 1	-1.0
 137	.
-7	. 
+6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. Chat listening: 
@@ -998,7 +992,7 @@
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
 1	.*lvl:[1-9].*
-2	..
+4	..
 6	...
 1	...Fine. Sorry would help, by the way.
 1	...Fine. Thank you. Don't do it again.
@@ -1058,7 +1052,7 @@
 1	.part
 4	.passive
 1	.pdb
-99	.png
+100	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1261,7 +1255,7 @@
 1	9fan_mad
 1	9nova_red
 1	9sweep_mad
-12	:
+13	:
 25	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1326,9 +1320,10 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-19	?
+21	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
+1	???
 6	@
 2	@@ME@@
 2	@@YOU@@
@@ -1468,6 +1463,7 @@
 2	AUTO
 1	AWAKE, scenes over  
 1	AYO WISP
+1	Abandoned
 1	Abandoned by an operator
 3	About 
 1	About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).
@@ -1494,6 +1490,7 @@
 1	Air. Some more air. You wanted more than air?
 1	Alive enough to be annoying. That's the dream.
 1	Alive? Debatable. Present? Absolutely.
+1	All
 1	All armor moves
 2	All cutscenes
 1	All gone. You're welcome.
@@ -1550,6 +1547,7 @@
 1	Anything not placed above.
 1	Anything that dies near a camp feeds it: the Standard heals, the banners harden, the garrison grows.
 1	Anytime. Seriously. Any time.
+1	Apex
 1	Apex Boss
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
@@ -1605,6 +1603,7 @@
 2	BORED
 1	BOSS GONE
 1	BREATHE
+1	Back
 1	Back again. What do you need?
 1	Back in the chests it goes.
 1	Back in your body
@@ -1619,7 +1618,6 @@
 1	Back. What did I miss?
 30	Backupperleg
 1	Bad lore tooltip file in {}
-1	Badges
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Bare hands. Bold.
@@ -1670,9 +1668,8 @@
 7	Boss fights
 1	Boss fights > Damage caps > 
 1	Boss: 
-1	Bosses
+2	Bosses
 1	Bosses are out of my league. I won't mark that one.
-1	Bosses beaten
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
 1	Both at once. You owe me a torch.
 1	Brace yourself. 
@@ -1721,7 +1718,7 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
-2	Champions
+3	Champion
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
 1	Chest
@@ -1906,6 +1903,7 @@
 1	EffectBlock
 1	Eight blocks there for every one in the Nether.
 1	Elder guardian. Gone. My glow stopped shaking. A little.
+1	Elite
 1	Elite Boss
 1	Ember
 1	Ember Rupture
@@ -1963,6 +1961,7 @@
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Fast. Fast fast fast.
 1	Fastest fights
+1	Fastest kill
 1	Favourite? Cyan. Obviously. And the sound a zombie makes when it can't reach you.
 1	Favours
 1	Favours: 'glow', 'light the way', 'heal me', 'cure me', 'slow fall', 'water breathing', 'speed'. They rest between uses.
@@ -1997,8 +1996,9 @@
 1	Fire
 1	Fire! Out of it. I've put a ward on you.
 1	Fireball incoming! Hit it back or hide!
-1	First kill: 
-1	First kills
+2	First blood
+1	First blood: 
+1	Firsts
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
 1	Flawless. 
@@ -2085,6 +2085,7 @@
 1	Gravity: still undefeated.
 1	Great minds. Or great lights.
 1	Great! I found a corner to hover in. Premium real estate.
+1	Greater
 1	Greater Boss
 1	Greatest strength a camp can grow to (1-4: more banners and garrison with each).
 1	Green it is. Don't call me a slime.
@@ -2433,6 +2434,7 @@
 1	Half. The Burning Arena is not done with us.
 1	Half. Wards are patient.
 1	Half. Watch for his bone servants.
+2	Hall of Champions
 1	Halted. Nothing in progress.
 22	Hand
 21	Hand2
@@ -2647,7 +2649,7 @@
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
 2	HurtTime
-1	I
+2	I
 1	I admire the commitment.
 1	I already brought 
 1	I also warn you of danger, comment on fights and crafts, and drop lore hints unprompted.
@@ -2846,13 +2848,13 @@
 1	I've lit them up for you.
 1	I've lost you. Ask me again when you're ready.
 1	I've told you about: 
-1	II
-1	III
+2	II
+2	III
 1	IN CHAINS
 1	INSTRUCTION
 1	INSTRUCTION: HOLD
 1	INVOKE
-1	IV
+2	IV
 1	IX
 5	Id
 1	If I had a coin for every time you walked into lava, I'd still have no pockets.
@@ -2990,7 +2992,7 @@
 1	Kill him and the host falters.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
-3	Kills
+6	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3013,6 +3015,7 @@
 1	LastHurtByMob
 1	LastHurtByPlayer
 1	Later. I'll keep your seat warm. Glowing.
+1	Latest records
 2	Lava! Don't. Please. I can't carry anything out.
 1	LayerGlow
 1	Lead on. I'll float behind. Supportively.
@@ -3022,6 +3025,7 @@
 1	LeftWing
 1	LeftWingEdge
 1	Legs
+1	Lesser
 1	Lesser Boss
 1	Let him live four minutes and he plants the standard: a camp.
 1	Let me look. Follow me.
@@ -3114,10 +3118,11 @@
 1	Mine's looked like that since the Nether.
 1	Mine's the better 
 1	Minecraft? It's a good world. Lots of dark. Good for glowing in.
-1	Mini 1, Lesser 4, Greater 9, Elite 16, Apex 25, Mythic 36
+1	Mini
 1	Mini Boss
 1	Miniboss: 
 2	Minibosses
+1	Minibosses: 
 1	Minimum blocks between camps.
 1	Mining! Take torches. Don't dig straight down. Or up.
 1	Minutes after a player is entered before their clone first hunts them.
@@ -3163,6 +3168,7 @@
 1	My favourite person! ...Don't tell the other people.
 1	My habits
 1	My voice doesn't go that low. I did my best.
+1	Mythic
 1	Mythic Boss
 10	N
 12	NAME
@@ -3309,9 +3315,9 @@
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
-1	Nobody has beaten a boss yet.
 1	Nobody has fought it yet.
 1	Nobody has hurt it for 
+1	Nobody has soloed it
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3596,7 +3602,6 @@
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
-1	Points: hold a boss's fastest solo. Harder bosses are worth more.
 1	Poison! Out, out, out. There. Cleaned.
 1	Popped out. Still shiny?
 1	PortalCooldown
@@ -3643,7 +3648,8 @@
 1	Realm Warden
 1	Realm Warden armor
 1	Reanimation. Watch for what he raises.
-3	Records
+2	Record
+2	Records
 1	Records held
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
@@ -3825,9 +3831,10 @@
 1	Solid blocks overhead needed to hide
 1	Solo
 3	SoloMs
-1	Soloed by
+1	Soloed
+2	Soloed by
 3	Soloist
-1	Solos
+2	Solos
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -3869,7 +3876,7 @@
 1	Stage 
 5	Stages
 1	Standard-Bearer of Helvar
-2	Standings
+1	Standings
 1	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
@@ -4389,7 +4396,7 @@
 1	Ur-Ghast down.
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Usual junk
-3	V
+4	V
 1	VI
 1	VII
 1	VIII
@@ -4879,7 +4886,6 @@
 1	[azazel] trial failed, ending it
 1	[azazel] trial of {} ends: {}
 1	[azazel] trial over
-1	[board] the champion statue cannot be drawn with the player renderer; drawing the plain body
 7	[bosses] 
 1	[bosses] abandoned 
 1	[bosses] auto fix is 
@@ -5045,6 +5051,9 @@
 1	[paimon] music {}
 1	[powers] grasp {} -> {}
 1	[powers] no player animation {}
+1	[projector] the champion cannot be drawn with the player renderer; drawing the plain body
+1	[projector] {} cannot be drawn in a screen: {}
+1	[projector] {} cannot be made outside the world: {}
 1	[realm] could not take the Warden apart: {}
 1	[realm] could not turn its second phase red: {}
 1	[realm] could not wrap the Realm Warden's glow layers: {}
@@ -6932,6 +6941,7 @@
 1	cube_r6
 1	cube_r7
 1	cube_r8
+1	cuck
 2	cuddle
 1	cult_working
 1	cum
@@ -7368,6 +7378,7 @@
 1	dyin
 3	dying
 1	dynamic/caravan_wagon
+1	dynamic/projector_screen
 2	dz
 1	e83c1f50-2a9d-4b76-8d04-71f6c5b2a9e3
 1	e:
@@ -8760,7 +8771,7 @@
 1	halp
 2	halt
 1	hammer
-8	hand
+7	hand
 2	hand me
 1	hand/
 1	hand/hierophant
@@ -10959,7 +10970,6 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
-2	no solo yet
 1	no such move
 1	no testable sealed piece -> FAIL
 1	no thank you
@@ -10980,7 +10990,6 @@
 1	nocine
 10	none
 1	none loaded
-1	none yet
 1	nonesuch
 1	noo
 2	noob
@@ -11947,7 +11956,7 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
-4	rocket
+5	rocket
 1	rockets
 1	rofl
 2	rogue
@@ -12516,6 +12525,7 @@
 1	standing (he holds the Mansion's door)
 1	stap
 1	star
+1	star4
 2	star40Done
 1	star5Done
 1	star70Done
@@ -12559,6 +12569,7 @@
 1	station
 1	stats
 1	stats.json
+2	statue
 2	statues
 19	status
 5	stay
@@ -12995,6 +13006,7 @@
 1	textures/gui/kaizo_knight_bossbar.png
 1	textures/gui/power/
 1	textures/gui/roaring_knight_bar.png
+1	textures/gui/space/
 1	textures/gui/widgets.png
 1	textures/misc/forcefield.png
 1	textures/misc/powder_snow_outline.png
@@ -13615,6 +13627,8 @@
 2	u_mem
 2	u_myth
 2	u_tiers
+1	ufo_0
+1	ufo_1
 2	ugly
 4	uh
 1	uh huh
