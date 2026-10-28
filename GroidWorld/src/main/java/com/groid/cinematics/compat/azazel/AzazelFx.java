@@ -33,7 +33,7 @@ import net.minecraftforge.registries.RegistryObject;
  * <li>{@link #ORB}: power gathering into an entity from {@code radius} out.</li>
  * <li>{@link #FIRE}: gold fire on the floor of {@code radius}; shown as a warning until tick {@code param}, then burning.</li>
  * <li>{@link #MARK}: a shaft of light standing over an entity (the Gem-Keeper) for as long as it lives.</li>
- * <li>{@link #BIND}: a red chain from an entity to where this stands (his trial holding a player in the air).</li>
+ * <li>{@link #BIND}: a red chain from an entity (at {@code param} of its height, a wrist or an ankle) to where this stands (his trial holding a player in the air).</li>
  * </ul>
  */
 public class AzazelFx extends Entity {
@@ -138,9 +138,9 @@ public class AzazelFx extends Entity {
         return e;
     }
 
-    /** A red chain from {@code from} to {@code anchor}, standing there until discarded or {@code from} is gone. */
-    public static AzazelFx bind(ServerLevel level, Entity from, Vec3 anchor, int ticks) {
-        AzazelFx e = make(level, BIND, anchor, ticks, 0, 0, 0);
+    /** A red chain from {@code from} (at {@code height} of its height) to {@code anchor}, standing there until discarded or {@code from} is gone. */
+    public static AzazelFx bind(ServerLevel level, Entity from, Vec3 anchor, float height, int ticks) {
+        AzazelFx e = make(level, BIND, anchor, ticks, 0, height, 0);
         e.entityData.set(FROM, from.getId());
         level.addFreshEntity(e);
         return e;

@@ -41,7 +41,7 @@ public final class AzazelTrial {
     /** On a Chariot while his trial runs (what he was before it, to be restored). */
     static final String TAG = "GroidTrial";
     private static final int RISE = 30, FORM = 40, BETWEEN = 50, CAP = 20 * 60 * 5;
-    private static final double RING = 13, LIFT = 6, CAGE = 16, HOVER = 7;
+    private static final double RING = 9, LIFT = 5, CAGE = 16, HOVER = 7;
     private static final Set<RelativeMovement> KEEP_LOOK = EnumSet.of(RelativeMovement.Y_ROT, RelativeMovement.X_ROT);
 
     private enum Stage {RISING, FORMING, DUEL, BETWEEN}
@@ -103,7 +103,7 @@ public final class AzazelTrial {
             Player p = order.get(i);
             t.queue.add(p.getUUID());
             double ang = Math.PI * 2 * i / order.size();
-            hold(t, (ServerPlayer) p, spot(level, t.centre, ang), now);
+            hold(t, (ServerPlayer) p, spot(level, t.centre, t.hover, ang), now);
         }
         t.stageAt = now + RISE + 20;
         TRIALS.put(a, t);
@@ -193,8 +193,8 @@ public final class AzazelTrial {
         unchain(t.held.remove(p.getUUID()));
         Vec3 dir = p.position().subtract(t.centre).multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-3 ? new Vec3(1, 0, 0) : dir.normalize();
-        Vec3 stand = clear(t.level, t.centre.add(dir.scale(5)), t.centre);
-        t.copyAt = clear(t.level, t.centre.subtract(dir.scale(5)), t.centre);
+        Vec3 stand = clear(t.level, t.centre.add(dir.scale(5)), t.centre, t.hover);
+        t.copyAt = clear(t.level, t.centre.subtract(dir.scale(5)), t.centre, t.hover);
         Vec3 face = t.copyAt.subtract(stand);
         p.teleportTo(t.level, stand.x, stand.y, stand.z, (float) Math.toDegrees(Math.atan2(-face.x, face.z)), 0);
         p.fallDistance = 0;
@@ -261,7 +261,7 @@ public final class AzazelTrial {
             t.bar.removeAllPlayers();
             if (p != null) {
                 // they stood: chained again with the others to watch the rest
-                Held h = new Held(spot(t.level, t.centre, Math.atan2(p.getZ() - t.centre.z, p.getX() - t.centre.x)));
+                Held h = new Held(spot(t.level, t.centre, t.hover, Math.atan2(p.getZ() - t.centre.z, p.getX() - t.centre.x)));
                 t.held.put(p.getUUID(), h);
                 chain(t, p, h, now);
             }
@@ -319,15 +319,17 @@ public final class AzazelTrial {
         chain(t, p, h, now);
     }
 
-    /** Drawn up from where they stand to their place in the ring, then four red chains: two to the floor, two up into the air. */
+    /**
+     * Drawn up from where they stand to their place in the ring, spread in four red chains held in the air close round them: one from each
+     * wrist up and out, one from each ankle down and out, a little behind them, so they hang facing him.
+     */
     private static void chain(Trial t, ServerPlayer p, Held h, long now) {
         h.from = p.position();
         h.since = now;
         Vec3 in = t.centre.subtract(h.at).multiply(1, 0, 1).normalize(), side = new Vec3(-in.z, 0, in.x);
-        double floor = t.centre.y - h.at.y;
         for (int s = -1; s <= 1; s += 2) {
-            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 2.5)).add(in.scale(-1.5)).add(0, floor, 0), AzazelFx.FOREVER));
-            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 2.2)).add(in.scale(-1)).add(0, 4.5, 0), AzazelFx.FOREVER));
+            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 1.7)).add(in.scale(-0.6)).add(0, 3.1, 0), 0.72F, AzazelFx.FOREVER));
+            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 1.3)).add(in.scale(-0.6)).add(0, -1.4, 0), 0.08F, AzazelFx.FOREVER));
         }
         t.level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 2F, 0.6F);
     }
@@ -398,19 +400,30 @@ public final class AzazelTrial {
         return p instanceof ServerPlayer sp && sp.isAlive() && !sp.isSpectator() && sp.distanceToSqr(t.centre) < 80 * 80 ? sp : null;
     }
 
-    /** A place in the ring, LIFT over the floor, drawn in until the air there is free. */
-    private static Vec3 spot(ServerLevel level, Vec3 centre, double ang) {
+    /**
+     * A place in the ring, LIFT over the floor, drawn in until it is in the arena: the air free, nothing between it and him (else a wall is,
+     * and it was outside), and the arena's own floor under it (not a drop past its edge).
+     */
+    private static Vec3 spot(ServerLevel level, Vec3 centre, Vec3 hover, double ang) {
         for (double r = RING; r >= 3; r -= 1) {
             Vec3 at = centre.add(Math.cos(ang) * r, LIFT, Math.sin(ang) * r);
-            if (free(level, at)) return at;
+            if (free(level, at) && inArena(level, centre, hover, at)) return at;
         }
         return centre.add(0, LIFT, 0);
     }
 
-    /** {@code at} on the floor if a body fits there, else {@code fallback}. */
-    private static Vec3 clear(ServerLevel level, Vec3 at, Vec3 fallback) {
+    /** {@code at} on the floor if a body fits there and it is in the arena, else {@code fallback}. */
+    private static Vec3 clear(ServerLevel level, Vec3 at, Vec3 fallback, Vec3 hover) {
         Vec3 g = ground(level, at.add(0, 2, 0));
-        return free(level, g) ? g : fallback;
+        return free(level, g) && inArena(level, fallback, hover, g.add(0, 1, 0)) ? g : fallback;
+    }
+
+    /** Is {@code at} in his arena: seen from where he hangs with no block between, over a floor within 3 of the arena's own? */
+    private static boolean inArena(ServerLevel level, Vec3 centre, Vec3 hover, Vec3 at) {
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(hover, at.add(0, 0.9, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, null));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) return false;
+        return Math.abs(ground(level, at).y - centre.y) <= 3;
     }
 
     private static boolean free(ServerLevel level, Vec3 at) {
