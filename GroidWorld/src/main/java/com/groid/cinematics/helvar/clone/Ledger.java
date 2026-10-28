@@ -139,7 +139,7 @@ public final class Ledger {
     /** Did this death come of Helvar's soul-drinking? */
     private static boolean drunk(DamageSource src) {
         if (!(src.getEntity() instanceof LivingEntity by)) return false;
-        if (by instanceof SoulClone) return true;
+        if (by instanceof SoulClone c) return c.ledgered();
         if (!Abilities.helvars(by)) return false;
         return src.is(DamageTypes.INDIRECT_MAGIC) || src.is(DamageTypes.MAGIC) || by.getPersistentData().getBoolean(SoulBlows.TAG) || by.getPersistentData().getBoolean(Bearers.TAG);
     }
@@ -224,7 +224,7 @@ public final class Ledger {
 
     @SubscribeEvent
     public static void cloneDied(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof SoulClone c) || !(c.level() instanceof ServerLevel level) || c.owner() == null) return;
+        if (!(e.getEntity() instanceof SoulClone c) || !c.ledgered() || !(c.level() instanceof ServerLevel level) || c.owner() == null) return;
         MinecraftServer server = level.getServer();
         Data d = data(server);
         if (d.entries.remove(c.owner()) == null) return;

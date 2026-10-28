@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * <li>{@code azazeldescent}: the rite and its Descent only. {@code azazelfall}: the rite, the Descent, the death.</li>
  * <li>{@code azazeldeath}: only the Mind Broken (a Chariot made with the director silenced, then a last blow). {@code azazelphase}: the rite, the Descent, both phases.</li>
  * <li>{@code azazelscout}: the Lair from a few places.</li>
+ * <li>{@code azazeltrial}: the rite, the Descent, the Mask Cracks and his trial: the player chained, let down, their gem copy, then the copy cut down.</li>
  * </ul>
  */
 public final class AzazelShots {
@@ -43,6 +44,10 @@ public final class AzazelShots {
             return;
         }
         arrive();
+        if (mode.equals("azazeltrial")) {
+            trial();
+            return;
+        }
         if (mode.equals("azazeldeath")) {
             // the death alone, for tuning it: a Chariot made with the director silenced, then a last blow
             quietChariot();
@@ -62,6 +67,7 @@ public final class AzazelShots {
             fight();
             return;
         }
+
         if (all || mode.equals("azazelfall") || mode.equals("azazelphase")) {
             phases();
         }
@@ -134,6 +140,216 @@ public final class AzazelShots {
         }
     }
 
+    /** The Mask Cracks and the trial that follows it, the player geared so the copy has something to copy. */
+    private static void trial() {
+        // Paimon is ash (else the Chariot's summon raises him instead)
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid azazel ledger set paimon_ash");
+            cmd(p, "kill @e[type=groidcinematics:paimon]");
+            return true;
+        });
+        serverWait(10);
+        portrait();
+        quietChariot();
+        serverWait(20);
+        AutoShot.step((mc, p) -> {
+            cmd(p, "item replace entity @s armor.head with minecraft:diamond_helmet");
+            cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate");
+            cmd(p, "item replace entity @s armor.legs with minecraft:iron_leggings");
+            cmd(p, "item replace entity @s armor.feet with minecraft:diamond_boots");
+            cmd(p, "item replace entity @s weapon.mainhand with minecraft:diamond_sword");
+            cmd(p, "item replace entity @s weapon.offhand with minecraft:shield");
+            cmd(p, "attribute @s minecraft:generic.max_health base set 200");
+            cmd(p, "effect give @s minecraft:instant_health 5 20 true");
+            cmd(p, "effect give @s minecraft:strength 600 0");
+            AutoShot.cmd(p, "groid azazel aggro");
+            return true;
+        });
+        serverWait(40);
+        AutoShot.step((mc, p) -> {
+            trialProbe(p, "before");
+            AutoShot.cmd(p, "groid azazel trial");
+            return true;
+        });
+        int[] at = {20, 45, 75, 100, 140, 170};
+        int last = 0;
+        for (int t : at) {
+            serverWait(t - last);
+            last = t;
+            final int tt = t;
+            AutoShot.step((mc, p) -> {
+                mc.options.setCameraType(tt >= 140 ? net.minecraft.client.CameraType.THIRD_PERSON_BACK : net.minecraft.client.CameraType.FIRST_PERSON);
+                lookAtCopy(mc);
+                AutoShot.grab(mc, "az_trial_" + tt + ".png");
+                trialProbe(p, "t" + tt);
+                return true;
+            });
+        }
+        // nothing but its own player hurts it
+        AutoShot.step((mc, p) -> {
+            cmd(p, "damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic");
+            return true;
+        });
+        serverWait(5);
+        AutoShot.step((mc, p) -> {
+            trialProbe(p, "after a blow from nothing");
+            cmd(p, "damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s");
+            return true;
+        });
+        serverWait(5);
+        AutoShot.step((mc, p) -> {
+            trialProbe(p, "after its own player's blow");
+            cmd(p, "kill @e[type=groidcinematics:gem_copy]");     // (a blow could land on its raised shield)
+            return true;
+        });
+        serverWait(4);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "az_trial_shatter.png");
+            return true;
+        });
+        serverWait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "az_trial_rechained.png");
+            trialProbe(p, "rechained");
+            return true;
+        });
+        serverWait(80);
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            AutoShot.grab(mc, "az_trial_over.png");
+            trialProbe(p, "over");
+            return true;
+        });
+        serverWait(100);
+        AutoShot.step((mc, p) -> {
+            trialProbe(p, "fight again");
+            // the Mask Cracks: its scene, then the trial on its own
+            p.getServer().execute(() -> {
+                for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
+                    a.setHealth(a.getMaxHealth() * 0.49F);
+                    a.hurt(p.damageSources().playerAttack(p), 1F);    // the mod changes phase on a blow, not on health alone
+                }
+            });
+            return true;
+        });
+        AutoShot.waitScene(AzazelBeats.PHASE[0]);
+        serverWait(1);
+        serverWait(60);
+        AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            lookAtCopy(mc);
+            AutoShot.grab(mc, "az_trial_phase_60.png");
+            trialProbe(p, "after the Mask Cracks");
+            return true;
+        });
+        serverWait(60);
+        AutoShot.step((mc, p) -> {
+            lookAtCopy(mc);
+            AutoShot.grab(mc, "az_trial_phase_120.png");
+            trialProbe(p, "after the Mask Cracks +3s");
+            cmd(p, "kill @e[type=groidcinematics:gem_copy]");
+            return true;
+        });
+        serverWait(140);
+        AutoShot.step((mc, p) -> {
+            trialProbe(p, "phase trial over");
+            return true;
+        });
+    }
+
+    /** The gem copy alone, posed: one in the player's gear, one bare (its gem-dust skin), side by side three blocks ahead, the Wisp sent off. */
+    private static void portrait() {
+        AutoShot.step((mc, p) -> {
+            cmd(p, "item replace entity @s armor.head with minecraft:diamond_helmet");
+            cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate");
+            cmd(p, "item replace entity @s armor.legs with minecraft:iron_leggings");
+            cmd(p, "item replace entity @s armor.feet with minecraft:diamond_boots");
+            cmd(p, "item replace entity @s weapon.mainhand with minecraft:diamond_sword");
+            cmd(p, "item replace entity @s weapon.offhand with minecraft:shield");
+            cmd(p, "kill @e[type=groidcinematics:wisp]");
+            cmd(p, "tp @s " + (RX + 0.5) + " " + (Y + 29) + " " + (RZ + 6.5) + " 180 0");      // on the arena floor, looking at its middle
+            return true;
+        });
+        serverWait(40);
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                var level = p.serverLevel();
+                Vec3 fwd = Vec3.directionFromRotation(0, p.getYRot()), side = new Vec3(-fwd.z, 0, fwd.x);
+                for (int i = 0; i < 2; i++) {
+                    Vec3 at = new Vec3(RX + 0.5, p.getY(), RZ + 0.5).add(side.scale(i == 0 ? -1.0 : 1.0));
+                    var c = com.groid.cinematics.compat.azazel.GemCopy.make(level, p, at);
+                    if (c == null) continue;
+                    c.setNoAi(true);
+                    c.setInvulnerable(true);
+                    c.addTag("groid_portrait");
+                    if (i == 1) for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) c.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+                    level.addFreshEntity(c);
+                    GroidCinematics.LOG.info("[autoshot] portrait copy {}: at {} head {} chest {} legs {} feet {} main {} off {}", i, c.position(), c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD),
+                            c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST), c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS), c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET),
+                            c.getMainHandItem(), c.getOffhandItem());
+                }
+                for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, p.getBoundingBox().inflate(8), e -> !(e instanceof net.minecraft.server.level.ServerPlayer)))
+                    GroidCinematics.LOG.info("[autoshot] portrait near: {} at {}", e.getType(), e.position());
+            });
+            return true;
+        });
+        serverWait(30);
+        AutoShot.step((mc, p) -> {
+            mc.options.hideGui = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            mc.player.setXRot(8);
+            AutoShot.grab(mc, "az_trial_copy.png");
+            return true;
+        });
+        serverWait(5);
+        AutoShot.step((mc, p) -> {
+            mc.player.setXRot(0);
+            mc.options.fov().set(30);
+            AutoShot.grab(mc, "az_trial_copy_close.png");
+            return true;
+        });
+        serverWait(5);
+        AutoShot.step((mc, p) -> {
+            mc.options.fov().set(70);
+            cmd(p, "kill @e[tag=groid_portrait]");
+            return true;
+        });
+    }
+
+    /** The camera turned on the gem copy, if one is in sight (the client's own view: a server-side turn does not reach it). */
+    private static void lookAtCopy(net.minecraft.client.Minecraft mc) {
+        if (mc.player == null || mc.level == null) return;
+        var cs = mc.level.getEntitiesOfClass(com.groid.cinematics.compat.azazel.GemCopy.class, mc.player.getBoundingBox().inflate(40));
+        if (!cs.isEmpty()) mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, cs.get(0).position().add(0, 1.2, 0));
+    }
+
+    /** Waits {@code ticks} of the server's own clock (the client's runs on while the server is busy generating, so a client wait films a frozen world). */
+    private static void serverWait(int ticks) {
+        final int[] until = {-1};
+        AutoShot.step((mc, p) -> {
+            int now = p.getServer().getTickCount();
+            if (until[0] < 0) until[0] = now + ticks;
+            if (now < until[0]) return false;
+            until[0] = -1;
+            return true;
+        });
+    }
+
+    private static void trialProbe(net.minecraft.server.level.ServerPlayer p, String when) {
+        p.getServer().execute(() -> {
+            for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
+                GroidCinematics.LOG.info("[autoshot] trial {}: chariot at {} invulnerable {} trial {} state {} | player at {} hp {}/{} armor {} levitating {}", when, a.position(), a.isInvulnerable(),
+                        com.groid.cinematics.compat.azazel.AzazelTrial.running(a), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE), p.position(),
+                        p.getHealth(), p.getMaxHealth(), p.getArmorValue(), p.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION));
+            }
+            for (var c : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.compat.azazel.GemCopy.class, p.getBoundingBox().inflate(80))) {
+                GroidCinematics.LOG.info("[autoshot] trial {}: copy at {} speed {} hp {}/{} armor {} damage {} resistance {} target {} main {}", when, c.position(), c.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), c.getHealth(), c.getMaxHealth(), c.getArmorValue(),
+                        c.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), c.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),
+                        c.getTarget() == null ? null : c.getTarget().getName().getString(), c.getMainHandItem());
+            }
+        });
+    }
+
     private static void cmd(net.minecraft.server.level.ServerPlayer p, String c) {
         AutoShot.cmd(p, "execute in minecraft:the_nether run " + c);
     }
@@ -145,7 +361,7 @@ public final class AzazelShots {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "gamerule screenShake false");
-            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, AutoShot.mode().equals("azazeltrial") ? "gamemode spectator" : "gamemode creative");
             AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + 24) + " " + (Y + 60) + " " + (Z + 24) + " 0 90");
             // a template only places into loaded chunks: on a slow start the player's own may not be in yet
             cmd(p, "forceload add " + (X - 16) + " " + (Z - 16) + " " + (X + 96) + " " + (Z + 96));
@@ -462,7 +678,7 @@ public final class AzazelShots {
     private static void scout() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
-            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, AutoShot.mode().equals("azazeltrial") ? "gamemode spectator" : "gamemode creative");
             AutoShot.cmd(p, "execute in minecraft:the_nether run tp @s " + (X + 24) + " " + (Y + 60) + " " + (Z + 24) + " 0 90");
             return true;
         });

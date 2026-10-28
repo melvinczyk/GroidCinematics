@@ -300,6 +300,8 @@ LINES = {
         'u_mem': 'And my mind is yours now. Every beast you ever slew lives on in it, a memory. Go in... and kill them again.',
         'u_myth': 'And the Mythic ones... they felt my mind die. They are awake. And they are looking at you.',
         'keep': 'Keep it, then. My body will come for it.',
+        # his trial at the Mask Cracks (2026-10-27, the owner): each player against a copy of themselves made of his gem dust, the rest chained to watch
+        'tr_reborn': 'From dust... you are reborn.',
         # the True Azazel (his body, the Maze): the Sleeper Wakes. The ten lines the Cult of Azazel mod gives him are kept (t_l1..t_l10); between
         # them, what he is: the mind that was only a farce, the hands he has been using, the root he means to close his hand round
         't_whole': 'Mind... and body. Whole again.',
@@ -428,6 +430,8 @@ VOICES = {
     # his words in Helvar's scenes (h_*): a spectral being, heavy echo and a long reverb (the user, 2026-10-26), but nothing BEFORE the words:
     # the old reversed-echo swell made him start seconds late (swell=False); the echoes and the hall ring on after each line instead
     # (2026-10-26 again: "too much echo and reverb, too loud": a short room and one faint echo, quieter)
+    # his trial's lines are said over the fight, not over a scene: half as loud (the owner, 2026-10-27)
+    'azazel:tr_': dict(lufs=-26.0, ceiling=0.3),
     'azazel:h_': dict(spectral=True, swell=False, lufs=-15.0, ceiling=0.8, tail=0.05, room=(1.4, 0.22), echoes=((0.28, 0.12),)),
     # clone (Brother Corhyn), the Possessed Paladin: the base is slightly deepened (an old, tired, deeply good holy warrior);
     # c_ the CURSE speaking through him, strongly deepened and distorted; f_ the freed ghost at death, the clone untouched
@@ -573,6 +577,7 @@ MOOD = {
         'guardian': 'az_hurt', 'unleash': 'az_curse', 'u_tiers': 'az_curse', 'u_gems': 'az_dread', 'u_mem': 'az_dread', 'u_myth': 'az_dread',
         'no': 'az_broken', 'root': 'az_memory', 'root2': 'az_memory', 'tend': 'az_memory', 'took': 'az_greed', 'took2': 'az_greed',
         'dust': 'az_sneer', 'mine': 'az_scream', 'keep': 'az_last',
+        'tr_reborn': 'az_menace',
         't_whole': 'az_awake', 't_l1': 'az_regal', 't_l2': 'az_regal', 't_farce': 'az_sneer', 't_l3': 'az_menace', 't_l4': 'az_menace',
         't_l5': 'az_mock', 't_hands': 'az_boast', 't_root': 'az_memory', 't_l6': 'az_mock', 't_l7': 'az_regal', 't_l8': 'az_regal',
         't_gems': 'az_greed', 't_l9': 'az_regal', 't_l10': 'az_cmd',
@@ -767,7 +772,7 @@ PICKED = {('azazel', 'give'): 0, ('azazel', 'h_you'): 1, ('helvar', 'x_rise'): 5
 # the pad; Whisper's word times say where the line's own last word ends, and the take is cut in the quiet before the pad (cut_pad).
 # Every new line goes in here.
 PAD = ' Hmm.'
-PADDED = {'helvar': {'g_done', 'g_near', 'g_god', 'i_there', 'i_candles', 'i_name'}, 'azazel': {'h_fool', 'h_gate', 'h_you'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
+PADDED = {'helvar': {'g_done', 'g_near', 'g_god', 'i_there', 'i_candles', 'i_name'}, 'azazel': {'h_fool', 'h_gate', 'h_you', 'tr_reborn'}, 'paimon': {'p_broken', 'p_take', 'p_gear', 'p_apo1', 'p_apo2', 'p_apo3'}}
 
 
 # every line of these is padded (the user, 2026-10-26: "make very sure that all of Helvar's lines do NOT cut off at the end")

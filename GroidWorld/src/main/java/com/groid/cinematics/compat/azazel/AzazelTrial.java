@@ -1,0 +1,426 @@
+package com.groid.cinematics.compat.azazel;
+
+import com.benji.netherman.entity.AzazelEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.RelativeMovement;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * <b>The trial</b>, at the Mask Cracks: Azazel rises over the arena, untouchable, and chains every player in the air round it. One at a time
+ * he lets one down and makes them again out of gem dust ({@link GemCopy}: their own gear, stats, relics and effects, ten times the health,
+ * five times the armour, Resistance III). Only they can fight it and it fights only them; the others hang in red chains and watch. It ends
+ * when the copy falls or they do (their copy goes with them), and then the next is taken, until each has had theirs. Then all are let down
+ * and the fight goes on. He says one thing, as each copy stands ({@code tr_reborn}): the fight speaks in what it shows.
+ */
+public final class AzazelTrial {
+    /** On a Chariot while his trial runs (what he was before it, to be restored). */
+    static final String TAG = "GroidTrial";
+    private static final int RISE = 30, FORM = 40, BETWEEN = 50, CAP = 20 * 60 * 5;
+    private static final double RING = 13, LIFT = 6, CAGE = 16, HOVER = 7;
+    private static final Set<RelativeMovement> KEEP_LOOK = EnumSet.of(RelativeMovement.Y_ROT, RelativeMovement.X_ROT);
+
+    private enum Stage {RISING, FORMING, DUEL, BETWEEN}
+
+    private static final class Held {
+        final Vec3 at;
+        Vec3 from;
+        long since;
+        final List<AzazelFx> chains = new ArrayList<>();
+
+        Held(Vec3 at) {
+            this.at = at;
+        }
+    }
+
+    private static final class Trial {
+        final AzazelEntity a;
+        final ServerLevel level;
+        final Vec3 centre, hover;
+        final Runnable after;
+        final List<UUID> queue = new ArrayList<>();
+        final Map<UUID, Held> held = new HashMap<>();
+        final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+        Stage stage = Stage.RISING;
+        long stageAt, duelFrom;
+        UUID duelist;
+        Vec3 copyAt;
+        GemCopy copy;
+
+        Trial(AzazelEntity a, ServerLevel level, Vec3 centre, Runnable after) {
+            this.a = a;
+            this.level = level;
+            this.centre = centre;
+            this.hover = centre.add(0, HOVER, 0);
+            this.after = after;
+        }
+    }
+
+    private static final Map<AzazelEntity, Trial> TRIALS = new HashMap<>();
+
+    private AzazelTrial() {}
+
+    public static boolean running(AzazelEntity a) {
+        return TRIALS.containsKey(a);
+    }
+
+    /** Begins the trial on {@code a} for every player in {@code foes}; {@code after} runs when it is over. False if no one is there to try. */
+    public static boolean start(ServerLevel level, AzazelEntity a, List<Player> foes, Runnable after) {
+        if (TRIALS.containsKey(a) || foes.isEmpty()) return false;
+        Trial t = new Trial(a, level, ground(level, a.position()), after);
+        CompoundTag was = new CompoundTag();
+        was.putBoolean("Invulnerable", a.isInvulnerable());
+        was.putBoolean("NoGravity", a.isNoGravity());
+        a.getPersistentData().put(TAG, was);
+        long now = level.getGameTime();
+        List<Player> order = new ArrayList<>(foes);
+        Collections.shuffle(order, new java.util.Random(level.random.nextLong()));
+        for (int i = 0; i < order.size(); i++) {
+            Player p = order.get(i);
+            t.queue.add(p.getUUID());
+            double ang = Math.PI * 2 * i / order.size();
+            hold(t, (ServerPlayer) p, spot(level, t.centre, ang), now);
+        }
+        t.stageAt = now + RISE + 20;
+        TRIALS.put(a, t);
+        AzazelFight.anim(a, "f_summon", RISE + 20);
+        level.playSound(null, a.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 5F, 0.4F);
+        level.playSound(null, a.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 4F, 0.5F);
+        com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial begins: {} player(s)", order.size());
+        return true;
+    }
+
+    /** A Chariot saved mid-trial: as he was. */
+    static void restore(AzazelEntity a) {
+        CompoundTag tag = a.getPersistentData();
+        if (!tag.contains(TAG)) return;
+        CompoundTag was = tag.getCompound(TAG);
+        tag.remove(TAG);
+        a.setInvulnerable(was.getBoolean("Invulnerable"));
+        a.setNoGravity(was.getBoolean("NoGravity"));
+        a.getEntityData().set(AzazelEntity.ATTACK_STATE, 0);
+        a.getEntityData().set(AzazelEntity.MERCY_TICK, 0);
+        a.getEntityData().set(AzazelEntity.IS_AGGRO, true);
+    }
+
+    // ------------------------------------------------------------------ the loop
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || TRIALS.isEmpty()) return;
+        for (Trial t : new ArrayList<>(TRIALS.values())) {
+            try {
+                tick(t);
+            } catch (RuntimeException e) {
+                com.groid.cinematics.GroidCinematics.LOG.error("[azazel] trial failed, ending it", e);
+                finish(t);
+            }
+        }
+    }
+
+    private static void tick(Trial t) {
+        AzazelEntity a = t.a;
+        if (a.isRemoved() || !a.isAlive() || a.level() != t.level) {
+            finish(t);
+            return;
+        }
+        long now = t.level.getGameTime();
+        // he hangs over it, untouchable, doing nothing of his own
+        a.setPos(t.hover);
+        a.setDeltaMovement(Vec3.ZERO);
+        a.setNoGravity(true);
+        a.setInvulnerable(true);
+        a.setTarget(null);
+        a.getEntityData().set(AzazelEntity.ATTACK_STATE, AzazelDirector.SPAWN);
+        a.getEntityData().set(AzazelEntity.MERCY_TICK, 2);
+        // the watchers stay where they hang
+        for (var it = t.held.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            ServerPlayer p = player(t, e.getKey());
+            if (p == null) {
+                unchain(e.getValue());
+                it.remove();
+                continue;
+            }
+            pin(p, e.getValue(), now);
+        }
+        switch (t.stage) {
+            case RISING, BETWEEN -> {
+                if (now >= t.stageAt) next(t, now);
+            }
+            case FORMING -> forming(t, now);
+            case DUEL -> duel(t, now);
+        }
+    }
+
+    /** The next player still here is let down, and their copy begins to gather; none left, it is over. */
+    private static void next(Trial t, long now) {
+        ServerPlayer p = null;
+        while (!t.queue.isEmpty() && p == null) {
+            UUID id = t.queue.remove(0);
+            p = player(t, id);
+            if (p != null && !t.held.containsKey(id)) p = null;              // fell or left while held: not tried
+        }
+        if (p == null) {
+            finish(t);
+            return;
+        }
+        t.duelist = p.getUUID();
+        unchain(t.held.remove(p.getUUID()));
+        Vec3 dir = p.position().subtract(t.centre).multiply(1, 0, 1);
+        dir = dir.lengthSqr() < 1e-3 ? new Vec3(1, 0, 0) : dir.normalize();
+        Vec3 stand = clear(t.level, t.centre.add(dir.scale(5)), t.centre);
+        t.copyAt = clear(t.level, t.centre.subtract(dir.scale(5)), t.centre);
+        Vec3 face = t.copyAt.subtract(stand);
+        p.teleportTo(t.level, stand.x, stand.y, stand.z, (float) Math.toDegrees(Math.atan2(-face.x, face.z)), 0);
+        p.fallDistance = 0;
+        clearHold(p);
+        t.level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
+        t.level.playSound(null, t.a.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 4F, 0.6F);
+        AzazelFight.anim(t.a, "f_cast", FORM + 10);
+        t.stage = Stage.FORMING;
+        t.stageAt = now + FORM;
+    }
+
+    /** Gem dust drawn down out of him into the copy's shape. */
+    private static void forming(Trial t, long now) {
+        ServerPlayer p = player(t, t.duelist);
+        if (p == null) {
+            between(t, now);
+            return;
+        }
+        Vec3 c = t.copyAt;
+        float k = 1F - (t.stageAt - now) / (float) FORM;
+        if (now % 2 == 0) {
+            t.level.sendParticles(GemCopy.PERIWINKLE, c.x, c.y + 1, c.z, 6, 0.9 * (1 - k) + 0.2, 1.1, 0.9 * (1 - k) + 0.2, 0);
+            t.level.sendParticles(GemCopy.INDIGO, c.x, c.y + 1, c.z, 6, 0.9 * (1 - k) + 0.2, 1.1, 0.9 * (1 - k) + 0.2, 0);
+            Vec3 down = t.hover.subtract(c);
+            for (int i = 0; i < 4; i++) {
+                double f = t.level.random.nextDouble();
+                Vec3 q = c.add(0, 1, 0).add(down.scale(f));
+                t.level.sendParticles(GemCopy.BLUSH, q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0);
+            }
+        }
+        if (now % 10 == 0) t.level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.HOSTILE, 2F, 0.5F + k);
+        if (now < t.stageAt) return;
+        GemCopy copy = GemCopy.make(t.level, p, c);
+        if (copy == null) {
+            between(t, now);
+            return;
+        }
+        t.level.addFreshEntity(copy);
+        copy.setTarget(p);
+        t.copy = copy;
+        t.level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3F, 0.6F);
+        t.bar.setName(copy.getDisplayName());
+        t.bar.setProgress(1F);
+        for (UUID id : participants(t)) {
+            ServerPlayer q = player(t, id);
+            if (q != null) t.bar.addPlayer(q);
+        }
+        say(t, "tr_reborn");
+        t.stage = Stage.DUEL;
+        t.duelFrom = now;
+    }
+
+    /** Only they fight it; it ends when one of them falls (or, so no one hangs forever, after five minutes, when it crumbles). */
+    private static void duel(Trial t, long now) {
+        ServerPlayer p = player(t, t.duelist);
+        GemCopy c = t.copy;
+        boolean copyGone = c == null || c.isRemoved() || !c.isAlive();
+        if (p == null || copyGone || now - t.duelFrom > CAP) {
+            if (!copyGone) {
+                GemCopy.burst(t.level, c.position());
+                c.discard();
+            }
+            t.copy = null;
+            t.bar.removeAllPlayers();
+            if (p != null) {
+                // they stood: chained again with the others to watch the rest
+                Held h = new Held(spot(t.level, t.centre, Math.atan2(p.getZ() - t.centre.z, p.getX() - t.centre.x)));
+                t.held.put(p.getUUID(), h);
+                chain(t, p, h, now);
+            }
+            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial of {} ends: {}", t.duelist, p == null ? "fell" : copyGone ? "won" : "timed out");
+            between(t, now);
+            return;
+        }
+        t.bar.setProgress(Math.max(0F, c.getHealth() / c.getMaxHealth()));
+        // neither leaves the floor under him
+        keepIn(t, p);
+        keepIn(t, c);
+    }
+
+    private static void between(Trial t, long now) {
+        t.duelist = null;
+        t.stage = Stage.BETWEEN;
+        t.stageAt = now + BETWEEN;
+    }
+
+    private static void finish(Trial t) {
+        TRIALS.remove(t.a);
+        if (t.copy != null && !t.copy.isRemoved()) {
+            GemCopy.burst(t.level, t.copy.position());
+            t.copy.discard();
+        }
+        t.bar.removeAllPlayers();
+        for (var e : t.held.entrySet()) {
+            unchain(e.getValue());
+            ServerPlayer p = player(t, e.getKey());
+            if (p == null) continue;
+            clearHold(p);
+            p.fallDistance = 0;
+            p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0, false, false));
+            t.level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
+        }
+        t.held.clear();
+        restore(t.a);
+        com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial over");
+        if (t.a.isAlive() && !t.a.isRemoved()) t.after.run();
+    }
+
+    /** One of his trial lines, to everyone in it and everyone near (subtitled; a scene running on a client keeps it quiet there). */
+    private static void say(Trial t, String line) {
+        for (ServerPlayer p : t.level.players()) {
+            if (p.distanceToSqr(t.centre) < 80 * 80 || t.held.containsKey(p.getUUID()) || p.getUUID().equals(t.duelist))
+                com.groid.cinematics.core.net.CineNetwork.send(p, new com.groid.cinematics.core.net.CineNetwork.Bark(AzazelBeats.BANK, line));
+        }
+    }
+
+    // ------------------------------------------------------------------ holding them
+
+    private static void hold(Trial t, ServerPlayer p, Vec3 at, long now) {
+        Held h = new Held(at);
+        t.held.put(p.getUUID(), h);
+        chain(t, p, h, now);
+    }
+
+    /** Drawn up from where they stand to their place in the ring, then four red chains: two to the floor, two up into the air. */
+    private static void chain(Trial t, ServerPlayer p, Held h, long now) {
+        h.from = p.position();
+        h.since = now;
+        Vec3 in = t.centre.subtract(h.at).multiply(1, 0, 1).normalize(), side = new Vec3(-in.z, 0, in.x);
+        double floor = t.centre.y - h.at.y;
+        for (int s = -1; s <= 1; s += 2) {
+            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 2.5)).add(in.scale(-1.5)).add(0, floor, 0), AzazelFx.FOREVER));
+            h.chains.add(AzazelFx.bind(t.level, p, h.at.add(side.scale(s * 2.2)).add(in.scale(-1)).add(0, 4.5, 0), AzazelFx.FOREVER));
+        }
+        t.level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 2F, 0.6F);
+    }
+
+    private static void unchain(Held h) {
+        if (h == null) return;
+        for (AzazelFx f : h.chains) f.discard();
+        h.chains.clear();
+    }
+
+    /** Pulled up to their place over RISE ticks, then kept there (Levitation 255 holds them level; any drift is pulled back). */
+    private static void pin(ServerPlayer p, Held h, long now) {
+        p.fallDistance = 0;
+        p.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 20, 255, false, false));
+        float k = Math.min(1F, (now - h.since) / (float) RISE);
+        if (k < 1F) {
+            double s = k * k * (3 - 2 * k);
+            Vec3 to = h.from.add(h.at.subtract(h.from).scale(s));
+            p.connection.teleport(to.x, to.y, to.z, 0, 0, KEEP_LOOK);
+        } else if (p.position().distanceToSqr(h.at) > 0.16) p.connection.teleport(h.at.x, h.at.y, h.at.z, 0, 0, KEEP_LOOK);
+        p.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static void clearHold(ServerPlayer p) {
+        p.removeEffect(MobEffects.LEVITATION);
+    }
+
+    /** Back toward the middle if past the floor's edge. */
+    private static void keepIn(Trial t, net.minecraft.world.entity.LivingEntity e) {
+        Vec3 off = e.position().subtract(t.centre).multiply(1, 0, 1);
+        if (off.length() <= CAGE) return;
+        Vec3 back = off.normalize().scale(-0.6);
+        e.push(back.x, 0.2, back.z);
+        e.hurtMarked = true;
+    }
+
+    // ------------------------------------------------------------------ while it runs, no one else takes part
+
+    /** The copy hurts only its own player; those in chains neither hurt nor are hurt. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onAttack(LivingAttackEvent event) {
+        if (TRIALS.isEmpty()) return;
+        var src = event.getSource();
+        if (src.getEntity() instanceof GemCopy c && !event.getEntity().getUUID().equals(c.owner())) {
+            event.setCanceled(true);
+            return;
+        }
+        if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        for (Trial t : TRIALS.values()) {
+            if (t.held.containsKey(event.getEntity().getUUID()) || (src.getEntity() != null && t.held.containsKey(src.getEntity().getUUID()))) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ where
+
+    private static List<UUID> participants(Trial t) {
+        List<UUID> out = new ArrayList<>(t.held.keySet());
+        if (t.duelist != null) out.add(t.duelist);
+        return out;
+    }
+
+    private static ServerPlayer player(Trial t, UUID id) {
+        if (id == null) return null;
+        Player p = t.level.getPlayerByUUID(id);
+        return p instanceof ServerPlayer sp && sp.isAlive() && !sp.isSpectator() && sp.distanceToSqr(t.centre) < 80 * 80 ? sp : null;
+    }
+
+    /** A place in the ring, LIFT over the floor, drawn in until the air there is free. */
+    private static Vec3 spot(ServerLevel level, Vec3 centre, double ang) {
+        for (double r = RING; r >= 3; r -= 1) {
+            Vec3 at = centre.add(Math.cos(ang) * r, LIFT, Math.sin(ang) * r);
+            if (free(level, at)) return at;
+        }
+        return centre.add(0, LIFT, 0);
+    }
+
+    /** {@code at} on the floor if a body fits there, else {@code fallback}. */
+    private static Vec3 clear(ServerLevel level, Vec3 at, Vec3 fallback) {
+        Vec3 g = ground(level, at.add(0, 2, 0));
+        return free(level, g) ? g : fallback;
+    }
+
+    private static boolean free(ServerLevel level, Vec3 at) {
+        return level.noCollision(net.minecraft.world.entity.EntityType.PLAYER.getDimensions().makeBoundingBox(at).inflate(0.2, 0, 0.2));
+    }
+
+    /** The floor under {@code p} (he fights in the air; the trial is on the ground below him). */
+    private static Vec3 ground(ServerLevel level, Vec3 p) {
+        BlockPos b = BlockPos.containing(p);
+        for (int i = 0; i < 32 && level.isEmptyBlock(b.below()) && b.getY() > level.getMinBuildHeight(); i++) b = b.below();
+        return new Vec3(p.x, b.getY(), p.z);
+    }
+}
