@@ -347,7 +347,7 @@ public final class CineConfig {
                 .defineInRange("goneSeconds", 30, 5, 600);
         AWAY_BLOCKS = b.comment("How far from the boss (or in another dimension) a fighter counts as gone.")
                 .defineInRange("awayBlocks", 96, 16, 1024);
-        LEGACY_TIMES = b.comment("Which fight times from the old KubeJS log count toward bests, records and medals: ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.")
+        LEGACY_TIMES = b.comment("Which fight times from the old KubeJS log count toward bests and records (and so the score): ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.")
                 .defineEnum("legacyTimes", com.groid.cinematics.boss.BossLedger.LegacyTimes.PLAUSIBLE);
         FIGHT_RESULTS = b.comment("After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \"Soloed\" for a solo.")
                 .define("fightResults", true);

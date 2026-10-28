@@ -20,13 +20,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A thin panel on a wall facing {@code FACING}; its screen is drawn in front of it by {@code BulletinRenderer}. */
+/** The champion's plinth, its front (the engraved name) toward {@code FACING}; the champion is drawn standing on it by {@code BulletinRenderer}. */
 public class BulletinBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    private static final VoxelShape NORTH = Block.box(0, 0, 14, 16, 16, 16), SOUTH = Block.box(0, 0, 0, 16, 16, 2),
-            WEST = Block.box(14, 0, 0, 16, 16, 16), EAST = Block.box(0, 0, 0, 2, 16, 16);
+    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 3, 16), Block.box(2, 3, 2, 14, 13, 14), Block.box(0, 13, 0, 16, 16, 16));
 
     public BulletinBlock() {
-        super(Properties.of().strength(2F).sound(SoundType.WOOD).noOcclusion());
+        super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -42,18 +41,13 @@ public class BulletinBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-        return switch (s.getValue(FACING)) {
-            case SOUTH -> SOUTH;
-            case WEST -> WEST;
-            case EAST -> EAST;
-            default -> NORTH;
-        };
+        return SHAPE;
     }
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide)
-            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.open());
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.open(null));
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

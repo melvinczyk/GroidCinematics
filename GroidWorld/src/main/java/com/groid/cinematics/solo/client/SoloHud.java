@@ -38,6 +38,7 @@ public final class SoloHud {
             {0x7E3F14, 0xC4702F, 0xF0AE76, 0xFFE3C8, 0},
             {0xBBBBBB, 0xDDDDDD, 0xEEEEEE, 0xFFFFFF, 0}};
     private static final Map<UUID, ResourceLocation> SKINS = new ConcurrentHashMap<>();
+    private static final Map<UUID, String> MODELS = new ConcurrentHashMap<>();
     /** When each skin was last asked for: a fetch that fails (offline, rate limited) is tried again a minute later. */
     private static final Map<UUID, Long> ASKED = new ConcurrentHashMap<>();
     private static List<String> names = List.of();
@@ -85,10 +86,20 @@ public final class SoloHud {
         if (now - ASKED.getOrDefault(id, 0L) > 60_000) {
             ASKED.put(id, now);
             mc.getSkinManager().registerSkins(new GameProfile(id, name), (type, loc, tex) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) SKINS.put(id, loc);
+                if (type != MinecraftProfileTexture.Type.SKIN) return;
+                SKINS.put(id, loc);
+                MODELS.put(id, "slim".equals(tex.getMetadata("model")) ? "slim" : "default");
             }, false);
         }
         return DefaultPlayerSkin.getDefaultSkin(id);
+    }
+
+    /** "slim" or "default", the arms {@link #skin}'s skin is drawn for. */
+    public static String model(UUID id) {
+        Minecraft mc = Minecraft.getInstance();
+        PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(id);
+        if (info != null) return info.getModelName();
+        return SKINS.containsKey(id) ? MODELS.getOrDefault(id, "default") : DefaultPlayerSkin.getSkinModelName(id);
     }
 
     /** 0 hidden, 1 fully in, for a row that starts {@code delay} ticks late. */

@@ -1,6 +1,9 @@
 package com.groid.cinematics.board;
 
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.boss.BossFights;
+import com.groid.cinematics.boss.BossLedger;
+import com.groid.cinematics.boss.BossRoster;
 import com.groid.cinematics.core.net.CineNetwork;
 import com.groid.cinematics.solo.SoloBoard;
 import com.groid.cinematics.trophy.Trophies;
@@ -25,12 +28,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The bulletin board: a placeable block that shows a large screen in the world (the medal table with a hologram of its leader, and every boss's record in turn)
- * and opens a boss grid with every player's record on a right-click. The data is the fight log's ({@code SoloBoard}), sent to every player when
- * they join and each time the log changes.
+ * The champion's plinth (registry name {@code bulletin_board}, kept so placed ones survive): a placeable plinth with the top of the
+ * standings standing on it, life-size in the gear they last wore. Right-click it, or the champion, for the standings, each player's card and
+ * every boss's record. The data is the boss ledger's, sent to every player when they join and each time the ledger or someone's gear changes.
  */
 public final class Boards {
-    private static final int MAX = 10;
+    private static final int MAX = 10, GEAR_TICKS = 100;
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, GroidCinematics.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GroidCinematics.MOD_ID);
@@ -57,7 +60,9 @@ public final class Boards {
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer().getTickCount() % 20 != 0) return;
         MinecraftServer s = e.getServer();
-        long v = SoloBoard.version(s);
+        BoardGear gear = BoardGear.of(s);
+        if (s.getTickCount() % GEAR_TICKS == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) gear.take(p);
+        long v = SoloBoard.version(s) * 31 + gear.version();
         if (v == sent) return;
         sent = v;
         CineNetwork.BoardData data = build(s);
@@ -66,17 +71,30 @@ public final class Boards {
 
     @SubscribeEvent
     public static void join(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) CineNetwork.send(p, build(p.server));
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        BoardGear.of(p.server).take(p);
+        CineNetwork.send(p, build(p.server));
+    }
+
+    @SubscribeEvent
+    public static void leave(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) BoardGear.of(p.server).take(p);
     }
 
     private static CineNetwork.BoardData build(MinecraftServer s) {
-        List<SoloBoard.Stat> all0 = SoloBoard.medals(s);
-        List<SoloBoard.Stat> overall = new ArrayList<>(all0.subList(0, Math.min(MAX, all0.size())));
+        BoardGear gear = BoardGear.of(s);
+        List<CineNetwork.Standing> standings = new ArrayList<>();
+        for (BossLedger.PlayerSum p : BossFights.ledger().summary(BossFights.CATALOGUE).ranked()) {
+            if (standings.size() == MAX) break;
+            standings.add(new CineNetwork.Standing(p.name, p.id, p.rank, p.score, p.records, p.kills, p.solos, p.firsts, p.assists, p.bosses,
+                    p.stars.clone(), gear.get(p.id)));
+        }
         List<CineNetwork.BossBoard> bosses = new ArrayList<>();
         for (Trophies.Row row : Trophies.ROWS.values()) {
-            List<SoloBoard.Stat> all = SoloBoard.stats(s, row.boss().toString());
-            bosses.add(new CineNetwork.BossBoard(row.boss().toString(), all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
+            String id = row.boss().toString();
+            List<SoloBoard.Stat> all = SoloBoard.stats(s, id);
+            bosses.add(new CineNetwork.BossBoard(id, BossRoster.tier(id), all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
         }
-        return new CineNetwork.BoardData(overall, bosses);
+        return new CineNetwork.BoardData(standings, bosses);
     }
 }

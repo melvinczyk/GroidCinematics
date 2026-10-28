@@ -29,7 +29,7 @@ import java.util.function.ToIntFunction;
 
 /**
  * Every boss fight that has ended, and what they add up to. The one record of the pack's boss history: {@code fights.json} (every fight, compact)
- * and {@code stats.json} (what the fights mean: kills, assists, first blood, records, medals, badges, ranks, worked out by {@link BossRules} so the
+ * and {@code stats.json} (what the fights mean: kills, assists, first blood, records, badges, ranks, worked out by {@link BossRules} so the
  * website reads them instead of working them out again). Both live in {@code <game dir>/groid/} and are written whole, to a temporary file
  * moved into place, the last good {@code fights.json} kept beside it as {@code fights.json.bak}.
  * <p>
@@ -59,7 +59,7 @@ public final class BossLedger {
     }
 
     /**
-     * Which fight times from the old KubeJS log count toward bests, records and medals. That log missed health its events never saw (half its
+     * Which fight times from the old KubeJS log count toward bests and records (and so the score). That log missed health its events never saw (half its
      * fights account for less than half the boss's health, a quarter "lasted" under three seconds), so ALL trusts every one, PLAUSIBLE only
      * those that account for at least half the boss's health and lasted three seconds or more, NONE none of them. Kills, assists and first
      * blood count whatever this is.
@@ -68,7 +68,7 @@ public final class BossLedger {
 
     public static LegacyTimes legacyTimes = LegacyTimes.PLAUSIBLE;
 
-    /** Whether this fight's time counts toward bests, records and medals. */
+    /** Whether this fight's time counts toward bests and records. */
     public static boolean timed(Fight f) {
         if (f.ms() <= 0) return false;
         if (!f.legacy || legacyTimes == LegacyTimes.ALL) return true;
@@ -145,8 +145,8 @@ public final class BossLedger {
     public static final class PlayerSum {
         public final UUID id;
         public String name;
+        /** {@code score}: the tier weights of the bosses whose record (fastest timed solo) is theirs. */
         public int kills, assists, bosses, firsts, solos, records, score, rank;
-        public final int[] medals = new int[3];
         /** Distinct bosses beaten (killed or helped), by tier: [0] minibosses, [1..5] tiers. */
         public final int[] stars = new int[6];
 
@@ -232,9 +232,11 @@ public final class BossLedger {
         for (BossSum b : bosses.values()) {
             int tier = Math.max(0, Math.min(5, cat.tier(b.id)));
             List<UUID> soloists = b.soloists();
-            for (int m = 0; m < Math.min(3, soloists.size()); m++)
-                if (b.players.get(soloists.get(m)).solo != Long.MAX_VALUE) player(players, soloists.get(m)).medals[m]++;
-            if (!soloists.isEmpty() && b.players.get(soloists.get(0)).solo != Long.MAX_VALUE) player(players, soloists.get(0)).records++;
+            if (!soloists.isEmpty() && b.players.get(soloists.get(0)).solo != Long.MAX_VALUE) {             // the record: the score is only ever the record holder's
+                PlayerSum holder = player(players, soloists.get(0));
+                holder.records++;
+                if (cat.tier(b.id) >= 0) holder.score += WEIGHT[tier];
+            }
             for (var e : b.players.entrySet()) {
                 PlayerSum p = player(players, e.getKey());
                 Record r = e.getValue();
@@ -249,8 +251,7 @@ public final class BossLedger {
             for (UUID u : b.pioneers) player(players, u).firsts++;
         }
         List<PlayerSum> ranked = new ArrayList<>(players.values());
-        for (PlayerSum p : ranked) for (int t = 0; t < 6; t++) p.score += WEIGHT[t] * p.stars[t];
-        ranked.sort(Comparator.comparingInt((PlayerSum p) -> -p.score).thenComparingInt(p -> -p.firsts).thenComparingInt(p -> -p.assists)
+        ranked.sort(Comparator.comparingInt((PlayerSum p) -> -p.score).thenComparingInt(p -> -p.records).thenComparingInt(p -> -p.kills)
                 .thenComparing(p -> p.name.toLowerCase()));
         for (int i = 0; i < ranked.size(); i++) ranked.get(i).rank = i + 1;
         return new Summary(bosses, players, ranked);
@@ -532,9 +533,6 @@ public final class BossLedger {
             o.addProperty("firsts", p.firsts);
             o.addProperty("solos", p.solos);
             o.addProperty("records", p.records);
-            JsonArray m = new JsonArray();
-            for (int x : p.medals) m.add(x);
-            o.add("medals", m);
             JsonObject stars = new JsonObject();
             for (int t = 0; t < 6; t++) if (p.stars[t] > 0) stars.addProperty(t == 0 ? "mini" : String.valueOf(t), p.stars[t]);
             o.add("stars", stars);
