@@ -505,7 +505,8 @@ def add(args):
 
 def body(args):
     """A solo trophy that is another body of the boss's rig (its last phase as other bones, as Ashlord's skull): <id>_solo.obj,
-    with the rig's full texture as <id>_solo.png. Same options as add (--geo/--java/--citadel, --tex, --part)."""
+    with the rig's full texture as <id>_solo.png. Same options as add (--geo/--java/--citadel, --tex, --part, --hide, --rot);
+    --like plain sizes and places it as the plain statue (when that one was not cut by fit: the Paladin's overhangs its block)."""
     tid, opt, i = args[0], {}, 1
     while i < len(args):
         k = args[i].lstrip('-')
@@ -513,7 +514,18 @@ def body(args):
         opt[k] = args[i + 1:i + 1 + n] if n > 1 else args[i + 1]
         i += 1 + n
     tex = build(opt, tid, opt.get('part'))
-    write(os.path.join(MODELS, tid + '_solo.obj'), fit(ev('Codecs.obj.compile()'), tid)[0])
+    obj = fit(ev('Codecs.obj.compile()'), tid)[0]
+    if opt.get('like') == 'plain':                  # the plain statue's size and place (it overhangs its block: the Paladin's plume)
+        (plo, phi), lines = obj_bounds(tid), obj.splitlines()
+        vs = [[float(x) for x in l.split()[1:4]] for l in lines if l.startswith('v ')]
+        lo, hi = [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]
+        k = (phi[1] - plo[1]) / (hi[1] - lo[1])
+        c = [(lo[i] + hi[i]) / 2 for i in range(3)]
+        pc = [(plo[i] + phi[i]) / 2 for i in range(3)]
+        obj = '\n'.join('v %.5f %.5f %.5f' % (pc[0] + (v[0] - c[0]) * k, plo[1] + (v[1] - lo[1]) * k, pc[2] + (v[2] - c[2]) * k)
+                         if l.startswith('v ') else l for l, v in zip(lines, (
+                             [float(x) for x in l.split()[1:4]] if l.startswith('v ') else None for l in lines))) + '\n'
+    write(os.path.join(MODELS, tid + '_solo.obj'), obj)
     open(os.path.join(TEXTURES, tid + '_solo.png'), 'wb').write(tex)
     r = row_of(tid)
     r['solo'] = ['body=' + opt.get('part', '')]
