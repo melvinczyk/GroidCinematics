@@ -277,8 +277,6 @@ public final class CineNetwork {
             b.writeBoolean(m.down());
         }, b -> new TitanBolt(b.readVarInt(), b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readVarInt(), b.readFloat(), b.readFloat(), b.readBoolean()),
                 TitanBolt::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(48, TopKills.class, (m, b) -> b.writeMap(m.counts(), FriendlyByteBuf::writeUUID, FriendlyByteBuf::writeVarInt),
-                b -> new TopKills(b.readMap(FriendlyByteBuf::readUUID, FriendlyByteBuf::readVarInt)), TopKills::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(49, Watchers.class, (m, b) -> b.writeVarInt(m.count()), b -> new Watchers(b.readVarInt()), Watchers::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(50, BoardData.class, (m, b) -> {
@@ -287,6 +285,8 @@ public final class CineNetwork {
                 b.writeUtf(r.name());
                 b.writeUUID(r.id());
                 b.writeVarInt(r.kills());
+                b.writeVarInt((int) r.best());
+                b.writeVarInt((int) r.solo());
             }
             b.writeVarInt(m.bosses().size());
             for (var bb : m.bosses()) {
@@ -303,7 +303,7 @@ public final class CineNetwork {
             }
         }, b -> {
             java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> overall = new java.util.ArrayList<>();
-            for (int i = b.readVarInt(); i > 0; i--) overall.add(new com.groid.cinematics.solo.SoloBoard.Stat(b.readUtf(), b.readUUID(), b.readVarInt(), -1, -1));
+            for (int i = b.readVarInt(); i > 0; i--) overall.add(new com.groid.cinematics.solo.SoloBoard.Stat(b.readUtf(), b.readUUID(), b.readVarInt(), b.readVarInt(), b.readVarInt()));
             java.util.List<BossBoard> bosses = new java.util.ArrayList<>();
             for (int i = b.readVarInt(); i > 0; i--) {
                 String boss = b.readUtf();
@@ -628,7 +628,7 @@ public final class CineNetwork {
     /** One boss on the bulletin board: its ranked rows (the first of {@code total}). */
     public record BossBoard(String boss, int total, java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> rows) {}
 
-    /** The bulletin board's data: the overall ranking (kills = top kills held) and every trophy boss's ranked rows. */
+    /** The bulletin board's data: the medal table (kills = gold, best = silver, solo = bronze: {@code SoloBoard.medals}) and every trophy boss's ranked rows. */
     public record BoardData(java.util.List<com.groid.cinematics.solo.SoloBoard.Stat> overall, java.util.List<BossBoard> bosses) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.set(this)));
@@ -640,14 +640,6 @@ public final class CineNetwork {
     public record Watchers(int count) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.WatchedEye.set(count)));
-            ctx.get().setPacketHandled(true);
-        }
-    }
-
-    /** Each player's top kills (the bosses they hold the fastest solo of), by uuid: shown over their name. */
-    public record TopKills(java.util.Map<java.util.UUID, Integer> counts) {
-        void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.solo.client.TopKillsTag.set(counts)));
             ctx.get().setPacketHandled(true);
         }
     }

@@ -23,10 +23,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
- * The bulletin board: a placeable block that shows a large screen in the world (the top kills ranking, then each boss's best players in turn)
+ * The bulletin board: a placeable block that shows a large screen in the world (the medal table with a hologram of its leader, and every boss's record in turn)
  * and opens a boss grid with every player's record on a right-click. The data is the fight log's ({@code SoloBoard}), sent to every player when
  * they join and each time the log changes.
  */
@@ -71,11 +70,8 @@ public final class Boards {
     }
 
     private static CineNetwork.BoardData build(MinecraftServer s) {
-        List<SoloBoard.Stat> overall = new ArrayList<>();
-        for (Map.Entry<String, Integer> r : SoloBoard.ranking(s)) {
-            if (overall.size() >= MAX) break;
-            overall.add(new SoloBoard.Stat(r.getKey(), SoloBoard.uuid(s, r.getKey()), r.getValue(), -1, -1));
-        }
+        List<SoloBoard.Stat> all0 = SoloBoard.medals(s);
+        List<SoloBoard.Stat> overall = new ArrayList<>(all0.subList(0, Math.min(MAX, all0.size())));
         List<CineNetwork.BossBoard> bosses = new ArrayList<>();
         for (Trophies.Row row : Trophies.ROWS.values()) {
             List<SoloBoard.Stat> all = SoloBoard.stats(s, row.boss().toString());

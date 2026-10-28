@@ -25,7 +25,7 @@ import java.util.List;
  * A solo trophy broken and its drop placed again must keep its soloist (logged "[autoshot] solo kept"). Two fights are then logged as
  * the pack logs them: a solo of Paimon and a shared Naga; the player must be given a solo Paimon trophy and a plain Naga trophy
  * (logged "[autoshot] given"). trophies_stats.png: Paimon's trophy right-clicked, five players ranked (gold, silver, bronze, plain).
- * trophies_topkills.png: a stand-in rival with Paimon's fastest solo, "★ 1 Top Kill" over their name (logged "[autoshot] top kills"). trophies_inventory.png: the icons.
+ * trophies_inventory.png: the icons.
  */
 final class TrophyShots {
     private TrophyShots() {}
@@ -35,9 +35,6 @@ final class TrophyShots {
             + "{\"time\":\"r2\",\"finisher\":\"blindhustler\",\"durationMs\":81904,\"participants\":{\"blindhustler\":{\"damage\":100,\"share\":1.0}}},"
             + "{\"time\":\"r3\",\"finisher\":\"KaizoMain\",\"durationMs\":99010,\"participants\":{\"KaizoMain\":{\"damage\":70,\"share\":0.7},\"melvin0czyk\":{\"damage\":30,\"share\":0.3}}},"
             + "{\"time\":\"r4\",\"finisher\":\"mexdude\",\"durationMs\":121400,\"participants\":{\"mexdude\":{\"damage\":50,\"share\":0.5},\"Zeroeight\":{\"damage\":50,\"share\":0.5}}}";
-    /** The stand-in rival shown with their top kills over their name. */
-    private static net.minecraftforge.common.util.FakePlayer rival;
-
     private static final String MARK = "{ForgeData:{Soloist:\"melvin0czyk\",SoloMs:83412L}}";
 
     static void plan() {
@@ -146,31 +143,6 @@ final class TrophyShots {
         until(() -> com.groid.cinematics.trophy.client.TrophyStatsHud.showing());                      // a dev server can be seconds behind
         AutoShot.wait(30);
         grab("trophies_stats.png");
-        // Zeroeight holds Paimon's fastest solo: one top kill, in gold over their name
-        AutoShot.step((mc, p) -> {
-            var lvl = p.serverLevel();
-            var prof = new com.mojang.authlib.GameProfile(java.util.UUID.fromString("5e0e1c2a-0000-4000-8000-000000000008"), "Zeroeight");
-            rival = new net.minecraftforge.common.util.FakePlayer(lvl, prof);
-            rival.moveTo(p.getX(), p.getY(), p.getZ() - 3.5, 0, 0);
-            rival.setYHeadRot(0);
-            lvl.getServer().getPlayerList().broadcastAll(net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(List.of(rival)));
-            lvl.addNewPlayer(rival);
-            return true;
-        });
-        until(() -> rival != null && com.groid.cinematics.solo.client.TopKillsTag.count(rival.getUUID()) > 0);
-        AutoShot.wait(40);
-        AutoShot.step((mc, p) -> {
-            GroidCinematics.LOG.info("[autoshot] top kills: Zeroeight {}, {} {}", com.groid.cinematics.solo.client.TopKillsTag.count(rival.getUUID()),
-                    p.getGameProfile().getName(), com.groid.cinematics.solo.client.TopKillsTag.count(p.getUUID()));
-            AutoShot.grab(mc, "trophies_topkills.png");
-            return true;
-        });
-        AutoShot.step((mc, p) -> {
-            p.serverLevel().removePlayerImmediately(rival, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
-            p.getServer().getPlayerList().broadcastAll(new net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket(List.of(rival.getUUID())));
-            rival = null;
-            return true;
-        });
         AutoShot.step((mc, p) -> {
             p.getServer().execute(() -> {
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);                                   // the player's own inventory

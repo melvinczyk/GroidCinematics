@@ -14,7 +14,7 @@ public final class BoardClient {
     private BoardClient() {}
 
     public static void init(IEventBus bus) {
-        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(Boards.ENTITY.get(), c -> new BulletinRenderer()));
+        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(Boards.ENTITY.get(), BulletinRenderer::new));
     }
 
     public static CineNetwork.BoardData data() {

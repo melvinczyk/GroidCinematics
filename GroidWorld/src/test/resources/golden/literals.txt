@@ -1,7 +1,7 @@
 517	
-1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
+1	\r\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\r\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\r\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 635	 
 10	  
 1	    
@@ -35,7 +35,7 @@
 2	 '
 21	 (
 1	 ( $1 / 100 ) * 
-1	 (-
+3	 (-
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
 1	 (?:(.+?) )?(?:is how many|in|into|to|as) stacks$
@@ -107,7 +107,7 @@
 1	 -> success=
 2	 .
 1	 /
-6	 / 
+5	 / 
 2	 0
 4	 0 
 1	 0 10
@@ -134,7 +134,10 @@
 1	 Also 
 1	 And 
 1	 Anything left will have gone.
+2	 B
 1	 Divine Chariot(s).
+1	 G
+1	 G  
 1	 Go for the banner.
 1	 Hurt.
 1	 I can't say yet. Not until you've seen more.
@@ -149,6 +152,8 @@
 1	 Possessed Paladin(s) to dormant
 1	 Ready in 
 1	 Ready now.
+1	 S
+1	 S  
 1	 Say 'start picking up again' and I will sooner.
 1	 Say 'you can heal me again' to switch it back.
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
@@ -157,8 +162,6 @@
 1	 The rest wouldn't fit: make room and say 'undo' again.
 1	 There are 
 1	 They vanish in about 
-1	 Top Kill
-1	 Top Kills
 1	 Trophy
 1	 True Azazel(s).
 1	 Wisp exchanges
@@ -224,6 +227,7 @@
 1	 blocks. Whatever's out there, it isn't here yet.
 1	 boss(es) to how they first loaded
 1	 bosses=
+1	 broke their own 
 1	 bytes
 2	 called 
 1	 cannot be viewed right now
@@ -470,8 +474,9 @@
 1	 raw / 
 1	 recipe: 
 1	 recipes, like: 
-2	 record
-2	 records
+1	 record from 
+1	 record is gone. Take it back.
+1	 record: 
 1	 remain 
 1	 remaining 
 1	 removed
@@ -506,6 +511,7 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 set a new personal best against 
+1	 set the first solo record against 
 1	 size 
 1	 slain 
 1	 slot
@@ -538,6 +544,7 @@
 1	 to get 
 1	 to go 
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
+1	 took the 
 1	 topic, 
 1	 units, throne at 
 1	 up.
@@ -781,7 +788,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-27	)
+29	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -882,7 +889,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-22	-
+21	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1177,7 +1184,6 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a2201
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
 1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
-1	5e0e1c2a-0000-4000-8000-000000000008
 1	5stars
 1	5sweep
 3	60
@@ -1210,7 +1216,7 @@
 1	9nova_red
 1	9sweep_mad
 11	:
-19	: 
+21	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1572,7 +1578,7 @@
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
 1	Behind
-3	Best
+2	Best
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
@@ -1614,7 +1620,6 @@
 1	Boss: 
 1	Bosses
 1	Bosses are out of my league. I won't mark that one.
-1	Bosses held at the fastest solo
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
 1	Both at once. You owe me a torch.
 1	Brace yourself. 
@@ -1639,6 +1644,7 @@
 1	C creative dig: destroyBlock=
 1	CARRIES .......... 
 1	CB3F55D3-645C-4F38-A497-9C13A33DB5CF
+1	CHAMPION
 1	CHATS
 1	CHATTY/STAY
 1	CLEAVE
@@ -1997,6 +2003,7 @@
 1	Go. I'll keep watch. Glowing at the dark.
 1	Going dark. It's a look.
 1	Going.
+1	Gold: fastest solo. Silver: second. Bronze: third.
 1	Golden hearts don't last near the Rider. He burns them off.
 1	Gone for good. Call me if you miss me.
 1	Gone gone, or 'come back when you say sorry' gone?
@@ -2321,6 +2328,7 @@
 1	GroidWispVoiceDebug
 5	H
 1	H#L-
+1	HALL OF RECORDS
 1	HALO
 1	HANG ON, 
 5	HAPPY
@@ -2920,7 +2928,7 @@
 1	Kill him and the host falters.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
-4	Kills
+3	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3020,6 +3028,7 @@
 1	Maybe. I'm still cross.
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
+2	Medal table
 1	Meetings in the dark. Lights optional.
 1	Mesh layout
 1	Mhm.
@@ -3207,6 +3216,7 @@
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
 1	No recipe for 
+1	No record yet.
 1	No respawner block entity at 
 1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
@@ -3237,7 +3247,7 @@
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
 2	Nobody has fought it yet.
-2	Nobody has soloed a boss yet.
+1	Nobody has soloed a boss yet.
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3513,7 +3523,7 @@
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
-4	Player
+3	Player
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
 1	Poetic.
@@ -3743,7 +3753,8 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
-3	Solo
+2	Solo
+1	Solo a boss to take
 3	SoloMs
 1	Soloed by
 3	Soloist
@@ -3857,7 +3868,6 @@
 1	THRONE
 1	TIME/WEATHER
 2	TIRED
-2	TOP KILLS
 1	TOPICS
 1	Ta-da.
 2	Tableau: 
@@ -4259,7 +4269,6 @@
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
-2	Top kills
 1	Torches. I like torches. They're like tiny cousins.
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
@@ -4287,6 +4296,7 @@
 1	UNMEASURED
 1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
+1	Unclaimed
 1	Understandable. Humans, honestly.
 1	Understood. Call me by name if you change your mind.
 1	Understood. Hands off %s.
@@ -4597,7 +4607,7 @@
 1	You. ...Fine. Hello.
 1	You. Hi.
 1	You? You keep summoning me. That's all I know. And the grave thing.
-5	Your 
+6	Your 
 1	Your Wisp can understand what you say on voice chat. The speech is turned into text on this server and thrown away. /wisp voice off to stop it.
 1	Your Wisp has stopped listening to your chat. (/wisp listen on to undo.)
 1	Your Wisp hovers %.1f to your %s, %.1f ahead, %.1f %s your eyes (only yours). /wisp spot left|right|side|ahead|height <blocks>|reset
@@ -4644,7 +4654,6 @@
 11	Z
 1	Zero deaths. I'm impressed. And suspicious.
 1	Zerobarbecue117
-1	Zeroeight
 1	Zombies never say sorry. Have you noticed?
 2	Zone
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
@@ -4769,7 +4778,6 @@
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
-1	[autoshot] top kills: Zeroeight {}, {} {}
 1	[autoshot] tremor awaken filmed
 1	[autoshot] tremor egg filmed
 1	[autoshot] tremor hard filmed
@@ -7667,6 +7675,7 @@
 2	farmer
 3	fast
 1	faster
+2	fastest solo of every boss
 1	fat
 4	fav
 1	favor
@@ -10470,7 +10479,6 @@
 1	moss
 1	moss_block
 1	most
-2	most bosses held at the fastest solo
 1	mostly noise: only 
 1	mote
 1	motion
@@ -12146,7 +12154,7 @@
 1	sleep well
 4	slide
 2	slider
-3	slim
+4	slim
 2	slipstream
 1	slow
 1	slow danc
@@ -12928,6 +12936,7 @@
 2	the end
 1	the feat it
 1	the feeted
+1	the first place.
 1	the following 
 1	the game
 1	the liver
@@ -13321,7 +13330,6 @@
 1	trophies_inventory.png
 1	trophies_solo_
 1	trophies_stats.png
-1	trophies_topkills.png
 1	trophy
 1	trophy_solo
 1	trophy_stats
@@ -14749,7 +14757,7 @@
 1	▯
 1	◉ 
 1	○ 
-1	★ 
+3	★ 
 1	★ Soloed by 
 1	☠ 
 1	﻿
