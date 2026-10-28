@@ -24,6 +24,9 @@ import net.minecraft.world.phys.Vec3;
  * every foe near in the dark, slowed and weakened.</li>
  * <li><b>Soul Vomit</b> (third key): the maw on the chest pours out the souls it holds for three seconds, a cone of soul fire where the wearer
  * looks; what it touches burns. Breaks and places nothing (the Warden's own leaves soul vomit on the ground).</li>
+ * <li><b>Soul Pull</b> (fourth key): the move it pulls on those who fight it (TwistedFight): its arms flung out, every foe within
+ * {@value #PULL_REACH} blocks dragged in toward the maw for {@value #PULL_RUN} ticks, its souls spiralling in, then the arms crashed together: a
+ * crushing release that strikes and throws everything near, and leaves it in the dark. Drawn with the fight's own soul art ({@code TwistedFx}).</li>
  * <li>Always: the dark cannot blind them.</li>
  * </ul>
  */
@@ -34,15 +37,23 @@ public final class TwistedPower extends ArmorPower {
     /** When the roar begins, its waves, and how long the vomit pours, how far and how wide. */
     private static final int ROAR = 12, VOMIT_TICKS = 60;
     private static final double VOMIT_REACH = 9, VOMIT_COS = Math.cos(Math.toRadians(28));
+    /** Soul Pull: how far it drags from and how long, and the crush's reach (the arms come together at tick 28 of twisted_pull). */
+    private static final int PULL_FROM = 6, PULL_RUN = 20;
+    private static final double PULL_REACH = 14, CRUSH = 5.5;
 
     @Override
     public boolean has(int slot) {
-        return slot == Powers.PRIMARY || slot == Powers.ULTIMATE || slot == Powers.THIRD;
+        return slot >= Powers.PRIMARY && slot <= Powers.FOURTH;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 140 : slot == Powers.ULTIMATE ? 500 : 420;
+        return switch (slot) {
+            case Powers.PRIMARY -> 140;
+            case Powers.ULTIMATE -> 500;
+            case Powers.THIRD -> 420;
+            default -> 360;
+        };
     }
 
     @Override
@@ -50,6 +61,7 @@ public final class TwistedPower extends ArmorPower {
         ServerLevel level = p.serverLevel();
         if (slot == Powers.PRIMARY) return sonic(level, p);
         if (slot == Powers.ULTIMATE) return roar(level, p);
+        if (slot == Powers.FOURTH) return pull(level, p);
         if (u.get("vomitEnd") != null) return false;
         Powers.loop(p, "twisted_vomit");
         Powers.sound(level, p.position(), "ydtwo:twisted_warden.mouth_open", 1.3F, 1.1F);
@@ -143,6 +155,46 @@ public final class TwistedPower extends ArmorPower {
                 }
             });
         }
+        return true;
+    }
+
+    /** Soul Pull: everything near dragged in to the maw, then the crush. */
+    private static boolean pull(ServerLevel level, ServerPlayer p) {
+        Powers.anim(p, "twisted_pull");
+        Powers.sound(level, p.position(), "ydtwo:twisted_warden.mouth_open", 1.4F, 0.8F);
+        Powers.at(p, PULL_FROM, () -> {
+            com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.send(level, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.PULL, maw(p), maw(p),
+                    PULL_RUN, (float) PULL_REACH);
+            Powers.sound(level, p.position(), "ydtwo:twisted_warden.soul_wind", 1.6F, 0.7F);
+            Powers.sound(level, p.position(), "ydtwo:twisted_warden.soul_whispers", 1.4F, 0.8F);
+        });
+        for (int i = 0; i < PULL_RUN; i++) {
+            int k = i;
+            Powers.at(p, PULL_FROM + i, () -> {
+                Vec3 c = p.position();
+                for (LivingEntity v : Powers.foes(p, c, PULL_REACH, 5)) {
+                    Vec3 d = c.subtract(v.position()).multiply(1, 0, 1);
+                    double dist = d.length();
+                    if (dist < 1.8) continue;
+                    double by = 0.12 + 0.14 * (1 - dist / PULL_REACH) + 0.1 * k / PULL_RUN;
+                    Vec3 n = d.normalize();
+                    v.setDeltaMovement(v.getDeltaMovement().multiply(0.8, 1, 0.8).add(n.x * by, v.onGround() ? 0.04 : 0, n.z * by));
+                    v.hurtMarked = true;
+                }
+            });
+        }
+        Powers.at(p, PULL_FROM + PULL_RUN + 2, () -> {
+            Vec3 c = p.position();
+            Powers.sound(level, c, "minecraft:entity.warden.roar", 2F, 0.9F);
+            Powers.sound(level, c, "minecraft:entity.warden.sonic_boom", 1.6F, 0.6F);
+            com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.send(level, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.RING, c, c, 12, (float) CRUSH + 1);
+            com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.send(level, com.groid.cinematics.compat.ydtwo.twisted.TwistedFx.BURST, maw(p), c, 12, (float) CRUSH);
+            Powers.shake(level, c, 10, 0.7F, 12);
+            for (LivingEntity v : Powers.foes(p, c, CRUSH, 3)) {
+                if (!Powers.hit(p, v, 24F, c, 1.8, 0.6)) continue;
+                v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160, 0, false, false, true));
+            }
+        });
         return true;
     }
 

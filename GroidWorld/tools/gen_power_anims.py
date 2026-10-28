@@ -647,6 +647,206 @@ for t, j in ((0, 0), (0.25, 1.5), (0.5, 0)):
            left_leg=(16, 0, -3), body_pos=(0, j, 0))
 A['dragon_fly'] = a
 
+# ---------------------------------------------------------------- the fourth moves (and the third of the sets that had two), 2026-10-28
+Z = dict(torso=(0, 0, 0), head=(0, 0, 0), right_arm=(0, 0, 0), left_arm=(0, 0, 0), right_leg=(0, 0, 0), left_leg=(0, 0, 0))
+
+# Tremorzilla, Atomic Bite: reared back with the jaws flung open, the lunge from tick 4 (0.20 s), the head driven in and snapped shut at tick 9
+# (0.45 s), then two chews.
+a = Anim(1.2)
+a.pose(0, **Z)
+a.pose(0.2, ease='easeOutQuad', torso=(-14, 0, 0), head=(-26, 0, 0), right_arm=(-30, 0, 30), left_arm=(-30, 0, -30), right_leg=(-10, 0, 4),
+       left_leg=(14, 0, -4), body_pos=(0, -0.5, 0))
+a.pose(0.45, ease='easeOutExpo', torso=(30, 0, 0), head=(-10, 0, 0), right_arm=(-70, 0, 14), left_arm=(-70, 0, -14), right_leg=(-30, 0, 4),
+       left_leg=(26, 0, -4), body_pos=(0, -1.5, 0))
+a.pose(0.6, torso=(26, 0, 0), head=(4, 0, 0), right_arm=(-50, 0, 18), left_arm=(-50, 0, -18))
+a.pose(0.75, torso=(28, 0, 0), head=(-6, 0, 0))
+a.pose(0.9, torso=(26, 0, 0), head=(4, 0, 0))
+a.rest(1.2)
+A['tremor_bite'] = a
+
+# Twisted Warden, Soul Pull: arms flung out and the maw thrust forward (to tick 6, 0.30 s), held clawing as it drags (to tick 26), then the arms
+# brought crashing together before it at tick 28 (1.40 s): the crush.
+a = Anim(2.0)
+a.pose(0, **Z)
+a.pose(0.3, ease='easeOutQuad', torso=(16, 0, 0), head=(-14, 0, 0), right_arm=(-80, -30, 50), left_arm=(-80, 30, -50), right_leg=(-14, 0, 6),
+       left_leg=(14, 0, -6), body_pos=(0, -1, 0))
+for i, t in enumerate((0.45, 0.65, 0.85, 1.05, 1.25)):
+    j = 4 if i % 2 else -4
+    a.pose(t, ease='linear', torso=(-6 + j * 0.5, 0, 0), head=(-20, 0, 0), right_arm=(-60 + j, -10, 30), left_arm=(-60 - j, 10, -30), body_pos=(0, 0, 0))
+a.pose(1.4, ease='easeOutExpo', torso=(28, 0, 0), head=(-14, 0, 0), right_arm=(-80, 30, -14), left_arm=(-80, -30, 14), right_leg=(-26, 0, 6),
+       left_leg=(22, 0, -6), body_pos=(0, -2, 0))
+a.rest(2.0)
+A['twisted_pull'] = a
+
+# Harbinger, Overdrive Charge: hunched on the jets (to tick 5, 0.25 s), then laid flat along the charge to tick 15 (0.75 s), arms swept back.
+a = Anim(1.1)
+a.pose(0, **Z)
+a.pose(0.25, ease='easeInQuad', torso=(20, 0, 0), head=(-14, 0, 0), right_arm=(30, 0, 30), left_arm=(30, 0, -30), right_leg=(-30, 0, 4),
+       left_leg=(20, 0, -4), body_pos=(0, -1.5, 0))
+a.pose(0.3, ease='linear', body=(55, 0, 0), head=(-45, 0, 0), right_arm=(50, 0, 14), left_arm=(50, 0, -14), right_leg=(10, 0, 3), left_leg=(18, 0, -3))
+a.pose(0.75, body=(55, 0, 0), head=(-45, 0, 0), right_arm=(50, 0, 14), left_arm=(50, 0, -14))
+a.rest(1.1)
+A['harbinger_charge'] = a
+
+# Nameless Guardian, Guardian Pounce: crouched (to tick 6, 0.30 s), launched with both fists raised over the head, brought down as it lands
+# (the slam is struck at landing, at the latest tick 26, 1.30 s; the clip strikes at 0.80 s and holds low).
+a = Anim(1.6)
+a.pose(0, **Z)
+a.pose(0.3, ease='easeInQuad', torso=(24, 0, 0), head=(-14, 0, 0), right_arm=(30, 0, 20), left_arm=(30, 0, -20), right_leg=(-40, 0, 4),
+       left_leg=(-40, 0, -4), body_pos=(0, -3, 0))
+a.pose(0.5, ease='easeOutQuad', torso=(-14, 0, 0), head=(-10, 0, 0), right_arm=(-170, 0, -10), left_arm=(-170, 0, 10), right_leg=(-20, 0, 4),
+       left_leg=(10, 0, -4), body_pos=(0, 0, 0))
+a.pose(0.8, ease='easeOutExpo', torso=(34, 0, 0), head=(10, 0, 0), right_arm=(-40, 0, -6), left_arm=(-40, 0, 6), right_leg=(-40, 0, 4),
+       left_leg=(30, 0, -4), body_pos=(0, -3.5, 0))
+a.pose(1.2, torso=(30, 0, 0), right_arm=(-36, 0, -6), left_arm=(-36, 0, 6), body_pos=(0, -3, 0))
+a.rest(1.6)
+A['nameless_pounce'] = a
+
+# Nameless Guardian, Earthshaker: three stamps, right, left, right, each with both fists hammered down (ticks 10, 22, 34: 0.50, 1.10, 1.70 s).
+a = Anim(2.2)
+a.pose(0, **Z)
+for k, t in enumerate((0.5, 1.1, 1.7)):
+    leg = 'right_leg' if k % 2 == 0 else 'left_leg'
+    a.pose(t - 0.3, ease='easeOutQuad', **{leg: (-80, 0, 0), 'right_arm': (-150, 0, -14), 'left_arm': (-150, 0, 14), 'torso': (-10, 0, 0),
+                                           'body_pos': (0, 0.8, 0)})
+    a.pose(t, ease='easeOutExpo', **{leg: (-10, 0, 0), 'right_arm': (-30, 0, -10), 'left_arm': (-30, 0, 10), 'torso': (30, 0, 0), 'body_pos': (0, -3, 0)})
+a.rest(2.2)
+A['nameless_quake'] = a
+
+# Helvar, Soul Pillars: the hand raised to the dark (to tick 8, 0.40 s), then thrust down at tick 10 (0.50 s); the seals close under the foes.
+a = Anim(1.3)
+a.pose(0, **Z)
+a.pose(0.4, ease='easeOutQuad', right_arm=(-175, 0, -20), left_arm=(-20, 0, -30), torso=(-12, 0, 0), head=(-20, 0, 0))
+a.pose(0.5, ease='easeOutExpo', right_arm=(-30, 0, -10), left_arm=(-10, 0, -20), torso=(24, 0, 0), head=(12, 0, 0), body_pos=(0, -2.5, 0),
+       right_leg=(-20, 0, 4), left_leg=(18, 0, -4))
+a.pose(1.0, right_arm=(-26, 0, -10), torso=(20, 0, 0), body_pos=(0, -2, 0))
+a.rest(1.3)
+A['helvar_pillars'] = a
+
+# Helvar, Sink: he goes down into the floor (to tick 10, 0.50 s), and stands up out of it behind them (from tick 12, 0.60 s; the shockwave at 14).
+a = Anim(1.4)
+a.pose(0, **Z)
+a.pose(0.5, ease='easeInQuad', torso=(30, 0, 0), head=(20, 0, 0), right_arm=(10, 0, 20), left_arm=(10, 0, -20), body_pos=(0, -26, 0))
+a.pose(0.55, ease='linear', torso=(30, 0, 0), body_pos=(0, -26, 0))
+a.pose(0.75, ease='easeOutExpo', torso=(-16, 0, 0), head=(-14, 0, 0), right_arm=(-100, 0, 70), left_arm=(-100, 0, -70), body_pos=(0, 0, 0))
+a.rest(1.4)
+A['helvar_sink'] = a
+
+# Possessed Paladin, Soul Impale: the blade drawn back low (to tick 6), the dash and the thrust at tick 8 (0.40 s), the foe lifted on it (to tick 16,
+# 0.80 s) and the blade hauled down over the shoulder, the slam at tick 22 (1.10 s).
+a = Anim(1.6)
+a.pose(0, **Z)
+a.pose(0.3, ease='easeOutQuad', right_arm=(30, 20, 10), left_arm=(-20, 0, -30), torso=(-6, 30, 0), head=(0, -24, 0), right_leg=(-30, 0, 4),
+       left_leg=(20, 0, -4), body_pos=(0, -2, 0))
+a.pose(0.4, ease='easeOutExpo', right_arm=(-90, -10, 0), left_arm=(30, 0, -20), torso=(26, -10, 0), head=(-20, 10, 0), right_leg=(-44, 0, 4),
+       left_leg=(34, 0, -4), body_pos=(0, -2.5, 0))
+a.pose(0.8, right_arm=(-170, 0, -10), left_arm=(-150, 0, 10), torso=(-14, 0, 0), head=(-26, 0, 0), body_pos=(0, 0, 0), right_leg=(-6, 0, 4),
+       left_leg=(6, 0, -4))
+a.pose(1.1, ease='easeOutExpo', right_arm=(-30, 0, -6), left_arm=(-30, 0, 6), torso=(34, 0, 0), head=(14, 0, 0), body_pos=(0, -3, 0),
+       right_leg=(-36, 0, 4), left_leg=(28, 0, -4))
+a.rest(1.6)
+A['paladin_impale'] = a
+
+# Realm Warden, Gauntlet Sweep: the gauntlet drawn far back across the body (to tick 12, 0.60 s), swept round through 180 degrees at tick 14 (0.70 s).
+a = Anim(1.3)
+a.pose(0, **Z)
+a.pose(0.6, ease='easeInQuad', right_arm=(-70, -70, 40), left_arm=(-20, 0, -40), torso=(6, 60, 0), head=(0, -40, 0), right_leg=(-14, 0, 6),
+       left_leg=(14, 0, -6), body_pos=(0, -2, 0))
+a.pose(0.7, ease='easeOutExpo', right_arm=(-90, 80, -30), left_arm=(-30, 0, -40), torso=(14, -70, 0), head=(-6, 40, 0), body_pos=(0, -2.5, 0))
+a.pose(1.0, right_arm=(-80, 70, -26), torso=(12, -60, 0), head=(-4, 34, 0))
+a.rest(1.3)
+A['realm_sweep'] = a
+
+# Infernal Dragon, Inferno Dive: tucked as the wings lift it (to tick 16, 0.80 s), then pitched head-down along the dive, wings back, until it
+# strikes the ground (the clip holds the dive).
+a = Anim(1.2)
+a.loop = 'hold'
+a.pose(0, **Z)
+a.pose(0.5, ease='easeOutQuad', body=(-10, 0, 0), torso=(-10, 0, 0), right_arm=(-30, 0, 60), left_arm=(-30, 0, -60), right_leg=(-40, 0, 0),
+       left_leg=(-40, 0, 0))
+a.pose(0.8, ease='easeInQuad', body=(-10, 0, 0), right_arm=(-40, 0, 70), left_arm=(-40, 0, -70))
+a.pose(1.0, ease='easeOutQuad', body=(70, 0, 0), head=(-60, 0, 0), torso=(0, 0, 0), right_arm=(40, 0, 16), left_arm=(40, 0, -16), right_leg=(10, 0, 3),
+       left_leg=(14, 0, -3))
+a.pose(1.2, body=(72, 0, 0), head=(-62, 0, 0), right_arm=(42, 0, 14), left_arm=(42, 0, -14))
+A['dragon_dive'] = a
+
+# Enforcer, Fist Barrage: guard up (to tick 6), then fists driven out in turn every two ticks to tick 26, and the last thrown upward at tick 30 (1.50 s).
+a = Anim(1.9)
+a.pose(0, **Z)
+a.pose(0.3, ease='easeOutQuad', right_arm=(-80, 20, 0), left_arm=(-80, -20, 0), torso=(14, 0, 0), right_leg=(-26, 0, 4), left_leg=(20, 0, -4),
+       body_pos=(0, -1.5, 0))
+for k in range(10):
+    t = 0.3 + k * 0.1
+    r = k % 2 == 0
+    a.pose(t + 0.05, ease='easeOutExpo', right_arm=(-95, 0, 0) if r else (-60, 30, 0), left_arm=(-60, -30, 0) if r else (-95, 0, 0),
+           torso=(16, -14 if r else 14, 0))
+a.pose(1.4, ease='easeInQuad', right_arm=(-20, 0, 10), torso=(22, 20, 0), body_pos=(0, -2.5, 0))
+a.pose(1.5, ease='easeOutExpo', right_arm=(-175, 0, -6), left_arm=(-20, 0, -20), torso=(-14, -10, 0), head=(-16, 0, 0), body_pos=(0, 1, 0))
+a.rest(1.9)
+A['enforcer_barrage'] = a
+
+# ---------------------------------------------------------------- Paimon (his normal shape and the gem dust shape)
+# Royal Cleave: the arm drawn back across the body (to tick 8), the blink at tick 8, the cleave swept round at tick 12 (0.60 s).
+a = Anim(1.2)
+a.pose(0, **Z)
+a.pose(0.4, ease='easeInQuad', right_arm=(-100, 60, 30), left_arm=(-20, 0, -30), torso=(0, 50, 0), head=(0, -36, 0), body_pos=(0, -1.5, 0))
+a.pose(0.6, ease='easeOutExpo', right_arm=(-90, -80, -20), left_arm=(-10, 0, -40), torso=(14, -60, 0), head=(-4, 36, 0), right_leg=(-26, 0, 4),
+       left_leg=(22, 0, -4), body_pos=(0, -2, 0))
+a.pose(0.9, right_arm=(-80, -70, -18), torso=(12, -50, 0), head=(-4, 30, 0))
+a.rest(1.2)
+A['paimon_cleave'] = a
+
+# Thousand-Facet Cut (the gem dust shape): three cleaves, alternating sides, at ticks 8, 16 and 24 (0.40, 0.80, 1.20 s).
+a = Anim(1.6)
+a.pose(0, **Z)
+for k, t in enumerate((0.4, 0.8, 1.2)):
+    s = 1 if k % 2 == 0 else -1
+    a.pose(t - 0.15, ease='easeInQuad', right_arm=(-100, 60 * s, 30 * s), torso=(0, 46 * s, 0), head=(0, -30 * s, 0), body_pos=(0, -1.5, 0))
+    a.pose(t, ease='easeOutExpo', right_arm=(-90, -70 * s, -20 * s), torso=(14, -50 * s, 0), head=(-4, 30 * s, 0), body_pos=(0, -2, 0),
+           right_leg=(-20 * s, 0, 4), left_leg=(20 * s, 0, -4))
+a.rest(1.6)
+A['paimon_facet'] = a
+
+# Crimson Cross: the right hand thrust out where the beam pours from it (loops while it pours, 3 s), the left held back.
+a = Anim(0.4, loop=True)
+for t, j in ((0, 0), (0.1, 1), (0.2, -1), (0.3, 0.5), (0.4, 0)):
+    a.pose(t, ease='linear', right_arm=(-90 + j, 0, 0), left_arm=(-10, 0, -30 - j), torso=(6, 0, 0), head=(0, 0, 0), right_leg=(-14, 0, 4),
+           left_leg=(14, 0, -4), body_pos=(0, -0.6, 0))
+A['paimon_cross'] = a
+
+# Black Star Cascade, Starfall Chain, Shardfall: both hands raised to the sky as what falls is called down (held to 1.7 s).
+a = Anim(2.2)
+a.pose(0, **Z)
+a.pose(0.5, ease='easeOutQuad', right_arm=(-165, 0, -26), left_arm=(-165, 0, 26), torso=(-14, 0, 0), head=(-34, 0, 0), body_pos=(0, 0.5, 0))
+for i, t in enumerate((0.8, 1.1, 1.4, 1.7)):
+    j = 3 if i % 2 else -3
+    a.pose(t, ease='linear', right_arm=(-165 + j, 0, -26), left_arm=(-165 - j, 0, 26), torso=(-14, 0, 0), head=(-34, 0, 0))
+a.rest(2.2)
+A['paimon_call'] = a
+
+# Storm of the Throne: the arm raised to the halo and swung down at each spear's launch (ticks 22, 36, 50, 64, 78: the first at 1.10 s).
+a = Anim(4.4)
+a.pose(0, **Z)
+a.pose(0.8, ease='easeOutQuad', right_arm=(-170, 0, -14), left_arm=(-30, 0, -30), torso=(-10, 0, 0), head=(-20, 0, 0))
+for k in range(5):
+    t = 1.1 + k * 0.7
+    a.pose(t - 0.1, ease='easeInQuad', right_arm=(-170, 0, -14), torso=(-10, 0, 0))
+    a.pose(t, ease='easeOutExpo', right_arm=(-80, 0, -6), torso=(12, 0, 0))
+a.rest(4.4)
+A['paimon_storm'] = a
+
+# Apotheosis Nova: gathered in, arms crossed over the chest, the gem dust sun growing (to tick 40, 2.00 s), then flung wide as it bursts.
+a = Anim(3.0)
+a.pose(0, **Z)
+a.pose(1.9, ease='easeInQuad', right_arm=(-60, 0, -50), left_arm=(-60, 0, 50), torso=(24, 0, 0), head=(20, 0, 0), right_leg=(-20, 0, 0),
+       left_leg=(-20, 0, 0), body_pos=(0, -2, 0))
+a.pose(2.0, ease='easeOutExpo', right_arm=(-120, 0, 100), left_arm=(-120, 0, -100), torso=(-20, 0, 0), head=(-30, 0, 0), right_leg=(-6, 0, 10),
+       left_leg=(-6, 0, -10), body_pos=(0, 0.5, 0))
+a.pose(2.6, right_arm=(-116, 0, 96), left_arm=(-116, 0, -96), torso=(-18, 0, 0))
+a.rest(3.0)
+A['paimon_nova'] = a
+
+
 def main():
     out = {'format_version': '1.8.0', 'animations': {}}
     for name, anim in A.items():

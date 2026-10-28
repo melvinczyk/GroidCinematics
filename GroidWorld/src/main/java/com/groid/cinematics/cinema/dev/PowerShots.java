@@ -29,7 +29,7 @@ final class PowerShots {
         });
         AutoShot.wait(40);
         String env = System.getenv("ARMOR_SETS");
-        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "tremor", "twisted", "sandworm", "dragon", "ouros", "boros", "enforcer"};
+        String[] sets = env != null ? env.split(",") : new String[] {"harbinger", "roaring", "kaizo", "paladin", "helvar", "nameless", "realm", "lux", "tremor", "twisted", "sandworm", "dragon", "ouros", "boros", "enforcer", "paimon", "paimon_gem"};
         for (String set : sets) {
             boolean head = set.equals("ouros") || set.equals("boros") || set.equals("sandworm");
             if (set.equals("enforcer")) cmd("item replace entity @s armor.head with hadean_breathe:enforcer_hood",
@@ -42,7 +42,8 @@ final class PowerShots {
                     "item replace entity @s weapon.mainhand with minecraft:netherite_sword");
             String only = System.getenv("POWER_SLOTS");
             for (int slot = 0; slot < Powers.SLOTS; slot++) {
-                var power = Powers.get(set);
+                var power = Powers.get(com.groid.cinematics.gear.armor.GroidArmors.SETS.stream().filter(a -> a.id().equals(set)).findFirst()
+                        .map(com.groid.cinematics.gear.armor.ArmorSet::power).orElse(set));
                 if (power == null || !power.has(slot) || only != null && !only.contains(String.valueOf(slot + 1))) continue;
                 int s = slot;
                 targets();
@@ -67,6 +68,14 @@ final class PowerShots {
                     });
                 }
                 AutoShot.wait(60);
+                // what the move took off the row (each husk has 200): the log says how hard it hit, as the frames say how it looked
+                AutoShot.step((mc, p) -> {
+                    var husks = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, p.getBoundingBox().inflate(40));
+                    StringBuilder hp = new StringBuilder();
+                    for (var h : husks) hp.append(String.format(" %.0f%s", 200 - h.getHealth(), h.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS) ? "d" : ""));
+                    GroidCinematics.LOG.info("[autoshot] {} move {} took:{} (real hit {})", set, s, hp, Powers.realHit(p));
+                    return true;
+                });
                 cmd("tp @s 0.5 -60 0.5 -90 0");
             }
             if (set.equals("harbinger")) thrusters();
@@ -95,6 +104,16 @@ final class PowerShots {
         // POWER_CAM=close: in at the wearer's side, for judging how they move
         boolean close = "close".equals(System.getenv("POWER_CAM"));
         double x = close ? 0.8 : sx, z = close ? -3.4 : sz;
+        // POWER_CAM=self: from behind the wearer (third person). The moves that carry the wearer (charges, lunges, dives) only move them while the
+        // camera is their own: with the camera on a stand the client applies none of the player's motion, and those moves strike nothing
+        if ("self".equals(System.getenv("POWER_CAM"))) {
+            AutoShot.step((mc, p) -> {
+                mc.setCameraEntity(mc.player);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                return true;
+            });
+            return;
+        }
         AutoShot.step((mc, p) -> {
             if (cam == null || cam.level() != mc.level) cam = new ArmorStand(EntityType.ARMOR_STAND, mc.level);
             cam.moveTo(x, close ? -59.0 : -58.6, z, 0, close ? 4 : 12);

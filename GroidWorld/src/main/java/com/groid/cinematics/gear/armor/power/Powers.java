@@ -318,6 +318,22 @@ public final class Powers {
     private static boolean MOVE_HIT;
 
     /**
+     * A harm that lasts (the Tremorzilla's radiation): {@code written} as it scales, struck as the wearer's but not as a swing of theirs and not as the
+     * move they are in now (it outlives the move). No push, no grace frames kept.
+     */
+    public static boolean linger(Player p, LivingEntity v, float written) {
+        v.invulnerableTime = 0;
+        Vec3 was = v.getDeltaMovement();
+        MOVE_HIT = true;
+        try {
+            return v.hurt(p.damageSources().playerAttack(p), written * scale(p));
+        } finally {
+            MOVE_HIT = false;
+            v.setDeltaMovement(was);  // a burn, not a blow: the attack's knockback is undone
+        }
+    }
+
+    /**
      * The wearer's real hit: a swing with what they hold, as the game computes it before anything lands: their attack damage (Strength, curios, gear and
      * Apotheosis attributes included) and the held item's enchantments. A move's blow is struck as the wearer's own attack, so every mod that amplifies a
      * hit (affixes, curios, relics) amplifies it on landing, as it would a swing. Nothing is remembered between blows.

@@ -39,6 +39,9 @@ import java.util.List;
  * into them.</li>
  * <li><b>Soul Nova</b>: the souls in the ledger pour out round the wearer; a ring as wide as the blast closes, and it bursts. Each soul
  * spent makes it heavier (up to twenty).</li>
+ * <li><b>Soul Pillars</b> (third key): his own cast: his seal closes under every foe near, three times over, and soul fire erupts from each
+ * (drawn with his fight's own {@link SoulFx}).</li>
+ * <li><b>Sink</b> (fourth key): he goes down into the floor and stands up behind the aimed foe, a shockwave rolling out from where he rises.</li>
  * <li>The ledger itself, used: <b>raise the kept</b>. Three souls a body: up to three of the dead stand up out of soul sand and fight for
  * the wearer for a minute.</li>
  * </ul>
@@ -51,14 +54,86 @@ public final class HelvarPower extends ArmorPower {
     }
 
     @Override
+    public boolean has(int slot) {
+        return slot >= Powers.PRIMARY && slot <= Powers.FOURTH;
+    }
+
+    @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 200 : 600;
+        return switch (slot) {
+            case Powers.PRIMARY -> 200;
+            case Powers.ULTIMATE -> 600;
+            case Powers.THIRD -> 320;
+            default -> 220;
+        };
     }
 
     @Override
     public boolean use(ServerPlayer p, int slot, Powers.Use u) {
         ServerLevel level = p.serverLevel();
-        return slot == Powers.PRIMARY ? grasp(level, p) : nova(level, p);
+        return switch (slot) {
+            case Powers.PRIMARY -> grasp(level, p);
+            case Powers.ULTIMATE -> nova(level, p);
+            case Powers.THIRD -> pillars(level, p);
+            default -> sink(level, p, u);
+        };
+    }
+
+    // ------------------------------------------------------------------ his casts
+
+    /** Soul Pillars: his seal under each foe near (up to six), three times, a pillar of soul fire out of each as it closes (HelvarAttacks.pillars). */
+    private static boolean pillars(ServerLevel level, ServerPlayer p) {
+        List<LivingEntity> foes = new java.util.ArrayList<>(Powers.foes(p, p.position(), 16, 6));
+        if (foes.isEmpty()) return false;
+        foes.sort(java.util.Comparator.comparingDouble(v -> v.distanceToSqr(p)));
+        List<LivingEntity> marked = foes.subList(0, Math.min(6, foes.size()));
+        Powers.anim(p, "helvar_pillars");
+        level.playSound(null, p.blockPosition(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.PLAYERS, 1.4F, 0.5F);
+        for (int w = 0; w < 3; w++) {
+            Powers.at(p, 10 + w * 14, () -> {
+                for (LivingEntity v : marked) {
+                    if (!v.isAlive()) continue;
+                    Vec3 at = Powers.floor(level, v.position());
+                    SoulFx.spawn(level, SoulFx.SEAL, at, 18, 1.7F, 0, 0);
+                    Powers.at(p, 16, () -> {
+                        SoulFx.spawn(level, SoulFx.PILLAR, at, 20, 1.5F, 4.8F, 0);
+                        level.playSound(null, BlockPos.containing(at), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0F, 0.4F);
+                        for (LivingEntity o : Powers.foes(p, at, 1.9, 3.5)) Powers.hit(p, o, 9F, at, 0.1, 0.85);
+                    });
+                }
+            });
+        }
+        return true;
+    }
+
+    /** Sink: down into the floor, up behind the aimed foe (or the point aimed at, within 16), a shockwave from where he stands up. */
+    private static boolean sink(ServerLevel level, ServerPlayer p, Powers.Use u) {
+        if (!p.onGround()) return false;
+        LivingEntity aim = Powers.aimed(p, 20);
+        Powers.anim(p, "helvar_sink");
+        level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_DIG, SoundSource.PLAYERS, 1.4F, 0.8F);
+        SoulFx.spawn(level, SoulFx.SEAL, p.position(), 14, 1.4F, 0, 0);
+        Powers.at(p, 10, () -> {
+            Vec3 to;
+            if (aim != null && aim.isAlive()) {
+                Vec3 behind = Vec3.directionFromRotation(0, aim.getYRot()).scale(-1.8);
+                to = Powers.floor(level, aim.position().add(behind));
+            } else to = Powers.floor(level, Powers.aimPoint(p, 16));
+            if (!level.noCollision(p, p.getBoundingBox().move(to.subtract(p.position())))) to = Powers.floor(level, p.position());
+            SoulFx.spawn(level, SoulFx.RISE, p.position(), 16, 1, 0, 0);
+            p.teleportTo(to.x, to.y, to.z);
+            if (aim != null && aim.isAlive()) p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, aim.getEyePosition());
+            u.noFallUntil = level.getGameTime() + 20;
+            SoulFx.spawn(level, SoulFx.RISE, to, 16, 1, 0, 0);
+        });
+        Powers.at(p, 14, () -> {
+            Vec3 c = p.position();
+            SoulFx.spawn(level, SoulFx.WAVE, c, 10, 1, 6, 0);
+            level.playSound(null, BlockPos.containing(c), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.8F, 1.4F);
+            Powers.shake(level, c, 10, 0.5F, 10);
+            for (LivingEntity v : Powers.foes(p, c, 6, 3)) Powers.hit(p, v, 16F, c, 1.2, 0.5);
+        });
+        return true;
     }
 
     // ------------------------------------------------------------------ the harvest

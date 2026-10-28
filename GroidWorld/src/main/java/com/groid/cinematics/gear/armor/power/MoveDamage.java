@@ -50,18 +50,19 @@ public final class MoveDamage {
             Map.entry("weapon.knight_sword.0.0", 150F), Map.entry("weapon.knight_sword.0.1", 125F),
             Map.entry("weapon.knight_sword.1.0", 75F), Map.entry("weapon.knight_sword.1.1", 175F),
             Map.entry("weapon.ember.0.0", 100F), Map.entry("weapon.ember.0.1", 150F),
-            Map.entry("weapon.roaring_blade_tool.0.0", 75F), Map.entry("weapon.roaring_blade_tool.0.1", 150F));
+            Map.entry("weapon.roaring_blade_tool.0.0", 75F), Map.entry("weapon.roaring_blade_tool.0.1", 150F),
+            Map.entry("armor.tremor.ultimate", 22F), Map.entry("armor.tremor_ash.ultimate", 22F));
     /** Bump when {@link #DEFAULTS} changes: a file from before gets the new numbers for every move still at -1 or its old default. */
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
     /** Per move: percent of a real hit per blow. */
     private static void d(String key, float percent) {
         DEFAULTS.put(key, percent);
     }
 
     static {
-        // tremor: tail swipe, atomic beam (20 ticks of it), quake stomp
+        // tremor: tail swipe, atomic beam (20 ticks of it; its radiation lingers apart, a quarter of a real hit a second for 20 s), quake stomp, atomic bite
         for (String t : new String[]{"tremor", "tremor_ash"}) {
-            d("armor." + t + ".primary", 130F); d("armor." + t + ".ultimate", 22F); d("armor." + t + ".third", 300F);
+            d("armor." + t + ".primary", 130F); d("armor." + t + ".ultimate", 40F); d("armor." + t + ".third", 300F); d("armor." + t + ".fourth", 300F);
         }
         d("armor.helvar.ultimate", 550F);
         d("armor.ouros.primary", 45F); d("armor.ouros.ultimate", 32F);
@@ -107,7 +108,8 @@ public final class MoveDamage {
     private static List<String> keys() {
         List<String> keys = new ArrayList<>();
         for (String set : Powers.ids()) {
-            List<String> looks = set.equals("paladin") ? List.of("paladin", "orion", "holy") : set.equals("tremor") ? List.of("tremor", "tremor_ash") : List.of(set);
+            List<String> looks = set.equals("paladin") ? List.of("paladin", "orion", "holy") : set.equals("tremor") ? List.of("tremor", "tremor_ash")
+                    : set.equals("paimon") ? List.of("paimon", "paimon_gem") : set.equals("dragon") ? List.of("dragon", "dragon_bone") : List.of(set);
             var power = Powers.get(set);
             for (String look : looks)
                 for (int s = 0; s < Powers.SLOTS; s++) if (power != null && power.has(s)) keys.add("armor." + look + "." + SLOTS[s]);

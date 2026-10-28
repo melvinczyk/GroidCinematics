@@ -69,7 +69,7 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
         model.getBone("ohl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         model.getBone("bhl_Head_lower_jaw").ifPresent(bone -> bone.setRotX(Mth.DEG_TO_RAD * jaw));
         // the Tremorzilla's jaw hangs open; it drops wide while its beam charges and pours out of the mouth
-        float drop = move.equals("tremor_charge") || move.equals("tremor_beam") ? 24F : move.equals("dragon_breath") || move.equals("dragon_volley") ? 30F : 0F;
+        float drop = move.equals("tremor_charge") || move.equals("tremor_beam") ? 24F : move.equals("tremor_bite") ? bite(wearer, partialTick) : move.equals("dragon_breath") || move.equals("dragon_volley") ? 30F : 0F;
         model.getBone("armorJaw").ifPresent(bone -> bone.setRotX(bone.getInitialSnapshot().getRotX() + Math.copySign(Mth.DEG_TO_RAD * drop, bone.getInitialSnapshot().getRotX())));
         if (model.getBone("armorTail").isPresent()) tail(model, wearer, move, partialTick);
         if (model.getBone("armorPetalNE").isPresent()) petals(model, wearer, move, partialTick);
@@ -94,6 +94,15 @@ public class GroidArmorRenderer extends GeoArmorRenderer<GroidArmorItem> {
         boolean legs = slot == EquipmentSlot.LEGS;
         if (legs) body.setChildrenHidden(false);
         for (GeoBone child : body.getChildBones()) child.setHidden(legs != (child == tail));
+    }
+
+    /** The bite's jaw: flung wide as it lunges (to tick 6), snapped shut at tick 9, then two chews. */
+    private static float bite(Entity wearer, float partialTick) {
+        if (wearer == null) return 0F;
+        float t = Moving.ticks(wearer, partialTick);
+        if (t < 6) return 34F * t / 6F;
+        if (t < 9) return 34F * (9F - t) / 3F;
+        return t < 20 ? 8F * Math.abs(Mth.sin((t - 9) * Mth.PI / 5.5F)) : 0F;
     }
 
     /** The tail's segments sway side to side, more towards the tip and more at a run; in the tail swipe they lash round after the body. */
