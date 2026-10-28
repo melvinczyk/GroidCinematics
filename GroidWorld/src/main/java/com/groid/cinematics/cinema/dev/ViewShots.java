@@ -6,8 +6,10 @@ import com.groid.cinematics.view.client.ViewClient;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Dev test for battle view ({@code -Pautoshot=battleview -Pautoshotgui}): {@code /groid view dummy} makes an armed zombie and views it; the three angles
- * are filmed, then {@code /view stop} must bring the body back where it was. The log names every check ({@code grep "\[viewtest\]"}).
+ * Dev test for battle view ({@code -Pautoshot=battleview -Pautoshotgui}): {@code /groid view dummy} makes a stand-in player (full hotbar, armor,
+ * food, experience, absorption, poison, hunger) and views it; its HUD and hands are filmed still and mid-swing, then the other two angles, then
+ * {@code /view stop} must bring the body back where it was and take the dummy away. The armed zombie ({@code dummy mob}) checks a mob's view and the
+ * guards. The log names every check ({@code grep "\[viewtest\]"}).
  */
 final class ViewShots {
     private static Vec3 home;
@@ -28,8 +30,15 @@ final class ViewShots {
         AutoShot.wait(80);
         AutoShot.step((mc, p) -> {
             log("viewing " + BattleView.viewing(p) + ", spectator " + p.isSpectator() + ", camera is " + (mc.getCameraEntity() == mc.player ? "SELF" : "the dummy"));
-            log("effects shown: " + ViewClient.effectCount());
+            log("effects shown: " + ViewClient.effectCount() + ", hands drawn " + ViewClient.drawsHands() + ", viewed on this client "
+                    + (ViewClient.viewed() == null ? "NONE" : ViewClient.viewed().getName().getString()));
             AutoShot.grab(mc, "view_1_pov.png");
+            BattleView.dummySwing();
+            return true;
+        });
+        AutoShot.wait(3);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "view_1b_swing.png");
             ViewClient.nextAngle();
             return true;
         });
@@ -49,15 +58,22 @@ final class ViewShots {
         AutoShot.step((mc, p) -> {
             log("after stop: viewing " + BattleView.viewing(p) + ", spectator " + p.isSpectator() + ", " + p.gameMode.getGameModeForPlayer()
                     + ", moved " + String.format("%.2f", p.position().distanceTo(home)) + " blocks from where it started, camera is "
-                    + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY"));
+                    + (mc.getCameraEntity() == mc.player ? "self" : "STILL THE DUMMY") + ", dummy player "
+                    + (p.serverLevel().getPlayerByUUID(java.util.UUID.nameUUIDFromBytes("groidcinematics:viewdummy".getBytes())) == null ? "gone" : "STILL THERE"));
             AutoShot.grab(mc, "view_4_home.png");
             return true;
         });
-        // the viewed one dies: the view ends and the viewer is themselves again
+        // a mob's view: its one hand, no food or experience
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid view dummy");
+            AutoShot.cmd(p, "groid view dummy mob");
             return true;
         });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "view_5_mob.png");
+            return true;
+        });
+        // the viewed one dies: the view ends and the viewer is themselves again
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=zombie,name=\"View Dummy\"]");
@@ -71,7 +87,7 @@ final class ViewShots {
         });
         // the viewer dies mid-view: they respawn as themselves, not as a spectator
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid view dummy");
+            AutoShot.cmd(p, "groid view dummy mob");
             return true;
         });
         AutoShot.wait(40);
