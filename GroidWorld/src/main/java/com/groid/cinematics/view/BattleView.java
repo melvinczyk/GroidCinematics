@@ -3,6 +3,7 @@ package com.groid.cinematics.view;
 import com.groid.cine.scene.Ferry;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.core.net.CineNetwork;
+import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -10,6 +11,8 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
+import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -42,14 +46,19 @@ import java.util.UUID;
  * Battle view: {@code /view <player>} puts the viewer's camera on another player so a fight can be watched from the inside. The viewer is parked
  * as a spectator (unseen, unharmed, untargeted) and put back exactly where they were on {@code /view stop}; their way home is kept in their saved
  * data from the moment they leave (as {@link Ferry} does for scenes), so a crash or disconnect still brings them back. The client picks the
- * angle (point of view, behind, in front) and draws the viewed player's hotbar, held item, health and effects ({@code view/client/ViewClient}).
+ * angle (point of view, behind, in front) and draws the viewed player's own HUD and, in the point of view, their arms and held items
+ * ({@code view/client/ViewClient}, {@code ViewOverlay}, {@code ViewHands}); what other clients never have (hotbar, food, experience, attack charge,
+ * effects) is sent here every {@link #HUD_EVERY} ticks.
  */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
 public final class BattleView {
     private static final String TICKET = "groidcinematics:battleview";
     /** viewer -> viewed */
     private static final Map<UUID, UUID> VIEWING = new HashMap<>();
-    private static final int HUD_EVERY = 4;
+    private static final int HUD_EVERY = 2;
+    private static final GameProfile DUMMY = new GameProfile(UUID.nameUUIDFromBytes("groidcinematics:viewdummy".getBytes()), "ViewDummy");
+    /** The dev dummy player ({@code /groid view dummy}), while one stands. */
+    private static FakePlayer dummy;
 
     private BattleView() {}
 
@@ -65,28 +74,102 @@ public final class BattleView {
                         EntityArgument.getPlayer(c, "player")))));
     }
 
-    /** {@code /groid view dummy}: for testing alone, an armed zombie with effects is made ahead of the operator and viewed. */
+    /**
+     * {@code /groid view dummy [mob]}: for testing alone. A stand-in player (a Forge fake player, shown to clients as a real one) is made ahead of
+     * the operator with a full hotbar, armor, food, experience, absorption and effects, and viewed; {@code mob} makes an armed zombie instead.
+     * The dummy player goes when its view ends.
+     */
     public static void devCommand(com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root) {
-        root.then(Commands.literal("view").then(Commands.literal("dummy").executes(c -> {
-            CommandSourceStack s = c.getSource();
-            if (!(s.getEntity() instanceof ServerPlayer p)) {
-                s.sendFailure(Component.literal("The dummy is for a player"));
-                return 0;
+        root.then(Commands.literal("view").then(Commands.literal("dummy")
+                .executes(c -> dummyPlayer(c.getSource()))
+                .then(Commands.literal("mob").executes(c -> dummyMob(c.getSource())))));
+    }
+
+    private static int dummyMob(CommandSourceStack s) {
+        if (!(s.getEntity() instanceof ServerPlayer p)) {
+            s.sendFailure(Component.literal("The dummy is for a player"));
+            return 0;
+        }
+        Zombie z = EntityType.ZOMBIE.create(p.serverLevel());
+        Vec3 at = p.position().add(p.getLookAngle().multiply(6, 0, 6));
+        z.moveTo(at.x, p.getY(), at.z, p.getYRot() + 180, 0);
+        z.setCustomName(Component.literal("View Dummy"));
+        z.setPersistenceRequired();
+        z.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        z.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        z.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+        z.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1));
+        z.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 0));
+        p.serverLevel().addFreshEntity(z);
+        return start(s, z);
+    }
+
+    private static int dummyPlayer(CommandSourceStack s) {
+        if (!(s.getEntity() instanceof ServerPlayer p)) {
+            s.sendFailure(Component.literal("The dummy is for a player"));
+            return 0;
+        }
+        removeDummy();
+        ServerLevel level = p.serverLevel();
+        FakePlayer d = new FakePlayer(level, DUMMY) {
+            // a fake player never ticks; its attack charge does, so its sword is raised in the view as a real player's is
+            @Override
+            public void tick() {
+                attackStrengthTicker++;
             }
-            Zombie z = EntityType.ZOMBIE.create(p.serverLevel());
-            Vec3 at = p.position().add(p.getLookAngle().multiply(6, 0, 6));
-            z.moveTo(at.x, p.getY(), at.z, p.getYRot() + 180, 0);
-            z.setCustomName(Component.literal("View Dummy"));
-            z.setPersistenceRequired();
-            z.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-            z.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
-            z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-            z.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
-            z.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1));
-            z.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 0));
-            p.serverLevel().addFreshEntity(z);
-            return start(s, z);
-        })));
+        };
+        Vec3 at = p.position().add(p.getLookAngle().multiply(6, 0, 6));
+        d.moveTo(at.x, p.getY(), at.z, p.getYRot() + 180, 10);
+        d.setYHeadRot(p.getYRot() + 180);
+        d.setGameMode(GameType.SURVIVAL);
+        var inv = d.getInventory();
+        ItemStack[] bar = {new ItemStack(Items.DIAMOND_SWORD), new ItemStack(Items.BOW), new ItemStack(Items.ARROW, 37), new ItemStack(Items.GOLDEN_APPLE, 5),
+                new ItemStack(Items.COOKED_BEEF, 12), new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.ENDER_PEARL, 3), new ItemStack(Items.TOTEM_OF_UNDYING),
+                new ItemStack(Items.DIAMOND_PICKAXE)};
+        bar[0].enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 5);
+        bar[8].setDamageValue(900);
+        for (int i = 0; i < 9; i++) inv.setItem(i, bar[i]);
+        inv.selected = 0;
+        d.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        d.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+        d.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        d.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
+        d.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+        d.setHealth(13);
+        d.setAbsorptionAmount(4);
+        d.getFoodData().setFoodLevel(13);
+        d.getFoodData().setSaturation(0);
+        d.experienceLevel = 27;
+        d.experienceProgress = 0.62f;
+        d.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1));
+        d.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 150, 0));
+        d.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 1));
+        d.addEffect(new MobEffectInstance(MobEffects.POISON, 2400, 0));
+        d.addEffect(new MobEffectInstance(MobEffects.HUNGER, 2400, 0));
+        level.getServer().getPlayerList().broadcastAll(ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(List.of(d)));
+        level.addNewPlayer(d);
+        dummy = d;
+        return start(s, d);
+    }
+
+    /** The dummy player swings its sword (for the dev test's mid-swing frame). */
+    public static void dummySwing() {
+        if (dummy != null) dummy.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+    }
+
+    private static void removeDummy() {
+        if (dummy == null) return;
+        FakePlayer d = dummy;
+        dummy = null;
+        var server = d.getServer();
+        d.serverLevel().removePlayerImmediately(d, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        if (server != null) server.getPlayerList().broadcastAll(new ClientboundPlayerInfoRemovePacket(List.of(d.getUUID())));
+    }
+
+    /** The dummy goes once nobody views it. */
+    private static void dropDummyIfUnwatched() {
+        if (dummy != null && !VIEWING.containsValue(dummy.getUUID())) removeDummy();
     }
 
     private static int stop(CommandSourceStack s) {
@@ -174,6 +257,7 @@ public final class BattleView {
             CineNetwork.send(p, new CineNetwork.ViewState(false, -1, ""));
             p.displayClientMessage(Component.literal(why), true);
         }
+        dropDummyIfUnwatched();
     }
 
     private static void home(ServerPlayer p) {
@@ -196,16 +280,20 @@ public final class BattleView {
 
     private static void hud(ServerPlayer p, LivingEntity target) {
         List<ItemStack> hotbar = new ArrayList<>(9);
+        List<MobEffectInstance> effects = new ArrayList<>(target.getActiveEffects());
         if (target instanceof ServerPlayer tp) {
             for (int i = 0; i < 9; i++) hotbar.add(tp.getInventory().getItem(i).copy());
-            CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, tp.getOffhandItem().copy(), tp.getInventory().selected,
-                    tp.getHealth(), tp.getMaxHealth(), tp.getFoodData().getFoodLevel(), tp.getArmorValue(), new ArrayList<>(tp.getActiveEffects())));
+            var food = tp.getFoodData();
+            CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, tp.getOffhandItem().copy(), tp.getInventory().selected, tp.gameMode.getGameModeForPlayer().getId(),
+                    food.getFoodLevel(), food.getSaturationLevel(), tp.experienceLevel, tp.experienceProgress, tp.getAttackStrengthScale(0),
+                    tp.getArmorValue(), tp.getAbsorptionAmount(), effects));
             return;
         }
-        // a mob (the dev dummy): its main hand is the one slot, and it has no food
+        // a mob (the dev dummy): its main hand is the one slot, and it has no food or experience
         hotbar.add(target.getMainHandItem().copy());
         for (int i = 1; i < 9; i++) hotbar.add(ItemStack.EMPTY);
-        CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, target.getOffhandItem().copy(), 0, target.getHealth(), target.getMaxHealth(), -1, target.getArmorValue(), new ArrayList<>(target.getActiveEffects())));
+        CineNetwork.send(p, new CineNetwork.ViewHud(hotbar, target.getOffhandItem().copy(), 0, -1, -1, 0, 0, 0, 1, target.getArmorValue(),
+                target.getAbsorptionAmount(), effects));
     }
 
     @SubscribeEvent
@@ -250,6 +338,7 @@ public final class BattleView {
             p.setGameMode(mode);
         }
         if (was) CineNetwork.send(p, new CineNetwork.ViewState(false, -1, ""));
+        dropDummyIfUnwatched();
     }
 
     /** The viewer dies (the void, {@code /kill}): the view ends where they are and they respawn as themselves. The viewed one dies: everyone watching is sent home. */
@@ -289,6 +378,13 @@ public final class BattleView {
             p.setCamera(p);
             home(p);
         }
+    }
+
+    /** A world closing: its dummy goes with it. */
+    @SubscribeEvent
+    public static void onStopping(net.minecraftforge.event.server.ServerStoppingEvent e) {
+        if (dummy != null) dummy.serverLevel().removePlayerImmediately(dummy, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        dummy = null;
     }
 
     /** Back from a crash or a stop mid-view: home before anything else happens to them. */
