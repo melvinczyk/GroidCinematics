@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 /**
- * Whose trophy it is: the fighter it was given to (or, for one given before 0.122.0, who held it: {@code TrophyRewards.stamp}). Kept
+ * Whose trophy it is: the fighter it was given to (or, for one given before 0.123.0, who held it: {@code TrophyRewards.stamp}). Kept
  * beside the {@link Solo} mark in the Forge data (ForgeData: {Owner, OwnerId}), so it rides placing, breaking and Twilight Forest's
  * trophies as that does. A trophy's look follows its owner's record live ({@code client/TrophyTier}): it turns gold once they have
  * soloed its boss, wherever it is, without a new one being given.

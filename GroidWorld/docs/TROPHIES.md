@@ -23,7 +23,7 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 | The block (drawn by its renderer alone, never the chunk), gold sparks | `trophy/TrophyBlock`, `TrophyBlockEntity`, `trophy/client/TrophyRenderer`, `TrophyFx` |
 | The owner and solo marks | `trophy/Owner`: `ForgeData{Owner, OwnerId}`; `trophy/Solo`: `ForgeData{Soloist, SoloMs}` (the fight it was given for); on the block entity, and under `BlockEntityTag.ForgeData` on the item |
 | Gold or plain, live | `trophy/client/TrophyTier`: the owner's fastest solo of the boss from the projector's records (`board/client/BoardClient`, sent on every ledger change); no owner: the solo mark |
-| Trophies from before owners (0.122.0) | `TrophyRewards.stamp`, once per player at login: unowned trophies in their inventory and ender chest become theirs if the ledger has them fighting the boss (a solo-marked one its soloist's); placed ones stay unowned |
+| Trophies from before owners (0.123.0) | `TrophyRewards.stamp`, once per player at login: unowned trophies in their inventory and ender chest become theirs if the ledger has them fighting the boss (a solo-marked one its soloist's); placed ones stay unowned |
 | Keeping the marks on break | `trophy/TrophySoloLoot` (global loot modifier) |
 | Gold rendering | `trophy/client/TrophyGold`, `TrophyRenderer` (placed), `TrophyItemRenderer` (item): drawn as Twilight Forest's are (the statue in a shared-buffer entity type, then the glint laid flat on each face); never the block sheets, which draw after the glint and leave it nothing to lie on |
 | Stats panel (ranked: gold, silver, bronze rows as the boss fight's "Soloed by") | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` (draws with `solo/client/SoloHud.rankRow`) |

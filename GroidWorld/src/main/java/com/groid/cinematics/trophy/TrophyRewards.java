@@ -41,7 +41,7 @@ public final class TrophyRewards {
     }
 
     /**
-     * Trophies given before owners were kept (0.122.0) become their holder's, once per player at login: each unowned trophy in their
+     * Trophies given before owners were kept (0.123.0) become their holder's, once per player at login: each unowned trophy in their
      * inventory or ender chest, if the ledger has them fighting its boss (a solo one is its soloist's whoever holds it). Placed ones
      * stay unowned: nothing says whose they were. Returns how many it stamped.
      */
