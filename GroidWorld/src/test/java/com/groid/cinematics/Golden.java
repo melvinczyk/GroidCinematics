@@ -15,7 +15,7 @@ import java.nio.file.Path;
  * {@code -Pgolden.update}, writes it instead (and fails, so a fresh snapshot is never mistaken for a pass).
  */
 final class Golden {
-    static final Path DIR = Path.of("GroidWorld/src/test/resources/golden");
+    static final Path DIR = Path.of("src/test/resources/golden");
 
     static void check(String name, String actual) throws IOException {
         actual = actual.replace("\r\n", "\n");                         // println is CRLF on Windows; snapshots are LF everywhere

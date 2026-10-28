@@ -4178,7 +4178,7 @@
 1	The Wisp companion: visits, voice and feelings.
 1	The Wisp could not make sense of '{}'
 1	The Wisp knows 
-1	The Wisp understands what players say on Simple Voice Chat. The audio is turned into text on the server, by a small local model (config/groidcinematics_vosk/), and thrown away; nothing is stored or sent anywhere. Needs the model set up (tools/setup_vosk.py); players can opt out with /wisp voice off.
+1	The Wisp understands what players say on Simple Voice Chat. The audio is turned into text on the server, by a small local model (config/groidcinematics_vosk/), and thrown away; nothing is stored or sent anywhere. Needs the model set up (an operator runs /wisp voice setup once); players can opt out with /wisp voice off.
 1	The Wisp uses a small sentence model (config/groidcinematics_brain/, set up by an operator with /wisp brain setup) to understand wordings its phrasebook does not cover. It runs on the server, only compares sentences, and writes nothing the Wisp says; nothing is sent anywhere.
 1	The Wisp warns of a creeper hissing behind its player and of drowning, and can fetch, lend effects and answer questions about what is near. Off: it only knows Helvar's doings.
 1	The Wisp will not hear voice chat: 
@@ -8612,7 +8612,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-58	groidcinematics
+57	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel

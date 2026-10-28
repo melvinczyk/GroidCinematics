@@ -4,11 +4,9 @@ run/
 out/
 libs
 *.log
+logs/
 .DS_Store
 .idea/
 *.iml
-tools/.cache/
-tools/__pycache__/
 __pycache__/
-
-logs/
+GroidWorld/tools/.cache/

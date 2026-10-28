@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
  * (minus our own package names, which a move rewrites), and checks every class name written in a string still exists.
  */
 class LiteralsTest {
-    static final Path SRC = Path.of("GroidWorld/src/main/java");
+    static final Path SRC = Path.of("src/main/java");
     static final Pattern OUR_CLASS = Pattern.compile("com\\.groid\\.cinematics(\\.[A-Za-z0-9_$]+)+");
 
     @Test void literalsUnchanged() throws IOException {
