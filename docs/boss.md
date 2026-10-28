@@ -30,8 +30,9 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
 - **The trial** (`AzazelTrial`, `GemCopy`, config `netherman.azazel_trial`, the owner's design, 2026-10-27, `claude/azazel-trial`): when the Mask Cracks scene ends,
-  before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 13 out and 6 up,
-  held by four red chains (`AzazelFx.BIND`; Levitation 255 holds them, drift is pulled back). One at a time, in random order, a player is let down
+  before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
+  (a place there only if he sees it with no block between and the arena's floor is under it: never outside its walls), held by four short red
+  shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back). One at a time, in random order, a player is let down
   5 from the middle and their **gem copy** gathers opposite (2 s of gem dust drawn down out of him). The copy is `SoulClone`'s moveset on the player now:
   armour, both hands, arrows and supplies, **every attribute with all its modifiers** (relics/curios too: Curios gives theirs as transient modifiers;
   gear's and effects' own are left out and come back with the gear and effects), their effects; then health x10, armour x5, Resistance III.

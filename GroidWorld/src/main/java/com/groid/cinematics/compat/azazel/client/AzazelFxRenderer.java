@@ -79,8 +79,8 @@ public final class AzazelFxRenderer extends EntityRenderer<AzazelFx> {
             case AzazelFx.BIND -> {
                 Entity a = e.level().getEntity(e.from());
                 if (a == null) return;
-                Vec3 pa = a.getPosition(partial).add(0, a.getBbHeight() * 0.55, 0).subtract(origin);
-                HadeanFx.chain(ps, buf, cam, pa, o, 0.95F, fadeIn, RED, time, e.getId());
+                Vec3 pa = a.getPosition(partial).add(0, a.getBbHeight() * e.param(), 0).subtract(origin);
+                HadeanFx.chain(ps, buf, cam, pa, o, 1F, fadeIn, RED, time, e.getId(), 1.3F);     // heavy: a shackle, seen from across the arena
             }
             case AzazelFx.ORB -> orb(buf, ps, cam, e, time, k, fadeIn * fadeOut);
             case AzazelFx.FIRE -> fire(buf, ps, cam, e, time, fadeIn * fadeOut);

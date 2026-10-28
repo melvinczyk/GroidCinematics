@@ -178,13 +178,17 @@ public final class AzazelShots {
             last = t;
             final int tt = t;
             AutoShot.step((mc, p) -> {
-                mc.options.setCameraType(tt >= 140 ? net.minecraft.client.CameraType.THIRD_PERSON_BACK : net.minecraft.client.CameraType.FIRST_PERSON);
-                lookAtCopy(mc);
+                // chained: from behind them, toward him (them and their chains); then facing their copy
+                boolean held = tt == 45 || tt == 75;
+                mc.options.setCameraType(held || tt >= 140 ? net.minecraft.client.CameraType.THIRD_PERSON_BACK : net.minecraft.client.CameraType.FIRST_PERSON);
+                if (held) faceCentre(mc);
+                if (tt >= 100) lookAtCopy(mc);
                 AutoShot.grab(mc, "az_trial_" + tt + ".png");
                 trialProbe(p, "t" + tt);
                 return true;
             });
         }
+        chaseSpeed();
         // nothing but its own player hurts it
         AutoShot.step((mc, p) -> {
             cmd(p, "damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic");
@@ -209,6 +213,8 @@ public final class AzazelShots {
         });
         serverWait(30);
         AutoShot.step((mc, p) -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            faceCentre(mc);
             AutoShot.grab(mc, "az_trial_rechained.png");
             trialProbe(p, "rechained");
             return true;
@@ -314,6 +320,54 @@ public final class AzazelShots {
             cmd(p, "kill @e[tag=groid_portrait]");
             return true;
         });
+    }
+
+    /** The copy's speed: the player is put 14 blocks off it, then where it is every 5 server ticks for 2 s, logged in blocks a second. */
+    private static void chaseSpeed() {
+        final double[] last = {Double.NaN, 0, 0};
+        final int[] n = {0}, since = {-1};
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                var cs = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.compat.azazel.GemCopy.class, p.getBoundingBox().inflate(40));
+                if (cs.isEmpty()) return;
+                var c = cs.get(0);
+                if (n[0] == 0) {
+                    Vec3 away = p.position().subtract(c.position()).multiply(1, 0, 1).normalize();
+                    Vec3 to = c.position().add(away.scale(14));
+                    p.teleportTo(to.x, p.getY(), to.z);
+                }
+            });
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            int now = p.getServer().getTickCount();
+            if (since[0] < 0) since[0] = now;
+            if (now < since[0]) return false;
+            since[0] = now + 5;
+            p.getServer().execute(() -> {
+                var cs = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.compat.azazel.GemCopy.class, p.getBoundingBox().inflate(40));
+                if (cs.isEmpty()) return;
+                var c = cs.get(0);
+                Vec3 at = c.position();
+                var nav = c.getNavigation();
+                var path = nav.getPath();
+                if (!Double.isNaN(last[0]))
+                    GroidCinematics.LOG.info("[autoshot] trial chase: {} blocks/s, {} from its player | at {} player {} target {} navDone {} path {} reach {} goals {} ground {} motion {}", String.format("%.2f", Math.hypot(at.x - last[0], at.z - last[2]) * 4),
+                            String.format("%.1f", at.distanceTo(p.position())), at, p.position(), c.getTarget() == null ? null : c.getTarget().getName().getString(), nav.isDone(),
+                            path == null ? null : path.getNodeCount() + "/" + path.canReach(), c.getAttributeValue(net.minecraftforge.common.ForgeMod.ENTITY_REACH.get()),
+                            c.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList(), c.onGround(), c.getDeltaMovement());
+                last[0] = at.x;
+                last[1] = at.y;
+                last[2] = at.z;
+            });
+            return ++n[0] > 8;
+        });
+    }
+
+    /** Looking in at the middle of the arena, a little down (a chained player, filmed from behind). */
+    private static void faceCentre(net.minecraft.client.Minecraft mc) {
+        if (mc.player == null) return;
+        mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new Vec3(RX + 0.5, Y + 29, RZ + 0.5));
     }
 
     /** The camera turned on the gem copy, if one is in sight (the client's own view: a server-side turn does not reach it). */

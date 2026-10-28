@@ -92,7 +92,12 @@ public final class HadeanFx {
 
     /** A chain (Minecraft's own links, as blue light) from {@code a} to {@code b}, sagging; {@code taut} 0..1 how straight it is pulled. */
     public static void chain(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, float taut, float alpha, int rgb, float time, int seed) {
-        HadeanChains.draw(ps, buffers, cam, HadeanChains.sag(a, b, taut), 0.5F, alpha, rgb, time, -1F, a);
+        chain(ps, buffers, cam, a, b, taut, alpha, rgb, time, seed, 0.5F);
+    }
+
+    /** As {@link #chain(PoseStack, MultiBufferSource, Vec3, Vec3, Vec3, float, float, int, float, int)}, its links {@code thick} wide. */
+    public static void chain(PoseStack ps, MultiBufferSource buffers, Vec3 cam, Vec3 a, Vec3 b, float taut, float alpha, int rgb, float time, int seed, float thick) {
+        HadeanChains.draw(ps, buffers, cam, HadeanChains.sag(a, b, taut), thick, alpha, rgb, time, -1F, a);
     }
 
     /** A sigil on the floor: rings, spokes and a ring of marks, turning. {@code k} 0..1 draws it in. */

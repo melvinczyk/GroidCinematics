@@ -47,8 +47,8 @@ public class GemCopy extends SoulClone {
             BLUSH = new DustParticleOptions(new Vector3f(231 / 255F, 198 / 255F, 197 / 255F), 1.0F);
     private static final UUID HEALTH = UUID.fromString("7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a01"), ARMOR = UUID.fromString("7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a02"),
             SPEED = UUID.fromString("7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a03");
-    /** How much faster than its walking speed it chases (its melee goal's; a player's sprint is 1.3). */
-    private static final double CHASE = 1.3;
+    /** Its melee goal's chase over its walking speed; and how fast it is to be over the player's walk (a sprint is 1.3, a sprint-jump about 1.6). */
+    private static final double CHASE = 1.3, PACE = 1.6;
 
     public GemCopy(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -70,10 +70,10 @@ public class GemCopy extends SoulClone {
         AttributeInstance armor = c.getAttribute(Attributes.ARMOR);
         if (armor != null) armor.addPermanentModifier(new AttributeModifier(ARMOR, "gem_copy_armor", 4.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
         // a mob's ground speed goes as its speed attribute squared (it is both the input and the scale), a player's as the attribute alone:
-        // at the player's 0.1 it barely crept. Raised so that chasing it moves as fast as the player sprinting.
+        // at the player's 0.1 it barely crept. Raised so that chasing it keeps up with the player sprint-jumping away: (s * CHASE)^2 = PACE * v.
         AttributeInstance speed = c.getAttribute(Attributes.MOVEMENT_SPEED);
         double v = speed == null ? 0 : speed.getValue();
-        if (v > 1e-3) speed.addPermanentModifier(new AttributeModifier(SPEED, "gem_copy_speed", 1.0 / Math.sqrt(CHASE * v) - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        if (v > 1e-3) speed.addPermanentModifier(new AttributeModifier(SPEED, "gem_copy_speed", Math.sqrt(PACE * v) / CHASE / v - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
         c.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 2, false, false));
         c.setHealth(c.getMaxHealth());
         c.setCustomName(Component.literal(p.getGameProfile().getName()).withStyle(ChatFormatting.LIGHT_PURPLE));
@@ -149,6 +149,24 @@ public class GemCopy extends SoulClone {
     public boolean hurt(DamageSource src, float amount) {
         if (!src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !isOwner(src.getEntity())) return false;
         return super.hurt(src, amount);
+    }
+
+    /**
+     * Never stands off: its pathfinder gives up on an arena's broken floor (a path that only gets partway, then nothing), and it stood a
+     * few blocks from its player doing nothing. When its path does not reach them it goes straight at them, jumping what is in the way.
+     */
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        LivingEntity t = getTarget();
+        if (t == null || !t.isAlive()) return;
+        double reach = Math.max(2.5, getAttributeValue(net.minecraftforge.common.ForgeMod.ENTITY_REACH.get()));
+        if (distanceToSqr(t) <= reach * reach || distanceToSqr(t) > 32 * 32) return;
+        var path = getNavigation().getPath();
+        if (path != null && !getNavigation().isDone() && path.canReach()) return;
+        getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), CHASE);
+        getLookControl().setLookAt(t, 30F, 30F);
+        if (horizontalCollision && onGround()) getJumpControl().jump();
     }
 
     /** It keeps the gear it was made with. */
