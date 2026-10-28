@@ -21,12 +21,12 @@ import java.util.List;
 
 /**
  * The Possessed Paladin's armor changes its colours: one piece alone in the crafting grid becomes the same piece of the next look
- * (Possessed Paladin, then Orion's, then the Paladin of Justice's, then round again); the Tremorzilla's turns charred and back.
+ * (Possessed Paladin, then Orion's, then the Paladin of Justice's, then round again); the Tremorzilla's turns charred and back; Paimon's turns to gem dust and back.
  * Enchantments, damage and the rest of the piece's data go with it.
  */
 public final class ArmorVariantRecipe extends CustomRecipe {
     /** Each set's looks, in the order the recipe turns them. */
-    private static final List<List<String>> LOOKS = List.of(List.of("paladin", "orion", "holy"), List.of("tremor", "tremor_ash"), List.of("dragon", "dragon_bone"));
+    private static final List<List<String>> LOOKS = List.of(List.of("paladin", "orion", "holy"), List.of("tremor", "tremor_ash"), List.of("dragon", "dragon_bone"), List.of("paimon", "paimon_gem"));
 
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, GroidCinematics.MOD_ID);
     public static final RegistryObject<RecipeSerializer<ArmorVariantRecipe>> SERIALIZER =

@@ -21,7 +21,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -32,8 +35,12 @@ import java.util.UUID;
  * <li><b>Atomic Beam</b>: the spines charge, the jaw drops open, and its own beam pours out of the mouth for four seconds, where the
  * wearer looks; what it touches is burned and irradiated. Drawn by {@code client/TremorArmorBeam} with Alex's Caves' beam art; it
  * breaks nothing (the mob's own does).</li>
+ * <li><b>Radiation</b>: what the beam or the bite touches burns with it for {@value #RAD_TICKS} ticks (a touch again starts it over), a quarter of
+ * a real hit every second, shown by Alex's Caves' own Irradiated (whose own damage is nothing at the level it is given at; the burn is ours).</li>
  * <li><b>Quake Stomp</b> (third key): one foot raised high and brought down: the ground quakes out in rings, everything standing on
  * it struck and thrown up. Breaks nothing.</li>
+ * <li><b>Atomic Bite</b> (fourth key): a lunge, the jaws flung wide and snapped shut on what is ahead, chewing: a heavy blow that irradiates, and
+ * the bite mends the wearer.</li>
  * <li>Always: radiation cannot harm them (Alex's Caves' Irradiated is shed, its damage ignored).</li>
  * </ul>
  */
@@ -42,15 +49,23 @@ public final class TremorPower extends ArmorPower {
     private static final int CHARGE = 20, BEAM_TICKS = 80;
     /** How far the beam reaches, and how near it a foe has to be to burn. */
     private static final double REACH = 40, WIDTH = 1.1;
+    /** How long radiation burns (20 s) and what each second of it strikes for (written: a quarter of a real hit). */
+    private static final int RAD_TICKS = 400;
+    private static final float RAD_TICK = 2F;
 
     @Override
     public boolean has(int slot) {
-        return slot == Powers.PRIMARY || slot == Powers.ULTIMATE || slot == Powers.THIRD;
+        return slot >= Powers.PRIMARY && slot <= Powers.FOURTH;
     }
 
     @Override
     public int cooldown(int slot) {
-        return slot == Powers.PRIMARY ? 140 : slot == Powers.ULTIMATE ? 500 : 420;
+        return switch (slot) {
+            case Powers.PRIMARY -> 140;
+            case Powers.ULTIMATE -> 500;
+            case Powers.THIRD -> 420;
+            default -> 260;
+        };
     }
 
     @Override
@@ -58,6 +73,7 @@ public final class TremorPower extends ArmorPower {
         ServerLevel level = p.serverLevel();
         if (slot == Powers.PRIMARY) return swipe(level, p);
         if (slot == Powers.THIRD) return stomp(level, p);
+        if (slot == Powers.FOURTH) return bite(level, p, u);
         if (u.get("beamEnd") != null) return false;
         long now = level.getGameTime();
         Powers.anim(p, "tremor_charge");
@@ -72,6 +88,7 @@ public final class TremorPower extends ArmorPower {
     @Override
     public void tick(ServerPlayer p, Powers.Use u) {
         if (p.hasEffect(ACEffectRegistry.IRRADIATED.get())) p.removeEffect(ACEffectRegistry.IRRADIATED.get());
+        burn(p, u);
         Long end = u.get("beamEnd");
         if (end == null) return;
         ServerLevel level = p.serverLevel();
@@ -91,7 +108,35 @@ public final class TremorPower extends ArmorPower {
             level.sendParticles(ACParticleRegistry.TREMORZILLA_PROTON.get(), back.x, back.y, back.z, 2, 0.25, 0.5, 0.25, 0.02);
             return;
         }
-        beam(level, p, now - start);
+        beam(level, p, u, now - start);
+    }
+
+    /** What burns with the wearer's radiation, and until when (game time). */
+    private static Map<LivingEntity, Long> burning(Powers.Use u) {
+        Map<LivingEntity, Long> m = u.get("irradiated");
+        if (m == null) u.data.put("irradiated", m = new HashMap<>());
+        return m;
+    }
+
+    /** {@code v} burns with radiation for {@link #RAD_TICKS} from now (a fresh touch starts it over), Alex's Caves' Irradiated shown on it. */
+    private static void irradiate(ServerPlayer p, Powers.Use u, LivingEntity v) {
+        burning(u).put(v, p.level().getGameTime() + RAD_TICKS);
+        v.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED.get(), RAD_TICKS, 1));
+    }
+
+    /** Once a second, everything still burning is struck for a share of a real hit, and gives off the reactor's sparks. */
+    private static void burn(ServerPlayer p, Powers.Use u) {
+        Map<LivingEntity, Long> m = u.get("irradiated");
+        if (m == null || m.isEmpty()) return;
+        long now = p.level().getGameTime();
+        m.entrySet().removeIf(e -> !e.getKey().isAlive() || now >= e.getValue() || e.getKey().level() != p.level());
+        if (now % 20 != 0) return;
+        ServerLevel level = p.serverLevel();
+        for (LivingEntity v : List.copyOf(m.keySet())) {
+            Powers.linger(p, v, RAD_TICK);
+            Vec3 c = v.getBoundingBox().getCenter();
+            level.sendParticles(ACParticleRegistry.TREMORZILLA_PROTON.get(), c.x, c.y, c.z, 3, v.getBbWidth() * 0.4, v.getBbHeight() * 0.3, v.getBbWidth() * 0.4, 0.02);
+        }
     }
 
     @Override
@@ -105,7 +150,7 @@ public final class TremorPower extends ArmorPower {
     }
 
     /** One tick of the beam: along the look to the first block, burning and irradiating what stands in it. */
-    private static void beam(ServerLevel level, ServerPlayer p, long t) {
+    private static void beam(ServerLevel level, ServerPlayer p, Powers.Use u, long t) {
         Vec3 from = mouth(p, 1);
         Vec3 dir = p.getLookAngle();
         HitResult hit = level.clip(new ClipContext(from, from.add(dir.scale(REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
@@ -121,9 +166,9 @@ public final class TremorPower extends ArmorPower {
             Vec3 c = v.getBoundingBox().getCenter();
             double along = Mth.clamp(c.subtract(from).dot(dir), 0, len);
             if (c.distanceTo(from.add(dir.scale(along))) > WIDTH + v.getBbWidth() / 2) continue;
-            if (Powers.hit(p, v, 5F, from, 0.15, 0.05)) {
+            if (Powers.hit(p, v, 9F, from, 0.15, 0.05)) {
                 v.setSecondsOnFire(4);
-                v.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED.get(), 120, 0));
+                irradiate(p, u, v);
             }
         }
     }
@@ -144,6 +189,38 @@ public final class TremorPower extends ArmorPower {
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y + 0.6, at.z, 1, 0, 0, 0, 0);
             }
             for (LivingEntity v : Powers.foes(p, c, 5, 2.5)) Powers.hit(p, v, 14F, c, 1.5, 0.45);
+        });
+        return true;
+    }
+
+    /** The lunge and the bite: the jaws fly open (tremor_bite), it lunges at what is ahead, and they snap shut on it at tick 9, then chew. */
+    private static boolean bite(ServerLevel level, ServerPlayer p, Powers.Use u) {
+        LivingEntity aim = Powers.aimed(p, 7);
+        Powers.anim(p, "tremor_bite");
+        Powers.sound(level, p.position(), "alexscaves:tremorzilla_roar", 0.6F, 1.8F);
+        Powers.at(p, 4, () -> {
+            Vec3 to = (aim != null && aim.isAlive() ? aim.position().subtract(p.position()) : p.getLookAngle()).multiply(1, 0, 1);
+            Vec3 lunge = to.lengthSqr() < 1e-4 ? Vec3.ZERO : to.normalize().scale(Math.min(1.3, 0.35 + to.length() * 0.18));
+            p.setDeltaMovement(lunge.x, 0.25, lunge.z);
+            p.hurtMarked = true;
+        });
+        Powers.at(p, 9, () -> {
+            Vec3 jaw = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(1.6)).add(0, 1, 0);
+            Powers.sound(level, jaw, "alexscaves:tremorzilla_bite", 1.6F, 1.15F);
+            Powers.shake(level, jaw, 6, 0.35F, 6);
+            float dealt = 0;
+            for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(jaw, jaw).inflate(2.0, 1.6, 2.0), v -> Powers.isFoe(p, v))) {
+                float before = v.getHealth();
+                if (!Powers.hit(p, v, 24F, p.position(), 0.2, 0.3)) continue;
+                dealt += Math.max(0, before - v.getHealth());
+                irradiate(p, u, v);
+                level.sendParticles(ACParticleRegistry.TREMORZILLA_EXPLOSION.get(), v.getX(), v.getY() + v.getBbHeight() * 0.5, v.getZ(), 1, 0, 0, 0, 0);
+            }
+            // the chew mends the wearer: a fifth of what the bite took, at least a heart and a half
+            if (dealt > 0) {
+                p.heal(Math.max(3F, dealt * 0.2F));
+                Powers.at(p, 6, () -> Powers.sound(level, p.position(), "alexscaves:tremorzilla_eat", 1.0F, 1.2F));
+            }
         });
         return true;
     }

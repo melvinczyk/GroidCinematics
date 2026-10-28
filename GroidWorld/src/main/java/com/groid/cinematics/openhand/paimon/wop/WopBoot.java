@@ -18,6 +18,7 @@ public final class WopBoot {
     public static void init(IEventBus modBus) {
         active = true;
         modBus.register(PaimonContent.class);
+        com.groid.cinematics.gear.armor.power.Powers.register("paimon", new com.groid.cinematics.openhand.paimon.PaimonPower());   // his armor's moves
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.openhand.paimon.wop.combat.PaimonBlockBreaking.class);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
     }
