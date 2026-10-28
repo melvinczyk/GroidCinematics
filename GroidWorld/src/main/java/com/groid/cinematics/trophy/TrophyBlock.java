@@ -68,6 +68,15 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
         return shapes.get(state.getValue(FACING));
     }
 
+    /**
+     * A solo trophy is drawn by its block entity alone ({@code client/TrophyGlintRenderer}), as Twilight Forest's are: a chunk copy under
+     * it z-fought the renderer's, and wherever the chunk's won, the glint (equal depth) found no depth of its own and the bare texture showed.
+     */
+    @Override
+    public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+        return state.getValue(SOLO) ? net.minecraft.world.level.block.RenderShape.ENTITYBLOCK_ANIMATED : net.minecraft.world.level.block.RenderShape.MODEL;
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TrophyBlockEntity(pos, state);

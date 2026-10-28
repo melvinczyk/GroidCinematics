@@ -2,7 +2,7 @@
 
 Every boss gives each player who fought it a trophy: a small statue of the boss (or its head), placeable, wearable (kubejs
 `trophy_heads.js`). The one who soloed it (the kill and >= 95% of the damage, as `solo/SoloBoard`) gets a solo trophy: the boss in
-its second or final phase, under a gold enchantment glint, shedding gold motes, naming them and their time. Right-click a placed trophy: the
+its second or final phase, under a gold enchantment glint, glinting sparks on it (no dust), naming them and their time. Right-click a placed trophy: the
 boss's sound and particles, and every player's record against it (kills, fastest fight, solo time), ranked: the first row gold
 and glinting, then silver, bronze, the rest plain. A player who holds the fastest solo of any bosses shows "★ N Top Kills" over their name
 (bosses nobody soloed count for no one).
@@ -19,10 +19,10 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 | Models and textures | `assets/groidcinematics/models/block/trophy/<id>.obj`, `textures/block/trophy/<id>.png`, `<id>_solo.png` |
 | Registration, table loading | `trophy/Trophies` |
 | Giving them (from the fight log) | `trophy/TrophyRewards` (called by `solo/SoloBoard` for each fight it has not seen) |
-| The block, its solo state, gold motes | `trophy/TrophyBlock`, `TrophyBlockEntity` |
+| The block, its solo state (drawn by its renderer alone), gold sparks | `trophy/TrophyBlock`, `TrophyBlockEntity`, `trophy/client/TrophyFx` |
 | The solo mark | `trophy/Solo`: `ForgeData{Soloist, SoloMs}` on the block entity, `BlockEntityTag.ForgeData` on the item |
 | Keeping the mark on break | `trophy/TrophySoloLoot` (global loot modifier) |
-| Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item) |
+| Gold rendering | `trophy/client/TrophyGold`, `TrophyGlintRenderer` (placed), `TrophyItemRenderer` (item): drawn as Twilight Forest's are (the statue in a shared-buffer entity type, then the glint by its texture coordinates); never the block sheets, which draw after the glint and leave it nothing to lie on |
 | Stats panel (ranked: gold, silver, bronze rows as the boss fight's "Soloed by") | `trophy/TrophyStats`, `trophy/client/TrophyStatsHud` (draws with `solo/client/SoloHud.rankRow`) |
 | Top kills over a player's name (bosses they hold the fastest timed solo of) | `solo/SoloBoard` (`TOP`), `solo/client/TopKillsTag` |
 | Twilight Forest's own trophies | rows with `item`; `compat/twilight/mixin` (gold, stats, sync, particles) |
@@ -40,6 +40,8 @@ Since 0.107.0 all of it is Groid World's; the pack only logs fights (`boss_rewar
 - `box`: collision box in pixels, facing north. `sound`, `pitch`, `particles` (two, in /particle syntax): the right-click.
 - `solo`: written by `gen_trophies.py solo`. `head`: the worn display, if not the default. `built`: how `add` built it.
 - `item` (instead of our own block): another mod's trophy item, given and gilded by us.
+- `grow`: written by `gen_trophies.py grow <id> <k>`, both statues k times their fitted size (Ashlord's long skull, 1.6, overhangs its
+  block). `add` and `body` rebuild at the fitted size: run `grow` again after them.
 
 Edit a row by hand for sound, particles, tier, name or head, then `python3 tools/gen_trophies.py refresh`.
 

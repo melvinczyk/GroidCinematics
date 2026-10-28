@@ -30,9 +30,7 @@ public abstract class TfIsterMixin {
             self.renderByItem(stack, ctx, pose, buffers, light, overlay);
             pose.popPose();
             pose.pushPose();
-            self.renderByItem(stack, ctx, pose, TrophyGold.glintOnly(buffers), light, overlay);
-            self.renderByItem(stack, ctx, pose, TrophyGold.glintOnly(buffers), light, overlay);      // three times, as ours
-            self.renderByItem(stack, ctx, pose, TrophyGold.glintOnly(buffers), light, overlay);
+            for (int i = 0; i < TrophyGold.PASSES; i++) self.renderByItem(stack, ctx, pose, TrophyGold.glintOnly(buffers), light, overlay);
             pose.popPose();
         } finally {
             groid$gilding = false;

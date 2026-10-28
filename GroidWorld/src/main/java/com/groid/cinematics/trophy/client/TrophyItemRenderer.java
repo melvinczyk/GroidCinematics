@@ -28,8 +28,8 @@ public class TrophyItemRenderer extends BlockEntityWithoutLevelRenderer {
         var state = item.getBlock().defaultBlockState().setValue(TrophyBlock.SOLO, solo);
         var blocks = Minecraft.getInstance().getBlockRenderer();
         var model = blocks.getBlockModel(state);
-        blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), state, model, 1F, 1F, 1F, light, overlay,
-                ModelData.EMPTY, RenderType.cutout());
         if (solo) TrophyGold.draw(model, state, pose, buffers, light, overlay);
+        else blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), state, model, 1F, 1F, 1F, light, overlay,
+                ModelData.EMPTY, RenderType.cutout());
     }
 }

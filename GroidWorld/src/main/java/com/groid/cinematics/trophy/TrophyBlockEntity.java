@@ -16,6 +16,12 @@ public class TrophyBlockEntity extends BlockEntity {
         super(Trophies.ENTITY.get(), pos, state);
     }
 
+    /** A solo trophy is drawn only by its renderer (see {@link TrophyBlock#getRenderShape}): the whole statue, some taller than a block, stays drawn. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.5, 1, 0.5);
+    }
+
     @Override
     public CompoundTag getUpdateTag() {
         return saveWithoutMetadata();

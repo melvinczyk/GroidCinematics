@@ -8758,6 +8758,8 @@
 1	groidcinematics_seal_veil_
 1	groidcinematics_trophies_owed
 1	groidcinematics_trophy_gold_glint
+1	groidcinematics_trophy_statue
+1	groidcinematics_trophy_statue_glint
 2	groidcinematics_vosk
 2	groidcinematics_whisper
 1	groidcinematics_wisp_learned.txt
