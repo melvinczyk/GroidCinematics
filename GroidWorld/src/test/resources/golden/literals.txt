@@ -1,4 +1,4 @@
-542	
+543	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -115,6 +115,7 @@
 1	 -60 0.5
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
+1	 -60 3 
 8	 -> 
 1	 -> makes 
 1	 -> success=
@@ -1691,7 +1692,7 @@
 1	Blend
 1	Blend attachment 0..7
 1	Blend color
-1	BlockEntityTag
+2	BlockEntityTag
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
 32	Body
 53	Body2
@@ -1937,6 +1938,7 @@
 1	Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).
 1	Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).
 1	Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.
+1	Earned by 
 1	Easy on his soldiers. He notices.
 1	Easy. 
 1	Easy. Give me 
@@ -2060,7 +2062,7 @@
 1	For me? ...I don't see anything. Hold it, or toss it to me.
 1	For me? ...Thank you. I'll keep it. Somewhere. I don't have pockets.
 2	Forced
-5	ForgeData
+8	ForgeData
 1	Forget which? I have: 
 1	Forgotten. Mostly.
 1	Forgotten: 
@@ -3588,6 +3590,8 @@
 1	Overrun/duplicate attribute
 2	Overworld
 1	Ow. Back. Don't ask what happened.
+2	Owner
+3	OwnerId
 2	OwnerUUID
 11	PASS
 1	PATTERN MATCH ... WITHER 0%
@@ -3599,7 +3603,7 @@
 9	PRAISE
 4	PROUD
 1	Page 
-1	Paimon
+2	Paimon
 1	Paimon - Hard Spar
 1	Paimon - Spar
 1	Paimon Entropy rendering failed. /paimonvfx reload retries; /paimonvfx status shows details.
@@ -4863,7 +4867,7 @@
 1	[autoshot] fight {} +{}: health {}
 1	[autoshot] flat ground at {} (unevenness {})
 1	[autoshot] form after turn: {}
-1	[autoshot] given {} {}
+1	[autoshot] given {} {} {}
 1	[autoshot] hadean filmed
 1	[autoshot] harbinger boot filmed
 1	[autoshot] immortal filmed
@@ -4875,6 +4879,7 @@
 1	[autoshot] left the world ({}); quitting
 1	[autoshot] leviathan filmed
 1	[autoshot] leviathan looked at
+1	[autoshot] live tier {} {} owner {} -> {}
 1	[autoshot] lux fight filmed
 1	[autoshot] lux filmed
 1	[autoshot] maledictus filmed
@@ -4919,6 +4924,7 @@
 2	[autoshot] solo files: {}
 1	[autoshot] solo kept {} {}
 1	[autoshot] solo trophy dropped nothing
+1	[autoshot] stamped {}
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the altar spot {} {} {} is {}
@@ -5143,6 +5149,7 @@
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
 1	[tremor] move {} at {} blocks, swimming {}
+1	[trophies] {}'s {} unowned trophies are now theirs
 1	[trophy] groid_trophies.json unreadable: {}
 1	[twisted] could not begin its intro: {}
 1	[twisted] could not reach its cooldowns (its skills keep their own pace): {}
@@ -8687,7 +8694,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-57	groidcinematics
+59	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
@@ -8702,6 +8709,7 @@
 3	groidcinematics:dirge_drummer
 1	groidcinematics:gem_copy
 1	groidcinematics:gilded_occultore
+1	groidcinematics:groidcinematics_paimon_trophy[facing=south]
 1	groidcinematics:hierophant
 7	groidcinematics:kept_archer
 3	groidcinematics:kept_cavalier
@@ -8711,7 +8719,7 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 2	groidcinematics:occultore
-4	groidcinematics:paimon
+5	groidcinematics:paimon
 1	groidcinematics:paimon.beam
 1	groidcinematics:paimon.beam_charge
 1	groidcinematics:paimon.blade_draw
@@ -8757,6 +8765,7 @@
 1	groidcinematics_hunt
 1	groidcinematics_seal_veil_
 1	groidcinematics_trophies_owed
+1	groidcinematics_trophies_stamped
 1	groidcinematics_trophy_gold_glint
 1	groidcinematics_trophy_statue
 1	groidcinematics_trophy_statue_glint
@@ -10863,7 +10872,7 @@
 2	n:
 1	nThreads
 1	nag
-2	naga
+3	naga
 1	nagging
 5	nah
 48	name
@@ -11334,7 +11343,7 @@
 1	pack_leave_
 3	paddle
 1	pages
-11	paimon
+13	paimon
 3	paimon.
 2	paimonStrength
 1	paimon_apotheosis
@@ -12273,7 +12282,7 @@
 1	setTexture
 1	setThrower
 1	setUser
-16	setblock 
+17	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
 1	setblock 0 -55 0 minecraft:stone
@@ -13499,6 +13508,7 @@
 1	tp @s 102 -59 22 180 10
 1	tp @s 11 -53 8 180 35
 1	tp @s 11 -57.5 8 facing entity 
+1	tp @s 111 -59.3 5.6 180 22
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
 1	tp @s 14 -58 12 90 8
 1	tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
@@ -13631,6 +13641,7 @@
 3	trophies
 1	trophies_all.png
 1	trophies_inventory.png
+1	trophies_live.png
 1	trophies_solo_
 1	trophies_stats.png
 1	trophy
@@ -13669,7 +13680,8 @@
 3	twelve
 3	twenty
 2	twilight
-1	twilightforest
+2	twilightforest
+1	twilightforest:naga_trophy[rotation=8]
 2	twin
 2	twirl
 9	twisted

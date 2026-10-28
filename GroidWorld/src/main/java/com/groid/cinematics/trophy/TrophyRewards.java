@@ -25,7 +25,7 @@ import java.util.Map;
 
 /**
  * Hands out trophies. Every boss fight that ends in a kill ({@code boss.BossFights}) gives each of
- * its fighters the boss's trophy; the soloist's is marked ({@link Solo}). A fighter who has logged out gets theirs when they next log in
+ * its fighters the boss's trophy, theirs ({@link Owner}); the soloist's is marked ({@link Solo}). A fighter who has logged out gets theirs when they next log in
  * (kept in the world's saved data). Twilight Forest's bosses drop their own trophy: that drop is removed, so ours is the only one.
  */
 public final class TrophyRewards {
@@ -37,7 +37,30 @@ public final class TrophyRewards {
         if (row == null) return;
         boolean soloed = com.groid.cinematics.boss.BossRules.solo(fight);
         for (var h : com.groid.cinematics.boss.BossRules.fighters(fight))
-            give(s, h.name, row.stack(soloed && h.name.equals(fight.finisher) ? new Solo(h.name, fight.ms()) : null));
+            give(s, h.name, row.stack(soloed && h.name.equals(fight.finisher) ? new Solo(h.name, fight.ms()) : null, new Owner(h.name, h.id)));
+    }
+
+    /**
+     * Trophies given before owners were kept (0.122.0) become their holder's, once per player at login: each unowned trophy in their
+     * inventory or ender chest, if the ledger has them fighting its boss (a solo one is its soloist's whoever holds it). Placed ones
+     * stay unowned: nothing says whose they were. Returns how many it stamped.
+     */
+    public static int stamp(ServerPlayer p) {
+        String me = p.getGameProfile().getName();
+        int n = 0;
+        for (var c : List.of(p.getInventory(), p.getEnderChestInventory()))
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                ItemStack st = c.getItem(i);
+                Trophies.Row row = Trophies.ofItem(st.getItem());
+                if (row == null || Owner.of(st) != null) continue;
+                Solo solo = Solo.of(st);
+                if (solo != null) new Owner(solo.name(), SoloBoard.uuid(p.server, solo.name())).mark(st);
+                else if (SoloBoard.stats(p.server, row.boss().toString()).stream().anyMatch(t -> t.id().equals(p.getUUID()) || t.name().equals(me)))
+                    new Owner(me, p.getUUID()).mark(st);
+                else continue;
+                n++;
+            }
+        return n;
     }
 
     private static void give(MinecraftServer s, String name, ItemStack stack) {
@@ -53,8 +76,16 @@ public final class TrophyRewards {
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        CompoundTag data = p.getPersistentData();
+        if (!data.getBoolean(STAMPED)) {
+            int n = stamp(p);
+            data.putBoolean(STAMPED, true);
+            if (n > 0) com.groid.cinematics.GroidCinematics.LOG.info("[trophies] {}'s {} unowned trophies are now theirs", p.getGameProfile().getName(), n);
+        }
         for (ItemStack st : Owed.of(p.server).take(p.getGameProfile().getName())) give(p.server, p.getGameProfile().getName(), st);
     }
+
+    private static final String STAMPED = "groidcinematics_trophies_stamped";
 
     /** Another mod's boss (Twilight Forest's) drops its own trophy; we give it instead, so that drop goes. */
     @SubscribeEvent
@@ -63,12 +94,12 @@ public final class TrophyRewards {
         if (row != null && row.item() != null) e.getDrops().removeIf((ItemEntity d) -> d.getItem().is(row.asItem()));
     }
 
-    /** A solo trophy placed: its block entity took the mark from the item; the clients need it for the gold (Twilight Forest's too). */
+    /** A trophy placed: its block entity took the marks from the item; the clients need them for the gold (Twilight Forest's too). */
     @SubscribeEvent
     public static void placed(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         var be = level.getBlockEntity(e.getPos());
-        if (Solo.of(be) != null) level.sendBlockUpdated(e.getPos(), e.getPlacedBlock(), e.getPlacedBlock(), 3);
+        if (Solo.of(be) != null || Owner.of(be) != null) level.sendBlockUpdated(e.getPos(), e.getPlacedBlock(), e.getPlacedBlock(), 3);
     }
 
     /** Trophies waiting for fighters who were offline when they were logged. */

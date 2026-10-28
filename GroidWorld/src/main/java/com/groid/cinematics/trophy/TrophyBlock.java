@@ -33,8 +33,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats. A solo one ({@code solo=true}, set from the
- * item's {@link Solo}) shows the boss's last phase (its _solo model), glints gold ({@code client/TrophyGold}) and sheds gold ({@code client/TrophyFx}).
+ * A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats. A gold one (its {@link Owner} has soloed its
+ * boss, live: {@code client/TrophyTier}; or {@code solo=true}, set from the item's {@link Solo}) shows the boss's last phase (its _solo
+ * model), glints gold ({@code client/TrophyGold}) and sparks ({@code client/TrophyFx}).
  */
 public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final BooleanProperty SOLO = BooleanProperty.create("solo");
@@ -69,12 +70,13 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
     }
 
     /**
-     * A solo trophy is drawn by its block entity alone ({@code client/TrophyGlintRenderer}), as Twilight Forest's are: a chunk copy under
-     * it z-fought the renderer's, and wherever the chunk's won, the glint (equal depth) found no depth of its own and the bare texture showed.
+     * A trophy is drawn by its block entity alone ({@code client/TrophyRenderer}), as Twilight Forest's are: its look follows its owner's
+     * record live, which a chunk's baked copy cannot, and a chunk copy under a gold one z-fought it (where the chunk's won, the glint
+     * found no depth of its own and the bare texture showed).
      */
     @Override
     public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
-        return state.getValue(SOLO) ? net.minecraft.world.level.block.RenderShape.ENTITYBLOCK_ANIMATED : net.minecraft.world.level.block.RenderShape.MODEL;
+        return net.minecraft.world.level.block.RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
     @Override
@@ -110,10 +112,12 @@ public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlo
         }
     }
 
-    /** A solo trophy sheds gold on the client, every tick ({@code client/TrophyFx}). */
+    /** A gold trophy sparks on the client, every tick ({@code client/TrophyFx}); whether it is gold is live ({@code client/TrophyTier}). */
     @Override
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
-        return level.isClientSide && state.getValue(SOLO) ? (l, pos, st, be) -> com.groid.cinematics.trophy.client.TrophyFx.gold(l, pos, row.box()) : null;
+        return level.isClientSide ? (l, pos, st, be) -> {
+            if (com.groid.cinematics.trophy.client.TrophyTier.of(be) != null) com.groid.cinematics.trophy.client.TrophyFx.gold(l, pos, row.box());
+        } : null;
     }
 
 }

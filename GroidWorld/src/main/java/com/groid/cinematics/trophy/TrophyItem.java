@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 
-/** A trophy in hand; a solo one ({@link Solo}) is drawn gilded in its boss's last phase and names its soloist. */
+/** A trophy in hand; a gold one (its owner has soloed its boss, or it carries a {@link Solo}) is drawn gilded in its boss's last phase and names its soloist. */
 public class TrophyItem extends BlockItem {
     public TrophyItem(Block block, Properties props) {
         super(block, props);
@@ -33,11 +33,18 @@ public class TrophyItem extends BlockItem {
         tooltip(stack, lines);
     }
 
-    /** "★ Soloed by <name> in <time>", for ours and other mods' trophies alike. */
+    /**
+     * "★ Soloed by <name> in <time>" once its owner has soloed its boss (their fastest, live: {@code client/TrophyTier}), else
+     * "Earned by <owner>"; for ours and other mods' trophies alike. Tooltips are drawn on the client only.
+     */
     public static void tooltip(ItemStack stack, List<Component> lines) {
-        Solo s = Solo.of(stack);
-        if (s == null) return;
-        lines.add(Component.literal("★ Soloed by " + s.name()).withStyle(ChatFormatting.GOLD));
-        if (s.ms() >= 0) lines.add(Component.literal("in " + SoloBoard.time(s.ms())).withStyle(ChatFormatting.GRAY));
+        var gold = com.groid.cinematics.trophy.client.TrophyTier.of(stack);
+        if (gold != null) {
+            lines.add(Component.literal("★ Soloed by " + gold.name()).withStyle(ChatFormatting.GOLD));
+            if (gold.ms() >= 0) lines.add(Component.literal("in " + SoloBoard.time(gold.ms())).withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        Owner owner = Owner.of(stack);
+        if (owner != null) lines.add(Component.literal("Earned by " + owner.name()).withStyle(ChatFormatting.GRAY));
     }
 }
