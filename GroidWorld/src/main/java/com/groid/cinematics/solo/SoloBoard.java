@@ -279,7 +279,21 @@ public final class SoloBoard {
         return best;
     }
 
-    private static UUID uuid(MinecraftServer s, String name) {
+    /** Bumped each time the fight log is reread, so a listener knows when its copy is stale. */
+    public static synchronized long version(MinecraftServer s) {
+        load(s);
+        return stamp;
+    }
+
+    /** Every player holding at least one top kill, most first (ties by name). */
+    public static List<Map.Entry<String, Integer>> ranking(MinecraftServer s) {
+        load(s);
+        List<Map.Entry<String, Integer>> out = new ArrayList<>(TOP.entrySet());
+        out.sort(Map.Entry.<String, Integer>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()));
+        return out;
+    }
+
+    public static UUID uuid(MinecraftServer s, String name) {
         UUID u = UUIDS.get(name);
         if (u != null) return u;
         ServerPlayer on = s.getPlayerList().getPlayerByName(name);

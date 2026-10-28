@@ -107,7 +107,7 @@
 1	 -> success=
 2	 .
 1	 /
-5	 / 
+6	 / 
 2	 0
 4	 0 
 1	 0 10
@@ -405,7 +405,7 @@
 2	 mode
 1	 model (
 1	 model loaded).
-11	 more
+12	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -470,6 +470,8 @@
 1	 raw / 
 1	 recipe: 
 1	 recipes, like: 
+2	 record
+2	 records
 1	 remain 
 1	 remaining 
 1	 removed
@@ -811,7 +813,7 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-9	+
+10	+
 1	+-*/^
 8	,
 73	, 
@@ -880,7 +882,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-18	-
+22	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1570,7 +1572,7 @@
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
 1	Behind
-1	Best
+3	Best
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
@@ -1612,6 +1614,7 @@
 1	Boss: 
 1	Bosses
 1	Bosses are out of my league. I won't mark that one.
+1	Bosses held at the fastest solo
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
 1	Both at once. You owe me a torch.
 1	Brace yourself. 
@@ -1624,6 +1627,7 @@
 1	Buffer size: 1..256 MiB
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
+2	Bulletin Board
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 1	Busy day for the undead. I mean, short.
@@ -2916,7 +2920,7 @@
 1	Kill him and the host falters.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
-2	Kills
+4	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3232,7 +3236,8 @@
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
-1	Nobody has fought it yet.
+2	Nobody has fought it yet.
+2	Nobody has soloed a boss yet.
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3508,7 +3513,7 @@
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
-2	Player
+4	Player
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
 1	Poetic.
@@ -3738,7 +3743,7 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
-1	Solo
+3	Solo
 3	SoloMs
 1	Soloed by
 3	Soloist
@@ -3852,6 +3857,7 @@
 1	THRONE
 1	TIME/WEATHER
 2	TIRED
+2	TOP KILLS
 1	TOPICS
 1	Ta-da.
 2	Tableau: 
@@ -4253,6 +4259,7 @@
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
+2	Top kills
 1	Torches. I like torches. They're like tiny cousins.
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
@@ -6196,6 +6203,7 @@
 1	bulb
 1	bulldrogioth
 1	bullet
+3	bulletin_board
 1	bulwark
 10	burrow
 1	bus
@@ -10462,6 +10470,7 @@
 1	moss
 1	moss_block
 1	most
+2	most bosses held at the fastest solo
 1	mostly noise: only 
 1	mote
 1	motion
