@@ -17,6 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * so that is where it is filmed: the real structure, placed in the Nether, the rite built on its nave floor, and the last block of it
  * placed by a player (the mod's own trigger), so the scene is proven on the mod's own way in.
  * <ul>
+ * <li>Every mode but the scout and the ledger begins as a player does: the rite raises Paimon (his Summoning), he is felled, and his Ash
+ *     runs into the Descent; only then is there a Chariot. ({@code azazelpaimon} films those three.)</li>
  * <li>{@code azazel}: all of it, in order: the rite; the Descent; the Mind Broken; the ledger; a bare re-form (what Entity
  *     Respawner makes) and the Descent again; the spawn command; a second death.</li>
  * <li>{@code azazeldescent}: the rite and its Descent only. {@code azazelfall}: the rite, the Descent, the death.</li>
@@ -47,25 +49,31 @@ public final class AzazelShots {
             return;
         }
         arrive();
+        // Paimon always comes first: the dev world is new each run (no paimon_ash), and while he stands any Chariot coming into the world
+        // (the rite, an egg, /summon) is answered by him instead. So every mode raises and fells him, and his Ash runs into the Descent.
+        boolean filmPaimon = mode.equals("azazelpaimon");
+        paimon(filmPaimon);
         if (mode.equals("azazeltrial")) {
             trial();
             return;
         }
         if (mode.equals("azazeldeath")) {
             // the death alone, for tuning it: a Chariot made with the director silenced, then a last blow
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid azazel purge");
+                return true;
+            });
+            AutoShot.wait(20);
             quietChariot();
             death(1);
             return;
         }
-        if (mode.equals("azazelpaimon")) {
-            // the way a player meets them: Paimon stands, so the rite raises him; he is felled, his Ash runs into the Descent; then the Chariot's death
-            paimon();
+        if (filmPaimon) {
+            // the way a player meets them, filmed: Paimon's Summoning, his Ash, the Descent; then the Chariot's death
             death(1);
             return;
         }
         boolean all = mode.equals("azazel");
-        rite();
-        descent(1);
         if (mode.equals("azazelfight")) {
             fight();
             return;
@@ -176,15 +184,8 @@ public final class AzazelShots {
 
     /** The Mask Cracks and the trial that follows it, the player geared so the copy has something to copy. */
     private static void trial() {
-        // Paimon is ash (else the Chariot's summon raises him instead)
-        AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "groid azazel ledger set paimon_ash");
-            cmd(p, "kill @e[type=groidcinematics:paimon]");
-            return true;
-        });
-        serverWait(10);
+        // the Chariot stands now (Paimon felled, the Descent played: plan)
         portrait();
-        quietChariot();
         serverWait(20);
         AutoShot.step((mc, p) -> {
             com.groid.cinematics.compat.azazel.GemCopy.trace = true;
@@ -192,6 +193,8 @@ public final class AzazelShots {
             cmd(p, "attribute @s minecraft:generic.max_health base set 200");
             cmd(p, "effect give @s minecraft:instant_health 5 20 true");
             cmd(p, "effect give @s minecraft:strength 600 0");
+            // Resistance V on the player: its copy must still have IV (amplifier 3), never theirs
+            cmd(p, "effect give @s minecraft:resistance 600 4");
             // as the rite gives the other modes: the Lair's lava does not end the run
             cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
             AutoShot.cmd(p, "groid azazel aggro");
@@ -221,6 +224,19 @@ public final class AzazelShots {
                 return true;
             });
         }
+        // he cannot be hurt while it runs: a player's blow and a big one, his health read before and after
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
+                    float before = a.getHealth();
+                    p.attack(a);
+                    a.invulnerableTime = 0;
+                    a.hurt(p.damageSources().playerAttack(p), 500F);
+                    GroidCinematics.LOG.info("[autoshot] trial: the Chariot struck mid-duel, health {} -> {} ({})", before, a.getHealth(), a.getHealth() == before ? "untouched" : "HURT");
+                }
+            });
+            return true;
+        });
         duelFrames("az_trial_duel", 60);
         chaseSpeed();
         duelFrames("az_trial_duel_b", 30);
@@ -699,7 +715,7 @@ public final class AzazelShots {
      * {@code azazelpaimon}: in the Lair, with Paimon standing (the flags cleared), the rite raises him with his Summoning; he is felled (as a player's last blow) and
      * his Ash runs into the Chariot's Descent.
      */
-    private static void paimon() {
+    private static void paimon(boolean film) {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid azazel ledger clear paimon_ash");
             AutoShot.cmd(p, "groid azazel ledger clear chariot_dead");
@@ -707,16 +723,19 @@ public final class AzazelShots {
             return true;
         });
         rite();
-        var door = new com.groid.cinematics.openhand.paimon.PaimonBeats.Door();
-        int[] at = new int[24];
-        for (int i = 0; i < at.length; i++) at[i] = 20 + i * (door.end - 30) / at.length;
-        AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR, at);
-        var ash = new com.groid.cinematics.openhand.paimon.PaimonBeats.Ash();
-        AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH, 4, ash.fall + 10, ash.crack + 10, ash.crack + 40, ash.door + 10, ash.door + 40, ash.burst - 4,
-                ash.burst + 2, ash.burst + 10, ash.burst + 30, ash.burst + 60, ash.come + 10, ash.end - 4);
+        if (film) {
+            var door = new com.groid.cinematics.openhand.paimon.PaimonBeats.Door();
+            int[] at = new int[24];
+            for (int i = 0; i < at.length; i++) at[i] = 20 + i * (door.end - 30) / at.length;
+            AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR, at);
+            var ash = new com.groid.cinematics.openhand.paimon.PaimonBeats.Ash();
+            AutoShot.shots(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH, 4, ash.fall + 10, ash.crack + 10, ash.crack + 40, ash.door + 10, ash.door + 40, ash.burst - 4,
+                    ash.burst + 2, ash.burst + 10, ash.burst + 30, ash.burst + 60, ash.come + 10, ash.end - 4);
+        }
         AzazelBeats.Descent b = new AzazelBeats.Descent();
-        AutoShot.shots(AzazelBeats.DESCENT, 60, b.unfurl + 40, b.kneel + 20, b.notKneel + 40, b.guardian + 10, b.guardian + 50, b.builders + 40, b.knight + 40,
+        if (film) AutoShot.shots(AzazelBeats.DESCENT, 60, b.unfurl + 40, b.kneel + 20, b.notKneel + 40, b.guardian + 10, b.guardian + 50, b.builders + 40, b.knight + 40,
                 b.knight2 + 20, b.knight2 + 60, b.work + 30, b.showcase + 20, b.blow + 4, b.title + 30);
+        else AutoShot.shots(AzazelBeats.DESCENT, 60, b.unfurl + 40, b.title + 30);
         AutoShot.step((mc, p) -> {
             placeLast(p);
             return true;

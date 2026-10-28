@@ -126,6 +126,8 @@ public class GemCopy extends SoulClone {
         AttributeInstance speed = c.getAttribute(Attributes.MOVEMENT_SPEED);
         double v = speed == null ? 0 : speed.getValue();
         if (v > 1e-3) speed.addPermanentModifier(new AttributeModifier(SPEED, "gem_copy_speed", Math.sqrt(PACE * v) / CHASE / v - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        // Resistance IV exactly, whatever theirs was (a copied Resistance V would leave it unkillable)
+        c.removeEffect(MobEffects.DAMAGE_RESISTANCE);
         c.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 3, false, false));
         c.setHealth(c.getMaxHealth());
         c.setCustomName(Component.literal(p.getGameProfile().getName()).withStyle(ChatFormatting.LIGHT_PURPLE));

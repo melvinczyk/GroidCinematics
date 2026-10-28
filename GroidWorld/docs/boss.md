@@ -166,6 +166,9 @@ passes into the player: the tiers past Ancient and the new gems. What is left of
 
 ### Testing
 
+**Paimon always comes first** (the owner, 2026-10-28): the dev world is new each run, so Paimon stands and any Chariot coming into the world
+(the rite, an egg, `/summon`) is answered by him. Every mode but `azazelscout`/`azazelledger` begins as a player does: the rite raises Paimon, he is
+felled (`groid paimon fell`) and his Ash runs into the Descent (`AzazelShots.paimon`; `azazelpaimon` films it). Never fake it with `paimon_ash`.
 `./gradlew runClient -Pautoshot=<mode>`, always in the superflat dev world (`azazel_flat`, remade each run) and always in his real arena:
 `netherman:mansion_boss` placed in the Nether, the rite built in the middle of its great hall (the upper cathedral, structure x 10, z 24,
 floor at structure y 29, about 30 x 48 blocks and 19 high; not the narrow nave east of it) and its last block placed by a player, the

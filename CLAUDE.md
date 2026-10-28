@@ -50,6 +50,9 @@ Record decisions there, not here.
 ## Build and test
 
 - `libs/` holds the pack's mod jars (gitignored, versions in `gradle.properties`); copy updated ones from the pack instance's `mods/`.
+  The `-dev` jars (Simply Swords, Simply Tooltips: SRG mixins, no refmap) are never plain copies, or `runClient` dies at launch:
+  make them with `python GroidWorld/tools/dev_remap_mixins.py <pack jar> libs/<name>-dev.jar`, then delete their folders in
+  `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
 - `./gradlew build` (both jars: `CinematicEngine/build/libs`, `GroidWorld/build/libs`); `./gradlew test` (golden snapshots;
   `./gradlew test "-Pgolden.update"` re-records after a deliberate change). The pack needs both jars in `mods/`.
 - In game: `./gradlew runClient -Pautoshot=<mode>` (Groid World with the engine; modes: grep `MODE.equals` in `cinema/dev/AutoShot`). Frames go to

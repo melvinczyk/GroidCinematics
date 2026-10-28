@@ -1,8 +1,8 @@
-555	
+557	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-658	 
+662	 
 14	  
 2	   
 1	    
@@ -35,6 +35,7 @@
 1	  scenes: 
 1	  vs found: 
 1	  where:
+1	 %.0f%s
 1	 %s scale %s at %s;
 2	 '
 24	 (
@@ -616,6 +617,7 @@
 1	 x
 1	 x 
 1	 {ForgeData:{GroidCineWoken:1b}}
+2	 {Tags:[\\"groid_trial_mob\\"]}
 1	 {Tags:[\\"groidcine_nointro\\"]}
 2	 | 
 4	 ~
@@ -1069,6 +1071,7 @@
 2	.death
 2	.desc
 1	.form.
+1	.fourth
 1	.fsh
 1	.geo.json
 2	.groid_whisper
@@ -1264,6 +1267,8 @@
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a2201
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a3301
 1	5b3f0b6e-6a1c-4d52-9a55-0c3a11d2e001
+1	5d0a2e41-7c1b-4f6a-9a33-1b8c2d4e6f01
+1	5d0a2e41-7c1b-4f6a-9a33-1b8c2d4e6f02
 1	5stars
 1	5sweep
 1	5x3
@@ -2301,6 +2306,8 @@
 1	GroidTitanNoAi
 1	GroidTitheAt
 1	GroidTrial
+1	GroidTrialBound
+1	GroidTrialDone
 1	GroidTwistedPin
 1	GroidTwistedWoken
 1	GroidTzAshT
@@ -2451,7 +2458,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-27	HEAD
+28	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2949,7 +2956,7 @@
 1	Inventory
 1	Inventory's nearly full. Time for a chest?
 10	Invisible
-48	Invulnerable
+50	Invulnerable
 1	Is 
 1	Is it just me, or are the cows judging us?
 1	Is it just me, or is it spooky out here?
@@ -3372,7 +3379,7 @@
 1	No. Not after how you've talked to me. Say sorry and we'll see.
 1	No. Not for you. Not right now.
 1	No. {you} says thank you to me.
-40	NoAI
+42	NoAI
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
@@ -3605,7 +3612,7 @@
 4	PET
 1	PHANTOM
 1	PLAYER
-1	POWER_CAM
+2	POWER_CAM
 1	POWER_SLOTS
 9	PRAISE
 4	PROUD
@@ -3615,6 +3622,8 @@
 1	Paimon - Spar
 1	Paimon Entropy rendering failed. /paimonvfx reload retries; /paimonvfx status shows details.
 1	Paimon Entropy: casts=
+1	Paimon armor
+1	Paimon armor (gem dust)
 1	Paimon echo entity type is not registered yet
 1	Paimon entity type is not registered yet
 1	Paimon falls, and rises.
@@ -4020,6 +4029,7 @@
 1	TOPICS
 1	Ta-da.
 2	Tableau: 
+2	Tags
 21	Tail
 21	Tail2
 21	Tail3
@@ -4339,7 +4349,6 @@
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
-1	The trial at the Mask Cracks: each player in turn fights a gem-dust copy of themselves (10x health, 5x armour, Resistance III) while the rest hang in chains and watch.
 2	The viewed player fell
 2	The viewed player left
 1	The village at the river's mouth
@@ -4858,6 +4867,8 @@
 1	[autoshot] after phase {}: state {} phase {} aggro {} invisible {}
 1	[autoshot] after the answer {}: state {} invisible {} health {}
 1	[autoshot] after the death: {} True Azazel(s) left
+1	[autoshot] after the gems broke: player attack {} armor {} weakness {}
+1	[autoshot] after the trial: {} at {} noAI {} invulnerable {}
 1	[autoshot] after {} p{}: chariot health {}/{} player health {}
 1	[autoshot] at {} in {}
 1	[autoshot] chariot hurt to {}/{} for phase {}
@@ -4937,12 +4948,13 @@
 1	[autoshot] solo trophy dropped nothing
 1	[autoshot] stamped {}
 1	[autoshot] stood on {} at {}
+1	[autoshot] struck a mirror: removed {}
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the Lair placed: {} pieces, {} jigsaw blocks cleared
 1	[autoshot] the Tempest could not be awakened: {}
 1	[autoshot] the altar spot {} {} {} is {}
-1	[autoshot] the nave floor at {} {} {}
+1	[autoshot] the nave floor at {} {} {} ({})
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
 1	[autoshot] tremor awaken filmed
 1	[autoshot] tremor egg filmed
@@ -4959,12 +4971,14 @@
 1	[autoshot] true azazel filmed
 1	[autoshot] twisted filmed
 1	[autoshot] variant {}_chestplate -> {} tag {}
+1	[autoshot] while the gems circle: player attack {} armor {} weakness {}
 1	[autoshot] {}
 1	[autoshot] {} (subject {}{})
 1	[autoshot] {} door blocks, first {} last {}
 1	[autoshot] {} filmed
 1	[autoshot] {} move {}
 1	[autoshot] {} move {} began {}
+1	[autoshot] {} move {} took:{} (real hit {})
 1	[autoshot] {} tip: {}
 1	[azazel] Better Combat's attacks for {} could not be read: {}
 1	[azazel] Simply Swords' hit failed, a plain blow instead: {}
@@ -4976,13 +4990,18 @@
 1	[azazel] copy uses {}'s power
 1	[azazel] copy's blow: {} at {} off {} deg -> {}
 1	[azazel] gem copy skin from {} could not be made: {}
+1	[azazel] he calls back {} gem(s) of {} (worth {})
+1	[azazel] his last breath
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
+1	[azazel] the called-back gems are {}
 1	[azazel] the gem copy could not wear its player's curios: {}
+1	[azazel] the trial holds {} in chains
 1	[azazel] trial begins: {} player(s)
 1	[azazel] trial failed, ending it
 1	[azazel] trial of {} ends: {}
 1	[azazel] trial over
+1	[azazel] {} came into the trial: chained, to be tried
 1	[azazel] {}'s gem copy takes up {} (held {}), off hand {}
 7	[bosses] 
 1	[bosses] abandoned 
@@ -5478,7 +5497,7 @@
 1	aether_king
 1	affectsTerrain
 1	affirmative
-7	affix_data
+10	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -5556,11 +5575,13 @@
 1	alexscaves:tremorzilla_beam_end
 1	alexscaves:tremorzilla_beam_loop
 1	alexscaves:tremorzilla_beam_start
+1	alexscaves:tremorzilla_bite
 1	alexscaves:tremorzilla_charge_complete
 2	alexscaves:tremorzilla_charge_normal
+1	alexscaves:tremorzilla_eat
 1	alexscaves:tremorzilla_egg|minecraft:turtle_egg
 1	alexscaves:tremorzilla_idle
-2	alexscaves:tremorzilla_roar
+3	alexscaves:tremorzilla_roar
 3	alexscaves:tremorzilla_stomp
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
@@ -5612,7 +5633,7 @@
 2	an explosion
 1	anable
 1	anchoring
-2	ancient
+3	ancient
 1	ancient city
 2	ancient debris
 2	ancient_cities_warden
@@ -5702,6 +5723,8 @@
 1	apolog
 1	apologies
 9	apotheosis
+1	apotheosis:gem_dust|minecraft:amethyst_shard
+1	apotheosis:gem_dust|minecraft:glowstone_dust
 2	apotheosis_nova
 1	appear
 1	apple
@@ -5751,7 +5774,7 @@
 1	armer
 7	armor
 1	armor armour netherite
-9	armor.
+10	armor.
 1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
 1	armor.boros.primary
 1	armor.boros.ultimate
@@ -5794,6 +5817,8 @@
 1	armor.sandworm.primary
 1	armor.sandworm.third
 1	armor.sandworm.ultimate
+1	armor.tremor.ultimate
+1	armor.tremor_ash.ultimate
 1	armor.twisted.primary
 1	armor.twisted.third
 1	armor.twisted.ultimate
@@ -5838,10 +5863,12 @@
 1	around me
 2	arrivedAt
 4	arrow
+1	arrow_attack
 3	arrows
 1	arrows go through several targets.
 1	arrows knock things further back.
 1	arrows set things on fire.
+2	arsenal
 1	artifact
 1	artifact_material
 1	as
@@ -5925,6 +5952,7 @@
 1	az_after_phase_
 1	az_bel_
 2	az_descent_
+1	az_fight_gems_broken.png
 1	az_fight_p
 1	az_rite_built.png
 1	az_scout_
@@ -5961,12 +5989,12 @@
 1	azazel_hard
 1	azazel_human
 1	azazel_knight
-7	azazel_phase
+8	azazel_phase
 1	azazel_phase1
 1	azazel_phase2
 2	azazel_pray
+1	azazel_reclaim
 1	azazel_tithe
-1	azazel_trial
 2	azazel_true
 1	azazel_true_bow
 1	azazel_true_cine
@@ -6120,13 +6148,13 @@
 1	be silent
 1	beacon
 1	bead
-6	beam
+7	beam
 4	beamEnd
 1	beamSearchBeamSize
 1	beamSearchPatience
 3	beamStart
 1	beamTime
-1	beam_charge
+2	beam_charge
 9	bearer
 15	beast
 1	beasts
@@ -6227,12 +6255,12 @@
 4	bit
 2	bitch
 15	bite
-9	black
+10	black
 1	black_star_cascade
 3	black_sun_collapse
 1	blackstone
 5	blade
-1	blade_draw
+3	blade_draw
 5	blades
 9	blast
 1	blast_protection
@@ -6376,6 +6404,7 @@
 4	breakdance
 10	breath
 4	breathEnd
+1	breath_azazel
 5	breath_mid
 8	breathe
 1	breathing
@@ -6403,6 +6432,7 @@
 2	brokeAt
 2	broken
 1	broken portal
+1	broken: he is open
 2	broo
 2	brooo
 2	bros
@@ -6603,13 +6633,14 @@
 2	cataclysm:death_laser
 4	cataclysm:emp_activated
 5	cataclysm:flame_burst
-2	cataclysm:harbinger_charge_prepare
+1	cataclysm:harbinger_charge
+3	cataclysm:harbinger_charge_prepare
 3	cataclysm:harbinger_deathlaser_prepare
 1	cataclysm:harbinger_idle
 1	cataclysm:harbinger_laser
 2	cataclysm:harbinger_mode_change
 2	cataclysm:harbinger_prepare
-1	cataclysm:harbinger_stun
+2	cataclysm:harbinger_stun
 1	cataclysm:ignis
 1	cataclysm:ignis_ambient
 1	cataclysm:ignis_death
@@ -6646,6 +6677,7 @@
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
+1	cataclysm:witherite_ingot|minecraft:netherite_ingot
 1	catacomb
 2	catch
 1	catch me
@@ -6930,7 +6962,7 @@
 1	come out of there
 1	come with me
 1	comeon
-1	comet
+3	comet
 1	comin
 2	coming
 1	commands
@@ -6954,6 +6986,7 @@
 1	configurablemobpotioneffects
 1	congratulate
 1	congratulating
+2	congregation
 2	construct
 2	container
 1	continue
@@ -7026,6 +7059,10 @@
 1	critter
 1	crop_king
 1	cross
+4	crossEnd
+4	crossFx
+2	crossStart
+2	crossTrail
 2	crossbow
 6	crouch_takeoff
 2	crown
@@ -7066,13 +7103,14 @@
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 1	cursed
 1	cursed_pharaoh
-10	cut
+11	cut
 1	cutie
 4	cutscene
 1	cuz
 1	cya
 5	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
+1	d
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
 1	da
 1	dagger
@@ -7193,7 +7231,7 @@
 2	default
 1	defeat it
 2	defeated
-2	defence
+3	defence
 1	defense
 2	delete
 1	delete spot
@@ -7288,7 +7326,7 @@
 2	display
 1	dissable
 1	distance
-12	dive
+15	dive
 4	dive_bomb
 1	dk
 3	dm
@@ -7402,13 +7440,14 @@
 1	down bad for you
 4	dozen
 1	drab
-17	dragon
+19	dragon
 1	dragon 
 1	dragon_asleep.png
-5	dragon_bone
+6	dragon_bone
 3	dragon_breath
 1	dragon_clip_
 1	dragon_damage
+1	dragon_dive
 1	dragon_end
 1	dragon_fight_
 4	dragon_fly
@@ -7507,24 +7546,26 @@
 1	ecsort
 1	ecto
 1	edges
-2	edict
+3	edict
 2	edicts
 20	eeeabsmobs
 4	eeeabsmobs:
 1	eeeabsmobs:buster_gauntlet|minecraft:piston
-2	eeeabsmobs:entity.nameless_guardian.accumulating
-1	eeeabsmobs:entity.nameless_guardian.pre_pounce
-1	eeeabsmobs:entity.nameless_guardian.whoosh
+3	eeeabsmobs:entity.nameless_guardian.accumulating
+1	eeeabsmobs:entity.nameless_guardian.creak
+2	eeeabsmobs:entity.nameless_guardian.pre_pounce
+1	eeeabsmobs:entity.nameless_guardian.step
+2	eeeabsmobs:entity.nameless_guardian.whoosh
 1	eeeabsmobs:entity.realm_warden.
 1	eeeabsmobs:entity.realm_warden.airflow
-1	eeeabsmobs:entity.realm_warden.attack
+2	eeeabsmobs:entity.realm_warden.attack
 2	eeeabsmobs:entity.realm_warden.blast
-1	eeeabsmobs:entity.realm_warden.hum
+2	eeeabsmobs:entity.realm_warden.hum
 1	eeeabsmobs:entity.realm_warden.launch
 1	eeeabsmobs:entity.realm_warden.leap
 1	eeeabsmobs:entity.realm_warden.shake_ground
 1	eeeabsmobs:entity.realm_warden.shock
-1	eeeabsmobs:entity.realm_warden.whoosh
+2	eeeabsmobs:entity.realm_warden.whoosh
 2	eeeabsmobs:entity.relic_annihilator.active_scope
 1	eeeabsmobs:entity.relic_annihilator.launch
 1	eeeabsmobs:entity.relic_earthshaker.launch_grenade
@@ -7645,6 +7686,7 @@
 2	enemy
 15	enforcer
 2	enforcer_
+1	enforcer_barrage
 1	enforcer_boots
 1	enforcer_chestplate
 2	enforcer_hood
@@ -7665,9 +7707,9 @@
 1	entity.
 1	entity.dragon.fireballs
 2	entity.dragon.firelayer
-1	entity.dragon.roar
+2	entity.dragon.roar
 1	entity.dragon.tailswipe
-1	entity.dragon.wing
+2	entity.dragon.wing
 1	entity.groidcinematics.
 2	entity.groidcinematics.hierophant
 2	entity.groidcinematics.kaizo_knight
@@ -7720,7 +7762,7 @@
 1	envoy_end.png
 3	envoy_r
 1	envoy_test
-2	epic
+3	epic
 1	epic_material
 2	epoch
 2	equip
@@ -7819,7 +7861,7 @@
 1	extra
 1	extras
 3	ey
-9	eye
+10	eye
 1	eye ron
 1	eye tems
 1	eyeBannerSeconds
@@ -7871,16 +7913,16 @@
 2	f_115291_
 1	f_31075_
 1	f_9737_
-7	f_cast
+10	f_cast
 1	f_charge
 3	f_free
-2	f_gather
+3	f_gather
 3	f_i
 3	f_knights
 3	f_name
 3	f_rest
-3	f_strike
-4	f_summon
+6	f_strike
+7	f_summon
 3	f_thanks
 1	face
 2	facet_cut
@@ -7946,7 +7988,8 @@
 1	feeling
 7	feelings
 1	feet
-4	fell
+3	fell
+1	fell or left
 2	fella
 1	fellas
 2	felled
@@ -8022,6 +8065,7 @@
 1	fist bump
 1	fitch
 5	five
+1	fixed
 1	fixstats
 9	flag
 2	flags
@@ -8198,6 +8242,7 @@
 1	gatherin
 2	gathering
 1	gaurd
+2	gaze
 6	gear
 1	geburah
 12	geckolib
@@ -8212,7 +8257,7 @@
 1	gem_copy_speed
 1	gem_fly
 1	gem_idle
-1	gems
+2	gems
 4	generic.
 3	generic.armor
 2	generic.armor_toughness
@@ -8281,6 +8326,7 @@
 1	ghostly_soul_red
 1	giant
 4	giant_axe_hit
+1	giant_bell
 1	gie
 1	giev
 1	gifft
@@ -8476,6 +8522,7 @@
 1	groid azazel ledger set chariot_dead
 1	groid azazel ledger set paimon_ash
 1	groid azazel move 
+1	groid azazel move reclaim 2
 2	groid azazel purge
 1	groid azazel quiet off
 1	groid azazel quiet on
@@ -8714,12 +8761,14 @@
 1	groid_pursuer
 1	groid_rider
 2	groid_standard
+1	groid_trial_mob
 1	groid_tz_ash
 1	groid_tz_stagger
 1	groid_tz_ultra
 1	groid_wisp
 1	groid_wisp_owned
 1	groid_world_apex
+1	groid_wrath
 5	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
@@ -8750,6 +8799,7 @@
 3	groidcinematics:kept_cavalier
 10	groidcinematics:kept_legionary
 1	groidcinematics:lord_of_gehinnom
+1	groidcinematics:mirror_chariot
 5	groidcinematics:mutant_soul_knight
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
@@ -8888,7 +8938,7 @@
 5	half
 1	hall
 1	hallowed_relic
-1	halo
+3	halo
 1	halo_cast
 1	halp
 2	halt
@@ -8907,6 +8957,7 @@
 3	harbinger_barrage
 3	harbinger_boot
 1	harbinger_boot_short
+1	harbinger_charge
 3	harbinger_hover
 3	harbinger_laser
 2	harbingerarmor
@@ -8983,7 +9034,7 @@
 1	heeling
 1	heh
 1	hehe
-1	height
+2	height
 1	heirloom
 1	heirloom_material
 1	hel
@@ -9043,7 +9094,9 @@
 4	helvar_opening_
 1	helvar_pace
 1	helvar_paladin
+1	helvar_pillars
 1	helvar_rage
+1	helvar_sink
 1	helvar_soul
 1	helvar_soul_debt
 1	helvar_sword_blades
@@ -9453,7 +9506,7 @@
 2	iam
 1	ice_cream
 1	icecream
-13	id
+15	id
 1	idc
 1	idems
 1	identify that
@@ -9519,7 +9572,7 @@
 3	immortal_stage
 3	immortal_wake
 1	imo
-5	impact
+11	impact
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
@@ -9560,6 +9613,7 @@
 1	instead
 1	instructions
 1	interesting
+1	interpolation_duration
 1	interrupt
 1	interrupting
 2	into
@@ -9590,6 +9644,7 @@
 1	iron_ingot
 1	irony
 1	iron|diamonds?|gold|coal|emeralds?|redstone|lapis|copper|netherite|ancient debris|obsidian|torch(?:es)?|arrows?|food|bread|steak|apples?|golden apples?|ender pearls?|pearls?|string|bones?|glowstone|quartz|potions?|scrap|ingots?|wheat|carrots?|potatoes|cobblestone|planks|logs?|gunpowder|blaze rods?|books?|tnt|rockets?
+3	irradiated
 1	irritating
 18	is
 1	is it going to rain
@@ -9618,13 +9673,14 @@
 1	it says 
 1	it up
 1	it won't come off until you die.
-45	item
+46	item
 1	item info
 1	item replace entity @s armor.chest with 
 2	item replace entity @s armor.chest with groidcinematics:
 1	item replace entity @s armor.chest with hadean_breathe:enforcer_chestplate
 2	item replace entity @s armor.chest with minecraft:air
 2	item replace entity @s armor.chest with minecraft:diamond_chestplate
+1	item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\\"minecraft:emerald\\",Count:1b,tag:{affix_data:{rarity:\\"apotheosis:epic\\"}}},{id:\\"minecraft:amethyst_shard\\",Count:1b}]}}
 1	item replace entity @s armor.chest with minecraft:netherite_chestplate
 1	item replace entity @s armor.feet with 
 2	item replace entity @s armor.feet with groidcinematics:
@@ -9696,6 +9752,7 @@
 1	item/weapon/roaring_blade
 1	item/weapon/soul_great_sword
 1	item/weapon/soul_great_sword_omen
+1	item_display
 6	items
 2	its
 1	its been forever
@@ -9984,6 +10041,7 @@
 9	left_front_leg
 8	left_hand
 13	left_leg
+1	left_rotation
 5	left_wing
 2	left_wing2
 3	legacy
@@ -10011,9 +10069,9 @@
 1	legendary_monsters:posessed_paladin_attack2
 1	legendary_monsters:posessed_paladin_attack3
 2	legendary_monsters:posessed_paladin_spin
-4	legendary_monsters:posessed_paladin_swing
-4	legendary_monsters:possessed_paladin_roll
-1	legendary_monsters:powerful_sword_impact2
+5	legendary_monsters:posessed_paladin_swing
+5	legendary_monsters:possessed_paladin_roll
+2	legendary_monsters:powerful_sword_impact2
 1	legendary_monsters:purified_soul|minecraft:soul_lantern
 1	legendary_monsters:resurrected_knight
 1	legendary_monsters:soul_candle|minecraft:iron_chain
@@ -10486,9 +10544,11 @@
 13	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
+1	minecraft:amethyst_cluster
 3	minecraft:ash
 20	minecraft:big_smoke_
 2	minecraft:blaze_powder
+1	minecraft:blaze_rod
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
 11	minecraft:block.amethyst_block.resonate
@@ -10565,8 +10625,10 @@
 2	minecraft:block.stone.place
 1	minecraft:block.water.ambient
 1	minecraft:bone
+1	minecraft:bone_block
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
+1	minecraft:cracked_stone_bricks
 1	minecraft:echo_shard
 1	minecraft:elder_guardian
 2	minecraft:end_rod
@@ -10594,7 +10656,7 @@
 1	minecraft:entity.firework_rocket.launch
 1	minecraft:entity.firework_rocket.twinkle_far
 2	minecraft:entity.generic.big_fall
-71	minecraft:entity.generic.explode
+73	minecraft:entity.generic.explode
 3	minecraft:entity.generic.extinguish_fire
 4	minecraft:entity.generic.splash
 2	minecraft:entity.ghast.scream
@@ -10640,9 +10702,9 @@
 62	minecraft:entity.warden.heartbeat
 3	minecraft:entity.warden.listening_angry
 1	minecraft:entity.warden.nearby_close
-11	minecraft:entity.warden.roar
+12	minecraft:entity.warden.roar
 1	minecraft:entity.warden.sniff
-25	minecraft:entity.warden.sonic_boom
+26	minecraft:entity.warden.sonic_boom
 20	minecraft:entity.warden.sonic_charge
 2	minecraft:entity.warden.tendril_clicks
 8	minecraft:entity.wither.ambient
@@ -10659,6 +10721,7 @@
 4	minecraft:event.raid.horn
 1	minecraft:evoker
 1	minecraft:fire_charge
+1	minecraft:firework_star
 56	minecraft:flame
 40	minecraft:generic_
 1	minecraft:generic_0
@@ -10667,6 +10730,8 @@
 6	minecraft:glitter_4
 7	minecraft:glow
 6	minecraft:husk
+1	minecraft:interaction
+1	minecraft:iron_block
 5	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
 3	minecraft:item.armor.equip_iron
@@ -10689,21 +10754,31 @@
 2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
+1	minecraft:item_display
 3	minecraft:large_smoke
 14	minecraft:lava
+1	minecraft:magma_block
 1	minecraft:magma_cream
 1	minecraft:nautilus
+1	minecraft:nether_star
+1	minecraft:netherite_sword
 4	minecraft:overworld
 27	minecraft:particle.soul_escape
+1	minecraft:piston
 1	minecraft:ravager
+1	minecraft:redstone
 1	minecraft:sand
+1	minecraft:sculk_catalyst
 6	minecraft:skeleton
 5	minecraft:soul
 12	minecraft:soul_
 43	minecraft:soul_fire_flame
+1	minecraft:soul_lantern
+1	minecraft:soul_soil
 3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
+2	minecraft:trident
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -10726,6 +10801,8 @@
 1	mins
 2	minute
 2	minutes
+1	mirror_chariot
+3	mirrors
 1	miss me
 1	miss you
 1	missed you
@@ -10910,7 +10987,7 @@
 2	mybro
 4	myself
 1	mysteriousmex21
-3	mythic
+4	mythic
 4	mythic_material
 10	n
 2	n:
@@ -10931,6 +11008,8 @@
 2	nameless_laser
 1	nameless_madness
 1	nameless_move_
+1	nameless_pounce
+1	nameless_quake
 1	nameless_wake
 2	names
 1	nap time
@@ -10994,7 +11073,7 @@
 3	netherite_
 1	netherite_ingot
 3	netherite_monstrosity
-23	netherman
+24	netherman
 2	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -11392,22 +11471,27 @@
 1	pack_leave_
 3	paddle
 1	pages
-13	paimon
+25	paimon
 3	paimon.
 2	paimonStrength
 1	paimon_apotheosis
 2	paimon_ash
 1	paimon_breakable
+3	paimon_call
+1	paimon_cleave
+1	paimon_cross
 1	paimon_door
 2	paimon_echo
 1	paimon_echo_altar.png
 1	paimon_echo_called.png
 1	paimon_echo_close.png
 1	paimon_echo_front.png
+1	paimon_facet
 1	paimon_fight_0_risen.png
 1	paimon_gate_ash_
 1	paimon_gate_chariot_
 1	paimon_gate_door_
+9	paimon_gem
 1	paimon_gem_stand.png
 1	paimon_last_garden
 4	paimon_m_
@@ -11419,10 +11503,12 @@
 1	paimon_m_starfall_chain_3.png
 1	paimon_magic
 1	paimon_monochrome_edict
+1	paimon_nova
 1	paimon_rebirth
 1	paimon_rise_
 1	paimon_rise_ash_
 4	paimon_scene_
+1	paimon_storm
 1	paimon_test
 1	paimon_true_back.png
 1	paimon_true_front.png
@@ -11441,6 +11527,7 @@
 1	paladin_backflip
 1	paladin_death
 1	paladin_helvar
+1	paladin_impale
 1	paladin_memory
 2	paladin_of_justice
 1	paladin_phase2
@@ -11669,6 +11756,7 @@
 1	potion's
 1	potions
 6	pounce
+3	pounceSlam
 1	pours
 1	power
 2	power.groidcinematics.
@@ -11750,7 +11838,7 @@
 1	pvp_kill
 2	pyramid
 1	q
-2	quake
+5	quake
 2	queen
 1	quetzalcoatl
 1	queued
@@ -11797,10 +11885,10 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-1	rare
+2	rare
 1	rare_material
 1	rarely
-5	rarity
+6	rarity
 1	rather
 2	ratio
 3	rattle
@@ -11836,6 +11924,7 @@
 1	realm_shock
 2	realm_slam
 3	realm_smash
+1	realm_sweep
 3	realm_wake
 5	realm_warden
 1	realm_warden_fight
@@ -11865,11 +11954,12 @@
 3	recipe
 1	recipe for
 3	recipes
+2	reclaim
 3	recoil
 5	record
 1	records
 1	recovery
-5	red
+6	red
 1	red_mushroom
 2	red_soul_flame
 1	red_tulip
@@ -11932,6 +12022,7 @@
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
 1	renderByItem
+2	renderEffect
 1	renderItemInHand
 1	renderProperties
 1	rending
@@ -11946,6 +12037,7 @@
 2	respawner
 1	respect
 1	respiration
+1	response
 2	rest
 1	rest in peace
 3	restock
@@ -11964,6 +12056,7 @@
 1	retarted
 2	retrieve
 2	return
+1	returned (time)
 1	reunion_long
 1	reunion_short
 15	revenant
@@ -12015,6 +12108,7 @@
 10	right_front_leg
 6	right_hand
 14	right_leg
+1	right_rotation
 1	right_shoulder
 5	right_wing
 2	right_wing2
@@ -12053,12 +12147,12 @@
 1	roaring:entity.knight.charge
 1	roaring:entity.knight.charge_swing
 3	roaring:entity.knight.draw_power
-5	roaring:entity.knight.draw_strong_power
+6	roaring:entity.knight.draw_strong_power
 1	roaring:entity.knight.draw_sword
 1	roaring:entity.knight.prepare_cut
 1	roaring:entity.knight.prepare_slash
 3	roaring:entity.knight.roar
-9	roaring:entity.knight.slash
+10	roaring:entity.knight.slash
 1	roaring:entity.knight.stretch
 1	roaring:entity.knight.strong_beam
 2	roaring:entity.knight.strong_charge
@@ -12070,10 +12164,11 @@
 1	roaring:item.black_knife.slash
 1	roaring:item.knife.charge
 4	roaring:item.roaring_blade.shoot
-2	roaring:item.roaring_blade.strong_shoot
+3	roaring:item.roaring_blade.strong_shoot
 1	roaring:roaring_blade_tool
 1	roaring:roaring_blade_tool#0
 1	roaring:roaring_blade_tool{roaring_blade_charge_px:40}
+1	roaring:roaring_blade_tool|minecraft:netherite_sword
 1	roaring:roaring_knight
 1	roaring:special_effect
 4	roaring_blade
@@ -12086,7 +12181,7 @@
 3	roaring_blade_southeast
 3	roaring_blade_southwest
 3	roaring_blade_tool
-1	roaring_blade_ultra
+2	roaring_blade_ultra
 3	roaring_blade_west
 1	roaring_cine
 1	roaring_full
@@ -12219,7 +12314,7 @@
 1	say something
 1	saying 
 1	says 
-2	scale
+3	scale
 4	scan
 1	scan me
 1	scan_boss
@@ -12301,7 +12396,7 @@
 7	seeping
 1	seismicWaveList
 1	select
-3	self
+4	self
 2	selfie
 1	sen
 5	send
@@ -12480,7 +12575,7 @@
 7	sky_lance
 14	slam
 1	slam_charge
-7	slash
+9	slash
 5	slashTimer
 1	slash_prepare
 3	slash_timer
@@ -12503,7 +12598,7 @@
 1	smell you later
 3	smite
 1	smithing_table
-8	smoke
+9	smoke
 1	smth
 1	snack
 2	snag
@@ -12600,8 +12695,8 @@
 2	soul_sand
 2	soul_soil
 1	soul_speed
-1	soul_strike
-1	soul_strike_red
+2	soul_strike
+2	soul_strike_red
 2	soul_sword_daggers
 1	soul_sword_jump
 1	soul_sword_omen_slash
@@ -12632,8 +12727,10 @@
 2	spawned
 1	spawns
 2	spct
-4	spear
+6	spear
 1	spear_cast
+1	spec_attack1
+1	spec_attack2
 1	specialAbilityGapTicks
 7	speed
 1	speedTenths
@@ -12881,6 +12978,7 @@
 1	summon legendary_monsters:posessed_paladin 0.5 -60 12.5 {ForgeData:{GroidCineWoken:1b}}
 3	summon legendary_monsters:the_obliterator 
 1	summon minecraft:armor_stand 
+1	summon minecraft:blaze 
 1	summon minecraft:creeper 12 -60 12 {NoAI:1b}
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
@@ -12900,6 +12998,7 @@
 1	summon minecraft:wither 20 -57 0.5 {NoAI:1b,Invul:1000}
 1	summon minecraft:wither 40 -58 40 {NoAI:1b,Invulnerable:1b}
 1	summon minecraft:wither 8 -58 0.5 {NoAI:1b,Invul:1000}
+1	summon minecraft:wither_skeleton 
 2	summon minecraft:zombie -2 -60 4 {NoAI:1b,PersistenceRequired:1b,Tags:[\\"autoshot_foe\\"]}
 2	summon minecraft:zombie -3 -60 -4 {NoAI:1b,PersistenceRequired:1b,Tags:[\\"autoshot_foe\\"]}
 2	summon minecraft:zombie -3 -60 2 {NoAI:1b,PersistenceRequired:1b,Tags:[\\"autoshot_foe\\"]}
@@ -12917,6 +13016,7 @@
 2	summon netherman:azazel 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
+1	summon1
 7	summonerscrolls
 1	summonerscrolls:husk_summon
 1	summonerscrolls:skeleton_summon
@@ -13053,7 +13153,7 @@
 1	team list groid_wisp
 2	tear
 1	tel
-1	teleport
+2	teleport
 1	teleported in at 
 12	tell
 1	tell a joke
@@ -13403,7 +13503,6 @@
 41	time set midnight
 27	time set noon
 1	timeWithoutTarget
-1	timed out
 4	timer
 2	timers
 1	times
@@ -13617,8 +13716,10 @@
 1	trails
 2	trains
 1	transfer
+1	transformation
 1	transforming
 1	translate
+1	translation
 3	trash
 1	trawler
 1	treacherous candle
@@ -13632,6 +13733,7 @@
 7	tremor_ash
 1	tremor_awaken
 4	tremor_beam
+2	tremor_bite
 3	tremor_charge
 1	tremor_death
 1	tremor_flat
@@ -13737,6 +13839,7 @@
 2	twirl
 9	twisted
 1	twisted_move_
+1	twisted_pull
 2	twisted_roar
 2	twisted_sonic
 2	twisted_vomit
@@ -13820,8 +13923,8 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-26	unchecked
-1	uncommon
+27	unchecked
+3	uncommon
 1	uncommon_material
 2	undefined
 1	under a minute
@@ -13896,7 +13999,7 @@
 1	veil
 1	veil.frag
 1	velocity
-1	verdict
+2	verdict
 2	very
 3	view
 2	view stop
@@ -13910,6 +14013,7 @@
 1	view_5_mob.png
 1	view_6_far.png
 1	view_6b_far_behind.png
+1	view_range
 1	view_test
 1	viewer killed: 
 1	viewing 
@@ -13938,7 +14042,7 @@
 5	void_meteors
 5	void_nova
 4	void_worm
-7	volley
+10	volley
 1	vomitCooldown
 4	vomitEnd
 1	vosk
@@ -14062,6 +14166,7 @@
 1	we had to put my dog down
 1	we made it
 1	we're
+1	weakness
 4	weapon
 3	weapon.
 2	weapon.ember.0.0
@@ -14245,6 +14350,7 @@
 1	whayts up
 1	wheat_seeds
 1	wheel
+1	wheel_attack
 1	wheesp
 9	when
 1	when did i die
@@ -14341,6 +14447,7 @@
 1	why does {k} matter
 1	wick
 1	wid
+1	width
 1	wield
 1	wiki
 1	wild
@@ -14815,10 +14922,10 @@
 1	ydtwo:soul_vomit|minecraft:soul_lantern
 1	ydtwo:twisted_shrieker|minecraft:sculk_shrieker
 1	ydtwo:twisted_warden
-3	ydtwo:twisted_warden.mouth_open
+4	ydtwo:twisted_warden.mouth_open
 6	ydtwo:twisted_warden.soul_echoes
-7	ydtwo:twisted_warden.soul_whispers
-7	ydtwo:twisted_warden.soul_wind
+8	ydtwo:twisted_warden.soul_whispers
+8	ydtwo:twisted_warden.soul_wind
 1	ydtwo:twisted_warden.spin
 1	ydtwo:twisted_warden_sonic_projectile
 1	ye
