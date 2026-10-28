@@ -47,7 +47,8 @@ import java.util.Map;
  * crosshair, hearts (poisoned, withered, frozen, absorption, hardcore, regeneration's wave, the flash when hit), armor, food (with hunger's green and
  * the shake when saturation is gone), air, mount health, experience, the held item's name, effect icons, and the pumpkin, powder snow and spyglass
  * overlays. The game's own code reads the local player for most of these, so it is copied here (from {@code Gui} and {@code ForgeGui}); the survival
- * pieces show only when the viewed one can be hurt, as the game does. Chat, boss bars, the scoreboard and titles stay the viewer's.
+ * pieces show only when the viewed one can be hurt, as the game does. Chat, boss bars, titles, the tab list and the debug screen stay the viewer's; the
+ * rest of the viewer's own HUD (a minimap, other mods' panels, the scoreboard) is hidden while viewing.
  */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ViewOverlay {
@@ -73,6 +74,9 @@ public final class ViewOverlay {
             Map.entry(VanillaGuiOverlay.POTION_ICONS.id(), ViewOverlay::effects));
 
     /** The full-screen pieces, drawn with the HUD hidden (F1) too. */
+    /** What stays of the viewer's own HUD while viewing: chat, boss bars (the fight's, as the viewed one sees them), titles, subtitles, the tab list, the debug screen. */
+    private static final java.util.Set<ResourceLocation> KEEP = java.util.Set.of(VanillaGuiOverlay.CHAT_PANEL.id(), VanillaGuiOverlay.BOSS_EVENT_PROGRESS.id(), VanillaGuiOverlay.TITLE_TEXT.id(),
+            VanillaGuiOverlay.SUBTITLES.id(), VanillaGuiOverlay.PLAYER_LIST.id(), VanillaGuiOverlay.DEBUG_TEXT.id(), VanillaGuiOverlay.FPS_GRAPH.id());
     private static final java.util.Set<ResourceLocation> SCREEN = java.util.Set.of(VanillaGuiOverlay.SPYGLASS.id(), VanillaGuiOverlay.HELMET.id(),
             VanillaGuiOverlay.FROSTBITE.id());
 
@@ -111,9 +115,14 @@ public final class ViewOverlay {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void overlay(RenderGuiOverlayEvent.Pre e) {
-        if (!ViewClient.active()) return;
+        // a cutscene the viewed one watches is the viewer's too: its own screen, not their HUD
+        if (!ViewClient.active() || com.groid.cine.client.ClientScenes.running()) return;
         Piece piece = PIECES.get(e.getOverlay().id());
-        if (piece == null) return;
+        if (piece == null) {
+            // the viewer's own HUD (a minimap, other mods' panels, their own vignette) is not theirs to see now
+            if (!KEEP.contains(e.getOverlay().id())) e.setCanceled(true);
+            return;
+        }
         e.setCanceled(true);
         Minecraft mc = Minecraft.getInstance();
         LivingEntity t = ViewClient.viewed();

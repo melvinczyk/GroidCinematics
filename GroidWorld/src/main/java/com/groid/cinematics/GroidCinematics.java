@@ -32,6 +32,7 @@ public final class GroidCinematics {
         // the scene engine: our voice banks (assets/groidcinematics/voice), and our own setting for how near a scene's viewers must be
         com.groid.cine.scene.VoiceBank.register(MOD_ID);
         com.groid.cine.scene.SceneManager.defaultRange(() -> CineConfig.RANGE.get());
+        com.groid.cine.scene.SceneManager.followers(com.groid.cinematics.view.BattleView::watchers);
         com.groid.cinematics.helvar.army.HostEntities.init(bus);
         com.groid.cinematics.helvar.Brand.init(bus);
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.view.BattleView::devCommand);

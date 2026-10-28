@@ -17,8 +17,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
@@ -84,7 +86,7 @@ public final class ViewClient {
 
     /** Whether the viewed one's arms are drawn in place of the viewer's ({@code view/mixin/ViewHandsMixin}). */
     public static boolean drawsHands() {
-        return active && Minecraft.getInstance().options.getCameraType().isFirstPerson() && viewed() != null;
+        return active && !com.groid.cine.client.ClientScenes.running() && Minecraft.getInstance().options.getCameraType().isFirstPerson() && viewed() != null;
     }
 
     public static void state(boolean on, int entity, String who) {
@@ -136,6 +138,17 @@ public final class ViewClient {
         ItemStack held = data.hotbar().size() == 9 ? data.hotbar().get(Math.min(8, Math.max(0, data.selected()))) : t.getMainHandItem();
         ViewOverlay.tick(held);
         ViewHands.tick(t, data.selected(), data.attack());
+    }
+
+    /** The viewed one's body in the point of view, drawn by Player Animator during a swing: its held items only ({@link ViewAnims}). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void preRender(RenderLivingEvent.Pre<?, ?> e) {
+        if (active) ViewAnims.pre(e);
+    }
+
+    @SubscribeEvent(receiveCanceled = true)
+    public static void postRender(RenderLivingEvent.Post<?, ?> e) {
+        ViewAnims.post();
     }
 
     /** The scroll wheel is the spectator's flying speed and menu: held while viewing. */
@@ -200,7 +213,7 @@ public final class ViewClient {
     @SubscribeEvent
     public static void render(RenderGuiEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (!active || mc.options.hideGui) return;
+        if (!active || mc.options.hideGui || com.groid.cine.client.ClientScenes.running()) return;
         GuiGraphics g = e.getGuiGraphics();
         g.drawString(mc.font, "Viewing " + name, 4, 4, 0xFFFFFF);
         g.drawString(mc.font, NAMES[angle()] + "  [" + ANGLE.getTranslatedKeyMessage().getString() + "] angle, /view stop", 4, 14, 0xAAAAAA);

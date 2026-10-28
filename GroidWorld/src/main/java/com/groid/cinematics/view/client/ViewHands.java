@@ -61,6 +61,12 @@ public final class ViewHands {
         offHeight += Mth.clamp((!requipO ? 1 : 0) - offHeight, -0.4F, 0.4F);
         if (mainHeight < 0.1F) mainItem = main;
         if (offHeight < 0.1F) offItem = off;
+        // a Better Combat swing in the point of view is their whole body, drawn by Player Animator: turned to where they look (as the camera is), or
+        // the body's lag behind the head (up to 75 degrees on another client) swings the arms off to one side and the offhand across the view
+        if (ViewAnims.drawsBody(t) && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {
+            t.yBodyRotO = t.yRotO;
+            t.yBodyRot = t.getYRot();
+        }
     }
 
     /** A new view: the hands rise from below and the sway starts where the viewed one looks. */
@@ -70,6 +76,11 @@ public final class ViewHands {
         mainHeight = oMainHeight = offHeight = oOffHeight = 0;
         xBob = xBobO = t == null ? 0 : t.getXRot();
         yBob = yBobO = t == null ? 0 : t.getYRot();
+    }
+
+    /** Whether Player Animator draws {@code t}'s animated body in the point of view now (a Better Combat swing), in place of these hands. */
+    public static boolean animatorDraws(LivingEntity t) {
+        return ViewAnims.drawsBody(t);
     }
 
     /** In place of {@code GameRenderer.renderItemInHand} while viewing in the point of view. */
@@ -83,7 +94,8 @@ public final class ViewHands {
         pose.pushPose();
         bobHurt(pose, partial, t);
         if (mc.options.bobView().get() && t instanceof Player pl) bobView(pose, partial, pl);
-        if (!mc.options.hideGui && !t.isSleeping()) {
+        // a Better Combat swing: Player Animator draws the viewed one's animated body itself, as it does the viewer's own
+        if (!mc.options.hideGui && !t.isSleeping() && !ViewAnims.drawsBody(t)) {
             gr.lightTexture().turnOnLightLayer();
             hands(pose, mc.renderBuffers().bufferSource(), mc.getEntityRenderDispatcher().getPackedLightCoords(t, partial), partial, t);
             gr.lightTexture().turnOffLightLayer();

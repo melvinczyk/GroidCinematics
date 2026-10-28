@@ -55,6 +55,10 @@ public final class SoloBoard {
     private static final Map<String, Map<String, Long>> FASTEST = new HashMap<>();
     private static final Map<String, Map<String, Integer>> KILLS = new HashMap<>();
     private static final Map<UUID, String> FIGHT = new HashMap<>();
+    /** Per player name, the bosses they hold the fastest timed solo of ("top kills"); a boss nobody soloed counts for no one. */
+    private static final Map<String, Integer> TOP = new HashMap<>();
+    /** The top kills last sent to everyone, by uuid. */
+    private static Map<UUID, Integer> sentTop;
     /** Fights already seen in the log; the first read only fills it, so a restart never replays old results. */
     private static final Set<String> SEEN = new HashSet<>();
     private static final List<Pending> PENDING = new ArrayList<>();
@@ -82,6 +86,7 @@ public final class SoloBoard {
         UUIDS.clear();
         FASTEST.clear();
         KILLS.clear();
+        TOP.clear();
         try {
             JsonObject all = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
             for (var boss : all.entrySet()) {
@@ -114,6 +119,10 @@ public final class SoloBoard {
                     SOLOS.put(boss.getKey(), ranked);
                     BEST.put(boss.getKey(), best);
                 }
+            }
+            for (var e : SOLOS.entrySet()) {
+                String first = e.getValue().get(0);
+                if (BEST.getOrDefault(e.getKey(), Map.of()).containsKey(first)) TOP.merge(first, 1, Integer::sum);
             }
         } catch (Exception ex) {
             stamp = -3;                                                                                  // missing or half written: read again next time
@@ -186,6 +195,11 @@ public final class SoloBoard {
         if (now % 5 == 0) results(s, now);
         if (now % 20 != 0) return;
         load(s);
+        Map<UUID, Integer> top = top(s);
+        if (!top.equals(sentTop)) {
+            sentTop = top;
+            for (ServerPlayer p : s.getPlayerList().getPlayers()) CineNetwork.send(p, new CineNetwork.TopKills(top));
+        }
         if (!CineConfig.SOLO_HUD.get()) return;
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             String boss = SOLOS.isEmpty() ? "" : fought(p);
@@ -221,6 +235,18 @@ public final class SoloBoard {
             times.add(best.getOrDefault(n, -1L));
         }
         CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times, hold));
+    }
+
+    /** Each player's top kills, by uuid (shown over their name, {@code solo/client/TopKillsTag}). */
+    private static Map<UUID, Integer> top(MinecraftServer s) {
+        Map<UUID, Integer> out = new HashMap<>();
+        for (var e : TOP.entrySet()) out.put(uuid(s, e.getKey()), e.getValue());
+        return out;
+    }
+
+    @SubscribeEvent
+    public static void join(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && sentTop != null) CineNetwork.send(p, new CineNetwork.TopKills(sentTop));
     }
 
     @SubscribeEvent

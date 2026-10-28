@@ -134,15 +134,26 @@ public final class SoloHud {
 
     /** One soloist's row; {@code y} is its top. */
     private static void entry(GuiGraphics g, Font font, int i, int y, int nameX, int col, int width, float clock) {
+        rankRow(g, font, i, y, width, ROW_H, clock, skin(ids.get(i), names.get(i)));
+        rankText(g, font, names.get(i), nameX, y + 3, i, clock + i * 9, true, 0xDDDDDD);
+        rankText(g, font, time(times.get(i)), col, y + 3, i, clock, i == 0, 0xBBBBBB);
+        rankSparkles(g, i, y, width, ROW_H, clock);
+    }
+
+    /**
+     * A ranked row's backdrop, number and framed face, {@code y} its top and {@code h} its height: gold, silver and bronze (ranks 0 to 2) get a
+     * glowing backdrop, an accent bar and a glint running round the face's frame; the rest are plain.
+     */
+    public static void rankRow(GuiGraphics g, Font font, int i, int y, int width, int h, float clock, ResourceLocation face) {
         int r = Math.min(i, 3);
         int[] p = RANK[r];
         boolean medal = r < 3;
         float pulse = 0.5f + 0.5f * Mth.sin(clock * 0.12f + i);
         if (medal) {                                                                                   // backdrop: rank color fading out to the right
-            fade(g, 2, y, width, y + ROW_H - 1, p[r == 0 ? 1 : 0], (int) ((r == 0 ? 150 : 85) + pulse * (r == 0 ? 60 : 25)));
-            g.fill(2, y, 4, y + ROW_H - 1, 0xFF000000 | wave(p, clock, i * 3));                         // accent bar
+            fade(g, 2, y, width, y + h - 1, p[r == 0 ? 1 : 0], (int) ((r == 0 ? 150 : 85) + pulse * (r == 0 ? 60 : 25)));
+            g.fill(2, y, 4, y + h - 1, 0xFF000000 | wave(p, clock, i * 3));                             // accent bar
             fade(g, 4, y, width, y + 1, p[2], (int) (120 + pulse * 100));                              // sheen top and bottom
-            if (r == 0) fade(g, 4, y + ROW_H - 2, width, y + ROW_H - 1, p[1], (int) (120 + pulse * 100));
+            if (r == 0) fade(g, 4, y + h - 2, width, y + h - 1, p[1], (int) (120 + pulse * 100));
         }
         String num = String.valueOf(i + 1);
         g.drawString(font, Component.literal(num).withStyle(medal ? ChatFormatting.BOLD : ChatFormatting.RESET), 6 + (8 - font.width(num)) / 2, y + 3,
@@ -158,13 +169,22 @@ public final class SoloHud {
                 g.fill(xy[0], xy[1], xy[0] + 1, xy[1] + 1, (int) (255 * (1 - d / 3)) << 24 | p[3]);
             }
         }
-        net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, skin(ids.get(i), names.get(i)), fx, fy, 10);
-        if (medal) ripple(g, font, names.get(i), nameX, y + 3, p, clock + i * 9, true);
-        else g.drawString(font, names.get(i), nameX, y + 3, p[1], true);
-        String time = time(times.get(i));
-        if (r == 0) ripple(g, font, time, col, y + 3, p, clock, true);
-        else g.drawString(font, Component.literal(time).withStyle(medal ? ChatFormatting.BOLD : ChatFormatting.RESET), col, y + 3, medal ? p[1] : 0xBBBBBB, true);
-        for (int s = 0; s < p[4]; s++) sparkle(g, s, 2, y - 2, width - 2, ROW_H + 3, clock, p);
+        net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, face, fx, fy, 10);
+    }
+
+    /** Text in rank {@code i}'s colors: a medal's bold, rippling when {@code rippling}; the rest plain in {@code plain}. */
+    public static void rankText(GuiGraphics g, Font font, String text, int x, int y, int i, float clock, boolean rippling, int plain) {
+        int r = Math.min(i, 3);
+        int[] p = RANK[r];
+        boolean medal = r < 3;
+        if (medal && rippling) ripple(g, font, text, x, y, p, clock, true);
+        else g.drawString(font, Component.literal(text).withStyle(medal ? ChatFormatting.BOLD : ChatFormatting.RESET), x, y, medal ? p[1] : plain, true);
+    }
+
+    /** Rank {@code i}'s sparkles over its row (gold most, silver a few, none below). */
+    public static void rankSparkles(GuiGraphics g, int i, int y, int width, int h, float clock) {
+        int[] p = RANK[Math.min(i, 3)];
+        for (int s = 0; s < p[4]; s++) sparkle(g, s, 2, y - 2, width - 2, h + 3, clock, p);
     }
 
     /** A box of {@code rgb} at {@code alpha} on the left, fading out to the right. */

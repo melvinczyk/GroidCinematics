@@ -23,6 +23,8 @@ public final class CineCamera {
     @Nullable private static Marker camera;
     private static boolean active;
     @Nullable private static CameraType savedType;
+    /** What the view was through before the scene took it (the player, or the one a mod put it on, as Groid World's battle view does). */
+    @Nullable private static net.minecraft.world.entity.Entity savedEntity;
     private static float bars, barsO;
     private static float fov = 70;
     private static float roll;
@@ -77,6 +79,7 @@ public final class CineCamera {
     private static void start(Minecraft mc, Shot shot) {
         active = true;
         savedType = mc.options.getCameraType();
+        savedEntity = mc.getCameraEntity();
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         camera = new Marker(EntityType.MARKER, mc.level);
         place(shot, true);
@@ -86,7 +89,10 @@ public final class CineCamera {
 
     static void stop(Minecraft mc) {
         active = false;
-        if (mc.player != null) mc.setCameraEntity(mc.player);
+        // back to what it was through, unless that is gone or the server has since put the view elsewhere
+        net.minecraft.world.entity.Entity back = savedEntity != null && savedEntity.isAlive() && savedEntity.level() == mc.level ? savedEntity : mc.player;
+        savedEntity = null;
+        if (mc.getCameraEntity() == camera && back != null) mc.setCameraEntity(back);
         if (savedType != null) mc.options.setCameraType(savedType);
         savedType = null;
         camera = null;
