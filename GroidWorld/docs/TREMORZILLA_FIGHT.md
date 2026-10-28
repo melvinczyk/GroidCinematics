@@ -88,8 +88,23 @@ left it wallowing at the top. Its swimming hitbox is scaled like the rest of it 
 - **Making for land** (nobody within 64 blocks): it looks for the nearest shore every 4 seconds (rings out to 192 blocks) and swims
   for it at full speed; in the shallows it walks up out of the water. With no shore in reach it cruises slowly on.
 - Swimming it does not stomp, tail sweep or rush; swipe, grab and roar still come, and the beam only now and then (it closes in instead).
+- **Never stuck** (0.121.0): every 2 s it checks how far it got; under 3 blocks while it meant to swim somewhere, it rises to the
+  surface and turns 70 degrees off for 1.5 s (the other way next time), breaking what holds it. A target on the shore close by
+  (within 16 blocks of its edge): it hauls itself out after them instead of grinding at the water's edge. In water too shallow to swim
+  (under 7 deep) with a target near, it wades straight at them, climbing what it walks into (Alex's Caves' ground pathing cannot
+  steer it through water and left it standing).
 
 ## Moves (`TremorAttacks`)
+
+0.121.0: **one rest for all its breath.** Beam, snap, cross, rake and volley share a rest of 20 s / 15 s / 11 s by phase (plus up to
+3 s): one breath, then its feet, tail and jaws until it is rested. Close in the beam and snap are weighted 1 each (the swipe, tail
+and stomp 3). In the water it used to roll for a breath every tick it was free (12% / 20%), so it all but always stopped to breathe:
+now only once rested. Far off with its breath resting it closes in. A test swim (`-Pautoshot=tremorswim`): 13 moves, 2 of them
+breath (the dev log says each move: `[tremor] move`).
+
+Dagonzilla (`compat/benstitans/DagonAttacks`) the same: its own beam charges at Ben's Titans' own rate (it was hurried up to three
+times over), and none of our moves (all of them its beam) starts while it fires or within 18 s (Evolved 11 s) of any breath. A test
+fight of each form (`-Pautoshot=dagonpace`, `[dagon]` in the log): 4 breaths in 76 s each, against one every few seconds before.
 
 0.92.4: deadlier, and its breath hunts.
 

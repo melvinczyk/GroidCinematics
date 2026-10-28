@@ -68,7 +68,7 @@ public final class AutoShot {
             world = "armor_test";
             flat = true;
         }
-        if (MODE.equals("tremorhard") || MODE.equals("dagonhard")) {     // the titans' harder fights: a superflat world of their own
+        if (MODE.equals("tremorhard") || MODE.equals("dagonhard") || MODE.equals("dagonpace")) {     // the titans' harder fights: a superflat world of their own
             world = "titan_flat";
             flat = true;
         }
@@ -755,8 +755,9 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("tremorhard") || MODE.equals("dagonhard")) {
+        if (MODE.equals("tremorhard") || MODE.equals("dagonhard") || MODE.equals("dagonpace")) {
             if (MODE.equals("tremorhard")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.hardPlan();
+            else if (MODE.equals("dagonpace")) com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.dagonPacePlan();
             else com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorShots.dagonHardPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");

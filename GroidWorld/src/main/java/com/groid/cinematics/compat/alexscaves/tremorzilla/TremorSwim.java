@@ -20,6 +20,10 @@ import java.util.WeakHashMap;
  * The boss in deep water, its home: it swims (Alex's Caves' own swim, the body laid out and the tail driving), under the surface
  * with only its spines out, very fast and turning hard, at whoever is near enough to fight; from a distance it dives and surges at
  * them, ramming up through whatever floats. With nobody near it makes for the nearest land and climbs out onto it. It steers itself here instead of Alex's Caves' water pathing, which leaves it wallowing at the top.
+ * <p>
+ * It does not stick: making no headway for two seconds while it means to swim, it rises to the surface and turns off to one side
+ * for a moment, breaking what it is caught on. Whoever stands on the shore it hauls itself out after; in water too shallow to
+ * swim it wades straight at them on its own feet (Alex's Caves' ground pathing cannot steer a body this size through water).
  */
 final class TremorSwim {
     /** Cruising speed in blocks a tick by phase (green, ash, Ultra), the surge's, and how hard it turns (degrees a tick). */
@@ -45,6 +49,11 @@ final class TremorSwim {
         /** The nearest land it found, and when it looked. */
         @Nullable Vec3 land;
         long landAt = -1000;
+        /** Where it was at the last check, when, and the ticks left of turning off to free itself ({@code veer}: which way). */
+        @Nullable Vec3 was;
+        long wasAt;
+        int unstick;
+        float veer;
     }
 
     private static final Map<TremorzillaEntity, State> STATES = new WeakHashMap<>();
@@ -114,6 +123,20 @@ final class TremorSwim {
         if (!deep(level, m) || m.isVehicle()) {
             State s = STATES.get(m);
             if (s != null) s.surge = 0;
+            // in water too shallow to swim, with someone to fight: it wades straight at them, climbing what it walks into
+            if (near && m.isInWater() && !m.isVehicle()) {
+                ours(m, true);
+                Vec3 to = target.position().subtract(m.position()).multiply(1, 0, 1);
+                if (to.lengthSqr() > Mth.square(m.getBbWidth() * 0.5 + 4)) {
+                    Vec3 d = to.normalize();
+                    double sp = 0.55 + 0.1 * Mth.clamp(phase, 1, 3);
+                    Vec3 v = m.getDeltaMovement();
+                    m.setDeltaMovement(d.x * sp, m.horizontalCollision ? 0.45 : v.y, d.z * sp);
+                    face(m, d);
+                } else face(m, to.lengthSqr() < 1e-4 ? m.getLookAngle() : to.normalize());
+                if (m.tickCount % 6 == 0) m.breakBlocksInBoundingBox(phase >= 3 ? 2.5F : 1.5F);
+                return true;
+            }
             // in the shallows with nobody to fight: it wades straight up out of the water onto the shore it was making for
             if (s != null && !near && m.isInWater() && s.land != null && !m.isVehicle()) {
                 ours(m, true);
@@ -149,6 +172,11 @@ final class TremorSwim {
             s.surge = 0;
             double toShore = shore == null ? 1e9 : Math.sqrt(Mth.square(shore.x - c.x) + Mth.square(shore.z - c.z));
             boolean landing = toShore < w * 0.5 + 10;
+            if (!landing && stuck(level, m, s, shore != null)) {
+                Vec3 side = Vec3.directionFromRotation(0, m.getYRot() + s.veer);
+                want = new Vec3(side.x, 0.3, side.z).normalize();
+                if (m.tickCount % 3 == 0) m.breakBlocksInBoundingBox(3F);
+            }
             steer(m, want, CRUISE[Mth.clamp(phase, 1, 3) - 1] * (shore == null ? 0.4 : landing ? 0.5 : 1.0), 0.16, TURN);
             if (landing) {
                 // at the shore: it hauls itself up out of the water onto it, however steep
@@ -164,6 +192,18 @@ final class TremorSwim {
         Vec3 aim = target.position().add(0, target.getBbHeight() * 0.5, 0);
         double flat = Math.sqrt(Mth.square(aim.x - c.x) + Mth.square(aim.z - c.z));
         long now = level.getGameTime();
+        // they stand on the shore, close: it hauls itself out after them, however steep, instead of grinding at the water's edge
+        boolean ashore = !target.isInWater() && target.getY() > s.top - 1 && flat < w * 0.5 + 16;
+        if (ashore) {
+            s.surge = 0;
+            Vec3 to = new Vec3(aim.x - c.x, 0, aim.z - c.z);
+            steer(m, to.lengthSqr() < 1e-4 ? m.getLookAngle() : to.normalize(), CRUISE[Mth.clamp(phase, 1, 3) - 1] * 0.5, 0.25, TURN);
+            Vec3 v = m.getDeltaMovement();
+            if (m.horizontalCollision || m.getY() < target.getY() - 1) m.setDeltaMovement(v.x, Math.max(v.y, m.getY() < target.getY() - 2 ? 0.6 : 0.35), v.z);
+            if (m.tickCount % 4 == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.5F);
+            wake(level, m, s);
+            return true;
+        }
         double speed;
         Vec3 want;
         if (s.surge > 0) {
@@ -189,11 +229,42 @@ final class TremorSwim {
             if (flat < w * 0.5 + 5) speed *= 0.35;
             if (now >= s.nextSurge && flat > w * 0.5 + 12 && flat < 70) startSurge(level, m, s, aim, c);
         }
+        if (stuck(level, m, s, flat > w * 0.5 + 6)) {
+            // caught on the bottom or a wall: up to the surface and off to one side, breaking what holds it
+            s.surge = 0;
+            Vec3 side = Vec3.directionFromRotation(0, m.getYRot() + s.veer);
+            want = new Vec3(side.x, (s.top - h * 0.6 - m.getY()) * 0.08 + 0.3, side.z).normalize();
+            speed = CRUISE[Mth.clamp(phase, 1, 3) - 1] * 0.7;
+            if (m.tickCount % 3 == 0) m.breakBlocksInBoundingBox(3F);
+        }
         steer(m, want, speed, s.surge > 0 ? 0.4 : 0.2, s.surge > 0 ? TURN * 0.4F : TURN);
-        if (s.surge == 0) keepUnder(m, s);
+        if (s.surge == 0 && s.unstick == 0) keepUnder(m, s);
         wake(level, m, s);
         if (m.tickCount % 6 == 0) m.breakBlocksInBoundingBox(ultra ? 2.5F : 1.5F);
         return true;
+    }
+
+    /**
+     * Whether it is freeing itself now: every two seconds it checks how far it got; under three blocks while it meant to go somewhere
+     * ({@code going}) and it turns off for a second and a half, to the side away from the last time.
+     */
+    private static boolean stuck(ServerLevel level, TremorzillaEntity m, State s, boolean going) {
+        if (s.unstick > 0) {
+            s.unstick--;
+            return true;
+        }
+        long now = level.getGameTime();
+        if (s.was == null || now - s.wasAt >= 40) {
+            boolean caught = going && s.was != null && now - s.wasAt < 80 && m.position().distanceTo(s.was) < 3;
+            s.was = m.position();
+            s.wasAt = now;
+            if (caught) {
+                s.unstick = 30;
+                s.veer = s.veer > 0 ? -70F : 70F;
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Never climbing out above its cruise (onto what it bumps, after whoever stands above it): it does not bob at the top. */
